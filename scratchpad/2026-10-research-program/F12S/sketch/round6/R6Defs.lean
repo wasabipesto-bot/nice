@@ -62,9 +62,9 @@ theorem trap_support {w h y : ℝ} (hh : 0 < h) (hy : 0 < trap w h y) : |y - rou
 /-- T5 (PG §4, projection; SL (9), XII15 Lemma E): the instantaneous line sum equals the integral of the
 product along the line, and is at least `w − (1−p)·⌈N(w+h)⌉/N` (shown here as the integral bound only) -/
 theorem line_integral_lower {w h p c : ℝ} (hh : 0 < h) (hw : h ≤ w) (h1 : w + h < 1) (hc : 0 < c) (hp : c ≤ p)
-    (h2 : p + c < 1) (N : ℕ) (hN : 1 ≤ N) (V y : ℝ) :
-    (w : ℝ) - (1 - p) * (Nat.ceil (N * (w + h)) : ℝ) / N ≤
-      ∫ v in (0 : ℝ)..1, trap w h (V - v) * trap p c (y + N * v - 1 / 2) := by
+    (h2 : p + c < 1) (n : ℤ) (hn : n ≠ 0) (V y : ℝ) :
+    (w : ℝ) - (1 - p) * (Nat.ceil ((n.natAbs : ℝ) * (w + h)) : ℝ) / n.natAbs ≤
+      ∫ v in (0 : ℝ)..1, trap w h (V - v) * trap p c (y + n * v - 1 / 2) := by
   sorry
 
 /-! ## Group A: arithmetic of the relation `Q·x³ = g(mA + u)` (PG §§1–2, §5; XII15 Lemma G) -/

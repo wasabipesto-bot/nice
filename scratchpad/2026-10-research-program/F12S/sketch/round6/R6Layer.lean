@@ -215,10 +215,10 @@ theorem out_le {Z Z₀ : ℕ} {R : ℤ} (P : Par) (I : ℕ) (hI : 1 ≤ I) (hZ :
       let Hx : ℝ := ∑' j : ℤ, if j = 0 then 0 else Real.sqrt |(j : ℝ)| * xs j
       let u' : ℝ := 2 * ∑' j : ℕ, xs ((I : ℤ) + 1 + j)
       let v' : ℝ := 2 * ∑' i : ℕ, ys ((I : ℤ) + 1 + i)
-      2 * (2 * A₁ * (blockMaxSum xs I * Ky + blockMaxSum (fun j => Real.sqrt |(j : ℝ)| * xs j) I * Vy) +
-             V₃ * u' * Vy) +
-      2 * (2 * A₁ * (blockMaxSum ys I * Hx + blockMaxSum (fun i => Real.sqrt |(i : ℝ)| * ys i) I * Ux) +
-             V₃ * v' * Ux) := by
+      (2 * A₁ * (2 * blockMaxSum xs I * Ky + 2 * blockMaxSum (fun j => Real.sqrt |(j : ℝ)| * xs j) I * Vy) +
+         V₃ * u' * Vy) +
+      (2 * A₁ * (2 * blockMaxSum ys I * Hx + 2 * blockMaxSum (fun i => Real.sqrt |(i : ℝ)| * ys i) I * Ux) +
+         V₃ * v' * Ux) := by
   sorry
 
 /-! ## Group G: the exceptional line (PG (4), §3; NB §4) -/
@@ -246,7 +246,7 @@ theorem far_line (P : Par) (I : ℕ) (L : ℕ) (n : ℤ) (hfar : I < L ∨ (I : 
 theorem line_tail (P : Par) (L : ℕ) (n : ℤ) (hL : 1 ≤ L) (hn : n ≠ 0)
     (hh : (0 : ℝ) < P.h) (hc : (0 : ℝ) < P.c) :
     ∑' k : ℕ, Real.sqrt ((k : ℝ) + 1) * |coef P.w P.h (((k : ℤ) + 1) * n)| * |coef P.p P.c (((k : ℤ) + 1) * L)| ≤
-      ∑ k ∈ Icc 1 64, Real.sqrt (k : ℝ) * |coef P.w P.h ((k : ℤ) * n)| * |coef P.p P.c ((k : ℤ) * L)| +
+      ∑ k ∈ Icc (1 : ℕ) 64, Real.sqrt (k : ℝ) * |coef P.w P.h ((k : ℤ) * n)| * |coef P.p P.c ((k : ℤ) * L)| +
         4 / (5 * π ^ 4 * (P.h : ℝ) * P.c * ((L : ℝ) * |(n : ℝ)|) ^ 2 * 64 ^ 2 * 8) := by
   sorry
 

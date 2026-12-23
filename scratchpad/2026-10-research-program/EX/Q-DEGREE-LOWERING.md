@@ -25,7 +25,9 @@ command, output), **[R]** read (place given), **[S]** a source's claim (unchecke
    both functions of one variable m₁ = (n₀+r) mod b^µ: (⌊m₁³/b^µ⌋, 3m₁²) mod b^µ. That is b^µ points on a curve in
    (ℤ/b^µ)², not a 2-parameter family (Lemma 4(c)). The s-direction continues n's own digits.
 6. [C] **Kill test "explicit flat counterexample at small base": none found.** Exact box averages at b = 5, 7, 13 with
-   free factors maximised (alternating maximisation, 3 restarts) stay within the noise control (§6).
+   free factors maximised (alternating maximisation, 2–3 restarts): Λ − floor falls by about ×10 per added flat
+   position, down to the noise; the free factors gain no more than on the random-digit control. A small structured
+   excess (up to .010) at one or two flat positions, at b = 5 and 7, decays with added flat positions (§6.2).
 7. [J] Stopping point, for the dead-ends file: §7.
 8. Rules: all followed. The M4 count used the coordinator's corrected command; one batch was killed by me (§8).
 

@@ -31,7 +31,7 @@ directory `~/claude/w2-p1c/`.*
 
 ## 1. The statement worked on
 
-Quoted from the record (`AGENDA/CHECK-B.md` §1.1, `PUBLIC/OPEN.md` item P1): for b ≥ 2 and k ≥ 1, a residue r mod bᵏ;
+Quoted from the record (`AGENDA/CHECK-B.md` §1.1, `OPEN.md` item P1): for b ≥ 2 and k ≥ 1, a residue r mod bᵏ;
 "the low k digits of r²" are the base-b digits at positions 0..k − 1 of r² mod bᵏ, zero-padded, likewise r³;
 **T_k(b) = #{r mod bᵏ : these 2k digits are pairwise distinct}**. L = ⌊(b + 3)/5⌋ (`rootLen`). E_i(n) denotes "the
 2i low digits (i of n², i of n³) are pairwise distinct"; it depends on n mod bⁱ, and #{n mod bᵏ : E_i} = b^(k−i)·T_i.
@@ -41,7 +41,7 @@ P1 as posed: the exact product bound (b − 2)·∏_{1≤i<k}(b − 2i) for comp
 every count made"), and an explicit constant in the every-base bound T_L ≤ b^L e^(−cb + O(1)) (TB.2).
 
 Nearest earlier items: TB.1 (`AGENDA/CHECK-B.md`; the digit recursion §1.2 (a), the per-node step and its failure at
-b = 10, 12, 16 in §3); TB.2 (`../../niceness-conjectures/contrib/lumen/tail-tree/NOTES.md` §2–§4, checks
+b = 10, 12, 16 in §3); TB.2 (`contrib/lumen/tail-tree/NOTES.md` §2–§4, checks
 `contrib-checks/pr158/`): the grouping of residues mod J = bⁱ/D, inequality (3), and the asymptotic every-base bound
 with an unstated O(1). Lemma 3 below is TB.2's grouping step, re-proved; Lemma 4, the choice between square and cube,
 the start at Pr(E_1), Theorem 5's explicit form and Corollary 6's constant are new here.

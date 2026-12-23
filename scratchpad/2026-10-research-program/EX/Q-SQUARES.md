@@ -2,7 +2,7 @@
 
 Repairs of the referee's report (`EX/REFEREE-Q3.md`) applied 2026-12-23 15:34 UTC.
 
-Written 2026-12-23 15:12 UTC by an agent of this program, alone (assignment Q3 of `EX/BRIEF-2.md`). Folder `EX/q3/`.
+Written 2026-12-23 15:12 UTC by an agent of this program, alone (assignment Q3 of brief 2 of line EX (not published)). Folder `EX/q3/`.
 Repaired after the referee's report (`EX/REFEREE-Q3.md`); the changes are listed in §9.
 Labels: **proved here**, **verified by computation**, **read**, **a source's claim (unchecked)**, **my judgement** [J].
 

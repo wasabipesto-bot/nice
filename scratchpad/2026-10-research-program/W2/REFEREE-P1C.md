@@ -57,7 +57,7 @@ nice roots in the depth-L tree holds for every b ≥ 2"; not re-checked).
 
 TB.1 (`AGENDA/CHECK-B.md` §1.1): "For a residue r mod bᵏ, 'the low k digits of r²' are the base-b digits at positions
 0..k − 1 of r² mod bᵏ, zero-padded …; likewise for r³. T_k(b) = #{r mod bᵏ : these 2k digits are pairwise distinct}."
-TB.2 (`niceness-conjectures/contrib/lumen/tail-tree/NOTES.md`, Results): "Let T_k count r mod b^k for which the k low
+TB.2 (`contrib/lumen/tail-tree/NOTES.md`, Results): "Let T_k count r mod b^k for which the k low
 digits each of r² and r³ are all distinct, padding by zeros." The report's §1 quotes TB.1 verbatim. Same digits (base-b
 positions 0..k − 1 of r², r³ mod bᵏ), same survival notion (all 2k distinct), same tree (children r + t·bⁱ). TB.2's σ
 ("b even and n odd") and t (min(k, 1 + max_p⌊(2v_p + 2δ_p)/e_p⌋)) coincide with the report's σ(v) and t(v) (the latter

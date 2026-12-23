@@ -1,2 +1,10 @@
        3
 Wed Dec 23 15:38:30 UTC 2026
+T1 b=2 m=1 r=5 B=2 P=32 Y=8 H=2: energy=3.92632  intermediate=9.66053  ratio=0.4064  crude(H^2/Y+H^2tau^2/sqrtP)=25.9558 ratio=0.1513
+T1 b=3 m=1 r=5 B=3 P=243 Y=27 H=3: energy=2.31312  intermediate=9.17265  ratio=0.2522  crude(H^2/Y+H^2tau^2/sqrtP)=21.1179 ratio=0.1095
+T1 b=4 m=1 r=5 B=4 P=1024 Y=64 H=4: energy=1.93109  intermediate=7.68342  ratio=0.2513  crude(H^2/Y+H^2tau^2/sqrtP)=60.75 ratio=0.0318
+T1 b=5 m=1 r=5 B=5 P=3125 Y=125 H=6: energy=1.59388  intermediate=5.77897  ratio=0.2758  crude(H^2/Y+H^2tau^2/sqrtP)=23.4716 ratio=0.0679
+T1 b=2 m=2 r=10 B=4 P=1024 Y=64 H=4: energy=1.93109  intermediate=7.68342  ratio=0.2513  crude(H^2/Y+H^2tau^2/sqrtP)=60.75 ratio=0.0318
+T1 b=7 m=1 r=5 B=7 P=16807 Y=343 H=8: energy=1.00775  intermediate=4.13728  ratio=0.2436  crude(H^2/Y+H^2tau^2/sqrtP)=17.9586 ratio=0.0561
+T1 b=2 m=3 r=15 B=8 P=32768 Y=512 H=10: energy=1.14278  intermediate=8.39287  ratio=0.1362  crude(H^2/Y+H^2tau^2/sqrtP)=141.617 ratio=0.0081
+nice -n 19 ./called T1 x  10.76s user 0.00s system 99% cpu 10.765 total

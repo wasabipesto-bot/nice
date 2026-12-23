@@ -1,0 +1,170 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "Z3.5, EX.9, TB.3, EX.8 added above EX.7 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 227,
+  "old": "§§8 and 10 read line by line by one reader each (EX.4; one repair of substance in §10, R1, which the paper's own method supplies); five estimates they call (§2's real mixing estimate, §3's offset energy bound, §4.2's use of §2 beyond its stated range, §6's equidistribution step, §7's smoothing cost) read but not re-derived",
+  "new": "§§8 and 10, and every estimate of §§2–7 on which they depend, read line by line here, one reader per item (EX.4, EX.9; one repair of substance in §10, R1, which the paper's own method supplies, the others expository); §§9, 11–16 and §17 beyond the quoted statements unread",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 234,
+  "old": "Also open: a re-derivation of the five estimates above and second readers for §§8 and 10; effective thresholds.",
+  "new": "Also open: second readers for §§2–8 and 10; effective thresholds.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 244,
+  "old": "  - *Relative single-digit decoupling is false on A_b,*",
+  "new": "  - *The model problem for squares (EX.8; written, refereed once):* the quadratic lemma for squares is proved with free\n    factors on one side only (above position L + O(b/log b), or below 4L/3), for b with ln b ≥ 10K + o(1) (route A); the\n    two-sided case is open. Its intended first step, open and under test: for absolute C, c > 0 and ω(b) → ∞, the\n    Fejér-weighted four-fold window average of a unimodular digit product F on ℤ/b^w over 1 ≤ r < b^ρ, 1 ≤ |s| < b^σ (slices\n    r = 0, s = 0 excluded; σ ≤ L − 1, L − ρ − κ ≥ ω(b)·b/ln b) is at most b^C·max over cyclic intervals J of length b^κ of\n    Σ_(h∈J)|F̂(h)|² + b^(−cL) (`EX/Q-SQUARES.md` §5); that it gives the two-sided case is a judgement.\n  - *Relative single-digit decoupling is false on A_b,*",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 177,
+  "old": "- **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing).** TB.1 (ours, in writing) and TB.2\n  (contributed, pull request 158): for prime b the bound T_k(b) ≤ (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤\n  (b − 2)·∏_{i=1}^{L−1}(b − 2i) are proved in Lean on the pinned definitions; for every prime power b = p^a,\n  T_k ≤ (b − p^⌊a/2⌋ − 1)·∏_{1≤i<k}(b − 2i) in writing; for every base, T_L ≤ b^L·e^(−c·b + O(1)) in writing, asymptotically.\n  *Open:* the exact product bound for composite bases that are not prime powers (it held in every count made,\n  `AGENDA/CHECK-B.md` §3); an explicit constant in the every-base bound; the prime-power bound in Lean.",
+  "new": "- **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing); every base with an explicit constant (in\n  writing).** TB.1 (ours, in writing) and TB.2 (contributed, pull request 158): for prime b the bound T_k(b) ≤\n  (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤ (b − 2)·∏_{i=1}^{L−1}(b − 2i) are proved in Lean on the pinned\n  definitions; for every prime power b = p^a, T_k ≤ (b − p^⌊a/2⌋ − 1)·∏_{1≤i<k}(b − 2i) in writing. TB.3 (ours; written,\n  refereed once): for every base T_1(b) = b − ∏_{p^a∥b}(p^⌊a/2⌋ + 1), and T_k(b) ≤ 2.55·T_1(b)·∏_{1≤i<k}(b − 2i) for every\n  b ≥ 7 and 2 ≤ k ≤ L (1.871 from b = 400; 7 ≤ b ≤ 400 by exact rational computation), so #nice ≤ b^L·e^(−c·b + 1.55) for every\n  b ≥ 7. *Open:* **Conjecture T:** T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and every i ≥ 1 (hence the exact product with\n  first factor T_1(b)); verified with no counterexample at i = 1 for every b ≤ 1450, at i = 2 for every b ≤ 200, and deeper at\n  the bases of TB.3's table; not proved for any composite base that is not a prime power. The family b = 2q (q prime) at\n  level i = 1 looks the most promising first case (a judgement). Also open: the prime-power bound in Lean.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 261,
+  "old": "- **(P14) Coverage on the conjecture-3 family up to the model optimum.** For large admissible prime powers, show\n  Pr(X ∩ Y, D(n) ≥ θb) ≥ e^(−0.85b) for some θ > 0.9492 (the outside companion's 0.949); the uniform model allows every\n  θ < 0.9687 (0.9748 at rate 0.867). *First statement:* an end comparison (the paper's §10 (2e)) for end windows longer\n  than L/6. *Kill criterion:* the companion's Appendix A method cannot do it (its diagonal B⁶/N reaches 1 at L/6), so a\n  different mean-value argument is needed; if none is found, the remaining route is an occupancy large deviation inside\n  the projected core, which loses b^(σ/6) per singleton mask (`Z3/READING-EXTENSIONS.md` §5).",
+  "new": "- **(P14) Coverage on the conjecture-3 family up to the model optimum.** For large admissible prime powers, Pr(X ∩ Y,\n  D(n) ≥ θb) ≥ e^(−0.85b) for θ as large as possible; the uniform model allows every θ < 0.9687 (0.9748 at rate 0.867). *The\n  literal threshold θ > 0.9492 is met:* the outside companion's construction with its own constants gives every θ < 0.9492133,\n  and re-chosen constants every θ < 0.9492494874 (0.9509494078 at rate 0.867), conditional on the outside paper and companion\n  as read (Z3.5, T1): a gain of at most about 4·10⁻⁵, which meets the letter of the problem and not its intent. *Open (the\n  intent):* coverage toward 0.9687 needs an open statement: EC(λ̄), the end comparison (the paper's §10 (2e), (3e)) for end\n  windows of total length λ̄L, λ̄ ∈ (1/3, 1), which with injective ends gives 0.9520910 at λ̄ = 0.4 and 0.9550801 at 0.5 and\n  saturates at 0.9555150 (Z3.5, T2); beyond that the ends must collide, and under SC(J), the sparse comparison with a\n  non-product interior test, or EC for every λ̄ < 1, general-ends constructions should reach 0.968702 (a judgement; five\n  pieces missing). *Kill criterion:* route (2), a mean-value argument that uses only the ℓ² norm of the four-corner\n  coefficients, cannot pass windows of L/6 (proved); route (3), the occupancy large deviation in the projected core, stops\n  unless SC(J) (both parts) is proved; the projection step is not the obstruction (proved); where the route stops is a\n  judgement for centred memberships (`W2/P14-COVERAGE.md`).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 4,
+  "old": "resting on an outside written proof whose Sections 8 and 10 were read line by line here, one reader each)",
+  "new": "resting on an outside written proof whose Sections 8 and 10, and the estimates they call, were read line by line here, one reader per item)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 4,
+  "old": "whose pure quadratic case for cubes below half the band is proved, in astronomically large bases (EX.6); nothing is proved about existence)",
+  "new": "whose pure quadratic case for cubes below half the band is proved, in astronomically large bases (EX.6); the model problem for squares is proved with free factors on one side, the two-sided case open (EX.8); nothing is proved about existence)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 84,
+  "old": "and for every base b^L·e^(−c·b + O(1)) asymptotically (contributed, in writing, checked twice; the constant not given); the exact product bound for other composite bases is open.",
+  "new": "and for every base b^L·e^(−c·b + O(1)) asymptotically (contributed, in writing, checked twice), with the explicit form b^L·e^(−c·b + 1.55) for every b ≥ 7 and the first factor b − ∏_{p^a∥b}(p^⌊a/2⌋ + 1) (TB.3, ours; written, refereed once); the exact product bound for other composite bases (Conjecture T) holds in every count made and is open.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 84,
+  "old": "paper §8 (1); written, read once here, not refereed, not in Lean)",
+  "new": "paper §8 (1); written, read line by line here by one reader with the estimates it calls (EX.4, EX.9), not in Lean)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 114,
+  "old": "- **Computed:** exhaustive counts at b ≤ 32 cannot calibrate it.\n- **Read:** [`Z3/`](Z3/)",
+  "new": "- **Coverage on the family (Z3.5, ours; written, refereed once; conditional on the outside paper and companion as read):** the outside companion's construction gives every θ < 0.9492133 with its own constants and θ < 0.9492494874 with re-chosen ones, the letter of problem P14 and not its intent; coverage toward the model's 0.9687 needs an open end comparison for long windows ([`OPEN.md`](OPEN.md) P14).\n- **Computed:** exhaustive counts at b ≤ 32 cannot calibrate it.\n- **Read:** [`Z3/`](Z3/)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "(none)",
+  "new": "TB.3 paragraph in §1, Z3.5 paragraph before §3b, EX.8 paragraph at the end of §3b",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "W2/REFEREE-P14.md",
+  "line": 5,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-SQUARES.md",
+  "line": 5,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P14-COVERAGE.md",
+  "line": 8,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P14-COVERAGE.md",
+  "line": 5,
+  "old": "(assignment P14 of `W2/BRIEF.md`)",
+  "new": "(assignment P14 of the wave-2 brief, not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P14-COVERAGE.md",
+  "line": 6,
+  "old": "\"Paper\" = `2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md`, \"companion\" =\n`.../stronger-results/Conjecture_3_Extensions.md`",
+  "new": "\"Paper\" = `paper/Conjecture_3.md` of a local clone of `github.com/zeolite311/Nice3-proof`, \"companion\" =\n`stronger-results/Conjecture_3_Extensions.md` there",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P14-COVERAGE.md",
+  "line": 59,
+  "old": "(read, `PUBLIC/OPEN.md` line 236)",
+  "new": "(read, `OPEN.md` as it then stood)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P1-COMPOSITE.md",
+  "line": 34,
+  "old": "`PUBLIC/OPEN.md` item P1",
+  "new": "`OPEN.md` item P1",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P1-COMPOSITE.md",
+  "line": 44,
+  "old": "`../../niceness-conjectures/contrib/lumen/tail-tree/NOTES.md`",
+  "new": "`contrib/lumen/tail-tree/NOTES.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-P1C.md",
+  "line": 60,
+  "old": "`niceness-conjectures/contrib/lumen/tail-tree/NOTES.md`",
+  "new": "`contrib/lumen/tail-tree/NOTES.md`",
+  "times": 1,
+  "mech": true
+ }
+]

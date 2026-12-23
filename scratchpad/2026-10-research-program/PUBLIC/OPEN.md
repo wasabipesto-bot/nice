@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 15:33 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 15:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -174,12 +174,16 @@ Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3;
 from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2-2026-12-22.md`), P13 and P14 on 2026-12-23 from the
 readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX/`. Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P15.
 
-- **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing).** TB.1 (ours, in writing) and TB.2
-  (contributed, pull request 158): for prime b the bound T_k(b) ≤ (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤
-  (b − 2)·∏_{i=1}^{L−1}(b − 2i) are proved in Lean on the pinned definitions; for every prime power b = p^a,
-  T_k ≤ (b − p^⌊a/2⌋ − 1)·∏_{1≤i<k}(b − 2i) in writing; for every base, T_L ≤ b^L·e^(−c·b + O(1)) in writing, asymptotically.
-  *Open:* the exact product bound for composite bases that are not prime powers (it held in every count made,
-  `AGENDA/CHECK-B.md` §3); an explicit constant in the every-base bound; the prime-power bound in Lean.
+- **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing); every base with an explicit constant (in
+  writing).** TB.1 (ours, in writing) and TB.2 (contributed, pull request 158): for prime b the bound T_k(b) ≤
+  (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤ (b − 2)·∏_{i=1}^{L−1}(b − 2i) are proved in Lean on the pinned
+  definitions; for every prime power b = p^a, T_k ≤ (b − p^⌊a/2⌋ − 1)·∏_{1≤i<k}(b − 2i) in writing. TB.3 (ours; written,
+  refereed once): for every base T_1(b) = b − ∏_{p^a∥b}(p^⌊a/2⌋ + 1), and T_k(b) ≤ 2.55·T_1(b)·∏_{1≤i<k}(b − 2i) for every
+  b ≥ 7 and 2 ≤ k ≤ L (1.871 from b = 400; 7 ≤ b ≤ 400 by exact rational computation), so #nice ≤ b^L·e^(−c·b + 1.55) for every
+  b ≥ 7. *Open:* **Conjecture T:** T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and every i ≥ 1 (hence the exact product with
+  first factor T_1(b)); verified with no counterexample at i = 1 for every b ≤ 1450, at i = 2 for every b ≤ 200, and deeper at
+  the bases of TB.3's table; not proved for any composite base that is not a prime power. The family b = 2q (q prime) at
+  level i = 1 looks the most promising first case (a judgement). Also open: the prime-power bound in Lean.
 - **(P2) The tail law: answered for large prime powers.** Section 3 of the outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; written,
   checked by our referee, not in Lean; `Z3/REFEREE-P2.md`), with a one-line extension of ours (its hypothesis b − 2k ≥ b/10
   is used only for a bound that holds for all 2k ≤ b), gives T_k(b) = bᵏ·(b)₂ₖ/b²ᵏ·(1 + O(b^(−1/2))) uniformly in
@@ -224,14 +228,14 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   holds, then for every sufficiently large admissible prime power b, #nice ≥ (1 − o(1))·(b − 1)·b!/b^b·|A_b|, the uniform
   model's count. It also uses the permutation phase lemma (two independent readers, EX.2) and written statements of the
   outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`): §17 (3), (5) and the proofs of (4), (6), read line by line
-  here; §§8 and 10 read line by line by one reader each (EX.4; one repair of substance in §10, R1, which the paper's own method supplies); five estimates they call (§2's real mixing estimate, §3's offset energy bound, §4.2's use of §2 beyond its stated range, §6's equidistribution step, §7's smoothing cost) read but not re-derived; none is in Lean for prime powers. The route
+  here; §§8 and 10, and every estimate of §§2–7 on which they depend, read line by line here, one reader per item (EX.4, EX.9; one repair of substance in §10, R1, which the paper's own method supplies, the others expository); §§9, 11–16 and §17 beyond the quoted statements unread; none is in Lean for prime powers. The route
   was proposed by an outside model (AG.3). *Open:* **H1 (Lemma F′, product form):** there is b₀ such that for every admissible prime power b ≥ b₀ (b mod 5 ≠ 1, b mod 4 ≠ 3; L = ⌈b/5⌉): if φ_j (j over the digit positions of n² and n³) are functions [b] → ℂ with |φ_j| ≤ 1, and a set 𝒥 of cube positions L + i with .01L ≤ i < .99L has |𝒥| ≥ c*L and F(φ_j) ≤ η_b for j ∈ 𝒥, then |E_(n∈A_b) ∏_j φ_j(digit_j(n², n³))| ≤ e^(−Kb); here c* = 5·10⁻¹⁸, η_b = (log b)^(−1/4), F(φ) = sup_(β∈ℝ) |mean_(d<b) φ(d)e(βd)|, and any fixed K > 2.3322 suffices (EX.7, Proposition K; `EX/CONDITIONAL.md` states K > 1 + 2.2·ln 2 ≈ 2.53 and uses K = 3). Its
   quadratic special case and first statement is Lemma Q (EX.1): let τ > 0 and K > 0 be fixed; for every set S of at least
   τL middle indices in [.01L, .99L], units c_i mod b (i ∈ S) and digit factors of modulus ≤ 1 at all other positions,
   |E_(n∈A_b) ∏_(i∈S) e(c_i·d_(L+i)(n³)²/b)·∏ f_j(digit_j)| ≤ e^(−Kb) for b ≥ b₀(τ, K). H1 cannot be proved by the outside
   paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. Methods (EX.5): ℓ¹ methods cannot reach H1 as stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions): a single-digit function of flatness F has Fourier ℓ¹ mass ≥ 1/F, and quadratic phases have exactly √b; the pure case (all other factors equal to 1) below half the band is proved by an ℓ¹ method (EX.6). The sup-norm method along squares is the one published method of the right kind; it breaks for cubes at a named step (after two
   van der Corput steps the cube window is longer than n, and the alternating sum over four shifted cubes is 6rs′n + const, not
-  constant). Also open: a re-derivation of the five estimates above and second readers for §§8 and 10; effective thresholds. *Kill criteria:* a Fourier-flat product over the cube's middle digits whose
+  constant). Also open: second readers for §§2–8 and 10; effective thresholds. *Kill criteria:* a Fourier-flat product over the cube's middle digits whose
   root average is far above the model's at some base (H1 false); or a proof that every reduction to linear windows
   retains a Gowers cube of dimension ≥ 3. Files: `EX/`, `ADVISOR/2026-12-23-exist.md`.
   - *Proved toward it (EX.6; written, refereed once):* pure Lemma Q for cubes, |E_(A_b) ∏_(i∈S) e(c_i d_(L+i)(n³)²/b)| ≤ e^(−Kb)
@@ -241,6 +245,12 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   - *Open, exactly:* (O1) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L (a uniform cubic Weyl saving b^(−θL), θ > |S|/(2L), at
     moduli in (b^L, b^(2L)] would give it); (O2) arbitrary factors at Θ(L) band positions, or any factors at the gaps (the
     core of H1).
+  - *The model problem for squares (EX.8; written, refereed once):* the quadratic lemma for squares is proved with free
+    factors on one side only (above position L + O(b/log b), or below 4L/3), for b with ln b ≥ 10K + o(1) (route A); the
+    two-sided case is open. Its intended first step, open and under test: for absolute C, c > 0 and ω(b) → ∞, the
+    Fejér-weighted four-fold window average of a unimodular digit product F on ℤ/b^w over 1 ≤ r < b^ρ, 1 ≤ |s| < b^σ (slices
+    r = 0, s = 0 excluded; σ ≤ L − 1, L − ρ − κ ≥ ω(b)·b/ln b) is at most b^C·max over cyclic intervals J of length b^κ of
+    Σ_(h∈J)|F̂(h)|² + b^(−cL) (`EX/Q-SQUARES.md` §5); that it gives the two-sided case is a judgement.
   - *Relative single-digit decoupling is false on A_b,* even for a flat factor (discrepancy ≥ b^(−1/2)/2; EX.6): a proof of
     H1 has to give absolute bounds.
   - *Intermediate targets (EX.7; written, refereed once):* Route T, a bound at relative precision e^(−κL), κ > 0.0896, on the
@@ -248,12 +258,19 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     1_E at each i ∈ S). Chain: H1 (K > 2.3322) + §17 ⇒ pointwise T ⇒ integrated T; integrated T + H2 + H3 ⇒ existence at the
     model rate; pointwise T ⇒ Q_full; Lemma Q_D (K > 2.055) ⇒ Q_full; Q_full ⇒ nothing shown; S(ε) + H2 + H3 ⇒ existence
     without H1.
-- **(P14) Coverage on the conjecture-3 family up to the model optimum.** For large admissible prime powers, show
-  Pr(X ∩ Y, D(n) ≥ θb) ≥ e^(−0.85b) for some θ > 0.9492 (the outside companion's 0.949); the uniform model allows every
-  θ < 0.9687 (0.9748 at rate 0.867). *First statement:* an end comparison (the paper's §10 (2e)) for end windows longer
-  than L/6. *Kill criterion:* the companion's Appendix A method cannot do it (its diagonal B⁶/N reaches 1 at L/6), so a
-  different mean-value argument is needed; if none is found, the remaining route is an occupancy large deviation inside
-  the projected core, which loses b^(σ/6) per singleton mask (`Z3/READING-EXTENSIONS.md` §5).
+- **(P14) Coverage on the conjecture-3 family up to the model optimum.** For large admissible prime powers, Pr(X ∩ Y,
+  D(n) ≥ θb) ≥ e^(−0.85b) for θ as large as possible; the uniform model allows every θ < 0.9687 (0.9748 at rate 0.867). *The
+  literal threshold θ > 0.9492 is met:* the outside companion's construction with its own constants gives every θ < 0.9492133,
+  and re-chosen constants every θ < 0.9492494874 (0.9509494078 at rate 0.867), conditional on the outside paper and companion
+  as read (Z3.5, T1): a gain of at most about 4·10⁻⁵, which meets the letter of the problem and not its intent. *Open (the
+  intent):* coverage toward 0.9687 needs an open statement: EC(λ̄), the end comparison (the paper's §10 (2e), (3e)) for end
+  windows of total length λ̄L, λ̄ ∈ (1/3, 1), which with injective ends gives 0.9520910 at λ̄ = 0.4 and 0.9550801 at 0.5 and
+  saturates at 0.9555150 (Z3.5, T2); beyond that the ends must collide, and under SC(J), the sparse comparison with a
+  non-product interior test, or EC for every λ̄ < 1, general-ends constructions should reach 0.968702 (a judgement; five
+  pieces missing). *Kill criterion:* route (2), a mean-value argument that uses only the ℓ² norm of the four-corner
+  coefficients, cannot pass windows of L/6 (proved); route (3), the occupancy large deviation in the projected core, stops
+  unless SC(J) (both parts) is proved; the projection step is not the obstruction (proved); where the route stops is a
+  judgement for centred memberships (`W2/P14-COVERAGE.md`).
 - **(P15) The exterior with repeated labels (conjecture 1 beyond H1).** Under H1–H3 the conditional theorem gives
   Q₀ ≥ (1 − o(1))·M₀ (M₀ = (b − 1)·b!/b^b·|A_b|, M₁ = (m(m − 1)/4)·M₀), but conjecture 1 also needs Q₁ ≤ (4 − δ)·M₁, and about 87 % of
   level-one roots have one or two repeated exterior labels, which the outside paper does not count (C1.3). Two statements close

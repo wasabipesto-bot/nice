@@ -2,7 +2,7 @@
 
 Written 2026-12-23 15:37 UTC by an independent referee of this program, alone. Folder `W2/p14-ref/`. "Report" =
 `W2/P14-COVERAGE.md`; "paper", "companion", M10/M15/M16/M17 as there. Nothing in the report or `W2/p14/` was changed.
-Labels as in rule 8 of `EX/BRIEF-2.md`.
+Labels as in rule 8 of brief 2 of line EX (not published).
 
 ## Verdicts
 

@@ -1,0 +1,26 @@
+import R6Ledger
+/-! Round 6 design sketch: the package declarations the layer reuses (`#check` only; no proofs, no `sorry`). -/
+open F12S
+#check @Lumen.Address.long
+#check @Lumen.Address.Window.forbidden
+#check @Lumen.Address.Window.length
+#check @Lumen.Address.corollaryA
+#check @Lumen.Address.lemmaA
+#check @Lumen.Address.inverse
+#check @Lumen.Address.phase
+#check @Lumen.Address.shifted
+#check @Lumen.Fejer.lemmaC
+#check @Lumen.Fejer.rho
+#check @Lumen.Fejer.rho_le
+#check @Lumen.Fejer.tent
+#check @Lumen.Fejer.phase
+#check @Lumen.Projection.reduce
+#check @Lumen.Projection.reduced_phase
+#check @Lumen.Projection.den
+#check @Lumen.Projection.det_dvd
+#check @Lumen.Projection.haxis
+#check @Lumen.Projection.vaxis
+#check @WeylTop.ee
+#check @F12S.R6.trap_hasSum
+#check @F12S.R6.master
+#check @F12S.R6.c12_69_of_ledger

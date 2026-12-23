@@ -5,6 +5,95 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z3.5 Coverage on the conjecture-3 family (problem P14): the literal threshold follows from the companion's own constants; the intent needs an open end comparison (ours; written; refereed once, repairs applied; conditional on the outside paper and companion as read) (2026-12-23 15:27, referee 15:37, repairs 15:43 UTC; `W2/P14-COVERAGE.md`, `W2/p14/`, `W2/REFEREE-P14.md`, `W2/p14-ref/`)
+
+- **P14 as literally posed** (θ > 0.9492) already follows from the companion with its own constants: its construction gives
+  every θ < 0.9492133 (the 0.9492 came from a coarse grid; the referee's value, confirmed).
+- **T1** (proved with repair R1; conditional on the paper and companion as read; proof restricted to 0.3 ≤ λ < 1/3): for all
+  sufficiently large admissible prime powers, every θ < 0.9492494874 at e^(−0.85b) and every θ < 0.9509494078 at e^(−0.867b)
+  (50 digits, both readers). A gain of at most about 4·10⁻⁵: it meets the letter of the problem and not its intent, which is
+  to approach the model optimum 0.9687.
+- **Where the mean-value route stops (N1–N4):** the fourth moment (box norm) is forced for the end comparison (N1);
+  Appendix A's diagonal B⁶/N is a true lower bound for the mean square it estimates (N2); so arguments that use only the ℓ²
+  norm of the four-corner coefficients cannot pass L/6 (N3); the end comparison is false past L/2, near-trivially, because the
+  ends overlap (N4).
+- **The occupancy route (P1, Lemma M):** the projection step survives any non-product test confined to a block when a long
+  block of Fourier-flat masks remains (P1, proved), which refutes the per-mask loss clause of the old kill criterion; the route
+  needs the sparse comparison with a non-product interior test, SC(J); the outside paper's own proof of its cost bound cannot
+  give it with uncentred memberships (Lemma M, a statement about that method); with centred memberships it is open.
+- **T2** (proved with repair R8, conditional on EC(λ̄), the end comparison for windows of total length λ̄L, λ̄ ∈ (1/3, 1)):
+  coverage with injective ends to 0.9520910 at λ̄ = 0.4, 0.9550801 at 0.5, saturating at 0.9555150 from λ̄ = 0.5418693.
+- **T3 withdrawn as a theorem:** under SC(J), or EC for every λ̄ < 1, general-ends constructions should reach the model
+  optimum 0.968702 (0.974755 at rate 0.867); a judgement, with five missing pieces listed in the report.
+- **Checked by:** one referee (T1 with a repair; N1–N4, P1, Lemma M proved, wordings narrowed; T2 with a repair; T3 a gap);
+  all repairs applied by the author.
+
+## EX.9 The five estimates that the readings of §8 and §10 called without re-deriving: each correct as written (hypothesis H3; one reader per item, by re-derivation) (2026-12-23 15:39 UTC; `EX/H3-CALLED.md`, `EX/h27/`)
+
+| item | place in the outside paper | verdict | worst ratio in the small-base sanity test |
+|---|---|---|---|
+| §2's real mixing estimate and its use in the transfer | lines 77–125 | correct as written | 1.046 (mean against √(l/N)) |
+| §3's offset energy bound | lines 140–158, reused at line 238 | correct as written | 0.406 (energy against the intermediate bound) |
+| §7's smoothing cost O(E^(−2)) | line 464, with §7.4 | correct as written for E = e^(Db), D fixed | 0.667 (probability against the majorant) |
+| §4.2's use of §2 beyond its stated range | line 248 | correct; repair R4 writes the extended statement out | no test (not reachable at small b) |
+| §6's equidistribution step | line 386 | correct as written | 1.0000 (complete sums; the bound is attained) |
+
+- **Item 4:** the depth restriction in §2 serves only the conversion to integers; the continuous transfer needs only a free
+  fraction ≥ ε, and §4 does its own conversion. R4 is an expository repair. H3 need not be narrowed.
+- **The small-base tests** are sanity checks only; they cannot reach the asymptotic regime.
+- **Standing of H3 after this reading** (the report's closing paragraph): H3 consists of four statements of the outside paper,
+  §8 (1), §8 (3a), §10 (2e) and §10 (3e). For prime powers they rest on a written proof, not checked in Lean (the authors'
+  Lean development covers 2^k only). Each statement, and each estimate from §§2–7 on which they depend, has now had one
+  line-by-line reading here (parts of §§2–7 two or three). No error or gap was found; the repairs are of exposition only.
+  No reader has looked at §§9 or 11–16, or at §17 beyond the quoted statement. H3 is a carefully read written proof, not a
+  verified one.
+
+## TB.3 The tree bound for every base: the first factor exactly, and an explicit constant (ours; written; refereed once, repairs applied; not in Lean) (2026-12-23 15:00–15:23, referee 15:35, repairs 15:37 UTC; `W2/P1-COMPOSITE.md`, `W2/p1c/`, `W2/REFEREE-P1C.md`, `W2/p1c-ref/`)
+
+- **Proposition 2 (proved):** for every base b ≥ 2, T_1(b) = b − ∏_{p^a∥b}(p^⌊a/2⌋ + 1); b − 2 exactly for primes,
+  b − p^⌊a/2⌋ − 1 for prime powers (TB.1, TB.2), smaller for every other base. Equal to direct counts for every 3 ≤ b ≤ 1450
+  (the referee).
+- **Theorem 5 (proved):** T_k ≤ U_k, an explicit finite valuation sum, for every b ≥ 3 and 2 ≤ k ≤ ⌊b/2⌋; U_k ≥ T_k in exact
+  arithmetic at all 94 pairs the referee counted and at every pair the author counted; U_2 ≥ T_2 for every b ≤ 1450.
+- **Corollary 6:** T_k ≤ 2.55·T_1(b)·∏_{1≤i<k}(b − 2i) for every b ≥ 7 and 2 ≤ k ≤ L; the factor 1.871 and the exponent
+  −cb + 1.25 from b = 400; the number of nice numbers is at most b^L·e^(−cb + 1.55) for every b ≥ 7 (c = 0.0467523…). The range
+  7 ≤ b ≤ 400 rests on an exact rational computation (maximum 8738303833/3439820800 = 2.5403… at b = 42, k = 9); the rest is
+  proved.
+- **The exact obstacle (§4, proved, with the referee's corrected residues):** at every composite base that is not a prime
+  power some depth-1 survivors have both coefficients 2r₀ and 3r₀² non-invertible mod b and can keep all b children (b = 12,
+  r₀ = 3; b = 15, r₀ = 5; b = 20, r₀ = 15); the class-wise inequality fails (35 classes at i = 1 among composite b ≤ 63; at
+  i = 2 for (b, g) = (42, 7), (78, 13), (114, 19), (150, 25)), also for the valuation classes. That no class-by-class proof
+  can give the exact product is a judgement.
+- **Conjecture T (verified, not proved):** T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and i ≥ 1. No counterexample at i = 1
+  for b ≤ 1450, at i = 2 for b ≤ 200, and deeper at the bases of the report's table; the ratio at i = 1 tends to 1 (0.99817
+  at b = 1450).
+- **Checked by:** one referee, with his own programs (all items proved or verified; four repairs, applied). Not checked by
+  him: the deeper rows of the table; the step from nice numbers to the tree (read only).
+
+## EX.8 The model problem, the quadratic lemma for squares: both one-sided halves proved (ours; written; refereed once, repairs applied) (2026-12-23 15:12, referee 15:28, repairs 15:34 UTC; `EX/Q-SQUARES.md`, `EX/q3/`, `EX/REFEREE-Q3.md`, `EX/q3-ref/`)
+
+- **Theorem A (free factors above) and A′:** arbitrary bounded factors at every position ≥ p of n² (optionally also below a
+  level k₀), S anywhere in [p, 2L), p = L + O(b/log b); for n over a progression in any subinterval J of [b^(L−1), b^L),
+  |E| ≤ (b^L/|J|)(4b(√b + 1)γ^|S| + 4b^(p+1−2L)) + 2q₀b^(L−p) + 6q₀/|J|, γ a bound on the means of the flat factors.
+- **Theorem B (free factors below), B1, B2:** arbitrary factors at every position < P and factor 1 above, S ⊂ [⌈P/2⌉, P),
+  useful for P < 4L/3; the sparse form B2 reaches S anywhere below (2 − ε)L when the factors are free only on a lower range.
+- **Corollary I** carries both to I_b and A_b with b^L/|I_b| ≤ 2b^(2/3) (from b = 8: the author's constant, not re-checked by
+  the referee, whose report had b ≥ 64).
+- **Size:** e^(−Kb) once |S| ≥ (2K + o(1))·b/ln b, but only for large bases: ln b ≥ 10K + o(1) on route A (about 10¹¹ for
+  K = 2.53), ln b ≥ 20K/(1 − 3x) on route B1 when S reaches up to (1 + x)L.
+- **Not proved:** the two-sided lemma (free factors on both sides), and anything about cubes.
+- **An open statement (route 1's first lemma, restated after the referee found the diagonal terms missing):** for absolute
+  C, c > 0 and ω(b) → ∞, every prime b ≥ 3, b/6 ≤ L ≤ b/4, ρ, σ, κ ≥ 1 with σ ≤ L − 1 and L − ρ − κ ≥ ω(b)·b/ln b, and every
+  unimodular digit product F on ℤ/b^w (w = λ − μ, μ = L − σ, λ = L + ρ + 1 + κ), the Fejér-weighted four-fold window average
+  over 1 ≤ r < b^ρ, 1 ≤ |s| < b^σ (the slices r = 0, s = 0 excluded) is at most b^C·max over cyclic intervals J of length b^κ of
+  Σ_(h∈J)|F̂(h)|² + b^(−cL). Whether it holds is being tested; no outcome is recorded here. That it would give the two-sided
+  lemma is a judgement.
+- **Computation:** an exact adversarial search at b = 7, 11, 13 (27 squares configurations, 27 noise runs) finds no
+  resonance (largest squares/noise ratio 1.07); the referee reproduced the b = 7 table to six digits with an independent
+  optimiser; b = 11, 13 and the |S| = 3 rows were not re-checked.
+- **Checked by:** one referee (Theorems A, B and corollaries proved; the A_b coverage repaired; the open lemma's statement
+  repaired; three judgements relabelled); all repairs applied.
+
 ## EX.7 Routes to existence that avoid or weaken H1 (ours; written; refereed once; four claims withdrawn or corrected, repairs applied) (2026-12-23 15:14, referee 15:24, repairs 15:29 UTC; `EX/Q-ROUTES.md`, `EX/q4/`, `EX/REFEREE-Q4.md`, `EX/q4-ref/`)
 
 - **The chain that stands** (the report's §0; H2, H3 as quoted in `EX/CONDITIONAL.md`): (1) H1 with K > 2.3322 and the

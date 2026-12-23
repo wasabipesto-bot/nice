@@ -8,8 +8,8 @@ with tempfile.TemporaryDirectory(prefix="nc-lint-", dir=os.path.expanduser("~/.c
     print("skipped", [s for s in (sk or []) if any(k in str(s) for k in ("EX","W2"))])
     print("q1 staged?", (st/"EX/q1").exists(), "W2?", (st/"W2").exists())
     e=(st/"EXPERIMENTS.md").read_text()
-    print("ids", [i for i in ("C2.3","EX.6","EX.7") if f"## {i} " in e])
-    for f in ["W2/C24-ASSESSMENT.md","W2/REFEREE-C24.md","EX/Q-CUBES.md","EX/REFEREE-Q2.md","EX/Q-ROUTES.md","EX/REFEREE-Q4.md","W2/c24/PLAN.md"]:
+    print("ids", [i for i in ("EX.8","TB.3","EX.9","Z3.5") if f"## {i} " in e])
+    for f in ["EX/Q-SQUARES.md","EX/REFEREE-Q3.md","W2/P1-COMPOSITE.md","W2/REFEREE-P1C.md","EX/H3-CALLED.md","W2/P14-COVERAGE.md","W2/REFEREE-P14.md"]:
         t=(st/f).read_text()
         for p in sorted(set(re.findall(r'`([A-Za-z0-9_.~-]+/[A-Za-z0-9_./-]*)`', t))):
             q=p.split(' ')[0]

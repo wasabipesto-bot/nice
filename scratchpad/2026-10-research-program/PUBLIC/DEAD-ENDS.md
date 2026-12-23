@@ -73,6 +73,15 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   numbers, |A_b|·e^(−0.478b), is e^(0.522b) above the model. None of the reopening conditions R1–R6 of C2.1 is met (R4 only
   conditionally on H1).
 
+- [P/J] **The exact tree bound for composite bases by per-level bijection or by grouping residues (TB.3).** At every
+  composite b that is not a prime power some depth-1 survivors have both coefficients 2r₀ and 3r₀² non-invertible mod b,
+  their new square and cube digits move in proper cosets of ℤ/b, and they can keep all b children (b = 12, r₀ = 3). Grouping
+  by valuation (TB.2's device) repairs this only after a level that grows with the valuation, and in that method it can cost
+  one letter per level for ever (a judgement about the method's loss, not a proof that no grouping avoids it). The
+  class-wise inequality is false (b = 12, class r₀ ≡ 3 at the first level), so an exact proof must move slack from the good
+  classes, which per-node arguments do not provide; that no class-by-class proof can give it is a judgement. What the route
+  gives is a constant 1.29·(1 + O(1/b)) times the exact product (`W2/P1-COMPOSITE.md`).
+
 ## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
 
 | attempt | outcome | record |
@@ -185,6 +194,17 @@ its scripts).
   have all middle-third cube digits in a fixed interval of L labels. These are superseded asymptotically for prime powers
   by the outside proof; W1 remains the only explicit, every-base statement.
 
+- [P/J] **Coverage on the conjecture-3 family past the companion (Z3.5, problem P14).** The companion's construction gives
+  every θ < 0.9492133 with its own constants and θ < 0.9492495 with re-chosen ones. Past that, both routes tried need a
+  long-window comparison of the cube's middle digits jointly with an arbitrary exterior test. End comparison past L/6: the
+  fourth moment is forced and Appendix A's diagonal B⁶/N is a true lower bound for the mean square it estimates, so any
+  argument using only the ℓ² norm of the four-corner coefficients cannot pass L/6; the comparison is trivially false beyond
+  L/2, where the ends overlap. Occupancy large deviation in the projected core: the projection is not the obstruction
+  (proved); the route needs the sparse comparison with a non-product interior test, which the outside paper's own method
+  cannot give with uncentred memberships, and which is open with centred ones. Our routes fail here; this is not a proof
+  that the route is impossible. Injective ends saturate at 0.9555 even with unlimited windows; collisions in the ends are
+  needed to approach the model's 0.9687 (`W2/P14-COVERAGE.md`).
+
 ## 3b. Existence of a nice number past conjecture 3: routes closed (problem P13)
 
 - [P/M] **Lemma F′ via the outside paper's dense estimate (its Sections 11–15).** The reduction ends in ‖F‖_(U^(s+2)(ℤ/Kℤ)) of
@@ -230,6 +250,13 @@ its scripts).
 - [P] **The L² form over the torus, route R5 of EX.7.** It implies integrated Route T, but asks for a count of pairs of
   roots with equal middle histograms at relative precision e^(−0.743L), more than Route T itself (nearest earlier item:
   the torus budget e^(0.0896L) of AG.3).
+
+- [P/J] **One-sided localisation for the quadratic lemma on squares (EX.8).** Proved with free factors on one side only:
+  above position L + O(b/log b), because ⌊n²/b^p⌋ is monotone with steps 0/1; below 4L/3, because n ≡ r mod b^(P/2) makes the
+  low digits affine. Each gives saving b^(−|S|/2)·poly(b), using only the means of the flat factors; this extends to A_b.
+  Our combinations of the two need a band of about 2L/3 positions without free factors between the controlled regions,
+  because in our arguments a digit varying inside a cell costs √b of Fourier ℓ¹, the whole per-digit budget. The lemma with
+  factors free on both sides is not reached by these routes (`EX/Q-SQUARES.md`).
 
 ## 4. Conjecture 10: routes left behind on the way to the proof
 

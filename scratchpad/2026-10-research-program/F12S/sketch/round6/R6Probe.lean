@@ -31,9 +31,7 @@ open Real
 #check @Nat.factorization_prod_pow_eq_self
 #check @Nat.Coprime.gcd_mul
 #check @Int.gcd_mul_left
-#check @Real.add_pow_le_pow_mul_pow_of_sq_le_sq
 #check @intervalIntegral.integral_comp_mul_deriv
-#check @integral_mul_deriv_eq_deriv_mul
 #check @AddCircle.intervalIntegral_preimage
 #check @Real.Wallis.W
 #check @Complex.norm_exp_ofReal_mul_I
@@ -46,5 +44,4 @@ open Real
 #check @Nat.size
 #check @Real.logb_self_eq_one
 #check @Real.rpow_le_rpow_left_iff
-#check @Real.inner_le_nnorm_mul_nnorm
 #check @Real.exp_one_lt_d9
