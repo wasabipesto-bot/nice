@@ -31,7 +31,8 @@ ISSUE_REPOS = ["danstoyell/nice_numbers_research", "zeolite311/Nice3-proof", "ze
 # Repositories whose new forks are reported (a fork often comes before a submission).
 FORK_REPOS = ["danstoyell/nice_numbers_research", "zeolite311/Nice3-proof", "wasabipesto-bot/niceness-conjectures"]
 # Repository searches; a result is reported once, the first time it appears.
-SEARCHES = ["niceness conjectures", "niceness conjecture lean", "nice_numbers_research in:readme"]
+# Exact phrases only: a loose query sorted by update time returns unrelated repositories every day (seen 2026-12-23).
+SEARCHES = ['"niceness conjecture"', '"nice_numbers_research"', '"nice numbers" pandigital']
 
 
 def gh(path):
@@ -127,7 +128,7 @@ def main():
     seen = set(st["search_seen"])
     found = {}
     for q in SEARCHES:
-        d = gh("search/repositories?q=" + urllib.parse.quote(q) + "&sort=updated&order=desc&per_page=20")
+        d = gh("search/repositories?q=" + urllib.parse.quote(q) + "&per_page=30")
         if d is None or "items" not in d:
             print(f"ERROR    search {q!r} (could not be read)"); errors += 1; continue
         for x in d["items"]:

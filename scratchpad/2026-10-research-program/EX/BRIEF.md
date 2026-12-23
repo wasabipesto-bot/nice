@@ -99,3 +99,41 @@ definitions of the projection's frequency set and of S_σ from the paper (Sectio
 5. Verdict in three lines at the top: holds / holds with changes (state them) / fails; whether it is new to you; what
    remains unproved between it and existence.
 Hand back at most 200 words, verdict first.
+
+## EX-C: the conditional theorem, written out (prover; you may return a gap)
+
+State after EX-A and EX-B (read both reports first: `P/EX/CONFIGURATION.md`, `P/EX/LEMMA2-CHECK.md`): Lemma F′ is an open
+conjecture that the outside paper's dense estimate cannot prove and that exact tests at b ≤ 29 do not refute; the
+permutation phase lemma holds with changes (one checker; its repair of the application gap has no second reader).
+Nobody has written the chain "F′ implies existence" in one place. Your job is to write it, in `P/EX/CONDITIONAL.md`,
+as a proof a referee can check line by line, or to find where it breaks.
+
+**Target.** *Conditional theorem.* Assume Lemma F′ in the weakest form that the argument needs (you fix that form and
+state it in full: which products, which positions, which flatness hypothesis, uniform against which tests, which
+bound). Then for every sufficiently large admissible prime power b (b mod 5 ≠ 1, b mod 4 ≠ 3), the number of nice
+numbers in base b is at least (1 − o(1)) times the uniform model's count; in particular a nice number exists.
+Everything else may be used only if it is (a) proved in your text, (b) a statement of the outside paper cited by
+section and line with its hypotheses checked against the use (the paper's written sections are not in Lean; say which
+of them our reader read line by line and which once: `P/Z3/READING-PAPER.md` §3), or (c) the permutation lemma as
+checked in `P/EX/LEMMA2-CHECK.md`, with the checker's repair re-verified by you.
+
+**Steps to write and verify** (sources: the three answers of the outside model, `P/ADVISOR/2026-12-23-exist.astra63-1.txt`
+to `-3.txt`, the liaison's log `P/ADVISOR/2026-12-23-exist.md`; they are leads):
+1. The torus formula for the bijection indicator and the order "compare uniformly in θ, integrate, then evaluate";
+   measurability and the sizes of all error terms as absolute quantities.
+2. The decomposition of v_θ at ε = (log b)^(−1/3) into a smoothing of Bohr rank ε^(−2) and weight b^(o(1)) plus a
+   remainder of Fourier supremum at most (log b)^(−1/4), including the interpolation step for F(r) that the liaison
+   only skimmed: prove it in full, with constants.
+3. The expansion of the product over the middle positions into terms with at least τL remainder factors (dense; F′)
+   and fewer (sparse); the count of terms and why the dense total is negligible against the model count e^(−b+o(b)).
+4. The sparse terms: exactly which statement of the paper's Sections 16–17 is used, whether it covers digit factors
+   of weight b^(o(1)) uniformly in θ as written, and if not, the precise extension needed with a proof or a marked gap.
+5. The projection of the bijection indicator by the permutation lemma; the treatment of atypical alphabets and of the
+   ends and guards (EX-B's repair); the conditioning on the exterior event X and the actual unused set D.
+6. Assembly: the lower bound, with every o(1) traced to its source.
+
+**Outcome.** Either "PROVED CONDITIONALLY" with the exact hypotheses (F′ in your form; the list of the paper's written
+statements used), or "GAP" with each gap as a precise statement that would close it and your judgement of whether it
+is routine, a real lemma, or as hard as F′. Do not paper over a step: a marked gap is a good result. Verdict in five
+lines at the top. Small exact computations only as sanity checks (rules as above). Hand back at most 250 words,
+verdict first.
