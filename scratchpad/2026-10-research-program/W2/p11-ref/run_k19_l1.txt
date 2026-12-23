@@ -1,0 +1,17 @@
+Wed Dec 23 16:09:19 UTC 2026
+k j l0 a c 19 6 1 163111 198063  m s E V e0 e2 o 320 296 94720 307 1217 296 10135
+C0 C1 C2 C3 True True True True  H*: 208843 <= p/5 = 104857.4 False
+len n, n2, n3: 104858 209715 314573  sum 524288  b 524288  L 104858  in I_b: True
+D(n) = 345686  D/b = 0.65934
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 452288  5E-73s 451992  U 72000  bound 30b/m+5m+73s 72360.0 True
+Step2: rise bounds ok True  |H| 524287  bound 1005484 True  max square arc 31680 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 0 (<=12)  p-|H| 0
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [False, False, False]  projected overlaps 261295  widths [262365, 263001, 260216]  w1-2 174256
+Step4: |T1'| 0  bound (p-|H|)/2+6+36(|l1|+2)s 63942.0 True
+  lane 0  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+  lane 1  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+  lane 2  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+Step5: D 345686 <= U+1+|H|+|T1'| 596288 True  <= (p+|H|)/2+U+7+36(..)s 660230.0 True  <= stated final 921304.2 True  (final/b = 1.757 )
+nice -n 19 timeout 500 python3 -I refcheck.py 19 6 1 56 180 68 180  1.08s user 0.01s system 99% cpu 1.102 total

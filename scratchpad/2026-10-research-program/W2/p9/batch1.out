@@ -1,0 +1,101 @@
+== k=26 u=0
+# k=26 j=6 gam=3 Gam=-3 m=960 s=13342 E=12808320 V=-15693 o=613450 J=1 e0=-33735 e2=13344 lam=(-2, 1, 1) L=13421773 a=20878311 c=20878310 d=40293435
+b 67108864 p 67108863 m 960 s 13342 E 12808320 L 13421773
+used T0 12448086 T1 12568164 T2 12688242 S0 12648216 S1 12728268 total 63080976 (0.93998 b)
+distinct T0 12448086 T1 12568164 T2 12688242 S0 12648216 S1 12728268
+G 46843543 G/b 0.698023 G/used 0.742594
+structural_exterior |S0+S1+T0+T2| 44187246 /b 0.658441  (of 50512812 used positions: 0.874773)
+exterior_conj3 used_positions 49922375 distinct 43729524 /b 0.651621 /(b-L) 0.814526
+middle_conj3 used_positions 13158601 (of L = 13421773) distinct 12934804 ; with a digit of the exterior set 9909827 (0.753106 of used middle positions)
+search grid 60 window 0: best G 54659532 (0.814490 b) at shift a 16/60 c 43/60 ; best structural exterior 46408831 (0.691545 b) with G 54051574 (0.805431 b) at a 28/60 c 31/60
+== k=26 u=1
+# k=26 j=6 gam=3 Gam=-3 m=960 s=13343 E=12809280 V=-16653 o=612490 J=1 e0=-36615 e2=13344 lam=(-2, 1, 1) L=13421773 a=20878311 c=20878312 d=50644150
+b 67108864 p 67108863 m 960 s 13343 E 12809280 L 13421773
+used T0 12449019 T1 12569106 T2 12689193 S0 12649164 S1 12729222 total 63085704 (0.94005 b)
+distinct T0 12449019 T1 12569106 T2 12689193 S0 12649164 S1 12729222
+G 47290427 G/b 0.704682 G/used 0.749622
+structural_exterior |S0+S1+T0+T2| 43675713 /b 0.650819  (of 50516598 used positions: 0.864581)
+exterior_conj3 used_positions 49927085 distinct 43315979 /b 0.645458 /(b-L) 0.806823
+middle_conj3 used_positions 13158619 (of L = 13421773) distinct 12976665 ; with a digit of the exterior set 9140963 (0.694675 of used middle positions)
+search grid 60 window 0: best G 52503460 (0.782363 b) at shift a 4/60 c 4/60 ; best structural exterior 46049738 (0.686195 b) with G 46856781 (0.698220 b) at a 28/60 c 31/60
+== k=26 u=2
+# k=26 j=6 gam=3 Gam=-3 m=960 s=13344 E=12810240 V=-17613 o=611530 J=1 e0=-39495 e2=13344 lam=(-2, 1, 1) L=13421773 a=20878311 c=20878311 d=61609268
+b 67108864 p 67108863 m 960 s 13344 E 12810240 L 13421773
+used T0 12449952 T1 12570048 T2 12690144 S0 12650112 S1 12730176 total 63090432 (0.94012 b)
+distinct T0 12449952 T1 12570048 T2 12690144 S0 12650112 S1 12730176
+G 45620677 G/b 0.679801 G/used 0.723100
+structural_exterior |S0+S1+T0+T2| 43247436 /b 0.644437  (of 50520384 used positions: 0.856039)
+exterior_conj3 used_positions 49931795 distinct 42871343 /b 0.638833 /(b-L) 0.798541
+middle_conj3 used_positions 13158637 (of L = 13421773) distinct 12956544 ; with a digit of the exterior set 10321028 (0.784354 of used middle positions)
+search grid 60 window 0: best G 52576915 (0.783457 b) at shift a 15/60 c 39/60 ; best structural exterior 46100933 (0.686957 b) with G 51555469 (0.768236 b) at a 34/60 c 59/60
+== k=26 u=3
+# k=26 j=6 gam=3 Gam=-3 m=960 s=13345 E=12811200 V=-18573 o=610570 J=1 e0=-42366 e2=13353 lam=(-2, 1, 1) L=13421773 a=20878311 c=20878310 d=6079923
+b 67108864 p 67108863 m 960 s 13345 E 12811200 L 13421773
+used T0 12450885 T1 12570990 T2 12691095 S0 12651060 S1 12731130 total 63095160 (0.94019 b)
+distinct T0 12450885 T1 12570990 T2 12691095 S0 12651060 S1 12731130
+G 47689331 G/b 0.710626 G/used 0.755832
+structural_exterior |S0+S1+T0+T2| 42883990 /b 0.639021  (of 50524170 used positions: 0.848782)
+exterior_conj3 used_positions 49936505 distinct 42661457 /b 0.635705 /(b-L) 0.794632
+middle_conj3 used_positions 13158655 (of L = 13421773) distinct 12868174 ; with a digit of the exterior set 8003898 (0.608261 of used middle positions)
+search grid 60 window 0: best G 51935446 (0.773898 b) at shift a 24/60 c 24/60 ; best structural exterior 46148960 (0.687673 b) with G 50813249 (0.757176 b) at a 3/60 c 43/60
+== k=26 u=4
+# k=26 j=6 gam=3 Gam=-3 m=960 s=13346 E=12812160 V=-19533 o=609610 J=1 e0=-45246 e2=13353 lam=(-2, 1, 1) L=13421773 a=20878311 c=20878312 d=18273838
+b 67108864 p 67108863 m 960 s 13346 E 12812160 L 13421773
+used T0 12451818 T1 12571932 T2 12692046 S0 12652008 S1 12732084 total 63099888 (0.94026 b)
+distinct T0 12451818 T1 12571932 T2 12692046 S0 12652008 S1 12732084
+G 47718972 G/b 0.711068 G/used 0.756245
+structural_exterior |S0+S1+T0+T2| 42775279 /b 0.637401  (of 50527956 used positions: 0.846567)
+exterior_conj3 used_positions 49941215 distinct 42569638 /b 0.634337 /(b-L) 0.792921
+middle_conj3 used_positions 13158673 (of L = 13421773) distinct 13069083 ; with a digit of the exterior set 7950928 (0.604235 of used middle positions)
+search grid 60 window 0: best G 52413331 (0.781019 b) at shift a 28/60 c 11/60 ; best structural exterior 46088165 (0.686767 b) with G 49125994 (0.732034 b) at a 4/60 c 4/60
+== k=26 u=5
+# k=26 j=6 gam=3 Gam=-3 m=960 s=13347 E=12813120 V=-20493 o=608650 J=1 e0=-48126 e2=13353 lam=(-2, 1, 1) L=13421773 a=20878311 c=20878311 d=31082156
+b 67108864 p 67108863 m 960 s 13347 E 12813120 L 13421773
+used T0 12452751 T1 12572874 T2 12692997 S0 12652956 S1 12733038 total 63104616 (0.94033 b)
+distinct T0 12452751 T1 12572874 T2 12692997 S0 12652956 S1 12733038
+G 46149579 G/b 0.687682 G/used 0.731319
+structural_exterior |S0+S1+T0+T2| 43272816 /b 0.644815  (of 50531742 used positions: 0.856349)
+exterior_conj3 used_positions 49945925 distinct 42922152 /b 0.639590 /(b-L) 0.799487
+middle_conj3 used_positions 13158691 (of L = 13421773) distinct 12832058 ; with a digit of the exterior set 9827628 (0.746855 of used middle positions)
+search grid 60 window 0: best G 50051433 (0.745824 b) at shift a 36/60 c 21/60 ; best structural exterior 45623050 (0.679836 b) with G 47874181 (0.713381 b) at a 55/60 c 59/60
+== k=26 u=6
+# k=26 j=6 gam=3 Gam=-3 m=960 s=13348 E=12814080 V=-21453 o=607690 J=1 e0=-51006 e2=13353 lam=(-2, 1, 1) L=13421773 a=20878311 c=20878310 d=44504874
+b 67108864 p 67108863 m 960 s 13348 E 12814080 L 13421773
+used T0 12453684 T1 12573816 T2 12693948 S0 12653904 S1 12733992 total 63109344 (0.94040 b)
+distinct T0 12453684 T1 12573816 T2 12693948 S0 12653904 S1 12733992
+G 48425371 G/b 0.721594 G/used 0.767325
+structural_exterior |S0+S1+T0+T2| 43709428 /b 0.651321  (of 50535528 used positions: 0.864925)
+exterior_conj3 used_positions 49950635 distinct 43400047 /b 0.646711 /(b-L) 0.808389
+middle_conj3 used_positions 13158709 (of L = 13421773) distinct 12995625 ; with a digit of the exterior set 8070285 (0.613304 of used middle positions)
+search grid 60 window 0: best G 51514882 (0.767632 b) at shift a 12/60 c 51/60 ; best structural exterior 45263673 (0.674481 b) with G 48823399 (0.727525 b) at a 55/60 c 19/60
+== k=26 u=7
+# k=26 j=6 gam=3 Gam=-3 m=960 s=13349 E=12815040 V=-22413 o=606730 J=1 e0=-53886 e2=13353 lam=(-2, 1, 1) L=13421773 a=20878311 c=20878312 d=58541989
+b 67108864 p 67108863 m 960 s 13349 E 12815040 L 13421773
+used T0 12454617 T1 12574758 T2 12694899 S0 12654852 S1 12734946 total 63114072 (0.94047 b)
+distinct T0 12454617 T1 12574758 T2 12694899 S0 12654852 S1 12734946
+G 46912088 G/b 0.699045 G/used 0.743290
+structural_exterior |S0+S1+T0+T2| 44093602 /b 0.657046  (of 50539314 used positions: 0.872461)
+exterior_conj3 used_positions 49955345 distinct 43669141 /b 0.650721 /(b-L) 0.813401
+middle_conj3 used_positions 13158727 (of L = 13421773) distinct 12989953 ; with a digit of the exterior set 9848194 (0.748415 of used middle positions)
+search grid 60 window 0: best G 50227808 (0.748453 b) at shift a 57/60 c 19/60 ; best structural exterior 44925326 (0.669440 b) with G 49543250 (0.738252 b) at a 35/60 c 19/60
+== k=26 u=8
+# k=26 j=6 gam=3 Gam=-3 m=960 s=13350 E=12816000 V=-23373 o=605770 J=1 e0=-56766 e2=13353 lam=(-2, 1, 1) L=13421773 a=20878311 c=20878311 d=6084644
+b 67108864 p 67108863 m 960 s 13350 E 12816000 L 13421773
+used T0 12455550 T1 12575700 T2 12695850 S0 12655800 S1 12735900 total 63118800 (0.94054 b)
+distinct T0 12455550 T1 12575700 T2 12695850 S0 12655800 S1 12735900
+G 47848670 G/b 0.713001 G/used 0.758073
+structural_exterior |S0+S1+T0+T2| 44439587 /b 0.662201  (of 50543100 used positions: 0.879241)
+exterior_conj3 used_positions 49960055 distinct 44005040 /b 0.655726 /(b-L) 0.819658
+middle_conj3 used_positions 13158745 (of L = 13421773) distinct 12881707 ; with a digit of the exterior set 9211540 (0.700032 of used middle positions)
+search grid 60 window 0: best G 50070624 (0.746110 b) at shift a 54/60 c 42/60 ; best structural exterior 44598544 (0.664570 b) with G 47953091 (0.714557 b) at a 15/60 c 39/60
+== k=26 u=9
+# k=26 j=6 gam=3 Gam=-3 m=960 s=13351 E=12816960 V=-24333 o=604810 J=1 e0=-59646 e2=13353 lam=(-2, 1, 1) L=13421773 a=20878311 c=20878310 d=21350562
+b 67108864 p 67108863 m 960 s 13351 E 12816960 L 13421773
+used T0 12456483 T1 12576642 T2 12696801 S0 12656748 S1 12736854 total 63123528 (0.94061 b)
+distinct T0 12456483 T1 12576642 T2 12696801 S0 12656748 S1 12736854
+G 48544335 G/b 0.723367 G/used 0.769037
+structural_exterior |S0+S1+T0+T2| 44489813 /b 0.662950  (of 50546886 used positions: 0.880169)
+exterior_conj3 used_positions 49964765 distinct 44085284 /b 0.656922 /(b-L) 0.821152
+middle_conj3 used_positions 13158763 (of L = 13421773) distinct 12969372 ; with a digit of the exterior set 8600109 (0.653565 of used middle positions)
+search grid 60 window 0: best G 50666837 (0.754995 b) at shift a 39/60 c 19/60 ; best structural exterior 44725367 (0.666460 b) with G 49594688 (0.739018 b) at a 28/60 c 23/60
+DONE

@@ -1,0 +1,5 @@
+RUN b=53 k=3 restr=a mode=r cfg=0 res=0 sweeps=40 value=2.695115e-02 S=4,5,6 c=1,1,1
+RUN b=53 k=3 restr=a mode=r cfg=0 res=1 sweeps=40 value=2.687254e-02 S=4,5,6 c=1,1,1
+RUN b=53 k=3 restr=a mode=r cfg=0 res=2 sweeps=40 value=2.670335e-02 S=4,5,6 c=1,1,1
+RUN b=53 k=3 restr=a mode=r cfg=1 res=0 sweeps=40 value=2.681378e-02 S=4,5,6 c=31,3,45
+RUN b=53 k=3 restr=a mode=r cfg=1 res=1 sweeps=40 value=2.692117e-02 S=4,5,6 c=31,3,45

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 15:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 16:29 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -203,22 +203,38 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   matching upper bound. The table it rested on was a model's output and was wrong off the canonical member: no
   member attains 13/15. The corrected question (three-lane members: ideal packing 0.90, disjoint exterior families) is
   answered here for odd k (C6B.1, C6B.2, `C6B/`); Lean for it and the even exponents are P8 and P9.
-- **(P6) No further congruence.** For every admissible b ≥ b₀: an integer weighting w of the labels for which
-  Σ_{digits of n², n³} w(d) is constant modulo some M on a class of A_b is of the form α + β·d with (b − 1)β ≡ 0;
-  exact verification at 12 ≤ b ≤ 32.
+- **(P6) No further congruence.** For every admissible b ≥ b₀ and every root class C of A_b (n ≡ r mod b − 1): an integer
+  weighting w of the labels for which Σ_{digits of n², n³} w(d) is constant modulo some M on C is of the form α + β·d with
+  (b − 1)β ≡ 0. *Verified (BX.6; refereed once, recomputed independently):* every admissible 12 ≤ b ≤ 100 and every root class
+  (54 bases, 191 classes); false below 12 (the classes are too small). *Proved (Theorem D):* for every admissible b ≥ 12 the digit
+  sum carries no congruence beyond mod b − 1, so P6 is equivalent to the balanced part Λ_0 ⊆ Λ_C. *Open:* the balanced part for
+  every large base; it follows from two statements (the referee's implication, for b ≥ max(b₀, b₁, 7,961)): **TC′** for every
+  B ≥ B₀, the template vectors of polynomials with coefficients in {0, 1, 2}, degree ≤ B/600, all square and cube coefficients
+  ≤ B, together with Λ_0 ∩ Z^[0,8], span Λ_0 ∩ Z^[0,B]; and **S8** for every admissible b ≥ b₁ and every root class C,
+  Λ_0 ∩ Z^[0,8] ⊆ Λ_C (`W2/P6-CONGRUENCE.md` §5).
 - **(P7) Conjecture 1, rigidity sharp.** In Lean: C1.2 with the cutoffs L − 1 and 2L − 2 for every b ≥ 15 with 5 ∤ b
   (written by the referees of pull request 148, not formalised), and the list of bases where one more digit fails.
 - **(P8) Designed roots in Lean.** Theorems A1 and A2 of `C6B/` (C6B.1, C6B.2: for odd k, explicit roots in base 2^k with
   D(n) ≥ 9b/10 − 311·b^(2/3), and with at least 4b/5 − 281·b^(2/3) distinct exterior digits) in Lean, on the existing
   packages `F6A/` and `F6X/` (the lane calculus of `C6A/` is there for the bound 3b/4). *Done:* the two theorems in Lean,
   with the pinned D(n) of `F6A/conj6a/Check.lean`.
-- **(P9) Designed roots, even exponents.** The same two statements for even k (not treated in `C6B/`), or a reason they fail.
+- **(P9) Designed roots, even exponents.** The statements of C6B.1 and C6B.2 for even k. *Proved (C6B.4; written, refereed
+  once):* for k ≡ 0 (mod 4) both are void (I_b = ∅); for k ≡ 2 (mod 4), 3 | p forces the block slopes of a non-drifting block
+  to be congruent mod 3, so C6B's members (slopes (−1, 0, 1), (1, −4, 3)) do not exist in the skeleton u = 1 − Xˢ, and in
+  three-lane full-reset members with gcd(m/3, p) = 1 and |e₀ − e₂| < 3sm the two outer thirds cannot both have slope ±1.
+  *Open:* any positive construction for even k; for even k nothing positive is proved. A substitute member (slopes
+  (−2, 1, 1)) has exact digit formulas at k = 14, 18, 22 (two programs) and 26 (one), D = 0.817466·b at k = 26 for the code's
+  T-rule; a proof needs the parameter, extents, count and sweep lemmas listed in `W2/P9-EVEN.md` §5.
 - **(P10) The remainder of W.1.** An exact per-word counter for two affine forms in 2^(O(k))·poly(log H) per block (exact counts
   of one prescribed word on Θ(b) upper-middle positions), or a reduction showing that it encodes the product sum of W.2
   (`WALL/THEOREM-1.md`, `WALL/THEOREM-3.md`).
-- **(P11) Designed roots, the ceiling.** The ceiling 0.90 of the two-breakpoint reset skeleton as a theorem (the weak step of
-  `AGENDA/LINE-A-STEP1.md` §2.3), or a cap below 1 for every reset geometry whose lanes have length ≤ p^(1/2−ε). Known for
-  macroscopic lanes: W.3.
+- **(P11) Designed roots, the ceiling.** *Proved (C6B.3; the referee's sentence):* "On one slice of the two-breakpoint
+  skeleton (C6B's three-lane members: q = 3, γ = 6, odd k, any block slopes and phases) a written proof, refereed once and not
+  in Lean, gives D(n) ≤ 9b/10 + O((1 + |ℓ₀|)b/m + m²), so the ceiling 9/10 holds there whenever m → ∞, m²/b → 0 and ℓ₀/m → 0,
+  and Theorem A2 is sharp to O(b^(2/3))." *Open:* the ceiling for the rest of the two-breakpoint family (other q, γ, j₀,
+  larger or opposite-sign steps), and any cap below 1 for every reset geometry whose lanes have length ≤ p^(1/2−ε); the
+  hull-and-density bookkeeping of that proof provably gives no cap below 1 at one other point of the family's model (outer
+  lane steps 3s/2; Proposition 2 of `W2/P11-CEILING.md`), so the column shapes are needed. Known for macroscopic lanes: W.3.
 - **(P12) The moment barrier, its open part.** The true exponent of M(b, 2⌊(b−1)/5⌋) between 0.312 and 0.85 (MB.1); whether
   M(b, 4) stays above a constant; the same problem with the real constraints (nonzero leading digits, the digit-sum class,
   two words) and with the proved coarse block laws added; Lean for MB.1 (`MB/`).
@@ -242,17 +258,29 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     for every S ⊆ [0, L) with 2(Kb + 1)/ln(b/2) ≤ |S| ≤ (1/2 − 2ε)L and all units c_i, for b ≥ b₀(ε, K); also with arbitrary
     factors at the lowest and top positions, trivial gaps and fewer than (Δ/2 − ε)L heavy band factors. b₀ is astronomically
     large (about 10^150 for K = 3, |S| ≤ L/4, from the written chain).
-  - *Open, exactly:* (O1) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L (a uniform cubic Weyl saving b^(−θL), θ > |S|/(2L), at
-    moduli in (b^L, b^(2L)] would give it); (O2) arbitrary factors at Θ(L) band positions, or any factors at the gaps (the
+  - *Open, exactly:* (O1) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L (a cubic Weyl saving at the high levels would give it: θ(x) > min(x, s) − s/2
+    at levels x ≥ 1/4 + s/2 − η, statement W′ of EX.11; the uniform form W(θ) over all classes and levels is false for θ > 1/3,
+    and with the known exponents no positional bookkeeping goes past |S| < L/2, EX.11); (O2) arbitrary factors at Θ(L) band positions, or any factors at the gaps (the
     core of H1).
-  - *The model problem for squares (EX.8; written, refereed once):* the quadratic lemma for squares is proved with free
-    factors on one side only (above position L + O(b/log b), or below 4L/3), for b with ln b ≥ 10K + o(1) (route A); the
-    two-sided case is open. Its intended first step, open and under test: for absolute C, c > 0 and ω(b) → ∞, the
+  - *Route 3 for cubes (EX.10; written, refereed once):* after two van der Corput steps the twisted box is a box norm on
+    linear boxes, and what remains is a box-local Lemma Q against arbitrary rank-one twists (it implies Lemma Q's estimate
+    there; the converse is not shown); the first lemma proposed for this route is false for windows longer than n.
+  - *The model problem for squares (EX.8, EX.12; written, refereed once):* the quadratic lemma for squares is proved with free
+    factors on one side (above position L + O(b/log b), or below 4L/3), and, in the referee's words for EX.12, "for large
+    primes b, products of digit factors of n² over n in I_b or A_b are at most e^(−Kb) whenever (4K + o(1))b/ln b positions
+    carrying quadratic phases e(c·d²/b) lie in [L + εL, 1.2L − O(Kb/ln b)), with arbitrary factors of modulus ≤ 1 at all
+    other positions": a first two-sided case, from a base-explicit form of the Mauduit–Rivat double van der Corput bound on
+    windows of length at most about L/5; nothing for cubes. Open: S in [1.2L, 2L − εL) with both sides free, and the four-fold
+    window lemma on longer windows: for absolute C, c > 0 and ω(b) → ∞, the
     Fejér-weighted four-fold window average of a unimodular digit product F on ℤ/b^w over 1 ≤ r < b^ρ, 1 ≤ |s| < b^σ (slices
     r = 0, s = 0 excluded; σ ≤ L − 1, L − ρ − κ ≥ ω(b)·b/ln b) is at most b^C·max over cyclic intervals J of length b^κ of
-    Σ_(h∈J)|F̂(h)|² + b^(−cL) (`EX/Q-SQUARES.md` §5); that it gives the two-sided case is a judgement.
+    Σ_(h∈J)|F̂(h)|² + b^(−cL) (`EX/Q-SQUARES.md` §5; proved for ρ, σ, κ ≤ L/25, EX.12); that it gives the two-sided case is a
+    judgement.
   - *Relative single-digit decoupling is false on A_b,* even for a flat factor (discrepancy ≥ b^(−1/2)/2; EX.6): a proof of
     H1 has to give absolute bounds.
+  - *A small-base test (EX.13; computation, the rerun not refereed):* at b = 29, 37, 53 and one to three flat positions the best
+    single-digit products found stay below H1's product of flatness values in every cell; it is no evidence at the bases H1
+    speaks about.
   - *Intermediate targets (EX.7; written, refereed once):* Route T, a bound at relative precision e^(−κL), κ > 0.0896, on the
     comparison error of the full middle product (a function of the middle histogram), and Lemma Q_D (Lemma Q with a mask
     1_E at each i ∈ S). Chain: H1 (K > 2.3322) + §17 ⇒ pointwise T ⇒ integrated T; integrated T + H2 + H3 ⇒ existence at the

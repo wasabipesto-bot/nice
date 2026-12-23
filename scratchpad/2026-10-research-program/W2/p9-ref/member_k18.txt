@@ -1,0 +1,7 @@
+k=18 j=2 m=60 s=225 E=13500 V=-393 o=38926 e0=-954 e2=225 lam=(-2, 1, 1) L=52429 a=81555 c=99030 d=132365 c*=1782
+  anchor check: (a+c+d - (V^2/3 - 3s - 1)) mod p = 0
+  injectivity side conditions (report 4.2): V <= -s-2m-6: True; e0+3m <= -2s: True; -(e0+e2)-6m >= s: True
+  len(n)=52429 L=52429 len(n^2)=104858 len(n^3)=157286 sum=262144 b=262144 n_in_I_b=True  (0.3s)
+  Lemma P: 676+451 prefixes compared with exact A^3 mod p^3, A^2 mod p^2: mismatches 0
+  used positions cube 28350 square 22950; formula (Lemma 5 + P) mismatches 0; orbit (Lemma 4) mismatches 0
+  D=70130 D/b=0.267525  exterior distinct=67787 ext/b=0.258587  G=51300 G/b=0.195694 G/used=1.000000  families [7425, 9450, 11475, 10800, 12150]  (0.3s)

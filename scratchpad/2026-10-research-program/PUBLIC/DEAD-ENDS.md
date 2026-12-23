@@ -82,6 +82,13 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   classes, which per-node arguments do not provide; that no class-by-class proof can give it is a judgement. What the route
   gives is a constant 1.29·(1 + O(1/b)) times the exact product (`W2/P1-COMPOSITE.md`).
 
+- [P/V] **Explicit roots with digits at separated scales for P6's balanced part (BX.6).** If every digit of n², n³ is a single
+  monomial coefficient (separated, carry-free), the labels are a_s², 2a_s a_t, a_s³, 3a_s² a_t or 6a_s a_t a_u, never a prime ≥ 5,
+  so such roots span no vector touching a prime label [P]; families with free digits at separated scales are
+  permutation-symmetric and span about half the rank (measured at every admissible b in 82–160) [V]; 0/1 templates never show
+  a label ≡ 2 (mod 3) [P]. What survives: templates with coefficients up to 2 (labels 9–81 covered by degree 8) and the open
+  statements TC′ and S8 (`OPEN.md` P6; `W2/P6-CONGRUENCE.md` §5).
+
 ## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
 
 | attempt | outcome | record |
@@ -99,6 +106,23 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
 For the **existence form** of conjecture 6: the written proof's method stops at θ < 0.6386; the Lean route of `PUSH24/E/edge/` reaches 0.6405 (its limit is 0.64053). Contributed written proofs (C6E.1, C6E.2) reach every θ < 0.7793 by other routes, for all sufficiently large b (threshold not evaluated). An outside written proof reaches 0.95 for large admissible prime powers by counting roots whose two middle end windows are injective into the leftover alphabet (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; existence only). Prescribing all but two of
 the root's digits measures 0.659·b–0.663·b at bases 49–85, but the equidistribution argument needs the free part
 of the root to be longer than the prescribed part, so that is not proved (`C6/NOTES.md`, `FINDINGS.md`).
+
+- [P/J] **Hull–density bookkeeping for the 0.90 ceiling of the two-breakpoint skeleton (C6B.3, problem P11).** Bounding the
+  union by the hulls of four families plus half the free space for a third whose columns are ≥ 2s apart proves 9/10 exactly
+  on the three-lane slice and wherever two thirds are hull-tight; it gives 0.2 + 0.2σ₁ + 0.6/σ₁ > 0.9 in the model of q-odd
+  members (for q ≠ 3 via the record's lane calculus, checked by computation, not proved) with outer steps summing to σ₁·s > 2s,
+  and at σ = (3/2, 3/2, 3) a configuration with identical hulls, counts and local densities (adjacent arcs) covers everything
+  (Proposition 2, a statement about the hull–density model). Whether real members with these data exist has not been
+  checked. The rest of the family needs the shapes of the columns, not their densities (`W2/P11-CEILING.md`).
+- [P/J] **Even k, designed exteriors (C6B.4, problem P9, A1).** For k ≡ 2 (mod 4), 3 | p forces every block slope ≡ J (mod 3)
+  in all three cube thirds and, in three-lane full-reset members with gcd(m/3, p) = 1 and |e₀ − e₂| < 3sm, the two outer slopes
+  to differ (Theorem N); so there the outer thirds cannot both be dense (without the last condition a member with slopes
+  (1, −2, 1) exists), and the tiling of the exterior by four dense families that proves C6B.2 does not exist. Model ceiling of
+  the three-lane family: about 11/15 of b (a judgement); search-aid values 0.69–0.71·b at k = 26, 30.
+- [J] **Even k, designed roots, 9/10 (C6B.4, P9, A2).** C6B's members do not exist for even k (Theorem N); the substitute with
+  slopes (−2, 1, 1) and a half-density outer third has the same ideal 0.90 and exact digit formulas (k ≤ 26: D = 0.8175·b at
+  k = 26), but its anchor V²/3 − 3s − 1 is an uncontrolled residue mod p/3; hitting the layout needs a sweep over s costing
+  about m³/60, so the expected error is O(b^(3/4)), not O(b^(2/3)). Not proved (`W2/P9-EVEN.md`).
 
 ## 3. Conjecture 12: a proof for every base from two lemmas about single digits
 
@@ -257,6 +281,19 @@ its scripts).
   Our combinations of the two need a band of about 2L/3 positions without free factors between the controlled regions,
   because in our arguments a digit varying inside a cell costs √b of Fourier ℓ¹, the whole per-digit budget. The lemma with
   factors free on both sides is not reached by these routes (`EX/Q-SQUARES.md`).
+
+- [P/J] **Route 3 for Lemma Q on cubes: the twisted box (EX.10).** Proved: with shifts r < b^ρ and s·b^µ,
+  |E T| ≤ (E_(n₀)‖F_(n₀)‖_□⁴)^(1/4) + edge, a box norm on the linear boxes n₀ + r + s·b^µ; the "twist" is the exact second
+  difference 6nrs + 3r²s + 3rs²b^µ; so what remains is a box-local Lemma Q against arbitrary rank-one twists χ(r)ψ(s), which
+  implies Lemma Q's estimate (converse not shown). On cube positions [µ, 2µ) each row is a digit word along
+  ⌊m₁³/b^µ⌋ + 3m₁²t (route 2's two-slope relation). The first lemma proposed for the route (EX.5, a bound by min ‖ĝ_i‖_∞) is
+  false whenever the window is longer than n. Judgement, not proved: nothing is left for degree lowering; Weyl sums along the
+  curve m₁ ↦ (⌊m₁³/b^µ⌋, 3m₁²) were not ruled out (nearest earlier item: the transfer of the squares method, EX.5).
+- [P] **The uniform cubic Weyl hypothesis W(θ) past 1/3 (EX.11), refuted.** W(θ) as written in `EX/Q-CUBES.md` §6 (one θ for
+  every class mod b − 1 and every level b^L < q ≤ b^(2L)), and its A_b form, are false for θ > 1/3: at σ ≡ 0 (mod 3) the sum
+  has its main term q^(−1/3). What survives: the level-weighted form the implication to Lemma Q uses, W(θ) at levels
+  x ≥ θ + 1/4 − η, and W′; with the known exponents no positional bookkeeping goes past |S| < L/2 (nearest earlier item: EX.6,
+  O1).
 
 ## 4. Conjecture 10: routes left behind on the way to the proof
 

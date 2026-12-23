@@ -1,0 +1,7 @@
+T4 b=3 lam=2: worst |sum|^2 / (N + 2(N/q+1)(N+q(1+ln q))) = 0.3752
+T4 b=3 lam=3: worst |sum|^2 / (N + 2(N/q+1)(N+q(1+ln q))) = 0.4507
+T4 b=3 lam=4: worst |sum|^2 / (N + 2(N/q+1)(N+q(1+ln q))) = 0.4825
+T4 b=5 lam=2: worst |sum|^2 / (N + 2(N/q+1)(N+q(1+ln q))) = 0.4224
+T4 b=5 lam=3: worst |sum|^2 / (N + 2(N/q+1)(N+q(1+ln q))) = 0.4820
+T4 b=7 lam=2: worst |sum|^2 / (N + 2(N/q+1)(N+q(1+ln q))) = 0.4395
+T4 WORST 0.4825 (b=3 a=27 beta=0 N=242)

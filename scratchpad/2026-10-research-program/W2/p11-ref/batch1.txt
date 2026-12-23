@@ -1,0 +1,162 @@
+Wed Dec 23 16:09:47 UTC 2026
+=== 19 6 2 56 180 68 180
+k j l0 a c 19 6 2 163111 198063  m s E V e0 e2 o 320 296 94720 307 1217 296 10135
+C0 C1 C2 C3 True True True True  H*: 209435 <= p/5 = 104857.4 False
+len n, n2, n3: 104858 209715 314573  sum 524288  b 524288  L 104858  in I_b: True
+D(n) = 340829  D/b = 0.65008
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 452288  5E-73s 451992  U 72000  bound 30b/m+5m+73s 72360.0 True
+Step2: rise bounds ok True  |H| 524287  bound 1007260 True  max square arc 31680 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 0 (<=12)  p-|H| 0
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [False, False, False]  projected overlaps 263065  widths [262955, 263591, 260806]  w1-2 174256
+Step4: |T1'| 0  bound (p-|H|)/2+6+36(|l1|+2)s 85254.0 True
+  lane 0  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+  lane 1  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+  lane 2  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+Step5: D 340829 <= U+1+|H|+|T1'| 596288 True  <= (p+|H|)/2+U+7+36(..)s 681542.0 True  <= stated final 943504.2 True  (final/b = 1.8 )
+=== 19 6 -3 56 180 68 180
+k j l0 a c 19 6 -3 163111 198063  m s E V e0 e2 o 320 296 94720 307 1217 296 10135
+C0 C1 C2 C3 True True True True  H*: 208843 <= p/5 = 104857.4 False
+len n, n2, n3: 104858 209715 314573  sum 524288  b 524288  L 104858  in I_b: True
+D(n) = 346289  D/b = 0.66049
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 452288  5E-73s 451992  U 72000  bound 30b/m+5m+73s 72360.0 True
+Step2: rise bounds ok True  |H| 524287  bound 1005484 True  max square arc 31680 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 0 (<=12)  p-|H| 0
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [False, False, False]  projected overlaps 261295  widths [262365, 263001, 260216]  w1-2 174256
+Step4: |T1'| 0  bound (p-|H|)/2+6+36(|l1|+2)s 63942.0 True
+  lane 0  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+  lane 1  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+  lane 2  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+Step5: D 346289 <= U+1+|H|+|T1'| 596288 True  <= (p+|H|)/2+U+7+36(..)s 660230.0 True  <= stated final 921304.2 True  (final/b = 1.757 )
+=== 19 6 0 56 180 68 180
+k j l0 a c 19 6 0 163111 198063  m s E V e0 e2 o 320 296 94720 307 1217 296 10135
+C0 C1 C2 C3 True True True True  H*: 208251 <= p/5 = 104857.4 False
+len n, n2, n3: 104858 209715 314573  sum 524288  b 524288  L 104858  in I_b: True
+D(n) = 304980  D/b = 0.5817
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 452288  5E-73s 451992  U 72000  bound 30b/m+5m+73s 72360.0 True
+Step2: rise bounds ok True  |H| 524287  bound 1003708 True  max square arc 31680 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 0 (<=12)  p-|H| 0
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [False, False, False]  projected overlaps 259525  widths [261775, 262411, 259626]  w1-2 174256
+Step4: |T1'| 0  bound (p-|H|)/2+6+36(|l1|+2)s 42630.0 True
+  lane 0  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+  lane 1  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+  lane 2  pairs in A' 0  bound |A' cap X|/2 + #comp(|l1|+2)s 0.0 True
+Step5: D 304980 <= U+1+|H|+|T1'| 596288 True  <= (p+|H|)/2+U+7+36(..)s 638918.0 True  <= stated final 899104.2 True  (final/b = 1.715 )
+=== 21 5 1 56 180 68 180
+k j l0 a c 21 5 1 652446 792257  m s E V e0 e2 o 160 2129 340640 147 2570 2129 78788
+C0 C1 C2 C3 True True True True  H*: 63128 <= p/5 = 419430.2 True
+len n, n2, n3: 419431 838861 1258291  sum 2097152  b 2097152  L 419431  in I_b: True
+D(n) = 1502294  D/b = 0.71635
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 1549912  5E-73s 1547783  U 547240  bound 30b/m+5m+73s 549433.0 True
+Step2: rise bounds ok True  |H| 1490892  bound 1546040 True  max square arc 113600 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 9 (<=12)  p-|H| 606259
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [True, True, True]  projected overlaps 0  widths [282682, 277353, 277665]  w1-2 697482
+Step4: |T1'| 179982  bound (p-|H|)/2+6+36(|l1|+2)s 762999.5 True
+  lane 0  pairs in A' 67296  bound |A' cap X|/2 + #comp(|l1|+2)s 198034.0 True
+  lane 1  pairs in A' 65839  bound |A' cap X|/2 + #comp(|l1|+2)s 196581.0 True
+  lane 2  pairs in A' 66008  bound |A' cap X|/2 + #comp(|l1|+2)s 197079.0 True
+Step5: D 1502294 <= U+1+|H|+|T1'| 2218115 True  <= (p+|H|)/2+U+7+36(..)s 2801132.5 True  <= stated final 2988400.8 True  (final/b = 1.425 )
+=== 21 5 -1 53 180 67 180
+k j l0 a c 21 5 -1 617494 780606  m s E V e0 e2 o 160 2129 340640 147 2570 2129 78788
+C0 C1 C2 C3 True True True True  H*: 54612 <= p/5 = 419430.2 True
+len n, n2, n3: 419431 838861 1258291  sum 2097152  b 2097152  L 419431  in I_b: True
+D(n) = 1324019  D/b = 0.63134
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 1549912  5E-73s 1547783  U 547240  bound 30b/m+5m+73s 549433.0 True
+Step2: rise bounds ok True  |H| 1506221  bound 1533266 True  max square arc 113600 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 12 (<=12)  p-|H| 590930
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [True, True, True]  projected overlaps 0  widths [274170, 268841, 269153]  w1-2 697482
+Step4: |T1'| 34  bound (p-|H|)/2+6+36(|l1|+2)s 448759.0 True
+  lane 0  pairs in A' 29806  bound |A' cap X|/2 + #comp(|l1|+2)s 88066.5 True
+  lane 1  pairs in A' 29806  bound |A' cap X|/2 + #comp(|l1|+2)s 86613.5 True
+  lane 2  pairs in A' 31935  bound |A' cap X|/2 + #comp(|l1|+2)s 88062.5 True
+Step5: D 1324019 <= U+1+|H|+|T1'| 2053496 True  <= (p+|H|)/2+U+7+36(..)s 2502221.0 True  <= stated final 2675437.8 True  (final/b = 1.276 )
+=== 21 5 0 1 7 5 11
+k j l0 a c 21 5 0 299593 953250  m s E V e0 e2 o 160 2129 340640 147 2570 2129 78788
+C0 C1 C2 C3 True True True True  H*: 58870 <= p/5 = 419430.2 True
+len n, n2, n3: 419431 838861 1258291  sum 2097152  b 2097152  L 419431  in I_b: True
+D(n) = 1091074  D/b = 0.52026
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 1549912  5E-73s 1547783  U 547240  bound 30b/m+5m+73s 549433.0 True
+Step2: rise bounds ok True  |H| 985221  bound 1533266 True  max square arc 113600 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 6 (<=12)  p-|H| 1111930
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [True, True, True]  projected overlaps 0  widths [278426, 273097, 273409]  w1-2 697482
+Step4: |T1'| 302318  bound (p-|H|)/2+6+36(|l1|+2)s 862547.0 True
+  lane 0  pairs in A' 110625  bound |A' cap X|/2 + #comp(|l1|+2)s 184594.0 True
+  lane 1  pairs in A' 109715  bound |A' cap X|/2 + #comp(|l1|+2)s 183837.5 True
+  lane 2  pairs in A' 108805  bound |A' cap X|/2 + #comp(|l1|+2)s 183080.0 True
+Step5: D 1091074 <= U+1+|H|+|T1'| 1834780 True  <= (p+|H|)/2+U+7+36(..)s 2395009.0 True  <= stated final 2828725.8 True  (final/b = 1.349 )
+=== 21 5 2 1 7 5 11
+k j l0 a c 21 5 2 299593 953250  m s E V e0 e2 o 160 2129 340640 147 2570 2129 78788
+C0 C1 C2 C3 True True True True  H*: 67386 <= p/5 = 419430.2 True
+len n, n2, n3: 419431 838861 1258291  sum 2097152  b 2097152  L 419431  in I_b: True
+D(n) = 1219472  D/b = 0.58149
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 1549912  5E-73s 1547783  U 547240  bound 30b/m+5m+73s 549433.0 True
+Step2: rise bounds ok True  |H| 997989  bound 1558814 True  max square arc 113600 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 6 (<=12)  p-|H| 1099162
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [True, True, True]  projected overlaps 0  widths [286938, 281609, 281921]  w1-2 697482
+Step4: |T1'| 301621  bound (p-|H|)/2+6+36(|l1|+2)s 1162739.0 True
+  lane 0  pairs in A' 108748  bound |A' cap X|/2 + #comp(|l1|+2)s 235690.0 True
+  lane 1  pairs in A' 108143  bound |A' cap X|/2 + #comp(|l1|+2)s 234933.5 True
+  lane 2  pairs in A' 107354  bound |A' cap X|/2 + #comp(|l1|+2)s 234176.0 True
+Step5: D 1219472 <= U+1+|H|+|T1'| 1846851 True  <= (p+|H|)/2+U+7+36(..)s 2707969.0 True  <= stated final 3148075.8 True  (final/b = 1.501 )
+=== 21 5 -3 56 180 68 180
+k j l0 a c 21 5 -3 652446 792257  m s E V e0 e2 o 160 2129 340640 147 2570 2129 78788
+C0 C1 C2 C3 True True True True  H*: 63128 <= p/5 = 419430.2 True
+len n, n2, n3: 419431 838861 1258291  sum 2097152  b 2097152  L 419431  in I_b: True
+D(n) = 1491128  D/b = 0.71103
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 1549912  5E-73s 1547783  U 547240  bound 30b/m+5m+73s 549433.0 True
+Step2: rise bounds ok True  |H| 1490892  bound 1546040 True  max square arc 113600 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 9 (<=12)  p-|H| 606259
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [True, True, True]  projected overlaps 0  widths [282682, 277353, 277665]  w1-2 697482
+Step4: |T1'| 163287  bound (p-|H|)/2+6+36(|l1|+2)s 762999.5 True
+  lane 0  pairs in A' 61148  bound |A' cap X|/2 + #comp(|l1|+2)s 190586.0 True
+  lane 1  pairs in A' 60071  bound |A' cap X|/2 + #comp(|l1|+2)s 189133.0 True
+  lane 2  pairs in A' 61229  bound |A' cap X|/2 + #comp(|l1|+2)s 190582.0 True
+Step5: D 1491128 <= U+1+|H|+|T1'| 2201420 True  <= (p+|H|)/2+U+7+36(..)s 2801132.5 True  <= stated final 2988400.8 True  (final/b = 1.425 )
+=== 21 5 4 3 10 2 3
+k j l0 a c 21 5 4 629145 1398100  m s E V e0 e2 o 160 2129 340640 147 2570 2129 78788
+C0 C1 C2 C3 True True True True  H*: 75902 <= p/5 = 419430.2 True
+len n, n2, n3: 419431 838861 1258291  sum 2097152  b 2097152  L 419431  in I_b: True
+D(n) = 1215881  D/b = 0.57978
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 1549912  5E-73s 1547783  U 547240  bound 30b/m+5m+73s 549433.0 True
+Step2: rise bounds ok True  |H| 1300325  bound 1584362 True  max square arc 113600 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 9 (<=12)  p-|H| 796826
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [True, True, True]  projected overlaps 0  widths [295450, 290121, 290433]  w1-2 697482
+Step4: |T1'| 39474  bound (p-|H|)/2+6+36(|l1|+2)s 1318147.0 True
+  lane 0  pairs in A' 20522  bound |A' cap X|/2 + #comp(|l1|+2)s 255286.5 True
+  lane 1  pairs in A' 19781  bound |A' cap X|/2 + #comp(|l1|+2)s 254376.0 True
+  lane 2  pairs in A' 20182  bound |A' cap X|/2 + #comp(|l1|+2)s 254831.0 True
+Step5: D 1215881 <= U+1+|H|+|T1'| 1887040 True  <= (p+|H|)/2+U+7+36(..)s 3165713.0 True  <= stated final 3467425.8 True  (final/b = 1.653 )
+=== 21 5 -6 1 7 5 11
+k j l0 a c 21 5 -6 299593 953250  m s E V e0 e2 o 160 2129 340640 147 2570 2129 78788
+C0 C1 C2 C3 True True True True  H*: 75902 <= p/5 = 419430.2 True
+len n, n2, n3: 419431 838861 1258291  sum 2097152  b 2097152  L 419431  in I_b: True
+D(n) = 1169448  D/b = 0.55764
+formula vs true digits: cube mismatches 0  square mismatches 0  Lemma6(i) mismatches 0
+Step1: used 1549912  5E-73s 1547783  U 547240  bound 30b/m+5m+73s 549433.0 True
+Step2: rise bounds ok True  |H| 985221  bound 1584362 True  max square arc 113600 <= E/3+2m/3 True
+Step2: true digits <= p-1 of thirds 0,2 and square outside H: 0
+Step2: components of H^c 6 (<=12)  p-|H| 1111930
+Step3: steps>=2s and Drop bound True  alpha+beta < w1-2 per lane [True, True, True]  projected overlaps 0  widths [295450, 290121, 290433]  w1-2 697482
+Step4: |T1'| 271509  bound (p-|H|)/2+6+36(|l1|+2)s 1475699.0 True
+  lane 0  pairs in A' 114094  bound |A' cap X|/2 + #comp(|l1|+2)s 297426.0 True
+  lane 1  pairs in A' 112501  bound |A' cap X|/2 + #comp(|l1|+2)s 296669.5 True
+  lane 2  pairs in A' 112318  bound |A' cap X|/2 + #comp(|l1|+2)s 295912.0 True
+Step5: D 1169448 <= U+1+|H|+|T1'| 1803971 True  <= (p+|H|)/2+U+7+36(..)s 3008161.0 True  <= stated final 3467425.8 True  (final/b = 1.653 )
+Wed Dec 23 16:10:40 UTC 2026

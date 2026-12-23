@@ -3,7 +3,7 @@
 # usage: sh runs.sh A|B|C   (three batches, each well under five minutes)
 cd "$HOME/claude/exq-q6" || exit 1
 # before every run: count busy niced processes of the account (coordinator's rule); stop the batch at 5 or more
-gate() { n=$(ps -axo ni,pcpu,user,command | awk '$1>=19 && $2>50 && $3=="justin"' | wc -l); if [ "$n" -ge 5 ]; then echo "STOP: $n busy niced processes"; exit 0; fi; }
+gate() { n=$(ps -axo ni,pcpu,user,command | awk '$1>=19 && $2>50 && $3==ENVIRON["USER"]' | wc -l); if [ "$n" -ge 5 ]; then echo "STOP: $n busy niced processes"; exit 0; fi; }
 T="gate_run"
 gate_run() { gate; nice -n 19 timeout 280 ./tbox "$@"; }
 case "$1" in

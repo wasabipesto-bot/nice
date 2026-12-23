@@ -1,0 +1,27 @@
+T5 b=3 rho=1 sig=2 kap=1 mu=2 w=5 M0=243 Q=243 T*=21.25: omega/min(1,T*/|d|) worst 1.0000 ; s-mass/sum_tau worst 0.7500
+T5   F=random                 start: X6b/(sig Xi)=0.2985 X6b/main=0.0152 sigXi/main=0.0509 | after 400 climbs: 0.3277 0.0206 0.0629 (X6b=2.365e-01)
+T5   F=flat digit product     start: X6b/(sig Xi)=0.3056 X6b/main=0.0107 sigXi/main=0.0351 | after 400 climbs: 0.3267 0.0122 0.0375 (X6b=2.586e-01)
+T5   F=indicator b^sig|y      start: X6b/(sig Xi)=0.0396 X6b/main=0.0007 sigXi/main=0.0175 | after 400 climbs: 0.2087 0.0100 0.0482 (X6b=1.010e-01)
+T5   F=e(y^2/Q)               start: X6b/(sig Xi)=0.3574 X6b/main=0.0551 sigXi/main=0.1542 | after 400 climbs: 0.3574 0.0551 0.1542 (X6b=2.488e-01)
+T5   F=character e(y/Q)       start: X6b/(sig Xi)=0.4528 X6b/main=0.0027 sigXi/main=0.0060 | after 400 climbs: 0.4528 0.0027 0.0060 (X6b=9.999e-01)
+T5   F=coset-concentrated     start: X6b/(sig Xi)=0.0044 X6b/main=0.0007 sigXi/main=0.1543 | after 400 climbs: 0.1868 0.0096 0.0515 (X6b=8.134e-02)
+T5   F=random digit product   start: X6b/(sig Xi)=0.2719 X6b/main=0.0048 sigXi/main=0.0176 | after 400 climbs: 0.3306 0.0080 0.0241 (X6b=2.998e-01)
+T5 WORST X6b/(sig Xi) = 0.4528 ; X6b/main = 0.0551
+T5 b=3 rho=1 sig=1 kap=1 mu=2 w=4 M0=162 Q=81 T*=21.25: omega/min(1,T*/|d|) worst 1.0000 ; s-mass/sum_tau worst 1.0000
+T5   F=random                 start: X6b/(sig Xi)=0.3467 X6b/main=0.0137 sigXi/main=0.0395 | after 400 climbs: 0.4949 0.0184 0.0372 (X6b=5.944e-01)
+T5   F=flat digit product     start: X6b/(sig Xi)=0.3921 X6b/main=0.0174 sigXi/main=0.0443 | after 400 climbs: 0.5134 0.0138 0.0269 (X6b=6.322e-01)
+T5   F=indicator b^sig|y      start: X6b/(sig Xi)=0.1248 X6b/main=0.0021 sigXi/main=0.0170 | after 400 climbs: 0.4962 0.0100 0.0202 (X6b=5.755e-01)
+T5   F=e(y^2/Q)               start: X6b/(sig Xi)=0.3756 X6b/main=0.0561 sigXi/main=0.1494 | after 400 climbs: 0.5131 0.0252 0.0492 (X6b=6.231e-01)
+T5   F=character e(y/Q)       start: X6b/(sig Xi)=0.6966 X6b/main=0.0058 sigXi/main=0.0083 | after 400 climbs: 0.6966 0.0058 0.0083 (X6b=9.990e-01)
+T5   F=coset-concentrated     start: X6b/(sig Xi)=0.0139 X6b/main=0.0021 sigXi/main=0.1494 | after 400 climbs: 0.4662 0.0156 0.0335 (X6b=5.273e-01)
+T5   F=random digit product   start: X6b/(sig Xi)=0.3193 X6b/main=0.0062 sigXi/main=0.0193 | after 400 climbs: 0.4684 0.0189 0.0404 (X6b=5.445e-01)
+T5 WORST X6b/(sig Xi) = 0.6966 ; X6b/main = 0.0561
+T5 b=5 rho=1 sig=1 kap=1 mu=1 w=4 M0=625 Q=625 T*=50.97: omega/min(1,T*/|d|) worst 1.0000 ; s-mass/sum_tau worst 1.0000
+T5   F=random                 start: X6b/(sig Xi)=0.5742 X6b/main=0.0391 sigXi/main=0.0681 | after 60 climbs: 0.5778 0.0398 0.0688 (X6b=2.276e-01)
+T5   F=flat digit product     start: X6b/(sig Xi)=0.4800 X6b/main=0.0081 sigXi/main=0.0169 | after 60 climbs: 0.4825 0.0088 0.0182 (X6b=2.633e-01)
+T5   F=indicator b^sig|y      start: X6b/(sig Xi)=0.1230 X6b/main=0.0010 sigXi/main=0.0077 | after 60 climbs: 0.1399 0.0012 0.0084 (X6b=1.510e-02)
+T5   F=e(y^2/Q)               start: X6b/(sig Xi)=0.5945 X6b/main=0.1016 sigXi/main=0.1709 | after 60 climbs: 0.5945 0.1016 0.1709 (X6b=2.287e-01)
+T5   F=character e(y/Q)       start: X6b/(sig Xi)=0.8926 X6b/main=0.0036 sigXi/main=0.0040 | after 60 climbs: 0.8926 0.0036 0.0040 (X6b=1.000e+00)
+T5   F=coset-concentrated     start: X6b/(sig Xi)=0.0048 X6b/main=0.0008 sigXi/main=0.1710 | after 60 climbs: 0.0375 0.0021 0.0570 (X6b=9.720e-04)
+T5   F=random digit product   start: X6b/(sig Xi)=0.5940 X6b/main=0.0078 sigXi/main=0.0131 | after 60 climbs: 0.5951 0.0078 0.0131 (X6b=3.917e-01)
+T5 WORST X6b/(sig Xi) = 0.8926 ; X6b/main = 0.1016

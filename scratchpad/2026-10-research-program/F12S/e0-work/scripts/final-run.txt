@@ -1,0 +1,44 @@
+Wed Dec 23 04:00:01 PM UTC 2026
+RESULT EvalDefs exit=0 wall=0.5s cpu=0.5s maxrss=464MB
+RESULT EvalSin exit=0 wall=12.0s cpu=12.1s maxrss=2729MB
+RESULT EvalAbs exit=0 wall=5.2s cpu=5.2s maxrss=2693MB
+RESULT EvalSum exit=0 wall=5.2s cpu=5.2s maxrss=2699MB
+RESULT EvalRoot exit=0 wall=3.6s cpu=3.6s maxrss=2695MB
+RESULT MEmpty exit=0 wall=0.4s cpu=0.4s maxrss=442MB
+RESULT MS64 exit=0 wall=0.4s cpu=0.4s maxrss=451MB
+RESULT MB64 exit=0 wall=0.4s cpu=0.4s maxrss=449MB
+RESULT MS512 exit=0 wall=0.6s cpu=0.6s maxrss=472MB
+RESULT MB512 exit=0 wall=0.6s cpu=0.6s maxrss=468MB
+RESULT MS4096 exit=0 wall=2.0s cpu=2.0s maxrss=603MB
+RESULT MB4096 exit=0 wall=2.0s cpu=2.0s maxrss=600MB
+RESULT MS8192 exit=0 wall=3.7s cpu=3.7s maxrss=750MB
+RESULT MB8192 exit=0 wall=3.7s cpu=3.7s maxrss=751MB
+RESULT MB65536 exit=0 wall=29.4s cpu=29.4s maxrss=2894MB
+RESULT MB4x16384 exit=0 wall=27.9s cpu=27.9s maxrss=1403MB
+RESULT RowEmpty exit=0 wall=2.1s cpu=2.1s maxrss=2645MB
+RESULT Row64 exit=0 wall=2.4s cpu=2.4s maxrss=2660MB
+RESULT Row512 exit=0 wall=2.6s cpu=2.6s maxrss=2676MB
+RESULT Row4096 exit=0 wall=4.0s cpu=4.0s maxrss=2808MB
+RESULT Row8192 exit=0 wall=5.7s cpu=5.7s maxrss=2958MB
+RESULT RootEmpty exit=0 wall=2.0s cpu=2.0s maxrss=2648MB
+RESULT RootEx exit=0 wall=2.2s cpu=2.2s maxrss=2663MB
+RESULT RootQ6 exit=0 wall=3.1s cpu=3.1s maxrss=2749MB
+RESULT MRoot8n64 exit=0 wall=3.5s cpu=3.5s maxrss=2782MB
+RESULT MRoot8n512 exit=0 wall=14.3s cpu=14.3s maxrss=3689MB
+RESULT XR1 exit=0 wall=2.3s cpu=2.3s maxrss=2661MB
+RESULT XR2 exit=0 wall=7.9s cpu=7.9s maxrss=3181MB
+RESULT XLog2 exit=0 wall=0.4s cpu=0.4s maxrss=457MB
+RESULT LogEx exit=0 wall=2.5s cpu=2.5s maxrss=2676MB
+RESULT Axioms exit=0 wall=2.1s cpu=2.1s maxrss=2649MB
+RESULT MNeg exit=1 wall=5.2s cpu=5.2s maxrss=632MB
+Wed Dec 23 04:02:42 PM UTC 2026
+    PID ELAPSED CMD
+   1024    2661 /usr/lib/systemd/systemd --user
+   1038    2661 (sd-pam)
+   1146    2660 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   1147    2660 /usr/bin/pipewire
+   1148    2660 /usr/bin/pipewire -c filter-chain.conf
+   1150    2660 /usr/bin/wireplumber
+   1152    2660 /usr/bin/pipewire-pulse
+   1162    2660 /usr/bin/mpris-proxy
+   1456    2660 catatonit -P

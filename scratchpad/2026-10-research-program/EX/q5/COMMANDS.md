@@ -25,3 +25,11 @@ validation cases; relaunched 2026-12-23 14:54 UTC, two processes, nice -n 19, no
 
 Table and rule:
   python3 summarize.py main*.out
+
+Reduced b = 53 run (replacing the stopped ace runs, launched 15:35 UTC, PID 69060):
+  ./opt A53.bin 1 2 a 3 40 rup 53 best > main53.out
+Addition after the rule (Q_full of EX/Q-ROUTES.md Prop. T3), PID 69061:
+  for b in 13 17 29 37 53; do ./qfull A$b.bin; done > qfull.out
+Plain values (no sweep): ./opt A29.bin 1 1 a 1 0 r 1   (same for 37, 53)
+Maximiser description: ./analyze A29.bin best_b29_k2_a.txt ; ./analyze A29.bin best_b29_k4_a.txt
+Summary: python3 summarize.py main13.out main17.out main29.out main37.out main53.out > summary.txt

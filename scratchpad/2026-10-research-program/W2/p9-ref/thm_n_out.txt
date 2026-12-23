@@ -1,0 +1,10 @@
+positive: 60 random full-reset members at k=6..16, failures 0
+(a) iff on random members: 291 blocks (30 on the class), mismatches 0
+NC1 (full reset dropped at one block i'):
+  k=10 m=60 s=12 i'=4: 1:holds 2:holds 3:holds 4:drift 5:holds 6:holds 7:holds 8:FAILS 9:holds 10:holds 11:holds
+  k=14 m=60 s=12 i'=4: 1:holds 2:holds 3:holds 4:drift 5:holds 6:holds 7:holds 8:FAILS 9:holds 10:holds 11:holds
+NC2 ((d) hypothesis |y0-y2| < sm < p-|y0-y2| dropped):
+  k=10 m=60 s=9 y0-y2+sm mod p = 0; |y0-y2|=540 sm=540 p=1023
+   slopes third0 [1] third1 [-2] third2 [1]
+  k=14 m=60 s=9 y0-y2+sm mod p = 0; |y0-y2|=540 sm=540 p=16383
+   slopes third0 [1] third1 [-2] third2 [1]

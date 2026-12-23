@@ -1,0 +1,362 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "C6B.4, EX.13, EX.12, C6B.3, EX.11, EX.10 added above Z3.5 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 362,
+  "old": "(end of entry ## EX.5 )",
+  "new": "- **Pointer (2026-12-23):** the first lemma proposed here for route 3 is false whenever the window is longer than n (EX.10, Lemma 5).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 269,
+  "old": "(end of entry ## EX.6 )",
+  "new": "- **Pointer (2026-12-23):** W(θ) as written in O1 (uniform over classes and levels) is false for θ > 1/3; the level-weighted form the implication needs is untouched (EX.11).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 216,
+  "old": "(end of entry ## EX.8 )",
+  "new": "- **Pointer (2026-12-23):** the open lemma quoted here is proved on a restricted range (windows of about L/5; EX.12, Theorem W); the full range stays open.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 245,
+  "old": "(O1) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L (a uniform cubic Weyl saving b^(−θL), θ > |S|/(2L), at\n    moduli in (b^L, b^(2L)] would give it);",
+  "new": "(O1) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L (a cubic Weyl saving at the high levels would give it: θ(x) > min(x, s) − s/2\n    at levels x ≥ 1/4 + s/2 − η, statement W′ of EX.11; the uniform form W(θ) over all classes and levels is false for θ > 1/3,\n    and with the known exponents no positional bookkeeping goes past |S| < L/2, EX.11);",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 249,
+  "old": "  - *The model problem for squares (EX.8; written, refereed once):* the quadratic lemma for squares is proved with free\n    factors on one side only (above position L + O(b/log b), or below 4L/3), for b with ln b ≥ 10K + o(1) (route A); the\n    two-sided case is open. Its intended first step, open and under test:",
+  "new": "  - *Route 3 for cubes (EX.10; written, refereed once):* after two van der Corput steps the twisted box is a box norm on\n    linear boxes, and what remains is a box-local Lemma Q against arbitrary rank-one twists (it implies Lemma Q's estimate\n    there; the converse is not shown); the first lemma proposed for this route is false for windows longer than n.\n  - *The model problem for squares (EX.8, EX.12; written, refereed once):* the quadratic lemma for squares is proved with free\n    factors on one side (above position L + O(b/log b), or below 4L/3), and, in the referee's words for EX.12, \"for large\n    primes b, products of digit factors of n² over n in I_b or A_b are at most e^(−Kb) whenever (4K + o(1))b/ln b positions\n    carrying quadratic phases e(c·d²/b) lie in [L + εL, 1.2L − O(Kb/ln b)), with arbitrary factors of modulus ≤ 1 at all\n    other positions\": a first two-sided case, from a base-explicit form of the Mauduit–Rivat double van der Corput bound on\n    windows of length at most about L/5; nothing for cubes. Open: S in [1.2L, 2L − εL) with both sides free, and the four-fold\n    window lemma on longer windows:",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 260,
+  "old": "is at most b^C·max over cyclic intervals J of length b^κ of\n    Σ_(h∈J)|F̂(h)|² + b^(−cL) (`EX/Q-SQUARES.md` §5); that it gives the two-sided case is a judgement.",
+  "new": "is at most b^C·max over cyclic intervals J of length b^κ of\n    Σ_(h∈J)|F̂(h)|² + b^(−cL) (`EX/Q-SQUARES.md` §5; proved for ρ, σ, κ ≤ L/25, EX.12); that it gives the two-sided case is a\n    judgement.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 264,
+  "old": "    H1 has to give absolute bounds.\n",
+  "new": "    H1 has to give absolute bounds.\n  - *A small-base test (EX.13; computation, the rerun not refereed):* at b = 29, 37, 53 and one to three flat positions the best\n    single-digit products found stay below H1's product of flatness values in every cell; it is no evidence at the bases H1\n    speaks about.\n",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 215,
+  "old": "- **(P9) Designed roots, even exponents.** The same two statements for even k (not treated in `C6B/`), or a reason they fail.",
+  "new": "- **(P9) Designed roots, even exponents.** The statements of C6B.1 and C6B.2 for even k. *Proved (C6B.4; written, refereed\n  once):* for k ≡ 0 (mod 4) both are void (I_b = ∅); for k ≡ 2 (mod 4), 3 | p forces the block slopes of a non-drifting block\n  to be congruent mod 3, so C6B's members (slopes (−1, 0, 1), (1, −4, 3)) do not exist in the skeleton u = 1 − Xˢ, and in\n  three-lane full-reset members with gcd(m/3, p) = 1 and |e₀ − e₂| < 3sm the two outer thirds cannot both have slope ±1.\n  *Open:* any positive construction for even k; for even k nothing positive is proved. A substitute member (slopes\n  (−2, 1, 1)) has exact digit formulas at k = 14, 18, 22 (two programs) and 26 (one), D = 0.817466·b at k = 26 for the code's\n  T-rule; a proof needs the parameter, extents, count and sweep lemmas listed in `W2/P9-EVEN.md` §5.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 225,
+  "old": "- **(P11) Designed roots, the ceiling.** The ceiling 0.90 of the two-breakpoint reset skeleton as a theorem (the weak step of\n  `AGENDA/LINE-A-STEP1.md` §2.3), or a cap below 1 for every reset geometry whose lanes have length ≤ p^(1/2−ε). Known for\n  macroscopic lanes: W.3.",
+  "new": "- **(P11) Designed roots, the ceiling.** *Proved (C6B.3; the referee's sentence):* \"On one slice of the two-breakpoint\n  skeleton (C6B's three-lane members: q = 3, γ = 6, odd k, any block slopes and phases) a written proof, refereed once and not\n  in Lean, gives D(n) ≤ 9b/10 + O((1 + |ℓ₀|)b/m + m²), so the ceiling 9/10 holds there whenever m → ∞, m²/b → 0 and ℓ₀/m → 0,\n  and Theorem A2 is sharp to O(b^(2/3)).\" *Open:* the ceiling for the rest of the two-breakpoint family (other q, γ, j₀,\n  larger or opposite-sign steps), and any cap below 1 for every reset geometry whose lanes have length ≤ p^(1/2−ε); the\n  hull-and-density bookkeeping of that proof provably gives no cap below 1 at one other point of the family's model (outer\n  lane steps 3s/2; Proposition 2 of `W2/P11-CEILING.md`), so the column shapes are needed. Known for macroscopic lanes: W.3.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 4,
+  "old": "the model problem for squares is proved with free factors on one side, the two-sided case open (EX.8);",
+  "new": "the model problem for squares is proved with free factors on one side, and with both sides free for flat positions in [L + εL, 1.2L) (EX.8, EX.12: a first two-sided case; nothing for cubes);",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 161,
+  "old": "exceeds 5/6 only from about k = 37); even k not treated.",
+  "new": "exceeds 5/6 only from about k = 37). On one slice of this skeleton (C6B's three-lane members: q = 3, γ = 6, odd k, any block slopes and phases) a written proof, refereed once and not in Lean, gives D(n) ≤ 9b/10 + O((1 + |ℓ₀|)b/m + m²), so the ceiling 9/10 holds there and Theorem A2 is sharp to O(b^(2/3)) (C6B.3). For even k the construction does not exist (the block slopes are forced congruent mod 3) and nothing positive is proved (C6B.4).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "(none)",
+  "new": "P11 Proposition 2 and two P9 paragraphs at the end of §2; route 3 (EX.10) and W(θ) past 1/3 (EX.11) at the end of §3b",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "AGENDA/LINE-A-STEP1.md",
+  "line": 241,
+  "old": "- **Not treated:** even k (the E-member should carry over with γ = 2, m = 15·2ʲ; the S-member does not, since\n  |λ| = 3 needs 3 ∤ e); general bases; the optimisation of the O-member.",
+  "new": "- *[Corrected 2026-12-23; the sentence on even k below is wrong as written, see the correction note after this item.]*\n  **Not treated:** even k (the E-member should carry over with γ = 2, m = 15·2ʲ; the S-member does not, since\n  |λ| = 3 needs 3 ∤ e); general bases; the optimisation of the O-member.\n  *Correction note, 2026-12-23 (`W2/P9-EVEN.md` Theorem N; refereed in `W2/REFEREE-P9.md` §5):* **Not treated:** even k. For\n  k ≡ 0 (mod 4), I_b is empty. For k ≡ 2 (mod 4), 3 ∣ p forces all three block slopes of a block-reset member of this skeleton\n  to be congruent mod 3, so neither the E-member (−1, 0, 1) nor the S-member (1, −4, 3) exists, and γ ∉ 3ℤ (in particular\n  γ = 2) is impossible.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "BX.6 added above C6B.4",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 206,
+  "old": "- **(P6) No further congruence.** For every admissible b ≥ b₀: an integer weighting w of the labels for which\n  Σ_{digits of n², n³} w(d) is constant modulo some M on a class of A_b is of the form α + β·d with (b − 1)β ≡ 0;\n  exact verification at 12 ≤ b ≤ 32.",
+  "new": "- **(P6) No further congruence.** For every admissible b ≥ b₀ and every root class C of A_b (n ≡ r mod b − 1): an integer\n  weighting w of the labels for which Σ_{digits of n², n³} w(d) is constant modulo some M on C is of the form α + β·d with\n  (b − 1)β ≡ 0. *Verified (BX.6; refereed once, recomputed independently):* every admissible 12 ≤ b ≤ 100 and every root class\n  (54 bases, 191 classes); false below 12 (the classes are too small). *Proved (Theorem D):* for every admissible b ≥ 12 the digit\n  sum carries no congruence beyond mod b − 1, so P6 is equivalent to the balanced part Λ_0 ⊆ Λ_C. *Open:* the balanced part for\n  every large base; it follows from two statements (the referee's implication, for b ≥ max(b₀, b₁, 7,961)): **TC′** for every\n  B ≥ B₀, the template vectors of polynomials with coefficients in {0, 1, 2}, degree ≤ B/600, all square and cube coefficients\n  ≤ B, together with Λ_0 ∩ Z^[0,8], span Λ_0 ∩ Z^[0,B]; and **S8** for every admissible b ≥ b₁ and every root class C,\n  Λ_0 ∩ Z^[0,8] ⊆ Λ_C (`W2/P6-CONGRUENCE.md` §5).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "(end of §1)",
+  "new": "BX.6 obstruction paragraph added",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "W2/P6-CONGRUENCE.md",
+  "line": 9,
+  "old": "P = `/home/claude/projects/nice/scratchpad/2026-10-research-program`",
+  "new": "P = this program's directory",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-P6.md",
+  "line": 6,
+  "old": "P = `/home/claude/projects/nice/scratchpad/2026-10-research-program`",
+  "new": "P = this program's directory",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P6-CONGRUENCE.md",
+  "line": 39,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P6-CONGRUENCE.md",
+  "line": 44,
+  "old": "`PUBLIC/RESULTS.md`",
+  "new": "`RESULTS.md`",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "W2/P6-CONGRUENCE.md",
+  "line": 138,
+  "old": "`TOOLS/IVORY-RULES.md`",
+  "new": "the machine rules (not published)",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-P6.md",
+  "line": 22,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-P6.md",
+  "line": 22,
+  "old": "`PUBLIC/RESULTS.md`",
+  "new": "`RESULTS.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-P6.md",
+  "line": 205,
+  "old": "`TOOLS/IVORY-RULES.md`",
+  "new": "the machine rules (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-DEGREE-LOWERING.md",
+  "line": 6,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-WEYL.md",
+  "line": 5,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P11-CEILING.md",
+  "line": 14,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-P11.md",
+  "line": 48,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P9-EVEN.md",
+  "line": 13,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P9-EVEN.md",
+  "line": 308,
+  "old": "`TOOLS/IVORY-RULES.md`",
+  "new": "the machine rules (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P9-EVEN.md",
+  "line": 308,
+  "old": "`EX/BRIEF-2.md`",
+  "new": "brief 2 of line EX (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P9-EVEN.md",
+  "line": 5,
+  "old": "`W2/BRIEF.md`",
+  "new": "the wave-2 brief (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-DEGREE-LOWERING.md",
+  "line": 355,
+  "old": "$3==\"justin\"",
+  "new": "$3==\"<user>\"",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/q6/runs.sh",
+  "line": 6,
+  "old": "$3==\"justin\"",
+  "new": "$3==ENVIRON[\"USER\"]",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-WEYL.md",
+  "line": 249,
+  "old": "`EX/q9/src/`",
+  "new": "EX/q9/src/ (downloaded papers or their text; not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-WEYL.md",
+  "line": 250,
+  "old": "`EX/q9/txt/`",
+  "new": "EX/q9/txt/ (downloaded papers or their text; not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-WEYL.md",
+  "line": 72,
+  "old": "`q9/src/hb-0905.1869.pdf`",
+  "new": "q9/src/hb-0905.1869.pdf (downloaded papers or their text; not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-WEYL.md",
+  "line": 72,
+  "old": "`q9/txt/`",
+  "new": "q9/txt/ (downloaded papers or their text; not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-Q9.md",
+  "line": 133,
+  "old": "`EX/q9/txt/hb-0905.1869.txt`",
+  "new": "EX/q9/txt/hb-0905.1869.txt (downloaded papers or their text; not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-Q9.md",
+  "line": 139,
+  "old": "`EX/q9/txt/kerr-2101.08058.txt`",
+  "new": "EX/q9/txt/kerr-2101.08058.txt (downloaded papers or their text; not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-FOURFOLD.md",
+  "line": 5,
+  "old": "`q1/`",
+  "new": "q1/ (downloaded papers or their text; not published)",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "EX/Q-FOURFOLD.md",
+  "line": 294,
+  "old": "`q1/src/dmr_alongsquares.pdf`",
+  "new": "q1/src/dmr_alongsquares.pdf (downloaded papers or their text; not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-Q7.md",
+  "line": 184,
+  "old": "`q1/`",
+  "new": "q1/ (downloaded papers or their text; not published)",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "EX/REFEREE-Q7.md",
+  "line": 177,
+  "old": "`q1/txt/dmr_alongsquares.txt`",
+  "new": "q1/txt/dmr_alongsquares.txt (downloaded papers or their text; not published)",
+  "times": 1,
+  "mech": true
+ }
+]

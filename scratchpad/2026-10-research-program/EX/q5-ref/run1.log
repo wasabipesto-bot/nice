@@ -1,0 +1,314 @@
+Wed Dec 23 15:55:32 UTC 2026
+plain S=1 c=1 value 1.860473e-01  model 1.856953e-01
+plain S=1 c=6 value 1.855085e-01  model 1.856953e-01
+plain S=1 c=16 value 1.855907e-01  model 1.856953e-01
+plain S=1 c=20 value 1.853875e-01  model 1.856953e-01
+plain S=2 c=1 value 1.856051e-01  model 1.856953e-01
+plain S=2 c=6 value 1.858751e-01  model 1.856953e-01
+plain S=2 c=16 value 1.858094e-01  model 1.856953e-01
+plain S=2 c=20 value 1.856606e-01  model 1.856953e-01
+plain S=3 c=1 value 1.859562e-01  model 1.856953e-01
+plain S=3 c=6 value 1.860848e-01  model 1.856953e-01
+plain S=3 c=16 value 1.853738e-01  model 1.856953e-01
+plain S=3 c=20 value 1.852033e-01  model 1.856953e-01
+plain S=4 c=1 value 1.860374e-01  model 1.856953e-01
+plain S=4 c=6 value 1.858534e-01  model 1.856953e-01
+plain S=4 c=16 value 1.857173e-01  model 1.856953e-01
+plain S=4 c=20 value 1.854806e-01  model 1.856953e-01
+plain S=5 c=1 value 1.852900e-01  model 1.856953e-01
+plain S=5 c=6 value 1.854446e-01  model 1.856953e-01
+plain S=5 c=16 value 1.859448e-01  model 1.856953e-01
+plain S=5 c=20 value 1.863030e-01  model 1.856953e-01
+plain S=2,3 c=1,1 value 3.465084e-02  model 3.448276e-02
+plain S=2,3 c=19,4 value 3.433571e-02  model 3.448276e-02
+plain S=3,2 c=14,4 value 3.464341e-02  model 3.448276e-02
+plain S=1,5 c=10,23 value 3.444395e-02  model 3.448276e-02
+b=29 L=6 len2=12 len3=17 |I_b|=83151498 |A_b|=5939393
+alt S=3,2 c=14,4 start=one
+  sweep 0 value 3.464341e-02
+  sweep 1 value 3.546572e-02
+  sweep 2 value 3.548819e-02
+  sweep 3 value 3.548973e-02
+  sweep 4 value 3.549042e-02
+  sweep 5 value 3.549093e-02
+  sweep 6 value 3.549134e-02
+  sweep 7 value 3.549169e-02
+  sweep 8 value 3.549200e-02
+  sweep 9 value 3.549228e-02
+  sweep 10 value 3.549252e-02
+  sweep 11 value 3.549275e-02
+  sweep 12 value 3.549296e-02
+  sweep 13 value 3.549316e-02
+  sweep 14 value 3.549334e-02
+  sweep 15 value 3.549351e-02
+  sweep 16 value 3.549367e-02
+  sweep 17 value 3.549382e-02
+  sweep 18 value 3.549396e-02
+  sweep 19 value 3.549409e-02
+  sweep 20 value 3.549422e-02
+  sweep 21 value 3.549434e-02
+  sweep 22 value 3.549445e-02
+  sweep 23 value 3.549455e-02
+  sweep 24 value 3.549465e-02
+  sweep 25 value 3.549475e-02
+  sweep 26 value 3.549484e-02
+  sweep 27 value 3.549493e-02
+  sweep 28 value 3.549501e-02
+  sweep 29 value 3.549509e-02
+  sweep 30 value 3.549516e-02
+  sweep 31 value 3.549523e-02
+  sweep 32 value 3.549530e-02
+  sweep 33 value 3.549536e-02
+  sweep 34 value 3.549542e-02
+  sweep 35 value 3.549548e-02
+  sweep 36 value 3.549554e-02
+  sweep 37 value 3.549559e-02
+  sweep 38 value 3.549564e-02
+  sweep 39 value 3.549569e-02
+  sweep 40 value 3.549573e-02
+final 3.549573e-02
+  pos 0 |mean f|=0.0343
+  pos 1 |mean f|=0.9991
+  pos 2 |mean f|=0.9991
+  pos 3 |mean f|=0.9992
+  pos 4 |mean f|=0.9985
+  pos 5 |mean f|=0.9987
+  pos 6 |mean f|=0.9989
+  pos 7 |mean f|=0.9987
+  pos 8 |mean f|=0.9992
+  pos 9 |mean f|=0.9989
+  pos 10 |mean f|=0.9967
+  pos 11 |mean f|=0.9981
+  pos 12 |mean f|=0.9994
+  pos 13 |mean f|=0.9990
+  pos 14 |mean f|=0.9986
+  pos 15 |mean f|=0.9991
+  pos 16 |mean f|=0.9987
+  pos 17 |mean f|=0.9985
+  pos 18 |mean f|=0.9988
+  pos 19 |mean f|=0.9991
+  pos 22 |mean f|=0.9990
+  pos 23 |mean f|=0.9989
+  pos 24 |mean f|=0.9991
+  pos 25 |mean f|=0.9992
+  pos 26 |mean f|=0.9993
+  pos 27 |mean f|=0.9992
+  pos 28 |mean f|=0.9968
+b=29 L=6 len2=12 len3=17 |I_b|=83151498 |A_b|=5939393
+alt S=1,5 c=10,23 start=one
+  sweep 0 value 3.444395e-02
+  sweep 1 value 3.537478e-02
+  sweep 2 value 3.540151e-02
+  sweep 3 value 3.540395e-02
+  sweep 4 value 3.540511e-02
+  sweep 5 value 3.540590e-02
+  sweep 6 value 3.540649e-02
+  sweep 7 value 3.540697e-02
+  sweep 8 value 3.540737e-02
+  sweep 9 value 3.540771e-02
+  sweep 10 value 3.540801e-02
+  sweep 11 value 3.540828e-02
+  sweep 12 value 3.540852e-02
+  sweep 13 value 3.540874e-02
+  sweep 14 value 3.540894e-02
+  sweep 15 value 3.540913e-02
+  sweep 16 value 3.540930e-02
+  sweep 17 value 3.540946e-02
+  sweep 18 value 3.540961e-02
+  sweep 19 value 3.540975e-02
+  sweep 20 value 3.540989e-02
+  sweep 21 value 3.541001e-02
+  sweep 22 value 3.541013e-02
+  sweep 23 value 3.541024e-02
+  sweep 24 value 3.541035e-02
+  sweep 25 value 3.541044e-02
+  sweep 26 value 3.541054e-02
+  sweep 27 value 3.541063e-02
+  sweep 28 value 3.541071e-02
+  sweep 29 value 3.541079e-02
+  sweep 30 value 3.541086e-02
+  sweep 31 value 3.541093e-02
+  sweep 32 value 3.541100e-02
+  sweep 33 value 3.541106e-02
+  sweep 34 value 3.541112e-02
+  sweep 35 value 3.541117e-02
+  sweep 36 value 3.541123e-02
+  sweep 37 value 3.541128e-02
+  sweep 38 value 3.541132e-02
+  sweep 39 value 3.541137e-02
+  sweep 40 value 3.541141e-02
+final 3.541141e-02
+  pos 0 |mean f|=0.0361
+  pos 1 |mean f|=0.9989
+  pos 2 |mean f|=0.9989
+  pos 3 |mean f|=0.9986
+  pos 4 |mean f|=0.9979
+  pos 5 |mean f|=0.9989
+  pos 6 |mean f|=0.9989
+  pos 7 |mean f|=0.9993
+  pos 8 |mean f|=0.9984
+  pos 9 |mean f|=0.9987
+  pos 10 |mean f|=0.9954
+  pos 11 |mean f|=0.9970
+  pos 12 |mean f|=0.9988
+  pos 13 |mean f|=0.9986
+  pos 14 |mean f|=0.9986
+  pos 15 |mean f|=0.9988
+  pos 16 |mean f|=0.9989
+  pos 17 |mean f|=0.9991
+  pos 18 |mean f|=0.9992
+  pos 20 |mean f|=0.9988
+  pos 21 |mean f|=0.9990
+  pos 22 |mean f|=0.9990
+  pos 24 |mean f|=0.9988
+  pos 25 |mean f|=0.9989
+  pos 26 |mean f|=0.9984
+  pos 27 |mean f|=0.9990
+  pos 28 |mean f|=0.9963
+b=29 L=6 len2=12 len3=17 |I_b|=83151498 |A_b|=5939393
+twist a= 0 value 1.859562e-01  pred 1.856953e-01
+twist a= 1 value 1.932490e-01  pred 1.929607e-01
+twist a= 2 value 1.811301e-01  pred 1.810130e-01
+twist a= 3 value 2.251274e-01  pred 2.248935e-01
+twist a= 4 value 1.556770e-01  pred 1.550673e-01
+twist a= 5 value 2.574414e-01  pred 2.573964e-01
+twist a= 6 value 9.588046e-02  pred 9.577767e-02
+twist a= 7 value 2.431780e-01  pred 2.432006e-01
+twist a= 8 value 7.424899e-02  pred 7.434402e-02
+twist a= 9 value 2.242237e-01  pred 2.243868e-01
+twist a=10 value 9.130084e-02  pred 9.102360e-02
+twist a=11 value 2.913547e-01  pred 2.914291e-01
+twist a=12 value 1.291942e-02  pred 1.275642e-02
+twist a=13 value 2.315084e-01  pred 2.319165e-01
+twist a=14 value 3.434059e-02  pred 3.448276e-02
+twist a=15 value 2.960590e-01  pred 2.962852e-01
+twist a=16 value 6.463412e-02  pred 6.462116e-02
+twist a=17 value 2.268944e-01  pred 2.273236e-01
+twist a=18 value 4.758077e-02  pred 4.764017e-02
+twist a=19 value 2.548987e-01  pred 2.550370e-01
+twist a=20 value 6.834719e-02  pred 6.836653e-02
+twist a=21 value 2.790683e-01  pred 2.789952e-01
+twist a=22 value 1.384547e-01  pred 1.387589e-01
+twist a=23 value 2.455859e-01  pred 2.453188e-01
+twist a=24 value 1.729648e-01  pred 1.730225e-01
+twist a=25 value 2.049540e-01  pred 2.045419e-01
+twist a=26 value 1.837895e-01  pred 1.834402e-01
+twist a=27 value 1.852505e-01  pred 1.852502e-01
+b=29 L=6 len2=12 len3=17 |I_b|=83151498 |A_b|=5939393
+twist a= 0 value 3.464341e-02  pred 3.448276e-02
+twist a= 1 value 3.470087e-02  pred 3.495685e-02
+twist a= 2 value 4.115867e-02  pred 4.105095e-02
+twist a= 3 value 2.464304e-02  pred 2.488963e-02
+twist a= 4 value 2.908339e-02  pred 2.931883e-02
+twist a= 5 value 3.988778e-02  pred 3.982047e-02
+twist a= 6 value 2.764259e-02  pred 2.756906e-02
+twist a= 7 value 3.747519e-02  pred 3.726630e-02
+twist a= 8 value 2.337413e-02  pred 2.343062e-02
+twist a= 9 value 4.822411e-02  pred 4.800412e-02
+twist a=10 value 8.338407e-02  pred 8.332531e-02
+twist a=11 value 2.522520e-02  pred 2.529047e-02
+twist a=12 value 1.221615e-02  pred 1.163509e-02
+twist a=13 value 2.327689e-02  pred 2.290321e-02
+twist a=14 value 1.287834e-03  pred 1.189061e-03
+twist a=15 value 5.780067e-03  pred 5.372828e-03
+twist a=16 value 1.148221e-02  pred 1.163499e-02
+twist a=17 value 8.353408e-03  pred 8.406022e-03
+twist a=18 value 6.420859e-02  pred 6.448700e-02
+twist a=19 value 3.806853e-02  pred 3.813689e-02
+twist a=20 value 3.771301e-02  pred 3.838648e-02
+twist a=21 value 3.517097e-02  pred 3.576514e-02
+twist a=22 value 1.682040e-02  pred 1.684637e-02
+twist a=23 value 4.531231e-02  pred 4.533606e-02
+twist a=24 value 3.428807e-02  pred 3.505469e-02
+twist a=25 value 2.634208e-02  pred 2.621421e-02
+twist a=26 value 4.001283e-02  pred 3.964471e-02
+twist a=27 value 3.317656e-02  pred 3.345416e-02
+b=29 L=6 len2=12 len3=17 |I_b|=83151498 |A_b|=5939393
+twist a= 0 value 3.444395e-02  pred 3.448276e-02
+twist a= 1 value 3.549149e-02  pred 3.579167e-02
+twist a= 2 value 3.905641e-02  pred 3.915262e-02
+twist a= 3 value 3.720838e-02  pred 3.715951e-02
+twist a= 4 value 2.708995e-02  pred 2.731007e-02
+twist a= 5 value 2.135849e-02  pred 2.149400e-02
+twist a= 6 value 4.390726e-02  pred 4.372889e-02
+twist a= 7 value 1.132951e-02  pred 1.208307e-02
+twist a= 8 value 4.177833e-02  pred 4.215626e-02
+twist a= 9 value 3.852541e-03  pred 3.961991e-03
+twist a=10 value 1.835395e-02  pred 1.866344e-02
+twist a=11 value 3.396525e-02  pred 3.442229e-02
+twist a=12 value 4.198674e-03  pred 4.207291e-03
+twist a=13 value 6.722170e-02  pred 6.789572e-02
+twist a=14 value 1.326077e-03  pred 1.189061e-03
+twist a=15 value 7.779335e-02  pred 7.771288e-02
+twist a=16 value 3.932824e-03  pred 3.786381e-03
+twist a=17 value 3.806881e-02  pred 3.829999e-02
+twist a=18 value 2.092072e-02  pred 2.106336e-02
+twist a=19 value 5.314679e-03  pred 4.912676e-03
+twist a=20 value 6.864453e-02  pred 6.834019e-02
+twist a=21 value 1.279516e-02  pred 1.282207e-02
+twist a=22 value 4.836952e-02  pred 4.892866e-02
+twist a=23 value 2.717133e-02  pred 2.784263e-02
+twist a=24 value 3.137909e-02  pred 3.138879e-02
+twist a=25 value 3.251066e-02  pred 3.292128e-02
+twist a=26 value 3.470365e-02  pred 3.475542e-02
+twist a=27 value 3.580944e-02  pred 3.568646e-02
+b=29 L=6 len2=12 len3=17 |I_b|=83151498 |A_b|=5939393
+single pos 0 opt 1.859618e-01 (plain 1.859562e-01)
+single pos 1 opt 1.859641e-01 (plain 1.859562e-01)
+single pos 2 opt 1.859635e-01 (plain 1.859562e-01)
+single pos 3 opt 1.859633e-01 (plain 1.859562e-01)
+single pos 4 opt 1.859667e-01 (plain 1.859562e-01)
+single pos 5 opt 1.859659e-01 (plain 1.859562e-01)
+single pos 6 opt 1.859647e-01 (plain 1.859562e-01)
+single pos 7 opt 1.859645e-01 (plain 1.859562e-01)
+single pos 8 opt 1.859634e-01 (plain 1.859562e-01)
+single pos 9 opt 1.859680e-01 (plain 1.859562e-01)
+single pos 10 opt 1.859646e-01 (plain 1.859562e-01)
+single pos 11 opt 1.859568e-01 (plain 1.859562e-01)
+single pos 12 opt 1.859658e-01 (plain 1.859562e-01)
+single pos 13 opt 1.859638e-01 (plain 1.859562e-01)
+single pos 14 opt 1.859626e-01 (plain 1.859562e-01)
+single pos 15 opt 1.859662e-01 (plain 1.859562e-01)
+single pos 16 opt 1.859663e-01 (plain 1.859562e-01)
+single pos 17 opt 1.859642e-01 (plain 1.859562e-01)
+single pos 18 opt 1.859654e-01 (plain 1.859562e-01)
+single pos 19 opt 1.859668e-01 (plain 1.859562e-01)
+single pos 20 opt 1.859624e-01 (plain 1.859562e-01)
+single pos 22 opt 1.859608e-01 (plain 1.859562e-01)
+single pos 23 opt 1.859624e-01 (plain 1.859562e-01)
+single pos 24 opt 1.859616e-01 (plain 1.859562e-01)
+single pos 25 opt 1.859629e-01 (plain 1.859562e-01)
+single pos 26 opt 1.859625e-01 (plain 1.859562e-01)
+single pos 27 opt 1.859639e-01 (plain 1.859562e-01)
+single pos 28 opt 1.859640e-01 (plain 1.859562e-01)
+best single pos 9 1.859680e-01
+b=29 L=6 len2=12 len3=17 |I_b|=83151498 |A_b|=5939393
+single pos 0 opt 3.465576e-02 (plain 3.464341e-02)
+single pos 1 opt 3.466645e-02 (plain 3.464341e-02)
+single pos 2 opt 3.467267e-02 (plain 3.464341e-02)
+single pos 3 opt 3.467433e-02 (plain 3.464341e-02)
+single pos 4 opt 3.469656e-02 (plain 3.464341e-02)
+single pos 5 opt 3.467984e-02 (plain 3.464341e-02)
+single pos 6 opt 3.467950e-02 (plain 3.464341e-02)
+single pos 7 opt 3.468450e-02 (plain 3.464341e-02)
+single pos 8 opt 3.466865e-02 (plain 3.464341e-02)
+single pos 9 opt 3.468203e-02 (plain 3.464341e-02)
+single pos 10 opt 3.467901e-02 (plain 3.464341e-02)
+single pos 11 opt 3.464668e-02 (plain 3.464341e-02)
+single pos 12 opt 3.467003e-02 (plain 3.464341e-02)
+single pos 13 opt 3.467049e-02 (plain 3.464341e-02)
+single pos 14 opt 3.468803e-02 (plain 3.464341e-02)
+single pos 15 opt 3.467437e-02 (plain 3.464341e-02)
+single pos 16 opt 3.468881e-02 (plain 3.464341e-02)
+single pos 17 opt 3.469225e-02 (plain 3.464341e-02)
+single pos 18 opt 3.468712e-02 (plain 3.464341e-02)
+single pos 19 opt 3.467469e-02 (plain 3.464341e-02)
+single pos 22 opt 3.467832e-02 (plain 3.464341e-02)
+single pos 23 opt 3.467517e-02 (plain 3.464341e-02)
+single pos 24 opt 3.467504e-02 (plain 3.464341e-02)
+single pos 25 opt 3.466920e-02 (plain 3.464341e-02)
+single pos 26 opt 3.466535e-02 (plain 3.464341e-02)
+single pos 27 opt 3.466769e-02 (plain 3.464341e-02)
+single pos 28 opt 3.467653e-02 (plain 3.464341e-02)
+best single pos 4 3.469656e-02
+Wed Dec 23 15:57:46 UTC 2026

@@ -1,0 +1,93 @@
+| b | |S| | restr | optimum Q | model b^(-|S|/2) | C1 iid | C2 perm | E = Q/max(M0,C1,C2) | informative |
+|---|---|---|---|---|---|---|---|---|
+| 13 | 1 | a | 1.000e+00 | 2.774e-01 | 1.000e+00 | 1.000e+00 | 1.00 | no |
+| 13 | 1 | c | 1.000e+00 | 2.774e-01 | 1.000e+00 | 1.000e+00 | 1.00 | no |
+| 13 | 1 | e | 1.000e+00 | 2.774e-01 | 1.000e+00 | 1.000e+00 | 1.00 | no |
+| 13 | 2 | a | 1.000e+00 | 7.692e-02 | 1.000e+00 | 1.000e+00 | 1.00 | no |
+| 13 | 2 | c | 1.000e+00 | 7.692e-02 | 1.000e+00 | 1.000e+00 | 1.00 | no |
+| 13 | 2 | e | 1.000e+00 | 7.692e-02 | 1.000e+00 | 1.000e+00 | 1.00 | no |
+| 17 | 1 | a | 8.067e-01 | 2.425e-01 | 8.455e-01 | 8.033e-01 | 0.95 | no |
+| 17 | 1 | c | 6.780e-01 | 2.425e-01 | 6.872e-01 | 6.780e-01 | 0.99 | no |
+| 17 | 1 | e | 7.252e-01 | 2.425e-01 | 7.867e-01 | 7.473e-01 | 0.92 | no |
+| 17 | 2 | a | 8.010e-01 | 5.882e-02 | 8.359e-01 | 7.839e-01 | 0.96 | no |
+| 17 | 2 | c | 6.477e-01 | 5.882e-02 | 6.439e-01 | 6.588e-01 | 0.98 | no |
+| 17 | 2 | e | 7.382e-01 | 5.882e-02 | 7.838e-01 | 7.338e-01 | 0.94 | no |
+| 17 | 3 | a | 7.616e-01 | 1.427e-02 | 8.147e-01 | 7.616e-01 | 0.93 | no |
+| 17 | 3 | c | 6.192e-01 | 1.427e-02 | 6.183e-01 | 6.061e-01 | 1.00 | no |
+| 17 | 3 | e | 7.252e-01 | 1.427e-02 | 7.923e-01 | 7.393e-01 | 0.92 | no |
+| 29 | 1 | a | 1.862e-01 | 1.857e-01 | 1.864e-01 | 1.862e-01 | 1.00 | yes |
+| 29 | 1 | c | 1.861e-01 | 1.857e-01 | 1.858e-01 | 1.861e-01 | 1.00 | yes |
+| 29 | 1 | e | 1.861e-01 | 1.857e-01 | 1.865e-01 | 1.861e-01 | 1.00 | yes |
+| 29 | 2 | a | 3.550e-02 | 3.448e-02 | 3.612e-02 | 3.556e-02 | 0.98 | yes |
+| 29 | 2 | c | 3.515e-02 | 3.448e-02 | 3.526e-02 | 3.516e-02 | 1.00 | yes |
+| 29 | 2 | e | 3.535e-02 | 3.448e-02 | 3.573e-02 | 3.540e-02 | 0.99 | yes |
+| 29 | 3 | a | 1.419e-02 | 6.403e-03 | 1.481e-02 | 1.407e-02 | 0.96 | no |
+| 29 | 3 | c | 1.092e-02 | 6.403e-03 | 1.093e-02 | 1.087e-02 | 1.00 | yes |
+| 29 | 3 | e | 1.320e-02 | 6.403e-03 | 1.392e-02 | 1.324e-02 | 0.95 | no |
+| 29 | 4 | a | 1.387e-02 | 1.189e-03 | 1.455e-02 | 1.381e-02 | 0.95 | no |
+| 29 | 4 | c | 1.040e-02 | 1.189e-03 | 1.054e-02 | 1.041e-02 | 0.99 | no |
+| 29 | 4 | e | 1.315e-02 | 1.189e-03 | 1.386e-02 | 1.317e-02 | 0.95 | no |
+| 37 | 1 | a | 1.652e-01 | 1.644e-01 | 1.651e-01 | 1.652e-01 | 1.00 | yes |
+| 37 | 1 | c | 1.651e-01 | 1.644e-01 | 1.648e-01 | 1.651e-01 | 1.00 | yes |
+| 37 | 1 | e | 1.651e-01 | 1.644e-01 | 1.652e-01 | 1.651e-01 | 1.00 | yes |
+| 37 | 2 | a | 2.924e-02 | 2.703e-02 | 2.944e-02 | 2.938e-02 | 0.99 | yes |
+| 37 | 2 | c | 2.850e-02 | 2.703e-02 | 2.818e-02 | 2.855e-02 | 1.00 | yes |
+| 37 | 2 | e | 2.886e-02 | 2.703e-02 | 2.889e-02 | 2.896e-02 | 1.00 | yes |
+| 37 | 3 | a | 1.835e-02 | 4.443e-03 | 1.909e-02 | 1.831e-02 | 0.96 | no |
+| 37 | 3 | c | 1.411e-02 | 4.443e-03 | 1.431e-02 | 1.406e-02 | 0.99 | no |
+| 37 | 3 | e | 1.691e-02 | 4.443e-03 | 1.772e-02 | 1.686e-02 | 0.95 | no |
+| 53 | 1 | a | 1.388e-01 | 1.374e-01 | 1.387e-01 | 1.388e-01 | 1.00 | yes |
+| 53 | 2 | a | 2.753e-02 | 1.887e-02 | 2.813e-02 | 2.774e-02 | 0.98 | yes |
+R1 restr=a E(|S|=1..4) = 1.00 0.98 0.96 0.95 -> no
+R1 restr=c E(|S|=1..4) = 1.00 1.00 1.00 0.99 -> no
+R1 restr=e E(|S|=1..4) = 1.00 0.99 0.95 0.95 -> no
+R2 |S|=1 restr=a bases [13, 17, 29, 37, 53] E = 1.00 0.95 1.00 1.00 1.00 -> no
+R2 |S|=1 restr=c bases [13, 17, 29, 37] E = 1.00 0.99 1.00 1.00 -> no
+R2 |S|=1 restr=e bases [13, 17, 29, 37] E = 1.00 0.92 1.00 1.00 -> no
+R2 |S|=2 restr=a bases [13, 17, 29, 37, 53] E = 1.00 0.96 0.98 0.99 0.98 -> no
+R2 |S|=2 restr=c bases [13, 17, 29, 37] E = 1.00 0.98 1.00 1.00 -> no
+R2 |S|=2 restr=e bases [13, 17, 29, 37] E = 1.00 0.94 0.99 1.00 -> no
+R2 |S|=3 restr=a bases [17, 29, 37] E = 0.93 0.96 0.96 -> no
+R2 |S|=3 restr=c bases [17, 29, 37] E = 1.00 1.00 0.99 -> no
+R2 |S|=3 restr=e bases [17, 29, 37] E = 0.92 0.95 0.95 -> no
+VERDICT: no resonance at the level measured
+
+f=1 starts: max over cfg of (real - C2) and of real/C2, per cell
+b=13 k=1 restr=a  max ratio real/C2 = 1.0000 (cfg 0 S=1 c=1 real 1.0000e+00 C2 1.0000e+00); max diff 0.00e+00
+b=13 k=1 restr=c  max ratio real/C2 = 1.0000 (cfg 2 S=1 c=8 real 1.0000e+00 C2 1.0000e+00); max diff 2.00e-07
+b=13 k=1 restr=e  max ratio real/C2 = 1.0000 (cfg 2 S=1 c=8 real 1.0000e+00 C2 1.0000e+00); max diff 1.00e-07
+b=13 k=2 restr=a  max ratio real/C2 = 1.0000 (cfg 0 S=1,2 c=1,1 real 1.0000e+00 C2 1.0000e+00); max diff 1.00e-07
+b=13 k=2 restr=c  max ratio real/C2 = 1.0000 (cfg 1 S=1,2 c=5,3 real 1.0000e+00 C2 1.0000e+00); max diff 1.00e-07
+b=13 k=2 restr=e  max ratio real/C2 = 1.0000 (cfg 1 S=1,2 c=5,3 real 1.0000e+00 C2 1.0000e+00); max diff 1.00e-07
+b=17 k=1 restr=a  max ratio real/C2 = 1.0081 (cfg 0 S=2 c=1 real 7.9048e-01 C2 7.8413e-01); max diff 6.35e-03
+b=17 k=1 restr=c  max ratio real/C2 = 1.0207 (cfg 3 S=3 c=1 real 6.6449e-01 C2 6.5100e-01); max diff 1.35e-02
+b=17 k=1 restr=e  max ratio real/C2 = 1.0234 (cfg 0 S=2 c=1 real 7.1498e-01 C2 6.9860e-01); max diff 1.64e-02
+b=17 k=2 restr=a  max ratio real/C2 = 1.0301 (cfg 0 S=1,2 c=1,1 real 7.7215e-01 C2 7.4962e-01); max diff 2.25e-02
+b=17 k=2 restr=c  max ratio real/C2 = 0.9964 (cfg 3 S=1,3 c=7,1 real 6.3908e-01 C2 6.4139e-01); max diff -2.31e-03
+b=17 k=2 restr=e  max ratio real/C2 = 1.0218 (cfg 3 S=1,3 c=7,1 real 7.3797e-01 C2 7.2221e-01); max diff 1.58e-02
+b=17 k=3 restr=a  max ratio real/C2 = 1.0350 (cfg 3 S=1,3,2 c=9,15,16 real 7.5686e-01 C2 7.3123e-01); max diff 2.56e-02
+b=17 k=3 restr=c  max ratio real/C2 = 1.0378 (cfg 0 S=1,2,3 c=1,1,1 real 5.8532e-01 C2 5.6403e-01); max diff 2.13e-02
+b=17 k=3 restr=e  max ratio real/C2 = 1.0123 (cfg 1 S=1,2,3 c=5,14,16 real 7.1775e-01 C2 7.0906e-01); max diff 8.69e-03
+b=29 k=1 restr=a  max ratio real/C2 = 1.0001 (cfg 3 S=5 c=16 real 1.8617e-01 C2 1.8615e-01); max diff 2.46e-05
+b=29 k=1 restr=c  max ratio real/C2 = 1.0002 (cfg 3 S=5 c=16 real 1.8608e-01 C2 1.8604e-01); max diff 3.43e-05
+b=29 k=1 restr=e  max ratio real/C2 = 1.0002 (cfg 3 S=5 c=16 real 1.8613e-01 C2 1.8610e-01); max diff 2.86e-05
+b=29 k=2 restr=a  max ratio real/C2 = 1.0033 (cfg 3 S=1,5 c=10,23 real 3.5411e-02 C2 3.5296e-02); max diff 1.15e-04
+b=29 k=2 restr=c  max ratio real/C2 = 1.0034 (cfg 3 S=1,5 c=10,23 real 3.5003e-02 C2 3.4883e-02); max diff 1.20e-04
+b=29 k=2 restr=e  max ratio real/C2 = 1.0037 (cfg 3 S=1,5 c=10,23 real 3.5280e-02 C2 3.5148e-02); max diff 1.31e-04
+b=29 k=3 restr=a  max ratio real/C2 = 1.0040 (cfg 2 S=4,1,3 c=24,2,4 real 1.4015e-02 C2 1.3959e-02); max diff 5.64e-05
+b=29 k=3 restr=c  max ratio real/C2 = 1.0186 (cfg 1 S=2,3,4 c=12,2,3 real 1.0923e-02 C2 1.0723e-02); max diff 1.99e-04
+b=29 k=3 restr=e  max ratio real/C2 = 1.0055 (cfg 2 S=4,1,3 c=24,2,4 real 1.3107e-02 C2 1.3036e-02); max diff 7.14e-05
+b=29 k=4 restr=a  max ratio real/C2 = 1.0204 (cfg 1 S=1,2,3,4 c=3,24,18,25 real 1.3866e-02 C2 1.3588e-02); max diff 2.78e-04
+b=29 k=4 restr=c  max ratio real/C2 = 1.0060 (cfg 1 S=1,2,3,4 c=3,24,18,25 real 1.0247e-02 C2 1.0186e-02); max diff 6.14e-05
+b=29 k=4 restr=e  max ratio real/C2 = 1.0132 (cfg 3 S=1,5,2,3 c=15,20,24,9 real 1.3132e-02 C2 1.2961e-02); max diff 1.71e-04
+b=37 k=1 restr=a  max ratio real/C2 = 1.0001 (cfg 2 S=1 c=36 real 1.6462e-01 C2 1.6461e-01); max diff 8.50e-06
+b=37 k=1 restr=c  max ratio real/C2 = 1.0000 (cfg 0 S=4 c=1 real 1.6507e-01 C2 1.6507e-01); max diff 2.00e-07
+b=37 k=1 restr=e  max ratio real/C2 = 1.0001 (cfg 1 S=4 c=31 real 1.6466e-01 C2 1.6465e-01); max diff 1.18e-05
+b=37 k=2 restr=a  max ratio real/C2 = 1.0033 (cfg 2 S=1,3 c=25,18 real 2.9006e-02 C2 2.8911e-02); max diff 9.52e-05
+b=37 k=2 restr=c  max ratio real/C2 = 1.0011 (cfg 2 S=1,3 c=25,18 real 2.8099e-02 C2 2.8069e-02); max diff 3.04e-05
+b=37 k=2 restr=e  max ratio real/C2 = 1.0070 (cfg 2 S=1,3 c=25,18 real 2.8663e-02 C2 2.8463e-02); max diff 2.00e-04
+b=37 k=3 restr=a  max ratio real/C2 = 1.0115 (cfg 3 S=1,7,6 c=8,21,7 real 1.8316e-02 C2 1.8107e-02); max diff 2.08e-04
+b=37 k=3 restr=c  max ratio real/C2 = 1.0072 (cfg 0 S=3,4,5 c=1,1,1 real 1.3938e-02 C2 1.3839e-02); max diff 9.99e-05
+b=37 k=3 restr=e  max ratio real/C2 = 1.0070 (cfg 1 S=3,4,5 c=13,15,27 real 1.6797e-02 C2 1.6681e-02); max diff 1.16e-04
+b=53 k=1 restr=a  max ratio real/C2 = 1.0004 (cfg 1 S=5 c=25 real 1.3884e-01 C2 1.3878e-01); max diff 5.64e-05
+b=53 k=2 restr=a  max ratio real/C2 = 1.0087 (cfg 3 S=1,10 c=42,30 real 2.7522e-02 C2 2.7283e-02); max diff 2.38e-04

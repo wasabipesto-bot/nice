@@ -2,11 +2,11 @@
 """P6 certificate generator.
 
 For base b and a residue class C = {n in I_b : n = r (mod Q)} (Q = (b-1)*b^j, r a root class),
-find roots n_0, n_1, ..., n_{b-1} in C such that the (b-1)x(b-1) integer matrix
-  V[i][d-1] = h_d(n_i) - h_d(n_0)   (i = 1..b-1, d = 1..b-1)
-has determinant +-(b-1).  h_d(n) = number of base-b digits equal to d in n^2 and n^3.
-Such a list is a certificate that the difference lattice of C equals
-  Lambda_triv = {v in Z^b : sum v = 0, sum d v_d = 0 mod (b-1)}   (see P6-CONGRUENCE.md, Lemma 1, 2).
+find roots n_0, n_1, ..., n_K in C such that the lattice spanned by the rows
+  V[i][d-1] = h_d(n_i) - h_d(n_0)   (i = 1..K, d = 1..b-1)
+has rank b-1 and index b-1 in Z^(b-1) (incremental Hermite form).  h_d(n) = number of base-b digits equal to d in
+n^2 and n^3.  Such a list certifies that the difference lattice of C equals
+  Lambda_triv = {v in Z^b : sum v = 0, sum d v_d = 0 mod (b-1)}   (see P6-CONGRUENCE.md, Lemmas 1-3).
 
 Usage: gen_cert.py B_MIN B_MAX J OUTFILE   (J = 0: classes mod b-1; J >= 1: classes mod (b-1) b^J)
 Output lines:  CERT b Q r n_0 n_1 ... n_K (the differences n_i - n_0 generate a lattice of index b-1)     or   FAIL b Q r <class size or 'sampled'> <hnf diag>

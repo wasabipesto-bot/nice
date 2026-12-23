@@ -1,0 +1,110 @@
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=-4 lam=(-4, 6, -2) a/p=0.3111 c/p=0.3778 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 67389 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1497276 (0.7140 p) sum of arc lengths=1531757 bound=1558494 ok=True ; digits of O outside H=0
+  |T1 \ H|=157956  (1/2)|H^c|=299938  bound=913108 ok=True
+  G=1309182 (0.6243 b) used=1549912 U=547240 G/used=0.8447 ; G+U+1=1856423 <= (p+|H|)/2+T1err+U+1=2957624 : True ; theorem bound 3148008 (1.5011 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=-4 lam=(-4, 6, -2) a/p=0.1753 c/p=0.6854 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 67389 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1385832 (0.6608 p) sum of arc lengths=1531757 bound=1558494 ok=True ; digits of O outside H=0
+  |T1 \ H|=83218  (1/2)|H^c|=355660  bound=968830 ok=True
+  G=1191579 (0.5682 b) used=1549912 U=547240 G/used=0.7688 ; G+U+1=1738820 <= (p+|H|)/2+T1err+U+1=2901902 : True ; theorem bound 3148008 (1.5011 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=-3 lam=(-3, 4, -1) a/p=0.3111 c/p=0.3778 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 63131 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1490892 (0.7109 p) sum of arc lengths=1518989 bound=1545720 ok=True ; digits of O outside H=0
+  |T1 \ H|=163287  (1/2)|H^c|=303130  bound=763012 ok=True
+  G=1426615 (0.6803 b) used=1549912 U=547240 G/used=0.9204 ; G+U+1=1973856 <= (p+|H|)/2+T1err+U+1=2801144 : True ; theorem bound 2988333 (1.4249 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=-3 lam=(-3, 4, -1) a/p=0.1753 c/p=0.6854 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 63131 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1373064 (0.6547 p) sum of arc lengths=1518989 bound=1545720 ok=True ; digits of O outside H=0
+  |T1 \ H|=85458  (1/2)|H^c|=362044  bound=821926 ok=True
+  G=1273148 (0.6071 b) used=1549912 U=547240 G/used=0.8214 ; G+U+1=1820389 <= (p+|H|)/2+T1err+U+1=2742230 : True ; theorem bound 2988333 (1.4249 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=-2 lam=(-2, 2, 0) a/p=0.3111 c/p=0.3778 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 58873 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1484508 (0.7079 p) sum of arc lengths=1506221 bound=1532946 ok=True ; digits of O outside H=0
+  |T1 \ H|=168946  (1/2)|H^c|=306322  bound=612916 ok=True
+  G=1059928 (0.5054 b) used=1549912 U=547240 G/used=0.6839 ; G+U+1=1607169 <= (p+|H|)/2+T1err+U+1=2644664 : True ; theorem bound 2828658 (1.3488 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=-2 lam=(-2, 2, 0) a/p=0.1753 c/p=0.6854 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 58873 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1360296 (0.6486 p) sum of arc lengths=1506221 bound=1532946 ok=True ; digits of O outside H=0
+  |T1 \ H|=87747  (1/2)|H^c|=368428  bound=675022 ok=True
+  G=1033597 (0.4929 b) used=1549912 U=547240 G/used=0.6669 ; G+U+1=1580838 <= (p+|H|)/2+T1err+U+1=2582558 : True ; theorem bound 2828658 (1.3488 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=-1 lam=(-1, 0, 1) a/p=0.3111 c/p=0.3778 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 54615 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1484508 (0.7079 p) sum of arc lengths=1506221 bound=1532946 ok=True ; digits of O outside H=0
+  |T1 \ H|=81  (1/2)|H^c|=306322  bound=459628 ok=True
+  G=1247676 (0.5949 b) used=1549912 U=547240 G/used=0.8050 ; G+U+1=1794917 <= (p+|H|)/2+T1err+U+1=2491376 : True ; theorem bound 2675370 (1.2757 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=-1 lam=(-1, 0, 1) a/p=0.1753 c/p=0.6854 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 54615 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1360296 (0.6486 p) sum of arc lengths=1506221 bound=1532946 ok=True ; digits of O outside H=0
+  |T1 \ H|=40  (1/2)|H^c|=368428  bound=521734 ok=True
+  G=1167718 (0.5568 b) used=1549912 U=547240 G/used=0.7534 ; G+U+1=1714959 <= (p+|H|)/2+T1err+U+1=2429270 : True ; theorem bound 2675370 (1.2757 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=0 lam=(0, -2, 2) a/p=0.3111 c/p=0.3778 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 58873 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1484508 (0.7079 p) sum of arc lengths=1506221 bound=1532946 ok=True ; digits of O outside H=0
+  |T1 \ H|=179303  (1/2)|H^c|=306322  bound=612916 ok=True
+  G=1084141 (0.5170 b) used=1549912 U=547240 G/used=0.6995 ; G+U+1=1631382 <= (p+|H|)/2+T1err+U+1=2644664 : True ; theorem bound 2828658 (1.3488 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=0 lam=(0, -2, 2) a/p=0.1753 c/p=0.6854 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 58873 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1360296 (0.6486 p) sum of arc lengths=1506221 bound=1532946 ok=True ; digits of O outside H=0
+  |T1 \ H|=87650  (1/2)|H^c|=368428  bound=675022 ok=True
+  G=1043931 (0.4978 b) used=1549912 U=547240 G/used=0.6735 ; G+U+1=1591172 <= (p+|H|)/2+T1err+U+1=2582558 : True ; theorem bound 2828658 (1.3488 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=1 lam=(1, -4, 3) a/p=0.3111 c/p=0.3778 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 63131 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1490892 (0.7109 p) sum of arc lengths=1518989 bound=1545720 ok=True ; digits of O outside H=0
+  |T1 \ H|=179982  (1/2)|H^c|=303130  bound=763012 ok=True
+  G=1437146 (0.6853 b) used=1549912 U=547240 G/used=0.9272 ; G+U+1=1984387 <= (p+|H|)/2+T1err+U+1=2801144 : True ; theorem bound 2988333 (1.4249 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=1 lam=(1, -4, 3) a/p=0.1753 c/p=0.6854 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 63131 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1366680 (0.6517 p) sum of arc lengths=1518989 bound=1545720 ok=True ; digits of O outside H=0
+  |T1 \ H|=87662  (1/2)|H^c|=365236  bound=825118 ok=True
+  G=1278081 (0.6094 b) used=1549912 U=547240 G/used=0.8246 ; G+U+1=1825322 <= (p+|H|)/2+T1err+U+1=2739038 : True ; theorem bound 2988333 (1.4249 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=2 lam=(2, -6, 4) a/p=0.3111 c/p=0.3778 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 67389 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1497276 (0.7140 p) sum of arc lengths=1531757 bound=1558494 ok=True ; digits of O outside H=0
+  |T1 \ H|=180106  (1/2)|H^c|=299938  bound=913108 ok=True
+  G=1320007 (0.6294 b) used=1549912 U=547240 G/used=0.8517 ; G+U+1=1867248 <= (p+|H|)/2+T1err+U+1=2957624 : True ; theorem bound 3148008 (1.5011 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=2 lam=(2, -6, 4) a/p=0.1753 c/p=0.6854 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 67389 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1373064 (0.6547 p) sum of arc lengths=1531757 bound=1558494 ok=True ; digits of O outside H=0
+  |T1 \ H|=87392  (1/2)|H^c|=362044  bound=975214 ok=True
+  G=1201707 (0.5730 b) used=1549912 U=547240 G/used=0.7753 ; G+U+1=1748948 <= (p+|H|)/2+T1err+U+1=2895518 : True ; theorem bound 3148008 (1.5011 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=3 lam=(3, -8, 5) a/p=0.3111 c/p=0.3778 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 71647 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1503660 (0.7170 p) sum of arc lengths=1544525 bound=1571268 ok=True ; digits of O outside H=0
+  |T1 \ H|=147345  (1/2)|H^c|=296746  bound=1063204 ok=True
+  G=1291165 (0.6157 b) used=1549912 U=547240 G/used=0.8331 ; G+U+1=1838406 <= (p+|H|)/2+T1err+U+1=3114104 : True ; theorem bound 3307683 (1.5772 b)
+k=21 j=5 m=160 s=2129 E=340640 V=147 ell0=3 lam=(3, -8, 5) a/p=0.1753 c/p=0.6854 e0=2570 e2=2129
+  formula-check mismatches=0  H*: 71647 < p/5=419430 : True  middle extents disjoint: True
+  |H|=1379448 (0.6578 p) sum of arc lengths=1544525 bound=1571268 ok=True ; digits of O outside H=0
+  |T1 \ H|=71125  (1/2)|H^c|=358852  bound=1125310 ok=True
+  G=1177500 (0.5615 b) used=1549912 U=547240 G/used=0.7597 ; G+U+1=1724741 <= (p+|H|)/2+T1err+U+1=3051998 : True ; theorem bound 3307683 (1.5772 b)
+k=23 j=6 m=320 s=4751 E=1520320 V=115 ell0=-2 lam=(-2, 2, 0) a/p=0.3111 c/p=0.3778 e0=5096 e2=4751
+  formula-check mismatches=0  H*: 221619 < p/5=1677721 : True  middle extents disjoint: True
+  |H|=6403800 (0.7634 p) sum of arc lengths=6493069 bound=6732198 ok=True ; digits of O outside H=0
+  |T1 \ H|=746378  (1/2)|H^c|=992404  bound=1676566 ok=True
+  G=4845165 (0.5776 b) used=7259528 U=1129080 G/used=0.6674 ; G+U+1=5974246 <= (p+|H|)/2+T1err+U+1=9209446 : True ; theorem bound 9694224 (1.1556 b)
+k=21 j=9 m=2560 s=161 E=412160 V=2355 ell0=-2 lam=(-2, 2, 0) a/p=0.3111 c/p=0.3778 e0=7226 e2=161
+  formula-check mismatches=0  H*: 13128169 < p/5=419430 : False  middle extents disjoint: False
+  |H|=2097151 (1.0000 p) sum of arc lengths=39336269 bound=41035218 ok=True ; digits of O outside H=0
+  |T1 \ H|=0  (1/2)|H^c|=0  bound=23202 ok=True
+  G=1234214 (0.5885 b) used=2049208 U=47944 G/used=0.6023 ; G+U+1=1282159 <= (p+|H|)/2+T1err+U+1=2168298 : True ; theorem bound 21653058 (10.3250 b)
+k=23 j=6 m=320 s=4751 E=1520320 V=115 ell0=1 lam=(1, -4, 3) a/p=0.3111 c/p=0.3778 e0=5096 e2=4751
+  formula-check mismatches=0  H*: 231121 < p/5=1677721 : True  middle extents disjoint: True
+  |H|=6387504 (0.7614 p) sum of arc lengths=6521569 bound=6760704 ok=True ; digits of O outside H=0
+  |T1 \ H|=757955  (1/2)|H^c|=1000552  bound=2026786 ok=True
+  G=6580875 (0.7845 b) used=7259528 U=1129080 G/used=0.9065 ; G+U+1=7709956 <= (p+|H|)/2+T1err+U+1=9543370 : True ; theorem bound 10050549 (1.1981 b)
+k=21 j=9 m=2560 s=161 E=412160 V=2355 ell0=1 lam=(1, -4, 3) a/p=0.3111 c/p=0.3778 e0=7226 e2=161
+  formula-check mismatches=0  H*: 13128491 < p/5=419430 : False  middle extents disjoint: False
+  |H|=2097151 (1.0000 p) sum of arc lengths=39337229 bound=41036184 ok=True ; digits of O outside H=0
+  |T1 \ H|=0  (1/2)|H^c|=0  bound=34794 ok=True
+  G=1401353 (0.6682 b) used=2049208 U=47944 G/used=0.6839 ; G+U+1=1449298 <= (p+|H|)/2+T1err+U+1=2179890 : True ; theorem bound 21665133 (10.3307 b)
+k=23 j=6 m=320 s=4751 E=1520320 V=115 ell0=3 lam=(3, -8, 5) a/p=0.3111 c/p=0.3778 e0=5096 e2=4751
+  formula-check mismatches=0  H*: 250125 < p/5=1677721 : True  middle extents disjoint: True
+  |H|=6387504 (0.7614 p) sum of arc lengths=6578569 bound=6817716 ok=True ; digits of O outside H=0
+  |T1 \ H|=608800  (1/2)|H^c|=1000552  bound=2710930 ok=True
+  G=5904000 (0.7038 b) used=7259528 U=1129080 G/used=0.8133 ; G+U+1=7033081 <= (p+|H|)/2+T1err+U+1=10227514 : True ; theorem bound 10763199 (1.2831 b)
+k=21 j=9 m=2560 s=161 E=412160 V=2355 ell0=3 lam=(3, -8, 5) a/p=0.3111 c/p=0.3778 e0=7226 e2=161
+  formula-check mismatches=0  H*: 13129135 < p/5=419430 : False  middle extents disjoint: False
+  |H|=2097151 (1.0000 p) sum of arc lengths=39339149 bound=41038116 ok=True ; digits of O outside H=0
+  |T1 \ H|=0  (1/2)|H^c|=0  bound=57978 ok=True
+  G=1400324 (0.6677 b) used=2049208 U=47944 G/used=0.6833 ; G+U+1=1448269 <= (p+|H|)/2+T1err+U+1=2203074 : True ; theorem bound 21689283 (10.3423 b)

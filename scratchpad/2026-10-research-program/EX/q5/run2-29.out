@@ -1,0 +1,241 @@
+b=29 k=1 S=3 c=1 N=5939393 sum(b_j-1)=739
+  F(e(1 d^2/b)) = 0.311744
+  Phi = prod F = 3.117439e-01   model b^(-k/2) = 1.856953e-01
+  twist start values (top 5): a=15 2.960590e-01  a=11 2.913547e-01  a=21 2.790683e-01  a=5 2.574414e-01  a=19 2.548987e-01  
+  twist start a=0 (plain) 1.859562e-01
+  RUN2 a=15 start=2.960590e-01 after=2.961409e-01 gain=8.189e-05 sweeps=3
+  RUN2 a=11 start=2.913547e-01 after=2.914393e-01 gain=8.456e-05 sweeps=3
+  best=2.961409e-01 (a=15)  E_F=best/Phi=0.9499  null gain G=1.051e-04 sd_G=5.466e-06
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.1039 (at position 0)
+  C3 perm 0: start=2.960590e-01 after=2.961412e-01 gain=8.220e-05
+  C3 perm 1: start=2.960590e-01 after=2.961412e-01 gain=8.222e-05
+  C3 perm 2: start=2.960590e-01 after=2.961410e-01 gain=8.203e-05
+  C3 perm 3: start=2.960590e-01 after=2.961411e-01 gain=8.213e-05
+  C3 perm 4: start=2.960590e-01 after=2.961411e-01 gain=8.207e-05
+  C3 gains: mean=8.213e-05 sd=7.950e-08  (real gain 8.189e-05)
+b=29 k=1 S=3 c=20 N=5939393 sum(b_j-1)=739
+  F(e(20 d^2/b)) = 0.341252
+  Phi = prod F = 3.412520e-01   model b^(-k/2) = 1.856953e-01
+  twist start values (top 5): a=12 2.947445e-01  a=23 2.643187e-01  a=5 2.437516e-01  a=19 2.422899e-01  a=24 2.343126e-01  
+  twist start a=0 (plain) 1.852033e-01
+  RUN2 a=12 start=2.947445e-01 after=2.948555e-01 gain=1.110e-04 sweeps=4
+  RUN2 a=23 start=2.643187e-01 after=2.644535e-01 gain=1.348e-04 sweeps=4
+  best=2.948555e-01 (a=12)  E_F=best/Phi=0.8640  null gain G=1.055e-04 sd_G=5.490e-06
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 1.0000 (at position 0)
+  C3 perm 0: start=2.947445e-01 after=2.948536e-01 gain=1.091e-04
+  C3 perm 1: start=2.947445e-01 after=2.948515e-01 gain=1.071e-04
+  C3 perm 2: start=2.947445e-01 after=2.948557e-01 gain=1.112e-04
+  C3 perm 3: start=2.947445e-01 after=2.948544e-01 gain=1.099e-04
+  C3 perm 4: start=2.947445e-01 after=2.948541e-01 gain=1.096e-04
+  C3 gains: mean=1.094e-04 sd=1.506e-06  (real gain 1.110e-04)
+b=29 k=1 S=1 c=6 N=5939393 sum(b_j-1)=739
+  F(e(6 d^2/b)) = 0.389293
+  Phi = prod F = 3.892926e-01   model b^(-k/2) = 1.856953e-01
+  twist start values (top 5): a=8 3.469463e-01  a=20 2.932199e-01  a=13 2.616968e-01  a=15 2.613769e-01  a=25 2.337803e-01  
+  twist start a=0 (plain) 1.855085e-01
+  RUN2 a=8 start=3.469463e-01 after=3.470506e-01 gain=1.043e-04 sweeps=3
+  RUN2 a=20 start=2.932199e-01 after=2.933485e-01 gain=1.286e-04 sweeps=4
+  best=3.470506e-01 (a=8)  E_F=best/Phi=0.8915  null gain G=8.966e-05 sd_G=4.664e-06
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.9505 (at position 0)
+  C3 perm 0: start=3.469463e-01 after=3.470511e-01 gain=1.049e-04
+  C3 perm 1: start=3.469463e-01 after=3.470507e-01 gain=1.045e-04
+  C3 perm 2: start=3.469463e-01 after=3.470520e-01 gain=1.057e-04
+  C3 perm 3: start=3.469463e-01 after=3.470518e-01 gain=1.055e-04
+  C3 perm 4: start=3.469463e-01 after=3.470543e-01 gain=1.080e-04
+  C3 gains: mean=1.057e-04 sd=1.380e-06  (real gain 1.043e-04)
+b=29 k=1 S=5 c=16 N=5939393 sum(b_j-1)=739
+  F(e(16 d^2/b)) = 0.321431
+  Phi = prod F = 3.214308e-01   model b^(-k/2) = 1.856953e-01
+  twist start values (top 5): a=18 2.927920e-01  a=21 2.832454e-01  a=7 2.689989e-01  a=4 2.468177e-01  a=15 2.402037e-01  
+  twist start a=0 (plain) 1.859448e-01
+  RUN2 a=18 start=2.927920e-01 after=2.928758e-01 gain=8.381e-05 sweeps=3
+  RUN2 a=21 start=2.832454e-01 after=2.833604e-01 gain=1.150e-04 sweeps=4
+  best=2.928758e-01 (a=18)  E_F=best/Phi=0.9112  null gain G=1.062e-04 sd_G=5.527e-06
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.9507 (at position 0)
+  C3 perm 0: start=2.927920e-01 after=2.928784e-01 gain=8.639e-05
+  C3 perm 1: start=2.927920e-01 after=2.928815e-01 gain=8.954e-05
+  C3 perm 2: start=2.927920e-01 after=2.928849e-01 gain=9.297e-05
+  C3 perm 3: start=2.927920e-01 after=2.928825e-01 gain=9.050e-05
+  C3 perm 4: start=2.927920e-01 after=2.928823e-01 gain=9.030e-05
+  C3 gains: mean=8.994e-05 sd=2.363e-06  (real gain 8.381e-05)
+b=29 k=2 S=2,3 c=1,1 N=5939393 sum(b_j-1)=711
+  F(e(1 d^2/b)) = 0.311744
+  F(e(1 d^2/b)) = 0.311744
+  Phi = prod F = 9.718426e-02   model b^(-k/2) = 3.448276e-02
+  twist start values (top 5): a=15 8.820161e-02  a=11 8.509612e-02  a=21 7.760157e-02  a=5 6.607086e-02  a=19 6.452665e-02  
+  twist start a=0 (plain) 3.465084e-02
+  RUN2 a=15 start=8.820161e-02 after=8.849666e-02 gain=2.950e-04 sweeps=11
+  RUN2 a=11 start=8.509612e-02 after=8.543666e-02 gain=3.405e-04 sweeps=8
+  best=8.849666e-02 (a=15)  E_F=best/Phi=0.9106  null gain G=3.393e-04 sd_G=1.800e-05
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.1969 (at position 0)
+  C3 perm 0: start=8.820161e-02 after=8.852977e-02 gain=3.282e-04
+  C3 perm 1: start=8.820161e-02 after=8.852397e-02 gain=3.224e-04
+  C3 perm 2: start=8.820161e-02 after=8.854304e-02 gain=3.414e-04
+  C3 perm 3: start=8.820161e-02 after=8.852454e-02 gain=3.229e-04
+  C3 perm 4: start=8.820161e-02 after=8.851355e-02 gain=3.119e-04
+  C3 gains: mean=3.254e-04 sd=1.074e-05  (real gain 2.950e-04)
+b=29 k=2 S=2,3 c=19,4 N=5939393 sum(b_j-1)=711
+  F(e(19 d^2/b)) = 0.310726
+  F(e(4 d^2/b)) = 0.368505
+  Phi = prod F = 1.145040e-01   model b^(-k/2) = 3.448276e-02
+  twist start values (top 5): a=13 7.319384e-02  a=15 5.299941e-02  a=10 4.828803e-02  a=2 4.672204e-02  a=26 4.508846e-02  
+  twist start a=0 (plain) 3.433571e-02
+  RUN2 a=13 start=7.319384e-02 after=7.364143e-02 gain=4.476e-04 sweeps=15
+  RUN2 a=15 start=5.299941e-02 after=5.356890e-02 gain=5.695e-04 sweeps=34
+  best=7.364143e-02 (a=13)  E_F=best/Phi=0.6431  null gain G=4.089e-04 sd_G=2.169e-05
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.0578 (at position 0)
+  C3 perm 0: start=7.319384e-02 after=7.357740e-02 gain=3.836e-04
+  C3 perm 1: start=7.319384e-02 after=7.356810e-02 gain=3.743e-04
+  C3 perm 2: start=7.319384e-02 after=7.360543e-02 gain=4.116e-04
+  C3 perm 3: start=7.319384e-02 after=7.359168e-02 gain=3.978e-04
+  C3 perm 4: start=7.319384e-02 after=7.358115e-02 gain=3.873e-04
+  C3 gains: mean=3.909e-04 sd=1.432e-05  (real gain 4.476e-04)
+b=29 k=2 S=3,2 c=14,4 N=5939393 sum(b_j-1)=711
+  F(e(14 d^2/b)) = 0.253018
+  F(e(4 d^2/b)) = 0.368505
+  Phi = prod F = 9.323846e-02   model b^(-k/2) = 3.448276e-02
+  twist start values (top 5): a=10 8.338407e-02  a=18 6.420859e-02  a=9 4.822411e-02  a=23 4.531231e-02  a=2 4.115867e-02  
+  twist start a=0 (plain) 3.464341e-02
+  RUN2 a=10 start=8.338407e-02 after=8.375014e-02 gain=3.661e-04 sweeps=24
+  RUN2 a=18 start=6.420859e-02 after=6.465988e-02 gain=4.513e-04 sweeps=17
+  best=8.375014e-02 (a=10)  E_F=best/Phi=0.8982  null gain G=3.589e-04 sd_G=1.904e-05
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.9548 (at position 0)
+  C3 perm 0: start=8.338407e-02 after=8.372337e-02 gain=3.393e-04
+  C3 perm 1: start=8.338407e-02 after=8.372986e-02 gain=3.458e-04
+  C3 perm 2: start=8.338407e-02 after=8.373097e-02 gain=3.469e-04
+  C3 perm 3: start=8.338407e-02 after=8.374600e-02 gain=3.619e-04
+  C3 perm 4: start=8.338407e-02 after=8.374801e-02 gain=3.639e-04
+  C3 gains: mean=3.516e-04 sd=1.080e-05  (real gain 3.661e-04)
+b=29 k=2 S=1,5 c=10,23 N=5939393 sum(b_j-1)=711
+  F(e(10 d^2/b)) = 0.310726
+  F(e(23 d^2/b)) = 0.389293
+  Phi = prod F = 1.209632e-01   model b^(-k/2) = 3.448276e-02
+  twist start values (top 5): a=15 7.779335e-02  a=20 6.864453e-02  a=13 6.722170e-02  a=22 4.836952e-02  a=6 4.390726e-02  
+  twist start a=0 (plain) 3.444395e-02
+  RUN2 a=15 start=7.779335e-02 after=7.818105e-02 gain=3.877e-04 sweeps=12
+  RUN2 a=20 start=6.864453e-02 after=6.905260e-02 gain=4.081e-04 sweeps=19
+  best=7.818105e-02 (a=15)  E_F=best/Phi=0.6463  null gain G=3.847e-04 sd_G=2.040e-05
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.8705 (at position 0)
+  C3 perm 0: start=7.779335e-02 after=7.816186e-02 gain=3.685e-04
+  C3 perm 1: start=7.779335e-02 after=7.820771e-02 gain=4.144e-04
+  C3 perm 2: start=7.779335e-02 after=7.816690e-02 gain=3.736e-04
+  C3 perm 3: start=7.779335e-02 after=7.817406e-02 gain=3.807e-04
+  C3 perm 4: start=7.779335e-02 after=7.813827e-02 gain=3.449e-04
+  C3 gains: mean=3.764e-04 sd=2.510e-05  (real gain 3.877e-04)
+b=29 k=3 S=2,3,4 c=1,1,1 N=5939393 sum(b_j-1)=683
+  F(e(1 d^2/b)) = 0.311744
+  F(e(1 d^2/b)) = 0.311744
+  F(e(1 d^2/b)) = 0.311744
+  Phi = prod F = 3.029660e-02   model b^(-k/2) = 6.403288e-03
+  twist start values (top 5): a=15 2.609366e-02  a=11 2.527665e-02  a=21 2.124436e-02  a=5 1.731772e-02  a=19 1.628027e-02  
+  twist start a=0 (plain) 6.479237e-03
+  RUN2 a=15 start=2.609366e-02 after=2.717914e-02 gain=1.085e-03 sweeps=17
+  RUN2 a=11 start=2.527665e-02 after=2.642085e-02 gain=1.144e-03 sweeps=38
+  best=2.717914e-02 (a=15)  E_F=best/Phi=0.8971  null gain G=1.102e-03 sd_G=5.962e-05
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.2894 (at position 0)
+  C3 perm 0: start=2.609366e-02 after=2.718364e-02 gain=1.090e-03
+  C3 perm 1: start=2.609366e-02 after=2.734293e-02 gain=1.249e-03
+  C3 perm 2: start=2.609366e-02 after=2.712771e-02 gain=1.034e-03
+  C3 perm 3: start=2.609366e-02 after=2.713989e-02 gain=1.046e-03
+  C3 perm 4: start=2.609366e-02 after=2.724296e-02 gain=1.149e-03
+  C3 gains: mean=1.114e-03 sd=8.818e-05  (real gain 1.085e-03)
+b=29 k=3 S=2,3,4 c=12,2,3 N=5939393 sum(b_j-1)=683
+  F(e(12 d^2/b)) = 0.274878
+  F(e(2 d^2/b)) = 0.297865
+  F(e(3 d^2/b)) = 0.286803
+  Phi = prod F = 2.348244e-02   model b^(-k/2) = 6.403288e-03
+  twist start values (top 5): a=12 1.570165e-02  a=16 1.557169e-02  a=3 8.757623e-03  a=21 8.050622e-03  a=17 7.471128e-03  
+  twist start a=0 (plain) 6.714927e-03
+  RUN2 a=12 start=1.570165e-02 after=1.752344e-02 gain=1.822e-03 sweeps=40
+  RUN2 a=16 start=1.557169e-02 after=1.745395e-02 gain=1.882e-03 sweeps=40
+  best=1.752344e-02 (a=12)  E_F=best/Phi=0.7462  null gain G=1.831e-03 sd_G=9.908e-05
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.3340 (at position 0)
+  C3 perm 0: start=1.570165e-02 after=1.760108e-02 gain=1.899e-03
+  C3 perm 1: start=1.570165e-02 after=1.765432e-02 gain=1.953e-03
+  C3 perm 2: start=1.570165e-02 after=1.769197e-02 gain=1.990e-03
+  C3 perm 3: start=1.570165e-02 after=1.768269e-02 gain=1.981e-03
+  C3 perm 4: start=1.570165e-02 after=1.763113e-02 gain=1.929e-03
+  C3 gains: mean=1.951e-03 sd=3.732e-05  (real gain 1.822e-03)
+b=29 k=3 S=4,1,3 c=24,2,4 N=5939393 sum(b_j-1)=683
+  F(e(24 d^2/b)) = 0.284118
+  F(e(2 d^2/b)) = 0.297865
+  F(e(4 d^2/b)) = 0.368505
+  Phi = prod F = 3.118619e-02   model b^(-k/2) = 6.403288e-03
+  twist start values (top 5): a=7 1.297732e-02  a=21 1.198540e-02  a=16 8.787912e-03  a=23 8.371475e-03  a=19 7.875877e-03  
+  twist start a=0 (plain) 6.607803e-03
+  RUN2 a=7 start=1.297732e-02 after=1.533757e-02 gain=2.360e-03 sweeps=40
+  RUN2 a=21 start=1.198540e-02 after=1.468922e-02 gain=2.704e-03 sweeps=40
+  best=1.533757e-02 (a=7)  E_F=best/Phi=0.4918  null gain G=2.215e-03 sd_G=1.199e-04
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.6965 (at position 0)
+  C3 perm 0: start=1.297732e-02 after=1.531863e-02 gain=2.341e-03
+  C3 perm 1: start=1.297732e-02 after=1.562682e-02 gain=2.650e-03
+  C3 perm 2: start=1.297732e-02 after=1.566385e-02 gain=2.687e-03
+  C3 perm 3: start=1.297732e-02 after=1.545353e-02 gain=2.476e-03
+  C3 perm 4: start=1.297732e-02 after=1.522981e-02 gain=2.252e-03
+  C3 gains: mean=2.481e-03 sd=1.887e-04  (real gain 2.360e-03)
+b=29 k=3 S=1,5,2 c=15,6,19 N=5939393 sum(b_j-1)=683
+  F(e(15 d^2/b)) = 0.253018
+  F(e(6 d^2/b)) = 0.389293
+  F(e(19 d^2/b)) = 0.310726
+  Phi = prod F = 3.060592e-02   model b^(-k/2) = 6.403288e-03
+  twist start values (top 5): a=8 1.616078e-02  a=22 8.806810e-03  a=20 8.062914e-03  a=26 7.229680e-03  a=17 7.191097e-03  
+  twist start a=0 (plain) 6.701745e-03
+  RUN2 a=8 start=1.616078e-02 after=1.791535e-02 gain=1.755e-03 sweeps=40
+  RUN2 a=22 start=8.806810e-03 after=1.398596e-02 gain=5.179e-03 sweeps=40
+  best=1.791535e-02 (a=8)  E_F=best/Phi=0.5854  null gain G=1.779e-03 sd_G=9.626e-05
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.4087 (at position 0)
+  C3 perm 0: start=1.616078e-02 after=1.792035e-02 gain=1.760e-03
+  C3 perm 1: start=1.616078e-02 after=1.799239e-02 gain=1.832e-03
+  C3 perm 2: start=1.616078e-02 after=1.804061e-02 gain=1.880e-03
+  C3 perm 3: start=1.616078e-02 after=1.802044e-02 gain=1.860e-03
+  C3 perm 4: start=1.616078e-02 after=1.799047e-02 gain=1.830e-03
+  C3 gains: mean=1.832e-03 sd=4.556e-05  (real gain 1.755e-03)
+b=29 k=4 S=1,2,3,4 c=1,1,1,1 N=5939393 sum(b_j-1)=655
+  F(e(1 d^2/b)) = 0.311744
+  F(e(1 d^2/b)) = 0.311744
+  F(e(1 d^2/b)) = 0.311744
+  F(e(1 d^2/b)) = 0.311744
+  Phi = prod F = 9.444781e-03   model b^(-k/2) = 1.189061e-03
+  twist start values (top 5): a=15 7.719561e-03  a=11 7.575790e-03  a=21 5.787902e-03  a=5 4.341133e-03  a=23 3.878943e-03  
+  twist start a=0 (plain) 1.822021e-03
+  RUN2 a=15 start=7.719561e-03 after=1.396998e-02 gain=6.250e-03 sweeps=40
+  RUN2 a=11 start=7.575790e-03 after=1.364753e-02 gain=6.072e-03 sweeps=40
+  best=1.396998e-02 (a=15)  E_F=best/Phi=1.4791  null gain G=3.571e-03 sd_G=1.974e-04
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.3820 (at position 0)
+b=29 k=4 S=1,2,3,4 c=3,24,18,25 N=5939393 sum(b_j-1)=655
+  F(e(3 d^2/b)) = 0.286803
+  F(e(24 d^2/b)) = 0.284118
+  F(e(18 d^2/b)) = 0.289707
+  F(e(25 d^2/b)) = 0.368505
+  Phi = prod F = 8.699297e-03   model b^(-k/2) = 1.189061e-03
+  twist start values (top 5): a=10 2.799443e-03  a=18 1.948263e-03  a=2 1.897578e-03  a=19 1.818252e-03  a=26 1.777114e-03  
+  twist start a=0 (plain) 1.124674e-03
+  RUN2 a=10 start=2.799443e-03 after=1.369650e-02 gain=1.090e-02 sweeps=40
+  RUN2 a=18 start=1.948263e-03 after=1.383740e-02 gain=1.189e-02 sweeps=40
+  best=1.383740e-02 (a=18)  E_F=best/Phi=1.5906  null gain G=1.415e-02 sd_G=7.820e-04
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.4775 (at position 1)
+b=29 k=4 S=3,2,1,5 c=18,14,24,23 N=5939393 sum(b_j-1)=655
+  F(e(18 d^2/b)) = 0.289707
+  F(e(14 d^2/b)) = 0.253018
+  F(e(24 d^2/b)) = 0.284118
+  F(e(23 d^2/b)) = 0.389293
+  Phi = prod F = 8.107485e-03   model b^(-k/2) = 1.189061e-03
+  twist start values (top 5): a=20 2.123510e-03  a=26 1.882988e-03  a=5 1.841516e-03  a=2 1.756976e-03  a=8 1.737057e-03  
+  twist start a=0 (plain) 1.374966e-03
+  RUN2 a=20 start=2.123510e-03 after=1.360662e-02 gain=1.148e-02 sweeps=40
+  RUN2 a=26 start=1.882988e-03 after=1.357668e-02 gain=1.169e-02 sweeps=40
+  best=1.360662e-02 (a=20)  E_F=best/Phi=1.6783  null gain G=1.298e-02 sd_G=7.174e-04
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.6364 (at position 1)
+b=29 k=4 S=1,5,2,3 c=15,20,24,9 N=5939393 sum(b_j-1)=655
+  F(e(15 d^2/b)) = 0.253018
+  F(e(20 d^2/b)) = 0.341252
+  F(e(24 d^2/b)) = 0.284118
+  F(e(9 d^2/b)) = 0.341252
+  Phi = prod F = 8.371470e-03   model b^(-k/2) = 1.189061e-03
+  twist start values (top 5): a=23 2.918452e-03  a=16 2.628850e-03  a=19 2.517561e-03  a=17 2.093853e-03  a=5 2.024818e-03  
+  twist start a=0 (plain) 8.720164e-04
+  RUN2 a=23 start=2.918452e-03 after=1.369307e-02 gain=1.077e-02 sweeps=40
+  RUN2 a=16 start=2.628850e-03 after=1.386834e-02 gain=1.124e-02 sweeps=40
+  best=1.386834e-02 (a=16)  E_F=best/Phi=1.6566  null gain G=1.049e-02 sd_G=5.795e-04
+  structure: min over free j of |mean_d f_j(d) conj(e(a d/(b-1)))| = 0.6266 (at position 4)
+ALLDONE

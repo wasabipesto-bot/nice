@@ -1,0 +1,28 @@
+b 2 I_b (1, 2) |A_b| 1 R(b) [0]
+  class r=0 size 1 rank 0 (need 1) index 0 [1]
+  all of A_b: rank 0 index 0
+3 not admissible
+b 4 I_b (2, 3) |A_b| 1 R(b) [0, 2]
+  class r=0 size 0 rank 0 (need 3) index 0 []
+  class r=2 size 1 rank 0 (need 3) index 0 [2]
+  all of A_b: rank 0 index 0
+b 5 I_b (3, 5) |A_b| 0 R(b) [1]
+  class r=1 size 0 rank 0 (need 4) index 0 []
+6 not admissible
+7 not admissible
+b 8 I_b (16, 23) |A_b| 2 R(b) [0, 6]
+  class r=0 size 1 rank 0 (need 7) index 0 [21]
+  class r=6 size 1 rank 0 (need 7) index 0 [20]
+  all of A_b: rank 1 index 0
+b 9 I_b (27, 39) |A_b| 5 R(b) [2, 3, 6]
+  class r=2 size 1 rank 0 (need 8) index 0 [34]
+  class r=3 size 2 rank 1 (need 8) index 0 [27, 35]
+  class r=6 size 2 rank 1 (need 8) index 0 [30, 38]
+  all of A_b: rank 4 index 0
+b 10 I_b (47, 100) |A_b| 24 R(b) [0, 3, 6, 8]
+  class r=0 size 6 rank 5 (need 9) index 0 [54, 63, 72, 81, 90, 99]
+  class r=3 size 6 rank 5 (need 9) index 0 [48, 57, 66, 75, 84, 93]
+  class r=6 size 6 rank 5 (need 9) index 0 [51, 60, 69, 78, 87, 96]
+  class r=8 size 6 rank 5 (need 9) index 0 [53, 62, 71, 80, 89, 98]
+  all of A_b: rank 9 index 9
+11 not admissible

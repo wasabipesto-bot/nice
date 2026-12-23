@@ -1,0 +1,13 @@
+Wed Dec 23 16:11:26 UTC 2026
+k=22 j=2 m=60 s=3557 E=213420 V=-3705 o=625438 e0=-7557 e2=3558 lam=(-2, 1, 1) L=838861 a=1304892 c=1304893 d=1955218 c*=9410
+  anchor check: (a+c+d - (V^2/3 - 3s - 1)) mod p = 0
+  injectivity side conditions (report 4.2): V <= -s-2m-6: True; e0+3m <= -2s: True; -(e0+e2)-6m >= s: True
+  len(n)=838861 L=838861 len(n^2)=1677722 len(n^3)=2516582 sum=4194304 b=4194304 n_in_I_b=True  (30.4s)
+  Lemma P: 10672+7115 prefixes compared with exact A^3 mod p^3, A^2 mod p^2: mismatches 0
+  used positions cube 522879 square 377042; formula (Lemma 5 + P) mismatches 0; orbit (Lemma 4) mismatches 0
+  D=1106817 D/b=0.263886  exterior distinct=1069554 ext/b=0.255002  G=899921 G/b=0.214558 G/used=1.000000  families [167179, 174293, 181407, 184964, 192078]  (31.3s)
+Wed Dec 23 16:11:57 UTC 2026
+k=22 T rule text: len sum 4194304 D=1106817 D/b=0.263886 ext=1069554
+k=22 T rule code: len sum 4194304 D=1105941 D/b=0.263677 ext=1069091
+Wed Dec 23 16:12:56 UTC 2026
+ALLDONE

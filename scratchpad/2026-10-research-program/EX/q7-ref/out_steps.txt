@@ -1,0 +1,13 @@
+T1a Step0 ghat=Fhat*D max abs error: 1.15e-14 
+T1b Step3 G(n)=sum ghat e(Hn^2/b^lam) max abs error: 1.34e-13 
+T1c V3 box identity (exact, s<0 included): 0 failures / 618336 
+T6a Lemma V worst ratio LHS/RHS: 0.969751 
+T6b min bracket (must be >= 0: used for Cauchy-Schwarz over r): 6.2353e-01 
+T6c truncation count |B|/N0 / (beta0*tau_tr) worst: 0.3842 
+T6d top-digit agreement off B and U(r,s) identity: 0 failures / 117992 identity checks 
+T7 E_{b^kappa}(F) / (2 prod sup|phihat|^2) worst (grid sup: ratio slightly overstated): 0.4215 
+T8 P4 flat bound worst ratio: 0.3816 
+T9 b=3: smallest L with error terms < 1 (rho=sig=kap<=2): (44, 0.8680797842404415) (n ranges over b^L: not computable)
+T9 b=5: smallest L with error terms < 1 (rho=sig=kap<=2): (36, 0.7922847472445183) (n ranges over b^L: not computable)
+T9 b=7: smallest L with error terms < 1 (rho=sig=kap<=2): (33, 0.8431637867156925) (n ranges over b^L: not computable)
+ALLDONE

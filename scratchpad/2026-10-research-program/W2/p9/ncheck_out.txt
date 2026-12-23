@@ -1,0 +1,56 @@
+k=6 m=63 s=6  drift-failures=0  mod3-failures=0  difference-failures=0
+k=6 m=84 s=15  drift-failures=0  mod3-failures=0  difference-failures=0
+k=6 m=36 s=5  drift-failures=0  mod3-failures=0  difference-failures=0
+k=6 m=42 s=17  drift-failures=0  mod3-failures=0  difference-failures=0
+k=6 m=9 s=23  drift-failures=0  mod3-failures=0  difference-failures=0
+k=6 m=78 s=14  drift-failures=0  mod3-failures=0  difference-failures=0
+k=10 m=36 s=10  drift-failures=0  mod3-failures=0  difference-failures=0
+k=10 m=108 s=14  drift-failures=0  mod3-failures=0  difference-failures=0
+k=10 m=120 s=14  drift-failures=0  mod3-failures=0  difference-failures=0
+k=10 m=102 s=13  drift-failures=0  mod3-failures=0  difference-failures=0
+k=10 m=39 s=9  drift-failures=0  mod3-failures=0  difference-failures=0
+k=10 m=87 s=25  drift-failures=0  mod3-failures=0  difference-failures=0
+k=14 m=30 s=21  drift-failures=0  mod3-failures=0  difference-failures=0
+k=14 m=81 s=18  drift-failures=0  mod3-failures=0  difference-failures=0
+k=14 m=87 s=19  drift-failures=0  mod3-failures=0  difference-failures=0
+k=14 m=84 s=4  drift-failures=0  mod3-failures=0  difference-failures=0
+k=14 m=72 s=6  drift-failures=0  mod3-failures=0  difference-failures=0
+k=14 m=45 s=7  drift-failures=0  mod3-failures=0  difference-failures=0
+k=18 m=87 s=24  drift-failures=0  mod3-failures=0  difference-failures=0
+k=18 m=15 s=10  drift-failures=0  mod3-failures=0  difference-failures=0
+k=18 m=60 s=22  drift-failures=0  mod3-failures=0  difference-failures=0
+k=18 m=27 s=14  drift-failures=0  mod3-failures=0  difference-failures=0
+k=18 m=3 s=10  drift-failures=0  mod3-failures=0  difference-failures=0
+k=18 m=3 s=4  drift-failures=0  mod3-failures=0  difference-failures=0
+k=22 m=45 s=4  drift-failures=0  mod3-failures=0  difference-failures=0
+k=22 m=63 s=25  drift-failures=0  mod3-failures=0  difference-failures=0
+k=22 m=15 s=25  drift-failures=0  mod3-failures=0  difference-failures=0
+k=22 m=42 s=23  drift-failures=0  mod3-failures=0  difference-failures=0
+k=22 m=96 s=14  drift-failures=0  mod3-failures=0  difference-failures=0
+k=22 m=57 s=10  drift-failures=0  mod3-failures=0  difference-failures=0
+k=8 m=54 s=15  drift-failures=0  mod3-failures=0  difference-failures=0
+k=8 m=81 s=12  drift-failures=0  mod3-failures=0  difference-failures=0
+k=8 m=45 s=16  drift-failures=0  mod3-failures=0  difference-failures=0
+k=8 m=96 s=10  drift-failures=0  mod3-failures=0  difference-failures=0
+k=8 m=6 s=6  drift-failures=0  mod3-failures=0  difference-failures=0
+k=8 m=90 s=16  drift-failures=0  mod3-failures=0  difference-failures=0
+k=12 m=24 s=5  drift-failures=0  mod3-failures=0  difference-failures=0
+k=12 m=105 s=11  drift-failures=0  mod3-failures=0  difference-failures=0
+k=12 m=18 s=10  drift-failures=0  mod3-failures=0  difference-failures=0
+k=12 m=42 s=17  drift-failures=0  mod3-failures=0  difference-failures=0
+k=12 m=87 s=24  drift-failures=0  mod3-failures=0  difference-failures=0
+k=12 m=87 s=8  drift-failures=0  mod3-failures=0  difference-failures=0
+members: 42, members with a failure: 0
+control k=10 m=12 s=11 perturbed block 6: drift-failures=3 (expected 3: one per third)
+control k=10 m=15 s=3 perturbed block 2: drift-failures=3 (expected 3: one per third)
+control k=10 m=51 s=16 perturbed block 10: drift-failures=3 (expected 3: one per third)
+control k=10 m=84 s=6 perturbed block 4: drift-failures=3 (expected 3: one per third)
+control k=14 m=81 s=17 perturbed block 8: drift-failures=3 (expected 3: one per third)
+control k=14 m=21 s=23 perturbed block 22: drift-failures=3 (expected 3: one per third)
+control k=14 m=3 s=13 perturbed block 2: drift-failures=3 (expected 3: one per third)
+control k=14 m=57 s=24 perturbed block 12: drift-failures=3 (expected 3: one per third)
+control k=18 m=33 s=5 perturbed block 1: drift-failures=3 (expected 3: one per third)
+control k=18 m=75 s=5 perturbed block 2: drift-failures=3 (expected 3: one per third)
+control k=18 m=93 s=8 perturbed block 2: drift-failures=3 (expected 3: one per third)
+control k=18 m=9 s=24 perturbed block 16: drift-failures=3 (expected 3: one per third)
+controls detected: 12 of 12

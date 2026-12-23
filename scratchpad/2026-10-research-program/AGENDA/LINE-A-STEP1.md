@@ -238,8 +238,13 @@ for m and the constants as in C6A §7 (1 leg). Even k and Lean (on `F6A/`, `F6X/
 - **A3:** no prover legs. One designer leg plus one probe would settle the three-breakpoint skeleton (extend
   `lanepack.c` to the fourteen families of §4 with the square anchors of §1 and the parity rules of §2.2). I do not
   recommend it this week: 0.90 → something below 1 is not worth it, and nothing suggests 0.97.
-- **Not treated:** even k (the E-member should carry over with γ = 2, m = 15·2ʲ; the S-member does not, since
+- *[Corrected 2026-12-23; the sentence on even k below is wrong as written, see the correction note after this item.]*
+  **Not treated:** even k (the E-member should carry over with γ = 2, m = 15·2ʲ; the S-member does not, since
   |λ| = 3 needs 3 ∤ e); general bases; the optimisation of the O-member.
+  *Correction note, 2026-12-23 (`W2/P9-EVEN.md` Theorem N; refereed in `W2/REFEREE-P9.md` §5):* **Not treated:** even k. For
+  k ≡ 0 (mod 4), I_b is empty. For k ≡ 2 (mod 4), 3 ∣ p forces all three block slopes of a block-reset member of this skeleton
+  to be congruent mod 3, so neither the E-member (−1, 0, 1) nor the S-member (1, −4, 3) exists, and γ ∉ 3ℤ (in particular
+  γ = 2) is impossible.
 - **Agenda:** in §2 A, the table's rows other than the canonical one are withdrawn; in §3, **P5 as written is
   wrong** ((i) and (ii) name 13/15). If the simple skeleton is posed to the contributor at all, the statement is:
   "for odd k ≥ k₀ the three-lane member of `AGENDA/LINE-A-STEP1.md` §3 has D ≥ (9/10 − o(1))·b and (4/5 − o(1))·b

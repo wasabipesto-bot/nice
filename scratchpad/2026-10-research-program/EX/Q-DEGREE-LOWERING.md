@@ -1,35 +1,41 @@
 # Q6: route 3 (the twisted box, degree lowering) taken to a decision
 
+Repairs of the referee's report (`EX/REFEREE-Q6.md`) applied 2026-12-23 15:52 UTC.
+
 Written 2026-12-23 by an agent of this program, assignment Q6 (given in the launch message; the standing rules are
-`EX/BRIEF-2.md`). Folder `EX/q6/` (code `tbox.c`, batch script `runs.sh`, outputs `out-*.txt`); the same code ran on
+brief 2 of line EX (not published)). Folder `EX/q6/` (code `tbox.c`, batch script `runs.sh`, outputs `out-*.txt`); the same code ran on
 the M4 in `~/claude/exq-q6/`. Labels: **[P]** proved here (proof below), **[C]** verified by computation (script,
-command, output), **[R]** read (place given), **[S]** a source's claim (unchecked), **[J]** my judgement.
+command, output), **[R]** read (place given), **[S]** a source's claim (unchecked), **[J]** my judgement. Points taken from the referee's report are cited as
+"(referee)"; I checked each before applying it.
 
-## 0. Verdict in eight lines
+## 0. Verdict
 
-1. **The route stops; no lemma toward Lemma Q was proved.** What was proved is the configuration (exact identities,
-   no carries), the reformulation it amounts to, and two kill results.
-2. [P] After the two van der Corput steps the twisted box is exactly the **box norm** of F = g∘c on the boxes
-   n₀ + r + s·b^µ, in the integer variable m. In m the four points form an ordinary linear box: the twist
-   6rs′n is the second difference of m ↦ m³ read in window coordinates. The configuration is already of U² (box)
-   complexity, so a degree-lowering argument has nothing to lower except box → mean, and that step is a twisted,
-   box-localised form of Lemma Q itself (§3, Lemma 3).
-3. [P] **Kill test "collapse into route 2": met.** On the cube positions [µ, 2µ), which hold the whole flat band when
-   µ ≥ .995L, every row of the box is a digit word along an exact arithmetic progression with slope 3(n₀+r)² mod b^µ.
-   The twist is exactly the slope difference 3(r′−r)(2n₀+r+r′). That is route 2's two-slope configuration,
-   α₁ − α₀ = (6xv + 3v²)/Q in `EX/CONFIGURATION.md` (§4, Lemma 4).
-4. [P] **The first lemma proposed for route 3 in `EX/Q-LITERATURE.md` §6 is false as stated.** It asks for a bound for
-   general functions g_i on the window group ℤ/b^w in terms of min_i ‖ĝ_i‖_∞. There is a g with Λ(g) = 1 and
-   ‖ĝ‖_∞ ≤ b^(−(ρ+σ)) + 2√((w ln b + 3)/b^w), because the window is longer than n (§5, Lemma 5).
-5. [P] Why route 2's averaged-slope step is not available either. The start and the slope of each progression are
-   both functions of one variable m₁ = (n₀+r) mod b^µ: (⌊m₁³/b^µ⌋, 3m₁²) mod b^µ. That is b^µ points on a curve in
-   (ℤ/b^µ)², not a 2-parameter family (Lemma 4(c)). The s-direction continues n's own digits.
-6. [C] **Kill test "explicit flat counterexample at small base": none found.** Exact box averages at b = 5, 7, 13 with
-   free factors maximised (alternating maximisation, 2–3 restarts): Λ − floor falls by about ×10 per added flat
-   position, down to the noise; the free factors gain no more than on the random-digit control. A small structured
-   excess (up to .010) at one or two flat positions, at b = 5 and 7, decays with added flat positions (§6.2).
-7. [J] Stopping point, for the dead-ends file: §7.
-8. Rules: all followed. The M4 count used the coordinator's corrected command; one batch was killed by me (§8).
+**What is proved:** the configuration (exact identities I1–I3, no carries); the box-norm identity |E T| ≤ Λ^(1/4) + edge
+with cut⁴ ≤ Λ-per-box ≤ cut (Lemma 3); the one-direction implication "the remaining box statement implies Lemma Q's
+estimate on those boxes"; the identification of the band rows with route 2's two-slope progressions (Lemma 4); and the
+refutation of the first lemma proposed for route 3 whenever the window is longer than n (Lemma 5).
+**What is judgement:** that the route has nothing further to offer.
+
+1. **No lemma toward Lemma Q was proved.** The route stops at the place named in §7.
+2. [P] After the two van der Corput steps the twisted box is exactly the **box norm** of F on the boxes n₀ + r + s·b^µ,
+   in the integer variable m; the twist 6rs′n is the exact second difference of m³ (I1). [P] What remains (small cut
+   norm on most boxes) implies Lemma Q's estimate on those boxes; the converse is not shown. [J] Degree lowering has
+   nothing to lower except box → mean, and that step is no easier than Lemma Q itself.
+3. [P] On cube positions [µ, 2µ) every row of the box is a digit word along an exact progression with slope
+   3(n₀+r)² mod b^µ, and the slope difference of two rows is 3(r′−r)(2n₀+r+r′): route 2's two-slope relation
+   (Lemma 4). [J] In the wording of the brief ("collapse into route 2") the kill test is met; in the narrower wording of
+   Q-LIT §6 (the defect becomes constant) it is not, since the defect still varies with n₀.
+4. [P] The first lemma proposed for route 3 in `EX/Q-LITERATURE.md` §6 is false in every reading where the window keeps
+   length w > L and the error is o(1) uniformly in g: there is a g with Λ(g) = 1 and ‖ĝ‖_∞ ≤ b^(−(σ+1)) + 2√((w ln b + 3)/b^w)
+   (Lemma 5; realised at b = 5 by the referee). This meets kill criterion (a) of Q-LIT §6 for route 3 as worded there.
+5. [J] Start and slope of each band progression lie on the one-parameter curve m₁ ↦ (⌊m₁³/b^µ⌋, 3m₁²) mod b^µ (proved,
+   Lemma 4(c)). This excludes arguments that replace their law by the uniform law in total variation; it does not
+   exclude Weyl-sum arguments along the curve, which were not examined.
+6. [C] **No flat digit-product counterexample at small base.** Exact box averages at b = 5, 7, 13: Λ − floor falls by
+   about ×10 per added flat position; free factors gain no more than on the random-digit control. A real structured
+   excess (about 28 control standard deviations at one flat position, b = 5; referee's measurement), cause untested,
+   decays with added flat positions (§6.2).
+7. Rules: §8. Author's reply to the referee: §9.
 
 ## 1. Success and failure, fixed before the work
 
@@ -48,8 +54,9 @@ that was a validation run at b = 5 (§6.2).
 Notation. b ≥ 2 (b prime in the computations), L ≥ 3, I = [b^(L−1), b^L). By (P1) of `EX/Q-LITERATURE.md` [R, §3; the
 proof there is complete and I checked it] bounded factors reduce to unimodular ones, so all factors are unimodular:
 T(n) = ∏_(j<3L) φ_j(d_j(n³)) ∏_(j<2L) ψ_j(d_j(n²)). The flat positions are j ∈ S ⊂ [1.01L, 1.99L) (cube), with
-F(φ_j) ≤ η. (The letter S also names the second-step shift count below; context decides.) The first-step shifts are 0 ≤ r < R = b^ρ. The second-step shifts are s·b^µ, 0 ≤ s < S = b^σ, with
-µ + σ ≤ L − 1. Write c(m) = ⌊m³/b^µ⌋ for the cube read from position µ upward.
+F(φ_j) ≤ η. (The letter S also names the second-step shift count below; context decides.) The first-step shifts are
+0 ≤ r < R = b^ρ. The second-step shifts are s·b^µ, 0 ≤ s < S = b^σ, with µ + σ ≤ L − 1 for the identities; for a saving
+e^(−Kb) the edge term of Lemma 3 needs µ ≤ L − σ − 1 − ⌈Kb/ln b⌉ (gap G2, §3). Write c(m) = ⌊m³/b^µ⌋ for the cube read from position µ upward.
 
 **Identities (all exact, no carries).** [P; also checked by brute force, §6.1] For integers n, r, s ≥ 0 put
 s′ = s·b^µ and u_(e₁e₂) = c(n + e₁r + e₂s′). Then
@@ -62,7 +69,8 @@ mod b^µ, so c(n+s′) − c(n) = ((n+s′)³ − n³)/b^µ exactly; the same ho
 u₁₁ − u₁₀ − u₀₁ + u₀₀ = [(n+r+s′)³ − (n+r)³ − (n+s′)³ + n³]/b^µ = [6nrs′ + 3r²s′ + 3rs′²]/b^µ, which is I1. Reducing
 ((n+s′)³ − n³)/b^µ = 3n²s + 3ns²b^µ + s³b^(2µ) mod b^µ gives I2 (µ ≥ 1). ∎
 
-**Step 1 (shifts r).** |E_I T|² ≤ E_r E_n T(n+r)·conj T(n) + O(R/|I|). Since (n+r)³ − n³ < 4R·b^(2L), the cube
+**Step 1 (shifts r).** |E_I T|² ≤ E_(r,r′<R) E_n T(n+r)·conj T(n+r′) + O(R/|I|) (corrected display, referee; nothing
+below uses it, since Lemma 3 does both steps at once). Since (n+r)³ − n³ < 4R·b^(2L), the cube
 digits above about 2L + ρ change only through a carry run, and the square digits above about L + ρ likewise. That is
 the standard carry truncation, as in Q-LIT (P5b) [R]; I do not use it below. **Every cube position below 2L remains
 in both copies, so the whole flat band [1.01L, 1.99L) is still present, doubled:** φ_j(d_j((n+r)³))·conj φ_j(d_j(n³)).
@@ -70,7 +78,8 @@ The free factors become the products ψ(·)·conj ψ(·) of the same free functi
 
 **Step 2 (shifts s·b^µ), done as a box.** By I3, every factor at a cube or square position below µ is the same for
 n and n + s′, so it cancels exactly. What remains is the window [µ, λ) of the cube (λ ≥ 2L, the carry truncation from
-step 1) and [µ, L + ρ + O(1)) of the square. Write the window word as g, so F(m) = g(c(m) mod b^w) with w = λ − µ.
+step 1) and [µ, L + ρ + O(1)) of the square. Write the window word as g, so F(m) = g(c(m) mod b^w, ⌊m²/b^µ⌋ mod b^(w₂)) with w = λ − µ: F carries the
+square digits of the window as well (referee). Below "g∘c" is shorthand for this.
 Then the configuration is
 
   Λ = E_(n₀) E_(r,r′<R) E_(s,s′<S) F(n₀+r+sb^µ)·conj F(n₀+r′+sb^µ)·conj F(n₀+r+s′b^µ)·F(n₀+r′+s′b^µ)
@@ -87,7 +96,7 @@ d₂ = d₁ + a, d₃ = d₁ + β, d₄ = d₁ + a + β + δ. Then exactly
   φ(d₁)·conj φ(d₂)·conj φ(d₃)·φ(d₄) = e(c·[2aβ + δ² + 2δ(a + β) + 2δ·d₁]/b)
 
 (expand (d₁+a+β+δ)² − (d₁+a)² − (d₁+β)² + d₁²). Here δ is digit j of the box defect, up to a carry term of absolute
-value at most 3. For squares the defect is the constant 2rs′, so δ is fixed up to carries and the term 2cδ·d₁/b is a
+value at most 3 (the referee sharpens this to a term in {−2, …, 1}). For squares the defect is the constant 2rs′, so δ is fixed up to carries and the term 2cδ·d₁/b is a
 linear phase of fixed slope. **For cubes the linear phase 2cδ·d₁/b in the base digit has a slope δ that moves with
 n₀.** This is the variation that route 3 proposes to exploit. Exploiting it needs the base digit d₁ to vary
 independently of δ.
@@ -115,7 +124,18 @@ with χ(r) = conj F(r,s′) and ψ(s) = conj F(r′,s), so it is ≤ cut(F). Sec
 w/Σw and the uniform measure on I differ in total variation by at most the uniform mass of the non-core,
 2(R + Sb^µ)/|I| (on the core the weights are larger than uniform), hence |E_I T − E_(I₀)E_(r,s)T| ≤ 4(R + Sb^µ)/|I|. Then |E_(n₀)E_(r,s)T|⁴ ≤ E_(n₀)|E_(r,s)T_(n₀)|⁴ ≤ E_(n₀)‖T_(n₀)‖_□⁴ by
 Hölder and the lower bound with χ = ψ = 1. Diagonal: the terms with r = r′ contribute E_r E_(s,s′)|F(r,s)|²|F(r,s′)|² = 1
-times weight 1/R, and the same for s = s′, with overlap 1/(RS); the rest is the off-diagonal part. ∎
+times weight 1/R, and the same for s = s′, with overlap 1/(RS); the rest is the off-diagonal part (it can be negative,
+so the "floor" is not a lower bound; batch C has a value below it). ∎
+
+Two gaps, closed (referee; checked by me) [P]:
+- **(G1) A_b instead of I.** A_b = {n ∈ I : n²(n+1) ≡ b(b−1)/2 (mod b−1)} (`EX/CONDITIONAL.md` §1) is a union of
+  residue classes mod b − 1. Since b^µ ≡ 1 (mod b − 1), on a box n ≡ n₀ + r + s, so every character e(kn/(b−1)) is
+  rank-one on the box and leaves ‖·‖_□ unchanged. Expanding 1_(A_b) in these b − 1 characters (coefficients of modulus
+  ≤ #classes/(b−1)) and dividing by |A_b|/|I| ≈ #classes/(b−1) gives the same bound for E_(A_b) T times a factor
+  ≤ (b − 1)(1 + o(1)) = e^(o(b)).
+- **(G2) The edge term needs room.** 4(R + Sb^µ)/|I| ≈ 4b^(µ+σ−L+1)/(b−1) is not small when µ + σ = L − 1. For a
+  saving e^(−Kb) one needs L − 1 − µ − σ ≥ Kb/ln b + O(1), i.e. µ ≤ L − σ − 1 − ⌈Kb/ln b⌉. With σ ≈ 4Kb/ln b this is
+  still µ = L − o(L), so §4's band condition µ ≥ .995L survives.
 
 The box norm is unchanged when F is multiplied by a(r)·c(s) with |a| = |c| = 1. That is exactly why step 2 deletes
 the digits below µ (by I3 they depend only on r). With the window taken up to λ = 3L (no top truncation),
@@ -123,22 +143,19 @@ the digits below µ (by I3 they depend only on r). With the window taken up to �
 carry error (the top digits are a function of s alone outside a carry set). None of the results below depend on that
 choice, except that Lemma 5 uses w > L.
 
-**Consequence: what "degree lowering" would have to do.** [P for the equivalence, J for the reading] In the integer
-variable the configuration {n₀ + r + sb^µ, …} is a linear 2-dimensional box, and Λ = E ‖F_(n₀)‖_□⁴ is a U²-type (box)
-quantity. By Lemma 3, Λ is small if and only if, for most n₀, F_(n₀) has no correlation with rank-one twists
-χ(r)ψ(s): up to fourth powers, Λ ≈ E_(n₀) cut(F_(n₀)). The "twisted box" is this box seen through m ↦ c(m). The twist
-is the second difference of the cube, not a nonlinearity of the configuration.
+**Consequence: what "degree lowering" would have to do.** In the integer variable the configuration
+{n₀ + r + sb^µ, …} is a linear 2-dimensional box, and Λ = E ‖F_(n₀)‖_□⁴ is a U²-type (box) quantity. [P] By Lemma 3,
+E cut⁴ ≤ Λ ≤ E cut, so Λ is small iff, up to fourth powers, F_(n₀) has no correlation with rank-one twists χ(r)ψ(s) on
+most boxes. The "twisted box" is this box seen through m ↦ c(m); the twist is the second difference of the cube.
 
-What degree-lowering arguments do (Peluse 2019; Peluse–Prendiville 2024, recalled, not read: [S] via Q-LIT #21) is
-lower the Gowers order that controls a counting operator, using averages over a free base variable that runs
-through the whole group. Here the order is already 2 (box), and the only lowering left is box → mean. That means
-showing that g∘c correlates with no non-constant rank-one twist on most boxes, which is a **box-localised Lemma Q
-against arbitrary twists χ(r)ψ(s)**. On a box, the factors that step 2 removed are exactly of the form χ(r)ψ(s): the digits below µ depend on r
-alone (I3). With the window up to 3L nothing lies above; with a top cut at 2L + ρ + κ, the digits above it depend on
-s alone outside a carry set. So that statement is Lemma Q on boxes with the
-outer digit products replaced by arbitrary functions of r and of s. It implies Lemma Q's estimate on those boxes,
-and is a (mild) strengthening of it. So route 3 is a reformulation after the only digit truncation available, not a
-reduction.
+Call the remaining statement A: E_(n₀) cut(F_(n₀)) is small. [P] A implies Lemma Q's estimate for the same T on those
+boxes: the factors that step 2 removed are of the form a(r) (digits below µ depend on r alone, I3; with the window up
+to 3L nothing lies above), so take χ = conj a, ψ = 1 and average over n₀. **The converse (Lemma Q ⇒ A) is not shown**:
+rank-one twists χ(r)ψ(s) are not digit products of n. [J] So calling route 3 "a reformulation, not a reduction", or A
+"a mild strengthening of Lemma Q", is my judgement, not a theorem. Degree-lowering arguments (Peluse 2019;
+Peluse–Prendiville 2024: recalled, not read; not checked) lower the Gowers order controlling a counting operator using
+a free base variable over the whole group. [J] Here the order is already 2 (box), and the only lowering left is
+box → mean, which is statement A.
 
 ## 4. The collapse into route 2 (kill test b)
 
@@ -159,29 +176,58 @@ So, on the flat positions in [µ, 2µ), ‖F_(n₀)‖_□⁴ = E_(r,r′)|E_s G
 (flat band times the free factors of the same zone) at u_r + α_r s, multiplied by the free factors of the rest of the
 window. **That is route 2's object: a product of two digit words along two progressions whose slopes differ by
 3(r′−r)(2n₀+r+r′)**, the relation α₁ − α₀ = (6xv + 3v²)/Q of `EX/CONFIGURATION.md` §1 Step E/G [R], with v ↔ r′ − r.
-The band [1.01L, 1.99L) lies inside [µ, 2µ) as soon as .995L ≤ µ ≤ L − σ − 1, i.e. σ ≤ .005L − 1. That is compatible
-with what the saving needs: Lemma 3 needs R, S ≥ e^(4Kb) for |E T| ≤ e^(−Kb), i.e. ρ, σ ≈ 20K·L/ln b = o(L). For
+The band [1.01L, 1.99L) lies inside [µ, 2µ) as soon as .995L ≤ µ ≤ L − σ − 1 − ⌈Kb/ln b⌉ (G2), i.e.
+σ + ⌈Kb/ln b⌉ ≤ .005L − 1. That is compatible
+with what the saving needs: Lemma 3 needs R, S ≥ e^(4Kb) for |E T| ≤ e^(−Kb), i.e. ρ, σ ≈ 20K·L/ln b = o(L), and the G2 margin is o(L) too. For
 smaller µ, the part of the band in [µ, 2µ) collapses in the same way, and the part above 2µ also sees the term
-3m s² b^(2µ) (quadratic in s). **Kill test (b) is met: route 3 has no content beyond route 2's two-slope configuration.**
+3m s² b^(2µ) (quadratic in s). [P] So on the band route 3's box is exactly route 2's two-slope configuration. [J] Whether that "meets" kill test (b):
+yes in the brief's wording (collapse into route 2); no in Q-LIT §6's wording ("the defect becomes constant along the
+progressions"), since the defect still varies with n₀. "No content beyond route 2" is my judgement.
 
-Does route 2's named enemy (four windows x, x+h, x+2h, x+3h, quadratic phases (1, −3, 3, −1)) occur inside it? [P]
-Not as a positive proportion of the configurations. The four points x₁ = u_r + α_r s, x₂ = u_(r′) + α_(r′)s,
-x₃ = u_r + α_r s′, x₄ = u_(r′) + α_(r′)s′ carry the signs (+, −, −, +), each once, never (1, −3, 3, −1). For
-Q(x) = x², x₁² − x₂² − x₃² + x₄² = (s − s′)[α_r(2u_r + α_r(s+s′)) − α_(r′)(2u_(r′) + α_(r′)(s+s′))]. This vanishes
-identically in (s, s′) only if α_r² ≡ α_(r′)² (mod b^µ), i.e. (n₀+r′) ≡ ±(n₀+r) or ±i(n₀+r) when −1 is a square. For
-prime b ≥ 5, r ≠ r′ and b^v ∥ (r′ − r), v ≤ ρ − 1, that confines n₀ to at most four classes mod b^(µ−v), a proportion
-at most 4b^(−(µ−ρ+1)). So the specific enemy does not apply. The obstruction is the thinness of (c) and §5, not that enemy.
+Does route 2's named enemy (four windows x, x+h, x+2h, x+3h, quadratic phases (1, −3, 3, −1)) occur inside it? The four
+points x₁ = u_r + α_r s, x₂ = u_(r′) + α_(r′)s, x₃ = u_r + α_r s′, x₄ = u_(r′) + α_(r′)s′ carry the signs (+, −, −, +), each
+once. [P] For Q(x) = x², x₁² − x₂² − x₃² + x₄² = (s − s′)[α_r(2u_r + α_r(s+s′)) − α_(r′)(2u_(r′) + α_(r′)(s+s′))]; with
+S ≥ 3 this vanishes identically in (s, s′) only if α_r² ≡ α_(r′)² (mod b^µ), i.e. m⁴ ≡ m′⁴ with m = n₀ + r, m′ = n₀ + r′.
+
+**Proportion bound (repaired).** My earlier bound 4b^(−(µ−ρ+1)) was **wrong** for v ≥ 1 (referee's counterexample:
+b = 5, µ = 6, p = r′ − r = 5: true proportion .024 against .00128; [C] confirmed by me by exhaustive count over m mod 5⁶,
+python one-liner on ivory, load .64, under a second; also b = 7, µ = 5, p = 7: .0204; b = 13, µ = 5, p = 13: .01775).
+[P] (referee's proof, checked by me) Let b be prime ≥ 5, b^v ∥ p, 4v ≤ µ, k = v_b(m). Write m⁴ − m′⁴ = (m − m′)(m + m′)(m² + m′²).
+- k < v: v_b(m′) = k, v_b(m + m′) = k, and m² + m′² = b^(2k)(x² + y²) with y ≡ x (mod b), x unit, so x² + y² ≡ 2x² is a
+  unit. The valuation is v + 3k < 4v ≤ µ: no solution.
+- k > v: v_b(m′) = v and the valuation is 4v, ≥ µ only if 4v = µ; that affects a proportion b^(−v−1).
+- k = v: m = b^v x, m′ = b^v y, x, y units, y = x + p′ with p′ = p/b^v a unit. The condition is
+  b^(µ−4v) | (x + y)(x² + y²). Not both factors are divisible by b (else b | 2x²). b^(µ−4v) | 2x + p′ gives one class of
+  x; b^(µ−4v) | 2x² + 2p′x + p′² has discriminant −4p′², so at most two classes (−1 a square; simple roots, since the
+  derivative vanishes only at x ≡ −p′/2, which is not a root). At most 3 classes of x mod b^(µ−4v), i.e. a proportion
+  ≤ 3b^(−(µ−4v))·b^(−v) of m.
+Hence the proportion of n₀ is ≤ 3b^(−(µ−3v)) for 4v < µ, and ≤ b^(−v) + b^(−v−1) ≤ 3b^(−v) = 3b^(−(µ−3v)) for 4v = µ.
+Uniformly over pairs with |r′ − r| < b^ρ (so v ≤ ρ − 1) and 4(ρ − 1) ≤ µ: ≤ 3b^(−(µ−3ρ+3)). [C] The bound holds in every
+case I counted (b = 5, 7, 13; v = 0, 1, 2) and is attained at (5, 6, 5) and (13, 5, 13). With ρ = o(L), µ ≈ L the
+conclusion "not a positive proportion" survives. [J] Whether "x ↦ x² vanishes on the box" is the same as route 2's
+named enemy (whose phases are digit-wise) is my judgement.
+
+**The one-parameter curve.** [P] By Lemma 4(c) the joint law of (start, slope) of the band progressions is carried by
+the b^µ points (⌊m₁³/b^µ⌋, 3m₁²) mod b^µ, so it is at total-variation distance ≥ 1 − b^(−µ) from uniform on (ℤ/b^µ)².
+[J] This excludes exactly one class of argument: replacing the law of (start, slope) by the uniform law with a
+total-variation (or counting-discrepancy) error. It does **not** exclude Fourier arguments: expanding
+E_(m₁)|E_s G(start + slope·s)|² in characters of G gives Weyl-type sums E_(m₁) e(k⌊m₁³/b^µ⌋/b^µ)·Φ(m₁²) along the curve,
+where m₁ and the window both have µ digits (so §5's thinness does not apply). I did not examine these; the referee
+judges the curve may be usable. Route 2's averaged-slope step is therefore not shown to be unavailable.
 
 ## 5. The proposed first lemma is false (thinness)
 
-Q-LIT §6 route 3 proposes, for g₁ … g₄ on ℤ/b^w and the window map: |E_n g₁(u) g₂(u+A) g₃(u+B) g₄(u+A+B+D)|
-≤ C·min_i ‖ĝ_i‖_∞^c + error.
+The lemma, quoted exactly from `EX/Q-LITERATURE.md` §6, route 3 [R]: "*First lemma:* for g₁…g₄ on ℤ/b^w and the map
+n ↦ (u, A, B, D)(n) from the cube restricted to a short progression (to fix the window-length problem, P5b),
+|E_n g₁(u) g₂(u+A) g₃(u+B) g₄(u+A+B+D)| ≤ C·min_i ‖ĝ_i‖_∞^(c) + error." (My first version dropped the clause "restricted
+to a short progression"; referee.) C, c and "error" are unspecified there.
 
 **Lemma 5.** [P] Let V = {c(m) mod b^w : b^(L−1) ≤ m < b^L}, so |V| ≤ b^L. There are signs ε_v ∈ {±1} (v ∉ V) such that
 g := 1 on V, ε_v off V, satisfies ‖ĝ‖_∞ ≤ b^(L−w) + 2√(ln(8b^w)/b^w), where ĝ(h) = b^(−w) Σ_v g(v) e(−hv/b^w). For this g
-and every choice of shifts with all four points in [b^(L−1), b^L), the twisted-box average equals 1. With
-w ≥ L + ρ + σ (§2) this gives ‖ĝ‖_∞ ≤ b^(−(ρ+σ)) + 2√((w ln b + 3)/b^w). No bound of the form C·Φ(min ‖ĝ_i‖_∞) with
-Φ(x) → 0 as x → 0 can hold uniformly in b.
+and every choice of shifts with all four points in [b^(L−1), b^L), and every restriction of n to a subset (a short
+progression included), the twisted-box average equals 1. Since w ≥ L + σ + 1 (§2), ‖ĝ‖_∞ ≤ b^(−(σ+1)) +
+2√((w ln b + 3)/b^w); the stronger b^(−(ρ+σ)) holds only if the top cut satisfies λ ≥ 2L + ρ, which §2 does not establish
+(referee). So no bound C·Φ(min ‖ĝ_i‖_∞) + error with Φ(x) → 0 as x → 0 and error o(1) uniformly in g holds when w > L.
 
 Proof. Each of the four points is c(m′) mod b^w for some m′ in range, so all four factors equal 1 and the product is
 1. For the Fourier bound: ĝ(h) = b^(−w)[Σ_(v∈V) e(−hv/b^w) + X_h] with X_h = Σ_(v∉V) ε_v e(−hv/b^w). For independent
@@ -190,11 +236,17 @@ Hoeffding P(|Re X_h| ≥ a) ≤ 2e^(−a²/(2N)), and the same for Im. Hence P(|
 a = √(2N ln(8N)). The union over the N frequencies has probability ≤ 4N/(8N) = 1/2 < 1, so some choice of signs has
 |X_h| ≤ 2√(N ln(8N)) for all h. Then |ĝ(h)| ≤ |V|/b^w + 2√(ln(8N)/N). ∎
 
-The lemma uses only that the window (all positions where g lives, the free positions included) is longer than n.
-For a word supported on the band alone (length about .98L < L), the image of one window is all of ℤ/b^(.98L), so this
-construction does not exist there. A digit-product word cannot be "1 on V" anyway. So any proof along route 3 must use
-the product (tensor) structure of g across digits, not its Fourier supremum. That structure is exactly what Lemma Q is
-about; the configuration lemma adds nothing (§3).
+**Scope** [P]: restricting n to a short progression keeps every visited point of the form c(m′) mod b^w with
+m′ ∈ [b^(L−1), b^L), so the same g works. The refutation therefore holds for every reading in which (i) the window keeps
+length w > L, which the two-step window forces (§2), and (ii) "error" is o(1) uniformly in g. It does not refute a
+reading in which the short progression shortens the window to w < L; for a word on the band alone (length about
+.98L < L) the image of one window is all of ℤ/b^(.98L) and this construction does not exist.
+**Realisation** (referee, `EX/q6-ref/lemma5.py`, cited as his, not rerun by me): b = 5, L = 4, µ = 2, w = 7, R = S = 5:
+|V| = 496, sup_h |ĝ(h)| = .0112 by full DFT, exact box average Λ(g) = 1.000000 over all 370 starts × 625 shift tuples;
+a single quadratic digit phase has ‖φ̂‖_∞ = .447. [P] This g meets kill criterion (a) of Q-LIT §6 for route 3 as worded
+there ("an explicit family of flat window words with twisted-box average ≥ b^(−o(1))"); §6.2 tests only the narrower
+digit-product version. [J] Lemma 5 excludes bounds through min ‖ĝ_i‖_∞ (or any norm small for the random-sign g) with
+w > L; that a proof must use the digit-product structure beyond this is my judgement.
 
 ## 6. Computations
 
@@ -225,7 +277,8 @@ precise only after batch A had been seen (said openly): a counterexample is a wo
 decrease as flat positions are added. In the asymptotic regime the yardstick is the diagonal floor ≈ 1/R + 1/S, not
 the independent-digit model b^(−2|S|): the route needs Λ ≤ e^(−4Kb), while b^(−2|S|) is far smaller than 1/S.
 
-Batch A (b = 5, L = 8, µ = 6, R = S = 19, all 3902 boxes, floor .10249; flat positions inside the linear zone [6, 12)):
+Batch A (b = 5, L = 8, µ = 6, R = S = 19, every 4th start: 3902 of the 15 606 boxes (corrected; the referee finds stride 1
+gives the same .14828), floor .10249; flat positions inside the linear zone [6, 12)):
 
 | flat positions | CUBE flat-only | CUBE best | CTRL flat-only | CTRL best | model | CUBE best − floor | CTRL best − floor |
 |---|---|---|---|---|---|---|---|
@@ -271,41 +324,35 @@ the dependence on R = S for one flat position at height 2:
   the control gains .0013–.0016. At b = 13 the cube's best is below the control's best in three rows and .0007 above it in one. So the
   gain is the overfitting floor of the optimisation. The optimiser is a local ascent, so this is a search, not a proof of
   optimality.
-- One small structured effect. At b = 5 and b = 7, with one or two flat positions, the cube exceeds the
-  independent-digit model by up to .010 (b = 5, height 2–3, S = 19), i.e. up to 28 % of the model's excess. The
-  excess shrinks with height (about .0025 at heights 4–5) and with more flat positions, and is absent at b = 13 (the
-  lowest window digit, a complete Gauss sum along s, even sits below the model). It grows with S from 5 to 19, so it
-  is not a 1/S term. My judgement: this is the autocorrelation of one digit along a short progression of generic slope
-  (Dirichlet gives a lag t ≤ S with ‖tα/b^(k+1)‖ ≤ 1/S). It is the per-slope phenomenon of route 2, visible because
-  S < b^(k+1). It does not grow with the number of flat positions, which is what a counterexample would need.
+- One structured effect, real. At b = 5 and b = 7, with one or two flat positions, the cube exceeds the
+  independent-digit model by up to .010 (b = 5, height 2–3, S = 19). The referee reproduced the cube values exactly
+  with his own code and measured the control's spread over ten seeds: the excess is about 28 control standard
+  deviations at {8} and about 18 at {8, 9}. It is a deterministic correlation of the cube's digits along the
+  s-progressions, not noise. It shrinks with height (about .0025 at heights 4–5) and with more flat positions, and is
+  absent at b = 13. Its cause is untested; [J] my guess (autocorrelation of one digit along a short progression of
+  generic slope) and the referee's guess (rows of slowly varying digits for m ≡ 0 mod b) are both unverified.
 - What this cannot show: anything about e^(−Kb) at large b. The windows here have 12–16 positions, the band has
-  1–6 flat positions, and S ≤ 19. The test can only exclude a gross resonance of the box quantity at small base. It
-  excludes one.
+  1–6 flat positions, and S ≤ 19. The test excludes, at these sizes and for free factors found by local ascent, a flat word whose
+  Λ − floor fails to decrease as flat positions are added; it says nothing about globally optimal free factors, S ≫ b,
+  free digits above 2L + 2, or any asymptotic statement.
 
-## 7. The stopping point (paragraph for `DEAD-ENDS.md`)
+## 7. The stopping point (paragraph for `DEAD-ENDS.md`; the referee's version, adopted unchanged)
 
-**Route 3 (Lemma Q for cubes via the "twisted box" and degree lowering), EX-Q6, 2026-12-23.** The two van der Corput
-steps (shifts r < b^ρ, then s·b^µ) are the only steps that truncate digits. Together they amount exactly to the box
-norm E_(n₀)‖F_(n₀)‖_□⁴ of F(m) = g(⌊m³/b^µ⌋ mod b^w) on the boxes n₀ + r + s·b^µ. In the integer variable this is a
-linear box of U² complexity. The "twist" 6rs′n is only the second difference of m³ read in window coordinates
-(exact: u₁₁ − u₁₀ − u₀₁ + u₀₀ = 6nrs + 3r²s + 3rs²b^µ). So there is nothing for degree lowering to lower, except
-box → mean, which is a box-localised Lemma Q against arbitrary rank-one twists: at least as strong as Lemma Q. On
-the band (cube positions [µ, 2µ)), every row is a digit word along an exact progression with slope 3(n₀+r)² mod b^µ,
-and the twist is exactly the slope difference 3(r′−r)(2n₀+r+r′). The route therefore collapses into route 2's
-two-slope configuration. There, start and slope are both functions of the single variable (n₀+r) mod b^µ (b^µ points
-on a curve in (ℤ/b^µ)²), because the s-direction only continues n's own digits. The 2-parameter equidistribution that
-an averaged-slope L² step needs is absent. The literature report's proposed first lemma (bound by min ‖ĝ_i‖_∞ for
-general window functions) is false: g = 1 on the image of the cube window and random signs elsewhere gives the value
-1 with ‖ĝ‖_∞ ≤ b^(−(ρ+σ)) + O(√(w ln b/b^w)), because the window is longer than n. No flat counterexample for digit
-products was found at b = 5, 7, 13 (exact box averages with maximised free factors sit at the noise control). Any
-proof must use the digit-product structure, which is the content of Lemma Q itself.
+**Route 3 (Lemma Q for cubes via the twisted box), EX-Q6, 2026-12-23, refereed.** Proved: with shifts r < b^ρ and
+s·b^µ, |E T| ≤ (E_(n₀)‖F_(n₀)‖_□⁴)^(1/4) + edge, a box norm on the linear boxes n₀ + r + sb^µ. The "twist" is the exact
+second difference 6nrs + 3r²s + 3rs²b^µ. cut⁴ ≤ ‖·‖_□⁴ ≤ cut, so what remains is a box-local Lemma Q against arbitrary
+rank-one twists χ(r)ψ(s), which implies Lemma Q's estimate (converse not shown). Proved: on cube positions [µ, 2µ) each
+row is a digit word along ⌊m₁³/b^µ⌋ + 3m₁²t, m₁ = (n₀+r) mod b^µ (route 2's two-slope relation). Proved: Q-LIT's first
+lemma (bound by min ‖ĝ_i‖_∞) is false whenever the window is longer than n (g = 1 on the image, random signs elsewhere).
+Judgement, not proved: nothing is left for degree lowering, and Weyl sums along the curve m₁ ↦ (⌊m₁³/b^µ⌋, 3m₁²) were
+not ruled out. No flat digit-product counterexample at b ≤ 13 (tiny parameters).
 
 ## 8. Rules
 
 All computation beyond the brute-force identity check ran on the M4 in `~/claude/exq-q6/`, one process at a time,
 each invocation under `nice -n 19 timeout 280`. The ivory runs were the identity check and one validation (each under
 a second, under the ivory command form, load ≤ 1.1). The M4 count used the coordinator's corrected command
-(`ps -axo ni,pcpu,user,command | awk '$1>=19 && $2>50 && $3=="justin"' | wc -l`). The command in the launch message
+(`ps -axo ni,pcpu,user,command | awk '$1>=19 && $2>50 && $3=="<user>"' | wc -l`). The command in the launch message
 prints 0 on that machine. No subagents; nothing under /tmp; nothing pushed or sent. One incident: I edited `runs.sh` on the M4 (scp) while batch A
 was running from it. The shell then read the changed file at a wrong offset and began an unintended extra run. I
 killed it and its batch by the recorded PIDs (63305, 65173, 65174) after all eight runs of batch A had completed; no
@@ -313,4 +360,17 @@ result of the interrupted run is used. Batches B–D ran from an unchanged scrip
 preceded by the count gate in `runs.sh`. Final check at 15:38 UTC: `ps` on ivory and on the M4 shows no process of
 this assignment running. The other processes listed under the shared account on ivory belong to other sessions. M4
 directory `~/claude/exq-q6/` keeps `tbox.c`, `tbox`, `runs.sh`, `out-A…D.txt`, `pid-*.txt`. Every rule of the brief
-was followed; the deviation is the mid-run script edit above, contained as described.
+was followed; the deviation is the mid-run script edit above, contained as described. Repairs (15:52 UTC): one exhaustive count on ivory
+(python, under a second, `nice -n 19 ionice -c3`, `ulimit -v 1500000`, `timeout 60`, load .64); no M4 use; nothing under
+/tmp; nothing in `EX/q6-ref/` changed.
+
+## 9. Author's reply to the referee
+
+Every point of `EX/REFEREE-Q6.md` was checked and applied: the step-1 display and the square digits in F (§2); the
+one-direction reading of Lemma 3 and the gaps G1, G2 (§3); the wrong proportion bound, replaced by 3b^(−(µ−3v)) with
+proof, the counterexample confirmed by my own count (§4); the curve statement relabelled [J] and limited to
+total-variation transfer (§4, §0.5); the exact quote of the Q-LIT lemma, the readings refuted, b^(−(σ+1)), his
+realisation and kill criterion (a) (§5); the stride wording and the real, unexplained excess (§6.2); the seven
+over-reaching wordings (§0, §3, §4, §5, §7); Peluse and Peluse–Prendiville marked "recalled, not read; not checked" (§3);
+and his §7 adopted unchanged, since I found no clause of it wrong. Not re-run by me: his `lemma5.py` realisation and
+his ten-seed control spread (cited as his). Nothing was declined.

@@ -5,6 +5,179 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## BX.6 No further congruence (problem P6): exact verification to base 100 and the digit-sum part for every base (ours; written and computed; refereed once with independent recomputation, repairs applied) (2026-12-23 16:10, referee 16:18–16:25, repairs 16:26 UTC; `W2/P6-CONGRUENCE.md`, `W2/p6/`, `W2/REFEREE-P6.md`, `W2/p6-ref/`)
+
+- **The exact statement P6(b, C)** on a root class C = {n ∈ I_b : n ≡ r (mod b − 1)}, r²(r + 1) ≡ b(b − 1)/2: for every integer
+  weighting w of the labels and every M ≥ 1, if Σ over the digits of n², n³ of w(d) is constant mod M on C, then
+  w(d) ≡ α + β·d (mod M) with (b − 1)β ≡ 0 (mod M). The record had not defined "class"; the referee: the reading is faithful and
+  stronger than the item's wording (root classes imply A_b).
+- **Reduction (Lemmas 1–3, proved):** P6(b, C) ⇔ Λ_C = Λ_triv, Λ_C the lattice of histogram differences of members of C,
+  Λ_triv = {v : Σv = 0, Σ d·v_d ≡ 0 (mod b − 1)}; a list of members whose difference matrix has Smith form
+  diag(1, …, 1, b − 1) certifies one class.
+- **Verified** for every admissible 12 ≤ b ≤ 100 and every root class (54 bases, 191 classes); recomputed by the referee with his
+  own code (191 of 191; 158 of 158 stored certificates at 33–100 re-checked). Also on all finer classes mod (b − 1)·b (673
+  classes, b = 17–32) and mod (b − 1)·b² (15,504 classes, b = 22–32), and for the split histogram (29 classes, b = 14–32).
+  **Fails** on root classes for every admissible b < 12 with A_b ≠ ∅ (b = 2 included), because the classes have too few members.
+- **Theorem D** (proved + verified): for every admissible b ≥ 12 and every root class, the digit sum carries no congruence
+  beyond mod b − 1: Λ_C + Λ_0 = Λ_triv (Λ_0 = {v : Σv = 0, Σ d·v_d = 0}), hence P6 ⇔ Λ_0 ⊆ Λ_C. By an explicit four-root
+  construction for b ≥ 2082, 2083, 2084, 2085 when b ≡ 2, 3, 4, 0 (mod 5), and by computation for 12 ≤ b ≤ 2200 (the author's
+  1,314 bases and 7,658 classes; the referee's independent sample of 479 classes at 77 bases).
+- **Open: the balanced part Λ_0 ⊆ Λ_C for every large base,** as the referee's two well-posed sub-statements (quoted from the
+  repaired report): **TC′.** For every B ≥ B₀, the template vectors of polynomials with coefficients in {0, 1, 2}, degree
+  ≤ B/600, all square and cube coefficients ≤ B, together with Λ_0 ∩ Z^[0,8], span Λ_0 ∩ Z^[0,B]. **S8.** For every admissible
+  b ≥ b₁ and every root class C, Λ_0 ∩ Z^[0,8] ⊆ Λ_C. The referee proved that TC′ and S8 imply P6(b, C) for every root class of
+  every admissible b ≥ max(b₀, b₁, 7,961).
+- **Obstructions (§5):** [P] Proposition O1: separated carry-free roots never show a prime label ≥ 5, so carries are needed;
+  [P] O3: 0/1 templates never produce a label ≡ 2 (mod 3); [P for the symmetry, V for the rank] the two-scale digit family is
+  permutation-symmetric and spans about half the rank (0.50–0.53 of b − 1 at every admissible b in 82–160); [V] templates with
+  coefficients up to 2 cover labels 9–63, 9–81, 9–147 at degree 7, 8, 9; [J] middle labels need templates with about √b nonzero
+  coefficients (the referee proved the piece: k nonzero coefficients give cube coefficients ≤ 8k²).
+- **Not checked by the referee:** the author's own programs, the degree-9 template run, the ranks of §5.2, the full 7,658-class
+  computation beyond his sample.
+
+## C6B.4 Designed roots for even exponents: where the odd construction fails, and a verified substitute (ours; written; refereed once, repairs applied; not in Lean; problem P9) (2026-12-23 15:29–15:58, repairs 16:25 UTC; `W2/P9-EVEN.md`, `W2/p9/`, `W2/REFEREE-P9.md`, `W2/p9-ref/`)
+
+- **k ≡ 0 (mod 4)** (proved): b ≡ 1 (mod 5), so I_b = ∅ and both statements are void (checked exactly at k = 4, 8, 12).
+- **Theorem N, the mod-3 slope rule** (as repaired; for even k, 3 | p): (a)–(c) for every member of the block-reset form
+  A = (1 − Xˢ) + pH + p²T: a non-drifting block forces 3 | m and the three block slopes congruent mod 3; with full reset the
+  outer slopes differ by (m/3)(y₀ − y₂ + sm) mod p. Consequence of (b) alone: the slope triples of both C6B members, (−1, 0, 1)
+  and (1, −4, 3), occur in no even-k member of the skeleton u = 1 − Xˢ with at least one non-drifting block (other skeletons not
+  covered). (d) Under full reset, constant slopes, gcd(m/3, p) = 1 and |y₀ − y₂| < sm < p − |y₀ − y₂| (for three-lane members:
+  |e₀ − e₂| < 3sm), the outer slopes differ, so they cannot both be ±1 (only for three-lane full-reset members; without the last
+  hypothesis the referee built a member with slopes (1, −2, 1)). (e) An outer third with |λ| = ℓ ≥ 2, 3 ∤ ℓ, has lane density
+  ≤ ½ + O(1/R + 1/s); RESTRICTED by the author's repair: the case R ≤ |λ| < 2R is excluded from the statement (not proved), as is
+  J = 3 with both outer slopes multiples of 3 of size ≥ 6.
+- **Lemma P** (prefix residues for even k, any γ ∈ 3ℤ; proved, checked on 85 members by the referee).
+- **The substitute member** (slopes (−2, 1, 1), half-density outer third): digit formulas equal the true digits at every used
+  position at k = 14, 18, 22 (the referee and the author) and k = 26 (the author only); exact D = 0.817466·b at k = 26, one run,
+  not reproduced; k = 30 is a formula-set value (0.851427·b), never compared with true digits. All D values are for the
+  T-rule of the repaired report (the code's rule, `bre.py`); the text and the code disagreed before the repair (C6A's rule gives
+  a different n, D/b 0.300598, 0.267525, 0.263886 at k = 14, 18, 22).
+- **For even k nothing positive is proved.** Judgements (labelled so): that the A1 route fails (model ceiling about 11/15 of b);
+  that the substitute would reach 9b/10 − O(b^(3/4)) with a sweep over s (§5 lists the lemmas a proof needs).
+- **Correction to the record:** the sentence on even k in `AGENDA/LINE-A-STEP1.md` (line 241) is wrong as written; a dated
+  correction note was added there.
+- **Checked by:** one referee (I_b = ∅, Theorem N (a)–(d), Lemma P proved; (e) corrected; the T-rule mismatch found); seven
+  repairs applied. Not checked by him: k = 26, 30; the packing and sweep models; three of the author's scripts.
+
+## EX.13 A numerical test of H1 at small bases against a structured adversary: a null result (ours; computation; the first version refereed once and withdrawn, then rerun under a rule fixed in advance; the rerun has had no referee) (2026-12-23 16:24 UTC; `EX/Q-ADVERSARY.md`, `EX/q5/` with `DECISION-RULE-2.md`, `run2-29.out`, `run2-3753.out`; `EX/REFEREE-Q5.md`, `EX/q5-ref/`)
+
+- **First version withdrawn:** it compared with b^(−|S|/2); the referee found a structured adversary that beat its table, the
+  factor e(a·d/(b − 1)) at every free position (0.2961 against 0.1862 at |S| = 1 and 0.0834 against 0.0355 at |S| = 2,
+  b = 29), because relation (R) (EX.6) moves a real frequency a/(b − 1) onto the flat digits.
+- **The rerun** (rule `EX/q5/DECISION-RULE-2.md`, fixed at 16:05 UTC before any run): statistic E_F = best value found / Φ,
+  Φ = ∏ F(e(c_i d²/b)) the product of H1's F over the flat positions. Best E_F: b = 29 (exhaustive over A_29): 0.950 (|S| = 1),
+  0.911 (|S| = 2), 0.897 (|S| = 3); b = 37: 0.979 (|S| = 1), 0.924 (|S| = 2); b = 53: 0.973, 0.913 (6·10⁶-root samples). The full
+  per-cell table (31 cells, with twist frequency, Φ, null gain and control) is in the report.
+- **Verdict (the report's words):** a null result: the best value stays below Φ in every cell tested (margin ≥ 0.05 at b = 29,
+  ≥ 0.02 at b = 37, 53). H1 makes no numerical claim at these bases, so this is a sanity check, not evidence of the size a
+  proof would need.
+- **The maximisers** are the relation-(R) twists with one common frequency a/(b − 1); for unequal units E_F falls to
+  0.49–0.85, because (R) supplies one frequency to all flat digits while ∏ F lets each choose its own.
+- **Control:** the flat block permuted within strata of its digit sum mod b − 1 (keeps (R)); at |S| = 1 it is almost the
+  identity, so only the null gain is meaningful there.
+- **Not run:** the "cube" and "ext" restrictions; |S| = 3 at b = 37, 53; adversary families other than the twists; |S| = 4
+  at b = 29 is below the overfitting floor and excluded by the rule.
+- **Checked by:** the first version by one referee (verdict withdrawn); the referee's adversary values were reproduced by
+  the author (0.29606 → 0.29614 at |S| = 1, 0.08338 → 0.08375 at |S| = 2); the rerun itself was not re-checked by a referee.
+
+## EX.12 The four-fold window lemma for squares on short windows, and a first two-sided case of the model lemma (ours; written; refereed once, repairs applied) (2026-12-23 16:03, repairs 16:23 UTC; `EX/Q-FOURFOLD.md`, `EX/q7/`, `EX/REFEREE-Q7.md`, `EX/q7-ref/`)
+
+- **Theorem W** (proved; a restricted-range VARIANT of the open lemma quoted in EX.8, not a proof of it): for an odd prime b,
+  every F : ℤ/b^w → ℂ with |F| ≤ 1 (no digit-product hypothesis) and arbitrary subintervals of n, the Fejér-weighted four-fold
+  window average along squares is at most an explicit main term C·E_(b^κ)(F) (E_(b^κ)(F) = the largest ℓ² mass of F̂ on a cyclic
+  interval of length b^κ) plus carries, tail, off-diagonal and near-diagonal terms, under (V) μ ≥ w + ρ + δ + j + 2 and k ≤ b^δ.
+  Corollary W: if 5ρ + 4σ + 5κ + 2θ + 5 ≤ L and 4ρ + 5σ + 4κ + 3θ + 5 ≤ L (windows of about L/5), the left side of the open lemma
+  is ≤ C_W·max_J Σ_(h∈J)|F̂(h)|² + poly(L log b)·b^(−θ), C_W = O(L³·b·log²b). The open lemma's own form (absolute C, c) follows
+  only for ρ, σ, κ ≤ L/25 and b ≥ an absolute b₁ (c = 1/25 − o(1)).
+- **Corollary Q** (proved; the first two-sided case in our record): for every K > 0, ε ∈ (0, 1/5) and every prime b ≥ b₀(K, ε),
+  for n uniform on an interval J ⊂ [b^(L−1), b^L) with b^L/|J| ≤ 2b^(2/3) (e.g. I_b) or on a class mod b − 1 inside it (hence
+  A_b), with flat factors e(c_i d_i(n²)²/b) on S and arbitrary functions of modulus ≤ 1 of the digit of n² at every position
+  outside S (both sides free): |E| ≤ e^(−Kb) whenever S has at least (4K + o(1))·b/ln b positions in the strip
+  [L + εL, L + L/5 − C_K·b/ln b). For the strip form b₀ is of order exp(320K/(1 − 5ε)); Lemma Q₂ follows when τ > 4/5 − ε.
+- **The referee's judgement, in his words:** "a known method made explicit in the base; not new in substance" (the double van
+  der Corput method of Mauduit–Rivat and Drmota–Mauduit–Rivat along squares); new in this program as a base-explicit
+  statement, and Corollary Q is the first two-sided case here.
+- **Tests:** of the steps only (worst ratio 0.97, no failure); Theorem W as a whole is vacuous at every computable size (its
+  errors drop below 1 only from L = 44, 36, 33 at b = 3, 5, 7). Exact computation of the open lemma at b = 5, 7, 11 found no
+  growth (author's runs, not rerun by the referee).
+- **Not checked by the referee:** the author's numerics; Mauduit–Rivat 2009 and 2018; the base-2 paper's §7 line by line; the
+  flat bound P4 beyond numerical retests.
+- **Not reached:** S in [1.2L, 2L − εL) with both sides free. Cubes: the diagonal step uses the constant box defect, which cubes
+  lack (a judgement that this is fatal; the report's §5).
+- **Checked by:** one referee (Theorem W proved as stated; Corollary Q proved with two repairs); seven repairs applied.
+
+## C6B.3 The ceiling 9/10 as a theorem on one slice of the two-breakpoint reset skeleton (ours; written; refereed once, repairs applied; not in Lean; problem P11) (2026-12-23 16:01, repairs 16:17 UTC; `W2/P11-CEILING.md`, `W2/p11/`, `W2/REFEREE-P11.md`, `W2/p11-ref/`)
+
+- **The slice:** C6B's three-lane members: odd k, q = 3, γ = 6, j₀ = 1, t = 0 (no dropped blocks), minimal e₀ (no added steps,
+  no opposite-sign steps), any block-slope parameter ℓ₀ and any phases a, c. It contains the A1 and A2 members (C6B.2, C6B.1).
+- **Theorem 1** (proved): for odd k ≥ 21, j ∈ 𝒥₆(k), under conditions (C) and (H\*) 2m² + 8m + (2|ℓ₀ + 1| + 1)·s + 3 ≤ p/5,
+  n ∈ I_b and D(n) ≤ 9b/10 + 30b/m + (145 + 72|ℓ₀ + 1| + 1.5|ℓ₀| + 1.5|ℓ₀ + 2|)·s + 3m² + 17.5m + 9
+  ≤ 9b/10 + (59 + 14.4|ℓ₀ + 1| + 0.3|ℓ₀| + 0.3|ℓ₀ + 2|)·b/m + 3m² + 17.5m + 9.
+- **Corollary 1:** (a) limsup D/b ≤ 9/10 on the slice when m → ∞, m²/b → 0 and ℓ₀/m → 0; (b) the A2 member satisfies
+  D ≤ 9b/10 + 556·b^(2/3) + 47·b^(1/3) + 9, so with C6B.1 Theorem A2 is sharp: |D − 9b/10| ≤ 556·b^(2/3) + O(b^(1/3)). At k = 21, 23,
+  25 the upper bound rests on computed conditions ([P + V]); the two-sided form at 21 ≤ k ≤ 29 also uses C6B.1's computed lower
+  bound ([P + V]).
+- **Proposition 2 (where the method stops):** (a) as stated, the hull–density bound for q-odd members with outer steps σ₀s, σ₂s
+  of the same sign is 0.2 + 0.2σ₁ + 0.6/σ₁ (σ₁ = σ₀ + σ₂), above 0.9 as soon as σ₁ > 2; (b) at σ = (3/2, 3/2, 3), with adjacent
+  arcs, a configuration with the same hulls, counts and local densities covers the whole circle, so, in the referee's words,
+  every bound that is a function of these data alone (a "hull–density argument") gives ≥ 1 there. Its use beyond q = 3 leans
+  on the record's lane calculus, which is checked by computation, not proved; whether real members with these data exist was
+  not checked.
+- **The computation cannot test 9/10 at the reachable k** (the referee): the stated bound is 1.2 to 1.8·b there (exact D/b
+  0.52–0.80 at k = 21, 23; 0 formula mismatches against true digits); the ceiling rests on the written proof alone.
+- **NOT proved:** the ceiling for the rest of the two-breakpoint family, and any cap below 1 for general short-lane reset
+  geometries.
+- **Checked by:** one referee with his own program (Theorem 1 and Corollary 1(a) lean only on proved, twice-checked lemmas);
+  repairs R1–R6 applied.
+
+## EX.11 The cubic Weyl sum with prime-power modulus at the top level: the uniform W(θ) is false past 1/3; no consequence for Lemma Q either way (ours; written; refereed once, repairs applied) (2026-12-23 16:03, repairs 16:15 UTC; `EX/Q-WEYL.md`, `EX/q9/` (scripts and outputs only), `EX/REFEREE-Q9.md`, `EX/q9-ref/`)
+
+- **Literature (the report's §1–2, read at the depths stated there):** at modulus q ≈ N² nothing beats Weyl's exponent 1/4 for
+  cubic sums (Heath-Brown 2009: Weyl's 3/4 "has never been improved on"; his q-van der Corput needs N ≤ q ≤ N^(3/2) and coprime
+  factors; Kerr 2021 only for q ≥ N^(2+c)); several sources only as quoted or recalled; "uniform in q" is the author's gloss.
+- **Theorem B** (proved; classical in shape): |Σ_(n∈P) e(an³/q)| ≤ 3p·Y/(q₀q^(1/3)) + 2 + 6.2·p^(1/2)q^(1/2)(1 + ln q) for q = p^σ, so
+  |E_P| ≤ b^(O(1))·(q^(−1/3) + q^(1/2)(1 + ln q)/X); in level units θ_B(x) = min((1 + x)/3, (1 − x)/2), above 1/4 exactly for
+  x < 1/2, worthless at x → 1.
+- **Theorem C** (proved): if p ≥ 5 and 3 | σ, the sum equals N_(σ/3) (the count of n ≡ 0 mod p^(σ/3)) up to
+  2.2·p^(1/2)q^(1/2)(1 + ln q): the main term q^(−1/3) is attained.
+- **Corollary C′** (proved): W(θ) AS WRITTEN in `EX/Q-CUBES.md` §6 (uniform over every class mod b − 1 of I_b and every level
+  b^L < q_h ≤ b^(2L)), and its A_b form, are FALSE for every θ > 1/3 (prime powers p^r, p ≥ 5, b mod 5 ≠ 1). Untouched: the
+  level-weighted form that the implication to Lemma Q needs, W(θ) restricted to levels x ≥ θ + 1/4 − η, and W′. So there is
+  no consequence for the lemma either way.
+- **Proposition D** (proved, with the referee's sharpening: a level m occurs only if m − 1 ∈ S): the level-weighted form of
+  C1's error. **Corollary D′** (the referee's, proved by him and written into the report with credit; one reader): with the
+  known exponents no positional corollary goes beyond C1's |S| < L/2, whatever the shape of S; the binding level is
+  x* = (max S + 1)/L (the first version's "the top level always binds" was wrong as worded).
+- **The sharpest open statement W′:** for fixed s ∈ (1/2, 0.98], a saving θ > min(x, s) − s/2 + η at every level
+  x ∈ [1/4 + s/2 − η, 1]; at x = 1 it is the classical open problem of beating Weyl for cubic sums with q ≈ N², here for
+  prime-power q.
+- **Route S** (a judgement): even the stripped sums need θ(x) > (x − λ/2)/2 up to x = 1 − λ/2; Theorem B does not help there.
+- **Not checked by the referee:** the author's two programs (not re-run; his own `check.py` replaces them); three literature
+  sources (Milićević and Blomer–Milićević, the Vinogradov mean-value sources, Postnikov/Gallagher/Iwaniec and Vaughan);
+  whether (2e) is proved at λ = 1/3.
+
+## EX.10 Lowering the degree for cubes (route 3 of EX.5): the route stops, and why (ours; written; refereed once, repairs applied) (2026-12-23 15:19–15:47, repairs 15:52 UTC; `EX/Q-DEGREE-LOWERING.md`, `EX/q6/`, `EX/REFEREE-Q6.md`, `EX/q6-ref/`)
+
+- **What route 3 was** (EX.5, ranked third): control the cube's "twisted box" (the four window values after two van der Corput
+  steps, whose defect 6rs′n varies with n) by its nonlinearity, in the manner of degree-lowering arguments.
+- **No lemma toward Lemma Q was proved; the route stops** at the step after the two van der Corput steps (the report's §7, the
+  referee's paragraph): the twisted box is exactly a box norm on the linear boxes n₀ + r + s·b^µ, |E T| ≤ (E_(n₀)‖F_(n₀)‖_□⁴)^(1/4)
+  + edge, and what remains is a box-local Lemma Q against arbitrary rank-one twists χ(r)ψ(s).
+- **The box-norm reformulation, one direction only** (proved): the remaining box statement implies Lemma Q's estimate on those
+  boxes; the converse is not shown.
+- **Lemma 4** (proved, with the repaired bound): on cube positions [µ, 2µ) each row of the box is a digit word along the exact
+  progression ⌊m₁³/b^µ⌋ + 3m₁²t, m₁ = (n₀ + r) mod b^µ (route 2's two-slope relation); the proportion of n₀ with a collision is
+  ≤ 3b^(−(µ−3v)) (the first version's bound was wrong for v ≥ 1; the referee's counterexample).
+- **Lemma 5** (proved with a repair; realised at b = 5 by the referee): the first lemma proposed for route 3 in
+  `EX/Q-LITERATURE.md` §6 (a bound by min ‖ĝ_i‖_∞) is FALSE whenever the window is longer than n.
+- **Judgements:** that nothing is left for degree lowering; Weyl sums along the curve m₁ ↦ (⌊m₁³/b^µ⌋, 3m₁²) were not ruled out.
+- **Computation:** exact box averages at b = 5, 7, 13 find no flat digit-product counterexample (tiny parameters); a structured
+  excess over the noise model is real, about 28 control standard deviations at one flat position, b = 5 (the referee's
+  measurement), and decays with added flat positions; its cause was NOT tested.
+- **Checked by:** one referee (identities and Lemma 3 proved; Lemma 4's bound repaired; Lemma 5 proved with a repair; seven
+  over-reaching statements narrowed); all repairs applied.
+
 ## Z3.5 Coverage on the conjecture-3 family (problem P14): the literal threshold follows from the companion's own constants; the intent needs an open end comparison (ours; written; refereed once, repairs applied; conditional on the outside paper and companion as read) (2026-12-23 15:27, referee 15:37, repairs 15:43 UTC; `W2/P14-COVERAGE.md`, `W2/p14/`, `W2/REFEREE-P14.md`, `W2/p14-ref/`)
 
 - **P14 as literally posed** (θ > 0.9492) already follows from the companion with its own constants: its construction gives
@@ -93,6 +266,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   optimiser; b = 11, 13 and the |S| = 3 rows were not re-checked.
 - **Checked by:** one referee (Theorems A, B and corollaries proved; the A_b coverage repaired; the open lemma's statement
   repaired; three judgements relabelled); all repairs applied.
+- **Pointer (2026-12-23):** the open lemma quoted here is proved on a restricted range (windows of about L/5; EX.12, Theorem W); the full range stays open.
 
 ## EX.7 Routes to existence that avoid or weaken H1 (ours; written; refereed once; four claims withdrawn or corrected, repairs applied) (2026-12-23 15:14, referee 15:24, repairs 15:29 UTC; `EX/Q-ROUTES.md`, `EX/q4/`, `EX/REFEREE-Q4.md`, `EX/q4-ref/`)
 
@@ -149,6 +323,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   saving b^(−θL), θ > |S|/(2L), at moduli in (b^L, b^(2L)]; (O2) arbitrary factors at Θ(L) band positions (the core of H1).
 - **Checked by:** one referee: Theorem A, C1, C2 proved as stated, no gap; C3 proved with a repair; (R) and the refutation
   proved (strengthened by the referee to a flat factor); five statements relabelled as judgements; all repairs applied.
+- **Pointer (2026-12-23):** W(θ) as written in O1 (uniform over classes and levels) is false for θ > 1/3; the level-weighted form the implication needs is untouched (EX.11).
 
 ## C2.3 The pinned conjecture 2 against the conditional existence theorem: false if H1, H2, H3 hold (ours; written; refereed once, repairs applied; conditional) (2026-12-23 15:11, referee 15:17, repairs 15:25 UTC; `W2/C24-ASSESSMENT.md`, `W2/c24/`, `W2/REFEREE-C24.md`, `W2/c24-ref/`)
 
@@ -235,6 +410,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Ranked routes** (four): a uniform re-proof of the squares method; for cubes, a linearisation followed by an averaged-slope
   L² lemma; control of the cube's twisted box by its nonlinearity (degree lowering); a carry-free test bed over F_p[t].
   Routes 1 and 3 are separate assignments; no outcome is recorded here.
+- **Pointer (2026-12-23):** the first lemma proposed here for route 3 is false whenever the window is longer than n (EX.10, Lemma 5).
 
 ## EX.4 The outside paper's Sections 8 and 10 read line by line (hypothesis H3 of EX.3): quotations match, every numbered step correct, one repair of substance in §10 (one reader per section, by reading and re-derivation) (2026-12-23 14:55 and 14:58 UTC; `EX/H3-SECTION8.md`, `EX/h8/`, `EX/H3-SECTION10.md`, `EX/h10/`)
 

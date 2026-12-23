@@ -124,4 +124,27 @@ theorem checkB_sound (lo k wn wd hn hd cn cd : ℕ) (hlo : 0 < lo) (hwd : 0 < wd
         rw [div_le_div_iff₀ (by positivity) hcd']
         nlinarith
 
+/-- **Bridge to the round-6 `coef`** (`coef w h n` unfolds to this for `n ≠ 0`): for an integer
+`n ≠ 0`, `|sin(πwn) sin(πhn)/(π²hn²)| ≤ coefHi wn wd hn hd |n| / D²`. -/
+theorem coefU_sound (wn wd hn hd : ℕ) (n : ℤ) (hwd : 0 < wd) (hhn : 0 < hn) (hhd : 0 < hd)
+    (hn0 : n ≠ 0) :
+    |Real.sin (π * ((wn : ℝ) / wd) * n) * Real.sin (π * ((hn : ℝ) / hd) * n) /
+        (π ^ 2 * ((hn : ℝ) / hd) * (n : ℝ) ^ 2)| ≤
+      ((coefHi wn wd hn hd n.natAbs : ℕ) : ℝ) / ((D : ℕ) : ℝ) ^ 2 := by
+  have hj : 0 < n.natAbs := Int.natAbs_pos.mpr hn0
+  have h := coefHi_sound wn wd hn hd n.natAbs hwd hhn hhd hj
+  have hpos : (0 : ℝ) < π ^ 2 * ((hn : ℝ) / hd) * (n : ℝ) ^ 2 := by
+    have : (n : ℝ) ≠ 0 := by exact_mod_cast hn0
+    have : (0 : ℝ) < hn := by exact_mod_cast hhn
+    have : (0 : ℝ) < hd := by exact_mod_cast hhd
+    positivity
+  rw [abs_div, abs_mul, abs_of_pos hpos]
+  unfold coefR at h
+  have e : ((n.natAbs : ℕ) : ℝ) = |(n : ℝ)| := by rw [Nat.cast_natAbs, Int.cast_abs]
+  rw [e, sq_abs] at h
+  rcases abs_choice (n : ℝ) with hn | hn
+  · rwa [hn] at h
+  · rw [hn] at h
+    simpa [mul_neg, Real.sin_neg, abs_neg] using h
+
 end F12S.Eval
