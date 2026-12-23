@@ -1,0 +1,16 @@
+table:
+  lam=0.332 q=0.034: C=0.8497518971  Z=0.9491515184
+  lam=0.332 q=0.0: C=0.8664000000  Z=0.9508513067
+  lam=0.332 q=0.034: C=0.8497518971  Z=0.9491515184
+occupancy rate check (saddle vs exact DP at L=1200):
+  kappa=0.7: saddle J=0.02404  exact -(1/L)log P=0.02665
+  kappa=0.745: saddle J=0.06749  exact -(1/L)log P=0.06999
+  kappa=0.75: saddle J=0.07375  exact -(1/L)log P=0.07624
+  kappa=0.8: saddle J=0.15326  exact -(1/L)log P=0.15557
+model optimum vs companion:
+  theta=0.949: kappa=0.7450; model rate .8+.2J=0.81350; companion rate 0.84975
+  theta=0.95: kappa=0.7500; model rate .8+.2J=0.81475; companion rate 0.86640
+  rate 0.85: model best theta = 0.96870; construction best Z with lam<=.3326: (0.9491672988146841, 0.3320456666666667, 0.03375797611111111); with lam<1 (no window cap): (0.9555110100585568, 0.54279, 0.27953685)
+  rate 0.867: model best theta = 0.97475; construction best Z with lam<=.3326: (0.950854666625058, 0.3320456666666667, 0.0); with lam<1 (no window cap): (0.9624902564439197, 0.62604, 0.30988980000000005)
+Theorem B: 1-1/(5e) = 0.9264241117657115
+model rate at theta .9264 (typical): 0.8

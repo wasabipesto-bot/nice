@@ -5,6 +5,57 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z3.4 The tail law (problem P2) from Section 3 of the outside proof of conjecture 3: refereed, with new exact counts (outside work, refereed once here) (2026-12-23 03:54 UTC; `Z3/REFEREE-P2.md`, `Z3/c/`)
+
+- **Claim:** Section 3 of zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab` (`paper/Conjecture_3.md`), with the forbidden list empty, is exactly our T_k: T_k(b) =
+  bᵏ·(b)₂ₖ/b²ᵏ·(1 + O(b^(−1/2))) for k ≤ L and every prime power b ≥ b₀ (for prime b even 1 + O(1/b)); its hypothesis
+  b − 2k ≥ b/10 is used only for a bound that holds for all 2k ≤ b, so the statement extends to every k ≤ ⌊b/2⌋; hence
+  tail-nice residues exist for every prime b ≥ b₀ (not for every prime b ≥ 5).
+- **Checked by:** one referee, who went through Section 3 before reading the first reader's report: (a), (b), (c) all hold;
+  three slips, none affecting the result.
+- **Exact counts (new values):** b = 5, 17 to k = 8, 19 to k = 9, 23 to k = 7, and the prime powers 8, 9, 16, 25, 27; every
+  value overlapping `AGENDA/probe_out_tree.txt` agrees. Tail-nice residues exist at b = 5, 7, 11, 13, 17, 19; at 25 = 5² the
+  error O(b^(−1/2)) is attained.
+- **Open:** an explicit b₀ (ln b₀ in the thousands); tail-nice residues for every prime 23 ≤ b < b₀; Lean.
+
+## Z3.3 The companion of the outside proof of conjecture 3: more than 0.949b distinct digits at e^(−0.85b)·|A_b|, and a Poisson law for the middle on a conditioned family (outside work, read once here) (2026-12-23 03:43 UTC; `Z3/READING-EXTENSIONS.md`, `Z3/b2/`)
+
+- **Claims (Theorem A):** for all sufficiently large prime powers b with b mod 5 ≠ 1 and b mod 4 ≠ 3, at least e^(−0.85b)·|A_b|
+  roots satisfy both clauses of conjecture 3 and have D(n) > 0.949b; at least e^(−0.867b)·|A_b| have D(n) > 0.950b;
+  existence only, threshold not given. **(Theorem B):** on an event ℰ ⊆ X ∩ Y of probability (1 + o(1))·b!·L^L/(L!·b^b), the
+  occupancy profile of the middle within the unused set D is asymptotically Poisson(1), so D(n)/b → 1 − 1/(5e) on ℰ; no rate.
+- **Checked by:** one reader: both theorems hold given the main paper (Theorem A's new estimate, Appendix A, read line by line;
+  the constants recomputed in `Z3/b2/`); the main paper's sections it builds on were read, not refereed; the weakest step is
+  named in the report.
+- **Against our record:** for admissible prime powers it supersedes C6E.2's 0.7793 and exceeds C6B.1's explicit 9/10 (which
+  stays the largest explicit constant); no contradiction found. Not in Lean. Credit: zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`.
+
+## Z3.2 The written proof of conjecture 3 for every admissible prime power at the full model rate (outside work, read once here) (2026-12-23 03:45 UTC; `Z3/READING-PAPER.md`, `Z3/b1/`)
+
+- **Claim:** for every admissible prime power b (b mod 5 ≠ 1, b mod 4 ≠ 3) beyond a threshold, at least (1 − o(1))·b!·L^L/(L!·b^b)·|A_b|
+  roots satisfy conjecture 3's two clauses, in any residue class mod b − 1; on the way, a two-sided asymptotic count of roots
+  whose whole exterior is distinct (§8 (1)). Credit: zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`.
+- **Method:** precision bought by power savings in N = b^L; the exterior counted by recursion over scales with a random-sign
+  trick and norm-free comparison lemmas; the middle given the actual unused set D written as a convex combination of centered
+  products, dense terms by Gowers norms lifted through carries, sparse terms by one rational projection.
+- **Checked by:** one reader. Read line by line: §§1, 3, 9, 16, 17 and the prime-power lemmas of §§4, 7, 9.1 (several checked
+  exhaustively at small prime powers in `Z3/b1/`); read once: §§2, 4–8, 10–15. No gap found; one harmless slip (L = ⌈b/5⌉ =
+  ⌊(b + 3)/5⌋ is false for b ≡ 1 (mod 5), which is inadmissible).
+- **What transfers (the reader's verdicts):** the tail law (P2, refereed in Z3.4) and both ends (P3); #nice ≤ |A_b|·e^(−(0.478+o(1))b)
+  for large admissible prime powers; nothing for conjectures 1, 2 and 4, nothing for a construction, nothing for the search
+  at bases 60 to 100; for existence of a nice number nothing is given, and the missing piece is named (P13).
+
+## Z3.1 Conjecture 3 proved in Lean elsewhere for b = 2ᵏ: the Lean audit (outside work, audited here) (2026-12-23 03:37–03:53 UTC; eventeo, awake 03:35–03:55 UTC; `Z3/AUDIT-LEAN.md`, `Z3/audit-lean/`)
+
+- **Claim:** `Niceness.C3.Cost.Mid.conjectureThree : Niceness.conj3` (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`): for b = 2ᵏ, k ≥ 3, 4 ∤ k, beyond a threshold, at
+  least e^(−0.85b)·|A_b| roots have distinct exterior letters and no middle cube digit among them.
+- **Audit verdict:** ACCEPTED. It compiles from the unmodified sources with Lean 4.36.0 and Mathlib `fc4f59e5` (43 modules,
+  57,034 lines, 03:37–03:50 UTC); axioms exactly [propext, Classical.choice, Quot.sound]; the statement is identical with Dan's
+  pinned text (also at his current head `e0974924`); re-checked by a second kernel (nanoda, 28,909 declarations, no error).
+- **Reservations:** machine-checked only (no person has read the 57,000 lines); the threshold is b = 2^s with s beyond about
+  10^15; nothing beyond b = 2ᵏ, 4 ∤ k is in Lean; A_b ≠ ∅ is not itself in Lean.
+- **Checked by:** one auditor with its own build script and statement comparison.
+
 ## MB.1 The moment barrier: label-symmetric statistics of degree < D can certify an upper bound on the pandigital mass only down to e^(−0.85b), and cap it from above by 2/(b + 2) and e^(−0.312b) (ours; written, checked once; not in Lean) (2026-12-22 07:14–07:27 UTC; `MB/PROOF.md` (being corrected by its author per the check), `MB/CHECK.md`, `MB/check/`; the question from `AGENDA/round2/LINE2-RESULT.md`)
 
 - **Setting:** words of b digits over b labels under the uniform model (b^b words). M(b, D) is the largest mass a law can put
@@ -69,10 +120,11 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   Theorems 5 and 6 (the conditional lower bound and the realisation on square slopes) were not checked.
 - **Trust:** proposed by an outside model in a consultation (AG.2), read once by the liaison, then re-derived and checked by one AI referee with its own code; not in Lean; not read by a person.
 
-## AG.2 Research agenda, round 2: one consultation on the obstruction behind conjectures 1 to 4 (a plan and judgments, not results) (2026-12-22 06:27 UTC; `AGENDA/ROUND2-2026-12-22.md`, `ADVISOR/2026-12-22-wall.md` with its prompt, replies, answers and tests)
+## AG.2 Research agenda, round 2: one consultation on the obstruction behind conjectures 1, 2 and 4 (posed for 1 to 4; a plan and judgments, not results) (2026-12-22 06:27 UTC; `AGENDA/ROUND2-2026-12-22.md`, `ADVISOR/2026-12-22-wall.md` with its prompt, replies, answers and tests)
 
-- **The consultation:** three turns with the outside advisor, $2.457. Verdict: nothing on the obstruction is worth a research
-  line of our own agents. What it produced was checked and recorded as W.1, W.2 and W.3.
+- **The consultation:** three turns with the outside advisor, $2.457. Verdict: nothing on the obstruction behind conjectures
+  1, 2 and 4 is worth a research line of our own agents; for conjecture 3 the judgement was refuted a day later by an outside
+  proof (Z3.1, Z3.2). What it produced was checked and recorded as W.1, W.2 and W.3.
 - **Line 2 (ours):** the moment barrier for upper bounds from symmetric statistics: the exact LP of `AGENDA/round2/` and then
   MB.1, which refutes the conjecture of `LINE2-RESULT.md` §4.
 - **Posed onward to the contributor** (`OPEN.md`): P10 (the remainder of W.1), P11 (the 0.90 ceiling of the
@@ -186,12 +238,13 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   the bound holds for every prime power b = p^a, even with first factor b − p^⌊a/2⌋ − 1 (TB.2, written, checked twice), and
   for every base asymptotically, T_L ≤ b^L·e^(−c·b + O(1)) (TB.2). Open: the exact product bound for composite bases that
   are not prime powers; it held in every count made (every composite b ≤ 36 and b = 39, 40, 45, 49, 64).
+- **Prior bound for prime powers, outside:** Asymptotically much stronger for large admissible prime powers (the only prime powers with nice numbers): #nice ≤ |A_b|·e^(−(0.478+o(1))b), from the outside proof's count of roots with distinct exterior (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`, paper §8 (1); written, read once here, not refereed, not in Lean).
 - **Data (observation):** T_k divided by the uniform model b^k·∏_{j<2k}(1 − j/b) stays between 0.90 and 1.02 at every depth
   computed for the primes 11 to 37 (to full depth at 11, 13, 17, 19, 23).
 
 ## AG.1 Research agenda of 2026-12-21: conjectures 1 to 4 behind one wall, ranked lines A to E with kill criteria, problems P1–P7 posed to the contributor (a plan and judgments, not results) (2026-12-21 07:59 UTC; `AGENDA/AGENDA-2026-12-21.md`, by one design agent; its line B checked in `AGENDA/CHECK-B.md`)
 
-- **One wall (a judgment):** conjectures 1 to 4 are all blocked by single-label resolution on the 3L = 0.6·b middle-regime
+- **One wall (a judgment; for conjecture 3 refuted by the outside proof, Z3.1):** conjectures 1 to 4 are all blocked by single-label resolution on the 3L = 0.6·b middle-regime
   output digits (those that depend on both ends of n); its counting face is (H) and its listing face (O) of
   `DAN12/C2/ASSESSMENT.md` §1.2. This morning's contributions (C1.2, C2.2, C3.2, C4.1) map the wall; none moves it.
 - **The search at bases 60 to 100:** no line here moves it (measured ceilings on the join ×1.18, ×1.36, ×1.99; CEIL.1,

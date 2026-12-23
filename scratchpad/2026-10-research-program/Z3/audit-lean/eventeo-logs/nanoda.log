@@ -1,0 +1,24 @@
+nanoda start 2026-12-23T03:52:11Z
+theorem za_dan_conj3 : DanZA.conj3 := _
+
+theorem Niceness.C3.Cost.Mid.conjectureThree : Niceness.conj3 := _
+
+def DanZA.conj3 :
+  Sort 0 :=
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem DanZA.powTwoFamily b → LE.le B b → LE.le
+      (HMul.hMul (Real.exp (HMul.hMul (Neg.neg (HDiv.hDiv (OfNat.ofNat 85) (OfNat.ofNat 100))) (Nat.cast b)))
+        (Nat.cast (Finset.card (DanZA.A b))))
+      (Nat.cast (Finset.card (Finset.filter (DanZA.MiddleUsesLeftover b) (DanZA.A b)))))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 28909 declarations with no errors
+MEASURE wall_s=37.5 peak_rss_MiB=379 user_s=70.1 sys_s=0.2 exit=0
+exit 0 end 2026-12-23T03:52:49Z

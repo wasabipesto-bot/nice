@@ -1,0 +1,58 @@
+# L7 standing watch list (from 2026-12-14)
+
+Source: `../../2026-12-ai-math-releases/README.md` (2026-12-13, read by the director 2026-12-14 on the user's
+instruction: "update your literature review plans accordingly (e.g. watching OpenAI's math repo, watching for
+Gelfond-3)"). Every weekly sweep brief includes this file by reference; the daily cycle runs the change check
+of part 1. Paths below are relative to the program directory.
+
+## 1. Repositories, checked every day (cheap), read every week
+
+`L7/watch_heads.sh` compares the heads of three public repositories with `L7/watch_heads.txt` (one
+`git ls-remote` each; no clone, no agent). It runs at every daily cycle. On `CHANGED`:
+
+| repository | recorded head | what to read on a change | what counts as a hit |
+|---|---|---|---|
+| `openai/math` | `0a7d702` (12-12 merge; 748 manuscripts, 379 families) | the diff of `CONTENTS.md` and `history.md` since the recorded head: every new family title and abstract | any abstract with: digit, base b, sum of digits, Gelfond, Mauduit, Rivat, Drmota, Thue–Morse, pandigital, missing digits, restricted digits, Weyl sum, Weyl inverse, minor arc, local limit, Hopcroft, incidence, meet-in-the-middle, subset sum, bilinear or multiplicative join, product in an interval, Ridout, Subspace, effective Roth, normality; and any item of part 2 by its mathematics, whatever the wording |
+| `anthropics/formal-math` | `6bb031d` (six projects) | the top-level listing and each new project's README | the same terms; any new project on digits, exponential sums, fine-grained joins |
+| `danstoyell/nice_numbers_research` | `2c578d2` | the conjectures page, the Lean statement files (is the pin `7eb2feab…` still what our packages prove?), the credits | a changed statement of a conjecture we settled or work on; a new conjecture; a claimed resolution by someone else |
+
+A change with no hit: one line in the daily report, then `L7/watch_heads.sh --accept`. A hit: a small reading
+agent (Opus; read-only; extended search mode for anything recent) writes `L7/<date>-<topic>.md` the same day, and
+the result goes into the daily report's first lines.
+
+Also read at each weekly sweep (no head to poll): the page on the Alpöge–Claude GRH work and the archive of Lean
+statements shared with it (42 files as of 12-13; the statements `EffectiveRoth`, `EffectiveRidout`,
+`EffectiveSubspace` in particular: has any been proved, with what constants).
+
+## 2. Open problems to watch, by relevance (the weekly sweep searches each by its mathematics)
+
+| # | problem | why | what to do if a result appears |
+|---|---|---|---|
+| O1 | **Gelfond's third problem / Drmota–Mauduit–Rivat 2011, Problem 2**: the digit sum of P(n), deg P ≥ 3, in a fixed base (residue classes, local limit law) | Our own territory: C10F, C10D, C10U prove it for every integer base ≥ B₀(d) (e^946 for cubes; 2^28 / 2^166 / 2^848 in Lean for degrees 2, 3, 4). A solution for every base ≥ 2 subsumes these and covers the small bases (the gaps of conjecture 5: b < 20 and the 19 bases ≤ 70 failing IC). The likeliest place for an overlap with our public results | **Same day:** read the statement exactly; compare with ours (bases covered, degree, error term, effective or not, dates: ours are dated in `EXPERIMENTS.md` and by the public repository's commits); write `L7/<date>-gelfond3.md`; correct the public README and `FINDINGS.md` wherever they say "no prior work found" or state novelty (through `PUBLIC/publish.py`); tell the user in the next message, first line. Nothing is sent to anyone |
+| O2 | Explicit or near-optimal Weyl-sum bounds and inverse theorems for polynomial phases | Every threshold we have comes from the inverse step's exponents; better exponents lower them | Record; estimate the new thresholds for conjectures 5, 6, 10 and the digit-sum theorems; propose a Lean follow-up only if a threshold drops into a range where counts exist |
+| O3 | Hopcroft's problem (beat n^(4/3) for point–line incidence detection, or a general lower bound) | Our reason to expect no δ > 2/3 in conjecture 4, and the middle-join wall of conjecture 2, is a reduction from it | An algorithm: reopen conjecture 4 for general lists (a kill test first). A lower bound: our obstruction becomes a theorem in that model; record |
+| O4 | Digits of polynomial values with restrictions in a fixed small base (missing-digit results for squares and cubes; squares with preassigned digits) | Conjecture 3 and the constructive form of conjecture 6 are restricted-digit events for n², n³ | Record; check whether the method reaches a growing number of prescribed digits |
+| O5 | Breaking the square-root meet-in-the-middle barrier for a bilinear or multiplicative join (the sequel to the worst-case Subset Sum in O(2^0.49n), `openai/math` family 138) | A worst-case ½ − ε for a join of that shape is conjecture 2's target | Read the method against our join (pairs with x·y in an interval mod B); a kill test on the Fourier side before any prover |
+| O6 | Effective Ridout / Subspace with usable constants | A speculative tie to conjecture 12's cores (slopes in ℤ[ω, ∛3]) | Record the constants; act only if they land below 10¹². **2026-12-14:** arXiv 2601.11376 (effective Roth and Ridout constants for cube roots from an effective abc) read in full: not applicable, since the G3-core obstruction is a mod-P question (a prime dividing a small value of the norm form 3j³ − t·z³), not the approximation of a fixed algebraic number, and the paper is conditional on an effective abc (`L7/2026-12-14-arxiv-2601.11376.md`) **2026-12-18 (sweep #11, `L7/2026-12-18.md`):** EffectiveRoth, EffectiveRidout, EffectiveSubspace and an explicit abc are reported proved in Lean (released 12-12; the archive reports independent checks passing on 12-16); the constants are towers, far above 10¹²: no action. |
+| O7 | Normality of algebraic irrationals, digits of 2ⁿ in base 3, Collatz-adjacent digit problems | Same area, no shared method | One line |
+
+Would not matter even if solved (do not spend sweep time): RH / GRH (nothing of ours is conditional), P vs NP in
+its realistic forms, the matrix-multiplication exponent, transcendence conjectures.
+
+## 3. Standing notes for our own records (from the same document)
+
+- Do not cite 3SUM-hardness for our joins: the obstruction recorded for conjecture 4 rests on Hopcroft's problem,
+  which a subquadratic 3SUM (now formalised, `anthropics/formal-math` `3sum-apsp`) does not touch. Likewise the
+  n^(4/3−ε) bound for halving lines (`openai/math` 183) is a different problem.
+- The #k-SAT bound that refutes ETH (`anthropics/formal-math` `eth`, `openai/math` 378) gives nothing for a CNF
+  encoding of niceness: worse than brute force at our sizes.
+
+## 4. Candidates raised by the document that are not literature work (the director's decisions, 2026-12-14)
+
+- **Machine replay of our Lean results (its item T5):** run `leanprover/comparator` with the independent kernel
+  `nanoda` over the packages that prove Dan's statements (`conj5`, `conj6`, `conj7`, `conj10`, and now `conj12p`
+  against its own statement) at the pinned commit. Adopted as plan line **CMP**: to run on eventeo after the
+  prime-m run ends (the machine is full until about 2026-12-17), unless the user says no.
+- **One closed advisor question on the alias-checksum method for a bilinear interval join (its item T1):** low
+  odds by the document's own account; it is in the advisor priority list given to the user on 2026-12-14, not
+  scheduled.

@@ -7,7 +7,7 @@ of part 1. Paths below are relative to the program directory.
 
 ## 1. Repositories, checked every day (cheap), read every week
 
-`L7/watch_heads.sh` compares the heads of three public repositories with `L7/watch_heads.txt` (one
+`L7/watch_heads.sh` compares the heads of four public repositories with `L7/watch_heads.txt` (one
 `git ls-remote` each; no clone, no agent). It runs at every daily cycle. On `CHANGED`:
 
 | repository | recorded head | what to read on a change | what counts as a hit |
@@ -15,6 +15,7 @@ of part 1. Paths below are relative to the program directory.
 | `openai/math` | `0a7d702` (12-12 merge; 748 manuscripts, 379 families) | the diff of `CONTENTS.md` and `history.md` since the recorded head: every new family title and abstract | any abstract with: digit, base b, sum of digits, Gelfond, Mauduit, Rivat, Drmota, Thue–Morse, pandigital, missing digits, restricted digits, Weyl sum, Weyl inverse, minor arc, local limit, Hopcroft, incidence, meet-in-the-middle, subset sum, bilinear or multiplicative join, product in an interval, Ridout, Subspace, effective Roth, normality; and any item of part 2 by its mathematics, whatever the wording |
 | `anthropics/formal-math` | `6bb031d` (six projects) | the top-level listing and each new project's README | the same terms; any new project on digits, exponential sums, fine-grained joins |
 | `danstoyell/nice_numbers_research` | `2c578d2` | the conjectures page, the Lean statement files (is the pin `7eb2feab…` still what our packages prove?), the credits | a changed statement of a conjecture we settled or work on; a new conjecture; a claimed resolution by someone else |
+| `zeolite311/Nice3-proof` | `389b0ab` (2026-12-23; the outside proof of conjecture 3, audited in `Z3/`) | the README and the diff of `paper/` and `stronger-results/` | anything on existence of nice numbers, on conjectures 1, 2, 4, or a Lean formalisation of the prime-power or companion results |
 
 A change with no hit: one line in the daily report, then `L7/watch_heads.sh --accept`. A hit: a small reading
 agent (Opus; read-only; extended search mode for anything recent) writes `L7/<date>-<topic>.md` the same day, and

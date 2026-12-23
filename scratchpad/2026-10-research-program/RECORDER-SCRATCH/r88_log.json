@@ -1,0 +1,455 @@
+[
+ {
+  "file": "PUBLIC/README.md",
+  "line": 52,
+  "old": "| 3 | many roots have distinct exterior letters and a disjoint cube middle | open; judged out of reach here |",
+  "new": "| 3 | many roots have distinct exterior letters and a disjoint cube middle | proved in Lean elsewhere (b = 2ᵏ; audited here); written for prime powers |",
+  "times": 1
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 23,
+  "old": "| 3 | many roots have distinct exterior letters and a disjoint cube middle | open; judged out of reach here |",
+  "new": "| 3 | many roots have distinct exterior letters and a disjoint cube middle | proved in Lean elsewhere (b = 2ᵏ; audited here); written for prime powers |",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 102,
+  "old": "- **Shared obstruction** (a judgment, `AGENDA/AGENDA-2026-12-21.md` §0): conjectures 1 to 4 share one obstruction, single-label resolution on the 3L = 0.6·b middle-regime output digits (those that depend on both ends of n); its counting face is (H) and its listing face (O) of [`C2/ASSESSMENT.md`](C2/ASSESSMENT.md) §1.2.",
+  "new": "(deleted under conjecture 3)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 68,
+  "old": "- **Shared obstruction** (a judgment, `AGENDA/AGENDA-2026-12-21.md` §0): conjectures 1 to 4 share one obstruction, single-label resolution on the 3L = 0.6·b middle-regime output digits (those that depend on both ends of n); its counting face is (H) and its listing face (O) of [`C2/ASSESSMENT.md`](C2/ASSESSMENT.md) §1.2.\n",
+  "new": "- **Shared obstruction** (a judgment, `AGENDA/AGENDA-2026-12-21.md` §0): conjectures 1, 2 and 4 share one obstruction, exact single-label resolution on the 3L = 0.6·b middle-regime output digits (those that depend on both ends of n); its counting face is (H) and its listing face (O) of [`C2/ASSESSMENT.md`](C2/ASSESSMENT.md) §1.2; conjecture 3, which needs only approximate counts, was proved past it elsewhere (section 3).\n",
+  "times": 3
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 68,
+  "old": "- **Shared obstruction** (a judgment, `AGENDA/AGENDA-2026-12-21.md` §0): conjectures 1 to 4 share one obstruction, single-label resolution on the 3L = 0.6·b middle-regime output digits (those that depend on both ends of n); its counting face is (H) and its listing face (O) of `DAN12/C2/ASSESSMENT.md` §1.2.",
+  "new": "(deleted under conjecture 3)",
+  "times": 1
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 39,
+  "old": "- **Shared obstruction** (a judgment, `AGENDA/AGENDA-2026-12-21.md` §0): conjectures 1 to 4 share one obstruction, single-label resolution on the 3L = 0.6·b middle-regime output digits (those that depend on both ends of n); its counting face is (H) and its listing face (O) of `DAN12/C2/ASSESSMENT.md` §1.2.\n",
+  "new": "- **Shared obstruction** (a judgment, `AGENDA/AGENDA-2026-12-21.md` §0): conjectures 1, 2 and 4 share one obstruction, exact single-label resolution on the 3L = 0.6·b middle-regime output digits (those that depend on both ends of n); its counting face is (H) and its listing face (O) of `DAN12/C2/ASSESSMENT.md` §1.2; conjecture 3, which needs only approximate counts, was proved past it elsewhere (section 3).\n",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 101,
+  "old": "- **Status:** open; assessed as out of reach of the tools here (a judgement).",
+  "new": "- **Status:** proved in Lean elsewhere for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; `Niceness.C3.Cost.Mid.conjectureThree : Niceness.conj3`), with ¼ of the model rate and an ineffective threshold; audited here: it compiles from the unmodified sources with the standard axioms, its statement is identical to the pinned text, and a second kernel re-checked it (`Z3/AUDIT-LEAN.md`; reservations: threshold 2^k with k beyond about 10^15; machine-checked only). A written proof there (read once here, no gap found) gives (1 − o(1)) of the model rate b!L^L/(L!b^b) for every admissible prime power. Our assessment of 2026-12-12 had judged conjecture 3 out of reach of our tools; that judgement was about our routes and is recorded in the dead ends; it was wrong as a judgement of the conjecture's reach.",
+  "times": 1
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 67,
+  "old": "- **Status:** open; judged out of reach here.",
+  "new": "- **Status:** proved in Lean elsewhere for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; `Niceness.C3.Cost.Mid.conjectureThree : Niceness.conj3`), with ¼ of the model rate and an ineffective threshold; audited here: it compiles from the unmodified sources with the standard axioms, its statement is identical to the pinned text, and a second kernel re-checked it (`Z3/AUDIT-LEAN.md`; reservations: threshold 2^k with k beyond about 10^15; machine-checked only). A written proof there (read once here, no gap found) gives (1 − o(1)) of the model rate b!L^L/(L!b^b) for every admissible prime power. Our assessment of 2026-12-12 had judged conjecture 3 out of reach of our tools; that judgement was about our routes and is recorded in the dead ends; it was wrong as a judgement of the conjecture's reach.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 102,
+  "old": "the first explicit object of the kind the conjecture asks about. It proves nothing about conjecture 3 (one root, o(b) defects).",
+  "new": "the only explicit object of this kind known to us; it proves nothing about conjecture 3 (one root, o(b) defects). Roots meeting both clauses exactly exist in abundance by an outside written proof, non-constructively (see the status line).",
+  "times": 1
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 68,
+  "old": "the first explicit object of the kind the conjecture asks about. It proves nothing about conjecture 3 (one root, o(b) defects).",
+  "new": "the only explicit object of this kind known to us; it proves nothing about conjecture 3 (one root, o(b) defects). Roots meeting both clauses exactly exist in abundance by an outside written proof, non-constructively (see the status line).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 103,
+  "old": "- **In writing:** the prescription trees control 12 % of the exponent; the rest is a large-deviation event on 0.6·b\n  middle digits whose Fourier mass is far beyond the method of conjecture 10.",
+  "new": "- **In writing (our routes):** the prescription trees control 12 % of the exponent, and the method of conjecture 10\n  cannot reach the rest; the outside proof gets it with comparison lemmas, Gowers norms and a rational projection instead.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 109,
+  "old": "positions; neither clause of the conjecture in full.",
+  "new": "positions; neither clause of the conjecture in full; superseded for large admissible prime powers by the outside proof (in writing), which gives both clauses jointly at the model rate.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 110,
+  "old": "**Conjecture 3 is open**: exterior distinctness jointly with separation is not shown (only about 2s ≈ 0.4b low letters are distinct);",
+  "new": "**By itself it does not give conjecture 3**: exterior distinctness jointly with separation is not shown (only about 2s ≈ 0.4b low letters are distinct);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 110,
+  "old": "this fixed-M route cannot reach the joint statement (model cost 1.300 > 0.85) (`contrib/lumen/full-separation/`).",
+  "new": "this fixed-M route cannot reach the joint statement (model cost 1.300 > 0.85); superseded for large admissible prime powers by the outside proof (in writing), which gives both clauses jointly at the model rate (`contrib/lumen/full-separation/`).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 113,
+  "old": "- **Read:** [`DEAD-ENDS.md`](DEAD-ENDS.md), `PUSH24/III/`, [`contrib/lumen/middle-alphabet/`](contrib/lumen/middle-alphabet/).",
+  "new": "- **Read:** [`Z3/`](Z3/) (the audit, two readings, one referee report), [`DEAD-ENDS.md`](DEAD-ENDS.md), `PUSH24/III/`, [`contrib/lumen/middle-alphabet/`](contrib/lumen/middle-alphabet/).",
+  "times": 1
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 0,
+  "old": "  - open / **assessed 2026-12-12 as out of reach** (PUSH24/III/NOTES.md): / … neither clause of #3 in full**",
+  "new": "proved-elsewhere record line / our routes, assessed 2026-12-12 as out of reach of our tools / … ; superseded for large admissible prime powers by the outside proof (in writing), which gives both clauses jointly at the model rate",
+  "times": 1
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 73,
+  "old": "**Conjecture 3 is open**: exterior distinctness jointly with separation is not shown",
+  "new": "**By itself it does not give conjecture 3**: exterior distinctness jointly with separation is not shown",
+  "times": 1
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 73,
+  "old": "this fixed-M route cannot reach the joint statement (model cost 1.300 > 0.85)",
+  "new": "this fixed-M route cannot reach the joint statement (model cost 1.300 > 0.85); superseded for large admissible prime powers by the outside proof (in writing), which gives both clauses jointly at the model rate",
+  "times": 1
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 76,
+  "old": "- **Angles not yet tried:** the exterior clause by itself: the two digit trees produce 2L of the 4L exterior letters, and for the other 2L there is no lower bound of any kind (`OPEN.md` 2(g)); a count at small bases cannot calibrate (every admissible b ≤ 32 counted, `DEAD-ENDS.md` §3a)",
+  "new": "- **Angles not yet tried:** none needed for the statement: the exterior clause at the model rate, two-sided, is done elsewhere (paper §8 (1)); left here: Lean for odd prime powers and for the constant 1 − o(1)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 83,
+  "old": "the exact product bound for other composite bases is open.",
+  "new": "the exact product bound for other composite bases is open. Asymptotically much stronger for large admissible prime powers (the only prime powers with nice numbers): #nice ≤ |A_b|·e^(−(0.478+o(1))b), from the outside proof's count of roots with distinct exterior (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`, paper §8 (1); written, read once here, not refereed, not in Lean).",
+  "times": 1
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 53,
+  "old": "the exact product bound for other composite bases is open.",
+  "new": "the exact product bound for other composite bases is open. Asymptotically much stronger for large admissible prime powers (the only prime powers with nice numbers): #nice ≤ |A_b|·e^(−(0.478+o(1))b), from the outside proof's count of roots with distinct exterior (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`, paper §8 (1); written, read once here, not refereed, not in Lean).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 0,
+  "old": "(conjecture 6 section) — / Lean for the written constants θ < 0.7793.",
+  "new": "added bullet: **Outside work** (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`, companion `stronger-results/`; written, not in Lean, read once here, no gap found, conditional on its main paper): for all sufficiently large prime powers b with b mod 5 ≠ 1 and b mod 4 ≠ 3 (threshold not given, astronomically large), at least e^(−0.85b)·|A_b| roots have D(n) > 0.949b and at least e^(−0.867b)·|A_b| have D(n) > 0.950b (and satisfy conjecture 3's two clauses); existence only, no algorithm. For those bases it supersedes the contributed 0.7793 and exceeds the designed 9/10, which stays the largest explicit constant. / Lean for the written constants (θ < 0.7793 …; 0.95 in admissible prime powers, outside work).",
+  "times": 1
+ },
+ {
+  "file": "DAN12/README.md",
+  "line": 0,
+  "old": "(conjecture 6 record) — / Lean for the written existence constants θ < 0.7793 (C6E.2)",
+  "new": "added Z3.3 record line / … θ < 0.7793 (C6E.2) or 0.95 (outside work, prime powers)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 182,
+  "old": "- **(P2) The tail law.** T_k(b) = bᵏ·exp(b·G(2k/b) + o(b)) uniformly in k ≤ (b − 1)/2 for prime b; existence of a\n  tail-nice residue for every prime b ≥ 5. Data and the handle: line B (ii), (iii) of the agenda. *Done:* a written\n  proof. *Partial credit:* any exponent at k = L above −0.1195 from below (the greedy bound ∏(b − 4i − 1), valid off the\n  class r₀ ≡ 2/3) or below −0.0467 from above; tail-nice residues exhibited for every prime up to the largest feasible.\n  (G(z) = −z − (1 − z)·ln(1 − z); a tail-nice residue is an r mod b^((b−1)/2) whose square and cube end in b − 1\n  distinct digits.)\n",
+  "new": "- **(P2) The tail law: answered for large prime powers.** Section 3 of the outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; written,\n  checked by our referee, not in Lean; `Z3/REFEREE-P2.md`), with a one-line extension of ours (its hypothesis b − 2k ≥ b/10\n  is used only for a bound that holds for all 2k ≤ b), gives T_k(b) = bᵏ·(b)₂ₖ/b²ᵏ·(1 + O(b^(−1/2))) uniformly in\n  1 ≤ k ≤ ⌊b/2⌋ for every prime power b ≥ b₀; hence tail-nice residues exist for every prime b ≥ b₀. Open: an explicit b₀\n  (the constants give ln b₀ in the thousands) and tail-nice residues for every prime 23 ≤ b < b₀ (exact counts show them\n  for b = 5, 7, 11, 13, 17, 19; the ratios at small primes and prime powers are in `AGENDA/probe_out_tree.txt` and `Z3/c/`).\n  (A tail-nice residue is an r mod b^((b−1)/2) whose square and cube end in b − 1 distinct digits.)\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 189,
+  "old": "- **(P3) Both ends.** The same for the leading digits",
+  "new": "- **(P3) Both ends: answered asymptotically elsewhere** (read once here, not refereed): leading inventories in every base\n  (paper §2), both ends and the whole exterior for prime powers (§§4, 8). Open: finite b, the first overlap layers at\n  finite b. The problem as posed: the same for the leading digits",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 243,
+  "old": "- **(g) Conjectures 1–4.** Open; by judgment all four stand behind one obstruction (`AGENDA/AGENDA-2026-12-21.md` §§0–1,\n  the map).",
+  "new": "- **(g) Conjectures 1, 2 and 4** are open; by judgment these three stand behind one obstruction, exact single-label\n  resolution on the middle digits (`AGENDA/AGENDA-2026-12-21.md` §§0–1, the map). Conjecture 3 is proved in Lean elsewhere\n  for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; audited here) and in writing for admissible prime powers.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 253,
+  "old": "- 3: the open core is the exterior clause: the two digit trees produce 2L of the 4L exterior letters, and for the\n    other 2L there is no lower bound of any kind (not e^(−Cb)·|A_b| for any C); one explicit root in every base 2^k, k odd\n    ≥ 25, has at least 4b/5 − 281·b^(2/3) distinct exterior values (C6B.2), but not all 4L distinct. The separation clause alone holds for prime powers b ≥ b₀ (C3.1, ineffective); the\n    Fourier certification of the middle falls below the requested rate in the uniform model (C3.2). P1–P3, P5 (iii).",
+  "new": "- 3: proved in Lean elsewhere for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; audited here, `Z3/AUDIT-LEAN.md`) and in writing for every\n    admissible prime power at the model rate; the exterior clause alone holds at the model rate, two-sided (paper §8 (1)).\n    Left here: Lean for odd prime powers, for the constant 1 − o(1) and for the companion's two theorems; an explicit\n    threshold; nice numbers themselves (the middle may repeat letters there: P13).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 261,
+  "old": "- **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); on\n  b = 2ᵏ designed roots give more: θ → 5/6",
+  "new": "- **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for\n  admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on\n  b = 2ᵏ: θ → 5/6",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 232,
+  "old": "existence constants θ < 0.7793 (contributed, `contrib/lumen/long-prefix/`, `contrib/lumen/middle-alphabet/`).",
+  "new": "existence constants θ < 0.7793 (contributed, `contrib/lumen/long-prefix/`, `contrib/lumen/middle-alphabet/`) or 0.95 in\n  admissible prime powers (outside work).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 174,
+  "old": "Contributions on items 2(x)–(x5) are checked after those on P1–P12.",
+  "new": "Contributions on items 2(x)–(x5) are checked after those on P1–P14.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 174,
+  "old": "P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2-2026-12-22.md`).",
+  "new": "P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2-2026-12-22.md`), P13 and P14 on 2026-12-23 from the\nreadings of the outside proof of conjecture 3 (`Z3/`).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "(after P12)",
+  "new": "added P13 and P14 (text as in the file)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 141,
+  "old": "## 3a. Conjecture 3: assessed, out of reach of these tools\n\nA contributed partial result exists since 2026-12-15 (C6E.2, `contrib/lumen/middle-alphabet/`, checked twice): a\nreserved-alphabet construction for all sufficiently large b; it gives neither clause of the conjecture in full.",
+  "new": "## 3a. Conjecture 3: our routes, which failed (the conjecture was proved elsewhere)\n\nProved in Lean elsewhere for b = 2ᵏ (audited here, `Z3/AUDIT-LEAN.md`), in writing for admissible prime powers (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`).\nWhat follows is why our routes failed. A contributed partial result (C6E.2, `contrib/lumen/middle-alphabet/`, checked twice):\na reserved-alphabet construction for all sufficiently large b; it gives neither clause of the conjecture in full.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 164,
+  "old": "  C(b, L) ≈ e^(−0.5b); and the indicator of \"all exterior letters distinct\" has Fourier mass about b^(0.4b)\n  against a budget of about b^(0.05b).",
+  "new": "  C(b, L) ≈ e^(−0.5b); and the indicator of \"all exterior letters distinct\" has Fourier mass about b^(0.4b)\n  against a budget of about b^(0.05b). The outside proof avoids all three: no Fourier ℓ¹ mass (Gowers norms of 1_D − p and a convex centered expansion), no\n  fixed set (conditioning on the actual unused set with error e^(−100b) per set), and no Fourier expansion of exterior\n  distinctness (recursion over scales and norm-free comparison lemmas).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 170,
+  "old": "  have all middle-third cube digits in a fixed interval of L labels.",
+  "new": "  have all middle-third cube digits in a fixed interval of L labels. These are superseded asymptotically for prime powers\n  by the outside proof; W1 remains the only explicit, every-base statement.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 75,
+  "old": "Contributed written proofs (C6E.1, C6E.2) reach every θ < 0.7793 by other routes, for all sufficiently large b (threshold not evaluated).",
+  "new": "Contributed written proofs (C6E.1, C6E.2) reach every θ < 0.7793 by other routes, for all sufficiently large b (threshold not evaluated). An outside written proof reaches 0.95 for large admissible prime powers by counting roots whose two middle end windows are injective into the leftover alphabet (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; existence only).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 1,
+  "old": "# Results in brief (state of 2026-12-22)",
+  "new": "# Results in brief (state of 2026-12-23)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 126,
+  "old": "digits of polynomial values in a growing base, was found (searches 2026-12-06, 2026-12-22).",
+  "new": "digits of polynomial values in a growing base, was found in the literature (searches 2026-12-06, 2026-12-22). Outside written work since then (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`, December 2026, not peer-reviewed) treats the digits of n² and n³ jointly in large prime-power bases, including a Poisson law for the middle digits on a conditioned family; it does not concern the laws above.",
+  "times": 1
+ },
+ {
+  "file": "DAN12/FOR-DAN.md",
+  "line": 98,
+  "old": "2 and 3 are open here (3 is assessed in [`DEAD-ENDS.md`](DEAD-ENDS.md) §3a)",
+  "new": "2 is open here; 3 is proved in Lean elsewhere for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; audited here, `Z3/AUDIT-LEAN.md`) and in writing for admissible prime powers (our failed routes are in [`DEAD-ENDS.md`](DEAD-ENDS.md) §3a)",
+  "times": 1
+ },
+ {
+  "file": "DAN12/FOR-DAN.md",
+  "line": 1986,
+  "old": "and the middle avoids the exterior except at o(b) positions. Conjecture 3 stays open. No",
+  "new": "and the middle avoids the exterior except at o(b) positions. Conjecture 3 itself is proved elsewhere (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; in Lean for b = 2ᵏ, audited here; in writing for admissible prime powers). No",
+  "times": 1
+ },
+ {
+  "file": "DAN12/FOR-DAN.md",
+  "line": 2096,
+  "old": "C12.86, C4.2, AG.2, W.1, W.2, W.3, MB.1,",
+  "new": "C12.86, C4.2, AG.2, W.1, W.2, W.3, MB.1, Z3.1, Z3.2, Z3.3, Z3.4,",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 72,
+  "old": "## AG.2 Research agenda, round 2: one consultation on the obstruction behind conjectures 1 to 4 (a plan and judgments, not results)",
+  "new": "## AG.2 Research agenda, round 2: one consultation on the obstruction behind conjectures 1, 2 and 4 (posed for 1 to 4; a plan and judgments, not results)",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 74,
+  "old": "- **The consultation:** three turns with the outside advisor, $2.457. Verdict: nothing on the obstruction is worth a research\n  line of our own agents.",
+  "new": "- **The consultation:** three turns with the outside advisor, $2.457. Verdict: nothing on the obstruction behind conjectures\n  1, 2 and 4 is worth a research line of our own agents; for conjecture 3 the judgement was refuted a day later by an outside\n  proof (Z3.1, Z3.2).",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 195,
+  "old": "- **One wall (a judgment):** conjectures 1 to 4 are all blocked by single-label resolution",
+  "new": "- **One wall (a judgment; for conjecture 3 refuted by the outside proof, Z3.1):** conjectures 1 to 4 are all blocked by single-label resolution",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 0,
+  "old": "(TB.1 entry) —",
+  "new": "added bullet: Asymptotically much stronger for large admissible prime powers (the only prime powers with nice numbers): #nice ≤ |A_b|·e^(−(0.478+o(1))b), from the outside proof's count of roots with distinct exterior (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`, paper §8 (1); written, read once here, not refereed, not in Lean).",
+  "times": 1
+ },
+ {
+  "file": "Z3/READING-PAPER.md",
+  "line": 3,
+  "old": "agent Z-B1 of `Z3/BRIEF.md`",
+  "new": "agent Z-B1 of the round's brief",
+  "times": 1
+ },
+ {
+  "file": "Z3/READING-PAPER.md",
+  "line": 4,
+  "old": "`../2026-11-external/zeolite-nice3-1223/`",
+  "new": "a local clone of `github.com/zeolite311/Nice3-proof`",
+  "times": 1
+ },
+ {
+  "file": "Z3/READING-EXTENSIONS.md",
+  "line": 5,
+  "old": "agent Z-B2 of `Z3/BRIEF.md`",
+  "new": "agent Z-B2 of the round's brief",
+  "times": 1
+ },
+ {
+  "file": "Z3/READING-EXTENSIONS.md",
+  "line": 5,
+  "old": "`2026-11-external/zeolite-nice3-1223/`",
+  "new": "a local clone of `github.com/zeolite311/Nice3-proof`",
+  "times": 1
+ },
+ {
+  "file": "Z3/REFEREE-P2.md",
+  "line": 10,
+  "old": "referee Z-C of `Z3/BRIEF.md`",
+  "new": "referee Z-C of the round's brief",
+  "times": 1
+ },
+ {
+  "file": "Z3/REFEREE-P2.md",
+  "line": 11,
+  "old": "`../2026-11-external/zeolite-nice3-1223/`",
+  "new": "a local clone of `github.com/zeolite311/Nice3-proof`",
+  "times": 1
+ },
+ {
+  "file": "Z3/READING-EXTENSIONS.md",
+  "line": 0,
+  "old": "`TOOLS/IVORY-RULES.md` wrapper",
+  "new": "the program's machine-rules wrapper",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "Z3/READING-EXTENSIONS.md",
+  "line": 0,
+  "old": "`PUBLIC/` is generated by `publish.py`; edit the sources it reads.",
+  "new": "The published files are generated; edit the sources they are generated from.",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "Z3/READING-PAPER.md",
+  "line": 0,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "Z3/READING-PAPER.md",
+  "line": 0,
+  "old": "`PUBLIC/README.md`",
+  "new": "`README.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "Z3/READING-PAPER.md",
+  "line": 0,
+  "old": "`PUBLIC/RESULTS.md`",
+  "new": "`RESULTS.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "Z3/READING-PAPER.md",
+  "line": 0,
+  "old": "`PUBLIC/DEAD-ENDS.md`",
+  "new": "`DEAD-ENDS.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "Z3/READING-EXTENSIONS.md",
+  "line": 0,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "Z3/READING-EXTENSIONS.md",
+  "line": 0,
+  "old": "`PUBLIC/README.md`",
+  "new": "`README.md`",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "Z3/READING-EXTENSIONS.md",
+  "line": 0,
+  "old": "`PUBLIC/RESULTS.md`",
+  "new": "`RESULTS.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "Z3/READING-EXTENSIONS.md",
+  "line": 0,
+  "old": "`PUBLIC/DEAD-ENDS.md`",
+  "new": "`DEAD-ENDS.md`",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "Z3/REFEREE-P2.md",
+  "line": 0,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "Z3/READING-EXTENSIONS.md",
+  "line": 206,
+  "old": "(the user's answers of 2026-12-21)",
+  "new": "(the maintainer's answers of 2026-12-21)",
+  "times": 1,
+  "mech": true
+ }
+]

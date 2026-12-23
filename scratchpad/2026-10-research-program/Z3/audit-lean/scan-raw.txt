@@ -1,0 +1,1979 @@
+Avoidance.lean:6:noncomputable section
+Avoidance.lean:59:noncomputable section
+Avoidance.lean:115:noncomputable section
+Avoidance.lean:161:noncomputable section
+Avoidance.lean:213:noncomputable section
+Avoidance.lean:288:noncomputable section
+Carries.lean:6:noncomputable section
+Carries.lean:91:noncomputable section
+Carries.lean:174:noncomputable section
+Carries.lean:246:noncomputable section
+Carries.lean:306:noncomputable section
+Carries.lean:394:noncomputable section
+Carries.lean:481:noncomputable section
+Carries.lean:554:noncomputable section
+Carries.lean:601:noncomputable section
+CommonCut.lean:6:noncomputable section
+CommonCut.lean:11:local notation "cj" => starRingEnd ℂ
+CommonCut.lean:63:noncomputable section
+CommonCut.lean:68:local notation "cj" => starRingEnd ℂ
+CommonCut.lean:131:noncomputable section
+CommonCut.lean:136:local notation "cj" => starRingEnd ℂ
+CommonCut.lean:207:noncomputable section
+CommonCut.lean:212:local notation "cj" => starRingEnd ℂ
+Centered.lean:6:noncomputable section
+Centered.lean:12:local notation "cj" => starRingEnd ℂ
+Centered.lean:73:noncomputable section
+Centered.lean:79:local notation "cj" => starRingEnd ℂ
+Centered.lean:124:noncomputable section
+Centered.lean:130:local notation "cj" => starRingEnd ℂ
+Centered.lean:186:noncomputable section
+Centered.lean:192:local notation "cj" => starRingEnd ℂ
+Centered.lean:196:set_option exponentiation.threshold 33000
+Centered.lean:230:noncomputable section
+Centered.lean:236:local notation "cj" => starRingEnd ℂ
+Centered.lean:238:set_option exponentiation.threshold 1024
+Centered.lean:297:noncomputable section
+Centered.lean:303:local notation "cj" => starRingEnd ℂ
+Centered.lean:305:set_option exponentiation.threshold 1024
+Centered.lean:354:noncomputable section
+Centered.lean:360:local notation "cj" => starRingEnd ℂ
+Centered.lean:362:set_option exponentiation.threshold 1024
+Centered.lean:413:noncomputable section
+Centered.lean:419:local notation "cj" => starRingEnd ℂ
+Centered.lean:421:set_option exponentiation.threshold 1024
+Centered.lean:462:noncomputable section
+Centered.lean:468:local notation "cj" => starRingEnd ℂ
+Centered.lean:472:set_option exponentiation.threshold 33000
+Conjecture3.lean:6:noncomputable section
+Conjecture3.lean:11:local notation "cj" => starRingEnd ℂ
+Conjecture3.lean:19:local notation "κ₀" => (10000000000000 : ℕ)
+Conjecture3.lean:76:noncomputable section
+Conjecture3.lean:81:local notation "cj" => starRingEnd ℂ
+Conjecture3.lean:89:local notation "κ₀" => (10000000000000 : ℕ)
+Conjecture3.lean:152:noncomputable section
+Conjecture3.lean:157:local notation "cj" => starRingEnd ℂ
+Conjecture3.lean:165:local notation "κ₀" => (10000000000000 : ℕ)
+Conjecture3.lean:208:#print axioms Niceness.C3.Cost.Mid.roots_eqAU
+Conjecture3.lean:209:#print axioms Niceness.C3.Cost.Mid.root_famAU
+Conjecture3.lean:210:#print axioms Niceness.C3.Cost.Mid.actualAU
+Conjecture3.lean:211:#print axioms Niceness.C3.Cost.Mid.regroupAU
+Conjecture3.lean:212:#print axioms Niceness.C3.Cost.Mid.comparisonAU
+Conjecture3.lean:213:#print axioms Niceness.C3.Cost.Mid.endsAU
+Conjecture3.lean:214:#print axioms Niceness.C3.Cost.Mid.approxAU
+Conjecture3.lean:215:#print axioms Niceness.C3.Cost.Mid.absorbAU
+Conjecture3.lean:216:#print axioms Niceness.C3.Cost.Mid.middleAU
+Conjecture3.lean:217:#print axioms Niceness.C3.Cost.Mid.conjectureThree
+Cube.lean:6:noncomputable section
+Cube.lean:51:noncomputable section
+Cube.lean:93:noncomputable section
+Cube.lean:140:noncomputable section
+Cube.lean:189:noncomputable section
+Cube.lean:249:noncomputable section
+Cube.lean:315:noncomputable section
+Cube.lean:369:noncomputable section
+Cube.lean:443:noncomputable section
+Cube.lean:515:noncomputable section
+Cube.lean:563:noncomputable section
+Cube.lean:613:noncomputable section
+Cube.lean:660:noncomputable section
+Cube.lean:707:noncomputable section
+Cube.lean:769:noncomputable section
+Cube.lean:831:noncomputable section
+Cube.lean:894:noncomputable section
+Cube.lean:898:local notation "cc" => starRingEnd ℂ
+Cube.lean:941:noncomputable section
+Cube.lean:945:local notation "cc" => starRingEnd ℂ
+Cube.lean:989:noncomputable section
+Cube.lean:1043:noncomputable section
+Cube.lean:1104:noncomputable section
+Cube.lean:1171:noncomputable section
+Cube.lean:1237:noncomputable section
+Cube.lean:1294:noncomputable section
+Cube.lean:1341:noncomputable section
+Cube.lean:1412:noncomputable section
+Cube.lean:1474:noncomputable section
+Dense.lean:6:noncomputable section
+Dense.lean:12:local notation "cj" => starRingEnd ℂ
+Dense.lean:14:set_option exponentiation.threshold 1024
+Dense.lean:75:noncomputable section
+Dense.lean:81:local notation "cj" => starRingEnd ℂ
+Dense.lean:83:set_option exponentiation.threshold 1024
+Dense.lean:146:noncomputable section
+Dense.lean:152:local notation "cj" => starRingEnd ℂ
+Dense.lean:154:set_option exponentiation.threshold 1024
+Dense.lean:218:noncomputable section
+Dense.lean:224:local notation "cj" => starRingEnd ℂ
+Dense.lean:226:set_option exponentiation.threshold 1024
+Dense.lean:284:noncomputable section
+Dense.lean:290:local notation "cj" => starRingEnd ℂ
+Dense.lean:292:set_option exponentiation.threshold 1024
+Dense.lean:362:noncomputable section
+Dense.lean:368:local notation "cj" => starRingEnd ℂ
+Dense.lean:370:set_option exponentiation.threshold 1024
+Dense.lean:420:noncomputable section
+Dense.lean:426:local notation "cj" => starRingEnd ℂ
+Dense.lean:428:set_option exponentiation.threshold 1024
+Dense.lean:493:noncomputable section
+Dense.lean:499:local notation "cj" => starRingEnd ℂ
+Dense.lean:501:set_option exponentiation.threshold 1024
+Dense.lean:549:noncomputable section
+Dense.lean:555:local notation "cj" => starRingEnd ℂ
+Dense.lean:557:set_option exponentiation.threshold 1024
+Dense.lean:619:noncomputable section
+Dense.lean:625:local notation "cj" => starRingEnd ℂ
+Dense.lean:627:set_option exponentiation.threshold 1024
+Dense.lean:694:noncomputable section
+Dense.lean:700:local notation "cj" => starRingEnd ℂ
+Dense.lean:702:set_option exponentiation.threshold 1024
+Dense.lean:753:noncomputable section
+Dense.lean:759:local notation "cj" => starRingEnd ℂ
+Dense.lean:761:set_option exponentiation.threshold 1024
+Dense.lean:811:noncomputable section
+Dense.lean:817:local notation "cj" => starRingEnd ℂ
+Dense.lean:819:set_option exponentiation.threshold 1024
+Dense.lean:875:noncomputable section
+Dense.lean:881:local notation "cj" => starRingEnd ℂ
+Dense.lean:883:set_option exponentiation.threshold 1024
+Dense.lean:948:noncomputable section
+Dense.lean:954:local notation "cj" => starRingEnd ℂ
+Dense.lean:956:set_option exponentiation.threshold 1024
+Dense.lean:1017:noncomputable section
+Dense.lean:1023:local notation "cj" => starRingEnd ℂ
+Dense.lean:1025:set_option exponentiation.threshold 33000
+EndAverage.lean:6:noncomputable section
+EndAverage.lean:11:local notation "cj" => starRingEnd ℂ
+EndAverage.lean:19:local notation "κ₀" => (10000000000000 : ℕ)
+EndAverage.lean:71:noncomputable section
+EndAverage.lean:76:local notation "cj" => starRingEnd ℂ
+EndAverage.lean:84:local notation "κ₀" => (10000000000000 : ℕ)
+EndAverage.lean:133:noncomputable section
+EndAverage.lean:138:local notation "cj" => starRingEnd ℂ
+EndAverage.lean:146:local notation "κ₀" => (10000000000000 : ℕ)
+Comparison.lean:6:noncomputable section
+Comparison.lean:59:noncomputable section
+Comparison.lean:103:noncomputable section
+Comparison.lean:159:noncomputable section
+Comparison.lean:219:noncomputable section
+Comparison.lean:271:noncomputable section
+Comparison.lean:322:noncomputable section
+Comparison.lean:371:noncomputable section
+Comparison.lean:423:noncomputable section
+Comparison.lean:461:noncomputable section
+Comparison.lean:506:noncomputable section
+Comparison.lean:511:set_option exponentiation.threshold 1500 in
+Comparison.lean:512:set_option maxHeartbeats 1600000 in
+Comparison.lean:561:noncomputable section
+Comparison.lean:595:noncomputable section
+Comparison.lean:644:noncomputable section
+Comparison.lean:703:noncomputable section
+Comparison.lean:747:noncomputable section
+Comparison.lean:789:noncomputable section
+Comparison.lean:844:noncomputable section
+Comparison.lean:895:noncomputable section
+Comparison.lean:944:noncomputable section
+Comparison.lean:1009:noncomputable section
+Comparison.lean:1060:noncomputable section
+Comparison.lean:1072:set_option maxHeartbeats 1600000 in
+Comparison.lean:1125:noncomputable section
+Comparison.lean:1189:noncomputable section
+Comparison.lean:1228:noncomputable section
+Comparison.lean:1278:noncomputable section
+Comparison.lean:1343:noncomputable section
+Comparison.lean:1367:set_option exponentiation.threshold 1500 in
+Comparison.lean:1368:set_option maxHeartbeats 1600000 in
+Comparison.lean:1417:noncomputable section
+DenseProjection.lean:6:noncomputable section
+DenseProjection.lean:11:local notation "cj" => starRingEnd ℂ
+DenseProjection.lean:81:noncomputable section
+DenseProjection.lean:86:local notation "cj" => starRingEnd ℂ
+DenseProjection.lean:147:noncomputable section
+DenseProjection.lean:152:local notation "cj" => starRingEnd ℂ
+ExteriorResponse.lean:6:noncomputable section
+ExteriorResponse.lean:11:local notation "cj" => starRingEnd ℂ
+ExteriorResponse.lean:63:noncomputable section
+ExteriorResponse.lean:68:local notation "cj" => starRingEnd ℂ
+ExteriorResponse.lean:131:noncomputable section
+ExteriorResponse.lean:136:local notation "cj" => starRingEnd ℂ
+ExteriorResponse.lean:187:noncomputable section
+ExteriorResponse.lean:192:local notation "cj" => starRingEnd ℂ
+Distribution.lean:6:noncomputable section
+Distribution.lean:12:local notation "cj" => starRingEnd ℂ
+Distribution.lean:60:noncomputable section
+Distribution.lean:66:local notation "cj" => starRingEnd ℂ
+Distribution.lean:99:set_option maxHeartbeats 850000 in
+Distribution.lean:112:set_option maxHeartbeats 850000 in
+Distribution.lean:146:noncomputable section
+Distribution.lean:152:local notation "cj" => starRingEnd ℂ
+Distribution.lean:191:noncomputable section
+Distribution.lean:197:local notation "cj" => starRingEnd ℂ
+Distribution.lean:259:noncomputable section
+Distribution.lean:265:local notation "cj" => starRingEnd ℂ
+Distribution.lean:338:noncomputable section
+Distribution.lean:344:local notation "cj" => starRingEnd ℂ
+Distribution.lean:389:noncomputable section
+Distribution.lean:395:local notation "cj" => starRingEnd ℂ
+Distribution.lean:426:noncomputable section
+Distribution.lean:432:local notation "cj" => starRingEnd ℂ
+Distribution.lean:487:noncomputable section
+Distribution.lean:493:local notation "cj" => starRingEnd ℂ
+Distribution.lean:542:noncomputable section
+Distribution.lean:548:local notation "cj" => starRingEnd ℂ
+Distribution.lean:591:noncomputable section
+Distribution.lean:597:local notation "cj" => starRingEnd ℂ
+Distribution.lean:646:noncomputable section
+Distribution.lean:652:local notation "cj" => starRingEnd ℂ
+Distribution.lean:701:noncomputable section
+Distribution.lean:707:local notation "cj" => starRingEnd ℂ
+Distribution.lean:710:def prefixAC (J K : ℕ) (x : ℕ → ℝ) (n : ℕ → ℕ) (l : ℕ) :=
+Distribution.lean:713:theorem prefix_boundAC (hp : 0<H) (hu : H ≤ M) (rp : 0<R) (ha : 0≤a)
+Distribution.lean:716:    |prefixAC J K x n l-l/(M:ℝ)*massAC J K x| ≤ errorAC M H R a (massAC J K x) := by
+Distribution.lean:718:  have a₁ : prefixAC J K x n l ≤ l/(M:ℝ)*massAC J K x+errorAC M H R a (massAC J K x) := by
+Distribution.lean:736:  have e : prefixAC J K x n l + ∑ i ∈ I, fejAB J (x i) = massAC J K x :=
+Distribution.lean:749:  have eq : countAC J K x n l r = prefixAC J K x n r - prefixAC J K x n l := by
+Distribution.lean:750:    simp only [countAC,prefixAC,sum_filter,← sum_sub_distrib]
+Distribution.lean:754:  have a1 := abs_le.mp (prefix_boundAC hp hu rp ha h hn l (hl.trans hr))
+Distribution.lean:755:  have a2 := abs_le.mp (prefix_boundAC hp hu rp ha h hn r hr)
+Distribution.lean:766:noncomputable section
+Distribution.lean:772:local notation "cj" => starRingEnd ℂ
+Distribution.lean:815:noncomputable section
+Distribution.lean:821:local notation "cj" => starRingEnd ℂ
+Distribution.lean:890:noncomputable section
+Distribution.lean:896:local notation "cj" => starRingEnd ℂ
+Distribution.lean:908:set_option exponentiation.threshold 512 in
+Distribution.lean:985:noncomputable section
+Distribution.lean:991:local notation "cj" => starRingEnd ℂ
+Distribution.lean:1001:set_option exponentiation.threshold 512 in
+Distribution.lean:1052:noncomputable section
+Distribution.lean:1058:local notation "cj" => starRingEnd ℂ
+Distribution.lean:1101:noncomputable section
+Distribution.lean:1107:local notation "cj" => starRingEnd ℂ
+Distribution.lean:1160:noncomputable section
+Distribution.lean:1166:local notation "cj" => starRingEnd ℂ
+Distribution.lean:1216:noncomputable section
+Distribution.lean:1222:local notation "cj" => starRingEnd ℂ
+Distribution.lean:1243:set_option exponentiation.threshold 33000 in
+Entropy.lean:6:noncomputable section
+Entropy.lean:83:noncomputable section
+Entropy.lean:134:noncomputable section
+Entropy.lean:137:theorem partial_energy {b : ℕ} (hb : 0 < b) (I : Finset ℕ) (a : ℕ → ℕ) (z : ℕ → ℂ)
+Entropy.lean:164:    simpa [g] using partial_energy hb I a z ha hz (fun _ => 1) (D:=1) (by simp)
+Entropy.lean:166:    partial_energy hb I a z ha hz (fun i => increment (w i) l) (fun i _ => hw i l)
+Entropy.lean:193:noncomputable section
+Entropy.lean:257:noncomputable section
+Entropy.lean:304:noncomputable section
+Entropy.lean:365:noncomputable section
+Entropy.lean:418:noncomputable section
+Entropy.lean:489:noncomputable section
+Entropy.lean:547:noncomputable section
+Entropy.lean:621:noncomputable section
+Entropy.lean:698:noncomputable section
+Entropy.lean:770:noncomputable section
+Entropy.lean:831:noncomputable section
+Entropy.lean:839:set_option linter.constructorNameAsVariable false in
+Entropy.lean:879:noncomputable section
+Entropy.lean:934:noncomputable section
+Entropy.lean:990:noncomputable section
+Entropy.lean:994:local notation "cj" => starRingEnd ℂ
+Entropy.lean:1055:noncomputable section
+Entropy.lean:1080:noncomputable section
+Entropy.lean:1136:noncomputable section
+ExteriorSieve.lean:6:noncomputable section
+ExteriorSieve.lean:11:local notation "cj" => starRingEnd ℂ
+ExteriorSieve.lean:58:noncomputable section
+ExteriorSieve.lean:63:local notation "cj" => starRingEnd ℂ
+ExteriorSieve.lean:122:noncomputable section
+ExteriorSieve.lean:127:local notation "cj" => starRingEnd ℂ
+ExteriorSieve.lean:172:noncomputable section
+ExteriorSieve.lean:177:local notation "cj" => starRingEnd ℂ
+ExteriorSieve.lean:229:noncomputable section
+ExteriorSieve.lean:234:local notation "cj" => starRingEnd ℂ
+FourCorners.lean:6:noncomputable section
+FourCorners.lean:73:noncomputable section
+FourCorners.lean:153:noncomputable section
+FourCorners.lean:232:noncomputable section
+FourCorners.lean:299:noncomputable section
+FourCorners.lean:352:noncomputable section
+FourCorners.lean:408:noncomputable section
+FourCorners.lean:486:noncomputable section
+FourCorners.lean:545:noncomputable section
+FourCorners.lean:585:set_option linter.constructorNameAsVariable false in
+FourCorners.lean:624:noncomputable section
+FourCorners.lean:688:noncomputable section
+FourCorners.lean:751:noncomputable section
+FourCorners.lean:833:noncomputable section
+FourCorners.lean:908:noncomputable section
+FourCorners.lean:970:noncomputable section
+FourCorners.lean:1048:noncomputable section
+FourCorners.lean:1135:noncomputable section
+FourCorners.lean:1215:noncomputable section
+FourCorners.lean:1291:noncomputable section
+FourCorners.lean:1361:noncomputable section
+Height.lean:6:noncomputable section
+Height.lean:11:local notation "cj" => starRingEnd ℂ
+Height.lean:63:noncomputable section
+Height.lean:68:local notation "cj" => starRingEnd ℂ
+Height.lean:116:noncomputable section
+Height.lean:121:local notation "cj" => starRingEnd ℂ
+Height.lean:182:noncomputable section
+Height.lean:187:local notation "cj" => starRingEnd ℂ
+Height.lean:229:noncomputable section
+Height.lean:234:local notation "cj" => starRingEnd ℂ
+Height.lean:302:noncomputable section
+Height.lean:307:local notation "cj" => starRingEnd ℂ
+Height.lean:365:noncomputable section
+Height.lean:370:local notation "cj" => starRingEnd ℂ
+Height.lean:425:noncomputable section
+Height.lean:430:local notation "cj" => starRingEnd ℂ
+Height.lean:473:noncomputable section
+Height.lean:478:local notation "cj" => starRingEnd ℂ
+Height.lean:531:noncomputable section
+Height.lean:536:local notation "cj" => starRingEnd ℂ
+Height.lean:602:noncomputable section
+Height.lean:607:local notation "cj" => starRingEnd ℂ
+Height.lean:665:noncomputable section
+Height.lean:670:local notation "cj" => starRingEnd ℂ
+Height.lean:720:noncomputable section
+Height.lean:725:local notation "cj" => starRingEnd ℂ
+Layers.lean:6:noncomputable section
+Layers.lean:11:local notation "cj" => starRingEnd ℂ
+Layers.lean:75:noncomputable section
+Layers.lean:80:local notation "cj" => starRingEnd ℂ
+Layers.lean:146:noncomputable section
+Layers.lean:151:local notation "cj" => starRingEnd ℂ
+Layers.lean:213:noncomputable section
+Layers.lean:218:local notation "cj" => starRingEnd ℂ
+Layers.lean:283:noncomputable section
+Layers.lean:288:local notation "cj" => starRingEnd ℂ
+Layers.lean:354:noncomputable section
+Layers.lean:359:local notation "cj" => starRingEnd ℂ
+Inclusion.lean:6:noncomputable section
+Inclusion.lean:102:noncomputable section
+Inclusion.lean:164:noncomputable section
+Inclusion.lean:169:attribute [local irreducible] budgetR
+Inclusion.lean:231:noncomputable section
+Inclusion.lean:320:noncomputable section
+Inclusion.lean:372:noncomputable section
+Inclusion.lean:448:noncomputable section
+Inclusion.lean:507:noncomputable section
+Inclusion.lean:511:theorem prefixZ (Z : Finset ℕ) {b q a k x : ℕ} (hq : q = 2^a) (h4 : 4 ≤ q)
+Inclusion.lean:546:noncomputable section
+Inclusion.lean:563:    exact prefixZ Z hq h4 hd hb hk h
+Inclusion.lean:591:noncomputable section
+Inclusion.lean:672:noncomputable section
+Inclusion.lean:737:noncomputable section
+Inclusion.lean:792:noncomputable section
+Inclusion.lean:863:noncomputable section
+Inclusion.lean:940:noncomputable section
+Inclusion.lean:1035:noncomputable section
+Inclusion.lean:1095:noncomputable section
+Inclusion.lean:1164:noncomputable section
+GuardPhases.lean:6:noncomputable section
+GuardPhases.lean:41:    ((partialPair b (len b (n^2)-(rootLen b+g-v)) (len b (n^3)-(2*rootLen b+g))
+GuardPhases.lean:43:      partialPair b (rootLen b-g+v) (rootLen b-g) (n^2,n^3)).Perm (guards b n g v) := by
+GuardPhases.lean:51:  simp only [partialPair,List.append_assoc]
+GuardPhases.lean:60:noncomputable section
+GuardPhases.lean:123:noncomputable section
+GuardPhases.lean:130:      partialPair T.b (T.L-g+v) (T.L-g) ((T.root i)^2,(T.root i)^3))) /
+GuardPhases.lean:137:      partialPair T.b (T.L-g+v) (T.L-g) (n^2,n^3)))
+GuardPhases.lean:140:      partialPair T.b (T.L-g+v) (T.L-g) ((T.root i)^2,(T.root i)^3))) / (T.b:ℝ)^T.L := by
+GuardPhases.lean:180:noncomputable section
+GuardPhases.lean:233:noncomputable section
+GuardPhases.lean:299:noncomputable section
+GuardPhases.lean:339:noncomputable section
+GuardPhases.lean:395:noncomputable section
+GuardPhases.lean:456:noncomputable section
+GuardPhases.lean:537:noncomputable section
+GuardPhases.lean:591:noncomputable section
+GuardPhases.lean:655:noncomputable section
+GuardPhases.lean:723:noncomputable section
+GuardPhases.lean:794:noncomputable section
+GuardPhases.lean:828:noncomputable section
+GuardPhases.lean:893:noncomputable section
+GuardPhases.lean:942:noncomputable section
+GuardPhases.lean:996:noncomputable section
+GuardPhases.lean:1053:noncomputable section
+GuardPhases.lean:1098:noncomputable section
+GuardPhases.lean:1138:noncomputable section
+GuardPhases.lean:1190:noncomputable section
+GuardPhases.lean:1242:noncomputable section
+GuardPhases.lean:1291:noncomputable section
+GuardPhases.lean:1342:noncomputable section
+GuardPhases.lean:1400:noncomputable section
+GuardPhases.lean:1468:noncomputable section
+GuardPhases.lean:1532:noncomputable section
+GuardPhases.lean:1596:noncomputable section
+GuardPhases.lean:1649:noncomputable section
+GuardPhases.lean:1701:noncomputable section
+GuardPhases.lean:1762:noncomputable section
+GuardPhases.lean:1820:noncomputable section
+GuardPhases.lean:1885:noncomputable section
+GuardPhases.lean:1935:noncomputable section
+LegalDense.lean:6:noncomputable section
+LegalDense.lean:12:local notation "cj" => starRingEnd ℂ
+LegalDense.lean:15:set_option exponentiation.threshold 33000
+LegalDense.lean:49:noncomputable section
+LegalDense.lean:55:local notation "cj" => starRingEnd ℂ
+LegalDense.lean:58:set_option exponentiation.threshold 33000
+LegalDense.lean:95:noncomputable section
+LegalDense.lean:101:local notation "cj" => starRingEnd ℂ
+LegalDense.lean:104:set_option exponentiation.threshold 33000
+Parameters.lean:4:noncomputable section
+Parameters.lean:62:noncomputable section
+Parameters.lean:115:noncomputable section
+Parameters.lean:164:noncomputable section
+Iteration.lean:6:noncomputable section
+Iteration.lean:12:local notation "cj" => starRingEnd ℂ
+Iteration.lean:77:noncomputable section
+Iteration.lean:83:local notation "cj" => starRingEnd ℂ
+Iteration.lean:157:noncomputable section
+Iteration.lean:163:local notation "cj" => starRingEnd ℂ
+Iteration.lean:220:noncomputable section
+Iteration.lean:226:local notation "cj" => starRingEnd ℂ
+Iteration.lean:295:noncomputable section
+Iteration.lean:301:local notation "cj" => starRingEnd ℂ
+Iteration.lean:360:noncomputable section
+Iteration.lean:366:local notation "cj" => starRingEnd ℂ
+Iteration.lean:423:noncomputable section
+Iteration.lean:429:local notation "cj" => starRingEnd ℂ
+Iteration.lean:484:noncomputable section
+Iteration.lean:490:local notation "cj" => starRingEnd ℂ
+Iteration.lean:544:noncomputable section
+Iteration.lean:550:local notation "cj" => starRingEnd ℂ
+Iteration.lean:601:noncomputable section
+Iteration.lean:607:local notation "cj" => starRingEnd ℂ
+Iteration.lean:672:noncomputable section
+Iteration.lean:678:local notation "cj" => starRingEnd ℂ
+Iteration.lean:729:noncomputable section
+Iteration.lean:735:local notation "cj" => starRingEnd ℂ
+Iteration.lean:799:noncomputable section
+Iteration.lean:805:local notation "cj" => starRingEnd ℂ
+Iteration.lean:862:noncomputable section
+Iteration.lean:868:local notation "cj" => starRingEnd ℂ
+Iteration.lean:931:noncomputable section
+Iteration.lean:937:local notation "cj" => starRingEnd ℂ
+Iteration.lean:1011:noncomputable section
+Iteration.lean:1017:local notation "cj" => starRingEnd ℂ
+Iteration.lean:1076:noncomputable section
+Iteration.lean:1082:local notation "cj" => starRingEnd ℂ
+Iteration.lean:1128:noncomputable section
+Iteration.lean:1134:local notation "cj" => starRingEnd ℂ
+Intercept.lean:6:noncomputable section
+Intercept.lean:112:noncomputable section
+Intercept.lean:169:noncomputable section
+Intercept.lean:222:noncomputable section
+Intercept.lean:290:noncomputable section
+Intercept.lean:336:noncomputable section
+Intercept.lean:386:noncomputable section
+Intercept.lean:439:noncomputable section
+Intercept.lean:496:noncomputable section
+Intercept.lean:579:noncomputable section
+Intercept.lean:624:noncomputable section
+Intercept.lean:677:noncomputable section
+Intercept.lean:740:noncomputable section
+Intercept.lean:805:noncomputable section
+Intercept.lean:807:local notation "cc" => starRingEnd ℂ
+Intercept.lean:856:noncomputable section
+Intercept.lean:858:local notation "cc" => starRingEnd ℂ
+Intercept.lean:917:noncomputable section
+Intercept.lean:970:noncomputable section
+Intercept.lean:1028:noncomputable section
+Intercept.lean:1086:noncomputable section
+Intercept.lean:1153:noncomputable section
+Intercept.lean:1155:local notation "cc" => starRingEnd ℂ
+Intercept.lean:1216:noncomputable section
+Intercept.lean:1284:noncomputable section
+Intercept.lean:1355:noncomputable section
+Intercept.lean:1412:noncomputable section
+Intercept.lean:1470:noncomputable section
+Intercept.lean:1528:noncomputable section
+Intercept.lean:1585:noncomputable section
+Intercept.lean:1587:local notation "cc" => starRingEnd ℂ
+Intercept.lean:1636:noncomputable section
+Intercept.lean:1638:local notation "cc" => starRingEnd ℂ
+Intercept.lean:1688:noncomputable section
+Intercept.lean:1740:noncomputable section
+Intercept.lean:1781:noncomputable section
+Intercept.lean:1852:noncomputable section
+Intercept.lean:1892:noncomputable section
+Intercept.lean:1959:noncomputable section
+Intercept.lean:2009:noncomputable section
+Intercept.lean:2066:noncomputable section
+Intercept.lean:2134:noncomputable section
+Intercept.lean:2181:noncomputable section
+Intercept.lean:2260:noncomputable section
+Intercept.lean:2313:noncomputable section
+Reserved.lean:6:noncomputable section
+Reserved.lean:70:noncomputable section
+Reserved.lean:260:noncomputable section
+Reserved.lean:433:noncomputable section
+Reserved.lean:496:noncomputable section
+Reserved.lean:553:noncomputable section
+Reserved.lean:631:noncomputable section
+Reserved.lean:688:noncomputable section
+Reserved.lean:740:noncomputable section
+Reserved.lean:796:noncomputable section
+Reserved.lean:804:attribute [local irreducible] budgetR
+Reserved.lean:845:noncomputable section
+Reserved.lean:848:attribute [local irreducible] budgetR
+Reserved.lean:944:noncomputable section
+Reserved.lean:950:attribute [local irreducible] budgetR
+Reserved.lean:1023:noncomputable section
+Reserved.lean:1027:attribute [local irreducible] budgetR scaleR
+Reserved.lean:1105:noncomputable section
+Reserved.lean:1150:noncomputable section
+Reserved.lean:1154:attribute [local irreducible] budgetR scaleR
+Reserved.lean:1222:noncomputable section
+Reserved.lean:1226:attribute [local irreducible] budgetR scaleR
+Reserved.lean:1316:noncomputable section
+Reserved.lean:1320:attribute [local irreducible] budgetR scaleR
+Reserved.lean:1420:noncomputable section
+Reserved.lean:1425:attribute [local irreducible] budgetR scaleR
+Reserved.lean:1487:noncomputable section
+Reserved.lean:1497:set_option linter.constructorNameAsVariable false in
+Reserved.lean:1534:noncomputable section
+Reserved.lean:1601:noncomputable section
+Reserved.lean:1636:noncomputable section
+Reserved.lean:1715:noncomputable section
+Middle.lean:6:noncomputable section
+Middle.lean:80:noncomputable section
+Middle.lean:121:set_option linter.constructorNameAsVariable false in
+Middle.lean:164:noncomputable section
+Middle.lean:182:set_option linter.constructorNameAsVariable false in
+Middle.lean:206:noncomputable section
+Middle.lean:295:noncomputable section
+Middle.lean:370:noncomputable section
+Middle.lean:449:noncomputable section
+Middle.lean:544:noncomputable section
+Middle.lean:649:noncomputable section
+Middle.lean:723:noncomputable section
+Middle.lean:731:set_option linter.constructorNameAsVariable false in
+Middle.lean:765:noncomputable section
+Middle.lean:825:noncomputable section
+Middle.lean:879:noncomputable section
+Middle.lean:934:noncomputable section
+Middle.lean:988:noncomputable section
+Middle.lean:1043:noncomputable section
+Middle.lean:1109:noncomputable section
+Middle.lean:1167:noncomputable section
+Middle.lean:1220:noncomputable section
+Reassembly.lean:6:noncomputable section
+Reassembly.lean:11:local notation "cj" => starRingEnd ℂ
+Reassembly.lean:83:noncomputable section
+Reassembly.lean:88:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:6:noncomputable section
+ShiftLaws.lean:12:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:73:noncomputable section
+ShiftLaws.lean:79:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:130:noncomputable section
+ShiftLaws.lean:136:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:182:noncomputable section
+ShiftLaws.lean:188:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:240:noncomputable section
+ShiftLaws.lean:246:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:301:noncomputable section
+ShiftLaws.lean:307:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:362:noncomputable section
+ShiftLaws.lean:368:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:434:noncomputable section
+ShiftLaws.lean:440:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:497:noncomputable section
+ShiftLaws.lean:503:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:561:noncomputable section
+ShiftLaws.lean:567:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:624:noncomputable section
+ShiftLaws.lean:630:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:675:noncomputable section
+ShiftLaws.lean:681:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:730:noncomputable section
+ShiftLaws.lean:736:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:816:noncomputable section
+ShiftLaws.lean:822:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:877:noncomputable section
+ShiftLaws.lean:883:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:948:noncomputable section
+ShiftLaws.lean:954:local notation "cj" => starRingEnd ℂ
+ShiftLaws.lean:1016:noncomputable section
+ShiftLaws.lean:1022:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:6:noncomputable section
+LinearWords.lean:12:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:81:noncomputable section
+LinearWords.lean:87:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:121:noncomputable section
+LinearWords.lean:127:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:165:noncomputable section
+LinearWords.lean:171:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:212:noncomputable section
+LinearWords.lean:218:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:256:noncomputable section
+LinearWords.lean:262:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:305:noncomputable section
+LinearWords.lean:311:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:337:noncomputable section
+LinearWords.lean:343:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:379:noncomputable section
+LinearWords.lean:385:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:437:noncomputable section
+LinearWords.lean:443:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:482:noncomputable section
+LinearWords.lean:488:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:525:noncomputable section
+LinearWords.lean:531:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:587:noncomputable section
+LinearWords.lean:593:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:642:noncomputable section
+LinearWords.lean:648:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:707:noncomputable section
+LinearWords.lean:713:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:764:noncomputable section
+LinearWords.lean:770:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:820:noncomputable section
+LinearWords.lean:826:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:882:noncomputable section
+LinearWords.lean:888:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:947:noncomputable section
+LinearWords.lean:953:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1003:noncomputable section
+LinearWords.lean:1009:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1059:noncomputable section
+LinearWords.lean:1065:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1113:noncomputable section
+LinearWords.lean:1119:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1188:noncomputable section
+LinearWords.lean:1194:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1238:noncomputable section
+LinearWords.lean:1244:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1289:noncomputable section
+LinearWords.lean:1295:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1343:noncomputable section
+LinearWords.lean:1349:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1396:noncomputable section
+LinearWords.lean:1402:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1467:noncomputable section
+LinearWords.lean:1473:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1522:noncomputable section
+LinearWords.lean:1528:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1592:noncomputable section
+LinearWords.lean:1598:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1659:noncomputable section
+LinearWords.lean:1665:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1710:noncomputable section
+LinearWords.lean:1716:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1770:noncomputable section
+LinearWords.lean:1776:local notation "cj" => starRingEnd ℂ
+LinearWords.lean:1825:noncomputable section
+LinearWords.lean:1831:local notation "cj" => starRingEnd ℂ
+Spectrum.lean:4:noncomputable section
+Spectrum.lean:300:set_option linter.constructorNameAsVariable false in
+Selection.lean:6:noncomputable section
+Selection.lean:12:local notation "cj" => starRingEnd ℂ
+Selection.lean:15:set_option exponentiation.threshold 33000
+Selection.lean:95:noncomputable section
+Selection.lean:101:local notation "cj" => starRingEnd ℂ
+Selection.lean:104:set_option exponentiation.threshold 33000
+Selection.lean:167:noncomputable section
+Selection.lean:173:local notation "cj" => starRingEnd ℂ
+Selection.lean:176:set_option exponentiation.threshold 33000
+Selection.lean:240:noncomputable section
+Selection.lean:246:local notation "cj" => starRingEnd ℂ
+Selection.lean:249:set_option exponentiation.threshold 33000
+Selection.lean:313:noncomputable section
+Selection.lean:319:local notation "cj" => starRingEnd ℂ
+Selection.lean:322:set_option exponentiation.threshold 33000
+Selection.lean:377:noncomputable section
+Selection.lean:383:local notation "cj" => starRingEnd ℂ
+Selection.lean:386:set_option exponentiation.threshold 33000
+Selection.lean:438:noncomputable section
+Selection.lean:444:local notation "cj" => starRingEnd ℂ
+Selection.lean:447:set_option exponentiation.threshold 33000
+Selection.lean:522:noncomputable section
+Selection.lean:528:local notation "cj" => starRingEnd ℂ
+Selection.lean:531:set_option exponentiation.threshold 33000
+Selection.lean:591:noncomputable section
+Selection.lean:597:local notation "cj" => starRingEnd ℂ
+Selection.lean:600:set_option exponentiation.threshold 33000
+Selection.lean:653:noncomputable section
+Selection.lean:659:local notation "cj" => starRingEnd ℂ
+Selection.lean:662:set_option exponentiation.threshold 33000
+Selection.lean:695:noncomputable section
+Selection.lean:701:local notation "cj" => starRingEnd ℂ
+Selection.lean:704:set_option exponentiation.threshold 33000
+Selection.lean:762:noncomputable section
+Selection.lean:768:local notation "cj" => starRingEnd ℂ
+Selection.lean:771:set_option exponentiation.threshold 33000
+Selection.lean:828:noncomputable section
+Selection.lean:834:local notation "cj" => starRingEnd ℂ
+Selection.lean:837:set_option exponentiation.threshold 33000
+Selection.lean:907:noncomputable section
+Selection.lean:913:local notation "cj" => starRingEnd ℂ
+Selection.lean:916:set_option exponentiation.threshold 33000
+Selection.lean:965:noncomputable section
+Selection.lean:971:local notation "cj" => starRingEnd ℂ
+Selection.lean:974:set_option exponentiation.threshold 33000
+Selection.lean:1013:noncomputable section
+Selection.lean:1019:local notation "cj" => starRingEnd ℂ
+Selection.lean:1022:set_option exponentiation.threshold 33000
+Projection.lean:6:noncomputable section
+Projection.lean:13:local notation "cj" => starRingEnd ℂ
+Projection.lean:60:noncomputable section
+Projection.lean:67:local notation "cj" => starRingEnd ℂ
+Projection.lean:130:noncomputable section
+Projection.lean:137:local notation "cj" => starRingEnd ℂ
+Projection.lean:213:noncomputable section
+Projection.lean:220:local notation "cj" => starRingEnd ℂ
+Projection.lean:289:noncomputable section
+Projection.lean:296:local notation "cj" => starRingEnd ℂ
+Projection.lean:360:noncomputable section
+Projection.lean:367:local notation "cj" => starRingEnd ℂ
+Projection.lean:433:noncomputable section
+Projection.lean:440:local notation "cj" => starRingEnd ℂ
+Projection.lean:508:noncomputable section
+Projection.lean:515:local notation "cj" => starRingEnd ℂ
+Projection.lean:556:noncomputable section
+Projection.lean:563:local notation "cj" => starRingEnd ℂ
+Projection.lean:631:noncomputable section
+Projection.lean:638:local notation "cj" => starRingEnd ℂ
+Projection.lean:699:noncomputable section
+Projection.lean:706:local notation "cj" => starRingEnd ℂ
+Sparse.lean:6:noncomputable section
+Sparse.lean:13:local notation "cj" => starRingEnd ℂ
+Sparse.lean:69:noncomputable section
+Sparse.lean:76:local notation "cj" => starRingEnd ℂ
+Sparse.lean:132:noncomputable section
+Sparse.lean:139:local notation "cj" => starRingEnd ℂ
+Sparse.lean:209:noncomputable section
+Sparse.lean:216:local notation "cj" => starRingEnd ℂ
+Sparse.lean:276:noncomputable section
+Sparse.lean:283:local notation "cj" => starRingEnd ℂ
+Sparse.lean:350:noncomputable section
+Sparse.lean:357:local notation "cj" => starRingEnd ℂ
+Sparse.lean:421:noncomputable section
+Sparse.lean:428:local notation "cj" => starRingEnd ℂ
+Residual.lean:6:noncomputable section
+Residual.lean:11:local notation "cj" => starRingEnd ℂ
+Residual.lean:71:noncomputable section
+Residual.lean:76:local notation "cj" => starRingEnd ℂ
+Residual.lean:136:noncomputable section
+Residual.lean:141:local notation "cj" => starRingEnd ℂ
+Residual.lean:201:noncomputable section
+Residual.lean:206:local notation "cj" => starRingEnd ℂ
+Residual.lean:267:noncomputable section
+Residual.lean:272:local notation "cj" => starRingEnd ℂ
+Residual.lean:333:noncomputable section
+Residual.lean:338:local notation "cj" => starRingEnd ℂ
+Residual.lean:398:noncomputable section
+Residual.lean:403:local notation "cj" => starRingEnd ℂ
+Untwisted.lean:6:noncomputable section
+Untwisted.lean:13:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:83:noncomputable section
+Untwisted.lean:90:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:97:    ∑ n ∈ range N, ‖partialZ N B T v (partAA B T v I p z) a n‖^2 ≤
+Untwisted.lean:105:  have he (n : ℕ) : ‖partialZ N B T v s a n‖ = ‖lineV (N*T) s w (coeffZ a) (2*v*n)‖ := by
+Untwisted.lean:140:  let z := fun n t => partialZ N B T v (partAA B T v I p t) a n
+Untwisted.lean:166:noncomputable section
+Untwisted.lean:173:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:250:noncomputable section
+Untwisted.lean:257:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:346:noncomputable section
+Untwisted.lean:353:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:421:noncomputable section
+Untwisted.lean:428:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:471:set_option maxRecDepth 8192 in
+Untwisted.lean:516:noncomputable section
+Untwisted.lean:523:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:527:set_option maxRecDepth 8192 in
+Untwisted.lean:602:noncomputable section
+Untwisted.lean:609:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:660:noncomputable section
+Untwisted.lean:667:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:671:set_option maxRecDepth 8192 in
+Untwisted.lean:707:noncomputable section
+Untwisted.lean:714:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:718:set_option maxRecDepth 8192 in
+Untwisted.lean:753:noncomputable section
+Untwisted.lean:760:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:820:noncomputable section
+Untwisted.lean:827:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:887:noncomputable section
+Untwisted.lean:894:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:900:set_option maxRecDepth 8192 in
+Untwisted.lean:919:set_option maxRecDepth 8192 in
+Untwisted.lean:945:noncomputable section
+Untwisted.lean:952:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:993:noncomputable section
+Untwisted.lean:1000:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:1062:noncomputable section
+Untwisted.lean:1069:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:1127:noncomputable section
+Untwisted.lean:1134:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:1141:set_option maxRecDepth 8192 in
+Untwisted.lean:1167:set_option maxRecDepth 8192 in
+Untwisted.lean:1200:noncomputable section
+Untwisted.lean:1207:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:1228:set_option maxRecDepth 8192 in
+Untwisted.lean:1269:noncomputable section
+Untwisted.lean:1276:local notation "cc" => starRingEnd ℂ
+Untwisted.lean:1283:set_option maxRecDepth 8192 in
+Slopes.lean:6:noncomputable section
+Slopes.lean:12:local notation "cj" => starRingEnd ℂ
+Slopes.lean:74:noncomputable section
+Slopes.lean:80:local notation "cj" => starRingEnd ℂ
+Slopes.lean:126:noncomputable section
+Slopes.lean:132:local notation "cj" => starRingEnd ℂ
+Slopes.lean:184:noncomputable section
+Slopes.lean:190:local notation "cj" => starRingEnd ℂ
+Slopes.lean:250:noncomputable section
+Slopes.lean:256:local notation "cj" => starRingEnd ℂ
+Slopes.lean:257:set_option exponentiation.threshold 1024
+Slopes.lean:321:noncomputable section
+Slopes.lean:327:local notation "cj" => starRingEnd ℂ
+Slopes.lean:328:set_option exponentiation.threshold 1024
+Slopes.lean:383:noncomputable section
+Slopes.lean:389:local notation "cj" => starRingEnd ℂ
+Slopes.lean:390:set_option exponentiation.threshold 1024
+Slopes.lean:432:noncomputable section
+Slopes.lean:438:local notation "cj" => starRingEnd ℂ
+Slopes.lean:439:set_option exponentiation.threshold 1024
+Slopes.lean:492:noncomputable section
+Slopes.lean:498:local notation "cj" => starRingEnd ℂ
+Slopes.lean:499:set_option exponentiation.threshold 1024
+Slopes.lean:573:noncomputable section
+Slopes.lean:579:local notation "cj" => starRingEnd ℂ
+Slopes.lean:580:set_option exponentiation.threshold 1024
+Slopes.lean:646:noncomputable section
+Slopes.lean:652:local notation "cj" => starRingEnd ℂ
+Slopes.lean:653:set_option exponentiation.threshold 1024
+Slopes.lean:727:noncomputable section
+Slopes.lean:733:local notation "cj" => starRingEnd ℂ
+Slopes.lean:771:def prefixAG (K : ℕ) (w : ℕ → ℝ) (n : ℕ → ℕ) (l : ℕ) :=
+Slopes.lean:774:theorem prefix_boundAG (hp : 0<H) (hu : H ≤ M) (rp : 0<R) (ha : 0≤a)
+Slopes.lean:778:    |prefixAG K w n l-l/(M:ℝ)*(∑ i ∈ range K, w i)| ≤ slotLossAG M H R a ((∑ i ∈ range K, w i)) := by
+Slopes.lean:780:  have a₁ : prefixAG K w n l ≤ l/(M:ℝ)*(∑ i ∈ range K, w i)+slotLossAG M H R a ((∑ i ∈ range K, w i)) := by
+Slopes.lean:798:  have e : prefixAG K w n l + ∑ i ∈ I, w i = (∑ i ∈ range K, w i) :=
+Slopes.lean:812:noncomputable section
+Slopes.lean:818:local notation "cj" => starRingEnd ℂ
+Slopes.lean:859:  have a := abs_le.mp (prefix_boundAC hp hu rp (by positivity) (joint_sliceAG h hp t) hm l hl)
+Slopes.lean:860:  have b : prefixAC H K x m l + (∑ i ∈ (range K).filter (fun i => l ≤ m i), fejAB H (x i)) =
+Slopes.lean:862:    simp only [prefixAC,massAC,sum_filter,← sum_add_distrib]
+Slopes.lean:882:noncomputable section
+Slopes.lean:888:local notation "cj" => starRingEnd ℂ
+Slopes.lean:902:  have z := prefix_boundAC hp hu rp he y hm l hl
+Slopes.lean:904:  have b : prefixAC 1 K (fun _ => 0) m l + (∑ i ∈ range K, bitAG m l i) = K := by
+Slopes.lean:906:    rw [prefixAC,sum_filter,← sum_add_distrib]
+Slopes.lean:937:  have u := abs_le.mp (prefix_boundAG hp hu rp ap (bit_posAG m l) slot hn k hk)
+Slopes.lean:938:  have b : prefixAG K w n k + (∑ i ∈ range K, bitAG n k i*bitAG m l i) = Z := by
+Slopes.lean:939:    unfold Z prefixAG
+Slopes.lean:964:noncomputable section
+Slopes.lean:970:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1027:noncomputable section
+Slopes.lean:1033:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1034:set_option exponentiation.threshold 1024
+Slopes.lean:1097:noncomputable section
+Slopes.lean:1103:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1143:noncomputable section
+Slopes.lean:1149:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1150:set_option exponentiation.threshold 1024
+Slopes.lean:1204:noncomputable section
+Slopes.lean:1210:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1211:set_option exponentiation.threshold 1024
+Slopes.lean:1257:noncomputable section
+Slopes.lean:1263:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1264:set_option exponentiation.threshold 1024
+Slopes.lean:1318:noncomputable section
+Slopes.lean:1324:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1325:set_option exponentiation.threshold 1024
+Slopes.lean:1385:noncomputable section
+Slopes.lean:1391:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1449:noncomputable section
+Slopes.lean:1455:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1500:noncomputable section
+Slopes.lean:1506:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1507:set_option exponentiation.threshold 1024
+Slopes.lean:1558:noncomputable section
+Slopes.lean:1564:local notation "cj" => starRingEnd ℂ
+Slopes.lean:1565:set_option exponentiation.threshold 1024
+Windows.lean:6:noncomputable section
+Windows.lean:65:noncomputable section
+Windows.lean:160:noncomputable section
+Windows.lean:253:noncomputable section
+Windows.lean:326:noncomputable section
+Windows.lean:388:noncomputable section
+Windows.lean:475:noncomputable section
+Windows.lean:560:noncomputable section
+Windows.lean:650:noncomputable section
+Windows.lean:723:noncomputable section
+Windows.lean:795:noncomputable section
+Windows.lean:854:noncomputable section
+Windows.lean:889:noncomputable section
+Windows.lean:948:noncomputable section
+Nice3.lean:4:import Mathlib.Tactic.Linarith
+Nice3.lean:5:import Mathlib.Tactic.FieldSimp
+Nice3.lean:6:import Mathlib.Tactic.Positivity
+Nice3.lean:27:instance (b : ℕ) (w : List ℕ) : Decidable (Pandigital b w) :=
+Nice3.lean:34:instance (b : ℕ) : DecidablePred (Nice b) := fun _ =>
+Nice3.lean:45:/-- ℬ = {2ᵏ : k ≥ 3, 4 ∤ k}, the powers of two that admit roots. -/
+Nice3.lean:66:instance (b e₁ e₂ : ℕ) : DecidablePred (DigitSumOK b e₁ e₂) := fun _ =>
+Nice3.lean:94:instance (b : ℕ) : DecidablePred (MiddleUsesLeftover b) := fun _ =>
+Nice3.lean:107:noncomputable def scaled (n : ℕ) : ℝ := exp n * (n.factorial : ℝ) / (n : ℝ)^n
+Nice3.lean:130:noncomputable def benchmark (b : ℕ) : ℝ :=
+Nice3.lean:196:noncomputable section
+Nice3.lean:611:noncomputable section
+Nice3.lean:686:noncomputable section
+Nice3.lean:747:noncomputable section
+Nice3.lean:821:noncomputable section
+Nice3.lean:921:noncomputable section
+Nice3.lean:984:noncomputable section
+Nice3.lean:1068:noncomputable section
+Nice3.lean:1136:noncomputable section
+Nice3.lean:1212:noncomputable section
+Nice3.lean:1272:noncomputable section
+Nice3.lean:1525:noncomputable section
+Nice3.lean:1691:theorem prefix_cost {b q a k x : ℕ} (hq : q = 2^a) (h4 : 4 ≤ q)
+Nice3.lean:1741:    exact prefix_cost hq h4 hd hb hk h
+Nice3.lean:1942:noncomputable section
+Nice3.lean:2003:noncomputable section
+Nice3.lean:2076:noncomputable section
+Nice3.lean:2156:noncomputable section
+Nice3.lean:2218:noncomputable section
+Nice3.lean:2292:noncomputable section
+Nice3.lean:2363:noncomputable section
+Nice3.lean:2416:noncomputable section
+Nice3.lean:2480:noncomputable section
+Nice3.lean:2541:noncomputable section
+Nice3.lean:2691:noncomputable section
+Nice3.lean:2774:noncomputable section
+Nice3.lean:2873:noncomputable section
+Nice3.lean:2955:noncomputable section
+Nice3.lean:3032:noncomputable section
+Nice3.lean:3132:noncomputable section
+Nice3.lean:3217:noncomputable section
+Nice3.lean:3309:noncomputable section
+Nice3.lean:3366:noncomputable section
+Nice3.lean:3419:noncomputable section
+Nice3.lean:3490:noncomputable section
+Nice3.lean:3562:noncomputable section
+Nice3.lean:3631:noncomputable section
+Nice3.lean:3701:noncomputable section
+Nice3.lean:3762:noncomputable section
+Nice3.lean:3860:noncomputable section
+Nice3.lean:3932:noncomputable section
+Nice3.lean:3995:noncomputable section
+Nice3.lean:4088:noncomputable section
+Nice3.lean:4165:noncomputable section
+Nice3.lean:4219:noncomputable section
+Nice3.lean:4222:instance (P R x : ℕ) : Decidable (edge P R x) :=
+Nice3.lean:4307:noncomputable section
+Nice3.lean:4365:noncomputable section
+Nice3.lean:4444:noncomputable section
+Nice3.lean:4577:noncomputable section
+Nice3.lean:4655:noncomputable section
+Nice3.lean:4712:noncomputable section
+Nice3.lean:4768:noncomputable section
+Nice3.lean:4818:noncomputable section
+Nice3.lean:4862:noncomputable section
+Nice3.lean:4925:noncomputable section
+Nice3.lean:4982:noncomputable section
+Nice3.lean:5037:noncomputable section
+Nice3.lean:5092:noncomputable section
+Nice3.lean:5168:noncomputable section
+Nice3.lean:5232:noncomputable section
+Nice3.lean:5282:noncomputable section
+Nice3.lean:5339:noncomputable section
+Nice3.lean:5416:noncomputable section
+Nice3.lean:5502:noncomputable section
+Nice3.lean:5573:noncomputable section
+Nice3.lean:5595:def partialPair (b t u : ℕ) (x : ℕ × ℕ) :=
+Nice3.lean:5598:theorem partial_average {b : ℕ} (hb : 0 < b) (D : Finset ℕ) (hd : D ⊆ range b)
+Nice3.lean:5600:    (∑ x ∈ lattice (b^t), pass D (v++partialPair b t u x)) =
+Nice3.lean:5603:  have ht : (∑ x ∈ lattice (b^t), test D (v++partialPair b t u x)) =
+Nice3.lean:5606:    have h : ∀ i, (∑ j ∈ range (b^t), test D (v++partialPair b t u (i,j))) =
+Nice3.lean:5619:  pass D (v++partialPair b t u (highPart (b^k) x)) -
+Nice3.lean:5626:  have h₁ := pass_bounds D (v++partialPair b t u (highPart (b^k) x))
+Nice3.lean:5631:  change -1 ≤ pass D (v++partialPair b t u (highPart (b^k) x)) - fill b (D.card-v.length) (t+u)*pass D v ∧ _
+Nice3.lean:5642:  let F := fun y => pass D (v++partialPair b t u y) - fill b (D.card-v.length) (t+u)*pass D v
+Nice3.lean:5651:  rw [sum_sub_distrib,partial_average hb D hd _ t u hu,sum_const,nsmul_eq_mul,lattice,card_product,
+Nice3.lean:5659:noncomputable section
+Nice3.lean:5739:noncomputable section
+Nice3.lean:5813:noncomputable section
+Nice3.lean:5914:noncomputable section
+Nice3.lean:5982:noncomputable section
+Nice3.lean:6061:noncomputable section
+Nice3.lean:6106:noncomputable section
+Nice3.lean:6122:def prefixGuard (b j k l t : ℕ) (H : ℕ → ℕ → Finset ℕ) (n : ℕ) :=
+Nice3.lean:6125:theorem prefix_cuts (b j k l t : ℕ) (H : ℕ → ℕ → Finset ℕ) (M : ℕ) :
+Nice3.lean:6126:    (cutList (prefixGuard b j k l t H) M).card ≤ M^2/b^j + M^3/b^k + 2 := by
+Nice3.lean:6158:noncomputable section
+Nice3.lean:6170:    |∑ n ∈ range M, jointAt b r u v c (lowerGuard b r A) n (prefixGuard b j k l t H n)| ≤
+Nice3.lean:6186:  exact mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (prefix_cuts _ _ _ _ _ _ _)) (by norm_num)
+Nice3.lean:6193:noncomputable section
+Nice3.lean:6237:noncomputable section
+Nice3.lean:6244:    |∑ n ∈ range (b^L), jointAt b r u v c (lowerGuard b r A) n (prefixGuard b j k l t H n)| ≤
+Nice3.lean:6273:noncomputable section
+Nice3.lean:6318:noncomputable section
+Nice3.lean:6359:noncomputable section
+Nice3.lean:6562:    |∑ n ∈ range M, jointAt b r u v c (lowerGuard b r A) n (prefixGuard b j k l t H n)| ≤
+Nice3.lean:6578:  exact mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (prefix_cuts _ _ _ _ _ _ _)) (by norm_num)
+Nice3.lean:6584:    |∑ n ∈ range (b^L), jointAt b r u v c (lowerGuard b r A) n (prefixGuard b j k l t H n)| ≤
+Nice3.lean:6613:noncomputable section
+Nice3.lean:6644:noncomputable section
+Nice3.lean:6650:theorem partial_layout {b : ℕ} (hb : 0 < b) (r k t v n : ℕ) (hv : v ≤ t) :
+Nice3.lean:6651:    (partialPair b (r+k+t) (r+k+v) (n^2,n^3)).Perm
+Nice3.lean:6652:      (lowWord b (r+k) n ++ partialPair b t v
+Nice3.lean:6654:  simp only [partialPair,highPart,offsets,lowWord,paired,pow_add b k t,
+Nice3.lean:6673:noncomputable section
+Nice3.lean:6682:    pass D (w ++ partialPair b (i+8*u) (i+v) (n^2,n^3)) -
+Nice3.lean:6687:  let q := partialPair b (8*u) v (highPart (b^(8*u)) (offsets (b^r) (b^(8*u+8*u)) n))
+Nice3.lean:6701:  have h' := List.Perm.append_left w (partial_layout hb r (8*u) (8*u) v n hv)
+Nice3.lean:6711:noncomputable section
+Nice3.lean:6732:    pass S.D (S.upper n ++ partialPair S.b i j (n^2,n^3)) else 0
+Nice3.lean:6741:      (prefixGuard S.b S.j S.k S.l S.t S.labels n) =
+Nice3.lean:6744:  dsimp only [Cross.jointAt,prefixGuard,success]
+Nice3.lean:6768:noncomputable section
+Nice3.lean:6806:noncomputable section
+Nice3.lean:6849:noncomputable section
+Nice3.lean:6908:noncomputable section
+Nice3.lean:6919:  H := fun x y => partialPair b (s₂-(L+g-v)) (s₃-(2*L+g)) (x,y)
+Nice3.lean:6921:  len := by intros;simp [partialPair,lowDigits]
+Nice3.lean:6952:noncomputable section
+Nice3.lean:7000:noncomputable section
+Nice3.lean:7047:noncomputable section
+Nice3.lean:7089:noncomputable section
+Nice3.lean:7155:noncomputable section
+Nice3.lean:7211:noncomputable section
+Nice3.lean:7251:noncomputable section
+Nice3.lean:7292:noncomputable section
+Nice3.lean:7341:noncomputable section
+Nice3.lean:7394:noncomputable section
+Nice3.lean:7456:noncomputable section
+Nice3.lean:7485:noncomputable section
+Nice3.lean:7533:noncomputable section
+Nice3.lean:7576:noncomputable section
+Nice3.lean:7636:noncomputable section
+Nice3.lean:7696:noncomputable section
+Nice3.lean:7748:noncomputable section
+Nice3.lean:7789:noncomputable section
+Nice3.lean:7848:noncomputable section
+Nice3.lean:7853:theorem prefix_cancel {k : ℕ} (hk : k < S.K) (n : ℕ) :
+Nice3.lean:7875:  have h := S.prefix_cancel hk (y+n)
+Nice3.lean:7879:  have h' := S.prefix_cancel hk y
+Nice3.lean:7908:noncomputable section
+Nice3.lean:7958:noncomputable section
+Nice3.lean:8038:noncomputable section
+Nice3.lean:8118:noncomputable section
+Nice3.lean:8174:noncomputable section
+Nice3.lean:8232:noncomputable section
+Nice3.lean:8300:noncomputable section
+Nice3.lean:8341:noncomputable section
+Nice3.lean:8383:noncomputable section
+Nice3.lean:8437:noncomputable section
+Nice3.lean:8511:noncomputable section
+Nice3.lean:8576:noncomputable section
+Nice3.lean:8617:noncomputable section
+Nice3.lean:8674:noncomputable section
+Nice3.lean:8734:noncomputable section
+Nice3.lean:8765:  let g := fun z => pass D (v++partialPair b t t z)-fill b (D.card-v.length) (2*t)*pass D v
+Nice3.lean:8774:    rw [sum_sub_distrib,partial_average hb D hd v t t le_rfl,sum_const,nsmul_eq_mul,
+Nice3.lean:8783:  simp only [headFluct,highPart,h₁,h₃,g,v,paired,partialPair,h₂,h₄]
+Nice3.lean:8791:noncomputable section
+Nice3.lean:8829:noncomputable section
+Nice3.lean:8890:noncomputable section
+Nice3.lean:8973:noncomputable section
+Nice3.lean:9018:noncomputable section
+Nice3.lean:9080:noncomputable section
+Nice3.lean:9118:noncomputable section
+Nice3.lean:9161:noncomputable section
+Nice3.lean:9212:noncomputable section
+Nice3.lean:9261:noncomputable section
+Nice3.lean:9269:theorem prefix_survival (h : s.Regular) {D : Finset ℕ} (hd : D ⊆ range s.b)
+Nice3.lean:9300:noncomputable section
+Nice3.lean:9381:noncomputable section
+Nice3.lean:9430:noncomputable section
+Nice3.lean:9505:noncomputable section
+Nice3.lean:9583:noncomputable section
+Nice3.lean:9644:noncomputable section
+Nice3.lean:9687:noncomputable section
+Nice3.lean:9720:noncomputable section
+Nice3.lean:9808:noncomputable section
+Nice3.lean:9857:noncomputable section
+Nice3.lean:9915:noncomputable section
+Nice3.lean:9969:  have he := g.prefix_survival hg (show D ⊆ range g.b by rwa [hb]) s.weights r s.p
+Nice3.lean:9984:noncomputable section
+Nice3.lean:9985:set_option maxRecDepth 4096 in
+Nice3.lean:10041:noncomputable section
+Nice3.lean:10078:set_option maxRecDepth 4096 in
+Nice3.lean:10107:noncomputable section
+Nice3.lean:10161:noncomputable section
+Nice3.lean:10189:set_option maxRecDepth 4096 in
+Nice3.lean:10223:noncomputable section
+Nice3.lean:10229:theorem prefix_count {s : RootMesh} (h : g.matchRoot s) {d : ℕ} (hd : d ≤ 32*g.u) :
+Nice3.lean:10277:noncomputable section
+Nice3.lean:10310:    (Nat.cast_nonneg (α:=ℝ) (s.indexSum d 0))).trans (g.prefix_count h hd)
+Nice3.lean:10342:noncomputable section
+Nice3.lean:10401:noncomputable section
+Nice3.lean:10453:noncomputable section
+Nice3.lean:10482:def prefixRatio (b s₂ s₃ step off l t : ℕ) (D : Finset ℕ) (d : ℕ) :=
+Nice3.lean:10490:      prefixRatio s.b (s.a+r) (s.c+r) s.step s.off l t D (r+d)| ≤
+Nice3.lean:10497:  simp only [integerRatio,exactMass,prefixRatio,hi]
+Nice3.lean:10509:noncomputable section
+Nice3.lean:10538:    let F := prefixRatio s.b (s.a+g.depth) (s.c+g.depth) s.step s.off l t D
+Nice3.lean:10542:      prefixRatio s.b (s.a+g.depth) (s.c+g.depth) s.step s.off l t D (g.depth+d)| ≤
+Nice3.lean:10573:noncomputable section
+Nice3.lean:10598:def law := prefixRatio B.b B.s₂ B.s₃ B.step B.off B.l (B.n+1)
+Nice3.lean:10643:noncomputable section
+Nice3.lean:10706:noncomputable section
+Nice3.lean:10769:noncomputable section
+Nice3.lean:10820:noncomputable section
+Nice3.lean:10874:noncomputable section
+Nice3.lean:10955:noncomputable section
+Nice3.lean:11036:noncomputable section
+Nice3.lean:11072:noncomputable section
+Nice3.lean:11116:noncomputable section
+Nice3.lean:11169:noncomputable section
+Nice3.lean:11233:noncomputable section
+Nice3.lean:11261:      prefixRatio s.b (s.a+g.depth) (s.c+g.depth) s.step s.off l t D g.keptDepth| ≤
+Nice3.lean:11284:noncomputable section
+Nice3.lean:11366:noncomputable section
+Nice3.lean:11432:noncomputable section
+Nice3.lean:11489:noncomputable section
+Nice3.lean:11528:noncomputable section
+Nice3.lean:11535:def heads (d e f i : ℕ) := partialPair B.b (d-e) (d-f) (B.pair d e f i)
+Nice3.lean:11606:noncomputable section
+Nice3.lean:11638:  simp only [heads,partialPair,lowDigits,List.length_append,List.length_map,List.length_range]
+Nice3.lean:11669:noncomputable section
+Nice3.lean:11731:noncomputable section
+Nice3.lean:11737:  simp only [splitLaw,splitRatio,law,prefixRatio,rootPrefix,paired,Nat.sub_zero]
+Nice3.lean:11786:noncomputable section
+Nice3.lean:11820:noncomputable section
+Nice3.lean:11864:noncomputable section
+Nice3.lean:11893:    let F := fun n => pass S.D (S.upper n ++ partialPair B.b k k (n^2,n^3))
+Nice3.lean:11913:noncomputable section
+Nice3.lean:11964:noncomputable section
+Nice3.lean:12023:noncomputable section
+Nice3.lean:12072:noncomputable section
+Nice3.lean:12112:noncomputable section
+Nice3.lean:12162:noncomputable section
+Nice3.lean:12330:noncomputable section
+Nice3.lean:12390:noncomputable section
+Nice3.lean:12447:noncomputable section
+Nice3.lean:12503:noncomputable section
+Nice3.lean:12630:noncomputable section
+Nice3.lean:12637:  simp only [heads,partialPair,pair,Nat.sub_zero,lowDigits,two_mul,List.range_add,
+Nice3.lean:12689:noncomputable section
+Nice3.lean:12761:noncomputable section
+Nice3.lean:12812:noncomputable section
+Nice3.lean:12857:noncomputable section
+Nice3.lean:12944:noncomputable section
+Nice3.lean:12998:noncomputable section
+Nice3.lean:13072:noncomputable section
+Nice3.lean:13129:#print axioms Niceness.C3.scaled_step
+Nice3.lean:13130:#print axioms Niceness.C3.scaled_mono
+Nice3.lean:13131:#print axioms Niceness.C3.benchmark_lower
+Nice3.lean:13132:#print axioms Niceness.C3.rate
+Nice3.lean:13133:#print axioms Niceness.C3.blend_bound
+Nice3.lean:13134:#print axioms Niceness.C3.factorization
+Nice3.lean:13135:#print axioms Niceness.C3.mask_eq
+Nice3.lean:13136:#print axioms Niceness.C3.count_eq
+Nice3.lean:13137:#print axioms Niceness.C3.mask_bound
+Nice3.lean:13138:#print axioms Niceness.C3.conj3_of_estimates
+Nice3.lean:13139:#print axioms Niceness.C3.transfer
+Nice3.lean:13140:#print axioms Niceness.C3.conj3_of_comparison
+Nice3.lean:13141:#print axioms Niceness.C3.digits_short
+Nice3.lean:13142:#print axioms Niceness.C3.lengths
+Nice3.lean:13143:#print axioms Niceness.C3.outer_range
+Nice3.lean:13144:#print axioms Niceness.C3.exterior_split
+Nice3.lean:13145:#print axioms Niceness.C3.exterior_lengths
+Nice3.lean:13146:#print axioms Niceness.C3.exterior_valid
+Nice3.lean:13147:#print axioms Niceness.C3.unused_card
+Nice3.lean:13148:#print axioms Niceness.C3.leftover_size
+Nice3.lean:13149:#print axioms Niceness.C3.total_words
+Nice3.lean:13150:#print axioms Niceness.C3.test_cons
+Nice3.lean:13151:#print axioms Niceness.C3.zero_words
+Nice3.lean:13152:#print axioms Niceness.C3.count_words
+Nice3.lean:13153:#print axioms Niceness.C3.test_unused
+Nice3.lean:13154:#print axioms Niceness.C3.cube_perm
+Nice3.lean:13155:#print axioms Niceness.C3.square_perm
+Nice3.lean:13156:#print axioms Niceness.C3.split_valid
+Nice3.lean:13157:#print axioms Niceness.C3.window_counts
+Nice3.lean:13158:#print axioms Niceness.C3.fill_nonneg
+Nice3.lean:13159:#print axioms Niceness.C3.fill_le_one
+Nice3.lean:13160:#print axioms Niceness.C3.join_desc
+Nice3.lean:13161:#print axioms Niceness.C3.join_fill
+Nice3.lean:13162:#print axioms Niceness.C3.exterior_eq
+Nice3.lean:13163:#print axioms Niceness.C3.telescope
+Nice3.lean:13164:#print axioms Niceness.C3.exterior_lower
+Nice3.lean:13165:#print axioms Niceness.C3.inclusion_step
+Nice3.lean:13166:#print axioms Niceness.C3.exclusion_telescope
+Nice3.lean:13167:#print axioms Niceness.C3.projected_bounds
+Nice3.lean:13168:#print axioms Niceness.C3.projection_sum
+Nice3.lean:13169:#print axioms Niceness.C3.small_error
+Nice3.lean:13170:#print axioms Niceness.C3.combine_counts
+Nice3.lean:13171:#print axioms Niceness.C3.stage_identity
+Nice3.lean:13172:#print axioms Niceness.C3.stage_limits
+Nice3.lean:13173:#print axioms Niceness.C3.counts_nested
+Nice3.lean:13174:#print axioms Niceness.C3.comparison_lower
+Nice3.lean:13175:#print axioms Niceness.C3.exterior_count
+Nice3.lean:13176:#print axioms Niceness.C3.typical_count
+Nice3.lean:13177:#print axioms Niceness.C3.projection_deviation
+Nice3.lean:13178:#print axioms Niceness.C3.sum_deviation
+Nice3.lean:13179:#print axioms Niceness.C3.discarded_bound
+Nice3.lean:13180:#print axioms Niceness.C3.propagate_error
+Nice3.lean:13181:#print axioms Niceness.C3.square_deviation
+Nice3.lean:13182:#print axioms Niceness.C3.relative_algebra
+Nice3.lean:13183:#print axioms Niceness.C3.exterior_deviation
+Nice3.lean:13184:#print axioms Niceness.C3.avoided_fill
+Nice3.lean:13185:#print axioms Niceness.C3.inclusion_nonneg
+Nice3.lean:13186:#print axioms Niceness.C3.inclusion_from_counts
+Nice3.lean:13187:#print axioms Niceness.C3.guard_inclusion
+Nice3.lean:13188:#print axioms Niceness.C3.final_inclusion
+Nice3.lean:13189:#print axioms Niceness.C3.inclusion_power
+Nice3.lean:13190:#print axioms Niceness.C3.alphabet_expand
+Nice3.lean:13191:#print axioms Niceness.C3.alphabet_product
+Nice3.lean:13192:#print axioms Niceness.C3.product_exp
+Nice3.lean:13193:#print axioms Niceness.C3.exponential_moment
+Nice3.lean:13194:#print axioms Niceness.C3.exp_tail
+Nice3.lean:13195:#print axioms Niceness.C3.finite_union
+Nice3.lean:13196:#print axioms Niceness.C3.single_tail
+Nice3.lean:13197:#print axioms Niceness.C3.grid_exterior
+Nice3.lean:13198:#print axioms Niceness.C3.centered_test
+Nice3.lean:13199:#print axioms Niceness.C3.ExteriorData.lower
+Nice3.lean:13200:#print axioms Niceness.C3.conj3_of_windows
+Nice3.lean:13201:#print axioms Niceness.C3.avoided_stages
+Nice3.lean:13202:#print axioms Niceness.C3.avoided_lower
+Nice3.lean:13203:#print axioms Niceness.C3.avoided_upper
+Nice3.lean:13204:#print axioms Niceness.C3.fill_large
+Nice3.lean:13205:#print axioms Niceness.C3.avoided_error
+Nice3.lean:13206:#print axioms Niceness.C3.dyadic_split
+Nice3.lean:13207:#print axioms Niceness.C3.dyadic_three
+Nice3.lean:13208:#print axioms Niceness.C3.units_separate
+Nice3.lean:13209:#print axioms Niceness.C3.affine_injective
+Nice3.lean:13210:#print axioms Niceness.C3.square_lift
+Nice3.lean:13211:#print axioms Niceness.C3.cube_lift
+Nice3.lean:13212:#print axioms Niceness.C3.regular_lift
+Nice3.lean:13213:#print axioms Niceness.C3.block_slopes
+Nice3.lean:13214:#print axioms Niceness.C3.count_or
+Nice3.lean:13215:#print axioms Niceness.C3.count_three
+Nice3.lean:13216:#print axioms Niceness.C3.filter_injective
+Nice3.lean:13217:#print axioms Niceness.C3.step_cost
+Nice3.lean:13218:#print axioms Niceness.C3.regular_cost
+Nice3.lean:13219:#print axioms Niceness.C3.range_blocks
+Nice3.lean:13220:#print axioms Niceness.C3.failures_sum
+Nice3.lean:13221:#print axioms Niceness.C3.failures_blocks
+Nice3.lean:13222:#print axioms Niceness.C3.block_bound
+Nice3.lean:13223:#print axioms Niceness.C3.bottom_length
+Nice3.lean:13224:#print axioms Niceness.C3.bottom_perm
+Nice3.lean:13225:#print axioms Niceness.C3.digit_shift
+Nice3.lean:13226:#print axioms Niceness.C3.bottom_shift
+Nice3.lean:13227:#print axioms Niceness.C3.first_cost
+Nice3.lean:13228:#print axioms Niceness.C3.prefix_cost
+Nice3.lean:13229:#print axioms Niceness.C3.failures_columns
+Nice3.lean:13230:#print axioms Niceness.C3.low_step
+Nice3.lean:13231:#print axioms Niceness.C3.low_clear
+Nice3.lean:13232:#print axioms Niceness.C3.failures_mono
+Nice3.lean:13233:#print axioms Niceness.C3.low_collisions
+Nice3.lean:13234:#print axioms Niceness.C3.family_low
+Nice3.lean:13235:#print axioms Niceness.C3.sign_count
+Nice3.lean:13236:#print axioms Niceness.C3.split_test
+Nice3.lean:13237:#print axioms Niceness.C3.sign_sum
+Nice3.lean:13238:#print axioms Niceness.C3.word_add
+Nice3.lean:13239:#print axioms Niceness.C3.word_scale
+Nice3.lean:13240:#print axioms Niceness.C3.word_exchange
+Nice3.lean:13241:#print axioms Niceness.C3.append_count
+Nice3.lean:13242:#print axioms Niceness.C3.refresh_sum
+Nice3.lean:13243:#print axioms Niceness.C3.sign_identity
+Nice3.lean:13244:#print axioms Niceness.C3.signed_transfer
+Nice3.lean:13245:#print axioms Niceness.C3.fill_positive
+Nice3.lean:13246:#print axioms Niceness.C3.fill_floor
+Nice3.lean:13247:#print axioms Niceness.C3.normalize_step
+Nice3.lean:13248:#print axioms Niceness.C3.normalized_transfer
+Nice3.lean:13249:#print axioms Niceness.C3.descent
+Nice3.lean:13250:#print axioms Niceness.C3.secant
+Nice3.lean:13251:#print axioms Niceness.C3.small_slope
+Nice3.lean:13252:#print axioms Niceness.C3.spaced_count
+Nice3.lean:13253:#print axioms Niceness.C3.near_count
+Nice3.lean:13254:#print axioms Niceness.C3.near_union
+Nice3.lean:13255:#print axioms Niceness.C3.phase_bound
+Nice3.lean:13256:#print axioms Niceness.C3.leading_count
+Nice3.lean:13257:#print axioms Niceness.C3.digit_interval
+Nice3.lean:13258:#print axioms Niceness.C3.read_phase
+Nice3.lean:13259:#print axioms Niceness.C3.pair_phase
+Nice3.lean:13260:#print axioms Niceness.C3.forbidden_phase
+Nice3.lean:13261:#print axioms Niceness.C3.phase_rate
+Nice3.lean:13262:#print axioms Niceness.C3.head_event
+Nice3.lean:13263:#print axioms Niceness.C3.head_start
+Nice3.lean:13264:#print axioms Niceness.C3.joint_start_loss
+Nice3.lean:13265:#print axioms Niceness.C3.seed_lower
+Nice3.lean:13266:#print axioms Niceness.C3.opening_from_start
+Nice3.lean:13267:#print axioms Niceness.C3.avoidance_from_start
+Nice3.lean:13268:#print axioms Niceness.C3.short_mod
+Nice3.lean:13269:#print axioms Niceness.C3.mode_block
+Nice3.lean:13270:#print axioms Niceness.C3.primitive_modes
+Nice3.lean:13271:#print axioms Niceness.C3.root_order
+Nice3.lean:13272:#print axioms Niceness.C3.root_unit
+Nice3.lean:13273:#print axioms Niceness.C3.root_period
+Nice3.lean:13274:#print axioms Niceness.C3.root_distinct
+Nice3.lean:13275:#print axioms Niceness.C3.root_filter
+Nice3.lean:13276:#print axioms Niceness.C3.root_orthogonal
+Nice3.lean:13277:#print axioms Niceness.C3.wave_orthogonal
+Nice3.lean:13278:#print axioms Niceness.C3.grid_parseval
+Nice3.lean:13279:#print axioms Niceness.C3.grid_inversion
+Nice3.lean:13280:#print axioms Niceness.C3.mode_reduction
+Nice3.lean:13281:#print axioms Niceness.C3.active_count
+Nice3.lean:13282:#print axioms Niceness.C3.wave_move
+Nice3.lean:13283:#print axioms Niceness.C3.line_projection
+Nice3.lean:13284:#print axioms Niceness.C3.coarse_wave
+Nice3.lean:13285:#print axioms Niceness.C3.coarse_zero
+Nice3.lean:13286:#print axioms Niceness.C3.mode_energy
+Nice3.lean:13287:#print axioms Niceness.C3.low_grid_mixing
+Nice3.lean:13288:#print axioms Niceness.C3.actual_line
+Nice3.lean:13289:#print axioms Niceness.C3.mean_unit
+Nice3.lean:13290:#print axioms Niceness.C3.shift_loss
+Nice3.lean:13291:#print axioms Niceness.C3.residue_average
+Nice3.lean:13292:#print axioms Niceness.C3.offset_replacement
+Nice3.lean:13293:#print axioms Niceness.C3.offset_tv
+Nice3.lean:13294:#print axioms Niceness.C3.uniform_energy
+Nice3.lean:13295:#print axioms Niceness.C3.actual_mixing
+Nice3.lean:13296:#print axioms Niceness.C3.weighted_mixing
+Nice3.lean:13297:#print axioms Niceness.C3.complete_shift
+Nice3.lean:13298:#print axioms Niceness.C3.resonant_size
+Nice3.lean:13299:#print axioms Niceness.C3.chirp_period
+Nice3.lean:13300:#print axioms Niceness.C3.chirp_diff
+Nice3.lean:13301:#print axioms Niceness.C3.quadratic_energy
+Nice3.lean:13302:#print axioms Niceness.C3.root_scale
+Nice3.lean:13303:#print axioms Niceness.C3.offset_phase
+Nice3.lean:13304:#print axioms Niceness.C3.offset_correlation
+Nice3.lean:13305:#print axioms Niceness.C3.linear_vanish
+Nice3.lean:13306:#print axioms Niceness.C3.offset_linear
+Nice3.lean:13307:#print axioms Niceness.C3.pair_energy
+Nice3.lean:13308:#print axioms Niceness.C3.offset_unit
+Nice3.lean:13309:#print axioms Niceness.C3.offset_energy
+Nice3.lean:13310:#print axioms Niceness.C3.gcd_product
+Nice3.lean:13311:#print axioms Niceness.C3.multiples_count
+Nice3.lean:13312:#print axioms Niceness.C3.gcd_sum
+Nice3.lean:13313:#print axioms Niceness.C3.root_gcd_bound
+Nice3.lean:13314:#print axioms Niceness.C3.gcd_sum_real
+Nice3.lean:13315:#print axioms Niceness.C3.wave_bound
+Nice3.lean:13316:#print axioms Niceness.C3.band_energy
+Nice3.lean:13317:#print axioms Niceness.C3.linear_energy
+Nice3.lean:13318:#print axioms Niceness.C3.dyadic_divisors
+Nice3.lean:13319:#print axioms Niceness.C3.reverse_gcd
+Nice3.lean:13320:#print axioms Niceness.C3.reverse_energy
+Nice3.lean:13321:#print axioms Niceness.C3.negative_linear
+Nice3.lean:13322:#print axioms Niceness.C3.excess_eq
+Nice3.lean:13323:#print axioms Niceness.C3.test_energy
+Nice3.lean:13324:#print axioms Niceness.C3.sum_sqrt_bound
+Nice3.lean:13325:#print axioms Niceness.C3.smoothed_tv
+Nice3.lean:13326:#print axioms Niceness.C3.reduced_low_mixing
+Nice3.lean:13327:#print axioms Niceness.C3.union_weight
+Nice3.lean:13328:#print axioms Niceness.C3.signed_sum
+Nice3.lean:13329:#print axioms Niceness.C3.rectangle_energy
+Nice3.lean:13330:#print axioms Niceness.C3.dyadic_transfer_bound
+Nice3.lean:13331:#print axioms Niceness.C3.sine_quarter
+Nice3.lean:13332:#print axioms Niceness.C3.root_norm
+Nice3.lean:13333:#print axioms Niceness.C3.chord
+Nice3.lean:13334:#print axioms Niceness.C3.fejer_decay
+Nice3.lean:13335:#print axioms Niceness.C3.gap_pos
+Nice3.lean:13336:#print axioms Niceness.C3.gap_total
+Nice3.lean:13337:#print axioms Niceness.C3.gap_decay
+Nice3.lean:13338:#print axioms Niceness.C3.fejer_tail
+Nice3.lean:13339:#print axioms Niceness.C3.raw_spectrum
+Nice3.lean:13340:#print axioms Niceness.C3.kernel_pos
+Nice3.lean:13341:#print axioms Niceness.C3.kernel_sum
+Nice3.lean:13342:#print axioms Niceness.C3.off_band
+Nice3.lean:13343:#print axioms Niceness.C3.symbol_bound
+Nice3.lean:13344:#print axioms Niceness.C3.wave_shift
+Nice3.lean:13345:#print axioms Niceness.C3.smooth_formula
+Nice3.lean:13346:#print axioms Niceness.C3.band_inside
+Nice3.lean:13347:#print axioms Niceness.C3.rectangle_inside
+Nice3.lean:13348:#print axioms Niceness.C3.tapered_zero
+Nice3.lean:13349:#print axioms Niceness.C3.tapered_bound
+Nice3.lean:13350:#print axioms Niceness.C3.smooth_band
+Nice3.lean:13351:#print axioms Niceness.C3.padded_bounds
+Nice3.lean:13352:#print axioms Niceness.C3.stay_cell
+Nice3.lean:13353:#print axioms Niceness.C3.inner_cover
+Nice3.lean:13354:#print axioms Niceness.C3.real_blocks
+Nice3.lean:13355:#print axioms Niceness.C3.edge_count
+Nice3.lean:13356:#print axioms Niceness.C3.edge_mass
+Nice3.lean:13357:#print axioms Niceness.C3.coarse_total
+Nice3.lean:13358:#print axioms Niceness.C3.coarse_pairs
+Nice3.lean:13359:#print axioms Niceness.C3.pad_mass
+Nice3.lean:13360:#print axioms Niceness.C3.far_pos
+Nice3.lean:13361:#print axioms Niceness.C3.far_budget
+Nice3.lean:13362:#print axioms Niceness.C3.smoothed_cover
+Nice3.lean:13363:#print axioms Niceness.C3.fejer_majorants
+Nice3.lean:13364:#print axioms Niceness.C3.fejer_tv
+Nice3.lean:13365:#print axioms Niceness.C3.low_pair_bound
+Nice3.lean:13366:#print axioms Niceness.C3.low_reduce
+Nice3.lean:13367:#print axioms Niceness.C3.low_cat
+Nice3.lean:13368:#print axioms Niceness.C3.pair_len
+Nice3.lean:13369:#print axioms Niceness.C3.pair_cat
+Nice3.lean:13370:#print axioms Niceness.C3.pass_perm
+Nice3.lean:13371:#print axioms Niceness.C3.digit_enumerate
+Nice3.lean:13372:#print axioms Niceness.C3.pair_average
+Nice3.lean:13373:#print axioms Niceness.C3.fiber_sum
+Nice3.lean:13374:#print axioms Niceness.C3.pass_bounds
+Nice3.lean:13375:#print axioms Niceness.C3.fluct_bound
+Nice3.lean:13376:#print axioms Niceness.C3.fluct_centered
+Nice3.lean:13377:#print axioms Niceness.C3.pair_reduce
+Nice3.lean:13378:#print axioms Niceness.C3.low_layout
+Nice3.lean:13379:#print axioms Niceness.C3.low_period
+Nice3.lean:13380:#print axioms Niceness.C3.repeat_low
+Nice3.lean:13381:#print axioms Niceness.C3.block_sum
+Nice3.lean:13382:#print axioms Niceness.C3.low_word_mix
+Nice3.lean:13383:#print axioms Niceness.C3.low_step_bound
+Nice3.lean:13384:#print axioms Niceness.C3.cap_algebra
+Nice3.lean:13385:#print axioms Niceness.C3.cap_rate
+Nice3.lean:13386:#print axioms Niceness.C3.pad_rate
+Nice3.lean:13387:#print axioms Niceness.C3.cost_square
+Nice3.lean:13388:#print axioms Niceness.C3.absorb_signs
+Nice3.lean:13389:#print axioms Niceness.C3.rate_step
+Nice3.lean:13390:#print axioms Niceness.C3.tau_linear
+Nice3.lean:13391:#print axioms Niceness.C3.block_divisors
+Nice3.lean:13392:#print axioms Niceness.C3.block_step
+Nice3.lean:13393:#print axioms Niceness.C3.low_adjacent
+Nice3.lean:13394:#print axioms Niceness.C3.low_survival
+Nice3.lean:13395:#print axioms Niceness.C3.lowCount_error
+Nice3.lean:13396:#print axioms Niceness.C3.speed_shift
+Nice3.lean:13397:#print axioms Niceness.C3.speed_multiplicity
+Nice3.lean:13398:#print axioms Niceness.C3.scalar_parseval
+Nice3.lean:13399:#print axioms Niceness.C3.complex_cauchy
+Nice3.lean:13400:#print axioms Niceness.C3.poly_energy
+Nice3.lean:13401:#print axioms Niceness.C3.slope_energy
+Nice3.lean:13402:#print axioms Niceness.C3.moving_identity
+Nice3.lean:13403:#print axioms Niceness.C3.varying_mode
+Nice3.lean:13404:#print axioms Niceness.C3.varying_grid
+Nice3.lean:13405:#print axioms Niceness.C3.progression_multiplicity
+Nice3.lean:13406:#print axioms Niceness.C3.moving_energy_bound
+Nice3.lean:13407:#print axioms Niceness.C3.progression_energy
+Nice3.lean:13408:#print axioms Niceness.C3.prog_unit
+Nice3.lean:13409:#print axioms Niceness.C3.prog_square
+Nice3.lean:13410:#print axioms Niceness.C3.select_grid
+Nice3.lean:13411:#print axioms Niceness.C3.progressions_max
+Nice3.lean:13412:#print axioms Niceness.C3.grouped_grid
+Nice3.lean:13413:#print axioms Niceness.C3.empirical_grid
+Nice3.lean:13414:#print axioms Niceness.C3.selected_progressions
+Nice3.lean:13415:#print axioms Niceness.C3.translated_pair
+Nice3.lean:13416:#print axioms Niceness.C3.joint_numeric
+Nice3.lean:13417:#print axioms Niceness.C3.joint_transfer
+Nice3.lean:13418:#print axioms Niceness.C3.word_join
+Nice3.lean:13419:#print axioms Niceness.C3.short_words
+Nice3.lean:13420:#print axioms Niceness.C3.partial_average
+Nice3.lean:13421:#print axioms Niceness.C3.uneven_bound
+Nice3.lean:13422:#print axioms Niceness.C3.uneven_centered
+Nice3.lean:13423:#print axioms Niceness.C3.inventory_budget
+Nice3.lean:13424:#print axioms Niceness.C3.wide_divisors
+Nice3.lean:13425:#print axioms Niceness.C3.joint_digits
+Nice3.lean:13426:#print axioms Niceness.C3.prog_iff
+Nice3.lean:13427:#print axioms Niceness.C3.prog_size
+Nice3.lean:13428:#print axioms Niceness.C3.prog_sum
+Nice3.lean:13429:#print axioms Niceness.C3.class_iff
+Nice3.lean:13430:#print axioms Niceness.C3.finite_codes
+Nice3.lean:13431:#print axioms Niceness.C3.history_identity
+Nice3.lean:13432:#print axioms Niceness.C3.history_estimate
+Nice3.lean:13433:#print axioms Niceness.C3.cut_count
+Nice3.lean:13434:#print axioms Niceness.C3.away_constant
+Nice3.lean:13435:#print axioms Niceness.C3.translated_cost
+Nice3.lean:13436:#print axioms Niceness.C3.compare_sums
+Nice3.lean:13437:#print axioms Niceness.C3.joint_unit
+Nice3.lean:13438:#print axioms Niceness.C3.freeze_cost
+Nice3.lean:13439:#print axioms Niceness.C3.frozen_sum
+Nice3.lean:13440:#print axioms Niceness.C3.unfrozen_estimate
+Nice3.lean:13441:#print axioms Niceness.C3.count_transitions
+Nice3.lean:13442:#print axioms Niceness.C3.prefix_cuts
+Nice3.lean:13443:#print axioms Niceness.C3.guarded_transfer
+Nice3.lean:13444:#print axioms Niceness.C3.guard_size
+Nice3.lean:13445:#print axioms Niceness.C3.guard_error
+Nice3.lean:13446:#print axioms Niceness.C3.joint_step
+Nice3.lean:13447:#print axioms Niceness.C3.pass_nilset
+Nice3.lean:13448:#print axioms Niceness.C3.pass_split
+Nice3.lean:13449:#print axioms Niceness.C3.conditional_pass
+Nice3.lean:13450:#print axioms Niceness.C3.rest_empty
+Nice3.lean:13451:#print axioms Niceness.C3.rest_append
+Nice3.lean:13452:#print axioms Niceness.C3.bottom_range
+Nice3.lean:13453:#print axioms Niceness.C3.Cross.combine_sub
+Nice3.lean:13454:#print axioms Niceness.C3.Cross.history_identity
+Nice3.lean:13455:#print axioms Niceness.C3.Cross.history_estimate
+Nice3.lean:13456:#print axioms Niceness.C3.Cross.joint_unit
+Nice3.lean:13457:#print axioms Niceness.C3.Cross.freeze_cost
+Nice3.lean:13458:#print axioms Niceness.C3.Cross.frozen_sum
+Nice3.lean:13459:#print axioms Niceness.C3.Cross.unfrozen_estimate
+Nice3.lean:13460:#print axioms Niceness.C3.Cross.guarded_transfer
+Nice3.lean:13461:#print axioms Niceness.C3.Cross.joint_step
+Nice3.lean:13462:#print axioms Niceness.C3.cross_rest
+Nice3.lean:13463:#print axioms Niceness.C3.low_shorten
+Nice3.lean:13464:#print axioms Niceness.C3.partial_layout
+Nice3.lean:13465:#print axioms Niceness.C3.layout_kept
+Nice3.lean:13466:#print axioms Niceness.C3.joint_identity
+Nice3.lean:13467:#print axioms Niceness.C3.Sieve.local_step
+Nice3.lean:13468:#print axioms Niceness.C3.joint_decay
+Nice3.lean:13469:#print axioms Niceness.C3.Sieve.ratio_step
+Nice3.lean:13470:#print axioms Niceness.C3.Sieve.joint_iteration
+Nice3.lean:13471:#print axioms Niceness.C3.Sieve.joint_transfer_complete
+Nice3.lean:13472:#print axioms Niceness.C3.exterior_iteration
+Nice3.lean:13473:#print axioms Niceness.C3.turn_norm
+Nice3.lean:13474:#print axioms Niceness.C3.turn_add
+Nice3.lean:13475:#print axioms Niceness.C3.turn_int
+Nice3.lean:13476:#print axioms Niceness.C3.cot_sine
+Nice3.lean:13477:#print axioms Niceness.C3.cot_bound
+Nice3.lean:13478:#print axioms Niceness.C3.cot_anti
+Nice3.lean:13479:#print axioms Niceness.C3.twist_identity
+Nice3.lean:13480:#print axioms Niceness.C3.twist_le
+Nice3.lean:13481:#print axioms Niceness.C3.twist_diff
+Nice3.lean:13482:#print axioms Niceness.C3.turn_segment
+Nice3.lean:13483:#print axioms Niceness.C3.first_difference
+Nice3.lean:13484:#print axioms Niceness.C3.increment_band
+Nice3.lean:13485:#print axioms Niceness.C3.short_inc
+Nice3.lean:13486:#print axioms Niceness.C3.unit_inc
+Nice3.lean:13487:#print axioms Niceness.C3.second_difference_sum
+Nice3.lean:13488:#print axioms Niceness.C3.inc_from_steps
+Nice3.lean:13489:#print axioms Niceness.C3.curve_inc
+Nice3.lean:13490:#print axioms Niceness.C3.curve_gap
+Nice3.lean:13491:#print axioms Niceness.C3.curve_sum
+Nice3.lean:13492:#print axioms Niceness.C3.curve_uniform
+Nice3.lean:13493:#print axioms Niceness.C3.turn_neg
+Nice3.lean:13494:#print axioms Niceness.C3.curve_signed
+Nice3.lean:13495:#print axioms Niceness.C3.sin_linear
+Nice3.lean:13496:#print axioms Niceness.C3.turn_lip
+Nice3.lean:13497:#print axioms Niceness.C3.freq_bounds
+Nice3.lean:13498:#print axioms Niceness.C3.turn_tick
+Nice3.lean:13499:#print axioms Niceness.C3.tick_error
+Nice3.lean:13500:#print axioms Niceness.C3.tick_wave
+Nice3.lean:13501:#print axioms Niceness.C3.graph_mode
+Nice3.lean:13502:#print axioms Niceness.C3.wave_erase
+Nice3.lean:13503:#print axioms Niceness.C3.smooth_erase
+Nice3.lean:13504:#print axioms Niceness.C3.band_size
+Nice3.lean:13505:#print axioms Niceness.C3.graph_smoothing
+Nice3.lean:13506:#print axioms Niceness.C3.smooth_total
+Nice3.lean:13507:#print axioms Niceness.C3.slope_fibers
+Nice3.lean:13508:#print axioms Niceness.C3.graph_average
+Nice3.lean:13509:#print axioms Niceness.C3.abs_segment
+Nice3.lean:13510:#print axioms Niceness.C3.segment_gap
+Nice3.lean:13511:#print axioms Niceness.C3.sample_error
+Nice3.lean:13512:#print axioms Niceness.C3.Strip.monotone_cost
+Nice3.lean:13513:#print axioms Niceness.C3.Strip.row_cost
+Nice3.lean:13514:#print axioms Niceness.C3.Strip.prefix_cancel
+Nice3.lean:13515:#print axioms Niceness.C3.Strip.cancel
+Nice3.lean:13516:#print axioms Niceness.C3.Strip.adjusted
+Nice3.lean:13517:#print axioms Niceness.C3.Strip.fan
+Nice3.lean:13518:#print axioms Niceness.C3.Strip.cyclic
+Nice3.lean:13519:#print axioms Niceness.C3.Strip.block_bound
+Nice3.lean:13520:#print axioms Niceness.C3.Strip.corr_eq
+Nice3.lean:13521:#print axioms Niceness.C3.Strip.corr_le
+Nice3.lean:13522:#print axioms Niceness.C3.Strip.dot_far
+Nice3.lean:13523:#print axioms Niceness.C3.Strip.dot_bound
+Nice3.lean:13524:#print axioms Niceness.C3.Strip.row_square
+Nice3.lean:13525:#print axioms Niceness.C3.Strip.strip_square
+Nice3.lean:13526:#print axioms Niceness.C3.Strip.prim_square
+Nice3.lean:13527:#print axioms Niceness.C3.Strip.mesh_energy
+Nice3.lean:13528:#print axioms Niceness.C3.Strip.prim_mesh
+Nice3.lean:13529:#print axioms Niceness.C3.Strip.line_unit
+Nice3.lean:13530:#print axioms Niceness.C3.Strip.line_maximal
+Nice3.lean:13531:#print axioms Niceness.C3.Strip.lift_total
+Nice3.lean:13532:#print axioms Niceness.C3.rising_cost
+Nice3.lean:13533:#print axioms Niceness.C3.Strip.envelope
+Nice3.lean:13534:#print axioms Niceness.C3.Strip.stable_path
+Nice3.lean:13535:#print axioms Niceness.C3.Strip.pick_peak
+Nice3.lean:13536:#print axioms Niceness.C3.Strip.end_ok
+Nice3.lean:13537:#print axioms Niceness.C3.Strip.peak_unit
+Nice3.lean:13538:#print axioms Niceness.C3.Strip.peak_max
+Nice3.lean:13539:#print axioms Niceness.C3.Strip.peak_total
+Nice3.lean:13540:#print axioms Niceness.C3.Strip.path_unit
+Nice3.lean:13541:#print axioms Niceness.C3.Strip.path_peak
+Nice3.lean:13542:#print axioms Niceness.C3.smooth_local
+Nice3.lean:13543:#print axioms Niceness.C3.wrap_slope
+Nice3.lean:13544:#print axioms Niceness.C3.wrap_offset
+Nice3.lean:13545:#print axioms Niceness.C3.quotient_gap
+Nice3.lean:13546:#print axioms Niceness.C3.Strip.shifted_shadow
+Nice3.lean:13547:#print axioms Niceness.C3.Strip.line_local
+Nice3.lean:13548:#print axioms Niceness.C3.Strip.leading_grid_mixing
+Nice3.lean:13549:#print axioms Niceness.C3.arc_remainder
+Nice3.lean:13550:#print axioms Niceness.C3.tick_bracket
+Nice3.lean:13551:#print axioms Niceness.C3.arc_tick
+Nice3.lean:13552:#print axioms Niceness.C3.Strip.arc_shadow
+Nice3.lean:13553:#print axioms Niceness.C3.Strip.leading_curve_mixing
+Nice3.lean:13554:#print axioms Niceness.C3.head_unit
+Nice3.lean:13555:#print axioms Niceness.C3.head_period
+Nice3.lean:13556:#print axioms Niceness.C3.head_center
+Nice3.lean:13557:#print axioms Niceness.C3.repeat_cell
+Nice3.lean:13558:#print axioms Niceness.C3.weight_abel
+Nice3.lean:13559:#print axioms Niceness.C3.Strip.weighted_path
+Nice3.lean:13560:#print axioms Niceness.C3.HeadSample.test_mix
+Nice3.lean:13561:#print axioms Niceness.C3.HeadSample.leading_step
+Nice3.lean:13562:#print axioms Niceness.C3.history_variation
+Nice3.lean:13563:#print axioms Niceness.C3.arc_mono
+Nice3.lean:13564:#print axioms Niceness.C3.HeadSample.cell_variation
+Nice3.lean:13565:#print axioms Niceness.C3.HeadSample.parent_step
+Nice3.lean:13566:#print axioms Niceness.C3.tick_div
+Nice3.lean:13567:#print axioms Niceness.C3.head_perm
+Nice3.lean:13568:#print axioms Niceness.C3.HeadSample.x_tick
+Nice3.lean:13569:#print axioms Niceness.C3.HeadSample.y_tick
+Nice3.lean:13570:#print axioms Niceness.C3.HeadSample.sample_parent
+Nice3.lean:13571:#print axioms Niceness.C3.HeadSample.sample_words
+Nice3.lean:13572:#print axioms Niceness.C3.HeadSample.sample_short
+Nice3.lean:13573:#print axioms Niceness.C3.HeadSample.head_layout
+Nice3.lean:13574:#print axioms Niceness.C3.HeadSample.prefix_survival
+Nice3.lean:13575:#print axioms Niceness.C3.Plan.bw
+Nice3.lean:13576:#print axioms Niceness.C3.Plan.big
+Nice3.lean:13577:#print axioms Niceness.C3.Plan.xp
+Nice3.lean:13578:#print axioms Niceness.C3.Plan.yp
+Nice3.lean:13579:#print axioms Niceness.C3.Plan.wp
+Nice3.lean:13580:#print axioms Niceness.C3.Plan.mp
+Nice3.lean:13581:#print axioms Niceness.C3.Plan.cp
+Nice3.lean:13582:#print axioms Niceness.C3.Plan.powers
+Nice3.lean:13583:#print axioms Niceness.C3.Plan.width
+Nice3.lean:13584:#print axioms Niceness.C3.Plan.mesh
+Nice3.lean:13585:#print axioms Niceness.C3.power_room
+Nice3.lean:13586:#print axioms Niceness.C3.Plan.noise
+Nice3.lean:13587:#print axioms Niceness.C3.Plan.noise_small
+Nice3.lean:13588:#print axioms Niceness.C3.Plan.noise_lower
+Nice3.lean:13589:#print axioms Niceness.C3.Plan.kernel_fits
+Nice3.lean:13590:#print axioms Niceness.C3.Plan.sp
+Nice3.lean:13591:#print axioms Niceness.C3.Plan.cm
+Nice3.lean:13592:#print axioms Niceness.C3.Plan.bigR
+Nice3.lean:13593:#print axioms Niceness.C3.Plan.dp
+Nice3.lean:13594:#print axioms Niceness.C3.Plan.sizeR
+Nice3.lean:13595:#print axioms Niceness.C3.Plan.dm
+Nice3.lean:13596:#print axioms Niceness.C3.Plan.dlow
+Nice3.lean:13597:#print axioms Niceness.C3.Plan.slope_range
+Nice3.lean:13598:#print axioms Niceness.C3.Plan.regular
+Nice3.lean:13599:#print axioms Niceness.C3.band_coefficient
+Nice3.lean:13600:#print axioms Niceness.C3.inside_band
+Nice3.lean:13601:#print axioms Niceness.C3.bin_error
+Nice3.lean:13602:#print axioms Niceness.C3.law_sum
+Nice3.lean:13603:#print axioms Niceness.C3.RootMesh.posY
+Nice3.lean:13604:#print axioms Niceness.C3.RootMesh.posS
+Nice3.lean:13605:#print axioms Niceness.C3.RootMesh.posC
+Nice3.lean:13606:#print axioms Niceness.C3.RootMesh.monoY
+Nice3.lean:13607:#print axioms Niceness.C3.RootMesh.monoT
+Nice3.lean:13608:#print axioms Niceness.C3.RootMesh.monoJ
+Nice3.lean:13609:#print axioms Niceness.C3.RootMesh.ceil_error
+Nice3.lean:13610:#print axioms Niceness.C3.RootMesh.mass_formula
+Nice3.lean:13611:#print axioms Niceness.C3.RootMesh.mass_anti
+Nice3.lean:13612:#print axioms Niceness.C3.RootMesh.mass_bound
+Nice3.lean:13613:#print axioms Niceness.C3.tick_fraction
+Nice3.lean:13614:#print axioms Niceness.C3.RootMesh.bin_start
+Nice3.lean:13615:#print axioms Niceness.C3.RootMesh.arc_exact
+Nice3.lean:13616:#print axioms Niceness.C3.RootMesh.pair_exact
+Nice3.lean:13617:#print axioms Niceness.C3.RootMesh.pair_mono
+Nice3.lean:13618:#print axioms Niceness.C3.RootMesh.index_mono
+Nice3.lean:13619:#print axioms Niceness.C3.RootMesh.compare
+Nice3.lean:13620:#print axioms Niceness.C3.RootMesh.rank_bound
+Nice3.lean:13621:#print axioms Niceness.C3.RootMesh.y_block
+Nice3.lean:13622:#print axioms Niceness.C3.RootMesh.sample_eq
+Nice3.lean:13623:#print axioms Niceness.C3.RootMesh.ratio_error
+Nice3.lean:13624:#print axioms Niceness.C3.RootMesh.integer_step
+Nice3.lean:13625:#print axioms Niceness.C3.strip_rate
+Nice3.lean:13626:#print axioms Niceness.C3.Plan.nW
+Nice3.lean:13627:#print axioms Niceness.C3.Plan.xone
+Nice3.lean:13628:#print axioms Niceness.C3.Plan.yone
+Nice3.lean:13629:#print axioms Niceness.C3.Plan.bone
+Nice3.lean:13630:#print axioms Niceness.C3.Plan.msq
+Nice3.lean:13631:#print axioms Niceness.C3.Plan.mode_rate
+Nice3.lean:13632:#print axioms Niceness.C3.Plan.graph_rate
+Nice3.lean:13633:#print axioms Niceness.C3.Plan.density_rate
+Nice3.lean:13634:#print axioms Niceness.C3.Plan.line_rate
+Nice3.lean:13635:#print axioms Niceness.C3.Plan.line_mass
+Nice3.lean:13636:#print axioms Niceness.C3.Plan.noise_rate
+Nice3.lean:13637:#print axioms Niceness.C3.Plan.loss_split
+Nice3.lean:13638:#print axioms Niceness.C3.Plan.loss_rate
+Nice3.lean:13639:#print axioms Niceness.C3.Plan.parent_rate
+Nice3.lean:13640:#print axioms Niceness.C3.Plan.prefix_count
+Nice3.lean:13641:#print axioms Niceness.C3.Plan.weight_size
+Nice3.lean:13642:#print axioms Niceness.C3.Plan.round_size
+Nice3.lean:13643:#print axioms Niceness.C3.Plan.mix_size
+Nice3.lean:13644:#print axioms Niceness.C3.Plan.cost_nonneg
+Nice3.lean:13645:#print axioms Niceness.C3.Plan.round_rate
+Nice3.lean:13646:#print axioms Niceness.C3.Plan.uniform_prefix_step
+Nice3.lean:13647:#print axioms Niceness.C3.trim_count
+Nice3.lean:13648:#print axioms Niceness.C3.RootMesh.cell_width
+Nice3.lean:13649:#print axioms Niceness.C3.RootMesh.window_error
+Nice3.lean:13650:#print axioms Niceness.C3.RootMesh.step_tick
+Nice3.lean:13651:#print axioms Niceness.C3.RootMesh.cover_window
+Nice3.lean:13652:#print axioms Niceness.C3.RootMesh.edge_round
+Nice3.lean:13653:#print axioms Niceness.C3.Plan.edge_size
+Nice3.lean:13654:#print axioms Niceness.C3.Plan.trimmed_step
+Nice3.lean:13655:#print axioms Niceness.C3.LegalBand.size_link
+Nice3.lean:13656:#print axioms Niceness.C3.LegalBand.size_fit
+Nice3.lean:13657:#print axioms Niceness.C3.LegalBand.band_step
+Nice3.lean:13658:#print axioms Niceness.C3.drop_bounds
+Nice3.lean:13659:#print axioms Niceness.C3.absorb_head
+Nice3.lean:13660:#print axioms Niceness.C3.LegalBand.one_drop
+Nice3.lean:13661:#print axioms Niceness.C3.LegalBand.bounded_drop
+Nice3.lean:13662:#print axioms Niceness.C3.LegalBand.leading_transfer
+Nice3.lean:13663:#print axioms Niceness.C3.clip_len
+Nice3.lean:13664:#print axioms Niceness.C3.clip_eq
+Nice3.lean:13665:#print axioms Niceness.C3.skip_words
+Nice3.lean:13666:#print axioms Niceness.C3.clip_average
+Nice3.lean:13667:#print axioms Niceness.C3.clip_unit
+Nice3.lean:13668:#print axioms Niceness.C3.clip_period
+Nice3.lean:13669:#print axioms Niceness.C3.clip_center
+Nice3.lean:13670:#print axioms Niceness.C3.HeadSample.clip_mix
+Nice3.lean:13671:#print axioms Niceness.C3.HeadSample.clip_step
+Nice3.lean:13672:#print axioms Niceness.C3.HeadSample.clip_parent
+Nice3.lean:13673:#print axioms Niceness.C3.clipped_cat
+Nice3.lean:13674:#print axioms Niceness.C3.HeadSample.clip_words
+Nice3.lean:13675:#print axioms Niceness.C3.HeadSample.clip_sample
+Nice3.lean:13676:#print axioms Niceness.C3.RootMesh.clip_eq_sample
+Nice3.lean:13677:#print axioms Niceness.C3.RootMesh.clipped_error
+Nice3.lean:13678:#print axioms Niceness.C3.RootMesh.clip_pass
+Nice3.lean:13679:#print axioms Niceness.C3.fill_rate
+Nice3.lean:13680:#print axioms Niceness.C3.Plan.clip_inside
+Nice3.lean:13681:#print axioms Niceness.C3.RootMesh.clip_edge
+Nice3.lean:13682:#print axioms Niceness.C3.Plan.clip_trimmed
+Nice3.lean:13683:#print axioms Niceness.C3.LegalBand.split_step
+Nice3.lean:13684:#print axioms Niceness.C3.LegalBand.split_drop
+Nice3.lean:13685:#print axioms Niceness.C3.LegalBand.common_depth
+Nice3.lean:13686:#print axioms Niceness.C3.LegalBand.unequal_transfer
+Nice3.lean:13687:#print axioms Niceness.C3.residue_sum
+Nice3.lean:13688:#print axioms Niceness.C3.drift_cap
+Nice3.lean:13689:#print axioms Niceness.C3.independent_residue
+Nice3.lean:13690:#print axioms Niceness.C3.LegalBand.pair_order
+Nice3.lean:13691:#print axioms Niceness.C3.LegalBand.top_bound
+Nice3.lean:13692:#print axioms Niceness.C3.LegalBand.independent_low
+Nice3.lean:13693:#print axioms Niceness.C3.pass_rest
+Nice3.lean:13694:#print axioms Niceness.C3.rest_valid
+Nice3.lean:13695:#print axioms Niceness.C3.LegalBand.heads_len
+Nice3.lean:13696:#print axioms Niceness.C3.LegalBand.product_low_formula
+Nice3.lean:13697:#print axioms Niceness.C3.LegalBand.split_mass
+Nice3.lean:13698:#print axioms Niceness.C3.LegalBand.product_low
+Nice3.lean:13699:#print axioms Niceness.C3.LegalBand.product_head_formula
+Nice3.lean:13700:#print axioms Niceness.C3.LegalBand.equal_split
+Nice3.lean:13701:#print axioms Niceness.C3.LegalBand.product_upper
+Nice3.lean:13702:#print axioms Niceness.C3.LegalBand.start_independent
+Nice3.lean:13703:#print axioms Niceness.C3.LegalBand.two_starts
+Nice3.lean:13704:#print axioms Niceness.C3.LegalBand.root_order
+Nice3.lean:13705:#print axioms Niceness.C3.LegalBand.class_sum
+Nice3.lean:13706:#print axioms Niceness.C3.LegalBand.sieve_link
+Nice3.lean:13707:#print axioms Niceness.C3.separation_rate
+Nice3.lean:13708:#print axioms Niceness.C3.period_coprime
+Nice3.lean:13709:#print axioms Niceness.C3.LegalBand.room
+Nice3.lean:13710:#print axioms Niceness.C3.LegalBand.four_groups
+Nice3.lean:13711:#print axioms Niceness.C3.crude_fill_bound
+Nice3.lean:13712:#print axioms Niceness.C3.low_upper
+Nice3.lean:13713:#print axioms Niceness.C3.LegalBand.high_upper
+Nice3.lean:13714:#print axioms Niceness.C3.LegalBand.volume_bound
+Nice3.lean:13715:#print axioms Niceness.C3.LegalBand.class_bound
+Nice3.lean:13716:#print axioms Niceness.C3.LegalBand.residual_cap
+Nice3.lean:13717:#print axioms Niceness.C3.LegalBand.start_budget
+Nice3.lean:13718:#print axioms Niceness.C3.block_choice
+Nice3.lean:13719:#print axioms Niceness.C3.LegalBand.uniform_four_groups
+Nice3.lean:13720:#print axioms Niceness.C3.band_index
+Nice3.lean:13721:#print axioms Niceness.C3.block_size
+Nice3.lean:13722:#print axioms Niceness.C3.sixth_fit
+Nice3.lean:13723:#print axioms Niceness.C3.LegalBand.block_card
+Nice3.lean:13724:#print axioms Niceness.C3.LegalBand.population
+Nice3.lean:13725:#print axioms Niceness.C3.LegalBand.root_cap
+Nice3.lean:13726:#print axioms Niceness.C3.allowance_cap
+Nice3.lean:13727:#print axioms Niceness.C3.LegalBand.card_pos
+Nice3.lean:13728:#print axioms Niceness.C3.LegalBand.normalized_groups
+Nice3.lean:13729:#print axioms Niceness.C3.LegalBand.independent_cap
+Nice3.lean:13730:#print axioms Niceness.C3.LegalBand.opening_cap
+Nice3.lean:13731:#print axioms Niceness.C3.LegalBand.exclusion_cap
+Nice3.lean:13732:#print axioms Niceness.C3.weighted_classes
+Nice3.lean:13733:#print axioms Niceness.C3.build_band
+Nice3.lean:13734:#print axioms Niceness.C3.Progression.head_event
+Nice3.lean:13735:#print axioms Niceness.C3.Progression.head_start
+Nice3.lean:13736:#print axioms Niceness.C3.Progression.joint_start_loss
+Nice3.lean:13737:#print axioms Niceness.C3.LegalBand.slot_layout
+Nice3.lean:13738:#print axioms Niceness.C3.LegalBand.slot_pass
+Nice3.lean:13739:#print axioms Niceness.C3.LegalBand.slot_loss
+Nice3.lean:13740:#print axioms Niceness.C3.LegalBand.budget_bound
+Nice3.lean:13741:#print axioms Niceness.C3.LegalBand.ratio_lower
+Nice3.lean:13742:#print axioms Niceness.C3.LegalBand.opening_lower
+Nice3.lean:13743:#print axioms Niceness.C3.LegalBand.class_lower
+Nice3.lean:13744:#print axioms Niceness.C3.cost_small
+Nice3.lean:13745:#print axioms Niceness.C3.LegalBand.budget_easy
+Nice3.lean:13746:#print axioms Niceness.C3.LegalBand.finite_class
+Nice3.lean:13747:#print axioms Niceness.C3.LegalBand.span_bounds
+Nice3.lean:13748:#print axioms Niceness.C3.LegalBand.coeff_bounds
+Nice3.lean:13749:#print axioms Niceness.C3.LegalBand.coeff_gap
+Nice3.lean:13750:#print axioms Niceness.C3.LegalBand.scale_box
+Nice3.lean:13751:#print axioms Niceness.C3.LegalBand.ready
+Nice3.lean:13752:#print axioms Niceness.C3.LegalBand.class_estimates
+Nice3.lean:13753:#print axioms Niceness.C3.union_estimates
+Square.lean:6:noncomputable section
+Square.lean:60:noncomputable section
+Square.lean:133:noncomputable section
+Square.lean:136:local notation "cc" => starRingEnd ℂ
+Square.lean:200:noncomputable section
+Square.lean:203:local notation "cc" => starRingEnd ℂ
+Square.lean:254:noncomputable section
+Square.lean:319:noncomputable section
+Square.lean:322:local notation "cc" => starRingEnd ℂ
+Square.lean:396:noncomputable section
+Square.lean:456:noncomputable section
+Square.lean:459:local notation "cc" => starRingEnd ℂ
+Square.lean:520:noncomputable section
+Square.lean:591:noncomputable section
+Square.lean:652:noncomputable section
+Square.lean:713:noncomputable section
+Square.lean:757:noncomputable section
+Square.lean:807:noncomputable section
+Square.lean:811:local notation "cc" => starRingEnd ℂ
+Square.lean:869:noncomputable section
+Square.lean:934:noncomputable section
+Square.lean:946:set_option exponentiation.threshold 512 in
+Square.lean:1001:noncomputable section
+Square.lean:1066:noncomputable section
+Square.lean:1118:noncomputable section
+Square.lean:1200:noncomputable section
+Square.lean:1269:noncomputable section
+Square.lean:1340:noncomputable section
+Square.lean:1423:noncomputable section
+Square.lean:1490:noncomputable section
+Square.lean:1553:noncomputable section
+Square.lean:1612:noncomputable section
+Square.lean:1659:noncomputable section
+Square.lean:1730:noncomputable section
+Square.lean:1780:noncomputable section
+Weyl.lean:6:noncomputable section
+Weyl.lean:60:noncomputable section
+Weyl.lean:129:noncomputable section
+Weyl.lean:217:noncomputable section
+Weyl.lean:271:noncomputable section
+Weyl.lean:275:local notation "cc" => starRingEnd ℂ
+Weyl.lean:327:noncomputable section
+Weyl.lean:420:noncomputable section
+Weyl.lean:483:noncomputable section
+Weyl.lean:553:noncomputable section
+Weyl.lean:601:noncomputable section
+Weyl.lean:667:noncomputable section
+Weyl.lean:748:noncomputable section
+Weyl.lean:820:noncomputable section
+Weyl.lean:862:theorem prefix_wave {N B W J : ℕ} (s : WaveScale N B W) (hj : J ≤ N)
+Weyl.lean:890:  exact complex_abel _ _ _ (fun n hn => prefix_wave s (hn.trans hj) (h i hi))
+Weyl.lean:898:noncomputable section
+Weyl.lean:958:noncomputable section
+Weyl.lean:1014:  exact prefix_wave s hj (m:=p.mode j) ⟨h.1,h.2.1,h.2.2.1,mem_range.mp hj'⟩
+Weyl.lean:1022:noncomputable section
+Weyl.lean:1091:noncomputable section
+Weyl.lean:1138:set_option maxHeartbeats 1600000 in
+Weyl.lean:1155:noncomputable section
+Weyl.lean:1207:noncomputable section
+Weyl.lean:1222:set_option maxHeartbeats 800000 in
+Weyl.lean:1266:noncomputable section
+Weyl.lean:1355:noncomputable section
+Weyl.lean:1427:noncomputable section
+Weyl.lean:1481:noncomputable section
+Weyl.lean:1553:noncomputable section
+Weyl.lean:1649:noncomputable section
+Weyl.lean:1709:noncomputable section
+Shear.lean:6:noncomputable section
+Shear.lean:85:noncomputable section
+Shear.lean:139:noncomputable section
+Shear.lean:210:noncomputable section
+Shear.lean:217:local notation "cc" => starRingEnd ℂ
+Shear.lean:285:noncomputable section
+Shear.lean:292:local notation "cc" => starRingEnd ℂ
+Shear.lean:380:noncomputable section
+Shear.lean:387:local notation "cc" => starRingEnd ℂ
+Shear.lean:449:noncomputable section
+Shear.lean:456:local notation "cc" => starRingEnd ℂ
+Shear.lean:512:noncomputable section
+Shear.lean:519:local notation "cc" => starRingEnd ℂ
+Shear.lean:588:noncomputable section
+Shear.lean:595:local notation "cc" => starRingEnd ℂ
+Shear.lean:686:noncomputable section
+Shear.lean:693:local notation "cc" => starRingEnd ℂ
+Shear.lean:765:noncomputable section
+Shear.lean:772:local notation "cc" => starRingEnd ℂ
+Shear.lean:830:noncomputable section
+Shear.lean:842:set_option maxRecDepth 4096 in
+Shear.lean:1029:noncomputable section
+Shear.lean:1036:local notation "cc" => starRingEnd ℂ
+Shear.lean:1095:noncomputable section
+Shear.lean:1102:local notation "cc" => starRingEnd ℂ
+Shear.lean:1166:noncomputable section
+Shear.lean:1173:local notation "cc" => starRingEnd ℂ
+Shear.lean:1245:noncomputable section
+Shear.lean:1252:local notation "cc" => starRingEnd ℂ
+Shear.lean:1255:set_option maxRecDepth 8192 in
+Shear.lean:1324:noncomputable section
+Shear.lean:1331:local notation "cc" => starRingEnd ℂ
+Shear.lean:1400:noncomputable section
+Shear.lean:1407:local notation "cc" => starRingEnd ℂ
+Shear.lean:1482:noncomputable section
+Shear.lean:1489:local notation "cc" => starRingEnd ℂ
+Shear.lean:1533:noncomputable section
+Shear.lean:1540:local notation "cc" => starRingEnd ℂ
+Shear.lean:1617:noncomputable section
+Shear.lean:1624:local notation "cc" => starRingEnd ℂ
+Shear.lean:1665:noncomputable section
+Shear.lean:1672:local notation "cc" => starRingEnd ℂ
+Shear.lean:1679:def partialZ (N B T v : ℕ) (s : Finset (ToneW × ToneW)) (a : ToneW → ℂ) (n : ℕ) :=
+Shear.lean:1683:    (∑ n ∈ range (P*(T-u)), partialZ N B T v s a n * cc (partialZ N B T v t a (n+P*u))) =
+Shear.lean:1685:  simp only [partialZ,map_sum,sum_mul_sum]
+Shear.lean:1697:       partialZ N B T v s a n * cc (partialZ N B T v t a (n+P*u))‖) ≤
+Shear.lean:1731:       partialZ N B T v s a n * cc (partialZ N B T v s a (n+P*u))‖) ≤
+Shear.lean:1734:  have w (n) : partialZ N B T v s a n =
+Shear.lean:1735:      partialZ N B T v (shortZ s E) a n + partialZ N B T v l a n :=
+Shear.lean:1759:noncomputable section
+Shear.lean:1766:local notation "cc" => starRingEnd ℂ
+Shear.lean:1826:noncomputable section
+Shear.lean:1833:local notation "cc" => starRingEnd ℂ
+Shear.lean:1912:noncomputable section
+Shear.lean:1919:local notation "cc" => starRingEnd ℂ
+Shear.lean:2012:noncomputable section
+Shear.lean:2019:local notation "cc" => starRingEnd ℂ
+Shear.lean:2071:noncomputable section
+Shear.lean:2078:local notation "cc" => starRingEnd ℂ
+Shear.lean:2155:noncomputable section
+Shear.lean:2162:local notation "cc" => starRingEnd ℂ
+WindowRemoval.lean:6:noncomputable section
+WindowRemoval.lean:12:local notation "cj" => starRingEnd ℂ
+WindowRemoval.lean:62:noncomputable section
+WindowRemoval.lean:68:local notation "cj" => starRingEnd ℂ
+WindowRemoval.lean:136:noncomputable section
+WindowRemoval.lean:142:local notation "cj" => starRingEnd ℂ
+WindowRemoval.lean:204:noncomputable section
+WindowRemoval.lean:210:local notation "cj" => starRingEnd ℂ
+WindowRemoval.lean:247:noncomputable section
+WindowRemoval.lean:253:local notation "cj" => starRingEnd ℂ
+Spatial.lean:6:noncomputable section
+Spatial.lean:82:noncomputable section
+Spatial.lean:135:noncomputable section
+Spatial.lean:208:noncomputable section
+Spatial.lean:276:noncomputable section
+Spatial.lean:347:noncomputable section
+Spatial.lean:405:noncomputable section
+Spatial.lean:478:noncomputable section
+Spatial.lean:525:noncomputable section
+Spatial.lean:574:noncomputable section
+Spatial.lean:641:noncomputable section
+Spatial.lean:706:noncomputable section
+Spatial.lean:776:noncomputable section
+Spatial.lean:826:noncomputable section
+Spatial.lean:882:noncomputable section
+Spatial.lean:938:noncomputable section
+Spatial.lean:1002:noncomputable section
+Spatial.lean:1057:noncomputable section
+Spatial.lean:1129:noncomputable section
+Vertical.lean:6:noncomputable section
+Vertical.lean:68:noncomputable section
+Vertical.lean:141:noncomputable section
+Vertical.lean:196:noncomputable section
+Vertical.lean:236:noncomputable section
+Vertical.lean:261:set_option maxHeartbeats 1200000 in
+Vertical.lean:286:noncomputable section
+Vertical.lean:347:noncomputable section
+Vertical.lean:397:noncomputable section
+Vertical.lean:401:local notation "cc" => starRingEnd ℂ
+Vertical.lean:451:noncomputable section
+Vertical.lean:455:local notation "cc" => starRingEnd ℂ
+Vertical.lean:514:noncomputable section
+Vertical.lean:518:local notation "cc" => starRingEnd ℂ
+Vertical.lean:576:noncomputable section
+Vertical.lean:626:noncomputable section
+Vertical.lean:690:noncomputable section
+Vertical.lean:746:noncomputable section
+Vertical.lean:820:noncomputable section
+Vertical.lean:905:noncomputable section
+Vertical.lean:952:noncomputable section
+Vertical.lean:956:local notation "cc" => starRingEnd ℂ
+Vertical.lean:1027:noncomputable section
+Vertical.lean:1086:noncomputable section
+Vertical.lean:1152:noncomputable section
+Vertical.lean:1224:noncomputable section
+Vertical.lean:1289:noncomputable section
+Vertical.lean:1294:local notation "cc" => starRingEnd ℂ
+Vertical.lean:1361:noncomputable section
+Vertical.lean:1393:noncomputable section

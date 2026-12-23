@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-22 07:31 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 04:00 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -171,7 +171,8 @@ Updated 2026-12-22 07:31 UTC. To work on an item of section 2 or 3, first open a
 ### Problems posed to the contributor (2026-12-21)
 
 Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3; order = priority), P8 and P9 the same day
-from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2-2026-12-22.md`). Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P12.
+from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2-2026-12-22.md`), P13 and P14 on 2026-12-23 from the
+readings of the outside proof of conjecture 3 (`Z3/`). Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P14.
 
 - **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing).** TB.1 (ours, in writing) and TB.2
   (contributed, pull request 158): for prime b the bound T_k(b) ≤ (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤
@@ -179,13 +180,16 @@ from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2
   T_k ≤ (b − p^⌊a/2⌋ − 1)·∏_{1≤i<k}(b − 2i) in writing; for every base, T_L ≤ b^L·e^(−c·b + O(1)) in writing, asymptotically.
   *Open:* the exact product bound for composite bases that are not prime powers (it held in every count made,
   `AGENDA/CHECK-B.md` §3); an explicit constant in the every-base bound; the prime-power bound in Lean.
-- **(P2) The tail law.** T_k(b) = bᵏ·exp(b·G(2k/b) + o(b)) uniformly in k ≤ (b − 1)/2 for prime b; existence of a
-  tail-nice residue for every prime b ≥ 5. Data and the handle: line B (ii), (iii) of the agenda. *Done:* a written
-  proof. *Partial credit:* any exponent at k = L above −0.1195 from below (the greedy bound ∏(b − 4i − 1), valid off the
-  class r₀ ≡ 2/3) or below −0.0467 from above; tail-nice residues exhibited for every prime up to the largest feasible.
-  (G(z) = −z − (1 − z)·ln(1 − z); a tail-nice residue is an r mod b^((b−1)/2) whose square and cube end in b − 1
-  distinct digits.)
-- **(P3) Both ends.** The same for the leading digits (state the carry convention), and for k + k′ ≤ L the number of
+- **(P2) The tail law: answered for large prime powers.** Section 3 of the outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; written,
+  checked by our referee, not in Lean; `Z3/REFEREE-P2.md`), with a one-line extension of ours (its hypothesis b − 2k ≥ b/10
+  is used only for a bound that holds for all 2k ≤ b), gives T_k(b) = bᵏ·(b)₂ₖ/b²ᵏ·(1 + O(b^(−1/2))) uniformly in
+  1 ≤ k ≤ ⌊b/2⌋ for every prime power b ≥ b₀; hence tail-nice residues exist for every prime b ≥ b₀. Open: an explicit b₀
+  (the constants give ln b₀ in the thousands) and tail-nice residues for every prime 23 ≤ b < b₀ (exact counts show them
+  for b = 5, 7, 11, 13, 17, 19; the ratios at small primes and prime powers are in `AGENDA/probe_out_tree.txt` and `Z3/c/`).
+  (A tail-nice residue is an r mod b^((b−1)/2) whose square and cube end in b − 1 distinct digits.)
+- **(P3) Both ends: answered asymptotically elsewhere** (read once here, not refereed): leading inventories in every base
+  (paper §2), both ends and the whole exterior for prime powers (§§4, 8). Open: finite b, the first overlap layers at
+  finite b. The problem as posed: the same for the leading digits (state the carry convention), and for k + k′ ≤ L the number of
   n ∈ I_b whose 2(k + k′) end letters are distinct: N_b·exp(b·G(2(k + k′)/b) + o(b)). Then the first overlap layers,
   k + k′ = L + o with o fixed, at finite b (the record has small overlaps only through `E3`, b ≥ 2^100).
 - **(P4) Single labels.** For any set J of at most b^c labels: the number of roots in which each label of J occurs
@@ -215,6 +219,22 @@ from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2
   M(b, 4) stays above a constant; the same problem with the real constraints (nonzero leading digits, the digit-sum class,
   two words) and with the proved coarse block laws added; Lean for MB.1 (`MB/`).
 
+- **(P13) Existence past conjecture 3.** For large admissible prime powers, a lower bound, at any positive rate, for
+  "X, Y and the middle word is a bijection onto the unused set D" (that is: a nice number exists); in the model the
+  extra factor is about (b − 1)·L!/L^L. The missing piece (`Z3/READING-PAPER.md` §5): the bijection indicator is not a
+  product of single-digit functions; its exact expansions (inclusion–exclusion, sign formulas) need relative accuracy
+  e^(−Θ(L)) for functions of constant bias, between the outside proof's two regimes (power saving in N for products of
+  many centered factors of small Gowers norm; exp(−Ω(log² b)) for the rational projection). *First statement:* a dense
+  estimate under a constant per-digit bound ‖g‖_(U^s) ≤ 1 − η. *Kill criterion:* the constant-bias dense estimate fails
+  in a model (if products of L/s₀ digit factors with per-digit Gowers norm 1 − η have U^(s+2) norm only e^(−Θ(L)), not
+  b^(−Θ(L)), the loss R^(Θ(1)) in the paper's Section 15 (4) swamps it). One reader judges that this first step fails;
+  an outside consultation on it is in progress.
+- **(P14) Coverage on the conjecture-3 family up to the model optimum.** For large admissible prime powers, show
+  Pr(X ∩ Y, D(n) ≥ θb) ≥ e^(−0.85b) for some θ > 0.9492 (the outside companion's 0.949); the uniform model allows every
+  θ < 0.9687 (0.9748 at rate 0.867). *First statement:* an end comparison (the paper's §10 (2e)) for end windows longer
+  than L/6. *Kill criterion:* the companion's Appendix A method cannot do it (its diagonal B⁶/N reaches 1 at L/6), so a
+  different mean-value argument is needed; if none is found, the remaining route is an occupancy large deviation inside
+  the projected core, which loses b^(σ/6) per singleton mask (`Z3/READING-EXTENSIONS.md` §5).
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head
@@ -226,7 +246,8 @@ from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2
   With the existence form (`Niceness.conj6`), both pinned statements of conjecture 6 are proved in Lean. Worth
   doing, open and unclaimed: an explicit program for k < 36 (for example a proof that the greedy step of the `C6T/`
   design succeeds for every k, `C6T/NOTES.md` §4–§5); a human reading of the Lean proofs; Lean for the written
-  existence constants θ < 0.7793 (contributed, `contrib/lumen/long-prefix/`, `contrib/lumen/middle-alphabet/`).
+  existence constants θ < 0.7793 (contributed, `contrib/lumen/long-prefix/`, `contrib/lumen/middle-alphabet/`) or 0.95 in
+  admissible prime powers (outside work).
 - **(e) Conjecture 5.** The bases below 20: done in writing (contributed, C5.7, `contrib/lumen/c5-small/`). Open: Lean for
   2 ≤ b < 20 (Lean has every b ≥ 20, `F5C/conj5c/`, 2026-12-15; writing has every b ≥ 2: `PUSH24/V2/` from 216, the
   contributed `contrib/lumen/c5-interior/` from 20 and `contrib/lumen/c5-small/` from 2). The proof for b ≥ 2 is a
@@ -237,8 +258,9 @@ from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2
   4: `LEANC/digitsum-exact/`, `PUSH24/T/digitsum-low/`). Lean for the central limit theorem for the number of
   distinct digits (`PUSH24/CLT/`, written proof, checked twice). Its rate b^(−1/4) up to logarithms is proved (contributed, CLT.2). Open: the optimal rate, a local limit theorem, Lean
   for either central limit theorem.
-- **(g) Conjectures 1–4.** Open; by judgment all four stand behind one obstruction (`AGENDA/AGENDA-2026-12-21.md` §§0–1,
-  the map). Read `DEAD-ENDS.md` §1 first. What is wanted are statements about actual roots or actual lists: results about
+- **(g) Conjectures 1, 2 and 4** are open; by judgment these three stand behind one obstruction, exact single-label
+  resolution on the middle digits (`AGENDA/AGENDA-2026-12-21.md` §§0–1, the map). Conjecture 3 is proved in Lean elsewhere
+  for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; audited here) and in writing for admissible prime powers. Read `DEAD-ENDS.md` §1 first. What is wanted are statements about actual roots or actual lists: results about
   methods in a model, and conditional ones, map the obstruction well enough already.
   - 1: C1.2 rules out every relabelling within label pairs at fixed positions (the pair record of the top digits determines
     the root); counts show no penalty in every populated relative, and statistics cannot exclude a few percent. First
@@ -246,16 +268,17 @@ from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2
   - 2: assessed and parked (C2.1). Reopening condition R1 reads: an exact evaluation for about b simultaneous digit
     tests; C2.2 gives exact joint counts for a fixed number k of tests (δ ≤ 2^(−k)), and at base 64 nothing is saved
     from 7 tests on; W.1 gives them for up to √b tests in the upper positions, asymptotically (nothing at reachable bases). Dense lists with a shortened window: C4.2, asymptotic only (no saving at any computable base).
-  - 3: the open core is the exterior clause: the two digit trees produce 2L of the 4L exterior letters, and for the
-    other 2L there is no lower bound of any kind (not e^(−Cb)·|A_b| for any C); one explicit root in every base 2^k, k odd
-    ≥ 25, has at least 4b/5 − 281·b^(2/3) distinct exterior values (C6B.2), but not all 4L distinct. The separation clause alone holds for prime powers b ≥ b₀ (C3.1, ineffective); the
-    Fourier certification of the middle falls below the requested rate in the uniform model (C3.2). P1–P3, P5 (iii).
+  - 3: proved in Lean elsewhere for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; audited here, `Z3/AUDIT-LEAN.md`) and in writing for every
+    admissible prime power at the model rate; the exterior clause alone holds at the model rate, two-sided (paper §8 (1)).
+    Left here: Lean for odd prime powers, for the constant 1 − o(1) and for the companion's two theorems; an explicit
+    threshold; nice numbers themselves (the middle may repeat letters there: P13).
   - 4: Hopcroft-hard for arbitrary lists; under the Orthogonal Vectors conjecture its relative with one fixed forbidden
     set has no M^(2−δ) algorithm (C4.1), so an algorithm must use the forced digits or the lists' structure. On dense lists
     with a shortened window an asymptotic M^(2−δ) algorithm exists (C4.2, δ = 1/16 and 1/40), with no saving at any
     computable base and far dearer than the present join at base 64.
-- **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); on
-  b = 2ᵏ designed roots give more: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at
+- **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for
+  admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on
+  b = 2ᵏ: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at
   least 9b/10 − 311·b^(2/3) distinct digits (C6B.1; written, checked twice; not in Lean). Remaining:
   an explicit threshold for the contributed constants, any of them in Lean, constants above 0.6405 from an explicit
   base such as 2^100, and a written, human-readable account of the equidistribution argument that exists in Lean

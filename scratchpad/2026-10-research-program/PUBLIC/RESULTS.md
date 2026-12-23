@@ -1,4 +1,4 @@
-# Results in brief (state of 2026-12-22)
+# Results in brief (state of 2026-12-23)
 
 A *nice number* in base b is an n whose square and cube together use each base-b digit exactly once (69 in base 10).
 Part 1: the results here that address a problem posed in public by someone else. Part 2: one more, chosen by us.
@@ -68,7 +68,9 @@ number of distinct values among the base-b digits of n² and n³.
 
 - **Problem.** Dan Stoyell's twelve "niceness conjectures" (late 2026): `conjectures/README.md` and
   `conjectures/lean/` of [his repository](https://github.com/danstoyell/nice_numbers_research). When we last read
-  his page (2026-12-18) it listed 5, 6 (existence), 7, 8, 9, 10, 11 as settled. 1 to 4 are open.
+  his page (2026-12-23, his commit `e0974924` of 2026-12-22) it listed 5, 6 (both forms), 7, 8, 9, 10, 11 as settled
+  and 12 as claimed settled by us and open there. Conjecture 3 has since been proved in Lean by another author
+  (audited here, `Z3/AUDIT-LEAN.md`); 1, 2 and 4 are open.
 - **Checked.** Lean: each theorem's type is his definition `Niceness.conj…`, imported unchanged at commit
   `7eb2feab`; each package rebuilt and audited by an AI agent that did not write it. So a person needs to read
   his files, not ours (`Statements.lean`, 270 lines; `Basic.lean`, 122; `Machine.lean`, 120, for the RAM model);
@@ -123,7 +125,7 @@ number of distinct values among the base-b digits of n² and n³.
   to Poisson(1), so D(n)/b → 1 − 1/e. It poses a local limit theorem for a typical (n², n³) as open. (i) is an
   explicit, Lean-checked form of the consequence D(n)/b → 1 − 1/e; (ii) and (iii) go beyond that law; none of the
   three is that local limit theorem. No paper on the digits of n² and n³ jointly, or on the number of distinct
-  digits of polynomial values in a growing base, was found (searches 2026-12-06, 2026-12-22).
+  digits of polynomial values in a growing base, was found in the literature (searches 2026-12-06, 2026-12-22). Outside written work since then (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`, December 2026, not peer-reviewed) treats the digits of n² and n³ jointly in large prime-power bases, including a Poisson law for the middle digits on a conditioned family; it does not concern the laws above.
 - **Checked.** (i) `Edge.LLN` ([`PUSH24/E/edge/`](PUSH24/E/edge/), which also proves `Edge.E1`, the joint
   equidistribution of prescribed middle digits of n² and n³); I_b and D are imported from Stoyell's package;
   rebuilt and audited by an AI agent that did not write it: no error, three gaps of wording. (ii)

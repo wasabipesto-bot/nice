@@ -72,7 +72,7 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
 | **How much must be controlled** | [M/J] Any constructive method must control about 90 % of the output digits before it gambles; the two ends give 40 %; every local move on n scrambles 60 % of the outputs; the best sparse family found controls 53 % and exists only above base 1,808. Sampling at bases 62–200 shows a small excess of repeated digits (+0.16 to +0.38 pairs), no bias in favour | BX.2 (2026-11-21); `BX/ROUND2.md` |
 | **Sparse rational roots on few lanes** (bounded skeletons, an outside model's cap, 2026-12-22) | [P] A root whose square lies on O(1) arithmetic lanes and whose cube lies on O(1) quadratic lanes has at most 0.76b + o(b) distinct digits: Theorem 7 for prime b − 1, Theorem 8 for the skeleton 1 − 2X^d + X^s with boundedly many corrections, odd K (checked once, narrower: false as broadly worded for composite b − 1). The measured plateau 0.753 lies below the cap and is not explained by it; block-reset roots (many short lanes) are outside it and reach 9/10 (C6B.1). | W.3 |
 
-For the **existence form** of conjecture 6: the written proof's method stops at θ < 0.6386; the Lean route of `PUSH24/E/edge/` reaches 0.6405 (its limit is 0.64053). Contributed written proofs (C6E.1, C6E.2) reach every θ < 0.7793 by other routes, for all sufficiently large b (threshold not evaluated). Prescribing all but two of
+For the **existence form** of conjecture 6: the written proof's method stops at θ < 0.6386; the Lean route of `PUSH24/E/edge/` reaches 0.6405 (its limit is 0.64053). Contributed written proofs (C6E.1, C6E.2) reach every θ < 0.7793 by other routes, for all sufficiently large b (threshold not evaluated). An outside written proof reaches 0.95 for large admissible prime powers by counting roots whose two middle end windows are injective into the leftover alphabet (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; existence only). Prescribing all but two of
 the root's digits measures 0.659·b–0.663·b at bases 49–85, but the equidistribution argument needs the free part
 of the root to be longer than the prescribed part, so that is not proved (`C6/NOTES.md`, `FINDINGS.md`).
 
@@ -138,10 +138,11 @@ since 2026-12-15 five rows of such bases (b − 1 = 2^e, every e; 3^e, e ≥ 16;
 are settled by other, contributed arguments (C12.37, C12.35, C12.38, C12.39, C12.40, C12.41), and since 2026-12-16
 every base with b − 1 ≥ 2·10¹⁷ outside a thin heavy-smooth family is settled by a written proof (C12.43).
 
-## 3a. Conjecture 3: assessed, out of reach of these tools
+## 3a. Conjecture 3: our routes, which failed (the conjecture was proved elsewhere)
 
-A contributed partial result exists since 2026-12-15 (C6E.2, `contrib/lumen/middle-alphabet/`, checked twice): a
-reserved-alphabet construction for all sufficiently large b; it gives neither clause of the conjecture in full.
+Proved in Lean elsewhere for b = 2ᵏ (audited here, `Z3/AUDIT-LEAN.md`), in writing for admissible prime powers (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`).
+What follows is why our routes failed. A contributed partial result (C6E.2, `contrib/lumen/middle-alphabet/`, checked twice):
+a reserved-alphabet construction for all sufficiently large b; it gives neither clause of the conjecture in full.
 
 The statement (from the Lean form, which agrees with the prose): for large b = 2ᵏ with 4 ∤ k, at least
 e^(−0.85b)·|A_b| roots have their b − L exterior letters distinct (all of n², and the cube outside positions
@@ -161,10 +162,13 @@ its scripts).
   logarithmic and the case looks provable. For the actual leftover sets it fails three times over: a generic
   set of density 1/5 has mass about 1.8·√b per digit, beyond any Weyl-type saving; fixing the set costs
   C(b, L) ≈ e^(−0.5b); and the indicator of "all exterior letters distinct" has Fourier mass about b^(0.4b)
-  against a budget of about b^(0.05b).
+  against a budget of about b^(0.05b). The outside proof avoids all three: no Fourier ℓ¹ mass (Gowers norms of 1_D − p and a convex centered expansion), no
+  fixed set (conditioning on the actual unused set with error e^(−100b) per set), and no Fourier expansion of exterior
+  distinctness (recursion over scales and norm-free comparison lemmas).
 - Weaker statements within reach: [P, proved in the notes, not independently checked] for every b ≥ 16 with b mod 5 ≠ 1, at least e^(−0.1b − O(log b))·|A_b| roots have the low ⌊b/10⌋ digits of n² and of n³
   all distinct (from the greedy lemma of the conjecture-6 proof); [J, sketched only] a (1/5)^L share of roots
-  have all middle-third cube digits in a fixed interval of L labels.
+  have all middle-third cube digits in a fixed interval of L labels. These are superseded asymptotically for prime powers
+  by the outside proof; W1 remains the only explicit, every-base statement.
 
 ## 4. Conjecture 10: routes left behind on the way to the proof
 

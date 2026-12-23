@@ -1,0 +1,779 @@
+I think there is a fairly strong obstruction of type **(2)**. It uses a second digit-sum congruence, but not one that is forced by the arithmetic of squares and cubes.
+
+The important point is that the obstruction can be made consistent not only with the two precision regimes you describe, but also with an analogue of the **power-saving sparse projection comparison** in S6. Thus retaining the rational projection in the formulation of the obstruction makes a real difference, but does not appear to eliminate the obstruction.
+
+I will give the construction and proof. This is a result about probability laws on words, not about polynomial values. I do not have a lower bound for the nice-number problem itself.
+
+---
+
+# 1. The obstruction: hiding the permutation event in one bit
+
+Put
+\[
+ m=b-1,\qquad
+ \Sigma(z)=\sum_{i=0}^{L-1}z_i,\qquad
+ s=\sum_{d\in D}d.
+\]
+Fix any \(D\subseteq\{0,\ldots,b-1\}\) of size \(L\).
+
+Write \(\lambda\) for the uniform law on the full word space \([b]^L\), and let
+\[
+ \nu=\lambda(\ \cdot\mid \Sigma\equiv s\pmod m).
+\]
+This is the natural uniform-digit model incorporating the compulsory digit-sum congruence.
+
+Here is the elementary observation behind the construction:
+
+> Every permutation of \(D\) lies in the residue class
+> \(\Sigma\equiv s\pmod {2m}\), rather than just in the class
+> \(\Sigma\equiv s\pmod m\).
+
+Consequently the law
+\[
+ \mu_0=\lambda(\ \cdot\mid\Sigma\equiv s+m\pmod {2m})
+ \tag{1}
+\]
+has no permutations of \(D\).
+
+On the original congruence class, this is just conditioning on the opposite value of the bit
+\[
+ (-1)^{(\Sigma-s)/m}.
+\]
+
+The useful feature is that this bit is virtually invisible to a product of sufficiently many Fourier-uniform masks. And its correlation with a product containing linearly many small-Gowers-norm factors is **power-saving in \(N\)**, not just exponentially small in \(L\).
+
+There is a complication: (1) does not give power-saving accuracy on arbitrary sparse tests. I will correct that by a small multiplicative perturbation, preserving the zero on permutations.
+
+That correction is the main technical part of the answer.
+
+---
+
+# 2. A precise obstruction theorem
+
+Here and below, \(L\asymp b\) is enough. There is no prime-power hypothesis.
+
+Choose a central interval \(J\) of \(M=\lfloor 3L/5\rfloor\) positions, and put
+\[
+ k=\lfloor M/16\rfloor.
+\]
+The particular constants are conservative.
+
+**Theorem (word-law obstruction).** For every sufficiently large \(b\) and every \(D\) of size \(L\), there exists a probability law \(\mu=\mu_D\) on \([b]^L\) with the following properties.
+
+### A. Correct compulsory congruence, but no permutations
+
+\[
+ \mu(\Sigma\equiv s\pmod m)=1,\qquad
+ \mu(z\text{ is a permutation of }D)=0.
+\]
+
+In fact \(\mu\) is supported on \(\Sigma\equiv s+m\pmod {2m}\).
+
+### B. Exact agreement on many arbitrary-coordinate tests
+
+For every bounded function \(F\) depending arbitrarily on the coordinates outside \(J\), and on at most \(k\) specified coordinates inside \(J\),
+\[
+ \boxed{\mathbb E_\mu F=\mathbb E_\nu F.}
+ \tag{2}
+\]
+
+In particular, the entire joint distribution of the two end windows, each of length about \(L/5\), is exactly correct.
+
+### C. Power-saving accuracy on dense small-norm products
+
+Let \(|f_i|\leq 1\). Suppose that at least \(\eta L\) of them satisfy
+\[
+ \|f_i\|_{U^{r_i}(\mathbb Z/b)}\leq b^{-a}
+\]
+for fixed \(a,\eta>0\) and \(r_i\geq2\). Then
+\[
+ \left|\mathbb E_\mu\prod_i f_i(z_i)\right|
+ +
+ \left|\mathbb E_\nu\prod_i f_i(z_i)\right|
+ \leq b^{-\Omega_{a,\eta}(L)}.
+ \tag{3}
+\]
+
+The designated coordinates need not lie in \(J\).
+
+### D. Exponentially accurate relative estimates for Fourier-uniform mask products
+
+Let \(R_i\subseteq[b]\) be nonempty. Suppose that for at least \(\eta L\) coordinates,
+\[
+ \max_{1\le h<b}
+ \left|\frac1{|R_i|}\sum_{d\in R_i}e(hd/b)\right|
+ \leq b^{-a}.
+\]
+There is no condition on the other masks. Then
+\[
+ \boxed{
+ \mu(z_i\in R_i\ \forall i)
+ =
+ \left(1+O(e^{-cL})\right)\prod_i\frac{|R_i|}{b}
+ }
+ \tag{4}
+\]
+for some \(c=c(a,\eta)>0\), uniformly in the masks.
+
+The same holds for \(\nu\).
+
+In particular, if \(D\) is typical in the sense of S2,
+\[
+ \mu(D^L)=(1+O(e^{-cL}))(L/b)^L,
+\]
+despite the complete absence of permutations.
+
+### E. A sparse rational-projection comparison with power-saving error
+
+Let \(y\) be any contiguous digit window containing \(J\). Let \(\Pi\) be the projection from S5, with \(Q=\exp(Cb)\) for any fixed \(C\), acting on this window.
+
+If \(|f|\leq1\) depends arbitrarily on the coordinates outside \(J\) and on at most \(\lfloor k/8\rfloor\) specified coordinates inside \(J\), then
+\[
+ \boxed{
+ |\mathbb E_\mu(f-\Pi f)|\leq b^{-\Omega(L)}.
+ }
+ \tag{5}
+\]
+
+Also, (5) holds for products of arbitrary bounded functions outside \(J\) and factors inside \(J\) which are either \(1\) or have \(U^r\)-norm at most \(b^{-a}\), **without a sparsity restriction**.
+
+The exponent in (5) may depend on \(a\). For sufficiently large \(b\), this beats \(\exp(-100b)\).
+
+---
+
+Properties C and D are the two precision regimes in your question. Property E is included because otherwise one might reasonably object that the sparse comparison in S6 conveys information not captured by those regimes.
+
+I have checked the following proof analytically. It is not machine-checked.
+
+---
+
+# 3. First lemma: correcting the parity filter without restoring permutations
+
+This is the lemma I would isolate if developing the obstruction further.
+
+Define the two unnormalized densities relative to \(\lambda\):
+\[
+ W=m\,1_{\Sigma\equiv s\pmod m},\qquad
+ V=2m\,1_{\Sigma\equiv s+m\pmod{2m}}.
+\]
+
+Let \(\mathcal V_k\) be the linear span of functions depending arbitrarily on the coordinates outside \(J\) and on at most \(k\) coordinates of \(J\). Let \(P\) be the orthogonal projection onto \(\mathcal V_k\) in \(L^2(\lambda)\).
+
+**Lemma 1.** With the above choices of \(M,k\), there is a real-valued \(g\in\mathcal V_k\) such that
+\[
+ P\big(V(1+g)\big)=PW,
+ \tag{6}
+\]
+and
+\[
+ \|g\|_\infty\leq e^{-c_1M}.
+ \tag{7}
+\]
+Moreover, \(g\) has an expansion
+\[
+ g(z)=\sum_\alpha c_\alpha
+       \prod_{j=0}^{L-1} e(\alpha_j z_j),
+ \qquad
+ \alpha_j\in \frac1{2m}\mathbb Z/\mathbb Z,
+ \tag{8}
+\]
+with
+\[
+ \sum_\alpha |c_\alpha|\leq e^{-c_1M}.
+ \tag{9}
+\]
+
+In each summand of (8), at most \(k\) frequencies inside \(J\) are nonzero.
+
+The useful feature is (9), not merely (7). A small sup-norm perturbation of size \(e^{-cL}\) could otherwise destroy the dense power-saving estimates.
+
+## Proof
+
+Write
+\[
+ \phi(t)=\frac1b\sum_{d=0}^{b-1} e(td).
+\]
+
+The basic estimate is
+\[
+ \rho_b:=
+ \max_{1\leq a<2m}
+ |\phi(a/(2m))|
+ \leq \frac2\pi+o(1).
+ \tag{10}
+\]
+
+In fact, for nonzero even \(a\), the modulus is \(1/b\). For odd \(a\), it is
+\[
+ \frac{|\cot(\pi a/(2m))|}{b}.
+\]
+
+The limiting constant \(2/\pi<1\) is the source of all the slack.
+
+### The low-coordinate projection
+
+For \(T\subseteq J\), let \(E_T\) denote averaging over the coordinates in \(J\setminus T\), keeping all coordinates outside \(J\) fixed.
+
+The ordinary product-space ANOVA decomposition gives
+\[
+ P=\sum_{\substack{S\subseteq J\\|S|\leq k}}
+     \sum_{T\subseteq S}(-1)^{|S|-|T|}E_T.
+ \tag{11}
+\]
+The sum of absolute coefficients in this representation is at most
+\[
+ B_{M,k}:=\sum_{j=0}^k {M\choose j}2^j.
+ \tag{12}
+\]
+
+Consider a phase product
+\[
+ u(z)=\prod_i e(\alpha_i z_i)
+\]
+with at most \(k\) nonzero frequencies in \(J\).
+
+For every nonzero \(a\bmod 2m\), the product
+\[
+ e(a\Sigma/(2m))u(z)
+\]
+has frequency exactly \(a/(2m)\) on at least \(M-k\) central coordinates. In each term \(E_T\) of (11), at least \(M-2k\) of these are averaged.
+
+Consequently,
+\[
+ P\big(e(a\Sigma/(2m))u\big)
+\]
+has an expansion in phase products of central support at most \(k\), with sum of absolute coefficients bounded by
+\[
+ B_{M,k}\rho_b^{M-2k}.
+ \tag{13}
+\]
+
+This estimate remains valid term by term in any absolutely summable expansion into such products.
+
+### Inverting a small operator
+
+On \(\mathcal V_k\), define
+\[
+ K u=P((1-V)u).
+\]
+The Fourier expansion of \(1-V\) has \(2m-1\) nonconstant phases, with coefficients of modulus one.
+
+Thus in the phase-product coefficient norm used above,
+\[
+ \|K\|\leq
+ \epsilon:=
+ (2m-1) B_{M,k}\rho_b^{M-2k}.
+ \tag{14}
+\]
+
+At \(k/M\leq1/16\),
+\[
+ \frac1M\log B_{M,k}
+ \leq H(1/16)+\frac{\log2}{16}+o(1)
+ <0.278+o(1),
+\]
+whereas
+\[
+ \frac{M-2k}{M}\log(2/\pi)
+ \leq -0.395+o(1).
+\]
+Hence
+\[
+ \epsilon\leq e^{-\Omega(M)}.
+ \tag{15}
+\]
+
+Exactly the same reasoning gives
+\[
+ \|P(W-V)\|_{\text{phase coefficients}}\leq\epsilon,
+\]
+since \(W-V\) consists only of nonconstant phases with denominator \(2m\).
+
+Now set
+\[
+ \boxed{
+ g=(I-K)^{-1}P(W-V)
+   =\sum_{j\geq0}K^jP(W-V).
+ }
+ \tag{16}
+\]
+
+This series has coefficient norm at most \(\epsilon/(1-\epsilon)\). In particular it has the asserted sup-norm bound and is real-valued.
+
+Finally, for \(g\in\mathcal V_k\),
+\[
+ (I-K)g=P(Vg).
+\]
+Equation (16) therefore gives
+\[
+ P(Vg)=P(W-V),
+\]
+which is precisely (6). \(\square\)
+
+---
+
+## Constructing the probability law
+
+Define
+\[
+ d\mu=\frac{V(1+g)}{\mathbb E_\lambda W}\,d\lambda.
+ \tag{17}
+\]
+
+This is nonnegative by (7). Its total mass is one by (6), because constants belong to \(\mathcal V_k\).
+
+Moreover,
+\[
+ \mathbb E_\lambda W=1+O(b^{1-L}).
+\]
+
+Equation (6) gives exact agreement with \(\nu\) on \(\mathcal V_k\). This proves A and B.
+
+Notice what made this work: **we corrected the density multiplicatively on its surviving support**. Subtracting a low-degree approximation directly from a parity filter would generally introduce mass on the forbidden residue class or violate nonnegativity.
+
+That distinction is important.
+
+---
+
+# 4. Why both precision regimes survive
+
+## 4.1. Small Gowers norms: power saving survives
+
+For any \(f:[b]\to\mathbb C\) and any real \(t\), Fourier interpolation on \(\mathbb Z/b\) gives
+\[
+ \left|\mathbb E_{d\in[b]} f(d)e(td)\right|
+ \leq C\log b\,
+       \max_{h\bmod b}|\widehat f(h)|.
+ \tag{18}
+\]
+This follows from the \(O(\log b)\) Fourier \(\ell^1\)-norm of the restriction of a real-frequency phase to \([b]\).
+
+Also, for \(r\geq2\),
+\[
+ \max_h|\widehat f(h)|\leq\|f\|_{U^r(\mathbb Z/b)}.
+\]
+
+By Lemma 1, the density \(V(1+g)\) has a phase-product expansion with coefficient mass at most
+\[
+ 2m(1+e^{-\Omega(M)}).
+\]
+The frequencies are not required to be the same on different coordinates, which is why (18) is convenient.
+
+For each summand of this expansion, the product average in (3) factors. Every designated coordinate contributes at most \(C b^{-a}\log b\), and every other one at most one.
+
+Thus
+\[
+ \left|\mathbb E_\mu\prod_i f_i\right|
+ \leq O(b)(Cb^{-a}\log b)^{\eta L}
+ =b^{-\Omega_{a,\eta}(L)}.
+ \tag{19}
+\]
+
+The proof for \(\nu\) is even simpler.
+
+This proves C.
+
+In particular, the obstruction does **not** exploit any weakness in the specific cubic-differencing implementation of S3. Even an estimate for all bounded products with the stipulated small-norm factors, in arbitrary locations, is compatible with the obstruction.
+
+## 4.2. Fourier-uniform masks: relative exponential accuracy survives
+
+Suppose \(R\) is a nonempty mask satisfying the hypothesis of D. Applying the same real-frequency interpolation to its normalized counting measure gives
+\[
+ \frac1{|R|}\sum_{d\in R}e(td)
+ =
+ \phi(t)+O(b^{-a}\log b)
+ \tag{20}
+\]
+uniformly in real \(t\).
+
+Hence, for every nonzero \(a'\bmod 2m\),
+\[
+ \left|\frac1{|R|}\sum_{d\in R}e(a'd/(2m))\right|
+ \leq \frac2\pi+o(1).
+ \tag{21}
+\]
+
+Let \(B=\prod_i R_i\). Expanding just the single sum-congruence filter \(V\) yields
+\[
+ \frac{\mathbb E_\lambda 1_B V}{\lambda(B)}
+ =
+ 1+O\left(2m(2/\pi+o(1))^{\eta L}\right).
+ \tag{22}
+\]
+
+The multiplicative correction \(1+g\) changes this estimate by a relative \(O(e^{-c_1M})\), since \(V\geq0\). This proves (4).
+
+The fact that the estimate is **relative to \(\lambda(B)\)** is essential. It is valid even for extremely small rectangles.
+
+It also immediately implies the same estimate for arbitrary nonnegative mixtures of these mask products, with no dependence on the number of mixture components.
+
+---
+
+# 5. The stronger part: compatibility with a common rational projection
+
+Here is why I believe the obstruction addresses more than just the simplified formulation of your two precision regimes.
+
+The extra parity bit uses a digit-sum phase, not an ordinary rational phase of the integer represented by the middle word. Indeed,
+\[
+ \sum_j z_j\pmod{2(b-1)}
+\]
+is generally not determined by that integer modulo \(2(b-1)\).
+
+So one must check that a comparison involving \(\Pi\) cannot detect the modification through its off-zero coefficients. Exact sparse marginal agreement alone does not immediately imply this.
+
+The following elementary projection lemma handles it.
+
+## Lemma 2. Sparse marginals control sparse projections
+
+Let \(\mu,\nu\) be two probability laws satisfying (2), with no additional assumptions.
+
+Let \(y\) be a contiguous window containing \(J\), and let \(\Pi\) be as in the theorem. If \(f\) is bounded by one and depends on at most \(k/8\) coordinates of \(J\), with arbitrary dependence elsewhere, then
+\[
+ \left|\mathbb E_\mu\Pi f-\mathbb E_\nu\Pi f\right|
+ \leq b^{-\Omega(L)}.
+ \tag{23}
+\]
+
+### Proof
+
+Fix a frequency \(\theta\) in the projection. Index digits relative to the beginning of \(y\), and put
+\[
+ \beta_j=b^j\theta\pmod1
+\]
+with centered representatives.
+
+Write
+\[
+ c_\theta(x,z)=
+ \mathbb E_{y'} f(x,y',z)e(-\theta y').
+\]
+
+Let
+\[
+ B_\theta=\{j\in J:\|\beta_j\|\geq b^{-1/2}\}.
+\]
+
+There are two cases.
+
+**Case 1: \(|B_\theta|>k/4\).**
+
+At least \(k/8\) coordinates in \(B_\theta\) are coordinates on which \(f\) does not depend.
+
+Averaging over any such coordinate contributes
+\[
+ |\phi(\beta_j)|\leq\frac1{2b\|\beta_j\|}
+ \leq \tfrac12 b^{-1/2}.
+\]
+Therefore
+\[
+ \|c_\theta\|_\infty\leq b^{-\Omega(k)}.
+ \tag{24}
+\]
+
+**Case 2: \(|B_\theta|\leq k/4\).**
+
+We can assume that \(\|c_\theta\|_\infty\) is not already \(b^{-\Omega(k)}\).
+
+Consider the additional set of coordinates with
+\[
+ \frac1{2b}\leq\|\beta_j\|<b^{-1/2},
+ \qquad
+ \|\beta_{j+1}\|<b^{-1/2}.
+\]
+At each of these,
+\[
+ |\phi(\beta_j)|
+ =\frac{|\sin(\pi b\beta_j)|}
+        {b|\sin(\pi\beta_j)|}
+ \ll b^{-1/2}.
+\]
+Thus if this additional set has more than \(k/4\) elements, we again obtain (24).
+
+Otherwise, outside an exceptional set of at most
+\[
+ 3k/4+O(1)
+\]
+central positions, we have both
+\[
+ \|\beta_j\|<1/(2b),\qquad
+ \|\beta_{j+1}\|<b^{-1/2}.
+\]
+The base-\(b\) recurrence then implies
+\[
+ \|\beta_j\|<b^{-3/2}.
+\]
+
+On every such good coordinate,
+\[
+ e(\beta_j z_j)=1+r_j(z_j),
+ \qquad \|r_j\|_\infty\ll b^{-1/2}.
+\]
+
+Expand the product of these \(1+r_j\)'s and retain only terms containing at most \(k/8\) of the \(r_j\)'s. Keeping the exceptional coordinates intact, this approximates \(e(\theta y)\) by a function in \(\mathcal V_k\), with uniform error at most
+\[
+ \sum_{u> k/8}{M\choose u}(C b^{-1/2})^u
+ \leq b^{-\Omega(k)}.
+ \tag{25}
+\]
+
+Here the \(O(1)\) endpoint losses are harmless for large \(k\).
+
+The coefficient \(c_\theta(x,z)\) depends only on coordinates outside \(y\), so multiplication by it preserves membership in \(\mathcal V_k\).
+
+The contribution of this frequency to the difference of expectations is therefore \(b^{-\Omega(k)}\), either by (24) or by (25) and exact marginal agreement.
+
+Finally, there are at most \(Q^2=e^{O(b)}\) frequencies. Since \(k=\Theta(L)\), summing proves (23). \(\square\)
+
+---
+
+## Applying the lemma to the obstruction
+
+Under \(\nu\), the density on \(y\), conditional on the exterior of \(y\), is proportional to
+\[
+ 1_{y\equiv s'\pmod m}
+\]
+because \(b\equiv1\pmod m\).
+
+Its unnormalized Fourier expansion uses only frequencies \(a/m\), which belong to the projection. The near-orthogonality of distinct rational phases on the interval of length \(b^{|y|}\) thus gives, for every bounded \(f\),
+\[
+ |\mathbb E_\nu(f-\Pi f)|
+ \ll b^{O(1)}Q^{O(1)}b^{-|y|}
+ =b^{-\Omega(L)}.
+ \tag{26}
+\]
+This is just the geometric-series bound and rational separation; it needs no uniformity of \(f\).
+
+Combining (2), (23), and (26) proves (5) for sparse \(f\).
+
+For a product with more than \(k/8\) small-norm factors inside \(J\), the unprojected average is power-saving by (19). Moreover, (18), applied coordinate by coordinate in the projection coefficient, gives
+\[
+ \|\Pi f\|_\infty
+ \leq Q^2(Cb^{-a}\log b)^{k/8}
+ =b^{-\Omega(L)}.
+\]
+This proves the remaining assertion in E.
+
+**So the obstruction survives the sparse/dense split itself**, including the comparison with a common projection and subsequent linear reassembly for products whose central factors are \(1\) or small-norm functions.
+
+---
+
+# 6. What this does and does not rule out
+
+The word-law theorem gives a reasonably sharp answer to your question (2).
+
+One can append the constructed law as a conditional middle-word kernel to any model of the exterior:
+
+* generate the exterior as before;
+* on \(X\), retain exactly its leftover alphabet \(D\);
+* conditional on that exterior, use \(\mu_D\) for the middle.
+
+All estimates above are uniform in \(D\), except that Fourier-uniformity of the masks is required where stated. Thus one need not change the exterior law, its distinctness probability, or the distribution of leftover alphabets.
+
+The obstruction has the following consequences.
+
+| Information available to a proof | Compatible with zero permutations? |
+|---|---:|
+| Exact endpoint joint law through about \(L/5\) each | Yes |
+| Exact arbitrary marginal tests on a small linear fraction of additional coordinates | Yes |
+| Power-saving dense small-Gowers products | Yes |
+| Relative \(e^{-\Omega(L)}\) estimates for Fourier-uniform mask products | Yes |
+| Nonnegative mixtures of those mask products | Yes |
+| Sparse comparison against a common rational projection | Yes |
+| The compulsory digit-sum congruence | Yes |
+
+There is also an immediate implication for occupancy statistics. The density of \(\mu\) relative to \(\nu\) is bounded by \(2+o(1)\). Conditional on \(D^L\) for Fourier-typical \(D\), it is still bounded by \(2+o(1)\). Consequently any occupancy-profile concentration statement holding with probability \(1-o(1)\) in that conditioned uniform model transfers to \(\mu\).
+
+The Poisson profile and the absence of permutations are entirely compatible.
+
+### An important qualification
+
+This is **not** an impossibility theorem for proofs using the arithmetic machinery underlying S3, S6, and S7.
+
+In particular, I have not constructed a law on roots \(n\) with the translation identities, carry identities, and polynomial relations used before the Cauchy–Schwarz reductions. Nor have I matched every conceivable twisted correlation with a root variable.
+
+It is an impossibility theorem for proofs whose information about the middle is exhausted by the classes of estimates in A–E (with the indicated or weaker accuracy).
+
+That distinction points to a potentially useful research direction: look for information in the arithmetic machinery that does not survive reduction to those output estimates.
+
+## A concrete distinguishing statistic
+
+The simplest statistic that completely distinguishes the two laws is
+\[
+ T_D(z)=e\left(\frac{\Sigma(z)-s}{2(b-1)}\right).
+ \tag{27}
+\]
+
+On the compulsory congruence class it is real and equals \(+1\) or \(-1\).
+
+Under the obstruction,
+\[
+ \mathbb E_\mu T_D=-1.
+\]
+Under the uniform congruence model,
+\[
+ \mathbb E_\nu T_D=O\left(b(2/\pi+o(1))^L\right).
+\]
+
+It is a single-digit product, but each digit factor has a large Fourier coefficient, approximately \(2/\pi\) at its nearest grid frequencies. Thus it avoids C. It is a signed test, so D does not control it.
+
+I would regard proving something nontrivial about (27) for actual roots, **conditional on exterior distinctness and middle membership**, as a useful diagnostic for an extension of the present method.
+
+It would not by itself prove existence of permutations. The point is that it would demonstrate that the extension accesses information genuinely absent from the current precision regimes.
+
+---
+
+# 7. A finite exact test of the construction
+
+There is a small-parameter test of the multiplicative correction that does not require enumerating roots, permutations, or words.
+
+I propose
+\[
+ b=97,\quad L=20,\quad m=96,\quad M=20,\quad k=1,
+\]
+using the whole word as the central interval for this test, and the fixed alphabet
+\[
+ D=\{19j+t:0\leq j<5,\ t\in\{0,1,4,6\}\}.
+ \tag{28}
+\]
+
+This has the intended density \(20/97\). Its sum is \(815\), so the two residues modulo 192 are \(47\) and \(143\).
+
+For this special case the correction is symmetric and degree one, so the corrected density has the particularly simple form
+\[
+ V(z)\sum_{i=1}^{20}u(z_i).
+ \tag{29}
+\]
+There are only 97 rational unknowns \(u(d)\).
+
+Let \(C_r^A(t)\) denote the number of length-\(r\) words on alphabet \(A\) whose digit sum is \(t\bmod192\). Write \(C_r=C_r^{[97]}\).
+
+Requiring exact agreement of the one-coordinate marginals gives the linear system
+\[
+ \begin{split}
+ C_{19}(143-x)u(x)
+ &+19\sum_{d=0}^{96} C_{18}(143-x-d)u(d)\\
+ &=\frac{C_{19}(47-x)+C_{19}(143-x)}2,
+ \quad 0\leq x<97.
+ \end{split}
+ \tag{30}
+\]
+All arguments of \(C_r\) are taken modulo 192.
+
+### My prediction
+
+For the exact rational solution of (30):
+
+1. Every \(u(d)\) is positive.
+2. For every word, the multiplicative correction satisfies
+   \[
+   0.978<\sum_i u(z_i)<1.022.
+   \]
+3. The corrected law has exactly the compulsory one-coordinate marginals.
+4. Its \(D^{20}\) probability is within \(6\%\) of the compulsory-congruence model.
+5. Its permutation probability is exactly zero.
+
+Items 1–3 and 5 follow from the finite version of the proof. For the finite coefficient bound in Lemma 1, one can use the sharper sum over individual frequencies,
+\[
+ \epsilon\leq39\sum_{a=1}^{191}|\phi(a/192)|^{18}
+ \leq39\left(2(0.631)^{18}+190(0.211)^{18}\right)
+ <0.021.
+\]
+Here \(39\) is the coefficient bound for the degree-one projection, written as the sum of the 20 one-coordinate projections minus 19 times the constant projection.
+
+For item 4, the alphabet in (28) was chosen for a checkable Fourier bound. Its characteristic function factors into a five-term progression and a four-term sum. The latter satisfies
+\[
+ \left|1+e(t)+e(4t)+e(6t)\right|^2
+ =3+\frac{\sin(13\pi t)}{\sin(\pi t)}.
+\]
+Bounding these two factors gives
+\[
+ \max_{1\leq a<192}|\phi_D(a/192)|<0.73.
+\]
+For example, for centered frequencies of absolute index \(1,\ldots,9\) the progression factor suffices, for indices \(10,\ldots,14\) use the displayed four-term identity directly, and for indices at least 15 bound its numerator by one.
+
+Parseval then gives
+\[
+ \sum_{a=1}^{191}|\phi_D(a/192)|^{20}
+ \leq (192/20-1)(0.73)^{18}<0.031.
+\]
+Combining this with the correction bound proves the claimed \(6\%\) tolerance.
+
+Here is executable exact-arithmetic Python. I have not run it; the numerical inequalities above are analytic bounds, not reported experimental output.
+
+```python
+from sympy import Matrix, Rational
+
+b, L, q = 97, 20, 192
+A = list(range(b))
+D = [19*j + t for j in range(5) for t in (0, 1, 4, 6)]
+
+s = sum(D) % q
+t = (s + 96) % q
+assert (s, t) == (47, 143)
+
+# Cyclic sum-count DP. Python integers throughout.
+def tables(alphabet, length):
+    C = [[1] + [0]*(q-1)]
+    for _ in range(length):
+        old = C[-1]
+        C.append([
+            sum(old[(r-d) % q] for d in alphabet)
+            for r in range(q)
+        ])
+    return C
+
+C = tables(A, L)
+H = tables(D, L)
+
+# Exact linear system, equation (30).
+B = Matrix(b, b, lambda x, d:
+    (C[19][(t-x) % q] if x == d else 0)
+    + 19*C[18][(t-x-d) % q])
+
+rhs = Matrix([
+    Rational(C[19][(s-x) % q] + C[19][(t-x) % q], 2)
+    for x in A
+])
+
+# DomainMatrix-based exact inverse in recent SymPy versions.
+u = B.inv(method="DM") * rhs
+
+assert B*u == rhs
+assert min(u) > 0
+
+lo = L*min(u)
+hi = L*max(u)
+
+assert lo > Rational(978, 1000)
+assert hi < Rational(1022, 1000)
+
+# Ratio of the corrected D^L probability to the
+# compulsory-congruence D^L probability.
+# The two laws have the same normalizing constant.
+ratio = (
+    2*L*sum(u[d]*H[19][(t-d) % q] for d in D)
+    / (H[20][s] + H[20][t])
+)
+
+assert abs(ratio - 1) < Rational(6, 100)
+
+print("correction range:", float(lo), float(hi))
+print("membership probability ratio:", float(ratio))
+print("permutations surviving:", int(sum(D) % q == t))
+```
+
+The dynamic programming is negligible; the only substantive computation is the \(97\times97\) rational solve. A fraction-free solver such as FLINT can also be used if the local SymPy version is slow.
+
+**What would refute this finite prediction:** a negative entry of \(u\), a singular system, a correction outside the stated interval, or a membership ratio outside the stated interval. These would indicate an error in the finite application of the proof, not merely an unfavorable arithmetic fluctuation.
+
+---
+
+# 8. My assessment
+
+The most significant aspect of this obstruction is that it does not need a delicate occupancy construction. A single hidden congruence bit suffices, and a very small multiplicative correction renders it invisible even to a linear number of arbitrary-coordinate marginal tests.
+
+I am confident in the abstract word-law argument, subject to ordinary checking of the projection and operator estimates. The part I am **not** claiming is that the word-law assumptions exhaust every piece of usable information in your written proof. That would require examining the intermediate twisted estimates in their original, root-dependent form.
+
+My tentative conclusion is that the next useful advance is unlikely to come just from improving the accuracy in S5 from \(e^{-\Omega(\log^2 b)}\) to an unspecified \(e^{-\Omega(b)}\), or from extending the number of exact endpoint marginals a little. The obstruction already admits both kinds of strengthening.
+
+What would change the situation is information about **structured, non-small-norm signed digit products at conditional exponential scales**, or a root-dependent comparison that cannot be modeled by a freely chosen word law. The statistic (27) provides a particularly simple benchmark for whether a proposed new lemma actually supplies that information.

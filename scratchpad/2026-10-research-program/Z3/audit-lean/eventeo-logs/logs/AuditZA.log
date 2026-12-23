@@ -1,0 +1,40 @@
+Niceness.C3.Cost.Mid.conjectureThree : Niceness.conj3
+def Niceness.conj3 : Prop :=
+∃ B,
+  ∀ b ∈ Niceness.powTwoFamily,
+    B ≤ b →
+      Real.exp (-(85 / 100) * ↑b) * ↑(Niceness.A b).card ≤
+        ↑(Finset.filter (Niceness.MiddleUsesLeftover b) (Niceness.A b)).card
+@[reducible] def Niceness.A : ℕ → Finset ℕ :=
+fun b => Niceness.sieveRoots b 2 3
+def Niceness.sieveRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ => Finset.filter (Niceness.DigitSumOK b e₁ e₂) (Niceness.lengthRoots b e₁ e₂)
+def Niceness.lengthRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ =>
+  {n ∈ Finset.range (b ^ Niceness.rootBound b e₁ e₂) | Niceness.len b (n ^ e₁) + Niceness.len b (n ^ e₂) = b}
+def Niceness.rootBound : ℕ → ℕ → ℕ → ℕ :=
+fun b e₁ e₂ => (b - 2) / (e₁ + e₂) + 1
+def Niceness.DigitSumOK : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun b e₁ e₂ n => n ^ e₁ + n ^ e₂ ≡ b * (b - 1) / 2 [MOD b - 1]
+def Niceness.MiddleUsesLeftover : ℕ → ℕ → Prop :=
+fun b n => (Niceness.cubeExterior b n).Nodup ∧ ∀ d ∈ Niceness.cubeMiddle b n, d ∉ Niceness.cubeExterior b n
+def Niceness.cubeExterior : ℕ → ℕ → List ℕ :=
+fun b n =>
+  b.digits (n ^ 2) ++
+    List.map (Niceness.dig b (n ^ 3))
+      (List.filter (fun i => decide (i < Niceness.rootLen b ∨ 2 * Niceness.rootLen b ≤ i))
+        (List.range (Niceness.len b (n ^ 3))))
+def Niceness.cubeMiddle : ℕ → ℕ → List ℕ :=
+fun b n => List.map (fun i => Niceness.dig b (n ^ 3) (Niceness.rootLen b + i)) (List.range (Niceness.rootLen b))
+def Niceness.rootLen : ℕ → ℕ :=
+fun b => (b + 3) / 5
+def Niceness.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length
+def Niceness.dig : ℕ → ℕ → ℕ → ℕ :=
+fun b x i => x / b ^ i % b
+def Niceness.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+'Niceness.C3.Cost.Mid.conjectureThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'za_same_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'za_dan_conj3' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 24.7 s, peak RSS 6.40 GiB (6714112 KiB), exit 0

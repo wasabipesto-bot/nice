@@ -4,6 +4,10 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-23, 04:00 UTC: conjecture 3 proved in Lean elsewhere, audited here
+
+- **Recorder, 2026-12-23 04:00 UTC:** conjecture 3 is proved in Lean elsewhere (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`); our audit accepted it (Z3.1); the written prime-power proof and its companion were read once (Z3.2, Z3.3) and the tail law P2 was refereed (Z3.4); P13 and P14 posed; status documents brought to the current state (open: 1, 2, 4). Subagent tokens: Z-A 190 k in its second leg, Z-B1 303 k, Z-B2 245 k, Z-C 143 k; eventeo awake 03:35–03:55 UTC, released.
+
 ## 2026-12-22, 05:58 UTC: cycle 43: reconcile quiet; a literature sweep, an advisor consultation and the C6B notation fix started; status documents brought to the current-state rule
 
 - **Reconcile (05:41 UTC):** no open pull request or issue on the public repository (the contributor's last activity 2026-12-21 10:57 UTC); draft #286 unchanged (22 passed, 3 cancelled, 3 skipped; no comment; main not moved); the three watched repositories unchanged; Vast $0.00 for research this month; eventeo 0.39 kWh in 24 h and off. Usage estimate 42 % all-models, 42 % Fable.
