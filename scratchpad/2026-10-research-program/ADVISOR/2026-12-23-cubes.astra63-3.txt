@@ -1,0 +1,774 @@
+I have a reduction to a different arithmetic problem, but not a proof or a counterexample to (60). The reduction is to **cancellation on systems of balanced, separated tuples of cubic boxes**. It has two features that I think make it worth pursuing:
+
+* The arbitrary block functions disappear altogether. There is no Fourier \(l^1\) cost per free digit, and no application of a large sieve to unrestricted vectors of word frequencies.
+* One can rigorously exclude from the new problem all configurations containing a pair of samples that agree on sufficiently many blocks of even a single corner. This exclusion is somewhat nontrivial: estimating the probability of such a pair and discarding it by the triangle inequality would not work at the moment order we need.
+
+There is still a difficult cancellation conjecture for the remaining configurations. I will state it quantitatively, including the required moment order. In the original growing-base problem, if one only wants S3 and not the stronger block version, the moment order can be made **linear in \(b\)**, rather than exponential in \(L\).
+
+I also get a comparison with the fixed-base literature: a fixed-base version of (60) would imply a qualitative Rudin–Shapiro-along-cubes theorem. I give the implication below. This is one reason I would be cautious about expecting an elementary proof of the remaining discrepancy.
+
+## 1. First reduce (60) to predicting a single missing digit
+
+Write
+\[
+ Q=b^\ell,\qquad \ell=2L+4D,\qquad
+ M=b^{\ell-\mu},\qquad \mu=L-D.
+\]
+Use the corner shifts
+\[
+ h_1=0,\quad h_2=r,\quad h_3=u,\quad h_4=r+u,
+ \qquad u=b^\mu S.
+\]
+
+Initially work with the unsmoothed step functions. Define, for \(0\le k\le\ell\),
+\[
+ \mathcal A_k=
+ \mathbb E_{n,V}
+ \prod_{i=1}^4
+ \mathcal C_i F_i\left(
+ \left\lfloor\frac{(n+h_i)^3+b^kV}{b^\mu}\right\rfloor
+                 \bmod M\right),
+ \tag{66}
+\]
+where \(V\) is uniform modulo \(b^{\ell-k}\), and \(\mathcal C_i\) denotes the conjugations \(+,-,-,+\). An additional square weight can be included throughout.
+
+Then, exactly,
+\[
+ \mathcal A_\ell=\mathcal B,\qquad
+ \mathcal A_0=\mathcal D.
+\]
+The latter equality is with the common-translation integral (40), not a discretized approximation to it: the four arguments have differences in \(Q^{-1}\mathbb Z\), and their step functions are constant on the intervening \(Q^{-1}\)-cells.
+
+The elementary martingale difference identity is
+\[
+ \mathcal A_{k+1}-\mathcal A_k
+  =\sum_{a=1}^{b-1}\mathcal T_{k,a},
+ \tag{67}
+\]
+where
+\[
+ \mathcal T_{k,a}
+ =
+ \mathbb E_{n,V} e(aV/b)
+ \prod_{i=1}^4
+ \mathcal C_i F_i\left(
+ \left\lfloor\frac{(n+h_i)^3+b^kV}{b^\mu}\right\rfloor
+                 \bmod M\right).
+ \tag{68}
+\]
+Indeed, conditioning \(V\) on divisibility by \(b\) takes \(\mathcal A_k\) to \(\mathcal A_{k+1}\).
+
+This costs at most \(\ell(b-1)\) terms. In the regime of interest that is \(b^{o(D)}\).
+
+The interpretation of (68) is useful. The word is observed after replacing its common high part by a uniform translate. We ask whether a product of functions of the observed blocks predicts the *lowest digit of the translation*.
+
+For \(k\ge\mu\), we can alternatively absorb the observed digit at position \(k\) of the first corner into its block factor. Since
+\[
+ d_k(n^3+b^kV)=d_k(n^3)+V\pmod b,
+\]
+(68) is equivalent, up to that change of a bounded factor, to a correlation with
+\[
+ e(-a\,d_k(n^3)/b).
+ \tag{69}
+\]
+Thus it really is a missing-start-digit problem.
+
+I prefer (68) for the general argument, since it treats \(k<\mu\) as well and needs no convention about an artificial fractional start.
+
+The smoothing in the previous answers causes no substantive problem in this reduction. For \(\mathcal B\) use the original boundary estimate; for \(\mathcal D\) the common translation is itself uniform, so the \(L^1\) smoothing error is directly bounded by the boundary measure and the Fejér tail. Both errors are \(b^{-\Omega(D)}\) with the earlier cutoffs. We only need to telescope the unsmoothed difference.
+
+## 2. The tensor structure to retain
+
+I will describe the precise algebraic reduction before its arithmetic content.
+
+One row of the experiment (68) is
+\[
+ \omega=(n,V).
+\]
+For the averaged-shift version it is instead
+\[
+ \omega=(n,r_0,s_0,V)
+\]
+with the normalized triangular shift law and the allowed overlaps.
+
+Let
+\[
+ Y_1(\omega),\ldots,Y_d(\omega)
+\]
+denote **all the observed block values**, with different coordinates for different corners. Write \(H_j\) for the size of the alphabet of coordinate \(j\).
+
+For the block formulation, \(d=O_\delta(1)\) and
+\[
+ H_j\le b^{2\delta L}
+\]
+for the cube blocks. We may include a whole \(5D\)-digit square window at each corner as one more coordinate, since \(5D<2\delta L\) eventually. For the digit formulation, simply take individual digits as the coordinates.
+
+Absorb all conjugations into the factors, and put
+\[
+ \chi(\omega)=e(aV/b).
+\]
+The problem is now to bound
+\[
+ P(z)=\mathbb E_\omega\chi(\omega)
+              \prod_{j=1}^d z_{j,Y_j(\omega)},
+ \qquad |z_{j,x}|\le1.
+ \tag{70}
+\]
+
+The important point is that the number of scalar variables in (70) is
+\[
+ p=\sum_j H_j,
+\]
+not \(\prod_j H_j\). The latter is the size of the ambient frequency vector in the unsuccessful large-sieve formulation.
+
+### A high-moment identity
+
+Take \(2m\) independent rows \(\omega_1,\ldots,\omega_{2m}\). Give the first \(m\) sign \(+1\) and the others sign \(-1\); denote these signs by \(\epsilon_i\).
+
+Call the tuple **balanced** if, for every \(j\) and every possible value \(x\),
+\[
+ \#\{i\le m:Y_j(\omega_i)=x\}
+ =
+ \#\{i>m:Y_j(\omega_i)=x\}.
+ \tag{71}
+\]
+
+This is equality of the two histograms separately in each block, not equality of the two histograms of entire words.
+
+Then
+\[
+ \boxed{\displaystyle
+ Z_m:=\int_{\mathbb T^{p}}|P(z)|^{2m}\,dz
+ =
+ \mathbb E_{\omega_1,\ldots,\omega_{2m}}
+ \mathbf1_{\rm balanced}\,
+ e\left(\frac ab\sum_{i=1}^{2m}\epsilon_i V_i\right).
+ }
+ \tag{72}
+\]
+This is just orthogonality of the independent scalar phases \(z_{j,x}\).
+
+There is a useful converse, with explicit cost. The polynomial \(P^m\) has at most
+\[
+ \mathcal N_m=\prod_{j=1}^d
+               \binom{H_j+m-1}{m}
+ \tag{73}
+\]
+different monomials. Cauchy–Schwarz on these monomials and Parseval give
+\[
+ \boxed{\displaystyle
+ Z_m^{1/(2m)}
+ \le \sup_{|z_{j,x}|\le1}|P(z)|
+ \le \mathcal N_m^{1/(2m)}Z_m^{1/(2m)}.}
+ \tag{74}
+\]
+
+These are deterministic inequalities. No independence of the digit blocks is assumed.
+
+This is the norm conversion I would use instead of a frequency-space large sieve.
+
+### The actual cost
+
+For the block problem take
+\[
+ m=\lceil b^{2\delta L}\rceil .
+ \tag{75}
+\]
+Then \(H_j\le m\) and
+\[
+ \mathcal N_m^{1/(2m)}\le 2^d=O_\delta(1).
+ \tag{76}
+\]
+
+The growing-base digit problem is different. There we can take
+\[
+ m=\lceil Cb\rceil,
+ \tag{77}
+\]
+where \(C\ge1\) is a constant, and \(H_j=b\). There are \(O(L)\) coordinates if the square windows are also split into digits. Hence
+\[
+ \begin{split}
+ \log \mathcal N_m^{1/(2m)}
+ &\le \frac{d(b-1)}{2m}
+       \log\left(\frac{e(m+b-1)}{b-1}\right)\\
+ &\le O\left(\frac{\log(2C)}{C}L\right).
+ \end{split}
+ \tag{78}
+\]
+Since \(L\asymp b\), this is an affordable loss on your exponential scale. By increasing \(C\), its coefficient of \(b\) can be made arbitrarily small.
+
+This is one reason I would bypass the full block conjecture if the ultimate aim is your digit theorem.
+
+**The tensor structure retained is precisely equality of separate coordinate histograms.** Treating \(P\) as a linear functional on an arbitrary \(l^2\) vector would give one enormous alphabet instead, and (73) would be useless at these choices of \(m\).
+
+## 3. The arithmetic configurations: eliminate all substantially overlapping pairs
+
+There is a genuine trap with (72). One cannot just say that diagonal configurations are rare.
+
+For example, a pair of identical rows has probability about \(N^{-1}\) or smaller. That is tiny compared with the original target \(b^{-cD}\), but not compared with the moment target \(b^{-2mcD}\). Naively discarding every tuple containing such a pair costs far too much.
+
+There is a way to eliminate these configurations recursively, including much more general partial coincidences.
+
+### 3.1. A rare-neighbour relation
+
+Use a common partition of the four cube words into blocks of length at most \(2\delta L\). For the digit problem we may temporarily group the digits into such blocks for the purpose of defining the relation below; the balancing condition (71) remains a **digit-by-digit** condition.
+
+Put
+\[
+ \rho=5\delta,\qquad 0<\delta<1/100.
+\]
+Call two rows \(\omega,\omega'\) neighbours if, in at least one of the four cube corners, their observed words agree on a collection of whole blocks of total length at least \(\rho L\).
+
+The collection need not be consecutive. The relation includes identical rows and many other forms of reconstruction.
+
+The arithmetic input we need about this relation is elementary:
+\[
+ \boxed{\displaystyle
+ p_*:=\sup_\omega
+ \mathbb P_{\omega'}(\omega'\text{ is a neighbour of }\omega)
+ \le b^{-\rho L+o(L)}.}
+ \tag{79}
+\]
+
+Here is a proof.
+
+Fix one corner, fix values on the chosen blocks, and consider the indicator of those values as a function of the cube modulo \(Q\). Its mean is \(b^{-g}\) if the total specified length is \(g\). Its normalized Fourier \(l^1\) norm is at most
+\[
+ (C\log Q)^{O_\delta(1)}
+\]
+by the geometric-sum estimate for each prescribed interval of digits.
+
+Every nonconstant Fourier mode which occurs has reduced denominator greater than \(b^\mu\), in the prime or prime-power setting. Indeed the function is constant on intervals of \(b^\mu\) consecutive integers, so its Fourier coefficients vanish at nonzero multiples of \(Q/b^\mu\). For a prime-power modulus this excludes all the smaller denominators.
+
+The remaining denominators are between \(b^\mu\) and \(Q\). Cubic Weyl therefore gives the uniform estimate
+\[
+ \mathbb P(\text{specified values})
+ \le b^{-g}+b^{-L/4+o(L)}.
+ \tag{80}
+\]
+The artificial translation \(b^kV\) only changes the Fourier phases, not this bound. The estimate is uniform in the corner shifts and the value of \(V\), and holds on the long progression intervals with the earlier normalization. Consequently it also holds for a mixture over shifts.
+
+Given a collection of matched blocks of length at least \(\rho L\), take a subcollection of length between \(\rho L\) and \((\rho+2\delta)L\). There are only \(O_\delta(1)\) collections to consider, and \(\rho+2\delta<1/4\). This proves (79).
+
+In particular, with the choice (75),
+\[
+ m\sqrt{p_*}\le b^{-\delta L/2+o(L)}.
+ \tag{81}
+\]
+
+This inequality, rather than just \(p_*=o(1)\), is the reason for the particular separation threshold.
+
+### 3.2. A general moment deletion lemma
+
+Here is the combinatorial observation that makes (79) useful. It is independent of cubes.
+
+**Lemma (deletion of overlapping rows).** In the notation (70)–(72), let \(\sim\) be any symmetric relation on the row space satisfying
+\[
+ \sup_\omega\mathbb P(\omega'\sim\omega)\le p_*.
+\]
+Define
+\[
+ Z_m^{\rm sep}=
+ \mathbb E_{\omega_1,\ldots,\omega_{2m}}
+ \mathbf1_{\rm balanced}
+ \mathbf1_{\omega_i\not\sim\omega_j\ \forall i<j}
+ \prod_{i=1}^{2m}\chi(\omega_i)^{\epsilon_i}.
+ \tag{82}
+\]
+Then, for an absolute constant \(C_0\),
+\[
+ \boxed{\displaystyle
+ Z_m^{1/(2m)}
+ \le
+ \max\left\{(2|Z_m^{\rm sep}|)^{1/(2m)},
+             C_0m\sqrt{p_*}\right\}.}
+ \tag{83}
+\]
+
+For the conjugation notation in (82) we use \(|\chi|=1\).
+
+I will give the proof since this is a potentially useful tool outside the particular cubic application.
+
+Insert the Fourier integral that imposes balance, as in (72). Inside this integral, the indicator of separation is
+\[
+ \prod_{i<j}(1-\mathbf1_{\omega_i\sim\omega_j}).
+\]
+Expand it by graphs on the \(2m\) labelled vertices.
+
+The empty graph gives \(Z_m\). Group every other graph by its nonisolated vertex set \(U\) and its connected components on \(U\). Suppose \(|U|=v\) and there are \(c\) such components.
+
+Conditional on the Fourier variables \(z\), the isolated rows integrate to powers of \(P(z)\) and \(\overline{P(z)}\), of combined degree \(2m-v\).
+
+For a component on a given set of \(s\) vertices, the alternating sum of its connected graphs is bounded in absolute value by the number of spanning trees of the actual neighbour graph on those vertices. This is the usual connected-graph tree bound (equivalently the broken-circuit bound for the chromatic polynomial). Its elementary consequence here is
+\[
+ \left|\sum_{\substack{G\ {\rm connected}\\
+                  G\subseteq G_{\rm neighbour}}}
+                      (-1)^{|E(G)|}\right|
+ \le \sum_{T\ {\rm tree}}\prod_{ij\in T}
+                         \mathbf1_{\omega_i\sim\omega_j}.
+\]
+For each fixed tree on \(s\) vertices the expected product on the right is at most \(p_*^{s-1}\), by deleting leaves one at a time.
+
+Thus the nonisolated rows cost at most a sum over forests without singleton components, each forest with \(v\) vertices and \(c\) components costing \(p_*^{v-c}\). Because \(c\le v/2\), this is at most \(p_*^{v/2}\).
+
+The number of relevant forests on a specified \(v\)-element set is at most \((v+1)^{v-1}\), by adjoining one extra root and using the labelled-tree count. Including the choice of \(U\), the total contribution for this \(v\) is bounded by
+\[
+ (C m\sqrt{p_*})^v
+ \int |P(z)|^{2m-v}\,dz
+ \le
+ (C m\sqrt{p_*})^v Z_m^{1-v/(2m)}.
+\]
+Hence
+\[
+ |Z_m-Z_m^{\rm sep}|
+ \le \sum_{v=2}^{2m}
+       (C m\sqrt{p_*})^v Z_m^{1-v/(2m)}.
+ \tag{84}
+\]
+
+If \(Z_m^{1/(2m)}\) is larger than a sufficiently large absolute multiple of \(m\sqrt{p_*}\), the right side is at most \(Z_m/2\). Otherwise the second alternative in (83) already holds. This proves the lemma.
+
+The important point is the factor \(Z_m^{1-v/(2m)}\) in (84). Replacing it by one destroys the result.
+
+### What has been excluded
+
+Combining (79), (81), and (83), the troublesome configurations can be required to have the following property:
+
+> No two of their rows agree on more than \(5\delta L\) worth of whole blocks in any one corner.
+
+All the ordinary diagonals, and the partly diagonal reconstructions in which one row is assembled using a large portion of another row, have been eliminated at a cost \(b^{-\Omega_\delta(L)}\).
+
+This does not yet eliminate reconstructions spread over many different rows. In fact, the remaining configurations are necessarily of that type.
+
+## 4. The first unproved arithmetic lemma
+
+Here is the precise remaining conjecture I would work on. It involves no unknown functions.
+
+### Separated balanced cubic-box lemma
+
+Fix \(0<\delta<1/100\). Let
+\[
+ \sqrt L\le D=o(L),\quad
+ \mu=L-D,\quad \ell=2L+4D,\quad m=\lceil b^{2\delta L}\rceil .
+\]
+Take the common block partition described above. Use either fixed nonzero shifts in the prescribed ranges, or, for the weaker averaged form, independently sample the shifts in each row according to the normalized differencing distribution.
+
+For each \(0\le k<\ell\), sample \(2m\) rows independently. The observed cube blocks of row \(i\) are the blocks of
+\[
+ \left\lfloor
+       \frac{(n_i+h_{i,j})^3+b^k V_i}{b^\mu}
+       \right\rfloor\bmod b^{\ell-\mu},
+       \qquad j=1,2,3,4,
+ \tag{85}
+\]
+where \(V_i\) is uniform modulo \(b^{\ell-k}\). Include the corresponding square-window observations if required.
+
+Let \(\mathscr E\) impose:
+
+1. equality of the positive and negative histograms separately in each observed block, as in (71);
+2. no neighbouring pair in the sense of Section 3.1.
+
+**Conjecture.** There exist \(\eta=\eta(\delta)>0\) and \(b_0\) such that, uniformly in \(k\) and \(1\le a<b\),
+\[
+ \boxed{\displaystyle
+ \left|
+ \mathbb E
+ \mathbf1_{\mathscr E}
+ e\left(\frac ab\sum_i\epsilon_i V_i\right)
+ \right|
+ \le b^{-2m\eta D}.}
+ \tag{SB}
+\]
+
+For the fixed-base question one could replace \(b^{-\eta D}\) by an appropriate quantity tending to zero sufficiently fast to pay for the telescoping sum.
+
+For S3 alone, my suggested version of (SB) is:
+
+* take \(m=\lceil Cb\rceil\);
+* impose balance on **individual digits**, not arbitrary macroblocks;
+* retain the coarser partition only for the pair-separation condition;
+* average over the actual differencing shifts;
+* if desired, exploit equality of the digit functions at the four corners by using a single histogram per position with the box conjugation signs incorporated.
+
+The last modification makes the implication to S3 more economical, although the separate-corner version is simpler to state and would suffice.
+
+### Why this would prove the desired comparison
+
+From (74), (76), (81), (83), and (SB), in the block setting,
+\[
+ |\mathcal T_{k,a}|
+ \le O_\delta(1)
+       \left(b^{-\eta D}+b^{-\delta L/2+o(L)}\right).
+ \tag{86}
+\]
+Summing (67) proves (60), since \(\ell b=b^{o(D)}\) in the growing-base regime. The averaged version follows directly by putting the shifts in the row space at the beginning.
+
+For the digit setting the extra logarithmic cost in the bound for \(|\mathcal T_{k,a}|\) is
+\[
+ O\left(\frac{\log(2C)}C L\right)
+\]
+by (78). With \(D\) chosen as a suitably large constant times \(b/\log b\), and then \(C\) sufficiently large, this fits the exponential target, provided the constant \(\eta\) in the digit version of (SB) is adequate.
+
+### A further simplification when \(k\ge\mu\)
+
+In this case balance of the first-corner block containing \(k\) implies
+\[
+ \sum_i\epsilon_i d_k(n_i^3+b^k V_i)=0
+\]
+as an integer. Therefore on every balanced tuple
+\[
+ \sum_i\epsilon_i V_i
+ \equiv-\sum_i\epsilon_i d_k(n_i^3)\pmod b.
+ \tag{87}
+\]
+Thus (SB) is literally a question about the signed sum of one digit of the original cubic starts on a system of matched block histograms.
+
+There is no remaining product of adversarial functions, no exceptional rational arc set, and no common-translation integral.
+
+### What I do not know
+
+I do **not** know how to prove (SB).
+
+In particular, the separation condition alone does not make the histograms behave as independent random histograms. There could be long, arithmetically structured systems of matchings in which the label in (87) is forced. That is precisely where a counterexample to this route could live.
+
+Nor can one settle it by upper-bounding the probability of balance and throwing away the character. Even for genuinely random block observations, at moment order comparable to the alphabet size the probability of matching histograms decreases on the scale \(\exp(-O_\delta(m))\), not \(\exp(-\Omega(mD\log b))\). The cancellation in (SB) is essential.
+
+What I believe has been accomplished is a reformulation of the missing cancellation as an explicit arithmetic question about a highly constrained but **unweighted** family of tuples, together with a proof that the most obvious partial diagonals in that family are harmless. I am unsure how much additional arithmetic structure of the cubic map is needed to finish it.
+
+## 5. Why this is different from the obstructed large sieve
+
+The norm obstruction (61)–(63) survives if the Fourier input is allowed to be an arbitrary vector, even if one uses the shift averages.
+
+The moment calculation uses a very different fact: when taking a power of a product test, all the information about the test on a tuple of samples is contained in its separate histograms.
+
+For instance, with \(m\) rows and \(d\) blocks of size \(H\):
+
+* an unrestricted word function can distinguish up to
+  \[
+   \binom{H^d+m-1}{m}
+  \]
+  histograms;
+* the block product can distinguish only
+  \[
+   \binom{H+m-1}{m}^{d}
+  \]
+  separate histograms.
+
+At \(m=H\) the \(2m\)-th roots of these counts have entirely different sizes. The latter is \(O(1)^d\); the former is of order \(H^{(d-1)/2}\) up to factors depending on \(d\).
+
+This is also why the image-indicator construction is not an immediate counterexample to (SB). The image indicator distinguishes joint histograms. Matching the separate histograms does not preserve whether a particular recombination of blocks lies in the image.
+
+One can think of the surviving obstruction as a **distributed reconstruction** of the missing digit: not reconstruction by an arbitrary function of the observations, but reconstruction by a sum of separate functions of the individual observations, modulo phases.
+
+That brings me to your second remark.
+
+## 6. Does reconstruction of \(n\) defeat the comparison?
+
+There is a particularly striking example of why reconstruction alone is not fatal. In fact, the four words already determine \(n\) very efficiently in this problem.
+
+Put
+\[
+ X_i=\left\lfloor\frac{(n+h_i)^3+b^kV}{b^\mu}\right\rfloor\bmod M .
+\]
+Since \(u=b^\mu S\), subtraction of the two \(u\)-increments cancels the common fractional part exactly. We have
+\[
+ \boxed{\displaystyle
+ X_1-X_2-X_3+X_4
+ \equiv 6rSn+3rS(r+u)\pmod M.}
+ \tag{88}
+\]
+This is true for the actual and artificially translated words alike.
+
+For the nonzero shifts in the prescribed ranges, and the previous \(M=b^{L+5D}\), the modulus
+\[
+ M/\gcd(M,6rS)
+\]
+is larger than the original \(n\)-interval once \(b,L\) are large. Thus the four full words determine \(n\) given the shifts.
+
+Moreover, a linear character of the right-hand side of (88) is realized by a genuine product of digit characters at the four corners. So there really are low-complexity product tests that encode linear phases of \(n\).
+
+But they are common-translation invariant. For example
+\[
+ \prod_{i=1}^4
+ e\left(\frac{c\,\sigma_i X_i}{M}\right),
+ \qquad \sigma=(1,-1,-1,1),
+\]
+has exactly the same value after any common translation of the words. In (68) its expectation against \(e(aV/b)\) vanishes for every \(a\ne0\).
+
+This is harmless for (60), **not because differencing always kills linear or quadratic functions of \(n\)**, but because the comparison preserves this particular information exactly.
+
+The same distinction applies to a hypothetical reconstruction of \(e(\alpha n^2)\). If it uses only the invariant increments, it is harmless. If instead it can recover the missing start digit and cancel its phase by a product of separate block functions, it is fatal.
+
+There is an exact algebraic test for the latter kind of perfect reconstruction. Suppose there were unimodular \(z_{j,x}\) such that
+\[
+ \chi(\omega)\prod_j z_{j,Y_j(\omega)}=1
+ \quad\text{on every allowed row.}
+ \tag{89}
+\]
+Then for every balanced tuple, multiplying (89) with the prescribed signs would give
+\[
+ e\left(\frac ab\sum_i\epsilon_i V_i\right)=1.
+ \tag{90}
+\]
+In other words, balanced tuples are precisely witnesses that can detect an obstruction to separable reconstruction. A single balanced tuple violating (90) precludes exact reconstruction.
+
+The analytic question is the approximate analogue: not the existence of one witness, but the cancellation of the witnesses in (SB).
+
+I think this is a more useful way to investigate your reconstruction concern than counting how many digits of \(n\) are determined by all the observations jointly. By (88), the latter count is already essentially maximal.
+
+## 7. Fixed base: a concrete implication for Rudin–Shapiro
+
+I do not know a published theorem establishing (60) in fixed base, even with an \(o(1)\) error and the restriction to bounded products of short consecutive blocks. I would regard it as an open-strength assertion, not as a consequence of ordinary normality results for polynomial digit expansions.
+
+The closest published results I know by method are Spiegelhofer's theorem on the Thue–Morse sequence along cubes, and the results on Gowers uniformity of automatic sequences by Konieczny and by Byszewski–Konieczny–Müllner. The former uses the particular structure of Thue–Morse; the latter concern uniformity on ordinary integer intervals, not this four-corner sampling comparison.
+
+Here is a specific implication illustrating the difference. I am giving it rather than claiming that a general analogy with normality shows (60) is hard.
+
+### Conditional implication
+
+Suppose a fixed-base version of the following assertion holds in base two:
+
+* \(L\to\infty\), \(D\to\infty\), \(D=o(L)\);
+* the four-corner common-translation comparison is \(o(1)\), uniformly over products of bounded functions of consecutive blocks of length at most \(2\delta L\), with a bounded number of blocks;
+* the comparison holds on average over the differencing shifts, also if the large shifts are restricted to even \(s_0\).
+
+Then
+\[
+ \frac1X\sum_{n<X}(-1)^{\#\text{ overlapping }11
+                                      \text{ in the binary expansion of }n^3}
+ \longrightarrow0.
+ \tag{91}
+\]
+
+That is the qualitative Rudin–Shapiro-along-cubes statement, for the usual binary Rudin–Shapiro convention.
+
+Here is the reduction.
+
+Write
+\[
+ R(x)=(-1)^{\sum_j d_j(x)d_{j+1}(x)}.
+\]
+Apply the two differencings to \(R(n^3)\) on a dyadic interval, with \(D\) as above.
+
+For the first shift \(r\), unchanged digits above the top cut imply cancellation of every adjacent pair entirely above that cut. Use one extra digit of buffer at the cut. For the second shift take \(u\) divisible by \(2^{\mu+1}\); then all pairs with lower endpoint less than \(\mu\) are unchanged. The same upper-carry estimate as in the digit-product problem applies, with a constant number of extra buffer digits. Restricting \(s_0\) to the even values costs only a constant factor in the shift range.
+
+The surviving word function is a product of the adjacent-pair factors
+\[
+ (-1)^{d_jd_{j+1}}
+\]
+in a window of length \(L+O(D)\).
+
+Split the word into consecutive blocks. At each junction the crossing factor can be expanded, for example, by
+\[
+ (-1)^{xy}=\mathbf1_{x=0}+\mathbf1_{x=1}(-1)^y.
+\]
+This expresses the word as a sum of \(2^{O_\delta(1)}\) block products, each block being a Rudin–Shapiro word with at most endpoint conditions and linear endpoint twists. The number of summands is independent of \(L\).
+
+The assumed comparison replaces each actual box average by its common-translation integral with error \(o(1)\).
+
+Now choose one interior block of length \(h\asymp_\delta L\) whose upper endpoint is near \(L/2\) relative to the bottom of the window. We need the real-frequency Fourier sup of its block function. The elementary Rudin–Shapiro polynomial recursion gives, for a complete block without endpoint conditions,
+\[
+ \sup_{\beta\in\mathbb R}
+ \left|2^{-h}\sum_{t<2^h} R(t)e(-\beta t)\right|
+ \le \sqrt 2\,2^{-h/2}.
+\]
+Fixing or twisting the two endpoint bits changes this by at most an absolute factor. One can see this either by splitting off the endpoint bits or by the same two-polynomial recursion.
+
+The common-translation integral is now \(o(1)\) by the local argument (52). In this particular choice of a central block one does not even need the full range of (44): \(T=2^{L/2+O(\delta L)}\), \(H\le 2^{2\delta L}\), and the estimates (46)–(51) have a fixed power margin in \(2^L\). All \(2^{O(D)}\) losses are \(2^{o(L)}\).
+
+In particular,
+\[
+ |\mathcal D|\ll_\delta (1+h)2^{-h/2}=o(1)
+\]
+on every expanded product. Taking the fourth root after differencing proves cancellation on the original interval, and dyadic decomposition gives (91).
+
+This establishes the conditional implication. It does not use the speculative (SB) lemma.
+
+I am not certain of the current publication status of the most recent work on Rudin–Shapiro along cubes, so I would not assert a literature priority or a precise current open-problem classification without checking it. The implication itself is independent of that status.
+
+### Comparison of regimes
+
+There are two competing effects.
+
+* At fixed base, (60) with arbitrary growing blocks is very strong. It handles adjacent-digit interactions such as Rudin–Shapiro at negligible boundary cost, and is not just a theorem for a single multiplicative digit function.
+* In your growing-base theorem, the individual quadratic digits are much flatter, and the required cancellation is subpower in \(N\). This substantially helps the common-translation diagonal. But the discrepancy (60) no longer uses that flatness at all. In particular there is no direct reason that its arbitrary-block version should become easy when \(b\) grows.
+
+For that reason I would prioritize the **digit-histogram** version of (SB), with its \(O(b)\) moment order, over trying to prove an unrestricted block comparison in all fixed bases.
+
+## 8. An exact test aimed at distributed reconstruction
+
+I would change the experiment from alternating maximization to one in which the entire optimizer can be computed exactly. The test below uses binary blocks and a Walsh transform. It is a restricted family of block products, but the optimization within that family is global.
+
+The advantage is that it probes whether a missing start bit can be predicted by a *linear combination over \(\mathbb F_2\) of distributed block observations*. This is the simplest possible version of (89), and is exactly related to the balanced-tuples formulation.
+
+### Parameters
+
+Take
+\[
+ b=2,\quad L=20,\quad D=2,\quad \mu=18,\quad
+ r=1,\quad u=2^{18}.
+\]
+Use all
+\[
+ 2^{19}\le n<2^{20}-2^{18}-1.
+\]
+There are \(262143\) samples.
+
+Use the 22 cube positions from \(18\) through \(39\). The missing start bit will be position \(39\) of corner one.
+
+For \(0\le j\le20\) define the observed binary tags
+\[
+ g_j(n)=
+ \bigoplus_{h\in\{0,r,u,r+u\}} d_{18+j}((n+h)^3).
+ \tag{92}
+\]
+The first of these tags is constant by (88), so omit it. This leaves 20 tags.
+
+The label is
+\[
+ y(n)=d_{39}(n^3).
+\]
+Compute exactly
+\[
+ \boxed{\displaystyle
+ \Lambda_{\rm W}
+ =\max_{\lambda\in\mathbb F_2^{20}}
+ \left|
+ \frac1{|I|}\sum_{n\in I}
+ (-1)^{y(n)+\sum_{j=1}^{20}\lambda_jg_j(n)}
+ \right|.}
+ \tag{93}
+\]
+
+This is an admissible family of digit products:
+the free factors at the four corners use the same Walsh mask on the lower digits, and the first corner has an additional top-bit character.
+
+Every single test in (93) annihilates \(\mathcal D\) exactly. A common translation by \(2^{39}\) leaves all the lower observed digits fixed and toggles the label. This statement remains true on embedding the word in the longer original window and under smoothing.
+
+Thus this tests a pure off-diagonal discrepancy.
+
+### Exact computation
+
+The entire optimization takes one Walsh–Hadamard transform of a signed histogram of size \(2^{20}\). No complex exponentials, heuristic restarts, or approximate arithmetic are needed.
+
+```python
+import numpy as np
+
+L = 20
+mu = 18
+r = 1
+u = 1 << mu
+
+n = np.arange(1 << (L-1),
+              (1 << L) - u - r,
+              dtype=np.uint64)
+
+def cube(m):
+    return m*m*m   # exact here: m < 2^20, so m^3 < 2^60
+
+x0 = cube(n)
+x1 = cube(n + r)
+x2 = cube(n + u)
+x3 = cube(n + u + r)
+
+# g_0 is constant; retain g_1,...,g_20.
+mask = (1 << 20) - 1
+tags = ((x0 ^ x1 ^ x2 ^ x3) >> (mu+1)) & mask
+tags = tags.astype(np.int64)
+
+label = ((x0 >> 39) & 1).astype(np.int64)
+signs = 1 - 2*label
+
+def fwht(a):
+    a = np.array(a, dtype=np.int64, copy=True)
+    h = 1
+    while h < a.size:
+        t = a.reshape(-1, 2*h)
+        left = t[:, :h].copy()
+        right = t[:, h:].copy()
+        t[:, :h] = left + right
+        t[:, h:] = left - right
+        h *= 2
+    return a
+
+def solve(tags, signs):
+    # Integer histogram; the floating bincount accumulator
+    # is exact for these small integer sums.
+    hist = np.bincount(tags, weights=signs,
+                       minlength=1 << 20).astype(np.int64)
+    spectrum = fwht(hist)
+    j = int(np.argmax(np.abs(spectrum)))
+    value = int(abs(spectrum[j]))
+    return value, j, spectrum
+
+num, best_mask, spectrum = solve(tags, signs)
+
+print("samples:", len(n))
+print("maximum numerator:", num)
+print("maximum correlation:", num / len(n))
+print("best mask:", format(best_mask, "020b"))
+
+# Preserve the actual distribution of the observations,
+# but destroy their association with the missing digit.
+rng = np.random.default_rng(123)
+for j in range(5):
+    num0, _, _ = solve(tags, rng.permutation(signs))
+    print("permuted-label control:", num0 / len(n))
+```
+
+The same experiment can be run with nonlinear tags. For example, replace alternating tags \(g_j\) by
+\[
+ g'_j(n)=
+ \bigoplus_h
+ \left(d_{18+j}((n+h)^3)
+       d_{19+j}((n+h)^3)\right)
+\]
+for selected \(j\le19\). These are genuine two-digit block functions, and their signed products are Rudin–Shapiro type. Keep every tag below position \(39\) so that the exact zero-diagonal argument is unchanged.
+
+### Why this particular statistic is also a moment test
+
+For the binary code of tags in (93), let
+\[
+ S_\lambda=\frac1{|I|}
+    \sum_n(-1)^{y(n)+\lambda\cdot g(n)}.
+\]
+Walsh orthogonality gives exactly
+\[
+ 2^{-20}\sum_\lambda S_\lambda^{2m}
+ =
+ \mathbb E_{n_1,\ldots,n_{2m}}
+ \mathbf1_{g(n_1)\oplus\cdots\oplus g(n_{2m})=0}
+ (-1)^{y(n_1)+\cdots+y(n_{2m})}.
+ \tag{94}
+\]
+Thus, from the same transform, you get every even moment of the restricted reconstruction problem. This is the binary parity counterpart of (72). For example, you can inspect the fourth, eighth and sixteenth moment roots against the permuted-label controls to distinguish a broad arithmetic bias from one exceptional mask.
+
+### Prediction
+
+For \(2^{20}\) candidate masks and \(262143\) samples, the independent-sign extreme-value scale is roughly
+\[
+ \sqrt{\frac{2\log(2^{21})}{262143}}\simeq0.0105.
+\]
+The masks are not independent, so this is a benchmark, not a rigorous prediction of the maximum.
+
+My prediction is a maximum of the same order as the permuted-label controls, plausibly between \(0.007\) and \(0.016\), for both the linear and mixed nonlinear tag experiments. I have not run it.
+
+A value above \(0.04\) with controls around \(0.01\), particularly from masks with a recognizable recurring description as \(L\) varies, would make me look very seriously for a reconstruction obstruction. The maximizing mask is returned explicitly, so it can be tested without reoptimization on other intervals of \(n\), other shifts, and larger \(L\).
+
+A family of such masks giving correlation \(b^{-o(D)}\) as \(D\to\infty,\ D=o(L)\) would refute the corresponding uniform version of (60), with no issue about the projection \(\mathcal P\). To refute the averaged-shift version one would additionally need a coherent excess over a sufficiently large proportion of the shift mass. A single finite experiment cannot, of course, disprove an asymptotic assertion with unspecified constants.
+
+## 9. My assessment
+
+The step I would carry forward is the combination of (72) and (83).
+
+It gives the following precise picture of the obstruction:
+
+* Large correlations cannot be dismissed by knowing that the sample has small support. The common translates retain enough information to reconstruct the sample parameter \(n\) exactly.
+* Arbitrary Fourier-vector estimates cannot work, as (61)–(63) show.
+* In the product-test norm, however, it is enough to understand signed sums over tuples with equal **separate** histograms.
+* Even among those tuples, one may exclude every pair sharing a sufficiently large collection of blocks in a corner, with a provable power-saving error.
+* What remains is the possibility of a distributed arithmetic reconstruction carried by many mutually separated rows.
+
+The last possibility is the part I cannot settle. In particular I would not count (SB) as a solution to S3: it is the new, unproved cancellation lemma, and it could itself require an idea of comparable depth to the original problem.
+
+If I were choosing between pursuing a better cubic Weyl bound, pursuing an unrestricted shift large sieve, and pursuing this separated-histogram problem, I would choose the last. It retains exactly the tensor restriction missing in the first two approaches, has a quantitative reduction with all norm costs exposed, and, in the digit formulation your application actually needs, confines the new arithmetic problem to moments of order \(O(b)\).

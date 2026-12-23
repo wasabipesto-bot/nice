@@ -41,6 +41,21 @@ def cover(case, lo, hi, dep, out):
     mid = lo + (hi - lo)//2
     r1 = cover(case, lo, mid, dep + 1, out); r2 = cover(case, mid, hi, dep + 1, out)
     return r1 and r2
+if len(sys.argv) == 4:   # one block: h z a
+    hb, zb, ab = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
+    leaves = []; ncase = 0
+    for n in range(4*hb**3):
+        for B in range(hb):
+            if not caseOK(hb, n, ab, zb, B): continue
+            for e in (-1, 1):
+                assert cover((hb, n, ab, zb, B, e), LO0, SS, 0, leaves); ncase += 1
+    print(f"-- block {hb} {zb} {ab}: {ncase} cases, {len(leaves)} leaves", file=sys.stderr)
+    lit = ",\n  ".join(f"⟨{h}, {n}, {a}, {z}, {e}, {B}, {lo}, {hi}, {j}⟩" for (h,n,a,z,e,B,lo,hi,j) in leaves)
+    print("import R6Diag\nopen F12S.R6\n/-- probe: one block of leaves (builder C, timing) -/\ndef probeLeaves : List Leaf := [\n  " + lit + "]\n"
+          "theorem probe_ok : probeLeaves.all Leaf.check = true := by decide +kernel\n"
+          f"theorem probe_cov : coverChain (caseBlock {hb} ({zb}) {ab}) (probeLeaves.filter (fun L => L.blk == ({hb}, ({zb} : ℤ), {ab}))) = true := by decide +kernel\n"
+          "#print axioms probe_ok\n#print axioms probe_cov")
+    sys.exit(0)
 want = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 leaves = []; ncase = 0
 for h in (3, 4, 9):

@@ -1,0 +1,65 @@
+b=10 i=1 | units N=3 ratio=0.91667 margin=0.833 | even N=3 ratio=0.58333 margin=4.167
+b=10 i=2 | units N=22 ratio=0.53030 margin=4.697 | even N=14 ratio=0.66667 margin=3.333
+b=10 i=3 | units N=70 ratio=0.31071 margin=6.893 | even N=56 ratio=0.26786 margin=7.321 | residual N=56 ratio=0.26786 margin=7.321
+b=10 i=4 | units N=87 ratio=0.08046 margin=9.195 | even N=60 ratio=0.06667 margin=9.333
+b=10 i=5
+b=14 i=1 | units N=5 ratio=0.81667 margin=2.567 | even N=5 ratio=0.80000 margin=2.800
+b=14 i=2 | units N=49 ratio=0.64082 margin=5.029 | even N=48 ratio=0.65417 margin=4.842
+b=14 i=3 | units N=314 ratio=0.50080 margin=6.989 | even N=314 ratio=0.51274 margin=6.822 | residual N=314 ratio=0.51274 margin=6.822
+b=14 i=4 | units N=1258 ratio=0.36566 margin=8.881 | even N=1288 ratio=0.34317 margin=9.196
+b=14 i=5 | units N=2760 ratio=0.21612 margin=10.974 | even N=2652 ratio=0.22172 margin=10.896 | residual N=1224 ratio=0.24837 margin=10.523
+b=14 i=6 | units N=2386 ratio=0.07272 margin=12.982 | even N=2352 ratio=0.06973 margin=13.024 | residual N=632 ratio=0.10127 margin=12.582
+b=22 i=1 | units N=9 ratio=0.86667 margin=2.933 | even N=9 ratio=0.81111 margin=4.156
+b=22 i=2 | units N=156 ratio=0.77813 margin=4.881 | even N=146 ratio=0.75571 margin=5.374
+b=22 i=3 | units N=2185 ratio=0.68229 margin=6.990 | even N=1986 ratio=0.67611 margin=7.126 | residual N=1986 ratio=0.67611 margin=7.126
+b=22 i=4 | units N=23853 ratio=0.59011 margin=9.018 | even N=21484 ratio=0.59267 margin=8.961
+b=22 i=5 | units N=197061 ratio=0.49961 margin=11.009 | even N=178260 ratio=0.50107 margin=10.977 | residual N=89612 ratio=0.50166 margin=10.964
+b=22 i=6 | units N=1181432 ratio=0.40913 margin=12.999 | even N=1071840 ratio=0.40913 margin=12.999 | residual N=268856 ratio=0.40883 margin=13.006
+b=26 i=1 | units N=11 ratio=0.92803 margin=1.871 | even N=11 ratio=0.87879 margin=3.152
+b=26 i=2 | units N=245 ratio=0.80315 margin=5.118 | even N=232 ratio=0.81740 margin=4.748
+b=26 i=3 | units N=4329 ratio=0.73077 margin=7.000 | even N=4172 ratio=0.73001 margin=7.020 | residual N=4172 ratio=0.73001 margin=7.020
+b=26 i=4 | units N=63270 ratio=0.65377 margin=9.002 | even N=60912 ratio=0.65289 margin=9.025
+b=26 i=5 | units N=744552 ratio=0.57702 margin=10.998 | even N=715836 ratio=0.57725 margin=10.992 | residual N=354892 ratio=0.57773 margin=10.979
+b=26 i=6 | units N=6873932 ratio=0.50003 margin=12.999 | even N=6611460 ratio=0.49980 margin=13.005 | residual N=1643232 ratio=0.49932 margin=13.018
+b=34 i=1 | units N=15 ratio=0.94583 margin=1.842 | even N=15 ratio=0.90833 margin=3.117
+b=34 i=2 | units N=454 ratio=0.85286 margin=5.003 | even N=436 ratio=0.84862 margin=5.147
+b=34 i=3 | units N=11616 ratio=0.79349 margin=7.021 | even N=11100 ratio=0.79604 margin=6.935 | residual N=11100 ratio=0.79604 margin=6.935
+b=34 i=4 | units N=258082 ratio=0.73533 margin=8.999 | even N=247408 ratio=0.73501 margin=9.010
+b=34 i=5 | units N=4934184 ratio=0.67649 margin=10.999 | even N=4728056 ratio=0.67643 margin=11.001 | residual N=2374492 ratio=0.67628 margin=11.006
+b=38 i=1 | units N=17 ratio=0.92484 margin=2.856 | even N=17 ratio=0.91830 margin=3.105
+b=38 i=2 | units N=566 ratio=0.86926 margin=4.968 | even N=562 ratio=0.87147 margin=4.884
+b=38 i=3 | units N=16728 ratio=0.81621 margin=6.984 | even N=16652 ratio=0.81501 margin=7.030 | residual N=16652 ratio=0.81501 margin=7.030
+b=38 i=4 | units N=436913 ratio=0.76319 margin=8.999 | even N=434288 ratio=0.76315 margin=9.000
+b=46 i=1 | units N=21 ratio=0.93506 margin=2.987 | even N=21 ratio=0.93074 margin=3.186
+b=46 i=2 | units N=864 ratio=0.89211 margin=4.963 | even N=860 ratio=0.89219 margin=4.959
+b=46 i=3 | units N=32373 ratio=0.84773 margin=7.004 | even N=32226 ratio=0.84834 margin=6.976 | residual N=32226 ratio=0.84834 margin=6.976
+b=46 i=4 | units N=1097748 ratio=0.80433 margin=9.001 | even N=1093544 ratio=0.80433 margin=9.001
+b=58 i=1 | units N=27 ratio=0.96164 margin=2.225 | even N=27 ratio=0.94444 margin=3.222
+b=58 i=2 | units N=1454 ratio=0.91400 margin=4.988 | even N=1428 ratio=0.91420 margin=4.976
+b=58 i=3 | units N=71764 ratio=0.87940 margin=6.995 | even N=70496 ratio=0.87982 margin=6.971 | residual N=70496 ratio=0.87982 margin=6.971
+b=58 i=4 | units N=3281668 ratio=0.84483 margin=9.000 | even N=3225232 ratio=0.84479 margin=9.002
+b=62 i=1 | units N=29 ratio=0.95230 margin=2.957 | even N=29 ratio=0.95172 margin=2.993
+b=62 i=2 | units N=1657 ratio=0.91920 margin=5.009 | even N=1656 ratio=0.91964 margin=4.982
+b=62 i=3 | units N=88341 ratio=0.88715 margin=6.997 | even N=88330 ratio=0.88736 margin=6.984 | residual N=88330 ratio=0.88736 margin=6.984
+b=62 i=4 | units N=4388813 ratio=0.85483 margin=9.001 | even N=4389288 ratio=0.85479 margin=9.003
+b=74 i=1 | units N=35 ratio=0.96270 margin=2.760 | even N=35 ratio=0.95873 margin=3.054
+b=74 i=2 | units N=2426 ratio=0.93263 margin=4.985 | even N=2416 ratio=0.93279 margin=4.973
+b=74 i=3 | units N=158379 ratio=0.90546 margin=6.996 | even N=157754 ratio=0.90548 margin=6.994 | residual N=157754 ratio=0.90548 margin=6.994
+b=82 i=1 | units N=39 ratio=0.97340 margin=2.181 | even N=39 ratio=0.96218 margin=3.101
+b=82 i=2 | units N=3037 ratio=0.93945 margin=4.965 | even N=3002 ratio=0.93913 margin=4.992
+b=82 i=3 | units N=222543 ratio=0.91463 margin=7.000 | even N=219902 ratio=0.91480 margin=6.987 | residual N=219902 ratio=0.91480 margin=6.987
+b=86 i=1 | units N=41 ratio=0.96516 margin=2.997 | even N=41 ratio=0.96225 margin=3.246
+b=86 i=2 | units N=3324 ratio=0.94217 margin=4.974 | even N=3314 ratio=0.94223 margin=4.968
+b=86 i=3 | units N=256805 ratio=0.91859 margin=7.001 | even N=256050 ratio=0.91857 margin=7.003 | residual N=256050 ratio=0.91857 margin=7.003
+b=94 i=1 | units N=45 ratio=0.96836 margin=2.974 | even N=45 ratio=0.96570 margin=3.224
+b=94 i=2 | units N=4009 ratio=0.94707 margin=4.976 | even N=3998 ratio=0.94643 margin=5.035
+b=94 i=3 | units N=341712 ratio=0.92554 margin=7.000 | even N=340546 ratio=0.92555 margin=6.998 | residual N=340546 ratio=0.92555 margin=6.998
+b=106 i=1 | units N=51 ratio=0.97606 margin=2.538 | even N=51 ratio=0.97097 margin=3.078
+b=106 i=2 | units N=5177 ratio=0.95300 margin=4.982 | even N=5150 ratio=0.95312 margin=4.970
+b=106 i=3 | units N=503235 ratio=0.93398 margin=6.998 | even N=500672 ratio=0.93394 margin=7.002 | residual N=500672 ratio=0.93394 margin=7.002
+b=118 i=1 | units N=57 ratio=0.97459 margin=2.998 | even N=57 ratio=0.97005 margin=3.534
+b=118 i=2 | units N=6444 ratio=0.95770 margin=4.992 | even N=6414 ratio=0.95767 margin=4.994
+b=118 i=3 | units N=703539 ratio=0.94068 margin=7.000 | even N=700248 ratio=0.94066 margin=7.002 | residual N=700248 ratio=0.94066 margin=7.002
+b=122 i=1 | units N=59 ratio=0.97938 margin=2.516 | even N=59 ratio=0.97542 margin=2.998
+b=122 i=2 | units N=6934 ratio=0.95918 margin=4.980 | even N=6906 ratio=0.95930 margin=4.966
+b=122 i=3 | units N=784815 ratio=0.94262 margin=7.001 | even N=781740 ratio=0.94264 margin=6.997 | residual N=781740 ratio=0.94264 margin=6.997

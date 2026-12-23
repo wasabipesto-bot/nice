@@ -1,0 +1,9 @@
+b=5 L=6 S=[8] mode=all cls=-1 N=12500 free_positions=31 |flat-only|=0.449152 model b^(-|S|/2)=0.447214 sqrt(1/N)=0.008944 best_adversarial=0.456248 restarts=['0.4562', '0.1075', '0.1078']
+b=5 L=6 S=[8, 9] mode=all cls=-1 N=12500 free_positions=30 |flat-only|=0.189462 model b^(-|S|/2)=0.200000 sqrt(1/N)=0.008944 best_adversarial=0.198489 restarts=['0.1985', '0.1088', '0.1066']
+b=5 L=6 S=[8, 9] mode=cube cls=-1 N=12500 free_positions=17 |flat-only|=0.189462 model b^(-|S|/2)=0.200000 sqrt(1/N)=0.008944 best_adversarial=0.194910 restarts=['0.1949', '0.0831', '0.0866']
+b=7 L=5 S=[6] mode=all cls=-1 N=14406 free_positions=26 |flat-only|=0.392757 model b^(-|S|/2)=0.377964 sqrt(1/N)=0.008332 best_adversarial=0.402984 restarts=['0.4030', '0.1156', '0.1102']
+b=7 L=5 S=[6, 7] mode=all cls=-1 N=14406 free_positions=25 |flat-only|=0.157021 model b^(-|S|/2)=0.142857 sqrt(1/N)=0.008332 best_adversarial=0.174371 restarts=['0.1744', '0.1125', '0.1015']
+b=7 L=5 S=[6, 7, 8] mode=all cls=-1 N=14406 free_positions=24 |flat-only|=0.073925 model b^(-|S|/2)=0.053995 sqrt(1/N)=0.008332 best_adversarial=0.113654 restarts=['0.1137', '0.1062', '0.1104']
+b=11 L=4 S=[5] mode=all cls=-1 N=13310 free_positions=21 |flat-only|=0.286676 model b^(-|S|/2)=0.301511 sqrt(1/N)=0.008668 best_adversarial=0.305021 restarts=['0.3050', '0.1403', '0.1332']
+b=11 L=4 S=[5, 6] mode=all cls=-1 N=13310 free_positions=20 |flat-only|=0.084855 model b^(-|S|/2)=0.090909 sqrt(1/N)=0.008668 best_adversarial=0.133964 restarts=['0.1340', '0.1324', '0.1291']
+done

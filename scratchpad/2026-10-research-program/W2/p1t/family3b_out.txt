@@ -1,0 +1,19 @@
+b=10 families=14 with o_F<=1: 2 failing the condition: 0 max n11/(n11+nother)=0.000 at None
+FAIL 14 40 1 False 2 0
+FAIL 14 146 1 False 2 0
+FAIL 14 166 1 False 2 0
+b=14 families=46 with o_F<=1: 9 failing the condition: 3 max n11/(n11+nother)=1.000 at (40, 1, False, 2, 0)
+FAIL 22 438 1 False 6 2
+b=22 families=144 with o_F<=1: 51 failing the condition: 1 max n11/(n11+nother)=0.750 at (438, 1, False, 6, 2)
+b=26 families=231 with o_F<=1: 66 failing the condition: 0 max n11/(n11+nother)=0.667 at (460, 1, True, 12, 6)
+FAIL 34 250 0 True 8 10
+b=34 families=434 with o_F<=1: 136 failing the condition: 1 max n11/(n11+nother)=0.615 at (12, 1, True, 16, 10)
+b=38 families=562 with o_F<=1: 186 failing the condition: 0 max n11/(n11+nother)=0.455 at (490, 0, False, 10, 12)
+b=46 families=858 with o_F<=1: 275 failing the condition: 0 max n11/(n11+nother)=0.438 at (1930, 1, False, 14, 18)
+FAIL 58 2010 1 False 26 24
+b=58 families=1428 with o_F<=1: 441 failing the condition: 1 max n11/(n11+nother)=0.520 at (2010, 1, False, 26, 24)
+FAIL 62 1034 0 True 22 24
+FAIL 62 1694 1 False 28 24
+b=62 families=1654 with o_F<=1: 534 failing the condition: 2 max n11/(n11+nother)=0.538 at (1694, 1, False, 28, 24)
+b=74 families=2416 with o_F<=1: 743 failing the condition: 0 max n11/(n11+nother)=0.467 at (1578, 1, False, 28, 32)
+b=82 families=3002 with o_F<=1: 933 failing the condition: 0 max n11/(n11+nother)=0.382 at (3688, 1, False, 26, 42)

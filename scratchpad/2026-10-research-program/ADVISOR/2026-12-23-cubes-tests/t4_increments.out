@@ -1,0 +1,10 @@
+h=1 v=0 H=7 T=7^1 interior(42,gamma=0)=False H^3*sum p^2=7.003 uniform~1.004 cells_hit=49
+h=1 v=1 H=7 T=7^2 interior(42,gamma=0)=True H^3*sum p^2=1.861 uniform~1.004 cells_hit=224
+h=1 v=2 H=7 T=7^3 interior(42,gamma=0)=True H^3*sum p^2=1.111 uniform~1.004 cells_hit=343
+h=1 v=3 H=7 T=7^4 interior(42,gamma=0)=True H^3*sum p^2=1.025 uniform~1.004 cells_hit=343
+h=1 v=4 H=7 T=7^5 interior(42,gamma=0)=False H^3*sum p^2=1.041 uniform~1.004 cells_hit=343
+h=1 v=5 H=7 T=7^6 interior(42,gamma=0)=False H^3*sum p^2=1.269 uniform~1.004 cells_hit=343
+h=1 v=6 H=7 T=7^7 interior(42,gamma=0)=False H^3*sum p^2=3.075 uniform~1.004 cells_hit=140
+h=2 v=1 H=49 T=7^3 interior(42,gamma=0)=False H^3*sum p^2=9.239 uniform~2.400 cells_hit=15761
+h=2 v=2 H=49 T=7^4 interior(42,gamma=0)=False H^3*sum p^2=3.873 uniform~2.400 cells_hit=49426
+h=2 v=3 H=49 T=7^5 interior(42,gamma=0)=False H^3*sum p^2=3.900 uniform~2.400 cells_hit=55620

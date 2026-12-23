@@ -125,3 +125,14 @@ five minutes each. Generator runs (Python) do not take the lock: `nice -n 10`, o
 
 (Table corrected 16:25 UTC: leg 8 `R6Split` is builder A's again, as in the design, so that it runs beside
 builder B's leg 7; it needs leg 6 built.)
+
+**Update of 16:37 UTC.** Corrected statements so far (rule 5; consumers use the primed names): A5 `det_dvd'`, D4
+`axis_le'` (adds `0 ≤ P.w`, `0 ≤ P.p`), E3 `joint'` and E4 `box_le'` (both add `0 ≤ θ`: the frozen forms are false
+for negative θ at I = 0). Built: legs 1 to 7 and both shared definition files. Leg 14 is split: builder B takes the
+LINES (`R6CheckLine`: a `Nat`-only checker for `Line4.OK` on `R6Enc`, `R6CheckLineSound`: its soundness,
+`gen/genlines.py`: our generator of the 22 retests, `R6Lines69`: the 22 by `decide +kernel`); builder C takes the
+LEAVES after leg 13 (`gen/genleaves.py`, `R6Leaves69_<n>`, the discharge of `Cover`). Leg 16 stays with builder B.
+
+**Update of 16:58 UTC.** One more corrected statement: D3 `split'` (leg 8; adds `0 ≤ P.w`, `0 ≤ P.p`, the defect of
+D4). Built: legs 1 to 8, `R6LayerDefs`, `R6LedgerDefs`, `R6Diag` (without `leaf_sound`, which goes into
+`R6DiagSound`). Builder A is on legs 9, 11, 15.

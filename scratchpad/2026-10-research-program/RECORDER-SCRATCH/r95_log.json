@@ -1,0 +1,130 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "TB.4, MB.2 added above BX.6 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 112,
+  "old": "a null result (ours; computation; the first version refereed once and withdrawn, then rerun under a rule fixed in advance; the rerun has had no referee)",
+  "new": "a null result (ours; computation; the first version refereed once and withdrawn, then rerun under a rule fixed in advance; the rerun refereed in a second pass, see the update)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 131,
+  "old": "the rerun itself was not re-checked by a referee.\n",
+  "new": "the rerun itself was not re-checked by a referee. [Superseded 2026-12-23: see the update below.]\n",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 112,
+  "old": "(EX.13)",
+  "new": "- **Update (2026-12-23 16:56 UTC; second referee pass, `EX/REFEREE-Q5-RERUN.md`, `EX/q5-ref/rerun/`; the report repaired):** the rule\n  was fair and fixed before the runs (file times 16:05:35 against outputs at 16:15 and 16:24 UTC); Φ reproduced in all 28\n  cells; the best values reproduced at b = 29 and on the referee's own sample at b = 37 (largest E_F 0.981); no cell reached\n  the ceiling; four adversary families the author had not used (a common real frequency, separate frequencies on square and\n  cube, characters mod b) added nothing; the statistic is generous: it could not show an excess of up to about 5 % at b = 29\n  or 2 % at b = 37 over the twist, and the sharper comparison is also null. \"Exactly the (R)-twists\" is corrected to \"the\n  (R)-twists to within the null gain, checked per position in the cells named\". Not checked: b = 53 (except Φ), the control,\n  the |S| = 3 maximisation, |S| = 4.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 281,
+  "old": "  - *A small-base test (EX.13; computation, the rerun not refereed):* at b = 29, 37, 53 and one to three flat positions the best\n    single-digit products found stay below H1's product of flatness values in every cell; it is no evidence at the bases H1\n    speaks about.\n",
+  "new": "  - *A small-base test (EX.13; computation, refereed in two passes), the referee's sentence:* \"on all of A_29 and on samples of\n    A_37, A_53, with one to three middle quadratic digit phases, the best products of single-digit factors found are the\n    relation-(R) twists e(a·d/(b − 1)) plus the null overfit. They stay below H1's in-model ceiling ∏ F(φ_i), with a margin of at\n    least 5 % at b = 29 and 2 % at b = 37, 53, and further families (a common real frequency, separate frequencies on square and\n    cube, characters mod b; tried at b = 29, 37) gave nothing more. This is no evidence about H1 where it has content (c\\*L flat\n    positions, saving e^(−Kb), b → ∞), and the margin is a statement about the twist family only, not a bound on all products.\"\n",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 185,
+  "old": "the bases of TB.3's table; not proved for any composite base that is not a prime power. The family b = 2q (q prime) at\n  level i = 1 looks the most promising first case (a judgement). Also open: the prime-power bound in Lean.",
+  "new": "the bases of TB.3's table. *Proved for two families (TB.4; written, refereed once), the referee's sentences:* \"For the bases\n  b = 2q and b = 2q² with q ≥ 5 prime, Conjecture T (T_{i+1}(b) ≤ (b − 2i)·T_i(b)) is proved at the levels i = 1, 2 and 4 (at level 1\n  for b = 2q², 5 ≤ q ≤ 23, with one finite exact count), so that T_3(b) ≤ T_1(b)(b − 2)(b − 4) there, while level 3 and every level\n  i ≥ 5 remain open for these bases. For every other composite base that is not a prime power no level is proved; Conjecture T is\n  verified by exact counts at i = 1, 2, 3 for every b ≤ 200 and at i = 1, 2 for every b ≤ 600, and remains open in general.\" The\n  sufficient open statement for level 3 of 2q is in `W2/REFEREE-P1T.md`. Also open: the prime-power bound in Lean.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 242,
+  "old": "- **(P12) The moment barrier, its open part.** The true exponent of M(b, 2⌊(b−1)/5⌋) between 0.312 and 0.85 (MB.1); whether\n  M(b, 4) stays above a constant; the same problem with the real constraints (nonzero leading digits, the digit-sum class,\n  two words) and with the proved coarse block laws added; Lean for MB.1 (`MB/`).\n",
+  "new": "- **(P12) The moment barrier, its open part.** *Proved (MB.2; written, exact-LP checked, refereed once), the referee's\n  sentences:* \"degree < 4 label-symmetric count statistics cannot push the pandigital mass below (b − 1)/(2b) or\n  (b² − b + 2)/(2b²) (exact values, so at least 3/8 and tending to 1/2), at degree < 5 the exact value is (2b² − b + 2)/(b²(b + 2))\n  (b even) or 2(b − 1)/(b(b + 1)) (b odd) for b ≥ 16 and b = 10, 12, 14, and at the corollary degree 2⌊(b − 1)/5⌋ the mass is at\n  least e^(−0.7473b − 2 ln b − 2.89).\" So M(b, 4) stays above a constant (MB.2, Theorem A). *Open:* \"the true exponent at that\n  degree, which lies between 0.312 and 0.747 by proof and about 0.19–0.22 at b = 30, 40 by floating-point LP (an extrapolation\n  suggests about 0.33, not evidence of the constant), and the whole question with the real constraints (leading digits, digit\n  sum, two words, block laws)\"; Lean for MB.1 and MB.2 (`MB/`, `W2/P12-MOMENT.md`).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 85,
+  "old": "puts at most 2/(b + 2) on the pandigital words for D ≥ 5 and at most about e^(−0.312b) at D = 2⌊(b − 1)/5⌋, but can put e^(−0.85b) there for every b ≥ 8 (e^(0.15b) above the model): such statistics cap the count exponentially but cannot certify it near the model.",
+  "new": "puts at most 2/(b + 2) on the pandigital words for D ≥ 5 and at most about e^(−0.312b) at D = 2⌊(b − 1)/5⌋, but can put e^(−0.7473b − 2 ln b − 2.89) there for every b ≥ 8 (MB.2, refereed once; exact values at degrees 4 and 5: at least 3/8 at degree 4): such statistics cap the count exponentially but cannot certify it near the model.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 84,
+  "old": "the exact product bound for other composite bases (Conjecture T) holds in every count made and is open.",
+  "new": "the exact product bound for other composite bases (Conjecture T) holds in every count made and is open in general; for b = 2q and b = 2q² (q ≥ 5 prime) it is proved at the levels 1, 2 and 4, so that T_3(b) ≤ T_1(b)(b − 2)(b − 4) there (TB.4, ours; written, refereed once).",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 45,
+  "old": "but can certify nothing below e^(−0.85b), e^(0.15b) above the model's mass;",
+  "new": "but can certify nothing below e^(−0.7473b) (MB.2; previously e^(−0.85b)), far above the model's mass;",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "(end of §1)",
+  "new": "MB.2 paragraph added",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "W2/P12-MOMENT.md",
+  "line": 25,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P12-MOMENT.md",
+  "line": 365,
+  "old": "`TOOLS/IVORY-RULES.md`",
+  "new": "the machine rules (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/P12-MOMENT.md",
+  "line": 25,
+  "old": "`W2/BRIEF.md`",
+  "new": "the wave-2 brief (not published)",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W2/REFEREE-P12.md",
+  "line": 28,
+  "old": "`PUBLIC/DEAD-ENDS.md`",
+  "new": "`DEAD-ENDS.md`",
+  "times": 2,
+  "mech": true
+ },
+ {
+  "file": "W2/P1-CONJECTURE-T.md",
+  "line": 46,
+  "old": "`PUBLIC/OPEN.md`",
+  "new": "`OPEN.md`",
+  "times": 1,
+  "mech": true
+ }
+]

@@ -1,6 +1,76 @@
 # Notes of builder A, round 6 (newest leg first)
 
-## Leg 8 (`R6Split`: D3 `split`, F2 `out_le`, G1 `line_le`): IN PROGRESS (started 16:30 UTC)
+## FLAG (2026-12-23 17:05 UTC), for leg 15: J3 `c12_69_of_ledger` is NOT provable from `Ledger69` as frozen
+
+`Ledger69 rows lines leaves` never links `lines` to the rows' survivors: `lines_ok` only says every listed `Line4`
+is OK. With `lines = []` the ledger holds whenever the rows and leaves do, and nothing then excludes a survivor
+`D ∈ e.2` with `r ≤ cap D` (row_sound's conclusion); §4 (H1 + `Line4.OK`) can only be applied to a `Line4` that
+exists. Also nothing says a survivor has the form `(1, −N)` (the only form `Line4`/H1 handle), nor that the
+survivors left after §4 are exactly the §5 diagonal inputs (g = 4, Q ∈ {3, 4}, t = 2Q, N = 1, r ≤ 2) that `diag_h`
+needs. Proposed added field (name `lines_cover`, decidable over the generated lists):
+
+    ∀ e ∈ rows, ∀ D ∈ e.2, ∃ N : ℕ, D = (1, -(N : ℤ)) ∧ ∀ r, 1 ≤ r → r ≤ e.1.cap D →
+      (∃ l ∈ lines, l.g = e.1.g ∧ l.d = e.1.d ∧ l.Q = e.1.Q ∧ l.t = e.1.t ∧ l.N = N ∧ l.r = r) ∨
+      (e.1.g = 4 ∧ (e.1.Q = 3 ∨ e.1.Q = 4) ∧ e.1.t = 2 * e.1.Q ∧ N = 1 ∧ r ≤ 2)
+
+(to be adjusted to the exact §5 hand-over of builder C's `cover_sound`). Until decided, leg 15 proves J3 as
+`c12_69_of_ledger'` from `Ledger69'` = `Ledger69` plus this field.
+
+## Leg 11 (`R6Line`: H1 `fixed_line`): IN PROGRESS (started 17:16 UTC)
+
+## Leg 9 (`R6Row`: J1): DONE (2026-12-23 17:15 UTC)
+
+**Proposed change (leg 9), J1 `row_sound`:** not provable as frozen: it has no `u ≠ 0`, `Row.OK` does not exclude
+`r.t = 0` (with t = 0 every conjunct of `SideOK` can hold), and C1 `master` (the only route to μ ≤ lineEx) needs
+`u ≠ 0`. Proved as `row_sound'` = frozen statement plus `(hu : u ≠ 0)` (header checked by script). J3 has
+`u ≠ 0` from `Field69`, so nothing new for the checker. `0 ≤ θ` was NOT needed as a hypothesis: `(1, 1) ∈ boxDirs I₀`
+and `Row.chords` give `0 ≤ C_(1,1) ≤ θ`; `0 ≤ P.w, P.p` come from `SideOK`.
+
+| file | lines | sha256 | exit | wall | peak |
+|---|---:|---|---:|---:|---:|
+| `src/R6Row.lean` (imports `R6Split`, `R6Joint`, `R6LedgerDefs`) | 329 | `acd33f008e2218cede09f9199a900b9c983018facc0ae3ffd5f4a0e9ddf4036c` | 0 | 25.0 s | 6655 MB |
+| `src/R6CheckRow.lean` | 6 | `5eeb4be2cf7fc7630605384b87428faf26b4bb5ff08b9b8353020bf2ff67ff2f` | 0 | 4.3 s | 6514 MB |
+
+Axioms of `row_sound'`: `[propext, Classical.choice, Quot.sound]`. Uses C1, D3 `split'`, D1/D2 via S_mono, D4
+`axis_le'`, E4 `box_le'`, F2 only through the row's own `Row.budget` bound, G1 `line_le`, G2 `far_line`, G3
+`line_tail`, A2 `e_bounds`, A4 `R_unit`, A7 `elim5`, T6 `coef_tails`.
+
+Exported helpers: `sum_Icc_shift`, `even_split` (Σ_{n≠0} f = 2Σ_{1..N} f + Σ_{|n|>N} f for even f ≥ 0),
+`coef_even`, `U_le`, `axis_tail_le` (the finite forms of `Row.costs` dominate the true sums), `one_one_mem_boxDirs`,
+`mem_boxDirs_of`, `rN_dvd`, `classes_int` (N4 for every integer unit residue).
+
+## Leg 8 (`R6Split`: D3, F2, G1): DONE (2026-12-23 16:56 UTC)
+
+F2 `out_le` and G1 `line_le` proved with the sketch's exact names and types (headers compared textually: identical).
+D3 proved as `split'` (proposed change below; the header equals the frozen one plus the two hypotheses, checked by
+script). No `sorry`, no `maxHeartbeats` option.
+
+| file | lines | sha256 | exit | wall | peak |
+|---|---:|---|---:|---:|---:|
+| `src/R6Split.lean` (imports `R6Costs`, `R6Master`) | 1109 | `a3c13ed4b9f30ba62dba9ca921f544f091485dcbd3e230d680cee50de301e8fb` | 0 | 16.4 s | 6726 MB |
+| `src/R6CheckSplit.lean` | 8 | `f08ba4f392d5fa84fa7b1456b1d49ebafc0c857827227bf4c988c933b322263c` | 0 | 4.2 s | 6518 MB |
+
+Axioms of `split'`, `out_le`, `line_le`: `[propext, Classical.choice, Quot.sound]`. Uses builder B's D1 `rho_split`,
+F1 `rank_three`, `sqrt_coef_summable`, `coef_abs_le_inv` (R6Costs), A5 `det_dvd'`, A6 `den_multiple` (R6Arith).
+
+Exported helpers (names in no sketch): `rN_pos`, `rN_le`, `rN_neg`, `rN_mul_int` (r(k·v) for k : ℤ ≠ 0),
+`alpha_nonneg`, `alpha_le_one`, `alpha_sq` (α² = gcd(Z, i + jR)/Z), `alpha_multiple` (α(k·v) ≤ √|k|/√r(v)),
+`clip_nonneg`, `clip_le` (clip ≤ A₁(√|i| + √|j|)), `wt_nonneg`, `max_split1`, `max_split2`, `tsum_prod_gen`,
+`tsum_split0`, `summable_le_wt`, `above_sq` (α > clip ⇒ r²(i² + j²) < Z₀), `collinear` (two modes above the clip
+have det 0), `prim_dir`, `hasSum_int_even`, `gcd_shift` (gcd(Z, i + jR) = gcd(Z, j + iu), u = R⁻¹ mod Z),
+`three_alpha`, `blk` (the block b beyond I, = the `Icc` of `blockMaxSum`), `blk_nonempty`, `le_blockMax`,
+`blockMax_nonneg`, `blockMax_le_sum`, `blockMax_summable`, `blockMaxSum_eq`, `blockMaxSum_nonneg`, `block_bound`
+(one block: at most two modes above the level V₃, by F1), `side_pos`, `side_both`, `half_bound`, `tsum_ite_nonneg`.
+
+Proof notes. D3: ρ ≤ S + [α − s]₊ (D1) per mode; [α − s]₊ ≤ [min(α, clip) − s]₊ + [α − clip]₊ in the box and
+≤ min(α, clip) + [α − clip]₊ outside (s ≥ 0); the base sum via `tsum_mul_tsum_of_summable_norm`. G1: the
+alternative `lineEx = 0` when no mixed mode is above the clip; otherwise the direction of one such mode, made
+primitive with L ≥ 1, carries every such mode (`collinear`, coprimality); `lineEx` is pushed onto the line by
+`Function.Injective.tsum_eq` and bounded termwise, Σ over k ∈ ℤ \ {0} = 2·Σ over k ≥ 1 (`hasSum_int_even`). The
+factor bookkeeping of F2 (design defect 3) checks out as frozen: the outer 2·A₁ comes from the two leaders per
+block, the inner factor 2 from the two signs of the outer index (blocks on both sides), u′, v′ carry their own 2.
+F2 is proved by finite partial sums (`tsum_le_of_sum_le'`), so it needs no summability of `outEx`'s integrand.
+
 
 **Proposed change (leg 8), D3 `split`:** false as stated when `P.w < 0` or `P.p < 0` (same defect as D4
 `axis_le`): the left side carries the axis weights `|coef p c 0|·|x_j| = |p|·x_j` and `|w|·y_i`, the base on the

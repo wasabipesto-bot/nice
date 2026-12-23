@@ -1,0 +1,52 @@
+b=5 D=5: profiles 7, rows 5 (rank 5); M = 24/125 = 0.192; certified: primal feasible on all rows, dual P >= 1[pand] on all 7 profiles, E_U P = M; support ['1.1.1.1.1', '3.1.1', '5', '2.2.1']
+   closed form C: 4/15; equal: False
+b=6 D=5: profiles 11, rows 5 (rank 5); M = 5/27 = 0.1851851852; certified: primal feasible on all rows, dual P >= 1[pand] on all 11 profiles, E_U P = M; support ['1.1.1.1.1.1', '3.1.1.1', '6', '2.2.2']
+   closed form C: 17/72; equal: False
+b=7 D=5: profiles 15, rows 5 (rank 5); M = 8/49 = 0.1632653061; certified: primal feasible on all rows, dual P >= 1[pand] on all 15 profiles, E_U P = M; support ['1.1.1.1.1.1.1', '4.1.1.1', '2.2.2.1', '3.1.1.1.1', '3.2.1.1']
+   closed form C: 3/14; equal: False
+b=8 D=5: profiles 22, rows 5 (rank 5); M = 85/512 = 0.166015625; certified: primal feasible on all rows, dual P >= 1[pand] on all 22 profiles, E_U P = M; support ['3.1.1.1.1.1', '4.1.1.1.1', '3.2.1.1.1', '1.1.1.1.1.1.1.1', '2.2.2.2']
+   closed form C: 61/320; equal: False
+b=9 D=5: profiles 30, rows 5 (rank 5); M = 13/81 = 0.1604938272; certified: primal feasible on all rows, dual P >= 1[pand] on all 30 profiles, E_U P = M; support ['3.2.2.1.1', '1.1.1.1.1.1.1.1.1', '3.2.1.1.1.1', '4.1.1.1.1.1', '2.2.2.2.1']
+   closed form C: 8/45; equal: False
+b=10 D=5: profiles 42, rows 5 (rank 5); M = 4/25 = 0.16; certified: primal feasible on all rows, dual P >= 1[pand] on all 42 profiles, E_U P = M; support ['3.3.1.1.1.1', '1.1.1.1.1.1.1.1.1.1', '3.2.2.1.1.1', '4.1.1.1.1.1.1', '2.2.2.2.2']
+   closed form C: 4/25; equal: True
+b=11 D=5: profiles 56, rows 5 (rank 5); M = 35/242 = 0.1446280992; certified: primal feasible on all rows, dual P >= 1[pand] on all 56 profiles, E_U P = M; support ['3.2.2.2.1.1', '1.1.1.1.1.1.1.1.1.1.1', '2.2.2.2.2.1', '4.1.1.1.1.1.1.1', '3.2.2.2.2']
+   closed form C: 5/33; equal: False
+b=12 D=5: profiles 77, rows 5 (rank 5); M = 139/1008 = 0.1378968254; certified: primal feasible on all rows, dual P >= 1[pand] on all 77 profiles, E_U P = M; support ['2.2.2.2.2.2', '3.3.2.1.1.1.1', '3.3.1.1.1.1.1.1', '4.2.1.1.1.1.1.1', '(1, 1, 1, 1, 1, 1)..']
+   closed form C: 139/1008; equal: True
+b=13 D=5: profiles 101, rows 5 (rank 5); M = 1646/12675 = 0.1298619329; certified: primal feasible on all rows, dual P >= 1[pand] on all 101 profiles, E_U P = M; support ['4.2.1.1.1.1.1.1.1', '(1, 1, 1, 1, 1, 1)..', '2.2.2.2.2.2.1', '5.1.1.1.1.1.1.1.1', '3.2.2.2.2.1.1']
+   closed form C: 12/91; equal: False
+b=14 D=5: profiles 135, rows 5 (rank 5); M = 95/784 = 0.1211734694; certified: primal feasible on all rows, dual P >= 1[pand] on all 135 profiles, E_U P = M; support ['(1, 1, 1, 1, 1, 1)..', '4.2.2.1.1.1.1.1.1', '4.2.1.1.1.1.1.1.1.1', '3.3.2.1.1.1.1.1.1', '2.2.2.2.2.2.2']
+   closed form C: 95/784; equal: True
+b=15 D=5: profiles 176, rows 5 (rank 5); M = 102/875 = 0.1165714286; certified: primal feasible on all rows, dual P >= 1[pand] on all 176 profiles, E_U P = M; support ['3.2.2.2.2.2.1.1', '(1, 1, 1, 1, 1, 1)..', '2.2.2.2.2.2.2.1', '4.2.2.1.1.1.1.1.1.1', '5.1.1.1.1.1.1.1.1.1.1']
+   closed form C: 7/60; equal: False
+b=16 D=5: profiles 231, rows 5 (rank 5); M = 83/768 = 0.1080729167; certified: primal feasible on all rows, dual P >= 1[pand] on all 231 profiles, E_U P = M; support ['4.2.2.1.1.1.1.1.1.1.1', '4.2.2.2.1.1.1.1.1.1', '3.3.3.1.1.1.1.1.1.1', '(1, 1, 1, 1, 1, 1)..', '2.2.2.2.2.2.2.2']
+   closed form C: 83/768; equal: True
+b=17 D=5: profiles 297, rows 5 (rank 5); M = 16/153 = 0.1045751634; certified: primal feasible on all rows, dual P >= 1[pand] on all 297 profiles, E_U P = M; support ['(1, 1, 1, 1, 1, 1)..', '(4, 3, 1, 1, 1, 1)..', '3.2.2.2.2.2.2.1.1', '4.2.2.2.1.1.1.1.1.1.1', '2.2.2.2.2.2.2.2.1']
+   closed form C: 16/153; equal: True
+b=18 D=5: profiles 385, rows 5 (rank 5); M = 79/810 = 0.0975308642; certified: primal feasible on all rows, dual P >= 1[pand] on all 385 profiles, E_U P = M; support ['2.2.2.2.2.2.2.2.2', '(5, 1, 1, 1, 1, 1)..', '3.3.3.2.1.1.1.1.1.1.1', '(4, 3, 1, 1, 1, 1)..', '(1, 1, 1, 1, 1, 1)..']
+   closed form C: 79/810; equal: True
+b=19 D=5: profiles 490, rows 5 (rank 5); M = 9/95 = 0.09473684211; certified: primal feasible on all rows, dual P >= 1[pand] on all 490 profiles, E_U P = M; support ['2.2.2.2.2.2.2.2.2.1', '(5, 1, 1, 1, 1, 1)..', '3.2.2.2.2.2.2.2.1.1', '(3, 3, 3, 2, 1, 1)..', '(1, 1, 1, 1, 1, 1)..']
+   closed form C: 9/95; equal: True
+b=20 D=5: profiles 627, rows 5 (rank 5); M = 391/4400 = 0.08886363636; certified: primal feasible on all rows, dual P >= 1[pand] on all 627 profiles, E_U P = M; support ['2.2.2.2.2.2.2.2.2.2', '(5, 2, 1, 1, 1, 1)..', '(3, 3, 3, 2, 2, 1)..', '(4, 3, 2, 1, 1, 1)..', '(1, 1, 1, 1, 1, 1)..']
+   closed form C: 391/4400; equal: True
+b=21 D=5: profiles 792, rows 5 (rank 5); M = 20/231 = 0.08658008658; certified: primal feasible on all rows, dual P >= 1[pand] on all 792 profiles, E_U P = M; support ['(3, 3, 3, 2, 2, 1)..', '3.2.2.2.2.2.2.2.2.1.1', '(1, 1, 1, 1, 1, 1)..', '(5, 2, 1, 1, 1, 1)..', '2.2.2.2.2.2.2.2.2.2.1']
+   closed form C: 20/231; equal: True
+b=22 D=5: profiles 1002, rows 5 (rank 5); M = 79/968 = 0.08161157025; certified: primal feasible on all rows, dual P >= 1[pand] on all 1002 profiles, E_U P = M; support ['(4, 3, 2, 2, 1, 1)..', '2.2.2.2.2.2.2.2.2.2.2', '(3, 3, 3, 3, 1, 1)..', '(5, 2, 1, 1, 1, 1)..', '(1, 1, 1, 1, 1, 1)..']
+   closed form C: 79/968; equal: True
+b=23 D=5: profiles 1255, rows 5 (rank 5); M = 11/138 = 0.07971014493; certified: primal feasible on all rows, dual P >= 1[pand] on all 1255 profiles, E_U P = M; support ['(5, 2, 2, 1, 1, 1)..', '(2, 2, 2, 2, 2, 2)..', '(3, 3, 3, 3, 1, 1)..', '(3, 2, 2, 2, 2, 2)..', '(1, 1, 1, 1, 1, 1)..']
+   closed form C: 11/138; equal: True
+b=24 D=5: profiles 1575, rows 5 (rank 5); M = 565/7488 = 0.07545405983; certified: primal feasible on all rows, dual P >= 1[pand] on all 1575 profiles, E_U P = M; support ['(1, 1, 1, 1, 1, 1)..', '(3, 3, 3, 3, 2, 1)..', '(3, 3, 3, 3, 1, 1)..', '(2, 2, 2, 2, 2, 2)..', '(5, 3, 1, 1, 1, 1)..']
+   closed form C: 565/7488; equal: True
+b=25 D=5: profiles 1958, rows 5 (rank 5); M = 24/325 = 0.07384615385; certified: primal feasible on all rows, dual P >= 1[pand] on all 1958 profiles, E_U P = M; support ['(2, 2, 2, 2, 2, 2)..', '(3, 2, 2, 2, 2, 2)..', '(3, 3, 3, 3, 2, 1)..', '(5, 2, 2, 2, 1, 1)..', '(1, 1, 1, 1, 1, 1)..']
+   closed form C: 24/325; equal: True
+b=26 D=5: profiles 2436, rows 5 (rank 5); M = 83/1183 = 0.07016060862; certified: primal feasible on all rows, dual P >= 1[pand] on all 2436 profiles, E_U P = M; support ['(3, 3, 3, 3, 2, 1)..', '(5, 3, 2, 1, 1, 1)..', '(3, 3, 3, 3, 2, 2)..', '(1, 1, 1, 1, 1, 1)..', '(2, 2, 2, 2, 2, 2)..']
+   closed form C: 83/1183; equal: True
+b=27 D=5: profiles 3010, rows 5 (rank 5); M = 13/189 = 0.06878306878; certified: primal feasible on all rows, dual P >= 1[pand] on all 3010 profiles, E_U P = M; support ['(2, 2, 2, 2, 2, 2)..', '(5, 3, 2, 1, 1, 1)..', '(3, 3, 3, 3, 2, 2)..', '(1, 1, 1, 1, 1, 1)..', '(3, 2, 2, 2, 2, 2)..']
+   closed form C: 13/189; equal: True
+b=28 D=5: profiles 3718, rows 5 (rank 5); M = 257/3920 = 0.06556122449; certified: primal feasible on all rows, dual P >= 1[pand] on all 3718 profiles, E_U P = M; support ['(1, 1, 1, 1, 1, 1)..', '(2, 2, 2, 2, 2, 2)..', '(3, 3, 3, 3, 3, 1)..', '(4, 4, 2, 2, 1, 1)..', '(6, 1, 1, 1, 1, 1)..']
+   closed form C: 257/3920; equal: True
+b=29 D=5: profiles 4565, rows 5 (rank 5); M = 28/435 = 0.06436781609; certified: primal feasible on all rows, dual P >= 1[pand] on all 4565 profiles, E_U P = M; support ['(1, 1, 1, 1, 1, 1)..', '(6, 1, 1, 1, 1, 1)..', '(2, 2, 2, 2, 2, 2)..', '(4, 4, 3, 1, 1, 1)..', '(3, 2, 2, 2, 2, 2)..']
+   closed form C: 28/435; equal: True
+b=30 D=5: profiles 5604, rows 5 (rank 5); M = 443/7200 = 0.06152777778; certified: primal feasible on all rows, dual P >= 1[pand] on all 5604 profiles, E_U P = M; support ['(2, 2, 2, 2, 2, 2)..', '(5, 4, 1, 1, 1, 1)..', '(3, 3, 3, 3, 3, 2)..', '(4, 4, 3, 1, 1, 1)..', '(1, 1, 1, 1, 1, 1)..']
+   closed form C: 443/7200; equal: True

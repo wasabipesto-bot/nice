@@ -5,6 +5,55 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## TB.4 Conjecture T on the digit tree: proved at levels 1, 2 and 4 for the bases 2q and 2q² (ours; written; refereed once with independent recounts, repairs applied; not in Lean) (2026-12-23 16:35, referee 17:11, repairs 17:11 UTC; `W2/P1-CONJECTURE-T.md`, `W2/p1t/` with `m4out/`, `W2/REFEREE-P1T.md`, `W2/p1t-ref/`)
+
+- **Conjecture T** (TB.3): T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and every i ≥ 1 with 2i < b; it gives
+  T_k(b) ≤ T_1(b)·∏_{1≤i<k}(b − 2i).
+- **Proved** for b = 2q and b = 2q², q ≥ 5 prime, at the levels i = 1, 2 and 4 (Theorems A, A′, B), hence
+  T₃(b) ≤ T₁(b)(b − 2)(b − 4) there (T₁(2q) = 2q − 4, T₁(2q²) = 2q² − 2q − 2, below P1's first factor b − 2). Level 1 for
+  b = 2q² (Theorem A′): by the written proof for q ≥ 29; for 5 ≤ q ≤ 23 by the same proof with the referee's exact count of N
+  (N = 8, 19, 52, 71, 127, 165, 245, each ≥ q); the seven bases b = 50, 98, 242, 338, 578, 722, 1058 are also verified by the
+  earlier exact counts of T_1, T_2.
+- **The method:** a translation that keeps every letter of a node and flips a parity class of its new digits; what averages
+  to exactly 2i is a lower bound on the loss (2|S| or 2|K|), not the loss itself.
+- **Theorem C** (one direction only): at every level i, Conjecture T at level i follows from one inequality on a residual set
+  R_i of nodes ("R_i good"); level i can hold with R_i not good. **Proposition D** (proved): on R_i the parities of the new
+  square and cube digits are fixed by the letters; that any proof must compare nodes with different letters is a judgement.
+- **Level 3 for b = 2q, the open sufficient statement (the referee's wording):** for every prime q ≥ 5, with R_3(2q) the set of
+  even residues r mod (2q)³ whose six low digits are pairwise distinct, Σ_(r∈R_3) ch(r) ≤ (2q − 6)·|R_3|, ch(r) the number of
+  t mod 2q such that the eight low digits of (r + t(2q)³)², (r + t(2q)³)³ are pairwise distinct. With the unit-node lemma it
+  implies T_4(2q) ≤ (2q − 6)T_3(2q); verified for 5 ≤ q ≤ 61; sufficient, not necessary.
+- **Verified:** Conjecture T at i ≤ 3 for every b ≤ 200 and at i ≤ 2 for every b ≤ 600 (the author's counts and the referee's
+  own programs: identical for all 598 bases).
+- **NOT proved:** any level for any other composite base that is not a prime power (the nodes whose coefficients 2r₀, 3r₀² share
+  an odd prime with b are an obstruction to this method only); level 3 and levels ≥ 5 for 2q and 2q². Conjecture T stays open
+  in general.
+- **Checked by:** one referee with his own programs (all T_k for 598 bases, class tallies at 18 bases, the translation claims on
+  every node at seven bases); five wording repairs applied. Not checked by him: the step from nice numbers to the tree, family
+  goodness for q ≥ 43, the report's programs as code.
+
+## MB.2 The moment barrier: exact values at degrees 4 and 5, and a better constant at the full degree (ours; written; refereed once with independent exact recomputation, repairs applied; not in Lean; problem P12) (2026-12-23 15:50–16:39, referee 16:49, repairs 16:50 UTC; `W2/P12-MOMENT.md`, `W2/p12/`, `W2/REFEREE-P12.md`, `W2/p12-ref/`)
+
+- **The quantity:** M(b, D) is the largest mass on the pandigital profile of a law on count profiles that matches the uniform
+  model on every label-symmetric statistic of degree < D (MB.1). A larger M is a stronger barrier: such statistics rule out less.
+- **Theorem A** (proved, exact LP checked): M(b, 4) = (b² − b + 2)/(2b²) for b ≡ 0, 2 (mod 3), b ≥ 6, and (b − 1)/(2b) for
+  b ≡ 1 (mod 3), b ≥ 4; M(3, 4) = 2/9, M(5, 4) = 2/5. So M(b, 4) ≥ 3/8 for every b ≥ 4 and → 1/2: this answers the question
+  of P12 whether M(b, 4) stays above a constant.
+- **Theorem C:** for every b ≥ 2 and D ≥ 5, M(b, D) ≤ (2b² − b + 2)/(b²(b + 2)) (b even) or 2(b − 1)/(b(b + 1)) (b odd), with
+  equality at D = 5 for b = 10, 12, 14 and every b ≥ 16 (proof from b = 30, exact LP below; the three bases 27 to 29 by the
+  referee's and the author's exact LPs); strictly smaller at b = 5–9, 11, 13, 15.
+- **Theorem B** (proved): −ln M(b, D) ≤ 0.74722·b + 2 ln b + 2.89 for b ≥ 8 and D ≤ D* = 2⌊(b − 1)/5⌋: MB.1's constant 0.85
+  becomes 0.747. The record already had about 0.744 for these nodes as a measured value (`MB/PROOF.md` §5), so the theorem
+  proves a number known numerically; same certificate as MB.1, sharp bookkeeping, not a new method.
+- **Independent recomputation:** the referee's own exact simplex in another basis gives M(b, 4) for 2 ≤ b ≤ 30, M(b, 5) for
+  5 ≤ b ≤ 30, and M(16, 6), M(20, 6), M(17, 7), M(21, 8), M(30, 7): all equal to the report's.
+- **Open:** the true exponent at D*: between 0.312 and 0.747 by proof; float LPs give ln M/b = −0.190 and −0.224 (0.19 to 0.22)
+  at b = 30, 40 (not certificates; exact family certificates give ≥ −0.258 and −0.288 there); the author's extrapolation to about
+  0.33 is a judgement, not evidence of the constant. Also open: the problem with the real constraints (leading digits, digit
+  sum, two words, block laws).
+- **Not checked by the referee:** one program (`repmp.py`, outputs read, not rerun), the float-evaluated 0.3124, MB's inputs
+  beyond reading, M(30, 10).
+
 ## BX.6 No further congruence (problem P6): exact verification to base 100 and the digit-sum part for every base (ours; written and computed; refereed once with independent recomputation, repairs applied) (2026-12-23 16:10, referee 16:18–16:25, repairs 16:26 UTC; `W2/P6-CONGRUENCE.md`, `W2/p6/`, `W2/REFEREE-P6.md`, `W2/p6-ref/`)
 
 - **The exact statement P6(b, C)** on a root class C = {n ∈ I_b : n ≡ r (mod b − 1)}, r²(r + 1) ≡ b(b − 1)/2: for every integer
@@ -60,7 +109,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Checked by:** one referee (I_b = ∅, Theorem N (a)–(d), Lemma P proved; (e) corrected; the T-rule mismatch found); seven
   repairs applied. Not checked by him: k = 26, 30; the packing and sweep models; three of the author's scripts.
 
-## EX.13 A numerical test of H1 at small bases against a structured adversary: a null result (ours; computation; the first version refereed once and withdrawn, then rerun under a rule fixed in advance; the rerun has had no referee) (2026-12-23 16:24 UTC; `EX/Q-ADVERSARY.md`, `EX/q5/` with `DECISION-RULE-2.md`, `run2-29.out`, `run2-3753.out`; `EX/REFEREE-Q5.md`, `EX/q5-ref/`)
+## EX.13 A numerical test of H1 at small bases against a structured adversary: a null result (ours; computation; the first version refereed once and withdrawn, then rerun under a rule fixed in advance; the rerun refereed in a second pass, see the update) (2026-12-23 16:24 UTC; `EX/Q-ADVERSARY.md`, `EX/q5/` with `DECISION-RULE-2.md`, `run2-29.out`, `run2-3753.out`; `EX/REFEREE-Q5.md`, `EX/q5-ref/`)
 
 - **First version withdrawn:** it compared with b^(−|S|/2); the referee found a structured adversary that beat its table, the
   factor e(a·d/(b − 1)) at every free position (0.2961 against 0.1862 at |S| = 1 and 0.0834 against 0.0355 at |S| = 2,
@@ -79,7 +128,15 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Not run:** the "cube" and "ext" restrictions; |S| = 3 at b = 37, 53; adversary families other than the twists; |S| = 4
   at b = 29 is below the overfitting floor and excluded by the rule.
 - **Checked by:** the first version by one referee (verdict withdrawn); the referee's adversary values were reproduced by
-  the author (0.29606 → 0.29614 at |S| = 1, 0.08338 → 0.08375 at |S| = 2); the rerun itself was not re-checked by a referee.
+  the author (0.29606 → 0.29614 at |S| = 1, 0.08338 → 0.08375 at |S| = 2); the rerun itself was not re-checked by a referee. [Superseded 2026-12-23: see the update below.]
+- **Update (2026-12-23 16:56 UTC; second referee pass, `EX/REFEREE-Q5-RERUN.md`, `EX/q5-ref/rerun/`; the report repaired):** the rule
+  was fair and fixed before the runs (file times 16:05:35 against outputs at 16:15 and 16:24 UTC); Φ reproduced in all 28
+  cells; the best values reproduced at b = 29 and on the referee's own sample at b = 37 (largest E_F 0.981); no cell reached
+  the ceiling; four adversary families the author had not used (a common real frequency, separate frequencies on square and
+  cube, characters mod b) added nothing; the statistic is generous: it could not show an excess of up to about 5 % at b = 29
+  or 2 % at b = 37 over the twist, and the sharper comparison is also null. "Exactly the (R)-twists" is corrected to "the
+  (R)-twists to within the null gain, checked per position in the cells named". Not checked: b = 53 (except Φ), the control,
+  the |S| = 3 maximisation, |S| = 4.
 
 ## EX.12 The four-fold window lemma for squares on short windows, and a first two-sided case of the model lemma (ours; written; refereed once, repairs applied) (2026-12-23 16:03, repairs 16:23 UTC; `EX/Q-FOURFOLD.md`, `EX/q7/`, `EX/REFEREE-Q7.md`, `EX/q7-ref/`)
 

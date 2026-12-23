@@ -1,0 +1,732 @@
+Your observation about the support of the numerical test is exactly right. That test annihilates the entire common-translation diagonal. It is consequently a test of a substantially weaker discrepancy than (BC).
+
+I have not found a counterexample to (BC), nor a proof of its cubic off-diagonal part. I do, however, get a further reduction which I think is significant for this question:
+
+**The minor-arc part of the quadratic diagonal can be removed from the problem, even with unrestricted block products.** There is a way to do this without paying the Fourier \(l^1\) cost of those products. It uses the local joint distribution of the three increments, followed by a Fourier pruning argument. It does not require an improvement to a quadratic or cubic Weyl exponent.
+
+I also get a fairly decisive negative answer to the particular proposed large-sieve approach to the cubic off-diagonal: the full frequency-vector-to-shift operator has an enormous \(l^2\) norm, even after the entire common-translation diagonal has been subtracted. There is a quantitative obstruction here, not just the observation that the leading coefficient does not depend on the shifts.
+
+I will give the diagonal result first, because it changes what I would try to prove about (BC).
+
+## 1. The diagonal discrepancy for arbitrary block products
+
+Keep the previous normalization
+\[
+ N=b^L,\quad \mu=L-D,\quad Q=b^{2L+4D},
+ \quad M=Q/b^\mu=b^{L+5D},
+\]
+where \(D=o(L)\), \(D\ge\sqrt L\), and
+\[
+ r=Br_0,\qquad u=B s_0 b^\mu,\qquad
+ 1\le |r_0|,|s_0|\le b^D.
+\]
+Here \(B=1\) or \(b-1\). I take the \(n\)-interval to be an overlap interval of length \(N b^{-O(1)}\), in the indicated progression. One can use the original normalization on shorter overlaps instead.
+
+Let \(\mathcal D\) be the entire common-translation diagonal, not the projected functional \(\mathcal P\). Thus, with the notation of the previous answer,
+\[
+\begin{split}
+ \mathcal D=\mathbb E_n w(n)\int_0^1
+ &f_1(x)\overline{f_2(x+Y(n))}\\
+ &{}\cdot\overline{f_3(x+Z(n))}
+ f_4(x+Y(n)+Z(n)+C(n))\,dx,
+\end{split}                                                    \tag{40}
+\]
+where
+\[
+\begin{split}
+ Y(n)&=((n+r)^3-n^3)/Q,\\
+ Z(n)&=((n+u)^3-n^3)/Q,\\
+ C(n)&=(6nru+3ru(r+u))/Q.
+\end{split}
+\]
+The \(f_i\)'s can be the smoothed word functions. The weight \(w\) includes the square factors.
+
+Here is the result I obtain, using the long-window estimate you have checked as an input.
+
+**Diagonal reduction.** Fix \(0<\delta<1/100\). Use a common partition of the four cube words into blocks of lengths between \(\delta L/2\) and \(2\delta L\), with possibly shorter end blocks. Each corner can have its own arbitrary bounded function on each block. Then
+\[
+ \boxed{\displaystyle
+ |\mathcal D-\mathcal P|\le b^{-D+o(D)}.}
+                                                               \tag{41}
+\]
+The square factors can be arbitrary as in the previous comparison estimate.
+
+Here and below the number of blocks is bounded in terms of \(\delta\), independently of \(b,L,D\). The common partition is important to the argument. It is more than sufficient for digit products.
+
+In particular, (41) is the \(L^1\) conditional version of the diagonal part of (BC), since a dualizing bounded function on a distinguished block is just another allowed block function.
+
+The new ingredient is a local estimate for (40).
+
+## 2. A local three-increment lemma
+
+Consider a block of \(h\) digits starting at position \(v\) relative to the bottom of the cube window. Put
+\[
+ H=b^h,\qquad T=b^{v+h}.
+\]
+I will call the block interior if, for a fixed small \(\gamma>0\),
+\[
+ \boxed{\qquad
+ H^2 b^{\gamma L}\le T\le \frac{N}{H b^{\gamma L}}.
+ \qquad}                                                       \tag{42}
+\]
+We can take, for example, \(\gamma=1/500\).
+
+The three increments relevant to this block, on the unit torus, are
+\[
+\begin{split}
+ y(n)&=\frac{3rn^2+3r^2n+r^3}{b^\mu T},\\
+ z(n)&=\frac{3S n^2+3S^2b^\mu n+S^3b^{2\mu}}{T},\\
+ c(n)&=\frac{6rS n+3rS(r+u)}{T},
+\end{split}                                                    \tag{43}
+\]
+where \(S=u/b^\mu=B s_0\).
+
+Notice that this retains all three increments, including the moving defect. In particular \(c(n)\) is a genuinely moving linear variable, not a constant.
+
+Partition \(\mathbb T^3\) into \(H^3\) cubes of side \(1/H\). For each such cube let \(p_{\mathbf a}\) denote the proportion of \(n\) for which (43) is in that cube.
+
+**Local increment lemma.** Uniformly for the nonzero shifts above, for \(h\le 2\delta L\) and (42),
+\[
+ \boxed{\displaystyle
+ \sum_{\mathbf a}p_{\mathbf a}^2\ll H^{-3}.}
+                                                               \tag{44}
+\]
+The same assertion holds after adding any three constants to (43).
+
+This is a bounded-density assertion in \(L^2\) at block resolution. It is not an assertion of total-variation equidistribution of the entire words.
+
+### 2.1. Proof of (44)
+
+Write
+\[
+ W(j,k,l)=\mathbb E_n e(jy(n)+kz(n)+lc(n)).
+\]
+A positive-kernel majorant for two points lying in the same cell gives
+\[
+ \sum_{\mathbf a}p_{\mathbf a}^2
+ \ll H^{-3}
+ \sum_{|j|,|k|,|l|\le H}|W(j,k,l)|^2.                          \tag{45}
+\]
+For example, use a product of three Fejér kernels of order \(\lfloor H/2\rfloor\), properly normalized. Their values are bounded below by a positive constant times \(H^3\) when all three coordinate differences are less than \(1/H\).
+
+I claim that the nonzero-frequency contribution on the right of (45), before its factor \(H^{-3}\), is \(o(1)\).
+
+Here is the arithmetic estimate that makes the claim work. Let
+\[
+ q_k=\frac{T}{(T,3B^2S k)}
+\]
+for \(k\ne0\), and put \(q_0=1\). These are the reduced denominators of the fast quadratic term when we write \(n=n_0+Bt\).
+
+For \(j\ne0\), one has
+\[
+ |W(j,k,l)|^2
+ \le b^{O(D)}
+ \left(
+ \frac{T}{|j|Nq_k}
+ +\frac{|j|q_k}{TN}
+ +\frac{q_k}{N^2}
+ \right).
+                                                               \tag{46}
+\]
+In particular this estimate is uniform in the linear frequency \(l\).
+
+To see (46), separate the fast rational quadratic phase, with denominator \(q_k\), from the slow quadratic phase coming from \(jy(n)\). Expand the former in its finite Fourier series. Each of its coefficients has magnitude at most \(\sqrt{2/q_k}\).
+
+The second derivative of the remaining phase is of order
+\[
+ b^{O(D)}\frac{|j|}{NT}
+\]
+with matching upper and lower bounds up to \(b^{O(D)}\) factors. Its first derivative varies over an interval of length at most
+\[
+ b^{O(D)} |j|/T.
+\]
+Consequently at most
+\[
+ b^{O(D)}(1+|j|q_k/T)
+\]
+of the finite Fourier modes can be stationary or within \(1/q_k\) of being stationary. On these use the quadratic second derivative bound; on the rest sum the first derivative bound over the equally spaced modes. After normalization by the length of the \(n\)-sum this gives
+\[
+ |W(j,k,l)|
+ \le b^{O(D)}
+ \left[
+ q_k^{-1/2}(1+|j|q_k/T)
+       \sqrt{\frac{T}{|j|N}}
+ +\frac{\sqrt{q_k}}N
+ \right],
+\]
+which implies (46).
+
+For \(j=0,\ k\ne0\), the ordinary completed quadratic estimate gives
+\[
+ |W(0,k,l)|^2\le b^{O(D)}q_k^{-1},                            \tag{47}
+\]
+since \(q_k\le T\le N b^{-\gamma L}\).
+
+Finally, for \(j=k=0,\ l\ne0\), the sum is linear. In the range (42) its nonzero frequency is small in absolute value before reduction modulo one, and
+\[
+ |W(0,0,l)|\le b^{O(D)}\frac{T}{N|l|}.                       \tag{48}
+\]
+
+We need just the elementary divisor bound
+\[
+ \sum_{1\le |k|\le H}\frac1{q_k}
+ \le b^{O(D)+o(L)}\frac HT.                                 \tag{49}
+\]
+It follows by summing \((T,k)/T\) over \(k\) and allowing for the factor \(3B^2S\).
+
+Summing (46) first over \(j\ne0\), then \(k,l\), and using (49) and \(q_k\le T\), gives
+\[
+ \sum_{\substack{j\ne0\\ |j|,|k|,|l|\le H}}
+ |W(j,k,l)|^2
+ \le b^{O(D)+o(L)}
+ \left(
+ \frac{HT}{N}+\frac{H^4}{N}
+              +\frac{H^2T}{N^2}
+ \right).                                                    \tag{50}
+\]
+The other two cases give, respectively,
+\[
+ b^{O(D)+o(L)}\frac{H^2}{T},
+ \qquad
+ b^{O(D)+o(L)}\frac{T^2}{N^2}.                              \tag{51}
+\]
+Every term in (50)–(51) is \(o(1)\) by (42) and \(H\le b^{0.02L}\).
+
+This proves (44).
+
+A useful feature of this proof is the interaction of the two quadratic terms. Treating \(jy+kz\) as an undifferentiated general quadratic Weyl sum would lose quite a lot here. One wants to retain the Gauss factor of the fast quadratic and the derivative range of the slow one.
+
+## 3. What the local lemma buys us on the diagonal
+
+Let \(A_1,\ldots,A_4\) be the functions of a common interior block, each bounded by one. Suppose, for definiteness,
+\[
+ \max_{\xi\in\mathbb Z/H\mathbb Z}|\widehat A_1(\xi)|
+ \le \varepsilon
+\]
+with the normalized discrete Fourier transform.
+
+All functions of all the other blocks can be arbitrary, bounded by one.
+
+Then I get the estimate
+\[
+ \boxed{\displaystyle
+ |\mathcal D|\ll (1+\log H)\varepsilon.}
+                                                               \tag{52}
+\]
+
+In contrast to the previous long-window comparison, there is no \(b^{O(D)}\) loss required here, and certainly no loss per other block. The square weight \(w(n)\) can be an arbitrary bounded function of \(n\).
+
+### 3.1. Cutting at the carries
+
+First use unsmoothed word functions in (40).
+
+Write the common uniform translate in its lower digits, the distinguished block, and the upper digits. Conditional on the lower and upper parts, the distinguished block is a uniform variable \(t\) modulo \(H\).
+
+The four block values are of the form
+\[
+ t,\quad t+a,\quad t+b,\quad t+d\pmod H.
+\]
+The triple \((a,b,d)\) is obtained by discretizing the three increments (43), with the changes from the carries from below. There are only boundedly many possible carry changes; equivalently one can use the discretized variables
+\[
+ (Hy,Hz,Hc)
+\]
+and a bounded set of neighbouring cells.
+
+What happens to the arbitrary factors outside the block as \(t\) varies?
+
+* The lower block factors are constant.
+* Each upper word is constant apart from a possible carry out of the distinguished block.
+* There are at most three carry cut points in \(t\).
+
+Thus the integral over \(t\) is a combination of a bounded number of interval sums of
+\[
+ A_1(t)\overline{A_2(t+a)}
+       \overline{A_3(t+b)}A_4(t+d).
+\]
+The coefficients of those intervals are bounded by one, however complicated the other factors may be.
+
+Completing the intervals by the discrete Fourier expansion of an interval costs \(O(1+\log H)\). It is enough to bound the average absolute value of
+\[
+ K_\xi(a,b,d)=
+ \mathbb E_{t\bmod H} e(\xi t/H)
+ A_1(t)\overline{A_2(t+a)}
+       \overline{A_3(t+b)}A_4(t+d)                            \tag{53}
+\]
+for each fixed \(\xi\). The interval completion coefficients can be majorized independently of the endpoints, which is important since the endpoints depend on \(n\).
+
+### 3.2. The calculation with three independent increments
+
+For independent uniform \(a,b,d\) modulo \(H\), Parseval gives
+\[
+ \mathbb E_{a,b,d}|K_\xi(a,b,d)|^2\le \varepsilon^2.           \tag{54}
+\]
+Indeed, expanding the four functions, the three independent translations make three Fourier frequencies independent in the squared norm. The remaining frequency is specified by their signed sum and \(\xi\). Its coefficient is bounded by \(\varepsilon\); the other three squared Fourier coefficient sums are at most one.
+
+Now use Cauchy–Schwarz with (44):
+\[
+\begin{split}
+ \mathbb E_n|K_\xi(a(n),b(n),d(n))|
+ &\ll
+ \left(H^3\sum_{\mathbf a}p_{\mathbf a}^2\right)^{1/2}
+ \left(\mathbb E_{a,b,d}|K_\xi(a,b,d)|^2\right)^{1/2}\\
+ &\ll\varepsilon.
+\end{split}
+\]
+The bounded carry changes are harmless.
+
+The linear change from the offsets of (43) to the three translated block arguments is invertible, apart from the bounded rounding changes.
+
+This proves (52) for the step functions. For Fejér-smoothed functions write each smoothing as an independent convolution by a probability kernel. Conditional on the four convolution translates, one has exactly the same argument with constant offsets in (43). The uniformity in constants in the local lemma proves (52) without any smoothing-error loss.
+
+### 3.3. Why this is not the invalid four-linear-windows argument
+
+In (54) the relevant configuration, after integrating the common translate, is
+\[
+ t,\quad t+a,\quad t+b,\quad t+d
+\]
+with **three independent increments at block resolution**, in the sense of the \(L^2\) density estimate (44).
+
+For a four-term progression one has only one increment. The corresponding version of (54) is false, for the reason in your earlier consultation.
+
+Here the third increment is supplied by the moving cubic defect. The slow quadratic, the fast rational quadratic, and the linear defect all enter the proof of (44).
+
+Thus the moving defect, which obstructs the squares convolution argument, is useful in this different argument.
+
+## 4. From a flat block estimate to the unrestricted diagonal comparison
+
+Estimate (52) by itself needs a Fourier-flat block. The reason it leads to (41) without a flatness hypothesis is that a block function can be split into its few large Fourier coefficients and a Fourier-flat remainder.
+
+There is a minor pitfall here: the two parts of a Fourier cutoff need not still be bounded by one. The thresholds must be chosen in a suitable order.
+
+### 4.1. Which blocks need pruning?
+
+Prune just the interior blocks satisfying (42), at all four corners. Leave the other blocks unrestricted.
+
+Since \(h\le2\delta L\), a block failing the lower bound of (42) ends below
+\[
+ (4\delta+\gamma)L.
+\]
+A block failing the upper bound starts above
+\[
+ (1-4\delta-\gamma)L.
+\]
+Consequently all unpruned digits of each word lie in a set of size at most
+\[
+ (8\delta+2\gamma)L+5D+O(1).
+                                                               \tag{55}
+\]
+With \(\delta<1/100,\ \gamma=1/500\), this is at most
+\[
+ 0.084L+o(L).
+\]
+That leaves a fixed margin under the \(L/8\) heavy-digit budget.
+
+### 4.2. Successive frequency pruning
+
+Enumerate the interior block factors at the four corners, in some fixed order. The total number \(J\) is \(O_\delta(1)\).
+
+For a bounded block function \(A\), and a threshold \(b^{-E D}\), put
+\[
+ A^{\rm big}(t)=
+ \sum_{|\widehat A(\xi)|>b^{-ED}}
+       \widehat A(\xi)e(\xi t/H),
+ \qquad
+ A^{\rm small}=A-A^{\rm big}.
+\]
+Then
+\[
+ \|\widehat {A^{\rm small}}\|_\infty\le b^{-ED},
+ \qquad
+ \sum_\xi|\widehat {A^{\rm big}}(\xi)|\le b^{ED},
+                                                               \tag{56}
+\]
+by Parseval. Also
+\[
+ \|A^{\rm big}\|_\infty\le b^{ED},
+ \qquad
+ \|A^{\rm small}\|_\infty\le 1+b^{ED}.
+\]
+
+Choose constants \(E_1,\ldots,E_J\), depending only on \(\delta\), so that
+\[
+ E_j\ge 200+\sum_{i<j}E_i.                                   \tag{57}
+\]
+Though these constants can be very large, they are independent of \(b\).
+
+Telescope the product, replacing one factor at a time by its big part. For the \(j\)-th error term, previously replaced factors cost at most
+\[
+ b^{D\sum_{i<j}E_i}.
+\]
+Use (52) on the small part of the current factor. Its contribution to \(\mathcal D\) is at most
+\[
+ b^{D\sum_{i<j}E_i-E_jD+o(D)}
+ \le b^{-199D+o(D)}.                                         \tag{58}
+\]
+The estimate remains valid for the small part despite its possible large sup norm: the proof of (54) uses only its Fourier sup, with the other three block functions bounded. All previously replaced factors can be normalized by their sup norms.
+
+For \(\mathcal P\), use Proposition 1's matrix argument, with the small factor appearing at just one corner. The real-frequency sup of the small block transform is at most
+\[
+ O((1+\log H)b^{-E_jD}),
+\]
+by Fourier interpolation. In the operator estimate, only one of \(U_e,V_e\) is required to have this small norm; for the other use its ordinary \(l^2\) bound.
+
+The error for \(\mathcal P\) is consequently at most
+\[
+ b^{120D+D\sum_{i<j}E_i-E_jD+o(D)}.                          \tag{59}
+\]
+Again (57) pays for this.
+
+### 4.3. The fully pruned product
+
+After all these replacements the remaining interior blocks are sums of characters with total Fourier \(l^1\) cost
+\[
+ b^{O_\delta(D)}=b^{o(L)}.
+\]
+A character on a block costs only a logarithmic sampling loss when included as a factor of the full word. The unrestricted edge blocks cost at most
+\[
+ b^{(0.084/2)L+o(L)}
+\]
+per corner by (55) and the block version of the shifted Fourier bound.
+
+The fully pruned word therefore satisfies the long-window Fourier budget with a fixed margin:
+\[
+ 0.084/2=0.042<1/16.
+\]
+
+Apply the already checked diagonal proof of Proposition 2 to this product. One small bookkeeping detail concerning norms is worth making explicit. Orthogonal Fourier pruning does not increase the normalized \(L^2\) norm of any block. Since different blocks occupy disjoint digit sets, the \(L^2\) norm of each fully pruned word is still at most one. Thus the large-conductor matrix argument that used (8) is unaffected by possible sup-norm growth of the pruned blocks. The minor-arc \(l^1\) argument has the fixed margin just calculated.
+
+Combining that estimate with (58)–(59) gives (41).
+
+**This is the part of the answer I would most like checked independently.** In particular the powers in (46)–(51), and the common-block carry completion leading to (52), are the new arithmetic and analytic steps. I am reasonably confident in them; I am not claiming a refereed result.
+
+## 5. The remaining off-diagonal, and the shift large sieve
+
+If the preceding argument is correct, the \(L^1\) version of (BC) reduces to one precise question:
+\[
+ \boxed{\displaystyle
+ |\mathcal B-\mathcal D|\le b^{-\Omega(D)}
+ \quad\text{for bounded block products}.}                    \tag{60}
+\]
+There is no longer a rational arc projection or a major-conductor parameter in (60).
+
+In fact, for S3 alone one could require (60) just on average over the two triangular shift distributions, with the same digit functions at all four corners, and with one interior block having the requisite Fourier flatness. That is weaker still.
+
+I do not have (60). Here is what goes wrong with the natural proposal to get it by a large sieve over the free shifts.
+
+### 5.1. The frequency-by-shift matrix
+
+Ignoring smoothing initially, let \(X_i(n;r,u)\) be the four integer window values modulo \(M\). The joint empirical distribution of these four values is a probability measure
+\[
+ \nu_{r,u}\quad\text{on }(\mathbb Z/M\mathbb Z)^4.
+\]
+Let \(\overline\nu_{r,u}\) be its convolution with uniform common translation:
+\[
+ (x_1,x_2,x_3,x_4)\longmapsto
+ (x_1+t,x_2+t,x_3+t,x_4+t).
+\]
+Set
+\[
+ \rho_{r,u}=\nu_{r,u}-\overline\nu_{r,u}.
+\]
+Its Fourier transform has exactly the cubic off-diagonal support
+\[
+ H_1-H_2-H_3+H_4\ne0\pmod M.
+\]
+
+The proposed bilinear form has coefficient matrix
+\[
+ \mathsf A_{(r,u),\mathbf H}
+   =\widehat\rho_{r,u}(\mathbf H).
+\]
+For the digit-product test the vector multiplying this matrix is a tensor of four word transforms,
+\[
+ G(\mathbf H)=
+ \widehat F_1(H_1)\overline{\widehat F_2(H_2)}
+ \overline{\widehat F_3(H_3)}\widehat F_4(H_4),
+\]
+with
+\[
+ \|G\|_2\le1.
+\]
+
+The existence of this bilinear formulation is straightforward. The problem is the norm of the matrix.
+
+### 5.2. A lower bound for the large-sieve constant
+
+Let \(X\) be the number of \(n\)'s in a fixed overlap interval. Then \(\nu_{r,u}\) is supported on at most \(X\) points, so
+\[
+ \sum_{\mathbf x}\nu_{r,u}(\mathbf x)^2\ge \frac1X.
+\]
+On the other hand
+\[
+ \|\overline\nu_{r,u}\|_\infty\le \frac1M.
+\]
+Common-translation averaging is an orthogonal projection on the space of measures with counting \(l^2\) norm. Consequently
+\[
+ \sum_{\mathbf x}|\rho_{r,u}(\mathbf x)|^2
+ \ge \frac1X-\frac1M.
+\]
+Parseval now gives the exact lower bound
+\[
+ \boxed{\displaystyle
+ \sum_{\mathbf H}|\mathsf A_{(r,u),\mathbf H}|^2
+ \ge M^4\left(\frac1X-\frac1M\right).}
+                                                               \tag{61}
+\]
+Here the Fourier transform of a probability measure is its ordinary characteristic function; there is no \(M^{-4}\) in that transform.
+
+In our regime, the \(l^2\) norm of a single row is therefore at least
+\[
+ (1-o(1))\frac{M^2}{\sqrt N}
+ =b^{3L/2+10D+o(L)}.
+\]
+There are at most \(b^{2D+O(1)}\) pairs of shifts. Giving them normalized weights and using just one central row of the triangular distribution shows that the operator norm from unweighted frequency \(l^2\) to normalized shift \(L^2\) is at least
+\[
+ \boxed{\displaystyle
+ b^{3L/2+9D+o(L)}.}
+                                                               \tag{62}
+\]
+The desired estimate would need a norm of order \(b^{-\Omega(D)}\).
+
+The same obstruction holds with the smoothed realization: a Fejér-smoothed sample point has a fixed positive proportion of its mass on boundedly many adjacent word cells, whereas its common-translation average has uniform first marginal. This changes the first term in (61) only by an absolute constant.
+
+So the shift averaging is much too short to give the required large sieve **on the full frequency vector \(G\) treated merely as an \(l^2\) vector**. It is short by a power of \(N\), not by a logarithm or an inconvenient constant.
+
+### 5.3. Even a one-word version has a problem
+
+There is an instructive stronger warning concerning the choice of which Fourier variable to sieve.
+
+Set three corner functions equal to one, and expand just the first. Then the nonzero frequency coefficients are the Fourier coefficients of the empirical one-word distribution of
+\[
+ \left\lfloor n^3/b^\mu\right\rfloor\bmod M.
+\]
+On a common \(n\)-interval for the shifts these coefficients are independent of the shifts altogether. Their squared sum is at least
+\[
+ M/X-1\asymp b^{5D}.
+                                                               \tag{63}
+\]
+Thus in this specialization the shift matrix has identical rows, not nearly orthogonal rows.
+
+That is a particularly concrete manifestation of the absence of shift variation in the leading cubic coefficient.
+
+Of course, the extremizers of (61) or (63) need not be block products. These bounds **do not disprove (60)**. Rather, they say that the entire missing saving must come from retaining additional tensor structure during the large-sieve argument. It cannot come from the facts that the input has \(l^2\) norm at most one and that the two shifts are available for averaging.
+
+In particular I would not now pursue an estimate of the form
+\[
+ \mathbb E_{r,u}
+ \left|\sum_{\mathbf H:a\ne0}
+             G(\mathbf H)\mathsf A_{(r,u),\mathbf H}\right|^2
+ \ll b^{-\epsilon D}\sum_{\mathbf H}|G(\mathbf H)|^2
+\]
+without an explicit structural restriction on \(G\) substantially stronger than its being a tensor of four arbitrary word transforms.
+
+## 6. Where this leaves the proposed counterexamples
+
+The result above changes my assessment of which counterexamples would be informative.
+
+* **Digit-sum characters.** The fact that full digit-sum characters are constant on residue classes does not imply that the truncated four-window product has all its Fourier support in \(\mathcal P\). In fact, the real digit character at denominator \(b-1\) generally has nonzero Fourier coefficients at many grid frequencies. One cannot justify exact containment by the denominator alone. The diagonal argument instead shows that any effect outside \(\mathcal P\) *on the common-translation diagonal* is small. A counterexample exploiting this character would have to produce an off-diagonal effect.
+
+* **Local progression copying.** The local lemma (44) rules out large concentrations of the three increments at an interior block resolution in the precise \(L^2\) sense of that lemma. It does not rule out a copying relation involving the actual start \(X(n)\). A construction using such a relation is still a plausible way to attack (60), but it would have to exploit the dependence on the start, which the common-translation integral removes.
+
+* **The image indicator.** The size of the obstruction is reflected directly in (61)–(63). The open issue is exactly whether the image indicator, or a substitute correlated with it, can have appreciable correlation with a product over many small blocks.
+
+I do not have a rigorous exclusion or construction of that last type. It would be misleading to infer from (44) that the four actual words have anything like a bounded joint density; they manifestly do not.
+
+## 7. A stronger exact computational test
+
+I would now test (60) itself with essentially all the middle blocks free. There is a cheap way to make \(\mathcal D\), and hence \(\mathcal P\), **identically zero** while doing that. This avoids computing any rational arc projection.
+
+The important change from your previous test is that the nontrivial characters are placed on the **top** digit of the tested word. All its lower blocks are left free at all four corners.
+
+### Parameters
+
+Take
+\[
+ b=7,\quad L=6,\quad D=1,\quad \mu=5,\quad
+ r=1,\quad u=7^5.
+\]
+Use the same range of \(84034\) starting points as in your previous experiment.
+
+For a corner \(m\), define
+\[
+ X(m)=\left\lfloor m^3/7^5\right\rfloor\bmod 7^7.
+\]
+Decompose its seven digits into three consecutive two-digit blocks and one top digit:
+\[
+ x_0=X\bmod49,\quad
+ x_1=\lfloor X/49\rfloor\bmod49,\quad
+ x_2=\lfloor X/49^2\rfloor\bmod49,\quad
+ z=\lfloor X/49^3\rfloor\bmod7.
+\]
+Use at corner \(i\) a word function
+\[
+ F_i(X)=e(c_i z/7)
+        A_{i,0}(x_0)A_{i,1}(x_1)A_{i,2}(x_2),                \tag{64}
+\]
+where all twelve functions \(A_{i,k}\colon\{0,\ldots,48\}\to\mathbb C\) are independently free and unimodular.
+
+Choose
+\[
+ (c_1,c_2,c_3,c_4)=(1,1,1,2).
+\]
+
+### Why the entire diagonal vanishes exactly
+
+Translating the word by \(7^6\) changes its top digit by one and changes none of its three lower blocks. Therefore
+\[
+ F_i(X+7^6)=e(c_i/7)F_i(X).
+\]
+The fourfold product under a common translation by \(7^6\) is multiplied by
+\[
+ e((c_1-c_2-c_3+c_4)/7)=e(1/7).
+\]
+Its common-translation average must be zero.
+
+Equivalently, the Fourier transform of \(F_i\) is supported on frequencies congruent to \(c_i\bmod7\), so there is no frequency tuple satisfying the common-translation diagonal.
+
+This is also true if the seven-digit function is lifted periodically to the full eleven-digit window of the preceding normalization. The relevant translation then has torus length \(7^{-5}\). Convolution smoothing preserves this translation eigenvalue.
+
+Thus
+\[
+ \boxed{\mathcal D=\mathcal P=0}
+\]
+for every choice of the twelve free block functions. No approximation to \(\mathcal P\) is necessary.
+
+### The optimization problem
+
+Compute
+\[
+ \Lambda_{\rm block}
+ =
+ \sup_{|A_{i,k}|\le1}
+ \left|\mathbb E_n
+ F_1(X(n))\overline{F_2(X(n+r))}
+ \overline{F_3(X(n+u))}F_4(X(n+r+u))
+ \right|.                                                     \tag{65}
+\]
+As before, the practical test is a lower bound from alternating maximization.
+
+There are \(12\cdot49=588\) free scalar phases, compared with 84,034 samples. This is appreciably more adversarial than the previous test, which had one free function, but there are still enough samples for a meaningful comparison with a control.
+
+Here is the central update code for the unsmoothed version. It is for NumPy, with the integer cubes exact at these parameters.
+
+```python
+import numpy as np
+
+b = 7
+L = 6
+mu = 5
+R = 1
+U = b**mu
+
+n = np.arange(b**(L-1), b**L-U-R, dtype=np.int64)
+corners = [n, n+R, n+U, n+R+U]
+
+sign = [1, -1, -1, 1]
+c = [1, 1, 1, 2]
+
+blocks = []
+fixed = np.ones(len(n), dtype=np.complex128)
+
+for i, m in enumerate(corners):
+    X = ((m*m*m) // b**mu) % b**7
+    z = (X // b**6) % b
+
+    fixed *= np.exp(2j*np.pi*sign[i]*c[i]*z/b)
+
+    for k in range(3):
+        blocks.append((X // b**(2*k)) % (b*b))
+
+def optimize(fixed, blocks, restarts=8, sweeps=15, seed=1):
+    rng = np.random.default_rng(seed)
+    best = 0.0
+    q = b*b
+
+    for _ in range(restarts):
+        a = [np.exp(2j*np.pi*rng.random(q))
+             for _ in blocks]
+
+        prod = fixed.copy()
+        for aa, x in zip(a, blocks):
+            prod *= aa[x]
+
+        for _ in range(sweeps):
+            for j in rng.permutation(len(blocks)):
+                x = blocks[j]
+
+                # Remove the old factor.
+                rest = prod * np.conj(a[j][x])
+
+                # Exact linear maximization in this factor.
+                sums = (
+                    np.bincount(x, weights=rest.real, minlength=q)
+                    + 1j*np.bincount(
+                        x, weights=rest.imag, minlength=q
+                    )
+                )
+
+                new = np.ones(q, dtype=np.complex128)
+                mask = np.abs(sums) > 0
+                new[mask] = np.conj(sums[mask])/np.abs(sums[mask])
+
+                a[j] = new
+                prod = rest * new[x]
+
+            best = max(best, abs(prod.mean()))
+
+    return best
+
+observed = optimize(fixed, blocks)
+print("cube:", observed)
+
+# Independent-word control, with the same number of
+# factors and the same number of samples.
+rng = np.random.default_rng(101)
+control_blocks = [
+    rng.integers(0, b*b, len(n)) for _ in blocks
+]
+control_fixed = np.exp(
+    2j*np.pi*rng.integers(0, b, len(n))/b
+)
+
+control = optimize(control_fixed, control_blocks)
+print("control:", control)
+```
+
+The signs of the free factors need not be stored in the optimization, since conjugation maps the set of allowed unimodular functions to itself.
+
+I would also run a second control which preserves the four-corner empirical distribution separately within each block, but independently permutes the sample indices between different blocks. That control distinguishes correlations between blocks from simple irregularities in individual block histograms.
+
+### Prediction and falsification criterion
+
+My prediction is that the optimized cube value will be of comparable size to the controls, rather than producing an order-one excess. I would expect the natural scale here to be around \(0.1\)–\(0.2\), but I have not run this computation and have less confidence in that numerical range than in the previous random-fibre benchmark.
+
+I would regard either of the following as evidence against the comparison idea:
+
+1. A reproducible value above \(0.35\) with controls below \(0.2\), particularly if the optimizer returns recognizable arithmetic block functions.
+2. A gap that persists or grows as the number of samples per free parameter increases, under the same nonzero signed top-character condition.
+
+For an actual asymptotic refutation, one would need a family of these tests with a lower bound \(b^{-o(D)}\), or simply a positive constant, in a regime with \(D\to\infty,\ D=o(L)\). No single small-base experiment can logically refute an asymptotic estimate with an unspecified starting threshold. The point of the test is that **any** large excess it finds is unambiguously an off-diagonal excess involving many free block functions, with no possible explanation from \(\mathcal P\) or from a missed quadratic diagonal.
+
+## 8. Bottom line
+
+The new distinction I would make is between the following two statements:
+
+\[
+\begin{array}{ll}
+\textbf{Diagonal comparison:}&
+\displaystyle
+\sup_{\text{block products}}|\mathcal D-\mathcal P|
+       \le b^{-D+o(D)},\\[4pt]
+\textbf{Common-translation comparison:}&
+\displaystyle
+\sup_{\text{block products}}|\mathcal B-\mathcal D|
+       \le b^{-\Omega(D)}.
+\end{array}
+\]
+
+I have given an argument for the first, subject to checking the local increment lemma and pruning details and using the previously checked sparse-weight estimate. The argument handles the arbitrary heavy middle factors there by localizing the common uniform translate, not by Fourier expansion of the entire word.
+
+The second is still open in this analysis. It is the part that has no common uniform translate to cut at the carries. The natural unrestricted frequency-space large sieve over the two shifts cannot supply it, by (61)–(63).
+
+My current view is therefore that the most important unresolved issue is no longer the quadratic diagonal or even the rational major arcs. It is whether a digit-block product can distinguish the actual starts of the cubic boxes from uniform common translations of those very same boxes. That is a more specific question than the original (BC), and it admits the zero-projection adversarial experiment above.

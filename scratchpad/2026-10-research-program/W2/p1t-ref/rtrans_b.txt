@@ -1,0 +1,43 @@
+b=26 Q=13 i=2 nodes=477
+ even=232 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ Y_i h=338: members=232 image-not-node/out-of-set=0 letters-differ=0 target-parity-not-flipped=0 other-parity-flipped=0 sum(2f-2i)=0 L<2f:0 sumL-2i*n=932
+b=26 Q=13 i=3 nodes=8501
+ even=4172 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ PropD: R_i nodes=4172 letter-groups=2086 groups-with->1-node=2086 groups-mixing-R_i-and-other=0 groups-with-parity-change=0
+b=26 Q=13 i=4 nodes=124182
+ even=60912 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ Y_i h=114244: members=30204 image-not-node/out-of-set=0 letters-differ=0 target-parity-not-flipped=0 other-parity-flipped=0 sum(2f-2i)=0 L<2f:0 sumL-2i*n=188780
+ Z_4 h=114244: members=30708 image-not-node/out-of-set=0 letters-differ=0 target-parity-not-flipped=0 other-parity-flipped=0 sum(2f-2i)=0 L<2f:0 sumL-2i*n=191800
+b=26 Q=13 i=5 nodes=1460388
+ even=715836 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ PropD: R_i nodes=354892 letter-groups=88723 groups-with->1-node=88723 groups-mixing-R_i-and-other=0 groups-with-parity-change=0
+b=34 Q=17 i=2 nodes=890
+ even=436 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ Y_i h=578: members=436 image-not-node/out-of-set=0 letters-differ=0 target-parity-not-flipped=0 other-parity-flipped=0 sum(2f-2i)=0 L<2f:0 sumL-2i*n=1980
+b=34 Q=17 i=3 nodes=22716
+ even=11100 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ PropD: R_i nodes=11100 letter-groups=5550 groups-with->1-node=5550 groups-mixing-R_i-and-other=0 groups-with-parity-change=0
+b=34 Q=17 i=4 nodes=505490
+ even=247408 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ Y_i h=334084: members=124288 image-not-node/out-of-set=0 letters-differ=0 target-parity-not-flipped=0 other-parity-flipped=0 sum(2f-2i)=0 L<2f:0 sumL-2i*n=856996
+ Z_4 h=334084: members=123120 image-not-node/out-of-set=0 letters-differ=0 target-parity-not-flipped=0 other-parity-flipped=0 sum(2f-2i)=0 L<2f:0 sumL-2i*n=847556
+b=50 Q=25 i=2 nodes=1715
+ even=852 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ Y_i h=1250: members=852 image-not-node/out-of-set=0 letters-differ=0 target-parity-not-flipped=0 other-parity-flipped=0 sum(2f-2i)=0 L<2f:0 sumL-2i*n=3870
+b=50 Q=25 i=3 nodes=71034
+ even=35322 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ PropD: R_i nodes=35322 letter-groups=17661 groups-with->1-node=17661 groups-mixing-R_i-and-other=0 groups-with-parity-change=0
+b=50 Q=25 i=4 nodes=2689152
+ even=1337436 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ Y_i h=1562500: members=667956 image-not-node/out-of-set=0 letters-differ=0 target-parity-not-flipped=0 other-parity-flipped=0 sum(2f-2i)=0 L<2f:0 sumL-2i*n=5044440
+ Z_4 h=1562500: members=669480 image-not-node/out-of-set=0 letters-differ=0 target-parity-not-flipped=0 other-parity-flipped=0 sum(2f-2i)=0 L<2f:0 sumL-2i*n=5061428
+b=98 Q=49 i=2 nodes=7622
+ even=3812 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ Y_i h=4802: members=3812 image-not-node/out-of-set=0 letters-differ=0 target-parity-not-flipped=0 other-parity-flipped=0 sum(2f-2i)=0 L<2f:0 sumL-2i*n=18250
+b=98 Q=49 i=3 nodes=680018
+ even=340078 unitL<2i:0  repr-indep fails:0  tau-reduction fails:0  L!=2|SuKuC|:0
+ PropD: R_i nodes=340078 letter-groups=170039 groups-with->1-node=170039 groups-mixing-R_i-and-other=0 groups-with-parity-change=0
+
+real	0m6.438s
+user	0m6.382s
+sys	0m0.055s

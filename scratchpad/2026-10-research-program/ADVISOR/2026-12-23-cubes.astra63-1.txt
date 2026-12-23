@@ -1,0 +1,791 @@
+I get a partial result for the long windows, and a reduction for the short ones. I do not get a proof of S3.
+
+The useful observation about the diagonal is slightly different from the one in your sketch. **One can use the moving defect of the cubic box to obtain an operator bound on the diagonal, without taking absolute values in all its frequency variables.** This also gives a way of separating the problem of the arbitrary middle factors from the problem of exploiting the flat factors.
+
+My conclusions are:
+
+* The long-window argument can be made to work, with a fixed margin in the \(L/8\) threshold, at least under the usual boundedness assumptions on the factors.
+* The proposed pinning of \(H_4\) is not, by itself, a proof of the diagonal estimate. Near-stationary quadratic sums, not just exact linear congruences, have to be considered.
+* There is a natural **major-conductor comparison model for the cubic box**. In this model S3 holds with arbitrary other factors, including a positive proportion of heavy factors. The comparison with the actual box is the missing result. I give a precise, flatness-free conjecture for that comparison below. It is a stronger statement than what is needed for S3, and I have only proved its low-Fourier-weight case.
+
+The distinction between what is proved and what is conjectural in this approach is important.
+
+## 1. Normalization and the two shifts
+
+I'll use the following somewhat wasteful parameters, to keep the different losses separate. Write
+\[
+ D=\left\lceil (40K+40)\frac b{\log b}\right\rceil,\qquad
+ R=b^D,\qquad \mu=L-D,
+\]
+and put
+\[
+ \ell_3=2L+4D,\qquad \ell_2=L+4D,\qquad
+ Q=b^{\ell_3},\qquad M=b^{\ell_3-\mu}=b^{L+5D}.
+\]
+All the arguments below are asymptotic with \(D=o(L)\). The numerical constants are not optimized.
+
+For an interval rather than a progression, take \(B=1\); for a residue class take \(B=b-1\). The two shifts can be taken to be
+\[
+ r=Br_0,\qquad u=B s_0 b^\mu,\qquad
+ 0<|r_0|,|s_0|<R.
+\]
+As usual one uses the triangular weights from differencing. For the large shifts \(u\), one can shorten their range by \(b^{O(1)}\) to accommodate the interval length. This changes all the estimates below by \(b^{O(1)}\) only.
+
+The carry and boundary errors in this normalization are \(b^{-D+O(1)}\) or smaller. In particular, for the first shift the cube increment is
+\[
+ O(b^{2L+D+O(1)}),
+\]
+and the upper carry cut is at \(2L+4D\). The analogous square cut is at \(L+4D\).
+
+As in the squares argument, arbitrary bounded factors at the positions that are to disappear can be replaced by unimodular factors by extremality. This is legitimate for bounding the original multilinear average; it is not an assertion that bounded factors cancel under differencing.
+
+After the two shifts the surviving cube window has length \(L+5D\), and the square window has length \(5D\). Write their digit products as \(F\) and \(P\), respectively.
+
+For most of the argument I will permit four different window functions \(F_1,\ldots,F_4\). The actual differencing application uses the same function at the four corners, with the indicated conjugations.
+
+### Trigonometric realization of the windows
+
+Regard \(F\) as the step function
+\[
+ f(x)=F(\lfloor Mx\rfloor),\qquad x\in\mathbb R/\mathbb Z.
+\]
+Use a Fejér smoothing with cutoff
+\[
+ A=b^{L+9D}.
+\]
+Thus its smoothed Fourier expansion has the form
+\[
+ f^\ast(x)=\sum_{|H|\le A} g(H)e(Hx),
+\]
+where
+\[
+ g(H)=\widehat F(H\bmod M)\,
+ e(-H/(2M))\frac{\sin(\pi H/M)}{\pi H/M}
+ \left(1-\frac{|H|}{A+1}\right).
+\]
+Here and below a harmless change to integral cutoffs is understood.
+
+Two facts we will use are
+\[
+ \sum_H |g(H)|^2\le 1
+ \tag{1}
+\]
+and
+\[
+ \sum_H |g(H)|
+ \ll (1+D\log b)\prod_j W(\phi_j).
+ \tag{2}
+\]
+The first follows from the \(L^2\) contraction of Fejér smoothing; the second follows by summing the sinc factor on each fibre modulo \(M\).
+
+There is also a useful pointwise estimate:
+\[
+ \|g\|_\infty\le \prod_{j\in S}F(\phi_j),
+ \tag{3}
+\]
+irrespective of the other factors, provided they are bounded by one.
+
+The smoothing error here can be made \(b^{-\Omega(D)}\). Indeed, away from a digit-window boundary by \(b^{-2D}\) in units of a window cell, the Fejér error is \(O(b^{-2D})\). For the boundary set one needs to count
+\[
+ \left\|\frac{n^p}{b^\mu}\right\|\le b^{-2D},
+ \qquad p=2,3.
+\]
+Counting modulo \(b^\mu\) gives \(b^{-2D/p+o(D)}\), which suffices. For example, this follows by splitting according to the prime-adic valuation of \(n\); away from zero the number of roots of a unit \(p\)-th power congruence, for fixed \(p=2,3\), is bounded absolutely. The incomplete last period costs \(b^{-D+O(1)}\). The same calculation applies to translates and to the progression with step \(B\), because \(B\) is a unit modulo \(b^\mu\).
+
+The square window can be treated in exactly the same way, with frequency cutoff \(b^{9D}\). Even with completely arbitrary square factors its Fourier \(l^1\) cost, in four copies, is at most
+\[
+ b^{10D+o(D)}.
+ \tag{4}
+\]
+
+These details matter because I will use a matrix estimate with the actual integer frequencies \(H\), not just with their residue classes modulo \(M\).
+
+## 2. The useful form of the cubic diagonal
+
+Put
+\[
+ \begin{split}
+ X(n)&=\frac{n^3}{Q},\\
+ Y(n)&=\frac{(n+r)^3-n^3}{Q},\\
+ Z(n)&=\frac{(n+u)^3-n^3}{Q},\\
+ C(n)&=\frac{6nru+3ru(r+u)}{Q}.
+ \end{split}
+\]
+Then the four torus arguments are exactly
+\[
+ X,\quad X+Y,\quad X+Z,\quad X+Y+Z+C.
+\]
+
+Consider the product with signs \(+,-,-,+\). Its Fourier diagonal is the part with
+\[
+ H_1-H_2-H_3+H_4=0.
+\]
+The following parametrization is particularly helpful:
+\[
+ H_1=i-e,\qquad H_2=i,\qquad
+ H_3=j-e,\qquad H_4=j.
+\]
+The phase on this diagonal is
+\[
+ -iY(n)+jY(n+u)+eZ(n).
+ \tag{5}
+\]
+In particular, the moving defect has not disappeared: it is contained in \(Y(n+u)\).
+
+For the moment let \(w(n)\) be *any* weight with \(|w(n)|\le1\). Define
+\[
+ {\cal M}_e(i,j)=
+ \mathbb E_{n\in I}
+    w(n)e\bigl(-iY(n)+jY(n+u)+eZ(n)\bigr),
+ \tag{6}
+\]
+where \(I\) is the interval or progression left after fixing the shifts.
+
+The diagonal is a sum of matrix coefficients of these operators. More explicitly, set
+\[
+ U_e(i)=g_1(i-e)\overline{g_2(i)},\qquad
+ V_e(j)=\overline{g_3(j-e)}g_4(j).
+\]
+Then, ignoring the placement of conjugates in the matrix notation,
+\[
+ \mathcal D=\sum_e U_e^{\,t}{\cal M}_e V_e.
+ \tag{7}
+\]
+There are two elementary but important bounds:
+\[
+ \sum_e\|U_e\|_2^2\le1,\qquad
+ \sum_e\|V_e\|_2^2\le1,
+ \tag{8}
+\]
+and, if the first copy has the specified flats,
+\[
+ \|U_e\|_2\le \prod_{j\in S}F(\phi_j).
+ \tag{9}
+\]
+In the actual box the analogous estimate holds for \(V_e\).
+
+### A large-sieve operator bound
+
+Uniformly in \(e\) and in the bounded weight \(w\),
+\[
+ \boxed{\quad
+ \|{\cal M}_e\|_{2\to2}\le b^{9D+o(D)}.
+ \quad}
+ \tag{10}
+\]
+
+Here is the proof. On an interval on which \(n,n+u\) are in the original range, the points \(Y(n)\) are monotone, have total variation \(O(b^{-3D+O(1)})\), and are separated modulo one by at least
+\[
+ b^{-L-4D-O(1)}.
+\]
+The same is true of \(Y(n+u)\). The additive large sieve therefore gives
+\[
+ \mathbb E_{n\in I}
+ \left|\sum_{|i|\le A}a_i e(iY(n))\right|^2
+ \ll b^{9D+O(1)}\|a\|_2^2.
+\]
+One technically uses normalization by the length of the original interval here, or restricts to overlaps of comparable length; this prevents any loss from a short endpoint overlap.
+
+Apply the same inequality to \(Y(n+u)\), and use Cauchy–Schwarz in \(n\) in (6). This proves (10).
+
+This bound is not a cancellation estimate. Its virtue is that it holds with arbitrary \(w(n)\), including the arbitrary square factors, and costs only \(b^{O(D)}\), **not** a power of \(b\) per middle digit.
+
+## 3. A comparison model in which the free middle factors cost nothing
+
+Define the exceptional set of integer frequencies
+\[
+ \mathcal E=
+ \left\{e:\ |e|\le2A,\quad
+ \left\|\frac{3B^2ue}{Q}-\frac aq\right\|
+ \le b^{-L+12D}
+ \ \text{for some }1\le q\le b^{40D},\ a\in\mathbb Z
+ \right\}.
+ \tag{11}
+\]
+One may reduce \(a/q\) modulo one.
+
+The exact constants here are not important. The crucial features are:
+
+1. the radius is \(b^{-L+O(D)}\);
+2. the denominators are at most \(b^{O(D)}\);
+3. the definition does not involve \(F\), or even its flat positions.
+
+Since \(u=B s_0 b^\mu\), the frequency being tested is \(3B^3s_0e/M\). Counting the preimages of the rational arcs gives, generously,
+\[
+ |\mathcal E|\le b^{110D+o(D)}.
+ \tag{12}
+\]
+For clarity, for a single arc the number of preimages is at most
+\[
+ O\left(
+ \left(1+\frac{A\,3B^3|s_0|}{M}\right)
+ \left(1+\frac{M b^{-L+12D}}{3B^3|s_0|}\right)
+ \right).
+\]
+There are \(O(b^{80D})\) rational arcs.
+
+Define \(\mathcal P\) to be the part of (7) with \(e\in\mathcal E\). Equivalently, this is the result of:
+
+* replacing the common argument \(X\) by an independent uniform torus variable;
+* retaining just the frequencies in \(\mathcal E\) in the translation variable \(Z\);
+* keeping the actual \(Y(n),Y(n+u)\), and the actual square weight.
+
+The second operation is a Fourier projection, not necessarily a positive averaging operator. Thus this is a comparison functional, not a probability distribution.
+
+Now (9), (10), and (12) give the following result.
+
+**Proposition 1 (the comparison functional).** For arbitrary bounded digit factors outside \(S\), with no Fourier-weight restriction whatsoever, one has
+\[
+ \boxed{\displaystyle
+ |\mathcal P|
+ \le b^{120D+o(D)}
+       \prod_{j\in S}F(\phi_j)^2.}
+ \tag{13}
+\]
+The square weight can be any bounded function of \(n\).
+
+For quadratic digit phases this is
+\[
+ |\mathcal P|\le b^{120D-|S|+o(D)}.
+ \tag{14}
+\]
+
+For the full flatness assumption the corresponding bound is
+\[
+ |\mathcal P|\le
+ \exp\left((120D+o(D))\log b-\frac{|S|}{2}\log\log b\right).
+ \tag{15}
+\]
+
+In particular, for \(|S|\ge cL\), either estimate is much stronger than needed for every fixed \(K,c>0\), once \(b\) is sufficiently large.
+
+This is one of the partial results I think is worth isolating. **The arbitrary middle factors have actually been paid for in (13), not assumed light.** They enter through Parseval in (8)–(9). The proof also does not require the flat positions to be contiguous, or even in the upper or lower half of the middle band.
+
+The outstanding question is how much is lost in passing from the actual cubic box to \(\mathcal P\).
+
+## 4. The long windows: controlling the error of comparison
+
+Here is the partial theorem I obtain.
+
+**Proposition 2 (long-window version).** Suppose all window factors are bounded by one, and the surviving cube-window digit products satisfy
+\[
+ \prod_j W(\phi_j)\le b^{(1/16-\epsilon)L}
+ \tag{16}
+\]
+for some fixed \(\epsilon>0\). Then, uniformly for the boxes above (apart from the usual zero shifts),
+\[
+ |\mathcal B-\mathcal P|\le b^{-D+o(D)},
+ \tag{17}
+\]
+where \(\mathcal B\) denotes the smoothed four-corner cubic average with the square weights.
+
+The smoothing and differencing errors in the original problem are separate from (17).
+
+For unimodular arbitrary heavy digits the standard upper bound on \(W\) shows that (16) is satisfied if the number of heavy digits in the surviving cube window is at most
+\[
+ (1/8-\epsilon')L
+ \tag{18}
+\]
+and the total weight of the light digits is \(b^{o(L)}\). Here \(\epsilon'>0\) is fixed. In particular, this includes your example of about \(L/10\) unexplored middle positions, provided the flats themselves and the remaining heavy positions fit in the margin.
+
+I'll give the proof, as the quadratic diagonal is the part where I think the main new bookkeeping occurs.
+
+### 4.1. The cubic off-diagonal
+
+Expand the four smoothed cube factors and the four square factors.
+
+When
+\[
+ a=H_1-H_2-H_3+H_4\ne0,
+\]
+the cubic leading coefficient on writing \(n=n_0+Bt\) is \(aB^3/Q\). Its reduced denominator is bounded below by
+\[
+ \frac{Q}{4A}\ge b^{L-5D-O(1)}
+\]
+and above by \(Q=b^{2L+4D}\).
+
+The cubic Weyl bound therefore gives
+\[
+ b^{-L/4+o(L)}.
+\]
+All the \(b^{O(D)}\) losses are included in \(b^{o(L)}\) here.
+
+By (2), (4), and (16), the \(l^1\) cost of this off-diagonal is at most
+\[
+ b^{(1/4-4\epsilon)L+o(L)}.
+\]
+Thus it is acceptable with a power saving.
+
+This is the step that still prevents the argument from reaching S3.
+
+### 4.2. A better \(l^1\) count on the quadratic diagonal
+
+On the diagonal the \(l^1\) mass is not the fourth power of the individual \(l^1\) mass. By Young's inequality, for four sequences with \(l^2\) norms at most one,
+\[
+ \sum_{H_1-H_2-H_3+H_4=0}
+ \prod_{\nu=1}^4|g_\nu(H_\nu)|
+ \le \|g_1\|_1\|g_2\|_1
+\tag{19}
+\]
+after a suitable pairing of the four sequences. In particular the cost is at most
+\[
+ b^{(1/8-2\epsilon)L+o(L)}.
+ \tag{20}
+\]
+
+This leaves room to use a quadratic Weyl threshold somewhat stronger than \(N^{-1/8}\).
+
+Fix the square frequencies in their expansion. Their contribution is a phase
+\[
+ e(\alpha_2 t^2+\beta_2t+\gamma_2)
+\]
+with
+\[
+ \|\alpha_2\|,\ \|\beta_2\|
+ \le b^{-L+O(D)}
+\]
+for the quadratic coefficient, and with no smallness requirement on the linear coefficient. More precisely, it is only the displayed bound on \(\alpha_2\) that will be used.
+
+The quadratic coefficient in (5), as a function of \(t\), has the form
+\[
+ \alpha_{ij}=\theta_e+(j-i)\xi,
+ \qquad
+ \theta_e=\frac{3B^2ue}{Q}+\alpha_2,
+ \qquad
+ \xi=\frac{3B^2r}{Q}.
+ \tag{21}
+\]
+In particular,
+\[
+ |\xi|\le N^{-2}b^{O(D)},\qquad
+ |(j-i)\xi|\le N^{-1}b^{O(D)}.
+ \tag{22}
+\]
+Its linear coefficient is an affine function of \(i,j\):
+\[
+ \beta_{ij}=\beta_e+\beta_i i+\beta_j j,
+ \qquad
+ |\beta_i|+|\beta_j|\le N^{-1}b^{O(D)}.
+ \tag{23}
+\]
+The last bound follows directly from the coefficient of \(n\) in \(Y(n)\) and \(Y(n+u)\). The constant \(\beta_e\) can be arbitrary.
+
+### 4.3. First discard genuine quadratic minor arcs
+
+Use Dirichlet approximation with bound \(N^{1.70}\).
+
+If the approximating denominator lies between \(N^{0.30}\) and \(N^{1.70}\), the quadratic Weyl estimate gives
+\[
+ \left|\mathbb E_t e(\alpha_{ij}t^2+\beta_{ij}t)\right|
+ \le N^{-0.15+o(1)}.
+ \tag{24}
+\]
+By (20) this contribution is \(N^{-0.025+o(1)}\) or better.
+
+Otherwise there is a reduced \(a/q\), \(q<N^{0.30}\), with
+\[
+ |\alpha_{ij}-a/q|\le N^{-1.70}/q.
+ \tag{25}
+\]
+The important observation is that **for fixed \(e\) and fixed square frequencies, all pairs \((i,j)\) satisfying (25) use the same rational \(a/q\)**.
+
+Indeed, by (22) every such rational is within \(N^{-1+o(1)}\) of \(\theta_e\), whereas two distinct reduced rationals with denominator at most \(N^{0.30}\) are separated by at least \(N^{-0.60}\).
+
+This is where the fact that the window frequencies are of size \(N^{1+o(1)}\), not \(N^2\), is useful.
+
+If \(q\le b^{40D}\), then \(e\in\mathcal E\), by the choices of cutoffs and radius in (11). Such terms need no further treatment in the error \(\mathcal B-\mathcal P\).
+
+It remains to treat
+\[
+ b^{40D}<q<N^{0.30}.
+ \tag{26}
+\]
+
+### 4.4. Large-conductor quadratic arcs: use the Gauss factor as an operator
+
+This is the part that replaces the proposed \(H_4\)-pinning argument.
+
+Fix \(e\) and its rational \(a/q\) as above. By (21), condition (25) constrains \(j-i\) to one interval of length at most
+\[
+ \frac{2N^{-1.70}}{q|\xi|}
+ \le N^{0.30+o(1)}.
+ \tag{27}
+\]
+Here the lower bound \(|r|\ge1\) was used.
+
+Partition the \(i\)-axis and the \(j\)-axis into intervals of length
+\[
+ H=\lfloor N^{0.40}\rfloor.
+\]
+Take all rectangles in this partition that meet the diagonal strip (27). Every row block and every column block meets at most a bounded number of retained rectangles.
+
+On each retained rectangle,
+\[
+ \alpha_{ij}=a/q+\delta_{ij},
+ \qquad
+ |\delta_{ij}|\le N^{-1.60+o(1)}.
+ \tag{28}
+\]
+Also, by (23), the variation of \(\beta_{ij}\) over a rectangle is at most
+\[
+ N^{-0.60+o(1)}=o(1/q).
+ \tag{29}
+\]
+
+We may include all entries of the retained rectangles, not just those satisfying (25). Entries added in this way which were already covered by (24) can be subtracted with the same acceptable minor-arc bound.
+
+Expand the periodic quadratic phase exactly:
+\[
+ e(at^2/q)=\sum_{k\bmod q}c_k e(kt/q),
+ \qquad |c_k|\le \sqrt{2/q}.
+ \tag{30}
+\]
+This is the elementary complete quadratic Gauss-sum bound, valid also for even \(q\).
+
+By (28)–(29), on a given rectangle all but at most two \(k\)'s have their linear frequencies uniformly separated from zero, after allowing for the derivative \(2\delta_{ij}t\). The first derivative estimate, summed over those \(k\), bounds their combined contribution to each matrix entry by
+\[
+ O\left(\frac{\sqrt q\log(2q)}{N^{1-o(1)}}\right).
+ \tag{31}
+\]
+This is easily affordable by (20), since \(q\le N^{0.30}\).
+
+For either of the remaining \(k\)'s, the matrix on the rectangle is exactly \(c_k\) times the restriction of an operator of the form (6), but with a modified weight
+\[
+ w(t)\,e(-at^2/q+kt/q).
+\]
+The modified weight is still bounded by one. There is no need to estimate the corresponding quadratic sums entrywise.
+
+Consequently (10) gives the operator norm bound
+\[
+ O\left(q^{-1/2}b^{9D+o(D)}\right)
+\tag{32}
+\]
+on each retained rectangle.
+
+The collection of rectangles has bounded row and column incidence, so the same bound, up to an absolute constant, holds for their sum. For instance, this follows by applying Cauchy–Schwarz to the norms of the input and output restricted to the participating blocks.
+
+Finally, (8) gives
+\[
+ \sum_e \|U_e\|_2\|V_e\|_2\le1.
+\]
+Thus (26)–(32) give, before paying for the square expansion,
+\[
+ b^{-20D+9D+o(D)}=b^{-11D+o(D)}.
+\]
+The square expansion (4) costs \(b^{10D+o(D)}\). The result is \(b^{-D+o(D)}\), as claimed.
+
+This finishes the comparison estimate under (16).
+
+### 4.5. Consequence for your long-window sketch
+
+Combining the two propositions and the initial differencing gives, with the inessential constants retained,
+\[
+ |\mathbb E T|^4
+ \ll b^{-2D/3+o(D)}
+   +b^{-D+o(D)}
+   +b^{120D+o(D)}\prod_{j\in S}F(\phi_j)^2.
+ \tag{33}
+\]
+
+For \(cL\) quadratic flats, or \(cL\) flats satisfying the full flatness assumption, the last term is smaller than \(e^{-4Kb}\) for all sufficiently large \(b\). The other terms are also sufficient with the chosen \(D\).
+
+In the quadratic model this argument also allows \(|S|\ge C_K b/\log b\), with a rather bad constant \(C_K\), provided (16) is retained.
+
+So my answer to the brief question about long windows is:
+
+**Yes, with a fixed margin in the heavy-position count, the long-window strategy appears to close. But the reason is not just that the linear congruence pins \(H_4\).** The large-conductor diagonal needs a Gauss-factor operator argument or something of comparable strength. The small-conductor part is where flatness is used.
+
+The argument for long windows does not use primality of the base in an essential way. The relevant prime-power issues are the smoothing boundary estimate and the standard Weyl divisor losses; the rational denominator \(q\) in (25) need not be a power of the base.
+
+## 5. My proposed route for S3
+
+The preceding proof suggests isolating the following problem.
+
+The functional \(\mathcal P\) captures the troublesome low-conductor part of the box, including possible digit-sum resonances. Its bound (13) is already good enough for S3. In particular I would **not** try to prove that the four full words are independent, or that the full window has small Fourier sup norm in some abstract sense.
+
+Instead, the missing result is a comparison in a product-test norm. Here is a precise version with a modest strengthening that permits a useful collision formulation.
+
+### The missing lemma: block-conditional cubic-box comparison
+
+Fix \(0<\delta<1/100\). Take \(b,L,D,\mu,\ell_3\) as above, or more generally let
+\[
+ \sqrt L\le D=o(L).
+\]
+Use the box configuration (5), with nonzero shifts in the specified ranges, and the same smoothing cutoffs and exceptional set (11).
+
+Partition each cube word of length \(L+5D\) into consecutive blocks of lengths between \(\delta L/2\) and \(2\delta L\), allowing shorter end blocks. On each block allow an arbitrary function of the entire block, bounded by one. Take the product of these functions within each corner.
+
+Allow the square factors to be arbitrary bounded functions on their respective \(5D\)-digit windows.
+
+In the first cube corner distinguish one block of length
+\[
+ a=\lfloor\delta L\rfloor
+\]
+and leave its function unspecified. For a block value \(z\in\{0,\ldots,b^a-1\}\), let
+\[
+ R(z)=(\mathcal B-\mathcal P)
+  \bigl[\text{indicator of the distinguished block being }z\bigr],
+ \tag{34}
+\]
+with all remaining functions fixed. The indicator in (34) is inserted before the linear Fejér smoothing.
+
+The conjectured estimate is
+\[
+ \boxed{\displaystyle
+ b^a\sum_{z<b^a}|R(z)|^2\le b^{-2D/5}.}
+ \tag{BC}
+\]
+It would suffice for (BC) to hold on average over the triangular shift distributions, with the right side changed by \(b^{o(D)}\). This averaged version is the one I would investigate first.
+
+I do **not** know how to prove (BC) with unrestricted block functions. It may be too strong. Specifying this explicitly is important: this is the unproved first lemma of the route, not another result about cubes that I am presuming.
+
+There are a few reasons I think this is a meaningful intermediate question.
+
+#### (i) It needs no flatness assumption
+
+In particular (BC) would be a comparison result even for words made entirely of linear characters or entirely of unstructured block functions. The low-conductor projection is essential to making such a statement plausible.
+
+It is not a request for square-root cancellation in the original average with arbitrary factors. That would plainly be false.
+
+#### (ii) It has an exact collision interpretation
+
+The left side of (BC) is
+\[
+ b^a\sum_z
+ \left(
+    |\mathcal B_z|^2
+    -2\operatorname{Re}\mathcal B_z\overline{\mathcal P_z}
+    +|\mathcal P_z|^2
+ \right).
+ \tag{35}
+\]
+For the actual-actual term, before smoothing, this involves two independent starting points \(n,n'\) and the condition
+\[
+ d_{[v,v+a)}(n^3)=d_{[v,v+a)}(n'^3).
+ \tag{36}
+\]
+Thus the first step in trying to prove it is not a fourth-copy Fourier \(l^1\) estimate. It is a centered collision estimate with a single mesoscopic digit-block equality. The mixed and model-model terms in (35) prescribe precisely what must be subtracted.
+
+One could also formulate versions with two or more distinguished blocks at different corners. There is room to choose the block size before trying to estimate the centered collision count.
+
+#### (iii) It is strictly stronger than what is required for S3
+
+For any bounded choice \(h\) on the distinguished block,
+\[
+ |(\mathcal B-\mathcal P)[h]|
+ =\left|\sum_z h(z)R(z)\right|
+ \le \left(b^a\sum_z|R(z)|^2\right)^{1/2}.
+ \tag{37}
+\]
+Every digit product is a product of the allowed block functions, whatever its Fourier weight. Thus (BC) would pay for the entire arbitrary middle band at a cost \(b^{-D/5}\), not a cost per heavy digit.
+
+Then (13) gives the needed saving from the flats, without another use of (BC).
+
+There is a genuine gap here: controlling the centered collisions in the presence of all the other arbitrary block functions is difficult. In particular, counting the unweighted solutions of (36) is not sufficient; even the expected number of such solutions is much larger than the desired centered error. The mixed term in (35) must be used.
+
+#### (iv) Its low-weight case follows from the preceding argument
+
+With sufficiently small \(\delta\) and a fixed margin in (16), the same proof applies after dualizing the left side of (BC). The function on the distinguished block then has normalized \(l^2\) norm at most one rather than sup norm at most one.
+
+Its Fourier \(l^1\) cost is at most
+\[
+ b^{a/2+o(L)}
+\]
+by Cauchy–Schwarz and the shifted Fourier sampling bound. The \(l^2\) estimates (1), (8), and the operator estimates continue to hold, since the other factors are bounded functions of disjoint blocks. The extra \(a/2\) must be allowed in the off-diagonal budget.
+
+This is not a proof of the unrestricted version, but it places the known and conjectured estimates in the same norm.
+
+### Which part I would work on first
+
+I would start with the following deliberately more limited instance of (BC):
+
+* \(B=1\);
+* no square factors;
+* the distinguished block in the lower half of the middle cube band;
+* all other block functions arbitrary, but identical at the four corners, with the box conjugation pattern;
+* average over positive \(r_0,s_0\) with the differencing weights.
+
+That retains the main issue of the arbitrary middle factors. It removes the nuisance of four independently chosen families of adversarial tests.
+
+The object to study there is the centered two-starting-point sum (35), not a Weyl sum along a single row of a box. I am unsure whether a further arithmetic decomposition of those centered collisions will give a saving. In particular, I do not know a result in the literature that implies it.
+
+## 6. Relation of this route to your six stops
+
+Here is how I see the distinction from the failed approaches.
+
+| Stop | What changes in this route |
+|---|---|
+| **1. Window length** | The window is left at length \(L+5D\). No attempt is made to freeze the arbitrary middle digits by changing the outer cuts. The comparison is formulated on this long window itself. |
+| **2. Moving defect** | The exact defect is retained in \(Y(n+u)\) in (5). The quadratic-diagonal operator argument in Section 4 uses its actual coefficients rather than replacing it by a constant. |
+| **3. Sup-norm obstruction** | Neither (13) nor (BC) is an assertion about arbitrary window functions with small Fourier sup norm. In (BC) the tensor-product restriction across blocks is essential. Your random-sign extension of the sampled set is not an admissible arbitrary full-window function. |
+| **4. Twisted box** | The comparison model keeps the actual two increment curves \(Y(n)\) and \(Y(n+u)\). It does not replace the start and slope of a progression by independent uniform variables. The proposed new object is a centered collision of two starting points, with the low-conductor component subtracted. |
+| **5. Fourier \(l^1\) cost** | All unrestricted factors in the comparison model are paid for by (8)–(13). In the error of comparison, the proposed substitute is (35)–(37), a conditional \(l^2\) estimate. **This substitute remains unproved**; the long-window proof still uses \(l^1\) in its off-diagonal part. |
+| **6. Loss of quadratic flatness** | Flatness is not used in the proposed comparison lemma at all. It is used exactly once, on the original undifferenced word transforms in (9). No higher Gowers-uniformity assumption on a quadratic digit phase appears. |
+
+In particular, I don't want to claim that a change of norm has solved Stop 5. What it has done is identify a precise flatness-free discrepancy whose control would solve it, while giving a proof that *after* that discrepancy is removed, every other heavy factor is harmless.
+
+## 7. A small-parameter prediction and a way to falsify the comparison idea
+
+There is a particularly simple experimental slice of the comparison problem for which one need not numerically implement the rational Fourier projection.
+
+Take
+\[
+ b=7,\qquad L=6,\qquad \mu=5,\qquad \ell_3=12,
+ \qquad r=1,\quad u=7^5.
+\]
+Use all
+\[
+ 7^5\le n<7^6-u-1.
+\]
+The shortening ensures that the four corners are inside the original digit range.
+
+The cube window has seven digits. Split it into a lower block of four digits and an upper block of three:
+\[
+ A(m)=\left\lfloor m^3/7^5\right\rfloor\bmod 7^4,
+ \qquad
+ H(m)=\left\lfloor m^3/7^9\right\rfloor\bmod 7^3.
+\]
+
+For three frequencies \(a_2,a_3,a_4\) modulo \(7^4\), define
+\[
+ V(n)=e\left(
+ \frac{-a_2 A(n+r)-a_3 A(n+u)+a_4 A(n+r+u)}
+ {7^4}
+ \right).
+\]
+Impose
+\[
+ -a_2-a_3+a_4\not\equiv0\pmod{7^4}.
+ \tag{38}
+\]
+
+Consider
+\[
+ \Lambda(a_2,a_3,a_4)
+ =\sup_{|h|\le1}\left|
+ \mathbb E_n h(H(n))V(n)\right|.
+\]
+The supremum is exactly
+\[
+ \Lambda=
+ \frac1{|I|}\sum_{z<7^3}
+ \left|\sum_{\substack{n\in I\\H(n)=z}}V(n)\right|.
+ \tag{39}
+\]
+
+**The comparison functional for this test is zero.** The reason is exact Fourier support, not an asymptotic estimate. At a common translation of the window by one integer cell, the lower-block characters have frequencies in their specified residue classes modulo \(7^4\). An upper-block function has no nonzero Fourier coefficients at multiples of \(7^3\) in the seven-digit word transform, in the relevant lower-character annihilator; equivalently, summing over the lower four digits inside a fixed upper block annihilates a nontrivial lower-block character. The common-translation diagonal is therefore absent under (38).
+
+More explicitly, the integer frequency of a lower-block character on the seven-digit word is congruent to \(7^3a_i\) modulo \(7^7\). Their signed sum is a nonzero multiple of \(7^3\) modulo \(7^7\), where the upper-block transform vanishes. This reasoning survives the sinc and smoothing multipliers.
+
+Thus (39) is a pure test of the error of comparison.
+
+For independent random complex unit phases, the rough benchmark would be
+\[
+ \frac{\sqrt{\pi}}2\sqrt{\frac{7^3}{|I|}}
+ \simeq 0.057
+\]
+if the \(H\)-fibres were reasonably evenly populated.
+
+My finite-size prediction, which is **not a theorem or a consequence of the asymptotic constants above**, is the following:
+
+* For the triples \((1,2,4),(1,4,2),(2,5,11),(5,11,19)\), and for most random unit triples satisfying (38), the values of (39) should be below \(0.15\).
+* I would regard a repeatable value above \(0.3\), especially for a family of unit frequencies with analogues at \(b=5,7,11\), as serious evidence against the proposed block-comparison mechanism.
+* More importantly, if increasing the number of digits at a fixed small base produced a stable positive bias for such a family instead of a decay comparable to the conditional random benchmark, I would reconsider (BC) before trying to prove it.
+
+Here is code for the exact conditional optimization, up to the numerical evaluation of roots of unity:
+
+```python
+import numpy as np
+
+def comparison_test(b=7, L=6, triples=None):
+    if triples is None:
+        triples = [(1, 2, 4), (1, 4, 2),
+                   (2, 5, 11), (5, 11, 19)]
+
+    mu = L - 1
+    r = 1
+    u = b**mu
+
+    # Four lower digits, then all remaining digits
+    # up to the cut at 2L.
+    low_len = 4
+    high_len = 2*L - mu - low_len
+
+    low_mod = b**low_len
+    high_mod = b**high_len
+
+    n = np.arange(
+        b**(L-1), b**L - u - r,
+        dtype=np.int64
+    )
+
+    def low(m):
+        return ((m*m*m) // b**mu) % low_mod
+
+    def high(m):
+        return ((m*m*m) // b**(mu + low_len)) % high_mod
+
+    z = high(n)
+    x2 = low(n + r)
+    x3 = low(n + u)
+    x4 = low(n + r + u)
+
+    counts = np.bincount(z, minlength=high_mod)
+
+    # Conditional random-phase benchmark.
+    benchmark = (
+        np.sqrt(np.pi)/2
+        * np.sqrt(counts).sum() / len(n)
+    )
+
+    rows = []
+    for a2, a3, a4 in triples:
+        if (-a2-a3+a4) % low_mod == 0:
+            continue
+
+        k = (-a2*x2-a3*x3+a4*x4) % low_mod
+        v = np.exp((2j*np.pi/low_mod)*k)
+
+        re = np.bincount(
+            z, weights=v.real, minlength=high_mod
+        )
+        im = np.bincount(
+            z, weights=v.imag, minlength=high_mod
+        )
+        sums = re + 1j*im
+
+        lam = np.abs(sums).sum() / len(n)
+
+        # This is the conditional L2 statistic
+        # corresponding to the square root of (BC).
+        cond_l2 = (
+            np.sqrt(high_mod * np.vdot(sums, sums).real)
+            / len(n)
+        )
+
+        rows.append(((a2, a3, a4), lam, cond_l2))
+
+    return benchmark, rows
+```
+
+This experiment is deliberately different from optimizing the original flat strip average. It tests a necessary feature of the proposed stronger comparison: a family of tests completely invisible to its major-conductor model should not exhibit large bias.
+
+I would also compare the \(L^1\) and \(L^2\) conditional statistics. A large \(L^2\) statistic with a small optimized average would suggest that (BC) is too strong because of exceptional fibres, and that an \(L^1\) conditional comparison, or a trimmed \(L^2\) comparison, is the more appropriate target.
+
+One correction concerning alternating maximization: optimizing a **single** free factor with all the others fixed is exact by multilinearity. Alternating this operation until convergence does not generally give the global multilinear maximum. Formula (39) avoids that issue altogether.
+
+## 8. What I would conclude about the original target
+
+The comparison estimate under (16) is, in my view, the strongest concrete progress here. It supports the intuition in your long-window sketch while addressing a difficulty in the suggested diagonal argument.
+
+For the short windows I would distinguish two problems:
+
+1. **Can a low-conductor component carry the original correlation?**  
+   The answer obtained above is no, in the presence of sufficiently many flats. The cost of all other middle factors in this component is independent of their number.
+
+2. **Can the actual cubic box have an exceptional product-test correlation outside that component?**  
+   This is unresolved. The cubic off-diagonal and the unrestricted centered collision problem are where the missing cancellation lies.
+
+I do not see a justified implication from S3 to a named fixed-base Rudin–Shapiro theorem. The large growing base and the \(L\asymp b\) restriction make such an implication particularly problematic: grouping fixed-base digits into growing-base digits does not preserve the quadratic-phase hypothesis, and the quantification over bases does not supply estimates for arbitrarily long words in any one of them.
+
+So I would not use a fixed-base open-problem reduction as evidence either for or against S3. The more specific research question I would take away is whether the cubic-box comparison (BC), or its \(L^1\) variant, holds for mesoscopic product tests after subtraction of the common-translation, low-conductor component. That is the part for which I have no proof.

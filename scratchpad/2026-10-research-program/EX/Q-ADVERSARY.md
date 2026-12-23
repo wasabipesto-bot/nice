@@ -1,6 +1,8 @@
 # Q5: an adversarial numerical test of H1 at small bases
 
-Repairs of the referee's report (`EX/REFEREE-Q5.md`) applied 2026-12-23 16:24 UTC.
+Repairs of the referee's report (`EX/REFEREE-Q5.md`) applied 2026-12-23 16:24 UTC. The rerun was refereed in a second
+pass on 2026-12-23 (`EX/REFEREE-Q5-RERUN.md`); its repairs applied 2026-12-23 16:56 UTC. Not checked by the referee: b = 53 (all rows
+except Φ), the control C3, the |S| = 3 maximisation, and |S| = 4.
 
 Written 2026-12-23 (times from `date -u`; final edit at 15:49 UTC) by an agent of this program, alone. Code, data
 commands and raw outputs: `EX/q5/`. All computation ran on the M4 (`~/claude/exq-q5/`, nice 19). Labels: **[comp]**
@@ -9,19 +11,28 @@ Nothing here is a theorem.
 
 ## Verdict (second search, rule `EX/q5/DECISION-RULE-2.md`; replaces the withdrawn first verdict)
 
-1. **Null result against H1's product form at small scale.** In every informative cell the best value found stays below
+1. **Null result against H1's product form at small scale.** In every cell run (|S| ≤ 3 at b = 29, |S| ≤ 2 at b = 37, 53) the best value found stays below
    the in-model ceiling Φ = ∏_(i∈S) F(e(c_i d²/b)) (F = sup over real β, constant C = 1 in front): the largest E_F =
    best/Φ is 0.950 (b = 29, |S| = 1), 0.911 (|S| = 2), 0.897 (|S| = 3); b = 37: 0.979 (|S| = 1), 0.924 (|S| = 2); b = 53: 0.973, 0.913. The finding condition of the rule
    (best − Φ > G + 3·sd_null) fails everywhere, with margins 1 − E_F ≥ 0.05 at b = 29 and ≥ 0.02 at b = 37, 53, against a null gain G/Φ of 3·10⁻⁴ (|S| = 1),
    3.5·10⁻³ (|S| = 2), 3.6·10⁻² (|S| = 3) at b = 29 [comp].
-2. **The maximisers are the relation-(R) twists.** The best factors are f_j(d) = e(a·d/(b − 1)) at every free position
-   (one common a): |mean_d f_j(d)·e(−ad/(b − 1))| = 1.000 at every free position at |S| = 1, 2 and 0.981–0.997 at
+2. **The maximisers found are the (R)-twists (one common a), to within the null-gain refinement, checked position by
+   position in the cells listed here.** My `structure` line in the raw output gives only the minimum fit over free
+   positions, which in every |S| ≤ 3 cell sits at position 0, the square's units digit (free off the square residues),
+   so it says nothing about the other positions. The referee's per-position fits (`EX/REFEREE-Q5-RERUN.md` item 3,
+   his runs) are ≥ 0.999 at every free position except position 0 in b = 29: S = {3}, c = 1; S = {2, 3}, c = (1, 1);
+   S = {3, 2}, c = (14, 4); b = 37: S = {4}, c = 31; S = {3, 4}, c = (1, 1), where one restricted-range top cube digit
+   has 0.9986. My own check: |mean_d f_j(d)·e(−ad/(b − 1))| = 1.000 at every free position at |S| = 1, 2 and 0.981–0.997 at
    |S| = 3, except the square's units digit, which is unconstrained off the square residues (`twistfit.py` on the
    surviving dumps: S = {3}, c = 20; S = {2, 3}, c = (19, 4); S = {3, 2}, c = (14, 4); S = {2, 3, 4}, c = (12, 2, 3);
    the other dumps were overwritten by a file-name collision, their per-run minima are in the raw output). Alternating
    maximisation from the twist adds only the null gain: real gain / G = 0.78–1.16, and real gain − C3 mean within
    4 sd_C3 in either direction, never above 3 sd_null [comp].
-   Nothing beyond the twist was found.
+   Nothing beyond the twist was found; the referee's four further families (common real β, separate frequencies on
+   square and cube digits, characters mod b, a two-frequency start) collapse to the twist or below it (his item 2).
+   E_F is a generous statistic (referee, item 1): Φ is 1.6–2.1 times b^(−1/2) per flat position, so an excess of up to
+   about 5 % over the twist at b = 29 (|S| = 1) or 2 % at b = 37 would still give E_F < 1. The sharper evidence is the
+   gain over the twist start measured against the null gain G and against C3, and that is also null.
 3. **Tracking.** For equal units (c = 1 at every flat position) E_F = 0.950, 0.911, 0.897 at |S| = 1, 2, 3: the optimum
    is the twist prediction ∏_i max_a |m(c_i, a)| (0.9506^|S| of Φ) plus the null gain, i.e. it falls below ∏ F by the
    factor (integer frequency a/28 versus the best real β) per position. For other units E_F is lower, 0.49–0.85 at
@@ -97,14 +108,14 @@ there and its sd (≤ 2.4·10⁻⁶) is not a null spread; at |S| = 1 only sd_G 
 on every root must keep the flat block's digit sum mod b − 1 in its stratum, so this is the least restrictive control of
 its kind; at |S| ≥ 2 it mixes freely within strata.
 
-## For the record (the referee's §6, adjusted to the second search)
+## For the record (the referee's sentence of his second pass, verbatim)
 
-"Q5 (2026-12-23, refereed, second search): at b = 29 (exhaustive) and b = 37, 53 (sampled), the best single-digit
-products found for one to three middle quadratic phases are the relation-(R) twists e(a·d/(b − 1)) plus the null
-overfit, and they stay below the F-model ceiling ∏ F(φ_i) that H1 allows (E_F ≤ 0.95 at |S| = 1, ≤ 0.91 at |S| = 2,
-≤ 0.90 at |S| = 3 at b = 29; ≤ 0.98 at b = 37, 53), falling further below it for most other units because (R) supplies
-one common frequency; the support of Q_full is empty at b = 13, 17, 29. The test bears only on one to three flat
-positions at b ≤ 53 and says nothing about H1's regime (c\*L flat positions, saving e^(−Kb), b → ∞)."
+"Q5 rerun (2026-12-23, refereed): on all of A_29 and on samples of A_37, A_53, with one to three middle quadratic digit
+phases, the best products of single-digit factors found are the relation-(R) twists e(a·d/(b − 1)) plus the null
+overfit. They stay below H1's in-model ceiling ∏ F(φ_i), with a margin of at least 5 % at b = 29 and 2 % at
+b = 37, 53, and further families (a common real frequency, separate frequencies on square and cube, characters mod b;
+tried at b = 29, 37) gave nothing more. This is no evidence about H1 where it has content (c\*L flat positions, saving
+e^(−Kb), b → ∞), and the margin is a statement about the twist family only, not a bound on all products."
 
 For DEAD-ENDS (if wanted): "Small-base adversarial search for H1 (Q5, refereed, rerun): measured against b^(−|S|/2) the
 search was misleading, because relation (R) moves a frequency a/(b − 1) onto the flat digits; measured against

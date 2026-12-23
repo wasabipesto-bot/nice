@@ -42,7 +42,7 @@ the exact description of which low digits can be prescribed). One angle gave a s
 | **The Subset Sum alias-checksum method** (worst-case O(2^0.49n), 2026; tested 2026-12-14) | [M/P] The method needs the solutions to be the fibre of a homomorphism from the input product over a known target, so that each frequency is a product over input coordinates and large frequencies are a near-neighbour relation between two lists. The join's only exact known-target identity is over the output (digit counts all odd ⇔ nice, 2^b frequencies, no aliases); its per-frequency object is full rank and as flat as a random matrix across the split in 13 of 13 tested (base, split) pairs, bases 12–25 (b = 25: 411 of 411); one-digit tests have rank exactly b^(p+1−s)/gcd(e, b) until full; no additive quotient of the histogram separates across the split (defect lattice of index 1, or 2 at odd b, at 6 bases). An outside model's asymptotic no-go (every histogram checksum factors through the digit sum or has separation rank b^Ω(L)) checks here but is vacuous at bases 60–200. Even a free per-frequency oracle needs min(2^b, 16N) evaluations: no gain at b = 64, at most ×160 at b = 100 | BX.5; `ADVISOR/2026-12-14-conj2alias.md` |
 | **Affine coverage of the cube's middle digits by long progressions of roots** (an outside model's no-go, 2026-12-22) | [P] No progression of more than 2^(O(b)) roots has all cube digits above position p ≤ L − 1 as affine digit sequences, even with a different affine form per position (Theorem 3, checked once); vacuous at every computable base. The per-block product-weighted digit sum is #P-complete (Theorem 4, checked by reading). So exact counts of nice numbers by blocks of affine digits are closed. | W.2 |
 | **Exact joint counts of up to √b digit tests in the upper positions** | [P] Possible, in (1 + |J|·H^(−α/3))·H^(ε(b)), ε(b) → 0 only as b grows (checked once); it prunes nothing: a block of roots is never wholly excluded by √b tests, and it gives nothing at reachable bases. | W.1 |
-| **Upper bounds on the number of nice numbers from low-degree symmetric statistics** (the class of the conjectures repository's constraint on existence proofs) | [P] In the idealised label-symmetric model, such statistics cap the pandigital mass exponentially (≤ 2/(b + 2) from degree 5, about e^(−0.312b) at the full degree) but can certify nothing below e^(−0.85b), e^(0.15b) above the model's mass; the real constraints (leading digits, digit sum, two words) and the proved block laws are not included. | MB.1 |
+| **Upper bounds on the number of nice numbers from low-degree symmetric statistics** (the class of the conjectures repository's constraint on existence proofs) | [P] In the idealised label-symmetric model, such statistics cap the pandigital mass exponentially (≤ 2/(b + 2) from degree 5, about e^(−0.312b) at the full degree) but can certify nothing below e^(−0.7473b) (MB.2; previously e^(−0.85b)), far above the model's mass; the real constraints (leading digits, digit sum, two words) and the proved block laws are not included. | MB.1 |
 
 Specific to **conjecture 4** (a join through s middle digits of the cube):
 
@@ -88,6 +88,15 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   permutation-symmetric and span about half the rank (measured at every admissible b in 82–160) [V]; 0/1 templates never show
   a label ≡ 2 (mod 3) [P]. What survives: templates with coefficients up to 2 (labels 9–81 covered by degree 8) and the open
   statements TC′ and S8 (`OPEN.md` P6; `W2/P6-CONGRUENCE.md` §5).
+
+- [P/V] **Lower bounds for the moment barrier through the worst-case agreement ratio (MB.2; nearest earlier item: MB.1's
+  certificate, its Lemma 4).** Bounding each agreement probability of a word with a uniform permutation by its maximum over all
+  words loses all cancellation in the reproducing measure; with the best nodes the bound stalls at about e^(−0.62b)…e^(−0.66b)
+  (one-dimensional LP, b ≤ 80), against float-LP optima with ln M/b = −0.190 and −0.224 at D* for b = 30, 40 (not certificates;
+  exact family certificates give ln M/b ≥ −0.258 and −0.288 there; the asymptotic exponent is open). The same representer
+  family with the exact maximum over profiles is within a factor 2–13 of the truth at b ≤ 40 (exact certificates), losing about
+  e^(0.065b) at D*; a proof must control max_c Σ_j γ_j β_j e_j(c)/C(b, j) over all count profiles, not term by term
+  (`W2/P12-MOMENT.md`).
 
 ## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
 

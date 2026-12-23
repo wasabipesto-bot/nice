@@ -1,0 +1,369 @@
+# P6 for every large base: templates with large coefficients (wave 2, assignment P6B)
+
+*Written 2026-12-23 from 16:35 UTC (`date -u` at 16:35:00 before the first file was written) by one agent of this
+program, alone, no subagents. Folder `W2/p6b/`; computations on ivory (under a second each, under the wrapper of
+`TOOLS/IVORY-RULES.md`) and on the M4 (`~/claude/w2-p6b/`, `nice -n 19`, one process at a time). Labels: **[P]**
+proved here, proof in this report; **[V]** verified by computation (script, command, output named); **[R]** read in
+the record (place given); **[J]** my judgement. P = `/home/claude/projects/nice/scratchpad/2026-10-research-program`.
+Not refereed.*
+
+## 0. Result in brief
+
+1. **[P] Theorem P6\*.** For every admissible b ≥ 7,022 and every root class C of A_b, Λ_C = Λ_triv; that is, P6(b, C)
+   holds: the only congruences of the digit histogram of n², n³ on C are the trivial ones. (The first admissible bases
+   per residue of b mod 5 are 7,022, 7,028, 7,024, 7,025 for b ≡ 2, 3, 4, 0; the condition is K ≥ 1,404, K = ⌊(b − 2)/5⌋.)
+   With the verification at 12 ≤ b ≤ 100 (BX.6), what remains of item P6 is a finite computation at 101 ≤ b ≤ 7,021 (§7).
+2. **[P] The template part (the referee's TC′, changed).** Allowing large coefficients, three explicit families of
+   template pairs (degree ≤ 13) give, for every label t ≥ 9 and for t = 4, 6, 7, a template vector
+   τ_t = e_t − e_c − e_{t−c} + e_0 with c = 1, 8, 3 for t ≡ 1, 2, 0 (mod 3). They are unitriangular, so for every B ≥ 9
+   their span is exactly Λ_0^{≤B} ∩ ker ψ, and with Λ_0 ∩ Z^[0,8] they span Λ_0 ∩ Z^[0,B] (TC\*, §3).
+3. **[P] Why labels 2, 3, 5, 8 never get a pivot.** For every polynomial with nonnegative integer coefficients, no cube
+   coefficient is 2 or 5, and the numbers of cube coefficients ≡ 1 and ≡ 2 (mod 3) equal the numbers of coefficients
+   ≡ 1 and ≡ 2 (mod 3). So every template vector, of any degree and height, lies in the kernel of
+   ψ = (v_2, v_5, φ_1, φ_2) (φ_i = sum of the coordinates at labels ≡ i mod 3): every template lattice has corank
+   at least 4 in Λ_0 (exactly 4 once large coefficients are allowed, item 2), and the missing directions are labels
+   2, 3, 5, 8 (Proposition 1). The referee's TC′ needs the
+   term Λ_0 ∩ Z^[0,8], and S8 is exactly the statement that Λ_C reaches the four invariants.
+4. **[P] The small-label part (the referee's S8, replaced by S8\*: Φ(Λ_C) = M).** Five explicit vectors of Λ_C —
+   three "W-type" double differences (Theorem D's construction applied to three pairs of polynomials) and two
+   "Q-type" square-template vectors (a pair of polynomials with equal coefficients but different squares, with a
+   13-digit absorber whose digits never carry) — have images under Φ = (ψ, σ) generating the index-3 lattice M; with
+   item 2 this gives Λ_C = Λ_triv (§4–§5). S8 follows as a corollary for b ≥ 7,022.
+5. **[V]** Every construction checked by exact integer arithmetic: 54 bases (48 consecutive admissible bases
+   7,022–7,100, all residues of b mod 5 and mod 3, and 8,000, 9,998, 10,004, 12,002, 15,000, 20,002), 324 root classes,
+   every predicted vector equal to the computed one, determinant −3 in every class; and at six bases (7,022–7,030) the
+   full set of roots of two classes each, with the exact index of the span of all differences equal to b − 1 (§6).
+6. **Open:** the computation 101 ≤ b ≤ 7,021 (4,152 bases, 29,288 root classes). A cost sample (§7): for
+   3,202 ≤ b ≤ 7,021 only a 5-dimensional check remains (about 10 minutes of one core for all 17,691 classes); for
+   810 ≤ b ≤ 3,201 hybrid certificates with the same families (about 8 core-hours, with a fallback at some bases);
+   below 810 the families do not fit and the report's general certificates are needed (about 4 core-days with the report's program).
+   The referee's TC′ with coefficients in {0, 1, 2} is not proved (and not needed).
+
+## 1. The statements as the record has them
+
+**[R] Objects.** From `W2/P6-CONGRUENCE.md` (the report) and `W2/REFEREE-P6.md` (the referee):
+- Labels are the digit values 0, …, b − 1 (report §1, lines 47–48). m = b − 1. For n ∈ I_b, h(n) ∈ Z^b counts the base-b
+  digits of n² and n³ (report §1 "Notation", lines 57–62). Root class C_{b,r} = {n ∈ I_b : n ≡ r (mod m)} with
+  r²(r + 1) ≡ b(b − 1)/2 (mod m).
+- Λ_C = span{h(n) − h(n′) : n, n′ ∈ C}; Λ_triv = {v : Σv = 0, Σ d·v_d ≡ 0 (mod m)}; Λ_0 = {v : Σv = 0, Σ d·v_d = 0}
+  (report §2, lines 76–77). P6(b, C) ⇔ Λ_C = Λ_triv (report Lemma 2). Λ_0 ∩ Z^[0,B] = vectors of Λ_0 supported on
+  labels 0, …, B (B ≤ m); in the implication B = b − 1 = m.
+- H̃(V) = Σ over the nonzero base-b digits δ of V of (e_δ − e_0) (report §4, line 198); σ(v) = Σ d·v_d / m on Λ_triv
+  (report §4, line 174).
+- The leading block: b ≡ 2, 3, 4, 0 (mod 5) ⇔ K = (b − 2)/5, (b − 3)/5, (b − 4)/5, (b − 5)/5 and
+  I_b = [b^(K+θ₀), b^(K+θ₁)) with (θ₀, θ₁) = (0, 1/3), (1/3, 1/2), (1/2, 2/3), (2/3, 1); A = ⌈b^θ₀⌉, and for b ≥ 64
+  every n with A·b^K ≤ n < (A + 1)·b^K lies in I_b (report §4, lines 184–189; checked by the referee, §4).
+- **Template, template vector, degree** (report §5.3, lines 259–264): two polynomials R̃, R̃′ (there with coefficients
+  in {0, 1, 2}) with the same multiset of coefficients and the same multiset of nonzero coefficients of R̃²; placed by
+  the slot lemma in two members n, n′ with the same A, u, w (so the same class), h(n) − h(n′) = Σ H̃(R̃³-coefficients)
+  − Σ H̃(R̃′³-coefficients), "independent of b and of the class". Degree = the degree of the polynomials (the D of the
+  slot lemma, report §4 line 192 and §5.3 line 268).
+- **TC′** (referee §5, lines 161–162; report §5.4 line 286): *For every B ≥ B₀, the template vectors of polynomials with
+  coefficients in {0, 1, 2}, degree ≤ B/600, all square and cube coefficients ≤ B, together with Λ_0 ∩ Z^[0,8], span
+  Λ_0 ∩ Z^[0,B].*
+- **S8** (referee §5, lines 162–163): *For every admissible b ≥ b₁ and every root class C, Λ_0 ∩ Z^[0,8] ⊆ Λ_C.*
+- **The referee's implication** (referee §5, lines 163–168): TC′ and S8 imply P6(b, C) for every root class of every
+  admissible b ≥ max(b₀ for B₀, b₁, 7,961), b₀ being the base with b − 1 ≥ B₀.
+
+**Notation added here.** For v ∈ Z^b: φ_1(v) = Σ_{d ≡ 1 (3)} v_d, φ_2(v) = Σ_{d ≡ 2 (3)} v_d (labels 1 ≤ d ≤ m),
+ψ(v) = (v_2, v_5, φ_1(v), φ_2(v)) ∈ Z⁴, and on Λ_triv Φ(v) = (ψ(v), σ(v)) ∈ Z⁵. For a finite multiset X of positive
+integers write [X] = Σ_{x ∈ X} e_x (formal, labels unbounded). For a polynomial R with nonnegative integer
+coefficients, co(R^e) is the multiset of its nonzero coefficients.
+
+**The changed pair (this report).**
+- **TC\*** (template part). For every t ∈ {4, 6, 7} ∪ {9, 10, 11, …} there are polynomials R_t, R′_t with nonnegative
+  integer coefficients, of degree ≤ 13, with co(R_t) = co(R′_t), co(R_t²) = co(R′_t²) and
+  [co(R_t³)] − [co(R′_t³)] = e_t − e_c − e_{t−c} (c = 1, 8, 3 for t ≡ 1, 2, 0 mod 3); and for every B ≥ 9,
+  span{τ_4, τ_6, τ_7, τ_9, …, τ_B} = Λ_0^{≤B} ∩ ker ψ, so that together with Λ_0 ∩ Z^[0,8] they span Λ_0 ∩ Z^[0,B].
+  Here τ_t = e_t − e_c − e_{t−c} + e_0. (Changes against TC′: coefficients up to (t − 1)/3 instead of {0, 1, 2};
+  degree ≤ 13 instead of ≤ B/600; only the cube coefficients that differ need be ≤ B, the others may exceed b.)
+- **S8\*** (small-label part). For every admissible b ≥ b₁ and every root class C, Φ(Λ_C) = M, where
+  M = {(p, q, a, c, s) ∈ Z⁵ : a + 2c ≡ s·m (mod 3)}.
+- **Implication\*** (§5, paragraph "Implication\* re-proved"). If b is admissible, K ≥ 640, and S8\* holds for (b, C),
+  then P6(b, C); conversely P6(b, C) implies S8\*. And S8\* holds whenever K ≥ 1,404 (Theorem P6\*). The referee's S8 follows from P6(b, C) (Λ_0 ∩ Z^[0,8] ⊆ Λ_0 ⊆ Λ_triv).
+
+## 2. The invariants of every template [P]
+
+**Proposition 1.** Let R = Σ a_k x^k ≠ 0 with integers a_k ≥ 0, and c_j the coefficients of R³.
+(i) No c_j equals 2 or 5. (ii) For i ∈ {1, 2}, #{j : c_j ≡ i (mod 3)} = #{k : a_k ≡ i (mod 3)}.
+*Proof.* c_j = Σ a_{k₁}a_{k₂}a_{k₃} over ordered triples with k₁ + k₂ + k₃ = j. Group the triples by their multiset:
+{k, k, k} contributes a_k³, {k, k, l} (k ≠ l) contributes 3a_k²a_l, three distinct indices contribute 6a_ka_la_l′.
+So c_j ≡ [3 | j]·a_{j/3}³ ≡ [3 | j]·a_{j/3} (mod 3) (Fermat). (i) If c_j ∈ {2, 5} then c_j ≡ 2, so 3 | j and
+a_{j/3} ≡ 2 (mod 3), hence a_{j/3} ≥ 2 and c_j ≥ a_{j/3}³ ≥ 8, a contradiction. (ii) By the congruence, c_j ≡ i ≠ 0
+forces j = 3k with a_k ≡ i, and conversely a_k ≡ i gives c_{3k} ≡ i (so c_{3k} ≠ 0): k ↦ 3k is a bijection between
+the two sets. ∎
+
+**Corollary 1.** If co(R) = co(R′), then κ = [co(R³)] − [co(R′³)] satisfies κ_2 = κ_5 = 0 and φ_1(κ) = φ_2(κ) = 0;
+the same holds for the H̃-form κ + (Σκ)·(−e_0) of the template vector. So every template vector of the report (any
+coefficients, any degree) lies in Λ_0 ∩ ker ψ. In particular the template lattice meets Z^[0,8] inside
+Λ_T(8) := {v ∈ Λ_0 ∩ Z^[0,8] : ψ(v) = 0}, which has rank 3 (nine coordinates, six independent conditions;
+`algebra.py`, "rank of constraints … kernel rank 3"). This explains the measured "labels without a pivot: 1, 2, 3, 5, 8"
+at every degree (report §5.3; `W2/p6/template_D9_c2.txt`): in a Hermite form with high labels first, at most three
+pivots fall in 2…8 (they are 4, 6, 7, §3). It also shows that TC′ cannot drop its term Λ_0 ∩ Z^[0,8]: the quotient
+Λ_0 / (template lattice) has rank at least 4 for every B ≥ 8.
+
+*Nearest earlier item.* O3 (report §5.3 line 265; referee §5 lines 150–152, who noted that the congruence holds for all
+integer coefficients with a³ ≡ a): the Frobenius congruence mod 3 for 0/1 polynomials. Proposition 1 is the same
+congruence, used as an invariant instead of an obstruction.
+
+## 3. TC\*: three families of templates [P]
+
+**Lemma 2 (one coincidence).** Let S, S′ ⊂ Z_{≥0} be finite with |S| = |S′|, π : S′ → S a bijection, λ : S → Z_{>0}, and
+R = Σ_{s ∈ S} λ_s x^s, R′ = Σ_{s′ ∈ S′} λ_{π(s′)} x^{s′}. Suppose S and S′ are Sidon (the sums s₁ + s₂, s₁ ≤ s₂, are
+pairwise distinct), S′ is B₃ (the sums of 3-element multisets are pairwise distinct), and in S exactly two 3-element
+multisets M₁ ≠ M₂ have equal sums, all other 3-sums being distinct from each other and from that one. For a
+3-multiset M write c(M) = (3!/Π mult!)·Π_{s ∈ M} λ_s. Then co(R) = co(R′), co(R²) = co(R′²) and
+[co(R³)] − [co(R′³)] = e_{c(M₁)+c(M₂)} − e_{c(M₁)} − e_{c(M₂)}.
+*Proof.* The coefficient of x^j in R^e is Σ over e-multisets M with sum j of c_e(M) (the multinomial times the product).
+For a Sidon set every 2-sum is attained by one multiset, so co(R²) = {c₂(M) : M a 2-multiset of S}, and via π the same
+multiset for R′. For R′ (B₃) co(R′³) = {c(M) : M a 3-multiset of S′} = {c(M) : M a 3-multiset of S} via π; for R the
+same multiset with c(M₁), c(M₂) replaced by c(M₁) + c(M₂). All c(M) > 0. ∎
+
+**The families.** {0, 1, 3} is Sidon with the single coincidence 1 + 1 + 1 = 0 + 0 + 3; {0, 1, 6, 8} is Sidon with
+the single coincidence 0 + 0 + 8 = 1 + 1 + 6; {0, 1, 4} and {0, 1, 4, 13} are Sidon and B₃ (`sets.py`, `algebra.py`
+item 2: "set (0, 1, 3): Sidon=True, 3-sum coincidences=[(3, 2)]", etc.). For λ ≥ 1:
+- F1: R = 1 + x + λx³, R′ = 1 + x + λx⁴: c(M₁) = λ_1³ = 1, c(M₂) = 3λ_0²λ_3 = 3λ; t = 1 + 3λ, all t ≡ 1 (mod 3), t ≥ 4.
+- F2: R = 1 + 2x + λx³, R′ = 1 + 2x + λx⁴: c = 8 and 3λ; t = 8 + 3λ, all t ≡ 2 (mod 3), t ≥ 11.
+- F0: R = 1 + x + x⁶ + λx⁸, R′ = 1 + x + x⁴ + λx¹³: c(0,0,8) = 3λ, c(1,1,6) = 3; t = 3 + 3λ, all t ≡ 0 (mod 3), t ≥ 6.
+By Lemma 2 each pair has equal coefficient and square multisets and cube difference e_t − e_c − e_{t−c}, c = 1, 8, 3.
+In H̃-form (two nonzero coefficients merged into one) the template vector is τ_t = e_t − e_c − e_{t−c} + e_0.
+Degrees ≤ 13; the coefficients are ≤ max(2, (t − 1)/3). [V] `algebra.py 400 20000` (output `algebra_out.txt`):
+the three families checked by polynomial multiplication for λ = 1, …, 400.
+
+**Lemma 3 (the lattice).** (a) Λ_T(8) = span{τ_4, τ_6, τ_7}, where τ_4 = e_4 − e_3 − e_1 + e_0, τ_6 = e_6 − 2e_3 + e_0,
+τ_7 = e_7 − e_6 − e_1 + e_0. (b) For t ≥ 9 (and t = 4, 6, 7), τ_t ∈ Λ_0, ψ(τ_t) = 0, and τ_t = e_t + (terms at labels
+< t). (c) For every B ≥ 9, span{τ_4, τ_6, τ_7, τ_9, …, τ_B} = Λ_0^{≤B} ∩ ker ψ, and adding Λ_0 ∩ Z^[0,8] gives
+Λ_0 ∩ Z^[0,B]. (d) Φ(Λ_triv) = M, [Z⁵ : M] = 3, and Λ_triv ∩ ker Φ = span{τ_4, τ_6, τ_7, τ_9, …, τ_m} =: T\*.
+*Proof.* (b) Σ = 1 − 1 − 1 + 1 = 0, Σ d·v = t − c − (t − c) = 0. The labels c ∈ {1, 8, 3} and t − c are below t; t − c
+≡ 0 (mod 3) and t − c ≥ 3, so neither 2 nor 5 occurs; φ_1 sees +1 at t and −1 at c = 1 when t ≡ 1, φ_2 sees +1 at t and
+−1 at c = 8 when t ≡ 2, and nothing otherwise. (a) The τ's satisfy the six conditions. Conversely let v ∈ Λ_T(8);
+subtract v_7τ_7, then (new v_6)τ_6, then (new v_4)τ_4 (the restriction of (τ_4, τ_6, τ_7) to coordinates (4, 6, 7) is
+unitriangular, `algebra_out.txt`); the rest is supported on {0, 1, 2, 3, 5, 8} with v_2 = v_5 = 0, then φ_2 = v_8 = 0,
+φ_1 = v_1 = 0, Σ d·v = 3v_3 = 0, Σ v = v_0 = 0. (c) "⊆" by (b). "⊇": for v ∈ Λ_0^{≤B} ∩ ker ψ subtract v_tτ_t for
+t = B, B − 1, …, 9 (each step clears label t and touches only lower labels); what is left lies in Λ_T(8), so (a)
+applies. The second claim: v ∈ Λ_0 ∩ Z^[0,B] reduces in the same way to a vector in Λ_0 ∩ Z^[0,8]. (d) For v ∈ Λ_triv,
+Σ d·v_d = σ(v)·m and Σ d·v_d ≡ φ_1(v) + 2φ_2(v) (mod 3), so Φ(v) ∈ M; M is the kernel of the surjection
+(p, q, a, c, s) ↦ a + 2c − sm mod 3, index 3. (Equality Φ(Λ_triv) = M also holds for m ≥ 9: the images of
+g_d = e_d − d·e_1 + (d − 1)·e_0, d = 2, 3, 5, 8, together with Φ(e_m − e_0) = (0, 0, [m ≡ 1], [m ≡ 2], 1), span a
+lattice of index 3 (`algebra.py` item 3b for the g_d), contained in M.) If v ∈ Λ_triv and Φ(v) = 0 then σ(v) = 0, so v ∈ Λ_0 ∩ ker ψ, and (c) with
+B = m gives v ∈ T\*; conversely T\* ⊆ Λ_0 ∩ ker ψ. ∎
+
+TC\* is Lemma 2 with the families plus Lemma 3(c). It is a statement about integer polynomials only.
+
+## 4. The slot lemma with large windows, and the five vectors [P]
+
+**Lemma 4 (slot lemma, general form).** Let b ≥ 64 be admissible, K, A as in §1, and g ≥ 1, D ≥ 0, W = g(3D + 1),
+H ≥ W. Let R(y) = Σ_{k ≤ D} a_k y^k with integers a_k ≥ 0, ρ^{(e)}_k the coefficients of R(y)^e, and P₁, P₂ ≥ 0
+integers. Put n = A·b^K + P₁·b^H + P₂·b^{4H} + R(b^g). For p ∈ {2, 3} and α = (α₀, α₁, α₂) ∈ N³, e = p − |α| ≥ 0, the
+*values* of the slot (p, α) are V = (p!/(α₀!α₁!α₂!e!))·A^{α₀}P₁^{α₁}P₂^{α₂}·ρ^{(e)}_k (k = 0, …, eD). Assume
+ (i) K ≥ 12H + W (if P₂ = 0 is fixed for all members considered, K ≥ 3H + W suffices);
+ (ii) P₁·b^H + P₂·b^{4H} + R(b^g) < b^K;
+ (iii) every value is < b^g if e ≥ 1 and < b^W if e = 0.
+Then n ∈ I_b, n ≡ A + P₁ + P₂ + R(1) (mod m), and h(n) = b·e_0 + Σ_{p, α, k} H̃(V).
+*Proof.* (ii) gives A·b^K ≤ n < (A + 1)·b^K, so n ∈ I_b (§1); the residue holds since b ≡ 1 (mod m). By the multinomial
+theorem n^p = Σ_{α, k} V·b^{E(α) + gk}, E(α) = α₀K + (α₁ + 4α₂)H. Give each value the window [E(α) + gk, E(α) + gk + g)
+if e ≥ 1 and [E(α), E(α) + W) if e = 0. Inside one slot the windows are disjoint and lie in [E(α), E(α) + g(eD + 1)) ⊆
+[E(α), E(α) + W). Two slots of the same p with the same α₀: α₁ + 4α₂ determines (α₁, α₂) because α₁ ≤ 3, so the E differ
+by a nonzero multiple of H ≥ W. Different α₀: the slots of α₀ lie in [α₀K, α₀K + 12H + W) ⊆ [α₀K, (α₀ + 1)K) by (i)
+(with P₂ = 0 only α₂ = 0 occurs and 3H replaces 12H). So all windows of one p are disjoint, and by (iii) each value
+fits in its window: the base-b digits of n^p are the digits of the values, each in its window, and zeros. Since
+n ∈ I_b, n² and n³ have b digits in all; the nonzero ones are the nonzero digits of the values, so
+h(n) = Σ_{nonzero digits δ} e_δ + (b − #nonzero)·e_0 = b·e_0 + Σ H̃(V). ∎
+(For g = 3, D = 3, P₁ = u, P₂ = w this is the report's slot lemma, with H = G = 32 > W = 30.)
+
+**Pair principle.** If two members use the same A, P₁, P₂ and polynomials R, R′ with co(R) = co(R′), then all slots
+with e = 0 and e = 1 have the same multisets of values (the e = 1 values are the slot constant times the coefficients),
+so h(n_R) − h(n_{R′}) = Σ over the slots with e ∈ {2, 3} of [Σ H̃(values for R) − Σ H̃(values for R′)]. The slots with
+e = 2 are (p, α) = (2, 0) with constant 1, (3, (1,0,0)) with constant 3A, (3, (0,1,0)) with constant 3P₁ and
+(3, (0,0,1)) with constant 3P₂; the slot with e = 3 is (3, 0) with constant 1. Both members lie in the same class
+(R(1) = R′(1)).
+
+**Proposition 5.** Let b be admissible, C = C_{b,r} a root class.
+(a) *(cube templates)* If K ≥ 640, then τ_t ∈ Λ_C for every t ∈ {4, 6, 7, 9, …, m}; so T\* ⊆ Λ_C.
+(b) *(W-type)* If K ≥ 507 and b ≥ 24, then for each pair (R, R′) of the list below,
+W(δ) := Σ_σ δ_σ H̃(3mσ) ∈ Λ_C, where δ = [co(R²)] − [co(R′²)]; and H̃(3mσ) = e_{3σ−1} + e_{b−3σ} − 2e_0.
+(c) *(Q-type)* If K ≥ 1,404, then for the pairs D and F below,
+Q(δ) := Σ_σ δ_σ [H̃(σ) + H̃(3Aσ) + Σ_i H̃(3σX_i)] + Σ_c κ_c (e_c − e_0) ∈ Λ_C, with κ = [co(R³)] − [co(R′³)] and X_i
+the digits defined in the proof; 3Aσ and 3σX_i are single digits, multiples of 3.
+
+The pairs (all with coefficients 1, 1, 1(, 1) or 1, 1, 2; squares computed by `construct.py`, function `delta`):
+- D: R = 1 + x + x², R′ = 1 + x + x³; δ_D = e_3 − e_1 − e_2, κ_D = e_6 + e_7 − 3e_3 − e_4 (Theorem D's pair).
+- E: R = 1 + x² + 2x³, R′ = 1 + x + 2x²; δ_E = e_1 + e_4 − e_5 (squares {1, 2, 4, 1, 4, 4} and {1, 2, 5, 4, 4}).
+- F: R = 1 + x² + x³ + x⁴, R′ = 1 + x + x³ + x⁴; δ_F = −2e_1 + 2e_3 − e_4, κ_F = 2e_6 + e_7 + e_10 − e_3 − 2e_4 − 2e_9.
+
+*Proof.* (a) Take t, its family pair (R, R′) (§3; degree ≤ 13, coefficients ≤ L := max(2, (b − 2)/3), R(1) ≤ b/3 + 3),
+g = 4, D = 13, W = H = 160, P₁ = u ∈ [0, m − 1] with u ≡ r − A − R(1) (mod m), P₂ = 0. Conditions: (i) K ≥ 3H + W = 640.
+(ii) u·b^160 + R(b⁴) < b^161 + b^53 < b^K. (iii) A, u ≤ b − 1, and every coefficient of R^e is ≤ R(1)^e ≤ (b/2)^e (b ≥ 18):
+e = 0 values ≤ 6(b − 1)³ < b⁴ ≤ b^W; e = 1: constant ≤ 6(b − 1)², so < 3b³ < b⁴; e = 2: constant ≤ 3(b − 1), so
+< b³ < b⁴; e = 3: < b³. Both members lie in C (residue A + u + R(1) ≡ r). By the pair principle and co(R²) = co(R′²),
+the e = 2 slots agree too, and h(n_R) − h(n_{R′}) = Σ_{c ∈ co(R³)} H̃(c) − Σ_{c ∈ co(R′³)} H̃(c). The two multisets
+differ only by {t} against {c, t − c} (Lemma 2): equal values cancel whatever their size (a value ≥ b cancels
+against its equal), and t ≤ m is a single digit. So the difference is τ_t.
+(b) g = 3, D = 4, W = H = 39, P₁ = u ≡ r − A − R(1), P₂ = w ∈ {0, m}: four members (R or R′, w = 0 or m), all in C
+(w ≡ 0). (i) K ≥ 12·39 + 39 = 507. (ii) u·b^39 + w·b^156 + R(b³) < b^157 ≤ b^K. (iii) e = 0 values ≤ 6(b − 1)³ < b⁴;
+e = 1: ≤ 6(b − 1)²·2 < b³ (b ≥ 13); e = 2: ≤ 3(b − 1)·5 < b³; e = 3: the cube coefficients of the six polynomials are
+≤ 18 < b³. Double difference h(R, m) − h(R, 0) − h(R′, m) + h(R′, 0): slots without P₂ cancel inside each w-difference;
+slots with α₂ ≥ 1 vanish at w = 0; among them, e = 0 slots do not involve R and e = 1 slots see equal multisets
+(pair principle). The only slot with α₂ ≥ 1 and e = 2 is (3, (0,0,1)) with values 3mσ. So the double difference is
+W(δ) (this is the report's construction of V, `W2/P6-CONGRUENCE.md` §4, with general δ). For 1 ≤ σ ≤ 5 and b ≥ 16,
+3mσ = (3σ − 1)·b + (b − 3σ) with both digits in [1, m].
+(c) J = 13, P = ⌊(b − 1)/12⌋, t′ ∈ [0, m − 1] with t′ ≡ r − A − R(1) (mod m); write t′ = X₀ + … + X₁₂ with
+0 ≤ X_i ≤ P (possible since 13P ≥ 13(b − 12)/12 ≥ b − 2 for b ≥ 132), and X = Σ X_i b^i < b^13. Members:
+g = 27, D = 4, W = H = 351, P₁ = X, P₂ = 0, polynomials R and R′ (coefficients 1). (i) K ≥ 3·351 + 351 = 1,404.
+(ii) X·b^351 + R(b^27) < b^364 ≤ b^K. (iii) e = 0 values ≤ 6·b^39 < b^40 ≤ b^W; e = 1: constants 2A, 2X, 3A², 6AX, 3X²
+are < 6b^26, coefficients 1, so values < b^27; e = 2: constants 1, 3A, 3X < 3b^13, σ ≤ 4: < b^27; e = 3: ≤ 7. By the pair
+principle h(n_R) − h(n_{R′}) = Σ_σ δ_σ [H̃(σ) + H̃(3Aσ) + H̃(3Xσ)] + Σ_c κ_c H̃(c). Now 3Xσ = Σ_i 3σX_i·b^i with
+3σX_i ≤ 12P ≤ b − 1, so its nonzero digits are the 3σX_i; 3Aσ ≤ 12A ≤ b − 1 (for K ≥ 1,404: A ≤ b^{2/3} + 1 and
+12(b^{2/3} + 1) ≤ b − 1 for b ≥ 3,000); σ ≤ 4 < b; cube coefficients ≤ 7 < b. This is Q(δ). ∎
+
+**Proposition 6 (the images).** Let c₁ = [b ≡ 1 (mod 3)], c₂ = 1 + [b ≡ 2 (mod 3)], b ≥ 24. Then
+Φ(W(δ)) = (δ_1, δ_2, c₁Σδ, c₂Σδ, Σδ), Φ(Q(δ)) = (δ_2, δ_5, Σ_{σ ≡ 1} δ_σ, Σ_{σ ≡ 2} δ_σ, 0), and
+Φ(W(δ_D)) = (−1, −1, −c₁, −c₂, −1), Φ(W(δ_E)) = (1, 0, c₁, c₂, 1), Φ(W(δ_F)) = (−2, 0, −c₁, −c₂, −1),
+Φ(Q(δ_D)) = (−1, 0, −1, −1, 0), Φ(Q(δ_F)) = (0, 0, −3, 0, 0). The 5 × 5 determinant is −3 for each value of b mod 3.
+*Proof.* W: the label 3σ − 1 is 2 exactly when σ = 1 and 5 exactly when σ = 2, and is ≡ 2 (mod 3); the label b − 3σ
+≥ b − 15 ≥ 9 is ≡ b (mod 3); the digit sum of 3mσ is m. Q: the labels 3Aσ and 3σX_i are positive multiples of 3; κ
+contributes nothing to ψ (Corollary 1); σ(Q(δ)) = [Σ_σ δ_σ σ(1 + 3A + 3t′) + Σ κ_c c]/m = 0 since Σ δ_σ σ = R(1)² − R′(1)²
+= 0 and Σ κ_c c = R(1)³ − R′(1)³ = 0. The five values follow from δ_D, δ_E, δ_F. The determinant: rows 1 + 2 and 3 + 2
+give (0, −1, 0, 0, 0) and (−1, 0, 0, 0, 0); the remaining 3 × 3 block on (a, c, s) of rows 4, 5, 2 is
+[[−1, −1, 0], [−3, 0, 0], [c₁, c₂, 1]], determinant −3. [V] `algebra.py` item 3: −3 for b ≡ 0, 1, 2 (mod 3). ∎
+
+## 5. The theorem [P]
+
+**Theorem P6\*.** Let b be admissible with K ≥ 1,404 (equivalently b ≥ 7,022; the first bases are 7,022, 7,028,
+7,024, 7,025 for b ≡ 2, 3, 4, 0 mod 5, as 7,023 ≡ 3 mod 4 is not admissible). Then for every root class C of A_b,
+Λ_C = Λ_triv, so P6(b, C) holds; in particular Λ_0 ∩ Z^[0,8] ⊆ Λ_C (the referee's S8) and the digit histogram carries
+no congruence on C beyond Σ d·h_d ≡ const (mod b − 1).
+*Proof.* K ≥ 1,404 gives b ≥ 7,022 ≥ 3,000 and all conditions of Proposition 5 (K ≥ 640, 507, 1,404; b ≥ 132).
+Let L ⊆ Λ_C be the span of the five vectors of Proposition 6. Φ(L) has index 3 in Z⁵ and Φ(L) ⊆ Φ(Λ_triv) ⊆ M,
+which has index 3 (Lemma 3(d)); so Φ(L) = M ⊇ Φ(Λ_triv). For v ∈ Λ_triv pick ℓ ∈ L with Φ(ℓ) = Φ(v); then
+v − ℓ ∈ Λ_triv ∩ ker Φ = T\* ⊆ Λ_C (Lemma 3(d), Proposition 5(a)). Hence Λ_triv ⊆ Λ_C; with Λ_C ⊆ Λ_triv (report
+Lemma 1) Λ_C = Λ_triv, and P6(b, C) by report Lemma 2. ∎
+
+**Implication\* re-proved with these constants (replacing the referee's).** For admissible b with K ≥ 640: T\* ⊆ Λ_C
+(Prop. 5(a), which is TC\* realised in Λ_C), so Λ_C = Λ_triv ⇔ Φ(Λ_C) = M (⇐ is the last three lines of the proof
+above with L replaced by Λ_C; ⇒ is Lemma 3(d)). With K ≥ 507 the three W-images already give the coordinates p, q, s
+(rows 1 + 2, 3 + 2, 2 above), so for 3,202 ≤ b < 7,022 what is missing is only a pair of vectors of Λ_C with s = 0 whose
+(a, c)-images generate {(a, c) : a + 2c ≡ 0 (mod 3)} (adjusted by the W-rows).
+
+**What the constants are.** K ≥ 1,404 comes from the Q-type members only: the 13-digit absorber X (needed so that
+3σX has no carries) forces windows of g = 27 digits because of the values 3X²ρ. The cube templates need K ≥ 640
+(degree 13 of the B₃ partner of F0) and the W-type vectors K ≥ 507. [J] A smaller absorber or a smarter placement
+would lower b*; I did not pursue it, since the gap below is a computation either way.
+
+## 6. Computations [V]
+
+All scripts in `W2/p6b/`. Ivory runs under `nice -n 19 ionice -c3 bash -c 'ulimit -v 1500000; timeout 300 python3 -I …'`.
+
+- `explore.py 8 2 90` (ivory; output `explore_D8.txt`): for each label t ≤ 90 the smallest template pair of degree ≤ 8
+  with coefficients ≤ 2 whose vector has leading label t with coefficient ±1. The pairs at t = 10, 13, 16, 19, 25, 31, 37
+  (e_t − e_{t−1} − e_1) and 11, 14, 17, 20, 23, 26, 32, 44 (e_t − e_8 − e_{t−8}) have the vectors of F1 and F2
+  (one merged cube coefficient); that is how the families were found.
+- `sqpairs.py 5 2` (ivory; `sqpairs_D5.txt`): pairs with equal coefficient multisets, grouped by the ψ-image of δ.
+  With max{σ : δ_σ ≠ 0} ≤ 7 the images have rank 3 only (φ_2 = v_2 + v_5 there), rank 4 from σ = 8 on. This is why the
+  W-type vectors (which break that relation) are used, and the Q-type needs only σ ≤ 4.
+- `sets.py 30` (ivory; `sets_out.txt`): Sidon 4-sets with one 3-sum coincidence, and the least B₃ sets {0, 1, 4},
+  {0, 1, 4, 13}.
+- `algebra.py 400 20000` (ivory; `algebra_out.txt`): the three families for λ ≤ 400; the four exponent sets;
+  Λ_T(8) has rank 3 and (τ_4, τ_6, τ_7) is unitriangular on (4, 6, 7); ψ(g_2), …, ψ(g_8) span an index-3 lattice;
+  the five images have determinant −3 for b ≡ 0, 1, 2 (mod 3); τ_t ∈ Λ_0 ∩ ker ψ with leading coefficient 1 for
+  9 ≤ t ≤ 20,000.
+- `construct.py` (exact integer arithmetic, its own divide-and-conquer digit routine checked against plain division on
+  3,000 random cases): builds every member of Proposition 5, asserts membership (total digit count b, residue r),
+  computes the actual histograms, compares each difference with the predicted τ_t, W(δ), Q(δ), and computes the Φ-images
+  and their determinant. M4 run `run1.sh` (started 16:49 UTC):
+  - `construct.py --tsample 40` on the 48 admissible bases 7,022–7,100 and 8,000, 9,998, 10,004, 12,002, 15,000, 20,002
+    (all four residues mod 5, all three mod 3; per class the labels t = 4–40, the last eleven up to m, and 40 random t):
+    output `sample_7022_20002.txt`: **54 bases ALLOK, 324 root classes, 0 mismatches, determinant −3 in all 324**.
+  - `construct.py --full --classes 2` on 7,022, 7,024, 7,025, 7,028, 7,029, 7,030: every t = 4, …, m, and the exact
+    index of the span of all differences in Z^m by a sparse Hermite form: output `full_7022_7030.txt`: **12 classes,
+    every τ_t (about 7,020 per class) and all five extra vectors equal to the prediction, and rank = index = b − 1 in
+    each** (so P6 holds on these 12 classes also by the report's Lemma 3 directly, without the slot lemma). Run
+    16:49–17:03 UTC; outputs copied to `W2/p6b/`.
+
+## 7. The range 101 ≤ b ≤ 7,021: what remains, with a cost sample
+
+What is open of item P6 after Theorem P6\* and BX.6 is P6(b, C) for the admissible 101 ≤ b ≤ 7,021: **4,152 bases,
+29,288 root classes** (`count_classes.py`, M4, output `count_classes.txt`: 425 bases / 2,145 classes in 101–809,
+1,435 / 9,452 in 810–3,201, 2,292 / 17,691 in 3,202–7,021). Three methods, each a proof for the class it certifies;
+I ran samples only (M4 runs `run2.sh`, 17:03–17:06 UTC, and `run3.sh`, 17:06–17:14 UTC).
+
+1. **3,202 ≤ b ≤ 7,021 (K ≥ 640): a 5-dimensional check.** T\* ⊆ Λ_C is Proposition 5(a), so by Implication\* the
+   class is settled once the Φ-images of differences of members generate M (rank 5, determinant 3). `hybrid.py
+   --phi-only` draws random members of the class (uniform in I_b, closed form of I_b checked against bisection for
+   12 ≤ b < 400), computes their histograms exactly and stops when the images generate M. Sample (output
+   `hybrid_phi_sample.txt`): b = 3,202, 4,000, 5,000, 6,000, 7,020, all 24 classes certified, 7 to 10 members per class,
+   0.01–0.04 s per class. **Estimate: 17,691 classes × ≈ 0.03 s ≈ 10 minutes on one M4 core.**
+2. **≈ 810 ≤ b ≤ 3,201: hybrid certificates.** The slot lemma does not apply, so `hybrid.py` builds the cube-template
+   pair for every t ≤ m with the same layout, computes the actual difference of histograms and requires it to equal
+   τ_t (then T\* ⊆ Λ_C is verified, not proved), then does step 1. Sample (output `hybrid_tau_sample.txt`): b = 810,
+   1,200, 2,000, 2,500, 3,000 certified in every class (42 classes; 0.32 s, 0.8 s, 3.0 s, 4.0–4.5 s, 6.5 s per
+   class); at b = 830 and 900 every F0 pair (t ≡ 0 mod 3)
+   collides and the check fails, so a fallback is needed there (the actual vectors fed to a sparse Hermite form, as in
+   `construct.py --full`, or the low-degree F0 variant of §9). Cost grows like b²: 0.3 s per class at 810, 4.5 s at
+   2,500. **Estimate: 9,452 classes × ≈ 3 s ≈ 8 hours on one core, plus the fallback at the failing bases.**
+3. **101 ≤ b ≤ 809: general certificates.** The families do not fit (the F0 pair needs K ≥ 161), so the report's
+   certificates are needed (random members, determinants or a Hermite form modulo a determinant). Measured: the
+   report's run at 33–100 took about 2 minutes for 158 classes on the M4 (report §3), the referee's whole M4
+   batch (191 classes at 12–100 plus his other checks) about 2 minutes (`W2/p6-ref/m4_run.log`). Sample of the report's `gen2.py` here
+   (all root classes of one base, M4, `run2.sh`/`run3.sh`, outputs `gen2_<b>.txt`, `.log`; every class certified):
+   b = 150: 2.9 s for 2 classes; b = 200: 11.7 s for 2; b = 300: 109 s for 4; b = 400: 325 s for 8. Per class
+   1.4, 5.9, 27, 41 s. **Estimate** (`estimate.py`, output `estimate_out.txt`: least-squares power law, exponent 3.5,
+   summed over the actual class counts of every admissible base): the 2,145 classes of 101–809 cost about
+   98 core-hours ≈ 4 core-days (4.0 with exponent 4, 6.7 with exponent 5, anchored at b = 400). A faster index computation (the referee's echelon modulo a
+   determinant, in C) or families with a smaller layout (§9) would cut this; I did not try.
+
+[J] So the whole remainder is a computation of roughly 4 to 7 days of one core, dominated by 101–809; the range
+above 810 costs about a working day of one core (and 3,202–7,021 alone ten minutes). I ran no more than the samples.
+
+## 8. Nearest earlier item for each idea
+
+| idea | nearest earlier item |
+|---|---|
+| templates: pairs with equal coefficient and square multisets | report §5.3 (`W2/P6-CONGRUENCE.md` lines 259–273) |
+| mod-3 invariants of cube coefficients (Prop. 1) | O3 (report §5.3), with the referee's remark that it holds for all a³ ≡ a (`REFEREE-P6.md` §5) |
+| a single designed coincidence of 3-sums on a Sidon support (Lemma 2) | separated, carry-free roots and O1 (report §5.1); "all distinct sums of ≤ 3 offsets" in `ADVISOR/2026-12-12-conj5min.md` line 209 |
+| large coefficients that cancel in pairs | report §5.3's template lemma; new here: equal values cancel even when they exceed b |
+| W-type double difference with w = m | Theorem D's V (report §4) |
+| absorber with digits that never carry | report §4 (u absorbs the class); new here: 13 digits so that 3σX has no carries |
+| reduction of P6 to a 5-dimensional image | report Lemma 2 (Q/Z duality) and Theorem D's σ |
+| explicit constant b* and a finite remainder | report §4 (Theorem D: 2,082 plus computation below) |
+
+## 9. What I did not check
+
+The referee's TC′ with coefficients in {0, 1, 2} (not proved, not needed; the evidence stays the report's coverage of
+labels 9–147 at degree 9). The measured ranks of report §5.2; the report's D = 9 template run. The theorem is not
+refereed. The slot-lemma bounds are worst-case: the computations show the cube families give the predicted τ_t at far
+smaller K (§7), which is not used in any proof; below K = 1,404 the Q-type members do collide (`below_threshold_sample.txt`:
+at b = 3,202 and 5,002 the computed Q-vectors differ from the formula, at b = 4,000 they agree), so that threshold is
+not an artefact of loose bounds. [J] Replacing F0 for t ≥ 30 by R = 1 + 3x + λx³, R′ = 1 + 3x + λx⁴ (c = 27, degree 4)
+and keeping F0 only for λ ≤ 8 (where g = 3 suffices) would lower the condition of Proposition 5(a) from K ≥ 640 to
+K ≥ 480; not written out.
+
+## 10. Paragraph for `DEAD-ENDS.md`
+
+*Cube-only templates never reach labels 2, 3, 5, 8 (2026-12-23, `W2/P6-TEMPLATES.md` §2).* For every polynomial with
+nonnegative integer coefficients no cube coefficient is 2 or 5, and the numbers of cube coefficients ≡ 1 and ≡ 2
+(mod 3) equal the numbers of coefficients ≡ 1 and ≡ 2 (mod 3). So every template vector (two polynomials with equal
+coefficient multisets, placed in two roots of one class) is annihilated by v_2, v_5 and the two mod-3 class counts,
+whatever its degree and height: the template lattice has corank ≥ 4 in Λ_0, and the missing directions (labels 2, 3,
+5, 8) must come from the squares (the n² slot) or from carried digits such as those of 3(b − 1)σ. With large
+coefficients the corank is exactly 4 (§3), and P6 for large b follows (§5).
+
+## 11. Rules, and what is left running
+
+- Alone, no subagents. Written only inside `W2/p6b/` and this report; on the M4 only inside `~/claude/w2-p6b/`. Nothing
+  under `/tmp` or `/dev/shm`. Nothing pushed or sent.
+- ivory: every computation under the wrapper of `TOOLS/IVORY-RULES.md`, one at a time, load read first (0.05–0.97).
+  **Rules not followed:** (1) two ivory runs went beyond "a few seconds": a first test of `gap.py 12 300` ran 60 s
+  until its own timeout (dense vectors in its Hermite form; that part of `gap.py` is not used in this report, only its
+  closed-form `interval` function, which `hybrid.py` imports), and a first `hybrid.py --phi-only 3202` ran 20 s until its
+  timeout (I_b by bisection was too slow; replaced by the closed form). (2) Three one-line class counts (b = 2,500, 3,000,
+  400; under 0.1 s each) and an import check ran with `python3 -I` but without the wrapper. All other ivory runs took a
+  few seconds at most.
+- M4: `nice -n 19`, one process at a time (three sequential scripts `run1.sh`, `run2.sh`, `run3.sh`, each started after
+  the previous one had finished); the busy-process count read in a separate call before each launch (4, 2, 3); no sleep,
+  no waiting loop, no `pkill`/`pgrep -f`.
+- Times from `date -u` in the same call.
+- Final `ps` (ivory and M4, 2026-12-23 17:14 UTC, `date -u` in the same call): no process of this assignment runs on
+  either machine (the processes listed for user claude on ivory and for justin on the M4 belong to other sessions).
+  All M4 outputs are copied into `W2/p6b/`; the M4 folder `~/claude/w2-p6b/` keeps only my scripts and outputs.

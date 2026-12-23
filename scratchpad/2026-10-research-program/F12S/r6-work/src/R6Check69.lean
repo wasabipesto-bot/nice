@@ -51,6 +51,18 @@ def nthL : List (List Nat) → Nat → List Nat
   | a :: _, 0 => a
   | _ :: l, i + 1 => nthL l i
 
+/-- unpack `n` fields of `W` bits (lowest first) from a packed literal; the remaining packed value is forced to a
+literal at every step (otherwise the chain of shifts is re-evaluated at every element) -/
+def unpack (W : Nat) : Nat → Nat → List Nat
+  | 0, _ => []
+  | n + 1, p => forceN p fun p =>
+      Nat.land p (Nat.sub (Nat.shiftLeft 1 W) 1) :: unpack W n (Nat.shiftRight p W)
+
+/-- a long list as chunks `(count, packed literal)` of at most 64 fields (so that no step shifts a long literal) -/
+def unpackL (W : Nat) : List (Nat × Nat) → List Nat
+  | [] => []
+  | c :: cs => List.append (unpack W c.1 c.2) (unpackL W cs)
+
 def sumL : List Nat → Nat
   | [] => 0
   | a :: l => Nat.add a (sumL l)
@@ -99,6 +111,7 @@ def sqOKAux : Nat → List Nat → Bool
   | _, [] => true
   | j, a :: l => and (Nat.ble (Nat.mul j (Nat.mul D D)) (Nat.mul a a)) (sqOKAux (Nat.add j 1) l)
 def sqOK (sq : List Nat) : Bool := and (Nat.beq (lenN sq) 4096) (sqOKAux 1 sq)
+def sq64OK (sq : List Nat) : Bool := and (Nat.beq (lenN sq) 64) (sqOKAux 1 sq)
 
 /-! ## Coefficient tables -/
 
@@ -191,6 +204,11 @@ structure Row69 where
   H : List Nat
   surv : List (Nat × Int)
 
+/-- the directions of a row from the packed per-direction fields, in the canonical order `primAll 32` -/
+def mkDirs : List (Nat × Nat) → List Nat → List Nat → List Nat → List Nat → List Dir69
+  | p :: ps, b :: bs, u :: us, c :: cs, k :: ks => ⟨p.1, p.2, b, u, c, k⟩ :: mkDirs ps bs us cs ks
+  | _, _, _, _, _ => []
+
 /-- the slope of direction number `i` -/
 def getC (pk i : Nat) : Nat := Nat.land (Nat.shiftRight pk (Nat.mul 64 i)) 18446744073709551615
 
@@ -213,7 +231,8 @@ def fq (r : Row69) : NQ := (r.fn, r.fd)
 def sideOK (r : Row69) : Bool :=
   let α : NQ := qsub (1, 10) (qadd (qmul (Nat.mul 2 r.Q, 1) (fq r)) (9, M))
   let one : NQ := (1, 1)
-  and (and (and (Nat.blt 0 r.wd) (Nat.blt 0 r.hd)) (and (Nat.blt 0 r.pd) (and (Nat.blt 0 r.cd) (Nat.blt 0 r.fd))))
+  and (and (and (and (Nat.blt 0 r.wd) (Nat.blt 0 r.hd)) (and (Nat.blt 0 r.pd) (and (Nat.blt 0 r.cd) (Nat.blt 0 r.fd))))
+        (Nat.blt 0 r.Q))
   (and (and (qlt (2, 1) (qmul (fq r) (M, 1))) (qlt (qadd (qmul (Nat.mul 2 r.Q, 1) (fq r)) (9, M)) (1, 10)))
   (and (and (qlt (qadd (wq r) (hq r)) (Nat.mul r.g 1599995, M)) (Nat.blt 0 r.hn))
   (and (and (qle (hq r) (wq r)) (Nat.blt 0 r.cn))
@@ -223,9 +242,16 @@ def sideOK (r : Row69) : Bool :=
                 (r.t, Nat.mul 2 M)) (qmul (r.t, 1) (fq r)))) (Nat.mul 2 r.g, M))
          (qsub (qsub one (pq r)) (cq r))))))))
 
-/-- N1 and N2 -/
+/-- the row's root and log certificates of `Z₀`: `iZ² Z₀ ≥ D²`, `A1⁴ Z₀ ≥ D⁴`, `V3⁶ · 4 Z₀² ≥ 32³ D⁶`,
+`Z₀^256 ≤ 2^lZ` -/
+def certOK (r : Row69) (Z0 : Nat) : Bool :=
+  and (and (Nat.ble (Nat.mul D D) (Nat.mul (Nat.mul r.iZ r.iZ) Z0)) (Nat.ble (Nat.pow D 4) (Nat.mul (Nat.pow r.A1 4) Z0)))
+      (and (Nat.ble (Nat.mul 32768 (Nat.pow D 6)) (Nat.mul (Nat.pow r.V3 6) (Nat.mul 4 (Nat.mul Z0 Z0))))
+           (logUpOK 256 Z0 1 r.lZ))
+
+/-- N1 and N2 (and the certificates of `Z₀`) -/
 def n12OK (r : Row69) : Bool :=
-  and (and (sideOK r) (and (Nat.blt 0 r.mu) (Nat.blt r.b0 r.S))) (and (Nat.blt 2048 (Z0N r))
+  and (and (sideOK r) (and (Nat.blt 0 r.mu) (Nat.blt r.b0 r.S))) (and (and (Nat.blt 2048 (Z0N r)) (forceN (Z0N r) (certOK r)))
   -- N2: M/e₋ ≤ (S (fM − 1))² and 1 ≤ 16 b₀² (fM − 1), with S, b₀ over D and fM − 1 = (fn M − fd)/fd
   (and (Nat.ble (Nat.mul M (Nat.mul (Nat.mul D r.fd) (Nat.mul D r.fd)))
           (Nat.mul (eLoN r.d r.Q r.t) (Nat.mul (Nat.mul r.S (Nat.sub (Nat.mul r.fn M) r.fd))
@@ -253,28 +279,29 @@ def chordsAux (sq : List Nat) (tx ty : Tab69) (r : Row69) (Z0 sD : Nat) : Nat �
   | _, [] => true
   | i, e :: l => and (chordOK sq tx ty r Z0 sD (getC r.Cpk i) e) (chordsAux sq tx ty r Z0 sD (Nat.add i 1) l)
 
-/-- N3 for every direction (and the list of directions is the canonical one, checked in `dirsOK`) -/
+/-- N3 for every direction (`sq` here is the list of the first 64 square-root certificates, `sq64`) -/
 def n3OK (sq : List Nat) (tx ty : Tab69) (r : Row69) : Bool :=
   forceN (Z0N r) fun Z0 => forceN (sD r) fun s => chordsAux sq tx ty r Z0 s 0 r.dirs
 
 /-! ## N4: the class sums, bucketed through the shared class lists -/
 
-def grpSum (pk : Nat) : List Nat → Nat
-  | [] => 0
-  | i :: l => Nat.add (getC pk i) (grpSum pk l)
-
-def grpsOK (pk Hq : Nat) : List (List Nat) → Bool
-  | [] => true
-  | g :: l => and (Nat.ble (grpSum pk g) Hq) (grpsOK pk Hq l)
+/-- one prime power: the listed classes, each a run of indices closed by `4095`; a running sum, forced at every
+step, is compared with `H_q` at each class end -/
+def grpWalk (pk Hq : Nat) : Nat → List Nat → Bool
+  | _, [] => true
+  | acc, m :: l =>
+      cond (Nat.beq m 4095) (and (Nat.ble acc Hq) (grpWalk pk Hq 0 l))
+        (forceN (Nat.add acc (getC pk m)) fun a => grpWalk pk Hq a l)
 
 /-- per prime power: `θ ≤ H_q` (so a class with at most one direction is within `H_q`, since every `C ≤ θ`) and
-every class with two or more directions (listed in `cls`) sums to at most `H_q` -/
-def n4Aux (pk th : Nat) : List Nat → List (List (List Nat)) → Bool
-  | Hq :: hs, gs :: cs => and (and (Nat.ble th Hq) (grpsOK pk Hq gs)) (n4Aux pk th hs cs)
+every listed class (two or more directions; of a pair of mirror classes `v`, `q − v` only one, `q ≥ 3`) sums
+to at most `H_q` -/
+def n4Aux (pk th : Nat) : List Nat → List (List Nat) → Bool
+  | Hq :: hs, g :: cs => and (and (Nat.ble th Hq) (grpWalk pk Hq 0 g)) (n4Aux pk th hs cs)
   | [], [] => true
   | _, _ => false
 
-def n4OK (cls : List (List (List Nat))) (r : Row69) : Bool := n4Aux r.Cpk r.th r.H cls
+def n4OK (cls : List (List Nat)) (r : Row69) : Bool := n4Aux r.Cpk r.th r.H cls
 
 /-! ## N5: the budget -/
 
@@ -401,9 +428,9 @@ def dirsEq : List Dir69 → List (Nat × Nat) → Bool
   | _, _ => false
 
 /-- the whole check of one row (given the shared data `sq`, `pp`, `cls` and the two tables) -/
-def check69 (sq : List Nat) (pp : List (Nat × Nat × Nat)) (cls : List (List (List Nat))) (tx ty : Tab69)
+def check69 (sq sq64 : List Nat) (pp : List (Nat × Nat × Nat)) (cls : List (List Nat)) (tx ty : Tab69)
     (r : Row69) : Bool :=
-  and (and (and (tabsMatch tx ty r) (dirsEq r.dirs (primAll 32))) (and (n12OK r) (n3OK sq tx ty r)))
-      (and (and (n4OK cls r) (n5OK sq pp tx ty r)) (and (n6OK sq tx ty r) (n7OK r)))
+  and (and (and (tabsMatch tx ty r) (dirsEq r.dirs (primAll 32))) (and (n12OK r) (n3OK sq64 tx ty r)))
+      (and (and (n4OK cls r) (n5OK sq pp tx ty r)) (and (n6OK sq64 tx ty r) (n7OK r)))
 
 end F12S.R6.C69

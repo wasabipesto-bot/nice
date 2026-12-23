@@ -1,0 +1,18 @@
+Christoffel 1/||G_k||^2 (exact, k = (D-1)/2) and R = M_float * ||G_k||^2:
+  b=21 D=9 k=4: 1/||G_k||^2 = 0.01038; R = 0.747
+  b=30 D=5 k=2: 1/||G_k||^2 = 0.0625; R = 0.984
+  b=30 D=7 k=3: 1/||G_k||^2 = 0.02778; R = 0.923
+  b=30 D=9 k=4: 1/||G_k||^2 = 0.005848; R = 0.899
+  b=30 D=11 k=5: 1/||G_k||^2 = 0.00202; R = 0.675
+  b=30 D=13 k=6: 1/||G_k||^2 = 0.0006173; R = 0.568
+  b=30 D=15 k=7: 1/||G_k||^2 = 0.0002125; R = 0.490
+  b=40 D=9 k=4: 1/||G_k||^2 = 0.003601; R = 0.955
+  b=40 D=11 k=5: 1/||G_k||^2 = 0.001186; R = 0.818
+  b=40 D=13 k=6: 1/||G_k||^2 = 0.0003159; R = 0.681
+  b=40 D=15 k=7: 1/||G_k||^2 = 0.0001003; R = 0.586
+  b=40 D=17 k=8: 1/||G_k||^2 = 3.149e-05; R = 0.489
+  b=40 D=19 k=9: 1/||G_k||^2 = 1.048e-05; R = 0.368
+Lemma R at b=12 D=5 nodes [8, 9, 10, 11, 12]: reproduction on all 5 rows exact: True; 1/max psi = 5.37232e-05 <= M = 0.137897: True
+Lemma R at b=12 D=5 nodes [0, 3, 6, 9, 12]: reproduction on all 5 rows exact: True; 1/max psi = 5.37232e-05 <= M = 0.137897: True
+Lemma R at b=16 D=6 nodes [6, 8, 10, 12, 14, 16]: reproduction on all 7 rows exact: True; 1/max psi = 1.13423e-06 <= M = 0.0825602: True
+Lemma R at b=17 D=7 nodes [5, 7, 9, 11, 13, 15, 17]: reproduction on all 11 rows exact: True; 1/max psi = 4.29969e-07 <= M = 0.0384053: True

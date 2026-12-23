@@ -127,16 +127,16 @@ def class_data():
             assert (L + n * v) % q == 0
             ent.append((v, di))
         ent.sort()
-        groups = []
+        groups = []; gv = []
         i = 0
         while i < len(ent):
             j = i
             while j < len(ent) and ent[j][0] == ent[i][0]:
                 j += 1
             if j - i >= 2:
-                groups.append([PIDX[(DIRS[di][0], abs(DIRS[di][1]))] for _, di in ent[i:j]])
+                groups.append([PIDX[(DIRS[di][0], abs(DIRS[di][1]))] for _, di in ent[i:j]]); gv.append(ent[i][0])
             i = j
-        out.append((q, ent, groups))
+        out.append((q, ent, groups, gv))
     return out
 
 PIL2 = Fr(PIDEN * PIDEN, PILO * PILO)      # >= 1/pi^2

@@ -1,0 +1,32 @@
+b=34 T_1=30
+b=34 T_2=890
+b=34 T_3=22716
+b=34 T_4=505490
+b=34 T_5=9662240
+b=34 T_6=156867936
+b=34 i=1 ALL N=30 S=890 ratio=0.927083 excess=-70
+b=34 i=1 class unit     N=15 S=454 Q=16 excess=-26 Qdef=-14
+b=34 i=1 class e2 m=1+  N=15 S=436 Q=32 excess=-44 Qdef=2
+b=34 i=2 ALL N=890 S=22716 ratio=0.850787 excess=-3984
+b=34 i=2 class unit     N=454 S=11616 Q=1790 excess=-2004 Qdef=-26
+b=34 i=2 class e2 m=1   N=218 S=5524 Q=880 excess=-1016 Qdef=8
+b=34 i=2 class e2 m=2+  N=218 S=5576 Q=864 excess=-964 Qdef=-8
+b=34 i=3 ALL N=22716 S=505490 ratio=0.794736 excess=-130558
+b=34 i=3 class unit     N=11616 S=258082 Q=69718 excess=-67166 Qdef=22
+b=34 i=3 class e2 m=1   N=5524 S=123120 Q=32988 excess=-31552 Qdef=-156
+b=34 i=3 class e2 m=2   N=2788 S=62144 Q=16728 excess=-15920 Qdef=0
+b=34 i=3 class e2 m=3+  N=2788 S=62144 Q=16728 excess=-15920 Qdef=0
+b=34 i=4 ALL N=505490 S=9662240 ratio=0.735177 excess=-3480500
+b=34 i=4 class unit     N=258082 S=4934184 Q=2064262 excess=-1775948 Qdef=-394
+b=34 i=4 class e2 m=1   N=123120 S=2353564 Q=983936 excess=-847556 Qdef=-1024
+b=34 i=4 class e2 m=2   N=62144 S=1187436 Q=497044 excess=-428308 Qdef=-108
+b=34 i=4 class e2 m=3   N=31072 S=593528 Q=248630 excess=-214344 Qdef=54
+b=34 i=4 class e2 m=4+  N=31072 S=593528 Q=248630 excess=-214344 Qdef=54
+b=34 i=5 ALL N=9662240 S=156867936 ratio=0.676465 excess=-75025824
+b=34 i=5 class unit     N=4934184 S=80110684 Q=49339870 excess=-38309732 Qdef=-1970
+b=34 i=5 class e2 m=1   N=2353564 S=38217340 Q=23535640 excess=-18268196 Qdef=0
+b=34 i=5 class e2 m=2   N=1187436 S=19269424 Q=11879568 excess=-9229040 Qdef=5208
+b=34 i=5 class e2 m=3   N=593528 S=9635244 Q=5937308 excess=-4609428 Qdef=2028
+b=34 i=5 class e2 m=4   N=296764 S=4817622 Q=2968654 excess=-2304714 Qdef=1014
+b=34 i=5 class e2 m=5+  N=296764 S=4817622 Q=2968654 excess=-2304714 Qdef=1014
+done b=34 K=6

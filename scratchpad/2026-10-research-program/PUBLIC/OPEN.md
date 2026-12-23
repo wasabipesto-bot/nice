@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 16:29 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 17:14 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -182,8 +182,12 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   b ≥ 7 and 2 ≤ k ≤ L (1.871 from b = 400; 7 ≤ b ≤ 400 by exact rational computation), so #nice ≤ b^L·e^(−c·b + 1.55) for every
   b ≥ 7. *Open:* **Conjecture T:** T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and every i ≥ 1 (hence the exact product with
   first factor T_1(b)); verified with no counterexample at i = 1 for every b ≤ 1450, at i = 2 for every b ≤ 200, and deeper at
-  the bases of TB.3's table; not proved for any composite base that is not a prime power. The family b = 2q (q prime) at
-  level i = 1 looks the most promising first case (a judgement). Also open: the prime-power bound in Lean.
+  the bases of TB.3's table. *Proved for two families (TB.4; written, refereed once), the referee's sentences:* "For the bases
+  b = 2q and b = 2q² with q ≥ 5 prime, Conjecture T (T_{i+1}(b) ≤ (b − 2i)·T_i(b)) is proved at the levels i = 1, 2 and 4 (at level 1
+  for b = 2q², 5 ≤ q ≤ 23, with one finite exact count), so that T_3(b) ≤ T_1(b)(b − 2)(b − 4) there, while level 3 and every level
+  i ≥ 5 remain open for these bases. For every other composite base that is not a prime power no level is proved; Conjecture T is
+  verified by exact counts at i = 1, 2, 3 for every b ≤ 200 and at i = 1, 2 for every b ≤ 600, and remains open in general." The
+  sufficient open statement for level 3 of 2q is in `W2/REFEREE-P1T.md`. Also open: the prime-power bound in Lean.
 - **(P2) The tail law: answered for large prime powers.** Section 3 of the outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; written,
   checked by our referee, not in Lean; `Z3/REFEREE-P2.md`), with a one-line extension of ours (its hypothesis b − 2k ≥ b/10
   is used only for a bound that holds for all 2k ≤ b), gives T_k(b) = bᵏ·(b)₂ₖ/b²ᵏ·(1 + O(b^(−1/2))) uniformly in
@@ -235,10 +239,14 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   larger or opposite-sign steps), and any cap below 1 for every reset geometry whose lanes have length ≤ p^(1/2−ε); the
   hull-and-density bookkeeping of that proof provably gives no cap below 1 at one other point of the family's model (outer
   lane steps 3s/2; Proposition 2 of `W2/P11-CEILING.md`), so the column shapes are needed. Known for macroscopic lanes: W.3.
-- **(P12) The moment barrier, its open part.** The true exponent of M(b, 2⌊(b−1)/5⌋) between 0.312 and 0.85 (MB.1); whether
-  M(b, 4) stays above a constant; the same problem with the real constraints (nonzero leading digits, the digit-sum class,
-  two words) and with the proved coarse block laws added; Lean for MB.1 (`MB/`).
-
+- **(P12) The moment barrier, its open part.** *Proved (MB.2; written, exact-LP checked, refereed once), the referee's
+  sentences:* "degree < 4 label-symmetric count statistics cannot push the pandigital mass below (b − 1)/(2b) or
+  (b² − b + 2)/(2b²) (exact values, so at least 3/8 and tending to 1/2), at degree < 5 the exact value is (2b² − b + 2)/(b²(b + 2))
+  (b even) or 2(b − 1)/(b(b + 1)) (b odd) for b ≥ 16 and b = 10, 12, 14, and at the corollary degree 2⌊(b − 1)/5⌋ the mass is at
+  least e^(−0.7473b − 2 ln b − 2.89)." So M(b, 4) stays above a constant (MB.2, Theorem A). *Open:* "the true exponent at that
+  degree, which lies between 0.312 and 0.747 by proof and about 0.19–0.22 at b = 30, 40 by floating-point LP (an extrapolation
+  suggests about 0.33, not evidence of the constant), and the whole question with the real constraints (leading digits, digit
+  sum, two words, block laws)"; Lean for MB.1 and MB.2 (`MB/`, `W2/P12-MOMENT.md`).
 - **(P13) Existence of a nice number past conjecture 3.** *Target:* a nice number in every large admissible prime-power
   base, at the model rate. *Checked (one prover, one independent referee; EX.3):* a conditional theorem: if H1 below
   holds, then for every sufficiently large admissible prime power b, #nice ≥ (1 − o(1))·(b − 1)·b!/b^b·|A_b|, the uniform
@@ -278,9 +286,12 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     judgement.
   - *Relative single-digit decoupling is false on A_b,* even for a flat factor (discrepancy ≥ b^(−1/2)/2; EX.6): a proof of
     H1 has to give absolute bounds.
-  - *A small-base test (EX.13; computation, the rerun not refereed):* at b = 29, 37, 53 and one to three flat positions the best
-    single-digit products found stay below H1's product of flatness values in every cell; it is no evidence at the bases H1
-    speaks about.
+  - *A small-base test (EX.13; computation, refereed in two passes), the referee's sentence:* "on all of A_29 and on samples of
+    A_37, A_53, with one to three middle quadratic digit phases, the best products of single-digit factors found are the
+    relation-(R) twists e(a·d/(b − 1)) plus the null overfit. They stay below H1's in-model ceiling ∏ F(φ_i), with a margin of at
+    least 5 % at b = 29 and 2 % at b = 37, 53, and further families (a common real frequency, separate frequencies on square and
+    cube, characters mod b; tried at b = 29, 37) gave nothing more. This is no evidence about H1 where it has content (c\*L flat
+    positions, saving e^(−Kb), b → ∞), and the margin is a statement about the twist family only, not a bound on all products."
   - *Intermediate targets (EX.7; written, refereed once):* Route T, a bound at relative precision e^(−κL), κ > 0.0896, on the
     comparison error of the full middle product (a function of the middle histogram), and Lemma Q_D (Lemma Q with a mask
     1_E at each i ∈ S). Chain: H1 (K > 2.3322) + §17 ⇒ pointwise T ⇒ integrated T; integrated T + H2 + H3 ⇒ existence at the

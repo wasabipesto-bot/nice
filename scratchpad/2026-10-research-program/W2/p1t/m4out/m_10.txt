@@ -1,0 +1,31 @@
+b=10 T_1=6
+b=10 T_2=36
+b=10 T_3=126
+b=10 T_4=147
+b=10 T_5=22
+b=10 T_6=0
+b=10 T_7=0
+b=10 i=1 ALL N=6 S=36 ratio=0.750000 excess=-12
+b=10 i=1 class unit     N=3 S=22 Q=0 excess=-2 Qdef=-6
+b=10 i=1 class e2 m=1+  N=3 S=14 Q=8 excess=-10 Qdef=2
+b=10 i=2 ALL N=36 S=126 ratio=0.583333 excess=-90
+b=10 i=2 class unit     N=22 S=70 Q=82 excess=-62 Qdef=-6
+b=10 i=2 class e2 m=1   N=7 S=30 Q=28 excess=-12 Qdef=0
+b=10 i=2 class e2 m=2+  N=7 S=26 Q=28 excess=-16 Qdef=0
+b=10 i=3 ALL N=126 S=147 ratio=0.291667 excess=-357
+b=10 i=3 class unit     N=70 S=87 Q=404 excess=-193 Qdef=-16
+b=10 i=3 class e2 m=1   N=30 S=28 Q=168 excess=-92 Qdef=-12
+b=10 i=3 class e2 m=2   N=13 S=16 Q=80 excess=-36 Qdef=2
+b=10 i=3 class e2 m=3+  N=13 S=16 Q=80 excess=-36 Qdef=2
+b=10 i=4 ALL N=147 S=22 ratio=0.074830 excess=-272
+b=10 i=4 class unit     N=87 S=14 Q=688 excess=-160 Qdef=-8
+b=10 i=4 class e2 m=1   N=28 S=4 Q=192 excess=-52 Qdef=-32
+b=10 i=4 class e2 m=2   N=16 S=4 Q=116 excess=-28 Qdef=-12
+b=10 i=4 class e2 m=3   N=8 S=0 Q=70 excess=-16 Qdef=6
+b=10 i=4 class e2 m=4+  N=8 S=0 Q=70 excess=-16 Qdef=6
+b=10 i=5 ALL N=22 S=0 ratio=nan excess=0
+b=10 i=5 class unit     N=14 S=0 Q=140 excess=0 Qdef=0
+b=10 i=5 class e2 m=1   N=4 S=0 Q=40 excess=0 Qdef=0
+b=10 i=5 class e2 m=2   N=4 S=0 Q=40 excess=0 Qdef=0
+b=10 i=6 ALL N=0 S=0 ratio=0.000000 excess=0
+done b=10 K=7

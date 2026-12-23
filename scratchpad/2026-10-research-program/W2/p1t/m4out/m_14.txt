@@ -1,0 +1,41 @@
+b=14 T_1=10
+b=14 T_2=97
+b=14 T_3=628
+b=14 T_4=2546
+b=14 T_5=5412
+b=14 T_6=4738
+b=14 T_7=675
+b=14 i=1 ALL N=10 S=97 ratio=0.808333 excess=-23
+b=14 i=1 class unit     N=5 S=49 Q=8 excess=-11 Qdef=-2
+b=14 i=1 class e2 m=1+  N=5 S=48 Q=12 excess=-12 Qdef=2
+b=14 i=2 ALL N=97 S=628 ratio=0.647423 excess=-342
+b=14 i=2 class unit     N=49 S=314 Q=190 excess=-176 Qdef=-6
+b=14 i=2 class e2 m=1   N=24 S=164 Q=82 excess=-76 Qdef=-14
+b=14 i=2 class e2 m=2+  N=24 S=150 Q=110 excess=-90 Qdef=14
+b=14 i=3 ALL N=628 S=2546 ratio=0.506768 excess=-2478
+b=14 i=3 class unit     N=314 S=1258 Q=1858 excess=-1254 Qdef=-26
+b=14 i=3 class e2 m=1   N=164 S=684 Q=976 excess=-628 Qdef=-8
+b=14 i=3 class e2 m=2   N=75 S=302 Q=458 excess=-298 Qdef=8
+b=14 i=3 class e2 m=3+  N=75 S=302 Q=458 excess=-298 Qdef=8
+b=14 i=4 ALL N=2546 S=5412 ratio=0.354281 excess=-9864
+b=14 i=4 class unit     N=1258 S=2760 Q=10008 excess=-4788 Qdef=-56
+b=14 i=4 class e2 m=1   N=684 S=1428 Q=5504 excess=-2676 Qdef=32
+b=14 i=4 class e2 m=2   N=302 S=604 Q=2384 excess=-1208 Qdef=-32
+b=14 i=4 class e2 m=3   N=151 S=310 Q=1224 excess=-596 Qdef=16
+b=14 i=4 class e2 m=4+  N=151 S=310 Q=1224 excess=-596 Qdef=16
+b=14 i=5 ALL N=5412 S=4738 ratio=0.218865 excess=-16910
+b=14 i=5 class unit     N=2760 S=2386 Q=27748 excess=-8654 Qdef=148
+b=14 i=5 class e2 m=1   N=1428 S=1136 Q=14280 excess=-4576 Qdef=0
+b=14 i=5 class e2 m=2   N=604 S=632 Q=6000 excess=-1784 Qdef=-40
+b=14 i=5 class e2 m=3   N=310 S=292 Q=3052 excess=-948 Qdef=-48
+b=14 i=5 class e2 m=4   N=155 S=146 Q=1526 excess=-474 Qdef=-24
+b=14 i=5 class e2 m=5+  N=155 S=146 Q=1526 excess=-474 Qdef=-24
+b=14 i=6 ALL N=4738 S=675 ratio=0.071233 excess=-8801
+b=14 i=6 class unit     N=2386 S=347 Q=28620 excess=-4425 Qdef=-12
+b=14 i=6 class e2 m=1   N=1136 S=128 Q=13632 excess=-2144 Qdef=0
+b=14 i=6 class e2 m=2   N=632 S=128 Q=7392 excess=-1136 Qdef=-192
+b=14 i=6 class e2 m=3   N=292 S=24 Q=3632 excess=-560 Qdef=128
+b=14 i=6 class e2 m=4   N=146 S=24 Q=1688 excess=-268 Qdef=-64
+b=14 i=6 class e2 m=5   N=73 S=12 Q=844 excess=-134 Qdef=-32
+b=14 i=6 class e2 m=6+  N=73 S=12 Q=844 excess=-134 Qdef=-32
+done b=14 K=7

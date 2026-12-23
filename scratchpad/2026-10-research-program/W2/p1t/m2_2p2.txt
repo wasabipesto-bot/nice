@@ -1,0 +1,41 @@
+b=50 T_1=38
+b=50 T_2=1715
+b=50 T_3=71034
+b=50 T_4=2689152
+b=50 T_5=92619740
+b=50 i=1 ALL N=38 S=1715 ratio=0.940241 excess=-109
+b=50 i=1 class unit     N=19 S=863 Q=32 excess=-49 Qdef=-6 Q3def=0
+b=50 i=1 class e2 m=1+  N=19 S=852 Q=40 excess=-60 Qdef=2 Q3def=2
+b=50 i=2 ALL N=1715 S=71034 ratio=0.900418 excess=-7856
+b=50 i=2 class unit     N=863 S=35712 Q=3474 excess=-3986 Qdef=22 Q3def=0
+b=50 i=2 class e2 m=1   N=426 S=17684 Q=1676 excess=-1912 Qdef=-28 Q3def=-28
+b=50 i=2 class e2 m=2+  N=426 S=17638 Q=1732 excess=-1958 Qdef=28 Q3def=-28
+b=50 i=3 ALL N=71034 S=2689152 ratio=0.860392 excess=-436344
+b=50 i=3 class unit     N=35712 S=1351716 Q=214188 excess=-219612 Qdef=-84 Q3def=0
+b=50 i=3 class e2 m=1   N=17684 S=669480 Q=106304 excess=-108616 Qdef=200 Q3def=104
+b=50 i=3 class e2 m=2   N=8819 S=333978 Q=52972 excess=-54058 Qdef=58 Q3def=-90
+b=50 i=3 class e2 m=3+  N=8819 S=333978 Q=52972 excess=-54058 Qdef=58 Q3def=-90
+b=50 i=4 ALL N=2689152 S=92619740 ratio=0.820047 excess=-20324644
+b=50 i=4 class unit     N=1351716 S=46553296 Q=10812470 excess=-10218776 Qdef=-1258 Q3def=0
+b=50 i=4 class e2 m=1   N=669480 S=23056732 Q=5360744 excess=-5061428 Qdef=4904 Q3def=0
+b=50 i=4 class e2 m=2   N=333978 S=11503500 Q=2671892 excess=-2523576 Qdef=68 Q3def=-1132
+b=50 i=4 class e2 m=3   N=166989 S=5753106 Q=1335878 excess=-1260432 Qdef=-34 Q3def=-566
+b=50 i=4 class e2 m=4+  N=166989 S=5753106 Q=1335878 excess=-1260432 Qdef=-34 Q3def=-566
+done b=50 K=5
+b=98 T_1=82
+b=98 T_2=7622
+b=98 T_3=680018
+b=98 T_4=58095415
+b=98 i=1 ALL N=82 S=7622 ratio=0.968242 excess=-250
+b=98 i=1 class unit     N=41 S=3810 Q=80 excess=-126 Qdef=-2 Q3def=0
+b=98 i=1 class e2 m=1+  N=41 S=3812 Q=88 excess=-124 Qdef=6 Q3def=2
+b=98 i=2 ALL N=7622 S=680018 ratio=0.949125 excess=-36450
+b=98 i=2 class unit     N=3810 S=339940 Q=15242 excess=-18200 Qdef=2 Q3def=0
+b=98 i=2 class e2 m=1   N=1906 S=170080 Q=7626 excess=-9084 Qdef=2 Q3def=-14
+b=98 i=2 class e2 m=2+  N=1906 S=169998 Q=7622 excess=-9166 Qdef=-2 Q3def=-14
+b=98 i=3 ALL N=680018 S=58095415 ratio=0.928611 excess=-4466241
+b=98 i=3 class unit     N=339940 S=29040939 Q=2039326 excess=-2233541 Qdef=-314 Q3def=0
+b=98 i=3 class e2 m=1   N=170080 S=14531508 Q=1020772 excess=-1115852 Qdef=292 Q3def=-572
+b=98 i=3 class e2 m=2   N=84999 S=7261484 Q=510072 excess=-558424 Qdef=78 Q3def=-86
+b=98 i=3 class e2 m=3+  N=84999 S=7261484 Q=510072 excess=-558424 Qdef=78 Q3def=-86
+done b=98 K=4

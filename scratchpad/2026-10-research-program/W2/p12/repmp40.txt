@@ -1,0 +1,38 @@
+  it 1: work 224, tau = 1876.7737, exact max psi = 3.017399e+06, violated 4226, box used False, 5s
+     max dual violation on working set: 1.0352e-194
+  it 2: work 374, tau = 6112.098, exact max psi = 1.929528e+06, violated 2904, box used False, 13s
+     max dual violation on working set: 4.856e-198
+  it 3: work 524, tau = 61296.39, exact max psi = 1.027769e+06, violated 4437, box used False, 22s
+     max dual violation on working set: 1.5687e-198
+  it 4: work 674, tau = 85851.42, exact max psi = 1.197434e+06, violated 2065, box used False, 33s
+     max dual violation on working set: 1.6025e-198
+  it 5: work 824, tau = 88311.045, exact max psi = 2.073876e+05, violated 1317, box used False, 46s
+     max dual violation on working set: 2.8945e-199
+  it 6: work 974, tau = 102381.89, exact max psi = 1.667482e+05, violated 6, box used False, 59s
+     max dual violation on working set: 1.5129e-197
+  it 7: work 980, tau = 102466.83, exact max psi = 1.221703e+05, violated 2, box used False, 72s
+     max dual violation on working set: 2.8979e-198
+  it 8: work 982, tau = 102467.14, exact max psi = 1.057511e+05, violated 1, box used False, 84s
+     max dual violation on working set: 4.9276e-197
+  it 9: work 983, tau = 102467.14, exact max psi = 1.024671e+05, violated 0, box used False, 97s
+     max dual violation on working set: 1.4857e-197
+b=40 D=14: family optimum tau ~ 102467.1415; EXACT: reproduction True, max_c psi = 1.02467142e+05 (attained at 20.20; psi(pand) = 1.02467142e+05); CERTIFIED M(b,D) >= 9.759226e-06 (ln/b = -0.2884); 97s
+  it 1: work 200, tau = 6894.3478, exact max psi = 2.060207e+08, violated 9584, box used False, 3s
+     max dual violation on working set: 9.8696e-195
+  it 2: work 350, tau = 70571.15, exact max psi = 9.218659e+06, violated 7704, box used False, 8s
+     max dual violation on working set: 2.7477e-198
+  it 3: work 500, tau = 275515.91, exact max psi = 1.059636e+07, violated 4556, box used False, 14s
+     max dual violation on working set: 5.9399e-199
+  it 4: work 650, tau = 527494.92, exact max psi = 6.354659e+06, violated 1988, box used False, 21s
+     max dual violation on working set: 1.0865e-197
+  it 5: work 800, tau = 738871.97, exact max psi = 2.629341e+06, violated 819, box used False, 29s
+     max dual violation on working set: 1.5233e-198
+  it 6: work 950, tau = 824350.55, exact max psi = 1.532305e+06, violated 331, box used False, 39s
+     max dual violation on working set: 5.2085e-197
+  it 7: work 1100, tau = 825710.85, exact max psi = 1.011938e+06, violated 2, box used False, 50s
+     max dual violation on working set: 4.5257e-198
+  it 8: work 1102, tau = 825726.02, exact max psi = 8.567644e+05, violated 1, box used False, 60s
+     max dual violation on working set: 2.9236e-197
+  it 9: work 1103, tau = 825726.09, exact max psi = 8.257261e+05, violated 0, box used False, 71s
+     max dual violation on working set: 3.7263e-197
+b=40 D=17: family optimum tau ~ 825726.0926; EXACT: reproduction True, max_c psi = 8.25726093e+05 (attained at 10.10.10.10; psi(pand) = 8.25726093e+05); CERTIFIED M(b,D) >= 1.211055e-06 (ln/b = -0.3406); 71s

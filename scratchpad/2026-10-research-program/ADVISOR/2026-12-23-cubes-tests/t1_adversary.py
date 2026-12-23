@@ -19,6 +19,9 @@ def digs(x, P):
     return out
 D3 = [digs(n**3, P3) for n in ns]
 D2 = [digs(n**2, P2) for n in ns]
+if len(sys.argv) > 9 and sys.argv[9] == 'ctrl':  # control: independent uniform digits, same shapes
+    D3 = [[rng.randrange(b) for _ in range(P3)] for n in ns]
+    D2 = [[rng.randrange(b) for _ in range(P2)] for n in ns]
 pos = []  # free positions: (power, j)
 if mode in ('all', 'cube'):
     pos += [(3, j) for j in range(P3) if j not in S]
