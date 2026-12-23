@@ -1,5 +1,39 @@
 # Notes of builder A, round 6 (newest leg first)
 
+## FOR BUILDER B (2026-12-23 17:44 UTC; guard `1 ≤ e.1.cap D →` added 17:50 UTC by the director's decision): the exact Lean text of `Ledger69'` (in `src/R6Final.lean`, namespace `F12S.R6`)
+
+```lean
+/-- the ledger: what the evaluator and the generator must deliver (the frozen four fields plus `lines_cover`) -/
+structure Ledger69' (rows : List (Row × List (ℕ × ℤ))) (lines : List Line4) (leaves : List Leaf) : Prop where
+  rows_ok : ∀ e ∈ rows, e.1.OK e.2
+  complete : Complete rows
+  lines_ok : ∀ l ∈ lines, l.OK
+  cover : Cover leaves
+  lines_cover : ∀ e ∈ rows, ∀ D ∈ e.2, 1 ≤ e.1.cap D → ∃ N : ℕ, 1 ≤ N ∧ D = (1, -(N : ℤ)) ∧ ∀ r : ℕ, 1 ≤ r → r ≤ e.1.cap D →
+    (∃ l ∈ lines, l.g = e.1.g ∧ l.d = e.1.d ∧ l.Q = e.1.Q ∧ l.t = e.1.t ∧ l.N = N ∧ l.r = r) ∨
+    (e.1.g = 4 ∧ (e.1.Q = 3 ∨ e.1.Q = 4) ∧ e.1.t = 2 * e.1.Q ∧ N = 1 ∧ r ≤ 2) ∨
+    (e.1.g = 4 ∧ e.1.d = 4 ∧ e.1.Q = 4 ∧ e.1.t = 8)
+```
+
+`lines_cover` is about the lists only (naturals, integers, list membership): no real number, nothing about m or x.
+`rN ≥ 1` is NOT asked of the data: J3 gets `1 ≤ rN Z R 1 (−N)` from `rN_pos` (`R6Split`, Z > 0).
+
+**Third disjunct (A8) — a finding, not a weakening:** the input (g, d, Q, t) = (4, 4, 4, 8) is in `InTable`
+(row (4,4): step 2, bound 10 at Q = 4), outside the eleven, the residuals and the divisibility exclusion, so
+`Complete` demands a row for it; its direction (1, −1) satisfies L³t² = g·N³·Q² (64 = 64), so `Row.elim` must list
+it as a survivor (in the generated data with cap 6: r = 1, 2 are diagonal pairs, r = 3–6 fall under this disjunct). PG §4 does NOT retest it: it excludes the whole input by parity (A8 `no_4_4_4_8`), and
+the §5 diagonal handles only r ≤ 2. Without the third disjunct, `lines_cover` would fail on the generated data for
+r = 3, 4 of that row. J3 discharges the disjunct with A8.
+
+**Check against the written proof (PG §§3–5):**
+1. Every survivor has the form (1, −N): PG §3 "we need n = −N and exact equality", §4 "We have L = 1 in every
+   case" (table: N = 3 for (3,3,1,9), N = 1 otherwise), so `D = (1, −N)` with `N ≥ 1`.
+2. The retests are exactly the pairs (survivor, 1 ≤ r ≤ cap) except r ≤ 2 on the g = 4 diagonals (§4 table caps
+   3, 9, 9, 4, 2, 1 = 28 pairs; "remaining r = 1, 2" on (4,4,3,6), (4,8,3,6), (4,8,4,8) = 6; 28 − 6 = 22 retests,
+   as the design counts); those six are the second disjunct (g = 4, Q ∈ {3, 4}, t = 2Q, N = 1, r ≤ 2), which
+   is the hypothesis set of I1 `diag_h` (u = ±2Q, r(1, −1) ≤ 2).
+3. The input (4,4,4,8) is not in the §4 table because §4's first paragraph excludes it (A8): third disjunct.
+
 ## FLAG (2026-12-23 17:05 UTC), for leg 15: J3 `c12_69_of_ledger` is NOT provable from `Ledger69` as frozen
 
 `Ledger69 rows lines leaves` never links `lines` to the rows' survivors: `lines_ok` only says every listed `Line4`
@@ -16,7 +50,39 @@ needs. Proposed added field (name `lines_cover`, decidable over the generated li
 (to be adjusted to the exact §5 hand-over of builder C's `cover_sound`). Until decided, leg 15 proves J3 as
 `c12_69_of_ledger'` from `Ledger69'` = `Ledger69` plus this field.
 
-## Leg 11 (`R6Line`: H1 `fixed_line`): IN PROGRESS (started 17:16 UTC)
+## Leg 15 (`R6Final`): IN PROGRESS (started 17:40 UTC)
+
+## Leg 11 (`R6Line`: H1): DONE (2026-12-23 17:37 UTC)
+
+**Proposed change (leg 11), H1 `fixed_line`:** not provable as frozen; proved as `fixed_line'` = frozen statement
+plus `(hu : u ≠ 0) (hN : 1 ≤ l.N) (hbS : (l.b₀ : ℝ) < l.S)` (header checked by script). Reasons:
+- `u ≠ 0`: `e ∣ e₊` (A2 `e_bounds`, needed for `Z ≥ M/e₊` in the off-line bound) assumes it; `t = 0` is not excluded.
+- `1 ≤ N`: the second lower bound is T5 for the line `n = −N`, which needs `n ≠ 0`; with N = 0 the frozen
+  `lower2` becomes `w` (division by 0) and is not implied.
+- `b₀ < S` (i.e. `s > 0`): on the line the cost `ρ ≤ S + [α − s]₊` is charged as `S + α`, which needs `s ≥ 0`;
+  `Line4.OK` contains `l.b₀ < l.S`, so the checker already tests it.
+All three are available where H1 is used (J3: `u ≠ 0` from `Field69`, `N ≥ 1` from a box survivor, `b₀ < S` from
+`Line4.OK`).
+
+| file | lines | sha256 | exit | wall | peak |
+|---|---:|---|---:|---:|---:|
+| `src/R6Line.lean` (imports `R6Split`, `R6LedgerDefs`) | 738 | `1d36cbb2e1910be414aab5e5da2f41238b82b4349cd802e9ea9565474b448d81` | 0 | 36.8 s | 6753 MB |
+| `src/R6CheckFixedLine.lean` | 7 | `b0b89088722332cc1384492429545557507a39d814bb736455d8b27b10e48547` | 0 | 4.2 s | 6520 MB |
+
+(Check file named `R6CheckFixedLine`: `R6CheckLine` is builder B's checker module.) Axioms of `fixed_line'` and
+`master_gen`: `[propext, Classical.choice, Quot.sound]`.
+
+Proof: `master_gen` = the body of C1 for a GIVEN `R` (copied from `R6Master`, which is not modified), exposing
+`HasSum F 0` for the tent-averaged modes and `‖F_ij‖ ≤ wt·ρ`. Lower bound 1: `master_abstract`, then per mode
+ρ ≤ S + [α − s]₊; on the line `k(1, −N)` α = √(gcd(|k|, r)/r) exactly (`on_alpha`, A6) and the line part sums to
+`2Σ_k …` (`line_B2_sum`); off the line A5 gives α ≤ √(e₊r|j|/M) + √(e₊rN|i|/M) (`off_alpha`). Lower bound 2: the
+modes with `j + N·i = 0` sum to `∫₀¹ U(V + u)·P(Y + Nu) du` (`line_hasSum`: T1 product series integrated termwise by
+`intervalIntegral.hasSum_integral_of_dominated_convergence`, `∫₀¹ e(a + ku) = [k = 0]e(a)`), which is ≥ lower2 by
+T5 (`proj_lower`, substitution u ↦ 1 − u, n = −N); the off-line rest is bounded as for lower 1.
+
+Exported helpers: `master_gen`, `base_eq`, `ee_integral`, `line_hasSum`, `re_le_of_hasSum`, `sqrt_add_le'`,
+`off_alpha`, `on_alpha`, `max_split_half`, `sqrt_abs_nonneg_fun`, `proj_lower`, `coef_abs_le_one`, `line_B2_sum`.
+
 
 ## Leg 9 (`R6Row`: J1): DONE (2026-12-23 17:15 UTC)
 

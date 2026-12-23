@@ -1,32 +1,39 @@
 # P15: the exterior with repeated labels (conjecture 1 beyond H1)
 
+*Refereed once on 2026-12-23 (`EX/REFEREE-P15.md`); repairs R1 to R8 applied at 2026-12-23 17:25 UTC.*
+
 Written 2026-12-23 17:10 UTC by the author of C1.3 (`EX/C1-CONDITIONAL.md`), alone, as assignment P15. Labels: **[P]** proved
 here (proof given), **[V]** verified by computation (script, command, output), **[R]** read (source and place), **[J]** my
-judgement. "Paper" = the read-only clone `2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md` (zeolite311/Nice3-proof
+judgement. "Paper" = the read-only clone, `paper/Conjecture_3.md` of a local clone of `github.com/zeolite311/Nice3-proof` (zeolite311/Nice3-proof
 @ 389b0ab), cited by line. C1.3 = `EX/C1-CONDITIONAL.md` as repaired; H8, H10, H27 = `EX/H3-SECTION8.md`, `EX/H3-SECTION10.md`,
 `EX/H3-CALLED.md`. Files of this assignment: `EX/p15/`.
 
 ## Outcome
 
-**Theorem P15 [P, conditional].** Let b → ∞ through ℬ = {2^k : k ≥ 3, 4 ∤ k}. Assume:
-- H1 (C1.3 §3, any fixed K > 1 + 2.2 ln 2) and H2;
-- H3⁺: H3, i.e. the paper's §8 (1), (3a), §10 (2e), (3e) and §17 (3)–(6), together with three further statements of the same
-  paper: §4 (2) (line 206), §8 (3) and (6) (lines 631, 662), and §10 (1), (1t) (lines 826, 845). H8 and H10 read all of
-  these line by line and found them correct; H10's repair R1 is to (1)'s smoothing step;
-- one further estimate, **EXT′** (§1 below): an aggregated upper bound, by a constant, for the roots whose exterior has one
-  or two repeated labels in the pair pattern of a level-one word, together with their atypical-alphabet part.
+**Theorem P15 [P, conditional].** Let b → ∞ through ℬ = {2^k : k ≥ 3, 4 ∤ k}, the pinned family. Assume:
+- H1 (C1.3 §3) with any fixed K > 1 + 2.2 ln 2, and H2;
+- H3⁺ = H3 + §4 (1)–(2) + §10 (1), (1t), as written in the paper. H3 is §8 (1), (3a), §10 (2e), (3e) and §17 (3)–(6);
+  §4 (1)–(2) are lines 201 and 206, §10 (1), (1t) are lines 826 and 845. These are statements of a written outside proof,
+  each read once by this program and not machine-checked:
+  - §4 (1)–(2): §4's own steps re-derived by H8, the estimates §4 calls (§2's mixing, §3's offset energy, §4.2) by H27;
+  - §10 (1), (1t): re-derived by H10, with H10's repair R1 to (1)'s smoothing step.
+- **EXT′** (§1, with its quantifiers), with constants satisfying **C₁·64/125 + C₂·256/625 < 96/25**. EXT′ is an aggregated
+  upper bound for the level-one-pattern exteriors with one or two repeated labels (the pairs 𝒫_r of §1), together with their
+  atypical-alphabet part (the Λ_b term of §1).
 
-Then conj1 holds as pinned: there is B with Q₁(b) ≤ (b/2)(b/2 − 1)·Q₀(b) for every b ∈ ℬ with b ≥ B. More precisely,
-Q₁ ≤ (4/25 + C₁κ₁ + C₂κ₂ + o(1))·M₁ and Q₀ ≥ (1 − o(1))·M₀. Here κ₁ → 64/125 and κ₂ → 256/625, and conj1 follows as soon
-as C₁κ₁ + C₂κ₂ < 96/25; with C₁ = C₂ = C this means C < 25/6. B depends on the (ineffective) thresholds of H1, H2, H3⁺ and on
-the o(1) of EXT′; it is not computed.
+Then Q₁(b) ≤ (b/2)(b/2 − 1)·Q₀(b) for all sufficiently large b ∈ ℬ, which is conj1 as pinned. The threshold is ineffective.
+More precisely, Q₁ ≤ (4/25 + C₁κ₁ + C₂κ₂ + o(1))·M₁ and Q₀ ≥ (1 − o(1))·M₀, with κ₁ → 64/125 and κ₂ → 256/625; with
+C₁ = C₂ = C the condition is C < 25/6. The threshold depends on those of H1, H2 and the paper's statements (for the chosen G),
+on EXT′'s o(1) and margin, on the convergence of κ_r, and on Theorem H4's requirement c(ε₁/8)·b ≫ b log log b/log b. It is not
+computed.
 
 **What changed against C1.3's Theorem C.**
-- H4 is now **proved** from §4 (2) and §8 (3), (6) (§2): in fact Pr(bias(D) > ε | X) ≤ e^(−(c(ε)+o(1))b).
-- EXT-b is **proved** from §10 (1), (1t) (§3).
+- H4 is now **proved** from the paper's §4 (1)–(2) and §8 (1), at the reading depth stated above (§2): in fact
+  Pr(bias(D) > ε | X) ≤ e^(−(c(ε)+o(1))b).
+- EXT-b is **proved** from §10 (1), (1t), at H10's reading depth (§3).
 - EXT-a and EXT-c are replaced by one aggregated inequality per r, EXT′, upper bounds only.
-- EXT′ follows from a single counting statement, EXT-a⁺ (§4) [P]. EXT-a⁺ is the paper's §4 (1)–(2) and §8 (1a) for
-  exteriors with r ≤ 2 prescribed doubled labels. Whether the paper's method gives it is **open**: §5 marks each step,
+- EXT′ follows from a single counting statement, EXT-a⁺ (§4) [P]. EXT-a⁺ is an analogue of the paper's §4 (1)–(2) and §8 (1a)
+  for exteriors with r ≤ 2 prescribed doubled labels; its case r = 0 is proved (§4). Whether the paper's method gives it is **open**: §5 marks each step,
   and the decisive steps (§§2–4's transfers) are not re-proved here.
 
 **As a consequence, under H1–H3⁺ alone [P]:** Q₀ = (1 + o(1))·M₀, and the level-one roots with distinct exterior number at
@@ -54,11 +61,15 @@ about bases outside ℬ. It says nothing about any particular base, and it gives
   - 𝒫₂ = {(R, A) = ({2a, 2c + 1}, {2a + 1, 2c}) : a ≠ c};
   - 𝒫₁ = {({2a}, {2a + 1, 2c}), ({2c + 1}, {2c, 2a + 1}) : a ≠ c}.
 
-  EXT′ asks for one inequality per r, an upper bound for the sum over 𝒫_r and no more:
+  EXT′, with its quantifiers: there are constants C₁, C₂ ≥ 0 with C₁·64/125 + C₂·256/625 < 96/25 such that, for r = 1, 2,
 
-      Σ_((R,A)∈𝒫_r) [ Pr(X^R ∩ {A ⊆ D}) + Λ_b·Pr(X^R ∩ {A ⊆ D} ∩ {bias(D) > ε₁/8}) ]  ≤  (C_r + o(1))·Σ_((R,A)∈𝒫_r) ν(R, A).
+      limsup_(b→∞, b∈ℬ)  LHS_r(b) / Σ_((R,A)∈𝒫_r) ν(R, A)  ≤  C_r,
+      LHS_r(b) := Σ_((R,A)∈𝒫_r) [ Pr(X^R ∩ {A ⊆ D}) + Λ_b·Pr(X^R ∩ {A ⊆ D} ∩ {bias(D) > ε₁/8}) ].
 
-  It is used with 4/25 + C₁κ₁ + C₂κ₂ < 4.
+  Here n is uniform on A_b, D is the set of L + r labels absent from the exterior, and ε₁ = ε₀(10⁸, 1/40) is H2's constant.
+  Because ε₁ is defined only through H2, EXT′ as written depends on H2's constant. The form "for every fixed ε > 0" in
+  place of ε₁/8 is stronger and free of H2. Use in step 6′: (b + Λ_b)/(b − 1) ≤ Λ_b for b ≥ 3, so step 6′'s bracket is
+  ≤ (b − 1)(1 + o(1))·LHS_r [P, REFEREE-P15 §6].
 - **EXT-b**, in the upper-bound direction for (2e) and as stated for (3e). This is now proved (§3).
 
 Where each part enters is C1.3 §3, step 6′. The count clause replaces §8 (1) and the atypical clause replaces H4, both
@@ -68,6 +79,9 @@ C₁ = C₂ = C_X [P, sum the inequalities over 𝒫_r]. The converse is not cla
 **Constants [P, V].**
 - κ₀ = L²/(m(m − 1)), κ₁ = 4(n_e)₂L/(b)₃ and κ₂ = (n_e)₄/(b)₄, with n_e = b − L.
 - Their limits are 4/25, 64/125 and 256/625; the threshold (4 − κ₀)/(κ₁ + κ₂) → 25/6.
+- κ₁ → 0.512 against the exact model share f₁ → 0.4608: the bound counts the case "both copies of the other doubled label in
+  the middle" with weight 1 instead of 1/2 (#arr(Z) ≤ L!), so κ₁/f₁ → 2/(1 + q) = 10/9 with q = 4/5 (REFEREE-P15 §5). κ₂ = f₂
+  exactly.
 - `EX/p15/verify.py` (3), output `verify.out`: the threshold is 4.1426 at b = 2^5, 4.1654 at 2^10, and 4.16667 at 2^20
   and 2^40.
 - In the uniform model C₁ = C₂ = 1, so the bound would be (4/25 + 576/625)·M₁ = 1.0816·M₁: a margin factor of 3.70 under
@@ -80,19 +94,20 @@ Pr(bias(D) > ε | X) ≤ exp(−(c(ε) + o(1))·b) with c(ε) = min(ε²/8, λ�
 which is H4 and hence H4′.
 
 *Inputs [R].*
-- **§4 (2):** on the event J (distinctness of the m = b − L − t_s − 2g tested exterior positions; the paper's line 199), the
+- **§4 (1)–(2):** §4 (1)'s first assertion is Pr(J) = (1 + O(b^(−1/9)))·(b)_m/b^m (line 201). §4 (2): on the event J (distinctness of the m = b − L − t_s − 2g tested exterior positions; the paper's line 199), the
   unused set D₀ of size d = L + t_s + 2g satisfies Pr(W ⊆ D₀ | J) ≤ C′·(d)_w/(b)_w uniformly in |W| = w ≤ b/20. This holds
   on any class or union of classes modulo b − 1, so on A_b (line 186). H8 checked that C′ depends only on the fixed T, H
   (H8 §3).
-- **§8 (3) and (6):** Pr(X) = p_c·Pr(X₁) + O(e^(−7b)) and Pr(X₁) = p_s·Pr(J)(1 + O(b^(−2))) + O(e^(−7b)), with
-  p_c = (L + 2g)_(2g)/b^(2g) and p_s = (d)_(t_s)/b^(t_s), t_s = 2(g − v), g = ⌈Gb/log b⌉ for the paper's fixed G (lines
-  631, 662).
-- **§8 (1):** Pr(X) ≥ e^(−0.48b) for large b (H8, §8.3).
+- **§8 (1):** Pr(X) = (1 + O(b^(−1/9)))·(b)_(b−L)/b^(b−L) ≥ e^(−0.48b) for large b (H8, §8.3).
+- Notation: t_s = 2(g − v), g = ⌈Gb/log b⌉ for the paper's fixed G, d = b − m = L + t_s + 2g.
+
+(Repair R2, applied: the first draft used §8 (3), (6) for step 1; §4 (1) with §8 (1) gives the same bound directly, so H3⁺
+no longer contains §8 (3), (6).)
 
 *Proof.*
-1. **J has polynomially larger mass than X, up to e^(O(b/log b)).** By §8 (3), (6) and Pr(X) ≥ e^(−0.48b),
-   Pr(J) ≤ 2·Pr(X)/(p_s p_c) for large b. Since (d)_(t_s) ≥ (d − t_s)^(t_s) ≥ L^(t_s), (L + 2g)_(2g) ≥ L^(2g) and L/b ≥ 1/6,
-   this gives Pr(J) ≤ 2·6^(t_s+2g)·Pr(X) = e^(O(Gb/log b))·Pr(X).
+1. **J has larger mass than X by at most e^(O(b/log b)).** By §4 (1) and §8 (1), for large b,
+   Pr(J)/Pr(X) ≤ 2·[(b)_m/b^m]/[(b)_(b−L)/b^(b−L)] = 2·b^k/(d)_k with k := d − L = t_s + 2g, since (b)_(b−L) = (b)_m·(d)_k.
+   As (d)_k ≥ L^k and b/L ≤ 5, Pr(J) ≤ 2·5^k·Pr(X) = e^(O(Gb/log b))·Pr(X).
 2. **Exponential moments on J.** Let f: [b] → [−1, 1] have mean f̄ over [b], put h = 1 + f ≥ 0, and fix
    0 < λ ≤ λ₀ := 1/(240e). The identity exp(λΣ_(x∈D₀) h(x)) = Σ_(W⊆D₀) ∏_(x∈W)(e^(λh(x)) − 1) has nonnegative
    coefficients, so
@@ -123,7 +138,7 @@ instead of at C√(log b/b). The difference is that §4 (2) gives inclusion boun
 whereas (1a) gives them only for |W| ≤ b^(1−δ). C1.3 had considered (1a) alone (C1.3 §3, "What the paper gives") and
 missed §4 (2): that judgement in C1.3 is withdrawn here.
 
-**Corollary [P].** C1.3's Theorem B holds without H4: under H1–H3⁺, Q₀ = (1 + o(1))·M₀ and
+**Corollary [P].** C1.3's Theorem B holds without H4: under H1, H2 and H3⁺, Q₀ = (1 + o(1))·M₀ and
 Q₁^(0) ≤ (1 + o(1))·(L²/(m(m − 1)))·M₁ ≤ (4/25 + o(1))·M₁. (C1.3's proof with H4 supplied by Theorem H4.)
 
 ## 3. EXT-b is a consequence of §10 (1), (1t) [P]
@@ -160,13 +175,21 @@ P with multisets in place of sets.
 
 ## 4. What remains, and one sufficient statement
 
-**EXT-a⁺ (open).** There are constants C_* and C_X such that, uniformly in r ∈ {1, 2}, R with |R| = r, and W ⊆ [b] ∖ R with
-|W| ≤ b/20:
-- Pr(X^R ∩ {W ⊆ D}) ≤ C_*·ν(R, W);
+**EXT-a⁺ (open for r = 1, 2).** There is a constant C_X such that, uniformly in r ∈ {1, 2}, R with |R| = r, and W ⊆ [b] ∖ R
+with |W| ≤ b/20 + 2:
+- Pr(X^R ∩ {W ⊆ D}) ≤ e^(o(b))·ν(R, W), the e^(o(b)) uniform in R and W;
 - Pr(X^R ∩ {W ⊆ D}) ≤ (C_X + o(1))·ν(R, W) when |W| ≤ 2.
 
-This is the paper's §4 (1)–(2) and §8 (1a) (which hold for R = ∅, with constant 1 + o(1) for bounded |W| [R, H8 §3]),
-asked for exteriors with r ≤ 2 prescribed doubled labels.
+(Repair R6: the range b/20 + 2 is what the proof below uses, since it applies the first clause to A ∪ W. Alternatively cut
+the expansion at b/20 − 2 and take λ₀ = 1/(252e).)
+
+**The case r = 0 [P] (repair R7; the first draft's sentence "which hold for R = ∅, with constant 1 + o(1)" was wrong at linear
+list size).** For R = ∅ the paper gives inclusion on X, Pr(W ⊆ D | X) ≤ C_δ(L)_u/(b)_u, only for |W| ≤ b^(1−δ) ((1a), line
+674), and its constant is C_δ = C′ + o(1), not 1 + o(1) (H8 §3). [J: that the constant tends to 1 for bounded u follows from
+line 250, but neither the paper nor H8 states it.] At linear |W| the paper gives inclusion on J, not on X. With e^(o(b)) in
+place of a constant, the first clause does hold for R = ∅, from §4 (1)–(2) and §8 (1):
+Pr(X ∩ {W ⊆ D}) ≤ Pr(J ∩ {W ⊆ D₀}) ≤ 2C′(b − w)_m/b^m, while ν(∅, W) = (b − w)_m/b^m·(b − w − m)_k/b^k ≥ (b − w)_m/b^m·(0.14)^k
+with k = O(b/log b), so the ratio is e^(O(b/log b)) (REFEREE-P15 §6). The second clause for R = ∅ is (1a) with constant C_δ.
 
 **Proposition [P].** EXT-a⁺ ⇒ EXT′ with C₁ = C₂ = C_X.
 
@@ -174,12 +197,15 @@ asked for exteriors with r ≤ 2 prescribed doubled labels.
 - **Count clause.** This is EXT-a⁺ with W = A, summed over 𝒫_r.
 - **Atypical clause.** Fix (R, A) and let E := X^R ∩ {A ⊆ D}. Run §2's steps 2–3 on E in place of J, expanding
   exp(λΣ_(D∖A) h):
-  - For |W| ≤ b/20 the coefficients are bounded by C_*·ν(R, A ∪ W) = C_*·ν(R, A)·Pr(W ⊆ U′), with U′ a uniform
-    (L + r − 2)-subset of [b] ∖ (R ∪ A). Under the uniform model, given X^R ∩ {A ⊆ D}, D ∖ A is exactly such a subset [P].
-  - For |W| > b/20, Pr(E ∩ {W ⊆ D}) ≤ Pr(E) ≤ C_*·ν(R, A), and the tail is as in §2.
+  - For |W| ≤ b/20 (so |A ∪ W| ≤ b/20 + 2) the coefficients are bounded by e^(o(b))·ν(R, A ∪ W) =
+    e^(o(b))·ν(R, A)·Pr(W ⊆ U′), with U′ a uniform (L + r − 2)-subset of [b] ∖ (R ∪ A). Under the uniform model, given
+    X^R ∩ {A ⊆ D}, D ∖ A is exactly such a subset [P].
+  - Centring: the mean of e(h·/b) over [b] ∖ (R ∪ A) is O(1/b), not 0; this shifts the threshold by O(1/b) and is absorbed.
+  - For |W| > b/20, Pr(E ∩ {W ⊆ D}) ≤ Pr(E) ≤ e^(o(b))·ν(R, A), and the tail is as in §2.
 
-  This gives Pr(E ∩ {bias(D) > ε}) ≤ 4b(C_* + 2)·e^(−c(ε)b + o(b))·ν(R, A), the shift by the two labels of A costing
-  e^(4λ) = O(1). Multiplied by Λ_b = e^(o(b)) this is o(ν(R, A)). Summing over 𝒫_r finishes the proof. □
+  This gives Pr(E ∩ {bias(D) > ε}) ≤ 4b·e^(−c(ε)b + o(b))·ν(R, A), the shift by the two labels of A costing
+  e^(4λ) = O(1). Multiplied by Λ_b = e^(o(b)) this is o(ν(R, A)). The proof uses the first clause's constant only multiplied
+  by e^(−c(ε)b), which is why e^(o(b)) suffices. Summing over 𝒫_r finishes the proof. □
 
 Hence, with §§2–3: **H1 + H2 + H3⁺ + EXT-a⁺ (C_X < 25/6) ⇒ conj1** [P], via Theorem C of C1.3 with H4 and EXT-b proved.
 
@@ -192,20 +218,21 @@ The step 3 identity for 1_(X^R_D) (C1.3, proof of Theorem C, point (1)) and Lemm
 
 ## 5. The paper's count, step by step, for an exterior with at most two doubled labels
 
-Marks: **unchanged**; **explicit factor** (changes by a stated factor or a stated identity, proved here); **open** (needs a
-re-proof not done here; the reason is given). "Read" columns follow H8 / H10 / H27.
+Marks: **unchanged**; **explicit factor** (changes by a stated factor or a stated identity, proved here); **expected explicit
+factor, sketch** [J] (a one-line reason, no written proof; repair R3); **open** (needs a re-proof not done here; the reason is
+given). Theorem P15 uses none of the [J] rows; they bear only on the open route to EXT-a⁺. "Read" columns follow H8 / H10 / H27.
 
 | step (paper) | what it does | mark for X^R | why |
 |---|---|---|---|
 | §10 (1), (1t) | end comparison for any bounded test A(x)Z(n)F | **unchanged** | test-agnostic (H10) |
 | §10 (2e), (3e) | passage to tests of (D, ends) on X | **explicit factor** b^(O(1)) [P, §3] | multisets instead of sets in the outside enumeration |
 | §7 (1) | cube-window comparison, full joint test | **unchanged** | no Fourier condition on the test (H8 §8.1) |
-| §8.1 (3) | Pr(X) = p_c Pr(X₁) | **explicit factor** [P] | outside multisets b^(O(1))4^b; ΠF is the iid-uniform completion of the two g-windows given the rest, an exact falling-factorial expression for each placement of the doubled copies (chain rule for iid digits) |
+| §8.1 (3) | Pr(X) = p_c Pr(X₁) | **expected explicit factor, sketch** [J] | outside multisets b^(O(1))4^b; ΠF is the iid-uniform completion of the two g-windows given the rest. When R-copies may sit in the windows, Pr(X^R) becomes a sum of ≤ 3^r terms p_c(s)·Pr(X₁^(R,s)), each with its own rest event needing its own count (REFEREE-P15 §4) |
 | §6 (1) | central-square comparison, any F with \|F\| ≤ 1, \|ΠF\| ≤ 2 | **unchanged** | test-agnostic (H8, H27 item 5) |
-| §8.2 (4) | projection identity of the square window | **explicit factor** [P] | with a doubled copy in M, the y′ completing the pattern are the arrangements of a multiset; the identity becomes mean·[1 + Σ_θ e(θM)E e(−θM′)] with M′ a uniform arrangement of a multiset with ≤ 2 doubles. Same proof (an identity in the finite test) |
-| §5 (1) / §8.2 (5) | Σ_θ\|E e(θM′)\| small on average | **explicit factor** [P] given the inclusion hypothesis | Lemma M's run reduction (C1.3 §3) carries over: the longest run free of doubled copies has length ≥ (t_s − 4)/5 and its label set is a uniform subset of D, so §5 (1) applies to it with sample-length constant 2(G − 1000)/5. G is chosen larger; §5 allows any large constant (H8 §8.2). Θ is invariant under ×b^s. §5's inclusion hypothesis on J^R is part of EXT-a⁺'s §4-analogue |
-| §8.2 (6), §8.3 | truncation, telescoping | **explicit factor** [P] | Markov as in H8; the telescoping is the chain rule for iid uniform digits, so the product of window factors with the outside model is ν exactly |
-| §8.4 (1a), (2a) | inclusion through the windows | **explicit factor**, given the J^R analogue of §4 (2) | same measures μ_A, with the R-copies fixed |
+| §8.2 (4) | projection identity of the square window | **expected explicit factor, sketch** [J] (the finite identity extends; not written out) | with a doubled copy in M, the y′ completing the pattern are the arrangements of a multiset; the identity becomes mean·[1 + Σ_θ e(θM)E e(−θM′)] with M′ a uniform arrangement of a multiset with ≤ 2 doubles. Same proof (an identity in the finite test) |
+| §5 (1) / §8.2 (5) | Σ_θ\|E e(θM′)\| small on average | **expected explicit factor, sketch** [J], given the inclusion hypothesis (open) | Lemma M's run reduction (C1.3 §3) carries over: the longest run free of doubled copies has length ≥ (t_s − 4)/5 and its label set is a uniform subset of D, so §5 (1) applies to it with sample-length constant 2(G − 1000)/5. G is chosen larger; §5 allows any large constant (H8 §8.2). Θ is invariant under ×b^s. §5's inclusion hypothesis on J^R is part of EXT-a⁺'s §4-analogue |
+| §8.2 (6), §8.3 | truncation, telescoping | **expected explicit factor, sketch** [J] | Markov as in H8; the telescoping is the chain rule for iid uniform digits, so the product of window factors with the outside model is ν exactly |
+| §8.4 (1a), (2a) | inclusion through the windows | **expected explicit factor, sketch** [J], given the J^R analogue of §4 (2) | same measures μ_A, with the R-copies fixed |
 | §8.5 (3a) and H4 | bias of D | **proved** at a fixed ε for R = ∅ [P, §2]; for R ≠ ∅ given EXT-a⁺ [P, §4] | |
 | §4 (1), (2) | joint transfer of low and high inventories, lists ≤ b/20 | **open** | it rests on §§2–3, whose step tests are distinctness tests made into products by random signs |
 | §3 step (offsets → surviving lists) | equidistribution of the next m-digit block for any [0, 1] test (line 160) | **unchanged** | test-agnostic [R, H27 item 2] |
@@ -234,8 +261,8 @@ falling-factorial factor for each s].
 [V] `EX/p15/verify.py` (2): exhaustive over all words and all sign vectors for (b, |o|, |w|, R) = (4, 2, 2, {0}),
 (4, 3, 2, {1}), (5, 2, 3, {0, 3}), (5, 3, 3, {2}): 65,840 cases, 0 mismatches.
 
-**Where exactly the method stops [J].** §5's chain of extensions, from the comparisons of §§6, 7, 10 through §8's
-projection and the H4 argument, all go through, with factors proved here. The one place not done is the pattern version
+**Where exactly the method stops [J].** In §5's chain, the comparisons of §§6, 7, 10, EXT-b and the H4 argument go through
+with proofs here; §8's window steps for patterns are sketches (the [J] rows). The one place not done is the pattern version
 of the transfers §§2–4, which carry the whole outside count. The sign identity above removes the obvious obstruction
 (distinctness was made into a product by signs; prescribed doubles are compatible with that). What is missing is the
 bookkeeping: coupled recursions over where the copies sit, the normalisation by p_d^R, the fixed-depth base case with its
@@ -247,11 +274,11 @@ by a measured leg rate of several hours for a prover plus a referee. It is not a
 - **r = 0 (model share 0.1296)** [P]: under H1–H3⁺, Q₁^(0) ≤ (4/25 + o(1))·M₁ (§2, corollary). Constant 0.16 against the
   model's 0.1296.
 - **r = 1 (model share 0.4608) and r = 2 (0.4096)** [P, conditional on EXT′]: Q₁^(1) ≤ (C₁κ₁ + o(1))·M₁ and
-  Q₁^(2) ≤ (C₂κ₂ + o(1))·M₁ with κ₁ → 0.512 and κ₂ → 0.4096. The 0.512 is above the model's 0.4608 because the weights
-  2^(−k) of doubled middle labels were dropped (C1.3).
-  - Requirement: 0.16 + 0.512·C₁ + 0.4096·C₂ < 4. With C₁ = C₂ = C this is C < 25/6.
+  Q₁^(2) ≤ (C₂κ₂ + o(1))·M₁ with κ₁ → 0.512 and κ₂ → 0.4096. The 0.512 is above the model's 0.4608 by the dropped weight 1/2 of a
+  doubled middle label: the ratio is 10/9 (§1, Constants).
+  - Requirement: C₁·64/125 + C₂·256/625 < 96/25. With C₁ = C₂ = C this is C < 25/6.
   - Margin in the model (C = 1): 1.0816·M₁, a factor of 3.70.
-  - **Not proved: any value of C₁, C₂ under H1–H3⁺ alone.** That is EXT′.
+  - **Not proved: any value of C₁, C₂ under H1, H2, H3⁺ alone.** That is EXT′.
 - **Measured analogues at small bases [V]** (`EX/p15/ext.c`, `ratios.py`, outputs `all_runs.txt`, `ratios.out`). These
   are the empirical counterparts of C₀, C₁, C₂: the true aggregated sums S_r over A_b divided by |A_b| times the model
   sums. S₀ uses #odd·#even pairs on X; S₁ and S₂ are the sums over 𝒫₁ and 𝒫₂ of EXT′'s count clause.
@@ -264,9 +291,12 @@ by a measured leg rate of several hours for a prover plus a referee. It is not a
   | 30 | 34,095,592 | 0.81 | 0.77 | 0.81 | 0.83 (267) | 0.77 (972) | 0.89 (804) |
   | 32 | 150,656,514 | 0.75 | 0.77 | 0.78 | 0.75 (1,409) | 0.75 (4,717) | 0.78 (3,038) |
 
-  X_r is the share of A_b with r doubled exterior labels (others distinct), divided by the uniform model. At every base
-  b ≥ 20 the measured C₁, C₂ lie in 0.63–0.91, nowhere near 25/6. [J] These bases are far from the asymptotic regime
-  (b^(−1/9) = 0.68 at b = 32, H8). The table shows only that repeated-label exteriors are not out of line with distinct ones
+  X_r is the share of A_b with r doubled exterior labels (others distinct), divided by the uniform model. At the even bases
+  22–32 of the table the measured C₁, C₂ lie in 0.63–0.91 (b = 20: 0.91, 0.79). **Only b = 32 lies in the family ℬ; 20, 22,
+  24, 28 and 30 are not prime powers at all**, so the paper's statements do not apply there, and b = 64 is out of reach (the
+  band runs to 64^13). The table is evidence only about small-base counts of the same shape. It is no evidence on the
+  asymptotic constants, and at b = 32 only one base of ℬ. [J] Even b = 32 is far from the asymptotic regime (b^(−1/9) = 0.68
+  there, H8). The table shows only that repeated-label exteriors are not out of line with distinct ones
   where they can be counted. It proves nothing. Q₁ = 0 at every b from 12 to 32 that was run, so the level-one split by r is
   empty there (Q₁ by r: b = 8: (0, 1, 0); b = 10: (0, 1, 0)).
 
@@ -292,25 +322,29 @@ by a measured leg rate of several hours for a prover plus a referee. It is not a
 ## 8. What I did not check
 
 - The paper's §§2–4 were not re-derived for patterns; they are the open part. §§11–16 were not read (not used here).
-- §10 (1), (1t), §4 (2), §8 (3), (6) are used as H8, H10 and H27 read them, not re-read line by line here.
+- §10 (1), (1t) and §4 (1)–(2) are used as H8, H10 and H27 read them, not re-read line by line here.
 - The H1 threshold K: I kept C1.3's K > 1 + 2.2 ln 2 for the upper bounds. Whether Q-ROUTES Proposition K's K > 2.3322
   also serves the upper-bound direction was not checked.
-- The pattern version of §8.2's truncation was argued by the table's mechanism, not written line by line. It is needed only
-  for the open route E* ⇒ EXT-a⁺, not for Theorem P15 as stated.
+- The pattern versions of §8's window steps are sketches ([J] rows of §5), needed only for the open route to EXT-a⁺, not for
+  Theorem P15 as stated.
+- The referee's list of what he did not check (REFEREE-P15 §9): whether the outside Lean development contains §4 (2) or a
+  two-sided §8 (1) for b = 2^k; §§2–3 of the paper and the pattern versions of §§2–4; §10 (1), (1t) themselves (H10's reading
+  used); C1.3's Theorems B and C beyond the places P15 changes (REFEREE-C1H relied on); whether Proposition K's K > 2.3322
+  serves the upper bounds (his judgement: it does, since every D in (B.3) has |D| = L or L + r; not written out); H1 itself.
 
 ## 9. Dead end / open, one paragraph (for `DEAD-ENDS.md` or P15)
 
 **P15 after the first attack (2026-12-23).**
-- H4 is proved: the paper's §4 (2) gives inclusion bounds for lists of linear size on the outside event J, so a Chernoff
+- H4 is proved from the paper's §4 (1)–(2) and §8 (1): §4 (2) gives inclusion bounds for lists of linear size on the outside event J, so a Chernoff
   bound at fixed deviation gives Pr(bias(D) > ε | X) ≤ e^(−c(ε)b). (C1.3 had looked only at (1a), which is limited to
   lists of size b^(1−δ).)
-- EXT-b is proved from §10's comparisons, which are test-agnostic. Every window step of §8 changes only by explicit factors.
-- What remains is one estimate, EXT′: an aggregated upper bound by a constant below 25/6 for level-one-pattern exteriors with
+- EXT-b is proved from §10's comparisons, which are test-agnostic. §8's window steps for patterns are only sketched.
+- What remains is one estimate, EXT′: an aggregated upper bound with C₁·64/125 + C₂·256/625 < 96/25 for level-one-pattern exteriors with
   one or two doubled labels. A sufficient form is EXT-a⁺, the paper's §4 (1)–(2) for exteriors with prescribed doubled labels.
 - The paper's sign identity extends to prescribed doubles (proved). The coupled recursions of §§2–4, the fixed-depth base
   case, and the starting-pair interchange are not re-done.
-- Measured analogues of the constants at b ≤ 32 are 0.63–0.91.
-- Conjecture 1 is still not reduced to H1–H3.
+- Measured analogues of the constants at the even bases 20–32 are 0.63–0.91 (only 32 is in ℬ).
+- Conjecture 1 is still not reduced to H1–H3. The case r = 0 of EXT-a⁺ (with e^(o(b))) is proved.
 
 ## 10. Housekeeping
 

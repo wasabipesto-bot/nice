@@ -405,22 +405,22 @@ theorem line_ok_of_check (sq : List ℕ) (e : Line69) (hs : SideOK e.g e.Q e.t (
     · -- exJ
       have e1 : ((exJBQ e ej : ℚ) : ℝ) = 2 * ((ej : ℝ) / (2 * Dr ^ 4)) +
           4 * ((e.cJ : ℝ) / Dr) * ((pi2 : ℚ) : ℝ) / (64 * (((e.hn : ℚ) / e.hd : ℚ) : ℝ)) := by
-        simp only [exJBQ, DQ, hQ, hDr]; push_cast; field_simp; ring
+        simp only [exJBQ, DQ, hQ, hDr]; push_cast; field_simp; try ring
       rw [e1]
       refine add_le_add (mul_le_mul_of_nonneg_left (le_trans (le_of_eq ?_) hsJ) (by norm_num))
         (tail4_le hhR' (Real.sqrt_nonneg _) hJ)
       apply Finset.sum_congr rfl; intro j _
-      congr 3; ring
+      congr 3; rw [heh]; ring
     · positivity
     · -- exI
       have e1 : ((exIBQ e ei : ℚ) : ℝ) = 2 * ((ei : ℝ) / (2 * Dr ^ 4)) +
           4 * ((e.cI : ℝ) / Dr) * ((pi2 : ℚ) : ℝ) / (64 * (((e.cn : ℚ) / e.cd : ℚ) : ℝ)) := by
-        simp only [exIBQ, DQ, cQ, hDr]; push_cast; field_simp; ring
+        simp only [exIBQ, DQ, cQ, hDr]; push_cast; field_simp; try ring
       rw [e1]
       refine add_le_add (mul_le_mul_of_nonneg_left (le_trans (le_of_eq ?_) hsI) (by norm_num))
         (tail4_le hcR' (Real.sqrt_nonneg _) hI)
       apply Finset.sum_congr rfl; intro j _
-      congr 3; ring
+      congr 3; rw [heh]; ring
     · -- L1
       have e1 : ((L1BQ e l1 : ℚ) : ℝ) = (l1 : ℝ) / Dr ^ 5 +
           2 * (((pi2 : ℚ) : ℝ) * ((pi2 : ℚ) : ℝ)) / (3 * (((e.hn : ℚ) / e.hd : ℚ) : ℝ) *

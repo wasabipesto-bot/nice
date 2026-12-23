@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-23 17:14 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-23 17:53 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -182,19 +182,24 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   b ≥ 7 and 2 ≤ k ≤ L (1.871 from b = 400; 7 ≤ b ≤ 400 by exact rational computation), so #nice ≤ b^L·e^(−c·b + 1.55) for every
   b ≥ 7. *Open:* **Conjecture T:** T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and every i ≥ 1 (hence the exact product with
   first factor T_1(b)); verified with no counterexample at i = 1 for every b ≤ 1450, at i = 2 for every b ≤ 200, and deeper at
-  the bases of TB.3's table. *Proved for two families (TB.4; written, refereed once), the referee's sentences:* "For the bases
-  b = 2q and b = 2q² with q ≥ 5 prime, Conjecture T (T_{i+1}(b) ≤ (b − 2i)·T_i(b)) is proved at the levels i = 1, 2 and 4 (at level 1
-  for b = 2q², 5 ≤ q ≤ 23, with one finite exact count), so that T_3(b) ≤ T_1(b)(b − 2)(b − 4) there, while level 3 and every level
-  i ≥ 5 remain open for these bases. For every other composite base that is not a prime power no level is proved; Conjecture T is
-  verified by exact counts at i = 1, 2, 3 for every b ≤ 200 and at i = 1, 2 for every b ≤ 600, and remains open in general." The
-  sufficient open statement for level 3 of 2q is in `W2/REFEREE-P1T.md`. Also open: the prime-power bound in Lean.
-- **(P2) The tail law: answered for large prime powers.** Section 3 of the outside proof of conjecture 3 (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; written,
-  checked by our referee, not in Lean; `Z3/REFEREE-P2.md`), with a one-line extension of ours (its hypothesis b − 2k ≥ b/10
-  is used only for a bound that holds for all 2k ≤ b), gives T_k(b) = bᵏ·(b)₂ₖ/b²ᵏ·(1 + O(b^(−1/2))) uniformly in
-  1 ≤ k ≤ ⌊b/2⌋ for every prime power b ≥ b₀; hence tail-nice residues exist for every prime b ≥ b₀. Open: an explicit b₀
-  (the constants give ln b₀ in the thousands) and tail-nice residues for every prime 23 ≤ b < b₀ (exact counts show them
-  for b = 5, 7, 11, 13, 17, 19; the ratios at small primes and prime powers are in `AGENDA/probe_out_tree.txt` and `Z3/c/`).
-  (A tail-nice residue is an r mod b^((b−1)/2) whose square and cube end in b − 1 distinct digits.)
+  the bases of TB.3's table. *Proved for two families (TB.4, TB.5; written, each
+  proof checked once, not in Lean):* for b = 2q and b = 2q² (q ≥ 5 prime) Conjecture T holds at the levels i = 1, 2, 3 and 4, so
+  T_k(b) ≤ T₁(b)·∏_{1≤i<k}(b − 2i) for k ≤ 5 there. Level 1 for 2q² uses one finite exact count for 5 ≤ q ≤ 23; level 3 for 2q is a
+  written proof for q ≥ 79 (refereed once) with exact counts for 5 ≤ q ≤ 73, recounted independently to q ≤ 199; level 3 for 2q²
+  is a proof for q ≥ 13 written by the referee and checked once by the author, with exact counts at q = 5, 7, 11. Conjecture T is
+  verified by exact counts at i = 1, 2, 3 for every b ≤ 200 and at i = 1, 2 for every b ≤ 600; it remains open at every level
+  i ≥ 5 for these bases and at every level for every other composite base that is not a prime power. Also open: the
+  prime-power bound in Lean.
+- **(P2) The tail law: answered for large prime powers; explicit for primes.** Section 3 of the outside proof of conjecture 3
+  (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; written, checked by our referee, not in Lean;
+  `Z3/REFEREE-P2.md`), with a one-line extension of ours, gives T_k(b) = bᵏ·(b)₂ₖ/b²ᵏ·(1 + O(b^(−1/2))) uniformly in 1 ≤ k ≤ ⌊b/2⌋
+  for every prime power b ≥ b₀. *For primes (Z3.6; the referee's sentences):* "Tail-nice residues (an r mod b^((b−1)/2) whose
+  square and cube end in b − 1 distinct digits; these are not nice numbers) exist for every prime 5 ≤ b ≤ 613, by computation
+  (110 witnesses, each checked by two independent programs). For every prime b ≥ 3·10²³ a written proof (refereed once, not in
+  Lean), which makes every constant explicit along the architecture of Section 3 of the outside proof of conjecture 3, gives
+  |T_k(b)/(b^k(b)₂ₖ/b^(2k)) − 1| ≤ 10⁻⁶ for all 1 ≤ k ≤ (b − 1)/2 and hence a tail-nice residue; the primes 613 < b < 3·10²³
+  remain open." *Open:* those primes; for prime powers that are not primes an explicit b₀ (the explicit theorem covers primes
+  only; the outside constants give ln b₀ in the thousands).
 - **(P3) Both ends: answered asymptotically elsewhere** (read once here, not refereed): leading inventories in every base
   (paper §2), both ends and the whole exterior for prime powers (§§4, 8). Open: finite b, the first overlap layers at
   finite b. The problem as posed: the same for the leading digits (state the carry convention), and for k + k′ ≤ L the number of
@@ -209,13 +214,13 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   answered here for odd k (C6B.1, C6B.2, `C6B/`); Lean for it and the even exponents are P8 and P9.
 - **(P6) No further congruence.** For every admissible b ≥ b₀ and every root class C of A_b (n ≡ r mod b − 1): an integer
   weighting w of the labels for which Σ_{digits of n², n³} w(d) is constant modulo some M on C is of the form α + β·d with
-  (b − 1)β ≡ 0. *Verified (BX.6; refereed once, recomputed independently):* every admissible 12 ≤ b ≤ 100 and every root class
-  (54 bases, 191 classes); false below 12 (the classes are too small). *Proved (Theorem D):* for every admissible b ≥ 12 the digit
-  sum carries no congruence beyond mod b − 1, so P6 is equivalent to the balanced part Λ_0 ⊆ Λ_C. *Open:* the balanced part for
-  every large base; it follows from two statements (the referee's implication, for b ≥ max(b₀, b₁, 7,961)): **TC′** for every
-  B ≥ B₀, the template vectors of polynomials with coefficients in {0, 1, 2}, degree ≤ B/600, all square and cube coefficients
-  ≤ B, together with Λ_0 ∩ Z^[0,8], span Λ_0 ∩ Z^[0,B]; and **S8** for every admissible b ≥ b₁ and every root class C,
-  Λ_0 ∩ Z^[0,8] ⊆ Λ_C (`W2/P6-CONGRUENCE.md` §5).
+  (b − 1)β ≡ 0. *Proved and verified (BX.6, BX.7), the referee's sentences:* "For every admissible base b ≥ 7,022 and every
+  root class, the digit histogram of n² and n³ carries no congruence beyond the digit sum mod b − 1 (P6); this rests on a
+  written proof by explicit polynomial templates, refereed once by an agent of this program with independent exact
+  recomputation, and is not formalised in Lean. P6 is verified by computation for every admissible 12 ≤ b ≤ 100 and fails
+  below 12 (the classes are too small); the admissible bases 101 ≤ b ≤ 7,021 (4,152 bases, 29,288 classes) remain open, a
+  finite computation" (a computation for 3,202 to 7,021 has been run and awaits an independent check; method 2 of the report
+  for 810 to 3,201 fails at 522 or more bases). *Open:* that finite range.
 - **(P7) Conjecture 1, rigidity sharp.** In Lean: C1.2 with the cutoffs L − 1 and 2L − 2 for every b ≥ 15 with 5 ∤ b
   (written by the referees of pull request 148, not formalised), and the list of bases where one more digit fails.
 - **(P8) Designed roots in Lean.** Theorems A1 and A2 of `C6B/` (C6B.1, C6B.2: for odd k, explicit roots in base 2^k with
@@ -310,22 +315,22 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   coefficients, cannot pass windows of L/6 (proved); route (3), the occupancy large deviation in the projected core, stops
   unless SC(J) (both parts) is proved; the projection step is not the obstruction (proved); where the route stops is a
   judgement for centred memberships (`W2/P14-COVERAGE.md`).
-- **(P15) The exterior with repeated labels (conjecture 1 beyond H1).** Under H1–H3 the conditional theorem gives
-  Q₀ ≥ (1 − o(1))·M₀ (M₀ = (b − 1)·b!/b^b·|A_b|, M₁ = (m(m − 1)/4)·M₀), but conjecture 1 also needs Q₁ ≤ (4 − δ)·M₁, and about 87 % of
-  level-one roots have one or two repeated exterior labels, which the outside paper does not count (C1.3). Two statements close
-  the gap. **H4:** for every fixed ε > 0, Λ_b·Pr(bias(D) > ε | X) → 0 as b → ∞ through admissible prime powers (D the unused
-  alphabet, bias(D) = max_(1≤h<b)|mean_(d∈D) e(hd/b)|, log Λ_b = O(b log log b/log b) the projection loss of EX.3). **EXT:** for
-  R ⊆ [b] with |R| = r ∈ {1, 2}, let X^R be the event that each label of R appears exactly twice among the b − L exterior digits
-  and every other label at most once, D the L + r labels absent from the exterior, and ν(R, A) the probability of
-  X^R ∩ {A ⊆ D} for b − L independent uniform digits; there is a constant C_X such that, uniformly over r ∈ {1, 2}, R and |A| = 2:
-  (EXT-a) Pr(X^R ∩ {A ⊆ D}) ≤ (C_X + o(1))·ν(R, A); (EXT-b) for every w ∈ [.01L, .03L] and every test 0 ≤ Ψ ≤ 1 of (D, W) with
-  |D| = L + r, E[1_(X^R)Ψ(D, W)] = E[1_(X^R)Ψ(D, W*)] + e^(−ω(b)), uniformly in r, R, w and Ψ, and for e^b ≤ E ≤ N^(10⁻⁹) and
-  H(κ) > E^50000, |E[1_(X^R)Φ(D, V)e(κM/A)]| ≤ b^(O(1))4^b/E with the O(1) uniform in r, R; (EXT-c) Λ_b·Pr(X^R ∩ {A ⊆ D} ∩
-  {bias(D) > ε}) = o(ν(R, A)) for every fixed ε > 0. With H1–H3 they give conjecture 1 when C_X < 25/6 (Theorem C; C_X = 1 in
-  the uniform model). *Kill criterion* (from the report's dead-end paragraph): the route stops if no exterior count with one
-  or two prescribed coincidences, with §10 (2e)/(3e) on those events, can be had (EXT), or if atypical alphabets cannot be
-  controlled beyond the paper's O(b^(−A₀)) against the projection loss e^(Θ(b log log b/log b)) (H4). Files: `EX/C1-CONDITIONAL.md`,
-  `EX/REFEREE-C1H.md`.
+- **(P15) The exterior with repeated labels (conjecture 1 beyond H1).** *Proved (C1.4; written, refereed once), the
+  referee's sentences:* "Assume the open estimate H1 and the lemma H2 (checked once, not refereed twice), together with the
+  outside paper's statements §4 (1)–(2), §8 (1), (3a), §10 (1), (1t), (2e), (3e) and §17 (3)–(6) as written (each read line by
+  line once by this program, not machine-checked), and one further open estimate, EXT′, an aggregated upper bound with
+  constants C₁·64/125 + C₂·256/625 < 96/25 for level-one exteriors with one or two repeated labels; then conjecture 1 holds for
+  all sufficiently large b in its pinned family {2^k : k ≥ 3, 4 ∤ k}, with an ineffective threshold. Under the same hypotheses
+  without EXT′, the large-deviation statement H4 for the unused alphabet follows from the paper's §4 (2), so Q₀ = (1 + o(1))·M₀
+  and the level-one roots with distinct exterior number at most (4/25 + o(1))·M₁; nothing here is unconditional, and EXT′ is
+  open." *Open:* **EXT′** (as repaired, `EX/P15-EXTERIOR.md` §1): with 𝒫₂ = {({2a, 2c + 1}, {2a + 1, 2c}) : a ≠ c} and
+  𝒫₁ = {({2a}, {2a + 1, 2c}), ({2c + 1}, {2c, 2a + 1}) : a ≠ c}, there are constants C₁, C₂ ≥ 0 with C₁·64/125 + C₂·256/625 < 96/25
+  such that, for r = 1, 2, limsup_(b→∞, b∈ℬ) LHS_r(b)/Σ_((R,A)∈𝒫_r) ν(R, A) ≤ C_r, where LHS_r(b) := Σ_((R,A)∈𝒫_r)
+  [Pr(X^R ∩ {A ⊆ D}) + Λ_b·Pr(X^R ∩ {A ⊆ D} ∩ {bias(D) > ε₁/8})], n uniform on A_b, D the L + r labels absent from the exterior,
+  X^R the event that each label of R appears exactly twice among the exterior digits and every other at most once, ν(R, A) its
+  probability with A ⊆ D for independent uniform digits, and ε₁ = H2's constant. A sufficient form is EXT-a⁺ (the paper's
+  §4 (1)–(2) for exteriors with one or two prescribed doubled labels). An assignment on EXT′ is running; no outcome.
+  Files: `EX/P15-EXTERIOR.md`, `EX/REFEREE-P15.md`, `EX/C1-CONDITIONAL.md`.
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head

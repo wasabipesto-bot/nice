@@ -1,0 +1,540 @@
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=0 h=1 (T=b^1; I1=0 I2=1 I3=1) X=4292 elements=8584 Gamma=9.0984
+  restart 0: |D| = 1.000000
+  restart 1: |D| = 1.000000
+  restart 2: |D| = 0.999652
+  restart 3: |D| = 0.409289
+  restart 4: |D| = 0.864308
+  restart 5: |D| = 0.890378
+RESULT b=3 L=8 p=0 h=1: |D|max=1.000000  ||A1^||=0.57735  |D|/||A1^||=1.732  Gamma=9.098  |B_w|=1.0000
+  chain: |D|/T_mid=0.2500   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.5742   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.04633
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=1 h=1 (T=b^2; I1=1 I2=1 I3=1) X=4292 elements=8584 Gamma=3.0323
+  restart 0: |D| = 0.718593
+  restart 1: |D| = 0.693784
+  restart 2: |D| = 0.711469
+  restart 3: |D| = 0.456942
+  restart 4: |D| = 0.503299
+  restart 5: |D| = 0.533125
+RESULT b=3 L=8 p=1 h=1: |D|max=0.718593  ||A1^||=0.57735  |D|/||A1^||=1.245  Gamma=3.032  |B_w|=0.6891
+  chain: |D|/T_mid=0.1628   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.7148   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.05767
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=2 h=1 (T=b^3; I1=1 I2=1 I3=1) X=4292 elements=8584 Gamma=1.4733
+  restart 0: |D| = 0.636422
+  restart 1: |D| = 0.636422
+  restart 2: |D| = 0.545747
+  restart 3: |D| = 0.252112
+  restart 4: |D| = 0.339246
+  restart 5: |D| = 0.469484
+RESULT b=3 L=8 p=2 h=1: |D|max=0.636422  ||A1^||=0.57735  |D|/||A1^||=1.102  Gamma=1.473  |B_w|=0.6356
+  chain: |D|/T_mid=0.1439   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9118   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.07327
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=3 h=1 (T=b^4; I1=1 I2=1 I3=1) X=4292 elements=8584 Gamma=1.1573
+  restart 0: |D| = 0.595813
+  restart 1: |D| = 0.595813
+  restart 2: |D| = 0.595604
+  restart 3: |D| = 0.427493
+  restart 4: |D| = 0.479731
+  restart 5: |D| = 0.754470
+RESULT b=3 L=8 p=3 h=1: |D|max=0.754470  ||A1^||=0.57735  |D|/||A1^||=1.307  Gamma=1.157  |B_w|=0.7741
+  chain: |D|/T_mid=0.1735   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.8970   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.09801
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=4 h=1 (T=b^5; I1=1 I2=1 I3=1) X=4292 elements=8584 Gamma=1.0512
+  restart 0: |D| = 0.583831
+  restart 1: |D| = 0.583831
+  restart 2: |D| = 0.583628
+  restart 3: |D| = 0.402655
+  restart 4: |D| = 0.302072
+  restart 5: |D| = 0.454553
+RESULT b=3 L=8 p=4 h=1: |D|max=0.583831  ||A1^||=0.57735  |D|/||A1^||=1.011  Gamma=1.051  |B_w|=0.5784
+  chain: |D|/T_mid=0.1270   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9874   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.07958
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=5 h=1 (T=b^6; I1=1 I2=1 I3=1) X=4292 elements=8584 Gamma=1.0187
+  restart 0: |D| = 0.579400
+  restart 1: |D| = 0.579400
+  restart 2: |D| = 0.579196
+  restart 3: |D| = 0.451855
+  restart 4: |D| = 0.251754
+  restart 5: |D| = 0.212295
+RESULT b=3 L=8 p=5 h=1: |D|max=0.579400  ||A1^||=0.57735  |D|/||A1^||=1.004  Gamma=1.019  |B_w|=0.5742
+  chain: |D|/T_mid=0.1256   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9948   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.08022
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=6 h=1 (T=b^7; I1=1 I2=1 I3=1) X=4292 elements=8584 Gamma=1.0063
+  restart 0: |D| = 0.578009
+  restart 1: |D| = 0.578009
+  restart 2: |D| = 0.577807
+  restart 3: |D| = 0.694052
+  restart 4: |D| = 0.420429
+  restart 5: |D| = 0.337328
+RESULT b=3 L=8 p=6 h=1: |D|max=0.694052  ||A1^||=0.57735  |D|/||A1^||=1.202  Gamma=1.006  |B_w|=0.7064
+  chain: |D|/T_mid=0.1648   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9125   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.09669
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=7 h=1 (T=b^8; I1=1 I2=0 I3=1) X=4292 elements=8584 Gamma=1.0027
+  restart 0: |D| = 0.577580
+  restart 1: |D| = 0.577580
+  restart 2: |D| = 0.577379
+  restart 3: |D| = 0.694453
+  restart 4: |D| = 0.434950
+  restart 5: |D| = 0.420443
+RESULT b=3 L=8 p=7 h=1: |D|max=0.694453  ||A1^||=0.57735  |D|/||A1^||=1.203  Gamma=1.003  |B_w|=0.7025
+  chain: |D|/T_mid=0.1669   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9080   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.09691
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=8 h=1 (T=b^9; I1=1 I2=0 I3=1) X=4292 elements=8584 Gamma=1.0209
+  restart 0: |D| = 0.577536
+  restart 1: |D| = 0.577536
+  restart 2: |D| = 0.577332
+  restart 3: |D| = 0.397959
+  restart 4: |D| = 0.196821
+  restart 5: |D| = 0.273302
+RESULT b=3 L=8 p=8 h=1: |D|max=0.577536  ||A1^||=0.57735  |D|/||A1^||=1.000  Gamma=1.021  |B_w|=0.5734
+  chain: |D|/T_mid=0.1251   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9901   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.07988
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=9 h=1 (T=b^10; I1=1 I2=0 I3=1) X=4292 elements=8584 Gamma=1.2183
+  restart 0: |D| = 0.577407
+  restart 1: |D| = 0.577407
+  restart 2: |D| = 0.577161
+  restart 3: |D| = 0.371834
+  restart 4: |D| = 0.265575
+  restart 5: |D| = 0.315651
+RESULT b=3 L=8 p=9 h=1: |D|max=0.577407  ||A1^||=0.57735  |D|/||A1^||=1.000  Gamma=1.218  |B_w|=0.5702
+  chain: |D|/T_mid=0.1250   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9061   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.07310
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=10 h=1 (T=b^11; I1=1 I2=0 I3=1) X=4292 elements=8584 Gamma=1.3628
+  restart 0: |D| = 0.577607
+  restart 1: |D| = 0.495467
+  restart 2: |D| = 0.476574
+  restart 3: |D| = 0.634571
+  restart 4: |D| = 0.265716
+  restart 5: |D| = 0.510804
+RESULT b=3 L=8 p=10 h=1: |D|max=0.634571  ||A1^||=0.57735  |D|/||A1^||=1.099  Gamma=1.363  |B_w|=0.6320
+  chain: |D|/T_mid=0.1521   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.8148   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.07596
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=11 h=1 (T=b^12; I1=1 I2=0 I3=1) X=4292 elements=8584 Gamma=1.4899
+  restart 0: |D| = 0.581534
+  restart 1: |D| = 0.527088
+  restart 2: |D| = 0.526633
+  restart 3: |D| = 0.702967
+  restart 4: |D| = 0.329784
+  restart 5: |D| = 0.494089
+RESULT b=3 L=8 p=11 h=1: |D|max=0.702967  ||A1^||=0.57735  |D|/||A1^||=1.218  Gamma=1.490  |B_w|=0.7083
+  chain: |D|/T_mid=0.1717   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.7321   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.08048
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=12 h=1 (T=b^13; I1=1 I2=0 I3=1) X=4292 elements=8584 Gamma=1.5532
+  restart 0: |D| = 0.589383
+  restart 1: |D| = 0.553863
+  restart 2: |D| = 0.553488
+  restart 3: |D| = 0.458537
+  restart 4: |D| = 0.598470
+  restart 5: |D| = 0.300854
+RESULT b=3 L=8 p=12 h=1: |D|max=0.598470  ||A1^||=0.57735  |D|/||A1^||=1.037  Gamma=1.553  |B_w|=0.6098
+  chain: |D|/T_mid=0.1428   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.7730   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06711
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=13 h=1 (T=b^14; I1=1 I2=0 I3=1) X=4292 elements=8584 Gamma=2.4104
+  restart 0: |D| = 0.668301
+  restart 1: |D| = 0.646459
+  restart 2: |D| = 0.594405
+  restart 3: |D| = 0.683944
+  restart 4: |D| = 0.473667
+  restart 5: |D| = 0.281501
+RESULT b=3 L=8 p=13 h=1: |D|max=0.683944  ||A1^||=0.57735  |D|/||A1^||=1.185  Gamma=2.410  |B_w|=0.6948
+  chain: |D|/T_mid=0.1554   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.7282   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06156
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=14 h=1 (T=b^15; I1=1 I2=0 I3=1) X=4292 elements=8584 Gamma=4.8768
+  restart 0: |D| = 0.850769
+  restart 1: |D| = 0.850538
+  restart 2: |D| = 0.848772
+  restart 3: |D| = 0.772256
+  restart 4: |D| = 0.853390
+  restart 5: |D| = 0.351828
+RESULT b=3 L=8 p=14 h=1: |D|max=0.853390  ||A1^||=0.57735  |D|/||A1^||=1.478  Gamma=4.877  |B_w|=0.8551
+  chain: |D|/T_mid=0.1922   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.5326   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.05400
+b=3 L=8 D=1 mu=4 window=16 r=1 S=1 block p=15 h=1 (T=b^16; I1=1 I2=0 I3=1) X=4292 elements=8584 Gamma=7.4030
+  restart 0: |D| = 0.948325
+  restart 1: |D| = 0.935551
+  restart 2: |D| = 0.941236
+  restart 3: |D| = 0.787097
+  restart 4: |D| = 0.397242
+  restart 5: |D| = 0.500809
+RESULT b=3 L=8 p=15 h=1: |D|max=0.948325  ||A1^||=0.57735  |D|/||A1^||=1.643  Gamma=7.403  |B_w|=0.9483
+  chain: |D|/T_mid=0.2366   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.6037   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.04871
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=0 h=2 (T=b^2; I1=0 I2=1 I3=1) X=12878 elements=25756 Gamma=27.7069
+  restart 0: |D| = 0.718362
+  restart 1: |D| = 0.689348
+  restart 2: |D| = 0.708796
+  restart 3: |D| = 0.705653
+  restart 4: |D| = 0.406932
+  restart 5: |D| = 0.436412
+RESULT b=3 L=9 p=0 h=2: |D|max=0.718362  ||A1^||=0.48730  |D|/||A1^||=1.474  Gamma=27.707  |B_w|=0.7186
+  chain: |D|/T_mid=0.1550   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.3677   max(E_a|K|^2)^.5/||A1^||=0.7616   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.01668
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=1 h=2 (T=b^3; I1=0 I2=1 I3=1) X=12878 elements=25756 Gamma=9.2368
+  restart 0: |D| = 0.548943
+  restart 1: |D| = 0.540467
+  restart 2: |D| = 0.563403
+  restart 3: |D| = 0.607018
+  restart 4: |D| = 0.281138
+  restart 5: |D| = 0.175316
+RESULT b=3 L=9 p=1 h=2: |D|max=0.607018  ||A1^||=0.48730  |D|/||A1^||=1.246  Gamma=9.237  |B_w|=0.5882
+  chain: |D|/T_mid=0.1438   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.3402   max(E_a|K|^2)^.5/||A1^||=0.8576   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.02441
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=2 h=2 (T=b^4; I1=1 I2=1 I3=1) X=12878 elements=25756 Gamma=2.4676
+  restart 0: |D| = 0.497170
+  restart 1: |D| = 0.516605
+  restart 2: |D| = 0.457043
+  restart 3: |D| = 0.423209
+  restart 4: |D| = 0.333067
+  restart 5: |D| = 0.169693
+RESULT b=3 L=9 p=2 h=2: |D|max=0.516605  ||A1^||=0.48730  |D|/||A1^||=1.060  Gamma=2.468  |B_w|=0.5352
+  chain: |D|/T_mid=0.1121   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.7035   max(E_a|K|^2)^.5/||A1^||=0.9613   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.04020
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=3 h=2 (T=b^5; I1=1 I2=1 I3=1) X=12878 elements=25756 Gamma=1.5176
+  restart 0: |D| = 0.348033
+  restart 1: |D| = 0.496177
+  restart 2: |D| = 0.496016
+  restart 3: |D| = 0.364162
+  restart 4: |D| = 0.225840
+  restart 5: |D| = 0.191984
+RESULT b=3 L=9 p=3 h=2: |D|max=0.496177  ||A1^||=0.48730  |D|/||A1^||=1.018  Gamma=1.518  |B_w|=0.4987
+  chain: |D|/T_mid=0.1064   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.8351   max(E_a|K|^2)^.5/||A1^||=0.9900   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.04923
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=4 h=2 (T=b^6; I1=1 I2=1 I3=1) X=12878 elements=25756 Gamma=1.1749
+  restart 0: |D| = 0.339014
+  restart 1: |D| = 0.490356
+  restart 2: |D| = 0.490248
+  restart 3: |D| = 0.501492
+  restart 4: |D| = 0.185231
+  restart 5: |D| = 0.148707
+RESULT b=3 L=9 p=4 h=2: |D|max=0.501492  ||A1^||=0.48730  |D|/||A1^||=1.029  Gamma=1.175  |B_w|=0.4865
+  chain: |D|/T_mid=0.1259   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.8408   max(E_a|K|^2)^.5/||A1^||=0.9035   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.05655
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=5 h=2 (T=b^7; I1=1 I2=1 I3=1) X=12878 elements=25756 Gamma=1.0708
+  restart 0: |D| = 0.334962
+  restart 1: |D| = 0.488271
+  restart 2: |D| = 0.488166
+  restart 3: |D| = 0.587099
+  restart 4: |D| = 0.231927
+  restart 5: |D| = 0.148922
+RESULT b=3 L=9 p=5 h=2: |D|max=0.587099  ||A1^||=0.48730  |D|/||A1^||=1.205  Gamma=1.071  |B_w|=0.5728
+  chain: |D|/T_mid=0.1375   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9029   max(E_a|K|^2)^.5/||A1^||=0.9519   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06935
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=6 h=2 (T=b^8; I1=1 I2=0 I3=1) X=12878 elements=25756 Gamma=1.0318
+  restart 0: |D| = 0.333893
+  restart 1: |D| = 0.484909
+  restart 2: |D| = 0.487502
+  restart 3: |D| = 0.584988
+  restart 4: |D| = 0.245668
+  restart 5: |D| = 0.201229
+RESULT b=3 L=9 p=6 h=2: |D|max=0.584988  ||A1^||=0.48730  |D|/||A1^||=1.200  Gamma=1.032  |B_w|=0.5718
+  chain: |D|/T_mid=0.1477   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.8848   max(E_a|K|^2)^.5/||A1^||=0.9137   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.07039
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=7 h=2 (T=b^9; I1=1 I2=0 I3=1) X=12878 elements=25756 Gamma=1.0229
+  restart 0: |D| = 0.333479
+  restart 1: |D| = 0.442177
+  restart 2: |D| = 0.487275
+  restart 3: |D| = 0.433622
+  restart 4: |D| = 0.304246
+  restart 5: |D| = 0.112454
+RESULT b=3 L=9 p=7 h=2: |D|max=0.487275  ||A1^||=0.48730  |D|/||A1^||=1.000  Gamma=1.023  |B_w|=0.4883
+  chain: |D|/T_mid=0.1042   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9890   max(E_a|K|^2)^.5/||A1^||=0.9999   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.05889
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=8 h=2 (T=b^10; I1=1 I2=0 I3=1) X=12878 elements=25756 Gamma=1.1003
+  restart 0: |D| = 0.333394
+  restart 1: |D| = 0.487015
+  restart 2: |D| = 0.487233
+  restart 3: |D| = 0.332985
+  restart 4: |D| = 0.265758
+  restart 5: |D| = 0.194671
+RESULT b=3 L=9 p=8 h=2: |D|max=0.487233  ||A1^||=0.48730  |D|/||A1^||=1.000  Gamma=1.100  |B_w|=0.4968
+  chain: |D|/T_mid=0.1042   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9535   max(E_a|K|^2)^.5/||A1^||=0.9999   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.05678
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=9 h=2 (T=b^11; I1=1 I2=0 I3=1) X=12878 elements=25756 Gamma=1.9283
+  restart 0: |D| = 0.333447
+  restart 1: |D| = 0.449027
+  restart 2: |D| = 0.426137
+  restart 3: |D| = 0.450657
+  restart 4: |D| = 0.546188
+  restart 5: |D| = 0.374289
+RESULT b=3 L=9 p=9 h=2: |D|max=0.546188  ||A1^||=0.48730  |D|/||A1^||=1.121  Gamma=1.928  |B_w|=0.5062
+  chain: |D|/T_mid=0.1407   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.6677   max(E_a|K|^2)^.5/||A1^||=0.9015   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.04808
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=10 h=2 (T=b^12; I1=1 I2=0 I3=1) X=12878 elements=25756 Gamma=3.6446
+  restart 0: |D| = 0.333914
+  restart 1: |D| = 0.423188
+  restart 2: |D| = 0.429723
+  restart 3: |D| = 0.538605
+  restart 4: |D| = 0.552687
+  restart 5: |D| = 0.378029
+RESULT b=3 L=9 p=10 h=2: |D|max=0.552687  ||A1^||=0.48730  |D|/||A1^||=1.134  Gamma=3.645  |B_w|=0.5178
+  chain: |D|/T_mid=0.1372   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.4633   max(E_a|K|^2)^.5/||A1^||=0.9440   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.03539
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=11 h=2 (T=b^13; I1=1 I2=0 I3=1) X=12878 elements=25756 Gamma=4.2735
+  restart 0: |D| = 0.338912
+  restart 1: |D| = 0.474231
+  restart 2: |D| = 0.474197
+  restart 3: |D| = 0.342334
+  restart 4: |D| = 0.549603
+  restart 5: |D| = 0.267994
+RESULT b=3 L=9 p=11 h=2: |D|max=0.549603  ||A1^||=0.48730  |D|/||A1^||=1.128  Gamma=4.273  |B_w|=0.5193
+  chain: |D|/T_mid=0.1227   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.4709   max(E_a|K|^2)^.5/||A1^||=0.9752   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.03250
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=12 h=2 (T=b^14; I1=1 I2=0 I3=1) X=12878 elements=25756 Gamma=5.0095
+  restart 0: |D| = 0.354925
+  restart 1: |D| = 0.491950
+  restart 2: |D| = 0.492950
+  restart 3: |D| = 0.603020
+  restart 4: |D| = 0.403624
+  restart 5: |D| = 0.251007
+RESULT b=3 L=9 p=12 h=2: |D|max=0.603020  ||A1^||=0.48730  |D|/||A1^||=1.237  Gamma=5.009  |B_w|=0.5848
+  chain: |D|/T_mid=0.1566   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.4499   max(E_a|K|^2)^.5/||A1^||=0.9224   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.03293
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=13 h=2 (T=b^15; I1=1 I2=0 I3=1) X=12878 elements=25756 Gamma=13.2234
+  restart 0: |D| = 0.565380
+  restart 1: |D| = 0.491878
+  restart 2: |D| = 0.493382
+  restart 3: |D| = 0.651681
+  restart 4: |D| = 0.389688
+  restart 5: |D| = 0.254610
+RESULT b=3 L=9 p=13 h=2: |D|max=0.651681  ||A1^||=0.48730  |D|/||A1^||=1.337  Gamma=13.223  |B_w|=0.6413
+  chain: |D|/T_mid=0.1538   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.2776   max(E_a|K|^2)^.5/||A1^||=0.9370   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.02191
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=14 h=2 (T=b^16; I1=1 I2=0 I3=1) X=12878 elements=25756 Gamma=21.7077
+  restart 0: |D| = 0.761075
+  restart 1: |D| = 0.760462
+  restart 2: |D| = 0.759657
+  restart 3: |D| = 0.743089
+  restart 4: |D| = 0.354503
+  restart 5: |D| = 0.230191
+RESULT b=3 L=9 p=14 h=2: |D|max=0.761075  ||A1^||=0.48730  |D|/||A1^||=1.562  Gamma=21.708  |B_w|=0.7613
+  chain: |D|/T_mid=0.1785   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.3752   max(E_a|K|^2)^.5/||A1^||=0.8934   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.01997
+b=3 L=9 D=1 mu=5 window=17 r=1 S=1 block p=15 h=2 (T=b^17; I1=1 I2=0 I3=1) X=12878 elements=25756 Gamma=44.0908
+  restart 0: |D| = 0.902553
+  restart 1: |D| = 0.886401
+  restart 2: |D| = 0.885665
+  restart 3: |D| = 0.849018
+  restart 4: |D| = 0.417810
+  restart 5: |D| = 0.286196
+RESULT b=3 L=9 p=15 h=2: |D|max=0.902553  ||A1^||=0.48730  |D|/||A1^||=1.852  Gamma=44.091  |B_w|=0.9026
+  chain: |D|/T_mid=0.2203   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.3283   max(E_a|K|^2)^.5/||A1^||=0.8498   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.01661
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=0 h=1 (T=b^1; I1=0 I2=1 I3=1) X=12474 elements=24948 Gamma=5.4353
+  restart 0: |D| = 0.570872
+  restart 1: |D| = 0.589293
+  restart 2: |D| = 0.589512
+  restart 3: |D| = 0.157645
+  restart 4: |D| = 0.498744
+  restart 5: |D| = 0.034837
+RESULT b=5 L=6 p=0 h=1: |D|max=0.589512  ||A1^||=0.44721  |D|/||A1^||=1.318  Gamma=5.435  |B_w|=0.6467
+  chain: |D|/T_mid=0.1293   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.6296   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.03916
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=1 h=1 (T=b^2; I1=1 I2=1 I3=1) X=12474 elements=24948 Gamma=1.4390
+  restart 0: |D| = 0.482327
+  restart 1: |D| = 0.480927
+  restart 2: |D| = 0.481875
+  restart 3: |D| = 0.102222
+  restart 4: |D| = 0.245396
+  restart 5: |D| = 0.196382
+RESULT b=5 L=6 p=1 h=1: |D|max=0.482327  ||A1^||=0.44721  |D|/||A1^||=1.079  Gamma=1.439  |B_w|=0.4772
+  chain: |D|/T_mid=0.1115   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9012   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06227
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=2 h=1 (T=b^3; I1=1 I2=1 I3=1) X=12474 elements=24948 Gamma=1.0992
+  restart 0: |D| = 0.454263
+  restart 1: |D| = 0.378230
+  restart 2: |D| = 0.380827
+  restart 3: |D| = 0.180648
+  restart 4: |D| = 0.378171
+  restart 5: |D| = 0.020543
+RESULT b=5 L=6 p=2 h=1: |D|max=0.454263  ||A1^||=0.44721  |D|/||A1^||=1.016  Gamma=1.099  |B_w|=0.4751
+  chain: |D|/T_mid=0.1022   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9697   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06711
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=3 h=1 (T=b^4; I1=1 I2=1 I3=1) X=12474 elements=24948 Gamma=1.0204
+  restart 0: |D| = 0.448680
+  restart 1: |D| = 0.434558
+  restart 2: |D| = 0.448259
+  restart 3: |D| = 0.127415
+  restart 4: |D| = 0.357050
+  restart 5: |D| = 0.017250
+RESULT b=5 L=6 p=3 h=1: |D|max=0.448680  ||A1^||=0.44721  |D|/||A1^||=1.003  Gamma=1.020  |B_w|=0.4681
+  chain: |D|/T_mid=0.1005   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9933   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06879
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=4 h=1 (T=b^5; I1=1 I2=1 I3=1) X=12474 elements=24948 Gamma=1.0067
+  restart 0: |D| = 0.447609
+  restart 1: |D| = 0.381788
+  restart 2: |D| = 0.379032
+  restart 3: |D| = 0.189192
+  restart 4: |D| = 0.419285
+  restart 5: |D| = 0.153590
+RESULT b=5 L=6 p=4 h=1: |D|max=0.447609  ||A1^||=0.44721  |D|/||A1^||=1.001  Gamma=1.007  |B_w|=0.4492
+  chain: |D|/T_mid=0.1001   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9976   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06909
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=5 h=1 (T=b^6; I1=1 I2=0 I3=1) X=12474 elements=24948 Gamma=1.0070
+  restart 0: |D| = 0.447549
+  restart 1: |D| = 0.443122
+  restart 2: |D| = 0.369585
+  restart 3: |D| = 0.187035
+  restart 4: |D| = 0.328534
+  restart 5: |D| = 0.072953
+RESULT b=5 L=6 p=5 h=1: |D|max=0.447549  ||A1^||=0.44721  |D|/||A1^||=1.001  Gamma=1.007  |B_w|=0.4545
+  chain: |D|/T_mid=0.1001   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9973   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06907
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=6 h=1 (T=b^7; I1=1 I2=0 I3=1) X=12474 elements=24948 Gamma=1.0062
+  restart 0: |D| = 0.447318
+  restart 1: |D| = 0.373555
+  restart 2: |D| = 0.410296
+  restart 3: |D| = 0.220328
+  restart 4: |D| = 0.174447
+  restart 5: |D| = 0.080775
+RESULT b=5 L=6 p=6 h=1: |D|max=0.447318  ||A1^||=0.44721  |D|/||A1^||=1.000  Gamma=1.006  |B_w|=0.4492
+  chain: |D|/T_mid=0.1000   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9972   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06907
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=7 h=1 (T=b^8; I1=1 I2=0 I3=1) X=12474 elements=24948 Gamma=2.1638
+  restart 0: |D| = 0.447230
+  restart 1: |D| = 0.451467
+  restart 2: |D| = 0.488797
+  restart 3: |D| = 0.303565
+  restart 4: |D| = 0.222687
+  restart 5: |D| = 0.040377
+RESULT b=5 L=6 p=7 h=1: |D|max=0.488797  ||A1^||=0.44721  |D|/||A1^||=1.093  Gamma=2.164  |B_w|=0.4873
+  chain: |D|/T_mid=0.1322   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9397   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.05146
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=8 h=1 (T=b^9; I1=1 I2=0 I3=1) X=12474 elements=24948 Gamma=2.4489
+  restart 0: |D| = 0.447688
+  restart 1: |D| = 0.531143
+  restart 2: |D| = 0.530482
+  restart 3: |D| = 0.179674
+  restart 4: |D| = 0.204551
+  restart 5: |D| = 0.085872
+RESULT b=5 L=6 p=8 h=1: |D|max=0.531143  ||A1^||=0.44721  |D|/||A1^||=1.188  Gamma=2.449  |B_w|=0.5228
+  chain: |D|/T_mid=0.1483   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9755   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.05257
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=9 h=1 (T=b^10; I1=1 I2=0 I3=1) X=12474 elements=24948 Gamma=2.5899
+  restart 0: |D| = 0.452288
+  restart 1: |D| = 0.544303
+  restart 2: |D| = 0.546627
+  restart 3: |D| = 0.227569
+  restart 4: |D| = 0.287479
+  restart 5: |D| = 0.034320
+RESULT b=5 L=6 p=9 h=1: |D|max=0.546627  ||A1^||=0.44721  |D|/||A1^||=1.222  Gamma=2.590  |B_w|=0.5486
+  chain: |D|/T_mid=0.1522   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9744   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.05261
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=10 h=1 (T=b^11; I1=1 I2=0 I3=1) X=12474 elements=24948 Gamma=3.6570
+  restart 0: |D| = 0.532269
+  restart 1: |D| = 0.539779
+  restart 2: |D| = 0.539253
+  restart 3: |D| = 0.146486
+  restart 4: |D| = 0.303126
+  restart 5: |D| = 0.058488
+RESULT b=5 L=6 p=10 h=1: |D|max=0.539779  ||A1^||=0.44721  |D|/||A1^||=1.207  Gamma=3.657  |B_w|=0.5393
+  chain: |D|/T_mid=0.1510   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.8032   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.04372
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=11 h=1 (T=b^12; I1=1 I2=0 I3=1) X=12474 elements=24948 Gamma=11.0216
+  restart 0: |D| = 0.773433
+  restart 1: |D| = 0.770636
+  restart 2: |D| = 0.770486
+  restart 3: |D| = 0.212847
+  restart 4: |D| = 0.265038
+  restart 5: |D| = 0.053416
+RESULT b=5 L=6 p=11 h=1: |D|max=0.773433  ||A1^||=0.44721  |D|/||A1^||=1.729  Gamma=11.022  |B_w|=0.7734
+  chain: |D|/T_mid=0.2043   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.5210   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.03608
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=12 h=1 (T=b^13; I1=1 I2=0 I3=1) X=12474 elements=24948 Gamma=30.4912
+  restart 0: |D| = 0.951248
+  restart 1: |D| = 0.931588
+  restart 2: |D| = 0.935354
+  restart 3: |D| = 0.185406
+  restart 4: |D| = 0.555372
+  restart 5: |D| = 0.099326
+RESULT b=5 L=6 p=12 h=1: |D|max=0.951248  ||A1^||=0.44721  |D|/||A1^||=2.127  Gamma=30.491  |B_w|=0.9513
+  chain: |D|/T_mid=0.2432   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.3852   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.02668
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=13 h=1 (T=b^14; I1=1 I2=0 I3=1) X=12474 elements=24948 Gamma=75.9663
+  restart 0: |D| = 0.990142
+  restart 1: |D| = 0.981593
+  restart 2: |D| = 0.982728
+  restart 3: |D| = 0.257164
+  restart 4: |D| = 0.336396
+  restart 5: |D| = 0.122651
+RESULT b=5 L=6 p=13 h=1: |D|max=0.990142  ||A1^||=0.44721  |D|/||A1^||=2.214  Gamma=75.966  |B_w|=0.9901
+  chain: |D|/T_mid=0.2487   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.2540   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.01759
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=0 h=1 (T=b^1; I1=0 I2=1 I3=1) X=14398 elements=24682 Gamma=10.1433
+  restart 0: |D| = 0.520896
+  restart 1: |D| = 0.551353
+  restart 2: |D| = 0.499065
+  restart 3: |D| = 0.032595
+  restart 4: |D| = 0.018126
+  restart 5: |D| = 0.006405
+RESULT b=7 L=5 p=0 h=1: |D|max=0.551353  ||A1^||=0.37796  |D|/||A1^||=1.459  Gamma=10.143  |B_w|=0.3966
+  chain: |D|/T_mid=0.1210   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.5401   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.02902
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=1 h=1 (T=b^2; I1=1 I2=1 I3=1) X=14398 elements=24682 Gamma=1.8716
+  restart 0: |D| = 0.399103
+  restart 1: |D| = 0.366787
+  restart 2: |D| = 0.396929
+  restart 3: |D| = 0.016953
+  restart 4: |D| = 0.022697
+  restart 5: |D| = 0.031927
+RESULT b=7 L=5 p=1 h=1: |D|max=0.399103  ||A1^||=0.37796  |D|/||A1^||=1.056  Gamma=1.872  |B_w|=0.3938
+  chain: |D|/T_mid=0.0955   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.7761   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.04890
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=2 h=1 (T=b^3; I1=1 I2=1 I3=1) X=14398 elements=24682 Gamma=1.1476
+  restart 0: |D| = 0.380666
+  restart 1: |D| = 0.298313
+  restart 2: |D| = 0.308134
+  restart 3: |D| = 0.029100
+  restart 4: |D| = 0.002824
+  restart 5: |D| = 0.003540
+RESULT b=7 L=5 p=2 h=1: |D|max=0.380666  ||A1^||=0.37796  |D|/||A1^||=1.007  Gamma=1.148  |B_w|=0.4337
+  chain: |D|/T_mid=0.0891   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9411   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.05957
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=3 h=1 (T=b^4; I1=1 I2=1 I3=1) X=14398 elements=24682 Gamma=1.0670
+  restart 0: |D| = 0.378253
+  restart 1: |D| = 0.275917
+  restart 2: |D| = 0.327254
+  restart 3: |D| = 0.040351
+  restart 4: |D| = 0.005532
+  restart 5: |D| = 0.005493
+RESULT b=7 L=5 p=3 h=1: |D|max=0.378253  ||A1^||=0.37796  |D|/||A1^||=1.001  Gamma=1.067  |B_w|=0.3723
+  chain: |D|/T_mid=0.0883   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9689   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06138
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=4 h=1 (T=b^5; I1=1 I2=0 I3=1) X=14398 elements=24682 Gamma=1.0613
+  restart 0: |D| = 0.378009
+  restart 1: |D| = 0.285765
+  restart 2: |D| = 0.317410
+  restart 3: |D| = 0.020020
+  restart 4: |D| = 0.005205
+  restart 5: |D| = 0.007190
+RESULT b=7 L=5 p=4 h=1: |D|max=0.378009  ||A1^||=0.37796  |D|/||A1^||=1.000  Gamma=1.061  |B_w|=0.3653
+  chain: |D|/T_mid=0.0882   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9708   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06151
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=5 h=1 (T=b^6; I1=1 I2=0 I3=1) X=14398 elements=24682 Gamma=1.2518
+  restart 0: |D| = 0.377978
+  restart 1: |D| = 0.334780
+  restart 2: |D| = 0.346469
+  restart 3: |D| = 0.008815
+  restart 4: |D| = 0.007345
+  restart 5: |D| = 0.009783
+RESULT b=7 L=5 p=5 h=1: |D|max=0.377978  ||A1^||=0.37796  |D|/||A1^||=1.000  Gamma=1.252  |B_w|=0.3927
+  chain: |D|/T_mid=0.0882   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.8938   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.05663
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=6 h=1 (T=b^7; I1=1 I2=0 I3=1) X=14398 elements=24682 Gamma=3.1680
+  restart 0: |D| = 0.377971
+  restart 1: |D| = 0.455427
+  restart 2: |D| = 0.454713
+  restart 3: |D| = 0.011734
+  restart 4: |D| = 0.025489
+  restart 5: |D| = 0.004067
+RESULT b=7 L=5 p=6 h=1: |D|max=0.455427  ||A1^||=0.37796  |D|/||A1^||=1.205  Gamma=3.168  |B_w|=0.4406
+  chain: |D|/T_mid=0.1294   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.8456   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.04289
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=7 h=1 (T=b^8; I1=1 I2=0 I3=1) X=14398 elements=24682 Gamma=3.6693
+  restart 0: |D| = 0.378370
+  restart 1: |D| = 0.541143
+  restart 2: |D| = 0.540174
+  restart 3: |D| = 0.021001
+  restart 4: |D| = 0.006458
+  restart 5: |D| = 0.012111
+RESULT b=7 L=5 p=7 h=1: |D|max=0.541143  ||A1^||=0.37796  |D|/||A1^||=1.432  Gamma=3.669  |B_w|=0.5467
+  chain: |D|/T_mid=0.1612   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9581   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.04735
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=8 h=1 (T=b^9; I1=1 I2=0 I3=1) X=14398 elements=24682 Gamma=3.8548
+  restart 0: |D| = 0.384264
+  restart 1: |D| = 0.545242
+  restart 2: |D| = 0.541329
+  restart 3: |D| = 0.006118
+  restart 4: |D| = 0.012690
+  restart 5: |D| = 0.009299
+RESULT b=7 L=5 p=8 h=1: |D|max=0.545242  ||A1^||=0.37796  |D|/||A1^||=1.443  Gamma=3.855  |B_w|=0.5425
+  chain: |D|/T_mid=0.1612   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9386   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.04655
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=9 h=1 (T=b^10; I1=1 I2=0 I3=1) X=14398 elements=24682 Gamma=9.6254
+  restart 0: |D| = 0.523800
+  restart 1: |D| = 0.554962
+  restart 2: |D| = 0.552127
+  restart 3: |D| = 0.006404
+  restart 4: |D| = 0.005149
+  restart 5: |D| = 0.015071
+RESULT b=7 L=5 p=9 h=1: |D|max=0.554962  ||A1^||=0.37796  |D|/||A1^||=1.468  Gamma=9.625  |B_w|=0.5552
+  chain: |D|/T_mid=0.1641   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.5935   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.02998
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=10 h=1 (T=b^11; I1=1 I2=0 I3=1) X=14398 elements=24682 Gamma=60.9596
+  restart 0: |D| = 0.843343
+  restart 1: |D| = 0.830582
+  restart 2: |D| = 0.828048
+  restart 3: |D| = 0.010604
+  restart 4: |D| = 0.040441
+  restart 5: |D| = 0.017119
+RESULT b=7 L=5 p=10 h=1: |D|max=0.843343  ||A1^||=0.37796  |D|/||A1^||=2.231  Gamma=60.960  |B_w|=0.8433
+  chain: |D|/T_mid=0.2249   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.2859   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.01811
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=11 h=1 (T=b^12; I1=1 I2=0 I3=1) X=14398 elements=24682 Gamma=232.4560
+  restart 0: |D| = 0.976452
+  restart 1: |D| = 0.957710
+  restart 2: |D| = 0.957985
+  restart 3: |D| = 0.016965
+  restart 4: |D| = 0.033736
+  restart 5: |D| = 0.009522
+RESULT b=7 L=5 p=11 h=1: |D|max=0.976452  ||A1^||=0.37796  |D|/||A1^||=2.583  Gamma=232.456  |B_w|=0.9764
+  chain: |D|/T_mid=0.2469   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.1694   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.01074
+b=7 L=5 D=1 mu=1 window=13 r=1 S=1 block p=12 h=1 (T=b^13; I1=1 I2=0 I3=1) X=14398 elements=24682 Gamma=324.7948
+  restart 0: |D| = 0.996614
+  restart 1: |D| = 0.993319
+  restart 2: |D| = 0.991945
+  restart 3: |D| = 0.015692
+  restart 4: |D| = 0.059613
+  restart 5: |D| = 0.011782
+RESULT b=7 L=5 p=12 h=1: |D|max=0.996614  ||A1^||=0.37796  |D|/||A1^||=2.637  Gamma=324.795  |B_w|=0.9966
+  chain: |D|/T_mid=0.2496   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.1463   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.00927
+b=5 L=6 D=1 mu=2 window=14 r=1 S=1 block p=4 h=1 (T=b^5; I1=1 I2=1 I3=1) X=12474 elements=24948 Gamma=1.0067
+  restart 0: |D| = 1.000000
+  restart 1: |D| = 1.000000
+  restart 2: |D| = 0.999064
+  restart 3: |D| = 0.145391
+  restart 4: |D| = 0.331565
+  restart 5: |D| = 0.211049
+RESULT b=5 L=6 p=4 h=1: |D|max=1.000000  ||A1^||=1.00000  |D|/||A1^||=1.000  Gamma=1.007  |B_w|=1.0000
+  chain: |D|/T_mid=0.2500   maxE|K|/(Gamma^.5 * max(E_a|K|^2)^.5)=0.9967   max(E_a|K|^2)^.5/||A1^||=1.0000   |D|/(4(2+lnH)Gamma^.5||A1^||)=0.06903

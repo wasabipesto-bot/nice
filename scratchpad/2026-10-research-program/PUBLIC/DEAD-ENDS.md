@@ -86,8 +86,9 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   monomial coefficient (separated, carry-free), the labels are a_s², 2a_s a_t, a_s³, 3a_s² a_t or 6a_s a_t a_u, never a prime ≥ 5,
   so such roots span no vector touching a prime label [P]; families with free digits at separated scales are
   permutation-symmetric and span about half the rank (measured at every admissible b in 82–160) [V]; 0/1 templates never show
-  a label ≡ 2 (mod 3) [P]. What survives: templates with coefficients up to 2 (labels 9–81 covered by degree 8) and the open
-  statements TC′ and S8 (`OPEN.md` P6; `W2/P6-CONGRUENCE.md` §5).
+  a label ≡ 2 (mod 3) [P]. What works instead: templates with large coefficients on Sidon supports, with five explicit vectors for the labels 2, 3,
+  5, 8, prove P6 for every admissible b ≥ 7,022 (BX.7); every cube-only template misses those four labels (`OPEN.md` P6;
+  `W2/P6-CONGRUENCE.md` §5, `W2/P6-TEMPLATES.md` §2).
 
 - [P/V] **Lower bounds for the moment barrier through the worst-case agreement ratio (MB.2; nearest earlier item: MB.1's
   certificate, its Lemma 4).** Bounding each agreement probability of a word with a uniform permutation by its maximum over all
@@ -330,13 +331,13 @@ its scripts).
 - **The last step at base 30** is 2.1σ below the edge model (866 exact hits against 926.9). [M] At base 32 there is no
   deficit at the level measured: 1,640 against 1,594.03 (1.0288 ± 0.0247); pooled with base 30, 0.9941 ± 0.0200 (C1.1, `C1/`).
 - [P, conditional; refereed once] **Conjecture 1 from H1 (C1.3).** H1 with H2 and the outside paper's §§8, 10, 17 gives
-  Q₀ ≥ (1 − o(1))·M₀, and with one large-deviation statement H4 also Q₀ ~ M₀. Conjecture 1 additionally needs Q₁ ≤ (4 − δ)·M₁.
+  Q₀ ≥ (1 − o(1))·M₀, and with the large-deviation statement H4 (proved from the paper's §4 (2), C1.4) also Q₀ ~ M₀. Conjecture 1
+  additionally needs Q₁ ≤ (4 − δ)·M₁.
   The comparison is two-sided, but it lives on the exterior-distinct event X, and level-one roots with distinct exterior are
   only about 13 % of Q₁ in the model (at most 4/25 of M₁ by Theorem B). The other 87 % have one or two repeated labels in the
-  exterior, and no statement of the outside paper counts such exteriors. The route stops at EXT, an exterior count with one
-  or two prescribed coincidences with §10 (2e)/(3e) on those events, and at H4, because the paper controls atypical alphabets
-  only to O(b^(−A₀)) against a projection loss e^(Θ(b log log b/log b)). With both, conjecture 1 follows for C_X < 25/6
-  (Theorem C; `OPEN.md` P15). Conjecture 1 gives no information at a base where Q₁ = 0 (Q₁(32) = Q₀(32) = 0, verified);
+  exterior, and no statement of the outside paper counts such exteriors. The route stops at one estimate, EXT′, an aggregated upper
+  count for exteriors with one or two prescribed coincidences (C1.4; H4 and the comparison part EXT-b are proved); with it,
+  conjecture 1 follows on the family (`OPEN.md` P15). Conjecture 1 gives no information at a base where Q₁ = 0 (Q₁(32) = Q₀(32) = 0, verified);
   deriving existence from it also needs Q₁(b) > 0 for all large b in the family, which is open (`EX/C1-CONDITIONAL.md`).
 
 ## 6. Conjecture 7: what is false or unproved around the statement

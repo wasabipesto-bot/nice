@@ -1,5 +1,38 @@
 # NOTES-B (builder B, round 6)
 
+**FOR BUILDER A (M3 assembly, `lines_cover`):** in `R6LinesCover` (namespace `F12S.R6.LC`):
+
+    theorem lines_cover_of_survData (pp : List (ℕ × ℕ × ℕ)) (rs : List C69.Row69)
+        (hrs : rs.map survData = survData69) :
+        LinesCoverProp (rs.map fun r => (C69.decode pp r, r.surv)) L4.lines69
+
+`LinesCoverProp rows lines` is word for word the field `lines_cover` of your `Ledger69'` (`R6Final.lean` l. 22–25,
+with the guard `1 ≤ e.1.cap D`), so the field is this theorem by `exact` (or `Iff.rfl`/one `simpa`). With D's rows
+term `rows69 : List C69.Row69` (leg 12, not yet built) and D's prime-power list `pp69`, the one remaining line is
+`hrs : rows69.map survData = survData69 := by decide +kernel` (or `rfl`), provided D's ledger rows are
+`rows69.map fun r => (C69.decode pp69 r, r.surv)`. General form: `cover_sound pp rs ls : coverOK ls rs = true →
+LinesCoverProp (rs.map …) (ls.map L4.decode)`; `lines69_eq : L4.lines69 = lines69E.map L4.decode`.
+
+**FOR THE DESIGNER (round 7):** measured cost of one fixed-line retest = 19.7 s kernel for 4 × 4,096 + 128 = 16,512
+coefficient enclosures plus certificate loops, i.e. **≈ 1.2 ms per coefficient term in a real checker** (the pilot's
+0.39–0.44 ms is the bare term); 4 retests per file = 85 s wall, 7.9 GB peak (6.5 GB of it the Mathlib import).
+
+**`lines_cover` checker: first STOPPED (17:44 UTC), then DONE after the director's repair (guard `1 ≤ cap`), see the leg entry below.** Original finding: Field text used: builder
+A's, `src/R6Final.lean` l. 22–25 (A's adds `1 ≤ N` and a third disjunct `g = 4 ∧ d = 4 ∧ Q = 4 ∧ t = 8` to the
+brief's text; A's wins). Data: builder D's generator output `~/research/f12s-r6/gen-d/out/rows.json` on eventeo
+(199 rows, sha256 `e0d7290c665da97a…`, 16:29:58 UTC); count by our `gen/linescover.py` (sha256 `635c4680bf157cf7`).
+- **Three survivors are not of the form (1, −N):** row 98 (g,d,Q,t) = (8,8,8,8) survivor (2, −1); row 130 =
+  (9,9,8,3) survivor (4, −1); row 188 = (9,27,8,3) survivor (4, −1). All three have cap 0. The field's
+  `∃ N, 1 ≤ N ∧ D = (1, −N)` is false for them, so `lines_cover` is false on these rows as generated.
+- Everything else agrees: 23 rows with survivors (D lists cap-0 survivors too; referee A skips them), 34 pairs
+  (survivor, 1 ≤ r ≤ cap) = 22 retests (each of the 22 matches exactly one pair, none unused) + 8 diagonal
+  (g = 4, Q ∈ {3,4}, t = 2Q, N = 1, r ≤ 2: rows (4,4,3,6), (4,4,4,8), (4,8,3,6), (4,8,4,8), r = 1, 2) + 4 parity
+  ((4,4,4,8), r = 3–6, A's third disjunct). Caps on the lines with retests: 3, 9, 6 [(4,4,4,8)], 2, 9, 4, 1.
+- Not adjusted. Possible repairs (the director's choice, not mine): weaken the field's first clause to survivors with
+  `1 ≤ cap D` (e.g. `∀ D ∈ e.2, 1 ≤ e.1.cap D → ∃ N, …`), or have the generator omit cap-0 survivors (if `Row.OK`
+  allows it), or allow any primitive (L, −N) when cap = 0.
+
+
 **`R6LayerDefs`: DONE** (2026-12-23 16:18:29 UTC, exit 0, 4.5 s, 6,518 MB): `src/R6LayerDefs.lean`, 71 lines, sha256
 `34bebd951e4b5769112c4fe02a30e6b9f5fb274a046aa85122bc4bd97658b07c`, imports `R6Base` only. Contents, verbatim from
 `sketch/round6/R6Layer.lean` (checked by script: every block occurs in the sketch): `Par`, `SideOK`, `wt`, `alpha`,
@@ -16,6 +49,78 @@ also test `0 ≤ θ` directly.
 s = −1 the left side is positive, the right side negative). Proved as `axis_le'` with two added hypotheses
 `(hw0 : (0 : ℝ) ≤ P.w) (hp0 : (0 : ℝ) ≤ P.p)` (both follow from `SideOK`: 0 < h ≤ w, 0 < c ≤ p).
 
+
+## Leg 16 preparation (round 6): DONE as a draft (17:52 UTC), nothing applied to `F12S/conj12s/`
+
+- `gen/gen_remaining12.py` (ours): `Remaining12` = the 19 field blocks of `Remaining11` other than `c12_69`, verbatim
+  (token check against the source), `remaining11_of_remaining12 (R) (h69 : F12S.R6.Field69)`,
+  `remaining12_of_remaining11`, `conj12_of_remaining12 (R) (h69)`. Outputs: `pkg/F12S/Remaining12.lean` (package
+  draft, `import R6Base`) and the test copy `src/R6Remaining12.lean`: compiled exit 0, 4.7 s, 6.6 GB (17:51:57 UTC).
+  At M2 the field is `c12_69_of_ledger' hL` (builder A, not yet in `R6Final`); at M3 `hL` is the kernel ledger.
+- `gen/gen_build_all.py` → `pkg/build-all.sh` (draft, `bash -n` ok, not run): the package script with the 49 round-6
+  modules inserted after `F12S.Remaining11` in import order, compiled from a folder `R6/` as flat modules, then
+  `F12S.Remaining12`. **Proposal (deviation from the design's `F12S/R6/*.lean` names):** copy the files
+  unmodified into `R6/` as flat modules (as `Lumen/`, `Generated/`), so no import is renamed and every sha256 stays
+  that of `r6-work/src/`; the audit compares hashes. The module list must be regenerated at leg 16 proper (legs 12,
+  13, 15 still change).
+- `pkg/README-R6-draft.md`: the README sentences ("`c12_69` is replaced by its numeric ledger"; "a Lean check of the
+  assembly, not a Lean proof of conjecture 12"; 19 hypotheses plus the ledger until M3 and the audit).
+
+## Leg 14, `lines_cover`: `R6LinesCover`, `R6CheckLinesCover` — DONE (17:48 UTC)
+
+| file | lines | sha256 (16) | exit | wall | peak RSS |
+|---|---:|---|---:|---:|---:|
+| `src/R6LinesCover.lean` (imports `R6Check69SoundA`, `R6Lines69`) | 350 | `2ddf90f754ef9e1a` | 0 | 6.8 s (17:48:18) | 6,563 MB |
+| `src/R6CheckLinesCover.lean` | 9 | `391e055d1fafbf27` | 0 | 4.3 s (17:49:54) | 6,510 MB |
+| `gen/linescover.py` (count + `--lean` table) | — | `4c58fc538ae2cab3` | — | — | — |
+| `gen/linescover.out` (its output: the evidence) | — | `efb68e4064580b3a` | | | |
+| `gen/survData69.lean` (generated table, pasted into `R6LinesCover`) | — | `4afe3a75ef8b5793` | | | |
+
+- Axioms: `cover_sound`, `lines_cover_of_survData`: propext, Classical.choice, Quot.sound; the kernel run
+  `survData69_ok : coverOKs lines69E survData69 = true` (`decide +kernel`, well under a second) uses none.
+- The checker tests the count's partition: cap 0 → nothing; else `(1, −N)`, `N ≥ 1`, and each `1 ≤ r ≤ cap` is
+  a retest of `lines69`, or a g = 4 diagonal (Q ∈ {3,4}, t = 2Q, N = 1, r ≤ 2), or the row (4,4,4,8).
+- `linescover.out` still prints the three cap-0 survivors (rows 98, 130, 188) under "BAD: form": with the guard they
+  impose nothing; the Lean checker exempts them by `cap == 0`.
+- What remains: the link `rows69.map survData = survData69` to builder D's Lean rows (not yet generated).
+
+## Leg 14, lines half: `R6CheckLine`, `R6CheckLineSound`, `gen/genlines.py`, `R6Lines69*` — DONE
+
+All compiled on eventeo with `compile.sh` (exit 0; times from inside the lock, 2026-12-23 UTC):
+
+| file | lines | sha256 (16) | wall | peak RSS |
+|---|---:|---|---:|---:|
+| `src/R6CheckLine.lean` (imports `R6Enc` only; Mathlib-free) | 135 | `08f29e3c9ab619cc` | 0.6 s | 480 MB |
+| `src/R6CheckLineSound.lean` (imports `R6CheckLine`, `R6EncSound`, `R6LedgerDefs`) | 456 | `81730f134f4c3e2d` | 37.5 s (17:22:57) | 6.7 GB |
+| `src/R6Lines69_0.lean` (`sq69` + retests 0–3) | 58 | `6d5c2a1bbfdb1fc4` | 89.0 s (17:24:48) | 7,904 MB |
+| `src/R6Lines69_1 … _4.lean` (retests 4–7, 8–11, 12–15, 16–19) | 55 each | `c2100f1f…`, `772b4736…`, `9de76235…`, `b9dabaf8…` | 82–87 s each | 7.8 GB |
+| `src/R6Lines69_5.lean` (retests 20–21) | 35 | `2baf04c5ac6654c8` | 41.3 s | 7.4 GB |
+| `src/R6Lines69.lean` (`lines69`, `lines69_ok`) | 27 | `e157bc3a70667d20` | 4.4 s (17:41:25) | 6.5 GB |
+| `src/R6CheckLines69.lean` (axioms) | 8 | `a3e0729929fc979a` | 4.3 s | 6.5 GB |
+| `gen/genlines.py` (run on eventeo, `nice -n 10`, one process) | 192 | `2ae4cb787ad1d0bb` | seconds | — |
+
+- **Interface for leg 15 (`R6Final`):** namespace `F12S.R6.L4`; `lines69 : List Line4` (the 22 decoded retests) and
+  `lines69_ok : ∀ l ∈ lines69, l.OK`. Soundness: `line_ok_of_check (sq : List ℕ) (e : Line69)
+  (hs : SideOK e.g e.Q e.t (decode e).P) (h : checkLine sq e = true) : (decode e).OK`. Axioms of
+  `line_ok_of_check`, `ln3_check`, `lines69_ok`: propext, Classical.choice, Quot.sound only (no `ofReduceBool`,
+  no `trustCompiler`).
+- **The 22 retests** (from referee A's `ledger.py`, PG §4's table AG of parameters): (3,3,1,9) line (1,−3) r = 1–3;
+  (4,4,3,6) r = 3–9; (4,4,6,12) r = 1–2; (4,8,3,6) r = 3–9; (4,8,4,8) r = 3–4; (4,8,6,12) r = 1 (all on (1,−1)
+  except the first). (4,4,4,8) is excluded by A8; r = 1, 2 on (4,4,3,6), (4,8,3,6), (4,8,4,8) are the kept survivors.
+- **Measured:** one retest 19.7 s of kernel type checking (profiler, retest 3), about 4× the design's 5 s
+  estimate (4 × 4,096 coefficient enclosures + 128, plus the certificate loops); 4 retests per file ≈ 85 s,
+  7.9 GB peak (6.5 GB of it the Mathlib import). **Smallest margin:** retest 3, (4,4,3,6) r = 3: 2.660·10⁻³
+  (float estimate of the exact expression, `genlines.py --margins`; our enclosures lose < 10⁻¹²), as in the record.
+- **Checker design:** everything `Nat` on the grid D = 2⁶⁴ except the final comparison, done in core `Rat` (exact);
+  √ by generator certificates (`sq_j`, `cJ`, `cI`, `gk_k`), the ceiling by a certificate `K ≥ N(w + h)`;
+  `SideOK` is not in the checker: it is a hypothesis of `line_ok_of_check` and proved per retest by
+  `norm_num [decode, SideOK, lnI]`. Own small helpers (`forceN`, `lenL`, …) in `F12S.R6.L4`, following builder D's
+  conventions but not importing D's in-progress `R6Check69` (so a change there cannot break leg 14).
+- **Deviations:** (1) the generated data are split into `R6Lines69_0 … _5` plus the aggregator `R6Lines69` (each
+  compile under two minutes); (2) the axiom check file is `R6CheckLines69` (the name `R6CheckLine` is the checker,
+  as the coordinator named it); (3) `line_ok_of_check` takes `SideOK` as a hypothesis (above). No frozen statement
+  touched. Note for later legs: a lemma whose conclusion is `_ < max _ _` did not unify with `Line4.OK`'s last
+  conjunct (whnf ran into `Real` internals); going through `lt_max_iff` first works (`final_or`).
 
 ## Leg 7: `R6Joint` (E1–E4) — DONE
 

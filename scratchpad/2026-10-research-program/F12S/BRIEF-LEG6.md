@@ -136,3 +136,19 @@ LEAVES after leg 13 (`gen/genleaves.py`, `R6Leaves69_<n>`, the discharge of `Cov
 **Update of 16:58 UTC.** One more corrected statement: D3 `split'` (leg 8; adds `0 ≤ P.w`, `0 ≤ P.p`, the defect of
 D4). Built: legs 1 to 8, `R6LayerDefs`, `R6LedgerDefs`, `R6Diag` (without `leaf_sound`, which goes into
 `R6DiagSound`). Builder A is on legs 9, 11, 15.
+
+**Update of 17:39 UTC: the ledger gets a fifth field (decision of the director on builder A's finding).** The frozen
+`Ledger69` does not link `lines` to the rows' survivors (with `lines = []` it can hold while a survivor with r ≤ cap
+stays unexcluded), so J3 is not provable from it. Accepted under rule 5: `Ledger69'` = the four frozen fields plus
+
+    lines_cover : ∀ e ∈ rows, ∀ D ∈ e.2, ∃ N : ℕ, 1 ≤ N ∧ D = (1, -(N : ℤ)) ∧ ∀ r, 1 ≤ r → r ≤ e.1.cap D →
+      (∃ l ∈ lines, l.g = e.1.g ∧ l.d = e.1.d ∧ l.Q = e.1.Q ∧ l.t = e.1.t ∧ l.N = N ∧ l.r = r) ∨
+      (e.1.g = 4 ∧ (e.1.Q = 3 ∨ e.1.Q = 4) ∧ e.1.t = 2 * e.1.Q ∧ N = 1 ∧ r ≤ 2)
+
+(the exact text is the one in `R6Final` and at the top of `NOTES-A.md` under "FOR BUILDER B"; the second disjunct
+follows builder C's hand-over). J3 is proved as `c12_69_of_ledger' : Ledger69' rows lines leaves → Field69`; the
+frozen `Ledger69` is not defined. Milestone M2 is this primed theorem. The Boolean checker for `lines_cover` on
+the encoded rows and lines, its soundness and the kernel run are builder B's. More corrected statements (rule 5):
+J1 `row_sound'` (adds `u ≠ 0`), H1 `fixed_line'` (adds `u ≠ 0`, `1 ≤ l.N`, `l.b₀ < l.S`). Built: legs 1 to 9, 11,
+`R6DiagSound`, `R6CheckLine` with its soundness, `R6Lines69_0` to `_4`. The auditor (leg 17) checks the five-field
+ledger against PG §§4, 5 and the count 22 = 28 − 6.

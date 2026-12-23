@@ -39,7 +39,7 @@ def qmul (a b : NQ) : NQ := (Nat.mul a.1 b.1, Nat.mul a.2 b.2)
 def qsub (a b : NQ) : NQ := (Nat.sub (Nat.mul a.1 b.2) (Nat.mul b.1 a.2), Nat.mul a.2 b.2)
 def qle (a b : NQ) : Bool := Nat.ble (Nat.mul a.1 b.2) (Nat.mul b.1 a.2)
 def qlt (a b : NQ) : Bool := Nat.blt (Nat.mul a.1 b.2) (Nat.mul b.1 a.2)
-def qmin (a b : NQ) : NQ := cond (qle a b) a b
+def qmax (a b : NQ) : NQ := cond (qle a b) b a
 
 /-- `l[i]` (0-based), `0` outside -/
 def nthN : List Nat → Nat → Nat
@@ -232,7 +232,7 @@ def sideOK (r : Row69) : Bool :=
   let α : NQ := qsub (1, 10) (qadd (qmul (Nat.mul 2 r.Q, 1) (fq r)) (9, M))
   let one : NQ := (1, 1)
   and (and (and (and (Nat.blt 0 r.wd) (Nat.blt 0 r.hd)) (and (Nat.blt 0 r.pd) (and (Nat.blt 0 r.cd) (Nat.blt 0 r.fd))))
-        (Nat.blt 0 r.Q))
+        (and (Nat.blt 0 r.Q) (and (Nat.blt 0 r.d) (Nat.blt 0 r.t))))
   (and (and (qlt (2, 1) (qmul (fq r) (M, 1))) (qlt (qadd (qmul (Nat.mul 2 r.Q, 1) (fq r)) (9, M)) (1, 10)))
   (and (and (qlt (qadd (wq r) (hq r)) (Nat.mul r.g 1599995, M)) (Nat.blt 0 r.hn))
   (and (and (qle (hq r) (wq r)) (Nat.blt 0 r.cn))
@@ -366,10 +366,10 @@ def n5OK (sq : List Nat) (pp : List (Nat × Nat × Nat)) (tx ty : Tab69) (r : Ro
 
 /-! ## N6: the lines -/
 
-/-- `10/(3 π³ min(h,c) 33²) < μ` with `1/π³ ≤ piDen³/piLoN³` -/
+/-- `10/(3 π³ min(h,c) 33²) < μ` with `1/π³ ≤ piDen³/piLoN³` and `1/min(h,c) = max(1/h, 1/c)` -/
 def farOK (r : Row69) : Bool :=
   qlt (qmul (Nat.mul 10 (Nat.pow piDen 3), Nat.mul 3 (Nat.mul (Nat.pow piLoN 3) (Nat.mul 33 33)))
-        (qmin (r.hd, r.hn) (r.cd, r.cn)))
+        (qmax (r.hd, r.hn) (r.cd, r.cn)))
       (r.mu, D)
 
 /-- per direction: `(2 (Σ_{k ≤ 64} √k x_{kN} y_{kL} + 4/(5 π⁴ h c (LN)² 64² 8)))² < μ² (cap + 1)` -/

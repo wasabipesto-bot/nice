@@ -5,11 +5,11 @@ with tempfile.TemporaryDirectory(prefix="nc-lint-", dir=os.path.expanduser("~/.c
     st=Path(tmp); sk=g['copy_tree'](st); g['chunks_archive'](st); g['experiments'](st); g['findings'](st); g['handwritten'](st,"2026-12-23")
     bad,watch=g['lint'](st); miss=g['dangling'](st)
     print("BAD",len(bad),bad[:8]); print("WATCH",len(watch),watch[:8]); print("dangling",len(miss))
-    print("skipped", [s for s in (sk or []) if any(k in str(s) for k in ("W2/p1","W2/p12","cubes","q5-ref"))])
+    print("skipped", [s for s in (sk or []) if any(k in str(s) for k in ("p15","TL/","p6b","p1t"))])
     print("q1 staged?", (st/"EX/q1").exists(), "W2?", (st/"W2").exists())
     e=(st/"EXPERIMENTS.md").read_text()
-    print("ids", [i for i in ("MB.2","TB.4","EX.13") if f"## {i} " in e])
-    for f in ["W2/P12-MOMENT.md","W2/REFEREE-P12.md","W2/P1-CONJECTURE-T.md","W2/REFEREE-P1T.md","EX/REFEREE-Q5-RERUN.md","EX/Q-ADVERSARY.md","ADVISOR/2026-12-23-cubes.md"]:
+    print("ids", [i for i in ("C1.4","Z3.6","BX.7","TB.5") if f"## {i} " in e])
+    for f in ["EX/P15-EXTERIOR.md","EX/REFEREE-P15.md","TL/EFFECTIVE.md","TL/REFEREE-TL.md","W2/P6-TEMPLATES.md","W2/REFEREE-P6B.md","W2/P1T-LEVEL3.md","W2/REFEREE-P1T3.md","W2/REFEREE-P1T3-R4.md"]:
         t=(st/f).read_text()
         for p in sorted(set(re.findall(r'`([A-Za-z0-9_.~-]+/[A-Za-z0-9_./-]*)`', t))):
             q=p.split(' ')[0]

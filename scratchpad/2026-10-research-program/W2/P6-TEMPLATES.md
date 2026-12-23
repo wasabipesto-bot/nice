@@ -1,11 +1,27 @@
 # P6 for every large base: templates with large coefficients (wave 2, assignment P6B)
 
+**Refereed once on 2026-12-23 (`W2/REFEREE-P6B.md`, scripts `W2/p6b-ref/`): no error in the proof of Theorem P6\*; the referee's two repairs (Corollary 1, §7 method 2) applied 2026-12-23 17:39 UTC (`date -u` in the same call); method 1 of §7 then run in full (§7a).**
+
 *Written 2026-12-23 from 16:35 UTC (`date -u` at 16:35:00 before the first file was written) by one agent of this
 program, alone, no subagents. Folder `W2/p6b/`; computations on ivory (under a second each, under the wrapper of
-`TOOLS/IVORY-RULES.md`) and on the M4 (`~/claude/w2-p6b/`, `nice -n 19`, one process at a time). Labels: **[P]**
+the machine rules (not published)) and on the M4 (`~/claude/w2-p6b/`, `nice -n 19`, one process at a time). Labels: **[P]**
 proved here, proof in this report; **[V]** verified by computation (script, command, output named); **[R]** read in
-the record (place given); **[J]** my judgement. P = `/home/claude/projects/nice/scratchpad/2026-10-research-program`.
-Not refereed.*
+the record (place given); **[J]** my judgement. P = this program's directory.
+Refereed once, see the first line.*
+
+## Status after refereeing
+
+**Theorem P6\* (final form, as refereed once; written proof, not in Lean).** Let b ≥ 2 with b mod 5 ≠ 1, b mod 4 ≠ 3
+and K := ⌊(b − 2)/5⌋ ≥ 1,404 (equivalently b ≥ 7,022). Then for every r with r²(r + 1) ≡ b(b − 1)/2 (mod b − 1) and
+C = {n ∈ I_b : n ≡ r (mod b − 1)}, Λ_C = Λ_triv; equivalently every weighting w and modulus M with
+Σ_{digits of n², n³} w constant mod M on C has w ≡ α + β·d with (b − 1)β ≡ 0 (mod M).
+
+The referee (`W2/REFEREE-P6B.md`) found no error in its proof and recomputed it independently (12 bases 7,022–25,005,
+68 classes; index exactly b − 1 in all classes of 7,022 and 7,029). Repairs applied: the proviso in Corollary 1 (and
+§0 item 3); §7 method 2 rewritten (its F0 check fails at ≥ 522 bases of 810–3,201). **Not checked by the referee:**
+my own programs and outputs beyond the files he names; the §7 class counts and cost samples (read only); the outputs
+of `explore.py`, `sqpairs.py`, `sets.py`; the lower-K variant of F0 in §9 (not written out); the below-threshold
+sample (read only). The run of §7a has not been checked by a second program.
 
 ## 0. Result in brief
 
@@ -20,7 +36,8 @@ Not refereed.*
 3. **[P] Why labels 2, 3, 5, 8 never get a pivot.** For every polynomial with nonnegative integer coefficients, no cube
    coefficient is 2 or 5, and the numbers of cube coefficients ≡ 1 and ≡ 2 (mod 3) equal the numbers of coefficients
    ≡ 1 and ≡ 2 (mod 3). So every template vector, of any degree and height, lies in the kernel of
-   ψ = (v_2, v_5, φ_1, φ_2) (φ_i = sum of the coordinates at labels ≡ i mod 3): every template lattice has corank
+   ψ = (v_2, v_5, φ_1, φ_2) (φ_i = sum of the coordinates at labels ≡ i mod 3), provided the cube coefficients that do
+   not cancel between the two polynomials are below b (true for every template vector used here): every template lattice has corank
    at least 4 in Λ_0 (exactly 4 once large coefficients are allowed, item 2), and the missing directions are labels
    2, 3, 5, 8 (Proposition 1). The referee's TC′ needs the
    term Λ_0 ∩ Z^[0,8], and S8 is exactly the statement that Λ_C reaches the four invariants.
@@ -33,9 +50,11 @@ Not refereed.*
    7,022–7,100, all residues of b mod 5 and mod 3, and 8,000, 9,998, 10,004, 12,002, 15,000, 20,002), 324 root classes,
    every predicted vector equal to the computed one, determinant −3 in every class; and at six bases (7,022–7,030) the
    full set of roots of two classes each, with the exact index of the span of all differences equal to b − 1 (§6).
-6. **Open:** the computation 101 ≤ b ≤ 7,021 (4,152 bases, 29,288 root classes). A cost sample (§7): for
-   3,202 ≤ b ≤ 7,021 only a 5-dimensional check remains (about 10 minutes of one core for all 17,691 classes); for
-   810 ≤ b ≤ 3,201 hybrid certificates with the same families (about 8 core-hours, with a fallback at some bases);
+6. **Open:** the computation 101 ≤ b ≤ 3,201 (1,860 bases, 11,597 root classes). **[V] 3,202 ≤ b ≤ 7,021 done by
+   computation (method 1, §7a; certificates stored, not yet checked by a second program).** For
+   810 ≤ b ≤ 3,201 hybrid certificates with the same families work only where the layout's slots do not overlap: the
+   F0 check fails at 522 of the 1,435 bases (all in 822–2,334; referee's count, a lower bound), which have no proof by
+   that method as it stands, and the fallback has not been run;
    below 810 the families do not fit and the report's general certificates are needed (about 4 core-days with the report's program).
    The referee's TC′ with coefficients in {0, 1, 2} is not proved (and not needed).
 
@@ -95,7 +114,9 @@ the two sets. ∎
 
 **Corollary 1.** If co(R) = co(R′), then κ = [co(R³)] − [co(R′³)] satisfies κ_2 = κ_5 = 0 and φ_1(κ) = φ_2(κ) = 0;
 the same holds for the H̃-form κ + (Σκ)·(−e_0) of the template vector. So every template vector of the report (any
-coefficients, any degree) lies in Λ_0 ∩ ker ψ. In particular the template lattice meets Z^[0,8] inside
+coefficients, any degree) lies in Λ_0 ∩ ker ψ, *provided the cube coefficients that do not cancel between R and R′ are
+below b* (the referee's repair, `REFEREE-P6B.md` §1: if a non-cancelling cube coefficient is ≥ b, H̃ splits it into
+digits and ψ need not vanish; all template vectors used, those of BX.6 §5.3 and of §3 with t ≤ m, satisfy it). In particular the template lattice meets Z^[0,8] inside
 Λ_T(8) := {v ∈ Λ_0 ∩ Z^[0,8] : ψ(v) = 0}, which has rank 3 (nine coordinates, six independent conditions;
 `algebra.py`, "rank of constraints … kernel rank 3"). This explains the measured "labels without a pivot: 1, 2, 3, 5, 8"
 at every degree (report §5.3; `W2/p6/template_D9_c2.txt`): in a Hermite form with high labels first, at most three
@@ -293,14 +314,31 @@ I ran samples only (M4 runs `run2.sh`, 17:03–17:06 UTC, and `run3.sh`, 17:06�
    12 ≤ b < 400), computes their histograms exactly and stops when the images generate M. Sample (output
    `hybrid_phi_sample.txt`): b = 3,202, 4,000, 5,000, 6,000, 7,020, all 24 classes certified, 7 to 10 members per class,
    0.01–0.04 s per class. **Estimate: 17,691 classes × ≈ 0.03 s ≈ 10 minutes on one M4 core.**
-2. **≈ 810 ≤ b ≤ 3,201: hybrid certificates.** The slot lemma does not apply, so `hybrid.py` builds the cube-template
-   pair for every t ≤ m with the same layout, computes the actual difference of histograms and requires it to equal
-   τ_t (then T\* ⊆ Λ_C is verified, not proved), then does step 1. Sample (output `hybrid_tau_sample.txt`): b = 810,
-   1,200, 2,000, 2,500, 3,000 certified in every class (42 classes; 0.32 s, 0.8 s, 3.0 s, 4.0–4.5 s, 6.5 s per
-   class); at b = 830 and 900 every F0 pair (t ≡ 0 mod 3)
-   collides and the check fails, so a fallback is needed there (the actual vectors fed to a sparse Hermite form, as in
-   `construct.py --full`, or the low-degree F0 variant of §9). Cost grows like b²: 0.3 s per class at 810, 4.5 s at
-   2,500. **Estimate: 9,452 classes × ≈ 3 s ≈ 8 hours on one core, plus the fallback at the failing bases.**
+   **What a verifier must check per class (method 1).** Given a line (b, r, K, members n_0, …, n_k): (i) b is
+   admissible and K = ⌊(b − 2)/5⌋ ≥ 640 (this is what makes T\* ⊆ Λ_C a theorem, Proposition 5(a); nothing about the
+   templates is computed); (ii) r²(r + 1) ≡ b(b − 1)/2 (mod b − 1), so that C is a root class; (iii) each n_i lies in
+   I_b (the digit counts of n_i² and n_i³ in base b add up to b) and n_i ≡ r (mod b − 1); (iv) the histograms h(n_i)
+   computed independently; (v) the vectors Φ(h(n_i) − h(n_0)) = (v_2, v_5, φ_1, φ_2, σ) — σ = (Σ d·v_d)/(b − 1), which
+   must be an integer (automatic by (iii)) — span a lattice of rank 5 and determinant ±3 in Z⁵. Then Φ(Λ_C) ⊇ that
+   lattice, which has index 3 and lies in M (Lemma 3(d)), so equals M, and Implication\* gives Λ_C = Λ_triv. Nothing
+   else is needed: the certificate does not have to show which members are "random", nor anything about A, Y. In the
+   file each member is written as n_i = A_i·b^K + Y_i (A_i, Y_i decimal, K on the line), see §7a.
+2. **≈ 810 ≤ b ≤ 3,201: hybrid certificates (corrected after refereeing).** The slot lemma does not apply, so
+   `hybrid.py` builds the cube-template pair for every t ≤ m with the layout n = A·b^K + u·b^(4(3 deg R′ + 1)) + R(b⁴),
+   computes the actual difference of histograms and requires it to equal τ_t (then T\* ⊆ Λ_C is verified, not proved),
+   then does step 1. My sample (`hybrid_tau_sample.txt`) certified every class at b = 810, 1,200, 2,000, 2,500, 3,000
+   and failed at 830 and 900. **What fails** (referee, `REFEREE-P6B.md` §7, `W2/p6b-ref/f0_830_out.txt`,
+   `f0_band_all.txt`): the F0 partner has degree 13, so its absorber sits at H_f = 160 while K is only 162–639 here; the
+   e = 1 windows of slot (3, (1, 1, 0)), at K + 160 + 4k, overlap those of slot (3, (0, 2, 0)), at 320 + 4k′, with
+   shift K − 160. At shift 1 (b = 810) a coefficient meets the same coefficient and the collision cancels between R
+   and R′; from shift 4 on it meets a neighbour, which differs between R and R′, and every F0 check fails. **For which
+   bases:** the referee's re-implementation (first class of each base, labels t = 6, 9, 12, 30) finds the F0 check
+   failing at **522 of the 1,435 admissible bases of 810–3,201, all between 822 and 2,334** (522 of the 916 admissible
+   bases there), none from 2,335 to 3,201; one class and four labels per base, so this is a lower bound. **Those bases
+   have no proof by method 2 as it stands**, and my "fallback at some bases" was wrong in size: it is needed at more
+   than a third of the range. The fallback (the actual vectors, which lie in Λ_C whatever they are, fed to an exact
+   Hermite form with the index checked to be b − 1, or an F0 layout without the overlap) **has not been run**. The
+   ≈ 8 core-hours estimate holds only for the passing bases.
 3. **101 ≤ b ≤ 809: general certificates.** The families do not fit (the F0 pair needs K ≥ 161), so the report's
    certificates are needed (random members, determinants or a Hermite form modulo a determinant). Measured: the
    report's run at 33–100 took about 2 minutes for 158 classes on the M4 (report §3), the referee's whole M4
@@ -312,8 +350,109 @@ I ran samples only (M4 runs `run2.sh`, 17:03–17:06 UTC, and `run3.sh`, 17:06�
    98 core-hours ≈ 4 core-days (4.0 with exponent 4, 6.7 with exponent 5, anchored at b = 400). A faster index computation (the referee's echelon modulo a
    determinant, in C) or families with a smaller layout (§9) would cut this; I did not try.
 
-[J] So the whole remainder is a computation of roughly 4 to 7 days of one core, dominated by 101–809; the range
-above 810 costs about a working day of one core (and 3,202–7,021 alone ten minutes). I ran no more than the samples.
+[J] So the remainder 101–3,201 is a computation of roughly 4 to 7 days of one core for 101–809 (method 3), plus
+method 2 at the passing bases of 810–3,201 (about 8 core-hours) and, at the at least 522 failing bases, a fallback whose
+cost is not measured. Method 1 (3,202–7,021) has been run (§7a).
+
+## 7a. The range 3,202 to 7,021 by computation (unverified by a second program)
+
+**[V] Method 1 run in full** (M4, one process, `nice -n 19`): every admissible 3,202 ≤ b ≤ 7,021, every root class.
+Program `W2/p6b/cert.py` (with `construct.py`, `gap.py`, `hybrid.py`; sha256 of the four in `cert_sha256.txt`),
+command `cert.py 3202 7021 20261223 40 cert_3202_7021.txt`. Members: n = A·b^K + Y with A uniform in [A₀, A₁]
+(A₀ = ⌈b^θ₀⌉, A₁ the largest A with (A + 1)·b^K ≤ the end of I_b) and Y uniform below b^20, shifted so that n ≡ r
+(mod b − 1); each n is asserted to lie in I_b (digit count) and in the class; members are drawn until the Φ-images of
+h(n_i) − h(n_0) span a rank-5 lattice of determinant 3, at most 40 per class (the draw limit). This member rule (not
+uniform in I_b, unlike the samples of §7) keeps each member to about 80 characters. A class not certified within 40
+draws is written as a NOCERT line. Run 17:38:45–17:47:21 UTC, wall time 516 s: **2,292 bases,
+17,691 root classes, 16,967 certified, 724 not certified within 40 draws** (4.1 %, every one listed in the NOCERT lines
+and in the summary). [J] The cause is the sparse member rule: labels 2 and 5 occur rarely among the digits of such n,
+so the coordinates v_2, v_5 of the Φ-images move slowly; no class failed for another reason.
+
+**Second pass, declared (not silent).** The 724 classes of the NOCERT lines, and only those, were run again with the same member rule, a new
+seed and a draw limit of 200: `cert_retry.py 3202 7021 20261224 200 cert_retry_3202_7021.txt cert_3202_7021.txt`
+(17:47:32 UTC, wall time 39 s): **724 of 724 certified**, with up to 128 members.
+
+**Files.** `W2/p6b/cert_3202_7021.txt` (pass 1, 17.96 MB, 17,691 lines), `W2/p6b/cert_retry_3202_7021.txt`
+(pass 2, 1.42 MB, 724 lines), summary `W2/p6b/cert_3202_7021_SUMMARY.txt` (bases, classes, certified, the list of the
+724 pass-1 failures, seeds, draw limits, wall times, sha256 of the programs and of both certificate files); raw
+summaries `cert_3202_7021.txt.summary`, `cert_retry_3202_7021.txt.summary`. Not compressed (19.4 MB together).
+
+**Outcome.** **[V] Every root class of every admissible base 3,202 ≤ b ≤ 7,021 (17,691 classes) has a certificate
+of the kind described in §7 item 1, so, by Proposition 5(a) and Implication\*, P6(b, C) holds there — conditional
+on my programs being right; no second program has checked the certificates.** With Theorem P6\* (b ≥ 7,022) and
+BX.6 (12 ≤ b ≤ 100), what is open of item P6 is 101 ≤ b ≤ 3,201 (1,860 bases, 11,597 classes).
+
+## 7b. Part A: 810 ≤ b ≤ 3,201 by method 2 repaired (unverified by a second program)
+
+**Layout B** (`W2/p6b/parta.py`). For each label t ∈ {4, 6, 7, 9, …, m} a pair (R, R′) and members
+n = A·b^K + u·b^H + R(b^g), u ≡ r − A − R(1) (mod m), A = ⌈b^θ₀⌉:
+- F1 (t ≡ 1, t ≥ 4) and F2 (t ≡ 2, t ≥ 11) as in §3; **F0′** (t ≡ 0, t ≥ 30): R = 1 + 3x + λx³, R′ = 1 + 3x + λx⁴,
+  λ = (t − 27)/3 (Lemma 2 on {0, 1, 3} / {0, 1, 4}: merged label t = 27 + 3λ, vector τ′_t = e_t − e_27 − e_{t−27} + e_0);
+  all three with (g, H) = (4, 52);
+- for t ∈ {6, 9, …, 27} eight fixed pairs of degree ≤ 7 and coefficients ≤ 2 (table SMALL in `parta.py`, found by
+  `explore.py 7 2 30 4`, output `explore_D7_small.txt`), with (g, H) = (3, 66). Their vectors v_t are listed in
+  `parta_algebra_out.txt`; each is e_t + (labels < t), in Λ_0 ∩ ker ψ, and v_6 = τ_6.
+
+**[P] What is proved (Proposition 5(a′)).** For admissible b with K ≥ 264 (b ≥ 1,322) and every root class C, the
+two members of each pair lie in C and their histogram difference is v_t (τ_t, τ′_t or the table vector). Proof:
+Lemma 4 with P₂ = 0. F-families: g = 4, D = 4, W = H = 52, condition K ≥ 3·52 + 52 = 208; value bounds exactly as in
+Proposition 5(a) (R(1) ≤ λ + 3 ≤ b/2); u·b^52 + R(b⁴) < b^53 ≤ b^K. Small pairs: g = 3, D = 7, W = H = 66, condition
+K ≥ 264; values: e = 0 ≤ 6(b − 1)³ < b⁴; e = 1 ≤ 6(b − 1)²·2 < b³; e = 2 ≤ 3(b − 1)·9 < b³ (largest square coefficient
+9); e = 3 ≤ 36; the cube coefficients that do not cancel are ≤ 36 < b; u·b^66 + R(b³) < b^67 ≤ b^K. The polynomial
+facts (equal coefficient and square multisets, the cube differences) are Lemma 2 for the families and a finite exact
+check for the eight pairs (`parta_algebra.py 400`, output `parta_algebra_out.txt`). **Lemma 3 carries over** with
+any vectors v_t ∈ Λ_0 ∩ ker ψ of the form e_t + (labels < t) for t ∈ {4, 6, 7, 9, …, m}: v_4, v_6, v_7 lie in Λ_T(8)
+and are unitriangular on (4, 6, 7), so they span it, and the top-down reduction is unchanged; hence
+span{v_t} = Λ_triv ∩ ker Φ = T\* ⊆ Λ_C, and Implication\* holds for K ≥ 264 with this layout.
+
+**[V] What is only verified per class (810 ≤ b ≤ 1,321, K < 264).** The run builds the two members of every t with the
+default H; if their actual difference v fails the test "Σv = 0, Σ d·v_d = 0, ψ(v) = 0, largest label t with
+v_t = 1", it tries the alternatives ALT_H (a fixed list in `parta.py`, in order) and records the H that passed. Any
+such v lies in Λ_C (a difference of members), so the same reduction gives T\* ⊆ Λ_C. A class where some t passes with
+no H is NOCERT.
+
+**Test on the referee's 522 failing bases** (`ref_failing_bases.txt`, extracted from `W2/p6b-ref/f0_band_all.txt`;
+`parta.py test 20261225 1 <bases>`, one random class per base, every t checked, output `parta_test_522.txt`):
+PARTA_TEST. The first test run crashed on an empty difference vector at b = 833 (`parta_test_522_crashed.txt`;
+fixed: an empty v fails the test) and was restarted with the longer ALT_H list.
+
+**Certificate format and what a verifier checks per class.** Lines `CERT b r K tau=proved | A:Y …` (K ≥ 264) or
+`CERT b r K tau=checked[,alt=t:H,…] | A:Y …` (K < 264):
+1. b admissible, K = ⌊(b − 2)/5⌋, r a root (as in §7, method 1), and the A:Y members: each n = A·b^K + Y in I_b and
+   ≡ r; their Φ-images of differences span a rank-5 lattice of determinant ±3;
+2. if `tau=proved`: K ≥ 264 (then T\* ⊆ Λ_C is Proposition 5(a′); nothing to compute);
+3. if `tau=checked`: for every t ∈ {4, 6, 7, 9, …, m}: the pair of the table, H = the recorded value for t if listed
+   under alt, else the default (52 for F1/F2/F0′, 66 for the small pairs), g = 4 or 3, A = ⌈b^θ₀⌉ (the least A with
+   A·b^K ∈ I_b), u = (r − A − R(1)) mod (b − 1); both members in I_b and ≡ r; the difference v of their histograms
+   passes the test above.
+**Full run:** PARTA_RUN.
+
+## 7c. Part B: 101 ≤ b ≤ 809 by general certificates in C (unverified by a second program)
+
+**Method** (`W2/p6b/partb.py`, `W2/p6b/detmod.c`; sha256 in `partb_sha256.txt`). Criterion: BX.6 Lemma 3 — members
+n_0, …, n_{k−1} of the class, rows h(n_i) − h(n_0) (i ≥ 1) on labels 1, …, m; if some m-subsets of rows have nonzero
+integer determinants with gcd m, then Λ_C = Λ_triv. [P] Nothing is concluded from a computation modulo a prime:
+(i) the subsets are *chosen* by elimination modulo 16,777,213 (a heuristic step; a bad choice only costs time);
+(ii) each determinant D is computed modulo 24-bit primes whose product exceeds 2·(H + 1), H = Π‖row‖ the Hadamard
+bound, so the CRT value in the symmetric range is D exactly; (iii) gcd and the comparison with m are exact integer
+arithmetic in Python. The C code keeps entries as uint64 with lazy reduction (each product < 2^48, at most m ≤ 1,023
+updates between reductions, so < 2^58).
+**Members, reproducible without the program**: I_b = [lo, hi) in closed form; n_min the least n ≥ lo with n ≡ r
+(mod m); N = (hi − 1 − n_min) // m + 1. If N ≤ 3m: all members n_i = n_min + i·m. Otherwise n_i = n_min + m·(X_i mod N),
+X_i = the big-endian integer of SHA-256("P6B:b:r:i:0") ‖ SHA-256("P6B:b:r:i:1") ‖ … (J blocks, 256J ≥ bitlen(N) + 128),
+for i = 0, …, k − 1 with k = c(m + 10), c the first of 1, 2, 4 that gives a certificate (prefix-consistent; k is on
+the line). At most 8 subsets per class (64 when the whole class is used).
+**Certificate line**: `CERT b r k kind s | excl_1 ; … ; excl_s | D_1 … D_s` with kind ∈ {all, sha}, excl_j the row
+indices (1, …, k − 1) left out of subset j, D_j its determinant (rows in increasing index order).
+**What a verifier checks per class**: regenerate the k members by the rule; each in I_b (digit counts of n², n³ add up
+to b) and ≡ r (mod b − 1); r a root; the histograms; for each j the m × m determinant of the rows not in excl_j,
+exactly, equal to D_j and nonzero; gcd(D_1, …, D_s) = b − 1.
+**[V] Validation**: `partb.py 12 100` (M4, 4.3 s): **54 bases, 191 classes, 191 certified**, the same classes as BX.6
+(all certified there), output `partb_val_12_100.txt`. b = 150, 200, 300, 400: every class certified (2, 2, 4, 8),
+0.2, 0.3, 3.2, 15.9 s, i.e. 0.1, 0.15, 0.8, 2.0 s per class against 1.4, 5.9, 27, 41 s for the report's `gen2.py`
+(§7 item 3): 14 to 40 times faster. Re-estimate (`estimate.py 101 809 200:0.15 300:0.8 400:1.99`, output
+`estimate_partb_out.txt`): exponent 3.8, about 4 core-hours for 101–809 (8 with exponent 5).
+**Full run:** PARTB_RUN.
 
 ## 8. Nearest earlier item for each idea
 
@@ -353,7 +492,7 @@ coefficients the corank is exactly 4 (§3), and P6 for large b follows (§5).
 
 - Alone, no subagents. Written only inside `W2/p6b/` and this report; on the M4 only inside `~/claude/w2-p6b/`. Nothing
   under `/tmp` or `/dev/shm`. Nothing pushed or sent.
-- ivory: every computation under the wrapper of `TOOLS/IVORY-RULES.md`, one at a time, load read first (0.05–0.97).
+- ivory: every computation under the wrapper of the machine rules (not published), one at a time, load read first (0.05–0.97).
   **Rules not followed:** (1) two ivory runs went beyond "a few seconds": a first test of `gap.py 12 300` ran 60 s
   until its own timeout (dense vectors in its Hermite form; that part of `gap.py` is not used in this report, only its
   closed-form `interval` function, which `hybrid.py` imports), and a first `hybrid.py --phi-only 3202` ran 20 s until its
@@ -365,5 +504,11 @@ coefficients the corank is exactly 4 (§3), and P6 for large b follows (§5).
   no waiting loop, no `pkill`/`pgrep -f`.
 - Times from `date -u` in the same call.
 - Final `ps` (ivory and M4, 2026-12-23 17:14 UTC, `date -u` in the same call): no process of this assignment runs on
-  either machine (the processes listed for user claude on ivory and for justin on the M4 belong to other sessions).
+  either machine (the processes listed for this program's user on ivory and on the M4 belong to other sessions).
   All M4 outputs are copied into `W2/p6b/`; the M4 folder `~/claude/w2-p6b/` keeps only my scripts and outputs.
+- After refereeing (repairs and the §7a run): ivory used only for editing, `sha256sum`, one 0.1 s test of `cert.py`
+  under the full wrapper with the load read first (0.03), and copying files; M4 runs: `cert.py` (one process, detached with `nohup`, busy count 2 read in a separate call
+  first) and, after it had finished, `cert_retry.py` (busy count 0 read in a separate call first). No sleep. Final
+  state: see the next line.
+- Final `ps` after the §7a run (ivory and M4, 2026-12-23 17:49 UTC, `date -u` in the same call): no process of this
+  assignment runs on either machine. Rules not followed in this round: none that I know of.

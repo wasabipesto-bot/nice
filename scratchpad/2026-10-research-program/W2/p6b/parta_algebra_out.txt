@@ -1,0 +1,9 @@
+small t=6: R=11011 R'=101101 vector=[(0, 1), (3, -2), (6, 1)] deg=5 max_square=4 max_cube=9
+small t=9: R=110102 R'=1101002 vector=[(0, 1), (3, -1), (6, -1), (9, 1)] deg=6 max_square=5 max_cube=18
+small t=12: R=110202 R'=1102002 vector=[(0, 1), (6, -2), (12, 1)] deg=6 max_square=8 max_cube=36
+small t=15: R=100112 R'=1000112 vector=[(0, 1), (3, -1), (12, -1), (15, 1)] deg=6 max_square=5 max_cube=18
+small t=18: R=100122 R'=1002012 vector=[(0, 1), (6, -1), (12, -1), (18, 1)] deg=6 max_square=8 max_cube=36
+small t=21: R=1011012 R'=11011002 vector=[(0, 1), (3, 1), (4, -1), (6, -1), (12, -1), (16, 1), (18, -1), (21, 1)] deg=7 max_square=6 max_cube=27
+small t=24: R=100212 R'=1000212 vector=[(0, 1), (12, -2), (24, 1)] deg=6 max_square=9 max_cube=30
+small t=27: R=12012 R'=102102 vector=[(0, 1), (3, -1), (24, -1), (27, 1)] deg=5 max_square=8 max_cube=36
+all pairs t in {4,6,7,9,...} with lambda <= 400: equal coefficient and square multisets, vector e_t + lower, psi = 0

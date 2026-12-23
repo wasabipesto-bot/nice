@@ -1,0 +1,294 @@
+b=3 L=7 D=1 mu=3 ell=18 window=15 r=1 S=1 h=2 H=9 X=1430  (N=2187)
+p= 0 T=b^2  I1=0 I2=1 I3=0  Gamma=  33.2492   sum_{0<|.|<=3}|W|^2=     23.39  (sum of per-term bounds  1.616e+05)  worst W/bound: LemmaG 0.021  Lemma4(sq) 0.200  geom 1.000
+p= 1 T=b^3  I1=0 I2=1 I3=0  Gamma=  11.1477   sum_{0<|.|<=3}|W|^2=     7.131  (sum of per-term bounds  5.172e+05)  worst W/bound: LemmaG 0.027  Lemma4(sq) 0.095  geom 0.889
+p= 2 T=b^4  I1=1 I2=1 I3=0  Gamma=   2.9188   sum_{0<|.|<=3}|W|^2=     2.364  (sum of per-term bounds  2.145e+06)  worst W/bound: LemmaG 0.029  Lemma4(sq) 0.062  geom 0.444
+p= 3 T=b^5  I1=1 I2=1 I3=0  Gamma=   1.7456   sum_{0<|.|<=3}|W|^2=     0.825  (sum of per-term bounds  9.205e+06)  worst W/bound: LemmaG 0.048  Lemma4(sq) 0.046  geom 0.596
+p= 4 T=b^6  I1=1 I2=0 I3=0  Gamma=   1.3439   sum_{0<|.|<=3}|W|^2=    0.3931  (sum of per-term bounds  3.848e+07)  worst W/bound: LemmaG 0.044  Lemma4(sq) 0.035  geom 0.632
+p= 5 T=b^7  I1=1 I2=0 I3=0  Gamma=   1.2137   sum_{0<|.|<=3}|W|^2=    0.2373  (sum of per-term bounds  1.552e+08)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.024  geom 0.422
+p= 6 T=b^8  I1=1 I2=0 I3=0  Gamma=   1.2555   sum_{0<|.|<=3}|W|^2=    0.2945  (sum of per-term bounds  6.057e+08)  worst W/bound: LemmaG 0.009  Lemma4(sq) 0.011  geom 0.595
+p= 7 T=b^9  I1=1 I2=0 I3=0  Gamma=   2.0374   sum_{0<|.|<=3}|W|^2=     1.297  (sum of per-term bounds  2.298e+09)  worst W/bound: LemmaG 0.019  Lemma4(sq) 0.009  geom 0.715
+p= 8 T=b^10 I1=1 I2=0 I3=0  Gamma=   3.6924   sum_{0<|.|<=3}|W|^2=     4.427  (sum of per-term bounds  8.514e+09)  worst W/bound: LemmaG 0.034  Lemma4(sq) 0.000  geom 0.966
+p= 9 T=b^11 I1=1 I2=0 I3=0  Gamma=   4.2786   sum_{0<|.|<=3}|W|^2=     6.149  (sum of per-term bounds  3.094e+10)  worst W/bound: LemmaG 0.058  Lemma4(sq) 0.000  geom 0.996
+p=10 T=b^12 I1=1 I2=0 I3=0  Gamma=   5.0410   sum_{0<|.|<=3}|W|^2=     7.291  (sum of per-term bounds  1.106e+11)  worst W/bound: LemmaG 0.055  Lemma4(sq) 0.000  geom 1.000
+p=11 T=b^13 I1=1 I2=0 I3=0  Gamma=  13.3492   sum_{0<|.|<=3}|W|^2=     21.36  (sum of per-term bounds  3.897e+11)  worst W/bound: LemmaG 0.104  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^14 I1=1 I2=0 I3=0  Gamma=  23.5038   sum_{0<|.|<=3}|W|^2=     44.69  (sum of per-term bounds  1.357e+12)  worst W/bound: LemmaG 0.103  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^15 I1=1 I2=0 I3=0  Gamma=  54.7157   sum_{0<|.|<=3}|W|^2=     56.24  (sum of per-term bounds  4.679e+12)  worst W/bound: LemmaG 0.067  Lemma4(sq) 0.000  geom 1.000
+b=3 L=8 D=1 mu=4 ell=20 window=16 r=1 S=1 h=2 H=9 X=4292  (N=6561)
+p= 0 T=b^2  I1=0 I2=1 I3=1  Gamma=  29.1426   sum_{0<|.|<=3}|W|^2=     19.35  (sum of per-term bounds  2.512e+04)  worst W/bound: LemmaG 0.026  Lemma4(sq) 0.200  geom 1.000
+p= 1 T=b^3  I1=0 I2=1 I3=1  Gamma=   9.7082   sum_{0<|.|<=3}|W|^2=     5.786  (sum of per-term bounds  6.916e+04)  worst W/bound: LemmaG 0.031  Lemma4(sq) 0.095  geom 0.889
+p= 2 T=b^4  I1=1 I2=1 I3=1  Gamma=   2.6210   sum_{0<|.|<=3}|W|^2=     1.922  (sum of per-term bounds  2.612e+05)  worst W/bound: LemmaG 0.032  Lemma4(sq) 0.063  geom 0.444
+p= 3 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.5830   sum_{0<|.|<=3}|W|^2=    0.6502  (sum of per-term bounds  1.069e+06)  worst W/bound: LemmaG 0.045  Lemma4(sq) 0.046  geom 0.148
+p= 4 T=b^6  I1=1 I2=1 I3=1  Gamma=   1.2206   sum_{0<|.|<=3}|W|^2=    0.2523  (sum of per-term bounds   4.37e+06)  worst W/bound: LemmaG 0.046  Lemma4(sq) 0.036  geom 0.567
+p= 5 T=b^7  I1=1 I2=0 I3=1  Gamma=   1.1093   sum_{0<|.|<=3}|W|^2=    0.1101  (sum of per-term bounds  1.743e+07)  worst W/bound: LemmaG 0.003  Lemma4(sq) 0.029  geom 0.629
+p= 6 T=b^8  I1=1 I2=0 I3=1  Gamma=   1.0629   sum_{0<|.|<=3}|W|^2=   0.06687  (sum of per-term bounds  6.767e+07)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.021  geom 0.413
+p= 7 T=b^9  I1=1 I2=0 I3=1  Gamma=   1.1408   sum_{0<|.|<=3}|W|^2=    0.1741  (sum of per-term bounds   2.56e+08)  worst W/bound: LemmaG 0.010  Lemma4(sq) 0.010  geom 0.594
+p= 8 T=b^10 I1=1 I2=0 I3=1  Gamma=   1.9648   sum_{0<|.|<=3}|W|^2=     1.196  (sum of per-term bounds  9.474e+08)  worst W/bound: LemmaG 0.020  Lemma4(sq) 0.007  geom 0.715
+p= 9 T=b^11 I1=1 I2=0 I3=1  Gamma=   3.6266   sum_{0<|.|<=3}|W|^2=     4.425  (sum of per-term bounds   3.44e+09)  worst W/bound: LemmaG 0.035  Lemma4(sq) 0.000  geom 0.966
+p=10 T=b^12 I1=1 I2=0 I3=1  Gamma=   4.2652   sum_{0<|.|<=3}|W|^2=     6.145  (sum of per-term bounds  1.229e+10)  worst W/bound: LemmaG 0.059  Lemma4(sq) 0.000  geom 0.996
+p=11 T=b^13 I1=1 I2=0 I3=1  Gamma=   5.0105   sum_{0<|.|<=3}|W|^2=      7.26  (sum of per-term bounds  4.331e+10)  worst W/bound: LemmaG 0.056  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^14 I1=1 I2=0 I3=1  Gamma=  13.2370   sum_{0<|.|<=3}|W|^2=     21.14  (sum of per-term bounds  1.508e+11)  worst W/bound: LemmaG 0.104  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^15 I1=1 I2=0 I3=1  Gamma=  21.9137   sum_{0<|.|<=3}|W|^2=     42.68  (sum of per-term bounds    5.2e+11)  worst W/bound: LemmaG 0.103  Lemma4(sq) 0.000  geom 1.000
+p=14 T=b^16 I1=1 I2=0 I3=1  Gamma=  46.3284   sum_{0<|.|<=3}|W|^2=     49.73  (sum of per-term bounds  1.776e+12)  worst W/bound: LemmaG 0.067  Lemma4(sq) 0.000  geom 1.000
+b=3 L=9 D=1 mu=5 ell=22 window=17 r=1 S=1 h=2 H=9 X=12878  (N=19683)
+p= 0 T=b^2  I1=0 I2=1 I3=1  Gamma=  27.7069   sum_{0<|.|<=3}|W|^2=     18.01  (sum of per-term bounds       4611)  worst W/bound: LemmaG 0.031  Lemma4(sq) 0.200  geom 1.000
+p= 1 T=b^3  I1=0 I2=1 I3=1  Gamma=   9.2368   sum_{0<|.|<=3}|W|^2=     5.335  (sum of per-term bounds  1.031e+04)  worst W/bound: LemmaG 0.034  Lemma4(sq) 0.095  geom 0.889
+p= 2 T=b^4  I1=1 I2=1 I3=1  Gamma=   2.4676   sum_{0<|.|<=3}|W|^2=     1.776  (sum of per-term bounds  3.374e+04)  worst W/bound: LemmaG 0.034  Lemma4(sq) 0.063  geom 0.444
+p= 3 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.5176   sum_{0<|.|<=3}|W|^2=    0.5939  (sum of per-term bounds   1.28e+05)  worst W/bound: LemmaG 0.047  Lemma4(sq) 0.046  geom 0.148
+p= 4 T=b^6  I1=1 I2=1 I3=1  Gamma=   1.1749   sum_{0<|.|<=3}|W|^2=    0.2018  (sum of per-term bounds  5.039e+05)  worst W/bound: LemmaG 0.047  Lemma4(sq) 0.037  geom 0.049
+p= 5 T=b^7  I1=1 I2=1 I3=1  Gamma=   1.0708   sum_{0<|.|<=3}|W|^2=   0.07198  (sum of per-term bounds  1.974e+06)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.030  geom 0.557
+p= 6 T=b^8  I1=1 I2=0 I3=1  Gamma=   1.0318   sum_{0<|.|<=3}|W|^2=   0.03137  (sum of per-term bounds  7.591e+06)  worst W/bound: LemmaG 0.003  Lemma4(sq) 0.024  geom 0.628
+p= 7 T=b^9  I1=1 I2=0 I3=1  Gamma=   1.0229   sum_{0<|.|<=3}|W|^2=   0.02271  (sum of per-term bounds  2.859e+07)  worst W/bound: LemmaG 0.005  Lemma4(sq) 0.017  geom 0.411
+p= 8 T=b^10 I1=1 I2=0 I3=1  Gamma=   1.1003   sum_{0<|.|<=3}|W|^2=    0.1275  (sum of per-term bounds  1.055e+08)  worst W/bound: LemmaG 0.011  Lemma4(sq) 0.008  geom 0.594
+p= 9 T=b^11 I1=1 I2=0 I3=1  Gamma=   1.9283   sum_{0<|.|<=3}|W|^2=     1.162  (sum of per-term bounds  3.827e+08)  worst W/bound: LemmaG 0.020  Lemma4(sq) 0.005  geom 0.715
+p=10 T=b^12 I1=1 I2=0 I3=1  Gamma=   3.6446   sum_{0<|.|<=3}|W|^2=     4.425  (sum of per-term bounds  1.367e+09)  worst W/bound: LemmaG 0.035  Lemma4(sq) 0.000  geom 0.966
+p=11 T=b^13 I1=1 I2=0 I3=1  Gamma=   4.2735   sum_{0<|.|<=3}|W|^2=     6.145  (sum of per-term bounds  4.814e+09)  worst W/bound: LemmaG 0.059  Lemma4(sq) 0.000  geom 0.996
+p=12 T=b^14 I1=1 I2=0 I3=1  Gamma=   5.0095   sum_{0<|.|<=3}|W|^2=     7.256  (sum of per-term bounds  1.676e+10)  worst W/bound: LemmaG 0.056  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^15 I1=1 I2=0 I3=1  Gamma=  13.2234   sum_{0<|.|<=3}|W|^2=     21.11  (sum of per-term bounds  5.778e+10)  worst W/bound: LemmaG 0.104  Lemma4(sq) 0.000  geom 1.000
+p=14 T=b^16 I1=1 I2=0 I3=1  Gamma=  21.7077   sum_{0<|.|<=3}|W|^2=     42.49  (sum of per-term bounds  1.974e+11)  worst W/bound: LemmaG 0.103  Lemma4(sq) 0.000  geom 1.000
+p=15 T=b^17 I1=1 I2=0 I3=1  Gamma=  44.0908   sum_{0<|.|<=3}|W|^2=     47.52  (sum of per-term bounds  6.689e+11)  worst W/bound: LemmaG 0.067  Lemma4(sq) 0.000  geom 1.000
+b=3 L=10 D=1 mu=6 ell=24 window=18 r=1 S=1 h=2 H=9 X=38636  (N=59049)
+p= 0 T=b^2  I1=0 I2=1 I3=1  Gamma=  27.2364   sum_{0<|.|<=3}|W|^2=     17.56  (sum of per-term bounds       1091)  worst W/bound: LemmaG 0.034  Lemma4(sq) 0.200  geom 1.000
+p= 1 T=b^3  I1=0 I2=1 I3=1  Gamma=   9.0788   sum_{0<|.|<=3}|W|^2=     5.186  (sum of per-term bounds       1824)  worst W/bound: LemmaG 0.036  Lemma4(sq) 0.095  geom 0.889
+p= 2 T=b^4  I1=1 I2=1 I3=1  Gamma=   2.4108   sum_{0<|.|<=3}|W|^2=     1.728  (sum of per-term bounds       4791)  worst W/bound: LemmaG 0.036  Lemma4(sq) 0.063  geom 0.444
+p= 3 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.5087   sum_{0<|.|<=3}|W|^2=    0.5768  (sum of per-term bounds  1.612e+04)  worst W/bound: LemmaG 0.048  Lemma4(sq) 0.047  geom 0.148
+p= 4 T=b^6  I1=1 I2=1 I3=1  Gamma=   1.1641   sum_{0<|.|<=3}|W|^2=    0.1936  (sum of per-term bounds  5.964e+04)  worst W/bound: LemmaG 0.048  Lemma4(sq) 0.037  geom 0.049
+p= 5 T=b^7  I1=1 I2=1 I3=1  Gamma=   1.0595   sum_{0<|.|<=3}|W|^2=   0.06491  (sum of per-term bounds  2.264e+05)  worst W/bound: LemmaG 0.002  Lemma4(sq) 0.031  geom 0.016
+p= 6 T=b^8  I1=1 I2=1 I3=1  Gamma=   1.0228   sum_{0<|.|<=3}|W|^2=   0.02442  (sum of per-term bounds  8.573e+05)  worst W/bound: LemmaG 0.002  Lemma4(sq) 0.026  geom 0.553
+p= 7 T=b^9  I1=1 I2=0 I3=1  Gamma=   1.0135   sum_{0<|.|<=3}|W|^2=   0.01395  (sum of per-term bounds  3.203e+06)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.021  geom 0.627
+p= 8 T=b^10 I1=1 I2=0 I3=1  Gamma=   1.0086   sum_{0<|.|<=3}|W|^2=  0.009419  (sum of per-term bounds  1.178e+07)  worst W/bound: LemmaG 0.006  Lemma4(sq) 0.016  geom 0.410
+p= 9 T=b^11 I1=1 I2=0 I3=1  Gamma=   1.0882   sum_{0<|.|<=3}|W|^2=    0.1132  (sum of per-term bounds  4.262e+07)  worst W/bound: LemmaG 0.011  Lemma4(sq) 0.007  geom 0.594
+p=10 T=b^12 I1=1 I2=0 I3=1  Gamma=   1.9159   sum_{0<|.|<=3}|W|^2=     1.153  (sum of per-term bounds   1.52e+08)  worst W/bound: LemmaG 0.020  Lemma4(sq) 0.004  geom 0.715
+p=11 T=b^13 I1=1 I2=0 I3=1  Gamma=   3.6369   sum_{0<|.|<=3}|W|^2=     4.425  (sum of per-term bounds  5.353e+08)  worst W/bound: LemmaG 0.035  Lemma4(sq) 0.000  geom 0.966
+p=12 T=b^14 I1=1 I2=0 I3=1  Gamma=   4.2735   sum_{0<|.|<=3}|W|^2=     6.145  (sum of per-term bounds  1.863e+09)  worst W/bound: LemmaG 0.059  Lemma4(sq) 0.000  geom 0.996
+p=13 T=b^15 I1=1 I2=0 I3=1  Gamma=   5.0081   sum_{0<|.|<=3}|W|^2=     7.255  (sum of per-term bounds  6.421e+09)  worst W/bound: LemmaG 0.056  Lemma4(sq) 0.000  geom 1.000
+p=14 T=b^16 I1=1 I2=0 I3=1  Gamma=  13.2219   sum_{0<|.|<=3}|W|^2=     21.11  (sum of per-term bounds  2.193e+10)  worst W/bound: LemmaG 0.104  Lemma4(sq) 0.000  geom 1.000
+p=15 T=b^17 I1=1 I2=0 I3=1  Gamma=  21.6861   sum_{0<|.|<=3}|W|^2=     42.46  (sum of per-term bounds  7.433e+10)  worst W/bound: LemmaG 0.103  Lemma4(sq) 0.000  geom 1.000
+p=16 T=b^18 I1=1 I2=0 I3=1  Gamma=  43.8878   sum_{0<|.|<=3}|W|^2=     47.37  (sum of per-term bounds  2.502e+11)  worst W/bound: LemmaG 0.067  Lemma4(sq) 0.000  geom 1.000
+b=3 L=11 D=1 mu=7 ell=26 window=19 r=1 S=1 h=2 H=9 X=115910  (N=177147)
+p= 0 T=b^2  I1=0 I2=1 I3=1  Gamma=  27.0787   sum_{0<|.|<=3}|W|^2=     17.41  (sum of per-term bounds      390.1)  worst W/bound: LemmaG 0.036  Lemma4(sq) 0.200  geom 1.000
+p= 1 T=b^3  I1=0 I2=1 I3=1  Gamma=   9.0263   sum_{0<|.|<=3}|W|^2=     5.136  (sum of per-term bounds      437.9)  worst W/bound: LemmaG 0.037  Lemma4(sq) 0.095  geom 0.889
+p= 2 T=b^4  I1=1 I2=1 I3=1  Gamma=   2.4231   sum_{0<|.|<=3}|W|^2=     1.712  (sum of per-term bounds      800.1)  worst W/bound: LemmaG 0.037  Lemma4(sq) 0.063  geom 0.444
+p= 3 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.5085   sum_{0<|.|<=3}|W|^2=    0.5708  (sum of per-term bounds       2202)  worst W/bound: LemmaG 0.049  Lemma4(sq) 0.047  geom 0.148
+p= 4 T=b^6  I1=1 I2=1 I3=1  Gamma=   1.1602   sum_{0<|.|<=3}|W|^2=    0.1907  (sum of per-term bounds       7368)  worst W/bound: LemmaG 0.049  Lemma4(sq) 0.037  geom 0.049
+p= 5 T=b^7  I1=1 I2=1 I3=1  Gamma=   1.0568   sum_{0<|.|<=3}|W|^2=    0.0633  (sum of per-term bounds  2.657e+04)  worst W/bound: LemmaG 0.002  Lemma4(sq) 0.031  geom 0.016
+p= 6 T=b^8  I1=1 I2=1 I3=1  Gamma=   1.0194   sum_{0<|.|<=3}|W|^2=   0.02212  (sum of per-term bounds  9.797e+04)  worst W/bound: LemmaG 0.002  Lemma4(sq) 0.026  geom 0.005
+p= 7 T=b^9  I1=1 I2=1 I3=1  Gamma=   1.0107   sum_{0<|.|<=3}|W|^2=   0.01236  (sum of per-term bounds  3.611e+05)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.023  geom 0.552
+p= 8 T=b^10 I1=1 I2=0 I3=1  Gamma=   1.0065   sum_{0<|.|<=3}|W|^2=  0.007936  (sum of per-term bounds  1.319e+06)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.019  geom 0.627
+p= 9 T=b^11 I1=1 I2=0 I3=1  Gamma=   1.0044   sum_{0<|.|<=3}|W|^2=  0.005602  (sum of per-term bounds  4.755e+06)  worst W/bound: LemmaG 0.006  Lemma4(sq) 0.014  geom 0.409
+p=10 T=b^12 I1=1 I2=0 I3=1  Gamma=   1.0841   sum_{0<|.|<=3}|W|^2=    0.1093  (sum of per-term bounds  1.693e+07)  worst W/bound: LemmaG 0.011  Lemma4(sq) 0.006  geom 0.594
+p=11 T=b^13 I1=1 I2=0 I3=1  Gamma=   1.9118   sum_{0<|.|<=3}|W|^2=     1.149  (sum of per-term bounds  5.954e+07)  worst W/bound: LemmaG 0.020  Lemma4(sq) 0.004  geom 0.715
+p=12 T=b^14 I1=1 I2=0 I3=1  Gamma=   3.6332   sum_{0<|.|<=3}|W|^2=     4.425  (sum of per-term bounds  2.072e+08)  worst W/bound: LemmaG 0.035  Lemma4(sq) 0.000  geom 0.966
+p=13 T=b^15 I1=1 I2=0 I3=1  Gamma=   4.2726   sum_{0<|.|<=3}|W|^2=     6.145  (sum of per-term bounds  7.137e+08)  worst W/bound: LemmaG 0.059  Lemma4(sq) 0.000  geom 0.996
+p=14 T=b^16 I1=1 I2=0 I3=1  Gamma=   5.0078   sum_{0<|.|<=3}|W|^2=     7.254  (sum of per-term bounds  2.437e+09)  worst W/bound: LemmaG 0.056  Lemma4(sq) 0.000  geom 1.000
+p=15 T=b^17 I1=1 I2=0 I3=1  Gamma=  13.2213   sum_{0<|.|<=3}|W|^2=     21.11  (sum of per-term bounds   8.26e+09)  worst W/bound: LemmaG 0.104  Lemma4(sq) 0.000  geom 1.000
+p=16 T=b^18 I1=1 I2=0 I3=1  Gamma=  21.6838   sum_{0<|.|<=3}|W|^2=     42.46  (sum of per-term bounds   2.78e+10)  worst W/bound: LemmaG 0.103  Lemma4(sq) 0.000  geom 1.000
+p=17 T=b^19 I1=1 I2=0 I3=1  Gamma=  43.8560   sum_{0<|.|<=3}|W|^2=     47.34  (sum of per-term bounds  9.297e+10)  worst W/bound: LemmaG 0.067  Lemma4(sq) 0.000  geom 1.000
+b=3 L=12 D=1 mu=8 ell=28 window=20 r=1 S=1 h=2 H=9 X=347732  (N=531441)
+p= 0 T=b^2  I1=0 I2=1 I3=1  Gamma=  27.0263   sum_{0<|.|<=3}|W|^2=     17.36  (sum of per-term bounds      228.9)  worst W/bound: LemmaG 0.037  Lemma4(sq) 0.200  geom 1.000
+p= 1 T=b^3  I1=0 I2=1 I3=1  Gamma=   9.0088   sum_{0<|.|<=3}|W|^2=     5.119  (sum of per-term bounds      176.1)  worst W/bound: LemmaG 0.038  Lemma4(sq) 0.095  geom 0.889
+p= 2 T=b^4  I1=1 I2=1 I3=1  Gamma=   2.4101   sum_{0<|.|<=3}|W|^2=     1.706  (sum of per-term bounds      185.4)  worst W/bound: LemmaG 0.038  Lemma4(sq) 0.063  geom 0.444
+p= 3 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.5051   sum_{0<|.|<=3}|W|^2=    0.5689  (sum of per-term bounds      349.7)  worst W/bound: LemmaG 0.050  Lemma4(sq) 0.047  geom 0.148
+p= 4 T=b^6  I1=1 I2=1 I3=1  Gamma=   1.1590   sum_{0<|.|<=3}|W|^2=    0.1898  (sum of per-term bounds      978.3)  worst W/bound: LemmaG 0.049  Lemma4(sq) 0.037  geom 0.049
+p= 5 T=b^7  I1=1 I2=1 I3=1  Gamma=   1.0565   sum_{0<|.|<=3}|W|^2=   0.06316  (sum of per-term bounds       3236)  worst W/bound: LemmaG 0.003  Lemma4(sq) 0.031  geom 0.016
+p= 6 T=b^8  I1=1 I2=1 I3=1  Gamma=   1.0183   sum_{0<|.|<=3}|W|^2=   0.02137  (sum of per-term bounds  1.142e+04)  worst W/bound: LemmaG 0.003  Lemma4(sq) 0.026  geom 0.005
+p= 7 T=b^9  I1=1 I2=1 I3=1  Gamma=   1.0085   sum_{0<|.|<=3}|W|^2=  0.009826  (sum of per-term bounds  4.114e+04)  worst W/bound: LemmaG 0.006  Lemma4(sq) 0.023  geom 0.002
+p= 8 T=b^10 I1=1 I2=1 I3=1  Gamma=   1.0054   sum_{0<|.|<=3}|W|^2=  0.007401  (sum of per-term bounds  1.484e+05)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.020  geom 0.552
+p= 9 T=b^11 I1=1 I2=0 I3=1  Gamma=   1.0036   sum_{0<|.|<=3}|W|^2=  0.004845  (sum of per-term bounds   5.32e+05)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.017  geom 0.627
+p=10 T=b^12 I1=1 I2=0 I3=1  Gamma=   1.0022   sum_{0<|.|<=3}|W|^2=  0.003292  (sum of per-term bounds  1.888e+06)  worst W/bound: LemmaG 0.006  Lemma4(sq) 0.013  geom 0.409
+p=11 T=b^13 I1=1 I2=0 I3=1  Gamma=   1.0829   sum_{0<|.|<=3}|W|^2=     0.108  (sum of per-term bounds  6.629e+06)  worst W/bound: LemmaG 0.011  Lemma4(sq) 0.006  geom 0.594
+p=12 T=b^14 I1=1 I2=0 I3=1  Gamma=   1.9104   sum_{0<|.|<=3}|W|^2=     1.148  (sum of per-term bounds  2.304e+07)  worst W/bound: LemmaG 0.020  Lemma4(sq) 0.003  geom 0.715
+p=13 T=b^15 I1=1 I2=0 I3=1  Gamma=   3.6316   sum_{0<|.|<=3}|W|^2=     4.425  (sum of per-term bounds  7.934e+07)  worst W/bound: LemmaG 0.035  Lemma4(sq) 0.000  geom 0.966
+p=14 T=b^16 I1=1 I2=0 I3=1  Gamma=   4.2723   sum_{0<|.|<=3}|W|^2=     6.145  (sum of per-term bounds  2.709e+08)  worst W/bound: LemmaG 0.059  Lemma4(sq) 0.000  geom 0.996
+p=15 T=b^17 I1=1 I2=0 I3=1  Gamma=   5.0075   sum_{0<|.|<=3}|W|^2=     7.254  (sum of per-term bounds  9.179e+08)  worst W/bound: LemmaG 0.056  Lemma4(sq) 0.000  geom 1.000
+p=16 T=b^18 I1=1 I2=0 I3=1  Gamma=  13.2215   sum_{0<|.|<=3}|W|^2=     21.11  (sum of per-term bounds  3.089e+09)  worst W/bound: LemmaG 0.104  Lemma4(sq) 0.000  geom 1.000
+p=17 T=b^19 I1=1 I2=0 I3=1  Gamma=  21.6838   sum_{0<|.|<=3}|W|^2=     42.46  (sum of per-term bounds  1.033e+10)  worst W/bound: LemmaG 0.103  Lemma4(sq) 0.000  geom 1.000
+p=18 T=b^20 I1=1 I2=0 I3=1  Gamma=  43.8525   sum_{0<|.|<=3}|W|^2=     47.33  (sum of per-term bounds  3.436e+10)  worst W/bound: LemmaG 0.067  Lemma4(sq) 0.000  geom 1.000
+b=3 L=10 D=1 mu=6 ell=24 window=18 r=2 S=1 h=3 H=27 X=38635  (N=59049)
+p= 0 T=b^3  I1=0 I2=1 I3=0  Gamma=  86.9558   sum_{0<|.|<=2}|W|^2=     2.237  (sum of per-term bounds       1474)  worst W/bound: LemmaG 0.025  Lemma4(sq) 0.063  geom 0.418
+p= 1 T=b^4  I1=0 I2=1 I3=0  Gamma=  28.9984   sum_{0<|.|<=2}|W|^2=    0.7458  (sum of per-term bounds       4318)  worst W/bound: LemmaG 0.028  Lemma4(sq) 0.047  geom 0.708
+p= 2 T=b^5  I1=0 I2=1 I3=0  Gamma=   5.6399   sum_{0<|.|<=2}|W|^2=    0.2491  (sum of per-term bounds  1.535e+04)  worst W/bound: LemmaG 0.026  Lemma4(sq) 0.037  geom 0.376
+p= 3 T=b^6  I1=1 I2=1 I3=0  Gamma=   3.0543   sum_{0<|.|<=2}|W|^2=   0.08502  (sum of per-term bounds  5.838e+04)  worst W/bound: LemmaG 0.052  Lemma4(sq) 0.031  geom 0.131
+p= 4 T=b^7  I1=1 I2=1 I3=0  Gamma=   1.6621   sum_{0<|.|<=2}|W|^2=   0.02826  (sum of per-term bounds  2.246e+05)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.026  geom 0.044
+p= 5 T=b^8  I1=1 I2=0 I3=0  Gamma=   1.3652   sum_{0<|.|<=2}|W|^2=    0.0102  (sum of per-term bounds  8.558e+05)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.022  geom 0.555
+p= 6 T=b^9  I1=1 I2=0 I3=0  Gamma=   1.2491   sum_{0<|.|<=2}|W|^2=  0.005309  (sum of per-term bounds  3.207e+06)  worst W/bound: LemmaG 0.002  Lemma4(sq) 0.020  geom 0.627
+p= 7 T=b^10 I1=1 I2=0 I3=0  Gamma=   1.2096   sum_{0<|.|<=2}|W|^2=  0.003622  (sum of per-term bounds  1.181e+07)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.008  geom 0.512
+p= 8 T=b^11 I1=1 I2=0 I3=0  Gamma=   1.2207   sum_{0<|.|<=2}|W|^2=   0.03127  (sum of per-term bounds  4.277e+07)  worst W/bound: LemmaG 0.008  Lemma4(sq) 0.007  geom 0.594
+p= 9 T=b^12 I1=1 I2=0 I3=0  Gamma=   1.2967   sum_{0<|.|<=2}|W|^2=   0.07713  (sum of per-term bounds  1.526e+08)  worst W/bound: LemmaG 0.013  Lemma4(sq) 0.003  geom 0.457
+p=10 T=b^13 I1=1 I2=0 I3=0  Gamma=   3.3117   sum_{0<|.|<=2}|W|^2=     2.068  (sum of per-term bounds  5.372e+08)  worst W/bound: LemmaG 0.023  Lemma4(sq) 0.000  geom 0.867
+p=11 T=b^14 I1=1 I2=0 I3=0  Gamma=   7.9354   sum_{0<|.|<=2}|W|^2=      3.75  (sum of per-term bounds   1.87e+09)  worst W/bound: LemmaG 0.036  Lemma4(sq) 0.000  geom 0.985
+p=12 T=b^15 I1=1 I2=0 I3=0  Gamma=  13.3767   sum_{0<|.|<=2}|W|^2=     4.394  (sum of per-term bounds  6.443e+09)  worst W/bound: LemmaG 0.058  Lemma4(sq) 0.000  geom 0.998
+p=13 T=b^16 I1=1 I2=0 I3=0  Gamma=  22.9789   sum_{0<|.|<=2}|W|^2=     7.322  (sum of per-term bounds  2.201e+10)  worst W/bound: LemmaG 0.094  Lemma4(sq) 0.000  geom 1.000
+p=14 T=b^17 I1=1 I2=0 I3=0  Gamma=  69.3181   sum_{0<|.|<=2}|W|^2=     18.79  (sum of per-term bounds  7.457e+10)  worst W/bound: LemmaG 0.106  Lemma4(sq) 0.000  geom 1.000
+p=15 T=b^18 I1=1 I2=0 I3=0  Gamma= 151.6682   sum_{0<|.|<=2}|W|^2=     23.34  (sum of per-term bounds  2.509e+11)  worst W/bound: LemmaG 0.077  Lemma4(sq) 0.000  geom 1.000
+b=3 L=12 D=1 mu=8 ell=28 window=20 r=1 S=2 h=3 H=27 X=341171  (N=531441)
+p= 0 T=b^3  I1=0 I2=1 I3=1  Gamma=  81.3759   sum_{0<|.|<=2}|W|^2=     2.224  (sum of per-term bounds      58.41)  worst W/bound: LemmaG 0.039  Lemma4(sq) 0.063  geom 0.889
+p= 1 T=b^4  I1=0 I2=1 I3=1  Gamma=  27.1261   sum_{0<|.|<=2}|W|^2=    0.7413  (sum of per-term bounds       55.5)  worst W/bound: LemmaG 0.037  Lemma4(sq) 0.047  geom 0.593
+p= 2 T=b^5  I1=0 I2=1 I3=1  Gamma=   5.2889   sum_{0<|.|<=2}|W|^2=    0.2472  (sum of per-term bounds      97.29)  worst W/bound: LemmaG 0.050  Lemma4(sq) 0.037  geom 0.198
+p= 3 T=b^6  I1=1 I2=1 I3=1  Gamma=   2.7559   sum_{0<|.|<=2}|W|^2=   0.08242  (sum of per-term bounds      260.5)  worst W/bound: LemmaG 0.050  Lemma4(sq) 0.031  geom 0.066
+p= 4 T=b^7  I1=1 I2=1 I3=1  Gamma=   1.4798   sum_{0<|.|<=2}|W|^2=   0.02746  (sum of per-term bounds      840.3)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.026  geom 0.022
+p= 5 T=b^8  I1=1 I2=1 I3=1  Gamma=   1.1955   sum_{0<|.|<=2}|W|^2=  0.009461  (sum of per-term bounds       2922)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.023  geom 0.007
+p= 6 T=b^9  I1=1 I2=1 I3=1  Gamma=   1.0918   sum_{0<|.|<=2}|W|^2=  0.004936  (sum of per-term bounds  1.044e+04)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.020  geom 0.002
+p= 7 T=b^10 I1=1 I2=0 I3=1  Gamma=   1.0665   sum_{0<|.|<=2}|W|^2=  0.003189  (sum of per-term bounds  3.751e+04)  worst W/bound: LemmaG 0.002  Lemma4(sq) 0.018  geom 0.552
+p= 8 T=b^11 I1=1 I2=0 I3=1  Gamma=   1.0417   sum_{0<|.|<=2}|W|^2=  0.001721  (sum of per-term bounds  1.341e+05)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.014  geom 0.409
+p= 9 T=b^12 I1=1 I2=0 I3=1  Gamma=   1.0322   sum_{0<|.|<=2}|W|^2=  0.003551  (sum of per-term bounds  4.752e+05)  worst W/bound: LemmaG 0.007  Lemma4(sq) 0.013  geom 0.610
+p=10 T=b^13 I1=1 I2=0 I3=1  Gamma=   1.0579   sum_{0<|.|<=2}|W|^2=   0.03117  (sum of per-term bounds  1.667e+06)  worst W/bound: LemmaG 0.012  Lemma4(sq) 0.005  geom 0.622
+p=11 T=b^14 I1=1 I2=0 I3=1  Gamma=   1.1711   sum_{0<|.|<=2}|W|^2=   0.09881  (sum of per-term bounds  5.792e+06)  worst W/bound: LemmaG 0.018  Lemma4(sq) 0.005  geom 0.501
+p=12 T=b^15 I1=1 I2=0 I3=1  Gamma=   3.3173   sum_{0<|.|<=2}|W|^2=     2.132  (sum of per-term bounds  1.994e+07)  worst W/bound: LemmaG 0.032  Lemma4(sq) 0.000  geom 0.871
+p=13 T=b^16 I1=1 I2=0 I3=1  Gamma=   8.5015   sum_{0<|.|<=2}|W|^2=     3.959  (sum of per-term bounds  6.806e+07)  worst W/bound: LemmaG 0.057  Lemma4(sq) 0.000  geom 0.985
+p=14 T=b^17 I1=1 I2=0 I3=1  Gamma=  16.0077   sum_{0<|.|<=2}|W|^2=     4.843  (sum of per-term bounds  2.306e+08)  worst W/bound: LemmaG 0.062  Lemma4(sq) 0.000  geom 0.998
+p=15 T=b^18 I1=1 I2=0 I3=1  Gamma=  44.4593   sum_{0<|.|<=2}|W|^2=     14.75  (sum of per-term bounds  7.758e+08)  worst W/bound: LemmaG 0.103  Lemma4(sq) 0.000  geom 1.000
+p=16 T=b^19 I1=1 I2=0 I3=1  Gamma= 120.6648   sum_{0<|.|<=2}|W|^2=      22.6  (sum of per-term bounds  2.594e+09)  worst W/bound: LemmaG 0.090  Lemma4(sq) 0.000  geom 1.000
+p=17 T=b^20 I1=1 I2=0 I3=1  Gamma= 194.5566   sum_{0<|.|<=2}|W|^2=     23.84  (sum of per-term bounds  8.627e+09)  worst W/bound: LemmaG 0.054  Lemma4(sq) 0.000  geom 1.000
+b=5 L=5 D=1 mu=1 ell=14 window=13 r=1 S=1 h=1 H=5 X=2494  (N=3125)
+p= 0 T=b^1  I1=0 I2=1 I3=1  Gamma=   7.4020   sum_{0<|.|<=3}|W|^2=     20.17  (sum of per-term bounds  7.438e+07)  worst W/bound: LemmaG 0.006  Lemma4(sq) 0.077  geom 0.800
+p= 1 T=b^2  I1=1 I2=1 I3=1  Gamma=   1.6131   sum_{0<|.|<=3}|W|^2=     4.037  (sum of per-term bounds  6.782e+08)  worst W/bound: LemmaG 0.010  Lemma4(sq) 0.047  geom 0.689
+p= 2 T=b^3  I1=1 I2=1 I3=1  Gamma=   1.1518   sum_{0<|.|<=3}|W|^2=    0.8025  (sum of per-term bounds  6.092e+09)  worst W/bound: LemmaG 0.015  Lemma4(sq) 0.034  geom 0.628
+p= 3 T=b^4  I1=1 I2=1 I3=1  Gamma=   1.0948   sum_{0<|.|<=3}|W|^2=    0.1767  (sum of per-term bounds  4.898e+10)  worst W/bound: LemmaG 0.016  Lemma4(sq) 0.023  geom 0.329
+p= 4 T=b^5  I1=1 I2=0 I3=1  Gamma=   1.0614   sum_{0<|.|<=3}|W|^2=    0.1364  (sum of per-term bounds  3.611e+11)  worst W/bound: LemmaG 0.043  Lemma4(sq) 0.012  geom 0.618
+p= 5 T=b^6  I1=1 I2=0 I3=1  Gamma=   1.0594   sum_{0<|.|<=3}|W|^2=    0.1075  (sum of per-term bounds  2.503e+12)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.007  geom 0.247
+p= 6 T=b^7  I1=1 I2=0 I3=1  Gamma=   2.2188   sum_{0<|.|<=3}|W|^2=     3.555  (sum of per-term bounds  1.657e+13)  worst W/bound: LemmaG 0.015  Lemma4(sq) 0.000  geom 0.941
+p= 7 T=b^8  I1=1 I2=0 I3=1  Gamma=   2.5500   sum_{0<|.|<=3}|W|^2=     5.901  (sum of per-term bounds   1.06e+14)  worst W/bound: LemmaG 0.035  Lemma4(sq) 0.000  geom 0.998
+p= 8 T=b^9  I1=1 I2=0 I3=1  Gamma=   2.7422   sum_{0<|.|<=3}|W|^2=     6.512  (sum of per-term bounds  6.602e+14)  worst W/bound: LemmaG 0.047  Lemma4(sq) 0.000  geom 1.000
+p= 9 T=b^10 I1=1 I2=0 I3=1  Gamma=   4.4523   sum_{0<|.|<=3}|W|^2=     14.99  (sum of per-term bounds  4.023e+15)  worst W/bound: LemmaG 0.105  Lemma4(sq) 0.000  geom 1.000
+p=10 T=b^11 I1=1 I2=0 I3=1  Gamma=  18.1538   sum_{0<|.|<=3}|W|^2=     86.74  (sum of per-term bounds  2.408e+16)  worst W/bound: LemmaG 0.122  Lemma4(sq) 0.000  geom 1.000
+p=11 T=b^12 I1=1 I2=0 I3=1  Gamma=  67.2507   sum_{0<|.|<=3}|W|^2=     286.5  (sum of per-term bounds   1.42e+17)  worst W/bound: LemmaG 0.066  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^13 I1=1 I2=0 I3=1  Gamma= 110.7989   sum_{0<|.|<=3}|W|^2=     339.5  (sum of per-term bounds   8.27e+17)  worst W/bound: LemmaG 0.030  Lemma4(sq) 0.000  geom 1.000
+b=5 L=6 D=1 mu=2 ell=16 window=14 r=1 S=1 h=1 H=5 X=12474  (N=15625)
+p= 0 T=b^1  I1=0 I2=1 I3=1  Gamma=   5.4353   sum_{0<|.|<=3}|W|^2=     10.75  (sum of per-term bounds  3.365e+06)  worst W/bound: LemmaG 0.010  Lemma4(sq) 0.077  geom 0.800
+p= 1 T=b^2  I1=1 I2=1 I3=1  Gamma=   1.4390   sum_{0<|.|<=3}|W|^2=     2.151  (sum of per-term bounds  2.827e+07)  worst W/bound: LemmaG 0.015  Lemma4(sq) 0.047  geom 0.960
+p= 2 T=b^3  I1=1 I2=1 I3=1  Gamma=   1.0992   sum_{0<|.|<=3}|W|^2=    0.4287  (sum of per-term bounds  2.471e+08)  worst W/bound: LemmaG 0.018  Lemma4(sq) 0.034  geom 0.646
+p= 3 T=b^4  I1=1 I2=1 I3=1  Gamma=   1.0204   sum_{0<|.|<=3}|W|^2=   0.08978  (sum of per-term bounds  1.969e+09)  worst W/bound: LemmaG 0.031  Lemma4(sq) 0.027  geom 0.637
+p= 4 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.0067   sum_{0<|.|<=3}|W|^2=   0.03318  (sum of per-term bounds  1.447e+10)  worst W/bound: LemmaG 0.045  Lemma4(sq) 0.020  geom 0.289
+p= 5 T=b^6  I1=1 I2=0 I3=1  Gamma=   1.0070   sum_{0<|.|<=3}|W|^2=   0.03757  (sum of per-term bounds  1.002e+11)  worst W/bound: LemmaG 0.002  Lemma4(sq) 0.012  geom 0.617
+p= 6 T=b^7  I1=1 I2=0 I3=1  Gamma=   1.0062   sum_{0<|.|<=3}|W|^2=   0.03584  (sum of per-term bounds  6.631e+11)  worst W/bound: LemmaG 0.006  Lemma4(sq) 0.005  geom 0.245
+p= 7 T=b^8  I1=1 I2=0 I3=1  Gamma=   2.1638   sum_{0<|.|<=3}|W|^2=     3.553  (sum of per-term bounds  4.241e+12)  worst W/bound: LemmaG 0.017  Lemma4(sq) 0.000  geom 0.941
+p= 8 T=b^9  I1=1 I2=0 I3=1  Gamma=   2.4489   sum_{0<|.|<=3}|W|^2=     5.891  (sum of per-term bounds  2.641e+13)  worst W/bound: LemmaG 0.037  Lemma4(sq) 0.000  geom 0.998
+p= 9 T=b^10 I1=1 I2=0 I3=1  Gamma=   2.5899   sum_{0<|.|<=3}|W|^2=     6.282  (sum of per-term bounds  1.609e+14)  worst W/bound: LemmaG 0.048  Lemma4(sq) 0.000  geom 1.000
+p=10 T=b^11 I1=1 I2=0 I3=1  Gamma=   3.6570   sum_{0<|.|<=3}|W|^2=     11.66  (sum of per-term bounds  9.631e+14)  worst W/bound: LemmaG 0.105  Lemma4(sq) 0.000  geom 1.000
+p=11 T=b^12 I1=1 I2=0 I3=1  Gamma=  11.0216   sum_{0<|.|<=3}|W|^2=     42.87  (sum of per-term bounds   5.68e+15)  worst W/bound: LemmaG 0.122  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^13 I1=1 I2=0 I3=1  Gamma=  30.4912   sum_{0<|.|<=3}|W|^2=     86.44  (sum of per-term bounds  3.308e+16)  worst W/bound: LemmaG 0.066  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^14 I1=1 I2=0 I3=1  Gamma=  75.9663   sum_{0<|.|<=3}|W|^2=     287.9  (sum of per-term bounds  1.906e+17)  worst W/bound: LemmaG 0.030  Lemma4(sq) 0.000  geom 1.000
+b=5 L=7 D=1 mu=3 ell=18 window=15 r=1 S=1 h=1 H=5 X=62374  (N=78125)
+p= 0 T=b^1  I1=0 I2=1 I3=1  Gamma=   5.0854   sum_{0<|.|<=3}|W|^2=      8.87  (sum of per-term bounds  1.731e+05)  worst W/bound: LemmaG 0.015  Lemma4(sq) 0.077  geom 0.800
+p= 1 T=b^2  I1=1 I2=1 I3=1  Gamma=   1.3949   sum_{0<|.|<=3}|W|^2=     1.774  (sum of per-term bounds  1.236e+06)  worst W/bound: LemmaG 0.018  Lemma4(sq) 0.047  geom 0.960
+p= 2 T=b^3  I1=1 I2=1 I3=1  Gamma=   1.0889   sum_{0<|.|<=3}|W|^2=    0.3547  (sum of per-term bounds  1.019e+07)  worst W/bound: LemmaG 0.021  Lemma4(sq) 0.034  geom 0.288
+p= 3 T=b^4  I1=1 I2=1 I3=1  Gamma=   1.0181   sum_{0<|.|<=3}|W|^2=   0.07212  (sum of per-term bounds  7.961e+07)  worst W/bound: LemmaG 0.020  Lemma4(sq) 0.027  geom 0.617
+p= 4 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.0043   sum_{0<|.|<=3}|W|^2=   0.01812  (sum of per-term bounds  5.812e+08)  worst W/bound: LemmaG 0.046  Lemma4(sq) 0.022  geom 0.636
+p= 5 T=b^6  I1=1 I2=1 I3=1  Gamma=   1.0015   sum_{0<|.|<=3}|W|^2=  0.007022  (sum of per-term bounds  4.013e+09)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.017  geom 0.280
+p= 6 T=b^7  I1=1 I2=0 I3=1  Gamma=   1.0026   sum_{0<|.|<=3}|W|^2=   0.01086  (sum of per-term bounds  2.654e+10)  worst W/bound: LemmaG 0.003  Lemma4(sq) 0.009  geom 0.616
+p= 7 T=b^8  I1=1 I2=0 I3=1  Gamma=   1.0034   sum_{0<|.|<=3}|W|^2=   0.01615  (sum of per-term bounds  1.697e+11)  worst W/bound: LemmaG 0.007  Lemma4(sq) 0.003  geom 0.245
+p= 8 T=b^9  I1=1 I2=0 I3=1  Gamma=   2.1631   sum_{0<|.|<=3}|W|^2=     3.553  (sum of per-term bounds  1.056e+12)  worst W/bound: LemmaG 0.017  Lemma4(sq) 0.000  geom 0.941
+p= 9 T=b^10 I1=1 I2=0 I3=1  Gamma=   2.4491   sum_{0<|.|<=3}|W|^2=     5.891  (sum of per-term bounds  6.436e+12)  worst W/bound: LemmaG 0.037  Lemma4(sq) 0.000  geom 0.998
+p=10 T=b^11 I1=1 I2=0 I3=1  Gamma=   2.5912   sum_{0<|.|<=3}|W|^2=     6.276  (sum of per-term bounds  3.853e+13)  worst W/bound: LemmaG 0.048  Lemma4(sq) 0.000  geom 1.000
+p=11 T=b^12 I1=1 I2=0 I3=1  Gamma=   3.6310   sum_{0<|.|<=3}|W|^2=     11.51  (sum of per-term bounds  2.272e+14)  worst W/bound: LemmaG 0.105  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^13 I1=1 I2=0 I3=1  Gamma=  10.3094   sum_{0<|.|<=3}|W|^2=     40.45  (sum of per-term bounds  1.323e+15)  worst W/bound: LemmaG 0.122  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^14 I1=1 I2=0 I3=1  Gamma=  21.1738   sum_{0<|.|<=3}|W|^2=     49.62  (sum of per-term bounds  7.623e+15)  worst W/bound: LemmaG 0.066  Lemma4(sq) 0.000  geom 1.000
+p=14 T=b^15 I1=1 I2=0 I3=1  Gamma=  34.8936   sum_{0<|.|<=3}|W|^2=     86.41  (sum of per-term bounds  4.351e+16)  worst W/bound: LemmaG 0.030  Lemma4(sq) 0.000  geom 1.000
+b=5 L=8 D=1 mu=4 ell=20 window=16 r=1 S=1 h=1 H=5 X=311874  (N=390625)
+p= 0 T=b^1  I1=0 I2=1 I3=1  Gamma=   5.0170   sum_{0<|.|<=3}|W|^2=     8.494  (sum of per-term bounds  1.119e+04)  worst W/bound: LemmaG 0.018  Lemma4(sq) 0.077  geom 0.800
+p= 1 T=b^2  I1=1 I2=1 I3=1  Gamma=   1.3881   sum_{0<|.|<=3}|W|^2=     1.699  (sum of per-term bounds  5.963e+04)  worst W/bound: LemmaG 0.021  Lemma4(sq) 0.047  geom 0.960
+p= 2 T=b^3  I1=1 I2=1 I3=1  Gamma=   1.0876   sum_{0<|.|<=3}|W|^2=    0.3397  (sum of per-term bounds  4.358e+05)  worst W/bound: LemmaG 0.021  Lemma4(sq) 0.034  geom 0.288
+p= 3 T=b^4  I1=1 I2=1 I3=1  Gamma=   1.0175   sum_{0<|.|<=3}|W|^2=   0.06805  (sum of per-term bounds  3.262e+06)  worst W/bound: LemmaG 0.031  Lemma4(sq) 0.027  geom 0.058
+p= 4 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.0037   sum_{0<|.|<=3}|W|^2=   0.01426  (sum of per-term bounds  2.346e+07)  worst W/bound: LemmaG 0.047  Lemma4(sq) 0.022  geom 0.608
+p= 5 T=b^6  I1=1 I2=1 I3=1  Gamma=   1.0008   sum_{0<|.|<=3}|W|^2=  0.003455  (sum of per-term bounds  1.611e+08)  worst W/bound: LemmaG 0.000  Lemma4(sq) 0.018  geom 0.635
+p= 6 T=b^7  I1=1 I2=1 I3=1  Gamma=   1.0002   sum_{0<|.|<=3}|W|^2=  0.001427  (sum of per-term bounds  1.063e+09)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.014  geom 0.279
+p= 7 T=b^8  I1=1 I2=0 I3=1  Gamma=   1.0023   sum_{0<|.|<=3}|W|^2=  0.007265  (sum of per-term bounds  6.791e+09)  worst W/bound: LemmaG 0.003  Lemma4(sq) 0.009  geom 0.616
+p= 8 T=b^9  I1=1 I2=0 I3=1  Gamma=   1.0029   sum_{0<|.|<=3}|W|^2=    0.0122  (sum of per-term bounds  4.227e+10)  worst W/bound: LemmaG 0.007  Lemma4(sq) 0.004  geom 0.245
+p= 9 T=b^10 I1=1 I2=0 I3=1  Gamma=   2.1623   sum_{0<|.|<=3}|W|^2=     3.553  (sum of per-term bounds  2.575e+11)  worst W/bound: LemmaG 0.017  Lemma4(sq) 0.000  geom 0.941
+p=10 T=b^11 I1=1 I2=0 I3=1  Gamma=   2.4489   sum_{0<|.|<=3}|W|^2=     5.891  (sum of per-term bounds  1.541e+12)  worst W/bound: LemmaG 0.037  Lemma4(sq) 0.000  geom 0.998
+p=11 T=b^12 I1=1 I2=0 I3=1  Gamma=   2.5909   sum_{0<|.|<=3}|W|^2=     6.276  (sum of per-term bounds  9.088e+12)  worst W/bound: LemmaG 0.048  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^13 I1=1 I2=0 I3=1  Gamma=   3.6303   sum_{0<|.|<=3}|W|^2=     11.51  (sum of per-term bounds  5.293e+13)  worst W/bound: LemmaG 0.105  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^14 I1=1 I2=0 I3=1  Gamma=  10.2754   sum_{0<|.|<=3}|W|^2=      40.3  (sum of per-term bounds  3.049e+14)  worst W/bound: LemmaG 0.122  Lemma4(sq) 0.000  geom 1.000
+p=14 T=b^15 I1=1 I2=0 I3=1  Gamma=  20.6053   sum_{0<|.|<=3}|W|^2=     47.82  (sum of per-term bounds   1.74e+15)  worst W/bound: LemmaG 0.066  Lemma4(sq) 0.000  geom 1.000
+p=15 T=b^16 I1=1 I2=0 I3=1  Gamma=  24.6154   sum_{0<|.|<=3}|W|^2=     49.91  (sum of per-term bounds  9.851e+15)  worst W/bound: LemmaG 0.030  Lemma4(sq) 0.000  geom 1.000
+b=5 L=7 D=1 mu=3 ell=18 window=15 r=1 S=1 h=2 H=25 X=62374  (N=78125)
+p= 0 T=b^2  I1=0 I2=1 I3=0  Gamma=  29.6435   sum_{0<|.|<=3}|W|^2=     1.774  (sum of per-term bounds  1.236e+06)  worst W/bound: LemmaG 0.018  Lemma4(sq) 0.047  geom 0.960
+p= 1 T=b^3  I1=0 I2=1 I3=0  Gamma=   3.3564   sum_{0<|.|<=3}|W|^2=    0.3547  (sum of per-term bounds  1.019e+07)  worst W/bound: LemmaG 0.021  Lemma4(sq) 0.034  geom 0.288
+p= 2 T=b^4  I1=1 I2=1 I3=0  Gamma=   1.6304   sum_{0<|.|<=3}|W|^2=   0.07212  (sum of per-term bounds  7.961e+07)  worst W/bound: LemmaG 0.020  Lemma4(sq) 0.027  geom 0.617
+p= 3 T=b^5  I1=1 I2=1 I3=0  Gamma=   1.1796   sum_{0<|.|<=3}|W|^2=   0.01812  (sum of per-term bounds  5.812e+08)  worst W/bound: LemmaG 0.046  Lemma4(sq) 0.022  geom 0.636
+p= 4 T=b^6  I1=1 I2=0 I3=0  Gamma=   1.1165   sum_{0<|.|<=3}|W|^2=  0.007022  (sum of per-term bounds  4.013e+09)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.017  geom 0.280
+p= 5 T=b^7  I1=1 I2=0 I3=0  Gamma=   1.1011   sum_{0<|.|<=3}|W|^2=   0.01086  (sum of per-term bounds  2.654e+10)  worst W/bound: LemmaG 0.003  Lemma4(sq) 0.009  geom 0.616
+p= 6 T=b^8  I1=1 I2=0 I3=0  Gamma=   1.1175   sum_{0<|.|<=3}|W|^2=   0.01615  (sum of per-term bounds  1.697e+11)  worst W/bound: LemmaG 0.007  Lemma4(sq) 0.003  geom 0.245
+p= 7 T=b^9  I1=1 I2=0 I3=0  Gamma=   4.5633   sum_{0<|.|<=3}|W|^2=     3.553  (sum of per-term bounds  1.056e+12)  worst W/bound: LemmaG 0.017  Lemma4(sq) 0.000  geom 0.941
+p= 8 T=b^10 I1=1 I2=0 I3=0  Gamma=  10.8615   sum_{0<|.|<=3}|W|^2=     5.891  (sum of per-term bounds  6.436e+12)  worst W/bound: LemmaG 0.037  Lemma4(sq) 0.000  geom 0.998
+p= 9 T=b^11 I1=1 I2=0 I3=0  Gamma=  12.8116   sum_{0<|.|<=3}|W|^2=     6.276  (sum of per-term bounds  3.853e+13)  worst W/bound: LemmaG 0.048  Lemma4(sq) 0.000  geom 1.000
+p=10 T=b^12 I1=1 I2=0 I3=0  Gamma=  24.8108   sum_{0<|.|<=3}|W|^2=     11.51  (sum of per-term bounds  2.272e+14)  worst W/bound: LemmaG 0.105  Lemma4(sq) 0.000  geom 1.000
+p=11 T=b^13 I1=1 I2=0 I3=0  Gamma=  92.0091   sum_{0<|.|<=3}|W|^2=     40.45  (sum of per-term bounds  1.323e+15)  worst W/bound: LemmaG 0.122  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^14 I1=1 I2=0 I3=0  Gamma= 287.7661   sum_{0<|.|<=3}|W|^2=     49.62  (sum of per-term bounds  7.623e+15)  worst W/bound: LemmaG 0.066  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^15 I1=1 I2=0 I3=0  Gamma=1035.7307   sum_{0<|.|<=3}|W|^2=     86.41  (sum of per-term bounds  4.351e+16)  worst W/bound: LemmaG 0.030  Lemma4(sq) 0.000  geom 1.000
+b=5 L=8 D=1 mu=4 ell=20 window=16 r=3 S=2 h=2 H=25 X=311247  (N=390625)
+p= 0 T=b^2  I1=0 I2=1 I3=1  Gamma=  25.9061   sum_{0<|.|<=3}|W|^2=     1.699  (sum of per-term bounds  4.658e+05)  worst W/bound: LemmaG 0.011  Lemma4(sq) 0.047  geom 0.756
+p= 1 T=b^3  I1=0 I2=1 I3=1  Gamma=   3.8027   sum_{0<|.|<=3}|W|^2=    0.3398  (sum of per-term bounds  3.727e+06)  worst W/bound: LemmaG 0.012  Lemma4(sq) 0.034  geom 0.658
+p= 2 T=b^4  I1=1 I2=1 I3=1  Gamma=   1.5518   sum_{0<|.|<=3}|W|^2=   0.06805  (sum of per-term bounds  2.882e+07)  worst W/bound: LemmaG 0.012  Lemma4(sq) 0.027  geom 0.668
+p= 3 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.1161   sum_{0<|.|<=3}|W|^2=   0.01435  (sum of per-term bounds  2.097e+08)  worst W/bound: LemmaG 0.044  Lemma4(sq) 0.022  geom 0.623
+p= 4 T=b^6  I1=1 I2=1 I3=1  Gamma=   1.0385   sum_{0<|.|<=3}|W|^2=  0.003574  (sum of per-term bounds  1.446e+09)  worst W/bound: LemmaG 0.050  Lemma4(sq) 0.018  geom 0.557
+p= 5 T=b^7  I1=1 I2=0 I3=1  Gamma=   1.0228   sum_{0<|.|<=3}|W|^2=  0.001399  (sum of per-term bounds  9.556e+09)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.013  geom 0.618
+p= 6 T=b^8  I1=1 I2=0 I3=1  Gamma=   1.0199   sum_{0<|.|<=3}|W|^2=  0.001369  (sum of per-term bounds  6.109e+10)  worst W/bound: LemmaG 0.002  Lemma4(sq) 0.006  geom 0.584
+p= 7 T=b^9  I1=1 I2=0 I3=1  Gamma=   1.0249   sum_{0<|.|<=3}|W|^2=  0.005936  (sum of per-term bounds  3.803e+11)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.005  geom 0.634
+p= 8 T=b^10 I1=1 I2=0 I3=1  Gamma=   1.0912   sum_{0<|.|<=3}|W|^2=    0.0722  (sum of per-term bounds  2.317e+12)  worst W/bound: LemmaG 0.010  Lemma4(sq) 0.000  geom 0.626
+p= 9 T=b^11 I1=1 I2=0 I3=1  Gamma=   3.8698   sum_{0<|.|<=3}|W|^2=      2.92  (sum of per-term bounds  1.387e+13)  worst W/bound: LemmaG 0.023  Lemma4(sq) 0.000  geom 0.916
+p=10 T=b^12 I1=1 I2=0 I3=1  Gamma=  10.6165   sum_{0<|.|<=3}|W|^2=     5.874  (sum of per-term bounds  8.179e+13)  worst W/bound: LemmaG 0.049  Lemma4(sq) 0.000  geom 0.997
+p=11 T=b^13 I1=1 I2=0 I3=1  Gamma=  14.0172   sum_{0<|.|<=3}|W|^2=     6.902  (sum of per-term bounds  4.763e+14)  worst W/bound: LemmaG 0.070  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^14 I1=1 I2=0 I3=1  Gamma=  38.4912   sum_{0<|.|<=3}|W|^2=     18.11  (sum of per-term bounds  2.744e+15)  worst W/bound: LemmaG 0.122  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^15 I1=1 I2=0 I3=1  Gamma= 132.8241   sum_{0<|.|<=3}|W|^2=     45.05  (sum of per-term bounds  1.566e+16)  worst W/bound: LemmaG 0.108  Lemma4(sq) 0.000  geom 1.000
+p=14 T=b^16 I1=1 I2=0 I3=1  Gamma= 365.3792   sum_{0<|.|<=3}|W|^2=      48.7  (sum of per-term bounds  8.865e+16)  worst W/bound: LemmaG 0.052  Lemma4(sq) 0.000  geom 1.000
+b=7 L=5 D=1 mu=1 ell=14 window=13 r=1 S=1 h=1 H=7 X=14398  (N=16807)
+p= 0 T=b^1  I1=0 I2=1 I3=1  Gamma=  10.1433   sum_{0<|.|<=3}|W|^2=        12  (sum of per-term bounds  5.987e+07)  worst W/bound: LemmaG 0.008  Lemma4(sq) 0.068  geom 0.857
+p= 1 T=b^2  I1=1 I2=1 I3=1  Gamma=   1.8716   sum_{0<|.|<=3}|W|^2=     1.715  (sum of per-term bounds  8.817e+08)  worst W/bound: LemmaG 0.013  Lemma4(sq) 0.041  geom 0.154
+p= 2 T=b^3  I1=1 I2=1 I3=1  Gamma=   1.1476   sum_{0<|.|<=3}|W|^2=    0.2438  (sum of per-term bounds  1.164e+10)  worst W/bound: LemmaG 0.018  Lemma4(sq) 0.029  geom 0.619
+p= 3 T=b^4  I1=1 I2=1 I3=1  Gamma=   1.0670   sum_{0<|.|<=3}|W|^2=   0.03802  (sum of per-term bounds  1.335e+11)  worst W/bound: LemmaG 0.022  Lemma4(sq) 0.020  geom 0.119
+p= 4 T=b^5  I1=1 I2=0 I3=1  Gamma=   1.0613   sum_{0<|.|<=3}|W|^2=   0.02478  (sum of per-term bounds  1.392e+12)  worst W/bound: LemmaG 0.041  Lemma4(sq) 0.008  geom 0.617
+p= 5 T=b^6  I1=1 I2=0 I3=1  Gamma=   1.2518   sum_{0<|.|<=3}|W|^2=    0.3277  (sum of per-term bounds   1.36e+13)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.003  geom 0.634
+p= 6 T=b^7  I1=1 I2=0 I3=1  Gamma=   3.1680   sum_{0<|.|<=3}|W|^2=     5.083  (sum of per-term bounds  1.266e+14)  worst W/bound: LemmaG 0.015  Lemma4(sq) 0.000  geom 0.982
+p= 7 T=b^8  I1=1 I2=0 I3=1  Gamma=   3.6693   sum_{0<|.|<=3}|W|^2=     6.003  (sum of per-term bounds  1.138e+15)  worst W/bound: LemmaG 0.041  Lemma4(sq) 0.000  geom 1.000
+p= 8 T=b^9  I1=1 I2=0 I3=1  Gamma=   3.8548   sum_{0<|.|<=3}|W|^2=     6.465  (sum of per-term bounds  9.946e+15)  worst W/bound: LemmaG 0.054  Lemma4(sq) 0.000  geom 1.000
+p= 9 T=b^10 I1=1 I2=0 I3=1  Gamma=   9.6254   sum_{0<|.|<=3}|W|^2=     19.43  (sum of per-term bounds  8.503e+16)  worst W/bound: LemmaG 0.128  Lemma4(sq) 0.000  geom 1.000
+p=10 T=b^11 I1=1 I2=0 I3=1  Gamma=  60.9596   sum_{0<|.|<=3}|W|^2=     115.4  (sum of per-term bounds  7.138e+17)  worst W/bound: LemmaG 0.109  Lemma4(sq) 0.000  geom 1.000
+p=11 T=b^12 I1=1 I2=0 I3=1  Gamma= 232.4560   sum_{0<|.|<=3}|W|^2=     325.5  (sum of per-term bounds  5.902e+18)  worst W/bound: LemmaG 0.043  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^13 I1=1 I2=0 I3=1  Gamma= 324.7948   sum_{0<|.|<=3}|W|^2=     341.6  (sum of per-term bounds  4.818e+19)  worst W/bound: LemmaG 0.016  Lemma4(sq) 0.000  geom 1.000
+b=7 L=6 D=1 mu=2 ell=16 window=14 r=1 S=1 h=1 H=7 X=100792  (N=117649)
+p= 0 T=b^1  I1=0 I2=1 I3=1  Gamma=   7.4873   sum_{0<|.|<=3}|W|^2=     6.857  (sum of per-term bounds  1.423e+06)  worst W/bound: LemmaG 0.013  Lemma4(sq) 0.068  geom 0.857
+p= 1 T=b^2  I1=1 I2=1 I3=1  Gamma=   1.5004   sum_{0<|.|<=3}|W|^2=    0.9796  (sum of per-term bounds  1.874e+07)  worst W/bound: LemmaG 0.018  Lemma4(sq) 0.041  geom 0.735
+p= 2 T=b^3  I1=1 I2=1 I3=1  Gamma=   1.0718   sum_{0<|.|<=3}|W|^2=    0.1399  (sum of per-term bounds  2.401e+08)  worst W/bound: LemmaG 0.021  Lemma4(sq) 0.029  geom 0.592
+p= 3 T=b^4  I1=1 I2=1 I3=1  Gamma=   1.0108   sum_{0<|.|<=3}|W|^2=   0.02048  (sum of per-term bounds  2.734e+09)  worst W/bound: LemmaG 0.033  Lemma4(sq) 0.023  geom 0.588
+p= 4 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.0024   sum_{0<|.|<=3}|W|^2=  0.004955  (sum of per-term bounds  2.844e+10)  worst W/bound: LemmaG 0.043  Lemma4(sq) 0.016  geom 0.107
+p= 5 T=b^6  I1=1 I2=0 I3=1  Gamma=   1.0032   sum_{0<|.|<=3}|W|^2=  0.008321  (sum of per-term bounds  2.776e+11)  worst W/bound: LemmaG 0.002  Lemma4(sq) 0.010  geom 0.617
+p= 6 T=b^7  I1=1 I2=0 I3=1  Gamma=   1.1891   sum_{0<|.|<=3}|W|^2=    0.3158  (sum of per-term bounds  2.584e+12)  worst W/bound: LemmaG 0.006  Lemma4(sq) 0.003  geom 0.634
+p= 7 T=b^8  I1=1 I2=0 I3=1  Gamma=   3.0790   sum_{0<|.|<=3}|W|^2=     5.083  (sum of per-term bounds  2.322e+13)  worst W/bound: LemmaG 0.016  Lemma4(sq) 0.000  geom 0.982
+p= 8 T=b^9  I1=1 I2=0 I3=1  Gamma=   3.4856   sum_{0<|.|<=3}|W|^2=     5.999  (sum of per-term bounds   2.03e+14)  worst W/bound: LemmaG 0.042  Lemma4(sq) 0.000  geom 1.000
+p= 9 T=b^10 I1=1 I2=0 I3=1  Gamma=   3.6278   sum_{0<|.|<=3}|W|^2=     6.313  (sum of per-term bounds  1.735e+15)  worst W/bound: LemmaG 0.054  Lemma4(sq) 0.000  geom 1.000
+p=10 T=b^11 I1=1 I2=0 I3=1  Gamma=   7.2932   sum_{0<|.|<=3}|W|^2=      15.8  (sum of per-term bounds  1.457e+16)  worst W/bound: LemmaG 0.128  Lemma4(sq) 0.000  geom 1.000
+p=11 T=b^12 I1=1 I2=0 I3=1  Gamma=  28.4473   sum_{0<|.|<=3}|W|^2=     48.17  (sum of per-term bounds  1.205e+17)  worst W/bound: LemmaG 0.109  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^13 I1=1 I2=0 I3=1  Gamma=  90.8240   sum_{0<|.|<=3}|W|^2=     115.7  (sum of per-term bounds  9.833e+17)  worst W/bound: LemmaG 0.043  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^14 I1=1 I2=0 I3=1  Gamma= 245.6471   sum_{0<|.|<=3}|W|^2=     325.8  (sum of per-term bounds   7.94e+18)  worst W/bound: LemmaG 0.016  Lemma4(sq) 0.000  geom 1.000
+b=7 L=7 D=1 mu=3 ell=18 window=15 r=1 S=1 h=1 H=7 X=705550  (N=823543)
+p= 0 T=b^1  I1=0 I2=1 I3=1  Gamma=   7.0688   sum_{0<|.|<=3}|W|^2=     6.122  (sum of per-term bounds  4.158e+04)  worst W/bound: LemmaG 0.018  Lemma4(sq) 0.068  geom 0.857
+p= 1 T=b^2  I1=1 I2=1 I3=1  Gamma=   1.4493   sum_{0<|.|<=3}|W|^2=    0.8746  (sum of per-term bounds  4.243e+05)  worst W/bound: LemmaG 0.020  Lemma4(sq) 0.041  geom 0.735
+p= 2 T=b^3  I1=1 I2=1 I3=1  Gamma=   1.0651   sum_{0<|.|<=3}|W|^2=    0.1249  (sum of per-term bounds  5.048e+06)  worst W/bound: LemmaG 0.022  Lemma4(sq) 0.029  geom 0.105
+p= 3 T=b^4  I1=1 I2=1 I3=1  Gamma=   1.0099   sum_{0<|.|<=3}|W|^2=   0.01791  (sum of per-term bounds  5.629e+07)  worst W/bound: LemmaG 0.026  Lemma4(sq) 0.023  geom 0.617
+p= 4 T=b^5  I1=1 I2=1 I3=1  Gamma=   1.0015   sum_{0<|.|<=3}|W|^2=  0.002815  (sum of per-term bounds  5.821e+08)  worst W/bound: LemmaG 0.043  Lemma4(sq) 0.018  geom 0.583
+p= 5 T=b^6  I1=1 I2=1 I3=1  Gamma=   1.0005   sum_{0<|.|<=3}|W|^2= 0.0009773  (sum of per-term bounds   5.67e+09)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.015  geom 0.105
+p= 6 T=b^7  I1=1 I2=0 I3=1  Gamma=   1.0016   sum_{0<|.|<=3}|W|^2=   0.00376  (sum of per-term bounds  5.276e+10)  worst W/bound: LemmaG 0.002  Lemma4(sq) 0.008  geom 0.617
+p= 7 T=b^8  I1=1 I2=0 I3=1  Gamma=   1.1889   sum_{0<|.|<=3}|W|^2=    0.3144  (sum of per-term bounds   4.74e+11)  worst W/bound: LemmaG 0.006  Lemma4(sq) 0.002  geom 0.634
+p= 8 T=b^9  I1=1 I2=0 I3=1  Gamma=   3.0799   sum_{0<|.|<=3}|W|^2=     5.083  (sum of per-term bounds  4.143e+12)  worst W/bound: LemmaG 0.016  Lemma4(sq) 0.000  geom 0.982
+p= 9 T=b^10 I1=1 I2=0 I3=1  Gamma=   3.4855   sum_{0<|.|<=3}|W|^2=     5.999  (sum of per-term bounds  3.541e+13)  worst W/bound: LemmaG 0.042  Lemma4(sq) 0.000  geom 1.000
+p=10 T=b^11 I1=1 I2=0 I3=1  Gamma=   3.6279   sum_{0<|.|<=3}|W|^2=     6.311  (sum of per-term bounds  2.973e+14)  worst W/bound: LemmaG 0.054  Lemma4(sq) 0.000  geom 1.000
+p=11 T=b^12 I1=1 I2=0 I3=1  Gamma=   7.2258   sum_{0<|.|<=3}|W|^2=     15.68  (sum of per-term bounds  2.458e+15)  worst W/bound: LemmaG 0.128  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^13 I1=1 I2=0 I3=1  Gamma=  26.4040   sum_{0<|.|<=3}|W|^2=     45.82  (sum of per-term bounds  2.007e+16)  worst W/bound: LemmaG 0.109  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^14 I1=1 I2=0 I3=1  Gamma=  46.3335   sum_{0<|.|<=3}|W|^2=     50.13  (sum of per-term bounds   1.62e+17)  worst W/bound: LemmaG 0.043  Lemma4(sq) 0.000  geom 1.000
+p=14 T=b^15 I1=1 I2=0 I3=1  Gamma=  97.2847   sum_{0<|.|<=3}|W|^2=     115.7  (sum of per-term bounds  1.296e+18)  worst W/bound: LemmaG 0.016  Lemma4(sq) 0.000  geom 1.000
+b=7 L=7 D=1 mu=3 ell=18 window=15 r=2 S=3 h=2 H=49 X=704863  (N=823543)
+p= 0 T=b^2  I1=0 I2=1 I3=0  Gamma=  60.8487   sum_{0<|.|<=2}|W|^2=    0.4141  (sum of per-term bounds  2.812e+05)  worst W/bound: LemmaG 0.014  Lemma4(sq) 0.041  geom 0.713
+p= 1 T=b^3  I1=0 I2=1 I3=0  Gamma=   5.2186   sum_{0<|.|<=2}|W|^2=   0.05915  (sum of per-term bounds  3.408e+06)  worst W/bound: LemmaG 0.015  Lemma4(sq) 0.029  geom 0.664
+p= 2 T=b^4  I1=1 I2=1 I3=0  Gamma=   1.6484   sum_{0<|.|<=2}|W|^2=  0.008457  (sum of per-term bounds   3.82e+07)  worst W/bound: LemmaG 0.018  Lemma4(sq) 0.023  geom 0.631
+p= 3 T=b^5  I1=1 I2=1 I3=0  Gamma=   1.1450   sum_{0<|.|<=2}|W|^2=  0.001348  (sum of per-term bounds  3.957e+08)  worst W/bound: LemmaG 0.047  Lemma4(sq) 0.019  geom 0.615
+p= 4 T=b^6  I1=1 I2=0 I3=0  Gamma=   1.0758   sum_{0<|.|<=2}|W|^2= 0.0002646  (sum of per-term bounds  3.856e+09)  worst W/bound: LemmaG 0.000  Lemma4(sq) 0.014  geom 0.583
+p= 5 T=b^7  I1=1 I2=0 I3=0  Gamma=   1.0656   sum_{0<|.|<=2}|W|^2= 0.0002091  (sum of per-term bounds  3.589e+10)  worst W/bound: LemmaG 0.001  Lemma4(sq) 0.009  geom 0.589
+p= 6 T=b^8  I1=1 I2=0 I3=0  Gamma=   1.0769   sum_{0<|.|<=2}|W|^2=   0.01048  (sum of per-term bounds  3.224e+11)  worst W/bound: LemmaG 0.004  Lemma4(sq) 0.001  geom 0.607
+p= 7 T=b^9  I1=1 I2=0 I3=0  Gamma=   1.6145   sum_{0<|.|<=2}|W|^2=    0.5002  (sum of per-term bounds  2.818e+12)  worst W/bound: LemmaG 0.011  Lemma4(sq) 0.000  geom 0.585
+p= 8 T=b^10 I1=1 I2=0 I3=0  Gamma=   9.5049   sum_{0<|.|<=2}|W|^2=     3.746  (sum of per-term bounds  2.409e+13)  worst W/bound: LemmaG 0.026  Lemma4(sq) 0.000  geom 0.987
+p= 9 T=b^11 I1=1 I2=0 I3=0  Gamma=  22.4853   sum_{0<|.|<=2}|W|^2=     4.074  (sum of per-term bounds  2.022e+14)  worst W/bound: LemmaG 0.050  Lemma4(sq) 0.000  geom 1.000
+p=10 T=b^12 I1=1 I2=0 I3=0  Gamma=  36.2441   sum_{0<|.|<=2}|W|^2=     5.182  (sum of per-term bounds  1.672e+15)  worst W/bound: LemmaG 0.080  Lemma4(sq) 0.000  geom 1.000
+p=11 T=b^13 I1=1 I2=0 I3=0  Gamma= 201.6180   sum_{0<|.|<=2}|W|^2=     21.73  (sum of per-term bounds  1.365e+16)  worst W/bound: LemmaG 0.120  Lemma4(sq) 0.000  geom 1.000
+p=12 T=b^14 I1=1 I2=0 I3=0  Gamma= 840.7073   sum_{0<|.|<=2}|W|^2=     24.18  (sum of per-term bounds  1.102e+17)  worst W/bound: LemmaG 0.050  Lemma4(sq) 0.000  geom 1.000
+p=13 T=b^15 I1=1 I2=0 I3=0  Gamma=2798.9387   sum_{0<|.|<=2}|W|^2=      30.6  (sum of per-term bounds  8.816e+17)  worst W/bound: LemmaG 0.019  Lemma4(sq) 0.000  geom 1.000

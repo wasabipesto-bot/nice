@@ -1,0 +1,8 @@
+Wed Dec 23 17:33:18 UTC 2026
+asymptotic limit ln b > (52.047825165926994, 0.055, 0.9228208484414988)
+ln b=52.50 finite=2.893e-07 tail=1.300e+14 (mu,theta)=(0.055, 0.9108749061866255) total=1.300e+14 FAIL
+ln b=53.00 finite=2.253e-07 tail=8.706e+00 (mu,theta)=(0.054, 0.940433785647099) total=8.706e+00 FAIL
+ln b=53.25 finite=1.988e-07 tail=1.002e-04 (mu,theta)=(0.054, 0.940433785647099) total=1.004e-04 FAIL
+ln b=53.50 finite=1.754e-07 tail=2.292e-09 (mu,theta)=(0.054, 0.940433785647099) total=1.777e-07 OK
+ln b=53.75 finite=1.548e-07 tail=6.320e-14 (mu,theta)=(0.054, 0.9437658674809651) total=1.548e-07 OK
+ln b=54.00 finite=1.366e-07 tail=1.363e-18 (mu,theta)=(0.054, 0.9437658674809651) total=1.366e-07 OK

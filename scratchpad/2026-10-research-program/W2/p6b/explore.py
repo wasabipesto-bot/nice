@@ -47,7 +47,7 @@ def main():
             score = (len(v), len(Ra))
             if t not in best or score < best[t][0]:
                 best[t] = (score, Ra, Rb, v)
-    for t in range(9, tmax + 1):
+    for t in range(int(sys.argv[4]) if len(sys.argv) > 4 else 9, tmax + 1):
         if t in best:
             s, Ra, Rb, v = best[t]
             print(t, "R=", "".join(map(str, Ra)), "R'=", "".join(map(str, Rb)), "v=", sorted(v.items()))

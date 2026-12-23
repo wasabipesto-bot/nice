@@ -5,6 +5,93 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## TB.5 Conjecture T at level 3 for the bases 2q, and for 2p² (ours; written; refereed once with an independent recount, repairs applied; the 2p² proof written by the referee and checked once by the author; not in Lean) (2026-12-23 17:27, referee 17:47, repairs and the check of the 2p² proof 17:48 UTC; `W2/P1T-LEVEL3.md`, `W2/p1t/level3/`, `W2/REFEREE-P1T3.md`, `W2/p1t3-ref/`, `W2/REFEREE-P1T3-R4.md`)
+
+- **Theorem E** (proved; refereed once, every step checked): for every prime q ≥ 79 and b = 2q, Σ_(r∈R₃(b)) (Lb(r) − 6) ≥ 0,
+  hence R₃ is good and T₄(2q) ≤ (2q − 6)·T₃(2q). **Level 3 for b = 2q:** T₄(2q) ≤ (2q − 6)·T₃(2q) for every prime q ≥ 5 (q ≥ 79
+  by Theorem E; 5 ≤ q ≤ 73 by exact count, recounted independently by the referee to q = 199, with every inequality of the
+  proof checked on data at those 44 primes). With TB.4 (levels 1, 2, 4): T_k(2q) ≤ T₁(2q)·∏_(1≤i<k)(2q − 2i) for k ≤ 5.
+- **The method:** the depth-2 PARENTS are flipped (by the translation p ↦ p + 2q², which keeps the letters), and the sibling
+  families are bounded as a whole, not node by node; the tight class is the non-special (0,0) family with w₁ = 0, paired
+  with its image, which sets the threshold 79 ((q − 79)·n₀₀ + (q − 23)·n₁₁).
+- **b = 2p²** (written by the referee, checked once by the author line by line with his own class table and exact counts;
+  not in Lean): for every prime p ≥ 13, T₄(2p²) ≤ (2p² − 6)·T₃(2p²) (the threshold from p² − 6p − 73); b = 50, 98, 242 by exact
+  count, also 338. So level 3 holds for b = 2p² for every prime p ≥ 5 as well, and with TB.4 (the repaired report's §7):
+  T_k(2p²) ≤ T₁(2p²)·∏_(1≤i<k)(2p² − 2i) for k ≤ 5 and every prime p ≥ 5.
+- **Corrected judgements:** levels ≥ 5: the parent flip exists at every odd level (also 7) and is missing at every even
+  level ≥ 6 (repair R5); the counts as functions of q: T₂(2q), T₃(2q) are not polynomials of degree ≤ 3 (resp. ≤ 4) on any
+  residue class of q modulo a divisor of 24 (only what was tested, R6); "not quasi-polynomials" in general is a judgement.
+  The author's first judgement on 2q² (an obstruction) was wrong (R4).
+- **Not checked by the referee:** the author's programs as code (compared by output); levels ≥ 5; 2p² beyond p = 13 by
+  computation.
+- Conjecture T stays open in general: at levels ≥ 5 for these bases and at every level for every other composite base that is
+  not a prime power.
+
+## BX.7 No further congruence: a theorem for every admissible base from 7,022 (ours; written; refereed once with independent exact recomputation, repairs applied; not in Lean; problem P6) (2026-12-23 16:35, referee 17:38, repairs 17:39 UTC; `W2/P6-TEMPLATES.md`, `W2/p6b/` (certificate files not published yet), `W2/REFEREE-P6B.md`, `W2/p6b-ref/`)
+
+- **Theorem P6\*** (the referee's statement as it stands): let b ≥ 2 with b mod 5 ≠ 1, b mod 4 ≠ 3 and K := ⌊(b − 2)/5⌋ ≥ 1,404
+  (equivalently b ≥ 7,022; the least such bases per b mod 5 = 2, 3, 4, 0 are 7,022, 7,028, 7,024, 7,025). Then for every r with
+  r²(r + 1) ≡ b(b − 1)/2 (mod b − 1) and C = {n ∈ I_b : n ≡ r (mod b − 1)}, Λ_C = Λ_triv: BX.6's P6(b, C).
+- **Proposition 1:** for every polynomial with nonnegative integer coefficients no cube coefficient is 2 or 5, and the numbers of
+  cube coefficients ≡ 1 and ≡ 2 (mod 3) equal those of the coefficients; so every template vector is annihilated by four
+  invariants, and the labels 2, 3, 5, 8 never get a pivot.
+- **TC\*:** three explicit families of template pairs (degree ≤ 13, large coefficients, on Sidon supports) give a unitriangular
+  set of template vectors for every label t ≥ 9 and t = 4, 6, 7.
+- **The slot lemma** with large windows places templates in roots of a given class above the thresholds K ≥ 640, 507 and 1,404;
+  the 13-digit absorber never carries.
+- **S8\*:** five explicit vectors of Λ_C (three W-type, two Q-type) have images of determinant of absolute value 3 under the four
+  invariants and the digit-sum map; the index-3 lattice is exactly the image of Λ_triv, so the conclusion is Λ_C = Λ_triv and
+  not a sublattice.
+- **The referee's recomputation:** 12 bases from 7,022 to 25,005 (every residue mod 5 and mod 3), all 68 classes, 11,380 template
+  vectors and 340 W/Q vectors, 0 mismatches, determinant −3; the index of the span of all actual vectors exactly b − 1 in all
+  classes of 7,022 and 7,029; Proposition 1 on 98,992 polynomials, 0 failures.
+- **TC\* and S8\* replace the first referee's open pair TC′/S8 faithfully;** TC′ itself stays unproved (S8 is now a corollary for
+  b ≥ 7,022).
+- **OPEN:** the admissible bases 101 ≤ b ≤ 7,021 (4,152 bases, 29,288 classes), a finite computation. The report's method 2 for
+  810 to 3,201 fails at 522 or more of its 1,435 bases (the referee), so no cost estimate for that range is sound. A
+  computation for 3,202 to 7,021 has been run and awaits an independent check; no outcome is recorded.
+- **Not checked by the referee:** the report's own programs, the class counts, the cost samples, the §9 variant.
+
+## Z3.6 The tail law made effective for primes: witnesses to 613 and an explicit theorem from 3·10²³ (ours; written; refereed once with independent exact recomputation, repairs applied; not in Lean; problem P2) (2026-12-23 17:27, referee 17:35, repairs 17:36 UTC; `TL/EFFECTIVE.md`, `TL/e/`, `TL/REFEREE-TL.md`, `TL/e-ref/`)
+
+- **A tail-nice residue is NOT a nice number:** it is an r mod b^((b−1)/2) whose square and cube end in b − 1 distinct digits; it
+  says nothing about the leading digits, the length or the digit sum.
+- **[V] Witnesses:** one tail-nice residue for every prime 5 ≤ b ≤ 613 (110 witnesses, each checked by two independent programs).
+  The search cost (ln(nodes) ≈ 1.04·√b − 4.3) is a fit by eye; that the search ends near b ≈ 700 to 800 is a judgement.
+- **Theorem** (the referee's statement as it stands): for every prime b ≥ e⁵⁴ (≈ 2.83·10²³; in particular every prime
+  b ≥ 3·10²³) and every 1 ≤ k ≤ (b − 1)/2, |T_k(b)/(b^k·(b)₂ₖ/b^(2k)) − 1| ≤ 10⁻⁶; hence T_((b−1)/2)(b) ≥ (1 − 10⁻⁶)·b!/b^((b−1)/2)
+  > 0 and a tail-nice residue exists for every such b. Written proof, refereed once, not in Lean.
+- **Architecture:** the outside paper's Section 3 (sign trick, block step, centring, equidistribution of the offset), credited to
+  the paper, with every constant explicit; the paper itself has no explicit threshold. The centring is exact for primes (the
+  referee's proof). The finite part (depths 17 to 1500) is bounded by the referee's exact-integer computation: ≤ 1.366357·10⁻⁷
+  (a factor 3.6 below its allowance); the tail beyond depth 1500 ≤ 2.18·10⁻¹⁸.
+- **OPEN:** the primes 613 < b < 3·10²³. The method's limit near ln b ≈ 52 is a judgement: ln b > 52.07 by the author's `asym.py`,
+  > 52.05 by the referee's float diagnostic.
+- **Not checked by the referee:** the search program and the cost table, `energy_check.py`, the numbers for other kernels, the
+  paper's Section 3 beyond reading it for faithfulness.
+
+## C1.4 Conjecture 1 from the conditional existence theorem: the unused alphabet's bias proved, one estimate left (ours; written; refereed once with independent recounts, repairs applied; not in Lean; problem P15) (2026-12-23 17:10, referee 17:24, repairs 17:25 UTC; `EX/P15-EXTERIOR.md`, `EX/p15/`, `EX/REFEREE-P15.md`, `EX/p15-ref/`)
+
+- **Theorem P15** (conditional, as the repaired report and the referee state it): let b → ∞ through ℬ = {2^k : k ≥ 3, 4 ∤ k}.
+  Assume H1 with any fixed K > 1 + 2.2 ln 2, H2, H3⁺ = H3 + the outside paper's §4 (1)–(2) + §10 (1), (1t), as written, and the
+  open estimate EXT′ (an aggregated upper bound for the level-one exteriors with one or two repeated labels and their
+  atypical-alphabet part) with C₁·64/125 + C₂·256/625 < 96/25. Then Q₁(b) ≤ (b/2)(b/2 − 1)·Q₀(b) for all sufficiently large b ∈ ℬ,
+  the inequality of conjecture 1; the threshold is ineffective.
+- **New against C1.3:** H4 is PROVED from the paper's §4 (1)–(2) and §8 (1) (C1.3's judgement that the paper gives too little
+  there is withdrawn); Q₀ = (1 + o(1))·M₀; the distinct-exterior level-one roots number at most (4/25 + o(1))·M₁; EXT-b is proved
+  from §10 (1), (1t); EXT-a and EXT-c are replaced by the one-sided aggregated EXT′. EXT′ follows from EXT-a⁺ (the paper's §4
+  (1)–(2) for exteriors with r ≤ 2 prescribed doubled labels, as repaired: e^(o(b)) for lists up to b/20 + 2, a constant C_X for
+  |W| ≤ 2); with the repaired constant e^(o(b)) the case of no doubled label is proved.
+- **Reading depth:** the added statements were each re-derived once by a line-by-line reader of this program (§4 by H8 with the
+  estimates it calls by H27; §10 (1), (1t) by H10 with its repair); a written outside proof, not machine-checked.
+- **Recounts:** the referee's own program at b = 8 to 28 and 32: every count equal (|A_32| = 150,656,514; Q₀ = Q₁ = 0 at b = 32;
+  Q₁ = 1, Q₀ = 0 at b = 8); the sign identity on 100,750 cases. Only b = 32 of the table lies in ℬ (20–30 are not prime powers); the
+  measured constants 0.63–0.91 at the even bases 20–32 are no evidence for the family.
+- **Not checked by the referee:** whether the outside Lean development contains §4 (2); the paper's §§2–3 and the pattern versions
+  of §§2–4; §10 (1), (1t) themselves (H10 relied on); C1.3's Theorems B and C beyond the places changed; whether Proposition K's
+  K > 2.3322 serves the upper bounds; H1.
+- **Conditional on H1 (open), and EXT′ is open:** conjecture 1 stays OPEN; no status change.
+
 ## TB.4 Conjecture T on the digit tree: proved at levels 1, 2 and 4 for the bases 2q and 2q² (ours; written; refereed once with independent recounts, repairs applied; not in Lean) (2026-12-23 16:35, referee 17:11, repairs 17:11 UTC; `W2/P1-CONJECTURE-T.md`, `W2/p1t/` with `m4out/`, `W2/REFEREE-P1T.md`, `W2/p1t-ref/`)
 
 - **Conjecture T** (TB.3): T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and every i ≥ 1 with 2i < b; it gives
@@ -446,7 +533,9 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Checked by:** one independent referee: nothing wrong; Lemma M and Theorems B and C proved as conditional statements;
   Proposition R proved to the standard stated; all counts reproduced; six repairs (R1, R2 cosmetic; R3 a claim about
   existence that was labelled proved and is not; R4 EXT-b's uniformity written out; R5 a label; R6 a judgement that read
-  as a claim), applied by the author after the report. Open: H4 and EXT (P15).
+  as a claim), applied by the author after the report. Open: H4 and EXT (P15). [Superseded 2026-12-23: H4 is proved, see the correction below.]
+- **Correction (2026-12-23 17:25 UTC, C1.4):** the judgement that the outside paper controls atypical alphabets too little for H4 is
+  withdrawn: H4 is proved from the paper's §4 (1)–(2) and §8 (1); EXT-b is proved; what remains is the one estimate EXT′ (C1.4).
 
 ## EX.5 The literature on digit functions along squares and cubes, read against H1: a survey with four facts proved in the report, no result on H1 (one agent, by reading; no computation) (2026-12-23 14:58 UTC; `EX/Q-LITERATURE.md`)
 

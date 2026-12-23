@@ -43,7 +43,90 @@ theorem oK_nonneg (ε : ℤ) (j : ℕ) : 0 ≤ oK ε j := by
     · nlinarith
   omega
 
-set_option maxHeartbeats 1600000 in
+theorem rho_bound (h N a z ε l : ℝ) (hhpos : 0 < h) (hmM : 16000000 ≤ h * N) (ha0 : 0 ≤ a) (hah : a ≤ h)
+    (hzR : z = 2 ∨ z = -2) (hεR : ε = 1 ∨ ε = -1) (hl1 : |l| < 1) :
+    |ε * (4 + 2 * z * a / h + 4 / (h * N)) / (h * N) + l / (h * N)| ≤ 10 / 16000000 := by
+    have hinv : 1 / ((h : ℝ) * N) ≤ 1 / 16000000 := one_div_le_one_div_of_le (by norm_num) hmM
+    have hinv0 : 0 < 1 / ((h : ℝ) * N) := one_div_pos.mpr (by linarith only [hmM])
+    have hza : |2 * (z : ℝ) * a / h| ≤ 4 := by
+      have : (a : ℝ) / h ≤ 1 := by rw [div_le_one hhpos]; exact hah
+      have h0 : 0 ≤ (a : ℝ) / h := by positivity
+      rw [show 2 * (z : ℝ) * a / h = 2 * z * (a / h) by ring, abs_mul, abs_mul, abs_of_nonneg h0]
+      have : |(z : ℝ)| = 2 := by rcases hzR with h1 | h1 <;> rw [h1] <;> norm_num
+      rw [this]; norm_num; linarith only [‹(a : ℝ) / h ≤ 1›]
+    have hε1 : |(ε : ℝ)| = 1 := by rcases hεR with h1 | h1 <;> rw [h1] <;> norm_num
+    have h4 : 4 / ((h : ℝ) * N) ≤ 1 := by
+      have : 4 / ((h : ℝ) * N) = 4 * (1 / ((h : ℝ) * N)) := by ring
+      rw [this]; linarith only [hinv]
+    have h4' : 0 ≤ 4 / ((h : ℝ) * N) := by
+      rw [show 4 / ((h : ℝ) * N) = 4 * (1 / ((h : ℝ) * N)) by ring]; linarith only [hinv0]
+    have t1' : |ε * (4 + 2 * z * a / h + 4 / ((h : ℝ) * N)) / ((h : ℝ) * N)| ≤ 9 * (1 / 16000000) := by
+      rw [show ε * (4 + 2 * z * a / h + 4 / ((h : ℝ) * N)) / ((h : ℝ) * N) =
+        ε * (4 + 2 * z * a / h + 4 / ((h : ℝ) * N)) * (1 / ((h : ℝ) * N)) by ring, abs_mul, abs_mul, hε1,
+        abs_of_pos hinv0]
+      have : |4 + 2 * (z : ℝ) * a / h + 4 / ((h : ℝ) * N)| ≤ 9 := by
+        calc _ ≤ |4 + 2 * (z : ℝ) * a / h| + |4 / ((h : ℝ) * N)| := abs_add_le _ _
+          _ ≤ (4 + 4) + 1 := by
+            gcongr
+            · calc _ ≤ |(4 : ℝ)| + |2 * (z : ℝ) * a / h| := abs_add_le _ _
+                _ ≤ _ := by norm_num; linarith only [hza]
+            · rw [abs_of_nonneg h4']; exact h4
+          _ = 9 := by norm_num
+      rw [one_mul]; exact mul_le_mul this hinv hinv0.le (by norm_num)
+    have t2' : |l / ((h : ℝ) * N)| ≤ 1 * (1 / 16000000) := by
+      rw [div_eq_mul_one_div, abs_mul, abs_of_pos hinv0]
+      exact mul_le_mul hl1.le hinv (by positivity) (by norm_num)
+    calc _ ≤ _ := abs_add_le _ _
+      _ ≤ 9 * (1 / 16000000) + 1 * (1 / 16000000) := add_le_add t1' t2'
+      _ = _ := by norm_num
+
+/-- the collision: a lift, a cube phase and an address placed by the certificate contradict the window -/
+theorem collide {m x E : ℕ} {ε A lo' hi' R J k : ℤ} (W : Lumen.Address.Window m x E ε A lo' hi')
+    (hm : 16000000 ≤ m) (hE : (m : ℝ) ≤ 10 * E) (hA : A = 1 ∨ A = 3) (hk1 : lo' ≤ k) (hk2 : k ≤ hi')
+    (hg4 : gN m x = 4) (hR : R * (x : ℤ) ^ 2 ≡ 4 [ZMOD (m : ℤ)]) (l : ℝ)
+    (hI1 : Lumen.Address.phase m x k - ε * (x : ℝ) ^ 2 / m = l + (gN m x : ℝ) * (J : ℝ))
+    (hz0 : 1 / 16000000 < Lumen.Address.shifted m x ε (Lumen.Address.phase m x k))
+    (hzl0 : 0 < Lumen.Address.shifted m x ε (Lumen.Address.phase m x k) + l)
+    (hzl1 : Lumen.Address.shifted m x ε (Lumen.Address.phase m x k) + l < 1)
+    (hz1 : Lumen.Address.shifted m x ε (Lumen.Address.phase m x k) < 1 - 1 / 16000000)
+    (w0 : ℝ) (n0 : ℤ) (haddr : 4 * (R : ℝ) * J / m = w0 + n0) (hw0 : 38 / 16000000 < w0)
+    (hw1 : w0 < 4 / 10 - 38 / 16000000) : False := by
+  have hm0 : 0 < m := by omega
+  have hmR : (16000000 : ℝ) ≤ m := by exact_mod_cast hm
+  have hmpos : (0 : ℝ) < m := by linarith
+  have hM : 4 * Lumen.Address.M m x = m := by have := Lumen.Address.gM (m := m) x; rw [hg4] at this; exact this
+  have hMR : (Lumen.Address.M m x : ℝ) = m / 4 := by
+    have : (4 : ℝ) * (Lumen.Address.M m x : ℝ) = m := by exact_mod_cast hM
+    linarith
+  have hp : 0 < Lumen.Address.M m x := by omega
+  have hIn : Lumen.Address.Inside (Lumen.Address.M m x) E A (((R * J : ℤ) : ℝ) / (Lumen.Address.M m x : ℕ)) := by
+    refine ⟨n0, ?_, ?_⟩
+    · have e : ((R * J : ℤ) : ℝ) / (Lumen.Address.M m x : ℕ) - n0 = w0 := by
+        rw [hMR]; push_cast; rw [show (R : ℝ) * J / (m / 4) = 4 * R * J / m by field_simp, haddr]; ring
+      rw [e, hMR]
+      have hA3 : (A : ℝ) ≤ 3 := by rcases hA with rfl | rfl <;> norm_num
+      have : (A : ℝ) / (m / 4) ≤ 12 / 16000000 := by
+        rw [div_div_eq_mul_div, div_le_div_iff₀ hmpos (by norm_num)]; nlinarith
+      linarith
+    · have e : ((R * J : ℤ) : ℝ) / (Lumen.Address.M m x : ℕ) - n0 = w0 := by
+        rw [hMR]; push_cast; rw [show (R : ℝ) * J / (m / 4) = 4 * R * J / m by field_simp, haddr]; ring
+      rw [e, hMR]
+      have hA1 : (1 : ℝ) ≤ A := by rcases hA with rfl | rfl <;> norm_num
+      have : 4 / 10 - 38 / 16000000 ≤ ((A : ℝ) + E - 5) / (m / 4) := by
+        rw [div_div_eq_mul_div, le_div_iff₀ hmpos]; nlinarith
+      linarith
+  obtain ⟨a', h1, h2, h3⟩ := Lumen.Address.lift hp hIn
+  have hR' : R * (x : ℤ) ^ 2 ≡ (gN m x : ℤ) [ZMOD (m : ℤ)] := by rw [hg4]; exact_mod_cast hR
+  have ht := Lumen.Address.transfer hR' h3
+  have hb : 1 / ((m : ℝ) + 1) ≤ Lumen.Address.shifted m x ε (Lumen.Address.phase m x k) := by
+    have : 1 / ((m : ℝ) + 1) ≤ 1 / 16000000 := one_div_le_one_div_of_le (by norm_num) (by linarith)
+    linarith
+  have hb' : Lumen.Address.shifted m x ε (Lumen.Address.phase m x k) < 1 - 1 / ((m : ℝ) + 1) := by
+    have : 1 / ((m : ℝ) + 1) ≤ 1 / 16000000 := one_div_le_one_div_of_le (by norm_num) (by linarith)
+    linarith
+  have hd := Lumen.Address.lemmaA hm0 ε a' J (Lumen.Address.phase m x k) l ht hI1 (by linarith) (by linarith) hb hb'
+  exact W.disjoint a' k h1.le (by omega) hk1 hk2 hd
+
 theorem leaf_sound (L : Leaf) (hc : L.check = true) {m x : ℕ} (hm : 16000000 ≤ m) (hm9 : m ≤ 10 ^ 9)
     (hcase : m % (4 * L.h ^ 3 * L.h) = L.h * L.Nres ∧ (x : ℤ) = L.z + L.a * (m / L.h))
     (hlam : (L.lo : ℝ) / (16000000 * 2 ^ 24) ≤ 1 / (m : ℝ) ∧ 1 / (m : ℝ) ≤ (L.hi : ℝ) / (16000000 * 2 ^ 24)) :
@@ -224,44 +307,19 @@ theorem leaf_sound (L : Leaf) (hc : L.check = true) {m x : ℕ} (hm : 16000000 �
     -- the address 4RJ/m
     have hR4 : (4 : ℝ) * R = 4 + Bc * N := by exact_mod_cast h4R
     set ρ : ℝ := ε * (4 + 2 * z * a / h + 4 / ((h : ℝ) * N)) / ((h : ℝ) * N) + l / ((h : ℝ) * N) with hρ
-    have hρb : |ρ| ≤ 10 / 16000000 := by
-      have hinv : 1 / ((h : ℝ) * N) ≤ 1 / 16000000 := one_div_le_one_div_of_le (by norm_num) hmM
-      have hinv0 : 0 < 1 / ((h : ℝ) * N) := one_div_pos.mpr (by linarith only [hmM])
-      have hza : |2 * (z : ℝ) * a / h| ≤ 4 := by
-        have : (a : ℝ) / h ≤ 1 := by rw [div_le_one hhpos]; exact_mod_cast hah.le
-        have h0 : 0 ≤ (a : ℝ) / h := by positivity
-        rw [show 2 * (z : ℝ) * a / h = 2 * z * (a / h) by ring, abs_mul, abs_mul, abs_of_nonneg h0]
-        have : |(z : ℝ)| = 2 := by rcases hzR with h1 | h1 <;> rw [h1] <;> norm_num
-        rw [this]; norm_num; linarith only [‹(a : ℝ) / h ≤ 1›]
-      have hε1 : |(ε : ℝ)| = 1 := by rcases hεR with h1 | h1 <;> rw [h1] <;> norm_num
-      have h4 : 4 / ((h : ℝ) * N) ≤ 1 := by
-        have : 4 / ((h : ℝ) * N) = 4 * (1 / ((h : ℝ) * N)) := by ring
-        rw [this]; linarith only [hinv]
-      have h4' : 0 ≤ 4 / ((h : ℝ) * N) := by
-        rw [show 4 / ((h : ℝ) * N) = 4 * (1 / ((h : ℝ) * N)) by ring]; linarith only [hinv0]
-      have t1' : |ε * (4 + 2 * z * a / h + 4 / ((h : ℝ) * N)) / ((h : ℝ) * N)| ≤ 9 * (1 / 16000000) := by
-        rw [show ε * (4 + 2 * z * a / h + 4 / ((h : ℝ) * N)) / ((h : ℝ) * N) =
-          ε * (4 + 2 * z * a / h + 4 / ((h : ℝ) * N)) * (1 / ((h : ℝ) * N)) by ring, abs_mul, abs_mul, hε1,
-          abs_of_pos hinv0]
-        have : |4 + 2 * (z : ℝ) * a / h + 4 / ((h : ℝ) * N)| ≤ 9 := by
-          calc _ ≤ |4 + 2 * (z : ℝ) * a / h| + |4 / ((h : ℝ) * N)| := abs_add_le _ _
-            _ ≤ (4 + 4) + 1 := by
-              gcongr
-              · calc _ ≤ |(4 : ℝ)| + |2 * (z : ℝ) * a / h| := abs_add_le _ _
-                  _ ≤ _ := by norm_num; linarith only [hza]
-              · rw [abs_of_nonneg h4']; exact h4
-            _ = 9 := by norm_num
-        nlinarith [abs_nonneg (4 + 2 * (z : ℝ) * a / h + 4 / ((h : ℝ) * N))]
-      have t2' : |l / ((h : ℝ) * N)| ≤ 1 * (1 / 16000000) := by
-        rw [div_eq_mul_one_div, abs_mul, abs_of_pos hinv0]
-        exact mul_le_mul hl1.le hinv (by positivity) (by norm_num)
-      calc |ρ| ≤ _ := abs_add_le _ _
-        _ ≤ 9 * (1 / 16000000) + 1 * (1 / 16000000) := add_le_add t1' t2'
-        _ = _ := by norm_num
+    have hρb : |ρ| ≤ 10 / 16000000 :=
+      rho_bound (h : ℝ) (N : ℝ) (a : ℝ) (z : ℝ) (ε : ℝ) l hhpos hmM (by positivity) (by exact_mod_cast hah.le) hzR hεR hl1
     have hI3 : 4 * (R : ℝ) * J / m = u3 + (δ - D) - ρ + ((t2 + ⌊u3⌋ : ℤ) : ℝ) - ((⌊u3⌋ : ℤ) : ℝ) := by
-      rw [hmR, show 4 * (R : ℝ) * J = (4 + Bc * N) * J by rw [hR4], I3, hAR, hu3]
+      rw [hmR, show 4 * (R : ℝ) * J = (4 + Bc * N) * J by rw [hR4], I3, hAR, hu3, hρ]
       push_cast; field_simp; ring
-    sorry
+    have haddr : 4 * (R : ℝ) * J / m = (Int.fract u3 + (δ - D) - ρ) + ((t2 + ⌊u3⌋ : ℤ) : ℝ) := by
+      rw [hI3, Int.fract]; push_cast; ring
+    have hEm : (m : ℝ) ≤ 10 * (bar m : ℕ) := by
+      have : m ≤ 10 * bar m := by unfold bar cdiv; omega
+      exact_mod_cast this
+    exact collide W hm hEm hA13 hk1 hk2 hg4 hR l hI1 hz'0 hzl0 hzl1 hz'1 _ _ haddr
+      (by linarith only [k3, (abs_le.mp he1).1, (abs_le.mp hρb).2])
+      (by linarith only [k3', (abs_le.mp he1).2, (abs_le.mp hρb).1])
   have hm0 : 0 < m := by omega
   have hbar : 1600000 ≤ bar m := by unfold bar cdiv; omega
   constructor
