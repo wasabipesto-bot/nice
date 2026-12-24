@@ -1,5 +1,7 @@
 # P6 for every large base: templates with large coefficients (wave 2, assignment P6B)
 
+**Status wording of §§7b, 7c, 7c′ updated on 2026-12-24 04:08 UTC (`date -u` in the same call) after the referee's verification (`W2/REFEREE-P6B-AB.md`, sections "Part A: verification" and "Part B: verification"); no mathematics and no numbers changed. Further status wording (§0 item 6, the status paragraph, §7a heading and outcome, §7b heading with the director's dated note removed as redundant, §7c's last sentence) updated on 2026-12-24 04:09 UTC (`date -u` in the same call) after `W2/REFEREE-P6B-CERT.md` and `W2/REFEREE-P6B-AB.md`; again no mathematics and no numbers of mine changed.**
+
 **Refereed once on 2026-12-23 (`W2/REFEREE-P6B.md`, scripts `W2/p6b-ref/`): no error in the proof of Theorem P6\*; the referee's two repairs (Corollary 1, §7 method 2) applied 2026-12-23 17:39 UTC (`date -u` in the same call); method 1 of §7 then run in full (§7a).**
 
 *Written 2026-12-23 from 16:35 UTC (`date -u` at 16:35:00 before the first file was written) by one agent of this
@@ -21,7 +23,9 @@ The referee (`W2/REFEREE-P6B.md`) found no error in its proof and recomputed it 
 §0 item 3); §7 method 2 rewritten (its F0 check fails at ≥ 522 bases of 810–3,201). **Not checked by the referee:**
 my own programs and outputs beyond the files he names; the §7 class counts and cost samples (read only); the outputs
 of `explore.py`, `sqpairs.py`, `sets.py`; the lower-K variant of F0 in §9 (not written out); the below-threshold
-sample (read only). The run of §7a has not been checked by a second program.
+sample (read only). The certificate runs of §7a, §7b and §7c are verified by the referee's independent programs:
+3,202–7,021 in `W2/REFEREE-P6B-CERT.md` (Verdict: 2,292 bases and 17,691 root classes derived by his own enumeration, "17,691 of 17,691 verified, 0 failures", none missing, none extra, no duplicates; record entry BX.8); 810–3,201 and 101–809 in `W2/REFEREE-P6B-AB.md`, sections "Part A: verification"
+(9,452 of 9,452 classes, 0 failures) and "Part B: verification" (2,145 of 2,145 classes, exact mode, 0 failures).
 
 ## 0. Result in brief
 
@@ -50,13 +54,12 @@ sample (read only). The run of §7a has not been checked by a second program.
    7,022–7,100, all residues of b mod 5 and mod 3, and 8,000, 9,998, 10,004, 12,002, 15,000, 20,002), 324 root classes,
    every predicted vector equal to the computed one, determinant −3 in every class; and at six bases (7,022–7,030) the
    full set of roots of two classes each, with the exact index of the span of all differences equal to b − 1 (§6).
-6. **Open:** the computation 101 ≤ b ≤ 3,201 (1,860 bases, 11,597 root classes). **[V] 3,202 ≤ b ≤ 7,021 done by
-   computation (method 1, §7a; certificates stored, not yet checked by a second program).** For
-   810 ≤ b ≤ 3,201 hybrid certificates with the same families work only where the layout's slots do not overlap: the
-   F0 check fails at 522 of the 1,435 bases (all in 822–2,334; referee's count, a lower bound), which have no proof by
-   that method as it stands, and the fallback has not been run;
-   below 810 the families do not fit and the report's general certificates are needed (about 4 core-days with the report's program).
-   The referee's TC′ with coefficients in {0, 1, 2} is not proved (and not needed).
+6. **[V] The range 101 ≤ b ≤ 7,021 by certificates, each range verified by the referee's independent program:**
+   3,202–7,021 (§7a; `W2/REFEREE-P6B-CERT.md` (Verdict: 2,292 bases and 17,691 root classes derived by his own enumeration, "17,691 of 17,691 verified, 0 failures", none missing, none extra, no duplicates; record entry BX.8)); 810–3,201 (§7b, method 2 with the repaired layout; `W2/REFEREE-P6B-AB.md`, Part A:
+   verification, 9,452 of 9,452 classes, 0 failures); 101–809 (§7c, general certificates in C; same report, Part B:
+   verification, 2,145 of 2,145 classes, exact mode, 0 failures). With BX.6 (12–100) and Theorem P6\* (b ≥ 7,022)
+   nothing of item P6 is open from base 12 on. The referee's TC′ with coefficients in {0, 1, 2} is not proved (and not
+   needed).
 
 ## 1. The statements as the record has them
 
@@ -354,7 +357,7 @@ I ran samples only (M4 runs `run2.sh`, 17:03–17:06 UTC, and `run3.sh`, 17:06�
 method 2 at the passing bases of 810–3,201 (about 8 core-hours) and, at the at least 522 failing bases, a fallback whose
 cost is not measured. Method 1 (3,202–7,021) has been run (§7a).
 
-## 7a. The range 3,202 to 7,021 by computation (unverified by a second program)
+## 7a. The range 3,202 to 7,021 by computation (verified by the referee's independent program, `W2/REFEREE-P6B-CERT.md`)
 
 **[V] Method 1 run in full** (M4, one process, `nice -n 19`): every admissible 3,202 ≤ b ≤ 7,021, every root class.
 Program `W2/p6b/cert.py` (with `construct.py`, `gap.py`, `hybrid.py`; sha256 of the four in `cert_sha256.txt`),
@@ -378,13 +381,10 @@ seed and a draw limit of 200: `cert_retry.py 3202 7021 20261224 200 cert_retry_3
 summaries `cert_3202_7021.txt.summary`, `cert_retry_3202_7021.txt.summary`. Not compressed (19.4 MB together).
 
 **Outcome.** **[V] Every root class of every admissible base 3,202 ≤ b ≤ 7,021 (17,691 classes) has a certificate
-of the kind described in §7 item 1, so, by Proposition 5(a) and Implication\*, P6(b, C) holds there — conditional
-on my programs being right; no second program has checked the certificates.** With Theorem P6\* (b ≥ 7,022) and
-BX.6 (12 ≤ b ≤ 100), what is open of item P6 is 101 ≤ b ≤ 3,201 (1,860 bases, 11,597 classes).
+of the kind described in §7 item 1, so, by Proposition 5(a) and Implication\*, P6(b, C) holds there; the
+certificates are verified by the referee's independent program, `W2/REFEREE-P6B-CERT.md` (Verdict: 2,292 bases and 17,691 root classes derived by his own enumeration, "17,691 of 17,691 verified, 0 failures", none missing, none extra, no duplicates; record entry BX.8).** The ranges below 3,202 are §7b and §7c.
 
-## 7b. Part A: 810 ≤ b ≤ 3,201 by method 2 repaired (unverified by a second program)
-
-(Director's note, 2026-12-23 22:52 UTC: since this section was written, the referee's own program has verified both certificate files of Part A: 1,435 bases, 9,452 classes by his own enumeration, no failure, missing, extra or duplicate. His verdict and what it does and does not establish are in the section "Part A: verification" of his report, quoted in the record entry BX.9. The words "unverified by a second program" in the heading above and "verification by the referee pending" below predate that verification. Part B, §7c, is still running and unverified.)
+## 7b. Part A: 810 ≤ b ≤ 3,201 by method 2 repaired (verified by the referee's independent program, `W2/REFEREE-P6B-AB.md`, Part A: verification)
 
 **Layout B** (`W2/p6b/parta.py`). For each label t ∈ {4, 6, 7, 9, …, m} a pair (R, R′) and members
 n = A·b^K + u·b^H + R(b^g), u ≡ r − A − R(1) (mod m), A = ⌈b^θ₀⌉:
@@ -430,7 +430,7 @@ fixed: an empty v fails the test) and was restarted with the longer ALT_H list.
    under alt, else the default (52 for F1/F2/F0′, 66 for the small pairs), g = 4 or 3, A = ⌈b^θ₀⌉ (the least A with
    A·b^K ∈ I_b), u = (r − A − R(1)) mod (b − 1); both members in I_b and ≡ r; the difference v of their histograms
    passes the test above.
-**Full run** (computed; verification by the referee pending): `runA.sh` started by the director 18:14:48 UTC
+**Full run** (computed by the author's program; verified by the referee's independent program, `W2/REFEREE-P6B-AB.md`, section "Part A: verification": 9,452 of 9,452 classes, 0 failures; the two programs share the certificate format, the member rule A·b^K + Y and the τ-pair layout as data, no code): `runA.sh` started by the director 18:14:48 UTC
 (PID 8567), finished 18:36:41 UTC (`runA.finished`). `cert_810_3201_a.txt.summary`: range 810–1,321, seed 20261226,
 draw limit 200, KPROVED 264, **307 bases, 1,863 classes, 1,863 certified, 0 not certified**, wall 1,247.7 s (all
 lines `tau=checked`, 690 of them with alternative H). `cert_810_3201_b.txt.summary`: range 1,322–3,201, seed
@@ -439,7 +439,7 @@ Together 1,435 bases, 9,452 classes, the whole of 810–3,201. Files copied to `
 sizes and sha256 equal on both machines (cert a 1,179,376 B, sha256 48bf805c…; cert b 6,285,512 B, sha256 50f4726b…).
 The Part A test finished with `SUMMARY classes=522 passed=522` (read by the director).
 
-## 7c. Part B: 101 ≤ b ≤ 809 by general certificates in C (unverified by a second program)
+## 7c. Part B: 101 ≤ b ≤ 809 by general certificates in C (verified by the referee's independent program, `W2/REFEREE-P6B-AB.md`, Part B: verification)
 
 **Method** (`W2/p6b/partb.py`, `W2/p6b/detmod.c`; sha256 in `partb_sha256.txt`). Criterion: BX.6 Lemma 3 — members
 n_0, …, n_{k−1} of the class, rows h(n_i) − h(n_0) (i ≥ 1) on labels 1, …, m; if some m-subsets of rows have nonzero
@@ -464,10 +464,28 @@ exactly, equal to D_j and nonzero; gcd(D_1, …, D_s) = b − 1.
 0.2, 0.3, 3.2, 15.9 s, i.e. 0.1, 0.15, 0.8, 2.0 s per class against 1.4, 5.9, 27, 41 s for the report's `gen2.py`
 (§7 item 3): 14 to 40 times faster. Re-estimate (`estimate.py 101 809 200:0.15 300:0.8 400:1.99`, output
 `estimate_partb_out.txt`): exponent 3.8, about 4 core-hours for 101–809 (8 with exponent 5).
-**Full run:** running (`runB.sh`, PID 94372, started 17:57:13 UTC; `cert_101_809_a.txt` for 101–600, then
-`cert_101_809_b.txt` for 601–809); at 18:01 UTC it had reached b = 322. Counts to be filled in on collection.
+**Full run** (computed by the author's program; verified by the referee's independent program in exact mode, `W2/REFEREE-P6B-AB.md`, section "Part B: verification": 2,145 of 2,145 classes, 0 failures; the two programs share the certificate format and the member rule of this section, no code). `runB.sh`, PID
+94372, 17:57:13 – 23:44:34 UTC (2026-12-23, `runB.started`, `runB.finished`). `cert_101_809_a.txt.summary`: range
+101–600, maxsub 8, **300 bases, 1,487 classes, 1,486 certified, 1 not certified: (364, 264)**, wall 5,104.9 s.
+`cert_101_809_b.txt.summary`: range 601–809, **125 bases, 658 classes, 658 certified, 0 not certified**, wall
+15,735.9 s. The one NOCERT line (`NOCERT 364 264 1492 gcd 2*m after 8`) is the class settled in §7c′
+(`nocert_fix_1.txt`: CERTP 364 264, same k = 1,492, gcd of 8 stored determinants = m); the final NOCERT list minus
+(364, 264) is empty, so no second NOCERT step was run. Together: 425 bases, 2,145 classes, the whole of 101–809, all
+certified (2,144 by CERT lines, 1 by the CERTP line). Files copied to `W2/p6b/` at 2026-12-24 00:42:13 UTC (`date -u`), sha256
+equal on the M4 and ivory: cert a 5088c8c8…, cert b ad3c85ca…, summaries 56bd75ae…, 49f9aa10…
+(full values in `RUNNING.md`).
 
-### 7c′. NOCERT classes of Part B (added after the referee's pre-check, `W2/REFEREE-P6B-AB.md` §3; unverified by a second program)
+**What Part B proves if verified:** for every admissible b with 101 ≤ b ≤ 809 and every root class C of A_b,
+Λ_C = Λ_triv, i.e. P6(b, C) in the root-class reading of BX.6 (BX.6 Lemmas 2 and 3; Lemma 7 not needed).
+**What stays open for P6 after it:** if the referee's verifications of Part B, Part A (810–3,201) and BX.8
+(3,202–7,021) all pass, then with BX.6 (12–100) and Theorem P6\* (b ≥ 7,022) P6(b, C) holds for every root class of
+every admissible b ≥ 12, and nothing between 12 and infinity is left; the statement for small bases stays exactly
+BX.6's: for every admissible b < 12 with A_b ≠ ∅ (b = 2, 4, 8, 9, 10) P6 fails on every nonempty root class (the
+classes are too small). Current state: those verifications have passed — 101–809 and 810–3,201 in
+`W2/REFEREE-P6B-AB.md` (sections "Part B: verification" and "Part A: verification"), 3,202–7,021 in
+`W2/REFEREE-P6B-CERT.md` (BX.8) — so nothing is left from base 12 on.
+
+### 7c′. NOCERT classes of Part B (added after the referee's pre-check, `W2/REFEREE-P6B-AB.md` §3; the CERTP line of (364, 264) verified by the referee's independent program, same report, Part B: verification)
 
 **Lemma 7 [P].** Let C be a root class, x_1, …, x_N ∈ Λ_triv differences of members of C (on labels 1, …, m, as in BX.6
 Lemma 3), L their span, and Y the N × m matrix of their coordinates in the basis f_1 = m·e_1, f_d = e_d − d·e_1

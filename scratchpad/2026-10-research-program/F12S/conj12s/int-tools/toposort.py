@@ -6,13 +6,15 @@ import re, sys, pathlib
 pkg = pathlib.Path(sys.argv[1])
 files = sorted(pkg.glob("F12S/**/*.lean")) + sorted(pkg.glob("Lumen/*.lean")) + sorted(pkg.glob("*.lean")) \
     + sorted(pkg.glob("probe-tools/*.lean")) + sorted(pkg.glob("WeylTop/**/*.lean")) + sorted(pkg.glob("F12/**/*.lean")) \
-    + sorted(pkg.glob("Generated/*.lean"))
+    + sorted(pkg.glob("Generated/*.lean")) + sorted(pkg.glob("R6/*.lean")) + sorted(pkg.glob("R7/*.lean")) \
+    + sorted(pkg.glob("R8S/*.lean")) + sorted(pkg.glob("R8N/*.lean")) + sorted(pkg.glob("R9/*.lean"))
+# (INT11: R6/*.lean, R7/*.lean, R8S/*.lean, R8N/*.lean, R9/*.lean are the rounds' copies, top-level modules like Lumen/*)
 # (INT10: Generated/*.lean are our generated files, top-level modules like Lumen/*)
 # (INT7: WeylTop/** and F12/** are our own sources copied in, module names WeylTop.X and F12.X)
 mod = {}
 for f in files:
     r = f.relative_to(pkg)
-    if r.parts[0] in ("Lumen", "probe-tools", "Generated") or len(r.parts) == 1:
+    if r.parts[0] in ("Lumen", "probe-tools", "Generated", "R6", "R7", "R8S", "R8N", "R9") or len(r.parts) == 1:
         name = r.stem
     else:
         name = ".".join(r.with_suffix("").parts)

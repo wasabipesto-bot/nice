@@ -52,16 +52,16 @@ theorem l11_on_mode {m x : ℕ} (hm : 1000000000 ≤ m) (hco : Nat.Coprime x m) 
   have hTR : (0 : ℝ) < Tw m := by exact_mod_cast (l11_T_bounds hm).1
   have hb0 : 0 ≤ |coef w h (k * n)| * Ycoef aTL (k * L) * (√(m : ℝ) / (Tw m)) :=
     mul_nonneg (mul_nonneg (abs_nonneg _) (Ycoef_nonneg l11_aTL_pos (by unfold aTL; norm_num) _)) (by positivity)
-  rw [hij]
   unfold l11_main
   rw [if_neg hk]
   split_ifs with h32
   · have := l11_line_mode hm hco hS hR hL1 hL2 hn hcop hN9 hC5 k.natAbs hk1 h32 k₀ w h ε hε
-    rw [mul_assoc, hxy']
-    linarith
-  · obtain ⟨_, hle⟩ := l11_term_le_xY hm (x := x) R k₀ w h (ε * (k.natAbs : ℤ) * L, ε * (k.natAbs : ℤ) * n)
+    rw [← hij, mul_add, ← mul_assoc] at this
+    rw [hxy']
+    exact this
+  · obtain ⟨_, hle⟩ := l11_term_le_xY hm (x := x) R k₀ w h ((k * L : ℤ), (k * n : ℤ))
     simp only at hle
-    rw [hxy] at hle
+    rw [hxy'] at hle
     linarith
 
 set_option maxHeartbeats 1000000 in

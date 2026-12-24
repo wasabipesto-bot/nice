@@ -1,0 +1,1264 @@
+Wed Dec 23 11:41:05 PM UTC 2026
+status 0
+START2 2026-12-23T22:03:59Z lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+--- autoImplicit off (elaboration only, no olean)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+/home/claude/research/f12s-r8-audit/wrap.py:10: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  t0 = datetime.datetime.utcnow().strftime('%H:%M:%S'); t = time.time()
+/home/claude/research/f12s-r8-audit/wrap.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+END 2026-12-23T23:34:49Z status 0
+---
+driver.log:15
+driver2.log:204
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+  datetime.datetime.utcnow().strftime('%H:%M:%S'), time.time() - t, peak, ' SORRY' if sorry else ''), flush=True)
+---
+F12S.R8.S.c12_55s_M3 : F12S.R8.S.Field55s
+F12S.Remaining11.c12_55s : F12S.Remaining11 →
+  ∀ (i n u v a c : ℕ),
+    41 ≤ i →
+      1 ≤ u →
+        1 ≤ v →
+          a ≠ c →
+            a ≠ 0 →
+              a < 7 * 2 ^ i + 1 →
+                c < 7 * 2 ^ i + 1 →
+                  (7 * 2 ^ i + 1).digits n = List.replicate v c ++ List.replicate u a →
+                    Niceness.Nice (7 * 2 ^ i + 1) n →
+                      ¬(7 * 2 ^ i ≤ 10 * u ∧ F12S.gN (7 * 2 ^ i) a = 7) ∧
+                        ¬(7 * 2 ^ i ≤ 10 * v ∧ F12S.gN (7 * 2 ^ i) c = 7)
+def F12S.R8.S.Field55s : Prop :=
+∀ (i n u v a c : ℕ),
+  41 ≤ i →
+    1 ≤ u →
+      1 ≤ v →
+        a ≠ c →
+          a ≠ 0 →
+            a < 7 * 2 ^ i + 1 →
+              c < 7 * 2 ^ i + 1 →
+                (7 * 2 ^ i + 1).digits n = List.replicate v c ++ List.replicate u a →
+                  Niceness.Nice (7 * 2 ^ i + 1) n →
+                    ¬(7 * 2 ^ i ≤ 10 * u ∧ F12S.gN (7 * 2 ^ i) a = 7) ∧
+                      ¬(7 * 2 ^ i ≤ 10 * v ∧ F12S.gN (7 * 2 ^ i) c = 7)
+'F12S.R8.S.c12_55s_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.c12_55s_M3_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.stage_pass2_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.t1_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.t2_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.s3r_of_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.C55.ledger55_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.C55.rowErr_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.C55.complete55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.test_sep_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.test_extract'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.lemmaF_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.hFi_026' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.stage_cross_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.stage_pair_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.cross_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.middle_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.link55s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.link55s'' depends on axioms: [propext, Classical.choice, Quot.sound]
+---
+== logs/ai_R8SCheck.log 651
+src/R8SCheck.lean:180:8: warning: Variable name `sq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+src/R8SCheck.lean:180:27: warning: Variable name `ty` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ty
+
+Note: This linter can be disab== logs/ai_R8SCheckSoundA.log 676
+src/R8SCheckSoundA.lean:25:35: warning: This simp argument is unused:
+  eA
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lenL, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+src/R8SCheckSoundA.lean:30:35: warning: This simp argument is unused:
+  eA
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sumL, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+src/R8SCheckSoundA.lean:70:30: warning: This simp argument is unused:
+  eM
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [zipMul]
+
+Note== logs/ai_R8SCheckSoundB.log 336
+src/R8SCheckSoundB.lean:61:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+== logs/ai_R8SCheckSoundC.log 0
+== logs/ai_R8SCross.log 0
+== logs/ai_R8SCrossStage.log 547
+src/R8SCrossStage.lean:115:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+src/R8SCrossStage.lean:342:10: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+src/R8SCrossStage.lean:374:10: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+== logs/ai_R8SDefs2.log 0
+== logs/ai_R8SDefs.log 0
+== logs/ai_R8SExtractCore.log 1422
+src/R8SExtractCore.lean:227:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+src/R8SExtractCore.lean:232:44: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+src/R8SExtractCore.lean:234:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+src/R8SExtractCore.lean:238:42: war== logs/ai_R8SExtract.log 1033
+src/R8SExtract.lean:134:20: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+src/R8SExtract.lean:308:34: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+src/R8SExtract.lean:312:38: warning: `if_neg` has been deprecated: Use `ite_eq_righ== logs/ai_R8SFcut.log 3703
+src/R8SFcut.lean:184:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+src/R8SFcut.lean:284:43: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? :== logs/ai_R8SFinal.log 0
+== logs/ai_R8SLedgerRows.log 0
+== logs/ai_R8SLink.log 149
+'F12S.link55s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.link55s'' depends on axioms: [propext, Classical.choice, Quot.sound]
+== logs/ai_R8SM3H.log 0
+== logs/ai_R8SM3.log 6432
+src/R8SM3.lean:17:10: warning: Variable name `rows` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _rows
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+src/R8SM3.lean:17:20: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled w== logs/ai_R8SMiddle.log 744
+src/R8SMiddle.lean:218:67: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+src/R8SMiddle.lean:221:67: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+src/R8SMiddle.lean:224:87: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+src/R8SMiddle.lean:224:99: warning: `if_ne== logs/ai_R8SPair.log 367
+src/R8SPair.lean:143:67: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+src/R8SPair.lean:331:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+== logs/ai_R8SPass.log 692
+src/R8SPass.lean:173:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+src/R8SPass.lean:177:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+src/R8SPass.lean:250:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+== logs/ai_R8SRanks.log 7294
+src/R8SRanks.lean:106:23: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+src/R8SRanks.lean:300:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+src/R8SRanks.lean:316:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead== logs/ai_R8STest.log 8684
+src/R8STest.lean:43:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+src/R8STest.lean:157:92: warning: This simp argument is unused:
+  abs_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hF, norm_mul, WeylTop.norm_ee, mul_one, Complex.norm_real, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+src/R8STest.lean:226:33: warning: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if == logs/ai_R8SVanish.log 0

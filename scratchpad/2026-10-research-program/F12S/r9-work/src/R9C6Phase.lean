@@ -1,4 +1,6 @@
 import R9C6Phase18
+import R9C5Tent
+import R9B2SplitA
 
 /-!
 # Round 9, leg L11: C6 `phase_main` (TL §3 whole) (`R9C6Phase`)
@@ -61,7 +63,8 @@ theorem phase_main_H (hC5 : l11_C5Type)
   have hDU : D1 ≤ LayerI.C62.D1U := (F12S.R8.S.u1_le_u1U (a := w) hh).trans (le_of_eq rfl)
   refine ⟨u, D1, K, hu0, huU, hD10, hDU, hK0, hK, ?_⟩
   -- everything in terms of `R′`
-  rw [← hr', ← hu']
+  have hu'' : ((((L : ℤ) + n * R') / Int.gcd (m : ℤ) ((L : ℤ) + n * R')) % (rN m R' L n : ℤ)).toNat = u₀ := hu'
+  rw [← hr', ← hu'']
   set r' := rN m R' L n with hr'def
   set u₀' : ℕ := ((((L : ℤ) + n * R') / Int.gcd (m : ℤ) ((L : ℤ) + n * R')) % (r' : ℤ)).toNat with hu₀'
   set N := n.natAbs with hNdef
@@ -123,9 +126,10 @@ theorem phase_main_H (hC5 : l11_C5Type)
   -- the goal
   unfold LayerI.C62.lhs62 LayerI.C62.Cc LayerI.C62.Dc LayerI.C62.tail62
   rw [sum_range_succ']
-  have hwt0 : LayerI.C62.wt 0 N = w := by unfold LayerI.C62.wt; simp
+  have hwt0 : LayerI.C62.wt 0 N = w := by rw [hwdef]; unfold LayerI.C62.wt; simp
   rw [hwt0]
-  simp only [l11_wt_succ hn]
+  have hwts : ∀ j : ℕ, LayerI.C62.wt (j + 1) N = 2 * |coef w h (((j : ℤ) + 1) * n)| := fun j => l11_wt_succ hn j
+  simp only [hwts]
   rw [l11_aR_eq, ← hY0e, ← hve, hMR]
   have hsum2 : ∑ j ∈ range 32, 2 * |coef w h (((j : ℤ) + 1) * n)| * S (j + 1) =
       2 * ∑ j ∈ range 32, |coef w h (((j : ℤ) + 1) * n)| * S (j + 1) := by
@@ -144,7 +148,57 @@ theorem phase_main_H (hC5 : l11_C5Type)
       LayerI.C62.YR / (π * (N : ℝ) * (L : ℝ) ^ 2 * 32 ^ 2) := by
     field_simp; ring
   rw [e2048] at hser
-  nlinarith [hA1', hO, hS1, hser, hline, hlw, hG0, hsqB, mul_le_mul_of_nonneg_right hlw htailJ0,
-    mul_le_mul_of_nonneg_left hG0 hw0]
+  try rw [← hwdef]
+  try simp only [← hudef, ← hD1def, ← hKdef] at hS1
+  set v := ∑' i : ℤ, if i = 0 then 0 else Ycoef aTL i with hvdef
+  set Y0 := Ycoef aTL 0 with hY0def
+  set D := √((r' * max L N : ℕ) : ℝ) with hDdef
+  set C := ∑ j ∈ range 32, |coef w h (((j : ℤ) + 1) * n)| with hCdef
+  set A := ∑ j ∈ range 32, |coef w h (((j : ℤ) + 1) * n)| * G (j + 1) with hAdef
+  set B := ∑ j ∈ range 32, |coef w h (((j : ℤ) + 1) * n)| * S (j + 1) with hBdef
+  set S0e := ∑' s : ℤ, (if s = 0 then 0 else
+      w * Hs aTL s * Hs aTL (-s) * fejQ T (s * (x : ℝ) ^ 3) (s * (x : ℝ) ^ 3 * (k₀ + 1 / (m : ℝ)))) with hS0e
+  set S1e := ∑' ij : ℤ × ℤ, (if ij = 0 then 0 else ∑' s, l11_term m x R' k₀ w h ij s) with hS1e
+  set YRt := LayerI.C62.YR / (π * (N : ℝ) * (L : ℝ) ^ 2 * 32 ^ 2) with hYRt
+  have hO' : S0e ≤ w * G 0 + w * Y0 * sq := by
+    have h1 : S0e ≤ w * (G 0 + Y0 * sq) := hO
+    linarith [mul_add w (G 0) (Y0 * sq), mul_assoc w Y0 sq]
+  have hS1' : S1e ≤ ∑' k : ℤ, l11_main m R' L n w h k +
+      ((K * w + Y0 * D1) / √(1000000000 : ℝ) + (K * u + D1 * v) / √(1000000000 : ℝ) * D) +
+      (sq * (w + u) - w * Y0 * sq) := by
+    have h1 := hS1
+    have e1 : ((K * w + Y0 * D1) + D * (K * u + v * D1)) / √(1000000000 : ℝ) =
+        (K * w + Y0 * D1) / √(1000000000 : ℝ) + (K * u + D1 * v) / √(1000000000 : ℝ) * D := by ring
+    have e2 : sq * ((w + u) - w * Y0) = sq * (w + u) - w * Y0 * sq := by ring
+    rw [e1, e2] at h1
+    exact h1
+  have p1 : w * G 0 ≤ w * S 0 + w * tailJ := by
+    have := mul_le_mul_of_nonneg_left hG0 hw0; rw [mul_add] at this; exact this
+  have p2 : 2 * (C * tailJ) ≤ u * tailJ := by
+    calc 2 * (C * tailJ) = (2 * C) * tailJ := by ring
+      _ ≤ u * tailJ := mul_le_mul_of_nonneg_right hlw htailJ0
+  have htJ : (w + u) * 2 / (3 * π ^ 4 * aTL ^ 2 * ((LayerI.C62.Rr L : ℝ) - 32 * L - 1) ^ 3) =
+      w * tailJ + u * tailJ := by rw [htailJ, l11_aR_eq]; ring
+  have ha2' : √(1000000000 : ℝ) * (w + u) / LayerI.C62.T0 = √(1000000000 : ℝ) / LayerI.C62.T0 * (w + u) := by ring
+  have hA1'' : w * aTL ^ 2 ≤ S0e + S1e := hA1'
+  have hser' : ∑' k : ℤ, l11_main m R' L n w h k ≤ 2 * A + YRt := hser
+  have hline' : A ≤ B + C * tailJ := hline
+  have hS0g : (∑ i ∈ range (2 * LayerI.C62.Rr L + 1), LayerI.C62.inner62 L N r' u₀' 0 i) = S 0 := rfl
+  rw [hS0g, htJ, ha2']
+  linarith
+
+/-- C6 `phase_main` (TL §3 whole): for a long unit digit outside TL §4's families, with the line of B4 and
+`(L, N) ∈ {(1, 1…9), (2, 1)}`, the layer-I case `(L, N, r, u₀)` FAILS for admissible series values, i.e.
+`w·a² ≤ lhs62` (`u₀ = ((L + nR)/gcd(m, L + nR)) mod r`) -/
+theorem phase_main {m x : ℕ} (hm : 1000000000 ≤ m) (hx1 : 1 ≤ x) (hxm : x < m) (hco : Nat.Coprime x m)
+    (hL : Long (m + 1) x) (hS : ¬ Small4 m x) {R : ℤ} (hR : R * (x : ℤ) ^ 2 ≡ 1 [ZMOD (m : ℤ)])
+    {L : ℕ} {n : ℤ} (hL1 : 1 ≤ L) (hn : n ≠ 0) (hcop : Int.gcd L n = 1) (hsm : SmallOn m R L n)
+    (hLN : (L = 1 ∧ n.natAbs ≤ 9) ∨ (L = 2 ∧ n.natAbs = 1)) :
+    let r := F12S.R6.rN m R L n
+    let u₀ : ℕ := ((((L : ℤ) + n * R) / Int.gcd (m : ℤ) ((L : ℤ) + n * R)) % (r : ℤ)).toNat
+    ∃ uR D1R KR : ℝ, 0 ≤ uR ∧ uR ≤ LayerI.C62.uU ∧ 0 ≤ D1R ∧ D1R ≤ LayerI.C62.D1U ∧ 0 ≤ KR ∧
+      KR ≤ LayerI.C62.KU ∧
+      LayerI.C62.wR * LayerI.C62.aR ^ 2 ≤ LayerI.C62.lhs62 L n.natAbs r u₀ uR D1R KR :=
+  phase_main_H (fun hm t => tent_shift hm t) series_U2.2.2.1 hm hx1 hxm hco hL hS hR hL1 hn hcop hsm hLN
 
 end F12S.R9

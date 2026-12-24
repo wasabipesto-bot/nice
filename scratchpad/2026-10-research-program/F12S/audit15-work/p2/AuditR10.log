@@ -1,0 +1,69 @@
+src/AuditR10.lean:14:8: warning: declaration uses `sorry`
+src/AuditR10.lean:20:8: warning: declaration uses `sorry`
+src/AuditR10.lean:31:8: warning: declaration uses `sorry`
+src/AuditR10.lean:41:8: warning: declaration uses `sorry`
+src/AuditR10.lean:57:8: warning: declaration uses `sorry`
+src/AuditR10.lean:70:8: warning: declaration uses `sorry`
+src/AuditR10.lean:78:8: warning: declaration uses `sorry`
+src/AuditR10.lean:94:8: warning: declaration uses `sorry`
+src/AuditR10.lean:108:8: warning: declaration uses `sorry`
+src/AuditR10.lean:115:8: warning: declaration uses `sorry`
+src/AuditR10.lean:122:8: warning: declaration uses `sorry`
+src/AuditR10.lean:130:8: warning: declaration uses `sorry`
+src/AuditR10.lean:139:8: warning: declaration uses `sorry`
+src/AuditR10.lean:147:8: warning: declaration uses `sorry`
+src/AuditR10.lean:154:8: warning: declaration uses `sorry`
+src/AuditR10.lean:162:8: warning: declaration uses `sorry`
+src/AuditR10.lean:166:8: warning: declaration uses `sorry`
+src/AuditR10.lean:171:8: warning: declaration uses `sorry`
+src/AuditR10.lean:175:8: warning: declaration uses `sorry`
+src/AuditR10.lean:186:8: warning: declaration uses `sorry`
+src/AuditR10.lean:210:8: warning: declaration uses `sorry`
+src/AuditR10.lean:226:8: warning: declaration uses `sorry`
+SAME sq_prog
+SAME cert1
+SAME median_mass
+SAME lemma8
+SAME sq_weight
+SAME sq_mass
+SAME lemmaR
+SAME xii2_lemma5
+SAME even_class
+SAME even_oddq
+SAME even_evenq
+SAME even_last
+SAME odd_class
+SAME odd_caseI
+SAME odd_caseII
+SAME even_ends
+SAME odd_ends
+SAME field32_of_ends
+SAME c12_32_R10
+SAME median_struct
+SAME sq_expand
+SAME sq_mass_par
+'F12S.R10.sq_prog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.cert1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.median_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.lemma8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.sq_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.sq_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.lemmaR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.xii2_lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.even_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.even_oddq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.even_evenq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.even_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.odd_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.odd_caseI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.odd_caseII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.even_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.odd_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.field32_of_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.c12_32_R10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.median_struct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.sq_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.sq_mass_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+F12S.R10.c12_32_R10 : F12S.R10.Field32
+c12_32_R10 type is the constant Field32: true
+field body closed: true; Expr-equal to Field32's value: true

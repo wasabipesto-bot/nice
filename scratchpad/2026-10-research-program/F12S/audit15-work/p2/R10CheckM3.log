@@ -1,0 +1,6 @@
+F12S.R10.c12_32_R10 : F12S.R10.Field32
+'F12S.R10.c12_32_R10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.even_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.odd_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.field32_of_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+Field32: body is Expr-equal to the type of the field Remaining11.c12_32

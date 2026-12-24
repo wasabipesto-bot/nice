@@ -4,11 +4,36 @@ import F12S.Remaining9
 import F12S.Remaining10
 import F12S.Remaining11
 import F12S.Next.C56
+import F12S.Remaining12
+import F12S.Remaining12M3
+import F12S.Remaining13
+import F12S.Remaining14
+import R6Link
+import R7Link
+import R8SLink
+import R7Rows9Ok
+import R7Lines9
+import F12S.Remaining15
+import R9A1Master
+import R9B2Split
+import R9B4Line
+import R9C1Fej
+import R9C2Alg
+import R9C5Tent
+import R9D2Arcs
+import R9D3Shift
+import R9D3Master
+import R9F_RoundLedger
 
-/-! Axioms of the twelve forms of the main theorem (`conj12_of_inputs`, `conj12_of_remaining`,
-`conj12_of_remaining2` … `conj12_of_remaining11`), of every discharged or proved statement, and of the maps between
-`Remaining7` … `Remaining11`. Expected for each line: exactly `propext`, `Classical.choice`, `Quot.sound`.
-`build-all.sh` counts the lines (54). -/
+/-! Axioms of the sixteen forms of the main theorem (`conj12_of_inputs`, `conj12_of_remaining`,
+`conj12_of_remaining2` … `conj12_of_remaining15`, with `conj12_of_remaining12_M3`), of every discharged or proved
+statement, of the maps between `Remaining7` … `Remaining15`, of the four theorems of rounds 6 to 9 that replace the
+fields `c12_69`, `c12_63i`, `c12_55s`, `c12_62` (`F12S.R6.c12_69_M3`, `F12S.R7.c12_63i_M3`, `F12S.R8.S.c12_55s_M3`,
+`F12S.R9.c12_62_M3`) and of the
+main intermediate results their auditors listed (`AUDIT-R6.md` §8 item 4, `AUDIT-R7.md` §8 item 5, `AUDIT-R8.md`
+"For phase 2"; for round 9 the main results of its `R9CheckAllA`), with the links of each round's field types to the package's fields. Expected for each line: a
+subset of `propext`, `Classical.choice`, `Quot.sound` (INT11: a subset is accepted, e.g. `rows69_survData` is
+`[propext]`), or "does not depend on any axioms" (counted separately). `build-all.sh` counts the lines (144). -/
 
 open F12S
 
@@ -77,3 +102,114 @@ example (N : F12S.C55.In55) : F12S.C55.In55 := { N with c12_55n := F12S.C55.N.c1
 #print axioms F12S.c12_45r_of_six
 #print axioms F12S.remaining10_of_remaining11
 #print axioms F12S.remaining11_of_remaining10
+
+-- INT11: rounds 6, 7, 8 (`Remaining12` … `Remaining14`)
+#check @F12S.conj12_of_remaining12
+#check @F12S.conj12_of_remaining12_M3
+#check @F12S.conj12_of_remaining13
+#check @F12S.conj12_of_remaining14
+#check @F12S.R6.c12_69_M3
+#check @F12S.R7.c12_63i_M3
+#check @F12S.R8.S.c12_55s_M3
+
+#print axioms F12S.conj12_of_remaining12
+#print axioms F12S.conj12_of_remaining12_M3
+#print axioms F12S.conj12_of_remaining13
+#print axioms F12S.conj12_of_remaining14
+#print axioms F12S.remaining11_of_remaining12
+#print axioms F12S.remaining12_of_remaining11
+#print axioms F12S.remaining12_of_remaining13
+#print axioms F12S.remaining13_of_remaining12
+#print axioms F12S.remaining13_of_remaining14
+#print axioms F12S.remaining14_of_remaining13
+
+#print axioms F12S.R6.c12_69_M3
+#print axioms F12S.R7.c12_63i_M3
+#print axioms F12S.R8.S.c12_55s_M3
+
+-- round 6 (AUDIT-R6.md §8 item 4)
+#print axioms F12S.R6.c12_69_of_ledger'
+#print axioms F12S.R6.c12_69_of_parts
+#print axioms F12S.R6.rows69_ok
+#print axioms F12S.R6.completeOK_rows69
+#print axioms F12S.R6.rows69_survData
+#print axioms F12S.R6.C69.complete_of_ok
+#print axioms F12S.R6.C69.row_ok_of_pieces'
+#print axioms F12S.R6.C69.row69_ok_of
+#print axioms F12S.R6.LC.lines_cover_of_survData
+#print axioms F12S.R6.L4.lines69_ok
+#print axioms F12S.R6.cover69
+#print axioms F12S.R6.row_sound'
+#print axioms F12S.R6.fixed_line'
+#print axioms F12S.R6.line_contra
+#print axioms F12S.R6.diag_contra
+#print axioms F12S.R6.no_4_4_4_8
+#print axioms F12S.R6.step_dvd
+#print axioms F12S.link69
+#print axioms F12S.link69'
+
+-- round 7 (AUDIT-R7.md §8 item 5 and Phase 2)
+#print axioms F12S.R7.c12_63i_M3_of
+#print axioms F12S.R7.c12_63i_M3_of69
+#print axioms F12S.R7.c12_63i_of_parts
+#print axioms F12S.R7.c12_63i_of_ledger'
+#print axioms F12S.R7.field69big_of_ledger'
+#print axioms F12S.R7.c12_63i_of
+#print axioms F12S.R7.ledger63_of_parts
+#print axioms F12S.R7.row_soundM
+#print axioms F12S.R7.line_excludesM
+#print axioms F12S.R7.fixed_lineM
+#print axioms F12S.R7.C9.row_okM_of_check
+#print axioms F12S.R7.C9.line_okM_of_check
+#print axioms F12S.R7.LC9.cover63_of_B
+#print axioms F12S.R7.rows9_ok
+#print axioms F12S.R7.resid9_rs9
+#print axioms F12S.R7.C9.lines9_ok
+#print axioms F12S.R7.h9_rs9
+#print axioms F12S.R7.LC9.cover63_rows69
+#print axioms F12S.R7.pp9_eq
+#print axioms F12S.R7.cls9_eq
+#print axioms F12S.link63
+#print axioms F12S.link63'
+#print axioms F12S.link67
+#print axioms F12S.link68
+
+-- round 8 (AUDIT-R8.md "For phase 2" and Phase 2)
+#print axioms F12S.R8.S.c12_55s_M3_of
+#print axioms F12S.R8.S.c12_55s_of_ledger
+#print axioms F12S.R8.S.stage_pass2_closed
+#print axioms F12S.R8.S.t1_closed
+#print axioms F12S.R8.S.t2_closed
+#print axioms F12S.R8.S.s3r_of_ledger
+#print axioms F12S.R8.S.C55.ledger55_holds
+#print axioms F12S.R8.S.C55.rowErr_of_check
+#print axioms F12S.R8.S.C55.complete55
+#print axioms F12S.R8.S.test_sep_full
+#print axioms F12S.R8.S.test_extract'
+#print axioms F12S.R8.S.lemmaF_ii
+#print axioms F12S.R8.S.hFi_026
+#print axioms F12S.R8.S.stage_cross_H
+#print axioms F12S.R8.S.stage_pair_H
+#print axioms F12S.R8.S.cross_runs
+#print axioms F12S.R8.S.middle_runs
+#print axioms F12S.link55s
+#print axioms F12S.link55s'
+
+-- round 9: `Remaining15`, `F12S.R9.c12_62_M3` and main results of `R9CheckAllA`
+#check @F12S.conj12_of_remaining15
+#check @F12S.R9.c12_62_M3
+#print axioms F12S.conj12_of_remaining15
+#print axioms F12S.remaining14_of_remaining15
+#print axioms F12S.remaining15_of_remaining14
+#print axioms F12S.R9.c12_62_M3
+#print axioms F12S.R9.c12_62_of_ledger
+#print axioms F12S.R9.c12_62_M3_of
+#print axioms F12S.R9.c12_62_M3_of_C6
+#print axioms F12S.R9.ledger62
+#print axioms F12S.R9.l6_cover
+#print axioms F12S.R9.l9_rounds_ok
+#print axioms F12S.R9.P62.progs_ok
+#print axioms F12S.R9.two_shift
+#print axioms F12S.R9.short_line
+#print axioms F12S.R9.phase_main
+#print axioms F12S.R9.small4_not_long

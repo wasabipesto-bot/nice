@@ -1,0 +1,21 @@
+b=1002 L=201 tau=0 l2=401 l3=601 q=250 N=1000000
+T1 e2 consec3 d3             k=3 events=15713 ratio=1.0117 sigma=0.0080 z=+1.47
+T1 e2 spread3 d3             k=3 events=15446 ratio=0.9945 sigma=0.0080 z=-0.69
+T1 e2 pair d3                k=2 events=62917 ratio=1.0107 sigma=0.0039 z=+2.76
+T1 e2 consec3 d5             k=3 events=15599 ratio=1.0043 sigma=0.0080 z=+0.54
+T1 e2 spread3 d5             k=3 events=15534 ratio=1.0002 sigma=0.0080 z=+0.02
+T1 e2 pair d5                k=2 events=61992 ratio=0.9958 sigma=0.0039 z=-1.07
+T1 e3 consec3 d3             k=3 events=15302 ratio=0.9852 sigma=0.0080 z=-1.86
+T1 e3 spread3 d3             k=3 events=15239 ratio=0.9812 sigma=0.0080 z=-2.37
+T1 e3 pair d3                k=2 events=61713 ratio=0.9914 sigma=0.0039 z=-2.23
+T1 e3 consec3 d5             k=3 events=15531 ratio=1.0000 sigma=0.0080 z=-0.01
+T1 e3 spread3 d5             k=3 events=15537 ratio=1.0003 sigma=0.0080 z=+0.04
+T1 e3 pair d5                k=2 events=62211 ratio=0.9994 sigma=0.0039 z=-0.16
+T2 p1=e2d3 S=e2x2 D1         k=3 events=15713 ratio=1.0117 sigma=0.0080 z=+1.47
+T2 p1=e2d3 S=e2x2 D2         k=3 events=15457 ratio=0.9952 sigma=0.0080 z=-0.60
+T2 p1=e2d3 S=e3x2 D1         k=3 events=15597 ratio=1.0042 sigma=0.0080 z=+0.53
+T2 p1=e2d3 S=e3x2 D2         k=3 events=15969 ratio=1.0282 sigma=0.0080 z=+3.54
+T2 p1=e3d3 S=e2x2 D1         k=3 events=15515 ratio=0.9989 sigma=0.0080 z=-0.13
+T2 p1=e3d3 S=e2x2 D2         k=3 events=15632 ratio=1.0065 sigma=0.0080 z=+0.81
+T2 p1=e3d3 S=e3x2 D1         k=3 events=15302 ratio=0.9852 sigma=0.0080 z=-1.86
+T2 p1=e3d3 S=e3x2 D2         k=3 events=15450 ratio=0.9947 sigma=0.0080 z=-0.66

@@ -1,5 +1,35 @@
 # NOTES-B (round 9, builder B), newest leg first
 
+## FINAL STEP RUN: R9M3 BUILT (recorded 2026-12-24T00:00:12Z)
+
+- `R9M3`: exit 0, 5.6 s (23:58:51–23:58:57 UTC), 6.6 GB. sha256 `e201767de8f2abbc1eb05a385d92db008693af0516aa20bc034128cfae5c407a` on ivory, identical on eventeo.
+- `R9CheckM3`: exit 0, 5.7 s. Axioms line verbatim:
+  `'F12S.R9.c12_62_M3' depends on axioms: [propext, Classical.choice, Quot.sound]`
+- `R9CheckFrozen` (all 18 frozen types, verbatim, `:= @thm`): exit 0, 6.9 s, silent.
+- `R9CheckAllA`: first compile exit 1 (my draft: removed `l12_caps`, and `R9D3Master`'s `l10_*` live in namespace
+  `F12S.R6`); generator fixed (`ledger62`, `l6_cover_l9` added): exit 0, 5.7 s, **35 of 35 axiom lines standard**
+  (34 expected + `ledger62`, `l6_cover_l9` added, `l12_caps` removed). No non-standard line.
+- `R9CheckAll`: NOT compiled (needs the package's `F12S.Remaining15n`; integration after the audits). 39 lines.
+- Manifest: 473 modules of ours (all 19 `R9C6Phase*` and `R9CheckL11` included; only `R9CheckAll` without olean);
+  `build-all.sh`: 437 round-9 modules, `R9CheckAll:39`, `bash -n` OK.
+
+## FINAL STEP (when builder L hands C6 `phase_main` back; lock waits up to 150 s: timeouts ≥ 400 s)
+
+1. If C6's final module or theorem is not `R9C6Phase` / `phase_main`, edit the ONE marked import line of
+   `src/R9M3.lean` (and the name in `c12_62_of_ledger`), then `scp src/R9M3.lean claude@eventeo:research/f12s-r6/src/`.
+   Also copy `src/R9CheckM3.lean src/R9CheckFrozen.lean src/R9CheckAllA.lean` there (once).
+2. The three commands (eventeo, `cd ~/research/f12s-r6`):
+   `./compile.sh R9M3` · `./compile.sh R9CheckM3` · `./compile.sh R9CheckFrozen && ./compile.sh R9CheckAllA`
+   (expect: 1 and 34 standard axiom lines; `R9CheckFrozen` silent, exit 0).
+3. Regenerate `pkg/MANIFEST-R9.txt` and `pkg/build-all.sh` with `gen/gen_manifest9.py`, `gen/gen_build_all9.py`
+   (commands as in this file's "Assembly" entries).
+
+## L6 discharge (23:25 UTC)
+`src/R9E1Ledger.lean` (`ledger62 : Ledger62 l9_rounds l6_cases P62.progs62`, every field a compiled theorem):
+exit 0, 5.5 s. `src/R9M3H3.lean` (`c12_62_M3_of_C6' (hC6 : l12_PhaseMain) : Field62`, the only hypothesis C6):
+exit 0, 4.8 s. `R9M3` now needs nothing but C6 (`c12_62_M3 := c12_62_of_ledger ledger62`; the caps decide is gone:
+`l6_cover_l9` contains it). Manifest (925 lines) and build script (432 round-9 modules) regenerated.
+
 ## FOR THE DIRECTOR (22:22 UTC)
 
 1. **Leg L9 has no notes file** in `r9-work/` (no `NOTES-*` mentions L9's results): the decoded round list
@@ -14,6 +44,22 @@
 
 **FOR L8 (builder N):** B1 `series_U2` and B2 `split_TL` keep their frozen types (no primed form). Both compiled:
 `import R9B2Split` gives both (B1 is in `R9B2SplitA`, which `R9B2Split` imports).
+
+## Audit B1–B3 repairs (22:58 UTC)
+
+- **B1** `src/R9CheckM3.lean`: `example (R : F12S.Remaining11) : F12S.R9.Field62 := R.c12_62`, `{ R with c12_62 :=
+  F12S.R9.c12_62_M3 }`, `#print axioms F12S.R9.c12_62_M3` (waits for `R9M3`).
+- **B2** `gen/gen_check9.py` writes `src/R9CheckFrozen.lean` (the 18 frozen types copied verbatim from the sketch,
+  `autoImplicit false`, `example : ∀ <binders>, <type> := @thm`), `src/R9CheckAllA.lean` (34 axiom lines) and
+  `src/R9CheckAll.lean` (+ the four headlines of `Remaining15`/`Remaining15n`: 38 lines); `build-all.sh` tests
+  `R9CheckAll:38`. Compiled NOW: `src/R9CheckFrozenNow.lean` (16 of 18; C6 and E1 wait for C6): exit 0, 6.3 s.
+- **B3** `src/R9M3.lean` imports `R9F_RoundLedger` (through `R9M3H2`) and uses L9's names; ONE marked import line
+  `import R9C6Phase` for C6 (a source of that name now exists in `src/`; confirm against `NOTES-L.md`). Frozen
+  `c12_62_of_ledger` and `c12_62_M3` there. Manifest and build script regenerated (467-module closure; 431 round-9
+  modules in the build order).
+- **New:** `src/R9M3H2.lean`: frozen D4 `small4_not_long` and `c12_62_M3_of_C6` (D3, B4, L9 closed; only C6 and
+  L6's case fields explicit): exit 0, 5.3 s (22:47 UTC); `R9CheckM3H2`: both `[propext, Classical.choice,
+  Quot.sound]`.
 
 ## Assembly of round 9 (R9E1Ledger rest of L12, R9M3, L13 drafts): written 22:24 UTC
 

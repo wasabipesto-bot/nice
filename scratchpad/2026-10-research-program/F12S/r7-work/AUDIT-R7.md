@@ -236,3 +236,106 @@ Same regime as round 6's phase 2 (fresh directory on eventeo, Mathlib and the pa
 - The proofs inside `R7LineM` (708 lines), `R7RowM`, `R7CheckLine9Sound`, `R7Check69M9Sound*` line by line: they
   are kernel-checked once compiled; I read their statements and hypotheses, not every tactic step.
 - Running the generators (phase 2, eventeo).
+
+## Phase 2 (rebuild from sources of record; written 2026-12-24 00:42:04 UTC, `date -u` in the same call)
+
+**Verdict: yes — the package's hypothesis `c12_63i` may be replaced by `F12S.R7.c12_63i_M3 R.c12_67 R.c12_68`,
+conditional on the round-6 auditor's verdict on the 226 round-6 `.olean` files my tree took over.**
+
+**What `c12_63i_M3` takes.** `#check` (no binder): `F12S.R7.c12_63i_M3 : F12S.R7.Field67 → F12S.R7.Field68 →
+F12S.R7.Field63`. It is a function of exactly two arguments, and their types are the package's `c12_67` and `c12_68`
+types. My `Audit12` writes the whole type out by hand from `Remaining11` (l. 57–65, 81–82) as
+`audit12_by_hand` and proves it with the bare term `F12S.R7.c12_63i_M3`. The assignment
+`{ R with c12_63i := c12_63i_M3 R.c12_67 R.c12_68 } : Remaining11` and the reverse reads `R.c12_63i : Field63`,
+`R.c12_67 : Field67`, `R.c12_68 : Field68` all elaborate. The numeric ledger is not an argument: it is
+discharged inside `R7M3` (round 6's rows through `R6M3`, round 7's by `R7Rows9Ok`/`R7Lines9`/`R7Cover`).
+
+**What the integration draft does with it.** `Remaining13` keeps `c12_67` and `c12_68` as fields, and
+`remaining12_of_remaining13` sets `c12_63i := F12S.R7.c12_63i_M3 R.c12_67 R.c12_68`, i.e. the structure's own
+fields. The draft `pkg/F12S/Remaining13.lean` (`88416e25…`) has the same body as the compiled twin
+`src/R7IntM3.lean` (`22618c4e…`; diff after the header is empty). The other 18 fields are projected unchanged.
+`#check F12S.conj12_of_remaining13 (R : F12S.Remaining13) : Niceness.conj12`: no further argument, so no new
+hypothesis appears and none is strengthened (`remaining13_of_remaining12` compiles).
+
+**Run.** Driver PID 137437, eventeo `~/research/f12s-r7-audit/`, 2026-12-24T00:05:31Z–00:32:32Z, `DONE2` = `status 0`.
+- Sources: 60 sources, each sha256-checked against `order.txt` before every compile and again after the run
+  (`sha256sum -c`: all OK). Their hashes equal the round-7 manifest's 44 + R7Link (the current `MANIFEST-R7.txt`
+  `9964d30b…`: 45 modules, 0 differences).
+- Results: 91 `exit 0` lines (60 compiles + 31 elaborations with `-D autoImplicit=false
+  -D relaxedAutoImplicit=false`, no olean). No other result line, no `SORRY` flag, no skipped entry, and no log of
+  the 91 contains "error" or "sorry".
+- The 60 compiles: the 44 manifest modules; R7Link, R7CheckM3H, R7AxiomsB and the 8 other R7Check* files; R7IntH,
+  R7IntM3, R6Remaining12 + R7Remaining13 (the older M2 draft); my `Audit12` (`04dbdc31…`). `R7M3` (`464b1dd2…`)
+  compiled 00:23:54–00:24:00.
+- The 31 autoImplicit-off elaborations: every hand-written R7 file, the drafts, `Audit12`. Excluded: generated data
+  and rows, and the `#print`-only check files.
+
+**Axioms.** All 115 `#print axioms` lines are within `propext`, `Classical.choice`, `Quot.sound`:
+- 102 are exactly the three.
+- 5 are `[propext]` (the kernel facts `h9_rs9` and others).
+- 8 say "does not depend on any axioms" (`cover63_rows69`, `pp9_eq`, `cls9_eq`).
+
+In `Audit12`: `audit12_by_hand`, `c12_63i_M3`, `c12_63i_M3_of`, `c12_63i_M3_of69`, `c12_63i_of_parts`,
+`ledger63_of_parts`, `c12_63i_of_ledger'`, `field69big_of_ledger'`, `c12_63i_of`, `row_soundM`, `fixed_lineM`,
+`line_excludesM`, `row_okM_of_check`, `line_okM_of_check`, `cover63_of_B`, `rows9_ok`, `resid9_rs9`, `lines9_ok`,
+`F12S.R6.rows69_ok`, `conj12_of_remaining13`, `remaining13_of_remaining12` are the standard three. `h9_rs9` is
+`[propext]`; `cover63_rows69`, `pp9_eq`, `cls9_eq` depend on none. No `ofReduceBool`, no `trustCompiler`.
+
+**Forbidden-construct grep** (`sorry|admit|^\s*axiom |native_decide|ofReduceBool|trustCompiler|unsafe|implemented_by|extern|csimp`
+over my `src/`, 60 files, and `ref6/`, the round-6 auditor's 227 sources): 12 hits. All are comments ("no
+`sorry`", R7AxiomsB's header naming `Lean.ofReduceBool`, `Lean.trustCompiler`); none is code.
+
+**Taken over from round 6.**
+- 226 `.olean` files from `~/research/f12s-r6-audit/build/` (one copy, read only on his side): the 222 modules
+  of `MANIFEST-R6.txt` plus `R6IntH`, `R6IntM3`, `R6Link`, `R6CheckM3S`.
+- His sources equal the current `MANIFEST-R6.txt` for all 222 (0 differences), and the 4 extras equal ivory's
+  `r6-work/src/`. Every one has an `exit 0` line in his logs.
+- `R6M3.olean` here is byte-identical to his (`629db6c1…`), built from `R6M3.lean` `2dd4ffbe…`.
+- I did not recompile them. **My verdict is conditional on his.**
+
+**Coverage.** Phase 1 covered every Lean statement of the chain, the definitions, the checkers' scale split, the
+generators and the drafts. Phase 2 compiled the full closure beyond round 6 from empty with standard axioms.
+
+**Not covered.**
+- The tactic proofs line by line (kernel-checked instead).
+- I did not regenerate the generated files: `R7Data9`, `R7Tables9`, `R7Rows9_k*`, `R7Lines9_0/_1` are trusted
+  through their kernel checks, not by `cmp` against a fresh run.
+- The full written proofs of C12.66–C12.68 (headers and SL citations only).
+- `R7CheckAll`/`R7CheckAllH` and the current `build-all.sh` (`9141ec71…`), added after my phase-1 read: read, not
+  compiled. `R7CheckAll` imports the package module `F12S.Remaining13`, which needs round 6's integration first.
+- Round 6's closure (his audit).
+
+**Builders' fixes after phase 1** (read; they do not change any compiled module):
+- D1: `R7Link` is now in the manifest, the README cites it, and it is compiled here.
+- D2: `R7CheckAll`, 48 lines, is tested by `build-all.sh`.
+- D3: the README no longer asserts the axioms before the build.
+- D4: the README's citations are corrected.
+- D5: `R7Data9`/`R7Tables9` were moved into `src/`, sha256 unchanged.
+- R1: the count is now 41; I count 41 in 21 files, the manifest says 22 files.
+
+**Still stale:** `gen/manifest_R7M3.tsv` l. 222, and with it the round-6 half of the generated closure list, carry
+the OLD `R6M3` hash `add0b9bf…`. The current one is `2dd4ffbe…`. Regenerate it with `gen_manifest7.py` against
+the final round-6 tree.
+
+**What remains for the integration.**
+1. Order: round 6 → `Remaining12` (after its audit), then round 7 → `Remaining13`.
+2. Copy the 45 round-7 modules from `F12S/r7-work/src/` byte-identical to `MANIFEST-R7.txt`
+   (`9964d30bbe540edaabd3137e74a61a05e2c1b4c3634bd13afbee7a34fbf7450f`), among them:
+   - `R7M3` `464b1dd260c4534e139ce1da0c22dded5e06ca470d762333d475d1369fa8eb2a`
+   - `R7Link` `487b66ffaf8075ff17a6153f12e289fdcd9f8ed2338a405831126c44416c09de`
+3. Copy these as well:
+   - `pkg/F12S/Remaining13.lean` `88416e2556dd34d1858bbce4bc6358ae05c7ed62da0a57ca0f1fb9413da7884d`
+   - `src/R7CheckAll.lean` `1a9a908e3fe5248247cd3bd383ad311c26342c4e254943c23e9d8c2cbf29cc46`
+   - `pkg/build-all.sh` `9141ec7183c8eeb00e06cda7343f3eacb1a62f603f77ebdf9c7fe8fad8af71f6`
+4. Run `build-all.sh` once from empty. Its `F12S.Remaining13` and `R7CheckAll` lines are the first compile of
+   those two package files.
+5. Regenerate the stale `manifest_R7M3.tsv` (and the manifest's round-6 reference) against the final `R6M3`.
+6. README (`bd0cb3cc…`) wording:
+   - Until that build: "derived from `c12_67`, `c12_68` and a numeric ledger: built, not audited".
+   - After it and this audit: "derived in Lean from `c12_67`, `c12_68` (which remain hypotheses) and a
+     kernel-checked numeric ledger (audited)".
+   - Never "proved"; 18 hypotheses remain, and it is not a Lean proof of conjecture 12.
+
+My audit files: `F12S/audit12-work/eventeo/` (`Audit12.lean`, `order.txt` `83c8083f…`, `driver.sh` `ffedf307…`),
+`RUNNING.md`, `cmp6b.py`. My first driver start (PID 137284) failed without compiling: no `lean-toolchain` in my
+tree. Its outputs are in `attempt1/`. Nothing of mine is running.

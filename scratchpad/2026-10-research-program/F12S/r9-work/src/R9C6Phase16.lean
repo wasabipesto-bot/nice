@@ -27,7 +27,9 @@ theorem l11_sq_le {m : ℕ} (hm : 1000000000 ≤ m) :
   have e2 : √(LayerI.C62.M : ℝ) * √(LayerI.C62.M : ℝ) = LayerI.C62.M := Real.mul_self_sqrt hM0.le
   -- √m T₀ · √m = m T₀ ≤ M T = √M √M T ≤ √M T √m
   have h1 : √(m : ℝ) * LayerI.C62.T0 * √(m : ℝ) ≤ √(LayerI.C62.M : ℝ) * (Tw m) * √(m : ℝ) := by
-    have : √(m : ℝ) * LayerI.C62.T0 * √(m : ℝ) = m * LayerI.C62.T0 := by rw [← e1]; ring
+    have : √(m : ℝ) * LayerI.C62.T0 * √(m : ℝ) = m * LayerI.C62.T0 := by
+      calc √(m : ℝ) * LayerI.C62.T0 * √(m : ℝ) = (√(m : ℝ) * √(m : ℝ)) * LayerI.C62.T0 := by ring
+        _ = m * LayerI.C62.T0 := by rw [e1]
     rw [this]
     calc (m : ℝ) * LayerI.C62.T0 ≤ LayerI.C62.M * (Tw m) := hTM
       _ = √(LayerI.C62.M : ℝ) * √(LayerI.C62.M : ℝ) * (Tw m) := by rw [e2]
@@ -46,6 +48,7 @@ theorem l11_v_eq : (∑' i : ℤ, if i = 0 then 0 else Ycoef aTL i) = LayerI.C62
   rw [← l11_Y0_eq]
   linarith
 
+set_option maxHeartbeats 1000000 in
 /-- `Σ_{ij} x_j Y_i = w + u` -/
 theorem l11_xY_hasSum {w h : ℝ} (hh : 0 < h) (hw : 0 ≤ w) :
     HasSum (fun ij : ℤ × ℤ => Ycoef aTL ij.1 * |coef w h ij.2|)
@@ -54,7 +57,8 @@ theorem l11_xY_hasSum {w h : ℝ} (hh : 0 < h) (hw : 0 ≤ w) :
   have hxs := coef_summable (w := w) hh
   have hx : HasSum (fun j : ℤ => |coef w h j|) (w + ∑' j : ℤ, if j = 0 then 0 else |coef w h j|) := by
     have e := hxs.tsum_eq_add_tsum_ite (0 : ℤ)
-    have hc0 : |coef w h 0| = w := by simp [coef, abs_of_nonneg hw]
+    have hc00 : coef w h 0 = w := by unfold coef; rw [if_pos rfl]
+    have hc0 : |coef w h 0| = w := by rw [hc00]; exact abs_of_nonneg hw
     rw [hc0] at e
     rw [← e]; exact hxs.hasSum
   exact l11_hasSum_prod hY hx (fun i => Ycoef_nonneg l11_aTL_pos (by unfold aTL; norm_num) i)

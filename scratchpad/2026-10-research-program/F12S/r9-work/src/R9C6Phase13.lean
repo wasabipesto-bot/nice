@@ -54,7 +54,8 @@ theorem l11_off_mode {m x : ℕ} (hm : 1000000000 ≤ m) (hco : Nat.Coprime x m)
   have h2 : |coef w h ij.2| * ρ * Ycoef aTL ij.1 ≤
       |coef w h ij.2| * Ycoef aTL ij.1 * (1 / √(rN m R ij.1 ij.2 : ℝ)) +
         |coef w h ij.2| * Ycoef aTL ij.1 * (√(m : ℝ) / (Tw m)) := by
-    have := mul_le_mul_of_nonneg_left (hρle.trans (add_le_add_left hsq _)) hxY
+    have hρ2 : ρ ≤ 1 / √(rN m R ij.1 ij.2 : ℝ) + √(m : ℝ) / (Tw m) := by linarith [hρle, hsq]
+    have := mul_le_mul_of_nonneg_left hρ2 hxY
     linarith
   have hb : l11_b w (fun j => |coef w h j|) (Ycoef aTL) √((rN m R L n * max L n.natAbs : ℕ) : ℝ) (ij.1, ij.2) =
       l11_b w (fun j => |coef w h j|) (Ycoef aTL) √((rN m R L n * max L n.natAbs : ℕ) : ℝ) ij := rfl

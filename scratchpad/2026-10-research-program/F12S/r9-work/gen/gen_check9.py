@@ -30,11 +30,11 @@ out.append('end F12S.R9')
 open(os.path.join(F, 'r9-work/src/R9CheckFrozen.lean'), 'w').write('\n'.join(out) + '\n')
 ax = ['F12S.R9.c12_62_M3', 'F12S.R9.c12_62_M3_of', 'F12S.R9.c12_62_M3_of_C6', 'F12S.R9.l6_cases_ok',
       'F12S.R9.l6_cover', 'F12S.R9.l9_rounds_ok', 'F12S.R9.l9_rounds_first', 'F12S.R9.l9_rounds_link',
-      'F12S.R9.l9_rounds_nonempty', 'F12S.R9.l9_rounds_final_dirs', 'F12S.R9.l12_caps',
+      'F12S.R9.l9_rounds_nonempty', 'F12S.R9.l9_rounds_final_dirs', 'F12S.R9.l6_cover_l9', 'F12S.R9.ledger62',
       'F12S.R9.P62.progs_ok', 'F12S.R9.P62.progs_all']
 master = [l.split()[1] for l in open(os.path.join(F, 'r9-work/src/R9D3Master.lean'), encoding='utf-8')
           if re.match(r'^(theorem|lemma) ', l)]
-ax += ['F12S.R9.' + n if not n.startswith('F12S') else n for n in master]
+ax += ['F12S.R6.' + n for n in master]  # R9D3Master is in namespace F12S.R6
 ax += ['F12S.R9.' + n for n, _, _ in frozen]
 def body(extra):
     return [f'#print axioms {a}' for a in extra + ax]

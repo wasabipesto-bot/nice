@@ -38,6 +38,7 @@ def l6_memB : Bool :=
     !(decide (1 ≤ r) && decide (r ≤ l6_capT L N) && decide (u < r) && decide (Nat.gcd u r = 1)) ||
       l6_cases.any (fun c => decide (c = (L, N, r, u)))
 
+set_option maxRecDepth 100000 in
 theorem l6_memB_ok : l6_memB = true := by decide +kernel
 
 theorem l6_mem : ∀ L < 3, ∀ N < 10, ∀ r < 25, ∀ u < 25, 1 ≤ r → r ≤ l6_capT L N → u < r →

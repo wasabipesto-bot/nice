@@ -22,12 +22,13 @@ import R9M3
 #print axioms F12S.R9.l9_rounds_link
 #print axioms F12S.R9.l9_rounds_nonempty
 #print axioms F12S.R9.l9_rounds_final_dirs
-#print axioms F12S.R9.l12_caps
+#print axioms F12S.R9.l6_cover_l9
+#print axioms F12S.R9.ledger62
 #print axioms F12S.R9.P62.progs_ok
 #print axioms F12S.R9.P62.progs_all
-#print axioms F12S.R9.l10_lift_bound
-#print axioms F12S.R9.l10_window_trim
-#print axioms F12S.R9.l10_master_gen9
+#print axioms F12S.R6.l10_lift_bound
+#print axioms F12S.R6.l10_window_trim
+#print axioms F12S.R6.l10_master_gen9
 #print axioms F12S.R9.masterTL
 #print axioms F12S.R9.master_agg
 #print axioms F12S.R9.series_U2

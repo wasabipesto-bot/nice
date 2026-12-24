@@ -1,0 +1,40 @@
+digit routine self-test ok
+detp self-test ok (det -90)
+mode exact range 101-364 bases 158 classes_expected 732 present 6 missing 726 extra 0 duplicates 0 nocert_lines 0
+MISSING (105, 38) 
+MISSING (105, 51) 
+MISSING (105, 78) 
+MISSING (105, 90) 
+MISSING (105, 91) 
+MISSING (108, 0) 
+MISSING (108, 106) 
+MISSING (109, 9) 
+MISSING (109, 45) 
+MISSING (109, 53) 
+MISSING (109, 81) 
+MISSING (110, 0) 
+MISSING (110, 108) 
+MISSING (112, 0) 
+MISSING (112, 36) 
+MISSING (112, 74) 
+MISSING (112, 110) 
+MISSING (113, 7) 
+MISSING (113, 55) 
+MISSING (114, 0) 
+MISSING (114, 112) 
+MISSING (117, 29) 
+MISSING (117, 57) 
+MISSING (118, 0) 
+MISSING (118, 12) 
+MISSING (118, 26) 
+MISSING (118, 39) 
+MISSING (118, 51) 
+MISSING (118, 78) 
+MISSING (118, 90) 
+CLASS 102 0 ok s=4 0.02s
+CLASS 102 100 ok s=5 0.03s
+CLASS 104 0 ok s=4 0.03s
+CLASS 104 102 ok s=4 0.03s
+CLASS 105 26 ok s=2 0.01s
+CLASS 364 264 ok s=8 4.19s
+SUMMARY mode exact range 101-364 bases 158 classes_expected 732 present 6 checked 6 verified 6 failures 0 missing 726 extra 0 duplicates 0 determinants 27 error_bound 0 wall 4s

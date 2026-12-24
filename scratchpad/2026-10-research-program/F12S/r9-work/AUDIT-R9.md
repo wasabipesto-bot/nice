@@ -206,3 +206,117 @@ None.
 6. No `sorry` warnings in any log.
 
 Nothing of mine is running on ivory or eventeo.
+
+# Phase 2: rebuild from empty and the auditor's own checks (written 2026-12-24T02:01:18Z, `date -u`)
+
+**Verdict: yes. The package's hypothesis `c12_62` may be replaced by `F12S.R9.c12_62_M3`.** It has the field's
+exact type, it has no hypotheses, and it depends only on `[propext, Classical.choice, Quot.sound]`. It compiled
+from an empty build in the auditor's own tree, and no source needs a change. The wording rule for the package
+still holds: it is a Lean check of the assembly of conjecture 12, not a Lean proof of conjecture 12.
+
+## The rebuild
+
+- **Where and when.** eventeo, `~/research/f12s-r9-audit/`. Driver PID 137065, run 00:04:30 to 01:52:43 UTC,
+  `DONE2` = `status 0`. The log is copied to `audit14-work/phase2-driver.log`.
+- **Order.** 595 entries (`audit14-work/stage/order.txt`). The closure of `R9M3`, `R9CheckM3`, `R9CheckFrozen`,
+  `R9CheckAllA`, `R9CheckL11`, `R9M3H*`, `R9CheckM3H*`, `R9Follow65o` and `R9CheckFollow65o`, plus my
+  `AuditR9`.
+- **Taken over: 140 modules.** Their `.olean` files were copied from `~/research/f12s-r8-audit/build`, which
+  that auditor rebuilt from empty with status 0. Each was copied only after the driver re-checked that the
+  source sha256 there equals ours.
+  - Covered: the package to `F12S.Remaining11`, Lumen, WeylTop, F12, `Generated`, and round 6's
+    `R6Base`, `R6LayerDefs`, `R6LedgerDefs`, `R6Enc`, `R6EncSound`, `R6Trap`, `R6Arith`, `R6Costs`, `R6Zero`,
+    `R6Master`, `R6Split`, `R6Line`, `R6Joint`, `R6Row`, `R6Diag*`, `R6Final`.
+  - The full list is in the log (`TAKEN` lines).
+- **Compiled from source: 455 modules, every one exit 0.** This includes every `R9*` module, every track-N `R8N*`
+  module round 9 imports, every `R8S*` module, `R6Check69`, `R6Check69SoundA/B/C/T`, and the 354 case files.
+  - The 376 Mathlib-free modules ran outside the lock in a 4 GB scope.
+  - The 79 Mathlib modules ran in lock batches.
+- **Elaborated again with `-D autoImplicit=false -D relaxedAutoImplicit=false`: 72 hand-written files, every
+  one exit 0.** These are all hand-written `R9*` files, the layer-I copies, the `R8N*` files in the closure, and
+  `AuditR9`.
+- **Logs.** 527 `exit 0` lines and no other exit. No module was skipped or missing. No `SORRY` flag, and no
+  log contains "error" or "sorry".
+- **Peak memory.** `R9F_C62Link` 9,282 MB and `R9F_CasesOK` 8,935 MB. The first is over your 9 GB guideline;
+  it is a single process.
+- **Forbidden-construct grep** over all 595 sources: no hits (`native_decide`, `ofReduceBool`,
+  `implemented_by`, `extern`, `unsafe`, `csimp`, `axiom`, `sorry`, `admit`, `opaque`, `trustCompiler`).
+
+## The auditor's check file `AuditR9.lean` (sha256 `e4c62fc689d4b26a…`), compiled exit 0 with `autoImplicit` off
+
+- **The field written out by hand** (`∀ m x : ℕ, 10 ^ 9 ≤ m → … → ¬ F12S.Long (m + 1) x`) is proved by the bare
+  term `F12S.R9.c12_62_M3`.
+- **`#check`** gives `F12S.R9.c12_62_M3 : F12S.R9.Field62`.
+- **`audit_field_eq : Field62 = <hand-written type>`** holds by `rfl`.
+- **`{ R with c12_62 := c12_62_M3 } : F12S.Remaining11`** compiles, and so does the reverse read
+  `R.c12_62 : Field62`.
+- **All 18 frozen statements** pass. My generator (`audit14-work/gen_audit.py`) took their text from
+  `sketch/round9/R9Layer.lean` and `R9Final.lean`, with the sketch's opens, and checked each as
+  `example : ∀ <binders>, <conclusion> := @thm`. This covers `phase_main`, `small4_not_long` and
+  `c12_62_of_ledger`, and is independent of the builder's `R9CheckFrozen`.
+- **`#print axioms`** gives `[propext, Classical.choice, Quot.sound]` for: `c12_62_M3`, `audit_c12_62_hand`,
+  `audit_assign`, `c12_62_of_ledger`, `ledger62`, `phase_main`, `two_shift`, `short_line`, `round_caps`,
+  `split_TL`, `series_U2`, `masterTL`, `master_agg`, `fej_alias`, `tent_shift`, `unit_arcs`, `lemmaT`,
+  `u0_coprime`, `l6_cases_ok`, `l9_rounds_ok`, `P62.progs_ok`, `l10_master_gen9`, `audit_follow_rebuild`.
+  `small_of_c12_65o`, `audit_follow_weaker` and `c12_65o_of_small` give `[propext]`.
+
+## The points (a) to (d)
+
+- **(a) L11.**
+  - `phase_main` has the frozen type (above).
+  - `R9C6Phase.lean:202` reads `phase_main := phase_main_H (fun hm t => tent_shift hm t) series_U2.2.2.1 …`.
+    `hC5` is discharged by the compiled `tent_shift` and `hK` by the third conjunct of the compiled `series_U2`.
+    Both have the frozen types checked above, and no hypothesis is left.
+- **(a) The final assembly.**
+  - `R9M3.lean` (`e201767de8f2abbc…`): `c12_62_of_ledger hL` is `l12_c12_62_of_ledger` applied to `two_shift`,
+    `short_line` and `phase_main`, and `c12_62_M3 := c12_62_of_ledger ledger62`.
+  - `R9E1Ledger.ledger62 : Ledger62 l9_rounds l6_cases P62.progs62`: every field is a compiled theorem
+    (L9 rounds and links, `l6_cases_ok`, `l6_cover_l9`, `P62.progs_ok`, `P62.progs_all`).
+- **(a) L10's copies** are proved in `R9D3Master.lean`, not assumed. Phase 1 showed that their statements differ
+  from round 6's only as declared. Their axioms are standard.
+- **(a) The repaired drafts.**
+  - B1: `R9CheckM3` now states the reverse read and the assignment.
+  - B2: `R9CheckAll` (39 axiom lines, including `conj12_of_remaining15`) is counted in `build-all.sh`
+    `AXCHECKS`. It is NOT compiled here, because it needs `F12S.Remaining15n` in the package.
+  - B3: `R9M3` compiles.
+  - C1: `R9F_CasesOK` compiles.
+- **(d) The follow-on.**
+  - `Field65oSmall` is the package's `c12_65o` (`Lumen.UnitPairs.Ordinary`) with only `m < 10 ^ 9` added.
+  - `small_of_c12_65o : Ordinary → Field65oSmall` compiles, so the narrowed hypothesis is implied by the old one
+    and is therefore no stronger.
+  - `c12_65o_of_small` rebuilds `Ordinary` from `c12_62_M3` and the narrowed field (`m = 10⁹` falls on the
+    `c12_62` side).
+  - Adopting `Remaining15n` in a later round therefore cannot make the package claim more than before: it
+    replaces a hypothesis by a weaker one and keeps it a hypothesis.
+  - The drafts `pkg/F12S/Remaining15.lean` and `Remaining15n.lean` need round 8's `Remaining14` (and, through
+    it, `Remaining13`) in the package. They cannot compile now. I read them: field lists verbatim, as in phase 1.
+
+## Integration
+
+- **Hash list diff: empty.** The integration builder's 433 provisional copies (425 in `conj12s/R9/`, 8 in
+  `conj12s/R8N/`) each have a sha256 equal to the audited source and to `pkg/MANIFEST-R9.txt`. Every manifest
+  module except `R9CheckAll` was rebuilt here.
+  - The 39 manifest modules not in those two folders are rounds 6 and 8 modules (`R6*`, `R8S*`) that belong to
+    those rounds' integration. Their audited hashes are also equal.
+- **The list to copy byte-identical** is `F12S/audit14-work/AUDITED-SHA256.txt` (455 lines, sha256 of the list
+  `9a61b61adab47efa…`): the sources compiled from source in this rebuild. The 140 taken-over modules are the
+  package's own and round 6's, unchanged.
+  - Leave out of the package build: `R9CheckFollow65o`, `R9Follow65o` (until `Remaining15n` is adopted),
+    the `R9M3H*`/`R9CheckM3H*` forms, and my `AuditR9`.
+- **No source needs a change.** Cosmetic only: `R9M3.lean` line 3 still carries a comment "confirm the final
+  module…", which is now stale.
+- **Remains for the integration:**
+  - compile `F12S.Remaining15` (and `Remaining15n` if adopted) after rounds 6 to 8 are integrated;
+  - compile `R9CheckAll` (39 lines, standard);
+  - run `build-all.sh`;
+  - change the README wording only as the rule allows.
+
+## Not covered
+
+- The written texts (two-lifts PROOF.md §§1–5, C12.60 unit-arcs NOTES §§1–3, XII15 Lemma T): not read, here or
+  in phase 1.
+- The proof bodies of the analytic legs and of L11's 19 files: not read. Their correctness rests on the kernel
+  check above.
+- Whether each Lean statement is what the written text states: not established by me. The design's §2.3 tests
+  are the builders' and the designer's.
+- The `.olean` files taken from the round-8 audit tree: trusted as that audit's rebuild, with source hashes equal.

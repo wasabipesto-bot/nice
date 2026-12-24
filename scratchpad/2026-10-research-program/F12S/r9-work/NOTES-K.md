@@ -11,7 +11,31 @@
   with `l6_capsOK_sound`.
 - The cap-0 entry at (1, 10) in L9's last round fits: `l6_capT 1 10 = 0`, and `0 ≤ 0`.
 
-## Leg L6 (the 354 phase cases: `cases_ok`, `cover`): IN PROGRESS. The kernel stream is RUNNING
+## Leg L6 (the 354 phase cases: `cases_ok`, `cover`): DONE (23:17 UTC)
+
+**Collected.** The stream ended with `DONE 1 352` at 22:51:55 UTC.
+- 354 of 354 case files exit 0. Every `build/R9F_Case_NNN.olean` exists. The slowest file took 12.4 s and the
+  highest peak was 1,371 MB, both on case 353. Nothing of mine is running on eventeo.
+- `R9F_CaseList`: exit 0, 1.1 s, 501 MB (23:05). The first try failed on recursion depth in the `simp` over 354
+  appends. Fixed with `set_option maxRecDepth 100000 in`, in the file and in `gen62.py`.
+- `R9F_CasesOK`: exit 0, 34.1 s, 8,928 MB (23:12).
+  - The probe's `decide +kernel` failed: no `Decidable` instance is synthesised for the bounded statement.
+  - Fix: `l6_mem` keeps its statement. It is now proved from one Boolean check, `l6_memB_ok`, by `decide +kernel`,
+    unfolded with `List.all_eq_true`, `List.any_eq_true`.
+- `R9F_CoverL9` (new): exit 0, 4.9 s, 6,552 MB (23:17). It holds `l6_capsOK l9_rounds = true` (kernel) and
+  `l6_cover_l9`, which is the `cover` field for builder M's `l9_rounds`. L9's cap-0 entry at (1, 10) fits, because
+  `l6_capT 1 10 = 0`.
+- Axioms:
+  - `l6_cases_ok`: [propext, Classical.choice, Quot.sound];
+  - `l6_cover`: [propext, Quot.sound];
+  - `l6_cover_l9`: [propext, Classical.choice, Quot.sound].
+- sha256 (first 16 characters):
+  - `R9F_CaseList` (718 lines) `956acdf553cabf8d`;
+  - `R9F_CasesOK` (72) `682ecefca1f68ab7`;
+  - `R9F_CoverL9` (39) `0b739e86054c4c31`;
+  - `gen/gen62.py` `a78f009ac958a41e`.
+
+### Earlier state (21:59 UTC): the kernel stream was RUNNING
 
 ### RUNNING (written 21:59 UTC)
 - **Kernel stream:** `python3 -I ~/research/r9-l6/stream62.py 1 352`.

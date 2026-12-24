@@ -81,21 +81,27 @@ def parse(paths, partial):
         for line in lines:
             t = line.split()
             if not t: continue
-            if t[0] == "CERT":
-                head, excl_s, dets_s = line.split("|")
+            if t[0] in ("CERT", "CERTP"):
+                parts = line.split("|")
+                if (t[0] == "CERT" and len(parts) != 3) or (t[0] == "CERTP" and len(parts) != 4):
+                    raise ValueError("bad line format: " + line[:80])
+                head, excl_s, dets_s = parts[:3]
                 h = head.split()
                 b, r, k, kind, s = int(h[1]), int(h[2]), int(h[3]), h[4], int(h[5])
                 excls = [[int(x) for x in e.split()] for e in excl_s.split(";")]
                 dets = [int(x) for x in dets_s.split()]
+                plist = None
+                if t[0] == "CERTP":
+                    plist = [tuple(int(z) for z in x.split(":")) for x in parts[3].split()]
                 if (b, r) in certs: dup.append((b, r))
-                certs[(b, r)] = (k, kind, s, excls, dets)
+                certs[(b, r)] = (k, kind, s, excls, dets, plist)
             elif t[0] == "NOCERT":
                 nocert[(int(t[1]), int(t[2]))] = line
     return certs, nocert, dup
 
 def check_class(b, r, cert, lo, hi, mode, reps, stats):
     m = b - 1
-    k, kind, s, excls, dets = cert
+    k, kind, s, excls, dets, plist = cert
     if len(excls) != s or len(dets) != s or s < 1:
         return "format: s"
     if (r * r * (r + 1) - b * (b - 1) // 2) % m:
@@ -144,9 +150,51 @@ def check_class(b, r, cert, lo, hi, mode, reps, stats):
         stats["dets"] += 1
     g = 0
     for D in dets: g = math.gcd(g, D)
-    if g != m:
-        return f"gcd {g} != m"
+    if plist is None:
+        if g != m:
+            return f"gcd {g} != m"
+        return None
+    # CERTP (Lemma 7 of section 7c'): g = c*m, c = prod p^e exactly, each p prime, and the rank over F_p of all
+    # k-1 rows in the coordinates y_1 = (sum_d d x_d)/m, y_d = x_d (d >= 2) equal to m
+    if g % m:
+        return f"CERTP: gcd {g} not a multiple of m"
+    c = g // m; cc = 1
+    for p, e, rk in plist:
+        if not is_prime_any(p): return f"CERTP: {p} not prime"
+        cc *= p ** e
+    if cc != c:
+        return f"CERTP: c = {c} but listed product {cc}"
+    Y = []
+    for row in rows:
+        sd = sum((d + 1) * x for d, x in enumerate(row))
+        if sd % m: return "CERTP: row not in Lambda_triv"
+        Y.append([sd // m] + row[1:])
+    for p, e, rk in plist:
+        if rank_mod(Y, p) != m:
+            return f"CERTP: rank mod {p} below m"
     return None
+
+def is_prime_any(n):
+    if n < 2: return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0: return False
+        d += 1
+    return True
+
+def rank_mod(rows, p):
+    A = [[x % p for x in r] for r in rows]; rk = 0; ncol = len(A[0]) if A else 0
+    for c in range(ncol):
+        piv = next((i for i in range(rk, len(A)) if A[i][c]), None)
+        if piv is None: continue
+        A[rk], A[piv] = A[piv], A[rk]
+        inv = pow(A[rk][c], p - 2, p)
+        A[rk] = [x * inv % p for x in A[rk]]
+        for i in range(len(A)):
+            if i != rk and A[i][c]:
+                f = A[i][c]; A[i] = [(x - f * y) % p for x, y in zip(A[i], A[rk])]
+        rk += 1
+    return rk
 
 def main():
     t0 = time.time()

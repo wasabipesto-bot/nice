@@ -1,0 +1,66 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "F12S.15, SL.3, TB.10 added above BX.9 (text in the file)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 284,
+  "old": "level 5 at 41 ≤ q ≤ 139; the gaps below the thresholds at",
+  "new": "level 5 at 41 ≤ q ≤ 139 [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61 by exact counts (TB.10, computed); open at q = 67 and 71 ≤ q ≤ 139.]; the gaps below the thresholds at",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 335,
+  "old": "level 5 at the primes 41 ≤ q ≤ 139 (a count for q = 41 to 67 is running on one program; nothing of it is recorded);",
+  "new": "level 5 at the primes 41 ≤ q ≤ 139 (a count for q = 41 to 67 is running on one program; nothing of it is recorded) [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61 by exact counts (TB.10, computed); open at q = 67 and 71 ≤ q ≤ 139.];",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 390,
+  "old": "37); OPEN at the primes 41 ≤ q ≤ 139 (a count is running; no outcome is recorded).",
+  "new": "37); OPEN at the primes 41 ≤ q ≤ 139 (a count is running; no outcome is recorded). [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61 by exact counts (TB.10, computed); open at q = 67 and 71 ≤ q ≤ 139.]",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 195,
+  "old": "*Open:* level 5 at the primes\n  41 ≤ q ≤ 139 (a count is running); ",
+  "new": "level 5 also at q = 41, 43, 47, 53, 59, 61\n  (exact counts by one program, TB.10). *Open:* level 5 at the primes 67 (a count is running) and 71 ≤ q ≤ 139; ",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 218,
+  "old": "- **(P4) Single labels: lower bound for up to b^(1/3−δ) labels, two-sided for about (ln b)² labels prescribed once.** For a set J\n  of labels and prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the\n  multinomial model. *State (SL.1, SL.2), in the referees' sentences:* \"over all b digits of n², n³ on I_b,\n  #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for every J, m with M ≤ b^(1/3−δ), b ≥ b₁(δ), b ≢ 1 mod 5\" (SL.1); \"when each of q labels\n  is prescribed exactly once, the number of roots is (1 + O(ε)) times the model value for q ≤ c₀(ln b)² with any c₀ < 0.656 and b\n  large, and the averaged top-band statement (TBA), which follows from a fibre statement (TB*), would extend this to q ≤ b^(1/3−δ)\"\n  (SL.2); for bounded multiplicities ≥ 2 the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b (SL.1). Written proofs, conditional on\n  line E's E1, M1 (and, for SL.2, Lemma 1.2), each checked once. *Open:* \"(TBA) for c₀(ln b)² ≤ q ≤ b^(1/3−δ), and for\n  multiplicities ≥ 2 also the edge moment bound (BM); the tests at b ≤ 200 give no evidence either way.\" (TBA), as stated in\n  `W2/P4T-TOP-BAND.md` §7: there are an absolute C_A and, for each δ ∈ (0, 1/3), a b_A(δ), such that for every b ≥ b_A(δ) with\n  b mod 5 ≠ 1, every label set J with c₀(ln b)² ≤ |J| ≤ b^(1/3−δ) (c₀ < 0.6566 fixed), every position p of the band Θ₁ (top-distance\n  between κ + 4 and 4κ + 3D_T + 22, κ ≈ 655|J|) and every w ∈ J: #{n ∈ I_b : digit_p(n) = w and every label of J occurs exactly\n  once among the b digits of n², n³} ≤ C_A·#{n ∈ I_b : digit_p(n) = w}·P_b(1_J) + b^(−3)#I_b·P_b(1_J). The fibre statement (TB*)\n  implies it; whether the report's own (TB) does is not shown. Nothing moves for conjectures 1, 2, 4. Files:\n  `W2/P4-SINGLE-LABELS.md`, `W2/P4T-TOP-BAND.md`.",
+  "new": "- **(P4) Single labels: lower bound for up to b^(1/3−δ) labels, two-sided for about (ln b)³/ln ln b labels prescribed once.** For\n  a set J of labels and prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the\n  multinomial model. *State (SL.1–SL.3), in the referees' sentences:* \"over all b digits of n², n³ on I_b,\n  #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for every J, m with M ≤ b^(1/3−δ), b ≥ b₁(δ), b ≢ 1 mod 5\" (SL.1); \"for every\n  ε ∈ (0, 1/8] and c₁ < 1/(6√3·ln 3) ≈ 0.0876 there is b₄ such that for every b ≥ b₄ with b mod 5 ≠ 1 and every set J of\n  q ≤ c₁(ln b)³/ln ln b labels, each prescribed exactly once, the number of roots of I_b in which each label of J occurs exactly\n  once among the b digits of n², n³ lies between (1 − 2ε) and (1 + 3ε) times #I_b·P_b(1_J)\" (SL.3); for bounded multiplicities\n  ≥ 2 the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b (SL.1). Written proofs, conditional on line E's E1, M1 (and, for SL.2\n  and SL.3, Lemma 1.2), each checked once. *Open:* \"(TBA) for c₁(ln b)³/ln ln b ≤ |J| ≤ b^(1/3−δ) (the narrowest open\n  statement), and for multiplicities ≥ 2 also (BM)\" (SL.3). (TBA), as stated in `W2/P4T2-BAND-JOINT.md` §7: there are an\n  absolute C_A and, for each δ ∈ (0, 1/3), a b_A(δ), such that for every b ≥ b_A(δ) with b mod 5 ≠ 1, every label set J with\n  c₁(ln b)³/ln ln b ≤ |J| ≤ b^(1/3−δ) (c₁ < 0.0876), every position p of the band Θ₁ of `W2/P4T-TOP-BAND.md` §5.1 and every\n  w ∈ J: #{n ∈ I_b : digit_p(n) = w, every label of J exactly once among the b digits of n², n³} ≤ C_A·#{n ∈ I_b : digit_p(n) =\n  w}·P_b(1_J) + b^(−3)#I_b·P_b(1_J). It follows from the fibre statement (TB*) and from the comparison (CF_η) at precision\n  b^(−3)P_b(1_J); whether it follows from the report's own (TB) is not shown. Nothing moves for conjectures 1, 2, 4. Files:\n  `W2/P4-SINGLE-LABELS.md`, `W2/P4T-TOP-BAND.md`, `W2/P4T2-BAND-JOINT.md`.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 245,
+  "old": "`c12_55f` (C12.55b) is not used and NOT proved; this is not a Lean proof of conjecture 12",
+  "new": "`c12_55f` (C12.55b) is not used and NOT proved; this is not a Lean proof of conjecture 12; five of the 20 hypotheses (`c12_69`, `c12_63i` (derived from `c12_67` and `c12_68`, which remain hypotheses), `c12_55s`, `c12_62`, `c12_32`) are now proved in Lean as stand-alone theorems, each audited from a rebuild from empty, and are not yet integrated into the package (F12S.15)",
+  "times": 2,
+  "mech": false
+ },
+ {
+  "file": "W2/p1t-even/RUNNING.md",
+  "line": 47,
+  "old": "justin@mayalaran:",
+  "new": "<M4>:",
+  "times": 2,
+  "mech": true
+ }
+]

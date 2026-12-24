@@ -1,6 +1,36 @@
 # Notes of builder L, round 9 (newest leg first)
 
-## L11 `R9C6Phase*` (C6 `phase_main`): IN PROGRESS (started 21:24 UTC) — tests done, plan below
+## L11 `R9C6Phase` (C6 `phase_main`): DONE (2026-12-23 23:57 UTC, `date -u`), frozen statement, NO hypothesis
+
+**No change to the frozen statement.** `F12S.R9.phase_main` in `src/R9C6Phase.lean` is the sketch's text verbatim
+(whitespace-normalised comparison with `sketch/round9/R9Layer.lean`: equal) and has no extra hypothesis:
+`phase_main := phase_main_H (fun hm t => tent_shift hm t) series_U2.2.2.1 …`, i.e. the two rule-3 hypotheses of
+`phase_main_H` are discharged by compiled suppliers: `hC5` by builder M's C5 `tent_shift` (`R9C5Tent`, frozen
+type) and `hK` (`K = Σ_{i≠0} √|i|·Y_i(aTL) ≤ LayerI.C62.KU`) by the third conjunct of builder B's B1 `series_U2`
+(`R9B2SplitA`, frozen type). `hsm` (SmallOn) is taken and not used (TL §3 does not need it).
+
+Axioms (`R9CheckL11`, 23:57:30 UTC, exit 0, 5.5 s, 6,558 MB): `phase_main`, `phase_main_H`, `l11_charge`,
+`l11_S1_bound`: `[propext, Classical.choice, Quot.sound]`. No `sorry`, `admit`, `native_decide` in any `R9C6Phase*`.
+
+Files (sources of record = `src/`, byte-identical to eventeo `~/research/f12s-r6/src/`; 2,316 lines in all):
+| file | sha256 (16) | last compile (UTC) | exit | wall | peak |
+|---|---|---|---:|---:|---:|
+| `R9C6Phase` (final) | adbbf30888406fdb | 23:57:06 | 0 | 15.3 s | 6,686 MB |
+| `R9C6Phase18` | db29feb78a6f6ab6 | 23:47:52 | 0 | 5.1 s | 6,574 MB |
+| `R9C6Phase17` | f5d71451c2a8fb34 | 23:45:08 | 0 | 8.2 s | 6,622 MB |
+| `R9C6Phase16` | d26177e73e4adb99 | 23:39 | 0 | — | — |
+| `R9C6Phase15` | 2828c15d6a8fc10f | 22:50 | 0 | 6.1 s | 6,578 MB |
+| `R9C6Phase14` | 1dc2aa4490cbb468 | 23:16:59 | 0 | 6.2 s | — |
+| `R9C6Phase13` | f867434e2206a121 | 23:12:39 | 0 | 7.1 s | — |
+| `R9C6Phase12` | 9c29ed840aa59e16 | 22:53 | 0 | 25.5 s | 6,708 MB |
+| `R9C6Phase11` | 3301e3f4561e9a47 | 22:41 | 0 | 7.5 s | 6,596 MB |
+| `R9C6Phase1`–`10` | see the table below | | 0 | | |
+| `R9CheckL11` | 18656ea8310b1fd4 | 23:57:30 | 0 | 5.5 s | 6,558 MB |
+
+Slips: one compile ran 216.7 s (> 2 min, 22:42–22:45 UTC); one orphaned `flock` killed by its PID (L1); at 23:58 UTC
+one `sha256sum` listing was redirected to `/dev/shm` on ivory for an instant (removed in the same call).
+
+## L11 history (tests, plan, per-part table; kept for the record)
 
 ### Tests of the frozen statement against TL §3 (two-lifts PROOF.md) — no falsity found, no primed form planned
 - Charge (10) = `qR`: y = σ|P| with σ = 2 − d % 2 (TL: σ = 2 for even d), Δ > 0 ⇔ `r·y²·N³ < M` ✓, the
@@ -57,13 +87,21 @@
 | `R9C6Phase10` | 109 | 95b0f0a90f53f06a | 22:31 | 0 | 8.8 s | 6,599 MB | `l11_rN_dvd_m`, `l11_charge_t`, `l11_Hs_eps`, **`l11_line_alias`** (one alias of the mode ±k(L, n) ≤ `l11_G(±s + c)` + its √d/T) |
 
 | `R9C6Phase11` | 0 | 3301e3f4561e9a47 | 22:41 | 0 | 7.5 s | 6,596 MB | `l11_R_unique`, `l11_gcd_shift`, `l11_rN_congr`, `l11_u0_congr`, `l11_coef_le`, `l11_Y_le`, `l11_xR_eq`, `l11_line_weights` |
+| `R9C6Phase12` | 141 | 9c29ed840aa59e16 | 22:53 | 0 | 25.5 s | 6,708 MB | `l11_term` (def: A1's summand), `l11_fejQ_nonneg`, `l11_fejQ_le_one`, `l11_alias1`, `l11_term_nonneg`, `l11_term_le_xY`, `l11_sqrt_d_le`, **`l11_line_mode`** (mode εk(L,n), 1 ≤ k ≤ 32) |
+| `R9C6Phase15` | 59 | 2828c15d6a8fc10f | 22:50 | 0 | 6.1 s | 6,578 MB | `l11_cube_summable`, `l11_kseries` (even series over ℤ with a cubic tail) |
+
 Slip (22:42–22:45 UTC): one compile of `R9C6Phase12` ran 216.7 s under the lock (over the two-minute rule;
 a `tsum` reindexing hit a `maxHeartbeats 1000000` defeq timeout); fixed by abstracting the summand first.
 
 Lesson: `exact_mod_cast` from ℤ to ℝ of an inequality mentioning `LayerI.C62.M` inside the big proof caused a
 KERNEL deep recursion (elaboration fine); moving the cast into the generic lemma `l11_castR` fixed it.
 
-**Left (the remaining plan, in order):**
+**State 23:08 UTC:** parts 13 (off-line per mode), 14 (`l11_main`, `l11_on_mode`, `l11_origin`), 16 (constants,
+`l11_on_line`), 17 (`l11_main_series`, `l11_S1_bound`: A1's mode sum ≤ Σ main + Σ l11_b + √m/T·(w + u − wY₀)),
+18 (`l11_line_weights'`, `l11_wt_succ`) and the final `R9C6Phase` (**`phase_main_H hC5 hK`**, the frozen type after
+the two explicit hypotheses) are written and in their first compile round.
+
+**Left (the remaining plan, in order; kept for the record):**
 1. `R9C6Phase6` (line modes, one k): for k ∈ ℤ, `e = gcd(|k|, r)`, `d = r/e`; with `(L + nR) = g·q`, `m = g·r`,
    `q = u₀ + r·c₁`: `ξ + kL/m = j + v₀/d` with `v₀ = (|k|u₀ mod r)/e` (`Pz`'s), `j = s + c_k`; gcd(jd + v₀, d) = 1
    (from C7). Then per alias: term ≤ `x_{|k|N}·H(ξ)H(kL−ξ)·(qR(|P|, d)/√d + √d/T)` by `l11_charge`. For k < 0

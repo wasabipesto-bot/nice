@@ -78,8 +78,10 @@ COPY = [
     ("EX/Q-CT-ADVERSARY.md", "EX/Q-CT-ADVERSARY.md"), ("EX/REFEREE-Q12.md", "EX/REFEREE-Q12.md"), ("EX/q12", "EX/q12"), ("EX/q12-ref", "EX/q12-ref"),
     ("W2/P1T-HIGH-LEVELS.md", "W2/P1T-HIGH-LEVELS.md"), ("W2/REFEREE-P1T-HIGH.md", "W2/REFEREE-P1T-HIGH.md"), ("W2/p1t-high", "W2/p1t-high"), ("W2/p1t-high-ref", "W2/p1t-high-ref"),
     ("W2/P4-SINGLE-LABELS.md", "W2/P4-SINGLE-LABELS.md"), ("W2/REFEREE-P4.md", "W2/REFEREE-P4.md"), ("W2/p4", "W2/p4"), ("W2/p4-ref", "W2/p4-ref"),
-    ("W2/p6b-ref/ab/verA_a.log", "W2/p6b-ref/ab/verA_a.log"), ("W2/p6b-ref/ab/verA_b.log", "W2/p6b-ref/ab/verA_b.log"), ("W2/p6b-ref/ab/verify_a.py", "W2/p6b-ref/ab/verify_a.py"), ("W2/p6b-ref/ab/common.py", "W2/p6b-ref/ab/common.py"),   # BX.9: the Part A verifier and logs by name (the folder holds Part B work: EXCLUDE_PREFIXES); W2/REFEREE-P6B-AB.md stays excluded (Part B section)
+    ("W2/REFEREE-P6B-AB.md", "W2/REFEREE-P6B-AB.md"),   # BX.9, BX.10 (W2/p6b-ref/ab comes with W2/p6b-ref)
     ("W2/P4T-TOP-BAND.md", "W2/P4T-TOP-BAND.md"), ("W2/REFEREE-P4T.md", "W2/REFEREE-P4T.md"), ("W2/p4t", "W2/p4t"), ("W2/p4t-ref", "W2/p4t-ref"),
+    ("F12S/r6-work/AUDIT-R6.md", "F12S/r6-work/AUDIT-R6.md"), ("F12S/r7-work/AUDIT-R7.md", "F12S/r7-work/AUDIT-R7.md"), ("F12S/r8-work/AUDIT-R8.md", "F12S/r8-work/AUDIT-R8.md"), ("F12S/r9-work/AUDIT-R9.md", "F12S/r9-work/AUDIT-R9.md"), ("F12S/r10-work/AUDIT-R10.md", "F12S/r10-work/AUDIT-R10.md"),   # F12S.15: the five audit reports by name (the folders stay excluded)
+    ("W2/P4T2-BAND-JOINT.md", "W2/P4T2-BAND-JOINT.md"), ("W2/REFEREE-P4T2.md", "W2/REFEREE-P4T2.md"), ("W2/p4t2", "W2/p4t2"), ("W2/p4t2-ref", "W2/p4t2-ref"),
     ("EX/Q-CORNERS.md", "EX/Q-CORNERS.md"), ("EX/REFEREE-Q13.md", "EX/REFEREE-Q13.md"), ("EX/q13", "EX/q13"), ("EX/q13-ref", "EX/q13-ref"),
     ("W2/P1T-ALL-LEVELS.md", "W2/P1T-ALL-LEVELS.md"), ("W2/REFEREE-P1T-ALL.md", "W2/REFEREE-P1T-ALL.md"), ("W2/p1t-all", "W2/p1t-all"), ("W2/p1t-all-ref", "W2/p1t-all-ref"),
     ("EX/Q-CT.md", "EX/Q-CT.md"), ("EX/REFEREE-Q11.md", "EX/REFEREE-Q11.md"), ("EX/q11", "EX/q11"), ("EX/q11-ref", "EX/q11-ref"),
@@ -254,7 +256,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.45", "C12.46", "CUBE.3", "C12.47", "C12.48", "C12.49", "C12.50", "C12.51", "C12.52", "C12.53", "C12.54", "C12.55", "C12.56", "C12.57", "C12.58", "C12.59", "C12.60", "C12.61", "C12.62", "C12.63", "C12.64", "C12.65", "C12.66", "C12.67", "C12.68", "C12.69", "C12.70", "C12.71", "C12.72", "C12.73", "C3.1", "C10.2", "C10.3", "C10.4", "C10.5", "C10.6", "C10.7", "C12.74", "C12.75", "C12.76", "C12.77", "F12S.9", "F12S.10", "F12S.11", "F12S.12", "F12S.13", "F12S.14", "CMP.1", "TB.1", "AG.1", "C6B.1", "C6B.2", "TB.2", "AG.2", "W.1", "W.2", "W.3", "MB.1", "Z3.1", "Z3.2", "Z3.3", "Z3.4", "AG.3", "EX.1", "EX.2", "EX.3", "EX.4", "EX.5", "C1.3", "S23.1", "C2.3", "EX.6", "EX.7", "EX.8", "TB.3", "EX.9", "Z3.5", "EX.10", "EX.11", "C6B.3", "EX.12", "EX.13", "C6B.4", "BX.6", "MB.2", "TB.4", "C1.4", "Z3.6", "BX.7", "TB.5", "C1.5", "BX.8", "EX.14", "TB.6", "EX.15", "TB.7", "EX.16", "TB.8", "EX.17", "TB.9", "SL.1", "BX.9", "SL.2", "F12S.1", "F12S.2", "F12S.3", "F12S.4", "F12S.5", "F12S.6", "F12S.7", "F12S.8", "C12.55a", "C12.55b", "C12.55c", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.45", "C12.46", "CUBE.3", "C12.47", "C12.48", "C12.49", "C12.50", "C12.51", "C12.52", "C12.53", "C12.54", "C12.55", "C12.56", "C12.57", "C12.58", "C12.59", "C12.60", "C12.61", "C12.62", "C12.63", "C12.64", "C12.65", "C12.66", "C12.67", "C12.68", "C12.69", "C12.70", "C12.71", "C12.72", "C12.73", "C3.1", "C10.2", "C10.3", "C10.4", "C10.5", "C10.6", "C10.7", "C12.74", "C12.75", "C12.76", "C12.77", "F12S.9", "F12S.10", "F12S.11", "F12S.12", "F12S.13", "F12S.14", "CMP.1", "TB.1", "AG.1", "C6B.1", "C6B.2", "TB.2", "AG.2", "W.1", "W.2", "W.3", "MB.1", "Z3.1", "Z3.2", "Z3.3", "Z3.4", "AG.3", "EX.1", "EX.2", "EX.3", "EX.4", "EX.5", "C1.3", "S23.1", "C2.3", "EX.6", "EX.7", "EX.8", "TB.3", "EX.9", "Z3.5", "EX.10", "EX.11", "C6B.3", "EX.12", "EX.13", "C6B.4", "BX.6", "MB.2", "TB.4", "C1.4", "Z3.6", "BX.7", "TB.5", "C1.5", "BX.8", "EX.14", "TB.6", "EX.15", "TB.7", "EX.16", "TB.8", "EX.17", "TB.9", "SL.1", "BX.9", "SL.2", "F12S.15", "SL.3", "TB.10", "BX.10", "F12S.1", "F12S.2", "F12S.3", "F12S.4", "F12S.5", "F12S.6", "F12S.7", "F12S.8", "C12.55a", "C12.55b", "C12.55c", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -291,12 +293,13 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "F12S/l0c-work/", "F12S/l0d-work/", "F12S/l0e-work/", "F12S/c43-l0b-work/", "F12S/c57e-work/",   # provers' work directories
                     "F12S/audit7-work/", "F12S/audit8-work/", "F12S/audit9-work/", "F12S/audit10-work/",   # the INT7–INT10 auditors' evidence
                     "F12S/design6-work/", "F12S/e0-work/", "F12S/DESIGN-ROUND6.md", "F12S/r6-work/", "F12S/BRIEF-LEG6.md", "F12S/design7-work/", "F12S/DESIGN-ROUND7.md", "F12S/BRIEF-LEG7.md", "F12S/r7-work/",   # the Lean line of 2026-12-23, still running
-                    "W2/p6b/partb", "W2/p6b/detmod", "W2/p6b/runB", "W2/p6b/RUNNING", "W2/p6b/cert_101", "W2/p6b/nocert", "W2/p6b/estimate_partb",   # P6 gap, part B, running (part A lifted with BX.9)
-                    "W2/p6b-ref/ab", "W2/REFEREE-P6B-AB.md", "EX/q10/Q-CUBES-TWOSIDED.pre-repair.md",
+                    "EX/q10/Q-CUBES-TWOSIDED.pre-repair.md",   # (P6 parts A and B lifted with BX.9 and BX.10)
                     "EX/BRIEF-3.md",
                     "F12S/DESIGN-ROUND8.md", "F12S/design8-work/", "F12S/BRIEF-LEG8.md", "F12S/r8-work/", "TL/BRIEF.md",   # running or unrefereed
-                    "F12S/audit11-work/", "F12S/audit12-work/", "F12S/audit13-work/", "F12S/audit14-work/", "F12S/DESIGN-ROUND9.md", "F12S/design9-work/", "F12S/BRIEF-LEG9.md", "F12S/r9-work/",   # Lean rounds 6-9, audits (sketch/ and r6/r7/r8-work already excluded)
-                    "W2/p1t-even/RUNNING", "W2/p1t-even/run_gap", "W2/p1t-even/gap", "W2/p1t-even/estimate", "W2/p1t-even/tree5",   # the running level-5 gap batch
+                    "F12S/audit11-work/", "F12S/audit12-work/", "F12S/audit13-work/", "F12S/audit14-work/", "F12S/audit15-work/", "F12S/BRIEF-INT11.md", "F12S/BRIEF-LEG10.md", "F12S/DESIGN-ROUND10.md", "F12S/design10-work/", "F12S/r10-work/",
+                    "F12S/BRIEF-DESIGN11.md", "F12S/design11-work/", "F12S/design12-work/", "F12S/DESIGN-ROUND11.md", "F12S/DESIGN-ROUND12.md", "W3/",   # wave 3 (2026-12-24): nothing recorded
+                    "F12S/DESIGN-ROUND9.md", "F12S/design9-work/", "F12S/BRIEF-LEG9.md", "F12S/r9-work/",   # Lean rounds 6-9, audits (sketch/ and r6/r7/r8-work already excluded)
+                    "W2/p1t-even/estimate", "W2/p1t-even/tree5",   # the level-5 gap batch (gap/, RUNNING.md, run_gap*.sh lifted with TB.10)
                     "EX/q9/src", "EX/q9/txt",   # downloaded papers and their text: never published
                     "contrib-checks/pr132/B/elines_hits.txt",
                     "contrib-checks/pr157/B/keys_rows_bits.txt",
@@ -330,8 +333,15 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                       # NOTES: placeholders and an internal plan
                     "F6R/BRIEF-LEG.md",
                     # referee work in progress since 2026-12-15 04:58 (remove each pair when both reports are in and read):
-                    
+                    "F12S/conj12s/",   # pinned to the round-102 copy below while the integration INT11 runs
                     )
+
+# Round 103 (2026-12-24): the package F12S/conj12s/ is in the middle of the integration INT11 (new R6/ to R9/, R8N/, stage
+# files, a changed CheckAll.lean and build-all.sh). Until INT11 is recorded, the published package is exactly the copy of
+# round 102 (commit 0e151ab of the public repository), extracted to RECORDER-SCRATCH/conj12s-r102/ and copied file by file
+# (file entries are not subject to EXCLUDE_PREFIXES). To lift: delete this block and the prefix "F12S/conj12s/" above.
+_PIN = SRC / "RECORDER-SCRATCH/conj12s-r102"
+COPY += [(str(_p.relative_to(SRC)), str(_p.relative_to(_PIN))) for _p in sorted(_PIN.rglob("*")) if _p.is_file()]
 TRANSFORM_SUFFIX = (".md", ".py", ".sh")          # documentation and scripts: paths and names are rewritten
 NEVER_TRANSFORM_DIRS = ("F12S/conj12s/Lumen/", "F12S/conj12s/WeylTop", "F12S/conj12s/F12/", "LEAN7/pkg/", "LEANC/weyl-top/WeylTop", "LEANC/digitsum", "LEAN610/conj10/Conj10", "LEAN610/conj6/Conj6",
                          "PUSH24/L/ladder/Ladder", "PUSH24/T/digitsum-low/WeylLow",

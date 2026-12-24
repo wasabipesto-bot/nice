@@ -140,15 +140,17 @@ theorem l11_S1_bound {m x : ℕ} (hm : 1000000000 ≤ m) (hco : Nat.Coprime x m)
   have hsuppF : Function.support Fon ⊆ Set.range f := by
     intro ij hij
     simp only [Function.mem_support, hFon] at hij
-    split_ifs at hij with hon'
-    obtain ⟨k, hk⟩ := l11_on_line hL1 hcop hon'
-    exact ⟨k, by rw [hf]; simp only; rw [← hk]⟩
+    by_cases hon' : on ij
+    · obtain ⟨k, hk⟩ := l11_on_line hL1 hcop hon'
+      exact ⟨k, by rw [hf]; simp only; rw [← hk]⟩
+    · rw [if_neg hon'] at hij; exact absurd rfl hij
   have hsuppQ : Function.support Qon ⊆ Set.range f := by
     intro ij hij
     simp only [Function.mem_support, hQon] at hij
-    split_ifs at hij with hon'
-    obtain ⟨k, hk⟩ := l11_on_line hL1 hcop hon'
-    exact ⟨k, by rw [hf]; simp only; rw [← hk]⟩
+    by_cases hon' : on ij
+    · obtain ⟨k, hk⟩ := l11_on_line hL1 hcop hon'
+      exact ⟨k, by rw [hf]; simp only; rw [← hk]⟩
+    · rw [if_neg hon'] at hij; exact absurd rfl hij
   have hFon_f : ∀ k, Fon (f k) ≤ l11_main m R L n w h k + Qon (f k) := by
     intro k
     have honk : on (f k) := by simp only [hon, hf]; ring
@@ -164,8 +166,12 @@ theorem l11_S1_bound {m x : ℕ} (hm : 1000000000 ≤ m) (hco : Nat.Coprime x m)
         · exact h1
         · exfalso; have : (L : ℤ) ≠ 0 := by exact_mod_cast (by omega : L ≠ 0)
           exact this h1
-      simp only [hF, hQ, if_neg hfk, hP, hf]
+      have hfk' : ((k * L : ℤ), k * n) ≠ 0 := hfk
+      simp only [hF, hQ, hP, hf]
+      rw [if_neg hfk', if_neg hfk']
       have := l11_on_mode hm hco hS hR hL1 hL2 hn hcop hN9 hC5 k₀ w h hk
+      have e : Ycoef aTL (k * L) * |coef w h (k * n)| * sq =
+          |coef w h (k * n)| * Ycoef aTL (k * L) * (√(m : ℝ) / (Tw m)) := by rw [hsq]; ring
       linarith
   have hmainS := (l11_main_series (m := m) R hL1 hn (w := w) hh).1
   have honT : ∑' ij, Fon ij ≤ ∑' k, l11_main m R L n w h k + ∑' ij, Qon ij := by

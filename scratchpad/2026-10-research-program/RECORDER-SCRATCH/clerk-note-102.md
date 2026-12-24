@@ -70,3 +70,4 @@ conjectures changes unless an item says so. Nothing below is in Lean unless an i
 - Item 1 (P6 Part A): READY (verified 21:52 UTC by the referee's report; no repair asked).
 - Item 2 (SL.2, the top band): READY (repairs 1 to 5 applied 22:41 UTC, none contested).
 - The round is started by the director at 22:42 UTC with these two items.
+- DONE: published `0e151ab` (22:53 UTC), synced `2d75adbf` (22:54 UTC); checks clean (dirty 0, README 12/12, no PDF, no excluded Lean or Part B file, lifted files present, no login name, home path, model name or allocation ID).

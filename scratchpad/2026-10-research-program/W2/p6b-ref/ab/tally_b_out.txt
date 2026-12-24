@@ -1,0 +1,24 @@
+verB_101_704.log.cut1: mode exact range 101-704 bases 362 classes_expected 1829 present 1829 missing 0 extra 0 duplicates 0 nocert_lines 1
+verB_101_704.log.cut1: complete ok lines 1477
+verB_705_809.log.cut1: mode exact range 705-809 bases 63 classes_expected 316 present 316 missing 0 extra 0 duplicates 0 nocert_lines 1
+verB_705_809.log.cut1: complete ok lines 168
+verB2_g1.log: mode exact range 594-652 bases 35 classes_expected 194 present 194 missing 0 extra 0 duplicates 0 nocert_lines 1
+verB2_g1.log: SUMMARY mode exact range 594-652 bases 35 classes_expected 194 present 194 checked 194 verified 194 failures 0 missing 0 extra 0 duplicates 0 determinants 689 error_bound 0 wall 4443s
+verB2_g1.log: complete ok lines 194
+verB2_g2.log: mode exact range 653-697 bases 27 classes_expected 144 present 144 missing 0 extra 0 duplicates 0 nocert_lines 1
+verB2_g2.log: SUMMARY mode exact range 653-697 bases 27 classes_expected 144 present 144 checked 144 verified 144 failures 0 missing 0 extra 0 duplicates 0 determinants 506 error_bound 0 wall 4460s
+verB2_g2.log: complete ok lines 144
+verB2_g3.log: mode exact range 698-785 bases 53 classes_expected 256 present 256 missing 0 extra 0 duplicates 0 nocert_lines 1
+verB2_g3.log: SUMMARY mode exact range 698-785 bases 53 classes_expected 256 present 256 checked 88 verified 88 failures 0 missing 0 extra 0 duplicates 0 determinants 314 error_bound 0 wall 4505s
+verB2_g3.log: complete ok lines 88
+verB2_g4.log: mode exact range 788-809 bases 14 classes_expected 74 present 74 missing 0 extra 0 duplicates 0 nocert_lines 1
+verB2_g4.log: SUMMARY mode exact range 788-809 bases 14 classes_expected 74 present 74 checked 74 verified 74 failures 0 missing 0 extra 0 duplicates 0 determinants 258 error_bound 0 wall 4424s
+verB2_g4.log: complete ok lines 74
+TALLY bases 425 classes 2145 exactly_one 2145 none 0 more_than_one 0 not_expected 0 FAIL_lines 0
+  verB2_g1.log: 194
+  verB2_g2.log: 144
+  verB2_g3.log: 88
+  verB2_g4.log: 74
+  verB_101_704.log.cut1: 1477
+  verB_705_809.log.cut1: 168
+(364, 264) in ['verB_101_704.log.cut1']

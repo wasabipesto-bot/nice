@@ -1,0 +1,53 @@
+import F12S.Remaining11
+import R9M3
+import R9A1Master
+import R9B2Split
+import R9B4Line
+import R9C1Fej
+import R9C2Alg
+import R9C5Tent
+import R9D2Arcs
+import R9D3Shift
+import R9D3Master
+import R9F_RoundLedger
+import R9F_CasesOK
+import R9D3Progs
+import R9C6Phase
+import R9M3H2
+import R9Follow65o
+
+/-! Audit 14 (round 9, phase 2): the auditor's own check file. Written by the auditor; nothing here is a builder's.
+Compiled with `-D autoImplicit=false -D relaxedAutoImplicit=false`. -/
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+/-! ## 1. The field, written out by hand, proved by the bare term -/
+
+theorem audit_c12_62_hand : ∀ m x : ℕ, 10 ^ 9 ≤ m → 1 ≤ x → x < m → Nat.Coprime x m → ¬ F12S.Long (m + 1) x :=
+  F12S.R9.c12_62_M3
+
+#check F12S.R9.c12_62_M3
+#check @F12S.R9.c12_62_M3
+
+/-! ## 2. Assignment into the package's structure, and the reverse read -/
+
+theorem audit_assign (R : F12S.Remaining11) : F12S.Remaining11 := { R with c12_62 := F12S.R9.c12_62_M3 }
+
+theorem audit_reverse (R : F12S.Remaining11) : F12S.R9.Field62 := R.c12_62
+
+theorem audit_field_eq : F12S.R9.Field62 =
+    (∀ m x : ℕ, 10 ^ 9 ≤ m → 1 ≤ x → x < m → Nat.Coprime x m → ¬ F12S.Long (m + 1) x) := rfl
+
+/-! ## 3. Follow-on: the narrowed field is implied by the old one (nothing strengthened) and rebuilds it -/
+
+theorem audit_follow_weaker (h : Lumen.UnitPairs.Ordinary) : F12S.R9.Field65oSmall := F12S.R9.small_of_c12_65o h
+theorem audit_follow_rebuild (hs : F12S.R9.Field65oSmall) : Lumen.UnitPairs.Ordinary :=
+  F12S.R9.c12_65o_of_small F12S.R9.c12_62_M3 hs
+
+/-! ## 4. The 18 frozen statements of `sketch/round9/R9Layer.lean`, `R9Final.lean`, generated from the sketch
+text by `audit14-work/gen_audit.py` (opens as in the sketch) -/
+
+namespace F12S.R9
+open Real Finset F12S F12S.R8
+

@@ -9,8 +9,8 @@ open F12S
 example (R : Remaining11) : R6.Field69 := R.c12_69
 example (R : Remaining11) (h : R6.Field69) : Remaining11 := { R with c12_69 := h }
 
+-- Expr identity of `Field69`'s value with the type of the field `Remaining11.c12_69`
 open Lean Meta in
-/-- Expr identity of `Field69`'s value with the type of the field `Remaining11.c12_69` -/
 #eval show MetaM Unit from do
   let some (.defnInfo d) := (← getEnv).find? ``F12S.R6.Field69 | throwError "Field69 not a definition"
   let ci ← getConstInfo ``F12S.Remaining11.c12_69
