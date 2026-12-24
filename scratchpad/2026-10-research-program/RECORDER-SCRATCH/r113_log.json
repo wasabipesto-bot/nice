@@ -1,0 +1,44 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "(none)",
+  "new": "TL.3 added above F12S.18",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 209,
+  "old": "  inequality (B′) (the count of nodes whose letter set is not balanced); hence the tail law for b/16 < d ≤ b/5, and b/5 is what an\n  existence argument needs: **no existence statement for bases 2q follows.**",
+  "new": "  inequality (B′) (the count of nodes whose letter set is not balanced); hence the tail law for b/16 < d ≤ b/5, and b/5 is what an\n  existence argument needs: **no existence statement for bases 2q follows.** [Superseded 2026-12-24: the proved range is now\n  d ≤ 0.085·b, see TL.3; TL.2's bound stays the better one for d ≤ b/16.]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 290,
+  "old": "at b = 2q (q prime) the weak tail law |T_d/M_d − 1| ≤ 3·q^(−1/6) is\n  proved for every depth d ≤ b/16 when ln b ≥ 2,760 (TL.2, with TL.1); open: the count (B′) of `W3/TL-2Q-PE.md` §4, \"#{v ∈ N_j(2q):\n  U(v) is not κ-balanced} ≤ q^(−2−2log₂(1/ε))·M_j(2q)\" for b/16 − n_κ ≤ j ≤ (1 − ε)q, which would give the range b/16 < d ≤ b/5; small b;\n  the tail law in form (a));",
+  "new": "at b = 2q (q prime) the weak tail law is proved for every depth\n  d ≤ 0.085·b when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 3·q^(−1/6) for d ≤ b/16, TL.2; ≤ 4·q^(−0.0158) for d ≤ 0.085·b, TL.3); open: the range\n  0.085·b < d ≤ b/5, for example from the hypothesis (B‴) of `W3/TL-2Q-BP.md` §8.2, \"#{v ∈ N_j : |u₀ − u₁| > q/50, or I_2(S(v)) > q^(0.7),\n  or I_3(S(v)) > q^(0.7)} ≤ q^(−3)·M_j for ⌊0.066·b⌋ − n < j ≤ 0.4q − n\", or by any other route (by the report's judgement it needs a joint\n  control of square and cube letters); small b; the tail law in form (a));",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 205,
+  "old": "two-sided count at b = 2q is proved for d ≤ b/16 at\n  large b only, TL.1, TL.2).",
+  "new": "two-sided count at b = 2q is proved for d ≤ 0.085·b at\n  large b only, TL.1 to TL.3).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 87,
+  "old": "two-sided, at b = 2q, |T_d/M_d − 1| ≤ 3·q^(−1/6) for every depth d ≤ b/16 at large bases (ln b ≥ 2,760) only (TL.1, TL.2; written, refereed once; the range up to b/5 is open).",
+  "new": "two-sided, at b = 2q, the weak tail law for every depth d ≤ 0.085·b at large bases (ln b ≥ 2,760) only (TL.1 to TL.3; written, refereed; the range up to b/5 is open).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 120,
+  "old": "## 2. Building a nice or nearly nice root instead of searching",
+  "new": "- [P/J] **The tail law at b = 2q beyond 0.085·b: routes that stop (TL.3; nearest earlier item: the averaging item above).** (a) A longer\n  top block does not help: the levels above log₂ b do not contract [P]. (b) Tilts by forbidden lists, the grid of depths and moment\n  recursions for the count of unbalanced nodes fail by the report's stated accounting [J]: for notions without a parity condition\n  (`W3/TL-2Q-BP.md` §5) and for notions with one (§8.4); none of this is a proof that no route closes. (c) The letters of N² alone are not\n  an exactly solvable urn: the exact formula for the distinctness of the letters given the parity pattern is false, by enumeration\n  (§9.4). Theorem P stops near 0.09·b; b/5 needs, by the report's judgement, a joint control of square and cube letters.\n\n## 2. Building a nice or nearly nice root instead of searching",
+  "times": 1
+ }
+]

@@ -116,6 +116,51 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## TL.3 The weak tail law at b = 2q for every depth d ≤ 0.085·b, by counting the parity-unbalanced nodes (ours; written proofs; refereed in two rounds by one referee with its own enumerations; large bases only: ln b ≥ 2,760; a PARTIAL range: the depth b/5 that an existence proof needs is NOT reached, and this method cannot reach it; not in Lean) (2026-12-24, report to 11:50 UTC (repairs 11:13–11:36 UTC), referee round 1 to 11:12 UTC, round 2 11:51–11:56 UTC; `W3/TL-2Q-BP.md`, `W3/tl2q-bp/` (without the superseded copy of the report kept there by the referee, not published), `W3/TL-2Q-BP-REFEREE.md`, `W3/tl2q-bp-ref/`)
+
+- **Limits first.** Large bases only (ln b ≥ 2,760; nothing for smaller b). A partial range: d ≤ 0.085·b; the method's own limit is
+  near 0.09·b (c < 0.0878 recomputed by the referee; c < 0.0901 with the distinctness bound, the author's computation, not
+  recomputed); b/5 is not reached, and **no existence statement for bases 2q follows.** **Not proved:** the range above 0.085·b up to
+  b/5; the hypotheses of Corollary B‴ and (B″); the two inequalities (W1), (W2) of the weight route; the arithmetic of §5 and §8.4 is
+  [J] (each "fails" follows from a stated accounting and is not a proof that no route closes); the author's judgement that b/5 needs a
+  joint control of square and cube letters, [J]. Who checked what: one prover, one referee (two rounds, its own programs for Lemma C″,
+  Lemma P1 and Proposition P2); no second referee; no Lean. False statements met on the way, for the record: the first report's premise
+  in §5 (the referee's D1, repaired); two statements of a lead on Lemma P1 (the case i = 1; an exact formula for the distinctness of
+  the letters, refuted by enumeration).
+- **Theorem P** (the referee: "proved as stated"): |T_d(2q)/M_d(2q) − 1| ≤ 4·q^(−0.0158) for every 1 ≤ d ≤ 0.17q = 0.085·b once
+  ln b ≥ 2,760, with the referee's corrected numbers (D7: F = 0.004195, not 0.004200, the room condition holding from q ≥ 6,458; D8:
+  δ₃ = 0.015782, written rounded up as 0.0158, the proof having room). It rests on Theorem A′ (hence TL.2's Theorem A, Theorem R′ and
+  Proposition TV) and on Lemma P1, Propositions P2, P3, Corollary C♮1, Proposition U♮ and Corollary B^par. **New in kind**, in the
+  referee's words: "it is the first range in this line beyond the worst-case limit (2 − √3)/4·b, and it gets there by bounding the
+  number of parity-unbalanced nodes through a large-deviation count over all residues (the digit parities of N², N³ form a nearly fair
+  chain given the 2-adic part, Lemma P1), not by a bound valid for every letter set." TL.2's bound 3·q^(−1/6) remains the better one for
+  d ≤ b/16.
+- **Lemma P1** (proved as stated; q ≥ 5 prime, b = 2q, e ∈ {2, 3}, μ mod 2^j fixed, ρ uniform on the units mod q^j, N = CRT(μ, ρ), d_i the
+  base-b digits of N^e mod b^j, π_i their parities): (a) π_i is determined by μ and the lower digits; (b) for 1 ≤ i ≤ j − 1, given the
+  lower digits, d_i is uniform on the q letters of parity π_i; (c) for 2 ≤ i ≤ j − 1, π_i is flipped by bit 1 of the previous letter
+  (π_i = β_i ⊕ (k_(i−1) mod 2)), so it is 0 with conditional probability (q ± 1)/(2q). The exclusions i = 0 in (b) and i = 1 in (c) are
+  necessary (the referee's mutation test fails there, 16 + 16 failures). **Proposition P2** (proved as stated): the two Chernoff bounds
+  for the signed parity sum S, P(S ≥ s) ≤ m(λ)^(j−2)·e^(−λ(s−2)) and, with the distinctness of the letters, the same times
+  exp(−κ_q(λ)·[(j² + s²)/4 − 3j/2]/q). **Proposition P3** (proved as stated): for 3 ≤ j ≤ y₁q, #{v ∈ N_j : |u₀ − u₁| > aq} ≤ 4e^(2λ+2)·
+  e^(−f₁q)·M_j when F(y₁, a, λ) = f₁ > 0 (the constant could be 4e^(2λ+1)).
+- **The reductions and tools, each "proved as stated"**: Proposition W (Theorem R′ with weights below the top block and a forbidden list
+  on it); Lemma C″; Proposition U (the one-step relation in additive form, no lower bound on T); Corollary B″ with
+  **(B″) #{v ∈ N_j : I_h(S(v)) > q/1600 for some 2 ≤ h ≤ n″} ≤ q^(−2)·M_j for b/16 − n″ < j ≤ b/5 − n″** and "(B′) implies (B″)" (after a
+  notational repair); **Theorem A′**: |T_d/M_d − 1| ≤ 3·q^(−1/30) for every d ≤ 0.066·b, PE's worst-case method at its limit
+  (2 − √3)/4; Lemma C♮; Corollary C♮1 (parity alone suffices below depth q/3); Corollary C♮2; Proposition U♮; Corollary B^par (the weak
+  tail law for d ≤ y₁q from the one count (P_par)); **Corollary B‴, CONDITIONAL**: if **(B‴) #{v ∈ N_j : |u₀ − u₁| > q/50, or I_2(S(v)) >
+  q^(0.7), or I_3(S(v)) > q^(0.7)} ≤ q^(−3)·M_j for ⌊0.066·b⌋ − n < j ≤ 0.4q − n**, then |T_d/M_d − 1| ≤ 4q^(−1/30) for every d ≤ b/5 (at most
+  eleven linear statistics); Lemma C^ω.
+- **[C]** The reach of the method: y₁ < 0.1757 (c < 0.0878), recomputed by the referee; with the distinctness bound y₁ < 0.1803
+  (c < 0.0901), the author's computation, NOT recomputed. Lemma P1 and Proposition P2 enumerated by the author and by the referee's own
+  program (written from the statements only): every μ mod 2^j and every unit ρ mod q^j at (q, j) = (5, 6), (7, 5), (11, 4), (13, 4),
+  (17, 3) and further small pairs, "0 failures"; P2's bounds against the exact tails, "0 violations" (largest ratio 0.857); the mutation
+  test fails as it must. The referee's Lemma C″ checks (small parameters and n = 3 at b = 34, 38: 0 failures). The author's exact counter
+  at b = 22, 26, 34 equals the recorded counts; its balance statistics (§6) were not recomputed.
+- **Not covered by the referee:** the F_κ route and its reach; the scripts of §8.4 and their outputs; the model bound of §8.2 in detail;
+  §9.4's own enumeration and the ratios of the false formula; §9.5 (leads); §6's balance statistics; Hoeffding's inequality [L]; an
+  explicit b₀ beyond "ln b ≥ 2,760 and large enough".
+
 ## F12S.18 Conjecture 12 in Lean, round 12: the hypothesis `c12_39` (no nice two-run number in base 9·2^i + 1 for i ≥ 58) proved in Lean from its written proof as a stand-alone theorem, audited (independent rebuild from empty, own statement comparison at the level of kernel terms, second kernel): VERIFIED WITH RESERVATIONS; not in the integrated tree. This is not a Lean proof of conjecture 12. (2026-12-24 09:14–10:36 UTC (four builders), audit phase 2 10:40–11:11 UTC; eventeo; `F12S/r12-work/AUDIT-R12.md` ("Phase 2"); the sources, notes, design and the auditor's evidence folder are not published)
 
 - **The theorem:** `F12S.R12.c12_39_R12 : Field39`, no hypothesis, axioms exactly [propext, Classical.choice, Quot.sound]; `Field39`'s
@@ -162,7 +207,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   comes from Proposition TV's hypothesis τ(P) ≤ b^(m/16) and the constants of the chain, not from an attempt to make it small; every
   base of TL.1's tables is far below it, so the data and the theorem do not overlap. Depths d ≤ b/16 only. **Not proved:** the
   inequality (B′) (the count of nodes whose letter set is not balanced); hence the tail law for b/16 < d ≤ b/5, and b/5 is what an
-  existence argument needs: **no existence statement for bases 2q follows.** Also not proved: the tail law in form (a) with the
+  existence argument needs: **no existence statement for bases 2q follows.** [Superseded 2026-12-24: the proved range is now
+  d ≤ 0.085·b, see TL.3; TL.2's bound stays the better one for d ≤ b/16.] Also not proved: the tail law in form (a) with the
   constant (b − 4)/(b − 1) seen in TL.1's data; items 1 (beyond the Laplace identity), 2, 3, 4 of the report's §5 (judgements and routes,
   read, not refereed). Only bases b = 2q with q ≥ 5 prime. Who checked what: one prover, one referee with its own programs, one second
   reader for the referee's own proposition; no Lean; no second referee for Lemma C and Theorem A.

@@ -1,0 +1,28 @@
+q=5 j=6 e=2: (a) failures 0; (b) conditional P(pi_i=0) values ['2/5', '3/5'], not in {(q+-1)/2q}: 0; (c) max pattern prob 0.076000 <= bound 0.129600: True
+   (d) all j letters: max |P(distinct|pattern) - (q)_j0 (q)_j1/q^j| = 0.0459, max truth/formula = 1.276
+   (d') letters 1..j-1, per mu and pattern: max |truth - formula| = 0.1008, truth/formula in [0.651, 1.488]
+q=5 j=6 e=3: (a) failures 0; (b) conditional P(pi_i=0) values ['2/5', '3/5'], not in {(q+-1)/2q}: 0; (c) max pattern prob 0.070400 <= bound 0.129600: True
+   (d) all j letters: max |P(distinct|pattern) - (q)_j0 (q)_j1/q^j| = 0.0330, max truth/formula = 1.111
+   (d') letters 1..j-1, per mu and pattern: max |truth - formula| = 0.1008, truth/formula in [0.651, 1.263]
+   elapsed 7.0 s
+q=7 j=5 e=2: (a) failures 0; (b) conditional P(pi_i=0) values ['3/7', '4/7'], not in {(q+-1)/2q}: 0; (c) max pattern prob 0.142857 <= bound 0.186589: True
+   (d) all j letters: max |P(distinct|pattern) - (q)_j0 (q)_j1/q^j| = 0.1166, max truth/formula = 1.167
+   (d') letters 1..j-1, per mu and pattern: max |truth - formula| = 0.1057, truth/formula in [0.933, 1.173]
+q=7 j=5 e=3: (a) failures 0; (b) conditional P(pi_i=0) values ['3/7', '4/7'], not in {(q+-1)/2q}: 0; (c) max pattern prob 0.128280 <= bound 0.186589: True
+   (d) all j letters: max |P(distinct|pattern) - (q)_j0 (q)_j1/q^j| = 0.0930, max truth/formula = 1.177
+   (d') letters 1..j-1, per mu and pattern: max |truth - formula| = 0.0468, truth/formula in [0.972, 1.077]
+   elapsed 3.8 s
+q=11 j=4 e=2: (a) failures 0; (b) conditional P(pi_i=0) values ['5/11', '6/11'], not in {(q+-1)/2q}: 0; (c) max pattern prob 0.264463 <= bound 0.297521: True
+   (d) all j letters: max |P(distinct|pattern) - (q)_j0 (q)_j1/q^j| = 0.0083, max truth/formula = 1.010
+   (d') letters 1..j-1, per mu and pattern: max |truth - formula| = 0.0195, truth/formula in [0.978, 1.021]
+q=11 j=4 e=3: (a) failures 0; (b) conditional P(pi_i=0) values ['5/11', '6/11'], not in {(q+-1)/2q}: 0; (c) max pattern prob 0.250413 <= bound 0.297521: True
+   (d) all j letters: max |P(distinct|pattern) - (q)_j0 (q)_j1/q^j| = 0.0148, max truth/formula = 1.019
+   (d') letters 1..j-1, per mu and pattern: max |truth - formula| = 0.0091, truth/formula in [0.990, 1.010]
+   elapsed 1.5 s
+q=13 j=4 e=2: (a) failures 0; (b) conditional P(pi_i=0) values ['6/13', '7/13'], not in {(q+-1)/2q}: 0; (c) max pattern prob 0.263314 <= bound 0.289941: True
+   (d) all j letters: max |P(distinct|pattern) - (q)_j0 (q)_j1/q^j| = 0.0020, max truth/formula = 1.002
+   (d') letters 1..j-1, per mu and pattern: max |truth - formula| = 0.0055, truth/formula in [0.994, 1.006]
+q=13 j=4 e=3: (a) failures 0; (b) conditional P(pi_i=0) values ['6/13', '7/13'], not in {(q+-1)/2q}: 0; (c) max pattern prob 0.251479 <= bound 0.289941: True
+   (d) all j letters: max |P(distinct|pattern) - (q)_j0 (q)_j1/q^j| = 0.0000, max truth/formula = 1.000
+   (d') letters 1..j-1, per mu and pattern: max |truth - formula| = 0.0055, truth/formula in [0.994, 1.006]
+   elapsed 2.9 s

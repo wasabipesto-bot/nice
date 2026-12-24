@@ -1,0 +1,46 @@
+snapshot files 1135, package files 1319: identical 1123, changed 12, new 184, gone 0
+identical .lean: 943
+CHANGED:
+   CheckAll.lean
+   NOTES-INT11.md
+   README.md
+   build-all.sh
+   int-tools/build11.py
+   int-tools/gen_build_all11.py
+   int-tools/gen_readme12.py
+   int-tools/gen_remaining12.py
+   int-tools/lanes11.py
+   int-tools/manifest_int11.py
+   int-tools/stages11.sha256
+   int-tools/toposort.py
+GONE:
+NEW by top dir: {'(root)': 5, 'F12S': 2, 'R11': 65, 'R12': 90, 'int-tools': 22}
+  new: AUDIT-INT12.md
+  new: AUDIT-R11.md
+  new: AUDIT-R12.md
+  new: F12S/Remaining17.lean
+  new: F12S/Remaining18.lean
+  new: NOTES-INT12.md
+  new: build-incr12.log
+  new: int-tools/CheckAll.lean.prev12
+  new: int-tools/MANIFEST-INT12.tsv
+  new: int-tools/README.md.prev12
+  new: int-tools/build-all.sh.prev12
+  new: int-tools/copy12.py
+  new: int-tools/gen_readme12.py.prev12
+  new: int-tools/int11-evidence/patch_int12.py
+  new: int-tools/int11-evidence/patch_readme_int12.py
+  new: int-tools/int11-evidence/r11a-order.txt
+  new: int-tools/int11-evidence/r11a-run.log
+  new: int-tools/int11-evidence/r12a-order.txt
+  new: int-tools/int11-evidence/r12a-run.log
+  new: int-tools/int12-evidence/CheckAll.log
+  new: int-tools/int12-evidence/F12S.Remaining17.log
+  new: int-tools/int12-evidence/F12S.Remaining18.log
+  new: int-tools/int12-evidence/R11CheckM3.log
+  new: int-tools/int12-evidence/R12CheckM3.log
+  new: int-tools/int12-evidence/int12-check.out
+  new: int-tools/ivory-src12.sha256
+  new: int-tools/ship12.list
+  new: int-tools/status12.txt
+  new: int-tools/toposort.py.prev12

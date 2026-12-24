@@ -117,6 +117,13 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   `W3/TL-2Q.md` §§3.2, 3.5. A dead end of that averaging, not of the statement: the contraction lemma of TL.2 reaches (PE) by
   another route for depths up to b/16.
 
+- [P/J] **The tail law at b = 2q beyond 0.085·b: routes that stop (TL.3; nearest earlier item: the averaging item above).** (a) A longer
+  top block does not help: the levels above log₂ b do not contract [P]. (b) Tilts by forbidden lists, the grid of depths and moment
+  recursions for the count of unbalanced nodes fail by the report's stated accounting [J]: for notions without a parity condition
+  (`W3/TL-2Q-BP.md` §5) and for notions with one (§8.4); none of this is a proof that no route closes. (c) The letters of N² alone are not
+  an exactly solvable urn: the exact formula for the distinctness of the letters given the parity pattern is false, by enumeration
+  (§9.4). Theorem P stops near 0.09·b; b/5 needs, by the report's judgement, a joint control of square and cube letters.
+
 ## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
 
 | attempt | outcome | record |

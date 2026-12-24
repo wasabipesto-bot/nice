@@ -6,7 +6,10 @@ Started 11:06:05 UTC 2026-12-24 (`date -u`). Evidence `W3/tl2q-bp-ref/`. Labels:
 
 ## State and next step
 
-(11:11:57 UTC, `date -u`.) **Complete; handed back.** **Still running:** M4 run2 (`~/claude/w3-tl2q-bp-ref/run2.sh`,
+**Round 2 complete** (11:56:32 UTC, `date -u`): §10 confirms the repairs D1–D6 and referees §§8–9; Theorem P proved as
+stated (two harmless numerical slips, D7, D8). Nothing of mine runs anywhere (run2 and run3 ended, markers read once).
+
+*Round 1 state (kept):* (11:11:57 UTC, `date -u`.) **Complete; handed back.** **Still running:** M4 run2 (`~/claude/w3-tl2q-bp-ref/run2.sh`,
 `lc2.py` at n = 3), PID 12712, started 11:11:32 UTC; marker `run2.done` absent at 11:11:57 UTC (read once). It only
 extends the Lemma C″ tests; no verdict waits on it. Next for whoever resumes: once `run2.done` exists, copy
 `lc2_out_n3.txt` into `W3/tl2q-bp-ref/` and replace the "still running" sentence of §5 with its lines.
@@ -173,3 +176,133 @@ output at 11:11:08 (no marker yet), then stopped it at 11:11:16 UTC (`kill` of t
 its n = 3 part counted G₃ directly and would have taken hours; its n = 2 part had finished (`lc2_out_n2.txt`). run2,
 PID 12712, started 11:11:32 UTC. Nothing under /tmp or /dev/shm; eventeo not used.
 **Slips:** (i) the 20-second smoke test on ivory; (ii) reading run1's output while it ran (once, which led to the stop).
+
+## 10. Round 2: confirmation of the repairs, and the referee of §§8–9
+
+*Read the report as of its State line of 11:50 UTC (756 lines) from 11:51:55 UTC (`date -u`); the before-repairs copy
+`W3/tl2q-bp/TL-2Q-BP.before-repairs.md` was diffed against it.*
+
+**Round 1 run2 (Lemma C″ at n = 3):** marker `run2.done` read once at 11:51:55 UTC; output copied to
+`W3/tl2q-bp-ref/lc2_out_n3.txt`: b = 34, n = 3, d = 8: 768 cases, 0 failures, max bracket 1.916, max |θ| 0.053;
+b = 38, n = 3, d = 9: 384 cases, 0 failures, max bracket 2.009, max |θ| 0.151 (ε^(−2) ≈ 3.6). This replaces the "still
+running" sentence of §5.
+
+### 10.1 The repairs
+
+| defect | status |
+|---|---|
+| D1 | **repaired**: §0, §1 (leads 2, 3, 5), §5 (heading, a new opening paragraph naming the error, the premise restricted to parity-free notions, (1)–(3), the closing paragraph), §7; parity-controlled notions are moved to §8 |
+| D2 | **repaired** (ε′ ∈ (0, 1/2) for PE's (B′), ε ∈ (1/2, 1) for (B″); range inclusion via (1 − ε′)q ≥ (1 − ε)q) |
+| D3 | **repaired** (each lower factor ≥ f_max(2l + 1)/f_min² ≥ 1/q, at most ⌈log₂ b⌉ of them) |
+| D4 | **repaired** (Remark (D4): start at ⌊0.066b⌋, result 4q^(−1/30)); the remark is correct |
+| D5 | **repaired** (marked [J, NOT WRITTEN], with the right range (d − 1) − ⌊(d − 1)/6⌋ ≥ j₀) |
+| D6 | **repaired**, and extended: any [0, 1]-function of the letters r…j − 1, and any [0, 1]-function H of the top block (g_n^H). The extension is correct: H is a function of W, so it can sit inside φ_σ, and step (c) gives q^(−2n)·Σ H over the pairs |
+
+### 10.2 Verdicts on §8 and §9
+
+| statement | verdict |
+|---|---|
+| Lemma C♮ | **proved as stated** [P] (f_max ≤ (1 − y + a/2)q, f_min − 2l − 1 ≥ gq, I_h + 2l + 1 ≤ J_h q + 2n, D ≤ aq + 2n) |
+| Corollary C♮1 | **proved as stated** [P] (monotone in y for y < 1/2; ∏(1 + 2^(h−2)/(qa/2)) ≤ e^(1/(8a)); n − 1 ≥ log₂ q − 5; B♮ ≤ 2.2) |
+| Corollary C♮2 | **proved as stated** [P] (the h = 2, 3 factors 1.76q^(−0.3), the factor 0.71847 = 0.61·0.41/0.59² at y = 0.4, 0.71847^(−7) = 10.12, product ≈ 36.7q^(−1.077)) |
+| Proposition U♮ | **proved as stated** [P] (Proposition U's proof with 𝒩, η*, ε̂) |
+| Corollary B^par | **proved as stated** [P] |
+| Corollary B‴ | **proved as stated** [P] (ε̂ = 3/5, q^(1.474)·q^(−3) = q^(−1.526) per step) |
+| model bounds of §8.2 | **proved, given Hoeffding** [P given L] (exp(−a²q/(4y)) with E(u₀ − u₁) = 0) |
+| Lemma C^ω | **proved as stated** [P] (the four-term decomposition in (ε₂, ε₃); τ keeps H since exchanged letters share their parity; the weighted Fix ratio Λ·r^(2(n−1))) |
+| observation (d), top-letter formula | **proved as stated** [P] (exact mean 1 + [(s_C + s_C′)(cosh τ − 1) + (s_C − s_C′)sinh τ]/f_π) |
+| §8.4 (i)–(iv) | [J] with arithmetic; the arithmetic I recomputed checks (44.86·t²/(2^h K), K = 2.474, ≤ 4.5t², t ≥ 0.47, 1.75·0.47 = 0.82; dy_eff/d(−y) ≥ ln 2/(2L_e)); each "fails" is a consequence of the stated accounting, not a proof that no route closes — correctly labelled [J] |
+| Lemma P1 (a), (b), (c) | **proved as stated** [P] (§10.3) and **checked by my own enumeration** [C] (§10.5) |
+| Consequences (i)–(iii) of P1 | **proved as stated** [P] |
+| Proposition P2 (P2.1), (P2.2), lower tail | **proved as stated** [P] (§10.3); enumeration [C] §10.5 |
+| Facts (monotonicity of F, F_κ; p_j ≥ e^(−2qh(j/q))) | **proved as stated** [P] |
+| Proposition P3 | **proved as stated** [P]; the constant could be 4e^(2λ+1) (the report's 4e^(2λ+2) is larger, harmless) |
+| Theorem P | **proved as stated** [P], given the recorded Theorem A′/Theorem A/Proposition TV, with two numerical slips that do not affect it (D7, D8) |
+| "the method reaches every c < 0.0901" [C] | P2.1 route: my recomputation gives y₁* = 0.17566 (c = 0.0878), as the report says; the F_κ route (0.18033, c = 0.0901) I did not recompute |
+| §9.5 | [J] leads only, correctly labelled |
+
+**Theorem P in one sentence:** Theorem P is proved as stated — |T_d(2q)/M_d(2q) − 1| ≤ 4q^(−0.0158) for every
+1 ≤ d ≤ 0.17q = 0.085b once ln b ≥ 2,760 — resting on Theorem A′ (hence Theorem A, Theorem R′ and Proposition TV,
+all refereed) and on Lemma P1, Propositions P2, P3, Corollary C♮1, Proposition U♮ and Corollary B^par, each checked here.
+**New in kind:** yes — it is the first range in this line beyond the worst-case limit (2 − √3)/4·b, and it gets there by
+bounding the number of parity-unbalanced nodes through a large-deviation count over all residues (the digit parities
+of N², N³ form a nearly fair chain given the 2-adic part, Lemma P1), not by a bound valid for every letter set.
+
+### 10.3 Lemma P1 and Proposition P2, line by line [P]
+
+- **Digit recursion (a).** X − X_(<i) ≡ d_i b^i (mod b^(i+1)); mod 2^(i+1) (i + 1 ≤ j): t − X_(<i) ≡ d_i·2^i q^i, so t − X_(<i)
+  ≡ 0 (mod 2^i) and its bit i is d_i mod 2 (q odd). Measurability: π_i is a function of μ (through t) and the prefix.
+- **Uniformity (b).** ρ ↦ ρ^e is a homomorphism of (ℤ/q^j)^×, so Y = ρ^e is uniform on its image; the image is the full
+  preimage R of R₁ = {r^e mod q} (Hensel: e·x^(e−1) is a unit mod q since q ≥ 5 ∤ e and x is a unit); for i ≥ 1 the q
+  lifts of Y mod q^i are all in R, equally weighted. X mod b^i ↔ (t mod 2^i, Y mod q^i) with t fixed, so 𝒢_i = σ(Y mod q^i).
+  d_i ≡ 2^(−i)(Y − X_(<i))/q^i (mod q) is a bijection from the lifts onto ℤ/q; with the parity fixed by (a), d_i is
+  uniform on the q letters of parity π_i (the letter 0 is just one of them). At i = 0 this fails (d_0 mod q is uniform
+  on R₁ only), as the report says; my mutation test confirms it (§10.5).
+- **(c).** C := (t − X_(<i−1) − π_(i−1)b^(i−1)) mod 2^(i+1) is 𝒢_(i−1)-measurable; d_(i−1)b^(i−1) = π_(i−1)b^(i−1) + k_(i−1)2^i q^(i−1);
+  t − X_(<i) ≡ 0 mod 2^i gives C = 2^iβ_i, and bit i of t − X_(<i) is β_i ⊕ (k_(i−1) mod 2). (q + 1)/2 of the q values of k are
+  even. Correct.
+- **Even μ, units, nodes.** Nothing depends on the parity of μ (t = μ^e mod 2^j, any value). Only units ρ are used, and
+  a node has q ∤ N (if q | N then N² ≡ N³ mod q and mod 2, so digit 0 of N² and N³ coincide). Correct.
+- **P2.1.** Given 𝒢_i (1 ≤ i ≤ j − 2), Z_(i+1) = ±(−1)^(k_i mod 2) with a 𝒢_i-measurable sign, k_i uniform; n₊ ∈ {(q ± 1)/2};
+  E[e^(λZ) | 𝒢_i] ≤ ((q + 1)e^λ + (q − 1)e^(−λ))/(2q) = cosh λ + sinh λ/q = m(λ) (λ ≥ 0). Supermartingale over the j − 2
+  increments Z_2, …, Z_(j−1); |Z_0 + Z_1| ≤ 2. Correct, exponent j − 2 right.
+- **P2.2.** c_i is 𝒢_i-measurable; A_i fails iff k_i ∈ K, |K| = c_i ≤ j − 1 ≤ (q − 1)/2 ≤ q − n₊, so the worst case removes
+  only −λ terms: ≤ m − c_i e^(−λ)/q ≤ m(1 − κ_q c_i/q) (m ≤ cosh λ(1 + 1/q)). W_i (Z_2…Z_(i+1), A_1…A_i) is a
+  supermartingale; on the event, Σ_(i=1)^(j−2) c_i ≥ (j² + S²)/4 − j/2 − (j − 1) ≥ (j² + s²)/4 − 3j/2 (c_0 = 0, c_(j−1) ≤ j − 1,
+  S ≥ s ≥ 0). Correct. Lower tail: the same with n₋. Correct.
+- **P3.** Split |S₂ + S₃| > aq ⇒ |S₂| > aq/2 or |S₃| > aq/2; count over all residues (μ, ρ unit) ≤ b^j·max_μ P_μ; two
+  tails, two exponents: 4b^j m^(j−2)e^(−λ(aq/2−2)); (j − 2)ln m ≤ qy ln cosh λ + 1; M_j ≥ b^j e^(−2qh(y)) (left Riemann
+  sums of the decreasing ln(1 − x)); F decreasing in y (dF/dy = −ln cosh λ + 2ln(1 − y) < 0). Correct.
+
+### 10.4 Theorem P: the numbers and the chain
+
+- **Numbers** (`tp.py` → `tp_out.txt`): φ = 0.489180 ✓; δ₁ = 0.031564 ✓; cosh 0.721 = 1.271377 (report 1.271345),
+  0.17·ln cosh = 0.040817 (report 0.040813), **F(0.17, 0.21, 0.721) = 0.004195** (report 0.004200) — D7; λ = 0.721 is the
+  optimum; 4e^(2λ+2) = 125.0 ≤ 126 ✓; exponent 2 + 2log₂(1/0.83) = 2.5376 ✓; the room 125·e^(−0.004195q) ≤ q^(−2.5376) holds
+  for every q ≥ 6,458 ✓ (the report's "ln q ≥ 10" suffices). C₁ = 388.4 ≤ 400 ✓. **D8:** δ₃ = δ₁/2 = 0.015782, written
+  0.0158; the stated bound 4q^(−0.0158) is still true because the proof has room (|ρ − 1| ≤ (3 + C₁)(1 + o(1))q^(−δ₁),
+  ≤ 4q^(−0.0158) once q^(0.0158) ≥ 98, ln q ≥ 291).
+- **The chain.** Theorem A′ gives x ≤ 3q^(−1/30) up to d₀′ = ⌊0.066b⌋. For d₀′ < d ≤ 0.17q: n = ⌊log₂ q⌋ − 3; Theorem R′
+  needs d ≥ 12n + 6 and n ≤ m − 1 with m = ⌊d/6⌋ ≥ ⌊0.066b/6⌋ ≈ 0.022b ≫ log₂ q ✓; Lemma C♮ needs 2^n ≤ q/8 ✓; the depths
+  where (P_par) is used are j = d − n ∈ (⌊0.066b⌋ − n, 0.17q − n] ⊂ [3, 0.17q], where Proposition P3 gives it with room ✓;
+  ε̂ = 1 − y₁ = 0.83 and ε̂^(−2n) ≤ q^(2log₂(1/0.83)) ✓. ln b ≥ 2,760 enters only through the normalisation of Theorem R′'s
+  error (Proposition U♮, Theorem A′); Lemma P1, P2, P3 need only q ≥ 5 (P3's room needs q ≥ 6,458).
+
+### 10.5 What I computed
+
+- **Lemma P1 and Proposition P2, my own enumeration** (`p1ref.py`, written from the statements only — `p1.py` was not read;
+  M4 run3; output `p1ref_out.txt`). For e = 2 and 3, every μ mod 2^j and every unit ρ mod q^j: (a) π_i equals bit i of
+  t − X_(<i) and is the same for every root with the same μ and prefix; (b) for 1 ≤ i ≤ j − 1, given (μ, d_0…d_(i−1)), d_i
+  takes all q letters of one parity, equally often; (c) for 2 ≤ i ≤ j − 1, given (μ, d_0…d_(i−2)), P(π_i = 0) is exactly
+  (q ± 1)/(2q). **0 failures** at (q, j) = (5, 6), (7, 5), (11, 4), (13, 4), (17, 3) (e.g. 9.6·10⁶ checks of (a), 299,904 of (b)
+  and 59,904 of (c) at (5, 6)), and again at (5, 3), (7, 4), (11, 5), (13, 4), (17, 4).
+  P2.1 and P2.2 (with the distinctness of all j letters), both tails, against the exact tail of S for every μ, every
+  3 ≤ s ≤ j and λ ∈ {0.2, 0.5, 0.9, 1.5, 2.5} at (q, j) = (5, 3), (7, 4), (13, 4), (11, 5), (17, 4) (all with j ≤ (q + 1)/2):
+  **0 violations**; the largest tail/bound ratio is 0.857 (q = 13, j = 4).
+  **Mutation test** (`p1mut.py`): asking (b) also at i = 0 and (c) also at i = 1 gives 16 + 16 failures at (7, 3): the checks
+  bite, and the report's exclusion of i = 0 in (b) and of i = 1 in (c) is necessary.
+- `tp.py` → `tp_out.txt` (ivory, under a second): the numbers of §10.4.
+- `arith.py` (round 1) for §8.4's arithmetic was extended by hand only (the values quoted in §10.2).
+
+### 10.6 New defects (round 2)
+
+- **D7** (§9.3 l. 705–707): cosh 0.721 = 1.271377, not 1.271345; F = 0.004195, not 0.004200. Harmless (the room condition
+  uses 0.0042q ≥ 2.538 ln q + 5 and holds with 0.004195 as well, from q ≈ 6,500 on). Repair: correct the digits.
+- **D8** (§0, State, Theorem P): δ₃ = 0.015782 is rounded up to 0.0158. Harmless (room). Repair: write 0.0157, or keep
+  0.0158 and say the proof has room.
+- **D9** (P3, l. 693–695): the constant 4e^(2λ+2) can be 4e^(2λ+1); not an error.
+
+### 10.7 Not covered (round 2)
+
+The F_κ route and its reach 0.18033 (P2.2 is checked; `range.py` was not rerun); §8.4's scripts `region.py`, `wchain.py`
+and their outputs; the model bound P(I_h > q^0.7) of §8.2 in detail; §9.4's own enumeration and the "(iv) false" ratios
+(my enumeration tests (a)–(c) and P2, not (iv)); §9.5 (leads).
+
+### 10.8 Hygiene (round 2)
+
+ivory: `p1ref.py` smoke tests at (5, 3) and (7, 3) and the mutation test (each under a second, load 0.02), `tp.py` (under
+a second, load 0.07), all under `nice -n 19 ionice -c3`, `ulimit -v 1500000`, `timeout`. M4: busy count 0 read in a call
+of its own; run3 (`run3.sh`, `p1ref.py` sequentially), PID 13374, started 11:55:00 UTC (`date -u` in the starting call);
+marker `run3.done` read once at 11:56:25 UTC; `ps -p 13374` empty at 11:56:32 UTC. Round 1's run2 marker read once at
+11:51:55 UTC. No look at a running output in this round. Nothing under /tmp or /dev/shm; eventeo not used. Nothing of
+mine runs.

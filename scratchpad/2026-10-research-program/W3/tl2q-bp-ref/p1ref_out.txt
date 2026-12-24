@@ -1,0 +1,10 @@
+q=5 j=6: checks {'a': 9600000, 'b': 299904, 'c': 59904}; failures 0
+q=7 j=5: checks {'a': 4609920, 'b': 64000, 'c': 9120}; failures 0
+q=11 j=4: checks {'a': 1703680, 'b': 31920, 'c': 2880}; failures 0
+q=13 j=4: checks {'a': 3374592, 'b': 29280, 'c': 2240}; failures 0
+q=17 j=3: checks {'a': 221952, 'b': 3456, 'c': 192}; failures 0
+q=5 j=3: checks {'a': 4800, 'b': 288, 'c': 48, 'p2': 320}; failures 0; largest tail/bound 0.4978
+q=7 j=4: checks {'a': 263424, 'b': 4560, 'c': 640, 'p2': 1280}; failures 0; largest tail/bound 0.7734
+q=13 j=4: checks {'a': 3374592, 'b': 29280, 'c': 2240, 'p2': 1280}; failures 0; largest tail/bound 0.8574
+q=11 j=5: checks {'a': 46851200, 'b': 702720, 'c': 63840, 'p2': 3840}; failures 0; largest tail/bound 0.6310
+q=17 j=4: checks {'a': 10061824, 'b': 117888, 'c': 6912, 'p2': 1280}; failures 0; largest tail/bound 0.4544
