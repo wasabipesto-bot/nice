@@ -2,8 +2,26 @@
 
 ## State and next step
 
-(written 07:20 UTC) L5, L6, L7 DONE. Next: L3 (Y1 `cert_cross`, `R11Y1Cert`), model `R10X1Cert`/`R10X1Ft`.
-Nothing of mine runs on eventeo. Compile helper: `b3tools/c.sh <Module>` (scp + shared `compile.sh`).
+(written 07:33 UTC) L5, L6, L7, L3, L4 DONE. Next: L21 (M3 `mid_ineq`, `R11M3Mid`), then L22 (A1). Nothing of
+mine runs on eventeo. Compile helper: `b3tools/c.sh <Module>` (scp + shared `compile.sh`).
+
+## L4 (Y2 `gauss_gen`, `R11Y2Gauss`, 128 lines; check `R11CheckL4`): DONE
+
+- `g = gcd(m, |hX|)`, `A = hX/g`, `r = m/g`, `gcd(A, r) = 1` by `Nat.coprime_div_gcd_div_gcd`; `T ≤ r`: package
+  `Lumen.Fejer.lemmaC` after `l4_U_tent`; `r = 1`: `l4_U_eq`, `l4_U_one` (round 10's `x3_U_eq`, `x3_U_one` with the
+  quadratic phase as a hypothesis), `x3_DT`. Imports `R11Defs`, `R10X3Gauss`.
+- Compile 07:31:07 UTC, exit 0, 5.1 s, 6,572 MB (fourth attempt: lemma names). Check 07:32:25 UTC, exit 0;
+  `'F12S.R11.gauss_gen' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+- Helpers: `l4_U_tent`, `l4_U_eq`, `l4_U_one`.
+
+## L3 (Y1 `cert_cross`, `R11Y1Cert`, 181 lines; check `R11CheckL3`): DONE
+
+- The body is round 10's `cert1` proof verbatim with two substitutions (`CrossWin` for `Window.disjoint`,
+  `Ugen m F` for `Ucube m x`); uses `x1_*` of `R10X1Cert`/`R10X1Ft`. Imports `R11Defs`, `R10X1Cert` (deviation from
+  the leg table's `R10X1Ft`: `x1_norm_eX`, `x1_wsum` etc. live in `R10X1Cert`).
+- Compile 07:23:59 UTC, exit 0, 18.2 s, 6,600 MB. Check 07:27:42 UTC, exit 0;
+  `'F12S.R11.cert_cross' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+- Helper: `l3_norm_U`.
 
 ## L7 (M2 `cross_windows`, `R11M2Cross`, 234 lines; check `R11CheckL7`): DONE
 

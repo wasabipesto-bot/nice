@@ -1,10 +1,12 @@
 # Audit of the N4 Lean files (`Z12/n4-lean/N4/*.lean`) relative to the compiled outside package
 
 ## State and next step
-- 07:21 UTC (`date -u`): **audit complete.** Rebuild finished (ten compiles, all exit 0, 06:43:40–07:19:45Z); nothing
-  of mine runs on eventeo or ivory; hold file `~/research/keep-up.n4-audit` removed at 07:20Z. The builder's hold file
-  `~/research/keep-up.n4-lean` is still there (not mine; left for the director).
-- Next step (not mine unless resumed): phase 2, the second-kernel replay of §6, if the director decides.
+- 07:27 UTC (`date -u`): **audit complete, phase 2 included.** FINAL VERDICT: verified relative to the package build
+  accepted by `Z12/AUDIT-LEAN.md`; second kernel (nanoda) "Checked 59954 declarations with no errors" on the closure
+  of the 22 N4/N4Audit roots (§9). Nothing of mine runs on eventeo or ivory; hold file `~/research/keep-up.n4-audit`
+  removed (07:27Z). Left: `~/research/n4-audit/` (the export in `cmp/`, 501 MB, deletable at any time). The builder's
+  hold file `~/research/keep-up.n4-lean` is not mine and was left.
+- Next step: none.
 
 Labels: **[verified]** = checked by me, with how; **[read]** = read only; **[claim]** = the builder's or the package's
 claim, unchecked; **[judgement]** = mine. One auditor, alone, no subagents. Evidence: `Z12/audit-n4/` on ivory
@@ -290,7 +292,7 @@ The private lemma at fixed depth 1152: `inventory_start_rate` has the depth as a
 T = 1152 (`independent_bound_rate`, l. 114–115); that is the lemma the chain needs (§8.6 item "failed compile") [read;
 the compile of `exterior_rate` confirms the types fit].
 
-## 6. Phase 2 (not run): a second kernel
+## 6. Phase 2: the plan (run, see §9)
 
 Not run (the director's instruction: eventeo's memory is shared with other heavy jobs). What a replay needs, with the
 program's tools as recorded in `~/research/cmp/TOOLS.txt` (lean4export cd26dd8c, nanoda_lib 0.4.33 at 7aa17cf6, both
@@ -328,7 +330,7 @@ modules; a replay of the N4 closure re-checks those again unless the tool can st
    large bases only.
 5. **Only the family** b = 2^k, k ≥ 3, 4 ∤ k. Nothing for other bases, nothing for levels j ≥ 2.
 6. **One builder, one build before mine.** My rebuild (§3) is the second, on the same machine, the same toolchain and
-   the same package oleans; not an independent environment. No second kernel yet (§6).
+   the same package oleans; not an independent environment. Second kernel run in phase 2 (§9).
 7. **`mainTerm`, `swaps`, `profileCount`, `observedRatio`, `UniformCount` are the package's definitions, not the
    pinned text's.** I read them (§1) and they mean what the claim says; whether the conjecture's author would phrase
    "the predicted constant" through them is outside this audit. `niceList` and `conj1` are the pinned ones.
@@ -352,3 +354,26 @@ modules; a replay of the N4 closure re-checks those again unless the tool can st
   mine running on ivory or eventeo.
 - **Slips:** (1) the report's state block was overwritten once by a template write at about 06:54 and restored within a minute;
   (2) the two short python text splices on ivory were run without reading the load first.
+
+## 9. Phase 2: second kernel [verified]
+
+Run on the coordinator's order after the first hand-back. Driver `Z12/audit-n4/run-cmp.sh` (sha256 bb2fcecb…), eventeo
+PID 64540, started 07:22:46Z, end marker `ALL DONE 2026-12-24T07:26:36Z`; logs copied to `Z12/audit-n4/eventeo-logs/cmp/`.
+Tools read-only: lean4export cd26dd8c, nanoda_lib 0.4.33 at 7aa17cf6 (`~/research/cmp/TOOLS.txt`).
+- **Export** (under `flock ~/research/pr-lean.lock`, locked 07:24:22Z after a 1.5 min wait; 52 s; peak 7.0 GiB; cap
+  11 GiB, no swap): from module `N4Audit`, LEAN_PATH = leanpath : `~/research/nice1-audit/build` :
+  `~/research/n4-audit/build`; the dependency closure of 22 roots: `N4.exterior_estimate`, `N4.uniform_count`,
+  `N4.conj1_and_ratio`, `N4.count_rate`, `N4.exterior_rate`, `N4.exterior_rate_base`, `N4.actual_many` and the 15
+  `N4Audit` theorems of my check file (all typed statements, `mainTerm_pos`, `niceList_iff`), Mathlib and core
+  included. 524,796,537 bytes, 9,893,474 lines, sha256 538c58b2452950ba.
+- **nanoda** (outside the lock, nice 19, cap 1500 MB, no swap, 2 threads; 79.5 s, peak 608 MiB): permitted axioms
+  exactly {propext, Classical.choice, Quot.sound}, any other a hard error. Last line: **"Checked 59954 declarations
+  with no errors"**, exit 0. It printed the seven N4 theorems, my unfolded statements and `mainTerm_pos` with the
+  types of §1/§3 (proofs suppressed), the definitions `N4.etaR`, `ExteriorEstimate`, `UniformCount`, `conj1`, and
+  admitted only the three permitted axioms.
+- **What was replayed:** everything the 22 roots depend on, so every package declaration the N4 proofs use (the
+  kernel cannot accept a term naming a constant it was not given). This closes the gap of reservation 1 for the
+  package declarations outside the eleven roots of `AUDIT-LEAN.md` §8.
+- **Not replayed:** N4 declarations outside these closures (e.g. the `example`s of `N4.Check` and `N4.OfStrips`,
+  which are `example`s and leave no constant), and the package declarations that no root uses. The two kernels
+  (Lean's and nanoda) ran on the same machine from the same oleans.

@@ -99,6 +99,17 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   e^(0.065b) at D*; a proof must control max_c Σ_j γ_j β_j e_j(c)/C(b, j) over all count profiles, not term by term
   (`W2/P12-MOMENT.md`).
 
+- [P/J] **Conjecture 4 against Orthogonal Vectors on the pinned test (C4.4; nearest earlier item: C4.1).** These routes fail, for
+  these reasons (none says that no reduction exists): encoding through the forced digits with the window left to chance (the window
+  passes at a rate e^(−0.047·b) and replication reaches only a bounded dimension, Propositions Q, Q′); transplanting C4.1 (its window
+  identity needs short suffixes and sparse prefixes, and then the forced-digit or the window clause fails on every pair); smooth
+  prefixes (leading window digits only); lists that differ in few digits (one changed digit moves all window digits above it);
+  closed forms for the top digits (repeats between the digit lists of x² and x³); the residue condition (writing the instance
+  already costs more than N²). `W3/C4-REFUTE.md` §8.
+- [J] **The window query of conjecture 4's dense regime (C4.3 §5).** Classes on which the window is constant (C4.2's route) lose
+  every saving at window width 2s/3; linearisation in the upper half of the prefix, both halves free, counting by bilinear sums
+  instead of listing, and smooth rectangles each stop at the window digits, at a factor e^(Θ(b)). `W3/C4-PROVE.md` §5.
+
 ## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
 
 | attempt | outcome | record |

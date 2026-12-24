@@ -19,7 +19,7 @@ State at 2026-12-24 06:31 UTC: **the report is complete; nothing is pending and 
   join; Lemma W with its exhaustive check for b ≤ 34 and the window identity, Theorem W′, Propositions W″ and W‴;
   exhibits at b = 64, 80, 97, 98, 100, 120, 128), §5 (routes and why each stops), §6 (what a Lean builder could
   take), §7 (weakest steps, not covered).
-- **M4** (`justin@mayalaran`, folder `w3-c4a` in the lease folder that `W3/BRIEF.md` names): two runs of `count_small`. The first (bases 7 to 21, under a
+- **M4** (`<M4>`, folder `w3-c4a` in the lease folder that `W3/BRIEF.md` names): two runs of `count_small`. The first (bases 7 to 21, under a
   second) ran in the foreground of the call that compiled the program, at `nice -n 19`, at about 05:33:30 UTC
   (my call was issued at 05:33:26); it was not detached and its PID was not recorded; the busy count had been
   read (0) at 05:30:49. The second: PID 6227, started 2026-12-24 05:33:40 UTC (from `date -u` in the starting

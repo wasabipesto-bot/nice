@@ -1,0 +1,17 @@
+{
+  "export_file_path": "/home/claude/research/n4-audit/cmp/n4.ndjson",
+  "use_stdin": false,
+  "num_threads": 2,
+  "stack_size_bytes": 1073741824,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": ["N4.exterior_estimate", "N4.uniform_count", "N4.conj1_and_ratio", "N4.count_rate",
+    "N4.exterior_rate", "N4.exterior_rate_base", "N4.actual_many", "N4Audit.exterior_estimate_unfolded",
+    "N4Audit.uniform_count_elementary", "N4Audit.conj1_and_ratio_unfolded", "N4Audit.mainTerm_pos", "N4.etaR",
+    "Niceness.Audit.Joint.ExteriorEstimate", "Niceness.Audit.UniformCount", "Niceness.conj1"],
+  "pp_to_stdout": true,
+  "pp_options": {"proofs": false, "width": 120, "declar_sep": "\n\n"},
+  "print_success_message": true
+}

@@ -2,10 +2,22 @@
 
 ## State and next step
 
-- L0 DONE 06:36 UTC. L1 DONE 06:57 UTC. L16 DONE 07:00 UTC. Next: L17 (E2, `R11E2Rel`), against W1 as a
-  hypothesis until builder 1's L2 (`R11W1Tab`) is DONE.
+- L0 DONE 06:36 UTC. L1 DONE 06:57. L16 DONE 07:00. L17 DONE 07:27. Next: L12 (E5 `wallW`, `R11E5Wall`), then
+  L19 (E4; its imports E1, E2, E3 are all DONE).
 - Tools: `r11-work/b2tools/c.sh <Module>…` (scp to eventeo + `compile.sh`, filtered output);
   `b2tools/mkcheck.py <Leg> <Module> <name> [opens]` writes `R11Check<Leg>.lean` from the sketch statement.
+
+## L17 (E2 `rel_of_ineq`, `R11E2Rel`, ~790 lines; check `R11CheckL17`): DONE
+
+- Imports `R11W1Tab` (L2, DONE), `R10X4Sq` (`x4_DT_le_one`, `x4_DT_nonneg`). `l17_main` takes W1's frozen type
+  as hypothesis `l17_W1`; `rel_of_ineq := l17_main wtab_bound …`.
+- Route: some `D_j ≥ .049` (`.127 + 7.508·.049 < .5`) → `l17_near` (port of `e1_near`, `T ≥ 5·10⁵`) →
+  `QZ = 8Ph + t`, `Q ≤ 15`, `|t| ≤ 38` (`l17_rel`); then every `D_j ≤ β_j` (`l17_beta`: `10⁻⁸` at `Q ∤ j`;
+  `min(1, 72.3/(i²τ))` at `j = iQ`; the first term `D_T(±1/P) ≤ .741` via `sin(.3π) = cos(π/5)`,
+  `D_T(±2/P) ≤ .265` via `Real.cos_bound`); five rational sums by `decide +kernel` (`l17_numA`–`E`).
+  Rational constants used: 72.3 (text 8.52² = 72.59), .741 (text .741), .265 (text .265); none rounder.
+- Compile 07:19:59 UTC exit 0, 40.9 s, 6,856 MB. Check 07:27:38 exit 0, 4.7 s; axioms
+  `'F12S.R11.rel_of_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]`.
 
 ## L16 (E1 `end_ineq`, `R11E1Ineq`, 368 lines; check `R11CheckL16`): DONE
 

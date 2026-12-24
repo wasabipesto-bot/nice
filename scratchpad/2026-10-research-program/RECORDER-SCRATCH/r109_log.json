@@ -1,0 +1,71 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "(none)",
+  "new": "Z12.4, C4.3, C4.4 added above Z12.2",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 4,
+  "old": "has nice numbers, with no explicit threshold (the proof's is at least 2^120000);",
+  "new": "has nice numbers, with no explicit threshold (the proof's is at least 2^120000), and on that family the number of nice numbers is the model count up to a factor 1 + O(b^(−1/9)) (Z12.4, ours: Lean on top of the outside package, audited);",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 68,
+  "old": "(none)",
+  "new": "- **Ours, on top of the outside proof (Z12.4; Lean, audited by an independent rebuild and a second kernel):** for every large base b = 2^k (k ≥ 3, 4 ∤ k), |#nice(b) − M_b| ≤ 4000000000012·b^(−1/9)·M_b with M_b = |A_b|·(b − 1)·b!/b^b, the same for four times each level-one profile count, and m(m − 1)·Q₀/Q₁ → 4: a near miss is completed at the fair rate in the limit, where the conjecture asks for no less than a quarter of it. First limitations: no explicit threshold (at least 2^120000; the bound is below 1 only from about 2.6·10^113), and the proof files are not published here yet (they repeat text of the outside package, which states no licence; their hashes and the statements are).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 121,
+  "old": "### Conjecture 4: listing end-passing pairs\n\n- **Statement:** the pairs passing both ends and s middle cube digits can be listed in M^(2−δ) + Z operations.\n- **Status:** open; the payoff claimed for it does not follow (a judgement: arithmetic on the definition and a\n  conditional hardness reduction).\n",
+  "new": "### Conjecture 4: listing end-passing pairs\n\n- **Statement:** the pairs passing both ends and s middle cube digits can be listed in M^(2−δ) + Z operations.\n- **Status:** open; the payoff claimed for it does not follow (a judgement: arithmetic on the definition and a\n  conditional hardness reduction).\n- **Proved about the pinned statement, the proving side (C4.3; written, refereed once; not a proof of the conjecture):** the join test is four conditions of different kinds, and a per-suffix window query WQ at cost |A|^(1−δ₀) + output would give the pinned bound on every input with M ≥ b²·4^b; explicit families of valid lists have empty output while a pair-by-pair window test pays for every forced-compatible pair.\n- **Proved about the pinned statement, the refuting side (C4.4; written, refereed once; a negative result about our routes):** no reduction from Orthogonal Vectors was found; the window clause is where it fails; a pointwise reduction needs large rectangles on which every pair passes, and replication reaches only a bounded dimension.\n- **Where each side stops:** the window query WQ (C4.3) and the statement (Q) (C4.4): are there c > 0 and infinitely many bases with valid lists of at least 2^(b^c) entries each on which every pair passes?\n- **A judgement of the director:** the pinned statement asserts an algorithm. A refutation would be a lower bound for every program of the pinned machine; our routes give none. A conditional refutation through Orthogonal Vectors would have to work for every δ > 0; by C4.4 replication reaches only a bounded dimension, so it needs large rectangles on which every pair passes (statement (Q)), of which we found none. On the proving side every route we have loses a factor e^(Θ(b)) at the window digits. No further attack is running.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 284,
+  "old": "a nice number in every large base b = 2^k (k ≥ 3, 4 ∤ k), at 0.44 to 1.64 of the\n  model count, in Lean, audited here;",
+  "new": "a nice number in every large base b = 2^k (k ≥ 3, 4 ∤ k), at 0.44 to 1.64 of the\n  model count, in Lean, audited here; and, ours on top of it (Z12.4; Lean, audited), #nice(b) = (1 + O(b^(−1/9)))·M_b on that family;",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 289,
+  "old": "the rate\n  1 − o(1) (reduced to one named statement, `ExteriorEstimate`); an explicit threshold;",
+  "new": "an explicit threshold (for\n  the rate 1 − o(1), no longer open on the family, too);",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 440,
+  "old": "    with a shortened window an asymptotic M^(2−δ) algorithm exists (C4.2, δ = 1/16 and 1/40), with no saving at any\n    computable base and far dearer than the present join at base 64.",
+  "new": "    with a shortened window an asymptotic M^(2−δ) algorithm exists (C4.2, δ = 1/16 and 1/40), with no saving at any\n    computable base and far dearer than the present join at base 64. On the pinned statement (C4.3, C4.4; written, each refereed\n    once; neither a proof nor a refutation): the join test is four conditions; a per-suffix window query WQ at cost\n    |A|^(1−δ₀) + output would give the pinned bound on every input with M ≥ b²·4^b (the inputs with b^(k′/δ) < M < b²·4^b stay\n    uncovered); no reduction from Orthogonal Vectors was found, the window clause is where it fails, and replication reaches only\n    a bounded dimension. *The two open statements:* WQ, and (Q): are there c > 0 and infinitely many bases b with valid lists X, Y\n    of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses`? (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`.)",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 102,
+  "old": "## 2. Building a nice or nearly nice root instead of searching",
+  "new": "- [P/J] **Conjecture 4 against Orthogonal Vectors on the pinned test (C4.4; nearest earlier item: C4.1).** These routes fail, for\n  these reasons (none says that no reduction exists): encoding through the forced digits with the window left to chance (the window\n  passes at a rate e^(−0.047·b) and replication reaches only a bounded dimension, Propositions Q, Q′); transplanting C4.1 (its window\n  identity needs short suffixes and sparse prefixes, and then the forced-digit or the window clause fails on every pair); smooth\n  prefixes (leading window digits only); lists that differ in few digits (one changed digit moves all window digits above it);\n  closed forms for the top digits (repeats between the digit lists of x² and x³); the residue condition (writing the instance\n  already costs more than N²). `W3/C4-REFUTE.md` §8.\n- [J] **The window query of conjecture 4's dense regime (C4.3 §5).** Classes on which the window is constant (C4.2's route) lose\n  every saving at window width 2s/3; linearisation in the upper half of the prefix, both halves free, counting by bilinear sums\n  instead of listing, and smooth rectangles each stop at the window digits, at a factor e^(Θ(b)). `W3/C4-PROVE.md` §5.\n\n## 2. Building a nice or nearly nice root instead of searching",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "W3/C4-PROVE.md",
+  "line": 22,
+  "old": "`justin@mayalaran`",
+  "new": "`<M4>`",
+  "times": 1,
+  "mech": true
+ }
+]

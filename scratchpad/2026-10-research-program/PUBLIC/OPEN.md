@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-24 07:08 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-24 07:32 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -282,12 +282,12 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   sum, two words, block laws)"; Lean for MB.1 and MB.2 (`MB/`, `W2/P12-MOMENT.md`).
 - **(P13) Existence of a nice number past conjecture 3: settled elsewhere on the family 2^k; open for odd prime powers and other
   bases.** *Settled elsewhere (Z12.2, Z12.3):* a nice number in every large base b = 2^k (k ≥ 3, 4 ∤ k), at 0.44 to 1.64 of the
-  model count, in Lean, audited here; the threshold is not a number (at least 2^120000) and no nice number is exhibited (for
+  model count, in Lean, audited here; and, ours on top of it (Z12.4; Lean, audited), #nice(b) = (1 + O(b^(−1/9)))·M_b on that family; the threshold is not a number (at least 2^120000) and no nice number is exhibited (for
   4 | k there is nothing to prove: I_b = ∅). The outside proof proves neither H1 nor (Δ-H1_K); H1 and the line below are untouched
   as statements and superseded as the route to existence on the family; EX.3 below stays the only statement of our record for odd
   prime powers, conditional on H1 there. *Open now (`Z12/CONSEQUENCES.md` §3):* odd admissible prime powers ("yes in writing, with
-  work; not in Lean without a new base layer", a judgement); admissible bases that are not prime powers ("not as it stands"); the rate
-  1 − o(1) (reduced to one named statement, `ExteriorEstimate`); an explicit threshold; an explicit second nice number (none can be
+  work; not in Lean without a new base layer", a judgement); admissible bases that are not prime powers ("not as it stands"); an explicit threshold (also
+  for Z12.4's rate); an explicit second nice number (none can be
   written down in the range the proof covers). What follows is our line as it stood. *Target:* a nice number in every large admissible prime-power
   base, at the model rate. *Checked (one prover, one independent referee; EX.3):* a conditional theorem: if H1 below
   holds, then for every sufficiently large admissible prime power b, #nice ≥ (1 − o(1))·(b − 1)·b!/b^b·|A_b|, the uniform
@@ -438,7 +438,12 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   - 4: Hopcroft-hard for arbitrary lists; under the Orthogonal Vectors conjecture its relative with one fixed forbidden
     set has no M^(2−δ) algorithm (C4.1), so an algorithm must use the forced digits or the lists' structure. On dense lists
     with a shortened window an asymptotic M^(2−δ) algorithm exists (C4.2, δ = 1/16 and 1/40), with no saving at any
-    computable base and far dearer than the present join at base 64.
+    computable base and far dearer than the present join at base 64. On the pinned statement (C4.3, C4.4; written, each refereed
+    once; neither a proof nor a refutation): the join test is four conditions; a per-suffix window query WQ at cost
+    |A|^(1−δ₀) + output would give the pinned bound on every input with M ≥ b²·4^b (the inputs with b^(k′/δ) < M < b²·4^b stay
+    uncovered); no reduction from Orthogonal Vectors was found, the window clause is where it fails, and replication reaches only
+    a bounded dimension. *The two open statements:* WQ, and (Q): are there c > 0 and infinitely many bases b with valid lists X, Y
+    of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses`? (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`.)
 - **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for
   admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on
   b = 2ᵏ: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at

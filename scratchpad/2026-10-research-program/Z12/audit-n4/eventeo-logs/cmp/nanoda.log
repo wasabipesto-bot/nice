@@ -1,0 +1,222 @@
+nanoda start 2026-12-24T07:25:17Z
+theorem N4.exterior_estimate :
+  forall {p : Niceness.Audit.Joint.Params},
+  LT.lt (OfNat.ofNat 0) (Niceness.Audit.Joint.Params.η p) → LE.le (Niceness.Audit.Joint.Params.η p)
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 20)) →
+  Niceness.Audit.Joint.ExteriorEstimate p :=
+  _
+
+theorem N4.uniform_count : Niceness.Audit.UniformCount := _
+
+theorem N4.conj1_and_ratio :
+  And Niceness.conj1
+    (Filter.Tendsto Niceness.Audit.observedRatio (Min.min Filter.atTop (Filter.principal Niceness.powTwoFamily))
+      (nhds (OfNat.ofNat 4))) :=
+  _
+
+theorem N4.count_rate :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → Exists
+      (fun (ε : Real) =>
+      And (LT.lt (OfNat.ofNat 0) ε)
+        (And (LE.le (HMul.hMul (HPow.hPow ε (OfNat.ofNat 9)) (Nat.cast b)) (OfNat.ofNat 262144))
+          (And
+            (LE.le (abs (HSub.hSub (Nat.cast (List.length (Niceness.niceList b))) (Niceness.Audit.mainTerm b)))
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 1000000000003) ε) (Niceness.Audit.mainTerm b)))
+            (forall (p : Prod Nat Nat),
+            Membership.mem (Niceness.Audit.swaps b) p → LE.le
+              (abs
+                (HSub.hSub
+                  (HMul.hMul (OfNat.ofNat 4) (Nat.cast (Niceness.Audit.profileCount b (Prod.fst p) (Prod.snd p))))
+                  (Niceness.Audit.mainTerm b)))
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 1000000000003) ε) (Niceness.Audit.mainTerm b))))))) :=
+  _
+
+theorem N4.exterior_rate :
+  forall {b : Nat} {p : Niceness.Audit.Joint.Params},
+  LE.le (OfNat.ofNat 0) (Niceness.Audit.Joint.Params.η p) → LE.le (Niceness.Audit.Joint.Params.η p)
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 20)) →
+  Membership.mem Niceness.powTwoFamily b → (forall {s : Nat},
+  LE.le (OfNat.ofNat 120000) s → Eq b (HPow.hPow (OfNat.ofNat 2) s) → LE.le (OfNat.ofNat 3840)
+      (Niceness.Audit.Joint.guard p b) →
+  (forall (t : Niceness.Audit.Joint.Target b),
+  LE.le
+    (abs
+      (HSub.hSub (Finset.sum (Niceness.A b) (fun (n : Nat) => Niceness.Audit.Joint.assignments p b n t))
+        (Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b))))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 1000000000000) (N4.etaR s))
+      (Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b))))) :=
+  _
+
+theorem N4.exterior_rate_base :
+  forall {b : Nat} {p : Niceness.Audit.Joint.Params},
+  LE.le (OfNat.ofNat 0) (Niceness.Audit.Joint.Params.η p) → LE.le (Niceness.Audit.Joint.Params.η p)
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 20)) →
+  Membership.mem Niceness.powTwoFamily b → LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 120000)) b → LE.le
+      (OfNat.ofNat 3840) (Niceness.Audit.Joint.guard p b) →
+  (forall (t : Niceness.Audit.Joint.Target b),
+  Exists
+    (fun (ε : Real) =>
+    And (LT.lt (OfNat.ofNat 0) ε)
+      (And (LE.le (HMul.hMul (HPow.hPow ε (OfNat.ofNat 9)) (Nat.cast b)) (OfNat.ofNat 262144))
+        (LE.le
+          (abs
+            (HSub.hSub (Finset.sum (Niceness.A b) (fun (n : Nat) => Niceness.Audit.Joint.assignments p b n t))
+              (Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b))))
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 1000000000000) ε)
+            (Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b))))))) :=
+  _
+
+theorem N4.actual_many : Niceness.Audit.Circle.ActualMany := _
+
+theorem N4Audit.exterior_estimate_unfolded (p : Niceness.Audit.Joint.Params)
+  (hpos : LT.lt (OfNat.ofNat 0) (Niceness.Audit.Joint.Params.η p))
+  (hle : LE.le (Niceness.Audit.Joint.Params.η p) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 20))) :
+  forall (δ : Real),
+  LT.lt (OfNat.ofNat 0) δ → Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → And
+      (LE.le
+        (HMul.hMul (OfNat.ofNat 4)
+          (Nat.floor
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (Niceness.Audit.Joint.Params.η p)) (Nat.cast (Niceness.rootLen b)))))
+        b)
+      (forall (t : Option (Subtype (fun (p : Prod Nat Nat) => Membership.mem (Niceness.Audit.swaps b) p))),
+      LE.le
+        (abs
+          (HSub.hSub (Finset.sum (Niceness.A b) (fun (n : Nat) => Niceness.Audit.Joint.assignments p b n t))
+            (HMul.hMul (Nat.cast (Finset.card (Niceness.A b)))
+              (HDiv.hDiv
+                (Nat.cast
+                  (Nat.descFactorial b
+                    (HMul.hMul (OfNat.ofNat 4)
+                      (Nat.floor
+                        (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (Niceness.Audit.Joint.Params.η p))
+                          (Nat.cast (Niceness.rootLen b)))))))
+                (HPow.hPow (Nat.cast b)
+                  (HMul.hMul (OfNat.ofNat 4)
+                    (Nat.floor
+                      (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (Niceness.Audit.Joint.Params.η p))
+                        (Nat.cast (Niceness.rootLen b))))))))))
+        (HMul.hMul δ
+          (HMul.hMul (Nat.cast (Finset.card (Niceness.A b)))
+            (HDiv.hDiv
+              (Nat.cast
+                (Nat.descFactorial b
+                  (HMul.hMul (OfNat.ofNat 4)
+                    (Nat.floor
+                      (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (Niceness.Audit.Joint.Params.η p))
+                        (Nat.cast (Niceness.rootLen b)))))))
+              (HPow.hPow (Nat.cast b)
+                (HMul.hMul (OfNat.ofNat 4)
+                  (Nat.floor
+                    (HMul.hMul (HMul.hMul (OfNat.ofNat 3) (Niceness.Audit.Joint.Params.η p))
+                      (Nat.cast (Niceness.rootLen b))))))))))) :=
+  _
+
+theorem N4Audit.uniform_count_elementary :
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → And
+      (LE.le
+        (abs
+          (HSub.hSub (Nat.cast (List.length (Niceness.niceList b)))
+            (HMul.hMul (Nat.cast (Finset.card (Niceness.A b)))
+              (HDiv.hDiv (HMul.hMul (HSub.hSub (Nat.cast b) (OfNat.ofNat 1)) (Nat.cast (Nat.factorial b)))
+                (HPow.hPow (Nat.cast b) b)))))
+        (HMul.hMul ε
+          (HMul.hMul (Nat.cast (Finset.card (Niceness.A b)))
+            (HDiv.hDiv (HMul.hMul (HSub.hSub (Nat.cast b) (OfNat.ofNat 1)) (Nat.cast (Nat.factorial b)))
+              (HPow.hPow (Nat.cast b) b)))))
+      (forall (q : Prod Nat Nat),
+      Membership.mem (Finset.offDiag (Finset.range (HDiv.hDiv b (OfNat.ofNat 2)))) q → LE.le
+        (abs
+          (HSub.hSub (HMul.hMul (OfNat.ofNat 4) (Nat.cast (Niceness.Audit.profileCount b (Prod.fst q) (Prod.snd q))))
+            (HMul.hMul (Nat.cast (Finset.card (Niceness.A b)))
+              (HDiv.hDiv (HMul.hMul (HSub.hSub (Nat.cast b) (OfNat.ofNat 1)) (Nat.cast (Nat.factorial b)))
+                (HPow.hPow (Nat.cast b) b)))))
+        (HMul.hMul ε
+          (HMul.hMul (Nat.cast (Finset.card (Niceness.A b)))
+            (HDiv.hDiv (HMul.hMul (HSub.hSub (Nat.cast b) (OfNat.ofNat 1)) (Nat.cast (Nat.factorial b)))
+              (HPow.hPow (Nat.cast b) b)))))) :=
+  _
+
+theorem N4Audit.conj1_and_ratio_unfolded :
+  And
+    (Exists
+      (fun (B : Nat) =>
+      forall (b : Nat),
+      Membership.mem Niceness.powTwoFamily b → LE.le B b → LE.le
+        (Niceness.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 1))
+        (HMul.hMul (HMul.hMul (HDiv.hDiv b (OfNat.ofNat 2)) (HSub.hSub (HDiv.hDiv b (OfNat.ofNat 2)) (OfNat.ofNat 1)))
+          (Niceness.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 0)))))
+    (Filter.Tendsto
+      (fun (b : Nat) =>
+      HDiv.hDiv
+        (HMul.hMul (Nat.cast (Finset.card (Niceness.Audit.swaps b)))
+          (Nat.cast (Niceness.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 0))))
+        (Nat.cast (Niceness.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 1))))
+      (Min.min Filter.atTop (Filter.principal Niceness.powTwoFamily)) (nhds (OfNat.ofNat 4))) :=
+  _
+
+theorem N4Audit.mainTerm_pos :
+  forall {b : Nat},
+  Membership.mem Niceness.powTwoFamily b → LE.le (OfNat.ofNat 512) b → LT.lt (OfNat.ofNat 0)
+    (Niceness.Audit.mainTerm b) :=
+  _
+
+def N4.etaR (r : Nat) : Real :=
+  HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (OfNat.ofNat 2) (HSub.hSub (HDiv.hDiv r (OfNat.ofNat 9)) (OfNat.ofNat 1)))
+
+def Niceness.Audit.Joint.ExteriorEstimate (p : Niceness.Audit.Joint.Params) : Sort 0 :=
+  forall (δ : Real),
+  LT.lt (OfNat.ofNat 0) δ → Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → And (LE.le (Niceness.Audit.Joint.exteriorSize p b) b)
+      (forall (t : Niceness.Audit.Joint.Target b),
+      LE.le
+        (abs
+          (HSub.hSub (Finset.sum (Niceness.A b) (fun (n : Nat) => Niceness.Audit.Joint.assignments p b n t))
+            (Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b))))
+        (HMul.hMul δ (Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)))))
+
+def Niceness.Audit.UniformCount :
+  Sort 0 :=
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → And
+      (LE.le (abs (HSub.hSub (Nat.cast (List.length (Niceness.niceList b))) (Niceness.Audit.mainTerm b)))
+        (HMul.hMul ε (Niceness.Audit.mainTerm b)))
+      (forall (p : Prod Nat Nat),
+      Membership.mem (Niceness.Audit.swaps b) p → LE.le
+        (abs
+          (HSub.hSub (HMul.hMul (OfNat.ofNat 4) (Nat.cast (Niceness.Audit.profileCount b (Prod.fst p) (Prod.snd p))))
+            (Niceness.Audit.mainTerm b))) (HMul.hMul ε (Niceness.Audit.mainTerm b))))
+
+def Niceness.conj1 :
+  Sort 0 :=
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → LE.le
+      (Niceness.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 1))
+      (HMul.hMul (HMul.hMul (HDiv.hDiv b (OfNat.ofNat 2)) (HSub.hSub (HDiv.hDiv b (OfNat.ofNat 2)) (OfNat.ofNat 1)))
+        (Niceness.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 0))))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 59954 declarations with no errors
+MEASURE wall_s=79.5 peak_rss_MiB=608 user_s=145.0 sys_s=0.5 exit=0
+nanoda exit 0 end 2026-12-24T07:26:36Z
