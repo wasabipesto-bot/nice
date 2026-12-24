@@ -43,7 +43,10 @@ def cube_label(m, x, k):
 
 # ---------------------------------------------------------------- A: arc_hit
 def sq_params(P, ys, es):
-    """(c1, rho, sigma) of the statement, from the general square formulas (e4_sqgen_hi / e4_sqgen_lo)."""
+    """(c1, rho, sigma) of the statement = (arcC, arcRho, arcSig) of R11Defs.lean, verbatim: arcB = B (high) or
+    -B - 1 (low) with B = ys^2 / (2P) (natural division), c1 = arcB / 4 and rho = arcB % 4 (floor division and
+    non-negative remainder, as Lean's integer / and % by 4), sigma = N - ys^2 % N (high) or ys^2 % N (low).
+    From the general square formulas (e4_sqgen_hi / e4_sqgen_lo)."""
     N = 2 * P
     Bq, s1 = divmod(ys * ys, N)          # x^2 = 4 ys^2 = B m + s, m = 4N, s = 4 s1, B = floor(ys^2/N)
     if es == 1:                          # high: N_a = (B + a s) mod m, indicator m <= N_a + s

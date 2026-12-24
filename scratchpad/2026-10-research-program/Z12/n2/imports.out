@@ -1,0 +1,58 @@
+gen39 modules: 39; archive modules: 452; names in both: []
+directly imported by archive files: 15
+  AuxDense	1142 lines	<- UpperPair UpperWindow
+  AuxDistribution	1327 lines	<- Particle UpperScale
+  AuxIteration	1260 lines	<- ManyLinear ProgressionOuter
+  AuxLegalDense	151 lines	<- MiddleDirect
+  AuxLinearWords	1946 lines	<- BucketExact BucketFreeze BucketKernel UpperSlopeSelect
+  AuxSelection	1106 lines	<- UpperLayoutScale
+  AuxShiftLaws	1133 lines	<- ManyPicks ProgressionLaw ProgressionLocal
+  AuxSlopes	1677 lines	<- ProgressionMode UpperSlopeAux
+  AuxWindowRemoval	299 lines	<- ParticleEdge
+  LowBand	598 lines	<- LowHeadInit
+  LowCurve	2283 lines	<- LowBag
+  LowFourier	2146 lines	<- LowMix
+  Tariff	574 lines	<- ClearDyadic
+  TariffBase	171 lines	<- WeylMasks
+  WeylLinear	39 lines	<- WeylRecurrence WeylShift
+in the import closure: 39; lines 60785
+  AuxAvoidance	359	imports: AuxComparison
+  AuxCarries	723	imports: AuxInclusion
+  AuxCentered	546	imports: AuxDense
+  AuxComparison	1525	imports: AuxVertical
+  AuxCube	1626	imports: AuxIntercept
+  AuxDense	1142	imports: AuxSlopes
+  AuxDistribution	1327	imports: AuxLinearWords
+  AuxEntropy	1217	imports: AuxGuardPhases
+  AuxFourCorners	1502	imports: AuxMiddle
+  AuxGuardPhases	2067	imports: AuxParameters
+  AuxInclusion	1307	imports: AuxSpectrum
+  AuxIntercept	2478	imports: AuxSquare
+  AuxIteration	1260	imports: AuxWindowRemoval
+  AuxLegalDense	151	imports: AuxSelection
+  AuxLinearWords	1946	imports: AuxUntwisted
+  AuxMiddle	1324	imports: AuxWindows
+  AuxNice3	13754	imports: 
+  AuxParameters	190	imports: AuxNice3
+  AuxReserved	1830	imports: AuxAvoidance
+  AuxSelection	1106	imports: AuxCentered
+  AuxShear	2314	imports: AuxSpatial
+  AuxShiftLaws	1133	imports: AuxIteration
+  AuxSlopes	1677	imports: AuxShiftLaws
+  AuxSpatial	1227	imports: AuxFourCorners
+  AuxSpectrum	772	imports: AuxReserved
+  AuxSquare	1907	imports: AuxEntropy
+  AuxUntwisted	1361	imports: AuxShear
+  AuxVertical	1501	imports: AuxWeyl
+  AuxWeyl	1820	imports: AuxCube
+  AuxWindowRemoval	299	imports: AuxDistribution
+  AuxWindows	1056	imports: AuxCarries
+  LowArithmetic	429	imports: 
+  LowBand	598	imports: LowHead
+  LowCurve	2283	imports: LowFourier
+  LowFourier	2146	imports: LowArithmetic
+  LowHead	2098	imports: 
+  Tariff	574	imports: TariffBase
+  TariffBase	171	imports: LowCurve
+  WeylLinear	39	imports: LowCurve
+outside the closure: 0; lines 0

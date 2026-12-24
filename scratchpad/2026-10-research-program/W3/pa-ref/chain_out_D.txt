@@ -1,0 +1,24 @@
+
+== Part D: (S5), section 5.3, Proposition 5.1
+delta=0.30: r*=10 d'=34 rho2'=24 g0=51 D0=8749 D2=9259 ; (delta/2)(r*-2)=1.2 >= 1+delta/2=1.15: True ; delta r* = 3 >= 2: True
+   error exponents: 2r*-rho2' = -4, 3r*-d' = -4 (text: -4, -4)
+   clause rho2' <= rho2 of (S5) FAILS for q = 1..6 (rho2 = 2q+10 there, rho2' = 24), for every b
+   (S5) with the clause repaired, Theta_1 deep (kappa_rec+4 >= D2) and inside top_0, Sigma_0 <= 4.4/b, final <= 5/b:
+   threshold log2 b ~ 1089.57 (ln b = 755.236; delta^3 ln b = 20.39); b*Pr-bound there = 4.12; holds at 1.1x, 2x, 10x: True
+delta=0.2: r*=13 d'=43 rho2'=30 g0=63 D0=11062 D2=11881 ; (delta/2)(r*-2)=1.1 >= 1+delta/2=1.1: True ; delta r* = 2.6 >= 2: True
+   error exponents: 2r*-rho2' = -4, 3r*-d' = -4 (text: -4, -4)
+   clause rho2' <= rho2 of (S5) FAILS for q = 1..9 (rho2 = 2q+10 there, rho2' = 30), for every b
+   (S5) with the clause repaired, Theta_1 deep (kappa_rec+4 >= D2) and inside top_0, Sigma_0 <= 4.4/b, final <= 5/b:
+   threshold log2 b ~ 2110.31 (ln b = 1462.76; delta^3 ln b = 11.7); b*Pr-bound there = 4.12; holds at 1.1x, 2x, 10x: True
+delta=0.1: r*=23 d'=73 rho2'=50 g0=103 D0=18772 D2=21141 ; (delta/2)(r*-2)=1.05 >= 1+delta/2=1.05: True ; delta r* = 2.3 >= 2: True
+   error exponents: 2r*-rho2' = -4, 3r*-d' = -4 (text: -4, -4)
+   clause rho2' <= rho2 of (S5) FAILS for q = 1..19 (rho2 = 2q+10 there, rho2' = 50), for every b
+   (S5) with the clause repaired, Theta_1 deep (kappa_rec+4 >= D2) and inside top_0, Sigma_0 <= 4.4/b, final <= 5/b:
+   threshold log2 b ~ 7657.18 (ln b = 5307.55; delta^3 ln b = 5.308); b*Pr-bound there = 4.12; holds at 1.1x, 2x, 10x: True
+delta=0.05: r*=43 d'=133 rho2'=90 g0=183 D0=34192 D2=42061 ; (delta/2)(r*-2)=1.025 >= 1+delta/2=1.025: True ; delta r* = 2.15 >= 2: True
+   error exponents: 2r*-rho2' = -4, 3r*-d' = -4 (text: -4, -4)
+   clause rho2' <= rho2 of (S5) FAILS for q = 1..39 (rho2 = 2q+10 there, rho2' = 90), for every b
+   (S5) with the clause repaired, Theta_1 deep (kappa_rec+4 >= D2) and inside top_0, Sigma_0 <= 4.4/b, final <= 5/b:
+   threshold log2 b ~ 30812.5 (ln b = 21357.6; delta^3 ln b = 2.67); b*Pr-bound there = 4.12; holds at 1.1x, 2x, 10x: True
+5.3 main term at the limits of (S5): 1.03*4*e^0.01*(e^0.01 + 0.01/(1-0.01)^2) = 4.24569 (text: <= 4.3); 5/0.9 = 5.5556 (text: < 6)
+Proposition 5.1: limit of [K F c T0 + 2 b^-4 + (q/R_b)(1+7 eps)]/eps = 1.01 + 1 = 2.01 (text: <= 3)

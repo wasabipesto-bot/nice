@@ -340,3 +340,11 @@ answer to the question is in my reply of that hour and in `PLAN-2026-12-13.md`.
 
 - The user, in chat, about 03:45 UTC, verbatim: "Continue on without budget until you hit the limit, try to balance both meters so that they both hit the limit around the same time if possible. I will hit the reset in the morning." So: until the user's reset (the morning of 2026-12-24, US Eastern) there is no budget ceiling and no notice at 95 %; new lines are started as long as the plan allows calls; because the Fable meter is the lower one (about 60 % against about 80 % to 90 % for all models), NEW subagents run on Fable (`model: "fable"`) from now on, whatever their role; agents already alive are resumed on the model they have; the rule "no Fable subagents from 90 %" is suspended until the reset. Everything else stands: Opus 5.6 is not used; a model's safeguards that stop an agent are not worked around; ten counted agents at work, at most seven builders at once on eventeo; the ivory rules. After the reset: the defaults again (75 % all models, Fable ceiling 80 %, no Fable subagents from 70 %, six agents, Opus by default) unless the user says otherwise.
 
+### 2026-12-24, about 05:42 UTC (in chat, read during the daily cycle): the reset is used
+
+> I've used the week budget reset. Please let the running agents finish and continue work as you see fit. The halved usage cost is still in effect and the weekly reset is still on Sunday as usual.
+
+Applied at 05:42 UTC: `TOOLS/usage_calibration.json` (block `manual_reset` at 05:36 UTC, the defaults 75 % / 80 % / 70 %,
+the window to Sunday 2026-12-27 14:00 UTC, the half-rate window unchanged); the running agents finish; new work as
+the routine's amendment of this minute says.
+

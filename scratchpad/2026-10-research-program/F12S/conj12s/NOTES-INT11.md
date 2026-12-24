@@ -3,7 +3,7 @@
 Started 2026-12-24 00:44:36 UTC (`date -u` on ivory, first call of the round). Brief: `F12S/BRIEF-INT11.md`. Pattern:
 `NOTES-INT10.md`. No existing `.lean` file of the package edited except `CheckAll.lean`; no copied file edited;
 nothing written on ivory outside `F12S/conj12s/`; nothing pushed; nothing under `/tmp` or `/dev/shm` on ivory.
-STATUS OF THIS FILE: preparation (§§1–6), the full build of record (§§7–8) written; round 10 (stage 16) in §9 (incremental, running at the time of writing).
+STATUS OF THIS FILE: complete for this round (§§1–11); written last at Thu Dec 24 05:45:14 AM UTC 2026 (`date -u`).
 
 ## 1. Name-clash check (before copying)
 
@@ -251,7 +251,7 @@ real start. **Second run (of record): started 2026-12-24 02:38:42 UTC from an em
 - **File list with hashes:** `int-tools/MANIFEST-INT11.tsv` (one row per module of `build-all.sh`'s `MODS`, in that
   order: module, source path, full sha256, exit, UTC times, wall, peak RSS, lane, and which log holds the compile:
   `build-all.log` = the from-empty run of record of 905 modules, `build-incr.log` = the stage-16 increment); written by
-  `int-tools/manifest_int11.py` after the increment (see §11 for its hash). Every shipped file (sources, hash lists,
+  `int-tools/manifest_int11.py` after the increment, sha256 `76f57ea2aaa96030d64fe0011d702fd800ec212508e8cd60d94e7a2ade2b82a8`. Every shipped file (sources, hash lists,
   generators, scripts): `int-tools/ship11.list` with `int-tools/ivory-src11.sha256`. Per directory: `R6/`, `R7/`,
   `R8S/`, `R8N/`, `R9/`, `R10/`, `Lumen/`, `Generated/` `SHA256SUMS` (origin of each copy in the comment above it);
   stage files `int-tools/stages11.sha256` (with the drafts' hashes).
@@ -281,3 +281,28 @@ real start. **Second run (of record): started 2026-12-24 02:38:42 UTC from an em
   942-module tree (the increment compiled only the 38 new or changed modules on top of the run of record: by the
   director's order, the from-empty build of the final tree is the integration auditor's); autoImplicit-off elaboration
   of the stage files (they contain no new statement: field blocks are copied, the maps are projections).
+
+## 11. Result of stage 16 and final state (Thu Dec 24 05:45:14 AM UTC 2026, `date -u`)
+
+- Increment `build-incr.log` (copied back to the package, sha256 `9615db4e…`): `build-all.sh end
+  2026-12-24T05:32:51Z status 0`; 904 modules up to date, **38 of 38 compiled exit 0** (the 36 of `R10/`,
+  `F12S.Remaining16`, `CheckAll`), one compile at a time, no sorry, no error; sources unchanged after the run.
+- Axiom check: 16 of 16 logs OK; `CheckAll` **151 lines: 145 exactly the three, 3 a proper subset
+  (`rows69_survData`, `h9_rs9` `[propext]`; `F12S.R9.l6_cover` `[propext, Quot.sound]`), 3 none**. The two `Field32`
+  link `example`s (`R.c12_32 : F12S.R10.Field32`, `{ R with c12_32 := F12S.R10.c12_32_R10 }`) elaborate.
+  `#check`: `conj12_of_remaining16 : Remaining16 → Niceness.conj12`, `R10.c12_32_R10 : R10.Field32`; the axioms of
+  `conj12_of_remaining16`, both maps, `c12_32_R10`, `field32_of_ends`, `even_ends`, `odd_ends`: exactly the three.
+  Output in `int-tools/int11-evidence/CheckAll-int11-final.log`.
+- **Final theorem: `F12S.conj12_of_remaining16 : F12S.Remaining16 → Niceness.conj12`, from 15 hypotheses:** `c12_1 c12_9
+  c12_44 c12_15E c12_16 c12_34 c12_13 c12_64 c12_65o c12_67 c12_68 c12_41 c12_35 c12_40 c12_39` = `Remaining11`'s 20
+  minus `c12_69`, `c12_55s`, `c12_62`, `c12_32` (proved in Lean) and `c12_63i` (derived from `c12_67`, `c12_68`, which
+  stay). A Lean check of the assembly from these hypotheses, not a Lean proof of conjecture 12.
+- Manifest of the final tree: `int-tools/MANIFEST-INT11.tsv`, 942 rows (904 from `build-all.log`, 38 from
+  `build-incr.log`), all exit 0, sha256 `76f57ea2aaa96030d64fe0011d702fd800ec212508e8cd60d94e7a2ade2b82a8`.
+- `README.md` regenerated to the current state only (`int-tools/gen_readme12.py`, status text in `int-tools/status11.txt`;
+  sha256 `ab82074165d0558e…`; INT10's kept as `int-tools/README.md.prev11`).
+- `~/research/keep-up.int11` removed 05:44:58 UTC after checking that no process of mine runs on eventeo (build PIDs
+  166429/166453, 9293/9318, 33143/33166 gone); nothing of mine runs on ivory. Left on eventeo: `~/research/f12s-int11/`
+  (the built tree), `~/research/f12s-int11-prep/`, `~/research/f12s-int11-dry/`, `~/research/f12s-int11-gen/`.
+- Rule notes: the slip of §9 (a backgrounded `&&` chain; nothing ran); on ivory a few sub-second text scripts were run
+  without the `nice`/`ulimit` wrapper (string patches of my own scripts); everything else as the rules say.

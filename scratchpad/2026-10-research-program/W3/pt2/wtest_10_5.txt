@@ -1,0 +1,9 @@
+T 1 6
+T 2 36
+T 3 126
+T 4 147
+T 5 22
+even nodes: 141 tested, 367 comparisons cnt[n] <= D_n, 0 violations, 146 equalities
+capped nodes: 31 tested, 98 comparisons 2^n cap[n] <= D_n, 0 violations, 33 equalities
+unit nodes of depth >= 2: 193 tested, 486 comparisons cnt[n] <= W_n, 0 violations, 229 equalities
+unit nodes of depth 1 (not covered by the lemma): 3, 15 comparisons, 0 above W_n

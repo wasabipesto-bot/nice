@@ -240,11 +240,15 @@ disjunction. I read the following consumers and checked by hand that the inequal
 | `PairedLayoutF.Scale.factor_eq` | len(n²) + 2L + step ≤ b | as the line above: holds |
 | `WeylMasked.mask_sizes` | 2L ≤ len(n²) + 2, 3L ≤ len(n³) + 2, len(n²) ≤ 2L, len(n³) ≤ 3L | equalities: holds |
 | `SparseAll.all_lengths`, `LowComplete.same_lengths` | both lengths are the same for all n ∈ A_b | Lemma 2.2: holds |
+| `MixConstants.exterior_small` | b ≤ 10·width₂, b ≤ 10·width₃ from 1000·(4·guard + …) ≤ b | 5L ≤ 10(2L − 2g) iff 4g ≤ 3L: holds |
+| `SparseAll.bridge_at` | 2·guard ≤ both lengths, 2ℓ ≤ length − 2·guard (lower bounds on the lengths), and the trivial `a + m + a ≤ b` for `AssembleCut.apply_rows` | lengths larger: holds |
+| `LowComplete.class_estimate` | the six hypotheses of the regenerated `build_band`: `t ≤ 2L`, `2L ≤ t + 1`, `u ≤ 3L`, `3L ≤ u + 2`, `3(t − 1) < 2u`, `2(u − 1) < 3t` | t = 2L, u = 3L: 6L − 3 < 6L and 6L − 2 < 6L: holds |
+| `PairedLayoutChoice.Scale.locate` | uses the bands only through `place_lt` | holds |
 
-Not read by me for this point: the bodies of `MixConstants.exterior_small` (no length enters its statement),
-`SparseAll.bridge_at`, `LowComplete.class_estimate` (it passes the lengths to `build_band` of the regenerated
-layer, whose hypotheses `t ≤ 2L`, `2L ≤ t + 1`, `u ≤ 3L`, `3L ≤ u + 2`, `3(t − 1) < 2u`, `2(u − 1) < 3t` are
-satisfied by case 4: t = 2L, u = 3L), `PairedLayoutChoice.Scale.locate`. [J] They are of the same kind.
+These are all 16 places where `legal_bands` is called (10 files; the grep has 18 lines, the other two are its
+declaration and a `#print axioms` line) [C, grep `legal_bands`]. So for p = 5 the change is:
+state `legal_bands` as the four-way disjunction of Lemma 2.2 and rerun each of these `omega` steps; the table says
+each goal is true in the new case [P for the inequalities as I read them; the reading of the Lean goals is mine].
 The regenerated layer's own band object (`LegalBand`, fields `s₂ ≤ 2L`, `2L ≤ s₂ + 1`, `s₃ ≤ 3L`, `3L ≤ s₃ + 2`)
 already admits case 4 [L].
 
@@ -445,7 +449,22 @@ implied by the package's exponent condition. The consumers of `active_count` ins
 `dyadic_transfer_bound`, `low_pair_bound`) are stated with moduli `2^e`, `2^k`; the rest of that module (Parseval
 on (ℤ/B)², the line projection, the quadratic and linear exponential sums, the gcd sums, the Fejér majorants) is
 stated for general moduli B, P [L, by the statements; proofs not read]. The outside paper states the bound in
-this form (root count ≤ √(12/q), `Z3/READING-PAPER.md` §3: verified by hand there, with equality at p = 3).
+this form (proportion of roots ≤ √(12/q); `Z3/READING-PAPER.md` §3 checked it exhaustively for q = p^t ≤ 128,
+p ≤ 7: largest N/√(12q) = 0.577; my own check below finds the same number).
+
+**Checks of §2 by exhaustion [C]** (`n2/check.py`, output `n2/check.out`; a few seconds, exact integers except
+the alphabet sum). Lemma 2.3: the class r = (b − 3)/2 for all 4,999 bases b ≡ 1 (mod 4), 5 ≤ b ≤ 19,997: no
+failure; for b ≡ 3 (mod 4), b ≤ 399, no class exists. Lemma 2.6: |S|/(cos(π/20)·b) on a grid of 4,001 values of
+x ∈ [1/(10b), 1/2] for 64 bases (2 ≤ b ≤ 59 and 61, 97, 125, 243, 343, 1001): maximum 1.000000, attained at b = 2,
+x = 1/20, where the lemma is an equality. Lemma 2.7: 344 cases (16 bases b = p^a ≤ 729 with p ∈ {3, 5, 7, 11, 13,
+17, 29, 37}, depths k up to 6 for b = 3 and down to 1 for the largest, 8 forbidden sets each): largest
+q·failures/(b^k·C(k, m)) = 0.667, no violation; the three first-digit counts on 18 bases (among them 3⁶, 5⁴, 7³,
+11², 13², 17², 101): no regular x₀ with x₀² ≡ x₀³, the square fibre reaches 2p^(j−1) and the cube fibre reaches
+3p^(2j−2) (both bounds are attained). Lemma 2.9: all 40,040 pairs (u, v) not both divisible by p modulo 3, 9, 27,
+81, 5, 25, 125, 7, 49, 11, 121, 13, 17, 19: no violation; largest N found against the stated bound: 3/6, 6/6,
+9/18, 18/18, 2/2, 5/10, 10/10, 2/2, 7/14, 2/2, 11/22 (the bound is attained for even t at p = 3 and odd t at
+p ≥ 5 and is not sharp otherwise); largest N/√(12·p^t) = 0.577. These checks cover small cases only; the proofs
+above are what is claimed.
 
 ### 2.9 Sizes: `s` as a ruler (kind c1) [J]
 
@@ -520,3 +539,77 @@ Compared with the package (`IntegralSparse.sparse_matrix`, `IntegralMatrix.entry
 package: by the common size |J|) and that the bound |J| is replaced by S = 2D − 1. The modules after the net
 (`IntegralProducts`, `IntegralFunctional`, `Contour`, `Dual`, `Energy`) take the cover as a hypothesis and name
 neither the family nor evenness (§1.3, §1.4) [L].
+
+## 3. The regenerated conjecture-3 layer: which statements need an odd analogue, and what the paper supplies
+
+The paper is `2026-11-external/zeolite-nice3-1223/paper/Conjecture_3.md` (1,615 lines; its Theorem 1 is stated for
+every admissible prime power) [L]. Our reading of it is `Z3/READING-PAPER.md`; the column "our reading" below
+quotes the verdict table of its §3 and adds nothing to it.
+
+### 3.1 What a text reading can decide about "needs", and what it cannot [C]
+
+- **Imports decide nothing.** `n2/imports.py` (output `n2/imports.out`): 15 of the 39 modules are imported directly
+  by archive files (`AuxDense` ← `UpperPair`, `UpperWindow`; `AuxDistribution` ← `Particle`, `UpperScale`;
+  `AuxIteration` ← `ManyLinear`, `ProgressionOuter`; `AuxLegalDense` ← `MiddleDirect`; `AuxLinearWords` ←
+  `BucketExact`, `BucketFreeze`, `BucketKernel`, `UpperSlopeSelect`; `AuxSelection` ← `UpperLayoutScale`;
+  `AuxShiftLaws` ← `ManyPicks`, `ProgressionLaw`, `ProgressionLocal`; `AuxSlopes` ← `ProgressionMode`,
+  `UpperSlopeAux`; `AuxWindowRemoval` ← `ParticleEdge`; `LowBand` ← `LowHeadInit`; `LowCurve` ← `LowBag`;
+  `LowFourier` ← `LowMix`; `Tariff` ← `ClearDyadic`; `TariffBase` ← `WeylMasks`; `WeylLinear` ← `WeylRecurrence`,
+  `WeylShift`). The 31 `Aux*` modules form ONE linear import chain: `AuxNice3` → `AuxParameters` →
+  `AuxGuardPhases` → `AuxEntropy` → `AuxSquare` → `AuxIntercept` → `AuxCube` → `AuxWeyl` → `AuxVertical` →
+  `AuxComparison` → `AuxAvoidance` → `AuxReserved` → `AuxSpectrum` → `AuxInclusion` → `AuxCarries` → `AuxWindows` →
+  `AuxMiddle` → `AuxFourCorners` → `AuxSpatial` → `AuxShear` → `AuxUntwisted` → `AuxLinearWords` →
+  `AuxDistribution` → `AuxWindowRemoval` → `AuxIteration` → `AuxShiftLaws` → `AuxSlopes` → `AuxDense` →
+  `AuxCentered` → `AuxSelection` → `AuxLegalDense`; the other eight form `LowArithmetic` → `LowFourier` →
+  `LowCurve` → {`TariffBase` → `Tariff`, `WeylLinear`} and `LowHead` → `LowBand`. So all 39 modules are in the
+  import closure of the archive.
+- **Names.** The archive opens the layer's namespaces (`open … AuxNiceness.C3 AuxNiceness.C3.Cost …`) and uses
+  short names. `n2/interface.py`: 847 declarations of the layer have a short name that occurs as a word in an
+  archive file; for 360 of them the archive declares the same short name itself (ambiguous). Names of the lower
+  modules that the archive really uses (checked by reading the lines): `triangleY`, `jumpsY`, `extendY`, `countY`
+  (`AuxSpatial`), `blurX`, `capX`, `weight_series` (`AuxFourCorners`), `wordW` (`AuxWindows`), `low_quadratic`
+  (`AuxWeyl`), `remove_weight`, `complex_blocks` (`AuxSquare`): general tools, none with a hypothesis on b.
+- **Text reach** (`n2/reach.py`, output `n2/reach.tsv`): from the 487 declarations of the layer whose short name
+  (four letters or more) occurs in the archive and is not declared there, following every short-name occurrence
+  inside the layer that the import order allows: 2,528 of 4,042 declarations are reached. This is an
+  OVER-estimate where names are generic words (`kept`, `tested`, `positive`, `carry`, `support`, `entropy`, `mask`,
+  `tail` are seeds in `AuxGuardPhases` and `AuxEntropy`), and it has blind spots in the other direction: a lemma
+  used only through a `simp` set, an instance, or a notation is not seen. With these limits: NOT reached at all are
+  the modules `AuxAvoidance`, `AuxComparison`, `AuxReserved`, `AuxUntwisted`; reached in 1 to 10 declarations only
+  (definitions, no 2-specific statement except `drop_shift`) are `AuxVertical` (1: `drop_shift`), `AuxWindows` (1:
+  `wordW`), `AuxInclusion` (3: `energyLimitZ`, `biasZ`, `familyZ`), `AuxShear` (10), `AuxSpectrum` (10), `AuxCube`
+  (9), `AuxSpatial` (6). Of the 2-specific statements of the lower modules the scan does NOT reach `cancel_two`,
+  the block copy of `AuxInclusion` (`unitsZ`, `baseZ`, `prefixZ`, `stepZ`, `lowZ`, `budgetZ`), `divisor_rate`,
+  `loss_dichotomy`, `legalAI`, `exponentialAI`; it DOES reach (possibly only through generic words)
+  `AuxParameters` : `mod_five`, `parameter_room`, `power_classes`, `allowed_nonempty`, `canonical_estimates`;
+  `AuxGuardPhases` : `guard_bounds`, `power_phase`, `phase_decay`; `AuxEntropy` : `combined`; `AuxSquare` :
+  `separated`. None of these ten names occurs in an archive file [C, grep].
+- **What would decide it.** The list of constants of the layer in the dependency closure of the archive's final
+  theorem, read off the compiled environment (our audit compiled the archive on eventeo). I did not run it (no
+  Lean for this assignment). Until then the rows D7 to D10 below are "undetermined", not "needed".
+
+### 3.2 Table D: the statements that need an odd analogue [L for the statements; kinds as in Table C]
+
+The assignment of modules to sections of the paper is by the names in the modules (`section13AF`, `section14AF`,
+`sectionTenAA`, the suffix letters) and by content of the statements read: [J].
+
+| # | Statements of the layer (module) | Named from the archive in | Kind | Odd analogue | Paper | Our reading |
+|---|---|---|---|---|---|---|
+| D1 | `dyadic_split`, `units_separate`, `step_cost`, `regular_cost` (`LowArithmetic`) | `LowStart` | c2, c3, c4 | the whole chain up to `low_failures` is replaced by Lemma 2.7 [P] (no scale q with q³ ∣ b exists for b = p, p²) | §3 "Collisions at fixed depth", for b = p^e: failure O_T(b^(−1/2)) | proved (by hand; the coincidence rule exhaustively) |
+| D2 | `dyadic_three` (`LowArithmetic`; used there at lines 66 and 75, in the regular-root lemmas of D1) | `UpperSlopeDelta` : `Retained.no_small` | c2 | Lemma 2.8 (c) [P]; the archive's own use is Lemma 2.8 (h) [P] | inside the layer: §3 "Collisions at fixed depth", as D1; the archive's use in `Retained.no_small` belongs to the package's own upper estimate, for which I identified no counterpart in the paper | as D1 |
+| D3 | `low_pair_bound`, `rate_step` (`LowFourier`), resting on `mode_block`, `primitive_modes`, `mode_reduction`, `active_count`, `dyadic_divisors` | `LowMix` | c3, c5, c1a | `active_count`: Corollary 2.9′ [P]; τ(p^e) = e + 1; the eight statements from `mode_energy` to `low_pair_bound` (`mode_energy`, `low_grid_mixing`, `uniform_energy`, `actual_mixing`, `weighted_mixing`, `reduced_low_mixing`, `dyadic_transfer_bound`, `low_pair_bound`, each with the hypothesis `2a + 1 ≤ k`) are stated with moduli 2^e, 2^k and must be restated with p^e, p^κ (X² ≤ K in place of 2a + 1 ≤ k); their proofs were not read, so "the same proof" is NOT claimed | §3 "Offset comparison", "From offsets to surviving lists"; §4 estimate (4): states the prime-power case, "includes the primes 2 and 3" | proved, read line by line; root lemma and (4) also exhaustively for q ≤ 128 |
+| D4 | `leading_transfer` (`LowHead`); `root_cap`, `span_bounds`, `ready`, `build_band` (`LowBand`) | `LowHeadInit`, `LowComplete` | c1b (`8192 ≤ s`, `120000 ≤ s`, `18 ≤ s`, `24d ≤ s(L − d − 2)`, `bandBlock`), c1a | no arithmetic of the prime 2: `LowHead`, `LowCurve` contain no `prime_two`, `Even`, `Odd`, `% 2`, `2 ∣`, `Coprime` [C, grep]; the statements must be restated with a size parameter (§2.9); `build_band` already takes all four bands (§2.2). Not restated here | §2 ("requires no prime or prime-power hypothesis"), §4 | §2 and the rest of §4: not checked line by line |
+| D5 | `boundAL`, `projected_boundAL` (`Tariff`) | `TierMass` | c1b: only `b ≤ 2^s` is used (`he.le` at line 439 of `Tariff.lean`, the one place where `he` is opened; `tone_boundAL`, `projected_boundAL` pass it on); `priceAL s = 30(s + 1)` | take s = ⌈log₂ b⌉: then b ≤ 2^s < 2b and the hypothesis `priceAL s^(4k) ≤ b` is the same condition up to the value of s; `TariffBase`, `Tariff`, `WeylLinear` contain no arithmetic of 2 [C, grep] | §16, §17 | proved, read line by line |
+| D6 | `denseAH` (`AuxDense`) with `BaseAG` (`AuxSlopes`), `baseAI` (`AuxSelection`), `final_savingAH` (`AuxCentered`) | `MiddleDirect`, `MiddleSelected` | c2 (`dw : ∃ e, W = 2^e`, `BaseAG.dy : ∃ k, R = 2^k`), c1b (`36 ≤ R`, `256 ≤ b`) | the arithmetic of the scales is Lemma 2.8 [P]; the statements in which `dy`, `dw` are opened (text reach: `ratiosAH`, `integratedAH`, `possible_blockAH`, `DataAH` in `AuxDense`; `no_smallAC`, `BoxAC`, `ScaleAC.box`, `slope_seriesAC` in `AuxDistribution`; `BaseAG` and 11 lemmas in `AuxSlopes`; `drop_shift` in `AuxVertical`) were read only in the samples named in the State section; not restated one by one | §§10–15 (stated for prime powers; valuations at §12 §3 and §15 §2) | the two p-specific steps proved by hand; the rest NOT checked |
+| D7 | `allowed_nonempty`, `mod_five`, `power_classes`, `parameter_room`, `canonical_estimates` (`AuxParameters`) | not named; text reach only | c6, c1b | Lemmas 2.1 to 2.3 [P] (witness (b − 3)/2; the classes of b mod 5 with the fourth band) | §1 | proved (band table exhaustively for b ≤ 200) |
+| D8 | `guard_bounds`, `power_phase`, `phase_decay` (`AuxGuardPhases`), `combined` (`AuxEntropy`) | not named; text reach only | c1b, c7 (`Coprime`) | sizes; denominators coprime to p (Lemma 2.5); not analysed | §5 | not checked line by line |
+| D9 | `separated`, `cancel_two` (`AuxSquare`) | not named; `cancel_two` not reached | c7 | Lemma 2.8 (g) [P] | §6 §1 "Removing small denominators" | not checked line by line |
+| D10 | `unitsZ`, `baseZ`, `prefixZ`, `stepZ`, `lowZ`, `budgetZ` (`AuxInclusion`); `divisor_rate`; `loss_dichotomy`; modules `AuxAvoidance`, `AuxComparison`, `AuxReserved`, `AuxUntwisted` | not named; not reached | c4 (q⁶ ∣ b), c5, c2 | if needed after all: the method of Lemma 2.7 (valuations instead of a scale) is the candidate for the block copy [J]; Lemma 2.8 (e); τ(p^e) = e + 1 | §8 §4; §6, §8; §7 §5, §10 §4 | §7 §5 proved by hand for general p; the others not checked |
+
+Reading of the table. For odd p the Lean layer proves nothing (it is b = 2^s only); what stands behind each row
+is the paper's text. The paper invokes the prime-power hypothesis explicitly at its lines 166, 182 (§3), 218
+(§4), 1380 (§15 §2), 1569 (§17) and says of §2 that it needs none [L]. Of the rows that are certainly needed (D1
+to D6), the paper's text was verified line by line by our reading for D1, D2, D3, D5 and for the two p-specific
+steps of D6; it was NOT verified for D4 (the paper's §2 and the transfers of §4) and for the bulk of D6 (§§10–15).
+"For odd prime powers they rest on the written text alone" (`Z3/READING-PAPER.md` §3, last paragraph) [J of that
+reading, which I share].

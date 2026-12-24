@@ -1,0 +1,7 @@
+Lemma 2.3: b = 5, 9, ..., 20001 (b = 1 mod 4): 4999 bases, failures 0
+            b = 3 mod 4, b <= 399: bases with a solvable class 0 (expected 0)
+Lemma 2.6: max |S|/(cos(pi/20) b) on a grid of x in [1/(10b), 1/2], 64 bases: 1.000000 (<= 1 expected)
+Lemma 2.7: 344 cases (b = p^a, depth k, forbidden set F), max q*failures/(b^k*C(k,m)) = 0.6667 (<= 1 expected)
+            first digit, 18 bases: regular collisions x^2 = x^3: 0 (0 expected); max square-fibre/(2p^(j-1)) = 1.000, max cube-fibre/(3p^(2j-2)) = 1.000 (<= 1 expected)
+Lemma 2.9: 40040 primitive pairs (u, v) mod p^t; violations of the stated bound: 0; max N/sqrt(12 p^t) = 0.5774 (<= 1 expected)
+            modulus:largest N found/stated bound  3:3/6 9:6/6 27:9/18 81:18/18 5:2/2 25:5/10 125:10/10 7:2/2 49:7/14 11:2/2 121:11/22 13:2/2 17:2/2 19:2/2

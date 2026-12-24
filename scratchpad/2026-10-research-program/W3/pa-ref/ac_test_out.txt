@@ -1,0 +1,49 @@
+---- X = 128 (trivial cost at delta=0.1: 6.0)
+F1 planted, one denominator        tested   174 | delta>=0.1:  161, max c_joint 170.18, max c_sep 170.18, max Q   16 | 0.05<=delta<0.1:   13, max c_joint 1.12
+      worst: delta=0.996 c_joint=170.18 Q=2 c_sep=170.18 q0=4 pert=0.3
+      worst: delta=0.982 c_joint=38.87 Q=2 c_sep=38.87 q0=2 pert=0.3
+      worst: delta=0.965 c_joint=19.61 Q=2 c_sep=19.61 q0=2 pert=0.3
+F2 planted, three denominators     tested   467 | delta>=0.1:  377, max c_joint 189.83, max c_sep 189.83, max Q  132 | 0.05<=delta<0.1:   90, max c_joint 1.98
+      worst: delta=0.991 c_joint=189.83 Q=6 c_sep=189.83 q=(12,2,6) lcm=12 pert=2.0
+      worst: delta=0.988 c_joint=87.81 Q=3 c_sep=87.81 q=(3,2,3) lcm=6 pert=0.5
+      worst: delta=0.985 c_joint=71.89 Q=3 c_sep=71.89 q=(3,1,9) lcm=9 pert=0.5
+F3 random reals: 3000 tested, max delta 0.252 (sqrt(1/X) = 0.088)
+F3 random reals (delta>=0.05)      tested  2211 | delta>=0.1:  833, max c_joint 5.66, max c_sep 5.13, max Q 3035 | 0.05<=delta<0.1: 1378, max c_joint 3.42
+      worst: delta=0.252 c_joint=5.66 Q=456 c_sep=4.93 random
+      worst: delta=0.252 c_joint=5.62 Q=2309 c_sep=5.13 random
+      worst: delta=0.246 c_joint=5.38 Q=1902 c_sep=5.03 random
+F4 local maxima (full range)       tested    54 | delta>=0.1:   46, max c_joint 5.47, max c_sep 5.15, max Q 2450 | 0.05<=delta<0.1:    8, max c_joint 3.19
+      worst: delta=0.240 c_joint=5.47 Q=2450 c_sep=4.32 climb from random
+      worst: delta=0.240 c_joint=5.18 Q=1612 c_sep=4.70 climb from random
+      worst: delta=0.252 c_joint=5.18 Q=1148 c_sep=5.15 climb from random
+F5 sub-intervals                   tested   201 | delta>=0.1:  163, max c_joint 4.13, max c_sep 4.09, max Q 2103 | 0.05<=delta<0.1:   38, max c_joint 3.26
+      worst: delta=0.174 c_joint=4.13 Q=314 c_sep=3.99 sub[4,108) climb
+      worst: delta=0.541 c_joint=4.09 Q=9 c_sep=4.09 sub[22,123) q0=9
+      worst: delta=0.146 c_joint=4.06 Q=177 c_sep=3.48 sub[2,127) climb
+   elapsed 7.4 s
+---- X = 256 (trivial cost at delta=0.1: 6.9)
+F1 planted, one denominator        tested   186 | delta>=0.1:  167, max c_joint 25.58, max c_sep 25.58, max Q   16 | 0.05<=delta<0.1:   19, max c_joint 1.28
+      worst: delta=0.973 c_joint=25.58 Q=2 c_sep=25.58 q0=2 pert=1.0
+      worst: delta=0.968 c_joint=21.50 Q=2 c_sep=21.50 q0=4 pert=1.0
+      worst: delta=0.963 c_joint=18.51 Q=2 c_sep=18.51 q0=2 pert=1.0
+F2 planted, three denominators     tested   368 | delta>=0.1:  337, max c_joint 16.83, max c_sep 13.59, max Q   99 | 0.05<=delta<0.1:   31, max c_joint 1.84
+      worst: delta=0.842 c_joint=16.83 Q=18 c_sep=12.79 q=(8,8,9) lcm=72 pert=2.0
+      worst: delta=0.950 c_joint=13.59 Q=2 c_sep=13.59 q=(3,2,2) lcm=6 pert=0.5
+      worst: delta=0.844 c_joint=12.93 Q=9 c_sep=12.93 q=(3,3,9) lcm=9 pert=0.0
+F3 random reals: 3000 tested, max delta 0.184 (sqrt(1/X) = 0.062)
+F3 random reals (delta>=0.05)      tested  1637 | delta>=0.1:  262, max c_joint 5.27, max c_sep 4.81, max Q 4096 | 0.05<=delta<0.1: 1375, max c_joint 4.05
+      worst: delta=0.184 c_joint=5.27 Q=1995 c_sep=4.81 random
+      worst: delta=0.160 c_joint=4.98 Q=1867 c_sep=4.26 random
+      worst: delta=0.143 c_joint=4.91 Q=2827 c_sep=4.08 random
+F4 local maxima (full range)       tested    26 | delta>=0.1:   15, max c_joint 4.90, max c_sep 4.22, max Q 3972 | 0.05<=delta<0.1:   11, max c_joint 4.05
+      worst: delta=0.146 c_joint=4.90 Q=1327 c_sep=4.13 climb from random
+      worst: delta=0.142 c_joint=4.53 Q=3337 c_sep=4.22 climb from random
+      worst: delta=0.127 c_joint=4.44 Q=536 c_sep=3.93 climb from random
+F5 sub-intervals                   tested   208 | delta>=0.1:  168, max c_joint 3.75, max c_sep 3.75, max Q  342 | 0.05<=delta<0.1:   40, max c_joint 3.92
+      worst: delta=0.107 c_joint=3.75 Q=342 c_sep=3.44 sub[1,183) climb
+      worst: delta=0.541 c_joint=3.75 Q=10 c_sep=3.75 sub[11,202) q0=10
+      worst: delta=0.387 c_joint=3.51 Q=28 c_sep=2.05 sub[6,237) q=(6,8,7)
+   elapsed 13.5 s
+
+TOTAL phases with delta >= 0.1: 2529 ; with c_joint > 4: 413 ; max c_joint 189.83 ; max (c_joint - c_sep) 4.04
+VERDICT (rule fixed before the run): FAIL

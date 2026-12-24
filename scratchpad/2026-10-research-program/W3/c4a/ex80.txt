@@ -1,0 +1,12 @@
+b=80 L=16 s=8 e=0 h=4 g=4  |R_b|=2  n_lo/b^L=0.232079 n_hi/b^L=1.000000
+digits a whose whole prefix range lies in the length interval: 5..79 (75 values)
+a=42  prefix range: 351235 multiples of b^h
+family: x0=1215624806400000 step=b^4 I=173559 ; y0=20219447 J=89274 ; k=0 ; y0^2/B=0.2437
+Lemma W check (corners + 20000 random pairs of X x Y): 0 violations
+sublists: X' = 671 prefixes (class 36 mod 79, D without repeat; 2197 scanned), Y' = 207 suffixes (class 42, E without repeat; 1130 scanned)
+pairs of X' x Y': 138897 ; with (i),(ii),(iii) [leaf pairs of the tree join]: Q = 4946 (share 0.0356)
+pinned evaluation on 4946 of them: in A_b 4946, forcedDigits Nodup 4946, JoinPasses true 0
+all-compatible sublists found: |X''| = 4, |Y''| = 3 (every pair in A_b with forcedDigits Nodup: True, masks: True); JoinPasses true on 0 of 12 pairs
+X'' = [1217224171520000, 1218207866880000, 1218240225280000, 1218942402560000]
+Y'' = [20222304, 20232890, 20296090]
+seconds: 2.0

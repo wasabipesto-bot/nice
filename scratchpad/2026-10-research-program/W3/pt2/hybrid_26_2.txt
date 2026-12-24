@@ -1,0 +1,14 @@
+# b=26 q=13 J=2; columns: k, B_k/(T_1 P_k) as a decimal, unit part, class parts, B_k <= T_1 P_k (decided exactly); after the bar the same with the unit part bounded by W (theta = that part / the Lemma 2 part)
+1 exact T_k=22 ratio=1.000000 ok
+2 exact T_k=477 ratio=0.903409 ok
+3 ratio=0.944043 unit=0.464015 classes<J=0.240014 capped=0.240014 ok | with W: ratio=0.927514 unit=0.447486 theta=0.964378 ok
+4 ratio=0.964773 unit=0.464015 classes<J=0.250379 capped=0.250379 ok | with W: ratio=0.938662 unit=0.437905 theta=0.943729 ok
+5 ratio=0.996086 unit=0.464015 classes<J=0.266035 capped=0.266035 ok | with W: ratio=0.961236 unit=0.429165 theta=0.924895 ok
+6 ratio=1.011727 unit=0.464015 classes<J=0.266035 capped=0.281676 FAIL | with W: ratio=0.968771 unit=0.421059 theta=0.907426 ok
+7 ratio=1.034091 unit=0.464015 classes<J=0.266035 capped=0.304040 FAIL | with W: ratio=0.983691 unit=0.413615 theta=0.891383 ok
+8 ratio=1.046382 unit=0.464015 classes<J=0.266035 capped=0.316331 FAIL | with W: ratio=0.989237 unit=0.406870 theta=0.876847 ok
+9 ratio=1.064495 unit=0.464015 classes<J=0.266035 capped=0.334444 FAIL | with W: ratio=1.001544 unit=0.401064 theta=0.864333 FAIL
+10 ratio=1.075977 unit=0.464015 classes<J=0.266035 capped=0.345927 FAIL | with W: ratio=1.008782 unit=0.396820 theta=0.855187 FAIL
+11 ratio=1.094899 unit=0.464015 classes<J=0.266035 capped=0.364848 FAIL | with W: ratio=1.025796 unit=0.394912 theta=0.851076 FAIL
+12 ratio=1.111112 unit=0.464015 classes<J=0.266035 capped=0.381061 FAIL | with W: ratio=1.041068 unit=0.393971 theta=0.849048 FAIL
+13 ratio=1.155707 unit=0.464015 classes<J=0.266035 capped=0.425657 FAIL | with W: ratio=0.966926 unit=0.275234 theta=0.593158 ok

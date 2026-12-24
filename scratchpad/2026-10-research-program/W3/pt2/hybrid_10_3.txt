@@ -1,0 +1,6 @@
+# b=10 q=5 J=3; columns: k, B_k/(T_1 P_k) as a decimal, unit part, class parts, B_k <= T_1 P_k (decided exactly); after the bar the same with the unit part bounded by W (theta = that part / the Lemma 2 part)
+1 exact T_k=6 ratio=1.000000 ok
+2 exact T_k=36 ratio=0.750000 ok
+3 exact T_k=126 ratio=0.437500 ok
+4 ratio=0.493056 unit=0.243056 classes<J=0.196181 capped=0.053819 ok | with W: ratio=0.464410 unit=0.214410 theta=0.882143 ok
+5 ratio=0.618056 unit=0.243056 classes<J=0.282986 capped=0.092014 ok | with W: ratio=0.531684 unit=0.156684 theta=0.644643 ok

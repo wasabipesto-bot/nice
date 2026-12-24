@@ -1,0 +1,7 @@
+d 1 (q, t) (1, 17) side 1 : k0 with collisions 40 of 40; classes tested 70 ; longest all-match arc / P 0.9830 on 229 consecutive samples; PASS (text: > .29: yes)
+d 1 (q, t) (1, 17) side -1 : k0 with collisions 40 of 40; classes tested 71 ; longest all-match arc / P 1.0000 on 200 consecutive samples; PASS (text: > .29: yes)
+d 8 (q, t) (4, 68) side 1 : k0 with collisions 28 of 40; classes tested 27 ; longest all-match arc / P 0.9728 on 226 consecutive samples; PASS (text: > .29: yes)
+d 8 (q, t) (4, 68) side -1 : k0 with collisions 19 of 40; classes tested 19 ; longest all-match arc / P 0.9448 on 235 consecutive samples; PASS (text: > .29: yes)
+d 9 (q, t) (5, 3) side 1 : k0 with collisions 11 of 40; classes tested 11 ; longest all-match arc / P 0.1959 on 48 consecutive samples; PASS (text: > .29: no)
+d 9 (q, t) (5, 3) side -1 : k0 with collisions 10 of 40; classes tested 9 ; longest all-match arc / P 0.4677 on 114 consecutive samples; PASS (text: > .29: yes)
+ALL PASS

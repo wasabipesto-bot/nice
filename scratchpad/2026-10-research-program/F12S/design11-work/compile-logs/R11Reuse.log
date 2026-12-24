@@ -1,0 +1,362 @@
+F12S.Next.c12_0_holds : ∀ (b n u v a c : ℕ),
+  3 ≤ b →
+    1 ≤ u →
+      1 ≤ v →
+        a ≠ c →
+          a ≠ 0 →
+            a < b →
+              c < b →
+                b.digits n = List.replicate v c ++ List.replicate u a →
+                  Niceness.Nice b n → u + v = F12S.Lw b ∧ F12S.JGe b c v ∧ F12S.KGe b a u
+@Lumen.Address.high : ∀ {m x E : ℕ},
+  2 ≤ m → 1 ≤ x → x < m → 8 ≤ E → F12S.KGe (m + 1) x E → Lumen.Address.Window m x E 1 1 2 (↑E - 5)
+@Lumen.Address.low : ∀ {m x E : ℕ},
+  2 ≤ m → 1 ≤ x → x < m → F12S.JGe (m + 1) x E → Lumen.Address.Window m x E (-1) 3 (-↑E) (-1)
+@Lumen.Address.Window.inj : ∀ {m x E : ℕ} {ε A lo hi : ℤ},
+  Lumen.Address.Window m x E ε A lo hi →
+    ∀ (a a' : ℤ),
+      A ≤ a →
+        a ≤ A + ↑E - 5 →
+          A ≤ a' → a' ≤ A + ↑E - 5 → Lumen.Address.square m x ε a = Lumen.Address.square m x ε a' → a = a'
+@Lumen.Address.lemmaA : ∀ {m x : ℕ},
+  0 < m →
+    ∀ (ε a j : ℤ) (F t : ℝ),
+      ↑m ∣ a * ↑x ^ 2 - ↑(F12S.gN m x) * j →
+        F - ↑ε * ↑x ^ 2 / ↑m = t + ↑(F12S.gN m x) * ↑j →
+          -Lumen.Address.shifted m x ε F ≤ t →
+            t < 1 - Lumen.Address.shifted m x ε F →
+              1 / (↑m + 1) ≤ Lumen.Address.shifted m x ε F →
+                Lumen.Address.shifted m x ε F < 1 - 1 / (↑m + 1) →
+                  Lumen.Address.digit m (F / ↑m) = Lumen.Address.square m x ε a
+@Lumen.Address.cube_eq : ∀ {m : ℕ},
+  0 < m → ∀ (x : ℕ) (k : ℤ), Lumen.Address.digit m (Lumen.Address.phase m x k / ↑m) = F12S.C70.lab (↑m) (↑x ^ 3) k
+@Lumen.Address.square_high : ∀ {m : ℕ},
+  0 < m → ∀ (x a : ℕ), ↑(F12S.fracDig (m + 1) (x ^ 2) ((m + 1 - 1) ^ 2) (a + 1)) = Lumen.Address.square m x 1 ↑a
+@Lumen.Address.square_low : ∀ {m x v y k : ℕ},
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        y < (m + 1) ^ v →
+          ↑(m + 1) ^ v ∣ ↑y * (↑(m + 1) - 1) ^ 2 - ↑x ^ 2 →
+            2 ≤ k → k < v → ↑(Niceness.dig (m + 1) y k) = Lumen.Address.square m x (-1) ↑(k + 1)
+@F12S.Next.C0.sq_key : ∀ {b n L v a c j : ℕ},
+  3 ≤ b →
+    a ≠ 0 →
+      a < b - 1 →
+        c < b →
+          v ≤ L →
+            (↑b - 1) * ↑n = ↑a * ↑b ^ L - ((↑a - ↑c) * ↑b ^ v + ↑c) →
+              v + j + 3 ≤ L → n ^ 2 / b ^ (2 * L - j) = b ^ j * a ^ 2 / (b - 1) ^ 2
+@F12S.Next.C0.cu_key : ∀ {b n L v a c j : ℕ},
+  3 ≤ b →
+    a ≠ 0 →
+      a < b - 1 →
+        c < b →
+          v ≤ L →
+            (↑b - 1) * ↑n = ↑a * ↑b ^ L - ((↑a - ↑c) * ↑b ^ v + ↑c) →
+              v + j + 4 ≤ L → n ^ 3 / b ^ (3 * L - j) = b ^ j * a ^ 3 / (b - 1) ^ 3
+@F12S.Next.C0.word_inj : ∀ {b n : ℕ},
+  2 ≤ b →
+    Niceness.Nice b n →
+      (∀ (i j : ℕ),
+          i < Niceness.len b (n ^ 2) →
+            j < Niceness.len b (n ^ 2) → Niceness.dig b (n ^ 2) i = Niceness.dig b (n ^ 2) j → i = j) ∧
+        (∀ (i j : ℕ),
+            i < Niceness.len b (n ^ 3) →
+              j < Niceness.len b (n ^ 3) → Niceness.dig b (n ^ 3) i = Niceness.dig b (n ^ 3) j → i = j) ∧
+          ∀ (i j : ℕ),
+            i < Niceness.len b (n ^ 2) →
+              j < Niceness.len b (n ^ 3) → Niceness.dig b (n ^ 2) i ≠ Niceness.dig b (n ^ 3) j
+@F12S.Next.C0.two_run_eq : ∀ {b n u v a c : ℕ},
+  b.digits n = List.replicate v c ++ List.replicate u a → (↑b - 1) * ↑n = ↑a * ↑b ^ (u + v) - ((↑a - ↑c) * ↑b ^ v + ↑c)
+@F12S.R8.S.mid_cube_digit : ∀ {m n u v a c : ℕ},
+  8 ≤ m →
+    (m + 1).digits n = List.replicate v c ++ List.replicate u a →
+      1 ≤ a →
+        a < m →
+          1 ≤ c →
+            c < m →
+              ∀ {kn : ℕ},
+                v + 4 ≤ kn →
+                  kn + 1 ≤ v + min u v →
+                    ¬↑m ∣ ∑ f ∈ Finset.range (3 * (u + v) + 1) with v < f, F12S.R8.S.cubeCoef a c u v f →
+                      Lumen.Address.digit m (F12S.R8.S.Fmid m a c u v ↑kn / ↑m) = ↑(Niceness.dig (m + 1) (n ^ 3) kn)
+@F12S.R8.S.middle_runs : ∀ {m n u v a c : ℕ},
+  16000000 ≤ m →
+    (m + 1).digits n = List.replicate v c ++ List.replicate u a →
+      Niceness.Nice (m + 1) n →
+        a ≠ c →
+          1 ≤ a →
+            a < m →
+              1 ≤ c →
+                c < m →
+                  ∀ {E : ℕ},
+                    8 ≤ E →
+                      E ≤ u →
+                        E ≤ v →
+                          ¬↑m ∣ ∑ f ∈ Finset.range (3 * (u + v) + 1) with v < f, F12S.R8.S.cubeCoef a c u v f →
+                            F12S.R8.S.CrossWin m a E 1 1 (F12S.R8.S.Fmid m a c u v) (↑v + 4) (↑v + ↑(min u v) - 1)
+@F12S.R8.S.mid_floor : ∀ {m N3 kn : ℕ},
+  1 ≤ m →
+    ∀ {H R X PL : ℤ},
+      ↑m ^ 3 * ↑N3 = (↑m + 1) ^ (kn + 1) * H + PL →
+        |PL| < (↑m + 1) ^ kn →
+          ↑m ^ 3 ∣ H - R → ↑m ∣ R - X → ¬↑m ∣ X → ↑(N3 / (m + 1) ^ kn % (m + 1)) = (↑m + 1) * (R % ↑m ^ 3) / ↑m ^ 3
+F12S.R8.S.mid_pow_cube : ∀ (m : ℤ) (t : ℕ), (m + 1) ^ t ≡ 1 + m * ↑t + m ^ 2 * (↑t * (↑t - 1) / 2) [ZMOD m ^ 3]
+@F12S.R8.S.pair_X_eq : ∀ {a c u v : ℕ},
+  1 ≤ min u v →
+    ∑ f ∈ Finset.range (3 * (u + v) + 1) with v < f, F12S.R8.S.cubeCoef a c u v f = 3 * ↑a * ↑c ^ 2 - 2 * ↑c ^ 3
+F12S.R8.S.pair_Fmid_quad : ∀ (m a c u v : ℕ) (k : ℤ),
+  F12S.R8.S.Fmid m a c u v k =
+    ↑(∑ f ∈ Finset.range (3 * (u + v) + 1) with v < f, F12S.R8.S.cubeCoef a c u v f) * (↑k * (↑k - 1) / 2) +
+        (-↑(∑ f ∈ Finset.range (3 * (u + v) + 1) with v < f, F12S.R8.S.cubeCoef a c u v f) / ↑m -
+            ∑ f ∈ Finset.range (3 * (u + v) + 1) with v < f, ↑(F12S.R8.S.cubeCoef a c u v f) * (↑f - 2)) *
+          ↑k +
+      (↑(∑ f ∈ Finset.range (3 * (u + v) + 1) with v < f, F12S.R8.S.cubeCoef a c u v f) / ↑m ^ 2 +
+          (↑(∑ f ∈ Finset.range (3 * (u + v) + 1) with v < f, ↑f * F12S.R8.S.cubeCoef a c u v f) -
+              ↑(∑ f ∈ Finset.range (3 * (u + v) + 1) with v < f, F12S.R8.S.cubeCoef a c u v f)) /
+            ↑m +
+        ∑ f ∈ Finset.range (3 * (u + v) + 1) with v < f, ↑(F12S.R8.S.cubeCoef a c u v f) * ((↑f - 1) * (↑f - 2) / 2))
+F12S.R8.S.not_KGe_top : ∀ (m u : ℕ), 1 ≤ m → 8 ≤ u → ¬F12S.KGe (m + 1) m u
+F12S.R8.S.not_JGe_zero : ∀ (m v : ℕ), 1 ≤ m → 2 ≤ v → ¬F12S.JGe (m + 1) 0 v
+F12S.R8.S.not_JGe_top : ∀ (m v : ℕ), 1 ≤ m → 3 ≤ v → ¬F12S.JGe (m + 1) m v
+@F12S.R8.S.KGe_mono : ∀ {b x E E' : ℕ}, F12S.KGe b x E → E' ≤ E → F12S.KGe b x E'
+@F12S.R8.S.JGe_mono : ∀ {b x E E' : ℕ}, F12S.JGe b x E → E' ≤ E → F12S.JGe b x E'
+@F12S.R10.sq_prog : ∀ {m x : ℕ},
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        ∀ {ε : ℤ},
+          ε = 1 ∨ ε = -1 →
+            ∃ A₀ ℓ, ∀ (a : ℤ), Lumen.Address.square m x ε a ≡ A₀ + (ℓ + a * ↑(x ^ 2 % m)) % ↑m [ZMOD ↑m + 1]
+@F12S.R10.cert1 : ∀ {m x E : ℕ} {ε A lo hi : ℤ},
+  2 ≤ m →
+    Lumen.Address.Window m x E ε A lo hi →
+      ∀ {T : ℕ},
+        1 ≤ T →
+          ∀ {k₀ : ℤ},
+            lo ≤ k₀ - ↑T + 1 →
+              k₀ + ↑T - 1 ≤ hi →
+                ∀ (S : Finset ℤ),
+                  (∀ a ∈ S, A ≤ a ∧ a ≤ A + ↑E - 5) →
+                    ∀ (v : ℤ → ℝ),
+                      (∀ (a : ℤ), 0 ≤ v a) →
+                        ∑ a ∈ S, v a ≤ 1 →
+                          (∑ a ∈ S, v a) / 2 ≤
+                            ∑ h ∈ Finset.Ioo (-2 * ↑m) (2 * ↑m) with h ≠ 0,
+                                F12S.R10.Fmin (↑h / (↑m + 1)) * ‖F12S.R10.Ucube m x T k₀ h‖ *
+                                  ‖F12S.R10.Vsq m x ε S v h‖ +
+                              8 / (↑m + 1) ^ 3
+@F12S.R10.median_mass : ∀ {m x E : ℕ} {ε A lo hi : ℤ},
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        ε = 1 ∨ ε = -1 →
+          Lumen.Address.Window m x E ε A lo hi →
+            ∀ {T : ℕ},
+              1 ≤ T →
+                ∀ {a₀ : ℤ},
+                  A ≤ a₀ - ↑T + 1 →
+                    a₀ + ↑T - 1 ≤ A + ↑E - 5 →
+                      ∃ S v,
+                        (∀ a ∈ S, a₀ - ↑T + 1 ≤ a ∧ a ≤ a₀ + ↑T - 1) ∧
+                          (∀ (a : ℤ), 0 ≤ v a) ∧
+                            ∑ a ∈ S, v a = 1 ∧
+                              ∑' (h : ℤ), F12S.R10.Fmin (↑h / (↑m + 1)) * ‖F12S.R10.Vsq m x ε S v h‖ ≤ 2 * (↑m + 1) / ↑T
+@F12S.R10.median_struct : ∀ {m x E : ℕ} {ε A lo hi : ℤ},
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        ε = 1 ∨ ε = -1 →
+          Lumen.Address.Window m x E ε A lo hi →
+            ∀ {T : ℕ},
+              1 ≤ T →
+                ∀ {a₀ : ℤ},
+                  A ≤ a₀ - ↑T + 1 →
+                    a₀ + ↑T - 1 ≤ A + ↑E - 5 →
+                      ∀ {A₀ ℓ : ℤ},
+                        (∀ (a : ℤ), Lumen.Address.square m x ε a ≡ A₀ + (ℓ + a * ↑(x ^ 2 % m)) % ↑m [ZMOD ↑m + 1]) →
+                          have s := ↑(x ^ 2 % m);
+                          have n₂ := (T + 1) / 2;
+                          have ai := fun i => (ℓ + (a₀ + ↑i) * s) % ↑m;
+                          have bj := fun j => ↑j * s % ↑m;
+                          ∃ I J θa θb top,
+                            I.card = n₂ ∧
+                              J.card = n₂ ∧
+                                I = {i ∈ Finset.range T | if top = true then θa ≤ ai i else ai i < θa} ∧
+                                  J = {j ∈ Finset.range T | if top = true then bj j < θb else θb ≤ bj j} ∧
+                                    have S := Finset.Icc (a₀ - ↑T + 1) (a₀ + ↑T - 1);
+                                    have v := fun a => ↑{ij ∈ I ×ˢ J | a₀ + ↑ij.1 - ↑ij.2 = a}.card / ↑n₂ ^ 2;
+                                    (∀ (a : ℤ), 0 ≤ v a) ∧
+                                      ∑ a ∈ S, v a = 1 ∧
+                                        ∑' (h : ℤ), F12S.R10.Fmin (↑h / (↑m + 1)) * ‖F12S.R10.Vsq m x ε S v h‖ ≤
+                                            2 * (↑m + 1) / ↑T ∧
+                                          ∀ (h : ℤ),
+                                            ‖F12S.R10.Vsq m x ε S v h‖ =
+                                              ‖1 / ↑n₂ * ∑ i ∈ I, F12S.R10.eX (-↑h * ↑(ai i) / (↑m + 1))‖ *
+                                                ‖1 / ↑n₂ * ∑ j ∈ J, F12S.R10.eX (↑h * ↑(bj j) / (↑m + 1))‖
+@F12S.R10.lemma8 : ∀ {m x T : ℕ},
+  2 ≤ m →
+    1 ≤ x →
+      1 ≤ T →
+        ∀ (k₀ : ℤ) {h : ℕ},
+          1 ≤ h →
+            h ≤ 2 * m - 1 →
+              have ℓ := m / m.gcd h;
+              have p := h / m.gcd h;
+              have e₀ := ℓ.gcd (x ^ 3);
+              have r := ℓ / e₀;
+              have η := if r % 2 = 0 then 1 / 2 else 0;
+              have θ := |↑p * ↑x ^ 3 / (↑e₀ * ↑m) + η - ↑(round (↑p * ↑x ^ 3 / (↑e₀ * ↑m) + η))|;
+              ‖F12S.R10.Ucube m x T k₀ ↑h‖ ≤ (1 + ↑r ^ 2 / (4 * ↑T ^ 2)) / √↑r ∧
+                (T ≤ r → ‖F12S.R10.Ucube m x T k₀ ↑h‖ ≤ √↑r / ↑T) ∧
+                  (0 < θ → ‖F12S.R10.Ucube m x T k₀ ↑h‖ ≤ ↑r ^ (3 / 2) / (↑T ^ 2 * Real.sin (Real.pi * θ) ^ 2)) ∧
+                    (r = 1 → ‖F12S.R10.Ucube m x T k₀ ↑h‖ = F12S.R10.DT T (↑h * ↑x ^ 3 / ↑m ^ 2))
+@F12S.R10.sq_weight : ∀ {m x : ℕ},
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        ∀ {ε : ℤ},
+          ε = 1 ∨ ε = -1 →
+            ∀ {A₀ ℓ : ℤ},
+              (∀ (a : ℤ), Lumen.Address.square m x ε a ≡ A₀ + (ℓ + a * ↑(x ^ 2 % m)) % ↑m [ZMOD ↑m + 1]) →
+                ∀ {T : ℕ},
+                  1 ≤ T →
+                    ∀ (a₀ : ℤ) (sq : Bool) (h : ℤ),
+                      have s := x ^ 2 % m;
+                      have f := fun t => if sq = true then Real.sin (Real.pi * t) ^ 2 else Real.sin (Real.pi * t);
+                      have c := if sq = true then F12S.R10.cSin2 else F12S.R10.cSin;
+                      have S := Finset.Icc (a₀ - ↑T + 1) (a₀ + ↑T - 1);
+                      have v := fun a => F12S.R10.wT T (a - a₀) * f (↑((ℓ + a * ↑s) % ↑m) / ↑m);
+                      ‖F12S.R10.Vsq m x ε S v h‖ ≤
+                        ∑' (i : ℤ), ‖c (↑i - ↑h / (↑m + 1))‖ * F12S.R10.DT T ((↑h - ↑i) * ↑s / ↑m)
+@F12S.R10.sq_expand : ∀ {m x : ℕ},
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        ∀ {ε : ℤ},
+          ε = 1 ∨ ε = -1 →
+            ∀ {A₀ ℓ : ℤ},
+              (∀ (a : ℤ), Lumen.Address.square m x ε a ≡ A₀ + (ℓ + a * ↑(x ^ 2 % m)) % ↑m [ZMOD ↑m + 1]) →
+                ∀ {T : ℕ},
+                  1 ≤ T →
+                    ∀ (a₀ : ℤ) (sq : Bool) (h : ℤ),
+                      have s := x ^ 2 % m;
+                      have f := fun t => if sq = true then Real.sin (Real.pi * t) ^ 2 else Real.sin (Real.pi * t);
+                      have c := if sq = true then F12S.R10.cSin2 else F12S.R10.cSin;
+                      have S := Finset.Icc (a₀ - ↑T + 1) (a₀ + ↑T - 1);
+                      have v := fun a => F12S.R10.wT T (a - a₀) * f (↑((ℓ + a * ↑s) % ↑m) / ↑m);
+                      HasSum
+                        (fun i =>
+                          c (↑i - ↑h / (↑m + 1)) *
+                            ∑ κ ∈ Finset.Ioo (-↑T) ↑T,
+                              ↑(F12S.R10.wT T κ) * F12S.R10.eX (↑(i - h) * ↑(ℓ + (a₀ + κ) * ↑s) / ↑m))
+                        (F12S.R10.eX (↑h * ↑A₀ / (↑m + 1)) * F12S.R10.Vsq m x ε S v h)
+@F12S.R10.sq_mass_par : ∀ {m T s : ℕ},
+  2 ≤ m →
+    Even m →
+      1 ≤ T →
+        T ≤ m →
+          s.Coprime m →
+            ∀ (c : ℝ → ℂ) (L : ℝ),
+              (∀ (t : ℝ),
+                  (Summable fun u => ‖c (↑m / (↑m + 1) * (↑u - t))‖) ∧ ∑' (u : ℤ), ‖c (↑m / (↑m + 1) * (↑u - t))‖ ≤ L) →
+                ∑' (h : ℤ),
+                    (F12S.R10.Fmin (↑h / (↑m + 1)) * if Even h then 1 / √2 else 1) *
+                      ∑' (i : ℤ), ‖c (↑i - ↑h / (↑m + 1))‖ * F12S.R10.DT T ((↑h - ↑i) * ↑s / ↑m) ≤
+                  (1 + 1 / √2) / 2 * L * ↑m / ↑T
+@F12S.R10.lemmaR : ∀ {M : ℕ},
+  Nat.Prime M →
+    M ≠ 2 →
+      ∀ {α β γ s c : ℤ},
+        ¬↑M ∣ α →
+          ¬↑M ∣ s →
+            ∀ {T₁ T₂ T₃ : ℕ},
+              1 ≤ T₁ →
+                T₁ ≤ M →
+                  1 ≤ T₂ →
+                    T₂ ≤ M →
+                      1 ≤ T₃ →
+                        T₃ ≤ M →
+                          ∀ (t₀ p₀ y₀ : ℤ),
+                            have Q := fun t => α * (t * (t - 1) / 2) + β * t + γ;
+                            have w₁ := fun t => max 0 (↑T₁ - |↑(t - t₀)|);
+                            have w₂ := fun p => max 0 (↑T₂ - |↑(p - p₀)|);
+                            have w₃ := fun y =>
+                              ∑ y' ∈ Finset.Icc (y₀ - ↑T₃) (y₀ + ↑T₃),
+                                if (y' - y) % ↑M = 0 then max 0 (↑T₃ - |↑(y' - y₀)|) else 0;
+                            |(∑ t ∈ Finset.Icc (t₀ - ↑T₁) (t₀ + ↑T₁),
+                                    ∑ p ∈ Finset.Icc (p₀ - ↑T₂) (p₀ + ↑T₂),
+                                      if (Q t - c - p * s) % ↑M = 0 then w₁ t * w₂ p * w₃ (Q t) else 0) -
+                                  ↑T₁ ^ 2 / ↑M * ∑ p ∈ Finset.Icc (p₀ - ↑T₂) (p₀ + ↑T₂), w₂ p * w₃ (c + p * s)| ≤
+                              √↑M * ↑T₁ * ↑T₂ * ↑T₃
+@F12S.R10.xii2_lemma5 : ∀ {m n u v a c : ℕ},
+  16000000 < m →
+    4 ∣ m →
+      1 ≤ u →
+        1 ≤ v →
+          a ≠ c →
+            a ≠ 0 →
+              c ≠ 0 →
+                a < m + 1 →
+                  c < m + 1 →
+                    (m + 1).digits n = List.replicate v c ++ List.replicate u a →
+                      Niceness.Nice (m + 1) n → Even a → Even c → Odd (m.factorization 2)
+@F12S.R10.e2_cube_inj : ∀ {m x E : ℕ},
+  2 ≤ m →
+    1 ≤ x →
+      x < m →
+        8 ≤ E →
+          F12S.JGe (m + 1) x E ∨ F12S.KGe (m + 1) x E →
+            ∃ K₁,
+              ∀ (k k' : ℤ),
+                K₁ ≤ k →
+                  k ≤ K₁ + ↑E - 7 →
+                    K₁ ≤ k' → k' ≤ K₁ + ↑E - 7 → F12S.C70.lab (↑m) (↑x ^ 3) k = F12S.C70.lab (↑m) (↑x ^ 3) k' → k = k'
+@F12S.R10.e4_sqgen_hi : ∀ {m x : ℕ},
+  0 < m →
+    ∀ {B s : ℤ},
+      ↑x ^ 2 = B * ↑m + s →
+        0 ≤ s →
+          s < ↑m →
+            ∀ (a : ℤ), Lumen.Address.square m x 1 a = (B + a * s) % ↑m + if ↑m ≤ (B + a * s) % ↑m + s then 1 else 0
+@F12S.R10.e4_sqgen_lo : ∀ {m x : ℕ},
+  0 < m →
+    ∀ {B s : ℤ},
+      ↑x ^ 2 = B * ↑m + s →
+        1 ≤ s →
+          s < ↑m →
+            ∀ (a : ℤ),
+              Lumen.Address.square m x (-1) a = (a * s - B - 1) % ↑m + if s ≤ (a * s - B - 1) % ↑m then 1 else 0
+@F12S.R10.e4_cube_eq : ∀ {m : ℕ},
+  0 < m →
+    ∀ (x : ℕ) (k : ℤ),
+      Lumen.Address.digit m (Lumen.Address.phase m x k / ↑m) =
+        (↑m + 1) * (↑x ^ 3 * F12S.C70.poly (↑m) k % ↑m ^ 3) / ↑m ^ 3
+@F12S.R10.e4_roots : ∀ {P : ℕ},
+  Nat.Prime P →
+    ∀ {α β γ : ℤ},
+      ¬↑P ∣ α →
+        ∀ {T : ℕ},
+          2 * T < P →
+            ∀ (t₀ z : ℤ), {t ∈ Finset.Icc (t₀ - ↑T) (t₀ + ↑T) | (α * (t * (t - 1) / 2) + β * t + γ) % ↑P = z}.card ≤ 2
+@F12S.R10.x6_expand : ∀ {M : ℕ} [inst : NeZero M] (S P : Finset ℤ) (a b : ℤ → ℂ) (q y : ℤ → ZMod M),
+  (∑ t ∈ S, ∑ p ∈ P, a t * b p * if q t - y p = 0 then 1 else 0) =
+    1 / ↑M * ∑ u, (∑ t ∈ S, a t * ZMod.stdAddChar (u * q t)) * ∑ p ∈ P, b p * ZMod.stdAddChar (-(u * y p))
+@F12S.R10.x6_core : ∀ {M : ℕ} [inst : NeZero M] (S P : Finset ℤ) (a b : ℤ → ℂ) (q y : ℤ → ZMod M) (A0 B₁ B₂ : ℝ),
+  0 ≤ B₁ →
+    ∑ t ∈ S, a t = ↑A0 →
+      (∀ (u : ZMod M), u ≠ 0 → ‖∑ t ∈ S, a t * ZMod.stdAddChar (u * q t)‖ ≤ B₁) →
+        ∑ u, ‖∑ p ∈ P, b p * ZMod.stdAddChar (-(u * y p))‖ ≤ B₂ →
+          ‖(∑ t ∈ S, ∑ p ∈ P, a t * b p * if q t - y p = 0 then 1 else 0) - ↑A0 / ↑M * ∑ p ∈ P, b p‖ ≤ B₁ * B₂ / ↑M
+@F12S.R10.x6_l1 : ∀ {M : ℕ} [inst : NeZero M], ∀ T ≤ M, ∀ (c₀ : ℤ), ∑ ξ, ‖F12S.R10.x6_K M T c₀ ξ‖ = ↑M * ↑T
+F12S.R10.x6_conv : ∀ (T : ℕ) (c₀ : ℤ) (F : ℤ → ℂ),
+  ∑ p ∈ Finset.Icc (c₀ - ↑T) (c₀ + ↑T), ↑(F12S.R10.x6_tri T c₀ p) * F p =
+    ∑ i ∈ Finset.Ico 0 ↑T, ∑ j ∈ Finset.Ico 0 ↑T, F (c₀ + i - j)
+F12S.R10.o2_c_cube : ∀ (u : ℝ), 7 / 2 ≤ |u| → ‖F12S.R10.cSin2 u‖ ≤ 18 / 100 / |u| ^ 3
+F12S.R10.o2_unscaled : ∀ (t : ℝ) (s : Finset ℤ), ∑ i ∈ s, ‖F12S.R10.cSin2 (↑i - t)‖ ≤ 113 / 100
+@F12S.R10.o3_c_norm : ∀ {u : ℝ},
+  1 - 4 * u ^ 2 ≠ 0 → ‖F12S.R10.cSin u‖ = 2 * |Real.cos (Real.pi * u)| / (Real.pi * |1 - 4 * u ^ 2|)
+@F12S.R10.o3_ends : ∀ {m x E : ℕ},
+  8 ≤ m → 9 ≤ E → x = 1 ∨ x = m - 1 → F12S.JGe (m + 1) x E ∨ F12S.KGe (m + 1) x E → False
+'F12S.R11.c12_34_R11' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

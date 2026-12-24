@@ -7,6 +7,7 @@
  * output:
  *   T i n          number of nodes of depth i (1 <= i <= J)
  *   U e n          unit nodes (odd r0) of depth J with e even letters among their 2J letters
+ *   P e pi n       the same split by pi = parity of digit J of R^2 (the next square digit of the node)
  *   E m e n        even nodes of depth J of class m = min(v2(R), J) with e even letters
  *   X r0 m n       even nodes of depth J above the residue r0, class m
  *   V n vch vA vB rn vrule   checks at the unit nodes of depth < J (Lemma V of W3/P1T-SMALL-PRIMES.md):
@@ -21,7 +22,7 @@ typedef unsigned __int128 u128;
 static int b, q, J;
 static u64 pw[20];
 static u128 EVEN;
-static u64 T[20], U[260], E[20][260], X[130][20];
+static u64 T[20], U[260], UP[260][2], E[20][260], X[130][20];
 static u64 vn, vch, vA, vB, vrn, vrule;
 
 static int pc(u128 m) { return __builtin_popcountll((u64)m) + __builtin_popcountll((u64)(m >> 64)); }
@@ -44,7 +45,7 @@ static void dfs(u64 R, int i, u128 mask) {
     int r0 = (int)(R % b), unit = r0 & 1, e = pc(mask & EVEN);
     T[i]++;
     if (i == J) {
-        if (unit) U[e]++;
+        if (unit) { int c, cp; digs(R, i, &c, &cp, NULL); U[e]++; UP[e][c & 1]++; }
         else {
             int m = 0; u64 x = R;
             while (m < i && !(x & 1)) { m++; x >>= 1; }
@@ -102,6 +103,7 @@ int main(int argc, char **argv) {
     }
     for (int i = 1; i <= J; i++) printf("T %d %llu\n", i, T[i]);
     for (int e = 0; e < 260; e++) if (U[e]) printf("U %d %llu\n", e, U[e]);
+    for (int e = 0; e < 260; e++) for (int pi = 0; pi < 2; pi++) if (UP[e][pi]) printf("P %d %d %llu\n", e, pi, UP[e][pi]);
     for (int m = 0; m <= J; m++) for (int e = 0; e < 260; e++) if (E[m][e]) printf("E %d %d %llu\n", m, e, E[m][e]);
     for (int r0 = 0; r0 < b; r0++) for (int m = 0; m <= J; m++) if (X[r0][m]) printf("X %d %d %llu\n", r0, m, X[r0][m]);
     printf("V %llu %llu %llu %llu %llu %llu\n", vn, vch, vA, vB, vrn, vrule);

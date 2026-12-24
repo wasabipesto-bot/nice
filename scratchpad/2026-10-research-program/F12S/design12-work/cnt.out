@@ -1,0 +1,10 @@
+T6 quad2  U odd, V even    largest |sum|/(H0 sqrt P) = 0.0958
+T6 quad2  U odd, V odd     largest |sum|/(H0 sqrt P) = 0.0407
+T6 quad2  V odd, e = 2     largest |sum|/(H0 sqrt P) = 0.0567
+T6 quad2  V odd, e = 4     largest |sum|/(H0 sqrt P) = 0.0396
+T6 quad2  V odd, e = 10    largest |sum|/(H0 sqrt P) = 0.0298
+T6 control: V odd, e = 1    largest ratio = 1.7263 (outside the hypothesis)
+T6 control: V even, e = 4   largest ratio = 2.4414 (outside the hypothesis)
+T5 count2: instances 120 violations 0 largest lhs/rhs 0.2448
+T7 mass2: instances 12 least Mm/(S^2 R) = 0.06000 (claimed >= .05; main term R/P = 0.06000)
+T7 control s = 1 (no separation), far centre: Mm/(S^2 R) = 0.00000

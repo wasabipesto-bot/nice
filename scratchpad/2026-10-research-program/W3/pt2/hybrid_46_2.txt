@@ -1,0 +1,24 @@
+# b=46 q=23 J=2; columns: k, B_k/(T_1 P_k) as a decimal, unit part, class parts, B_k <= T_1 P_k (decided exactly); after the bar the same with the unit part bounded by W (theta = that part / the Lemma 2 part)
+1 exact T_k=42 ratio=1.000000 ok
+2 exact T_k=1724 ratio=0.932900 ok
+3 ratio=0.956143 unit=0.467532 classes<J=0.244305 capped=0.244305 ok | with W: ratio=0.945991 unit=0.457380 theta=0.978285 ok
+4 ratio=0.967478 unit=0.467532 classes<J=0.249973 capped=0.249973 ok | with W: ratio=0.951238 unit=0.451292 theta=0.965264 ok
+5 ratio=0.981516 unit=0.467532 classes<J=0.256992 capped=0.256992 ok | with W: ratio=0.959463 unit=0.445479 theta=0.952831 ok
+6 ratio=0.988385 unit=0.467532 classes<J=0.256992 capped=0.263860 ok | with W: ratio=0.960711 unit=0.439858 theta=0.940808 ok
+7 ratio=0.996633 unit=0.467532 classes<J=0.256992 capped=0.272109 ok | with W: ratio=0.963533 unit=0.434432 theta=0.929202 ok
+8 ratio=1.000755 unit=0.467532 classes<J=0.256992 capped=0.276230 FAIL | with W: ratio=0.962426 unit=0.429204 theta=0.918020 ok
+9 ratio=1.005704 unit=0.467532 classes<J=0.256992 capped=0.281179 FAIL | with W: ratio=0.962350 unit=0.424179 theta=0.907271 ok
+10 ratio=1.008236 unit=0.467532 classes<J=0.256992 capped=0.283711 FAIL | with W: ratio=0.960063 unit=0.419359 theta=0.896963 ok
+11 ratio=1.011285 unit=0.467532 classes<J=0.256992 capped=0.286761 FAIL | with W: ratio=0.958574 unit=0.414821 theta=0.887256 ok
+12 ratio=1.012889 unit=0.467532 classes<J=0.256992 capped=0.288365 FAIL | with W: ratio=0.956078 unit=0.410721 theta=0.878487 ok
+13 ratio=1.014837 unit=0.467532 classes<J=0.256992 capped=0.290313 FAIL | with W: ratio=0.954643 unit=0.407338 theta=0.871250 ok
+14 ratio=1.015897 unit=0.467532 classes<J=0.256992 capped=0.291373 FAIL | with W: ratio=0.953431 unit=0.405066 theta=0.866391 ok
+15 ratio=1.017206 unit=0.467532 classes<J=0.256992 capped=0.292681 FAIL | with W: ratio=0.953070 unit=0.403397 theta=0.862822 ok
+16 ratio=1.017950 unit=0.467532 classes<J=0.256992 capped=0.293425 FAIL | with W: ratio=0.952558 unit=0.402141 theta=0.860135 ok
+17 ratio=1.018897 unit=0.467532 classes<J=0.256992 capped=0.294373 FAIL | with W: ratio=0.952584 unit=0.401219 theta=0.858163 ok
+18 ratio=1.019472 unit=0.467532 classes<J=0.256992 capped=0.294948 FAIL | with W: ratio=0.952509 unit=0.400570 theta=0.856774 ok
+19 ratio=1.020250 unit=0.467532 classes<J=0.256992 capped=0.295726 FAIL | with W: ratio=0.952827 unit=0.400110 theta=0.855790 ok
+20 ratio=1.020779 unit=0.467532 classes<J=0.256992 capped=0.296254 FAIL | with W: ratio=0.953053 unit=0.399807 theta=0.855143 ok
+21 ratio=1.021603 unit=0.467532 classes<J=0.256992 capped=0.297079 FAIL | with W: ratio=0.953685 unit=0.399615 theta=0.854731 ok
+22 ratio=1.022338 unit=0.467532 classes<J=0.256992 capped=0.297814 FAIL | with W: ratio=0.954312 unit=0.399507 theta=0.854500 ok
+23 ratio=1.024310 unit=0.467532 classes<J=0.256992 capped=0.299785 FAIL | with W: ratio=0.835230 unit=0.278453 theta=0.595580 ok

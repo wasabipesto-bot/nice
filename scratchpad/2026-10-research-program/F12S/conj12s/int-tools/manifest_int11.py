@@ -12,13 +12,15 @@ for lg in logs:
         m = re.match(r"=== (\S+) \((\S+), sha256 ([0-9a-f]{16})\) exit (\d+) (\S+) \[wall ([\d.]+) s, peak RSS ([\d.]+) GiB.*\] lane (\S+)", l)
         if not m: continue
         mod, src, h16, e, t, w, pk, lane = m.groups()
-        h = hashlib.sha256((pkg / src).read_bytes()).hexdigest()
-        assert h.startswith(h16), (mod, "source on ivory differs from the compiled one")
-        seen[mod] = [mod, src, h, e, t, w, pk, lane, lg.name]     # the last compile of a module counts
+        seen[mod] = [mod, src, h16, e, t, w, pk, lane, lg.name]     # the last compile of a module counts
 mods = re.search(r'^MODS="([^"]*)"', (pkg / "build-all.sh").read_text(), re.M).group(1).split()
 missing = [m for m in mods if m not in seen]
 assert not missing, ("modules of build-all.sh without a compile line", missing)
 rows = [seen[m] for m in mods]          # the final tree, in the build order of build-all.sh
+for r in rows:                          # the source on ivory must be the one last compiled
+    h = hashlib.sha256((pkg / r[1]).read_bytes()).hexdigest()
+    assert h.startswith(r[2]), (r[0], "source on ivory differs from the compiled one")
+    r[2] = h
 out = ["# module\tsource\tsha256\texit\tUTC start-end\twall_s\tpeak_GiB\tlane\tlog"] + ["\t".join(r) for r in rows]
 (pkg / "int-tools/MANIFEST-INT11.tsv").write_text("\n".join(out) + "\n")
 print(len(rows), "rows;", sum(r[3] == "0" for r in rows), "exit 0; distinct modules", len(seen))

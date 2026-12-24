@@ -7,13 +7,16 @@ Exact integers, the Lean label formulas of Lumen.Address (as in hit.py). One dig
 For each, both sides (high: eps = 1, A = 1, k in [2, E-5]; low: eps = -1, A = 3, k in [-E, -1]) and several k0:
   U = Z q^2 lam,  V = Z q (2 k0 + q lam - 1)/2 + H   (the text's quadratic),  P = 2^kcnt, l = lstr, lam = lamc.
 (a) collisions found WITHOUT the statement (random |j| < H0, k = k0 + q lam j, invert the cube digit to a square
-    address of the window): all addresses lie in one class p0 mod l, and U C(j,2) + V j - h y^2 (mod P) is one
-    constant kappa for all of them (a = p0 + l h).
+    address of the window), grouped by the class of the address modulo l (for g = 1 the rounding rule (6) has two
+    representations, delta and delta - 1, hence up to two classes; the text uses one): inside a class,
+    U C(j,2) + V j - h y^2 (mod P) is ONE constant kappa for all collisions (a = p0 + l h).
 (b) the statement's direction: random j, h := the solution of U C(j,2) + V j - h y^2 = kappa (mod P); if
-    2 <= h <= 2S, compare the two digits and record w = h y^2 mod P.  The statement says: equality holds exactly
-    on an arc of the coordinate, of length at least 2R - 1 for a good k0.  Checked: sorted by w, the samples form
-    at most two runs (equal / not equal) around the circle; reported: the span of the equal run over P.
-PASS: (a) and the two-run pattern for every k0, and for each digit and side some k0 with span >= 2R/P = .12.
+    2 <= h <= 2S, compare the two digits and record w = h y^2 mod P.  The statement needs an arc of the coordinate
+    w, of length at least 2R - 1, on which EVERY such solution is a match.  Measured: the longest run of
+    consecutive samples (sorted by w, circularly) that are all matches, as a fraction of P.  (Near the two ends of
+    the true arc the outcome depends on j, by the drift d|t| lam H0/m <= .0071 of the text.)
+PASS: one constant in every class of every k0 (40 values of k0 per digit and side), and for each digit and side
+some k0 and class with an all-match arc of length >= 2R/P = .12 (the text's construction promises > .29).
 """
 import sys, random
 from math import gcd
@@ -83,60 +86,59 @@ for d, x, y, q, t in instances():
                 if a <= A + E - 5 and square_digit(x2, eps, a) == D:
                     return a
             return None
-        best = 0.0
+        best, bestn, nk, ncls = 0.0, 0, 0, 0
         lo_in, hi_in = klo + q * lam * H0, khi - q * lam * H0
-        for n0 in range(8):
-            k0 = lo_in + (hi_in - lo_in) * (n0 + 1) // 9 + n0
+        for n0 in range(40):
+            k0 = lo_in + (hi_in - lo_in) * (n0 + 1) // 41 + n0
             assert (q * (2 * k0 + q * lam - 1)) % 2 == 0
             V = Z * (q * (2 * k0 + q * lam - 1) // 2) + H
-            col = []
-            for _ in range(600):
+            col = {}
+            for _ in range(300):
                 j = rng.randrange(-H0 + 1, H0)
                 a = invert(cube_digit(x3, k0 + q * lam * j))
                 if a is not None:
-                    col.append((j, a))
-            classes = {a % l for _, a in col}
-            if len(col) < 3 or len(classes) != 1:
-                print('d', d, 'side', side, 'k0#', n0, 'collisions', len(col), 'classes mod l', len(classes),
-                      'FAIL (a)' if len(classes) > 1 else 'too few collisions')
-                ok_all = ok_all and len(classes) <= 1
-                continue
-            r = classes.pop()
-            p0 = A - 2 * l + ((r - (A - 2 * l)) % l)
-            ks = {(U * (j * (j - 1) // 2) + V * j - ((a - p0) // l) * y * y) % P for j, a in col}
-            if len(ks) != 1:
-                print('d', d, 'side', side, 'k0#', n0, 'collisions', len(col), 'constants', len(ks), 'FAIL (a)')
-                ok_all = False
-                continue
-            kappa = ks.pop()
-            rec = []
-            for _ in range(6000):
-                j = rng.randrange(-H0 + 1, H0)
-                h = ((U * (j * (j - 1) // 2) + V * j - kappa) * invy2) % P
-                if 2 <= h <= 2 * S:
-                    a = p0 + l * h
-                    assert A <= a <= A + E - 5 and klo <= k0 + q * lam * j <= khi
-                    rec.append(((h * y * y) % P, cube_digit(x3, k0 + q * lam * j) == square_digit(x2, eps, a)))
-            rec.sort()
-            flags = [e for _, e in rec]
-            trans = sum(flags[n] != flags[n - 1] for n in range(len(flags)))
-            neq = sum(flags)
-            span = 0.0
-            if neq == len(flags):
-                span = 1.0
-            elif neq:
-                # the equal run, circularly: from the first equal after an unequal to the last equal
+                    col.setdefault(a % l, []).append((j, a))
+            nk += bool(col)
+            for r, cl in col.items():
+                if len(cl) < 3:
+                    continue
+                ncls += 1
+                p0 = A - 2 * l + ((r - (A - 2 * l)) % l)
+                ks = {(U * (j * (j - 1) // 2) + V * j - ((a - p0) // l) * y * y) % P for j, a in cl}
+                if len(ks) != 1:
+                    print('d', d, 'side', side, 'k0#', n0, 'class', r, 'collisions', len(cl), 'constants', len(ks),
+                          'FAIL (a)')
+                    ok_all = False
+                    continue
+                kappa = ks.pop()
+                rec = []
+                for _ in range(3000):
+                    j = rng.randrange(-H0 + 1, H0)
+                    h = ((U * (j * (j - 1) // 2) + V * j - kappa) * invy2) % P
+                    if 2 <= h <= 2 * S:
+                        a = p0 + l * h
+                        assert A <= a <= A + E - 5 and klo <= k0 + q * lam * j <= khi
+                        rec.append(((h * y * y) % P,
+                                    cube_digit(x3, k0 + q * lam * j) == square_digit(x2, eps, a)))
+                rec.sort()
                 n = len(rec)
-                st = next(n1 for n1 in range(n) if flags[n1] and not flags[n1 - 1])
-                en = st
-                while flags[(en + 1) % n]:
-                    en += 1
-                span = ((rec[en % n][0] - rec[st][0]) % P) / P
-            good = trans <= 2
-            ok_all = ok_all and good
-            best = max(best, span)
-            print('d', d, 'side', side, 'k0#', n0, 'collisions', len(col), 'one class, one constant;',
-                  'samples', len(rec), 'equal', neq, 'runs', trans, 'span/P %.4f' % span, 'ok' if good else 'FAIL (b)')
-        print('d', d, 'side', side, 'best span/P %.4f' % best, 'needs .12:', 'PASS' if best >= 0.12 else 'FAIL')
+                flags = [e for _, e in rec]
+                if all(flags):
+                    span, cnt = 1.0, n
+                else:
+                    span, cnt = 0.0, 0
+                    for st in range(n):
+                        if flags[st] and not flags[st - 1]:
+                            en = st
+                            while flags[(en + 1) % n]:
+                                en += 1
+                            sp = ((rec[en % n][0] - rec[st][0]) % P) / P
+                            if sp > span:
+                                span, cnt = sp, en - st + 1
+                if span > best:
+                    best, bestn = span, cnt
+        print('d', d, '(q, t)', (q, t), 'side', side, ': k0 with collisions', nk, 'of 40; classes tested', ncls,
+              '; longest all-match arc / P %.4f' % best, 'on', bestn, 'consecutive samples;',
+              'PASS' if best >= 0.12 else 'FAIL', '(text: > .29: %s)' % ('yes' if best > 0.29 else 'no'))
         ok_all = ok_all and best >= 0.12
 print('ALL PASS' if ok_all else 'SOME FAIL')
