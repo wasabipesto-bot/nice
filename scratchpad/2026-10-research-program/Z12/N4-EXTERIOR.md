@@ -535,52 +535,61 @@ original has the constant 140 there); if it fails, the two inequalities are shor
 
 ### State and next step (Lean)
 
-- 2026-12-24 06:06 UTC (`date -u` on the build machine): **Theorem N4 and `ExteriorEstimate p` are compiled in
-  Lean**, exit 0, axioms `propext`, `Classical.choice`, `Quot.sound` only (§8.1). **Compiled as well, with the two
-  product statements of the package as the only hypotheses:** `conj1 ∧ Tendsto observedRatio … (𝓝 4)` and
-  `UniformCount` (module `N4.Main`).
-- **Not compiled: the hypothesis-free final module `N4/Final.lean` and the check file `N4/Check.lean`.** They are
-  written and reviewed. They import the package's `Joined`, which the auditor's rebuild had not reached (434 of 498
-  modules at 06:05 UTC; `Joined` is number 489 of its order; missing for `Final`: `MiddleFar` 425, `PairedChoice`
-  422, `OneProduct` 428, `UpperComplete` 457, `TwoWindows` 458, `OnlyStrips` 459, `Joined` 489). I did not compile
-  any package module.
-- Queued at 06:05:35Z under the shared lock (one launcher, PID 47935; log
-  `~/research/n4-lean/logs/run-LimitMainRate.out`): `N4/ExteriorLimit` (one unused hypothesis removed, one theorem
-  added), then `N4/Main` again, then the new `N4/Rate` (the count with a rate, §8.2). Status files
-  `~/research/n4-lean/logs/N4/<Module>.status`.
-- Hold file `~/research/keep-up.n4-lean` exists; it is removed after my last compile.
-- Next, if resumed: read the three status files; when `~/research/nice1-audit/done/Joined.ok` exists, copy
-  `N4/Final.lean` and `N4/Check.lean` to `~/research/n4-lean/src/N4/` and compile them with `compile.sh`, in this
-  order; read the axiom lines of `logs/N4/Check.log`; remove the hold file; bring §8.1 up to date.
+- 2026-12-24 06:13 UTC (`date -u` on the build machine). **Compiled, exit 0, axioms `propext`, `Classical.choice`,
+  `Quot.sound` only (§8.1):** Theorem N4 (`exterior_rate`), `ExteriorEstimate p` for every 0 < p.η ≤ 1/20
+  (`exterior_estimate`), and, **with the package's strip estimate as the only hypothesis**,
+  `conj1 ∧ Tendsto observedRatio … (𝓝 4)`, `UniformCount`, and the two counts with the rate
+  (4·10^12 + 12)·b^(−1/9) (module `N4.OfStrips`).
+- **Not compiled: `N4/Final.lean` (47 lines) and `N4/Check.lean` (93 lines).** `Final` applies the four theorems of
+  `N4.OfStrips` to the package's `Niceness.Audit.StripLayout.strips`, which is proved in the package's module
+  `Joined`; `Check` imports `Final`. `Joined` was not built by the auditor's rebuild (474 of 498 modules at 06:13
+  UTC; `Joined` is number 489 of its order). It is the ONLY package module still needed. I compiled no package
+  module. Both files are written, reviewed, and copied to `~/research/n4-lean/src/N4/`.
+- Nothing of mine runs or is queued on any machine. The hold file `~/research/keep-up.n4-lean` still exists, because
+  two compiles of mine are still to come.
+- Next, when `~/research/nice1-audit/done/Joined.ok` exists (two commands on the build machine, each waits for the
+  shared lock, each 5 to 8 s of Lean):
+  `cd ~/research/n4-lean && bash compile.sh N4/Final && bash compile.sh N4/Check`; then read
+  `logs/N4/Final.status`, `logs/N4/Check.status` (EXIT 0 expected) and the axiom lines of `logs/N4/Check.log`
+  (twenty-one lines, each `[propext, Classical.choice, Quot.sound]`); remove the hold file; correct this block and
+  the table. If `Final` fails, the first thing to look at is the name `Niceness.Audit.StripLayout.strips` and its
+  type against the hypothesis of `N4.actual_many_of_strips` (the package's `of_two_windows` accepts the same
+  hypothesis: checked by an `example` in `N4.OfStrips`).
 
 ### 8.1 What is compiled
 
 Build machine, Lean 4.36.0, one module per call of my wrapper `Z12/n4-lean/compile.sh` under the lock
 `~/research/pr-lean.lock`; the package's modules are read from the auditor's `~/research/nice1-audit/build` through
 `LEAN_PATH` and nothing is written there. Sources: `Z12/n4-lean/N4/` (copies in `~/research/n4-lean/src/N4/`, my
-oleans in `~/research/n4-lean/build/N4/`, logs in `~/research/n4-lean/logs/`).
+oleans in `~/research/n4-lean/build/N4/`, status and log of each compile in `~/research/n4-lean/logs/N4/`).
 
-| module | lines | imports of the package | exit | wall, peak | axioms of the results |
+| module | lines | imports of the package | exit | wall, peak | results, all with the standard three axioms |
 |---|---|---|---|---|---|
-| `N4.ReadyRate` | 284 | `LowBand` | 0 | 7.4 s, 6636 MB | standard three |
-| `N4.HighRate` | 333 | `LowComplete` | 0 | 7.8 s, 6640 MB | standard three |
-| `N4.ExteriorRate` | 234 | (through `N4.HighRate`) | 0 (second compile) | 6.2 s, 6608 MB | standard three |
-| `N4.ExteriorLimit` | 116 | `Bands` | 0 for the first version; the edited version is queued | 5.9 s, 6578 MB | standard three |
-| `N4.Main` | 72 | `Bands`, `TwoProducts`, `Ratio` | 0; queued again after `ExteriorLimit` | 4.9 s, 6587 MB | standard three |
-| `N4.Rate` | 202 | (through `N4.Main`) | queued, never compiled | | |
-| `N4.Final` | 57 | `Joined` | NOT compiled (`Joined` not built) | | |
+| `N4.ReadyRate` | 284 | `LowBand` | 0 | 7.4 s, 6636 MB | `ready_rate`, `bad_heads_rate` |
+| `N4.HighRate` | 333 | `LowComplete` | 0 | 7.8 s, 6640 MB | `head_band_rate`, `high_law_rate` |
+| `N4.ExteriorRate` | 234 | (through `N4.HighRate`) | 0 at the second compile | 6.2 s, 6608 MB | `exterior_rate` |
+| `N4.ExteriorLimit` | 116 | `Bands` | 0 (twice; see §8.4) | 5.5 s, 6580 MB | `exterior_estimate`, `etaR_pow_nine`, `exterior_rate_base` |
+| `N4.Main` | 72 | `Bands`, `TwoProducts`, `Ratio` | 0 (twice) | 4.5 s, 6587 MB | `three_estimates`, `main_of_products`, `uniform_of_products` |
+| `N4.Rate` | 202 | (through `N4.Main`) | 0 at the first compile | 6.8 s, 6627 MB | `token_scale`, `count_rate_of_products` |
+| `N4.OfStrips` | 100 | `PairedChoice`, `TwoWindows` | 0 at the first compile | 4.5 s, 6750 MB | `actual_many_of_strips`, `conj1_and_ratio_of_strips`, `uniform_count_of_strips`, `count_rate_of_strips` |
+| `N4.Final` | 47 | `Joined` | NOT compiled (`Joined` not built) | | |
 | `N4.Check` | 93 | (through `N4.Final`) | NOT compiled | | |
 
-"Standard three" is the line `depends on axioms: [propext, Classical.choice, Quot.sound]`, printed by
-`#print axioms` at the end of each module for `ready_rate`, `bad_heads_rate`, `head_band_rate`, `high_law_rate`,
-`exterior_rate`, `exterior_estimate`, `etaR_pow_nine`, `three_estimates`, `main_of_products`,
-`uniform_of_products`. A text search of the eight sources for `sorry`, `native_decide`, `axiom`, `unsafe`,
-`implemented_by`, `set_option`, `opaque`, `macro`, `elab`, `syntax`, `#eval` finds nothing. The modules define three
-constants of their own (`N4.Kr`, `N4.etaR`, `N4.HighLawR`); none occurs in a final statement. Four private lemmas
-of the package are restated and proved again in my modules with the package's proofs (`same_lengths`,
-`band_lengths`, `band_roots`, `exponent_cutoff`; with them `short_mass` and `len_range`).
+"The standard three" is the line `depends on axioms: [propext, Classical.choice, Quot.sound]`, printed by
+`#print axioms` at the end of each module for each result named in the last column; every compiled module's log
+has these lines and no other axiom. A text search of the nine sources for `sorry`, `native_decide`, `axiom`,
+`unsafe`, `implemented_by`, `set_option`, `opaque`, `macro`, `elab`, `syntax`, `#eval` finds nothing. The modules
+define three constants of their own (`N4.Kr`, `N4.etaR`, `N4.HighLawR`); none occurs in a final statement. Private
+lemmas of the package are restated and proved again in my modules with the package's proofs (`same_lengths`,
+`band_lengths`, `band_roots`, `exponent_cutoff`, with `short_mass` and `len_range`).
 
-### 8.2 The statements, verbatim from the sources
+Package modules my compiled modules depend on, directly: `LowBand`, `LowComplete`, `Bands`, `TwoProducts`, `Ratio`,
+`PairedChoice`, `TwoWindows` (all had their `.ok` marker when I compiled against them); `Final` adds `Joined`.
+
+### 8.2 The statements
+
+Copied from the sources. Where the source writes a full name, `Joint.`, `Circle.`, `Many.` below stand for
+`Niceness.Audit.Joint.`, `Niceness.Audit.Circle.`, `Niceness.Audit.Many.`; nothing else is shortened.
 
 `N4.ReadyRate` (Lemma R and Lemma B; `etaR s = 1/2^(s/9-1)` with natural division and subtraction):
 
@@ -620,7 +629,7 @@ of the package are restated and proved again in my modules with the package's pr
     theorem exterior_estimate {p : Joint.Params} (h₀ : 0 < p.η) (h₁ : p.η ≤ 1/20) :
         Joint.ExteriorEstimate p
 
-`N4.Main` (the package's two product statements are the only hypotheses; `Circle` is `Niceness.Audit.Circle`):
+`N4.Main` and `N4.Rate` (hypotheses: the package's two product statements):
 
     theorem three_estimates (hf : Circle.ActualFar) (hm : Circle.ActualMany) :
         ∃ p : Joint.Params, 0 < p.η ∧ p.η ≤ 1/20 ∧
@@ -628,8 +637,43 @@ of the package are restated and proved again in my modules with the package's pr
     theorem main_of_products (hf : Circle.ActualFar) (hm : Circle.ActualMany) :
         Niceness.conj1 ∧ Tendsto observedRatio (atTop ⊓ 𝓟 powTwoFamily) (𝓝 4)
     theorem uniform_of_products (hf : Circle.ActualFar) (hm : Circle.ActualMany) : UniformCount
+    theorem count_rate_of_products (hf : Circle.ActualFar) (hm : Circle.ActualMany) :
+        ∃ B : ℕ, ∀ b ∈ powTwoFamily, B ≤ b → ∃ ε : ℝ, 0 < ε ∧ ε^9 * (b:ℝ) ≤ 262144 ∧
+          |((niceList b).length : ℝ) - mainTerm b| ≤ 1000000000003 * ε * mainTerm b ∧
+          ∀ p ∈ swaps b, |4 * (profileCount b p.1 p.2 : ℝ) - mainTerm b| ≤
+            1000000000003 * ε * mainTerm b
 
-`N4.Rate` (queued) and `N4.Final` (not compiled); the three final theorems have no hypotheses:
+`N4.OfStrips` (compiled; one hypothesis, the strip estimate, in the form of the package's `of_strips`):
+
+    variable (strips : ∀ x, 0 < x → x < 1 → ∀ r,
+      Many.LocalizedStep (Many.middle x) (Many.middle (Niceness.Audit.stripNext x)) r)
+    theorem actual_many_of_strips : Circle.ActualMany
+    theorem conj1_and_ratio_of_strips :
+        Niceness.conj1 ∧ Tendsto observedRatio (atTop ⊓ 𝓟 powTwoFamily) (𝓝 4)
+    theorem uniform_count_of_strips : UniformCount
+    theorem count_rate_of_strips : (the statement of `count_rate_of_products` above, from `∃ B` on)
+
+`actual_many_of_strips` is the package's `Many.actual_many_localized` applied to its
+`UpperLayout.upper_estimate`, `PairedLayout.paired` and the strip estimate at `a = PairedLayout.radius`: the
+ingredients of its own chain `of_strips`, `of_two_windows`, `of_many`. The far statement is its `Core.actual_far`.
+The package states neither `ActualMany` nor `Discrepancy p` as a theorem without hypotheses, so both are assembled
+here from its theorems. `N4.OfStrips` ends with `example`s, every constant by its full name, which compiled:
+
+    example : Niceness.Audit.UniformCount := N4.uniform_count_of_strips strips
+    example : Niceness.conj1 ∧
+        Tendsto Niceness.Audit.observedRatio (atTop ⊓ 𝓟 Niceness.powTwoFamily) (𝓝 4) :=
+      N4.conj1_and_ratio_of_strips strips
+    example (p …) (h0 …) (h1 …) (hd …) (hm …) (he …) :
+        Niceness.Audit.Joint.from_three_estimates p h0 h1 hd hm he = N4.conj1_and_ratio_of_strips strips := rfl
+    example : Niceness.Audit.of_two_windows (a := Niceness.Audit.PairedLayout.radius) (by …) (by …)
+        Niceness.Audit.PairedLayout.paired strips = (N4.conj1_and_ratio_of_strips strips).1 := rfl
+
+(an equation between two proofs type-checks only if their types agree: the third line says that the type of my
+theorem is the conclusion type of the package's `from_three_estimates`; the fourth that the package's own reduction
+takes the same hypothesis).
+
+`N4.Final` (NOT compiled; no hypotheses; each is the theorem of `N4.OfStrips` applied to
+`Niceness.Audit.StripLayout.strips`):
 
     theorem actual_many : Niceness.Audit.Circle.ActualMany
     theorem conj1_and_ratio :
@@ -641,13 +685,7 @@ of the package are restated and proved again in my modules with the package's pr
           ∀ p ∈ swaps b, |4 * (profileCount b p.1 p.2 : ℝ) - mainTerm b| ≤
             1000000000003 * ε * mainTerm b
 
-`actual_many` is the package's `Many.actual_many_localized` applied to its `UpperLayout.upper_estimate`,
-`PairedLayout.paired` and `StripLayout.strips` at `a = PairedLayout.radius`: the same ingredients as in its own chain
-`conjecture_one`, `of_strips`, `of_two_windows`, `of_many`. The far statement is its `Core.actual_far`. The package
-states neither `ActualMany` nor `Discrepancy p` as a theorem without hypotheses, so both are assembled here.
-
-`N4.Check` prints the axioms of all results, the package's definitions, and has, with every constant written by
-its full name:
+`N4.Check` (NOT compiled) prints the axioms of twenty-one results and the package's definitions, and has:
 
     example (p : Niceness.Audit.Joint.Params) (h₀ : 0 < p.η) (h₁ : p.η ≤ 1/20) :
         Niceness.Audit.Joint.ExteriorEstimate p := N4.exterior_estimate h₀ h₁
@@ -670,25 +708,31 @@ its full name:
   Written: ε(b) ≤ 2.1·10^11·b^(−1/9) with η_b = 2^(1/3)·b^(−1/9). Lean: 10^12·`etaR s` with
   `etaR s` = 2^(−(⌊s/9⌋ − 1)) ≤ 4·b^(−1/9) (`etaR_pow_nine`), that is ε(b) ≤ 4·10^12·b^(−1/9). The thresholds
   (s ≥ 120000, guard ≥ 3840) and the depths (1152 low, 3456 to 3840 high) are the written ones.
-- **The rate.** For the exterior count the rate is a stated theorem (`exterior_rate`, `exterior_rate_base`). For the
-  two counts of `UniformCount` it is the stated theorem `count_rate` once `N4.Rate` and `N4.Final` compile: relative
-  error ≤ (4·10^12 + 12)·b^(−1/9) for large b. `N4.Rate` runs the bodies of the package's `mixing_exponential`,
-  `pointwise_of_tokens`, `main_of_parts` and `uniform_of_projection` at one base, with the accuracies as variables
-  (mixing and discrepancy each cost 1/(b − 1) relative). Until then §4.2 stays as written.
+- **The rate came out as a stated theorem.** For the exterior count: `exterior_rate`, `exterior_rate_base`. For the
+  two counts of `UniformCount`: `count_rate_of_strips` (compiled; `count_rate` in `N4.Final`): relative error at most
+  (4·10^12 + 12)·b^(−1/9) for all large b of the family. `N4.Rate` runs the bodies of the package's
+  `mixing_exponential`, `pointwise_of_tokens`, `main_of_parts` and `uniform_of_projection` at one base with the
+  accuracies as variables: the mixing step and the discrepancy step each cost 1/(b − 1) relative, the exterior step
+  10^12·`etaR s`. This replaces the "from proof bodies" caveat of §4.2 by a compiled statement. The threshold `B` of
+  `count_rate` is not explicit (it contains the thresholds of the package's `permutation_l1` and `Discrepancy`).
 
 ### 8.4 Record of this part
 
 - Compiles of mine on the build machine (wrapper PIDs, queue times UTC): 35910 at 05:34:31 `ReadyRate` (exit 0);
   38861 at 05:42:53 `HighRate` (exit 0); 40647 at 05:46:18 `ExteriorRate` (exit 1); 41815 at 05:48:55 `ExteriorRate`
-  (exit 0); launcher 44721 at 05:57:12: 44724 `ExteriorLimit` (exit 0), 45168 `Main` (exit 0); launcher 47935 at
-  06:05:35: `ExteriorLimit`, `Main`, `Rate`. I killed nothing. I started nothing else on the build machine.
+  (exit 0); launcher 44721 at 05:57:12 with 44724 `ExteriorLimit` (exit 0) and 45168 `Main` (exit 0); launcher 47935
+  at 06:05:35 with 47939 `ExteriorLimit` (exit 0; an unneeded hypothesis of `etaR_pow_nine` removed and
+  `exterior_rate_base` added), 48391 `Main` (exit 0) and 49032 `Rate` (exit 0); 50228 at 06:11:20 `OfStrips` (exit
+  0, in the foreground). Eleven Lean runs, each under the lock, 4.5 to 7.8 s. I killed nothing and started nothing
+  else there. One call blocked on my own launcher 47935 with `tail --pid` (no loop, no sleep).
 - On ivory: two runs of `Z12/n4/names.py` (text scan of the package for name clashes between the namespaces my
-  modules open; output `Z12/n4/names.out`; none among the names used).
+  modules open; output `Z12/n4/names.out`; none among the names used); one text splice of this section.
 - Slips against the rules: (1) the load of ivory was read in the same command as the run, not before it, for
   `n4/consts.py` (first part) and for the two `n4/names.py` runs; (2) one `sleep 1` inside an ssh call at my first
-  compile, to read the queue file; not repeated.
+  compile, to read the queue file; not repeated; (3) between 05:57 and 06:08 I read the status files of queued
+  compiles about ten times in short calls instead of blocking once.
 - Changed that I did not create: nothing. The package folder, `Z12/audit-lean/` and `~/research/nice1-audit/` were
   read only.
 - Files of this part: `Z12/n4-lean/compile.sh`, `Z12/n4-lean/N4/{ReadyRate,HighRate,ExteriorRate,ExteriorLimit,
-  Main,Rate,Final,Check}.lean`, `Z12/n4/names.py`, `Z12/n4/names.out`; on the build machine `~/research/n4-lean/`
-  and the hold file.
+  Main,Rate,OfStrips,Final,Check}.lean`, `Z12/n4/names.py`, `Z12/n4/names.out`; on the build machine
+  `~/research/n4-lean/` and the hold file `~/research/keep-up.n4-lean`.

@@ -30,6 +30,10 @@ open scoped Topology
 #print axioms N4.exterior_rate_base
 #print axioms N4.token_scale
 #print axioms N4.count_rate_of_products
+#print axioms N4.actual_many_of_strips
+#print axioms N4.conj1_and_ratio_of_strips
+#print axioms N4.uniform_count_of_strips
+#print axioms N4.count_rate_of_strips
 #print axioms N4.actual_many
 #print axioms N4.conj1_and_ratio
 #print axioms N4.uniform_count
