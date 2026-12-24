@@ -28,6 +28,10 @@ if R9:
     r9 = [m for m in cl if m not in have]          # R8N and R9 modules, in the closure's (dependency) order
     checks9 = ["R9CheckM3", "R9CheckFrozen", "R9CheckAllA", "R9CheckL11"]
     new += [m for m in r9 if m not in checks9] + ["F12S.Remaining15"] + checks9
+if (pkg / "R10").exists():          # round 10 (stage 16): section A order of R10/MANIFEST-R10.txt, then Remaining16
+    r10 = re.findall(r"^(R10\w+) \| ", (pkg / "R10/MANIFEST-R10.txt").read_text().split("## A'.")[0], re.M)
+    assert len(r10) == 36
+    new += r10 + ["F12S.Remaining16"]
 mods = head + new + checks
 lanes = subprocess.run([sys.executable, "-I", str(pkg / "int-tools/lanes11.py"), str(pkg), " ".join(mods)],
                        capture_output=True, text=True, check=True).stdout
@@ -41,12 +45,14 @@ AX = ("CheckAll:%d R6Link:2 R6CheckM3:24 F12S.Remaining12M3:1 R7Link:4 F12S.Rema
       "R8SCheckM3:1 R8SLink:2 F12S.Remaining14:2 R8SCheckAll:60" % (pkg / "CheckAll.lean").read_text().count("#print axioms"))
 if R9:
     AX += " F12S.Remaining15:2 R9CheckM3:1 R9CheckAllA:35 R9CheckL11:4"
+if (pkg / "R10").exists():
+    AX += " F12S.Remaining16:2"
 s = f'''#!/bin/bash
 # Compile EVERY .lean file of the package conj12s on eventeo, from an EMPTY ./build, in dependency order, and stop at
 # the first non-zero exit or the first "declaration uses 'sorry'"; then check the axiom lines (below).
 #
 # INT11 (rounds 6, 7, 8: R6/, R7/, R8S/, F12S/Remaining12 ... 14; round 9: R9/, the
-# track-N modules it imports in R8N/, F12S/Remaining15). Written by int-tools/gen_build_all11.py; the
+# track-N modules it imports in R8N/, F12S/Remaining15; round 10: R10/, F12S/Remaining16). Written by int-tools/gen_build_all11.py; the
 # compiles are run by int-tools/build11.py (stdlib Python, two lanes):
 #   lane A: every module not in LIGHT, with `nice -n 10 python3 -I int-tools/wrap.py timeout 900 lean -o OUT SRC`, only
 #           inside `flock ~/research/pr-lean.lock` (fcntl.flock on that file): ONE acquisition per batch of at most 8
@@ -68,6 +74,8 @@ s = f'''#!/bin/bash
 # Lanes, from int-tools/lanes11.py (recorded compiles of INT10 and of the round 6-8 auditors' rebuilds):
 ''' + "\n".join(f"#   {l[2:]}" for l in notes) + f'''
 #
+# Incremental (NOT a run of record): B11_INCREMENTAL=<log of a previous run> keeps build/ and skips a module when that log has
+# it with exit 0 and the same source sha256 prefix, its .olean exists, and none of its in-package imports is recompiled.
 # Usage (in the package directory on eventeo, default ~/research/f12s-int11; override with INTDIR=...):
 #   ./build-all.sh            # deletes ./build and ./logs-all, then compiles everything
 # Summary (one line per file with its exit code, lane, wall time and peak RSS) to stdout and ./build-all.log.
@@ -80,11 +88,15 @@ LIGHT="{light}"
 EXCL="{excl}"
 AXCHECK="{AX}"
 export MODS LIGHT EXCL AXCHECK
-rm -rf build logs-all
-mkdir -p build logs-all
-exec > >(tee build-all.log) 2>&1
+if [ -n "$B11_INCREMENTAL" ]; then   # incremental (not a run of record): keep build/, log to build-incr.log
+  mkdir -p build logs-all; exec > >(tee -a build-incr.log) 2>&1
+else
+  rm -rf build logs-all
+  mkdir -p build logs-all
+  exec > >(tee build-all.log) 2>&1
+fi
 echo "build-all.sh start $(date -u +%Y-%m-%dT%H:%M:%SZ) in $PWD, lean $(lean --version | head -1)"
-for d in R6 R7 R8S{" R8N R9" if R9 else ""} Lumen Generated; do
+for d in R6 R7 R8S{" R8N R9" if R9 else ""}{" R10" if (pkg / "R10").exists() else ""} Lumen Generated; do
   (cd $d && sha256sum -c --quiet SHA256SUMS) || {{ echo "SOURCE HASH CHECK FAILED in $d"; echo "build-all.sh end $(date -u +%Y-%m-%dT%H:%M:%SZ) status 8"; exit 8; }}
 done
 sha256sum -c --quiet int-tools/stages11.sha256 || {{ echo "SOURCE HASH CHECK FAILED (stages)"; echo "build-all.sh end $(date -u +%Y-%m-%dT%H:%M:%SZ) status 8"; exit 8; }}

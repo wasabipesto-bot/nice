@@ -1,0 +1,263 @@
+AssembleCut.lean	apply_rows	32	F	
+AssembleCut.lean	make_rows	13	F,P2,TWOPOW	
+Assembly.lean	combined	130	F	
+Assembly.lean	ExteriorEstimate	89		F
+Assembly.lean	multiplicity	21		HALF
+Assembly.lean	PermutationEstimate	83		F
+Bands.lean	from_three_estimates	85	F	
+Bands.lean	has_room	67	F	
+Bands.lean	legal_bands	43	F	PRIME
+Bands.lean	Mixing	79		F
+BlockPairs.lean	block_witness	40	F,EV	
+BlockPairs.lean	spaced_choice	22	F,EV	
+BlockPairs.lean	spaced_sub	8	F	
+BlockSeries.lean	block_series	6	F,EV	
+BridgeConclusion.lean	shifted_band	22	F	
+BridgeConclusion.lean	sparse_band	60	F	
+BridgeIdentity.lean	compare_formula	45	F	
+BridgeIdentity.lean	shifted_formula	22	F	
+BridgeInput.lean	BridgeInput	18		F
+BridgeWeights.lean	factor_weight	26	F	
+CarryMixed.lean	paired	34		EV
+CarryRows.lean	signed	26		EV
+CarryTwist.lean	cancel_phase	31		EV
+CarryWord.lean	many_zero	80		EV
+ClearDyadic.lean	clear_dyadic	22	F,P2	TWOPOW
+ClearDyadic.lean	reduced_mem	11	EV	EV,COP
+ClearDyadic.lean	small_near	54	F	P2
+Compatibility.lean	actual_compatible	90	EV	
+Compatibility.lean	freq_read	131	EV	
+Compatibility.lean	inventory_weight	11	EV	HALF
+Compatibility.lean	order_mod	156	EV	
+Compatibility.lean	residual_card	122	EV	
+Consequences.lean	aggregate_error	22	F	EV
+Consequences.lean	UniformCount	17		F
+Decode.lean	decode	40	F	
+Diagonal.lean	diagonal_subset	60	EV	
+Diagonal.lean	exact_kernel	91	EV	
+Diagonal.lean	mixing_of_error	141	EV	
+Diagonal.lean	order_card	110	EV	
+Diagonal.lean	rep_mem	26	EV	EV,COP
+Diagonal.lean	token_formula	117	EV	
+Dual.lean	split_cube	198		EV
+Dual.lean	vertex	21		EV
+Estimate.lean	mainTerm_lower	11	HALF	
+Exact.lean	last_two_labels_expanded	12	F,HALF	
+FiniteBound.lean	finite_bounds	25	F,EV	
+FiniteBound.lean	finite_conclusion	63	F,HALF	EV
+FiniteBound.lean	fixed_accuracy	82	F	
+FrequencySum.lean	unit_frequency_estimate	75	EV	
+GridGram.lean	echo_off	51	F	
+GridRestore.lean	restore	10	F	
+GuardScales.lean	choose_guard	50	HALF	
+InnerMass.lean	sample_l1	41	F	
+InnerMass.lean	sample_l2	22	F	
+IntegralCharacter.lean	FarEstimate	78		F
+IntegralCharacter.lean	SparseEstimate	74		F
+IntegralConclusion.lean	coefficient_from_masks	33	F	
+IntegralConclusion.lean	coefficient_of_indicator	13	F	EV
+IntegralConclusion.lean	MaskEstimates	65		F
+IntegralCover.lean	dual_cover	12	F	TWOPOW
+IntegralJoint.lean	functional_eq	93	EV	
+IntegralJoint.lean	inventory_exceptional	108		HALF
+IntegralJoint.lean	observed_apply	56	EV	
+IntegralJoint.lean	sample_indicator	34	EV	
+IntegralJoint.lean	value_apply	68	EV	
+IntegralNet.lean	oriented	59		EV
+IntegralProducts.lean	coefficient_from_products	38	F	
+IntegralProducts.lean	CommonEstimate	63		F
+IntegralProducts.lean	ManyEstimates	58		F
+IntegralProducts.lean	uniform_approx	13	F	
+Joined.lean	Pick.weighted	854	F,TWOPOW	
+Joined.lean	Scale.identify	77	F	
+Joined.lean	Scale.weighted_bound	212	F	
+Joint.lean	actual_extract	117	EV	
+Joint.lean	Discrepancy	203		F
+Joint.lean	discrepancy_eq	197	EV	
+Joint.lean	extract	102	EV	
+Joint.lean	fractions	130		EV,COP
+Joint.lean	hist_swap	71	EV	
+Joint.lean	MainEvaluation	208		F
+Joint.lean	projected_extract	187	EV	
+Joint.lean	qty	63		EV
+Joint.lean	reduction	259	F	
+Joint.lean	uniform_of_projection	228		EV
+LargeSieve.lean	large_sieve	51	F	
+LargeSieve.lean	separated_reduced	8	F	
+LargeSievePair.lean	large_sieve_pair	6	F	
+Levels.lean		29		HALF
+Levels.lean	atLevel_zero_iff_nice	131	EV	HALF
+Levels.lean	card_swaps	19	HALF	
+Levels.lean	conj1_of_profiles	190	F	EV,TWOPOW
+Levels.lean	conj1_of_uniform_relative_error	204	F	
+Levels.lean	evens	38		HALF
+Levels.lean	HasProfile	24		HALF
+Levels.lean	mem_evens	44	HALF	
+Levels.lean	mem_odds	48	HALF	
+Levels.lean	mem_swaps	15	HALF	
+Levels.lean	odds	41		HALF
+Levels.lean	q_one_bound	180	EV,HALF	
+Levels.lean	q_zero_eq_niceList	170	EV	
+Levels.lean	swaps	13		HALF
+LowCoeff.lean	restore_coeff	42	F	
+LowComplete.lean	band_roots	49	F	
+LowComplete.lean	class_estimate	98	F,P2,TWOPOW	
+LowComplete.lean	eventual_exterior	175	F	
+LowComplete.lean	exponent_cutoff	170	P2,TWOPOW	
+LowComplete.lean	exterior_bound	160	F,P2,TWOPOW	
+LowComplete.lean	high_law	119	F,P2,TWOPOW	EV
+LowComplete.lean	same_lengths	32	F	
+LowComplete.lean	single_class	78	F,P2,TWOPOW	
+LowExterior.lean	exterior	141	F,P2,TWOPOW	EV
+LowExterior.lean	high_first	63	P2,TWOPOW	
+LowExterior.lean	independent_bound	108	P2,TWOPOW	EV,TWOPOW
+LowExterior.lean	low_first	83	EV	
+LowHeadInit.lean	bad_heads	45	P2,TWOPOW	
+LowHeadInit.lean	head_band	135	P2,TWOPOW	
+LowHeadInit.lean	head_initial	74	P2,TWOPOW	
+LowHeadInit.lean	large_base	41	P2,TWOPOW	
+LowInit.lean	inventory_low	128	P2,TWOPOW	EV
+LowInit.lean	inventory_start	98	P2,TWOPOW	EV,TWOPOW
+LowInit.lean	mean_start	24	P2,TWOPOW	
+LowMix.lean	block_mix	118	P2,TWOPOW	TWOPOW
+LowSieve.lean	band_count	31	EV	HALF
+LowSieve.lean	band_three	77	EV	P2
+LowSieve.lean	band_two	68	EV	
+LowSieve.lean	decouple_relative	148	F	
+LowSieve.lean	full_sieve	113	F	EV,TWOPOW
+LowStart.lean	low_failures	172	P2,TWOPOW	TWOPOW
+LowStart.lean	split_diff	24	TWOPOW	P2
+LowStart.lean	unit_cube	56	TWOPOW	EV
+LowStart.lean	unit_square	41	TWOPOW	EV
+LowTransfer.lean	adjacent	165	P2,TWOPOW	
+LowTransfer.lean	block_step	129	P2,TWOPOW	
+LowTransfer.lean	transfer	181	P2,TWOPOW	
+ManyAddresses.lean	arg_grids	47	F	
+ManyAddresses.lean	place_lt	27	F	
+ManyLayer.lean	hollow_cons	49		EV
+ManyLocalized.lean	LocalizedStep	12		F
+ManyRegion.lean	Next	43		F
+ManyRegion.lean	Prior	30		F
+ManyRetain.lean	retain_band	49	F	
+ManyRoots.lean	exceptional_roots	9	F	
+ManyTail.lean	tail_cost	72	F	
+ManyWindows.lean	Top	10		F
+ManyWindows.lean	Transition	19		F
+MiddleBand.lean	band	17	F	P2,TWOPOW
+MiddleEstimate.lean	canonical	75	P2,TWOPOW	
+MiddleEstimate.lean	estimate	36	P2,TWOPOW	
+MiddlePositions.lean	quarter	11	F	HALF
+MiddleRate.lean	normalize	34	F	
+MiddleSelected.lean	selected	15	P2,TWOPOW	TWOPOW
+MixBoth.lean	two_ranges	8	F,EV	
+MixConstants.lean	exterior_small	33	F	
+MixConstants.lean	mix_room	44	F	
+MixingRange.lean	decay_per_pair	6	F,EV	
+MixingRange.lean	permutation_numerical	48	F,EV	
+MixingTheorem.lean	mixing_exponential	45		EV
+MixingTheorem.lean	permutation_l1	12	F	EV
+OneProduct.lean	Remaining	13		F
+OneRemaining.lean	FixedError	16		F
+PairedLayoutChoice.lean	Scale.choose	94	F	
+PairedLayoutChoice.lean	Scale.locate	12	F	
+PairedLayoutFinal.lean	final	14	F	
+PairedLayoutF.lean	Scale.factor_eq	60	F	
+PairedLayoutWeighted.lean	Scale.identify	23	F	
+PairedLayoutWeighted.lean	Scale.weighted_bound	79	F	
+PairedNormalize.lean	normalize	9	F	
+PairedSlopeOffset.lean	Target.offset	21	EV	
+PairedSlopeOffset.lean	Target.relative	48	EV	
+PermActual.lean	ActualFar	22		F
+PermActual.lean	ActualMany	15		F
+PermAlphabet.lean	alphabet_gap	81	EV	
+PermBands.lean	functional_bound	36	F	
+PermBands.lean	long_cores	50	F	
+PermBands.lean	two_bands	18	F	
+PermCode.lean	sparse_decay	148	EV	
+PermDense.lean	dense_decay	156	EV	
+PermDense.lean	dense_weighted	111	EV	
+PermExterior.lean	exterior_bound	41	F	
+PermExterior.lean	exterior_shifted	23	F	
+PermFar.lean	projected_far	16	F	
+PermInside.lean	inside_bound	54	F	
+PermInside.lean	many_inside	68	F	
+PermMany.lean	many_band	16	F	
+PermMasks.lean	absolute_four_blocks	165	F	
+PermMasks.lean	absolute_masks	139	F	
+PermMasks.lean	masked_energy	90	F	
+PermMasks.lean	reserved_masks	109	F	
+PermMass.lean	dense_bound	37	F,EV	
+PermMass.lean	segment_energy	17	F	
+PermProjection.lean	complex_projection_bound	54	F	
+PermProjection.lean	projected_mask_bound	106	F	
+PermProjection.lean	real_projection_bound	88	F	
+PermReserve.lean	reserve_decay	96	EV	
+PermSparse.lean	good_mark	102	EV	
+PermSparse.lean	mark_mean	54	EV	
+PermSparse.lean	marks	119	EV	
+PermSparse.lean	sparse_size	89	EV	
+PermTokens.lean	good_pair	117	EV	
+PermTokens.lean	pairs	188	EV	
+PermTokens.lean	residual_mean	106	EV	
+PermTokens.lean	weighted_pairs	159	EV	
+Ratio.lean	ratioBases	97		F
+Ratio.lean	ratio_counts_pos	52	F	
+Ratio.lean	ratio_four	72	F	
+Ratio.lean	ratio_relative_error	17	F	
+Ratio.lean	ratio_tendsto_four_on_family	239	F	
+Ratio.lean	scaled_sieve	133	EV	HALF
+Ratio.lean	sieve_pos_on_family	217	F	EV,TWOPOW
+Ratio.lean	sieve_three_mod_five	175	EV	
+Ratio.lean	sieve_two_mod_five	155	EV	
+SeparationPair.lean	diag_of_coincidence	31	F,EV	
+SeparationPair.lean	fraction_props	19	F,COP	EV,COP
+Sieve.lean	big_square_base	93	F	EV
+Sieve.lean	sieve_lower	47	EV	HALF
+SignedBlocks.lean	decode_inj	34	F	
+SparseAll.lean	all_lengths	11	F	
+SparseAll.lean	bridge_at	19	F,P2,TWOPOW	
+SparseSeries.lean	sparse_bound	38	F,EV	
+SparseSeries.lean	sum_at_ref	22	F,EV	
+StripPieces.lean	Scale.factor_eq	23	F	
+StripPieces.lean	Scale.limits	12	F	
+Strips.lean	strip_finite_cover	267	HALF	
+Strips.lean	strip_outside_card	218		HALF
+Strips.lean	strip_outside_small	249	HALF	
+TierMass.lean	pack	19	F,P2,TWOPOW	
+TokenKernel.lean	from_tokens	136	F	
+TokenKernel.lean	inventory_sum	16	EV	
+TokenKernel.lean	local_as_sum	85	EV	
+TokenKernel.lean	local_tokens	103	EV	
+TokenKernel.lean	pointwise_of_tokens	120		EV
+TokenKernel.lean	size_facts	56	EV	
+TokenKernel.lean	TokenMixing	114		F
+UpperBand.lean	Valid	25	EV	
+UpperComplete.lean	upper_estimate	14		P2
+UpperFinal.lean	cell_actual	13	P2,TWOPOW	
+UpperLayoutMoment.lean	Pick.cell	19	P2,TWOPOW	
+UpperLayoutPlenty.lean	Pick.plenty	18	P2	
+UpperLayoutPlenty.lean	plenty	47	P2	
+UpperNormalize.lean	normalize	7	F	
+UpperSlopeComplete.lean	Blocks.dyadic_average	45	P2	P2
+UpperSlopeDelta.lean	Retained	16	P2,TWOPOW	
+UpperSlopeDelta.lean	Retained.no_small	43		P2,TWOPOW
+UpperSlopeEnergy.lean	cell_energy	20	P2	P2
+UpperSlopeMean.lean	cell_mean	51	P2,TWOPOW	
+UpperSlopePowers.lean	Dyadic	11	P2	TWOPOW
+UpperSlopePowers.lean	Dyadic.comparable	31	P2	P2
+UpperSlopePowers.lean	Dyadic.dvd	26	P2	
+UpperSlopePowers.lean	Dyadic.mul	13	P2	
+UpperSlopePowers.lean	Dyadic.pos	22	P2	
+UpperSlopePowers.lean	Dyadic.pow	18	P2	
+UpperSlopePowers.lean	Nuisance.of_cube	66	P2	
+UpperSlopePowers.lean	Window.retained	36	P2	
+UpperSlopeScale.lean	obstruction	52	EV	
+UpperSlopeTests.lean	cubic_test	52	EV	
+UpperSlopeTests.lean	Nuisance	24	EV	
+WeightedRows.lean	response_saves	30	F	
+WeylMasked.lean	masked_average	79	F	
+WeylMasked.lean	mask_sizes	28	F	
+WeylMasked.lean	normalization	40	F	
+Words.lean	rewrite_indicator	89	EV	
+Words.lean	sum_words	101	EV	
+Words.lean	test_indicator	71	EV	

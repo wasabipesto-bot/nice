@@ -34,11 +34,11 @@ hms = lambda: now().strftime("%H:%M:%S")
 files = sorted(pkg.glob("F12S/**/*.lean")) + sorted(pkg.glob("Lumen/*.lean")) + sorted(pkg.glob("*.lean")) \
     + sorted(pkg.glob("probe-tools/*.lean")) + sorted(pkg.glob("WeylTop/**/*.lean")) + sorted(pkg.glob("F12/**/*.lean")) \
     + sorted(pkg.glob("Generated/*.lean")) + sorted(pkg.glob("R6/*.lean")) + sorted(pkg.glob("R7/*.lean")) \
-    + sorted(pkg.glob("R8S/*.lean")) + sorted(pkg.glob("R8N/*.lean")) + sorted(pkg.glob("R9/*.lean"))
+    + sorted(pkg.glob("R8S/*.lean")) + sorted(pkg.glob("R8N/*.lean")) + sorted(pkg.glob("R9/*.lean")) + sorted(pkg.glob("R10/*.lean"))
 src, out = {}, {}
 for f in files:
     r = f.relative_to(pkg)
-    flat = r.parts[0] in ("Lumen", "probe-tools", "Generated", "R6", "R7", "R8S", "R8N", "R9") or len(r.parts) == 1
+    flat = r.parts[0] in ("Lumen", "probe-tools", "Generated", "R6", "R7", "R8S", "R8N", "R9", "R10") or len(r.parts) == 1
     name = r.stem if flat else ".".join(r.with_suffix("").parts)
     assert name not in src, name
     src[name] = str(r)
@@ -61,6 +61,19 @@ print(f"build11.py start {now():%Y-%m-%dT%H:%M:%SZ} pid {os.getpid()} in {pkg}; 
       f"{len(MODS) - len(LIGHT)} LOCK ({len(EXCL)} EXCL), {len(LIGHT)} LIGHT", flush=True)
 
 st = {m: None for m in MODS}        # None = waiting, "run" = running, int = exit code
+INCR = os.environ.get("B11_INCREMENTAL")
+if INCR:   # skip a module that the previous log has with exit 0 and the same source prefix, whose .olean exists and
+           # none of whose in-package imports is recompiled (MODS is in dependency order, so imports are decided first)
+    prev = {}
+    for l in pathlib.Path(INCR).read_text().split("\n"):
+        mm = re.match(r"=== (\S+) \(\S+, sha256 ([0-9a-f]{16})\) exit (\d+) ", l)
+        if mm: prev[mm.group(1)] = (mm.group(2), int(mm.group(3)))
+    nskip = 0
+    for m in MODS:
+        h = hashlib.sha256((pkg / src[m]).read_bytes()).hexdigest()[:16]
+        if prev.get(m) == (h, 0) and os.path.exists(out[m]) and all(st[d] == 0 for d in deps[m]):
+            st[m] = 0; nskip += 1
+    print(f"incremental from {INCR}: {nskip} modules up to date (skipped), {len(MODS) - nskip} to compile", flush=True)
 cv = threading.Condition()
 stop = {"flag": False, "status": 0}
 pause_b = {"flag": False}

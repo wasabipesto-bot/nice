@@ -80,7 +80,7 @@ chain = [("Inputs", "F12S/Inputs.lean", "conj12_of_inputs", "F12S/Main.lean")] +
      for s in ["", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]] + \
     [("Remaining12", "F12S/Remaining12.lean", "conj12_of_remaining12_M3", "F12S/Remaining12M3.lean")] + \
     [(f"Remaining{s}", f"F12S/Remaining{s}.lean", f"conj12_of_remaining{s}", f"F12S/Remaining{s}.lean")
-     for s in ["13", "14", "15"]]
+     for s in ["13", "14", "15", "16"]]
 for s, p, t, f in chain:
     assert re.search(rf"^theorem {t}\b", (pkg / f).read_text(), re.M), t
 F = {s: [n for n, _ in fields(p, s)] for s, p, _, _ in chain}
@@ -135,6 +135,9 @@ LABEL = {
  "F12S.R7.c12_63i_M3": "C12.63 (i) (the field `c12_63i`), DERIVED in Lean from the fields `c12_67`, `c12_68` "
      "(which stay hypotheses) and a numeric ledger checked by the kernel (round 7); audited as a stand-alone "
      "theorem (`AUDIT-R7.md`, verdict yes); integration not yet audited",
+ "F12S.R10.c12_32_R10": "C12.32 (the field `c12_32`), PROVED in Lean from its written proof (four-bridge on "
+     "cofactor-four, with XII5 Lemmas 1–8, XII7 Lemma R, XII2 Lemma 5), round 10; a closed theorem, no hypothesis; "
+     "audited as a stand-alone theorem (`AUDIT-R10.md`, verdict yes, with notes); integration not yet audited",
  "F12S.R9.c12_62_M3": "C12.62 (the field `c12_62`), PROVED in Lean from the written argument formalised and a "
      "numeric ledger checked by the kernel (round 9: 354 phase cases, four direction rounds, eight progression tests); "
      "a closed theorem, no hypothesis; audited as a stand-alone theorem (`AUDIT-R9.md`, verdict yes); integration not "
@@ -204,6 +207,9 @@ dis = [
   "projections `c12_67`, `c12_68`)",
   ["R7/R7M3.lean", "R7/R7M3H.lean", "R7/R7Ledger.lean", "R7/R7Final.lean", "R7/R7Rows9Ok.lean", "R7/R7Lines9.lean",
    "R7/R7Cover.lean", "R7/R7Check69M9.lean", "R7/R7Defs.lean", "R7/R7Link.lean"]),
+ ("F12S.R10.c12_32_R10", None, "the field `c12_32` of `Remaining15`, in `remaining15_of_remaining16`",
+  ["R10/R10F3Final.lean", "R10/R10Defs.lean", "R10/R10E1Class.lean", "R10/R10E3Even.lean", "R10/R10E4Last.lean",
+   "R10/R10O1Class.lean", "R10/R10O2CaseI.lean", "R10/R10O3CaseII.lean"]),
  ("F12S.R9.c12_62_M3", None, "the field `c12_62` of `Remaining14`, in `remaining14_of_remaining15`",
   ["R9/R9M3.lean", "R9/R9E1Ledger.lean", "R9/R9M3H2.lean", "R9/R9M3H.lean", "R9/R9C6Phase.lean", "R9/R9F_CasesOK.lean",
    "R9/R9D3Shift.lean", "R9/R9B4Line.lean", "R9/R9Defs.lean", "R9/R9CheckM3.lean"]),
@@ -236,6 +242,7 @@ CHANGE = {
  "Remaining13": "removed, DERIVED in Lean from `c12_67`, `c12_68` (which stay) and a numeric ledger (round 7): "
      "`c12_63i` (`F12S.R7.c12_63i_M3`); goes through `conj12_of_remaining12_M3`",
  "Remaining14": "removed, PROVED in Lean from a numeric ledger (round 8): `c12_55s` (`F12S.R8.S.c12_55s_M3`)",
+ "Remaining16": "removed, PROVED in Lean from its written proof (round 10): `c12_32` (`F12S.R10.c12_32_R10`)",
  "Remaining15": "removed, PROVED in Lean from a numeric ledger (round 9): `c12_62` (`F12S.R9.c12_62_M3`)",
 }
 
@@ -278,9 +285,9 @@ units = [("the `F12S/C55/` files (`c12_55_holds`, `c12_55n_holds`)", "c12_55_hol
          ("the eleven copies of pull requests 134 and 136, `F12S/C37C58.lean`, `Remaining10`", "Remaining10"),
          ("the eighteen copies of pull requests 138, 140 and 142, the two generated files `Generated/MixedLedger.lean`, "
           "`Generated/OddCert.lean`, `F12S/C38C45C46.lean`, `Remaining11`", "Remaining11"),
-         ("the integration of rounds 6 to 9 (round INT11: the copies in `R6/`, `R7/`, `R8S/`, `R8N/`, `R9/`, "
-          "`Remaining12`, `Remaining12M3`, `Remaining13`, `Remaining14`, `Remaining15`, `CheckAll`, `build-all.sh`); "
-          "the four theorems themselves are audited as stand-alone theorems (`AUDIT-R6.md` … `AUDIT-R9.md`)", "INT11")]
+         ("the integration of rounds 6 to 10 (round INT11: the copies in `R6/`, `R7/`, `R8S/`, `R8N/`, `R9/`, `R10/`, "
+          "`Remaining12` … `Remaining16`, `CheckAll`, `build-all.sh`); the five theorems themselves are audited as "
+          "stand-alone theorems (`AUDIT-R6.md` … `AUDIT-R10.md`)", "INT11")]
 unaudited = [u for u, key in units if not any(v and key in title for _, title, v in ainfo)]
 
 # designer's assessment: DESIGN-ROUND4.md Part 1 (per-field judgments) and DESIGN-ROUND5.md §2.4 (ranking)
@@ -295,11 +302,11 @@ assert len(rank5) == 12, rank5
 rk_after = " ".join(rk[rk.index("Ranks 4 to 12"):].split())
 NARROW = {"c12_45r": "c12_45", "c12_46r": "c12_46", "c12_65o": "c12_65b"}
 base = lambda f: NARROW.get(f, f)
-GONE11 = ["c12_62", "c12_69", "c12_63i", "c12_55s"]   # INT11: removed from the written group (ranks 3, 4, 8, 9 of Round 5)
+GONE11 = ["c12_62", "c12_69", "c12_63i", "c12_55s", "c12_32"]   # INT11: removed from the written group (ranks 3, 4, 8, 9, 11)
 assert all(f in F["Remaining11"] and f not in F[LAST] for f in GONE11)
 written = [(r, f, route, legs) for r, f, route, legs in rank5 if f not in ("c12_55f", "c12_45") + tuple(GONE11)]
 WR = {f for _, f, _, _ in written}
-assert len(written) == 6 and WR <= {base(f) for f in F[LAST]}, WR
+assert len(written) == 5 and WR <= {base(f) for f in F[LAST]}, WR
 assert [f for _, f, _, _ in rank5 if f in GONE11] == GONE11
 others = [f for f in F[LAST] if base(f) not in WR]
 assert len(others) == 10, others
@@ -326,26 +333,21 @@ assert len(reproofs) == 0, reproofs      # INT11: the one re-proof field, `c12_5
 o.append(f"Each of the {NF} hypotheses is the statement of one recorded result, one of them (`c12_65o`) narrowed to "
          "part of it.")
 o.append("")
-o.append(f"**Latest round (INT11: `c12_69`, `c12_63i`, `c12_55s`, `c12_62` replaced by the Lean theorems of rounds 6 to 9, "
-         f"`Remaining12` … `Remaining15`): {STATUS if STATUS else 'prepared; full build not yet run'}.**")
-o.append("")
-o.append(INT10)
-o.append("")
-o.append(INT9)
+o.append(f"**State: {STATUS if STATUS else 'not yet built'}.**")
 o.append("")
 STD = "a subset of `[propext, Classical.choice, Quot.sound]`"
-o.append("**Round INT11: four fields are no longer hypotheses: `c12_69`, `c12_55s` and `c12_62` are PROVED in Lean from "
-         "numeric ledgers checked by the kernel (with the written arguments formalised); `c12_63i` is DERIVED in Lean from the fields `c12_67`, `c12_68`, "
+o.append("**Five fields of `Remaining11` are no longer hypotheses: `c12_69`, `c12_55s`, `c12_62` and `c12_32` are PROVED in "
+         "Lean (the first three with numeric ledgers checked by the kernel); `c12_63i` is DERIVED in Lean from the fields `c12_67`, `c12_68`, "
          "which remain hypotheses, and a numeric ledger checked by the kernel.** `Remaining12` is `Remaining11` "
          "without `c12_69`, `Remaining13` is `Remaining12` without `c12_63i`, `Remaining14` is `Remaining13` without "
-         "`c12_55s`, `Remaining15` is `Remaining14` without `c12_62`; in each, the other fields are copied verbatim "
-         "(generated by `int-tools/gen_remaining12.py`; without comments identical to the builders' audited drafts) and pass by bare projection, and the converse map "
-         "(`remaining12_of_remaining11`, …) shows that nothing is strengthened. Each of the four Lean theorems was "
+         "`c12_55s`, `Remaining15` is `Remaining14` without `c12_62`, `Remaining16` is `Remaining15` without `c12_32`; in each, the other fields are copied verbatim "
+         "(generated by `int-tools/gen_remaining12.py`; for 12 to 15 without comments identical to the builders' audited drafts) and pass by bare projection, and the converse map "
+         "(`remaining12_of_remaining11`, …) shows that nothing is strengthened. Each of the five Lean theorems was "
          "built and audited as a STAND-ALONE theorem in its own round (independent auditor, own rebuild from empty, "
-         "type compared with the package's field); their integration into this package (round INT11) is not yet "
-         "audited. Each round's files are copied unmodified into `R6/`, `R7/`, `R8S/`, `R9/` (and the track-N modules round 9 imports into `R8N/`) (hashes and origins in each "
+         "type compared with the package's field); their integration into this package (round INT11) has no independent "
+         "audit yet (pending). Each round's files are copied unmodified into `R6/`, `R7/`, `R8S/`, `R9/`, `R10/` (and the track-N modules round 9 imports into `R8N/`) (hashes and origins in each "
          "directory's `SHA256SUMS`; the stage files in `int-tools/stages11.sha256`); the round reports are copied "
-         "as `AUDIT-R6.md` … `AUDIT-R9.md`. Kernel evaluation is `decide +kernel` throughout, never "
+         "as `AUDIT-R6.md` … `AUDIT-R10.md`. Kernel evaluation is `decide +kernel` throughout, never "
          "`native_decide`; Lean's kernel and its GMP-accelerated `Nat` arithmetic are trusted.")
 o.append("")
 o.append("**Round 6, `c12_69` (C12.69, `contrib/lumen/progression-grid/`): `F12S.R6.c12_69_M3 : F12S.R6.Field69` "
@@ -403,6 +405,21 @@ o.append("**Round 8, `c12_55s` (C12.55 re-proof §5.3: divisor-ranks §5.3 with 
          "audited: it bears on the description 'from its written proof', not on correctness. Round 6's and round "
          "7's own audits. […] Track N (`R8N*`) and round 9.\"")
 o.append("")
+o.append("**Round 10, `c12_32` (C12.32, `contrib/lumen/four-bridge/`): `F12S.R10.c12_32_R10 : F12S.R10.Field32` "
+         "(`R10/R10F3Final.lean`), a closed theorem whose type is the field's (the round-10 auditor: `Field32`'s body "
+         "Expr-equal to the field's type, no hypothesis, `[propext, Classical.choice, Quot.sound]`, rebuilt from empty; "
+         "verdict \"yes, with notes\"). Audited as a stand-alone theorem; integration not yet audited.** Proved in Lean "
+         "from its written proof (four-bridge on cofactor-four, with XII5 Lemmas 1–8, XII7 Lemma R, XII2 Lemma 5): "
+         "`field32_of_ends` from `even_ends` and `odd_ends`; no numeric ledger. 36 modules in `R10/` "
+         "(`R10/MANIFEST-R10.txt`, section A), resting on four lemmas of round 8's `R8SFinal` and on `R6Base`. "
+         "`CheckAll` checks `R.c12_32 : Field32` and the assignment `c12_32 := c12_32_R10`. What its auditor did NOT "
+         "cover, in the auditor's words: \"Line-by-line reading of the proof bodies. They are kernel-checked; the "
+         "faithfulness to the text is sampled as in §3, not proved. A rebuild of the section-A′ modules. […] An "
+         "elaboration of the R10 files with `autoImplicit=false`. […] The 16 per-leg check files other than "
+         "`R10CheckM3`. My `AuditR10` replaces them. The numeric tightness of the O3 margin beyond the builder's "
+         "figures. The kernel checked the inequality itself.\" His notes (`AUDIT-R10.md` §3: the cases x = 1 and "
+         "m − 1, and the changed constants of E1, E4, O2, O3) are recorded there.")
+o.append("")
 o.append("**Round 9, `c12_62` (C12.62, `contrib/lumen/two-lifts/`): `F12S.R9.c12_62_M3 : F12S.R9.Field62` "
          "(`R9/R9M3.lean`), a closed theorem whose type is the field's (the round-9 auditor: exact type, no "
          "hypotheses, `[propext, Classical.choice, Quot.sound]`, rebuilt from empty). Audited as a stand-alone theorem; "
@@ -423,7 +440,7 @@ o.append("**Round 9, `c12_62` (C12.62, `contrib/lumen/two-lifts/`): `F12S.R9.c12
          "(`R9Follow65o`, `Remaining15n`) exists and is left for a later round; it is not in this package "
          "(`R9CheckAll`, which imports it, is not built).")
 o.append("")
-o.append("**Axioms.** Some results of rounds 6 to 9 depend on fewer than the three standard axioms "
+o.append("**Axioms.** Some results of rounds 6 to 10 depend on fewer than the three standard axioms "
          "(`F12S.R6.rows69_survData` on `[propext]` only, `F12S.R9.l6_cover` on `[propext, Quot.sound]`; kernel facts of "
          "rounds 7 and 8 on `[propext]` or on none); "
          f"from round INT11 on, `build-all.sh` accepts for each `#print axioms` line {STD} (the exact three, a proper "
@@ -553,7 +570,7 @@ o.append("|---|---|---|")
 for n, d in R:
     o.append(f"| `{n}` | {recid(d)} | {d.replace('|', '\\|')} |")
 o.append("")
-o.append(f"## The {len(dis)} proved statements (discharged fields, the two round-5 results, the derivations of rounds INT9 and INT10, the four theorems of rounds 6 to 9)")
+o.append(f"## The {len(dis)} proved statements (discharged fields, the two round-5 results, the derivations of rounds INT9 and INT10, the five theorems of rounds 6 to 10)")
 o.append("")
 o.append("Proved in Lean here; any hypotheses they take (such as `Rows` or `In59`) are part of their stated types. The "
          "first file defines the theorem; the others are the main files of its proof (imports not repeated). "
@@ -574,10 +591,10 @@ o.append("**This section is the designers' assessment, not a result**: the ranki
          "hypotheses, and the per-field judgments of `../DESIGN-ROUND4.md` Part 1 for the others (Round 5 does not "
          "treat them). Where the two differ, Round 5 is given. Generated from those files.")
 o.append("")
-o.append(f"**{len(written)} written hypotheses** (11 in round INT9, 10 in INT10; Round 5 §2.4; rank 1 there was `c12_55f`, now "
+o.append(f"**{len(written)} written hypotheses** (Round 5 §2.4; rank 1 there was `c12_55f`, now "
          "not used (blueprint B0, see above); rank 2, `c12_45`, was narrowed to `c12_45r` by blueprint B1 (`smooth_big`) "
-         "and is now derived (round INT10); ranks 3 (`c12_62`), 4 (`c12_69`), 8 (`c12_63i`) and 9 (`c12_55s`) are "
-         "replaced by the Lean of rounds 9, 6, 7, 8 (round INT11); none of these is listed):")
+         "and is now derived; ranks 3 (`c12_62`), 4 (`c12_69`), 8 (`c12_63i`), 9 (`c12_55s`) and 11 (`c12_32`) are "
+         "proved or derived in Lean by rounds 9, 6, 7, 8 and 10; none of these is listed):")
 o.append("")
 o.append("| rank | field | route | legs |")
 o.append("|---:|---|---|---|")
@@ -587,7 +604,7 @@ for r, f, route, legs in written:
 o.append("")
 o.append(rk_after)
 o.append("")
-o.append(f"**The {len(others)} others** (14 in round INT8, 12 in INT9, 10 in INT10 and unchanged in INT11; `c12_37`, `c12_58` (INT9) and `c12_38`, "
+o.append(f"**The {len(others)} others** (`c12_37`, `c12_58` (INT9) and `c12_38`, "
          "`c12_46r` (INT10), all in this group, are now derived; `c12_65b` is narrowed to `c12_65o`; "
          "exact computations, or written results resting on a computation; Round 4's "
          "judgment for each, in the designer's words; (F) and (I) are the two layers named in `../DESIGN-ROUND4.md` Part 1):")
@@ -640,8 +657,8 @@ o.append("")
 o.append("Generated files of ours (not copies; see above), compiled as top-level modules from `Generated/`, hashes, "
          "generators and dates in `Generated/SHA256SUMS`: " + ", ".join(f"`{g}`" for g in GENERATED) + ".")
 o.append("")
-cnt = {d: len(list((pkg / d).glob("*.lean"))) for d in ("R6", "R7", "R8S", "R8N", "R9")}
-o.append("Rounds 6 to 9 (round INT11), byte-identical copies of the audited sources (origins relative to `F12S/` "
+cnt = {d: len(list((pkg / d).glob("*.lean"))) for d in ("R6", "R7", "R8S", "R8N", "R9", "R10")}
+o.append("Rounds 6 to 10 (round INT11), byte-identical copies of the audited sources (origins relative to `F12S/` "
          "in the comment above each hash), compiled flat as top-level modules: "
          f"`R6/` ({cnt['R6']} files: the 222 modules of `R6/MANIFEST-R6.txt`, `R6Link`, `R6CheckM3`), "
          f"`R7/` ({cnt['R7']}: the 45 modules of `R7/MANIFEST-R7.txt`, `R7CheckAll`), "
@@ -649,10 +666,12 @@ o.append("Rounds 6 to 9 (round INT11), byte-identical copies of the audited sour
          "`R8SCheckAll`; its round-6 files are those of `R6/`), "
          f"`R9/` ({cnt['R9']}: the round-9 modules of the closure of `R9M3`, `R9CheckM3`, `R9CheckFrozen`, `R9CheckAllA`, "
          f"`R9CheckL11`; list of record `F12S/audit14-work/AUDITED-SHA256.txt`), `R8N/` ({cnt['R8N']}: the track-N modules "
-         "of round 8 that round 9 imports, nothing else of track N); hashes in each directory's `SHA256SUMS`, generators "
+         "of round 8 that round 9 imports, nothing else of track N), "
+         f"`R10/` ({cnt['R10']}: section A of `R10/MANIFEST-R10.txt`; the check files of its section B are not copied); hashes in each directory's `SHA256SUMS`, generators "
          "and their inputs in its `gen/`. The stage files `F12S/Remaining12.lean`, `Remaining12M3.lean`, "
-         "`Remaining13.lean`, `Remaining14.lean`, `Remaining15.lean` are written by `int-tools/gen_remaining12.py` and differ "
-         "from the builders' audited drafts in comments only (drafts' hashes in `int-tools/stages11.sha256`). "
+         "`Remaining13.lean`, `Remaining14.lean`, `Remaining15.lean`, `Remaining16.lean` are written by "
+         "`int-tools/gen_remaining12.py`; the first five differ from the builders' audited drafts in comments only, "
+         "round 10 has no draft (drafts' hashes in `int-tools/stages11.sha256`). "
          "`R9/R9M3.lean` keeps a stale comment (\"confirm the final module…\") in its import line; copied as audited.")
 o.append("")
 o.append("## How to rebuild")
@@ -669,7 +688,7 @@ o.append("On a machine with the resolved packages (Mathlib and Dan's package alr
          "last full run is `build-all.log`.")
 o.append("")
 mods = re.search(r'^MODS="([^"]*)"', (pkg / "build-all.sh").read_text(), re.M).group(1).split()
-RDIR = {f.stem: d for d in ("R6", "R7", "R8S", "R8N", "R9") for f in (pkg / d).glob("*.lean")}
+RDIR = {f.stem: d for d in ("R6", "R7", "R8S", "R8N", "R9", "R10") for f in (pkg / d).glob("*.lean")}
 srcs = {f"Lumen/{m}.lean" if m in LUMEN else (f"Generated/{m}.lean" if m in GENERATED else
         (f"{RDIR[m]}/{m}.lean" if m in RDIR else
         ("probe-tools/AxiomsY.lean" if m == "AxiomsY" else m.replace(".", "/") + ".lean"))) for m in mods}
@@ -677,7 +696,7 @@ present = [str(f.relative_to(pkg)) for f in sorted(pkg.glob("F12S/**/*.lean")) +
            + sorted(pkg.glob("*.lean")) + sorted(pkg.glob("probe-tools/*.lean")) + sorted(pkg.glob("WeylTop/**/*.lean"))
            + sorted(pkg.glob("F12/**/*.lean")) + sorted(pkg.glob("Generated/*.lean")) + sorted(pkg.glob("R6/*.lean"))
            + sorted(pkg.glob("R7/*.lean")) + sorted(pkg.glob("R8S/*.lean")) + sorted(pkg.glob("R8N/*.lean"))
-           + sorted(pkg.glob("R9/*.lean"))]
+           + sorted(pkg.glob("R9/*.lean")) + sorted(pkg.glob("R10/*.lean"))]
 outside = [f for f in present if f not in srcs]
 if outside:
     o.append("Files present but not in `build-all.sh` when this page was generated (not part of the theorem above): "

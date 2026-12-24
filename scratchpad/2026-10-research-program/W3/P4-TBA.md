@@ -6,95 +6,67 @@ Working files: `W3/pa/`.*
 
 ## State and next step
 
-- 2026-12-24 04:02 UTC: started. Read in full: `W3/BRIEF.md`, `TOOLS/IVORY-RULES.md`, `W2/P4-SINGLE-LABELS.md`,
-  `W2/P4T-TOP-BAND.md`, `W2/REFEREE-P4T.md`, `W2/P4T2-BAND-JOINT.md`, `W2/REFEREE-P4T2.md`.
-- Nothing runs anywhere (no process started on ivory, the M4 or eventeo).
-- **04:40 UTC, the route found (proofs being written below, section by section; until a section exists its
-  statement is only a plan):**
-  1. *Lemma AC* (all coefficients): |Σ_{x<X} e(γ₀+γ₁x+γ₂x²+γ₃x³)| ≥ δX ⟹ one Q ≤ 2^226δ^−74 with ‖Qγ_i‖ ≤ B_iX^−i
-     for i = 1, 2, 3 (B ≤ 2^785δ^−257), from the record's `invTop` (d = 2, 3) and Abel summation on sub-intervals
-     where the non-integral remainder varies by ≤ 1/8. No integrality hypothesis.
-  2. *Lemma ME* (E1 with smooth marks, at top level h = 0, m = L − 1): a "mark" is a smooth majorant ψ(n^e/b^(t+1))
-     of a digit indicator at a TOP position t ≥ e·m − κ + G₁, with Fourier frequencies |g| ≤ G_max. For a middle
-     pattern on good positions (t ≤ e·m − κ − 2) the joint sum equals b^(−#pattern)·Σψ up to an ABSOLUTE error
-     X·b^(−#pattern−ρ), on every level-0 fibre with low part outside line E's kind of exceptional set. Reason: the
-     marks perturb the three coefficient "windings" by at most Ω = 4rG_max·b^(κ−G₁+1), and the middle coefficients lie
-     in the lattice b^(κ+1)X^(−i)ℤ; if B + B₀Ω < b^(κ+1), Lemma AC forces exact integrality of the middle part,
-     i.e. Res⁺ as in line E's Lemma P. So G₁ = κ_B + log_b(8rG_max) + 1 does not depend on κ.
-  3. *Ladder in κ, not in the top block:* κ_i = κ₀ + i(G₁ + 1) at the SAME level 0. top_i ⊔ gap_i ⊔ mid_i, with
-     gap_i (G₁ + 1 levels per power) ⊆ top_(i+1). Decompose E by the first i with gap_i free of J; on that part
-     every top J-hit is a mark, the middle count is the model's (Bonferroni with a non-negative weight), and the
-     price is the band's own law: Σ over mark sets of Pr(marks) = 1 + O(√q·b^(−1/6) + G₁²q/b) with the one-power
-     Lemma TOP-k only. Arithmetic ladder ⇒ no tripling, no determined set, no T-good blocks, no partial-block loss.
-  4. *Expected main statement (Theorem U4):* #E(J, 1_J) ≤ (1 + O(b^(−δ/2)))·#I_b·P_b(1_J) for every q ≤ b^(1/3−δ),
-     b ≥ b₅(δ); with Corollary B1 two-sided. This is the conclusion (TBA) was meant to give (Theorem S), obtained
-     directly. (TBA) itself: summed form follows; per-position form needs a two-power pair law for the band (plan
-     in §6).
-- 04:50 UTC: the director's added step (the outside Lean proof of conjecture 1 and (TBA)) is answered in §9
-  below: **no**, neither by content nor by method; (TBA) stays open in the record for every base.
-- 05:05 UTC: §2 (Lemma AC, AC′), §3 (marks, Proposition X′, Lemma ME) and §4 (Theorem U4 and Corollary U4, with
-  proof) are written in full below. **Main statement [P, not refereed]: for every δ ∈ (0, 1/3), b ≥ b₅(δ),
-  b mod 5 ≠ 1 and every J with |J| ≤ b^(1/3−δ): |#E(J, 1_J)/(#I_b·P_b(1_J)) − 1| ≤ 7b^(−δ/2)** (upper bound new,
-  lower bound = Corollary B1). It rests on the record's `invTop`/`linear_sum_bound` [L] and on line E.
-- **Next step:** a toy-size test of Lemma ME's mechanism (`W3/pa/me_test.py`); §5 ((TBA): summed form, per-position
-  form, the pair law); §6 narrowest open statement; §7 table; §8 not checked, rules, what runs; §0 result in short.
+- **State at 05:23 UTC (2026-12-24), after a self-check read of §§2–5 from the file (two clarifying sentences on ω(b) added in §5): the report is complete in the form below; nothing runs anywhere**
+  (ivory: two runs of `W3/pa/me_test.py`, 2 s and 1 s, ended; the M4 and eventeo were not used; no PID to record).
+- Done: §0 result; §1 why the recorded routes stopped; §2 Lemma AC; §3 marks, Lemma ME, test; §4 Theorem U4 and
+  Corollary U4 (two-sided single-label count for |J| ≤ b^(1/3−δ)); §5 (TBA): summed form, pair law, per position
+  with C_A = 6; §6 narrowest open statement; §7 table; §8 not checked, rules, slips; §9 the director's added step
+  (the outside Lean proof of conjecture 1 does not give (TBA)).
+- **Next step (for whoever continues):** an independent referee for §§2–5, in the order of §8's list (Lemma ME
+  step (b)–(c) first). Then the three repairs of §6 towards |J| ≤ b^(1/2−δ): two-sided marks (minorants), Lemma PL
+  inside the gap sums of §4, a bottom ladder in place of Lemma G.
+- History: started 04:02 UTC; route found 04:40 UTC; added step answered 04:50 UTC (these three times were typed
+  by hand, see §8).
 
-## 9. The outside proof of conjecture 1 and (TBA) (the director's added step)
+## 0. Result in short
 
-Read (not built, not run; all statements below are **[L]**, read from the files of the unmodified clone
-`Z12/src-df752ab/conjectures/submissions/1-perfperfperf/Niceness-1-Lean-494/`): `README.md`, `GUIDE.md`,
-`Exact.lean`, `Joint.lean`, `FiniteBound.lean`, and the headline statements of `Bands.lean`, `PermActual.lean`,
-`PermFar.lean`, `PermProjection.lean`, `PermMasks.lean`, `MixingTheorem.lean`, `CarryFar.lean`,
-`CarryUniform.lean`, `ManyPacket.lean`, `ManyConclusion.lean`, `MiddleUniform.lean`, `Exterior.lean`.
+Setting of the record (`W2/P4-SINGLE-LABELS.md`): b ≥ 2^100, b mod 5 ≠ 1, I_b the roots n whose square and cube
+have b digits together, J a set of q labels, E(J, 1_J) = {n ∈ I_b : every label of J occurs exactly once among the
+b digits of n², n³}, P_b(1_J) the model probability (b independent uniform digits; ≈ e^(−q)).
 
-**Answer: no.** The package neither contains nor implies by its method the single-label count for a prescribed
-sub-family J (neither (TBA), nor the upper bound of Theorem S, nor the lower bound of Corollary B1), for bases
-2^k or any other base.
+- **Corollary U4 [P, not refereed] (§4).** For every δ ∈ (0, 1/3) there is an effective b₅(δ) such that for
+ every b ≥ b₅(δ) with b mod 5 ≠ 1 (composite b: also 6^ω(b) ≤ b^(δ/2), 14·3^ω(b) ≤ b^δ, as in Corollary B1) and
+ **every J with |J| ≤ b^(1/3−δ): | #E(J, 1_J)/(#I_b·P_b(1_J)) − 1 | ≤ 7b^(−δ/2).** The upper bound is new (Theorem U4,
+ explicit); the lower bound is the record's Corollary B1. This is the conclusion of the record's Theorem S,
+ now without the hypothesis (TBA); the record had the upper bound up to c₁(ln b)³/ln ln b.
+- **Theorem TBA [P, not refereed] (§5.3).** (TBA) of P4T §5.1 holds as stated, with C_A = 6, for every
+ δ ∈ (0, 1/3), b ≥ b_A(δ) and q ≤ b^(1/3−δ): for every p ∈ Θ₁ and w ∈ J,
+ #{n ∈ E : digit_p(n) = w} ≤ 6·#{n ∈ I_b : digit_p(n) = w}·P_b(1_J) + b^(−3)·#I_b·P_b(1_J).
+ (For every non-leading top position of top-distance ≥ D₂ = O(1/δ²), with 5·#I_b/b in place of the first term.)
+ **Proposition 5.1 [P]:** the summed form, Pr(E ∩ {a J-hit in the top ≈ 9,400q levels}) ≤ 3b^(−δ/2)·P_b(1_J).
+- **How (§§2–3).** *Lemma AC [P on the record's `invTop`, `linear_sum_bound`]:* a cubic exponential sum of size
+ ≥ δX has one Q ≤ 2^226δ^(−74) with ‖Qγ_i‖ ≤ 2^786δ^(−257)X^(−i) for i = 1, 2, 3, also on sub-intervals, with no
+ integrality hypothesis. *Lemma ME [P]:* line E's Theorem E1 with r ≤ b/3 smooth weights ("marks":
+ Fejér-smoothed majorants of digit indicators) on TOP positions, at top level 0, on every fibre with low part
+ outside one exceptional set and on every sub-interval of it, with an absolute error; the gap between marks
+ and pattern is G₁ = 74d + 2ρ₂ + 6 levels whatever the top discard κ is. *The ladder* is then in κ
+ (κ_(i+1) = κ_i + G₁ + 1) at the same level 0: the gap of one step lies in the marked top of the next, and E is
+ decomposed by the first gap free of J-labels. The band's own law is needed only for one power at a time
+ (Lemma TOP-k of the record); for (TBA) per position also a pair law for a bounded number of digits (Lemma PL).
+- **What the earlier routes lacked (§1)**, **the narrowest open statement (§6):** the same count for
+ b^(1/3−δ) < |J| ≤ b^(1/2−δ); the exponent 1/3 comes from three losses of the method, each with a named repair.
+- **The outside Lean proof of conjecture 1 (§9):** it neither contains nor implies (TBA) or any count for a
+ prescribed sub-family J.
+- **[C] (§3.5):** a toy-size test of the mechanism of Lemma ME (b = 6): supports it for every leading digit.
 
-**9.1 What its counting statements are about [L].** Bases b = 2^k, k ≥ 3, 4 ∤ k (`powTwoFamily`); roots in the
-sieve set `A b`. The only test functions are indexed by `Joint.Target b := Option {p // p ∈ swaps b}`:
-`none` is "pandigital" (all b labels once), `some (i, j)` is a level-one swap profile (two labels twice, two
-labels missing, in a prescribed pattern). `Joint.observed b t` is the number of roots with that profile, and it
-is read off as ONE coefficient (`Joint.index b t`, a full histogram of all b labels) of the generating
-polynomial `Joint.actual b = Σ_n digitProduct(word n)`. The comparison statements are
-`Joint.Discrepancy` (|coefficient of actual − projected| ≤ #A_b·e^(−b), for these targets only),
-`Joint.Bounds` / `Joint.finite_bounds` (11·M ≤ 25·observed ≤ 41·M with M = `mainTerm b`, three margins of 1/5),
-`Joint.finite_conclusion` (the inequality of conjecture 1 at one base), `Joint.fixed_accuracy`. No declaration
-counts roots in which a sub-family J of labels occurs exactly once and the other labels are free; no
-declaration has precision 1 + o(1) (the README says that no convergence of the normalised ratio is claimed).
+## 1. Why the recorded routes stopped, and what is different here
 
-**9.2 Why the method does not give counts for a prescribed sub-family [J], with the reasons.**
-(a) *The analytic input needs uniform masks at a positive proportion of the positions.* The minor-arc statement
-is `Circle.ActualMany` (`PermActual.lean`): for bounded masks f_i : digits → ℂ, one per position, with at least
-λ·b positions whose masks have Gowers norm ≤ d: |Σ_n ∏_i f_i(digit_i)| ≤ e^(−rate·b)·#A_b (masks elsewhere
-arbitrary and bounded; proved through `Carry.word_uniform`). Its companion `Circle.ActualFar` and the model's
-`Circle.complex_projection_bound` (4ε^(#S−4ℓ) for masks that are `Weak`, i.e. have ALL Fourier coefficients,
-the mean included, at most ε) are of the same kind. For the full label set the extraction masks are
-f(d) = z_d with independent unimodular z_d, which are uniform for most z. For a sub-family J with q = |J| ≪ b
-the extraction masks are f(d) = 1 for d ∉ J and z_d for d ∈ J: mean ≥ 1 − 2q/b, so no position is uniform or
-weak, for any z; the statements have empty hypotheses. Splitting f = mean + g helps only for the products with
-at least λ·b factors g (g has small Gowers norm when q/b is small); the products with fewer than λ·b factors g
-are joint pattern counts on up to λ·b positions, top positions included, to relative precision 1 + o(1): that
-is the E1-type statement with band positions which (TBA) asks for, and the package has no such statement (its
-bound for the non-uniform positions is the trivial |f_i| ≤ 1, which loses the factor e^(−q) that is the whole
-main term here).
-(b) *The precision is a constant factor.* The main-term evaluation is taken with margins 1/5
-(`Joint.Bounds.permutation`, `.exterior`): the off-diagonal rational frequencies are bounded in ℓ¹ by a fixed
-fraction of the diagonal (`Joint.permutation_l1`, a mixing statement for random bijections positions → labels,
-specific to the full label set), and the exterior digits (a guard of ⌊3η·rootLen⌋ positions at both ends of
-both words) enter through a count of injections to within a factor 1 ± 1/5. A two-sided count for J needs
-1 + O(b^(−δ/2)).
-(c) *The comparison is with the main term of the full label set.* The inclusion "pandigital ⊂ E(J, 1_J)" gives
-only the lower bound #E ≥ (11/25)·M, which is smaller than #I_b·P_b(1_J) by a factor e^(−b+q+o(b)).
-So what remains of (TBA) after that proof is all of it: every base, the whole range of |J| beyond
-c₁(ln b)³/ln ln b. What the package shows that is relevant in kind: exponential-sum control with *arbitrary
-bounded masks on the band positions* is available when a positive proportion of the other masks is uniform;
-the single-label problem is the opposite regime (no uniform mask, precision 1 + o(1)).
-
-**9.3 Not checked.** I did not build the package and did not read its 473 files beyond those named; whether its
-proof is correct is the business of assignment R1 of `Z12/BRIEF.md`. The answer above depends only on the
-statements of the named declarations.
-
+1. *The top block.* Theorems U, U2, U3 fix a top block of ĥ digits of n (level ĥ ≥ 1) so that the digits above
+ the band are constant on a block ("determined set", T-good blocks). The band of level ĥ_i (≈ 3ĥ_i + κ levels)
+ must lie in the determined set of the next level, which forces ĥ_(i+1) ≥ 3ĥ_i + κ: a geometric ladder, about
+ log₃ b steps, and Lemma G's loss q/R_t with R_t ≤ log₃ b. U2/U3 replace the union bound by products over
+ bands, which needs the band's own joint law and reaches (ln b)³/ln ln b.
+2. *One marked band position by runs* (P4T2 Proposition 2.2): the marked digit is constant on runs of x, E1 is
+ applied run by run, and the error b^(−d)X per run allows a mark only within ≈ ρ levels of the middle.
+3. *Any norm of 1_E* loses e^(q/r′) (P4T2 §4.5), and (CF_η)/(TB*) ask for a statement about the middle given a
+ band digit that the record's E1 could not give.
+Here: (i) a mark is a trigonometric polynomial in n^e/b^(t+1); its frequencies shift the three coefficients of
+the phase by at most Ω, and the middle's coefficients live in a lattice of spacing b^(κ+1); so a mark may sit
+anywhere above a gap of G₁ levels, and E1 holds jointly with any r ≤ b/3 marks (Lemma ME). (ii) At top level 0
+nothing above the middle is "determined": every position above the gap is markable, so no exceptional top
+blocks, no T-good blocks, no partial-block term. (iii) The unavoidable gap of G₁ levels is made markable by
+the next step of a ladder in κ, which is arithmetic (κ_i = κ_0 + i(G₁ + 1)), so it has as many steps as needed
+(k_max ≈ q/(δ ln b)) and the event "all k_max gaps are hit" has probability ≤ b^(−5)e^(−q).
 ## 2. Lemma AC: a cubic exponential sum that is large has all three coefficients near rationals with one denominator [P, on the record's `invTop` and `linear_sum_bound`, which are [L]]
 
 Notation: e(t) = exp(2πit), ‖t‖ = distance to the nearest integer. Inputs **[L]** (Lean-checked in the record,
@@ -157,7 +129,6 @@ f_i ≥ i, ‖Qγ_i′‖ ≤ c_iδ′^(−f_i)Y^(−i) = c_iδ^(−f_i)X^(−f_
 
 **In powers of b.** For b ≥ 2^100 and δ = b^(−d), d ≥ 1: B₀ ≤ b^(74d+3) and B′ ≤ b^(257d+8). Put
 **κ_Q := 74d + 3, κ_B := 257d + 8.**
-
 ## 3. Marks, and Lemma ME: line E's Theorem E1 with smooth weights on TOP positions [P on §2 and on line E's Lemmas C, R, D4.1–D4.5, (F0)–(F8)]
 
 ### 3.1 Parameters, fibres, positions
@@ -256,6 +227,25 @@ is bounded run by run (error b^(−d)X per run), which allows a mark only where 
 its frequencies can move the three coefficients (Ω ≈ N·b^ω windings), against the spacing b^(κ+1) of the lattice
 in which the middle's coefficients live. So a mark may sit anywhere above the gap, the leading digits included,
 and any number r ≤ b/3 of marks is allowed at the price ∏W_i ≤ b^r in the error.
+
+### 3.5 Test of the mechanism at toy size [C]
+
+Program `W3/pa/me_test.py` (ivory, 2 s and 1 s; outputs `W3/pa/me_test_out_b6.txt`, `me_test_out_b6_H234.txt`).
+b = 6, m = 8, s = 2, X = 6^6 = 46,656; fibres n = H·b^m + x·b^s + a for every leading digit H = 1, …, 5 (a = 7; for
+H = 1, 5 also a = 6). Sharp marks (digit indicators, not the smooth majorants) at the levels e·m, patterns g
+levels below; the total-variation distance between the joint law and (law of the marks) × (uniform pattern):
+
+| g | mark (2, 2m) × pattern (3, 3m − g) | mark (3, 3m) × pattern (2, 2m − g) | two marks × two patterns |
+|---|---|---|---|
+| 1 | 0.010 – 0.079 | 0.096 – 0.351 | 0.58 – 0.81 |
+| 2 | 0.002 – 0.009 | 0.038 – 0.053 | 0.11 – 0.29 |
+| 3 | 0.002 – 0.003 | 0.007 – 0.009 | 0.036 – 0.118 |
+| 4 | 0.001 – 0.005 | 0.002 – 0.003 | 0.028 – 0.049 |
+
+(ranges over the seven fibres; at g = 5, 6, 7, where only sampling noise is left, the values are 0.003–0.009
+for the pairs and 0.026–0.065 for the quadruples, so g ≥ 4 is at the noise level). The distance falls by about a factor b per level of gap, which is the
+boundary effect of sharp indicators, and no leading digit H behaves differently. This is the picture behind
+Lemma ME (marks and patterns decouple across a gap, on every level-0 fibre); it is not a test of its constants.
 
 ## 4. Theorem U4: the upper bound for every label once, for all q ≤ b^(1/3−δ) [P on §§2–3 and the record's Lemmas W, B, LOW, TOP, TOP-k, G; not refereed]
 
@@ -386,15 +376,16 @@ Hence the ratio is ≤ (1 + 0.34ε)(1 + (3.01 + o(1))ε)(1 + 2b^(−4))/(1 − �
 
 ### 4.5 Where the exponent 1/3 enters, and what the ladder costs
 
-- The gaps: each of the k_max gaps has γ ≈ 4200q positions, and a gap is hit with probability ≈ γq/b by the
- band's own law; one-power bounds give ≤ γ(q/b)^(1/2) per forced hit after the geometric mean. Both are o(1) iff
- q³ ≪ b. Beyond q = b^(1/3) the hits in a gap of O(q) levels are no longer rare, and the route needs the middle
- law with a shorter gap (G₁ = o(b/q)), i.e. an inverse theorem with a loss smaller than a power of δ = b^(−Θ(q)).
- This is the same wall as line E's j ≈ b/(10⁴ log b) reached from the other side: here j ≈ 8.4q positions are
- needed jointly and the discarded top is Θ(q) levels per step.
-- Lemma G for the bottom costs q/R_b = ε and needs R_bλ ≪ b, i.e. q²b^(δ/2)ln b ≪ b: no constraint below b^(1/3).
-- Nothing in the proof uses a top block: the determined set, T-good blocks, the tripling ladder ĥ_(i+1) = 3ĥ_i + κ
- and the partial-block term 3b^(−1/3−h) of the record's Theorems U, U2, U3 do not occur.
+- *The gaps.* Each gap has γ ≈ 4200q positions. In 𝒯₀ a forced hit in a gap costs γ·x = γ(q/b)^(1/2), because
+ the band's law is used one power at a time and through a geometric mean; this is o(1) iff q³ ≪ b. (The true
+ probability of a hit in a gap is ≈ γq/b ≈ 4200q²/b; §6, item 2.)
+- *The bottom.* Lemma G costs q/R_b = ε, and the R_b = ⌈q/ε⌉ bottom bands enter β*, so the factor e^(2qβ*/b) needs
+ q·R_bλ ≪ b, i.e. q³·b^(δ/2)·ln b ≪ b (§6, item 3).
+- *The leading digits.* ℓ₂(J) ≈ √q·b^(−1/6) is o(1) iff q ≪ b^(1/3) (§6, item 1; the same term is in Theorem B).
+- *The ladder itself* costs nothing of this kind: k_max ≈ q/(δ ln b) steps, κ_(k_max) = O(q²/(δ ln b)) levels, and
+ the requirements κ_(k_max) ≪ b and q·κ_(k_max) ≪ b hold up to q = b^(1/3). Nothing in the proof uses a top block:
+ the determined set, T-good blocks, the tripling ladder ĥ_(i+1) = 3ĥ_i + κ and the partial-block term 3b^(−1/3−h) of
+ the record's Theorems U, U2, U3 do not occur.
 
 ## 5. (TBA) itself [P on §§2–4; not refereed]
 
@@ -408,7 +399,8 @@ e·ĥ₁ + κ_rec + 1 ≤ 4κ_rec + 19 + 3σ_rec ≤ 104d_rec + 23 + 3σ_rec ≤
 **Proposition 5.1.** Under (S₄), for the set top_1 = top_0 ⊔ gap_0 of all positions of level ≥ e·m − κ_0 − 1
 (about 9,400q top levels of each power; it contains Θ₁):
  Pr(E ∩ {Z_(top_1) ≥ 1}) ≤ 𝒦·F·(1 + b^(−ρ₂))^q·𝒯₀·P_b(1_J) + b^(−4)e^(−q) + (q/R_b)·Pr(E),
-and this is ≤ 3b^(−δ/2)·P_b(1_J) for b ≥ b₅(δ).
+and this is ≤ 3b^(−δ/2)·P_b(1_J) for b ≥ b₅(δ) (composite b: under the two conditions on ω(b) of Corollary U4;
+they enter only through Pr(E) ≤ (1 + 7ε)P_b(1_J) in the last term).
 *Proof.* E ∩ {Z_(top_1) ≥ 1} ⊆ (E_u ∩ {Z_(top_1) ≥ 1} ∩ N) ∪ (I_b ∖ N) ∪ (E ∩ {Z_(Γ_u) ≥ 1}) for every u; average over
 u ∈ U_b as in Lemma G. For n ∈ E_u ∩ {Z_(top_1) ≥ 1} ∩ F_i the mark set 𝔪(n) of Step 1 is not empty (i = 0:
 Z_(gap_0)(n) = 0, so the hit is in top_0; i ≥ 1: 𝔪(n) meets gap_0). So (∗) holds with the sum restricted to
@@ -468,6 +460,8 @@ D₂ := D₀ + r*·g₀** (= O(1/δ²)). n* := ν₀ + 1 + r*γ (≥ the number 
  #{n ∈ E(J, 1_J) : digit_(p₀)(n) = w₀} ≤ (5/b + b^(−3))·#I_b·P_b(1_J) ≤ 6·#{n ∈ I_b : digit_(p₀)(n) = w₀}·P_b(1_J) + b^(−3)#I_bP_b(1_J).
 In particular **(TBA) of P4T §5.1 holds with C_A = 6** for every δ ∈ (0, 1/3), every b ≥ b_A(δ) and every J with
 q ≤ b^(1/3−δ): all p ∈ Θ₁ are in top_0 with top-distance ≥ κ_rec + 4 ≥ 39δ ln b, which is ≥ D₂ once ln b ≥ C/δ³.
+No condition on ω(b) is used here: only mark sets 𝔪 ∋ (p₀, w₀) occur, so S_B (Lemma LOW, Step 3 (a)) does not
+enter, and Pr(E) is not used (Lemma G's argument is applied to E ∩ 𝒟 itself: Z_(∪Γ_u) ≤ q on E).
 
 *Proof.* Write 𝒟 := {digit_(p₀) = w₀}. As in Lemma G, restricted to 𝒟:
  Pr(E ∩ 𝒟)(1 − q/R_b) ≤ max_u Pr(E_u ∩ 𝒟 ∩ N) + 2b^(−σ).
@@ -512,3 +506,145 @@ same proof with Lemma TOP-k′ alone, in place of Lemma PL, gives the bound with
 C·(q + ln b)(1 + q³/b)/b [J: the sums are those above with min(b^(−1)(q/b)^(k₀), (q/b)^(k₁)); not written out]. An
 absolute constant there needs the joint law of one shallow digit of n^(e₀) with one or two digits of the other
 power: the frequencies of a shallow mark are major-arc for Lemma AC′, so Lemma PL does not apply as it stands.
+
+## 6. The narrowest open statement, and what the three losses of §4 are
+
+With §§4–5 the single-label line for "every label of J exactly once" is closed up to q = b^(1/3−δ) (subject to the
+referee): two-sided count, (TBA) summed and per position. What is open next, as narrowly as I can state it:
+
+**(N) [open].** For every δ > 0 and b ≥ b(δ), b mod 5 ≠ 1: for every J with b^(1/3−δ) < |J| ≤ b^(1/2−δ),
+#E(J, 1_J) = (1 + o(1))·#I_b·P_b(1_J).
+
+Why I state it with the same main term [P for the model identity, J for the rest]: Lemma W (a) gives
+P_(b−1)(1_J − e_w) = P_b(1_J) = P_(b−1)(1_J) exactly (w ∈ J). So in the model, whatever value one digit takes, in J
+or not, the other b − 1 digits complete the event with the same probability: the non-uniform law of the two
+leading digits does not change the main term. The exponent 1/3 enters §4 through three losses, each of the
+method and each with a named repair:
+1. *The leading digits* (ℓ₂(J) ≈ √q·b^(−1/6) in 𝒯₀, and the same term in Theorem B's τ_top): a one-sided bound, because
+ a majorant cannot express "this top digit is not in J". Lemma ME is an equality with an absolute error and
+ holds for any trigonometric polynomials, so it also holds for minorants; with both, the events
+ {the set of J-hits in top_i is exactly 𝔪} can be weighted two-sidedly and the term disappears. Not done.
+2. *Two hits in two gaps* (the factor y² ≈ γ²q/b in 𝒯₀): the one-power bound gives (q/b)^(max(k₂,k₃)), which for one
+ square and one cube position is q/b instead of (q/b)². Lemma PL gives (q/b)² when the positions of one power
+ are deep, as in 5.3; with it the gap sums need γ·q/b ≪ 1, i.e. q² ≪ b/4200. Not done inside §4.
+3. *The bottom* (q/R_b = ε and e^(2qβ*/b) with β* ⊇ 2R_bλ: q³b^(δ/2)ln b ≪ b): Lemma G averages over R_b bands. A bottom
+ ladder "first clean band Γ_u" needs no averaging (the digits below u are functions of the low part a, no
+ marks are needed), but it needs the joint law of J-hits in several low bands (a Lemma LOW for k digits). Not
+ done.
+Beyond q ≈ b^(1/2) the gap of G₁ = Θ(q) levels is hit with probability Θ(q²/b) ≳ 1, and the route needs an inverse
+theorem with G₁ = o(b/q): the wall of line E's j ≈ b/(10⁴ log b), reached from the top band.
+**These routes fail beyond b^(1/3−δ) for the three reasons above; none of the three is the joint control of an
+unbounded number of band digits** (the brief's kill criterion does not apply: §4 controls any number r ≤ q of
+band digits jointly with the middle through Lemma ME, and the band's own law is used only one power at a time,
+in 5.3 two powers for a bounded number of digits).
+Also open in this line, unchanged by this report: multiplicities ≥ 2 (P4T §5.4). [J] With marks, the factor
+m!/(m − c)! ≤ M̄^(|c|) of Lemma W (e) is paid per mark, so bounded M̄ looks reachable for the top; the bottom needs
+the joint law of low digits as in 3.
+
+## 7. Table: used / proved here / taken from where
+
+| Statement | Status here | Source |
+|---|---|---|
+| `invTop` (d = 2, 3), `linear_sum_bound` | [L] used | `LEAN610/BLUEPRINT-6.md` D2 (Lean library of the record) |
+| (F0)–(F8), D4.1, D4.2, D4.5; Lemmas C, R, B, F; Proposition X (its proof) | [L] used | `LEAN610/BLUEPRINT-6.md` D3, D4; `PUSH24/E/PROOF.md` §§2–5 |
+| Lemma 1.1 (I_b an interval), #I_b ≥ (b^(1/3) − 1)P − 1 | [L] used | `PUSH24/E/PROOF.md` §1 |
+| Lemmas W, LOW, TOP, G; Corollary B1 | [L] used (refereed in the record) | `W2/P4-SINGLE-LABELS.md` §§4, 5 |
+| Lemma TOP-k | [L] used (refereed in the record) | `W2/P4T2-BAND-JOINT.md` §3 |
+| Lemma AC, Lemma AC′ | [P] here | §2 |
+| Marks (ψ1)–(ψ4), Proposition X′, Lemma ME | [P] here | §3 |
+| Theorem U4, Corollary U4 (with Lemma EN, the window count, 4.3 (c)) | [P] here | §4 |
+| Proposition 5.1 (summed (TBA)) | [P] here | §5.1 |
+| Lemmas TOP-k′, TOP-low, PL; Theorem TBA ((TBA) with C_A = 6) | [P] here | §§5.2, 5.3 |
+| Toy test of the mechanism of Lemma ME | [C] | §3.5; `W3/pa/me_test.py`, outputs `W3/pa/me_test_out_b6*.txt` |
+| The outside proof of conjecture 1 does not give (TBA) | [L] statements, [J] method | §9 |
+| (N), the three repairs, multiplicities | open; [J] | §6 |
+
+## 8. Conjectures 1, 2, 4; not checked; weak points; rules; what runs
+
+**Conjectures.** Nothing here bears on the existence of nice numbers: the statements are for |J| ≤ b^(1/3−δ), far from
+|J| = b, and no claim about the existence or non-existence of nice numbers is made.
+
+**Not checked / weak points (for the referee, in the order of risk as I see it).**
+1. *Lemma ME, step (b)–(c):* the passage from "‖Qγ_i‖ small" to "Qγ_i^mid ∈ ℤ" through the bound Ω on the marks'
+ share and the lattice b^(κ+1)X^(−i)ℤ; in particular that ONE Q serves all three coefficients (this is why
+ Lemma AC is needed instead of `es_chain`), and the bound |π_1|X ≤ 3rN·b^(ω+1) (it uses n₀ < b^(m+1) and X = b^(m−s)).
+2. *Lemma AC:* the Abel step on pieces and Remark (M) (a large sum over a short piece gives the bound at the
+ long length because f ≥ d in `invTop`); the exponents 226/74, 269/90, 554/182, 785/257 were computed by hand,
+ once, and not by a program. Only B₀ ≤ b^(74d+3), B′ ≤ b^(257d+8) are used later; a slip in the exponents would
+ change κ_Q, κ_B, G₁ by constants and nothing else.
+3. *Step 2 of 4.3:* Lemma B's upper inequality multiplied by ψ_𝔪 ≥ 0, with the absolute error of Lemma ME summed
+ over patterns; the identity "coefficients × b^(−#positions) = E_mod T_k".
+4. *4.3 (c) and (d):* the counting of position sets by gaps, and the sizes of the error sums; (S₄) is asserted
+ for b ≥ b₅(δ) from orders of magnitude (4.4), no explicit b₅ was computed; the constant 7 of Corollary U4 has
+ the margin shown in 4.4 only for b^(δ/2) large against ≈ 10⁵ (so b₅(δ) is at least 10^(10/δ)).
+5. *5.3:* the split by an empty window, the sums of the small sets, and the claim Θ₁ ⊆ top_0 (it compares the
+ record's parameters with mine: d_rec ≤ d).
+6. I used the record's lemmas as stated in the files; I did not re-derive Lemma TOP-k or Proposition X; for
+ Proposition X′ I checked that the proof of X does not use (S) or the top discard, by reading it.
+7. The test of §3.5 is at toy size (b = 6, 46,656 values of x per fibre, sharp marks): it supports the picture
+ (decay b^(−g) in the gap g, the same for every leading digit H), not the lemma.
+No independent referee has read §§2–5. By the rules, nothing of this is to be recorded as proved before that.
+
+**Rules.** No subagent; nothing sent, posted or pushed; no outside model; other agents' files and the outside
+clone were read only (nothing run from the clone). Computation: two runs of `me_test.py` on ivory, 2 s and 1 s,
+under `nice -n 19 ionice -c3`, `ulimit -v 1500000`, `timeout 60`, the load read first in a call of its own
+(0.63 and 0.56); nothing under /tmp or /dev/shm; no ssh to the M4 or eventeo. **Slips:** (1) three clock times
+in the "State" section (04:02, 04:40, 04:50 UTC) were typed by hand from the `date -u` output of neighbouring
+calls instead of being produced in the same call; the later ones are produced by the call. (2) The second load
+reading and its run were sent as two calls in one message (the reading came back first, 0.56).
+
+## 9. The outside proof of conjecture 1 and (TBA) (the director's added step)
+
+Read (not built, not run; all statements below are **[L]**, read from the files of the unmodified clone
+`Z12/src-df752ab/conjectures/submissions/1-perfperfperf/Niceness-1-Lean-494/`): `README.md`, `GUIDE.md`,
+`Exact.lean`, `Joint.lean`, `FiniteBound.lean`, and the headline statements of `Bands.lean`, `PermActual.lean`,
+`PermFar.lean`, `PermProjection.lean`, `PermMasks.lean`, `MixingTheorem.lean`, `CarryFar.lean`,
+`CarryUniform.lean`, `ManyPacket.lean`, `ManyConclusion.lean`, `MiddleUniform.lean`, `Exterior.lean`.
+
+**Answer: no.** The package neither contains nor implies by its method the single-label count for a prescribed
+sub-family J (neither (TBA), nor the upper bound of Theorem S, nor the lower bound of Corollary B1), for bases
+2^k or any other base.
+
+**9.1 What its counting statements are about [L].** Bases b = 2^k, k ≥ 3, 4 ∤ k (`powTwoFamily`); roots in the
+sieve set `A b`. The only test functions are indexed by `Joint.Target b := Option {p // p ∈ swaps b}`:
+`none` is "pandigital" (all b labels once), `some (i, j)` is a level-one swap profile (two labels twice, two
+labels missing, in a prescribed pattern). `Joint.observed b t` is the number of roots with that profile, and it
+is read off as ONE coefficient (`Joint.index b t`, a full histogram of all b labels) of the generating
+polynomial `Joint.actual b = Σ_n digitProduct(word n)`. The comparison statements are
+`Joint.Discrepancy` (|coefficient of actual − projected| ≤ #A_b·e^(−b), for these targets only),
+`Joint.Bounds` / `Joint.finite_bounds` (11·M ≤ 25·observed ≤ 41·M with M = `mainTerm b`, three margins of 1/5),
+`Joint.finite_conclusion` (the inequality of conjecture 1 at one base), `Joint.fixed_accuracy`. No declaration
+counts roots in which a sub-family J of labels occurs exactly once and the other labels are free; no
+declaration has precision 1 + o(1) (the README says that no convergence of the normalised ratio is claimed).
+
+**9.2 Why the method does not give counts for a prescribed sub-family [J], with the reasons.**
+(a) *The analytic input needs uniform masks at a positive proportion of the positions.* The minor-arc statement
+is `Circle.ActualMany` (`PermActual.lean`): for bounded masks f_i : digits → ℂ, one per position, with at least
+λ·b positions whose masks have Gowers norm ≤ d: |Σ_n ∏_i f_i(digit_i)| ≤ e^(−rate·b)·#A_b (masks elsewhere
+arbitrary and bounded; proved through `Carry.word_uniform`). Its companion `Circle.ActualFar` and the model's
+`Circle.complex_projection_bound` (4ε^(#S−4ℓ) for masks that are `Weak`, i.e. have ALL Fourier coefficients,
+the mean included, at most ε) are of the same kind. For the full label set the extraction masks are
+f(d) = z_d with independent unimodular z_d, which are uniform for most z. For a sub-family J with q = |J| ≪ b
+the extraction masks are f(d) = 1 for d ∉ J and z_d for d ∈ J: mean ≥ 1 − 2q/b, so no position is uniform or
+weak, for any z; the statements have empty hypotheses. Splitting f = mean + g helps only for the products with
+at least λ·b factors g (g has small Gowers norm when q/b is small); the products with fewer than λ·b factors g
+are joint pattern counts on up to λ·b positions, top positions included, to relative precision 1 + o(1): that
+is the E1-type statement with band positions which (TBA) asks for, and the package has no such statement (its
+bound for the non-uniform positions is the trivial |f_i| ≤ 1, which loses the factor e^(−q) that is the whole
+main term here).
+(b) *The precision is a constant factor.* The main-term evaluation is taken with margins 1/5
+(`Joint.Bounds.permutation`, `.exterior`): the off-diagonal rational frequencies are bounded in ℓ¹ by a fixed
+fraction of the diagonal (`Joint.permutation_l1`, a mixing statement for random bijections positions → labels,
+specific to the full label set), and the exterior digits (a guard of ⌊3η·rootLen⌋ positions at both ends of
+both words) enter through a count of injections to within a factor 1 ± 1/5. A two-sided count for J needs
+1 + O(b^(−δ/2)).
+(c) *The comparison is with the main term of the full label set.* The inclusion "pandigital ⊂ E(J, 1_J)" gives
+only the lower bound #E ≥ (11/25)·M, which is smaller than #I_b·P_b(1_J) by a factor e^(−b+q+o(b)).
+So what remains of (TBA) after that proof is all of it: every base, the whole range of |J| beyond
+c₁(ln b)³/ln ln b. What the package shows that is relevant in kind: exponential-sum control with *arbitrary
+bounded masks on the band positions* is available when a positive proportion of the other masks is uniform;
+the single-label problem is the opposite regime (no uniform mask, precision 1 + o(1)).
+
+**9.3 Not checked.** I did not build the package and did not read its 473 files beyond those named; whether its
+proof is correct is the business of assignment R1 of `Z12/BRIEF.md`. The answer above depends only on the
+statements of the named declarations.

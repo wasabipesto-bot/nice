@@ -14,6 +14,7 @@ import R8SLink
 import R7Rows9Ok
 import R7Lines9
 import F12S.Remaining15
+import F12S.Remaining16
 import R9A1Master
 import R9B2Split
 import R9B4Line
@@ -26,14 +27,14 @@ import R9D3Master
 import R9F_RoundLedger
 
 /-! Axioms of the sixteen forms of the main theorem (`conj12_of_inputs`, `conj12_of_remaining`,
-`conj12_of_remaining2` … `conj12_of_remaining15`, with `conj12_of_remaining12_M3`), of every discharged or proved
-statement, of the maps between `Remaining7` … `Remaining15`, of the four theorems of rounds 6 to 9 that replace the
-fields `c12_69`, `c12_63i`, `c12_55s`, `c12_62` (`F12S.R6.c12_69_M3`, `F12S.R7.c12_63i_M3`, `F12S.R8.S.c12_55s_M3`,
-`F12S.R9.c12_62_M3`) and of the
+`conj12_of_remaining2` … `conj12_of_remaining16`, with `conj12_of_remaining12_M3`), of every discharged or proved
+statement, of the maps between `Remaining7` … `Remaining16`, of the five theorems of rounds 6 to 10 that replace the
+fields `c12_69`, `c12_63i`, `c12_55s`, `c12_62`, `c12_32` (`F12S.R6.c12_69_M3`, `F12S.R7.c12_63i_M3`,
+`F12S.R8.S.c12_55s_M3`, `F12S.R9.c12_62_M3`, `F12S.R10.c12_32_R10`) and of the
 main intermediate results their auditors listed (`AUDIT-R6.md` §8 item 4, `AUDIT-R7.md` §8 item 5, `AUDIT-R8.md`
 "For phase 2"; for round 9 the main results of its `R9CheckAllA`), with the links of each round's field types to the package's fields. Expected for each line: a
 subset of `propext`, `Classical.choice`, `Quot.sound` (INT11: a subset is accepted, e.g. `rows69_survData` is
-`[propext]`), or "does not depend on any axioms" (counted separately). `build-all.sh` counts the lines (144). -/
+`[propext]`), or "does not depend on any axioms" (counted separately). `build-all.sh` counts the lines (151). -/
 
 open F12S
 
@@ -213,3 +214,16 @@ example (N : F12S.C55.In55) : F12S.C55.In55 := { N with c12_55n := F12S.C55.N.c1
 #print axioms F12S.R9.short_line
 #print axioms F12S.R9.phase_main
 #print axioms F12S.R9.small4_not_long
+
+-- round 10 (stage 16): `Remaining16`, `F12S.R10.c12_32_R10`; the field `c12_32` has exactly the type `Field32`
+example (R : F12S.Remaining11) : F12S.R10.Field32 := R.c12_32
+example (R : F12S.Remaining11) : F12S.Remaining11 := { R with c12_32 := F12S.R10.c12_32_R10 }
+#check @F12S.conj12_of_remaining16
+#check @F12S.R10.c12_32_R10
+#print axioms F12S.conj12_of_remaining16
+#print axioms F12S.remaining15_of_remaining16
+#print axioms F12S.remaining16_of_remaining15
+#print axioms F12S.R10.c12_32_R10
+#print axioms F12S.R10.field32_of_ends
+#print axioms F12S.R10.even_ends
+#print axioms F12S.R10.odd_ends
