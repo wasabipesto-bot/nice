@@ -1,0 +1,24 @@
+q=7: worst k=7 savings=0.70833 excess=7.88544 margin=-7.17711 fail
+q=11: worst k=11 savings=1.98594 excess=7.24980 margin=-5.26386 fail
+q=13: worst k=13 savings=2.14486 excess=6.05356 margin=-3.90870 fail
+q=17: worst k=10 savings=0.89474 excess=2.36750 margin=-1.47275 fail
+q=19: worst k=11 savings=1.47471 excess=2.67216 margin=-1.19744 fail
+q=23: worst k=7 savings=0.99008 excess=1.19001 margin=-0.19993 fail
+q=29: worst k=9 savings=1.03444 excess=1.51205 margin=-0.47761 fail
+q=31: worst k=9 savings=1.31122 excess=1.92695 margin=-0.61573 fail
+q=37: worst k=6 savings=0.68663 excess=0.93411 margin=-0.24748 fail
+q=41: worst k=7 savings=0.65030 excess=1.03913 margin=-0.38884 fail
+q=43: worst k=6 savings=0.73277 excess=0.83979 margin=-0.10702 fail
+q=47: worst k=6 savings=0.73421 excess=0.12702 margin=0.60719 PASS
+q=53: worst k=6 savings=0.62941 excess=0.22310 margin=0.40630 PASS
+q=59: worst k=6 savings=0.73739 excess=0.09944 margin=0.63795 PASS
+q=61: worst k=7 savings=0.79002 excess=0.75805 margin=0.03197 PASS
+q=67: worst k=7 savings=0.97873 excess=0.56780 margin=0.41093 PASS
+q=71: worst k=6 savings=0.70920 excess=0.44939 margin=0.25981 PASS
+q=73: worst k=6 savings=0.67606 excess=0.53487 margin=0.14119 PASS
+q=79: worst k=6 savings=0.74056 excess=0.21907 margin=0.52148 PASS
+q=83: worst k=6 savings=0.74101 excess=0.06934 margin=0.67167 PASS
+q=89: worst k=6 savings=0.59876 excess=0.19953 margin=0.39922 PASS
+q=97: worst k=6 savings=0.69746 excess=0.28414 margin=0.41332 PASS
+primes checked in [7,1000]: 165; failing: [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43]
+failing without the unit term (class-1 savings only): [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 61, 67, 71, 73, 97, 109, 113, 127]

@@ -9,6 +9,10 @@
  *                       groups = number of groups {r + u*b^i/4}, zero = groups with sum_G L = 8i exactly,
  *                       bad = groups where sum_G ch != 4*#{x : x, psi(x) not in U, psi(x) != x},
  *                       lbfail = groups with sum_G ch < 4*(b-4i-2)
+ *                  V n a n1 c1 no1 xo1  (added later): per-node checks over all even nodes of depth <= K:
+ *                       n even nodes, a of them violating ch <= 2 f_{Pi2}, 2 f_{Pi3} (Lemma P (a)); n1 nodes with
+ *                       d = ord_q(3 sigma) >= max(2, 2*depth), c1 of them violating Claim 1 of Lemma P';
+ *                       no1 nodes of type (1,1) with one odd letter among them, xo1 of these with ch = 2 f1
  *   Every digit is computed from R^2 mod b^(i+1) and R^3 mod b^(i+1) in 128-bit arithmetic (requires b^(K+1) < 2^62).
  */
 #include <stdio.h>
@@ -23,6 +27,9 @@ static u64 pw[40];
 #define MAXK 16
 static u64 tN[MAXK + 1][MAXB][MAXK + 2], tS[MAXK + 1][MAXB][MAXK + 2];
 static u64 gG[MAXK + 1][MAXB], gZ[MAXK + 1][MAXB], gBad[MAXK + 1][MAXB], gLb[MAXK + 1][MAXB];
+/* per-node checks of Lemma P (a) and of Claim 1 of Lemma P' (line V of the output) */
+static u64 EVENMASK, vN, vA, vC1n, vC1, vO1n, vO1;
+static int ordtab[MAXB];
 
 /* digits i of R^2 and R^3 (R < b^i <= b^K) */
 static void nextdig(u64 R, int i, int *c, int *cp) {
@@ -92,6 +99,24 @@ static void dfs(u64 R, int i, u64 mask) {
     }
     tN[i][r0][cls + 1]++;
     tS[i][r0][cls + 1] += ch;
+    if (!(r0 & 1)) {
+        int q = b / 2;
+        int e = __builtin_popcountll(mask & EVENMASK), o = 2 * i - e;
+        int f0 = q - e, f1 = q - o;
+        int p2 = c & 1, p3 = cp & 1;
+        int fp2 = p2 ? f1 : f0, fp3 = p3 ? f1 : f0;
+        vN++;
+        if (ch > 2 * fp2 || ch > 2 * fp3) vA++;
+        int d = ordtab[r0];
+        if (d >= 2 && d >= 2 * i) {
+            vC1n++;
+            if (p2 == 0 && p3 == 0) { if (ch > 2 * (f0 - 1)) vC1++; }
+            else if (p2 == 1 && p3 == 1) {
+                if (o != 1) { if (ch > 2 * (f1 - 1)) vC1++; }
+                else { vO1n++; if (ch == 2 * f1) vO1++; }
+            }
+        }
+    }
     if (gc && cls == 1 && i >= 5 && R < pw[i] / 4) {
         /* the group R + u*b^i/4, u = 0..3 */
         u64 J = pw[i] / 4;
@@ -136,6 +161,12 @@ int main(int argc, char **argv) {
         if (pw[j - 1] > (1ULL << 62) / b) { fprintf(stderr, "overflow: b^(K+1) too large\n"); return 1; }
         pw[j] = pw[j - 1] * b;
     }
+    for (int x = 0; x < b; x += 2) EVENMASK |= 1ULL << x;
+    for (int r0 = 2; r0 < b; r0 += 2) {
+        int q = b / 2, lam = (3 * (r0 / 2)) % q, d = 0;
+        if (lam) { int y = lam; d = 1; while (y != 1) { y = (y * lam) % q; d++; } }
+        ordtab[r0] = d;
+    }
     for (int r0 = 0; r0 < b; r0++) {
         if (only >= 0 && r0 != only) continue;
         int x = (r0 * r0) % b, y = (r0 * r0 * r0) % b;
@@ -146,6 +177,8 @@ int main(int argc, char **argv) {
         for (int r0 = 0; r0 < b; r0++)
             for (int m = 0; m <= K + 1; m++)
                 if (tN[i][r0][m]) printf("T %d %d %d %llu %llu\n", i, r0, m - 1, tN[i][r0][m], tS[i][r0][m]);
+    /* V even_nodes violations_of_LemmaP(a) nodes_in_range_of_Claim1 violations_of_Claim1 nodes(1,1)_with_o=1 of_these_with_ch=2f1 */
+    printf("V %llu %llu %llu %llu %llu %llu\n", vN, vA, vC1n, vC1, vO1n, vO1);
     if (gc)
         for (int i = 5; i <= K; i++)
             for (int r0 = 0; r0 < b; r0++)

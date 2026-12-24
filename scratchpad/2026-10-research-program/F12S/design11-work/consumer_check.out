@@ -1,0 +1,172 @@
+S0. lengths and integer side conditions (exact; scanned over P)
+  ok   T - .29968P  (>0)   [smallest value 37.0000 at P = 2000000]
+  ok   .3P - T  (>0)   [smallest value 602.1000 at P = 2000007]
+  ok   26.7 T - b  (>0)   [smallest value 3898.9000 at P = 2000000]
+  ok   E8 - 9  (>=0; high/low need 8, o3_ends 9)   [smallest value 1198791.0000 at P = 2000000]
+  ok   (E-6) - (2T-1)  (>=0)   [smallest value 0.0000 at P = 2000001]
+  ok   L - (Etop-1) - E8  (>=0)   [smallest value 171.0000 at P = 2000001]
+  ok   L - 7 - Etop  (>=0)   [smallest value 1198964.0000 at P = 2000000]
+  ok   Etop - E8  (>=0, monotonicity)   [smallest value 802230.0000 at P = 2000000]
+  ok   Etop - (P + 4*6*8 + 6)  (>=0)   [smallest value 832.0000 at P = 2000000]
+  ok   T2 - .3999P  (>0)   [smallest value 198.2002 at P = 2000002]
+  ok   (B-4) - (2 T2 - 1)  (>=0)   [smallest value 0.0000 at P = 2000000]
+  ok   (E8-4) - (2T-1)  (>=0)   [smallest value 2.0000 at P = 2000001]
+  ok   P - T  (>=0: gauss_gen's T <= r = P)   [smallest value 1400603.0000 at P = 2000000]
+  ok   5*ceil(L/2) - 4P  (>=0: hlen when the cube end is the longer end)   [smallest value 1.0000 at P = 2000001]
+  ok   5L - 8P  (>=0: hlen when the cube end is the shorter end)   [smallest value 1.0000 at P = 2000003]
+  ok   2(E-7) - 324 - P  (>0)   [smallest value 397262.0000 at P = 2000000]
+     (60241 values of P: every integer in [2000000, 2030000], 30,000 random below 10^9, 240 near powers of ten)
+     the linear trends: T - .29968P >= .00002P - 3, L - Etop + 1 - E8 >= .0006P - 1030.8, T2 - .3999P >= .0001P - 2.5, 26.7T - b >= .0018P - 81: all increasing in P, so the minimum is at the left end
+S1. O1 odd_class8 (EB 1, to 'either I or II'), P = 2000000
+  ok   median cost 2b sqrt(m)/T^2 + 8/b^3 < .357   [0.356271]
+  ok   sum of the table = 7.508
+  ok   .357 + 7.508*.019 < .5  (so some |U(jP)| >= .019; TIGHTEST of the round)   [0.499652, margin 0.000348; with the actual cost 0.498923]
+  ok   theta <= 8^(3/4)/(2T sqrt(.019)) < .001   [2.879e-05]
+  ok   sin(pi t) >= 3.14 t on [0, .001]
+  ok   m theta <= (m/T) 8^(3/4)/(3.14 sqrt(.019)) < 300   [293.371; with 26.7: 293.442]
+  ok   for j != 8, j <= 15: p = j/gcd(8, j) is odd (so q, A, tau odd after dividing by gcd(q, A))
+S1. O1 odd_class8 (EB 1, to 'either I or II'), P = 2000003
+  ok   median cost 2b sqrt(m)/T^2 + 8/b^3 < .357   [0.356271]
+  ok   sum of the table = 7.508
+  ok   .357 + 7.508*.019 < .5  (so some |U(jP)| >= .019; TIGHTEST of the round)   [0.499652, margin 0.000348; with the actual cost 0.498923]
+  ok   theta <= 8^(3/4)/(2T sqrt(.019)) < .001   [2.879e-05]
+  ok   sin(pi t) >= 3.14 t on [0, .001]
+  ok   m theta <= (m/T) 8^(3/4)/(3.14 sqrt(.019)) < 300   [293.370; with 26.7: 293.442]
+  ok   for j != 8, j <= 15: p = j/gcd(8, j) is odd (so q, A, tau odd after dividing by gcd(q, A))
+S2. O2 odd_caseI8 (EB 1.1, 1.2), P = 2000000
+  ok   inactive theta >= (.5 - 15*300/m)/q > .03 for q <= 15   [0.03331]
+  ok   inactive |U| <= 8^(3/2)/(T^2 sin^2(.03 pi)) < 1e-8   [7.111e-09]
+  ok   8m/(3.14 T) < 68.1   [68.0089]
+  ok   m/(3.14 T) < 8.52   [8.5011]
+  ok   multipliers 1/sqrt2, 1/2, 1/sqrt8 + 448/T^2 <= .708, .501, .354
+  ok   the table of EB 1.2 is exhaustive: C(q, t) >= .142 only inside its six rows (q, t odd, t < 300)
+  ok   (1+1/sqrt2)/2 < .854
+  ok   sine-squared cost ((1+1/sqrt2)/2)(1.17)(m/T)(sqrt(m)/T) + 8/b^3 < .179  (round 10's o2_hL gives 1.14)   [0.17790]
+  ok   row q=1, t=1..69: C <= 3.13; q^2 V1^3 + J^3 t^2 < 2,000,000; .179 + C F + .000002 < .245   [C = 3.1291, size 1998675, F = 0.01875, total 0.23768]
+  ok   row q=1, t=71..175: C <= 0.54; q^2 V1^3 + J^3 t^2 < 2,000,000; .179 + C F + .000002 < .245   [C = 0.5391, size 1999304, F = 0.10680, total 0.23668]
+  ok   row q=3, t=1..107: C <= 0.909; q^2 V1^3 + J^3 t^2 < 2,000,000; .179 + C F + .000002 < .245   [C = 0.9082, size 1998208, F = 0.06474, total 0.23785]
+  ok   row q=3, t=109..173: C <= 0.177; q^2 V1^3 + J^3 t^2 < 2,000,000; .179 + C F + .000002 < .245   [C = 0.1761, size 1998805, F = 0.22592, total 0.21899]
+  ok   row q=5, t=1..147: C <= 0.429; q^2 V1^3 + J^3 t^2 < 2,000,000; .179 + C F + .000002 < .245   [C = 0.4281, size 1992701, F = 0.13432, total 0.23663]
+  ok   row q=7, t=1..157: C <= 0.228; q^2 V1^3 + J^3 t^2 < 2,000,000; .179 + C F + .000002 < .245   [C = 0.2274, size 1969536, F = 0.24566, total 0.23501]
+  ok   V(0) >= (1 - D_T(s/m))/2 > .49 when |s|_m >= 100   [0.49639]
+  ok   .245 <= .49/2
+  ok   100 T/m < 4 (at most six runs)   [3.7462]
+  ok   1/8 - 15*100/(8b) >= .12
+  ok   each active |V| <= 6 (1/(2*.12)) / n2 < .001, and .357 + 7.508*.001 + .000001 < .5   [8.34e-05]
+S3. O3 odd_caseII8 (EB 1.3), P = 2000000
+  ok   |tau| >= 17: .357 + .501 (26.7/(3.14*17))^2 + .000001 < .5   [0.48234]
+  ok   180^3 + 35^3 15^2 < m  (m >= 16,000,000)   [15478875, margin 3.26 %]
+  ok   odd |tau| <= 15 that are cubes: only 1
+  ok   o3_ends (round 10) needs 8 <= m, 9 <= E8 P
+  ok   with the text's 1.282: cost 0.19493; V(0) > 0.62436; |V(m)| < 0.22447; cost + .501|V(m)| + 1e-6 < V(0)/2   [0.30739 < 0.31218, margin 0.00479]
+  ok   with round 10's o3_hL 1.29: cost 0.19614; V(0) > 0.62434; |V(m)| < 0.22449; cost + .501|V(m)| + 1e-6 < V(0)/2   [0.30861 < 0.31217, margin 0.00356]
+  ok   the text's own numbers: V(0) > .623, |V(m)| < .227, .196 + .501*.227 + .000001 < .623/2   [V(0) - .623 = 0.00062]
+S4. E1 end_ineq, E2 rel_of_ineq, E3 end_Qodd, E4 even_end_list, E6 top_ends8, P = 2000000
+  ok   end error 2b sqrt(P)/T^2 + 8/b^3 < .127  (r = P for even x, P not| h)   [0.125961]
+  ok   some D_T >= (.5 - .127)/7.508 >= .049   [0.04968]
+  ok   z <= 1/(2T sqrt(.049)) < .001   [3.77e-06]
+  ok   8Pz <= 8P/(3.14 T sqrt(.049)) < 40  (so |t| <= 38 before the refinement)   [38.404]
+  ok   at Q not| j the distance is >= (1 - 15*40/(8P))/Q > .06 and D_T < 1e-8   [0.06666, 7.93e-11]
+  ok   8P/(3.14 T) < 8.52   [8.5011]
+  ok   |t| >= 18: .127 + 1.65 (8.52/18)^2 + .000001 < .5, sum i^-2 (i <= 15) < 1.65   [0.49667]
+  ok   Q >= 10 (one multiple): .127 + w_10 + .000001 < .5   [0.390]
+  ok   Q = 9 with error .095: .095 + w_9 + .000001 < .5   [0.472]
+  ok   Q = 9 with error .127 is NOT excluded by this bound (so ends keep Q <= 9)
+  ok   sin(2 pi T/P) < .96 for .29968 < T/P < .3   [0.9517]
+  ok   first active D_T(2/P) <= (.96/(2*3.14*.29968))^2 < .265   [0.26020]
+  ok   |t| = 16, Q even: .127 + w_Q*.265 + sum_{i>=2} w_{iQ}(8.52/(16 i))^2 + .000001 < .5 (worst Q = 2)   [0.48924]
+  ok   sin(.3 pi) < .81
+  ok   Q = 8, |t| = 8: .127 + .501 (.81/(3.14*.29968))^2 + .000001 < .5  (tightest of the (7) chain)   [0.49822, margin 0.00178]
+  ok   EB 2.1: Q e' <= 162, |t|(4Q(e+8) - 8c0)/P < 1/2, 4Q(e+8) - 8c0 > c0 e' for Q odd <= 9, e = 1, 2
+  ok   EndList = the table of EB 2.2, from E2's conclusion with Q in {2, 4, 6} (E3 removes odd Q, E2 removes 8)
+  ok   wallW's size condition 6|tau| q d^2 <= m with q = Q <= 6, tau = 8t, |t| <= 14, d = 8; 4 <= q d   [largest 258048 <= 16000000]
+  ok   P + 4qd + 6 <= P + 198 <= Etop P = P + 1030
+S4b. direct test of rel_of_ineq over all classes Q <= 15, |t| <= 60, P = 2000003
+  ok   2F(jP/b) <= w_j for j = 1..15 at this P (W1 wtab_bound)   [smallest w_j - 2F: 0.000155]
+  ok   1122 classes Z = (8Ph + t)/Q: none outside the conclusion of rel_of_ineq satisfies (7)   [violations []]
+     error .127: largest sum among classes OUTSIDE the conclusion: 0.36865 at (Q, h, t) = (8, 1, 8); needed < 0.373; margin 0.00435
+     error .095: largest sum among classes OUTSIDE the conclusion: 0.37486 at (Q, h, t) = (9, 2, 1); needed < 0.405; margin 0.03014
+     20,000 random Z: largest sum 2.27e-01 (generic Z is far from (7))
+S4b. direct test of rel_of_ineq over all classes Q <= 15, |t| <= 60, P = 2000029
+  ok   2F(jP/b) <= w_j for j = 1..15 at this P (W1 wtab_bound)   [smallest w_j - 2F: 0.000155]
+  ok   1122 classes Z = (8Ph + t)/Q: none outside the conclusion of rel_of_ineq satisfies (7)   [violations []]
+     error .127: largest sum among classes OUTSIDE the conclusion: 0.36865 at (Q, h, t) = (8, 7, -8); needed < 0.373; margin 0.00435
+     error .095: largest sum among classes OUTSIDE the conclusion: 0.37486 at (Q, h, t) = (9, 2, -1); needed < 0.405; margin 0.03014
+     20,000 random Z: largest sum 1.40e-01 (generic Z is far from (7))
+S4b. direct test of rel_of_ineq over all classes Q <= 15, |t| <= 60, P = 10000019
+  ok   2F(jP/b) <= w_j for j = 1..15 at this P (W1 wtab_bound)   [smallest w_j - 2F: 0.000155]
+  ok   1122 classes Z = (8Ph + t)/Q: none outside the conclusion of rel_of_ineq satisfies (7)   [violations []]
+     error .127: largest sum among classes OUTSIDE the conclusion: 0.36865 at (Q, h, t) = (8, 3, -8); needed < 0.373; margin 0.00435
+     error .095: largest sum among classes OUTSIDE the conclusion: 0.37486 at (Q, h, t) = (9, 4, -1); needed < 0.405; margin 0.03014
+     20,000 random Z: largest sum 6.42e-03 (generic Z is far from (7))
+S5. M3 mid_ineq (EB 2, XII8 Theorem 2 with G = 8, M = P), P = 2000000
+  ok   middle error sqrt(P)/T1 * 2b/T2 + 8/b^3 < .095  (T1 = T8 P, T2 = (B-3)//2 on the longer end)   [0.094376, margin 0.000624]
+  ok   X1 = 8 Z1, X7 = 8 Z7 for a = 2A, c = 2C (so m | X  <=>  P | Z, and r = P at P not| h, r = 1 at h = jP)
+  ok   jP(-8Z/m + 8c1)/m = -jZ/(8P) + j c1
+S6. A1 pair_alg (EB 2.3): the size bound
+  ok   |9df(UV - 9 alpha gamma)|, |9d^2f(U^2 - 3 alpha V)| < 2,000,000 <= P (MidRel: d, f <= 7, |t| <= 17)   [135432, 1898190; margin 5.09 %]
+  ok   P not| A from EndRel: 0 < |t| <= 14 < P
+S7. C4 count_hit (EB 3, 4, 5; rows (2, 6) and (2, 2)), P = 2000000
+  ok   row (2, 6): |nu| <= 54, |r| <= 55: 54^3 + 9*55^3 < P   [1654839]
+  ok   row (2, 2): 0 < nu^2 + nu r + r^2 <= 3*700^2 < P   [1470000]
+  ok   overlap9's 1000 J <= 2P, 1000 V <= 2P
+  ok   row (2, 6): H = 80000 (4 | H, H <= P), S, R <= P, |d_n| <= 2
+  ok   row (2, 6): square room (Es-4) - (2S-1) >= 0 for the shortest square window   [smallest 797]
+  ok   row (2, 6): cube room (dP - 7 - 4H)/2 > 2   [smallest 439396.5]
+  ok   row (2, 6): the arc [sigma - N d- + 4, sigma + N - N d+ - 4] holds 2R - 1 integers   [smallest slack 36360.0 residues]
+  ok   row (2, 6): hit: kappa H S M/(N sqrt(P)) > kappa' with M from overlap9 (J = V = 55)   [smallest ratio 2.29941 at Ec = 1599999 (Es = 1600001, S = 799600, R = 820000, |d0| <= 0.04001, span 0.48000, M >= 0.20334); 4006 values of Ec in [E8, Etop)]
+  ok   row (2, 2): H = 75000 (4 | H, H <= P, 9H <= 2P), S, R <= P, |d_n| <= 2
+  ok   row (2, 2): square room (Es-4) - (2S-1) >= 0 for the shortest square window   [smallest 797]
+  ok   row (2, 2): cube room (dP - 7 - 4H)/2 > 2   [smallest 449396.5]
+  ok   row (2, 2): the arc [sigma - N d- + 4, sigma + N - N d+ - 4] holds 2R - 1 integers   [smallest slack 382.0 residues]
+  ok   row (2, 2): hit: kappa H S M/(N sqrt(P)) > kappa' with M from overlap9 (J = V = 700)   [smallest ratio 1.02209 at Ec = 1198801 (Es = 2001199, S = 1000199, R = 299200, |d0| <= 0.77530, span 0.85030, M >= 0.07479); 4006 values of Ec in [E8, Etop)]
+  ok   text (2, 6): span <= .582, M > .20, .03999*.399*.20*1414/2 > 1   [2.2562]
+  ok   text (2, 2): (S/P)(R/P) > .0747, .03749(.0747/2 - .0001)1414/2 > .849/.875   [0.074808; 0.98733 > 0.97029]
+  ok   perturbed weight: mass H^2 - (H/2)^2/2 = (7/8) H^2; majorant 3/2 + C(16,8)/4^8 < 1.698 = 2*.849   [1.696381]
+S7. C4 count_hit (EB 3, 4, 5; rows (2, 6) and (2, 2)), P = 2000003
+  ok   row (2, 6): |nu| <= 54, |r| <= 55: 54^3 + 9*55^3 < P   [1654839]
+  ok   row (2, 2): 0 < nu^2 + nu r + r^2 <= 3*700^2 < P   [1470000]
+  ok   overlap9's 1000 J <= 2P, 1000 V <= 2P
+  ok   row (2, 6): H = 80000 (4 | H, H <= P), S, R <= P, |d_n| <= 2
+  ok   row (2, 6): square room (Es-4) - (2S-1) >= 0 for the shortest square window   [smallest 798]
+  ok   row (2, 6): cube room (dP - 7 - 4H)/2 > 2   [smallest 439397.5]
+  ok   row (2, 6): the arc [sigma - N d- + 4, sigma + N - N d+ - 4] holds 2R - 1 integers   [smallest slack 36364.0 residues]
+  ok   row (2, 6): hit: kappa H S M/(N sqrt(P)) > kappa' with M from overlap9 (J = V = 55)   [smallest ratio 2.29941 at Ec = 1600002 (Es = 1600003, S = 799601, R = 820001, |d0| <= 0.04001, span 0.48000, M >= 0.20334); 4006 values of Ec in [E8, Etop)]
+  ok   row (2, 2): H = 75000 (4 | H, H <= P, 9H <= 2P), S, R <= P, |d_n| <= 2
+  ok   row (2, 2): square room (Es-4) - (2S-1) >= 0 for the shortest square window   [smallest 798]
+  ok   row (2, 2): cube room (dP - 7 - 4H)/2 > 2   [smallest 449397.5]
+  ok   row (2, 2): the arc [sigma - N d- + 4, sigma + N - N d+ - 4] holds 2R - 1 integers   [smallest slack 383.0 residues]
+  ok   row (2, 2): hit: kappa H S M/(N sqrt(P)) > kappa' with M from overlap9 (J = V = 700)   [smallest ratio 1.02209 at Ec = 1198802 (Es = 2001203, S = 1000201, R = 299200, |d0| <= 0.77530, span 0.85030, M >= 0.07479); 4006 values of Ec in [E8, Etop)]
+  ok   text (2, 6): span <= .582, M > .20, .03999*.399*.20*1414/2 > 1   [2.2562]
+  ok   text (2, 2): (S/P)(R/P) > .0747, .03749(.0747/2 - .0001)1414/2 > .849/.875   [0.074808; 0.98733 > 0.97029]
+  ok   perturbed weight: mass H^2 - (H/2)^2/2 = (7/8) H^2; majorant 3/2 + C(16,8)/4^8 < 1.698 = 2*.849   [1.696381]
+S7. C4 count_hit (EB 3, 4, 5; rows (2, 6) and (2, 2)), P = 50000017
+  ok   row (2, 6): |nu| <= 54, |r| <= 55: 54^3 + 9*55^3 < P   [1654839]
+  ok   row (2, 2): 0 < nu^2 + nu r + r^2 <= 3*700^2 < P   [1470000]
+  ok   overlap9's 1000 J <= 2P, 1000 V <= 2P
+  ok   row (2, 6): H = 2000000 (4 | H, H <= P), S, R <= P, |d_n| <= 2
+  ok   row (2, 6): square room (Es-4) - (2S-1) >= 0 for the shortest square window   [smallest 19998]
+  ok   row (2, 6): cube room (dP - 7 - 4H)/2 > 2   [smallest 10985002.0]
+  ok   row (2, 6): the arc [sigma - N d- + 4, sigma + N - N d+ - 4] holds 2R - 1 integers   [smallest slack 909981.0 residues]
+  ok   row (2, 6): hit: kappa H S M/(N sqrt(P)) > kappa' with M from overlap9 (J = V = 55)   [smallest ratio 11.49705 at Ec = 40000014 (Es = 40000014, S = 19990006, R = 20500006, |d0| <= 0.04000, span 0.48000, M >= 0.20334); 4006 values of Ec in [E8, Etop)]
+  ok   row (2, 2): H = 1875000 (4 | H, H <= P, 9H <= 2P), S, R <= P, |d_n| <= 2
+  ok   row (2, 2): square room (Es-4) - (2S-1) >= 0 for the shortest square window   [smallest 19998]
+  ok   row (2, 2): cube room (dP - 7 - 4H)/2 > 2   [smallest 11235002.0]
+  ok   row (2, 2): the arc [sigma - N d- + 4, sigma + N - N d+ - 4] holds 2R - 1 integers   [smallest slack 9987.6 residues]
+  ok   row (2, 2): hit: kappa H S M/(N sqrt(P)) > kappa' with M from overlap9 (J = V = 700)   [smallest ratio 5.11048 at Ec = 29970011 (Es = 50030017, S = 25005008, R = 7480002, |d0| <= 0.77530, span 0.85030, M >= 0.07479); 4006 values of Ec in [E8, Etop)]
+  ok   text (2, 6): span <= .582, M > .20, .03999*.399*.20*1414/2 > 1   [2.2562]
+  ok   text (2, 2): (S/P)(R/P) > .0747, .03749(.0747/2 - .0001)1414/2 > .849/.875   [0.074808; 0.98733 > 0.97029]
+  ok   perturbed weight: mass H^2 - (H/2)^2/2 = (7/8) H^2; majorant 3/2 + C(16,8)/4^8 < 1.698 = 2*.849   [1.696381]
+S7b. the choice of k0, C0 (EB 4): simulated, P = 2000003
+  ok   40 random instances (both ends, both rows): min |d0| <= max(0, 1 - |v0|(dP-7-4H)/(4P)) + |v0|/P   [largest (found - bound) = -8.748e-03]
+S8. C5 special_digits (EB 5 last paragraph, E8 3.4), P = 2000000
+  ok   (6 + 4 sqrt(P))/P < .003   [0.00283]
+  ok   steps 32 sqrt(P) + 58 < .023P < .04P - 1 (the target's length)   [45313 < 46000]
+  ok   sweep: sum_{i <= sqrt(P)} (32 i + 24) > 2P
+  ok   positions: .59P <= E8 P - 3, cube indices 4 + 4 sqrt(P) <= E8 P - 5
+  ok   normalised residues .75 + p/(2P) (low), .25 + p/(2P) (high) in [.019, .4] (eps = 1) or [.519, .9] (eps = -1); adding d_n = eps/2 +- .003 stays in [.01, .99]
+S9. W1 wtab_bound: 2F(jP/b) <= w_j for P >= 2,000,000 (2F decreasing, jP/b < j/8)
+  ok   w_j - 2F(jP/b) > 0 at P = 2*10^6, 10^7, 10^9, 10^12; w_j - 2F(j/8) > 0 (the limit); 1-Lipschitz gives 2F(jP/b) <= 2F(j/8) + j/(8b)   [smallest margin 0.000155; at the limit 0.000155; after the Lipschitz allowance 0.000155]
+
+consumer_check: every chain closes from the frozen statements.
+tightest margins: .357 + 7.508*.019 = .499652 < .5 (O1); Q = 8, |t| = 8: .49823 < .5 (E2); case I rows: largest total 0.23785 < .245 (O2); count row (2, 2): ratio 1.02209 > 1, row (2, 6): 2.2994 > 1 (C4); size bound of 2.3: 1,898,190 < 2,000,000 (A1)

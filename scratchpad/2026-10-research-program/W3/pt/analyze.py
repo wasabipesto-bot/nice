@@ -34,7 +34,9 @@ def main(path):
         if w[0] == 'T':
             i, r0, m, N, S = map(int, w[1:])
             T[(i, r0, m)] = (N, S)
-        elif w[0] == 'G':
+        elif w[0] == "V":
+            continue
+        elif w[0] == "G":
             i, r0, g, z, bad, lb = map(int, w[1:])
             G[(i, r0)] = (g, z, bad, lb)
     b = int(path.split('_')[-1].split('.')[0])

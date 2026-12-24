@@ -1,0 +1,12 @@
+b=26 q=13 K=8
+  tests: {'P': 396, 'Pg': 396, "P'": 147, 'unit': 88, 'C': 66, 'S': 16, 'S_exceptional_level': 28, 'S_exceptional_with_zero_groups': 11, 'A': 44, 'LB': 40}
+  failures: {}
+  Lemma P: max N/bound = 0.9286
+  k= 1 T_k=22 T_k/(T_1 P_k)=1.00000 max even N_k(r0)/P_k=1.00000 max unit=1.00000
+  k= 2 T_k=477 T_k/(T_1 P_k)=0.90341 max even N_k(r0)/P_k=1.00000 max unit=1.00000
+  k= 3 T_k=8501 T_k/(T_1 P_k)=0.73184 max even N_k(r0)/P_k=0.81818 max unit=0.77652
+  k= 4 T_k=124182 T_k/(T_1 P_k)=0.53453 max even N_k(r0)/P_k=0.58902 max unit=0.56761
+  k= 5 T_k=1460388 T_k/(T_1 P_k)=0.34923 max even N_k(r0)/P_k=0.38649 max unit=0.37190
+  k= 6 T_k=13485392 T_k/(T_1 P_k)=0.20155 max even N_k(r0)/P_k=0.22304 max unit=0.21459
+  k= 7 T_k=94382112 T_k/(T_1 P_k)=0.10076 max even N_k(r0)/P_k=0.11147 max unit=0.10734
+  k= 8 T_k=479208297 T_k/(T_1 P_k)=0.04263 max even N_k(r0)/P_k=0.04716 max unit=0.04540

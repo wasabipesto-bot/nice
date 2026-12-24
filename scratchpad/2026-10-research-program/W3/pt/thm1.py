@@ -10,7 +10,8 @@ Notation of the report: q prime, b = 2q, an even residue r0 = 2 sigma has the or
 
 modes
   actual q1 q2     every prime q in [q1,q2]: the true numbers n_d of even residues of each order d | q-1 (the residue
-                   2 sigma = 1 is no node and is left out); prints min over k of Savings - Excess, pass/fail
+                   2 sigma = 1 is no node and is left out); prints min over k of Savings - Excess, pass/fail;
+                   the savings include the unit term n1/(q-1) (Lemma U of the report); a second list without it
   worst q1 q2      the same with every order d <= q-1 present phi(d) times in the excess and the lower bound
                    good(j) >= q - 2 - min(4j-4, (q-1)/2+2) (levels j with (q-1) | 2j or 2j-2 dropped) in the savings,
                    with 1 - s_k >= (g/b)(1 - (k-6)/(2b));  for every integer q in [q1,q2] (no primality used)
@@ -67,8 +68,11 @@ def orders_actual(q, PH):
     return n
 
 
-def thm1_actual(q, PH):
+def thm1_actual(q, PH, with_unit=True):
     b = 2 * q
+    # unit residues r0 (odd, r0 mod q not 0, 1) whose square has an odd digit 1: N_2(r0) <= b-4, saving 1/(q-1) each
+    n1 = sum(1 for r in range(1, b, 2) if r % q not in (0, 1) and (r * r // b) % 2 == 1)
+    unit = n1 / (q - 1) if with_unit else 0.0
     n = orders_actual(q, PH)
     ds = sorted(n)
     # cumulative count of residues with order <= x
@@ -88,7 +92,7 @@ def thm1_actual(q, PH):
             Mdone += 1
             cls += 2.0 ** (-Mdone) * (rho(2 * Mdone + 3, q) - 1) * cnt_le(4 * Mdone + 3)
         exc = cls + 2.0 ** (-M) * (rho(k, q) - 1) * cnt_le(2 * k - 3)
-        sav = 0.5 * sum(n[d] * (1 - s[d]) for d in s)
+        sav = 0.5 * sum(n[d] * (1 - s[d]) for d in s) + unit
         if sav - exc < worst[1]:
             worst = (k, sav - exc, sav, exc)
     return worst
@@ -161,17 +165,22 @@ def main():
         CUM[d] = CUM[d - 1] + PH[d]
     if mode == 'actual':
         fails = []
+        fails0 = []
         npr = 0
         for q in range(max(q1, 7), q2 + 1):
             if not is_prime(q):
                 continue
             npr += 1
+            k0, mg0, sav0, exc0 = thm1_actual(q, PH, with_unit=False)
+            if mg0 <= 1e-9:
+                fails0.append(q)
             k, mg, sav, exc = thm1_actual(q, PH)
             if mg <= 1e-9:
                 fails.append(q)
             if q < 100 or mg <= 1e-9 or len(sys.argv) > 4:
                 print(f"q={q}: worst k={k} savings={sav:.5f} excess={exc:.5f} margin={mg:.5f} {'PASS' if mg > 1e-9 else 'fail'}")
         print(f"primes checked in [{q1},{q2}]: {npr}; failing: {fails}")
+        print(f"failing without the unit term (class-1 savings only): {fails0}")
     elif mode == 'worst':
         fails = []
         for q in range(q1, q2 + 1):
