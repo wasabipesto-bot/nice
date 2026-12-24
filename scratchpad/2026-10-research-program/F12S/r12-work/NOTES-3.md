@@ -1,8 +1,37 @@
 # Notes of builder 3 (count), round 12
 
-State (09:30 UTC): second message received 09:20 UTC; legs L20, L16, L18, L17, L19, L21 in this order. Working on
-L20 (K5a `count_setup`) since 09:20: outline below, then `R12K5aLem` (generic lemmas) and `R12K5aSetup`. Nothing
-of mine runs.
+State (10:12 UTC): L20 DONE; L16 NOT DONE (frozen `count2` is false at P = 1; `count2'` proved). Working on L18
+(K3 `mass2`). Nothing of mine runs.
+
+## L16 (K1 `count2`) — NOT DONE: the frozen statement is false; `count2'` proved (10:05 to 10:10 UTC)
+
+- **Primed statement `count2'`**: the frozen statement with one more hypothesis `(hBq : 0 ≤ Bq)` after `h8`.
+  **Reason**: at `P = 1` every `a₀` is divisible by `P`, so `h8` is vacuous and `Bq` is arbitrary; with
+  `P = H₀ = S = R = 1` (all hypotheses hold, `s = 1`, `Zf = 0`, `u₀ = z₀ = h₀ = 0`) and `Bq = −1` the
+  conclusion `|cnt − H₀²·Mm/P| ≤ Bq·S·R` reads `0 ≤ −1`. Lean: `k1_count2_false : ¬ (frozen count2)`, restated in
+  `R12CheckL16` (the frozen binders and conclusion token for token, colon → comma). For `P ≥ 2`, `h8` at `a₀ = 1`
+  gives `Bq ≥ 0`, so the side condition is missing only in the degenerate case; the consumer (K5, `Bq = H₀√P`)
+  is not affected. The text's mathematics is unchanged.
+- Files: `src/R12K1Count.lean` (216 lines, 6.4 s), `src/R12CheckL16.lean` (26 lines, 4.4 s); axioms of
+  `count2'` and `k1_count2_false`: `[propext, Classical.choice, Quot.sound]`.
+- Route: `R10X6LemR` imported (`x6_core`, `x6_l1`, `x6_Wexp`, `x6_S2form`, `x6_sum_tri`, `x6_cond`) — the leg
+  table names it "as the model"; I import it rather than copy it. The unit step replaces the prime modulus
+  (`k1_reidx`, `k1_S2`, as round 11's `l9_S2`, re-proved here, round 11 not imported).
+
+## L20 (K5a `count_setup`) — DONE (09:20 to 10:05 UTC, 45 minutes)
+
+- Files (sha256 equal on ivory and eventeo; oleans in the shared `build/`):
+  - `src/R12K5aScal.lean` 209 lines (the first action, below);
+  - `src/R12K5aLem.lean` 546 lines, 14.1 s: integer lemmas (`k5a_sq`, `k5a_round`, `k5a_A`, `k5a_arcAB`,
+    `k5a_centre`, `k5a_triP`, `k5a_near`, `k5a_grid`, `k5a_delta0`, `k5a_room`, `k5a_match`, …);
+  - `src/R12K5aSetup.lean` 386 lines, 31.2 s: `k5a_core` (ND §4.1 for abstract row data) and `count_setup`;
+  - `src/R12CheckL20.lean` 34 lines, 4.5 s: the `example` restating the frozen `count_setup` (sketch
+    `R12Ends.lean` lines 70 to 84), closed by `count_setup`.
+- `count_setup` is the frozen statement token for token (script: 394 tokens, identical to the sketch).
+- `#print axioms`: `count_setup` and `k5a_scalars`: `[propext, Classical.choice, Quot.sound]`. No forbidden word.
+- Imports: `R12K5aScal`, `R12K5aLem` (`R12Defs`, `R10E4Dig`, `R10E4Choice`). No round-11 module.
+- Route: as in the outline below; no departure from it. `k5a_scalars` is used for all five parts
+  ((a) and (d) give |Δ₀| < .69m², (b) the drift, (c) the room for the arc, (e) the square positions).
 
 ## L20 (K5a `count_setup`): outline of ND §4.1 against the frozen statement (written before the Lean)
 

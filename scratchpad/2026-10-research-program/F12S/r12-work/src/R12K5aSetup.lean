@@ -13,12 +13,6 @@ namespace F12S.R12
 
 open Real Finset F12S Lumen.Address F12S.R10
 
-lemma k5a_two_part {W : ℤ} (hW : Odd W) (e : ℕ) : ¬ (2 : ℤ) ^ (e + 1) ∣ W * 2 ^ e := by
-  intro h
-  rw [pow_succ, mul_comm ((2 : ℤ) ^ e) 2] at h
-  have h2 : (2 : ℤ) ∣ W := (mul_dvd_mul_iff_right (pow_ne_zero e (by norm_num : (2 : ℤ) ≠ 0))).mp h
-  exact (Int.not_even_iff_odd.mpr hW) (even_iff_two_dvd.mpr h2)
-
 set_option maxHeartbeats 1000000 in
 /-- ND §4.1 for abstract row data -/
 theorem k5a_core {m x y q d g c lam l P N₀ H₀ S R E t' : ℕ} {H t Z : ℤ}
@@ -106,97 +100,39 @@ theorem k5a_core {m x y q d g c lam l P N₀ H₀ S R E t' : ℕ} {H t Z : ℤ}
     rw [abs_mul, ← ht', abs_of_nonneg (show (0 : ℤ) ≤ m * g * c by positivity)]
   rw [habsμ, abs_mul, abs_of_pos hq0] at hgrid
   -- `|Δ₀| < .69 m²` (K5a (a), (d))
-  have hΔ₀b : (|Δ₀| : ℚ) < 69 / 100 * (m : ℚ) ^ 2 := by
-    have hq' : (0 : ℚ) < q := by exact_mod_cast hq0
-    have hm' : (0 : ℚ) < m := by exact_mod_cast hm0
+  have hΔ₀b : |(Δ₀ : ℚ)| < 69 / 100 * (m : ℚ) ^ 2 := by
     have hgr : (2 : ℚ) * q * |(Δ₀ : ℚ)| ≤ max 0 ((m : ℚ) ^ 2 * (g * c) - m * g * c * t' * ((kU : ℚ) - kL)) +
         2 * (m * g * c * t' * q) := by
       have := (Int.cast_le (R := ℚ)).mpr hgrid
       push_cast at this
       linarith [this]
-    rw [hgcd] at sa
-    rw [hd] at sa
+    rw [hgcd, hd] at sa
     push_cast at sa
-    generalize hY : ((g : ℚ) * c / q - 8 / 100 * (g * c) * t' / q) / 2 = Y at sa
-    have hY2 : 2 * q * (m : ℚ) ^ 2 * Y = (m : ℚ) ^ 2 * (g * c) - 8 / 100 * (m : ℚ) ^ 2 * (g * c) * t' := by
-      rw [← hY]; field_simp; ring
-    have hmono : (m : ℚ) * g * c * t' * (8 / 100 * m) ≤ m * g * c * t' * ((kU : ℚ) - kL) :=
-      mul_le_mul_of_nonneg_left hkk (by positivity)
-    have hmax : max 0 ((m : ℚ) ^ 2 * (g * c) - m * g * c * t' * ((kU : ℚ) - kL)) ≤
-        2 * q * (m : ℚ) ^ 2 * max 0 Y := by
-      rw [mul_max_of_nonneg _ _ (by positivity), mul_zero]
-      exact max_le_max le_rfl (by nlinarith)
-    have hsa : 2 * q * (m : ℚ) ^ 2 * (max 0 Y + g * c * t' / m) < 2 * q * (m : ℚ) ^ 2 * (69 / 100) :=
-      mul_lt_mul_of_pos_left (by linarith [sa]) (by positivity)
-    have he : 2 * q * (m : ℚ) ^ 2 * (g * c * t' / m) = 2 * (m * g * c * t' * q) := by
-      field_simp
-    have h3 : (2 : ℚ) * q * |(Δ₀ : ℚ)| < 2 * q * (69 / 100 * (m : ℚ) ^ 2) := by linarith
-    exact lt_of_mul_lt_mul_left h3 (by positivity)
+    exact k5a_delta0 (by exact_mod_cast hm0) (by exact_mod_cast hq0) (by positivity) (by positivity)
+      (by positivity) hkk hgr sa
   -- the drift over `|j| < H₀` (K5a (b))
   obtain ⟨D₁, hD₁⟩ : ∃ D₁ : ℤ, D₁ = m * g * c * t' * lam * H₀ := ⟨_, rfl⟩
   have hD₁b : (D₁ : ℚ) ≤ 71 / 10000 * (m : ℚ) ^ 2 := by
     rw [hd] at sb
-    push_cast at sb ⊢
+    push_cast at sb
     have hm' : (0 : ℚ) < m := by exact_mod_cast hm0
     rw [div_le_iff₀ hm'] at sb
     rw [hD₁]; push_cast; nlinarith [mul_le_mul_of_nonneg_left sb hm'.le]
   have hD₁0 : 0 ≤ D₁ := by rw [hD₁]; positivity
   -- the arc (7)
-  obtain ⟨T, hT⟩ : ∃ T : ℤ, T = (m : ℤ) ^ 2 * g := ⟨_, rfl⟩
-  have hT0 : 0 < T := by rw [hT]; positivity
-  have hTN : T * N₀ = (m : ℤ) ^ 3 := by rw [hT, ← hgN]; ring
-  obtain ⟨a₁, ha₁⟩ : ∃ a₁ : ℤ, a₁ = ((m + 1) * max 0 (D₁ - Δ₀)) / T + 1 := ⟨_, rfl⟩
-  obtain ⟨a₂, ha₂⟩ : ∃ a₂ : ℤ, a₂ = ((m + 1) * max 0 (Δ₀ + D₁)) / T + 1 := ⟨_, rfl⟩
+  have hT0 : (0 : ℤ) < (m : ℤ) ^ 2 * g := by positivity
+  obtain ⟨a₁, ha₁⟩ : ∃ a₁ : ℤ, a₁ = ((m + 1) * max 0 (D₁ - Δ₀)) / ((m : ℤ) ^ 2 * g) + 1 := ⟨_, rfl⟩
+  obtain ⟨a₂, ha₂⟩ : ∃ a₂ : ℤ, a₂ = ((m + 1) * max 0 (Δ₀ + D₁)) / ((m : ℤ) ^ 2 * g) + 1 := ⟨_, rfl⟩
   have ha₁1 : 1 ≤ a₁ := by
-    rw [ha₁]; have := Int.ediv_nonneg (mul_nonneg (by omega : (0 : ℤ) ≤ m + 1) (le_max_left 0 (D₁ - Δ₀))) hT0.le
+    rw [ha₁]
+    have := Int.ediv_nonneg (mul_nonneg (by omega : (0 : ℤ) ≤ m + 1) (le_max_left 0 (D₁ - Δ₀))) hT0.le
     omega
   have ha₂1 : 1 ≤ a₂ := by
-    rw [ha₂]; have := Int.ediv_nonneg (mul_nonneg (by omega : (0 : ℤ) ≤ m + 1) (le_max_left 0 (Δ₀ + D₁))) hT0.le
+    rw [ha₂]
+    have := Int.ediv_nonneg (mul_nonneg (by omega : (0 : ℤ) ≤ m + 1) (le_max_left 0 (Δ₀ + D₁))) hT0.le
     omega
   have hroom : σ + a₁ + 2 * l * R ≤ σ + N₀ - 1 - a₂ := by
-    have e1 := Int.ediv_mul_le ((m + 1) * max 0 (D₁ - Δ₀)) hT0.ne'
-    have e2 := Int.ediv_mul_le ((m + 1) * max 0 (Δ₀ + D₁)) hT0.ne'
-    have hsum : max 0 (D₁ - Δ₀) + max 0 (Δ₀ + D₁) ≤ 2 * D₁ + |Δ₀| := by
-      rcases le_total 0 Δ₀ with h | h
-      · rw [abs_of_nonneg h]
-        have : max 0 (D₁ - Δ₀) ≤ D₁ := max_le hD₁0 (by linarith)
-        have : max 0 (Δ₀ + D₁) ≤ Δ₀ + D₁ := max_le (by linarith) le_rfl
-        linarith
-      · rw [abs_of_nonpos h]
-        have : max 0 (D₁ - Δ₀) ≤ D₁ - Δ₀ := max_le (by linarith) le_rfl
-        have : max 0 (Δ₀ + D₁) ≤ D₁ := max_le hD₁0 (by linarith)
-        linarith
-    have hmul : (m + 1) * (max 0 (D₁ - Δ₀) + max 0 (Δ₀ + D₁)) ≤ (m + 1) * (2 * D₁ + |Δ₀|) :=
-      mul_le_mul_of_nonneg_left hsum (by omega)
-    -- in ℚ
-    have hq1 : ((a₁ : ℚ) - 1) * T + ((a₂ : ℚ) - 1) * T ≤ ((m : ℚ) + 1) * (2 * D₁ + |(Δ₀ : ℚ)|) := by
-      have h1 : (a₁ - 1) * T + (a₂ - 1) * T ≤ (m + 1) * (2 * D₁ + |Δ₀|) := by
-        rw [ha₁, ha₂]; simp only [add_sub_cancel_right]; linarith
-      have := (Int.cast_le (R := ℚ)).mpr h1
-      push_cast at this
-      linarith
-    have hm' : (0 : ℚ) < m := by exact_mod_cast hm0
-    have hg' : (1 : ℚ) ≤ g := by exact_mod_cast hg
-    have hTq : (T : ℚ) = (m : ℚ) ^ 2 * g := by rw [hT]; push_cast; ring
-    have hmq : (m : ℚ) = g * N₀ := by exact_mod_cast hmN
-    have hb1 : ((m : ℚ) + 1) * (2 * D₁ + |(Δ₀ : ℚ)|) < ((m : ℚ) + 1) * (7042 / 10000 * (m : ℚ) ^ 2) :=
-      mul_lt_mul_of_pos_left (by linarith) (by linarith)
-    have hb2 : (((a₁ : ℚ) - 1) + ((a₂ : ℚ) - 1)) * g * (m : ℚ) ^ 2 <
-        (7042 / 10000 * ((m : ℚ) + 1)) * (m : ℚ) ^ 2 := by
-      rw [hTq] at hq1; linarith
-    have hb3 := lt_of_mul_lt_mul_right hb2 (by positivity)
-    have hb4 : ((((a₁ : ℚ) - 1) + ((a₂ : ℚ) - 1)) - 7042 / 10000 * N₀ - 7042 / 10000) * g < 0 := by
-      rw [hmq] at hb3; linarith
-    have hb5 : (((a₁ : ℚ) - 1) + ((a₂ : ℚ) - 1)) - 7042 / 10000 * N₀ - 7042 / 10000 < 0 := by
-      by_contra hc; push Not at hc
-      have := mul_nonneg hc (by linarith : (0 : ℚ) ≤ g)
-      linarith
-    have hsc : (N₀ : ℚ) * (29 / 100) - 8 > 4 * l * R := sc
-    have hlR : (0 : ℚ) ≤ l * R := by positivity
-    have hN0q : (0 : ℚ) ≤ N₀ := by positivity
-    have : ((a₁ + 2 * l * R : ℤ) : ℚ) ≤ ((N₀ - 1 - a₂ : ℤ) : ℚ) := by
-      push_cast; linarith
-    have := (Int.cast_le (R := ℚ)).mp this
+    have := k5a_room (by omega) hg hmN ha₁ ha₂ hD₁0 hD₁b hΔ₀b sc
     linarith
   -- the quadratic in `j`
   obtain ⟨c', hc'⟩ : ∃ c' : ℤ, c' = c * Z * (k₀ * (k₀ - 1) / 2) + C := ⟨_, rfl⟩
@@ -255,9 +191,14 @@ theorem k5a_core {m x y q d g c lam l P N₀ H₀ S R E t' : ℕ} {H t Z : ℤ}
       linear_combination (ξ - c₀) * ha2⟩
   obtain ⟨u₀, hu₀⟩ : ∃ u₀ : ℤ, u₀ = (c₀ + p₀ * (y : ℤ) ^ 2 - ξ) / l := ⟨_, rfl⟩
   have hu₀l : (l : ℤ) * u₀ = c₀ + p₀ * (y : ℤ) ^ 2 - ξ := by rw [hu₀]; exact Int.mul_ediv_cancel' hp0d
+  have hse : (l : ℤ) * (2 * S + 2) ≤ (E : ℤ) - 3 := by
+    have h' : ((l * (2 * S + 2) + 3 : ℕ) : ℚ) ≤ (E : ℚ) := by push_cast at se ⊢; linarith
+    have h'' : l * (2 * S + 2) + 3 ≤ E := by exact_mod_cast h'
+    have h3 : ((l * (2 * S + 2) + 3 : ℕ) : ℤ) ≤ E := by exact_mod_cast h''
+    push_cast at h3; linarith
+  rw [hX] at hΔ₀
   -- the conclusion
   refine ⟨ε, A, lo, hi, k₀, p₀, u₀, z₀, U, V, cq, hw, hpar', fun j h hj hh hcong htri => ?_⟩
-  -- positions
   have hqlj : |(q : ℤ) * lam * j| ≤ q * lam * H₀ := by
     rw [abs_mul, abs_of_nonneg (by positivity : (0 : ℤ) ≤ q * lam)]
     exact mul_le_mul_of_nonneg_left hj.le (by positivity)
@@ -265,88 +206,181 @@ theorem k5a_core {m x y q d g c lam l P N₀ H₀ S R E t' : ℕ} {H t Z : ℤ}
   obtain ⟨hh1, hh2⟩ := abs_lt.mp hh
   have hlh1 : (l : ℤ) * 2 ≤ l * h := mul_le_mul_of_nonneg_left (by linarith) hl0.le
   have hlh2 : (l : ℤ) * h ≤ l * (2 * S) := mul_le_mul_of_nonneg_left (by linarith) hl0.le
-  have hse : (l : ℤ) * (2 * S + 2) ≤ (E : ℤ) - 3 := by
-    have h' : ((l * (2 * S + 2) + 3 : ℕ) : ℚ) ≤ (E : ℚ) := by push_cast at se ⊢; linarith
-    have h'' : l * (2 * S + 2) + 3 ≤ E := by exact_mod_cast h'
-    have h3 : ((l * (2 * S + 2) + 3 : ℕ) : ℤ) ≤ E := by exact_mod_cast h''
-    push_cast at h3; linarith
-  refine ⟨by linarith, by linarith, by linarith, by nlinarith, ?_⟩
-  -- the representative `z'` and the coordinate `w`
+  refine ⟨by linarith, by linarith, by linarith, by linarith, ?_⟩
   obtain ⟨z', hz'P, hz'R⟩ := k5a_triP htri
   obtain ⟨hw1, hw2⟩ := hz₀ z' hz'R
-  obtain ⟨w, hwd⟩ : ∃ w : ℤ, w = ξ + l * z' := ⟨_, rfl⟩
-  rw [← hwd] at hw1 hw2
-  have hPd1 : (P : ℤ) ∣ U * (j * (j - 1) / 2) + V * j + cq - (u₀ + h * (y : ℤ) ^ 2) := Int.dvd_of_emod_eq_zero hcong
-  have hPd2 : (P : ℤ) ∣ z' - (u₀ + h * (y : ℤ) ^ 2) := Int.dvd_of_emod_eq_zero hz'P
-  obtain ⟨Q, hQdef⟩ : ∃ Q : ℤ, Q = c * Z * ((k₀ + q * lam * j) * (k₀ + q * lam * j - 1) / 2) + c * H * lam * j + C := ⟨_, rfl⟩
-  have hQw : (N₀ : ℤ) ∣ Q - w := by
-    obtain ⟨a1, ha1⟩ := hPd1
-    obtain ⟨a2, ha2⟩ := hPd2
-    refine ⟨a1 - a2, ?_⟩
-    rw [hQdef, hQ j, hwd, hNZ]
-    linear_combination (l : ℤ) * ha1 - (l : ℤ) * ha2
-  have hpw : (N₀ : ℤ) ∣ (c₀ + (p₀ + l * h) * (y : ℤ) ^ 2) - w := by
-    obtain ⟨a2, ha2⟩ := hPd2
-    refine ⟨-a2, ?_⟩
-    rw [hwd, hNZ]
-    linear_combination -hu₀l - (l : ℤ) * ha2
-  obtain ⟨z, hz⟩ : ∃ z : ℤ, z = Q % N₀ := ⟨_, rfl⟩
-  have hz0 : 0 ≤ z := by rw [hz]; exact Int.emod_nonneg _ hN0.ne'
-  have hzN : z < N₀ := by rw [hz]; exact Int.emod_lt_of_pos _ hN0
-  have hpz : (c₀ + (p₀ + l * h) * (y : ℤ) ^ 2) % N₀ = z := by
-    rw [hz]
-    have h1 : (c₀ + (p₀ + l * h) * (y : ℤ) ^ 2) ≡ w [ZMOD N₀] := (Int.modEq_iff_dvd.mpr (by
-      have := dvd_neg.mpr hpw; rwa [neg_sub] at this))
-    have h2 : Q ≡ w [ZMOD N₀] := (Int.modEq_iff_dvd.mpr (by
-      have := dvd_neg.mpr hQw; rwa [neg_sub] at this))
-    exact h1.trans h2.symm
-  -- the lift of `z` is `w`
-  have hwlift : w = z + if σ ≤ z then 0 else (N₀ : ℤ) := by
-    have hQz := Int.emod_add_mul_ediv Q N₀
-    rw [← hz] at hQz
-    obtain ⟨b1, hb1⟩ := hQw
-    have hwz : w - z = N₀ * (Q / N₀ - b1) := by linarith
-    obtain ⟨kk, hkk'⟩ : ∃ kk : ℤ, kk = Q / N₀ - b1 := ⟨_, rfl⟩
-    rw [← hkk'] at hwz
-    have hk1 : kk ≤ 1 := by
-      by_contra hc; push Not at hc
-      have : (N₀ : ℤ) * 2 ≤ N₀ * kk := mul_le_mul_of_nonneg_left (by omega) hN0.le
-      linarith
-    have hk2 : 0 ≤ kk := by
-      by_contra hc; push Not at hc
-      have : (N₀ : ℤ) * kk ≤ N₀ * (-1) := mul_le_mul_of_nonneg_left (by omega) hN0.le
-      linarith
-    rcases (show kk = 0 ∨ kk = 1 by omega) with h0 | h1
-    · rw [h0, mul_zero] at hwz
-      rw [if_pos (by linarith)]; linarith
-    · rw [h1, mul_one] at hwz
-      rw [if_neg (by linarith)]; linarith
-  -- the drift
-  obtain ⟨Δ, hΔ⟩ : ∃ Δ : ℤ, Δ = Δ₀ + m * g * c * t * lam * j := ⟨_, rfl⟩
-  have hΔb : |Δ - Δ₀| ≤ D₁ := by
-    rw [hΔ, hD₁, show Δ₀ + m * g * c * t * lam * j - Δ₀ = (m * g * c * lam : ℤ) * (t * j) by ring, abs_mul,
+  have hΔb : |(Δ₀ + m * g * c * t * lam * j) - Δ₀| ≤ D₁ := by
+    rw [hD₁, show Δ₀ + m * g * c * t * lam * j - Δ₀ = (m * g * c * lam : ℤ) * (t * j) by ring, abs_mul,
       abs_of_nonneg (show (0 : ℤ) ≤ m * g * c * lam by positivity), abs_mul, ← ht']
     have : (t' : ℤ) * |j| ≤ t' * H₀ := mul_le_mul_of_nonneg_left hj.le (by positivity)
     have h0 : (0 : ℤ) ≤ m * g * c * lam := by positivity
-    nlinarith
-  obtain ⟨hlow, hhigh⟩ := k5a_arcAB hm0 hT0 hTN hΔb (w := w) (σ := σ) (by linarith) (by linarith)
-  obtain ⟨hA0, hA1⟩ := k5a_A hm0 hgN hg0 hρ0 hρg hσ1 hσN hwlift hlow hhigh
-  -- the cube digit
-  have hG : (m : ℤ) ^ 3 ∣ (x : ℤ) ^ 3 * F12S.C70.poly m (k₀ + q * lam * j) -
-      ((m : ℤ) ^ 2 * (g * z + ρ + 1) - m * g * σ + Δ) := by
-    have hQz := Int.emod_add_mul_ediv Q N₀
-    rw [← hz] at hQz
-    refine ⟨Q / N₀, ?_⟩
-    unfold F12S.C70.poly
-    rw [hΔ, hΔ₀, hX]
-    have e : (m : ℤ) ^ 3 = m ^ 2 * g * N₀ := by rw [← hgN]; ring
-    rw [e]
-    linear_combination ((m : ℤ) ^ 2 * ((k₀ + q * lam * j) * (k₀ + q * lam * j - 1) / 2) +
-      m * (k₀ + q * lam * j) + 1) * hx3 + (m * g * c * lam * j : ℤ) * hrel - (m : ℤ) ^ 2 * g * hQdef -
-      (m : ℤ) ^ 2 * g * hQz
-  have hcube := k5a_round hm0 hgN hg0 hz0 hzN hρ0 hρg hG hA0 hA1
-  rw [e4_cube_eq (by omega), hcube, hsq, hpz]
+    calc (m * g * c * lam : ℤ) * (t' * |j|) ≤ (m * g * c * lam : ℤ) * (t' * H₀) :=
+          mul_le_mul_of_nonneg_left this h0
+      _ = _ := by ring
+  exact k5a_match (by omega) hgN hg0 hN0 hNZ hρ0 hρg hσ1 hσN (hsq _) hx3 hrel (hQ j) hu₀l
+    (Int.dvd_of_emod_eq_zero hcong) (Int.dvd_of_emod_eq_zero hz'P) hw1 hw2 ha₁1 ha₂1 ha₁ ha₂ hΔb hΔ₀
+
+lemma k5a_oddZ {y : ℕ} (hy : Odd y) : Odd (y : ℤ) := by
+  obtain ⟨k, hk⟩ := hy
+  exact ⟨k, by rw [hk]; push_cast; ring⟩
+
+lemma k5a_notdvd {y : ℕ} {N : ℤ} (hy : Odd y) (h2 : (2 : ℤ) ∣ N) : ¬ N ∣ (y : ℤ) ^ 2 := by
+  intro h
+  have h3 := dvd_trans h2 h
+  have : Odd ((y : ℤ) ^ 2) := (k5a_oddZ hy).pow
+  exact (Int.not_even_iff_odd.mpr this) (even_iff_two_dvd.mpr h3)
+
+lemma k5a_inv {n y : ℕ} (h : Nat.Coprime (y ^ 2) n) : ∃ r : ℤ, (n : ℤ) ∣ r * (y : ℤ) ^ 2 - 1 := by
+  have := Nat.gcd_eq_gcd_ab (y ^ 2) n
+  rw [Nat.Coprime.gcd_eq_one h] at this
+  refine ⟨Nat.gcdA (y ^ 2) n, -(Nat.gcdB (y ^ 2) n), ?_⟩
+  push_cast at this
+  linear_combination -this
+
+lemma k5a_bez {H : ℤ} {q c : ℕ} (hco : Int.gcd H q = 1) : ∃ u v : ℤ, c * H * u - q * v = c := by
+  have := Int.gcd_eq_gcd_ab H q
+  rw [hco] at this
+  refine ⟨Int.gcdA H q, -(c * Int.gcdB H q), ?_⟩
+  push_cast at this
+  linear_combination (c : ℤ) * this.symm
+
+lemma k5a_oddH {H : ℤ} {q : ℕ} (hco : Int.gcd H q = 1) (hq : 2 ∣ q) : Odd H := by
+  rcases Int.even_or_odd H with he | ho
+  · exfalso
+    have h1 : (2 : ℤ) ∣ H := even_iff_two_dvd.mp he
+    have h2 : (2 : ℤ) ∣ (q : ℤ) := by exact_mod_cast hq
+    have := Int.dvd_gcd h1 h2
+    rw [hco] at this
+    norm_num at this
+  · exact ho
+
+lemma k5a_cop3 {y : ℕ} (h3 : ¬ 3 ∣ y) : Nat.Coprime y 3 :=
+  Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd Nat.prime_three).mpr h3)
+
+lemma k5a_cop2 {y : ℕ} (hy : Odd y) : Nat.Coprime y 2 :=
+  Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd Nat.prime_two).mpr (by
+    obtain ⟨k, hk⟩ := hy; omega))
+
+set_option maxHeartbeats 1000000 in
+/-- K5a `count_setup` (ND §4.1 with the parities of §4.2): for an end of the row `d` and a pair of `NonCube d`
+there are the window of that end, a cube position `k₀`, a square address `p₀`, a quadratic `U·C(j,2) + V·j + c`
+(`U` odd, or `V` odd and the 2-part of `U` between `4` and `1024`) and `u₀`, `z₀` such that every solution
+`(j, h)`, `|j| < H₀`, `|h − (S + 1)| < S`, of `U·C(j,2) + V·j + c ≡ u₀ + h·y² (mod P)` whose coordinate
+`u₀ + h·y²` lies within `R` of `z₀` modulo `P` gives a cube label equal to a square label, both inside the
+window (the rounding rule (6), the choice of `k₀` and `C` with `|δ(0)| < .69`, the arc (7)) -/
+theorem count_setup {i d x y q : ℕ} {H t : ℤ} (hi58 : 58 ≤ i) (hrow : Row39 d x y) (hx1 : 1 ≤ x)
+    (hxm : x < 9 * 2 ^ i)
+    (hend : JGe (9 * 2 ^ i + 1) x (E39 (9 * 2 ^ i)) ∨ KGe (9 * 2 ^ i + 1) x (E39 (9 * 2 ^ i)))
+    (hrel : (q : ℤ) * Zrow d y = ((9 * 2 ^ i : ℕ) : ℤ) * H + t) (hco : Int.gcd H q = 1)
+    (hmem : (q, t.natAbs) ∈ NonCube d) :
+    ∃ (ε A lo hi k₀ p₀ u₀ z₀ U V c : ℤ),
+      Window (9 * 2 ^ i) x (E39 (9 * 2 ^ i)) ε A lo hi ∧
+      (Odd U ∨ (Odd V ∧ ∃ e : ℕ, 2 ≤ e ∧ e ≤ 10 ∧ (2 : ℤ) ^ e ∣ U ∧ ¬ (2 : ℤ) ^ (e + 1) ∣ U)) ∧
+      ∀ j h : ℤ, |j| < (H0c (2 ^ kcnt d i) : ℤ) → |h - ((Scn (2 ^ kcnt d i) : ℤ) + 1)| < (Scn (2 ^ kcnt d i) : ℤ) →
+        (U * (j * (j - 1) / 2) + V * j + c - (u₀ + h * (y : ℤ) ^ 2)) % ((2 ^ kcnt d i : ℕ) : ℤ) = 0 →
+        0 < triP (2 ^ kcnt d i) (Rcn (2 ^ kcnt d i)) z₀ (u₀ + h * (y : ℤ) ^ 2) →
+        lo ≤ k₀ + (q : ℤ) * (lamc d : ℤ) * j ∧ k₀ + (q : ℤ) * (lamc d : ℤ) * j ≤ hi ∧
+        A ≤ p₀ + (lstr d : ℤ) * h ∧ p₀ + (lstr d : ℤ) * h ≤ A + (E39 (9 * 2 ^ i) : ℤ) - 5 ∧
+        digit (9 * 2 ^ i) (phase (9 * 2 ^ i) x (k₀ + (q : ℤ) * (lamc d : ℤ) * j) / ((9 * 2 ^ i : ℕ) : ℝ)) =
+          square (9 * 2 ^ i) x ε (p₀ + (lstr d : ℤ) * h) := by
+  obtain ⟨hy, hrows⟩ := hrow
+  have hd : d = 1 ∨ d = 8 ∨ d = 9 := by
+    rcases hrows with ⟨h, _⟩ | ⟨h, _⟩ | ⟨h, _⟩ <;> simp [h]
+  obtain ⟨sa, sb, sc, sd, se⟩ := k5a_scalars i d q t.natAbs hi58 hd hmem
+  have hpow : 2 ^ 58 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) hi58
+  norm_num at hpow
+  have hE := k5a_E_ge (9 * 2 ^ i)
+  have hE8 : 8 ≤ E39 (9 * 2 ^ i) := by omega
+  have ht' : ((t.natAbs : ℕ) : ℤ) = |t| := Int.natCast_natAbs t
+  have hm2 : 2 ≤ 9 * 2 ^ i := by omega
+  have hbez := k5a_bez (c := 1) hco
+  rcases hrows with ⟨rfl, hxy, h3⟩ | ⟨rfl, rfl, h3⟩ | ⟨rfl, rfl⟩
+  · -- d = 1: g = 1, c = 1, λ = l = 9, P = 2^i
+    subst x
+    have hqv : q = 1 ∨ q = 4 := (by decide : ∀ p ∈ NonCube 1, p.1 = 1 ∨ p.1 = 4) _ hmem
+    have hk : kcnt 1 i = i := by simp [kcnt]
+    have hpar : Odd (q : ℤ) ∨ (4 ∣ (q : ℤ) ∧ Odd H ∧ ∃ e : ℕ, 2 ≤ e ∧ e ≤ 10 ∧
+        (2 : ℤ) ^ e ∣ Zrow 1 y * (lamc 1 : ℕ) * (q : ℤ) ^ 2 ∧
+        ¬ (2 : ℤ) ^ (e + 1) ∣ Zrow 1 y * (lamc 1 : ℕ) * (q : ℤ) ^ 2) := by
+      have hZ : Odd (Zrow 1 y) := by simp only [Zrow]; exact (k5a_oddZ hy).pow
+      rcases hqv with rfl | rfl
+      · left; norm_num
+      · right
+        refine ⟨⟨1, by norm_num⟩, k5a_oddH hco (by norm_num), 4, by norm_num, by norm_num,
+          ⟨Zrow 1 y * 9, by simp [lamc] <;> ring⟩, ?_⟩
+        rw [show Zrow 1 y * ((lamc 1 : ℕ) : ℤ) * ((4 : ℕ) : ℤ) ^ 2 = (Zrow 1 y * 9) * 2 ^ 4 by
+          simp [lamc] <;> ring]
+        exact k5a_two_part (hZ.mul ⟨4, by norm_num⟩) 4
+    exact k5a_core (m := 9 * 2 ^ i) (d := 1) (g := 1) (c := 1) (lam := lamc 1) (l := lstr 1)
+      (P := 2 ^ kcnt 1 i) (N₀ := 9 * 2 ^ i / 1) (Z := Zrow 1 y) (t' := t.natAbs)
+      hm2 hx1 hxm hE8 hend le_rfl le_rfl Nat.one_le_two_pow (by omega) rfl (by simp) (by decide)
+      (by simp [lstr, hk]) (by simp) (by ring) (by simp [Zrow]) hrel ht'
+      (k5a_notdvd hy (by rw [Nat.div_one]; push_cast; exact Dvd.dvd.mul_left (dvd_pow_self 2 (by omega)) 9))
+      hbez (k5a_inv (by simpa [lstr] using Nat.Coprime.pow 2 2 (k5a_cop3 h3)))
+      (by simp only [Zrow]; exact (k5a_oddZ hy).pow) ⟨4, by simp [lamc]⟩ hpar
+      (by simp only [Rcn, hk]; omega) (by omega) sa sb sc sd se
+  · -- d = 8: g = 4, c = 2, λ = 9, l = 18, P = 2^(i−3)
+    have hqv : q = 4 ∨ q = 8 ∨ q = 20 ∨ q = 28 :=
+      (by decide : ∀ p ∈ NonCube 8, p.1 = 4 ∨ p.1 = 8 ∨ p.1 = 20 ∨ p.1 = 28) _ hmem
+    have hk : kcnt 8 i = i - 3 := by simp [kcnt]
+    have hk8 : 2 ^ i = 2 ^ (i - 3) * 8 := by
+      rw [show (8 : ℕ) = 2 ^ 3 by norm_num, ← pow_add, Nat.sub_add_cancel (by omega)]
+    have hZ : Odd (Zrow 8 y) := by simp only [Zrow]; exact (k5a_oddZ hy).pow
+    have hq2 : 2 ∣ q := by rcases hqv with rfl | rfl | rfl | rfl <;> norm_num
+    have hpar : Odd (q : ℤ) ∨ (4 ∣ (q : ℤ) ∧ Odd H ∧ ∃ e : ℕ, 2 ≤ e ∧ e ≤ 10 ∧
+        (2 : ℤ) ^ e ∣ Zrow 8 y * (lamc 8 : ℕ) * (q : ℤ) ^ 2 ∧
+        ¬ (2 : ℤ) ^ (e + 1) ∣ Zrow 8 y * (lamc 8 : ℕ) * (q : ℤ) ^ 2) := by
+      right
+      refine ⟨by rcases hqv with rfl | rfl | rfl | rfl <;> norm_num, k5a_oddH hco hq2, ?_⟩
+      rcases hqv with rfl | rfl | rfl | rfl
+      · refine ⟨4, by norm_num, by norm_num, ⟨Zrow 8 y * 9, by simp [lamc] <;> ring⟩, ?_⟩
+        rw [show Zrow 8 y * ((lamc 8 : ℕ) : ℤ) * ((4 : ℕ) : ℤ) ^ 2 = (Zrow 8 y * 9) * 2 ^ 4 by
+          simp [lamc] <;> ring]
+        exact k5a_two_part (hZ.mul ⟨4, by norm_num⟩) 4
+      · refine ⟨6, by norm_num, by norm_num, ⟨Zrow 8 y * 9, by simp [lamc] <;> ring⟩, ?_⟩
+        rw [show Zrow 8 y * ((lamc 8 : ℕ) : ℤ) * ((8 : ℕ) : ℤ) ^ 2 = (Zrow 8 y * 9) * 2 ^ 6 by
+          simp [lamc] <;> ring]
+        exact k5a_two_part (hZ.mul ⟨4, by norm_num⟩) 6
+      · refine ⟨4, by norm_num, by norm_num, ⟨Zrow 8 y * 225, by simp [lamc] <;> ring⟩, ?_⟩
+        rw [show Zrow 8 y * ((lamc 8 : ℕ) : ℤ) * ((20 : ℕ) : ℤ) ^ 2 = (Zrow 8 y * 225) * 2 ^ 4 by
+          simp [lamc] <;> ring]
+        exact k5a_two_part (hZ.mul ⟨112, by norm_num⟩) 4
+      · refine ⟨4, by norm_num, by norm_num, ⟨Zrow 8 y * 441, by simp [lamc] <;> ring⟩, ?_⟩
+        rw [show Zrow 8 y * ((lamc 8 : ℕ) : ℤ) * ((28 : ℕ) : ℤ) ^ 2 = (Zrow 8 y * 441) * 2 ^ 4 by
+          simp [lamc] <;> ring]
+        exact k5a_two_part (hZ.mul ⟨220, by norm_num⟩) 4
+    have hbez8 := k5a_bez (c := 2) hco
+    have hN8 : 9 * 2 ^ i / 4 = 2 * (9 * 2 ^ (i - 3)) := by rw [hk8]; omega
+    have hNd : (2 : ℤ) ∣ ((9 * 2 ^ i / 4 : ℕ) : ℤ) := by rw [hN8]; push_cast; exact dvd_mul_right 2 _
+    exact k5a_core (m := 9 * 2 ^ i) (d := 8) (g := 4) (c := 2) (lam := lamc 8) (l := lstr 8)
+      (P := 2 ^ kcnt 8 i) (N₀ := 9 * 2 ^ i / 4) (Z := Zrow 8 y) (t' := t.natAbs)
+      hm2 hx1 hxm hE8 hend (by norm_num) (by norm_num) Nat.one_le_two_pow (by omega) rfl
+      (by rcases hqv with rfl | rfl | rfl | rfl <;> norm_num) (by decide)
+      (by simp only [lstr, hk]; norm_num; rw [hk8]; omega) (by rw [hk8]; omega) (by ring)
+      (by simp only [Zrow]; push_cast; ring) hrel ht'
+      (k5a_notdvd hy hNd)
+      hbez8 (k5a_inv (by
+        simpa [lstr] using Nat.Coprime.pow_left 2 (Nat.Coprime.mul_right (k5a_cop2 hy)
+          (Nat.Coprime.pow_right 2 (k5a_cop3 h3)))))
+      hZ ⟨4, by simp [lamc]⟩ hpar
+      (by simp only [Rcn, hk]; omega) (by omega) sa sb sc sd se
+  · -- d = 9: g = 9, c = 1, λ = l = 1, P = 2^i
+    have hqv : q = 5 := (by decide : ∀ p ∈ NonCube 9, p.1 = 5) _ hmem
+    have hk : kcnt 9 i = i := by simp [kcnt]
+    subst hqv
+    have hN9 : 9 * 2 ^ i / 9 = 2 ^ i := by omega
+    have hNd : (2 : ℤ) ∣ ((9 * 2 ^ i / 9 : ℕ) : ℤ) := by rw [hN9]; push_cast; exact dvd_pow_self 2 (by omega)
+    exact k5a_core (m := 9 * 2 ^ i) (d := 9) (g := 9) (c := 1) (lam := lamc 9) (l := lstr 9)
+      (P := 2 ^ kcnt 9 i) (N₀ := 9 * 2 ^ i / 9) (Z := Zrow 9 y) (t' := t.natAbs)
+      hm2 hx1 hxm hE8 hend (by norm_num) le_rfl Nat.one_le_two_pow (by norm_num) rfl (by norm_num) (by decide)
+      (by simp only [lstr, hk]; norm_num) (by omega) (by ring) (by simp only [Zrow]; push_cast; ring) hrel ht'
+      (k5a_notdvd hy hNd)
+      hbez ⟨0, by simp [lstr]⟩
+      (by simp only [Zrow]; exact Odd.mul (⟨1, by norm_num⟩ : Odd (3 : ℤ)) (k5a_oddZ hy).pow) ⟨0, by simp [lamc]⟩
+      (Or.inl ⟨2, by norm_num⟩)
+      (by simp only [Rcn, hk]; omega) (by omega) sa sb sc sd se
 
 end F12S.R12
 
 #print axioms F12S.R12.k5a_core
+#print axioms F12S.R12.count_setup

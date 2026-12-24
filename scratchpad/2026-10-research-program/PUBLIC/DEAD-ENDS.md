@@ -114,7 +114,8 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   the tail law needs every frequency outside the projection to have a denominator above b^k; at b = 2q frequencies with 2-power
   denominators survive the average (Lemma F, [P]), so the proof fails there; its conclusion is not contradicted. Its own z-average
   cannot prove the parity statement (PE) either: the 2-adic frequencies on a dual line survive it, one scale down (§3.5, [J]).
-  `W3/TL-2Q.md` §§3.2, 3.5.
+  `W3/TL-2Q.md` §§3.2, 3.5. A dead end of that averaging, not of the statement: the contraction lemma of TL.2 reaches (PE) by
+  another route for depths up to b/16.
 
 ## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
 

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-24 09:40 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-24 10:19 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -202,8 +202,8 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   computed parts (the inequality (4.1) evaluated rigorously by the referee for the 154 primes 47 ≤ q ≤ 997, least margin 0.0319683…
   at q = 61, k = 7; the record's exact count at level 3 under the depths 4 and 5 for 47 ≤ q ≤ 73); and for every prime 5 ≤ q ≤ 61 (TB.12;
   written, refereed once, not in Lean): Proposition H with the exact integers of depth 4 per prime, counted by three programs, so the product
-  bound holds at every depth for every prime q ≥ 5 (an upper bound; the two-sided count at b = 2q is proved only at short depth,
-  TL.1). The per-level form is computed by TB.11's Theorem 2 on explicit ranges (every level
+  bound holds at every depth for every prime q ≥ 5 (an upper bound; the two-sided count at b = 2q is proved for d ≤ b/16 at
+  large b only, TL.1, TL.2). The per-level form is computed by TB.11's Theorem 2 on explicit ranges (every level
   1 ≤ i ≤ 39009 at q = 100003, for example). *Open:* level 5 at the primes 71 ≤ q ≤ 139; the gaps below the thresholds at each level; the levels between about √(q/96) and q − 1
   (outside Theorem 2's computed ranges), of
   which, in the TB.9 referee's words, "at the top level i = q − 1 every node with more than b − 2i children lies at the residue
@@ -287,8 +287,10 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   4 | k there is nothing to prove: I_b = ∅). The outside proof proves neither H1 nor (Δ-H1_K); H1 and the line below are untouched
   as statements and superseded as the route to existence on the family; EX.3 below stays the only statement of our record for odd
   prime powers, conditional on H1 there. *Open now (`Z12/CONSEQUENCES.md` §3):* odd admissible prime powers ("yes in writing, with
-  work; not in Lean without a new base layer", a judgement); admissible bases that are not prime powers ("not as it stands"; at b = 2q the weak tail law T_k/M_k = 1 + O(k²/b) is proved for
-  k = o(√b) and the tail law to depth ≈ b/5 is reduced to the parity statement (PE) of `W3/TL-2Q.md` §3.3, which is open: TL.1); an explicit threshold (also
+  work; not in Lean without a new base layer", a judgement); admissible bases that are not prime powers ("not as it stands"; at b = 2q (q prime) the weak tail law |T_d/M_d − 1| ≤ 3·q^(−1/6) is
+  proved for every depth d ≤ b/16 when ln b ≥ 2,760 (TL.2, with TL.1); open: the count (B′) of `W3/TL-2Q-PE.md` §4, "#{v ∈ N_j(2q):
+  U(v) is not κ-balanced} ≤ q^(−2−2log₂(1/ε))·M_j(2q)" for b/16 − n_κ ≤ j ≤ (1 − ε)q, which would give the range b/16 < d ≤ b/5; small b;
+  the tail law in form (a)); an explicit threshold (also
   for Z12.4's rate); an explicit second nice number (none can be
   written down in the range the proof covers). What follows is our line as it stood. *Target:* a nice number in every large admissible prime-power
   base, at the model rate. *Checked (one prover, one independent referee; EX.3):* a conditional theorem: if H1 below

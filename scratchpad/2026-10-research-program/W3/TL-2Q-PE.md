@@ -7,6 +7,14 @@ here (source named). Notation of `W3/TL-2Q.md` ("TL2Q", refereed: `W3/TL-2Q-REFE
 
 ## State and next step
 
+[Director's note, 2026-12-24 09:55 UTC: the label [L] in this report stands for the outside paper's
+total-variation estimate, which that paper proves only in its prime-power section. It is now proved here for every
+base b ≥ 3: Proposition TV, `W3/TL-2Q-PE-REFEREE.md` §3 (the referee's), read a second time line by line by an
+independent reader, `W3/TL-2Q-TV-READER.md` ("proved as stated", no repair; the interface with Theorem R step (3),
+Theorem R′ and both uses in Theorem A checked exact). So the statements labelled "[P given L]" below (Theorem R′,
+Theorem A, Corollaries A1, A2, Theorem B, Corollary B′ given (B′)) hold without [L] for ln b ≥ 2,760 (the reader's
+§4: 2,759.7 at d = 41). The labels in the text are left as the author wrote them.]
+
 (Rewritten 09:40 UTC 2026-12-24, `date -u` in the same call.) **Complete as far as it goes:** §§0–6 are written. Proved
 [P given L]: Lemma C (§2), Theorem A (§3: the weak tail law at b = 2q for every d ≤ b/16, hence (PE) there),
 Theorem B and Corollary B′ (§4: the full range reduced to the count (B′) of unbalanced nodes). Not proved: (B′) for

@@ -7,6 +7,14 @@ referee's report `Z3/REFEREE-P2.md` §2.1 (steps 1–9).*
 
 ## State and next step
 
+[Director's note, 2026-12-24 09:55 UTC: the label [L] in this report stands for the outside paper's
+total-variation estimate, which that paper proves only in its prime-power section. It is now proved here for every
+base b ≥ 3: Proposition TV, `W3/TL-2Q-PE-REFEREE.md` §3 (the referee's), read a second time line by line by an
+independent reader, `W3/TL-2Q-TV-READER.md` ("proved as stated", no repair). So the statements labelled
+"[P given L]" below (Theorem R, Corollary R and the chain) hold without [L], with Proposition TV's constant 16 in
+place of the paper's: Corollary R for ln b ≥ 10,106 at d ≥ 12 and for ln b ≥ 2,586 at d ≥ 42 (the reader's §4,
+`W3/tl2q-tv-reader/corR_thresholds.txt`). The labels in the text are left as the author wrote them.]
+
 (Rewritten at 07:57 UTC 2026-12-24, `date -u`.) **Complete; nothing of mine runs anywhere.** run3 ended (marker `run3.done`); its
 outputs and `run3.log` are in `W3/tl2q/`; the hold file `~/research/keep-up.w3-tl2q` was removed at 07:54:55 UTC
 (`date -u` in that call; the other hold files were left).

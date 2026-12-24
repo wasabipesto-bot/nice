@@ -2,9 +2,32 @@
 
 ## State
 
-(09:16 UTC) Started 09:10 UTC. First assignment DONE: the outline of V3 `arc_hit` against `ArcOK` (below), no
-Lean written, nothing compiled. Verdict: ArcOK: sufficient. Nothing of mine running on ivory or eventeo; waiting
-for the director's confirmation of `ArcOK` and the second message.
+(10:14 UTC) Second assignment started 09:20 UTC. L24 (V3) DONE at 10:13. Next: L23 (V2). Nothing of mine
+running.
+
+## L24 `R12V3Hit` (V3 `arc_hit`): DONE
+
+- Modules: `src/R12V3Lem.lean` (579 lines, sha256 9580dbc9…, compile 18.9 s), `src/R12V3Hit.lean` (463 lines,
+  sha256 38a3e6a1…, 35.7 s), check file `src/R12CheckL24.lean` (20 lines, d316e7d1…, 4.3 s). Same bytes on
+  eventeo. Exit 0, no warning of mine beyond two unused-tactic linter notes in `R12V3Lem`.
+- `#print axioms F12S.R12.arc_hit`: `[propext, Classical.choice, Quot.sound]`. The `example` of the check file is
+  the sketch's statement (`R12Ends.lean` 117–122) verbatim; token comparison by script: identical.
+- Imports: `R12Defs` only (with it `Lumen.Address`, `Labels`, `Windows`). `lemmaA` is not used: the labels are
+  computed from `digit` directly (`v3_digit`, `v3_sq`, `v3_cube_hit`).
+- Route (ND §5 as outlined below): `m = 294912·T = 3qn`, `n = 96qρ₄T`, `q²ρ₄ = 1024`; `x² = m·B + s`,
+  `s = n·[Y]_{3q} + g`; phase `= z + D(k) + ε(k)` with `D` an integer (`v3_D`), `192 ∣ D`, and
+  `D(j) − D(0) − Ψ(j) ≡ 0 (mod m)` (`v3_D_step`, checked by `ring` per `q` and `λ`). The walk is the text's
+  (`k = κm + k₀ + 2λR + jλR`) but its length is not `⌊2√m/R⌋`: the first `j` with `σΨ(j) ≥ τ` (`v3_ivt`), whose
+  size `R(j+3) ≤ m/(4000R)` follows from `σΨ(j) ≥ (R²/2)j²` (`v3_walk_bounds`, `v3_jbound`). Hit within `m/500`
+  of the midpoint (the text: `.001`); margins `.003`. Lift: address `a = a₁ + β/g`, `a₁ = p₁ − λ`,
+  `p₁ ∈ [2, 49]`, `p₁ ≡ p₀ (mod 48)` (`v3_lift`).
+- Helpers (prefix `v3_`): `v3_al`, `v3_b0`, `v3_off`, `v3_cut`, `v3_z`, `v3_dl`, `v3_p0`, `v3_start`, `v3_lo`,
+  `v3_hi` (the fields of `arcLen`, `v3_arcLen` by `rfl`), `v3_cert`, `v3_digit`, `v3_floor`, `v3_al_eq`,
+  `v3_b0_eq`, `v3_square_data`, `v3_ph`, `v3_phase_eq`, `v3_split`, `v3_D`, `v3_D_eq`, `v3_Psi`, `v3_Q`,
+  `v3_D_step`, `v3_D_dvd`, `v3_sq`, `v3_ivt`, `v3_walk_bounds`, `v3_jbound`, `v3_cube_hit`, `v3_lift`, `v3_sq4`,
+  `v3_u_bound`, `v3_eps_bound`, `v3_cube_carry`, `v3_sq_carry`, `v3_beta_bounds`, `v3_zeta`, `v3_k_window`, `v3_E`.
+- One slow compile (10:04, 362 s wall, under compile.sh's own 900 s limit): `nlinarith` inside the main proof's
+  large context. Repaired by moving every nonlinear step into small lemmas.
 
 ## V3 outline against ArcOK
 

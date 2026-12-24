@@ -116,6 +116,48 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## TL.2 The weak tail law at b = 2q for every depth d ≤ b/16 (ours; written proofs; refereed once with the referee's own enumeration, three wording defects repaired and confirmed; the one outside ingredient replaced by a base-free estimate of ours, written by the referee and read a second time by an independent reader; large bases only: ln b ≥ 2,760; the range b/16 < d ≤ b/5 that an existence proof needs is NOT covered; not in Lean) (2026-12-24, report repaired 09:40 UTC, referee 09:25–09:41 UTC, second reading of Proposition TV 09:51 UTC (tests completed by 10:18 UTC); `W3/TL-2Q-PE.md`, `W3/tl2q-pe/`, `W3/TL-2Q-PE-REFEREE.md` (§§1–9), `W3/tl2q-pe-ref/`, `W3/TL-2Q-TV-READER.md`, `W3/tl2q-tv-reader/`)
+
+- **Limits first.** Large bases only: ln b ≥ 2,760, a base of about 1,200 decimal digits; nothing is claimed below it. The threshold
+  comes from Proposition TV's hypothesis τ(P) ≤ b^(m/16) and the constants of the chain, not from an attempt to make it small; every
+  base of TL.1's tables is far below it, so the data and the theorem do not overlap. Depths d ≤ b/16 only. **Not proved:** the
+  inequality (B′) (the count of nodes whose letter set is not balanced); hence the tail law for b/16 < d ≤ b/5, and b/5 is what an
+  existence argument needs: **no existence statement for bases 2q follows.** Also not proved: the tail law in form (a) with the
+  constant (b − 4)/(b − 1) seen in TL.1's data; items 1 (beyond the Laplace identity), 2, 3, 4 of the report's §5 (judgements and routes,
+  read, not refereed). Only bases b = 2q with q ≥ 5 prime. Who checked what: one prover, one referee with its own programs, one second
+  reader for the referee's own proposition; no Lean; no second referee for Lemma C and Theorem A.
+- **Theorem A** (the referee: "proved as stated"; with Proposition TV without [L]): for every prime q with ln(2q) ≥ 2,760 and every
+  1 ≤ d ≤ b/16 (b = 2q), |T_d(2q)/M_d(2q) − 1| ≤ 3·q^(−1/6): the weak tail law on a linear range of depths (TL.1 had it for d = o(√b),
+  Lemma Z, which covers the depths below 12·log₂ q here). The threshold 2,760: the reader's §4 recomputation with Proposition TV's
+  constant (2,759.7 at d = 41, the maximum over 41 ≤ d ≤ 10⁵).
+- **Lemma C (the contraction)** (proved as stated): for n ≥ 2, |U| = 2j, F′ = b − 2j − 2(n − 1), f_min ≥ 2n and every class c mod 2^n,
+  g_n(U; c) = g_(n−1)(U; c mod 2^(n−1))·(F′(F′ − 1)/b²)·(1 + θ), with |θ| ≤ Λ·(2D/F′ + max(D², F′)/(F′(F′ − 1))), Λ a product of n − 1
+  factors, one per level 2^h, each of size (imbalance of the free letters between sibling classes mod 2^h)/(number of free letters);
+  proved by a sign-reversing involution on the lower digits. The referee's own enumeration (written from the statement only): every
+  even-size U and every class at b = 10, n = 2 (416 cases) and b = 14, n = 2 (35,968), adversarial cases at b = 14, 22, 26 with n = 3, 4:
+  0 failures, |θ|/bound ≤ 0.60; a mutation of the involution fails in 20 of 20 cases, so the checks are not vacuous.
+- **Theorem R′** (TL.1's Theorem R with any block length 1 ≤ n ≤ m − 1), **Corollary A1** ((PE) of TL.1: |η_(j,n)| ≤ 7·q^(−1/6) for
+  42 ≤ j + n ≤ b/16), **Corollary A2** (for d ≤ b^(1−δ) the ratio T_d/M_d is frozen from depth 12·log₂ q on, up to b^(−A) for every A):
+  proved as stated. **Theorem B and Corollary B′ (i), (ii)**: proved as stated, as CONDITIONAL statements: given
+  **(B′ on J) #{v ∈ N_j(2q): U(v) is not κ-balanced} ≤ q^(−2−2log₂(1/ε))·M_j(2q) for every j ∈ J and all b = 2q ≥ b₁**
+  (quoted from the report), on J = [b/16 − n_κ, (1 − ε)q], the bound |T_d/M_d − 1| ≤ 4·q^(−1/6) holds for every 1 ≤ d ≤ (1 − ε)q (and
+  (PE) with 9·q^(−1/6)); "(B′) is the missing inequality of this route, not shown to be necessary". The exact Laplace identity: proved.
+- **Proposition TV** (the referee's, its §3): let b ≥ 3, m ≥ 1, 5m ≤ r ≤ 5m + 5, B = b^m, P = b^r, x uniform in [0, P), a = x mod B,
+  C(x) = (⌊x²/P⌋, ⌊x³/P⌋) mod B; if τ(P) ≤ b^(m/16), then the total-variation distance of (a, C(x)) from uniform on (ℤ/B)³ is at most
+  16·b^(−m/16); at b = 2q this holds for every m ≥ 1 once ln b ≥ 77. The outside paper on conjecture 3 proves an estimate of this kind
+  in its prime-power section only and uses the prime power only in a divisor count. Written by the referee of this line and READ A
+  SECOND TIME, line by line, by an independent reader: "Proposition TV: proved as stated [P]. Every step holds as written; the
+  constants are right, and the final 16 is reached (the sum is 15.43). No repair is needed." (The reader remarks that about 10.8
+  would do; it does not propose to change the statement.) The reader's tests (own programs, 0 failures): exact energies two ways at
+  b = 6, 8, 9 (= 3 with m = 2), 10, and 14 (formula only; the report's b = 14 row is filled, no per-(h, l) violation); the Gauss bound for every P ≤ 400 (21,413,400 cases) and sampled larger P, with a mutation
+  that fails; gcd facts, the Fejér tail, the constants. The final inequality cannot be tested where it is non-vacuous.
+- **The effect on TL.1:** the statements labelled "[P given L]" there (Theorem R, Corollary R, the chain) hold without [L], with the
+  thresholds of the reader's §4 (Corollary R: ln b ≥ 10,106 for d ≥ 12, ln b ≥ 2,586 for d ≥ 42). The labels inside the reports stay
+  "[P given L]" (the director's dated notes at their heads say why); the record says proved, with who read what above.
+- **Not covered by the referee:** §5 items 1 (beyond the identity), 2, 3, 4; the model estimate of the (B′) paragraph; Lemma Z with a
+  forbidden list; the author's programs; η_(j,n) on exact trees at n = 3, 4; an explicit b₀ for Theorem B and Corollary A2; a numerical
+  test of Theorem A (impossible at b ≥ e^2760). Not covered by the reader: the rest of Theorem R/R′, Lemma C and the rest of Theorem A.
+
 ## F12S.16 Conjecture 12 in Lean, round INT11: the stand-alone theorems of rounds 6 to 10 integrated; `conj12_of_remaining16`, 15 hypotheses; audited: VERIFIED WITH RESERVATIONS. A Lean check of the ASSEMBLY of the written proof of conjecture 12 from 15 named hypotheses; NOT a Lean proof of conjecture 12. (2026-12-24; audit written by 09:36 UTC; eventeo; `F12S/conj12s/AUDIT-INT11.md`, evidence `F12S/conj12s-audit7/`)
 
 - **What it is.** The final theorem `F12S.conj12_of_remaining16 : F12S.Remaining16 → Niceness.conj12` (one binder, closed, axioms
@@ -186,7 +228,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 ## TL.1 The tree at b = 2q: counts to b = 1006, a weak tail law without hypothesis for depths k = o(√b), and the reduction of the tail law to one unproved parity statement (PE) (ours; written proofs and exact counts; refereed once, twelve defects repaired and confirmed, one more repaired by the director; the tail law at b = 2q is NOT proved; not in Lean) (2026-12-24, report as repaired 07:57 UTC, referee's confirmation about 08:00 UTC, the director's repair 08:01 UTC; `W3/TL-2Q.md`, `W3/tl2q/`, `W3/TL-2Q-REFEREE.md` (§§12, 13), `W3/tl2q-ref/`)
 
 - **Not proved:** the parity statement (PE); the tail law at b = 2q in any range beyond k = o(√b); the converse arrows of the chain
-  below; §4 of the report was not refereed; the statement of §2 (form (a)) is a conjecture [J], with observed constants [C]. In the
+  below; §4 of the report was not refereed; the statement of §2 (form (a)) is a conjecture [J], with observed constants [C]. [Superseded 2026-12-24: [L] is proved here, see TL.2; (PE) is proved for 42 ≤ j + n ≤ b/16, and the weak tail law for every d ≤ b/16, for ln b ≥ 2,760.] In the
   referee's line: the report proves "exact one-step and twin identities for the tree at b = 2q, the reduction (given S3's
   total-variation estimate, [L]) of the tail law at b = 2q to the parity-equidistribution condition (PE) — form (a) ⇒ (PE) ⇒ weak tail
   law — and, unconditionally, T_k/M_k = 1 + O(k²/b); it does not prove the tail law at b = 2q in any range beyond k = o(√b), and it
@@ -209,7 +251,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   words: S3's proof fails at 2q; S3's conclusion (a flat ratio) is not contradicted, and whether it holds is (PE).
 - **[P given L] Theorem R, Corollary R** (with hypothesis (H)), the step count N ≤ 24·ln d + 13, and the chain exactly as the referee
   confirmed it: tail law in form (a) ⇒ η = O(1/b + b^(−T/300)) on every pair ⇒ (PE) ⇒ weak tail law (T_d/M_d = 1 + o(1) uniformly in
-  T ≤ d ≤ q, b ≥ b₀). [L] = S3's total-variation estimate, taken as stated.
+  T ≤ d ≤ q, b ≥ b₀). [L] = S3's total-variation estimate, taken as stated. [Superseded 2026-12-24: [L] is proved here, see TL.2; (PE) is proved for 42 ≤ j + n ≤ b/16, and the weak tail law for every d ≤ b/16, for ln b ≥ 2,760.]
 - **(PE), as the report states it:** for every pair (j, n) met by the chains, Σ_(v∈N_j) 2^(−n) Σ_(s mod 2^n) [g_n(U(v); cl_n(v, s)) −
   ḡ_(j,n)] = η_(j,n)·T_j·ḡ_(j,n) with |η_(j,n)| = o(1/log b). "It is not proved here." In the data η_(j,1), η_(j,2) are of order
   10⁻³–10⁻⁴ from j = 3 on. S3's own averaging cannot prove it [J, §3.5].

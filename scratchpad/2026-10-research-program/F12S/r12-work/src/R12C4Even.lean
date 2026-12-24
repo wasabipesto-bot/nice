@@ -19,10 +19,16 @@ namespace F12S.R12
 
 open Real Finset F12S Lumen.Address F12S.R10
 
+/-- `E = ⌈.0888m⌉ ≥ .0888m` -/
+lemma c4_E (m : ℕ) : 111 * m ≤ E39 m * 1250 := by
+  show 111 * m ≤ (111 * m + 1250 - 1) / 1250 * 1250
+  omega
+
 /-- `T = ⌊(E − 5)/2⌋ ≥ .04439m` -/
 lemma c4_T {m : ℕ} (hm : 300000 ≤ m) : (4439 : ℝ) / 100000 * m ≤ T39 m := by
+  have hE := c4_E m
   have h1 : 4439 * m ≤ 100000 * T39 m := by
-    unfold T39 E39 cdiv; omega
+    show 4439 * m ≤ 100000 * ((E39 m - 5) / 2); omega
   have h2 : ((4439 * m : ℕ) : ℝ) ≤ ((100000 * T39 m : ℕ) : ℝ) := by exact_mod_cast h1
   push_cast at h2
   linarith
@@ -52,7 +58,7 @@ lemma c4_large {U T M R : ℝ} (hU : 13 / 10000 ≤ U) (hR : 600000 ≤ R) (hRM 
   · push Not at hTR
     by_cases h10 : 10 * R ≤ T
     · have hq : R ^ 2 / (4 * T ^ 2) ≤ 1 / 400 := by
-        rw [div_le_iff₀ (by positivity)]; nlinarith
+        rw [div_le_iff₀ (by positivity)]; nlinarith [mul_le_mul h10 h10 (by positivity) (by positivity)]
       have hs : (401 / 400) / (13 / 10000) < √R := by
         rw [Real.lt_sqrt (by norm_num)]
         have : ((401 : ℝ) / 400 / (13 / 10000)) ^ 2 < 600000 := by norm_num
@@ -63,7 +69,7 @@ lemma c4_large {U T M R : ℝ} (hU : 13 / 10000 ≤ U) (hR : 600000 ≤ R) (hRM 
       linarith
     · push Not at h10
       have hq : R ^ 2 / (4 * T ^ 2) ≤ 1 / 4 := by
-        rw [div_le_iff₀ (by positivity)]; nlinarith
+        rw [div_le_iff₀ (by positivity)]; nlinarith [mul_self_lt_mul_self hR0.le hTR]
       have hs : (5 / 4) / (13 / 10000) < √R := by
         rw [Real.lt_sqrt (by norm_num)]
         have : ((5 : ℝ) / 4 / (13 / 10000)) ^ 2 < 1000000 := by norm_num
@@ -87,7 +93,7 @@ lemma c4_theta {U θ T M R : ℝ} (hU : 13 / 10000 ≤ U)
   have hRsq : R * √R ≤ 600000 * 775 := mul_le_mul hR.le hsq.le (Real.sqrt_nonneg _) (by norm_num)
   have hmain : 13 / 10000 * (T ^ 2 * Real.sin (π * θ) ^ 2) ≤ 600000 * 775 := by
     have h1 := hU.trans hb
-    rw [le_div_iff₀ (by positivity)] at h1
+    rw [le_div_iff₀ (mul_pos (pow_pos hT0 2) (pow_pos hs0 2))] at h1
     linarith
   have hJ : 2 * θ ≤ Real.sin (π * θ) := by
     have h1 := Real.mul_le_sin (x := π * θ) (by positivity) (by nlinarith [Real.pi_pos])
@@ -153,6 +159,8 @@ theorem even_small {i m d : ℕ} {X Z : ℤ} {x : ℕ} {ε A c₁ η : ℤ} {c�
   have hX := hT.hX
   have h2i : 2 ^ 58 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) hi58
   have hmbig : 9 * 2 ^ 58 ≤ m := by rw [hm]; omega
+  have hmbig' : 2594073385365405696 ≤ m := by norm_num at hmbig; exact hmbig
+  have hE := c4_E m
   have hm0 : 0 < m := by omega
   have hd : d = 1 ∨ d = 8 ∨ d = 9 := by
     rcases hT.row with ⟨hd' | hd', _⟩ | ⟨hd', _⟩ <;> simp [hd']
@@ -213,7 +221,7 @@ theorem even_small {i m d : ℕ} {X Z : ℤ} {x : ℕ} {ε A c₁ η : ℤ} {c�
     rw [hAqG, hX]
     linear_combination Z * hN
   have hN0 : 0 < N := by
-    have : (0 : ℤ) < (h : ℤ) * d := by positivity
+    have : (0 : ℤ) < (h : ℤ) * d := mul_pos (by omega) (by omega)
     rw [hN] at this
     exact pos_of_mul_pos_right this hG0'.le
   have hN2 : N < 2 * d * r := by
@@ -225,7 +233,7 @@ theorem even_small {i m d : ℕ} {X Z : ℤ} {x : ℕ} {ε A c₁ η : ℤ} {c�
     by_contra hc
     push Not at hc
     nlinarith
-  have hT1 : 1 ≤ T39 m := by unfold T39 E39 cdiv; omega
+  have hT1 : 1 ≤ T39 m := by show 1 ≤ (E39 m - 5) / 2; omega
   by_contra hU
   push Not at hU
   have hc := cube_bounds (m := m) (by omega) c₀ hT.eta (T := T39 m) hT1 k₀ hr1 hA hrel hlin'
@@ -266,14 +274,16 @@ theorem even_small {i m d : ℕ} {X Z : ℤ} {x : ℕ} {ε A c₁ η : ℤ} {c�
     · have hK : m / Kgrid 9 = 2 ^ i := by
         rw [hm]; show 9 * 2 ^ i / 9 = 2 ^ i; omega
       rw [hK]
-      exact (Nat.Coprime.pow_left i (by norm_num : Nat.Coprime 2 9)).dvd_of_dvd_mul_right hhdN
+      exact (Nat.Coprime.pow_left i (by decide : Nat.Coprime 2 9)).dvd_of_dvd_mul_right hhdN
   -- `N` is odd
   have hNodd : Odd N := by
-    by_contra hNe
-    rw [Int.not_odd_iff_even] at hNe
-    obtain ⟨n, hn⟩ := hNe
+    rcases Int.even_or_odd N with ⟨n, hn⟩ | hodd
+    swap
+    · exact hodd
+    exfalso
     obtain ⟨s, hs⟩ : ∃ s, r = 2 * s := ⟨r / 2, by omega⟩
-    have h1 : (((2 * G : ℕ) : ℤ)) ∣ (h : ℤ) * X := ⟨n * Z, by rw [hX]; push_cast; linear_combination Z * hN + 2 * G * Z * hn⟩
+    have h1 : (((2 * G : ℕ) : ℤ)) ∣ (h : ℤ) * X := ⟨n * Z, by
+      rw [hX]; push_cast; linear_combination Z * hN + (G : ℤ) * Z * hn⟩
     have h2 : (((2 * G : ℕ) : ℤ)) ∣ (m : ℤ) := ⟨s, by rw [hmrG, hs]; push_cast; ring⟩
     have h3 : 2 * G ∣ G := Int.dvd_gcd h1 h2
     have := Nat.le_of_dvd hG0 h3
@@ -284,7 +294,8 @@ theorem even_small {i m d : ℕ} {X Z : ℤ} {x : ℕ} {ε A c₁ η : ℤ} {c�
   generalize hy : (Aq : ℝ) / m + 1 / 2 = y at b3
   set R0 : ℤ := round y with hR0
   obtain ⟨t, htd⟩ : ∃ t : ℤ, t = 2 * (N * Z) - m * (2 * R0 - 1) := ⟨_, rfl⟩
-  have hmR0 : (m : ℝ) ≠ 0 := by positivity
+  have hmpos : (0 : ℝ) < m := by exact_mod_cast hm0
+  have hmR0 : (m : ℝ) ≠ 0 := hmpos.ne'
   have htR : (t : ℝ) = 2 * m * (y - R0) := by
     rw [htd, ← hy, hAqN]
     push_cast
@@ -292,14 +303,14 @@ theorem even_small {i m d : ℕ} {X Z : ℤ} {x : ℕ} {ε A c₁ η : ℤ} {c�
     ring
   have ht4 : t % 4 = 2 := by
     obtain ⟨w, hw⟩ : Odd (N * Z) := hNodd.mul hT.oddZ
-    obtain ⟨m', hm'⟩ : (4 : ℤ) ∣ (m : ℤ) := ⟨9 * 2 ^ (i - 2), by
-      rw [hmZ, show i = (i - 2) + 2 by omega, pow_add]; ring_nf; congr 2; omega⟩
+    obtain ⟨j, hj⟩ : ∃ j, i = j + 2 := ⟨i - 2, by omega⟩
+    obtain ⟨m', hm'⟩ : (4 : ℤ) ∣ (m : ℤ) := ⟨9 * 2 ^ j, by rw [hmZ, hj, pow_add]; ring⟩
     rw [htd, hw, hm', show 2 * (2 * w + 1) - 4 * m' * (2 * R0 - 1) = 2 + 4 * (w - m' * (2 * R0 - 1)) by ring,
       Int.add_mul_emod_self_left]
     norm_num
   have ht0 : t ≠ 0 := by intro h0; rw [h0] at ht4; norm_num at ht4
   have hθt : |(t : ℝ)| = 2 * m * |y - R0| := by
-    rw [htR, abs_mul, abs_of_pos (by positivity)]
+    rw [htR, abs_mul, abs_of_pos (by linarith)]
   have hθpos : 0 < |y - R0| := by
     have : 0 < |(t : ℝ)| := by
       rw [abs_pos]; exact_mod_cast ht0
@@ -330,20 +341,20 @@ theorem even_small {i m d : ℕ} {X Z : ℤ} {x : ℕ} {ε A c₁ η : ℤ} {c�
         mul_le_mul ht' (by omega) hN0.le (by norm_num)
       rw [show Dint 1 = 9 from rfl]
       push_cast
-      nlinarith
+      linarith only [hp, hmZ', abs_nonneg t, hN0]
     · have hp : |t| * N ≤ 8799999 * 9599999 :=
         mul_le_mul ht' (by omega) hN0.le (by norm_num)
       rw [show Dint 8 = 9 from rfl]
       push_cast
-      nlinarith
+      linarith only [hp, hmZ', abs_nonneg t, hN0]
     · have hp : |t| * N ≤ 8799999 * 10799999 :=
         mul_le_mul ht' (by omega) hN0.le (by norm_num)
       rw [show Dint 9 = 2 from rfl]
       push_cast
-      nlinarith
+      linarith only [hp, hmZ', abs_nonneg t, hN0]
   · rcases hd with rfl | rfl | rfl
-    · rw [show Dint 1 = 9 from rfl]; unfold E39 cdiv; omega
-    · rw [show Dint 8 = 9 from rfl]; unfold E39 cdiv; omega
-    · rw [show Dint 9 = 2 from rfl]; unfold E39 cdiv; omega
+    · rw [show Dint 1 = 9 from rfl]; omega
+    · rw [show Dint 8 = 9 from rfl]; omega
+    · rw [show Dint 9 = 2 from rfl]; omega
 
 end F12S.R12

@@ -1,0 +1,51 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "(none)",
+  "new": "TL.2 added above F12S.16",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 230,
+  "old": "- **Not proved:** the parity statement (PE); the tail law at b = 2q in any range beyond k = o(√b); the converse arrows of the chain\n  below; §4 of the report was not refereed; the statement of §2 (form (a)) is a conjecture [J], with observed constants [C].",
+  "new": "- **Not proved:** the parity statement (PE); the tail law at b = 2q in any range beyond k = o(√b); the converse arrows of the chain\n  below; §4 of the report was not refereed; the statement of §2 (form (a)) is a conjecture [J], with observed constants [C]. [Superseded 2026-12-24: [L] is proved here, see TL.2; (PE) is proved for 42 ≤ j + n ≤ b/16, and the weak tail law for every d ≤ b/16, for ln b ≥ 2,760.]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 254,
+  "old": "  T ≤ d ≤ q, b ≥ b₀). [L] = S3's total-variation estimate, taken as stated.",
+  "new": "  T ≤ d ≤ q, b ≥ b₀). [L] = S3's total-variation estimate, taken as stated. [Superseded 2026-12-24: [L] is proved here, see TL.2; (PE) is proved for 42 ≤ j + n ≤ b/16, and the weak tail law for every d ≤ b/16, for ln b ≥ 2,760.]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 290,
+  "old": "at b = 2q the weak tail law T_k/M_k = 1 + O(k²/b) is proved for\n  k = o(√b) and the tail law to depth ≈ b/5 is reduced to the parity statement (PE) of `W3/TL-2Q.md` §3.3, which is open: TL.1);",
+  "new": "at b = 2q (q prime) the weak tail law |T_d/M_d − 1| ≤ 3·q^(−1/6) is\n  proved for every depth d ≤ b/16 when ln b ≥ 2,760 (TL.2, with TL.1); open: the count (B′) of `W3/TL-2Q-PE.md` §4, \"#{v ∈ N_j(2q):\n  U(v) is not κ-balanced} ≤ q^(−2−2log₂(1/ε))·M_j(2q)\" for b/16 − n_κ ≤ j ≤ (1 − ε)q, which would give the range b/16 < d ≤ b/5; small b;\n  the tail law in form (a));",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 205,
+  "old": "(an upper bound; the two-sided count at b = 2q is proved only at short depth,\n  TL.1).",
+  "new": "(an upper bound; the two-sided count at b = 2q is proved for d ≤ b/16 at\n  large b only, TL.1, TL.2).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 87,
+  "old": "two-sided, at b = 2q, T_k/M_k = 1 + O(k²/b) for k = o(√b) only, the tail law beyond that reduced to an unproved parity statement (TL.1).",
+  "new": "two-sided, at b = 2q, |T_d/M_d − 1| ≤ 3·q^(−1/6) for every depth d ≤ b/16 at large bases (ln b ≥ 2,760) only (TL.1, TL.2; written, refereed once; the range up to b/5 is open).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 116,
+  "old": "  cannot prove the parity statement (PE) either: the 2-adic frequencies on a dual line survive it, one scale down (§3.5, [J]).\n  `W3/TL-2Q.md` §§3.2, 3.5.",
+  "new": "  cannot prove the parity statement (PE) either: the 2-adic frequencies on a dual line survive it, one scale down (§3.5, [J]).\n  `W3/TL-2Q.md` §§3.2, 3.5. A dead end of that averaging, not of the statement: the contraction lemma of TL.2 reaches (PE) by\n  another route for depths up to b/16.",
+  "times": 1
+ }
+]

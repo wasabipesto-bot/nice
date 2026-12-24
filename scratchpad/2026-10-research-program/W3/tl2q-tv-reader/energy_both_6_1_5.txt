@@ -1,0 +1,13 @@
+b=6 m=1 r=5 B=6 P=7776 Y=216 H=7 tau(P)=36
+[direct] step(ii) mismatches (sampled w): 0
+[direct] TV(a,C(x)) = 0.084362; TV(a,C(X)) = 0.085074; TV(x-law,X-law images) = 0.021699 <= B^4/P = 0.166667: True
+[direct] TV(a,C(X)) <= E_w TV_w = 0.176837: True; chain TVx <= B^4/P + E_w TV_w: True
+[direct] rho*B=0.8941 tail2d=0.1688 (<=1/(H rho)=0.9587: True) max_w[TV_w - (tail+4B rho+||nu*K-1||_2)] = -3.8916 (<=0 ok: True); max_w[TV_w - (1/(H rho)+4B rho+sqrt(en_w))] = -5.2965 (True)
+[direct] rho*B=0.0200 tail2d=0.9972 (<=1/(H rho)=42.8571: True) max_w[TV_w - (tail+4B rho+||nu*K-1||_2)] = -1.2237 (<=0 ok: True); max_w[TV_w - (1/(H rho)+4B rho+sqrt(en_w))] = -43.6987 (True)
+[direct] rho*B=0.0500 tail2d=0.9824 (<=1/(H rho)=17.1429: True) max_w[TV_w - (tail+4B rho+||nu*K-1||_2)] = -1.3289 (<=0 ok: True); max_w[TV_w - (1/(H rho)+4B rho+sqrt(en_w))] = -18.1044 (True)
+[direct] rho*B=0.1000 tail2d=0.9316 (<=1/(H rho)=8.5714: True) max_w[TV_w - (tail+4B rho+||nu*K-1||_2)] = -1.4781 (<=0 ok: True); max_w[TV_w - (1/(H rho)+4B rho+sqrt(en_w))] = -9.7330 (True)
+[direct] rho*B=0.2000 tail2d=0.7554 (<=1/(H rho)=4.2857: True) max_w[TV_w - (tail+4B rho+||nu*K-1||_2)] = -1.7019 (<=0 ok: True); max_w[TV_w - (1/(H rho)+4B rho+sqrt(en_w))] = -5.8473 (True)
+[direct] aggregate: {'energy_exact': np.float64(1.2471689521522515), 'l0_terms_minus_1/Y_maxabs': 1.2576745200831851e-16, 'mid_bound': 130.08225667527992, 'final_bound': 21170.041666666664, 'final_bound_in_b': 24347.61336210328, 'tau': 36, 'sum_gcd_l': 36, '2Htau': 504, 'E_gcd_v': 8.603014642549526, '2tau': 72}
+[formula] aggregate: {'energy_exact': np.float64(1.2471689521522455), 'l0_terms_minus_1/Y_maxabs': 0.0, 'perhl_bound_sum': np.float64(19.60669924055137), 'perhl_max_ratio': 1.0, 'perhl_max_ratio_l_nonzero': 0.31043679093232845, 'perhl_min_slack_l_nonzero': 0.04513114813446329, 'perhl_violations': 0, 'mid_bound': 130.08225667527992, 'final_bound': 21170.041666666664, 'final_bound_in_b': 24347.61336210328, 'tau': 36, 'sum_gcd_l': 36, '2Htau': 504, 'E_gcd_v': 8.603014642549526, '2tau': 72}
+[both] max over (h,l) != 0 of |E_direct - E_formula| = 6.002e-16
+END

@@ -374,6 +374,166 @@ lemma k5a_grid {M2 e q μ c₁ kL kU a b : ℤ} (hM : 0 < M2) (he : 0 < e) (hq :
   rw [e]
   linarith
 
+lemma k5a_two_part {W : ℤ} (hW : Odd W) (e : ℕ) : ¬ (2 : ℤ) ^ (e + 1) ∣ W * 2 ^ e := by
+  intro h
+  rw [pow_succ, mul_comm ((2 : ℤ) ^ e) 2] at h
+  have h2 : (2 : ℤ) ∣ W := (mul_dvd_mul_iff_right (pow_ne_zero e (by norm_num : (2 : ℤ) ≠ 0))).mp h
+  exact (Int.not_even_iff_odd.mpr hW) (even_iff_two_dvd.mpr h2)
+
+/-- `|Δ₀| < .69·m²` from the bound of the grid (K5a (a), (d)) -/
+lemma k5a_delta0 {m g c q t' K Δ : ℚ} (hm : 0 < m) (hq : 0 < q) (hg : 0 ≤ g) (hc : 0 ≤ c) (ht : 0 ≤ t')
+    (hkk : 8 / 100 * m ≤ K)
+    (hgr : 2 * q * |Δ| ≤ max 0 (m ^ 2 * (g * c) - m * g * c * t' * K) + 2 * (m * g * c * t' * q))
+    (sa : max 0 ((g * c / q - 8 / 100 * (g * c) * t' / q) / 2) + g * c * t' / m < 69 / 100) :
+    |Δ| < 69 / 100 * m ^ 2 := by
+  generalize hY : (g * c / q - 8 / 100 * (g * c) * t' / q) / 2 = Y at sa
+  have hY2 : 2 * q * m ^ 2 * Y = m ^ 2 * (g * c) - 8 / 100 * m ^ 2 * (g * c) * t' := by
+    rw [← hY]; field_simp <;> ring
+  have hmono : m * g * c * t' * (8 / 100 * m) ≤ m * g * c * t' * K :=
+    mul_le_mul_of_nonneg_left hkk (by positivity)
+  have hmax : max 0 (m ^ 2 * (g * c) - m * g * c * t' * K) ≤ 2 * q * m ^ 2 * max 0 Y := by
+    rw [mul_max_of_nonneg _ _ (by positivity), mul_zero]
+    exact max_le_max le_rfl (by linarith)
+  have hsa : 2 * q * m ^ 2 * (max 0 Y + g * c * t' / m) < 2 * q * m ^ 2 * (69 / 100) :=
+    mul_lt_mul_of_pos_left sa (by positivity)
+  have he : 2 * q * m ^ 2 * (g * c * t' / m) = 2 * (m * g * c * t' * q) := by
+    field_simp <;> ring
+  have h3 : 2 * q * |Δ| < 2 * q * (69 / 100 * m ^ 2) := by linarith
+  exact lt_of_mul_lt_mul_left h3 (by positivity)
+
+/-- the room for the arc (7) (K5a (a), (b), (c)) -/
+lemma k5a_room {m g N₀ l R : ℕ} {Δ₀ D₁ a₁ a₂ : ℤ} (hm : 0 < m) (hg : 1 ≤ g) (hmN : m = g * N₀)
+    (ha₁ : a₁ = ((m + 1) * max 0 (D₁ - Δ₀)) / ((m : ℤ) ^ 2 * g) + 1)
+    (ha₂ : a₂ = ((m + 1) * max 0 (Δ₀ + D₁)) / ((m : ℤ) ^ 2 * g) + 1)
+    (hD₁0 : 0 ≤ D₁) (hD₁b : (D₁ : ℚ) ≤ 71 / 10000 * (m : ℚ) ^ 2)
+    (hΔ₀b : |(Δ₀ : ℚ)| < 69 / 100 * (m : ℚ) ^ 2)
+    (sc : (N₀ : ℚ) * (29 / 100) - 8 > 4 * l * R) :
+    a₁ + 2 * l * R ≤ N₀ - 1 - a₂ := by
+  have hm0 : (0 : ℤ) < m := by exact_mod_cast hm
+  have hT0 : (0 : ℤ) < (m : ℤ) ^ 2 * g := by positivity
+  have e1 := Int.ediv_mul_le ((m + 1) * max 0 (D₁ - Δ₀)) hT0.ne'
+  have e2 := Int.ediv_mul_le ((m + 1) * max 0 (Δ₀ + D₁)) hT0.ne'
+  have hsum : max 0 (D₁ - Δ₀) + max 0 (Δ₀ + D₁) ≤ 2 * D₁ + |Δ₀| := by
+    rcases le_total 0 Δ₀ with h | h
+    · rw [abs_of_nonneg h]
+      have : max 0 (D₁ - Δ₀) ≤ D₁ := max_le hD₁0 (by linarith)
+      have : max 0 (Δ₀ + D₁) ≤ Δ₀ + D₁ := max_le (by linarith) le_rfl
+      linarith
+    · rw [abs_of_nonpos h]
+      have : max 0 (D₁ - Δ₀) ≤ D₁ - Δ₀ := max_le (by linarith) le_rfl
+      have : max 0 (Δ₀ + D₁) ≤ D₁ := max_le hD₁0 (by linarith)
+      linarith
+  have hmul : ((m : ℤ) + 1) * (max 0 (D₁ - Δ₀) + max 0 (Δ₀ + D₁)) ≤ ((m : ℤ) + 1) * (2 * D₁ + |Δ₀|) :=
+    mul_le_mul_of_nonneg_left hsum (by omega)
+  have h1 : (a₁ - 1) * ((m : ℤ) ^ 2 * g) + (a₂ - 1) * ((m : ℤ) ^ 2 * g) ≤ ((m : ℤ) + 1) * (2 * D₁ + |Δ₀|) := by
+    rw [ha₁, ha₂]; simp only [add_sub_cancel_right]; linarith
+  have hq1 : ((a₁ : ℚ) - 1) * ((m : ℚ) ^ 2 * g) + ((a₂ : ℚ) - 1) * ((m : ℚ) ^ 2 * g) ≤
+      ((m : ℚ) + 1) * (2 * D₁ + |(Δ₀ : ℚ)|) := by
+    have := (Int.cast_le (R := ℚ)).mpr h1
+    push_cast at this
+    linarith
+  have hm' : (0 : ℚ) < m := by exact_mod_cast hm
+  have hg' : (1 : ℚ) ≤ g := by exact_mod_cast hg
+  have hmq : (m : ℚ) = g * N₀ := by exact_mod_cast hmN
+  have hb1 : ((m : ℚ) + 1) * (2 * D₁ + |(Δ₀ : ℚ)|) < ((m : ℚ) + 1) * (7042 / 10000 * (m : ℚ) ^ 2) :=
+    mul_lt_mul_of_pos_left (by linarith) (by linarith)
+  have hb2 : (((a₁ : ℚ) - 1) + ((a₂ : ℚ) - 1)) * g * (m : ℚ) ^ 2 <
+      (7042 / 10000 * ((m : ℚ) + 1)) * (m : ℚ) ^ 2 := by linarith
+  have hb3 := lt_of_mul_lt_mul_right hb2 (by positivity)
+  have hb4 : ((((a₁ : ℚ) - 1) + ((a₂ : ℚ) - 1)) - 7042 / 10000 * N₀ - 7042 / 10000) * g < 0 := by
+    rw [hmq] at hb3; linarith
+  have hb5 : (((a₁ : ℚ) - 1) + ((a₂ : ℚ) - 1)) - 7042 / 10000 * N₀ - 7042 / 10000 < 0 := by
+    by_contra hc; push Not at hc
+    have := mul_nonneg hc (by linarith : (0 : ℚ) ≤ g)
+    linarith
+  have hlR : (0 : ℚ) ≤ l * R := by positivity
+  have hN0q : (0 : ℚ) ≤ N₀ := by positivity
+  have : ((a₁ + 2 * l * R : ℤ) : ℚ) ≤ ((N₀ - 1 - a₂ : ℤ) : ℚ) := by
+    push_cast; linarith
+  exact_mod_cast this
+
+set_option maxHeartbeats 1000000 in
+/-- the match for one solution `(j, h)`: the rounding rule (6) with the lift of the arc (7) -/
+lemma k5a_match {m x y g c N₀ l P q lam : ℕ} {ε c₀ ρ σ ξ U V cq u₀ z' k₀ C Z H t Δ₀ D₁ a₁ a₂ j h p₀ : ℤ}
+    (hm : 0 < m) (hgN : (g : ℤ) * N₀ = m) (hg0 : (0 : ℤ) < g) (hN0 : (0 : ℤ) < N₀) (hNZ : (N₀ : ℤ) = l * P)
+    (hρ0 : 0 ≤ ρ) (hρg : ρ < g) (hσ1 : 1 ≤ σ) (hσN : σ ≤ (N₀ : ℤ) - 1)
+    (hsq : square m x ε (p₀ + l * h) = g * ((c₀ + (p₀ + l * h) * (y : ℤ) ^ 2) % N₀) + ρ +
+      if σ ≤ (c₀ + (p₀ + l * h) * (y : ℤ) ^ 2) % N₀ then 1 else 0)
+    (hx3 : (x : ℤ) ^ 3 = g * c * Z) (hrel : (q : ℤ) * Z = (m : ℤ) * H + t)
+    (hQj : c * Z * ((k₀ + q * lam * j) * (k₀ + q * lam * j - 1) / 2) + c * H * lam * j + C =
+      ξ + l * (U * (j * (j - 1) / 2) + V * j + cq))
+    (hu₀l : (l : ℤ) * u₀ = c₀ + p₀ * (y : ℤ) ^ 2 - ξ)
+    (hPd1 : (P : ℤ) ∣ U * (j * (j - 1) / 2) + V * j + cq - (u₀ + h * (y : ℤ) ^ 2))
+    (hPd2 : (P : ℤ) ∣ z' - (u₀ + h * (y : ℤ) ^ 2))
+    (hw1 : σ + a₁ ≤ ξ + l * z') (hw2 : ξ + l * z' ≤ σ + N₀ - 1 - a₂) (ha₁1 : 1 ≤ a₁) (ha₂1 : 1 ≤ a₂)
+    (ha₁ : a₁ = ((m + 1) * max 0 (D₁ - Δ₀)) / ((m : ℤ) ^ 2 * g) + 1)
+    (ha₂ : a₂ = ((m + 1) * max 0 (Δ₀ + D₁)) / ((m : ℤ) ^ 2 * g) + 1)
+    (hΔb : |(Δ₀ + m * g * c * t * lam * j) - Δ₀| ≤ D₁)
+    (hΔ₀ : Δ₀ = m * (g * c * Z) * k₀ + g * c * Z - m ^ 2 * g * C - m ^ 2 * (ρ + 1) + m * g * σ) :
+    digit m (phase m x (k₀ + (q : ℤ) * (lam : ℤ) * j) / ((m : ℕ) : ℝ)) = square m x ε (p₀ + (l : ℤ) * h) := by
+  have hm0 : (0 : ℤ) < m := by exact_mod_cast hm
+  obtain ⟨w, hwd⟩ : ∃ w : ℤ, w = ξ + l * z' := ⟨_, rfl⟩
+  rw [← hwd] at hw1 hw2
+  obtain ⟨Q, hQdef⟩ : ∃ Q : ℤ, Q = c * Z * ((k₀ + q * lam * j) * (k₀ + q * lam * j - 1) / 2) +
+      c * H * lam * j + C := ⟨_, rfl⟩
+  have hQw : (N₀ : ℤ) ∣ Q - w := by
+    obtain ⟨a1, ha1⟩ := hPd1
+    obtain ⟨a2, ha2⟩ := hPd2
+    refine ⟨a1 - a2, ?_⟩
+    rw [hQdef, hQj, hwd, hNZ]
+    linear_combination (l : ℤ) * ha1 - (l : ℤ) * ha2
+  have hpw : (N₀ : ℤ) ∣ (c₀ + (p₀ + l * h) * (y : ℤ) ^ 2) - w := by
+    obtain ⟨a2, ha2⟩ := hPd2
+    refine ⟨-a2, ?_⟩
+    rw [hwd, hNZ]
+    linear_combination -hu₀l - (l : ℤ) * ha2
+  obtain ⟨z, hz⟩ : ∃ z : ℤ, z = Q % N₀ := ⟨_, rfl⟩
+  have hz0 : 0 ≤ z := by rw [hz]; exact Int.emod_nonneg _ hN0.ne'
+  have hzN : z < N₀ := by rw [hz]; exact Int.emod_lt_of_pos _ hN0
+  have hpz : (c₀ + (p₀ + l * h) * (y : ℤ) ^ 2) % N₀ = z := by
+    rw [hz]
+    have h1 : (c₀ + (p₀ + l * h) * (y : ℤ) ^ 2) ≡ w [ZMOD N₀] := (Int.modEq_iff_dvd.mpr (by
+      have := dvd_neg.mpr hpw; rwa [neg_sub] at this))
+    have h2 : Q ≡ w [ZMOD N₀] := (Int.modEq_iff_dvd.mpr (by
+      have := dvd_neg.mpr hQw; rwa [neg_sub] at this))
+    exact h1.trans h2.symm
+  have hQz := Int.emod_add_mul_ediv Q N₀
+  rw [← hz] at hQz
+  -- the lift of `z` is `w`
+  have hwlift : w = z + if σ ≤ z then 0 else (N₀ : ℤ) := by
+    obtain ⟨b1, hb1⟩ := hQw
+    have hwz : w - z = N₀ * (Q / N₀ - b1) := by linarith
+    obtain ⟨kk, hkk'⟩ : ∃ kk : ℤ, kk = Q / N₀ - b1 := ⟨_, rfl⟩
+    rw [← hkk'] at hwz
+    have hk1 : kk ≤ 1 := by
+      by_contra hc; push Not at hc
+      have : (N₀ : ℤ) * 2 ≤ N₀ * kk := mul_le_mul_of_nonneg_left (by omega) hN0.le
+      linarith
+    have hk2 : 0 ≤ kk := by
+      by_contra hc; push Not at hc
+      have : (N₀ : ℤ) * kk ≤ N₀ * (-1) := mul_le_mul_of_nonneg_left (by omega) hN0.le
+      linarith
+    rcases (show kk = 0 ∨ kk = 1 by omega) with h0 | h1
+    · rw [h0, mul_zero] at hwz
+      rw [if_pos (by linarith)]; linarith
+    · rw [h1, mul_one] at hwz
+      rw [if_neg (by linarith)]; linarith
+  -- the rounding step
+  have hTN : (m : ℤ) ^ 2 * g * N₀ = (m : ℤ) ^ 3 := by rw [mul_assoc, hgN]; ring
+  obtain ⟨hlow, hhigh⟩ := k5a_arcAB hm0 (by positivity) hTN hΔb (w := w) (σ := σ)
+    (by rw [← ha₁]; linarith) (by rw [← ha₂]; linarith)
+  obtain ⟨hA0, hA1⟩ := k5a_A hm0 hgN hg0 hρ0 hρg hσ1 hσN hwlift hlow hhigh
+  have hG : (m : ℤ) ^ 3 ∣ (x : ℤ) ^ 3 * F12S.C70.poly m (k₀ + q * lam * j) -
+      ((m : ℤ) ^ 2 * (g * z + ρ + 1) - m * g * σ + (Δ₀ + m * g * c * t * lam * j)) := by
+    refine ⟨Q / N₀, ?_⟩
+    unfold F12S.C70.poly
+    rw [hΔ₀, ← hTN]
+    linear_combination ((m : ℤ) ^ 2 * ((k₀ + q * lam * j) * (k₀ + q * lam * j - 1) / 2) +
+      m * (k₀ + q * lam * j) + 1) * hx3 + (m * g * c * lam * j : ℤ) * hrel - (m : ℤ) ^ 2 * g * hQdef -
+      (m : ℤ) ^ 2 * g * hQz
+  have hcube := k5a_round hm0 hgN hg0 hz0 hzN hρ0 hρg hG hA0 hA1
+  rw [e4_cube_eq hm, hcube, hsq, hpz]
+
 end F12S.R12
 
 #print axioms F12S.R12.k5a_sq
@@ -381,3 +541,6 @@ end F12S.R12
 #print axioms F12S.R12.k5a_A
 #print axioms F12S.R12.k5a_arcAB
 #print axioms F12S.R12.k5a_grid
+#print axioms F12S.R12.k5a_delta0
+#print axioms F12S.R12.k5a_room
+#print axioms F12S.R12.k5a_match
