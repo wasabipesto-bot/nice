@@ -1,0 +1,225 @@
+PART b=10 J=2 k=3 class=unit true=70 partB=132 ratio=0.5303030303030303 ok
+PART b=10 J=2 k=3 class=1 true=30 partB=58 ratio=0.5172413793103449 ok
+PART b=10 J=2 k=3 class=2 true=13 partB=29 ratio=0.4482758620689655 ok
+PART b=10 J=2 k=3 class=cap true=13 partB=29 ratio=0.4482758620689655 ok
+TOTAL b=10 J=2 k=3 T_k=126 B_k=248 T/B=0.508065
+PART b=10 J=2 k=4 class=unit true=87 partB=528 ratio=0.16477272727272727 ok
+PART b=10 J=2 k=4 class=1 true=28 partB=252 ratio=0.1111111111111111 ok
+PART b=10 J=2 k=4 class=2 true=16 partB=126 ratio=0.12698412698412698 ok
+PART b=10 J=2 k=4 class=3 true=8 partB=63 ratio=0.12698412698412698 ok
+PART b=10 J=2 k=4 class=cap true=8 partB=63 ratio=0.12698412698412698 ok
+TOTAL b=10 J=2 k=4 T_k=147 B_k=1032 T/B=0.142442
+PART b=10 J=2 k=5 class=unit true=14 partB=1056 ratio=0.013257575757575758 ok
+PART b=10 J=2 k=5 class=1 true=4 partB=888 ratio=0.0045045045045045045 ok
+PART b=10 J=2 k=5 class=2 true=4 partB=444 ratio=0.009009009009009009 ok
+PART b=10 J=2 k=5 class=3 true=0 partB=222 ratio=0.0 ok
+PART b=10 J=2 k=5 class=4 true=0 partB=111 ratio=0.0 ok
+PART b=10 J=2 k=5 class=cap true=0 partB=111 ratio=0.0 ok
+TOTAL b=10 J=2 k=5 T_k=22 B_k=2832 T/B=0.007768
+b=10 q=5 J=2 T1..T2=[6, 36] U_J=22 X_J=[7, 7] small_k_ok=True maxBcirc/(T1Pk)=1.2361111111 (up4 1.2362) at k=5 maxB/(T1Pk)=1.2291666667 (up4 1.2292) at k=5 Bcirc_all_pass=False
+PART b=14 J=2 k=3 class=unit true=314 partB=490 ratio=0.6408163265306123 ok
+PART b=14 J=2 k=3 class=1 true=164 partB=278 ratio=0.5899280575539568 ok
+PART b=14 J=2 k=3 class=2 true=75 partB=139 ratio=0.539568345323741 ok
+PART b=14 J=2 k=3 class=cap true=75 partB=139 ratio=0.539568345323741 ok
+TOTAL b=14 J=2 k=3 T_k=628 B_k=1046 T/B=0.600382
+PART b=14 J=2 k=4 class=unit true=1258 partB=3920 ratio=0.3209183673469388 ok
+PART b=14 J=2 k=4 class=1 true=684 partB=2420 ratio=0.28264462809917357 ok
+PART b=14 J=2 k=4 class=2 true=302 partB=1210 ratio=0.24958677685950414 ok
+PART b=14 J=2 k=4 class=3 true=151 partB=605 ratio=0.24958677685950414 ok
+PART b=14 J=2 k=4 class=cap true=151 partB=605 ratio=0.24958677685950414 ok
+TOTAL b=14 J=2 k=4 T_k=2546 B_k=8760 T/B=0.290639
+PART b=14 J=2 k=5 class=unit true=2760 partB=23520 ratio=0.11734693877551021 ok
+PART b=14 J=2 k=5 class=1 true=1428 partB=17680 ratio=0.08076923076923077 ok
+PART b=14 J=2 k=5 class=2 true=604 partB=8840 ratio=0.06832579185520361 ok
+PART b=14 J=2 k=5 class=3 true=310 partB=4420 ratio=0.07013574660633484 ok
+PART b=14 J=2 k=5 class=4 true=155 partB=2210 ratio=0.07013574660633484 ok
+PART b=14 J=2 k=5 class=cap true=155 partB=2210 ratio=0.07013574660633484 ok
+TOTAL b=14 J=2 k=5 T_k=5412 B_k=58880 T/B=0.091916
+PART b=14 J=2 k=6 class=unit true=2386 partB=94080 ratio=0.02536139455782313 ok
+PART b=14 J=2 k=6 class=1 true=1136 partB=70720 ratio=0.01606334841628959 ok
+PART b=14 J=2 k=6 class=2 true=632 partB=43560 ratio=0.01450872359963269 ok
+PART b=14 J=2 k=6 class=3 true=292 partB=21780 ratio=0.013406795224977043 ok
+PART b=14 J=2 k=6 class=4 true=146 partB=10890 ratio=0.013406795224977043 ok
+PART b=14 J=2 k=6 class=5 true=73 partB=5445 ratio=0.013406795224977043 ok
+PART b=14 J=2 k=6 class=cap true=73 partB=5445 ratio=0.013406795224977043 ok
+TOTAL b=14 J=2 k=6 T_k=4738 B_k=251920 T/B=0.018808
+PART b=14 J=2 k=7 class=unit true=347 partB=188160 ratio=0.0018441751700680271 ok
+PART b=14 J=2 k=7 class=1 true=128 partB=141440 ratio=0.0009049773755656109 ok
+PART b=14 J=2 k=7 class=2 true=128 partB=141440 ratio=0.0009049773755656109 ok
+PART b=14 J=2 k=7 class=3 true=24 partB=70720 ratio=0.00033936651583710406 ok
+PART b=14 J=2 k=7 class=4 true=24 partB=35360 ratio=0.0006787330316742081 ok
+PART b=14 J=2 k=7 class=5 true=12 partB=17680 ratio=0.0006787330316742081 ok
+PART b=14 J=2 k=7 class=6 true=6 partB=8840 ratio=0.0006787330316742081 ok
+PART b=14 J=2 k=7 class=cap true=6 partB=8840 ratio=0.0006787330316742081 ok
+TOTAL b=14 J=2 k=7 T_k=675 B_k=612480 T/B=0.001102
+b=14 q=7 J=2 T1..T2=[10, 97] U_J=49 X_J=[24, 24] small_k_ok=True maxBcirc/(T1Pk)=1.4583333333 (up4 1.4584) at k=7 maxB/(T1Pk)=1.3291666667 (up4 1.3292) at k=7 Bcirc_all_pass=False
+PART b=22 J=2 k=3 class=unit true=2185 partB=2808 ratio=0.7781339031339032 ok
+PART b=22 J=2 k=3 class=1 true=984 partB=1476 ratio=0.6666666666666666 ok
+PART b=22 J=2 k=3 class=2 true=501 partB=738 ratio=0.6788617886178862 ok
+PART b=22 J=2 k=3 class=cap true=501 partB=738 ratio=0.6788617886178862 ok
+TOTAL b=22 J=2 k=3 T_k=4171 B_k=5760 T/B=0.724132
+PART b=22 J=2 k=4 class=unit true=23853 partB=44928 ratio=0.5309161324786325 ok
+PART b=22 J=2 k=4 class=1 true=10632 partB=24768 ratio=0.42926356589147285 ok
+PART b=22 J=2 k=4 class=2 true=5426 partB=12384 ratio=0.43814599483204136 ok
+PART b=22 J=2 k=4 class=3 true=2713 partB=6192 ratio=0.43814599483204136 ok
+PART b=22 J=2 k=4 class=cap true=2713 partB=6192 ratio=0.43814599483204136 ok
+TOTAL b=22 J=2 k=4 T_k=45337 B_k=94464 T/B=0.479939
+PART b=22 J=2 k=5 class=unit true=197061 partB=628992 ratio=0.3132965125152625 ok
+PART b=22 J=2 k=5 class=1 true=88648 partB=376272 ratio=0.23559552664030275 ok
+PART b=22 J=2 k=5 class=2 true=44624 partB=188136 ratio=0.23719011778713273 ok
+PART b=22 J=2 k=5 class=3 true=22494 partB=94068 ratio=0.23912488837861973 ok
+PART b=22 J=2 k=5 class=4 true=11247 partB=47034 ratio=0.23912488837861973 ok
+PART b=22 J=2 k=5 class=cap true=11247 partB=47034 ratio=0.23912488837861973 ok
+TOTAL b=22 J=2 k=5 T_k=375321 B_k=1.38154e+06 T/B=0.271669
+PART b=22 J=2 k=6 class=unit true=1181432 partB=7.5479e+06 ratio=0.15652451329534664 ok
+PART b=22 J=2 k=6 class=1 true=532384 partB=4.51526e+06 ratio=0.11790761293248855 ok
+PART b=22 J=2 k=6 class=2 true=268856 partB=2.42726e+06 ratio=0.11076504245108897 ok
+PART b=22 J=2 k=6 class=3 true=135300 partB=1.21363e+06 ratio=0.11148354690713495 ok
+PART b=22 J=2 k=6 class=4 true=67650 partB=606816 ratio=0.11148354690713495 ok
+PART b=22 J=2 k=6 class=5 true=33825 partB=303408 ratio=0.11148354690713495 ok
+PART b=22 J=2 k=6 class=cap true=33825 partB=303408 ratio=0.11148354690713495 ok
+TOTAL b=22 J=2 k=6 T_k=2253272 B_k=1.69177e+07 T/B=0.133190
+PART b=22 J=2 k=7 class=unit true=4833557 partB=7.5479e+07 ratio=0.06403840059439017 ok
+PART b=22 J=2 k=7 class=1 true=2179212 partB=4.51526e+07 ratio=0.04826322447591104 ok
+PART b=22 J=2 k=7 class=2 true=1099152 partB=2.70916e+07 ratio=0.040571714079176764 ok
+PART b=22 J=2 k=7 class=3 true=553840 partB=1.35458e+07 ratio=0.04088649818334727 ok
+PART b=22 J=2 k=7 class=4 true=276512 partB=6.7729e+06 ratio=0.040826258073355916 ok
+PART b=22 J=2 k=7 class=5 true=138256 partB=3.38645e+06 ratio=0.040826258073355916 ok
+PART b=22 J=2 k=7 class=6 true=69128 partB=1.69322e+06 ratio=0.040826258073355916 ok
+PART b=22 J=2 k=7 class=cap true=69128 partB=1.69322e+06 ratio=0.040826258073355916 ok
+TOTAL b=22 J=2 k=7 T_k=9218785 B_k=1.74815e+08 T/B=0.052735
+b=22 q=11 J=2 T1..T2=[18, 302] U_J=156 X_J=[73, 73] small_k_ok=True maxBcirc/(T1Pk)=1.2140277778 (up4 1.2141) at k=11 maxB/(T1Pk)=1.1591666667 (up4 1.1592) at k=11 Bcirc_all_pass=False
+PART b=10 J=3 k=4 class=unit true=87 partB=280 ratio=0.3107142857142857 ok
+PART b=10 J=3 k=4 class=1 true=28 partB=164 ratio=0.17073170731707318 ok
+PART b=10 J=3 k=4 class=2 true=16 partB=62 ratio=0.25806451612903225 ok
+PART b=10 J=3 k=4 class=3 true=8 partB=31 ratio=0.25806451612903225 ok
+PART b=10 J=3 k=4 class=cap true=8 partB=31 ratio=0.25806451612903225 ok
+TOTAL b=10 J=3 k=4 T_k=147 B_k=568 T/B=0.258803
+PART b=10 J=3 k=5 class=unit true=14 partB=560 ratio=0.025 ok
+PART b=10 J=3 k=5 class=1 true=4 partB=440 ratio=0.00909090909090909 ok
+PART b=10 J=3 k=5 class=2 true=4 partB=212 ratio=0.018867924528301886 ok
+PART b=10 J=3 k=5 class=3 true=0 partB=106 ratio=0.0 ok
+PART b=10 J=3 k=5 class=4 true=0 partB=53 ratio=0.0 ok
+PART b=10 J=3 k=5 class=cap true=0 partB=53 ratio=0.0 ok
+TOTAL b=10 J=3 k=5 T_k=22 B_k=1424 T/B=0.015449
+b=10 q=5 J=3 T1..T3=[6, 36, 126] U_J=70 X_J=[30, 13, 13] small_k_ok=True maxBcirc/(T1Pk)=1.0208333333 (up4 1.0209) at k=5 maxB/(T1Pk)=0.6180555556 (up4 0.6181) at k=5 Bcirc_all_pass=False
+PART b=14 J=3 k=4 class=unit true=1258 partB=2512 ratio=0.5007961783439491 ok
+PART b=14 J=3 k=4 class=1 true=684 partB=1544 ratio=0.4430051813471503 ok
+PART b=14 J=3 k=4 class=2 true=302 partB=736 ratio=0.41032608695652173 ok
+PART b=14 J=3 k=4 class=3 true=151 partB=368 ratio=0.41032608695652173 ok
+PART b=14 J=3 k=4 class=cap true=151 partB=368 ratio=0.41032608695652173 ok
+TOTAL b=14 J=3 k=4 T_k=2546 B_k=5528 T/B=0.460564
+PART b=14 J=3 k=5 class=unit true=2760 partB=15072 ratio=0.18312101910828024 ok
+PART b=14 J=3 k=5 class=1 true=1428 partB=10192 ratio=0.1401098901098901 ok
+PART b=14 J=3 k=5 class=2 true=604 partB=5208 ratio=0.11597542242703533 ok
+PART b=14 J=3 k=5 class=3 true=310 partB=2604 ratio=0.11904761904761904 ok
+PART b=14 J=3 k=5 class=4 true=155 partB=1302 ratio=0.11904761904761904 ok
+PART b=14 J=3 k=5 class=cap true=155 partB=1302 ratio=0.11904761904761904 ok
+TOTAL b=14 J=3 k=5 T_k=5412 B_k=35680 T/B=0.151682
+PART b=14 J=3 k=6 class=unit true=2386 partB=60288 ratio=0.039576698513800426 ok
+PART b=14 J=3 k=6 class=1 true=1136 partB=40768 ratio=0.027864992150706435 ok
+PART b=14 J=3 k=6 class=2 true=632 partB=25680 ratio=0.024610591900311528 ok
+PART b=14 J=3 k=6 class=3 true=292 partB=12840 ratio=0.022741433021806853 ok
+PART b=14 J=3 k=6 class=4 true=146 partB=6420 ratio=0.022741433021806853 ok
+PART b=14 J=3 k=6 class=5 true=73 partB=3210 ratio=0.022741433021806853 ok
+PART b=14 J=3 k=6 class=cap true=73 partB=3210 ratio=0.022741433021806853 ok
+TOTAL b=14 J=3 k=6 T_k=4738 B_k=152416 T/B=0.031086
+PART b=14 J=3 k=7 class=unit true=347 partB=120576 ratio=0.0028778529723991505 ok
+PART b=14 J=3 k=7 class=1 true=128 partB=81536 ratio=0.0015698587127158557 ok
+PART b=14 J=3 k=7 class=2 true=128 partB=83328 ratio=0.0015360983102918587 ok
+PART b=14 J=3 k=7 class=3 true=24 partB=41664 ratio=0.000576036866359447 ok
+PART b=14 J=3 k=7 class=4 true=24 partB=20832 ratio=0.001152073732718894 ok
+PART b=14 J=3 k=7 class=5 true=12 partB=10416 ratio=0.001152073732718894 ok
+PART b=14 J=3 k=7 class=6 true=6 partB=5208 ratio=0.001152073732718894 ok
+PART b=14 J=3 k=7 class=cap true=6 partB=5208 ratio=0.001152073732718894 ok
+TOTAL b=14 J=3 k=7 T_k=675 B_k=368768 T/B=0.001830
+b=14 q=7 J=3 T1..T3=[10, 97, 628] U_J=314 X_J=[164, 75, 75] small_k_ok=True maxBcirc/(T1Pk)=1.2071527778 (up4 1.2072) at k=6 maxB/(T1Pk)=0.8002777778 (up4 0.8003) at k=7 Bcirc_all_pass=False
+PART b=22 J=3 k=4 class=unit true=23853 partB=34960 ratio=0.6822940503432494 ok
+PART b=22 J=3 k=4 class=1 true=10632 partB=17944 ratio=0.5925100312082033 ok
+PART b=22 J=3 k=4 class=2 true=5426 partB=9072 ratio=0.5981040564373897 ok
+PART b=22 J=3 k=4 class=3 true=2713 partB=4536 ratio=0.5981040564373897 ok
+PART b=22 J=3 k=4 class=cap true=2713 partB=4536 ratio=0.5981040564373897 ok
+TOTAL b=22 J=3 k=4 T_k=45337 B_k=71048 T/B=0.638118
+PART b=22 J=3 k=5 class=unit true=197061 partB=489440 ratio=0.4026254494932985 ok
+PART b=22 J=3 k=5 class=1 true=88648 partB=271616 ratio=0.3263725259189444 ok
+PART b=22 J=3 k=5 class=2 true=44624 partB=137424 ratio=0.3247176621259751 ok
+PART b=22 J=3 k=5 class=3 true=22494 partB=68712 ratio=0.3273663988822913 ok
+PART b=22 J=3 k=5 class=4 true=11247 partB=34356 ratio=0.3273663988822913 ok
+PART b=22 J=3 k=5 class=cap true=11247 partB=34356 ratio=0.3273663988822913 ok
+TOTAL b=22 J=3 k=5 T_k=375321 B_k=1.0359e+06 T/B=0.362313
+PART b=22 J=3 k=6 class=unit true=1181432 partB=5.87328e+06 ratio=0.20115369946605643 ok
+PART b=22 J=3 k=6 class=1 true=532384 partB=3.25939e+06 ratio=0.16333843857995603 ok
+PART b=22 J=3 k=6 class=2 true=268856 partB=1.7992e+06 ratio=0.14943085815918186 ok
+PART b=22 J=3 k=6 class=3 true=135300 partB=899600 ratio=0.15040017785682525 ok
+PART b=22 J=3 k=6 class=4 true=67650 partB=449800 ratio=0.15040017785682525 ok
+PART b=22 J=3 k=6 class=5 true=33825 partB=224900 ratio=0.15040017785682525 ok
+PART b=22 J=3 k=6 class=cap true=33825 partB=224900 ratio=0.15040017785682525 ok
+TOTAL b=22 J=3 k=6 T_k=2253272 B_k=1.27311e+07 T/B=0.176990
+PART b=22 J=3 k=7 class=unit true=4833557 partB=5.87328e+07 ratio=0.0822974045167266 ok
+PART b=22 J=3 k=7 class=1 true=2179212 partB=3.25939e+07 ratio=0.0668594633600377 ok
+PART b=22 J=3 k=7 class=2 true=1099152 partB=1.9751e+07 ratio=0.05565033537474482 ok
+PART b=22 J=3 k=7 class=3 true=553840 partB=9.87552e+06 ratio=0.05608211010660705 ok
+PART b=22 J=3 k=7 class=4 true=276512 partB=4.93776e+06 ratio=0.05599948154628819 ok
+PART b=22 J=3 k=7 class=5 true=138256 partB=2.46888e+06 ratio=0.05599948154628819 ok
+PART b=22 J=3 k=7 class=6 true=69128 partB=1.23444e+06 ratio=0.05599948154628819 ok
+PART b=22 J=3 k=7 class=cap true=69128 partB=1.23444e+06 ratio=0.05599948154628819 ok
+TOTAL b=22 J=3 k=7 T_k=9218785 B_k=1.30829e+08 T/B=0.070464
+b=22 q=11 J=3 T1..T3=[18, 302, 4171] U_J=2185 X_J=[984, 501, 501] small_k_ok=True maxBcirc/(T1Pk)=1.0840291556 (up4 1.0841) at k=11 maxB/(T1Pk)=0.8644951499 (up4 0.8645) at k=11 Bcirc_all_pass=False
+PART b=10 J=4 k=5 class=unit true=14 partB=174 ratio=0.08045977011494253 ok
+PART b=10 J=4 k=5 class=1 true=4 partB=88 ratio=0.045454545454545456 ok
+PART b=10 J=4 k=5 class=2 true=4 partB=44 ratio=0.09090909090909091 ok
+PART b=10 J=4 k=5 class=3 true=0 partB=22 ratio=0.0 ok
+PART b=10 J=4 k=5 class=4 true=0 partB=11 ratio=0.0 ok
+PART b=10 J=4 k=5 class=cap true=0 partB=11 ratio=0.0 ok
+TOTAL b=10 J=4 k=5 T_k=22 B_k=350 T/B=0.062857
+b=10 q=5 J=4 T1..T4=[6, 36, 126, 147] U_J=87 X_J=[28, 16, 8, 8] small_k_ok=True maxBcirc/(T1Pk)=0.1796875000 (up4 0.1797) at k=5 maxB/(T1Pk)=0.1519097222 (up4 0.152) at k=5 Bcirc_all_pass=True
+PART b=14 J=4 k=5 class=unit true=2760 partB=7548 ratio=0.3656597774244833 ok
+PART b=14 J=4 k=5 class=1 true=1428 partB=4904 ratio=0.2911908646003263 ok
+PART b=14 J=4 k=5 class=2 true=604 partB=2388 ratio=0.2529313232830821 ok
+PART b=14 J=4 k=5 class=3 true=310 partB=1194 ratio=0.25963149078726966 ok
+PART b=14 J=4 k=5 class=4 true=155 partB=597 ratio=0.25963149078726966 ok
+PART b=14 J=4 k=5 class=cap true=155 partB=597 ratio=0.25963149078726966 ok
+TOTAL b=14 J=4 k=5 T_k=5412 B_k=17228 T/B=0.314140
+PART b=14 J=4 k=6 class=unit true=2386 partB=30192 ratio=0.07902755696873344 ok
+PART b=14 J=4 k=6 class=1 true=1136 partB=19616 ratio=0.05791190864600326 ok
+PART b=14 J=4 k=6 class=2 true=632 partB=11416 ratio=0.05536089698668535 ok
+PART b=14 J=4 k=6 class=3 true=292 partB=5708 ratio=0.051156271899089 ok
+PART b=14 J=4 k=6 class=4 true=146 partB=2854 ratio=0.051156271899089 ok
+PART b=14 J=4 k=6 class=5 true=73 partB=1427 ratio=0.051156271899089 ok
+PART b=14 J=4 k=6 class=cap true=73 partB=1427 ratio=0.051156271899089 ok
+TOTAL b=14 J=4 k=6 T_k=4738 B_k=72640 T/B=0.065226
+PART b=14 J=4 k=7 class=unit true=347 partB=60384 ratio=0.00574655537890832 ok
+PART b=14 J=4 k=7 class=1 true=128 partB=39232 ratio=0.0032626427406199023 ok
+PART b=14 J=4 k=7 class=2 true=128 partB=37216 ratio=0.0034393809114359416 ok
+PART b=14 J=4 k=7 class=3 true=24 partB=18608 ratio=0.0012897678417884782 ok
+PART b=14 J=4 k=7 class=4 true=24 partB=9304 ratio=0.0025795356835769563 ok
+PART b=14 J=4 k=7 class=5 true=12 partB=4652 ratio=0.0025795356835769563 ok
+PART b=14 J=4 k=7 class=6 true=6 partB=2326 ratio=0.0025795356835769563 ok
+PART b=14 J=4 k=7 class=cap true=6 partB=2326 ratio=0.0025795356835769563 ok
+TOTAL b=14 J=4 k=7 T_k=675 B_k=174048 T/B=0.003878
+b=14 q=7 J=4 T1..T4=[10, 97, 628, 2546] U_J=1258 X_J=[684, 302, 151, 151] small_k_ok=True maxBcirc/(T1Pk)=0.7768750000 (up4 0.7769) at k=7 maxB/(T1Pk)=0.3777083333 (up4 0.3778) at k=7 Bcirc_all_pass=True
+PART b=22 J=4 k=5 class=unit true=197061 partB=333942 ratio=0.5901054674164975 ok
+PART b=22 J=4 k=5 class=1 true=88648 partB=172304 ratio=0.5144860247005293 ok
+PART b=22 J=4 k=5 class=2 true=44624 partB=87564 ratio=0.5096158238545521 ok
+PART b=22 J=4 k=5 class=3 true=22494 partB=43782 ratio=0.5137727833356174 ok
+PART b=22 J=4 k=5 class=4 true=11247 partB=21891 ratio=0.5137727833356174 ok
+PART b=22 J=4 k=5 class=cap true=11247 partB=21891 ratio=0.5137727833356174 ok
+TOTAL b=22 J=4 k=5 T_k=375321 B_k=681374 T/B=0.550830
+PART b=22 J=4 k=6 class=unit true=1181432 partB=4.0073e+06 ratio=0.29481965930211435 ok
+PART b=22 J=4 k=6 class=1 true=532384 partB=2.06765e+06 ratio=0.2574828984430619 ok
+PART b=22 J=4 k=6 class=2 true=268856 partB=1.15561e+06 ratio=0.23265328727388526 ok
+PART b=22 J=4 k=6 class=3 true=135300 partB=577804 ratio=0.23416244955036655 ok
+PART b=22 J=4 k=6 class=4 true=67650 partB=288902 ratio=0.23416244955036655 ok
+PART b=22 J=4 k=6 class=5 true=33825 partB=144451 ratio=0.23416244955036655 ok
+PART b=22 J=4 k=6 class=cap true=33825 partB=144451 ratio=0.23416244955036655 ok
+TOTAL b=22 J=4 k=6 T_k=2253272 B_k=8.38617e+06 T/B=0.268689
+PART b=22 J=4 k=7 class=unit true=4833557 partB=4.0073e+07 ratio=0.1206186752989042 ok
+PART b=22 J=4 k=7 class=1 true=2179212 partB=2.06765e+07 ratio=0.10539569597919955 ok
+PART b=22 J=4 k=7 class=2 true=1099152 partB=1.27911e+07 ratio=0.08593075704925661 ok
+PART b=22 J=4 k=7 class=3 true=553840 partB=6.39557e+06 ratio=0.08659746874710737 ok
+PART b=22 J=4 k=7 class=4 true=276512 partB=3.19778e+06 ratio=0.08646988039217157 ok
+PART b=22 J=4 k=7 class=5 true=138256 partB=1.59889e+06 ratio=0.08646988039217157 ok
+PART b=22 J=4 k=7 class=6 true=69128 partB=799446 ratio=0.08646988039217157 ok
+PART b=22 J=4 k=7 class=cap true=69128 partB=799446 ratio=0.08646988039217157 ok
+TOTAL b=22 J=4 k=7 T_k=9218785 B_k=8.63318e+07 T/B=0.106783
+b=22 q=11 J=4 T1..T4=[18, 302, 4171, 45337] U_J=23853 X_J=[10632, 5426, 2713, 2713] small_k_ok=True maxBcirc/(T1Pk)=0.8877276579 (up4 0.8878) at k=11 maxB/(T1Pk)=0.5689401799 (up4 0.569) at k=11 Bcirc_all_pass=True

@@ -6,15 +6,27 @@ Working files: `W3/pa/`.*
 
 ## State and next step
 
-- **State at 05:23 UTC (2026-12-24), after a self-check read of §§2–5 from the file (two clarifying sentences on ω(b) added in §5): the report is complete in the form below; nothing runs anywhere**
-  (ivory: two runs of `W3/pa/me_test.py`, 2 s and 1 s, ended; the M4 and eventeo were not used; no PID to record).
+- **Refereed and repaired, @@TM@@ UTC (2026-12-24).** Referee's report: `W3/REFEREE-P4-TBA.md` (evidence `W3/pa-ref/`).
+  Its verdict: no error in the mathematics of the route; Lemma AC, Lemma ME, Corollary U4, Lemma PL proved as
+  stated; Theorem U4, the first display of Proposition 5.1 and Theorem TBA proved after two repairs of the size
+  conditions. Both repairs and the small points asked for are made in this file. Changed places: §3.5, the
+  sentence under the table (line @@A@@); §4.1, (S₄) (viii) (lines @@B1@@–@@B2@@) and its two consequences (lines
+  @@B3@@–@@B4@@); §4.2, hypothesis of Theorem U4 (line @@C@@); §4.3, Step 2 (lines @@D1@@–@@D2@@) and Step 3 (d) (line @@E@@);
+  §4.4, the size of b₅(δ) and (viii) (lines @@F1@@–@@F2@@); §5.1, hypothesis of Proposition 5.1 (line @@G@@) and the
+  weighted form after it marked [J] (lines @@H1@@–@@H2@@); §5.3, (S₅), b₆(δ) with (B1) and (B2), hypothesis of
+  Theorem TBA, b_A(δ) (lines @@I1@@–@@I2@@), four places of its proof (lines @@J1@@–@@J2@@, @@J3@@, @@J4@@–@@J5@@, @@J6@@) and the check
+  for q = 1, 2 (lines @@K1@@–@@K2@@); §8, item 4 (lines @@M1@@–@@M2@@). No lemma, proposition or theorem changed other than
+  in its hypotheses. The words "not refereed" and "no independent referee" below (line 3, §0, the titles of
+  §§4 and 5, §6, the end of §8's list) describe the state before that report.
+- **State: the report is complete in the form below; nothing of mine runs anywhere** (ivory: two runs of
+  `W3/pa/me_test.py`, 2 s and 1 s, ended; the M4 and eventeo were not used; no PID to record).
 - Done: §0 result; §1 why the recorded routes stopped; §2 Lemma AC; §3 marks, Lemma ME, test; §4 Theorem U4 and
   Corollary U4 (two-sided single-label count for |J| ≤ b^(1/3−δ)); §5 (TBA): summed form, pair law, per position
   with C_A = 6; §6 narrowest open statement; §7 table; §8 not checked, rules, slips; §9 the director's added step
   (the outside Lean proof of conjecture 1 does not give (TBA)).
-- **Next step (for whoever continues):** an independent referee for §§2–5, in the order of §8's list (Lemma ME
-  step (b)–(c) first). Then the three repairs of §6 towards |J| ≤ b^(1/2−δ): two-sided marks (minorants), Lemma PL
-  inside the gap sums of §4, a bottom ladder in place of Lemma G.
+- **Next step (for whoever continues):** the three repairs of §6 towards |J| ≤ b^(1/2−δ): two-sided marks
+  (minorants), Lemma PL inside the gap sums of §4, a bottom ladder in place of Lemma G. Open inside this file:
+  the weighted form after Proposition 5.1 ([J], not used).
 - History: started 04:02 UTC; route found 04:40 UTC; added step answered 04:50 UTC (these three times were typed
   by hand, see §8).
 
@@ -242,7 +254,7 @@ levels below; the total-variation distance between the joint law and (law of the
 | 3 | 0.002 – 0.003 | 0.007 – 0.009 | 0.036 – 0.118 |
 | 4 | 0.001 – 0.005 | 0.002 – 0.003 | 0.028 – 0.049 |
 
-(ranges over the seven fibres; at g = 5, 6, 7, where only sampling noise is left, the values are 0.003–0.009
+(ranges over the seven fibres; at g = 5, 6, 7, where only sampling noise is left, the values are 0.003–0.012
 for the pairs and 0.026–0.065 for the quadruples, so g ≥ 4 is at the noise level). The distance falls by about a factor b per level of gap, which is the
 boundary effect of sharp indicators, and no leading digit H behaves differently. This is the picture behind
 Lemma ME (marks and patterns decouple across a gap, on every level-0 fibre); it is not a test of its constants.
@@ -270,14 +282,19 @@ The two leading positions lead = {(2, ℓ₂ − 1), (3, ℓ₃ − 1)} lie in t
 ν₀ := 2ω_0 + 3 other positions (ℓ_e ≤ e·m + e); no gap position is leading.
 **Size conditions (S₄):** (i) b ≥ 2^100, b mod 5 ≠ 1, 1 ≤ q ≤ b^(1/3−δ); (ii) (W) of §3.2; (iii) (2R_b + 1)λ + κ_(k_max)
 ≤ m; (iv) κ_(k_max) + ρ₂ + 5 ≤ L/3; (v) β* := 2(R_b + 1)λ + 2κ_(k_max) + 9 satisfies β* + q ≤ b/4; (vi) with
-x := (q/b)^(1/2): γx ≤ b^(−δ) and ν₀x ≤ 1; (vii) 16k_max ≤ b. All hold for b ≥ b₅(δ) (4.4).
-Put μ* := 1 − q(β* + q)/b − q²/b, 𝒦 := (1 + ε/(3μ*))·e^(2qβ*/b), F := e^(2q(β*+q)/b), y := (1 + x)^γ − 1,
+x := (q/b)^(1/2): γx ≤ b^(−δ) and ν₀x ≤ 1; (vii) 16k_max ≤ b; **(viii) μ* ≥ ε/3**, where μ* := 1 − q(β* + q)/b − q²/b.
+All hold for b ≥ b₅(δ) (4.4). ((i)–(vii) do not imply (viii), not even μ* > 0: (v) gives q(β* + q)/b ≤ q/4 only, and
+the referee's parameter set b = 2^(10^14+1), δ = 2.46·10^(−13), q = 0.98967·b^(1/3−δ) satisfies (i)–(vii) with μ* < 0
+[C, the referee's `W3/pa-ref/mu_sign.py`].)
+Put 𝒦 := (1 + ε/(3μ*))·e^(2qβ*/b), F := e^(2q(β*+q)/b), y := (1 + x)^γ − 1,
 S_B := Σ_e Σ_(t<R_bλ) Σ_(v∈J) π_(e,t)(v) (Lemma LOW), ℓ_e(J) := 1.01·q^(1/e)/(b^(1/6) − 1) + q/#I_b (Lemma TOP (i)),
  **𝒯₀ := ℓ₂(J) + 2ℓ₃(J) + 4.04·((1 + x)^(ν₀) − 1) + 4.04·(1 + x)^(ν₀)·y/(1 − y).**
+Two consequences of (viii), used in 4.3: μ* > 0 and 1 + ε/(3μ*) ≤ 2; and **𝒦·F·P_b(1_J) ≤ 2**, because
+𝒦·F ≤ 2e^(4qβ*/b + 2q²/b), P_b(1_J) ≤ (1 − q/b)^(b−q) ≤ e^(−q + q²/b), and 4qβ*/b ≤ q − 4q²/b by (v).
 
 ### 4.2 Statement
 
-**Theorem U4.** Under (S₄),
+**Theorem U4.** Under (S₄) (i)–(viii),
  #E(J, 1_J)/#I_b ≤ [ P_b(1_J)·𝒦·(1 + F·(1 + b^(−L/4))·S_B + F·(1 + b^(−ρ₂))^q·𝒯₀) + b^(−4)e^(−q) ] / (1 − q/R_b).
 
 **Corollary U4.** For every δ ∈ (0, 1/3) there is an effective b₅(δ) such that for every b ≥ b₅(δ) with
@@ -315,7 +332,8 @@ g := #mid_i(u) digits). Lemma ME applies with κ = κ_i, ω = ω_i, s = u (κ_i 
  Σ_(x∈Φ) ψ_𝔪·T_k(Y) = E_mod T_k·(Σ_(x∈Φ) ψ_𝔪 + 2θ·b^(r−ρ)·X) for k ≤ K′.
 By Lemma B in the model, Σ_(k<K′) (−1)^k E_mod T_k ≤ P_g(y) + E_mod T_(K′); and E_mod T_k ≤ q^k/k! (y! = 1). Hence
  Σ_(x∈Φ) ψ_𝔪·1[Y = y] ≤ (P_g(y) + 2q^(K′)/K′!)·Σ_(x∈Φ) ψ_𝔪 + 2b^(r−ρ)e^q·X.
-b − g ≤ 2(u + λ) + 2κ_i + 7 ≤ β*. Lemma W: (f) 2q^(K′)/K′! ≤ (ε/3)e^(−q); (c) P_g(y) ≥ e^(−q)μ*; (e), with
+b − g ≤ 2(u + λ) + 2κ_i + 7 ≤ β*. Lemma W: (f) 2q^(K′)/K′! ≤ (ε/3)e^(−q); (c) P_g(y) ≥ e^(−q)μ*, and μ* > 0 by (viii),
+so P_g(y) + 2q^(K′)/K′! ≤ (1 + ε/(3μ*))·P_g(y) (this step needs μ* > 0); (e), with
 c := 1_J − y and g − q ≥ b/2: P_g(y) ≤ (b/(g − q))^(|c|)·P_g(1_J) ≤ F^([c≠0])·P_g(1_J); (d) P_g(1_J) ≤ e^(2qβ*/b)P_b(1_J). So
 
  Σ_(x∈Φ) ψ_𝔪·1[Y = y] ≤ 𝒦·P_b(1_J)·F^([c≠0])·Σ_(x∈Φ) ψ_𝔪 + 2b^(r−ρ)e^q·X, c = c_B(Φ) + 1_(lab 𝔪). (∗∗)
@@ -348,7 +366,7 @@ meeting gap_0, …, gap_(i−1). For i = 0: the three S ⊆ lead give ≤ ℓ₂
 gap parts: ≤ 4·1.01·(1 + x)^(ν₀)·y^i. Sum over i (y < 1 by (vi)): **Σ_(i<k_max) Σ_(𝔪∈𝔐_i, 𝔪≠∅) Pr(𝔪 exact) ≤ 𝒯₀.**
 (d) *Error terms.* #{𝔪 ∈ 𝔐_i : |𝔪| = r} ≤ (bq)^r (|top_i| ≤ b). So Σ_𝔪 b^(|𝔪|) ≤ 2(b²q)^q ≤ 2b^(3q) and
 4e^q·k_max·2b^(3q−ρ) ≤ 8k_max·b^(−9)e^(−q) (b^(−⌈2q/ln b⌉) ≤ e^(−2q)); Σ_𝔪 4·4^(|𝔪|)b^(−ρ₂) ≤ 8(4bq)^q b^(−ρ₂) ≤ 8b^(2q−ρ₂)
-≤ 8b^(−9)e^(−q), times k_max and 𝒦P_bF ≤ 2.
+≤ 8b^(−9)e^(−q), times k_max and 𝒦·F·P_b(1_J) ≤ 2 (4.1; from (viii) and (v)).
 Together, for every u:
  Pr(E_u ∩ N ∩ ∪_(i<k_max) F_i) ≤ 𝒦P_b(1_J)·[1 + F(1 + b^(−L/4))S_B + F·c_N^q·𝒯₀] + 24k_max·b^(−9)e^(−q).
 
@@ -365,9 +383,16 @@ d = 3j + ρ ≤ 28.3q + 1.5δ ln b + 20; κ_B = 257d + 8, G₁ = 74d + 2ρ₂ + 
 k_max ≤ q/(δ ln b) + 5/δ + 2; κ_(k_max) = O((q + ln b)(q/ln b + 1)/δ) = O(b^(2/3−2δ)/δ); λ = O((q + ln b)ln b);
 R_bλ = O(b^(δ/2)·q(q + ln b)ln b) = O(b^(2/3−3δ/2)ln b). So (ii)–(v), (vii) hold for b ≥ b₅(δ), and
 γx, ν₀x = O((q + ln b)·q^(1/2)·b^(−1/2)) = O(b^(−3δ/2) + b^(−1/3−δ/2)ln b): (vi) holds and both are o(ε) once
-b^(δ/2) exceeds an absolute constant (about 10⁵, from ν₀ ≈ 14,600q) times a few units; b₅(δ) = exp(O(1/δ)) from
-these, plus Corollary B1's requirement for composite b.
-*Terms:* q/R_b ≤ ε; μ* = 1 − O(b^(−3δ/2)ln b); qβ*/b = O(q·R_bλ/b + q·κ_(k_max)/b) = O(b^(−5δ/2)ln b + b^(−3δ)/δ) = o(ε), so
+b^(δ/2) exceeds an absolute constant (about 10⁵, from ν₀ ≈ 14,600q) times a few units. These conditions alone are
+met from b = exp(O(1/δ)) on, but the *Terms* below also need qβ*/b = o(ε), i.e. b^(2δ) large against ln b, i.e.
+δ·log₂ b ≥ (½ + o(1))·log₂(1/δ) + O(1). So **b₅(δ) = exp(O(δ^(−1)·ln(1/δ)))**; it is exp(O(1/δ)) only for δ in a
+compact range [δ₀, 1/3), with a constant depending on δ₀; plus Corollary B1's requirement for composite b.
+[C, the referee's `W3/pa-ref/chain.py` and `mu_sign.py`, not mine: for 10^(−8) ≤ δ ≤ 0.2 the binding condition is (vi),
+b^(δ/2) ≥ 4177 (from γ ≈ 4177q; my "about 10⁵" is an over-estimate), i.e. b about 10^(7.25/δ); the least δ·log₂ b
+for the bound 1 + 7ε at the top q, prime b, on a scan from 24.5 in steps of 0.5, is 24.5 for δ ≥ 10^(−8) and 25, 27,
+28.5, 30, 33.5 at δ = 10^(−9), 10^(−10), 10^(−11), 10^(−12), 10^(−14).]
+*Terms:* q/R_b ≤ ε; μ* = 1 − O(b^(−3δ/2)ln b), so (viii) holds for b ≥ b₅(δ) and Corollary U4 is not touched by it;
+qβ*/b = O(q·R_bλ/b + q·κ_(k_max)/b) = O(b^(−5δ/2)ln b + b^(−3δ)/δ) = o(ε), so
 𝒦 ≤ 1 + 0.34ε, F = 1 + o(ε). S_B ≤ q[(Z₂ + Z₃)/b + 2R_bλ/b + 14·3^ω b^(−1/2)] ≤ 2·6^ω b^(−δ) + o(ε) ≤ (2 + o(1))ε (as in
 Corollary B1; o(ε) for prime b, where π ≤ 3/b). ℓ₂(J) ≤ 1.01√q·b^(−1/6)(1 + o(1)) ≤ (1.01 + o(1))ε and
 ℓ₃(J) = O(b^(−1/18−δ/3)) = o(ε); the x-terms of 𝒯₀ are o(ε). b^(−4)e^(−q) ≤ 2b^(−4)P_b(1_J) (Lemma W (c) with g = b).
@@ -396,7 +421,7 @@ e·ĥ₁ + κ_rec + 1 ≤ 4κ_rec + 19 + 3σ_rec ≤ 104d_rec + 23 + 3σ_rec ≤
 
 ### 5.1 The summed form (what Theorem S used) [P]
 
-**Proposition 5.1.** Under (S₄), for the set top_1 = top_0 ⊔ gap_0 of all positions of level ≥ e·m − κ_0 − 1
+**Proposition 5.1.** Under (S₄) (i)–(viii), for the set top_1 = top_0 ⊔ gap_0 of all positions of level ≥ e·m − κ_0 − 1
 (about 9,400q top levels of each power; it contains Θ₁):
  Pr(E ∩ {Z_(top_1) ≥ 1}) ≤ 𝒦·F·(1 + b^(−ρ₂))^q·𝒯₀·P_b(1_J) + b^(−4)e^(−q) + (q/R_b)·Pr(E),
 and this is ≤ 3b^(−δ/2)·P_b(1_J) for b ≥ b₅(δ) (composite b: under the two conditions on ω(b) of Corollary U4;
@@ -406,8 +431,9 @@ u ∈ U_b as in Lemma G. For n ∈ E_u ∩ {Z_(top_1) ≥ 1} ∩ F_i the mark se
 Z_(gap_0)(n) = 0, so the hit is in top_0; i ≥ 1: 𝔪(n) meets gap_0). So (∗) holds with the sum restricted to
 𝔪 ≠ ∅, and Steps 2–4 give the bound without the term 𝔪 = ∅. Sizes as in 4.4: 𝒯₀ ≤ (1.01 + o(1))ε, q/R_b ≤ ε,
 Pr(E) ≤ (1 + 7ε)P_b(1_J). □
-(The same with weights gives E[Z_(top_1); E] = O(b^(−δ/2))·P_b(1_J): on E_u ∩ F_i, Z_(top_1) ≤ |𝔪(n)|, and the sums of
-4.3 (c) with the weight |S| are bounded in the same way. Not written out.)
+**[J]** (not proved here, and not used anywhere in this report): the same with weights gives
+E[Z_(top_1); E] = O(b^(−δ/2))·P_b(1_J), because on E_u ∩ F_i, Z_(top_1) ≤ |𝔪(n)|, and the sums of 4.3 (c) with the weight
+|S| are bounded in the same way. Not written out.
 
 ### 5.2 Three lemmas for one band position
 
@@ -454,12 +480,20 @@ I″ ∖ [w/b, (w+1)/b) has measure 4η′.
 
 Constants depending on δ only: **r* := ⌈2/δ⌉ + 3, d′ := 3r* + 4, ρ₂′ := 2r* + 4, g₀ := 2ρ₂′ + 3, D₀ := 257d′ + 11,
 D₂ := D₀ + r*·g₀** (= O(1/δ²)). n* := ν₀ + 1 + r*γ (≥ the number of positions of top_(r*) other than a given one).
-**(S₅):** (S₄); n*x ≤ b^(−δ/2); n*(D₂ + 1)q/b ≤ 0.01; 16q(n* + 2) ≤ b²; ρ₂′ ≤ ρ₂. (True for b ≥ b₆(δ).)
+**(S₅):** (S₄) (i)–(viii); n*x ≤ b^(−δ/2); n*(D₂ + 1)q/b ≤ 0.01; 16q(n* + 2) ≤ b²; 4 + 1.3(1 + 2ρ₂′)ln b ≤ b (this is (W)
+of 3.2 for the marks ψ′ built with ρ₂′, so that W ≤ b in Lemma PL); κ_(k_max) + ρ₂′ + 5 ≤ L/3 (this is (iv) for ρ₂′,
+for the window count of Lemma EN with ρ₂′). No relation between ρ₂′ and ρ₂ is used (ρ₂′ > ρ₂ for every q < ⌈2/δ⌉).
+**b₆(δ)** is a threshold such that for every b ≥ b₆(δ) and every 1 ≤ q ≤ b^(1/3−δ): (S₅) holds, and
+ (B1) 1.01·b^(−1/2)·(24·2^(r*)·b^(−2) + 12r*·b^(−1−δ/2)) ≤ b^(−3/2); (B2) 𝒦·F·c_N^q ≤ 1.13·(1 − q/R_b).
+It exists: by 4.4, (S₄) holds and 𝒦, F, c_N^q are 1 + o(1) and q/R_b ≤ ε, uniformly in q ≤ b^(1/3−δ); n* = O((q + ln b)/δ);
+r*, d′, ρ₂′, D₂ depend on δ only. ((B2) gives 1/(1 − q/R_b) ≤ 1.13, as 𝒦, F, c_N ≥ 1.)
 
-**Theorem TBA.** Under (S₅), for every non-leading p₀ ∈ top_0 of top-distance ≥ D₂ and every w₀ ∈ J:
+**Theorem TBA.** For every δ ∈ (0, 1/3), every b ≥ b₆(δ) with b mod 5 ≠ 1, every J with 1 ≤ q ≤ b^(1/3−δ), every
+non-leading p₀ ∈ top_0 of top-distance ≥ D₂ and every w₀ ∈ J:
  #{n ∈ E(J, 1_J) : digit_(p₀)(n) = w₀} ≤ (5/b + b^(−3))·#I_b·P_b(1_J) ≤ 6·#{n ∈ I_b : digit_(p₀)(n) = w₀}·P_b(1_J) + b^(−3)#I_bP_b(1_J).
 In particular **(TBA) of P4T §5.1 holds with C_A = 6** for every δ ∈ (0, 1/3), every b ≥ b_A(δ) and every J with
-q ≤ b^(1/3−δ): all p ∈ Θ₁ are in top_0 with top-distance ≥ κ_rec + 4 ≥ 39δ ln b, which is ≥ D₂ once ln b ≥ C/δ³.
+q ≤ b^(1/3−δ): all p ∈ Θ₁ are in top_0 with top-distance ≥ κ_rec + 4 ≥ 39δ ln b, which is ≥ D₂ once ln b ≥ C/δ³
+(so b_A(δ) := max(b₆(δ), e^(C/δ³))).
 No condition on ω(b) is used here: only mark sets 𝔪 ∋ (p₀, w₀) occur, so S_B (Lemma LOW, Step 3 (a)) does not
 enter, and Pr(E) is not used (Lemma G's argument is applied to E ∩ 𝒟 itself: Z_(∪Γ_u) ≤ q on E).
 
@@ -470,14 +504,16 @@ over 𝔐_i(p₀, w₀) := {𝔪 ∈ 𝔐_i : (p₀, w₀) ∈ 𝔪}; Steps 2, 3
  Pr(E_u ∩ 𝒟 ∩ N) ≤ 𝒦F·P_b(1_J)·c_N^q·Σ₀ + (24k_max b^(−9) + 1.01b^(−5−δ))e^(−q),
  Σ₀ := Σ_(i<k_max) Σ_(𝔪∈𝔐_i(p₀,w₀)) Pr(𝔪 exact).
 Every position set S = pos(𝔪) belongs to exactly one i (S ⊆ top_i, S meets gap_(i−1) ⊄ top_(i−1)). Claim:
-**Σ₀ ≤ 4.4/b**; then Pr(E ∩ 𝒟) ≤ (5/b + b^(−3))P_b(1_J) for b ≥ b₆(δ) (𝒦F c_N^q/(1 − q/R_b) = 1 + o(1), e^(−q) ≤ 2P_b), and the
+**Σ₀ ≤ 4.4/b**; then Pr(E ∩ 𝒟) ≤ (5/b + b^(−3))P_b(1_J): by (B2) the main term is ≤ 1.13·(4.4/b)·P_b(1_J) < (4.98/b)·P_b(1_J),
+and with e^(−q) ≤ 2P_b(1_J), 2b^(−σ) ≤ 2b^(−6)e^(−q), (vii) and 1/(1 − q/R_b) ≤ 1.13 the other terms are
+≤ 2.26·(1.5b^(−8) + 1.01b^(−5) + 2b^(−6))·P_b(1_J) ≤ b^(−3)P_b(1_J). The
 second form follows from Lemma TOP-low (5/0.9 < 6).
 
 *Large sets, |S| > r*.* Lemma TOP-k′ (drop leading positions): the sum over the labellings of a fixed S of
 Pr(𝔪 exact) is ≤ 1.01·b^(−1/2)·x^(|S′|−1), S′ = S ∖ lead, |S′| − 1 ≥ r* − 2. For S ∈ pos(𝔐_i) with i ≥ r*: as in 4.3 (c),
 the sum of x^(|S′|−1) is ≤ 4(1 + x)^(ν₀)y^i, and Σ_(i≥r*) ≤ 24·(2b^(−δ))^(r*) (y ≤ 2γx ≤ 2b^(−δ), (1 + x)^(ν₀) ≤ e). For i < r*:
 S′ ∖ {p₀} is a set of ≥ r* − 2 positions among ≤ n*: ≤ 4·Σ_(k≥r*−2)(n*x)^k/k! ≤ 12·b^(−(δ/2)(r*−2)) per i. With r* ≥ 2/δ + 3:
-(δ/2)(r* − 2) ≥ 1 + δ/2, so the large sets contribute ≤ 1.01·b^(−1/2)·(24·2^(r*)b^(−2) + 12r*b^(−1−δ/2)) ≤ b^(−3/2) for b ≥ b₆(δ).
+(δ/2)(r* − 2) ≥ 1 + δ/2, so the large sets contribute ≤ 1.01·b^(−1/2)·(24·2^(r*)b^(−2) + 12r*b^(−1−δ/2)) ≤ b^(−3/2) by (B1).
 
 *Small sets, |S| ≤ r*.* Then i ≤ r* − 1 and S ⊆ top_(r*). Split S: the positions of power e₀ other than the
 leading one have top-distances; the r* windows [D₀ + (k − 1)g₀, D₀ + k·g₀), 1 ≤ k ≤ r*, lie below D₂ ≤ d(p₀), and
@@ -486,10 +522,11 @@ power e₀ with top-distance ≥ D₀ + k·g₀ (p₀ ∈ S_D), S_nd := the othe
 (top-distance < D₂), S₁ := the non-leading positions of the other power; 𝔪_D := the marks on S_D, 𝔪_R := the rest.
 With the marks ψ′ of 3.2 for ρ₂′ (majorants of the digit indicators), Pr(𝔪 exact) ≤ E_n[ψ′_𝔪], and Lemma PL
 applies ((a): top-distances in S_D are ≥ D₀; (b): a position of S_nd is more than g₀ levels above every position of
-S_D, and the leading position is higher still; (c): all levels are ≥ e·m − ω_(k_max); W ≤ b):
+S_D, and the leading position is higher still; (c): all levels are ≥ e·m − ω_(k_max); W ≤ b by the fourth
+clause of (S₅)):
  E_n[ψ′_𝔪] ≤ (∫Ψ_D)·E_n[ψ′_(𝔪_R)] + 1.02·b^(|S|−d′).
 Sum over the labellings (w₀ fixed): by the addendum, Σ_(labels of S_D∖p₀) ∫Ψ_D ≤ c^(r*)b^(−1)(q/b)^(|S_D|−1) + (4q)^(r*)b^(−ρ₂′); by
-Lemma EN (for ρ₂′) and 4.3 (c), Σ_(labels of 𝔪_R) E_n[ψ′_(𝔪_R)] ≤ 1.01c^(r*)(q/b)^(max(|S₁|,|S_nd|)) + (16q)^(r*)b^(−ρ₂′). So the sum
+Lemma EN for ρ₂′ (with the fifth clause of (S₅) in place of (iv)) and 4.3 (c), Σ_(labels of 𝔪_R) E_n[ψ′_(𝔪_R)] ≤ 1.01c^(r*)(q/b)^(max(|S₁|,|S_nd|)) + (16q)^(r*)b^(−ρ₂′). So the sum
 over the labellings of S of Pr(𝔪 exact) is
  ≤ (1.03/b)·(q/b)^(|S_D|−1)·(q/b)^(max(|S₁|,|S_nd|)) + 3(16q)^(r*)b^(−ρ₂′) + 1.02·q^(r*)·b^(r*−d′).
 S is determined by (S ∩ lead, S_D ∖ {p₀}, S_nd, S₁); S_D ∖ {p₀} and S₁ range over subsets of ≤ n* positions and
@@ -500,6 +537,11 @@ S_nd over subsets of < D₂ positions. Hence the main terms sum to at most
 second the part |S_nd| = k′ > |S₁|; (S₅)). The two error terms, over the ≤ (n* + 2)^(r*) sets S: ≤ 3(16q(n* + 2))^(r*)b^(−ρ₂′)
 + 1.02(q(n* + 2)b)^(r*)b^(−d′) ≤ 3b^(2r*−ρ₂′) + 1.02b^(3r*−d′) ≤ 5b^(−4).
 Together Σ₀ ≤ 4.3/b + b^(−3/2) + 5b^(−4) ≤ 4.4/b. □
+*Small q (checked again for q = 1, 2 after the referee's report).* Nothing above needs q large. For q ≤ r* there are no
+large sets. q = 1: the only mark set is {(p₀, w₀)} (i = 0, S = S_D = {p₀}, 𝔪_R = ∅), and Lemma PL with its addendum
+gives Σ₀ ≤ c/b + 4b^(−ρ₂′) + 1.02·b^(1−d′). q = 2: the sets are {p₀} and {p₀, p₁}; among the r* ≥ 10 windows one is
+empty, and p₁ lies in exactly one of S ∩ lead, S_D, S_nd, S₁, each covered by the count of the main terms. The two
+error terms 3b^(2r*−ρ₂′) + 1.02b^(3r*−d′) do not depend on q, and the clauses of (S₅) hold for q = 1, 2 when b ≥ b₆(δ).
 
 **Remark (the top D₂ levels).** For a position p₀ of top-distance < D₂ (it is not in Θ₁ once ln b ≥ C/δ³) the
 same proof with Lemma TOP-k′ alone, in place of Lemma PL, gives the bound with 5/b replaced by
@@ -575,8 +617,8 @@ the joint law of low digits as in 3.
 3. *Step 2 of 4.3:* Lemma B's upper inequality multiplied by ψ_𝔪 ≥ 0, with the absolute error of Lemma ME summed
  over patterns; the identity "coefficients × b^(−#positions) = E_mod T_k".
 4. *4.3 (c) and (d):* the counting of position sets by gaps, and the sizes of the error sums; (S₄) is asserted
- for b ≥ b₅(δ) from orders of magnitude (4.4), no explicit b₅ was computed; the constant 7 of Corollary U4 has
- the margin shown in 4.4 only for b^(δ/2) large against ≈ 10⁵ (so b₅(δ) is at least 10^(10/δ)).
+ for b ≥ b₅(δ) from orders of magnitude (4.4), I computed no explicit b₅; my margin for the constant 7 in 4.4 is
+ for b^(δ/2) large against ≈ 10⁵, an over-estimate (the referee's recomputation of the thresholds is quoted in 4.4).
 5. *5.3:* the split by an empty window, the sums of the small sets, and the claim Θ₁ ⊆ top_0 (it compares the
  record's parameters with mine: d_rec ≤ d).
 6. I used the record's lemmas as stated in the files; I did not re-derive Lemma TOP-k or Proposition X; for
