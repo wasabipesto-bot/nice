@@ -439,7 +439,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **How it sits beside P1:** the product bound at b = 2q (TB.11, TB.12) is an upper bound at every depth; TL.1 is two-sided at short
   depth only.
 
-## Z12.4 The number of nice numbers in large bases b = 2^k (k ≥ 3, 4 ∤ k) is the model count M_b up to a factor 1 + O(b^(−1/9)) (ours; a Lean proof ON TOP OF the outside package of Z12.2: the package's open hypothesis `Joint.ExteriorEstimate` proved, and fed into the package's own reductions; audited by an independent rebuild and a second kernel; not in this repository as source) (2026-12-24 05:24–06:35 UTC (written text and Lean build), audit 06:41–07:27 UTC; eventeo; `Z12/AUDIT-N4.md`, evidence `Z12/audit-n4/`; the written text `Z12/N4-EXTERIOR.md` with its working files `Z12/n4/`; `Z12/n4-lean/MANIFEST.txt`, `Z12/n4-lean/compile.sh`, `Z12/n4-lean/N4/Check.lean`)
+## Z12.4 The number of nice numbers in large bases b = 2^k (k ≥ 3, 4 ∤ k) is the model count M_b up to a factor 1 + O(b^(−1/9)) (ours; a Lean proof ON TOP OF the outside package of Z12.2: the package's open hypothesis `Joint.ExteriorEstimate` proved, and fed into the package's own reductions; audited by an independent rebuild and a second kernel; not in this repository as source [Superseded 2026-12-24: the proof files are published since recorder round 116, by the user's decision of 2026-12-24.]) (2026-12-24 05:24–06:35 UTC (written text and Lean build), audit 06:41–07:27 UTC; eventeo; `Z12/AUDIT-N4.md`, evidence `Z12/audit-n4/`; the written text `Z12/N4-EXTERIOR.md` with its working files `Z12/n4/`; `Z12/n4-lean/MANIFEST.txt`, `Z12/n4-lean/compile.sh`, `Z12/n4-lean/N4/Check.lean`)
 
 - **Limitations first.** Everything is relative to the outside package as compiled and audited here (Z12.2; the audit's scope: "given
   the package's compiled modules"). The family b = 2^k, k ≥ 3, 4 ∤ k only; nothing for other bases, nothing for levels j ≥ 2. The
@@ -450,7 +450,10 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   errors". **The eight proof files are not in this repository; their sha256 are in the manifest; held until the question of reusing
   the package's text is settled** (about a third of their long lines repeat proof text of the outside package or of its regenerated
   layer, and the package states no licence). Published: the statements (`Z12/n4-lean/N4/Check.lean`), the manifest, the compile script, the
-  audit with its check file and logs, the written text.
+  audit with its check file and logs, the written text. [Superseded 2026-12-24: the proof files are published since recorder round 116, by the user's decision of 2026-12-24.] About a third of the long lines of the proof files (351 of 1,072)
+  repeat text of the outside proof of conjecture 1 or of its regenerated layer (the package of the user perfperfperf, which states no
+  licence of its own; it is hosted in the conjectures' author's repository, which is under the MIT licence); the files' headers name
+  what is restated.
 - **The audit's verdict:** "verified, relative to the package as compiled. The nine files compile from empty against the package
   oleans …, with axioms exactly [propext, Classical.choice, Quot.sound], and prove without hypothesis exactly the statements claimed."
 - **The statements** (the audit's §1, in plain words, with their Lean names):
@@ -475,7 +478,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   versions); the two transfers and `Progression.head_start` are the package's, unchanged; the new term is fed into the package's
   reductions (`from_three_estimates`, `uniform_of_projection`, `main_of_parts`, `pointwise_of_tokens`) with its own `Discrepancy`
   and `Mixing`; `count_rate` re-runs the bodies of `mixing_exponential`, `pointwise_of_tokens`, `main_of_parts`,
-  `uniform_of_projection` at one base with the accuracies as variables (the module Rate, one of the held proof files).
+  `uniform_of_projection` at one base with the accuracies as variables (the module Rate, one of the held proof files [Superseded 2026-12-24: the proof files are published since recorder round 116, by the user's decision of 2026-12-24.]).
 - **[verified] by the audit:** sources = manifest (9 of 9 sha256); ten compiles from an empty build directory, exit 0, no error, warning
   or `sorry`; the auditor's own check file (`N4Audit.lean`: statements typed from the definitions, closed by the builder's theorems;
   folded types alpha-equal, 8 of 8); 22 axiom lines all standard; the auditor's oleans byte-identical to the builder's; a text search

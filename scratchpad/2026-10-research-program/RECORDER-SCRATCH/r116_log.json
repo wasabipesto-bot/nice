@@ -1,0 +1,37 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 442,
+  "old": "audited by an independent rebuild and a second kernel; not in this repository as source)",
+  "new": "audited by an independent rebuild and a second kernel; not in this repository as source [Superseded 2026-12-24: the proof files are published since recorder round 116, by the user's decision of 2026-12-24.])",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 452,
+  "old": "  layer, and the package states no licence). Published: the statements (`Z12/n4-lean/N4/Check.lean`), the manifest, the compile script, the\n  audit with its check file and logs, the written text.",
+  "new": "  layer, and the package states no licence). Published: the statements (`Z12/n4-lean/N4/Check.lean`), the manifest, the compile script, the\n  audit with its check file and logs, the written text. [Superseded 2026-12-24: the proof files are published since recorder round 116, by the user's decision of 2026-12-24.] About a third of the long lines of the proof files (351 of 1,072)\n  repeat text of the outside proof of conjecture 1 or of its regenerated layer (the package of the user perfperfperf, which states no\n  licence of its own; it is hosted in the conjectures' author's repository, which is under the MIT licence); the files' headers name\n  what is restated.",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 481,
+  "old": "(the module Rate, one of the held proof files).",
+  "new": "(the module Rate, one of the held proof files [Superseded 2026-12-24: the proof files are published since recorder round 116, by the user's decision of 2026-12-24.]).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 68,
+  "old": "First limitations: no explicit threshold (at least 2^120000; the bound is below 1 only from about 2.6·10^113), and the proof files are not published here yet (they repeat text of the outside package, which states no licence; their hashes and the statements are).",
+  "new": "First limitation: no explicit threshold (at least 2^120000; the bound is below 1 only from about 2.6·10^113). The proof files are in this repository under `Z12/n4-lean/N4/` (about a third of their long lines repeat text of the outside package; their headers name what is restated).",
+  "times": 1
+ },
+ {
+  "file": "DECIDED.md",
+  "line": 0,
+  "old": "(end)",
+  "new": "section added",
+  "times": 1
+ }
+]

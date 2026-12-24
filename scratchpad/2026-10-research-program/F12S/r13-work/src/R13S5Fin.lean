@@ -81,18 +81,16 @@ theorem fin_of_runs {i : ℕ} (hi21 : 21 ≤ i)
   have f98 : ¬ ((9 : ℕ) = 8) := by decide
   obtain ⟨hy, ⟨rfl, rfl, hy3⟩ | ⟨rfl, rfl, hy3⟩ | ⟨rfl, rfl⟩⟩ := hrow
   · -- d = 1, x = y
-    simp only [Nec, Zrow, Kgrid, Ngrid, egrid, Kd, Bodd, f19, f18, if_false, false_and, and_false,
-      or_false] at hn
+    simp only [Nec, Zrow, Kgrid, Ngrid, egrid, Kd, Bodd, f19, f18, ite_false, false_and, or_false] at hn
     obtain ⟨j, t, hj1, hj2, ht, hdv⟩ := hn
     have := s5_row18 (h := 1) hi21 (Or.inl rfl) hj1 (by omega) (h1 j hj1 (by omega)) hy hy3 (by omega) ht hdv
     rwa [one_mul] at this
   · -- d = 8, x = 2y
-    simp only [Nec, Zrow, Kgrid, Ngrid, egrid, Kd, Bodd, f89, if_false, if_true, false_and, and_false,
-      or_false] at hn
+    simp only [Nec, Zrow, Kgrid, Ngrid, egrid, Kd, Bodd, f89, ite_false, ite_true, false_and, or_false] at hn
     obtain ⟨j, t, hj1, hj2, ht, hdv⟩ := hn
     exact s5_row18 (h := 2) hi21 (Or.inr rfl) hj1 (by omega) (h2 j hj1 (by omega)) hy hy3 hxm ht hdv
   · -- d = 9, x = 3y
-    simp only [Nec, Zrow, Kgrid, Ngrid, egrid, Kd, Bodd, f98, if_false, if_true, true_and,
+    simp only [Nec, Zrow, Kgrid, Ngrid, egrid, Kd, Bodd, f98, ite_false, ite_true, true_and,
       Nat.gcd_one_right, Nat.div_one] at hn
     have h16 : (2 : ℕ) ^ 16 = 65536 := by norm_num
     rcases hn with ⟨j, t, hj1, hj2, ht, hdv⟩ | ⟨hi26, t, ht4, htb, hdv⟩

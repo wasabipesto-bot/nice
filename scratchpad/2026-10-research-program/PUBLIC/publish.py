@@ -95,7 +95,7 @@ COPY = [
     ("Z12/N2-ODD-PRIME-POWERS.md", "Z12/N2-ODD-PRIME-POWERS.md"), ("Z12/N2-REFEREE.md", "Z12/N2-REFEREE.md"), ("Z12/n2-ref", "Z12/n2-ref"),
     ("Z12/n2/check.py", "Z12/n2/check.py"), ("Z12/n2/check.out", "Z12/n2/check.out"), ("Z12/n2/census.py", "Z12/n2/census.py"), ("Z12/n2/imports.py", "Z12/n2/imports.py"),
     ("Z12/n2/interface.py", "Z12/n2/interface.py"), ("Z12/n2/reach.py", "Z12/n2/reach.py"), ("Z12/n2/uses.py", "Z12/n2/uses.py"),   # Z12.5 (the outputs that list the outside source stay out)   # TL.3 (the before-repairs copy excluded)
-    ("Z12/n4-lean/MANIFEST.txt", "Z12/n4-lean/MANIFEST.txt"), ("Z12/n4-lean/compile.sh", "Z12/n4-lean/compile.sh"), ("Z12/n4-lean/N4/Check.lean", "Z12/n4-lean/N4/Check.lean"),   # the eight proof files are NOT published (held)
+    ("Z12/n4-lean/MANIFEST.txt", "Z12/n4-lean/MANIFEST.txt"), ("Z12/n4-lean/compile.sh", "Z12/n4-lean/compile.sh"), ("Z12/n4-lean/N4", "Z12/n4-lean/N4"),   # the nine N4 files (the statements and the eight proof files; published since round 116, the user's decision)
     ("W3/C4-PROVE.md", "W3/C4-PROVE.md"), ("W3/REFEREE-C4-PROVE.md", "W3/REFEREE-C4-PROVE.md"), ("W3/c4a", "W3/c4a"), ("W3/c4a-ref", "W3/c4a-ref"),   # C4.3
     ("W3/C4-REFUTE.md", "W3/C4-REFUTE.md"), ("W3/C4-REFUTE-REFEREE.md", "W3/C4-REFUTE-REFEREE.md"), ("W3/c4b", "W3/c4b"), ("W3/c4b-ref", "W3/c4b-ref"),   # C4.4   # Z12.2, Z12.3: an allow-list; Z12/ is never copied as a folder, so everything else under Z12/ stays out; gen39/ (third-party modules) excluded below
     ("EX/Q-CORNERS.md", "EX/Q-CORNERS.md"), ("EX/REFEREE-Q13.md", "EX/REFEREE-Q13.md"), ("EX/q13", "EX/q13"), ("EX/q13-ref", "EX/q13-ref"),
@@ -313,7 +313,7 @@ EXCLUDE_PREFIXES = ("PUSH24/V/scratch-v-snapshot", "PUSH24/V/BRIEF-LEG.md",
                     "EX/BRIEF-3.md",
                     "F12S/DESIGN-ROUND8.md", "F12S/design8-work/", "F12S/BRIEF-LEG8.md", "F12S/r8-work/", "TL/BRIEF.md",   # running or unrefereed
                     "F12S/audit11-work/", "F12S/audit12-work/", "F12S/audit13-work/", "F12S/audit14-work/", "F12S/audit15-work/", "F12S/BRIEF-INT11.md", "F12S/BRIEF-LEG10.md", "F12S/DESIGN-ROUND10.md", "F12S/design10-work/", "F12S/r10-work/",
-                    "F12S/BRIEF-DESIGN11.md", "F12S/design11-work/", "F12S/design12-work/", "F12S/DESIGN-ROUND11.md", "F12S/DESIGN-ROUND12.md", "F12S/DESIGN-ROUND13", "F12S/design13", "F12S/BRIEF-DESIGN13", "W3/BRIEF", "W3/tl2q-bp/TL-2Q-BP.before-repairs.md", "W3/H1-", "W3/ha", "W3/hb", "W3/hc", "Z12/audit-lean/gen39/", "F12S/BRIEF-LEG1", "F12S/audit1", "F12S/r1", "F12S/conj12s-audit8", "F12S/conj12s-audit9", "F12S/conj12s-audit1",   # later package audits (audit8 to audit19; audit to audit7 are public)   # wave 3 (2026-12-24): nothing recorded; Z12/: the outside proof of conjectures 1 and 2 (clone, brief, reports in progress)
+                    "F12S/BRIEF-DESIGN11.md", "F12S/design11-work/", "F12S/design12-work/", "F12S/DESIGN-ROUND11.md", "F12S/DESIGN-ROUND12.md", "F12S/DESIGN-ROUND13", "F12S/design13", "F12S/BRIEF-DESIGN13", "W3/BRIEF", "W3/C4-Q", "W3/c4q", "W3/tl2q-bp/TL-2Q-BP.before-repairs.md", "W3/H1-", "W3/ha", "W3/hb", "W3/hc", "Z12/audit-lean/gen39/", "F12S/BRIEF-LEG1", "F12S/audit1", "F12S/r1", "F12S/conj12s-audit8", "F12S/conj12s-audit9", "F12S/conj12s-audit1",   # later package audits (audit8 to audit19; audit to audit7 are public)   # wave 3 (2026-12-24): nothing recorded; Z12/: the outside proof of conjectures 1 and 2 (clone, brief, reports in progress)
                     "F12S/DESIGN-ROUND9.md", "F12S/design9-work/", "F12S/BRIEF-LEG9.md", "F12S/r9-work/",   # Lean rounds 6-9, audits (sketch/ and r6/r7/r8-work already excluded)
                     "W2/p1t-even/estimate", "W2/p1t-even/tree5",   # the level-5 gap batch (gap/, RUNNING.md, run_gap*.sh lifted with TB.10)
                     "EX/q9/src", "EX/q9/txt",   # downloaded papers and their text: never published
@@ -448,8 +448,9 @@ RULES = [
     # people
     (re.compile(r"\bthe user's\b"), "the project owner's"),
     (re.compile(r"\bThe user's\b"), "The project owner's"),
-    (re.compile(r"\bthe user\b"), "the project owner"),
-    (re.compile(r"\bThe user\b"), "The project owner"),
+    # "the user <outside account name>" names an outside submitter, not the project owner: left as written
+    (re.compile(r"\bthe user\b(?! (?:perfperfperf|zeolite311)\b)"), "the project owner"),
+    (re.compile(r"\bThe user\b(?! (?:perfperfperf|zeolite311)\b)"), "The project owner"),
     (re.compile(r"\bthe document for (?:Dan|him)\b"), "the findings document"),
     (re.compile(r"\bThe document for (?:Dan|him)\b"), "The findings document"),
     # the private copy of the findings document

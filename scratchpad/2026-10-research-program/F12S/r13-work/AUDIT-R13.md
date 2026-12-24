@@ -214,3 +214,23 @@ Each "free" quantity was checked for K1's failure mode, a bound made vacuous or 
 - **eventeo.** Two read-only ssh calls: the sketch's compile logs and the source hashes. No compile, no hold file.
   The design folder's logs, the batches and the lock were not touched.
 - **Nothing else.** Nothing under `/tmp`. Nothing pushed, posted or sent.
+
+# Phase 2
+
+## State and next step (phase 2)
+
+(2026-12-24 18:02 UTC) **Phase 2 running; no verdict yet.**
+- **Tree.** eventeo `~/research/f12s-r13-audit/`, hold file `~/research/keep-up.f12s-r13-audit`.
+- **One checker `.olean`.** It was compiled once in `runs/` (sha256 `7321533894d6…`) and serves the kernel runs and
+  every Mathlib-side module: `runs/` is on `LEAN_PATH`, and no other `R13Chk.olean` is on the path.
+- **Running:**
+  - the 169 kernel-run modules in three batches (launcher PID 137036; marker: file `RUNS_DONE` and a line `ALLDONE`
+    in `runs.marker.log`; expected about 20:00–20:30 UTC);
+  - Mathlib-side phase A (52 modules, PID 137531; marker: line `END … status` in `A.driver.log`).
+- **Done:**
+  - the generated files reproduced byte for byte (`audit19-work/p2/gen/`, `gen.sha256`, `runs-sources.sha256`);
+  - the coverage counted (`cover.out`);
+  - the required modules read;
+  - the second kernel measured on one run theorem (`r6_21_0`: 315 declarations, no errors, 6.0 s, 336 MiB).
+- **Next, when the runs are done:** phase B (37 glue modules, `R13Fin`, `R13F1Field`, two check files, my
+  `AuditR13`), then the second kernel on the closure, then the verdict.

@@ -348,3 +348,6 @@ Applied at 05:42 UTC: `TOOLS/usage_calibration.json` (block `manual_reset` at 05
 the window to Sunday 2026-12-27 14:00 UTC, the half-rate window unchanged); the running agents finish; new work as
 the routine's amendment of this minute says.
 
+## 2026-12-24 (chat; the two open questions on the rate theorem's proof files and the fork's history, recorded 2026-12-24 18:23 UTC)
+
+- The user, in chat, shortly before 18:23 UTC, verbatim: "1. I agree to publish them with the existing attribution headers. 2. I agree to leave the history alone." So: (1) the eight proof files of the rate theorem (`Z12/n4-lean/N4/*.lean` other than `Check.lean`) are published in the public repository unchanged, with their existing headers (recorder round 116); (2) the fork branch's history is not rewritten and nothing is force-pushed; the question is not raised again.
