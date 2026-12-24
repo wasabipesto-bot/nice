@@ -116,10 +116,81 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.7 Conjecture 4: every rectangle on which the window is a function of the suffix alone carries the reduction of Theorem P (Corollary P\*); the size bound holds for every rectangle with the translated congruence (C\*) (Theorem T\*, both sides at least 2); what stays open is the bound for rectangles that contain a carry ((T′_carry), equivalent to the statement (M)); no family beating b^(s + e/3) in an exact search at small parameters; the two inequalities tried for the carry case cannot reach the exponent (ours; written; two reports by one author, each refereed once by the referee of C4.6 with its own programs (about 8 minutes of work on the first report, about 2 on the second); NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-24; first report 21:05–21:21 UTC, referee 21:23–21:31 UTC; second report 21:24–21:29 UTC, referee 21:32–21:34 UTC; `W3/C4-QW.md`, files `W3/c4qw/`, referee `W3/C4-QW-REFEREE.md`, files `W3/c4qw-ref/`; `W3/C4-QX.md`, files `W3/c4qx/`, referee `W3/C4-QX-REFEREE.md`, files `W3/c4qx-ref/`)
+
+- **Limits first.** Conjecture 4 is open in both directions; the statement (Q) is untouched. (T′_carry) is NOT proved; the
+  author's (J2), that rectangles containing a carry obey 4.1·b^((s+e)/2), is a judgement from data. The searches are exhaustive
+  only at small parameters (pinned b ≤ 24, b = 25 and 26 for one row each, and the virtual sets below); nothing at pinned s ≥ 3.
+  No [P] statement extends C4.5's conditional verdict on Proposition E. One author, one referee, no Lean. Both referees: no
+  defect of truth; the points of wording are in dated director's notes at the head of each report's State section.
+- **Definitions (`W3/C4-QW.md` §1).** For a rectangle X × Y: (W) the window of (x, y) is that of (0, y); (W\*) for each y the
+  window is the same for all x ∈ X; (C\*), the translated congruence: for each y, (xB + y)³ mod b^(L+s) is the same for all
+  x ∈ X. (C) ⇒ (C\*) ⇒ (W\*) and (C) ⇒ (W) ⇒ (W\*), with the window w(x, y) = ⌊(T + y³/B)/U⌋ mod B, T = (n³ − y³)/B (the referee:
+  proved as stated).
+- **Corollary P\*** (the referee's sentence): "Theorem P's reduction holds on every rectangle of valid entries on which, for each
+  suffix, the window is the same for all prefixes (W\*), with that common window in place of win(y)." The condition on y is
+  single-entry once X is fixed.
+- **Theorem T\*** (the referee's sentence): "Every rectangle of valid entries with both sides ≥ 2 on which, for each suffix, the
+  cube (xB + y)³ mod b^(L+s) is the same for all prefixes satisfies |X|·|Y| ≤ 4·3^(2/3)·κ·b^(s+e/3) < 18.72·b^(s+e/3)
+  (4·3^(2/3)·b^s when e = 0), at every b ≥ 7 and every virtual (b, s, e) with s ≥ 1; it contains Theorem T′ for rectangles with
+  both sides ≥ 2. Both sides ≥ 2 are needed (b = 13824, X × {0})." The proof translates to differences, D = {x − x₀} and
+  Ỹ = {x₀B + y}, on which the congruence of Theorem C holds; Theorems C and R never use the ranges. The referee's wording defect:
+  the report's "it contains Theorem T′" holds only for rectangles with both sides ≥ 2 (T′ also covers |X| = 1), and |Y| ≥ 2
+  cannot be dropped.
+- **Lemma A** (a carry): if (W\*) holds and T(x, y) ≢ T(x′, y) (mod N), the difference is a nonzero residue δ with |δ| < U, so
+  gcd(T(x, y) − T(x′, y), N) < U, and = gcd(x − x′, N) when gcd(3y, b) = 1; the constant U is sharp (0.9999·U seen by the
+  referee). **Lemma B:** if gcd(3y, b) = 1, x ↦ T(x, y) is a permutation mod N and preserves v_p(x − x′); it bounds nothing alone.
+  **Corollary D:** |X|·|Y| ≤ 18.72·m·b^(s+e/3), m the number of (C\*)-classes of X; needs |Y| ≥ 2; m is not bounded in the data.
+  **The equivalence** (the referee): "The size bound for all (W\*) rectangles with both sides ≥ 2 holds iff it holds for those
+  containing a carry triple (constants max(C, 18.72)); the latter, (T′_carry), is open; (J2) is a judgement from data."
+- **[computed], the first report's author** (`W3/c4qw/rectw.c`, exact; checked against a subset brute force at 14 parameter
+  sets). Largest rectangles with both sides ≥ 2 for (W), (W\*), (C\*) at every pinned b in [7, 24] and at virtual (s, e) = (1, 0)
+  b ≤ 300, (1, 1) b ≤ 103, (2, 0) b ≤ 40, (2, 1) b ≤ 22: the largest |X||Y|/b^(s+e/3) is 1.80 (virtual b = 5), 1.14 (pinned b = 7),
+  otherwise at most 1.00; no growth in b or s; the maxima are translated separated families. Rectangles containing a carry are
+  below 4.1·b^((s+e)/2) in the rows up to b = 25 (largest 4.0·b^((s+e)/2) at virtual b = 5); m reaches 50 ((1, 1), b = 50), but
+  large m occurs only with |Y| = 2 and classes of one prefix.
+- **[computed], the first report's referee** (`W3/c4qw-ref/wstar.c`, from the pinned definitions): every suffix set with
+  2 ≤ |Y| ≤ 3 (s = 1) or |Y| = 2 (s = 2) at pinned b = 7 … 22 and at virtual sets: Theorem T\* 0 failures; (C\*) classes of kind
+  (R-L) after translation up to 11,988 (virtual b = 63), largest ratio 0.47; m up to 81 (virtual b = 91); Lemma A on every carry
+  pair (e.g. 5.09·10⁷ at pinned b = 22); Corollary P\* on 22,427 (W\*) rectangles that are not (W) (109,592 pairs, 0 mismatches);
+  its largest ratios equal the author's wherever the author's best has |Y| ≤ k. Every mutant fails (T\* without the translation;
+  Corollary D without one-prefix classes; |δ| < U/b; Lemma B for every y; P\* with window(0, y)). Not covered (its list): suffix
+  sets with |Y| ≥ 4 (≥ 3 at s = 2); pinned b = 24 for the rectangles and virtual (2, 1) at b = 26 (stopped unfinished); pinned
+  s ≥ 3; (T′_carry) and (J2) beyond their labels.
+- **From `W3/C4-QX.md`.** **Lemma Q:** for x ≠ x′ (d = x − x′), y₁ < y₂ < y₃, D = (y₂ − y₁)(y₃ − y₁)(y₃ − y₂) and r_i ≡ T(x, y_i) −
+  T(x′, y_i) (mod N): 3d·D ≡ (y₃ − y₂)r₁ − (y₃ − y₁)r₂ + (y₂ − y₁)r₃ (mod N); in a (W\*) rectangle the r_i can be chosen with
+  |r_i| < U, so the least absolute residue of 3dD mod N is < 2U(y₃ − y₁). **Proposition L** (the referee's sentence): "if leads 1
+  and 2 hold with absolute constants as per-pair size bounds on (W\*) rectangles, they give |X||Y| ≤ C·b^(13s/9+2e/3), and as
+  such bounds cannot give less than b^(19s/15+2e/3); so they do not suffice for (T′_carry)." It does not rule out using the
+  first lead through the sets it bounds (the referee's defect 1). **Proposition K:** at e = 0, |X| < U = b^s, so |Y| ≤ K is
+  trivial. [computed]: the first inequality held within 1.23 of its bound in the data (unproved); the second is FALSE with
+  constant 1 (virtual b = 120, s = 1, e = 0: the suffix pair 50, 70 is shared by all 119 prefixes; the referee confirmed it from
+  the definition, ratio 1.743); the pinned b = 25 rows of the first report's search: best (W\*) rectangle 67 × 2, ratio 0.073;
+  best (W) 24 × 5, 0.066. The referee's tests of Lemma Q: 15 parameter sets, 12.1 million triples, 0 failures; two mutants fail.
+- **The pinned b = 26 rows** (the author's run ended after its hand-back; `W3/c4qx/runA.final.out` and the director's second
+  note in `W3/C4-QX.md`): mode W\*: "best 652 = 326 x 2 ratio 0.32557 | best with a non-(C) pair 652 = 326 x 2 ratio 0.32557"
+  (Y = {0, 338}); mode W: "best 324 = 162 x 2 ratio 0.16179 | best with a non-(C) pair 18 = 9 x 2 ratio 0.00899". Both are below
+  b^(s + e/3). Nobody checked whether the 326 × 2 rectangle contains a carry; if it does, 652/26^(3/2) = 4.92 exceeds the
+  constant 4.1 of (J2).
+- **The open statement (M)**, in the referee's quantified form: for every b ≥ 7 (or every virtual (b, s, e) with s ≥ 1) and an
+  absolute C, ν(Y)·|Y| ≤ C·b^(s+e/3) for every set Y of suffixes with |Y| ≥ 2 whose maximising class contains a carry, where
+  ν(Y) is the maximum over window tuples (v_y) of #{x ∈ [U/b, U) : w(x, y) = v_y for all y ∈ Y}. Given Theorem T\*, (M) and
+  (T′_carry) imply each other (constant max(C, 18.72)). What is missing, in the author's words: "a count of the triples (or of
+  the y) satisfying this SIMULTANEOUSLY for all pairs of a large X — an incidence bound between the differences of X and the
+  cubic expressions D of Y, which lead 1 (one pair at a time) cannot provide".
+- **Who checked what; not covered; slips.** One referee for both reports, its own programs, no code of the author's; its working time, measured by the director from the session's log: 21:23:46–21:31:25 UTC on the first report (43 tool results) and 21:32:25–21:34:40 UTC on the second (9 tool results): the check of the second report is short, in keeping with its three small statements; the
+  second report's referee covered its [P] statements and the b = 120 example only, not the leads' data. Not covered by anyone:
+  (T′_carry), (M), (J2), pinned s ≥ 3, whether the b = 26 rectangle contains a carry. Slips: the author stopped one of its own
+  runs to free a slot and corrected a summary sentence before hand-back; both agents read child PIDs with `ps` by parent rather
+  than recording them at start; one shell command of the author's contained a zero-length sleep.
+- **The director's leads.** Of the four leads given for the carry case, the second is false as stated, and the first two cannot
+  reach the exponent as per-pair size bounds. The director's decision: the line stops here.
+
 ## C4.6 Conjecture 4: the pairs and rectangles with the cube congruence (C), classified prime by prime (Theorems C and R); the size bound of Proposition T holds for EVERY congruence rectangle with a nonzero suffix, with an explicit constant (Theorem T′): the hole of C4.5's second reading is closed for the congruence; a new kind of rectangle outside every separated family, from b = 35, on which the reduction of Theorem P also holds (Corollary P″); open: the same bound for rectangles with equal windows WITHOUT the congruence (ours; written; one author, refereed once, slowly, by the second referee of C4.5 with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-24, author 20:11–20:42 UTC, referee 20:44–21:19 UTC (final report); `W3/C4-QT.md`, files `W3/c4qt/`; referee report `W3/C4-QT-REFEREE.md`, files `W3/c4qt-ref/`)
 
 - **Limits first.** Conjecture 4 is open in both directions; the statement (Q) is untouched. The size bound is NOT proved for
-  rectangles on which only the windows agree (the author's (T′_W), open); Part 2 shows by an explicit family that rectangles with
+  rectangles on which only the windows agree (the author's (T′_W), open [2026-12-24, C4.7: proved for the translated congruence (Theorem T\*); the reduction holds under the
+  weaker condition (W\*); open: rectangles containing a carry, (T′_carry)]); Part 2 shows by an explicit family that rectangles with
   both sides at least 2 do not force the congruence. Neither source extends C4.5's conditional verdict on Proposition E to the new
   kind of rectangle in a [P] statement; the referee's sentence is about the size bound: "Proposition T's trade-off therefore covers
   every rectangle on which the window depends on the suffix through the congruence (the repair of my defect 3 of
@@ -271,7 +342,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   the 2^(−o(b)) that Theorem I needs; more primes, prime powers and the zero-window option do not change the sum. What would evade
   it (the report): digits forced explicitly by the divisibility itself (none known), an encoding on rectangles where Lemma S fails
   but the window is controlled by other means, or a refutation of (A) [Second reading 2026-12-24, `W3/C4-QCE-REFEREE-2.md`: and rectangles with the congruence of Lemma S
-  but without (S1), below] [2026-12-24, C4.6: such rectangles are classified and obey the same size bound (Theorem T′, refereed); what remains open is rectangles with equal windows without the congruence]. (Q) itself is untouched: the restated (Q_S), with
+  but without (S1), below] [2026-12-24, C4.6: such rectangles are classified and obey the same size bound (Theorem T′, refereed); what remains open is rectangles with equal windows without the congruence (see C4.7)]. (Q) itself is untouched: the restated (Q_S), with
   Mx = P^(2s+e)·Q^e and My = Q^s, is "a" sufficient statement for (Q), not equivalent to the first report's (Q_S) (it fixes family
   G); its model counts are [J]. **Second reading (2026-12-24, `W3/C4-QCE-REFEREE-2.md`): every [P] statement confirmed.**
   Proposition T's factor 4 is enough, with no hidden O(1); its tests: the valuation inequality over every v ≤ 8, s ≤ 40
@@ -282,7 +353,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   place of the condition of (S1). Every such pair found has a single suffix (exhaustive for b ≤ 26: only at b = 14 and b = 26);
   the referee's [J] that such rectangles cost one factor p more is NOT proved. So Proposition T as proved covers the rectangles
   that satisfy (S1)–(S3), and what would evade the conditional verdict has one more item: rectangles with the congruence but
-  without (S1) [2026-12-24, C4.6: such rectangles are classified and obey the same size bound (Theorem T′, refereed); what remains open is rectangles with equal windows without the congruence].
+  without (S1) [2026-12-24, C4.6: such rectangles are classified and obey the same size bound (Theorem T′, refereed); what remains open is rectangles with equal windows without the congruence (see C4.7)].
 - **Who checked what.** One referee for all four reports, with its own transcription of the pinned definitions and no code of the
   author's. The referee's working time, measured by the director from the session's log: about 11 minutes on report 1,
   5 on report 2, 3 on the confirmation of the repairs and report 3 together, and 2.5 on report 4: the checks of reports 3 and 4

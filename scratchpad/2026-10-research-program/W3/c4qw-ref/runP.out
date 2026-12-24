@@ -1,0 +1,108 @@
+b=7 s=1 e=0 U=7 B=7 N=49
+Lemma A: carry pairs 15: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.7143; mutant |delta|<U/b failures 15
+Lemma B: suffixes prime to 3b 6, permutations 6; other suffixes 1, of which not a permutation (mutant 'every y' fails) 1
+|Y|=2: 21 suffix sets
+|Y|=3: 35 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 16; largest ratio (W*) 1.1429 (4 x 2, y1=0); (W) 0.8571; (C*) 0.0000 (0 x 0); (C*) not (C) 0.0000
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0000; mutant '(C*) => (C)': 0 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0229, max m 4; mutant without singleton classes: 16 failures
+b=8 s=1 e=0 U=8 B=8 N=64
+Lemma A: carry pairs 9: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.7500; mutant |delta|<U/b failures 9
+Lemma B: suffixes prime to 3b 4, permutations 4; other suffixes 4, of which not a permutation (mutant 'every y' fails) 4
+|Y|=2: 28 suffix sets
+|Y|=3: 56 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 14; largest ratio (W*) 0.7500 (3 x 2, y1=0); (W) 0.0000; (C*) 0.5000 (2 x 2); (C*) not (C) 0.5000
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0601; mutant '(C*) => (C)': 3 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0267, max m 3; mutant without singleton classes: 11 failures
+b=9 s=1 e=0 U=9 B=9 N=81
+Lemma A: carry pairs 17: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.6667; mutant |delta|<U/b failures 17
+Lemma B: suffixes prime to 3b 0, permutations 0; other suffixes 9, of which not a permutation (mutant 'every y' fails) 9
+|Y|=2: 36 suffix sets
+|Y|=3: 84 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 51; largest ratio (W*) 1.0000 (3 x 3, y1=0); (W) 0.6667; (C*) 1.0000 (3 x 3); (C*) not (C) 1.0000
+Theorem T*: failures 0, largest (C*) ratio / bound 0.1202; mutant '(C*) => (C)': 8 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0534, max m 3; mutant without singleton classes: 39 failures
+b=10 s=1 e=0 U=10 B=10 N=100
+Lemma A: carry pairs 25: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.8000; mutant |delta|<U/b failures 25
+Lemma B: suffixes prime to 3b 4, permutations 4; other suffixes 6, of which not a permutation (mutant 'every y' fails) 6
+|Y|=2: 45 suffix sets
+|Y|=3: 120 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 48; largest ratio (W*) 0.6000 (3 x 2, y1=0); (W) 0.4000; (C*) 0.6000 (3 x 2); (C*) not (C) 0.6000
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0721; mutant '(C*) => (C)': 3 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0321, max m 3; mutant without singleton classes: 44 failures
+b=12 s=1 e=1 U=144 B=12 N=1728
+Lemma A: carry pairs 7264: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9375; mutant |delta|<U/b failures 6733
+Lemma B: suffixes prime to 3b 0, permutations 0; other suffixes 12, of which not a permutation (mutant 'every y' fails) 12
+|Y|=2: 66 suffix sets
+|Y|=3: 220 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 3457; largest ratio (W*) 0.5824 (8 x 2, y1=0); (W) 0.5096; (C*) 0.5824 (8 x 2); (C*) not (C) 0.5824
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0311; mutant '(C*) => (C)': 178 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0311, max m 6; mutant without singleton classes: 3274 failures
+b=13 s=1 e=1 U=169 B=13 N=2197
+Lemma A: carry pairs 11155: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9941; mutant |delta|<U/b failures 9618
+Lemma B: suffixes prime to 3b 12, permutations 12; other suffixes 1, of which not a permutation (mutant 'every y' fails) 1
+|Y|=2: 78 suffix sets
+|Y|=3: 286 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 5165; largest ratio (W*) 0.7852 (12 x 2, y1=0); (W) 0.2617; (C*) 0.0000 (0 x 0); (C*) not (C) 0.0000
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0000; mutant '(C*) => (C)': 0 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0052, max m 12; mutant without singleton classes: 5165 failures
+b=14 s=1 e=1 U=196 B=14 N=2744
+Lemma A: carry pairs 14740: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9796; mutant |delta|<U/b failures 13007
+Lemma B: suffixes prime to 3b 6, permutations 6; other suffixes 8, of which not a permutation (mutant 'every y' fails) 8
+|Y|=2: 91 suffix sets
+|Y|=3: 364 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 7067; largest ratio (W*) 0.8891 (10 x 3, y1=0); (W) 0.2371; (C*) 0.4742 (8 x 2); (C*) not (C) 0.4742
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0253; mutant '(C*) => (C)': 47 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0253, max m 13; mutant without singleton classes: 7019 failures
+b=15 s=1 e=1 U=225 B=15 N=3375
+Lemma A: carry pairs 19264: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9733; mutant |delta|<U/b failures 17588
+Lemma B: suffixes prime to 3b 0, permutations 0; other suffixes 15, of which not a permutation (mutant 'every y' fails) 15
+|Y|=2: 105 suffix sets
+|Y|=3: 455 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 8304; largest ratio (W*) 0.4055 (5 x 3, y1=0); (W) 0.3244; (C*) 0.4055 (5 x 3); (C*) not (C) 0.4055
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0217; mutant '(C*) => (C)': 176 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0217, max m 6; mutant without singleton classes: 8124 failures
+b=16 s=1 e=1 U=256 B=16 N=4096
+Lemma A: carry pairs 25919: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9961; mutant |delta|<U/b failures 23629
+Lemma B: suffixes prime to 3b 8, permutations 8; other suffixes 8, of which not a permutation (mutant 'every y' fails) 8
+|Y|=2: 120 suffix sets
+|Y|=3: 560 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 11478; largest ratio (W*) 0.5953 (12 x 2, y1=0); (W) 0.2480; (C*) 0.1984 (4 x 2); (C*) not (C) 0.1984
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0106; mutant '(C*) => (C)': 63 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0106, max m 12; mutant without singleton classes: 11414 failures
+b=17 s=2 e=0 U=289 B=289 N=83521
+Lemma A: carry pairs 34968: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9931; mutant |delta|<U/b failures 31279
+Lemma B: suffixes prime to 3b 272, permutations 272; other suffixes 17, of which not a permutation (mutant 'every y' fails) 17
+|Y|=2: 41616 suffix sets
+Part 1 (all Y with 2<=|Y|<=2): (W*) groups 35378; largest ratio (W*) 0.0623 (9 x 2, y1=0); (W) 0.0346; (C*) 0.0000 (0 x 0); (C*) not (C) 0.0000
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0000; mutant '(C*) => (C)': 0 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0004, max m 9; mutant without singleton classes: 35378 failures
+b=18 s=2 e=0 U=324 B=324 N=104976
+Lemma A: carry pairs 36725: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9907; mutant |delta|<U/b failures 34803
+Lemma B: suffixes prime to 3b 0, permutations 0; other suffixes 324, of which not a permutation (mutant 'every y' fails) 324
+|Y|=2: 52326 suffix sets
+Part 1 (all Y with 2<=|Y|<=2): (W*) groups 104305; largest ratio (W*) 0.6296 (102 x 2, y1=0); (W) 0.6296; (C*) 0.6296 (102 x 2); (C*) not (C) 0.6296
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0757; mutant '(C*) => (C)': 34305 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0336, max m 12; mutant without singleton classes: 69796 failures
+b=20 s=2 e=0 U=400 B=400 N=160000
+Lemma A: carry pairs 63363: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9950; mutant |delta|<U/b failures 59022
+Lemma B: suffixes prime to 3b 160, permutations 160; other suffixes 240, of which not a permutation (mutant 'every y' fails) 240
+|Y|=2: 79800 suffix sets
+Part 1 (all Y with 2<=|Y|<=2): (W*) groups 110560; largest ratio (W*) 0.4750 (95 x 2, y1=0); (W) 0.4750; (C*) 0.4750 (95 x 2); (C*) not (C) 0.4750
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0571; mutant '(C*) => (C)': 16478 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0254, max m 10; mutant without singleton classes: 94010 failures
+b=21 s=2 e=0 U=441 B=441 N=194481
+Lemma A: carry pairs 78092: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9932; mutant |delta|<U/b failures 74079
+Lemma B: suffixes prime to 3b 0, permutations 0; other suffixes 441, of which not a permutation (mutant 'every y' fails) 441
+|Y|=2: 97020 suffix sets
+Part 1 (all Y with 2<=|Y|<=2): (W*) groups 168548; largest ratio (W*) 0.6349 (140 x 2, y1=0); (W) 0.6349; (C*) 0.6349 (140 x 2); (C*) not (C) 0.6349
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0763; mutant '(C*) => (C)': 29028 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0339, max m 14; mutant without singleton classes: 139277 failures
+b=22 s=2 e=1 U=10648 B=484 N=5153632
+Lemma A: carry pairs 50937477: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9997; mutant |delta|<U/b failures 46644739
+|Y|=2: 116886 suffix sets
+Part 1 (all Y with 2<=|Y|<=2): (W*) groups 26434392; largest ratio (W*) 0.1711 (116 x 2, y1=0); (W) 0.1696; (C*) 0.1711 (116 x 2); (C*) not (C) 0.1711
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0091; mutant '(C*) => (C)': 148197 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0091, max m 30; mutant without singleton classes: 26286464 failures
+b=24 s=2 e=1 U=13824 B=576 N=7962624
+Lemma A: carry pairs 84562138: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9998; mutant |delta|<U/b failures 78469004

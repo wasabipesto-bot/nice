@@ -6,6 +6,11 @@ proof or a refutation of conjecture 4.**
 
 ## State and next step
 
+- **[Director's note, 2026-12-24 21:32 UTC, from the referee's report `W3/C4-QW-REFEREE.md`; the text below is otherwise
+  the author's and unchanged.]** Every [P] statement of this report is proved as stated; no defect of truth. One
+  defect of wording: "Theorem T* contains Theorem T′" is true only for rectangles with both sides at least 2
+  (Theorem T′ also covers |X| = 1, and |Y| ≥ 2 cannot be dropped from T*: X × {0} at b = 13824 has ratio 24 >
+  18.72). The equivalence of (T′_W*) with (T′_carry) holds with the constant max(C, 18.72).
 - (2026-12-24 21:05 UTC) Started; read the brief and [QTR].
 - (21:15 UTC) Exhaustive search `c4qw/rectw.c` written and checked against a subset brute force (14 parameter sets,
   all three conditions agree). Data runs A (pinned b ≤ 26), C (virtual s = 2) running; B (virtual s = 1) stopped by me

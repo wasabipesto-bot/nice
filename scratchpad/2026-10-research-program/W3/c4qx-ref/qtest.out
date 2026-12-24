@@ -1,0 +1,17 @@
+b=5 s=1 e=0: triples 60, claim 1 failures 0, mutant (no 3) failures 60; (W*) triples 3, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.2750, mutant U(y3-y1) failures 0
+b=7 s=1 e=0: triples 525, claim 1 failures 0, mutant (no 3) failures 525; (W*) triples 4, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.2321, mutant U(y3-y1) failures 0
+b=10 s=1 e=0: triples 4320, claim 1 failures 0, mutant (no 3) failures 4160; (W*) triples 14, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.4000, mutant U(y3-y1) failures 0
+b=12 s=1 e=0: triples 12100, claim 1 failures 0, mutant (no 3) failures 10692; (W*) triples 39, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.3750, mutant U(y3-y1) failures 0
+b=16 s=1 e=0: triples 58800, claim 1 failures 0, mutant (no 3) failures 56000; (W*) triples 35, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.3750, mutant U(y3-y1) failures 0
+b=7 s=1 e=1: triples 30135, claim 1 failures 0, mutant (no 3) failures 30135; (W*) triples 116, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.5510, mutant U(y3-y1) failures 2
+b=10 s=1 e=1: triples 480600, claim 1 failures 0, mutant (no 3) failures 477720; (W*) triples 458, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.6000, mutant U(y3-y1) failures 3
+b=12 s=1 e=1: triples 1902120, claim 1 failures 0, mutant (no 3) failures 1868784; (W*) triples 1427, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.6562, mutant U(y3-y1) failures 3
+b=14 s=1 e=1: triples 5995444, claim 1 failures 0, mutant (no 3) failures 5982340; (W*) triples 3039, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.7577, mutant U(y3-y1) failures 45
+b=4 s=2 e=0: triples 36960, claim 1 failures 0, mutant (no 3) failures 35264; (W*) triples 18, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.3750, mutant U(y3-y1) failures 0
+b=5 s=2 e=0: triples 437000, claim 1 failures 0, mutant (no 3) failures 435500; (W*) triples 95, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.4750, mutant U(y3-y1) failures 0
+b=6 s=2 e=0: triples 3105900, claim 1 failures 0, mutant (no 3) failures 2962170; (W*) triples 1233, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.3571, mutant U(y3-y1) failures 0
+b=3 s=2 e=1: triples 12852, claim 1 failures 0, mutant (no 3) failures 12825; (W*) triples 23, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.4167, mutant U(y3-y1) failures 0
+b=4 s=2 e=1: triples 631680, claim 1 failures 0, mutant (no 3) failures 624896; (W*) triples 250, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.5859, mutant U(y3-y1) failures 2
+b=3 s=3 e=0: triples 447525, claim 1 failures 0, mutant (no 3) failures 444690; (W*) triples 187, claim 2 failures 0, largest ratio to 2U(y3-y1) 0.3990, mutant U(y3-y1) failures 0
+b=120 (s=1, e=0): x in [1, 120): T(x,70) - T(x,50) = 0 mod N for 119 of 119 prefixes (nonzero for 0)
+H2 = 68.26, 119/H2 = 1.743

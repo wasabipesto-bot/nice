@@ -1,0 +1,64 @@
+b=14 s=1 e=1 U=196 B=14 N=2744
+Lemma A: carry pairs 14740: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9796; mutant |delta|<U/b failures 13007
+Lemma B: suffixes prime to 3b 6, permutations 6; other suffixes 8, of which not a permutation (mutant 'every y' fails) 8
+|Y|=2: 91 suffix sets
+|Y|=3: 364 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 7067; largest ratio (W*) 0.8891 (10 x 3, y1=0); (W) 0.2371; (C*) 0.4742 (8 x 2); (C*) not (C) 0.4742
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0253; mutant '(C*) => (C)': 47 classes fail
+(C*) classes of kind (R-L) after translation (some prime fails the family inequalities for D x Ytilde): 8, largest ratio 0.4742
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0253, max m 13; mutant without singleton classes: 7019 failures
+b=26 s=1 e=1 U=676 B=26 N=17576
+Lemma A: carry pairs 200976: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9985; mutant |delta|<U/b failures 187234
+Lemma B: suffixes prime to 3b 12, permutations 12; other suffixes 14, of which not a permutation (mutant 'every y' fails) 14
+|Y|=2: 325 suffix sets
+|Y|=3: 2600 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 92872; largest ratio (W*) 0.5453 (21 x 2, y1=0); (W) 0.2077; (C*) 0.3635 (14 x 2); (C*) not (C) 0.3635
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0194; mutant '(C*) => (C)': 95 classes fail
+(C*) classes of kind (R-L) after translation (some prime fails the family inequalities for D x Ytilde): 8, largest ratio 0.3635
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0180, max m 21; mutant without singleton classes: 92788 failures
+b=35 s=1 e=1 U=1225 B=35 N=42875
+Lemma A: carry pairs 676885: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9984; mutant |delta|<U/b failures 645475
+Lemma B: suffixes prime to 3b 24, permutations 24; other suffixes 11, of which not a permutation (mutant 'every y' fails) 11
+|Y|=2: 595 suffix sets
+|Y|=3: 6545 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 308337; largest ratio (W*) 0.3669 (21 x 2, y1=0); (W) 0.1922; (C*) 0.0699 (4 x 2); (C*) not (C) 0.0699
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0037; mutant '(C*) => (C)': 6648 classes fail
+(C*) classes of kind (R-L) after translation (some prime fails the family inequalities for D x Ytilde): 1250, largest ratio 0.0699
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0037, max m 21; mutant without singleton classes: 302205 failures
+b=49 s=1 e=1 U=2401 B=49 N=117649
+Lemma A: carry pairs 2702881: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9992; mutant |delta|<U/b failures 2609057
+Lemma B: suffixes prime to 3b 42, permutations 42; other suffixes 7, of which not a permutation (mutant 'every y' fails) 7
+|Y|=2: 1176 suffix sets
+|Y|=3: 18424 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 1223315; largest ratio (W*) 0.5577 (50 x 2, y1=0); (W) 0.2789; (C*) 0.0000 (0 x 0); (C*) not (C) 0.0000
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0000; mutant '(C*) => (C)': 0 classes fail
+(C*) classes of kind (R-L) after translation (some prime fails the family inequalities for D x Ytilde): 0, largest ratio 0.0000
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0009, max m 50; mutant without singleton classes: 1223315 failures
+b=63 s=1 e=1 U=3969 B=63 N=250047
+Lemma A: carry pairs 7273977: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9992; mutant |delta|<U/b failures 7104012
+Lemma B: suffixes prime to 3b 0, permutations 0; other suffixes 63, of which not a permutation (mutant 'every y' fails) 63
+|Y|=2: 1953 suffix sets
+|Y|=3: 39711 suffix sets
+Part 1 (all Y with 2<=|Y|<=3): (W*) groups 3746861; largest ratio (W*) 0.4069 (51 x 2, y1=0); (W) 0.2393; (C*) 0.3351 (42 x 2); (C*) not (C) 0.3351
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0179; mutant '(C*) => (C)': 242560 classes fail
+(C*) classes of kind (R-L) after translation (some prime fails the family inequalities for D x Ytilde): 11988, largest ratio 0.3351
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0179, max m 51; mutant without singleton classes: 3518765 failures
+b=14 s=2 e=1 U=2744 B=196 N=537824
+Lemma A: carry pairs 3141842: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9989; mutant |delta|<U/b failures 2743446
+Lemma B: suffixes prime to 3b 84, permutations 84; other suffixes 112, of which not a permutation (mutant 'every y' fails) 112
+|Y|=2: 19110 suffix sets
+Part 1 (all Y with 2<=|Y|<=2): (W*) groups 1766549; largest ratio (W*) 0.3895 (92 x 2, y1=0); (W) 0.1905; (C*) 0.3895 (92 x 2); (C*) not (C) 0.3895
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0208; mutant '(C*) => (C)': 15387 classes fail
+(C*) classes of kind (R-L) after translation (some prime fails the family inequalities for D x Ytilde): 168, largest ratio 0.3895
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0208, max m 22; mutant without singleton classes: 1751499 failures
+b=7 done
+b=8 done
+b=9 done
+b=10 done
+b=11 done
+b=12 done
+b=13 done
+b=14 done
+b=15 done
+b=16 done
+P*: (W*) rectangles with |Y| = 2 that are not (W): 22427; pairs 109592 (passing JoinPasses 444): full mismatches 0, digit-part mismatches 0; mutant v(y) := window(0, y): 13530 digit-part mismatches

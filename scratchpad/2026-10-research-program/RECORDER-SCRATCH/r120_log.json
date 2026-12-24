@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.7 inserted above C4.6",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 192,
+  "old": "(the author's (T′_W), open);",
+  "new": "(the author's (T′_W), open [2026-12-24, C4.7: proved for the translated congruence (Theorem T\\*); the reduction holds under the\n  weaker condition (W\\*); open: rectangles containing a carry, (T′_carry)]);",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 345,
+  "old": "what remains open is rectangles with equal windows without the congruence]",
+  "new": "what remains open is rectangles with equal windows without the congruence (see C4.7)]",
+  "times": 2
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 117,
+  "old": "  Every rectangle with the cube congruence and a nonzero suffix obeys the bound, also those outside every separated family\n  (C4.6, Theorem T′, constant below 18.72); it is not proved for rectangles with equal windows only, without the congruence.\n  `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4.\n",
+  "new": "  The bound holds for every rectangle with the translated cube congruence and both sides at least 2, also outside every\n  separated family (C4.6, C4.7; constant below 18.72); it is open only for rectangles containing a carry (no such rectangle\n  near the bound in an exact search at small parameters). `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4, `W3/C4-QW.md` §4.\n- [P/C] **Two per-pair inequalities for the carry case (C4.7).** For each pair of prefixes, a bound on the suffixes at which\n  the difference of the two cube terms is within U of 0 mod N (points close to a parabola), and its dual for each pair of\n  suffixes: used as per-pair size bounds with absolute constants they give b^(13s/9 + 2e/3) at best and cannot go below\n  b^(19s/15 + 2e/3), above b^(s + e/3); the dual is false with constant 1 (b = 120, s = 1: one suffix pair shared by all 119\n  prefixes). Using the first through the sets it bounds is not ruled out. `W3/C4-QX.md` §§1–2.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 459,
+  "old": "    assumption (A), or rectangles with equal windows without the congruence ((T′_W), open; an explicit two-sided family of that\n    kind exists) would evade; every rectangle with the congruence obeys the size bound (C4.6).",
+  "new": "    assumption (A), or rectangles containing a carry ((T′_carry), equivalently (M), open) would evade; every rectangle with the\n    translated congruence and both sides at least 2 obeys the size bound (C4.6, C4.7). (M): for every b ≥ 7 and an absolute C,\n    ν(Y)·|Y| ≤ C·b^(s+e/3) for every set Y of suffixes with |Y| ≥ 2 whose maximising class contains a carry, ν(Y) being the\n    largest number of valid x sharing one window tuple on Y.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 463,
+  "old": "    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`.)",
+  "new": "    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5, C4.6; written,",
+  "new": "- **Separated families (C4.5–C4.7; written,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 133,
+  "old": " The size bound holds\n  for every rectangle with the cube congruence (C4.6); for equal windows without it, open.\n",
+  "new": " The size bound holds\n  for every rectangle with the translated cube congruence (C4.6, C4.7); open for rectangles containing a carry.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "rewrite rule w3-c4qw",
+  "new": "removed; eight COPY entries; ID C4.7",
+  "times": 1
+ }
+]

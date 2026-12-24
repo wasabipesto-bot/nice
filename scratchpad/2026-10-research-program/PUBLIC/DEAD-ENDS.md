@@ -114,9 +114,14 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   (assumption (A) of `W3/C4-QE.md` and |D(x₀)| ≥ 2s − O(1)) about 4s entries must be good and at most 2s + O(1) can be designed,
   so one of the two samplers has density 2^(−Θ(b)), against the 2^(−o(b)) that Theorem I needs. More primes, prime powers and the
   zero-window option do not help: the sum is fixed by Proposition T and e ≤ 1, so they only move the loss between the sides.
-  Every rectangle with the cube congruence and a nonzero suffix obeys the bound, also those outside every separated family
-  (C4.6, Theorem T′, constant below 18.72); it is not proved for rectangles with equal windows only, without the congruence.
-  `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4.
+  The bound holds for every rectangle with the translated cube congruence and both sides at least 2, also outside every
+  separated family (C4.6, C4.7; constant below 18.72); it is open only for rectangles containing a carry (no such rectangle
+  near the bound in an exact search at small parameters). `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4, `W3/C4-QW.md` §4.
+- [P/C] **Two per-pair inequalities for the carry case (C4.7).** For each pair of prefixes, a bound on the suffixes at which
+  the difference of the two cube terms is within U of 0 mod N (points close to a parabola), and its dual for each pair of
+  suffixes: used as per-pair size bounds with absolute constants they give b^(13s/9 + 2e/3) at best and cannot go below
+  b^(19s/15 + 2e/3), above b^(s + e/3); the dual is false with constant 1 (b = 120, s = 1: one suffix pair shared by all 119
+  prefixes). Using the first through the sets it bounds is not ruled out. `W3/C4-QX.md` §§1–2.
 - [P/J] **Designing the top digits of x² and x³ together, digit by digit (C4.5).** It works only for an idealised one-step law
   (Lemma L, Corollary L′): the true slopes are not integers and carries make the new digits provisional; by Lemma A the newly final
   entries over all children of a node take only a few consecutive values, so the count of good children is close to

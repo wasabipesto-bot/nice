@@ -36,6 +36,7 @@ static int cmpk(const void *a, const void *bb) { long i = *(const long *)a, j = 
 
 /* statistics */
 static double bestW = 0, bestWW = 0, bestC = 0, bestCnotC = 0, worstD = 0, worstT = 0; static long bW[3], bC[3];
+static long nRL = 0; static double bestRL = 0;
 static long failD = 0, failT = 0, mutD = 0, mutCC = 0, groups = 0, maxm = 0;
 static u64 y3mod(u64 y) { return (u64)(((u128)y * y % BLS) * y % BLS); }
 
@@ -67,6 +68,18 @@ static void check_group(long *xs, long n, u64 *Y, int k) {
             /* is this class (C)? n^3 = y^3 for all */
             int isC = 1; for (int t = 0; t < k && isC; t++) { u64 yy = y3mod(Y[t]); for (long c2 = 0; c2 < n; c2++) { (void)c2; } if (C[Y[t] * nx + tmp[a]] != yy) isC = 0; }
             if (!isC) { mutCC++; if (rc > bestCnotC) bestCnotC = rc; }
+            /* after translation (d = x - x0, ytil = x0 B + y), is the class of kind (R-L) at some prime? */
+            { u64 xmin = (u64)-1; for (long c2 = 0; c2 < n; c2++) { if (!used[c2]) continue; } 
+              long mem[4096]; long nm = 0; for (long c2 = 0; c2 < n && nm < 4096; c2++) { int same = 1; for (int t = 0; t < k; t++) if (C[Y[t] * nx + tmp[a]] != C[Y[t] * nx + tmp[c2]]) { same = 0; break; } if (same) mem[nm++] = tmp[c2]; }
+              for (long q = 0; q < nm; q++) if (x0 + mem[q] < xmin) xmin = x0 + mem[q];
+              int rl = 0;
+              for (int j = 0; j < npf; j++) { long p = pf[j]; int av = 0; { long bb = b; while (bb % p == 0) { bb /= p; av++; } }
+                int al = 1000, ga = 1000;
+                for (long q = 0; q < nm; q++) { u64 d = x0 + mem[q] - xmin; if (!d) continue; int v = 0; while (d % p == 0) { d /= p; v++; } if (v < al) al = v; }
+                for (int t = 0; t < k; t++) { u64 yt = xmin * B + Y[t]; int v = 0; while (yt % p == 0) { yt /= p; v++; } if (v < ga) ga = v; }
+                int tt = (p == 3);
+                if (!(3 * al >= av * e && 2 * al + ga + tt >= av * (s + e) && al + 2 * ga + tt >= av * (2 * s + e))) rl = 1; }
+              if (rl) { nRL++; if (rc > bestRL) bestRL = rc; } }
         }
     }
     free(used);
@@ -146,6 +159,7 @@ int main(int argc, char **argv) {
     printf("Part 1 (all Y with 2<=|Y|<=%d): (W*) groups %ld; largest ratio (W*) %.4f (%ld x %ld, y1=%ld); (W) %.4f; (C*) %.4f (%ld x %ld); (C*) not (C) %.4f\n",
            kmax, groups, bestW, bW[0], bW[1], bW[2], bestWW, bestC, bC[0], bC[1], bestCnotC);
     printf("Theorem T*: failures %ld, largest (C*) ratio / bound %.4f; mutant '(C*) => (C)': %ld classes fail\n", failT, worstT, mutCC);
+    printf("(C*) classes of kind (R-L) after translation (some prime fails the family inequalities for D x Ytilde): %ld, largest ratio %.4f\n", nRL, bestRL);
     printf("Corollary D: failures %ld, largest |X||Y|/(18.72 m b^(s+e/3)) %.4f, max m %ld; mutant without singleton classes: %ld failures\n", failD, worstD, maxm, mutD);
     (void)clos;
     return 0;
