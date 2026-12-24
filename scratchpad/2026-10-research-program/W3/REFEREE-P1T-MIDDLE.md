@@ -12,7 +12,7 @@ or rigorous enclosures, range stated), **sampled**, **read**, **my judgement**. 
   runs anywhere** (ivory and the M4 looked at 05:18:07 UTC; eventeo was never used).
 - The state was written into this file after each batch of checks (three updates before this final version); the
   sections that follow are complete.
-- Remote processes, all on the M4 (`justin@mayalaran`, `~/claude/w3-ptref/`), all ended, busy count 0 read in a call
+- Remote processes, all on the M4 (`<M4>`, `~/claude/w3-ptref/`), all ended, busy count 0 read in a call
   of its own before each start:
   - PID 5575, started 05:06:03 UTC: `acc.py encl 7 1000 nou`; gone at 05:08:08 UTC.
   - PID 5650, started 05:08:29 UTC: `run_rt.sh` = `rt 22 11 strict`, `rt 26 7`, `rt 34 5`, `rt 26 8` in sequence

@@ -17,7 +17,8 @@ the package's (`Lumen.Address`), the layer is round 10's (`F12S.R10`), `CrossWin
 Contents: `Field34` (verbatim); the lengths `E8`, `T8`, `Etop`; `OddEnds8`, `TopEnds8`; the general cube average
 `Ugen`; the middle phase `Fcut` with the cut `cut7` and the segment cubes `X1`, `X7`, `Z1`, `Z7`; the weight table
 `wtab` and the certificate inequality `Ineq7` (EB (7)); the end list `EndList`, `EndRel`, the middle relation
-`MidRel`; the triangles `triW`, `triPer`, `triA` of the count; `PairShape`.
+`MidRel`; the triangles `triW`, `triPer`, `triA` of the count; the square coordinates `arcB`, `arcC`, `arcRho`,
+`arcSig` of an end; `PairShape`.
 -/
 
 namespace F12S.R11
@@ -102,6 +103,19 @@ noncomputable def triPer (N R : ℕ) (z₀ z : ℤ) : ℝ :=
 /-- EB §3's weight in `n`: the triangle `A_H`, or the perturbed `A_H − A_{H/2}/2` -/
 noncomputable def triA (H : ℕ) (pert : Bool) (n : ℤ) : ℝ :=
   if pert then triW H 0 n - triW (H / 2) 0 n / 2 else triW H 0 n
+
+/-- EB §4 / T24 §2, the square coordinates of the digit `2·ys` at the high end (`εs = 1`) or the low end: with
+`B = ⌊ys²/N⌋`, `N = 2P`, the square digit at address `a` is `4u_a + ρ + [u_a ≥ σ]`, `u_a = [c₁ + a·ys²]_N`, where
+`4c₁ + ρ = arcB` (`B` at the high end, `−B − 1` at the low end), `0 ≤ ρ < 4` -/
+def arcB (P ys : ℕ) (εs : ℤ) : ℤ :=
+  if εs = 1 then ((ys ^ 2 / (2 * P) : ℕ) : ℤ) else -((ys ^ 2 / (2 * P) : ℕ) : ℤ) - 1
+/-- `c₁ = ⌊arcB/4⌋` -/
+def arcC (P ys : ℕ) (εs : ℤ) : ℤ := arcB P ys εs / 4
+/-- `ρ = arcB mod 4` -/
+def arcRho (P ys : ℕ) (εs : ℤ) : ℤ := arcB P ys εs % 4
+/-- `σ = N − [ys²]_N` at the high end, `[ys²]_N` at the low end -/
+def arcSig (P ys : ℕ) (εs : ℤ) : ℤ :=
+  if εs = 1 then 2 * (P : ℤ) - ((ys ^ 2 % (2 * P) : ℕ) : ℤ) else ((ys ^ 2 % (2 * P) : ℕ) : ℤ)
 
 /-- what the reduction of EB's first paragraph leaves of a nice two-run word `[a]^u [c]^v` of base `8P + 1`:
 both digits in `[1, m − 1]`, distinct, even, not both divisible by four, both runs of length in

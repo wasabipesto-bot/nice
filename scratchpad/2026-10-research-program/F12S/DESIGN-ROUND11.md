@@ -7,6 +7,14 @@ hypotheses. **It is not a Lean proof of conjecture 12**, and no milestone of thi
 
 (Kept current; the newest entry is first. Clock times are from `date -u` in the call that wrote them.)
 
+- 2026-12-24 05:29 UTC: **INTERFACE CHECK COMPILED.** New file `sketch/round11/R11Skel.lean` (sixth sketch file):
+  `pair_final_skel`, of the type of F2 `pair_final` (`rfl`), derived from E4, M3, E2, A1, M2, C4, C5 and the
+  package's windows; nine `sorry`s there are elementary arithmetic sub-goals of leg F2, not frozen statements.
+  Compiled on eventeo at the first attempt: 05:25:24–05:25:30 UTC, exit 0, 5.6 s, 6,550 MB. `R11Layer` and
+  `R11Eight` recompiled unchanged for the record (05:17:57–05:18:02, 5.0 s, 6,527 MB, 12 `sorry`; 05:29:01–05:29:05,
+  4.7 s, 6,523 MB, 14 `sorry`). The 26 frozen statements are unchanged.
+  NOT YET DONE: Parts 1–5 of this file, `BRIEF-LEG11.md`, the removal of my `sorry`-carrying sketch oleans from
+  eventeo. **Next step:** write Parts 1–5 below, then the builders' brief.
 - 2026-12-24 05:14 UTC: **ALL TESTS AND THE CONSUMER CHECK DONE; no statement changed; the 26 statements are
   frozen as compiled at 04:34.** New since the last entry: `design11-work/consumer_check.py` (ivory, 2.3 s, 141
   checks, all pass: every chain of constants of every consumer leg recomputed from the frozen statements; its

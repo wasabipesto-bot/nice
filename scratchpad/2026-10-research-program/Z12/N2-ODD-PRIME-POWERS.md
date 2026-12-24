@@ -21,7 +21,8 @@ statement of the outside Lean package or of the outside paper, read by me, not c
   `MixConstants`, `MiddlePositions`; of the regenerated layer parts of `LowArithmetic`, `LowFourier`, `LowBand`,
   `Tariff`, `AuxSlopes`, `AuxDense`, `AuxSelection`, `AuxDistribution`, `AuxVertical`.
 - 2026-12-24 05:26 UTC (`date -u`): §2.1 to §2.5 written (family, bands, sieve, denominators, alphabet).
-- Next step: write §2.6 to §2.10 (low initialisation, prime-power scales, roots of 2ux+3vx², net, sizes), then §3,
+- 2026-12-24 05:29 UTC (`date -u`): §2.6 to §2.10 written (low initialisation, p-scales, roots, sizes, net).
+- Next step: a text reachability scan of the regenerated layer from the archive, the paper's sections, then §3,
   then §4 (the result: the exact list of what is missing).
 - Nothing of mine runs anywhere. No PID recorded. The M4 and eventeo were not used.
 
@@ -50,6 +51,14 @@ text. Nothing was compiled or run.
 - Counts by plain `grep` over the archive files: `powTwoFamily` in 72 files (136 lines); `Even` in 38 files (88
   lines); `Odd` 2 files; `Dyadic` 10 files (19 lines); `b = 2^` 13 files (27 lines); `% 2` 1 file (`Joint.lean`).
   In the regenerated layer: `powTwoFamily` in 2 files; `b = 2^` in 21 files (205 lines).
+- Completeness check for the family [C, `grep`]: membership in `powTwoFamily` is an existential with three
+  conjuncts, so it can only be opened by a four-component pattern. `grep` for `⟨_,_,_,_⟩ := hf | hb | hfam | id hf`
+  over the archive finds exactly 18 places: `Bands:48` (`legal_bands`), `ClearDyadic:25` (`clear_dyadic`),
+  `SeparationPair:24` (`fraction_props`), `LowSieve:115` (`full_sieve`), `IntegralCover:28` (`dual_cover`),
+  `LowComplete:184` (`eventual_exterior`), `SparseAll:68` (`bridge_input`), `MiddleBand:28` (`band`),
+  `UpperComplete:31` (`upper_estimate`), and, only to derive `Even b` and `2 ≤ b`: `FiniteBound:67`,
+  `IntegralConclusion:20`, `Joint:245`, `MixingTheorem:27`, `:55`, `TokenKernel:126`, `Consequences:32`,
+  `Levels:197`, `Ratio:219`. These are the leaves A2, A3, A9, A10, A11, A13, A14 of Table A.
 - Limits: text patterns, not elaborated terms. A use through `omega`/`simp` with a hypothesis in the local context
   that is not named on the line is not seen by `uses.py`; I closed this gap for the leaves by reading each leaf's
   proof (the files are named in the State section), not for the 235 declarations of the regenerated layer, which
@@ -73,7 +82,7 @@ text. Nothing was compiled or run.
 | A10 | other: size of the sieve | `LowSieve.lean` : `Low.full_sieve`, with `band_count`, `band_two`, `band_three` (`Even b`) and `Sieve.lean` : `sieve_lower` (`Even b`, b = c²) | k mod 4 ∈ {1, 2, 3} ⟹ b mod 5 ∈ {2, 4, 3}; b even ⟹ b(b−1)/2 ≡ 0 mod (b − 1) ⟹ the multiples of b − 1 lie in the digit-sum class ⟹ \|A_b\| ≥ b^(L−2) | yes |
 | A11 | other: block size of the net | `IntegralCover.lean` : `Circle.dual_cover` | a fixed block size D = 2^k divides b = 2^n (`B * D = b`, `Fin B × Fin D ≃ Fin b`) | yes |
 | A12 | other: label pairs of the swap targets | `Joint.lean` : `qty`, `hist_swap`; `Compatibility.lean` : `inventory_weight`; `TokenKernel.lean` : `Joint.inventory_sum`; `Levels.lean` : `swaps`, `evens`, `odds`, `HasProfile`, `atLevel_zero_iff_nice`, `card_swaps`, `mem_*`; `Assembly.lean` : `multiplicity`; `IntegralJoint.lean` : `inventory_exceptional`; `Exact.lean` : `last_two_labels_expanded` | b = 2m: the labels d ↦ ⌊d/2⌋ pair the digits; a swap target (i, j) doubles one pair and omits another | NO: for the target `none` each of these is used without evenness (the inventory is "every digit once", its sum is b for every b) |
-| A13 | other: the hypothesis `b = 2^s` handed to the regenerated layer | obtained in `LowComplete.lean` : `Low.eventual_exterior`; `MiddleBand.lean` : `band` (`dy : ∃ u, b = 2^u`); `UpperComplete.lean` : `upper_estimate` (`Dyadic b`); the caller of `SparseAll.bridge_at` | see Table C (§1.5) for what the regenerated layer does with it | yes |
+| A13 | other: the hypothesis `b = 2^s` handed to the regenerated layer | obtained in `LowComplete.lean` : `Low.eventual_exterior`; `MiddleBand.lean` : `band` (`dy : ∃ u, b = 2^u`); `UpperComplete.lean` : `upper_estimate` (`Dyadic b`); `SparseAll.lean` : `bridge_input` | see Table C (§1.5) for what the regenerated layer does with it | yes |
 | A14 | other: `Even b`, `2 ≤ b` derived from the family for the statements | `FiniteBound.finite_conclusion`, `Joint.uniform_of_projection`, `Levels.conj1_of_profiles`, `IntegralConclusion.coefficient_of_indicator`, `MixingTheorem.permutation_l1`, `mixing_exponential`, `TokenKernel.pointwise_of_tokens`, `Consequences.aggregate_error`, `LowComplete.high_law`, `LowExterior.independent_bound`, `exterior`, `LowInit.inventory_start`, `inventory_low`, `Sieve.big_square_base`, `Ratio.sieve_pos_on_family` | `even_two.pow_of_ne_zero`, `Nat.lt_two_pow_self`: only to feed A4, A5, A10, A12 | only through A4, A5, A10 |
 
 ### 1.2 Table B: declarations that only pass the hypothesis on, by the leaf they reach [L, C]
@@ -138,12 +147,14 @@ statement, the declarations of `AuxDistribution`, `AuxIteration`, `AuxLinearWord
 
 | Kind | What `b = 2^s` (or `R = 2^k`, `W = 2^e`, `M = 2^e`) is used for | Where seen (samples read) | Odd replacement |
 |---|---|---|---|
-| c1 "s as a ruler" | sizes and exponent arithmetic only: s = log₂ b, `b^k = 2^(s·k)`, `Nat.lt_two_pow_self`, thresholds `8192 ≤ s`, `120000 ≤ s`, `256 ≤ b`; `Tariff.boundAL` uses only `b ≤ 2^s` (`productAL (bs : b ≤ 2^s)`) | `Tariff`, `LowBand` (`bandBlock s h := 2^(s·h/6 − s − 1)`), `LowHeadInit.large_base`, `LowComplete.exponent_cutoff` | sizes in terms of log b; §2.9 [J] |
+| c1a exponent identities | `b^k = 2^(s·k)` rewritten to instantiate a lemma stated for a modulus or scale `2^e` | `LowMix.block_mix`, `AuxUntwisted.base_scaleAA`, `AuxIntercept`, `AuxSquare` | exact for b = p^a: b^k = p^(a·k); nothing to do once the lemma is stated for p^e |
+| c1b sizes | s = log₂ b as a size: `s < b`, thresholds `8192 ≤ s`, `120000 ≤ s`, `24·d ≤ s·(L − d − 2)` (`leading_transfer`), `priceAL s = 30(s + 1)`, `energyLimitZ s = 2^(−s/18)`; integers near a fractional power of b: `2^(s/3)` in `block_size`, `bandBlock s h = 2^(s·h/6 − s − 1)` (an index block with roots ≈ b^(h/6), `LowBand`); `Tariff.boundAL` uses only `b ≤ 2^s` | `Tariff`, `LowBand`, `LowHead`, `LowHeadInit.large_base`, `LowComplete.exponent_cutoff` | sizes in terms of log₂ b and real powers of b; §2.9 [J] |
 | c2 prime-power scales | two scales that are powers of 2 are comparable by divisibility; a power of 2 dividing a product splits between the factors (`dyadic_split`, `dyadic_three`); `drop_shift` (`M = 2^e`, `R = 2^r`, R ∤ u, M ∣ a·u ⟹ M ∣ a·R); `no_smallAC`; `BaseAG.dy`, `denseAH (dw : ∃ e, W = 2^e)`; archive `UpperSlope.Dyadic` | `AuxVertical`, `AuxDistribution`, `AuxSlopes`, `AuxDense`, `AuxSelection.baseAI`, `UpperSlopePowers`, `UpperSlopeDelta` | powers of p: §2.7 [P] |
 | c3 2-adic counts of roots and slopes | number of x mod 2^e with 2^e ∣ 2ux + 3vx² (`active_count`, `speed`), mode reduction (`mode_block`, `primitive_modes`, `mode_reduction`), the last term `P·(2/2^a)` of `low_pair_bound` | `LowFourier` | §2.8 [P] (p = 3 has the constant √12) |
-| c4 sub-digit scales | scales 2^j with 2^j < b: q = 2^⌊s/3⌋ (`low_failures`), `bandBlock`, block lengths inside one digit | `LowStart`, `LowBand`, `LowMix.block_mix` (`X = b^u = 2^(s·u)`) | NO analogue when b = p^a with a small (b prime: no scale between 1 and b); needs a different argument: §2.6 for the initialisation; for `LowBand` see §3 |
+| c4 sub-digit scales used for divisibility | a scale q = 2^j with 1 < q < b and q³ ∣ b (`low_failures`, q = 2^⌊s/3⌋) or q⁶ ∣ b (`AuxInclusion.budgetZ`, q = 2^(s/9 − 2)) | `LowStart`, `LowArithmetic`, `AuxInclusion` | NO analogue when b = p^a with a small (b prime: no scale strictly between 1 and b); a different argument is needed: §2.6 [P] for the archive's initialisation; `AuxInclusion`'s copy not analysed |
 | c5 number of divisors | τ(2^e) = e + 1 (`block_divisors`, `dyadic_divisors`) | `LowMix`, `LowFourier` | τ(p^e) = e + 1 for every prime p: unchanged |
-| c6 admissibility mod 5 | 5 ∤ 2^k; the residue of 2^k mod 5 from k mod 4 | `AuxNice3`, `AuxLegalDense` | §2.1, §2.2 [P]: a fourth band for p = 5 |
+| c6 admissibility | `mod_five` (4 ∤ k ⟹ 2^k mod 5 ≠ 1), `2 ∣ b` for a non-empty digit-sum class (`AuxParameters.allowed_nonempty`) | `AuxParameters`, `AuxEntropy`, `AuxInclusion` (the conjecture-3 statement itself) | §2.1 to §2.3 [P]; the regenerated band object `LegalBand`/`build_band` already admits all four bands |
+| c7 denominators | the 2-part of a denominator is cancelled by a scale T = 2^k, leaving a denominator coprime to b (`cancel_two`) | `AuxSquare` | §2.7 (g) [P] |
 
 
 ## 2. The odd-p replacements, each as a lemma with a proof
@@ -307,3 +318,205 @@ cos(π/20) ≤ 1 − t²/2 + t⁴/24 with t = π/20 ∈ (0.157, 0.1571): ≤ 1 �
 
 This is the statement of `Perm.alphabet_gap` without `Even b` [L]; for even b = 2a it reduces to the package's
 computation |1 + e(xa)| = 2 cos(πxa). Its consumers (Table B, row A5) are unchanged.
+
+### 2.6 The low initialisation (replaces leaves A6 to A8: `unit_square`, `unit_cube`, `low_failures`)
+
+The package's proof needs a scale q with q³ ∣ b and q ≥ 4 (q = 2^⌊s/3⌋) and counts inside blocks of q consecutive
+roots [L]. For b = p or b = p² no such q exists (both occur in 𝒪: every prime p ≡ 9, 13, 17 (mod 20)). The
+following count by valuations needs no such scale and gives the same shape of bound.
+
+Notation: d_i(m) = ⌊m/b^i⌋ mod b (digit i of m). For k ≥ 1, W_k(n) is the list of the 2k digits d_i(n²), d_i(n³),
+0 ≤ i < k (the package's `lowWord b k n` up to order). For F ⊆ {0, …, b − 1}, W_k(n) is *good* if its 2k entries
+are pairwise distinct and none lies in F (the package's `good F`).
+
+**Lemma 2.7 [P].** Let p be an odd prime, a ≥ 1, b = p^a, j = ⌈a/3⌉, q = p^j (so q ≥ b^(1/3)). For every k ≥ 1 and
+every F ⊆ {0, …, b − 1} with m = |F|:
+
+  q · #{n < b^k : W_k(n) is not good} ≤ b^k · C(k, m),  C(k, m) = 4k² − 3k + 2 + (4k + 1)·m.
+
+*Proof.* Three elementary facts.
+(F1) For integers c, μ, d the number of z ∈ [0, b) with c + μz ≡ d (mod b) is 0 or gcd(μ, b).
+(F2) For p odd, e ≥ 1 and a unit w mod p^e, the congruence y² ≡ w (mod p^e) has at most 2 solutions and
+y³ ≡ w (mod p^e) at most 3: the unit group mod p^e is cyclic, and in a cyclic group of order N the equation
+y^r = w has 0 or gcd(r, N) solutions.
+(F3) From j − 1 < a/3: 3(j − 1) ≤ a − 1, hence 2(j − 1) ≤ a − 1 and p^(j−1) ≤ p^(2j−2) ≤ p^(a−j) = b/q.
+
+Call x₀ ∈ [0, b) *regular* if p^j ∤ x₀, p^j ∤ x₀ − 1, p^j ∤ 3x₀ − 2. Each of the three conditions excludes at
+most one residue class mod p^j (the third: exactly one for p ≠ 3, none for p = 3 because 3x₀ − 2 ≡ 1 (mod 3)),
+i.e. at most p^(a−j) = b/q values. So at most 3b/q values of x₀ are irregular. A regular x₀ has x₀ ∉ {0, 1} and
+v_p(x₀), v_p(x₀ − 1), v_p(3x₀ − 2) ≤ j − 1.
+
+*First digit (k = 1).* Here n = x₀ and W_1 = (x₀² mod b, x₀³ mod b). Let x₀ be regular.
+(i) x₀² ≢ x₀³ (mod b): at most one of v_p(x₀), v_p(x₀ − 1) is positive, so v_p(x₀²(x₀ − 1)) ≤ 2(j − 1) < a.
+(ii) For d ∈ [0, b) the number of regular x₀ with x₀² ≡ d (mod b) is at most 2p^(j−1): put e = v_p(x₀) ≤ j − 1;
+as 2e < a the congruence forces v_p(d) = 2e, so e is determined by d; write x₀ = p^e·y, d = p^(2e)·d′ with
+p ∤ y, p ∤ d′; then y² ≡ d′ (mod p^(a−2e)), so y takes at most 2 values mod p^(a−2e) (F2), and y < p^(a−e)
+leaves at most 2p^e ≤ 2p^(j−1) values of y, hence of x₀.
+(iii) For d ∈ [0, b) the number of regular x₀ with x₀³ ≡ d (mod b) is at most 3p^(2j−2): the same with 3e < a,
+v_p(d) = 3e, y³ ≡ d′ (mod p^(a−3e)), at most 3 values mod p^(a−3e), at most 3p^(2e) values of y < p^(a−e).
+Hence, by (F3), the number of x₀ ∈ [0, b) that are irregular or have W_1(x₀) not good is at most
+3b/q + m·(2p^(j−1) + 3p^(2j−2)) ≤ (b/q)·(3 + 5m).
+
+*One more digit.* Let k ≥ 1, x < b^k with x₀ := x mod b regular and W_k(x) good, and n = x + b^k·z with
+z ∈ [0, b). Then n² ≡ x² and n³ ≡ x³ (mod b^k), so the digits below k are those of x; and
+⌊n²/b^k⌋ = ⌊x²/b^k⌋ + 2xz + b^k z², ⌊n³/b^k⌋ = ⌊x³/b^k⌋ + 3x²z + 3x b^k z² + b^(2k) z³, so
+d_k(n²) ≡ c₂ + 2x₀z and d_k(n³) ≡ c₃ + 3x₀²z (mod b), with c₂, c₃ depending on x only.
+Let D be the set of entries of W_k(x) together with F: |D| ≤ 2k + m. W_(k+1)(n) fails to be good exactly when
+d_k(n²) ∈ D, or d_k(n³) ∈ D, or d_k(n²) = d_k(n³). By (F1) the numbers of such z are at most
+|D|·gcd(2x₀, b) ≤ |D|·p^(j−1); |D|·gcd(3x₀², b) ≤ |D|·3p^(2j−2) (the factor 3 only for p = 3); and
+gcd(x₀(2 − 3x₀), b) ≤ p^(j−1) (v_p(x₀) and v_p(3x₀ − 2) are not both positive, since p ∤ 2). By (F3) the total
+is at most (b/q)·(4|D| + 1) ≤ (b/q)·(8k + 1 + 4m).
+
+*Induction.* Let f_k be the number of n < b^k with n mod b irregular or W_k(n) not good. Then
+f_1 ≤ (b/q)(3 + 5m) and f_(k+1) ≤ b·f_k + b^k·(b/q)(8k + 1 + 4m) (each n < b^(k+1) is x + b^k z in one way; if x
+is counted by f_k all b values of z are allowed for; otherwise the last paragraph applies). Hence
+q·f_k ≤ b^k·[3 + 5m + Σ_{i=1}^{k−1} (8i + 1 + 4m)] = b^k·C(k, m). ∎
+
+**Relation to the package's statement [L].** `low_failures` is: 2^⌊s/3⌋·failures ≤ b^k·startCost(k, m) with
+startCost(k, m) = 2k² + k + (2k + 3)m. With s := ⌊log₂ b⌋ one has 2^⌊s/3⌋ ≤ b^(1/3) ≤ q and
+C(k, m) ≤ 2·startCost(k, m) (the difference is 5k − 2 + 5m ≥ 0), so for b ∈ 𝒪:
+2^⌊s/3⌋·failures ≤ 2·b^k·startCost(k, m). The consumers `LowInit.mean_start` (bound 3·startCost/2^⌊s/3⌋, now with
+6) and `inventory_start` (hypothesis 1000·(2T + 10)² ≤ 2^⌊s/3⌋, now with 2000) change by this factor 2 only [J:
+read, not re-derived line by line]. p = 3 enters Lemma 2.7 at two places only (marked). The regenerated layer
+has a second copy of the block argument with a reserved set Z and a scale q with q⁶ ∣ b (`AuxInclusion` :
+`unitsZ`, `baseZ`, `prefixZ`, `stepZ`, `lowZ`, `budgetZ`); I did not analyse whether the archive reaches it (§3).
+
+### 2.7 Scales that are powers of p (replaces kind c2: `Dyadic`, `dyadic_split`, `dyadic_three`, `drop_shift`, …)
+
+**Lemma 2.8 [P].** Let p be a prime (any prime, 3 included). Call a positive integer a *p-scale* if it is a
+power of p.
+(a) Products and powers of p-scales are p-scales; if P ≤ Q are p-scales then P ∣ Q; any two p-scales are
+    comparable by divisibility; a divisor of a p-scale is a p-scale. (`Dyadic.mul`, `.pow`, `.pos`, `.dvd`,
+    `.comparable`; `Nat.dvd_prime_pow` in `ratiosAH`, `loss_dichotomy`.)
+(b) If p^(α+γ) ∣ xy (x, y integers) then p^α ∣ x or p^γ ∣ y. (`dyadic_split`)
+(c) If q is a p-scale, q ∤ x, q ∤ y, q³ ∣ B and B ∣ xyz, then q ∣ z. (`dyadic_three`)
+(d) If M, R are p-scales, R ∤ u and M ∣ a·u, then M ∣ a·R. (`drop_shift`)
+(e) If M, R are p-scales and A ≥ 1, then R·gcd(M, A) ≤ M or M ∣ A·R. (`loss_dichotomy`)
+(f) If W, T are p-scales, A·T ∣ W, A ∤ a, 0 < m < T, then W ∤ a·m. (`no_smallAC`)
+(g) If T is a p-scale, 0 < q ≤ R < T and a ≥ 0, then the reduced denominator r of T·a/q is coprime to p (hence
+    to every power of p). (`AuxSquare.cancel_two`: the fraction T·a/q is a frequency with denominator coprime to b)
+(h) If R = p^e ≥ 4 is a p-scale, R ∤ m, R ∤ d, R^15 ∣ G, 0 < j ≤ R², 0 < q ≤ R², then G ∤ q·3j·m·d.
+    (`Retained.no_small`)
+
+*Proof.* Write v = v_p. (a) is clear. (b) If v(x) < α and v(y) < γ then v(xy) ≤ α + γ − 2 < α + γ (and x, y ≠ 0).
+(c) With q = p^i: v(x), v(y) ≤ i − 1 and v(xyz) ≥ 3i give v(z) ≥ i + 2 (if z = 0 the claim is trivial).
+(d) u ≠ 0 and v(u) ≤ v(R) − 1; v(a) + v(u) ≥ v(M) gives v(a) + v(R) ≥ v(M) + 1 (a = 0 trivial).
+(e) g = gcd(M, A) and M/g are p-scales by (a); if R ≤ M/g then R·g ≤ M; otherwise M/g ∣ R by (a) and
+M = g·(M/g) ∣ A·R. (f) A divides W, so A is a p-scale and v(A) + v(T) ≤ v(W); v(a) ≤ v(A) − 1 and
+v(m) ≤ v(T) − 1 (0 < m < T) give v(am) ≤ v(W) − 2. (g) Let g = gcd(T·a, q), so the reduced fraction is
+(T·a/g)/(q/g). g ≤ q < T gives v(g) < v(T) (a p-scale T ∣ g would force g ≥ T), so p ∣ T·a/g, and the reduced
+denominator q/g is coprime to the reduced numerator, hence p ∤ q/g. (h) By (c) with scale R⁵ (R⁵ ∤ m, R⁵ ∤ d,
+(R⁵)³ ∣ G): G ∣ m·d·(3qj) would give R⁵ ∣ 3qj, so R⁵ ≤ 3qj ≤ 3R⁴, contradicting R ≥ 4. ∎
+
+All the scales the package feeds into the regenerated dense layer are powers of b (`AuxSelection.baseAI` builds
+`BaseAG (b^g) (b^(L − 43g)) (b^q) (b^(L − g − q))`) [L], hence p-scales for b = p^a.
+
+### 2.8 Roots of 2ux + 3vx² modulo p^t (replaces kind c3 in the low transfer: `mode_block`, `primitive_modes`, `mode_reduction`, `active_count`)
+
+**Lemma 2.9 [P].** Let p be an odd prime, t ≥ 1, and u, v integers not both divisible by p. Let N be the number
+of x mod p^t with 2ux + 3vx² ≡ 0 (mod p^t). Then N ≤ 2p^⌊t/2⌋ if p ≥ 5, and N ≤ 6·3^⌊(t−1)/2⌋ if p = 3.
+In both cases N/p^t ≤ √12 · p^(−t/2).
+
+*Proof.* The polynomial is x·(2u + 3vx).
+p ≥ 5, p ∣ v: then p ∤ u and 2u + 3vx is a unit for every x, so the roots are x ≡ 0: N = 1.
+p ≥ 5, p ∤ v: 3v is a unit; with c ≡ −2u·(3v)^(−1) the congruence is x(x − c) ≡ 0 (mod p^t), i.e.
+min(t, v_p(x)) + min(t, v_p(x − c)) ≥ t for representatives, so p^⌈t/2⌉ divides x or x − c: at most
+2·p^(t−⌈t/2⌉) = 2p^⌊t/2⌋ residues.
+p = 3, 3 ∤ u: 2u + 3vx is a unit: N = 1.
+p = 3, 3 ∣ u: then 3 ∤ v; with u = 3u′ the polynomial is 3x(2u′ + vx), and the condition is
+x(2u′ + vx) ≡ 0 (mod 3^(t−1)), which depends on x mod 3^(t−1) only. By the previous case with modulus 3^(t−1)
+(v a unit) it has at most 2·3^⌊(t−1)/2⌋ solutions mod 3^(t−1) if t ≥ 2, and 1 solution mod 1 if t = 1; each lifts
+to 3 residues mod 3^t: N ≤ 6·3^⌊(t−1)/2⌋.
+Finally 2p^⌊t/2⌋ ≤ 2p^(t/2) and 6·3^((t−1)/2) = √12·3^(t/2). ∎
+
+**Corollary 2.9′ [P] (the form of `active_count`).** Let p be an odd prime, B = p^e, K = p^κ, and X ≥ 1 real
+with X² ≤ K. If u, v are integers with NOT (B ∣ uK and B ∣ vK), then
+X · #{x ∈ [0, B) : B ∣ 2ux + 3vx²} ≤ 2B.
+
+*Proof.* Let w = min(v_p(u), v_p(v)); the hypothesis says w + κ < e. Put u = p^w r, v = p^w s (r, s not both
+divisible by p) and t = e − w ≥ κ + 1. Then B ∣ 2ux + 3vx² iff p^t ∣ 2rx + 3sx², a condition on x mod p^t, so the
+count is p^(e−t)·N ≤ B·√12·p^(−t/2) ≤ B·√12·p^(−1/2)·K^(−1/2) ≤ 2B/X, because √12/√p ≤ 2 for p ≥ 3. ∎
+
+The package's `active_count` is: `2a + 1 ≤ k` and NOT (2^e ∣ u·2^k and 2^e ∣ v·2^k) imply
+2^a·#{x < 2^e : 2^e ∣ 2ux + 3vx²} ≤ 2·2^e [L], i.e. the same with X = 2^a, K = 2^k and the hypothesis 2X² ≤ K. In
+`LowMix.block_mix` it is used with X = b^u, K a power of b [L]; for b = p^a these are p-scales and X² ≤ K is
+implied by the package's exponent condition. The consumers of `active_count` inside `LowFourier`
+(`mode_energy`, `low_grid_mixing`, `uniform_energy`, `actual_mixing`, `weighted_mixing`, `reduced_low_mixing`,
+`dyadic_transfer_bound`, `low_pair_bound`) are stated with moduli `2^e`, `2^k`; the rest of that module (Parseval
+on (ℤ/B)², the line projection, the quadratic and linear exponential sums, the gcd sums, the Fejér majorants) is
+stated for general moduli B, P [L, by the statements; proofs not read]. The outside paper states the bound in
+this form (root count ≤ √(12/q), `Z3/READING-PAPER.md` §3: verified by hand there, with equality at p = 3).
+
+### 2.9 Sizes: `s` as a ruler (kind c1) [J]
+
+For b = p^a the pair (2, s) of the package splits into two roles.
+(c1a) As an exact identity, b = 2^s becomes b = p^a: every rewriting `b^k = 2^(s·k)` that instantiates a lemma
+about a modulus or scale 2^e becomes b^k = p^(a·k) and instantiates the same lemma about p^e. Nothing is lost.
+(c1b) As a size, s = log₂ b must be replaced by log₂ b itself (a may be 1): thresholds `K ≤ s` become b ≥ 2^K;
+`s < b` becomes log₂ b < b; `priceAL s`, `energyLimitZ s`, `24·d ≤ s·(L − d − 2)` become the same expressions in
+⌈log₂ b⌉ or ⌊log₂ b⌋ (`Tariff.boundAL` already needs only `b ≤ 2^s` [L]); and the integers `2^(s/3)`,
+`2^(s·h/6)` that the package uses as stand-ins for b^(1/3), b^(h/6) (exact up to a factor 2 for b = 2^s) must
+be replaced by ⌊b^(1/3)⌋, ⌊b^(h/6)⌋, because p^⌊a/3⌋ and p^⌊a·h/6⌋ can be smaller than b^(1/3), b^(h/6) by a
+factor up to p (unbounded). Where such a stand-in is used only as a size (`LowBand`: the population of a band,
+`block_size`, `root_cap`, `span_bounds`) this costs constants; where its divisibility is used (kind c4) a new
+argument is needed (§2.6). The number of divisors of p^e is e + 1 for every p (kind c5), and
+τ(b^r) = a·r + 1 ≤ r·log₂ b + 1.
+[J] I see no place of kind c1b or c5 where more than a size is needed, but I have NOT re-derived the estimates
+that use them: this is the largest unverified part of the odd case (§4, item M2).
+
+### 2.10 The net of dual functions (replaces `Circle.dual_cover`, leaf A11): no condition on b at all
+
+The package partitions ℤ/b into blocks of one fixed size D = 2^k dividing b [L]. For b = p^a no fixed D > 1
+divides all large b. The construction below uses blocks of sizes between D and 2D − 1 and works for every b.
+
+Notation. G = ℤ/b. For j ≥ 0, h ∈ G^j and ω ⊆ {1, …, j}: x_ω = x + Σ_{i∈ω} h_i. For f : G → ℂ let f^ω = f if |ω|
+is even and its complex conjugate if |ω| is odd, and
+𝒟_j f(x) = 𝔼_{h∈G^j} ∏_{∅≠ω⊆{1..j}} f^ω(x_ω) (the package's `Dual.dual j f`).
+
+**Lemma 2.10 [P].** For every t ∈ ℕ, δ > 0, ε > 0 there is N such that for every integer b ≥ N there is a finite
+set 𝒜 of functions ℤ/b → ℂ with: 0 ∈ 𝒜; |u(x)| ≤ 1 for all u ∈ 𝒜, x; log |𝒜| ≤ εb; and for every j ≤ t and every
+f : ℤ/b → ℂ with |f| ≤ 1 there is u ∈ 𝒜 with Σ_x |𝒟_j f(x) − u(x)| ≤ δb.
+(This is `Cover 𝒜 t δ ∧ log 𝒜.card ≤ ε·b` of the package, for all large b.)
+
+*Proof.* Fix η = δ/(2·2^t) and a finite η-net Q of the closed unit disc with Q inside the disc. Fix an integer
+D ≥ 1 with 2^t·log(2D·|Q|) ≤ (ε/2)·D, and let N be so large that N ≥ D, log(t + 2) ≤ (ε/2)·N and
+(2·(2D)^(2^t))² ≤ N·η². Let b ≥ N. Cut {0, …, b − 1} into ⌊b/D⌋ intervals ("blocks"), all of length D except
+the last, of length D + (b mod D); every block has size ≤ S := 2D − 1, and there are at most b/D blocks.
+
+A *code* c assigns to every block β a point a(β) ∈ β and a value q(β) ∈ Q; its function is
+c(y) = |β|·q(β) if y = a(β) (β the block of y), and 0 otherwise. So |c(y)| ≤ S, and there are at most
+(S·|Q|)^(b/D) codes.
+
+Step 1 (one column as a matrix). Let s be a set of non-empty subsets of {1..j}, ω₀ ∈ s, and g_ω : G → ℂ (ω ∈ s)
+with |g_ω| ≤ K for ω ≠ ω₀, K ≥ 1. Put Φ(g)(x) = 𝔼_h ∏_{ω∈s} g_ω(x_ω). Then Φ(g)(x) = Σ_y M(x, y)·g_{ω₀}(y) with
+M(x, y) = b^(−j)·Σ_{h : x_{ω₀} = y} ∏_{ω∈s, ω≠ω₀} g_ω(x_ω), which does not depend on g_{ω₀}, and
+|M(x, y)| ≤ K^(|s|−1)/b, because for non-empty ω₀ exactly b^(j−1) of the h ∈ G^j have x + Σ_{i∈ω₀} h_i = y.
+
+Step 2 (rounding one column). Let M : G × G → ℂ with |M(x, y)| ≤ C/b and g : G → Q. Then there is a code c with
+q(β) = g(a(β)) and Σ_x |Σ_y M(x, y)g(y) − Σ_y M(x, y)c(y)| ≤ 2SC·√b.
+Indeed, for a block β and a ∈ β let E_β(a) ∈ ℂ^G be the vector x ↦ Σ_{y∈β} M(x, y)g(y) − |β|·M(x, a)g(a). Then
+Σ_{a∈β} E_β(a) = 0, and ‖E_β(a)‖₂ ≤ 2|β|·√b·(C/b) ≤ 2SC/√b (each of the 2|β| terms has sup norm ≤ C/b). Go
+through the blocks in order with a running sum T (initially 0): since the E_β(a), a ∈ β, sum to zero, some a
+has Re⟨T, E_β(a)⟩ ≤ 0; choose it; then ‖T + E_β(a)‖₂² ≤ ‖T‖₂² + ‖E_β(a)‖₂². After all (at most b) blocks
+‖T‖₂² ≤ b·(2SC)²/b = (2SC)², and T(x) is exactly the difference in the claim, so by Cauchy–Schwarz
+Σ_x |T(x)| ≤ √b·‖T‖₂ ≤ 2SC·√b.
+
+Step 3 (all columns). Let j ≤ t, |f| ≤ 1, and s the set of the m ≤ 2^t − 1 non-empty subsets of {1..j}. For every
+ω ∈ s choose g_ω : G → Q with |g_ω(y) − f^ω(y)| ≤ η. Replacing the factors one at a time (all of modulus ≤ 1)
+gives Σ_x |𝒟_j f(x) − Φ(g)(x)| ≤ m·η·b. Now replace the columns g_ω by code functions c_ω one at a time: when
+column ω₀ is replaced, the other columns are bounded by K = S (the replaced ones) or 1, so by Steps 1 and 2 with
+C = S^(m−1) the function Φ changes in ℓ¹ by at most 2S^m·√b ≤ η·b, the last because (2S^m)² ≤ (2(2D)^(2^t))² ≤
+bη². After m replacements: Σ_x |𝒟_j f(x) − Φ(c)(x)| ≤ 2mηb ≤ δb. Finally let u(x) be Φ(c)(x) moved radially into
+the closed unit disc; since |𝒟_j f(x)| ≤ 1 this does not increase the distance. (For j = 0, 𝒟_0 f = 1 = Φ of the
+empty product.)
+
+Step 4 (the net). Let 𝒜 consist of 0 and of all such u, for j ≤ t and all families of codes (c_ω)_{ω∈s}. Then
+|𝒜| ≤ 1 + (t + 1)·(S|Q|)^((b/D)·2^t) ≤ (t + 2)·(2D|Q|)^((b/D)·2^t), so
+log |𝒜| ≤ log(t + 2) + (b/D)·2^t·log(2D|Q|) ≤ (ε/2)b + (ε/2)b. ∎
+
+Compared with the package (`IntegralSparse.sparse_matrix`, `IntegralMatrix.entry_bound`, `cube_col`,
+`IntegralCompress.compress_cube`, `IntegralNet.net_covers`, `IntegralEntropy.allNet_cover`, `allNet_entropy`)
+[L]: the same four steps; the only change is that a block's survivor is weighted by the block's own size (the
+package: by the common size |J|) and that the bound |J| is replaced by S = 2D − 1. The modules after the net
+(`IntegralProducts`, `IntegralFunctional`, `Contour`, `Dual`, `Energy`) take the cover as a hypothesis and name
+neither the family nor evenness (§1.3, §1.4) [L].

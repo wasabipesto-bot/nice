@@ -5,6 +5,50 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## TB.11 The product bound of Conjecture T for bases b = 2q at EVERY depth, for every prime q ≥ 47 (ours; a written proof with two computed parts; refereed once, the referee's own rigorous computation included; not in Lean) (2026-12-24 03:58–05:27 UTC, referee 05:04–05:20 UTC, repairs 05:27:34 UTC; `W3/P1T-MIDDLE.md`, `W3/pt/`, `W3/REFEREE-P1T-MIDDLE.md`, `W3/pt-ref/` (programs `rt.c`, `acc.py`, `t2.py`, `rta.py`, `misc.py`, `samp.py` and outputs))
+
+- **Theorem 1** (the referee: "proved as stated, the computed part now being rigorous"): T_k(2q) ≤ T_1(2q)·∏_(1≤i<k)(2q − 2i) for every
+  prime q ≥ 47 and every k ≥ 1. "First error or gap. In the proofs (§§2-5): none found."
+- **What each part rests on** (the referee's table): k ≤ 5, q ≥ 79: the record, written proofs each refereed once (levels 1, 2, 4:
+  TB.4; level 3: TB.5); k ≤ 5, 47 ≤ q ≤ 73: the record, proofs for levels 1, 2, 4 and the exact count for level 3 (two independent
+  counts in the record); 6 ≤ k ≤ q, the structure (4.1) for every q: proof by hand, re-derived by the referee, tested on exact
+  counts; 6 ≤ k ≤ q, q ≥ 1000: proof by hand (§4.3), the constant C = 290.5737… from a convergent sum, enclosed rigorously by the
+  referee (C = 290.573708798930871093138663507…, tail below 2.1·10⁻¹¹²); 6 ≤ k ≤ q, 47 ≤ q ≤ 997 (the 154 primes): "exact
+  computation of a finite explicit inequality" (4.1), evaluated by the referee in rigorous arithmetic two ways (enclosures of width
+  < 10⁻¹¹⁵ and exact α + β·π), the author's floating point a cross-check; least margin 0.031968334683175904… at q = 61, k = 7, next
+  0.141189568… at q = 73, k = 6; k > q trivial (T_k = 0). So **two computed parts**: the inequality (4.1) for 47 ≤ q ≤ 997, and
+  the record's exact count for level 3 under the depths k = 4, 5 at the seven primes 47, 53, 59, 61, 67, 71, 73. (4.1) fails to close
+  at exactly q = 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43.
+- **The supporting statements, the referee's verdicts:** (1.1) transitions of the valuation classes, (2.1) and the three bounds for
+  ρ, Lemma P (read "1 ≤ i ≤ q"), Lemma P′ (κ and the case of one odd letter), Lemma A (groups of four; the hypothesis i ≥ 5 is
+  needed and real), Lemma S (a), (b), (c), Lemma U, the accounting (4.1)–(4.4) (with the line ρ ≥ 1 added), Proposition E,
+  §4.3: each **proved as stated**. Theorem 2 (the criterion (5.1) ⇒ level i): proved as stated; its computed ranges for q ≤ 2000
+  correct as stated; at the large primes correct after the repair R1; its "[J] for every large q" a judgement, correctly labelled.
+- **Theorem 2's computed ranges** (the per-level form, as repaired): (5.1) holds for every prime 251 ≤ q ≤ 2000 at every level
+  19 ≤ i ≤ 0.328q; for 500 ≤ q ≤ 2000 at 17 ≤ i ≤ 0.359q; for 1000 ≤ q ≤ 2000 at 17 ≤ i ≤ 0.375q; at q = 24847, 24851, 24859 at
+  17 ≤ i ≤ 9679, 9681, 9683; at q = 100003 at 17 ≤ i ≤ 39009; with the record's levels i ≤ 16 for q ≥ 24832 this gives every level
+  1 ≤ i ≤ 9679, 9681, 9683 at q = 24847, 24851, 24859 and every level 1 ≤ i ≤ 39009 at q = 100003 [computed]. The judgement for large
+  q: the range tends to a₀·q, a₀ = 0.3902… (the root of the report's equation; corrected by the director from 0.3899…).
+- **The one defect, repaired:** R1, the computed ranges of Theorem 2 at the large primes were quoted with rounded ratios (0.390,
+  0.387) as bounds; the exact last levels are in the referee's table (e.g. q = 24847: 17..9679, 0.38954q; q = 100003: 17..39009,
+  0.39008q). It does not touch Theorem 1. Notes N1–N5 applied.
+- **Independent exact trees** (the referee's `rt.c`, direct products, no digit formula): b = 10, 14, 22 full; b = 26 to depth 8 with
+  T₉(26) = 1,658,857,420 (new); b = 34 to T₆; equal to the author's values and the record; Theorem 1's inequality holds at every k
+  counted, and every single level T_{i+1} ≤ (b − 2i)T_i as well. The lemmas tested exactly at q = 5, 7, 11, 13, 17 and by sampling
+  at q = 47, 61, 73, 1009: 0 failures.
+- **Not covered** (the referee's list): "the step from nice numbers to the tree; the proofs of the record's level 3 (for q ≥ 79) and
+  of ALL Theorem H (read as statements with their referees' verdicts, not re-refereed); the author's `ptree.c`, `analyze.py`,
+  `e2e.py` (not read; my numbers were compared with his outputs as quoted in the text); HIGH and P1C beyond their role as context;
+  the judgements and leads of §7 and §8; the '[J] for every large q' of Theorem 2 (no proof exists; I checked the exponent identity
+  only); the tree at b = 26 beyond T₉; any exhaustive tree test at a prime q ≥ 47 (not feasible at full depth; the lemmas were tested
+  exhaustively at q = 5, 7, 11, 13, 17 and by sampling at q = 47, 61, 73, 1009)."
+- **Open:** the product bound at q = 13, 17, 19, 23, 29, 31, 37, 41, 43 for depths 6 to q (q = 5, 7, 11 hold at every depth by exact
+  count); the per-level form (Conjecture T itself) above the computed ranges; composite bases other than 2q.
+- **How it sits in the record:** it completes the product bound for 2q that TB.4 to TB.8 gave for k ≤ 9 (q ≥ 521) and up to
+  k ≈ √(q/96): for q ≥ 47 at every depth. It does not prove the per-level statement: level 5 itself, T₆ ≤ (b − 10)·T₅, rests for
+  41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
+  open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
+
 ## Z12.1 Conjectures 1 and 2 settled elsewhere: an outside Lean proof of conjecture 1 and, from it, the refutation of conjecture 2 as posed; accepted by the conjectures' author; NOT YET READ OR AUDITED HERE (outside work; 2026-12-23 submission, accepted by 2026-12-24 about 04:11 UTC; recorded 2026-12-24 04:21 UTC; sources: the conjectures' author's repository `danstoyell/nice_numbers_research` at commit `df752abec56968393ce0c07ad56ade17a4b13774`: `conjectures/README.md`, `conjectures/submissions/1-perfperfperf/README.md`, `conjectures/submissions/1-perfperfperf/corollaries/README.md`)
 
 - **This is not our result.** On 2026-12-23 the user perfperfperf submitted a Lean 4 package claiming conjecture 1:
@@ -163,11 +207,12 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   data beyond the per-base maxima.
 - **Conjectures 1, 2 and 4: nothing moves.**
 
-## TB.10 Conjecture T for b = 2q at level 5: the gap narrowed by exact counts at q = 41, 43, 47, 53, 59, 61 (ours; COMPUTED by one program, one run per base, on one machine; no proof; not refereed) (2026-12-23 18:45 to 2026-12-24 00:35 UTC, collected 02:41 UTC; `W2/p1t-even/gap/` (`out_<q>.txt`, `progress_A.txt`, `progress_B.txt`), `W2/p1t-even/RUNNING.md`, driver `W2/p1t-even/run_gap.sh`; the program `W2/p1t5-ref/tree5.c`, mode F, K = 6)
+## TB.10 Conjecture T for b = 2q at level 5: the gap narrowed by exact counts at q = 41, 43, 47, 53, 59, 61, 67 (ours; COMPUTED by one program, one run per base; no proof; not refereed) (2026-12-23 18:45 to 2026-12-24 04:50 UTC, collected 02:41 and after 04:50 UTC; `W2/p1t-even/gap/` (`out_<q>.txt`, `progress_A.txt`, `progress_B.txt`, `progress_M.txt`), `W2/p1t-even/RUNNING.md`, drivers `W2/p1t-even/run_gap.sh`, `run_gap_m4.sh`; the program `W2/p1t5-ref/tree5.c`, mode F, K = 6)
 
-- **The program** is the level-5 referee's counter of TB.6 (the one that served there as the independent recount), run on eventeo
-  once per base; nobody has recounted these bases. Level 5 holds at q iff exc5 = (b − 10)·T₅ − T₆ > 0.
-- **The six lines** (as printed, without the family-check tail; each output ends `DONE rc=0`):
+- **The program** is the level-5 referee's counter of TB.6 (the one that served there as the independent recount), run once per base:
+  q = 41 to 61 on eventeo; q = 67 on the M4 (its first run on eventeo was lost in the power interruption of 02:14 UTC and restarted
+  there; it ended 04:50:52 UTC). Nobody has recounted these bases. Level 5 holds at q iff exc5 = (b − 10)·T₅ − T₆ > 0.
+- **The seven lines** (as printed, without the family-check tail; each output ends `DONE rc=0`):
   - q = 41 (b = 82): T1=78 T2=6039 T3=442445 T4=30757917 T5=2026276556 T6=126320968039, exc5=19570943993; failclassfam=0 failviol=0
     min(Phi-(q-4E-3))=0.
   - q = 43 (b = 86): T1=82 T2=6638 T3=512855 T4=37687879 T5=2632034462 T6=174449027502, exc5=25585591610; failclassfam=46972
@@ -180,14 +225,18 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
     failviol=0 min(Phi-(q-4E-3))=0.
   - q = 61 (b = 122): T1=118 T2=13840 T3=1566555 T4=171295232 T5=18087078436 T6=1843103823981, exc5=182648960851;
     failclassfam=354894 failviol=0 min(Phi-(q-4E-3))=32.
-- **exc5 > 0 at all six**, so level 5 holds at q = 41, 43, 47, 53, 59, 61 (computed). The other family checks printed (twocapviol,
+  - q = 67 (b = 134): T1=130 T2=16786 T3=2101050 T4=254885338 T5=29958567658 T6=3409911718437, exc5=304950671155;
+    failclassfam=184342 failviol=0 min(Phi-(q-4E-3))=36.
+- **exc5 > 0 at all seven**, so level 5 holds at q = 41, 43, 47, 53, 59, 61, 67 (computed). The other family checks printed (twocapviol,
   s1viol, Lbviol, Nviol, capviol, PhiltF) are 0 at every base.
 - **The columns failclassfam, failviol, min(Phi-(q-4E-3))**, in the program's own comment: they concern "the four failing classes of
   Step 6 at i = 5: d = 3, (w,y) in {(3,1),(4,0),(4,1),(5,0)}, bad family o = 4 or 6"; failclassfam counts the families in those
-  classes, failviol counts those with Φ/2 < q − 4E − 3, and the last column is the least Φ/2 − (q − 4E − 3) among them. At q = 43
-  and 61 such families occur (46,972 and 354,894) with failviol = 0; elsewhere none occur.
-- **OPEN at level 5 after this:** the primes q = 67 (its count was lost in a power interruption at 02:14 UTC and was restarted; no
-  outcome is recorded) and 71 ≤ q ≤ 139 (not started; the estimate in `RUNNING.md`: about 1,200 M4 core-hours).
+  classes, failviol counts those with Φ/2 < q − 4E − 3, and the last column is the least Φ/2 − (q − 4E − 3) among them. At q = 43,
+  61 and 67 such families occur (46,972, 354,894 and 184,342) with failviol = 0; elsewhere none occur.
+- **Which evidence is which:** the per-level statement T₆ ≤ (b − 10)·T₅ at these seven primes rests on these counts alone. TB.11 (a
+  written proof with two computed parts, refereed once) gives for every prime q ≥ 47 the product bound at every depth, which at depth 6
+  is T₆ ≤ T₁·∏_(1≤i<6)(b − 2i): a consequence of level 5 with levels 1 to 4, not level 5 itself.
+- **OPEN at level 5 after this:** the primes 71 ≤ q ≤ 139 (not started; the estimate in `RUNNING.md`: about 1,200 M4 core-hours).
 
 ## BX.9 No further congruence for every admissible base from 810 to 3,201: certificates for all root classes, verified by an independent program (ours; computation alone for 810 to 1,321; the proved template part (Proposition 5(a′), refereed) plus a computed check for 1,322 to 3,201; the certificates checked by the referee's own verifier; not in Lean) (2026-12-23 runs 18:14–18:36 UTC, verification 21:05–21:52 UTC; the report `W2/P6-TEMPLATES.md` §7b; the referee's report on §7b and §7c, section "Part A: verification" (not published yet: the report also holds a section on Part B, whose runs are not finished; the Part A section is quoted here); certificates `W2/p6b/cert_810_3201_a.txt` (1,179,376 bytes, sha256 48bf805cb67667b8d3bda8827f4c67dac2a250478e7c020c83630e7461263d12) and `cert_810_3201_b.txt` (6,285,512 bytes, over the 5 MB limit of the public copy and not published, sha256 50f4726b77c223ababc9b12bdd1c59457c133791abd13efc2b536791bdba4f20), their `.summary` files, the program `W2/p6b/parta.py`; the referee's verifier `W2/p6b-ref/ab/verify_a.py` with `common.py`, logs `W2/p6b-ref/ab/verA_a.log`, `verA_b.log`)
 
@@ -348,7 +397,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   3,344 at i = 11), grandparent LPs at i = 6, 10, 12 (672, 2,400, 1,824), the zero-pattern enumeration to i = 80: 0 failures. His tests
   share with the author's code the definitions of Lb and E.
 - **OPEN:** the levels between about √(q/96) and q − 1 (the tree has q − 1 levels; the method sets a slope of order q against
-  constants of order i² and stops near i ≈ √q: the last clause a judgement); level 5 at 41 ≤ q ≤ 139 [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61 by exact counts (TB.10, computed); open at q = 67 and 71 ≤ q ≤ 139.]; the gaps below the thresholds at
+  constants of order i² and stops near i ≈ √q: the last clause a judgement) [Superseded 2026-12-24 in part by TB.11: the product bound T_k(2q) ≤ T₁(2q)·∏(2q − 2i) holds at every depth for every prime q ≥ 47; the per-level form above √(q/96) stays open outside the computed ranges of TB.11's Theorem 2]; level 5 at 41 ≤ q ≤ 139 [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61, 67 by exact counts (TB.10, computed); open at 71 ≤ q ≤ 139; the product bound for 2q holds at every depth for every prime q ≥ 47 (TB.11).]; the gaps below the thresholds at
   each level; every level ≥ 5 for b = 2q²; every level of every other composite base that is not a prime power. Conjecture T stays
   open in general.
 - **Not checked by the referee:** the levels between √(q/96) and q/2 and above; the computed levels 10 and 12; the step from nice
@@ -399,7 +448,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   mathematical route: the same LPs, and a dual taken at the same large q₀. It checks the arithmetic and the certificates, not
   alternative formulations. The two codes share the definitions of Lb (L5 Step 2) and E (L3 Step 3); an error in those definitions
   would be common to both."
-- **OPEN:** level 5 at the primes 41 ≤ q ≤ 139 (a count for q = 41 to 67 is running on one program; nothing of it is recorded) [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61 by exact counts (TB.10, computed); open at q = 67 and 71 ≤ q ≤ 139.];
+- **OPEN:** level 5 at the primes 41 ≤ q ≤ 139 (a count for q = 41 to 67 is running on one program; nothing of it is recorded) [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61, 67 by exact counts (TB.10, computed); open at 71 ≤ q ≤ 139; the product bound for 2q holds at every depth for every prime q ≥ 47 (TB.11).];
   levels 6 and 8 below their thresholds; every even level ≥ 10 (a judgement that the structure continues); every level ≥ 5 for
   b = 2q²; every level of every other composite base that is not a prime power. Conjecture T stays open in general.
 - **Not checked by the referee:** the step from nice numbers to the tree; i ≥ 10; the gap batch; the code of `fam6.c` and
@@ -454,7 +503,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Level 5:** proved for q ≥ 251 (Theorem F); holds for 149 ≤ q < 251 by the referee's exact four-cap linear program (thresholds
   49, 143, 285 for i = 3, 5, 7; the referee's computation, confirmed at the three thresholds by an exact script of the author;
   NOT refereed as a proof); exact counts for 7 ≤ q ≤ 37 (the author's to 31, the referee's independent counter throughout and at
-  37); OPEN at the primes 41 ≤ q ≤ 139 (a count is running; no outcome is recorded). [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61 by exact counts (TB.10, computed); open at q = 67 and 71 ≤ q ≤ 139.]
+  37); OPEN at the primes 41 ≤ q ≤ 139 (a count is running; no outcome is recorded). [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61, 67 by exact counts (TB.10, computed); open at 71 ≤ q ≤ 139; the product bound for 2q holds at every depth for every prime q ≥ 47 (TB.11).]
 - **Recounts:** every count of the author reproduced by the referee's own counter; every family inequality checked on data at
   q = 7 to 37, no violation.
 - **OPEN:** every even level i ≥ 6 for 2q (the flip is missing at the members and at their parents; with the referee's four-cap

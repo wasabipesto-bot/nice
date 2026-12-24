@@ -4,23 +4,31 @@
 Labels: [P] proved here, [C] computed (program and range), [J] judgement, [L] a lead from elsewhere not re-proved,
 [T] taken from the refereed record (source named).
 Cites "P1T" = `W2/P1-CONJECTURE-T.md`, "ALL" = `W2/P1T-ALL-LEVELS.md`, "HIGH" = `W2/P1T-HIGH-LEVELS.md`,
-"P1C" = `W2/P1-COMPOSITE.md`. **Nothing here has been refereed: Theorem 1 is a claimed proof and needs an
-independent referee before it is recorded.***
+"P1C" = `W2/P1-COMPOSITE.md`. **Refereed once (`W3/REFEREE-P1T-MIDDLE.md`, files `W3/pt-ref/`): Theorem 1 proved
+as stated, no error or gap found in §§2-5; the referee's repair R1 and notes N1-N5 applied at 05:27:34 UTC, 2026-12-24
+(`date -u`).***
 
 ## State and next step
 
-(Kept current; a resumed agent continues from here.)
+(The current state only.)
 
-- 04:01 UTC: reading done (brief, IVORY-RULES, P1T, ALL, HIGH, P1C, both referee reports, TB.1/TB.2 entries).
-- 04:22 UTC: plan (potential function on the free-letter parities + class-1 groups).
-- 04:44:35 UTC: every lemma of §§2-3 tested on exact counts at b = 10, 14, 22 (all depths): 0 failures (§6).
-- 04:48:18 UTC: `thm1.py actual 7 1000`: the inequality of Theorem 1 holds at every prime 47 ≤ q < 1000, every k.
-- 04:50:03 UTC: `thm1.py level`: ranges of Theorem 2 computed (§5).
-- 04:50 UTC onwards: this report written (sections 0-9 are complete; the proofs are written out for a referee).
-- 04:54:18 UTC: the M4 run at b = 26 (depth 8) ended and was read: every test passes again (§6).
-- **Nothing is pending; nothing of this assignment runs anywhere.** Possible continuation for a later agent: the
-  lead of §8 (unit nodes) for the nine primes 13 ≤ q ≤ 43 that Theorem 1 does not reach; a referee for §§2-5.
-- **Slips against the rules:** (i) before the second of two short foreground runs on the M4 (04:23:46 UTC) the
+- **Refereed once:** `W3/REFEREE-P1T-MIDDLE.md` (independent referee, own programs in `W3/pt-ref/`). **Verdict:**
+  Theorem 1 is proved as stated, with no error or gap in §§2-5; its computed part for 47 ≤ q < 1000 is confirmed by
+  the referee's own rigorous evaluation (exact α + β·π arithmetic and enclosures; least margin 0.0319683… at
+  q = 61, k = 7); one defect, in the computed ranges of Theorem 2 (rounded figures quoted as bounds), and notes.
+- **Repairs applied at 05:27:34 UTC, 2026-12-24 (`date -u` in the same call), those the director listed and no other:**
+  (1) R1: §0 and §5 quote the exact last levels of the runs at the large primes and ratios rounded down (0.3869q
+  at 4999-5011, 0.3893q at 19997 and 20011, 0.3895q at 24847-24859), and the exact levels in place of "every level
+  1 ≤ i ≤ 0.39q"; the three other places that used "0.39q" for the end of the range (last paragraph of §5, §7, §8)
+  no longer quote a figure. (2) N2: the line ρ ≥ 1 in §4.1. (3) N3: Theorem 1 has two computed parts (§0, §4.2).
+  (4) N5, N1: h(9) = 212.13…, C = 290.5737… ≤ 290.574, Lemma P for 1 ≤ i ≤ q. (5) N4: the referee's rigorous
+  evaluation carries the part 47 ≤ q < 1000, the floating-point one here is a cross-check (§0, §4.4, §8, §9).
+- **Open:** the product bound at b = 2q for q ∈ {13, 17, 19, 23, 29, 31, 37, 41, 43}, depths 6 ≤ k ≤ q (§8).
+- **a₀ corrected by the director at 05:28 UTC (2026-12-24)** on the author's report: the root of the equation printed
+  in §0 is 0.3902… (0.390292 by bisection, the author's and the director's own; the first text had 0.3899…, a slip
+  of the author's in two [J] sentences, §0 and §5; the run at q = 100003 ends at 0.39007q, below the root).
+- Nothing is pending; nothing of this assignment runs anywhere.
+- **Slips against the rules (record of the work):** (i) before the second of two short foreground runs on the M4 (04:23:46 UTC) the
   busy count was not read again (it had been read, value 1, before the first at 04:23:30 UTC); both ran in the
   foreground with a timeout (4.9 s and 9.5 s) instead of detached. (ii) Some clock times in this file were typed
   from the `date -u` output of the call that produced the result, not written by the same call. (iii) On ivory,
@@ -29,7 +37,7 @@ independent referee before it is recorded.***
 
 ## Remote processes
 
-- M4 (`justin@mayalaran`, `~/claude/w3-pt/`): **PID 5214, started 04:48:50 UTC** (`date -u` in the same call; busy
+- M4 (`<M4>`, `~/claude/w3-pt/`): **PID 5214, started 04:48:50 UTC** (`date -u` in the same call; busy
   count 1 read in the call before): `nohup nice -n 19 ./ptree 26 8 1 > out_26_K8.txt` (exact tree at b = 26 to
   depth 8 with the group check; not resumable, short). At 04:50:11 UTC it was running (one look); **at 04:54:12 UTC
   `ps -p 5214` showed it ended** (output written 04:50 UTC, 528 lines, empty error file). Nothing of this
@@ -45,15 +53,19 @@ independent referee before it is recorded.***
 Setting: b = 2q, q ≥ 5 prime. T_k(b) = #{r mod b^k : the low k digits of r² and of r³ are 2k distinct values};
 T_1(2q) = 2q − 4; P_k := ∏_{1≤i<k}(2q − 2i).
 
-**Theorem 1 [P, with one computed part; unrefereed].** For every prime q ≥ 47 and every k ≥ 1,
+**Theorem 1 [P, with two computed parts; refereed once].** For every prime q ≥ 47 and every k ≥ 1,
 
   T_k(2q) ≤ T_1(2q) · ∏_{1≤i<k} (2q − 2i).
 
 That is the product bound of Conjecture T at EVERY depth, the middle and the top included. The proof is by hand
-for q ≥ 1000 (§4.3). For the 154 primes 47 ≤ q < 1000 the proof ends in the explicit inequality (4.1) between two
-finite sums, which was evaluated for each prime and each 6 ≤ k ≤ q in floating point [C] (`thm1.py actual`, least
-margin 0.032 at q = 61, next 0.141). For q = 5, 7, 11 the bound holds at every depth by exact counts [C] (§6).
-Open: q ∈ {13, 17, 19, 23, 29, 31, 37, 41, 43}, 6 ≤ k ≤ q.
+for q ≥ 1000 (§4.3). **Computed part one:** for the 154 primes 47 ≤ q < 1000 the proof ends in the explicit
+inequality (4.1) between two finite sums; the referee evaluated it rigorously for each prime and each 6 ≤ k ≤ q [C]
+(`W3/pt-ref/acc.py`: exact α + β·π arithmetic and enclosures; least margin 0.0319683… at q = 61, k = 7), and that
+evaluation carries this part; the floating-point evaluation here (`thm1.py actual`, least margin 0.032 at q = 61,
+next 0.141) is a cross-check. **Computed part two:** the depths k ≤ 5 are taken from the record (§4.2), and for
+the seven primes 47, 53, 59, 61, 67, 71, 73 the depths k = 4, 5 rest there on the record's exact count for level 3
+(the record's written proof of level 3 starts at q = 79). For q = 5, 7, 11 the bound holds at every depth by exact
+counts [C] (§6). Open: q ∈ {13, 17, 19, 23, 29, 31, 37, 41, 43}, 6 ≤ k ≤ q.
 
 **Proposition E [P] (every prime q ≥ 5, every k ≥ 6; no computation).** T_k(2q) ≤ (T_1 + Excess_k)·P_k with
 Excess_k of (4.2); Excess_k ≤ 582/q + 213/q + 10^(−59) for q ≥ 1000, and it vanishes for an even residue 2σ as
@@ -62,9 +74,11 @@ soon as ord_q(3σ) ≥ 2k − 2.
 **Theorem 2 [P] (criterion for one level) and [C] (its range).** Level i of Conjecture T,
 T_{i+1}(2q) ≤ (2q − 2i)·T_i(2q), holds whenever the explicit inequality (5.1) holds. Computed: (5.1) holds for every
 prime 251 ≤ q ≤ 2000 at every level 19 ≤ i ≤ 0.328q; for 500 ≤ q ≤ 2000 at every level 17 ≤ i ≤ 0.359q; for
-1000 ≤ q ≤ 2000 at 17 ≤ i ≤ 0.375q; at q = 24851 and q = 100003 at 17 ≤ i ≤ 0.390q. With ALL Theorem H (levels
-i ≤ 16 for q ≥ 24832) this gives, at the primes computed above 24832, every level 1 ≤ i ≤ 0.39q. [J] for every
-large q: the range is 17 ≤ i ≤ a·q with a → a₀ = 0.3899…, the root of ½(1−2a)ln(1−2a) − (1−a)ln(1−a) = (a/2)·ln 2.
+1000 ≤ q ≤ 2000 at 17 ≤ i ≤ 0.375q; at q = 24847, 24851, 24859 at the levels 17 ≤ i ≤ 9679, 9681, 9683
+(each last level is ≥ 0.3895q and < 0.39q); at q = 100003 at 17 ≤ i ≤ 39009 (≥ 0.39q). With ALL Theorem H (levels
+i ≤ 16 for q ≥ 24832) this gives every level 1 ≤ i ≤ 9679, 9681, 9683 at q = 24847, 24851, 24859 and every level
+1 ≤ i ≤ 39009 at q = 100003. [J] for every
+large q: the range is 17 ≤ i ≤ a·q with a → a₀ = 0.3902…, the root of ½(1−2a)ln(1−2a) − (1−a)ln(1−a) = (a/2)·ln 2.
 
 **The method in three sentences.** (1) An even node with f₀ free even and f₁ free odd letters has at most
 2·f_Π children, Π the parity of its next square digit and again of its next cube digit; a weight on the pair
@@ -115,7 +129,7 @@ G(f)² ≥ f/2 (trivial at f = 0); Γ(x+1)² ≤ Γ(x+½)Γ(x+3/2) = (x+½)·Γ(
 Hence **ρ(i) ≤ √((q+1)/(q−i)) and ρ(i) − 1 ≤ (i+1)/(2(q−i)) for i < q; ρ(i) ≤ ρ(q) = √π·G(q) ≤ √(π(q+1)/2)** for
 every i ≤ q (G(0) = 1/√π and G(f) ≥ √(f/2) > 1/√π for f ≥ 1).
 
-**Lemma P [P] (every even residue, special ones included).** For every even residue r₀, every i ≥ 1 and every
+**Lemma P [P] (every even residue, special ones included).** For every even residue r₀, every 1 ≤ i ≤ q and every
 class 1 ≤ m ≤ i:  |X_{i,m}(r₀)| ≤ 2^(−m′)·P_i·ρ(i), where m′ = m for m < i and m′ = i − 1 for the capped class m = i.
 
 *Proof.* Let v be an even node of depth j with state (f₀, f₁) and type (Π₂, Π₃).
@@ -220,6 +234,8 @@ children die. The later levels: Lemma 2. ∎ Let **n₁(q)** := number of such u
 Let 6 ≤ k ≤ q, M := ⌊(k − 3)/2⌋ ≥ 1. For an even residue r₀ (order d) put
  ρ_m(r₀) := 1 if d ≥ 2 and d ≥ 4m + 4, else ρ(2m + 3)  (1 ≤ m ≤ M);  ρ_res(r₀) := 1 if d ≥ 2 and d ≥ 2k − 2, else ρ(k);
  s_k(r₀) := ∏ (1 − 1/(b − 2j)) over the levels 5 ≤ j ≤ k − 1 that are good for r₀ (Lemma S (b)); s_k := 1 for d = 1.
+ρ(i) ≥ 1 for 0 ≤ i ≤ q: G(f)·G(f − 1) = f/2 (definition of G) and G(f)² ≥ f/2 by (2.1) give G(f) ≥ G(f − 1) for
+f ≥ 1, so G(q) ≥ G(q − i). (Used below: the class-1 step is (ρ₁ − 1)(1 − s_k) ≥ 0; and Excess_k ≥ 0.)
 
 - Unit residues: N_k(r₀) ≤ P_k (Lemma 2 at every level), and ≤ P_k(1 − 1/(q−1)) for n₁(q) of them (Lemma U).
 - Class 1 above r₀: |X_{5,1}(r₀)| ≤ ½P₅ρ₁(r₀) (Lemma P, or P′ with i = 5 when d ≥ 8); then Lemma S (a), (b) at the
@@ -255,7 +271,9 @@ for k ≥ k′, and
 
 ### 4.2 The depths outside 6 ≤ k ≤ q
 
-k ≤ 5: [T] ALL Corollary H′ (every prime q ≥ 5). k ≥ q + 1: T_k = 0 (2k > b digits cannot be distinct) and the
+k ≤ 5: [T] ALL Corollary H′ (every prime q ≥ 5). In the record level 3 is a written proof for q ≥ 79 and an exact
+count for 5 ≤ q ≤ 73; so for the seven primes 47, 53, 59, 61, 67, 71, 73 the depths k = 4, 5 rest on that count
+(the second computed part of Theorem 1). k ≥ q + 1: T_k = 0 (2k > b digits cannot be distinct) and the
 right side is 0.
 
 ### 4.3 q ≥ 1000, by hand [P]
@@ -268,10 +286,10 @@ Excess by (4.3) with ρ(i) − 1 ≤ (i + 1)/(2(q − i)); Φ(7) = 18, Φ(9) = 2
 - k = 7, 8 (M = 2): classes 27/(q−5) + ¼·(4/(q−7))·42 = 27/(q−5) + 42/(q−7); last term 42/(q−7) (k = 7) or
   ¼·(9/(2(q−8)))·58 = 65.25/(q−8) (k = 8); total ≤ 134.25/(q−8) < 0.136 < 0.236·2.
 - k ≥ 9: Savings_k ≥ 0.236·4 = 0.944. Classes with 2m + 3 ≤ q/2: ρ(2m+3) − 1 ≤ 2(m+2)/q, sum ≤ (2/q)·C,
-  C := Σ_{m≥1} 2^(−m)(m+2)Φ(4m+3) = 290.574 [C: `thm1.py const`; by hand the terms m = 1, …, 6 are 27, 42, 45,
+  C := Σ_{m≥1} 2^(−m)(m+2)Φ(4m+3) = 290.5737… ≤ 290.574 [C: `thm1.py const`; by hand the terms m = 1, …, 6 are 27, 42, 45,
   45, 37.6, 28.8]: ≤ 581.2/q ≤ 0.5812. Classes with 2m + 3 > q/2: ρ − 1 < √(π(q+1)/2), Φ ≤ q²/2,
   Σ_{m > q/4 − 3/2} 2^(−m) ≤ 2^(5/2 − q/4): together < 10^(−60). Last term for k ≤ q/2: ρ(k) − 1 ≤ (k+1)/q,
-  Φ(2k−3) ≤ (2k−3)(k−1), 2^(−M) ≤ 2^(−(k−4)/2): ≤ h(k)/q, h(k) = (k+1)(2k−3)(k−1)·2^(−(k−4)/2), h(9) = 212.2,
+  Φ(2k−3) ≤ (2k−3)(k−1), 2^(−M) ≤ 2^(−(k−4)/2): ≤ h(k)/q, h(k) = (k+1)(2k−3)(k−1)·2^(−(k−4)/2), h(9) = 212.13…,
   h(k+1)/h(k) = (k+2)(2k−1)k/((k+1)(2k−3)(k−1)√2) < 1 for k ≥ 9: ≤ 0.213. Last term for k > q/2: ≤
   2^(2 − q/4)·√(π(q+1)/2)·q²/2 < 10^(−60). Total Excess_k < 0.795 < 0.944.
 So Savings_k > Excess_k for every 6 ≤ k ≤ q, q ≥ 1000. ∎ (Cross-check [C]: `thm1.py worst 300 3000` evaluates (4.3)
@@ -285,7 +303,11 @@ d | q − 1 (the residue 2σ ≡ 1 is no node and is left out), the exact produc
 direct count: Savings_k + n₁/(q−1) − Excess_k > 0 for every 6 ≤ k ≤ q at **every prime 47 ≤ q < 1000** (154 primes;
 least margins 0.032 at q = 61 (k = 7), 0.141 at q = 73, 0.260 at q = 71; output `W3/pt/thm1_actual_out.txt`). It
 fails at q = 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43. Without Lemma U's term it would also fail at 61, 67, 71,
-73, 97, 109, 113, 127. Floating point only; the margins are far above rounding. ∎ (Theorem 1)
+73, 97, 109, 113, 127. This evaluation is floating point and is a cross-check only: the referee evaluated
+(4.1)-(4.2) rigorously for the same primes and depths (`W3/pt-ref/acc.py`: ρ exact, a rational number or a rational
+multiple of π; every margin as an exact α + β·π and as an enclosure of width < 10⁻¹¹⁵; least margin
+0.03196833468317590400… at q = 61, k = 7; `W3/REFEREE-P1T-MIDDLE.md` §3 (b)), and that evaluation carries this part
+of Theorem 1. ∎ (Theorem 1)
 
 ## 5. Theorem 2: one level
 
@@ -306,16 +328,20 @@ all children in class 1. Levels j ≥ 5: Lemma S (c). All factors are positive f
 
 **Range [C]** (`thm1.py level`, true order counts, logs of both sides; outputs `thm2_levels_113_2000.txt`,
 `thm2_levels_out.txt`). (5.1) holds on a run of consecutive levels lo..hi with: lo ≤ 19 and hi ≥ 0.328q for every
-prime 251 ≤ q < 500; lo = 17 and hi ≥ 0.359q for 500 ≤ q < 1000; lo = 17, hi ≥ 0.375q for 1000 ≤ q ≤ 2000;
-17..0.387q at q = 4999-5011; 17..0.389q at q = 19997, 20011; 17..0.390q at q = 24847, 24851, 24859, 100003 (level
+prime 251 ≤ q < 500; lo = 17 and hi ≥ 0.359q for 500 ≤ q < 1000; lo = 17, hi ≥ 0.375q for 1000 ≤ q ≤ 2000.
+The exact runs lo..hi at the large primes computed: q = 4999: 17..1935; 5003: 17..1936; 5009: 17..1939;
+5011: 17..1939 (each hi ≥ 0.3869q); q = 19997: 17..7787; 20011: 17..7792 (hi ≥ 0.3893q); q = 24847: 17..9679;
+24851: 17..9681; 24859: 17..9683 (hi ≥ 0.3895q, and hi < 0.39q); q = 100003: 17..39009 (hi ≥ 0.39q) (level
 15 also holds from q ≈ 5000 on, level 16 not). No level below q = 139; short broken runs for 139 ≤ q < 251.
-**Remark.** Theorem H (b) gives the levels i ≤ 16 for q ≥ 96·16² + 16·16 = 24832. So at the primes computed above
-24832, **every level 1 ≤ i ≤ 0.39q holds.** [J] The same for every prime q ≥ 24832: for i = aq both sides of (5.1)
+**Remark.** Theorem H (b) gives the levels i ≤ 16 for q ≥ 96·16² + 16·16 = 24832. So **every level 1 ≤ i ≤ 9679,
+9681, 9683 holds at q = 24847, 24851, 24859 (that is, up to 0.3895q), and every level 1 ≤ i ≤ 39009 (≥ 0.39q) at
+q = 100003.** [J] For every prime q ≥ 24832 every level from 1 up to a last level of about this fraction of q is
+expected to hold: for i = aq both sides of (5.1)
 are exp(q·(…)) with exponents (a/2)ln 2 (from 2^(M_i)) against ∫₀^a ln((1−x)/(1−2x))dx = ½(1−2a)ln(1−2a) −
-(1−a)ln(1−a) (from P_i/λ_i), equal at a₀ = 0.3899…; at the lower end 2^(M_i) ≥ about 10·i is needed (i ≥ 17). An
+(1−a)ln(1−a) (from P_i/λ_i), equal at a₀ = 0.3902…; at the lower end 2^(M_i) ≥ about 10·i is needed (i ≥ 17). An
 explicit proof for all q of this range was not written: these are computed values and a judgement.
 
-**Why the range stops at 0.39q [J].** The surplus is counted with the crude lower bound (c) (a class-1 node keeps
+**Why the range stops there [J].** The surplus is counted with the crude lower bound (c) (a class-1 node keeps
 b − 4j − 2 children on average), the true number is about b − 4j + 4j²/b; with the true size of class 1 the
 criterion would hold up to level q − O(log q). No lower bound of that quality is proved.
 
@@ -369,7 +395,7 @@ criterion would hold up to level q − O(log q). No lower bound of that quality 
 | a per-node bound ch ≥ b − 4j − 2 for even nodes | false: a diagonal node on the majority parity has only ch ≥ b − 8j − 2; the bound holds for the AVERAGE over a class-1 group (Lemma S (c)) |
 | Gamma potential alone (Lemma P) + Theorem C + class-1 savings | proves Theorem 1 only for q ≥ about 1.2·10⁵ with a junction at k ≈ 35 to ALL Corollary H′; replaced by Lemma P′ |
 | removing the excess of small-order residues by the refined potential | the "+1" of a diagonal node fails when d \| u − 1; the two potentials (Γ and √(f₀!f₁!)) do not combine on one path; left as is (it costs the primes ≤ 43) |
-| per-level form above 0.39q by this method | the lower bound of Lemma S (c) is exponentially too small there (§5) |
+| per-level form above the runs of Theorem 2 (§5) by this method | the lower bound of Lemma S (c) is exponentially too small there (§5) |
 | the same scheme for b = 2p² | Lemma P and Lemma A are verbatim (ℤ/p² for ℤ/q); Lemma S needs the orbits of an affine map of ℤ/p² (sizes multiples of ord_p(3σ) apart from the fixed points when 3σ ≢ 1 mod p), P1T §4a gives Theorem C there; the low depths k ≤ 5 are not in the record for 2p². Not written, not tested: a lead [J] |
 | general composite b | Lemma P uses that d₂, d₃ are bijections onto a parity class (b = 2·odd prime power); for b with more prime factors the classes multiply and the residual is not small at low levels; not attempted |
 
@@ -381,20 +407,21 @@ criterion would hold up to level q − O(log q). No lower bound of that quality 
    of depth ≥ 2 the two children t, t + q have the same d₂ and OPPOSITE parity of the next square digit), so a
    potential for unit residues should give a saving of order 1 at every depth. q = 13 is also within reach of an
    exact count (about 2.5·10¹⁰ nodes, split by r₀; not run).
-2. **Per-level form at b = 2q:** levels 5 ≤ i ≤ 16 for q below the thresholds of ALL Theorem H; levels
-   i > 0.39q for every q (HIGH treats the top levels); a proof of the range of Theorem 2 for all q.
-3. Theorem 1 with exact arithmetic in place of floating point for 47 ≤ q < 1000 (routine).
-4. Other composite bases (§7, last two rows).
+2. **Per-level form at b = 2q:** levels 5 ≤ i ≤ 16 for q below the thresholds of ALL Theorem H; the levels
+   above the runs of Theorem 2 (§5) for every q (HIGH treats the top levels); a proof of the range of Theorem 2
+   for all q.
+3. Other composite bases (§7, last two rows).
 
 ## 9. Not checked
 
-- No referee has read §§2-5. The proofs of Lemma P′ (the choice of κ and the exceptional case o = 1) and of the
-  accounting (4.1) are the places to read first.
-- The inequality of Theorem 1 for 47 ≤ q < 1000 rests on a floating-point evaluation (§4.4) by one program.
+- §§2-5 were read once, by the referee (`W3/REFEREE-P1T-MIDDLE.md`: every step re-derived, no error or gap found);
+  no second referee has read them.
+- The inequality of Theorem 1 for 47 ≤ q < 1000 rests on the referee's rigorous evaluation (§4.4); the
+  floating-point evaluation here is a cross-check of it.
 - P1T Theorem C and ALL Corollary H′ are used as recorded (refereed there), not re-proved. Theorem C was tested per
   residue at b = 10, 14, 22 only as far as the cells above.
 - The Lean form in `contrib/lumen/tail-tree/` was not read; the reports L3, L5, EV were not read in full.
 - Nothing is claimed about the existence of nice numbers; the step from the tree counts to nice numbers is not
   touched here.
 
-*Last update of this file: Thu Dec 24 04:57:50 AM UTC 2026 (`date -u` in the same call). Files of this assignment: `W3/P1T-MIDDLE.md`, `W3/pt/` (ptree.c, ptree, analyze.py, e2e.py, thm1.py, out_10.txt, out_14.txt, out_22.txt, out_26.txt, out_26_K7_v.txt, analyze_out.txt, analyze_out2.txt, analyze_out_26.txt, e2e_out.txt, thm1_actual_out.txt, thm2_levels_out.txt, thm2_levels_113_2000.txt); on the M4 `~/claude/w3-pt/`.*
+*Last update of this file: Thu Dec 24 05:27:34 AM UTC 2026 (`date -u` in the same call). Files of this assignment: `W3/P1T-MIDDLE.md`, `W3/pt/` (ptree.c, ptree, analyze.py, e2e.py, thm1.py, out_10.txt, out_14.txt, out_22.txt, out_26.txt, out_26_K7_v.txt, analyze_out.txt, analyze_out2.txt, analyze_out_26.txt, e2e_out.txt, thm1_actual_out.txt, thm2_levels_out.txt, thm2_levels_113_2000.txt); on the M4 `~/claude/w3-pt/`.*

@@ -6,11 +6,15 @@
 
 ## State and next step
 
-- **State at 05:24 UTC (2026-12-24):** report created. Rules read (`TOOLS/IVORY-RULES.md`, "Rules (all assignments)" of
-  `W3/BRIEF.md`). `W3/P4-TBA.md` read once in full (650 lines). Nothing of mine runs anywhere; no PID to record.
-- **Next step:** read the record's statements (`invTop`, `linear_sum_bound`, Proposition X and its proof,
-  D4.1/D4.2/(F0)–(F8), Lemmas W, B, LOW, TOP, TOP-k, G, Corollary B1 and their referee verdicts), then the
-  author's weak points in his order: Lemma ME (b)–(c), Lemma AC, Step 2 of 4.3, 4.3 (c)(d), 5.3.
+- **State at 05:26 UTC (2026-12-24):** nothing of mine runs anywhere; no PID to record. Read so far: `W3/P4-TBA.md`
+  in full; the Lean statements `WeylTop.InvTop`/`invTop`/`expo_table` (`LEANC/weyl-top/WeylTop/Main.lean` l.18-21,
+  335-339; `Expo.lean` l.171-175) and `linear_sum_bound` (`VanDerCorput.lean` l.100-101); `PUSH24/E/PROOF.md` in full
+  (Lemma P, Lemma C, Lemma R, Proposition X and its proof, E1, Lemmas B, F, M1); `W2/P4-SINGLE-LABELS.md` in full.
+- Finished checks (by reading, line by line): Lemma AC, Lemma AC' (section 2): no error found, every exponent
+  re-derived by hand (program check pending); marks (psi1)-(psi4); Proposition X' (the proof of X uses kappa only in
+  the range of Q and in the identity for W; (S) is not used in it); Lemma ME steps (a)-(d): no error found.
+- **Next step:** the record's referee verdicts (`W2/REFEREE-P4.md`, `REFEREE-P4T2.md`, `REFEREE-P4T.md`), Lemma TOP-k
+  and (TBA) as posed; then section 4 (Steps 0-5, (c), (d)), section 5; then my programs (exponents; AC test; ME test).
 
 ## Verdicts (filled as the checks finish)
 

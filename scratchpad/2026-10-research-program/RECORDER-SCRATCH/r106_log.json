@@ -1,0 +1,80 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "TB.11 added above Z12.1",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 210,
+  "old": "## TB.10 Conjecture T for b = 2q at level 5: the gap narrowed by exact counts at q = 41, 43, 47, 53, 59, 61 (ours; COMPUTED by one program, one run per base, on one machine; no proof; not refereed) (2026-12-23 18:45 to 2026-12-24 00:35 UTC, collected 02:41 UTC; `W2/p1t-even/gap/` (`out_<q>.txt`, `progress_A.txt`, `progress_B.txt`), `W2/p1t-even/RUNNING.md`, driver `W2/p1t-even/run_gap.sh`; the program `W2/p1t5-ref/tree5.c`, mode F, K = 6)\n\n- **The program** is the level-5 referee's counter of TB.6 (the one that served there as the independent recount), run on eventeo\n  once per base; nobody has recounted these bases. Level 5 holds at q iff exc5 = (b − 10)·T₅ − T₆ > 0.\n- **The six lines** (as printed, without the family-check tail; each output ends `DONE rc=0`):\n  - q = 41 (b = 82): T1=78 T2=6039 T3=442445 T4=30757917 T5=2026276556 T6=126320968039, exc5=19570943993; failclassfam=0 failviol=0\n    min(Phi-(q-4E-3))=0.\n  - q = 43 (b = 86): T1=82 T2=6638 T3=512855 T4=37687879 T5=2632034462 T6=174449027502, exc5=25585591610; failclassfam=46972\n    failviol=0 min(Phi-(q-4E-3))=26.\n  - q = 47 (b = 94): T1=90 T2=8007 T3=682258 T4=55568412 T5=4321360188 T6=320516044929, exc5=42478210863; failclassfam=0 failviol=0\n    min(Phi-(q-4E-3))=0.\n  - q = 53 (b = 106): T1=102 T2=10327 T3=1003907 T4=93761165 T5=8408475327 T6=723446132617, exc5=83767498775; failclassfam=0\n    failviol=0 min(Phi-(q-4E-3))=0.\n  - q = 59 (b = 118): T1=114 T2=12858 T3=1403787 T4=147896109 T5=15027688799 T6=1471694345111, exc5=151296045181; failclassfam=0\n    failviol=0 min(Phi-(q-4E-3))=0.\n  - q = 61 (b = 122): T1=118 T2=13840 T3=1566555 T4=171295232 T5=18087078436 T6=1843103823981, exc5=182648960851;\n    failclassfam=354894 failviol=0 min(Phi-(q-4E-3))=32.\n- **exc5 > 0 at all six**, so level 5 holds at q = 41, 43, 47, 53, 59, 61 (computed). The other family checks printed (twocapviol,\n  s1viol, Lbviol, Nviol, capviol, PhiltF) are 0 at every base.\n- **The columns failclassfam, failviol, min(Phi-(q-4E-3))**, in the program's own comment: they concern \"the four failing classes of\n  Step 6 at i = 5: d = 3, (w,y) in {(3,1),(4,0),(4,1),(5,0)}, bad family o = 4 or 6\"; failclassfam counts the families in those\n  classes, failviol counts those with Φ/2 < q − 4E − 3, and the last column is the least Φ/2 − (q − 4E − 3) among them. At q = 43\n  and 61 such families occur (46,972 and 354,894) with failviol = 0; elsewhere none occur.\n- **OPEN at level 5 after this:** the primes q = 67 (its count was lost in a power interruption at 02:14 UTC and was restarted; no\n  outcome is recorded) and 71 ≤ q ≤ 139 (not started; the estimate in `RUNNING.md`: about 1,200 M4 core-hours).\n\n",
+  "new": "## TB.10 Conjecture T for b = 2q at level 5: the gap narrowed by exact counts at q = 41, 43, 47, 53, 59, 61, 67 (ours; COMPUTED by one program, one run per base; no proof; not refereed) (2026-12-23 18:45 to 2026-12-24 04:50 UTC, collected 02:41 and after 04:50 UTC; `W2/p1t-even/gap/` (`out_<q>.txt`, `progress_A.txt`, `progress_B.txt`, `progress_M.txt`), `W2/p1t-even/RUNNING.md`, drivers `W2/p1t-even/run_gap.sh`, `run_gap_m4.sh`; the program `W2/p1t5-ref/tree5.c`, mode F, K = 6)\n\n- **The program** is the level-5 referee's counter of TB.6 (the one that served there as the independent recount), run once per base:\n  q = 41 to 61 on eventeo; q = 67 on the M4 (its first run on eventeo was lost in the power interruption of 02:14 UTC and restarted\n  there; it ended 04:50:52 UTC). Nobody has recounted these bases. Level 5 holds at q iff exc5 = (b − 10)·T₅ − T₆ > 0.\n- **The seven lines** (as printed, without the family-check tail; each output ends `DONE rc=0`):\n  - q = 41 (b = 82): T1=78 T2=6039 T3=442445 T4=30757917 T5=2026276556 T6=126320968039, exc5=19570943993; failclassfam=0 failviol=0\n    min(Phi-(q-4E-3))=0.\n  - q = 43 (b = 86): T1=82 T2=6638 T3=512855 T4=37687879 T5=2632034462 T6=174449027502, exc5=25585591610; failclassfam=46972\n    failviol=0 min(Phi-(q-4E-3))=26.\n  - q = 47 (b = 94): T1=90 T2=8007 T3=682258 T4=55568412 T5=4321360188 T6=320516044929, exc5=42478210863; failclassfam=0 failviol=0\n    min(Phi-(q-4E-3))=0.\n  - q = 53 (b = 106): T1=102 T2=10327 T3=1003907 T4=93761165 T5=8408475327 T6=723446132617, exc5=83767498775; failclassfam=0\n    failviol=0 min(Phi-(q-4E-3))=0.\n  - q = 59 (b = 118): T1=114 T2=12858 T3=1403787 T4=147896109 T5=15027688799 T6=1471694345111, exc5=151296045181; failclassfam=0\n    failviol=0 min(Phi-(q-4E-3))=0.\n  - q = 61 (b = 122): T1=118 T2=13840 T3=1566555 T4=171295232 T5=18087078436 T6=1843103823981, exc5=182648960851;\n    failclassfam=354894 failviol=0 min(Phi-(q-4E-3))=32.\n  - q = 67 (b = 134): T1=130 T2=16786 T3=2101050 T4=254885338 T5=29958567658 T6=3409911718437, exc5=304950671155;\n    failclassfam=184342 failviol=0 min(Phi-(q-4E-3))=36.\n- **exc5 > 0 at all seven**, so level 5 holds at q = 41, 43, 47, 53, 59, 61, 67 (computed). The other family checks printed (twocapviol,\n  s1viol, Lbviol, Nviol, capviol, PhiltF) are 0 at every base.\n- **The columns failclassfam, failviol, min(Phi-(q-4E-3))**, in the program's own comment: they concern \"the four failing classes of\n  Step 6 at i = 5: d = 3, (w,y) in {(3,1),(4,0),(4,1),(5,0)}, bad family o = 4 or 6\"; failclassfam counts the families in those\n  classes, failviol counts those with Φ/2 < q − 4E − 3, and the last column is the least Φ/2 − (q − 4E − 3) among them. At q = 43,\n  61 and 67 such families occur (46,972, 354,894 and 184,342) with failviol = 0; elsewhere none occur.\n- **Which evidence is which:** the per-level statement T₆ ≤ (b − 10)·T₅ at these seven primes rests on these counts alone. TB.11 (a\n  written proof with two computed parts, refereed once) gives for every prime q ≥ 47 the product bound at every depth, which at depth 6\n  is T₆ ≤ T₁·∏_(1≤i<6)(b − 2i): a consequence of level 5 with levels 1 to 4, not level 5 itself.\n- **OPEN at level 5 after this:** the primes 71 ≤ q ≤ 139 (not started; the estimate in `RUNNING.md`: about 1,200 M4 core-hours).\n\n",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 400,
+  "old": " [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61 by exact counts (TB.10, computed); open at q = 67 and 71 ≤ q ≤ 139.]",
+  "new": " [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61, 67 by exact counts (TB.10, computed); open at 71 ≤ q ≤ 139; the product bound for 2q holds at every depth for every prime q ≥ 47 (TB.11).]",
+  "times": 3,
+  "mech": false
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 400,
+  "old": "  constants of order i² and stops near i ≈ √q: the last clause a judgement); level 5 at 41 ≤ q ≤ 139",
+  "new": "  constants of order i² and stops near i ≈ √q: the last clause a judgement) [Superseded 2026-12-24 in part by TB.11: the product bound T_k(2q) ≤ T₁(2q)·∏(2q − 2i) holds at every depth for every prime q ≥ 47; the per-level form above √(q/96) stays open outside the computed ranges of TB.11's Theorem 2]; level 5 at 41 ≤ q ≤ 139",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 177,
+  "old": "- **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing); every base with an explicit constant (in\n  writing).**",
+  "new": "- **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing); every base with an explicit constant (in\n  writing); the exact product for 2q, q ≥ 47 (in writing).**",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 195,
+  "old": "  for 7 ≤ q ≤ 37 (exact counts) and, by a referee bound not itself refereed, for q ≥ 149. level 5 also at q = 41, 43, 47, 53, 59, 61\n  (exact counts by one program, TB.10). *Open:* level 5 at the primes 67 (a count is running) and 71 ≤ q ≤ 139; the gaps below the thresholds at each level; the levels between about √(q/96) and q − 1, of",
+  "new": "  for 7 ≤ q ≤ 37 (exact counts), at q = 41 to 67 (exact counts by one program, TB.10) and, by a referee bound not itself refereed,\n  for q ≥ 149. *The product bound at every depth for 2q (TB.11; written, refereed once with the referee's own rigorous computation,\n  not in Lean):* \"T_k(2q) ≤ T_1(2q)·∏_(1≤i<k)(2q − 2i) for every prime q ≥ 47 and every k ≥ 1\": by hand for q ≥ 1000, and two\n  computed parts (the inequality (4.1) evaluated rigorously by the referee for the 154 primes 47 ≤ q ≤ 997, least margin 0.0319683…\n  at q = 61, k = 7; the record's exact count at level 3 under the depths 4 and 5 for 47 ≤ q ≤ 73); for q = 5, 7, 11 the bound holds at\n  every depth by exact counts. The per-level form is computed by TB.11's Theorem 2 on explicit ranges (every level\n  1 ≤ i ≤ 39009 at q = 100003, for example). *Open:* the product bound at q = 13, 17, 19, 23, 29, 31, 37, 41, 43 for depths 6 to q;\n  level 5 at the primes 71 ≤ q ≤ 139; the gaps below the thresholds at each level; the levels between about √(q/96) and q − 1\n  (outside Theorem 2's computed ranges), of",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 86,
+  "old": "level 5 has a gap at 41 ≤ q ≤ 139;",
+  "new": "level 5 has a gap at 71 ≤ q ≤ 139 (41 to 67 by exact counts of one program, TB.10);",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 86,
+  "old": "while deeper levels and other composite bases remain open\" (TB.6, TB.7, TB.8; each refereed once).",
+  "new": "while deeper levels and other composite bases remain open\" (TB.6, TB.7, TB.8; each refereed once); the product bound itself, T_k(2q) ≤ T₁(2q)·∏_{1≤i<k}(2q − 2i), holds at every depth for every prime q ≥ 47 (TB.11, ours; written with two computed parts, refereed once, not in Lean) and for q = 5, 7, 11 by exact counts; it is open at q = 13 to 43 for depths 6 to q.",
+  "times": 1,
+  "mech": false
+ },
+ {
+  "file": "W3/P1T-MIDDLE.md",
+  "line": 40,
+  "old": "`justin@mayalaran`",
+  "new": "`<M4>`",
+  "times": 1,
+  "mech": true
+ },
+ {
+  "file": "W3/REFEREE-P1T-MIDDLE.md",
+  "line": 15,
+  "old": "`justin@mayalaran`",
+  "new": "`<M4>`",
+  "times": 1,
+  "mech": true
+ }
+]

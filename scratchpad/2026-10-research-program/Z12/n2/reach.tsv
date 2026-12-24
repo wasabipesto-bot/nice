@@ -1,0 +1,2529 @@
+file	line	name	seed	flags
+AuxCarries	13	Draw		
+AuxCarries	14	State		
+AuxCarries	15	Weight		
+AuxCarries	17	join		
+AuxCarries	27	value		
+AuxCarries	29	next		
+AuxCarries	31	legal		
+AuxCarries	34	next_legal		
+AuxCarries	52	join_value		
+AuxCarries	58	one		
+AuxCarries	61	word		
+AuxCarries	65	join_word		
+AuxCarries	98	states	seed	
+AuxCarries	101	entry		
+AuxCarries	104	rowCost		
+AuxCarries	107	total		
+AuxCarries	110	step		
+AuxCarries	126	row_unit		
+AuxCarries	142	propagate		
+AuxCarries	214	draws	seed	
+AuxCarries	219	active_bound		
+AuxCarries	253	toDraw		
+AuxCarries	264	digit_point		
+AuxCarries	274	cyclic	seed	
+AuxCarries	278	cyclic_exact		
+AuxCarries	290	cyclic_bound		
+AuxCarries	313	sign	seed	P2
+AuxCarries	315	box		
+AuxCarries	318	half		
+AuxCarries	321	packet		
+AuxCarries	324	left		
+AuxCarries	325	right		
+AuxCarries	328	faces		P2
+AuxCarries	355	pairing		
+AuxCarries	369	packet_left		
+AuxCarries	377	energy_eq		
+AuxCarries	401	reflect		
+AuxCarries	417	freeze		
+AuxCarries	419	reflect_many		TWO
+AuxCarries	463	cauchy		TWO
+AuxCarries	488	split_axis		
+AuxCarries	504	cancel_phase		P2
+AuxCarries	531	twist		
+AuxCarries	561	translated	seed	
+AuxCarries	570	real_box		
+AuxCarries	577	family_twist		
+AuxCarries	607	Input		
+AuxCarries	608	centeredWeight		
+AuxCarries	611	Expansion	seed	
+AuxCarries	623	digit_residue		
+AuxCarries	628	expand_entry		
+AuxCarries	649	entry_bound		
+AuxCarries	662	rowExpansion		
+AuxCarries	666	row_bound		
+AuxCarries	677	lift		
+AuxCentered	16	axisAH		
+AuxCentered	37	faceAH		P2
+AuxCentered	49	allAH		
+AuxCentered	51	box_stepAH		
+AuxCentered	83	zero_boxAH		
+AuxCentered	90	power_boxAH	seed	
+AuxCentered	164	unpower_monoAH		
+AuxCentered	170	rate_monoAH	seed	
+AuxCentered	240	disjoint_placeAH		
+AuxCentered	262	disjoint_radixAH		
+AuxCentered	307	discrepancyAH		
+AuxCentered	309	discrepancy_rateAH		
+AuxCentered	325	boundaryCostAH		
+AuxCentered	327	bill_rateAH		
+AuxCentered	364	constantAH	seed	
+AuxCentered	366	contraction_smallAH		
+AuxCentered	374	cost_rateAH		
+AuxCentered	393	savingAH		TWO,SUB
+AuxCentered	423	final_costAH		
+AuxCentered	443	final_savingAH	seed	TWO,SUB
+AuxCube	519	tri_sum		
+AuxCube	545	corner	seed	
+AuxCube	773	TorusC		
+AuxCube	835	slideC		
+AuxCube	854	evalC		
+AuxCube	870	horizontal	seed	
+AuxCube	1298	blur		
+AuxCube	1301	blur_step		
+AuxCube	1345	meshC		
+AuxDense	16	BlockAH	seed	
+AuxDense	21	BlockAH.win		
+AuxDense	28	BlockAH.value		
+AuxDense	38	copiesAH	seed	
+AuxDense	41	blocksAH		
+AuxDense	44	removeAH	seed	
+AuxDense	46	copies_valAH	seed	
+AuxDense	50	blocks_valAH		
+AuxDense	63	blocks_lengthAH		
+AuxDense	85	rootAH	seed	
+AuxDense	87	power_gapAH	seed	
+AuxDense	93	edge_moveAH	seed	
+AuxDense	115	sizeAH		
+AuxDense	119	edgesAH		
+AuxDense	122	boundaryAH		
+AuxDense	156	debitAH		TWO
+AuxDense	161	debit_posAH		
+AuxDense	167	possibleAH	seed	
+AuxDense	173	buildAH		
+AuxDense	228	feeAH		
+AuxDense	231	billAH		
+AuxDense	233	fee_monoAH		
+AuxDense	236	payAH		
+AuxDense	255	bill_boundAH		
+AuxDense	296	word_capAH	seed	
+AuxDense	300	word_varAH	seed	
+AuxDense	307	twin_capAH	seed	
+AuxDense	314	twin_varAH	seed	
+AuxDense	319	targetAH	seed	
+AuxDense	322	rowAH		
+AuxDense	326	row_capAH		
+AuxDense	340	integrationAH	seed	
+AuxDense	343	align_costAH	seed	
+AuxDense	373	mainAH	seed	
+AuxDense	377	main_posAH	seed	
+AuxDense	380	pointAH		TWO
+AuxDense	430	gatherAH	seed	
+AuxDense	453	denseCostAH		
+AuxDense	458	integratedAH		POW,TWO
+AuxDense	503	scaleAH	seed	
+AuxDense	505	scale_eqAH	seed	
+AuxDense	508	widthAH	seed	
+AuxDense	512	betaAH		
+AuxDense	516	beta_eqAH		
+AuxDense	530	ratiosAH		POW,TWO,P2
+AuxDense	559	disjointAH		
+AuxDense	562	shapeAH	seed	
+AuxDense	566	slopesAH		
+AuxDense	569	slopes_cardAH		
+AuxDense	574	possible_blockAH		POW,TWO
+AuxDense	630	principalAH		
+AuxDense	631	leadAH		
+AuxDense	633	TargetAH	seed	
+AuxDense	643	TargetAH.cap		
+AuxDense	649	TargetAH.single		
+AuxDense	675	TargetAH.shift		
+AuxDense	707	innerAH		
+AuxDense	711	cost_innerAH		
+AuxDense	715	row_eqAH		
+AuxDense	730	rawRowAH		
+AuxDense	737	offsetAH		
+AuxDense	763	stepAH		
+AuxDense	765	step_denAH		
+AuxDense	773	sep_baseAH		
+AuxDense	780	num_eqAH		
+AuxDense	783	int_eqAH		
+AuxDense	787	DataAH		POW,TWO
+AuxDense	823	rowsAH		TWO
+AuxDense	885	weighted_sqAH		
+AuxDense	890	lower_momentAH		TWO
+AuxDense	904	passesAH		
+AuxDense	910	progressionAH		
+AuxDense	961	weight_bridgeAH		
+AuxDense	1030	unpowerAH		
+AuxDense	1034	unpower_posAH		
+AuxDense	1039	unpower_eqAH		TWO
+AuxDense	1045	rateAH		
+AuxDense	1048	rate_passAH		
+AuxDense	1060	denseAH	seed	POW,TWO
+AuxDistribution	14	cubicAC	seed	
+AuxDistribution	68	weightedAC	seed	
+AuxDistribution	71	transferAC	seed	
+AuxDistribution	97	phaseAC		
+AuxDistribution	100	cube_waveAC		
+AuxDistribution	113	square_waveAC		
+AuxDistribution	154	nearAC		
+AuxDistribution	198	doubleAC	seed	
+AuxDistribution	234	boundaryAC	seed	
+AuxDistribution	267	digitAC	seed	
+AuxDistribution	269	ReadyAC		
+AuxDistribution	279	square_coeffAC		
+AuxDistribution	302	square_digitAC		
+AuxDistribution	311	cube_digitAC		
+AuxDistribution	346	signed_lineAC		
+AuxDistribution	356	modular_strideAC		
+AuxDistribution	397	no_smallAC		POW,TWO
+AuxDistribution	408	nonzeroAC		
+AuxDistribution	434	BoxAC		POW,TWO
+AuxDistribution	439	rationalAC		
+AuxDistribution	456	slopeAC		
+AuxDistribution	459	slope_testAC		
+AuxDistribution	496	evenAC	seed	
+AuxDistribution	499	actualAC		
+AuxDistribution	508	smallAC		
+AuxDistribution	511	actual_digitAC		
+AuxDistribution	525	actual_slopeAC		
+AuxDistribution	551	smallAC.translate		
+AuxDistribution	560	smallAC.congr	seed	
+AuxDistribution	569	smooth_slotAC		
+AuxDistribution	599	coverAC		
+AuxDistribution	601	rotate_realAC		
+AuxDistribution	606	wrapAC		
+AuxDistribution	612	cover_boundAC		
+AuxDistribution	632	cover_propsAC		
+AuxDistribution	655	massAC		
+AuxDistribution	656	errorAC		
+AuxDistribution	659	cover_sumAC		
+AuxDistribution	710	prefixAC		
+AuxDistribution	713	prefix_boundAC		
+AuxDistribution	795	diffAC		
+AuxDistribution	899	ScaleAC		
+AuxDistribution	909	ScaleAC.le		
+AuxDistribution	912	ScaleAC.aux		
+AuxDistribution	917	ScaleAC.ready		
+AuxDistribution	930	ScaleAC.shift_cap		
+AuxDistribution	942	ScaleAC.mass		
+AuxDistribution	950	ScaleAC.freq		
+AuxDistribution	956	ScaleAC.box		POW,TWO
+AuxDistribution	994	ScaleAC.valid		
+AuxDistribution	1015	edgeAC		
+AuxDistribution	1060	polyAC		
+AuxDistribution	1063	poly_testAC		
+AuxDistribution	1075	slope_seriesAC		POW,TWO
+AuxDistribution	1109	dirAC	seed	
+AuxDistribution	1111	dir_capAC		
+AuxDistribution	1114	dir_nearAC	seed	
+AuxDistribution	1141	choose_twoAC		TWO
+AuxDistribution	1168	levelsAC		
+AuxDistribution	1170	dir_majorAC		TWO
+AuxDistribution	1193	dir_sumAC	seed	TWO
+AuxDistribution	1244	actual_scaleAC		
+AuxEntropy	9	χ		
+AuxEntropy	11	parse		
+AuxEntropy	36	cs		
+AuxEntropy	41	mult		
+AuxEntropy	42	add_sq		
+AuxEntropy	46	parse2		
+AuxEntropy	57	grouped		
+AuxEntropy	86	code		
+AuxEntropy	87	code_range		
+AuxEntropy	94	errTurn		
+AuxEntropy	96	split_freq		
+AuxEntropy	111	increment	seed	
+AuxEntropy	113	inc_bound		
+AuxEntropy	137	partial_energy		
+AuxEntropy	151	drifting		
+AuxEntropy	197	radius		
+AuxEntropy	200	mult_pos		
+AuxEntropy	203	radius_pos		
+AuxEntropy	209	radius_sq		
+AuxEntropy	214	product_cap		
+AuxEntropy	233	weighted		
+AuxEntropy	261	gain		
+AuxEntropy	264	gain_pos		
+AuxEntropy	267	entropy	seed	
+AuxEntropy	308	weight		
+AuxEntropy	311	gain_eq		
+AuxEntropy	323	loss		
+AuxEntropy	325	combined		POW,TWO,COP
+AuxEntropy	369	ticket		
+AuxEntropy	493	fiber	seed	
+AuxEntropy	506	penalty	seed	
+AuxEntropy	551	block		
+AuxEntropy	625	Pair		
+AuxEntropy	626	valid		COP
+AuxEntropy	629	label		
+AuxEntropy	703	budget		
+AuxEntropy	775	phases	seed	COP
+AuxEntropy	779	mem_phases		
+AuxEntropy	836	total		
+AuxEntropy	884	mass		
+AuxEntropy	901	coeff		
+AuxEntropy	905	correction		
+AuxEntropy	920	middle		
+AuxEntropy	923	lam		
+AuxEntropy	924	remTerm		
+AuxEntropy	939	cutoff		
+AuxEntropy	950	Arithmetic	seed	
+AuxEntropy	966	ready		
+AuxEntropy	996	component		
+AuxEntropy	1012	character	seed	
+AuxEntropy	1013	project		
+AuxEntropy	1025	row		
+AuxEntropy	1084	clipped		
+AuxFourCorners	12	ray		
+AuxFourCorners	13	weight		
+AuxFourCorners	14	blurX	seed	
+AuxFourCorners	17	partition	seed	
+AuxFourCorners	39	capX	seed	
+AuxFourCorners	51	weight_series	seed	
+AuxFourCorners	79	SpanX		
+AuxFourCorners	87	SpanX.scale		
+AuxFourCorners	94	SpanX.product		
+AuxFourCorners	130	SpanX.pull		
+AuxFourCorners	136	SpanX.conjugate		
+AuxFourCorners	159	SpaceX		
+AuxFourCorners	160	waveX		
+AuxFourCorners	161	boxX		
+AuxFourCorners	162	BandX		
+AuxFourCorners	165	pureX		
+AuxFourCorners	168	timesX		
+AuxFourCorners	184	starX		
+AuxFourCorners	196	widenX		
+AuxFourCorners	199	shearX		
+AuxFourCorners	202	moveX		
+AuxFourCorners	305	horizontalX		
+AuxFourCorners	307	verticalX		
+AuxFourCorners	309	pairX		
+AuxFourCorners	312	fourX		
+AuxFourCorners	326	four_band		
+AuxFourCorners	360	PlanX		
+AuxFourCorners	367	div_size		
+AuxFourCorners	370	PlanX.support	seed	
+AuxFourCorners	414	DomainX		
+AuxFourCorners	415	modeX		
+AuxFourCorners	630	pool		
+AuxFourCorners	634	pool_iff		
+AuxFourCorners	662	ExpansionX		
+AuxFourCorners	694	pathX		
+AuxFourCorners	697	alongX		
+AuxFourCorners	705	runX		
+AuxFourCorners	729	keptX		
+AuxFourCorners	732	ExpansionX.drop	seed	
+AuxFourCorners	1057	shift_weight		
+AuxFourCorners	1069	rotate_sum		
+AuxFourCorners	1088	shifted_blur		
+AuxGuardPhases	7	all_digits		
+AuxGuardPhases	19	low_take		
+AuxGuardPhases	23	low_drop		
+AuxGuardPhases	28	high_drop		
+AuxGuardPhases	39	guard_words		
+AuxGuardPhases	61	Cover		
+AuxGuardPhases	70	residue		
+AuxGuardPhases	75	total		
+AuxGuardPhases	98	size		
+AuxGuardPhases	102	digits_at		
+AuxGuardPhases	124	tested	seed	
+AuxGuardPhases	126	LegalBand.weighted		
+AuxGuardPhases	148	Cover.mean		
+AuxGuardPhases	181	kept	seed	
+AuxGuardPhases	184	guard_valid		
+AuxGuardPhases	194	swap_avoid		
+AuxGuardPhases	202	guard_sum		
+AuxGuardPhases	213	Cover.count		
+AuxGuardPhases	220	Cover.positive	seed	
+AuxGuardPhases	225	kept_empty		
+AuxGuardPhases	234	guardConstant		
+AuxGuardPhases	236	constant_nonneg		
+AuxGuardPhases	240	GuardBounds		
+AuxGuardPhases	249	guard_bounds		POW,TWO
+AuxGuardPhases	279	positive	seed	
+AuxGuardPhases	285	subset_bound		
+AuxGuardPhases	301	freeSize		
+AuxGuardPhases	302	freeDigits		
+AuxGuardPhases	307	free_count		
+AuxGuardPhases	341	residue		
+AuxGuardPhases	342	carry	seed	
+AuxGuardPhases	343	centered		
+AuxGuardPhases	344	symbol		
+AuxGuardPhases	347	centered_bounds		
+AuxGuardPhases	353	recurrence		
+AuxGuardPhases	363	symbol_bound		
+AuxGuardPhases	375	delta		
+AuxGuardPhases	378	delta_bound		
+AuxGuardPhases	397	unroll		
+AuxGuardPhases	411	block_delta		
+AuxGuardPhases	420	recover		COP
+AuxGuardPhases	458	nonzero_block		COP
+AuxGuardPhases	469	support	seed	
+AuxGuardPhases	471	support_lower		COP
+AuxGuardPhases	488	active	seed	
+AuxGuardPhases	491	next_large		
+AuxGuardPhases	509	active_count		
+AuxGuardPhases	539	encode		
+AuxGuardPhases	540	history		
+AuxGuardPhases	542	rows		
+AuxGuardPhases	547	inject		
+AuxGuardPhases	551	extend_test		
+AuxGuardPhases	559	count		
+AuxGuardPhases	581	row_count		
+AuxGuardPhases	594	exact_size		
+AuxGuardPhases	608	inclusion_draw		
+AuxGuardPhases	627	transfer		
+AuxGuardPhases	637	tail	seed	TWO
+AuxGuardPhases	663	exp_remainder		TWO
+AuxGuardPhases	725	active_ratio		
+AuxGuardPhases	750	freq		
+AuxGuardPhases	752	freq_turn		
+AuxGuardPhases	766	lower_chord		
+AuxGuardPhases	781	upper_chord		
+AuxGuardPhases	796	phase_norm		
+AuxGuardPhases	803	alphabet_sum		
+AuxGuardPhases	853	residual		
+AuxGuardPhases	898	large		
+AuxGuardPhases	946	prefactor		
+AuxGuardPhases	948	signed_exp		
+AuxGuardPhases	999	abs_exp		
+AuxGuardPhases	1018	norm_exp	seed	
+AuxGuardPhases	1056	power_exp		
+AuxGuardPhases	1067	tilt		
+AuxGuardPhases	1101	scalePower		
+AuxGuardPhases	1103	mean_power		
+AuxGuardPhases	1141	magnitude		
+AuxGuardPhases	1145	maximum_power		
+AuxGuardPhases	1175	active_nonempty		COP
+AuxGuardPhases	1193	point		
+AuxGuardPhases	1194	mask	seed	
+AuxGuardPhases	1196	point_unit		
+AuxGuardPhases	1202	select_one		
+AuxGuardPhases	1209	first_order		
+AuxGuardPhases	1244	coefficient		
+AuxGuardPhases	1248	extract		
+AuxGuardPhases	1266	extract_bound		
+AuxGuardPhases	1293	circle	seed	
+AuxGuardPhases	1345	factor		
+AuxGuardPhases	1351	product_bound		
+AuxGuardPhases	1359	flat_bound		
+AuxGuardPhases	1403	meanNorm		
+AuxGuardPhases	1426	injective_bound		
+AuxGuardPhases	1471	testNorm		
+AuxGuardPhases	1474	row_bound		
+AuxGuardPhases	1510	active_average		
+AuxGuardPhases	1534	blocks_real		
+AuxGuardPhases	1540	expose		
+AuxGuardPhases	1566	exchange		
+AuxGuardPhases	1599	rows_sum		
+AuxGuardPhases	1616	order_split		
+AuxGuardPhases	1629	reduce_rows		
+AuxGuardPhases	1653	normalize		
+AuxGuardPhases	1703	blocks_complex		
+AuxGuardPhases	1709	encode_sum		
+AuxGuardPhases	1743	rationalMean		
+AuxGuardPhases	1747	literal_mean		
+AuxGuardPhases	1765	repeatedBound		
+AuxGuardPhases	1769	phaseMean		
+AuxGuardPhases	1772	GuardBounds.phase_bound		COP
+AuxGuardPhases	1797	power_phase		POW,TWO,COP,SUB
+AuxGuardPhases	1822	phaseConstant		
+AuxGuardPhases	1824	phase_constant_large		
+AuxGuardPhases	1835	absorb_factor		
+AuxGuardPhases	1851	bound_simple		
+AuxGuardPhases	1887	bound_decay		
+AuxGuardPhases	1938	phase_decay		POW,TWO,COP,SUB
+AuxInclusion	1041	energyLimitZ		SUB
+AuxInclusion	1134	biasZ		
+AuxInclusion	1168	familyZ		
+AuxIntercept	8	short_energy		
+AuxIntercept	38	cell		
+AuxIntercept	171	jointPoint		
+AuxIntercept	388	coarse	seed	
+AuxIntercept	476	powerCorr		
+AuxIntercept	479	cap		
+AuxIntercept	742	profile	seed	
+AuxIntercept	809	dft		
+AuxIntercept	859	liftStep		
+AuxIntercept	919	filtered		
+AuxIntercept	922	spectrum		
+AuxIntercept	1006	minorCoeff		
+AuxIntercept	1088	rim		
+AuxIntercept	1090	noise_cell		
+AuxIntercept	1157	lineSum		
+AuxIntercept	1160	line_cap		
+AuxIntercept	1167	perturb		
+AuxIntercept	1472	rot		
+AuxIntercept	1530	drift		
+AuxIntercept	1531	moving	seed	
+AuxIteration	14	LawAE	seed	
+AuxIteration	20	ShiftAE	seed	
+AuxIteration	22	LawAE.avg		
+AuxIteration	25	LawAE.const	seed	
+AuxIteration	28	LawAE.add		
+AuxIteration	32	LawAE.mono		
+AuxIteration	38	LawAE.sq		
+AuxIteration	47	LawAE.jensen		TWO
+AuxIteration	55	pow_costAE		
+AuxIteration	85	WindowAD.move		
+AuxIteration	92	WindowAD.move_val		
+AuxIteration	96	cuts_moveAE		
+AuxIteration	100	StageAE	seed	
+AuxIteration	113	pairAE	seed	
+AuxIteration	114	StageAE.val		
+AuxIteration	115	StageAE.fee		
+AuxIteration	117	StageAE.nonneg		
+AuxIteration	120	StageAE.lift		
+AuxIteration	137	StageAE.lift_val		
+AuxIteration	144	StageAE.lift_fee		
+AuxIteration	165	rawAE	seed	
+AuxIteration	166	magAE	seed	
+AuxIteration	167	unitAE	seed	
+AuxIteration	169	unitAE.pair		
+AuxIteration	174	StageAE.cap		
+AuxIteration	180	mag_capAE	seed	
+AuxIteration	185	energyAE		
+AuxIteration	191	normalizedAE		
+AuxIteration	202	poweredAE		TWO
+AuxIteration	228	fullAE	seed	
+AuxIteration	232	budgetAE	seed	TWO
+AuxIteration	236	cubeAE	seed	
+AuxIteration	248	full_capAE	seed	
+AuxIteration	254	liftsAE	seed	
+AuxIteration	256	lift_allAE	seed	
+AuxIteration	266	lift_budgetAE	seed	
+AuxIteration	275	budget_eqAE	seed	TWO
+AuxIteration	303	consAE		TWO
+AuxIteration	317	signedAE		TWO
+AuxIteration	339	iterationAE	seed	TWO
+AuxIteration	370	diffAE	seed	
+AuxIteration	371	meanAE	seed	
+AuxIteration	372	powerAE	seed	
+AuxIteration	376	sum_diffAE		
+AuxIteration	386	firstAE		
+AuxIteration	395	power_posAE		
+AuxIteration	402	power_shiftAE	seed	
+AuxIteration	432	LinkAE	seed	
+AuxIteration	439	LinkAE.delta		
+AuxIteration	441	LinkAE.weight		
+AuxIteration	449	LinkAE.dominate		
+AuxIteration	462	LawAE.sum		
+AuxIteration	493	costAE	seed	
+AuxIteration	494	corrAE	seed	
+AuxIteration	498	cost_posAE	seed	
+AuxIteration	503	corr_sqAE		
+AuxIteration	518	corr_boundAE	seed	
+AuxIteration	555	testAE		
+AuxIteration	561	targetAE		
+AuxIteration	610	boundedAE	seed	
+AuxIteration	613	boundedAE.diff		
+AuxIteration	619	gapAE	seed	
+AuxIteration	622	gap_triangleAE		
+AuxIteration	627	gap_shiftAE		
+AuxIteration	632	gap_pairAE		
+AuxIteration	644	offsetAE	seed	
+AuxIteration	646	offset_diffAE	seed	
+AuxIteration	656	gap_diffAE	seed	
+AuxIteration	682	sliceAE	seed	
+AuxIteration	685	slice_diffAE	seed	
+AuxIteration	690	slice_meanAE		
+AuxIteration	701	mean_capAE		
+AuxIteration	706	mean_gapAE	seed	
+AuxIteration	714	slicesAE	seed	
+AuxIteration	740	sampleAE		
+AuxIteration	746	alignedAE	seed	
+AuxIteration	750	sample_testAE		TWO
+AuxIteration	808	CycleAE	seed	
+AuxIteration	815	varAE	seed	
+AuxIteration	817	var_expandAE	seed	
+AuxIteration	820	CycleAE.I		
+AuxIteration	821	CycleAE.coeff		
+AuxIteration	823	CycleAE.tail	seed	
+AuxIteration	826	CycleAE.expand		
+AuxIteration	839	CycleAE.sum		
+AuxIteration	845	CycleAE.mass		
+AuxIteration	873	errAE		
+AuxIteration	877	flipAE		
+AuxIteration	885	err_expandAE		
+AuxIteration	898	err_oneAE		
+AuxIteration	908	rectAE		
+AuxIteration	942	var_shiftAE	seed	
+AuxIteration	949	mean_shiftAE	seed	
+AuxIteration	954	incAE	seed	
+AuxIteration	955	orbitAE	seed	
+AuxIteration	959	orbit_pairAE		
+AuxIteration	969	discAE	seed	
+AuxIteration	972	lossAE	seed	
+AuxIteration	974	orbit_sampleAE		
+AuxIteration	1021	nearAE	seed	
+AuxIteration	1023	offset_shiftAE		
+AuxIteration	1029	offset_symmAE		
+AuxIteration	1033	offset_walkAE		
+AuxIteration	1043	near_boundAE		
+AuxIteration	1052	alignAE	seed	
+AuxIteration	1087	cyclicAE	seed	
+AuxIteration	1136	var_mulAE		
+AuxIteration	1142	var_wordAE		
+AuxIteration	1161	tickAE		
+AuxIteration	1163	tick_varAE		
+AuxLinearWords	14	windowAB	seed	
+AuxLinearWords	16	window_addAB		
+AuxLinearWords	21	linearAB	seed	
+AuxLinearWords	32	BandAB	seed	
+AuxLinearWords	42	digitAB	seed	
+AuxLinearWords	43	lineAB	seed	
+AuxLinearWords	47	productAB	seed	
+AuxLinearWords	48	wordAB		
+AuxLinearWords	50	exactAB		
+AuxLinearWords	56	product_capAB		
+AuxLinearWords	65	fourAB	seed	
+AuxLinearWords	67	four_wordsAB		
+AuxLinearWords	89	padAB		
+AuxLinearWords	91	translateAB		
+AuxLinearWords	102	pad_pairAB		
+AuxLinearWords	129	liftAB	seed	
+AuxLinearWords	173	stepAB	seed	
+AuxLinearWords	175	classAB	seed	
+AuxLinearWords	220	ModesAB		
+AuxLinearWords	221	waveAB		
+AuxLinearWords	222	fejAB	seed	
+AuxLinearWords	224	fej_posAB	seed	
+AuxLinearWords	226	wave_sumAB		
+AuxLinearWords	239	kernel_pairAB		
+AuxLinearWords	264	smoothAB		
+AuxLinearWords	267	energyAB		
+AuxLinearWords	284	verticalAB		
+AuxLinearWords	287	collectAB		
+AuxLinearWords	313	vertical_boundAB		
+AuxLinearWords	345	positive_csAB		
+AuxLinearWords	359	cellAB		
+AuxLinearWords	362	cell_csAB		
+AuxLinearWords	387	rowAB		
+AuxLinearWords	390	horizontalAB		
+AuxLinearWords	414	horizontal_totalAB		
+AuxLinearWords	447	pairAB		
+AuxLinearWords	451	wordsCostAB		
+AuxLinearWords	454	row_wordsAB		
+AuxLinearWords	462	chargeAB		
+AuxLinearWords	466	words_boundAB		
+AuxLinearWords	490	dirichletAB	seed	
+AuxLinearWords	533	slotAB		
+AuxLinearWords	534	locAB	seed	
+AuxLinearWords	536	loc_divAB	seed	
+AuxLinearWords	541	loc_stepAB		
+AuxLinearWords	550	choose_slotAB		
+AuxLinearWords	597	signalAB		
+AuxLinearWords	600	factorAB	seed	
+AuxLinearWords	603	factor_capAB	seed	
+AuxLinearWords	608	signal_capAB		
+AuxLinearWords	613	signal_pairAB		
+AuxLinearWords	628	boxesAB		
+AuxLinearWords	652	heightAB		
+AuxLinearWords	653	kernelAB		
+AuxLinearWords	654	frozenAB		
+AuxLinearWords	656	driftAB		
+AuxLinearWords	660	replaceAB		
+AuxLinearWords	671	bridgeAB		
+AuxLinearWords	717	diagAB		
+AuxLinearWords	729	costAB		
+AuxLinearWords	733	reductionAB		
+AuxLinearWords	772	coeffAB		
+AuxLinearWords	775	expandAB		
+AuxLinearWords	789	parsevalAB		
+AuxLinearWords	828	wide_blurAB		
+AuxLinearWords	849	cubic_testAB		
+AuxLinearWords	890	freezeAB	seed	
+AuxLinearWords	892	freeze_capAB	seed	
+AuxLinearWords	898	freeze_errorAB	seed	
+AuxLinearWords	922	cubePhaseAB		
+AuxLinearWords	924	smooth_errorAB		
+AuxLinearWords	957	inputAB	seed	
+AuxLinearWords	960	modifiedAB		
+AuxLinearWords	964	input_errorAB		
+AuxLinearWords	1011	ray_moveAB	seed	
+AuxLinearWords	1028	move_sqAB		
+AuxLinearWords	1044	moveAB		
+AuxLinearWords	1067	deltaAB		
+AuxLinearWords	1069	horizontal_moveAB		
+AuxLinearWords	1083	vertical_idAB		
+AuxLinearWords	1090	vertical_moveAB		
+AuxLinearWords	1121	SetupAB		
+AuxLinearWords	1143	feeAB		
+AuxLinearWords	1146	GoodAB		
+AuxLinearWords	1151	SetupAB.move		
+AuxLinearWords	1199	SetupAB.jp		
+AuxLinearWords	1202	massAB		
+AuxLinearWords	1204	drift_boundAB		
+AuxLinearWords	1221	priceAB		
+AuxLinearWords	1226	billAB		
+AuxLinearWords	1249	sectionElevenAB		
+AuxLinearWords	1297	scalesAB		
+AuxLinearWords	1351	fee_boundAB		
+AuxLinearWords	1377	four_linear_wordsAB		
+AuxLinearWords	1407	omegaAB		
+AuxLinearWords	1410	restoreAB		
+AuxLinearWords	1428	cost_capAB		
+AuxLinearWords	1440	weightedWordsAB		
+AuxLinearWords	1443	payAB		
+AuxLinearWords	1478	restore_massAB		
+AuxLinearWords	1488	rateAB		
+AuxLinearWords	1490	pay_chargeAB		
+AuxLinearWords	1533	taskAB		
+AuxLinearWords	1540	rowRateAB		
+AuxLinearWords	1542	price_boundAB		
+AuxLinearWords	1561	bill_boundAB		
+AuxLinearWords	1603	finalRateAB		
+AuxLinearWords	1606	section11AB		
+AuxLinearWords	1625	shift_sizeAB		
+AuxLinearWords	1667	positive_waveAB		
+AuxLinearWords	1718	quadratic_massAB		
+AuxLinearWords	1750	mass_fullAB		
+AuxLinearWords	1778	actual_massAB		
+AuxLinearWords	1835	section11_finalAB		
+AuxMiddle	12	high		
+AuxMiddle	15	high_iff	seed	
+AuxMiddle	35	gap		
+AuxMiddle	50	separated		
+AuxMiddle	88	slope		
+AuxMiddle	91	shifts	seed	
+AuxMiddle	105	perturb		
+AuxMiddle	119	cutoff		
+AuxMiddle	122	linear		
+AuxMiddle	138	packet		
+AuxMiddle	170	budget		
+AuxMiddle	183	linear_packet		
+AuxMiddle	214	upper_mode		
+AuxMiddle	242	lower_mode		
+AuxMiddle	271	square_mode		
+AuxMiddle	301	Room		
+AuxMiddle	312	dyadic	seed	TWO
+AuxMiddle	321	Room.fit		
+AuxMiddle	325	Room.realfit		
+AuxMiddle	328	Room.np		
+AuxMiddle	330	Room.lower	seed	
+AuxMiddle	377	Room.upper		
+AuxMiddle	400	Room.square		
+AuxMiddle	420	slack	seed	TWO
+AuxMiddle	427	nonlinear_packet		
+AuxMiddle	456	Mode		
+AuxMiddle	463	width		
+AuxMiddle	465	width_mem		
+AuxMiddle	469	width_card		
+AuxMiddle	474	count		
+AuxMiddle	486	supported	seed	
+AuxMiddle	490	Scale		
+AuxMiddle	497	bounds	seed	
+AuxMiddle	502	Scale.costs	seed	
+AuxMiddle	551	sumMode		
+AuxMiddle	555	one_abs		
+AuxMiddle	559	low_packet		
+AuxMiddle	585	high_packet		
+AuxMiddle	613	quad_packet		
+AuxMiddle	665	flat_count		
+AuxMiddle	684	split_sum	seed	
+AuxMiddle	693	triple		
+AuxMiddle	695	gather		
+AuxMiddle	732	combined		
+AuxMiddle	774	plain		
+AuxMiddle	776	plain_line		
+AuxMiddle	831	sq		
+AuxMiddle	832	low		
+AuxMiddle	833	top		
+AuxMiddle	834	core		
+AuxMiddle	836	block		
+AuxMiddle	844	words	seed	
+AuxMiddle	861	decomposition	seed	
+AuxMiddle	887	discrete	seed	
+AuxMiddle	972	horizontal	seed	
+AuxMiddle	994	Test		
+AuxMiddle	996	avg		
+AuxMiddle	1052	twisted	seed	
+AuxMiddle	1069	plain_budget		
+AuxMiddle	1084	untwisted		
+AuxMiddle	1118	intervalMode		
+AuxMiddle	1122	interval		
+AuxMiddle	1139	retained		
+AuxMiddle	1141	replace_interval		
+AuxMiddle	1180	offset		
+AuxNice3	12	len		
+AuxNice3	15	dig		
+AuxNice3	18	lowDigits	seed	
+AuxNice3	22	word		
+AuxNice3	25	Pandigital	seed	
+AuxNice3	32	Nice	seed	
+AuxNice3	46	powTwoFamily	seed	
+AuxNice3	51	rootLen	seed	
+AuxNice3	55	rootBound		
+AuxNice3	58	lengthRoots		
+AuxNice3	64	DigitSumOK	seed	
+AuxNice3	70	sieveRoots		
+AuxNice3	74	I		
+AuxNice3	77	A		
+AuxNice3	79	cubeMiddle		
+AuxNice3	84	cubeExterior		
+AuxNice3	91	MiddleUsesLeftover		
+AuxNice3	107	scaled		
+AuxNice3	109	scaled_step		
+AuxNice3	125	scaled_mono		
+AuxNice3	130	benchmark		
+AuxNice3	134	benchmark_lower		
+AuxNice3	164	blend_bound		
+AuxNice3	198	exteriorMass		
+AuxNice3	201	middleMass		
+AuxNice3	203	factorization	seed	
+AuxNice3	208	good		
+AuxNice3	211	mask	seed	
+AuxNice3	214	mask_eq		
+AuxNice3	230	count_eq	seed	
+AuxNice3	238	centered		
+AuxNice3	286	transfer		
+AuxNice3	340	digits_short		
+AuxNice3	356	lengths	seed	
+AuxNice3	373	outer_range		
+AuxNice3	401	low		
+AuxNice3	402	high		
+AuxNice3	405	rest		
+AuxNice3	408	afterSquare		
+AuxNice3	410	guards		
+AuxNice3	414	unused	seed	
+AuxNice3	416	exterior_split		
+AuxNice3	423	exterior_lengths		
+AuxNice3	435	exterior_valid		
+AuxNice3	462	wordSum		
+AuxNice3	471	test		
+AuxNice3	474	test_cons		
+AuxNice3	486	zero_words		
+AuxNice3	491	count_words		
+AuxNice3	533	squareBlock		
+AuxNice3	536	cubeBlock		
+AuxNice3	539	cube_perm		
+AuxNice3	554	square_perm		
+AuxNice3	569	split_valid		
+AuxNice3	613	fill	seed	
+AuxNice3	615	fill_nonneg		
+AuxNice3	617	fill_le_one		
+AuxNice3	622	join_desc		
+AuxNice3	630	join_fill		
+AuxNice3	635	exterior_eq		
+AuxNice3	642	telescope		
+AuxNice3	651	exterior_lower		
+AuxNice3	665	inclusion		
+AuxNice3	667	inclusion_step		
+AuxNice3	690	projected		
+AuxNice3	692	projected_bounds		
+AuxNice3	705	projection_sum		
+AuxNice3	714	small_error		
+AuxNice3	726	combine_counts		
+AuxNice3	749	Jset		
+AuxNice3	750	X₁set		
+AuxNice3	751	Xset		
+AuxNice3	753	initial	seed	
+AuxNice3	754	squareP		
+AuxNice3	755	cubeP		
+AuxNice3	756	err		
+AuxNice3	758	stage_identity		
+AuxNice3	763	stage_limits		
+AuxNice3	778	Comparisons		
+AuxNice3	787	comparison_lower		
+AuxNice3	800	exterior_count		
+AuxNice3	805	typical_count		
+AuxNice3	923	avoided_fill		
+AuxNice3	932	avoiding		
+AuxNice3	935	inclusion_nonneg		
+AuxNice3	941	inclusion_from_counts		
+AuxNice3	953	guard_inclusion		
+AuxNice3	966	final_inclusion		
+AuxNice3	986	inclusion_power		
+AuxNice3	1010	alphabet_expand		
+AuxNice3	1034	alphabet_product		TWO
+AuxNice3	1070	product_exp		
+AuxNice3	1081	exponential_moment		TWO
+AuxNice3	1123	exp_tail		
+AuxNice3	1138	typical		
+AuxNice3	1142	finite_union		
+AuxNice3	1155	single_tail		TWO
+AuxNice3	1176	grid_exterior		TWO
+AuxNice3	1228	ExteriorData		TWO
+AuxNice3	1249	ExteriorData.lower	seed	
+AuxNice3	1370	dyadic_split	seed	TWO,P2
+AuxNice3	1404	regular	seed	
+AuxNice3	1407	dyadic_three	seed	POW,TWO
+AuxNice3	1417	units_separate	seed	POW,TWO
+AuxNice3	1427	affine_injective		POW,TWO
+AuxNice3	1440	square_lift	seed	
+AuxNice3	1448	cube_lift	seed	
+AuxNice3	1457	regular_lift	seed	
+AuxNice3	1466	block_slopes		POW,TWO,COP
+AuxNice3	1527	failures	seed	
+AuxNice3	1529	count_or		
+AuxNice3	1537	count_three	seed	
+AuxNice3	1545	filter_injective		
+AuxNice3	1555	step_cost	seed	POW,TWO
+AuxNice3	1567	regular_cost	seed	POW,TWO,COP
+AuxNice3	1599	range_blocks		
+AuxNice3	1605	failures_sum	seed	
+AuxNice3	1609	failures_blocks		
+AuxNice3	1613	block_bound	seed	
+AuxNice3	1629	bottom		
+AuxNice3	1633	bottom_length	seed	
+AuxNice3	1638	bottom_perm	seed	
+AuxNice3	1657	digit_shift	seed	
+AuxNice3	1664	bottom_shift	seed	
+AuxNice3	1678	clearBottom		
+AuxNice3	1680	first_cost		POW,TWO
+AuxNice3	1691	prefix_cost		POW,TWO
+AuxNice3	1723	failures_columns	seed	
+AuxNice3	1729	low_step		POW,TWO
+AuxNice3	1747	low_clear		POW,TWO
+AuxNice3	1760	failures_mono	seed	
+AuxNice3	1766	low_collisions		POW,TWO
+AuxNice3	1790	sign_count		POW,TWO
+AuxNice3	1827	split_test		
+AuxNice3	1848	sign_sum		POW,TWO
+AuxNice3	1868	word_add		
+AuxNice3	1876	word_scale		
+AuxNice3	1884	word_exchange		
+AuxNice3	1892	append_count		
+AuxNice3	1904	refresh_sum		POW,TWO
+AuxNice3	1944	pass		
+AuxNice3	1946	signError		
+AuxNice3	1950	sign_identity		TWO
+AuxNice3	1975	signed_transfer		TWO
+AuxNice3	2005	fill_positive		
+AuxNice3	2010	fill_floor		
+AuxNice3	2024	normalize_step		
+AuxNice3	2037	normalized_transfer		
+AuxNice3	2053	descent	seed	
+AuxNice3	2077	phase		
+AuxNice3	2078	slope		
+AuxNice3	2080	secant		
+AuxNice3	2095	small_slope		
+AuxNice3	2125	spaced_count	seed	
+AuxNice3	2158	zone		
+AuxNice3	2159	closePhase		
+AuxNice3	2161	near_count		
+AuxNice3	2178	near_union		
+AuxNice3	2220	phase_bound		
+AuxNice3	2227	leading_count		
+AuxNice3	2294	digit_interval		
+AuxNice3	2314	Position		
+AuxNice3	2318	Position.power	seed	
+AuxNice3	2319	Position.read		
+AuxNice3	2320	Position.U		
+AuxNice3	2322	Position.V		
+AuxNice3	2325	read_phase		
+AuxNice3	2337	pair_phase		
+AuxNice3	2348	forbidden_phase		
+AuxNice3	2365	phase_rate		
+AuxNice3	2383	headScale		
+AuxNice3	2387	head_event		
+AuxNice3	2418	headOK	seed	
+AuxNice3	2421	head_start	seed	
+AuxNice3	2482	startLoss		
+AuxNice3	2490	highCost		
+AuxNice3	2493	joint_start_loss		POW,TWO
+AuxNice3	2600	short_mod	seed	
+AuxNice3	2606	mode_block		P2
+AuxNice3	2664	primitive_modes		TWO,P2
+AuxNice3	2692	rootZ	seed	
+AuxNice3	2694	root_order		
+AuxNice3	2712	root_unit		
+AuxNice3	2717	root_period	seed	
+AuxNice3	2722	root_distinct		
+AuxNice3	2738	root_filter		
+AuxNice3	2746	root_orthogonal	seed	
+AuxNice3	2776	lattice		
+AuxNice3	2777	wave		
+AuxNice3	2778	synth		
+AuxNice3	2780	energy		
+AuxNice3	2783	wave_orthogonal		
+AuxNice3	2806	grid_parseval		
+AuxNice3	2836	coeff		
+AuxNice3	2839	grid_inversion		
+AuxNice3	2875	speed		
+AuxNice3	2877	mode_reduction		TWO,P2
+AuxNice3	2901	active_count		TWO
+AuxNice3	2912	move		
+AuxNice3	2914	lineMean		
+AuxNice3	2916	resonant		
+AuxNice3	2919	wave_move		
+AuxNice3	2930	line_projection		
+AuxNice3	2957	residue		
+AuxNice3	2958	fiberZero	seed	
+AuxNice3	2961	coarse_wave		
+AuxNice3	2970	coarse_zero		
+AuxNice3	2989	mode_energy		TWO
+AuxNice3	3005	low_grid_mixing		TWO
+AuxNice3	3034	offsets		
+AuxNice3	3035	actualLine	seed	
+AuxNice3	3038	actual_line		
+AuxNice3	3054	mean_unit		
+AuxNice3	3066	shift_loss		
+AuxNice3	3077	residue_average		
+AuxNice3	3092	offset_replacement		
+AuxNice3	3134	hits	seed	
+AuxNice3	3137	offsetTV		
+AuxNice3	3140	offset_tv		
+AuxNice3	3163	uniform_energy		TWO
+AuxNice3	3177	actual_mixing		TWO
+AuxNice3	3194	weighted_mixing		TWO
+AuxNice3	3219	complete_shift		
+AuxNice3	3227	resonant_size		COP
+AuxNice3	3255	chirp		
+AuxNice3	3257	chirp_period		
+AuxNice3	3263	chirp_diff		
+AuxNice3	3270	quadratic_energy		
+AuxNice3	3311	offsetWave		
+AuxNice3	3314	root_scale		
+AuxNice3	3324	offset_phase		
+AuxNice3	3338	offset_correlation		
+AuxNice3	3345	linear_vanish		
+AuxNice3	3353	offset_linear		
+AuxNice3	3368	pair_energy		
+AuxNice3	3398	offset_unit		
+AuxNice3	3404	offset_energy		
+AuxNice3	3421	divisorsOf	seed	
+AuxNice3	3423	gcd_product		
+AuxNice3	3430	multiples_count		
+AuxNice3	3450	gcd_sum		
+AuxNice3	3470	root_gcd_bound		
+AuxNice3	3492	waveEnergy		
+AuxNice3	3495	gcd_sum_real		
+AuxNice3	3499	wave_bound		
+AuxNice3	3509	band_energy		
+AuxNice3	3522	linear_energy		
+AuxNice3	3564	dyadic_divisors		TWO,P2
+AuxNice3	3580	reverse_gcd		
+AuxNice3	3590	reverse_energy		
+AuxNice3	3607	negative_linear		
+AuxNice3	3633	excess	seed	
+AuxNice3	3636	excess_eq		
+AuxNice3	3678	bandTest		
+AuxNice3	3681	test_energy		
+AuxNice3	3705	Majorants		
+AuxNice3	3711	sum_sqrt_bound		
+AuxNice3	3721	smoothed_tv		
+AuxNice3	3744	reduced_low_mixing		TWO
+AuxNice3	3764	signedBand		
+AuxNice3	3767	rectangle		
+AuxNice3	3771	union_weight		
+AuxNice3	3777	signed_sum		
+AuxNice3	3789	energyCap		
+AuxNice3	3793	rectangle_energy		
+AuxNice3	3838	dyadic_transfer_bound		TWO
+AuxNice3	3862	sine_quarter		
+AuxNice3	3873	root_norm		
+AuxNice3	3879	chord		
+AuxNice3	3911	fejerRaw		
+AuxNice3	3913	fejer_decay		
+AuxNice3	3933	gap		
+AuxNice3	3934	spill		
+AuxNice3	3936	gap_pos		
+AuxNice3	3943	gap_total		
+AuxNice3	3949	gap_decay		
+AuxNice3	3959	fejer_tail		
+AuxNice3	3997	kernel		
+AuxNice3	3998	symbolK		
+AuxNice3	4001	raw_spectrum		
+AuxNice3	4020	kernel_pos		
+AuxNice3	4023	kernel_sum		
+AuxNice3	4040	off_band		
+AuxNice3	4069	symbol_bound		
+AuxNice3	4090	shiftFine		
+AuxNice3	4092	massK		
+AuxNice3	4093	smooth		
+AuxNice3	4095	tapered		
+AuxNice3	4098	wave_shift		
+AuxNice3	4107	smooth_formula		
+AuxNice3	4128	band_inside		
+AuxNice3	4133	rectangle_inside		
+AuxNice3	4146	tapered_zero		
+AuxNice3	4167	tapered_bound		
+AuxNice3	4195	smooth_band		
+AuxNice3	4221	edge		
+AuxNice3	4224	padded	seed	
+AuxNice3	4227	padded_bounds		
+AuxNice3	4232	stay_cell		
+AuxNice3	4254	inner_cover		
+AuxNice3	4269	real_blocks	seed	
+AuxNice3	4275	edge_count		
+AuxNice3	4287	edge_mass		
+AuxNice3	4309	coarse_total		
+AuxNice3	4321	coarse_pairs		
+AuxNice3	4331	pad_mass		
+AuxNice3	4367	farK		
+AuxNice3	4369	far_pos		
+AuxNice3	4375	far_budget		
+AuxNice3	4386	smoothed_cover		
+AuxNice3	4445	padError		
+AuxNice3	4447	fejer_majorants		
+AuxNice3	4464	fejer_tv		
+AuxNice3	4474	low_pair_bound	seed	TWO
+AuxNice3	4492	paired		
+AuxNice3	4494	low_reduce	seed	
+AuxNice3	4503	low_cat	seed	
+AuxNice3	4512	pair_len	seed	
+AuxNice3	4515	pair_cat		
+AuxNice3	4522	pass_perm		
+AuxNice3	4527	digit_enumerate		
+AuxNice3	4542	pair_average		
+AuxNice3	4579	highPart	seed	
+AuxNice3	4581	fiber_sum	seed	
+AuxNice3	4610	fluct		
+AuxNice3	4615	pass_bounds		
+AuxNice3	4619	fluct_bound		
+AuxNice3	4633	fluct_centered		
+AuxNice3	4657	lowWord	seed	
+AuxNice3	4658	lowKeep	seed	
+AuxNice3	4660	lowFree	seed	
+AuxNice3	4663	pair_reduce		
+AuxNice3	4667	low_layout	seed	
+AuxNice3	4689	low_period		
+AuxNice3	4696	lowTotal		
+AuxNice3	4698	survival		
+AuxNice3	4701	repeat_low		
+AuxNice3	4714	lowErr		
+AuxNice3	4717	block_sum		
+AuxNice3	4733	mixCost	seed	
+AuxNice3	4737	low_word_mix		POW,TWO
+AuxNice3	4770	low_step_bound		POW,TWO
+AuxNice3	4820	cap_algebra		
+AuxNice3	4844	cap_rate		
+AuxNice3	4864	pad_rate		
+AuxNice3	4871	cost_square		POW,TWO
+AuxNice3	4895	absorb_signs	seed	TWO
+AuxNice3	4904	rate_step	seed	POW,TWO
+AuxNice3	4927	tau_linear		TWO
+AuxNice3	4932	block_divisors	seed	TWO
+AuxNice3	4938	block_step		POW,TWO
+AuxNice3	4984	low_adjacent		POW,TWO
+AuxNice3	5001	low_survival		POW,TWO
+AuxNice3	5039	speed_shift		
+AuxNice3	5058	speed_multiplicity		POW,TWO,P2
+AuxNice3	5094	polySum		
+AuxNice3	5097	scalar_parseval		
+AuxNice3	5127	complex_cauchy		
+AuxNice3	5134	poly_energy		
+AuxNice3	5170	slope_energy		POW,TWO,P2
+AuxNice3	5204	moving	seed	
+AuxNice3	5208	moving_identity		
+AuxNice3	5234	varying_mode		POW,TWO,P2
+AuxNice3	5254	varying_grid		POW,TWO,P2
+AuxNice3	5284	progression_multiplicity		COP
+AuxNice3	5302	moving_energy_bound		
+AuxNice3	5310	progression_energy		TWO,COP
+AuxNice3	5341	progMean		
+AuxNice3	5344	prog_unit		
+AuxNice3	5356	prog_square		TWO,COP
+AuxNice3	5370	select_grid		
+AuxNice3	5389	progressions_max		TWO,COP
+AuxNice3	5418	grouped_grid		
+AuxNice3	5445	empirical_grid		
+AuxNice3	5460	selected_progressions		TWO,COP
+AuxNice3	5504	translated_pair		
+AuxNice3	5519	translatedMean		
+AuxNice3	5522	joint_numeric		POW,TWO
+AuxNice3	5539	joint_transfer		POW,TWO,COP
+AuxNice3	5575	word_join		
+AuxNice3	5585	short_words		
+AuxNice3	5595	partialPair		
+AuxNice3	5598	partial_average		
+AuxNice3	5617	uneven		
+AuxNice3	5622	uneven_bound		
+AuxNice3	5636	uneven_centered		
+AuxNice3	5661	inventory_budget		TWO
+AuxNice3	5689	wide_divisors		POW,TWO
+AuxNice3	5698	digitTest		
+AuxNice3	5701	joint_digits		POW,TWO,COP
+AuxNice3	5741	progLen		
+AuxNice3	5743	prog_iff		
+AuxNice3	5749	prog_size		
+AuxNice3	5761	prog_sum		
+AuxNice3	5781	classStart		
+AuxNice3	5783	class_iff		
+AuxNice3	5815	finite_codes		
+AuxNice3	5833	historyError		
+AuxNice3	5840	history_identity		
+AuxNice3	5858	history_estimate		POW,TWO
+AuxNice3	5916	nearCuts		
+AuxNice3	5919	cut_count		
+AuxNice3	5928	cutList		
+AuxNice3	5931	away_constant		
+AuxNice3	5942	translated_cost		
+AuxNice3	5959	compare_sums		
+AuxNice3	5984	jointAt		
+AuxNice3	5988	joint_unit		
+AuxNice3	5997	frozenAt		
+AuxNice3	6001	freeze_cost		
+AuxNice3	6030	frozen_sum		
+AuxNice3	6063	unfrozen_estimate		POW,TWO
+AuxNice3	6108	count_transitions		
+AuxNice3	6122	prefixGuard		
+AuxNice3	6125	prefix_cuts		
+AuxNice3	6160	lowerGuard		
+AuxNice3	6163	guarded_transfer		POW,TWO
+AuxNice3	6195	guard_size		
+AuxNice3	6216	guard_error		
+AuxNice3	6239	joint_step		POW,TWO
+AuxNice3	6275	restSet		
+AuxNice3	6278	pass_nilset		
+AuxNice3	6283	pass_split		
+AuxNice3	6303	conditional_pass		
+AuxNice3	6320	rest_empty		
+AuxNice3	6324	rest_append		
+AuxNice3	6345	bottom_range		
+AuxNice3	6361	combine		
+AuxNice3	6364	combine_sub		
+AuxNice3	6370	historyError		
+AuxNice3	6377	history_identity		
+AuxNice3	6395	history_estimate		POW,TWO
+AuxNice3	6445	jointAt		
+AuxNice3	6449	joint_unit		
+AuxNice3	6458	frozenAt		
+AuxNice3	6462	freeze_cost		
+AuxNice3	6491	frozen_sum		
+AuxNice3	6516	unfrozen_estimate		POW,TWO
+AuxNice3	6553	lowerGuard		
+AuxNice3	6555	guarded_transfer		POW,TWO
+AuxNice3	6579	joint_step		POW,TWO
+AuxNice3	6615	cross_rest		
+AuxNice3	6646	low_shorten		
+AuxNice3	6650	partial_layout		
+AuxNice3	6660	layout_kept		
+AuxNice3	6675	joint_identity		
+AuxNice3	6713	Sieve	seed	
+AuxNice3	6728	D		
+AuxNice3	6729	upper		
+AuxNice3	6730	success		
+AuxNice3	6733	massAt		
+AuxNice3	6734	ratio		
+AuxNice3	6735	labels		
+AuxNice3	6737	local_step		
+AuxNice3	6770	joint_decay		
+AuxNice3	6810	Scale		POW,TWO
+AuxNice3	6818	ratio_step		
+AuxNice3	6854	joint_iteration		
+AuxNice3	6884	joint_transfer_complete		
+AuxNice3	6910	exteriorSieve		
+AuxNice3	6923	exterior_iteration		POW,TWO
+AuxNice3	6955	turnZ	seed	
+AuxNice3	6956	cotWeight		
+AuxNice3	6958	turn_norm	seed	
+AuxNice3	6960	turn_add	seed	
+AuxNice3	6963	turn_int	seed	
+AuxNice3	6969	cot_sine		
+AuxNice3	6977	cot_bound		
+AuxNice3	6984	cot_anti		
+AuxNice3	7003	twist		
+AuxNice3	7005	twist_identity		
+AuxNice3	7030	twist_le		
+AuxNice3	7035	twist_diff		
+AuxNice3	7049	turn_segment		
+AuxNice3	7091	first_difference		
+AuxNice3	7113	deltaF		
+AuxNice3	7115	increment_band		
+AuxNice3	7157	separatedInc		
+AuxNice3	7160	short_inc		
+AuxNice3	7170	unit_inc		
+AuxNice3	7213	second_difference_sum		
+AuxNice3	7234	inc_from_steps		
+AuxNice3	7253	curvePhase		
+AuxNice3	7256	curve_inc		
+AuxNice3	7265	curve_gap		
+AuxNice3	7294	curve_sum		
+AuxNice3	7343	modeCap		
+AuxNice3	7346	curve_uniform		
+AuxNice3	7370	turn_neg	seed	
+AuxNice3	7374	curve_signed		
+AuxNice3	7397	sin_linear		
+AuxNice3	7407	turn_lip	seed	
+AuxNice3	7422	tick		
+AuxNice3	7423	freq		
+AuxNice3	7425	freq_bounds		
+AuxNice3	7437	turn_tick		
+AuxNice3	7458	tickPair		
+AuxNice3	7459	tick_error		
+AuxNice3	7469	tick_wave		
+AuxNice3	7487	slopeTick		
+AuxNice3	7488	graphTick		
+AuxNice3	7491	graph_mode		
+AuxNice3	7536	eraseWave		
+AuxNice3	7538	wave_erase		
+AuxNice3	7554	smooth_erase		
+AuxNice3	7579	band_size		
+AuxNice3	7594	graph_smoothing		
+AuxNice3	7638	smooth_total		
+AuxNice3	7657	slope_fibers		
+AuxNice3	7698	graphLoss		
+AuxNice3	7700	densityCap		
+AuxNice3	7702	graph_average		
+AuxNice3	7750	abs_segment		
+AuxNice3	7755	segment_gap		
+AuxNice3	7761	sample_error		
+AuxNice3	7791	Strip	seed	
+AuxNice3	7811	P		
+AuxNice3	7812	row		
+AuxNice3	7813	variation		
+AuxNice3	7815	monotone_cost		
+AuxNice3	7824	row_cost		
+AuxNice3	7853	prefix_cancel		
+AuxNice3	7873	cancel		
+AuxNice3	7883	blockLoss		
+AuxNice3	7885	adjusted		
+AuxNice3	7912	block		
+AuxNice3	7914	fan		
+AuxNice3	7937	cyclic	seed	
+AuxNice3	7948	block_bound	seed	
+AuxNice3	7962	corr		
+AuxNice3	7965	corr_eq		
+AuxNice3	7995	corr_le		
+AuxNice3	8010	dot		
+AuxNice3	8013	dot_far		
+AuxNice3	8042	nearCap		
+AuxNice3	8043	farCap		
+AuxNice3	8044	totalCap		
+AuxNice3	8046	dot_bound		
+AuxNice3	8059	row_square		
+AuxNice3	8090	lineSum		
+AuxNice3	8092	strip_square		
+AuxNice3	8122	rays		
+AuxNice3	8123	ray		
+AuxNice3	8124	prim		
+AuxNice3	8125	mesh		
+AuxNice3	8127	prim_square		
+AuxNice3	8132	mesh_energy		
+AuxNice3	8141	prim_mesh		
+AuxNice3	8178	testLine		
+AuxNice3	8179	lineBudget		
+AuxNice3	8183	line_unit		
+AuxNice3	8192	line_maximal		
+AuxNice3	8214	lifted		
+AuxNice3	8218	lift_total		
+AuxNice3	8234	rising_cost		
+AuxNice3	8250	envelope		
+AuxNice3	8263	stable_path		
+AuxNice3	8304	admissibleEnds		
+AuxNice3	8306	pick_peak		
+AuxNice3	8311	ends		
+AuxNice3	8312	peak		
+AuxNice3	8313	end_ok		
+AuxNice3	8317	peak_unit		
+AuxNice3	8320	peak_max		
+AuxNice3	8324	gridPeak		
+AuxNice3	8325	peak_total		
+AuxNice3	8345	pathTest		
+AuxNice3	8354	shadow		
+AuxNice3	8360	path_peak		
+AuxNice3	8385	smooth_local		
+AuxNice3	8439	wrap_slope		
+AuxNice3	8447	wrap_offset		
+AuxNice3	8453	quotient_gap		
+AuxNice3	8467	anchor		
+AuxNice3	8469	shifted_shadow		
+AuxNice3	8515	noiseLoss		
+AuxNice3	8517	line_local		
+AuxNice3	8543	mixLoss		
+AuxNice3	8547	leading_grid_mixing		
+AuxNice3	8578	arc		
+AuxNice3	8580	arc_remainder		
+AuxNice3	8607	tick_bracket		
+AuxNice3	8619	arc_tick		
+AuxNice3	8679	arcPath		
+AuxNice3	8681	arc_shadow		
+AuxNice3	8702	leading_curve_mixing		
+AuxNice3	8736	headFluct		
+AuxNice3	8741	head_unit		
+AuxNice3	8754	head_period		
+AuxNice3	8761	head_center		
+AuxNice3	8793	repeat_cell		
+AuxNice3	8799	digitStrip		
+AuxNice3	8831	variationBudget		
+AuxNice3	8834	weight_abel		
+AuxNice3	8859	weighted_path		
+AuxNice3	8892	HeadSample		
+AuxNice3	8918	P		
+AuxNice3	8919	W		
+AuxNice3	8920	strip		
+AuxNice3	8923	Regular		
+AuxNice3	8945	loss		
+AuxNice3	8948	point		
+AuxNice3	8950	kept	seed	
+AuxNice3	8951	free	seed	
+AuxNice3	8953	test_mix		
+AuxNice3	8977	samples		
+AuxNice3	8978	law		
+AuxNice3	8980	retain		
+AuxNice3	8981	extend		
+AuxNice3	8983	leading_step		
+AuxNice3	9020	history_variation		
+AuxNice3	9047	arc_mono		
+AuxNice3	9052	cell		
+AuxNice3	9053	history		
+AuxNice3	9055	parentLoss		
+AuxNice3	9057	cell_variation		
+AuxNice3	9084	parent_step		
+AuxNice3	9120	tick_div		
+AuxNice3	9134	head_perm		
+AuxNice3	9149	coords		
+AuxNice3	9151	digitsAt		
+AuxNice3	9165	sampled	seed	
+AuxNice3	9168	x_tick		
+AuxNice3	9179	y_tick		
+AuxNice3	9188	sample_parent		
+AuxNice3	9216	sample_words		
+AuxNice3	9230	sample_short		
+AuxNice3	9239	head_layout		
+AuxNice3	9266	leadingRatio		
+AuxNice3	9269	prefix_survival		
+AuxNice3	9302	Plan		
+AuxNice3	9320	x		
+AuxNice3	9321	Y		
+AuxNice3	9322	W		
+AuxNice3	9323	M		
+AuxNice3	9324	D		
+AuxNice3	9325	bw		
+AuxNice3	9328	big		
+AuxNice3	9331	xp		
+AuxNice3	9332	yp		
+AuxNice3	9333	wp		
+AuxNice3	9334	mp		
+AuxNice3	9335	cp		
+AuxNice3	9342	powers	seed	
+AuxNice3	9344	sample		
+AuxNice3	9367	width		
+AuxNice3	9370	mesh		
+AuxNice3	9383	power_room		
+AuxNice3	9393	noise	seed	
+AuxNice3	9403	noise_small		
+AuxNice3	9405	noise_lower		
+AuxNice3	9415	kernel_fits		
+AuxNice3	9434	sp		
+AuxNice3	9440	cm		
+AuxNice3	9445	bigR		
+AuxNice3	9447	dp		
+AuxNice3	9452	sizeR		
+AuxNice3	9456	dm		
+AuxNice3	9461	dlow		
+AuxNice3	9475	slope_range		
+AuxNice3	9509	regular	seed	
+AuxNice3	9585	curveCoeff		
+AuxNice3	9587	band_coefficient		
+AuxNice3	9606	bandPlan		
+AuxNice3	9626	inside_band		
+AuxNice3	9646	bin_error		
+AuxNice3	9689	law_sum		
+AuxNice3	9722	RootMesh		
+AuxNice3	9738	y		
+AuxNice3	9739	scale		
+AuxNice3	9740	root		
+AuxNice3	9741	point		
+AuxNice3	9742	T		
+AuxNice3	9743	J		
+AuxNice3	9744	mass		
+AuxNice3	9745	Z		
+AuxNice3	9746	C		
+AuxNice3	9747	posY		
+AuxNice3	9748	posS		
+AuxNice3	9749	posC		
+AuxNice3	9750	monoY		
+AuxNice3	9751	monoT		
+AuxNice3	9754	monoJ		
+AuxNice3	9755	ceil_error		
+AuxNice3	9767	mass_formula		
+AuxNice3	9784	mass_anti		
+AuxNice3	9791	mass_bound		
+AuxNice3	9810	tick_fraction		
+AuxNice3	9818	realY		
+AuxNice3	9819	pairAt		
+AuxNice3	9820	rootsAt		
+AuxNice3	9821	bin_start		
+AuxNice3	9829	arc_exact		
+AuxNice3	9834	pair_exact		
+AuxNice3	9840	indexSum		
+AuxNice3	9841	pair_mono		
+AuxNice3	9845	index_mono		
+AuxNice3	9861	exactMass		
+AuxNice3	9863	sampleMass		
+AuxNice3	9866	compare		
+AuxNice3	9919	aligns		
+AuxNice3	9920	weights		
+AuxNice3	9921	testPair		
+AuxNice3	9923	integerRatio		
+AuxNice3	9925	rounding	seed	
+AuxNice3	9928	y_block		
+AuxNice3	9933	sample_eq		
+AuxNice3	9947	ratio_error		
+AuxNice3	9956	integer_step		
+AuxNice3	9987	strip_rate		
+AuxNice3	10045	nW		
+AuxNice3	10047	xone		
+AuxNice3	10048	yone		
+AuxNice3	10049	bone		
+AuxNice3	10050	msq		
+AuxNice3	10051	mode_rate		
+AuxNice3	10079	graph_rate		
+AuxNice3	10111	density_rate		
+AuxNice3	10124	grid		
+AuxNice3	10125	line_rate		
+AuxNice3	10136	line_mass		
+AuxNice3	10165	noise_rate		
+AuxNice3	10177	loss_split		
+AuxNice3	10190	loss_rate		
+AuxNice3	10206	parent_rate		
+AuxNice3	10227	depth		
+AuxNice3	10228	matchRoot		
+AuxNice3	10229	prefix_count		
+AuxNice3	10258	mainSize		
+AuxNice3	10259	weight_size		
+AuxNice3	10282	round_size		
+AuxNice3	10316	mix_size		
+AuxNice3	10346	full		
+AuxNice3	10347	keptDepth		
+AuxNice3	10349	cost_nonneg		
+AuxNice3	10352	round_rate		
+AuxNice3	10372	uniform_prefix_step		
+AuxNice3	10403	trim_count		
+AuxNice3	10417	window		
+AuxNice3	10421	cell_width		
+AuxNice3	10432	window_error		
+AuxNice3	10457	step_tick		
+AuxNice3	10465	cover_window		
+AuxNice3	10479	rootPrefix		
+AuxNice3	10482	prefixRatio		
+AuxNice3	10487	edge_round		
+AuxNice3	10513	edge_size		
+AuxNice3	10533	trimmed_step		
+AuxNice3	10575	LegalBand	seed	
+AuxNice3	10598	law		
+AuxNice3	10599	volume	seed	
+AuxNice3	10601	size_link		
+AuxNice3	10622	size_fit		
+AuxNice3	10648	band_step		
+AuxNice3	10708	dropScale		
+AuxNice3	10710	drop_bounds		
+AuxNice3	10730	absorb_head		TWO
+AuxNice3	10742	one_drop		POW,TWO
+AuxNice3	10773	bounded_drop		POW,TWO
+AuxNice3	10797	leading_transfer	seed	POW,TWO
+AuxNice3	10822	clipped		
+AuxNice3	10825	clip_len		
+AuxNice3	10828	clip_eq		
+AuxNice3	10835	skip_words		
+AuxNice3	10848	clip_average		
+AuxNice3	10875	clipFluct		
+AuxNice3	10880	clip_unit		
+AuxNice3	10893	clip_period		
+AuxNice3	10900	clip_center		
+AuxNice3	10924	clipStrip		
+AuxNice3	10958	clipFree		
+AuxNice3	10959	clipExtend		
+AuxNice3	10961	clip_mix		
+AuxNice3	10974	clip_step		
+AuxNice3	11002	clip_parent		
+AuxNice3	11038	clipped_cat		
+AuxNice3	11053	clip_words		
+AuxNice3	11076	clipRatio		
+AuxNice3	11080	clip_sample		
+AuxNice3	11120	clipTest		
+AuxNice3	11122	clippedRatio		
+AuxNice3	11125	clip_eq_sample		
+AuxNice3	11139	clipped_error		
+AuxNice3	11149	clip_pass		
+AuxNice3	11158	splitRatio		
+AuxNice3	11171	fill_rate		
+AuxNice3	11186	clip_inside		
+AuxNice3	11237	clip_edge		
+AuxNice3	11254	clip_trimmed		
+AuxNice3	11287	splitLaw		
+AuxNice3	11288	split_step		
+AuxNice3	11338	split_drop		POW,TWO
+AuxNice3	11370	common_depth		POW,TWO
+AuxNice3	11396	unequal_transfer		POW,TWO
+AuxNice3	11434	residue_sum		COP
+AuxNice3	11452	residueMean		
+AuxNice3	11453	residueDrift		
+AuxNice3	11455	residueSum		
+AuxNice3	11458	drift_cap		COP
+AuxNice3	11491	independent_residue		COP
+AuxNice3	11532	root		
+AuxNice3	11533	pair		
+AuxNice3	11535	heads		
+AuxNice3	11536	indices		
+AuxNice3	11537	stages		
+AuxNice3	11539	jointMass		
+AuxNice3	11541	productMass		
+AuxNice3	11544	pair_order		
+AuxNice3	11550	top_bound		
+AuxNice3	11561	independent_low		COP
+AuxNice3	11608	pass_rest		
+AuxNice3	11623	rest_valid		
+AuxNice3	11633	productRatio		
+AuxNice3	11636	heads_len		
+AuxNice3	11641	product_low_formula		
+AuxNice3	11673	split_mass		
+AuxNice3	11677	product_low		POW,TWO
+AuxNice3	11699	product_head_formula		
+AuxNice3	11735	equal_split		
+AuxNice3	11739	product_upper		
+AuxNice3	11767	normalizedJoint		
+AuxNice3	11770	start_independent		COP
+AuxNice3	11791	two_starts		POW,TWO,COP
+AuxNice3	11824	root_order		
+AuxNice3	11827	class_sum		
+AuxNice3	11868	sieve	seed	
+AuxNice3	11871	sieve_link		
+AuxNice3	11915	separation_rate		POW,TWO
+AuxNice3	11931	period_coprime		COP
+AuxNice3	11936	residual		
+AuxNice3	11940	room		POW,TWO
+AuxNice3	11971	four_groups		POW,TWO,COP
+AuxNice3	12025	crude_fill_bound		
+AuxNice3	12031	low_upper		
+AuxNice3	12041	high_upper		
+AuxNice3	12050	volume_bound		
+AuxNice3	12053	class_bound		
+AuxNice3	12077	residual_cap		
+AuxNice3	12092	start_budget		POW,TWO
+AuxNice3	12114	blockChoice		
+AuxNice3	12116	block_choice		POW,TWO
+AuxNice3	12129	startAllowance		
+AuxNice3	12135	uniform_four_groups		POW,TWO
+AuxNice3	12164	bandBlock		SUB
+AuxNice3	12166	band_index		POW,TWO,SUB
+AuxNice3	12204	block_size		POW,TWO,SUB
+AuxNice3	12214	fitsPowers	seed	
+AuxNice3	12217	sixth_fit		
+AuxNice3	12240	CompleteBand	seed	
+AuxNice3	12243	block_card		POW,TWO,SUB
+AuxNice3	12280	population		POW,TWO,SUB
+AuxNice3	12289	root_cap	seed	POW,TWO,SUB
+AuxNice3	12332	classCost		
+AuxNice3	12333	allowance_cap		
+AuxNice3	12353	conditioned		
+AuxNice3	12356	opening		
+AuxNice3	12359	card_pos	seed	
+AuxNice3	12362	normalized_groups		POW,TWO,SUB
+AuxNice3	12394	independent_cap		
+AuxNice3	12408	opening_cap		
+AuxNice3	12417	exclusion_cap		POW,TWO,SUB
+AuxNice3	12449	build_band	seed	POW,TWO,SUB
+AuxNice3	12504	head_event		
+AuxNice3	12532	head_start	seed	
+AuxNice3	12584	startLoss		
+AuxNice3	12589	joint_start_loss		POW,TWO
+AuxNice3	12632	slots		
+AuxNice3	12635	slot_layout	seed	
+AuxNice3	12647	slot_pass		
+AuxNice3	12669	slot_loss		
+AuxNice3	12692	startBudget		
+AuxNice3	12696	Scales		
+AuxNice3	12704	budget_bound		POW,TWO,SUB
+AuxNice3	12723	ratio_lower		
+AuxNice3	12729	opening_lower		POW,TWO,SUB
+AuxNice3	12740	class_lower		POW,TWO,SUB
+AuxNice3	12762	cost_small		TWO,SUB
+AuxNice3	12780	budget_easy		
+AuxNice3	12814	spanUnits	seed	
+AuxNice3	12815	spanRoots	seed	
+AuxNice3	12816	phaseReady		
+AuxNice3	12824	finite_class		POW,TWO,SUB
+AuxNice3	12860	K		
+AuxNice3	12862	span_bounds	seed	POW,TWO,SUB
+AuxNice3	12946	coeff_bounds		
+AuxNice3	12961	coeff_gap		
+AuxNice3	12976	scale_box		
+AuxNice3	13001	ready		POW,TWO
+AuxNice3	13074	LegalBand.class_estimates		POW,TWO
+AuxNice3	13084	classMean		
+AuxNice3	13088	union_estimates		POW,TWO
+AuxParameters	6	mod_five		TWO,SUB
+AuxParameters	15	gapFor		
+AuxParameters	16	extraFor		
+AuxParameters	17	sqLength		
+AuxParameters	18	cuLength		
+AuxParameters	20	parameter_room		POW,TWO
+AuxParameters	43	power_classes		POW,TWO
+AuxParameters	63	allowedClasses		
+AuxParameters	65	allowed_nonempty		POW,TWO,P2
+AuxParameters	76	length_iff		
+AuxParameters	117	class_mem		
+AuxParameters	124	canonical_union		
+AuxParameters	166	canonical_estimates		POW,TWO
+AuxSelection	17	piecesAI	seed	
+AuxSelection	18	lenAI	seed	
+AuxSelection	19	pieceAI	seed	
+AuxSelection	23	localAI		
+AuxSelection	30	offsetAI		
+AuxSelection	38	insideAI	seed	
+AuxSelection	41	coverAI		
+AuxSelection	59	splitAI	seed	
+AuxSelection	77	chooseAI	seed	
+AuxSelection	106	WeightsAI	seed	
+AuxSelection	111	sliceAI	seed	
+AuxSelection	112	placeAI	seed	
+AuxSelection	113	bandAI	seed	
+AuxSelection	132	rawAI	seed	
+AuxSelection	135	evalAI	seed	
+AuxSelection	148	bands_eqAI	seed	
+AuxSelection	178	LayoutAI	seed	
+AuxSelection	183	loAI	seed	
+AuxSelection	184	cubeAI	seed	
+AuxSelection	185	indicesAI	seed	
+AuxSelection	190	lengthsAI	seed	
+AuxSelection	196	countAI		
+AuxSelection	209	centralAI	seed	
+AuxSelection	212	selectAI	seed	
+AuxSelection	254	pairAI	seed	
+AuxSelection	258	pair_eqAI		
+AuxSelection	266	othersAI	seed	
+AuxSelection	277	targetAI	seed	
+AuxSelection	295	widthAI	seed	
+AuxSelection	327	neighborsAI	seed	
+AuxSelection	391	gridAI	seed	
+AuxSelection	394	grid_eqAI	seed	
+AuxSelection	398	baseAI	seed	POW,TWO
+AuxSelection	409	scalesAI	seed	
+AuxSelection	452	rawSumAI	seed	
+AuxSelection	457	raw_eqAI	seed	
+AuxSelection	533	lossAI	seed	
+AuxSelection	534	divisorAI	seed	
+AuxSelection	536	allowanceAI	seed	
+AuxSelection	563	budgetAI	seed	TWO,SUB
+AuxSelection	630	coreAI	seed	
+AuxSelection	633	movedAI	seed	
+AuxSelection	773	jumpsAI		
+AuxSelection	807	componentsAI		
+AuxSelection	842	partAI	seed	
+AuxSelection	845	part_capAI	seed	
+AuxSelection	849	part_modAI	seed	
+AuxSelection	856	part_lowAI	seed	
+AuxSelection	860	part_rawAI	seed	
+AuxSelection	864	part_joinAI	seed	
+AuxSelection	868	topAI	seed	
+AuxSelection	875	lowAI	seed	
+AuxSelection	877	bridgeAI		
+AuxSelection	880	top_jumpsAI	seed	
+AuxSelection	888	roomAI	seed	
+AuxSelection	921	canonicalAI	seed	
+AuxSelection	928	part_endAI	seed	
+AuxSelection	935	canonical_eqAI	seed	
+AuxSelection	976	bounded_mulAI	seed	
+AuxShear	13	quadZ		
+AuxShear	14	linZ		
+AuxShear	15	multZ		
+AuxShear	17	shearZ		
+AuxShear	93	fitsZ		
+AuxShear	146	gatedZ		
+AuxShear	598	termZ		
+AuxShear	604	GroupZ		
+AuxShear	609	shear_injZ		
+AuxShear	615	GroupZ.one		
+AuxShiftLaws	14	FreqAF		
+AuxShiftLaws	15	boxAF		
+AuxShiftLaws	16	baseAF		
+AuxShiftLaws	17	wtAF		
+AuxShiftLaws	20	wt_posAF		
+AuxShiftLaws	23	pushAF		
+AuxShiftLaws	36	massAF		
+AuxShiftLaws	41	diagonalAF		
+AuxShiftLaws	51	dotAF		
+AuxShiftLaws	52	peakAF		
+AuxShiftLaws	54	peak_normAF		
+AuxShiftLaws	81	squareAF		
+AuxShiftLaws	92	timeAF		
+AuxShiftLaws	106	modeAF		
+AuxShiftLaws	107	lineAF		
+AuxShiftLaws	110	spectrumAF		
+AuxShiftLaws	138	safeAF	seed	
+AuxShiftLaws	142	line_floorAF		
+AuxShiftLaws	157	lowerAF		
+AuxShiftLaws	190	RoomAF	seed	
+AuxShiftLaws	198	outsideAF		
+AuxShiftLaws	205	peak_smallAF		
+AuxShiftLaws	214	hitAF	seed	
+AuxShiftLaws	248	testAF		
+AuxShiftLaws	252	safe_ofAF		
+AuxShiftLaws	264	straightAF	seed	
+AuxShiftLaws	278	lower_safeAF	seed	
+AuxShiftLaws	288	dir_periodAF		
+AuxShiftLaws	309	upper_safeAF		
+AuxShiftLaws	339	upper_hitAF	seed	
+AuxShiftLaws	370	alignedAF	seed	
+AuxShiftLaws	372	uniqueAF		
+AuxShiftLaws	389	tagAF	seed	
+AuxShiftLaws	392	tag_eqAF	seed	
+AuxShiftLaws	398	picksAF	seed	
+AuxShiftLaws	409	linkAF		
+AuxShiftLaws	444	repAF	seed	
+AuxShiftLaws	446	rep_castAF		
+AuxShiftLaws	449	rep_sizeAF		
+AuxShiftLaws	458	shortAF		
+AuxShiftLaws	461	short_massAF		
+AuxShiftLaws	507	readyAF	seed	
+AuxShiftLaws	510	realizeAF		
+AuxShiftLaws	531	basicAF		
+AuxShiftLaws	535	uniformAF		
+AuxShiftLaws	571	allowedAF		
+AuxShiftLaws	574	upper_lawAF		
+AuxShiftLaws	608	goodAF		
+AuxShiftLaws	654	cuts_shiftAF		
+AuxShiftLaws	683	StageAE.localAF		
+AuxShiftLaws	686	StageAE.feeAF		
+AuxShiftLaws	688	StageAE.lift_localAF		
+AuxShiftLaws	705	billAF	seed	TWO
+AuxShiftLaws	709	lift_billAF	seed	
+AuxShiftLaws	737	normalizedAF		
+AuxShiftLaws	750	poweredAF		TWO
+AuxShiftLaws	760	consAF		TWO
+AuxShiftLaws	774	signedAF		TWO
+AuxShiftLaws	796	iterationAF	seed	TWO
+AuxShiftLaws	826	discreteAF		TWO
+AuxShiftLaws	846	section13AF	seed	TWO
+AuxShiftLaws	887	stageAF	seed	
+AuxShiftLaws	904	stage_valAF	seed	
+AuxShiftLaws	908	stage_feeAF	seed	
+AuxShiftLaws	914	int_nearAF		
+AuxShiftLaws	922	grid_nearAF		
+AuxShiftLaws	956	roomAF	seed	
+AuxShiftLaws	976	scale_testAF	seed	
+AuxShiftLaws	987	scalesAF		
+AuxShiftLaws	1024	slopeAF	seed	
+AuxShiftLaws	1029	embedAF	seed	
+AuxShiftLaws	1034	near_linkAF	seed	
+AuxShiftLaws	1044	modesAF	seed	
+AuxShiftLaws	1048	alternativesAF	seed	
+AuxShiftLaws	1054	section14AF	seed	
+AuxSlopes	14	cleanAG		
+AuxSlopes	18	residueAG		
+AuxSlopes	22	mod_zeroAG		
+AuxSlopes	33	gcdAG		
+AuxSlopes	51	gaussAG		
+AuxSlopes	82	phaseAG		
+AuxSlopes	84	chirpAG		
+AuxSlopes	92	phase_sumAG		
+AuxSlopes	100	feeAG		POW,TWO
+AuxSlopes	109	totalAG		POW,TWO
+AuxSlopes	134	fitsAG		
+AuxSlopes	138	costAG		
+AuxSlopes	140	smallAG		POW,TWO
+AuxSlopes	159	cost_rateAG		
+AuxSlopes	192	clearAG		
+AuxSlopes	194	clear_dirAG		
+AuxSlopes	203	badAG		
+AuxSlopes	206	bad_sumAG		
+AuxSlopes	235	outsideAG		
+AuxSlopes	259	BaseAG	seed	POW,TWO
+AuxSlopes	267	small_dvdAG		
+AuxSlopes	272	BaseAG.qp		
+AuxSlopes	279	BaseAG.clear	seed	
+AuxSlopes	283	scale_mulAG		
+AuxSlopes	294	tinyAG		
+AuxSlopes	331	ratioAG		
+AuxSlopes	333	ratio_powAG		POW,TWO
+AuxSlopes	341	separateAG		
+AuxSlopes	393	quadAG		
+AuxSlopes	403	linearAG		
+AuxSlopes	442	cubeAG		
+AuxSlopes	445	squareAG		
+AuxSlopes	448	mixAG		
+AuxSlopes	450	cube_fitAG		
+AuxSlopes	471	square_fitAG		
+AuxSlopes	502	KeyAG		
+AuxSlopes	504	axisAG		
+AuxSlopes	506	readAG		
+AuxSlopes	508	familyAG		
+AuxSlopes	511	family_cardAG		
+AuxSlopes	518	protectedAG		
+AuxSlopes	523	exceptAG		
+AuxSlopes	526	simultaneousAG		
+AuxSlopes	534	exceptionalAG		POW,TWO
+AuxSlopes	585	SceneAG		
+AuxSlopes	593	sizeAG		
+AuxSlopes	596	SceneAG.mode		
+AuxSlopes	607	SceneAG.paired		
+AuxSlopes	623	SceneAG.square		
+AuxSlopes	629	SceneAG.cross		
+AuxSlopes	676	SceneAG.lower	seed	
+AuxSlopes	688	upper_relationAG		
+AuxSlopes	701	SceneAG.upper		
+AuxSlopes	736	slotLossAG	seed	
+AuxSlopes	738	cover_sumAG		
+AuxSlopes	771	prefixAG	seed	
+AuxSlopes	774	prefix_boundAG	seed	
+AuxSlopes	820	jointAG	seed	
+AuxSlopes	826	joint_shiftAG		
+AuxSlopes	833	joint_massAG		
+AuxSlopes	843	joint_sliceAG		
+AuxSlopes	851	stripAG		
+AuxSlopes	853	strip_boundAG		
+AuxSlopes	892	bitAG	seed	
+AuxSlopes	893	bit_posAG		
+AuxSlopes	895	marginalAG		
+AuxSlopes	913	rectLossAG		
+AuxSlopes	916	tail_pairAG		
+AuxSlopes	974	startAG	seed	
+AuxSlopes	976	start_leAG	seed	
+AuxSlopes	980	bit_tailAG	seed	
+AuxSlopes	985	mean_tailAG	seed	
+AuxSlopes	1003	discAG	seed	
+AuxSlopes	1041	slope_modAG	seed	
+AuxSlopes	1053	joint_of_dirAG	seed	
+AuxSlopes	1067	numeratorAG		
+AuxSlopes	1069	cube_gridAG		
+AuxSlopes	1073	SceneAG.disc	seed	
+AuxSlopes	1105	rect_rateAG	seed	
+AuxSlopes	1153	degreeAG		
+AuxSlopes	1155	degree_boundsAG		
+AuxSlopes	1162	padAG	seed	
+AuxSlopes	1170	rateAG		
+AuxSlopes	1183	family_rateAG		
+AuxSlopes	1216	section15AG		POW,TWO
+AuxSlopes	1238	SceneAG.rectangle		
+AuxSlopes	1269	separationAG		
+AuxSlopes	1272	delta_fitAG		
+AuxSlopes	1299	total_boundAG		POW,TWO
+AuxSlopes	1328	arcAG		
+AuxSlopes	1331	arc_boundAG		POW,TWO
+AuxSlopes	1395	directionAG		
+AuxSlopes	1408	weighted_pairAG	seed	
+AuxSlopes	1422	sepIndexAG	seed	
+AuxSlopes	1424	sep_arcAG	seed	
+AuxSlopes	1459	wordAG	seed	
+AuxSlopes	1462	twinsAG	seed	
+AuxSlopes	1465	word_shiftAG	seed	
+AuxSlopes	1484	twin_energyAG	seed	
+AuxSlopes	1512	pair_averageAG		POW,TWO
+AuxSlopes	1532	pair_gridAG		POW,TWO
+AuxSlopes	1568	interceptAG		
+AuxSlopes	1571	separation_eqAG		
+AuxSlopes	1582	separation_averageAG		POW,TWO
+AuxSpatial	13	periodic_blur		
+AuxSpatial	20	exact_filter		
+AuxSpatial	649	triangleY	seed	
+AuxSpatial	784	jumpsY	seed	
+AuxSpatial	916	extendY	seed	
+AuxSpatial	918	countY	seed	
+AuxSpectrum	7	rawF		
+AuxSpectrum	11	spectrumF		
+AuxSpectrum	358	digitF		
+AuxSpectrum	421	vertexSumF		
+AuxSpectrum	508	pointF		
+AuxSpectrum	575	facesF		
+AuxSpectrum	582	faceF		
+AuxSpectrum	586	product_facesF		
+AuxSpectrum	610	cube_positiveF		
+AuxSpectrum	626	energyF		
+AuxSquare	63	theta		
+AuxSquare	65	theta_mem		COP
+AuxSquare	91	root_gap		
+AuxSquare	105	tone		
+AuxSquare	107	separated		P2
+AuxSquare	147	near_powers		
+AuxSquare	286	root_turn		
+AuxSquare	292	major		
+AuxSquare	363	residual		
+AuxSquare	401	majors		
+AuxSquare	461	remove_weight	seed	
+AuxSquare	523	sum_cap		
+AuxSquare	528	translate_cost		
+AuxSquare	541	variation		
+AuxSquare	544	shift_var		
+AuxSquare	563	shift_column		
+AuxSquare	594	original		
+AuxSquare	597	slide		
+AuxSquare	600	cost		
+AuxSquare	603	translate		
+AuxSquare	655	delta		
+AuxSquare	1069	central		
+AuxSquare	1070	lowerEnd		
+AuxSquare	1071	upperEnd		
+AuxSquare	1084	frame		
+AuxSquare	1087	lowerWord		
+AuxSquare	1088	upperWord		
+AuxSquare	1090	frame_eq		
+AuxSquare	1123	guardTest		
+AuxSquare	1144	table		
+AuxSquare	1223	bottomSide		
+AuxSquare	1224	topSide		
+AuxSquare	1226	rearrange		
+AuxSquare	1233	sides		
+AuxSquare	1240	inventory		
+AuxSquare	1275	Key		
+AuxSquare	1276	keys		
+AuxSquare	1277	matchesKey		
+AuxSquare	1280	covers	seed	
+AuxSquare	1392	complex_blocks	seed	
+AuxSquare	1426	cuts		
+AuxSquare	1429	len_le		
+AuxSquare	1432	cuts_mono		
+AuxSquare	1520	cuts_limit		
+AuxVertical	25	drop_shift		POW,TWO,P2,COP
+AuxWeyl	12	stride_bound		
+AuxWeyl	64	line_interval		
+AuxWeyl	81	quad_interval		
+AuxWeyl	98	cubic_interval		
+AuxWeyl	133	low_quadratic	seed	
+AuxWeyl	176	high_cubic		
+AuxWeyl	221	edge_tone		
+AuxWeyl	242	rim_energy		
+AuxWeyl	276	WeylTest		
+AuxWeyl	279	rim_sum		
+AuxWeyl	305	blur_sum		
+AuxWeyl	331	SizeW		
+AuxWeyl	337	SizeW.roomN		
+AuxWeyl	340	SizeW.aux		
+AuxWeyl	358	SizeW.low		
+AuxWeyl	371	SizeW.high		
+AuxWeyl	424	radiusW		
+AuxWeyl	426	radius_bounds		
+AuxWeyl	441	tail_rate		
+AuxWeyl	449	SizeW.mesh		
+AuxWeyl	456	SizeW.width		
+AuxWeyl	605	flip_sum		
+AuxWeyl	609	phaseW		
+AuxWeyl	612	phase_flip		
+AuxWeyl	618	phase_abs		
+AuxWeyl	625	phase_quad		
+AuxWeyl	632	WaveScale		
+AuxWeyl	638	WaveScale.size		
+AuxWeyl	756	jointW		
+AuxWeyl	824	varW		
+AuxWeyl	848	ModeW		
+AuxWeyl	854	ModeW.inside		
+AuxWeyl	860	ModeW.wave		
+AuxWeyl	962	ToneW		
+AuxWeyl	967	ToneW.mode		
+AuxWeyl	969	ToneW.value		
+AuxWeyl	1026	FamilyW		
+AuxWeyl	1038	FamilyW.control	seed	
+AuxWeyl	1095	AtomW		
+AuxWeyl	1103	AtomW.slow		
+AuxWeyl	1106	AtomW.fast		
+AuxWeyl	1109	AtomW.eval		
+AuxWeyl	1159	AtomW.join		
+AuxWeyl	1170	SeriesW		
+AuxWeyl	1175	SeriesW.eval		
+AuxWeyl	1359	AtomW.limit		
+AuxWeyl	1653	modW		
+AuxWeyl	1655	mod_turn		
+AuxWeyl	1684	chirp_zeroW		
+AuxWindowRemoval	14	floorAD	seed	
+AuxWindowRemoval	15	edgeAD	seed	
+AuxWindowRemoval	17	stableAD	seed	
+AuxWindowRemoval	31	WindowAD	seed	
+AuxWindowRemoval	38	WindowAD.val		
+AuxWindowRemoval	40	WindowAD.good		
+AuxWindowRemoval	43	WindowAD.frozen		
+AuxWindowRemoval	71	groupAD		
+AuxWindowRemoval	73	group_capAD		
+AuxWindowRemoval	81	cutsAD	seed	
+AuxWindowRemoval	84	group_errorAD		
+AuxWindowRemoval	105	shift_posAD	seed	
+AuxWindowRemoval	120	shift_signedAD	seed	
+AuxWindowRemoval	145	priceAD		
+AuxWindowRemoval	148	freezeAD		
+AuxWindowRemoval	163	averageAD		
+AuxWindowRemoval	166	removalAD		
+AuxWindowRemoval	212	pair_averageAD		
+AuxWindowRemoval	220	pair_energyAD		
+AuxWindowRemoval	255	scaled_errorAD		
+AuxWindowRemoval	265	one_groupAD		
+AuxWindows	617	wordW	seed	
+LowArithmetic	14	dyadic_split	seed	TWO,P2
+LowArithmetic	48	regular	seed	
+LowArithmetic	51	dyadic_three	seed	POW,TWO
+LowArithmetic	61	units_separate	seed	POW,TWO
+LowArithmetic	71	affine_injective		POW,TWO
+LowArithmetic	84	square_lift	seed	
+LowArithmetic	92	cube_lift	seed	
+LowArithmetic	101	regular_lift	seed	
+LowArithmetic	110	block_slopes		POW,TWO,COP
+LowArithmetic	171	failures	seed	
+LowArithmetic	173	count_or		
+LowArithmetic	181	count_three	seed	
+LowArithmetic	189	filter_injective		
+LowArithmetic	199	step_cost	seed	POW,TWO
+LowArithmetic	211	regular_cost	seed	POW,TWO,COP
+LowArithmetic	243	range_blocks		
+LowArithmetic	249	failures_sum	seed	
+LowArithmetic	253	failures_blocks		
+LowArithmetic	257	block_bound	seed	
+LowArithmetic	273	bottom		
+LowArithmetic	277	bottom_length	seed	
+LowArithmetic	282	bottom_perm	seed	
+LowArithmetic	301	digit_shift	seed	
+LowArithmetic	308	bottom_shift	seed	
+LowArithmetic	367	failures_columns	seed	
+LowArithmetic	404	failures_mono	seed	
+LowBand	15	partialPair		
+LowBand	20	root		
+LowBand	21	pair		
+LowBand	23	heads		
+LowBand	24	indices		
+LowBand	25	card_pos	seed	
+LowBand	37	bandBlock		SUB
+LowBand	39	band_index		POW,TWO,SUB
+LowBand	87	fitsPowers	seed	
+LowBand	90	sixth_fit		
+LowBand	113	CompleteBand	seed	
+LowBand	116	block_card		POW,TWO,SUB
+LowBand	162	root_cap	seed	POW,TWO,SUB
+LowBand	204	build_band	seed	POW,TWO,SUB
+LowBand	259	head_event		
+LowBand	287	head_start	seed	
+LowBand	348	slots		
+LowBand	351	slot_layout	seed	
+LowBand	371	spanUnits	seed	
+LowBand	372	spanRoots	seed	
+LowBand	390	K		
+LowBand	392	span_bounds	seed	POW,TWO,SUB
+LowCurve	15	fill	seed	
+LowCurve	82	finite_union		
+LowCurve	103	phase		
+LowCurve	104	slope		
+LowCurve	106	secant		
+LowCurve	121	small_slope		
+LowCurve	151	spaced_count	seed	
+LowCurve	184	zone		
+LowCurve	185	closePhase		
+LowCurve	187	near_count		
+LowCurve	204	near_union		
+LowCurve	246	phase_bound		
+LowCurve	253	leading_count		
+LowCurve	320	digit_interval		
+LowCurve	340	Position		
+LowCurve	344	Position.power	seed	
+LowCurve	345	Position.read		
+LowCurve	346	Position.U		
+LowCurve	348	Position.V		
+LowCurve	351	read_phase		
+LowCurve	363	pair_phase		
+LowCurve	374	forbidden_phase		
+LowCurve	391	phase_rate		
+LowCurve	409	headScale		
+LowCurve	413	head_event		
+LowCurve	444	headOK	seed	
+LowCurve	447	head_start	seed	
+LowCurve	507	turnZ	seed	
+LowCurve	510	turn_norm	seed	
+LowCurve	512	turn_add	seed	
+LowCurve	515	turn_int	seed	
+LowCurve	922	turn_neg	seed	
+LowCurve	949	sin_linear		
+LowCurve	959	turn_lip	seed	
+LowCurve	1302	abs_segment		
+LowCurve	1343	Strip	seed	
+LowCurve	1363	P		
+LowCurve	1464	block		
+LowCurve	1489	cyclic	seed	
+LowCurve	1500	block_bound	seed	
+LowFourier	15	short_mod	seed	
+LowFourier	21	mode_block		P2
+LowFourier	79	primitive_modes		TWO,P2
+LowFourier	107	rootZ	seed	
+LowFourier	109	root_order		
+LowFourier	127	root_unit		
+LowFourier	132	root_period	seed	
+LowFourier	137	root_distinct		
+LowFourier	153	root_filter		
+LowFourier	161	root_orthogonal	seed	
+LowFourier	191	lattice		
+LowFourier	192	wave		
+LowFourier	193	synth		
+LowFourier	195	energy		
+LowFourier	198	wave_orthogonal		
+LowFourier	221	grid_parseval		
+LowFourier	251	coeff		
+LowFourier	254	grid_inversion		
+LowFourier	290	speed		
+LowFourier	292	mode_reduction		TWO,P2
+LowFourier	316	active_count		TWO
+LowFourier	327	move		
+LowFourier	329	lineMean		
+LowFourier	331	resonant		
+LowFourier	334	wave_move		
+LowFourier	345	line_projection		
+LowFourier	372	residue		
+LowFourier	373	fiberZero	seed	
+LowFourier	376	coarse_wave		
+LowFourier	385	coarse_zero		
+LowFourier	404	mode_energy		TWO
+LowFourier	420	low_grid_mixing		TWO
+LowFourier	449	offsets		
+LowFourier	450	actualLine	seed	
+LowFourier	453	actual_line		
+LowFourier	469	mean_unit		
+LowFourier	481	shift_loss		
+LowFourier	492	residue_average		
+LowFourier	507	offset_replacement		
+LowFourier	549	hits	seed	
+LowFourier	552	offsetTV		
+LowFourier	555	offset_tv		
+LowFourier	578	uniform_energy		TWO
+LowFourier	592	actual_mixing		TWO
+LowFourier	609	weighted_mixing		TWO
+LowFourier	634	complete_shift		
+LowFourier	642	resonant_size		COP
+LowFourier	670	chirp		
+LowFourier	672	chirp_period		
+LowFourier	678	chirp_diff		
+LowFourier	685	quadratic_energy		
+LowFourier	726	offsetWave		
+LowFourier	729	root_scale		
+LowFourier	739	offset_phase		
+LowFourier	753	offset_correlation		
+LowFourier	760	linear_vanish		
+LowFourier	768	offset_linear		
+LowFourier	783	pair_energy		
+LowFourier	813	offset_unit		
+LowFourier	819	offset_energy		
+LowFourier	836	divisorsOf	seed	
+LowFourier	838	gcd_product		
+LowFourier	845	multiples_count		
+LowFourier	865	gcd_sum		
+LowFourier	885	root_gcd_bound		
+LowFourier	907	waveEnergy		
+LowFourier	910	gcd_sum_real		
+LowFourier	914	wave_bound		
+LowFourier	924	band_energy		
+LowFourier	937	linear_energy		
+LowFourier	979	dyadic_divisors		TWO,P2
+LowFourier	995	reverse_gcd		
+LowFourier	1005	reverse_energy		
+LowFourier	1022	negative_linear		
+LowFourier	1048	excess	seed	
+LowFourier	1051	excess_eq		
+LowFourier	1093	bandTest		
+LowFourier	1096	test_energy		
+LowFourier	1120	Majorants		
+LowFourier	1126	sum_sqrt_bound		
+LowFourier	1136	smoothed_tv		
+LowFourier	1159	reduced_low_mixing		TWO
+LowFourier	1179	signedBand		
+LowFourier	1182	rectangle		
+LowFourier	1186	union_weight		
+LowFourier	1192	signed_sum		
+LowFourier	1204	energyCap		
+LowFourier	1208	rectangle_energy		
+LowFourier	1253	dyadic_transfer_bound		TWO
+LowFourier	1277	sine_quarter		
+LowFourier	1288	root_norm		
+LowFourier	1294	chord		
+LowFourier	1326	fejerRaw		
+LowFourier	1328	fejer_decay		
+LowFourier	1348	gap		
+LowFourier	1349	spill		
+LowFourier	1351	gap_pos		
+LowFourier	1358	gap_total		
+LowFourier	1364	gap_decay		
+LowFourier	1374	fejer_tail		
+LowFourier	1412	kernel		
+LowFourier	1413	symbolK		
+LowFourier	1416	raw_spectrum		
+LowFourier	1435	kernel_pos		
+LowFourier	1438	kernel_sum		
+LowFourier	1455	off_band		
+LowFourier	1484	symbol_bound		
+LowFourier	1505	shiftFine		
+LowFourier	1507	massK		
+LowFourier	1508	smooth		
+LowFourier	1510	tapered		
+LowFourier	1513	wave_shift		
+LowFourier	1522	smooth_formula		
+LowFourier	1543	band_inside		
+LowFourier	1548	rectangle_inside		
+LowFourier	1561	tapered_zero		
+LowFourier	1582	tapered_bound		
+LowFourier	1610	smooth_band		
+LowFourier	1636	edge		
+LowFourier	1639	padded	seed	
+LowFourier	1642	padded_bounds		
+LowFourier	1647	stay_cell		
+LowFourier	1669	inner_cover		
+LowFourier	1684	real_blocks	seed	
+LowFourier	1690	edge_count		
+LowFourier	1702	edge_mass		
+LowFourier	1724	coarse_total		
+LowFourier	1736	coarse_pairs		
+LowFourier	1746	pad_mass		
+LowFourier	1782	farK		
+LowFourier	1784	far_pos		
+LowFourier	1790	far_budget		
+LowFourier	1801	smoothed_cover		
+LowFourier	1860	padError		
+LowFourier	1862	fejer_majorants		
+LowFourier	1889	low_pair_bound	seed	TWO
+LowFourier	1907	paired		
+LowFourier	1909	low_reduce	seed	
+LowFourier	1918	low_cat	seed	
+LowFourier	1927	pair_len	seed	
+LowFourier	1930	pair_cat		
+LowFourier	1944	highPart	seed	
+LowFourier	1946	fiber_sum	seed	
+LowFourier	1983	lowWord	seed	
+LowFourier	1984	lowKeep	seed	
+LowFourier	1986	lowFree	seed	
+LowFourier	1989	pair_reduce		
+LowFourier	1993	low_layout	seed	
+LowFourier	2015	mixCost	seed	
+LowFourier	2026	cap_algebra		
+LowFourier	2050	cap_rate		
+LowFourier	2070	pad_rate		
+LowFourier	2077	cost_square		POW,TWO
+LowFourier	2101	absorb_signs	seed	TWO
+LowFourier	2110	rate_step	seed	POW,TWO
+LowFourier	2133	tau_linear		TWO
+LowFourier	2138	block_divisors	seed	TWO
+LowHead	15	headFluct		
+LowHead	20	head_unit		
+LowHead	33	head_period		
+LowHead	40	head_center		
+LowHead	72	repeat_cell		
+LowHead	78	digitStrip		
+LowHead	110	variationBudget		
+LowHead	113	weight_abel		
+LowHead	138	weighted_path		
+LowHead	171	HeadSample		
+LowHead	197	P		
+LowHead	198	W		
+LowHead	199	strip		
+LowHead	202	Regular		
+LowHead	224	loss		
+LowHead	227	point		
+LowHead	229	kept	seed	
+LowHead	230	free	seed	
+LowHead	232	test_mix		
+LowHead	256	samples		
+LowHead	257	law		
+LowHead	259	retain		
+LowHead	260	extend		
+LowHead	262	leading_step		
+LowHead	301	history_variation		
+LowHead	328	arc_mono		
+LowHead	333	cell		
+LowHead	334	history		
+LowHead	336	parentLoss		
+LowHead	338	cell_variation		
+LowHead	365	parent_step		
+LowHead	402	tick_div		
+LowHead	416	head_perm		
+LowHead	431	coords		
+LowHead	433	digitsAt		
+LowHead	447	sampled	seed	
+LowHead	450	x_tick		
+LowHead	461	y_tick		
+LowHead	470	sample_parent		
+LowHead	498	sample_words		
+LowHead	512	sample_short		
+LowHead	521	head_layout		
+LowHead	548	leadingRatio		
+LowHead	551	prefix_survival		
+LowHead	584	Plan		
+LowHead	602	x		
+LowHead	603	Y		
+LowHead	604	W		
+LowHead	605	M		
+LowHead	606	D		
+LowHead	607	bw		
+LowHead	610	big		
+LowHead	613	xp		
+LowHead	614	yp		
+LowHead	615	wp		
+LowHead	616	mp		
+LowHead	617	cp		
+LowHead	624	powers	seed	
+LowHead	626	sample		
+LowHead	649	width		
+LowHead	652	mesh		
+LowHead	665	power_room		
+LowHead	675	noise	seed	
+LowHead	685	noise_small		
+LowHead	687	noise_lower		
+LowHead	697	kernel_fits		
+LowHead	716	sp		
+LowHead	722	cm		
+LowHead	727	bigR		
+LowHead	729	dp		
+LowHead	734	sizeR		
+LowHead	738	dm		
+LowHead	743	dlow		
+LowHead	757	slope_range		
+LowHead	791	regular	seed	
+LowHead	867	curveCoeff		
+LowHead	869	band_coefficient		
+LowHead	888	bandPlan		
+LowHead	908	inside_band		
+LowHead	928	bin_error		
+LowHead	971	law_sum		
+LowHead	1004	RootMesh		
+LowHead	1020	y		
+LowHead	1021	scale		
+LowHead	1022	root		
+LowHead	1023	point		
+LowHead	1024	T		
+LowHead	1025	J		
+LowHead	1026	mass		
+LowHead	1027	Z		
+LowHead	1028	C		
+LowHead	1029	posY		
+LowHead	1030	posS		
+LowHead	1031	posC		
+LowHead	1032	monoY		
+LowHead	1033	monoT		
+LowHead	1036	monoJ		
+LowHead	1037	ceil_error		
+LowHead	1049	mass_formula		
+LowHead	1066	mass_anti		
+LowHead	1073	mass_bound		
+LowHead	1092	tick_fraction		
+LowHead	1100	realY		
+LowHead	1101	pairAt		
+LowHead	1102	rootsAt		
+LowHead	1103	bin_start		
+LowHead	1111	arc_exact		
+LowHead	1116	pair_exact		
+LowHead	1122	indexSum		
+LowHead	1123	pair_mono		
+LowHead	1127	index_mono		
+LowHead	1143	exactMass		
+LowHead	1145	sampleMass		
+LowHead	1148	compare		
+LowHead	1201	aligns		
+LowHead	1202	weights		
+LowHead	1203	testPair		
+LowHead	1205	integerRatio		
+LowHead	1207	rounding	seed	
+LowHead	1210	y_block		
+LowHead	1215	sample_eq		
+LowHead	1229	ratio_error		
+LowHead	1238	integer_step		
+LowHead	1269	strip_rate		
+LowHead	1327	nW		
+LowHead	1329	xone		
+LowHead	1330	yone		
+LowHead	1331	bone		
+LowHead	1332	msq		
+LowHead	1333	mode_rate		
+LowHead	1361	graph_rate		
+LowHead	1393	density_rate		
+LowHead	1406	grid		
+LowHead	1407	line_rate		
+LowHead	1418	line_mass		
+LowHead	1447	noise_rate		
+LowHead	1459	loss_split		
+LowHead	1472	loss_rate		
+LowHead	1488	parent_rate		
+LowHead	1509	depth		
+LowHead	1510	matchRoot		
+LowHead	1511	prefix_count		
+LowHead	1540	mainSize		
+LowHead	1541	weight_size		
+LowHead	1564	round_size		
+LowHead	1598	mix_size		
+LowHead	1628	full		
+LowHead	1629	keptDepth		
+LowHead	1631	cost_nonneg		
+LowHead	1634	round_rate		
+LowHead	1654	uniform_prefix_step		
+LowHead	1685	trim_count		
+LowHead	1699	window		
+LowHead	1703	cell_width		
+LowHead	1714	window_error		
+LowHead	1739	step_tick		
+LowHead	1747	cover_window		
+LowHead	1761	rootPrefix		
+LowHead	1764	prefixRatio		
+LowHead	1769	edge_round		
+LowHead	1795	edge_size		
+LowHead	1815	trimmed_step		
+LowHead	1857	LegalBand	seed	
+LowHead	1880	law		
+LowHead	1881	volume	seed	
+LowHead	1883	size_link		
+LowHead	1904	size_fit		
+LowHead	1930	band_step		
+LowHead	1990	dropScale		
+LowHead	1992	drop_bounds		
+LowHead	2012	absorb_head		TWO
+LowHead	2024	one_drop		POW,TWO
+LowHead	2055	bounded_drop		POW,TWO
+LowHead	2079	leading_transfer	seed	POW,TWO
+Tariff	13	smallAL	seed	
+Tariff	15	witnessAL	seed	
+Tariff	25	narrowAL		
+Tariff	58	endsAL		
+Tariff	99	edgeAL		
+Tariff	100	edge_subAL		
+Tariff	105	digits_modAL		
+Tariff	118	keyAL		
+Tariff	120	key_injAL		
+Tariff	153	chargeAL	seed	
+Tariff	172	edge_costAL		
+Tariff	188	rotAL		
+Tariff	190	rot_eqAL		
+Tariff	194	rot_ltAL		
+Tariff	198	rot_injAL		
+Tariff	207	rot_modAL		
+Tariff	211	distAL		
+Tariff	212	distAL_le		
+Tariff	226	kernelAL		TWO
+Tariff	248	phAL		
+Tariff	249	betaAL	seed	
+Tariff	250	majorAL		
+Tariff	252	digit_gapAL		
+Tariff	274	beta_capAL	seed	
+Tariff	276	weightAL		
+Tariff	298	priceAL	seed	
+Tariff	299	tariffAL		
+Tariff	300	massAL		
+Tariff	303	price_oneAL		
+Tariff	305	tariff_boundAL		TWO
+Tariff	313	productAL		TWO
+Tariff	345	cheapAL	seed	TWO
+Tariff	360	lengthAL		
+Tariff	361	sizeAL	seed	
+Tariff	367	spaceAL	seed	
+Tariff	380	billAL	seed	
+Tariff	381	rateAL		
+Tariff	402	sparseAL	seed	
+Tariff	405	edge_sparseAL		
+Tariff	425	fourierAL	seed	
+Tariff	428	lowMassAL		
+Tariff	431	boundAL	seed	POW,TWO
+Tariff	445	combineAL		
+Tariff	469	digit_phaseAL	seed	
+Tariff	483	spliceAL	seed	
+Tariff	486	splitAL	seed	
+Tariff	491	splice_eqAL		
+Tariff	511	toneAL	seed	
+Tariff	514	tone_boundAL		POW,TWO
+Tariff	533	projectedAL	seed	
+Tariff	538	projected_eqAL	seed	
+Tariff	548	projected_boundAL	seed	POW,TWO
+Tariff	559	flagsAL	seed	
+TariffBase	12	high		
+TariffBase	15	high_iff	seed	
+TariffBase	35	separated		
+TariffBase	42	invW		
+TariffBase	44	harmonicW		TWO
+TariffBase	57	chunksAJ		
+TariffBase	63	atomAJ		
+TariffBase	66	digitsAJ	seed	
+TariffBase	69	transformAJ	seed	
+TariffBase	93	freqAJ		
+TariffBase	95	projectAJ	seed	
+TariffBase	97	hitsAK	seed	
+TariffBase	98	badAK	seed	
+TariffBase	101	joinAK		
+TariffBase	105	chargeAK	seed	
+TariffBase	131	flagAK	seed	
+TariffBase	132	revAK	seed	
+TariffBase	134	massAK	seed	
+TariffBase	146	thinAK	seed	
+TariffBase	149	normalizedAK	seed	
+TariffBase	151	unitAK		
+TariffBase	160	sampleAK	seed	
+TariffBase	163	sample_normAK		

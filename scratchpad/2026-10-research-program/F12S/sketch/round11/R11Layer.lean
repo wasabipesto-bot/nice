@@ -122,13 +122,17 @@ theorem overlap9 {P : ℕ} (hP : P.Prime) (hP2 : P ≠ 2) {s c : ℤ} (hs : ¬ (
   sorry
 
 /-- C3 `arc_hit` (T24 §2, EB §4 "every hit in this rectangle is a digit collision", no edge residue lost): the
-square digits of `2·ys` (`ys` odd) at either end are `y_a = 4u_a + ρ + [u_a ≥ σ]`, `u_a = [c₁ + a·ys²]_{2P}`; and
+square digits of `2·ys` (`ys` odd) at either end are `y_a = 4u_a + ρ + [u_a ≥ σ]`, `u_a = [c₁ + a·ys²]_{2P}`, with
+the EXPLICIT `c₁ = arcC`, `ρ = arcRho`, `σ = arcSig` of `R11Defs` (the consumer C5 needs their values); and
 for a cube digit `2y` with `2y³ = 4Ph + v₀`, `k = k₀ + 2n`, `Q = y³k(k − 1) + hn + C₀`,
 `δ = 8P²·d_n` (EB §4's `d_n`): if `z = [Q]_{2P}`, lifted by `2P` exactly when `z < σ`, has
 `4/N ≤ (z̃ − σ)/N + d_n ≤ 1 − 4/N` (scaled by `8P²`) and `Q ≡ c₁ + a·ys² (mod 2P)`, the cube digit at `k` equals
 the square digit at address `a` -/
 theorem arc_hit {P ys : ℕ} (hP : 0 < P) (hys : Odd ys) {εs : ℤ} (hεs : εs = 1 ∨ εs = -1) :
-    ∃ c₁ ρ σ : ℤ, 0 ≤ ρ ∧ ρ < 4 ∧ 1 ≤ σ ∧ σ ≤ 2 * (P : ℤ) - 1 ∧
+    let c₁ : ℤ := arcC P ys εs
+    let ρ : ℤ := arcRho P ys εs
+    let σ : ℤ := arcSig P ys εs
+    0 ≤ ρ ∧ ρ < 4 ∧ 1 ≤ σ ∧ σ ≤ 2 * (P : ℤ) - 1 ∧
       (∀ a : ℤ, square (8 * P) (2 * ys) εs a =
         4 * ((c₁ + a * (ys : ℤ) ^ 2) % (2 * (P : ℤ))) + ρ +
           if σ ≤ (c₁ + a * (ys : ℤ) ^ 2) % (2 * (P : ℤ)) then 1 else 0) ∧
