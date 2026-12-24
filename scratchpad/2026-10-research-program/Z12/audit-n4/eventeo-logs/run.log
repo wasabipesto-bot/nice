@@ -1,0 +1,43 @@
+BATCH START 2026-12-24T06:43:40Z pid 57213 modules: N4/ReadyRate N4/HighRate N4/ExteriorRate N4/ExteriorLimit N4/Main N4/Rate N4/OfStrips N4/Final N4/Check N4Audit
+LEAN_PATH=/home/claude/research/leanc/digitsum-crude/.lake/packages/Cli/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/batteries/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/Qq/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/aesop/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/importGraph/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/plausible/.lake/build/lib/lean:/home/claude/research/leanc/digitsum-crude/.lake/packages/mathlib/.lake/build/lib/lean:/home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean:/home/claude/research/nice1-audit/build:/home/claude/research/n4-audit/build
+QUEUED N4/ReadyRate 2026-12-24T06:43:40Z sha256 d3c9f65cef5c3487b2b21b33d7d11a6be48a616f52ff3004b4b4d4f2ec05aab9
+LOCKED N4/ReadyRate 2026-12-24T06:48:05Z
+DONE N4/ReadyRate 2026-12-24T06:48:15Z wall_s 9.3 peak_rss_MB 6649
+EXIT 0 N4/ReadyRate
+QUEUED N4/HighRate 2026-12-24T06:48:15Z sha256 04bccafe9cc280d3932ab6feabe9671bb9c30ccce56f85c2525b715f8c61e33e
+LOCKED N4/HighRate 2026-12-24T06:52:45Z
+DONE N4/HighRate 2026-12-24T06:52:55Z wall_s 9.6 peak_rss_MB 6650
+EXIT 0 N4/HighRate
+QUEUED N4/ExteriorRate 2026-12-24T06:52:55Z sha256 034897c623bdf2f216abcf4dceb732cbcf9ad408f424b6baad22e172d197071b
+LOCKED N4/ExteriorRate 2026-12-24T06:56:35Z
+DONE N4/ExteriorRate 2026-12-24T06:56:42Z wall_s 7.0 peak_rss_MB 6622
+EXIT 0 N4/ExteriorRate
+QUEUED N4/ExteriorLimit 2026-12-24T06:56:42Z sha256 14e51be723906815d586d388da4bc00f292ae14a92da79d899a9aa708aa20802
+LOCKED N4/ExteriorLimit 2026-12-24T07:00:23Z
+DONE N4/ExteriorLimit 2026-12-24T07:00:29Z wall_s 6.2 peak_rss_MB 6599
+EXIT 0 N4/ExteriorLimit
+QUEUED N4/Main 2026-12-24T07:00:29Z sha256 c9d110cfe5e8c4c61aec4e3c67a6419c2b38c912c585071f5caacfbe01e8e042
+LOCKED N4/Main 2026-12-24T07:03:36Z
+DONE N4/Main 2026-12-24T07:03:41Z wall_s 4.8 peak_rss_MB 6595
+EXIT 0 N4/Main
+QUEUED N4/Rate 2026-12-24T07:03:41Z sha256 153b703396fa6505a9bec5e0875ea28ced96497b95a602d1236c2d3dec262380
+LOCKED N4/Rate 2026-12-24T07:07:12Z
+DONE N4/Rate 2026-12-24T07:07:19Z wall_s 7.3 peak_rss_MB 6645
+EXIT 0 N4/Rate
+QUEUED N4/OfStrips 2026-12-24T07:07:19Z sha256 28f0509cfb863febbaea8d9c42faa16e37e7b78dc1016f9ff3e35cbf592471be
+LOCKED N4/OfStrips 2026-12-24T07:09:19Z
+DONE N4/OfStrips 2026-12-24T07:09:24Z wall_s 4.9 peak_rss_MB 6763
+EXIT 0 N4/OfStrips
+QUEUED N4/Final 2026-12-24T07:09:24Z sha256 0aa2382c57e56240e3cc4331adaa36dfde84e6d559fc1a016826f9d01f7d034e
+LOCKED N4/Final 2026-12-24T07:12:35Z
+DONE N4/Final 2026-12-24T07:12:39Z wall_s 4.8 peak_rss_MB 6762
+EXIT 0 N4/Final
+QUEUED N4/Check 2026-12-24T07:12:39Z sha256 1e0e914f389e4bc0acc92bf2ea4e7241e56397be7762d96bf44c75bf0eedf10e
+LOCKED N4/Check 2026-12-24T07:16:43Z
+DONE N4/Check 2026-12-24T07:16:48Z wall_s 4.9 peak_rss_MB 6765
+EXIT 0 N4/Check
+QUEUED N4Audit 2026-12-24T07:16:48Z sha256 93f1a2d02160d6bb1e6f07b8ffc57e19011d217b7c34a4e3345f6bcaad104115
+LOCKED N4Audit 2026-12-24T07:19:39Z
+DONE N4Audit 2026-12-24T07:19:45Z wall_s 5.4 peak_rss_MB 6792
+EXIT 0 N4Audit
+BATCH END 2026-12-24T07:19:45Z

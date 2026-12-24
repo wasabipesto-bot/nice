@@ -1,4 +1,5 @@
 import R11Defs
+import R10X6LemR
 
 /-!
 # Round 11, leg L8 (C1m `tri_mass`), builder 4
@@ -396,14 +397,14 @@ theorem tri_mass {P H : ℕ} (hP1 : 1 ≤ P) (hH1 : 1 ≤ H) (hHP : H ≤ P) (hH
   cases pert with
   | false =>
     simp only [Bool.false_eq_true, ↓reduceIte]
-    have hA : ∀ n : ℤ, (triA H false n : ℂ) * eX (-((ξ : ℝ) * (n : ℝ)) / (2 * (P : ℝ))) =
+    have hA : ∀ (ξ : ℕ) (n : ℤ), (triA H false n : ℂ) * eX (-((ξ : ℝ) * (n : ℝ)) / (2 * (P : ℝ))) =
         (triW H 0 n : ℂ) * eX (-((ξ : ℝ) * (n : ℝ)) / (2 * (P : ℝ))) := by
-      intro n
+      intro ξ n
       simp [triA]
     have hn : ∀ ξ : ℕ, ‖∑ n ∈ Finset.Icc (-(H : ℤ)) H,
         (triA H false n : ℂ) * eX (-((ξ : ℝ) * (n : ℝ)) / (2 * (P : ℝ)))‖ = ‖l8_G P H ξ‖ ^ 2 := by
       intro ξ
-      rw [Finset.sum_congr rfl (fun n _ => hA n), l8_fejer, norm_mul, Complex.norm_conj]
+      rw [Finset.sum_congr rfl (fun n _ => hA ξ n), l8_fejer, norm_mul, Complex.norm_conj]
       ring
     have hs : ∑ ξ ∈ (Finset.range (2 * P)).filter (fun ξ => ξ % 2 = e % 2), ‖l8_G P H ξ‖ ^ 2 =
         (P : ℝ) * H := by

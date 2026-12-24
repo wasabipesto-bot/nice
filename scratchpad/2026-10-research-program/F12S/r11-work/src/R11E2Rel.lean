@@ -1,4 +1,4 @@
-import R11Defs
+import R11W1Tab
 import R10X4Sq
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
@@ -14,7 +14,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
   `D_T(±2/P) ≤ .265` (`l17_D_first`, from `sin(.3π) = cos(π/5) < .80902` and `sin(πx) ≤ .96` on `[.59936, .6]`);
 - the five rational sums `Σ_j w_j β_j` (`l17_numA` … `l17_numE`, by `decide +kernel`) then exclude `|t| ≥ 18`,
   `Q ≥ 10`, `Q = 8`, `|t| = 16` at even `Q`, and `Q = 9` at error `≤ .095`.
-W1 (`wtab_bound`, leg L2) enters as the explicit hypothesis `l17_W1` (its frozen type) in `l17_main`.
+W1 (`wtab_bound`, leg L2) enters as the explicit hypothesis `l17_W1` (its frozen type) in `l17_main`, and is
+discharged by the imported `wtab_bound` (L2 DONE) in `rel_of_ineq`.
 Helpers carry the prefix `l17_`.
 -/
 
@@ -795,5 +796,14 @@ theorem l17_main (hW1 : l17_W1) {P : ℕ} (hP : P.Prime) (hP2 : 2000000 ≤ P) {
       push_cast at hE
       linarith
   exact ⟨Q, h, t, hQ1, hQ9, hQ8, hQ7, hco, ht0, ht17, h16, hrel⟩
+
+/-- **E2** `rel_of_ineq` (EB §2 from (7) to the three bullets, and §2.2's exclusions of `|t| = 16` and `Q = 8`, which
+use only (7) at `T = T8 P`): (7) with error `≤ .127` and `P ∤ Z` forces `Q·Z = 8Ph + t` with `Q ≤ 9`, `Q ≠ 8`,
+`gcd(h, Q) = 1`, `0 < |t| ≤ 17`, `|t| ≠ 16` for even `Q`; and `Q ≤ 7` when the error is `≤ .095` -/
+theorem rel_of_ineq {P : ℕ} (hP : P.Prime) (hP2 : 2000000 ≤ P) {Z : ℤ} (hZ : ¬ (P : ℤ) ∣ Z) {err : ℝ}
+    (herr : err ≤ 127 / 1000) (h7 : Ineq7 P err Z) :
+    ∃ (Q : ℕ) (h t : ℤ), 1 ≤ Q ∧ Q ≤ 9 ∧ Q ≠ 8 ∧ (err ≤ 95 / 1000 → Q ≤ 7) ∧ Int.gcd h Q = 1 ∧ t ≠ 0 ∧
+      |t| ≤ 17 ∧ (Even Q → |t| ≠ 16) ∧ (Q : ℤ) * Z = 8 * P * h + t :=
+  l17_main wtab_bound hP hP2 hZ herr h7
 
 end F12S.R11

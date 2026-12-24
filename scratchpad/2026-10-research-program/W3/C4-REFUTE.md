@@ -14,9 +14,15 @@ range), [J] judgement, [L] lead from elsewhere, not re-proved.
   `selftest.py` (PID 7759, started 06:25:20 UTC), `exp_rect.py` for seven bases (PID 7829, started 06:26:52 UTC),
   `exp_ov.py` for four bases (PID 7916, started 06:28:59 UTC), `b3_test.py` (PID 8159, started 06:36:30 UTC).
   All four have ended.
-- Next step for a successor: the narrowest open statement (Q) of §8; a referee for the [P] items (they are
-  short); if the complementary relative of §8 is wanted as a theorem, the marker placement of Remark 2 of §3 and a
-  proved construction of prefixes (§4).
+- Next step for a successor: the narrowest open statement (Q) of §8; if the complementary relative of §8 is
+  wanted as a theorem, the marker placement of Remark 2 of §3 and a proved construction of prefixes (§4).
+- (2026-12-24 07:22 UTC) Refereed (`W3/C4-REFUTE-REFEREE.md`: no [P] statement false, seven defects), all seven
+  repaired, editing only, nothing run: D1 and D2 in §2 "The exponent" (δ ≤ 1 for the input-reading remark; the
+  constant 2C); D3 in §5.3, smooth prefixes (hypothesis b^h | x for W(x, y+1) ≠ W(x, y)); D4 in Proposition Q
+  (copies are distinct entries) with a note after the proof of Q′ (automatic there); D5 in §6.2 "The numbers" and
+  the matching sentence of §8 (21.3 to 23.0 and 5.9 to 6.4 for the measured γ; 19.6 and 5.4 are the model's);
+  D6 in §0 item 4 (hypotheses on y₀); D7 after (Q) in §8 (the words on polynomial sides dropped, the reach of a
+  "no" stated). Added in §8: the paragraph "Where the two sides stop". §9 "Not covered" now names the referee.
 
 ## Running processes
 
@@ -48,8 +54,9 @@ in §9, nothing on eventeo).
 4. **[P] Digit control at the bottom (§3):** for a unit y₀ the pair (digit i of y², digit i of y³) runs, as digit i
    of y varies, over exactly the b points of one line 3y₀(σ − c) ≡ 2(κ − c′) (mod b); so one of the two digits can
    be prescribed (subject to a parity condition when b is even, a condition mod 3 when 3 | b) and never both
-   freely. A suffix whose 2s bottom digits are distinct and avoid any set T with
-   (gcd(2,b) + gcd(3,b))·(|T| + 2s − 2) + gcd(3y₀ − 2, b) < b is found digit by digit without backtracking.
+   freely. Given a set T of digits and a unit y₀ for which y₀² mod b and y₀³ mod b are distinct and outside T,
+   with (gcd(2,b) + gcd(3,b))·(|T| + 2s − 2) + gcd(3y₀ − 2, b) < b, a suffix y ≡ y₀ (mod b) whose 2s bottom digits
+   are distinct and avoid T is found digit by digit without backtracking (Theorem B3).
 5. **[P] The pinned Lean text contains nothing that decides the statement cheaply (§2).**
 6. **What survives (§8):** under the Orthogonal Vectors conjecture, C4.1 [L] is hardness of the window clause
    without clause 2; hardness of clauses 1 and 2 without the window is NOT proved here (on the suffix side the
@@ -102,9 +109,12 @@ Read: `Statements.lean` lines 62 to 122, `Basic.lean`, `Machine.lean`, and the p
 - **Lists of length 0 or 1.** `joinOutput` is [] if either list is empty; the bound is then
   C·b^k·(1 + M^(2−δ)), which a program meets by reading the two lengths. With both lists empty M = 0 and
   (0 : ℝ)^(2−δ) is 0 (or 1 if δ = 2): harmless, the "1 +" is there for this.
-- **The exponent.** For M ≥ 1, M^(2−δ) decreases in δ, so `conj4` with δ implies it with every smaller δ′ > 0: a
-  refutation may assume δ ≤ 1 and a proof may take δ small. For δ ≥ 1 the bound still exceeds the cost of
-  reading the input (M entries of at most ℓ·log₂ b + 1 bits), so no contradiction comes from input size alone.
+- **The exponent.** For M ≥ 1, M^(2−δ) decreases in δ, so `conj4` with δ and C implies it with every smaller
+  δ′ > 0 and the constant 2C (the factor 2 is needed only at M = 0, δ = 2, where Lean's 0^0 = 1 stands against
+  0^(2−δ′) = 0): a refutation may assume δ ≤ 1 and a proof may take δ small. For δ ≤ 1 the bound, at least
+  C·b^k·M, still exceeds the cost of reading the input (M entries of at most ℓ·log₂ b + 1 bits) for suitable C
+  and k, so no contradiction comes from input size alone. For 1 < δ < 2 it can fall below that cost
+  (M^(2−δ) < M, and M can reach b^ℓ, which no fixed b^k absorbs); this is immaterial after the reduction to δ ≤ 1.
 - **Layout and cost model.** Input b, |X|, X…, |Y|, Y… in cells 0, 1, …; output count in cell 0, pairs in cells
   1 … 2Z; each instruction costs 1 plus the bit lengths it touches; every number of the problem has at most
   3L·log₂ b + 1 = O(b log b) bits, so one test of `JoinPasses` costs poly(b). Writing the output costs Z·poly(b),
@@ -291,7 +301,11 @@ an orthogonal pair the window must then avoid E(y_v) ∪ D(x_u), between 4s − 
     6/B < ψ(x, y + 1) − ψ(x, y) < (6y + 6)/B ≤ 1 − 6/B,
 
   (the difference is (3x(2y+1)B + 3y² + 3y + 1)/(U·B²); use U/b ≤ x < U, y + 1 ≤ B ≤ U), so B·frac ψ moves by
-  more than 6 and less than B − 6 modulo B and W(x, y + 1) ≠ W(x, y). [J] In general, with x = b^h·x″ and
+  more than 6 and less than B − 6 modulo B; hence, for the smooth prefixes b^h | x in this range (where
+  W = ⌊B·frac ψ⌋), W(x, y + 1) ≠ W(x, y). The inequality holds for every x in the range; the conclusion about W
+  needs b^h | x and is false without it ([L], the referee's count in `W3/c4b-ref/lemmas_check.txt`: equal windows
+  in 135 of 80,000 random cases at b = 17, 20, 30, 40 with x arbitrary, in 0 of 5,490 with b^h | x).
+  [J] In general, with x = b^h·x″ and
   g = ℓ − h, the fractional part of ψ is, up to the term y³/b^(L+s), the digit string of the integer 3x″·y² below
   position g + s: the window is a stretch of s middle digits of a product of two numbers that clause 2 keeps
   dense. So the smooth family controls O(1) leading window digits on large rectangles and nothing below them;
@@ -326,7 +340,10 @@ of the window, which §5.3 does not find together with clause 2.
 ### 6.2 Replication cannot pay for the window
 
 **Proposition Q [P] (arithmetic; its two hypotheses, on p and on b, are discussed below).** Suppose a reduction
-sends each u to r₁ prefixes and each v to r₂ suffixes, that no pair of copies of a non-orthogonal pair passes,
+sends each u to r₁ distinct prefixes and each v to r₂ distinct suffixes, that copies of different vectors are
+different entries (`JoinInput` demands lists without repeats, so coinciding copies would be merged and M could
+be smaller; under the hypotheses of Proposition Q′ below this holds automatically), that no pair of copies of a
+non-orthogonal pair passes,
 and that each pair of copies of an orthogonal pair passes with probability at most p. If every orthogonal pair is
 to produce a passing pair with probability at least 1/2, then r₁·r₂ ≥ 1/(2p), so
 M = N·max(r₁, r₂) ≥ N·(2p)^(−1/2), and the bound of `conj4` is at least C·b^k·N^(2−δ)·(2p)^(−(1−δ/2)). If moreover
@@ -355,10 +372,15 @@ H(1/5) < 0.72193 and H′(1/5) = log₂ 4 = 2: 2^d ≤ 2^(0.72193·b + 1.2), tha
 With markers, the all-ones vector needs d distinct digits in a duplicate-free list of at most 2s ≤ (b+3)/5
 entries: b ≥ 5d − 3. ∎
 
+(The same argument with the prefix x_(e_j,1) shows that the sets of digits of the lists E(y_(v,j)) are different
+for different v. So under the hypotheses of Q′ copies of different vectors are different entries, on both sides,
+which is the distinctness that Proposition Q assumes.)
+
 **The numbers.** With the measured rate (§7) γ between 0.0435 and 0.047 (the model value for large b is
 −(1/10)·ln(3/5) = 0.051), an encoding through clause 2 with replication gives a truly subquadratic algorithm for
-Orthogonal Vectors only in dimension c·log₂ N with c < 2δ·ln 2/(βγ(2 − δ)): for β = 1.385 between 19.6 and 23
-times δ/(2 − δ), for β = 5 (markers) between 5.4 and 6.4 times δ/(2 − δ). The conjecture quoted in §1 lets c depend
+Orthogonal Vectors only in dimension c·log₂ N with c < 2δ·ln 2/(βγ(2 − δ)): for β = 1.385 between 21.3 and 23.0
+times δ/(2 − δ), for β = 5 (markers) between 5.9 and 6.4 times δ/(2 − δ), over the measured range of γ (with the
+model value γ = 0.051: 19.6 and 5.4 times δ/(2 − δ)). The conjecture quoted in §1 lets c depend
 on ε and is believed for c → ∞ only; for every fixed c subquadratic algorithms are known (Abboud, Williams and Yu
 2015: N^(2−1/O(log c))). So nothing follows, in agreement with the director's arithmetic.
 
@@ -440,8 +462,8 @@ proof that none exists.
   reach only the leading digits (smooth prefixes, Lemma W), §5.3. On families built for clauses 1 and 2 the
   window passes at the rate (1 − |F|/b)^s ≈ e^(−0.047·b) ([C], §7), a pointwise reduction needs a rectangle of
   side 2^⌊d/2⌋ with rate 1 ([P], Lemma R), and replication on top of an encoding through clause 2 pays only up
-  to dimension about 21·(δ/(2 − δ))·log₂ N, about 6·(δ/(2 − δ))·log₂ N with one marker per coordinate ([P],
-  Propositions Q and Q′, with the measured rate as hypothesis).
+  to dimension (21.3 to 23.0)·(δ/(2 − δ))·log₂ N, (5.9 to 6.4)·(δ/(2 − δ))·log₂ N with one marker per coordinate,
+  over the measured range of γ ([P], Propositions Q and Q′, with the measured rate as hypothesis).
 - **These routes fail, for these reasons** (none of this says that no reduction exists): (1) encoding through
   D(x) ∩ E(y) with the window left to chance: the window rate, §7, and Proposition Q; (2) transplanting C4.1
   (the window carries the inner product): its window identity needs y² < B and a sparse prefix, and then clause 2
@@ -469,13 +491,26 @@ proof that none exists.
   conjunction, which is the pinned problem. Nothing here, and nothing in C4.1, bears on `conj4` itself.
 
 **The narrowest open statement.** *(Q) Are there c > 0 and infinitely many bases b with valid lists X, Y of at
-least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses`?* If the answer is no, with sides
-bounded by a polynomial in b, then by Lemma R no reduction that maps vectors to entries and makes every
-orthogonal pair pass can have b ≤ poly(d), and Orthogonal Vectors cannot be brought against `conj4` in that way at
-all. If the answer is yes through an explicit family, its forced digits are the place to put the markers. In the
+least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses`?* If the answer is no, then by
+Lemma R no reduction that maps each vector to one entry, with passing equivalent to orthogonality, can have
+b ≤ poly(d) (its rectangle has sides 2^⌊d/2⌋ and 2^⌈d/2⌉, which are at least 2^(b^c) for some c > 0 once b is
+large), and Orthogonal Vectors cannot be brought against `conj4` in that way at all. A "no" does not exclude
+reductions with several copies per vector (they need one passing pair of copies per orthogonal pair, not a
+rectangle on which every pair passes); those are covered by Propositions Q and Q′, for encodings through clause 2
+only. If the answer is yes through an explicit family, its forced digits are the place to put the markers. In the
 independent-window model the side is at most about 4·ln b (§6.1). A proof of "no" would follow from an
 equidistribution statement for the s window digits of (xB + y)³ on rectangles, jointly with the forced digits; I
 did not attempt it.
+
+**Where the two sides stop [J; the referee's remark, `W3/C4-REFUTE-REFEREE.md` §4].** (Q) is where THIS side, the
+refutation, stops. The proving side (`W3/C4-PROVE.md` [L]) stops at a different, algorithmic statement: the
+window query WQ of its Theorem K (for one suffix and a mask of digits, list the prefixes of a class whose window
+avoids the mask, in |A|^(1−δ₀) + output), and at the inputs with b^(k′/δ) < M < b²·4^b that have many
+forced-compatible pairs. The common object is the joint behaviour of the s window digits of (xB + y)³ on
+rectangles of prefixes and suffixes: the proving side has rectangles on which every pair FAILS (Lemma W, one
+leading digit) and needs a fast listing of the passing pairs; this side needs rectangles on which every pair
+PASSES and finds none. An equidistribution theorem on rectangles would answer (Q) with no; it would not by
+itself give WQ.
 
 ## 9. Weakest step, what was not covered, slips, what runs
 
@@ -492,8 +527,8 @@ did not attempt it.
   from problems other than Orthogonal Vectors, and randomised reductions other than the replication of
   Proposition Q. An encoding in which non-orthogonal pairs fail at the window and the base is o(d) (§6.2, scope).
   The equidistribution statement behind (Q) of §8. No statement was formalised for the pinned machine; nothing
-  was compiled. The [P] items were checked by me only (and by the tests of §7 where a test exists): no second
-  reader.
+  was compiled. The [P] items have had one referee (`W3/C4-REFUTE-REFEREE.md`: none false, seven defects, repaired
+  as listed in the State section); the [J] parts were not refereed.
 - **Slips against the rules.** (1) My first start of `selftest.py` was on ivory with the load read in the same
   command: the load was 3.24, above the limit of 2.5, and the run started anyway; it stopped at an import error
   after 0.04 s. Nothing else was computed on ivory. (2) This report held only its first entry from 04:47 UTC

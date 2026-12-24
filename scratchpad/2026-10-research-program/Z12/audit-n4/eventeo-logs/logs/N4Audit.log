@@ -1,0 +1,100 @@
+TYPECMP N4Audit.exterior_estimate vs N4.exterior_estimate: alpha-equal true
+TYPECMP N4Audit.exterior_estimate_unfolded vs N4.exterior_estimate: alpha-equal false
+TYPECMP N4Audit.uniform_count vs N4.uniform_count: alpha-equal true
+TYPECMP N4Audit.uniform_count_unfolded vs N4.uniform_count: alpha-equal false
+TYPECMP N4Audit.uniform_count_elementary vs N4.uniform_count: alpha-equal false
+TYPECMP N4Audit.conj1_and_ratio vs N4.conj1_and_ratio: alpha-equal true
+TYPECMP N4Audit.conj1_and_ratio_unfolded vs N4.conj1_and_ratio: alpha-equal false
+TYPECMP N4Audit.count_rate vs N4.count_rate: alpha-equal true
+TYPECMP N4Audit.etaR_pow_nine vs N4.etaR_pow_nine: alpha-equal true
+TYPECMP N4Audit.exterior_rate vs N4.exterior_rate: alpha-equal true
+TYPECMP N4Audit.exterior_rate_base vs N4.exterior_rate_base: alpha-equal true
+TYPECMP N4Audit.actual_many vs N4.actual_many: alpha-equal true
+def N4.etaR : ℕ → ℝ :=
+fun s => 1 / 2 ^ (s / 9 - 1)
+def Niceness.niceList : ℕ → List ℕ :=
+fun b => (Finset.filter (Niceness.Nice b) (Niceness.I b)).sort fun x1 x2 => x1 ≤ x2
+def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0
+def Niceness.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+def Niceness.Audit.mainTerm : ℕ → ℝ :=
+fun b => ↑(Niceness.A b).card * ((↑b - 1) * ↑b.factorial / ↑b ^ b)
+def Niceness.Audit.UniformCount : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ B,
+      ∀ b ∈ Niceness.powTwoFamily,
+        B ≤ b →
+          |↑(Niceness.niceList b).length - Niceness.Audit.mainTerm b| ≤ ε * Niceness.Audit.mainTerm b ∧
+            ∀ p ∈ Niceness.Audit.swaps b,
+              |4 * ↑(Niceness.Audit.profileCount b p.1 p.2) - Niceness.Audit.mainTerm b| ≤ ε * Niceness.Audit.mainTerm b
+def Niceness.Audit.observedRatio : ℕ → ℝ :=
+fun b => ↑(Niceness.Audit.swaps b).card * ↑(Niceness.Q b 2 3 0) / ↑(Niceness.Q b 2 3 1)
+def Niceness.Audit.Joint.ExteriorEstimate : Niceness.Audit.Joint.Params → Prop :=
+fun p =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      ∃ B,
+        ∀ b ∈ Niceness.powTwoFamily,
+          B ≤ b →
+            Niceness.Audit.Joint.exteriorSize p b ≤ b ∧
+              ∀ (t : Niceness.Audit.Joint.Target b),
+                |∑ n ∈ Niceness.A b, Niceness.Audit.Joint.assignments p b n t -
+                      Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)| ≤
+                  δ * Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)
+def Niceness.Audit.Joint.guard : Niceness.Audit.Joint.Params → ℕ → ℕ :=
+fun p b => ⌊3 * p.η * ↑(Niceness.rootLen b)⌋₊
+def Niceness.Audit.Joint.exteriorSize : Niceness.Audit.Joint.Params → ℕ → ℕ :=
+fun p b => 4 * Niceness.Audit.Joint.guard p b
+def Niceness.Audit.Joint.expectedInjections : ℕ → ℕ → ℝ :=
+fun b r => ↑(Niceness.A b).card * (↑(b.descFactorial r) / ↑b ^ r)
+def Niceness.Audit.Joint.assignments : Niceness.Audit.Joint.Params → (b : ℕ) → ℕ → Niceness.Audit.Joint.Target b → ℝ :=
+fun p b n t =>
+  ↑(Niceness.Audit.Completion.Z (Niceness.Audit.Joint.inventory b t) (Niceness.Audit.Joint.exteriorCount p b n))
+N4.count_rate : ∃ B,
+  ∀ b ∈ Niceness.powTwoFamily,
+    B ≤ b →
+      ∃ ε,
+        0 < ε ∧
+          ε ^ 9 * ↑b ≤ 262144 ∧
+            |↑(Niceness.niceList b).length - Niceness.Audit.mainTerm b| ≤
+                1000000000003 * ε * Niceness.Audit.mainTerm b ∧
+              ∀ p ∈ Niceness.Audit.swaps b,
+                |4 * ↑(Niceness.Audit.profileCount b p.1 p.2) - Niceness.Audit.mainTerm b| ≤
+                  1000000000003 * ε * Niceness.Audit.mainTerm b
+@N4.exterior_rate : ∀ {b : ℕ} {p : Niceness.Audit.Joint.Params},
+  0 ≤ p.η →
+    p.η ≤ 1 / 20 →
+      b ∈ Niceness.powTwoFamily →
+        ∀ {s : ℕ},
+          120000 ≤ s →
+            b = 2 ^ s →
+              3840 ≤ Niceness.Audit.Joint.guard p b →
+                ∀ (t : Niceness.Audit.Joint.Target b),
+                  |∑ n ∈ Niceness.A b, Niceness.Audit.Joint.assignments p b n t -
+                        Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)| ≤
+                    1000000000000 * N4.etaR s *
+                      Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)
+'N4Audit.exterior_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.exterior_estimate_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.uniform_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.uniform_count_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.uniform_count_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.conj1_and_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.conj1_and_ratio_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.count_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.etaR_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.etaR_pow_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.exterior_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.exterior_rate_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.actual_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.mainTerm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4Audit.niceList_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.exterior_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.uniform_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.conj1_and_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.count_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.exterior_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.exterior_rate_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.actual_many' depends on axioms: [propext, Classical.choice, Quot.sound]

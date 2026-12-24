@@ -2,7 +2,19 @@
 
 ## State and next step
 
-(07:08 UTC) L2 DONE (06:48), L18 DONE (06:57), L13 DONE (07:07). Working on L15 (O3). Nothing of mine runs on eventeo.
+(07:25 UTC) L2 DONE (06:48), L18 DONE (06:57), L13 DONE (07:07), L15 DONE (07:24). Working on L14 (O2, case I);
+then L15b (`R11OddEnds`, needs O2). Nothing of mine runs on eventeo.
+
+## L15 (O3 `odd_caseII8`, modules `R11O3a`, `R11O3CaseII`): DONE
+
+- `R11O3a.lean` (541 lines; imports `R11Defs`, `R10O3Fin`): compiled 07:17:46–07:18:24 UTC, exit 0, 38.1 s,
+  6,738 MB. `R11O3CaseII.lean` (281 lines; imports `R11O3a`, `R10O3Ends`): 07:20:40–07:21:08, exit 0, 28.3 s,
+  6,690 MB. `R11CheckL15`: exit 0 (07:24:17, 4.7 s); axioms `[propext, Classical.choice, Quot.sound]`. No `sorry`.
+- Port of round 10's O3 (`R10O3U`, `R10O3Main`, `R10O3Sep`, `R10O3Fin`) to `m = 8P`, `|τ| ≤ 300`: 31 multiples
+  of `P` in the splitting, inactive `|U(jP)| ≤ 128/T²`, separation mod `8P` (odd squares ≡ 1 mod 8). The final
+  comparison is round 10's `o3_num_final` (sum 1.29 of `o3_hL`), one chain: `V(0)/2` against cost
+  `+ F·|V(m)|`; the step "cost < .196" is not used (audit note N1). The inactive frequencies (`31·64/T²`,
+  `T ≥ 300000`) are fed to it as `15·16/10¹⁰` (its `T := 100000`). `|τ| ≥ 17` by `l15_num_tau` (300 for 121).
 
 ## L13 (O1 `odd_class8`, module `R11O1Class`): DONE
 

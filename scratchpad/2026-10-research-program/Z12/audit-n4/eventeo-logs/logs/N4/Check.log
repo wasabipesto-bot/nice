@@ -1,0 +1,120 @@
+'N4.ready_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.bad_heads_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.head_band_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.high_law_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.exterior_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.etaR_pow_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.exterior_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.three_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.main_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.uniform_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.exterior_rate_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.token_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.count_rate_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.actual_many_of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.conj1_and_ratio_of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.uniform_count_of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.count_rate_of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.actual_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.conj1_and_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.uniform_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.count_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0
+def Niceness.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+def Niceness.Audit.observedRatio : ℕ → ℝ :=
+fun b => ↑(Niceness.Audit.swaps b).card * ↑(Niceness.Q b 2 3 0) / ↑(Niceness.Q b 2 3 1)
+def Niceness.Audit.UniformCount : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ B,
+      ∀ b ∈ Niceness.powTwoFamily,
+        B ≤ b →
+          |↑(Niceness.niceList b).length - Niceness.Audit.mainTerm b| ≤ ε * Niceness.Audit.mainTerm b ∧
+            ∀ p ∈ Niceness.Audit.swaps b,
+              |4 * ↑(Niceness.Audit.profileCount b p.1 p.2) - Niceness.Audit.mainTerm b| ≤ ε * Niceness.Audit.mainTerm b
+def Niceness.Audit.Joint.ExteriorEstimate : Niceness.Audit.Joint.Params → Prop :=
+fun p =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      ∃ B,
+        ∀ b ∈ Niceness.powTwoFamily,
+          B ≤ b →
+            Niceness.Audit.Joint.exteriorSize p b ≤ b ∧
+              ∀ (t : Niceness.Audit.Joint.Target b),
+                |∑ n ∈ Niceness.A b, Niceness.Audit.Joint.assignments p b n t -
+                      Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)| ≤
+                  δ * Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)
+def Niceness.Audit.Joint.Mixing : Niceness.Audit.Joint.Params → Prop :=
+fun p =>
+  ∀ (δ : ℝ),
+    0 < δ →
+      ∃ B,
+        ∀ b ∈ Niceness.powTwoFamily,
+          B ≤ b →
+            ∀ n ∈ Niceness.A b,
+              ∀ (t : Niceness.Audit.Joint.Target b),
+                0 < Niceness.Audit.Joint.assignments p b n t →
+                  |Niceness.Audit.Joint.tokenSum p b n t -
+                        Niceness.Audit.Joint.mainPerInjection b (Niceness.Audit.Joint.exteriorSize p b)| ≤
+                    δ * Niceness.Audit.Joint.mainPerInjection b (Niceness.Audit.Joint.exteriorSize p b)
+def Niceness.Audit.Joint.Discrepancy : Niceness.Audit.Joint.Params → Prop :=
+fun p =>
+  ∃ B,
+    ∀ b ∈ Niceness.powTwoFamily,
+      B ≤ b →
+        ∀ (t : Niceness.Audit.Joint.Target b),
+          |Niceness.Audit.Joint.factor t *
+                (Niceness.Audit.Joint.actual b - Niceness.Audit.Joint.projected p b).coeff
+                  (Niceness.Audit.Joint.index b t)| ≤
+            ↑(Niceness.A b).card * Real.exp (-↑b)
+Niceness.Audit.Joint.from_three_estimates : ∀ (p : Niceness.Audit.Joint.Params),
+  0 ≤ p.η →
+    p.η ≤ 1 / 20 →
+      Niceness.Audit.Joint.Discrepancy p →
+        Niceness.Audit.Joint.Mixing p →
+          Niceness.Audit.Joint.ExteriorEstimate p →
+            Niceness.conj1 ∧ Tendsto Niceness.Audit.observedRatio (atTop ⊓ 𝓟 Niceness.powTwoFamily) (𝓝 4)
+@N4.exterior_estimate : ∀ {p : Niceness.Audit.Joint.Params},
+  0 < p.η → p.η ≤ 1 / 20 → Niceness.Audit.Joint.ExteriorEstimate p
+@N4.exterior_rate : ∀ {b : ℕ} {p : Niceness.Audit.Joint.Params},
+  0 ≤ p.η →
+    p.η ≤ 1 / 20 →
+      b ∈ Niceness.powTwoFamily →
+        ∀ {s : ℕ},
+          120000 ≤ s →
+            b = 2 ^ s →
+              3840 ≤ Niceness.Audit.Joint.guard p b →
+                ∀ (t : Niceness.Audit.Joint.Target b),
+                  |∑ n ∈ Niceness.A b, Niceness.Audit.Joint.assignments p b n t -
+                        Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)| ≤
+                    1000000000000 * N4.etaR s *
+                      Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)
+@N4.exterior_rate_base : ∀ {b : ℕ} {p : Niceness.Audit.Joint.Params},
+  0 ≤ p.η →
+    p.η ≤ 1 / 20 →
+      b ∈ Niceness.powTwoFamily →
+        2 ^ 120000 ≤ b →
+          3840 ≤ Niceness.Audit.Joint.guard p b →
+            ∀ (t : Niceness.Audit.Joint.Target b),
+              ∃ ε,
+                0 < ε ∧
+                  ε ^ 9 * ↑b ≤ 262144 ∧
+                    |∑ n ∈ Niceness.A b, Niceness.Audit.Joint.assignments p b n t -
+                          Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)| ≤
+                      1000000000000 * ε *
+                        Niceness.Audit.Joint.expectedInjections b (Niceness.Audit.Joint.exteriorSize p b)
+N4.conj1_and_ratio : Niceness.conj1 ∧ Tendsto Niceness.Audit.observedRatio (atTop ⊓ 𝓟 Niceness.powTwoFamily) (𝓝 4)
+N4.uniform_count : Niceness.Audit.UniformCount
+N4.count_rate : ∃ B,
+  ∀ b ∈ Niceness.powTwoFamily,
+    B ≤ b →
+      ∃ ε,
+        0 < ε ∧
+          ε ^ 9 * ↑b ≤ 262144 ∧
+            |↑(Niceness.niceList b).length - Niceness.Audit.mainTerm b| ≤
+                1000000000003 * ε * Niceness.Audit.mainTerm b ∧
+              ∀ p ∈ Niceness.Audit.swaps b,
+                |4 * ↑(Niceness.Audit.profileCount b p.1 p.2) - Niceness.Audit.mainTerm b| ≤
+                  1000000000003 * ε * Niceness.Audit.mainTerm b

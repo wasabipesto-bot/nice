@@ -16,6 +16,7 @@ cur = ''
 pos = 0
 while pos < len(body):
     ch = body[pos]
+    if ch == ':' and depth == 0: break
     if ch == '(' and depth == 0:
         m = re.match(r'\(([^:()]+):', body[pos:])
         if m: names += m.group(1).split()

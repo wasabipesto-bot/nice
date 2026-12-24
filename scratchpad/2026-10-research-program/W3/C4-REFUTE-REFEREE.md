@@ -7,11 +7,7 @@ on C4-PROVE, `W3/REFEREE-C4-PROVE.md`).
 
 ## State and next step
 
-State at 2026-12-24 07:12 UTC: report written; only b = 102 of the OV re-check is outstanding. RUNNING: M4, PID 8695 (a shell running my `ov_recheck.py` for
-b = 57, 62, 82, 102 in sequence), started 2026-12-24 07:09:53 UTC (date -u in the starting call; busy count 0 read
-in its own call before), folder `~/claude/w3-c4a-ref/c4b/`, output `ov_recheck.out`, end marker
-`ov_recheck.done`. Slip: started without `nice -n 19`; reniced to the lowest priority 6 s later (shell and its
-running child 8696; later children inherit it). b = 57, 62, 82 are done and agree (§3). Next: when the marker exists, copy `ov_recheck.out` to `W3/c4b-ref/`, fill b = 102 into §1 and §3 (two places marked PENDING), and confirm with `ps -p 8695` that nothing runs.
+State at 2026-12-24 07:23 UTC: **complete.** The M4 run (PID 8695, started 07:09:53 UTC) ended by itself (marker 07:13 UTC); `ov_recheck.out` copied to `W3/c4b-ref/`; `ps` on the M4 at 07:23 UTC shows nothing of mine. Slip recorded: that run was started without `nice -n 19` and reniced to the lowest priority 6 s later. Nothing of mine runs on ivory, eventeo or the M4. The author's repairs of 07:22 UTC are confirmed in §6, which holds the FINAL verdict table.
 
 ## 1. Verdicts, statement by statement
 
@@ -36,7 +32,7 @@ running child 8696; later children inherit it). b = 57, 62, 82 are done and agre
 | Scope of Q, Q′ [P for the counting]: d ≤ ((b + 8)/10)·log₂ b | ℓ = ⌈L/2⌉ ≤ (b + 8)/10 | proved |
 | Residue route (§8 (6)) [P] | (ii) is `DigitSumOK` via n ≡ x + y (mod b − 1) | proved (injectivity; bit count ((b − 12)/10)·log₂ b > N for N ≥ 2^11 with c ≥ 1 checked) |
 | (Q), the narrowest open statement | — | stated correctly; it is the stopping point of the refutation side only (§4 below) |
-| [C] 12, 13, 5, 0 of 243 orthogonal pairs pass at b = 57, 62, 82, 102 | — | reproduced with my transcription at b = 57, 62, 82 (12, 13, 5; and clauses 1 and 2 ⟺ orthogonal on all 1,024 pairs); b = 102 PENDING |
+| [C] 12, 13, 5, 0 of 243 orthogonal pairs pass at b = 57, 62, 82, 102 | — | reproduced with my transcription at all four bases (12, 13, 5, 0; and clauses 1 and 2 ⟺ orthogonal on all 1,024 pairs at each) |
 | [C] γ = 0.0435, 0.047, 0.047 from the rates of `exp_rect.out` | — | arithmetic confirmed (−ln(108/1600)/62 = 0.0434, −ln(34/1600)/82 = 0.0470, −ln(13/1600)/102 = 0.0472) |
 
 ## 2. Defects, in reading order
@@ -110,7 +106,7 @@ as stated. The entropy bound of Q′ checked exactly for b = 7..399.
 
 **[C] The Orthogonal Vectors exhibit (§7 item 4)** (`ov_recheck.py`, run on the M4): the 32 prefixes and 32
 suffixes are regenerated with the author's own search functions (`W3/c4b/exp_ov.py`, seed 1, the same sequence of
-random calls as its `main`), and then all 1,024 pairs are evaluated with MY transcription: b = 57: `JoinInput` true, 243 orthogonal pairs, clauses 1 and 2 hold exactly on the orthogonal pairs (0 exceptions), 12 orthogonal pairs pass `JoinPasses`, 12 passing pairs in all; b = 62: the same with 13; b = 82: the same with 5. All three agree with the author's table. b = 102: PENDING.
+random calls as its `main`), and then all 1,024 pairs are evaluated with MY transcription: b = 57: `JoinInput` true, 243 orthogonal pairs, clauses 1 and 2 hold exactly on the orthogonal pairs (0 exceptions), 12 orthogonal pairs pass `JoinPasses`, 12 passing pairs in all; b = 62: the same with 13; b = 82: the same with 5. All three agree with the author's table. b = 102: the same with 0. All four agree with the author's table (output `W3/c4b-ref/ov_recheck.out`).
 The entries themselves are listed in the output file.
 
 **What my computations share with the author's.** `lemmas_check.py` and the transcription: nothing but the Lean
@@ -148,3 +144,40 @@ rectangles, in two different forms [J].
   unproved), §6.1's model count, "no third family was found".
 - C4.1 [L] was not re-read.
 - The Orthogonal Vectors literature statements of §1 (cited, not checked).
+
+## 6. Confirmation of the repairs (author's changes of 2026-12-24 07:22 UTC, read at each place)
+
+| Defect | Place in `W3/C4-REFUTE.md` | Finding |
+|---|---|---|
+| D1 | §2 "The exponent" (l. 112–117) | repaired as proposed ("for δ ≤ 1"), with the case 1 < δ < 2 stated correctly as immaterial. Correct. |
+| D2 | same place | repaired as proposed (constant 2C, the reason 0^0 = 1 stated). Correct. |
+| D3 | §5.3 smooth prefixes (l. 298–308) | repaired as proposed: the inequality kept for every x in the range, the conclusion W(x, y+1) ≠ W(x, y) restricted to b^h \| x, with my counterexample count cited as [L]. Correct. |
+| D4 | Prop. Q (l. 342–346) and the note after Q′ (l. 375–377) | repaired as proposed: hypotheses "r₁ distinct prefixes, r₂ distinct suffixes, copies of different vectors are different entries"; the note proves it under Q′ on both sides (distinct digit sets give distinct entries). Correct. |
+| D5 | §6.2 "The numbers" (l. 379–383) and §8 (l. 465–466) | repaired as proposed: 21.3 to 23.0 and 5.9 to 6.4 for the measured γ, 19.6 and 5.4 named as the model's. Correct. |
+| D6 | §0 item 4 (l. 54–59) | repaired as proposed: B3's hypotheses on y₀ and the inequality stated. Correct. |
+| D7 | §8 after (Q) (l. 492–500) | repaired differently and correct: the words on polynomial sides are dropped, the consequence of a plain "no" is stated with its reason (sides 2^⌊d/2⌋, 2^⌈d/2⌉ ≥ 2^(b^c) once b is large), and the reach of a "no" (not replicated reductions; those are Q and Q′, clause-2 encodings only) is added. |
+| New paragraph "Where the two sides stop" (§8, l. 505–513) | [J], taken from my §4 | says what my §4 says; labelled [J]; WQ and the uncovered range b^(k′/δ) < M < b²·4^b quoted correctly from C4-PROVE. No new defect. |
+
+## 7. FINAL verdict table (after the repairs)
+
+| Statement | Verdict |
+|---|---|
+| §1 four-condition form | correct (proved in C4-PROVE as Lemma 1.1) |
+| §2 checks [P] (with δ ≤ 1 and 2C) | proved |
+| Lemma B1, Corollary B2 [P] | proved |
+| Theorem B3 and its example [P]; §0 item 4 | proved |
+| Remark (1) of §3 [P] | proved |
+| Lemma T1 [P]; \|D(x)\| ≤ 2s [P] | proved |
+| Lemma W1 [P] (L even) | proved |
+| Smoothness bound of §5.3 [P] (inequality for all x; conclusion on W for b^h \| x) | proved |
+| §5.2 zones [P]; §5.3 C4.1 bullet [P] | proved |
+| Lemma R [P] | proved |
+| Proposition Q [P] (arithmetic, with distinct copies; p ≤ e^(−γb) and b ≥ βd − 3 are hypotheses, the rate is measured, not proved) | proved |
+| Proposition Q′ [P] and the note after it | proved |
+| Scope count d ≤ ((b + 8)/10)·log₂ b [P]; residue route [P] | proved |
+| (Q) and the sentences after it | stated correctly |
+| [C] 12, 13, 5, 0 of 243 orthogonal pairs pass at b = 57, 62, 82, 102 | reproduced at all four bases with my transcription (the entries from the author's search) |
+| [C] γ from the rates of `exp_rect.out` | arithmetic confirmed; rates not re-run |
+
+Nothing in the report claims a refutation of conjecture 4, and nothing should be recorded as one. The verdicts
+are mine alone (one referee).

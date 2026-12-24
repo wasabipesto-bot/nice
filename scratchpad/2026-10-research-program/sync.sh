@@ -15,9 +15,11 @@ trap 'rm -f "$GIT_INDEX_FILE"' EXIT
 git read-tree "refs/heads/$BRANCH"
 # Other people's papers are never published from here: downloaded PDFs and the text extracted from them are left out,
 # and any that an earlier sync put into the tree are dropped from it (they remain in the branch's history).
-git ls-files -z | grep -zE '\.pdf$|/L7/pdf/|/EX/q[0-9]+/(src|txt)/' | git update-index -z --force-remove --stdin || true
+# The same holds for other people's proof sources: the 39 Lean modules regenerated from an outside proof for the audit
+# of 2026-12-24 (Z12/audit-lean/gen39/) are left out and dropped from the tree (they remain in the branch's history from the sync of 2026-12-24 04:48 UTC on).
+git ls-files -z | grep -zE '\.pdf$|/L7/pdf/|/EX/q[0-9]+/(src|txt)/|/Z12/audit-lean/gen39/|/Z12/src-[^/]*/' | git update-index -z --force-remove --stdin || true
 find $DIRS -type f -size -5M -not -path '*/target/*' -not -path '*/__pycache__/*' -not -path '*/.worktrees/*' -not -path '*/2026-11-midout-design/screenshots/*' \
-  -not -name '*.pdf' -not -path '*/L7/pdf/*' -not -path '*/EX/q[0-9]*/src/*' -not -path '*/EX/q[0-9]*/txt/*' -print0 \
+  -not -name '*.pdf' -not -path '*/L7/pdf/*' -not -path '*/EX/q[0-9]*/src/*' -not -path '*/EX/q[0-9]*/txt/*' -not -path '*/Z12/audit-lean/gen39/*' -not -path '*/Z12/src-*/*' -print0 \
   | xargs -0 git add -f --
 tree="$(git write-tree)"
 if [ "$tree" = "$(git rev-parse "refs/heads/$BRANCH^{tree}")" ]; then echo "sync: no changes"; exit 0; fi

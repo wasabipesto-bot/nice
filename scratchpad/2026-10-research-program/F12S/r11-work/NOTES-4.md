@@ -2,10 +2,22 @@
 
 ## State and next step
 
-(written 2026-12-24 07:01 UTC) Both first actions COMPILED (exit 0, axioms `propext, Classical.choice,
-Quot.sound`): `l8_majorant` in `R11C1Mass` (06:44:49 UTC, 4.7 s) and `l23_row22` in `R11C4a` (06:57:12 UTC, 29.6 s;
-first compile 06:53). Axioms printed by `R11CheckFA4` (07:00:35 UTC, exit 0). Next: L8 `tri_mass` in `R11C1Mass`
-(after `l8_majorant`). Nothing of mine runs on eventeo.
+(written 2026-12-24 07:25 UTC) **L8 DONE** (`tri_mass`, frozen statement verbatim): `src/R11C1Mass.lean`
+(compiled 07:19:54 UTC, exit 0, 9.8 s, 6,634 MB), check `src/R11CheckL8.lean` (07:23:54 UTC, exit 0; axioms of
+`l8_majorant` and `tri_mass`: `propext, Classical.choice, Quot.sound`); no `sorry`. First actions compiled (below).
+Next: L9 `count2P` in `R11C1Count`. Nothing of mine runs on eventeo.
+
+## L8 C1m `tri_mass` (07:01 to 07:25 UTC): DONE
+
+- Imports `R11Defs`, `R10X6LemR` (for `x6_conv`, `x6_cardIco`). One warning (`if_pos` deprecated).
+- Route: Fejér via `x6_conv` (`l8_fejer`); one parity class of `ξ` mod `2P` as the image of `k ↦ 2k + e%2`
+  (`l8_parset`), `Σ_ξ e(ξm/2P) = 0` for `0 < |m| < P` (`l8_par_sum`, geometric sum); `l8_mass0` (`P·T`),
+  `l8_twist` (zero); perturbed: `G_{2D} = G_D(1 + u)` (`l8_G_double`), transform `|G_D|²(|1+u|² − 1/2)`
+  (`l8_pert_eq`), envelope ported from `contrib/lumen/eight-bridge/Pair.lean` (`envelope`, as `l8_envelope`
+  with `y = 4x`), the majorant as `Σ_{k<17} c_k u^k ū^8` (`l8_c`, `l8_poly`), harmonics vanish as `9D ≤ P`
+  (`l8_Bsum`), constant `c_8 = 3/2 + 12870/65536` bounded through `l8_majorant` (cast to ℝ).
+- The `e(t)` lemmas are re-proved under `l8_` (copies of round 10's `x2_eX_*`, `o3_eX_nat_mul`), to keep the
+  imports small.
 
 ## First actions (06:36 to 07:01 UTC)
 

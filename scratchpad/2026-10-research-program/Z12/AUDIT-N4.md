@@ -1,11 +1,10 @@
 # Audit of the N4 Lean files (`Z12/n4-lean/N4/*.lean`) relative to the compiled outside package
 
 ## State and next step
-- 06:54 UTC (`date -u`): rebuild RUNNING on eventeo (batch PID 57213, started 06:43:40Z; ReadyRate and
-  HighRate exit 0, the rest queued one at a time under `~/research/pr-lean.lock`, about 4.5 min lock wait each).
-  Reading, text search and the package search are done; the report sections are being filled.
-- Next step: read the remaining compiles and `N4Audit.log`, fill §3, the verdict; remove the hold file
-  `~/research/keep-up.n4-audit` at the end.
+- 07:21 UTC (`date -u`): **audit complete.** Rebuild finished (ten compiles, all exit 0, 06:43:40–07:19:45Z); nothing
+  of mine runs on eventeo or ivory; hold file `~/research/keep-up.n4-audit` removed at 07:20Z. The builder's hold file
+  `~/research/keep-up.n4-lean` is still there (not mine; left for the director).
+- Next step (not mine unless resumed): phase 2, the second-kernel replay of §6, if the director decides.
 
 Labels: **[verified]** = checked by me, with how; **[read]** = read only; **[claim]** = the builder's or the package's
 claim, unchecked; **[judgement]** = mine. One auditor, alone, no subagents. Evidence: `Z12/audit-n4/` on ivory
@@ -16,7 +15,29 @@ claim, unchecked; **[judgement]** = mine. One auditor, alone, no subagents. Evid
 package's own audit is not finished and is not part of this one. Every conclusion below reads "given the package's
 compiled modules".
 
-VERDICT_BLOCK
+**VERDICT: verified, relative to the package as compiled.** The nine files compile from empty against the package
+oleans of `~/research/nice1-audit/build`, with axioms exactly [propext, Classical.choice, Quot.sound], and prove
+without hypothesis exactly the statements claimed:
+- `N4.exterior_estimate`: the package's open `Joint.ExteriorEstimate p` for every 0 < η ≤ 1/20 (**new**: the package
+  has it only as a hypothesis; its own exterior result is at relative error 1/5);
+- `N4.uniform_count`: the package's `UniformCount` (**new**: hypothesis-only in the package);
+- `N4.conj1_and_ratio`: pinned `conj1` (not new) and m(m−1)·Q₀/Q₁ → 4 along the family (**new**);
+- `N4.count_rate`: for every family base b ≥ B (B not explicit), |#nice(b) − M_b| ≤ 4000000000012·b^(−1/9)·M_b and
+  the same for 4·P_ij, all i ≠ j (**new**; M_b = |A_b|·(b−1)·b!/b^b > 0 for b ≥ 512, so not vacuous);
+- `N4.exterior_rate`, `exterior_rate_base` (the exterior count at relative error ≤ 10^12·etaR(s) ≤ 3.7·10^12·b^(−1/9),
+  explicit thresholds s ≥ 120000, guard ≥ 3840), `N4.actual_many` (not new: the author's `Corollaries.actual_many`).
+
+**Verified [by my own rebuild and check file]:** sources = manifest (9/9 sha256, ivory and eventeo); ten compiles
+from an empty build directory, one at a time under the shared lock, exit 0, no error, warning or `sorry` in any log;
+my own `N4Audit.lean` (statements typed by me from the definitions, with full names) closed by the builder's
+theorems; the folded statements are alpha-equal to the builder's types (8 of 8 checked by an Expr comparison), the
+unfolded ones (definitions written out) are accepted by the kernel up to unfolding; the 21 axiom lines of
+`N4.Check` are identical to the manifest's; my 22 axiom lines all read [propext, Classical.choice, Quot.sound]; my
+nine oleans are byte-identical to the builder's (sha256). **Observed:** the package's sources contain no term of
+`ExteriorEstimate`, `UniformCount`, `MainEvaluation` or the ratio limit (grep over the whole clone; §2).
+**Judgement:** the written Theorem N4 and `exterior_rate` are the same statement with a constant about 18× larger
+(§5); the claim in the brief is accurate as stated, with the reservations of §7 (above all: everything is relative to
+an outside package whose own audit is not finished, and the threshold is non-explicit and at least 2^120000).
 
 ## 1. The final statements, read from the definitions [read; types confirmed by my check file, §3]
 
@@ -131,7 +152,95 @@ builder's statement is correct.
 
 ## 3. My rebuild on eventeo [verified]
 
-BUILD_BLOCK
+- **Tree.** eventeo `~/research/n4-audit/` (new, created 06:41Z; `src/`, `build/`, `logs/` empty before the batch).
+  Hold file `~/research/keep-up.n4-audit` created 06:41:07Z, removed 07:20Z.
+- **Sources.** The nine `Z12/n4-lean/N4/*.lean` copied by scp; sha256 on ivory and on eventeo equal to
+  `MANIFEST.txt` §1, 9 of 9 (`audit-n4/eventeo-sha.txt`, `manifest-sha.txt`). `batch.sh` recorded the sha256 of each
+  file again at queue time (`run.log`), equal to the manifest.
+- **The builder's `compile.sh`, read line by line before writing mine:** it compiles one module under
+  `flock ~/research/pr-lean.lock`, `nice -n 19`, `timeout 1500 lean -o build/<M>.olean <M>.lean`, LEAN_PATH =
+  the leanpath of `~/research/nice1-audit/leanpath.txt` : `~/research/nice1-audit/build` : its own build; writes only
+  under `~/research/n4-lean`; removes a failed olean. Nothing objectionable; I used none of it.
+- **My scripts** (`Z12/audit-n4/batch.sh`, sha256 8a7211ed…; `wrap.py` ba5c9253…): the same LEAN_PATH with
+  `~/research/n4-audit/build` last (the package oleans read only; I wrote nothing outside `~/research/n4-audit`);
+  each module under `flock ~/research/pr-lean.lock`, `nice -n 19`, a systemd scope with MemoryMax 10G and no swap,
+  `timeout 1500 lean -o`; one module at a time; stop at the first failure. Detached (PID 57213); I blocked on my own
+  batch lock four times (each call under 600 s) and did not poll otherwise.
+  Before the start I checked that no `N4/` directory or `N4Audit.olean` exists in any LEAN_PATH entry or in the
+  package build, so no import could pick up a foreign file.
+- **Results** (UTC; lock waits of 2–4.5 min each from other jobs on the lock):
+
+  | module | locked | wall s | peak RSS MB | exit |
+  |---|---|---|---|---|
+  | N4.ReadyRate | 06:48:05 | 9.3 | 6649 | 0 |
+  | N4.HighRate | 06:52:45 | 9.6 | 6650 | 0 |
+  | N4.ExteriorRate | 06:56:35 | 7.0 | 6622 | 0 |
+  | N4.ExteriorLimit | 07:00:23 | 6.2 | 6599 | 0 |
+  | N4.Main | 07:03:36 | 4.8 | 6595 | 0 |
+  | N4.Rate | 07:07:12 | 7.3 | 6645 | 0 |
+  | N4.OfStrips | 07:09:19 | 4.9 | 6763 | 0 |
+  | N4.Final | 07:12:35 | 4.8 | 6762 | 0 |
+  | N4.Check (builder's) | 07:16:43 | 4.9 | 6765 | 0 |
+  | N4Audit (mine) | 07:19:39 | 5.4 | 6792 | 0 |
+
+  (Exact lines in `audit-n4/eventeo-logs/run.log`.)
+  No log contains "error", "warning" or "sorry" (grep, case-insensitive). Every `#print axioms` line in the nine
+  module logs (38 lines) lists exactly [propext, Classical.choice, Quot.sound].
+- **Identical output.** My nine oleans have the same sha256 as the builder's in `~/research/n4-lean/build/N4/`
+  (read only), all nine (`audit-n4/olean-compare.txt`); the 21 axiom lines of `N4/Check.log` are identical to the
+  manifest's (`audit-n4/check-axioms.txt`, diff empty).
+- **My check file `Z12/audit-n4/N4Audit.lean`** (sha256 93f1a2d0…; imports `N4.Final` and `LowSieve`; no `open`).
+  Statements typed by me from the definitions read in the clone, not copied from `Check.lean`: `exterior_estimate`
+  (folded; and unfolded with `exteriorSize`, `guard`, `expectedInjections`, `Target` written out),
+  `uniform_count` (folded; unfolded; and with `mainTerm` and `swaps` written out), `conj1_and_ratio` (folded; and
+  with `conj1` and `observedRatio` written out), `count_rate`, `etaR_def` (by `rfl`), `etaR_pow_nine`,
+  `exterior_rate`, `exterior_rate_base`, `actual_many`, each closed by the builder's theorem; plus two of my own:
+  `mainTerm_pos` (0 < mainTerm b for b ∈ family, b ≥ 512, from the package's `Low.full_sieve`) and `niceList_iff`
+  (= the author's `mem_niceList`). An Expr comparison (`#eval` in MetaM, my file only) printed:
+
+      TYPECMP N4Audit.exterior_estimate vs N4.exterior_estimate: alpha-equal true
+      TYPECMP N4Audit.exterior_estimate_unfolded vs N4.exterior_estimate: alpha-equal false
+      TYPECMP N4Audit.uniform_count vs N4.uniform_count: alpha-equal true
+      TYPECMP N4Audit.uniform_count_unfolded vs N4.uniform_count: alpha-equal false
+      TYPECMP N4Audit.uniform_count_elementary vs N4.uniform_count: alpha-equal false
+      TYPECMP N4Audit.conj1_and_ratio vs N4.conj1_and_ratio: alpha-equal true
+      TYPECMP N4Audit.conj1_and_ratio_unfolded vs N4.conj1_and_ratio: alpha-equal false
+      TYPECMP N4Audit.count_rate vs N4.count_rate: alpha-equal true
+      TYPECMP N4Audit.etaR_pow_nine vs N4.etaR_pow_nine: alpha-equal true
+      TYPECMP N4Audit.exterior_rate vs N4.exterior_rate: alpha-equal true
+      TYPECMP N4Audit.exterior_rate_base vs N4.exterior_rate_base: alpha-equal true
+      TYPECMP N4Audit.actual_many vs N4.actual_many: alpha-equal true
+
+  "false" is expected for the unfolded forms (they are different terms, equal after unfolding definitions); the
+  kernel accepted them, which is the check that matters for them.
+- **Axioms, verbatim from `audit-n4/eventeo-logs/logs/N4Audit.log`:**
+
+      'N4Audit.exterior_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.exterior_estimate_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.uniform_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.uniform_count_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.uniform_count_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.conj1_and_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.conj1_and_ratio_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.count_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.etaR_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.etaR_pow_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.exterior_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.exterior_rate_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.actual_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.mainTerm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4Audit.niceList_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4.exterior_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4.uniform_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4.conj1_and_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4.count_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4.exterior_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4.exterior_rate_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+      'N4.actual_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+  The `#print` output of the definitions in the same log (`etaR`, `niceList`, `conj1`, `powTwoFamily`, `mainTerm`,
+  `UniformCount`, `observedRatio`, `ExteriorEstimate`, `guard`, `exteriorSize`, `expectedInjections`, `assignments`)
+  matches my reading in §1.
 
 ## 4. Text search of the nine sources [verified, grep on ivory]
 
@@ -201,11 +310,13 @@ modules; a replay of the N4 closure re-checks those again unless the tool can st
 
 ## 7. Reservations
 
-1. **Relative to the package as compiled here.** Every result rests on the compiled outside package in
-   `~/research/nice1-audit/build` (its discrepancy, mixing, product statements, strip estimate, the two transfers,
-   `head_start`, `full_sieve`, …). That package's audit is being finished by another auditor and is not part of
-   this one. I did not verify that those oleans are the compiled form of the package's sources (the other auditor's
-   hash lists); I took them as the builder did.
+1. **The imported oleans are audited, their non-pinned meanings are not.** `Z12/AUDIT-LEAN.md` (ACCEPTED, 06:58 UTC)
+   covers exactly the build I imported, `~/research/nice1-audit/build`: all 498 modules compiled from empty from the
+   unmodified published sources (sha256 checked before and after the build, no foreign olean on the path), standard
+   axioms, `conj1` identical to the pinned text, and a second kernel on the closures of eleven roots
+   (`conjecture_one` and the author's corollaries); it does not cover package declarations outside those closures that
+   the N4 proofs use (these are replayed by my phase 2, §9), nor whether the package's own definitions (`mainTerm`,
+   `profileCount`, `observedRatio`, `UniformCount`, `ExteriorEstimate`) express the conjecture's prediction.
 2. **Non-explicit threshold B** in `uniform_count`, `conj1_and_ratio`, `count_rate` (and in `exterior_estimate`,
    where it is explicit in the proof but not in the statement). In `count_rate` it is
    max(2^120000, 5K, T, D) with T from the package's `permutation_l1` and D from its `Discrepancy`, both by
@@ -227,4 +338,17 @@ modules; a replay of the N4 closure re-checks those again unless the tool can st
 
 ## 8. Not covered; rule notes
 
-NOTCOVERED_BLOCK
+- **Not covered:** the audit of the outside package itself (other auditor); a second kernel (phase 2, §6); a
+  line-by-line reading of every proof body (I read all nine files, the statements and the chain in full and the
+  proofs in part; the kernel checked them); whether the oleans in `~/research/nice1-audit/build` are the package's
+  sources compiled (the other auditor's hash lists); an elaboration with `autoImplicit false` (the final types are
+  closed and match my own typed statements, so an auto-bound name cannot hide in them); numerics of any kind.
+- **Rules.** No subagents. Nothing under `/tmp` or `/dev/shm`. On ivory: reading, editing, grep, sha256sum, scp,
+  ssh and two text-splicing `python3 -I` runs of well under a second (no load reading before them: a slip, though
+  they compute nothing); no lean, lake, cargo, npm. On eventeo: only `~/research/n4-audit/` and my hold file were
+  written; `~/research/nice1-audit/` and `~/research/n4-lean/` were read only; no lake command; one Lean process at a
+  time, each under the shared lock. No sleep, no wait loop; four single blocking `flock -w 570` calls on my own batch
+  lock and one status read before them. Killed nothing. Nothing pushed, posted or sent. `ps` at the end: nothing of
+  mine running on ivory or eventeo.
+- **Slips:** (1) the report's state block was overwritten once by a template write at about 06:54 and restored within a minute;
+  (2) the two short python text splices on ivory were run without reading the load first.
