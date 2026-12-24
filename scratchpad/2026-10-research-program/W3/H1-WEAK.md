@@ -1,5 +1,11 @@
 # HB: existence with loss. The weakest hypothesis that still gives nice numbers, and an attack on it
 
+**2026-12-24 04:36 UTC (`date -u`): this assignment was REPLACED by the director and the work on it stopped.** Reason:
+conjecture 1 was proved in Lean outside this program and accepted by the conjectures' author (about 04:11 UTC), which
+gives nice numbers in every large base 2^k with 4 ∤ k at a constant loss, and ¬conjecture 2; see `Z12/BRIEF.md`. This
+agent now does assignment R2 there (`Z12/CONSEQUENCES.md`). Nothing below this line was completed: the file holds only
+the stub of 03:59 UTC; the analysis reached in reasoning (no proof written out, nothing computed) is not recorded here.
+
 Report of assignment HB of `W3/BRIEF.md`. Working files: `W3/hb/`. Written by one agent of this program, alone.
 Labels: **[P]** proved here, **[C]** computed (program and range), **[J]** judgement, **[L]** a lead from elsewhere,
 not re-proved here.

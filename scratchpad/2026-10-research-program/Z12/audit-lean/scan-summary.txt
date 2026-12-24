@@ -1,0 +1,48 @@
+files scanned: 498 lines: 101359
+     1  in   1 files  sorry
+     3  in   3 files  admit
+     2  in   2 files  axiom
+     0  in   0 files  native_decide
+     0  in   0 files  ofReduceBool/reduceBool/trustCompiler
+     0  in   0 files  implemented_by
+     0  in   0 files  extern
+     1  in   1 files  unsafe
+     2  in   2 files  partial
+     0  in   0 files  opaque
+     0  in   0 files  elab
+     0  in   0 files  macro
+     0  in   0 files  syntax
+     0  in   0 files  declare_syntax_cat
+     0  in   0 files  run_cmd/run_elab/run_meta
+     0  in   0 files  #eval
+     0  in   0 files  initialize
+     0  in   0 files  builtin_initialize
+     8  in   1 files  IO
+     0  in   0 files  #exit
+   208  in 102 files  set_option
+    17  in  14 files  open ... in
+     0  in   0 files  open private
+    76  in  32 files  private
+     0  in   0 files  protected
+   229  in  21 files  local notation
+     0  in   0 files  notation (non-local)
+    17  in   7 files  instance
+     9  in   2 files  attribute
+     1  in   1 files  @[irreducible]/@[reducible]/@[csimp]/@[export]/@[inline]
+     3  in   1 files  Lean./Meta./Elab. meta code
+     0  in   0 files  termination_by/decreasing_by
+     0  in   0 files  export
+     0  in   0 files  universe
+     0  in   0 files  deriving
+   118  in  46 files  include/omit
+   214  in  61 files  #print axioms
+   776  in 498 files  import
+     0  in   0 files  debug./skipKernel
+   845  in 164 files  by decide / decide
+     0  in   0 files  unsafeCast/lcProof/lcUnreachable
+set_option names and values:
+    exponentiation.threshold values: ['500', '512', '1024', '1500'] ... 33000
+    linter.constructorNameAsVariable values: ['false'] ... 
+    maxHeartbeats values: ['230000', '350000', '400000', '500000'] ... 3000000
+    maxRecDepth values: ['3000', '4000', '4096', '5000'] ... 100000
+unusual characters (format/private-use/unassigned/control/nbsp/line-separators): 0 []

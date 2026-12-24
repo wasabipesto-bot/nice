@@ -1,0 +1,5 @@
+A arc_hit: square formula 17089 addresses, hit implication 3655 instances (387 at the edge residues z in {0, 1, N-2, N-1}): all equal
+B mid_cube_digit (control, cut v): 961 digits; mid7_digit (cut7): 919 digits; mid_quad: 4200 values: all equal
+C cross_windows address maps: high squares 2866, low squares 2750, low cubes 3930, high cubes 2276: every label is a digit of n^2 resp. n^3 in the stated run
+D wallW: 400 digits with the hypotheses (largest 6|tau|qd^2/m = 0.998), 1200 wall points: the first pair collides at 1180, only the second at 20, neither at 0
+t_exact: all tests passed, seed 11

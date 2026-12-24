@@ -58,6 +58,20 @@ def main(path):
         worstP = max(worstP, Fr(N) / bound)
         if N > bound:
             fail['P'] += 1
+        # (Pg) Lemma P in its Gamma form: N <= 2^-m' P_i rho(i), rho(i) = G(q)/G(q-i), G(f) = Gamma(f/2+1)/Gamma(f/2+1/2)
+        from math import lgamma, exp
+        rho = exp(lgamma(q / 2 + 1) - lgamma(q / 2 + 0.5) - lgamma((q - i) / 2 + 1) + lgamma((q - i) / 2 + 0.5))
+        tests['Pg'] += 1
+        if N > P[i] * rho / 2 ** mm * (1 + 1e-9):
+            fail['Pg'] += 1
+        # (P') refined potential: d = ord_q(3 sigma) >= 2 and d >= 2(i-1)  =>  N <= 2^-m' P_i exactly
+        dd = order(3 * ((r0 // 2) % q) % q, q)
+        if dd >= 2 and dd >= 2 * (i - 1):
+            tests["P'"] += 1
+            if N * 2 ** mm > P[i]:
+                fail["P'"] += 1
+        elif dd >= 2 and N * 2 ** mm > P[i]:
+            tests["P'_fails_outside_its_range"] += 1
         if 1 <= m and 2 * m + 3 <= i:
             tests['C'] += 1
             if S > (b - 2 * i) * N:

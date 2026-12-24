@@ -1,0 +1,12 @@
+/home/claude/research/keep-up.nice1-audit
+PID 23222
+started 2026-12-24T04:35:25Z
+2026-12-24T04:35:33Z
+start 2026-12-24T04:35:25Z pid 23222 lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) pending 498
+04:35:30Z NicenessConjectures.Basic exit 0 seconds 5 sha256 7070df0c900a894f [wall 4.9 s, peak RSS 6.35 GiB (6659660 KiB), exit 0]
+  23222       1   0       7 bash build-nice1.sh
+  23238   23222   0       7 flock /home/claude/research/pr-lean.lock bash /home/claude/research/nice1-audit/batch.sh
+  23239   23238   0       7 bash /home/claude/research/nice1-audit/batch.sh
+  23274   23239  19       2 python3 -I /home/claude/research/nice1-audit/tools/wrap.py systemd-run --user --scope -q -p MemoryMax=12G -p MemorySwapMax=0 timeout 7200 lean -o /home/claude/research/nice
+  23275   23274  19       2 /usr/bin/timeout 7200 lean -o /home/claude/research/nice1-audit/build/NicenessConjectures/Machine.olean NicenessConjectures/Machine.lean
+  23276   23275  19       2 lean -o /home/claude/research/nice1-audit/build/NicenessConjectures/Machine.olean NicenessConjectures/Machine.lean

@@ -1,6 +1,6 @@
 # Brief of 2026-12-24: conjectures 1 and 2 were settled elsewhere. Read it, audit it, and say what is left
 
-Written by the director at 04:25 UTC. Program directory P = `~/projects/nice/scratchpad/2026-10-research-program`.
+Written by the director at about 04:19 UTC (2026-12-24; the time first written here, 04:25, was not read from the clock). Program directory P = `~/projects/nice/scratchpad/2026-10-research-program`.
 Rules: `TOOLS/IVORY-RULES.md` binds, and the "Rules" section of `W3/BRIEF.md` holds word for word (report file kept
 current from the first half hour; machines; no subagents; nothing sent, posted or pushed; no AI model name in a
 file; clock times from `date -u`; labels [P], [C], [J], [L]).

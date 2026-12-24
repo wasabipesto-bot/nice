@@ -1,0 +1,4 @@
+modules: 494 in archive: 455 regenerated: 39 missing: 0 order violations: 0 newlines in the 494 files: 100462
+imports that are not project modules: {'Mathlib': 7, 'Mathlib.Analysis.Complex.Exponential': 1, 'Mathlib.Analysis.SpecialFunctions.Complex.Log': 1, 'Mathlib.Data.Nat.Digits.Defs': 1, 'Mathlib.Tactic.FieldSimp': 1, 'Mathlib.Tactic.Linarith': 1, 'Mathlib.Tactic.Positivity': 1}
+archive .lean files not in modules.txt: ['Batch', 'checks.Small']
+newlines in the 455 archive modules of modules.txt: 39716

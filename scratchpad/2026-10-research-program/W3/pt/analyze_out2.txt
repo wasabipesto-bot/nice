@@ -1,0 +1,12 @@
+b=10 q=5 K=5
+  tests: {'P': 29, 'Pg': 29, "P'": 12, 'unit': 15, 'C': 1, 'S_exceptional_level': 1, 'S_exceptional_with_zero_groups': 1, 'A': 1}
+  failures: {}
+  Lemma P: max N/bound = 0.8333
+b=14 q=7 K=7
+  tests: {'P': 132, 'Pg': 132, "P'": 19, 'unit': 35, 'C': 18, 'S': 3, 'S_exceptional_level': 12, 'S_exceptional_with_zero_groups': 8, 'A': 15, 'LB': 12}
+  failures: {}
+  Lemma P: max N/bound = 0.8750
+b=22 q=11 K=11
+  tests: {'P': 594, 'Pg': 594, "P'": 90, 'unit': 99, 'C': 144, 'S_exceptional_level': 42, 'S_exceptional_with_zero_groups': 25, 'S': 21, 'A': 63, 'LB': 56}
+  failures: {}
+  Lemma P: max N/bound = 0.9167

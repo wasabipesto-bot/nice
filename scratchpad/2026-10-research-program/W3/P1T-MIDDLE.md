@@ -18,8 +18,27 @@ Cites "P1T" = `W2/P1-CONJECTURE-T.md`, "ALL" = `W2/P1T-ALL-LEVELS.md`, "HIGH" = 
      for |R_i| against the number of nodes of a good class; (b) a lower bound for the surplus of a good class.
   2. A potential function on the signed parity imbalance of the letters (deficit nodes push their children towards
      balance).
-- **About 04:50 UTC (thinking only; nothing computed yet). The plan that came out; NOT yet written as proofs and
-  NOT yet tested by counts:**
+- **04:44:35 UTC (`date -u`): the mechanism below was tested on exact counts and passed everywhere.** Programs
+  `W3/pt/ptree.c` (exact tree, tallies per depth, residue r0, valuation class; class-1 group check) and
+  `W3/pt/analyze.py` (exact tests); data `W3/pt/out_10.txt` (b = 10, all depths), `out_14.txt` (b = 14, all depths),
+  `out_22.txt` (b = 22, depths 1-11 = all); result file `W3/pt/analyze_out2.txt`. The level totals T_k equal the
+  record at the three bases. Tests, all with 0 failures: Lemma P in its Gamma form (29 + 132 + 594 cells), the
+  refined Lemma P' (N <= 2^-m P_i when ord(3 sigma) >= 2i - 2; 12 + 19 + 90 cells), P1T Theorem C per residue
+  (1 + 18 + 144), the group identity of Lemma A (1 + 15 + 63 cells = every class-1 group), Lemma S (3 + 21 cells; at
+  the excluded levels 9 + 25 cells do have a zero-surplus group, so the exclusion is real), the group lower bound
+  (12 + 56).
+- Since then (thinking): the refined potential (item 1b below) removes the excess for residues of large order, so
+  Theorem 1 holds from q of a few hundred on, without the junction with ALL Theorem H. Arithmetic in
+  `W3/pt/thm1.py` (being rewritten; not yet run).
+- Runs on the M4 so far: `ptree 22 8 1` (04:23:30 UTC, 4.9 s) and `ptree 22 11 1` (04:23:46 UTC, 9.5 s), both in
+  the foreground with a timeout, ended; nothing left running. **Slip:** the busy count was read once (value 1)
+  before the first of the two and not again before the second.
+- **NEXT: write the proofs (sections below are still to be written): Lemma P, Lemma P', Lemma A, Lemma S,
+  Theorem 1 (product bound, every k, q >= q0), Theorem 2 (per-level, middle range).**
+- **The plan (written about 04:22 UTC, before the tests):**
+  1b. **Refined potential:** with Phi = kappa(o)*sqrt(f0! f1!)/2^((f0+f1)/2) and the "+1" of a diagonal node
+     (its letters of the diagonal parity are not invariant under the affine map unless d | u-1), one gets
+     |X_{i,m}(r0)| <= 2^(-m) P_i EXACTLY whenever d = ord_q(3 sigma) >= 2i-2.
   1. **Lemma P (potential), every even residue r0, every depth i, every valuation class m < i:**
      |X_{i,m}(r0)| <= 2^(-m) * P_i * (q+1)/(q-i+1), P_i = prod_{1<=l<i}(b-2l). Proof idea: an even node with f0 free
      even and f1 free odd letters has ch <= 2*f_{Pi2} and ch <= 2*f_{Pi3} (P1T Lemma 3'); its children all have the

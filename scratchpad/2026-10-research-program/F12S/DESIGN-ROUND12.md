@@ -1,4 +1,4 @@
-# F12S, round 12: blueprint (field to be chosen among `c12_39`, `c12_40`, `c12_41`)
+# F12S, round 12: blueprint for the field `c12_39` (base 9·2^i + 1, i ≥ 58)
 
 The package `F12S/conj12s/` is a Lean check of the assembly of conjecture 12 from its remaining hypotheses. **It is
 not a Lean proof of conjecture 12**, and no milestone of this round may be described as one.
@@ -6,7 +6,7 @@ not a Lean proof of conjecture 12**, and no milestone of this round may be descr
 ## State and next step
 
 - **Started:** 2026-12-24 03:58 UTC (first `date -u` of the designer of round 12, working alone).
-- **Last update of this section:** 04:01 UTC.
+- **Last update of this section:** 04:32 UTC.
 - **Field chosen: `c12_39`** (base 9·2^i + 1, i ≥ 58; text `contrib/lumen/nine-dyadic/PROOF.md`). Reasons in Part 1.
 - **Read in full:** the brief's reading list (7 files); the three candidate texts (nine-dyadic, nine-bridge,
   three-dyadic `PROOF.md`); nine-dyadic `NOTES.md`, `Half.lean`, `Local.lean`, `audit.py`, `sweep.py`; XII5 §§0–4
@@ -15,9 +15,18 @@ not a Lean proof of conjecture 12**, and no milestone of this round may be descr
   round 10's sketch and `R10X1Cert`, `R10X3Gauss`, `R10F3Final`, `R10Z1Lem5`, the headers of `R10E4*`, round 8's
   `R8SDefs`, `R8SMiddle` (statements), `R8SFinal` (statements).
 - **Done (04:12 UTC):** the choice (Part 1); the reading of every text the proof rests on; the inventory of the Lean
-  that exists (Part 2, step table). No sketch file yet. No compile. No test.
-- **Next step:** my own script for the tables of nine-dyadic (5) and for the 1,296 interval cases (tests before
-  freezing), then `sketch/round12/R12Defs.lean` and the statement files; compile on eventeo.
+  that exists (Part 2, step table).
+- **Done (04:32 UTC):** two tests before freezing, both PASS (scripts and outputs in `F12S/design12-work/`):
+  T1 `tab5.py` (my own implementation of ND (5); reproduces the text's lists: 28, 19, 8 pairs for d = 1, 8, 9,
+  max q = 32, max |t| = 71; **tightest margin .000344** = .44 − S at d = 1, q = 5 and at d = 8, q = 40, so the
+  numeric leg needs sine values to about 1e-6); T2 `arc.py` (my own exact-rational port of ND §5's interval
+  certificate, which is the definition `ArcOK` of the sketch: 108 shapes, 1,296 cases all certified, 2 with the
+  shift ±1/16, k₀ ≤ 12, **least interval length .0104167 against the required .01**, period 6 in i confirmed at
+  i + 6, i + 12, i + 600). Round 11's sketch read at 04:22 UTC: only `R11Defs.lean` is published (its `Ugen`,
+  `Fcut`, `cut7`, `triW`, `triPer` are the same objects as mine); my sketch does not import it (reasons in Part 3).
+- **Next step:** write `sketch/round12/R12Defs.lean`, `R12Half.lean`, `R12Local.lean` (copies), `R12Layer.lean`,
+  `R12Count.lean`, `R12Arc.lean`, `R12Final.lean`, `R12Probe.lean`; compile each on eventeo; then tests T3–T9,
+  the consumer check, Parts 3–6, `BRIEF-LEG12.md`.
 - **Anything of mine running:** nothing (ivory, eventeo).
 
 ## Part 1. The choice among `c12_39`, `c12_40`, `c12_41`

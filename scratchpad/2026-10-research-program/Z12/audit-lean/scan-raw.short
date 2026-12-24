@@ -1,0 +1,619 @@
+include/omit	GEN:AuxCarries.lean:33	omit [DecidableEq ι] [Fintype ι] in
+include/omit	GEN:AuxCarries.lean:51	omit [DecidableEq ι] [Fintype ι] in
+include/omit	GEN:AuxCarries.lean:64	omit [DecidableEq ι] in
+include/omit	GEN:AuxCarries.lean:181	omit [DecidableEq ι] [Fintype ι] in
+include/omit	GEN:AuxCarries.lean:186	omit [DecidableEq ι] in
+include/omit	GEN:AuxCarries.lean:263	omit [DecidableEq ι] [Fintype ι] in
+include/omit	GEN:AuxCarries.lean:327	omit [Fintype G] in
+include/omit	GEN:AuxCarries.lean:503	omit [Fintype G] in
+local notation	GEN:AuxCentered.lean:12	local notation "cj" => starRingEnd ℂ
+include/omit	GEN:AuxCentered.lean:36	omit [Fintype G] in
+local notation	GEN:AuxCentered.lean:79	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxCentered.lean:130	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxCentered.lean:192	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxCentered.lean:196	set_option exponentiation.threshold 33000
+local notation	GEN:AuxCentered.lean:236	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxCentered.lean:238	set_option exponentiation.threshold 1024
+local notation	GEN:AuxCentered.lean:303	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxCentered.lean:305	set_option exponentiation.threshold 1024
+local notation	GEN:AuxCentered.lean:360	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxCentered.lean:362	set_option exponentiation.threshold 1024
+local notation	GEN:AuxCentered.lean:419	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxCentered.lean:421	set_option exponentiation.threshold 1024
+local notation	GEN:AuxCentered.lean:468	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxCentered.lean:472	set_option exponentiation.threshold 33000
+set_option	GEN:AuxComparison.lean:511	set_option exponentiation.threshold 1500 in
+set_option	GEN:AuxComparison.lean:512	set_option maxHeartbeats 1600000 in
+set_option	GEN:AuxComparison.lean:1072	set_option maxHeartbeats 1600000 in
+set_option	GEN:AuxComparison.lean:1367	set_option exponentiation.threshold 1500 in
+set_option	GEN:AuxComparison.lean:1368	set_option maxHeartbeats 1600000 in
+local notation	GEN:AuxCube.lean:898	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxCube.lean:945	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxDense.lean:12	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:14	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:81	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:83	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:152	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:154	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:224	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:226	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:290	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:292	set_option exponentiation.threshold 1024
+include/omit	GEN:AuxDense.lean:295	omit [NeZero K] [NeZero M] in
+include/omit	GEN:AuxDense.lean:299	omit [NeZero K] in
+include/omit	GEN:AuxDense.lean:306	omit [NeZero K] [NeZero M] in
+include/omit	GEN:AuxDense.lean:313	omit [NeZero K] in
+include/omit	GEN:AuxDense.lean:325	omit [NeZero K] in
+local notation	GEN:AuxDense.lean:368	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:370	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:426	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:428	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:499	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:501	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:555	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:557	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:625	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:627	set_option exponentiation.threshold 1024
+include/omit	GEN:AuxDense.lean:642	omit [NeZero M] in
+local notation	GEN:AuxDense.lean:700	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:702	set_option exponentiation.threshold 1024
+include/omit	GEN:AuxDense.lean:710	omit [DecidableEq ι] [NeZero M] in
+include/omit	GEN:AuxDense.lean:736	omit [DecidableEq ι] [NeZero M] in
+local notation	GEN:AuxDense.lean:759	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:761	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:817	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:819	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:881	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:883	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:954	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:956	set_option exponentiation.threshold 1024
+local notation	GEN:AuxDense.lean:1023	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDense.lean:1025	set_option exponentiation.threshold 33000
+local notation	GEN:AuxDistribution.lean:12	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:66	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDistribution.lean:99	set_option maxHeartbeats 850000 in
+set_option	GEN:AuxDistribution.lean:112	set_option maxHeartbeats 850000 in
+local notation	GEN:AuxDistribution.lean:152	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:197	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:265	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:344	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:395	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:432	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:493	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:548	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:597	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:652	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:707	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:772	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:821	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:896	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDistribution.lean:908	set_option exponentiation.threshold 512 in
+local notation	GEN:AuxDistribution.lean:991	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDistribution.lean:1001	set_option exponentiation.threshold 512 in
+local notation	GEN:AuxDistribution.lean:1058	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:1107	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:1166	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxDistribution.lean:1222	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxDistribution.lean:1243	set_option exponentiation.threshold 33000 in
+set_option	GEN:AuxEntropy.lean:839	set_option linter.constructorNameAsVariable false in
+local notation	GEN:AuxEntropy.lean:994	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxFourCorners.lean:585	set_option linter.constructorNameAsVariable false in
+include/omit	GEN:AuxGuardPhases.lean:68	include c
+include/omit	GEN:AuxGuardPhases.lean:278	include H
+include/omit	GEN:AuxGuardPhases.lean:306	include H
+attribute	GEN:AuxInclusion.lean:169	attribute [local irreducible] budgetR
+local notation	GEN:AuxIntercept.lean:807	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxIntercept.lean:858	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxIntercept.lean:1155	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxIntercept.lean:1587	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxIntercept.lean:1638	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:12	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:83	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:163	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:226	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:301	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:366	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:429	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:490	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:550	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:607	local notation "cj" => starRingEnd ℂ
+include/omit	GEN:AuxIteration.lean:612	omit [Fintype G] in
+include/omit	GEN:AuxIteration.lean:621	omit [AddCommGroup G] in
+include/omit	GEN:AuxIteration.lean:631	omit [AddCommGroup G] in
+local notation	GEN:AuxIteration.lean:678	local notation "cj" => starRingEnd ℂ
+include/omit	GEN:AuxIteration.lean:684	omit [Fintype G] [Fintype V] in
+local notation	GEN:AuxIteration.lean:735	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:805	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:868	local notation "cj" => starRingEnd ℂ
+include/omit	GEN:AuxIteration.lean:876	omit [AddCommGroup V] [AddCommGroup U] in
+include/omit	GEN:AuxIteration.lean:884	omit [AddCommGroup U] in
+include/omit	GEN:AuxIteration.lean:897	omit [AddCommGroup U] in
+local notation	GEN:AuxIteration.lean:937	local notation "cj" => starRingEnd ℂ
+include/omit	GEN:AuxIteration.lean:958	omit [Fintype V] [Fintype U] in
+local notation	GEN:AuxIteration.lean:1017	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:1082	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxIteration.lean:1134	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLegalDense.lean:12	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxLegalDense.lean:15	set_option exponentiation.threshold 33000
+local notation	GEN:AuxLegalDense.lean:55	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxLegalDense.lean:58	set_option exponentiation.threshold 33000
+local notation	GEN:AuxLegalDense.lean:101	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxLegalDense.lean:104	set_option exponentiation.threshold 33000
+include/omit	GEN:AuxLegalDense.lean:114	omit [NeZero b] in
+local notation	GEN:AuxLinearWords.lean:12	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:87	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:127	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:171	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:218	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:262	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:311	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:343	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:385	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:443	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:488	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:531	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:593	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:648	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:713	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:770	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:826	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:888	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:953	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1009	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1065	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1119	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1194	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1244	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1295	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1349	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1402	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1473	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1528	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1598	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1665	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1716	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1776	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxLinearWords.lean:1831	local notation "cj" => starRingEnd ℂ
+@[irreducible]/@[reducible]/@[csimp]/@[export]/@[inline]	GEN:AuxMiddle.lean:119	@[irreducible] def cutoff (E : ℝ) := E^50000
+set_option	GEN:AuxMiddle.lean:121	set_option linter.constructorNameAsVariable false in
+set_option	GEN:AuxMiddle.lean:182	set_option linter.constructorNameAsVariable false in
+set_option	GEN:AuxMiddle.lean:731	set_option linter.constructorNameAsVariable false in
+instance	GEN:AuxNice3.lean:27	instance (b : ℕ) (w : List ℕ) : Decidable (Pandigital b w) :=
+instance	GEN:AuxNice3.lean:34	instance (b : ℕ) : DecidablePred (Nice b) := fun _ =>
+admit	GEN:AuxNice3.lean:45	/-- ℬ = {2ᵏ : k ≥ 3, 4 ∤ k}, the powers of two that admit roots. -/
+instance	GEN:AuxNice3.lean:66	instance (b e₁ e₂ : ℕ) : DecidablePred (DigitSumOK b e₁ e₂) := fun _ =>
+instance	GEN:AuxNice3.lean:94	instance (b : ℕ) : DecidablePred (MiddleUsesLeftover b) := fun _ =>
+instance	GEN:AuxNice3.lean:4222	instance (P R x : ℕ) : Decidable (edge P R x) :=
+set_option	GEN:AuxNice3.lean:9985	set_option maxRecDepth 4096 in
+set_option	GEN:AuxNice3.lean:10078	set_option maxRecDepth 4096 in
+set_option	GEN:AuxNice3.lean:10189	set_option maxRecDepth 4096 in
+attribute	GEN:AuxReserved.lean:804	attribute [local irreducible] budgetR
+attribute	GEN:AuxReserved.lean:848	attribute [local irreducible] budgetR
+attribute	GEN:AuxReserved.lean:950	attribute [local irreducible] budgetR
+attribute	GEN:AuxReserved.lean:1027	attribute [local irreducible] budgetR scaleR
+attribute	GEN:AuxReserved.lean:1154	attribute [local irreducible] budgetR scaleR
+attribute	GEN:AuxReserved.lean:1226	attribute [local irreducible] budgetR scaleR
+attribute	GEN:AuxReserved.lean:1320	attribute [local irreducible] budgetR scaleR
+attribute	GEN:AuxReserved.lean:1425	attribute [local irreducible] budgetR scaleR
+set_option	GEN:AuxReserved.lean:1497	set_option linter.constructorNameAsVariable false in
+local notation	GEN:AuxSelection.lean:12	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:15	set_option exponentiation.threshold 33000
+local notation	GEN:AuxSelection.lean:101	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:104	set_option exponentiation.threshold 33000
+local notation	GEN:AuxSelection.lean:173	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:176	set_option exponentiation.threshold 33000
+include/omit	GEN:AuxSelection.lean:189	include l
+include/omit	GEN:AuxSelection.lean:230	omit l
+local notation	GEN:AuxSelection.lean:246	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:249	set_option exponentiation.threshold 33000
+include/omit	GEN:AuxSelection.lean:265	include l in
+local notation	GEN:AuxSelection.lean:319	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:322	set_option exponentiation.threshold 33000
+local notation	GEN:AuxSelection.lean:383	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:386	set_option exponentiation.threshold 33000
+include/omit	GEN:AuxSelection.lean:392	include l
+include/omit	GEN:AuxSelection.lean:428	omit l
+local notation	GEN:AuxSelection.lean:444	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:447	set_option exponentiation.threshold 33000
+include/omit	GEN:AuxSelection.lean:474	include l in
+local notation	GEN:AuxSelection.lean:528	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:531	set_option exponentiation.threshold 33000
+local notation	GEN:AuxSelection.lean:597	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:600	set_option exponentiation.threshold 33000
+local notation	GEN:AuxSelection.lean:659	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:662	set_option exponentiation.threshold 33000
+local notation	GEN:AuxSelection.lean:701	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:704	set_option exponentiation.threshold 33000
+local notation	GEN:AuxSelection.lean:768	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:771	set_option exponentiation.threshold 33000
+local notation	GEN:AuxSelection.lean:834	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:837	set_option exponentiation.threshold 33000
+include/omit	GEN:AuxSelection.lean:859	omit [NeZero b] in
+include/omit	GEN:AuxSelection.lean:863	omit [NeZero b] in
+include/omit	GEN:AuxSelection.lean:879	omit [NeZero b] in
+include/omit	GEN:AuxSelection.lean:887	omit [NeZero b] in
+local notation	GEN:AuxSelection.lean:913	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:916	set_option exponentiation.threshold 33000
+include/omit	GEN:AuxSelection.lean:927	omit [NeZero b] in
+local notation	GEN:AuxSelection.lean:971	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:974	set_option exponentiation.threshold 33000
+local notation	GEN:AuxSelection.lean:1019	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSelection.lean:1022	set_option exponentiation.threshold 33000
+local notation	GEN:AuxShear.lean:217	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:292	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:387	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:456	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:519	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:595	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:693	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:772	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxShear.lean:842	set_option maxRecDepth 4096 in
+local notation	GEN:AuxShear.lean:1036	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1102	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1173	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1252	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxShear.lean:1255	set_option maxRecDepth 8192 in
+local notation	GEN:AuxShear.lean:1331	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1407	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1489	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1540	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1624	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1672	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1766	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1833	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:1919	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:2019	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:2078	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShear.lean:2162	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:12	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:79	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:136	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:188	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:246	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:307	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:368	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:440	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:503	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:567	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:630	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:681	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:736	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:822	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:883	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:954	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxShiftLaws.lean:1022	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:12	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:80	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:132	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:190	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:256	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:257	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:327	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:328	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:389	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:390	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:438	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:439	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:498	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:499	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:579	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:580	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:652	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:653	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:733	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:818	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:888	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:970	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:1033	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:1034	set_option exponentiation.threshold 1024
+include/omit	GEN:AuxSlopes.lean:1052	omit [NeZero M] in
+local notation	GEN:AuxSlopes.lean:1103	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:1149	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:1150	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:1210	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:1211	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:1263	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:1264	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:1324	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:1325	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:1391	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:1455	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxSlopes.lean:1506	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:1507	set_option exponentiation.threshold 1024
+local notation	GEN:AuxSlopes.lean:1564	local notation "cj" => starRingEnd ℂ
+set_option	GEN:AuxSlopes.lean:1565	set_option exponentiation.threshold 1024
+set_option	GEN:AuxSpectrum.lean:300	set_option linter.constructorNameAsVariable false in
+include/omit	GEN:AuxSpectrum.lean:585	omit [Fintype G] in
+local notation	GEN:AuxSquare.lean:136	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxSquare.lean:203	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxSquare.lean:322	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxSquare.lean:459	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxSquare.lean:811	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxSquare.lean:946	set_option exponentiation.threshold 512 in
+local notation	GEN:AuxUntwisted.lean:13	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:90	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:173	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:257	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:353	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:428	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxUntwisted.lean:471	set_option maxRecDepth 8192 in
+local notation	GEN:AuxUntwisted.lean:523	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxUntwisted.lean:527	set_option maxRecDepth 8192 in
+local notation	GEN:AuxUntwisted.lean:609	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:667	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxUntwisted.lean:671	set_option maxRecDepth 8192 in
+local notation	GEN:AuxUntwisted.lean:714	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxUntwisted.lean:718	set_option maxRecDepth 8192 in
+local notation	GEN:AuxUntwisted.lean:760	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:827	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:894	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxUntwisted.lean:900	set_option maxRecDepth 8192 in
+set_option	GEN:AuxUntwisted.lean:919	set_option maxRecDepth 8192 in
+local notation	GEN:AuxUntwisted.lean:952	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:1000	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:1069	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxUntwisted.lean:1134	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxUntwisted.lean:1141	set_option maxRecDepth 8192 in
+set_option	GEN:AuxUntwisted.lean:1167	set_option maxRecDepth 8192 in
+local notation	GEN:AuxUntwisted.lean:1207	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxUntwisted.lean:1228	set_option maxRecDepth 8192 in
+local notation	GEN:AuxUntwisted.lean:1276	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxUntwisted.lean:1283	set_option maxRecDepth 8192 in
+set_option	GEN:AuxVertical.lean:261	set_option maxHeartbeats 1200000 in
+local notation	GEN:AuxVertical.lean:401	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxVertical.lean:455	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxVertical.lean:518	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxVertical.lean:956	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxVertical.lean:1294	local notation "cc" => starRingEnd ℂ
+local notation	GEN:AuxWeyl.lean:275	local notation "cc" => starRingEnd ℂ
+set_option	GEN:AuxWeyl.lean:1138	set_option maxHeartbeats 1600000 in
+set_option	GEN:AuxWeyl.lean:1222	set_option maxHeartbeats 800000 in
+local notation	GEN:AuxWindowRemoval.lean:12	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxWindowRemoval.lean:68	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxWindowRemoval.lean:142	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxWindowRemoval.lean:210	local notation "cj" => starRingEnd ℂ
+local notation	GEN:AuxWindowRemoval.lean:253	local notation "cj" => starRingEnd ℂ
+include/omit	GEN:AuxWindows.lean:261	omit [NeZero b] in
+include/omit	GEN:AuxWindows.lean:759	omit [NeZero b] in
+include/omit	GEN:AuxWindows.lean:907	omit [NeZero b] in
+instance	GEN:LowFourier.lean:1637	instance (P R x : ℕ) : Decidable (edge P R x) :=
+set_option	GEN:LowHead.lean:1267	set_option maxRecDepth 4096 in
+set_option	GEN:LowHead.lean:1360	set_option maxRecDepth 4096 in
+set_option	GEN:LowHead.lean:1471	set_option maxRecDepth 4096 in
+local notation	GEN:Tariff.lean:10	local notation "cj" => starRingEnd ℂ
+local notation	GEN:TariffBase.lean:11	local notation "cj" => starRingEnd ℂ
+instance	Niceness-1-Lean-494/AllRows.lean:19	instance auxFinite : (r : ℕ) → Fintype (Aux H r)
+instance	Niceness-1-Lean-494/AllRows.lean:23	instance auxNonempty : (r : ℕ) → Nonempty (Aux H r)
+include/omit	Niceness-1-Lean-494/AllRows.lean:37	omit [Fintype H] in
+include/omit	Niceness-1-Lean-494/AllRows.lean:58	omit [AddCommGroup H] [Fintype H] [AddCommGroup W] in
+include/omit	Niceness-1-Lean-494/AllRows.lean:70	omit [Fintype H] in
+include/omit	Niceness-1-Lean-494/AllRows.lean:88	omit [Nonempty U] in
+set_option	Niceness-1-Lean-494/AssembleCut.lean:31	set_option maxHeartbeats 1600000 in
+Lean./Meta./Elab. meta code	Niceness-1-Lean-494/Batch.lean:1	import Lean.Replay
+Lean./Meta./Elab. meta code	Niceness-1-Lean-494/Batch.lean:2	import Lean.Environment
+IO	Niceness-1-Lean-494/Batch.lean:5	def main (args : List String) : IO Unit := do
+IO	Niceness-1-Lean-494/Batch.lean:7	let [path] := args | throw (IO.userError "Expected the ordered list of modules")
+IO	Niceness-1-Lean-494/Batch.lean:8	let units := (← IO.FS.readFile path).splitOn "\n" |>.filter (· != "")
+IO	Niceness-1-Lean-494/Batch.lean:16	let some (data, _) := parts.back? | throw (IO.userError unit)
+axiom	Niceness-1-Lean-494/Batch.lean:19	if let .axiomInfo _ := ci then throw (IO.userError s!"new axiom {name} in {unit}")
+IO	Niceness-1-Lean-494/Batch.lean:19	if let .axiomInfo _ := ci then throw (IO.userError s!"new axiom {name} in {unit}")
+unsafe	Niceness-1-Lean-494/Batch.lean:20	-- Lean.Kernel.Environment.replay ignores unsafe and partial implementation
+partial	Niceness-1-Lean-494/Batch.lean:20	-- Lean.Kernel.Environment.replay ignores unsafe and partial implementation
+Lean./Meta./Elab. meta code	Niceness-1-Lean-494/Batch.lean:20	-- Lean.Kernel.Environment.replay ignores unsafe and partial implementation
+IO	Niceness-1-Lean-494/Batch.lean:28	IO.println s!"replayed {unit} ({constants.size})"
+IO	Niceness-1-Lean-494/Batch.lean:29	(← IO.getStdout).flush
+IO	Niceness-1-Lean-494/Batch.lean:30	IO.println s!"Replayed {units.length} modules and {total} safe declarations over Mathlib. Excluded {skipped} implementation declarations."
+include/omit	Niceness-1-Lean-494/Binary.lean:88	omit [DecidableEq ι] in
+include/omit	Niceness-1-Lean-494/Binary.lean:146	omit [DecidableEq ι] in
+open ... in	Niceness-1-Lean-494/CarryCauchy.lean:53	open Fin.NatCast in
+open ... in	Niceness-1-Lean-494/CarryCell.lean:15	open Fin.NatCast in
+open ... in	Niceness-1-Lean-494/CarryDegree.lean:54	open Fin.NatCast in
+include/omit	Niceness-1-Lean-494/CarryDiff.lean:24	omit [Fintype G] in
+include/omit	Niceness-1-Lean-494/CarryDiff.lean:29	omit [Fintype G] in
+include/omit	Niceness-1-Lean-494/CarryDiff.lean:35	omit [Fintype G] in
+include/omit	Niceness-1-Lean-494/CarryDiff.lean:41	omit [Fintype G] in
+include/omit	Niceness-1-Lean-494/CarryDiff.lean:47	omit [Fintype G] in
+include/omit	Niceness-1-Lean-494/CarryDiff.lean:56	omit [Fintype G] in
+include/omit	Niceness-1-Lean-494/CarryDiff.lean:65	omit [Fintype G] in
+open ... in	Niceness-1-Lean-494/CarryJump.lean:50	open Fin.NatCast in
+include/omit	Niceness-1-Lean-494/CarryMixed.lean:33	omit [Fintype G] in
+include/omit	Niceness-1-Lean-494/CarryParseval.lean:17	omit [NeZero b] in
+include/omit	Niceness-1-Lean-494/CarryParseval.lean:26	omit [NeZero b] in
+include/omit	Niceness-1-Lean-494/CarryRigid.lean:19	omit [Fintype G] in
+include/omit	Niceness-1-Lean-494/CarryRigid.lean:23	omit [Fintype G] in
+open ... in	Niceness-1-Lean-494/CarryRows.lean:70	open Fin.NatCast in
+open ... in	Niceness-1-Lean-494/CarryRows.lean:73	open Fin.NatCast in
+open ... in	Niceness-1-Lean-494/CarryRows.lean:86	open Fin.NatCast in
+open ... in	Niceness-1-Lean-494/CarryRows.lean:88	open Fin.NatCast in
+open ... in	Niceness-1-Lean-494/CarryTwist.lean:102	open Fin.NatCast in
+include/omit	Niceness-1-Lean-494/Completion.lean:132	omit [DecidableEq ι] in
+include/omit	Niceness-1-Lean-494/Completion.lean:159	omit [DecidableEq P] in
+include/omit	Niceness-1-Lean-494/Completion.lean:215	omit [DecidableEq ι] in
+include/omit	Niceness-1-Lean-494/Completion.lean:232	omit [DecidableEq ι] in
+include/omit	Niceness-1-Lean-494/Completion.lean:327	omit [DecidableEq P] in
+axiom	Niceness-1-Lean-494/Consequences.lean:9	No theorem in this file proves it. The axiom list of the conditional theorem
+include/omit	Niceness-1-Lean-494/Dual.lean:85	omit [AddCommGroup G] [Fintype G] in
+include/omit	Niceness-1-Lean-494/Dual.lean:196	omit [Fintype G] in
+include/omit	Niceness-1-Lean-494/Dual.lean:223	omit [AddCommGroup G] in
+admit	Niceness-1-Lean-494/Elimination.lean:64	the positive-degree family would admit one more pivot. -/
+include/omit	Niceness-1-Lean-494/Energy.lean:240	omit [Fintype ι] in
+include/omit	Niceness-1-Lean-494/GroupRows.lean:25	omit [DecidableEq X] [NeZero b] in
+open ... in	Niceness-1-Lean-494/IntegralApprox.lean:32	open Classical in
+include/omit	Niceness-1-Lean-494/IntegralCompress.lean:18	omit [AddCommGroup G] in
+open ... in	Niceness-1-Lean-494/IntegralEntropy.lean:25	open Classical in
+open ... in	Niceness-1-Lean-494/IntegralMatrix.lean:53	open Classical in
+include/omit	Niceness-1-Lean-494/IntegralNet.lean:62	omit [Fintype G] [AddCommGroup G] in
+open ... in	Niceness-1-Lean-494/IntegralNet.lean:68	open Classical in
+include/omit	Niceness-1-Lean-494/IntegralNet.lean:73	omit [Nonempty J] in
+include/omit	Niceness-1-Lean-494/IntegralNet.lean:81	omit [Nonempty J] in
+include/omit	Niceness-1-Lean-494/IntegralShift.lean:40	omit [NeZero b] in
+open ... in	Niceness-1-Lean-494/IntegralSparse.lean:19	open Classical in
+include/omit	Niceness-1-Lean-494/IntegralSparse.lean:24	omit [Fintype I] [Nonempty J] [Fintype G] [Nonempty G] in
+include/omit	Niceness-1-Lean-494/IntegralSparse.lean:33	omit [Nonempty J] [Nonempty G] in
+include/omit	Niceness-1-Lean-494/IntegralU2.lean:29	omit [AddCommGroup G] in
+include/omit	Niceness-1-Lean-494/IntegralU2.lean:34	omit [AddCommGroup G] in
+set_option	Niceness-1-Lean-494/Joined.lean:64	set_option maxHeartbeats 1000000
+set_option	Niceness-1-Lean-494/Joined.lean:65	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/Joined.lean:206	set_option maxHeartbeats 800000
+set_option	Niceness-1-Lean-494/Joined.lean:207	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/Joined.lean:352	set_option maxHeartbeats 800000 in
+set_option	Niceness-1-Lean-494/Joined.lean:465	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/Joined.lean:523	set_option maxRecDepth 8000
+include/omit	Niceness-1-Lean-494/Joined.lean:547	omit [NeZero b] in
+include/omit	Niceness-1-Lean-494/Joined.lean:627	omit [NeZero b] in
+include/omit	Niceness-1-Lean-494/Joined.lean:644	omit [NeZero b] in
+set_option	Niceness-1-Lean-494/Joined.lean:651	set_option maxHeartbeats 1000000 in
+set_option	Niceness-1-Lean-494/Joined.lean:702	set_option maxHeartbeats 700000
+set_option	Niceness-1-Lean-494/Joined.lean:703	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/Joined.lean:789	set_option maxHeartbeats 2500000 in
+set_option	Niceness-1-Lean-494/Joined.lean:848	set_option maxHeartbeats 1250000
+set_option	Niceness-1-Lean-494/Joined.lean:849	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/Joined.lean:895	set_option maxHeartbeats 900000
+set_option	Niceness-1-Lean-494/Joined.lean:896	set_option maxRecDepth 8000
+instance	Niceness-1-Lean-494/Levels.lean:29	instance (b i j : ℕ) (w : List ℕ) : Decidable (HasProfile b i j w) :=
+partial	Niceness-1-Lean-494/LowShift.lean:109	injective partial translation contained in that set accounts for all
+set_option	Niceness-1-Lean-494/ManyCubic.lean:8	set_option maxRecDepth 4000
+include/omit	Niceness-1-Lean-494/ManyDirections.lean:48	omit [Nonempty U] in
+set_option	Niceness-1-Lean-494/ManyElim.lean:16	set_option maxHeartbeats 1000000 in
+include/omit	Niceness-1-Lean-494/ManyFour.lean:39	omit [NeZero b] in
+set_option	Niceness-1-Lean-494/ManyFreeze.lean:7	set_option maxRecDepth 4000
+include/omit	Niceness-1-Lean-494/ManyGroup.lean:26	omit [AddCommGroup G] in
+include/omit	Niceness-1-Lean-494/ManyGroup.lean:34	omit [NeZero b] [DecidableEq X] in
+set_option	Niceness-1-Lean-494/ManyInverse.lean:7	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/ManyParticle.lean:38	set_option maxHeartbeats 600000 in
+include/omit	Niceness-1-Lean-494/ManyRegion.lean:53	omit [NeZero b] in
+local notation	Niceness-1-Lean-494/ManyRetain.lean:8	local instance (priority := high) (b : ℕ) : DecidableEq (Fin b) := Classical.typeDecidableEq _
+instance	Niceness-1-Lean-494/ManyRetain.lean:8	local instance (priority := high) (b : ℕ) : DecidableEq (Fin b) := Classical.typeDecidableEq _
+set_option	Niceness-1-Lean-494/ManyRetain.lean:48	set_option maxHeartbeats 600000 in
+set_option	Niceness-1-Lean-494/ManyTight.lean:7	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/MiddleDirect.lean:28	set_option exponentiation.threshold 33000
+set_option	Niceness-1-Lean-494/MiddleEstimate.lean:35	set_option maxHeartbeats 1600000 in
+set_option	Niceness-1-Lean-494/MiddleSelected.lean:14	set_option maxHeartbeats 1800000 in
+include/omit	Niceness-1-Lean-494/MiddleWord.lean:31	omit [NeZero b] in
+instance	Niceness-1-Lean-494/NicenessConjectures/Basic.lean:35	instance (b : ℕ) (w : List ℕ) : Decidable (Pandigital b w) :=
+instance	Niceness-1-Lean-494/NicenessConjectures/Basic.lean:42	instance (b : ℕ) : DecidablePred (Nice b) := fun _ =>
+admit	Niceness-1-Lean-494/NicenessConjectures/Basic.lean:53	/-- ℬ = {2ᵏ : k ≥ 3, 4 ∤ k}, the powers of two that admit roots. -/
+instance	Niceness-1-Lean-494/NicenessConjectures/Basic.lean:74	instance (b e₁ e₂ : ℕ) : DecidablePred (DigitSumOK b e₁ e₂) := fun _ =>
+instance	Niceness-1-Lean-494/NicenessConjectures/Basic.lean:96	instance (b : ℕ) (w : List ℕ) : Decidable (PairBalanced b w) :=
+instance	Niceness-1-Lean-494/NicenessConjectures/Basic.lean:114	instance (b j : ℕ) (w : List ℕ) : Decidable (AtLevel b j w) :=
+sorry	Niceness-1-Lean-494/NicenessConjectures/Statements.lean:5	conjectures/README.md. Nothing here is proved and there is no `sorry`:
+instance	Niceness-1-Lean-494/NicenessConjectures/Statements.lean:52	instance (b : ℕ) : DecidablePred (MiddleUsesLeftover b) := fun _ =>
+instance	Niceness-1-Lean-494/NicenessConjectures/Statements.lean:97	instance (b x y : ℕ) : Decidable (JoinPasses b x y) :=
+open ... in	Niceness-1-Lean-494/NicenessConjectures/Statements.lean:171	open Classical in
+open ... in	Niceness-1-Lean-494/OneRemaining.lean:54	open Niceness.Audit.Circle in
+set_option	Niceness-1-Lean-494/PairedChoice.lean:26	set_option maxHeartbeats 800000 in
+set_option	Niceness-1-Lean-494/PairedLayoutBands.lean:10	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutBound.lean:9	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutBound.lean:10	set_option maxHeartbeats 1500000
+include/omit	Niceness-1-Lean-494/PairedLayoutBound.lean:15	omit [NeZero b] in
+set_option	Niceness-1-Lean-494/PairedLayoutChoice.lean:8	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutCover.lean:8	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutF.lean:9	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutFinal.lean:8	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutFinal.lean:9	set_option maxHeartbeats 600000
+set_option	Niceness-1-Lean-494/PairedLayoutFull.lean:9	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutGood.lean:9	set_option maxHeartbeats 700000
+set_option	Niceness-1-Lean-494/PairedLayoutGood.lean:10	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutIdentity.lean:10	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutIdentity.lean:11	set_option maxHeartbeats 500000
+include/omit	Niceness-1-Lean-494/PairedLayoutInput.lean:24	omit [NeZero b] in
+set_option	Niceness-1-Lean-494/PairedLayoutRows.lean:11	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutScale.lean:10	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedLayoutValid.lean:9	set_option maxRecDepth 8000
+include/omit	Niceness-1-Lean-494/PairedLayoutValid.lean:20	omit [NeZero b] in
+include/omit	Niceness-1-Lean-494/PairedLayoutValid.lean:31	omit [NeZero b] in
+set_option	Niceness-1-Lean-494/PairedLayoutWeighted.lean:11	set_option maxHeartbeats 700000
+set_option	Niceness-1-Lean-494/PairedLayoutWeighted.lean:12	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedSlopeArc.lean:16	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedSlopeCancel.lean:8	set_option maxRecDepth 16000
+set_option	Niceness-1-Lean-494/PairedSlopeDetect.lean:15	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/PairedSlopeFamily.lean:8	set_option maxHeartbeats 600000
+set_option	Niceness-1-Lean-494/PairedSlopeFamily.lean:9	set_option maxRecDepth 16000
+set_option	Niceness-1-Lean-494/PairedSlopeLaws.lean:10	set_option maxRecDepth 16000
+set_option	Niceness-1-Lean-494/PairedSlopeOffset.lean:15	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/PairedSlopeOrbit.lean:9	set_option maxRecDepth 8000
+include/omit	Niceness-1-Lean-494/PairedSlopeOrbit.lean:15	omit [NeZero K] [NeZero Q] in
+set_option	Niceness-1-Lean-494/PairedSlopeScale.lean:14	set_option maxRecDepth 16000
+set_option	Niceness-1-Lean-494/PairedSlopeSquare.lean:8	set_option maxRecDepth 16000
+set_option	Niceness-1-Lean-494/PairedSlopeTests.lean:8	set_option maxRecDepth 16000
+set_option	Niceness-1-Lean-494/ParticleLift.lean:28	set_option maxHeartbeats 800000 in
+include/omit	Niceness-1-Lean-494/PermGroups.lean:68	omit [DecidableEq P] in
+include/omit	Niceness-1-Lean-494/PermReserve.lean:40	omit [DecidableEq L] in
+include/omit	Niceness-1-Lean-494/ProgressionAverage.lean:45	omit [NeZero M] in
+set_option	Niceness-1-Lean-494/ProgressionFixed.lean:18	set_option maxHeartbeats 1500000 in
+include/omit	Niceness-1-Lean-494/ProgressionGrid.lean:57	include tp tu kp lp
+set_option	Niceness-1-Lean-494/ProgressionTail.lean:8	set_option maxRecDepth 4000
+include/omit	Niceness-1-Lean-494/Removal.lean:25	omit [Fintype B] [Nonempty B] in
+include/omit	Niceness-1-Lean-494/Removal.lean:44	omit [Nonempty B] in
+include/omit	Niceness-1-Lean-494/Removal.lean:110	omit [AddCommGroup H] [Fintype H] [Fintype B] [Nonempty B] in
+include/omit	Niceness-1-Lean-494/Removal.lean:138	omit [AddCommGroup W] [AddCommGroup H] [Fintype H] [Fintype B] [Nonempty B] in
+include/omit	Niceness-1-Lean-494/Row.lean:62	omit [NormedAddCommGroup V] in
+include/omit	Niceness-1-Lean-494/Row.lean:88	omit [AddCommGroup H] in
+include/omit	Niceness-1-Lean-494/Row.lean:113	omit [NormedAddCommGroup V] [AddCommGroup W] [AddCommGroup H] in
+include/omit	Niceness-1-Lean-494/Row.lean:119	omit [AddCommGroup H] in
+include/omit	Niceness-1-Lean-494/Row.lean:123	omit [AddCommGroup H] [DecidableEq V] in
+include/omit	Niceness-1-Lean-494/Row.lean:130	omit [AddCommGroup H] in
+include/omit	Niceness-1-Lean-494/Shift.lean:21	omit [Nonempty X] [Nonempty U] in
+include/omit	Niceness-1-Lean-494/Shift.lean:41	omit [Nonempty X] in
+set_option	Niceness-1-Lean-494/SparseAll.lean:18	set_option maxHeartbeats 1000000 in
+open ... in	Niceness-1-Lean-494/SparseSeries.lean:35	open scoped Classical in
+set_option	Niceness-1-Lean-494/StripBlock.lean:9	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/StripFixed.lean:16	set_option maxHeartbeats 1500000 in
+set_option	Niceness-1-Lean-494/StripLayoutBands.lean:11	set_option maxRecDepth 8000
+include/omit	Niceness-1-Lean-494/StripPieces.lean:11	omit [NeZero b] in
+include/omit	Niceness-1-Lean-494/StripPieces.lean:36	omit [NeZero b] in
+set_option	Niceness-1-Lean-494/StripPower.lean:9	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/StripPower.lean:10	set_option exponentiation.threshold 500
+set_option	Niceness-1-Lean-494/StripSingle.lean:26	set_option maxHeartbeats 1000000 in
+set_option	Niceness-1-Lean-494/StripSlopeDetect.lean:9	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/StripSlopeGap.lean:9	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/StripSlopeGap.lean:10	set_option maxHeartbeats 800000
+set_option	Niceness-1-Lean-494/StripSlopeGap.lean:110	set_option maxRecDepth 8000
+set_option	Niceness-1-Lean-494/StripSlopeGap.lean:111	set_option maxHeartbeats 700000
+include/omit	Niceness-1-Lean-494/StripTarget.lean:18	omit [NeZero K] in
+include/omit	Niceness-1-Lean-494/StripTarget.lean:34	omit [NeZero K] in
+set_option	Niceness-1-Lean-494/UpperBoundary.lean:9	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperBoundary.lean:10	set_option maxHeartbeats 350000
+set_option	Niceness-1-Lean-494/UpperCoefficient.lean:7	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperComplete.lean:12	set_option maxRecDepth 5000
+set_option	Niceness-1-Lean-494/UpperFinal.lean:10	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperLayoutCopy.lean:10	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperLayoutFour.lean:8	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperLayoutMoment.lean:15	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperLayoutPlenty.lean:14	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperMass.lean:8	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperRoom.lean:9	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperRoom.lean:10	set_option exponentiation.threshold 32768
+set_option	Niceness-1-Lean-494/UpperScale.lean:15	set_option exponentiation.threshold 32768
+set_option	Niceness-1-Lean-494/UpperScale.lean:16	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeAux.lean:16	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeComplete.lean:14	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeDelta.lean:14	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeDetect.lean:15	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeDiscard.lean:8	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeEnergy.lean:9	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeEnergy.lean:19	set_option exponentiation.threshold 2048 in
+set_option	Niceness-1-Lean-494/UpperSlopeFamily.lean:9	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeFamily.lean:10	set_option maxHeartbeats 600000
+set_option	Niceness-1-Lean-494/UpperSlopeGap.lean:14	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeInput.lean:16	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeIntegrate.lean:12	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeMass.lean:11	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeMean.lean:8	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeReady.lean:15	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeScale.lean:7	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeSelect.lean:16	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperSlopeSize.lean:23	set_option exponentiation.threshold 2048 in
+set_option	Niceness-1-Lean-494/UpperSlopeTests.lean:14	set_option maxRecDepth 4000
+include/omit	Niceness-1-Lean-494/UpperTarget.lean:56	omit [NeZero Q] in
+set_option	Niceness-1-Lean-494/UpperTaylor.lean:8	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/UpperWave.lean:8	set_option maxRecDepth 4000
+include/omit	Niceness-1-Lean-494/UpperWindow.lean:77	omit [NeZero K] in
+set_option	Niceness-1-Lean-494/WeylDifference.lean:17	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/WeylHeight.lean:14	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/WeylLarge.lean:15	set_option maxRecDepth 4000
+set_option	Niceness-1-Lean-494/WeylLarge.lean:16	set_option maxHeartbeats 230000
+set_option	Niceness-1-Lean-494/WeylMasked.lean:16	set_option maxHeartbeats 400000
+set_option	Niceness-1-Lean-494/WeylQuadratic.lean:14	set_option maxRecDepth 3000
+set_option	Niceness-1-Lean-494/checks/Small.lean:5	set_option maxHeartbeats 3000000 in
+set_option	Niceness-1-Lean-494/checks/Small.lean:6	set_option maxRecDepth 100000 in

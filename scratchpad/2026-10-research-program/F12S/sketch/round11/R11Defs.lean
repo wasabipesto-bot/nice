@@ -22,7 +22,7 @@ Contents: `Field34` (verbatim); the lengths `E8`, `T8`, `Etop`; `OddEnds8`, `Top
 
 namespace F12S.R11
 
-open Real Finset F12S Lumen.Address F12S.R10 F12S.R8.S
+open Real Finset F12S Lumen.Address F12S.R10 F12S.R8.S Niceness
 
 /-- the type of the field `c12_34` of the package's structure, verbatim -/
 def Field34 : Prop := ∀ P, P.Prime → 2000000 ≤ P → NoTwoRun (8 * P + 1)
@@ -103,9 +103,12 @@ noncomputable def triPer (N R : ℕ) (z₀ z : ℤ) : ℝ :=
 noncomputable def triA (H : ℕ) (pert : Bool) (n : ℤ) : ℝ :=
   if pert then triW H 0 n - triW (H / 2) 0 n / 2 else triW H 0 n
 
-/-- what the reduction of EB's first paragraph leaves of a nice two-run word `[a]^u [c]^v` of base `8P + 1` -/
+/-- what the reduction of EB's first paragraph leaves of a nice two-run word `[a]^u [c]^v` of base `8P + 1`:
+both digits in `[1, m − 1]`, distinct, even, not both divisible by four, both runs of length in
+`[E8 P, P + 1029]`, with the two ends of [C12] -/
 def PairShape (P u v a c : ℕ) : Prop :=
-  1 ≤ a ∧ a < 8 * P ∧ 1 ≤ c ∧ c < 8 * P ∧ Even a ∧ Even c ∧ u + v = Lw (8 * P + 1) ∧
-    E8 P ≤ u ∧ E8 P ≤ v ∧ u < Etop P ∧ v < Etop P ∧ ¬ (4 ∣ a ∧ 4 ∣ c)
+  1 ≤ a ∧ a < 8 * P ∧ 1 ≤ c ∧ c < 8 * P ∧ a ≠ c ∧ Even a ∧ Even c ∧ u + v = Lw (8 * P + 1) ∧
+    E8 P ≤ u ∧ E8 P ≤ v ∧ u < Etop P ∧ v < Etop P ∧ ¬ (4 ∣ a ∧ 4 ∣ c) ∧
+    JGe (8 * P + 1) c v ∧ KGe (8 * P + 1) a u
 
 end F12S.R11
