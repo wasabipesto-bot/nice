@@ -13,7 +13,7 @@ for f in glob.glob('../pt2-ref/tree_*_K*.txt')+glob.glob('../pt2-ref/d4_*.txt'):
         if line.startswith('#'): b=int(re.search(r'b=(\d+)',line).group(1))
         p=line.split()
         if p and p[0]=='T' and len(p)==3: add(b,int(p[1]),int(p[2]))
-for f in glob.glob('tl_*.txt'):
+for f in glob.glob('tl_*.txt')+glob.glob('big_*.txt'):
     txt=open(f).read()
     if 'END' not in txt: continue
     b=int(re.search(r'b=(\d+)',txt).group(1))

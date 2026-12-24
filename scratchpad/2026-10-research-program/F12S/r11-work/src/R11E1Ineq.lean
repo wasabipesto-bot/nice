@@ -354,8 +354,6 @@ theorem l16_core {P x : ℕ} (hP : P.Prime) (hP2 : 2000000 ≤ P) (hx1 : 1 ≤ x
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
     linarith
   unfold Ineq7
-  have hb' : ((m : ℝ) + 1) = b := rfl
-  rw [hb'] at hcert
   linarith
 
 /-- **E1** `end_ineq` (EB §2, "the median end inequality E8 §1 with r = 1 at jP", error `< .127`; E8 §1 "P ∤ x"): an

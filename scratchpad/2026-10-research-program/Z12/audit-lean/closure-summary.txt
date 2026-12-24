@@ -1,0 +1,114 @@
+declarations in the table: 17462 | columns: ['module', 'kind', 'name', 'c1', 'elb', 'not2', 'unb', 'oth', 'many', 'apos', 'hyp', 'concl', 'body', 'binders']
+modules compiled: 498 | package: 494 {'statement': 4, 'regenerated': 39, 'archive': 451, 'author': 2, 'ours': 2}
+import closure of Joined (text): 489 modules of the 494 of the package; not imported by Joined: ['Audit', 'Binary', 'Costs', 'CubeAxes', 'Exact']
+closure of Niceness.conjecture_one: 7696 declarations in project modules (4474 not auxiliary by name); kinds {'def': 1502, 'thm': 6019, 'induct': 83, 'ctor': 87, 'rec': 5}
+modules with at least one declaration in the closure: 469 of the 494 package modules; classes {'statement': 3, 'regenerated': 30, 'archive': 436}
+package modules with NO declaration in the closure (25): ['NicenessConjectures.Machine', 'AuxParameters', 'AuxComparison', 'AuxAvoidance', 'AuxReserved', 'AuxInclusion', 'AuxMiddle', 'AuxShear', 'AuxUntwisted', 'RAMBound', 'Consequences', 'Ratio', 'Pinning', 'AuxLegalDense', 'MixingRange', 'ManyDefect', 'ManyTransfer', 'ManyPicks', 'MiddleUniform', 'MiddlePrior', 'Exact', 'Binary', 'Costs', 'CubeAxes', 'Audit']
+  of them regenerated: ['AuxParameters', 'AuxComparison', 'AuxAvoidance', 'AuxReserved', 'AuxInclusion', 'AuxMiddle', 'AuxShear', 'AuxUntwisted', 'AuxLegalDense']
+  of them not even imported by Joined: ['Exact', 'Binary', 'Costs', 'CubeAxes', 'Audit']
+  imported by Joined but unused at declaration level: 20
+named theorems in the closure: 2973
+  with powTwoFamily in a hypothesis: 82 theorems in 50 modules ({'archive': 50})
+  with Even in a hypothesis: 47 theorems in 20 modules ({'archive': 20})
+  with a constant named Dyadic in a hypothesis: 12 theorems in 7 modules ({'archive': 7})
+  with a power 2^_ in a hypothesis: 141 theorems in 68 modules ({'regenerated': 14, 'archive': 54})
+  with a divisibility in a hypothesis: 112 theorems in 51 modules ({'regenerated': 11, 'archive': 40})
+  with a remainder % in a hypothesis: 10 theorems in 7 modules ({'regenerated': 6, 'archive': 1})
+  with Odd in a hypothesis: 1 theorems in 1 modules ({'archive': 1})
+  with the family, Even or Dyadic in a hypothesis: 135 theorems in 71 modules
+  with the family, Even, Dyadic or 2^_ in a hypothesis: 266 theorems in 130 modules
+  modules with the family or Even or Dyadic in a hypothesis of a closure theorem: ['Levels', 'Sieve', 'Joint', 'Words', 'TokenKernel', 'Bands', 'FiniteBound', 'IntegralJoint', 'IntegralConclusion', 'Compatibility', 'Diagonal', 'UpperSlopePowers', 'SeparationPair', 'PermAlphabet', 'PermTokens', 'BlockPairs', 'PermSparse', 'PermCode', 'Decode', 'SignedBlocks', 'BlockSeries', 'SparseSeries', 'MixConstants', 'PermDense', 'PermReserve', 'LargeSieve', 'LargeSievePair', 'PermMass', 'MixBoth', 'LowSieve', 'LowExterior', 'LowComplete', 'ClearDyadic', 'GridGram', 'GridRestore', 'LowCoeff', 'InnerMass', 'WeylMasked', 'WeightedRows', 'AssembleCut', 'PermMasks', 'PermProjection', 'BridgeWeights', 'PermInside', 'PermExterior', 'PermBands', 'BridgeIdentity', 'BridgeConclusion', 'PermMany', 'PermFar', 'SparseAll', 'ManyTail', 'ManyAddresses', 'ManyRetain', 'PairedLayoutChoice', 'PairedLayoutF', 'MiddleRate', 'UpperNormalize', 'PairedNormalize', 'PairedLayoutWeighted', 'UpperSlopeComplete', 'UpperSlopeEnergy', 'UpperSlopeMean', 'PairedLayoutFinal', 'MiddleBand', 'MiddlePositions', 'UpperFinal', 'UpperLayoutMoment', 'UpperLayoutPlenty', 'StripPieces', 'Joined']
+regenerated layer (39 modules): declarations in the closure, per module (in closure / all; named theorems; named theorems with F, E, Y or P in a hypothesis):
+  AuxAvoidance           0 /    47   theorems    0   2-specific    0
+  AuxCarries             3 /   136   theorems    1   2-specific    0
+  AuxCentered           31 /    83   theorems   16   2-specific    1
+  AuxComparison          0 /   214   theorems    0   2-specific    0
+  AuxCube                5 /   277   theorems    2   2-specific    0
+  AuxDense             133 /   236   theorems   65   2-specific    5
+  AuxDistribution      137 /   263   theorems   61   2-specific    5
+  AuxEntropy             1 /   223   theorems    0   2-specific    0
+  AuxFourCorners        26 /   277   theorems    6   2-specific    0
+  AuxGuardPhases         2 /   314   theorems    1   2-specific    0
+  AuxInclusion           0 /   239   theorems    0   2-specific    0
+  AuxIntercept          14 /   368   theorems    2   2-specific    0
+  AuxIteration         175 /   348   theorems   68   2-specific    1
+  AuxLegalDense          0 /    29   theorems    0   2-specific    0
+  AuxLinearWords       210 /   380   theorems   90   2-specific    0
+  AuxMiddle              0 /   214   theorems    0   2-specific    0
+  AuxNice3              99 /  2385   theorems   46   2-specific    1
+  AuxParameters          0 /    63   theorems    0   2-specific    0
+  AuxReserved            0 /   285   theorems    0   2-specific    0
+  AuxSelection         154 /   266   theorems   37   2-specific    1
+  AuxShear               0 /   322   theorems    0   2-specific    0
+  AuxShiftLaws         140 /   232   theorems   53   2-specific    1
+  AuxSlopes            202 /   315   theorems   82   2-specific   11
+  AuxSpatial             9 /   146   theorems    4   2-specific    0
+  AuxSpectrum            1 /   117   theorems    0   2-specific    0
+  AuxSquare             18 /   335   theorems    9   2-specific    0
+  AuxUntwisted           0 /   177   theorems    0   2-specific    0
+  AuxVertical            1 /   205   theorems    1   2-specific    1
+  AuxWeyl               44 /   434   theorems   20   2-specific    0
+  AuxWindowRemoval      34 /    63   theorems   13   2-specific    0
+  AuxWindows             3 /   143   theorems    0   2-specific    0
+  LowArithmetic         40 /    58   theorems   23   2-specific    7
+  LowBand              103 /   113   theorems   14   2-specific    6
+  LowCurve             278 /   378   theorems  105   2-specific    0
+  LowFourier           268 /   340   theorems  112   2-specific   13
+  LowHead              399 /   505   theorems  153   2-specific    3
+  Tariff               106 /   131   theorems   34   2-specific    6
+  TariffBase            42 /    49   theorems   10   2-specific    0
+  WeylLinear             1 /     1   theorems    1   2-specific    0
+names of the layer asked about by the reading of the odd case (last name component; module; in closure):
+  cancel_two           AuxSquare AuxNiceness.C3.Cost.cancel_two c1=0
+  unitsZ               AuxInclusion AuxNiceness.C3.Cost.unitsZ c1=0
+  baseZ                AuxInclusion AuxNiceness.C3.Cost.baseZ c1=0; AuxShear AuxNiceness.C3.Cost.Mid.baseZ c1=0
+  prefixZ              AuxInclusion AuxNiceness.C3.Cost.prefixZ c1=0
+  stepZ                AuxInclusion AuxNiceness.C3.Cost.stepZ c1=0; AuxShear AuxNiceness.C3.Cost.Mid.stepZ c1=0
+  lowZ                 AuxInclusion AuxNiceness.C3.Cost.lowZ c1=0; AuxShear AuxNiceness.C3.Cost.Mid.lowZ c1=0
+  budgetZ              AuxInclusion AuxNiceness.C3.LegalBand.budgetZ c1=0
+  energyLimitZ         AuxInclusion AuxNiceness.C3.Cost.energyLimitZ c1=0
+  biasZ                AuxInclusion AuxNiceness.C3.Cost.biasZ c1=0
+  familyZ              AuxInclusion AuxNiceness.C3.Cost.familyZ c1=0
+  divisor_rate         AuxIntercept AuxNiceness.C3.Cost.divisor_rate c1=0
+  loss_dichotomy       AuxVertical AuxNiceness.C3.Cost.loss_dichotomy c1=0
+  legalAI              AuxLegalDense AuxNiceness.C3.Cost.Mid.legalAI c1=0
+  exponentialAI        AuxSelection AuxNiceness.C3.Cost.Mid.exponentialAI c1=0
+  mod_five             AuxParameters AuxNiceness.C3.mod_five c1=0
+  parameter_room       AuxParameters AuxNiceness.C3.parameter_room c1=0
+  power_classes        AuxParameters AuxNiceness.C3.power_classes c1=0
+  allowed_nonempty     AuxParameters AuxNiceness.C3.allowed_nonempty c1=0
+  canonical_estimates  AuxParameters AuxNiceness.C3.canonical_estimates c1=0
+  guard_bounds         AuxGuardPhases AuxNiceness.C3.guard_bounds c1=0
+  power_phase          AuxGuardPhases AuxNiceness.C3.power_phase c1=0
+  phase_decay          AuxGuardPhases AuxNiceness.C3.phase_decay c1=0
+  combined             AuxEntropy AuxNiceness.C3.Cost.combined c1=0; AuxMiddle AuxNiceness.C3.Cost.Mid.combined c1=0
+  separated            AuxSquare AuxNiceness.C3.Cost.separated c1=0; AuxMiddle AuxNiceness.C3.Cost.Mid.separated c1=0; WeylLinear Niceness.Audit.Weyl.separated c1=1; TariffBase Niceness.SparseWork.separated c1=1
+  drop_shift           AuxVertical AuxNiceness.C3.Cost.drop_shift c1=1
+  wordW                AuxWindows AuxNiceness.C3.Cost.Carry.wordW c1=1
+  denseAH              AuxDense AuxNiceness.C3.Cost.Mid.denseAH c1=1
+  final_savingAH       AuxCentered AuxNiceness.C3.Cost.Mid.final_savingAH c1=1
+  coreAI               AuxSelection AuxNiceness.C3.Cost.Mid.coreAI c1=1
+closure c1     7696 declarations in 469 project modules; beyond conjecture_one's closure: 0
+closure elb    7666 declarations in 466 project modules; beyond conjecture_one's closure: 47
+closure not2   7700 declarations in 468 project modules; beyond conjecture_one's closure: 81
+closure unb    7650 declarations in 465 project modules; beyond conjecture_one's closure: 31
+closure oth    7652 declarations in 465 project modules; beyond conjecture_one's closure: 33
+closure many   7626 declarations in 465 project modules; beyond conjecture_one's closure: 7
+closure apos     56 declarations in   3 project modules; beyond conjecture_one's closure: 36
+named declarations in the closure of every_large_base that conjecture_one does not use (11):
+    NicenessConjectures.Lemmas thm Niceness.mem_niceList
+    SievePos thm Niceness.Audit.SievePos.A_pos
+    SievePos thm Niceness.Audit.SievePos.A_pos_of
+    SievePos thm Niceness.Audit.SievePos.digitSum_of_dvd
+    SievePos thm Niceness.Audit.SievePos.len_of_bounds
+    SievePos thm Niceness.Audit.SievePos.lengths
+    SievePos thm Niceness.Audit.SievePos.window
+    Corollaries thm Niceness.Audit.Corollaries.actual_many
+    Corollaries thm Niceness.Audit.Corollaries.eventual_bounds
+    Corollaries thm Niceness.Audit.Corollaries.every_large_base
+    Corollaries thm Niceness.Audit.Corollaries.many_nice
+named declarations used by conjecture_one and not by every_large_base (31): ['Niceness.AtLevel', 'Niceness.PairBalanced', 'Niceness.Q', 'Niceness.evenDoubled', 'Niceness.instDecidableAtLevel', 'Niceness.instDecidablePairBalanced', 'Niceness.oddDoubled', 'Niceness.KNice', 'Niceness.conj1', 'Niceness.kNice_one_iff', 'Niceness.Audit.atLevel_one_iff', 'Niceness.Audit.atLevel_one_iff.match_1_1', 'Niceness.Audit.atLevel_one_iff.match_1_3', 'Niceness.Audit.atLevel_zero_iff_nice', 'Niceness.Audit.card_swaps', 'Niceness.Audit.profileCount', 'Niceness.Audit.profileRoots', 'Niceness.Audit.profileRoots_disjoint', 'Niceness.Audit.q_one_bound', 'Niceness.Audit.q_one_eq_sum', 'Niceness.Audit.q_zero_eq_niceList', 'Niceness.Audit.Joint.observed_swap', 'Niceness.Audit.Joint.finite_conclusion', 'Niceness.Audit.Joint.finite_conclusion.match_1_3', 'Niceness.Audit.Joint.fixed_accuracy', 'Niceness.Audit.Joint.all_but_coefficient', 'Niceness.Audit.of_original_products', 'Niceness.Audit.of_many', 'Niceness.Audit.of_two_windows', 'Niceness.Audit.of_strips', 'Niceness.conjecture_one']
+regenerated layer: 105 named theorems in the closure have F, E, Y, P, D or M in a hypothesis (62 with F, E, Y or P); listed in closure-conjecture_one-layer-2specific.tsv
+regenerated layer: 2679 declarations in the closure (1593 named: 1029 theorems, 538 definitions) of 10711 declarations in the 39 modules
+archive modules: 4960 declarations in the closure of 6462; statement files: 57 of 227
+declarations per class in the table: {'statement': 227, 'regenerated': 10711, 'archive': 6462, 'author': 62}
