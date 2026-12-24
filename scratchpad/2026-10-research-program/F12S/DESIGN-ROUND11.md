@@ -8,7 +8,7 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/` on 
 
 ## State and next step
 
-(Current state only, written @@NOW@@ UTC. The dated entries made while the design was written are in
+(Current state only, written 2026-12-24 05:47 UTC. The dated entries made while the design was written are in
 `F12S/design11-work/STATE-HISTORY.txt`.)
 
 **Parts 1 to 5 below are complete; the builders' brief `F12S/BRIEF-LEG11.md` is NOT yet written.** The text was
@@ -27,9 +27,9 @@ directory. Nothing of the designer's runs on ivory or on eventeo. **Next step (t
   things that no earlier round has: a certificate for a cube window against a square window of ANOTHER digit or of
   the middle of the word; the second middle segment (`X₇`); XII2 Lemma 5 with the valuation; a count modulo `2P`
   with a parity frequency and a perturbed weight; XII14 Lemma W; and the algebra of §2.3.
-- **Size.** 26 frozen statements (12 of the layer, 14 of the field), 27 proving legs (L0 to L26) for builders A
-  to G, then integration and audit. Estimated 15,000 lines of Lean and **3.5 to 5 hours of wall time to the field
-  with no hypothesis**, from the measured rate of round 10 (12,454 lines by seven builders in two hours, about 890
+- **Size.** 26 frozen statements (12 of the layer, 14 of the field), 27 legs for builders A to G (L0, the shared
+  definitions, and L1 to L26, one proving leg per frozen statement), then integration and audit. Estimated 14,300
+  lines of Lean and **3.5 to 5 hours of wall time to the field with no hypothesis**, from the measured rate of round 10 (12,454 lines by seven builders in two hours, about 890
   lines per builder-hour) and the sizes of the round-10 modules that each leg ports or mirrors (Part 4).
 - **The sketch** `F12S/sketch/round11/` (six files, module prefix `R11`) compiles on eventeo, every file with exit
   0 (Part 2.0). `c12_34_R11 : Field34` is proved there from two frozen statements, and `pair_final_skel` (the
@@ -353,7 +353,8 @@ Estimates: lines from the round-10 module each leg ports or mirrors (sizes by `w
 | L27 | G | integration: the structure without `c12_34` | — | all | after L26 and the integration of round 10 | — | 1 leg |
 | L28 | auditor | rebuild from empty; statements against the frozen text | — | — | after L27 | — | 1.5 legs |
 
-**27 proving legs, about 15,200 lines.** Per builder: A 1,900 lines (L0, L1, L2, L17, L19, L20, L25), B 2,050 (L3,
+**27 legs before the integration (L0 and 26 proving legs), about 14,300 lines** (the sum of the column; check
+files and notes not counted). Per builder: A 1,900 lines (L0, L1, L2, L17, L19, L20, L25), B 2,050 (L3,
 L12, L16, L21, L26), C 2,300 (L4, L13, L15), D 2,000 (L5, L6, L7, L22), E 2,700 (L14, L24), F 1,800 (L8, L9, L10,
 L18), G 1,500 (L11, L23) and the integration. No builder waits at the start: every first leg needs only `R11Defs`
 and compiled round-10 modules. A leg whose imports are not DONE starts against their frozen types as explicit

@@ -4,34 +4,25 @@ Labels: [P] proved here, [C] computed (program and range), [J] judgement, [L] le
 
 ## State and next step
 
-- (2026-12-24 05:32 UTC) Reading done (brief, rules, pinned Lean, prose, C4.1, C4.2 with referee A, FINDINGS, C24 §1,
-  C2/ASSESSMENT §1.2). Nothing runs on any machine yet; M4 folder `~/claude/w3-c4a/` created (busy count 0 at 05:30).
-- Position reached by analysis, each item still to be written out as a section with its label:
-  1. (§1, to prove) `JoinPasses` splits into: an interval of n; a residue of x + y mod b − 1; the mask condition
-     D(x), E(y) each without repeat and disjoint; the window W(x, y) = ⌊n³/b^L⌋ mod B avoiding D(x) ∪ E(y).
-  2. (§2–3, to prove) The trivial join and a "mask join" settle every input except those with more than
-     b^k·M^(2−δ) forced-compatible pairs of which less than a share b^(−k) passes the window. For dense lists the
-     exponent δ plays no role: the bound is governed by Z, and what is asked is a saving of the window factor
-     (b/(b − 4s))^s = e^(Θ(b)) over the mask join. C4.2 does not give this and cannot be used as a filter.
-     A reduction theorem: a per-suffix "window query" with cost |A|^(1−δ₀) + output implies the pinned bound for
-     M ≥ 4^b.
-  3. (§4, to prove) A product family (prefixes divisible by b^⌈(s+e)/2⌉ in a short range, suffixes in a short
-     interval) on which the top window digit equals the leading digit of n² for EVERY pair: Z = 0 there, while
-     the tree join tests every forced-compatible pair. Exhibit by exact computation planned at b = 64, 100.
+State at 2026-12-24 05:47 UTC:
+
+- **Written and complete:** §0 (result in short), §1 (the pinned problem in formulas, Lemma 1.1), §2 (baselines),
+  §3 (dense lists: C4.2, Propositions 3.1 and 3.2, Corollary 3.3, the table of exact counts for b ≤ 38,
+  Theorem K), §4 (tree join; Lemma W, Theorem W′, Proposition W″; exhibits at b = 64, 80, 100, 120), §5 (routes
+  and why each stops), §6 (what a Lean builder could take), §7 (weakest steps, not covered).
 - **Running:** M4 (`justin@mayalaran`, `~/claude/w3-c4a/`), PID 6227, started 2026-12-24 05:33:40 UTC (from
-  `date -u` in the starting call), `nice -n 19 ./count_small 22 40 > small_22_40.txt` (complete lists, exact
-  counts, one line per base, bases 22 to 40; restart with the first missing base if cut). Busy count read 0
-  in its own call before the start. Bases 7 to 21 finished in `small_7_21.txt` (same folder).
-- eventeo PID 36904 (started 05:37:37 UTC) has ended; outputs copied to `W3/c4a/ex64_class.txt`,
-  `W3/c4a/ex100_ver300k.txt`.
-- **Running:** eventeo (`claude@eventeo`, `~/research/w3-c4a/`), PID 38340 (a `bash -c` chain, one Python process at
-  a time), started 2026-12-24 05:41:38 UTC: `count_check.py 7 21` → `check_7_21.txt`, then `exhibit.py` at b = 80,
-  100, 120 (cap 6000, up to 600,000 pairs verified) → `ex80.txt`, `ex100.txt`, `ex120.txt`. Hold file
-  `~/research/keep-up.w3-c4a` is mine: remove it when this chain has ended.
-- Files so far: `W3/c4a/pinned.py` (pinned definitions transcribed; self-test of the decomposition of §1 against
-  `join_passes` on all 3,997 valid pairs of bases 2 to 13: agreement), `count_small.c`, `count_check.py`.
-- Next step: write §1–§3; then `exhibit.py` (§4); then the Python cross-check of the C counts on the M4 when
-  PID 6227 has ended (one process at a time).
+  `date -u` in the starting call; busy count 0 read in its own call before), `nice -n 19 ./count_small 22 40 >
+  small_22_40.txt`: all bases up to 39 are finished, **b = 40 is the last one**. If it is cut: rerun
+  `./count_small 40 40` there (several minutes) and add the row to the table of §3.3.
+- **eventeo:** nothing of mine runs; my two chains (PID 36904 from 05:37:37 UTC, PID 38340 from 05:41:38 UTC)
+  ended, outputs copied to `W3/c4a/`, hold file `~/research/keep-up.w3-c4a` removed at 05:46 UTC.
+- **Files** (`W3/c4a/`): `pinned.py` (pinned definitions transcribed, with the decomposition of §1 and its
+  self-test), `count_small.c` and its outputs `small_7_21.txt`, `small_22_40.txt`, `count_check.py` and
+  `check_7_21.txt` (the same counts from `pinned.py`), `exhibit.py` and `ex64_class.txt`, `ex80.txt`,
+  `ex100.txt`, `ex100_ver300k.txt` (first run, 300,000 pairs verified), `ex120.txt`.
+- **Next step:** add the row b = 40 to §3.3 when PID 6227 has ended; then nothing is pending. Open for a
+  successor: Theorem K's window query (the dense kernel, §3.4, §5.1); a lower bound for the alive entries of the
+  family of §4 for general b (it would turn §4.3 [J] into a theorem); explicit sizes for κ = 1.
 
 ## 0. Result in short
 
@@ -42,8 +33,9 @@ Nothing here settles conjecture 4, and the dense regime is **not** closed. What 
    (of y alone) have no repeat and are disjoint; (iv) the window value W(x, y) = ⌊n³/b^L⌋ mod B has no digit in
    D(x) ∪ E(y).
 2. **[P] §2.** The trivial join and a mask join list the output at cost poly(b)·(1 + min(|X|·|Y|, 2^b·M + Q)),
-   Q the number of pairs with (i), (ii), (iii). So the pinned bound can only fail on inputs with more than
-   b^k·M^(2−δ) such pairs of which less than a share b^(−k) passes the window.
+   Q the number of pairs with (i), (ii), (iii). So, where 2^b ≤ M^(1−δ), the pinned bound can only fail on inputs
+   with more than b^k·M^(2−δ) such pairs of which less than a share b^(−k) passes the window; for shorter lists
+   the disjointness (iii) is a second, separate cost.
 3. **[P]/[L]/[C] §3.** For dense lists the exponent δ is not what the conjecture asks: where Z ≥ M^(2−δ) the bound
    reads "at most 3C·b^k operations per listed pair", and the mask join misses it by the window factor Q/Z, which
    is (b/(b − 4s))^s = e^(0.051·b) in the model and is measured here exactly for b ≤ 40. C4.2 lists the pairs passing
@@ -156,8 +148,8 @@ What it lacks for the pinned statement:
 - **(a) The window, and this is not a matter of parameters.** Z_w ≥ Z, and no inequality bounds Z_w by
   poly(b)·(M^(2−δ) + Z) (§3.3: the ratio is e^(Θ(b)) in the model, measured below). **[P]** (arithmetic on its cost
   formula) For o = 0 the term M·2^b·√(U·b^w·d) is at least M·2^b·U, more than the trivial join, as soon as
-  w + ⌈(e + w)/2⌉ ≥ s + e, in particular for every w ≥ (2s + e)/3. So the method reaches at most about two thirds
-  of the window before its saving is gone, and it lists Z_w, not Z.
+  w + ⌈(e + w)/2⌉ ≥ s + e, in particular for every w ≥ (2s + e)/3. So its cost bound gives no saving beyond about
+  two thirds of the window, and what it lists is Z_w, not Z.
 - **(b) Density in the sense M ≥ B^(19/20) for the larger list.** Its work per suffix and class is a function of U
   (the whole range of prefixes), not of |X|; a list X far thinner than U^(1−ε) is outside it.
 - **(c) The range of b.** The factor 2^b is absorbed by M^(1/100) only for ln b ≥ 729.6 (referee A).
@@ -196,7 +188,8 @@ it suffices that ln b·(δ(b−1)/10 − 3) ≥ 0.85b. For ln b ≥ 9/δ the lef
 So on the lists of the actual search (complete, or complete after the end tests) the pinned conjecture says:
 **the n ∈ A_b whose 4s forced end digits are distinct and absent from the s cube digits above position L can be
 listed in b^(O(1)) operations each.** The "subquadratic exponent" has content only where
-M^(2−δ) ≥ Z, which for lists of generic pass rate ρ means M ≤ ρ^(−1/δ) = e^(O(b)/δ): regimes (i) and (iii).
+M^(2−δ) ≥ Z, which for lists of generic pass rate ρ = Z/M² = e^(−Θ(b)) means M ≤ ρ^(−1/δ) = e^(O(b)/δ): regimes (i)
+and (iii) [J: the rate is the model's; Corollary 3.3 is the proved instance].
 
 ### 3.3 The window factor Q/Z
 
@@ -208,7 +201,8 @@ digits avoids them with probability 1 − f/b, so Q/Z ≈ (b/(b − 4s))^s when 
 (5/3)^(b/10) = e^(0.0511·b). Passing only the lowest w window digits: Z_w/Z ≈ (b/(b − 4s))^(s−w).
 
 **[C] Complete lists, exact** (`W3/c4a/count_small.c`, unsigned 128-bit integers, run on the M4, output
-`small_7_21.txt`, `small_22_40.txt` in the M4 folder; every base 7 ≤ b ≤ 39 was run; the bases not listed
+`small_7_21.txt`, `small_22_40.txt`, copies in `W3/c4a/`; for 7 ≤ b ≤ 21 the same counts were recomputed from
+`pinned.py` by `count_check.py` on eventeo: identical lines; every base 7 ≤ b ≤ 39 was run; the bases not listed
 (7, 11, 15, 16, 19, 21, 23, 26, 27, 31, 35, 36, 39) have no n ∈ A_b in the valid range, so Q = Z = 0;
 "low w" = the pairs counted in Q whose lowest w window digits avoid the forced digits, so low s = Z):
 
@@ -370,23 +364,33 @@ random pairs with the pinned definitions, takes the sublists X′ (one residue c
 and Y′ (one class, E(y) without repeat), counts the pairs with disjoint digit sets, and evaluates the pinned
 `JoinPasses`, `A b` and `Nodup` on them. Run on eventeo.
 
-**[C] b = 64** (L = 13, s = 6, e = 1, h = 4; a = 2; `ex64_class.txt`): x₀ = 777472966656, step 64⁴, I = 4,215;
-y₀ = 69,340, J = 5,278. Lemma W: 0 violations on 20,004 pairs. One residue class each: |X′| = 24, |Y′| = 29;
-Q = 42 of 696 pairs (all 42 in A_b with `forcedDigits` Nodup); `JoinPasses` true on 0.
-**[C] b = 100** (L = 20, s = 10, e = 0, h = 5; a = 52; `ex100_ver300k.txt`): x₀ = 72111025510000000000, step
-100⁵, I = 34,175,844; y₀ = 4,920,401,638, J = 17,583,389. Lemma W: 0 violations on 20,004 pairs. The first
-6,000 alive prefixes of class 0 mod 99 and the first 6,000 alive suffixes of class 0: 36,000,000 pairs,
-**Q = 447,056** pairs with (i), (ii), (iii); the pinned evaluation on the first 300,000 of them: all in A_b, all
-`forcedDigits` Nodup, **`JoinPasses` true on 0**. (A second run verifying all of them, and the bases 80 and 120,
-is reported below when it has ended.)
-In both bases the search for sublists in which *every* pair has (iii) found only small ones (2 × 2 at b = 64,
-3 × 7 at b = 100): on these lists the share of forced-compatible pairs is a few per cent (6.0 % and 1.24 %),
-the model rate for 4s distinct digits. So the exhibit is: **Z = 0, and the tree join performs Q ≈ 0.012·|X′|·|Y′|
-window tests at b = 100**; quadratic in the list length with a constant that depends on b only.
+All four runs: Lemma W held on the four corners and 20,000 random pairs of the rectangle (0 violations), and on
+the forced-compatible pairs of the sublists the pinned evaluation gave: all in A_b, all with `forcedDigits`
+Nodup, **`JoinPasses` true on 0**. X′ = the alive prefixes of one residue class mod b − 1 (the first 6,000 of them
+at b = 100, 120), Y′ likewise.
 
-**[J] Large b.** Measured above: alive shares 0.36 (prefixes) and 0.35 (suffixes) at b = 64, 0.17 and 0.09 at
-b = 100; among pairs of alive entries the share with disjoint digit sets was 6.0 % and 1.24 % (uniform-digit
-model (1 − 2s/b)^(2s): 8.3 % and 1.15 %). If, as in the model, these shares are e^(−cb) for large b (c ≈ 0.094 for
+| b | s, e, h | a | rectangle I × J | \|X′\| × \|Y′\| (scanned) | Q = pairs with (i), (ii), (iii) | share | pinned `JoinPasses` true | file |
+|---|---|---|---|---|---|---|---|---|
+| 64 | 6, 1, 4 | 2 | 4,215 × 5,278 | 24 × 29 (67, 84) | 42 | 6.0 % | 0 of 42 | `ex64_class.txt` |
+| 80 | 8, 0, 4 | 42 | 173,559 × 89,274 | 671 × 207 (2,197, 1,130) | 4,946 | 3.6 % | 0 of 4,946 | `ex80.txt` |
+| 100 | 10, 0, 5 | 52 | 34,175,844 × 17,583,389 | 6,000 × 6,000 (34,705, 68,557) | 447,056 | 1.24 % | 0 of 447,056 | `ex100.txt` |
+| 120 | 12, 0, 6 | 62 | 8,551,040,761 × 4,400,259,890 | 6,000 × 6,000 (51,641, 75,524) | 168,403 | 0.47 % | 0 of 168,403 | `ex120.txt` |
+
+Rectangles: b = 64: x₀ = 777472966656, step 64⁴, y₀ = 69,340; b = 80: x₀ = 1215624806400000, step 80⁴,
+y₀ = 20,219,447; b = 100: x₀ = 72111025510000000000, step 100⁵, y₀ = 4,920,401,638; b = 120:
+x₀ = 6408850993361989632000000, step 120⁶, y₀ = 1,466,016,621,663 (k = 0 in all four).
+
+The search for sublists in which *every* pair has (iii) found only small ones (2 × 2, 4 × 3, 3 × 7, 3 × 3):
+on these lists the share of forced-compatible pairs among pairs of alive entries is a few per cent, the model
+rate for disjoint digit sets. So the exhibit is: **Z = 0, and the tree join performs Q = 447,056 window tests on
+two lists of 6,000 entries at b = 100** (Q ≈ 0.012·|X′|·|Y′|: quadratic in the list length with a constant that
+depends on b only). The rectangle is far from exhausted by these sublists: at b = 100 the two residue classes
+hold about 59,700 alive prefixes and 15,500 alive suffixes at the scanned shares [J: extrapolated], and there
+are 99 × 8 admissible pairs of classes.
+
+**[J] Large b.** Measured above: alive shares 0.36 (prefixes) and 0.35 (suffixes) at b = 64, 0.31 and 0.18 at
+b = 80, 0.17 and 0.09 at b = 100, 0.12 and 0.08 at b = 120; among pairs of alive entries the share with disjoint
+digit sets was 6.0 %, 3.6 %, 1.24 %, 0.47 % (uniform-digit model (1 − 2s/b)^(2s): 8.3 %, 2.8 %, 1.15 %, 0.47 %). If, as in the model, these shares are e^(−cb) for large b (c ≈ 0.094 for
 4s distinct digits in all, of which about 0.047 for the disjointness alone), then on sublists X′, Y′ of alive
 entries of size M the tree join costs e^(−0.047b)·M² against the allowed C·b^k·(1 + M^(2−δ)): it fails as soon as
 M^δ ≥ C·b^k·e^(0.047b), and the family has room for M up to about b^(s/2−2). By pigeonhole on the at most 4^b

@@ -7,23 +7,32 @@ Nothing in this file has been refereed.*
 
 ## State and next step
 
-- **Result so far [C], not yet written up as a proof:** the hybrid bound B_k (exact tallies at depth J = 4 by
-  `W3/pt2/tally.c`, then only refereed per-level statements, evaluated exactly by `W3/pt2/hybrid.py`) satisfies
-  B_k ≤ T_1·P_k for every 5 ≤ k ≤ q at every one of the nine primes q = 13, 17, 19, 23, 29, 31, 37, 41, 43 (and at
-  q = 5, 7, 11); the exact T_k ≤ T_1·P_k for k ≤ 4 come from the same tallies. Largest ratio B_k/(T_1P_k) per
-  prime: 0.6546, 0.7115, 0.7270, 0.7606, 0.8069, 0.8148, 0.8426, 0.8598, 0.8611 (each at k = q). Per-k tables:
-  `W3/pt2/hybrid_<b>_4.txt`. All runs on ivory, each under a second (state at Thu Dec 24 05:40:01 AM UTC 2026).
-- The statements used beyond depth 4: MID Lemma P (a), (b) (children of an even node: at most 2·f of the parity
-  of its next digits; all children in one state), MID (1.1) (a prescribed parity of t halves), P1T Lemma 2 (unit
-  nodes), P1T Theorem C (classes m ≤ (j − 3)/2).
-- The unit-node lemma (Lemma V: types A and B, ch ≤ f_π + min(f₀, f₁), the twin rule for the next parity) has 0
-  violations per node at b = 10, 14, 22, 26, 34 (depth < 4).
-- **Next step:** (1) re-read the exact statements of P1T Lemma 2 and Theorem C against the use made of them;
-  (2) a value function for unit nodes from the twin rule (item 1), tested on the exact trees; (3) write the
-  proofs below for a referee; (4) the cost statement for direct exact counts.
+State at Thu Dec 24 05:46:24 AM UTC 2026 (`date -u` in the same call). Computed, proofs not yet written into this file:
+
+- **Hybrid bound [C]:** with exact tallies at depth J = 3 and also at J = 4 (`W3/pt2/tally.c`), then only refereed
+  per-level statements (MID Lemma P (a), (b); MID (1.1); P1T Lemma 2; P1T Theorem C), evaluated exactly by
+  `W3/pt2/hybrid.py`: B_k ≤ T_1·P_k for every J < k ≤ q at every prime 5 ≤ q ≤ 61, in particular at the nine primes
+  13 ≤ q ≤ 43; the exact T_k ≤ T_1·P_k for k ≤ J come from the same tallies. Largest B_k/(T_1P_k) at the nine
+  primes: J = 4: 0.6546 (q = 13) … 0.8611 (q = 43); J = 3: 0.9170 (q = 13) … 0.9448 (q = 41). All summary lines:
+  `W3/pt2/hybrid_summary.txt`; per-k tables `W3/pt2/hybrid_<b>_<J>.txt`. At J = 2 the bound fails at every prime.
+- **Unit nodes (item 1) [P to be written, C]:** Lemma V (types A, B; twins t, t + q; the twin rule for the next
+  parity at depth ≥ 2) gives a value function W_n(f₀, f₁, π) for unit nodes. Per node: 0 violations of
+  cnt ≤ W_n (and of cnt ≤ D_n for even nodes) on the exact trees of b = 10, 14, 22, 26, 34 (`W3/pt2/wtest.c`).
+  With W the hybrid closes already at J = 2 for 19 ≤ q ≤ 61 (fails at q = 13, 17 and q ≤ 11), and the accounting
+  (4.1) of MID with its unit term replaced by W closes at q = 17, …, 43 and fails only at q = 13 (least margin
+  −1.08 at k = 11; `W3/pt2/acc41.py`).
+- **Next step:** write the proofs (Lemma D, Proposition H, Lemma V, Lemma W) and the tables below; the cost
+  statement for direct exact counts; then the hand-back.
 - **Slip:** at the first run on ivory the load read 2.65 (above the 2.5 of IVORY-RULES) and the five instant runs
   were started in the same call all the same.
 
 ## Remote processes
 
-None started.
+- **M4 (`justin@mayalaran`), PID 6621** (the shell `sh run26.sh`, nice 19, detached with nohup; its child is one
+  `ptree 26 12 0 <r0>` at a time): the exact tree of b = 26 to depth 12 with the children of the depth-12 nodes
+  counted (so T_1, …, T_13 of b = 26), one residue r₀ after the other, in `~/claude/w3-pt/full26/`. Entry written
+  at Thu Dec 24 05:47:42 AM UTC 2026 (`date -u` in this call), about one minute after the start (the creation time
+  of `run26.log` there is the start time); busy count read in a call of its own just before: 1. Expected time
+  about 30 minutes (measured rate 7·10⁶ nodes per second on one residue to depth 8; about 1.3·10¹⁰ nodes [J]).
+  Resumable: a finished residue leaves `out_<r0>.txt` and `done_<r0>`; `sh run26.sh` started again skips these;
+  the file `ALLDONE` appears at the end. To stop it: kill PID 6621 and its one child `ptree`.

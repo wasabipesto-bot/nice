@@ -22,13 +22,33 @@ statement of the outside Lean package or of the outside paper, read by me, not c
   `Tariff`, `AuxSlopes`, `AuxDense`, `AuxSelection`, `AuxDistribution`, `AuxVertical`.
 - 2026-12-24 05:26 UTC (`date -u`): §2.1 to §2.5 written (family, bands, sieve, denominators, alphabet).
 - 2026-12-24 05:29 UTC (`date -u`): §2.6 to §2.10 written (low initialisation, p-scales, roots, sizes, net).
-- Next step: a text reachability scan of the regenerated layer from the archive, the paper's sections, then §3,
-  then §4 (the result: the exact list of what is missing).
+- 2026-12-24 05:47 UTC (`date -u`): §3 (Table D, the reach and import scans `n2/reach.py`, `n2/imports.py`), §4 (the
+  result), §0 and the checks by exhaustion (`n2/check.py`, end of §2.8) are written; the four consumers of
+  `legal_bands` left unread before are read (§2.2). The report is complete. Next step: none of mine; the hand-back.
 - Nothing of mine runs anywhere. No PID recorded. The M4 and eventeo were not used.
 
 ## 0. Result in brief
 
-(Filled in at the end; see §4.)
+- **The statement aimed at is not proved.** Result of the third deliverable: the exact list of what is missing
+  (§4.2), not a derivation.
+- **Table of kinds (§1).** The archive opens the family at 18 places and nowhere else [C]. Kinds: denominators
+  coprime to b (A1 to A4); the even split of the alphabet (A5); 2-adic root counts in the low initialisation (A6 to
+  A8); and "anything else": the three-band lemma (A9), the size of the sieve (A10), the block size of the net of
+  dual functions (A11), swap labels (A12, not needed for the pandigital target), `b = 2^s` handed to the
+  regenerated conjecture-3 layer (A13), trivial derivations (A14). Inside the regenerated layer `b = 2^s` is used
+  in eight ways (Table C).
+- **Odd replacements (§2), all [P], unrefereed.** Admissible odd prime powers: p = 3 only with a ≡ 2 (mod 4);
+  p = 5 with every a, and then b ≡ 0 (mod 5), a FOURTH band (len n² = 2L, len n³ = 3L) that the package's
+  three-band lemma does not have; primes ≡ 9, 13, 17 (mod 20) are bases themselves, so no scale strictly between 1
+  and b exists and the package's low initialisation (a scale q with q³ ∣ b) has no analogue: Lemma 2.7 replaces it
+  by a count by valuations. The alphabet sum (Lemma 2.6) and the net (Lemma 2.10) need no condition on b at all.
+- **The regenerated layer (§3).** 17 of its statements with `b = 2^s` are named from the archive (rows D1 to D6);
+  D1, D2 are replaced by lemmas here; for D3 and D5 the paper's text was read line by line by `Z3/READING-PAPER.md`;
+  for D4 (paper §2, rest of §4) and the bulk of D6 (paper §§10–15) nobody here has checked the text, and for odd p
+  there is no Lean. Which further statements are needed (D7 to D10) cannot be decided by reading text.
+- **Missing (§4.2):** M1 odd versions of D1 to D6 with checkable proofs; M2 the dependency closure; M3 all sizes
+  expressed through s = log₂ b; M4 the archive's 41 pass-through declarations re-read with p; M5 the constant;
+  M6 a referee for §2.
 
 ## 1. Every use of the family and of evenness in the package, sorted into kinds
 
@@ -613,3 +633,101 @@ to D6), the paper's text was verified line by line by our reading for D1, D2, D3
 steps of D6; it was NOT verified for D4 (the paper's §2 and the transfers of §4) and for the bulk of D6 (§§10–15).
 "For odd prime powers they rest on the written text alone" (`Z3/READING-PAPER.md` §3, last paragraph) [J of that
 reading, which I share].
+
+## 4. The result: no complete derivation; the exact list of what is missing
+
+**The statement aimed at** (there are c > 0 and B with #nice(b) ≥ c·M(b) for every admissible b = p^a, p odd,
+b ≥ B) **is NOT proved here.** What follows is (4.1) how far "the package's proof + the lemmas of §2" goes, (4.2)
+the exact list of what is missing, (4.3) what is proved here, (4.4) the weakest steps, (4.5) what was not covered.
+
+### 4.1 How far the replacement goes [J, resting on §1 [L, C] and §2 [P]]
+
+Let 𝒪 be the family of Lemma 2.1 (all admissible odd prime powers). In the archive the family is opened at 18
+places and nowhere else (§1.0 [C]); every other declaration passes `hf : b ∈ powTwoFamily`, `Even b`, `Dyadic` or
+`he : b = 2^s` on (Tables A, B). Leaf by leaf:
+
+| Leaf (Table A) | With 𝒪 in place of the family | Status |
+|---|---|---|
+| A1 to A4 denominators coprime to b | Lemma 2.5: "odd" becomes "coprime to p" in `fractions`, `reduced_mem`, `rep_mem`, `clear_dyadic` | [P] replacement written |
+| A5 the alphabet sum | Lemma 2.6: true for every b ≥ 2 with the package's own constant; no parity | [P] |
+| A6 to A8 low initialisation | Lemma 2.7: the count by valuations; the constant of `low_failures` doubles | [P]; two consumers change by the factor 2 ([J], §2.6) |
+| A9 bands | Lemma 2.2: three bands for p ≠ 5 as in the package; a fourth for p = 5; all 16 call sites of `legal_bands` checked for the fourth | [P] for the lemma; the 16 goals as I read them |
+| A10 size of the sieve | Lemmas 2.3, 2.4: the class of (b − 3)/2; |A_b| ≥ b^(L−2) | [P] |
+| A11 block size of the net | Lemma 2.10: a net for every integer b | [P] |
+| A12 swap labels | not needed: the pandigital target is `none`, whose cases in `extract`, `inventory_sum`, `inventory_weight` do not use `Even b` [L, read] | — |
+| A14 `Even b`, `2 ≤ b` derived from the family | `2 ≤ b` is trivial; `Even b` is consumed only at A5 (replaced) and at A12 (not needed) | — |
+| A13 `b = 2^s` handed to the regenerated layer | Table D | **missing: 4.2** |
+
+So every use of the family or of evenness that the archive itself makes has a written odd replacement, and the
+whole remaining dependence on the prime 2 is the regenerated conjecture-3 layer (Table D) and the size
+bookkeeping around it.
+
+### 4.2 The exact list of what is missing
+
+- **M1. An odd-p version of the statements D1 to D6 of the regenerated layer, with proofs a referee can check.**
+  The Lean layer has b = 2^s only. The paper states every admissible prime power. Per row: D1, D2 are replaced
+  outright by Lemma 2.7 and Lemma 2.8 (c). D3: the arithmetic leaf is Corollary 2.9′; the eight statements
+  `mode_energy` … `low_pair_bound` must be restated with p^e, p^κ and their proofs read (I read their statements
+  only); the paper's §3 and §4 (4) cover this and were read line by line by our reading. D5: only `b ≤ 2^s` is
+  used. **D4 (the paper's §2 and the transfers of §4) and the bulk of D6 (§§10–15, the dense estimate) have not
+  been checked line by line by anyone here for any p**; for b = 2^s they are covered by the Lean layer (if our
+  audit passes), for odd p by the paper's text alone.
+- **M2. Which further statements of the layer are needed (D7 to D10).** Undetermined by text (§3.1). Needs the
+  dependency closure of the archive's final theorem in the compiled environment. If D10 (`AuxInclusion`'s block
+  argument with a scale q, q⁶ ∣ b) is in the closure, it needs a new argument for b = p, p² … p⁵, as A6 did; none
+  is written.
+- **M3. Sizes (kind c1b).** Every threshold and scale expressed through s (`18 ≤ s`, `8192 ≤ s`, `120000 ≤ s`,
+  `24d ≤ s(L − d − 2)`, `priceAL s`, `energyLimitZ s`, `2^(s/3)`, `bandBlock s h`, `1000(2T + 10)² ≤ 2^⌊s/3⌋`,
+  `36 ≤ R` for R = 2^k, the final threshold `max (2^120000) (5K)`) must be re-derived with ⌊log₂ b⌋ or ⌈log₂ b⌉ and
+  real powers of b. I judged these to be sizes only (§2.9 [J]) from statements and samples; I did not re-derive
+  one of them. A place where such a quantity is used as an exact divisor or an exact power of b would be a new
+  leaf of kind c4; I found two (A6 to A8 and `AuxInclusion`) and cannot exclude a third inside proofs I did not
+  read.
+- **M4. The archive's own pass-through of `Dyadic` and `b = 2^s` (Table B, row A13: 41 declarations in
+  `Middle*`, `Upper*`, `Low*`, `AssembleCut`, `TierMass`).** I read the leaves and samples; I did not re-read every
+  body with p in place of 2. Lemma 2.8 gives the facts used at the places I read (`Dyadic.mul`, `.pow`, `.pos`,
+  `.dvd`, `.comparable`, `Retained.no_small`).
+- **M5. The constant.** With M1 to M4 closed the package's last step (`finite_bounds`: 11·M ≤ 25·observed) would
+  give c = 0.44 again, because the changed constants (the factor 2 of Lemma 2.7, √12 at p = 3) sit in error terms
+  and thresholds [J]. Not re-derived.
+- **M6. Refereeing.** Lemmas 2.1 to 2.10 are written for a referee and have not been read by one. The package
+  itself is [L] until `Z12/AUDIT-LEAN.md` has a verdict.
+
+What would close the list, in order of leverage [J]: (1) the dependency closure (settles M2, shrinks M1); (2) the
+same generalisation done in Lean, where `b = 2^s` becomes `b = p^a` with `p.Prime`, the leaves A1 to A11 are
+re-proved from the lemmas of §2, and the compiler finds every remaining c1b and c4 place (settles M1, M3, M4 at
+once; the paper's text then no longer carries anything); or, without Lean, (2′) a line-by-line reading of the
+paper's §2, §4 and §§10–15, which settles M1 only as far as a reading can.
+
+### 4.3 What is proved here [P]
+
+Lemmas 2.1 to 2.10 and Corollary 2.9′ of §2, each with its proof there: the admissible odd prime powers (2.1); the
+four bands (2.2); the digit-sum class (b − 3)/2 and |A_b| ≥ b^(L−2) (2.3, 2.4); denominators coprime to p (2.5);
+the alphabet sum for every b ≥ 2 (2.6); the low initialisation without a sub-digit scale (2.7); the arithmetic of
+p-scales (2.8); the roots of 2ux + 3vx² modulo p^t and the form of `active_count` (2.9, 2.9′); the net of dual
+functions for every b (2.10). Small-case checks [C] of 2.3, 2.6, 2.7, 2.9 are at the end of §2.8. No statement
+about the existence or the number of nice numbers is proved here.
+
+### 4.4 The weakest steps
+
+1. Table D rests on a text reading: which statements the archive needs below the 17 named ones is not known (M2).
+2. The judgement "sizes only" for kind c1b (M3) is from statements and samples, not from the proofs.
+3. "The package's argument carries over" is claimed for NO declaration here; where a row says "replaced by Lemma
+   2.x" the lemma is a statement of the same shape with its own proof, and the two consumers of `low_failures`
+   and the 16 consumers of `legal_bands` were checked by reading their Lean text, not by compiling.
+4. Among my own proofs the longest is Lemma 2.10; I re-read it once after writing (no error found), but its match
+   with the package's `Cover` is by my reading of `IntegralCover.lean`.
+
+### 4.5 Not covered
+
+- The proofs inside the regenerated layer (60,746 lines) were not read beyond the samples named in the State
+  section; the 235 hypotheses `_ = 2^_` there were sorted by statement, not by use.
+- Of the archive (452 files) I read the files named in the State section and the 18 leaves; `Middle*`, `Upper*`,
+  `Paired*`, `Strip*`, `Many*`, `Carry*`, `Bucket*`, `Progression*` were read only where a census line pointed.
+- The text censuses see named hypotheses and the listed patterns; a use of 2 through a numeral inside `decide`,
+  `norm_num` or `omega` (for instance `24 ≤ 2^5` in `Mid.dyadic`) is not listed unless a pattern caught it.
+- The swap targets (`swaps b`, the only targets for which the package needs `Even b`), the upper bound 41·M, and
+  the constant c were not studied.
+- p = 2 with 4 ∣ k (inadmissible) and composite odd bases are outside the assignment; nothing here applies to a
+  base that is not a prime power except Lemmas 2.2, 2.3, 2.4, 2.6, 2.10, which do not use the prime-power
+  hypothesis.

@@ -1,0 +1,8 @@
+manifest rows 942, distinct modules 942, OK 942, bad 0
+rows by log: {'build-all.log': 904, 'build-incr.log': 38}
+manifest sources not in ship11.list: []
+ivory-src11.sha256 entries 997: now differing 0, missing 0
+package .lean files 944 ; not in manifest:
+   int-tools/CheckInt8.lean
+   int-tools/CheckInt9.lean
+build-all.sh MODS 942 == manifest order: True

@@ -25,11 +25,15 @@
      `PUSH24/E/CHECK.md`, `LEANC/weyl-top/AUDIT.md`). Nothing found used more strongly than stated.
 - **05:39 UTC: `chain.py` done** (results in the section "Computations" below; outputs `W3/pa-ref/chain_out_ABC.txt`,
   `chain_out_D.txt`; three runs on ivory, 0.02 s, 4.7 s, 0.8 s, load 0.16-0.27 read first).
-- **RUNNING on the M4** (`~/claude/w3-paref/`, `nohup nice -n 19 python3 -I ac_test.py > ac_test_out.txt`): PID 6390,
-  started 05:41:38 UTC (2026-12-24, `date -u` of the starting call; busy count read before in its own call: 1).
-  Expected length under one minute; I come back once after writing `me_ref.py`.
-- **Next step:** (2) read `ac_test_out.txt`; (3) `me_ref.py` mechanism of Lemma ME; then the author's
-  `W3/pa/me_test.py`; then the full verdict table.
+- M4 run 1 (`ac_test.py`): PID 6390, started 05:41:38 UTC, ended by itself before 05:44:33 UTC (checked once); output
+  copied to `W3/pa-ref/ac_test_out.txt`. **Its rule returned FAIL; the rule, not the lemma, was at fault** (details in
+  section C2 below, to be written): the cost has no constant (phases with delta near 1 and Q = 2 "fail"), and
+  at X = 128, 256 sums with delta 0.1-0.25 are within a factor 3 of sqrt(X), where Dirichlet's theorem alone gives
+  the joint denominator. A second test with a rule fixed before its run: `ac_test2.py`.
+- **RUNNING on the M4** (`~/claude/w3-paref/`): PID 6523 (a `sh -c` that runs `ac_test2.py` and then `me_ref.py`, one
+  after the other, each `nice -n 19 python3 -I`, outputs `ac_test2_out.txt`, `me_ref_out.txt`), started 05:46:20 UTC
+  (2026-12-24; busy count read before in its own call: 1). Expected length about two minutes; I come back once.
+- **Next step:** read both outputs; write C2, C3; then read the author's `W3/pa/me_test.py`; then the verdict table.
 
 ## Verdicts (filled as the checks finish)
 

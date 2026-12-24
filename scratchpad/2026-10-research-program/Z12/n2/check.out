@@ -1,4 +1,4 @@
-Lemma 2.3: b = 5, 9, ..., 20001 (b = 1 mod 4): 4999 bases, failures 0
+Lemma 2.3: b = 5, 9, ..., 19997 (b = 1 mod 4): 4999 bases, failures 0
             b = 3 mod 4, b <= 399: bases with a solvable class 0 (expected 0)
 Lemma 2.6: max |S|/(cos(pi/20) b) on a grid of x in [1/(10b), 1/2], 64 bases: 1.000000 (<= 1 expected)
 Lemma 2.7: 344 cases (b = p^a, depth k, forbidden set F), max q*failures/(b^k*C(k,m)) = 0.6667 (<= 1 expected)

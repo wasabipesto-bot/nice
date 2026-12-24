@@ -27,7 +27,7 @@ def lemma_2_3():
         n += 1
         if (r * r + r ** 3 - b * (b - 1) // 2) % m != 0:
             bad += 1
-    print(f"Lemma 2.3: b = 5, 9, ..., 20001 (b = 1 mod 4): {n} bases, failures {bad}")
+    print(f"Lemma 2.3: b = 5, 9, ..., 19997 (b = 1 mod 4): {n} bases, failures {bad}")
     # b = 3 mod 4: no class at all (checked exhaustively for b <= 400)
     none = 0
     for b in range(7, 401, 4):
