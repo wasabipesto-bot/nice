@@ -1,0 +1,6 @@
+L24: b = 1 mod 4, b != 1 mod 5, 64 <= b <= 1200: 228 bases, 0 failures; smallest |A_b|/b^(L-2) = 5.3788 at b = 257
+L24: below 64 (hypothesis b >= 64 not met) bases where |A_b| < b^(L-2): [5]
+L25: (b) 185296 cases p in 3,5,7, d < 400: 0 failures; (c) 584 cases b = p^a <= 343: 0 failures; (d) 2946117 cases (b = p^a <= 343, k <= 2, H <= min(b^k,120), q <= H, |r| <= 25): 0 failures
+L26: 2461304 (b, x) points, 2 <= b <= 300 and 5 larger b, x in [1/(10b), 1/2] both signs: max |S|/(cos(pi/20) b) = 1.000000000 at b, x = (2, 0.05)
+L26: cos(pi/20) = 0.9876883 < 199/200 = 0.995
+END

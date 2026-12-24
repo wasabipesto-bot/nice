@@ -18,6 +18,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Recorder, 2026-12-24 10:19 UTC (round 111):** round 110 published (`d6542dc7`) and synced. TL.2 recorded: the weak tail law at b = 2q for every depth d ≤ b/16 at large bases (ln b ≥ 2,760); the range up to b/5, and with it any existence statement for bases 2q, stays open behind the count (B′).
 - **Recorder, 2026-12-24 11:15 UTC (round 112):** round 111 published (`c06bf492`) and synced. F12S.18 recorded: `c12_39` proved in Lean as a stand-alone theorem and audited (one inner design statement false as frozen, its corrected form proved; second kernel accepted); not integrated; the published package unchanged.
 - **Recorder, 2026-12-24 11:59 UTC (round 113):** round 112 published (`a6cd86ea`) and synced. TL.3 recorded: the weak tail law at b = 2q for every depth d ≤ 0.085·b at large bases (Theorem P), beyond the worst-case limit by counting parity-unbalanced nodes; the method stops near 0.09·b; b/5 and any existence statement for bases 2q stay open.
+- **Recorder, 2026-12-24 12:38 UTC (round 114):** round 113 published (`1f246baf`) and synced. TL.4 recorded (the exact one-step law of the tree at 2q, refereed; no new range; the sequential-measure route stops at (SPLIT)). Z12.5 recorded (ten replacement lemmas for odd prime powers refereed; existence there not proved).
 
 ## 2026-12-23, 04:00 UTC: conjecture 3 proved in Lean elsewhere, audited here
 

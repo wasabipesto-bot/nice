@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-24 11:59 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-24 12:38 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -287,11 +287,12 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   4 | k there is nothing to prove: I_b = ∅). The outside proof proves neither H1 nor (Δ-H1_K); H1 and the line below are untouched
   as statements and superseded as the route to existence on the family; EX.3 below stays the only statement of our record for odd
   prime powers, conditional on H1 there. *Open now (`Z12/CONSEQUENCES.md` §3):* odd admissible prime powers ("yes in writing, with
-  work; not in Lean without a new base layer", a judgement); admissible bases that are not prime powers ("not as it stands"; at b = 2q (q prime) the weak tail law is proved for every depth
-  d ≤ 0.085·b when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 3·q^(−1/6) for d ≤ b/16, TL.2; ≤ 4·q^(−0.0158) for d ≤ 0.085·b, TL.3); open: the range
+  work; not in Lean without a new base layer", a judgement; ten replacement lemmas are proved and refereed, Z12.5; missing: M1 to M5 of
+  `Z12/N2-ODD-PRIME-POWERS.md` §4.2 and the argument D10 with q⁶ | b, which has no odd replacement); admissible bases that are not prime powers ("not as it stands"; at b = 2q (q prime) the weak tail law is proved for every depth
+  d ≤ 0.085·b when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 3·q^(−1/6) for d ≤ b/16, TL.2; ≤ 4·q^(−0.0158) for d ≤ 0.085·b, TL.3; the exact one-step law of the tree: TL.4); open: the range
   0.085·b < d ≤ b/5, for example from the hypothesis (B‴) of `W3/TL-2Q-BP.md` §8.2, "#{v ∈ N_j : |u₀ − u₁| > q/50, or I_2(S(v)) > q^(0.7),
-  or I_3(S(v)) > q^(0.7)} ≤ q^(−3)·M_j for ⌊0.066·b⌋ − n < j ≤ 0.4q − n", or by any other route (by the report's judgement it needs a joint
-  control of square and cube letters); small b; the tail law in form (a)); an explicit threshold (also
+  or I_3(S(v)) > q^(0.7)} ≤ q^(−3)·M_j for ⌊0.066·b⌋ − n < j ≤ 0.4q − n", or by any other route (the sequential-measure route stops at the
+  inequality (SPLIT) of `W3/TL-2Q-JC.md` §5 and would reach 0.109·b at best with the crude overlap [J]); small b; the tail law in form (a)); an explicit threshold (also
   for Z12.4's rate); an explicit second nice number (none can be
   written down in the range the proof covers). What follows is our line as it stood. *Target:* a nice number in every large admissible prime-power
   base, at the model rate. *Checked (one prover, one independent referee; EX.3):* a conditional theorem: if H1 below

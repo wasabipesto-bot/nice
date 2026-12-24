@@ -1,0 +1,14 @@
+L22 bisection: 2 <= b <= 1200: 1199 bases, 959 with I_b non-empty, 0 failures []
+L22: b = 1 mod 5 with I_b non-empty: []; b != 1 mod 5 with I_b empty: [3]
+L22 brute force over all n < b^(b//5+1), 2 <= b <= 16: 0 failures
+L22: interval ratios are exact by construction (exponents L-1, L-2/3, L-1/2, L-1/3, L)
+Traceback (most recent call last):
+  File "/Users/justin/claude/z12-n2-ref/ref.py", line 561, in <module>
+    globals()[part]()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/justin/claude/z12-n2-ref/ref.py", line 179, in L24
+    ratio = Fraction(cnt, bound)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/fractions.py", line 299, in __new__
+    raise TypeError("both arguments should be "
+                    "Rational instances")
+TypeError: both arguments should be Rational instances

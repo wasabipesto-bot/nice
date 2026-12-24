@@ -1,0 +1,37 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "(none)",
+  "new": "Z12.5, TL.4 added above TL.3",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 289,
+  "old": "*Open now (`Z12/CONSEQUENCES.md` §3):* odd admissible prime powers (\"yes in writing, with\n  work; not in Lean without a new base layer\", a judgement);",
+  "new": "*Open now (`Z12/CONSEQUENCES.md` §3):* odd admissible prime powers (\"yes in writing, with\n  work; not in Lean without a new base layer\", a judgement; ten replacement lemmas are proved and refereed, Z12.5; missing: M1 to M5 of\n  `Z12/N2-ODD-PRIME-POWERS.md` §4.2 and the argument D10 with q⁶ | b, which has no odd replacement);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 292,
+  "old": "≤ 4·q^(−0.0158) for d ≤ 0.085·b, TL.3); open: the range",
+  "new": "≤ 4·q^(−0.0158) for d ≤ 0.085·b, TL.3; the exact one-step law of the tree: TL.4); open: the range",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 294,
+  "old": "or by any other route (by the report's judgement it needs a joint\n  control of square and cube letters);",
+  "new": "or by any other route (the sequential-measure route stops at the\n  inequality (SPLIT) of `W3/TL-2Q-JC.md` §5 and would reach 0.109·b at best with the crude overlap [J]);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 127,
+  "old": "## 2. Building a nice or nearly nice root instead of searching",
+  "new": "- [P/J] **The sequential measure for (P_par) at b = 2q (TL.4; nearest earlier item: the TL.3 item above).** It does not pay for the\n  distinctness of the letters, but the child weights are not constant and the new square letter is not uniform on its free set\n  (Proposition S, [P]); the count stops at the split of a node's children by the next forced square parity, the open inequality (SPLIT)\n  [J]. Three leads were wrong or unproved: the uniform new letter, the sets of square letters and of cube letters taken separately, and\n  the claim that the shift is not close to uniform. `W3/TL-2Q-JC.md` §§3–5.\n\n## 2. Building a nice or nearly nice root instead of searching",
+  "times": 1
+ }
+]

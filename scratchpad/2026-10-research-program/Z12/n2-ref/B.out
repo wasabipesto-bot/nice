@@ -1,0 +1,53 @@
+L27 b=3=(3^1) j=1 q=3: sub {'irregular': 2, 'irr_bound': 3, 'eq': 0, 'sqfib': 1, 'sq_bound': 2, 'cufib': 1, 'cu_bound': 3} ok=True; (k,F) cases 84; max q*bad/(b^k C) = 0.6667; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=5=(5^1) j=1 q=5: sub {'irregular': 3, 'irr_bound': 3, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 1, 'cu_bound': 3} ok=True; (k,F) cases 56; max q*bad/(b^k C) = 0.6667; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=7=(7^1) j=1 q=7: sub {'irregular': 3, 'irr_bound': 3, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 2, 'cu_bound': 3} ok=True; (k,F) cases 49; max q*bad/(b^k C) = 0.6667; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=9=(3^2) j=1 q=3: sub {'irregular': 6, 'irr_bound': 9, 'eq': 0, 'sqfib': 1, 'sq_bound': 2, 'cufib': 3, 'cu_bound': 3} ok=True; (k,F) cases 42; max q*bad/(b^k C) = 0.4444; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=11=(11^1) j=1 q=11: sub {'irregular': 3, 'irr_bound': 3, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 1, 'cu_bound': 3} ok=True; (k,F) cases 35; max q*bad/(b^k C) = 0.6667; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=13=(13^1) j=1 q=13: sub {'irregular': 3, 'irr_bound': 3, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 3, 'cu_bound': 3} ok=True; (k,F) cases 35; max q*bad/(b^k C) = 0.6667; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=17=(17^1) j=1 q=17: sub {'irregular': 3, 'irr_bound': 3, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 1, 'cu_bound': 3} ok=True; (k,F) cases 35; max q*bad/(b^k C) = 0.6667; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=19=(19^1) j=1 q=19: sub {'irregular': 3, 'irr_bound': 3, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 3, 'cu_bound': 3} ok=True; (k,F) cases 28; max q*bad/(b^k C) = 0.7222; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=23=(23^1) j=1 q=23: sub {'irregular': 3, 'irr_bound': 3, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 1, 'cu_bound': 3} ok=True; (k,F) cases 28; max q*bad/(b^k C) = 0.6667; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=25=(5^2) j=1 q=5: sub {'irregular': 15, 'irr_bound': 15, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 1, 'cu_bound': 3} ok=True; (k,F) cases 28; max q*bad/(b^k C) = 0.4000; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=27=(3^3) j=1 q=3: sub {'irregular': 18, 'irr_bound': 27, 'eq': 0, 'sqfib': 1, 'sq_bound': 2, 'cufib': 3, 'cu_bound': 3} ok=True; (k,F) cases 28; max q*bad/(b^k C) = 0.1481; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=29=(29^1) j=1 q=29: sub {'irregular': 3, 'irr_bound': 3, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 1, 'cu_bound': 3} ok=True; (k,F) cases 28; max q*bad/(b^k C) = 0.6667; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=37=(37^1) j=1 q=37: sub {'irregular': 3, 'irr_bound': 3, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 3, 'cu_bound': 3} ok=True; (k,F) cases 21; max q*bad/(b^k C) = 0.7778; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=49=(7^2) j=1 q=7: sub {'irregular': 21, 'irr_bound': 21, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 2, 'cu_bound': 3} ok=True; (k,F) cases 21; max q*bad/(b^k C) = 0.3810; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=81=(3^4) j=2 q=9: sub {'irregular': 18, 'irr_bound': 27, 'eq': 0, 'sqfib': 6, 'sq_bound': 6, 'cufib': 9, 'cu_bound': 27} ok=True; (k,F) cases 21; max q*bad/(b^k C) = 0.3704; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=121=(11^2) j=1 q=11: sub {'irregular': 33, 'irr_bound': 33, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 1, 'cu_bound': 3} ok=True; (k,F) cases 14; max q*bad/(b^k C) = 0.3636; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=125=(5^3) j=1 q=5: sub {'irregular': 75, 'irr_bound': 75, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 1, 'cu_bound': 3} ok=True; (k,F) cases 14; max q*bad/(b^k C) = 0.1300; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=169=(13^2) j=1 q=13: sub {'irregular': 39, 'irr_bound': 39, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 3, 'cu_bound': 3} ok=True; (k,F) cases 14; max q*bad/(b^k C) = 0.3590; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=243=(3^5) j=2 q=9: sub {'irregular': 54, 'irr_bound': 81, 'eq': 0, 'sqfib': 6, 'sq_bound': 6, 'cufib': 27, 'cu_bound': 27} ok=True; (k,F) cases 14; max q*bad/(b^k C) = 0.1687; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=289=(17^2) j=1 q=17: sub {'irregular': 51, 'irr_bound': 51, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 1, 'cu_bound': 3} ok=True; (k,F) cases 14; max q*bad/(b^k C) = 0.3529; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=343=(7^3) j=1 q=7: sub {'irregular': 147, 'irr_bound': 147, 'eq': 0, 'sqfib': 2, 'sq_bound': 2, 'cufib': 2, 'cu_bound': 3} ok=True; (k,F) cases 14; max q*bad/(b^k C) = 0.1276; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=625=(5^4) j=2 q=25: sub {'irregular': 75, 'irr_bound': 75, 'eq': 0, 'sqfib': 10, 'sq_bound': 10, 'cufib': 25, 'cu_bound': 75} ok=True; (k,F) cases 14; max q*bad/(b^k C) = 0.3467; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=729=(3^6) j=2 q=9: sub {'irregular': 162, 'irr_bound': 243, 'eq': 0, 'sqfib': 6, 'sq_bound': 6, 'cufib': 27, 'cu_bound': 27} ok=True; (k,F) cases 14; max q*bad/(b^k C) = 0.1265; violations 0; step-bound violations 0; fine-step violations 0
+L27 b=2187=(3^7) j=3 q=27: sub {'irregular': 162, 'irr_bound': 243, 'eq': 0, 'sqfib': 18, 'sq_bound': 18, 'cufib': 81, 'cu_bound': 243} ok=True; (k,F) cases 7; max q*bad/(b^k C) = 0.1674; violations 0; step-bound violations 0; fine-step violations 0
+L27 TOTAL: 24 bases, 658 (b,k,F) cases, 0 violations of the lemma, 0 of the one-more-digit bound, 0 of the gcd form, 0 bases failing a first-digit sub-claim; largest ratio 0.7778 at b = 37
+L27: C(k,m) <= 2 startCost(k,m) for 1<=k<200, 0<=m<400: 0 failures; C/startCost max = 1.9875
+L27: 2^floor(log2 b / 3) <= q for odd p < 200, b <= 1e60: 0 failures
+L28: (a) 144 cases 0 failures; (b) 937024 cases 0 failures; (c) 3257400 cases 0 failures; (d) 267624 cases 0 failures; (e) 29900 cases 0 failures; (f) 83964 cases 0 failures; (g) 742800 cases 0 failures; (h) 50000069 cases 0 failures (p in 2,3,5,7)
+L29 p^t = 3^1: max N over primitive (u,v) = 3, bound 6
+L29 p^t = 3^2: max N over primitive (u,v) = 6, bound 6
+L29 p^t = 3^3: max N over primitive (u,v) = 9, bound 18
+L29 p^t = 3^4: max N over primitive (u,v) = 18, bound 18
+L29 p^t = 3^5: max N over primitive (u,v) = 27, bound 54
+L29 p^t = 5^1: max N over primitive (u,v) = 2, bound 2
+L29 p^t = 5^2: max N over primitive (u,v) = 5, bound 10
+L29 p^t = 5^3: max N over primitive (u,v) = 10, bound 10
+L29 p^t = 7^1: max N over primitive (u,v) = 2, bound 2
+L29 p^t = 7^2: max N over primitive (u,v) = 7, bound 14
+L29 p^t = 11^1: max N over primitive (u,v) = 2, bound 2
+L29 p^t = 11^2: max N over primitive (u,v) = 11, bound 22
+L29 p^t = 13^1: max N over primitive (u,v) = 2, bound 2
+L29 p^t = 13^2: max N over primitive (u,v) = 13, bound 26
+L29 p^t = 17^1: max N over primitive (u,v) = 2, bound 2
+L29 p^t = 19^1: max N over primitive (u,v) = 2, bound 2
+L29 p^t = 23^1: max N over primitive (u,v) = 2, bound 2
+L29 p^t = 29^1: max N over primitive (u,v) = 2, bound 2
+L29 p^t = 31^1: max N over primitive (u,v) = 2, bound 2
+L29: 123248 primitive (u,v) over the moduli above: 0 failures; largest N/sqrt(12 p^t) = 0.5774
+L29': 457192 (p^e, kappa, u, v) cases with X^2 = K: 0 failures; with X^2 = p*K instead: 0 violations
+MUT L29 (p=3 with the p>=5 bound 2*3^floor(t/2)): 1514 violations in 59048 cases (must be > 0)
+L210 step 2: 1368 random instances, 3 <= b <= 60, 1 <= D <= 6: 0 failures (incl. no admissible greedy choice); largest l1/(2SC sqrt b) = 0.1029
+L210 step 1: 54 (b, omega0, x) cases, b in 3..6, j = 2: 0 failures
+END

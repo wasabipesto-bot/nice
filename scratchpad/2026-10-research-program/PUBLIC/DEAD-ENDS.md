@@ -124,6 +124,13 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   an exactly solvable urn: the exact formula for the distinctness of the letters given the parity pattern is false, by enumeration
   (§9.4). Theorem P stops near 0.09·b; b/5 needs, by the report's judgement, a joint control of square and cube letters.
 
+- [P/J] **The sequential measure for (P_par) at b = 2q (TL.4; nearest earlier item: the TL.3 item above).** It does not pay for the
+  distinctness of the letters, but the child weights are not constant and the new square letter is not uniform on its free set
+  (Proposition S, [P]); the count stops at the split of a node's children by the next forced square parity, the open inequality (SPLIT)
+  [J]. Two leads were wrong (the new letter uniform on its free set; the sets of square letters and of cube letters taken separately), and
+  a third, that the shift γ is close to uniform, is neither proved nor refuted (the report's refutation rests on a false reason, the
+  referee's D2). `W3/TL-2Q-JC.md` §§3–5.
+
 ## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
 
 | attempt | outcome | record |

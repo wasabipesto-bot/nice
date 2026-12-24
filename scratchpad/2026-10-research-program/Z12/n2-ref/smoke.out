@@ -1,0 +1,8 @@
+L21: odd primes < 5000, 1 <= a <= 60: 40080 pairs, 0 failures
+L21: odd prime p < 5000 admissible as a base <=> p = 5 or p mod 20 in {9,13,17}: 0 exceptions
+L23: b = 1 mod 4, 5 <= b <= 200001: 50000 bases, 0 failures
+L23: b = 3 mod 4, 3 <= b <= 2003: residues n mod b-1 meeting the class: 0 bases with one
+MUT L22 three-band variant: rejected at 40 bases in 2..200, first [5, 10, 15, 20, 25, 30, 35, 40] (must be > 0, all = 0 mod 5: True)
+MUT L27 cube fibre <= 2p^(2j-2): rejected at b in [13, 19, 9, 27, 243] (must be non-empty)
+MUT L23 r = (b-1)/2: rejected at 500 of 500 bases (must be > 0)
+END

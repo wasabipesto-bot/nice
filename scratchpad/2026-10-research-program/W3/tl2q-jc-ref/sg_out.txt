@@ -1,0 +1,10 @@
+b=10 K=6: counts {'S(a)': 3370, 'S(b)': 337, 'c(w) even': 141, 'MUT2 (G at i = 2)': 60, 'c(w) unit': 196, 'alpha=1 nodes': 131, 'even nodes with pi3!=pi2 and D_w>0': 29, 'S(d)': 3310, 'G (i>=3)': 3310, 'twins': 965}
+   failures {'MUT2 (G at i = 2)': 48, 'MUT1 (report §0 even-node count)': 29}
+b=14 K=5: counts {'S(a)': 45934, 'S(b)': 3281, 'c(w) even': 1655, 'MUT2 (G at i = 2)': 140, 'alpha=1 nodes': 889, 'c(w) unit': 1626, 'even nodes with pi3!=pi2 and D_w>0': 307, 'S(d)': 45794, 'G (i>=3)': 45794, 'twins': 11347}
+   failures {'MUT2 (G at i = 2)': 120, 'MUT1 (report §0 even-node count)': 307}
+b=22 K=4: counts {'S(a)': 98802, 'S(b)': 4491, 'c(w) even': 2141, 'MUT2 (G at i = 2)': 396, 'c(w) unit': 2350, 'alpha=1 nodes': 546, 'even nodes with pi3!=pi2 and D_w>0': 720, 'S(d)': 98406, 'G (i>=3)': 98406, 'twins': 25751}
+   failures {'MUT2 (G at i = 2)': 360, 'MUT1 (report §0 even-node count)': 720}
+b=26 K=4: counts {'S(a)': 234000, 'S(b)': 9000, 'c(w) even': 4415, 'MUT2 (G at i = 2)': 572, 'c(w) unit': 4585, 'alpha=1 nodes': 827, 'even nodes with pi3!=pi2 and D_w>0': 1620, 'S(d)': 233428, 'G (i>=3)': 233428, 'twins': 59462}
+   failures {'MUT2 (G at i = 2)': 528, 'MUT1 (report §0 even-node count)': 1620}
+b=34 K=4: counts {'S(a)': 803624, 'S(b)': 23636, 'c(w) even': 11551, 'MUT2 (G at i = 2)': 1020, 'c(w) unit': 12085, 'even nodes with pi3!=pi2 and D_w>0': 4549, 'alpha=1 nodes': 1507, 'S(d)': 802604, 'G (i>=3)': 802604, 'twins': 205190}
+   failures {'MUT2 (G at i = 2)': 960, 'MUT1 (report §0 even-node count)': 4549}
