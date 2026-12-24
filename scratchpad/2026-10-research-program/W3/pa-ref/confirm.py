@@ -197,3 +197,32 @@ for ds in ("0.05", "0.1", "0.15", "0.2", "0.21", "0.22", "0.23", "0.24", "0.25",
         ds, f(B0, 5), good, f(mp), atp, f(mc), atc, (t25 + "x") if t25 else "none on the scan",
         f(B0 * D(t25), 6) if t25 else "-", f((1 - 3 * delta) * B0 * D(t25) * LN2) if t25 else "-"))
 print("over all of these: (S4)(i)-(viii) hold: %s ; largest prime bound 1+%s eps ; largest composite bound 1+%s eps (the claim is 7)" % (allgood, f(allp), f(allc)))
+
+# (4) Proposition 5.1's second bound "<= 3 eps P_b(1_J) for b >= b_5(delta)": the value of
+#     [K F c_N^q T0 + 2 b^-4 + (q/R_b)(1 + 7 eps)]/eps on the same grid, and where it is first <= 3.
+def worst_p51(delta, B):
+    w = None; good = True
+    for q in qgrid(delta, B):
+        P = ch.params(delta, B, q)
+        v, parts = ch.bound_U4(P, False)
+        if not all(ch.S4(P).values()) or P["mus"] < P["eps"] / 3 or v is None:
+            good = False
+            continue
+        val = parts["calK"] * parts["FT0_over_eps"] + 2 * P["b"] ** -4 / P["eps"] + parts["q_over_Rb_over_eps"] * (1 + 7 * P["eps"])
+        w = val if w is None else max(w, val)
+    return good, w
+
+print("\n== (4) Proposition 5.1, second bound, in units of eps (the claim is 3), from log2 b0 = max(100, 24.1/delta) on")
+for ds in ("0.05", "0.1", "0.2", "0.25", "0.27", "0.28", "0.30", "0.32", "0.33", "0.333", "0.3333", "0.333333"):
+    delta = D(ds)
+    B0 = max(D(100), D("24.1") / delta)
+    g0, w0 = worst_p51(delta, B0)
+    t3 = None
+    for t in ("1", "1.1", "1.25", "1.5", "2", "3", "4", "6", "8", "12", "16", "24", "32", "48", "64", "100", "200", "400", "1000", "10000", "100000", "1000000"):
+        g, w = worst_p51(delta, B0 * D(t))
+        if g and w is not None and w <= 3:
+            t3 = t
+            break
+    print("delta=%s: at log2 b0 = %s: %s eps ; <= 3 eps first at %s (log2 b = %s, (1-3 delta) ln b = %s)" % (
+        ds, f(B0, 5), f(w0), (t3 + "x") if t3 else "none on the scan", f(B0 * D(t3), 6) if t3 else "-",
+        f((1 - 3 * delta) * B0 * D(t3) * LN2) if t3 else "-"))

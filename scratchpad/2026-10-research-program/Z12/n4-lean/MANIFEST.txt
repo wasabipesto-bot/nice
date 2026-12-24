@@ -1,0 +1,153 @@
+N4 Lean build: manifest
+Written 2026-12-24 06:35 UTC (date -u on ivory). Ours. Report: Z12/N4-EXTERIOR.md, section 8.
+
+1. SOURCES (sha256)
+On ivory, Z12/n4-lean/:
+1e0e914f389e4bc0acc92bf2ea4e7241e56397be7762d96bf44c75bf0eedf10e  N4/Check.lean
+14e51be723906815d586d388da4bc00f292ae14a92da79d899a9aa708aa20802  N4/ExteriorLimit.lean
+034897c623bdf2f216abcf4dceb732cbcf9ad408f424b6baad22e172d197071b  N4/ExteriorRate.lean
+0aa2382c57e56240e3cc4331adaa36dfde84e6d559fc1a016826f9d01f7d034e  N4/Final.lean
+04bccafe9cc280d3932ab6feabe9671bb9c30ccce56f85c2525b715f8c61e33e  N4/HighRate.lean
+c9d110cfe5e8c4c61aec4e3c67a6419c2b38c912c585071f5caacfbe01e8e042  N4/Main.lean
+28f0509cfb863febbaea8d9c42faa16e37e7b78dc1016f9ff3e35cbf592471be  N4/OfStrips.lean
+153b703396fa6505a9bec5e0875ea28ced96497b95a602d1236c2d3dec262380  N4/Rate.lean
+d3c9f65cef5c3487b2b21b33d7d11a6be48a616f52ff3004b4b4d4f2ec05aab9  N4/ReadyRate.lean
+71c71a6486d58d4aa0aca0bd5eb4c15141cc04afe35d814e05af0748ef630a1d  compile.sh
+On the build machine, ~/research/n4-lean/src/ (the nine modules) and ~/research/n4-lean/compile.sh:
+1e0e914f389e4bc0acc92bf2ea4e7241e56397be7762d96bf44c75bf0eedf10e  N4/Check.lean
+14e51be723906815d586d388da4bc00f292ae14a92da79d899a9aa708aa20802  N4/ExteriorLimit.lean
+034897c623bdf2f216abcf4dceb732cbcf9ad408f424b6baad22e172d197071b  N4/ExteriorRate.lean
+0aa2382c57e56240e3cc4331adaa36dfde84e6d559fc1a016826f9d01f7d034e  N4/Final.lean
+04bccafe9cc280d3932ab6feabe9671bb9c30ccce56f85c2525b715f8c61e33e  N4/HighRate.lean
+c9d110cfe5e8c4c61aec4e3c67a6419c2b38c912c585071f5caacfbe01e8e042  N4/Main.lean
+28f0509cfb863febbaea8d9c42faa16e37e7b78dc1016f9ff3e35cbf592471be  N4/OfStrips.lean
+153b703396fa6505a9bec5e0875ea28ced96497b95a602d1236c2d3dec262380  N4/Rate.lean
+d3c9f65cef5c3487b2b21b33d7d11a6be48a616f52ff3004b4b4d4f2ec05aab9  N4/ReadyRate.lean
+71c71a6486d58d4aa0aca0bd5eb4c15141cc04afe35d814e05af0748ef630a1d  compile.sh
+The two lists are identical (diff of the two lists: no difference).
+
+2. COMPILES (the last, successful compile of each module; one module per call of compile.sh under the lock
+~/research/pr-lean.lock; times UTC, 2026-12-24; the sha256 prefix recorded at queue time is the prefix of the
+source hash above for all nine)
+ReadyRate      lines  284  queued 2026-12-24T05:34:31Z pid 35910  EXIT 0 wall_s 7.4 peak_rss_MB 6636   olean_bytes 1464256
+HighRate       lines  333  queued 2026-12-24T05:42:53Z pid 38861  EXIT 0 wall_s 7.8 peak_rss_MB 6640   olean_bytes 2091584
+ExteriorRate   lines  234  queued 2026-12-24T05:48:55Z pid 41815  EXIT 0 wall_s 6.2 peak_rss_MB 6608   olean_bytes 1079488
+ExteriorLimit  lines  116  queued 2026-12-24T06:05:35Z pid 47939  EXIT 0 wall_s 5.5 peak_rss_MB 6580   olean_bytes 371424
+Main           lines   72  queued 2026-12-24T06:06:36Z pid 48391  EXIT 0 wall_s 4.5 peak_rss_MB 6587   olean_bytes 50336
+Rate           lines  202  queued 2026-12-24T06:08:05Z pid 49032  EXIT 0 wall_s 6.8 peak_rss_MB 6627   olean_bytes 632808
+OfStrips       lines  100  queued 2026-12-24T06:11:20Z pid 50228  EXIT 0 wall_s 4.5 peak_rss_MB 6750   olean_bytes 43656
+Final          lines   47  queued 2026-12-24T06:28:15Z pid 54241  EXIT 0 wall_s 5.0 peak_rss_MB 6738   olean_bytes 25024
+Check          lines   97  queued 2026-12-24T06:30:14Z pid 54440  EXIT 0 wall_s 5.9 peak_rss_MB 6728   olean_bytes 3784
+
+axiom lines of logs/N4/Check.log:
+'N4.ready_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.bad_heads_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.head_band_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.high_law_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.exterior_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.etaR_pow_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.exterior_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.three_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.main_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.uniform_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.exterior_rate_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.token_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.count_rate_of_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.actual_many_of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.conj1_and_ratio_of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.uniform_count_of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.count_rate_of_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.actual_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.conj1_and_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.uniform_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N4.count_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+3. TOOLCHAIN AND LIBRARIES
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release).
+LEAN_PATH = the auditor's ~/research/nice1-audit/leanpath.txt (Mathlib and its dependencies under
+~/research/leanc/digitsum-crude/.lake/packages/; Mathlib checkout there at commit
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842) : ~/research/nice1-audit/build (the package's compiled modules, read
+only) : ~/research/n4-lean/build (mine).
+Auditor's files as read at 06:34 UTC (sha256): order.txt d2c4b7715f5d1f46c7a19d708c03749f202185d084aa603fc597c10ba1882763;
+tree-sha256.txt 35b1940d2036a5d88e551cbe45c5c4436169adb3f77f0cac0526a73e6e1213fd;
+gen-sha256.txt 6d395231f921bcaa3ec052db71a6f8f08c59bbc8f82ec5a6d3b035d76e5fe026.
+
+4. PACKAGE MODULES IMPORTED DIRECTLY (module: imported by)
+  Bands: N4.ExteriorLimit, N4.Main
+  Joined: N4.Final
+  LowBand: N4.ReadyRate
+  LowComplete: N4.HighRate
+  PairedChoice: N4.OfStrips
+  Ratio: N4.Main
+  TwoProducts: N4.Main
+  TwoWindows: N4.OfStrips
+
+5. PACKAGE MODULES NEEDED TRANSITIVELY (names only)
+transitive closure inside the package: 489 modules (450 read in the package folder, 39 in the regenerated folder)
+not found as text (neither folder): none
+outside libraries reached: Mathlib
+auditor's order: 498 modules; closure modules absent from it: none
+Computed from import lines as text (Z12/n4/closure.py, output Z12/n4/closure.out; no Lean run). The list:
+AllRows AssembleCut Assembly AuxAvoidance AuxCarries AuxCentered AuxComparison AuxCube AuxDense AuxDistribution 
+AuxEntropy AuxFourCorners AuxGuardPhases AuxInclusion AuxIntercept AuxIteration AuxLegalDense AuxLinearWords 
+AuxMiddle AuxNice3 AuxParameters AuxReserved AuxSelection AuxShear AuxShiftLaws AuxSlopes AuxSpatial 
+AuxSpectrum AuxSquare AuxUntwisted AuxVertical AuxWeyl AuxWindowRemoval AuxWindows Bands BlockPairs BlockSeries 
+BridgeConclusion BridgeIdentity BridgeInput BridgeNormalize BridgeWeights BucketClose BucketColumn BucketDrift 
+BucketExact BucketFour BucketFreeze BucketGrid BucketGroup BucketKernel BucketLift BucketMoment BucketReduction 
+BucketRow BucketSquare BucketToll BucketTotal BucketTranslate CarryApprox CarryBoundary CarryBoxes CarryCauchy 
+CarryCell CarryChildren CarryContraction CarryDegree CarryDiff CarryFar CarryGap CarryGrid CarryInverse 
+CarryJump CarryMean CarryMixed CarryParseval CarryPhase CarryRigid CarryRows CarryRun CarryScale CarryStep 
+CarryTriple CarryTwist CarryUniform CarryWord ChooseBlocks ClearDyadic Compatibility Completion Consequences 
+Contour CutTransform Decode Depth Diagonal Dual Elimination Energy Estimate Exterior FiniteBound FloorRow 
+Floors FrequencySum GramDual GridGram GridRestore GroupRows GuardScales InnerMass IntegralApprox IntegralBound 
+IntegralCharacter IntegralCircle IntegralCompress IntegralConclusion IntegralCover IntegralDetector 
+IntegralEntropy IntegralExtract IntegralFourier IntegralFunctional IntegralJoint IntegralMatrix IntegralNet 
+IntegralPotential IntegralProducts IntegralRound IntegralShift IntegralSparse IntegralU2 Interval Joined Joint 
+JointHeight LargeSieve LargeSievePair Levels LowArithmetic LowBag LowBand LowCoeff LowComplete LowCurve 
+LowExterior LowFourier LowHead LowHeadInit LowInit LowMix LowShift LowSieve LowStart LowTokens LowTransfer 
+ManyAddresses ManyAngles ManyApprox ManyBudgets ManyCombined ManyConclusion ManyCorners ManyCorrelation 
+ManyCost ManyCover ManyCubic ManyCut ManyDefect ManyDensity ManyDirections ManyDiscard ManyElim ManyEndpoint 
+ManyExceptional ManyExtrapolate ManyFiber ManyFour ManyFreeze ManyGrid ManyGroup ManyHeight ManyHits 
+ManyInverse ManyLayer ManyLeading ManyLinear ManyLocalized ManyModes ManyMoment ManyPacket ManyPaired 
+ManyParticle ManyPartition ManyPath ManyPathDetect ManyPathLaw ManyPerturb ManyPhase ManyPhaseBox ManyPicks 
+ManyPolynomial ManyRate ManyRegion ManyRetain ManyRoots ManyRoute ManyScalar ManyScalarProduct ManyScaled 
+ManyScales ManyScaling ManySignal ManySingle ManySmooth ManyStrip ManyStripEdges ManyStripGap ManyStripLength 
+ManyStripParticle ManyStripPick ManyStripPlan ManyStripRates ManyStripRoom ManyStripScale ManyStripSmooth 
+ManyStripTotal ManyStripValid ManyTail ManyTight ManyTransfer ManyWeyl ManyWindows ManyX MiddleBand 
+MiddleBudget MiddleDirect MiddleEnergy MiddleEstimate MiddleFar MiddleGate MiddlePositions MiddlePrior 
+MiddleRate MiddleSelected MiddleUniform MiddleWord MixBoth MixConstants MixingRange MixingTheorem 
+NicenessConjectures.Basic NicenessConjectures.Lemmas NicenessConjectures.Machine NicenessConjectures.Statements 
+OneProduct OneRemaining OnlyStrips PairedCancel PairedCell PairedChoice PairedFirst PairedFourth PairedFreeze 
+PairedLayoutBands PairedLayoutBound PairedLayoutBudget PairedLayoutChoice PairedLayoutCover PairedLayoutF 
+PairedLayoutFinal PairedLayoutFull PairedLayoutGood PairedLayoutIdentity PairedLayoutInput PairedLayoutPacket 
+PairedLayoutRows PairedLayoutScale PairedLayoutValid PairedLayoutWeighted PairedNormalize PairedNumbers 
+PairedRates PairedSecond PairedSlopeArc PairedSlopeCancel PairedSlopeDetect PairedSlopeFamily PairedSlopeLaws 
+PairedSlopeOffset PairedSlopeOrbit PairedSlopeScale PairedSlopeSquare PairedSlopeTests Particle ParticleActual 
+ParticleAggregate ParticleCopies ParticleCubic ParticleEdge ParticleEdges ParticleError ParticleExpand 
+ParticleGap ParticleLift ParticleMass ParticleMean ParticleMode ParticlePath ParticlePrice ParticleProduct 
+ParticleShift ParticleTotal PermActual PermAlphabet PermAverage PermBands PermCode PermCollision PermDense 
+PermExterior PermFar PermGroups PermInside PermMany PermMasks PermMass PermProjection PermReplace PermReserve 
+PermScale PermSparse PermSplice PermTokens PhaseEscape Pinning Pivot Progression ProgressionAggregate 
+ProgressionAlign ProgressionAllowance ProgressionAverage ProgressionBias ProgressionComplex ProgressionCouple 
+ProgressionEdge ProgressionEdges ProgressionFixed ProgressionGrid ProgressionLaw ProgressionLocal 
+ProgressionMain ProgressionMass ProgressionMode ProgressionOuter ProgressionPacket ProgressionPaired 
+ProgressionPoint ProgressionPower ProgressionRate ProgressionRow ProgressionShift ProgressionSparse 
+ProgressionStage ProgressionStep ProgressionTag ProgressionTail ProgressionWindow RAMBound Ratio Removal Row 
+Separation SeparationPair Shift Sieve SignedBlocks SparseAll SparseCut SparsePrice SparseSeries StripApprox 
+StripBlock StripCost StripEdges StripFixed StripFreeze StripLayoutBands StripMean StripPieces StripPower 
+StripRegion StripSingle StripSlopeDetect StripSlopeGap StripTarget StripTaylor Strips Tariff TariffBase TierAll 
+TierInverse TierMass TierPrice TierSum TokenKernel TwoProducts TwoWindows UpperActual UpperArc UpperAverage 
+UpperBand UpperBoundary UpperCoefficient UpperCompare UpperComplete UpperCost UpperDerivative UpperDigit 
+UpperFees UpperFinal UpperFit UpperFour UpperGround UpperLayoutBlocks UpperLayoutBudget UpperLayoutCanonical 
+UpperLayoutChoice UpperLayoutCopy UpperLayoutFour UpperLayoutGrowth UpperLayoutMoment UpperLayoutPacket 
+UpperLayoutPlenty UpperLayoutRate UpperLayoutScale UpperLayoutValid UpperMass UpperNormalize UpperPair 
+UpperRetained UpperRoom UpperScale UpperSlopeArc UpperSlopeAux UpperSlopeComplete UpperSlopeDelta 
+UpperSlopeDetect UpperSlopeDiscard UpperSlopeEnergy UpperSlopeFamily UpperSlopeGap UpperSlopeInput 
+UpperSlopeIntegrate UpperSlopeLinear UpperSlopeMass UpperSlopeMean UpperSlopePair UpperSlopePairs 
+UpperSlopePool UpperSlopePowers UpperSlopeReady UpperSlopeScale UpperSlopeSelect UpperSlopeSize UpperSlopeTests 
+UpperTarget UpperTargetRim UpperTaylor UpperWave UpperWindow WeightedRows WeylCorrelation WeylDifference 
+WeylHeight WeylLarge WeylLinear WeylMasked WeylMasks WeylQuadratic WeylRecurrence WeylShift WeylSieve 
+WeylVariation WindowChoices WindowRate WindowWidth WordCut Words
+
+6. MODULES OF THE AUDITOR'S ORDER NOT NEEDED BY THE N4 MODULES
+Exact Binary Costs CubeAxes Audit SievePos Corollaries AuditR3 AuditR3Cor

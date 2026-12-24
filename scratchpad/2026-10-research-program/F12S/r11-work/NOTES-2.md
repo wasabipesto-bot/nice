@@ -2,6 +2,10 @@
 
 ## State and next step
 
-- 06:34 UTC: started. L0 in progress: hashes of `R11Defs.lean` checked equal on ivory (sketch) and eventeo
+- L0 DONE 06:36 UTC. Next: L1 (Z2, `R11Z2Val`).
+
+## L0 (`R11Defs`): DONE
+
+- 06:34 UTC: hashes of `R11Defs.lean` checked equal on ivory (sketch) and eventeo
   (`~/research/f12s-r6/src/R11Defs.lean`) to `design11-work/sha-ivory.txt` (4063bf93…8792d). Copied to
-  `r11-work/src/R11Defs.lean`. Next: compile it once more on eventeo, then L1.
+  `r11-work/src/R11Defs.lean`. Compiled once more on eventeo: START 06:36:16, EXIT 0, wall 5.0 s, peak 6,517 MB.
