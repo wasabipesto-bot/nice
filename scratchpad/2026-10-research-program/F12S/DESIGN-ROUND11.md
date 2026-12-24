@@ -8,17 +8,165 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/` on 
 
 ## State and next step
 
-(Current state only, written 2026-12-24 05:49 UTC. The dated entries made while the design was written are in
+(Current state only, written @@NOW@@ UTC. The dated entries made while the design was written are in
 `F12S/design11-work/STATE-HISTORY.txt`.)
 
-**The design is complete.** The text was read in full, 26 statements are frozen and compiled as
-a sketch (all six files exit 0 after the last change), the final theorem and the assembly leg are derived from
-them in Lean, the tests and the consumer check are done, the legs are laid out for seven builders, the builders'
-brief is written (`F12S/BRIEF-LEG11.md`), and the `sorry`-carrying sketch files are removed from eventeo's shared
-directory (`R11Defs` stays there, compiled). Nothing of the designer's runs on ivory or on eventeo. No builder has
-started. **Next step (the director's):** issue `BRIEF-LEG11.md` to builders A to G with the leg table of Part 4;
-builder A's first action is leg L0. Round 12 (`F12S/DESIGN-ROUND12.md`, another designer's) does not depend on
-this round; its builders may import the DONE modules of Y1, Y2, M1 and M2, so those names must not change.
+**The design is complete and amended once (Amendment 1, next section) after the independent reading audit
+`F12S/r11-work/AUDIT-R11.md`, whose verdict was "build after these repairs".** The repairs are made in this file
+and in `F12S/BRIEF-LEG11.md`: a new leg L15b for `odd_ends8`, DONE defined as the frozen statement verbatim, and
+two first actions that test the weakest chain within 45 minutes. No frozen statement, no definition and no sketch
+file changed, and nothing was recompiled. 26 statements are frozen; 28 legs (L0 to L26 and L15b) come before the
+integration. `R11Defs` is compiled in eventeo's shared directory; the `sorry`-carrying sketch files are not there.
+Nothing of the designer's runs on ivory or on eventeo. No builder has started. **Next step (the director's):**
+issue `BRIEF-LEG11.md` with the assignment of Amendment 1, A.4 (seven builders A to G, or four builders 1 to 4).
+Round 12 (`F12S/DESIGN-ROUND12.md`, another designer's) does not depend on this round; its builders may import
+the DONE modules of Y1, Y2, M1 and M2, so those names must not change.
+
+## Amendment 1 (2026-12-24, @@NOW@@ UTC): the leg table and the brief repaired after the reading audit `r11-work/AUDIT-R11.md`
+
+The independent auditor read the design, the sketch and the brief (phase 1, evidence `F12S/audit16-work/`); the
+audit was read here in full. It found **no frozen statement false, stronger than its text or weaker than its
+consumer**, wrote out each of the four route deviations of Part 2.3 as a proof, and recomputed every chain of Part
+3.3 with its own script. It found three defects, all in the leg table and the builders' brief (D1 to D3), and
+gave three notes (N1 to N3). All six are accepted and repaired. **No frozen statement, no definition and no
+sketch file is changed** (the six sha256 values of `design11-work/sha-ivory.txt` stand) **and nothing was
+recompiled**: the sketch never had the cycle, because in `R11Eight.lean` `odd_ends8` already stands after O1 to O3
+and before E6. The cycle was in the leg that owned it. The rest of this file is rewritten where a repair touches
+it, so every part below is the amended design.
+
+### A.1 What changed, and where
+
+| audit | defect | repair | changed places |
+|---|---|---|---|
+| D1 | `odd_ends8` sat in L26's file, L20 and L25 need it, L26 imports L25: a cycle | new leg L15b (`R11OddEnds`, builder C) | design: Answer in short, Parts 2.2, 3.2, 4; brief: "What it is", rule 3, leg notes |
+| D2 | DONE was not "the frozen statement verbatim" | the auditor's definition | brief: rules 5, 6, 7 |
+| D3 | the kill criterion tested the weakest chain last | two first actions of 45 minutes; limits at twice the estimate | design: Parts 4, 5; brief: rule 12, leg notes |
+| N1 | EB's step `< .196` fails with round 10's 1.29 | O3 is proved as one chain | design: Parts 2.3, 3.3; brief: note L15 |
+| N2 | the critical path left out the odd chain | with D1 | design: Part 4 |
+| N3 | "171" is a minimum over `P` | said so | design: Part 3.3 |
+| the director | a start with fewer than seven builders | A.3, A.4 | design: Answer in short, Part 4; brief: head |
+| the designer | C2 moves from builder F to G | A.4 | design: Parts 2.2, 4, 5 |
+
+- **D1.** Leg **L15b**: builder C, after L13, L14 and L15; file `R11OddEnds`; imports `R11O1Class`, `R11O2CaseI`,
+  `R11O3CaseII`; content: `odd_ends8` with the statement and the proof of `sketch/round11/R11Eight.lean`, lines 38
+  to 46, verbatim. L20 (E6) and L25 (F1) import `R11OddEnds`. L26 proves F2 and F3 only. So E6, F1 and then F2 wait
+  for O1 to O3; until those are DONE, L20, L25 and L26 are written against the frozen types as hypotheses (brief
+  rule 6) and discharged at the end. This is the auditor's repair as stated. I see no better one: an `OddEnds8 P`
+  hypothesis on E6 and F1 would also break the cycle, but it changes two audited frozen statements for no gain.
+- **D2.** The brief's rule 6 now carries the auditor's text: the frozen name and the frozen statement token for
+  token, checked by an `example` in the leg's `R11Check<Leg>` file; exit 0; axioms within `propext`,
+  `Classical.choice`, `Quot.sound`; no `sorry`, no forbidden word; the olean exists; the notes say DONE. A leg
+  that proves only a primed statement is NOT DONE and hands back.
+- **D3.** A.2 below, and Part 4's kill criterion.
+- **Other auditor's remarks that need no change:** the nine arithmetic goals of `R11Skel` are all true (each
+  checked); C3 holds for every odd `ys`; E5's `J` side has zero slack against `e2_cube_inj` but is exact.
+- **One difference of wording with the director's summary of D3** (not with the audit). The summary asks
+  `l23_row22` for "main term over error at least 1.022". The lemma is set as the closure itself, main term >
+  error bound, as the auditor's repair has it. `1.022` is a floating-point value at the worst point; the text's
+  own rational chain gives `.98733 > .97029` (a ratio of 1.0176), and a lemma that had to reach 1.022 in exact
+  rationals could fail for no reason of the route.
+
+### A.2 The two first actions (D3)
+
+Both are closed inequalities with no import from another leg. They decide whether the weakest chain can close.
+
+- **L8's first action, `l8_majorant`:** `3/2 + C(16, 8)/4⁸ < 1698/1000` in ℚ (the value is `1.696381`): the mean
+  of the majorant of the perturbed weight in C1m; `.849` is half of `1.698`.
+- **L23's first action, `l23_row22`:** for every `P ≥ 2,000,000` and every cube run `Ec ≥ E8 P`, with `N = 2P`,
+  `d = min(5·Ec, 4P)/5` (so every run from `E8 P` to `Etop P` and beyond is covered), `J = V = 700` and ONE
+  choice of `H`, `S`, `R` (the design's is `H = 4⌊(375P/10000)/4⌋`, `S = ⌊.7998P − d/2⌋`, `R = ⌊d/2 − .1501P⌋`; a
+  builder who chooses others states them), both of:
+  - (a) the arc holds the `2R − 1` residues: `N·(1 − span) − 8 − (2R − 1) ≥ 0`, with `span` as in
+    `design11-work/consumer_check.py`, function `s7_count` (measured room: 382 residues at `P = 2·10⁶`);
+  - (b) `(7/8)·(H²/N)·(S²R²/N − R·N²/(3.14²·V²) − S·N²/(3.14²·J²)) > (849/1000)·√P·H·S·R`: C1's main term with
+    C2's lower bound exceeds C1's error bound (measured ratio `1.02209` at `Ec = E8 P`, `P = 2·10⁶`, and `1.616`
+    at `P = 5·10⁶`; the auditor's script agrees).
+
+  (a) is the designer's addition to the auditor's (b): (b) alone can be met by an `R` too large for the arc, so
+  both are proved for the same `H`, `S`, `R`.
+- **If either is not compiled within 45 minutes of its builder's start, that builder stops and hands back the
+  numbers**, and the director decides about the round.
+
+### A.3 Legs that can start first and alone
+
+- **L0** needs nothing: `R11Defs` is compiled in the shared directory already; whoever starts first checks its
+  hash and compiles it once more (5 minutes).
+- **Thirteen legs depend on no other leg of the round** (only on `R11Defs`, rounds 8 and 10 and the package):
+  L1 (Z2), L2 (W1), L3 (Y1), L4 (Y2), L5 (M1), L6 (M1b), L8 (C1m), L10 (C2), L11 (C3), L12 (E5), L16 (E1),
+  L18 (E3), L22 (A1). The two first actions of A.2 depend on nothing either.
+- **Four more need only L2 (W1):** L13 (O1), L14 (O2), L15 (O3), L17 (E2).
+- **The rest:** L7 after L5; L9 after L8; L19 after L16, L17, L18; L15b after L13, L14, L15; L20 after L15b, L19,
+  L12; L21 after L3, L4, L6, L7; L23 after L9, L10, L11; L24 after L11; L25 after L20, L15b, L1; L26 after L7,
+  L17, L19, L21, L22, L23, L24, L25.
+- **A director who starts with one or two builders** gives them, in this order: the two first actions; L8, then
+  L9 (the weakest chain); L2 (it feeds four legs); then any independent leg. The longest chain of dependencies is
+  L8 → L9 → L23 → L26: 320 minutes by the estimates if every leg waited for its imports.
+
+### A.4 The assignment to seven and to four builders
+
+One table, two columns. The minutes are the estimates of Part 4.
+
+| leg | proves | min | seven | four |
+|---|---|---:|:---:|:---:|
+| L0 | `R11Defs` | 5 | A | 2 |
+| L1 | Z2 | 15 | A | 2 |
+| L2 | W1 | 40 | A | 1 |
+| L3 | Y1 | 40 | B | 3 |
+| L4 | Y2 | 50 | C | 3 |
+| L5 | M1 | 45 | D | 3 |
+| L6 | M1b | 30 | D | 3 |
+| L7 | M2 | 60 | D | 3 |
+| L8 | C1m | 60 | F | 4 |
+| L9 | C1 | 90 | F | 4 |
+| L10 | C2 | 45 | G | 4 |
+| L11 | C3 | 45 | G | 4 |
+| L12 | E5 | 50 | B | 2 |
+| L13 | O1 | 60 | C | 1 |
+| L14 | O2 | 150 | E | 1 |
+| L15 | O3 | 90 | C | 1 |
+| L15b | `odd_ends8` | 5 | C | 1 |
+| L16 | E1 | 35 | B | 2 |
+| L17 | E2 | 80 | A | 2 |
+| L18 | E3 | 35 | F | 1 |
+| L19 | E4 | 20 | A | 2 |
+| L20 | E6 | 15 | A | 2 |
+| L21 | M3 | 50 | B | 3 |
+| L22 | A1 | 90 | D | 3 |
+| L23 | C4 | 120 | G | 4 |
+| L24 | C5 | 80 | E | 2 |
+| L25 | F1 | 25 | A | 2 |
+| L26 | F2, F3 | 50 | B | 2 |
+
+**Seven builders, each in this order:**
+- A: L0, L2, L1, L17, L19, L20, L25 (200 min, 1,908 lines)
+- B: L3, L12, L16, L21, L26 (225 min, 2,050 lines)
+- C: L13, L15, L15b, L4 (205 min, 2,310 lines)
+- D: L5, L6, L7, L22 (225 min, 2,000 lines)
+- E: L14, L24 (230 min, 2,700 lines)
+- F: `l8_majorant`, L8, L9, L18 (185 min, 1,400 lines)
+- G: `l23_row22`, L11, L10, L23 (210 min, 1,900 lines), then the integration L27
+
+**Four builders, each in this order:**
+- 1 (odd digits): L2, L18, L13, L15, L14, L15b (380 min, 4,460 lines)
+- 2 (ends, special digits, shape, assembly): L0, L1, L16, L17, L12, L19, L24, L20, L25, L26 (375 min, 3,508 lines)
+- 3 (middle and pair algebra): L5, L6, L7, L3, L4, L21, L22 (365 min, 3,350 lines)
+- 4 (count): `l8_majorant`, `l23_row22`, L8, L9, L11, L10, L23 (360 min, 2,950 lines), then the integration L27
+
+**What the schedule gives** (`design11-work/sched.py`, output `sched.out`; it assumes that every estimate holds
+and that the lock costs nothing, so it compares assignments and is not a forecast):
+
+| builders | the field with no hypothesis (M3), builders working against hypotheses (rule 6) | if every leg waited for its imports |
+|---|---|---|
+| seven | 235 min (3.9 h) | 350 min (5.8 h) |
+| four | 395 min (6.6 h) | 470 min (7.8 h) |
+
+- **Why these.** The total is 1,480 builder-minutes (24.7 hours), so seven builders cannot finish before 211
+  minutes and four not before 370. Each chain of dependencies stays inside one builder where it can: the odd
+  digits, the ends, the middle, the count.
+- **One change to the seven-builder table of the first design:** C2 `overlap9` (L10) moves from F to G. C4 then
+  waits for one foreign leg only (C1), F keeps the Fourier count (C1m, C1) with E3, and the loads are closer
+  (F 185, G 210 minutes; before: 230 and 165). The schedule gains 5 minutes with rule 6 and 50 without.
+- **Between four and seven builders:** split builder 1 first (O2 alone is 150 minutes), then builder 2.
 
 ## The answer in short
 
@@ -29,9 +177,11 @@ this round; its builders may import the DONE modules of Y1, Y2, M1 and M2, so th
   things that no earlier round has: a certificate for a cube window against a square window of ANOTHER digit or of
   the middle of the word; the second middle segment (`X₇`); XII2 Lemma 5 with the valuation; a count modulo `2P`
   with a parity frequency and a perturbed weight; XII14 Lemma W; and the algebra of §2.3.
-- **Size.** 26 frozen statements (12 of the layer, 14 of the field), 27 legs for builders A to G (L0, the shared
-  definitions, and L1 to L26, one proving leg per frozen statement), then integration and audit. Estimated 14,300
-  lines of Lean and **3.5 to 5 hours of wall time to the field with no hypothesis**, from the measured rate of round 10 (12,454 lines by seven builders in two hours, about 890
+- **Size.** 26 frozen statements (12 of the layer, 14 of the field) and 28 legs before the integration: L0 (the
+  shared definitions), L1 to L26 (one proving leg per frozen statement) and L15b (`odd_ends8` from O1 to O3). Then
+  integration and audit. Estimated 14,300 lines of Lean. **Wall time to the field with no hypothesis: about 4
+  hours with seven builders (allow 4 to 5.5), about 6.6 hours with four (allow 6.5 to 9)**, by the schedule of
+  Amendment 1 (A.4), from the measured rate of round 10 (12,454 lines by seven builders in two hours, about 890
   lines per builder-hour) and the sizes of the round-10 modules that each leg ports or mirrors (Part 4).
 - **The sketch** `F12S/sketch/round11/` (six files, module prefix `R11`) compiles on eventeo, every file with exit
   0 (Part 2.0). `c12_34_R11 : Field34` is proved there from two frozen statements, and `pair_final_skel` (the
@@ -47,14 +197,15 @@ this round; its builders may import the DONE modules of Y1, Y2, M1 and M2, so th
   `design11-work/consumer_check.py` recomputes all chains of constants from the frozen statements alone (141
   checks). It found **one defect, repaired before the final freeze**: C3 `arc_hit` gave the square coordinates
   `(c₁, ρ, σ)` only existentially, and the consumer C5 needs their values; they are now explicit definitions.
-- **Four deviations from the text's route** (Part 2.3; none repairs a gap in the mathematics, all are the
-  designer's own and are tested): the citation of XII14 Corollary 8 (b) is replaced by the text's own parity
+- **Four deviations from the text's route** (Part 2.3; none repairs a gap in the mathematics; all are the
+  designer's own, are tested, and were written out as proofs by the independent audit): the citation of XII14 Corollary 8 (b) is replaced by the text's own parity
   argument; Corollary 8 (a) is re-derived inside the round from Lemma W; the count row (3, 1) is dropped because
   the text's shortcut closes it; the middle certificate uses the half-width `T8 P` of the ends.
 - **The weakest point** (Part 5): the count of row (2, 2). The route has 2.2 % of room at `P = 2·10⁶` (the text's
   own estimate: 1.75 %), and it rests on the new counting lemma C1 with the perturbed weight at exactly the
   constants `7/8` and `.849`. C1 is also the largest piece of new analysis. A builder who loses 2 % anywhere on
-  that chain cannot close C4 by this route.
+  that chain cannot close C4 by this route. The two closed inequalities that decide it are proved first, within
+  45 minutes (Amendment 1, A.2).
 
 ## Part 1. The text, step by step
 
@@ -132,6 +283,8 @@ round 10's (`F12S.R10`), `CrossWin` and `cubeCoef` are round 8's (`F12S.R8.S`).
 
 ### 2.2 The statements and their owners
 
+The builder column is the seven-builder assignment; the four-builder one is in Amendment 1, A.4.
+
 Layer (`R11Layer.lean`; none is specific to `c12_34` except by the modulus `2P` of the count):
 
 | id | name | the text | in one line | builder |
@@ -145,7 +298,7 @@ Layer (`R11Layer.lean`; none is specific to `c12_34` except by the modulus `2P` 
 | M2 | `cross_windows` | EB first paragraph; XII8 Theorem 2's hypothesis | four `CrossWin` facts of a nice two-run word: each end's squares against the other end's cubes and against both segments | D |
 | C1m | `tri_mass` | T24 §1; EB §3 "Proof of the improvement" | Fourier mass of the weight in `n` on each parity class ≤ `κ′·N·H/2`, `κ′ = 1` or `.849` | F |
 | C1 | `count2P` | T24 §1 Lemma; EB §3 | the weighted count of `Q(n) ≡ c + ps (mod 2P)` is `κ(H²/N)·Σ B·C` up to `κ′√P·HSR`; `(κ, κ′) = (1, 1)` or `(7/8, .849)` | F |
-| C2 | `overlap9` | EB (9) | the lower bound of `Σ_p B(p)·C(c + ps)` from the separation of `rs` modulo `P` | F |
+| C2 | `overlap9` | EB (9) | the lower bound of `Σ_p B(p)·C(c + ps)` from the separation of `rs` modulo `P` | G |
 | C3 | `arc_hit` | T24 §2; EB §4 | the square digits of `2ys` in the coordinates `(arcC, arcRho, arcSig)`; a residue in the arc is a digit collision | G |
 | E5 | `wallW` | XII14 Lemma W, Corollary W | `q·x³ = mζ + τ`, `m = dP`, `6|τ|qd² ≤ m`: no end of `x` reaches `P + 4qd + 6` | B |
 
@@ -156,7 +309,7 @@ The field (`R11Eight.lean`):
 | O1 | `odd_class8` | EB §1 to "either I or II" | an odd digit with an end `≥ E8 P` is in case I or II | C |
 | O2 | `odd_caseI8` | EB §§1.1, 1.2 | case I is impossible | E |
 | O3 | `odd_caseII8` | EB §§1.1, 1.3; E8 §4.3 | case II is impossible | C |
-| — | `odd_ends8` | EB §1 | proved in the sketch from O1 to O3 | (F2's file) |
+| — | `odd_ends8` | EB §1 | proved in the sketch from O1 to O3; its own leg L15b, file `R11OddEnds` | C |
 | E1 | `end_ineq` | EB §2 "For the ends …"; E8 §1 | an even digit `2y` with an end `≥ E8 P`: `P ∤ x` and (7) for `Z = y³`, error `.127` | B |
 | E2 | `rel_of_ineq` | EB §2 after (7); §2.2's two exclusions | (7) and `P ∤ Z` force `QZ = 8Ph + t`, `Q ≤ 9`, `Q ≠ 8`, `gcd(h, Q) = 1`, `0 < |t| ≤ 17`, `|t| ≠ 16` for even `Q`; `Q ≤ 7` at error `.095` | A |
 | E3 | `end_Qodd` | EB §2.1 | no end `≥ E8 P` with `Q` odd | F |
@@ -196,7 +349,9 @@ The field (`R11Eight.lean`):
   integer relation with `Q ≤ 7` where the text has a congruence modulo `P` after cancelling `8`.
 - Two smaller points. E2 contains §2.2's exclusions of `|t| = 16` and `Q = 8` (they use only (7)), so E4 is pure
   arithmetic. In O3 the sum of the sine coefficients comes from round 10 as `1.29`, not the text's `1.282`; the
-  chain still closes (`.30861 < .31217`).
+  chain still closes (`.30861 < .31217`). The text's intermediate step, cost `< .196`, does NOT hold with `1.29`
+  (the cost is `.196142`), so the O3 leg proves the final inequality `cost + .501·|V(m)| + 10⁻⁶ < V(0)/2` as one
+  chain and never the `.196` step (audit note N1).
 
 ## Part 3. Tests before freezing, and the consumer check
 
@@ -254,8 +409,8 @@ only `H ≤ P`; `Even H` is harmless), an "`A + B` even" control of `count2P`, a
 | E2 | `2F(jP/b) ≤ w_j`; elementary bounds of `D_T` | W1 |
 | E3 | distinct cube labels on `E − 6` consecutive positions of an end | `e2_cube_inj` (round 10) |
 | E4 | (7) with `P ∤ x`; the relation; no odd `Q` | E1, E2, E3 |
-| E6 | odd digits; the list; the wall; monotonicity | `odd_ends8`, E4, E5, `KGe_mono`, `JGe_mono` |
-| F1 | `u + v = L` and the two ends; the endpoints `a = m`, `c = 0`, `c = m`; the top bound; both digits even; `v₂(n) = 1` | `c12_0_holds`; `not_KGe_top`, `not_JGe_zero`, `not_JGe_top`; E6; `odd_ends8`; Z2 |
+| E6 | odd digits; the list; the wall; monotonicity | `odd_ends8` (leg L15b, module `R11OddEnds`), E4, E5, `KGe_mono`, `JGe_mono` |
+| F1 | `u + v = L` and the two ends; the endpoints `a = m`, `c = 0`, `c = m`; the top bound; both digits even; `v₂(n) = 1` | `c12_0_holds`; `not_KGe_top`, `not_JGe_zero`, `not_JGe_top`; E6; `odd_ends8` (leg L15b); Z2 |
 | M3 | squares of the longer end against the cubes of both segments | M2, parts 3, 4 |
 | | the certificate for a foreign phase; the median weights on the longer end (`T₂ = (B − 3)/2 > .3999P`) | Y1; X2 with the package's `high`/`low` |
 | | the phase is `X·C(k, 2) + (−X/m + 8c₁)k + γ`, `X = 8Z`: `r = P` at `P ∤ h` (bound `√P/T`), `r = 1` at `h = jP` (value `D_T(jZ/(8P))`, as `D_T` is even and 1-periodic) | M1b; Y2, both clauses |
@@ -287,7 +442,7 @@ decreases in `P`); integer conditions are exact and scanned over 60,241 values o
 | chain | value | bound | margin |
 |---|---|---|---|
 | S0: `T − .29968P`; `26.7T − b`; `(E − 6) − (2T − 1)` | 37; 3,899; 0 | > 0; > 0; ≥ 0 | exact |
-| S0: `L − (Etop − 1) − E8` (F1: the other run is long) | 171 | ≥ 0 | exact; grows as `.0006P` |
+| S0: `L − (Etop − 1) − E8` (F1: the other run is long) | 171 (the minimum over `P`, at `P = 2,000,001`; 172 at `P = 2,000,000`) | ≥ 0 | exact; grows as `.0006P` |
 | S0: `T₂ − .3999P`; `5⌈L/2⌉ − 4P`; `5L − 8P` (`hlen`) | 198.2; 1; 1 | > 0; ≥ 0; ≥ 0 | exact |
 | O1: median cost `2b√m/T² + 8/b³` | .356271 | .357 | .0007 |
 | O1: `.357 + 7.508·.019` | .499652 | .5 | **.000348** |
@@ -297,7 +452,7 @@ decreases in `P`); integer conditions are exact and scanned over 60,241 values o
 | O2: the six rows, `.179 + C·F + .000002` | at most .23785 | .245 | .007 |
 | O3: `180³ + 35³·15²` | 15,478,875 | 16,000,000 | 3.3 % (exact) |
 | O3: `V(0)` from below, by the text's estimate `2/π − .013` (the route's own bound is .62434) | .62362 | .623 | .0006 |
-| O3: cost `+ .501|V(m)|` against `V(0)/2`, with round 10's 1.29 | .30861 | .31217 | .0036 |
+| O3: cost `+ .501|V(m)|` against `V(0)/2`, with round 10's 1.29 (the cost alone is `.196142`, above the text's `.196`) | .30861 | .31217 | .0036 |
 | E1: end error `2b√P/T² + 8/b³` | .125961 | .127 | .001 |
 | E2: `|t| ≥ 18` | .49667 | .5 | .0033 |
 | E2: `|t| = 16`, `Q` even (worst `Q = 2`) | .48924 | .5 | .011 |

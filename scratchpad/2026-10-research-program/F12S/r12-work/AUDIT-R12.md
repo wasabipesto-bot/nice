@@ -6,8 +6,12 @@ is not a Lean proof of conjecture 12, and nothing below says otherwise.
 
 ## State and next step
 
-(Written 2026-12-24 06:21 UTC.) Phase 1 in progress: design, brief and audits R10/R11 read; next: the sketch files, then the text
-nine-dyadic, then the constant chains. No verdict yet. Nothing of mine runs.
+(Written 2026-12-24 06:28 UTC.) Phase 1 in progress. Read: design, brief, sketch (all 8 files), ND in full. Found so
+far (to be written up): an import cycle F5 → F2 → `R12CheckM3` → F5 (F2, V4 and `tab_split` are owned only by the
+last leg, but F5 imports F2 and milestone M2 lists V4); DONE not defined as the frozen statement verbatim (brief
+admits a primed statement as DONE). Sketch hashes equal on ivory, eventeo and the designer's record; the two copies
+are byte-identical to the contributed files. Next: my own computations (Tab completeness, `w72`, chains, the arc
+table), then the round-11 dependence. Nothing of mine runs.
 
 # Phase 1: the design
 

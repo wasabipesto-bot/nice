@@ -24,7 +24,7 @@ LEGS = {  # leg: (minutes, lines, dependencies)
     "L26": (50, 450, ["L19", "L17", "L21", "L22", "L7", "L23", "L24", "L25"]),
 }
 
-SEVEN = {
+SEVEN_BEFORE = {  # the assignment of the first design, with L15b given to C (for comparison only)
     "A": ["L0", "L2", "L1", "L17", "L19", "L20", "L25"],
     "B": ["L3", "L12", "L16", "L21", "L26"],
     "C": ["L13", "L15", "L15b", "L4"],
@@ -32,6 +32,16 @@ SEVEN = {
     "E": ["L14", "L24"],
     "F": ["L8", "L9", "L18", "L10"],
     "G": ["L11", "L23"],
+}
+
+SEVEN = {  # Amendment 1: C2 (L10) moves from F to G, so that C4 waits for one foreign leg (C1) only
+    "A": ["L0", "L2", "L1", "L17", "L19", "L20", "L25"],
+    "B": ["L3", "L12", "L16", "L21", "L26"],
+    "C": ["L13", "L15", "L15b", "L4"],
+    "D": ["L5", "L6", "L7", "L22"],
+    "E": ["L14", "L24"],
+    "F": ["L8", "L9", "L18"],
+    "G": ["L11", "L10", "L23"],
 }
 
 FOUR = {
@@ -126,5 +136,6 @@ if __name__ == "__main__":
             break
         k = max(deps, key=lambda d: depth[d])
     print(f"longest dependency chain: {' <- '.join(path)} = {depth['L26']} min")
-    report("seven builders", SEVEN)
-    report("four builders", FOUR)
+    report("seven builders, first design with L15b (comparison)", SEVEN_BEFORE)
+    report("seven builders (Amendment 1)", SEVEN)
+    report("four builders (Amendment 1)", FOUR)

@@ -1,0 +1,141 @@
+old text: lines 1..651 recovered from reads at 2026-12-24T05:24:25.231Z .. 2026-12-24T06:02:27.409Z ; missing lines: []
+old: 651 lines ; repaired: 692 lines
+
+--- replace: old lines 9-10 -> repaired lines 9-22
+  -    9 | - **State at 05:23 UTC (2026-12-24), after a self-check read of §§2–5 from the file (two clarifying sentences on ω(b) added in §5): the report is complete in the form below; nothing runs anywhere**
+  -   10 |   (ivory: two runs of `W3/pa/me_test.py`, 2 s and 1 s, ended; the M4 and eventeo were not used; no PID to record).
+  +    9 | - **Refereed and repaired, 06:21 UTC (2026-12-24).** Referee's report: `W3/REFEREE-P4-TBA.md` (evidence `W3/pa-ref/`).
+  +   10 |   Its verdict: no error in the mathematics of the route; Lemma AC, Lemma ME, Corollary U4, Lemma PL proved as
+  +   11 |   stated; Theorem U4, the first display of Proposition 5.1 and Theorem TBA proved after two repairs of the size
+  +   12 |   conditions. Both repairs and the small points asked for are made in this file. Changed places: §3.5, the
+  +   13 |   sentence under the table (line 257); §4.1, (S₄) (viii) (lines 285–288) and its two consequences (lines
+  +   14 |   292–293); §4.2, hypothesis of Theorem U4 (line 297); §4.3, Step 2 (lines 335–336) and Step 3 (d) (line 369);
+  +   15 |   §4.4, the size of b₅(δ) and (viii) (lines 386–394); §5.1, hypothesis of Proposition 5.1 (line 424) and the
+  +   16 |   weighted form after it marked [J] (lines 434–436); §5.3, (S₅), b₆(δ) with (B1) and (B2), hypothesis of
+  +   17 |   Theorem TBA, b_A(δ) (lines 483–496), four places of its proof (lines 507–510, 516, 525–526, 529) and the check
+  +   18 |   for q = 1, 2 (lines 540–544); §8, item 4 (lines 620–621). No lemma, proposition or theorem changed other than
+  +   19 |   in its hypotheses. The words "not refereed" and "no independent referee" below (line 3, §0, the titles of
+  +   20 |   §§4 and 5, §6, the end of §8's list) describe the state before that report.
+  +   21 | - **State: the report is complete in the form below; nothing of mine runs anywhere** (ivory: two runs of
+  +   22 |   `W3/pa/me_test.py`, 2 s and 1 s, ended; the M4 and eventeo were not used; no PID to record).
+
+--- replace: old lines 15-17 -> repaired lines 27-29
+  -   15 | - **Next step (for whoever continues):** an independent referee for §§2–5, in the order of §8's list (Lemma ME
+  -   16 |   step (b)–(c) first). Then the three repairs of §6 towards |J| ≤ b^(1/2−δ): two-sided marks (minorants), Lemma PL
+  -   17 |   inside the gap sums of §4, a bottom ladder in place of Lemma G.
+  +   27 | - **Next step (for whoever continues):** the three repairs of §6 towards |J| ≤ b^(1/2−δ): two-sided marks
+  +   28 |   (minorants), Lemma PL inside the gap sums of §4, a bottom ladder in place of Lemma G. Open inside this file:
+  +   29 |   the weighted form after Proposition 5.1 ([J], not used).
+
+--- replace: old lines 245-245 -> repaired lines 257-257
+  -  245 | (ranges over the seven fibres; at g = 5, 6, 7, where only sampling noise is left, the values are 0.003–0.009
+  +  257 | (ranges over the seven fibres; at g = 5, 6, 7, where only sampling noise is left, the values are 0.003–0.012
+
+--- replace: old lines 273-274 -> repaired lines 285-289
+  -  273 | x := (q/b)^(1/2): γx ≤ b^(−δ) and ν₀x ≤ 1; (vii) 16k_max ≤ b. All hold for b ≥ b₅(δ) (4.4).
+  -  274 | Put μ* := 1 − q(β* + q)/b − q²/b, 𝒦 := (1 + ε/(3μ*))·e^(2qβ*/b), F := e^(2q(β*+q)/b), y := (1 + x)^γ − 1,
+  +  285 | x := (q/b)^(1/2): γx ≤ b^(−δ) and ν₀x ≤ 1; (vii) 16k_max ≤ b; **(viii) μ* ≥ ε/3**, where μ* := 1 − q(β* + q)/b − q²/b.
+  +  286 | All hold for b ≥ b₅(δ) (4.4). ((i)–(vii) do not imply (viii), not even μ* > 0: (v) gives q(β* + q)/b ≤ q/4 only, and
+  +  287 | the referee's parameter set b = 2^(10^14+1), δ = 2.46·10^(−13), q = 0.98967·b^(1/3−δ) satisfies (i)–(vii) with μ* < 0
+  +  288 | [C, the referee's `W3/pa-ref/mu_sign.py`].)
+  +  289 | Put 𝒦 := (1 + ε/(3μ*))·e^(2qβ*/b), F := e^(2q(β*+q)/b), y := (1 + x)^γ − 1,
+
+--- insert: old lines 277-276 -> repaired lines 292-293
+  +  292 | Two consequences of (viii), used in 4.3: μ* > 0 and 1 + ε/(3μ*) ≤ 2; and **𝒦·F·P_b(1_J) ≤ 2**, because
+  +  293 | 𝒦·F ≤ 2e^(4qβ*/b + 2q²/b), P_b(1_J) ≤ (1 − q/b)^(b−q) ≤ e^(−q + q²/b), and 4qβ*/b ≤ q − 4q²/b by (v).
+
+--- replace: old lines 280-280 -> repaired lines 297-297
+  -  280 | **Theorem U4.** Under (S₄),
+  +  297 | **Theorem U4.** Under (S₄) (i)–(viii),
+
+--- replace: old lines 318-318 -> repaired lines 335-336
+  -  318 | b − g ≤ 2(u + λ) + 2κ_i + 7 ≤ β*. Lemma W: (f) 2q^(K′)/K′! ≤ (ε/3)e^(−q); (c) P_g(y) ≥ e^(−q)μ*; (e), with
+  +  335 | b − g ≤ 2(u + λ) + 2κ_i + 7 ≤ β*. Lemma W: (f) 2q^(K′)/K′! ≤ (ε/3)e^(−q); (c) P_g(y) ≥ e^(−q)μ*, and μ* > 0 by (viii),
+  +  336 | so P_g(y) + 2q^(K′)/K′! ≤ (1 + ε/(3μ*))·P_g(y) (this step needs μ* > 0); (e), with
+
+--- replace: old lines 351-351 -> repaired lines 369-369
+  -  351 | ≤ 8b^(−9)e^(−q), times k_max and 𝒦P_bF ≤ 2.
+  +  369 | ≤ 8b^(−9)e^(−q), times k_max and 𝒦·F·P_b(1_J) ≤ 2 (4.1; from (viii) and (v)).
+
+--- replace: old lines 368-370 -> repaired lines 386-395
+  -  368 | b^(δ/2) exceeds an absolute constant (about 10⁵, from ν₀ ≈ 14,600q) times a few units; b₅(δ) = exp(O(1/δ)) from
+  -  369 | these, plus Corollary B1's requirement for composite b.
+  -  370 | *Terms:* q/R_b ≤ ε; μ* = 1 − O(b^(−3δ/2)ln b); qβ*/b = O(q·R_bλ/b + q·κ_(k_max)/b) = O(b^(−5δ/2)ln b + b^(−3δ)/δ) = o(ε), so
+  +  386 | b^(δ/2) exceeds an absolute constant (about 10⁵, from ν₀ ≈ 14,600q) times a few units. These conditions alone are
+  +  387 | met from b = exp(O(1/δ)) on, but the *Terms* below also need qβ*/b = o(ε), i.e. b^(2δ) large against ln b, i.e.
+  +  388 | δ·log₂ b ≥ (½ + o(1))·log₂(1/δ) + O(1). So **b₅(δ) = exp(O(δ^(−1)·ln(1/δ)))**; it is exp(O(1/δ)) only for δ in a
+  +  389 | compact range [δ₀, 1/3), with a constant depending on δ₀; plus Corollary B1's requirement for composite b.
+  +  390 | [C, the referee's `W3/pa-ref/chain.py` and `mu_sign.py`, not mine: for 10^(−8) ≤ δ ≤ 0.2 the binding condition is (vi),
+  +  391 | b^(δ/2) ≥ 4177 (from γ ≈ 4177q; my "about 10⁵" is an over-estimate), i.e. b about 10^(7.25/δ); the least δ·log₂ b
+  +  392 | for the bound 1 + 7ε at the top q, prime b, on a scan from 24.5 in steps of 0.5, is 24.5 for δ ≥ 10^(−8) and 25, 27,
+  +  393 | 28.5, 30, 33.5 at δ = 10^(−9), 10^(−10), 10^(−11), 10^(−12), 10^(−14).]
+  +  394 | *Terms:* q/R_b ≤ ε; μ* = 1 − O(b^(−3δ/2)ln b), so (viii) holds for b ≥ b₅(δ) and Corollary U4 is not touched by it;
+  +  395 | qβ*/b = O(q·R_bλ/b + q·κ_(k_max)/b) = O(b^(−5δ/2)ln b + b^(−3δ)/δ) = o(ε), so
+
+--- replace: old lines 399-399 -> repaired lines 424-424
+  -  399 | **Proposition 5.1.** Under (S₄), for the set top_1 = top_0 ⊔ gap_0 of all positions of level ≥ e·m − κ_0 − 1
+  +  424 | **Proposition 5.1.** Under (S₄) (i)–(viii), for the set top_1 = top_0 ⊔ gap_0 of all positions of level ≥ e·m − κ_0 − 1
+
+--- replace: old lines 409-410 -> repaired lines 434-436
+  -  409 | (The same with weights gives E[Z_(top_1); E] = O(b^(−δ/2))·P_b(1_J): on E_u ∩ F_i, Z_(top_1) ≤ |𝔪(n)|, and the sums of
+  -  410 | 4.3 (c) with the weight |S| are bounded in the same way. Not written out.)
+  +  434 | **[J]** (not proved here, and not used anywhere in this report): the same with weights gives
+  +  435 | E[Z_(top_1); E] = O(b^(−δ/2))·P_b(1_J), because on E_u ∩ F_i, Z_(top_1) ≤ |𝔪(n)|, and the sums of 4.3 (c) with the weight
+  +  436 | |S| are bounded in the same way. Not written out.
+
+--- replace: old lines 457-457 -> repaired lines 483-489
+  -  457 | **(S₅):** (S₄); n*x ≤ b^(−δ/2); n*(D₂ + 1)q/b ≤ 0.01; 16q(n* + 2) ≤ b²; ρ₂′ ≤ ρ₂. (True for b ≥ b₆(δ).)
+  +  483 | **(S₅):** (S₄) (i)–(viii); n*x ≤ b^(−δ/2); n*(D₂ + 1)q/b ≤ 0.01; 16q(n* + 2) ≤ b²; 4 + 1.3(1 + 2ρ₂′)ln b ≤ b (this is (W)
+  +  484 | of 3.2 for the marks ψ′ built with ρ₂′, so that W ≤ b in Lemma PL); κ_(k_max) + ρ₂′ + 5 ≤ L/3 (this is (iv) for ρ₂′,
+  +  485 | for the window count of Lemma EN with ρ₂′). No relation between ρ₂′ and ρ₂ is used (ρ₂′ > ρ₂ for every q < ⌈2/δ⌉).
+  +  486 | **b₆(δ)** is a threshold such that for every b ≥ b₆(δ) and every 1 ≤ q ≤ b^(1/3−δ): (S₅) holds, and
+  +  487 |  (B1) 1.01·b^(−1/2)·(24·2^(r*)·b^(−2) + 12r*·b^(−1−δ/2)) ≤ b^(−3/2); (B2) 𝒦·F·c_N^q ≤ 1.13·(1 − q/R_b).
+  +  488 | It exists: by 4.4, (S₄) holds and 𝒦, F, c_N^q are 1 + o(1) and q/R_b ≤ ε, uniformly in q ≤ b^(1/3−δ); n* = O((q + ln b)/δ);
+  +  489 | r*, d′, ρ₂′, D₂ depend on δ only. ((B2) gives 1/(1 − q/R_b) ≤ 1.13, as 𝒦, F, c_N ≥ 1.)
+
+--- replace: old lines 459-459 -> repaired lines 491-492
+  -  459 | **Theorem TBA.** Under (S₅), for every non-leading p₀ ∈ top_0 of top-distance ≥ D₂ and every w₀ ∈ J:
+  +  491 | **Theorem TBA.** For every δ ∈ (0, 1/3), every b ≥ b₆(δ) with b mod 5 ≠ 1, every J with 1 ≤ q ≤ b^(1/3−δ), every
+  +  492 | non-leading p₀ ∈ top_0 of top-distance ≥ D₂ and every w₀ ∈ J:
+
+--- replace: old lines 462-462 -> repaired lines 495-496
+  -  462 | q ≤ b^(1/3−δ): all p ∈ Θ₁ are in top_0 with top-distance ≥ κ_rec + 4 ≥ 39δ ln b, which is ≥ D₂ once ln b ≥ C/δ³.
+  +  495 | q ≤ b^(1/3−δ): all p ∈ Θ₁ are in top_0 with top-distance ≥ κ_rec + 4 ≥ 39δ ln b, which is ≥ D₂ once ln b ≥ C/δ³
+  +  496 | (so b_A(δ) := max(b₆(δ), e^(C/δ³))).
+
+--- replace: old lines 473-473 -> repaired lines 507-509
+  -  473 | **Σ₀ ≤ 4.4/b**; then Pr(E ∩ 𝒟) ≤ (5/b + b^(−3))P_b(1_J) for b ≥ b₆(δ) (𝒦F c_N^q/(1 − q/R_b) = 1 + o(1), e^(−q) ≤ 2P_b), and the
+  +  507 | **Σ₀ ≤ 4.4/b**; then Pr(E ∩ 𝒟) ≤ (5/b + b^(−3))P_b(1_J): by (B2) the main term is ≤ 1.13·(4.4/b)·P_b(1_J) < (4.98/b)·P_b(1_J),
+  +  508 | and with e^(−q) ≤ 2P_b(1_J), 2b^(−σ) ≤ 2b^(−6)e^(−q), (vii) and 1/(1 − q/R_b) ≤ 1.13 the other terms are
+  +  509 | ≤ 2.26·(1.5b^(−8) + 1.01b^(−5) + 2b^(−6))·P_b(1_J) ≤ b^(−3)P_b(1_J). The
+
+--- replace: old lines 480-480 -> repaired lines 516-516
+  -  480 | (δ/2)(r* − 2) ≥ 1 + δ/2, so the large sets contribute ≤ 1.01·b^(−1/2)·(24·2^(r*)b^(−2) + 12r*b^(−1−δ/2)) ≤ b^(−3/2) for b ≥ b₆(δ).
+  +  516 | (δ/2)(r* − 2) ≥ 1 + δ/2, so the large sets contribute ≤ 1.01·b^(−1/2)·(24·2^(r*)b^(−2) + 12r*b^(−1−δ/2)) ≤ b^(−3/2) by (B1).
+
+--- replace: old lines 489-489 -> repaired lines 525-526
+  -  489 | S_D, and the leading position is higher still; (c): all levels are ≥ e·m − ω_(k_max); W ≤ b):
+  +  525 | S_D, and the leading position is higher still; (c): all levels are ≥ e·m − ω_(k_max); W ≤ b by the fourth
+  +  526 | clause of (S₅)):
+
+--- replace: old lines 492-492 -> repaired lines 529-529
+  -  492 | Lemma EN (for ρ₂′) and 4.3 (c), Σ_(labels of 𝔪_R) E_n[ψ′_(𝔪_R)] ≤ 1.01c^(r*)(q/b)^(max(|S₁|,|S_nd|)) + (16q)^(r*)b^(−ρ₂′). So the sum
+  +  529 | Lemma EN for ρ₂′ (with the fifth clause of (S₅) in place of (iv)) and 4.3 (c), Σ_(labels of 𝔪_R) E_n[ψ′_(𝔪_R)] ≤ 1.01c^(r*)(q/b)^(max(|S₁|,|S_nd|)) + (16q)^(r*)b^(−ρ₂′). So the sum
+
+--- insert: old lines 503-502 -> repaired lines 540-544
+  +  540 | *Small q (checked again for q = 1, 2 after the referee's report).* Nothing above needs q large. For q ≤ r* there are no
+  +  541 | large sets. q = 1: the only mark set is {(p₀, w₀)} (i = 0, S = S_D = {p₀}, 𝔪_R = ∅), and Lemma PL with its addendum
+  +  542 | gives Σ₀ ≤ c/b + 4b^(−ρ₂′) + 1.02·b^(1−d′). q = 2: the sets are {p₀} and {p₀, p₁}; among the r* ≥ 10 windows one is
+  +  543 | empty, and p₁ lies in exactly one of S ∩ lead, S_D, S_nd, S₁, each covered by the count of the main terms. The two
+  +  544 | error terms 3b^(2r*−ρ₂′) + 1.02b^(3r*−d′) do not depend on q, and the clauses of (S₅) hold for q = 1, 2 when b ≥ b₆(δ).
+
+--- replace: old lines 578-579 -> repaired lines 620-621
+  -  578 |  for b ≥ b₅(δ) from orders of magnitude (4.4), no explicit b₅ was computed; the constant 7 of Corollary U4 has
+  -  579 |  the margin shown in 4.4 only for b^(δ/2) large against ≈ 10⁵ (so b₅(δ) is at least 10^(10/δ)).
+  +  620 |  for b ≥ b₅(δ) from orders of magnitude (4.4), I computed no explicit b₅; my margin for the constant 7 in 4.4 is
+  +  621 |  for b^(δ/2) large against ≈ 10⁵, an over-estimate (the referee's recomputation of the thresholds is quoted in 4.4).
+
+--- delete: old lines 651-651 -> repaired lines 693-692
+  -  651 | 
+
+number of changed blocks: 21

@@ -5,7 +5,7 @@ Evidence: `W3/c4a-ref/`. I wrote none of the text under review and did not edit 
 
 ## State and next step
 
-State at STATE_TIME: RUN_STATE
+State at 2026-12-24 06:25 UTC: the report is written; one run of mine is still going. eventeo: PID 53429, started 2026-12-24 06:22:02 UTC (date -u in the starting call), `~/research/w3-c4a-ref/run_counts.sh` = my `ref_count` for b = 7..34 one base at a time, nice 19, ulimit 1.5 GB; output `~/research/w3-c4a-ref/counts_7_34.txt`, end marker `~/research/w3-c4a-ref/counts.done`; hold file `~/research/keep-up.w3-c4a-ref` exists (remove after the run). Bases 7..31 done and copied (agree with the author); 32, 33, 34 pending (estimated minutes to about half an hour in all). An earlier start, PID 52386 at 06:17:51 UTC, ended at once without output (a missing timing tool). Nothing of mine runs on ivory or the M4 (the M4 was not used).
 
 Everything else is written below. Next step, if resumed: copy `counts_7_34.txt` from eventeo
 (`~/research/w3-c4a-ref/`) to `W3/c4a-ref/`, compare it line by line with the author's table (§3.3), fill the
@@ -33,7 +33,7 @@ line "Exact counts" in §3 of this report, remove the hold file `~/research/keep
 | Remark (family inside A_b) [P] | yes | proved as stated (sufficient conditions only, as written) |
 | Prop. W‴ [P] (constants 108, 72, s ≥ 8) | yes | proved as stated; constants re-derived; s ≥ 8 is only needed for I ≥ 1 |
 | §5 R1, R2 [P] marks | the congruence of R2 yes; the cell counts are model counts | label defect (D5), no false statement |
-| [C] Q, Z table, b = 7..40 | — | reproduced exactly for b = 7..COUNT_BMAX by an independent program (see §3) |
+| [C] Q, Z table, b = 7..40 | — | reproduced exactly for b = 7..31 by an independent program (see §3) |
 | [C] Lemma W exhaustive b ≤ 34, window identity, exhibits | — | not re-run as such; Lemma W tested at 26 other bases, the seven exhibit rectangles' hypotheses re-checked exactly (§3) |
 
 No [P] statement is false. No [J] is used inside a [P] proof (§6 below).
@@ -102,7 +102,7 @@ follows: failure needs ¬(a), hence M > b^(k′/δ), and ¬(b).
 ≥ 2L − 1 − s ≥ s, so disjoint from the low positions) and of n³ (positions ≥ 3L − 2 − s ≥ 2L exactly when
 L − s ≥ 2, i.e. L ≥ 3, i.e. b ≥ 12); positions are distinct, so the forced list is a sub-multiset of
 `cubeExterior`; the window positions L..L+s−1 lie in [L, 2L). [C] `MiddleUsesLeftover` holds for no n ∈ A_b at
-b = 12..COUNT_BMAX (my `ref_count`, column MUL), so the implication is only vacuously tested there; I tested the two
+b = 12..31 (my `ref_count`, column MUL), so the implication is only vacuously tested there; I tested the two
 structural facts the proof rests on instead: forced list ⊆ exterior as multisets and window = first s entries of
 `cubeMiddle`, on 2,000 random n with λ(n) = b at each of 20 bases from 8 to 200: no exception
 (`prop32_struct.txt`).
@@ -183,7 +183,7 @@ a, the step b^h and I × J copied from §4.3 (k = 0), the hypotheses of Theorem 
 (b = 64, 80, 100, 120, 97, 98, 128); I is maximal at all seven, J at the four κ = 0 ones (D7 (c)); 2,000 random
 pairs of each rectangle: `JoinPasses` false on all, λ(n) = b on all.
 
-**[C] Exact counts (complete lists).** COUNTS_PARAGRAPH
+**[C] Exact counts (complete lists).** `ref_count.c` (my program, unsigned 128-bit, compiled on eventeo with cc -O2, run there at nice 19; output `W3/c4a-ref/counts_7_34.partial.txt`, bases 7..31 so far): the numbers |A_b|, Q, the columns low 1..low (s−1) and Z agree exactly with the author's table at every base it lists in this range (8, 9, 10, 12, 13, 14, 17, 18, 20, 22, 24, 25, 28, 29, 30); the bases 7, 11, 15, 16, 19, 21, 23, 26, 27, 31 give |A_b| = Q = Z = 0, as the author says; disagreements: none. Prop. 3.2's column MUL is 0 at every base (vacuous test, see above).
 
 ## 4. The word model (task 4)
 
@@ -233,7 +233,7 @@ Nowhere in a proof. Places where [J] and [P] sit side by side, correctly separat
 ## 8. Not covered
 
 - The author's exhaustive Lemma W run for b = 7..34 and the count "3,889 pairs removed by the window alone"; the
-  window identity run at b = 60..300; the exhibits' Q columns and alive shares (§4.3); the counts for b = COUNT_NEXT..40
+  window identity run at b = 60..300; the exhibits' Q columns and alive shares (§4.3); the counts for b = 32..40
   (b = 37, 38, 40 need about 10^10 to 10^11 steps of my program).
 - C4.2's argument (taken by the author as [L]; I only checked that its cost formula is quoted correctly).
 - The proofs behind [L1], [L2] (statements read only).
