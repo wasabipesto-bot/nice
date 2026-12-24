@@ -1,8 +1,8 @@
-# b=14 q=7 J=4; columns: k, B_k/(T_1 P_k) as a decimal, unit part, class parts, B_k <= T_1 P_k (decided exactly); after the bar the same with the unit part bounded by W (theta = that part / the Lemma 2 part)
+# b=14 q=7 J=4; columns: k, B_k/(T_1 P_k) as a decimal, unit part, class parts, B_k <= T_1 P_k (decided exactly); after the first bar the same with the unit part bounded by W (theta = that part / the Lemma 2 part), after the second with W4 (theta4), after the third the bound B°_k without the letter tallies
 1 exact T_k=10 ratio=1.000000 ok
 2 exact T_k=97 ratio=0.808333 ok
 3 exact T_k=628 ratio=0.523333 ok
 4 exact T_k=2546 ratio=0.265208 ok
-5 ratio=0.299097 unit=0.131042 classes<J=0.147326 capped=0.020729 ok | with W: ratio=0.282865 unit=0.114809 theta=0.876126 ok
-6 ratio=0.315278 unit=0.131042 classes<J=0.159462 capped=0.024774 ok | with W: ratio=0.290048 unit=0.105812 theta=0.807466 ok
-7 ratio=0.377708 unit=0.131042 classes<J=0.206285 capped=0.040382 ok | with W: ratio=0.324883 unit=0.078216 theta=0.596880 ok
+5 ratio=0.299097 unit=0.131042 classes<J=0.147326 capped=0.020729 ok | with W: ratio=0.282865 unit=0.114809 theta=0.876126 ok | with W4: ratio=0.282865 unit=0.114809 theta4=0.876126 ok | without letter tallies: ratio=0.399375 ok
+6 ratio=0.315278 unit=0.131042 classes<J=0.159462 capped=0.024774 ok | with W: ratio=0.290048 unit=0.105812 theta=0.807466 ok | with W4: ratio=0.289978 unit=0.105742 theta4=0.806936 ok | without letter tallies: ratio=0.525208 ok
+7 ratio=0.377708 unit=0.131042 classes<J=0.206285 capped=0.040382 ok | with W: ratio=0.324883 unit=0.078216 theta=0.596880 ok | with W4: ratio=0.324813 unit=0.078147 theta4=0.596350 ok | without letter tallies: ratio=0.776875 ok

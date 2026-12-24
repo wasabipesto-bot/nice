@@ -7,5 +7,7 @@ T 6 4738
 T 7 675
 even nodes: 6987 tested, 20033 comparisons cnt[n] <= D_n, 0 violations, 7174 equalities
 capped nodes: 489 tested, 1775 comparisons 2^n cap[n] <= D_n, 0 violations, 499 equalities
+capped nodes, mixed pattern: 2659 comparisons 2^(d+1) lv[n][d] <= D_n, 0 violations, 10 equalities
 unit nodes of depth >= 2: 7114 tested, 20295 comparisons cnt[n] <= W_n, 0 violations, 8448 equalities
+the same unit nodes against W4_n: 0 violations, 8448 equalities, 123 comparisons with W4_n < W_n
 unit nodes of depth 1 (not covered by the lemma): 5, 35 comparisons, 0 above W_n

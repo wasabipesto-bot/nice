@@ -1,0 +1,102 @@
+files scanned 942
+== sorry: 0 code hits in 0 files; files with the word only in comments/strings: 17
+== admit: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== axiom: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== native_decide: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== implemented_by: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== extern: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== unsafe: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== partial: 0 code hits in 0 files; files with the word only in comments/strings: 22
+== elab: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== macro: 2 code hits in 2 files; files with the word only in comments/strings: 0
+    ('R6/R6Check69SoundA.lean', 97, 'macro_rules')
+    ('R8S/R8SCheckSoundC.lean', 105, 'macro_rules')
+== syntax: 2 code hits in 2 files; files with the word only in comments/strings: 0
+    ('R6/R6Check69SoundA.lean', 94, '')
+    ('R8S/R8SCheckSoundC.lean', 102, '')
+== run_cmd: 1 code hits in 1 files; files with the word only in comments/strings: 0
+    ('CheckC0.lean', 7, 'run_cmd liftTermElabM do')
+== #eval: 11 code hits in 4 files; files with the word only in comments/strings: 0
+    ('F12S/Probe.lean', 250, '#eval (jEnd 1858 1431, kEnd 1858 1431)')
+    ('F12S/Probe.lean', 302, '#eval (k3List 619).map fun x => (x, jEnd 1858 x, kEnd 1858 x)')
+    ('F12S/Probe.lean', 303, '#eval (k3List 631).map fun x => (x, jEnd 1894 x, kEnd 1894 x)')
+    ('F12S/Probe.lean', 305, '#eval (killList 619, killList 631)')
+    ('F12S/Probe.lean', 322, '#eval killRange 101 620')
+    ('F12S/Probe.lean', 328, "#eval (((List.range' 620 380).filter isPrimeB).map fun P => (P, (k3List P).length)).filter (·.2 != 0)")
+    ('F12S/Probe.lean', 463, '#eval (endsSmall.length, endsMismatch.length)')
+    ('F12S/C70/ProbeC70.lean', 66, '#eval (endsSmall.filter fun r => highOKb (r.1 + 1) r.2.1 r.2.2.2).length')
+    ('F12S/C43/ProbeC43.lean', 98, '#eval let l := longClassDigits 2001 2041')
+    ('CheckV.lean', 10, '#eval [2, 3, 6, 7, 11].map fun b => (b, (List.range 2000).filter fun n => decide (Niceness.Nice b n))')
+    ('CheckV.lean', 11, '#eval (List.range 2000).filter fun n => decide (Niceness.Nice 10 n)')
+== set_option: 265 code hits in 173 files; files with the word only in comments/strings: 0
+   file: Generated/MixedLedger.lean
+   file: Generated/OddCert.lean
+   file: Lumen/Affine.lean
+   file: Lumen/Hit.lean
+   file: Lumen/Integral.lean
+   file: Lumen/Large.lean
+   file: Lumen/Ledger.lean
+   file: Lumen/Nine.lean
+   file: Lumen/Scaled.lean
+   file: Lumen/Short.lean
+   file: Lumen/Six.lean
+   file: Lumen/Small.lean
+   … 161 more files
+== open_in: 3 code hits in 2 files; files with the word only in comments/strings: 1
+    ('R9/R9B2Split.lean', 113, 'open Classical in')
+    ('R9/R9B2Split.lean', 212, 'open Classical in')
+    ('CheckC0.lean', 6, 'open Lean Elab Command in')
+== local notation: 4 code hits in 2 files; files with the word only in comments/strings: 0
+    ('R8S/R8SMiddle.lean', 24, 'local notation "PC" => Polynomial.C')
+    ('R8S/R8SMiddle.lean', 25, 'local notation "PX" => (Polynomial.X : Polynomial ℤ)')
+    ('R8S/R8SPair.lean', 27, 'local notation "PC" => Polynomial.C')
+    ('R8S/R8SPair.lean', 28, 'local notation "PX" => (Polynomial.X : Polynomial ℤ)')
+== notation: 4 code hits in 2 files; files with the word only in comments/strings: 25
+    ('R8S/R8SMiddle.lean', 24, 'local notation "PC" => Polynomial.C')
+    ('R8S/R8SMiddle.lean', 25, 'local notation "PX" => (Polynomial.X : Polynomial ℤ)')
+    ('R8S/R8SPair.lean', 27, 'local notation "PC" => Polynomial.C')
+    ('R8S/R8SPair.lean', 28, 'local notation "PX" => (Polynomial.X : Polynomial ℤ)')
+== autoImplicit: 1 code hits in 1 files; files with the word only in comments/strings: 0
+    ('R9/R9CheckFrozen.lean', 16, 'set_option autoImplicit false')
+== opaque: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== ofReduceBool: 0 code hits in 0 files; files with the word only in comments/strings: 1
+== debug.skipKernelTC: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== csimp: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== instance: 0 code hits in 0 files; files with the word only in comments/strings: 5
+== attribute: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== decide +kernel: 3193 code hits in 636 files; files with the word only in comments/strings: 3
+   file: F12S/C43/ClassesB.lean
+   file: F12S/C43/Engines.lean
+   file: F12S/C43/ExclH.lean
+   file: F12S/C43/ExclI.lean
+   file: F12S/C55/C55n.lean
+   file: F12S/C57/Engines.lean
+   file: F12S/C57/Final.lean
+   file: F12S/C70/Shapes.lean
+   file: F12S/Next/C56.lean
+   file: F12S/Next/Shapes59.lean
+   file: F12S/PropV.lean
+   file: F12S/Remaining8.lean
+   … 624 more files
+== #exit: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== import Lean: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== initialize: 0 code hits in 0 files; files with the word only in comments/strings: 0
+== set_option values (code):
+   autoImplicit false: 1
+   linter.constructorNameAsVariable false: 2
+   linter.unreachableTactic false: 2
+   linter.unusedTactic false: 11
+   linter.unusedVariables false: 58
+   maxHeartbeats 0: 30
+   maxHeartbeats 1000000: 39
+   maxHeartbeats 1500000: 1
+   maxHeartbeats 1600000: 2
+   maxHeartbeats 1800000: 4
+   maxHeartbeats 2000000: 6
+   maxHeartbeats 400000: 3
+   maxHeartbeats 4000000: 3
+   maxHeartbeats 800000: 1
+   maxRecDepth 100000: 97
+   maxRecDepth 20000: 3
+   maxRecDepth 4096: 1
+   maxRecDepth 8192: 1

@@ -1,12 +1,12 @@
-# b=22 q=11 J=4; columns: k, B_k/(T_1 P_k) as a decimal, unit part, class parts, B_k <= T_1 P_k (decided exactly); after the bar the same with the unit part bounded by W (theta = that part / the Lemma 2 part)
+# b=22 q=11 J=4; columns: k, B_k/(T_1 P_k) as a decimal, unit part, class parts, B_k <= T_1 P_k (decided exactly); after the first bar the same with the unit part bounded by W (theta = that part / the Lemma 2 part), after the second with W4 (theta4), after the third the bound B°_k without the letter tallies
 1 exact T_k=18 ratio=1.000000 ok
 2 exact T_k=302 ratio=0.838889 ok
 3 exact T_k=4171 ratio=0.643673 ok
 4 exact T_k=45337 ratio=0.437278 ok
-5 ratio=0.469421 unit=0.230064 classes<J=0.209194 capped=0.030163 ok | with W: ratio=0.454383 unit=0.215026 theta=0.934635 ok
-6 ratio=0.481459 unit=0.230064 classes<J=0.218223 capped=0.033172 ok | with W: ratio=0.458088 unit=0.206693 theta=0.898416 ok
-7 ratio=0.495640 unit=0.230064 classes<J=0.228859 capped=0.036718 ok | with W: ratio=0.465412 unit=0.199835 theta=0.868609 ok
-8 ratio=0.505339 unit=0.230064 classes<J=0.233708 capped=0.041567 ok | with W: ratio=0.469323 unit=0.194048 theta=0.843453 ok
-9 ratio=0.520028 unit=0.230064 classes<J=0.241053 capped=0.048912 ok | with W: ratio=0.479234 unit=0.189269 theta=0.822682 ok
-10 ratio=0.533467 unit=0.230064 classes<J=0.241053 capped=0.062350 ok | with W: ratio=0.488944 unit=0.185541 theta=0.806477 ok
-11 ratio=0.568940 unit=0.230064 classes<J=0.241053 capped=0.097824 ok | with W: ratio=0.469740 unit=0.130863 theta=0.568812 ok
+5 ratio=0.469421 unit=0.230064 classes<J=0.209194 capped=0.030163 ok | with W: ratio=0.454383 unit=0.215026 theta=0.934635 ok | with W4: ratio=0.454383 unit=0.215026 theta4=0.934635 ok | without letter tallies: ratio=0.555686 ok
+6 ratio=0.481459 unit=0.230064 classes<J=0.218223 capped=0.033172 ok | with W: ratio=0.458088 unit=0.206693 theta=0.898416 ok | with W4: ratio=0.457198 unit=0.205803 theta4=0.894548 ok | without letter tallies: ratio=0.637926 ok
+7 ratio=0.495640 unit=0.230064 classes<J=0.228859 capped=0.036718 ok | with W: ratio=0.465412 unit=0.199835 theta=0.868609 ok | with W4: ratio=0.463984 unit=0.198407 theta4=0.862401 ok | without letter tallies: ratio=0.736613 ok
+8 ratio=0.505339 unit=0.230064 classes<J=0.233708 capped=0.041567 ok | with W: ratio=0.469323 unit=0.194048 theta=0.843453 ok | with W4: ratio=0.467460 unit=0.192185 theta4=0.835356 ok | without letter tallies: ratio=0.779789 ok
+9 ratio=0.520028 unit=0.230064 classes<J=0.241053 capped=0.048912 ok | with W: ratio=0.479234 unit=0.189269 theta=0.822682 ok | with W4: ratio=0.477062 unit=0.187097 theta4=0.813242 ok | without letter tallies: ratio=0.779789 ok
+10 ratio=0.533467 unit=0.230064 classes<J=0.241053 capped=0.062350 ok | with W: ratio=0.488944 unit=0.185541 theta=0.806477 ok | with W4: ratio=0.486219 unit=0.182815 theta4=0.794629 ok | without letter tallies: ratio=0.833758 ok
+11 ratio=0.568940 unit=0.230064 classes<J=0.241053 capped=0.097824 ok | with W: ratio=0.469740 unit=0.130863 theta=0.568812 ok | with W4: ratio=0.468080 unit=0.129203 theta4=0.561599 ok | without letter tallies: ratio=0.887728 ok

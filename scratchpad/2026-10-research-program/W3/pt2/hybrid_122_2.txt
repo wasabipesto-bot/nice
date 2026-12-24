@@ -1,62 +1,62 @@
-# b=122 q=61 J=2; columns: k, B_k/(T_1 P_k) as a decimal, unit part, class parts, B_k <= T_1 P_k (decided exactly); after the bar the same with the unit part bounded by W (theta = that part / the Lemma 2 part)
+# b=122 q=61 J=2; columns: k, B_k/(T_1 P_k) as a decimal, unit part, class parts, B_k <= T_1 P_k (decided exactly); after the first bar the same with the unit part bounded by W (theta = that part / the Lemma 2 part), after the second with W4 (theta4), after the third the bound B°_k without the letter tallies
 1 exact T_k=118 ratio=1.000000 ok
 2 exact T_k=13840 ratio=0.977401 ok
-3 ratio=0.985670 unit=0.489689 classes<J=0.247990 capped=0.247990 ok | with W: ratio=0.981960 unit=0.485980 theta=0.992425 ok
-4 ratio=0.989838 unit=0.489689 classes<J=0.250074 capped=0.250074 ok | with W: ratio=0.983891 unit=0.483743 theta=0.987856 ok
-5 ratio=0.994334 unit=0.489689 classes<J=0.252322 capped=0.252322 ok | with W: ratio=0.986184 unit=0.481539 theta=0.983357 ok
-6 ratio=0.996552 unit=0.489689 classes<J=0.252322 capped=0.254540 ok | with W: ratio=0.986221 unit=0.479359 theta=0.978904 ok
-7 ratio=0.998922 unit=0.489689 classes<J=0.252322 capped=0.256910 ok | with W: ratio=0.986435 unit=0.477202 theta=0.974500 ok
-8 ratio=1.000093 unit=0.489689 classes<J=0.252322 capped=0.258082 FAIL | with W: ratio=0.985473 unit=0.475069 theta=0.970143 ok
-9 ratio=1.001345 unit=0.489689 classes<J=0.252322 capped=0.259334 FAIL | with W: ratio=0.984615 unit=0.472959 theta=0.965835 ok
-10 ratio=1.001966 unit=0.489689 classes<J=0.252322 capped=0.259954 FAIL | with W: ratio=0.983149 unit=0.470873 theta=0.961575 ok
-11 ratio=1.002629 unit=0.489689 classes<J=0.252322 capped=0.260617 FAIL | with W: ratio=0.981750 unit=0.468811 theta=0.957363 ok
-12 ratio=1.002958 unit=0.489689 classes<J=0.252322 capped=0.260946 FAIL | with W: ratio=0.980041 unit=0.466772 theta=0.953201 ok
-13 ratio=1.003309 unit=0.489689 classes<J=0.252322 capped=0.261298 FAIL | with W: ratio=0.978378 unit=0.464758 theta=0.949088 ok
-14 ratio=1.003485 unit=0.489689 classes<J=0.252322 capped=0.261473 FAIL | with W: ratio=0.976564 unit=0.462768 theta=0.945025 ok
-15 ratio=1.003672 unit=0.489689 classes<J=0.252322 capped=0.261660 FAIL | with W: ratio=0.974785 unit=0.460803 theta=0.941011 ok
-16 ratio=1.003765 unit=0.489689 classes<J=0.252322 capped=0.261753 FAIL | with W: ratio=0.972938 unit=0.458862 theta=0.937048 ok
-17 ratio=1.003865 unit=0.489689 classes<J=0.252322 capped=0.261853 FAIL | with W: ratio=0.971147 unit=0.456971 theta=0.933186 ok
-18 ratio=1.003915 unit=0.489689 classes<J=0.252322 capped=0.261903 FAIL | with W: ratio=0.969386 unit=0.455161 theta=0.929489 ok
-19 ratio=1.003968 unit=0.489689 classes<J=0.252322 capped=0.261956 FAIL | with W: ratio=0.967675 unit=0.453396 theta=0.925885 ok
-20 ratio=1.003995 unit=0.489689 classes<J=0.252322 capped=0.261983 FAIL | with W: ratio=0.966097 unit=0.451792 theta=0.922609 ok
-21 ratio=1.004023 unit=0.489689 classes<J=0.252322 capped=0.262012 FAIL | with W: ratio=0.964802 unit=0.450468 theta=0.919906 ok
-22 ratio=1.004038 unit=0.489689 classes<J=0.252322 capped=0.262026 FAIL | with W: ratio=0.963641 unit=0.449292 theta=0.917505 ok
-23 ratio=1.004053 unit=0.489689 classes<J=0.252322 capped=0.262042 FAIL | with W: ratio=0.962595 unit=0.448231 theta=0.915337 ok
-24 ratio=1.004061 unit=0.489689 classes<J=0.252322 capped=0.262049 FAIL | with W: ratio=0.961656 unit=0.447284 theta=0.913405 ok
-25 ratio=1.004069 unit=0.489689 classes<J=0.252322 capped=0.262058 FAIL | with W: ratio=0.960804 unit=0.446424 theta=0.911647 ok
-26 ratio=1.004074 unit=0.489689 classes<J=0.252322 capped=0.262062 FAIL | with W: ratio=0.960033 unit=0.445649 theta=0.910064 ok
-27 ratio=1.004078 unit=0.489689 classes<J=0.252322 capped=0.262067 FAIL | with W: ratio=0.959338 unit=0.444949 theta=0.908635 ok
-28 ratio=1.004080 unit=0.489689 classes<J=0.252322 capped=0.262069 FAIL | with W: ratio=0.958707 unit=0.444316 theta=0.907342 ok
-29 ratio=1.004083 unit=0.489689 classes<J=0.252322 capped=0.262071 FAIL | with W: ratio=0.958143 unit=0.443749 theta=0.906186 ok
-30 ratio=1.004084 unit=0.489689 classes<J=0.252322 capped=0.262073 FAIL | with W: ratio=0.957633 unit=0.443238 theta=0.905142 ok
-31 ratio=1.004086 unit=0.489689 classes<J=0.252322 capped=0.262074 FAIL | with W: ratio=0.957177 unit=0.442781 theta=0.904208 ok
-32 ratio=1.004086 unit=0.489689 classes<J=0.252322 capped=0.262075 FAIL | with W: ratio=0.956768 unit=0.442371 theta=0.903371 ok
-33 ratio=1.004087 unit=0.489689 classes<J=0.252322 capped=0.262075 FAIL | with W: ratio=0.956402 unit=0.442004 theta=0.902622 ok
-34 ratio=1.004087 unit=0.489689 classes<J=0.252322 capped=0.262076 FAIL | with W: ratio=0.956077 unit=0.441679 theta=0.901958 ok
-35 ratio=1.004088 unit=0.489689 classes<J=0.252322 capped=0.262076 FAIL | with W: ratio=0.955788 unit=0.441390 theta=0.901367 ok
-36 ratio=1.004088 unit=0.489689 classes<J=0.252322 capped=0.262076 FAIL | with W: ratio=0.955533 unit=0.441134 theta=0.900845 ok
-37 ratio=1.004088 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.955307 unit=0.440908 theta=0.900383 ok
-38 ratio=1.004088 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.955107 unit=0.440708 theta=0.899976 ok
-39 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954934 unit=0.440535 theta=0.899621 ok
-40 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954781 unit=0.440382 theta=0.899309 ok
-41 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954649 unit=0.440250 theta=0.899039 ok
-42 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954534 unit=0.440135 theta=0.898805 ok
-43 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954436 unit=0.440036 theta=0.898603 ok
-44 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954351 unit=0.439952 theta=0.898431 ok
-45 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954279 unit=0.439880 theta=0.898283 ok
-46 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954218 unit=0.439818 theta=0.898158 ok
-47 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954167 unit=0.439767 theta=0.898054 ok
-48 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954124 unit=0.439724 theta=0.897966 ok
-49 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954088 unit=0.439689 theta=0.897894 ok
-50 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954060 unit=0.439660 theta=0.897835 ok
-51 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954036 unit=0.439636 theta=0.897787 ok
-52 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954017 unit=0.439618 theta=0.897748 ok
-53 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954003 unit=0.439603 theta=0.897718 ok
-54 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953991 unit=0.439591 theta=0.897695 ok
-55 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953982 unit=0.439583 theta=0.897677 ok
-56 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953976 unit=0.439577 theta=0.897664 ok
-57 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953972 unit=0.439572 theta=0.897655 ok
-58 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953969 unit=0.439569 theta=0.897649 ok
-59 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953967 unit=0.439567 theta=0.897645 ok
-60 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953965 unit=0.439566 theta=0.897642 ok
-61 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.820662 unit=0.306262 theta=0.625421 ok
+3 ratio=0.985670 unit=0.489689 classes<J=0.247990 capped=0.247990 ok | with W: ratio=0.981960 unit=0.485980 theta=0.992425 ok | with W4: ratio=0.981960 unit=0.485980 theta4=0.992425 ok | without letter tallies: ratio=0.993934 ok
+4 ratio=0.989838 unit=0.489689 classes<J=0.250074 capped=0.250074 ok | with W: ratio=0.983891 unit=0.483743 theta=0.987856 ok | with W4: ratio=0.981952 unit=0.481803 theta4=0.983896 ok | without letter tallies: ratio=1.002628 FAIL
+5 ratio=0.994334 unit=0.489689 classes<J=0.252322 capped=0.252322 ok | with W: ratio=0.986184 unit=0.481539 theta=0.983357 ok | with W4: ratio=0.981798 unit=0.477153 theta4=0.974399 ok | without letter tallies: ratio=1.002628 FAIL
+6 ratio=0.996552 unit=0.489689 classes<J=0.252322 capped=0.254540 ok | with W: ratio=0.986221 unit=0.479359 theta=0.978904 ok | with W4: ratio=0.978955 unit=0.472093 theta4=0.964067 ok | without letter tallies: ratio=1.007207 FAIL
+7 ratio=0.998922 unit=0.489689 classes<J=0.252322 capped=0.256910 ok | with W: ratio=0.986435 unit=0.477202 theta=0.974500 ok | with W4: ratio=0.975912 unit=0.466680 theta4=0.953013 ok | without letter tallies: ratio=1.007291 FAIL
+8 ratio=1.000093 unit=0.489689 classes<J=0.252322 capped=0.258082 FAIL | with W: ratio=0.985473 unit=0.475069 theta=0.970143 ok | with W4: ratio=0.971366 unit=0.460962 theta4=0.941335 ok | without letter tallies: ratio=1.009666 FAIL
+9 ratio=1.001345 unit=0.489689 classes<J=0.252322 capped=0.259334 FAIL | with W: ratio=0.984615 unit=0.472959 theta=0.965835 ok | with W4: ratio=0.966636 unit=0.454980 theta4=0.929121 ok | without letter tallies: ratio=1.009754 FAIL
+10 ratio=1.001966 unit=0.489689 classes<J=0.252322 capped=0.259954 FAIL | with W: ratio=0.983149 unit=0.470873 theta=0.961575 ok | with W4: ratio=0.961050 unit=0.448774 theta4=0.916446 ok | without letter tallies: ratio=1.010988 FAIL
+11 ratio=1.002629 unit=0.489689 classes<J=0.252322 capped=0.260617 FAIL | with W: ratio=0.981750 unit=0.468811 theta=0.957363 ok | with W4: ratio=0.955316 unit=0.442376 theta4=0.903382 ok | without letter tallies: ratio=1.011058 FAIL
+12 ratio=1.002958 unit=0.489689 classes<J=0.252322 capped=0.260946 FAIL | with W: ratio=0.980041 unit=0.466772 theta=0.953201 ok | with W4: ratio=0.949088 unit=0.435819 theta4=0.889992 ok | without letter tallies: ratio=1.011701 FAIL
+13 ratio=1.003309 unit=0.489689 classes<J=0.252322 capped=0.261298 FAIL | with W: ratio=0.978378 unit=0.464758 theta=0.949088 ok | with W4: ratio=0.942752 unit=0.429132 theta4=0.876335 ok | without letter tallies: ratio=1.011750 FAIL
+14 ratio=1.003485 unit=0.489689 classes<J=0.252322 capped=0.261473 FAIL | with W: ratio=0.976564 unit=0.462768 theta=0.945025 ok | with W4: ratio=0.936136 unit=0.422341 theta4=0.862467 ok | without letter tallies: ratio=1.012086 FAIL
+15 ratio=1.003672 unit=0.489689 classes<J=0.252322 capped=0.261660 FAIL | with W: ratio=0.974785 unit=0.460803 theta=0.941011 ok | with W4: ratio=0.929454 unit=0.415472 theta4=0.848440 ok | without letter tallies: ratio=1.012119 FAIL
+16 ratio=1.003765 unit=0.489689 classes<J=0.252322 capped=0.261753 FAIL | with W: ratio=0.972938 unit=0.458862 theta=0.937048 ok | with W4: ratio=0.922625 unit=0.408549 theta4=0.834303 ok | without letter tallies: ratio=1.012294 FAIL
+17 ratio=1.003865 unit=0.489689 classes<J=0.252322 capped=0.261853 FAIL | with W: ratio=0.971147 unit=0.456971 theta=0.933186 ok | with W4: ratio=0.915771 unit=0.401595 theta4=0.820103 ok | without letter tallies: ratio=1.012315 FAIL
+18 ratio=1.003915 unit=0.489689 classes<J=0.252322 capped=0.261903 FAIL | with W: ratio=0.969386 unit=0.455161 theta=0.929489 ok | with W4: ratio=0.908858 unit=0.394633 theta4=0.805884 ok | without letter tallies: ratio=1.012407 FAIL
+19 ratio=1.003968 unit=0.489689 classes<J=0.252322 capped=0.261956 FAIL | with W: ratio=0.967675 unit=0.453396 theta=0.925885 ok | with W4: ratio=0.901961 unit=0.387682 theta4=0.791691 ok | without letter tallies: ratio=1.012420 FAIL
+20 ratio=1.003995 unit=0.489689 classes<J=0.252322 capped=0.261983 FAIL | with W: ratio=0.966097 unit=0.451792 theta=0.922609 ok | with W4: ratio=0.895071 unit=0.380765 theta4=0.777565 ok | without letter tallies: ratio=1.012468 FAIL
+21 ratio=1.004023 unit=0.489689 classes<J=0.252322 capped=0.262012 FAIL | with W: ratio=0.964802 unit=0.450468 theta=0.919906 ok | with W4: ratio=0.888237 unit=0.373903 theta4=0.763551 ok | without letter tallies: ratio=1.012476 FAIL
+22 ratio=1.004038 unit=0.489689 classes<J=0.252322 capped=0.262026 FAIL | with W: ratio=0.963641 unit=0.449292 theta=0.917505 ok | with W4: ratio=0.881464 unit=0.367115 theta4=0.749690 ok | without letter tallies: ratio=1.012502 FAIL
+23 ratio=1.004053 unit=0.489689 classes<J=0.252322 capped=0.262042 FAIL | with W: ratio=0.962595 unit=0.448231 theta=0.915337 ok | with W4: ratio=0.874788 unit=0.360424 theta4=0.736026 ok | without letter tallies: ratio=1.012507 FAIL
+24 ratio=1.004061 unit=0.489689 classes<J=0.252322 capped=0.262049 FAIL | with W: ratio=0.961656 unit=0.447284 theta=0.913405 ok | with W4: ratio=0.868221 unit=0.353849 theta4=0.722600 ok | without letter tallies: ratio=1.012520 FAIL
+25 ratio=1.004069 unit=0.489689 classes<J=0.252322 capped=0.262058 FAIL | with W: ratio=0.960804 unit=0.446424 theta=0.911647 ok | with W4: ratio=0.861794 unit=0.347414 theta4=0.709457 ok | without letter tallies: ratio=1.012523 FAIL
+26 ratio=1.004074 unit=0.489689 classes<J=0.252322 capped=0.262062 FAIL | with W: ratio=0.960033 unit=0.445649 theta=0.910064 ok | with W4: ratio=0.855522 unit=0.341137 theta4=0.696640 ok | without letter tallies: ratio=1.012530 FAIL
+27 ratio=1.004078 unit=0.489689 classes<J=0.252322 capped=0.262067 FAIL | with W: ratio=0.959338 unit=0.444949 theta=0.908635 ok | with W4: ratio=0.849443 unit=0.335054 theta4=0.684218 ok | without letter tallies: ratio=1.012532 FAIL
+28 ratio=1.004080 unit=0.489689 classes<J=0.252322 capped=0.262069 FAIL | with W: ratio=0.958707 unit=0.444316 theta=0.907342 ok | with W4: ratio=0.843583 unit=0.329192 theta4=0.672246 ok | without letter tallies: ratio=1.012536 FAIL
+29 ratio=1.004083 unit=0.489689 classes<J=0.252322 capped=0.262071 FAIL | with W: ratio=0.958143 unit=0.443749 theta=0.906186 ok | with W4: ratio=0.837962 unit=0.323569 theta4=0.660763 ok | without letter tallies: ratio=1.012537 FAIL
+30 ratio=1.004084 unit=0.489689 classes<J=0.252322 capped=0.262073 FAIL | with W: ratio=0.957633 unit=0.443238 theta=0.905142 ok | with W4: ratio=0.832589 unit=0.318194 theta4=0.649788 ok | without letter tallies: ratio=1.012539 FAIL
+31 ratio=1.004086 unit=0.489689 classes<J=0.252322 capped=0.262074 FAIL | with W: ratio=0.957177 unit=0.442781 theta=0.904208 ok | with W4: ratio=0.827467 unit=0.313071 theta4=0.639326 ok | without letter tallies: ratio=1.012539 FAIL
+32 ratio=1.004086 unit=0.489689 classes<J=0.252322 capped=0.262075 FAIL | with W: ratio=0.956768 unit=0.442371 theta=0.903371 ok | with W4: ratio=0.822570 unit=0.308173 theta4=0.629323 ok | without letter tallies: ratio=1.012540 FAIL
+33 ratio=1.004087 unit=0.489689 classes<J=0.252322 capped=0.262075 FAIL | with W: ratio=0.956402 unit=0.442004 theta=0.902622 ok | with W4: ratio=0.817883 unit=0.303485 theta4=0.619751 ok | without letter tallies: ratio=1.012541 FAIL
+34 ratio=1.004087 unit=0.489689 classes<J=0.252322 capped=0.262076 FAIL | with W: ratio=0.956077 unit=0.441679 theta=0.901958 ok | with W4: ratio=0.813400 unit=0.299002 theta4=0.610595 ok | without letter tallies: ratio=1.012541 FAIL
+35 ratio=1.004088 unit=0.489689 classes<J=0.252322 capped=0.262076 FAIL | with W: ratio=0.955788 unit=0.441390 theta=0.901367 ok | with W4: ratio=0.809185 unit=0.294787 theta4=0.601987 ok | without letter tallies: ratio=1.012542 FAIL
+36 ratio=1.004088 unit=0.489689 classes<J=0.252322 capped=0.262076 FAIL | with W: ratio=0.955533 unit=0.441134 theta=0.900845 ok | with W4: ratio=0.805350 unit=0.290951 theta4=0.594155 ok | without letter tallies: ratio=1.012542 FAIL
+37 ratio=1.004088 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.955307 unit=0.440908 theta=0.900383 ok | with W4: ratio=0.801806 unit=0.287407 theta4=0.586917 ok | without letter tallies: ratio=1.012542 FAIL
+38 ratio=1.004088 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.955107 unit=0.440708 theta=0.899976 ok | with W4: ratio=0.798516 unit=0.284117 theta4=0.580198 ok | without letter tallies: ratio=1.012542 FAIL
+39 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954934 unit=0.440535 theta=0.899621 ok | with W4: ratio=0.795459 unit=0.281059 theta4=0.573955 ok | without letter tallies: ratio=1.012542 FAIL
+40 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954781 unit=0.440382 theta=0.899309 ok | with W4: ratio=0.792605 unit=0.278206 theta4=0.568128 ok | without letter tallies: ratio=1.012542 FAIL
+41 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954649 unit=0.440250 theta=0.899039 ok | with W4: ratio=0.789939 unit=0.275540 theta4=0.562683 ok | without letter tallies: ratio=1.012543 FAIL
+42 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954534 unit=0.440135 theta=0.898805 ok | with W4: ratio=0.787945 unit=0.273546 theta4=0.558611 ok | without letter tallies: ratio=1.012543 FAIL
+43 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954436 unit=0.440036 theta=0.898603 ok | with W4: ratio=0.786293 unit=0.271894 theta4=0.555237 ok | without letter tallies: ratio=1.012543 FAIL
+44 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954351 unit=0.439952 theta=0.898431 ok | with W4: ratio=0.784904 unit=0.270505 theta4=0.552401 ok | without letter tallies: ratio=1.012543 FAIL
+45 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954279 unit=0.439880 theta=0.898283 ok | with W4: ratio=0.783726 unit=0.269326 theta4=0.549994 ok | without letter tallies: ratio=1.012543 FAIL
+46 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954218 unit=0.439818 theta=0.898158 ok | with W4: ratio=0.782733 unit=0.268333 theta4=0.547967 ok | without letter tallies: ratio=1.012543 FAIL
+47 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954167 unit=0.439767 theta=0.898054 ok | with W4: ratio=0.781907 unit=0.267508 theta4=0.546280 ok | without letter tallies: ratio=1.012543 FAIL
+48 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954124 unit=0.439724 theta=0.897966 ok | with W4: ratio=0.781227 unit=0.266828 theta4=0.544892 ok | without letter tallies: ratio=1.012543 FAIL
+49 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954088 unit=0.439689 theta=0.897894 ok | with W4: ratio=0.780668 unit=0.266268 theta4=0.543750 ok | without letter tallies: ratio=1.012543 FAIL
+50 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954060 unit=0.439660 theta=0.897835 ok | with W4: ratio=0.780213 unit=0.265814 theta4=0.542822 ok | without letter tallies: ratio=1.012543 FAIL
+51 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954036 unit=0.439636 theta=0.897787 ok | with W4: ratio=0.779847 unit=0.265447 theta4=0.542073 ok | without letter tallies: ratio=1.012543 FAIL
+52 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954017 unit=0.439618 theta=0.897748 ok | with W4: ratio=0.779554 unit=0.265155 theta4=0.541475 ok | without letter tallies: ratio=1.012543 FAIL
+53 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.954003 unit=0.439603 theta=0.897718 ok | with W4: ratio=0.779325 unit=0.264925 theta4=0.541007 ok | without letter tallies: ratio=1.012543 FAIL
+54 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953991 unit=0.439591 theta=0.897695 ok | with W4: ratio=0.779148 unit=0.264749 theta4=0.540646 ok | without letter tallies: ratio=1.012543 FAIL
+55 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953982 unit=0.439583 theta=0.897677 ok | with W4: ratio=0.779015 unit=0.264616 theta4=0.540374 ok | without letter tallies: ratio=1.012543 FAIL
+56 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953976 unit=0.439577 theta=0.897664 ok | with W4: ratio=0.778918 unit=0.264518 theta4=0.540176 ok | without letter tallies: ratio=1.012543 FAIL
+57 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953972 unit=0.439572 theta=0.897655 ok | with W4: ratio=0.778848 unit=0.264449 theta4=0.540034 ok | without letter tallies: ratio=1.012543 FAIL
+58 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953969 unit=0.439569 theta=0.897649 ok | with W4: ratio=0.778802 unit=0.264402 theta4=0.539938 ok | without letter tallies: ratio=1.012543 FAIL
+59 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953967 unit=0.439567 theta=0.897645 ok | with W4: ratio=0.778772 unit=0.264372 theta4=0.539878 ok | without letter tallies: ratio=1.012543 FAIL
+60 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.953965 unit=0.439566 theta=0.897642 ok | with W4: ratio=0.778754 unit=0.264355 theta4=0.539842 ok | without letter tallies: ratio=1.012543 FAIL
+61 ratio=1.004089 unit=0.489689 classes<J=0.252322 capped=0.262077 FAIL | with W: ratio=0.820662 unit=0.306262 theta=0.625421 ok | with W4: ratio=0.698602 unit=0.184202 theta4=0.376162 ok | without letter tallies: ratio=1.012543 FAIL

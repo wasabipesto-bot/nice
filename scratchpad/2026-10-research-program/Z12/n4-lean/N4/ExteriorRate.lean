@@ -44,49 +44,53 @@ theorem low_first_rate {b g T : ℕ} (hb : 0 < b) (heven : Even b) {t : Joint.Ta
   exact div_le_div_of_nonneg_right
     ((abs_sum_le_sum_abs _ _).trans (sum_le_sum (fun x _ => hμ x))) (by positivity)
 
-/-- Lemma LS: the low start at depth 1152 with error `30000000 * etaR s`
-(the package's `inventory_start` has `1/100`). -/
-theorem inventory_start_rate {b s : ℕ} (hs : 120000 ≤ s) (he : b = 2^s) (t : Joint.Target b) :
-    |normalized (Joint.inventory b t) 1152 - 1| ≤ 30000000 * etaR s := by
+/-- Lemma LS: the low start at a depth `T ≤ 1152` with error `30000000 * etaR s`
+(the package's `inventory_start` has `1/100`). The depth is a variable: with the numeral 1152 in its
+place the definitional unfolding of `mass b b (2*1152)` exceeds the recursion limit. -/
+theorem inventory_start_rate {b s T : ℕ} (hs : 120000 ≤ s) (he : b = 2^s) (hT : T ≤ 1152)
+    (t : Joint.Target b) :
+    |normalized (Joint.inventory b t) T - 1| ≤ 30000000 * etaR s := by
   have hb : 0 < b := by rw [he]; positivity
   have heven : Even b := by rw [he]; exact even_two.pow_of_ne_zero (by omega)
   have hη := etaR_pos s
   have hbig : 2^130 ≤ b := large_base he hs
-  have ht : 2*1152 ≤ b := by omega
+  have ht : 2*T ≤ b := by omega
   have hf := changed_card t
-  have hc : startCost 1152 (changed t).card ≤ 2664588 := by
+  have hc : startCost T (changed t).card ≤ 2664588 := by
     unfold startCost
-    first
-      | omega
-      | nlinarith [Nat.mul_le_mul_left (2*1152+3) hf]
-  have hc' : (startCost 1152 (changed t).card:ℝ) ≤ 2664588 := by exact_mod_cast hc
+    have h1 : T^2 ≤ 1152^2 := Nat.pow_le_pow_left hT 2
+    have h2 : (2*T+3)*(changed t).card ≤ (2*1152+3)*4 := Nat.mul_le_mul (by omega) hf
+    omega
+  have hc' : (startCost T (changed t).card:ℝ) ≤ 2664588 := by exact_mod_cast hc
   have hq : 1/(2:ℝ)^(s/3) ≤ etaR s := inv_cube_root_le_etaR s
-  have hm : |mean (Joint.inventory b t) 1152 - 1| ≤ 7993764 * etaR s := by
-    refine (mean_start (inventory_bound t) (unchanged t) (show 6 ≤ s by omega) he 1152).trans ?_
+  have hm : |mean (Joint.inventory b t) T - 1| ≤ 7993764 * etaR s := by
+    refine (mean_start (inventory_bound t) (unchanged t) (show 6 ≤ s by omega) he T).trans ?_
     rw [div_le_iff₀ (by positivity)]
     have h1 : (1:ℝ) ≤ etaR s * (2:ℝ)^(s/3) :=
       (div_le_iff₀ (by positivity : (0:ℝ) < (2:ℝ)^(s/3))).mp hq
     linarith only [hc',h1]
-  have hmass := mass_one hb (2*1152) ht
-  have hm1 : mass b b (2*1152) ≤ 1 := hmass.1
+  have hmass := mass_one hb (2*T) ht
+  have hm1 : mass b b (2*T) ≤ 1 := hmass.1
   have h2 := two_le_base_etaR he (by omega : 9 ≤ s)
-  have h3 : 0 ≤ 1 - mass b b (2*1152) := sub_nonneg.mpr hm1
-  have h4 : (1 - mass b b (2*1152)) * 2 ≤ (1 - mass b b (2*1152)) * ((b:ℝ) * etaR s) :=
+  have h3 : 0 ≤ 1 - mass b b (2*T) := sub_nonneg.mpr hm1
+  have h4 : (1 - mass b b (2*T)) * 2 ≤ (1 - mass b b (2*T)) * ((b:ℝ) * etaR s) :=
     mul_le_mul_of_nonneg_left h2 h3
-  have h5 : (b:ℝ) * (1 - mass b b (2*1152)) * etaR s ≤ 5308416 * etaR s := by
+  have h5 : (b:ℝ) * (1 - mass b b (2*T)) * etaR s ≤ 5308416 * etaR s := by
     refine mul_le_mul_of_nonneg_right (hmass.2.trans ?_) hη.le
-    norm_num
-  have hlow : 1 - mass b b (2*1152) ≤ 2654208 * etaR s := by linarith only [h4,h5]
+    have h' : ((2*T:ℕ):ℝ) ≤ 2304 := by exact_mod_cast (show 2*T ≤ 2304 by omega)
+    have h0 : (0:ℝ) ≤ ((2*T:ℕ):ℝ) := Nat.cast_nonneg _
+    exact (pow_le_pow_left₀ h0 h' 2).trans (by norm_num)
+  have hlow : 1 - mass b b (2*T) ≤ 2654208 * etaR s := by linarith only [h4,h5]
   have hsmall := etaR_small hs
-  have hmhalf : 1/2 ≤ mass b b (2*1152) := by
+  have hmhalf : 1/2 ≤ mass b b (2*T) := by
     have e : (2654208:ℝ) * (1/(2:ℝ)^40) ≤ 1/2 := by norm_num
     have e' : 2654208 * etaR s ≤ 2654208 * (1/(2:ℝ)^40) :=
       mul_le_mul_of_nonneg_left hsmall (by norm_num)
     linarith only [hlow,e,e']
-  have hmpos : 0 < mass b b (2*1152) := by linarith only [hmhalf]
+  have hmpos : 0 < mass b b (2*T) := by linarith only [hmhalf]
   rw [normalized, size, Joint.inventory_sum heven, div_sub_one hmpos.ne', abs_div,
     abs_of_pos hmpos, div_le_iff₀ hmpos]
-  have p2 : etaR s * (1/2) ≤ etaR s * mass b b (2*1152) :=
+  have p2 : etaR s * (1/2) ≤ etaR s * mass b b (2*T) :=
     mul_le_mul_of_nonneg_left hmhalf hη.le
   rw [abs_le] at hm ⊢
   constructor <;> linarith only [hm.1,hm.2,hlow,hm1,p2,hη]
@@ -107,7 +111,8 @@ theorem independent_bound_rate {b g s : ℕ} (hs : 120000 ≤ s) (he : b = 2^s)
   have ha : 0 ≤ a := Nat.cast_nonneg _
   have hη := etaR_pos s
   have hsmall := etaR_small hs
-  have hl : |normalized ν 1152 - 1| ≤ 30000000 * etaR s := inventory_start_rate hs he t
+  have hl : |normalized ν 1152 - 1| ≤ 30000000 * etaR s :=
+    inventory_start_rate hs he le_rfl t
   have hh : |high ν g - a| ≤ 200000000000 * etaR s * a := h ν le_rfl (by omega)
   have eH : 200000000000 * etaR s ≤ 1 := by
     have e : (200000000000:ℝ) * (1/(2:ℝ)^40) ≤ 1 := by norm_num

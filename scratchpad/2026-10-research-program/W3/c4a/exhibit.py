@@ -4,6 +4,8 @@ For a base b (with s >= 2) and a digit a the script builds
   X = { x0 + i*b^h : 0 <= i < I },   h = ceil((s+e)/2),   Y = { y0 + j : 0 <= j < J }
 such that for every pair the leading digit of (xB)^2 and (xB+B-1)^2 is a (so a is a
 forced digit) and the top window digit (digit L+s-1 of n^3) is a as well (Lemma W).
+The squares have length 2L - kappa: kappa = 0 if for some digit a the whole prefix range
+lies in the length interval of A_b, otherwise kappa = 1 (printed).
 It then
   1. checks the claim of Lemma W on the four corners and on random pairs of X x Y,
   2. takes the sublists X' (one residue class mod b-1, D(x) without repeat) and
@@ -43,10 +45,10 @@ def main():
     print("b=%d L=%d s=%d e=%d h=%d g=%d  |R_b|=%d  n_lo/b^L=%.6f n_hi/b^L=%.6f" % (
         b, L, s, e, h, g, len(R), nlo / b ** L, nhi / b ** L))
 
-    def xrange_for(a):
-        """multiples of b^h with a*b^(2L-1) <= (xB)^2 and (xB+B-1)^2 < (a+1)*b^(2L-1)."""
-        lo_sq = a * b ** (2 * L - 1)
-        hi_sq = (a + 1) * b ** (2 * L - 1)
+    def xrange_for(a, kappa=0):
+        """multiples of b^h with a*b^(2L-1-kappa) <= (xB)^2 and (xB+B-1)^2 < (a+1)*b^(2L-1-kappa)."""
+        lo_sq = a * b ** (2 * L - 1 - kappa)
+        hi_sq = (a + 1) * b ** (2 * L - 1 - kappa)
         x = isqrt((lo_sq - 1) // (B * B)) + 1 if lo_sq > 0 else 0
         while (x * B) ** 2 < lo_sq:
             x += 1
@@ -60,18 +62,23 @@ def main():
         return xlo, xhi
 
     valid = []
-    for a in range(1, b):
-        xlo, xhi = xrange_for(a)
-        if xlo > xhi or xlo < U // b or xhi >= U:
-            continue
-        if xlo * B >= nlo and xhi * B + B - 1 < nhi:
-            valid.append(a)
+    kappa = 0
+    for kappa in (0, 1):
+        for a in range(1, b):
+            xlo, xhi = xrange_for(a, kappa)
+            if xlo > xhi or xlo < U // b or xhi >= U:
+                continue
+            if xlo * B >= nlo and xhi * B + B - 1 < nhi:
+                valid.append(a)
+        if valid:
+            break
+    print("kappa=%d" % kappa)
     print("digits a whose whole prefix range lies in the length interval: %s" % (
         ("%d..%d (%d values)" % (valid[0], valid[-1], len(valid))) if valid else "none"))
     if not valid:
         return
     a = a_arg if a_arg in valid else valid[len(valid) // 2]
-    xlo, xhi = xrange_for(a)
+    xlo, xhi = xrange_for(a, kappa)
     x0 = xlo
     print("a=%d  prefix range: %d multiples of b^h" % (a, (xhi - xlo) // step + 1))
 

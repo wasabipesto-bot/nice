@@ -8,15 +8,17 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/` on 
 
 ## State and next step
 
-(Current state only, written 2026-12-24 05:47 UTC. The dated entries made while the design was written are in
+(Current state only, written 2026-12-24 05:49 UTC. The dated entries made while the design was written are in
 `F12S/design11-work/STATE-HISTORY.txt`.)
 
-**Parts 1 to 5 below are complete; the builders' brief `F12S/BRIEF-LEG11.md` is NOT yet written.** The text was
-read in full, 26 statements are frozen and compiled as a sketch (all six files exit 0 after the last change), the
-final theorem and the assembly leg are derived from them in Lean, the tests and the consumer check are done, the
-legs are laid out for seven builders, and the `sorry`-carrying sketch files are removed from eventeo's shared
-directory. Nothing of the designer's runs on ivory or on eventeo. **Next step (the designer's):** write
-`F12S/BRIEF-LEG11.md` on the pattern of `BRIEF-LEG10.md`, then hand back.
+**The design is complete.** The text was read in full, 26 statements are frozen and compiled as
+a sketch (all six files exit 0 after the last change), the final theorem and the assembly leg are derived from
+them in Lean, the tests and the consumer check are done, the legs are laid out for seven builders, the builders'
+brief is written (`F12S/BRIEF-LEG11.md`), and the `sorry`-carrying sketch files are removed from eventeo's shared
+directory (`R11Defs` stays there, compiled). Nothing of the designer's runs on ivory or on eventeo. No builder has
+started. **Next step (the director's):** issue `BRIEF-LEG11.md` to builders A to G with the leg table of Part 4;
+builder A's first action is leg L0. Round 12 (`F12S/DESIGN-ROUND12.md`, another designer's) does not depend on
+this round; its builders may import the DONE modules of Y1, Y2, M1 and M2, so those names must not change.
 
 ## The answer in short
 
@@ -417,7 +419,7 @@ Other risks, in the order of their weight:
 2. **Exact constants with almost no room:** `.499652 < .5`; the six sizes of case I below `2,000,000` by as little
    as 696; `.094376 < .095`; `V(0) > .623` by `.0006`; the weights by `.000155`. Each is a closed inequality that
    holds, but a builder who replaces a bound of the text by a rounder one will fail; the brief says so.
-3. **Round 10 is imported before its audit.** The round-10 modules in the shared build directory are what
+3. **Round 10 is imported before its build audit and its integration are finished.** The round-10 modules in the shared build directory are what
    `R11Reuse` checked (46 names). A correction or a rename in the integration of round 10 moves our imports; the
    integration leg L27 follows the same procedure as round 10's.
 4. **O2 is one builder's 2,000-line port** and is on no other leg's path except F2's; E also has C5. If E falls
@@ -438,7 +440,8 @@ XII5 itself (its Lemmas 1 to 8 are used through round 10's statements); XII7 Lem
 the statement of Lemma 5 and the head and assembly of PROOF2; the proof of XII14 Proposition E; E8's `Eight.lean`
 and T24's `Class24.lean`; the contributor's `audit.py`, `tests.py`, `reproduce.sh`; the proof bodies of most
 round-10 legs (headers and statements were read; `R10Z1Lem5` and `R10F3Final` in full); `F12S/BRIEF-INT11.md`;
-`F12S/DESIGN-ROUND12.md` (another designer's, written in parallel).
+`F12S/DESIGN-ROUND12.md` and `F12S/BRIEF-LEG12.md` (another designer's, written in parallel) beyond their lines
+about round 11.
 
 ## Rule log
 
@@ -452,4 +455,5 @@ round-10 legs (headers and statements were read; `R10Z1Lem5` and `R10F3Final` in
   `nice -n 19`, 1.5 GB cap for the scripts, compiles only through `compile.sh`; the longest script run took 4
   minutes. Only the designer's own files were written: `F12S/DESIGN-ROUND11.md`, `F12S/BRIEF-LEG11.md`,
   `F12S/sketch/round11/`, `F12S/design11-work/`, and on eventeo `~/research/design11/` and the `R11*` files in
-  `~/research/f12s-r6/`. Nothing was pushed, posted or sent.
+  `~/research/f12s-r6/` (of those, `src/R11Defs.lean`, `build/R11Defs.olean` and the six `logs/R11*.log` remain).
+  Nothing was pushed, posted or sent.

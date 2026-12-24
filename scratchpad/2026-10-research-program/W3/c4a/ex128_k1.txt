@@ -1,0 +1,13 @@
+b=128 L=26 s=13 e=0 h=7 g=6  |R_b|=2  n_lo/b^L=0.039373 n_hi/b^L=0.088388
+kappa=1
+digits a whose whole prefix range lies in the length interval: 26..127 (102 values)
+a=77  prefix range: 1951512156 multiples of b^h
+family: x0=169732496226263291637268480 step=b^7 I=969470999 ; y0=85306441310597 J=206470107526 ; k=0 ; y0^2/B=2.9392
+Lemma W check (corners + 20000 random pairs of X x Y): 0 violations
+sublists: X' = 6000 prefixes (class 0 mod 127, D without repeat; 178228 scanned), Y' = 6000 suffixes (class 0, E without repeat; 95018 scanned)
+pairs of X' x Y': 36000000 ; with (i),(ii),(iii) [leaf pairs of the tree join]: Q = 85699 (share 0.0024)
+pinned evaluation on 85699 of them: in A_b 85699, forcedDigits Nodup 85699, JoinPasses true 0
+all-compatible sublists found: |X''| = 3, |Y''| = 3 (every pair in A_b with forcedDigits Nodup: True, masks: True); JoinPasses true on 0 of 9 pairs
+X'' = [169743150651984640500301824, 169744298927463281761189888, 169744950529649467954561024]
+Y'' = [85306449032303, 85306449519729, 85306452659804]
+seconds: 53.1

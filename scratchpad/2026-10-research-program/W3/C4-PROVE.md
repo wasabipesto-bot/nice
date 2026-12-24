@@ -4,25 +4,34 @@ Labels: [P] proved here, [C] computed (program and range), [J] judgement, [L] le
 
 ## State and next step
 
-State at 2026-12-24 05:47 UTC:
+State at 2026-12-24 06:05 UTC: **the report is complete; nothing is pending and nothing of mine runs on any machine.**
 
-- **Written and complete:** §0 (result in short), §1 (the pinned problem in formulas, Lemma 1.1), §2 (baselines),
-  §3 (dense lists: C4.2, Propositions 3.1 and 3.2, Corollary 3.3, the table of exact counts for b ≤ 38,
-  Theorem K), §4 (tree join; Lemma W, Theorem W′, Proposition W″; exhibits at b = 64, 80, 100, 120), §5 (routes
-  and why each stops), §6 (what a Lean builder could take), §7 (weakest steps, not covered).
-- **Running:** M4 (`justin@mayalaran`, `~/claude/w3-c4a/`), PID 6227, started 2026-12-24 05:33:40 UTC (from
-  `date -u` in the starting call; busy count 0 read in its own call before), `nice -n 19 ./count_small 22 40 >
-  small_22_40.txt`: all bases up to 39 are finished, **b = 40 is the last one**. If it is cut: rerun
-  `./count_small 40 40` there (several minutes) and add the row to the table of §3.3.
-- **eventeo:** nothing of mine runs; my two chains (PID 36904 from 05:37:37 UTC, PID 38340 from 05:41:38 UTC)
-  ended, outputs copied to `W3/c4a/`, hold file `~/research/keep-up.w3-c4a` removed at 05:46 UTC.
+- **Written:** §0 (result in short), §1 (the pinned problem in formulas, Lemma 1.1), §2 (baselines), §3 (dense
+  lists: C4.2, Propositions 3.1 and 3.2, Corollary 3.3, the table of exact counts for b ≤ 40, Theorem K), §4 (tree
+  join; Lemma W with its exhaustive check for b ≤ 34 and the window identity, Theorem W′, Propositions W″ and W‴;
+  exhibits at b = 64, 80, 97, 98, 100, 120, 128), §5 (routes and why each stops), §6 (what a Lean builder could
+  take), §7 (weakest steps, not covered).
+- **M4** (`justin@mayalaran`, `~/claude/w3-c4a/`): two runs of `count_small`. The first (bases 7 to 21, under a
+  second) ran in the foreground of the call that compiled the program, at `nice -n 19`, at about 05:33:30 UTC
+  (my call was issued at 05:33:26); it was not detached and its PID was not recorded; the busy count had been
+  read (0) at 05:30:49. The second: PID 6227, started 2026-12-24 05:33:40 UTC (from `date -u` in the starting
+  call; busy count 0 read in its own call at 05:33:35), ended by itself after base 40 (1,483 s for that base).
+  Outputs copied to `W3/c4a/`. Nothing runs.
+- **eventeo** (`claude@eventeo`, `~/research/w3-c4a/`): six runs, one at a time, each at `nice -n 19` with the
+  start time from `date -u` in the starting call: PID 36904 from 05:37:37 UTC, PID 38340 from 05:41:38 UTC,
+  PID 42614 from 05:50:40 UTC, PID 44796 from 05:57:22 UTC, PID 45940 from 06:00:11 UTC, PID 46788 from
+  06:02:50 UTC. All ended, outputs copied to `W3/c4a/`; hold file `~/research/keep-up.w3-c4a` removed (last time
+  06:05 UTC). Nothing runs.
+- **ivory:** only runs of a second or less (the self-test of `pinned.py` for b ≤ 13, `exhibit.py` at b = 44, 48
+  with small caps, `lemma_w_check.py` at eight bases up to 25, `window_identity_check.py`). Nothing runs.
 - **Files** (`W3/c4a/`): `pinned.py` (pinned definitions transcribed, with the decomposition of §1 and its
-  self-test), `count_small.c` and its outputs `small_7_21.txt`, `small_22_40.txt`, `count_check.py` and
-  `check_7_21.txt` (the same counts from `pinned.py`), `exhibit.py` and `ex64_class.txt`, `ex80.txt`,
-  `ex100.txt`, `ex100_ver300k.txt` (first run, 300,000 pairs verified), `ex120.txt`.
-- **Next step:** add the row b = 40 to §3.3 when PID 6227 has ended; then nothing is pending. Open for a
-  successor: Theorem K's window query (the dense kernel, §3.4, §5.1); a lower bound for the alive entries of the
-  family of §4 for general b (it would turn §4.3 [J] into a theorem); explicit sizes for κ = 1.
+  self-test); `count_small.c` with `small_7_21.txt`, `small_22_40.txt`; `count_check.py` with `check_7_21.txt`
+  (the same counts from `pinned.py`); `exhibit.py` with `ex64_class.txt`, `ex80.txt`, `ex97_k1.txt`,
+  `ex98_k1_all.txt` (`ex98_k1.txt`: first run, 300,000 pairs verified), `ex100.txt` (`ex100_ver300k.txt`: first
+  run), `ex120.txt`, `ex128_k1.txt`; `lemma_w_check.py` with `lemma_w_7_34.txt`; `window_identity_check.py` with
+  `window_identity.txt`.
+- **Open for a successor:** Theorem K's window query (the dense kernel, §3.4, §5.1); a lower bound for the
+  alive entries of the family of §4 for general b (it would turn §4.3 [J] into a theorem).
 
 ## 0. Result in short
 
@@ -41,11 +50,11 @@ Nothing here settles conjecture 4, and the dense regime is **not** closed. What 
    is (b/(b − 4s))^s = e^(0.051·b) in the model and is measured here exactly for b ≤ 40. C4.2 lists the pairs passing
    half of the window; its output term is then larger than Z by e^(Θ(b)), and its cost formula loses every saving
    at window width 2s/3. A reduction (Theorem K): a per-suffix *window query* at cost |A|^(1−δ₀) + output gives
-   the pinned bound for every input with M ≥ 4^b. That query is the open kernel of the dense regime.
+   the pinned bound for every input with M ≥ b²·4^b. That query is the open kernel of the dense regime.
 4. **[P] §4.** An explicit product family of valid lists, of sizes about b^(s/2−2) each, on which **every** pair
    fails `JoinPasses` for one reason: a single digit a is both the leading digit of n² (a forced digit) and the
    top window digit (Lemma W, Theorem W′). On sublists of it Z = 0 while any algorithm that tests the window pair
-   by pair on the forced-compatible pairs (the tree join) pays Q. [C] exhibits at b = 64 and b = 100.
+   by pair on the forced-compatible pairs (the tree join) pays Q. [C] exhibits at b = 64, 80, 97, 98, 100, 120, 128.
 5. **[J] §5.** The routes tried for the kernel and why each stops.
 
 ## 1. The pinned problem in formulas
@@ -202,7 +211,7 @@ digits avoids them with probability 1 − f/b, so Q/Z ≈ (b/(b − 4s))^s when 
 
 **[C] Complete lists, exact** (`W3/c4a/count_small.c`, unsigned 128-bit integers, run on the M4, output
 `small_7_21.txt`, `small_22_40.txt`, copies in `W3/c4a/`; for 7 ≤ b ≤ 21 the same counts were recomputed from
-`pinned.py` by `count_check.py` on eventeo: identical lines; every base 7 ≤ b ≤ 39 was run; the bases not listed
+`pinned.py` by `count_check.py` on eventeo: identical lines; every base 7 ≤ b ≤ 40 was run; the bases not listed
 (7, 11, 15, 16, 19, 21, 23, 26, 27, 31, 35, 36, 39) have no n ∈ A_b in the valid range, so Q = Z = 0;
 "low w" = the pairs counted in Q whose lowest w window digits avoid the forced digits, so low s = Z):
 
@@ -228,14 +237,15 @@ digits avoids them with probability 1 − f/b, so Q/Z ≈ (b/(b − 4s))^s when 
 | 34 | 3 | 5.10·10¹⁰ | 873,354,282 | 95,758,887 | 62,744,216 | 41,126,086 | | 26,972,781 | 3.55 | 3.69 |
 | 37 | 4 | 3.42·10¹² | 24,600,244,252 | 1,705,496,684 | 1,096,081,257 | 705,010,680 | 453,857,670 | 292,412,598 | 5.83 | 9.64 |
 | 38 | 4 | 4.23·10¹² | 17,332,034,847 | 1,227,165,225 | 788,870,405 | 507,407,878 | 326,549,798 | 210,274,923 | 5.84 | 8.90 |
+| 40 | 4 | 6.39·10¹² | 475,622,126,676 | 28,612,606,975 | 18,586,091,270 | 12,077,797,715 | 7,851,658,676 | 5,106,191,437 | 5.60 | 7.72 |
 
-(b = 40 is still running at the time of writing; see "State".) Within one value of s the measured Q/Z rises
-towards the model column as b grows (at the first bases of each s the lists D(x) have fewer than 2s entries
-[J]); from one s to the next it rises by the factor of one more window digit: about 1.2, 2.1, 3.6, 5.8 for
-s = 1, 2, 3, 4. Each further window digit removes a share 0.34 to 0.36 of the survivors at s = 3, 4 (the
+Within one value of s the ratio of the measured Q/Z to the model column rises towards 1 as b grows (0.64 at
+b = 28 to 0.96 at b = 34 for s = 3; 0.60, 0.66, 0.73 at b = 37, 38, 40 for s = 4; at the first bases of each s
+the lists D(x) have fewer than 2s entries [J]). From one s to the next the measured Q/Z rises by the factor of
+one more window digit: about 1.2, 2.1, 3.6, 5.7 for s = 1, 2, 3, 4. Each further window digit removes a share 0.34 to 0.36 of the survivors at s = 3, 4 (the
 columns low 1, low 2, …); the model with f = 4s predicts 4s/b = 0.35 to 0.43 there. Extrapolated by the model [J]: 16.8 at
 b = 64, 165 at b = 100, 1.5·10²² at b = 1000. The filter of C4.2 (lowest ⌊s/2⌋ digits) leaves
-low 2/Z = 2.41 at b = 37, 38.
+low 2/Z = 2.41 at b = 37, 38 and 2.37 at b = 40.
 
 ### 3.4 The reduction: a window query is all that is missing for dense lists
 
@@ -318,6 +328,28 @@ Next, n³ = x³B³ + 3x²yB² + 3xy²B + y³. By (W1), b^(2h) | x² with 2h ≥ 
 3x²yB² and x³B³. So n³ ≡ 3xy²B + y³ = N·ψ (mod N), i.e. n³ = qN + r with r = N·(ψ − ⌊ψ⌋). Then
 `dig b (n³) (L+s−1)` = ⌊n³/(N/b)⌋ mod b = (qb + ⌊rb/N⌋) mod b = ⌊b·(ψ − ⌊ψ⌋)⌋ = a by (W3). ∎
 
+**[C] Lemma W, exhaustively at small bases** (`W3/c4a/lemma_w_check.py`, eventeo, output `lemma_w_7_34.txt`).
+For every base 7 ≤ b ≤ 34: every prefix with (W1) and with (W2) for some a and some κ ∈ {0, 1} (3,578 prefixes
+in all; none for b ≤ 11, where no multiple of b^h lies in [U/b, U)), and every suffix y < B: 118,119,118 pairs
+scanned, 3,594,046 of them with (W3). On all of these the pinned `commonTop` begins with a, the pinned
+`dig b (n³) (L+s−1)` is a, and the pinned `JoinPasses` is false: 0 violations. Both values of κ occur at every
+base from 12 on. 3,889 of these pairs satisfy (i), (ii), (iii): pairs removed by the window alone.
+
+**Corollary (the window as a fractional part) [P].** If b^h divides x, then for every y < B
+
+  W(x, y) = ⌊B·(ψ(x, y) − ⌊ψ(x, y)⌋)⌋.
+
+*Proof.* As in the proof of Lemma W, n³ = qN + r with r = N·(ψ − ⌊ψ⌋). Since N = b^L·B,
+W = ⌊n³/b^L⌋ mod B = ⌊r/b^L⌋ = ⌊B·(ψ − ⌊ψ⌋)⌋. ∎
+
+So on prefixes x = b^h·x″ the whole window is the s-digit expansion of the fractional part of
+3·x″·y²/(b^g·B) + y³/N, a form linear in x″. *Example [P]:* if 3 | b and s + e ≥ 2, the prefix x = U/3 is a
+multiple of b^h, and for every y with y² < B: ψ = (y² + y³/(U·B))/B with y³ < U·B, so **W(x, y) = y²**; the
+window digits are then the low s digits of y², which are the first s entries of E(y): every such pair fails (iv)
+(s ≥ 1). [C] `W3/c4a/window_identity_check.py` (ivory, under a second, output `window_identity.txt`): the
+identity and W = y² hold with the pinned definitions at b = 12, 15, …, 39, 60, 99, 120, 300 for x = U/3 and all
+y with y² < B (the first 3,000 of them at b ≥ 60).
+
 **Theorem W′ (rectangles) [P].** Let a, κ be as above, x₀ ≤ x₁ multiples of b^h in [U/b, U) that both satisfy
 (W2), y₀ ≤ y₁ < B, and k an integer with k + a/b ≤ ψ(x₀, y₀) and ψ(x₁, y₁) < k + (a + 1)/b. Put
 X = {x ∈ [x₀, x₁] : b^h | x}, Y = [y₀, y₁]. Then `JoinInput b X Y`, every pair of X × Y satisfies (W1) to (W3),
@@ -346,14 +378,32 @@ b ≥ 57). So some y₀ ∈ [y_s, y_t] and some integer k have k + (a + 1/4)/b �
 
 **Remark [P] (the family inside A_b).** With κ = 0 every n = xB + y of the family has len(n²) = 2L. If a³ ≥ b
 then n ≥ b^L·√(a/b) gives n³ ≥ b^(3L−1), λ(n) = 5L; if (a+1)³ ≤ b then b^(3L−2) < n³ < b^(3L−1), λ(n) = 5L − 1.
-So (i) holds on the whole family when b ≡ 0 (mod 5) and a³ ≥ b, or b ≡ 4 (mod 5) and (a+1)³ ≤ b. (For
-b ≡ 2, 3 (mod 5) one needs κ = 1; the lemma and Theorem W′ cover it, sizes not written out.) Condition (ii)
-holds on the sublists with x ≡ r₁, y ≡ r₂ (mod b − 1), r₁ + r₂ ∈ R_b.
+So (i) holds on the whole family when b ≡ 0 (mod 5) and a³ ≥ b, or b ≡ 4 (mod 5) and (a+1)³ ≤ b.
+With κ = 1 every n of the family has len(n²) = 2L − 1 and b^(L−1)·√a ≤ n < b^(L−1)·√(a+1). If a³ ≥ b² then
+b^(3L−2) ≤ n³ < b^(3L−1) (as (a+1)^(3/2) ≤ b^(3/2)), λ(n) = 5L − 2; if (a+1)³ ≤ b² then n³ < b^(3L−2),
+λ(n) = 5L − 3. So (i) holds on the whole family when b ≡ 3 (mod 5) and a³ ≥ b², or b ≡ 2 (mod 5) and
+(a+1)³ ≤ b². (For b ≡ 1 (mod 5), λ ≤ 5L = b − 1 and A_b is empty.) Condition (ii) holds on the sublists with
+x ≡ r₁, y ≡ r₂ (mod b − 1), r₁ + r₂ ∈ R_b.
+
+**Proposition W‴ (sizes for κ = 1) [P].** Let s ≥ 8 (that is b ≥ 77) and a ∈ {1, …, b − 1}. There are x₀, y₀
+such that Theorem W′ applies with κ = 1 to X = {x₀ + i·b^h : 0 ≤ i < I}, Y = {y₀ + j : 0 ≤ j < J},
+
+  I = ⌊b^(g−2)/108⌋,  J = ⌊b^(s/2−3/2)/72⌋  (both at least ⌊b^(s/2−5/2)/108⌋).
+
+*Proof.* The proof of W″ with these changes. (1) For κ = 1, (W2) holds if U·√a/b ≤ x and x + 1 ≤ U·√(a+1)/b.
+This interval has length U/(b·(√(a+1) + √a)) − 1 ≥ U/(2b^(3/2)) − 1 and lies in [U/b, U). With x₀ the least
+multiple of b^h that is ≥ U·√a/b, x₀ + i·b^h satisfies (W2) for 0 ≤ i ≤ b^(g−3/2)/2 − 2. (2) The step bound is
+unchanged; x₀/U ≥ 1/b gives ψ(x₀, y) − ψ(x₀, y′) ≥ 3(y² − y′²)/(b·B). (3) With y_s = ⌈b^(s/2)⌉,
+y_t = ⌈2·b^(s/2+1/2)⌉: y_t² − y_s² ≥ 2·b^(s+1), so ψ(x₀, ·) increases by at least 6 between them, in steps of at
+most 6(y_t + 1)/B ≤ 18·b^(1/2−s/2) ≤ 1/(4b) (as b^(s/2−3/2) ≥ 72). So y₀ ∈ [y_s, y_t] and k exist as before.
+(4) All y that occur are below 3·b^(s/2+1/2) < B. For j < J: ψ(x, y₀ + j) − ψ(x, y₀) ≤ (J − 1)·18·b^(1/2−s/2) < 1/(4b).
+For i < I: ψ(x₀ + i·b^h, y) − ψ(x₀, y) = 3·i·y²/(b^g·B) ≤ 27·i·b^(1−g) < 1/(4b). And I − 1 ≤ b^(g−3/2)/2 − 2
+(g ≥ 4, b ≥ 77). ∎
 
 **What this gives.** On X′ × Y′ ⊆ X × Y (X′, Y′ any sublists of residue classes as above) the output is empty
 by a one-line reason, the same for all pairs, while the tree join tests the window of every pair with (iii):
-cost Q(X′, Y′), Z = 0. The family has at least ⌊b^(s/2−2)/108⌋ entries on each side (s ≥ (b − 6)/10), far beyond 2^(O(b)) for
-large b; its sublists cover all of regime (iii). Lemma W is also a first case in which condition (iv) is decided for a whole
+cost Q(X′, Y′), Z = 0. The family has at least ⌊b^(s/2−2)/108⌋ entries on each side for κ = 0 and ⌊b^(s/2−5/2)/108⌋ for κ = 1
+(s ≥ (b − 6)/10), far beyond 2^(O(b)) for large b; its sublists cover all of regime (iii). Lemma W is also a first case in which condition (iv) is decided for a whole
 rectangle at once: when U | x² the window is the digit string of the fractional part of the smooth function ψ.
 
 ### 4.3 Exhibits by exact computation
@@ -364,10 +414,13 @@ random pairs with the pinned definitions, takes the sublists X′ (one residue c
 and Y′ (one class, E(y) without repeat), counts the pairs with disjoint digit sets, and evaluates the pinned
 `JoinPasses`, `A b` and `Nodup` on them. Run on eventeo.
 
-All four runs: Lemma W held on the four corners and 20,000 random pairs of the rectangle (0 violations), and on
+All seven runs: Lemma W held on the four corners and 20,000 random pairs of the rectangle (0 violations), and on
 the forced-compatible pairs of the sublists the pinned evaluation gave: all in A_b, all with `forcedDigits`
 Nodup, **`JoinPasses` true on 0**. X′ = the alive prefixes of one residue class mod b − 1 (the first 6,000 of them
-at b = 100, 120), Y′ likewise.
+at b = 97, 100, 120, 128; at b = 98 the whole class, 5,703 alive of 30,311), Y′ likewise. κ = 0 at b = 64, 80, 100,
+120 (b ≡ 4, 0 mod 5) and κ = 1 at b = 98, 128 (b ≡ 3 mod 5) and b = 97 (b ≡ 2 mod 5): all four residues of b
+mod 5 with A_b nonempty occur. The digits a admitted by the script for (i) are exactly those of the Remark
+(a ≥ 5 at b = 120, a ≥ 22 at b = 98, a ≥ 26 at b = 128, a ≤ 20 at b = 97).
 
 | b | s, e, h | a | rectangle I × J | \|X′\| × \|Y′\| (scanned) | Q = pairs with (i), (ii), (iii) | share | pinned `JoinPasses` true | file |
 |---|---|---|---|---|---|---|---|---|
@@ -375,12 +428,17 @@ at b = 100, 120), Y′ likewise.
 | 80 | 8, 0, 4 | 42 | 173,559 × 89,274 | 671 × 207 (2,197, 1,130) | 4,946 | 3.6 % | 0 of 4,946 | `ex80.txt` |
 | 100 | 10, 0, 5 | 52 | 34,175,844 × 17,583,389 | 6,000 × 6,000 (34,705, 68,557) | 447,056 | 1.24 % | 0 of 447,056 | `ex100.txt` |
 | 120 | 12, 0, 6 | 62 | 8,551,040,761 × 4,400,259,890 | 6,000 × 6,000 (51,641, 75,524) | 168,403 | 0.47 % | 0 of 168,403 | `ex120.txt` |
+| 97 (κ = 1) | 10, 0, 5 | 11 | 6,247,201 × 150,120,347 | 6,000 × 6,000 (30,990, 49,912) | 397,176 | 1.10 % | 0 of 397,176 | `ex97_k1.txt` |
+| 98 (κ = 1) | 10, 0, 5 | 60 | 2,940,179 × 45,178,507 | 5,703 × 6,000 (30,311, 56,060) | 344,014 | 1.01 % | 0 of 344,014 | `ex98_k1_all.txt` |
+| 128 (κ = 1) | 13, 0, 7 | 77 | 969,470,999 × 206,470,107,526 | 6,000 × 6,000 (178,228, 95,018) | 85,699 | 0.24 % | 0 of 85,699 | `ex128_k1.txt` |
 
 Rectangles: b = 64: x₀ = 777472966656, step 64⁴, y₀ = 69,340; b = 80: x₀ = 1215624806400000, step 80⁴,
 y₀ = 20,219,447; b = 100: x₀ = 72111025510000000000, step 100⁵, y₀ = 4,920,401,638; b = 120:
-x₀ = 6408850993361989632000000, step 120⁶, y₀ = 1,466,016,621,663 (k = 0 in all four).
+x₀ = 6408850993361989632000000, step 120⁶, y₀ = 1,466,016,621,663; b = 98: x₀ = 6458182399399614240, step 98⁵,
+y₀ = 14,570,032,152; b = 128: x₀ = 169732496226263291637268480, step 128⁷, y₀ = 85,306,441,310,597; b = 97:
+x₀ = 2521401183801991113, step 97⁵, y₀ = 9,181,752,343 (k = 0 in all seven).
 
-The search for sublists in which *every* pair has (iii) found only small ones (2 × 2, 4 × 3, 3 × 7, 3 × 3):
+The search for sublists in which *every* pair has (iii) found only small ones (2 × 2, 4 × 3, 3 × 7, 3 × 3, and 4 × 3, 5 × 3, 3 × 3 at b = 97, 98, 128):
 on these lists the share of forced-compatible pairs among pairs of alive entries is a few per cent, the model
 rate for disjoint digit sets. So the exhibit is: **Z = 0, and the tree join performs Q = 447,056 window tests on
 two lists of 6,000 entries at b = 100** (Q ≈ 0.012·|X′|·|Y′|: quadratic in the list length with a constant that
@@ -390,10 +448,12 @@ are 99 × 8 admissible pairs of classes.
 
 **[J] Large b.** Measured above: alive shares 0.36 (prefixes) and 0.35 (suffixes) at b = 64, 0.31 and 0.18 at
 b = 80, 0.17 and 0.09 at b = 100, 0.12 and 0.08 at b = 120; among pairs of alive entries the share with disjoint
-digit sets was 6.0 %, 3.6 %, 1.24 %, 0.47 % (uniform-digit model (1 − 2s/b)^(2s): 8.3 %, 2.8 %, 1.15 %, 0.47 %). If, as in the model, these shares are e^(−cb) for large b (c ≈ 0.094 for
-4s distinct digits in all, of which about 0.047 for the disjointness alone), then on sublists X′, Y′ of alive
-entries of size M the tree join costs e^(−0.047b)·M² against the allowed C·b^k·(1 + M^(2−δ)): it fails as soon as
-M^δ ≥ C·b^k·e^(0.047b), and the family has room for M up to about b^(s/2−2). By pigeonhole on the at most 4^b
+digit sets was 6.0 %, 3.6 %, 1.24 %, 0.47 % (uniform-digit model (1 − 2s/b)^(2s): 8.3 %, 2.8 %, 1.15 %, 0.47 %). At the
+κ = 1 bases: alive shares 0.19 and 0.12 at b = 97, 0.19 and 0.11 at b = 98, 0.034 and 0.063 at b = 128; disjoint
+share 1.10 %, 1.01 %, 0.24 % (model 0.99 %, 1.04 %, 0.27 %). If, as in the model, these shares are e^(−cb) for large b (c ≈ 0.094 for
+4s distinct digits in all, of which about 0.045 for the disjointness alone), then on sublists X′, Y′ of alive
+entries of size M the tree join costs e^(−0.045b)·M² against the allowed C·b^k·(1 + M^(2−δ)): it fails as soon as
+M^δ ≥ C·b^k·e^(0.045b), and the family has room for M up to about b^(s/2−2) (b^(s/2−5/2) for κ = 1). By pigeonhole on the at most 4^b
 pairs of masks there are then also sublists X″, Y″ with **all** pairs forced-compatible and
 |X″|·|Y″| ≥ 4^(−b)·Q(X′, Y′). What is not proved: any lower bound on the number of alive prefixes and suffixes in
 the family for general b (that is a statement about the middle digits of y³ for half-length y and about the
@@ -459,7 +519,7 @@ The two regimes did not close, so there is no program statement to hand over. Wh
 this report, in decreasing order of usefulness:
 1. Lemma 1.1 as stated (an `iff` between `JoinPasses b x y` and (i) to (iv), for U/b ≤ x < U, y < B), with
    `forcedDigits b x y = E y ++ D x` and `joinWindow b x y = (List.range s).map (dig b (W x y))`.
-2. Lemma W: under (W1), (W2), (W3), `¬ JoinPasses b x y`; and Theorem W′ (`joinOutput b X′ Y′ = []` on
+2. Lemma W: under (W1), (W2), (W3), `¬ JoinPasses b x y`; its corollary W = ⌊B·frac ψ⌋ for b^h | x; and Theorem W′ (`joinOutput b X′ Y′ = []` on
    rectangles). Both are finite arithmetic (divisibility, monotonicity, one division with remainder).
 3. Proposition 3.2: `MiddleUsesLeftover b n → n ∈ A b → 12 ≤ b → JoinPasses b x y` for n = x·b^s + y.
 The algorithmic statements (Propositions 2.1, 2.2, Theorem K) would each need a RAM program and a proof of
@@ -468,15 +528,15 @@ The algorithmic statements (Propositions 2.1, 2.2, Theorem K) would each need a 
 ## 7. Weakest steps, what was not covered
 
 - **Weakest step of what is labelled [P]:** the operation counts of Propositions 2.1, 2.2 and Theorem K are in
-  the word model described in §1, not `RunsWithin` proofs; the constants of Proposition W″ (108, 72, s ≥ 6) were
-  derived by hand once and the hypotheses of Theorem W′ are what the script tests exactly (the script's I, J are
+  the word model described in §1, not `RunsWithin` proofs; the constants of Propositions W″ and W‴ (108, 72, s ≥ 6, s ≥ 8) were
+  derived by hand (W″ re-derived a second time, W‴ once) and the hypotheses of Theorem W′ are what the script tests exactly (the script's I, J are
   larger than the proposition's because it uses the exact conditions). Corollary 3.3 rests on two leads that were
   not re-read here ([L1] the outside proof of conjecture 3, [L2] Lemma 3 of `W2/C24-ASSESSMENT.md`).
 - **Not proved:** any bound poly(b)·(M^(2−δ) + Z) for the true window beyond Corollary 2.3; any lower bound on a
   RAM; the failure of the tree join for large b as a theorem (it needs a lower bound on the number of alive
   entries of the family of §4, or an upper bound for Z on complete lists; §4.3 [J]).
 - **Not covered:** C4.2's argument was not re-derived (taken as [L] with its two referee reports; referee B's
-  report was not read, only A's); the Lean file of C4.2 was not looked at; the case κ = 1 of the family
-  (b ≡ 2, 3 mod 5) has no explicit sizes; no exhibit at a base with κ = 1; the uniform-digit model figures
-  (0.0511, 0.094, 0.047) are model arithmetic, compared with exact counts only for b ≤ 40 and at b = 64, 100 on
-  the family.
+  report was not read, only A's); the Lean file of C4.2 was not looked at; the file of
+  assignment C4B (`W3/C4-REFUTE.md`) held only its State section when last read (05:53 UTC), so nothing of it
+  is used and its reduction is not assessed; the uniform-digit model figures (0.0511, 0.094, 0.045) are model arithmetic,
+  compared with exact counts only for b ≤ 40 and on the family at the seven bases of §4.3.

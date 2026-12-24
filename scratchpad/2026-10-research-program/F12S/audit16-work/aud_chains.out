@@ -1,0 +1,63 @@
+S0 integer conditions, min over P in [2e6, 2.3e6) all integers + sparse to 1e10:
+   T>.29968P (100000T-29968P) min 3700000 at P 2000000 OK
+   T<.3P (3P-10T) min 6021 at P 2000007 OK
+   b/T<26.7 (267T-10b) min 38989 at P 2000000 OK
+   (E-6)-(2T-1) min 0 at P 2000001 OK
+   F1: L-(P+1029)-E8 min 171 at P 2000001 OK
+   M3: T2-.3999P (x10000) min 1982002 at P 2000002 OK
+   5ceil(L/2)-4P min 1 at P 2000001 OK
+   5L-(8P+1) min 0 at P 2000003 OK
+W1: w_j - 2W(jP/b):
+   P 2000000 min margin 0.000155 at j=12
+   P 10000000 min margin 0.000155 at j=12
+   P 1000000000000 min margin 0.000155 at j=12
+   sum w = 1877/250
+P0 2000000 E8 1198800 T8 599397 b/T 26.69350
+O1 median cost 2b sqrt(m)/T^2 + 8/b^3 = 0.356271 (< .357)
+O1 .357 + 7.508*.019 = 124913/250000
+O1 actual cost + 7.508*.019 = 0.498923
+O1 theta <= 2.879e-05 ; m*theta <= 293.37 (< 300) [text chain 26.7*8^.75/(3.14 sqrt .019) = 293.44]
+O1 inactive theta >= (.5-15*300/m)/15 = 0.0333 (> .03)
+smooth cost par*L*m^1.5/T^2 + 8/b^3 with L=1.14 (sin^2 r10 o2_hL): 0.173335
+smooth cost par*L*m^1.5/T^2 + 8/b^3 with L=1.17 (sin^2 text): 0.177896
+smooth cost par*L*m^1.5/T^2 + 8/b^3 with L=1.282 (sin text): 0.194926
+smooth cost par*L*m^1.5/T^2 + 8/b^3 with L=1.29 (sin r10 o3_hL): 0.196142
+O2: 8m/(3.14T) = 68.009 (< 68.1)
+  row q=1 t=1-69 J=6 V1=99: size 1998675 (margin 1325)  Cmax 3.1291  C(q,t1+2) 0.5391  total 0.23766 (< .245)
+  row q=1 t=71-175 J=4 V1=34: size 1999304 (margin 696)  Cmax 0.5391  C(q,t1+2) 0.0868  total 0.23658 (< .245)
+  row q=3 t=1-107 J=4 V1=52: size 1998208 (margin 1792)  Cmax 0.9082  C(q,t1+2) 0.1761  total 0.23780 (< .245)
+  row q=3 t=109-173 J=4 V1=21: size 1998805 (margin 1195)  Cmax 0.1761  C(q,t1+2) 0.0683  total 0.21879 (< .245)
+  row q=5 t=1-147 J=4 V1=29: size 1992701 (margin 7299)  Cmax 0.4281  C(q,t1+2) 0.0686  total 0.23650 (< .245)
+  row q=7 t=1-157 J=4 V1=20: size 1969536 (margin 30464)  Cmax 0.2274  C(q,t1+2) 0.0408  total 0.23487 (< .245)
+  q>=9: C(q,1) = ['0.1335', '0.0588', '0.0145', '0.0007']
+  V(0) >= (1 - D_T(s/m))/2 at s=100: 0.4982
+O3 |tau|>=17: .357+.501(26.7/(3.14*17))^2+.000001 = 0.48234; actual b/T: 0.35644
+O3 sizes 180^3+35^3*15^2 = 15478875 < m = 16000000
+O3 with L=1.282: near 0.00286 tail 0.00940 V0>=0.62436 |Vm|<=0.22447 cost 0.19493 ; cost+.501|Vm|+1e-6 = 0.30739 vs V0/2 = 0.31218 (margin 0.00479); with text .623/.227: 0.30865 vs .3115
+O3 with L=1.29: near 0.00288 tail 0.00940 V0>=0.62434 |Vm|<=0.22449 cost 0.19614 ; cost+.501|Vm|+1e-6 = 0.30861 vs V0/2 = 0.31217 (margin 0.00356); with text .623/.227: 0.30987 vs .3115
+O3 ends: ceil(2 sqrt m)+4 < .01m: True ; .051m < .5994P-6: True
+E1 end error 0.125961 (< .127)
+E2 8Pz <= 38.404 (< 40); (.5-.127)/7.508 = 0.04968 (>= .049?)
+E2 |t|>=18: 0.49667  sum i^-2 to 15 = 1.5804
+E2 8P/(3.14 T i|t|): constant 8/(3.14*.29968) = 8.5016 (<= 8.52)
+E2 |t|=16, Q=2: text chain 0.48924, actual D_T 0.41801
+E2 |t|=16, Q=4: text chain 0.40653, actual D_T 0.37249
+E2 |t|=16, Q=6: text chain 0.32902, actual D_T 0.31768
+E2 sin(2piT/P)= 0.9516 (<.96); (.96/(2*3.14*.29968))^2 = 0.2602 (< .265); actual D_T(2/P) = 0.2554
+E2 Q=8,|t|=8: (.81/(3.14*.29968))^2 = 0.74096, .127+.501*that = 0.49822; actual .127+2W(P/b..)*D_T(1/P) uses 2W(8P/b)=0.50000 D_T(1/P)=0.73731 -> 0.49565
+E2 Q>=10 at .127: 0.390 ; Q=9 at .095: 0.472 ; Q=9 at .127: 0.504
+M3 T2 = 799999, middle error 0.094376 (< .095)
+A1 345^2 + 9*21^2*49 = 313506 ; 345^2*7 + 3*21*345*49 = 1898190
+E6 6|tau|qd^2 max = 258048 ; P+4qd+5 max = P + 197
+C1m majorant 3/2 + C(16,8)/4^8 = 1.696380615234375 (< 1.698)
+C4 row (2,2) P=2000000: min ratio 1.02209 at Ec=1198802 (S=1000198 R=299200 H=75000); min arc room 383.0 residues
+C4 row (2,2) P=2000029: min ratio 1.02209 at Ec=1198818 (S=1000214 R=299204 H=75000); min arc room 392.0 residues
+C4 row (2,2) P=5000000: min ratio 1.61607 at Ec=2997001 (S=2500499 R=748000 H=187500); min arc room 983.0 residues
+C4 row (2,2) P=100000000: min ratio 7.22731 at Ec=59940001 (S=50009999 R=14960000 H=3750000); min arc room 19983.0 residues
+C4 row (2,6) P=2000000: min ratio 2.29941 at Ec=1600000 (S=799599 R=820000 H=80000); min arc room 36361.0 residues
+C4 row (2,6) P=2000029: min ratio 2.29939 at Ec=1600119 (S=799611 R=820011 H=80000); min arc room 36393.0 residues
+C4 row (2,6) P=5000000: min ratio 3.63569 at Ec=4000000 (S=1998999 R=2050000 H=200000); min arc room 90961.0 residues
+C4 row (2,6) P=100000000: min ratio 16.25929 at Ec=80000000 (S=39979999 R=41000000 H=4000000); min arc room 1819961.0 residues
+C4 text (2,2): .03749(.0747/2-.0001)1414/2 = 0.98733 vs .849/.875 = 0.97029
+C4 separations: 10*55^3 = 1663750 ; 3*700^2 = 1470000
+C5: 32 sqrt(P)+58 = 320058 < .023P = 2300000; (6+4sqrtP)/P = 0.00040

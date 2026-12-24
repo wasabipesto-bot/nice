@@ -7,6 +7,7 @@ value function W of W3/P1T-SMALL-PRIMES.md (Lemma W), started from the exact tal
            UW_k = sum over (e, pi) of P[e][pi] * W_{k-2}(q - e, q - (4 - e), pi)   (lines "P e pi n" of tally_<b>_2.txt)
   margin_old(k) = SavingsEven_k + n1/(q-1) - Excess_k          (the margin of MID section 4.4)
   margin_new(k) = SavingsEven_k + (q-2) - UW_k/P_k - Excess_k
+  margin_W4(k)  = the same with W4 (Lemma W4) in place of W
 The even part is evaluated in floating point exactly as W3/pt/thm1.py does (its functions are copied below); UW_k/P_k
 is an exact fraction converted at the end.  Output: per prime the least margins over 6 <= k <= q and the list of k
 with margin_new < 0; a per-k table in acc41_out.txt.
@@ -70,6 +71,34 @@ def W(n, f0, f1, pi):
     return m * max(a[0] + b_[1], a[1] + b_[0]) + (fp - m) * max(a[0], a[1])
 
 
+@lru_cache(maxsize=None)
+def W4(n, f0, f1, pi, q):
+    """Lemma W4 (the same function as in hybrid.py)"""
+    if n == 0:
+        return 1
+    fp, fo = (f1, f0) if pi else (f0, f1)
+    m = min(fp, fo)
+    a = [0, 0]
+    b_ = [0, 0]
+    if fp >= 2:
+        g0, g1 = (f0, f1 - 2) if pi else (f0 - 2, f1)
+        a = [W4(n - 1, g0, g1, 0, q), W4(n - 1, g0, g1, 1, q)]
+    if m >= 1:
+        b_ = [W4(n - 1, f0 - 1, f1 - 1, 0, q), W4(n - 1, f0 - 1, f1 - 1, 1, q)]
+    lo = max(0, fp - (q + 1) // 2)
+    best = 0
+    for g in range(lo, fp - lo + 1):
+        h = fp - g
+        if b_[1] >= b_[0]:
+            x = min(g, m)
+            y = min(h, m - x)
+        else:
+            y = min(h, m)
+            x = min(g, m - y)
+        best = max(best, g * a[0] + h * a[1] + x * b_[1] + y * b_[0])
+    return best
+
+
 def run(q, PH, out):
     b = 2 * q
     P = {}
@@ -104,16 +133,22 @@ def run(q, PH, out):
         sav_even = 0.5 * sum(n[d] * (1 - s[d]) for d in s)
         UW = sum(c * W(k - 2, q - e, q - (4 - e), pi) for (e, pi), c in P.items())
         usave = float((q - 2) - Fr(UW, Pk))
+        UW4 = sum(c * W4(k - 2, q - e, q - (4 - e), pi, q) for (e, pi), c in P.items())
+        usave4 = float((q - 2) - Fr(UW4, Pk))
+        new4 = sav_even + usave4 - exc
         old = sav_even + n1 / (q - 1) - exc
         new = sav_even + usave - exc
-        res.append((k, old, new, usave, exc, sav_even))
+        res.append((k, old, new, usave, exc, sav_even, new4))
         out.write(f"q={q} k={k} excess={exc:.4f} savings_even={sav_even:.4f} unit_old={n1 / (q - 1):.4f} unit_W={usave:.4f} "
-                  f"margin_old={old:.4f} margin_new={new:.4f}\n")
+                  f"margin_old={old:.4f} margin_new={new:.4f} unit_W4={usave4:.4f} margin_W4={new4:.4f}\n")
     wo = min(res, key=lambda r: r[1])
     wn = min(res, key=lambda r: r[2])
     bad = [r[0] for r in res if r[2] < 0]
+    w4 = min(res, key=lambda r: r[6])
+    bad4 = [r[0] for r in res if r[6] < 0]
     print(f"q={q}: least margin_old {wo[1]:.4f} (k={wo[0]}); least margin_new {wn[2]:.4f} (k={wn[0]}); "
-          f"{'closes at every 6<=k<=q' if not bad else 'fails at k=' + str(bad)}")
+          f"{'closes at every 6<=k<=q' if not bad else 'fails at k=' + str(bad)}; "
+          f"with W4: least margin {w4[6]:.4f} (k={w4[0]}), {'closes' if not bad4 else 'fails at k=' + str(bad4)}")
 
 
 PH = T1.phi_table(200)
