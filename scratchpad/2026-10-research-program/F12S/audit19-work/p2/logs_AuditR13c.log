@@ -1,0 +1,4 @@
+DEFEQ chkT_sound: true; first difference: sketch @NPow.toPow | compiled @instPowNat
+DEFEQ chkU_sound: true; first difference: sketch @NPow.toPow | compiled @instPowNat
+DEFEQ nest_sum: true; no structural difference (binder names or levels only): levels [u_1] vs [u_1]
+DEFEQ chkJ_sound: true; no structural difference (binder names or levels only): levels [] vs []

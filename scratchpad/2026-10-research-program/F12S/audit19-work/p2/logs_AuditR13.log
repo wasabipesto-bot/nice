@@ -1,0 +1,121 @@
+src/AuditR13.lean:8:8: warning: declaration uses `sorry`
+src/AuditR13.lean:11:8: warning: declaration uses `sorry`
+src/AuditR13.lean:18:8: warning: declaration uses `sorry`
+src/AuditR13.lean:26:8: warning: declaration uses `sorry`
+src/AuditR13.lean:36:8: warning: declaration uses `sorry`
+src/AuditR13.lean:48:8: warning: declaration uses `sorry`
+src/AuditR13.lean:61:8: warning: declaration uses `sorry`
+src/AuditR13.lean:67:8: warning: declaration uses `sorry`
+src/AuditR13.lean:71:8: warning: declaration uses `sorry`
+src/AuditR13.lean:77:8: warning: declaration uses `sorry`
+src/AuditR13.lean:85:8: warning: declaration uses `sorry`
+src/AuditR13.lean:95:8: warning: declaration uses `sorry`
+src/AuditR13.lean:101:8: warning: declaration uses `sorry`
+src/AuditR13.lean:107:8: warning: declaration uses `sorry`
+src/AuditR13.lean:113:8: warning: declaration uses `sorry`
+src/AuditR13.lean:120:8: warning: declaration uses `sorry`
+src/AuditR13.lean:129:8: warning: declaration uses `sorry`
+src/AuditR13.lean:139:8: warning: declaration uses `sorry`
+src/AuditR13.lean:149:8: warning: declaration uses `sorry`
+src/AuditR13.lean:160:8: warning: declaration uses `sorry`
+src/AuditR13.lean:165:8: warning: declaration uses `sorry`
+src/AuditR13.lean:171:8: warning: declaration uses `sorry`
+src/AuditR13.lean:177:8: warning: declaration uses `sorry`
+src/AuditR13.lean:181:8: warning: declaration uses `sorry`
+src/AuditR13.lean:185:8: warning: declaration uses `sorry`
+src/AuditR13.lean:189:8: warning: declaration uses `sorry`
+src/AuditR13.lean:193:8: warning: declaration uses `sorry`
+src/AuditR13.lean:197:8: warning: declaration uses `sorry`
+src/AuditR13.lean:201:8: warning: declaration uses `sorry`
+src/AuditR13.lean:207:8: warning: declaration uses `sorry`
+src/AuditR13.lean:212:8: warning: declaration uses `sorry`
+src/AuditR13.lean:217:8: warning: declaration uses `sorry`
+src/AuditR13.lean:222:8: warning: declaration uses `sorry`
+src/AuditR13.lean:232:8: warning: declaration uses `sorry`
+src/AuditR13.lean:236:8: warning: declaration uses `sorry`
+src/AuditR13.lean:243:8: warning: declaration uses `sorry`
+src/AuditR13.lean:247:8: warning: declaration uses `sorry`
+src/AuditR13.lean:250:8: warning: declaration uses `sorry`
+src/AuditR13.lean:253:8: warning: declaration uses `sorry`
+src/AuditR13.lean:258:8: warning: declaration uses `sorry`
+STMT x1_I_le_one: alpha true strict true levels true
+STMT sub_kernel: alpha true strict true levels true
+STMT sub_count: alpha true strict true levels true
+STMT sub_mass: alpha true strict true levels true
+STMT med_sub: alpha true strict true levels true
+STMT seg_cert13: alpha true strict true levels true
+STMT ubound_r: alpha true strict true levels true
+STMT red_exists: alpha true strict true levels true
+STMT sub_r: alpha true strict true levels true
+STMT cost13: alpha true strict true levels true
+STMT nest_sum: alpha true strict false levels true
+STMT claim13: alpha true strict true levels true
+STMT freq13: alpha true strict true levels true
+STMT theta13: alpha true strict true levels true
+STMT inv_odd: alpha true strict true levels true
+STMT inv_even: alpha true strict true levels true
+STMT refl_int13: alpha true strict true levels true
+STMT three_centres: alpha true strict true levels true
+STMT two_centres: alpha true strict true levels true
+STMT end_rows13: alpha true strict true levels true
+STMT end_tested13: alpha true strict true levels true
+STMT nec_even: alpha true strict true levels true
+STMT labC_sound: alpha true strict true levels true
+STMT labCn_sound: alpha true strict true levels true
+STMT labS_sound: alpha true strict true levels true
+STMT labSn_sound: alpha true strict true levels true
+STMT ends_sound: alpha true strict true levels true
+STMT cube_root_unique: alpha true strict true levels true
+STMT chkCT_sound: alpha true strict true levels true
+STMT chkT_sound: alpha false strict false levels true
+STMT chkJ_sound: alpha true strict true levels true
+STMT chkU_sound: alpha false strict false levels true
+STMT fin_of_runs: alpha true strict true levels true
+STMT fin13: alpha true strict true levels true
+STMT inv13: alpha true strict true levels true
+STMT nec13: alpha true strict true levels true
+STMT m_big: alpha true strict true levels true
+STMT y_odd: alpha true strict true levels true
+STMT ends40: alpha true strict true levels true
+STMT c12_40_R13: alpha true strict true levels true
+FIELD closed true alpha true strict true thm_is_Field40 true
+'F12S.R13.x1_I_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.sub_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.sub_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.sub_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.med_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.seg_cert13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.ubound_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.red_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.sub_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.cost13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.nest_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.claim13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.freq13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.theta13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.inv_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.inv_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.refl_int13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.three_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.two_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.end_rows13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.end_tested13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.nec_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.labC_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.labCn_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.labS_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.labSn_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.ends_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.cube_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.chkCT_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.chkT_sound' depends on axioms: [propext, Quot.sound]
+'F12S.R13.chkJ_sound' depends on axioms: [propext, Quot.sound]
+'F12S.R13.chkU_sound' depends on axioms: [propext, Quot.sound]
+'F12S.R13.fin_of_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.fin13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.inv13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.nec13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.m_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.y_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.ends40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R13.c12_40_R13' depends on axioms: [propext, Classical.choice, Quot.sound]

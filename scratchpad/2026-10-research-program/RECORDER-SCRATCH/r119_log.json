@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.6 inserted above C4.5",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 274,
+  "old": "  but without (S1), below].",
+  "new": "  but without (S1), below] [2026-12-24, C4.6: such rectangles are classified and obey the same size bound (Theorem T′, refereed); what remains open is rectangles with equal windows without the congruence].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 284,
+  "old": "\n  without (S1).\n",
+  "new": "\n  without (S1) [2026-12-24, C4.6: such rectangles are classified and obey the same size bound (Theorem T′, refereed); what remains open is rectangles with equal windows without the congruence].\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 117,
+  "old": "  Proposition T is proved for rectangles satisfying (S1)–(S3); rectangles with the congruence of Lemma S but without (S1) exist\n  (b = 14, X = {32}, Y = {7}; a single suffix in every case found), and it is not proved that they cannot beat the bound.\n  `W3/C4-QE.md` §§1–2, `W3/C4-QCE-REFEREE-2.md` §2.6.\n",
+  "new": "  Every rectangle with the cube congruence and a nonzero suffix obeys the bound, also those outside every separated family\n  (C4.6, Theorem T′, constant below 18.72); it is not proved for rectangles with equal windows only, without the congruence.\n  `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 459,
+  "old": "    assumption (A), or rectangles with the congruence of Lemma S but without (S1) (primes p ≡ 1 mod 3 with p ∥ b, e = 1; not\n    proved either way) would evade.",
+  "new": "    assumption (A), or rectangles with equal windows without the congruence ((T′_W), open; an explicit two-sided family of that\n    kind exists) would evade; every rectangle with the congruence obeys the size bound (C4.6).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 461,
+  "old": "    (`W3/C4-Q.md`, `W3/C4-QE.md`.)",
+  "new": "    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5; written, each report refereed once; neither a proof nor a refutation):**",
+  "new": "- **Separated families (C4.5, C4.6; written, each report refereed once or twice; neither a proof nor a refutation):**",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 133,
+  "old": "  Vectors conjecture); its hypothesis is ruled out on separated families under two modelling assumptions [J].\n",
+  "new": "  Vectors conjecture); its hypothesis is ruled out on separated families under two modelling assumptions [J]. The size bound holds\n  for every rectangle with the cube congruence (C4.6); for equal windows without it, open.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "four COPY entries; one rewrite rule (folder name of a leg in progress); ID C4.6",
+  "times": 1
+ }
+]

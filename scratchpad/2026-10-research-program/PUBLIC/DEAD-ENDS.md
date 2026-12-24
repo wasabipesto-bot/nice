@@ -114,9 +114,9 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   (assumption (A) of `W3/C4-QE.md` and |D(x₀)| ≥ 2s − O(1)) about 4s entries must be good and at most 2s + O(1) can be designed,
   so one of the two samplers has density 2^(−Θ(b)), against the 2^(−o(b)) that Theorem I needs. More primes, prime powers and the
   zero-window option do not help: the sum is fixed by Proposition T and e ≤ 1, so they only move the loss between the sides.
-  Proposition T is proved for rectangles satisfying (S1)–(S3); rectangles with the congruence of Lemma S but without (S1) exist
-  (b = 14, X = {32}, Y = {7}; a single suffix in every case found), and it is not proved that they cannot beat the bound.
-  `W3/C4-QE.md` §§1–2, `W3/C4-QCE-REFEREE-2.md` §2.6.
+  Every rectangle with the cube congruence and a nonzero suffix obeys the bound, also those outside every separated family
+  (C4.6, Theorem T′, constant below 18.72); it is not proved for rectangles with equal windows only, without the congruence.
+  `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4.
 - [P/J] **Designing the top digits of x² and x³ together, digit by digit (C4.5).** It works only for an idealised one-step law
   (Lemma L, Corollary L′): the true slopes are not integers and carries make the new digits provisional; by Lemma A the newly final
   entries over all children of a node take only a few consecutive values, so the count of good children is close to

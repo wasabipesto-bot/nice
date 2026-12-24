@@ -1,0 +1,45 @@
+IDENTICAL x1_I_le_one in R13M1Kernel.lean
+IDENTICAL sub_kernel in R13M1Kernel.lean
+IDENTICAL sub_count in R13M3Count.lean
+IDENTICAL sub_mass in R13M4Mass.lean
+IDENTICAL med_sub in R13M5Sub.lean
+IDENTICAL seg_cert13 in R13M5Cert.lean
+IDENTICAL ubound_r in R13A1U.lean
+IDENTICAL red_exists in R13A1Red.lean
+IDENTICAL sub_r in R13A1Red.lean
+IDENTICAL cost13 in R13A2Cost.lean
+IDENTICAL nest_sum in R13A3Nest.lean
+IDENTICAL claim13 in R13A4Claim.lean
+IDENTICAL freq13 in R13A5Freq.lean
+IDENTICAL theta13 in R13A6Theta.lean
+IDENTICAL inv_odd in R13A6Odd.lean
+IDENTICAL inv_even in R13A7Even.lean
+IDENTICAL refl_int13 in R13R1Int.lean
+IDENTICAL three_centres in R13R2Three.lean
+IDENTICAL two_centres in R13R3Two.lean
+IDENTICAL end_rows13 in R13N1Rows.lean
+IDENTICAL end_tested13 in R13N1Rows.lean
+IDENTICAL nec_even in R13N2Nec.lean
+IDENTICAL labC_sound in R13S1Lab.lean
+IDENTICAL labCn_sound in R13S1Lab.lean
+IDENTICAL labS_sound in R13S1Lab.lean
+IDENTICAL labSn_sound in R13S1Lab.lean
+IDENTICAL ends_sound in R13S2Ends.lean
+IDENTICAL cube_root_unique in R13S3Root.lean
+IDENTICAL chkCT_sound in R13S3Chk.lean
+IDENTICAL chkT_sound in R13S4Loops.lean
+IDENTICAL chkJ_sound in R13S4Loops.lean
+IDENTICAL chkU_sound in R13S4Loops.lean
+IDENTICAL fin_of_runs in R13S5Fin.lean
+DIFFERENT fin13 in R13Fin.lean 
+  sketch: {i d x y : ℕ} (hi21 : 21 ≤ i) (hi57 : i ≤ 57) (hrow : Row39 d x y) (hxm : x < 9 * 2 ^ i) (hn : Nec i d (Zrow d y)) : x + 3 = 9 * 2 ^ i ∨ R13K.endsOK i (9 * 2 ^ i) x = true 
+  source: {i d x y : ℕ} (hi21 : 21 ≤ i) (hi57 : i ≤ 57) (hrow : F12S.R12.Row39 d x y) (hxm : x < 9 * 2 ^ i) (hn : Nec i d (F12S.R12.Zrow d y)) : x + 3 = 9 * 2 ^ i ∨ R13K.endsOK i (9 * 2 ^ i) x = true
+IDENTICAL inv13 in R13F1Field.lean
+IDENTICAL nec13 in R13F1Field.lean
+IDENTICAL m_big in R13F1Field.lean
+IDENTICAL y_odd in R13F1Field.lean
+IDENTICAL ends40 in R13F1Field.lean
+IDENTICAL c12_40_R13 in R13F1Field.lean
+40 sketch theorems; 39 identical definitions
+names defined more than once in the sources: ['a1_0', 'a1_1', 'a1_2', 'a1_3', 'a1_4', 'a2_0', 'a2_1', 'a2_2', 'a2_3', 'a2_4', 'a2_5', 'a2_6', 'a2_7', 'a2_8', 'a2_9', 'a2_10', 'a2_11', 'a2_12', 'a2_13', 'a2_14', 'a2_15', 'a2_16', 'a2_17', 'a2_18', 'a2_19', 'a2_20', 'a2_21', 'a2_22', 'a2_23', 'a2_24', 'a2_25', 'a2_26', 'a2_27', 'a2_28', 'a2_29', 'a2_30', 'a2_31', 'a2_32', 'a2_33', 'a2_34', 'a2_35', 'a3_0', 'a3_1', 'a3_2', 'a3_3', 'a3_4', 'a6_0', 'a6_1', 'a6_2', 'a6_3', 'a6_4', 'a6_5', 'a6_6', 'a6_7', 'a6_8', 'a6_9', 'a6_10', 'a6_11', 'a6_12', 'a6_13', 'a6_14', 'a6_15', 'a6_16', 'a6_17', 'a6_18', 'a6_19', 'a6_20', 'a6_21', 'a6_22', 'a6_23', 'a6_24', 'a6_25', 'a6_26', 'a6_27', 'a6_28', 'a6_29', 'a6_30', 'a6_31', 'a6_32', 'a6_33', 'a6_34', 'a6_35', 'a6_36', 'a6_37', 'a6_38', 'a6_39', 'a6_40', 'a6_41', 'a6_42', 'a6_43', 'a6_44', 'a6_45', 'a6_46', 'a6_47', 'a6_48', 'a6_49', 'a6_50', 'a6_51', 'a6_52', 'a6_53', 'a6_54', 'a6_55', 'a6_56', 'a6_57', 'a6_58', 'a6_59', 'a6_60', 'a6_61', 'a6_62', 'a6_63', 'a6_64', 'a6_65', 'a6_66', 'a6_67', 'a6_68', 'a6_69', 'a6_70', 'a6_71', 'a6_72', 'a6_73', 'a6_74', 'a6_75', 'a6_76', 'a6_77', 'a6_78', 'a6_79', 'a6_80', 'a6_81', 'a6_82', 'a6_83', 'a6_84', 'a6_85', 'a6_86', 'a6_87', 'a6_88', 'a6_89', 'a6_90', 'a6_91', 'a6_92', 'a6_93', 'a6_94', 'a6_95', 'a6_96', 'a6_97', 'a6_98', 'a6_99', 'a6_100', 'a6_101', 'a6_102', 'a6_103', 'a6_104', 'a6_105', 'a6_106', 'a6_107', 'a6_108', 'a6_109', 'a6_110', 'a6_111', 'a6_112', 'a6_113', 'a6_114', 'a6_115', 'a6_116', 'a6_117', 'a6_118', 'a6_119', 'a6_120', 'a6_121', 'a6_122', 'a6_123', 'a6_124', 'a6_125', 'a6_126', 'a6_127', 'a6_128', 'a6_129', 'a6_130', 'a6_131', 'a6_132', 'a6_133', 'a6_134', 'a6_135', 'a6_136', 'a6_137', 'a6_138', 'a6_139', 'a6_140', 'a6_141', 'a6_142', 'a6_143', 'a6_144', 'a6_145', 'a6_146', 'a6_147', 'a6_148', 'a6_149', 'a6_150', 'a6_151', 'a6_152', 'a6_153', 'a6_154', 'a6_155', 'a6_156', 'a6_157', 'a6_158', 'a6_159', 'a6_160', 'a6_161', 'a6_162', 'a6_163', 'a6_164', 'a6_165', 'a6_166', 'a6_167', 'a6_168', 'a6_169', 'a6_170', 'a6_171', 'a6_172', 'a6_173', 'a6_174', 'a6_175', 'a6_176', 'a6_177', 'a6_178', 'a6_179', 'a6_180', 'a6_181', 'a6_182', 'a6_183', 'a6_184', 'a6_185', 'a6_186', 'a6_187', 'a6_188', 'a6_189', 'a6_190', 'a6_191', 'a6_192', 'a6_193', 'a6_194', 'a6_195', 'a6_196', 'a6_197', 'a6_198', 'a6_199', 'a6_200', 'a6_201', 'a6_202', 'a6_203', 'a6_204', 'a6_205', 'a6_206', 'a6_207', 'a6_208', 'a6_209', 'a6_210', 'a6_211', 'a6_212', 'a6_213', 'a6_214', 'a6_215', 'a6_216', 'a6_217', 'a6_218', 'a6_219', 'a6_220', 'a6_221', 'a6_222', 'a6_223', 'a6_224', 'a6_225', 'a6_226', 'a6_227', 'a6_228', 'a6_229', 'a6_230', 'a6_231', 'a6_232', 'a6_233', 'a6_234', 'a6_235', 'a6_236', 'a6_237', 'a6_238', 'a6_239', 'a6_240', 'a6_241', 'a6_242', 'a6_243', 'a6_244', 'a6_245', 'a6_246', 'a6_247', 'a6_248', 'a6_249', 'a6_250', 'a6_251', 'a6_252', 'a6_253', 'a6_254', 'a6_255', 'a6_256', 'a6_257', 'a6_258', 'a6_259', 'a6_260', 'a6_261', 'a6_262', 'a6_263', 'a6_264', 'a6_265', 'a6_266', 'a6_267', 'a6_268', 'a6_269', 'a6_270', 'a6_271', 'a6_272', 'a6_273', 'a6_274', 'a6_275', 'a6_276', 'a6_277', 'a6_278', 'a6_279', 'a6_280', 'a6_281', 'a6_282', 'a6_283', 'a6_284', 'a6_285', 'a6_286', 'a6_287', 'a6_288', 'a6_289', 'a6_290', 'a6_291', 'a6_292', 'a6_293', 'a6_294', 'a6_295', 'a6_296', 'a6_297', 'a6_298', 'a6_299', 'a6_300', 'a6_301', 'a6_302', 'a6_303', 'a6_304', 'a6_305', 'a6_306', 'a6_307', 'a6_308', 'a6_309', 'a6_310', 'a6_311', 'a6_312', 'a6_313', 'a6_314', 'a6_315', 'a6_316', 'a6_317', 'a6_318', 'a6_319', 'a6_320', 'a6_321', 'a6_322', 'a6_323', 'a6_324', 'a6_325', 'a6_326', 'a6_327', 'a6_328', 'a6_329', 'a6_330', 'a6_331', 'a6_332', 'a6_333', 'a6_334', 'a6_335', 'a6_336', 'a6_337', 'a6_338', 'a6_339', 'a6_340', 'a6_341', 'a6_342', 'a6_343', 'a6_344', 'a6_345', 'a6_346', 'a6_347', 'a6_348', 'a6_349', 'a6_350', 'a6_351', 'a6_352', 'a6_353', 'a6_354', 'a6_355', 'a6_356', 'a6_357', 'a6_358', 'a6_359', 'a6_360', 'a6_361', 'a6_362', 'a6_363', 'a6_364', 'a6_365', 'a6_366', 'a6_367', 'a6_368', 'a6_369', 'a6_370', 'a6_371', 'a6_372', 'a6_373', 'a6_374', 'a6_375', 'a6_376', 'a6_377', 'a6_378', 'a6_379', 'a6_380', 'a6_381', 'a6_382', 'a6_383', 'a6_384', 'a6_385', 'a6_386', 'a6_387', 'a6_388', 'a6_389', 'a6_390', 'a6_391', 'a6_392', 'a6_393', 'a6_394', 'a6_395', 'a6_396', 'a6_397', 'a6_398', 'a6_399', 'a6_400', 'a6_401', 'a6_402', 'a6_403', 'a6_404', 'a6_405', 'a6_406', 'a6_407', 'a6_408', 'a6_409', 'a6_410', 'a6_411', 'a6_412', 'a6_413', 'a6_414', 'a6_415', 'a6_416', 'a6_417', 'a6_418', 'a6_419', 'a6_420', 'fin']
+primed theorems: []

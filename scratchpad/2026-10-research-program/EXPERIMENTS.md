@@ -116,6 +116,82 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.6 Conjecture 4: the pairs and rectangles with the cube congruence (C), classified prime by prime (Theorems C and R); the size bound of Proposition T holds for EVERY congruence rectangle with a nonzero suffix, with an explicit constant (Theorem T′): the hole of C4.5's second reading is closed for the congruence; a new kind of rectangle outside every separated family, from b = 35, on which the reduction of Theorem P also holds (Corollary P″); open: the same bound for rectangles with equal windows WITHOUT the congruence (ours; written; one author, refereed once, slowly, by the second referee of C4.5 with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-24, author 20:11–20:42 UTC, referee 20:44–21:19 UTC (final report); `W3/C4-QT.md`, files `W3/c4qt/`; referee report `W3/C4-QT-REFEREE.md`, files `W3/c4qt-ref/`)
+
+- **Limits first.** Conjecture 4 is open in both directions; the statement (Q) is untouched. The size bound is NOT proved for
+  rectangles on which only the windows agree (the author's (T′_W), open); Part 2 shows by an explicit family that rectangles with
+  both sides at least 2 do not force the congruence. Neither source extends C4.5's conditional verdict on Proposition E to the new
+  kind of rectangle in a [P] statement; the referee's sentence is about the size bound: "Proposition T's trade-off therefore covers
+  every rectangle on which the window depends on the suffix through the congruence (the repair of my defect 3 of
+  `W3/C4-QCE-REFEREE-2.md` is complete)." One author, one referee, no Lean. The referee: "No defect of truth found in any [P]
+  statement."
+- **Theorem C** (the referee's sentence): "For every base b and every prime p | b, the congruence (b^s x + y)³ ≡ y³ at p holds iff
+  (S1)–(S3) hold at p (with v_p(3)), or, only when e = 1 and p ≡ 1 (mod 3), (L)_p holds: 3v_p(x) < v_p(b), v_p(y) = s·v_p(b) +
+  v_p(x), and n/y (after removing p^(v_p(y))) is a primitive cube root of unity mod p^(v_p(b) − 3v_p(x)); the two never hold
+  together. In particular, if e = 0 or b has no prime ≡ 1 (mod 3), the congruence is exactly (S1)–(S3), and Lemma T0's gloss holds
+  with Lemma S's conclusion." In the report's form, (L)_p is: e = 1, p ≡ 1 (mod 3), y ≠ 0, 3ξ < a, η = a·s + ξ and
+  Q(c_p·x′, y′) ≡ 0 (mod p^(a − 3ξ)), with a = v_p(b), ξ = v_p(x), η = v_p(y), Q(u, v) = u² + 3uv + 3v², c_p = (b/p^a)^s; at p = 2,
+  p = 3 (with the factor 3), p ≡ 2 (mod 3), and at every p when e = 0, the congruence at p is exactly (S1)–(S3) at p. The referee:
+  the clause 3·v_p(x) < v_p(b) of (L)_p serves only the exclusivity; dropping it leaves the "or" unchanged.
+- **Theorem R** (the referee's sentence): "At each prime, a rectangle with the congruence is either separated (the valuation
+  minima meet the family inequalities) or of kind (R-L) (one suffix valuation as + ξ₀, prefix valuations ξ₀ or ≥ a − 2ξ₀, unit
+  classes with (prefix classes + 1)·(suffix classes) ≤ 4, a bound that is attained)." In the report: (R-L) exists only for e = 1,
+  p ≡ 1 (mod 3) and 3ξ₀ < a; the unit parts lie in at most 2 classes mod p^(a−3ξ₀) on each side, and two suffix classes force one
+  prefix class. The referee: the class bound "is proved, not observed", and it is attained.
+- **Theorem T′** (the referee's sentence): "For every b ≥ 7, every nonempty set X of valid prefixes and every set Y of suffixes
+  containing a nonzero one with the congruence on X × Y: |X|·|Y| ≤ 4·3^(2/3)·κ·b^(s+e/3) < 18.72·b^(s+e/3), κ = 27/(7·13·19)^(1/3);
+  with no (L)-pair the constant of Proposition T." That constant is 4·3^(2/3) < 8.33 (always when e = 0), and the factor 3^(2/3)
+  may be dropped when 3 ∤ b; 4·3^(2/3)·κ = 18.717. The referee: κ arises in the case with (L)-pairs only and does not grow with the
+  number of primes ≡ 1 (mod 3) (only q = 7, 13, 19 give a factor above 1); every rounding checked. Why Y = {0} is excluded: X × {0}
+  with X = {x : b^e | x³} is a congruence rectangle that can exceed the bound. The report's example is b = 2¹⁸ (valid); the
+  REFEREE's smallest base beyond 18.72 is b = 13824 = 2⁹·3³ (ratio 24.0; X the multiples of 24), and Proposition T's constant is
+  exceeded from b = 1372 = 2²·7³ (ratio 8.81).
+- **Corollary P″** (the referee's form): "Theorem P holds on every rectangle of valid entries on which the windows agree pair by
+  pair (condition (W)); in particular on every congruence rectangle." The report states it for congruence rectangles; the
+  referee: its proof uses only the window equality, so it holds on every rectangle with (W) (tested). So the rectangles of kind
+  (R-L), which lie in no separated family, are a new kind of family for (Q) on which the reduction holds, and by Theorem T′ they
+  obey the same size bound up to the constant.
+- **Part 2** (the referee: "W0–W3 as stated"). Lemma W0: (W) holds iff T = (n³ − y³)/b^s lies mod b^(2s+e) in an interval of
+  length U containing 0, and (C) is T ≡ 0 (mod b^(2s+e)). Proposition W1: for y = 0, (W) ⟺ (C) ⟺ b^e | x³. Proposition W2: with
+  X_W = {x valid : b^e | x³, b^(s+e) | 3x², 3x·b^s ≤ b^L − 2}, (W) holds on X_W × {0, 1} and (C) fails on every (x, 1); |X_W| ≥ 3 at
+  every b in [12, 41]. Proposition W3: (W) without (C) gives gcd(T, b^(2s+e)) < b^(s+e), so b^e | x³, b^(s+e) | 3x²y and
+  b^(s+e) | 3xy² already force (W) ⟺ (C). The open statement, as the author states it: "(T′_W) there is an absolute C with
+  |X|·|Y| ≤ C·b^(s + e/3) for every rectangle of valid prefixes and suffixes with |X|, |Y| ≥ 2 on which (W) holds for every pair."
+  The missing step: for a fixed Y with |Y| ≥ 2, a bound on #{x ∈ [U/b, U) : T(x, y) mod b^(2s+e) ∈ J_y for every y ∈ Y} in terms of
+  the valuations of Y; (W) is membership in an interval, not a union of classes, so the carries couple the primes and the method of
+  Theorem T′ does not apply. [J] (the author): (T′_W) holds, with a much smaller constant for the rectangles with (W) only.
+- **[computed], the author's** (`W3/c4qt/`). Theorem C against the definition on every pair at every b in [7, 26] (40.2 million
+  pairs, 0 mismatches; pairs with an (L)_p: 6 at b = 14, 489 at b = 26); random structured pairs at 214 bases (10,104) and a test
+  aimed at (L)_p (792 pairs, 407 with (L)_p), 0 mismatches; Theorem R on 6,448 local maximal rectangles of kind (R-S) and 291,600 of
+  kind (R-L), 0 failures. Largest congruence rectangles at every b in [7, 300], exact THROUGH Theorem C and CRT counts (checked
+  against a definition-only search at b ≤ 26 and by direct scans of the witnesses at b = 35, 42): the largest |X||Y|/b^(s+e/3) with
+  both sides ≥ 2 is 0.9967 (b = 300; for e = 1, 0.8860 at b = 24); rectangles with both sides ≥ 2 outside every separated family
+  first at b = 35, at 54 bases ≤ 300, largest ratio 0.1484 (b = 126), always smaller than the best separated one at the same base;
+  with a single suffix up to 0.4608 (b = 273). Part 2: exhaustive at b ≤ 26 (largest ratio of a rectangle with (W) only at s = 2:
+  0.076, b = 24); W0 on random pairs at b < 400, W1 on every valid x at b ≤ 40, W2 on every prefix of X_W at b ≤ 41, W3 on every
+  pair with (W) and not (C) at b ≤ 24 (largest gcd 12288 against U = 13824 at b = 24). Every mutant fails.
+- **[computed], the referee's own** (`W3/c4qt-ref/`; from the pinned definitions, no code of the author's). Theorem C by
+  definition on every pair at the pinned b ≤ 26 and b = 35 (every one of the 6.25·10¹⁰ pairs, 16,081 by (L)_7), at virtual bases
+  including 1729 = 7·13·19, (91, s = 2) and (98, s = 2), and in the confirmation run at 4802 = 2·7⁴ (every one of the 1.107·10¹¹
+  pairs, 239,617 with (C), 2,400 by (L)_7; 1 of 6 maximal rectangles outside every separated family; largest ratio 0.044): 0
+  mismatches and never both at every run. At b = 35 by definition alone: 38 maximal rectangles, 30 outside every separated family;
+  the largest with both sides ≥ 2 is 1666 × 5 (0.0594), the largest outside every separated family 3332 × 2 (0.0475), exactly the
+  author's row. One prime at a time from the definition (p ∈ {2, 3, 5, 7, 13, 19}, a ≤ 5; the confirmation run for p = 19 at a ≤ 3
+  and a = 4 with e = 0, up to 5.8·10⁸ pairs per case): 0 mismatches, never both. The class lemma over units mod p^k for
+  p = 7, 13, 19, 31, 37, p^k ≤ 4000: every unit has exactly two roots, and two suffix classes share at most one prefix class
+  (attained). Theorem R at one prime: every maximal rectangle of exactly one kind. Theorem T′: largest ratio with a nonzero suffix
+  0.40; one-entry sides at most 0.40 and 0.06. Part 2: W0 on every pair at b ≤ 20 (466,734), W1 at b ≤ 40, W2 at b ≤ 41, W3 at
+  b ≤ 20; P″ on every pair at b ≤ 16. Mutants, each failing as it must: (L) without η = as + ξ (first b = 14, (32, 1)); modulus
+  p^(a−3ξ−1) (b = 14, (16, 7)); (L) dropped (b = 14, (32, 7)); Theorem R's (ii) with a − 2ξ₀ + 1 and the class bound 3; W0 with the
+  right end b^(L−1) (1,724 failures); W1 with b^(e+1) (8.7 million); W2 without the size condition (9,565); W3 with K < U/b (554);
+  P″ on pairs without (W) (first b = 7, (1, 3)).
+- **Who checked what; not covered.** The referee checked every [P] step line by line and with its own programs (above). Not
+  covered (its list): (T′_W) and every [J] part; the author's §5 table beyond the bases it ran; "no rectangle outside every
+  separated family with both sides ≥ 2 at b ≤ 34", checked only for b ≤ 26; Theorem C at p^N ≥ 2⁶² in the one-prime test, and
+  residues beyond its box when p^a > 2600; no Lean. Slips: the author stopped its own slow test twice and corrected a first
+  Y = {0} example (b = 2¹², ratio 16) and a draft sentence before hand-back; the referee stopped a driver by its outer shell only
+  (its children found and stopped), ran one comparison that tested nothing (replaced), and removed a cache folder it had written.
+
 ## C4.5 Conjecture 4: separated families, on which the cube window depends on the suffix alone and the join test is single-entry conditions plus one disjointness of digit sets; an implication from a sampling statement to "conjecture 4 as pinned fails under the Orthogonal Vectors conjecture"; a trade-off that rules that sampling statement out on every separated family UNDER TWO MODELLING ASSUMPTIONS; the exact largest all-pass rectangles at b = 17 to 32 (ours; written; four reports by one author, reports 1 and 2 refereed once, reports 3 and 4 twice, each time by a referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; the statement (Q) stays open; not in Lean) (2026-12-24, author 18:05–19:24 UTC, referee from 18:50 UTC, repairs confirmed 19:22–19:25 UTC; `W3/C4-Q.md`, `W3/C4-QS.md`, `W3/C4-QC.md`, `W3/C4-QE.md`; referee reports `W3/C4-Q-REFEREE.md`, `W3/C4-QS-REFEREE.md`, `W3/C4-QC-REFEREE.md`, `W3/C4-QE-REFEREE.md`; second referee of reports 3 and 4, 19:46–20:01 UTC, `W3/C4-QCE-REFEREE-2.md`; files `W3/c4q/`, `W3/c4qs/`, `W3/c4qc/`, `W3/c4qe/`, the four `-ref` folders and `W3/c4qce-ref2/`; amended 2026-12-24 with the second reading)
 
 - **Limits first.** Conjecture 4 is open in both directions. Proposition E is unproved by anyone and, under the two modelling
@@ -195,7 +271,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   the 2^(−o(b)) that Theorem I needs; more primes, prime powers and the zero-window option do not change the sum. What would evade
   it (the report): digits forced explicitly by the divisibility itself (none known), an encoding on rectangles where Lemma S fails
   but the window is controlled by other means, or a refutation of (A) [Second reading 2026-12-24, `W3/C4-QCE-REFEREE-2.md`: and rectangles with the congruence of Lemma S
-  but without (S1), below]. (Q) itself is untouched: the restated (Q_S), with
+  but without (S1), below] [2026-12-24, C4.6: such rectangles are classified and obey the same size bound (Theorem T′, refereed); what remains open is rectangles with equal windows without the congruence]. (Q) itself is untouched: the restated (Q_S), with
   Mx = P^(2s+e)·Q^e and My = Q^s, is "a" sufficient statement for (Q), not equivalent to the first report's (Q_S) (it fixes family
   G); its model counts are [J]. **Second reading (2026-12-24, `W3/C4-QCE-REFEREE-2.md`): every [P] statement confirmed.**
   Proposition T's factor 4 is enough, with no hidden O(1); its tests: the valuation inequality over every v ≤ 8, s ≤ 40
@@ -206,7 +282,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   place of the condition of (S1). Every such pair found has a single suffix (exhaustive for b ≤ 26: only at b = 14 and b = 26);
   the referee's [J] that such rectangles cost one factor p more is NOT proved. So Proposition T as proved covers the rectangles
   that satisfy (S1)–(S3), and what would evade the conditional verdict has one more item: rectangles with the congruence but
-  without (S1).
+  without (S1) [2026-12-24, C4.6: such rectangles are classified and obey the same size bound (Theorem T′, refereed); what remains open is rectangles with equal windows without the congruence].
 - **Who checked what.** One referee for all four reports, with its own transcription of the pinned definitions and no code of the
   author's. The referee's working time, measured by the director from the session's log: about 11 minutes on report 1,
   5 on report 2, 3 on the confirmation of the repairs and report 3 together, and 2.5 on report 4: the checks of reports 3 and 4

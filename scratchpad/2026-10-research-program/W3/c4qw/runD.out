@@ -1,0 +1,3456 @@
+b=5 s=1 e=0 mode=W* U=5 B=5 nodes=3 | best 9 = 3 x 3 ratio 1.80000 | best with a non-(C*) pair 9 = 3 x 3 ratio 1.80000
+  F(k), k=2..: 3 3 
+  best X: 1 2 3 
+  best Y: 0 1 4 
+  non-(C) X: 1 2 3 
+  non-(C) Y: 0 1 4 
+b=5 s=1 e=0 mode=C* U=5 B=5 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=6 s=1 e=0 mode=W* U=6 B=6 nodes=6 | best 6 = 2 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 2 2 
+  best X: 1 4 
+  best Y: 0 2 4 
+  non-(C) X: 
+  non-(C) Y: 
+b=6 s=1 e=0 mode=C* U=6 B=6 nodes=6 | best 6 = 2 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 2 2 
+  best X: 1 4 
+  best Y: 0 2 4 
+  non-(C) X: 
+  non-(C) Y: 
+b=7 s=1 e=0 mode=W* U=7 B=7 nodes=10 | best 8 = 4 x 2 ratio 1.14286 | best with a non-(C*) pair 8 = 4 x 2 ratio 1.14286
+  F(k), k=2..: 4 2 
+  best X: 1 2 3 6 
+  best Y: 0 6 
+  non-(C) X: 1 2 3 6 
+  non-(C) Y: 0 6 
+b=7 s=1 e=0 mode=C* U=7 B=7 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=8 s=1 e=0 mode=W* U=8 B=8 nodes=11 | best 6 = 3 x 2 ratio 0.75000 | best with a non-(C*) pair 6 = 3 x 2 ratio 0.75000
+  F(k), k=2..: 3 2 
+  best X: 2 3 5 
+  best Y: 0 1 
+  non-(C) X: 2 3 5 
+  non-(C) Y: 0 1 
+b=8 s=1 e=0 mode=C* U=8 B=8 nodes=4 | best 4 = 2 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 2 
+  best X: 1 5 
+  best Y: 0 4 
+  non-(C) X: 
+  non-(C) Y: 
+b=9 s=1 e=0 mode=W* U=9 B=9 nodes=24 | best 10 = 2 x 5 ratio 1.11111 | best with a non-(C*) pair 10 = 2 x 5 ratio 1.11111
+  F(k), k=2..: 3 3 2 2 
+  best X: 2 6 
+  best Y: 0 2 4 5 7 
+  non-(C) X: 2 6 
+  non-(C) Y: 0 2 4 5 7 
+b=9 s=1 e=0 mode=C* U=9 B=9 nodes=7 | best 9 = 3 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 3 3 
+  best X: 1 4 7 
+  best Y: 0 3 6 
+  non-(C) X: 
+  non-(C) Y: 
+b=10 s=1 e=0 mode=W* U=10 B=10 nodes=31 | best 8 = 2 x 4 ratio 0.80000 | best with a non-(C*) pair 8 = 2 x 4 ratio 0.80000
+  F(k), k=2..: 3 2 2 
+  best X: 5 9 
+  best Y: 0 2 5 8 
+  non-(C) X: 5 9 
+  non-(C) Y: 0 2 5 8 
+b=10 s=1 e=0 mode=C* U=10 B=10 nodes=5 | best 6 = 3 x 2 ratio 0.60000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 3 
+  best X: 1 5 9 
+  best Y: 0 5 
+  non-(C) X: 
+  non-(C) Y: 
+b=11 s=1 e=0 mode=W* U=11 B=11 nodes=47 | best 10 = 2 x 5 ratio 0.90909 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.90909
+  F(k), k=2..: 4 3 2 2 
+  best X: 3 7 
+  best Y: 0 1 5 6 10 
+  non-(C) X: 3 7 
+  non-(C) Y: 0 1 5 6 10 
+b=11 s=1 e=0 mode=C* U=11 B=11 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=12 s=1 e=0 mode=W* U=12 B=12 nodes=34 | best 12 = 4 x 3 ratio 1.00000 | best with a non-(C*) pair 8 = 2 x 4 ratio 0.66667
+  F(k), k=2..: 4 4 2 
+  best X: 1 4 7 10 
+  best Y: 0 4 8 
+  non-(C) X: 1 3 
+  non-(C) Y: 0 1 5 11 
+b=12 s=1 e=0 mode=C* U=12 B=12 nodes=11 | best 12 = 4 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 4 4 
+  best X: 1 4 7 10 
+  best Y: 0 4 8 
+  non-(C) X: 
+  non-(C) Y: 
+b=13 s=1 e=0 mode=W* U=13 B=13 nodes=56 | best 10 = 2 x 5 ratio 0.76923 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.76923
+  F(k), k=2..: 3 3 2 2 
+  best X: 4 6 
+  best Y: 0 4 5 6 7 
+  non-(C) X: 4 6 
+  non-(C) Y: 0 4 5 6 7 
+b=13 s=1 e=0 mode=C* U=13 B=13 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=14 s=1 e=0 mode=W* U=14 B=14 nodes=69 | best 8 = 2 x 4 ratio 0.57143 | best with a non-(C*) pair 8 = 2 x 4 ratio 0.57143
+  F(k), k=2..: 4 2 2 
+  best X: 5 9 
+  best Y: 0 1 4 7 
+  non-(C) X: 5 9 
+  non-(C) Y: 0 1 4 7 
+b=14 s=1 e=0 mode=C* U=14 B=14 nodes=5 | best 8 = 4 x 2 ratio 0.57143 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 4 
+  best X: 1 5 9 13 
+  best Y: 0 7 
+  non-(C) X: 
+  non-(C) Y: 
+b=15 s=1 e=0 mode=W* U=15 B=15 nodes=70 | best 15 = 5 x 3 ratio 1.00000 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.66667
+  F(k), k=2..: 5 5 2 2 
+  best X: 1 4 7 10 13 
+  best Y: 0 5 10 
+  non-(C) X: 2 5 
+  non-(C) Y: 0 3 5 10 11 
+b=15 s=1 e=0 mode=C* U=15 B=15 nodes=7 | best 15 = 5 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 5 5 
+  best X: 1 4 7 10 13 
+  best Y: 0 5 10 
+  non-(C) X: 
+  non-(C) Y: 
+b=16 s=1 e=0 mode=W* U=16 B=16 nodes=69 | best 8 = 4 x 2 ratio 0.50000 | best with a non-(C*) pair 8 = 4 x 2 ratio 0.50000
+  F(k), k=2..: 4 2 2 
+  best X: 6 10 11 13 
+  best Y: 0 1 
+  non-(C) X: 6 10 11 13 
+  non-(C) Y: 0 1 
+b=16 s=1 e=0 mode=C* U=16 B=16 nodes=5 | best 8 = 4 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 4 
+  best X: 1 5 9 13 
+  best Y: 0 8 
+  non-(C) X: 
+  non-(C) Y: 
+b=17 s=1 e=0 mode=W* U=17 B=17 nodes=97 | best 10 = 2 x 5 ratio 0.58824 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.58824
+  F(k), k=2..: 4 2 2 2 
+  best X: 2 14 
+  best Y: 0 1 8 9 16 
+  non-(C) X: 2 14 
+  non-(C) Y: 0 1 8 9 16 
+b=17 s=1 e=0 mode=C* U=17 B=17 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=18 s=1 e=0 mode=W* U=18 B=18 nodes=107 | best 18 = 6 x 3 ratio 1.00000 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.55556
+  F(k), k=2..: 6 6 2 2 2 
+  best X: 1 4 7 10 13 16 
+  best Y: 0 6 12 
+  non-(C) X: 1 16 
+  non-(C) Y: 0 5 6 12 13 
+b=18 s=1 e=0 mode=C* U=18 B=18 nodes=46 | best 18 = 6 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 6 6 2 2 2 
+  best X: 1 4 7 10 13 16 
+  best Y: 0 6 12 
+  non-(C) X: 
+  non-(C) Y: 
+b=19 s=1 e=0 mode=W* U=19 B=19 nodes=134 | best 12 = 2 x 6 ratio 0.63158 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.63158
+  F(k), k=2..: 4 2 2 2 2 
+  best X: 7 12 
+  best Y: 0 1 7 11 12 17 
+  non-(C) X: 7 12 
+  non-(C) Y: 0 1 7 11 12 17 
+b=19 s=1 e=0 mode=C* U=19 B=19 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=20 s=1 e=0 mode=W* U=20 B=20 nodes=98 | best 10 = 2 x 5 ratio 0.50000 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.50000
+  F(k), k=2..: 5 3 2 2 
+  best X: 6 13 
+  best Y: 0 1 8 12 19 
+  non-(C) X: 6 13 
+  non-(C) Y: 0 1 8 12 19 
+b=20 s=1 e=0 mode=C* U=20 B=20 nodes=14 | best 10 = 5 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 5 2 2 
+  best X: 1 5 9 13 17 
+  best Y: 0 10 
+  non-(C) X: 
+  non-(C) Y: 
+b=21 s=1 e=0 mode=W* U=21 B=21 nodes=181 | best 21 = 7 x 3 ratio 1.00000 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.57143
+  F(k), k=2..: 7 7 3 2 2 
+  best X: 1 4 7 10 13 16 19 
+  best Y: 0 7 14 
+  non-(C) X: 13 19 
+  non-(C) Y: 0 2 7 8 12 14 
+b=21 s=1 e=0 mode=C* U=21 B=21 nodes=7 | best 21 = 7 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 7 7 
+  best X: 1 4 7 10 13 16 19 
+  best Y: 0 7 14 
+  non-(C) X: 
+  non-(C) Y: 
+b=22 s=1 e=0 mode=W* U=22 B=22 nodes=194 | best 12 = 6 x 2 ratio 0.54545 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.54545
+  F(k), k=2..: 6 3 2 2 2 
+  best X: 1 5 9 13 17 21 
+  best Y: 0 11 
+  non-(C) X: 5 21 
+  non-(C) Y: 0 11 12 16 17 21 
+b=22 s=1 e=0 mode=C* U=22 B=22 nodes=5 | best 12 = 6 x 2 ratio 0.54545 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 6 
+  best X: 1 5 9 13 17 21 
+  best Y: 0 11 
+  non-(C) X: 
+  non-(C) Y: 
+b=23 s=1 e=0 mode=W* U=23 B=23 nodes=184 | best 10 = 2 x 5 ratio 0.43478 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.43478
+  F(k), k=2..: 4 2 2 2 
+  best X: 7 20 
+  best Y: 0 3 9 12 18 
+  non-(C) X: 7 20 
+  non-(C) Y: 0 3 9 12 18 
+b=23 s=1 e=0 mode=C* U=23 B=23 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=24 s=1 e=0 mode=W* U=24 B=24 nodes=322 | best 24 = 8 x 3 ratio 1.00000 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.41667
+  F(k), k=2..: 8 8 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 
+  best Y: 0 8 16 
+  non-(C) X: 2 5 
+  non-(C) Y: 0 3 8 16 21 
+b=24 s=1 e=0 mode=C* U=24 B=24 nodes=109 | best 24 = 8 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 8 8 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 
+  best Y: 0 8 16 
+  non-(C) X: 
+  non-(C) Y: 
+b=25 s=1 e=0 mode=W* U=25 B=25 nodes=189 | best 12 = 2 x 6 ratio 0.48000 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.48000
+  F(k), k=2..: 5 3 2 2 2 
+  best X: 5 18 
+  best Y: 0 2 9 13 17 21 
+  non-(C) X: 5 18 
+  non-(C) Y: 0 2 9 13 17 21 
+b=25 s=1 e=0 mode=C* U=25 B=25 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=26 s=1 e=0 mode=W* U=26 B=26 nodes=303 | best 14 = 7 x 2 ratio 0.53846 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.38462
+  F(k), k=2..: 7 3 2 2 
+  best X: 1 5 9 13 17 21 25 
+  best Y: 0 13 
+  non-(C) X: 1 13 
+  non-(C) Y: 0 2 13 20 23 
+b=26 s=1 e=0 mode=C* U=26 B=26 nodes=5 | best 14 = 7 x 2 ratio 0.53846 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 7 
+  best X: 1 5 9 13 17 21 25 
+  best Y: 0 13 
+  non-(C) X: 
+  non-(C) Y: 
+b=27 s=1 e=0 mode=W* U=27 B=27 nodes=220 | best 27 = 9 x 3 ratio 1.00000 | best with a non-(C*) pair 12 = 3 x 4 ratio 0.44444
+  F(k), k=2..: 9 9 3 2 
+  best X: 1 4 7 10 13 16 19 22 25 
+  best Y: 0 9 18 
+  non-(C) X: 9 12 15 
+  non-(C) Y: 0 1 9 18 
+b=27 s=1 e=0 mode=C* U=27 B=27 nodes=7 | best 27 = 9 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 9 9 
+  best X: 1 4 7 10 13 16 19 22 25 
+  best Y: 0 9 18 
+  non-(C) X: 
+  non-(C) Y: 
+b=28 s=1 e=0 mode=W* U=28 B=28 nodes=362 | best 14 = 7 x 2 ratio 0.50000 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.42857
+  F(k), k=2..: 7 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 
+  best Y: 0 14 
+  non-(C) X: 2 18 
+  non-(C) Y: 0 7 10 14 18 21 
+b=28 s=1 e=0 mode=C* U=28 B=28 nodes=38 | best 14 = 7 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 7 2 2 
+  best X: 1 5 9 13 17 21 25 
+  best Y: 0 14 
+  non-(C) X: 
+  non-(C) Y: 
+b=29 s=1 e=0 mode=W* U=29 B=29 nodes=320 | best 14 = 2 x 7 ratio 0.48276 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.48276
+  F(k), k=2..: 4 2 2 2 2 2 
+  best X: 4 24 
+  best Y: 0 1 8 14 15 21 28 
+  non-(C) X: 4 24 
+  non-(C) Y: 0 1 8 14 15 21 28 
+b=29 s=1 e=0 mode=C* U=29 B=29 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=30 s=1 e=0 mode=W* U=30 B=30 nodes=373 | best 30 = 10 x 3 ratio 1.00000 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.33333
+  F(k), k=2..: 10 10 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 
+  best Y: 0 10 20 
+  non-(C) X: 1 28 
+  non-(C) Y: 0 9 10 20 21 
+b=30 s=1 e=0 mode=C* U=30 B=30 nodes=111 | best 30 = 10 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 10 10 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 
+  best Y: 0 10 20 
+  non-(C) X: 
+  non-(C) Y: 
+b=31 s=1 e=0 mode=W* U=31 B=31 nodes=379 | best 12 = 2 x 6 ratio 0.38710 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.38710
+  F(k), k=2..: 4 3 2 2 2 
+  best X: 7 11 
+  best Y: 0 1 2 3 14 25 
+  non-(C) X: 7 11 
+  non-(C) Y: 0 1 2 3 14 25 
+b=31 s=1 e=0 mode=C* U=31 B=31 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=32 s=1 e=0 mode=W* U=32 B=32 nodes=395 | best 16 = 8 x 2 ratio 0.50000 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.37500
+  F(k), k=2..: 8 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 
+  best Y: 0 16 
+  non-(C) X: 8 15 
+  non-(C) Y: 0 5 10 15 22 23 
+b=32 s=1 e=0 mode=C* U=32 B=32 nodes=50 | best 16 = 8 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 8 2 2 
+  best X: 1 5 9 13 17 21 25 29 
+  best Y: 0 16 
+  non-(C) X: 
+  non-(C) Y: 
+b=33 s=1 e=0 mode=W* U=33 B=33 nodes=531 | best 33 = 11 x 3 ratio 1.00000 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.42424
+  F(k), k=2..: 11 11 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 
+  best Y: 0 11 22 
+  non-(C) X: 3 7 
+  non-(C) Y: 0 3 7 16 17 26 30 
+b=33 s=1 e=0 mode=C* U=33 B=33 nodes=7 | best 33 = 11 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 11 11 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 
+  best Y: 0 11 22 
+  non-(C) X: 
+  non-(C) Y: 
+b=34 s=1 e=0 mode=W* U=34 B=34 nodes=542 | best 18 = 9 x 2 ratio 0.52941 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.35294
+  F(k), k=2..: 9 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 
+  best Y: 0 17 
+  non-(C) X: 2 14 
+  non-(C) Y: 0 2 9 17 25 32 
+b=34 s=1 e=0 mode=C* U=34 B=34 nodes=5 | best 18 = 9 x 2 ratio 0.52941 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 9 
+  best X: 1 5 9 13 17 21 25 29 33 
+  best Y: 0 17 
+  non-(C) X: 
+  non-(C) Y: 
+b=35 s=1 e=0 mode=W* U=35 B=35 nodes=452 | best 12 = 2 x 6 ratio 0.34286 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.34286
+  F(k), k=2..: 5 4 2 2 2 
+  best X: 9 34 
+  best Y: 0 3 7 14 21 28 
+  non-(C) X: 9 34 
+  non-(C) Y: 0 3 7 14 21 28 
+b=35 s=1 e=0 mode=C* U=35 B=35 nodes=37 | best 10 = 2 x 5 ratio 0.28571 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 2 2 2 2 
+  best X: 1 26 
+  best Y: 0 7 14 21 28 
+  non-(C) X: 
+  non-(C) Y: 
+b=36 s=1 e=0 mode=W* U=36 B=36 nodes=621 | best 36 = 12 x 3 ratio 1.00000 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.33333
+  F(k), k=2..: 12 12 3 3 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 
+  best Y: 0 12 24 
+  non-(C) X: 1 7 
+  non-(C) Y: 0 1 12 19 24 35 
+b=36 s=1 e=0 mode=C* U=36 B=36 nodes=239 | best 36 = 12 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 12 12 3 3 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 
+  best Y: 0 12 24 
+  non-(C) X: 
+  non-(C) Y: 
+b=37 s=1 e=0 mode=W* U=37 B=37 nodes=497 | best 10 = 2 x 5 ratio 0.27027 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.27027
+  F(k), k=2..: 4 3 2 2 
+  best X: 4 19 
+  best Y: 0 1 10 15 28 
+  non-(C) X: 4 19 
+  non-(C) Y: 0 1 10 15 28 
+b=37 s=1 e=0 mode=C* U=37 B=37 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=38 s=1 e=0 mode=W* U=38 B=38 nodes=590 | best 20 = 10 x 2 ratio 0.52632 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.31579
+  F(k), k=2..: 10 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 
+  best Y: 0 19 
+  non-(C) X: 7 11 
+  non-(C) Y: 0 8 18 19 20 30 
+b=38 s=1 e=0 mode=C* U=38 B=38 nodes=5 | best 20 = 10 x 2 ratio 0.52632 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 10 
+  best X: 1 5 9 13 17 21 25 29 33 37 
+  best Y: 0 19 
+  non-(C) X: 
+  non-(C) Y: 
+b=39 s=1 e=0 mode=W* U=39 B=39 nodes=729 | best 39 = 13 x 3 ratio 1.00000 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.30769
+  F(k), k=2..: 13 13 3 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 
+  best Y: 0 13 26 
+  non-(C) X: 2 11 
+  non-(C) Y: 0 1 13 15 26 36 
+b=39 s=1 e=0 mode=C* U=39 B=39 nodes=7 | best 39 = 13 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 13 13 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 
+  best Y: 0 13 26 
+  non-(C) X: 
+  non-(C) Y: 
+b=40 s=1 e=0 mode=W* U=40 B=40 nodes=619 | best 20 = 10 x 2 ratio 0.50000 | best with a non-(C*) pair 12 = 6 x 2 ratio 0.30000
+  F(k), k=2..: 10 3 3 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 
+  best Y: 0 20 
+  non-(C) X: 3 9 20 32 33 39 
+  non-(C) Y: 0 27 
+b=40 s=1 e=0 mode=C* U=40 B=40 nodes=109 | best 20 = 10 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 10 3 3 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 
+  best Y: 0 20 
+  non-(C) X: 
+  non-(C) Y: 
+b=41 s=1 e=0 mode=W* U=41 B=41 nodes=680 | best 14 = 2 x 7 ratio 0.34146 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.34146
+  F(k), k=2..: 5 3 2 2 2 2 
+  best X: 6 34 
+  best Y: 0 1 5 20 21 36 40 
+  non-(C) X: 6 34 
+  non-(C) Y: 0 1 5 20 21 36 40 
+b=41 s=1 e=0 mode=C* U=41 B=41 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=42 s=1 e=0 mode=W* U=42 B=42 nodes=775 | best 42 = 14 x 3 ratio 1.00000 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.33333
+  F(k), k=2..: 14 14 4 4 4 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 
+  best Y: 0 14 28 
+  non-(C) X: 1 13 
+  non-(C) Y: 0 1 7 14 21 28 35 
+b=42 s=1 e=0 mode=C* U=42 B=42 nodes=95 | best 42 = 14 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 14 14 4 4 4 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 
+  best Y: 0 14 28 
+  non-(C) X: 
+  non-(C) Y: 
+b=43 s=1 e=0 mode=W* U=43 B=43 nodes=767 | best 12 = 2 x 6 ratio 0.27907 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.27907
+  F(k), k=2..: 6 3 2 2 2 
+  best X: 19 42 
+  best Y: 0 3 7 18 28 29 
+  non-(C) X: 19 42 
+  non-(C) Y: 0 3 7 18 28 29 
+b=43 s=1 e=0 mode=C* U=43 B=43 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=44 s=1 e=0 mode=W* U=44 B=44 nodes=775 | best 22 = 11 x 2 ratio 0.50000 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.31818
+  F(k), k=2..: 11 3 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 
+  best Y: 0 22 
+  non-(C) X: 12 20 
+  non-(C) Y: 0 4 13 22 23 31 40 
+b=44 s=1 e=0 mode=C* U=44 B=44 nodes=53 | best 22 = 11 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 11 3 3 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 
+  best Y: 0 22 
+  non-(C) X: 
+  non-(C) Y: 
+b=45 s=1 e=0 mode=W* U=45 B=45 nodes=986 | best 45 = 15 x 3 ratio 1.00000 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.22222
+  F(k), k=2..: 15 15 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 
+  best Y: 0 15 30 
+  non-(C) X: 1 4 
+  non-(C) Y: 0 1 15 26 30 
+b=45 s=1 e=0 mode=C* U=45 B=45 nodes=287 | best 45 = 15 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 15 15 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 
+  best Y: 0 15 30 
+  non-(C) X: 
+  non-(C) Y: 
+b=46 s=1 e=0 mode=W* U=46 B=46 nodes=1016 | best 24 = 12 x 2 ratio 0.52174 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.30435
+  F(k), k=2..: 12 3 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 
+  best Y: 0 23 
+  non-(C) X: 17 28 
+  non-(C) Y: 0 3 11 19 27 35 43 
+b=46 s=1 e=0 mode=C* U=46 B=46 nodes=5 | best 24 = 12 x 2 ratio 0.52174 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 12 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 
+  best Y: 0 23 
+  non-(C) X: 
+  non-(C) Y: 
+b=47 s=1 e=0 mode=W* U=47 B=47 nodes=878 | best 12 = 2 x 6 ratio 0.25532 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.25532
+  F(k), k=2..: 5 3 2 2 2 
+  best X: 31 35 
+  best Y: 0 11 12 15 16 33 
+  non-(C) X: 31 35 
+  non-(C) Y: 0 11 12 15 16 33 
+b=47 s=1 e=0 mode=C* U=47 B=47 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=48 s=1 e=0 mode=W* U=48 B=48 nodes=1252 | best 48 = 16 x 3 ratio 1.00000 | best with a non-(C*) pair 16 = 4 x 4 ratio 0.33333
+  F(k), k=2..: 16 16 4 4 4 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 
+  best Y: 0 16 32 
+  non-(C) X: 2 6 10 14 
+  non-(C) Y: 0 1 24 31 
+b=48 s=1 e=0 mode=C* U=48 B=48 nodes=143 | best 48 = 16 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 16 16 4 4 4 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 
+  best Y: 0 16 32 
+  non-(C) X: 
+  non-(C) Y: 
+b=49 s=1 e=0 mode=W* U=49 B=49 nodes=816 | best 16 = 8 x 2 ratio 0.32653 | best with a non-(C*) pair 16 = 8 x 2 ratio 0.32653
+  F(k), k=2..: 8 3 2 2 2 2 
+  best X: 4 11 18 25 32 39 46 48 
+  best Y: 0 45 
+  non-(C) X: 4 11 18 25 32 39 46 48 
+  non-(C) Y: 0 45 
+b=49 s=1 e=0 mode=C* U=49 B=49 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=50 s=1 e=0 mode=W* U=50 B=50 nodes=1068 | best 26 = 13 x 2 ratio 0.52000 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.24000
+  F(k), k=2..: 13 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 
+  best Y: 0 25 
+  non-(C) X: 28 45 
+  non-(C) Y: 0 2 8 22 36 45 
+b=50 s=1 e=0 mode=C* U=50 B=50 nodes=101 | best 26 = 13 x 2 ratio 0.52000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 13 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 
+  best Y: 0 25 
+  non-(C) X: 
+  non-(C) Y: 
+b=51 s=1 e=0 mode=W* U=51 B=51 nodes=1318 | best 51 = 17 x 3 ratio 1.00000 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.27451
+  F(k), k=2..: 17 17 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 
+  best Y: 0 17 34 
+  non-(C) X: 6 33 
+  non-(C) Y: 0 2 9 17 25 32 34 
+b=51 s=1 e=0 mode=C* U=51 B=51 nodes=7 | best 51 = 17 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 17 17 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 
+  best Y: 0 17 34 
+  non-(C) X: 
+  non-(C) Y: 
+b=52 s=1 e=0 mode=W* U=52 B=52 nodes=1302 | best 26 = 13 x 2 ratio 0.50000 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.30769
+  F(k), k=2..: 13 4 4 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 
+  best Y: 0 26 
+  non-(C) X: 34 43 
+  non-(C) Y: 0 1 2 11 21 31 41 50 
+b=52 s=1 e=0 mode=C* U=52 B=52 nodes=53 | best 26 = 13 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 13 4 4 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 
+  best Y: 0 26 
+  non-(C) X: 
+  non-(C) Y: 
+b=53 s=1 e=0 mode=W* U=53 B=53 nodes=1234 | best 16 = 2 x 8 ratio 0.30189 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.30189
+  F(k), k=2..: 5 3 2 2 2 2 2 
+  best X: 20 33 
+  best Y: 0 1 12 19 24 35 36 48 
+  non-(C) X: 20 33 
+  non-(C) Y: 0 1 12 19 24 35 36 48 
+b=53 s=1 e=0 mode=C* U=53 B=53 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=54 s=1 e=0 mode=W* U=54 B=54 nodes=1524 | best 54 = 18 x 3 ratio 1.00000 | best with a non-(C*) pair 20 = 4 x 5 ratio 0.37037
+  F(k), k=2..: 18 18 5 5 5 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 
+  best Y: 0 18 36 
+  non-(C) X: 1 16 31 46 
+  non-(C) Y: 0 18 23 31 36 
+b=54 s=1 e=0 mode=C* U=54 B=54 nodes=407 | best 54 = 18 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 18 18 5 5 5 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 
+  best Y: 0 18 36 
+  non-(C) X: 
+  non-(C) Y: 
+b=55 s=1 e=0 mode=W* U=55 B=55 nodes=1190 | best 15 = 3 x 5 ratio 0.27273 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.25455
+  F(k), k=2..: 6 4 3 3 2 2 
+  best X: 1 26 51 
+  best Y: 0 11 22 33 44 
+  non-(C) X: 27 30 
+  non-(C) Y: 0 3 16 27 29 31 42 
+b=55 s=1 e=0 mode=C* U=55 B=55 nodes=101 | best 15 = 3 x 5 ratio 0.27273 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 3 3 3 3 
+  best X: 1 26 51 
+  best Y: 0 11 22 33 44 
+  non-(C) X: 
+  non-(C) Y: 
+b=56 s=1 e=0 mode=W* U=56 B=56 nodes=1412 | best 28 = 14 x 2 ratio 0.50000 | best with a non-(C*) pair 12 = 6 x 2 ratio 0.21429
+  F(k), k=2..: 14 4 4 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 
+  best Y: 0 28 
+  non-(C) X: 10 18 19 23 33 37 
+  non-(C) Y: 0 1 
+b=56 s=1 e=0 mode=C* U=56 B=56 nodes=89 | best 28 = 14 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 14 4 4 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 
+  best Y: 0 28 
+  non-(C) X: 
+  non-(C) Y: 
+b=57 s=1 e=0 mode=W* U=57 B=57 nodes=1807 | best 57 = 19 x 3 ratio 1.00000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.31579
+  F(k), k=2..: 19 19 3 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 
+  best Y: 0 19 38 
+  non-(C) X: 10 40 
+  non-(C) Y: 0 2 7 13 19 25 31 36 38 
+b=57 s=1 e=0 mode=C* U=57 B=57 nodes=7 | best 57 = 19 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 19 19 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 
+  best Y: 0 19 38 
+  non-(C) X: 
+  non-(C) Y: 
+b=58 s=1 e=0 mode=W* U=58 B=58 nodes=1476 | best 30 = 15 x 2 ratio 0.51724 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.24138
+  F(k), k=2..: 15 3 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 
+  best Y: 0 29 
+  non-(C) X: 7 21 
+  non-(C) Y: 0 8 10 18 40 48 50 
+b=58 s=1 e=0 mode=C* U=58 B=58 nodes=5 | best 30 = 15 x 2 ratio 0.51724 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 15 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 
+  best Y: 0 29 
+  non-(C) X: 
+  non-(C) Y: 
+b=59 s=1 e=0 mode=W* U=59 B=59 nodes=1407 | best 14 = 2 x 7 ratio 0.23729 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.23729
+  F(k), k=2..: 5 3 2 2 2 2 
+  best X: 31 39 
+  best Y: 0 4 14 26 37 38 39 
+  non-(C) X: 31 39 
+  non-(C) Y: 0 4 14 26 37 38 39 
+b=59 s=1 e=0 mode=C* U=59 B=59 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=60 s=1 e=0 mode=W* U=60 B=60 nodes=2643 | best 60 = 20 x 3 ratio 1.00000 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.26667
+  F(k), k=2..: 20 20 5 5 5 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 
+  best Y: 0 20 40 
+  non-(C) X: 4 16 
+  non-(C) Y: 0 1 10 20 30 40 50 51 
+b=60 s=1 e=0 mode=C* U=60 B=60 nodes=639 | best 60 = 20 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 20 20 5 5 5 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 
+  best Y: 0 20 40 
+  non-(C) X: 
+  non-(C) Y: 
+b=61 s=1 e=0 mode=W* U=61 B=61 nodes=1450 | best 16 = 2 x 8 ratio 0.26230 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.26230
+  F(k), k=2..: 6 4 2 2 2 2 2 
+  best X: 37 60 
+  best Y: 0 6 9 24 27 33 36 45 
+  non-(C) X: 37 60 
+  non-(C) Y: 0 6 9 24 27 33 36 45 
+b=61 s=1 e=0 mode=C* U=61 B=61 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=62 s=1 e=0 mode=W* U=62 B=62 nodes=1803 | best 32 = 16 x 2 ratio 0.51613 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.22581
+  F(k), k=2..: 16 3 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 
+  best Y: 0 31 
+  non-(C) X: 5 25 
+  non-(C) Y: 0 7 15 23 31 39 47 
+b=62 s=1 e=0 mode=C* U=62 B=62 nodes=5 | best 32 = 16 x 2 ratio 0.51613 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 16 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 
+  best Y: 0 31 
+  non-(C) X: 
+  non-(C) Y: 
+b=63 s=1 e=0 mode=W* U=63 B=63 nodes=1940 | best 63 = 21 x 3 ratio 1.00000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.28571
+  F(k), k=2..: 21 21 3 3 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 
+  best Y: 0 21 42 
+  non-(C) X: 9 53 
+  non-(C) Y: 0 16 22 26 31 32 37 41 47 
+b=63 s=1 e=0 mode=C* U=63 B=63 nodes=409 | best 63 = 21 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 21 21 3 3 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 
+  best Y: 0 21 42 
+  non-(C) X: 
+  non-(C) Y: 
+b=64 s=1 e=0 mode=W* U=64 B=64 nodes=1675 | best 32 = 16 x 2 ratio 0.50000 | best with a non-(C*) pair 12 = 6 x 2 ratio 0.18750
+  F(k), k=2..: 16 4 4 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 
+  best Y: 0 32 
+  non-(C) X: 22 26 38 42 43 53 
+  non-(C) Y: 0 1 
+b=64 s=1 e=0 mode=C* U=64 B=64 nodes=53 | best 32 = 16 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 16 4 4 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 
+  best Y: 0 32 
+  non-(C) X: 
+  non-(C) Y: 
+b=65 s=1 e=0 mode=W* U=65 B=65 nodes=1654 | best 16 = 2 x 8 ratio 0.24615 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.24615
+  F(k), k=2..: 5 3 3 3 2 2 2 
+  best X: 35 60 
+  best Y: 0 3 13 24 26 39 52 54 
+  non-(C) X: 35 60 
+  non-(C) Y: 0 3 13 24 26 39 52 54 
+b=65 s=1 e=0 mode=C* U=65 B=65 nodes=101 | best 15 = 3 x 5 ratio 0.23077 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 3 3 3 3 
+  best X: 1 26 51 
+  best Y: 0 13 26 39 52 
+  non-(C) X: 
+  non-(C) Y: 
+b=66 s=1 e=0 mode=W* U=66 B=66 nodes=2413 | best 66 = 22 x 3 ratio 1.00000 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.24242
+  F(k), k=2..: 22 22 6 6 6 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 
+  best Y: 0 22 44 
+  non-(C) X: 2 38 
+  non-(C) Y: 0 2 11 20 22 33 44 55 
+b=66 s=1 e=0 mode=C* U=66 B=66 nodes=95 | best 66 = 22 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 22 22 6 6 6 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 
+  best Y: 0 22 44 
+  non-(C) X: 
+  non-(C) Y: 
+b=67 s=1 e=0 mode=W* U=67 B=67 nodes=1924 | best 14 = 2 x 7 ratio 0.20896 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.20896
+  F(k), k=2..: 6 3 2 2 2 2 
+  best X: 11 55 
+  best Y: 0 16 17 33 34 50 51 
+  non-(C) X: 11 55 
+  non-(C) Y: 0 16 17 33 34 50 51 
+b=67 s=1 e=0 mode=C* U=67 B=67 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=68 s=1 e=0 mode=W* U=68 B=68 nodes=2102 | best 34 = 17 x 2 ratio 0.50000 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.23529
+  F(k), k=2..: 17 5 5 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 
+  best Y: 0 34 
+  non-(C) X: 1 49 
+  non-(C) Y: 0 17 19 26 34 42 49 51 
+b=68 s=1 e=0 mode=C* U=68 B=68 nodes=53 | best 34 = 17 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 17 5 5 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 
+  best Y: 0 34 
+  non-(C) X: 
+  non-(C) Y: 
+b=69 s=1 e=0 mode=W* U=69 B=69 nodes=2578 | best 69 = 23 x 3 ratio 1.00000 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.20290
+  F(k), k=2..: 23 23 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 
+  best Y: 0 23 46 
+  non-(C) X: 12 33 
+  non-(C) Y: 0 6 23 27 42 46 63 
+b=69 s=1 e=0 mode=C* U=69 B=69 nodes=7 | best 69 = 23 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 23 23 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 
+  best Y: 0 23 46 
+  non-(C) X: 
+  non-(C) Y: 
+b=70 s=1 e=0 mode=W* U=70 B=70 nodes=2024 | best 36 = 18 x 2 ratio 0.51429 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.20000
+  F(k), k=2..: 18 3 3 3 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 
+  best Y: 0 35 
+  non-(C) X: 8 62 
+  non-(C) Y: 0 11 22 33 44 51 55 
+b=70 s=1 e=0 mode=C* U=70 B=70 nodes=225 | best 36 = 18 x 2 ratio 0.51429 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 18 3 3 3 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 
+  best Y: 0 35 
+  non-(C) X: 
+  non-(C) Y: 
+b=71 s=1 e=0 mode=W* U=71 B=71 nodes=2265 | best 26 = 2 x 13 ratio 0.36620 | best with a non-(C*) pair 26 = 2 x 13 ratio 0.36620
+  F(k), k=2..: 6 4 3 2 2 2 2 2 2 2 2 2 
+  best X: 7 63 
+  best Y: 0 5 6 11 15 21 26 45 50 56 60 65 66 
+  non-(C) X: 7 63 
+  non-(C) Y: 0 5 6 11 15 21 26 45 50 56 60 65 66 
+b=71 s=1 e=0 mode=C* U=71 B=71 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=72 s=1 e=0 mode=W* U=72 B=72 nodes=4608 | best 72 = 24 x 3 ratio 1.00000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.27778
+  F(k), k=2..: 24 24 6 6 6 3 3 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 24 48 
+  non-(C) X: 5 17 
+  non-(C) Y: 0 1 12 17 24 36 48 55 60 71 
+b=72 s=1 e=0 mode=C* U=72 B=72 nodes=1372 | best 72 = 24 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 24 24 6 6 6 3 3 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 24 48 
+  non-(C) X: 
+  non-(C) Y: 
+b=73 s=1 e=0 mode=W* U=73 B=73 nodes=2187 | best 12 = 2 x 6 ratio 0.16438 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.16438
+  F(k), k=2..: 5 3 2 2 2 
+  best X: 17 54 
+  best Y: 0 2 24 37 49 61 
+  non-(C) X: 17 54 
+  non-(C) Y: 0 2 24 37 49 61 
+b=73 s=1 e=0 mode=C* U=73 B=73 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=74 s=1 e=0 mode=W* U=74 B=74 nodes=2566 | best 38 = 19 x 2 ratio 0.51351 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.16216
+  F(k), k=2..: 19 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 
+  best Y: 0 37 
+  non-(C) X: 8 27 
+  non-(C) Y: 0 4 12 33 49 50 
+b=74 s=1 e=0 mode=C* U=74 B=74 nodes=5 | best 38 = 19 x 2 ratio 0.51351 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 19 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 
+  best Y: 0 37 
+  non-(C) X: 
+  non-(C) Y: 
+b=75 s=1 e=0 mode=W* U=75 B=75 nodes=2531 | best 75 = 25 x 3 ratio 1.00000 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.18667
+  F(k), k=2..: 25 25 3 3 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 25 50 
+  non-(C) X: 8 41 
+  non-(C) Y: 0 4 25 31 44 50 71 
+b=75 s=1 e=0 mode=C* U=75 B=75 nodes=107 | best 75 = 25 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 25 25 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 25 50 
+  non-(C) X: 
+  non-(C) Y: 
+b=76 s=1 e=0 mode=W* U=76 B=76 nodes=3007 | best 38 = 19 x 2 ratio 0.50000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.26316
+  F(k), k=2..: 19 5 5 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 
+  best Y: 0 38 
+  non-(C) X: 7 11 
+  non-(C) Y: 0 7 16 36 37 38 39 40 60 69 
+b=76 s=1 e=0 mode=C* U=76 B=76 nodes=53 | best 38 = 19 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 19 5 5 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 
+  best Y: 0 38 
+  non-(C) X: 
+  non-(C) Y: 
+b=77 s=1 e=0 mode=W* U=77 B=77 nodes=2230 | best 16 = 2 x 8 ratio 0.20779 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.20779
+  F(k), k=2..: 6 3 2 2 2 2 2 
+  best X: 14 63 
+  best Y: 0 9 11 22 33 44 55 66 
+  non-(C) X: 14 63 
+  non-(C) Y: 0 9 11 22 33 44 55 66 
+b=77 s=1 e=0 mode=C* U=77 B=77 nodes=163 | best 14 = 2 x 7 ratio 0.18182 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 2 2 2 2 2 2 
+  best X: 1 50 
+  best Y: 0 11 22 33 44 55 66 
+  non-(C) X: 
+  non-(C) Y: 
+b=78 s=1 e=0 mode=W* U=78 B=78 nodes=4040 | best 78 = 26 x 3 ratio 1.00000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.23077
+  F(k), k=2..: 26 26 7 7 7 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 26 52 
+  non-(C) X: 16 64 
+  non-(C) Y: 0 6 7 13 26 39 52 56 65 
+b=78 s=1 e=0 mode=C* U=78 B=78 nodes=95 | best 78 = 26 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 26 26 7 7 7 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 26 52 
+  non-(C) X: 
+  non-(C) Y: 
+b=79 s=1 e=0 mode=W* U=79 B=79 nodes=2600 | best 16 = 2 x 8 ratio 0.20253 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.20253
+  F(k), k=2..: 6 3 2 2 2 2 2 
+  best X: 26 78 
+  best Y: 0 12 19 43 49 60 72 73 
+  non-(C) X: 26 78 
+  non-(C) Y: 0 12 19 43 49 60 72 73 
+b=79 s=1 e=0 mode=C* U=79 B=79 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=80 s=1 e=0 mode=W* U=80 B=80 nodes=2907 | best 40 = 20 x 2 ratio 0.50000 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.20000
+  F(k), k=2..: 20 5 5 4 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 
+  best Y: 0 40 
+  non-(C) X: 7 55 
+  non-(C) Y: 0 3 20 37 40 53 54 60 
+b=80 s=1 e=0 mode=C* U=80 B=80 nodes=318 | best 40 = 20 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 20 5 5 4 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 
+  best Y: 0 40 
+  non-(C) X: 
+  non-(C) Y: 
+b=81 s=1 e=0 mode=W* U=81 B=81 nodes=2853 | best 81 = 27 x 3 ratio 1.00000 | best with a non-(C*) pair 24 = 6 x 4 ratio 0.29630
+  F(k), k=2..: 27 27 6 4 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 27 54 
+  non-(C) X: 3 6 12 15 21 24 
+  non-(C) Y: 0 1 27 54 
+b=81 s=1 e=0 mode=C* U=81 B=81 nodes=331 | best 81 = 27 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 27 27 3 3 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 27 54 
+  non-(C) X: 
+  non-(C) Y: 
+b=82 s=1 e=0 mode=W* U=82 B=82 nodes=3227 | best 42 = 21 x 2 ratio 0.51220 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.17073
+  F(k), k=2..: 21 3 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 
+  best Y: 0 41 
+  non-(C) X: 37 58 
+  non-(C) Y: 0 1 11 28 48 60 66 
+b=82 s=1 e=0 mode=C* U=82 B=82 nodes=5 | best 42 = 21 x 2 ratio 0.51220 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 21 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 
+  best Y: 0 41 
+  non-(C) X: 
+  non-(C) Y: 
+b=83 s=1 e=0 mode=W* U=83 B=83 nodes=2832 | best 14 = 2 x 7 ratio 0.16867 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.16867
+  F(k), k=2..: 7 4 2 2 2 2 
+  best X: 10 59 
+  best Y: 0 8 23 33 48 57 74 
+  non-(C) X: 10 59 
+  non-(C) Y: 0 8 23 33 48 57 74 
+b=83 s=1 e=0 mode=C* U=83 B=83 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=84 s=1 e=0 mode=W* U=84 B=84 nodes=5874 | best 84 = 28 x 3 ratio 1.00000 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.19048
+  F(k), k=2..: 28 28 7 7 7 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 28 56 
+  non-(C) X: 42 78 
+  non-(C) Y: 0 3 11 14 28 42 56 70 
+b=84 s=1 e=0 mode=C* U=84 B=84 nodes=1607 | best 84 = 28 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 28 28 7 7 7 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 28 56 
+  non-(C) X: 
+  non-(C) Y: 
+b=85 s=1 e=0 mode=W* U=85 B=85 nodes=2826 | best 20 = 4 x 5 ratio 0.23529 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.18824
+  F(k), k=2..: 6 4 4 4 2 2 2 
+  best X: 1 26 51 76 
+  best Y: 0 17 34 51 68 
+  non-(C) X: 13 70 
+  non-(C) Y: 0 1 7 20 33 46 59 72 
+b=85 s=1 e=0 mode=C* U=85 B=85 nodes=101 | best 20 = 4 x 5 ratio 0.23529 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 4 4 4 4 
+  best X: 1 26 51 76 
+  best Y: 0 17 34 51 68 
+  non-(C) X: 
+  non-(C) Y: 
+b=86 s=1 e=0 mode=W* U=86 B=86 nodes=3455 | best 44 = 22 x 2 ratio 0.51163 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.16279
+  F(k), k=2..: 22 4 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 
+  best Y: 0 43 
+  non-(C) X: 19 52 
+  non-(C) Y: 0 5 15 20 47 48 56 
+b=86 s=1 e=0 mode=C* U=86 B=86 nodes=5 | best 44 = 22 x 2 ratio 0.51163 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 22 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 
+  best Y: 0 43 
+  non-(C) X: 
+  non-(C) Y: 
+b=87 s=1 e=0 mode=W* U=87 B=87 nodes=4419 | best 87 = 29 x 3 ratio 1.00000 | best with a non-(C*) pair 26 = 2 x 13 ratio 0.29885
+  F(k), k=2..: 29 29 3 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 29 58 
+  non-(C) X: 1 85 
+  non-(C) Y: 0 23 28 29 34 38 43 44 49 53 58 59 64 
+b=87 s=1 e=0 mode=C* U=87 B=87 nodes=7 | best 87 = 29 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 29 29 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 29 58 
+  non-(C) X: 
+  non-(C) Y: 
+b=88 s=1 e=0 mode=W* U=88 B=88 nodes=3579 | best 44 = 22 x 2 ratio 0.50000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.22727
+  F(k), k=2..: 22 6 6 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 
+  best Y: 0 44 
+  non-(C) X: 16 80 
+  non-(C) Y: 0 2 11 20 22 33 44 55 66 77 
+b=88 s=1 e=0 mode=C* U=88 B=88 nodes=306 | best 44 = 22 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 22 6 6 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 
+  best Y: 0 44 
+  non-(C) X: 
+  non-(C) Y: 
+b=89 s=1 e=0 mode=W* U=89 B=89 nodes=3309 | best 18 = 2 x 9 ratio 0.20225 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.20225
+  F(k), k=2..: 6 3 2 2 2 2 2 2 
+  best X: 14 74 
+  best Y: 0 1 12 33 44 45 56 77 88 
+  non-(C) X: 14 74 
+  non-(C) Y: 0 1 12 33 44 45 56 77 88 
+b=89 s=1 e=0 mode=C* U=89 B=89 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=90 s=1 e=0 mode=W* U=90 B=90 nodes=4488 | best 90 = 30 x 3 ratio 1.00000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.24444
+  F(k), k=2..: 30 30 8 8 8 4 4 4 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 30 60 
+  non-(C) X: 1 28 
+  non-(C) Y: 0 10 13 20 30 40 50 60 70 77 80 
+b=90 s=1 e=0 mode=C* U=90 B=90 nodes=1079 | best 90 = 30 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 30 30 8 8 8 4 4 4 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 30 60 
+  non-(C) X: 
+  non-(C) Y: 
+b=91 s=1 e=0 mode=W* U=91 B=91 nodes=3177 | best 22 = 2 x 11 ratio 0.24176 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.24176
+  F(k), k=2..: 5 3 2 2 2 2 2 2 2 2 
+  best X: 22 68 
+  best Y: 0 15 16 31 36 40 51 55 60 75 76 
+  non-(C) X: 22 68 
+  non-(C) Y: 0 15 16 31 36 40 51 55 60 75 76 
+b=91 s=1 e=0 mode=C* U=91 B=91 nodes=247 | best 14 = 2 x 7 ratio 0.15385 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 2 2 2 2 2 2 
+  best X: 1 50 
+  best Y: 0 13 26 39 52 65 78 
+  non-(C) X: 
+  non-(C) Y: 
+b=92 s=1 e=0 mode=W* U=92 B=92 nodes=4132 | best 46 = 23 x 2 ratio 0.50000 | best with a non-(C*) pair 15 = 3 x 5 ratio 0.16304
+  F(k), k=2..: 23 6 6 3 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 
+  best Y: 0 46 
+  non-(C) X: 5 37 85 
+  non-(C) Y: 0 23 30 46 69 
+b=92 s=1 e=0 mode=C* U=92 B=92 nodes=53 | best 46 = 23 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 23 6 6 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 
+  best Y: 0 46 
+  non-(C) X: 
+  non-(C) Y: 
+b=93 s=1 e=0 mode=W* U=93 B=93 nodes=5127 | best 93 = 31 x 3 ratio 1.00000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.21505
+  F(k), k=2..: 31 31 4 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 31 62 
+  non-(C) X: 29 53 
+  non-(C) Y: 0 2 20 30 31 50 60 62 72 89 
+b=93 s=1 e=0 mode=C* U=93 B=93 nodes=7 | best 93 = 31 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 31 31 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 31 62 
+  non-(C) X: 
+  non-(C) Y: 
+b=94 s=1 e=0 mode=W* U=94 B=94 nodes=4165 | best 48 = 24 x 2 ratio 0.51064 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.14894
+  F(k), k=2..: 24 3 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 47 
+  non-(C) X: 1 93 
+  non-(C) Y: 0 8 16 24 47 49 90 
+b=94 s=1 e=0 mode=C* U=94 B=94 nodes=5 | best 48 = 24 x 2 ratio 0.51064 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 24 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 47 
+  non-(C) X: 
+  non-(C) Y: 
+b=95 s=1 e=0 mode=W* U=95 B=95 nodes=3688 | best 20 = 4 x 5 ratio 0.21053 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.18947
+  F(k), k=2..: 5 4 4 4 2 2 2 2 
+  best X: 1 26 51 76 
+  best Y: 0 19 38 57 76 
+  non-(C) X: 41 91 
+  non-(C) Y: 0 16 19 33 38 42 53 57 76 
+b=95 s=1 e=0 mode=C* U=95 B=95 nodes=101 | best 20 = 4 x 5 ratio 0.21053 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 4 4 4 4 
+  best X: 1 26 51 76 
+  best Y: 0 19 38 57 76 
+  non-(C) X: 
+  non-(C) Y: 
+b=96 s=1 e=0 mode=W* U=96 B=96 nodes=7252 | best 96 = 32 x 3 ratio 1.00000 | best with a non-(C*) pair 24 = 8 x 3 ratio 0.25000
+  F(k), k=2..: 32 32 8 8 8 3 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 32 64 
+  non-(C) X: 2 6 10 14 18 22 26 30 
+  non-(C) Y: 0 1 48 
+b=96 s=1 e=0 mode=C* U=96 B=96 nodes=2176 | best 96 = 32 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 32 32 8 8 8 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 32 64 
+  non-(C) X: 
+  non-(C) Y: 
+b=97 s=1 e=0 mode=W* U=97 B=97 nodes=3737 | best 16 = 2 x 8 ratio 0.16495 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.16495
+  F(k), k=2..: 6 4 2 2 2 2 2 
+  best X: 11 53 
+  best Y: 0 5 32 33 41 61 70 89 
+  non-(C) X: 11 53 
+  non-(C) Y: 0 5 32 33 41 61 70 89 
+b=97 s=1 e=0 mode=C* U=97 B=97 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=98 s=1 e=0 mode=W* U=98 B=98 nodes=4463 | best 50 = 25 x 2 ratio 0.51020 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.16327
+  F(k), k=2..: 25 4 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 49 
+  non-(C) X: 33 65 
+  non-(C) Y: 0 1 10 20 30 40 49 51 
+b=98 s=1 e=0 mode=C* U=98 B=98 nodes=293 | best 50 = 25 x 2 ratio 0.51020 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 25 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 49 
+  non-(C) X: 
+  non-(C) Y: 
+b=99 s=1 e=0 mode=W* U=99 B=99 nodes=5435 | best 99 = 33 x 3 ratio 1.00000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.20202
+  F(k), k=2..: 33 33 4 4 4 4 4 4 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 33 66 
+  non-(C) X: 3 30 
+  non-(C) Y: 0 1 11 22 33 44 55 66 77 88 
+b=99 s=1 e=0 mode=C* U=99 B=99 nodes=331 | best 99 = 33 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 33 33 4 4 4 4 4 4 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 33 66 
+  non-(C) X: 
+  non-(C) Y: 
+b=100 s=1 e=0 mode=W* U=100 B=100 nodes=4565 | best 50 = 25 x 2 ratio 0.50000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.20000
+  F(k), k=2..: 25 7 7 4 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 50 
+  non-(C) X: 66 83 
+  non-(C) Y: 0 1 2 15 29 43 57 71 85 98 
+b=100 s=1 e=0 mode=C* U=100 B=100 nodes=153 | best 50 = 25 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 25 7 7 4 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 50 
+  non-(C) X: 
+  non-(C) Y: 
+b=101 s=1 e=0 mode=W* U=101 B=101 nodes=4281 | best 16 = 2 x 8 ratio 0.15842 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.15842
+  F(k), k=2..: 6 4 2 2 2 2 2 
+  best X: 15 24 
+  best Y: 0 11 17 28 38 53 74 80 
+  non-(C) X: 15 24 
+  non-(C) Y: 0 11 17 28 38 53 74 80 
+b=101 s=1 e=0 mode=C* U=101 B=101 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=102 s=1 e=0 mode=W* U=102 B=102 nodes=6921 | best 102 = 34 x 3 ratio 1.00000 | best with a non-(C*) pair 24 = 2 x 12 ratio 0.23529
+  F(k), k=2..: 34 34 9 9 9 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 34 68 
+  non-(C) X: 2 14 
+  non-(C) Y: 0 6 17 27 34 50 51 52 68 85 89 96 
+b=102 s=1 e=0 mode=C* U=102 B=102 nodes=95 | best 102 = 34 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 34 34 9 9 9 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 34 68 
+  non-(C) X: 
+  non-(C) Y: 
+b=103 s=1 e=0 mode=W* U=103 B=103 nodes=4567 | best 14 = 2 x 7 ratio 0.13592 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.13592
+  F(k), k=2..: 6 3 2 2 2 2 
+  best X: 26 35 
+  best Y: 0 1 3 4 30 58 97 
+  non-(C) X: 26 35 
+  non-(C) Y: 0 1 3 4 30 58 97 
+b=103 s=1 e=0 mode=C* U=103 B=103 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=104 s=1 e=0 mode=W* U=104 B=104 nodes=5736 | best 52 = 26 x 2 ratio 0.50000 | best with a non-(C*) pair 24 = 2 x 12 ratio 0.23077
+  F(k), k=2..: 26 7 7 2 2 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 52 
+  non-(C) X: 39 103 
+  non-(C) Y: 0 13 16 26 37 39 52 65 67 78 88 91 
+b=104 s=1 e=0 mode=C* U=104 B=104 nodes=482 | best 52 = 26 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 26 7 7 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 52 
+  non-(C) X: 
+  non-(C) Y: 
+b=105 s=1 e=0 mode=W* U=105 B=105 nodes=6660 | best 105 = 35 x 3 ratio 1.00000 | best with a non-(C*) pair 16 = 4 x 4 ratio 0.15238
+  F(k), k=2..: 35 35 5 5 3 3 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 35 70 
+  non-(C) X: 5 29 86 89 
+  non-(C) Y: 0 3 35 70 
+b=105 s=1 e=0 mode=C* U=105 B=105 nodes=1561 | best 105 = 35 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 35 35 5 5 3 3 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 35 70 
+  non-(C) X: 
+  non-(C) Y: 
+b=106 s=1 e=0 mode=W* U=106 B=106 nodes=5372 | best 54 = 27 x 2 ratio 0.50943 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.15094
+  F(k), k=2..: 27 4 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 53 
+  non-(C) X: 42 90 
+  non-(C) Y: 0 14 26 27 39 53 65 66 
+b=106 s=1 e=0 mode=C* U=106 B=106 nodes=5 | best 54 = 27 x 2 ratio 0.50943 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 27 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 53 
+  non-(C) X: 
+  non-(C) Y: 
+b=107 s=1 e=0 mode=W* U=107 B=107 nodes=4640 | best 16 = 2 x 8 ratio 0.14953 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.14953
+  F(k), k=2..: 6 3 2 2 2 2 2 
+  best X: 40 44 
+  best Y: 0 7 16 35 37 39 41 60 
+  non-(C) X: 40 44 
+  non-(C) Y: 0 7 16 35 37 39 41 60 
+b=107 s=1 e=0 mode=C* U=107 B=107 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=108 s=1 e=0 mode=W* U=108 B=108 nodes=7289 | best 108 = 36 x 3 ratio 1.00000 | best with a non-(C*) pair 24 = 6 x 4 ratio 0.22222
+  F(k), k=2..: 36 36 9 9 9 4 4 4 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 36 72 
+  non-(C) X: 3 9 15 21 27 33 
+  non-(C) Y: 0 1 36 72 
+b=108 s=1 e=0 mode=C* U=108 B=108 nodes=2195 | best 108 = 36 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 36 36 9 9 9 4 4 4 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 36 72 
+  non-(C) X: 
+  non-(C) Y: 
+b=109 s=1 e=0 mode=W* U=109 B=109 nodes=5163 | best 26 = 2 x 13 ratio 0.23853 | best with a non-(C*) pair 26 = 2 x 13 ratio 0.23853
+  F(k), k=2..: 6 4 2 2 2 2 2 2 2 2 2 2 
+  best X: 24 84 
+  best Y: 0 10 21 22 33 43 54 55 66 76 87 88 99 
+  non-(C) X: 24 84 
+  non-(C) Y: 0 10 21 22 33 43 54 55 66 76 87 88 99 
+b=109 s=1 e=0 mode=C* U=109 B=109 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=110 s=1 e=0 mode=W* U=110 B=110 nodes=5254 | best 56 = 28 x 2 ratio 0.50909 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.20000
+  F(k), k=2..: 28 5 5 5 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 55 
+  non-(C) X: 23 86 
+  non-(C) Y: 0 14 27 35 43 51 59 67 75 83 96 
+b=110 s=1 e=0 mode=C* U=110 B=110 nodes=267 | best 56 = 28 x 2 ratio 0.50909 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 28 5 5 5 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 55 
+  non-(C) X: 
+  non-(C) Y: 
+b=111 s=1 e=0 mode=W* U=111 B=111 nodes=7226 | best 111 = 37 x 3 ratio 1.00000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.16216
+  F(k), k=2..: 37 37 3 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 37 74 
+  non-(C) X: 4 7 
+  non-(C) Y: 0 10 37 71 73 74 75 76 77 
+b=111 s=1 e=0 mode=C* U=111 B=111 nodes=7 | best 111 = 37 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 37 37 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 37 74 
+  non-(C) X: 
+  non-(C) Y: 
+b=112 s=1 e=0 mode=W* U=112 B=112 nodes=6517 | best 56 = 28 x 2 ratio 0.50000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.19643
+  F(k), k=2..: 28 7 7 3 3 3 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 56 
+  non-(C) X: 20 84 
+  non-(C) Y: 0 3 11 14 28 42 56 70 84 98 101 
+b=112 s=1 e=0 mode=C* U=112 B=112 nodes=864 | best 56 = 28 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 28 7 7 3 3 3 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 56 
+  non-(C) X: 
+  non-(C) Y: 
+b=113 s=1 e=0 mode=W* U=113 B=113 nodes=5051 | best 16 = 2 x 8 ratio 0.14159 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.14159
+  F(k), k=2..: 6 4 2 2 2 2 2 
+  best X: 17 20 
+  best Y: 0 35 36 37 38 39 40 41 
+  non-(C) X: 17 20 
+  non-(C) Y: 0 35 36 37 38 39 40 41 
+b=113 s=1 e=0 mode=C* U=113 B=113 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=114 s=1 e=0 mode=W* U=114 B=114 nodes=8695 | best 114 = 38 x 3 ratio 1.00000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.15789
+  F(k), k=2..: 38 38 10 10 10 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 38 76 
+  non-(C) X: 30 90 
+  non-(C) Y: 0 2 7 19 31 38 57 76 95 
+b=114 s=1 e=0 mode=C* U=114 B=114 nodes=95 | best 114 = 38 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 38 38 10 10 10 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 38 76 
+  non-(C) X: 
+  non-(C) Y: 
+b=115 s=1 e=0 mode=W* U=115 B=115 nodes=5538 | best 25 = 5 x 5 ratio 0.21739 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.15652
+  F(k), k=2..: 6 5 5 5 2 2 2 2 
+  best X: 1 26 51 76 101 
+  best Y: 0 23 46 69 92 
+  non-(C) X: 53 61 
+  non-(C) Y: 0 5 34 56 57 58 59 81 110 
+b=115 s=1 e=0 mode=C* U=115 B=115 nodes=101 | best 25 = 5 x 5 ratio 0.21739 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 5 5 5 5 
+  best X: 1 26 51 76 101 
+  best Y: 0 23 46 69 92 
+  non-(C) X: 
+  non-(C) Y: 
+b=116 s=1 e=0 mode=W* U=116 B=116 nodes=7029 | best 58 = 29 x 2 ratio 0.50000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.15517
+  F(k), k=2..: 29 8 8 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 58 
+  non-(C) X: 26 50 
+  non-(C) Y: 0 5 32 50 58 77 78 91 101 
+b=116 s=1 e=0 mode=C* U=116 B=116 nodes=53 | best 58 = 29 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 29 8 8 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 58 
+  non-(C) X: 
+  non-(C) Y: 
+b=117 s=1 e=0 mode=W* U=117 B=117 nodes=7683 | best 117 = 39 x 3 ratio 1.00000 | best with a non-(C*) pair 24 = 2 x 12 ratio 0.20513
+  F(k), k=2..: 39 39 5 5 5 5 5 5 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 39 78 
+  non-(C) X: 6 33 
+  non-(C) Y: 0 1 13 26 39 52 65 70 78 91 99 104 
+b=117 s=1 e=0 mode=C* U=117 B=117 nodes=331 | best 117 = 39 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 39 39 5 5 5 5 5 5 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 39 78 
+  non-(C) X: 
+  non-(C) Y: 
+b=118 s=1 e=0 mode=W* U=118 B=118 nodes=6830 | best 60 = 30 x 2 ratio 0.50847 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.11864
+  F(k), k=2..: 30 3 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 59 
+  non-(C) X: 4 84 
+  non-(C) Y: 0 1 29 30 58 59 115 
+b=118 s=1 e=0 mode=C* U=118 B=118 nodes=5 | best 60 = 30 x 2 ratio 0.50847 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 30 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 59 
+  non-(C) X: 
+  non-(C) Y: 
+b=119 s=1 e=0 mode=W* U=119 B=119 nodes=5481 | best 21 = 3 x 7 ratio 0.17647 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.11765
+  F(k), k=2..: 6 4 3 3 3 3 
+  best X: 1 50 99 
+  best Y: 0 17 34 51 68 85 102 
+  non-(C) X: 11 59 
+  non-(C) Y: 0 11 18 25 32 39 49 
+b=119 s=1 e=0 mode=C* U=119 B=119 nodes=295 | best 21 = 3 x 7 ratio 0.17647 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 3 3 3 3 3 3 
+  best X: 1 50 99 
+  best Y: 0 17 34 51 68 85 102 
+  non-(C) X: 
+  non-(C) Y: 
+b=120 s=1 e=0 mode=W* U=120 B=120 nodes=17936 | best 120 = 40 x 3 ratio 1.00000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.18333
+  F(k), k=2..: 40 40 10 10 10 3 3 3 3 3 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 40 80 
+  non-(C) X: 10 34 
+  non-(C) Y: 0 9 11 20 40 60 61 80 100 109 111 
+b=120 s=1 e=0 mode=C* U=120 B=120 nodes=4678 | best 120 = 40 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 40 40 10 10 10 3 3 3 3 3 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 40 80 
+  non-(C) X: 
+  non-(C) Y: 
+b=121 s=1 e=0 mode=W* U=121 B=121 nodes=5297 | best 22 = 11 x 2 ratio 0.18182 | best with a non-(C*) pair 22 = 11 x 2 ratio 0.18182
+  F(k), k=2..: 11 5 3 2 2 2 
+  best X: 2 13 24 35 46 57 68 79 90 101 112 
+  best Y: 0 9 
+  non-(C) X: 2 13 24 35 46 57 68 79 90 101 112 
+  non-(C) Y: 0 9 
+b=121 s=1 e=0 mode=C* U=121 B=121 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=122 s=1 e=0 mode=W* U=122 B=122 nodes=7157 | best 62 = 31 x 2 ratio 0.50820 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.13115
+  F(k), k=2..: 31 4 3 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 61 
+  non-(C) X: 19 101 
+  non-(C) Y: 0 2 56 67 78 89 100 111 
+b=122 s=1 e=0 mode=C* U=122 B=122 nodes=5 | best 62 = 31 x 2 ratio 0.50820 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 31 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 61 
+  non-(C) X: 
+  non-(C) Y: 
+b=123 s=1 e=0 mode=W* U=123 B=123 nodes=9437 | best 123 = 41 x 3 ratio 1.00000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.17886
+  F(k), k=2..: 41 41 4 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 41 82 
+  non-(C) X: 19 103 
+  non-(C) Y: 0 3 37 41 46 61 62 77 82 86 120 
+b=123 s=1 e=0 mode=C* U=123 B=123 nodes=7 | best 123 = 41 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 41 41 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 41 82 
+  non-(C) X: 
+  non-(C) Y: 
+b=124 s=1 e=0 mode=W* U=124 B=124 nodes=8334 | best 62 = 31 x 2 ratio 0.50000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.14516
+  F(k), k=2..: 31 8 8 3 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 62 
+  non-(C) X: 24 120 
+  non-(C) Y: 0 14 22 25 31 41 62 80 93 
+b=124 s=1 e=0 mode=C* U=124 B=124 nodes=53 | best 62 = 31 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 31 8 8 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 62 
+  non-(C) X: 
+  non-(C) Y: 
+b=125 s=1 e=0 mode=W* U=125 B=125 nodes=6600 | best 25 = 5 x 5 ratio 0.20000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.17600
+  F(k), k=2..: 9 6 5 5 3 3 2 2 2 2 
+  best X: 1 26 51 76 101 
+  best Y: 0 25 50 75 100 
+  non-(C) X: 31 93 
+  non-(C) Y: 0 20 21 41 48 56 69 77 84 104 105 
+b=125 s=1 e=0 mode=C* U=125 B=125 nodes=101 | best 25 = 5 x 5 ratio 0.20000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 5 5 5 5 
+  best X: 1 26 51 76 101 
+  best Y: 0 25 50 75 100 
+  non-(C) X: 
+  non-(C) Y: 
+b=126 s=1 e=0 mode=W* U=126 B=126 nodes=10303 | best 126 = 42 x 3 ratio 1.00000 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.12698
+  F(k), k=2..: 42 42 11 11 11 5 5 5 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 42 84 
+  non-(C) X: 18 78 
+  non-(C) Y: 0 5 21 42 63 84 103 105 
+b=126 s=1 e=0 mode=C* U=126 B=126 nodes=2209 | best 126 = 42 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 42 42 11 11 11 5 5 5 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 42 84 
+  non-(C) X: 
+  non-(C) Y: 
+b=127 s=1 e=0 mode=W* U=127 B=127 nodes=6894 | best 18 = 2 x 9 ratio 0.14173 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.14173
+  F(k), k=2..: 6 3 3 2 2 2 2 2 
+  best X: 53 74 
+  best Y: 0 1 16 32 48 64 80 96 112 
+  non-(C) X: 53 74 
+  non-(C) Y: 0 1 16 32 48 64 80 96 112 
+b=127 s=1 e=0 mode=C* U=127 B=127 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=128 s=1 e=0 mode=W* U=128 B=128 nodes=7950 | best 64 = 32 x 2 ratio 0.50000 | best with a non-(C*) pair 18 = 6 x 3 ratio 0.14062
+  F(k), k=2..: 32 8 8 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 64 
+  non-(C) X: 44 52 60 68 76 84 
+  non-(C) Y: 0 1 64 
+b=128 s=1 e=0 mode=C* U=128 B=128 nodes=746 | best 64 = 32 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 32 8 8 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 64 
+  non-(C) X: 
+  non-(C) Y: 
+b=129 s=1 e=0 mode=W* U=129 B=129 nodes=9843 | best 129 = 43 x 3 ratio 1.00000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.13953
+  F(k), k=2..: 43 43 4 3 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 43 86 
+  non-(C) X: 19 52 
+  non-(C) Y: 0 2 30 43 56 72 84 86 125 
+b=129 s=1 e=0 mode=C* U=129 B=129 nodes=7 | best 129 = 43 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 43 43 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 43 86 
+  non-(C) X: 
+  non-(C) Y: 
+b=130 s=1 e=0 mode=W* U=130 B=130 nodes=8514 | best 66 = 33 x 2 ratio 0.50769 | best with a non-(C*) pair 26 = 2 x 13 ratio 0.20000
+  F(k), k=2..: 33 6 6 6 2 2 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 65 
+  non-(C) X: 8 108 
+  non-(C) Y: 0 13 26 39 50 52 65 78 80 91 101 104 117 
+b=130 s=1 e=0 mode=C* U=130 B=130 nodes=627 | best 66 = 33 x 2 ratio 0.50769 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 33 6 6 6 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 65 
+  non-(C) X: 
+  non-(C) Y: 
+b=131 s=1 e=0 mode=W* U=131 B=131 nodes=7434 | best 22 = 2 x 11 ratio 0.16794 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.16794
+  F(k), k=2..: 6 4 2 2 2 2 2 2 2 2 
+  best X: 39 91 
+  best Y: 0 10 11 21 55 65 66 76 110 120 121 
+  non-(C) X: 39 91 
+  non-(C) Y: 0 10 11 21 55 65 66 76 110 120 121 
+b=131 s=1 e=0 mode=C* U=131 B=131 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=132 s=1 e=0 mode=W* U=132 B=132 nodes=13249 | best 132 = 44 x 3 ratio 1.00000 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.12121
+  F(k), k=2..: 44 44 11 11 11 3 3 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 44 88 
+  non-(C) X: 11 131 
+  non-(C) Y: 0 3 22 44 66 88 110 129 
+b=132 s=1 e=0 mode=C* U=132 B=132 nodes=1971 | best 132 = 44 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 44 44 11 11 11 3 3 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 44 88 
+  non-(C) X: 
+  non-(C) Y: 
+b=133 s=1 e=0 mode=W* U=133 B=133 nodes=7478 | best 21 = 3 x 7 ratio 0.15789 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.15038
+  F(k), k=2..: 6 4 3 3 3 3 2 2 2 
+  best X: 1 50 99 
+  best Y: 0 19 38 57 76 95 114 
+  non-(C) X: 6 104 
+  non-(C) Y: 0 19 38 57 76 80 91 95 100 114 
+b=133 s=1 e=0 mode=C* U=133 B=133 nodes=295 | best 21 = 3 x 7 ratio 0.15789 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 3 3 3 3 3 3 
+  best X: 1 50 99 
+  best Y: 0 19 38 57 76 95 114 
+  non-(C) X: 
+  non-(C) Y: 
+b=134 s=1 e=0 mode=W* U=134 B=134 nodes=8595 | best 68 = 34 x 2 ratio 0.50746 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.10448
+  F(k), k=2..: 34 4 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 67 
+  non-(C) X: 124 128 
+  non-(C) Y: 0 7 24 42 67 82 98 
+b=134 s=1 e=0 mode=C* U=134 B=134 nodes=5 | best 68 = 34 x 2 ratio 0.50746 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 34 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 67 
+  non-(C) X: 
+  non-(C) Y: 
+b=135 s=1 e=0 mode=W* U=135 B=135 nodes=11749 | best 135 = 45 x 3 ratio 1.00000 | best with a non-(C*) pair 30 = 6 x 5 ratio 0.22222
+  F(k), k=2..: 45 45 6 6 5 5 5 5 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 45 90 
+  non-(C) X: 1 13 61 73 121 133 
+  non-(C) Y: 0 45 67 68 90 
+b=135 s=1 e=0 mode=C* U=135 B=135 nodes=2791 | best 135 = 45 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 45 45 6 6 5 5 5 5 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 45 90 
+  non-(C) X: 
+  non-(C) Y: 
+b=136 s=1 e=0 mode=W* U=136 B=136 nodes=9538 | best 68 = 34 x 2 ratio 0.50000 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.10294
+  F(k), k=2..: 34 9 9 3 3 3 3 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 68 
+  non-(C) X: 5 101 
+  non-(C) Y: 0 2 34 68 88 102 113 
+b=136 s=1 e=0 mode=C* U=136 B=136 nodes=757 | best 68 = 34 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 34 9 9 3 3 3 3 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 68 
+  non-(C) X: 
+  non-(C) Y: 
+b=137 s=1 e=0 mode=W* U=137 B=137 nodes=7591 | best 18 = 2 x 9 ratio 0.13139 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.13139
+  F(k), k=2..: 6 4 2 2 2 2 2 2 
+  best X: 22 114 
+  best Y: 0 1 17 52 68 69 85 120 136 
+  non-(C) X: 22 114 
+  non-(C) Y: 0 1 17 52 68 69 85 120 136 
+b=137 s=1 e=0 mode=C* U=137 B=137 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=138 s=1 e=0 mode=W* U=138 B=138 nodes=13331 | best 138 = 46 x 3 ratio 1.00000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.14493
+  F(k), k=2..: 46 46 12 12 12 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 46 92 
+  non-(C) X: 40 124 
+  non-(C) Y: 0 7 23 29 46 69 86 92 108 115 
+b=138 s=1 e=0 mode=C* U=138 B=138 nodes=95 | best 138 = 46 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 46 46 12 12 12 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 46 92 
+  non-(C) X: 
+  non-(C) Y: 
+b=139 s=1 e=0 mode=W* U=139 B=139 nodes=7948 | best 18 = 2 x 9 ratio 0.12950 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.12950
+  F(k), k=2..: 7 3 2 2 2 2 2 2 
+  best X: 23 115 
+  best Y: 0 14 35 55 69 70 84 104 125 
+  non-(C) X: 23 115 
+  non-(C) Y: 0 14 35 55 69 70 84 104 125 
+b=139 s=1 e=0 mode=C* U=139 B=139 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=140 s=1 e=0 mode=W* U=140 B=140 nodes=10291 | best 70 = 35 x 2 ratio 0.50000 | best with a non-(C*) pair 26 = 2 x 13 ratio 0.18571
+  F(k), k=2..: 35 9 9 6 3 3 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 70 
+  non-(C) X: 35 135 
+  non-(C) Y: 0 3 11 14 28 42 56 70 84 98 109 112 126 
+b=140 s=1 e=0 mode=C* U=140 B=140 nodes=1149 | best 70 = 35 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 35 9 9 6 3 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 70 
+  non-(C) X: 
+  non-(C) Y: 
+b=141 s=1 e=0 mode=W* U=141 B=141 nodes=12021 | best 141 = 47 x 3 ratio 1.00000 | best with a non-(C*) pair 16 = 4 x 4 ratio 0.11348
+  F(k), k=2..: 47 47 4 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 47 94 
+  non-(C) X: 13 31 70 115 
+  non-(C) Y: 0 47 66 94 
+b=141 s=1 e=0 mode=C* U=141 B=141 nodes=7 | best 141 = 47 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 47 47 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 47 94 
+  non-(C) X: 
+  non-(C) Y: 
+b=142 s=1 e=0 mode=W* U=142 B=142 nodes=10377 | best 72 = 36 x 2 ratio 0.50704 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.14085
+  F(k), k=2..: 36 4 3 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 71 
+  non-(C) X: 80 96 
+  non-(C) Y: 0 2 22 45 71 86 105 106 107 127 
+b=142 s=1 e=0 mode=C* U=142 B=142 nodes=5 | best 72 = 36 x 2 ratio 0.50704 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 36 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 71 
+  non-(C) X: 
+  non-(C) Y: 
+b=143 s=1 e=0 mode=W* U=143 B=143 nodes=7267 | best 26 = 2 x 13 ratio 0.18182 | best with a non-(C*) pair 26 = 2 x 13 ratio 0.18182
+  F(k), k=2..: 6 4 2 2 2 2 2 2 2 2 2 2 
+  best X: 8 129 
+  best Y: 0 13 26 39 52 65 76 78 91 104 117 127 130 
+  non-(C) X: 8 129 
+  non-(C) Y: 0 13 26 39 52 65 76 78 91 104 117 127 130 
+b=143 s=1 e=0 mode=C* U=143 B=143 nodes=211 | best 22 = 2 x 11 ratio 0.15385 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 2 2 2 2 2 2 2 2 2 2 
+  best X: 1 122 
+  best Y: 0 13 26 39 52 65 78 91 104 117 130 
+  non-(C) X: 
+  non-(C) Y: 
+b=144 s=1 e=0 mode=W* U=144 B=144 nodes=19901 | best 144 = 48 x 3 ratio 1.00000 | best with a non-(C*) pair 28 = 4 x 7 ratio 0.19444
+  F(k), k=2..: 48 48 12 12 12 6 6 6 3 3 3 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 48 96 
+  non-(C) X: 2 14 26 38 
+  non-(C) Y: 0 1 24 48 72 96 120 
+b=144 s=1 e=0 mode=C* U=144 B=144 nodes=5979 | best 144 = 48 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 48 48 12 12 12 6 6 6 3 3 3 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 48 96 
+  non-(C) X: 
+  non-(C) Y: 
+b=145 s=1 e=0 mode=W* U=145 B=145 nodes=9554 | best 30 = 6 x 5 ratio 0.20690 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.15172
+  F(k), k=2..: 6 6 6 6 2 2 2 2 2 2 
+  best X: 1 26 51 76 101 126 
+  best Y: 0 29 58 87 116 
+  non-(C) X: 23 120 
+  non-(C) Y: 0 1 9 23 26 43 60 94 111 126 128 
+b=145 s=1 e=0 mode=C* U=145 B=145 nodes=101 | best 30 = 6 x 5 ratio 0.20690 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 6 6 6 6 
+  best X: 1 26 51 76 101 126 
+  best Y: 0 29 58 87 116 
+  non-(C) X: 
+  non-(C) Y: 
+b=146 s=1 e=0 mode=W* U=146 B=146 nodes=10415 | best 74 = 37 x 2 ratio 0.50685 | best with a non-(C*) pair 26 = 2 x 13 ratio 0.17808
+  F(k), k=2..: 37 4 2 2 2 2 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 73 
+  non-(C) X: 17 128 
+  non-(C) Y: 0 29 37 45 53 61 69 77 85 93 101 109 117 
+b=146 s=1 e=0 mode=C* U=146 B=146 nodes=5 | best 74 = 37 x 2 ratio 0.50685 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 37 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 73 
+  non-(C) X: 
+  non-(C) Y: 
+b=147 s=1 e=0 mode=W* U=147 B=147 nodes=11702 | best 147 = 49 x 3 ratio 1.00000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.12245
+  F(k), k=2..: 49 49 4 3 3 3 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 49 98 
+  non-(C) X: 17 32 
+  non-(C) Y: 0 1 31 49 58 82 98 118 122 
+b=147 s=1 e=0 mode=C* U=147 B=147 nodes=301 | best 147 = 49 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 49 49 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 49 98 
+  non-(C) X: 
+  non-(C) Y: 
+b=148 s=1 e=0 mode=W* U=148 B=148 nodes=11769 | best 74 = 37 x 2 ratio 0.50000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.12162
+  F(k), k=2..: 37 10 10 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 74 
+  non-(C) X: 74 147 
+  non-(C) Y: 0 29 49 59 69 79 89 99 109 
+b=148 s=1 e=0 mode=C* U=148 B=148 nodes=53 | best 74 = 37 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 37 10 10 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 74 
+  non-(C) X: 
+  non-(C) Y: 
+b=149 s=1 e=0 mode=W* U=149 B=149 nodes=9358 | best 18 = 2 x 9 ratio 0.12081 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.12081
+  F(k), k=2..: 6 4 2 2 2 2 2 2 
+  best X: 54 95 
+  best Y: 0 1 19 38 57 76 95 114 133 
+  non-(C) X: 54 95 
+  non-(C) Y: 0 1 19 38 57 76 95 114 133 
+b=149 s=1 e=0 mode=C* U=149 B=149 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=150 s=1 e=0 mode=W* U=150 B=150 nodes=16637 | best 150 = 50 x 3 ratio 1.00000 | best with a non-(C*) pair 21 = 3 x 7 ratio 0.14000
+  F(k), k=2..: 50 50 13 13 13 3 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 50 100 
+  non-(C) X: 32 56 140 
+  non-(C) Y: 0 17 25 50 75 100 125 
+b=150 s=1 e=0 mode=C* U=150 B=150 nodes=4037 | best 150 = 50 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 50 50 13 13 13 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 50 100 
+  non-(C) X: 
+  non-(C) Y: 
+b=151 s=1 e=0 mode=W* U=151 B=151 nodes=9457 | best 18 = 2 x 9 ratio 0.11921 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.11921
+  F(k), k=2..: 7 4 3 2 2 2 2 2 
+  best X: 64 83 
+  best Y: 0 4 82 100 101 103 104 122 142 
+  non-(C) X: 64 83 
+  non-(C) Y: 0 4 82 100 101 103 104 122 142 
+b=151 s=1 e=0 mode=C* U=151 B=151 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=152 s=1 e=0 mode=W* U=152 B=152 nodes=12754 | best 76 = 38 x 2 ratio 0.50000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.14474
+  F(k), k=2..: 38 10 10 3 3 3 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 76 
+  non-(C) X: 10 138 
+  non-(C) Y: 0 19 38 57 76 95 109 114 118 129 133 
+b=152 s=1 e=0 mode=C* U=152 B=152 nodes=757 | best 76 = 38 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 38 10 10 3 3 3 3 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 76 
+  non-(C) X: 
+  non-(C) Y: 
+b=153 s=1 e=0 mode=W* U=153 B=153 nodes=14956 | best 153 = 51 x 3 ratio 1.00000 | best with a non-(C*) pair 26 = 2 x 13 ratio 0.16993
+  F(k), k=2..: 51 51 6 6 6 6 6 6 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 51 102 
+  non-(C) X: 6 33 
+  non-(C) Y: 0 13 17 34 50 51 52 68 85 89 102 119 136 
+b=153 s=1 e=0 mode=C* U=153 B=153 nodes=331 | best 153 = 51 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 51 51 6 6 6 6 6 6 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 51 102 
+  non-(C) X: 
+  non-(C) Y: 
+b=154 s=1 e=0 mode=W* U=154 B=154 nodes=10350 | best 78 = 39 x 2 ratio 0.50649 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.11688
+  F(k), k=2..: 39 4 4 4 4 4 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 77 
+  non-(C) X: 17 66 
+  non-(C) Y: 0 13 22 31 44 66 88 110 132 
+b=154 s=1 e=0 mode=C* U=154 B=154 nodes=619 | best 78 = 39 x 2 ratio 0.50649 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 39 4 4 4 4 4 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 77 
+  non-(C) X: 
+  non-(C) Y: 
+b=155 s=1 e=0 mode=W* U=155 B=155 nodes=10667 | best 35 = 7 x 5 ratio 0.22581 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.12903
+  F(k), k=2..: 7 7 7 7 2 2 2 2 2 
+  best X: 1 26 51 76 101 126 151 
+  best Y: 0 31 62 93 124 
+  non-(C) X: 27 152 
+  non-(C) Y: 0 29 31 46 54 62 70 93 95 124 
+b=155 s=1 e=0 mode=C* U=155 B=155 nodes=101 | best 35 = 7 x 5 ratio 0.22581 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 7 7 7 7 
+  best X: 1 26 51 76 101 126 151 
+  best Y: 0 31 62 93 124 
+  non-(C) X: 
+  non-(C) Y: 
+b=156 s=1 e=0 mode=W* U=156 B=156 nodes=18953 | best 156 = 52 x 3 ratio 1.00000 | best with a non-(C*) pair 26 = 2 x 13 ratio 0.16667
+  F(k), k=2..: 52 52 13 13 13 4 4 4 4 4 4 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 52 104 
+  non-(C) X: 2 50 
+  non-(C) Y: 0 1 13 26 39 52 65 78 91 104 117 130 143 
+b=156 s=1 e=0 mode=C* U=156 B=156 nodes=1871 | best 156 = 52 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 52 52 13 13 13 4 4 4 4 4 4 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 52 104 
+  non-(C) X: 
+  non-(C) Y: 
+b=157 s=1 e=0 mode=W* U=157 B=157 nodes=10715 | best 18 = 2 x 9 ratio 0.11465 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.11465
+  F(k), k=2..: 8 5 2 2 2 2 2 2 
+  best X: 6 28 
+  best Y: 0 15 25 38 40 58 66 86 95 
+  non-(C) X: 6 28 
+  non-(C) Y: 0 15 25 38 40 58 66 86 95 
+b=157 s=1 e=0 mode=C* U=157 B=157 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=158 s=1 e=0 mode=W* U=158 B=158 nodes=12094 | best 80 = 40 x 2 ratio 0.50633 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.10127
+  F(k), k=2..: 40 4 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 79 
+  non-(C) X: 14 144 
+  non-(C) Y: 0 8 16 24 32 40 63 65 
+b=158 s=1 e=0 mode=C* U=158 B=158 nodes=5 | best 80 = 40 x 2 ratio 0.50633 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 40 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 79 
+  non-(C) X: 
+  non-(C) Y: 
+b=159 s=1 e=0 mode=W* U=159 B=159 nodes=15340 | best 159 = 53 x 3 ratio 1.00000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.13836
+  F(k), k=2..: 53 53 4 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 53 106 
+  non-(C) X: 25 133 
+  non-(C) Y: 0 3 41 53 67 79 80 92 106 118 156 
+b=159 s=1 e=0 mode=C* U=159 B=159 nodes=7 | best 159 = 53 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 53 53 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 53 106 
+  non-(C) X: 
+  non-(C) Y: 
+b=160 s=1 e=0 mode=W* U=160 B=160 nodes=13647 | best 80 = 40 x 2 ratio 0.50000 | best with a non-(C*) pair 20 = 10 x 2 ratio 0.12500
+  F(k), k=2..: 40 10 10 7 3 3 3 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 80 
+  non-(C) X: 54 66 74 86 94 106 107 117 123 133 
+  non-(C) Y: 0 1 
+b=160 s=1 e=0 mode=C* U=160 B=160 nodes=1919 | best 80 = 40 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 40 10 10 7 3 3 3 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 80 
+  non-(C) X: 
+  non-(C) Y: 
+b=161 s=1 e=0 mode=W* U=161 B=161 nodes=10762 | best 28 = 4 x 7 ratio 0.17391 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.13665
+  F(k), k=2..: 6 4 4 4 4 4 2 2 2 2 
+  best X: 1 50 99 148 
+  best Y: 0 23 46 69 92 115 138 
+  non-(C) X: 8 152 
+  non-(C) Y: 0 5 21 41 45 56 105 116 120 140 156 
+b=161 s=1 e=0 mode=C* U=161 B=161 nodes=295 | best 28 = 4 x 7 ratio 0.17391 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 4 4 4 4 4 4 
+  best X: 1 50 99 148 
+  best Y: 0 23 46 69 92 115 138 
+  non-(C) X: 
+  non-(C) Y: 
+b=162 s=1 e=0 mode=W* U=162 B=162 nodes=18919 | best 162 = 54 x 3 ratio 1.00000 | best with a non-(C*) pair 32 = 8 x 4 ratio 0.19753
+  F(k), k=2..: 54 54 14 14 14 6 6 6 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 54 108 
+  non-(C) X: 2 17 47 62 92 107 137 152 
+  non-(C) Y: 0 54 85 108 
+b=162 s=1 e=0 mode=C* U=162 B=162 nodes=5083 | best 162 = 54 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 54 54 14 14 14 6 6 6 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 54 108 
+  non-(C) X: 
+  non-(C) Y: 
+b=163 s=1 e=0 mode=W* U=163 B=163 nodes=10987 | best 20 = 2 x 10 ratio 0.12270 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.12270
+  F(k), k=2..: 6 4 2 2 2 2 2 2 2 
+  best X: 19 142 
+  best Y: 0 2 18 20 38 79 115 127 139 151 
+  non-(C) X: 19 142 
+  non-(C) Y: 0 2 18 20 38 79 115 127 139 151 
+b=163 s=1 e=0 mode=C* U=163 B=163 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=164 s=1 e=0 mode=W* U=164 B=164 nodes=14289 | best 82 = 41 x 2 ratio 0.50000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.10976
+  F(k), k=2..: 41 11 11 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 82 
+  non-(C) X: 36 148 
+  non-(C) Y: 0 2 21 41 61 80 82 119 123 
+b=164 s=1 e=0 mode=C* U=164 B=164 nodes=53 | best 82 = 41 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 41 11 11 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 82 
+  non-(C) X: 
+  non-(C) Y: 
+b=165 s=1 e=0 mode=W* U=165 B=165 nodes=18243 | best 165 = 55 x 3 ratio 1.00000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.12121
+  F(k), k=2..: 55 55 7 7 3 3 3 3 3 3 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 55 110 
+  non-(C) X: 101 155 
+  non-(C) Y: 0 12 14 26 42 55 84 96 98 110 
+b=165 s=1 e=0 mode=C* U=165 B=165 nodes=3537 | best 165 = 55 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 55 55 7 7 3 3 3 3 3 3 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 55 110 
+  non-(C) X: 
+  non-(C) Y: 
+b=166 s=1 e=0 mode=W* U=166 B=166 nodes=13607 | best 84 = 42 x 2 ratio 0.50602 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.09639
+  F(k), k=2..: 42 4 3 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 83 
+  non-(C) X: 19 145 
+  non-(C) Y: 0 4 31 48 58 85 112 139 
+b=166 s=1 e=0 mode=C* U=166 B=166 nodes=5 | best 84 = 42 x 2 ratio 0.50602 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 42 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 83 
+  non-(C) X: 
+  non-(C) Y: 
+b=167 s=1 e=0 mode=W* U=167 B=167 nodes=11473 | best 16 = 2 x 8 ratio 0.09581 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.09581
+  F(k), k=2..: 6 4 3 2 2 2 2 
+  best X: 26 29 
+  best Y: 0 53 54 55 56 57 58 59 
+  non-(C) X: 26 29 
+  non-(C) Y: 0 53 54 55 56 57 58 59 
+b=167 s=1 e=0 mode=C* U=167 B=167 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=168 s=1 e=0 mode=W* U=168 B=168 nodes=27679 | best 168 = 56 x 3 ratio 1.00000 | best with a non-(C*) pair 30 = 2 x 15 ratio 0.17857
+  F(k), k=2..: 56 56 14 14 14 4 4 4 4 4 4 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 56 112 
+  non-(C) X: 1 49 
+  non-(C) Y: 0 13 14 15 28 42 56 70 84 98 112 113 126 140 154 
+b=168 s=1 e=0 mode=C* U=168 B=168 nodes=4309 | best 168 = 56 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 56 56 14 14 14 4 4 4 4 4 4 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 56 112 
+  non-(C) X: 
+  non-(C) Y: 
+b=169 s=1 e=0 mode=W* U=169 B=169 nodes=11015 | best 22 = 2 x 11 ratio 0.13018 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.13018
+  F(k), k=2..: 11 4 3 3 2 2 2 2 2 2 
+  best X: 16 152 
+  best Y: 0 14 15 35 49 50 119 120 134 154 155 
+  non-(C) X: 16 152 
+  non-(C) Y: 0 14 15 35 49 50 119 120 134 154 155 
+b=169 s=1 e=0 mode=C* U=169 B=169 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=170 s=1 e=0 mode=W* U=170 B=170 nodes=14897 | best 86 = 43 x 2 ratio 0.50588 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.09412
+  F(k), k=2..: 43 7 7 7 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 85 
+  non-(C) X: 27 141 
+  non-(C) Y: 0 2 79 92 118 131 144 157 
+b=170 s=1 e=0 mode=C* U=170 B=170 nodes=1347 | best 86 = 43 x 2 ratio 0.50588 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 43 7 7 7 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 85 
+  non-(C) X: 
+  non-(C) Y: 
+b=171 s=1 e=0 mode=W* U=171 B=171 nodes=18227 | best 171 = 57 x 3 ratio 1.00000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.12865
+  F(k), k=2..: 57 57 7 7 7 7 7 7 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 57 114 
+  non-(C) X: 1 136 
+  non-(C) Y: 0 2 19 36 38 57 76 95 114 133 152 
+b=171 s=1 e=0 mode=C* U=171 B=171 nodes=331 | best 171 = 57 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 57 57 7 7 7 7 7 7 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 57 114 
+  non-(C) X: 
+  non-(C) Y: 
+b=172 s=1 e=0 mode=W* U=172 B=172 nodes=15689 | best 86 = 43 x 2 ratio 0.50000 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.10465
+  F(k), k=2..: 43 11 11 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 86 
+  non-(C) X: 32 139 
+  non-(C) Y: 0 14 29 62 64 108 110 143 158 
+b=172 s=1 e=0 mode=C* U=172 B=172 nodes=53 | best 86 = 43 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 43 11 11 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 86 
+  non-(C) X: 
+  non-(C) Y: 
+b=173 s=1 e=0 mode=W* U=173 B=173 nodes=12486 | best 20 = 2 x 10 ratio 0.11561 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.11561
+  F(k), k=2..: 6 4 2 2 2 2 2 2 2 
+  best X: 99 125 
+  best Y: 0 1 2 93 101 117 125 141 149 165 
+  non-(C) X: 99 125 
+  non-(C) Y: 0 1 2 93 101 117 125 141 149 165 
+b=173 s=1 e=0 mode=C* U=173 B=173 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=174 s=1 e=0 mode=W* U=174 B=174 nodes=22743 | best 174 = 58 x 3 ratio 1.00000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.12644
+  F(k), k=2..: 58 58 15 15 15 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 58 116 
+  non-(C) X: 71 83 
+  non-(C) Y: 0 17 29 57 58 59 60 87 99 116 145 
+b=174 s=1 e=0 mode=C* U=174 B=174 nodes=95 | best 174 = 58 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 58 58 15 15 15 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 58 116 
+  non-(C) X: 
+  non-(C) Y: 
+b=175 s=1 e=0 mode=W* U=175 B=175 nodes=13718 | best 35 = 7 x 5 ratio 0.20000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.11429
+  F(k), k=2..: 7 7 7 7 4 4 2 2 2 
+  best X: 1 26 51 76 101 126 151 
+  best Y: 0 35 70 105 140 
+  non-(C) X: 29 127 
+  non-(C) Y: 0 14 25 50 73 75 100 125 127 150 
+b=175 s=1 e=0 mode=C* U=175 B=175 nodes=395 | best 35 = 7 x 5 ratio 0.20000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 7 7 7 7 4 4 
+  best X: 1 26 51 76 101 126 151 
+  best Y: 0 35 70 105 140 
+  non-(C) X: 
+  non-(C) Y: 
+b=176 s=1 e=0 mode=W* U=176 B=176 nodes=15883 | best 88 = 44 x 2 ratio 0.50000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.11364
+  F(k), k=2..: 44 11 11 3 3 3 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 88 
+  non-(C) X: 3 131 
+  non-(C) Y: 0 22 44 57 66 75 88 110 132 154 
+b=176 s=1 e=0 mode=C* U=176 B=176 nodes=1297 | best 88 = 44 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 44 11 11 3 3 3 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 88 
+  non-(C) X: 
+  non-(C) Y: 
+b=177 s=1 e=0 mode=W* U=177 B=177 nodes=19012 | best 177 = 59 x 3 ratio 1.00000 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.09040
+  F(k), k=2..: 59 59 4 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 59 118 
+  non-(C) X: 4 55 
+  non-(C) Y: 0 1 32 59 64 118 135 138 
+b=177 s=1 e=0 mode=C* U=177 B=177 nodes=7 | best 177 = 59 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 59 59 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 59 118 
+  non-(C) X: 
+  non-(C) Y: 
+b=178 s=1 e=0 mode=W* U=178 B=178 nodes=15933 | best 90 = 45 x 2 ratio 0.50562 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.11236
+  F(k), k=2..: 45 4 3 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 89 
+  non-(C) X: 67 111 
+  non-(C) Y: 0 1 31 41 60 71 89 119 121 158 
+b=178 s=1 e=0 mode=C* U=178 B=178 nodes=5 | best 90 = 45 x 2 ratio 0.50562 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 45 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 89 
+  non-(C) X: 
+  non-(C) Y: 
+b=179 s=1 e=0 mode=W* U=179 B=179 nodes=13591 | best 20 = 2 x 10 ratio 0.11173 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.11173
+  F(k), k=2..: 6 4 3 3 2 2 2 2 2 
+  best X: 147 150 
+  best Y: 0 16 116 117 118 119 120 121 122 123 
+  non-(C) X: 147 150 
+  non-(C) Y: 0 16 116 117 118 119 120 121 122 123 
+b=179 s=1 e=0 mode=C* U=179 B=179 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=180 s=1 e=0 mode=W* U=180 B=180 nodes=39599 | best 180 = 60 x 3 ratio 1.00000 | best with a non-(C*) pair 28 = 2 x 14 ratio 0.15556
+  F(k), k=2..: 60 60 15 15 15 7 7 7 4 4 4 3 3 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 60 120 
+  non-(C) X: 6 54 
+  non-(C) Y: 0 1 15 26 30 45 60 75 90 105 120 135 150 165 
+b=180 s=1 e=0 mode=C* U=180 B=180 nodes=12965 | best 180 = 60 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 60 60 15 15 15 7 7 7 4 4 4 3 3 3 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 60 120 
+  non-(C) X: 
+  non-(C) Y: 
+b=181 s=1 e=0 mode=W* U=181 B=181 nodes=14222 | best 30 = 2 x 15 ratio 0.16575 | best with a non-(C*) pair 30 = 2 x 15 ratio 0.16575
+  F(k), k=2..: 6 4 2 2 2 2 2 2 2 2 2 2 2 2 
+  best X: 20 160 
+  best Y: 0 12 13 25 39 51 78 90 91 103 130 142 156 168 169 
+  non-(C) X: 20 160 
+  non-(C) Y: 0 12 13 25 39 51 78 90 91 103 130 142 156 168 169 
+b=181 s=1 e=0 mode=C* U=181 B=181 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=182 s=1 e=0 mode=W* U=182 B=182 nodes=14996 | best 92 = 46 x 2 ratio 0.50549 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.10989
+  F(k), k=2..: 46 4 4 4 4 4 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 91 
+  non-(C) X: 68 114 
+  non-(C) Y: 0 1 31 41 60 71 79 89 119 178 
+b=182 s=1 e=0 mode=C* U=182 B=182 nodes=443 | best 92 = 46 x 2 ratio 0.50549 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 46 4 4 4 4 4 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 91 
+  non-(C) X: 
+  non-(C) Y: 
+b=183 s=1 e=0 mode=W* U=183 B=183 nodes=20399 | best 183 = 61 x 3 ratio 1.00000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.10929
+  F(k), k=2..: 61 61 4 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 61 122 
+  non-(C) X: 49 52 
+  non-(C) Y: 0 58 59 60 61 62 63 64 65 122 
+b=183 s=1 e=0 mode=C* U=183 B=183 nodes=7 | best 183 = 61 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 61 61 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 61 122 
+  non-(C) X: 
+  non-(C) Y: 
+b=184 s=1 e=0 mode=W* U=184 B=184 nodes=18714 | best 92 = 46 x 2 ratio 0.50000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.11957
+  F(k), k=2..: 46 12 12 3 3 3 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 92 
+  non-(C) X: 2 130 
+  non-(C) Y: 0 2 23 44 46 69 92 115 125 138 161 
+b=184 s=1 e=0 mode=C* U=184 B=184 nodes=757 | best 92 = 46 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 46 12 12 3 3 3 3 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 92 
+  non-(C) X: 
+  non-(C) Y: 
+b=185 s=1 e=0 mode=W* U=185 B=185 nodes=15585 | best 40 = 8 x 5 ratio 0.21622 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.10811
+  F(k), k=2..: 8 8 8 8 2 2 2 2 2 
+  best X: 1 26 51 76 101 126 151 176 
+  best Y: 0 37 74 111 148 
+  non-(C) X: 2 177 
+  non-(C) Y: 0 9 30 37 50 74 94 108 111 148 
+b=185 s=1 e=0 mode=C* U=185 B=185 nodes=101 | best 40 = 8 x 5 ratio 0.21622 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 8 8 8 8 
+  best X: 1 26 51 76 101 126 151 176 
+  best Y: 0 37 74 111 148 
+  non-(C) X: 
+  non-(C) Y: 
+b=186 s=1 e=0 mode=W* U=186 B=186 nodes=25988 | best 186 = 62 x 3 ratio 1.00000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.11828
+  F(k), k=2..: 62 62 16 16 16 3 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 62 124 
+  non-(C) X: 60 84 
+  non-(C) Y: 0 4 13 31 61 62 63 93 120 124 155 
+b=186 s=1 e=0 mode=C* U=186 B=186 nodes=95 | best 186 = 62 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 62 62 16 16 16 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 62 124 
+  non-(C) X: 
+  non-(C) Y: 
+b=187 s=1 e=0 mode=W* U=187 B=187 nodes=13270 | best 22 = 2 x 11 ratio 0.11765 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.08556
+  F(k), k=2..: 6 4 2 2 2 2 2 2 2 2 
+  best X: 1 122 
+  best Y: 0 17 34 51 68 85 102 119 136 153 170 
+  non-(C) X: 162 186 
+  non-(C) Y: 0 5 79 106 115 133 142 160 
+b=187 s=1 e=0 mode=C* U=187 B=187 nodes=651 | best 22 = 2 x 11 ratio 0.11765 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 2 2 2 2 2 2 2 2 2 2 
+  best X: 1 122 
+  best Y: 0 17 34 51 68 85 102 119 136 153 170 
+  non-(C) X: 
+  non-(C) Y: 
+b=188 s=1 e=0 mode=W* U=188 B=188 nodes=18366 | best 94 = 47 x 2 ratio 0.50000 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.08511
+  F(k), k=2..: 47 12 12 3 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 94 
+  non-(C) X: 19 179 
+  non-(C) Y: 0 5 47 94 100 141 154 175 
+b=188 s=1 e=0 mode=C* U=188 B=188 nodes=53 | best 94 = 47 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 47 12 12 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 94 
+  non-(C) X: 
+  non-(C) Y: 
+b=189 s=1 e=0 mode=W* U=189 B=189 nodes=21540 | best 189 = 63 x 3 ratio 1.00000 | best with a non-(C*) pair 30 = 6 x 5 ratio 0.15873
+  F(k), k=2..: 63 63 7 7 7 7 7 7 2 2 2 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 63 126 
+  non-(C) X: 4 16 88 100 172 184 
+  non-(C) Y: 0 63 94 95 126 
+b=189 s=1 e=0 mode=C* U=189 B=189 nodes=3577 | best 189 = 63 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 63 63 7 7 7 7 7 7 2 2 2 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 63 126 
+  non-(C) X: 
+  non-(C) Y: 
+b=190 s=1 e=0 mode=W* U=190 B=190 nodes=18204 | best 96 = 48 x 2 ratio 0.50526 | best with a non-(C*) pair 24 = 2 x 12 ratio 0.12632
+  F(k), k=2..: 48 8 8 8 2 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 95 
+  non-(C) X: 80 180 
+  non-(C) Y: 0 14 19 38 43 57 76 95 114 133 152 171 
+b=190 s=1 e=0 mode=C* U=190 B=190 nodes=1707 | best 96 = 48 x 2 ratio 0.50526 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 48 8 8 8 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 95 
+  non-(C) X: 
+  non-(C) Y: 
+b=191 s=1 e=0 mode=W* U=191 B=191 nodes=15449 | best 16 = 2 x 8 ratio 0.08377 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.08377
+  F(k), k=2..: 6 4 2 2 2 2 2 
+  best X: 41 165 
+  best Y: 0 7 35 42 49 56 63 110 
+  non-(C) X: 41 165 
+  non-(C) Y: 0 7 35 42 49 56 63 110 
+b=191 s=1 e=0 mode=C* U=191 B=191 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=192 s=1 e=0 mode=W* U=192 B=192 nodes=27643 | best 192 = 64 x 3 ratio 1.00000 | best with a non-(C*) pair 28 = 4 x 7 ratio 0.14583
+  F(k), k=2..: 64 64 16 16 16 4 4 4 4 4 4 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 64 128 
+  non-(C) X: 2 14 50 62 
+  non-(C) Y: 0 1 32 64 96 128 160 
+b=192 s=1 e=0 mode=C* U=192 B=192 nodes=2575 | best 192 = 64 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 64 64 16 16 16 4 4 4 4 4 4 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 64 128 
+  non-(C) X: 
+  non-(C) Y: 
+b=193 s=1 e=0 mode=W* U=193 B=193 nodes=15600 | best 18 = 2 x 9 ratio 0.09326 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.09326
+  F(k), k=2..: 7 4 3 2 2 2 2 2 
+  best X: 20 66 
+  best Y: 0 2 124 133 139 148 169 178 184 
+  non-(C) X: 20 66 
+  non-(C) Y: 0 2 124 133 139 148 169 178 184 
+b=193 s=1 e=0 mode=C* U=193 B=193 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=194 s=1 e=0 mode=W* U=194 B=194 nodes=18699 | best 98 = 49 x 2 ratio 0.50515 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.11340
+  F(k), k=2..: 49 4 2 2 2 2 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 97 
+  non-(C) X: 16 80 
+  non-(C) Y: 0 13 27 41 55 69 83 97 111 125 139 
+b=194 s=1 e=0 mode=C* U=194 B=194 nodes=5 | best 98 = 49 x 2 ratio 0.50515 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 49 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 97 
+  non-(C) X: 
+  non-(C) Y: 
+b=195 s=1 e=0 mode=W* U=195 B=195 nodes=25166 | best 195 = 65 x 3 ratio 1.00000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.10256
+  F(k), k=2..: 65 65 8 8 3 3 3 3 3 3 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 65 130 
+  non-(C) X: 9 12 
+  non-(C) Y: 0 61 62 63 64 65 66 67 68 130 
+b=195 s=1 e=0 mode=C* U=195 B=195 nodes=3407 | best 195 = 65 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 65 65 8 8 3 3 3 3 3 3 3 3 3 3 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 65 130 
+  non-(C) X: 
+  non-(C) Y: 
+b=196 s=1 e=0 mode=W* U=196 B=196 nodes=20565 | best 98 = 49 x 2 ratio 0.50000 | best with a non-(C*) pair 26 = 13 x 2 ratio 0.13265
+  F(k), k=2..: 49 13 13 4 4 4 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 98 
+  non-(C) X: 2 9 30 37 58 65 86 93 114 121 142 149 170 
+  non-(C) Y: 0 53 
+b=196 s=1 e=0 mode=C* U=196 B=196 nodes=347 | best 98 = 49 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 49 13 13 4 4 4 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 98 
+  non-(C) X: 
+  non-(C) Y: 
+b=197 s=1 e=0 mode=W* U=197 B=197 nodes=16001 | best 18 = 2 x 9 ratio 0.09137 | best with a non-(C*) pair 18 = 2 x 9 ratio 0.09137
+  F(k), k=2..: 7 4 2 2 2 2 2 2 
+  best X: 32 164 
+  best Y: 0 1 49 50 98 99 147 148 196 
+  non-(C) X: 32 164 
+  non-(C) Y: 0 1 49 50 98 99 147 148 196 
+b=197 s=1 e=0 mode=C* U=197 B=197 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=198 s=1 e=0 mode=W* U=198 B=198 nodes=33625 | best 198 = 66 x 3 ratio 1.00000 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.11111
+  F(k), k=2..: 66 66 17 17 17 8 8 8 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 66 132 
+  non-(C) X: 4 85 
+  non-(C) Y: 0 13 22 31 44 66 88 110 132 154 176 
+b=198 s=1 e=0 mode=C* U=198 B=198 nodes=9011 | best 198 = 66 x 3 ratio 1.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 66 66 17 17 17 8 8 8 2 2 2 2 2 2 2 2 2 
+  best X: 1 4 7 10 13 16 19 22 25 28 31 34 37 40 43 46 49 52 55 58 61 64 67 70 
+  best Y: 0 66 132 
+  non-(C) X: 
+  non-(C) Y: 
+b=199 s=1 e=0 mode=W* U=199 B=199 nodes=16928 | best 24 = 2 x 12 ratio 0.12060 | best with a non-(C*) pair 24 = 2 x 12 ratio 0.12060
+  F(k), k=2..: 6 4 3 2 2 2 2 2 2 2 2 
+  best X: 83 116 
+  best Y: 0 1 20 40 49 60 80 100 120 140 160 180 
+  non-(C) X: 83 116 
+  non-(C) Y: 0 1 20 40 49 60 80 100 120 140 160 180 
+b=199 s=1 e=0 mode=C* U=199 B=199 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=200 s=1 e=0 mode=W* U=200 B=200 nodes=22621 | best 100 = 50 x 2 ratio 0.50000 | best with a non-(C*) pair 24 = 2 x 12 ratio 0.12000
+  F(k), k=2..: 50 13 13 8 4 4 4 2 2 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 100 
+  non-(C) X: 66 83 
+  non-(C) Y: 0 1 3 4 30 58 86 99 114 142 170 196 
+b=200 s=1 e=0 mode=C* U=200 B=200 nodes=2639 | best 100 = 50 x 2 ratio 0.50000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 50 13 13 8 4 4 4 2 2 
+  best X: 1 5 9 13 17 21 25 29 33 37 41 45 49 53 57 61 65 69 73 77 81 85 89 93 
+  best Y: 0 100 
+  non-(C) X: 
+  non-(C) Y: 
+b=5 s=1 e=1 mode=W* U=25 B=5 nodes=80 | best 8 = 2 x 4 ratio 0.93569 | best with a non-(C*) pair 8 = 2 x 4 ratio 0.93569
+  F(k), k=2..: 4 2 2 
+  best X: 10 15 
+  best Y: 0 1 3 4 
+  non-(C) X: 10 15 
+  non-(C) Y: 0 1 3 4 
+b=5 s=1 e=1 mode=C* U=25 B=5 nodes=6 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=6 s=1 e=1 mode=W* U=36 B=6 nodes=160 | best 8 = 4 x 2 ratio 0.73376 | best with a non-(C*) pair 8 = 4 x 2 ratio 0.73376
+  F(k), k=2..: 4 2 
+  best X: 6 8 24 26 
+  best Y: 2 4 
+  non-(C) X: 6 8 24 26 
+  non-(C) Y: 2 4 
+b=6 s=1 e=1 mode=C* U=36 B=6 nodes=67 | best 6 = 2 x 3 ratio 0.55032 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 2 2 
+  best X: 6 24 
+  best Y: 0 2 4 
+  non-(C) X: 
+  non-(C) Y: 
+b=7 s=1 e=1 mode=W* U=49 B=7 nodes=347 | best 12 = 6 x 2 ratio 0.89616 | best with a non-(C*) pair 12 = 6 x 2 ratio 0.89616
+  F(k), k=2..: 6 3 2 
+  best X: 8 15 18 32 44 46 
+  best Y: 0 1 
+  non-(C) X: 8 15 18 32 44 46 
+  non-(C) Y: 0 1 
+b=7 s=1 e=1 mode=C* U=49 B=7 nodes=4 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=8 s=1 e=1 mode=W* U=64 B=8 nodes=570 | best 14 = 7 x 2 ratio 0.87500 | best with a non-(C*) pair 14 = 7 x 2 ratio 0.87500
+  F(k), k=2..: 7 4 2 2 2 
+  best X: 8 16 44 52 54 58 60 
+  best Y: 0 1 
+  non-(C) X: 8 16 44 52 54 58 60 
+  non-(C) Y: 0 1 
+b=8 s=1 e=1 mode=C* U=64 B=8 nodes=54 | best 4 = 2 x 2 ratio 0.25000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 2 
+  best X: 8 40 
+  best Y: 0 4 
+  non-(C) X: 
+  non-(C) Y: 
+b=9 s=1 e=1 mode=W* U=81 B=9 nodes=940 | best 12 = 6 x 2 ratio 0.64100 | best with a non-(C*) pair 12 = 6 x 2 ratio 0.64100
+  F(k), k=2..: 6 4 2 2 
+  best X: 30 33 39 42 48 51 
+  best Y: 0 1 
+  non-(C) X: 30 33 39 42 48 51 
+  non-(C) Y: 0 1 
+b=9 s=1 e=1 mode=C* U=81 B=9 nodes=112 | best 9 = 3 x 3 ratio 0.48075 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 3 3 
+  best X: 9 36 63 
+  best Y: 0 3 6 
+  non-(C) X: 
+  non-(C) Y: 
+b=10 s=1 e=1 mode=W* U=100 B=10 nodes=1358 | best 10 = 2 x 5 ratio 0.46416 | best with a non-(C*) pair 10 = 2 x 5 ratio 0.46416
+  F(k), k=2..: 5 3 2 2 
+  best X: 22 62 
+  best Y: 0 1 2 5 9 
+  non-(C) X: 22 62 
+  non-(C) Y: 0 1 2 5 9 
+b=10 s=1 e=1 mode=C* U=100 B=10 nodes=91 | best 6 = 3 x 2 ratio 0.27850 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 3 
+  best X: 10 50 90 
+  best Y: 0 5 
+  non-(C) X: 
+  non-(C) Y: 
+b=11 s=1 e=1 mode=W* U=121 B=11 nodes=1944 | best 15 = 3 x 5 ratio 0.61315 | best with a non-(C*) pair 15 = 3 x 5 ratio 0.61315
+  F(k), k=2..: 6 4 3 3 
+  best X: 16 60 104 
+  best Y: 0 1 5 6 10 
+  non-(C) X: 16 60 104 
+  non-(C) Y: 0 1 5 6 10 
+b=11 s=1 e=1 mode=C* U=121 B=11 nodes=12 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=12 s=1 e=1 mode=W* U=144 B=12 nodes=3080 | best 16 = 8 x 2 ratio 0.58239 | best with a non-(C*) pair 12 = 4 x 3 ratio 0.43679
+  F(k), k=2..: 8 4 2 2 
+  best X: 12 30 48 66 84 102 120 138 
+  best Y: 0 8 
+  non-(C) X: 48 60 72 84 
+  non-(C) Y: 0 1 7 
+b=12 s=1 e=1 mode=C* U=144 B=12 nodes=241 | best 16 = 8 x 2 ratio 0.58239 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 8 4 
+  best X: 12 30 48 66 84 102 120 138 
+  best Y: 0 8 
+  non-(C) X: 
+  non-(C) Y: 
+b=13 s=1 e=1 mode=W* U=169 B=13 nodes=4784 | best 24 = 12 x 2 ratio 0.78515 | best with a non-(C*) pair 24 = 12 x 2 ratio 0.78515
+  F(k), k=2..: 12 5 3 2 2 2 
+  best X: 49 62 75 88 90 101 108 114 127 140 153 166 
+  best Y: 0 3 
+  non-(C) X: 49 62 75 88 90 101 108 114 127 140 153 166 
+  non-(C) Y: 0 3 
+b=13 s=1 e=1 mode=C* U=169 B=13 nodes=6 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=14 s=1 e=1 mode=W* U=196 B=14 nodes=2386 | best 30 = 10 x 3 ratio 0.88910 | best with a non-(C*) pair 30 = 10 x 3 ratio 0.88910
+  F(k), k=2..: 13 10 3 2 2 2 
+  best X: 59 73 87 101 115 129 143 157 171 185 
+  best Y: 0 3 11 
+  non-(C) X: 59 73 87 101 115 129 143 157 171 185 
+  non-(C) Y: 0 3 11 
+b=14 s=1 e=1 mode=C* U=196 B=14 nodes=79 | best 16 = 8 x 2 ratio 0.47419 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 8 
+  best X: 15 23 71 79 127 135 183 191 
+  best Y: 0 7 
+  non-(C) X: 
+  non-(C) Y: 
+b=15 s=1 e=1 mode=W* U=225 B=15 nodes=7274 | best 15 = 5 x 3 ratio 0.40548 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.37845
+  F(k), k=2..: 6 5 2 2 2 2 
+  best X: 15 60 105 150 195 
+  best Y: 0 5 10 
+  non-(C) X: 22 202 
+  non-(C) Y: 0 4 5 7 8 10 11 
+b=15 s=1 e=1 mode=C* U=225 B=15 nodes=196 | best 15 = 5 x 3 ratio 0.40548 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 5 5 
+  best X: 15 60 105 150 195 
+  best Y: 0 5 10 
+  non-(C) X: 
+  non-(C) Y: 
+b=16 s=1 e=1 mode=W* U=256 B=16 nodes=10328 | best 24 = 12 x 2 ratio 0.59528 | best with a non-(C*) pair 24 = 12 x 2 ratio 0.59528
+  F(k), k=2..: 12 6 3 2 2 2 2 
+  best X: 88 104 120 136 152 168 172 180 204 212 236 244 
+  best Y: 0 1 
+  non-(C) X: 88 104 120 136 152 168 172 180 204 212 236 244 
+  non-(C) Y: 0 1 
+b=16 s=1 e=1 mode=C* U=256 B=16 nodes=139 | best 8 = 4 x 2 ratio 0.19843 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 4 
+  best X: 16 80 144 208 
+  best Y: 0 8 
+  non-(C) X: 
+  non-(C) Y: 
+b=17 s=1 e=1 mode=W* U=289 B=17 nodes=12436 | best 15 = 5 x 3 ratio 0.34316 | best with a non-(C*) pair 15 = 5 x 3 ratio 0.34316
+  F(k), k=2..: 7 5 3 2 2 
+  best X: 34 85 136 187 238 
+  best Y: 0 8 15 
+  non-(C) X: 34 85 136 187 238 
+  non-(C) Y: 0 8 15 
+b=17 s=1 e=1 mode=C* U=289 B=17 nodes=18 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=18 s=1 e=1 mode=W* U=324 B=18 nodes=18896 | best 26 = 13 x 2 ratio 0.55116 | best with a non-(C*) pair 24 = 12 x 2 ratio 0.50876
+  F(k), k=2..: 13 6 4 2 2 
+  best X: 18 42 66 90 114 138 162 186 210 234 258 282 306 
+  best Y: 0 9 
+  non-(C) X: 114 120 132 138 150 156 168 174 186 192 204 210 
+  non-(C) Y: 0 1 
+b=18 s=1 e=1 mode=C* U=324 B=18 nodes=1531 | best 26 = 13 x 2 ratio 0.55116 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 13 6 2 2 2 
+  best X: 18 42 66 90 114 138 162 186 210 234 258 282 306 
+  best Y: 0 9 
+  non-(C) X: 
+  non-(C) Y: 
+b=19 s=1 e=1 mode=W* U=361 B=19 nodes=8944 | best 40 = 20 x 2 ratio 0.78896 | best with a non-(C*) pair 40 = 20 x 2 ratio 0.78896
+  F(k), k=2..: 20 9 5 4 3 2 2 2 2 2 
+  best X: 29 48 67 86 105 124 143 162 181 200 219 222 238 243 257 276 295 314 333 352 
+  best Y: 0 5 
+  non-(C) X: 29 48 67 86 105 124 143 162 181 200 219 222 238 243 257 276 295 314 333 352 
+  non-(C) Y: 0 5 
+b=19 s=1 e=1 mode=C* U=361 B=19 nodes=8 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=20 s=1 e=1 mode=W* U=400 B=20 nodes=24070 | best 16 = 2 x 8 ratio 0.29472 | best with a non-(C*) pair 16 = 2 x 8 ratio 0.29472
+  F(k), k=2..: 7 5 2 2 2 2 2 
+  best X: 82 89 
+  best Y: 1 2 3 4 5 6 7 8 
+  non-(C) X: 82 89 
+  non-(C) Y: 1 2 3 4 5 6 7 8 
+b=20 s=1 e=1 mode=C* U=400 B=20 nodes=926 | best 10 = 5 x 2 ratio 0.18420 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 5 2 2 
+  best X: 20 100 180 260 340 
+  best Y: 0 10 
+  non-(C) X: 
+  non-(C) Y: 
+b=21 s=1 e=1 mode=W* U=441 B=21 nodes=35381 | best 28 = 14 x 2 ratio 0.48328 | best with a non-(C*) pair 20 = 10 x 2 ratio 0.34520
+  F(k), k=2..: 14 7 3 3 2 2 2 
+  best X: 27 45 90 108 153 171 216 234 279 297 342 360 405 423 
+  best Y: 0 7 
+  non-(C) X: 29 233 254 275 296 317 338 359 407 431 
+  non-(C) Y: 0 8 
+b=21 s=1 e=1 mode=C* U=441 B=21 nodes=235 | best 28 = 14 x 2 ratio 0.48328 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 14 7 
+  best X: 27 45 90 108 153 171 216 234 279 297 342 360 405 423 
+  best Y: 0 7 
+  non-(C) X: 
+  non-(C) Y: 
+b=22 s=1 e=1 mode=W* U=484 B=22 nodes=35457 | best 22 = 11 x 2 ratio 0.35688 | best with a non-(C*) pair 22 = 11 x 2 ratio 0.35688
+  F(k), k=2..: 11 6 4 2 2 2 2 
+  best X: 43 87 131 175 219 263 307 351 395 439 483 
+  best Y: 0 13 
+  non-(C) X: 43 87 131 175 219 263 307 351 395 439 483 
+  non-(C) Y: 0 13 
+b=22 s=1 e=1 mode=C* U=484 B=22 nodes=199 | best 12 = 6 x 2 ratio 0.19466 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 6 
+  best X: 22 110 198 286 374 462 
+  best Y: 0 11 
+  non-(C) X: 
+  non-(C) Y: 
+b=23 s=1 e=1 mode=W* U=529 B=23 nodes=43258 | best 36 = 18 x 2 ratio 0.55038 | best with a non-(C*) pair 36 = 18 x 2 ratio 0.55038
+  F(k), k=2..: 18 6 3 3 2 2 
+  best X: 133 156 179 202 225 248 271 294 317 340 363 386 409 432 455 478 501 524 
+  best Y: 0 13 
+  non-(C) X: 133 156 179 202 225 248 271 294 317 340 363 386 409 432 455 478 501 524 
+  non-(C) Y: 0 13 
+b=23 s=1 e=1 mode=C* U=529 B=23 nodes=24 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=24 s=1 e=1 mode=W* U=576 B=24 nodes=62504 | best 62 = 31 x 2 ratio 0.89559 | best with a non-(C*) pair 32 = 16 x 2 ratio 0.46224
+  F(k), k=2..: 31 8 4 3 2 2 2 2 
+  best X: 24 42 60 78 96 114 132 150 168 186 204 222 240 258 276 294 312 330 348 366 384 402 420 438 
+  best Y: 0 16 
+  non-(C) X: 30 54 78 102 126 150 174 198 348 360 396 408 444 456 492 504 
+  non-(C) Y: 0 17 
+b=24 s=1 e=1 mode=C* U=576 B=24 nodes=5287 | best 62 = 31 x 2 ratio 0.89559 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 31 8 2 2 2 
+  best X: 24 42 60 78 96 114 132 150 168 186 204 222 240 258 276 294 312 330 348 366 384 402 420 438 
+  best Y: 0 16 
+  non-(C) X: 
+  non-(C) Y: 
+b=25 s=1 e=1 mode=W* U=625 B=25 nodes=63256 | best 26 = 13 x 2 ratio 0.35567 | best with a non-(C*) pair 26 = 13 x 2 ratio 0.35567
+  F(k), k=2..: 13 6 3 2 2 2 2 2 
+  best X: 45 85 160 235 300 310 385 420 440 460 530 535 610 
+  best Y: 0 19 
+  non-(C) X: 45 85 160 235 300 310 385 420 440 460 530 535 610 
+  non-(C) Y: 0 19 
+b=25 s=1 e=1 mode=C* U=625 B=25 nodes=22 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=26 s=1 e=1 mode=W* U=676 B=26 nodes=82461 | best 42 = 21 x 2 ratio 0.54528 | best with a non-(C*) pair 42 = 21 x 2 ratio 0.54528
+  F(k), k=2..: 21 9 7 3 2 2 2 2 
+  best X: 130 156 182 208 234 260 286 312 338 364 390 416 442 468 494 520 546 572 598 624 650 
+  best Y: 0 15 
+  non-(C) X: 130 156 182 208 234 260 286 312 338 364 390 416 442 468 494 520 546 572 598 624 650 
+  non-(C) Y: 0 15 
+b=26 s=1 e=1 mode=C* U=676 B=26 nodes=147 | best 28 = 14 x 2 ratio 0.36352 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 14 
+  best X: 34 50 138 154 242 258 346 362 450 466 554 570 658 674 
+  best Y: 0 13 
+  non-(C) X: 
+  non-(C) Y: 
+b=27 s=1 e=1 mode=W* U=729 B=27 nodes=98174 | best 48 = 24 x 2 ratio 0.59259 | best with a non-(C*) pair 48 = 24 x 2 ratio 0.59259
+  F(k), k=2..: 24 13 4 4 2 2 2 2 2 
+  best X: 267 300 348 381 429 462 495 504 522 531 549 558 576 585 603 612 630 639 657 666 684 693 711 720 
+  best Y: 0 1 
+  non-(C) X: 267 300 348 381 429 462 495 504 522 531 549 558 576 585 603 612 630 639 657 666 684 693 711 720 
+  non-(C) Y: 0 1 
+b=27 s=1 e=1 mode=C* U=729 B=27 nodes=332 | best 27 = 9 x 3 ratio 0.33333 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 9 9 
+  best X: 27 108 189 270 351 432 513 594 675 
+  best Y: 0 9 18 
+  non-(C) X: 
+  non-(C) Y: 
+b=28 s=1 e=1 mode=W* U=784 B=28 nodes=115409 | best 42 = 14 x 3 ratio 0.49398 | best with a non-(C*) pair 42 = 14 x 3 ratio 0.49398
+  F(k), k=2..: 20 14 7 3 2 2 2 2 
+  best X: 216 556 570 584 598 612 626 640 654 668 682 696 710 724 
+  best Y: 0 6 22 
+  non-(C) X: 216 556 570 584 598 612 626 640 654 668 682 696 710 724 
+  non-(C) Y: 0 6 22 
+b=28 s=1 e=1 mode=C* U=784 B=28 nodes=2717 | best 28 = 14 x 2 ratio 0.32932 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 14 2 2 
+  best X: 29 93 141 205 253 317 365 429 477 541 589 653 701 765 
+  best Y: 0 14 
+  non-(C) X: 
+  non-(C) Y: 
+b=29 s=1 e=1 mode=W* U=841 B=29 nodes=113595 | best 30 = 15 x 2 ratio 0.33671 | best with a non-(C*) pair 30 = 15 x 2 ratio 0.33671
+  F(k), k=2..: 15 8 3 3 2 2 2 
+  best X: 66 95 124 153 182 211 240 269 298 327 356 385 414 443 472 
+  best Y: 0 3 
+  non-(C) X: 66 95 124 153 182 211 240 269 298 327 356 385 414 443 472 
+  non-(C) Y: 0 3 
+b=29 s=1 e=1 mode=C* U=841 B=29 nodes=30 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=30 s=1 e=1 mode=W* U=900 B=30 nodes=133699 | best 30 = 10 x 3 ratio 0.32183 | best with a non-(C*) pair 20 = 10 x 2 ratio 0.21455
+  F(k), k=2..: 10 10 4 3 3 2 2 2 2 
+  best X: 30 120 210 300 390 480 570 660 750 840 
+  best Y: 0 10 20 
+  non-(C) X: 300 330 360 390 420 450 480 510 540 570 
+  non-(C) Y: 0 1 
+b=30 s=1 e=1 mode=C* U=900 B=30 nodes=6631 | best 30 = 10 x 3 ratio 0.32183 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 10 10 3 3 3 
+  best X: 30 120 210 300 390 480 570 660 750 840 
+  best Y: 0 10 20 
+  non-(C) X: 
+  non-(C) Y: 
+b=31 s=1 e=1 mode=W* U=961 B=31 nodes=167729 | best 44 = 22 x 2 ratio 0.45183 | best with a non-(C*) pair 44 = 22 x 2 ratio 0.45183
+  F(k), k=2..: 22 10 5 3 3 2 2 2 2 2 2 2 
+  best X: 194 350 381 412 443 474 505 536 567 572 598 629 660 691 722 753 784 815 846 877 908 939 
+  best Y: 0 14 
+  non-(C) X: 194 350 381 412 443 474 505 536 567 572 598 629 660 691 722 753 784 815 846 877 908 939 
+  non-(C) Y: 0 14 
+b=31 s=1 e=1 mode=C* U=961 B=31 nodes=12 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=32 s=1 e=1 mode=W* U=1024 B=32 nodes=189306 | best 44 = 22 x 2 ratio 0.43310 | best with a non-(C*) pair 44 = 22 x 2 ratio 0.43310
+  F(k), k=2..: 22 8 4 3 2 2 2 2 2 2 2 2 2 2 
+  best X: 48 80 112 144 176 208 240 272 304 336 728 744 792 808 856 872 920 936 940 980 984 1000 
+  best Y: 0 1 
+  non-(C) X: 48 80 112 144 176 208 240 272 304 336 728 744 792 808 856 872 920 936 940 980 984 1000 
+  non-(C) Y: 0 1 
+b=32 s=1 e=1 mode=C* U=1024 B=32 nodes=3156 | best 16 = 8 x 2 ratio 0.15749 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 8 2 2 
+  best X: 32 160 288 416 544 672 800 928 
+  best Y: 0 16 
+  non-(C) X: 
+  non-(C) Y: 
+b=33 s=1 e=1 mode=W* U=1089 B=33 nodes=196973 | best 33 = 11 x 3 ratio 0.31177 | best with a non-(C*) pair 26 = 13 x 2 ratio 0.24563
+  F(k), k=2..: 13 11 6 4 3 3 2 2 
+  best X: 33 132 231 330 429 528 627 726 825 924 1023 
+  best Y: 0 11 22 
+  non-(C) X: 82 126 214 258 346 390 478 522 610 654 742 786 807 
+  non-(C) Y: 7 17 
+b=33 s=1 e=1 mode=C* U=1089 B=33 nodes=430 | best 33 = 11 x 3 ratio 0.31177 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 11 11 
+  best X: 33 132 231 330 429 528 627 726 825 924 1023 
+  best Y: 0 11 22 
+  non-(C) X: 
+  non-(C) Y: 
+b=34 s=1 e=1 mode=W* U=1156 B=34 nodes=220746 | best 27 = 9 x 3 ratio 0.24513 | best with a non-(C*) pair 27 = 9 x 3 ratio 0.24513
+  F(k), k=2..: 12 9 4 3 3 2 2 2 2 2 
+  best X: 243 345 447 549 651 753 855 957 1059 
+  best Y: 0 22 23 
+  non-(C) X: 243 345 447 549 651 753 855 957 1059 
+  non-(C) Y: 0 22 23 
+b=34 s=1 e=1 mode=C* U=1156 B=34 nodes=307 | best 18 = 9 x 2 ratio 0.16342 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 9 
+  best X: 34 170 306 442 578 714 850 986 1122 
+  best Y: 0 17 
+  non-(C) X: 
+  non-(C) Y: 
+b=35 s=1 e=1 mode=W* U=1225 B=35 nodes=268394 | best 42 = 21 x 2 ratio 0.36685 | best with a non-(C*) pair 42 = 21 x 2 ratio 0.36685
+  F(k), k=2..: 21 9 4 3 2 2 2 2 2 2 2 2 
+  best X: 156 191 226 261 296 331 366 401 436 471 506 541 576 611 646 681 716 751 816 1051 1061 
+  best Y: 0 19 
+  non-(C) X: 156 191 226 261 296 331 366 401 436 471 506 541 576 611 646 681 716 751 816 1051 1061 
+  non-(C) Y: 0 19 
+b=35 s=1 e=1 mode=C* U=1225 B=35 nodes=5326 | best 10 = 2 x 5 ratio 0.08735 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 4 2 2 2 
+  best X: 35 910 
+  best Y: 0 7 14 21 28 
+  non-(C) X: 
+  non-(C) Y: 
+b=36 s=1 e=1 mode=W* U=1296 B=36 nodes=336666 | best 54 = 27 x 2 ratio 0.45428 | best with a non-(C*) pair 48 = 24 x 2 ratio 0.40380
+  F(k), k=2..: 27 12 7 4 3 2 2 2 2 
+  best X: 36 84 132 180 228 276 324 372 420 468 516 564 612 660 708 756 804 852 900 948 996 1044 1092 1140 
+  best Y: 0 18 
+  non-(C) X: 438 462 474 498 510 534 546 570 582 606 618 642 654 678 690 714 726 750 762 786 798 822 834 858 
+  non-(C) Y: 0 1 
+b=36 s=1 e=1 mode=C* U=1296 B=36 nodes=19294 | best 54 = 27 x 2 ratio 0.45428 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 27 12 7 3 3 2 2 2 
+  best X: 36 84 132 180 228 276 324 372 420 468 516 564 612 660 708 756 804 852 900 948 996 1044 1092 1140 
+  best Y: 0 18 
+  non-(C) X: 
+  non-(C) Y: 
+b=37 s=1 e=1 mode=W* U=1369 B=37 nodes=341220 | best 66 = 33 x 2 ratio 0.53531 | best with a non-(C*) pair 66 = 33 x 2 ratio 0.53531
+  F(k), k=2..: 33 9 4 3 2 2 2 2 2 2 2 2 2 2 
+  best X: 41 78 115 152 189 226 263 289 300 337 374 411 448 484 485 522 559 596 633 670 707 744 781 818 
+  best Y: 0 32 
+  non-(C) X: 41 78 115 152 189 226 263 289 300 337 374 411 448 484 485 522 559 596 633 670 707 744 781 818 
+  non-(C) Y: 0 32 
+b=37 s=1 e=1 mode=C* U=1369 B=37 nodes=14 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=38 s=1 e=1 mode=W* U=1444 B=38 nodes=386032 | best 68 = 34 x 2 ratio 0.53227 | best with a non-(C*) pair 68 = 34 x 2 ratio 0.53227
+  F(k), k=2..: 34 10 5 4 3 2 2 2 2 2 2 
+  best X: 195 233 271 309 339 347 385 423 461 499 537 575 613 651 689 727 765 803 841 879 917 955 993 1031 
+  best Y: 0 5 
+  non-(C) X: 195 233 271 309 339 347 385 423 461 499 537 575 613 651 689 727 765 803 841 879 917 955 993 1031 
+  non-(C) Y: 0 5 
+b=38 s=1 e=1 mode=C* U=1444 B=38 nodes=215 | best 38 = 19 x 2 ratio 0.29744 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 19 
+  best X: 70 110 222 262 374 414 526 566 678 718 830 870 982 1022 1134 1174 1286 1326 1438 
+  best Y: 0 19 
+  non-(C) X: 
+  non-(C) Y: 
+b=39 s=1 e=1 mode=W* U=1521 B=39 nodes=431749 | best 52 = 26 x 2 ratio 0.39317 | best with a non-(C*) pair 30 = 10 x 3 ratio 0.22683
+  F(k), k=2..: 26 13 5 4 2 2 2 2 2 2 
+  best X: 40 94 157 211 274 328 391 445 508 562 625 679 742 796 859 913 976 1030 1093 1147 1210 1264 1327 1381 
+  best Y: 0 13 
+  non-(C) X: 110 266 422 578 734 890 1046 1202 1358 1514 
+  non-(C) Y: 0 19 20 
+b=39 s=1 e=1 mode=C* U=1521 B=39 nodes=439 | best 52 = 26 x 2 ratio 0.39317 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 26 13 
+  best X: 40 94 157 211 274 328 391 445 508 562 625 679 742 796 859 913 976 1030 1093 1147 1210 1264 1327 1381 
+  best Y: 0 13 
+  non-(C) X: 
+  non-(C) Y: 
+b=40 s=1 e=1 mode=W* U=1600 B=40 nodes=442953 | best 40 = 20 x 2 ratio 0.29240 | best with a non-(C*) pair 40 = 20 x 2 ratio 0.29240
+  F(k), k=2..: 20 10 4 3 2 2 2 2 2 2 2 2 
+  best X: 264 324 384 444 504 564 624 684 744 804 864 924 984 1044 1104 1164 1224 1284 1344 1404 
+  best Y: 0 6 
+  non-(C) X: 264 324 384 444 504 564 624 684 744 804 864 924 984 1044 1104 1164 1224 1284 1344 1404 
+  non-(C) Y: 0 6 
+b=40 s=1 e=1 mode=C* U=1600 B=40 nodes=9136 | best 21 = 7 x 3 ratio 0.15351 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 10 7 3 2 
+  best X: 40 290 540 790 1040 1290 1540 
+  best Y: 0 16 32 
+  non-(C) X: 
+  non-(C) Y: 
+b=41 s=1 e=1 mode=W* U=1681 B=41 nodes=472952 | best 42 = 14 x 3 ratio 0.29708 | best with a non-(C*) pair 42 = 14 x 3 ratio 0.29708
+  F(k), k=2..: 15 14 10 5 2 2 2 2 2 2 
+  best X: 54 177 300 423 546 669 792 915 1038 1161 1284 1407 1530 1653 
+  best Y: 0 8 27 
+  non-(C) X: 54 177 300 423 546 669 792 915 1038 1161 1284 1407 1530 1653 
+  non-(C) Y: 0 8 27 
+b=41 s=1 e=1 mode=C* U=1681 B=41 nodes=42 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=42 s=1 e=1 mode=W* U=1764 B=42 nodes=586431 | best 56 = 28 x 2 ratio 0.38358 | best with a non-(C*) pair 36 = 18 x 2 ratio 0.24659
+  F(k), k=2..: 28 14 5 5 4 2 2 2 2 2 2 2 
+  best X: 69 87 195 213 321 339 447 465 573 591 699 717 825 843 951 969 1077 1095 1203 1221 1329 1347 1455 1473 
+  best Y: 0 14 
+  non-(C) X: 193 235 277 319 361 403 445 487 529 571 613 655 697 739 925 1219 1381 1675 
+  non-(C) Y: 0 29 
+b=42 s=1 e=1 mode=C* U=1764 B=42 nodes=10549 | best 56 = 28 x 2 ratio 0.38358 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 28 14 4 4 4 
+  best X: 69 87 195 213 321 339 447 465 573 591 699 717 825 843 951 969 1077 1095 1203 1221 1329 1347 1455 1473 
+  best Y: 0 14 
+  non-(C) X: 
+  non-(C) Y: 
+b=43 s=1 e=1 mode=W* U=1849 B=43 nodes=623334 | best 62 = 31 x 2 ratio 0.41156 | best with a non-(C*) pair 62 = 31 x 2 ratio 0.41156
+  F(k), k=2..: 31 11 5 3 2 2 2 2 2 2 2 2 2 2 
+  best X: 185 597 680 723 766 809 852 895 938 981 1024 1067 1110 1153 1196 1239 1282 1325 1368 1411 1454 1497 1540 1583 
+  best Y: 0 10 
+  non-(C) X: 185 597 680 723 766 809 852 895 938 981 1024 1067 1110 1153 1196 1239 1282 1325 1368 1411 1454 1497 1540 1583 
+  non-(C) Y: 0 10 
+b=43 s=1 e=1 mode=C* U=1849 B=43 nodes=16 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=44 s=1 e=1 mode=W* U=1936 B=44 nodes=642934 | best 33 = 11 x 3 ratio 0.21244 | best with a non-(C*) pair 33 = 11 x 3 ratio 0.21244
+  F(k), k=2..: 15 11 5 3 3 2 2 2 2 2 2 
+  best X: 139 271 403 535 667 799 931 1063 1195 1327 1459 
+  best Y: 0 14 15 
+  non-(C) X: 139 271 403 535 667 799 931 1063 1195 1327 1459 
+  non-(C) Y: 0 14 15 
+b=44 s=1 e=1 mode=C* U=1936 B=44 nodes=4610 | best 22 = 11 x 2 ratio 0.14163 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 11 3 3 
+  best X: 44 220 396 572 748 924 1100 1276 1452 1628 1804 
+  best Y: 0 22 
+  non-(C) X: 
+  non-(C) Y: 
+b=45 s=1 e=1 mode=W* U=2025 B=45 nodes=771295 | best 66 = 22 x 3 ratio 0.41234 | best with a non-(C*) pair 66 = 22 x 3 ratio 0.41234
+  F(k), k=2..: 30 22 6 6 2 2 2 2 2 2 2 
+  best X: 52 172 232 352 412 532 592 712 772 892 952 1072 1132 1252 1312 1432 1492 1612 1672 1792 1852 1972 
+  best Y: 0 22 23 
+  non-(C) X: 52 172 232 352 412 532 592 712 772 892 952 1072 1132 1252 1312 1432 1492 1612 1672 1792 1852 1972 
+  non-(C) Y: 0 22 23 
+b=45 s=1 e=1 mode=C* U=2025 B=45 nodes=21916 | best 45 = 15 x 3 ratio 0.28114 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 15 15 6 6 2 2 2 2 
+  best X: 45 180 315 450 585 720 855 990 1125 1260 1395 1530 1665 1800 1935 
+  best Y: 0 15 30 
+  non-(C) X: 
+  non-(C) Y: 
+b=46 s=1 e=1 mode=W* U=2116 B=46 nodes=758395 | best 40 = 20 x 2 ratio 0.24269 | best with a non-(C*) pair 40 = 20 x 2 ratio 0.24269
+  F(k), k=2..: 20 12 7 3 2 2 2 2 2 2 2 2 
+  best X: 331 423 515 607 699 791 883 975 1067 1159 1251 1343 1435 1527 1619 1711 1803 1895 1987 2079 
+  best Y: 0 13 
+  non-(C) X: 331 423 515 607 699 791 883 975 1067 1159 1251 1343 1435 1527 1619 1711 1803 1895 1987 2079 
+  non-(C) Y: 0 13 
+b=46 s=1 e=1 mode=C* U=2116 B=46 nodes=415 | best 24 = 12 x 2 ratio 0.14561 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 12 
+  best X: 46 230 414 598 782 966 1150 1334 1518 1702 1886 2070 
+  best Y: 0 23 
+  non-(C) X: 
+  non-(C) Y: 
+b=47 s=1 e=1 mode=W* U=2209 B=47 nodes=830550 | best 92 = 46 x 2 ratio 0.54241 | best with a non-(C*) pair 92 = 46 x 2 ratio 0.54241
+  F(k), k=2..: 46 12 4 4 2 2 2 2 2 2 2 2 2 2 
+  best X: 92 139 186 233 280 327 374 421 468 515 562 609 656 703 750 797 844 891 938 985 1032 1079 1126 1173 
+  best Y: 0 4 
+  non-(C) X: 92 139 186 233 280 327 374 421 468 515 562 609 656 703 750 797 844 891 938 985 1032 1079 1126 1173 
+  non-(C) Y: 0 4 
+b=47 s=1 e=1 mode=C* U=2209 B=47 nodes=48 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=48 s=1 e=1 mode=W* U=2304 B=48 nodes=974559 | best 126 = 63 x 2 ratio 0.72230 | best with a non-(C*) pair 32 = 16 x 2 ratio 0.18344
+  F(k), k=2..: 63 16 6 5 4 2 2 2 2 2 2 2 2 
+  best X: 48 84 120 156 192 228 264 300 336 372 408 444 480 516 552 588 624 660 696 732 768 804 840 876 
+  best Y: 0 32 
+  non-(C) X: 768 816 864 912 960 1008 1056 1104 1152 1200 1248 1296 1344 1392 1440 1488 
+  non-(C) Y: 0 1 
+b=48 s=1 e=1 mode=C* U=2304 B=48 nodes=13861 | best 126 = 63 x 2 ratio 0.72230 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 63 16 4 4 4 
+  best X: 48 84 120 156 192 228 264 300 336 372 408 444 480 516 552 588 624 660 696 732 768 804 840 876 
+  best Y: 0 32 
+  non-(C) X: 
+  non-(C) Y: 
+b=49 s=1 e=1 mode=W* U=2401 B=49 nodes=265178 | best 100 = 50 x 2 ratio 0.55771 | best with a non-(C*) pair 100 = 50 x 2 ratio 0.55771
+  F(k), k=2..: 50 16 8 4 2 2 2 2 2 
+  best X: 51 60 100 149 198 247 296 345 394 443 492 526 541 590 639 688 737 786 835 884 933 982 1031 1080 
+  best Y: 0 4 
+  non-(C) X: 51 60 100 149 198 247 296 345 394 443 492 526 541 590 639 688 737 786 835 884 933 982 1031 1080 
+  non-(C) Y: 0 4 
+b=49 s=1 e=1 mode=C* U=2401 B=49 nodes=16 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=50 s=1 e=1 mode=W* U=2500 B=50 nodes=1096330 | best 39 = 13 x 3 ratio 0.21172 | best with a non-(C*) pair 39 = 13 x 3 ratio 0.21172
+  F(k), k=2..: 17 13 4 4 3 3 2 2 2 2 2 2 2 2 2 2 
+  best X: 158 308 458 608 758 908 1058 1208 1358 1508 1658 1808 1958 
+  best Y: 0 16 17 
+  non-(C) X: 158 308 458 608 758 908 1058 1208 1358 1508 1658 1808 1958 
+  non-(C) Y: 0 16 17 
+b=50 s=1 e=1 mode=C* U=2500 B=50 nodes=10011 | best 26 = 13 x 2 ratio 0.14115 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 13 2 2 2 
+  best X: 50 250 450 650 850 1050 1250 1450 1650 1850 2050 2250 2450 
+  best Y: 0 25 
+  non-(C) X: 
+  non-(C) Y: 
+b=51 s=1 e=1 mode=W* U=2601 B=51 nodes=1161562 | best 68 = 34 x 2 ratio 0.35954 | best with a non-(C*) pair 68 = 34 x 2 ratio 0.35954
+  F(k), k=2..: 34 17 9 6 3 3 2 2 2 2 
+  best X: 60 143 213 296 366 449 519 602 672 755 825 908 978 1061 1131 1214 1284 1367 1437 1520 1590 1673 1743 1826 
+  best Y: 17 34 
+  non-(C) X: 60 143 213 296 366 449 519 602 672 755 825 908 978 1061 1131 1214 1284 1367 1437 1520 1590 1673 1743 1826 
+  non-(C) Y: 17 34 
+b=51 s=1 e=1 mode=C* U=2601 B=51 nodes=664 | best 51 = 17 x 3 ratio 0.26966 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 17 17 
+  best X: 51 204 357 510 663 816 969 1122 1275 1428 1581 1734 1887 2040 2193 2346 2499 
+  best Y: 0 17 34 
+  non-(C) X: 
+  non-(C) Y: 
+b=52 s=1 e=1 mode=W* U=2704 B=52 nodes=1386288 | best 78 = 39 x 2 ratio 0.40187 | best with a non-(C*) pair 78 = 39 x 2 ratio 0.40187
+  F(k), k=2..: 39 14 9 5 4 2 2 2 2 2 2 2 2 2 2 
+  best X: 72 86 102 280 294 310 488 502 518 696 710 726 904 918 934 1112 1126 1142 1320 1334 1350 1528 1542 1558 
+  best Y: 0 26 
+  non-(C) X: 72 86 102 280 294 310 488 502 518 696 710 726 904 918 934 1112 1126 1142 1320 1334 1350 1528 1542 1558 
+  non-(C) Y: 0 26 
+b=52 s=1 e=1 mode=C* U=2704 B=52 nodes=5856 | best 52 = 26 x 2 ratio 0.26792 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 26 4 4 
+  best X: 99 115 307 323 515 531 723 739 931 947 1139 1155 1347 1363 1555 1571 1763 1779 1971 1987 2179 2195 2387 2403 
+  best Y: 0 26 
+  non-(C) X: 
+  non-(C) Y: 
+b=53 s=1 e=1 mode=W* U=2809 B=53 nodes=1355475 | best 54 = 27 x 2 ratio 0.27124 | best with a non-(C*) pair 54 = 27 x 2 ratio 0.27124
+  F(k), k=2..: 27 13 5 5 3 2 2 2 2 2 2 2 2 2 
+  best X: 1327 1380 1433 1486 1539 1592 1645 1698 1751 1804 1857 1910 1963 2016 2069 2122 2175 2228 2281 2334 2387 2440 2493 2546 
+  best Y: 0 47 
+  non-(C) X: 1327 1380 1433 1486 1539 1592 1645 1698 1751 1804 1857 1910 1963 2016 2069 2122 2175 2228 2281 2334 2387 2440 2493 2546 
+  non-(C) Y: 0 47 
+b=53 s=1 e=1 mode=C* U=2809 B=53 nodes=54 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=54 s=1 e=1 mode=W* U=2916 B=54 nodes=1700773 | best 94 = 47 x 2 ratio 0.46054 | best with a non-(C*) pair 94 = 47 x 2 ratio 0.46054
+  F(k), k=2..: 47 18 8 5 5 2 2 2 2 2 2 2 2 2 
+  best X: 114 210 276 372 438 534 600 696 762 858 924 1962 1980 2016 2034 2070 2088 2124 2142 2178 2196 2232 2250 2286 
+  best Y: 0 1 
+  non-(C) X: 114 210 276 372 438 534 600 696 762 858 924 1962 1980 2016 2034 2070 2088 2124 2142 2178 2196 2232 2250 2286 
+  non-(C) Y: 0 1 
+b=54 s=1 e=1 mode=C* U=2916 B=54 nodes=43559 | best 80 = 40 x 2 ratio 0.39195 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 40 18 5 5 5 2 2 2 
+  best X: 54 126 198 270 342 414 486 558 630 702 774 846 918 990 1062 1134 1206 1278 1350 1422 1494 1566 1638 1710 
+  best Y: 0 27 
+  non-(C) X: 
+  non-(C) Y: 
+b=55 s=1 e=1 mode=W* U=3025 B=55 nodes=1589392 | best 54 = 27 x 2 ratio 0.25817 | best with a non-(C*) pair 54 = 27 x 2 ratio 0.25817
+  F(k), k=2..: 27 18 7 5 4 3 3 3 2 2 2 2 2 2 2 2 2 2 2 
+  best X: 276 331 386 441 496 551 606 661 716 771 826 881 936 991 1046 1101 1156 1211 1266 1321 1376 1431 1486 1541 
+  best Y: 0 16 
+  non-(C) X: 276 331 386 441 496 551 606 661 716 771 826 881 936 991 1046 1101 1156 1211 1266 1321 1376 1431 1486 1541 
+  non-(C) Y: 0 16 
+b=55 s=1 e=1 mode=C* U=3025 B=55 nodes=11056 | best 15 = 3 x 5 ratio 0.07171 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 3 3 3 3 
+  best X: 55 1430 2805 
+  best Y: 0 11 22 33 44 
+  non-(C) X: 
+  non-(C) Y: 
+b=56 s=1 e=1 mode=W* U=3136 B=56 nodes=1943088 | best 72 = 36 x 2 ratio 0.33606 | best with a non-(C*) pair 72 = 36 x 2 ratio 0.33606
+  F(k), k=2..: 36 19 14 4 3 2 2 2 2 2 2 2 2 2 2 2 2 
+  best X: 620 666 750 834 918 1002 1086 1170 1254 1338 1422 1506 1590 1598 1674 1758 1842 1864 1926 2010 2094 2160 2178 2186 
+  best Y: 0 10 
+  non-(C) X: 620 666 750 834 918 1002 1086 1170 1254 1338 1422 1506 1590 1598 1674 1758 1842 1864 1926 2010 2094 2160 2178 2186 
+  non-(C) Y: 0 10 
+b=56 s=1 e=1 mode=C* U=3136 B=56 nodes=27031 | best 56 = 28 x 2 ratio 0.26138 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 28 5 5 2 2 2 
+  best X: 57 121 281 345 505 569 729 793 953 1017 1177 1241 1401 1465 1625 1689 1849 1913 2073 2137 2297 2361 2521 2585 
+  best Y: 0 28 
+  non-(C) X: 
+  non-(C) Y: 
+b=57 s=1 e=1 mode=W* U=3249 B=57 nodes=2018335 | best 76 = 38 x 2 ratio 0.34646 | best with a non-(C*) pair 76 = 38 x 2 ratio 0.34646
+  F(k), k=2..: 38 19 7 6 4 3 2 2 2 2 2 2 2 2 2 
+  best X: 106 115 277 286 448 457 619 628 790 799 961 970 1132 1141 1303 1312 1474 1483 1645 1654 1816 1825 1987 1996 
+  best Y: 0 38 
+  non-(C) X: 63 164 234 335 405 506 576 677 747 848 918 1019 1089 1190 1260 1361 1431 1532 1602 1703 1773 1874 1944 2045 
+  non-(C) Y: 19 38 
+b=57 s=1 e=1 mode=C* U=3249 B=57 nodes=643 | best 76 = 38 x 2 ratio 0.34646 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 38 19 
+  best X: 106 115 277 286 448 457 619 628 790 799 961 970 1132 1141 1303 1312 1474 1483 1645 1654 1816 1825 1987 1996 
+  best Y: 0 38 
+  non-(C) X: 
+  non-(C) Y: 
+b=58 s=1 e=1 mode=W* U=3364 B=58 nodes=1954481 | best 45 = 15 x 3 ratio 0.20044 | best with a non-(C*) pair 45 = 15 x 3 ratio 0.20044
+  F(k), k=2..: 20 15 7 5 3 3 2 2 2 2 2 2 2 2 2 2 
+  best X: 251 425 599 773 947 1121 1295 1469 1643 1817 1991 2165 2339 2513 2687 
+  best Y: 0 19 20 
+  non-(C) X: 251 425 599 773 947 1121 1295 1469 1643 1817 1991 2165 2339 2513 2687 
+  non-(C) Y: 0 19 20 
+b=58 s=1 e=1 mode=C* U=3364 B=58 nodes=523 | best 30 = 15 x 2 ratio 0.13362 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 15 
+  best X: 58 290 522 754 986 1218 1450 1682 1914 2146 2378 2610 2842 3074 3306 
+  best Y: 0 29 
+  non-(C) X: 
+  non-(C) Y: 
+b=59 s=1 e=1 mode=W* U=3481 B=59 nodes=2091701 | best 66 = 33 x 2 ratio 0.28735 | best with a non-(C*) pair 66 = 33 x 2 ratio 0.28735
+  F(k), k=2..: 33 15 5 3 3 2 2 2 2 2 2 2 2 2 2 
+  best X: 1548 1607 1666 1725 1784 1843 1902 1961 2020 2079 2138 2197 2256 2315 2374 2433 2492 2551 2610 2669 2728 2787 2846 2905 
+  best Y: 0 16 
+  non-(C) X: 1548 1607 1666 1725 1784 1843 1902 1961 2020 2079 2138 2197 2256 2315 2374 2433 2492 2551 2610 2669 2728 2787 2846 2905 
+  non-(C) Y: 0 16 
+b=59 s=1 e=1 mode=C* U=3481 B=59 nodes=60 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=60 s=1 e=1 mode=W* U=3600 B=60 nodes=2507268 | best 80 = 40 x 2 ratio 0.34058 | best with a non-(C*) pair 40 = 20 x 2 ratio 0.17029
+  F(k), k=2..: 40 20 7 6 5 2 2 2 2 2 2 2 2 2 2 2 2 
+  best X: 60 150 240 330 420 510 600 690 780 870 960 1050 1140 1230 1320 1410 1500 1590 1680 1770 1860 1950 2040 2130 
+  best Y: 0 40 
+  non-(C) X: 1200 1260 1320 1380 1440 1500 1560 1620 1680 1740 1800 1860 1920 1980 2040 2100 2160 2220 2280 2340 
+  non-(C) Y: 0 1 
+b=60 s=1 e=1 mode=C* U=3600 B=60 nodes=101341 | best 80 = 40 x 2 ratio 0.34058 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 40 20 5 5 5 2 2 2 2 2 2 
+  best X: 60 150 240 330 420 510 600 690 780 870 960 1050 1140 1230 1320 1410 1500 1590 1680 1770 1860 1950 2040 2130 
+  best Y: 0 40 
+  non-(C) X: 
+  non-(C) Y: 
+b=5 s=2 e=0 mode=W* U=25 B=25 nodes=135 | best 12 = 2 x 6 ratio 0.48000 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.48000
+  F(k), k=2..: 4 3 2 2 2 
+  best X: 5 18 
+  best Y: 0 2 9 13 17 21 
+  non-(C) X: 5 18 
+  non-(C) Y: 0 2 9 13 17 21 
+b=5 s=2 e=0 mode=C* U=25 B=25 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=6 s=2 e=0 mode=W* U=36 B=36 nodes=462 | best 30 = 10 x 3 ratio 0.83333 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.33333
+  F(k), k=2..: 10 10 3 3 3 2 2 2 
+  best X: 6 9 12 15 18 21 24 27 30 33 
+  best Y: 0 12 24 
+  non-(C) X: 12 18 
+  non-(C) Y: 0 1 12 19 24 35 
+b=6 s=2 e=0 mode=C* U=36 B=36 nodes=173 | best 30 = 10 x 3 ratio 0.83333 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 10 10 3 3 3 2 2 2 
+  best X: 6 9 12 15 18 21 24 27 30 33 
+  best Y: 0 12 24 
+  non-(C) X: 
+  non-(C) Y: 
+b=7 s=2 e=0 mode=W* U=49 B=49 nodes=656 | best 14 = 2 x 7 ratio 0.28571 | best with a non-(C*) pair 14 = 2 x 7 ratio 0.28571
+  F(k), k=2..: 7 3 2 2 2 2 
+  best X: 11 36 
+  best Y: 0 2 16 17 25 33 41 
+  non-(C) X: 11 36 
+  non-(C) Y: 0 2 16 17 25 33 41 
+b=7 s=2 e=0 mode=C* U=49 B=49 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=8 s=2 e=0 mode=W* U=64 B=64 nodes=1352 | best 28 = 14 x 2 ratio 0.43750 | best with a non-(C*) pair 12 = 6 x 2 ratio 0.18750
+  F(k), k=2..: 14 4 4 2 2 
+  best X: 8 12 16 20 24 28 32 36 40 44 48 52 56 60 
+  best Y: 0 32 
+  non-(C) X: 22 26 38 42 43 53 
+  non-(C) Y: 0 1 
+b=8 s=2 e=0 mode=C* U=64 B=64 nodes=53 | best 28 = 14 x 2 ratio 0.43750 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 14 4 4 
+  best X: 8 12 16 20 24 28 32 36 40 44 48 52 56 60 
+  best Y: 0 32 
+  non-(C) X: 
+  non-(C) Y: 
+b=9 s=2 e=0 mode=W* U=81 B=81 nodes=2398 | best 72 = 24 x 3 ratio 0.88889 | best with a non-(C*) pair 24 = 6 x 4 ratio 0.29630
+  F(k), k=2..: 24 24 6 4 3 3 3 3 
+  best X: 9 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 
+  best Y: 0 27 54 
+  non-(C) X: 30 33 39 42 48 51 
+  non-(C) Y: 0 1 27 54 
+b=9 s=2 e=0 mode=C* U=81 B=81 nodes=331 | best 72 = 24 x 3 ratio 0.88889 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 24 24 3 3 3 3 3 3 
+  best X: 9 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 
+  best Y: 0 27 54 
+  non-(C) X: 
+  non-(C) Y: 
+b=10 s=2 e=0 mode=W* U=100 B=100 nodes=3816 | best 46 = 23 x 2 ratio 0.46000 | best with a non-(C*) pair 20 = 2 x 10 ratio 0.20000
+  F(k), k=2..: 23 6 6 4 2 2 2 2 2 
+  best X: 10 14 18 22 26 30 34 38 42 46 50 54 58 62 66 70 74 78 82 86 90 94 98 
+  best Y: 0 50 
+  non-(C) X: 66 83 
+  non-(C) Y: 0 1 2 15 29 43 57 71 85 98 
+b=10 s=2 e=0 mode=C* U=100 B=100 nodes=153 | best 46 = 23 x 2 ratio 0.46000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 23 6 6 4 
+  best X: 10 14 18 22 26 30 34 38 42 46 50 54 58 62 66 70 74 78 82 86 90 94 98 
+  best Y: 0 50 
+  non-(C) X: 
+  non-(C) Y: 
+b=11 s=2 e=0 mode=W* U=121 B=121 nodes=4535 | best 20 = 10 x 2 ratio 0.16529 | best with a non-(C*) pair 20 = 10 x 2 ratio 0.16529
+  F(k), k=2..: 10 5 3 2 2 2 
+  best X: 13 24 35 46 57 68 79 90 101 112 
+  best Y: 0 9 
+  non-(C) X: 13 24 35 46 57 68 79 90 101 112 
+  non-(C) Y: 0 9 
+b=11 s=2 e=0 mode=C* U=121 B=121 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=12 s=2 e=0 mode=W* U=144 B=144 nodes=17258 | best 132 = 44 x 3 ratio 0.91667 | best with a non-(C*) pair 28 = 4 x 7 ratio 0.19444
+  F(k), k=2..: 44 44 11 11 11 5 5 5 3 3 3 2 2 2 2 2 2 
+  best X: 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 
+  best Y: 0 48 96 
+  non-(C) X: 48 60 72 84 
+  non-(C) Y: 0 1 24 48 72 96 120 
+b=12 s=2 e=0 mode=C* U=144 B=144 nodes=5011 | best 132 = 44 x 3 ratio 0.91667 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 44 44 11 11 11 5 5 5 3 3 3 2 2 2 2 2 2 
+  best X: 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 
+  best Y: 0 48 96 
+  non-(C) X: 
+  non-(C) Y: 
+b=13 s=2 e=0 mode=W* U=169 B=169 nodes=9646 | best 22 = 2 x 11 ratio 0.13018 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.13018
+  F(k), k=2..: 11 4 3 3 2 2 2 2 2 2 
+  best X: 16 152 
+  best Y: 0 14 15 35 49 50 119 120 134 154 155 
+  non-(C) X: 16 152 
+  non-(C) Y: 0 14 15 35 49 50 119 120 134 154 155 
+b=13 s=2 e=0 mode=C* U=169 B=169 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=14 s=2 e=0 mode=W* U=196 B=196 nodes=18046 | best 92 = 46 x 2 ratio 0.46939 | best with a non-(C*) pair 26 = 13 x 2 ratio 0.13265
+  F(k), k=2..: 46 12 12 4 4 4 2 2 2 2 
+  best X: 14 18 22 26 30 34 38 42 46 50 54 58 62 66 70 74 78 82 86 90 94 98 102 106 
+  best Y: 0 98 
+  non-(C) X: 25 46 53 74 81 102 109 130 137 158 165 186 193 
+  non-(C) Y: 0 143 
+b=14 s=2 e=0 mode=C* U=196 B=196 nodes=347 | best 92 = 46 x 2 ratio 0.46939 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 46 12 12 4 4 4 
+  best X: 14 18 22 26 30 34 38 42 46 50 54 58 62 66 70 74 78 82 86 90 94 98 102 106 
+  best Y: 0 98 
+  non-(C) X: 
+  non-(C) Y: 
+b=15 s=2 e=0 mode=W* U=225 B=225 nodes=28655 | best 210 = 70 x 3 ratio 0.93333 | best with a non-(C*) pair 24 = 2 x 12 ratio 0.10667
+  F(k), k=2..: 70 70 9 9 8 8 8 8 3 3 3 3 3 3 
+  best X: 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 
+  best Y: 0 75 150 
+  non-(C) X: 38 200 
+  non-(C) Y: 0 14 25 50 73 75 100 125 127 150 175 200 
+b=15 s=2 e=0 mode=C* U=225 B=225 nodes=3431 | best 210 = 70 x 3 ratio 0.93333 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 70 70 9 9 8 8 8 8 3 3 3 3 3 3 
+  best X: 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 
+  best Y: 0 75 150 
+  non-(C) X: 
+  non-(C) Y: 
+b=16 s=2 e=0 mode=W* U=256 B=256 nodes=28720 | best 120 = 60 x 2 ratio 0.46875 | best with a non-(C*) pair 30 = 6 x 5 ratio 0.11719
+  F(k), k=2..: 60 15 15 6 4 4 4 2 
+  best X: 16 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 80 84 88 92 96 100 104 108 
+  best Y: 0 128 
+  non-(C) X: 88 104 120 136 152 168 
+  non-(C) Y: 0 1 64 128 192 
+b=16 s=2 e=0 mode=C* U=256 B=256 nodes=757 | best 120 = 60 x 2 ratio 0.46875 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 60 15 15 4 4 4 4 
+  best X: 16 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 80 84 88 92 96 100 104 108 
+  best Y: 0 128 
+  non-(C) X: 
+  non-(C) Y: 
+b=17 s=2 e=0 mode=W* U=289 B=289 nodes=28872 | best 22 = 2 x 11 ratio 0.07612 | best with a non-(C*) pair 22 = 2 x 11 ratio 0.07612
+  F(k), k=2..: 9 6 3 2 2 2 2 2 2 2 
+  best X: 28 260 
+  best Y: 0 9 24 49 105 120 169 184 240 265 280 
+  non-(C) X: 28 260 
+  non-(C) Y: 0 9 24 49 105 120 169 184 240 265 280 
+b=17 s=2 e=0 mode=C* U=289 B=289 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=18 s=2 e=0 mode=W* U=324 B=324 nodes=84348 | best 306 = 102 x 3 ratio 0.94444 | best with a non-(C*) pair 48 = 12 x 4 ratio 0.14815
+  F(k), k=2..: 102 102 26 26 26 12 12 12 7 7 7 3 3 3 3 3 3 2 2 2 2 2 2 2 2 2 
+  best X: 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 
+  best Y: 0 108 216 
+  non-(C) X: 111 123 129 141 147 159 165 177 183 195 201 213 
+  non-(C) Y: 0 1 108 216 
+b=18 s=2 e=0 mode=C* U=324 B=324 nodes=19259 | best 306 = 102 x 3 ratio 0.94444 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 102 102 26 26 26 12 12 12 7 7 7 3 3 3 3 3 3 2 2 2 2 2 2 2 2 2 
+  best X: 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 
+  best Y: 0 108 216 
+  non-(C) X: 
+  non-(C) Y: 
+b=19 s=2 e=0 mode=W* U=361 B=361 nodes=46432 | best 34 = 17 x 2 ratio 0.09418 | best with a non-(C*) pair 34 = 17 x 2 ratio 0.09418
+  F(k), k=2..: 17 5 4 2 2 2 2 2 2 2 
+  best X: 45 64 83 102 121 140 159 178 197 216 235 254 273 292 311 330 349 
+  best Y: 0 166 
+  non-(C) X: 45 64 83 102 121 140 159 178 197 216 235 254 273 292 311 330 349 
+  non-(C) Y: 0 166 
+b=19 s=2 e=0 mode=C* U=361 B=361 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=20 s=2 e=0 mode=W* U=400 B=400 nodes=88798 | best 190 = 95 x 2 ratio 0.47500 | best with a non-(C*) pair 24 = 2 x 12 ratio 0.06000
+  F(k), k=2..: 95 24 24 16 6 6 6 4 4 2 2 2 2 2 2 
+  best X: 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 80 84 88 92 96 100 104 108 112 
+  best Y: 0 200 
+  non-(C) X: 20 320 
+  non-(C) Y: 0 40 80 117 120 160 200 240 267 280 320 360 
+b=20 s=2 e=0 mode=C* U=400 B=400 nodes=9229 | best 190 = 95 x 2 ratio 0.47500 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 95 24 24 16 6 6 6 4 4 2 2 2 2 2 2 
+  best X: 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 80 84 88 92 96 100 104 108 112 
+  best Y: 0 200 
+  non-(C) X: 
+  non-(C) Y: 
+b=21 s=2 e=0 mode=W* U=441 B=441 nodes=127574 | best 420 = 140 x 3 ratio 0.95238 | best with a non-(C*) pair 30 = 2 x 15 ratio 0.06803
+  F(k), k=2..: 140 140 16 16 16 16 16 16 3 3 3 3 3 3 3 3 3 3 3 3 
+  best X: 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 
+  best Y: 0 147 294 
+  non-(C) X: 49 130 
+  non-(C) Y: 0 45 49 98 107 146 147 148 187 196 245 249 294 343 392 
+b=21 s=2 e=0 mode=C* U=441 B=441 nodes=11209 | best 420 = 140 x 3 ratio 0.95238 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 140 140 16 16 16 16 16 16 3 3 3 3 3 3 3 3 3 3 3 3 
+  best X: 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 
+  best Y: 0 147 294 
+  non-(C) X: 
+  non-(C) Y: 
+b=22 s=2 e=0 mode=W* U=484 B=484 nodes=109978 | best 232 = 116 x 2 ratio 0.47934 | best with a non-(C*) pair 30 = 2 x 15 ratio 0.06198
+  F(k), k=2..: 116 29 29 4 4 4 4 4 4 4 2 2 2 2 
+  best X: 22 26 30 34 38 42 46 50 54 58 62 66 70 74 78 82 86 90 94 98 102 106 110 114 
+  best Y: 0 242 
+  non-(C) X: 242 483 
+  non-(C) Y: 0 107 125 143 161 179 197 215 233 251 269 287 305 323 341 
+b=22 s=2 e=0 mode=C* U=484 B=484 nodes=1263 | best 232 = 116 x 2 ratio 0.47934 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 116 29 29 4 4 4 4 4 4 4 
+  best X: 22 26 30 34 38 42 46 50 54 58 62 66 70 74 78 82 86 90 94 98 102 106 110 114 
+  best Y: 0 242 
+  non-(C) X: 
+  non-(C) Y: 
+b=23 s=2 e=0 mode=W* U=529 B=529 nodes=103144 | best 36 = 18 x 2 ratio 0.06805 | best with a non-(C*) pair 36 = 18 x 2 ratio 0.06805
+  F(k), k=2..: 18 6 3 3 2 2 2 2 2 2 2 2 
+  best X: 119 142 165 188 211 234 257 280 303 326 349 372 395 418 441 464 487 510 
+  best Y: 0 102 
+  non-(C) X: 119 142 165 188 211 234 257 280 303 326 349 372 395 418 441 464 487 510 
+  non-(C) Y: 0 102 
+b=23 s=2 e=0 mode=C* U=529 B=529 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=24 s=2 e=0 mode=W* U=576 B=576 nodes=471620 | best 552 = 184 x 3 ratio 0.95833 | best with a non-(C*) pair 56 = 8 x 7 ratio 0.09722
+  F(k), k=2..: 184 184 46 46 46 21 21 21 12 12 12 6 6 6 6 6 6 3 3 3 3 3 3 2 2 2 2 2 2 2 2 2 2 2 2 
+  best X: 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 
+  best Y: 0 192 384 
+  non-(C) X: 26 38 74 86 122 134 170 182 
+  non-(C) Y: 0 1 96 192 288 384 480 
+b=24 s=2 e=0 mode=C* U=576 B=576 nodes=178059 | best 552 = 184 x 3 ratio 0.95833 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 184 184 46 46 46 21 21 21 12 12 12 6 6 6 6 6 6 3 3 3 3 3 3 2 2 2 2 2 2 2 2 2 2 2 2 
+  best X: 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 
+  best Y: 0 192 384 
+  non-(C) X: 
+  non-(C) Y: 
+b=25 s=2 e=0 mode=W* U=625 B=625 nodes=155387 | best 120 = 24 x 5 ratio 0.19200 | best with a non-(C*) pair 72 = 12 x 6 ratio 0.11520
+  F(k), k=2..: 24 24 24 24 12 6 3 3 2 2 2 
+  best X: 25 50 75 100 125 150 175 200 225 250 275 300 325 350 375 400 425 450 475 500 525 550 575 600 
+  best Y: 0 125 250 375 500 
+  non-(C) X: 57 107 157 207 257 307 357 407 457 507 557 607 
+  non-(C) Y: 0 27 125 250 375 500 
+b=25 s=2 e=0 mode=C* U=625 B=625 nodes=101 | best 120 = 24 x 5 ratio 0.19200 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 24 24 24 24 
+  best X: 25 50 75 100 125 150 175 200 225 250 275 300 325 350 375 400 425 450 475 500 525 550 575 600 
+  best Y: 0 125 250 375 500 
+  non-(C) X: 
+  non-(C) Y: 
+b=26 s=2 e=0 mode=W* U=676 B=676 nodes=238579 | best 326 = 163 x 2 ratio 0.48225 | best with a non-(C*) pair 52 = 26 x 2 ratio 0.07692
+  F(k), k=2..: 163 41 41 4 4 4 4 4 4 4 4 4 2 2 
+  best X: 26 30 34 38 42 46 50 54 58 62 66 70 74 78 82 86 90 94 98 102 106 110 114 118 
+  best Y: 0 338 
+  non-(C) X: 27 40 79 92 131 144 183 196 235 248 287 300 339 352 391 404 443 456 495 508 547 560 599 612 
+  non-(C) Y: 0 15 
+b=26 s=2 e=0 mode=C* U=676 B=676 nodes=2081 | best 326 = 163 x 2 ratio 0.48225 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 163 41 41 4 4 4 4 4 4 4 4 4 
+  best X: 26 30 34 38 42 46 50 54 58 62 66 70 74 78 82 86 90 94 98 102 106 110 114 118 
+  best Y: 0 338 
+  non-(C) X: 
+  non-(C) Y: 
+b=27 s=2 e=0 mode=W* U=729 B=729 nodes=335177 | best 702 = 234 x 3 ratio 0.96296 | best with a non-(C*) pair 90 = 9 x 10 ratio 0.12346
+  F(k), k=2..: 234 234 26 26 26 26 26 26 9 7 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+  best X: 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 96 
+  best Y: 0 243 486 
+  non-(C) X: 243 270 297 324 351 378 405 432 459 
+  non-(C) Y: 0 1 81 162 243 324 405 486 567 648 
+b=27 s=2 e=0 mode=C* U=729 B=729 nodes=29491 | best 702 = 234 x 3 ratio 0.96296 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 234 234 26 26 26 26 26 26 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 
+  best X: 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 96 
+  best Y: 0 243 486 
+  non-(C) X: 
+  non-(C) Y: 
+b=28 s=2 e=0 mode=W* U=784 B=784 nodes=362568 | best 378 = 189 x 2 ratio 0.48214 | best with a non-(C*) pair 40 = 2 x 20 ratio 0.05102
+  F(k), k=2..: 189 48 48 16 16 16 12 4 4 4 4 4 4 3 3 2 2 2 2 
+  best X: 28 32 36 40 44 48 52 56 60 64 68 72 76 80 84 88 92 96 100 104 108 112 116 120 
+  best Y: 0 392 
+  non-(C) X: 53 565 
+  non-(C) Y: 0 49 98 143 147 196 225 245 265 294 343 347 392 441 490 539 588 637 686 735 
+b=28 s=2 e=0 mode=C* U=784 B=784 nodes=21087 | best 378 = 189 x 2 ratio 0.48214 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 189 48 48 16 16 16 12 4 4 4 4 4 4 3 3 
+  best X: 28 32 36 40 44 48 52 56 60 64 68 72 76 80 84 88 92 96 100 104 108 112 116 120 
+  best Y: 0 392 
+  non-(C) X: 
+  non-(C) Y: 
+b=29 s=2 e=0 mode=W* U=841 B=841 nodes=265299 | best 42 = 2 x 21 ratio 0.04994 | best with a non-(C*) pair 42 = 2 x 21 ratio 0.04994
+  F(k), k=2..: 16 7 4 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+  best X: 139 700 
+  best Y: 0 1 21 103 144 226 267 308 349 390 431 472 513 554 595 636 652 677 718 759 800 
+  non-(C) X: 139 700 
+  non-(C) Y: 0 1 21 103 144 226 267 308 349 390 431 472 513 554 595 636 652 677 718 759 800 
+b=29 s=2 e=0 mode=C* U=841 B=841 nodes=1 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=30 s=2 e=0 mode=W* U=900 B=900 nodes=1564312 | best 870 = 290 x 3 ratio 0.96667 | best with a non-(C*) pair 50 = 10 x 5 ratio 0.05556
+  F(k), k=2..: 290 290 73 73 73 33 33 33 19 19 19 12 12 12 9 9 9 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 2 2 2 2 
+  best X: 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 96 99 
+  best Y: 0 300 600 
+  non-(C) X: 82 112 142 172 202 232 262 292 322 352 
+  non-(C) Y: 0 199 300 449 600 
+b=30 s=2 e=0 mode=C* U=900 B=900 nodes=710527 | best 870 = 290 x 3 ratio 0.96667 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 290 290 73 73 73 33 33 33 19 19 19 12 12 12 9 9 9 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 2 2 2 2 
+  best X: 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 96 99 
+  best Y: 0 300 600 
+  non-(C) X: 
+  non-(C) Y: 
+b=5 s=2 e=1 mode=W* U=125 B=25 nodes=2984 | best 12 = 2 x 6 ratio 0.28071 | best with a non-(C*) pair 12 = 2 x 6 ratio 0.28071
+  F(k), k=2..: 6 3 2 2 2 
+  best X: 55 120 
+  best Y: 0 4 8 12 17 23 
+  non-(C) X: 55 120 
+  non-(C) Y: 0 4 8 12 17 23 
+b=5 s=2 e=1 mode=C* U=125 B=25 nodes=6 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=6 s=2 e=1 mode=W* U=216 B=36 nodes=11402 | best 30 = 10 x 3 ratio 0.45860 | best with a non-(C*) pair 24 = 12 x 2 ratio 0.36688
+  F(k), k=2..: 12 10 4 3 3 2 2 2 
+  best X: 36 54 72 90 108 126 144 162 180 198 
+  best Y: 0 12 24 
+  non-(C) X: 67 73 79 85 91 97 103 109 115 121 127 133 
+  non-(C) Y: 0 17 
+b=6 s=2 e=1 mode=C* U=216 B=36 nodes=2071 | best 30 = 10 x 3 ratio 0.45860 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 10 10 3 3 3 2 2 2 
+  best X: 36 54 72 90 108 126 144 162 180 198 
+  best Y: 0 12 24 
+  non-(C) X: 
+  non-(C) Y: 
+b=7 s=2 e=1 mode=W* U=343 B=49 nodes=32719 | best 30 = 15 x 2 ratio 0.32006 | best with a non-(C*) pair 30 = 15 x 2 ratio 0.32006
+  F(k), k=2..: 15 5 3 2 2 2 2 2 2 2 2 
+  best X: 58 93 107 142 156 191 205 240 249 254 267 289 303 330 338 
+  best Y: 0 4 
+  non-(C) X: 58 93 107 142 156 191 205 240 249 254 267 289 303 330 338 
+  non-(C) Y: 0 4 
+b=7 s=2 e=1 mode=C* U=343 B=49 nodes=4 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=8 s=2 e=1 mode=W* U=512 B=64 nodes=66135 | best 28 = 14 x 2 ratio 0.21875 | best with a non-(C*) pair 28 = 14 x 2 ratio 0.21875
+  F(k), k=2..: 14 8 4 2 2 2 2 2 
+  best X: 64 96 128 160 192 224 256 288 320 352 384 416 448 480 
+  best Y: 0 32 
+  non-(C) X: 98 126 146 150 194 242 290 318 338 342 386 434 482 510 
+  non-(C) Y: 0 43 
+b=8 s=2 e=1 mode=C* U=512 B=64 nodes=838 | best 28 = 14 x 2 ratio 0.21875 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 14 4 4 
+  best X: 64 96 128 160 192 224 256 288 320 352 384 416 448 480 
+  best Y: 0 32 
+  non-(C) X: 
+  non-(C) Y: 
+b=9 s=2 e=1 mode=W* U=729 B=81 nodes=147459 | best 72 = 24 x 3 ratio 0.42733 | best with a non-(C*) pair 36 = 9 x 4 ratio 0.21367
+  F(k), k=2..: 24 24 9 6 3 3 3 3 
+  best X: 81 108 135 162 189 216 243 270 297 324 351 378 405 432 459 486 513 540 567 594 621 648 675 702 
+  best Y: 0 27 54 
+  non-(C) X: 243 270 297 324 351 378 405 432 459 
+  non-(C) Y: 0 1 27 54 
+b=9 s=2 e=1 mode=C* U=729 B=81 nodes=5944 | best 72 = 24 x 3 ratio 0.42733 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 24 24 3 3 3 3 3 3 
+  best X: 81 108 135 162 189 216 243 270 297 324 351 378 405 432 459 486 513 540 567 594 621 648 675 702 
+  best Y: 0 27 54 
+  non-(C) X: 
+  non-(C) Y: 
+b=10 s=2 e=1 mode=W* U=1000 B=100 nodes=235012 | best 46 = 23 x 2 ratio 0.21351 | best with a non-(C*) pair 30 = 10 x 3 ratio 0.13925
+  F(k), k=2..: 23 10 6 4 2 2 2 2 2 2 
+  best X: 100 140 180 220 260 300 340 380 420 460 500 540 580 620 660 700 740 780 820 860 900 940 980 
+  best Y: 0 50 
+  non-(C) X: 211 271 361 421 511 571 661 721 811 871 
+  non-(C) Y: 0 66 67 
+b=10 s=2 e=1 mode=C* U=1000 B=100 nodes=3051 | best 46 = 23 x 2 ratio 0.21351 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 23 6 6 4 
+  best X: 100 140 180 220 260 300 340 380 420 460 500 540 580 620 660 700 740 780 820 860 900 940 980 
+  best Y: 0 50 
+  non-(C) X: 
+  non-(C) Y: 
+b=11 s=2 e=1 mode=W* U=1331 B=121 nodes=404574 | best 36 = 18 x 2 ratio 0.13378 | best with a non-(C*) pair 36 = 18 x 2 ratio 0.13378
+  F(k), k=2..: 18 6 4 2 2 2 2 2 
+  best X: 261 360 382 481 503 602 624 723 745 844 866 965 987 1086 1108 1207 1229 1328 
+  best Y: 0 112 
+  non-(C) X: 261 360 382 481 503 602 624 723 745 844 866 965 987 1086 1108 1207 1229 1328 
+  non-(C) Y: 0 112 
+b=11 s=2 e=1 mode=C* U=1331 B=121 nodes=12 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=12 s=2 e=1 mode=W* U=1728 B=144 nodes=1034228 | best 176 = 88 x 2 ratio 0.53385 | best with a non-(C*) pair 48 = 24 x 2 ratio 0.14560
+  F(k), k=2..: 88 44 11 11 11 5 5 5 3 3 3 2 2 2 2 2 2 
+  best X: 144 162 180 198 216 234 252 270 288 306 324 342 360 378 396 414 432 450 468 486 504 522 540 558 
+  best Y: 0 96 
+  non-(C) X: 576 600 624 648 672 696 720 744 768 792 816 840 864 888 912 936 960 984 1008 1032 1056 1080 1104 1128 
+  non-(C) Y: 0 1 
+b=12 s=2 e=1 mode=C* U=1728 B=144 nodes=133624 | best 176 = 88 x 2 ratio 0.53385 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 88 44 11 11 11 5 5 5 3 3 3 2 2 2 2 2 2 
+  best X: 144 162 180 198 216 234 252 270 288 306 324 342 360 378 396 414 432 450 468 486 504 522 540 558 
+  best Y: 0 96 
+  non-(C) X: 
+  non-(C) Y: 
+b=13 s=2 e=1 mode=W* U=2197 B=169 nodes=1309513 | best 54 = 27 x 2 ratio 0.13589 | best with a non-(C*) pair 54 = 27 x 2 ratio 0.13589
+  F(k), k=2..: 27 8 7 4 2 2 2 2 2 2 2 2 2 2 2 2 2 2 
+  best X: 236 288 318 405 457 574 626 743 795 912 964 1081 1133 1250 1302 1419 1471 1588 1640 1757 1809 1851 1926 1978 
+  best Y: 0 36 
+  non-(C) X: 236 288 318 405 457 574 626 743 795 912 964 1081 1133 1250 1302 1419 1471 1588 1640 1757 1809 1851 1926 1978 
+  non-(C) Y: 0 36 
+b=13 s=2 e=1 mode=C* U=2197 B=169 nodes=6 | best 0 = 0 x 0 ratio 0.00000 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 
+  best X: 
+  best Y: 
+  non-(C) X: 
+  non-(C) Y: 
+b=14 s=2 e=1 mode=W* U=2744 B=196 nodes=2255289 | best 184 = 92 x 2 ratio 0.38951 | best with a non-(C*) pair 44 = 22 x 2 ratio 0.09314
+  F(k), k=2..: 92 14 12 4 4 4 2 2 2 2 2 
+  best X: 197 205 253 261 309 317 365 373 421 429 477 485 533 541 589 597 645 653 701 709 757 765 813 821 
+  best Y: 0 98 
+  non-(C) X: 654 668 752 766 850 864 948 962 1046 1060 1144 1158 1242 1256 1280 1340 1354 1438 1452 1804 1966 2490 
+  non-(C) Y: 0 99 
+b=14 s=2 e=1 mode=C* U=2744 B=196 nodes=9815 | best 184 = 92 x 2 ratio 0.38951 | best with a non-(C*) pair 0 = 0 x 0 ratio 0.00000
+  F(k), k=2..: 92 12 12 4 4 4 
+  best X: 197 205 253 261 309 317 365 373 421 429 477 485 533 541 589 597 645 653 701 709 757 765 813 821 
+  best Y: 0 98 
+  non-(C) X: 
+  non-(C) Y: 

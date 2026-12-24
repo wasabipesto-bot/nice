@@ -1,0 +1,88 @@
+W3 b=7: pairs with (W) and not (C): 5; largest K 1 vs U = 7; failures 0; mutant (K < U/b) failures 5
+W3 b=8: pairs with (W) and not (C): 3; largest K 4 vs U = 8; failures 0; mutant (K < U/b) failures 3
+W3 b=9: pairs with (W) and not (C): 3; largest K 3 vs U = 9; failures 0; mutant (K < U/b) failures 3
+W3 b=10: pairs with (W) and not (C): 5; largest K 4 vs U = 10; failures 0; mutant (K < U/b) failures 5
+W3 b=11: pairs with (W) and not (C): 16; largest K 1 vs U = 11; failures 0; mutant (K < U/b) failures 16
+W3 b=12: pairs with (W) and not (C): 105; largest K 108 vs U = 144; failures 0; mutant (K < U/b) failures 69
+W3 b=13: pairs with (W) and not (C): 145; largest K 13 vs U = 169; failures 0; mutant (K < U/b) failures 8
+W3 b=14: pairs with (W) and not (C): 134; largest K 56 vs U = 196; failures 0; mutant (K < U/b) failures 14
+W3 b=15: pairs with (W) and not (C): 189; largest K 135 vs U = 225; failures 0; mutant (K < U/b) failures 79
+W3 b=16: pairs with (W) and not (C): 210; largest K 128 vs U = 256; failures 0; mutant (K < U/b) failures 64
+W3 b=17: pairs with (W) and not (C): 294; largest K 17 vs U = 289; failures 0; mutant (K < U/b) failures 12
+W3 b=18: pairs with (W) and not (C): 232; largest K 243 vs U = 324; failures 0; mutant (K < U/b) failures 147
+W3 b=19: pairs with (W) and not (C): 288; largest K 19 vs U = 361; failures 0; mutant (K < U/b) failures 12
+W3 b=20: pairs with (W) and not (C): 301; largest K 256 vs U = 400; failures 0; mutant (K < U/b) failures 117
+W3 b=21: pairs with (W) and not (C): 376; largest K 189 vs U = 441; failures 0; mutant (K < U/b) failures 209
+W3 b=22: pairs with (W) and not (C): 10025; largest K 5324 vs U = 10648; failures 0; mutant (K < U/b) failures 542
+W3 b=23: pairs with (W) and not (C): 11663; largest K 529 vs U = 12167; failures 0; mutant (K < U/b) failures 504
+W3 b=24: pairs with (W) and not (C): 12699; largest K 12288 vs U = 13824; failures 0; mutant (K < U/b) failures 2394
+W1 b=7: valid x 6, failures 0
+W1 b=8: valid x 7, failures 0
+W1 b=9: valid x 8, failures 0
+W1 b=10: valid x 9, failures 0
+W1 b=11: valid x 10, failures 0
+W1 b=12: valid x 132, failures 0
+W1 b=13: valid x 156, failures 0
+W1 b=14: valid x 182, failures 0
+W1 b=15: valid x 210, failures 0
+W1 b=16: valid x 240, failures 0
+W1 b=17: valid x 272, failures 0
+W1 b=18: valid x 306, failures 0
+W1 b=19: valid x 342, failures 0
+W1 b=20: valid x 380, failures 0
+W1 b=21: valid x 420, failures 0
+W1 b=22: valid x 10164, failures 0
+W1 b=23: valid x 11638, failures 0
+W1 b=24: valid x 13248, failures 0
+W1 b=25: valid x 15000, failures 0
+W1 b=26: valid x 16900, failures 0
+W1 b=27: valid x 18954, failures 0
+W1 b=28: valid x 21168, failures 0
+W1 b=29: valid x 23548, failures 0
+W1 b=30: valid x 26100, failures 0
+W1 b=31: valid x 28830, failures 0
+W1 b=32: valid x 1015808, failures 0
+W1 b=33: valid x 1149984, failures 0
+W1 b=34: valid x 1297032, failures 0
+W1 b=35: valid x 1457750, failures 0
+W1 b=36: valid x 1632960, failures 0
+W1 b=37: valid x 1823508, failures 0
+W1 b=38: valid x 2030264, failures 0
+W1 b=39: valid x 2254122, failures 0
+W1 b=40: valid x 2496000, failures 0
+W0 random pairs at b in [7, 400): 15720, failures 0
+W2 b=7 s=1 e=0: |X_W| = 0 (x 2 suffixes), checked 0 prefixes, failures 0, ratio to b^(s+e/3) 0.00000
+W2 b=8 s=1 e=0: |X_W| = 0 (x 2 suffixes), checked 0 prefixes, failures 0, ratio to b^(s+e/3) 0.00000
+W2 b=9 s=1 e=0: |X_W| = 0 (x 2 suffixes), checked 0 prefixes, failures 0, ratio to b^(s+e/3) 0.00000
+W2 b=10 s=1 e=0: |X_W| = 0 (x 2 suffixes), checked 0 prefixes, failures 0, ratio to b^(s+e/3) 0.00000
+W2 b=11 s=1 e=0: |X_W| = 0 (x 2 suffixes), checked 0 prefixes, failures 0, ratio to b^(s+e/3) 0.00000
+W2 b=12 s=1 e=1: |X_W| = 3 (x 2 suffixes), checked 3 prefixes, failures 0, ratio to b^(s+e/3) 0.21840
+W2 b=13 s=1 e=1: |X_W| = 4 (x 2 suffixes), checked 4 prefixes, failures 0, ratio to b^(s+e/3) 0.26172
+W2 b=14 s=1 e=1: |X_W| = 4 (x 2 suffixes), checked 4 prefixes, failures 0, ratio to b^(s+e/3) 0.23709
+W2 b=15 s=1 e=1: |X_W| = 4 (x 2 suffixes), checked 4 prefixes, failures 0, ratio to b^(s+e/3) 0.21626
+W2 b=16 s=1 e=1: |X_W| = 5 (x 2 suffixes), checked 5 prefixes, failures 0, ratio to b^(s+e/3) 0.24803
+W2 b=17 s=2 e=0: |X_W| = 5 (x 2 suffixes), checked 5 prefixes, failures 0, ratio to b^(s+e/3) 0.03460
+W2 b=18 s=2 e=0: |X_W| = 5 (x 2 suffixes), checked 5 prefixes, failures 0, ratio to b^(s+e/3) 0.03086
+W2 b=19 s=2 e=0: |X_W| = 6 (x 2 suffixes), checked 6 prefixes, failures 0, ratio to b^(s+e/3) 0.03324
+W2 b=20 s=2 e=0: |X_W| = 6 (x 2 suffixes), checked 6 prefixes, failures 0, ratio to b^(s+e/3) 0.03000
+W2 b=21 s=2 e=0: |X_W| = 6 (x 2 suffixes), checked 6 prefixes, failures 0, ratio to b^(s+e/3) 0.02721
+W2 b=22 s=2 e=1: |X_W| = 7 (x 2 suffixes), checked 7 prefixes, failures 0, ratio to b^(s+e/3) 0.01032
+W2 b=23 s=2 e=1: |X_W| = 7 (x 2 suffixes), checked 7 prefixes, failures 0, ratio to b^(s+e/3) 0.00931
+W2 b=24 s=2 e=1: |X_W| = 42 (x 2 suffixes), checked 42 prefixes, failures 0, ratio to b^(s+e/3) 0.05056
+W2 b=25 s=2 e=1: |X_W| = 37 (x 2 suffixes), checked 37 prefixes, failures 0, ratio to b^(s+e/3) 0.04049
+W2 b=26 s=2 e=1: |X_W| = 8 (x 2 suffixes), checked 8 prefixes, failures 0, ratio to b^(s+e/3) 0.00799
+W2 b=27 s=3 e=0: |X_W| = 72 (x 2 suffixes), checked 72 prefixes, failures 0, ratio to b^(s+e/3) 0.00732
+W2 b=28 s=3 e=0: |X_W| = 17 (x 2 suffixes), checked 17 prefixes, failures 0, ratio to b^(s+e/3) 0.00155
+W2 b=29 s=3 e=0: |X_W| = 9 (x 2 suffixes), checked 9 prefixes, failures 0, ratio to b^(s+e/3) 0.00074
+W2 b=30 s=3 e=0: |X_W| = 27 (x 2 suffixes), checked 27 prefixes, failures 0, ratio to b^(s+e/3) 0.00200
+W2 b=31 s=3 e=0: |X_W| = 10 (x 2 suffixes), checked 10 prefixes, failures 0, ratio to b^(s+e/3) 0.00067
+W2 b=32 s=3 e=1: |X_W| = 310 (x 2 suffixes), checked 310 prefixes, failures 0, ratio to b^(s+e/3) 0.00596
+W2 b=33 s=3 e=1: |X_W| = 330 (x 2 suffixes), checked 330 prefixes, failures 0, ratio to b^(s+e/3) 0.00573
+W2 b=34 s=3 e=1: |X_W| = 352 (x 2 suffixes), checked 352 prefixes, failures 0, ratio to b^(s+e/3) 0.00553
+W2 b=35 s=3 e=1: |X_W| = 374 (x 2 suffixes), checked 374 prefixes, failures 0, ratio to b^(s+e/3) 0.00533
+W2 b=36 s=3 e=1: |X_W| = 396 (x 2 suffixes), checked 396 prefixes, failures 0, ratio to b^(s+e/3) 0.00514
+W2 b=37 s=4 e=0: |X_W| = 420 (x 2 suffixes), checked 420 prefixes, failures 0, ratio to b^(s+e/3) 0.00045
+W2 b=38 s=4 e=0: |X_W| = 444 (x 2 suffixes), checked 444 prefixes, failures 0, ratio to b^(s+e/3) 0.00043
+W2 b=39 s=4 e=0: |X_W| = 468 (x 2 suffixes), checked 468 prefixes, failures 0, ratio to b^(s+e/3) 0.00040
+W2 b=40 s=4 e=0: |X_W| = 494 (x 2 suffixes), checked 494 prefixes, failures 0, ratio to b^(s+e/3) 0.00039
+W2 b=41 s=4 e=0: |X_W| = 520 (x 2 suffixes), checked 520 prefixes, failures 0, ratio to b^(s+e/3) 0.00037

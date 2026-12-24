@@ -219,18 +219,206 @@ Each "free" quantity was checked for K1's failure mode, a bound made vacuous or 
 
 ## State and next step (phase 2)
 
-(2026-12-24 18:02 UTC) **Phase 2 running; no verdict yet.**
-- **Tree.** eventeo `~/research/f12s-r13-audit/`, hold file `~/research/keep-up.f12s-r13-audit`.
-- **One checker `.olean`.** It was compiled once in `runs/` (sha256 `7321533894d6…`) and serves the kernel runs and
-  every Mathlib-side module: `runs/` is on `LEAN_PATH`, and no other `R13Chk.olean` is on the path.
-- **Running:**
-  - the 169 kernel-run modules in three batches (launcher PID 137036; marker: file `RUNS_DONE` and a line `ALLDONE`
-    in `runs.marker.log`; expected about 20:00–20:30 UTC);
-  - Mathlib-side phase A (52 modules, PID 137531; marker: line `END … status` in `A.driver.log`).
-- **Done:**
-  - the generated files reproduced byte for byte (`audit19-work/p2/gen/`, `gen.sha256`, `runs-sources.sha256`);
-  - the coverage counted (`cover.out`);
-  - the required modules read;
-  - the second kernel measured on one run theorem (`r6_21_0`: 315 declarations, no errors, 6.0 s, 336 MiB).
-- **Next, when the runs are done:** phase B (37 glue modules, `R13Fin`, `R13F1Field`, two check files, my
-  `AuditR13`), then the second kernel on the closure, then the verdict.
+(2026-12-24 20:24 UTC) **Phase 2 written; the second kernel on the full closure is PENDING.**
+- It runs detached: PID 146036, marker `~/research/f12s-r13-audit/cmp/FULL_DONE`, expected about 22:30 to 23:30
+  UTC.
+- When it ends: record its result line below and, if it passes, drop the word "pending" from the verdict.
+- My hold file stays until then.
+
+**Verdict: VERIFIED WITH RESERVATIONS, pending the second kernel. If the second kernel rejects the closure, the
+verdict becomes NOT VERIFIED.**
+
+What is verified, by Lean's kernel on my rebuild from empty:
+- the stand-alone theorem `F12S.R13.c12_40_R13 : Field40`, i.e. no nice two-run number in base 9·2^i + 1 for
+  21 ≤ i ≤ 57;
+- `Field40` is term-equal to the field `c12_40` of `Remaining11`, and of `Remaining18` in the integrated tree;
+- its axioms are exactly `[propext, Classical.choice, Quot.sound]`.
+
+It is a Lean proof of that one hypothesis from its written proof (nine-bridge with XII5). It is not integrated,
+and it is **not a Lean proof of conjecture 12**: the package stays a Lean check of the assembly from hypotheses.
+
+Reservations:
+- **R1.** `chkT_sound` and `chkU_sound` are proved with a type that is definitionally, but not syntactically, the
+  frozen one (core's `instPowNat` against Mathlib's `NPow.toPow` in `2 ^ i`). The proposition is the same, and
+  every use is kernel-checked. Strictly, the DONE rule's "verbatim type" holds up to instance unfolding only.
+  Repair if wanted: import `Mathlib` (or the sketch's imports) in `R13S4Loops`.
+- **R2.** As in rounds 10 to 12, the proof bodies were read in full only for the modules named in (5); rounds 8, 10,
+  11 and 12 are taken from their audited from-empty trees, not rebuilt.
+- **R3.** The builders' statement "every leg DONE with no changed statement" is true up to R1.
+
+No defect was found: no false or weakened statement, no gap in the certificates' coverage, no failed run.
+
+Evidence in `F12S/audit19-work/p2/`.
+
+## (1) The rebuild from empty
+
+- **Tree.** eventeo `~/research/f12s-r13-audit/` (created 17:54 UTC), hold file
+  `~/research/keep-up.f12s-r13-audit`, toolchain `leanprover/lean4:v4.36.0`.
+  - Nothing of the builders' or the director's compiled files is used.
+  - No `R13*` file exists in any `LEAN_PATH` directory except my `runs/` and `build/`.
+  - The earlier rounds come from their audited from-empty trees, in this order: the round-8 leanpath (Mathlib and
+    the conjectures' author's package), then `f12s-r8-audit/build`, `f12s-r10-audit/build`,
+    `f12s-r11-audit/build`, `f12s-r12-audit/build`.
+- **One checker `.olean` throughout.** The frozen `R13Chk.lean` (sha256 `4ec31ab3…`) was compiled ONCE, at 17:57:36
+  UTC, by the runner in `runs/`. That file (sha256 `7321533894d6…`) is the only `R13Chk.olean` on every path; the
+  kernel runs and every Mathlib-side module import it.
+- **Sources.**
+  - The 92 files of ivory `F12S/r13-work/src/` are equal by sha256 on ivory, in my tree and in the shared
+    `~/research/f12s-r6/src/` (92 of 92).
+  - The frozen `R13Defs.lean` is not among the 92; I took it from the sketch (`ac8f0c60…`).
+  - My driver checked each file's hash immediately before compiling it.
+- **The kernel runs.** 169 modules in three detached batches (`kbatch.sh`/`krun2.sh`, the designer's runner with its
+  2,000 MB cap), 17:57:42 to 19:55:37 UTC. My own parse of `runs/krun.log`:
+  - **170 `END` lines** (the checker and the 169 run modules, each exactly once);
+  - **every one `exit 0`**, none `KILLED`, no `SKIP`;
+  - three `BATCH_DONE` lines;
+  - 169 run `.olean` files;
+  - run time 20,856 s in all; the longest `R13Run3_57`, 248.0 s; the highest peak 1,372 MB.
+- **The `ALLDONE` line.** Its fields are: the time; "ends 170", the count of `END` lines; and "exit0
+  runs/krun.log:0". That last field is a defect of my launcher: the escaped quotes in its `grep -c` split the
+  pattern, so grep counted over two "files" and printed a per-file count. It carries no information. The parse
+  above replaces it.
+- **Mathlib-side modules**, one at a time under `~/research/pr-lean.lock`, as `compile.sh` does them:
+  - Phase A, 52 modules (R13Defs, the 26 leg modules, 25 check files), 18:00:23–18:06:57 UTC: all exit 0, 391.2 s;
+    the heaviest `R13A6Odd` (40.6 s); peaks to 6,653 MB.
+  - Phase B, 42 modules (37 glue, `R13Fin`, `R13F1Field`, `R13CheckS6`, `R13Check`, my `AuditR13`), 20:12:01–20:16:51 UTC: all exit 0, 282.5 s; the heaviest `R13Glue_21` (17.0 s); peaks to 6,739 MB.
+  - My `AuditR13b` (in the integration tree) and `AuditR13c`: exit 0.
+  - No log of a round-13 module contains "error" or "declaration uses `sorry`". Only `AuditR13` has `sorry`:
+    its 40 deliberate restatements in `F12S.R13.Aud`, used only for comparison.
+  - The tables: `modtable-AR.md` (runs and phase A) and `modtable-B.md`.
+  - The first launch of phase A failed in 0 s for lack of a `lean-toolchain` file in my folder; it was restarted
+    after adding the file. Its log is kept as `A.run.failed-no-toolchain.log`.
+
+## (2) The generated files
+
+- **Regenerated.** `mkruns.py gen13.out R13Chk.lean gen R13S5Fin` (the design's generator and inputs, hashes in
+  `gen-inputs.sha256`) wrote 211 files: 169 run modules, 37 glue modules, `R13Fin`, `R13Chk`, `exc.lean.txt`,
+  `runs.txt`, `order.txt`.
+- **Byte for byte:**
+  - all 211 equal builder 4's `~/research/f12s-r13-b4/gen/`;
+  - the 169 run sources and `R13Chk.lean` equal `~/research/design13/runs2/` (the batches' sources);
+  - the 37 glue modules and `R13Fin` equal ivory's `r13-work/src/`;
+  - the regenerated checker equals the frozen sketch file.
+- **Run sources.** 169 files, 314,676 bytes in all. They and their sha256 list (`runs-sources.sha256`) are in
+  `F12S/audit19-work/p2/gen/`, a source of record for the integration leg. `gen.sha256` hashes all 211.
+
+## (3) The statements
+
+- **Expr level** (my `AuditR13.lean`, generated by `gen_aud13.py`; it imports `F12S.Remaining11` and `R13Check`;
+  the 40 theorems of `R13Layer` and `R13Final` are restated verbatim in `F12S.R13.Aud`):
+  - **37 of 40** (among them `fin13`) are alpha-equal and strictly equal, with equal universe parameters.
+  - **`nest_sum`** is alpha-equal, not strictly equal: a binder name only; its universe parameters are `[u_1]` on
+    both sides.
+  - **`chkT_sound` and `chkU_sound` are NOT alpha-equal** (reservation R1). My `AuditR13c` finds the first
+    difference: in `9 * 2 ^ i` the sketch's power is `NPow.toPow` (Mathlib's monoid power, since `R13Layer` imports
+    Mathlib), and the compiled one is core's `instPowNat`. `R13S4Loops` imports only `Mathlib.Data.Nat.Notation`.
+  - Both pairs are definitionally equal: `isDefEq` true at full transparency. Every use of the two theorems (S5, the
+    glue) is kernel-checked, and the builders' `example` in `R13Check` closes the sketch's type with them by
+    definitional unfolding.
+  - So the proposition proved is the frozen one, but the type is not the frozen Expr token for token, as the DONE
+    rule of Part 7 asked.
+- **Text level** (`txtcmp.out`).
+  - 39 of 40 statements are identical.
+  - `fin13` in the generated `R13Fin` writes `F12S.R12.Row39`, `F12S.R12.Zrow` with the namespace spelled out; the
+    Expr comparison decides it (above).
+  - No primed name. Every repeated name (`a1_0` …, `fin`) is in the per-exponent namespaces `F12S.R13.G<i>` of the
+    glue.
+- **The field.** In my tree the body of `Remaining11.c12_40` is closed and alpha- and strictly equal to the value
+  of `Field40`. The type of `c12_40_R13` is the constant `Field40`. `example (R : Remaining11) : Field40 :=
+  R.c12_40` elaborates.
+  - In the integrated tree (`f12s-int12-audit`; my `AuditR13b`, compiled there): the body of `Remaining18.c12_40`
+    is closed and alpha- and strictly equal to the body of `Remaining11.c12_40` and to the frozen text of
+    `Field40`.
+  - So `Field40` is the field of `Remaining18`.
+- **Axioms** (`#print axioms`, my build, all 40):
+  - `c12_40_R13`, `fin13` and 34 others: exactly `[propext, Classical.choice, Quot.sound]`;
+  - `chkT_sound`, `chkJ_sound`, `chkU_sound`: `[propext, Quot.sound]`, a subset;
+  - no `sorryAx`.
+- **Greps** of the 92 sources:
+  - for `sorry`, `admit`, `axiom`, `native_decide`, `opaque`, `implemented_by`, `extern`, `unsafe`, `csimp`,
+    `partial`, `ofReduceBool`, `trustCompiler`, `decreasing_by`, `set_option`: no hit (`#print axioms` lines
+    excluded);
+  - no import of `R13Layer`, `R13Final`, `R13Skel` or `R13DevT`;
+  - no namespace `F12S.R13D`.
+- **The builders' points.**
+  - `hR0` (A6a), `ha` (`sub_r`) and `hh1` (`inv_even`) are frozen hypotheses that the proofs do not need. The
+    proved statements are still exactly the frozen types (above), so nothing is weakened. A6a's `have _hR0' := hR0`
+    only silences the linter.
+  - A1's squared margin: the builder's 3.48·10⁻⁵ is my phase-1 value (3.486·10⁻⁵ at k = 13). `a1_num1` proves it in
+    exact rationals at T₀ = .04439·9·2^21, and `a1_mono` gives the decrease on [2^k, T].
+  - `R13A3Nest` imports `Mathlib.Basic.Real.Basic`. That module exists in the pinned Mathlib build (beside
+    `Mathlib.Data.Real.Basic`), and the module compiled with an empty log. Harmless.
+
+## (4) Coverage of the certificates
+
+By my own count from the 169 run sources and the 37 glue modules (`cover.py`, `cover.out`), not from the generator:
+- 4,228 kernel theorems, each `R13K.chkJ i h n j₀ = true` or `R13K.chkU i n u₀ = true` proved by `decide +kernel`;
+- for every i = 21 … 57 the blocks of the rows h = 1, 3 cover exactly the grid indices 1 … 17, and those of row
+  h = 2 exactly 1 … 143, with no gap and no overlap;
+- for every i = 21 … 26 the blocks of NB (6) cover exactly u = 0 … 210165; none exists for i ≥ 27;
+- every one of the 4,228 theorems is used by the glue of its exponent, and the glue names no other.
+
+The ranges are also not taken on trust: `fin_of_runs` demands exactly these ranges (hypotheses `h1`, `h2`, `h3`,
+`h6`), and `fin13`'s type, checked at Expr level, quantifies over every i from 21 to 57. A hole would not
+type-check.
+
+The 5,435,148 ends were not recounted. Every digit that `chkCT` enumerates is decided by the kernel, and
+`chkCT_sound` proves the enumeration complete.
+
+## (5) Reading
+
+**Read in full:**
+- `R13M1Kernel`, `R13M3Count`, `R13M4Mass`, `R13M5Sub`, `R13M5Cert`;
+- `R13R2Three`, `R13R3Two`;
+- `R13S1Lab`, `R13S2Ends`, `R13S3Chk`, `R13S5Fin`;
+- `R13F1Field`: its four proofs are the sketch's verbatim (`diff`).
+
+The arguments are the ones phase 1 derived:
+- M2 through `x1_kernel_eq`, with at most one close period, and the non-summable case where the tsum is 0;
+- M3 by classes modulo k/g;
+- M4 by expanding the square, with `m4_close`;
+- M5a by |P||Q| ≤ (|P|² + |Q|²)/2;
+- M5 with `median_struct`'s one pair (S, v), the folding and a reindexing to z = ±h/n;
+- R2 by three in-block remainders and the nonzero integer 9(u₀ − 2u₁ + u₂), with 3 ∤ (m+1)Z2^j;
+- R3 by two remainders and the odd O;
+- S1 by `cube_eq`/`square_eq`;
+- S2 by the window ranges and `cinj`;
+- S3 by the 2-part, the checked root and `cube_root_unique`;
+- S5 row by row.
+
+**What is not done:**
+- Nothing is proved from contradictory hypotheses. The `exfalso` branches in M3 are the impossible classes e = ±1
+  for g ≠ 1, and the `absurd`s in S2 are `false = true` at fuel 0.
+- No frozen hypothesis is discharged dishonestly by a caller. In `claim13`, the scalar conditions are proved from
+  `c4_T`, `a4_dvd` and the table, and the `R13Skel` body is filled.
+
+**By sample:** `R13A1U` (head and the two numeric lemmas), `R13A4Claim` (whole). The rest (A1b/c, A2, A3, A5, A6,
+A6a, A7, R1, N1, N2, S0, S3a, S4, the 37 glue modules, `R13Fin`, the check files) is covered by compile and Expr
+checks only.
+
+## (6) Second kernel
+
+- **One run theorem.** `r6_21_0` (one block of 500 values of u) with its closure: export 13,789 lines; nanoda
+  (1 thread, cap 3 GB): "Checked 315 declarations with no errors", 6.0 s, 336 MiB.
+- **The closure of `c12_40_R13`: PENDING.** Started detached at 20:23:29 UTC (`cmpfull.sh`, PID 146036): the export
+  of `R13F1Field`'s closure under the lock, then nanoda (3 threads, permitted axioms exactly the three, Nat and String
+  extensions, `ulimit -v` 9 GB, timeout 4.5 h).
+  - Marker: `~/research/f12s-r13-audit/cmp/FULL_DONE`; the result is in `cmp/full.log` and `cmp/full.nanoda.log`.
+  - Expected about 22:30 to 23:30 UTC (the runs are about 21,000 s of single-thread kernel work, at the rate
+    measured on `r6_21_0`); at the latest about 01:00 UTC.
+
+## (7) Not covered, slips
+
+**Not covered:**
+- the second kernel on the full closure (pending);
+- line-by-line reading of the sampled modules;
+- the ends count;
+- rebuilding rounds 8 to 12, Mathlib and the author's package (trusted pinned builds).
+
+**Slips:**
+- The `ALLDONE` field (1).
+- The failed first launch of phase A (missing `lean-toolchain`).
+- Five looks at phase B's log in about three minutes (20:13–20:15 UTC), which is polling; and two planning looks
+  at 18:01 and 18:02 UTC.
+- Nothing was written under `/tmp`, nothing was pushed, and no file of the builders, of `f12s-r6`, of `design13`
+  or of `f12s-int12-audit` was changed: `AuditR13b`'s output went to my own `build/`.

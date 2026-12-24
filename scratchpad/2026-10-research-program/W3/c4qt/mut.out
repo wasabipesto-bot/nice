@@ -1,0 +1,10 @@
+mutant noL
+b=14 s=1 e=1 primes={2: 1, 7: 1}: pairs=2548 cong=22 with-(L)=0 mismatches=6 first=(32, 7, True, False) (S)&(L) both=0
+mutant k+1
+b=14 s=1 e=1 primes={2: 1, 7: 1}: pairs=2548 cong=22 with-(L)=1 mismatches=5 first=(32, 7, True, False) (S)&(L) both=0
+mutant k-1
+b=14 s=1 e=1 primes={2: 1, 7: 1}: pairs=2548 cong=22 with-(L)=6 mismatches=14 first=(16, 7, False, True) (S)&(L) both=0
+mutant not
+b=9 s=1 e=0 primes={3: 2}: pairs=72 cong=12 with-(L)=0 mismatches=4 first=(3, 3, True, False) (S)&(L) both=0
+b=12 s=1 e=1 primes={2: 2, 3: 1}: pairs=1584 cong=34 with-(L)=0 mismatches=7 first=(18, 8, True, False) (S)&(L) both=0
+b=15 s=1 e=1 primes={3: 1, 5: 1}: pairs=3150 cong=22 with-(L)=0 mismatches=6 first=(45, 5, True, False) (S)&(L) both=0

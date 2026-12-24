@@ -1,0 +1,4 @@
+theorem r6_21_0 : Eq (R13K.chkU (OfNat.ofNat 21) (OfNat.ofNat 500) (OfNat.ofNat 0)) Bool.true := _
+
+Checked 315 declarations with no errors
+MEASURE wall_s=6.0 peak_rss_MiB=336 user_s=5.9 sys_s=0.1 exit=0
