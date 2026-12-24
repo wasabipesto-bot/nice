@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-24 04:10 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-24 04:21 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -15,7 +15,7 @@ Updated 2026-12-24 04:10 UTC. To work on an item of section 2 or 3, first open a
   are closed). The prime run 10⁶ < b − 1 < 6,880,923 on a second machine agrees with the cluster run base by base at all
   390,565 bases. A second program with no code in common (C12.81, `PUSH24/XII6/run2/`) re-ran a 1 % sample of 121,712
   bases and agrees at every one; it is not a second full run. Program: `PUSH24/XII6/bridge.c`.
-- **(c) Conjecture 1.** The base-32 count (C1.1, 2026-12-16: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
+- **(c) Conjecture 1.** *Update 2026-12-24:* obtained elsewhere on 2026-12-23/24 for bases 2^k, 4 ∤ k (Z12.1: an outside Lean proof of conjecture 1 and, from it, the refutation of conjecture 2 as posed; accepted by the conjectures' author; not yet read or audited here); what remains of this item is being worked out (`Z12/`). The base-32 count (C1.1, 2026-12-16: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at
   the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) is open.
 - **(d) Conjecture 12: settled on the record (2026-12-19)** (C12.72: the only nice two-run root in any base is 69 in
   base 10; a written proof with computed parts for every base with b − 1 > 16,000,000 and an exact computation for
@@ -274,7 +274,7 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   degree, which lies between 0.312 and 0.747 by proof and about 0.19–0.22 at b = 30, 40 by floating-point LP (an extrapolation
   suggests about 0.33, not evidence of the constant), and the whole question with the real constraints (leading digits, digit
   sum, two words, block laws)"; Lean for MB.1 and MB.2 (`MB/`, `W2/P12-MOMENT.md`).
-- **(P13) Existence of a nice number past conjecture 3.** *Target:* a nice number in every large admissible prime-power
+- **(P13) Existence of a nice number past conjecture 3.** *Update 2026-12-24:* obtained elsewhere on 2026-12-23/24 for bases 2^k, 4 ∤ k (Z12.1: an outside Lean proof of conjecture 1 and, from it, the refutation of conjecture 2 as posed; accepted by the conjectures' author; not yet read or audited here); what remains of this item is being worked out (`Z12/`). *Target:* a nice number in every large admissible prime-power
   base, at the model rate. *Checked (one prover, one independent referee; EX.3):* a conditional theorem: if H1 below
   holds, then for every sufficiently large admissible prime power b, #nice ≥ (1 − o(1))·(b − 1)·b!/b^b·|A_b|, the uniform
   model's count. It also uses the permutation phase lemma (two independent readers, EX.2) and written statements of the
@@ -369,7 +369,7 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   coefficients, cannot pass windows of L/6 (proved); route (3), the occupancy large deviation in the projected core, stops
   unless SC(J) (both parts) is proved; the projection step is not the obstruction (proved); where the route stops is a
   judgement for centred memberships (`W2/P14-COVERAGE.md`).
-- **(P15) The exterior with repeated labels (conjecture 1 beyond H1): done conditionally.** *Proved (C1.4, C1.5; written, not
+- **(P15) The exterior with repeated labels (conjecture 1 beyond H1): done conditionally.** *Update 2026-12-24:* obtained elsewhere on 2026-12-23/24 for bases 2^k, 4 ∤ k (Z12.1: an outside Lean proof of conjecture 1 and, from it, the refutation of conjecture 2 as posed; accepted by the conjectures' author; not yet read or audited here); what remains of this item is being worked out (`Z12/`). *Proved (C1.4, C1.5; written, not
   in Lean), the second referee's sentences:* "Assuming the open estimate H1, a lemma H2 of this program, and statements of the
   outside paper on conjecture 3 (zeolite311/Nice3-proof @ 389b0ab, Sections 2–8 and 10, used within their stated scope, each
   read line by line once by this program, not machine-checked), the paper's own transfer argument, run with the counts of one
@@ -403,7 +403,7 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   4: `LEANC/digitsum-exact/`, `PUSH24/T/digitsum-low/`). Lean for the central limit theorem for the number of
   distinct digits (`PUSH24/CLT/`, written proof, checked twice). Its rate b^(−1/4) up to logarithms is proved (contributed, CLT.2). Open: the optimal rate, a local limit theorem, Lean
   for either central limit theorem.
-- **(g) Conjectures 1, 2 and 4** are open; by judgment these three stand behind one obstruction, exact single-label
+- **(g) Conjectures 1, 2 and 4.** *Update 2026-12-24:* obtained elsewhere on 2026-12-23/24 for bases 2^k, 4 ∤ k (Z12.1: an outside Lean proof of conjecture 1 and, from it, the refutation of conjecture 2 as posed; accepted by the conjectures' author; not yet read or audited here); what remains of this item is being worked out (`Z12/`). Conjecture 4 stays open. Before it: conjectures 1, 2 and 4 were open; by judgment these three stand behind one obstruction, exact single-label
   resolution on the middle digits (`AGENDA/AGENDA-2026-12-21.md` §§0–1, the map). Conjecture 3 is proved in Lean elsewhere
   for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; audited here) and in writing for admissible prime powers. Read `DEAD-ENDS.md` §1 first. What is wanted are statements about actual roots or actual lists: results about
   methods in a model, and conditional ones, map the obstruction well enough already.

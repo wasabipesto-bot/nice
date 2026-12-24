@@ -7,6 +7,20 @@ hypotheses. **It is not a Lean proof of conjecture 12**, and no milestone of thi
 
 (Kept current; the newest entry is first. Clock times are from `date -u` in the call that wrote them.)
 
+- 2026-12-24 04:17 UTC: read also XII14 §§0–4 and §6 (Lemma W, Corollary W, Proposition E, Corollary 8), XII8 §§0–4 (Lemmas
+  1–5, Theorem 2), XII2 Lemma 5 and the head and assembly of XII2/PROOF2 (Theorem M2), the Lean of round 8 track S
+  (`R8SDefs`: `CrossWin`, `cubeCoef`, `Fmid`; `R8SMiddle`: `mid_cube_digit`, `middle_runs`), of round 10
+  (`R10Layer`, `R10Four`, `R10Amend1`, the internals of `R10X1Cert`, `R10X3Gauss`, `R10Z1Lem5`) and the package's
+  `Defs`, `Address`, `Windows`, `Labels`, `Next/C0`. **Plan fixed (27 frozen statements, about 30 legs):**
+  layer additions (cross certificate, general Gauss lemma, the X₇ segment, cross windows, Lemma 5 with the
+  valuation, the weight table, the counting lemma modulo 2P with the perturbed weight, the overlap bound, the arc
+  hit), then odd digits (three statements), even ends (inequality (7), the generic relation, the reflection, the
+  list, Lemma W), the middle inequality, the algebra of §2.3, the count for the rows (2, 6) and (2, 2), the two
+  special digits, and the assembly. The citation of XII14 Corollary 8(b) is replaced by the text's own parity
+  argument (decision D-1), Corollary 8(a) is re-derived from Lemma W and the round's end relation (decision D-2),
+  and the count row (3, 1) is dropped because the text's own shortcut closes alternative 1 (decision D-3).
+  **Next step:** write `sketch/round11/R11Defs.lean`, `R11Layer.lean`, `R11Eight.lean`, `R11Probe.lean`; compile
+  on eventeo; then the tests (`design11-work/`), the consumer check, Parts 1–5 and the builders' brief.
 - 2026-12-24 04:04 UTC: BOTH TEXTS READ IN FULL (eight-bridge = EB, cofactor-eight = E8), plus eight-24 (T24) §§1–3, which EB
   cites for its counting lemma and square coordinates. **First finding: the round is much larger than the
   director's 20 legs.** EB is a statement about PAIRS and cites, beyond the round-10 layer: (i) XII14 Corollary

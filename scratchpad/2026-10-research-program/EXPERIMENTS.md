@@ -5,6 +5,39 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z12.1 Conjectures 1 and 2 settled elsewhere: an outside Lean proof of conjecture 1 and, from it, the refutation of conjecture 2 as posed; accepted by the conjectures' author; NOT YET READ OR AUDITED HERE (outside work; 2026-12-23 submission, accepted by 2026-12-24 about 04:11 UTC; recorded 2026-12-24 04:21 UTC; sources: the conjectures' author's repository `danstoyell/nice_numbers_research` at commit `df752abec56968393ce0c07ad56ade17a4b13774`: `conjectures/README.md`, `conjectures/submissions/1-perfperfperf/README.md`, `conjectures/submissions/1-perfperfperf/corollaries/README.md`)
+
+- **This is not our result.** On 2026-12-23 the user perfperfperf submitted a Lean 4 package claiming conjecture 1:
+  `Niceness.conjecture_one : Niceness.conj1`, with no hypotheses, against the author's statement files (494 modules, 39,088 lines
+  of Lean in the archive, plus 39 modules regenerated from the outside proof of conjecture 3, `zeolite311/Nice3-proof` at
+  `389b0ab`), and an argument against conjecture 2. "The package says it was developed with AI assistance."
+- **Accepted by the conjectures' author** (about 04:11 UTC on 2026-12-24, his commit `df752ab`). By his submission page he built and
+  kernel-checked the package: `lake build Audit` succeeds, `Exact.lean` reports only `propext`, `Classical.choice` and
+  `Quot.sound`, the submitter's replay accepts all 494 modules, and Lean's standard `leanchecker` accepts each of the 494 modules
+  separately. He compiled two files of his own on top (`corollaries/`): `not_conj2 : ¬ Niceness.conj2`, `nice_numbers_unbounded`,
+  `exists_other_nice`, `every_large_base` (axioms `propext`, `Classical.choice`, `Quot.sound` only; `leanchecker --fresh`
+  accepted).
+- **What it proves, in the author's words:** "The proof does not compare Q₀ and Q₁ directly. It compares each with the random-digit
+  main term M = |A_b|·(b−1)·b!/b^b. `Joint.finite_bounds` in `FiniteBound.lean` gives 11·M ≤ 25·Q₀, and `Joint.observed_ordinary`
+  identifies Q₀ with the number of nice numbers in base b. So it also shows that every sufficiently large base 2^k with k ≥ 3 and
+  4 ∤ k has a nice number. That makes 69 not the only nice number, and there are infinitely many. The threshold is not explicit,
+  and no second nice number is exhibited." On conjecture 2: the corollaries give "#nice ≥ b^{2L/3} in arbitrarily large bases",
+  and "Conjecture 2 fails because a program that lists the nice numbers spends at least one step per number
+  (`niceList_length_le_cost`), and there are more of them than conj2's cost allows."
+- **Our own state:** nothing of it is read or audited here yet. An audit of the Lean package (in the manner of
+  `Z3/AUDIT-LEAN.md`), a reading of its mathematics and an account of its consequences for our record are under way (`Z12/`, not
+  published); nothing of them is recorded yet.
+- **How it meets our record:** its consequences are exactly those our conditional existence theorem (EX.3) drew from its open
+  hypothesis H1: existence at the model rate, the lower half of conjecture 1 (C1.3 to C1.5), and the refutation of the pinned
+  conjecture 2 by counting (C2.3, where the argument is stated conditionally). Our record had H1 open, its routes closed one by one
+  (EX.5 to EX.17), and no unconditional lower bound on the number of nice numbers. **Whether the outside proof proves H1 or goes
+  around it is not known here yet.**
+- **Existence:** the existence of nice numbers in large bases is thereby established elsewhere (in Lean, for bases 2^k with k ≥ 3
+  and 4 ∤ k, no explicit threshold): "69 is not the only nice number" (the author). No second nice number is known explicitly. Our
+  searches at reachable bases are unaffected.
+- **Among the twelve after this:** open, conjecture 4 only; conjecture 12 as before (settled in writing and by computation on our
+  record; its Lean package is a check of the assembly, not a Lean proof).
+
 ## BX.10 No further congruence for every admissible base from 101 to 809 (Part B): certificates for all root classes, verified by an independent program in exact mode; with it problem P6 has nothing open from base 12 on (ours; computed; the certificates verified by the referee's own program; the range from 7,022 rests on a written proof refereed once, not in Lean) (2026-12-23 runs 17:57–23:44 UTC; verification 2026-12-24 00:43–03:58 UTC, written after 04:05 UTC; the report `W2/P6-TEMPLATES.md` §§7c, 7c′ (status wording updated 04:08–04:09 UTC after the verification, line 3 of the file); the referee `W2/REFEREE-P6B-AB.md`, section "Part B: verification"; certificates `W2/p6b/cert_101_809_a.txt` (sha256 5088c8c8babb2a356cfcc26908b9b074e1f8595c604d6e956cec7dca21e76756), `cert_101_809_b.txt` (sha256 ad3c85cad406cf996e2a339b497f2ba4dbbc10544a20abf8e97018731926d0c0), `nocert_fix_1.txt` (sha256 048074c661684e6cc63a1b5a424ab19df3402cba6fa9c0443dc259e54b4d6ec0), their summaries, the program `W2/p6b/partb.py`; the referee's verifier `W2/p6b-ref/ab/verify_b.py` with `detp.c`, logs `verB_101_704.log.cut1`, `verB_705_809.log.cut1`, `verB2_g1.log` … `verB2_g4.log`, `rerun_done_cut1.txt`, `split_b.py`, `tally_b.py`, `tally_b_out.txt`, `RUNNING.md`)
 
 - **The referee's verdict:** "Every root class of every admissible base 101 ≤ b ≤ 809 is certified, and P6(b, C) holds there":

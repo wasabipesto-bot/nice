@@ -1,0 +1,35 @@
+b=10 q=5 K=5
+  tests: {'P': 29, 'unit': 15, 'C': 1, 'S_exceptional_level': 1, 'S_exceptional_with_zero_groups': 1, 'A': 1}
+  failures: {}
+  Lemma P: max N/bound = 0.8333
+  k= 1 T_k=6 T_k/(T_1 P_k)=1.00000 max even N_k(r0)/P_k=1.00000 max unit=1.00000
+  k= 2 T_k=36 T_k/(T_1 P_k)=0.75000 max even N_k(r0)/P_k=0.75000 max unit=1.00000
+  k= 3 T_k=126 T_k/(T_1 P_k)=0.43750 max even N_k(r0)/P_k=0.50000 max unit=0.52083
+  k= 4 T_k=147 T_k/(T_1 P_k)=0.12760 max even N_k(r0)/P_k=0.16667 max unit=0.19271
+  k= 5 T_k=22 T_k/(T_1 P_k)=0.00955 max even N_k(r0)/P_k=0.02083 max unit=0.01302
+b=14 q=7 K=7
+  tests: {'P': 132, 'unit': 35, 'C': 18, 'S': 3, 'S_exceptional_level': 12, 'S_exceptional_with_zero_groups': 8, 'A': 15, 'LB': 12}
+  failures: {}
+  Lemma P: max N/bound = 0.8750
+  k= 1 T_k=10 T_k/(T_1 P_k)=1.00000 max even N_k(r0)/P_k=1.00000 max unit=1.00000
+  k= 2 T_k=97 T_k/(T_1 P_k)=0.80833 max even N_k(r0)/P_k=1.16667 max unit=1.00000
+  k= 3 T_k=628 T_k/(T_1 P_k)=0.52333 max even N_k(r0)/P_k=0.83333 max unit=0.60833
+  k= 4 T_k=2546 T_k/(T_1 P_k)=0.26521 max even N_k(r0)/P_k=0.41667 max unit=0.30000
+  k= 5 T_k=5412 T_k/(T_1 P_k)=0.09396 max even N_k(r0)/P_k=0.14514 max unit=0.11163
+  k= 6 T_k=4738 T_k/(T_1 P_k)=0.02056 max even N_k(r0)/P_k=0.03090 max unit=0.02396
+  k= 7 T_k=675 T_k/(T_1 P_k)=0.00146 max even N_k(r0)/P_k=0.00313 max unit=0.00184
+b=22 q=11 K=11
+  tests: {'P': 594, 'unit': 99, 'C': 144, 'S_exceptional_level': 42, 'S_exceptional_with_zero_groups': 25, 'S': 21, 'A': 63, 'LB': 56}
+  failures: {}
+  Lemma P: max N/bound = 0.9167
+  k= 1 T_k=18 T_k/(T_1 P_k)=1.00000 max even N_k(r0)/P_k=1.00000 max unit=1.00000
+  k= 2 T_k=302 T_k/(T_1 P_k)=0.83889 max even N_k(r0)/P_k=1.00000 max unit=1.00000
+  k= 3 T_k=4171 T_k/(T_1 P_k)=0.64367 max even N_k(r0)/P_k=0.75556 max unit=0.76111
+  k= 4 T_k=45337 T_k/(T_1 P_k)=0.43728 max even N_k(r0)/P_k=0.50347 max unit=0.51458
+  k= 5 T_k=375321 T_k/(T_1 P_k)=0.25857 max even N_k(r0)/P_k=0.29653 max unit=0.30241
+  k= 6 T_k=2253272 T_k/(T_1 P_k)=0.12936 max even N_k(r0)/P_k=0.14855 max unit=0.15100
+  k= 7 T_k=9218785 T_k/(T_1 P_k)=0.05293 max even N_k(r0)/P_k=0.06077 max unit=0.06165
+  k= 8 T_k=23473281 T_k/(T_1 P_k)=0.01685 max even N_k(r0)/P_k=0.01936 max unit=0.01961
+  k= 9 T_k=32018948 T_k/(T_1 P_k)=0.00383 max even N_k(r0)/P_k=0.00440 max unit=0.00446
+  k=10 T_k=17471236 T_k/(T_1 P_k)=0.00052 max even N_k(r0)/P_k=0.00060 max unit=0.00061
+  k=11 T_k=1588161 T_k/(T_1 P_k)=0.00002 max even N_k(r0)/P_k=0.00003 max unit=0.00003

@@ -68,9 +68,10 @@ number of distinct values among the base-b digits of n² and n³.
 
 - **Problem.** Dan Stoyell's twelve "niceness conjectures" (late 2026): `conjectures/README.md` and
   `conjectures/lean/` of [his repository](https://github.com/danstoyell/nice_numbers_research). When we last read
-  his page (2026-12-23, his commit `0fdccc5`) it listed 3, 5, 6 (both forms), 7, 8, 9, 10, 11 as settled (3, 7 and 11
+  his page (2026-12-24, his commit `df752ab`) it listed 1, 2 (disproved as posed), 3, 5, 6 (both forms), 7, 8, 9, 10, 11
+  as settled (1 and 2 by perfperfperf, in Lean, accepted by him and not yet read or audited here, Z12.1; 3, 7 and 11
   proved by zeolite311; the Lean proof of 3 was rebuilt and audited here, `Z3/AUDIT-LEAN.md`) and 12 as claimed
-  settled by us and open there. 1, 2 and 4 are open.
+  settled by us and open there. 4 is open.
 - **Checked.** Lean: each theorem's type is his definition `Niceness.conj…`, imported unchanged at commit
   `7eb2feab`; each package rebuilt and audited by an AI agent that did not write it. So a person needs to read
   his files, not ours (`Statements.lean`, 270 lines; `Basic.lean`, 122; `Machine.lean`, 120, for the RAM model);
