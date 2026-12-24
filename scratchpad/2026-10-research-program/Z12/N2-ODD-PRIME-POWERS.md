@@ -20,7 +20,8 @@ statement of the outside Lean package or of the outside paper, read by me, not c
   `IntegralSparse`, `Dual`, `UpperSlopeDelta`, `MiddleBand`, `UpperComplete`, `PermBands`, `ManyAddresses`,
   `MixConstants`, `MiddlePositions`; of the regenerated layer parts of `LowArithmetic`, `LowFourier`, `LowBand`,
   `Tariff`, `AuxSlopes`, `AuxDense`, `AuxSelection`, `AuxDistribution`, `AuxVertical`.
-- Next step: write §2 (the replacement lemmas, each with its proof), then read the outside paper's sections for §3,
+- 2026-12-24 05:26 UTC (`date -u`): §2.1 to §2.5 written (family, bands, sieve, denominators, alphabet).
+- Next step: write §2.6 to §2.10 (low initialisation, prime-power scales, roots of 2ux+3vx², net, sizes), then §3,
   then §4 (the result: the exact list of what is missing).
 - Nothing of mine runs anywhere. No PID recorded. The M4 and eventeo were not used.
 
@@ -144,3 +145,165 @@ statement, the declarations of `AuxDistribution`, `AuxIteration`, `AuxLinearWord
 | c5 number of divisors | τ(2^e) = e + 1 (`block_divisors`, `dyadic_divisors`) | `LowMix`, `LowFourier` | τ(p^e) = e + 1 for every prime p: unchanged |
 | c6 admissibility mod 5 | 5 ∤ 2^k; the residue of 2^k mod 5 from k mod 4 | `AuxNice3`, `AuxLegalDense` | §2.1, §2.2 [P]: a fourth band for p = 5 |
 
+
+## 2. The odd-p replacements, each as a lemma with a proof
+
+Notation. e(t) = exp(2πit). For an integer b ≥ 2: len(m) is the number of base-b digits of m; L = ⌊(b + 3)/5⌋
+(`rootLen b`); I_b = {n : len(n²) + len(n³) = b}; A_b = {n ∈ I_b : n² + n³ ≡ b(b − 1)/2 (mod b − 1)} (`A b`);
+M(b) = |A_b|·(b − 1)·b!/b^b (`mainTerm b`). v_p is the p-adic valuation. All lemmas of this section are **[P]**:
+proved here in full, elementary, for a referee; none depends on the package. What each one replaces is [L].
+
+### 2.1 The family 𝒪 (which odd prime powers are admissible; p = 3 and p = 5)
+
+`Admissible b` is: b mod 5 ≠ 1 and b mod 4 ≠ 3 (`NicenessConjectures/Basic.lean` [L]).
+
+**Lemma 2.1 [P].** Let p be an odd prime, a ≥ 1, b = p^a.
+(i) b mod 4 ≠ 3 if and only if p ≡ 1 (mod 4) or a is even. In that case b ≡ 1 (mod 4).
+(ii) b mod 5 ≠ 1 if and only if p = 5, or p ≡ 4 (mod 5) and a is odd, or p ≡ 2, 3 (mod 5) and 4 ∤ a.
+     (For p ≡ 1 (mod 5) no power is admissible.)
+(iii) Hence the admissible odd prime powers are exactly:
+
+| p mod 20 | admissible exponents a | b mod 5 |
+|---|---|---|
+| p = 5 | every a ≥ 1 | 0 |
+| 1, 11, 19 | none | — |
+| 9 | a odd | 4 |
+| 13, 17 | 4 ∤ a | 2 or 3 (a odd), 4 (a ≡ 2 mod 4) |
+| 3, 7 | a ≡ 2 (mod 4) | 4 |
+
+In particular: **p = 3**: exactly the bases 3^a with a ≡ 2 (mod 4) (9, 729, 59049, …), all ≡ 4 (mod 5).
+**p = 5**: every power of 5; these are the only admissible prime powers with b ≡ 0 (mod 5).
+Every prime p ≡ 9, 13, 17 (mod 20) is itself an admissible base (a = 1).
+
+*Proof.* (i) b is odd, so b mod 4 ∈ {1, 3}; p^a ≡ 3 (mod 4) exactly when p ≡ 3 (mod 4) and a is odd.
+(ii) If p = 5 then b ≡ 0. Otherwise p is a unit mod 5 and p^a ≡ 1 (mod 5) exactly when the order of p mod 5
+divides a; the order is 1 for p ≡ 1, 2 for p ≡ 4, 4 for p ≡ 2, 3 (mod 5).
+(iii) Combine (i) and (ii) by the residue of p mod 20 (p ≠ 5 is coprime to 20): p ≡ 1, 11 (mod 20) have p ≡ 1
+(mod 5): none. p ≡ 19: p ≡ 3 (mod 4) needs a even, p ≡ 4 (mod 5) needs a odd: none. p ≡ 9: p ≡ 1 (mod 4),
+p ≡ 4 (mod 5): a odd, and then b ≡ 4. p ≡ 13, 17: p ≡ 1 (mod 4), p ≡ ±2 (mod 5): 4 ∤ a; b ≡ ±2 for a odd and
+b ≡ 4 for a ≡ 2 (mod 4). p ≡ 3, 7: p ≡ 3 (mod 4) needs a even, p ≡ ±2 (mod 5) needs 4 ∤ a: a ≡ 2 (mod 4),
+b ≡ (p²)^(odd) ≡ 4. ∎
+
+**Definition.** 𝒪 = {b = p^a : p an odd prime, a ≥ 1, b ≡ 1 (mod 4), b ≢ 1 (mod 5)}: the admissible odd prime
+powers. The statement aimed at is: there are c > 0 and B with #nice(b) ≥ c·M(b) for all b ∈ 𝒪, b ≥ B.
+
+### 2.2 The bands (replaces `Joint.legal_bands`, leaf A9): a fourth band for p = 5
+
+**Lemma 2.2 [P].** Let b ≥ 2 and n ≥ 1 with len(n²) + len(n³) = b, and ℓ = len(n). Then ℓ = L and exactly one of
+
+| case | b mod 5 | 5L = | len(n²) | len(n³) | n lies in |
+|---|---|---|---|---|---|
+| 1 | 2 | b + 3 | 2L − 1 | 3L − 2 | [b^(L−1), b^(L−2/3)) |
+| 2 | 3 | b + 2 | 2L − 1 | 3L − 1 | [b^(L−2/3), b^(L−1/2)) |
+| 3 | 4 | b + 1 | 2L | 3L − 1 | [b^(L−1/2), b^(L−1/3)) |
+| 4 | 0 | b | 2L | 3L | [b^(L−1/3), b^L) |
+
+holds; conversely every integer n in the interval of the case belonging to b mod 5 has len(n²) + len(n³) = b.
+For b ≡ 1 (mod 5) there is no such n. So I_b is the set of integers of one interval [α, β) with α ≥ b^(L−1) and
+β/α ∈ {b^(1/3), b^(1/6), b^(1/6), b^(1/3)}, and both lengths are the same for all n ∈ I_b.
+
+*Proof.* b^(ℓ−1) ≤ n < b^ℓ gives len(n²) ∈ {2ℓ − 1, 2ℓ} and len(n³) ∈ {3ℓ − 2, 3ℓ − 1, 3ℓ}. If len(n²) = 2ℓ − 1
+then n² < b^(2ℓ−1), so n⁶ < b^(6ℓ−3), so n³ < b^(3ℓ−1) (otherwise n⁶ ≥ b^(6ℓ−2)): len(n³) ≤ 3ℓ − 1. If
+len(n²) = 2ℓ then n² ≥ b^(2ℓ−1), so n⁶ ≥ b^(6ℓ−3) ≥ b^(6ℓ−4), so n³ ≥ b^(3ℓ−2): len(n³) ≥ 3ℓ − 1. Hence
+(len n², len n³) is one of (2ℓ−1, 3ℓ−2), (2ℓ−1, 3ℓ−1), (2ℓ, 3ℓ−1), (2ℓ, 3ℓ), with sums 5ℓ − 3, 5ℓ − 2, 5ℓ − 1,
+5ℓ. So b = 5ℓ − 3 + r with r ∈ {0, 1, 2, 3}, whence ⌊(b + 3)/5⌋ = ℓ and b mod 5 ∈ {2, 3, 4, 0} decides r. The
+interval in each case is the conjunction of the two length conditions (b^(t−1) ≤ n² < b^t and
+b^(u−1) ≤ n³ < b^u) with b^(L−1) ≤ n < b^L; e.g. in case 4: n³ ≥ b^(3L−1) and n < b^L (then n² ≥ b^(2L−2/3) ≥
+b^(2L−1) holds by itself). The converse is the same computation read backwards. ∎
+
+**What changes in the package [L].** `Joint.legal_bands` states the disjunction of cases 3, 2, 1 only, deriving
+`b ≠ 5 * rootLen b` from 5 ∤ 2^k. For b ∈ 𝒪 with p ≠ 5 the same three cases hold (5 ∤ b). For p = 5 case 4 holds
+and the statement must be the four-way disjunction. Its consumers (Table B, row A9) each end in `omega` on the
+disjunction. I read the following consumers and checked by hand that the inequality proved also holds in case 4
+(len n² = 2L, len n³ = 3L, b = 5L), where there is MORE room than in case 3:
+
+| consumer | what it proves | in case 4 |
+|---|---|---|
+| `Bands.has_room` | `Room`: 2·guard fits inside both lengths (from 2·guard ≤ L) | lengths larger: holds |
+| `PermBands.two_bands` | A_b splits by len(n²) ∈ {2L − 1, 2L} | len(n²) = 2L for all n: holds |
+| `PermBands.long_cores` | b ≤ 4·width₂, b ≤ 4·width₃, b ≤ 2·(number of core positions), from 20·guard ≤ 3L | 5L ≤ 4(2L − 2g) and 5L ≤ 4(3L − 2g) hold for 8g ≤ 3L; 5L ≤ 2(5L − 4g): holds |
+| `MixConstants.mix_room` | b ≤ 10·width₂, b ≤ 10·width₃ | holds as above |
+| `ManyAddresses.place_lt` | position inside the square < 2L, inside the cube < 3L | positions ≤ 2L − 1 and ≤ 3L − 1: holds |
+| `MiddlePositions.quarter` | len(n²) + L + i < b for L/4 ≤ i < L/2 | 2L + L + i < 5L: holds |
+| `StripPieces.Scale.limits` | L + gap ≤ len(n²) and len(n²) + 2L + gap ≤ b | 2L + 2L + gap ≤ 5L iff gap ≤ L; in case 3 the same line needs gap ≤ L − 1: holds |
+| `PairedLayoutF.Scale.factor_eq` | len(n²) + 2L + step ≤ b | as the line above: holds |
+| `WeylMasked.mask_sizes` | 2L ≤ len(n²) + 2, 3L ≤ len(n³) + 2, len(n²) ≤ 2L, len(n³) ≤ 3L | equalities: holds |
+| `SparseAll.all_lengths`, `LowComplete.same_lengths` | both lengths are the same for all n ∈ A_b | Lemma 2.2: holds |
+
+Not read by me for this point: the bodies of `MixConstants.exterior_small` (no length enters its statement),
+`SparseAll.bridge_at`, `LowComplete.class_estimate` (it passes the lengths to `build_band` of the regenerated
+layer, whose hypotheses `t ≤ 2L`, `2L ≤ t + 1`, `u ≤ 3L`, `3L ≤ u + 2`, `3(t − 1) < 2u`, `2(u − 1) < 3t` are
+satisfied by case 4: t = 2L, u = 3L), `PairedLayoutChoice.Scale.locate`. [J] They are of the same kind.
+The regenerated layer's own band object (`LegalBand`, fields `s₂ ≤ 2L`, `2L ≤ s₂ + 1`, `s₃ ≤ 3L`, `3L ≤ s₃ + 2`)
+already admits case 4 [L].
+
+### 2.3 The digit-sum class for odd b and the size of the sieve (replaces `Low.full_sieve`, leaf A10)
+
+**Lemma 2.3 [P] (digit-sum class).** Let b ≡ 1 (mod 4), m = b − 1, r = m/2 − 1 = (b − 3)/2. Then
+r² + r³ ≡ b(b − 1)/2 (mod b − 1). Hence every n ≡ r (mod b − 1) satisfies the digit-sum condition.
+(For b ≡ 3 (mod 4) no n does: b(b − 1)/2 ≡ m/2 is odd and m is even, while n²(n + 1) is always even.)
+
+*Proof.* b(b − 1)/2 = b·(m/2) ≡ m/2 (mod m) because b ≡ 1 (mod m). Write m = 4w. Then
+r²(r + 1) = (2w − 1)²·2w = 8w³ − 8w² + 2w = 4w·(2w² − 2w) + 2w ≡ 2w = m/2 (mod 4w). ∎
+
+**Lemma 2.4 [P] (size of the sieve).** Let b ≡ 1 (mod 4), b ≢ 1 (mod 5), b ≥ 64. Then |A_b| ≥ b^(L−2).
+
+*Proof.* By Lemma 2.2, I_b is the set of integers of [α, β) with α ≥ b^(L−1) and β ≥ b^(1/6)·α ≥ 2α (b ≥ 64).
+The number N of integers in [α, β) is at least β − α − 1 ≥ α − 1 ≥ b^(L−1) − 1. Among them at least ⌊N/(b − 1)⌋
+are ≡ r (mod b − 1), and ⌊N/(b − 1)⌋ > N/(b − 1) − 1 ≥ (b^(L−1) − 1)/(b − 1) − 1 ≥ b^(L−2) − 1, the last step
+because b^(L−1) − 1 ≥ b^(L−1) − b^(L−2) = (b − 1)·b^(L−2) (L ≥ 2 as b ≥ 7). An integer greater than b^(L−2) − 1 is
+at least b^(L−2). By Lemma 2.3 all these n lie in A_b. ∎
+
+This is the statement of `Low.full_sieve` (there: `512 ≤ b`, b in the family) [L], so its consumers
+(`decouple_relative`, `ManyTail.tail_cost`, `MiddleRate.normalize`, `UpperNormalize.normalize`,
+`WeylMasked.mask_sizes`, `normalization`) are unchanged. The package's exterior estimate treats the residue
+classes n ≡ a (mod b − 1) one at a time (`LowComplete.roots b a`, `class_estimate`, sum over a < b − 1) [L], so
+WHICH classes pass the digit-sum condition does not enter it; for the regenerated layer's `allowed_nonempty`
+(`AuxParameters`, uses `2 ∣ b`) Lemma 2.3 supplies a non-empty class.
+
+### 2.4 Denominators coprime to p (replaces leaves A1 to A4)
+
+**Definition.** For b = p^a replace the package's frequency set by
+F_p(b) = {(u₁, u₂) : u₁ < u₂ ≤ H, gcd(u₁, u₂) = 1, p ∤ u₂}, H = ⌊e^(C₀b)⌋ (the package's `height`), i.e. replace
+the condition `u.2 % 2 = 1` of `Joint.fractions` by `¬ p ∣ u.2`. For p = 2 this is the package's set.
+
+**Lemma 2.5 [P].** Let b = p^a, p prime.
+(a) (replaces `fraction_props`) For (u₁, u₂) ∈ F_p(b): u₁ < u₂, gcd(u₁, u₂) = 1, u₂ ≤ H, gcd(b, u₂) = 1,
+    0 ≤ u₁/u₂ < 1.
+(b) (replaces `reduced_mem`) If p ∤ d, i < d ≤ H, then the reduced form of i/d lies in F_p(b).
+(c) (replaces `rep_mem`) If b − 1 ≤ H and i < b − 1, then the reduced form of i/(b − 1) lies in F_p(b).
+(d) (replaces `clear_dyadic`) If 0 < q ≤ H ≤ b^k and r ∈ ℤ, then r·b^k/q = θ + z with z ∈ ℤ and θ = u₁/u₂ for some
+    (u₁, u₂) ∈ F_p(b).
+
+*Proof.* (a) gcd(p^a, u₂) = 1 because p ∤ u₂; the rest is the definition. (b) The reduced denominator
+d/gcd(i, d) divides d, so it is ≤ H and not divisible by p; the reduced numerator is smaller than it. (c) is (b)
+with d = b − 1 ≡ −1 (mod p). (d) Write q = p^i·d with p ∤ d, d ≥ 1. Then p^i ≤ q ≤ H ≤ b^k = p^(ak), so i ≤ ak and
+p^i ∣ b^k; put w = b^k/p^i ∈ ℕ. Then r·b^k/q = r·w/d. Let j = (r·w) mod d ∈ [0, d) and z = (r·w − j)/d ∈ ℤ; then
+r·b^k/q = j/d + z, and j/d in lowest terms lies in F_p(b) by (b) (d ≤ q ≤ H). ∎
+
+**What changes in the package [L].** (i) Every statement that names the spectrum (`fractions p b`, `spectrum`)
+is now about F_p(b). I found no place other than A1 to A4 where the oddness of a denominator is consumed (§1.1,
+§1.2: everything reaches `fraction_props`, `clear_dyadic` or `rep_mem`); what the consumers take from
+`fraction_props` are exactly the six facts of (a). (ii) The number of frequencies only decreases (F_p(b) is a
+subset of all reduced fractions of height H, as before), so every counting bound of the form |fractions| ≤ (H+1)²
+is unchanged. (iii) The projection kernel of `Joint.projected` is the cosine kernel over the frequency set; the
+statements about it that I read (`Diagonal.exact_kernel`, `token_formula`) use membership of the b − 1 diagonal
+frequencies (c) and the separation of two distinct frequencies (`spaced_sub`: |u₁/u₂ − v₁/v₂| ≥ 1/(u₂v₂) and the
+action of multiplication by b on reduced fractions with denominator coprime to b, i.e. (a)). [J] No further
+property of "odd" is used; this rests on the text census, not on a re-check of every proof.
+
+### 2.5 The alphabet sum (replaces `Perm.alphabet_gap`, leaf A5): no parity is needed
+
+**Lemma 2.6 [P].** Let b ≥ 2 be an integer, x real with |x| ≤ 1/2 and |x|·b ≥ 1/10, and S = Σ_{d=0}^{b−1} e(xd).
+Then |S| ≤ cos(π/20)·b < (199/200)·b.
+
+*Proof.* x ∉ ℤ, and S = (e(bx) − 1)/(e(x) − 1), |e(t) − 1| = 2|sin πt|, so |S| = |sin(πbx)|/sin(π|x|).
+If |x|b ≥ 1: sin(π|x|) ≥ 2|x| on [0, 1/2] (concavity), so |S| ≤ 1/(2|x|) ≤ b/2.
+If y := |x|b < 1: put g(t) = sin(t)/t, which is positive and decreasing on (0, π] (g′(t) = (t cos t − sin t)/t²
+and h(t) = t cos t − sin t has h(0) = 0, h′(t) = −t sin t ≤ 0 on [0, π]). Then
+|S|/b = g(πy)/g(πy/b) ≤ g(πy)/g(πy/2) = sin(πy)/(2 sin(πy/2)) = cos(πy/2) ≤ cos(π/20),
+using πy/b ≤ πy/2 (b ≥ 2) for the first inequality and y ≥ 1/10 for the last. Finally
+cos(π/20) ≤ 1 − t²/2 + t⁴/24 with t = π/20 ∈ (0.157, 0.1571): ≤ 1 − 0.012324 + 0.000026 < 0.9878 < 0.995. ∎
+
+This is the statement of `Perm.alphabet_gap` without `Even b` [L]; for even b = 2a it reduces to the package's
+computation |1 + e(xa)| = 2 cos(πxa). Its consumers (Table B, row A5) are unchanged.

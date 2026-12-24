@@ -8,14 +8,15 @@ package statements listed in §3.1, which are [L]. Unrefereed.
 
 ## State and next step
 
-- 2026-12-24 05:21 UTC (`date -u`): **the report is complete in a first version** (§§0–7). Unrefereed.
+- 2026-12-24 05:24 UTC (`date -u`): **the report is complete in a first version** (§§0–7) and handed back. Unrefereed.
 - Result: the reduction is verified from the Lean statements (§1); Theorem N4 (§3) proves `ExteriorEstimate p` for
-  every 0 < p.η ≤ 1/20 from sixteen package statements (I1–I16, all [L]) at FIXED depths, with relative error
-  ≤ 2.1·10^11·b^(−1/9); the depths need not grow (§3.10).
+  every 0 < p.η ≤ 1/20 from sixteen package statements (I1–I16, all [L]: the audit's verdict is pending) at FIXED
+  depths, with relative error ≤ 2.1·10^11·b^(−1/9); the depths need not grow (§3.10).
 - Computed: one run of `n4/consts.py` on ivory (arithmetic of the constants, milliseconds; output `n4/consts.out`).
-  No process of mine runs anywhere; no PID was ever recorded; the M4 and eventeo were not used.
+  I started no background process on any machine and recorded no PID; the M4 and eventeo were not used; the process
+  list of ivory read at the end shows nothing started by this assignment.
 - Next step, if resumed: (1) a referee for §3, Lemma R with I14 first (§7); (2) compare §1 and I1–I16 with the
-  verdict of `Z12/AUDIT-LEAN.md` and with the finished `Z12/READING-MATH.md`; (3) the Lean modules of §6.
+  verdict of `Z12/AUDIT-LEAN.md` and with `Z12/READING-MATH.md`; (3) the Lean modules of §6.
 
 ## 0. Result in short
 
@@ -472,6 +473,9 @@ those of this program's packages). Nothing below was compiled or type-checked; t
 the real exponents of Lemma R are replaced by integer ones: K_s = 2^(⌊s/3⌋−3) and η_s = (1/2)^(⌊s/9⌋−1) satisfy
 K_s·η_s³ ≥ 1, 2K_s·b^(s₂−1) ≤ N² and 2K_s·b^(s₃−1) ≤ N³ (from 2⌊sh/6⌋ ≥ s(s₂ − 1) + ⌊s/3⌋ − 2 and
 3⌊sh/6⌋ ≥ s(s₃ − 1) + ⌊s/3⌋ − 2, which follow from 3(s₂ − 1) < h, 2(s₃ − 1) < h as in Lemma R, steps 1–3 [P]).
+Since η_s ≤ 2^(17/9)·b^(−1/9) against η_b = 2^(1/3)·b^(−1/9), the Lean constant is larger than that of Theorem N4 by
+a factor at most 2^(14/9) < 3 (so ε ≤ 6.2·10^11·b^(−1/9) there); the exponent 1/9 and the statement
+`ExteriorEstimate p` are unchanged.
 
 1. `LowReadyRate` (imports `LowBand`; replaces lines 384–597 of the generated `LowBand.lean`, about 215 lines):
    `span_bounds_rate : 2*K_s*b^(s₂-1) ≤ spanRoots^2 ∧ 2*K_s*b^(s₃-1) ≤ spanRoots^3`; `coeff_bounds`, `coeff_gap` with
@@ -523,3 +527,16 @@ original has the constant 140 there); if it fails, the two inequalities are shor
   directly); the package's `scripts/low.py`.
 - **Files of this assignment:** `Z12/N4-EXTERIOR.md` (this report); `Z12/n4/consts.py`, `Z12/n4/consts.out`. Nothing
   else was written; no file of another agent was edited.
+
+## 8. Lean
+
+### State and next step (Lean)
+
+- 2026-12-24 05:26 UTC (`date -u`): assignment extended by the director: build Theorem N4 in Lean (sources `Z12/n4-lean/`, module
+  prefix `N4`; compiles on the build machine in `~/research/n4-lean/`, reading the auditor's oleans of the package
+  through `LEAN_PATH`, every compile under the shared lock). Nothing written yet; nothing of mine runs anywhere.
+- Read on the build machine: the auditor's driver and batch script (oleans in `~/research/nice1-audit/build`,
+  markers `done/<module>.ok`; 194 of 498 compiled at 05:25 UTC, among them every `Low*` module up to `LowHead`,
+  and `Bands`, `Assembly`, `Joint`, `Consequences`); the model wrapper `~/research/f12s-r6/compile.sh`.
+- Next: `N4/ReadyRate.lean` (Lemma R against `head_start`), compiled FIRST; then the head, class, exterior and limit
+  layers; the final file needs the package's proofs of `Discrepancy` and `Mixing` (late modules of the build order).
