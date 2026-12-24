@@ -1,0 +1,7 @@
+ParticleLift.lean:13:0: warning: automatically included section variable(s) unused in theorem `Niceness.Audit.Particle.movement`:
+  [NeZero b]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero b] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+=== wall 5.4 s, peak RSS 6.59 GiB (6904976 KiB), exit 0

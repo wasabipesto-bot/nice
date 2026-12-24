@@ -1,0 +1,94 @@
+== (1) the repaired hypotheses of section 5.3 on the test set q in {1, 2, 3, 10, sqrt(top), top}
+delta=0.30: r*=10 rho2'=24 D2=9259 ; all of (S4)(i)-(viii), (S5), (B1), (B2), KFP<=2 hold from log2 b = 100 on (test set)
+   (already at log2 b = 100, the least value allowed by (i))
+   at the threshold: (B1) left/right = 0.003699 ; (B2) left/right = 0.884992 ; min mu*/(eps/3) = 9.83e+04 ; n*x/b^(-delta/2) = 5.371e-05 ; n*(D2+1)q/b / 0.01 = 4.263e-18 ; U4 bound = 1 + 3.71 eps ; max of ln(KF(1-q/b)^(b-q)) + q = 1.017e-05
+   at 1.1x: all hold: True ; (B1) 0.001308 ; (B2) 0.884968 ; min mu*/(eps/3) = 2.78e+05
+   at 2x: all hold: True ; (B1) 1.129e-07 ; (B2) 0.884956 ; min mu*/(eps/3) = 3.221e+09
+   at 10x: all hold: True ; (B1) 8.492e-44 ; (B2) 0.884956 ; min mu*/(eps/3) = 4.282e+45
+   at 100x: all hold: True ; (B1) 0 ; (B2) 0.884956 ; min mu*/(eps/3) = inf
+   with kappa_rec + 4 >= D2 as well (b_A): from log2 b = 1089.57 on (ln b = 755.236, delta^3 ln b = 20.39) ; failing just below: kappa_rec+4>=D2 at q=1
+delta=0.2: r*=13 rho2'=30 D2=11881 ; all of (S4)(i)-(viii), (S5), (B1), (B2), KFP<=2 hold from log2 b = 120.312 on (test set)
+   failing just below (log2 b = 120.117): S4vi at q=6.625e+04
+   at the threshold: (B1) left/right = 0.03764 ; (B2) left/right = 0.885238 ; min mu*/(eps/3) = 1.256e+04 ; n*x/b^(-delta/2) = 0.003929 ; n*(D2+1)q/b / 0.01 = 2.255e-16 ; U4 bound = 1 + 2.665 eps ; max of ln(KF(1-q/b)^(b-q)) + q = 7.963e-05
+   at 1.1x: all hold: True ; (B1) 0.01635 ; (B2) 0.885078 ; min mu*/(eps/3) = 2.891e+04
+   at 2x: all hold: True ; (B1) 8.993e-06 ; (B2) 0.884956 ; min mu*/(eps/3) = 5.256e+07
+   at 10x: all hold: True ; (B1) 9.545e-35 ; (B2) 0.884956 ; min mu*/(eps/3) = 4.952e+36
+   at 100x: all hold: True ; (B1) 0 ; (B2) 0.884956 ; min mu*/(eps/3) = inf
+   with kappa_rec + 4 >= D2 as well (b_A): from log2 b = 2110.31 on (ln b = 1462.76, delta^3 ln b = 11.7) ; failing just below: kappa_rec+4>=D2 at q=1
+delta=0.1: r*=23 rho2'=50 D2=21141 ; all of (S4)(i)-(viii), (S5), (B1), (B2), KFP<=2 hold from log2 b = 240.707 on (test set)
+   failing just below (log2 b = 240.326): S4vi at q=7.596e+16
+   at the threshold: (B1) left/right = 0.06641 ; (B2) left/right = 0.885237 ; min mu*/(eps/3) = 1.259e+04 ; n*x/b^(-delta/2) = 0.006276 ; n*(D2+1)q/b / 0.01 = 5.29e-28 ; U4 bound = 1 + 2.351 eps ; max of ln(KF(1-q/b)^(b-q)) + q = 7.941e-05
+   at 1.1x: all hold: True ; (B1) 0.02884 ; (B2) 0.885078 ; min mu*/(eps/3) = 2.9e+04
+   at 2x: all hold: True ; (B1) 1.582e-05 ; (B2) 0.884956 ; min mu*/(eps/3) = 5.286e+07
+   at 10x: all hold: True ; (B1) 1.641e-34 ; (B2) 0.884956 ; min mu*/(eps/3) = 5.096e+36
+   at 100x: all hold: True ; (B1) 0 ; (B2) 0.884956 ; min mu*/(eps/3) = inf
+   with kappa_rec + 4 >= D2 as well (b_A): from log2 b = 7657.18 on (ln b = 5307.55, delta^3 ln b = 5.308) ; failing just below: kappa_rec+4>=D2 at q=1
+delta=0.05: r*=43 rho2'=90 D2=42061 ; all of (S4)(i)-(viii), (S5), (B1), (B2), KFP<=2 hold from log2 b = 481.494 on (test set)
+   failing just below (log2 b = 480.562): S4vi at q=9.729e+40
+   at the threshold: (B1) left/right = 0.124 ; (B2) left/right = 0.885237 ; min mu*/(eps/3) = 1.261e+04 ; n*x/b^(-delta/2) = 0.01099 ; n*(D2+1)q/b / 0.01 = 1.267e-51 ; U4 bound = 1 + 2.348 eps ; max of ln(KF(1-q/b)^(b-q)) + q = 7.93e-05
+   at 1.1x: all hold: True ; (B1) 0.05383 ; (B2) 0.885078 ; min mu*/(eps/3) = 2.905e+04
+   at 2x: all hold: True ; (B1) 2.95e-05 ; (B2) 0.884956 ; min mu*/(eps/3) = 5.301e+07
+   at 10x: all hold: True ; (B1) 3.027e-34 ; (B2) 0.884956 ; min mu*/(eps/3) = 5.166e+36
+   at 100x: all hold: True ; (B1) 0 ; (B2) 0.884956 ; min mu*/(eps/3) = inf
+   with kappa_rec + 4 >= D2 as well (b_A): from log2 b = 30812.5 on (ln b = 21357.6, delta^3 ln b = 2.67) ; failing just below: kappa_rec+4>=D2 at q=1
+
+== (2) delta near 1/3: (S4)(i)-(viii) and the bound of Corollary U4 (prime b), q in the test set
+delta=0.32:
+   log2b=100: top q=2 S4=True bound: prime 1+3.837 eps, composite 1+5.13 eps
+   log2b=150: top q=3 S4=True bound: prime 1+3.665 eps, composite 1+4.79 eps
+   log2b=300: top q=15 S4=True bound: prime 1+3.557 eps, composite 1+4.729 eps
+   log2b=1000: top q=1.032e+04 S4=True bound: prime 1+2.776 eps, composite 1+3.786 eps
+   log2b=10000: top q=1.372e+40 S4=True bound: prime 1+2.343 eps, composite 1+3.343 eps
+   log2b=1000000: top q=10^4014 S4=True bound: prime 1+2.343 eps, composite 1+3.343 eps
+delta=0.33:
+   log2b=100: top q=1 S4=True bound: prime 1+4.033 eps, composite 1+5.534 eps
+   log2b=150: top q=1 S4=True bound: prime 1+3.881 eps, composite 1+5.183 eps
+   log2b=300: top q=1 S4=True bound: prime 1+3.476 eps, composite 1+4.329 eps
+   log2b=1000: top q=10 S4=True bound: prime 1+3.71 eps, composite 1+5.015 eps
+   log2b=10000: top q=1.082e+10 S4=True bound: prime 1+2.386 eps, composite 1+3.386 eps
+   log2b=1000000: top q=10^1003 S4=True bound: prime 1+2.343 eps, composite 1+3.343 eps
+delta=0.333:
+   log2b=100: top q=1 S4=True bound: prime 1+4.329 eps, composite 1+6.272 eps
+   log2b=150: top q=1 S4=True bound: prime 1+4.311 eps, composite 1+6.227 eps
+   log2b=300: top q=1 S4=True bound: prime 1+4.26 eps, composite 1+6.094 eps
+   log2b=1000: top q=1 S4=True bound: prime 1+4.033 eps, composite 1+5.534 eps
+   log2b=10000: top q=10 S4=True bound: prime 1+3.71 eps, composite 1+5.015 eps
+   log2b=1000000: top q=2.205e+100 S4=True bound: prime 1+2.343 eps, composite 1+3.343 eps
+delta=0.3333:
+   log2b=100: top q=1 S4=True bound: prime 1+4.36 eps, composite 1+6.354 eps
+   log2b=150: top q=1 S4=True bound: prime 1+4.358 eps, composite 1+6.349 eps
+   log2b=300: top q=1 S4=True bound: prime 1+4.353 eps, composite 1+6.336 eps
+   log2b=1000: top q=1 S4=True bound: prime 1+4.329 eps, composite 1+6.272 eps
+   log2b=10000: top q=1 S4=True bound: prime 1+4.033 eps, composite 1+5.534 eps
+   log2b=1000000: top q=1.082e+10 S4=True bound: prime 1+2.386 eps, composite 1+3.386 eps
+delta=0.333333:
+   log2b=100: top q=1 S4=True bound: prime 1+4.363 eps, composite 1+6.363 eps
+   log2b=150: top q=1 S4=True bound: prime 1+4.363 eps, composite 1+6.363 eps
+   log2b=300: top q=1 S4=True bound: prime 1+4.363 eps, composite 1+6.363 eps
+   log2b=1000: top q=1 S4=True bound: prime 1+4.363 eps, composite 1+6.362 eps
+   log2b=10000: top q=1 S4=True bound: prime 1+4.36 eps, composite 1+6.354 eps
+   log2b=1000000: top q=1 S4=True bound: prime 1+4.033 eps, composite 1+5.534 eps
+
+== (3) the bound of Corollary U4 from log2 b = max(100, 24.1/delta) on, at 1x, 1.1x, 1.5x, 2x, 4x, 10x, 100x, 10^4x
+delta=0.05: log2 b0 = 482 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+2.348 eps (at 1x), composite 1+3.348 eps (at 1x) ; prime <= 1+2.5 eps first at 1x (log2 b = 482, (1-3 delta) ln b = 284)
+delta=0.1: log2 b0 = 241 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+2.351 eps (at 1x), composite 1+3.352 eps (at 1x) ; prime <= 1+2.5 eps first at 1x (log2 b = 241, (1-3 delta) ln b = 116.9)
+delta=0.15: log2 b0 = 160.67 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+2.415 eps (at 1x), composite 1+3.416 eps (at 1x) ; prime <= 1+2.5 eps first at 1x (log2 b = 160.667, (1-3 delta) ln b = 61.25)
+delta=0.2: log2 b0 = 120.5 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+2.664 eps (at 1x), composite 1+3.668 eps (at 1x) ; prime <= 1+2.5 eps first at 1.5x (log2 b = 180.75, (1-3 delta) ln b = 50.11)
+delta=0.21: log2 b0 = 114.76 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+2.742 eps (at 1x), composite 1+3.75 eps (at 1x) ; prime <= 1+2.5 eps first at 2x (log2 b = 229.524, (1-3 delta) ln b = 58.86)
+delta=0.22: log2 b0 = 109.55 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+2.83 eps (at 1x), composite 1+3.843 eps (at 1x) ; prime <= 1+2.5 eps first at 2x (log2 b = 219.091, (1-3 delta) ln b = 51.63)
+delta=0.23: log2 b0 = 104.78 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+2.927 eps (at 1x), composite 1+3.95 eps (at 1x) ; prime <= 1+2.5 eps first at 3x (log2 b = 314.348, (1-3 delta) ln b = 67.55)
+delta=0.24: log2 b0 = 100.42 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+3.032 eps (at 1x), composite 1+4.07 eps (at 1x) ; prime <= 1+2.5 eps first at 3x (log2 b = 301.25, (1-3 delta) ln b = 58.47)
+delta=0.25: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+3.116 eps (at 1x), composite 1+4.17 eps (at 1x) ; prime <= 1+2.5 eps first at 3x (log2 b = 300, (1-3 delta) ln b = 51.99)
+delta=0.26: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+3.209 eps (at 1x), composite 1+4.287 eps (at 1x) ; prime <= 1+2.5 eps first at 4x (log2 b = 400, (1-3 delta) ln b = 61)
+delta=0.27: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+3.31 eps (at 1x), composite 1+4.412 eps (at 1x) ; prime <= 1+2.5 eps first at 4x (log2 b = 400, (1-3 delta) ln b = 52.68)
+delta=0.28: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+3.428 eps (at 1x), composite 1+4.576 eps (at 1x) ; prime <= 1+2.5 eps first at 6x (log2 b = 600, (1-3 delta) ln b = 66.54)
+delta=0.29: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+3.561 eps (at 1x), composite 1+4.774 eps (at 1x) ; prime <= 1+2.5 eps first at 6x (log2 b = 600, (1-3 delta) ln b = 54.07)
+delta=0.30: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+3.71 eps (at 1x), composite 1+5.015 eps (at 1x) ; prime <= 1+2.5 eps first at 8x (log2 b = 800, (1-3 delta) ln b = 55.45)
+delta=0.31: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+3.878 eps (at 1x), composite 1+5.312 eps (at 1x) ; prime <= 1+2.5 eps first at 12x (log2 b = 1200, (1-3 delta) ln b = 58.22)
+delta=0.32: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+3.837 eps (at 1x), composite 1+5.13 eps (at 1x) ; prime <= 1+2.5 eps first at 24x (log2 b = 2400, (1-3 delta) ln b = 66.54)
+delta=0.33: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+4.033 eps (at 1x), composite 1+5.534 eps (at 1x) ; prime <= 1+2.5 eps first at 100x (log2 b = 10000, (1-3 delta) ln b = 69.31)
+delta=0.333: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+4.329 eps (at 1x), composite 1+6.272 eps (at 1x) ; prime <= 1+2.5 eps first at 1000x (log2 b = 100000, (1-3 delta) ln b = 69.31)
+delta=0.3333: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+4.36 eps (at 1x), composite 1+6.354 eps (at 1x) ; prime <= 1+2.5 eps first at 10000x (log2 b = 1e+06, (1-3 delta) ln b = 69.31)
+delta=0.33333: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+4.363 eps (at 1x), composite 1+6.363 eps (at 1x) ; prime <= 1+2.5 eps first at 100000x (log2 b = 1e+07, (1-3 delta) ln b = 69.31)
+delta=0.333333: log2 b0 = 100 ; (S4)(i)-(viii) on all: True ; largest bound: prime 1+4.363 eps (at 1x), composite 1+6.363 eps (at 1x) ; prime <= 1+2.5 eps first at 1000000x (log2 b = 1e+08, (1-3 delta) ln b = 69.31)
+over all of these: (S4)(i)-(viii) hold: True ; largest prime bound 1+4.363 eps ; largest composite bound 1+6.363 eps (the claim is 7)

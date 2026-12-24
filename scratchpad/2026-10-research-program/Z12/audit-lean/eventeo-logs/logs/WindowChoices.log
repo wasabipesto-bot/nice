@@ -1,0 +1,7 @@
+WindowChoices.lean:19:36: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== wall 5.1 s, peak RSS 6.56 GiB (6875172 KiB), exit 0

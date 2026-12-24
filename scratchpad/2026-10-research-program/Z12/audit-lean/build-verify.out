@@ -1,0 +1,18 @@
+build.log lines 501 start lines 1 module lines 498 other lines ['modules compiled: 498 of 498', 'ALL DONE 2026-12-24T06:21:43Z']
+module lines equal order.txt, in order: True | distinct 498 of 498
+driver exit codes: {'0': 498} | wrapper exit codes: {'0': 498}
+sha256 prefix at compile time differs from tree-sha256.txt: 0 []
+tree-sha256.txt entries 498 | re-hash entries 498 at 2026-12-24T06:30:34Z | same set True | differing files []
+sum of compile seconds 3371 | longest [(204, 'AuxNice3'), (99, 'AssembleCut'), (75, 'LowHead'), (35, 'AuxShiftLaws'), (33, 'AuxSpatial'), (33, 'AuxIntercept')]
+peak RSS GiB max 7.2 ['LowHead'] | min 2.5
+first module ends 04:35:30Z last 06:19:43Z | times non-decreasing: True
+logs read 498 | lines with the word error: 0 [] | lines with sorry: 0 []
+axiom lines 222 in 62 modules | outside the three standard axioms: 0 []
+'does not depend on any axioms' lines: 0
+axiom sets: {'Classical.choice Quot.sound propext': 222}
+warnings: 15 in 12 modules
+    6  automatically included section variable(s) unused in theorem `..`:
+    3  Variable name `..` is not explicitly referenced.
+    2  Used `..` where `..` would suffice
+    2  Unused tactic linter: `..` can be replaced with `..`.
+    2  This simp argument is unused:

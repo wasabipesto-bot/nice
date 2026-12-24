@@ -1,0 +1,34 @@
+Niceness.conjecture_one : Niceness.conj1
+def Niceness.conj1 : Prop :=
+∃ B, ∀ b ∈ Niceness.powTwoFamily, B ≤ b → Niceness.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * Niceness.Q b 2 3 0
+def DanR3.conj1 : Prop :=
+∃ B, ∀ b ∈ DanR3.powTwoFamily, B ≤ b → DanR3.Q b 2 3 1 ≤ b / 2 * (b / 2 - 1) * DanR3.Q b 2 3 0
+def DanR3.Q : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b e₁ e₂ j => {n ∈ DanR3.sieveRoots b e₁ e₂ | DanR3.AtLevel b j (DanR3.word b e₁ e₂ n)}.card
+def DanR3.AtLevel : ℕ → ℕ → List ℕ → Prop :=
+fun b j w => DanR3.PairBalanced b w ∧ DanR3.evenDoubled b w = j ∧ DanR3.oddDoubled b w = j
+def DanR3.PairBalanced : ℕ → List ℕ → Prop :=
+fun b w => ∀ i < b / 2, List.count (2 * i) w + List.count (2 * i + 1) w = 2
+def DanR3.evenDoubled : ℕ → List ℕ → ℕ :=
+fun b w => {i ∈ Finset.range (b / 2) | List.count (2 * i) w = 2}.card
+def DanR3.oddDoubled : ℕ → List ℕ → ℕ :=
+fun b w => {i ∈ Finset.range (b / 2) | List.count (2 * i + 1) w = 2}.card
+def DanR3.sieveRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ => Finset.filter (DanR3.DigitSumOK b e₁ e₂) (DanR3.lengthRoots b e₁ e₂)
+def DanR3.lengthRoots : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b e₁ e₂ => {n ∈ Finset.range (b ^ DanR3.rootBound b e₁ e₂) | DanR3.len b (n ^ e₁) + DanR3.len b (n ^ e₂) = b}
+def DanR3.DigitSumOK : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun b e₁ e₂ n => n ^ e₁ + n ^ e₂ ≡ b * (b - 1) / 2 [MOD b - 1]
+def DanR3.rootBound : ℕ → ℕ → ℕ → ℕ :=
+fun b e₁ e₂ => (b - 2) / (e₁ + e₂) + 1
+def DanR3.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def DanR3.len : ℕ → ℕ → ℕ :=
+fun b x => (b.digits x).length
+def DanR3.powTwoFamily : Set ℕ :=
+{b | ∃ k, 3 ≤ k ∧ ¬4 ∣ k ∧ b = 2 ^ k}
+'Niceness.conjecture_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'r3_same_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'r3_dan_conj1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'r3_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 4.8 s, peak RSS 6.59 GiB (6914780 KiB), exit 0

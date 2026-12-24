@@ -3,4 +3,5 @@ d=1: 28 pairs, equal to Tab 1: True; least outside margin 0.0003430 at (q,t)=(5,
 d=8: 19 pairs, equal to Tab 8: True; least outside margin 0.0003430 at (q,t)=(40,8) [102911/300000000]; least inside 0.0057219 at (28,52)
 d=9: 8 pairs, equal to Tab 9: True; least outside margin 0.0428727 at (q,t)=(4,12) [2222521139447/51840000000000]; least inside 0.0244715 at (7,9)
 monotone spot check ok
-wall  s
+w72 slacks below 1e-7: [(66, '2.94e-09'), (27, '5.58e-09'), (45, '5.58e-09'), (105, '1.72e-08'), (107, '1.84e-08'), (17, '3.45e-08'), (9, '4.01e-08'), (63, '4.01e-08'), (119, '4.76e-08'), (36, '5.69e-08'), (87, '5.73e-08'), (56, '6.34e-08'), (65, '7.45e-08'), (89, '7.66e-08'), (46, '8.02e-08'), (35, '9.27e-08')]
+w72 slacks below 1e-8: [(66, '2.94e-09'), (27, '5.58e-09'), (45, '5.58e-09')]

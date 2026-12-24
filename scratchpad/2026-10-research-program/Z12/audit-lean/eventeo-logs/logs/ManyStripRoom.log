@@ -1,0 +1,7 @@
+ManyStripRoom.lean:33:13: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== wall 6.9 s, peak RSS 6.51 GiB (6825056 KiB), exit 0

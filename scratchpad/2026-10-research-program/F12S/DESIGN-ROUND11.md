@@ -8,7 +8,7 @@ Paths are relative to `~/projects/nice/scratchpad/2026-10-research-program/` on 
 
 ## State and next step
 
-(Current state only, written @@NOW@@ UTC. The dated entries made while the design was written are in
+(Current state only, written 2026-12-24 06:32 UTC. The dated entries made while the design was written are in
 `F12S/design11-work/STATE-HISTORY.txt`.)
 
 **The design is complete and amended once (Amendment 1, next section) after the independent reading audit
@@ -22,7 +22,7 @@ issue `BRIEF-LEG11.md` with the assignment of Amendment 1, A.4 (seven builders A
 Round 12 (`F12S/DESIGN-ROUND12.md`, another designer's) does not depend on this round; its builders may import
 the DONE modules of Y1, Y2, M1 and M2, so those names must not change.
 
-## Amendment 1 (2026-12-24, @@NOW@@ UTC): the leg table and the brief repaired after the reading audit `r11-work/AUDIT-R11.md`
+## Amendment 1 (2026-12-24, 06:32 UTC): leg table and brief repaired after the reading audit `r11-work/AUDIT-R11.md`
 
 The independent auditor read the design, the sketch and the brief (phase 1, evidence `F12S/audit16-work/`); the
 audit was read here in full. It found **no frozen statement false, stronger than its text or weaker than its
@@ -478,7 +478,7 @@ an error of the script itself (a constant not reduced modulo 4); corrected, it p
 Estimates: lines from the round-10 module each leg ports or mirrors (sizes by `wc` today), time at the measured
 890 lines per builder-hour of round 10, more for new analysis (C1m, C1, C4) and for fine numerics (W1).
 
-| leg | builder | file (`F12S/r11-work/src/`) | proves | imports (smallest) | can start | lines | time |
+| leg | builder (of seven) | file (`F12S/r11-work/src/`) | proves | imports (smallest) | can be DONE | lines | time |
 |---|---|---|---|---|---|---:|---:|
 | L0 | A | `R11Defs` (the sketch file, verbatim; the same bytes are already in the shared `src/`: check the hash, compile it again) | — | `R10Defs`, `R8SDefs` | at once | 128 | 5 min |
 | L1 | A | `R11Z2Val` | Z2 | `R11Defs`, `R10Z1Lem5` | after L0 | 110 | 15 min |
@@ -488,43 +488,52 @@ Estimates: lines from the round-10 module each leg ports or mirrors (sizes by `w
 | L5 | D | `R11M1Seg7` | M1 | `R11Defs`, `R8SMiddle` (360 lines, the model) | after L0 | 400 | 45 min |
 | L6 | D | `R11M1Quad` | M1b | `R11Defs`, `R8SPair` | after L0 | 300 | 30 min |
 | L7 | D | `R11M2Cross` | M2 | `R11Defs`, `F12S.Next.C0`, `R8SMiddle`, M1 | after L5 | 500 | 60 min |
-| L8 | F | `R11C1Mass` | C1m | `R11Defs` | after L0 | 400 | 60 min |
+| L8 | F | `R11C1Mass` | C1m; first action `l8_majorant` | `R11Defs` | after L0 | 400 | 60 min |
 | L9 | F | `R11C1Count` | C1 | `R11Defs`, `R10X6LemR` (499 lines; its tools `x6_*` are over `ZMod M`), C1m | after L8 | 650 | 90 min |
-| L10 | F | `R11C2Over` | C2 | `R11Defs` (`R10E4Mass`, 290 lines, is the model) | after L0 | 400 | 45 min |
+| L10 | G | `R11C2Over` | C2 | `R11Defs` (`R10E4Mass`, 290 lines, is the model) | after L0 | 400 | 45 min |
 | L11 | G | `R11C3Arc` | C3 | `R11Defs`, `R10E4Dig` | after L0 | 400 | 45 min |
 | L12 | B | `R11E5Wall` | E5 | `R11Defs`, `R10E2Odd` | after L0 | 400 | 50 min |
-| L13 | C | `R11O1Class` | O1 | round 10's X0 to X3, W1 (`R10O1Class`, 681 lines, is the model) | after L0 | 700 | 60 min |
-| L14 | E | `R11O2CaseI` with `R11O2a` … | O2 | X0 to X5b, `R10O2CaseIa`, W1 (the five modules `R10O2*`, 2,096 lines, are the model) | after L0 | 2,000 | 150 min |
-| L15 | C | `R11O3CaseII` with `R11O3a` … | O3 | X0 to X5b, `R10O3Coef`, `R10O3Sum`, `R10O3Ends`, W1 (the eleven modules `R10O3*`, 2,227 lines: three reused, the rest the model) | after L0 | 1,100 | 90 min |
+| L13 | C | `R11O1Class` | O1 | round 10's X0 to X3, W1 (`R10O1Class`, 681 lines, is the model) | after L2 | 700 | 60 min |
+| L14 | E | `R11O2CaseI` with `R11O2a` … | O2 | X0 to X5b, `R10O2CaseIa`, W1 (the five modules `R10O2*`, 2,096 lines, are the model) | after L2 | 2,000 | 150 min |
+| L15 | C | `R11O3CaseII` with `R11O3a` … | O3 | X0 to X5b, `R10O3Coef`, `R10O3Sum`, `R10O3Ends`, W1 (the eleven modules `R10O3*`, 2,227 lines: three reused, the rest the model) | after L2 | 1,100 | 90 min |
+| L15b | C | `R11OddEnds` | `odd_ends8` (statement and proof of `sketch/round11/R11Eight.lean`, lines 38 to 46, verbatim) | `R11O1Class`, `R11O2CaseI`, `R11O3CaseII` | after L13, L14, L15 | 10 | 5 min |
 | L16 | B | `R11E1Ineq` | E1 | `R10X0Prog`, `R10X1Cert`, `R10X2Median`, `R10X3Gauss` | after L0 | 350 | 35 min |
 | L17 | A | `R11E2Rel` | E2 | `R11Defs`, W1 | after L2 | 800 | 80 min |
 | L18 | F | `R11E3Refl` | E3 | `R11Defs`, `R10E2Odd` (300 lines, the model) | after L0 | 350 | 35 min |
-| L19 | A | `R11E4List` | E4 | E1, E2, E3 | after L17 | 200 | 20 min |
-| L20 | A | `R11E6Top` | E6 | `odd_ends8` (O1 to O3), E4, E5, `R8SFinal` | after L19 | 120 | 15 min |
-| L21 | B | `R11M3Mid` | M3 | Y1, Y2, M1b, M2, `R10X2Median` | after L3 | 500 | 50 min |
+| L19 | A | `R11E4List` | E4 | E1, E2, E3 | after L16, L17, L18 | 200 | 20 min |
+| L20 | A | `R11E6Top` | E6 | `R11OddEnds` (L15b), E4, E5, `R8SFinal` | after L15b, L19, L12 | 120 | 15 min |
+| L21 | B | `R11M3Mid` | M3 | Y1, Y2, M1b, M2, `R10X2Median` | after L3, L4, L6, L7 | 500 | 50 min |
 | L22 | D | `R11A1Alg` | A1 | `R11Defs` only | at once | 800 | 90 min |
-| L23 | G | `R11C4Hit` with `R11C4a` … | C4 | C1, C2, C3 (`R10E4Choice`, `R10E4Last`, 731 lines, are the model) | after L11 | 1,100 | 120 min |
-| L24 | E | `R11C5Spec` | C5 | C3 | after L14 | 700 | 80 min |
-| L25 | A | `R11F1Shape` | F1 | `F12S.Next.C0`, `R8SFinal`, E6, `odd_ends8`, Z2 (`R10F3Final`, 201 lines, is the model) | after L20 | 250 | 25 min |
-| L26 | B | `R11F2Final`, `R11CheckM3` | F2, `odd_ends8`, F3 `c12_34_R11` | everything (`sketch/round11/R11Skel.lean` is the proof up to nine arithmetic sub-goals) | after L21 | 450 | 50 min |
+| L23 | G | `R11C4Hit` with `R11C4a` … | C4; first action `l23_row22` | C1, C2, C3 (`R10E4Choice`, `R10E4Last`, 731 lines, are the model) | after L9, L10, L11 | 1,100 | 120 min |
+| L24 | E | `R11C5Spec` | C5 | C3 | after L11 | 700 | 80 min |
+| L25 | A | `R11F1Shape` | F1 | `F12S.Next.C0`, `R8SFinal`, E6, `R11OddEnds` (L15b), Z2 (`R10F3Final`, 201 lines, is the model) | after L20, L15b, L1 | 250 | 25 min |
+| L26 | B | `R11F2Final`, `R11CheckM3` | F2, F3 `c12_34_R11` | E2, E4, M2, M3, A1, C4, C5, F1 (`sketch/round11/R11Skel.lean` is the proof of F2 up to nine arithmetic sub-goals) | after L7, L17, L19, L21, L22, L23, L24, L25 | 450 | 50 min |
 | L27 | G | integration: the structure without `c12_34` | — | all | after L26 and the integration of round 10 | — | 1 leg |
 | L28 | auditor | rebuild from empty; statements against the frozen text | — | — | after L27 | — | 1.5 legs |
 
-**27 legs before the integration (L0 and 26 proving legs), about 14,300 lines** (the sum of the column; check
-files and notes not counted). Per builder: A 1,900 lines (L0, L1, L2, L17, L19, L20, L25), B 2,050 (L3,
-L12, L16, L21, L26), C 2,300 (L4, L13, L15), D 2,000 (L5, L6, L7, L22), E 2,700 (L14, L24), F 1,800 (L8, L9, L10,
-L18), G 1,500 (L11, L23) and the integration. No builder waits at the start: every first leg needs only `R11Defs`
-and compiled round-10 modules. A leg whose imports are not DONE starts against their frozen types as explicit
-hypotheses (the brief's rule 6); this matters for L21, L23, L24, L26. **Critical path:** L8 → L9 (F, 150 min) and
-L11 → L23 (G, 165 min) meet when G discharges C1 and C2; then L26. **Wall estimate: 3.5 to 5 hours to M3**
-(E's 2,700 lines at 890 lines per hour are 3 hours; the lock is shared, and one compile waited up to 4 minutes
-during the design). The dependency on people or hardware: eventeo must stay up (it lost power once at 02:15 UTC);
-nothing else.
+**28 legs before the integration (L0, 26 proving legs, L15b), about 14,300 lines** (the sum of the column; check
+files and notes not counted). The builder column is the seven-builder assignment; Amendment 1 (A.4) has each
+builder's order, the four-builder assignment and the schedule. Per builder of seven: A 1,900 lines (L0, L1, L2,
+L17, L19, L20, L25), B 2,050 (L3, L12, L16, L21, L26), C 2,300 (L4, L13, L15, L15b), D 2,000 (L5, L6, L7, L22),
+E 2,700 (L14, L24), F 1,400 (L8, L9, L18), G 1,900 (L10, L11, L23) and the integration. No builder waits at the
+start: every first leg needs only `R11Defs` and compiled round-10 modules. A leg whose imports are not DONE
+starts against their frozen types as explicit hypotheses (the brief's rule 6); this matters for L13 to L15 and
+L17 (they need W1), and for L20, L21, L23, L24, L25 and L26.
+
+**Critical paths.** (1) The count: L8 → L9 (F, 150 min) and L11, L10 → L23 (G, 210 min) meet when G discharges
+C1. (2) The odd digits: L13 → L15 (C, 150 min) and L14 (E, 150 min) → L15b → L20 (E6) → L25 (F1); E6, F1 and then
+F2 wait for O1 to O3. Both end in L26 (F2, F3).
+
+**Wall estimate.** Seven builders: about 4 hours to M3 (235 minutes by the schedule of Amendment 1, A.4, if every
+estimate holds); allow 4 to 5.5 hours for the shared lock (one compile waited 4 minutes during the design) and
+for estimates that do not hold. Four builders: 395 minutes by the schedule; allow 6.5 to 9 hours. The dependency
+on people or hardware: eventeo must stay up (it lost power once at 02:15 UTC); nothing else.
 
 **The hand-over chain** (each arrow is a frozen statement; nothing but digits, `P`, lengths and integer relations
 crosses a leg):
 
-- odd digits: O1 → (`q`, `A`, `τ` of case I) → O2; O1 → (`A`, `τ` of case II) → O3; O1, O2, O3 → `odd_ends8`.
+- odd digits: O1 → (`q`, `A`, `τ` of case I) → O2; O1 → (`A`, `τ` of case II) → O3; O1, O2, O3 → `odd_ends8`
+  (leg L15b) → E6 and F1.
 - ends of an even digit: E1 → `Ineq7 P .127 (y³)` → E2 → (`Q`, `h`, `t`) → E3 (odd `Q`) and E4 → `EndRel` → E6
   (with E5) and A1.
 - middle: M1, M1b, M2, Y1, Y2 → M3 → `Ineq7 P .095 Z` → E2 → `MidRel` → A1.
@@ -533,7 +542,7 @@ crosses a leg):
 
 **Milestones and README wording.**
 - **M1** (L1 to L12): the additions to the layer compiled without `sorry`. Progress; nothing in the README.
-- **M2** (L13 to L24): `odd_ends8`, `top_ends8`, `even_end_list`, `mid_ineq`, `pair_alg`, `count_hit`,
+- **M2** (L13 to L24 and L15b): `odd_ends8`, `top_ends8`, `even_end_list`, `mid_ineq`, `pair_alg`, `count_hit`,
   `special_digits` for every prime `P ≥ 2·10⁶`. Progress; nothing in the README.
 - **M3** (L25 to L27): `c12_34_R11 : Field34` with no hypothesis, standard axioms, integrated. The README says
   "`c12_34` built, not audited" until L28. After the audit: "proved in Lean from its written proof (eight-bridge,
@@ -542,13 +551,21 @@ crosses a leg):
 - **At every milestone** the package remains a Lean check of the assembly from its remaining hypotheses, not a
   Lean proof of conjecture 12.
 
-**Kill criterion.** Stop the round and hand back to the director if any of these happens:
-- C1 (`count2P`) or C4 (`count_hit`) is not compiled after 4 hours of its builder's work;
+**First actions** (stated in full in Amendment 1, A.2). L8 begins with `l8_majorant`
+(`3/2 + C(16, 8)/4⁸ < 1.698`). L23 begins with `l23_row22`: for row (2, 2) the arc holds its residues and the
+main term exceeds the error bound, for every `P ≥ 2·10⁶` and every cube run `Ec ≥ E8 P`, in exact rationals.
+Neither needs another leg.
+
+**Kill criterion.** A builder stops and hands back, and the director decides about the round, if any of these
+happens:
+- `l8_majorant` or `l23_row22` is not compiled within 45 minutes of its builder's start;
+- C1 (`count2P`) or C4 (`count_hit`) is not compiled after twice its estimate of its builder's work (C1: 3 hours;
+  C4: 4 hours);
 - C1 or C1m can be proved only with a constant worse than `7/8` or `.849`, or C4's row (2, 2) does not close in
   exact arithmetic: report the numbers, change nothing;
 - a frozen statement is found false in a way that needs a change to the text's mathematics, not merely a missing
   side condition;
-- the round passes 8 wall-hours without M2.
+- the round passes 8 wall-hours with seven builders (13 with four) without M2.
 
 In any of these cases, integrate nothing.
 
@@ -564,28 +581,31 @@ the factor `√P` exactly, no constant in front) → C2 (the two error terms wit
 class of frequencies, which no earlier round has done; round 10's `lemmaR` is for an odd prime and one triangle.
 The tests of C1m and C1 show slack in the statements (mass `.980` of the bound, error `.34` of the bound) but a
 formal proof must reach the stated constants. If it cannot, this route does not prove `c12_34` at `P = 2·10⁶`, and
-that is the second kill criterion.
+that is a kill criterion. The two closed inequalities that decide the route (`l8_majorant`, `l23_row22`) are the
+first actions of L8 and L23, with 45 minutes each (Part 4), so a failure shows at the start and not after C1 to
+C3 are built.
 
 Other risks, in the order of their weight:
 
 1. **The four deviations of Part 2.3 are the designer's.** They are short and tested (enumeration at small primes,
-   exact sizes, real ends at two primes), but no second reader has seen them, and D-1 and D-2 replace citations
-   that the text's author chose.
+   exact sizes, real ends at two primes), and the independent audit wrote each out as a proof
+   (`r11-work/AUDIT-R11.md`, Task 1). D-1 and D-2 still replace citations that the text's author chose.
 2. **Exact constants with almost no room:** `.499652 < .5`; the six sizes of case I below `2,000,000` by as little
    as 696; `.094376 < .095`; `V(0) > .623` by `.0006`; the weights by `.000155`. Each is a closed inequality that
    holds, but a builder who replaces a bound of the text by a rounder one will fail; the brief says so.
 3. **Round 10 is imported before its build audit and its integration are finished.** The round-10 modules in the shared build directory are what
    `R11Reuse` checked (46 names). A correction or a rename in the integration of round 10 moves our imports; the
    integration leg L27 follows the same procedure as round 10's.
-4. **O2 is one builder's 2,000-line port** and is on no other leg's path except F2's; E also has C5. If E falls
-   behind, C5 (independent of O2) moves to G after L23.
+4. **O2 is one builder's 2,000-line port.** It is on the path of `odd_ends8` (L15b), hence of E6, F1 and F2; E
+   also has C5. If E falls behind, C5 (independent of O2) moves to F after L18: F has the lightest load of seven.
 5. **M2 needs the full-length windows.** Round 8's `middle_runs` is for the square window of `a` at a length
    `E ≤ min(u, v)`; M2 needs lengths `u` and `v`, the low window of `c`, and the second segment. The pattern is the
    same; the proof is new.
 6. **A1 is a long case analysis** (two end rows, two middle fractions). The contributor's `lift_pair` gives the
    first step; the rest is a finite check that should be organised by the cube identity `X³ = 27d³·(3α)²·(3γ)`
    (so `(3α)²(3γ)` is a cube among twenty values), not by enumeration of all fractions.
-7. **The lock** is shared with the integration round until about 07:00 UTC.
+7. **The lock** is shared with the other rounds and with an audit build of 942 modules that runs until about
+   09:00 UTC (the director's figure of 06:20 UTC): a compile may wait several minutes.
 8. **The source texts are checked by AI readers only**, as the README says for this field ("contributed, written,
    checked twice").
 
@@ -605,6 +625,9 @@ about round 11.
   the "few seconds" that ivory allows. Repeated at small sizes it took under two seconds and passed.
 - The first compiles of `R11Layer` and `R11Eight` (04:34 UTC) were run with their START and END lines filtered
   out; both were compiled again with the lines kept.
+- **A second slip, in Amendment 1.** The schedule script `design11-work/sched.py` (well under a second) was
+  started on ivory in the same command that read the load, and the load was 4.07, above the 2.5 at which nothing
+  may start. Its second run was made on eventeo. Amendment 1 compiled nothing and changed no sketch file.
 - Nothing was written under `/tmp` or `/dev/shm`. No Lean, lake, cargo or npm ran on ivory. Every call had an
   explicit timeout under ten minutes; no sleep, no wait loop, no polling. On eventeo: one process at a time,
   `nice -n 19`, 1.5 GB cap for the scripts, compiles only through `compile.sh`; the longest script run took 4

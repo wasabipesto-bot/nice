@@ -4,20 +4,28 @@ Labels: [P] proved here, [C] computed (program and range), [J] judgement, [L] le
 
 ## State and next step
 
-State at 2026-12-24 06:05 UTC: **the report is complete; nothing is pending and nothing of mine runs on any machine.**
+**Refereed and repaired, 2026-12-24 06:31 UTC** (report of the referee: `W3/REFEREE-C4-PROVE.md`, interim; every point
+accepted; no statement changed other than at the places listed). Changed places, by line of this file: D1 §0
+item 2 (l. 52) and §2 Proposition 2.1 (l. 122); D2 §2 Corollary 2.3 (l. 143 to 156); D3 §3.2 Proposition 3.2
+(l. 193 to 198); D4 §3.1 (b) (l. 180), with no change to what §0, §3.4, §3.5 and §5 say about C4.2; D5 §5.1 R1
+(l. 503) and R2 (l. 508); D6 §4.2 "What this gives" (l. 433); D7 §3.2 after Corollary 3.3 (l. 221), §4.2 Remark
+(l. 413), §4.3 first paragraph (l. 443); remarks taken in: on Theorem K, §0 item 3 (l. 62) and §3.4 (l. 292); on
+Proposition 4.1 (b), (c), §4.1 (l. 331).
+
+State at 2026-12-24 06:31 UTC: **the report is complete; nothing is pending and nothing of mine runs on any machine.**
 
 - **Written:** §0 (result in short), §1 (the pinned problem in formulas, Lemma 1.1), §2 (baselines), §3 (dense
   lists: C4.2, Propositions 3.1 and 3.2, Corollary 3.3, the table of exact counts for b ≤ 40, Theorem K), §4 (tree
   join; Lemma W with its exhaustive check for b ≤ 34 and the window identity, Theorem W′, Propositions W″ and W‴;
   exhibits at b = 64, 80, 97, 98, 100, 120, 128), §5 (routes and why each stops), §6 (what a Lean builder could
   take), §7 (weakest steps, not covered).
-- **M4** (`justin@mayalaran`, `~/claude/w3-c4a/`): two runs of `count_small`. The first (bases 7 to 21, under a
+- **M4** (`justin@mayalaran`, folder `w3-c4a` in the lease folder that `W3/BRIEF.md` names): two runs of `count_small`. The first (bases 7 to 21, under a
   second) ran in the foreground of the call that compiled the program, at `nice -n 19`, at about 05:33:30 UTC
   (my call was issued at 05:33:26); it was not detached and its PID was not recorded; the busy count had been
   read (0) at 05:30:49. The second: PID 6227, started 2026-12-24 05:33:40 UTC (from `date -u` in the starting
   call; busy count 0 read in its own call at 05:33:35), ended by itself after base 40 (1,483 s for that base).
   Outputs copied to `W3/c4a/`. Nothing runs.
-- **eventeo** (`claude@eventeo`, `~/research/w3-c4a/`): six runs, one at a time, each at `nice -n 19` with the
+- **eventeo** (folder `~/research/w3-c4a/`): six runs, one at a time, each at `nice -n 19` with the
   start time from `date -u` in the starting call: PID 36904 from 05:37:37 UTC, PID 38340 from 05:41:38 UTC,
   PID 42614 from 05:50:40 UTC, PID 44796 from 05:57:22 UTC, PID 45940 from 06:00:11 UTC, PID 46788 from
   06:02:50 UTC. All ended, outputs copied to `W3/c4a/`; hold file `~/research/keep-up.w3-c4a` removed (last time
@@ -41,7 +49,7 @@ Nothing here settles conjecture 4, and the dense regime is **not** closed. What 
    one interval; (ii) x + y lies in a set of residues mod b − 1; (iii) the digit lists D(x) (of x alone) and E(y)
    (of y alone) have no repeat and are disjoint; (iv) the window value W(x, y) = ⌊n³/b^L⌋ mod B has no digit in
    D(x) ∪ E(y).
-2. **[P] §2.** The trivial join and a mask join list the output at cost poly(b)·(1 + min(|X|·|Y|, 2^b·M + Q)),
+2. **[P] §2.** The trivial join and a mask join list the output at cost poly(b)·(1 + M + min(|X|·|Y|, 2^b·M + Q)),
    Q the number of pairs with (i), (ii), (iii). So, where 2^b ≤ M^(1−δ), the pinned bound can only fail on inputs
    with more than b^k·M^(2−δ) such pairs of which less than a share b^(−k) passes the window; for shorter lists
    the disjointness (iii) is a second, separate cost.
@@ -50,7 +58,9 @@ Nothing here settles conjecture 4, and the dense regime is **not** closed. What 
    is (b/(b − 4s))^s = e^(0.051·b) in the model and is measured here exactly for b ≤ 40. C4.2 lists the pairs passing
    half of the window; its output term is then larger than Z by e^(Θ(b)), and its cost formula loses every saving
    at window width 2s/3. A reduction (Theorem K): a per-suffix *window query* at cost |A|^(1−δ₀) + output gives
-   the pinned bound for every input with M ≥ b²·4^b. That query is the open kernel of the dense regime.
+   the pinned bound for every input with M ≥ b²·4^b. That query is the open kernel of the dense regime; Theorem K
+   does not reduce conjecture 4 as a whole to it (the inputs with b^(k′/δ) < M < b²·4^b and many forced-compatible
+   pairs stay uncovered).
 4. **[P] §4.** An explicit product family of valid lists, of sizes about b^(s/2−2) each, on which **every** pair
    fails `JoinPasses` for one reason: a single digit a is both the leading digit of n² (a forced digit) and the
    top window digit (Lemma W, Theorem W′). On sublists of it Z = 0 while any algorithm that tests the window pair
@@ -109,7 +119,9 @@ their statements carry [P].
 ## 2. Baselines: what is settled without any idea
 
 **Proposition 2.1 (trivial join) [P].** Testing every pair with Lemma 1.1 lists `joinOutput` at cost
-c₁·b^(k₁)·(1 + |X|·|Y|). So the pinned bound (with k ≥ k₁ + k′) holds on every input with
+c₁·b^(k₁)·(1 + M + |X|·|Y|) (the term M: if one list is empty the product is 0, but a program that reads its
+input, or moves it out of the cells where the output is written, still spends up to M). So, for δ ≤ 1 (then
+M ≤ M^(2−δ)), the pinned bound (with k ≥ k₁ + k′ and C = 2c₁) holds on every input with
 |X|·|Y| ≤ b^(k′)·(1 + M^(2−δ) + Z), in particular whenever M ≤ b^(k′/δ). ∎
 
 Call x *alive* if D(x) has no repeat, y alive if E(y) has no repeat; H(x), G(y) ⊆ {0, …, b−1} are then the digit
@@ -128,14 +140,20 @@ test (iv), and write the pair if it passes. *Correctness*: Lemma 1.1. *Cost*: pe
 operations plus a binary search (≤ b·log₂ b steps); the pairs for which W is computed are exactly the pairs with
 (i), (ii), (iii). ∎
 
-**Corollary 2.3 [P].** Fix δ ∈ (0, 1) and k′. The pinned bound (with that δ and a suitable k, C) holds on every
-input that satisfies one of
+**Corollary 2.3 [P].** Fix δ ∈ (0, 1) and k′. One program, the mask join of Proposition 2.2, meets the pinned
+bound (with that δ and a suitable k, C) on every input that satisfies one of
 - (a) |X|·|Y| ≤ b^(k′)·(1 + M^(2−δ) + Z) (in particular M ≤ b^(k′/δ), regime (i) of the brief; and every input
   whose shorter list has at most b^(k′)·M^(1−δ) entries);
 - (b) 2^b ≤ M^(1−δ) and Q ≤ b^(k′)·(1 + M^(2−δ) + Z).
 
-So an input on which the bound can fail has **more than b^(k′)·M^(2−δ) forced-compatible pairs, of which less than
-a share b^(−k′) passes the window**, or lies in the range b^(k′/δ) < M < 2^(b/(1−δ)) (regime (iii)). ∎
+*Proof.* K ≤ |X| gives K·|Y| ≤ |X|·|Y|, and Q ≤ |X|·|Y|: the mask join costs at most
+c₂·b^(k₂)·(1 + M + 2·|X|·|Y|) on every input, which on (a) is at most 4c₂·b^(k₂+k′)·(1 + M^(2−δ) + Z), because
+M ≤ M^(2−δ). On (b), K·|Y| ≤ (b − 1)·2^b·M ≤ (b − 1)·M^(2−δ), and Q is bounded by hypothesis. The program makes no
+test of (a) or (b) (condition (a) contains Z and could not be tested in advance): conjecture 4 asks for one
+program, and this one serves both cases. ∎
+
+So an input on which the mask join can fail the bound has **more than b^(k′)·M^(2−δ) forced-compatible pairs, of
+which less than a share b^(−k′) passes the window**, or lies in the range b^(k′/δ) < M < 2^(b/(1−δ)) (regime (iii)).
 
 The whole content of conjecture 4 beyond bookkeeping is therefore the window condition (iv) applied to many
 forced-compatible pairs at once (dense lists, §3), and the disjointness (iii) when 2^b cannot be paid (§4 and the
@@ -159,8 +177,10 @@ What it lacks for the pinned statement:
   formula) For o = 0 the term M·2^b·√(U·b^w·d) is at least M·2^b·U, more than the trivial join, as soon as
   w + ⌈(e + w)/2⌉ ≥ s + e, in particular for every w ≥ (2s + e)/3. So its cost bound gives no saving beyond about
   two thirds of the window, and what it lists is Z_w, not Z.
-- **(b) Density in the sense M ≥ B^(19/20) for the larger list.** Its work per suffix and class is a function of U
-  (the whole range of prefixes), not of |X|; a list X far thinner than U^(1−ε) is outside it.
+- **(b) Density in the sense M ≥ B^(19/20) for the larger list.** It assumes only max(|X|, |Y|) ≥ B^(19/20) and
+  nothing else about either list (its notes: "holes anywhere, or one very short list"). Its work per suffix and
+  class is a function of U (the whole range of prefixes), not of |X|, which is why the larger list must be that
+  long. Inputs with **both** lists shorter than B^(19/20) are outside it.
 - **(c) The range of b.** The factor 2^b is absorbed by M^(1/100) only for ln b ≥ 729.6 (referee A).
 - **(d) No RAM program** (the same holds for everything in this report).
 
@@ -170,9 +190,12 @@ What it lacks for the pinned statement:
 with Z ≥ max(1, M^(2−δ)) its cost is at most 3C·b^k·Z. ∎ (C·b^k·(1 + M^(2−δ) + Z) ≤ 3C·b^k·Z.)
 
 **Proposition 3.2 [P].** Let b ≥ 12 (so L ≥ 3), n ∈ A b, and suppose `MiddleUsesLeftover b n` (the property of
-conjecture 3). Then `JoinPasses b x y` for the pair with n = xB + y.
+conjecture 3). Then `JoinPasses b x y` for the pair x = ⌊n/B⌋, y = n mod B (so n = xB + y), which is a valid
+pair: U/b ≤ x < U and y < B.
 
-*Proof.* n ≥ b^(L−1), so len(n²) ≥ 2L − 1 and len(n³) ≥ 3L − 2. The low parts of `forcedDigits` are the digits of
+*Proof.* First n ≥ b^(L−1): if n < b^(L−1) then len(n²) ≤ 2L − 2 and len(n³) ≤ 3L − 3, so
+λ(n) ≤ 5L − 5 < 5L − 3 ≤ b and n ∉ A b. With n < b^L (Lemma 1.1 (c)) this gives U/b ≤ x < U. So len(n²) ≥ 2L − 1
+and len(n³) ≥ 3L − 2. The low parts of `forcedDigits` are the digits of
 n² and of n³ at positions 0, …, s − 1. If the squares of the ends xB ≤ n ≤ xB + B − 1 have the same length ℓ and
 agree in their top c digits, then n² has length ℓ and the same top c digits (⌊·/b^(ℓ−c)⌋ is monotone); so the third
 part of `forcedDigits` is the list of the digits of n² at positions ℓ − 1, …, ℓ − c for some c ≤ s, and
@@ -195,7 +218,7 @@ it suffices that ln b·(δ(b−1)/10 − 3) ≥ 0.85b. For ln b ≥ 9/δ the lef
 0.05b ≥ 0.9 + 27/δ holds because b ≥ e^(9/δ) ≥ 18 + 540/δ for δ ≤ 1. Then Proposition 3.1. ∎
 
 So on the lists of the actual search (complete, or complete after the end tests) the pinned conjecture says:
-**the n ∈ A_b whose 4s forced end digits are distinct and absent from the s cube digits above position L can be
+**the n ∈ A_b whose up to 4s forced end digits are distinct and absent from the s cube digits above position L can be
 listed in b^(O(1)) operations each.** The "subquadratic exponent" has content only where
 M^(2−δ) ≥ Z, which for lists of generic pass rate ρ = Z/M² = e^(−Θ(b)) means M ≤ ρ^(−1/δ) = e^(O(b)/δ): regimes (i)
 and (iii) [J: the rate is the model's; Corollary 3.3 is the proved instance].
@@ -266,6 +289,9 @@ c·b^(k₀)·(|Y|·K + |Y|·Σ_c |A_c|^(1−δ₀) + Z), and Σ_c |A_c|^(1−δ�
 If M ≥ b²·4^b then (b·2^b)^(δ₀) ≤ M^(δ₀/2). ∎
 
 This is the precise form of "for dense lists a factor 2^b is affordable": it is affordable **given the query**.
+It is not a reduction of conjecture 4 as a whole to the window query: Theorem K and Corollary 2.3 together leave
+the inputs with b^(k′/δ) < M < b²·4^b that have many forced-compatible pairs, where the factor (b·2^b)^(δ₀) is not
+absorbed by a power of M.
 C4.2 supplies the query only for the cut window and with |A|^(1−δ₀) replaced by a power of U. For the full window
 nothing known answers WQ faster than out·e^(Θ(b)) even for A the whole range (§5). Conversely, by Corollary 3.3
 the pinned conjecture implies an amortised form of it on the complete lists.
@@ -302,7 +328,8 @@ squares (cubes) of its ends have equal length and agree in their top c digits, s
 and xB + B − 1 (monotonicity, as in Proposition 3.2), and the cap s is the same: the node's list is a prefix of
 the corresponding part of D(x). A sublist of a list without repeats has none, and sublists of disjoint lists are
 disjoint. The number of node pairs: each leaf pair has at most (s + e + 1)(s + 1) pairs of ancestors. (b), (c)
-are immediate. ∎
+hold by the definition of the class of algorithms they speak about; they are not lower bounds for any algorithm
+outside that class (one that decides the window for many pairs at once), and none is claimed. ∎
 
 So the worst case of the tree join over arbitrary valid lists is governed by Q, and the question of the brief
 becomes: are there valid lists with Q large and Z small? On complete lists Q/Z is the window factor of §3.3. The
@@ -383,7 +410,7 @@ With κ = 1 every n of the family has len(n²) = 2L − 1 and b^(L−1)·√a �
 b^(3L−2) ≤ n³ < b^(3L−1) (as (a+1)^(3/2) ≤ b^(3/2)), λ(n) = 5L − 2; if (a+1)³ ≤ b² then n³ < b^(3L−2),
 λ(n) = 5L − 3. So (i) holds on the whole family when b ≡ 3 (mod 5) and a³ ≥ b², or b ≡ 2 (mod 5) and
 (a+1)³ ≤ b². (For b ≡ 1 (mod 5), λ ≤ 5L = b − 1 and A_b is empty.) Condition (ii) holds on the sublists with
-x ≡ r₁, y ≡ r₂ (mod b − 1), r₁ + r₂ ∈ R_b.
+x ≡ r₁, y ≡ r₂ (mod b − 1), (r₁ + r₂) mod (b − 1) ∈ R_b.
 
 **Proposition W‴ (sizes for κ = 1) [P].** Let s ≥ 8 (that is b ≥ 77) and a ∈ {1, …, b − 1}. There are x₀, y₀
 such that Theorem W′ applies with κ = 1 to X = {x₀ + i·b^h : 0 ≤ i < I}, Y = {y₀ + j : 0 ≤ j < J},
@@ -403,13 +430,20 @@ For i < I: ψ(x₀ + i·b^h, y) − ψ(x₀, y) = 3·i·y²/(b^g·B) ≤ 27·i·
 **What this gives.** On X′ × Y′ ⊆ X × Y (X′, Y′ any sublists of residue classes as above) the output is empty
 by a one-line reason, the same for all pairs, while the tree join tests the window of every pair with (iii):
 cost Q(X′, Y′), Z = 0. The family has at least ⌊b^(s/2−2)/108⌋ entries on each side for κ = 0 and ⌊b^(s/2−5/2)/108⌋ for κ = 1
-(s ≥ (b − 6)/10), far beyond 2^(O(b)) for large b; its sublists cover all of regime (iii). Lemma W is also a first case in which condition (iv) is decided for a whole
+(s ≥ (b − 6)/10). **[P]** Where ⌊b^(s/2−2)/108⌋ ≥ 2^(b/(1−δ)), the κ = 0 rectangle has room for lists of every
+size in regime (iii) (b^(k′/δ) < M < 2^(b/(1−δ))); as s/2 − 2 ≥ (b − 46)/20, that inequality holds for all large b
+(an estimate of the threshold: ln b ≈ 20·ln 2/(1 − δ), b ≈ e^(14/(1−δ))), and at no base of the exhibits of §4.3.
+**[J]** Whether enough alive entries of one residue class remain in the rectangle there is not proved (§4.3).
+Lemma W is also a first case in which condition (iv) is decided for a whole
 rectangle at once: when U | x² the window is the digit string of the fractional part of the smooth function ψ.
 
 ### 4.3 Exhibits by exact computation
 
-`W3/c4a/exhibit.py` builds the rectangle of Theorem W′ with exact integer tests of its hypotheses (I, J as large
-as the hypotheses allow from the chosen x₀, y₀), checks the conclusion of Lemma W on the four corners and 20,000
+`W3/c4a/exhibit.py` builds the rectangle of Theorem W′ with exact integer tests of its hypotheses (from the chosen
+x₀, y₀: J is the largest with ψ(x₀, y₀ + J − 1) < k + (a + 3/4)/b, then I is the largest allowed by (W2) and
+ψ(x₁, y₁) < k + (a + 1)/b; so I is maximal for that J, and J is not maximal in general: at the three κ = 1
+rectangles, b = 97, 98, 128, one more suffix still satisfies the hypotheses, as the referee found,
+`W3/c4a-ref/exhibit_hyp.txt`; nothing below depends on it), checks the conclusion of Lemma W on the four corners and 20,000
 random pairs with the pinned definitions, takes the sublists X′ (one residue class mod b − 1, D(x) without repeat)
 and Y′ (one class, E(y) without repeat), counts the pairs with disjoint digit sets, and evaluates the pinned
 `JoinPasses`, `A b` and `Nodup` on them. Run on eventeo.
@@ -466,12 +500,14 @@ digits of (x/b^h)² and (x/b^h)³; no soft argument gives it).
 Wanted: for a suffix y and a mask F, the prefixes x (of a class, or all) whose window W(x, y) has no digit in F,
 at cost b^(O(1)) per answer or |A|^(1−δ₀) in all. The answers are a share (1 − |F|/b)^s = e^(−Θ(b)) of the range.
 
-- **R1, classes on which the window is constant (C4.2).** [P] On average U/B = b^e prefixes share a full window
-  value for a given y, so classes of constant full window are single prefixes; with the lowest w digits the
-  classes are progressions, their number per suffix is about √(U·b^w·d), and the saving is gone at
-  w ≥ (2s + e)/3 (§3.1). What is listed is Z_w.
-- **R2, linearisation in the upper half of x.** [P] With t = ⌈(s + e)/2⌉ and x = x′ + b^t·x″:
-  n³ ≡ n₀³ + 3n₀²·B·b^t·x″ (mod N), n₀ = x′B + y, because (B·b^t)² ≡ 0 (mod N). For fixed (y, x′) the window is
+- **R1, classes on which the window is constant (C4.2).** [J] (model and order-of-magnitude counts) On average
+  U/B = b^e prefixes share a full window value for a given y, so classes of constant full window are single
+  prefixes; with the lowest w digits the classes are progressions, their number per suffix is about
+  √(U·b^w·d), and the saving is gone at w ≥ (2s + e)/3 (the arithmetic of §3.1 (a), labelled there). What is
+  listed is Z_w.
+- **R2, linearisation in the upper half of x.** [P] (this congruence only) With t = ⌈(s + e)/2⌉ and
+  x = x′ + b^t·x″: n³ ≡ n₀³ + 3n₀²·B·b^t·x″ (mod N), n₀ = x′B + y, because (B·b^t)² ≡ 0 (mod N). [J] (the rest of
+  this item: counts of the uniform model) For fixed (y, x′) the window is
   the top s digits of an arithmetic progression of b^(s+e−t) ≈ √U terms modulo b^(2s+e−t). There are about √U
   points for B cells: a descent on the window digits from the top with a lattice-point test per cell visits
   about (b − |F|)^(s/2) cells per (y, x′) before the cells hold single points, i.e. U·(1 − |F|/b)^(s/2) per suffix,

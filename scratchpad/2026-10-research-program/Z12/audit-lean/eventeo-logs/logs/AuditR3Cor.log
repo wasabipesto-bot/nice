@@ -1,0 +1,27 @@
+Niceness.Audit.Corollaries.not_conj2 : ¬Niceness.conj2
+Niceness.Audit.Corollaries.nice_numbers_unbounded : ∀ (B : ℕ), ∃ b ≥ B, ∃ n ≥ B, Niceness.Nice b n
+Niceness.Audit.Corollaries.exists_other_nice : ∃ b n, Niceness.Nice b n ∧ b ≠ 10
+Niceness.Audit.Corollaries.every_large_base : ∃ B, ∀ b ∈ Niceness.powTwoFamily, B ≤ b → ∃ n, Niceness.Nice b n
+Niceness.Audit.Corollaries.many_nice : ∃ B,
+  ∀ b ∈ Niceness.powTwoFamily, B ≤ b → 11 * Niceness.Audit.mainTerm b ≤ 25 * ↑(Niceness.niceList b).length
+Niceness.Audit.Corollaries.growth : ∀ (B : ℕ),
+  ∃ b ≥ B, ↑b ^ (2 / 3 * ↑(Niceness.rootLen b)) ≤ ↑(Niceness.niceList b).length
+@Niceness.Audit.SievePos.A_pos : ∀ {b : ℕ}, b ∈ Niceness.powTwoFamily → 2 ^ 7 ≤ b → 0 < (Niceness.A b).card
+def Niceness.conj2 : Prop :=
+∃ ε,
+  0 < ε ∧
+    ∃ p g,
+      (g =o[Filter.atTop] fun b => ↑(Niceness.rootLen b)) ∧
+        ∀ (b : ℕ),
+          2 ≤ b →
+            Niceness.RAM.RunsWithin p [b] (↑b ^ ((1 / 2 - ε) * ↑(Niceness.rootLen b) + g b)) fun t =>
+              Niceness.RAM.outputList t = Niceness.niceList b
+def Niceness.Audit.mainTerm : ℕ → ℝ :=
+fun b => ↑(Niceness.A b).card * ((↑b - 1) * ↑b.factorial / ↑b ^ b)
+'Niceness.Audit.Corollaries.not_conj2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.nice_numbers_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.exists_other_nice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.every_large_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.SievePos.A_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 4.6 s, peak RSS 6.59 GiB (6908160 KiB), exit 0

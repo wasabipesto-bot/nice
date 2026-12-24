@@ -96,3 +96,12 @@ for d, q in ((1, 1), (1, 5), (8, 40), (9, 5)):
         s = S5q(d, q, t)
         assert prev is None or s <= prev; prev = s
 print('monotone spot check ok')
+# slack distribution of w72 (audit addition)
+sl = []
+for j in range(1, 144):
+    z = D(j) / D(72); f = (2 - z + sin_dec(PI * z) / PI) / 4
+    v = min(D(1), 2 * f + D(2) / D(m0)); w = D(W[j - 1].numerator) / D(W[j - 1].denominator)
+    sl.append((w - v, j))
+sl.sort()
+print('w72 slacks below 1e-7:', [(j, '%.2e' % float(s)) for s, j in sl if s < D('1e-7')])
+print('w72 slacks below 1e-8:', [(j, '%.2e' % float(s)) for s, j in sl if s < D('1e-8')])
