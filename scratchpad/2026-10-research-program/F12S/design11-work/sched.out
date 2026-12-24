@@ -1,0 +1,25 @@
+28 legs, 1480 min (24.7 builder-hours), 14268 lines
+no dependency on another leg: L0 L1 L2 L3 L4 L5 L6 L8 L10 L11 L12 L16 L18 L22 (14 legs)
+depend on L2 (W1) only: L13 L14 L15 L17
+longest dependency chain: L26 <- L23 <- L9 <- L8 = 320 min
+== seven builders
+  A:  200 min  1908 lines  L0@5 L2@45 L1@60 L17@140 L19@190 L20@195 L25@200
+  B:  225 min  2050 lines  L3@40 L12@90 L16@125 L21@210 L26@240
+  C:  205 min  2310 lines  L13@60 L15@150 L15b@155 L4@205
+  D:  225 min  2000 lines  L5@45 L6@75 L7@135 L22@225
+  E:  230 min  2700 lines  L14@150 L24@230
+  F:  230 min  1800 lines  L8@60 L9@150 L18@185 L10@230
+  G:  165 min  1500 lines  L11@45 L23@235
+  rule 6: last DONE L26 at 240 min (4.0 h); strict: L26 at 400 min (6.7 h)
+  M1: rule 6 230 min, strict 250 min
+  M2: rule 6 235 min, strict 350 min
+  M3: rule 6 240 min, strict 400 min
+== four builders
+  1:  380 min  4460 lines  L2@40 L18@75 L13@135 L15@225 L14@375 L15b@380
+  2:  375 min  3508 lines  L0@5 L1@20 L16@55 L17@135 L12@185 L19@205 L24@285 L20@385 L25@390 L26@395
+  3:  365 min  3350 lines  L5@45 L6@75 L7@135 L3@175 L4@225 L21@275 L22@365
+  4:  360 min  2950 lines  L8@60 L9@150 L11@195 L10@240 L23@360
+  rule 6: last DONE L26 at 395 min (6.6 h); strict: L26 at 470 min (7.8 h)
+  M1: rule 6 240 min, strict 240 min
+  M2: rule 6 385 min, strict 395 min
+  M3: rule 6 395 min, strict 470 min

@@ -6,16 +6,16 @@ Working files: `W3/pa/`.*
 
 ## State and next step
 
-- **Refereed and repaired, @@TM@@ UTC (2026-12-24).** Referee's report: `W3/REFEREE-P4-TBA.md` (evidence `W3/pa-ref/`).
+- **Refereed and repaired, 06:21 UTC (2026-12-24).** Referee's report: `W3/REFEREE-P4-TBA.md` (evidence `W3/pa-ref/`).
   Its verdict: no error in the mathematics of the route; Lemma AC, Lemma ME, Corollary U4, Lemma PL proved as
   stated; Theorem U4, the first display of Proposition 5.1 and Theorem TBA proved after two repairs of the size
   conditions. Both repairs and the small points asked for are made in this file. Changed places: §3.5, the
-  sentence under the table (line @@A@@); §4.1, (S₄) (viii) (lines @@B1@@–@@B2@@) and its two consequences (lines
-  @@B3@@–@@B4@@); §4.2, hypothesis of Theorem U4 (line @@C@@); §4.3, Step 2 (lines @@D1@@–@@D2@@) and Step 3 (d) (line @@E@@);
-  §4.4, the size of b₅(δ) and (viii) (lines @@F1@@–@@F2@@); §5.1, hypothesis of Proposition 5.1 (line @@G@@) and the
-  weighted form after it marked [J] (lines @@H1@@–@@H2@@); §5.3, (S₅), b₆(δ) with (B1) and (B2), hypothesis of
-  Theorem TBA, b_A(δ) (lines @@I1@@–@@I2@@), four places of its proof (lines @@J1@@–@@J2@@, @@J3@@, @@J4@@–@@J5@@, @@J6@@) and the check
-  for q = 1, 2 (lines @@K1@@–@@K2@@); §8, item 4 (lines @@M1@@–@@M2@@). No lemma, proposition or theorem changed other than
+  sentence under the table (line 257); §4.1, (S₄) (viii) (lines 285–288) and its two consequences (lines
+  292–293); §4.2, hypothesis of Theorem U4 (line 297); §4.3, Step 2 (lines 335–336) and Step 3 (d) (line 369);
+  §4.4, the size of b₅(δ) and (viii) (lines 386–394); §5.1, hypothesis of Proposition 5.1 (line 424) and the
+  weighted form after it marked [J] (lines 434–436); §5.3, (S₅), b₆(δ) with (B1) and (B2), hypothesis of
+  Theorem TBA, b_A(δ) (lines 483–496), four places of its proof (lines 507–510, 516, 525–526, 529) and the check
+  for q = 1, 2 (lines 540–544); §8, item 4 (lines 620–621). No lemma, proposition or theorem changed other than
   in its hypotheses. The words "not refereed" and "no independent referee" below (line 3, §0, the titles of
   §§4 and 5, §6, the end of §8's list) describe the state before that report.
 - **State: the report is complete in the form below; nothing of mine runs anywhere** (ivory: two runs of
