@@ -94,8 +94,9 @@ Read: `Statements.lean` lines 62 to 122, `Basic.lean`, `Machine.lean`, and the p
   odd, b − 1 is even): the output is empty and a program may test b first. Nothing follows.
 - **`commonTop` when the two ends have different lengths** returns []: this happens iff a power of b lies in
   ((xB)^j, (xB+B−1)^j] (j = 2 or 3), for at most one prefix per power; the pair then has fewer forced digits. For
-  equal lengths the list is the common leading digits, capped at s; it is never the whole number (the ends
-  differ). No effect on the statement.
+  equal lengths the list is the common leading digits, capped at s; for s ≥ 1 it is never the whole number (the
+  ends differ by B − 1 ≥ 1 before the power is taken), for s = 0 it is empty by the cap. No effect on the
+  statement.
 - **Lists of length 0 or 1.** `joinOutput` is [] if either list is empty; the bound is then
   C·b^k·(1 + M^(2−δ)), which a program meets by reading the two lengths. With both lists empty M = 0 and
   (0 : ℝ)^(2−δ) is 0 (or 1 if δ = 2): harmless, the "1 +" is there for this.
@@ -263,7 +264,7 @@ Let u ↦ x_u, v ↦ y_v be such that (x_u, y_v) satisfies clause 2 whenever ⟨
 vector is orthogonal to everything, so E(y_0) is disjoint from Z_D = ⋃_u D(x_u) and D(x_0) from Z_E = ⋃_v E(y_v):
 the lists D(x_u) share an alphabet of at most b − 2s digits, and all the E(y_v) one of at most b − |D(x_0)|. For
 an orthogonal pair the window must then avoid E(y_v) ∪ D(x_u), between 4s − 5 and 4s digits in the families of
-§7, that is 35 % to 40 % of the alphabet, with each of its s digits.
+§7, that is 31 % to 39 % of the alphabet, with each of its s digits.
 
 ### 5.3 The two families on which the window IS under control, and why neither helps
 
@@ -322,25 +323,50 @@ of the window, which §5.3 does not find together with clause 2.
 
 ### 6.2 Replication cannot pay for the window
 
-**Proposition Q [P] (arithmetic; its hypothesis on p is [C] and [J]).** Suppose a reduction sends each u to r₁
-prefixes and each v to r₂ suffixes, that no pair of copies of a non-orthogonal pair passes, and that each pair of
-copies of an orthogonal pair passes with probability at most p. If every orthogonal pair is to produce a passing
-pair with probability at least 1/2, then r₁·r₂ ≥ 1/(2p), so M = N·max(r₁, r₂) ≥ N·(2p)^(−1/2), and the bound of
-`conj4` is at least C·b^k·N^(2−δ)·(2p)^(−(1−δ/2)). With p ≤ e^(−γb), b ≥ 5d − 3 (the 2s ≤ (b+3)/5 entries of a
-list D or E must hold d markers) and d = c·log₂ N this is at least
+**Proposition Q [P] (arithmetic; its two hypotheses, on p and on b, are discussed below).** Suppose a reduction
+sends each u to r₁ prefixes and each v to r₂ suffixes, that no pair of copies of a non-orthogonal pair passes,
+and that each pair of copies of an orthogonal pair passes with probability at most p. If every orthogonal pair is
+to produce a passing pair with probability at least 1/2, then r₁·r₂ ≥ 1/(2p), so
+M = N·max(r₁, r₂) ≥ N·(2p)^(−1/2), and the bound of `conj4` is at least C·b^k·N^(2−δ)·(2p)^(−(1−δ/2)). If moreover
+p ≤ e^(−γb), b ≥ βd − 3 for constants γ, β > 0, and d = c·log₂ N, this is at least
 
-  N^(2 − δ + (5γc/ln 2)·(1 − δ/2) − o(1)),
+  N^(2 − δ + (βγc/ln 2)·(1 − δ/2) − o(1)),
 
-which is below N² only if c < 2δ·ln 2/(5γ(2 − δ)).
+which is below N² only if c < 2δ·ln 2/(βγ(2 − δ)).
 
-*Proof.* A union bound over the r₁r₂ pairs of copies gives r₁r₂p ≥ 1/2. The rest is substitution:
-(2p)^(−(1−δ/2)) ≥ e^(γb(1−δ/2))/2 ≥ e^(γ(5d−3)(1−δ/2))/2 and e^(5γd) = N^(5γc/ln 2). ∎
+*Proof.* A union bound over the r₁r₂ pairs of copies gives r₁r₂p ≥ 1/2, and max(r₁, r₂) ≥ (r₁r₂)^(1/2). The rest
+is substitution: (2p)^(−(1−δ/2)) ≥ e^(γb(1−δ/2))/2 ≥ e^(γ(βd−3)(1−δ/2))/2 and e^(βγd) = N^(βγc/ln 2). ∎
 
-With the measured rate (§7) γ ≈ 0.05 (the model value is −(1/10)·ln(3/5) = 0.051), the reduction would give a
-truly subquadratic algorithm for Orthogonal Vectors only in dimension c·log₂ N with c < 5.5·δ/(2 − δ) ≤ 5.5. The
-conjecture quoted in §1 lets c depend on ε and is believed for c → ∞ only; for every fixed c subquadratic
-algorithms are known (Abboud, Williams and Yu 2015: N^(2−1/O(log c))). So nothing follows, in agreement with the
-director's arithmetic.
+**Proposition Q′ (the base of an encoding through clause 2) [P].** Let b ≥ 7 and let every u ∈ {0,1}^d have
+prefixes x_(u,1), …, x_(u,r₁) and every v suffixes y_(v,1), …, y_(v,r₂), valid for b, such that for all copies the
+pair (x_(u,i), y_(v,j)) satisfies clause 2 (forced digits duplicate-free) exactly when ⟨u, v⟩ = 0. Then the sets
+of digits of the lists D(x_(u,i)) are different for different u, and b ≥ 1.385·d − 2. If the encoding uses one
+marker digit per coordinate (D(x_(u,i)) contains a_j iff u_j = 1, with distinct a_1, …, a_d), then b ≥ 5d − 3.
+
+*Proof.* The zero vector is orthogonal to every vector, so each D(x_(u,i)) and each E(y_(v,j)) is duplicate-free,
+and clause 2 for a pair says that the two sets of digits are disjoint. If D(x_(u,i)) and D(x_(u′,i′)) had the
+same set of digits with u_j ≠ u′_j, the suffix y_(e_j,1) (e_j the unit vector) would satisfy clause 2 with both or
+with neither, while e_j is orthogonal to exactly one of u, u′. So there are at least 2^d distinct subsets of the
+b digits, each of size at most 2s ≤ m = ⌊(b+3)/5⌋ ≤ b/2. By the entropy bound Σ_(k≤m) C(b, k) ≤ 2^(b·H(m/b))
+(H the binary entropy, valid for m ≤ b/2), and by concavity H(m/b) ≤ H(1/5) + H′(1/5)·(3/(5b)) with
+H(1/5) < 0.72193 and H′(1/5) = log₂ 4 = 2: 2^d ≤ 2^(0.72193·b + 1.2), that is b ≥ (d − 1.2)/0.72193 > 1.385·d − 2.
+With markers, the all-ones vector needs d distinct digits in a duplicate-free list of at most 2s ≤ (b+3)/5
+entries: b ≥ 5d − 3. ∎
+
+**The numbers.** With the measured rate (§7) γ between 0.0435 and 0.047 (the model value for large b is
+−(1/10)·ln(3/5) = 0.051), an encoding through clause 2 with replication gives a truly subquadratic algorithm for
+Orthogonal Vectors only in dimension c·log₂ N with c < 2δ·ln 2/(βγ(2 − δ)): for β = 1.385 between 19.6 and 23
+times δ/(2 − δ), for β = 5 (markers) between 5.4 and 6.4 times δ/(2 − δ). The conjecture quoted in §1 lets c depend
+on ε and is believed for c → ∞ only; for every fixed c subquadratic algorithms are known (Abboud, Williams and Yu
+2015: N^(2−1/O(log c))). So nothing follows, in agreement with the director's arithmetic.
+
+**Scope of Q and Q′ [P for the counting, J for the rest].** They exclude replication only for encodings in which
+the non-orthogonal pairs fail AT CLAUSE 2. If the non-orthogonal pairs may fail at the window instead, the only
+general bound on the base is 2^d ≤ b^ℓ (the maps are injective, Lemma R), that is d ≤ ((b+8)/10)·log₂ b: then b
+may be o(d), e^(γb) is N^(o(1)), and Proposition Q excludes nothing. Such an encoding needs a window that fails
+WITH CERTAINTY on every non-orthogonal pair; the one known way to make the window carry the inner product is
+C4.1, which fails at clause 2 (§5.3). So replication is excluded for the encoding of the brief (forced-digit
+disjointness), not for every conceivable one.
 
 ## 7. Computations [C]
 

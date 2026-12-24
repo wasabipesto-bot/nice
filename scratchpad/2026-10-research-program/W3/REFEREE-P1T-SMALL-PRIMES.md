@@ -4,21 +4,16 @@
 
 ## State and next step
 
-State at Thu Dec 24 06:22:14 AM UTC 2026 (`date -u` in the same call). Started 06:15:02 UTC.
-- Done: Lemma D, Proposition H read line by line (§2: proved as stated, no error or gap); Lemmas V, W, W4 read in
-  full (proved as stated). Own program `W3/pt2-ref/rref.c` + `beval.py`: all 144 integers of the §2.3 table and the
-  author's letter tallies at J = 4 agree at all 16 primes 5 ≤ q ≤ 61; B°_k ≤ T_1P_k exact at every 5 ≤ k ≤ q, ratios
-  as the author's to four places (`beval_J4.txt`; J = 3, 2 in `beval_J3.txt`, `beval_J2.txt`, also as the author's).
-- Parts of B_k vs true class sizes, J = 2, 3, 4: b = 10, 14 (full), 22 (depth ≤ 7): 186 comparisons, 0 below.
-- Full tree b = 22 (own program, direct digit check, M4, 7 s): T_1 … T_11 equal to MID §6; file
-  `W3/pt2-ref/tree_22_K11.txt` fetched; its parts comparison NOT yet run (ivory load was 3.53 at 06:22 UTC).
-- **Runs on the M4** (`~/claude/w3-pt2-ref/`): PID 7608, started Thu Dec 24 06:20:23 UTC 2026 (`date -u` in the
-  starting call; busy count 0 read in the call before): `nohup nice -n 19 sh run_m4.sh` = compile, `rref 22 11 -1
-  check` (done), then `rref 26 13 r0` for r0 = 0..25, one after the other, resumable per residue (r0 = 2 took 36 s).
-  End marker `~/claude/w3-pt2-ref/ALLDONE`. Nothing of mine runs on ivory or eventeo; eventeo never used.
-- **Next step** (when ALLDONE exists): fetch `out26_*.txt`, sum T_1 … T_13 and the class sizes of b = 26, compare
-  with the author's §4 table; run `beval.py --parts J` (J = 2, 3, 4) on `tree_22_K11.txt` and the summed b = 26
-  file (load ≤ 2.5); fill §§3–6 below (numbers side by side, §3/§4 verdicts, what Theorem 3 rests on, not covered).
+State at Thu Dec 24 06:43:10 AM UTC 2026 (`date -u` in the same call). Started 06:15:02 UTC. **Finished.**
+- Lemma D, Proposition H: proved as stated (§2). Lemmas V, W, W4: proved as stated (§5). Theorem 3: proved, on
+  Proposition H [P] and exact integers counted by three programs (§3, §7).
+- §4 of the text: T_1 … T_13 of b = 26 and all 90 class sizes of depth ≤ 12 recounted by my own program: equal (§4).
+- Proposition H part by part against exact trees: b = 10, 14, 22, 26, all to full depth, J = 2, 3, 4: 0 parts below
+  the true class size (§4).
+- Nothing of mine runs anywhere. M4: PID 7608 (started 06:20:23 UTC) ended; its marker `ALLDONE` holds
+  06:38:30 UTC; process gone at the last look. Left on the M4 in `~/claude/w3-pt2-ref/`: 33 files, 256 KB (`rref.c`,
+  `rref`, `run_m4.sh`, `run.log`, `START`, `ALLDONE`, `tree_22_K11.txt`, `out26_0..25.txt`); no process.
+- Next step (not mine): the director's decision on recording Theorem 3 and Corollary 4.
 
 ## 1. Verdicts
 
@@ -34,9 +29,11 @@ State at Thu Dec 24 06:22:14 AM UTC 2026 (`date -u` in the same call). Started 0
 | Lemma V (a)–(d) | proved as stated | [P], full reading |
 | Lemma W | proved as stated | [P], full reading |
 | Lemma W4 | proved as stated | [P], full reading |
-| §3.4 | not refereed (computed remarks; (iii) floating point); J = 3 and J = 2 figures of §2.3 confirmed | partly [C] |
+| §3.4 | not refereed (computed remarks; (iii) is floating point); only the J = 3 and J = 2 figures of §2.3 were re-evaluated (agree) | partly [C] |
 | §4: T_1 … T_9 of b = 26 | agree with the record (T_1 … T_8) and `W3/pt-ref/rt_26_K8.txt` (T_9) | read |
-| §4: T_10 … T_13 of b = 26 | see §5 below (own count on the M4) | [C] |
+| §4: T_10 … T_13 of b = 26 | confirmed by my own count; the product bound at q = 13 and T_{i+1} ≤ (b − 2i)T_i at b = 26, 1 ≤ i ≤ 12, now by two independent programs | [C] |
+| §2.4 / §3.3 per-node tests (`wtest.c`) | not re-run; replaced for Proposition H by my class-level comparison | — |
+| Lemma W, W4 as used in §3.4 (ii), (iii) | statements proved; the numbers of §3.4 not re-evaluated | [P] / not checked |
 
 ## 2. Lemma D and Proposition H, line by line [P]
 
@@ -133,3 +130,102 @@ The J = 3 and J = 2 figures of §2.3 also agree (`beval_J3.txt`, `beval_J2.txt`:
 checks against the proof). No code; a different digit method from `tally.c` (incremental formula, 128-bit) and
 `cert.py` (Python, (R′)² mod b^(i+1)). The earlier referee's `rt.c` was not used for the numbers.
 
+## 4. Exact trees: b = 26 in full, and Proposition H part by part [C]
+
+**b = 26, own count.** `rref 26 13 r0` for r0 = 0..25 on the M4 (PID 7608, one process, nice 19; 06:20:23 to
+06:38:30 UTC including the b = 22 run), summed by `merge26.py` into `W3/pt2-ref/tree_26_K13.txt`; digit-check counter
+M = 0 in all 26 files. Comparison `cmp26.py` → `cmp26_out.txt`:
+
+| k | T_k(26), mine | author §4 | T_k/(T_1P_k) | T_{k+1}/((b−2k)T_k) | independent programs |
+|---|---|---|---|---|---|
+| 1 | 22 | 22 | 1 | 0.9034 | record + rt.c + ptree + rref |
+| 2 | 477 | 477 | 0.9034 | 0.8101 | same |
+| 3 | 8 501 | 8 501 | 0.7318 | 0.7304 | same (+ tally.c, cert.py) |
+| 4 | 124 182 | 124 182 | 0.5345 | 0.6533 | same (+ tally.c, cert.py) |
+| 5 | 1 460 388 | 1 460 388 | 0.3492 | 0.5771 | record, rt.c, ptree, rref |
+| 6 | 13 485 392 | 13 485 392 | 0.2016 | 0.4999 | same |
+| 7 | 94 382 112 | 94 382 112 | 0.1008 | 0.4231 | same |
+| 8 | 479 208 297 | 479 208 297 | 0.04263 | 0.3462 | same |
+| 9 | 1 658 857 420 | 1 658 857 420 | 0.01476 | 0.2692 | rt.c (`rt_26_K8.txt`), ptree, rref |
+| 10 | 3 572 862 338 | 3 572 862 338 | 0.003973 | 0.1923 | ptree, rref |
+| 11 | 4 122 356 277 | 4 122 356 277 | 7.64·10⁻⁴ | 0.1154 | ptree, rref |
+| 12 | 1 902 776 240 | 1 902 776 240 | 8.82·10⁻⁵ | 0.03847 | ptree, rref |
+| 13 | 146 416 039 | 146 416 039 | 3.39·10⁻⁶ | — | ptree (children of depth 12), rref |
+
+(rt.c = the earlier referee's, ptree = the first assignment's `W3/pt/ptree.c` as run by the author, rref = mine;
+"record" = T_1 … T_8 as quoted in MID §6.) Also the 90 class sizes (units and X_{i,m}, i ≤ 12) of the author's
+`tree_26.txt`, summed over r0, equal mine: 0 differences. So T_10 … T_13 no longer rest on one program; the text's
+consequences (1), (2) of §4 (product bound at q = 13 by count; Conjecture T level by level at b = 26) now come from
+two independent programs [C].
+
+**Proposition H against exact trees** (`beval.py --parts`; my own full trees b = 10 (depth 5), 14 (7), 22 (11),
+26 (13)): every part of B_k (unit part U_J·Π(J,k); class m < J; class J ≤ m < k; capped class) against the true size of
+that class at every depth J < k ≤ q, for J = 2, 3, 4: 109 (b = 10, 14) + 203 (b = 22) + 284 (b = 26) = 596
+comparisons (`parts_small.txt`, `parts_full.txt`), **0 parts below the true count**; largest true/part 0.803 (b = 26,
+J = 2, k = 3, unit part); largest T_k/B_k 0.775. Since B°'s parts dominate B's, the same holds for B°. This tests
+Lemma D (b) in the mixed pattern at class level (each class J ≤ m < k is exactly that pattern).
+
+## 5. §3 (Lemmas V, W, W4): read in full [P]
+
+Not used by Theorem 3; I nevertheless read every line.
+- **Lemma V.** (a) parities; (b) twins t, t + q have equal d₂ (2r₀q = r₀b) and opposite types; bijections by CRT and
+  gcd(3r₀², b) = 1; (c) the counts f_π (type A, needs two free letters of parity π) and min(f₀, f₁) (type B);
+  (d) for j ≥ 2 the term t²b^(2j) vanishes mod b^(j+2), digits j, j+1 of the child's square are the low digits of
+  ⌊R²/b^j⌋ + 2Rt, 2Rt ≡ 2r₀t (mod 2b), w(t + q) = w(t) + r₀b flips ⌊w/b⌋ (r₀ odd); mod 4: b ≡ 2 (mod 4) gives
+  ⌊R²/b^j⌋ ≡ c + 2c₁ and w ≡ d₂ + 2Π₂(child). All correct. The remark that at j = 1 the twins have the same next
+  parity is right (t² ≡ t mod 2).
+- **Lemma W.** Each free ℓ of parity π is d₂ of exactly one twin pair; both alive → opposite next parities →
+  ≤ max(α₀ + β₁, α₁ + β₀); at most μ values of ℓ have a live type-B twin; α, β ≥ 0. W_n ≤ Π(j, j + n) since
+  μ + f_π ≤ b − 2j. Correct.
+- **Lemma W4.** For type A, 2t ≡ 2s (mod 4) so next parity 0 iff d₂ ≡ κ; for type B iff d₂ ≡ κ + 2; G, H partition the
+  free residues of parity π; each class mod 4 of [0, 2q) has (q + 1)/2 or (q − 1)/2 elements, so g, h ≤ (q + 1)/2;
+  the actual (g, h, x, y) is feasible; W4 ≤ W by regrouping. Correct.
+- Verdict: **Lemmas V, W, W4 proved as stated.** Not checked: the numbers of §3.4 (W, W4 ratios; (4.1) margins in
+  floating point) and the per-node runs of `wtest.c`; nothing of Theorem 3 depends on them.
+
+## 6. Defects and notes for the author
+
+No defect (no false step, no gap) in §2, §3.1–§3.2 or in the integers of §2.3 / §4. Notes:
+- **N1 (wording, §2.2).** "S°(m, n) = |X_{J,m}|·D°_n ≥ S(m, n)" is written into the definition; the inequality is
+  proved only at the end of the proof. Suggest "(≥ S(m, n), see the end of the proof)".
+- **N2 (out of date, §2.4 and §7).** "The letter tallies E_J[m][e] have no second implementation" and "T_10 … T_13
+  of b = 26 come from one program": both now have a second, independent one (this report, §3 and §4; at J = 4 for
+  all 16 primes the E_4[m][e] and the unit tallies by e agree exactly; b = 26 T_1 … T_13 and all class sizes agree).
+- **N3 (§7).** "class sizes of depth 4 are confirmed by a program that is not mine only at b ≤ 34": now confirmed by
+  my program at all 16 bases 10 … 122.
+- **N4 (labels).** §3.4 is computed remarks, partly floating point, unrefereed numerically; Theorem 3 should be
+  recorded without it (as the text itself says).
+
+## 7. What Theorem 3 rests on, if recorded
+
+- **Written proof [P]:** Lemma D (a), (b) and Proposition H (§2 of the text; refereed here, no error), with P1T
+  Lemma 1, Lemma 2, Lemma 3′ (a), (b) and Theorem C taken from the refereed record (Theorem C used only at
+  2m + 3 ≤ j ≤ k − 1 < q).
+- **Exact computation [C]:** per prime 5 ≤ q ≤ 61, the eight integers T_1 … T_4, U_4, |X_{4,1}| … |X_{4,4}|
+  (T_1 = b − 4 and T_4 = U_4 + Σ|X_{4,m}| are checks), counted by three programs with no shared code: the
+  author's `tally.c` and `cert.py` and my `rref.c` (for q ≤ 17 also the earlier referee's `rt.c`); and the exact
+  evaluation of B°_k ≤ T_1P_k for 5 ≤ k ≤ q by two programs (the author's `hybrid.py` / `cert_check.py` and my
+  `beval.py`), with the same largest ratios. At q = 13 independently: the full count of b = 26 by two programs.
+- **Lean:** nothing.
+- Corollary 4 then rests on this and MID Theorem 1 (refereed once).
+
+## 8. Not covered
+
+- P1T Lemma 2, Lemma 3′, Theorem C and MID Theorem 1 were not re-derived (taken from the record; I read their
+  statements and proofs only to check hypotheses).
+- The author's `wtest.c` per-node tests and `xcheck.py` were not re-run; `acc41.py` and the figures of §3.4 were not
+  re-evaluated; §4's cost estimates for q ≥ 17 were not checked.
+- No second referee of §2 beyond this one.
+
+## 9. Programs and runs (mine, `W3/pt2-ref/`)
+
+`rref.c` (tree), `beval.py` (exact B_k, B°_k, parts), `cmp_author.py`, `merge26.py`, `cmp26.py`, `run_m4.sh`.
+Outputs: `d4_<b>.txt` (16 bases, depth 4), `tree_10_K5.txt`, `tree_14_K7.txt`, `tree_22_K7.txt`, `tree_22_K11.txt`,
+`tree_26_K13.txt`, `m4out/` (per-residue b = 26 files), `beval_J2/3/4.txt`, `parts_small.txt`, `parts_full.txt`,
+`cmp_author_out.txt`, `cmp26_out.txt`. ivory: compilations with `TMPDIR` in my folder (removed), every run under
+`nice -n 19 ionice -c3`, `ulimit -v`, `timeout`, load read in a call of its own before each (≤ 2.23).
+
+**Slips against the rules.** (1) The 16 depth-4 runs on ivory took 29 s in total (each a few seconds, one at a time).
+(2) Some clock times in this file were typed from the output of an earlier `date -u` call (06:15:02 start, the M4
+start 06:20:23, 06:38:30 from the marker's content), not written by the same call. (3) One look at the M4 run's
+progress at 06:21:57 UTC to decide whether to hand back (not repeated).

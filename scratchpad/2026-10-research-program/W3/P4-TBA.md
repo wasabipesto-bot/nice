@@ -6,6 +6,10 @@ Working files: `W3/pa/`.*
 
 ## State and next step
 
+- **Director's note, 06:41 UTC (2026-12-24).** One sentence changed by the director after the referee's confirmation
+  reading (`W3/REFEREE-P4-TBA.md`, section "Confirmation of the repairs", the one place not confirmed): in §4.4 the
+  range for the size exp(O(1/δ)) of b₅(δ) read "[δ₀, 1/3)" and now reads "[δ₀, δ₁] with δ₁ < 1/3", with the size
+  for δ → 1/3 added in the referee's form. It is a remark, not a numbered statement; nothing else was changed.
 - **Refereed and repaired, 06:21 UTC (2026-12-24).** Referee's report: `W3/REFEREE-P4-TBA.md` (evidence `W3/pa-ref/`).
   Its verdict: no error in the mathematics of the route; Lemma AC, Lemma ME, Corollary U4, Lemma PL proved as
   stated; Theorem U4, the first display of Proposition 5.1 and Theorem TBA proved after two repairs of the size
@@ -386,7 +390,8 @@ R_bλ = O(b^(δ/2)·q(q + ln b)ln b) = O(b^(2/3−3δ/2)ln b). So (ii)–(v), (v
 b^(δ/2) exceeds an absolute constant (about 10⁵, from ν₀ ≈ 14,600q) times a few units. These conditions alone are
 met from b = exp(O(1/δ)) on, but the *Terms* below also need qβ*/b = o(ε), i.e. b^(2δ) large against ln b, i.e.
 δ·log₂ b ≥ (½ + o(1))·log₂(1/δ) + O(1). So **b₅(δ) = exp(O(δ^(−1)·ln(1/δ)))**; it is exp(O(1/δ)) only for δ in a
-compact range [δ₀, 1/3), with a constant depending on δ₀; plus Corollary B1's requirement for composite b.
+compact range [δ₀, δ₁] with δ₁ < 1/3, with a constant depending on δ₀ and δ₁ (as δ → 1/3 the terms of size
+b^(−(1−3δ)/18) need (1 − 3δ)·ln b large: b₅(δ) = exp(O(δ^(−1)·ln(1/δ) + (1 − 3δ)^(−1)))); plus Corollary B1's requirement for composite b.
 [C, the referee's `W3/pa-ref/chain.py` and `mu_sign.py`, not mine: for 10^(−8) ≤ δ ≤ 0.2 the binding condition is (vi),
 b^(δ/2) ≥ 4177 (from γ ≈ 4177q; my "about 10⁵" is an over-estimate), i.e. b about 10^(7.25/δ); the least δ·log₂ b
 for the bound 1 + 7ε at the top q, prime b, on a scan from 24.5 in steps of 0.5, is 24.5 for δ ≥ 10^(−8) and 25, 27,

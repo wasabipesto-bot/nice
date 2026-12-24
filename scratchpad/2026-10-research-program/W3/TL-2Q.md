@@ -1,11 +1,395 @@
 # TL2Q: the tail law at b = 2q (q an odd prime)
 
+*One prover of this program, working alone. Started 2026-12-24 06:27 UTC (`date -u`). Working files `W3/tl2q/`.
+Labels: [P] proved here, [C] computed (program and range), [J] judgement, [L] a lead from elsewhere not re-proved
+here (source named). Section 3 of the outside paper on conjecture 3 is cited as "S3", in the step numbering of our
+referee's report `Z3/REFEREE-P2.md` §2.1 (steps 1–9).*
+
 ## State and next step
-(2026-12-24 06:34 UTC) Data step done (§1). Finding [C]: T_k/M_k is FLAT in k from depth 2-3 on, at a constant c_b = 1 - θ_b/b,
-θ_b in [2.5, 3.3] (b = 26: 0.9005 at every 3 <= k <= 13). Own counter W3/tl2q/tl.c validated against the referee's
-trees (b = 10, 14 equal; b = 22 to 8, 26 to 7 equal to the record). Per-level decomposition (parity term, offset
-term) computed: both decay with depth (§1.3).
-**Running:** eventeo, ~/research/w3-tl2q/, run2.sh, PID 55564, started 2026-12-24 06:34:54 UTC (date -u in the same
-call); jobs b=46 K=6, 38 K=7, 62 K=5, 74 K=5, 34 K=8, 58 K=6 one after the other; end marker run2.done; hold file
-~/research/keep-up.w3-tl2q exists. Next: write §2 (statement), §3 (Section 3 at b = 2q: failing step, repair, missing
-lemma), §4.
+
+(Rewritten at 06:42 UTC 2026-12-24, `date -u`.) Sections 0–5 written. **Running:** eventeo, `~/research/w3-tl2q/`,
+`run2.sh`, PID 55564, started 06:34:54 UTC (`date -u` in the same call): `tl` at b = 46 K = 6 (done), 38 K = 7,
+62 K = 5, 74 K = 5, 34 K = 8, 58 K = 6, one after the other; end marker `run2.done`; hold file
+`~/research/keep-up.w3-tl2q` exists. Next: fold the run2 outputs into §1.2 and §1.3; run `tlpe` (the PE test of §1.4)
+at b = 22, 26, 34 on eventeo after run2; then remove the hold file.
+
+## 0. Results in short
+
+- **The data [C]** (§1). For every b = 2q with an exact tree (full depth at b = 10, 14, 22, 26; depth ≥ 4 at 16
+  bases up to 122) the ratio T_k(2q)/M_k(2q) is *flat in k* from depth 2–3 on, at a constant c_b, and
+  c_b = 1 − θ_b/b with 2.57 ≤ θ_b ≤ 3.29 for 14 ≤ b ≤ 122 (3.84, 3.94 at b = 22, 10). At b = 26:
+  T_13 = 146,416,039, M_13 = 162,541,964.05 (the director's 1.63·10⁸ is right), ratio 0.90079, and 0.9002–0.9014
+  at every depth 3 ≤ k ≤ 13. Almost all of the deviation is the first digit: T_1/M_1 = (b − 4)/(b − 1), and
+  |c_b/((b−4)/(b−1)) − 1| ≤ 0.61/b for every 26 ≤ b ≤ 122. Unit and even nodes are each about half the tree
+  (E_k/U_k = 0.96 at b = 26, 0.996 at b = 46): the even nodes are not a lower-dimensional part.
+- **The statement the data support** (§2): form (a), T_k(2q) = M_k(2q)·(1 + O(1/b)) uniformly in 1 ≤ k ≤ q, and
+  more precisely T_k/M_k = (b − 4)/(b − 1) + O(1/b) with a small constant. Not form (b) with c ≠ 1, and no drift
+  with k/b. [C] in the ranges above, [J] beyond them.
+- **Proved [P]** (§3.1): an exact one-step identity: T_{j+1} = m_j·T_j + Par_j + Off_j, m_j = M_{j+1}/M_j, where
+  Par_j measures the correlation of the next digit parities with the state (f₀, f₁) and Off_j the correlation of the
+  offsets with the letters; for each node the parity-and-offset average of its number of children is exactly the
+  model's. And (§3.4) a twin cancellation: the parent's imbalance f₀ − f₁ drops out of the next-level parity
+  correlation over every complete twin pair.
+- **The failing step of S3 at b = 2q [P]** (§3.2): S3 step 6 (centered estimate) needs every frequency outside the
+  projection to have denominator > b^k; at b = 2q the frequency (0, 1/2^(k+1)) lies outside it and survives the
+  z-average for a fraction 2^(−⌈(k+1)/2⌉) of the offsets a, so the step bound is ≥ 4^d·2^(−(k+1)/4)·(const), not
+  o(p_d) for any b.
+- **The repair and the exact missing inequality [P given S3 steps 1–5, 7 as refereed, L]** (§3.3, Theorem R):
+  project also onto the 2-adic part (W mod 2^m q^k instead of W mod b^k); every step of S3 then goes through at
+  b = 2q (root count mod q^β, q ≥ 5, re-proved here), and the main term is no longer q_j·p_d/p_j but q_j·Γ_{j,n},
+  the average over the depth-j nodes and their 2-adic lifts of a conditional continuation probability. Hence
+  **the tail law at b = 2q, uniformly in T ≤ k ≤ q for b ≥ b₀, is equivalent (up to S3's error terms) to the
+  parity-equidistribution statement (PE): Γ_{j,n} = (b − 2j)_(2n)/b^(2n)·(1 + η_{j,n}) with η_{j,n} = o(1/log b)
+  along the recursion** (j ≈ 11d/12, n ≈ d/12). (PE) is not proved. Its one-level case n = 1 is the vanishing of
+  the correlation Σ_v (−1)^(Π₂(v))·(f₀(v) − f₁(v)); in the data η_{j,1} and η_{j,2} are of order 10⁻³–10⁻⁴ from
+  j = 3 on (§1.3, §1.4). §3.5 shows why S3's own z-averaging cannot prove (PE): the 2-adic frequencies on a "dual
+  line" survive it for every z.
+- **What it would give** (§4): with the tail law at 2q the next steps of N3 are the joint transfer (paper §4), the
+  vertical-mode lattice count (paper §7 §5, prime-power specific) and the exterior count (§8); the first two use
+  the prime-power hypothesis.
+
+## 1. The data [C]
+
+### 1.1 Sources and programs
+
+- Existing exact trees: `W3/pt2/tree_26.txt` (full tree of b = 26, one program, lines "T i r0 m N sumch");
+  `W3/pt2-ref/tree_10_K5.txt`, `tree_14_K7.txt`, `tree_22_K11.txt` (the referee's full trees of 10, 14, 22) and
+  `W3/pt2-ref/d4_<b>.txt` (depth 4 at 16 bases, totals T and unit counts U).
+- Mine: `W3/tl2q/tl.c` (DFS on the tree with 128-bit residue arithmetic modulo b^K; shares no code with
+  `ptree.c`, `tally.c`, `rref.c`; it is a fourth independent counter). Per depth it prints the unit and even node
+  counts and, per depth j < K, the sums needed for §1.3. **Cross-checks:** at b = 10 (K = 5), 14 (K = 7) its
+  T_k and U_k equal the referee's at every depth; at b = 22 (K = 8) and b = 26 (K = 7) its T_k and U_k equal the
+  referee's and `tree_26.txt` at every depth. Runs on eventeo (`~/research/w3-tl2q/`), copies of the outputs in
+  `W3/tl2q/tl_<b>_<K>.txt`. Analysis scripts `W3/tl2q/agg26.py`, `tab.py`, `ana.py`, `summ.py`.
+- M_k(b) = b^k·(b)_(2k)/b^(2k) = (b)_(2k)/b^k, exact rationals throughout.
+
+### 1.2 T_k/M_k, every base and depth available
+
+(`summ.py`; θ_b = b(1 − c_b) and ε_b·b = b·(c_b/((b − 4)/(b − 1)) − 1), c_b = T_k/M_k at the deepest k counted;
+last column = how far the record's product bound T_1·∏_{1≤i<k}(b − 2i) is above M_k at that depth.)
+
+| b | q mod 4 | depths | T_k/M_k, k = 1, 2, 3, 4 | deepest k: T_k/M_k | θ_b | ε_b·b | T_1P_k/M_k at deepest k |
+|---|---|---|---|---|---|---|---|
+| 10 | 1 | 1–5 | 0.6667, 0.7143, 0.8333, 0.8102 | 0.6063 | 3.94 | −0.91 | 63.5 |
+| 14 | 3 | 1–7 | 0.7692, 0.7914, 0.7970, 0.8078 | 0.8162 | 2.57 | +0.85 | 557 |
+| 22 | 3 | 1–11 | 0.8571, 0.8326, 0.8267, 0.8237 | 0.8256 | 3.84 | −0.81 | 3.48·10⁴ |
+| 26 | 1 | 1–13 | 0.8800, 0.8987, 0.9014, 0.9009 | 0.9008 | 2.58 | +0.61 | 2.66·10⁵ |
+| 34 | 1 | 1–4 | 0.9091, 0.9244, 0.9220, 0.9227 | 0.9227 | 2.63 | +0.51 | 1.47 |
+| 38 | 3 | 1–4 | 0.9189, 0.9194, 0.9215, 0.9213 | 0.9213 | 2.99 | +0.10 | 1.41 |
+| 46 | 3 | 1–6 | 0.9333, 0.9315, 0.9323, 0.9326 | 0.9326 | 3.10 | −0.04 | 2.16 |
+| 58 | 1 | 1–4 | 0.9474, 0.9521, 0.9525, 0.9528 | 0.9528 | 2.74 | +0.33 | 1.24 |
+| 62 | 3 | 1–4 | 0.9508, 0.9512, 0.9513, 0.9515 | 0.9515 | 3.01 | +0.04 | 1.23 |
+| 74 | 1 | 1–4 | 0.9589, 0.9602, 0.9604, 0.9605 | 0.9605 | 2.92 | +0.12 | 1.18 |
+| 82 | 1 | 1–4 | 0.9630, 0.9673, 0.9676, 0.9677 | 0.9677 | 2.65 | +0.40 | 1.16 |
+| 86 | 3 | 1–4 | 0.9647, 0.9633, 0.9636, 0.9636 | 0.9636 | 3.13 | −0.10 | 1.16 |
+| 94 | 3 | 1–4 | 0.9677, 0.9667, 0.9666, 0.9666 | 0.9666 | 3.14 | −0.11 | 1.14 |
+| 106 | 1 | 1–4 | 0.9714, 0.9732, 0.9735, 0.9735 | 0.9735 | 2.81 | +0.22 | 1.12 |
+| 118 | 3 | 1–4 | 0.9744, 0.9721, 0.9722, 0.9722 | 0.9722 | 3.29 | −0.27 | 1.11 |
+| 122 | 1 | 1–4 | 0.9752, 0.9772, 0.9774, 0.9774 | 0.9774 | 2.75 | +0.28 | 1.11 |
+
+**The full trees, every depth** (T/M; unit U_k/(M_k/2); even E_k/(M_k/2)):
+
+| b | k = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 22 T/M | 0.8326 | 0.8267 | 0.8237 | 0.8243 | 0.8248 | 0.8249 | 0.8251 | 0.8254 | 0.8257 | 0.8256 | | |
+| 22 unit | 0.8602 | 0.8662 | 0.8668 | 0.8656 | 0.8649 | 0.8650 | 0.8650 | 0.8650 | 0.8652 | 0.8646 | | |
+| 22 even | 0.8050 | 0.7873 | 0.7807 | 0.7830 | 0.7847 | 0.7848 | 0.7852 | 0.7858 | 0.7862 | 0.7866 | | |
+| 26 T/M | 0.8987 | 0.9014 | 0.9009 | 0.9002 | 0.9005 | 0.9004 | 0.9004 | 0.9005 | 0.9005 | 0.9004 | 0.9005 | 0.9008 |
+| 26 unit | 0.9232 | 0.9180 | 0.9180 | 0.9179 | 0.9181 | 0.9181 | 0.9181 | 0.9180 | 0.9180 | 0.9180 | 0.9180 | 0.9181 |
+| 26 even | 0.8742 | 0.8847 | 0.8838 | 0.8825 | 0.8830 | 0.8827 | 0.8828 | 0.8829 | 0.8829 | 0.8828 | 0.8830 | 0.8835 |
+
+At b = 26 the per-residue ratios N_k(r₀)/(M_k/b) are also constant in k from k = 2 on (range 0.783–1.178, the
+same residues at the extremes at every depth; `agg26.py`): the deviation of each branch is fixed in its first two
+digits and then carried along unchanged.
+
+At b = 14 the ratio moves within 0.79–0.82 (k ≥ 2) and at b = 10 within 0.61–0.83: the small bases are noisy (a
+level has a few hundred nodes); from b = 22 on the flatness is to 3 or 4 decimals.
+
+### 1.3 The per-level decomposition [C]
+
+By §3.1, T_{j+1} = m_j T_j + Par_j + Off_j exactly. `ana.py` prints act/model = T_{j+1}-part/(m_j·count),
+"parity" = Par_j/(m_j·count) and "offset" = Off_j/(m_j·count), separately for unit and even nodes of depth j.
+
+| b | j | unit: act/model, parity, offset | even: act/model, parity, offset |
+|---|---|---|---|
+| 22 | 1 | 1.0035, +0.0111, −0.0076 | 0.9392, −0.0398, −0.0211 |
+| 22 | 2 | 1.0070, +0.0107, −0.0037 | 0.9780, −0.0076, −0.0144 |
+| 22 | 3 | 1.0007, +0.0001, +0.0006 | 0.9916, −0.0053, −0.0031 |
+| 22 | 5 | 0.9992, +0.00004, −0.0008 | 1.0021, +0.0006, +0.0015 |
+| 22 | 7 | 1.00003, −0.0001, +0.0001 | 1.0006, −0.00005, +0.0007 |
+| 26 | 1 | 1.0491, +0.0227, +0.0264 | 0.9934, −0.0119, +0.0053 |
+| 26 | 2 | 0.9944, +0.0026, −0.0082 | 1.0120, +0.0125, −0.0005 |
+| 26 | 3 | 1.0000, −0.0001, +0.0001 | 0.9990, −0.0024, +0.0013 |
+| 26 | 4 | 0.9999, −0.0002, +0.0001 | 0.9985, −0.0007, −0.0008 |
+| 26 | 6 | 1.00005, +0.0000, +0.00005 | 0.9996, −0.0002, −0.0002 |
+| 46 | 1 | 1.0003, +0.0022, −0.0019 | 0.9957, −0.0077, +0.0033 |
+| 46 | 2 | 1.0009, +0.0008, +0.0001 | 1.0010, +0.0017, −0.0007 |
+| 46 | 3 | 0.9999, −0.0002, +0.00005 | 1.0006, +0.0001, +0.0005 |
+| 46 | 5 | 1.00000, −0.0000, +0.0000 | 1.00001, −0.00002, +0.00003 |
+
+Reading [C/J]: both the parity term and the offset term are of order 1/b at the first two levels and fall by one to
+two orders of magnitude per level after that; from j = 3 on the per-level quotient T_{j+1}/T_j is the model's to
+10⁻³ (b = 22) and 10⁻⁴ (b = 26, 46). This is the mechanism of the flat ratio: c_b is decided at j ≤ 2.
+
+### 1.4 The condition (PE) at n = 1, 2 [C]
+
+(Filled in from `tlpe` runs; see State.) `W3/tl2q/tlpe.c` computes, for every node v of depth j ≤ K − 2, the lifted
+continuation probabilities of §3.3 for n = 1 and n = 2 (exact counts of digit pairs, summed in long double; a
+computed indicator only) and their unlifted averages; η_{j,n} = Σ gl/Σ gu − 1. The unlifted average equals
+(b − 2j)_(2n)/b^(2n) per node, which the output reproduces (a check of the program). At b = 14 (ivory, < 1 s):
+
+| j | n = 1: η unit, even | n = 2: η unit, even |
+|---|---|---|
+| 1 | +0.033, +0.012 | +0.061, +0.025 |
+| 2 | +0.012, +0.008 | +0.016, −0.003 |
+| 3 | +0.010, −0.002 | +0.009, −0.002 |
+| 4 | +0.007, −0.006 | +0.010, −0.008 |
+| 5 | −0.013, +0.014 | −0.020, +0.019 |
+
+## 2. The statement
+
+**Conjecture TL2Q [C in the ranges of §1.2, J beyond].** There is an absolute C such that for every prime q ≥ 5 and
+every 1 ≤ k ≤ q,
+
+  |T_k(2q)/M_k(2q) − (b − 4)/(b − 1)| ≤ C/b   (b = 2q),
+
+in particular T_k(2q) = M_k(2q)·(1 + O(1/b)) uniformly in 1 ≤ k ≤ q: form (a), with the error of the prime case
+(S3's prime-power error b^(−1/2) is attained only for even exponents, `Z3/REFEREE-P2.md` §6). Observed: C = 0.61 for
+26 ≤ b ≤ 122 at the depths counted, C ≤ 0.91 from b = 10 on; the depths are every k ≤ q at b ≤ 26 and k ≤ 4 (6 at
+b = 46) beyond.
+
+What the data exclude [C/J]: a limit function c(k/b) ≠ 1 (form (b)) — at b = 22 and 26 the ratio is constant over
+the whole range 0 < k/b ≤ 1/2 to three decimals, and c_b → 1 like 1 − 3/b; a drift with k — none beyond 10⁻³ at
+b = 22, 26 over every depth. The constant 3 in 1 − 3/b is the first digit: r² ≡ r³ (mod 2q) has 4 solutions
+(r ≡ 0, 1 mod q), against 1 expected [P: r²(r − 1) is always even, and ≡ 0 mod q iff r ≡ 0, 1].
+
+**Range.** For existence the relevant depths are k ≤ L ≈ b/5; the statement is made for the whole range k ≤ q, and
+the reduction of §3.3 covers the whole range as well (it uses p_d ≥ e^(−2d), valid for 2d ≤ b, as in our referee's
+extension of S3). What is proved is listed in §3; the conjecture itself is not.
+
+**How far the record's upper bound is** [P for the formula, C for the numbers]: the product bound (TB.11 and the
+middle theorem) T_k ≤ T_1·P_k = (b − 4)∏_{1≤i<k}(b − 2i) exceeds M_k by the factor
+((b − 4)/(b − 1))·∏_{1≤i<k} b/(b − 2i − 1) = exp((b/2)·[(1 − x)ln(1 − x) + x] + O(log b)), x = 2k/b; at k = b/5
+that is e^(0.0468b + O(log b)) (the record's e^(−0.0467b)), at k = b/2 it is e^(b/2 + O(log b)); at b = 26,
+k = 13: 2.66·10⁵ (table above).
+
+## 3. Proofs, and the step that fails
+
+Notation as in `W3/P1T-MIDDLE.md` §1 and `W3/P1T-SMALL-PRIMES.md` §1: b = 2q, q ≥ 5 prime; a node v of depth j
+is a residue mod b^j (representative R ∈ [0, b^j)), letters U(v) (2j distinct), r₀ = R mod b, unit (r₀ odd) or even;
+c, c′ = digit j of R², R³; Π₂ = c mod 2, Π₃ = c′ mod 2; state (f₀, f₁) = numbers of free even, odd residues,
+f₀ + f₁ = b − 2j; children t ∈ ℤ/b with d₂(t) = c + 2r₀t, d₃(t) = c′ + 3r₀²t (mod b) (valid for j ≥ 1). N_j = set
+of nodes of depth j, T_j = |N_j|; m_j := M_{j+1}/M_j = (b − 2j)(b − 2j − 1)/b.
+
+### 3.1 The one-step identity [P]
+
+Define for a node v of depth j ≥ 1
+  A(v) := f_{Π₂}·(b − 2j − 1)/q (v unit),  A(v) := 2·f_{Π₂}·(f_{Π₃} − [Π₂ = Π₃])/q (v even).
+
+**Proposition A [P].** (i) Unit v: A(v) is the average, over c″ ∈ ℤ/b uniform, of the number of t ∈ ℤ/b with
+d₂(t) ∉ U, d₃″(t) := c″ + 3r₀²t ∉ U and d₂(t) ≠ d₃″(t) (the child count of v with its cube offset c′ replaced by
+c″). (ii) Even v: the same, with c″ uniform on E_{Π₃}. (iii) For every state (f₀, f₁) with f₀ + f₁ = b − 2j:
+½Σ_{π} f_π(b − 2j − 1)/q = m_j and ¼Σ_{π₂, π₃} 2f_{π₂}(f_{π₃} − [π₂ = π₃])/q = m_j.
+
+*Proof.* (i) d₂(t) = c + 2(r₀t mod q) as residues mod 2q, and r₀ is invertible mod q, while t ↦ t mod q is
+two-to-one on ℤ/b: d₂ takes every value of E_{Π₂} = c + 2ℤ/b exactly twice. So #{t : d₂(t) ∉ U} = 2f_{Π₂}. For
+fixed t and c″ uniform on ℤ/b, d₃″(t) is uniform on ℤ/b; given d₂(t) ∉ U, the probability that d₃″(t) avoids the
+2j + 1 values U ∪ {d₂(t)} is (b − 2j − 1)/b. Summing: 2f_{Π₂}(b − 2j − 1)/b = A(v). (ii) r₀ = 2σ, d₂(t) =
+c + 4σt; 4σ is invertible mod q, so again every value of E_{Π₂} is taken exactly twice. d₃″(t) = c″ + 12σ²t lies in
+E_{Π₃} (12σ²t is even) and is uniform on E_{Π₃} when c″ is; given d₂(t) ∉ U, it avoids U ∪ {d₂(t)} with
+probability (f_{Π₃} − [Π₂ = Π₃])/q. Summing: 2f_{Π₂}(f_{Π₃} − [Π₂ = Π₃])/q. (iii) ½(f₀ + f₁)(b − 2j − 1)/q =
+(b − 2j)(b − 2j − 1)/b; and Σ_{π₂,π₃} f_{π₂}(f_{π₃} − [π₂ = π₃]) = (f₀ + f₁)² − (f₀ + f₁), so the second average
+is (b − 2j)(b − 2j − 1)/(2q) = m_j. ∎
+
+**Corollary A [P].** With Par_j := Σ_{v∈N_j}(A(v) − m_j) and Off_j := Σ_{v∈N_j}(ch(v) − A(v)):
+T_{j+1} = m_j·T_j + Par_j + Off_j, and
+
+  T_k/M_k = ((b − 4)/(b − 1))·∏_{j=1}^{k−1}(1 + ε_j),  ε_j := (Par_j + Off_j)/(m_j·T_j).
+
+(T_1 = b − 4: r² ≡ r³ mod 2q iff r ≡ 0 or 1 mod q, four residues; M_1 = b − 1.) So the tail law in form (a) is the
+statement Σ_j ε_j = O(1/b) (with |ε_j| small); in the data ε_1, ε_2 = O(1/b) and Σ_{j≥3}|ε_j| ≪ 1/b (§1.3). Par_j
+vanishes when the next parities are uncorrelated with the state, Off_j when the offsets are uncorrelated with the
+letters; Proposition A (iii) says the model is exactly what independent, uniform parities and offsets give.
+
+### 3.2 Where S3 uses that b is a prime power, and why it fails at b = 2q [P]
+
+S3 (A = ∅; d > T, m = ⌊d/6⌋, r = d − m, B = b^m, P = b^r, k = ⌈m/2⌉, root n = x + Pz, a = x mod B,
+C(x) = (⌊x²/P⌋, ⌊x³/P⌋) mod B) writes the digits r..d − 1 of n², n³ as W_x(z) = C(x) + (2a, 3a²)z mod B (step 1),
+uses the random-sign identity q_d = 4^d·E_σ E_n[S⁺_σ(x)·φ_σ(W_x(z))] (step 7), splits φ_σ = F + Π_kφ_σ with
+Π_k = conditional expectation given W mod b^k, evaluates the Π_k part exactly as q_{r+k}·p_d/p_{r+k}, and bounds
+the F part by Cauchy–Schwarz and Parseval:
+
+  E_x|E_z F(W_x(z))|² ≲ TV + Σ_ξ |F̂(ξ)|²·Pr_a[ξ·(2a, 3a²) ≡ 0 mod 1],
+
+then uses (step 6, "the only use of the prime-power hypothesis", `Z3/REFEREE-P2.md` §2.1 item 6): every ξ in the
+support of F̂ has a denominator Q not dividing b^k, hence Q > b^k, hence survival fraction ≤ √(12/Q) < √12·b^(−k/2).
+
+**Lemma F [P].** Let b = 2q and k ≥ 1, m > k. The frequency ξ₀ = (0, 1/2^(k+1)) ∈ ((1/B)ℤ/ℤ)² has denominator
+2^(k+1), which does not divide b^k, so ξ₀ is outside the range of Π_k; and Pr_a[ξ₀·(2a, 3a²) ≡ 0 mod 1] =
+Pr_a[2^(k+1) | 3a²] = 2^(−⌈(k+1)/2⌉) for a uniform mod B. Every frequency with denominator a power of 2 larger than
+2^k is outside the range of Π_k, and for each of them the survival fraction is at least 2^(−m) (a ≡ 0 mod 2^m
+survives), not ≤ b^(−k/2).
+
+*Proof.* 2^(k+1) ∤ (2q)^k. 3 is odd, so 2^(k+1) | 3a² iff v₂(a) ≥ ⌈(k+1)/2⌉, a fraction 2^(−⌈(k+1)/2⌉) of ℤ/B
+(2^m | B). Every frequency (u, v)/B with 2-power denominator Q ≤ 2^m survives for a ≡ 0 mod Q. ∎
+
+So the inequality of step 6 is false at b = 2q, and the step bound that S3's chain gives is at best
+4^d·(TV + 2^(−⌈(k+1)/2⌉)·Σ_{ξ: 2-power denominator}|F̂(ξ)|² + …)^(1/2), which is not o(p_d) (p_d ≥ e^(−2d), 4^d·2^(−d/48)
+≫ e^(−2d)) unless F̂ vanishes on those frequencies. It does not vanish in general [J, with §1.3–1.4 as evidence]:
+F = φ − Π_kφ contains the dependence of the continuation probability on the parities of the digits k, …, m − 1 of
+W (which Π_k averages out), and that dependence is the parity term of §3.1, non-zero at every level computed. The
+failure is therefore one of substance, not of bookkeeping: the 2-adic part of the new digits is not averaged by z.
+
+### 3.3 The repair, and the reduction to (PE)
+
+Replace Π_k by Π* := the conditional expectation given W mod (2^m·q^k) (componentwise), i.e. given the low k new
+digits AND the 2-adic residue of the whole new block. Define, for a node v of depth j and n ≥ 1,
+
+- the lift class cl_n(v, s) := (⌊N²/b^j⌋ mod 2^n, ⌊N³/b^j⌋ mod 2^n), N = R + b^j s; it depends on s mod 2^n only
+  (⌊N²/b^j⌋ = ⌊R²/b^j⌋ + 2Rs + b^j s², and likewise for the cube);
+- g_n(U; c₂, c₃) := q^(−2n)·#{(X, Y) ∈ [0, b^n)² : X ≡ c₂, Y ≡ c₃ (mod 2^n), the n base-b digits of X and the n of Y
+  are 2n distinct values outside U} (there are q^n integers X in [0, b^n) in each class mod 2^n);
+- Γ_{j,n} := T_j^(−1)·Σ_{v∈N_j} 2^(−n)·Σ_{s mod 2^n} g_n(U(v); cl_n(v, s)), and
+  ḡ_{j,n} := 4^(−n)Σ_{c₂,c₃} g_n(U; c₂, c₃) = (b − 2j)_(2n)/b^(2n) (all pairs (X, Y), for every U of size 2j) = p_{j+n}/p_j.
+
+**Theorem R [P, given S3 steps 1–5 and 7 [L: `Z3/REFEREE-P2.md` §2.1, checked there]].** Let b = 2q, q ≥ 5 prime,
+A = ∅, d > T with S3's m, r, k, and j := r + k, n := m − k. Then
+
+  |q_d − q_j·Γ_{j,n}| ≤ 4^d·(C·b^(−m/16 + o(m)) + 2·q^(−(k+1)/2))^(1/2),  q_i := T_i/b^i.
+
+*Proof.* (1) Π* is the orthogonal projection of functions on (ℤ/B)² onto functions of W mod 2^m q^k; on the
+Fourier side it keeps the frequencies (u, v)/B with q^(m−k) | u and q^(m−k) | v. So F* := φ_σ − Π*φ_σ has F̂*
+supported on frequencies whose reduced denominator Q has v_q(Q) =: β ≥ k + 1; |F*| ≤ 1.
+(2) *Survival* [P]. E_{z mod B} e(ξ·W_x(z)) = e(ξ·C(x))·1[ξ·(2a, 3a²) ∈ ℤ]. Write ξ = (u′, v′)/Q in lowest terms
+(gcd(u′, v′, Q) = 1). Survival forces q^β | a(2u′ + 3v′a), with (u′, v′) ≢ (0, 0) mod q. Count of a mod q^β: if
+q | v′ then q ∤ u′ and 2u′ + 3v′a is a unit (q ≥ 5), so only a ≡ 0: one solution. If q ∤ v′, put a* := −2u′(3v′)^(−1)
+mod q^β; a solution with v_q(a) = e < β needs a ≡ a* mod q^(β−e). Solutions with e ≥ ⌈β/2⌉ number at most
+q^(⌊β/2⌋); a solution with e < β/2 has β − e > e, so v_q(a*) = e, one value of e, and at most q^e ≤ q^(⌈β/2⌉−1)
+solutions. Total ≤ 2q^(β/2): the surviving fraction is ≤ 2q^(−β/2) ≤ 2q^(−(k+1)/2), and a mod q^β is uniform when a is
+uniform mod B.
+(3) As in S3 (steps 2–6 with (2) in place of the prime-power count): |E_x S⁺(x) E_z F*(W_x(z))|² ≤ E_x|E_z F*|² ≤
+TV + Σ_ξ|F̂*(ξ)|²·2q^(−(k+1)/2) ≤ C·b^(−m/16+o(m)) + 2q^(−(k+1)/2) [L for TV: S3 steps 2–5 use r ≥ 5m, B | P and
+τ(P) = b^(o(m)); for P = (2q)^r, τ(P) = (r + 1)², nothing prime-power-specific]. Times 4^d from the sign identity.
+(4) *The main term* [P]. For a fixed n mod b^d, Π*φ_σ(W) = 1(the low k new pairs distinct and −)·Pr_{U′}(the 2(m − k)
+upper new letters are distinct, −, and distinct from the low new ones), U′ = (U′₂, U′₃) uniform among the
+pairs in [0, b^(m−k))² with the residues mod 2^(m−k) fixed by W mod 2^m q^k (given W mod b^k, the upper part
+⌊W/b^k⌋ mod b^(m−k) has its residue mod 2^(m−k) fixed and its residue mod q^(m−k) free). Average over σ exactly as in
+S3: the old letters +, the low new −, each further label has sign − with probability ½ independently, so for
+the root N (written N here, n being the block length m − k) 4^d·E_σ[S⁺_σ·Π*φ_σ] = 1[N mod b^j ∈ N_j]·
+g_n(U(N mod b^j); upper class of N). The upper class of N is (⌊N²/b^j⌋ mod 2^n, ⌊N³/b^j⌋ mod 2^n) = cl_n(v, s)
+with v = N mod b^j, N = v + b^j s, s uniform mod b^n and hence mod 2^n. Averaging over N mod b^d gives b^(−j)·Σ_{v∈N_j} 2^(−n)Σ_s g_n(U(v); cl_n(v, s)) =
+q_j·Γ_{j,n}. ∎
+
+**Corollary R [P given L].** With 1 + η_{j,n} := Γ_{j,n}/ḡ_{j,n}: q_d/p_d = (q_j/p_j)·(1 + η_{j,n}) + E_d, where
+|E_d| ≤ 4^d e^(2d)(C b^(−m/16+o(m)) + 2q^(−(k+1)/2))^(1/2) ≤ b^(−d/300) once ln b exceeds an absolute constant (the
+arithmetic of `Z3/REFEREE-P2.md` §3; q^(−(k+1)/2) ≤ 2^(k/2)·b^(−(k+1)/2) changes only constants). Along S3's
+recursion d → d′ = d − ⌊m/2⌋ (at most 13·ln(d/T) + 2 steps from d down to T ≥ 12):
+
+  **T_d/M_d = (T_T/M_T)·∏_{steps}(1 + η_{j,n}) + O(b^(−T/300)),**
+
+for every T ≤ d ≤ q (2d ≤ b is all S3's main-term step needs; p_d ≥ e^(−2d) there). Hence:
+- (PE) ⇒ tail law: if |η_{j,n}| ≤ η for all pairs (j, n) the recursion meets, then T_d/M_d = (T_T/M_T)(1 + O(η log b))
+  + O(b^(−T/300)) uniformly in T ≤ d ≤ q; with the fixed-depth estimate T_T/M_T = 1 + O_T(1/b) (not written here; S3
+  step 9 is prime-power specific and must be redone for 2q: [J] the four-solution first digit gives the −3/b, the
+  higher digits have slopes 2r₀, 3r₀² with fibres of size ≤ 2), form (a) of the conjecture follows for b ≥ b₀;
+- tail law ⇒ (PE) along the recursion, up to the same errors: the two are equivalent at large b.
+
+**The condition (PE), stated by itself.** For the pairs (j, n) = (d − m + ⌈m/2⌉, ⌊m/2⌋), m = ⌊d/6⌋, T < d ≤ q:
+
+  (PE) Σ_{v∈N_j} 2^(−n)Σ_{s mod 2^n} [g_n(U(v); cl_n(v, s)) − ḡ_{j,n}] = η_{j,n}·T_j·ḡ_{j,n},  |η_{j,n}| = o(1/log b).
+
+This is the exact missing inequality. It is not proved here.
+
+### 3.4 What is known about (PE) [P, C]
+
+*The line structure [P].* For a unit node (R odd) and j ≥ n: cl_n(v, s) = (Y₂ + 2Rs, Y₃ + 3R²s) mod 2^n with
+(Y₂, Y₃) := (⌊R²/b^j⌋, ⌊R³/b^j⌋) mod 2^n (the terms with b^j vanish mod 2^n since 2^n | b^j). So the 2^n lifts of v
+run over the affine line through (Y₂, Y₃) with direction (2R, 3R²), which has 2^n points (3R² is odd) among the
+4^n classes. For an even node (R = 2σ) the direction (2R, 3R²) is ≡ (0, 0) mod 4: the lifts hit at most
+max(1, 2^(n−2)) classes, at n ≤ 2 a single one (at n = 1: both next parities are fixed by v, P1T Lemma 3′). (PE) asks that the
+average of g_n(U(v); ·) along these lines, over the nodes, be the average over all classes. Expanding g_n(U; ·) in
+characters of (ℤ/2^n)², only the frequencies ζ on the dual line ζ·(2R, 3R²) ≡ 0 survive the average over s; for
+n = 1 and unit v the only non-trivial one is ζ = (½, 0), and (PE) at n = 1 reads
+
+  Σ_{v unit} (−1)^(Π₂(v))·(f₀(v) − f₁(v)) = o(1/log b)·Σ_{v unit}(b − 2j)  (and for even v: Σ_v f_{Π₂}(f_{Π₃} − [Π₂=Π₃]) =
+  (1 + o(1/log b))·T_j^even·(b − 2j)(b − 2j − 1)/4),
+
+that is, the vanishing of Par_j of §3.1: for every node, the lifted average 2^(−1)Σ_s g_1(U(v); cl_1(v, s)) equals
+A(v)/b exactly (unit: ½Σ_{c₃} f_{Π₂}(f_{c₃} − [Π₂ = c₃])/q² = f_{Π₂}(b − 2j − 1)/(2q²); even: one class,
+f_{Π₂}(f_{Π₃} − [Π₂ = Π₃])/q²), and ḡ_{j,1} = m_j/b, so **η_{j,1}·m_j·T_j = Par_j** [P].
+
+*The twin cancellation [P].* Let P be a unit node of depth j ≥ 2 with parity π := Π₂(P) and imbalance
+Δ_P := f₀ − f₁. By `W3/P1T-SMALL-PRIMES.md` Lemma V (b)–(d) (re-checked here: the proofs there are complete and
+use only d₂(t + q) = d₂(t), (R + qb^j)² = R² + R·b^(j+1) + q²b^(2j) and r₀ odd), the children come in twin pairs
+{t_A, t_B} with the same square letter ℓ, the A-twin has Δ = Δ_P − 2(−1)^π, the B-twin Δ = Δ_P, and their next
+parities are p and 1 − p with p = [ℓ ≢ κ mod 4] (κ depends on P only). Hence over a complete pair (both twins
+children) the contribution to Σ(−1)^(Π₂)Δ is
+
+  (−1)^p(Δ_P − 2(−1)^π) + (−1)^(1−p)Δ_P = −2(−1)^(p+π),
+
+independent of Δ_P. So the parent's imbalance enters the next level's parity correlation only through lone twins
+(one twin a child, the other not), and the complete pairs contribute −2(−1)^π·(#{ℓ ∈ G} − #{ℓ ∈ H}) — the imbalance of
+the free letters of parity π between the two classes mod 4. This is the mechanism by which Par_j decays (§1.3), and
+it shows what a proof of (PE) must control next: the residue classes mod 4 (then mod 8, …) of the free letters, a
+hierarchy that ends at 2^t > b. I have not closed it: the lone-twin terms need a bound on the correlation between
+Δ_P and the number of lone twins, which depends on the arrangement of U relative to the affine map d₃ ∘ d₂^(−1) —
+the same offset correlation as Off_j.
+
+*Data [C].* §1.3 (n = 1, both kinds of node) and §1.4 (n = 2): |η_{j,n}| is about 1/b at j = 1, 2 and 10⁻³–10⁻⁴ from
+j = 3 on at b ≥ 22. Nothing in the data contradicts (PE); the data cannot test the long blocks n ≈ d/12 directly
+(they need b far beyond 100), except through the flatness of T_k/M_k itself, which by Corollary R is (PE) plus S3's
+error terms.
+
+### 3.5 Why S3's z-average does not give (PE) [P]
+
+One might try to prove (PE) by S3's own device: write v = x + P′z with a free top block z of m′ digits, so that
+(Y₂, Y₃)(v) is a function of W′ = C′(x) + (2a, 3a²)z mod B′2^n (B′ = b^(m′), P′ ≥ B′2^n). But the 2-adic part of
+W′ is again confined to a line: for odd a, z ↦ (2az, 3a²z) mod 2^(m′+n) has image of size 2^(m′+n) among 4^(m′+n)
+classes, and the surviving frequencies are those on its dual line, for every z — the same structure one scale down.
+So the 2-adic class at depth j is determined by the 2-adic class at depth j − m′ (on a longer block, m′ + n) together
+with the block digits (through the integer value of the block mod 2^(m′+n), i.e. through the q-adic part via the
+Chinese remainder theorem). An argument for (PE) must therefore be a statement about a Markov-type process on
+2-adic classes driven by q-adic digits that S3 does equidistribute; the first inequality it needs is a contraction
+of the non-uniform part of the class law in one step of that process. I have not formulated that contraction in a
+form I could prove; this route stops there.
+
+### 3.6 Lower bounds: what exists
+
+None of the statements above gives a lower bound for T_k(2q) at any growing depth without (PE). The trivial ones:
+T_1 = b − 4, and Bonferroni (T_k ≥ b^k(1 − Σ_pairs Pr[collision])) gives T_k ≥ M_k(1 − O(k²/b)) only for k = O(√b), and
+then only after a pair-collision count (O(1/b) per pair with explicit constant) that is not written here [J].
+
+## 4. What it would give
+
+With the tail law at b = 2q (form (a), every k ≤ q, b ≥ b₀) in hand, the existence argument of the outside paper
+for b = 2q would still need, in the order of `Z3/READING-PAPER.md` §2 and `Z12/CONSEQUENCES.md` N3:
+
+1. **Joint transfer with prescribed exclusions, both ends** (paper §4): the low-end part of it is the tail law with a
+   forbidden list A, which Theorem R covers verbatim (A enters only through p_d) once (PE) is stated with A;
+   its centered grid estimate (4) uses "gcd(3v₀, q₀) | 2u₀, then ≤ 12/q₀" for prime-power denominators —
+   **prime-power hypothesis**, and at b = 2q it fails for the same reason as S3 step 6 (2-power denominators).
+2. **Pseudo-randomness of the unused alphabet** (paper §5): rationals with denominators coprime to b; no
+   prime-power use named by our reading [L].
+3. **Central square and cube windows next to the middle** (paper §§6–7): §7 §5's vertical-mode lattice count —
+   "at least one of A, L is a unit mod p if d > 1" — **prime-power hypothesis**; at b = 2q the units mod b are
+   those prime to 2q, and the count must be redone with both primes.
+4. **Exterior count** (§8), Gowers norms through carries (§9: §9.1's "low hits" count roots of y² ≡ 1 mod 2^h and
+   y³ ≡ 1 mod 3^h — written for one prime; for 2q both primes enter), dense and sparse middle estimates
+   (§§10–17: the p-specific steps §12 §3 and §15 §2 are valuations at one prime).
+5. The leading inventories (§2) hold in every base and need nothing.
+
+So of the steps after the tail law, §4's centered grid estimate and §7's vertical-mode count use the prime-power
+hypothesis directly, and §§9, 12, 15 use valuations at a single prime; for each the 2-adic part of b = 2q is the
+part to redo, and by Lemma F the 2-adic frequencies do not cancel by themselves. [J: the same projection trick as
+Π* is the first thing to try at each; each then needs its own (PE)-type statement.]
+
+## 5. Programs, runs, hygiene
+
+| file | what | where run |
+|---|---|---|
+| `W3/tl2q/tl.c` | exact tree, unit/even counts, Par/Off sums | eventeo, `~/research/w3-tl2q/` (run1: b = 10, 14, 22 to 8, 26 to 7; run2: see State) |
+| `W3/tl2q/tlpe.c` | (PE) at n = 1, 2 | ivory b = 10, 14 (< 1 s each, full wrapper); larger on eventeo (State) |
+| `agg26.py`, `tab.py`, `ana.py`, `summ.py` | analysis | ivory, seconds, full wrapper |
+
+eventeo: `uptime` read before each start (load 3.25 at 06:33, 3.22 at 06:34 UTC, below 5); one process of mine at a
+time (sequential scripts); outputs copied to `W3/tl2q/`.

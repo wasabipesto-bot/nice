@@ -1,0 +1,38 @@
+32 legs, 1670 min (27.8 builder-hours), 14120 lines
+no dependency on another leg (after L0): L1 L2 L4 L5 L6 L7 L8 L12 L13 L16 L18 L19 L20 L22 L23 L24 L30 (17 legs)
+depend on L2 (G3) only: L3 L17
+longest dependency chain: L31 <- L29 <- L26 <- L15 <- L14 <- L10 <- L9 <- L3 <- L2 = 395 min
+lower bounds: seven builders 239 min, four builders 418 min
+== seven builders, owners of the first design with L26 at G (comparison)
+  A:  210 min  1840 lines  L0@5 L1@30 L2@110 L3@140 L25@190 L31@295
+  B:  250 min  2200 lines  L4@45 L5@125 L22@180 L28@230 L30@250
+  C:  235 min  2000 lines  L6@60 L7@105 L20@235
+  D:  225 min  1900 lines  L8@60 L9@145 L10@150 L11@195 L15@225
+  E:  250 min  2000 lines  L12@45 L13@85 L14@160 L27@285 L29@290
+  F:  280 min  2300 lines  L16@60 L17@125 L18@185 L19@240 L21@280
+  G:  220 min  1880 lines  L24@120 L23@210 L26@285
+  rule 6: L31 DONE at 295 min (4.9 h); strict: L31 at 445 min (7.4 h)
+  M1: rule 6 140 min, strict 140 min
+  M2: rule 6 285 min, strict 345 min
+  M3: rule 6 295 min, strict 445 min
+== seven builders (Amendment 1)
+  A:  245 min  2240 lines  L0@5 L2@85 L3@115 L19@170 L1@195 L25@245
+  B:  250 min  2200 lines  L4@45 L22@100 L5@180 L30@220 L28@250
+  C:  235 min  2000 lines  L6@60 L7@105 L20@235
+  D:  225 min  1900 lines  L8@60 L9@120 L10@150 L11@195 L15@225
+  E:  250 min  2000 lines  L12@45 L13@85 L14@160 L29@255 L27@250
+  F:  225 min  1800 lines  L16@60 L18@120 L17@185 L21@240
+  G:  240 min  1980 lines  L24@120 L23@210 L26@250 L31@260
+  rule 6: L31 DONE at 260 min (4.3 h); strict: L31 at 430 min (7.2 h)
+  M1: rule 6 195 min, strict 195 min
+  M2: rule 6 250 min, strict 320 min
+  M3: rule 6 260 min, strict 430 min
+== four builders (Amendment 1)
+  1:  415 min  3640 lines  L0@5 L2@85 L3@115 L8@175 L9@235 L10@265 L11@310 L1@335 L25@385 L15@415
+  2:  420 min  3600 lines  L6@60 L7@105 L12@150 L13@190 L14@270 L4@310 L5@390 L28@420
+  3:  410 min  3400 lines  L20@130 L16@190 L18@250 L17@315 L19@370 L21@410
+  4:  425 min  3480 lines  L24@120 L23@210 L22@265 L30@305 L26@420 L29@425 L27@420 L31@430
+  rule 6: L31 DONE at 430 min (7.2 h); strict: L31 at 535 min (8.9 h)
+  M1: rule 6 390 min, strict 465 min
+  M2: rule 6 420 min, strict 425 min
+  M3: rule 6 430 min, strict 535 min
