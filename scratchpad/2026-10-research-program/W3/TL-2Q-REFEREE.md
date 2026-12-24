@@ -5,5 +5,6 @@
 
 ## State and next step
 
-(07:07 UTC 2026-12-24, `date -u` at 07:05:48 in the call that listed the files.) Started. Reading the report and
-`Z3/REFEREE-P2.md`. Nothing of mine runs anywhere.
+(Started 07:05:48 UTC 2026-12-24, `date -u`.) Read the report, `Z3/REFEREE-P2.md`, the paper's Section 3 and
+Lemma V. Hand check of §3.1–§3.4 done (findings in the verdict table, being written). Next: own counter
+`W3/tl2q-ref/rc.c` for the recounts. Nothing of mine runs anywhere.

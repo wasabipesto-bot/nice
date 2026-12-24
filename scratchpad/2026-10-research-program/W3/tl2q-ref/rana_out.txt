@@ -1,0 +1,104 @@
+TWIN b=22 depths 2..4 nodes 26194 mismatches 0
+b=22 K=11
+k= 1 T=18 U=9 E=9 T/M=0.85714 unit=0.8571 even=0.8571
+k= 2 T=302 U=156 E=146 T/M=0.83258 unit=0.8602 even=0.8050
+k= 3 T=4171 U=2185 E=1986 T/M=0.82673 unit=0.8662 even=0.7873
+k= 4 T=45337 U=23853 E=21484 T/M=0.82373 unit=0.8668 even=0.7807
+k= 5 T=375321 U=197061 E=178260 T/M=0.82430 unit=0.8656 even=0.7830
+k= 6 T=2253272 U=1181432 E=1071840 T/M=0.82480 unit=0.8649 even=0.7847
+k= 7 T=9218785 U=4833557 E=4385228 T/M=0.82487 unit=0.8650 even=0.7848
+k= 8 T=23473281 U=12303973 E=11169308 T/M=0.82513 unit=0.8650 even=0.7852
+k= 9 T=32018948 U=16777140 E=15241808 T/M=0.82538 unit=0.8650 even=0.7858
+k=10 T=17471236 U=9153292 E=8317944 T/M=0.82568 unit=0.8652 even=0.7862
+k=11 T=1588161 U=831557 E=756604 T/M=0.82561 unit=0.8646 even=0.7866
+j=1 m_j=190/11 Par_j=-49/11 Off_j=-49/11  check T_(j+1)=m T+Par+Off: True
+     eta_j1=-0.014327 eps_j=-0.028655
+     unit: act/model=1.00351 parity=+0.01111 offset=-0.00760
+     even: act/model=0.93918 parity=-0.03977 offset=-0.02105
+j=2 m_j=153/11 Par_j=85/11 Off_j=-410/11  check T_(j+1)=m T+Par+Off: True
+     eta_j1=+0.001840 eps_j=-0.007034
+     unit: act/model=1.00700 parity=+0.01068 offset=-0.00369
+     even: act/model=0.97797 parity=-0.00761 offset=-0.01441
+j=3 m_j=120/11 Par_j=-1226/11 Off_j=-587/11  check T_(j+1)=m T+Par+Off: True
+     eta_j1=-0.002449 eps_j=-0.003622
+     unit: act/model=1.00070 parity=+0.00011 offset=+0.00058
+     even: act/model=0.99162 parity=-0.00527 offset=-0.00311
+j=4 m_j=91/11 Par_j=-1742/11 Off_j=4606/11  check T_(j+1)=m T+Par+Off: True
+     eta_j1=-0.000422 eps_j=+0.000694
+     unit: act/model=0.99864 parity=+0.00020 offset=-0.00156
+     even: act/model=1.00297 parity=-0.00112 offset=+0.00409
+j=5 m_j=6 Par_j=7485/11 Off_j=7321/11  check T_(j+1)=m T+Par+Off: True
+     eta_j1=+0.000302 eps_j=+0.000598
+     unit: act/model=0.99921 parity=+0.00004 offset=-0.00083
+     even: act/model=1.00213 parity=+0.00059 offset=+0.00154
+j=6 m_j=45/11 Par_j=35047/11 Off_j=-2332  check T_(j+1)=m T+Par+Off: True
+     eta_j1=+0.000346 eps_j=+0.000093
+     unit: act/model=1.00009 parity=+0.00018 offset=-0.00009
+     even: act/model=1.00010 parity=+0.00053 offset=-0.00044
+j=7 m_j=28/11 Par_j=-18742/11 Off_j=98853/11  check T_(j+1)=m T+Par+Off: True
+     eta_j1=-0.000073 eps_j=+0.000310
+     unit: act/model=1.00003 parity=-0.00010 offset=+0.00013
+     even: act/model=1.00062 parity=-0.00005 offset=+0.00067
+j=8 m_j=15/11 Par_j=-3829 Off_j=151332/11  check T_(j+1)=m T+Par+Off: True
+     eta_j1=-0.000120 eps_j=+0.000310
+     unit: act/model=0.99994 parity=+0.00007 offset=-0.00013
+     even: act/model=1.00072 parity=-0.00033 offset=+0.00105
+j=9 m_j=6/11 Par_j=-18263/11 Off_j=88171/11  check T_(j+1)=m T+Par+Off: True
+     eta_j1=-0.000095 eps_j=+0.000364
+     unit: act/model=1.00023 parity=+0.00003 offset=+0.00021
+     even: act/model=1.00051 parity=-0.00023 offset=+0.00074
+j=10 m_j=1/11 Par_j=-7751/11 Off_j=6286/11  check T_(j+1)=m T+Par+Off: True
+     eta_j1=-0.000444 eps_j=-0.000084
+     unit: act/model=0.99933 parity=+0.00018 offset=-0.00086
+     even: act/model=1.00057 parity=-0.00113 offset=+0.00170
+TWIN b=26 depths 2..4 nodes 67844 mismatches 0
+b=26 K=6
+k= 1 T=22 U=11 E=11 T/M=0.88000 unit=0.8800 even=0.8800
+k= 2 T=477 U=245 E=232 T/M=0.89870 unit=0.9232 even=0.8742
+k= 3 T=8501 U=4329 E=4172 T/M=0.90135 unit=0.9180 even=0.8847
+k= 4 T=124182 U=63270 E=60912 T/M=0.90089 unit=0.9180 even=0.8838
+k= 5 T=1460388 U=744552 E=715836 T/M=0.90019 unit=0.9179 even=0.8825
+k= 6 T=13485392 U=6873932 E=6611460 T/M=0.90052 unit=0.9180 even=0.8830
+j=1 m_j=276/13 Par_j=33/13 Off_j=96/13  check T_(j+1)=m T+Par+Off: True
+     eta_j1=+0.005435 eps_j=+0.021245
+     unit: act/model=1.04908 parity=+0.02273 offset=+0.02635
+     even: act/model=0.99341 parity=-0.01186 offset=+0.00527
+j=2 m_j=231/13 Par_j=63 Off_j=-493/13  check T_(j+1)=m T+Par+Off: True
+     eta_j1=+0.007433 eps_j=+0.002959
+     unit: act/model=0.99438 parity=+0.00260 offset=-0.00822
+     even: act/model=1.01202 parity=+0.01254 offset=-0.00052
+j=3 m_j=190/13 Par_j=-1986/13 Off_j=1162/13  check T_(j+1)=m T+Par+Off: True
+     eta_j1=-0.001230 eps_j=-0.000510
+     unit: act/model=1.00000 parity=-0.00014 offset=+0.00014
+     even: act/model=0.99896 parity=-0.00236 offset=+0.00132
+j=4 m_j=153/13 Par_j=-8330/13 Off_j=-6472/13  check T_(j+1)=m T+Par+Off: True
+     eta_j1=-0.000438 eps_j=-0.000779
+     unit: act/model=0.99988 parity=-0.00019 offset=+0.00008
+     even: act/model=0.99853 parity=-0.00069 offset=-0.00077
+j=5 m_j=120/13 Par_j=29855/13 Off_j=33681/13  check T_(j+1)=m T+Par+Off: True
+     eta_j1=+0.000170 eps_j=+0.000363
+     unit: act/model=1.00017 parity=-0.00004 offset=+0.00021
+     even: act/model=1.00057 parity=+0.00039 offset=+0.00017
+TWIN b=34 depths 2..3 nodes 12070 mismatches 0
+b=34 K=5
+k= 1 T=30 U=15 E=15 T/M=0.90909 unit=0.9091 even=0.9091
+k= 2 T=890 U=454 E=436 T/M=0.92436 unit=0.9431 even=0.9057
+k= 3 T=22716 U=11616 E=11100 T/M=0.92203 unit=0.9430 even=0.9011
+k= 4 T=505490 U=258082 E=247408 T/M=0.92275 unit=0.9422 even=0.9033
+k= 5 T=9662240 U=4934184 E=4728056 T/M=0.92260 unit=0.9423 even=0.9029
+j=1 m_j=496/17 Par_j=169/17 Off_j=81/17  check T_(j+1)=m T+Par+Off: True
+     eta_j1=+0.011358 eps_j=+0.016801
+     unit: act/model=1.03737 parity=+0.02917 offset=+0.00820
+     even: act/model=0.99624 parity=-0.00645 offset=+0.00269
+j=2 m_j=435/17 Par_j=145/17 Off_j=-1123/17  check T_(j+1)=m T+Par+Off: True
+     eta_j1=+0.000375 eps_j=-0.002526
+     unit: act/model=0.99991 parity=+0.00191 offset=-0.00200
+     even: act/model=0.99494 parity=-0.00122 offset=-0.00384
+j=3 m_j=378/17 Par_j=31 Off_j=6155/17  check T_(j+1)=m T+Par+Off: True
+     eta_j1=+0.000061 eps_j=+0.000778
+     unit: act/model=0.99921 parity=-0.00007 offset=-0.00072
+     even: act/model=1.00242 parity=+0.00020 offset=+0.00222
+j=4 m_j=325/17 Par_j=17825/17 Off_j=-43995/17  check T_(j+1)=m T+Par+Off: True
+     eta_j1=+0.000109 eps_j=-0.000159
+     unit: act/model=1.00005 parity=+0.00006 offset=-0.00001
+     even: act/model=0.99962 parity=+0.00016 offset=-0.00054

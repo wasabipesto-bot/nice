@@ -1,0 +1,205 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "(none)",
+  "new": "Z12.2, Z12.3 added above Z12.1",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 224,
+  "old": "- **Our own state:** nothing of it is read or audited here yet.",
+  "new": "- **Our own state:** nothing of it is read or audited here yet. [Superseded 2026-12-24: audited, see Z12.2; read against our record, Z12.3.]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 4,
+  "old": "accepted by the conjectures' author on 2026-12-24; not yet read or audited here; Z12.1)",
+  "new": "accepted by the conjectures' author on 2026-12-24; audited here and accepted, Z12.2)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 4,
+  "old": "with no explicit threshold; no second nice number is known explicitly,",
+  "new": "with no explicit threshold (the proof's is at least 2^120000); no second nice number is known explicitly,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 50,
+  "old": "| proved in Lean elsewhere (large b = 2ᵏ, 4 ∤ k); accepted by the conjectures' author; not yet audited here |",
+  "new": "| proved in Lean elsewhere (large b = 2ᵏ, 4 ∤ k); accepted by the conjectures' author; audited here (Z12.2) |",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 51,
+  "old": "| disproved as posed, in Lean, elsewhere; accepted by the author; not yet audited here |",
+  "new": "| disproved as posed, in Lean, elsewhere; accepted by the author; audited here (Z12.2) |",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 67,
+  "old": "- **Status (2026-12-24): proved in Lean elsewhere, not yet read or audited here; audit under way.** The user perfperfperf submitted a Lean 4 package on 2026-12-23 (`Niceness.conjecture_one : Niceness.conj1`, no hypotheses; 494 modules, plus 39 regenerated from the outside proof of conjecture 3); the conjectures' author built and kernel-checked it and accepted it (his repository `danstoyell/nice_numbers_research` at commit `df752abec56968393ce0c07ad56ade17a4b13774`, `conjectures/submissions/1-perfperfperf/`). In his words: \"`Joint.finite_bounds` in `FiniteBound.lean` gives 11·M ≤ 25·Q₀\" (M the random-digit main term |A_b|·(b−1)·b!/b^b), \"so it also shows that every sufficiently large base 2^k with k ≥ 3 and 4 ∤ k has a nice number. … The threshold is not explicit, and no second nice number is exhibited.\" The package \"was developed with AI assistance\" (his words). This is not our result (Z12.1).",
+  "new": "- **Status: proved in Lean elsewhere (the user perfperfperf, submitted 2026-12-23; accepted by the conjectures' author on 2026-12-24); audited here and accepted (Z12.2).** Where: the author's repository `danstoyell/nice_numbers_research` at commit `df752abec56968393ce0c07ad56ade17a4b13774`, `conjectures/submissions/1-perfperfperf/`. What the Lean says, in our audit's sentence: \"There is a threshold B such that for every base b = 2^k with k ≥ 3, 4 ∤ k and b ≥ B, Q₁(b) ≤ (b/2)(b/2 − 1)·Q₀(b)\" (Q₀ the number of nice numbers). Our audit: our own compile of the unmodified sources, the three standard axioms, the statement identical to the pinned `conj1`, a second kernel; the author's corollaries (a nice number in every large base of the family; 11·M ≤ 25·#nice) pass the same checks. Two reservations first: the threshold is not a number (the proof's is at least 2^120000; in base 8 the inequality is false), and no second nice number is exhibited. The package \"was developed with AI assistance\" (the author's words). This is not our result; what it settles in our record: Z12.3.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 83,
+  "old": "- **Status (2026-12-24): disproved as posed, in Lean, elsewhere; not yet read or audited here; audit under way.** From the outside proof of conjecture 1 (section 1), the conjectures' author compiled `not_conj2 : ¬ Niceness.conj2` on top of the package (his repository `danstoyell/nice_numbers_research` at commit `df752abec56968393ce0c07ad56ade17a4b13774`, `conjectures/submissions/1-perfperfperf/corollaries/`). In his words: \"Conjecture 2 fails because a program that lists the nice numbers spends at least one step per number (`niceList_length_le_cost`), and there are more of them than conj2's cost allows\" (#nice ≥ b^(2L/3) in arbitrarily large bases). This is not our result (Z12.1).",
+  "new": "- **Status: disproved as posed, in Lean, elsewhere; accepted by the conjectures' author; audited here (Z12.2).** From the outside proof of conjecture 1 (section 1), the conjectures' author compiled `not_conj2 : ¬ Niceness.conj2` on top of the package (his repository `danstoyell/nice_numbers_research` at commit `df752abec56968393ce0c07ad56ade17a4b13774`, `conjectures/submissions/1-perfperfperf/corollaries/`); our audit compiled it, with the three standard axioms and a second kernel. In his words: \"Conjecture 2 fails because a program that lists the nice numbers spends at least one step per number (`niceList_length_le_cost`), and there are more of them than conj2's cost allows\" (#nice ≥ b^(2L/3) in arbitrarily large bases of the family). Reservations: no threshold, no nice number exhibited. This is not our result; what it settles in our record: Z12.3.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "- **Shared obstruction** (a judgment, `AGENDA/AGENDA-2026-12-21.md` §0):",
+  "new": "- **Shared obstruction** (a judgment, `AGENDA/AGENDA-2026-12-21.md` §0; Z12.3: right about our routes, wrong about the problem's reach for conjecture 1 and the literal conjecture 2; it stands for conjecture 4 and every listing question):",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 74,
+  "old": "- **Base 32:** **C1.1 (",
+  "new": "- **Base 32 (untouched):** **C1.1 (",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 75,
+  "old": "- **Contributed:** **C1.2 (",
+  "new": "- **Contributed (rigidity; untouched):** **C1.2 (",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 76,
+  "old": "- **Against the conditional existence theorem:** **C1.3 (",
+  "new": "- **Against the conditional existence theorem (superseded on the family, Z12.3):** **C1.3 (",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 92,
+  "old": "- **Against the conditional existence theorem:** **C2.3 (",
+  "new": "- **Against the conditional existence theorem (superseded: `not_conj2` is unconditional, Z12.3):** **C2.3 (",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 86,
+  "old": "- **An upper bound on the count (TB.1, TB.2):**",
+  "new": "- **An upper bound on the count (TB.1, TB.2; asymptotically superseded on the family by the outside #nice ≤ 1.64·M, at every finite base and off the family still the bounds, Z12.3):**",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 95,
+  "old": "- **Assessment:** **C2.1 (",
+  "new": "- **Assessment (untouched, except that its reopening condition R4's existence clause is now met, Z12.3):** **C2.1 (",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 96,
+  "old": "- **Contributed:** **C2.2 (",
+  "new": "- **Contributed (untouched):** **C2.2 (",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 72,
+  "old": "(1 and 2 by perfperfperf, in Lean, accepted by him and not yet read or audited here, Z12.1;",
+  "new": "(1 and 2 by perfperfperf, in Lean, accepted by him and audited here, Z12.2;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 18,
+  "old": "- **(c) Conjecture 1.** *Update 2026-12-24:* obtained elsewhere on 2026-12-23/24 for bases 2^k, 4 ∤ k (Z12.1: an outside Lean proof of conjecture 1 and, from it, the refutation of conjecture 2 as posed; accepted by the conjectures' author; not yet read or audited here); what remains of this item is being worked out (`Z12/`). The base-32 count (C1.1, 2026-12-16: R(32) = 1.0209 ± 0.0254; pooled last step no deficit at\n  the level measured under the frozen model). The conjecture itself (large b = 2ᵏ) is open.",
+  "new": "- **(c) Conjecture 1: proved in Lean elsewhere, audited here.** The outside proof (the user perfperfperf, accepted by the conjectures'\n  author on 2026-12-24) proves the pinned `conj1`; our audit accepts it (Z12.2: our own compile of the unmodified sources, the three\n  standard axioms, the statement identical to the pinned one, a second kernel). The threshold is not a number (the proof's is at\n  least 2^120000); no nice number is exhibited. Ours, untouched: the base-32 count (C1.1, 2026-12-16: R(32) = 1.0209 ± 0.0254;\n  pooled last step no deficit at the level measured under the frozen model).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 282,
+  "old": "- **(P13) Existence of a nice number past conjecture 3.** *Update 2026-12-24:* obtained elsewhere on 2026-12-23/24 for bases 2^k, 4 ∤ k (Z12.1: an outside Lean proof of conjecture 1 and, from it, the refutation of conjecture 2 as posed; accepted by the conjectures' author; not yet read or audited here); what remains of this item is being worked out (`Z12/`). *Target:*",
+  "new": "- **(P13) Existence of a nice number past conjecture 3: settled elsewhere on the family 2^k; open for odd prime powers and other\n  bases.** *Settled elsewhere (Z12.2, Z12.3):* a nice number in every large base b = 2^k (k ≥ 3, 4 ∤ k), at 0.44 to 1.64 of the\n  model count, in Lean, audited here; the threshold is not a number (at least 2^120000) and no nice number is exhibited (for\n  4 | k there is nothing to prove: I_b = ∅). The outside proof proves neither H1 nor (Δ-H1_K); H1 and the line below are untouched\n  as statements and superseded as the route to existence on the family; EX.3 below stays the only statement of our record for odd\n  prime powers, conditional on H1 there. *Open now (`Z12/CONSEQUENCES.md` §3):* odd admissible prime powers (\"yes in writing, with\n  work; not in Lean without a new base layer\", a judgement); admissible bases that are not prime powers (\"not as it stands\"); the rate\n  1 − o(1) (reduced to one named statement, `ExteriorEstimate`); an explicit threshold; an explicit second nice number (none can be\n  written down in the range the proof covers). What follows is our line as it stood. *Target:*",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 385,
+  "old": "- **(P15) The exterior with repeated labels (conjecture 1 beyond H1): done conditionally.** *Update 2026-12-24:* obtained elsewhere on 2026-12-23/24 for bases 2^k, 4 ∤ k (Z12.1: an outside Lean proof of conjecture 1 and, from it, the refutation of conjecture 2 as posed; accepted by the conjectures' author; not yet read or audited here); what remains of this item is being worked out (`Z12/`). *Proved",
+  "new": "- **(P15) The exterior with repeated labels (conjecture 1 beyond H1): superseded.** Conjecture 1 is proved unconditionally\n  elsewhere, on exactly the family where it is posed, in Lean, audited here (Z12.2, Z12.3); our constant (676/625 + o(1))·M₁ for Q₁\n  is sharper than the outside 0.41·m(m − 1)·M = 1.64·M₁ and stays conditional. *Proved",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 394,
+  "old": "checked by two referees at the depth of a step-by-step correspondence with the paper, and H1 is open, so conjecture 1 remains\n  open.\" *What remains:* H1, which is P13.",
+  "new": "checked by two referees at the depth of a step-by-step correspondence with the paper, and H1 is open, so conjecture 1 remains\n  open\" (written before the outside proof). *What remains:* for the sharper constant, H1 (P13).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 421,
+  "old": "- **(g) Conjectures 1, 2 and 4.** *Update 2026-12-24:* obtained elsewhere on 2026-12-23/24 for bases 2^k, 4 ∤ k (Z12.1: an outside Lean proof of conjecture 1 and, from it, the refutation of conjecture 2 as posed; accepted by the conjectures' author; not yet read or audited here); what remains of this item is being worked out (`Z12/`). Conjecture 4 stays open. Before it: conjectures 1, 2 and 4 were open; by judgment these three stand behind one obstruction, exact single-label\n  resolution on the middle digits (`AGENDA/AGENDA-2026-12-21.md` §§0–1, the map).",
+  "new": "- **(g) Conjecture 4 open; conjectures 1 and 2 settled elsewhere (Z12.2).** The judgement that conjectures 1, 2 and 4 stand behind one\n  obstruction, exact single-label resolution on the middle digits (`AGENDA/AGENDA-2026-12-21.md` §§0–1, the map), was wrong for\n  conjecture 1 and the literal conjecture 2 (they needed only a count at fixed relative accuracy, which was provable) and stands for\n  conjecture 4 and every listing question (Z12.3).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 427,
+  "old": "  - 1: C1.2 rules out every relabelling within label pairs at fixed positions (the pair record of the top digits determines\n    the root); counts show no penalty in every populated relative, and statistics cannot exclude a few percent. First\n    open rung: one pair-balanced root in every large base 2ᵏ; then the ratio of two adjacent single-label counts. P7.",
+  "new": "  - 1: proved elsewhere (Z12.2). C1.2 (rigidity) is untouched. The two rungs this item named (one pair-balanced root in every\n    large base 2ᵏ; the ratio of two adjacent single-label counts) are settled elsewhere for large family bases: nice roots are\n    pair-balanced, and 0.067·m(m − 1) ≤ Q₁/Q₀ ≤ 0.932·m(m − 1) (Z12.3, from the two-sided bounds). Rigidity in Lean: P7.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 430,
+  "old": "  - 2: assessed and parked (C2.1).",
+  "new": "  - 2: disproved as posed elsewhere (`not_conj2`, Z12.2). Our assessment C2.1 is untouched except that R4's existence clause is met.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 436,
+  "old": "nice numbers themselves (the middle may repeat letters there: P13).",
+  "new": "nice numbers themselves: settled elsewhere for the family (P13).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 237,
+  "old": "  method, each with a named repair, none done); multiplicities ≥ 2 beyond SL.1 (the edge moment bound (BM)). Nothing moves for\n  conjectures 1, 2, 4.",
+  "new": "  method, each with a named repair, none done); multiplicities ≥ 2 beyond SL.1 (the edge moment bound (BM)). Its use as a ladder to\n  conjectures 1 and 2 is gone (they are settled elsewhere, Z12.3); nothing moves for conjecture 4.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 185,
+  "old": "so #nice ≤ b^L·e^(−c·b + 1.55) for every\n  b ≥ 7.",
+  "new": "so #nice ≤ b^L·e^(−c·b + 1.55) for every\n  b ≥ 7 (asymptotically on the family 2^k superseded by the outside #nice ≤ 1.64·M; at every finite base and off the family these\n  remain the bounds, Z12.3).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 252,
+  "old": "- **(P7) Conjecture 1, rigidity sharp.**",
+  "new": "- **(P7) Conjecture 1, rigidity sharp** (conjecture 1 itself is proved elsewhere, Z12.2; this item is about rigidity, untouched).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 242,
+  "old": "## 3b. Existence of a nice number past conjecture 3: routes closed (problem P13)\n",
+  "new": "## 3b. Existence of a nice number past conjecture 3: routes closed (problem P13)\n\nSuperseded on the family 2^k (k ≥ 3, 4 ∤ k): an outside Lean proof, audited here (Z12.2), gives existence there without H1. In the\nwords of our reading (Z12.3): \"The routes fail for the reasons recorded; the problem did not need H1.\" The routes below stay\nrecorded as what they are: our routes, and why they failed.\n",
+  "times": 1
+ }
+]

@@ -1,0 +1,7 @@
+B1/B2: cases=1987 violations=0
+B3: runs=659 steps=2078 violations=0 min(qualifying - a_i)=1
+W1: triples=2520 violations=0
+smoothness bound: cases=5490 violations=0; W(x,y+1)==W(x,y) with b^h|x: 0 of 5490
+general x (no b^h | x): W(x,y+1)==W(x,y) in 135 of 80000 random cases at b=17,20,30,40
+Q': H(1/5)=0.721928; worst b-bound over d<=2000: min_d [(d-1.2)/0.72193 - (1.385d-2)] = 0.3380
+Q' entropy bound checked for b=7..399

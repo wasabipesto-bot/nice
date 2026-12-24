@@ -241,6 +241,10 @@ its scripts).
 
 ## 3b. Existence of a nice number past conjecture 3: routes closed (problem P13)
 
+Superseded on the family 2^k (k ≥ 3, 4 ∤ k): an outside Lean proof, audited here (Z12.2), gives existence there without H1. In the
+words of our reading (Z12.3): "The routes fail for the reasons recorded; the problem did not need H1." The routes below stay
+recorded as what they are: our routes, and why they failed.
+
 - [P/M] **Lemma F′ via the outside paper's dense estimate (its Sections 11–15).** The reduction ends in ‖F‖_(U^(s+2)(ℤ/Kℤ)) of
   the k-digit target word, s ≈ 1.2·10¹¹ = the number of eliminated windows, a full Gowers cube; it needs per-digit U^j ≤ b^(−a)
   for all j ≤ s + 2. Fourier-flat factors do not give this: e(c d²/b) has per-digit U³ = 1 and its k-digit word has

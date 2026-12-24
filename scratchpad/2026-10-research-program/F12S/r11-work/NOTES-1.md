@@ -2,7 +2,16 @@
 
 ## State and next step
 
-(06:58 UTC) L2 DONE (06:48), L18 DONE (06:57). Working on L13 (O1, `R11O1Class`). Nothing of mine runs on eventeo.
+(07:08 UTC) L2 DONE (06:48), L18 DONE (06:57), L13 DONE (07:07). Working on L15 (O3). Nothing of mine runs on eventeo.
+
+## L13 (O1 `odd_class8`, module `R11O1Class`): DONE
+
+- `R11O1Class.lean` (~560 lines), imports `R11W1Tab`, `R10O1Class`. Compiled 07:03:41–07:04:13 UTC, exit 0, 32.0 s,
+  6,722 MB. `R11CheckL13`: exit 0 (07:07:19, 4.7 s); axioms `[propext, Classical.choice, Quot.sound]`. No `sorry`.
+- Port of round 10's O1 to `m = 8P`; `cert1`, `median_mass` called directly (both DONE in round 10); W1 for the
+  fifteen weights (`l13_Fsum`, the table sum by `decide +kernel` as in `R11Reuse`); `|U(jP)| ≥ .019`,
+  `r^{3/2} ≤ 8·2.8285`, `T²sin² ≤ 1191`, `τ² ≤ 86,116 < 300²` (`l13_tau`); general odd-gcd reduction
+  `l13_reduce` (`Int.exists_gcd_one'`). Reused from `R10O1Class`: `o1_F_*`, `o1_U_norm_neg`, `o1_V_le`, `o1_L3`.
 
 ## L18 (E3 `end_Qodd`, module `R11E3Refl`): DONE
 
