@@ -1,0 +1,8 @@
+PASS S1 labels: 28860 comparisons with exact fractions (m = 1..30, x = 0..m+2, positions and addresses 0..12)   labSn at a = 0 differs from the package's square in 489 of 555 cases (hence 1 <= a)
+PASS S2 ends_sound: index ranges of findHi, findLo, excOK inside the windows of seg_high, seg_low (E = 8, 9, 1676044)
+PASS S3a cube_root_unique: a = 0..11, 2048 cube classes, each from one residue class of odd numbers
+PASS twoPart 16 c is the 2-part of c for every 1 <= c < 2^16   at c = 0 it is 65536 (excluded by 1 <= c)
+PASS S3 chkCT_sound: 661260 calls at i = 4..9 (h = 1, 2, 3; c < min(2^i, 200)), 1056280 solutions y in all   solutions not visited: 0 | early returns with a solution: 0 of 141498 | root check failed: 0
+PASS S4 NB (6) reparametrisation: {t = 2 mod 4, 3 | t, |t| < 1261000} = {12u - 1260990, u < 210166} (210166 values); tau ranges of NB (3); no truncated subtraction at m >= 9*2^21
+PASS S5 fin_of_runs, NB (3): i = 9, 10, three rows, 9216 digits, 4603 of them in the necessary list   necessary digits not visited by the enumeration: 0
+ALL PASS

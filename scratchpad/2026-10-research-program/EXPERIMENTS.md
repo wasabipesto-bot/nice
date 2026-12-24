@@ -116,6 +116,40 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## F12S.19 Conjecture 12 in Lean, integration INT12: rounds 11 and 12 integrated; `conj12_of_remaining18`, 13 hypotheses; audited (independent rebuild from empty, own statement comparison at the level of kernel terms, second kernel on the WHOLE integrated tree): VERIFIED WITH RESERVATIONS. A Lean check of the ASSEMBLY of the written proof of conjecture 12 from 13 named hypotheses; NOT a Lean proof of conjecture 12. (2026-12-24; builder 11:17–11:43 UTC; audit run of record 12:05–14:48 UTC, second kernel 14:48–17:18 UTC, report closed 17:27 UTC; eventeo; `F12S/conj12s/AUDIT-INT12.md`, `F12S/conj12s/NOTES-INT12.md`; the auditor's evidence folder is not published)
+
+- **What it is.** The final theorem `F12S.conj12_of_remaining18 : F12S.Remaining18 → Niceness.conj12` (closed, one binder; axioms exactly
+  [propext, Classical.choice, Quot.sound]). `Remaining18` has exactly 13 fields, each Expr-identical to the `Remaining11` field of its name:
+  `c12_1`, `c12_9`, `c12_44`, `c12_15E`, `c12_16`, `c12_13`, `c12_64`, `c12_65o`, `c12_67`, `c12_68`, `c12_41`, `c12_35`, `c12_40`. The two new
+  discharges: `c12_34 := F12S.R11.c12_34_R11`, `c12_39 := F12S.R12.c12_39_R12` (`Field34`, `Field39` term-equal to the fields they fill);
+  every other argument of the stage maps is a bare projection. In Lean, audited and integrated: six hypotheses proved (`c12_69`,
+  `c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39`) and one DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses).
+- **The builds.** The builder's incremental build: the 153 round modules, the two stage files and `CheckAll`, 11:17:20 to 11:43:02 UTC.
+  The audit's run of record: 1,097 modules from empty in its own folder, 12:05:03 to 14:45:48 UTC, each exit 0, no error and no sorry,
+  none of the builder's compiled files used; the heaviest compile `MixedLedger` (9.44 GiB peak); the axiom checks 18 of 18 OK (`CheckAll`:
+  167 lines, 161 exactly the three, 3 a proper subset, 3 none, all as in INT11 or the exact three). The auditor's own check file: 48
+  checks true and the four negative controls false. The 153 round modules byte-identical to the round audits' lists and to the rounds'
+  sources; against the INT11-audited snapshot: 1,123 files identical, 12 changed (each judged), 184 new, 0 gone.
+- **The second kernel, verbatim: "Checked 74264 declarations with no errors"** (nanoda, one thread, 14:48:02 to 17:18:08 UTC, exit 0,
+  on the export of the run of record, sha256 39202dbd706bd87f14dd1754b5a5951f6341b393ec3c4d4455aed80967d61af8); it printed the final
+  theorem and admitted exactly the three axioms. **This closes INT11's reservation 5**: INT11's final theorem `conj12_of_remaining16` lies
+  inside the closure checked, and every INT11 file is byte-identical in this tree. What stays trusted is nanoda itself.
+- **The reservations that remain** (the audit's 2 to 6): (2) 24 raised-limit `set_option` lines of rounds 11 and 12 (`maxHeartbeats` up
+  to 10,000,000, `maxRecDepth` up to 100,000), resource limits only; (3) round 12's false frozen inner statement K1 `count2` (false at
+  P = 1; its negation and the corrected `count2'` are proved, `count_end` uses `count2'`; the final theorem does not use the false
+  statement); (4) the rounds' route deviations and the sampled reading of bodies (rounds 11 and 12); (5) INT11's reservation 3, unchanged:
+  the round-9 draft hash is not recorded; (6) the round files are elaborated with bare `lean`, not with `autoImplicit` off (the two new
+  stage files were). INT11's wording reservations 1, 2, 4 are repaired in this tree.
+- **What it rests on** (trusted, not audited here): the round audits for the mathematics behind each discharged field; Mathlib; the
+  conjectures' author's package at the pinned revision; the Lean 4.36.0 kernel. **Not covered:** the truth of the 13 hypotheses; the proof
+  bodies of rounds 11 and 12 beyond kernel acceptance; the faithfulness of the round Lean to the written texts; the `autoImplicit`-off
+  elaboration of the 153 round files; the generators of rounds 11 and 12 (not run by the auditor); nanoda's own correctness.
+- The builder's slip (a first start reached INT11's folder on the build machine; only a log there changed, its hash equal to the
+  package copy): confirmed harmless by the auditor.
+- **The published package** is now this audited tree (a snapshot of 1,319 files; every manifest row matches). Its README status paragraph
+  was brought to the audited state by the recorder (status text and the generator's "integration not yet audited" labels; no `.lean`
+  file, manifest or report touched). Still not a Lean proof of conjecture 12.
+
 ## Z12.5 Odd admissible prime powers (N2): the ten lemmas that replace the outside package's uses of b = 2^k are proved and refereed; the existence statement for odd prime-power bases is NOT proved, and the list of what is missing stands (ours; written; one referee with its own exhaustive checks; not in Lean) (2026-12-24, referee 12:24–12:34 UTC; `Z12/N2-ODD-PRIME-POWERS.md` (§§0, 2, 4), `Z12/N2-REFEREE.md`, `Z12/n2-ref/`; of `Z12/n2/` only our programs and the check output are published)
 
 - **Limits first.** N2's statement (there are c > 0 and B with #nice(b) ≥ c·M(b) for every odd admissible prime power b ≥ B) is not
@@ -258,7 +292,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **The wording that holds now:** six hypotheses proved in Lean as stand-alone theorems (`c12_69`, `c12_55s`, `c12_62`, `c12_32`,
   `c12_34`, `c12_39`) and one DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses), each audited. The integrated and
   audited tree (F12S.16) is the one before rounds 11 and 12: it has 15 hypotheses, `c12_34` and `c12_39` among them; integrating both
-  rounds would leave 13, and that is not done.
+  rounds would leave 13, and that is not done. [Superseded 2026-12-24: integrated and audited, see F12S.19.]
 
 ## TL.2 The weak tail law at b = 2q for every depth d ≤ b/16 (ours; written proofs; refereed once with the referee's own enumeration, three wording defects repaired and confirmed; the one outside ingredient replaced by a base-free estimate of ours, written by the referee and read a second time by an independent reader; large bases only: ln b ≥ 2,760; the range b/16 < d ≤ b/5 that an existence proof needs is NOT covered; not in Lean) (2026-12-24, report repaired 09:40 UTC, referee 09:25–09:41 UTC, second reading of Proposition TV 09:51 UTC (tests completed by 10:18 UTC); `W3/TL-2Q-PE.md`, `W3/tl2q-pe/`, `W3/TL-2Q-PE-REFEREE.md` (§§1–9), `W3/tl2q-pe-ref/`, `W3/TL-2Q-TV-READER.md`, `W3/tl2q-tv-reader/`)
 
@@ -322,14 +356,15 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   (772 MB); nanoda was stopped twice by resource limits (run 1: the 12 GB address cap; run 2: the 40-minute limit at 5.8 GB peak,
   no message printed). "Neither stop is a verdict on the proofs." What stays covered: the first kernel (Lean 4.36.0) checked every
   declaration in the auditor's from-empty build (942 of 942), and the axioms of the final theorem and of the five discharges are
-  the standard three. What stays open: an independent re-check by a second kernel.
+  the standard three. What stays open: an independent re-check by a second kernel. [Superseded 2026-12-24: a second kernel accepted the
+  closure of INT12's final theorem, which contains INT11's; see F12S.19.]
 - **The reservations** (the audit's; "none affects the theorem or its statement"): (1) the README line names the generator
   `gen_readme11.py`, it was generated by `gen_readme12.py`; (2) `CheckAll.lean`'s doc comment says "sixteen forms", the file prints 18;
   (3) the audited round-9 draft has no recorded hash (the stage file is checked at the Expr level, so nothing rests on it);
   (4) NOTES-INT11 says "11 round-8 S modules", there are 10; (5) the second kernel, above; (6) `autoImplicit` is not switched off for
   the 796 round files (the six stage files were elaborated with it off; the final statements are compared at the Expr level).
   The three wording reservations (1), (2), (4) are open: a change of a file of the audited tree would break the byte identity the
-  audit rests on; they go to the next integration.
+  audit rests on; they go to the next integration. [Superseded 2026-12-24: repaired in INT12, see F12S.19.]
 - **Not covered:** the truth of the 15 hypotheses; the mathematics inside the five round theorems beyond the kernel accepting them;
   whether each round's Lean says what its written text says; the generated data files (not regenerated); the `autoImplicit`-off
   elaboration of the 796 round files; the trusted components (Mathlib, the conjectures' author's package, the Lean kernel with its
@@ -369,7 +404,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   `c12_34`) and one DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses), each audited. The integrated and audited
   tree (F12S.16) is the one before round 11: it has 15 hypotheses, `c12_34` among them; integrating round 11 would leave 14, and that
   is not done. [Superseded 2026-12-24 by F12S.18: six proved (with `c12_39`) and one derived, each stand-alone; the audited tree
-  still has 15 hypotheses; neither round 11 nor round 12 is integrated.]
+  still has 15 hypotheses; neither round 11 nor round 12 is integrated.] [Superseded 2026-12-24: integrated and audited, see F12S.19.]
 
 ## TL.1 The tree at b = 2q: counts to b = 1006, a weak tail law without hypothesis for depths k = o(√b), and the reduction of the tail law to one unproved parity statement (PE) (ours; written proofs and exact counts; refereed once, twelve defects repaired and confirmed, one more repaired by the director; the tail law at b = 2q is NOT proved; not in Lean) (2026-12-24, report as repaired 07:57 UTC, referee's confirmation about 08:00 UTC, the director's repair 08:01 UTC; `W3/TL-2Q.md`, `W3/tl2q/`, `W3/TL-2Q-REFEREE.md` (§§12, 13), `W3/tl2q-ref/`)
 

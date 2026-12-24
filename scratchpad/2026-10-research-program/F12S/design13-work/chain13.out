@@ -1,0 +1,27 @@
+PASS T >= .04439 m, 2T + 5 <= E, E >= 8 for i = 21..57   min T/m = 0.04439984 (at i = 21)
+PASS general: .0444 m - 3 >= .04439 m at m0
+PASS A1 u-bounds, all rows, k0 <= k <= last + 1 (worst case m = m0, T = .04439 m)   tightest relative margin 1.74e-05 at row d = 1, k = 13
+PASS A1 u decreasing: u_9 > u_10 > ... > u_18 > 0
+PASS A2 cost row d = 1   cost 0.466175 (text: below .467), 2b/T - 1/2 = 44.5552, margin to 1/2: 0.0338
+PASS A2 cost row d = 8   cost 0.464294 (text: below .465), 2b/T - 1/2 = 44.5552, margin to 1/2: 0.0357
+PASS A2 cost row d = 9   cost 0.447875 (text: below .448), 2b/T - 1/2 = 44.5552, margin to 1/2: 0.0521
+PASS A2 subgroup indices K*2^k divide m0 = 9*2^21 and are multiples of g (all rows, all k)
+PASS A2 frozen cost13, row d = 1   worst case 0.488275, margin to 1/2: 0.011725; at T doubled 0.360157; at m = 9*2^57 0.481058
+PASS A2 frozen cost13, row d = 8   worst case 0.486394, margin to 1/2: 0.013606; at T doubled 0.411993; at m = 9*2^57 0.427747
+PASS A2 frozen cost13, row d = 9   worst case 0.458925, margin to 1/2: 0.041075; at T doubled 0.410353; at m = 9*2^57 0.451937
+PASS A3/A4 row d = 1, odd r <= 9   theta <= 0.000015, 1*m*theta <= 177.32 (bound 178)
+PASS A3/A4 row d = 1, even r <= 384   theta <= 0.000246, 2*m*theta <= 5920.42 (bound 6000)
+PASS A3/A4 row d = 8, odd r <= 9   theta <= 0.000015, 1*m*theta <= 177.32 (bound 178)
+PASS A3/A4 row d = 8, even r <= 384   theta <= 0.000246, 2*m*theta <= 5920.42 (bound 6000)
+PASS A3/A4 row d = 9, odd r <= 1   theta <= 0.000004, 1*m*theta <= 48.26 (bound 49)
+PASS A3/A4 row d = 9, even r <= 1024   theta <= 0.000727, 2*m*theta <= 17472.06 (bound 17500)
+PASS divisors of m/d below 512, row d = 1   largest even 384, largest odd 9
+PASS divisors of m/d below 512, row d = 8   largest even 384, largest odd 9
+PASS divisors of m/d below 2048, row d = 9   largest even 1024, largest odd 1
+PASS A5 room 3P + 2qD <= E - 6 and size 18|drift| < 2m^3, d = 1, 8, i = 21..57   least room 75526 positions, least relative size margin 0.176 (both at i = 21)
+PASS A5 q <= 1536 d from N < 2 d r, r <= 384
+PASS A5 exact denominator: m does not divide d Z P^2 for 3 not dividing Z (instances)
+PASS A6 |t'| < 1261000 and room, i = 21..57   largest bound 1259928.07
+PASS A7 size 71*d*|t'|*q*D^2 <= 10 m holds exactly for i >= 27 (fails for i <= 26), room for all i
+PASS F (E - 1) + (m/9 + 4) < L and 2(E - 1) < L, i = 21..57   least slack 1675 (i = 21)
+ALL PASS

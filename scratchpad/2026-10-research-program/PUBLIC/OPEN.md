@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-24 12:38 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-24 17:31 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -25,7 +25,7 @@ Updated 2026-12-24 12:38 UTC. To work on an item of section 2 or 3, first open a
   b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above
   16,000,000 run by their authors and re-run in full by a referee's own program; the chain read a third time as one
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
-  the assembly from 15 named hypotheses (integrated and audited, F12S.16), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
+  the assembly from 13 named hypotheses (integrated and audited, F12S.19), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
 - **(e) Claims and checks.** No claim is open. Under check: nothing. Pull requests 46 to 158 are checked and recorded;
   every claim up to issue 156 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
@@ -478,13 +478,14 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   integer form (C12.52, contributed, statements audited by one referee). Open: the rational reading of the integer
   statements, Corollary 5, Propositions 6, 7, §§4–8.
 - **(u) A Lean proof of the whole chain for conjecture 12** (C12.72 and its inputs). In Lean today: every
-  b ≥ 10^5,592,406 + 1 (C12.24), local lemmas, and the assembly `F12S/conj12s/` (`conj12_of_remaining16`: Dan's statement
-  from 15 named hypotheses; integrated and audited, F12S.16, the second kernel's replay not completed; not a Lean proof of
-  conjecture 12). `c12_34` and `c12_39` are proved as stand-alone theorems and audited (F12S.17, F12S.18), not integrated. What remains is to
-  discharge the 15 hypotheses, items (x)–(x5). Unclaimed.
+  b ≥ 10^5,592,406 + 1 (C12.24), local lemmas, and the assembly `F12S/conj12s/` (`conj12_of_remaining18`: Dan's statement
+  from 13 named hypotheses; integrated and audited, F12S.19, a second kernel on the whole tree; not a Lean proof of
+  conjecture 12). What remains is to
+  discharge the 13 hypotheses, items (x)–(x5). Unclaimed.
 - **(v) A reading of the proof of conjecture 12 by a person.** Unclaimed.
-- **(x) The 15 remaining hypotheses of `F12S/conj12s/` (`Remaining16`).** Of the 20 of `Remaining11`, `c12_69`, `c12_55s`, `c12_62`,
-  `c12_32` are proved in the package and `c12_63i` derived (F12S.16); `c12_34` and `c12_39` are proved stand-alone, not integrated (F12S.17, F12S.18). By the designers' grouping (an assessment,
+- **(x) The 13 remaining hypotheses of `F12S/conj12s/` (`Remaining18`):** `c12_1`, `c12_9`, `c12_44`, `c12_15E`, `c12_16`, `c12_13`, `c12_64`,
+  `c12_65o`, `c12_67`, `c12_68`, `c12_41`, `c12_35`, `c12_40`. Of the 20 of `Remaining11`, `c12_69`, `c12_55s`, `c12_62`, `c12_32`, `c12_34`,
+  `c12_39` are proved in the package and `c12_63i` derived (F12S.16, F12S.19). By the designers' grouping (an assessment,
   `F12S/DESIGN-ROUND5.md` §2.4, `F12S/DESIGN-ROUND4.md` Part 1): 10 written (in Round 5's ranking: C12.62, C12.69, C12.64,
   C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34) and 10 containing computations a kernel cannot replay
   (C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.65 (b) narrowed to its ordinary part, C12.41, C12.35,
@@ -495,7 +496,7 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   designer's assessment: "several days of legs, and unknown".)
 - **(x2) Lean, layer I: certified interval evaluation** of the sinc/π ledgers (hundreds to tens of thousands of rows).
   Unclaimed.
-- **(x3) The 10 written hypotheses** need (x1) and (x2) (`F12S/DESIGN-ROUND5.md` §2.4: each more than eight legs away;
+- **(x3) The written hypotheses** (10 in `Remaining11`; three of them remain hypotheses: `c12_64`, `c12_67`, `c12_68`) need (x1) and (x2) (`F12S/DESIGN-ROUND5.md` §2.4: each more than eight legs away;
   ranks 4 to 10 need a certified evaluator). Unclaimed.
 - **(x4) Three leads of the round-5 design** (`F12S/DESIGN-ROUND5.md` §3.3; open, unclaimed): L1, an engine for many small
   walls (its targets `c12_45r`, `c12_46r` and `c12_38` are derived from six other hypotheses, C12.82, C12.83,

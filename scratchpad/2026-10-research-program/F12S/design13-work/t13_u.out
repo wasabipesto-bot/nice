@@ -1,0 +1,51 @@
+i = 21, m = 18874368, E = 1676044, T = 838019, T/m = 0.044400
+  A1 d=1 h=36864 r=512 k=9  |U| = 0.000000  u_k = 0.044200  first bound 0.044194  second inf  ok
+  A1 d=1 h=18432 r=1024 k=10  |U| = 0.000000  u_k = 0.031251  first bound 0.031250  second inf  ok
+  A1 d=1 h=4608 r=4096 k=12  |U| = 0.000000  u_k = 0.015626  first bound 0.015625  second inf  ok
+  A1 d=1 h=1152 r=16384 k=14  |U| = 0.000001  u_k = 0.007814  first bound 0.007813  second inf  ok
+  A1 d=1 h=576 r=32768 k=15  |U| = 0.000000  u_k = 0.005527  first bound 0.005526  second inf  ok
+  A1 d=1 h=12288 r=1536 k=10  |U| = 0.000000  u_k = 0.031251  first bound 0.025516  second inf  ok
+  A1 d=1 h=23040 r=4096 k=12  |U| = 0.000000  u_k = 0.015626  first bound 0.015625  second inf  ok
+  A1 d=1 h=1 r=18874368 k=15  |U| = 0.000066  u_k = 0.005527  first bound 0.029421  second 0.005184  ok
+  A1 d=8 h=4608 r=512 k=9  |U| = 0.000000  u_k = 0.044200  first bound 0.044194  second inf  ok
+  A1 d=8 h=288 r=8192 k=13  |U| = 0.000000  u_k = 0.011049  first bound 0.011049  second inf  ok
+  A1 d=8 h=18 r=131072 k=17  |U| = 0.002455  u_k = 0.002780  first bound 0.002779  second inf  ok
+  A1 d=8 h=9 r=262144 k=18  |U| = 0.001897  u_k = 0.002001  first bound 0.002001  second inf  ok
+  A1 d=8 h=1 r=2359296 k=18  |U| = 0.000985  u_k = 0.002001  first bound 0.001941  second 0.001833  ok
+  A1 d=9 h=1024 r=2048 k=11  |U| = 0.000000  u_k = 0.022100  first bound 0.022097  second inf  ok
+  A1 d=9 h=128 r=16384 k=14  |U| = 0.000001  u_k = 0.007814  first bound 0.007813  second inf  ok
+  A1 d=9 h=16 r=131072 k=17  |U| = 0.000011  u_k = 0.002780  first bound 0.002779  second inf  ok
+  A1 d=9 h=8 r=262144 k=18  |U| = 0.000083  u_k = 0.002001  first bound 0.002001  second inf  ok
+  A1 d=9 h=1 r=2097152 k=18  |U| = 0.000229  u_k = 0.002001  first bound 0.001772  second 0.001728  ok
+  A1 d=9 h=3 r=2097152 k=18  |U| = 0.000108  u_k = 0.002001  first bound 0.001772  second 0.001728  ok
+PASS A1 ubound_r: 19 frequencies at i = 21 (r = 2^k, 3*2^k, m/d), |U| < u_k
+  A6 d=1 r=9 t=1  |U| = 0.333307  third bound 1387.717691  gamma 0.0442  ok
+  A6 d=1 r=9 t=5  |U| = 0.332667  third bound 55.508708  gamma 0.0442  ok
+  A6 d=1 r=9 t=11  |U| = 0.330116  third bound 11.468741  gamma 0.0442  ok
+  A6 d=1 r=9 t=29  |U| = 0.311484  third bound 1.650080  gamma 0.0442  ok
+  A6 d=1 r=9 t=61  |U| = 0.245132  third bound 0.372942  gamma 0.0442  ok
+  A6 d=1 r=9 t=101  |U| = 0.136033  third bound 0.136037  gamma 0.0442  ok
+  A6 d=1 r=9 t=175  |U| = 0.007853  third bound 0.045313  gamma 0.0442  ok
+  A6 d=1 r=9 t=179  |U| = 0.005587  third bound 0.043311  gamma 0.0442  ok
+  A6 d=1 r=1 t=1  |U| = 0.993531  third bound 51.396952  gamma 0.0442  ok
+  A6 d=1 r=1 t=5  |U| = 0.848021  third bound 2.055878  gamma 0.0442  ok
+  A6 d=1 r=1 t=35  |U| = 0.040761  third bound 0.041957  gamma 0.0442  ok
+  A6 d=1 r=1 t=37  |U| = 0.030481  third bound 0.037543  gamma 0.0442  ok
+  A6 d=9 r=1 t=3  |U| = 0.942977  third bound 5.710772  gamma 0.0221  ok
+  A6 d=9 r=1 t=9  |U| = 0.573467  third bound 0.634530  gamma 0.0221  ok
+  A6 d=9 r=1 t=15  |U| = 0.171738  third bound 0.228431  gamma 0.0221  ok
+  A6 d=9 r=1 t=45  |U| = 0.000001  third bound 0.025381  gamma 0.0221  ok
+  A6 d=9 r=1 t=51  |U| = 0.010772  third bound 0.019760  gamma 0.0221  ok
+PASS A6 inv_odd: 17 instances at i = 21 (N Z = t exactly); third bound holds; |U| >= gamma only with |t| <= Bodd (11 instances have |U| >= gamma)
+  A7 d=1 r=2 t=2  |U| = 0.705961  third bound 145.372532  gamma .0442  ok
+  A7 d=1 r=2 t=10  |U| = 0.678905  third bound 5.814901  gamma .0442  ok
+  A7 d=1 r=2 t=50  |U| = 0.225721  third bound 0.232596  gamma .0442  ok
+  A7 d=1 r=2 t=110  |U| = 0.019674  third bound 0.048057  gamma .0442  ok
+  A7 d=1 r=2 t=118  |U| = 0.028543  third bound 0.041762  gamma .0442  ok
+  A7 d=1 r=2 t=398  |U| = 0.003431  third bound 0.003671  gamma .0442  ok
+  A7 d=1 r=384 t=2  |U| = 0.051031  third bound 386753.450777  gamma .0442  ok
+  A7 d=1 r=384 t=1006  |U| = 0.050466  third bound 1.528615  gamma .0442  ok
+  A7 d=1 r=384 t=5998  |U| = 0.033781  third bound 0.043001  gamma .0442  ok
+  A7 d=1 r=384 t=6002  |U| = 0.033762  third bound 0.042944  gamma .0442  ok
+PASS A7 inv_even: 10 instances at i = 21 (2 Z = m + t); third bound holds; |U| >= gamma only with |t| < 6000 (5 instances have |U| >= gamma)
+ALL PASS

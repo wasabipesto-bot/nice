@@ -1,0 +1,222 @@
+==== FINAL (builder A, 2026-12-23 20:21 UTC) ====
+Closure of R8SM3 and R8SCheckM3 over ~/research/f12s-r6/src: 74 modules, 55 of round 8 and 19 of round 6, and no
+round-7 file. Mathlib, the package (F12S.*, F12S.Remaining11 for the check) and Lumen/WeylTop layers are not listed.
+- Staleness (20:19 UTC, one script): every .olean is newer than its own source and than the .olean of each import.
+  199 pairs checked, 0 violations.
+- ivory r8-work/src (r6-work/src for the R6 files) and eventeo src agree by sha256 for all 74 files.
+- Every closure module has a current .olean (exit 0). wall and peak are as recorded in the notes named in brackets
+  (`-` = not recorded there).
+- `c12_55s_M3 : Field55s` has NO hypothesis; axioms [propext, Classical.choice, Quot.sound].
+
+Valid build order (all 74 modules; module | source sha256 | lines | direct Mathlib import | recorded wall, peak):
+R6Base           a49dcf39230b59a3dbbea869c27d9e44bb06988ede36c7356ca689a5988f4234    49 lines | Mathlib import: no  | -, - [notes give no table row]
+R6LayerDefs      34bebd951e4b5769112c4fe02a30e6b9f5fb274a046aa85122bc4bd97658b07c    71 lines | Mathlib import: no  | -, - [notes give no table row]
+R6LedgerDefs     f8e387bb2832a242c3af063649e143f9c84f736d7c70c74090ebb9bd6e0630f6   178 lines | Mathlib import: no  | -, - [notes give no table row]
+R8SDefs          4c5ee6fdffc614e1ca9cae53af7442d970292829377964b7b3a7833fc9795cd6   132 lines | Mathlib import: no  | 5.2 s, 6538 MB [NOTES-A.md]
+R6Trap           c578252e7fa5062bf98502b30e45c65d4f2fc6f7eb23f5ba4948b70e12a21ff2   626 lines | Mathlib import: no  | 14.3 s, 6702 MB [NOTES-A.md]
+R6Zero           4fcd03ccca81ecbc83769d737b5a0a5b695273dcf381281ae7e7abbdc9a66720   194 lines | Mathlib import: no  | 11.8 s, 6601 MB [NOTES-A.md]
+R8SVanish        d7d2db3602efe524b5a2b393b2efeffea4cab9d1144703d832c771e178afeed5    91 lines | Mathlib import: no  | 6.1 s, 6566 MB [NOTES-A.md]
+R6Arith          7e05ce34753027e270ab75e061130b48e5c149ba74fb3f7a3e0d9a119ca08c4c   421 lines | Mathlib import: no  | 7.2 s, 6,630 MB [NOTES-B.md]
+R6Costs          67980a065b77143822f2067ae0558d5676f4b1cd1d325320383d2ac60d1a3d44   510 lines | Mathlib import: no  | 25.1 s, 6,660 MB [NOTES-B.md]
+R6Master         30fef75fcf578ebf142aa208f8b5f8921912b83de79ace639b092cf303a81a16   390 lines | Mathlib import: no  | 26.9 s, 6701 MB [NOTES-A.md]
+R6Split          a3c13ed4b9f30ba62dba9ca921f544f091485dcbd3e230d680cee50de301e8fb  1109 lines | Mathlib import: no  | 16.4 s, 6726 MB [NOTES-A.md]
+R6Joint          1ba51591ec779bbc3c994e7bb3cc27fb58991a046a5bc179d4d4c58f75c957ec   616 lines | Mathlib import: no  | 14.1 s, 6,660 MB [NOTES-B.md]
+R6Row            acd33f008e2218cede09f9199a900b9c983018facc0ae3ffd5f4a0e9ddf4036c   329 lines | Mathlib import: no  | 25.0 s, 6655 MB [NOTES-A.md]
+R6Line           1d36cbb2e1910be414aab5e5da2f41238b82b4349cd802e9ea9565474b448d81   738 lines | Mathlib import: no  | 36.8 s, 6753 MB [NOTES-A.md]
+R6Diag           92bc683505dafa1f1b3576c5c564e42e4dd32a1f28dd254b41a000db721bc011   384 lines | Mathlib import: no  | 36.1 s, 6,662 MB [NOTES-C.md]
+R6DiagArith      3a04f1af54c343cb2190fc6ffa307f5550ce1cd4842be18bb2accc4a9d15bfcf   355 lines | Mathlib import: no  | 11.6 s, 6,719 MB [NOTES-C.md]
+R6DiagId         84e6b2687330d627ebdf8f4122f5d864017b5373bb5ca3a15a7ed00031ee2e04   110 lines | Mathlib import: yes | 16.6 s, 6,656 MB [NOTES-C.md]
+R6DiagSound      c0ffbdf77da767c0c899d52ada0d7f57e2df70504a4d8712f81c0142a64393ab   335 lines | Mathlib import: no  | 41.8 s, 6,974 MB [NOTES-C.md]
+R6Final          b0a83e7846bc352aa657456cfdd6d5c579dbdd7c3c127263703426990949b9bc   727 lines | Mathlib import: no  | 15.3 s, 6730 MB [NOTES-A.md]
+R8STest          a1007a7b5fd024b8ec9c33cd9e5b550b3baa4eb33097252b3df19268fdaacb90   951 lines | Mathlib import: no  | 42.8 s, 6755 MB [NOTES-A.md]
+R8SDefs2         f2ade2b6f160e7cf2f3ad720db21689ea2b9d06c4387bb6fb3739309f7924e3e    18 lines | Mathlib import: no  | 5.0 s, 6516 MB [MANIFEST-R8 (F)]
+R8SPass          45763257219c6573617f262337fd4a8e7853dd3e3a2f6c9be2b586859f12c0d4   525 lines | Mathlib import: no  | 47.4 s, 6762 MB [NOTES-A.md]
+R8SRanks         e262158ce9e077b59fd96ee2a45cbe015ca0a4ec8b0776594bff90a5468409cd  1123 lines | Mathlib import: no  | 51.8 s, 6,796 MB [NOTES-G.md]
+R8SExtractCore   1ede5a68e31b50e73d4f20ce661aedbe2b80578ea1f9a65df5146e158632f8da   242 lines | Mathlib import: no  | 13.8 s, - [NOTES-E.md]
+R8SExtract       984540876f4025af79319dfba5c91a438292e1fe5a4849506727a39ce2d81150   369 lines | Mathlib import: no  | 68.1 s, - [NOTES-E.md]
+R8SFcut          69aeabd4d6ee8323e2be08ab2a1633ab73ee8beb6daaf9901dfb26a45ae3b876   859 lines | Mathlib import: yes | 29.6 s, 6.7 GB [NOTES-B.md, prose]
+R8SFinal         5520ee70b81ead3d3af3bbd3374a955d2dc912126267e0abbf0093b1d5a05ff4   144 lines | Mathlib import: no  | 6.1 s, 6554 MB [NOTES-D.md]
+R6Enc            a57b239e4734965f63e88b0ef02b26b976b901b3a453e888620e6f25955c712b   121 lines | Mathlib import: no  | 0.4 s, 468 MB [NOTES-B.md]
+R8SCheck         3ac0573fa2a5e4779abc069f310b35252803a86fd04dd8c110fa9333c068bc06   212 lines | Mathlib import: no  | 0.6 s, 0.5 GB [NOTES-F.md]
+R8SData          7a898962451e72457f2b9966774f9dece108bde2517cc7b90b8ddff73f4bb398    82 lines | Mathlib import: no  | 24.6 s, 1.3 GB [NOTES-F.md]
+R8SDataOK        505a36cf8bdd6708cf8ea840a7f41bee9f0eb2fcc5fbf90f6bbdb2f1c3684b9c    11 lines | Mathlib import: no  | 1.0 s, 496 MB [MANIFEST-R8 (F)]
+R8STab_0         d48e8b396197bd30e9a233da83183af312d82a7b4cbb85065dca7b7a74dc02b8    11 lines | Mathlib import: no  | 2.9 s, 655 MB [MANIFEST-R8 (F)]
+R8STab_1         f3a98d073bb70cd92c64e033b9075d17e5fa5691229f5d38a3089938a865f1fc    11 lines | Mathlib import: no  | 2.9 s, 655 MB [MANIFEST-R8 (F)]
+R8STab_2         d4c77051e119eeff84bfdf0848f205d2378d36bb9839611a44d3dc126f11ade4    11 lines | Mathlib import: no  | 2.9 s, 655 MB [MANIFEST-R8 (F)]
+R8STab_3         f1bcce442c737de16d2704d059ee7e41ca72a3071553a0d15c4012444b00f18a    11 lines | Mathlib import: no  | 2.9 s, 655 MB [MANIFEST-R8 (F)]
+R8STab_4         881652e0fd77b2885aa7d7e61cbb5b4c60b07e8d86b9bf0eee498272ad7f499a    11 lines | Mathlib import: no  | 2.9 s, 655 MB [MANIFEST-R8 (F)]
+R8STab_5         ee9c5f5bbc05cd6226a22f71fa9130a2ee66d2f1d75a3d7a86f1db06e0804960    11 lines | Mathlib import: no  | 2.9 s, 655 MB [MANIFEST-R8 (F)]
+R8STab_6         4542feaef6b1a57186d124a77910513016f75aec82543196414602c7254ee668    11 lines | Mathlib import: no  | 2.9 s, 655 MB [MANIFEST-R8 (F)]
+R8STab_7         8c8595787fbeccd266957100f0e803a07bce4e486377e461585fd7ee3dc32fe2    11 lines | Mathlib import: no  | 2.9 s, 655 MB [MANIFEST-R8 (F)]
+R8STab_8         1cc94db7f73494c4ab902d65a7d0cde08a2a2a98ca1c54077f106e5117e06ffa    11 lines | Mathlib import: no  | 2.9 s, 655 MB [MANIFEST-R8 (F)]
+R8STab_9         17a07a7e1ba034e0875d476d1d22addd4148b78f18d702b323f7d5c3c1135342    11 lines | Mathlib import: no  | 2.9 s, 655 MB [MANIFEST-R8 (F)]
+R8SRows_0        a612da3f4936404b160cb03abba66cfe5c600c1b11551f0e1a204463aecdd291    33 lines | Mathlib import: no  | 4.2 s, 603 MB [MANIFEST-R8 (F)]
+R8SRows_0_z      1cb690a663252895fdeec4204f4a3f5bf574fd39a1dfb145f01d9b5780f6e15b    11 lines | Mathlib import: no  | 10.8 s, 1246 MB [MANIFEST-R8 (F)]
+R8SRows_0_e      b8488f5c17a9f27f5165efa6d4f979bb3bb3995e32ffdc2025491b7711e7758c    11 lines | Mathlib import: no  | 5.8 s, 879 MB [MANIFEST-R8 (F)]
+R8SRows_1        f41932437427618aa8cd43f6d9069fa29ea9f3445c659263684c868ce15a8d64    33 lines | Mathlib import: no  | 3.7 s, 612 MB [MANIFEST-R8 (F)]
+R8SRows_1_z      514ff4838b825e481fb97a78e8774fb19673f51aef6eef555b279a5cd5625e09    11 lines | Mathlib import: no  | 11.0 s, 1250 MB [MANIFEST-R8 (F)]
+R8SRows_1_e      32c7f9bb7dd97c200cc22b745033b81964671c954364d3f7ad1db38aab829575    11 lines | Mathlib import: no  | 5.3 s, 877 MB [MANIFEST-R8 (F)]
+R8SRows_2        fa3d134ee0809482cf004074c0987cb5ae46bf125de431108cfba8f6d3ff53c8    33 lines | Mathlib import: no  | 3.8 s, 599 MB [MANIFEST-R8 (F)]
+R8SRows_2_z      d8c0bd90eb75b7dce942543613df7efed24265278908b1418d958cc7acba3300    11 lines | Mathlib import: no  | 11.2 s, 1250 MB [MANIFEST-R8 (F)]
+R8SRows_2_e      f2480ec3b728a2838684d8e5b7252025640bd4c4cc56b3a606515c0cd6c0c033    11 lines | Mathlib import: no  | 6.2 s, 880 MB [MANIFEST-R8 (F)]
+R8SRows_3        205b569379497878324af155b5d61f13e4bbaebfa04ca7ae5cdd103050447e49    33 lines | Mathlib import: no  | 4.0 s, 605 MB [MANIFEST-R8 (F)]
+R8SRows_3_z      d671763e59275180beb7a3c6648575ad7de744e6cc9f9d873c2b49d5eeb2ad80    11 lines | Mathlib import: no  | 11.3 s, 1249 MB [MANIFEST-R8 (F)]
+R8SRows_3_e      6f7119b426ef70e573a70cfae21fa94720bba85a0a950bd125d03e55efa4a351    11 lines | Mathlib import: no  | 6.1 s, 877 MB [MANIFEST-R8 (F)]
+R8SRows_4        06bf6717b158b23f3adc45284a53e6cb496cb9a1d7d08c07ec8ad88e434a8ad0    33 lines | Mathlib import: no  | 4.0 s, 605 MB [MANIFEST-R8 (F)]
+R8SRows_4_z      f34fc9131ed3b3ad341aa684e275131c1c75118e638a810d5bd1153bf9c6dcc8    11 lines | Mathlib import: no  | 11.3 s, 1247 MB [MANIFEST-R8 (F)]
+R8SRows_4_e      b5ca83d3428f1235b835a57edeff2b5b772b1b9e18f0fdaaf91f52daadb71394    11 lines | Mathlib import: no  | 6.0 s, 877 MB [MANIFEST-R8 (F)]
+R8SRows_5        7b8b26da96fd77d22737704b19e104938c025d457678b86ae8163a3e4c400e0e    33 lines | Mathlib import: no  | 3.9 s, 603 MB [MANIFEST-R8 (F)]
+R8SRows_5_z      175757cf52814062b215910aa5b73add6a18bf52c1958bd2c4527413aea6abde    11 lines | Mathlib import: no  | 10.4 s, 1248 MB [MANIFEST-R8 (F)]
+R8SRows_5_e      f860dd98f63fda8328c24ce62e2e5b43836f49420c7b20ab9db72f7efaadf0a9    11 lines | Mathlib import: no  | 5.9 s, 878 MB [MANIFEST-R8 (F)]
+R8SRows_6        7180b9a23d4b56a082486fd55bcfcbeeef7904012fcd0fa484677981aaa5cc31    33 lines | Mathlib import: no  | 4.2 s, 602 MB [MANIFEST-R8 (F)]
+R8SRows_6_z      69fb0420ce40514537458547b613880b0eecd4331fdf507c0998804040d2fe6d    11 lines | Mathlib import: no  | 11.3 s, 1248 MB [MANIFEST-R8 (F)]
+R8SRows_6_e      030ca4af2fba5453508b48f44a189c98e8ad40a02f37c34dfe38f6d0c9b76ef0    11 lines | Mathlib import: no  | 6.0 s, 879 MB [MANIFEST-R8 (F)]
+R6EncSound       36d3f7f7ecef189f46097bdf7460da5fe8c0e3727b280afa58662ab61dd3fcfd   556 lines | Mathlib import: no  | 8.3 s, 6,615 MB [NOTES-B.md]
+R8SCheckSoundA   a5dbe5d60bdb582730fe10db7740994e0273f1c0f7d1cc023edd68c9bfb24c2d   346 lines | Mathlib import: no  | 8.8 s, 6.6 GB [NOTES-F.md]
+R8SCheckSoundB   e85206224532c6578e35c28d2127cfbc7bf23c31d524b33402af854a02f811a4   267 lines | Mathlib import: no  | 7.2 s, 6.6 GB [NOTES-F.md]
+R8SCheckSoundC   66de524045e266f65cdfac356e622546df4a8a795c08635386926308c8ba03a6   328 lines | Mathlib import: no  | 44.9 s, 6.7 GB [NOTES-F.md]
+R8SLedgerRows    ee07fbec3db62b0cdb6cf2735a44a85317868bde0006eb6e67d16ef0a0a491b5   100 lines | Mathlib import: no  | 4.9 s, 6.6 GB [NOTES-F.md]
+R8SM3H           0336455a7cf68adc4a74f18f40a325b256c73588de3629d47286932db51403ce    90 lines | Mathlib import: no  | 6.3 s, 6609 MB [NOTES-A.md]
+R8SMiddle        66a4df827e7dd647a27c0fede93c37d7fe786fd7724d49e5bc356e0cceab1702   360 lines | Mathlib import: no  | 29.1 s, - [NOTES-E.md]
+R8SPair          e1de1b864cddaa470990ebcea9c5495a4d7468a733d8d5cb585e7bf3d5b70b37   456 lines | Mathlib import: no  | 43.1 s, - [NOTES-E.md]
+R8SCross         955707704047ab7492cd1ff1d5b4c3788e859a024cdf6fdcde750eefb7ee9cc9   124 lines | Mathlib import: no  | 9.1 s, - [NOTES-E.md]
+R8SCrossStage    0bf7e56ec426ab9613ff1ad7d5f7fc3bcb2055bfd6ff8682d620df6c238e0f55   377 lines | Mathlib import: no  | 46.3 s, - [NOTES-E.md]
+R8SM3            6a25d728f604251f38ee0778880b47bc1a7be44ad315fc86c32c26ac393bc6ed    24 lines | Mathlib import: no  | 5.7 s, 6586 MB [NOTES-A.md]
+R8SCheckM3       3f071c21da1d1f90b01b4aadc8d0f07dd11cd854517443baa1b3b403040b52ef     4 lines | Mathlib import: no  | 5.8 s, 6640 MB [NOTES-A.md]
+
+The 19 round-6 files of the closure: R6Base R6LayerDefs R6LedgerDefs R6Trap R6Zero R6Arith R6Costs R6Master R6Split R6Joint R6Row R6Line R6Diag R6DiagArith R6DiagId R6DiagSound R6Final R6Enc R6EncSound
+
+Files of src/ NOT in the closure, and why they exist:
+- R8SCheckDefs, R8SCheckVanish, R8SCheckTest, R8SCheckPass, R8SCheckRanks, R8SCheckFcut, R8SCheckExtract,
+  R8SCheckMiddle, R8SCheckCross, R8SCheckPair, R8SCheckCrossStage, R8SCheckFinal, R8SCheckLedger, R8SCheckM3H:
+  the per-leg axiom and check files (#print axioms; R8SCheckDefs and R8SCheckM3H also check the field type).
+- R8SIntH: F's scratch integration (IntS6/7/8 as hypotheses, Remaining14 on R7IntH). It is superseded by R8SM3 for
+  the field.
+- R8SLink: F's link of Field55s to the package field (in F's build list).
+- R8SCheckAll: F's 43-line axiom test, after F12S.Remaining14. R8SCheckAllH is its scratch twin.
+- R8SM3H is IN the closure (R8SM3 imports it). Its `c12_55s_M3_of (hS7 : S7Type) (hS8 : S8Type)` form is now
+  unused, because R8SM3 closes S7 and S8.
+
+Sources whose sha256 changed after their builder's DONE:
+- R8SPass: 0a4d7891247afbb0… (S9 DONE 20:09) -> 45763257219c6573… (20:17). Renames only (m_big, E85_ge,
+  E115_ge, tail_le -> pass_*), because they clashed with D's R8SFinal.
+- R8SPair: 665f8548e76de08b… (S11 DONE 19:17) -> e1de1b864cddaa47… (20:14).
+- R8SCrossStage: 380c695d5189e455… (S10 DONE 19:36) -> 0bf7e56ec426ab96… (20:15).
+  For both of E's files: `hT1` was dropped for a direct `test_sep'` call plus `hS3r`. E's notes re-record both as
+  DONE.
+- F's provisional list above also has older sha256 for R8SRanks, R8SExtractCore and R8SExtract. Those were open legs
+  then; the values above are their DONE versions (NOTES-G 20:13, NOTES-E 20:12).
+
+The three rule-5 changes, and the bridges of R8SM3H:
+- Rule 5: (1) T1 = test_sep' (adds 2 < f·M55). (2) S7 = stage_cross' (adds 1 ≤ u, 1 ≤ v). (3) T2 = test_extract'
+  (adds E85 m − 7 ≤ hi − lo). Also Lemma F (B): a₀ < 1/2 in place of a₀ ≤ 1/2.
+- Bridge, T1: t1_closed = G's test_sep_full.
+- Bridge, T2: t2_closed = E's test_extract' with s3est, B's hFi_026, and hFii_A (B's lemmaF_ii at 26/1000, 80).
+- Bridge, S7 and S8: hS3r = s3r_of_ledger (Row55.OK + s3est_row); hS6 = stage_pass2_closed. E's cdiv vs E85 is rfl.
+
+Axioms: `ssh claude@eventeo '~/research/f12s-r6/compile.sh R8SCheckM3'` prints
+'F12S.R8.S.c12_55s_M3' depends on axioms: [propext, Classical.choice, Quot.sound].
+
+To add to the build list (pkg/build-all.sh lacks them; insert after R8SCrossStage, before R8SLink):
+  R8SM3H R8SM3 R8SCheckM3
+(R8SRanks, R8SExtractCore, R8SExtract and R8SPass are already in it. R8SCheckM3 also needs F12S.Remaining11,
+which comes earlier in the list.)
+==== end FINAL ====
+
+MANIFEST-R8.txt (F's earlier list; superseded by the FINAL section above) -- the modules of round 8 (track S, the field `c12_55s`) beyond rounds 6 and 7 that exist on
+2026-12-23 ≈ 19:58 UTC, in a valid build order: the union of the import closures (builder D's gen/manifest.py over
+~/research/f12s-r6/src) of R8SLedgerRows, R8SFinal, R8SRanks, R8SFcut, R8SExtract, R8SPass, R8SPair, R8SCrossStage,
+minus the closure of R7M3 (rounds 6 and 7, F12S/r7-work/pkg/MANIFEST-R7.txt), 53 modules. Written by builder F
+(leg F-AUD8) with gen/gen_manifest8.py. Mathlib, the package (F12S.Endpoints, F12S.Next.C0, …) and Lumen (Windows)
+are not listed. Plus R8SLink (the link of Field55s to the package field). All sources are in F12S/r8-work/src/
+(the one source of record; the duplicate copies in gen/lean/ were removed 2026-12-23 ≈ 20:16 UTC). In the build
+list, not in the closure: R8SCheckAll (after F12S.Remaining14: the 43 axiom lines build-all.sh tests; scratch twin
+R8SCheckAllH compiled 20:13 UTC, 39 lines, all standard). [Builder A, after audit D3: the legs S3, S8 and S9 are DONE; this list is superseded by the FINAL section above.]
+
+Columns: module | lines | sha256 | number of `decide +kernel` | measured compile on eventeo (wall s, peak MB, through
+compile.sh) | builder | state
+
+R8SCheck           212 lines | 3ac0573fa2a5e4779abc069f310b35252803a86fd04dd8c110fa9333c068bc06 | kernel: 0 | 0.6 s, 484 MB | F | built
+R8SData             82 lines | 7a898962451e72457f2b9966774f9dece108bde2517cc7b90b8ddff73f4bb398 | kernel: 0 | 24.6 s, 1311 MB | F, generated | built
+R8SDataOK           11 lines | 505a36cf8bdd6708cf8ea840a7f41bee9f0eb2fcc5fbf90f6bbdb2f1c3684b9c | kernel: 1 | 1.0 s, 496 MB | F | built
+R8STab_0            11 lines | d48e8b396197bd30e9a233da83183af312d82a7b4cbb85065dca7b7a74dc02b8 | kernel: 1 | 2.9 s, 655 MB | F, generated | built
+R8STab_1            11 lines | f3a98d073bb70cd92c64e033b9075d17e5fa5691229f5d38a3089938a865f1fc | kernel: 1 | 2.9 s, 655 MB | F, generated | built
+R8STab_2            11 lines | d4c77051e119eeff84bfdf0848f205d2378d36bb9839611a44d3dc126f11ade4 | kernel: 1 | 2.9 s, 655 MB | F, generated | built
+R8STab_3            11 lines | f1bcce442c737de16d2704d059ee7e41ca72a3071553a0d15c4012444b00f18a | kernel: 1 | 2.9 s, 655 MB | F, generated | built
+R8STab_4            11 lines | 881652e0fd77b2885aa7d7e61cbb5b4c60b07e8d86b9bf0eee498272ad7f499a | kernel: 1 | 2.9 s, 655 MB | F, generated | built
+R8STab_5            11 lines | ee9c5f5bbc05cd6226a22f71fa9130a2ee66d2f1d75a3d7a86f1db06e0804960 | kernel: 1 | 2.9 s, 655 MB | F, generated | built
+R8STab_6            11 lines | 4542feaef6b1a57186d124a77910513016f75aec82543196414602c7254ee668 | kernel: 1 | 2.9 s, 655 MB | F, generated | built
+R8STab_7            11 lines | 8c8595787fbeccd266957100f0e803a07bce4e486377e461585fd7ee3dc32fe2 | kernel: 1 | 2.9 s, 655 MB | F, generated | built
+R8STab_8            11 lines | 1cc94db7f73494c4ab902d65a7d0cde08a2a2a98ca1c54077f106e5117e06ffa | kernel: 1 | 2.9 s, 655 MB | F, generated | built
+R8STab_9            11 lines | 17a07a7e1ba034e0875d476d1d22addd4148b78f18d702b323f7d5c3c1135342 | kernel: 1 | 2.9 s, 655 MB | F, generated | built
+R8SRows_0           33 lines | a612da3f4936404b160cb03abba66cfe5c600c1b11551f0e1a204463aecdd291 | kernel: 1 | 4.2 s, 603 MB | F, generated | built
+R8SRows_0_z         11 lines | 1cb690a663252895fdeec4204f4a3f5bf574fd39a1dfb145f01d9b5780f6e15b | kernel: 1 | 10.8 s, 1246 MB | F, generated | built
+R8SRows_0_e         11 lines | b8488f5c17a9f27f5165efa6d4f979bb3bb3995e32ffdc2025491b7711e7758c | kernel: 1 | 5.8 s, 879 MB | F, generated | built
+R8SRows_1           33 lines | f41932437427618aa8cd43f6d9069fa29ea9f3445c659263684c868ce15a8d64 | kernel: 1 | 3.7 s, 612 MB | F, generated | built
+R8SRows_1_z         11 lines | 514ff4838b825e481fb97a78e8774fb19673f51aef6eef555b279a5cd5625e09 | kernel: 1 | 11.0 s, 1250 MB | F, generated | built
+R8SRows_1_e         11 lines | 32c7f9bb7dd97c200cc22b745033b81964671c954364d3f7ad1db38aab829575 | kernel: 1 | 5.3 s, 877 MB | F, generated | built
+R8SRows_2           33 lines | fa3d134ee0809482cf004074c0987cb5ae46bf125de431108cfba8f6d3ff53c8 | kernel: 1 | 3.8 s, 599 MB | F, generated | built
+R8SRows_2_z         11 lines | d8c0bd90eb75b7dce942543613df7efed24265278908b1418d958cc7acba3300 | kernel: 1 | 11.2 s, 1250 MB | F, generated | built
+R8SRows_2_e         11 lines | f2480ec3b728a2838684d8e5b7252025640bd4c4cc56b3a606515c0cd6c0c033 | kernel: 1 | 6.2 s, 880 MB | F, generated | built
+R8SRows_3           33 lines | 205b569379497878324af155b5d61f13e4bbaebfa04ca7ae5cdd103050447e49 | kernel: 1 | 4.0 s, 605 MB | F, generated | built
+R8SRows_3_z         11 lines | d671763e59275180beb7a3c6648575ad7de744e6cc9f9d873c2b49d5eeb2ad80 | kernel: 1 | 11.3 s, 1249 MB | F, generated | built
+R8SRows_3_e         11 lines | 6f7119b426ef70e573a70cfae21fa94720bba85a0a950bd125d03e55efa4a351 | kernel: 1 | 6.1 s, 877 MB | F, generated | built
+R8SRows_4           33 lines | 06bf6717b158b23f3adc45284a53e6cb496cb9a1d7d08c07ec8ad88e434a8ad0 | kernel: 1 | 4.0 s, 605 MB | F, generated | built
+R8SRows_4_z         11 lines | f34fc9131ed3b3ad341aa684e275131c1c75118e638a810d5bd1153bf9c6dcc8 | kernel: 1 | 11.3 s, 1247 MB | F, generated | built
+R8SRows_4_e         11 lines | b5ca83d3428f1235b835a57edeff2b5b772b1b9e18f0fdaaf91f52daadb71394 | kernel: 1 | 6.0 s, 877 MB | F, generated | built
+R8SRows_5           33 lines | 7b8b26da96fd77d22737704b19e104938c025d457678b86ae8163a3e4c400e0e | kernel: 1 | 3.9 s, 603 MB | F, generated | built
+R8SRows_5_z         11 lines | 175757cf52814062b215910aa5b73add6a18bf52c1958bd2c4527413aea6abde | kernel: 1 | 10.4 s, 1248 MB | F, generated | built
+R8SRows_5_e         11 lines | f860dd98f63fda8328c24ce62e2e5b43836f49420c7b20ab9db72f7efaadf0a9 | kernel: 1 | 5.9 s, 878 MB | F, generated | built
+R8SRows_6           33 lines | 7180b9a23d4b56a082486fd55bcfcbeeef7904012fcd0fa484677981aaa5cc31 | kernel: 1 | 4.2 s, 602 MB | F, generated | built
+R8SRows_6_z         11 lines | 69fb0420ce40514537458547b613880b0eecd4331fdf507c0998804040d2fe6d | kernel: 1 | 11.3 s, 1248 MB | F, generated | built
+R8SRows_6_e         11 lines | 030ca4af2fba5453508b48f44a189c98e8ad40a02f37c34dfe38f6d0c9b76ef0 | kernel: 1 | 6.0 s, 879 MB | F, generated | built
+R8SDefs            132 lines | 4c5ee6fdffc614e1ca9cae53af7442d970292829377964b7b3a7833fc9795cd6 | kernel: 0 | 5.2 s, 6538 MB | A | built
+R8SCheckSoundA     346 lines | a5dbe5d60bdb582730fe10db7740994e0273f1c0f7d1cc023edd68c9bfb24c2d | kernel: 0 | 8.8 s, 6587 MB | F | built
+R8SCheckSoundB     267 lines | e85206224532c6578e35c28d2127cfbc7bf23c31d524b33402af854a02f811a4 | kernel: 0 | 7.2 s, 6582 MB | F | built
+R8SCheckSoundC     328 lines | 66de524045e266f65cdfac356e622546df4a8a795c08635386926308c8ba03a6 | kernel: 0 | 44.9 s, 6723 MB | F | built
+R8SLedgerRows      100 lines | ee07fbec3db62b0cdb6cf2735a44a85317868bde0006eb6e67d16ef0a0a491b5 | kernel: 1 | 4.9 s, 6584 MB | F | built
+R8SDefs2            18 lines | f2ade2b6f160e7cf2f3ad720db21689ea2b9d06c4387bb6fb3739309f7924e3e | kernel: 0 | 5.0 s, 6516 MB | E | built
+R8SFinal           144 lines | 5520ee70b81ead3d3af3bbd3374a955d2dc912126267e0abbf0093b1d5a05ff4 | kernel: 0 | 6.0 s, 6600 MB | D | leg S12, builder D: `c12_55s_of_ledger` with hS6, hS7 (primed), hS8 as hypotheses [STALE ENTRY: see FINAL]
+R8SVanish           91 lines | d7d2db3602efe524b5a2b393b2efeffea4cab9d1144703d832c771e178afeed5 | kernel: 0 | 6.1 s, 6566 MB | A | built
+R8STest            951 lines | a1007a7b5fd024b8ec9c33cd9e5b550b3baa4eb33097252b3df19268fdaacb90 | kernel: 0 | 42.8 s, 6755 MB | A | leg S7, builder A: DONE with `hS3` open (drops when S3 is DONE) [STALE ENTRY: see FINAL]
+R8SRanks           760 lines | 2a1f2ea91ede8423d0f906cda23fd19dbddd4ef5b849c66f5c2343cb82fbbb1a | kernel: 0 | not measured (see the builder's notes) | ? | OPEN: leg S3, builder G (no olean yet); drops `hS3` of `test_sep'` [STALE ENTRY: see FINAL]
+R8SFcut            859 lines | 69aeabd4d6ee8323e2be08ab2a1633ab73ee8beb6daaf9901dfb26a45ae3b876 | kernel: 0 | not measured (see the builder's notes) | ? | leg S4, builder B: DONE 19:53 UTC (NOTES-B)
+R8SExtractCore     242 lines | 289554008f7575c6857dd94d70fedd74957e78bdcd1cf39e55490109e22ae6a1 | kernel: 0 | not measured (see the builder's notes) | ? | part of leg S8 (T2), builder E [STALE ENTRY: see FINAL]
+R8SExtract         351 lines | 6819fd3d9545d659a0dded3f9ce97adef96896eb131b48ed5d01476f8f3c6e5e | kernel: 0 | not measured (see the builder's notes) | ? | OPEN: leg S8 (T2), builder E (no olean yet); drops `hT2` of `stage_extract_H` [STALE ENTRY: see FINAL]
+R8SPass            322 lines | 0d742c4e1c639d6d9f0e31771277c6c971523049f4ee500fc0ac606a1ea4c7cb | kernel: 0 | not measured (see the builder's notes) | ? | OPEN: leg S9, builder A (S5 `stage_extract_H` with hT2; S6 in progress); gives `stage_pass2` [STALE ENTRY: see FINAL]
+R8SMiddle          360 lines | 66a4df827e7dd647a27c0fede93c37d7fe786fd7724d49e5bc356e0cceab1702 | kernel: 0 | 29.1 s | E | built
+R8SPair            467 lines | 665f8548e76de08be980a34f0df6e9dcaf8ded1eaaa306a15f7d459fdcba23fe | kernel: 0 | 32.0 s | E | leg S11, builder E: `stage_pair_H` with T1, S6 as hypotheses (drop as for S10) [STALE ENTRY: see FINAL]
+R8SCross           124 lines | 955707704047ab7492cd1ff1d5b4c3788e859a024cdf6fdcde750eefb7ee9cc9 | kernel: 0 | 9.1 s | E | built
+R8SCrossStage      401 lines | 380c695d5189e455ea71fd04fe00b7f735231628bf9320191c87a3e3c1fb1ecc | kernel: 0 | 39.4 s | E | leg S10, builder E: `stage_cross_H` with T1, S6 as hypotheses (drop when S7 without hS3, S9 DONE) [STALE ENTRY: see FINAL]
+R8SLink             22 lines | 9d78520aa62d63d4572594c676151f8aef52bf235957d7825a24a5d5cea48301 | kernel: 0 | 5.1 s, 6587 MB | D (imports F12S.Remaining11, R8SDefs); compiled by F 2026-12-23 20:10:24 UTC, exit 0 | built
+
+decide +kernel (uses in proofs): 33 in 33 files (all builder F's: 10 tables, sq55, 7 rows × 3 pieces, complete55). The heaviest kernel
+file is a central-maxima piece R8SRows_k_z (≈ 11 s, 1.25 GB); a whole row ≈ 20 s (the design expected 75 s).
+
+GENERATOR (ours; the contributor's bounds.py was read, never run):
+  gen/gen55.py  sha256 ed87b535c57ffbb1ec123e6ed6803ef2ad07fde4bc24ebc1f5c22ebe5c3edba8
+  Regenerate (eventeo, a directory holding gen55.py; python3 3.13; deterministic; ≈ 5 s each):
+    nice -n 10 python3 -I gen55.py out          # out/rows55.json, out/summary55.txt (exact-arithmetic check)
+    nice -n 10 python3 -I gen55.py emit lean    # lean/R8SData, R8SDataOK, R8STab_0..9, R8SRows_k, _k_z, _k_e
+  Hand-written by F: R8SCheck, R8SCheckSoundA/B/C, R8SLedgerRows (written by a short inline script from the
+  table names; its text is the source of record), R8SCheckLedger (axioms).
+  Integration drafts (F12S/r8-work/pkg/): F12S/Remaining14.lean, build-all.sh, README-R8-draft.md; scratch
+  R8SIntH (src/) by gen/gen_int8.py.
+
+WHAT THE AUDIT MUST CHECK THAT A COMPILE DOES NOT. (1) Rule-5 corrections of round 8 so far: `test_sep'` = frozen T1
++ `2 < f·M55` (A; while S3 is open it also carries `hS3 : S3Est …`, which must disappear); `stage_cross'` = frozen
+S7 + `1 ≤ u`, `1 ≤ v` (E; supplied by the field's `hu`, `hv`, so `Field55s` is unchanged); `test_extract'` = frozen
+T2 + `E85 m − 7 ≤ hi − lo` (E); Lemma F with `a₀ < 1/2` in place of `a₀ ≤ 1/2` (B). Every temporary `hS3` was
+discharged by G's `s3est`. Check that the final `c12_55s_M3` (R8SM3) uses no hypothesis [added by builder A, D4]. (2) The checker's deviations from bounds.py `cost`: the
+rank tail `U·u·v + (V − U)·u·K` (K = b₂ + 2b₀, U = min(V, W)) is evaluated at the upper values with
+`U ≤ min(Vc, Wc)/D`; this is sound only because the checker ALSO verifies `K_up ≤ v_up` (`qle K v` in `errOK`):
+then `U(v − K) + V·K` is increasing in U, V, K; proved in `rowErr_of_check` (`t4`). The series bounds use
+R6Enc's `coefU` (Taylor sine on the 2^64 grid, π from Mathlib's 20-digit brackets), the central maximum
+yy₂₅ = 1/(25π) ≤ Y25/D, roots by certificates (Ac⁴·M ≥ 7Q²D⁴ etc.), exact rationals, no rounding down. (3)
+Margins: rows 3 and 4 (tags 3, 4: Q₊ = 80, β with Q ≥ 4 resp. t ≥ 14, the same parameters) have the least room,
+err 67,473 ppm against w − p = 70,000 ppm (3.6 %); the rest ≥ 24 %; interior and cross agree with layer I's probe
+(21,367, 22,541 ppm). (4) Where the 7 rows come from: the table of divisor-ranks PROOF.md §5.3 (`table55` in
+R8SDefs: tag 0 extraction with left side (w − p)·λ, λ = `lam55` of XII15 Lemma F (ii) at a₀ = .026, Q₁ = 80, with
+10 for π²; tags 1–4 the second pass (α, β Q = 3, β Q ≥ 4, β t ≥ 14); tag 5 the cross test; tag 6 the interior
+test); `complete55` (kernel) checks that each table entry has a row with exactly its parameters and left side;
+the audit must compare `table55` with the text's table and the error bound `Err` with divisor-ranks §1 (1).

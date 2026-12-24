@@ -131,28 +131,28 @@ LABEL = {
      "⌈m/10⌉, weaker than the recorded bound 0.092·m of C12.58)",
  "F12S.R6.c12_69_M3": "C12.69 (the field `c12_69`), PROVED in Lean from a numeric ledger checked by the kernel "
      "(round 6); a closed theorem, no hypothesis; audited as a stand-alone theorem (`AUDIT-R6.md`, verdict yes: "
-     "type Expr-identical to the field's); integration not yet audited",
+     "type Expr-identical to the field's); integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`)",
  "F12S.R7.c12_63i_M3": "C12.63 (i) (the field `c12_63i`), DERIVED in Lean from the fields `c12_67`, `c12_68` "
      "(which stay hypotheses) and a numeric ledger checked by the kernel (round 7); audited as a stand-alone "
-     "theorem (`AUDIT-R7.md`, verdict yes); integration not yet audited",
+     "theorem (`AUDIT-R7.md`, verdict yes); integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`)",
  "F12S.R11.c12_34_R11": "C12.34 (the field `c12_34`), PROVED in Lean from its written proof (eight-bridge, with "
      "cofactor-eight §§1, 3.4, 4.3, eight-24 §§1–2, XII5 Lemmas 1–8, XII8 Lemmas 1–4, XII14 Lemma W, XII2 Lemma 5), "
      "round 11; a closed theorem, no hypothesis; audited as a stand-alone theorem (`AUDIT-R11.md`, verified with "
-     "reservations); integration not yet audited",
+     "reservations); integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`)",
  "F12S.R12.c12_39_R12": "C12.39 (the field `c12_39`), PROVED in Lean from its written proof (nine-dyadic, with XII5 "
      "Lemmas 1–8, XII8 §0 and Lemma 3, and the contributed `Half.lean`, `Local.lean`), round 12; a closed theorem, no "
-     "hypothesis; audited as a stand-alone theorem (`AUDIT-R12.md`, verified with reservations); integration not yet "
-     "audited",
+     "hypothesis; audited as a stand-alone theorem (`AUDIT-R12.md`, verified with reservations); integrated and audited "
+     "(`AUDIT-INT11.md`, `AUDIT-INT12.md`)",
  "F12S.R10.c12_32_R10": "C12.32 (the field `c12_32`), PROVED in Lean from its written proof (four-bridge on "
      "cofactor-four, with XII5 Lemmas 1–8, XII7 Lemma R, XII2 Lemma 5), round 10; a closed theorem, no hypothesis; "
-     "audited as a stand-alone theorem (`AUDIT-R10.md`, verdict yes, with notes); integration not yet audited",
+     "audited as a stand-alone theorem (`AUDIT-R10.md`, verdict yes, with notes); integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`)",
  "F12S.R9.c12_62_M3": "C12.62 (the field `c12_62`), PROVED in Lean from the written argument formalised and a "
      "numeric ledger checked by the kernel (round 9: 354 phase cases, four direction rounds, eight progression tests); "
-     "a closed theorem, no hypothesis; audited as a stand-alone theorem (`AUDIT-R9.md`, verdict yes); integration not "
-     "yet audited",
+     "a closed theorem, no hypothesis; audited as a stand-alone theorem (`AUDIT-R9.md`, verdict yes); integrated and audited "
+     "(`AUDIT-INT11.md`, `AUDIT-INT12.md`)",
  "F12S.R8.S.c12_55s_M3": "C12.55 re-proof §5.3 (the field `c12_55s`), PROVED in Lean from the written argument "
      "formalised and a numeric ledger of seven rows checked by the kernel (round 8); a closed theorem, no "
-     "hypothesis; audited as a stand-alone theorem (`AUDIT-R8.md`, verdict yes); integration not yet audited",
+     "hypothesis; audited as a stand-alone theorem (`AUDIT-R8.md`, verdict yes); integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`)",
 }
 dis = [
  ("F12S.endpoints", None, "the proposition `Endpoints` taken by `conj12_of_inputs_E`", ["F12S/Endpoints.lean"]),
@@ -364,14 +364,14 @@ o.append("**Seven fields of `Remaining11` are no longer hypotheses: `c12_69`, `c
          "(`remaining12_of_remaining11`, …) shows that nothing is strengthened. Each of the seven Lean theorems was "
          "built and audited as a STAND-ALONE theorem in its own round (independent auditor, own rebuild from empty, "
          "type compared with the package's field); the integration of rounds 6 to 10 (round INT11) is audited (`AUDIT-INT11.md`, verified with reservations); "
-         "the integration of rounds 11 and 12 (round INT12) has no independent audit yet (pending). Each round's files are copied unmodified into `R6/`, `R7/`, `R8S/`, `R9/`, `R10/`, `R11/`, `R12/` (and the track-N modules round 9 imports into `R8N/`) (hashes and origins in each "
+         "the integration of rounds 11 and 12 (round INT12) is audited (`AUDIT-INT12.md`, verified with reservations; a second kernel accepted the closure of the final theorem). Each round's files are copied unmodified into `R6/`, `R7/`, `R8S/`, `R9/`, `R10/`, `R11/`, `R12/` (and the track-N modules round 9 imports into `R8N/`) (hashes and origins in each "
          "directory's `SHA256SUMS`; the stage files in `int-tools/stages11.sha256`); the round reports are copied "
          "as `AUDIT-R6.md` … `AUDIT-R12.md`. Kernel evaluation is `decide +kernel` throughout, never "
          "`native_decide`; Lean's kernel and its GMP-accelerated `Nat` arithmetic are trusted.")
 o.append("")
 o.append("**Round 6, `c12_69` (C12.69, `contrib/lumen/progression-grid/`): `F12S.R6.c12_69_M3 : F12S.R6.Field69` "
          "(`R6/R6M3.lean`), a closed theorem whose type is the field's type (the round-6 auditor compared the two "
-         "expressions: identical). Audited as a stand-alone theorem; integration not yet audited.** The analytic "
+         "expressions: identical). Audited as a stand-alone theorem; integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`).** The analytic "
          "layer (`R6/R6Final.lean`, `c12_69_of_ledger'`) derives `Field69` from a purely numeric ledger, which the "
          "kernel checks: the 199 rows of PG §3 (the contributor's 199 parameter lines, whose completeness "
          "`completeOK` checks against the package's `InTable` with the exclusions of the text), the 22 fixed-line "
@@ -393,8 +393,8 @@ o.append("")
 o.append("**Round 7, `c12_63i` (C12.63 (i), `contrib/lumen/spaced-lifts/`): `F12S.R7.c12_63i_M3 : F12S.R7.Field67 → "
          "F12S.R7.Field68 → F12S.R7.Field63` (`R7/R7M3.lean`): the field is DERIVED from the fields `c12_67` and "
          "`c12_68`, which remain hypotheses of `Remaining13`, and from a numeric ledger checked by the kernel; it is "
-         "not a proof of C12.63 (i) from first principles. Audited as a stand-alone theorem; integration not yet "
-         "audited.** In `remaining12_of_remaining13` the field is `F12S.R7.c12_63i_M3 R.c12_67 R.c12_68`. The "
+         "not a proof of C12.63 (i) from first principles. Audited as a stand-alone theorem; integrated and audited "
+         "(`AUDIT-INT11.md`, `AUDIT-INT12.md`).** In `remaining12_of_remaining13` the field is `F12S.R7.c12_63i_M3 R.c12_67 R.c12_68`. The "
          "ledger: round 6's 199 rows and 22 fixed-line retests (valid for every m ≥ 16·10⁶), 5 rows and 6 "
          "fixed-line retests at M = 10⁹, and the coverage of every survivor (`Cover63'`); above 10⁹ the 5 rows "
          "exclude the three residual triples and the 6 retests replace PG §5. 45 modules beyond round 6's 222 "
@@ -410,7 +410,7 @@ o.append("**Round 7, `c12_63i` (C12.63 (i), `contrib/lumen/spaced-lifts/`): `F12
 o.append("")
 o.append("**Round 8, `c12_55s` (C12.55 re-proof §5.3: divisor-ranks §5.3 with heavy-seven §§1–5 and divisor-ranks §1 "
          "(1)): `F12S.R8.S.c12_55s_M3 : F12S.R8.S.Field55s` (`R8S/R8SM3.lean`), a closed theorem whose type is "
-         "the field's. Audited as a stand-alone theorem; integration not yet audited.** It is `c12_55s_of_ledger` "
+         "the field's. Audited as a stand-alone theorem; integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`).** It is `c12_55s_of_ledger` "
          "(`R8S/R8SFinal.lean`) applied to the stage theorems closed in `R8S/R8SM3H.lean`, `R8S/R8SM3.lean` (the "
          "separate-square test, the extraction, the cross-run windows, XII8 Lemma 3's middle segment, the stages "
          "of heavy-seven §§2–4) and to a numeric ledger of 7 rows, the table of divisor-ranks §5.3 with each row's "
@@ -428,7 +428,7 @@ o.append("**Round 12, `c12_39` (C12.39, `contrib/lumen/nine-dyadic/`): `F12S.R12
          "(`R12/R12F7Field.lean`), a closed theorem whose type is the field's (the round-12 auditor: `Field39`'s body "
          "alpha- and strictly Expr-equal to the field's type, no hypothesis, `[propext, Classical.choice, Quot.sound]`, "
          "rebuilt from empty, closure re-checked by a second kernel; verdict \"verified with reservations\"). Audited "
-         "as a stand-alone theorem; integration not yet audited.** Proved in Lean from its written proof (nine-dyadic, "
+         "as a stand-alone theorem; integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`).** Proved in Lean from its written proof (nine-dyadic, "
          "with XII5 Lemmas 1–8, XII8 §0 and Lemma 3, and the contributed `Half.lean`, `Local.lean`, copied as "
          "`R12/R12Half.lean`, `R12/R12Local.lean`), 89 modules in `R12/`; it imports four round-11 modules as lemmas "
          "(`R11Y1Cert`, `R11M1Seg7`, `R11M1Quad`, `R11M2Cross`, with `R11Defs`) and the package's `LayerSin` (`R9/`), "
@@ -446,7 +446,7 @@ o.append("**Round 11, `c12_34` (C12.34, `contrib/lumen/eight-bridge/`): `F12S.R1
          "(`R11/R11F2Final.lean`), a closed theorem whose type is the field's (the round-11 auditor: `Field34`'s body "
          "alpha- and strictly Expr-equal to the field's type, no hypothesis, `[propext, Classical.choice, Quot.sound]`, "
          "rebuilt from empty, closure re-checked by a second kernel; verdict \"verified with reservations\"). Audited "
-         "as a stand-alone theorem; integration not yet audited.** Proved in Lean from its written proof (eight-bridge, "
+         "as a stand-alone theorem; integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`).** Proved in Lean from its written proof (eight-bridge, "
          "with cofactor-eight §§1, 3.4, 4.3, eight-24 §§1–2, XII5 Lemmas 1–8, XII8 Lemmas 1–4, XII14 Lemma W, XII2 "
          "Lemma 5), 64 modules in `R11/` (35 proof modules, 29 check modules), resting on audited round-10 and "
          "round-8 modules. Its reservations: six raised `maxHeartbeats` and three file-scope `maxRecDepth` (resource "
@@ -460,7 +460,7 @@ o.append("")
 o.append("**Round 10, `c12_32` (C12.32, `contrib/lumen/four-bridge/`): `F12S.R10.c12_32_R10 : F12S.R10.Field32` "
          "(`R10/R10F3Final.lean`), a closed theorem whose type is the field's (the round-10 auditor: `Field32`'s body "
          "Expr-equal to the field's type, no hypothesis, `[propext, Classical.choice, Quot.sound]`, rebuilt from empty; "
-         "verdict \"yes, with notes\"). Audited as a stand-alone theorem; integration not yet audited.** Proved in Lean "
+         "verdict \"yes, with notes\"). Audited as a stand-alone theorem; integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`).** Proved in Lean "
          "from its written proof (four-bridge on cofactor-four, with XII5 Lemmas 1–8, XII7 Lemma R, XII2 Lemma 5): "
          "`field32_of_ends` from `even_ends` and `odd_ends`; no numeric ledger. 36 modules in `R10/` "
          "(`R10/MANIFEST-R10.txt`, section A), resting on four lemmas of round 8's `R8SFinal` and on `R6Base`. "
@@ -475,7 +475,7 @@ o.append("")
 o.append("**Round 9, `c12_62` (C12.62, `contrib/lumen/two-lifts/`): `F12S.R9.c12_62_M3 : F12S.R9.Field62` "
          "(`R9/R9M3.lean`), a closed theorem whose type is the field's (the round-9 auditor: exact type, no "
          "hypotheses, `[propext, Classical.choice, Quot.sound]`, rebuilt from empty). Audited as a stand-alone theorem; "
-         "integration not yet audited.** It is `c12_62_of_ledger` applied to the ledger `ledger62` "
+         "integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`).** It is `c12_62_of_ledger` applied to the ledger `ledger62` "
          "(`R9/R9E1Ledger.lean`), checked by the kernel: 354 phase cases (layer I's `Case62`, `l6_cover`), four "
          "direction rounds, eight progression tests; with the Lean legs `two_shift` (`R9D3Shift`), `short_line` "
          "(`R9B4Line`), `phase_main` (`R9C6Phase`), `small4_not_long` (`R9M3H2`). 467 modules in the closure used "
@@ -690,7 +690,7 @@ if stale:
     o.append("The stage files are the builders' audited drafts, copied byte-identical (and regenerated byte for byte "
              "by `int-tools/gen_remaining12.py`), so their module doc comments keep the builders' wording: "
              + "; ".join(f"`{f}` says \"{s}\"" for f, s in stale) + ". They describe the state when the drafts were "
-             "written; the labels in this file (\"audited as a stand-alone theorem; integration not yet audited\") "
+             "written; the labels in this file (\"audited as a stand-alone theorem; integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`)\") "
              "supersede them.")
     o.append("")
 o.append("## Copied sources")
@@ -769,7 +769,10 @@ for name, title, v in ainfo:
 o.append("")
 o.append("Not yet audited: " + ("; ".join(unaudited) if unaudited else "nothing in `build-all.sh`") + ".")
 o.append("")
-outdirs = sorted(d.name for d in pkg.parent.iterdir() if d.is_dir() and d != pkg)
+def _later(n):  # folders of later rounds (round 13 and later, audits after INT12) are not described here
+    m = re.fullmatch(r"(r|design|audit)(\d+)-work", n)
+    return bool(m) and int(m.group(2)) >= (19 if m.group(1) == "audit" else 13)
+outdirs = sorted(d.name for d in pkg.parent.iterdir() if d.is_dir() and d != pkg and not _later(d.name))
 helpers = sorted(d.name for d in pkg.iterdir() if d.is_dir() and d.name.endswith("tools"))
 o.append("Outside the build, and not part of the package's theorem: the helper directories "
          + ", ".join(f"`{h}/`" for h in helpers) + " (scripts and data; `probe-tools/AxiomsY.lean` is built) and, next to "

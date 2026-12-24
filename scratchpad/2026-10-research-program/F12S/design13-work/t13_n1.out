@@ -1,0 +1,6 @@
+PASS N1 (a) scale: 12 (E - 4) > m for i = 21..57   least slack 1238112 (i = 21)
+PASS N1 (b) a digit with gcd(m, x^2) <= 11 is in exactly one row: 41073 digits at i = 4, 5, 21, 22, 26, 27, 40, 57
+PASS N1 (b) control: at i = 2 and i = 3 (outside the statement, which has 21 <= i) the classification fails   digits with g <= 11 in no row: 6 at i = 2, 12 at i = 3
+PASS N1 (c) every digit of a row: x^3 = d Zrow, parity and 3-part of Z, gcd(m, x^2) = gd d: 41145 row digits at i = 2, 3, 4, 5, 21, 22, 26, 27, 40, 57
+PASS N1 (d) degenerate digits at i = 21 (digit:g,row)   1:g=1,1 2:g=4,8 3:g=9,9 4:g=16,- 6:g=36,- 9:g=9,9 12:g=144,- 18:g=36,- 27:g=9,9 m-3:g=9,9 m-1:g=1,1
+ALL PASS

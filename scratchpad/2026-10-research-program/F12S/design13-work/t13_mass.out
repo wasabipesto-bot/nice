@@ -1,0 +1,15 @@
+PASS M1 x1_I_le_one: x1_I(z) <= 1 on 481 points of [-6, 6]   max 1.000000000 at z = 0.000; x1_I(0) = 1.000000000
+PASS M1 control (round 10's x1_I_nonpos): x1_I(z) <= 0 for |z| >= 1/2   largest value there 2.337e-16
+PASS M2 sub_kernel: kernel <= B (13596 points), kernel <= 0 when no B v is within 1/2 of Delta (7313 points)   largest (kernel - B) 2.220e-16, largest kernel in the second case 1.462e-13
+PASS M2 degenerate B = 1: kernel = 1/2 + cos(2 pi Delta)/2 (value 1 at Delta = 0, 0 at Delta = 1/2)
+PASS M3 sub_count: 340725 cases (m <= 36, T = 0..12, s = 0 and negative s, i beyond T)   largest count/bound 1.0000 (equality is attained)
+PASS M4 sub_mass: 990 cases (n = 1 .. n = m, empty and singleton I, repeated residues)   largest lhs/rhs 1.0000
+PASS M5 seg_cert13, fourth conclusion: 21978 cases on the median structure (every digit x of 7 moduli, T = 1.., k = g .. k = m)   largest lhs/rhs 0.8938
+PASS M5 control: the second conclusion (total mass <= 2b/T) on the same instances
+PASS M5a med_sub: 7830 cases (m = 2..36, every n k = m with g | k, s = 0, T = 1..12, arbitrary subsets, repeated residues)   largest lhs/rhs 0.9000
+PASS A3 nest_sum: 4000 random instances (k0 = L, empty, full and non-nested S, U negative)
+PASS A3 without k0 <= L the statement is false (k0 = 2, L = 0, u(1) = 0, u(2) = 1, a = U = Mtot = 1)
+PASS A6a theta13: 48024 grid points at the extreme parameters, hypothesis true at 19226 of them
+PASS A1b red_exists: 19188 cases with r = m/gcd(hX, m), a = hX/gcd(hX, m) (h = 0, X = 0, negative X)
+PASS A1c sub_r: 13500 cases at i = 21, 22, 57 (3027 inside the subgroup, where nothing is claimed)
+ALL PASS
