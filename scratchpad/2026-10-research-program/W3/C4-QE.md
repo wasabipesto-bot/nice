@@ -5,6 +5,18 @@ Brief: the director's message of 2026-12-24 (leg 4; rules of `W3/BRIEF-C4Q.md`).
 
 ## State and next step
 
+- **[Director's note, 2026-12-24 20:02 UTC, from the SECOND referee's report `W3/C4-QCE-REFEREE-2.md` (a slow reading with
+  exhaustive tests; the text below is otherwise the author's and unchanged).]** Every [P] statement of this report
+  holds as corrected by the note below; in Proposition T the factor 4 is enough and no O(1) is hidden (largest
+  |F_x|·|F_y|/b^(s + e/3) seen for b ≤ 300: 0.997). **One new defect, of scope:** Lemma T0 and the sentence "so
+  this covers all of them" (§0 item 1) are true only with "Lemma S holds" read as "the HYPOTHESES (S1)–(S3) of
+  Lemma S hold for every pair". With the CONCLUSION of Lemma S (n³ ≡ y³ mod b^(L+s)) in their place they are false:
+  b = 14 (L = 3, s = 1, e = 1), X = {32}, Y = {7}. Mechanism: at a prime p ≡ 1 (mod 3) with p ∥ b and e = 1 a
+  cube root of unity mod p lets the congruence hold without (S1). Every such pair found (exhaustive for b ≤ 26)
+  has a single suffix; the referee expects such rectangles to cost one factor p more than the family they imitate
+  [J], and this is NOT proved. So Proposition T, as proved, covers rectangles that satisfy (S1)–(S3), and the list
+  of what would evade the conditional verdict has one more item: rectangles with the congruence but without (S1).
+  The smallest counterexample to T0 without v_p(3) is b = 9, X = {3}, Y = {3}.
 - **[Director's note, 2026-12-24 19:29 UTC, from the referee's report `W3/C4-QE-REFEREE.md` (its defects 1 to 4); the
   text below is otherwise the author's and unchanged.]** (D1) A suffix has AT MOST s digits; §2's "the suffix
   length is s exactly" is a slip. (D2) Lemma T0 holds in the form WITH v_p(3), for rectangles of nonzero

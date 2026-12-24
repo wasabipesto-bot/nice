@@ -5,6 +5,16 @@ Brief: the director's message of 2026-12-24 (leg 3; rules of `W3/BRIEF-C4Q.md`).
 
 ## State and next step
 
+- **[Director's note, 2026-12-24 20:02 UTC, from the SECOND referee's report `W3/C4-QCE-REFEREE-2.md` (a slow reading with
+  exhaustive tests; the text below is otherwise the author's and unchanged).]** Every [P] statement of this report
+  holds. Sharper forms found: Lemma A with ⌈W/b^p⌉ + 1 values; Lemma L with additive constant 1/2 in place of 6;
+  the undesigned levels are s − r = ⌈log_b(3(Mx(b − 1) + 2))⌉ − e exactly; the cube list holds with the SAME depth
+  r as the square list (a proof by concavity is in that report's §2.1; the first referee's constant falls slightly
+  short). Two defects of wording or truth: (a) "the joint design controls both lists on the same levels" is true
+  per list, not jointly; (b) **"Lemma Z needs P > b^(1/3)" is false when e = 1**: the threshold is
+  b^(1/3 − e/(3s)) (smallest counterexample b = 33, P = 3, Q = 11: y = 1331 and y = 2662 have zero windows). Point
+  (2) of the note below ("Corollary GZ leaves only y = 0") therefore holds for P ≤ b^(1/3 − ε) and large s, not at
+  every finite b.
 - **[Director's note, 2026-12-24 19:29 UTC, from the referee's report `W3/C4-QC-REFEREE.md`; the text below is otherwise
   the author's and unchanged.]** (1) In the bookkeeping, the statement for the cube list is asserted, not
   derived; it holds by the same estimate (the referee). (2) "Lemma Z then fails" should read "Corollary GZ

@@ -1,0 +1,6 @@
+mutant -0 fails b=9 l=8 N=5 bound=5.333
+mutant -0 fails b=21 l=17 N=11 bound=11.333
+mutant -0 fails b=27 l=20 N=13 bound=13.333
+mutant -0 fails b=39 l=29 N=19 bound=19.333
+mutant -0 fails b=45 l=32 N=21 bound=21.333
+cases=251001 fail(-6)=0 fail(-4)=0 mutant(-0) fails=111 min(1.5N - min(..))=-0.50 at b=9 l=8
