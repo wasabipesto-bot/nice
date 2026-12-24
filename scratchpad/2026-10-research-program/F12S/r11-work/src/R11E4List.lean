@@ -35,10 +35,12 @@ theorem l19_list {P : ℕ} (hP : P.Prime) (hP2 : 2000000 ≤ P) {y Q : ℕ} {h t
       · rcases Int.prime_three.dvd_or_dvd hPh with h3P | h3h
         · have h3P' : (3 : ℕ) ∣ P := by exact_mod_cast h3P
           rcases hP.eq_one_or_self_of_dvd 3 h3P' with e | e <;> omega
-        · have hg : (3 : ℤ) ∣ ((Int.gcd h ((6 : ℕ) : ℤ) : ℕ) : ℤ) :=
-            Int.dvd_gcd h3h (by norm_num)
-          rw [hco] at hg
-          norm_num at hg
+        · obtain ⟨u', v', huv⟩ := Int.isCoprime_iff_gcd_eq_one.mpr hco
+          obtain ⟨k, hk⟩ := h3h
+          rw [hk] at huv
+          push_cast at huv
+          have h31 : (3 : ℤ) ∣ 1 := ⟨u' * k + 2 * v', by linarith⟩
+          norm_num at h31
     constructor
     · intro e
       rw [e] at hrel

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-24 07:32 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-24 09:40 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -25,7 +25,7 @@ Updated 2026-12-24 07:32 UTC. To work on an item of section 2 or 3, first open a
   b ≤ 16,000,000; every contributed step checked at least twice by independent AI referees; the computed parts above
   16,000,000 run by their authors and re-run in full by a referee's own program; the chain read a third time as one
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
-  the assembly from 20 named hypotheses, which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
+  the assembly from 15 named hypotheses (integrated and audited, F12S.16), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
 - **(e) Claims and checks.** No claim is open. Under check: nothing. Pull requests 46 to 158 are checked and recorded;
   every claim up to issue 156 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
@@ -202,7 +202,8 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   computed parts (the inequality (4.1) evaluated rigorously by the referee for the 154 primes 47 ≤ q ≤ 997, least margin 0.0319683…
   at q = 61, k = 7; the record's exact count at level 3 under the depths 4 and 5 for 47 ≤ q ≤ 73); and for every prime 5 ≤ q ≤ 61 (TB.12;
   written, refereed once, not in Lean): Proposition H with the exact integers of depth 4 per prime, counted by three programs, so the product
-  bound holds at every depth for every prime q ≥ 5. The per-level form is computed by TB.11's Theorem 2 on explicit ranges (every level
+  bound holds at every depth for every prime q ≥ 5 (an upper bound; the two-sided count at b = 2q is proved only at short depth,
+  TL.1). The per-level form is computed by TB.11's Theorem 2 on explicit ranges (every level
   1 ≤ i ≤ 39009 at q = 100003, for example). *Open:* level 5 at the primes 71 ≤ q ≤ 139; the gaps below the thresholds at each level; the levels between about √(q/96) and q − 1
   (outside Theorem 2's computed ranges), of
   which, in the TB.9 referee's words, "at the top level i = q − 1 every node with more than b − 2i children lies at the residue
@@ -286,7 +287,8 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   4 | k there is nothing to prove: I_b = ∅). The outside proof proves neither H1 nor (Δ-H1_K); H1 and the line below are untouched
   as statements and superseded as the route to existence on the family; EX.3 below stays the only statement of our record for odd
   prime powers, conditional on H1 there. *Open now (`Z12/CONSEQUENCES.md` §3):* odd admissible prime powers ("yes in writing, with
-  work; not in Lean without a new base layer", a judgement); admissible bases that are not prime powers ("not as it stands"); an explicit threshold (also
+  work; not in Lean without a new base layer", a judgement); admissible bases that are not prime powers ("not as it stands"; at b = 2q the weak tail law T_k/M_k = 1 + O(k²/b) is proved for
+  k = o(√b) and the tail law to depth ≈ b/5 is reduced to the parity statement (PE) of `W3/TL-2Q.md` §3.3, which is open: TL.1); an explicit threshold (also
   for Z12.4's rate); an explicit second nice number (none can be
   written down in the range the proof covers). What follows is our line as it stood. *Target:* a nice number in every large admissible prime-power
   base, at the model rate. *Checked (one prover, one independent referee; EX.3):* a conditional theorem: if H1 below
@@ -472,11 +474,13 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   integer form (C12.52, contributed, statements audited by one referee). Open: the rational reading of the integer
   statements, Corollary 5, Propositions 6, 7, §§4–8.
 - **(u) A Lean proof of the whole chain for conjecture 12** (C12.72 and its inputs). In Lean today: every
-  b ≥ 10^5,592,406 + 1 (C12.24), local lemmas, and the assembly `F12S/conj12s/` (`conj12_of_remaining11`: Dan's statement
-  from 20 named hypotheses, 20 statements proved there, ten audits; not a Lean proof of conjecture 12). What remains is to
-  discharge the 20 hypotheses, items (x)–(x5). Unclaimed.
+  b ≥ 10^5,592,406 + 1 (C12.24), local lemmas, and the assembly `F12S/conj12s/` (`conj12_of_remaining16`: Dan's statement
+  from 15 named hypotheses; integrated and audited, F12S.16, the second kernel's replay not completed; not a Lean proof of
+  conjecture 12). `c12_34` is proved as a stand-alone theorem and audited (F12S.17), not yet integrated. What remains is to
+  discharge the 15 hypotheses, items (x)–(x5). Unclaimed.
 - **(v) A reading of the proof of conjecture 12 by a person.** Unclaimed.
-- **(x) The 20 remaining hypotheses of `F12S/conj12s/` (`Remaining11`).** By the designers' grouping (an assessment,
+- **(x) The 15 remaining hypotheses of `F12S/conj12s/` (`Remaining16`).** Of the 20 of `Remaining11`, `c12_69`, `c12_55s`, `c12_62`,
+  `c12_32` are proved in the package and `c12_63i` derived (F12S.16); `c12_34` is proved stand-alone, not integrated (F12S.17). By the designers' grouping (an assessment,
   `F12S/DESIGN-ROUND5.md` §2.4, `F12S/DESIGN-ROUND4.md` Part 1): 10 written (in Round 5's ranking: C12.62, C12.69, C12.64,
   C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34) and 10 containing computations a kernel cannot replay
   (C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.65 (b) narrowed to its ordinary part, C12.41, C12.35,

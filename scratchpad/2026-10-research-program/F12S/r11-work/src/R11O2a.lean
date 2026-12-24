@@ -307,7 +307,7 @@ lemma l14_DT_delta {P T q j : ℕ} {τ : ℤ} (hP2 : 2000000 ≤ P) (hT : 500000
     intro h0; rw [h0] at habs; nlinarith
   refine (o3_DT_le T hne).trans ?_
   rw [habs]
-  have hpi := Real.pi_gt_d6
+  have hpi : (3141592 / 1000000 : ℝ) < π := by have := Real.pi_gt_d6; norm_num at this ⊢; linarith
   have hq0 : (q : ℝ) ≠ 0 := by positivity
   have hj0 : (j : ℝ) ≠ 0 := by positivity
   have hτne : |(τ : ℝ)| ≠ 0 := hτ0R.ne'

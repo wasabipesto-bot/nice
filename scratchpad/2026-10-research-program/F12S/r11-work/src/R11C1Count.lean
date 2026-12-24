@@ -173,7 +173,6 @@ lemma l9_mass (H : ℕ) (pert : Bool) (hpert : pert = true → 4 ∣ H ∧ 9 * H
       ring
     rw [Finset.sum_congr rfl (fun n _ => hA n), Finset.sum_sub_distrib]
     have hr := l9_restrict D (2 * D) (by omega) (fun _ => (1 / 2 : ℂ))
-    simp only at hr
     rw [hr, ← Finset.sum_mul, ← Finset.sum_mul, l9_tri_sum, l9_tri_sum]
     push_cast
     ring
@@ -228,8 +227,16 @@ lemma l9_chiQ {P : ℕ} [NeZero (2 * P)] (hP : 1 ≤ P) {A B Cc : ℤ} (hAB : Od
   have hq : A * n ^ 2 + B * n + Cc = 2 * (A * w) + ((A + B) * n + Cc) := by linear_combination A * hw
   have hE : ¬ Even (A + B) := Int.not_even_iff_odd.mpr hAB
   have hEQ : Even (A * n ^ 2 + B * n + Cc) ↔ (Even n ↔ Even Cc) := by
-    rw [hq, Int.even_add, Int.even_add, Int.even_mul]
-    simp only [even_two_mul, true_iff, hE, false_or]
+    have h2 : Even (2 * (A * w)) := even_two_mul _
+    have h3 : Even ((A + B) * n) ↔ Even n := by
+      rw [Int.even_mul]
+      constructor
+      · rintro (h | h)
+        · exact absurd h hE
+        · exact h
+      · exact Or.inr
+    rw [hq, Int.even_add, Int.even_add, h3]
+    exact ⟨fun h => h.mp h2, fun h => ⟨fun _ => h, fun _ => h2⟩⟩
   have hneg : Even (-n) ↔ Even n := even_neg
   by_cases hn : Even n <;> by_cases hc : Even Cc
   · rw [if_pos (hEQ.mpr (iff_of_true hn hc)), if_pos hc, if_pos (hneg.mpr hn)]
@@ -323,7 +330,7 @@ lemma l9_gauss {P : ℕ} (hP : P.Prime) (hP2 : P ≠ 2) [NeZero (2 * P)] {A B Cc
     simp only [f, L, R]
     ring
   have hR0 : R 0 = 0 := by simp [R]
-  have hsum : ∑ y : ZMod (2 * P), ZMod.stdAddChar (u * ((A : ZMod (2 * P)) * y ^ 2 + B * y + Cc)) *
+  have hsum : ∑ y : ZMod (2 * P), ZMod.stdAddChar (u * ((A : ZMod (2 * P)) * y ^ 2 + (B : ZMod (2 * P)) * y + (Cc : ZMod (2 * P)))) *
       ZMod.stdAddChar (-(ξ * y)) = ∑ z : ZMod (2 * P), ZMod.stdAddChar (f z) := by
     refine Finset.sum_congr rfl (fun y _ => ?_)
     rw [← AddChar.map_add_eq_mul]
@@ -468,7 +475,9 @@ lemma l9_S1gen {P : ℕ} (hP : P.Prime) (hP2 : P ≠ 2) [NeZero (2 * P)] {A B Cc
         exact (norm_sum_le _ _).trans (Finset.sum_le_sum (fun ξ _ => hpt ξ))
     _ = 1 / (2 * (P : ℝ)) * ∑ k ∈ Finset.range (2 * P), (if k % 2 = u.val % 2 then 2 * √(P : ℝ) *
           ‖∑ n ∈ Icc (-(K : ℤ)) K, (w n : ℂ) * eX (-((k : ℝ) * (n : ℝ)) / (2 * (P : ℝ)))‖ else 0) := by
-        rw [l9_zsum]
+        congr 1
+        exact l9_zsum P (fun k : ℕ => if k % 2 = u.val % 2 then 2 * √(P : ℝ) *
+          ‖∑ n ∈ Icc (-(K : ℤ)) K, (w n : ℂ) * eX (-((k : ℝ) * (n : ℝ)) / (2 * (P : ℝ)))‖ else 0)
     _ = _ := by
         rw [← Finset.sum_filter, ← Finset.mul_sum]
         ring
@@ -606,41 +615,42 @@ theorem count2P {P : ℕ} (hP : P.Prime) (hP2 : P ≠ 2) {A B Cc s c : ℤ} (hA 
     intro u hu
     rw [hκ']
     exact l9_S1 hP hP2 hA hAB hH1 hHP hHe pert hpert u hu
-  have h2 : ∑ u : ZMod (2 * P), ‖∑ p ∈ Icc (p₀ - S) (p₀ + S),
-      (triW S p₀ p : ℂ) * (triPer (2 * P) R z₀ (c + p * s) : ℂ) *
-        ZMod.stdAddChar (-(u * ((c + p * s : ℤ) : ZMod (2 * P))))‖ ≤ ((2 * P : ℕ) : ℝ) * S * R := by
-    refine le_of_eq_of_le ?_ (l9_S2 S R (by omega) (by omega) p₀ z₀ (c : ZMod (2 * P)) (s : ZMod (2 * P))
-      _ hss)
-    refine Finset.sum_congr rfl (fun u _ => ?_)
-    congr 1
-    refine Finset.sum_congr rfl (fun p _ => ?_)
-    rw [l9_per]
-    push_cast
-    rfl
+  have htri : ∀ p : ℤ, triW S p₀ p = x6_tri S p₀ p := fun p => rfl
   have key := x6_core (Icc (-(H : ℤ)) H) (Icc (p₀ - S) (p₀ + S)) (fun n => (triA H pert n : ℂ))
-    (fun p => (triW S p₀ p : ℂ) * (triPer (2 * P) R z₀ (c + p * s) : ℂ))
-    (fun n => ((A * n ^ 2 + B * n + Cc : ℤ) : ZMod (2 * P))) (fun p => ((c + p * s : ℤ) : ZMod (2 * P)))
-    (κ * (H : ℝ) ^ 2) (κ' * √(P : ℝ) * H) (((2 * P : ℕ) : ℝ) * S * R) (by positivity) hmass h1 h2
+    (fun p => (x6_tri S p₀ p : ℂ) *
+      (x6_W (2 * P) R z₀ ((c : ZMod (2 * P)) + (p : ZMod (2 * P)) * (s : ZMod (2 * P))) : ℂ))
+    (fun n => ((A * n ^ 2 + B * n + Cc : ℤ) : ZMod (2 * P)))
+    (fun p => (c : ZMod (2 * P)) + (p : ZMod (2 * P)) * (s : ZMod (2 * P)))
+    (κ * (H : ℝ) ^ 2) (κ' * √(P : ℝ) * H) (((2 * P : ℕ) : ℝ) * S * R) (by positivity) hmass h1
+    (l9_S2 S R (by omega) (by omega) p₀ z₀ (c : ZMod (2 * P)) (s : ZMod (2 * P)) _ hss)
   have e1 : ∀ n p : ℤ, (((if (A * n ^ 2 + B * n + Cc - c - p * s) % ((2 * P : ℕ) : ℤ) = 0 then
       triA H pert n * triW S p₀ p * triPer (2 * P) R z₀ (A * n ^ 2 + B * n + Cc) else 0 : ℝ)) : ℂ) =
-      (triA H pert n : ℂ) * ((triW S p₀ p : ℂ) * (triPer (2 * P) R z₀ (c + p * s) : ℂ)) *
-        (if ((A * n ^ 2 + B * n + Cc : ℤ) : ZMod (2 * P)) - ((c + p * s : ℤ) : ZMod (2 * P)) = 0
-          then (1 : ℂ) else 0) := by
+      (triA H pert n : ℂ) * ((x6_tri S p₀ p : ℂ) *
+        (x6_W (2 * P) R z₀ ((c : ZMod (2 * P)) + (p : ZMod (2 * P)) * (s : ZMod (2 * P))) : ℂ)) *
+        (if ((A * n ^ 2 + B * n + Cc : ℤ) : ZMod (2 * P)) -
+            ((c : ZMod (2 * P)) + (p : ZMod (2 * P)) * (s : ZMod (2 * P))) = 0 then (1 : ℂ) else 0) := by
     intro n p
     have hiff : (A * n ^ 2 + B * n + Cc - c - p * s) % ((2 * P : ℕ) : ℤ) = 0 ↔
-        ((A * n ^ 2 + B * n + Cc : ℤ) : ZMod (2 * P)) - ((c + p * s : ℤ) : ZMod (2 * P)) = 0 := by
+        ((A * n ^ 2 + B * n + Cc : ℤ) : ZMod (2 * P)) -
+          ((c : ZMod (2 * P)) + (p : ZMod (2 * P)) * (s : ZMod (2 * P))) = 0 := by
       rw [x6_cond]
       push_cast
       constructor <;> intro h <;> linear_combination h
     by_cases hc : (A * n ^ 2 + B * n + Cc - c - p * s) % ((2 * P : ℕ) : ℤ) = 0
     · have hz := hiff.mp hc
-      have hq : ((A * n ^ 2 + B * n + Cc : ℤ) : ZMod (2 * P)) = ((c + p * s : ℤ) : ZMod (2 * P)) :=
-        sub_eq_zero.mp hz
-      rw [if_pos hc, if_pos hz, l9_per, l9_per, hq]
+      have hq : ((A * n ^ 2 + B * n + Cc : ℤ) : ZMod (2 * P)) =
+          (c : ZMod (2 * P)) + (p : ZMod (2 * P)) * (s : ZMod (2 * P)) := sub_eq_zero.mp hz
+      rw [if_pos hc, if_pos hz, l9_per, hq, htri]
       push_cast
       ring
     · rw [if_neg hc, if_neg (fun h => hc (hiff.mpr h))]
       simp
+  have e2 : ∀ p : ℤ, triW S p₀ p * triPer (2 * P) R z₀ (c + p * s) =
+      x6_tri S p₀ p * x6_W (2 * P) R z₀ ((c : ZMod (2 * P)) + (p : ZMod (2 * P)) * (s : ZMod (2 * P))) := by
+    intro p
+    rw [l9_per, htri]
+    push_cast
+    rfl
   rw [← Real.norm_eq_abs, ← Complex.norm_real]
   refine le_of_eq_of_le ?_ (key.trans (le_of_eq ?_))
   · congr 1
@@ -649,7 +659,8 @@ theorem count2P {P : ℕ} (hP : P.Prime) (hP2 : P ≠ 2) {A B Cc s c : ℤ} (hA 
     · refine Finset.sum_congr rfl (fun n _ => ?_)
       rw [Complex.ofReal_sum]
       exact Finset.sum_congr rfl (fun p _ => e1 n p)
-    · push_cast
+    · rw [Finset.sum_congr rfl (fun p _ => e2 p)]
+      push_cast
       ring
   · field_simp
 

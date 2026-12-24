@@ -110,6 +110,12 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   every saving at window width 2s/3; linearisation in the upper half of the prefix, both halves free, counting by bilinear sums
   instead of listing, and smooth rectangles each stop at the window digits, at a factor e^(Θ(b)). `W3/C4-PROVE.md` §5.
 
+- [P/J] **The outside paper's section-3 averaging at b = 2q (TL.1; nearest earlier item: TB.3's composite bases).** Its proof of
+  the tail law needs every frequency outside the projection to have a denominator above b^k; at b = 2q frequencies with 2-power
+  denominators survive the average (Lemma F, [P]), so the proof fails there; its conclusion is not contradicted. Its own z-average
+  cannot prove the parity statement (PE) either: the 2-adic frequencies on a dual line survive it, one scale down (§3.5, [J]).
+  `W3/TL-2Q.md` §§3.2, 3.5.
+
 ## 2. Building a nice or nearly nice root instead of searching (conjecture 6, constructive form)
 
 | attempt | outcome | record |

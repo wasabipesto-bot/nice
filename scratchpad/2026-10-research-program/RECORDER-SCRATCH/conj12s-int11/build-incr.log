@@ -1,0 +1,140 @@
+build-all.sh start 2026-12-24T05:17:45Z in /home/claude/research/f12s-int11, lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+source hash lists: OK
+build11.py start 2026-12-24T05:17:45Z pid 33166 in /home/claude/research/f12s-int11; compiler lean; modules 942: 385 LOCK (5 EXCL), 557 LIGHT
+incremental from /home/claude/research/f12s-int11/build-all.log.record: 904 modules up to date (skipped), 38 to compile
+--- monitor 05:17:45 MemAvailable 14496 MB, load 1.47 1.79 2.25, running []
+--- LOCK taken 05:18:02 (requested 05:17:45, waited 16 s)
+=== R10Z1Lem5 (R10/R10Z1Lem5.lean, sha256 01f284732a269b40) exit 0 05:18:02-05:18:07 [wall 5.1 s, peak RSS 6.39 GiB (6701044 KiB), exit 0] lane A
+=== R10Defs (R10/R10Defs.lean, sha256 5cf5432d3aef0b09) exit 0 05:18:07-05:18:11 [wall 4.4 s, peak RSS 6.36 GiB (6672832 KiB), exit 0] lane A
+=== R10E2Odd (R10/R10E2Odd.lean, sha256 290e454303842536) exit 0 05:18:11-05:18:22 [wall 10.4 s, peak RSS 6.47 GiB (6786728 KiB), exit 0] lane A
+=== R10X3Gauss (R10/R10X3Gauss.lean, sha256 fc1f1dd41784a45d) exit 0 05:18:22-05:18:37 [wall 14.8 s, peak RSS 6.49 GiB (6803112 KiB), exit 0] lane A
+=== R10X1Ft (R10/R10X1Ft.lean, sha256 4f754c42fb5830e4) exit 0 05:18:37-05:18:48 [wall 11.5 s, peak RSS 6.47 GiB (6786412 KiB), exit 0] lane A
+=== R10X1Cert (R10/R10X1Cert.lean, sha256 50001bf1e3ee2760) exit 0 05:18:48-05:19:05 [wall 17.1 s, peak RSS 6.46 GiB (6775452 KiB), exit 0] lane A
+=== R10X0Prog (R10/R10X0Prog.lean, sha256 fa3f86ce5956b6c8) exit 0 05:19:05-05:19:22 [wall 17.2 s, peak RSS 6.41 GiB (6723340 KiB), exit 0] lane A
+=== R10X2Median (R10/R10X2Median.lean, sha256 7d9a64f3c40a5987) exit 0 05:19:22-05:19:38 [wall 15.6 s, peak RSS 6.51 GiB (6824492 KiB), exit 0] lane A
+--- LOCK released 05:19:38 after 96 s, 8 modules
+--- LOCK taken 05:20:27 (requested 05:19:38, waited 49 s)
+--- monitor 05:20:45 MemAvailable 14369 MB, load 1.63 1.67 2.12, running [A:R10E1Class]
+=== R10E1Class (R10/R10E1Class.lean, sha256 1a2ed990a083bd4a) exit 0 05:20:27-05:20:48 [wall 20.6 s, peak RSS 6.55 GiB (6863608 KiB), exit 0] lane A
+=== R10E3Even (R10/R10E3Even.lean, sha256 e6602d2884a5f596) exit 0 05:20:48-05:21:20 [wall 32.6 s, peak RSS 6.70 GiB (7029544 KiB), exit 0] lane A
+=== R10X6LemR (R10/R10X6LemR.lean, sha256 362fc4d388185e8a) exit 0 05:21:20-05:21:29 [wall 8.7 s, peak RSS 6.44 GiB (6756904 KiB), exit 0] lane A
+=== R10E4Count (R10/R10E4Count.lean, sha256 72a5e8f7d055d913) exit 0 05:21:29-05:21:37 [wall 7.5 s, peak RSS 6.43 GiB (6737268 KiB), exit 0] lane A
+=== R10E4Mass (R10/R10E4Mass.lean, sha256 de3c78a89b50880c) exit 0 05:21:37-05:21:45 [wall 8.5 s, peak RSS 6.45 GiB (6768168 KiB), exit 0] lane A
+=== R10E4Dig (R10/R10E4Dig.lean, sha256 496c61aaac92e7c2) exit 0 05:21:45-05:22:05 [wall 19.7 s, peak RSS 6.45 GiB (6762604 KiB), exit 0] lane A
+=== R10E4Choice (R10/R10E4Choice.lean, sha256 1cca933e12505b21) exit 0 05:22:05-05:22:25 [wall 19.8 s, peak RSS 6.50 GiB (6811648 KiB), exit 0] lane A
+=== R10E4Last (R10/R10E4Last.lean, sha256 c8e391d289204f11) exit 0 05:22:25-05:23:15 [wall 49.9 s, peak RSS 6.64 GiB (6964072 KiB), exit 0] lane A
+--- LOCK released 05:23:15 after 168 s, 8 modules
+--- monitor 05:23:45 MemAvailable 14560 MB, load 1.58 1.84 2.12, running []
+--- LOCK taken 05:25:30 (requested 05:23:15, waited 135 s)
+=== R10O1Class (R10/R10O1Class.lean, sha256 d779803f6a25308e) exit 0 05:25:30-05:25:54 [wall 24.4 s, peak RSS 6.55 GiB (6872304 KiB), exit 0] lane A
+=== R10X4Sq (R10/R10X4Sq.lean, sha256 12d0fb35abfac491) exit 0 05:25:54-05:26:10 [wall 15.3 s, peak RSS 6.52 GiB (6836304 KiB), exit 0] lane A
+=== R10O2CaseIa (R10/R10O2CaseIa.lean, sha256 9617f663c89452b7) exit 0 05:26:10-05:26:39 [wall 29.6 s, peak RSS 6.69 GiB (7014980 KiB), exit 0] lane A
+--- monitor 05:26:45 MemAvailable 14389 MB, load 2.38 1.97 2.10, running [A:R10O2CaseIb]
+=== R10O2CaseIb (R10/R10O2CaseIb.lean, sha256 8742130770005c53) exit 0 05:26:39-05:27:03 [wall 23.1 s, peak RSS 6.52 GiB (6834104 KiB), exit 0] lane A
+=== R10O2CaseIc (R10/R10O2CaseIc.lean, sha256 46acbea85bee5ed3) exit 0 05:27:03-05:27:15 [wall 12.3 s, peak RSS 6.50 GiB (6815300 KiB), exit 0] lane A
+=== R10O2CaseId (R10/R10O2CaseId.lean, sha256 01d76057b21c7ea9) exit 0 05:27:15-05:27:44 [wall 29.1 s, peak RSS 6.48 GiB (6790860 KiB), exit 0] lane A
+=== R10X5bPar (R10/R10X5bPar.lean, sha256 d77e99eab87577db) exit 0 05:27:44-05:27:49 [wall 5.3 s, peak RSS 6.41 GiB (6716180 KiB), exit 0] lane A
+=== R10O2CaseI (R10/R10O2CaseI.lean, sha256 0f8d32b5988b66e6) exit 0 05:27:49-05:28:09 [wall 19.1 s, peak RSS 6.57 GiB (6887296 KiB), exit 0] lane A
+--- LOCK released 05:28:09 after 159 s, 8 modules
+--- LOCK taken 05:29:10 (requested 05:28:09, waited 62 s)
+=== R10O3Coef (R10/R10O3Coef.lean, sha256 ad356fa8e64a3b3c) exit 0 05:29:10-05:29:17 [wall 6.9 s, peak RSS 6.44 GiB (6751744 KiB), exit 0] lane A
+=== R10O3Sum (R10/R10O3Sum.lean, sha256 d98287ac53ed44a3) exit 0 05:29:17-05:29:37 [wall 19.8 s, peak RSS 6.55 GiB (6866180 KiB), exit 0] lane A
+--- monitor 05:29:45 MemAvailable 14465 MB, load 2.40 1.95 2.05, running [A:R10O3Fej]
+=== R10O3Fej (R10/R10O3Fej.lean, sha256 13ac866439e9b783) exit 0 05:29:37-05:29:46 [wall 9.0 s, peak RSS 6.43 GiB (6746060 KiB), exit 0] lane A
+=== R10O3U (R10/R10O3U.lean, sha256 b52cf0a0ffdfc48b) exit 0 05:29:46-05:30:02 [wall 15.9 s, peak RSS 6.46 GiB (6775496 KiB), exit 0] lane A
+=== R10O3Num (R10/R10O3Num.lean, sha256 1b7136a93a11cd2e) exit 0 05:30:02-05:30:16 [wall 13.9 s, peak RSS 6.47 GiB (6780804 KiB), exit 0] lane A
+=== R10O3V (R10/R10O3V.lean, sha256 2d2ee922110e2043) exit 0 05:30:16-05:30:23 [wall 7.1 s, peak RSS 6.43 GiB (6743828 KiB), exit 0] lane A
+=== R10O3Sep (R10/R10O3Sep.lean, sha256 4916f37cdb340e1c) exit 0 05:30:23-05:30:31 [wall 8.4 s, peak RSS 6.42 GiB (6733528 KiB), exit 0] lane A
+=== R10O3Main (R10/R10O3Main.lean, sha256 b66dd44b67f5dce7) exit 0 05:30:31-05:31:04 [wall 33.0 s, peak RSS 6.49 GiB (6800156 KiB), exit 0] lane A
+--- LOCK released 05:31:04 after 114 s, 8 modules
+--- LOCK taken 05:31:55 (requested 05:31:04, waited 50 s)
+=== R10O3Fin (R10/R10O3Fin.lean, sha256 31ba83202dca40b9) exit 0 05:31:55-05:32:18 [wall 23.8 s, peak RSS 6.53 GiB (6845528 KiB), exit 0] lane A
+=== R10O3Ends (R10/R10O3Ends.lean, sha256 ed4faad3104b8ae1) exit 0 05:32:18-05:32:30 [wall 11.5 s, peak RSS 6.44 GiB (6752616 KiB), exit 0] lane A
+=== R10O3CaseII (R10/R10O3CaseII.lean, sha256 f796ab4744f76edf) exit 0 05:32:30-05:32:35 [wall 5.3 s, peak RSS 6.41 GiB (6716280 KiB), exit 0] lane A
+=== R10F3Final (R10/R10F3Final.lean, sha256 78eeaa90f272620a) exit 0 05:32:35-05:32:42 [wall 6.5 s, peak RSS 6.46 GiB (6770220 KiB), exit 0] lane A
+--- monitor 05:32:45 MemAvailable 14511 MB, load 1.22 1.69 1.94, running [A:F12S.Remaining16]
+=== F12S.Remaining16 (F12S/Remaining16.lean, sha256 8c8952a2c501fe41) exit 0 05:32:42-05:32:47 [wall 4.9 s, peak RSS 6.65 GiB (6972692 KiB), exit 0] lane A
+=== CheckAll (CheckAll.lean, sha256 cbb1f8aee50ad267) exit 0 05:32:47-05:32:51 [wall 4.7 s, peak RSS 6.64 GiB (6966344 KiB), exit 0] lane A
+--- LOCK released 05:32:51 after 57 s, 6 modules
+files compiled: 942 of 942 (at most 1 Lean compiles at once)
+--- axioms CheckAll: 151 lines (expected 151): 145 exactly the three, 3 a proper subset, 3 no axioms, 0 other -> OK
+    'F12S.R6.rows69_survData' depends on axioms: [propext]
+    'F12S.R7.h9_rs9' depends on axioms: [propext]
+    'F12S.R7.LC9.cover63_rows69' does not depend on any axioms
+    'F12S.R7.pp9_eq' does not depend on any axioms
+    'F12S.R7.cls9_eq' does not depend on any axioms
+    'F12S.R9.l6_cover' depends on axioms: [propext, Quot.sound]
+--- axioms R6Link: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R6CheckM3: 24 lines (expected 24): 23 exactly the three, 1 a proper subset, 0 no axioms, 0 other -> OK
+    'F12S.R6.rows69_survData' depends on axioms: [propext]
+--- axioms F12S.Remaining12M3: 1 lines (expected 1): 1 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R7Link: 4 lines (expected 4): 4 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining13: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R7CheckAll: 48 lines (expected 48): 24 exactly the three, 21 a proper subset, 3 no axioms, 0 other -> OK
+    'F12S.R7.h9_rs9' depends on axioms: [propext]
+    'F12S.R7.LC9.cover63_rows69' does not depend on any axioms
+    'F12S.R7.pp9_eq' does not depend on any axioms
+    'F12S.R7.cls9_eq' does not depend on any axioms
+    'F12S.R7.C9.row9_1_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_1_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_1_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_1_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_n6' depends on axioms: [propext]
+--- axioms R8SCheckM3: 1 lines (expected 1): 1 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R8SLink: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining14: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R8SCheckAll: 60 lines (expected 60): 28 exactly the three, 7 a proper subset, 25 no axioms, 0 other -> OK
+    'F12S.R8.S.C55.row55_0_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_0_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_0_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_1_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_1_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_1_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_2_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_2_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_2_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_3_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_3_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_3_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_4_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_4_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_4_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_5_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_5_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_5_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_6_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_6_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_6_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.sq55_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_13_25_13_500_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_14_25_3_100_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_1_2_9_100_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_1_4_13_200_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_39_50_3_125_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_3_100_1_50_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_3_50_3_125_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_43_100_1_20_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_92_125_3_125_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_9_20_7_50_ok' does not depend on any axioms
+--- axioms F12S.Remaining15: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R9CheckM3: 1 lines (expected 1): 1 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R9CheckAllA: 35 lines (expected 35): 34 exactly the three, 1 a proper subset, 0 no axioms, 0 other -> OK
+    'F12S.R9.l6_cover' depends on axioms: [propext, Quot.sound]
+--- axioms R9CheckL11: 4 lines (expected 4): 4 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining16: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+build-all.sh end 2026-12-24T05:32:51Z status 0

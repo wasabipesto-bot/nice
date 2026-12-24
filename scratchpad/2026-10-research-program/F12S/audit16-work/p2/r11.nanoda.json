@@ -1,0 +1,4 @@
+{"export_file_path": "/home/claude/research/f12s-r11-audit/cmp/r11.ndjson", "use_stdin": false, "num_threads": 2, "stack_size_bytes": 1073741824,
+ "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"], "unpermitted_axiom_hard_error": true,
+ "nat_extension": true, "string_extension": true, "pp_declars": ["F12S.R11.c12_34_R11", "F12S.R11.Field34"],
+ "pp_to_stdout": true, "pp_options": {"proofs": false, "width": 120, "declar_sep": "\n\n"}, "print_success_message": true}

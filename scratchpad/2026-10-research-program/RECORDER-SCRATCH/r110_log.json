@@ -1,0 +1,121 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "(none)",
+  "new": "F12S.16, F12S.17, TL.1 added above Z12.4",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 485,
+  "old": "  package (F12S.14) is unchanged: a Lean check of the ASSEMBLY of the written proof from 20 named hypotheses, not a Lean proof of\n  conjecture 12; no hypothesis is discharged in it.",
+  "new": "  package (F12S.14) is unchanged: a Lean check of the ASSEMBLY of the written proof from 20 named hypotheses, not a Lean proof of\n  conjecture 12; no hypothesis is discharged in it. [Superseded 2026-12-24 by F12S.16: the five are integrated, and the integrated tree\n  (15 hypotheses) is audited (INT11).]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 316,
+  "old": "The derivation of conjecture 12 from recorded results is checked in Lean (`F12S/conj12s/`, F12S.2–F12S.14; 140 files, ten audits): `conj12_of_remaining11 : Remaining11 → Niceness.conj12` derives Dan's statement, imported unchanged, from 20 recorded results taken as hypotheses, one of them narrowed (`c12_65o`, the ordinary part of C12.65 (b)), with 20 statements proved there; `c12_37`, `c12_58`, `c12_38`, `c12_46r` and `c12_45r` are DERIVED in Lean from six other hypotheses, which remain hypotheses; they are not proved outright; `c12_55f` (C12.55b) is not used and NOT proved; this is not a Lean proof of conjecture 12; five of the 20 hypotheses (`c12_69`, `c12_63i` (derived from `c12_67` and `c12_68`, which remain hypotheses), `c12_55s`, `c12_62`, `c12_32`) are now proved in Lean as stand-alone theorems, each audited from a rebuild from empty, and are not yet integrated into the package (F12S.15). The six are",
+  "new": "The derivation of conjecture 12 from recorded results is checked in Lean (`F12S/conj12s/`, integrated and audited in round INT11, F12S.16; earlier rounds F12S.2–F12S.15): `conj12_of_remaining16 : Remaining16 → Niceness.conj12` derives Dan's statement, imported unchanged, from 15 recorded results taken as hypotheses (`c12_1`, `c12_9`, `c12_44`, `c12_15E`, `c12_16`, `c12_34`, `c12_13`, `c12_64`, `c12_65o` (narrowed: the ordinary part of C12.65 (b)), `c12_67`, `c12_68`, `c12_41`, `c12_35`, `c12_40`, `c12_39`); this is not a Lean proof of conjecture 12. Four of the earlier hypotheses are proved in the package (`c12_69`, `c12_55s`, `c12_62`, `c12_32`) and one is DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses); the audit's first kernel rebuilt the whole tree from empty, and a second kernel has not yet re-checked it (the replay stopped at resource limits). Separately, `c12_34` is proved in Lean as a stand-alone theorem from its written proof and audited, with a second kernel (F12S.17); it is not yet integrated, so the package still lists it as a hypothesis. `c12_37`, `c12_58`, `c12_38`, `c12_46r` and `c12_45r` are DERIVED in Lean from six other rows; they are not proved outright; `c12_55f` (C12.55b) is not used and NOT proved. The six are",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 252,
+  "old": "By the designers' assessment (`F12S/DESIGN-ROUND5.md` §2.4 and `F12S/DESIGN-ROUND4.md` Part 1; an assessment, not a result), of the 20 hypotheses",
+  "new": "By the designers' assessment (`F12S/DESIGN-ROUND5.md` §2.4 and `F12S/DESIGN-ROUND4.md` Part 1; an assessment, not a result), of the 20 hypotheses of the earlier stage `Remaining11`",
+  "times": 2
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 252,
+  "old": "Lean (`F12S/conj12s/`, F12S.2–F12S.14; 140 files, ten audits): `conj12_of_remaining11 : Remaining11 → Niceness.conj12` derives Dan's statement, imported unchanged, from 20 recorded results taken as hypotheses, one of them narrowed (`c12_65o`, the ordinary part of C12.65 (b)), with 20 statements proved there; `c12_37`, `c12_58`, `c12_38`, `c12_46r` and `c12_45r` are DERIVED in Lean from six other hypotheses, which remain hypotheses; they are not proved outright; `c12_55f` (C12.55b) is not used and NOT proved; this is not a Lean proof of conjecture 12; five of the 20 hypotheses (`c12_69`, `c12_63i` (derived from `c12_67` and `c12_68`, which remain hypotheses), `c12_55s`, `c12_62`, `c12_32`) are now proved in Lean as stand-alone theorems, each audited from a rebuild from empty, and are not yet integrated into the package (F12S.15);",
+  "new": "Lean (`F12S/conj12s/`, integrated and audited, F12S.16): `conj12_of_remaining16 : Remaining16 → Niceness.conj12` derives Dan's statement, imported unchanged, from 15 recorded results taken as hypotheses; this is not a Lean proof of conjecture 12; four of the earlier hypotheses are proved in the package and one (`c12_63i`) is derived from two that remain; `c12_34` is proved in Lean as a stand-alone theorem and audited, not yet integrated (F12S.17);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 318,
+  "old": "Open around it: a Lean proof of the whole (the 20 hypotheses of the package),",
+  "new": "Open around it: a Lean proof of the whole (the 15 hypotheses of the package),",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 464,
+  "old": "it derives conjecture 12 from 20 named hypotheses and is not a Lean proof of conjecture 12)",
+  "new": "it derives conjecture 12 from 15 named hypotheses and is not a Lean proof of conjecture 12)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 87,
+  "old": "refereed once, not in Lean), so for every prime q ≥ 5.",
+  "new": "refereed once, not in Lean), so for every prime q ≥ 5; two-sided, at b = 2q, T_k/M_k = 1 + O(k²/b) for k = o(√b) only, the tail law beyond that reduced to an unproved parity statement (TL.1).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 28,
+  "old": "the assembly from 20 named hypotheses, which is not a Lean proof of conjecture 12 (item 2(u));",
+  "new": "the assembly from 15 named hypotheses (integrated and audited, F12S.16), which is not a Lean proof of conjecture 12 (item 2(u));",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 475,
+  "old": "local lemmas, and the assembly `F12S/conj12s/` (`conj12_of_remaining11`: Dan's statement\n  from 20 named hypotheses, 20 statements proved there, ten audits; not a Lean proof of conjecture 12). What remains is to\n  discharge the 20 hypotheses, items (x)–(x5). Unclaimed.",
+  "new": "local lemmas, and the assembly `F12S/conj12s/` (`conj12_of_remaining16`: Dan's statement\n  from 15 named hypotheses; integrated and audited, F12S.16, the second kernel's replay not completed; not a Lean proof of\n  conjecture 12). `c12_34` is proved as a stand-alone theorem and audited (F12S.17), not yet integrated. What remains is to\n  discharge the 15 hypotheses, items (x)–(x5). Unclaimed.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 480,
+  "old": "- **(x) The 20 remaining hypotheses of `F12S/conj12s/` (`Remaining11`).** By the designers' grouping",
+  "new": "- **(x) The 15 remaining hypotheses of `F12S/conj12s/` (`Remaining16`).** Of the 20 of `Remaining11`, `c12_69`, `c12_55s`, `c12_62`,\n  `c12_32` are proved in the package and `c12_63i` derived (F12S.16); `c12_34` is proved stand-alone, not integrated (F12S.17). By the designers' grouping",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 289,
+  "old": "admissible bases that are not prime powers (\"not as it stands\");",
+  "new": "admissible bases that are not prime powers (\"not as it stands\"; at b = 2q the weak tail law T_k/M_k = 1 + O(k²/b) is proved for\n  k = o(√b) and the tail law to depth ≈ b/5 is reduced to the parity statement (PE) of `W3/TL-2Q.md` §3.3, which is open: TL.1);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 205,
+  "old": "  bound holds at every depth for every prime q ≥ 5. The per-level form",
+  "new": "  bound holds at every depth for every prime q ≥ 5 (an upper bound; the two-sided count at b = 2q is proved only at short depth,\n  TL.1). The per-level form",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 101,
+  "old": "(iii) Lean: `F12S.conj12_of_remaining11 : Remaining11 → Niceness.conj12`\n  derives his statement from 20 named hypotheses, recorded results that Lean does not prove (three are the\n  computations of (i)).",
+  "new": "(iii) Lean: `F12S.conj12_of_remaining16 : Remaining16 → Niceness.conj12`\n  derives his statement from 15 named hypotheses, recorded results that Lean does not prove (three are the\n  computations of (i)); integrated and audited, the second kernel's replay of it not completed.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 105,
+  "old": "By our designers' assessment, 10 of the 20\n  hypotheses are written mathematics",
+  "new": "By our designers' assessment, 10 of the 20\n  hypotheses of the earlier stage `Remaining11` (five of them since proved or derived in Lean) are written mathematics",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 109,
+  "old": "- **Start.** [`Remaining11.lean`](F12S/conj12s/F12S/Remaining11.lean), structure `Remaining11` (lines 23 to 90):\n  the 20 hypotheses, each with its evidence in a comment.",
+  "new": "- **Start.** [`Remaining16.lean`](F12S/conj12s/F12S/Remaining16.lean), structure `Remaining16` (lines 22 to 70):\n  the 15 hypotheses, each with its evidence in a comment.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 113,
+  "old": "## 2. Building a nice or nearly nice root instead of searching",
+  "new": "- [P/J] **The outside paper's section-3 averaging at b = 2q (TL.1; nearest earlier item: TB.3's composite bases).** Its proof of\n  the tail law needs every frequency outside the projection to have a denominator above b^k; at b = 2q frequencies with 2-power\n  denominators survive the average (Lemma F, [P]), so the proof fails there; its conclusion is not contradicted. Its own z-average\n  cannot prove the parity statement (PE) either: the 2-adic frequencies on a dual line survive it, one scale down (§3.5, [J]).\n  `W3/TL-2Q.md` §§3.2, 3.5.\n\n## 2. Building a nice or nearly nice root instead of searching",
+  "times": 1
+ }
+]

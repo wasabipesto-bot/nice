@@ -1,0 +1,106 @@
+START 2026-12-24T00:05:31Z pid 137437 lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+R7Check69M9 exit 0 00:05:31-00:05:31 wall 0.5 s peak 469 MB
+R7Data9 exit 0 00:05:31-00:06:56 wall 84.7 s peak 2982 MB
+R7Tables9 exit 0 00:06:56-00:07:13 wall 16.5 s peak 790 MB
+R7Rows9_1 exit 0 00:07:13-00:07:17 wall 4.0 s peak 685 MB
+R7Rows9_1_n4 exit 0 00:07:17-00:07:43 wall 26.0 s peak 1984 MB
+R7Rows9_1_n56 exit 0 00:07:43-00:08:01 wall 17.9 s peak 1315 MB
+R7Rows9_2 exit 0 00:08:01-00:08:04 wall 3.5 s peak 687 MB
+R7Rows9_2_n4 exit 0 00:08:05-00:08:28 wall 23.1 s peak 2004 MB
+R7Rows9_2_n56 exit 0 00:08:28-00:08:46 wall 17.8 s peak 1458 MB
+R7Rows9_3 exit 0 00:08:46-00:08:50 wall 3.8 s peak 687 MB
+R7Rows9_3_n4 exit 0 00:08:50-00:09:21 wall 31.0 s peak 2000 MB
+R7Rows9_3_n56 exit 0 00:09:21-00:09:41 wall 20.5 s peak 1460 MB
+R7Rows9_4 exit 0 00:09:41-00:09:45 wall 3.5 s peak 685 MB
+R7Rows9_4_n4 exit 0 00:09:45-00:10:09 wall 23.9 s peak 1986 MB
+R7Rows9_4_n56 exit 0 00:10:09-00:10:26 wall 17.2 s peak 1460 MB
+R7Rows9_5 exit 0 00:10:26-00:10:30 wall 3.8 s peak 683 MB
+R7Rows9_5_n4 exit 0 00:10:30-00:10:53 wall 23.1 s peak 2000 MB
+R7Rows9_5_n56 exit 0 00:10:53-00:11:13 wall 19.9 s peak 1456 MB
+R7Tabs9A exit 0 00:11:13-00:11:53 wall 39.5 s peak 1363 MB
+R7Tabs9B exit 0 00:11:53-00:12:44 wall 50.9 s peak 1411 MB
+BATCH 00:12:44 8 modules (waiting for lock)
+R7Defs exit 0 00:15:16-00:15:23 wall 7.0 s peak 6529 MB
+R7Check69M9SoundA exit 0 00:15:23-00:15:37 wall 13.8 s peak 6573 MB
+R7Check69M9SoundB exit 0 00:15:37-00:15:57 wall 19.4 s peak 6595 MB
+R7Check69M9SoundC exit 0 00:15:57-00:16:04 wall 7.7 s peak 6530 MB
+R7Resid9 exit 0 00:16:04-00:16:11 wall 6.1 s peak 6585 MB
+R7Check69M9SoundI exit 0 00:16:11-00:16:28 wall 17.4 s peak 6583 MB
+R7Check69M9SoundT exit 0 00:16:28-00:16:34 wall 5.7 s peak 6538 MB
+R7Check69M9SoundJ exit 0 00:16:34-00:16:39 wall 5.6 s peak 6590 MB
+R7CheckLine9 exit 0 00:16:40-00:16:40 wall 0.5 s peak 465 MB
+BATCH 00:16:40 8 modules (waiting for lock)
+R7CheckLine9Sound exit 0 00:17:45-00:18:31 wall 46.0 s peak 6602 MB
+R7Lines9_0 exit 0 00:18:31-00:20:09 wall 97.4 s peak 7779 MB
+R7Lines9_1 exit 0 00:20:09-00:21:03 wall 53.9 s peak 7411 MB
+BATCH 00:21:03 8 modules (waiting for lock)
+R7Lines9 exit 0 00:21:03-00:21:08 wall 5.2 s peak 6522 MB
+R7Cover exit 0 00:21:08-00:21:14 wall 5.7 s peak 6548 MB
+R7RowM exit 0 00:21:14-00:21:59 wall 45.8 s peak 6649 MB
+R7Field69big exit 0 00:22:00-00:22:05 wall 5.7 s peak 6555 MB
+R7LineM exit 0 00:22:05-00:23:03 wall 57.9 s peak 6769 MB
+R7Assembly exit 0 00:23:03-00:23:10 wall 7.0 s peak 6529 MB
+R7Final exit 0 00:23:10-00:23:16 wall 5.6 s peak 6531 MB
+R7Ledger exit 0 00:23:16-00:23:21 wall 5.2 s peak 6547 MB
+R7Data9Eq exit 0 00:23:21-00:23:42 wall 20.9 s peak 2266 MB
+BATCH 00:23:42 8 modules (waiting for lock)
+R7Rows9Ok exit 0 00:23:42-00:23:48 wall 6.0 s peak 6629 MB
+R7M3H exit 0 00:23:48-00:23:54 wall 6.2 s peak 6628 MB
+R7M3 exit 0 00:23:54-00:24:00 wall 5.9 s peak 6642 MB
+R7Link exit 0 00:24:00-00:24:06 wall 5.8 s peak 6583 MB
+R7CheckM3H exit 0 00:24:06-00:24:12 wall 5.7 s peak 6677 MB
+R7AxiomsB exit 0 00:24:12-00:24:18 wall 5.9 s peak 6517 MB
+R7CheckAssembly exit 0 00:24:18-00:24:23 wall 5.2 s peak 6502 MB
+R7CheckRowM exit 0 00:24:23-00:24:28 wall 5.2 s peak 6523 MB
+BATCH 00:24:28 8 modules (waiting for lock)
+R7CheckLineM exit 0 00:24:28-00:24:34 wall 5.9 s peak 6527 MB
+R7CheckField69big exit 0 00:24:34-00:24:40 wall 5.4 s peak 6526 MB
+R7CheckFinal exit 0 00:24:40-00:24:45 wall 5.4 s peak 6529 MB
+R7CheckLedger exit 0 00:24:45-00:24:51 wall 5.8 s peak 6535 MB
+R7CheckRows9 exit 0 00:24:51-00:24:57 wall 5.9 s peak 6547 MB
+R7IntH exit 0 00:24:57-00:25:04 wall 6.7 s peak 6694 MB
+R7IntM3 exit 0 00:25:04-00:25:10 wall 6.0 s peak 6705 MB
+R6Remaining12 exit 0 00:25:10-00:25:16 wall 6.3 s peak 6586 MB
+BATCH 00:25:16 3 modules (waiting for lock)
+R7Remaining13 exit 0 00:25:16-00:25:22 wall 5.2 s peak 6600 MB
+R7CheckRemaining13 exit 0 00:25:22-00:25:27 wall 5.1 s peak 6585 MB
+Audit12 exit 0 00:25:27-00:25:32 wall 5.6 s peak 6702 MB
+ai_R7Check69M9 exit 0 00:25:32-00:25:33 wall 0.4 s peak 459 MB
+ai_R7Tabs9A exit 0 00:25:33-00:26:10 wall 36.6 s peak 1363 MB
+ai_R7Tabs9B exit 0 00:26:10-00:26:57 wall 47.7 s peak 1411 MB
+BATCH 00:26:57 2 modules (waiting for lock)
+ai_R7Defs exit 0 00:26:57-00:27:04 wall 6.6 s peak 6517 MB
+ai_R7Resid9 exit 0 00:27:04-00:27:11 wall 6.7 s peak 6577 MB
+ai_R7CheckLine9 exit 0 00:27:11-00:27:11 wall 0.5 s peak 455 MB
+BATCH 00:27:11 8 modules (waiting for lock)
+ai_R7Lines9 exit 0 00:27:11-00:27:17 wall 5.9 s peak 6514 MB
+ai_R7Cover exit 0 00:27:17-00:27:24 wall 6.5 s peak 6533 MB
+ai_R7RowM exit 0 00:27:24-00:28:09 wall 45.6 s peak 6646 MB
+ai_R7Field69big exit 0 00:28:09-00:28:15 wall 5.2 s peak 6548 MB
+ai_R7LineM exit 0 00:28:15-00:29:06 wall 51.7 s peak 6771 MB
+ai_R7Assembly exit 0 00:29:06-00:29:14 wall 7.5 s peak 6522 MB
+ai_R7Final exit 0 00:29:14-00:29:19 wall 5.2 s peak 6521 MB
+ai_R7Ledger exit 0 00:29:19-00:29:25 wall 5.9 s peak 6537 MB
+ai_R7Data9Eq exit 0 00:29:25-00:29:46 wall 20.8 s peak 2268 MB
+BATCH 00:29:46 8 modules (waiting for lock)
+ai_R7Rows9Ok exit 0 00:29:46-00:29:52 wall 5.7 s peak 6615 MB
+ai_R7M3H exit 0 00:29:52-00:29:57 wall 5.2 s peak 6620 MB
+ai_R7M3 exit 0 00:29:57-00:30:03 wall 5.8 s peak 6634 MB
+ai_R7Link exit 0 00:30:03-00:30:09 wall 5.6 s peak 6575 MB
+ai_R7AxiomsB exit 0 00:30:09-00:30:14 wall 5.7 s peak 6509 MB
+ai_R7IntH exit 0 00:30:14-00:30:20 wall 5.4 s peak 6684 MB
+ai_R7IntM3 exit 0 00:30:20-00:30:26 wall 6.0 s peak 6699 MB
+ai_R7Remaining13 exit 0 00:30:26-00:30:32 wall 6.2 s peak 6589 MB
+BATCH 00:30:32 8 modules (waiting for lock)
+ai_Audit12 exit 0 00:30:32-00:30:38 wall 6.0 s peak 6694 MB
+ai_R7Check69M9SoundA exit 0 00:30:38-00:30:52 wall 13.8 s peak 6571 MB
+ai_R7Check69M9SoundB exit 0 00:30:52-00:31:09 wall 16.9 s peak 6607 MB
+ai_R7Check69M9SoundC exit 0 00:31:09-00:31:16 wall 7.1 s peak 6525 MB
+ai_R7Check69M9SoundI exit 0 00:31:16-00:31:34 wall 18.1 s peak 6573 MB
+ai_R7Check69M9SoundT exit 0 00:31:34-00:31:40 wall 5.2 s peak 6531 MB
+ai_R7Check69M9SoundJ exit 0 00:31:40-00:31:46 wall 6.3 s peak 6582 MB
+ai_R7CheckLine9Sound exit 0 00:31:46-00:32:32 wall 45.9 s peak 6600 MB
+--- forbidden-construct grep over src/ (round 7 + drafts + Audit12) and ref6/ (round-6 sources of the taken-over oleans)
+grep hits: 12 (grep.txt)
+axiom lines: 115 (axioms.txt)
+END 2026-12-24T00:32:32Z status 0

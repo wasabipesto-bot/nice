@@ -2,8 +2,33 @@
 
 ## State and next step
 
-(07:25 UTC) L2 DONE (06:48), L18 DONE (06:57), L13 DONE (07:07), L15 DONE (07:24). Working on L14 (O2, case I);
-then L15b (`R11OddEnds`, needs O2). Nothing of mine runs on eventeo.
+(08:10 UTC) ALL SIX LEGS DONE: L2 (06:48), L18 (06:57), L13 (07:07), L15 (07:24), L14 (08:09), L15b (08:09).
+**`R11OddEnds` (`odd_ends8`) is compiled in eventeo's shared build directory (08:09:10 UTC)**: builder 2's L20, L25
+may import it. Source hashes on ivory and eventeo agree (`b1/sha-ivory.txt`). No `sorry`, no forbidden word.
+Nothing of mine runs on eventeo or ivory. No deviation from the design; no primed statement.
+Rule slip: one compile (`R11O2d`, 08:03 UTC) was run with the tool's background mode, whose output file the
+harness writes under `/tmp` on ivory (a few lines of compile output).
+
+## L15b (`odd_ends8`, module `R11OddEnds`): DONE
+
+- `R11OddEnds.lean` (26 lines; imports `R11O1Class`, `R11O2CaseI`, `R11O3CaseII`); statement and proof are
+  lines 38–46 of `sketch/round11/R11Eight.lean` verbatim (checked by `diff`). Compiled 08:09:05–08:09:10 UTC,
+  exit 0, 4.8 s. `R11CheckL15b`: exit 0 (08:09:39, 4.7 s); axioms `[propext, Classical.choice, Quot.sound]`.
+
+## L14 (O2 `odd_caseI8`, modules `R11O2a`–`R11O2d`, `R11O2CaseI`): DONE
+
+- `R11O2a` 562 lines (exit 0, 07:41:19, 43.0 s), `R11O2b` 380 (07:47:30, 15.3 s), `R11O2c` 268 (08:03:22, 7.0 s),
+  `R11O2d` 111 (08:06:06, 13.3 s), `R11O2CaseI` 298 (08:07:54, 44.8 s, 6,708 MB). `R11CheckL14`: exit 0
+  (08:08:56, 4.8 s); axioms `[propext, Classical.choice, Quot.sound]`.
+- Route = EB §1.2 with the text's table, exact rationals (`r11-work/b1/rows.py` recomputes it): `|U(jP)|` for
+  inactive `j` `≤ 10⁻⁷` (`l14_U_inact`); for active `j` by the Gauss expansion (round 10's `x3_U_le`)
+  `≤ c_r(min(1, (68.1q/(j|τ|))²) + 10⁻⁹)` (`l14_U_act`); EB's rows `(q, t, J, V₁ + 1)` = `(1, ≤69, 6, 100)`,
+  `(1, 71–175, 4, 35)`, `(3, ≤107, 4, 53)`, `(3, 109–173, 4, 22)`, `(5, ≤147, 4, 30)`, `(7, ≤157, 4, 21)`, with
+  `C ≤ 3.13, .54, .91, .177, .429, .228` (`R11O2d`, norm_num); above the rows and for `q ≥ 9`, `C < .142` and
+  the median weights close (`.357 + .142 < .5`). Separation mod 8 (`l14_mod8`: `q²ν³ = i³τ²`, `|i| ≤ 7` gives
+  `ν ≡ i`). Tails of `c` with `|c(u)| ≤ .18/|u|³` for `|u| ≥ 3` (round 10 had `≥ 7/2`). Median subcase
+  `|s|ₘ < 100`: `|Q(jP)| ≤ 1/1000` for `j ≢ 0 (mod 8)` (`l14_Q_small`). Unscaled mass `1.13`, dilated `1.14`
+  (round 10's `o2_unscaled`, `o2_hL`), both below the text's `1.16`/`1.17`.
 
 ## L15 (O3 `odd_caseII8`, modules `R11O3a`, `R11O3CaseII`): DONE
 

@@ -6,10 +6,11 @@ from named hypotheses; it is not a Lean proof of conjecture 12, and nothing belo
 
 ## State and next step
 
-(Written 2026-12-24 06:17 UTC.) **Phase 1 finished. Verdict: build after these repairs (D1 to D3).** No frozen statement is false,
-stronger than its text, or weaker than its consumer. D1 is an import cycle in the leg table (`odd_ends8`); D2
-and D3 are wording of the builders' brief. Next step (the director's): apply the three repairs, then issue the
-brief. Phase 2 (after the build) as for round 10. Nothing of mine runs on ivory or on eventeo.
+(Written 2026-12-24 09:07 UTC.) **Phase 2 finished. Verdict: VERIFIED WITH RESERVATIONS** (the reservations are scope limits and
+one inaccuracy in the builders' list of raised limits; no defect in the theorem). Phase 1's verdict stands (its
+repairs D1 to D3 were applied by Amendment 1). Next step (the director's): integration leg L27, after the
+integration audit now running. Nothing of mine runs on ivory or on eventeo; my hold file is removed; my tree
+`~/research/f12s-r11-audit/` stays (77 MB, the 461 MB export deleted).
 
 # Phase 1: the design
 
@@ -295,3 +296,156 @@ double precision at `P = 2·10⁶`. All agree with design Part 3.3:
 - Nothing was written under `/tmp`. Nothing was compiled.
 - On eventeo: one `sha256sum`/`ls` over ssh.
 - Nothing of mine runs. Nothing was pushed, posted or sent.
+
+# Phase 2: my own rebuild from empty and the reading of what was built (08:33–09:07 UTC, 2026-12-24)
+
+**Verdict: VERIFIED WITH RESERVATIONS.** `F12S.R11.c12_34_R11 : Field34` is a theorem with no hypothesis whose
+type is the constant `Field34`, whose body is Expr-equal (alpha and strict) to the type of the package's field
+`Remaining11.c12_34`, with axioms exactly `[propext, Classical.choice, Quot.sound]`, from my rebuild from empty,
+and a second kernel (nanoda) accepted its closure. Reservations:
+- **R1.** The builders' report of raised limits is incomplete: `maxHeartbeats` is raised in SIX places, not three
+  (also `R11O2CaseI` 4,000,000, `R11O3CaseII` 1,600,000, `R11O1Class` 800,000), and `maxRecDepth 100000` is set at
+  file scope in `R11E1Ineq`, `R11E2Rel`, `R11M3Mid`. All are resource limits; none weakens checking.
+- **R2.** As in round 10: faithfulness of the proof bodies to the text is sampled, not read line by line; the
+  earlier rounds' compiled modules are taken from their audited from-empty trees, not rebuilt.
+- **R3.** Several legs take routes or constants other than the text's (§4 below). Each is inside a proof whose
+  statement is frozen and kernel-checked, so none changes what is proved; they belong in the integration notes
+  beside the README sentence "proved in Lean from its written proof".
+
+Evidence: `F12S/audit16-work/p2/` (`ivory-src.sha256`, `order.txt`, `batch.sh`, `run.log`, `txtcmp.py`/`.out`,
+`stmtend.py`, `gen_aud11.py`, `AuditR11.lean`/`.log`, `R11F2Final.log`, `R11CheckM3.log`, `cmp.sh`,
+`export.log`, `nanoda.log`, `r11.nanoda.json`, `r8audit-sources.sha256`).
+
+## 1. The rebuild from empty
+- **Tree.** eventeo `~/research/f12s-r11-audit/`, created 08:36 UTC with empty `src/`, `build/`, `logs/`; toolchain
+  `leanprover/lean4:v4.36.0` (round 10's `lean-toolchain`); hold file `~/research/keep-up.r11-audit` from 08:36 to
+  09:06 UTC. Nothing written in `f12s-r6`, `f12s-int11-audit` or any other tree.
+- **Sources.** The 64 `R11*.lean` of ivory `F12S/r11-work/src/` (35 proof modules, 29 check modules), hashed on
+  ivory (`ivory-src.sha256`), copied; `sha256sum -c` on eventeo 64 OK before; `batch.sh` checked each file's hash
+  again immediately before compiling it; after the build 64 OK on eventeo and 64 OK on ivory. The shared
+  `~/research/f12s-r6/src/R11*` (the builders') has the same 64 hashes. `R11Defs.lean` is byte-identical to the
+  sketch (`4063bf93…`). My `AuditR11.lean` was hashed separately (`audit-src.sha256`).
+- **Earlier rounds, taken not rebuilt.** `LEAN_PATH` = the round-8 auditor's `leanpath.txt` (Mathlib, Dan's package;
+  the same eleven entries as the builders' `f12s-r6/leanpath.txt`), then `~/research/f12s-r8-audit/build` (its
+  `DONE`: `status 0`, 197 modules from empty), then `~/research/f12s-r10-audit/build` (round 10's phase-2 tree, 36
+  modules from empty), then my `build/`. Source equality: the 53 R10 sources of the round-10 audit tree equal
+  `f12s-r6/src` (53 SAME); the round-8 audit's 197-line `sources.sha256` against ivory `F12S/conj12s/`: 196 equal,
+  0 different, 1 absent (its own `AuditM3`); against `f12s-r6/src`: 75 equal, 0 different.
+- **No foreign round-11 file.** No `R11*` file exists in any `LEAN_PATH` directory other than my `build/` (`find`
+  over all of them: none), so every `import R11…` resolved to my own olean.
+- **Compiles.** Six lock acquisitions (`flock -w 240 ~/research/pr-lean.lock`, no module started after 150 s of
+  holding, and none when available memory was below 8,000 MB), 08:37:15 to 08:52:29 UTC, in topological order:
+  35 proof modules, my `AuditR11`, then all 29 check modules: **65 compiles, every one exit 0**, 4.3–41.6 s each
+  (767.5 s in total), peak 6,525–7,214 MB. Load and available memory read before each batch: 0.44/15,015 MB,
+  1.31/14,993, 1.65/15,005, 1.33/15,011, 1.51/14,647, 1.29/14,217. No log contains "error"; the only log with
+  "declaration uses `sorry`" is `AuditR11` (its 28 restated sketch statements, deliberately `sorry` in
+  `F12S.R11.Aud`, used only for comparison). Warnings are linter and deprecation warnings only.
+
+## 2. Axioms and forbidden constructs
+- `#print axioms` (in my `AuditR11`): `c12_34_R11`, `pair_final`, `odd_ends8`, every one of the 26 frozen leg
+  theorems, and the two first actions `l8_majorant`, `l23_row22`: each exactly `[propext, Classical.choice,
+  Quot.sound]`.
+- Grep of the 64 sources for `sorry`, `admit`, `axiom`, `native_decide`, `ofReduceBool`, `trustCompiler`,
+  `unsafe`, `implemented_by`, `extern`, `csimp`, `opaque`, `decreasing_by`: one hit, a comment in `R11Defs`.
+- Other metaprogramming: one `instance` (`Decidable (l14_act q n)` by `unfold; infer_instance`, `R11O2c` l. 240)
+  and one tactic `macro` (`l14_num` = `simp only [sum_range_succ…]; norm_num […]`, `R11O2d` l. 32): both harmless.
+- `set_option`: see R1 (six `maxHeartbeats … in`, each scoped to one declaration; three file-scope
+  `maxRecDepth 100000`; three `linter.unusedVariables false`). Resource and linter options only.
+
+## 3. The statements as compiled
+- **My textual comparison** (`txtcmp.py`, my own; the statement is the text from `theorem NAME` to the `:=` that
+  opens the proof, skipping the `:=` of `let`s; comments removed, whitespace normalised): all 28 sketch theorems
+  of `R11Layer`/`R11Eight` (the 26 frozen, `odd_ends8`, `c12_34_R11`) IDENTICAL, each defined in exactly one
+  round-11 module, no theorem name defined twice. (A first version cut the four statements with `let` at their
+  first `:=`; corrected before use, then rerun.)
+- **My Expr comparison** (`AuditR11.lean`, generated by my `gen_aud11.py`, importing `F12S.Remaining11` and
+  `R11F2Final`): each of the 28 restated verbatim with the sketch's `open` line in `F12S.R11.Aud`; for each, the
+  compiled `F12S.R11.<name>` type against the restatement: **alpha-equal true, strictly equal (`Expr.equal`,
+  binder names and binder info included) true, universe parameters equal, for all 28.** No primed statement exists.
+- **The field.** `c12_34_R11`'s type is the constant `Field34` (true); the type of `Remaining11.c12_34` is
+  `∀ R : Remaining11, body` with `body` closed, alpha-equal and strictly equal to `Field34`'s value (true);
+  `example (R : Remaining11) : Field34 := R.c12_34` and `example : ∀ P, P.Prime → 2000000 ≤ P → NoTwoRun (8 * P +
+  1) := c12_34_R11` elaborate. So the theorem is the field the package assumes, not a weaker neighbour.
+  (`Remaining16`, the package after INT11, has the same field text, `c12_34 : ∀ P, P.Prime → 2000000 ≤ P →
+  NoTwoRun (8 * P + 1)`; I compared against `Remaining11` as the design fixes it.)
+
+## 4. The deviations the builders report
+Every item is inside a proof whose statement is Expr-identical to the frozen one and whose axioms are clean; so
+none changes what is proved. The judgement below is about the route (what the README may say), not soundness.
+
+| builder | deviation | judgement |
+|---|---|---|
+| 1 | O3 in one chain through round 10's `o3_num_final` (called with `T := 100000`, the inactive cost `31·64/T²` fed as `15·16/10¹⁰`); the text's "cost < .196" never used | harmless; it is phase 1's N1, done as asked |
+| 1 | L14 tools: a Gauss-expansion bound on `|U(jP)|` (round 10's `x3_U_le`), a mod-8 separation lemma, `|c(u)| ≤ .18/|u|³` for `|u| ≥ 3` (round 10: `7/2`), the `|s| < 100` subcase ported to `m = 8P` | harmless; each is a proved lemma inside `R11O2*`; the text's table and constants are kept (`C ≤ 3.13, .54, .91, .177, .429, .228`, sums 1.13/1.14 below the text's 1.16/1.17) |
+| 2 | imports differ from the leg table at L1 (`R10Z1Lem5` only), L16 (`R10E1Class`), L17 (`R11W1Tab`, `R10X4Sq`) | harmless; all are round-10 modules of the audited tree, acyclic |
+| 2 | L24: target windows `P/20` wide and the cube index `k = k₀ + 2n` (C3's) instead of `k = η(j + 4i)` | harmless; a change of constants and parametrisation in C5's sweep, same argument; a route note |
+| 3 | L21 imports `R11E1Ineq` (for `l16_fold`, round 10's `e1_*`, `median_mass`) | harmless; no cycle (E1 does not import M3) |
+| 3 | L3 imports `R10X1Cert` and reuses `cert1`'s proof with two substitutions | harmless; Y1 is checked as frozen |
+| 3 | L22 ports `lift_pair`; the text's "−5α numerator" step is replaced by `l22_same` (parity, both σ, both `Q ∈ {2, 6}`) with D-1; `maxHeartbeats 1000000` | harmless; phase 1 already noted that the parity argument covers σ = −1 there (for `|α| ∈ {5, 7, 5/3, 7/3}` both ends have the same `Q ∈ {2, 6}`) |
+| 4 | `l23_row22` is the builder's own Lean form of A.2 (no frozen statement); not used by `count_hit` | harmless; it was a first-action gate, not part of the chain; its axioms are clean |
+| 4 | `count_hit` proves the arc room in integer form (ceilings of `δ±/4P`), the analytic closure is `l23_core` (ratio 1.0216) | harmless; `R11C4Hit` l. 188 calls `l23_core`; `R11C4b` uses `count2P`, `overlap9`, `arc_hit` |
+| 4 | `maxHeartbeats` on `l23_main`, `count_hit`; extra modules `R11C4b`, `R11CheckFA4`; imports `R10X6LemR`, `R10E4Dig`, `R10E4Mass` | harmless; audited round-10 modules |
+| 4 | `l8_envelope` from the contributor's `envelope`; `l11_hit`'s phase identity follows the contributor's `phase` | harmless (next paragraph) |
+
+**The contributor's lemmas are compiled here from source.** No round-11 module imports anything from
+`contrib/` or `Pair.lean`: the import list (§5) contains only `R11*`, `R10*`, `R8S*`, `F12S.Next.C0`, `R10Defs`/
+`R8SDefs` and one Mathlib file. `l22_lift_zero`, `l22_lift_pair` (in `R11A1Alg`), `l8_envelope` (in `R11C1Mass`)
+and the phase step of `l11_hit` (in `R11C3Arc`, by `linear_combination`) are proved inside these modules and were
+rebuilt by me.
+
+## 5. What the theorem rests on from earlier rounds
+Direct imports outside round 11 (by `grep ^import`): `R10Defs`, `R10X1Cert`, `R10X3Gauss`, `R10X4Sq`,
+`R10X6LemR`, `R10Z1Lem5`, `R10E1Class`, `R10E2Odd`, `R10E4Dig`, `R10E4Mass`, `R10O1Class`, `R10O2CaseI`,
+`R10O3Num`, `R10O3Fin`, `R10O3Ends`; `R8SDefs`, `R8SMiddle`, `R8SFinal`; `F12S.Next.C0`; Mathlib's
+`Analysis.SpecialFunctions.Trigonometric.Bounds`.
+- The fifteen R10 modules and their R10 closure: covered by `r10-work/AUDIT-R10.md`, phase 2 (its from-empty tree
+  is the one I used, its sources equal the builders').
+- `R8SDefs`, `R8SMiddle`, `R8SFinal`, `F12S.Next.C0`, `F12S.Remaining11`, Lumen and the rest of the package below
+  them: covered by `r8-work/AUDIT-R8.md`, phase 2 (from-empty tree, 197 modules, sources equal, §1). Through
+  round 10 the closure also holds `R6Base` (round 8's tree).
+- Mathlib and Dan's `NicenessConjectures`: the pinned builds on `leanpath.txt`, not audited here (as in every
+  round); Lean's kernel is trusted, and see §6.
+
+## 6. A second kernel
+Round 10's phase 2 did not run one. It fitted beside the integration audit's build (available memory 13.8 GB),
+so I ran it with the program's tools (`TOOLS/CMP`; lean4export at `cd26dd8c`, nanoda_lib 0.4.33 at `7aa17cf6`,
+as recorded in eventeo `~/research/cmp/TOOLS.txt`) and my own driver `cmp.sh`:
+- export of the closure of `c12_34_R11` and `pair_final` from my `R11F2Final`, under the lock, at nice 10:
+  09:04:27–09:05:17 UTC, exit 0, 49.2 s, peak 6,823 MiB, 461 MB, 8,703,367 lines (sha256 `9c79e367…`);
+- nanoda, 2 threads, nice 19, permitted axioms exactly the three (any other a hard error), Nat/String extensions on:
+  09:05:22–09:06:31 UTC, exit 0, 69.4 s, peak 709 MiB: **"Checked 54282 declarations with no errors"**; it prints
+  `theorem F12S.R11.c12_34_R11 : F12S.R11.Field34`, `Field34 := ∀ P, Nat.Prime P → 2000000 ≤ P → F12S.NoTwoRun (8 *
+  P + 1)` and exactly the axioms `propext`, `Classical.choice`, `Quot.sound`.
+The export file was deleted afterwards (its hash is kept above); the logs are in `audit16-work/p2/`.
+
+## 7. Wording, and what an integration would give
+- The round's notes, sources, design and brief never call this a Lean proof of conjecture 12; every mention
+  denies it (`DESIGN-ROUND11.md` l. 3–4, 552; `BRIEF-LEG11.md` l. 14; `NOTES-2.md` l. 14). No model name in the
+  sources or notes.
+- The package now (after INT11, whose audit is pending) is `conj12_of_remaining16` with **15 hypotheses**
+  (`F12S/conj12s/README.md` l. 3). Integrating `c12_34 := c12_34_R11` (leg L27, not done, not part of this audit)
+  would leave **14**. It stays a Lean check of the assembly of conjecture 12 from 14 recorded results, not a Lean
+  proof of conjecture 12. README wording after integration, as the design fixes it: "proved in Lean from its
+  written proof (eight-bridge, with cofactor-eight §§1, 3.4, 4.3, eight-24 §§1–2, XII5 Lemmas 1–8, XII8 Lemmas
+  1–4, XII14 Lemma W, XII2 Lemma 5)", with R3's route notes.
+
+## 8. Not covered
+- Line-by-line reading of the proof bodies (kernel-checked twice; routes sampled by the call sites named in §4:
+  `cert1`, `median_mass`, `lemma8` in O1; `tri_mass` in C1; `count2P`, `overlap9`, `arc_hit` in C4b; `l23_core`
+  in C4; `o3_num_final` in O3; `l22_same` in A1).
+- Rebuilding rounds 8 and 10 (taken from their audited trees with equal sources), Mathlib, Dan's package.
+- The builders' own check scripts (`cmpstmt.py`, `mkcheck.py`): not used; my comparisons replace them.
+- Elaboration with `autoImplicit=false` (the 28 statements are strictly Expr-equal to the sketch, so no
+  auto-bound implicit can enter them).
+
+## 9. Rule log (phase 2)
+- **One slip.** A call meant to run the export (08:53 UTC) began with a stray `cat > /dev/null`, which waited on
+  standard input; the harness moved the call to the background after 600 s and wrote its (one-line) output file
+  under `/tmp` on ivory. Nothing ran on eventeo (checked once, 09:04 UTC: no `cmp/` directory); I stopped the task
+  and reran the export correctly.
+- Short scripts on ivory (`txtcmp.py`, `gen_aud11.py`, `order.py`, under a second each) ran at nice 19 with the
+  memory cap and the load read first, except two inline helpers that edited my scripts and summed `run.log` (well
+  under a second, no wrapper).
+- On eventeo: compiles only in my tree, only under the lock, one at a time, in the foreground, each call under
+  ten minutes; nothing touched in `f12s-int11-audit`, `f12s-r6` or `cmp/out`. Hold file removed at 09:06 UTC.
+  Nothing of mine runs on eventeo or ivory.

@@ -7,8 +7,10 @@ Conjecture_3.md` l. 127–183), steps numbered as in `Z3/REFEREE-P2.md` §2.1.*
 
 ## State and next step
 
-(Written 07:16:01 UTC 2026-12-24, `date -u` in the call that confirmed nothing runs.) **Complete.** Nothing of mine
-runs anywhere. One M4 run: `run1.sh` in `~/claude/w3-tl2q-ref/`, PID 8837, started 07:12:25 UTC (`date -u` in the
+(Second round written 08:00:47 UTC 2026-12-24, `date -u` in the call that appended §12–§13.) **Complete, both
+rounds.** §12 confirms the repairs of D1–D12 (all repaired; one new minor wording defect N1 in §0), §13 is the final
+verdict table. Second round computed only `spot2.py` on ivory (about a second). First round (07:16:01 UTC): nothing
+of mine runs anywhere. One M4 run: `run1.sh` in `~/claude/w3-tl2q-ref/`, PID 8837, started 07:12:25 UTC (`date -u` in the
 same call; busy count 1 read in the call before), finished before 07:14:22 UTC (`run1.done`); `ps -p 8837` empty at
 07:16:01 UTC. eventeo not used. Outputs copied to `W3/tl2q-ref/`.
 
@@ -270,3 +272,81 @@ inside `~/claude/w3-tl2q-ref/`), finished by 07:14:22 UTC; read once after it ha
 **Slips:** (i) three short Python calls on ivory (`steps.py`, `rec26.py`, and the `rana.py` call for b = 22, 26, 34)
 were not preceded by a load reading in the same or the previous call; (ii) one sub-second `python3 -I -c` arithmetic check
 (three fractions) ran on ivory without `nice`/`ionice`/`ulimit`/`timeout`. Nothing of mine runs.
+
+## 12. Confirmation of the repairs (second round)
+
+*Written after reading the whole revised `W3/TL-2Q.md` (571 lines; its State dated 07:57 UTC). Evidence:
+`W3/tl2q-ref/spot2.py`, output `spot2_out.txt` (ivory, about a second, load 0.00 read in the same call; run finished
+before 08:00:03 UTC, `date -u` in that call).*
+
+| defect | status | where checked |
+|---|---|---|
+| D1 partial products | **repaired**: full telescoped formula a₀ = a_N∏(1 + η_i) + Σ_i E_{d_i}∏_{l<i}(1 + η_l), hypothesis (H) stated where the error is bounded; the Σ_{d′>T} b^(−d′/300) ≤ 2b^(−T/300) step needs b^(1/300) ≥ 1.5 (ln b ≥ 122), covered by b ≥ b₀ | §3.3 "Telescoping" |
+| D2 "equivalent" | **repaired** in §3.3; the three arrows are correct (below). **New minor defect N1**: §0 (l. 69) writes the first arrow as "η = O(1/b)", §3.3 correctly as O(1/b + b^(−T/300)); with T fixed (T ≥ 12) b^(−T/300) is not O(1/b). Repair: copy the §3.3 form into §0, or say "for T ≥ 300" | §0, §3.3 "What is proved about the chain" |
+| D3 Lemma F paragraph | **repaired**: chain arithmetic [P], mass [J], data clause gone, S3's conclusion "not contradicted"; §0 bullet 5 matches. The factor "4^d·2^(−d/48)/2" is a correct (generous) lower bound | §3.2, §0 |
+| D4 Lemma Z | **repaired**: §3.6 is my lemma, stated and proved correctly (I re-read every step: slopes, the three gcd means < 4, < 4, < 6, position 0, union bound, both ends); attribution correct; scope sentence correct (weak tail law 1 + O(k²/b), i.e. 1 + o(1) for k = o(√b), the fixed depth; not the range k ≈ b/5, not the constant (b − 4)/(b − 1), nothing about (PE)). Its check "largest pair probability exactly 4/b" agrees with my own enumeration at (10, 3), (14, 3), (22, 2): 4/b at the pair of the two digits 0 [C, `spot2.py`] | §3.6, §0 bullet 4 |
+| D5 step count | **repaired**: N ≤ 24·ln d + 13, proof checked [P] (⌊⌊d/6⌋/2⌋ ≥ (d − 11)/12 ≥ d/24 for d ≥ 24; 1/ln(24/23) = 23.5; below 24 at most 11–12 unit steps since T ≥ 12); also by enumeration, 0 excess for every 12 ≤ T < 60, d ≤ 20,000 [C] | §3.3 "The chains" |
+| D6 sign observation | **repaired**, and confirmed on the extended table: no q ≡ 1 (mod 4) base with ε_b < 0 from b = 26 on; among q ≡ 3 from b = 86 on only b = 134 positive [C, from the raw count files] | §1.2 |
+| D7 rounding | **repaired** (−0.0024; 0.9180) | §1.4, §1.2 |
+| D8 Lemma F clause | **repaired**: the new comparison ((b/2)^(k/2) > 2√12 = 6.93: k ≥ 2 at b ≥ 14, k ≥ 3 at b = 10) is right [P]; the old "not ≤ b^(−k/2)" clause is gone | §3.2 |
+| D9 heuristic label | **repaired** ([J, a heuristic …]) | §3.4 (b) |
+| D10 "only" | **repaired** | §2 |
+| D11 constants | **repaired** (2·2^((k+1)/2)·b^(−(k+1)/2); 3·10³ for d ≥ 42, 10⁴ near d = 17) | Cor. R |
+| D12 landing pairs | **repaired** ((T, d_{N−1} − T) in "The chains" and in the (PE) list) | §3.3 |
+| r₀ invertible | **repaired** (r₀ ≢ 0, 1 mod q stated, with the reason) | §3.1 |
+| other wording (§0 flatness, conjecture [J], "do not support", Theorem R label) | **repaired** | §0, §2, §3.3 |
+
+**The three arrows** (T fixed, b ≥ b₀; checked [P given L]):
+1. *Form (a) ⇒ η = O(1/b + b^(−T/300)) on every pair.* From a_i = a_{i+1}(1 + η_i) + E_{d_i} with a_i, a_{i+1} = 1 + O(1/b)
+   (bounded away from 0) and |E_{d_i}| ≤ b^(−d_i/300) ≤ b^(−T/300): 1 + η_i = (a_i − E_{d_i})/a_{i+1} = 1 + O(1/b + b^(−T/300)).
+   Correct, on every pair met by the chains (form (a) holds at every depth ≤ q; the landing step uses Theorem R with
+   enlarged k, also covered). 
+2. *⇒ (PE).* With T fixed, 1/b and b^(−T/300) are o(1/log b). Correct.
+3. *(PE) ⇒ weak tail law.* (PE) gives every factor 1 + o(1/log b) uniformly, N ≤ 24 ln d + 13 = O(log b) factors, so
+   all partial products are 1 + o(1): (H) with K = 1 + o(1) and ∏(1 + η) = 1 + o(1); Lemma Z gives
+   T_T/M_T = 1 + O(T²/b); the error is ≤ 2K·b^(−T/300). Hence T_d/M_d = 1 + o(1) uniformly in T < d ≤ q (and for
+   d ≤ T by Lemma Z). Correct.
+The "not proved" list (no reverse arrows; (PE) ⇒ form (a) needs Σ|η| = O(1/b) and T ≥ 300) is accurate.
+
+**New data, spot-checked [C, arithmetic only on the author's raw counts, not recounted].** From `W3/tl2q/tl_*.txt`,
+`big_*.txt` and `W3/pt2-ref/d4_*.txt` I recomputed c_b, θ_b, ε_b·b, max_k b·|T_k/M_k − (b − 4)/(b − 1)| and T_1P_K/M_K
+for all 44 bases: every printed value of the revised §1.2 (deepest-k ratio, θ, ε·b, last column; b = 34 to 8.57,
+b = 58 to 1.82) agrees to its printed digits. Ranges: θ_b ∈ [2.58, 3.84] from b = 22 on (3.84 at b = 22 full depth,
+2.58 at b = 26 full depth), ∈ [2.59, 3.29] for 26 ≤ b ≤ 1006 at the truncated depths: correct; maximal deviation 0.555
+(b = 26) for 26 ≤ b ≤ 1006, 0.272 for 86 ≤ b ≤ 1006, 0.178 for 274 ≤ b ≤ 1006, 0.735 from b = 14 on: the stated 0.56,
+0.28, 0.18, 0.74 are correct. Base counts: depth ≥ 4 at 31 bases from b = 22 to 298 (29 besides the two full trees,
+as §0 says), depth 3 at the ten bases 398–1006; the range 202–298 holds ten bases (q = 101, …, 149), not eleven
+(only the coordinator's message said eleven; the report says nothing else). My own counter recounted, of the new data,
+only b = 34 to depth 5 (T_5 = 9,662,240, equal to `tl_34_8.txt`); b = 34 depths 6–8, b = 58 and all bases ≥ 134 are
+not recounted.
+
+**New defects introduced by the changes:** N1 only (above). None in the mathematics.
+
+## 13. Final verdict table (report as it now stands)
+
+| statement (label in the report) | verdict |
+|---|---|
+| §1 data tables [C] | correct where recounted (b = 10, 14, 22 full; 26 to depth 6; 34 to depth 5; §1.3 b = 22, 26 j ≤ 4; §1.4 η_{j,1} at 22, 26, 34); the rest spot-checked as arithmetic on the author's counts; η_{j,2}, ρ not checked |
+| §1.2 sign observation [C] | correct as an observation on the table |
+| Conjecture TL2Q [J], observed constants [C] | labels right; constants correct |
+| T_1 = b − 4 [P] | correct |
+| product-bound factor [P formula, C numbers] | correct |
+| Proposition A [P] | correct as stated |
+| Corollary A [P] | correct as stated |
+| Lemma F [P] | correct as stated |
+| "What follows from Lemma F" [P chain, J mass] | correct, labels right |
+| Theorem R [P given L] | correct as stated |
+| Corollary R, first display and (H)-telescoping [P given L] | correct as stated |
+| step count N ≤ 24 ln d + 13 [P] | correct |
+| the chain of three arrows [P given L, Lemma Z] | correct as stated in §3.3; §0's copy has N1 |
+| (PE) list and statement | correct; stated as unproved |
+| line structure, Par identity [P] | correct |
+| twin recursion (i)–(iii) [P], consequences (a), (b) [P] | correct as stated; hierarchy paragraph [J] |
+| §3.5 [P line, J conclusion] | correct / fair |
+| Lemma Z [P] | correct as stated |
+| §4 | not refereed |
+
+**What the report proves, in one line:** exact one-step and twin identities for the tree at b = 2q, the
+reduction (given S3's total-variation estimate, [L]) of the tail law at b = 2q to the parity-equidistribution
+condition (PE) — form (a) ⇒ (PE) ⇒ weak tail law — and, unconditionally, T_k/M_k = 1 + O(k²/b); it does **not** prove
+the tail law at b = 2q in any range beyond k = o(√b), and it does **not** prove (PE).

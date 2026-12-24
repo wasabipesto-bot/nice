@@ -1,0 +1,32 @@
+b8a596323e5d70cfced27a937558de9db8c80c126c9d22b5e469e216c125c4e8  src/R11C1Mass.lean
+02:19 build/R11C1Mass.olean
+dc792f73802d58cbd9bc00bdb304f84100f6bab60b558f7d9c17979567c134e7  src/R11C1Count.lean
+02:47 build/R11C1Count.olean
+2ac99d1e13153ab212dfe1ed4a811f0db87a61afcf5a885ccdc3d85d3de58994  src/R11C2Over.lean
+03:08 build/R11C2Over.olean
+b522318b5b15056c3a2623cc5842bead8ed40bd54cb830a7cb70ffbc736449cf  src/R11C3Arc.lean
+03:01 build/R11C3Arc.olean
+b7f9c5280828cbd26136d1866d134ccececc170d9ac23ef6fd21b00161efc11a  src/R11C4a.lean
+03:18 build/R11C4a.olean
+2cd6218eee60fb83fb293c5377dba83566f2e98432ffe0074360fb690de9bc65  src/R11C4b.lean
+03:24 build/R11C4b.olean
+24343e34431f91641337f76bc142151728c2e7bb4e966a292f5aebfd20cfad53  src/R11C4Hit.lean
+03:29 build/R11C4Hit.olean
+ba0789033cd995257b34ea3cbfde639b706c3791c18a093fbbcb030ad61d550f  src/R11CheckL8.lean
+02:23 build/R11CheckL8.olean
+48d710814830c346d87cc4c5b2d8acb1a448d589a9f12e0b119b6f41c18048c5  src/R11CheckL9.lean
+02:50 build/R11CheckL9.olean
+bc1306fbca4927b6bf8763bf448930b487263147ef1a7eaf0736ecf3f46f26f8  src/R11CheckL10.lean
+03:09 build/R11CheckL10.olean
+e30cb3e24ba80718a0d2264c8f49b832336c621e0bbbbf3b050342b50625891b  src/R11CheckL11.lean
+03:03 build/R11CheckL11.olean
+ede28d45b3fa758d1f94964962bb29c0652fec1a6796c30d1e9c2f3b034b3766  src/R11CheckL23.lean
+03:29 build/R11CheckL23.olean
+73c46dd332aff35b97679b80919a9b92c374b4738e55a792f1b90246204a9338  src/R11CheckFA4.lean
+02:00 build/R11CheckFA4.olean
+  75694       0 python3 -I int-tools/wrap.py timeout 900 lean -o build/R9F_Case_323.olean R9/R9F_Case_323.lean
+  75695       0 timeout 900 lean -o build/R9F_Case_323.olean R9/R9F_Case_323.lean
+  75696       0 /home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -o build/R9F_Case_323.olean R9/R9F_Case_323.lean
+  75702       0 python3 -I int-tools/wrap.py timeout 900 lean -o build/R9F_Case_324.olean R9/R9F_Case_324.lean
+  75736       0 timeout 900 lean -o build/R9F_Case_324.olean R9/R9F_Case_324.lean
+  75737       0 /home/claude/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -o build/R9F_Case_324.olean R9/R9F_Case_324.lean

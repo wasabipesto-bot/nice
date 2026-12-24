@@ -1,0 +1,16 @@
+# int-tools/stages11.sha256: the stage files of INT11, written by int-tools/gen_remaining12.py (headers and theorem doc
+# comments state the current state; without comments and empty lines each is identical to the builder's audited draft
+# named above its hash, whose sha256 follows the arrow).
+# Check with: sha256sum -c int-tools/stages11.sha256 (in the package directory).
+# draft ../r6-work/pkg/F12S/Remaining12.lean -> d28e8a0def8b78dcc98eb78b31f8d5dc4f09eac3492ca60ce6d238ad5619f0c1
+ec3e9497c5f04a252a6e5e60a9b1ee02174fad769ebb078237883fad3162e180  F12S/Remaining12.lean
+# draft ../r6-work/pkg/F12S/Remaining12M3.lean -> b317f0894490e71bddd12e6589764373d90501e838a074c3d1dc29d4949fb926
+f4669dbc1994fd1edf52ba4efa65d88bc916ff6a661284c0d0fc07c239881401  F12S/Remaining12M3.lean
+# draft ../r7-work/pkg/F12S/Remaining13.lean -> 88416e2556dd34d1858bbce4bc6358ae05c7ed62da0a57ca0f1fb9413da7884d
+1e919deb111d3587de0bcd5312a8fa6cc7945542884379545790c4a5c23df39b  F12S/Remaining13.lean
+# draft ../r8-work/pkg/F12S/Remaining14.lean -> 64d2b1cf53b3a2da3ece42ab90fd0b56384f13d2a1aab7e4ae8d8be52534a99e
+a3b9ff51c0715a4a9329c9b97b239f33b70c7cc84cdc1b330952c54e149bd1ac  F12S/Remaining14.lean
+# draft ../r9-work/pkg/F12S/Remaining15.lean -> e89fb797f52460095f1cf3f54bffe621fef9678e3dca6fa83c045fe79846ca15
+1a7351e285b1d9f061c300c4158f5832919db8cd37e8eed04acb28dc7f5a5e1b  F12S/Remaining15.lean
+# no builder's draft (round 10): generated only
+8c8952a2c501fe414f1047561ebca4b4c5f2bc2bb8e498b4b9551a8e8595a019  F12S/Remaining16.lean

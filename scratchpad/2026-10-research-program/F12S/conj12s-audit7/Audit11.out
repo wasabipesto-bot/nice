@@ -1,0 +1,118 @@
+F12S.conj12_of_remaining16 : F12S.Remaining16 → Niceness.conj12
+F12S.remaining15_of_remaining16 : F12S.Remaining16 → F12S.Remaining15
+F12S.remaining16_of_remaining15 : F12S.Remaining15 → F12S.Remaining16
+F12S.R10.c12_32_R10 : F12S.R10.Field32
+F12S.R9.c12_62_M3 : F12S.R9.Field62
+F12S.R8.S.c12_55s_M3 : F12S.R8.S.Field55s
+F12S.R7.c12_63i_M3 : F12S.R7.Field67 → F12S.R7.Field68 → F12S.R7.Field63
+F12S.R6.c12_69_M3 : F12S.R6.Field69
+F12S.conj12_of_remaining12_M3 : F12S.Remaining12 → Niceness.conj12
+Niceness.conj12 : Prop
+def Niceness.conj12 : Prop :=
+∀ (b n u v a c : ℕ),
+  2 ≤ b →
+    1 ≤ u →
+      1 ≤ v →
+        a ≠ c →
+          a ≠ 0 →
+            a < b → c < b → b.digits n = List.replicate v c ++ List.replicate u a → Niceness.Nice b n → b = 10 ∧ n = 69
+AUDIT module of Niceness.conj12: NicenessConjectures.Statements; module of F12S.Remaining16: F12S.Remaining16
+AUDIT type of conj12_of_remaining16 == (F12S.Remaining16 → Niceness.conj12): true; closed: true; is a single ∀: true
+AUDIT F12S.Remaining12: 19 fields; == fields of F12S.Remaining11 minus c12_69, same order: true; field types Expr-identical to Remaining11's: 19 of 19
+AUDIT F12S.Remaining13: 18 fields; == fields of F12S.Remaining12 minus c12_63i, same order: true; field types Expr-identical to Remaining11's: 18 of 18
+AUDIT F12S.Remaining14: 17 fields; == fields of F12S.Remaining13 minus c12_55s, same order: true; field types Expr-identical to Remaining11's: 17 of 17
+AUDIT F12S.Remaining15: 16 fields; == fields of F12S.Remaining14 minus c12_62, same order: true; field types Expr-identical to Remaining11's: 16 of 16
+AUDIT F12S.Remaining16: 15 fields; == fields of F12S.Remaining15 minus c12_32, same order: true; field types Expr-identical to Remaining11's: 15 of 15
+AUDIT Remaining16 fields: [c12_1,
+ c12_9,
+ c12_44,
+ c12_15E,
+ c12_16,
+ c12_34,
+ c12_13,
+ c12_64,
+ c12_65o,
+ c12_67,
+ c12_68,
+ c12_41,
+ c12_35,
+ c12_40,
+ c12_39]; == the 15 named in the brief, in this order: true
+AUDIT Remaining11 (20 fields) minus the five == Remaining16: true
+AUDIT F12S.R6.Field69 (module R6Base): type Prop: true; value Expr-identical to Remaining11.c12_69: true
+AUDIT F12S.R7.Field63 (module R7Defs): type Prop: true; value Expr-identical to Remaining11.c12_63i: true
+AUDIT F12S.R7.Field67 (module R7Defs): type Prop: true; value Expr-identical to Remaining11.c12_67: true
+AUDIT F12S.R7.Field68 (module R7Defs): type Prop: true; value Expr-identical to Remaining11.c12_68: true
+AUDIT F12S.R8.S.Field55s (module R8SDefs): type Prop: true; value Expr-identical to Remaining11.c12_55s: true
+AUDIT F12S.R9.Field62 (module R9Defs): type Prop: true; value Expr-identical to Remaining11.c12_62: true
+AUDIT F12S.R10.Field32 (module R10Defs): type Prop: true; value Expr-identical to Remaining11.c12_32: true
+AUDIT F12S.R6.c12_69_M3 (module R6M3): type == F12S.R6.Field69: true
+AUDIT F12S.R8.S.c12_55s_M3 (module R8SM3): type == F12S.R8.S.Field55s: true
+AUDIT F12S.R9.c12_62_M3 (module R9M3): type == F12S.R9.Field62: true
+AUDIT F12S.R10.c12_32_R10 (module R10F3Final): type == F12S.R10.Field32: true
+AUDIT F12S.R7.c12_63i_M3 (module R7M3): type == F12S.R7.Field67 → F12S.R7.Field68 → F12S.R7.Field63: true
+AUDIT negative controls (must be false): Remaining11.c12_32 == Remaining11.c12_34: false; R10.Field32 == Remaining11.c12_34: false; R7.Field67 == Remaining11.c12_68: false
+AUDIT F12S.remaining15_of_remaining16: 1 binder(s); head F12S.Remaining15.mk with 16 args: true; same-name projections 15; discharged: c12_32 := F12S.R10.c12_32_R10 (expected form: true); non-conforming: 0
+AUDIT F12S.remaining14_of_remaining15: 1 binder(s); head F12S.Remaining14.mk with 17 args: true; same-name projections 16; discharged: c12_62 := F12S.R9.c12_62_M3 (expected form: true); non-conforming: 0
+AUDIT F12S.remaining13_of_remaining14: 1 binder(s); head F12S.Remaining13.mk with 18 args: true; same-name projections 17; discharged: c12_55s := F12S.R8.S.c12_55s_M3 (expected form: true); non-conforming: 0
+AUDIT F12S.remaining12_of_remaining13: 1 binder(s); head F12S.Remaining12.mk with 19 args: true; same-name projections 18; discharged: c12_63i := F12S.R7.c12_63i_M3 (F12S.Remaining13.c12_67 #0) (F12S.Remaining13.c12_68 #0) (expected form: true); non-conforming: 0
+AUDIT F12S.remaining11_of_remaining12: 2 binder(s); head F12S.Remaining11.mk with 20 args: true; same-name projections 19; discharged: c12_69 := #0 (expected form: true); non-conforming: 0
+AUDIT F12S.remaining16_of_remaining15: 1 binder(s); head F12S.Remaining16.mk with 15 args: true; same-name projections 15; discharged: none; non-conforming: 0
+AUDIT F12S.remaining15_of_remaining14: 1 binder(s); head F12S.Remaining15.mk with 16 args: true; same-name projections 16; discharged: none; non-conforming: 0
+AUDIT F12S.remaining14_of_remaining13: 1 binder(s); head F12S.Remaining14.mk with 17 args: true; same-name projections 17; discharged: none; non-conforming: 0
+AUDIT F12S.remaining13_of_remaining12: 1 binder(s); head F12S.Remaining13.mk with 18 args: true; same-name projections 18; discharged: none; non-conforming: 0
+AUDIT F12S.remaining12_of_remaining11: 1 binder(s); head F12S.Remaining12.mk with 19 args: true; same-name projections 19; discharged: none; non-conforming: 0
+AUDIT value of F12S.conj12_of_remaining16 : F12S.Remaining16 → Niceness.conj12 :=
+  fun R => F12S.conj12_of_remaining15 (F12S.remaining15_of_remaining16 R)
+AUDIT value of F12S.conj12_of_remaining15 : F12S.Remaining15 → Niceness.conj12 :=
+  fun R => F12S.conj12_of_remaining14 (F12S.remaining14_of_remaining15 R)
+AUDIT value of F12S.conj12_of_remaining14 : F12S.Remaining14 → Niceness.conj12 :=
+  fun R => F12S.conj12_of_remaining13 (F12S.remaining13_of_remaining14 R)
+AUDIT value of F12S.conj12_of_remaining13 : F12S.Remaining13 → Niceness.conj12 :=
+  fun R => F12S.conj12_of_remaining12_M3 (F12S.remaining12_of_remaining13 R)
+AUDIT value of F12S.conj12_of_remaining12_M3 : F12S.Remaining12 → Niceness.conj12 :=
+  fun R => F12S.conj12_of_remaining12 R F12S.R6.c12_69_M3
+AUDIT value of F12S.conj12_of_remaining12 : F12S.Remaining12 → F12S.R6.Field69 → Niceness.conj12 :=
+  fun R h69 => F12S.conj12_of_remaining11 (F12S.remaining11_of_remaining12 R h69)
+AUDIT conj12_of_remaining12_M3 = fun R => conj12_of_remaining12 R c12_69_M3: true
+AUDIT F12S.conj12_of_remaining16 = fun R => F12S.conj12_of_remaining15 (F12S.remaining15_of_remaining16 R): true
+AUDIT F12S.conj12_of_remaining15 = fun R => F12S.conj12_of_remaining14 (F12S.remaining14_of_remaining15 R): true
+AUDIT F12S.conj12_of_remaining14 = fun R => F12S.conj12_of_remaining13 (F12S.remaining13_of_remaining14 R): true
+AUDIT F12S.conj12_of_remaining13 = fun R => F12S.conj12_of_remaining12_M3 (F12S.remaining12_of_remaining13 R): true
+AUDIT conj12_of_remaining12 = fun R h69 => conj12_of_remaining11 (remaining11_of_remaining12 R h69): true
+'F12S.conj12_of_remaining16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining12_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.conj12_of_remaining11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining15_of_remaining16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining16_of_remaining15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining14_of_remaining15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining15_of_remaining14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining13_of_remaining14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining14_of_remaining13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining12_of_remaining13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining13_of_remaining12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining11_of_remaining12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining12_of_remaining11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R10.c12_32_R10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R9.c12_62_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R8.S.c12_55s_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R7.c12_63i_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R6.c12_69_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ai-Remaining12M3.out: 1 axiom lines
+'F12S.conj12_of_remaining12_M3' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ai-Remaining12.out: 0 axiom lines
+== ai-Remaining13.out: 2 axiom lines
+'F12S.conj12_of_remaining13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining13_of_remaining12' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ai-Remaining14.out: 2 axiom lines
+'F12S.conj12_of_remaining14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining14_of_remaining13' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ai-Remaining15.out: 2 axiom lines
+'F12S.conj12_of_remaining15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining15_of_remaining14' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ai-Remaining16.out: 2 axiom lines
+'F12S.conj12_of_remaining16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.remaining16_of_remaining15' depends on axioms: [propext, Classical.choice, Quot.sound]

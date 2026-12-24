@@ -1,0 +1,77 @@
+# R10/: round 10 (field c12_32), byte-identical copies (INT11, stage 16): the 36 modules of section A of
+# F12S/r10-work/MANIFEST-R10.txt (sha256 there); audited as a stand-alone theorem (AUDIT-R10.md, phase 2).
+# Check with: sha256sum -c SHA256SUMS (in this directory).
+# <- r10-work/src/R10Z1Lem5.lean
+01f284732a269b402aae4052786b9b51a844c5fbcec2d1a6275a35335e6d2bc4  R10Z1Lem5.lean
+# <- r10-work/src/R10Defs.lean
+5cf5432d3aef0b09db2cafc44ae564b8ca03da0029e62698ddc953ec86cd431e  R10Defs.lean
+# <- r10-work/src/R10E2Odd.lean
+290e454303842536c59e033146368a279cb1c48df8054684f4611b2be7aa77e9  R10E2Odd.lean
+# <- r10-work/src/R10X3Gauss.lean
+fc1f1dd41784a45d10ab8df64992f44d1864a1efc01b2cbdd1cfa497eab9667a  R10X3Gauss.lean
+# <- r10-work/src/R10X1Ft.lean
+4f754c42fb5830e4edcfe98eac7081fb61fc78edfdfeff00f935d65b00bb86bc  R10X1Ft.lean
+# <- r10-work/src/R10X1Cert.lean
+50001bf1e3ee2760bca335857f39fcaa74cbcf5e3e37bf9a0a508b95672cd970  R10X1Cert.lean
+# <- r10-work/src/R10X0Prog.lean
+fa3f86ce5956b6c8ee76c4f7b623152be64a0f43475cda41f59622568d72832a  R10X0Prog.lean
+# <- r10-work/src/R10X2Median.lean
+7d9a64f3c40a598773b50957734c979911373dd89136e69c5ac4881ee649ec41  R10X2Median.lean
+# <- r10-work/src/R10E1Class.lean
+1a2ed990a083bd4acd4e874652bb8b7ecf1da79ff0c2c48b71a1ac4a2dde0688  R10E1Class.lean
+# <- r10-work/src/R10E3Even.lean
+e6602d2884a5f596a726d3ba32416de36191f5c3b8bea643f02c7d998a1c3331  R10E3Even.lean
+# <- r10-work/src/R10X6LemR.lean
+362fc4d388185e8af16a9ea325164fcc4e5bc74eea5e52bee04ce0f8bac724b5  R10X6LemR.lean
+# <- r10-work/src/R10E4Count.lean
+72a5e8f7d055d913b8c5bc102017ce8a01224882b3ea2d26e4bb192dcb7be931  R10E4Count.lean
+# <- r10-work/src/R10E4Mass.lean
+de3c78a89b50880c5e98a810bfed8ef1b4e730ee4cafcec1438551c6612a13f6  R10E4Mass.lean
+# <- r10-work/src/R10E4Dig.lean
+496c61aaac92e7c2def275dcc330adbca163ea7958a6e27e5a1a84144357445a  R10E4Dig.lean
+# <- r10-work/src/R10E4Choice.lean
+1cca933e12505b21aafcd8f6721ad4fe8908c385286f5d7501489a8180ae5439  R10E4Choice.lean
+# <- r10-work/src/R10E4Last.lean
+c8e391d289204f117a1daea30ce2a3de0574e6bfa2eb2a0b2578d9abd5a4cfc4  R10E4Last.lean
+# <- r10-work/src/R10O1Class.lean
+d779803f6a25308e9b64683e21d75bc0bd36fd3e39b955963dbc122f69dde9e6  R10O1Class.lean
+# <- r10-work/src/R10X4Sq.lean
+12d0fb35abfac49176b117c13bc8a282e7e626c7fcbab10f12f68f405cf5f250  R10X4Sq.lean
+# <- r10-work/src/R10O2CaseIa.lean
+9617f663c89452b76e2985ed592688b165dbd6d600c8666c937c2348353ba016  R10O2CaseIa.lean
+# <- r10-work/src/R10O2CaseIb.lean
+8742130770005c538dcf588fc5b457a5823b8108fd14f587618050d8a785c6a2  R10O2CaseIb.lean
+# <- r10-work/src/R10O2CaseIc.lean
+46acbea85bee5ed38c483ff51d6c26f180cb223628efa0b4ec36a1445444165c  R10O2CaseIc.lean
+# <- r10-work/src/R10O2CaseId.lean
+01d76057b21c7ea9a3a1a6187a5597aa4d44856921e93fb4561e40fded9e6dd8  R10O2CaseId.lean
+# <- r10-work/src/R10X5bPar.lean
+d77e99eab87577dbcff8a47cd87174dfd5e535e1ba20999d1828d2afd1234e1f  R10X5bPar.lean
+# <- r10-work/src/R10O2CaseI.lean
+0f8d32b5988b66e6ded262c74a2e922a0d320dbdd3aea991f7ed1f20cbecea4a  R10O2CaseI.lean
+# <- r10-work/src/R10O3Coef.lean
+ad356fa8e64a3b3c85b4c94f9304e8ca0d1be57c5b5f33b5c21544a08a2fb4dc  R10O3Coef.lean
+# <- r10-work/src/R10O3Sum.lean
+d98287ac53ed44a3827c436c8bab2419baa53067dcef09e1e2a25dd9142db195  R10O3Sum.lean
+# <- r10-work/src/R10O3Fej.lean
+13ac866439e9b783e2f6978c58e4433c659334c9b87aabecb9c1c44f166747e8  R10O3Fej.lean
+# <- r10-work/src/R10O3U.lean
+b52cf0a0ffdfc48be2c6f9821972568917432ace1e45c8d1ba772cc7c8d63680  R10O3U.lean
+# <- r10-work/src/R10O3Num.lean
+1b7136a93a11cd2e3ebb0423c8abf35971d4b51cfed958de5204e8c021036532  R10O3Num.lean
+# <- r10-work/src/R10O3V.lean
+2d2ee922110e20439c8e43b9ddf954e0392a00d98166182110bd416d1d5405ba  R10O3V.lean
+# <- r10-work/src/R10O3Sep.lean
+4916f37cdb340e1c42cb76ff7f49f868ca3df446f57d929751a738813d140040  R10O3Sep.lean
+# <- r10-work/src/R10O3Main.lean
+b66dd44b67f5dce72cdeb3632c30049668bb86339bfe4161955526f9d8fd6c29  R10O3Main.lean
+# <- r10-work/src/R10O3Fin.lean
+31ba83202dca40b97b326bfffb7c13866e81ad6225ab95e8aaed05b62f3c76ff  R10O3Fin.lean
+# <- r10-work/src/R10O3Ends.lean
+ed4faad3104b8ae108a23b20cd4be7717ad101a73680e371cd5649d8e0d060df  R10O3Ends.lean
+# <- r10-work/src/R10O3CaseII.lean
+f796ab4744f76edf17e841e5d944eff1f51121a9978fa7e83e81454311e9b159  R10O3CaseII.lean
+# <- r10-work/src/R10F3Final.lean
+78eeaa90f272620a92d7d975f0de0e25204962064d97ef52a045cff4b0da186c  R10F3Final.lean
+# <- r10-work/MANIFEST-R10.txt
+3af5b0750e0dd4bfdb70b574beeb7ba80c4b47007435af254ef1d31218d8c66e  MANIFEST-R10.txt

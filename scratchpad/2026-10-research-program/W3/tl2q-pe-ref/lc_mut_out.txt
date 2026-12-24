@@ -1,0 +1,11 @@
+FAIL 14 [0, 1] 3 0 0 ['tau_x leaves the lower configurations', 'sum identity fails (x)', 'tau_y leaves the lower configurations', 'sum identity fails (y)']
+FAIL 14 [0, 1] 3 0 1 ['tau_x leaves the lower configurations', 'tau_y leaves the lower configurations', 'sum identity fails (y)']
+FAIL 14 [0, 1] 3 0 2 ['tau_x leaves the lower configurations', 'sum identity fails (x)', 'tau_y leaves the lower configurations', 'sum identity fails (y)']
+FAIL 14 [0, 1] 3 0 3 ['tau_x leaves the lower configurations', 'tau_y leaves the lower configurations']
+FAIL 14 [0, 1] 3 0 4 ['tau_x leaves the lower configurations', 'sum identity fails (x)', 'tau_y leaves the lower configurations', 'sum identity fails (y)']
+FAIL 14 [0, 1] 3 0 5 ['tau_x leaves the lower configurations', 'tau_y leaves the lower configurations', 'sum identity fails (y)']
+FAIL 14 [0, 1] 3 0 6 ['tau_x leaves the lower configurations', 'sum identity fails (x)', 'tau_y leaves the lower configurations', 'sum identity fails (y)']
+FAIL 14 [0, 1] 3 0 7 ['tau_x leaves the lower configurations', 'tau_y leaves the lower configurations']
+FAIL 14 [0, 1] 3 1 0 ['tau_x leaves the lower configurations', 'sum identity fails (x)', 'tau_y leaves the lower configurations', 'sum identity fails (y)']
+FAIL 14 [0, 1] 3 1 1 ['tau_x leaves the lower configurations', 'sum identity fails (x)', 'tau_y leaves the lower configurations', 'sum identity fails (y)']
+MUTANT b=14 n=3 U={0,1} 20 classes: cases 20, failures 20; largest |theta| 0.0202 at (14, [0, 1], 3, 1, 7, 0.020163020163020164, 1.1571428571428573); largest |theta|/bound 0.0238 at (14, [0, 1], 3, 2, 3, -0.013756613756613757, 0.5785714285714286)

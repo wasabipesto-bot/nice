@@ -1,0 +1,9 @@
+(1) pair collision probabilities, max over pairs, times b
+ b=10 k=3: max_pair Pr*b = 4.0000 (pair (0, 3); positions 0..k-1 square, k..2k-1 cube); all < 6: True
+ b=14 k=4: max_pair Pr*b = 4.0000 (pair (0, 4); positions 0..k-1 square, k..2k-1 cube); all < 6: True
+ b=22 k=3: max_pair Pr*b = 4.0000 (pair (0, 3); positions 0..k-1 square, k..2k-1 cube); all < 6: True
+ b=26 k=3: max_pair Pr*b = 4.0000 (pair (0, 3); positions 0..k-1 square, k..2k-1 cube); all < 6: True
+ b=34 k=3: max_pair Pr*b = 4.0000 (pair (0, 3); positions 0..k-1 square, k..2k-1 cube); all < 6: True
+(2) 195 (b,k) pairs tested, 0 violations
+ smallest lower margin: (0.008943354796593573, 0.004977106499375632, 1006, 1)
+ smallest upper margin: (0.008943354796593573, 0.004977106499375632, 1006, 1)

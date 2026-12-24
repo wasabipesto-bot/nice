@@ -2,10 +2,63 @@
 
 ## State and next step
 
-(written 2026-12-24 07:25 UTC) **L8 DONE** (`tri_mass`, frozen statement verbatim): `src/R11C1Mass.lean`
-(compiled 07:19:54 UTC, exit 0, 9.8 s, 6,634 MB), check `src/R11CheckL8.lean` (07:23:54 UTC, exit 0; axioms of
-`l8_majorant` and `tri_mass`: `propext, Classical.choice, Quot.sound`); no `sorry`. First actions compiled (below).
-Next: L9 `count2P` in `R11C1Count`. Nothing of mine runs on eventeo.
+(written 2026-12-24 08:31 UTC) **All my legs are DONE: L8, L9, L11, L10, L23** (and both first actions). Each
+theorem has the frozen name and statement token for token (checked by a script against
+`sketch/round11/R11Layer.lean`, `R11Eight.lean`), each `R11Check<Leg>` file restates the frozen type in an
+`example` closed by the theorem, compiles with exit 0 and prints `propext, Classical.choice, Quot.sound`; no
+`sorry` or forbidden word; the oleans exist in `~/research/f12s-r6/build/`. Sources on ivory and eventeo are
+identical (sha256: `r11-work/sha-builder4-ivory.txt`, `sha-builder4-eventeo.txt`). L27 is not mine yet: hand back.
+Nothing of mine runs on eventeo.
+
+| leg | module(s) | lines | last compile (UTC) | wall | check file |
+|---|---|---:|---|---:|---|
+| first actions | `R11C1Mass` (`l8_majorant`), `R11C4a` (`l23_row22`) | — | 06:44:49, 06:53 (first) | 4.7 s, 30 s | `R11CheckFA4` (08:30:00) |
+| L8 C1m `tri_mass` | `R11C1Mass` | 451 | 07:19:54 | 9.8 s | `R11CheckL8` (07:23:54) |
+| L9 C1 `count2P` | `R11C1Count` | 667 | 07:47:53 | 8.5 s | `R11CheckL9` (07:50:19) |
+| L11 C3 `arc_hit` | `R11C3Arc` | 268 | 08:01:46 | 43.2 s | `R11CheckL11` (08:03:34) |
+| L10 C2 `overlap9` | `R11C2Over` | 290 | 08:08:50 | 11.3 s | `R11CheckL10` (08:09:05) |
+| L23 C4 `count_hit` | `R11C4a` (379), `R11C4b` (306), `R11C4Hit` (253) | 938 | 08:18:48, 08:24:48, 08:29:17 | 28.5, 27.6, 40.5 s | `R11CheckL23` (08:29:31) |
+
+## L23 C4 `count_hit` (08:10 to 08:31 UTC): DONE
+
+- `R11C4a` (imports `R11Defs`): `l23_core`, `l23_row22` (first action), `l23_cube9` (`ν³ = 9r³ ⇒ r = 0`, descent),
+  `l23_sep26` (`J = V = 55`: `54³ + 9·55³ < P`), `l23_sep22` (`J = V = 700`: `0 < ν² + νr + r² ≤ 3·700² < P`),
+  `l23_prog` (a progression comes within `max(β, (Mod − βL)/2)` of `Mod·ℤ`), `l23_k0` (EB §4's choice of `k₀`, `C₀`,
+  in integers: `2|δ₀| ≤ max(2|4Pv₀|, 16P² − |4Pv₀|·Lk) + 8P|v₀|`).
+- `R11C4b` (imports `R11C4a`, `R11C1Count`, `R11C2Over`, `R11C3Arc`): `l23_main`, the count for given widths:
+  C1 + C2 give a positive weighted count; a term of positive weight lies in the supports; the arc (integer
+  ceilings `c1`, `c2`, centre `z₀ = σ + 4 + c2 + R − 1`) and `l23_lift` give the hypotheses of C3; the collision
+  is in both windows. `set_option maxHeartbeats 1000000 in` on `l23_main`.
+- `R11C4Hit`: rows `(2, 2)` (perturbed, `H = 4⌊⌊.0375P⌋/4⌋`, `R = ⌊dP/2 − .1501P⌋`, closure `l23_core`) and
+  `(2, 6)` (ordinary, `H = 4⌊⌊.04P⌋/4⌋`, `R = ⌊.41P⌋`, closure `l23_core26`), `S = ⌊.7998P − dP/2⌋`, all as in
+  `consumer_check.py`; `set_option maxHeartbeats 2000000 in` on `count_hit`.
+- The arc-room inequality is proved in the integer form that the proof uses (ceilings of `δ±/(4P)`), not via
+  `l23_row22` (a) literally; the analytic closure (b) is `l23_core` itself.
+
+## L10 C2 `overlap9` (08:04 to 08:10 UTC): DONE
+
+- Imports `R11Defs`, `R10E4Mass` (`e4_normK`, `e4_w3_eq`, and the `x6_*` tools). Model: round 10's `e4_mass`.
+- New: `l10_sin3` (`sin(πt) ≥ 3.14t` for `0 < t ≤ .001`, from `Real.sin_gt_sub_cube` and `3.1415 < π < 3.15`),
+  `l10_Dbound`/`l10_Kbound` (the transform bound with `3.14` when `W ≤ |ν(ξ)|`, `1000W ≤ M`), `l10_reidx`
+  (reindexing by a unit). Separation: `ν(−rs) + ρs ≡ 0 (mod 2P)` so `|ν| = |ρs − 2kP| ≥ V`.
+
+## L11 C3 `arc_hit` (07:51 to 08:04 UTC): DONE
+
+- Imports `R11Defs`, `R10E4Dig` (`e4_sqgen_hi`, `e4_sqgen_lo`, `e4_cube_eq`, `e4_divmod` used as they are).
+- `l11_sq_hi`/`l11_sq_lo`: the square formula with the explicit `arcC`, `arcRho`, `arcSig`; `l11_cubeG`: the cube
+  digit as `((8P+1)(G mod 64P³))/64P³`; `l11_round`: the arc condition alone bounds the remainder and so forces
+  `0 ≤ r₀ < 64P³` (no edge residue lost); `l11_hit`: the phase identity (the contributor's `phase` of
+  `Pair.lean`, step 2, by `linear_combination`).
+
+## L9 C1 `count2P` (07:25 to 07:51 UTC): DONE
+
+- File `R11C1Count` imports `R11C1Mass` (and through it `R10X6LemR`). Route: round 10's generic `ZMod M` tools
+  (`x6_core`, `x6_inv`, `x6_swap`, `x6_Wexp`, `x6_S2form`, `x6_l1`, `x6_cond`, `x6_sum_tri`) at `M = 2P`;
+  new: `l9_gauss` (complete sum by differencing; `2uAd = 0` iff `d ∈ {0, P}`, `l9_Lzero`; value `2√P` on the
+  parity class of `u`, `0` off it), `l9_S1gen`/`l9_S1` (with `tri_mass`), the frequency `u = P` (`l9_chiQ`,
+  `l9_transP`, `l9_GP`), `l9_S2` (round 10's `x6_S2` with `s` a unit: `l9_reidx`; `s` invertible mod `2P` by
+  `ZMod.intCast_mul_inv_eq_one`), `l9_mass` (`κ·H²`), `l9_per` (`triPer = x6_W`).
+- Warnings only (deprecated `if_pos`/`if_neg`/`push_neg`, unused simp args).
 
 ## L8 C1m `tri_mass` (07:01 to 07:25 UTC): DONE
 

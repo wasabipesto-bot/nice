@@ -1,0 +1,16 @@
+theorem F12S.R11.c12_34_R11 : F12S.R11.Field34 := _
+
+def F12S.R11.Field34 :
+  Sort 0 :=
+  forall (P : Nat),
+  Nat.Prime P → LE.le (OfNat.ofNat 2000000) P → F12S.NoTwoRun
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 8) P) (OfNat.ofNat 1))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 54282 declarations with no errors
+MEASURE wall_s=69.4 peak_rss_MiB=709 user_s=128.9 sys_s=0.5 exit=0
