@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-24 10:19 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-24 11:15 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -478,11 +478,11 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
 - **(u) A Lean proof of the whole chain for conjecture 12** (C12.72 and its inputs). In Lean today: every
   b ≥ 10^5,592,406 + 1 (C12.24), local lemmas, and the assembly `F12S/conj12s/` (`conj12_of_remaining16`: Dan's statement
   from 15 named hypotheses; integrated and audited, F12S.16, the second kernel's replay not completed; not a Lean proof of
-  conjecture 12). `c12_34` is proved as a stand-alone theorem and audited (F12S.17), not yet integrated. What remains is to
+  conjecture 12). `c12_34` and `c12_39` are proved as stand-alone theorems and audited (F12S.17, F12S.18), not integrated. What remains is to
   discharge the 15 hypotheses, items (x)–(x5). Unclaimed.
 - **(v) A reading of the proof of conjecture 12 by a person.** Unclaimed.
 - **(x) The 15 remaining hypotheses of `F12S/conj12s/` (`Remaining16`).** Of the 20 of `Remaining11`, `c12_69`, `c12_55s`, `c12_62`,
-  `c12_32` are proved in the package and `c12_63i` derived (F12S.16); `c12_34` is proved stand-alone, not integrated (F12S.17). By the designers' grouping (an assessment,
+  `c12_32` are proved in the package and `c12_63i` derived (F12S.16); `c12_34` and `c12_39` are proved stand-alone, not integrated (F12S.17, F12S.18). By the designers' grouping (an assessment,
   `F12S/DESIGN-ROUND5.md` §2.4, `F12S/DESIGN-ROUND4.md` Part 1): 10 written (in Round 5's ranking: C12.62, C12.69, C12.64,
   C12.67, C12.68, C12.63 (i), C12.55c, C12.39, C12.32, C12.34) and 10 containing computations a kernel cannot replay
   (C12.1, C12.9, C12.44, C12.15 (Theorem E), C12.16, C12.13, C12.65 (b) narrowed to its ordinary part, C12.41, C12.35,

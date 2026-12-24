@@ -2,6 +2,7 @@ import R12C5Odd
 import R12R1Int
 import R12R2Half
 import R12N1bTab
+import R12C6Five
 
 /-!
 # Round 12, leg L15: C7 `pairs` (ND §3, summary) (`R12C7Pairs`)
@@ -248,5 +249,14 @@ theorem c7_pairs
   exact ⟨q, H, t, hrel, hco, tab_complete hd hadm h5⟩
 
 #print axioms c7_pairs
+
+/-- C7 `pairs` (ND §3, summary): a tested phase has a relation `qZ = mH + t`, `gcd(q, H) = 1`, with `(q, |t|)`
+in the list of its row. For `d = 8` the phase must be the end phase (R2). From C5, the arithmetic of `Adm`,
+R1 (`q ≡ 2 (mod 4)`), R2 (`d = 8`, odd `q`), C6 and N1b -/
+theorem pairs {i m d : ℕ} {X Z : ℤ} {x : ℕ} {ε A c₁ η : ℤ} {c₀ : ℝ} {lo hi : ℤ}
+    (hT : Tested i m d X Z x ε A c₁ η c₀ lo hi)
+    (h8 : d = 8 → c₁ = 0 ∧ η = 1 ∧ c₀ = (X : ℝ) / (m : ℝ) ^ 2) :
+    ∃ (q : ℕ) (H t : ℤ), (q : ℤ) * Z = (m : ℤ) * H + t ∧ Int.gcd H q = 1 ∧ (q, t.natAbs) ∈ Tab d :=
+  c7_pairs five hT h8
 
 end F12S.R12

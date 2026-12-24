@@ -2,11 +2,24 @@
 
 ## State
 
-(10:15 UTC) Started 09:20 UTC. L1, L2, L3, L8, L9, L10, L11, L25 DONE. L15 (C7) is NOT DONE: it is compiled as
-the helper `c7_pairs`, which takes C6 `five` (builder 2's L14, still in progress at 10:13) as an explicit
-hypothesis. Handed back. Nothing of mine runs on ivory or eventeo.
+(10:31 UTC) All nine legs DONE: L1, L2, L3, L8, L9, L10, L11, L25, L15. Nothing of mine runs on ivory or eventeo.
 
-## L15 (C7 `pairs`, `R12C7Pairs`): NOT DONE, compiled against the frozen type of `five` (10:14 UTC)
+## L15 (C7 `pairs`, `R12C7Pairs`): DONE (10:30 UTC)
+
+- After the director's message (L14 DONE): `import R12C6Five` and `theorem pairs … := c7_pairs five hT h8`
+  (statement from the sketch; script comparison identical). `c7_pairs` unchanged.
+- File `src/R12C7Pairs.lean`, 262 lines, sha256 `b2993ff1…f8be4462`; check `src/R12CheckL15.lean` (generated
+  from the sketch), sha256 `334b33c2…f8c7a49`; equal on both machines. Compile 10:29:54 UTC exit 0, 7.6 s,
+  6,629 MB; check 10:30:06 exit 0, 4.4 s. `#print axioms pairs`: `[propext, Classical.choice, Quot.sound]`. No
+  `set_option`, no forbidden word.
+- First attempt (10:29:17) failed: an eta-expanded lambda bound `five`'s implicit `q` explicitly; replaced by
+  `five` itself.
+- Dependents recompiled with sources unchanged (sha256 equal on both machines): builder 2's `R12F4Int`
+  (10:30:15, exit 0, 6.9 s) and `R12CheckL28` (10:30:25, exit 0, 4.4 s; `interior`: the three standard axioms).
+  No other module in the shared build imports `R12C7Pairs` or `R12F4Int` (grep on eventeo and ivory). One compile
+  per ssh call, load and `lean` processes read before each.
+
+## L15, earlier state (10:14 UTC): compiled against the frozen type of `five`
 
 - File `src/R12C7Pairs.lean`, 252 lines, sha256 `44d77f53…6fb346` (same on eventeo); imports `R12C5Odd`,
   `R12R1Int` (L6 DONE), `R12R2Half` (L7 DONE), `R12N1bTab` (L13 DONE 10:10). Compile 10:13:52 UTC: exit 0, 7.7 s,

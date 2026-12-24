@@ -1,7 +1,45 @@
 # Notes of builder 2 (round 12): L6, L7, L4, L5, L12, L13, L14, L28
 
-State (10:12 UTC): L6 DONE (09:34), L7 DONE (09:38), L4 DONE (09:43), L5 DONE (09:48), L12 DONE (10:04), L13 DONE (10:10).
-Working on L14 (C6 `five`).
+State (10:30 UTC): ALL EIGHT LEGS DONE: L6 (09:34), L7 (09:38), L4 (09:43), L5 (09:48), L12 (10:04), L13 (10:10),
+L14 (10:24), L28 (10:27). Eight statements identical to the sketch (`cmpstmt.py`, one run over all eight at 10:29).
+24 source files, equal sha256 lists on ivory and eventeo; 24 oleans in eventeo's `build/`. Nothing of mine runs.
+Note for the director: `R12F4Int` imports builder 1's `R12C7Pairs` (NOT DONE as L15 only because `pairs` is not
+yet written there) and uses its `c7_pairs` with my `five`; when `R12C7Pairs.lean` is edited to add `pairs`,
+recompile `R12F4Int` and `R12CheckL28` (no source change needed).
+
+Slip: at 10:29 one shell line of my final audit wrote two small temporary files (a hash list) to
+`F12S/r12-work/b2-sha-ivory.tmp` and `/dev/shm/x` and deleted both in the same command; nothing else of mine went
+to /tmp or /dev/shm. Several small text edits of my own sources on ivory were made with `python3 -I` or `sed -i`
+(milliseconds each) rather than the edit tool.
+
+## L28 (F4 `interior`, `R12F4Int`, 119 lines; check `R12CheckL28`): DONE 10:27 UTC
+
+- Imports `R12S1Seg`, `R12S2Seg` (mine, DONE), `R12C7Pairs`, `R12Local`, and `R12C6Five` (deviation: L15 is not DONE,
+  so `pairs` does not exist yet; I use builder 1's `c7_pairs` with its hypothesis discharged by my `five`).
+  Compiled against `R12C7Pairs.lean` sha256 `44d77f53…4ffb346`. `f4_interior` takes the frozen type of `pairs` as an
+  explicit hypothesis; `interior` (the frozen statement) supplies it, so no hypothesis remains.
+- Compile: exit 0, 6.9 s, 6,638 MB; check exit 0, 4.4 s. Axioms `[propext, Classical.choice, Quot.sound]`. No
+  `set_option`. Statement identical. sha256 `19003d14…21fca4`, check `6655eafa…51e6`, equal on both machines.
+- Route: `interior_skel` with its sub-goals: `f4_middle` (Z₇, Z₁ odd multiples of three), the length by `omega`,
+  `512 | m`, and `f4_res` (q ∈ {1,3,5,7}, t = ±3, ±9: the sixteen residues t·q⁻¹ mod 512, q⁻¹ = 1, 171, 205, 439,
+  each by `omega` and `decide`).
+
+## L14 (C6 `five`, `R12C6Five`, 563 lines; check `R12CheckL14`): DONE 10:24 UTC
+
+- Builder 1's L10 (`R12C4bGrid`), L3 (`R12C0Cube`) and L11 (`R12C5Odd`) were DONE when I started (their notes and
+  oleans), so no explicit hypotheses: compiled against `R12C4bGrid.lean` sha256 `24dc6d82…0952c`, `R12C0Cube.lean`
+  `5cce2711…6ca9`, `R12C5Odd.lean` `976821c6…6d86f`, and my `R12N1aSin`.
+- Deviation from the design's imports: `R12C5Odd` is imported as well (design: `R12C4bGrid`, `R12C0Cube`,
+  `R12N1aSin`), for builder 1's helpers `c5_Fmin_le`, `c5_jordan`, `c5_sin314`, `c5_cop9` (not redefined here).
+  `WeylTop` is opened for `ee`, `norm_ee` (in the closure through `R10X3Gauss`).
+- Compile: exit 0, 38.9 s, 6,749 MB; check exit 0, 4.4 s. Axioms `[propext, Classical.choice, Quot.sound]`. No
+  `set_option`. Statement identical. sha256 `7c5026e3…52e18`, check `f98ea219…9248f`, equal on both machines.
+- Route: the text's (ND §3 "Recompute N, r for each grid index"), per index (`c6_index`): weight
+  2f(h_j/b) ≤ min(1, 2f(j/K) + 2/m₀) ≤ w72(j·72/K) (`c6_weight`: Lipschitz one via |sin x − sin y| ≤ |x − y|, then
+  N1a); q ∤ N: θ ≥ 1/(2q) (`c6_theta`), |U| ≤ r^(3/2)q²/T² ≤ 552123/T² (`c6_far`); q | N: C0's expansion, shifted by
+  ηN′H (`c0_sum_shift`), main kernel ≤ min(1, (7.18qr/(N|t|))²) (`c6_main`, 4439·314/10⁷ ≥ 100/718), the others
+  ≤ r²/T² each (`c6_far_DT`, `c6_sum`: ≤ 729/T² in all), r^(-1/2) ≤ C(r) (`c6_Cq`). Sum: 1/2 ≤ S5q + 143·552123/T²
+  + .0013·45.1 + 8/b³, so S5q ≥ .44 (slack ≈ .0014).
 
 ## L13 (N1b `tab_complete`, `R12N1bTab` with `R12N1bCore` and four tables; check `R12CheckL13`): DONE 10:10 UTC
 

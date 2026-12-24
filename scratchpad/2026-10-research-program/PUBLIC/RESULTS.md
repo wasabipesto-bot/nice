@@ -100,7 +100,8 @@ number of distinct values among the base-b digits of n² and n³.
   in full by a referee's own program, the chain read a third time as one argument; the tighter of the two ledgers
   that fix the cutoff 10⁹ holds by 1.6 %. (iii) Lean: `F12S.conj12_of_remaining16 : Remaining16 → Niceness.conj12`
   derives his statement from 15 named hypotheses, recorded results that Lean does not prove (three are the
-  computations of (i)); integrated and audited, the second kernel's replay of it not completed. **This is not a Lean proof of conjecture 12.** In Lean with no hypothesis:
+  computations of (i)); integrated and audited, the second kernel's replay of it not completed; two of the 15
+  (`c12_34`, `c12_39`) are proved in Lean as stand-alone theorems and audited, not integrated. **This is not a Lean proof of conjecture 12.** In Lean with no hypothesis:
   b ≥ 10^5,592,406 + 1 (`F12C.conj12_ge`); prime b − 1 with b ≥ 2²⁴ (`F12.conj12_prime`).
 - **Not claimed.** A Lean proof, or any reading by a person. By our designers' assessment, 10 of the 20
   hypotheses of the earlier stage `Remaining11` (five of them since proved or derived in Lean) are written mathematics and 10 contain computations that the Lean kernel cannot replay. Weak

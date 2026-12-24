@@ -135,7 +135,8 @@ lines only); `Remaining15.lean` regenerated (comments-only difference to the dra
 
 - Closure: `int-tools/closure_r9.py` (import closure of `R9M3`, `R9CheckM3`, `R9CheckFrozen`, `R9CheckAllA`,
   `R9CheckL11` over `r9-work/src`, `r8-work/src`, `r6-work`): 467 modules, **every sha256 equal to
-  `r9-work/pkg/MANIFEST-R9.txt`** (`int-tools/closure_r9.tsv`); its 24 round-6 and 11 round-8 S modules equal the copies
+  `r9-work/pkg/MANIFEST-R9.txt`** (`int-tools/closure_r9.tsv`); its 24 round-6 and 10 round-8 S modules (and `R8Defs`, which is in `R8N/`; count corrected in INT12 after
+  `AUDIT-INT11.md` reservation 4) equal the copies
   already in `R6/`, `R8S/`. Of the manifest's 473, outside this closure and not copied: `R9M3H3`, `R9CheckM3H`,
   `R9CheckM3H2`, `R9CheckM3H3`, `R9Follow65o` (a proposal for a later round), `R9CheckAll` (imports
   `F12S.Remaining15n`, not in this round; excluded like `R6CheckD69`). `Remaining15n` not made.

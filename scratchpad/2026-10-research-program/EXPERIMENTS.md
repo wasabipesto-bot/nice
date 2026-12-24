@@ -116,6 +116,46 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## F12S.18 Conjecture 12 in Lean, round 12: the hypothesis `c12_39` (no nice two-run number in base 9·2^i + 1 for i ≥ 58) proved in Lean from its written proof as a stand-alone theorem, audited (independent rebuild from empty, own statement comparison at the level of kernel terms, second kernel): VERIFIED WITH RESERVATIONS; not in the integrated tree. This is not a Lean proof of conjecture 12. (2026-12-24 09:14–10:36 UTC (four builders), audit phase 2 10:40–11:11 UTC; eventeo; `F12S/r12-work/AUDIT-R12.md` ("Phase 2"); the sources, notes, design and the auditor's evidence folder are not published)
+
+- **The theorem:** `F12S.R12.c12_39_R12 : Field39`, no hypothesis, axioms exactly [propext, Classical.choice, Quot.sound]; `Field39`'s
+  body is Expr-equal (alpha and strict) to the type of the package's field `c12_39` (∀ i, 58 ≤ i → no two-run nice root in base
+  9·2^i + 1). 89 modules, 11,532 lines.
+- **The rebuild:** a new tree from empty, 90 modules (the 89 and the package's `LayerSin`, compiled from source), every one exit 0,
+  10:40:53 to 10:54:22 UTC; sources hash-checked; none of the builders' compiled files used. Of the 36 sketch theorems 35 are IDENTICAL
+  as text and Expr-equal (alpha and strict) as compiled; the 36th is K1 (below). Grep of the sources: no forbidden construct.
+- **The second kernel accepted:** nanoda on the closure of `c12_39_R12`: "Checked 54387 declarations with no errors", exit 0, with
+  exactly the three standard axioms.
+- **The reservations.** **R1: one frozen statement is false and is not proved.** The inner statement K1 `count2` of the frozen
+  design is FALSE as frozen (at P = 1) and is not proved as frozen; the builder proved its negation (`k1_count2_false`, Expr-equal to
+  ¬ the frozen statement) and the corrected `count2'` (the frozen statement with one added hypothesis `0 ≤ Bq`), which is what the
+  written text's step states and needs; its only user, `count_end`, calls it with P = 2^kcnt ≥ 2^55 and discharges `0 ≤ Bq`. "The
+  written text is not false": it states the bound with a nonnegative explicit error; the freeze generalised it and lost the
+  nonnegativity. The auditor's own slip: its phase-1 reading had judged K1 true, by a derivation that assumed `Bq ≥ 0` without
+  checking it. "The final theorem is unaffected." Every other frozen statement is proved exactly as frozen. **R2: raised limits:** 12
+  `set_option` lines, not the seven the builders' notes name (two file-level in the contributed `R12Local`, ten scoped to one
+  declaration each: `maxHeartbeats` from 400,000 to 10,000,000, `maxRecDepth` 10,000); all finite resource limits, none weakens
+  checking. **R3: routes:** several legs take routes other than the text's; each is inside a proof whose statement is frozen and
+  kernel-checked twice, so none changes what is proved. **R4: sampled reading:** as in rounds 10 and 11, the proof bodies were
+  sampled, not read line by line; the earlier rounds' compiled modules come from their audited from-empty trees, not rebuilt.
+- **The deviations, as the audit judges them** (each "no change" to what is proved): C4 and C5 compute r = m/gcd(hX, m) (the same
+  number); C5 uses the grid's values directly; L5 and L8 import round 11's modules (audited); L4 restates two round-8 lemmas and
+  proves them; L14, L17, V2 import modules of this round (acyclic); L28 uses `c7_pairs` with `five` (the same content); L16, L18, L20
+  import audited round-10 modules; K3 uses a weaker sine bound with a different constant that still closes (margin .0036 against
+  the text's .0074); V3 `arc_hit` takes another route to the same frozen statement (a hit within m/500 of the midpoint instead of
+  .001m); the N1 tables are kernel evaluations.
+- **What it rests on:** rounds 8 and 10 (audited, integrated); four modules of round 11 as proved lemmas (`R11Y1Cert`, `R11M2Cross`
+  with `R11M1Seg7`, `R11M1Quad`; audited as part of round 11's stand-alone theorem, NOT integrated; the field `c12_34` is not used);
+  the package's `LayerSin`; Mathlib and the conjectures' author's package (the pinned builds, trusted, not audited here); Lean's
+  kernel, cross-checked by nanoda for this closure.
+- **Not covered:** a line-by-line reading of the proof bodies; rebuilding rounds 8, 10, 11, Mathlib and the author's package; the
+  builders' own comparison scripts; elaboration with `autoImplicit=false` (all statements are strictly Expr-equal to the sketch);
+  the README wording after an integration (none was done).
+- **The wording that holds now:** six hypotheses proved in Lean as stand-alone theorems (`c12_69`, `c12_55s`, `c12_62`, `c12_32`,
+  `c12_34`, `c12_39`) and one DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses), each audited. The integrated and
+  audited tree (F12S.16) is the one before rounds 11 and 12: it has 15 hypotheses, `c12_34` and `c12_39` among them; integrating both
+  rounds would leave 13, and that is not done.
+
 ## TL.2 The weak tail law at b = 2q for every depth d ≤ b/16 (ours; written proofs; refereed once with the referee's own enumeration, three wording defects repaired and confirmed; the one outside ingredient replaced by a base-free estimate of ours, written by the referee and read a second time by an independent reader; large bases only: ln b ≥ 2,760; the range b/16 < d ≤ b/5 that an existence proof needs is NOT covered; not in Lean) (2026-12-24, report repaired 09:40 UTC, referee 09:25–09:41 UTC, second reading of Proposition TV 09:51 UTC (tests completed by 10:18 UTC); `W3/TL-2Q-PE.md`, `W3/tl2q-pe/`, `W3/TL-2Q-PE-REFEREE.md` (§§1–9), `W3/tl2q-pe-ref/`, `W3/TL-2Q-TV-READER.md`, `W3/tl2q-tv-reader/`)
 
 - **Limits first.** Large bases only: ln b ≥ 2,760, a base of about 1,200 decimal digits; nothing is claimed below it. The threshold
@@ -223,7 +263,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **The wording that holds now:** five hypotheses proved in Lean as stand-alone theorems (`c12_69`, `c12_55s`, `c12_62`, `c12_32`,
   `c12_34`) and one DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses), each audited. The integrated and audited
   tree (F12S.16) is the one before round 11: it has 15 hypotheses, `c12_34` among them; integrating round 11 would leave 14, and that
-  is not done.
+  is not done. [Superseded 2026-12-24 by F12S.18: six proved (with `c12_39`) and one derived, each stand-alone; the audited tree
+  still has 15 hypotheses; neither round 11 nor round 12 is integrated.]
 
 ## TL.1 The tree at b = 2q: counts to b = 1006, a weak tail law without hypothesis for depths k = o(√b), and the reduction of the tail law to one unproved parity statement (PE) (ours; written proofs and exact counts; refereed once, twelve defects repaired and confirmed, one more repaired by the director; the tail law at b = 2q is NOT proved; not in Lean) (2026-12-24, report as repaired 07:57 UTC, referee's confirmation about 08:00 UTC, the director's repair 08:01 UTC; `W3/TL-2Q.md`, `W3/tl2q/`, `W3/TL-2Q-REFEREE.md` (§§12, 13), `W3/tl2q-ref/`)
 

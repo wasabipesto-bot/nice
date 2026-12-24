@@ -2,8 +2,69 @@
 
 ## State
 
-(10:14 UTC) Second assignment started 09:20 UTC. L24 (V3) DONE at 10:13. Next: L23 (V2). Nothing of mine
-running.
+(10:38 UTC) Second assignment 09:20 to 10:38 UTC. All nine of my legs compiled with the frozen statements:
+L24, L23, L22, L30, L26, L29, L27, L31 (with `R12CheckM3`). M3 reached: `c12_39_R12 : Field39`, axioms
+`[propext, Classical.choice, Quot.sound]`, the Expr probe against `Remaining11.c12_39` passes. Every leg L31 imports
+is DONE; one leg below it is not as frozen: builder 3's L16 (`count2` false as frozen, `count2'` proved), which
+L21 `count_end` (DONE, frozen statement) uses in its primed form. A Lean check of the assembly from the package's
+remaining hypotheses, not a Lean proof of conjecture 12. Nothing of mine running on ivory or eventeo.
+
+| leg | modules (lines) | compile | check file | state |
+|---|---|---|---|---|
+| L24 V3 | `R12V3Lem` (579), `R12V3Hit` (463) | 18.9 s, 35.7 s | `R12CheckL24` (20) | DONE |
+| L23 V2 | `R12V2Per` (176), `R12V2T58p` … `R12V2T63n` (12 × 47), `R12V2Arc` (62) | 8.9 s, 12 × ~8.7 s, 4.8 s | `R12CheckL23` (16) | DONE |
+| L22 V1 | `R12V1Shape` (184) | 27.1 s | `R12CheckL22` (20) | DONE |
+| L30 F6 | `R12F6Sum` (76) | 7.1 s | `R12CheckL30` (23) | DONE |
+| L26 | `R12F2NoEnd` (54) | 4.5 s | `R12CheckL26` (29) | DONE |
+| L29 F5 | `R12F5Two` (102) | 6.7 s | `R12CheckL29` (21) | DONE |
+| L27 F3 | `R12F3End` (48) | 9.9 s | `R12CheckL27` (17) | DONE |
+| L31 F7 | `R12F7Field` (40) | 4.6 s | `R12CheckM3` (32, 4.5 s) | compiled; DONE subject to L16 |
+
+All 30 sources: same sha256 on ivory and eventeo, every `.olean` present (script, 10:37). Every statement equal to
+the sketch token for token (script); the proofs of `cube_end`, `tab_split`, `no_end_12`, `c12_39_R12` verbatim
+(script). No forbidden word. One `set_option maxHeartbeats 4000000` (finite) on `arc_hit`.
+
+## L31 `R12F7Field` + `R12CheckM3`
+
+- `c12_39_R12`: the sketch's proof (R12Final 101–120) verbatim; imports `R12F5Two`, `R12F3End`, `R12F4Int`
+  (builder 2), `R12F6Sum`, `R12Local`. `R12CheckM3` (imports `F12S.Remaining11`): `example : Field39 :=
+  c12_39_R12`, the three examples and the Expr probe of R12Probe 27–44; log: "Field39: body is Expr-equal to the
+  type of the field Remaining11.c12_39"; axioms of `c12_39_R12`: the three standard ones.
+
+## L27 `R12F3End` (F3 `end_row3`)
+
+- `end_row3_skel` with its one sub-goal closed: `q·3y³ − t = 512·(kH)`, `q ∈ {1, 3, 7}`, `|t| ∈ {3, 9}` (from
+  `Tab 9` minus `NonCube 9`), then `f3_res` (12 cases, `omega`). Helper `f3_res`.
+
+## L29 `R12F5Two` (F5 `two_run_data`)
+
+- Route R-8 as written: `c12_0_holds`; `f5_row3` (F1 `end_rows`, F2 `no_end_12`); `f5_period` (`gN m (3y) = 9`,
+  `Window.period`); endpoints by `not_KGe_top`, `not_JGe_zero`, `not_JGe_top`; the length arithmetic by `omega`.
+  Imports `F12S.Next.C0`, `R8SFinal`, `R12F1Rows`, `R12F2NoEnd`.
+
+## L26 `R12F2NoEnd`
+
+- `cube_end` (R12Ends 125–137) and `tab_split`, `no_end_12` (R12Final 38–57) verbatim; its six inputs were DONE
+  (L25, L15 builder 1; L21 builder 3; L22, L23, L24 mine) when compiled at 10:31.
+
+## L30 `R12F6Sum` (F6 `digit_sum`)
+
+- Imports `F12S.PropV` only. Length bounds as in `Next.C0.lw_eq`; `Nat.modEq_digits_sum` modulo 512 and modulo
+  `m`; `PropV.nice_sum`. Hypotheses `hu hv hA hAC hAm hCm hi58` beyond `1024 ∣ m` are not used.
+
+## L22 `R12V1Shape` (V1 `cube_shape`)
+
+- `v1_mod3` (cubes modulo 9), `v1_mod2` (cubing injective on odd residues modulo `2^j`), `v1_core` (the shape,
+  oddness of `h` from `3H = h(y² + εy + 1)` and `gcd(H, q) = 1`). Imports `R12Defs` only.
+
+## L23 `R12V2Arc` (V2 `arc_all`)
+
+- Timing first (12 cases at i = 58 in a probe module: 4.8 s with the import; probe deleted on both machines).
+- `R12V2Per`: `v2_period` (`arcLen` at `64m` equals `arcLen` at `m`: `b₀` and `z` move by integers divisible by
+  `48g`, every field equal), `v2_step`, the list `v2_shapes` (108) with `v2_shape_mem` (by `decide +kernel` over
+  `q ≤ 32`, `h < 97`, `e ∈ ±{1, 2}`), `v2_pick`. Imports `R12V3Lem` (the named fields of `arcLen`).
+- Tables: one module per `(i, side)`, 108 cases each, data = `arc.json` (first-found certificates), one
+  `decide +kernel` per module (~4.5 s of kernel time each); `v2_P…` checks the table's shapes by `rfl`.
 
 ## L24 `R12V3Hit` (V3 `arc_hit`): DONE
 

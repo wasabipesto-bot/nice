@@ -1,0 +1,44 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "(none)",
+  "new": "F12S.18 added above TL.2",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 316,
+  "old": "Separately, `c12_34` is proved in Lean as a stand-alone theorem from its written proof and audited, with a second kernel (F12S.17); it is not yet integrated, so the package still lists it as a hypothesis.",
+  "new": "Separately, `c12_34` and `c12_39` are proved in Lean as stand-alone theorems from their written proofs and audited, each with a second kernel (F12S.17, F12S.18; round 12 with one inner design statement corrected, the written text not affected); they are not integrated, so the package still lists them as hypotheses.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 252,
+  "old": "`c12_34` is proved in Lean as a stand-alone theorem and audited, not yet integrated (F12S.17);",
+  "new": "`c12_34` and `c12_39` are proved in Lean as stand-alone theorems and audited, not integrated (F12S.17, F12S.18);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 481,
+  "old": "`c12_34` is proved as a stand-alone theorem and audited (F12S.17), not yet integrated.",
+  "new": "`c12_34` and `c12_39` are proved as stand-alone theorems and audited (F12S.17, F12S.18), not integrated.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 485,
+  "old": "`c12_34` is proved stand-alone, not integrated (F12S.17).",
+  "new": "`c12_34` and `c12_39` are proved stand-alone, not integrated (F12S.17, F12S.18).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 103,
+  "old": "computations of (i)); integrated and audited, the second kernel's replay of it not completed.",
+  "new": "computations of (i)); integrated and audited, the second kernel's replay of it not completed; two of the 15\n  (`c12_34`, `c12_39`) are proved in Lean as stand-alone theorems and audited, not integrated.",
+  "times": 1
+ }
+]

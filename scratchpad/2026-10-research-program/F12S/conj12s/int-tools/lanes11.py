@@ -17,11 +17,11 @@ CAP_MB = 2500
 files = sorted(pkg.glob("F12S/**/*.lean")) + sorted(pkg.glob("Lumen/*.lean")) + sorted(pkg.glob("*.lean")) \
     + sorted(pkg.glob("probe-tools/*.lean")) + sorted(pkg.glob("WeylTop/**/*.lean")) + sorted(pkg.glob("F12/**/*.lean")) \
     + sorted(pkg.glob("Generated/*.lean")) + sorted(pkg.glob("R6/*.lean")) + sorted(pkg.glob("R7/*.lean")) \
-    + sorted(pkg.glob("R8S/*.lean")) + sorted(pkg.glob("R8N/*.lean")) + sorted(pkg.glob("R9/*.lean")) + sorted(pkg.glob("R10/*.lean"))
+    + sorted(pkg.glob("R8S/*.lean")) + sorted(pkg.glob("R8N/*.lean")) + sorted(pkg.glob("R9/*.lean")) + sorted(pkg.glob("R10/*.lean")) + sorted(pkg.glob("R11/*.lean")) + sorted(pkg.glob("R12/*.lean"))
 mod = {}
 for f in files:
     r = f.relative_to(pkg)
-    name = r.stem if (r.parts[0] in ("Lumen", "probe-tools", "Generated", "R6", "R7", "R8S", "R8N", "R9", "R10") or len(r.parts) == 1) \
+    name = r.stem if (r.parts[0] in ("Lumen", "probe-tools", "Generated", "R6", "R7", "R8S", "R8N", "R9", "R10", "R11", "R12") or len(r.parts) == 1) \
         else ".".join(r.with_suffix("").parts)
     mod[name] = f
 imps = {n: re.findall(r"^import\s+(\S+)", f.read_text(), re.M) for n, f in mod.items()}
@@ -47,6 +47,11 @@ for fn, tag in (("r6a-driver2b.log", "R6 audit 2b"), ("r7a-driver.log", "R7 audi
         if m and m.group(1) in mod and (m.group(1) not in cost or cost[m.group(1)][2] != "INT10"):
             cost[m.group(1)] = (float(m.group(2)), float(m.group(3)), tag)
 
+for fn in ("r10a-run.log", "r11a-run.log", "r12a-run.log"):   # INT12: the round 10-12 auditors' logs
+    for line in (ev / fn).read_text().split("\n"):
+        m = re.match(r"(\S+) exit 0 start \S+ wall ([\d.]+) s peak (\d+) MB", line)
+        if m and m.group(1) in mod and m.group(1) not in cost:
+            cost[m.group(1)] = (float(m.group(2)), float(m.group(3)), fn)
 mods = sys.argv[2].split() if len(sys.argv) > 2 else list(mod)
 laneB = [n for n in mods if free[n] and n in cost and cost[n][1] <= CAP_MB]
 laneA = [n for n in mods if n not in laneB]

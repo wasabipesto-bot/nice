@@ -171,20 +171,20 @@ theorem sep_noncube {i d y q : ℕ} {H t : ℤ} (hi58 : 58 ≤ i) (hd : d = 1 �
     have heq := k4_core hP (Or.inl rfl) hq32 ht hPm hrel' hv200 hle
     have hn := congrArg Int.natAbs heq
     simp only [Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast, Int.natAbs_one, mul_one] at hn
-    exact k4_tab1 _ hmem _ _ hv1 (by simp only; linarith)
+    exact k4_tab1 _ hmem (v₁ * (y : ℤ) ^ 2 - n * 2 ^ kcnt 1 i).natAbs v₁.natAbs hv1 (by dsimp only; linarith)
   · have hrel' : (q : ℤ) * (1 * (y : ℤ) ^ 3) = ((9 * 2 ^ i : ℕ) : ℤ) * H + t := by
       rw [← hrel]; simp [Zrow]
     have heq := k4_core hP (Or.inl rfl) hq32 ht hPm hrel' hv200 hle
     have hn := congrArg Int.natAbs heq
     simp only [Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast, Int.natAbs_one, mul_one] at hn
-    exact k4_tab8 _ hmem _ _ hv1 (by simp only; linarith)
+    exact k4_tab8 _ hmem (v₁ * (y : ℤ) ^ 2 - n * 2 ^ kcnt 8 i).natAbs v₁.natAbs hv1 (by dsimp only; linarith)
   · have hrel' : (q : ℤ) * (3 * (y : ℤ) ^ 3) = ((9 * 2 ^ i : ℕ) : ℤ) * H + t := by
       rw [← hrel]; simp [Zrow]
     have heq := k4_core hP (Or.inr rfl) hq32 ht hPm hrel' hv200 hle
     have hn := congrArg Int.natAbs heq
     simp only [Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast] at hn
     norm_num at hn
-    exact k4_tab9 _ hmem _ _ hv1 (by simp only; linarith)
+    exact k4_tab9 _ hmem (v₁ * (y : ℤ) ^ 2 - n * 2 ^ kcnt 9 i).natAbs v₁.natAbs hv1 (by dsimp only; linarith)
 
 end F12S.R12
 
