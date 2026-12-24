@@ -1,0 +1,29 @@
+2026-12-24T06:54:30Z
+files or directories under nice1-audit newer than its END marker: 0
+files under nice1-audit: 2543
+total 512196
+drwxr-xr-x   2 claude claude      4096 Dec 24 01:53 .
+drwxr-xr-x 287 claude claude     12288 Dec 24 01:41 ..
+-rw-r--r--   1 claude claude     17374 Dec 24 01:44 closure.log
+-rw-r--r--   1 claude claude      7121 Dec 24 01:39 ClosureR3.lean
+-rw-r--r--   1 claude claude       168 Dec 24 01:44 closure.run
+-rw-r--r--   1 claude claude       427 Dec 24 01:51 cmp.log
+-rw-r--r--   1 claude claude       171 Dec 24 01:53 count.log
+-rw-r--r--   1 claude claude      2013 Dec 24 01:51 CountR3.lean
+-rw-r--r--   1 claude claude        84 Dec 24 01:53 count.run
+-rw-r--r--   1 claude claude   1341146 Dec 24 01:44 decls-all.tsv
+-rw-r--r--   1 claude claude         0 Dec 24 01:45 driver.out
+-rw-r--r--   1 claude claude        30 Dec 24 01:51 END
+-rw-r--r--   1 claude claude       235 Dec 24 01:49 export.log
+-rw-r--r--   1 claude claude     10076 Dec 24 01:53 module-counts.tsv
+-rw-r--r--   1 claude claude       933 Dec 24 01:49 nanoda.json
+-rw-r--r--   1 claude claude      3691 Dec 24 01:51 nanoda.log
+-rw-r--r--   1 claude claude 523041823 Dec 24 01:49 nice1.ndjson
+-rw-r--r--   1 claude claude      3789 Dec 24 01:45 run-cmp.sh
+501M	/home/claude/research/nice1-audit-cmp
+325M	/home/claude/research/nice1-audit
+-rw-r--r-- 1 claude claude 0 Dec 23 23:34 /home/claude/research/keep-up.nice1-audit
+my processes on eventeo matching the audit:
+  57213   0     649 bash /home/claude/research/n4-audit/batch.sh N4/ReadyRate N4/HighRate N4/ExteriorRate N4/ExteriorLimit N4/Main N4/Rate N
+(end of list)
+ALL DONE 2026-12-24T06:51:08Z

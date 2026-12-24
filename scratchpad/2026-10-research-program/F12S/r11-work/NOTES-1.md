@@ -2,7 +2,15 @@
 
 ## State and next step
 
-(06:50 UTC) L2 DONE (06:48). Working on L18 (E3, `R11E3Refl`). Nothing of mine runs on eventeo.
+(06:58 UTC) L2 DONE (06:48), L18 DONE (06:57). Working on L13 (O1, `R11O1Class`). Nothing of mine runs on eventeo.
+
+## L18 (E3 `end_Qodd`, module `R11E3Refl`): DONE
+
+- `R11E3Refl.lean` (~230 lines), imports `R11Defs`, `R10E2Odd`. Compiled 06:53:44–06:53:59 UTC, exit 0, 14.9 s,
+  6,637 MB. `R11CheckL18`: exit 0 (06:57:17, 4.8 s); axioms `[propext, Classical.choice, Quot.sound]`. No `sorry`.
+- Port of round 10's `even_oddq` to `m = 8P`: own congruences `l18_cong1` (needs `e·w` even: for `e = 1`, `S` odd
+  and `P` odd give `w` even), `l18_cong2`, `l18_num` (`|t| ≤ 17`), `l18_facts` (`Q ≤ 9`); inset 162 = 9·18.
+  Reused from `R10E2Odd`: `e2_cube_inj`, `e2_A`, `e2_lab`, `e2_shift`, `e2_diff`, `e2_tri`.
 
 ## L2 (W1 `wtab_bound`, module `R11W1Tab`): DONE
 

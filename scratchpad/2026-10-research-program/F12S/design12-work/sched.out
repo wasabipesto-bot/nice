@@ -18,13 +18,13 @@ lower bounds: seven builders 239 min, four builders 418 min
 == seven builders (Amendment 1)
   A:  245 min  2240 lines  L0@5 L1@30 L2@110 L3@140 L19@195 L25@245
   B:  250 min  2200 lines  L4@45 L22@100 L5@180 L30@220 L28@250
-  C:  235 min  2000 lines  L6@60 L7@105 L20@235
-  D:  225 min  1900 lines  L8@60 L9@145 L10@150 L11@195 L15@225
+  C:  235 min  2000 lines  L6@60 L20@190 L7@235
+  D:  225 min  1900 lines  L8@60 L9@145 L10@150 L11@195 L15@240
   E:  250 min  2000 lines  L12@45 L13@85 L14@160 L29@255 L27@250
-  F:  225 min  1800 lines  L16@60 L18@120 L17@185 L21@240
+  F:  225 min  1800 lines  L16@60 L18@120 L17@185 L21@225
   G:  240 min  1980 lines  L24@120 L23@210 L26@250 L31@260
   rule 6: L31 DONE at 260 min (4.3 h); strict: L31 at 455 min (7.6 h)
-  M1: rule 6 180 min, strict 180 min
+  M1: rule 6 235 min, strict 235 min
   M2: rule 6 250 min, strict 345 min
   M3: rule 6 260 min, strict 455 min
 == four builders (Amendment 1)
@@ -36,3 +36,27 @@ lower bounds: seven builders 239 min, four builders 418 min
   M1: rule 6 230 min, strict 230 min
   M2: rule 6 420 min, strict 430 min
   M3: rule 6 430 min, strict 540 min
+== seven builders, comparison, C: L6, L7, L20
+  A:  245 min  2240 lines  L0@5 L1@30 L2@110 L3@140 L19@195 L25@245
+  B:  250 min  2200 lines  L4@45 L22@100 L5@180 L30@220 L28@250
+  C:  235 min  2000 lines  L6@60 L7@105 L20@235
+  D:  225 min  1900 lines  L8@60 L9@145 L10@150 L11@195 L15@225
+  E:  250 min  2000 lines  L12@45 L13@85 L14@160 L29@255 L27@250
+  F:  225 min  1800 lines  L16@60 L18@120 L17@185 L21@240
+  G:  240 min  1980 lines  L24@120 L23@210 L26@250 L31@260
+  rule 6: L31 DONE at 260 min (4.3 h); strict: L31 at 455 min (7.6 h)
+  M1: rule 6 180 min, strict 180 min
+  M2: rule 6 250 min, strict 345 min
+  M3: rule 6 260 min, strict 455 min
+== seven builders, comparison, C: L20, L6, L7
+  A:  245 min  2240 lines  L0@5 L1@30 L2@110 L3@140 L19@195 L25@245
+  B:  250 min  2200 lines  L4@45 L22@100 L5@180 L30@220 L28@250
+  C:  235 min  2000 lines  L20@130 L6@190 L7@235
+  D:  225 min  1900 lines  L8@60 L9@195 L10@200 L11@205 L15@240
+  E:  250 min  2000 lines  L12@45 L13@85 L14@205 L29@255 L27@250
+  F:  225 min  1800 lines  L16@60 L18@120 L17@185 L21@225
+  G:  240 min  1980 lines  L24@120 L23@210 L26@250 L31@260
+  rule 6: L31 DONE at 260 min (4.3 h); strict: L31 at 505 min (8.4 h)
+  M1: rule 6 235 min, strict 235 min
+  M2: rule 6 250 min, strict 395 min
+  M3: rule 6 260 min, strict 505 min

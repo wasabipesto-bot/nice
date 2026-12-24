@@ -61,9 +61,10 @@ SEVEN_BEFORE = {  # the owners of the first design, with L26 given to G (for com
 }
 
 SEVEN = {  # Amendment 1: K4 (L19) from F to A, the final leg L31 from A to G; orders chosen for the hand-overs
+           # (builder C: the first action k5a_scalars, then R1, K5a, R2)
     "A": ["L0", "L1", "L2", "L3", "L19", "L25"],
     "B": ["L4", "L22", "L5", "L30", "L28"],
-    "C": ["L6", "L7", "L20"],
+    "C": ["L6", "L20", "L7"],      # K5a (the statement to watch) before R2; the same M3 as L6, L7, L20
     "D": ["L8", "L9", "L10", "L11", "L15"],
     "E": ["L12", "L13", "L14", "L29", "L27"],
     "F": ["L16", "L18", "L17", "L21"],
@@ -171,3 +172,8 @@ if __name__ == "__main__":
     report("seven builders, owners of the first design with L26 at G (comparison)", SEVEN_BEFORE)
     report("seven builders (Amendment 1)", SEVEN)
     report("four builders (Amendment 1)", FOUR)
+    # two other orders of builder C, for comparison only
+    for name, order in (("C: L6, L7, L20", ["L6", "L7", "L20"]), ("C: L20, L6, L7", ["L20", "L6", "L7"])):
+        alt = dict(SEVEN)
+        alt["C"] = order
+        report("seven builders, comparison, " + name, alt)

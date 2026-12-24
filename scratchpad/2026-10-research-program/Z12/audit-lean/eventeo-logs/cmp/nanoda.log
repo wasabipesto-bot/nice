@@ -1,0 +1,98 @@
+nanoda start 2026-12-24T06:49:50Z
+theorem r3_dan_conj1 : DanR3.conj1 := _
+
+theorem r3_expanded :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem DanR3.powTwoFamily b → LE.le B b → LE.le
+      (DanR3.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 1))
+      (HMul.hMul (HMul.hMul (HDiv.hDiv b (OfNat.ofNat 2)) (HSub.hSub (HDiv.hDiv b (OfNat.ofNat 2)) (OfNat.ofNat 1)))
+        (DanR3.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 0)))) :=
+  _
+
+theorem Niceness.conjecture_one : Niceness.conj1 := _
+
+def DanR3.conj1 :
+  Sort 0 :=
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem DanR3.powTwoFamily b → LE.le B b → LE.le
+      (DanR3.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 1))
+      (HMul.hMul (HMul.hMul (HDiv.hDiv b (OfNat.ofNat 2)) (HSub.hSub (HDiv.hDiv b (OfNat.ofNat 2)) (OfNat.ofNat 1)))
+        (DanR3.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 0))))
+
+def Niceness.conj1 :
+  Sort 0 :=
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → LE.le
+      (Niceness.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 1))
+      (HMul.hMul (HMul.hMul (HDiv.hDiv b (OfNat.ofNat 2)) (HSub.hSub (HDiv.hDiv b (OfNat.ofNat 2)) (OfNat.ofNat 1)))
+        (Niceness.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 0))))
+
+theorem Niceness.Audit.Corollaries.not_conj2 : Not Niceness.conj2 := _
+
+theorem Niceness.Audit.Corollaries.nice_numbers_unbounded (B : Nat) :
+  Exists (fun (b : Nat) => And (GE.ge b B) (Exists (fun (n : Nat) => And (GE.ge n B) (Niceness.Nice b n)))) :=
+  _
+
+theorem Niceness.Audit.Corollaries.exists_other_nice :
+  Exists (fun (b : Nat) => Exists (fun (n : Nat) => And (Niceness.Nice b n) (Ne b (OfNat.ofNat 10)))) :=
+  _
+
+theorem Niceness.Audit.Corollaries.every_large_base :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → Exists (fun (a : Nat) => Niceness.Nice b a)) :=
+  _
+
+theorem Niceness.Audit.Corollaries.many_nice :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → LE.le
+      (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.Audit.Corollaries.growth (B : Nat) :
+  Exists
+    (fun (b : Nat) =>
+    And (GE.ge b B)
+      (LE.le
+        (HPow.hPow (Nat.cast b) (HMul.hMul (HDiv.hDiv (OfNat.ofNat 2) (OfNat.ofNat 3)) (Nat.cast (Niceness.rootLen b))))
+        (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.Audit.SievePos.A_pos :
+  forall {b : Nat},
+  Membership.mem Niceness.powTwoFamily b → LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 7)) b → LT.lt
+    (OfNat.ofNat 0) (Finset.card (Niceness.A b)) :=
+  _
+
+def Niceness.Nice (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  Niceness.Pandigital n (Niceness.word n (OfNat.ofNat 2) (OfNat.ofNat 3) a._@._internal._hyg.0)
+
+def Niceness.Pandigital (b : Nat) (w : List Nat) : Sort 0 := List.Perm w (List.range b)
+
+def Niceness.powTwoFamily :
+  Set Nat :=
+  Set.ofPred
+    (fun (b : Nat) =>
+    Exists
+      (fun (k : Nat) =>
+      And (LE.le (OfNat.ofNat 3) k) (And (Not (Dvd.dvd (OfNat.ofNat 4) k)) (Eq b (HPow.hPow (OfNat.ofNat 2) k)))))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 59877 declarations with no errors
+MEASURE wall_s=77.8 peak_rss_MiB=605 user_s=139.5 sys_s=0.4 exit=0
+nanoda exit 0 end 2026-12-24T06:51:08Z

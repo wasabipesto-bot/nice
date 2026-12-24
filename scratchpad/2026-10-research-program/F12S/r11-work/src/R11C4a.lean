@@ -183,7 +183,6 @@ theorem l23_row22 (P Ec : ℕ) (hP : 2000000 ≤ P) (hEc : E8 P ≤ Ec) :
       show ((700 : ℕ) : ℝ) = _
       norm_num
     rw [hNr, hVr]
-    try rw [hJr]
     exact l23_core hPr (Real.sqrt_nonneg _) (Real.sq_sqrt (Nat.cast_nonneg _)) hHr hSr hRr hSRr
 
 end F12S.R11

@@ -5,11 +5,9 @@ Evidence: `W3/c4a-ref/`. I wrote none of the text under review and did not edit 
 
 ## State and next step
 
-State at 2026-12-24 06:25 UTC: the report is written; one run of mine is still going. eventeo: PID 53429, started 2026-12-24 06:22:02 UTC (date -u in the starting call), `~/research/w3-c4a-ref/run_counts.sh` = my `ref_count` for b = 7..34 one base at a time, nice 19, ulimit 1.5 GB; output `~/research/w3-c4a-ref/counts_7_34.txt`, end marker `~/research/w3-c4a-ref/counts.done`; hold file `~/research/keep-up.w3-c4a-ref` exists (remove after the run). Bases 7..31 done and copied (agree with the author); 32, 33, 34 pending (estimated minutes to about half an hour in all). An earlier start, PID 52386 at 06:17:51 UTC, ended at once without output (a missing timing tool). Nothing of mine runs on ivory or the M4 (the M4 was not used).
+State at 2026-12-24 07:06 UTC: **complete.** The count run (eventeo PID 53429, started 06:22:02 UTC) ended by itself (marker written 07:02 UTC); outputs copied to `W3/c4a-ref/counts_7_34.txt`, `counts_time.txt` (b = 34 took 1,378 s); hold file `~/research/keep-up.w3-c4a-ref` removed at 07:06 UTC; `ps -u claude` on eventeo shows nothing of mine. An earlier start, PID 52386 at 06:17:51 UTC, ended at once without output (a missing timing tool). Nothing of mine runs on ivory, eventeo or the M4 (the M4 was not used). The author's repairs of 06:31 UTC are confirmed in the last section, which holds the FINAL verdict table.
 
-Everything else is written below. Next step, if resumed: copy `counts_7_34.txt` from eventeo
-(`~/research/w3-c4a-ref/`) to `W3/c4a-ref/`, compare it line by line with the author's table (§3.3), fill the
-line "Exact counts" in §3 of this report, remove the hold file `~/research/keep-up.w3-c4a-ref`, hand back.
+Next step: none for this report. The table of §1 is the interim one (before the repairs); the final one is at the end.
 
 ## 1. Verdicts, statement by statement
 
@@ -33,7 +31,7 @@ line "Exact counts" in §3 of this report, remove the hold file `~/research/keep
 | Remark (family inside A_b) [P] | yes | proved as stated (sufficient conditions only, as written) |
 | Prop. W‴ [P] (constants 108, 72, s ≥ 8) | yes | proved as stated; constants re-derived; s ≥ 8 is only needed for I ≥ 1 |
 | §5 R1, R2 [P] marks | the congruence of R2 yes; the cell counts are model counts | label defect (D5), no false statement |
-| [C] Q, Z table, b = 7..40 | — | reproduced exactly for b = 7..31 by an independent program (see §3) |
+| [C] Q, Z table, b = 7..40 | — | reproduced exactly for b = 7..34 by an independent program (see §3) |
 | [C] Lemma W exhaustive b ≤ 34, window identity, exhibits | — | not re-run as such; Lemma W tested at 26 other bases, the seven exhibit rectangles' hypotheses re-checked exactly (§3) |
 
 No [P] statement is false. No [J] is used inside a [P] proof (§6 below).
@@ -102,7 +100,7 @@ follows: failure needs ¬(a), hence M > b^(k′/δ), and ¬(b).
 ≥ 2L − 1 − s ≥ s, so disjoint from the low positions) and of n³ (positions ≥ 3L − 2 − s ≥ 2L exactly when
 L − s ≥ 2, i.e. L ≥ 3, i.e. b ≥ 12); positions are distinct, so the forced list is a sub-multiset of
 `cubeExterior`; the window positions L..L+s−1 lie in [L, 2L). [C] `MiddleUsesLeftover` holds for no n ∈ A_b at
-b = 12..31 (my `ref_count`, column MUL), so the implication is only vacuously tested there; I tested the two
+b = 12..34 (my `ref_count`, column MUL), so the implication is only vacuously tested there; I tested the two
 structural facts the proof rests on instead: forced list ⊆ exterior as multisets and window = first s entries of
 `cubeMiddle`, on 2,000 random n with λ(n) = b at each of 20 bases from 8 to 200: no exception
 (`prop32_struct.txt`).
@@ -183,7 +181,7 @@ a, the step b^h and I × J copied from §4.3 (k = 0), the hypotheses of Theorem 
 (b = 64, 80, 100, 120, 97, 98, 128); I is maximal at all seven, J at the four κ = 0 ones (D7 (c)); 2,000 random
 pairs of each rectangle: `JoinPasses` false on all, λ(n) = b on all.
 
-**[C] Exact counts (complete lists).** `ref_count.c` (my program, unsigned 128-bit, compiled on eventeo with cc -O2, run there at nice 19; output `W3/c4a-ref/counts_7_34.partial.txt`, bases 7..31 so far): the numbers |A_b|, Q, the columns low 1..low (s−1) and Z agree exactly with the author's table at every base it lists in this range (8, 9, 10, 12, 13, 14, 17, 18, 20, 22, 24, 25, 28, 29, 30); the bases 7, 11, 15, 16, 19, 21, 23, 26, 27, 31 give |A_b| = Q = Z = 0, as the author says; disagreements: none. Prop. 3.2's column MUL is 0 at every base (vacuous test, see above).
+**[C] Exact counts (complete lists).** `ref_count.c` (my program, unsigned 128-bit, compiled on eventeo with cc -O2, run there at nice 19; output `W3/c4a-ref/counts_7_34.txt`, every base 7..34): the numbers |A_b|, Q, the columns low 1..low (s−1) and Z agree exactly with the author's table at every base it lists in this range (8, 9, 10, 12, 13, 14, 17, 18, 20, 22, 24, 25, 28, 29, 30, 32, 33, 34; at b = 34: |A_b| = 873,354,282, Q = 95,758,887, Z = 26,972,781); the bases 7, 11, 15, 16, 19, 21, 23, 26, 27, 31 give |A_b| = Q = Z = 0, as the author says; disagreements: none. Prop. 3.2's column MUL is 0 at every base (vacuous test, see above).
 
 ## 4. The word model (task 4)
 
@@ -233,8 +231,61 @@ Nowhere in a proof. Places where [J] and [P] sit side by side, correctly separat
 ## 8. Not covered
 
 - The author's exhaustive Lemma W run for b = 7..34 and the count "3,889 pairs removed by the window alone"; the
-  window identity run at b = 60..300; the exhibits' Q columns and alive shares (§4.3); the counts for b = 32..40
+  window identity run at b = 60..300; the exhibits' Q columns and alive shares (§4.3); the counts for b = 35..40
   (b = 37, 38, 40 need about 10^10 to 10^11 steps of my program).
 - C4.2's argument (taken by the author as [L]; I only checked that its cost formula is quoted correctly).
 - The proofs behind [L1], [L2] (statements read only).
 - §5 as a whole ([J]); the numbers 0.094, 0.045 of §4.3.
+
+## 9. Confirmation of the repairs (author's changes of 2026-12-24 06:31 UTC, read at the listed places)
+
+| Defect | Place in `W3/C4-PROVE.md` (578 lines) | Finding |
+|---|---|---|
+| D1 | §0 item 2 (l. 52), Prop. 2.1 (l. 121–125) | repaired as proposed: "+ M" added to both; Prop. 2.1 now states δ ≤ 1 and C = 2c₁ (correct: c₁b^(k₁)(1 + M + \|X\|\|Y\|) ≤ 2c₁b^(k₁+k′)(1 + M^(2−δ) + Z) under (a)). |
+| D2 | Cor. 2.3 (l. 143–156) | repaired as proposed, with a proof: cost ≤ c₂b^(k₂)(1 + M + 2\|X\|\|Y\|) ≤ 4c₂b^(k₂+k′)(1 + M^(2−δ) + Z) on (a); (b) as before. Checked: correct. |
+| D3 | Prop. 3.2 (l. 193–198) | repaired as proposed (λ ≤ 5L − 5 < b), and the validity of the pair (x, y) is now stated. Correct. |
+| D4 | §3.1 (b) (l. 180–183) | repaired as proposed: "both lists shorter than B^(19/20) are outside it", with the quotation from C4.2's notes. Correct. |
+| D5 | §5.1 R1 (l. 503), R2 (l. 508) | repaired as proposed: R1 [J]; R2 [P] on the congruence only, [J] on the rest. |
+| D6 | §4.2 "What this gives" (l. 433–438) | repaired differently and correct: the claim is now the new [P] sentence below plus a [J] on the alive entries. |
+| D7 (a), (b), (c) | l. 221 "up to 4s"; l. 413 "(r₁ + r₂) mod (b − 1) ∈ R_b"; §4.3 l. 443–447 (how J and I are chosen, J not maximal at κ = 1, as found) | repaired as proposed. |
+| Remarks on Theorem K and Prop. 4.1 | §0 item 3 (l. 61–63), §3.4 (l. 292–294), §4.1 (l. 331–333) | taken in; the sentences say exactly what I said; nothing new claimed. |
+
+**The new [P] sentence (l. 433–436).** "Where ⌊b^(s/2−2)/108⌋ ≥ 2^(b/(1−δ)), the κ = 0 rectangle has room for
+lists of every size in regime (iii); as s/2 − 2 ≥ (b − 46)/20, that inequality holds for all large b (an estimate
+of the threshold: ln b ≈ 20·ln 2/(1 − δ), b ≈ e^(14/(1−δ))), and at no base of the exhibits." Checked:
+(1) W″ gives I, J ≥ ⌊b^(s/2−2)/108⌋ for s ≥ 6, and any initial segments of the progressions X, Y are valid inputs
+on which `joinOutput` is empty (Theorem W′), so every M up to that number is realised: correct. (2) s ≥ (b − 6)/10
+gives s/2 − 2 ≥ (b − 46)/20: correct. (3) b^((b−46)/20)/108 ≥ 2^(b/(1−δ)) for all large b: correct (the left side
+grows like e^(b ln b/20)). (4) The threshold is labelled an estimate (it drops the −46 and the 108); it is one,
+and nothing rests on it. (5) At b ≤ 128, s ≤ 13: b^(4.5)/108 < 2^25 < 2^128 ≤ 2^(b/(1−δ)): "at no base of the
+exhibits" is correct. Small precision: the sentence needs s ≥ 6 (W″'s hypothesis), implied for large b. Also the
+κ = 0 family lies in A_b only for b ≡ 0, 4 (mod 5) (the Remark); the sentence speaks of room in the rectangle, not
+of (i), so it is correct as written. **No new defect.**
+
+## 10. FINAL verdict table (after the repairs)
+
+| Statement | Verdict |
+|---|---|
+| Lemma 1.1 [P] | proved as stated; matches the pinned objects exactly |
+| Sizes (§1) [P] | proved |
+| Prop. 2.1 [P] (with + M, δ ≤ 1) | proved |
+| Prop. 2.2 [P] | proved |
+| Cor. 2.3 [P] (one program, the mask join) | proved |
+| §3.1 (a) arithmetic on C4.2's cost formula [P] | proved (formula quoted correctly) |
+| Prop. 3.1 [P] | proved |
+| Prop. 3.2 [P] | proved |
+| Cor. 3.3 [P from L1, L2] | proved, conditional on [L1] (pinned conj3, proved and audited elsewhere) and [L2] (W2 Lemma 3), both used within their hypotheses |
+| Theorem K [P] | proved; δ = δ₀/2 on inputs with M ≥ b²·4^b, as stated; not a reduction of conj4 as a whole (now said in the text) |
+| Prop. 4.1 [P] | (a) proved; (b), (c) by definition, now said in the text |
+| Lemma W, its corollary, the example W(U/3, y) = y² [P] | proved |
+| Theorem W′ [P] | proved |
+| Prop. W″ [P] | proved; constants re-derived; [C] tested at every a at the smallest admitted sizes and 13 more bases |
+| Remark (family inside A_b) [P] | proved; [C] tested in all four residue classes |
+| Prop. W‴ [P] | proved; constants re-derived; [C] tested likewise |
+| §4.2 new sentence on room in regime (iii) [P] | proved |
+| §5.1 R2 congruence [P] | proved |
+| [C] Q, Z, low-w columns, \|A_b\| | reproduced exactly for every b = 7..34 by an independent program; b = 37, 38, 40 counted by the author's program only |
+| [C] Lemma W b ≤ 34, window identity, exhibits | not re-run as such; Lemma W and the corollary tested at 26 further bases (12..256), the seven exhibit rectangles' hypotheses re-checked exactly |
+
+Nothing in the report claims conjecture 4, and nothing should be recorded as such. The verdicts are mine alone
+(one referee).

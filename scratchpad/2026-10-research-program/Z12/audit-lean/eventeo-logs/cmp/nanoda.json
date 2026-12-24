@@ -1,0 +1,18 @@
+{
+  "export_file_path": "/home/claude/research/nice1-audit-cmp/nice1.ndjson",
+  "use_stdin": false,
+  "num_threads": 2,
+  "stack_size_bytes": 1073741824,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": ["r3_dan_conj1", "r3_expanded", "Niceness.conjecture_one", "DanR3.conj1", "Niceness.conj1",
+    "Niceness.Audit.Corollaries.not_conj2", "Niceness.Audit.Corollaries.nice_numbers_unbounded",
+    "Niceness.Audit.Corollaries.exists_other_nice", "Niceness.Audit.Corollaries.every_large_base",
+    "Niceness.Audit.Corollaries.many_nice", "Niceness.Audit.Corollaries.growth", "Niceness.Audit.SievePos.A_pos",
+    "Niceness.Nice", "Niceness.Pandigital", "Niceness.powTwoFamily"],
+  "pp_to_stdout": true,
+  "pp_options": {"proofs": false, "width": 120, "declar_sep": "\n\n"},
+  "print_success_message": true
+}

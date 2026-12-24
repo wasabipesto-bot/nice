@@ -353,6 +353,9 @@ inherited and in new modules alike.
 8. [R] The package README states that the proof "was developed with AI assistance"; the author's README reports the
    build logs as "their logs, not a build made here" in one place and "built and kernel-checked independently" in
    another. Which is the case is R3's matter.
+   [Director's note, 2026-12-24 07:02 UTC: R3 read both places (`Z12/AUDIT-LEAN.md` §0.2). The two sentences are
+   about different files: "their logs" are the three logs inside the package folder (the submitter's), and
+   `build-2026-12-23/` is a separate build by the conjectures' author. The author's README is consistent.]
 
 ## 5. Not read, not checked
 
