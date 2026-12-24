@@ -7,33 +7,375 @@ judgement, **[L]** a claim of the source or of our record not checked by me.
 
 ## State and next step
 
-- 2026-12-24 04:53 UTC: file created. Nothing read yet in the package. Next: the author's README, the package's
-  `README.md`, `GUIDE.md`, `Exact.lean`; then the module graph down from `conjecture_one`.
-- 2026-12-24 04:57 UTC: read so far [R]: the author's README; the package's `README.md`, `GUIDE.md`, `Exact.lean`, all eight
-  `notes/*.md`; `Joint.lean`, `FiniteBound.lean`, `OnlyStrips.lean`, `OneProduct.lean`, `TwoProducts.lean`, `TwoWindows.lean`,
-  the end of `Joined.lean`, `PermActual.lean`, heads of `Contour.lean`, `IntegralCharacter.lean`, `IntegralCover.lean`,
-  `Dual.lean`, `ManyCost.lean`, `ManyApprox.lean` (`split`), `ManyRegion.lean`, `ManyLocalized.lean`, `ManyCover.lean`,
-  `ManyWindows.lean`, `ManyPacket.lean`, `CarryUniform.lean`, `Strips.lean` (head), `MiddleUniform.lean` (`middle`).
-- Interim answer to question 2 (to be written out below, with declarations): the package does NOT prove our H1 or
-  (Δ-H1_K) and makes no comparison "true cubes against resampled cubes". Its two arithmetic inputs on the original
-  words are `Circle.ActualMany` and `Circle.ActualFar` (`PermActual.lean`): H1-shaped product bounds in which the
-  designated masks are small in ALL Gowers norms of order 2..t at a FIXED threshold d (not Fourier-flat only), at
-  ≥ λb positions ANYWHERE in the two words, at any exponential rate. Fourier-flat but U³-structured masks (quadratic
-  phases, our O1/N4 class) are never designated: they go to the structured part of a higher-order decomposition
-  (`Many.split`) or, as a common mask far from characters, cancel by themselves (`Core.actual_far`). The transfer is
-  a coefficient extraction by successive Cauchy estimates (`notes/contour.md`), at fixed accuracy 1/5.
-- Next: `OneRemaining.lean` (`all_but_coefficient`, `FixedError`), `Assembly.lean`, the mixing and exterior statements,
-  `MiddlePrior.lean`/`MiddleEstimate.lean` (how zeolite's `denseAH` is called), `UpperComplete.lean`, `PairedChoice.lean`,
-  `prepare.py` (list of the 39 derived modules, read only); then write §§1–4.
-- 2026-12-24 05:03 UTC: further read [R]: `OneRemaining.lean`, `Assembly.lean`, `MixingTheorem.lean` (statements), `LowComplete.lean`
-  (statements), `MiddlePrior.lean`, `MiddleDirect.lean`, `MiddleFar.lean`, `MiddleSelected.lean` (head), `MiddleGate.lean`
-  (`Ready`, `common_far`), `ManyWindows.lean` (`Top`, `Transition`), `UpperComplete.lean`, `UpperLayoutScale.lean` (head),
-  `Levels.lean` (`q_one_bound`, profiles), `PermFar.lean`/`SparseAll.lean`/`TwoProducts.lean` (statements),
-  `IntegralCharacter.lean`/`IntegralProducts.lean` (estimate definitions), the author's `corollaries/README.md`; our
-  `EX/CONDITIONAL.md` §§4, 5. Findings so far beyond the interim answer: (i) the base case of the regional induction is
-  `UpperLayout.upper_estimate : Many.Top (Many.upper (1/500000000))`, a thin window at cube position 2L, proved with
-  zeolite's window layout; `Core.prior` (cube middle, order 10^13) is proved but is NOT on the path of `conjecture_one`
-  (`Core.actual_far` is); (ii) `conjecture_one` is only the inequality Q1 <= m(m-1) Q0; existence needs the two-sided
-  `Joint.finite_bounds`, re-derived by the conjectures' author in `corollaries/Corollaries.lean` (`eventual_bounds`),
-  and `SievePos.A_pos`. Next: re-read `notes/contour.md` for the exact transfer, then write §§1-4 below.
-- Nothing of mine runs anywhere. No PID recorded.
+State at 2026-12-24 05:13 UTC (file created 2026-12-24 04:53 UTC; this section is rewritten, not appended to).
+
+- **Done:** §§0–5 below are written and answer the four questions of R1. The report is a READING report: nothing was
+  compiled, replayed or run; every [R] is source text read (§5 lists what was and was not read).
+- **Question 2 in three lines:** the package proves neither our H1 nor (Δ-H1_K) and makes no comparison of the true
+  cubes with resampled ones. It proves `Circle.ActualMany` (≥ λb positions anywhere whose single-digit masks are small
+  in all Gowers norms up to a fixed order at a fixed threshold ⇒ every exponential rate) and `Circle.ActualFar` (a
+  common mask far from every linear phase ⇒ some rate); its lemmas `Core.band` + `Core.common_far` give the H1-shaped
+  bound at a small rate (my inference from the signatures, §2.2); the contour lemma (§1.3) makes these suffice.
+- **Other findings:** `conjecture_one` is the bare inequality; the two-sided bounds 11·M ≤ 25·Q₀ ≤ 41·M and
+  11·M ≤ 100·P_ij ≤ 41·M are built inside the proof and exported only by the conjectures' author's corollaries (§3.2,
+  §4); the proof's threshold is at least 2^120000 (§3.4); the only field proved at fixed accuracy is the exterior, and
+  `Joint.ExteriorEstimate` is the one missing statement for the model rate (§3.3).
+- **Next step for a successor (none is required by the brief):** read the proof bodies of the contour lemma and its
+  net (`Contour.lean`, `Integral*.lean`), of `MiddleGate.common_far` / `Carry.word_uniform`, and of one regional step
+  (`PairedChoice.lean` and its imports); confirm the inference of §2.2 by stating it in Lean on a build machine.
+- Nothing of mine runs anywhere. No PID recorded. Only ivory was used (text reading and edits of this file).
+
+## 0. Notation and what kind of reading this is
+
+b = 2^k in `powTwoFamily` (k ≥ 3, 4 ∤ k), L = `rootLen b` = ⌊(b+3)/5⌋, A_b = `A b` (the sieve roots), word(n) = the
+digits of n² followed by the digits of n³ (least significant first), b positions in all; m = b/2;
+M = `mainTerm b` = |A_b|·(b − 1)·b!/b^b (`Estimate.lean`). A *mask* is a function f_i : ℤ/b → ℂ of modulus ≤ 1 attached to
+position i; the *word product* of a family f is ∏_i f_i(digit i of word(n)) (`Contour.wordProduct`); `Circle.bandSum b s f`
+is its sum over the roots whose square has s digits (`PermActual.lean`). Everything below marked [R] was read as Lean
+text or in the package's notes; nothing was compiled or run by me, so [R] means "this is what the source says", not
+"checked by a kernel here" (that is R3's report). The 39 modules derived from the conjecture-3 proof (31 `Aux*`,
+`LowArithmetic`, `LowBand`, `LowCurve`, `LowFourier`, `LowHead`, `Tariff`, `TariffBase`, `WeylLinear`) are generated by
+`prepare.py` and are NOT in the clone: I read only how they are called.
+
+## 1. The route
+
+**1.1 The frame (new; `Joint.lean`, `FiniteBound.lean`, `Assembly.lean`, `Levels.lean`).** [R] One complex variable z_a
+per digit LABEL a < b. `Joint.actual b` = Σ_{n∈A_b} ∏_positions z_(digit) is a polynomial of degree b; the number of
+nice numbers is its coefficient at z_0⋯z_(b−1) (`Joint.observed_ordinary`), and 4·(the number of roots with a given
+level-one profile (i, j): 2i and 2j+1 twice, 2j and 2i+1 missing) is the coefficient at the corresponding monomial
+(`Joint.observed_swap`, `Levels.HasProfile`); Q₁ is the sum of the m(m − 1) profile counts (`Levels.q_one_eq_sum`). The
+comparison object `Joint.projected p b` keeps, for every root, the 4·⌊3ηL⌋ *exterior* digits (a guard of ⌊3ηL⌋ digits at
+each end of each of the two words) and replaces the *core* digits of BOTH words by all digit strings, weighted by a
+kernel made of the rational frequencies with odd denominator ≤ ⌊e^(C₀b)⌋ (`fractions`, `kernel`, `weight`, `splice`);
+`Joint.discrepancy_eq` says factor·coeff(actual − projected) = observed − value. Three inequalities at one base, each at
+relative accuracy 1/5, are collected in `Joint.Bounds p b t` (t = the pandigital target or one profile):
+- `coefficient`: 5·|factor·coeff(actual − projected)| ≤ M;
+- `permutation`: for every root with a possible exterior, 5·|tokenSum − (b − 1)(b − r)!/b^(b−r)| ≤ (b − 1)(b − r)!/b^(b−r),
+  r = 4·guard (`mainPerInjection`): the projected core, given the exterior, counts like b − r free labels;
+- `exterior`: 5·|Σ_n assignments − |A_b|·(b)_r/b^r| ≤ |A_b|·(b)_r/b^r (`expectedInjections`): the exterior digits are
+  injective (compatible with the target inventory) as often as independent digits would be.
+`Joint.finite_bounds`: `Bounds p b t` ⇒ 11·M ≤ 25·observed ≤ 41·M ((4/5)² − 1/5 and (6/5)² + 1/5; `product_formula` joins
+the two main factors). `finite_conclusion`: with the bounds for the pandigital target and for one profile,
+100·P_ij ≤ 41·M ≤ 44·M ≤ 100·Q₀, hence P_ij ≤ Q₀ for every profile, hence Q₁ ≤ m(m − 1)·Q₀ (`q_one_bound`).
+`fixed_accuracy`: (∃ B, ∀ b ≥ B in the family, ∀ t, ∃ p, `Bounds p b t`) ⇒ `conj1`.
+
+**1.2 The three fields.** [R]
+- *Exterior*: `Low.eventual_exterior` (`LowComplete.lean`), threshold `max (2^120000) (5K)` with K > 3840/(3η). Proof (per
+  `notes/exterior.md`; Lean bodies not read): low digits by a transfer down to depth 1152 and an initialisation by
+  counting collisions among roots modulo 2^⌊s/3⌋; high digits by the conjecture-3 proof's leading-curve argument adapted
+  to weighted inventories; decoupling of the two ends by shifts n ↦ n + (b − 1)t. Accuracy 1/10 in the independent model,
+  1/5 after decoupling. The limit statement `Joint.ExteriorEstimate` (relative error → 0) is NOT proved.
+- *Permutation*: `mixing_exponential` (`MixingTheorem.lean`) ← `permutation_l1`: for every root and target, the sum of
+  the nontrivial Fourier terms of the two-word permutation sum is small; any relative accuracy δ for b ≥ B(δ)
+  (`Bands.Mixing`); used at δ = 1/5. (Per `notes/permutation.md`, `notes/counting.md`: sparse and dense frequency
+  classes, the reference frequencies a/(b − 1), transposition averaging, a two-word large sieve.)
+- *Coefficient*: `Joint.Discrepancy p`: |factor·coeff(actual − projected)| ≤ |A_b|·e^(−b) for all large b; then
+  `fixed_of_discrepancy` (M ≈ |A_b|·b^(3/2)e^(−b), `error_scale`). All the difficulty is here; §1.3.
+`all_but_coefficient` (`OneRemaining.lean`) assembles: threshold B + M′ + E (coefficient, mixing, exterior).
+
+**1.3 The coefficient: from product estimates to an exact coefficient (new).** [R]
+(a) *Contour lemma* (`notes/contour.md`; `Contour.lean`, `Integral*.lean`; `coefficient_from_products`,
+`discrepancy_of_products` in `IntegralProducts.lean`). If a polynomial P in n = b variables satisfies
+|P(z)| ≤ A·(H(z) + r)^n + B on a polydisc |z_i| ≤ K, where H(z) = max over a finite set U of test vectors of the
+normalised correlation Re Σ z_i u_i / n, then |[z^ν]P| ≤ (A + B)·e^((−1+ε)n) for ν with at most four entries ≠ 1: the
+linear coefficient is extracted one variable at a time by Cauchy's estimate after multiplying by (1 + z_iF)e^(−z_iF),
+which gains e^(−1) per variable, a log-sum-exp potential over U keeping the account. The gain e^(−b) is the size
+b!/b^b of the main term, so no factor 2^b is ever paid for resolving the b labels exactly.
+(b) *The set U and the second contour lemma.* U is a net of dual functions of the Gowers norms U², …, U^t on ℤ/b
+(`Dual.lean`: `dual`, `gowersNorm`), of size e^(o(b)), built by a block-sparse code with a fixed power of two D | b as
+block size. For every z in the polydisc there is v with |v_i| ≤ H(z) such that the residual (z − v)/(2K) has all Gowers
+norms of order ≤ t below a FIXED threshold d (`IntegralCover.Uniform t d`).
+(c) *Two inputs on products.* Expanding ∏(v + 2K·g) over positions (`Contour.expansion`, `expansion_bound`): a branch
+with ≥ λb residual factors is bounded by `ManyEstimates` (≥ λb positions with `Uniform t d` masks, all other masks
+arbitrary bounded ⇒ e^(−rate·b), every rate); the other branches have a common mask on all but λb positions and are
+bounded by `CommonEstimate` (⇒ e^(−cb), some c > 0) times H^((1−λ)b). This is the hypothesis of (a) with A = e^(−3cb/4),
+B = e^(−100b); the coefficient is ≤ e^(−(1+c/3)b).
+(d) *The common-mask estimate* (`Circle.common_of_character`, `IntegralCharacter.lean`). A common mask u is either
+`Far u ζ` (ℓ²-distance ≥ ζ√b from every ξ·e(βx), β real, |ξ| = 1): then `FarEstimate`, the functional is ≤ e^(−cb); or
+u = χ + 2w with w small in ℓ², hence `Uniform` (`near_decomposition`): expand again; many w: `ManyEstimates`; few w: all
+masks but ρb are one linear phase, and `SparseEstimate` (`SparseWork.sparse_comparison`, `SparseAll.lean`,
+`notes/sparse.md`) bounds actual − projected by e^(−101b)|A_b| at height e^(100000001·b) (`rate`, `GuardScales.lean`),
+by an ℓ¹ expansion of the few free masks and Weyl estimates for two-power moduli (`Weyl.large_average`,
+`Weyl.masked_average`, `notes/weyl.md`).
+(e) *Reduction to the true words* (`PermFar.lean`: `far_of_actual`, `many_of_actual`, `projected_far`,
+`discrepancy_of_original`): the projected side satisfies the far and many bounds by itself, so only two statements
+about the ORIGINAL words remain: `Circle.ActualFar` and `Circle.ActualMany` (`PermActual.lean`; statements in §2.1).
+`of_original_products (hf : ActualFar) (hm : ActualMany) : conj1` (`TwoProducts.lean`).
+
+**1.4 The two product estimates on the true words.** [R]
+(a) *The inherited inequality.* `Core.direct` (`MiddleDirect.lean`) calls the conjecture-3 proof's window inequality
+`denseAH` "before the specialization to centered digit sets in the earlier work" (`notes/middle.md`): the sum over the
+roots of a product of bounded functions of digit windows (index set I, one target window k carrying the word function
+`wordW b m f` of an m-digit block, the others of prescribed shape) is bounded by the Gowers power
+`powerAE (s+2) (wordW b m f)` of the TARGET block alone, of order s + 2 with s = 4·|I ∖ {k}|, plus boundary terms
+(`jumpsY`) and a cost `final_savingAH` in which "the base controlling the cost is allowed to differ from the actual
+alphabet size". So the other windows are removed completely, at the price of a Gowers norm whose order is four times
+their number plus two.
+(b) *Carry contraction (new).* `MiddleGate.Ready t q P`: for 2 ≤ s ≤ t the U^s norm on ℤ/b^m of a digit-product packet
+is ≤ q^(h−2) when h of its masks satisfy P. `Core.common_far`: for every ζ > 0 there is q < 1 with
+`Ready t q (Far · ζ)` for all large b; `Carry.word_uniform` (`CarryUniform.lean`): for every 0 < q < 1 there is δ with
+norm ≤ q^h when h masks have U^s norm ≤ δ (via `row_uniform`: the carry transfer operator of a mask of small U^s norm
+has norm ≤ r). `MiddleEnergy.zword_energy` feeds this into (a).
+(c) *Cube middle.* `Core.band` (`MiddleBand.lean`): for ANY property P with `Ready order q P` (order = 10^13), if a set
+C of cube positions L + i, 0.01L ≤ i ≤ 0.99L (`Core.middle`, `coreAI`) with L ≤ c·|C| carries masks with P and all
+other masks are arbitrary of modulus ≤ 1, then ‖bandSum‖ ≤ e^(−xb)|A_b| for every x with 20·divisor(c, e)·x ≤ log M₀
+((q^e)^40·M₀ ≤ 1, M₀ a fixed auxiliary base), uniformly in the linear twist that detects the sieve congruence
+(`Weyl.sieve_bound`). Two corollaries: `Core.actual_far : Circle.ActualFar` (`MiddleFar.lean`; ρ = 1/100, a fixed rate
+x > 0 depending on ζ) and `Core.prior : Many.Prior Core.middle order` (`MiddlePrior.lean`; any rate, e = 1, q = 1/M₀).
+Only `actual_far` is on the path of `conjecture_one`; `Core.prior` belongs to an earlier route (`OneProduct.of_remaining`)
+that is still in the build.
+(d) *`ActualMany` by induction on regions* (`ManyRegion.lean`, `ManyWindows.lean`, `ManyLocalized.lean`,
+`ManyCover.lean`, `Strips.lean`). A region P is `Covered` if ≥ λb designated positions inside P with `Uniform r d` masks
+force the bound at any rate with all other masks arbitrary. Base: `UpperLayout.upper_estimate :
+Many.Top (Many.upper (1/500000000))` (`UpperComplete.lean`): the thin window of cube positions p with
+|(p+1)/L − 2| ≤ 2·10⁻⁹, with the conjecture-3 layout (`Bucket.reduction`; order 4·500000000 + 2), hypothesis
+`PacketSmall` (every packet with ≥ κb designated masks has Gowers norms ≤ e^(−Db)), supplied by (b) (`Top.covered`).
+Step `Many.covered_next (hP : Covered P) (hQ : ∀ r, Next P Q r) : Covered Q`: split every mask in P by `Many.split`
+(`ManyApprox.lean`: v = w + 2g, w of bounded `Cost r C` independent of b, g `Uniform`); a branch with many g in P is
+bounded by the induction hypothesis; in the other branches the masks in P are structured of bounded cost except on a
+sparse set, and `LocalizedStep P Q r` (→ `Transition` → `Next`) bounds them using designated positions in Q ∖ P.
+Steps proved: `PairedLayout.paired r : LocalizedStep (upper …) (middle (1 − 10⁻²⁰)) r` (`PairedChoice.lean`; reaches the
+cube positions between about L and 2L and a thin window of the square at L) and
+`StripLayout.strips x r : LocalizedStep (middle x) (middle (stripNext x)) r` for 0 < x < 1 (`Joined.lean`), where
+`Many.middle a` = all positions except the strips of relative width a at both ends of both words and `stripNext`
+shrinks a geometrically (7a/8 for a ≤ 1/2). After `stripDepth` steps fewer than λb/2 positions are uncovered
+(`strip_finite_cover`), so `actual_many_localized … : ActualMany`. Inside a step (per `notes/structured.md`; Lean bodies
+not read): the structured factors are removed by a bounded number D of Cauchy–Schwarz directions
+(`Many.structured_test`), which leaves polynomial phases of degree ≤ 3 in the root; the target block is placed where
+its digits depend LINEARLY on the localisation variable while "both nonlinear intervals lie in the old region";
+quadratic and cubic inverse lemmas by linear recurrence (`Many.extrapolate`, `Many.cubic_inverse`), a tail bound for
+roots with many digits near a bin edge (`Many.exceptional_roots`, `Many.retain_band`), and integrated separation
+estimates (`Many.mode_bound`, `Many.paired_mode`, `Many.strip_smooth`, `Many.strip_total`).
+(e) `conjecture_one = of_strips StripLayout.strips` (`Joined.lean`, `OnlyStrips.lean`) → `of_two_windows`
+(`TwoWindows.lean`) → `of_many` (`OneProduct.lean`) → `of_original_products` → `all_but_coefficient` → `fixed_accuracy`.
+
+**1.5 What is new beyond the proof of conjecture 3.** [J, from the package's own description, the names of the 39
+derived modules and the call sites; I did not re-read the conjecture-3 source in this session.] Inherited: the window
+inequality `denseAH` with its window removal and cost accounting, the layout of a band into bridge, low, central and
+high parts, Weyl and spectrum estimates, the leading-curve and low Fourier estimates, the idea of comparing with a
+projection onto low-height frequencies (our record's H3, the paper's §17). New: (i) the joint generating polynomial of
+both words in b label variables and the contour lemma, which turns product estimates into the EXACT coefficient at
+the cost of nothing exponential (conjecture 3 allowed a loss e^(−0.85b) and asked only that the middle use leftover
+labels); (ii) higher-order uniformity on the digit group: dual-function nets, the decomposition `Many.split` with cost
+independent of b, and the use of `denseAH` with a general target; (iii) the carry contraction of Gowers norms of every
+order for digit packets, for masks far from linear phases and for uniform masks; (iv) the induction over regions of
+positions with structured-factor removal and the inverse lemmas for quadratic and cubic phases; (v) the sparse
+comparison for both words at height e^(10⁸b); (vi) the two-word permutation theorem and the exterior estimate for
+weighted inventories; (vii) the observation that accuracy 1/5 in each of three fields is enough for conjecture 1.
+
+## 2. How the middle digits are made distinct; relation to H1 and (Δ-H1_K)
+
+**Answer in four lines.** The package proves neither our H1 (`EX/CONDITIONAL.md` §2) nor (Δ-H1_K) (`EX/Q-CT.md` §8), and
+it never compares the true cubes with resampled or translated ones. It proves two other product bounds on the true
+words (§2.1) and arranges the passage to the count (the contour lemma, §1.3) so that these two suffice. What makes the
+true bounds provable is that no factor is ever an arbitrary weight in n: every factor is a digit mask at a position,
+the conjecture-3 window inequality removes ALL other windows at the price of a Gowers norm of very high order of the
+target block, and carries make that norm exponentially small for every mask that is not close to a linear phase.
+
+**2.1 The two statements, exactly** [R, `PermActual.lean`; `IntegralCover.lean`, `IntegralCharacter.lean`]:
+
+    ActualMany : ∀ λ, rate > 0, ∃ t, ∃ d > 0, ∃ N, ∀ b ∈ powTwoFamily, N ≤ b → ∀ s, ∀ f (all masks of modulus ≤ 1),
+        ∀ S, λ·b ≤ |S| → (∀ i ∈ S, Uniform t d (f i)) → ‖bandSum b s f‖ ≤ exp(−rate·b)·|A_b|
+    ActualFar  : ∀ ζ > 0, ∃ ρ, c > 0, ∃ N, ∀ b ∈ powTwoFamily, N ≤ b → ∀ s, ∀ u (modulus ≤ 1), Far u ζ →
+        ∀ f (modulus ≤ 1), ∀ T, |T| ≤ ρ·b → (∀ i ∉ T, f i = u) → ‖bandSum b s f‖ ≤ exp(−c·b)·|A_b|
+
+`Uniform t d g`: the Gowers norms U^j(ℤ/b) of the single-digit mask g are ≤ d for 2 ≤ j ≤ t. `Far u ζ`:
+Σ_x |u(x) − ξe(βx)|² ≥ ζ²b for every real β and unimodular ξ. In `ActualMany` the designated positions may lie
+ANYWHERE in the two words and all other masks are arbitrary.
+
+**2.2 Against H1** (our Lemma F′(c\*, K, η): ≥ c\*L positions of the cube middle [1.01L, 1.99L) with F(φ_j) ≤ η_b =
+(log b)^(−1/4), all other masks arbitrary ⇒ |E_(A_b) ∏φ_j| ≤ e^(−Kb), K = 3, c\* = 5·10⁻¹⁸):
+
+| | H1 (ours, open) | `ActualMany` (proved) | `Core.band` + `common_far` (proved lemmas) |
+|---|---|---|---|
+| bases | admissible prime powers | 2^k, 4 ∤ k | 2^k, 4 ∤ k |
+| designated positions | cube middle only | anywhere | cube middle only |
+| hypothesis on a designated mask | Fourier sup ≤ η_b → 0 (order 2 only) | U², …, U^t ≤ d, FIXED d(λ, rate), t large | ℓ²-far from every linear phase |
+| rate | K = 3 (> 2.53 needed by our §4) | every rate | some x(density, ζ) > 0 |
+
+- [P] A mask with |φ| ≤ 1 and F(φ) ≤ η < 1/2 is `Far` with ζ² = 1 − 2η: Σ|φ − χ|² = Σ|φ|² + b − 2Re⟨φ, χ⟩ ≥ b − 2bF(φ) for
+  unimodular χ = ξe(β·). So H1's designated class is contained in the far class.
+- [J, from the signature of `Core.band` (`MiddleBand.lean`: any P with `Ready order q P`, a set C of cube-middle
+  positions with L ≤ c|C| carrying P, all other masks arbitrary) and `Core.common_far`; no such theorem is stated in
+  the package and I compiled nothing] The H1-shaped bound therefore holds at SOME exponential rate x > 0 for the
+  two-power family: ≥ L/c cube-middle positions with far (in particular Fourier-flat) masks give e^(−xb)|A_b|,
+  20·divisor(c, e)·x ≤ log M₀. This is exactly how `Core.actual_far` is proved, with the far positions supplied by a
+  common mask (`quarter`).
+- [J] H1 itself (rate 3 from Fourier flatness alone at density 10⁻¹⁸) is not proved and does not follow: the
+  contraction factor q of `common_far` depends only on ζ, and it improves to an arbitrary q only for masks small in
+  the Gowers norms of ALL orders up to the order the window inequality needs (`word_uniform`), which Fourier flatness
+  does not give. Example: φ(d) = e(d²/b) has F(φ) ≤ b^(−1/3) for large b [L: quoted in `EX/Q-CT.md`, Lemma N4] but
+  U³(ℤ/b)-norm 1 (its third difference vanishes); it is far, so it is covered at a fixed small rate, not at rate 3. The package has no need of rate 3: see §2.4, steps 2–3.
+- So the relation is: **a different statement, neither stronger nor weaker than H1** (stronger in rate and in the
+  freedom of position, for a smaller class of designated masks), **plus H1 at a small rate**; and a transfer that needs
+  only these.
+
+**2.3 Against (Δ-H1_K) and (CT^B_K).** [R/J] Nothing in the package has that shape. (Δ-H1_K) is what remains of H1 after
+two van der Corput steps: a four-corner box average of window functions of ⌊n³/b^μ⌋ against its translate, with the
+square factors as a weight. The package takes no such fixed number of steps and keeps no weight: the number of
+differencings is 4·(number of other windows) (order 2·10⁹ + 2 for the upper window, up to 10^13 in the cube middle),
+chosen so that every other factor disappears, and what is left is a pure Gowers norm of the target packet
+(`Core.direct`). So it avoids the comparison (true corners against independent corners) altogether; the question our
+record left open at (Δ-H1_K), whether the box average of a flat block is small at rate 4K, is neither answered nor used.
+
+**2.4 Line by line against `EX/CONDITIONAL.md` §§2, 4, 5.**
+
+| our conditional proof | the package | consequence |
+|---|---|---|
+| §4 step 1: fix the digit set D of the L middle cube positions; torus formula in |D| phases; error bounded by the SUP over the torus of err_D(ψ); 2^b sets D | one polynomial in all b labels for all b positions; coefficient by successive Cauchy estimates with the multiplier (1 + zF)e^(−zF) (`notes/contour.md`) | the sup over the torus loses the factor e^(−b) = size of the main term and we paid it in the rate (K > 1 + …); the contour recovers it, and there is no sum over D |
+| exterior event X_D (the b − L positions outside the cube middle are a bijection onto the complement of D) by inclusion–exclusion, 2^(b−L) products of indicator masks; Pr(X) from the paper's §8 (H3) | exterior = only 4·⌊3ηL⌋ guard digits, counted exactly per root (`assignments`); everything else is core and is projected | no 2^(b−L); but product bounds are needed with designated positions ANYWHERE in the core, hence the induction over regions (§1.4 d), which our H1 (cube middle only) did not ask for |
+| §4 step 2, Lemma B: v_ψ = s + r, s of small Wiener norm (W(s) ≤ b^(σ/4)), r Fourier-flat (F(r) → 0) | two decompositions: z = v + 2K·g with |v| ≤ H(z) pointwise and g small in U², …, U^t at a fixed threshold (second contour lemma); and, for a common mask near a linear phase, u = χ + 2w (`near_decomposition`) | the structured part is never "a few characters with small ℓ¹ mass" but either pointwise small in the scale H(z), which the contour potential pays for, or ONE linear phase |
+| step 3, dense terms: H1 for the unprojected side at rate K > 2.53 (2^(2b+L) terms); projected side by independence (case A) or H1 again (case B) | `ManyEstimates` at every rate: the 3^b (or (2K)^b) of the expansion is absorbed by asking for a larger rate (`binary_bound`); projected side has its own bound (`Circle.many_inside`, `projected_far`) | the hypothesis on the residual must be strong enough to give EVERY rate at a fixed threshold: all Gowers norms up to order t, not the Fourier sup |
+| step 4, sparse terms: the paper's §17 comparison, cut lemma, ℓ¹ sum over low heights, Wiener weights b^(o(1)) per factor | `SparseEstimate` (`SparseAll.lean`): all masks but ≤ ρb equal one linear phase; ℓ¹ expansion of the exceptions; two-power Weyl bounds | same idea (inherited), simpler input: an exact character instead of a Wiener-light s |
+| (no analogue: a Fourier-flat structured mask, e.g. a quadratic digit phase, is a designated r for us and H1 must kill it at rate K) | such a mask is far from linear phases: `ActualFar` on the true words (`Core.actual_far`) and `projected_far` kill BOTH sides separately at a small rate c; the contour needs only A = e^(−3cb/4) | the case that made H1 hard at rate K is needed only at a small rate |
+| step 5: H2 (permutation phases for one word) and typical/atypical D′ | `mixing_exponential` for two words and both inventories, proved | — |
+| step 6 and §5: limit statement (1 − o(1))·model; thresholds "ineffective and astronomical" | fixed accuracy 1/5 three times ⇒ 11/25; threshold not explicit, ≥ 2^120000 | §3 |
+
+**2.5 Against N1 to N5 (`EX/Q-CT.md` §6).** [J on the basis of the statements read]
+- N1, N2 (𝔉 an arbitrary function of the window value, indicator of attained values or random signs): the package's
+  bounds are for PRODUCTS of single-digit masks only; the contraction (`row_uniform`, `word_uniform`, `common_far`) is a
+  statement about the carry transfer operator of a product. Non-product functions of a window are never claimed.
+- N3 (one block of ≥ L consecutive digits with an indicator): the target packets are short (width t ≈ L/10⁸ digits,
+  `UpperComplete.lean`: g = L/100000, t = g/1000) and their masks are single-digit masks with small Gowers norms or far
+  from characters, a condition that the indicator of attained block values does not satisfy as a product.
+- N4 (an arbitrary unimodular weight in place of the square weight, the block carrying e(d²/b)): there is no free
+  weight anywhere. The square digits enter as digit masks at their positions and are removed with the other windows
+  by the window inequality. And the block of N4 is not an obstruction in the true setting: e(d²/b) is far from every
+  linear phase, so a packet of h such digits has Gowers norms ≤ q^(h−2) of every order (`common_far`): a quadratic
+  phase of the DIGIT is not a quadratic phase of the integer window, because of carries.
+- N5 (four independent corners contain a single-copy problem with the weight f_J): the package works on the single
+  copy from the start; no corners are made independent.
+- Our §6.6 concluded that a proof "must use" the identity of the corners, which no tool of ours did. The package does
+  not use it either. It leaves the configuration in which that was the only way out.
+
+**2.6 Which property of the true objects it uses that our routes did not.** [J]
+1. *The other factors are windows, and windows can be removed entirely.* Our reduction stopped after two van der
+   Corput steps and then had to treat the remaining factors as a weight (N4, N5 are statements about that truncated
+   configuration). The conjecture-3 inequality `denseAH`, in its general form, differences 4 times per remaining
+   window; the number of windows is bounded independently of b, so the order is a (huge) constant.
+2. *Carries contract Gowers norms of every order* for a digit-product packet unless the mask is close to a linear
+   phase. Our Theorem D / Corollary D is the order-2 case (block Fourier sup = product of the digit sups); orders up to
+   10^13 are what item 1 needs, and the far case (fixed q < 1 for every mask at fixed distance from the characters) is
+   what replaces "flatness tending to zero".
+3. *Only characters are structured for integers.* On the digit group ℤ/b there are many structured masks (quadratic
+   phases, dual functions); on the integer window only linear phases survive the carries. So the only comparison
+   that has to be made between the true words and the model is for ONE linear phase with few exceptions (the sparse
+   comparison, ℓ¹ and Weyl), which is the part our record also had (H3, §17).
+4. *In the induction over regions*: the digits of n² and n³ at a position are functions of a polynomial of degree ≤ 3
+   in the root, linear in suitable localisation variables on "linear intervals" at both ends (p-adic from below,
+   archimedean from above), and structured masks of bounded cost composed with them become polynomial phases of
+   degree ≤ 3 after a bounded number of differencings; inverse lemmas for such phases on the sieve set do the rest.
+5. *Exact label resolution is an analytic, not a combinatorial, step*: the coefficient of a polynomial whose size is
+   controlled by correlations with e^(o(b)) tests. This is the answer to what our record calls exact single-label
+   resolution: the labels are never resolved one subset at a time.
+
+## 3. The exact quantitative statement
+
+**3.1 The theorem** [R, `Joined.lean`, `NicenessConjectures/Statements.lean`]:
+`Niceness.conjecture_one : Niceness.conj1`, i.e. ∃ B, ∀ b = 2^k with k ≥ 3 and 4 ∤ k, B ≤ b →
+Q b 2 3 1 ≤ (b/2)·(b/2 − 1)·Q b 2 3 0. Nothing else is exported: taken alone it is compatible with Q₀ = Q₁ = 0.
+
+**3.2 What the proof establishes on the way** [R for `finite_bounds` and the body of `all_but_coefficient`; P for the
+arithmetic]. For every b ≥ B in the family and every target, `Joint.Bounds p b t` holds, so by `Joint.finite_bounds`
+(M = |A_b|(b − 1)b!/b^b):
+- 11·M ≤ 25·Q₀ ≤ 41·M, Q₀ = the number of nice numbers of base b (`observed_ordinary`);
+- 11·M ≤ 100·P_ij ≤ 41·M for each of the m(m − 1) level-one profiles (`observed_swap`; the model value is M/4);
+- hence (11/100)·m(m − 1)·M ≤ Q₁ ≤ (41/100)·m(m − 1)·M and 11/164 ≤ Q₁/(m(m − 1)Q₀) ≤ 41/44 (model: 1/4). The upper
+  half, which is conjecture 1, holds with the constant 41/44 ≈ 0.93 in place of 1; the lower half says that every
+  profile occurs.
+- With `Low.full_sieve` (`LowSieve.lean`: |A_b| ≥ b^(L−2) for every family base ≥ 512) the count is positive:
+  #nice ≥ (11/25)·b^(L−2)·(b − 1)·b!/b^b.
+These are not named theorems of the package (the bounds are built inside `all_but_coefficient` and consumed by
+`fixed_accuracy`); the conjectures' author re-derives them in `corollaries/Corollaries.lean` (`eventual_bounds`,
+`many_nice`), outside the 494 modules.
+
+**3.3 Where 11/25 comes from, and what would give 1 − o(1).** [R/J] 11/25 = (4/5)² − 1/5: each of the three fields of
+`Bounds` at relative accuracy 1/5. Two of the three are proved with room to spare: the coefficient error is
+|A_b|e^(−b) against M ≈ |A_b|·b^(3/2)e^(−b) (relative error O(b^(−3/2)), `Discrepancy`), and `Bands.Mixing` holds at every
+δ > 0. The only field proved at fixed accuracy is the exterior (`Low.exterior_bound`: 1/10 in the independent model,
+1/5 with decoupling; the losses are at fixed depths 1152 and 3840, `notes/exterior.md`). So the proof as it stands gives
+(1 − δ)(4/5) − o(1) and (1 + δ)(6/5) + o(1) for free, i.e. constants 4/5 and 6/5 [P, from the same three-line
+computation with the first two fields at accuracy δ]; and `Bands.from_three_estimates` (read: statement) shows that
+`Discrepancy` + `Mixing` + `Joint.ExteriorEstimate` (exterior with relative error → 0) give conj1 AND
+`observedRatio` → 4 (the normalised ratio of the GUIDE); with these three the count itself is (1 + o(1))·M [P, same
+computation]. `ExteriorEstimate` is the one missing statement for the model rate; the
+package says it "is outside the claim". [J] The fixed losses in the exterior proof are bounds for events whose
+probability tends to 0 with b at fixed depth (collisions among 1152 low pairs modulo 2^⌊s/3⌋; the leading-digit
+bounds at parameter 10⁻¹³), so I see no obstruction of principle; it was not needed for conjecture 1.
+
+**3.4 The threshold.** [R/J] B = (coefficient threshold) + (mixing threshold) + (exterior threshold)
+(`all_but_coefficient`). The exterior threshold is `max (2^120000) (5K)`, K > 1280/η (`Low.eventual_exterior`), so the
+threshold delivered by the proof is at least 2^120000 (k ≥ 120000). The coefficient threshold is far larger and has
+no formula in the source: it is a sum and maximum of the thresholds of `Core.actual_far` (which contains
+50·(4e + 4·10^11)), `upper_estimate` (M + 5·10⁹), the steps `paired` and `strips`, `sparse_comparison` (height
+e^(100000001·b); Weyl needs b ≥ 4·10⁸), the carry contraction and the decomposition `Many.split` for Gowers norms of
+order up to 2·10⁹ + 2, with thresholds of the form min(δ, 1)^(2^t) (`IntegralCover.cutoff`). In every proof body I
+read, each threshold is produced by `exists_nat_gt` or `max` from explicit expressions, never by compactness or
+contradiction; so [J] a number could in principle be extracted by unwinding the existence proofs, of tower type in
+the order 2·10⁹, of no practical meaning. Nothing is said about any base one could compute with.
+
+**3.5 The family.** [R/J] Two-power bases enter at least here: the inherited window inequality requires a power of
+two (`dw : ∃ e, W = 2^e` in `Core.direct`); the net of dual tests uses a fixed power of two dividing b; the Weyl
+estimates and `UpperSlope.Dyadic b`; the low initialisation counts roots modulo 2^⌊s/3⌋; b even makes b − 1 odd (the
+reference frequencies a/(b − 1), kernel denominators odd). 4 ∤ k is b ≢ 1 (mod 5) (2^k ≡ 1 mod 5 exactly
+when 4 | k; then no root has square and cube lengths adding up to b). Whether odd prime powers are within reach is R2's question; from this reading the two-power hypothesis is used in
+inherited and in new modules alike.
+
+## 4. Lean statements against the author's README (`1-perfperfperf/README.md`)
+
+1. [R] "`Joint.finite_bounds` … gives 11·M ≤ 25·Q₀": `finite_bounds` is a CONDITIONAL lemma (hypothesis `Bounds p b t`).
+   The unconditional bounds for large b exist only inside the proof of `all_but_coefficient`; no declaration of the
+   494 modules states "#nice ≥ (11/25)M for b ≥ B" or "a nice number exists". The README says this itself two lines
+   later ("the last step, from these bounds to existence, is compiled in `corollaries/`"), and the package's `GUIDE.md`
+   says the theorem does not "prove positivity from this inequality alone". So: existence in every large base of the
+   family is a theorem of the package PLUS the conjectures' author's `Corollaries.lean` (which, by its README,
+   "repeats the body of `of_original_products` and `all_but_coefficient`"); whether that file is sound is R3's point 6.
+2. [R] The Lean lemma is two-sided and covers the profiles (11·M ≤ 25·observed ≤ 41·M for Q₀ and for 4·P_ij); the README
+   quotes only the lower bound for Q₀. The inequality of conjecture 1 itself comes from the UPPER bound for the
+   profiles and the lower bound for Q₀ (`finite_conclusion`), with the constant 41/44.
+3. [R] `SievePos.A_pos` (author; b ≥ 2^7) is not needed for large bases: the package has `Low.full_sieve`
+   (`LowSieve.lean`: |A_b| ≥ b^(L−2) for family bases ≥ 512) and `big_square_base` (`Sieve.lean`).
+4. [R/C: `cat *.lean | wc -l` on the 452 top-level files = 39,088; the four statement files 658] "494 modules, 39,088
+   lines in the archive" and the package README's "100,462 lines in total" are consistent only if the 39 derived
+   modules hold about 60,700 lines; these are not in the archive and I did not count them. `modules.txt` has 494
+   names = 451 top-level files + 39 derived + 4 statement files; the one top-level `.lean` file outside the list is
+   `Batch.lean` (the replay driver, R3's point 3).
+5. [R] Limit statements exist in the package only as hypotheses: `Joint.MainEvaluation`, `Joint.ExteriorEstimate`,
+   `Consequences.UniformCount` (used by the conditional `growth_of_uniform`, exponent 3/4), and the conclusion
+   `observedRatio → 4` of `Bands.from_three_estimates`. None is claimed by either README; the author's corollary has the
+   exponent 2/3 for that reason.
+6. [R] Stale text, of no effect on the theorem: `notes/middle.md` ends by calling `Remaining` "an unproved statement"
+   (the final path does not use `Remaining`; `OneProduct.of_remaining` is an earlier route still in the build);
+   docstrings in `Joint.lean` call `Discrepancy` and `MainEvaluation` "analytic hypothesis from Sections 2–11 / 12–13"
+   of a text I did not find in the clone (possibly `Niceness-1-Guide.pdf`, not read).
+7. [J] "No explicit threshold" understates what a reader may assume: the proof's own threshold is at least 2^120000
+   (§3.4), and nothing follows for any base that can be written down in practice.
+8. [R] The package README states that the proof "was developed with AI assistance"; the author's README reports the
+   build logs as "their logs, not a build made here" in one place and "built and kernel-checked independently" in
+   another. Which is the case is R3's matter.
+
+## 5. Not read, not checked
+
+- Nothing was compiled, replayed or run. Every [R] is a reading of source text; the kernel status of each
+  declaration is R3's report (`Z12/AUDIT-LEAN.md`).
+- The 39 derived modules (not in the clone), hence `denseAH`, `final_savingAH`, `Bucket.reduction`, the window removal
+  and the leading-curve estimates themselves: I read only their call sites (`MiddleDirect.lean`, `UpperComplete.lean`)
+  and the notes. I did not re-read our own audit `Z3/` of the conjecture-3 proof in this session.
+- Proof BODIES read: `finite_bounds`, `finite_conclusion`, `fixed_accuracy`, `all_but_coefficient`,
+  `fixed_of_discrepancy`, `of_original_products`, `Core.prior`, `Core.actual_far`, `Core.direct`, `upper_estimate`,
+  `eventual_exterior` (head), `mixing_exponential` (head), `q_one_bound`. Everything else is STATEMENTS and notes.
+  In particular not read: the proofs of the contour lemma and of the net construction (`Contour.lean` beyond line 80,
+  the `Integral*` modules), `Many.split`, the carry contraction (`CarryUniform.lean` beyond line 75, `CarryFar.lean`,
+  `MiddleGate.common_far`), the whole of the regional steps (`Paired*`, `Strip*`, `Upper*`, `Many*` beyond the
+  definitions; about 300 modules), `SparseAll.lean` and the `Weyl*` modules, the mixing modules, the `Low*` modules.
+  The description of the inside of a regional step in §1.4 (d) and §2.6 item 4 follows `notes/structured.md`, and the
+  words "p-adic from below, archimedean from above" are my interpretation of its "low target" and "high target".
+- Not read at all: `Niceness-1-Guide.pdf`, `verification.log`, `assembly.log`, `replay.log`, `exact-check.log`,
+  `verify.py`, `build-serial.sh`, `replay.sh`, `scripts/`, `checks/`, `sha256.json`, `build-2026-12-23/`, the author's
+  `Corollaries.lean` and `SievePos.lean` (only their README), `NicenessConjectures/Basic.lean`, `Lemmas.lean`,
+  `Machine.lean`, the conjecture-2 submission.
+- The claim of §2.2 that the H1-shaped bound holds at a small rate is an inference from two signatures, not a
+  declaration of the package and not compiled. The set condition `coreAI` of `Core.band` is defined in a derived
+  module; I took its range from `Core.middle` and from the way `Core.prior` (`positions`) and `Core.actual_far`
+  (`quarter`) supply it. [P] in §2.2 (flat ⇒ far) uses the package's definitions `Phased`, `Far`
+  (`IntegralCharacter.lean`, read) and our F with real β.

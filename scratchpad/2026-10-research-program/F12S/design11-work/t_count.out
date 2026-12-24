@@ -1,0 +1,11 @@
+E tri_mass: 676 (P, H, weight, parity); largest mass/bound: triangle 1.000000, perturbed 0.979740
+  control (H odd, not allowed): P = 11, H = 5, even-parity mass/(N H/2) = 1.0000
+  control (perturbed weight with 9H > 2P, not allowed): largest mass/bound = 1.1130
+F count2P: 250 triangle and 216 perturbed instances by brute force; largest |count - main|/bound: triangle 0.3442, perturbed 0.1527
+  main-term factor at P in 2003..5003, triangle: count/((H^2/N) sum B C) in [0.9222, 1.1109] over 40 instances (expected 1); largest |count - main|/bound = 0.0896
+  main-term factor at P in 2003..5003, perturbed: count/((H^2/N) sum B C) in [0.7524, 1.0168] over 40 instances (expected 0.875); largest |count - main|/bound = 0.1316
+G overlap9: 400 instances (P from 2003 to 20011); the bound holds; smallest (true sum)/(bound) among instances with a positive bound: 1.0019
+H gauss_gen: 796 instances with T <= r (largest |U|/(sqrt(r)/T) = 1.0000); 422 instances with r = 1 (largest ||U| - D_T(h beta/m)| = 2.0e-10)
+I cert_cross: 299 collision-free instances with random real phases; smallest rhs/(V(0)/2) = 2.8270; control with one collision planted: the inequality fails in 0 of 100
+I2 kernel of cert_cross (any real phase): largest value at a missed digit 2.61e-15 (<= 0 required); at the hit digit it is positive in 1032 of 1109 instances
+t_count: all tests passed, seed 11

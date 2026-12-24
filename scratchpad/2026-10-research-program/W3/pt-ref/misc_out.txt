@@ -1,0 +1,23 @@
+C: first terms 27.0000 42.0000 45.0000 45.0000 37.6250 28.7500 21.6562 15.0000
+C: partial sum to m = 400: 290.5737087989308710931386635074431716715226
+C: tail bound (rigorous): < 2.032e-112
+C: so 290.573708798930871093138663507443 <= C <= 290.573708798930871093138663507444
+C: C <= 290.574 ? True;  C >= 290.573 ? True
+C: sum of the terms m = 1..29: 290.573402728885; the terms m >= 30 are together < 3.061e-04
+H: Savings_6 >= (q-18)/(4q) = 0.245500 at q = 1000 (text: 0.2455)
+H: per level (q-50)(1-3/q)/(4q) = 0.236788 at q = 1000 (text: 0.236)
+H: k = 6: 27/(q-5) + 49/(q-6) < Savings_6                     0.076431 < 0.245500  ok
+H: k = 7: classes + last term < 2 * 0.236                     0.111728 < 0.472000  ok
+H: k = 8: classes + last term < 3 * 0.236                     0.135208 < 0.708000  ok
+H: k >= 9: 2C/q + h(9)/q + 2e-60 < 4 * 0.236                  0.793347 < 0.944000  ok
+H: all steps at q = 1000: ok
+H: q = 1000: per-level saving 0.23679, Savings_6 bound 0.24550, excess bounds k=6: 0.07643, k=7,8: 0.13533, k>=9: 0.79335
+H: q = 1009: per-level saving 0.23691, Savings_6 bound 0.24554, excess bounds k=6: 0.07575, k=7,8: 0.13412, k>=9: 0.78627
+H: q = 2000: per-level saving 0.24338, Savings_6 bound 0.24775, excess bounds k=6: 0.03811, k=7,8: 0.06739, k>=9: 0.39667
+H: q = 10000: per-level saving 0.24868, Savings_6 bound 0.24955, excess bounds k=6: 0.00760, k=7,8: 0.01344, k>=9: 0.07933
+H: q = 1000000: per-level saving 0.24999, Savings_6 bound 0.25000, excess bounds k=6: 0.00008, k=7,8: 0.00013, k>=9: 0.00079
+W: (2.1), Lemma P (c) mixed, Claim 2 (three types), Claim 3, closing identity: odd q = 5..41, 37411 inequalities, 0 failures
+
+real	0m0.204s
+user	0m0.200s
+sys	0m0.004s

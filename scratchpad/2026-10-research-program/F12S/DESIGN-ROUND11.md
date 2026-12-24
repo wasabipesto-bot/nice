@@ -7,6 +7,18 @@ hypotheses. **It is not a Lean proof of conjecture 12**, and no milestone of thi
 
 (Kept current; the newest entry is first. Clock times are from `date -u` in the call that wrote them.)
 
+- 2026-12-24 05:14 UTC: **ALL TESTS AND THE CONSUMER CHECK DONE; no statement changed; the 26 statements are
+  frozen as compiled at 04:34.** New since the last entry: `design11-work/consumer_check.py` (ivory, 2.3 s, 141
+  checks, all pass: every chain of constants of every consumer leg recomputed from the frozen statements; its
+  first run failed on one check through an error of the script itself, a constant not reduced modulo 4, corrected);
+  `design11-work/t_ends.py` (eventeo, exact integers, five runs of 0.4 to 4 minutes): the ACTUAL ends J(x), K(x) by
+  the package's definitions at P = 2,000,003 and 2,000,029 for 803 and 779 digits (special digits: largest end
+  1,007,604 < E8 = 1,198,818; odd multipliers: 987,776; the one digit with an end above E8 has end P + 7 against the
+  wall P + 70), and `count_hit` on 1,392 pairs of windows at P = 2,000,003, 2,000,029, 2,000,083 (fewest common
+  labels 45,006). Tightest margins: `.357 + 7.508·.019 = .499652 < .5`; case I sizes `1,999,304 < 2,000,000`;
+  `Q = 8, |t| = 8`: `.49822 < .5`; middle error `.094376 < .095`; count row (2, 2): ratio `1.022 > 1`.
+  NOT YET DONE: Parts 1–5 of this file, `BRIEF-LEG11.md`, the removal of the four `sorry`-carrying sketch oleans
+  from eventeo. **Next step:** write Parts 1–5 below, then the builders' brief.
 - 2026-12-24 04:46 UTC: **THREE TEST SCRIPTS RUN, ALL PASSED; no statement changed.** `design11-work/t_exact.py`
   (ivory, exact, under 1 s, seeds 11 and 2026): `arc_hit` (17,089 square addresses, 3,655 hit instances, 387 of them
   at edge residues), `mid7_digit` (919 digits), `mid_quad` (4,200 values), `cross_windows` address maps (11,822

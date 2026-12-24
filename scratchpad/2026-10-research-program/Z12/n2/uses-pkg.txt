@@ -1,0 +1,491 @@
+## AssembleCut.lean:13 theorem make_rows  hyps=[('FAM', 'hf'), ('POW', 'he')]
+   26: let u := pack hf hb he (by decide : 0 < depth) cheap (by omega : 0 < height p b)
+## AssembleCut.lean:32 theorem apply_rows  hyps=[('FAM', 'hf')]
+   41: have hs := response_saves hf hb hbase hw hl h₂ h₃ u v hu.1 hv.1
+## Bands.lean:43 theorem legal_bands  hyps=[('FAM', 'hf')]
+   48: obtain ⟨k,hk,_,hpow⟩ := hf
+## Bands.lean:67 theorem has_room  hyps=[('FAM', 'hf')]
+   68: {b n : ℕ} (hf : b ∈ powTwoFamily) (hn : n ∈ A b) : Room p b n := by
+   74: have hd := legal_bands hf hn
+## BlockPairs.lean:8 theorem spaced_sub  hyps=[('FAM', 'hf')]
+   12: obtain ⟨h1,_,hle,hc,_⟩ := fraction_props hf hu
+   13: obtain ⟨h2,_,hle',hc',_⟩ := fraction_props hf hv
+## BlockPairs.lean:22 theorem spaced_choice  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   30: obtain ⟨h1,_,hle,hc,_⟩ := fraction_props hf hu
+   33: ⟨((b:ℤ)-1)*r.1.1,?_⟩,fun hh' => hd (diag_of_coincidence hf hb he hh hu hv hne hh')⟩
+   37: · exact Or.inl (spaced_sub hf hu hv hne)
+## BlockPairs.lean:40 theorem block_witness  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   47: rcases spaced_choice hf hb he hh h with hx|hx
+## BlockSeries.lean:6 theorem block_series  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   16: insert_subset (diagonal_subset he hh hd) sdiff_subset
+   18: (decode_inj hf (ref_integer hb a) s hℓ).mono hsub
+## BridgeConclusion.lean:22 theorem shifted_band  hyps=[('FAM', 'hf')]
+   48: exact compare_formula hf hb hnl (hr n hna) hrep hml hne
+## BridgeConclusion.lean:60 theorem sparse_band  hyps=[('FAM', 'hf')]
+   69: shifted_band hf hb hr h hu ht hph s
+   72: exact shifted_band hf hb hr h (Circle.adjoint_bounded hu) ht (adjoint_phased hph) s
+## BridgeIdentity.lean:22 theorem shifted_formula  hyps=[('FAM', 'hf')]
+   40: rw [rep _ hvl hvd,factor_weight p hf,rewritten,read_append,Circle.splice_length hr.1,
+## BridgeIdentity.lean:45 theorem compare_formula  hyps=[('FAM', 'hf')]
+   51: rw [original_formula hb hl rep,shifted_formula hf hb hl hr rep,←mul_sub]
+## BridgeWeights.lean:26 theorem factor_weight  hyps=[('FAM', 'hf')]
+   32: have a := fraction_props hf hu
+   33: have c := fraction_props hf hv
+## ClearDyadic.lean:11 theorem reduced_mem  hyps=[('ODD', 'hd')]
+   18: have io := hd.of_dvd_nat (Nat.div_dvd_of_dvd hg)
+## ClearDyadic.lean:22 theorem clear_dyadic  hyps=[('FAM', 'hf')]
+   25: obtain ⟨s,_,_,hs⟩ := hf
+## ClearDyadic.lean:54 theorem small_near  hyps=[('FAM', 'hf')]
+   59: obtain ⟨θ,hθ,z,hz⟩ := clear_dyadic hf hq' (by omega : q.toNat ≤ height p b) hh r
+## Compatibility.lean:11 theorem inventory_weight  hyps=[('EVEN', 'he')]
+   25: obtain ⟨m,hl⟩ := he
+## Compatibility.lean:90 theorem actual_compatible  hyps=[('EVEN', 'he')]
+   100: rw [list_weight _ hl, List.sum_append, inventory_weight he, add_add_add_comm]
+## Compatibility.lean:122 theorem residual_card  hyps=[('EVEN', 'he')]
+   125: have hs := (size_facts p hb he hn hr t).1
+## Compatibility.lean:131 theorem freq_read  hyps=[('EVEN', 'he')]
+   137: ⟨e.injective, (residual_card hb he hn hr hz).symm⟩)
+## Compatibility.lean:156 theorem order_mod  hyps=[('EVEN', 'he')]
+   165: rw [freq_read hb he hn hr hz]
+   169: have ha := actual_compatible p hb he hn t
+## Decode.lean:40 theorem decode  hyps=[('FAM', 'hf')]
+   47: obtain ⟨hu1,hu2,_,_,hu3,hu4⟩ := fraction_props hf hu
+   48: obtain ⟨hv1,hv2,_,_,hv3,hv4⟩ := fraction_props hf hv
+   55: have hlow := spaced_gap (spaced_sub hf hu hv h) s
+## Diagonal.lean:26 theorem rep_mem  hyps=[('EVEN', 'he')]
+   32: obtain ⟨k,hk⟩ := he
+## Diagonal.lean:60 theorem diagonal_subset  hyps=[('EVEN', 'he')]
+   64: have h := rep_mem he hh (mem_range.mp ha)
+## Diagonal.lean:91 theorem exact_kernel  hyps=[('EVEN', 'he')]
+   99: have eq := sum_sdiff (f := term y z) (diagonal_subset he hh)
+## Diagonal.lean:110 theorem order_card  hyps=[('EVEN', 'he')]
+   114: rw [Fintype.card_embedding_eq, residual_card hb he hn hr hz,
+   115: Nat.descFactorial_self, (size_facts p hb he hn hr t).2]
+## Diagonal.lean:117 theorem token_formula  hyps=[('EVEN', 'he')]
+   123: have h := (size_facts p hb he hn hr t).2
+   132: rw [exact_kernel p he hh n (order_mod hb he hn hr hz e), hw]
+   136: rw [← sum_div, sum_add_distrib, sum_const, card_univ, order_card hb he hn hr hz,
+## Diagonal.lean:141 theorem mixing_of_error  hyps=[('EVEN', 'he')]
+   147: rw [token_formula (by omega) he hh hn hr hz, abs_div, abs_of_nonneg (by positivity :
+## FiniteBound.lean:25 theorem finite_bounds  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   29: rw [discrepancy_eq p b t hb he] at hc
+   37: have room := has_room h.nonneg h.small hf hn
+   53: rw [local_tokens p hb he hmem (has_room h.nonneg h.small hf hmem) t, model,
+## FiniteBound.lean:63 theorem finite_conclusion  hyps=[('FAM', 'hf')]
+   67: obtain ⟨k,hk,_,rfl⟩ := hf
+   74: have low := (finite_bounds hf hb he hp).1
+   75: have high := (finite_bounds hf hb he hq).2
+## FrequencySum.lean:75 theorem unit_frequency_estimate  hyps=[('EVEN', 'he')]
+   81: rw [order_card (by omega) he hn hr hz] at hs
+   82: exact mixing_of_error hb he hh hn hr hz ((error_by_fourier p b n t).trans hs)
+## GridGram.lean:51 theorem echo_off  hyps=[('FAM', 'hf')]
+   59: Perm.spaced_alphabet (Perm.separated_reduced hf hi hj (fun e => hne (congrArg freq e))) 0 V
+## GridRestore.lean:10 theorem restore  hyps=[('FAM', 'hf')]
+   38: have hu' : ‖echo V u θ‖ ≤ d := echo_off hf hu hθ h
+## InnerMass.lean:22 theorem sample_l2  hyps=[('FAM', 'hf')]
+   30: have hl2 := (Perm.large_sieve hf hl s c).trans
+## InnerMass.lean:41 theorem sample_l1  hyps=[('FAM', 'hf')]
+   46: have a := fraction_props hf hu
+   47: have c := fraction_props hf hv
+   50: have h1 := sample_l2 hf hb hl 0 hc
+   53: have h2 := sample_l2 hf hb hl' ℓ (f := fun i => f (ℓ+i)) (fun i => hc (ℓ+i))
+## IntegralConclusion.lean:13 theorem coefficient_of_indicator  hyps=[('FAM', 'hf')]
+   20: obtain ⟨k,hk,_,rfl⟩ := hf
+   22: rw [functional_eq p hb he (fun _ hn => has_room h0 h1 hf hn), mul_comm |factor t|, mul_assoc]
+## IntegralJoint.lean:34 theorem sample_indicator  hyps=[('EVEN', 'he')]
+   37: rw [test_indicator he t w hw, indicator]
+## IntegralJoint.lean:56 theorem observed_apply  hyps=[('EVEN', 'he')]
+   62: apply sample_indicator _ _ he t
+## IntegralJoint.lean:68 theorem value_apply  hyps=[('EVEN', 'he')]
+   80: apply sample_indicator _ _ he t
+## IntegralJoint.lean:93 theorem functional_eq  hyps=[('EVEN', 'he')]
+   97: rw [discrepancy_eq p b t hb he]
+   103: rw [mul_assoc, mul_div_cancel₀ _ hA', mul_sub, observed_apply hb he,
+   104: value_apply p hb he hr, Complex.ofReal_sub]
+## Joined.lean:77 theorem Scale.identify  hyps=[('FAM', 'pow')]
+   95: obtain ⟨x,y⟩ := l.limits pow hs
+   98: simp only [signal_join,Strip.twist,Int.cast_natCast,he,central,l.factor_eq hf pow hs,
+## Joined.lean:212 theorem Scale.weighted_bound  hyps=[('FAM', 'pow')]
+   227: apply le_trans _ (UpperLayout.normalize pow hb B)
+   230: rw [l.identify hf pow hs hb U W d he]
+## Joined.lean:854 theorem Pick.weighted  hyps=[('FAM', 'pow')]
+   876: refine z.toScale.weighted_bound hf pow hs hb hw (target::l) he ?_ z.tu kl tu hE ?_ hS ?_
+## Joint.lean:71 theorem hist_swap  hyps=[('EVEN', 'he')]
+   75: obtain ⟨l,hl⟩ := he
+## Joint.lean:102 theorem extract  hyps=[('EVEN', 'he')]
+   111: simp only [factor, index, hist_swap he _ _ w hw, test]
+## Joint.lean:117 theorem actual_extract  hyps=[('EVEN', 'he')]
+   120: refine sum_congr rfl fun n _ => extract he t _ ?_
+## Joint.lean:187 theorem projected_extract  hyps=[('EVEN', 'he')]
+   191: rw [mul_left_comm, extract he]
+## Joint.lean:197 theorem discrepancy_eq  hyps=[('EVEN', 'he')]
+   200: rw [coeff_sub, mul_sub, actual_extract _ _ hb he, projected_extract _ _ _ hb he]
+## LargeSieve.lean:8 theorem separated_reduced  hyps=[('FAM', 'hf')]
+   11: apply spaced_sub hf hu hv
+   13: obtain ⟨hu1,hu2,_,_,hu3,hu4⟩ := fraction_props hf hu
+   14: obtain ⟨hv1,hv2,_,_,hv3,hv4⟩ := fraction_props hf hv
+## LargeSieve.lean:51 theorem large_sieve  hyps=[('FAM', 'hf')]
+   70: exact spaced_alphabet (separated_reduced hf hj hi (Ne.symm hij)) _ _
+## LargeSievePair.lean:6 theorem large_sieve_pair  hyps=[('FAM', 'hf')]
+   20: apply (sum_le_sum (fun u _ => large_sieve hf hℓ s (f u))).trans
+   24: exact sum_le_sum fun j _ => large_sieve hf hℓ s (fun i => c (i,j))
+## Levels.lean:131 theorem atLevel_zero_iff_nice  hyps=[('EVEN', 'he')]
+   137: obtain ⟨m, hm⟩ := he
+## Levels.lean:170 theorem q_zero_eq_niceList  hyps=[('EVEN', 'he')]
+   176: rw [Finset.mem_filter, Finset.mem_filter, atLevel_zero_iff_nice hb he]
+## Levels.lean:180 theorem q_one_bound  hyps=[('EVEN', 'he')]
+   183: rw [q_one_eq_sum, q_zero_eq_niceList hb he, ← card_swaps]
+## LowCoeff.lean:42 theorem restore_coeff  hyps=[('FAM', 'hf')]
+   50: have h := restore hf (pow_pos hb' m) (small_near hf hb hh hk)
+## LowComplete.lean:32 theorem same_lengths  hyps=[('FAM', 'hf')]
+   34: have h₁ := Joint.legal_bands hf hx
+   35: have h₂ := Joint.legal_bands hf hy
+## LowComplete.lean:49 theorem band_roots  hyps=[('FAM', 'hf')]
+   76: exact same_lengths hf hn hx
+## LowComplete.lean:78 theorem single_class  hyps=[('FAM', 'hf'), ('POW', 'he')]
+   94: rw [← band_roots B hf hc hl hstep hx h₂ h₃,card_image_of_injective _ hinj,sum_image hinj.injOn,
+   96: exact head_band B hμ hsize hsize' hF hμ' he hs hstep hc hg hL hroom
+## LowComplete.lean:98 theorem class_estimate  hyps=[('FAM', 'hf'), ('POW', 'he')]
+   108: have hl := Joint.legal_bands hf hx'
+   112: he (by omega) (by omega) ha (by omega) (by omega) (by omega)
+   115: exact single_class B hf hc (by omega) hstep hx h₂ h₃ hμ hsize hsize' hF hμ'
+   116: he hs hg (by omega) hroom
+## LowComplete.lean:119 theorem high_law  hyps=[('FAM', 'hf'), ('POW', 'he')]
+   123: have hb := large_base he hs
+   124: have heven : Even b := by rw [he]; exact even_two.pow_of_ne_zero (by omega)
+   158: class_estimate hf hμD hμsize' hμsize hF hμ' he hs hg hL hroom (mem_range.mp ha)))
+## LowComplete.lean:160 theorem exterior_bound  hyps=[('FAM', 'hf'), ('POW', 'he')]
+   166: have hb := large_base he hs
+   168: exact exterior h₀ h₁ hf (by omega) he (by omega)
+   169: (high_law hf he hs hcut (by omega) hr t)
+## LowComplete.lean:170 theorem exponent_cutoff  hyps=[('POW', 'he')]
+   170: private theorem exponent_cutoff {n : ℕ} (h : 2^n ≤ b) (he : b = 2^s) : n ≤ s := by
+   172: exact (Nat.pow_lt_pow_right (by decide : 1 < 2) h').not_ge (h.trans_eq he)
+## LowExterior.lean:63 theorem high_first  hyps=[('POW', 'he')]
+   67: have hb : 0 < b := by rw [he]; positivity
+   80: exact mul_le_mul_of_nonneg_left (transfer hD (by omega) hs he hcut hT (by omega))
+## LowExterior.lean:83 theorem low_first  hyps=[('EVEN', 'heven')]
+   100: rw [size_sub hw (fits hz),show size ν = b from Joint.inventory_sum heven t,lowWord,pair_len]
+## LowExterior.lean:108 theorem independent_bound  hyps=[('POW', 'he')]
+   114: have heven : Even b := by rw [he]; exact even_two.pow_of_ne_zero (by omega)
+   120: have hl : |normalized ν 1152 - 1| ≤ 1/100 := inventory_start (by omega) he hT t
+   125: refine (high_first (inventory_bound t) hsize hs he le_rfl hcut hr).trans ?_
+## LowExterior.lean:141 theorem exterior  hyps=[('FAM', 'hf'), ('POW', 'he')]
+   152: have heven : Even b := by rw [he]; exact even_two.pow_of_ne_zero (by omega)
+   155: have hi := independent_bound hs he hcut hr h
+   166: (add_le_add (decouple_relative h₀ h₁ hf hb t) hdiff)
+## LowHeadInit.lean:41 theorem large_base  hyps=[('POW', 'he')]
+   42: 2^130 ≤ b := by rw [he]; exact Nat.pow_le_pow_right (by decide) (by omega)
+## LowHeadInit.lean:45 theorem bad_heads  hyps=[('POW', 'he')]
+   55: have hbr : (2:ℝ)^130 ≤ B.b := by exact_mod_cast large_base he hs
+   61: exact_mod_cast B.root_cap he (by omega) (by omega) hc hf i hi
+   62: have h := B.ready he hs hc hf hl
+## LowHeadInit.lean:74 theorem head_initial  hyps=[('POW', 'he')]
+   86: have hb := large_base he hs
+   111: bad_heads B he hs hc hf hl hd hF
+## LowHeadInit.lean:135 theorem head_band  hyps=[('POW', 'he')]
+   143: have hb := large_base he hs
+   147: obtain ⟨i,_,hi,hdiff⟩ := B.leading_transfer (A := 2) (T := 3840) he (by omega)
+   150: head_initial B hμ hsize hsize' hF hμ' he hs hc hf (by omega) hi
+   157: have h := (B.span_bounds he hs hc hf (by omega)).2.2.2
+## LowInit.lean:24 theorem mean_start  hyps=[('POW', 'he')]
+   28: have hb : 0 < b := by rw [he]; positivity
+   45: exact_mod_cast low_failures hs he F k
+## LowInit.lean:98 theorem inventory_start  hyps=[('POW', 'he')]
+   101: have hb : 0 < b := by rw [he]; positivity
+   102: have heven : Even b := by rw [he]; exact even_two.pow_of_ne_zero (by omega)
+   103: have hq : 2^(s/3) ≤ b := by rw [he]; exact Nat.pow_le_pow_right (by decide) (by omega)
+   113: refine (mean_start (inventory_bound t) (unchanged t) hs he T).trans ?_
+## LowInit.lean:128 theorem inventory_low  hyps=[('POW', 'he')]
+   132: have heven : Even b := by rw [he]; exact even_two.pow_of_ne_zero (by omega)
+   135: (add_le_add (transfer (inventory_bound t) hsize.le hs he hcut ht (by omega))
+   136: (inventory_start (by omega) he hT t))
+## LowMix.lean:118 theorem block_mix  hyps=[('POW', 'he')]
+   123: have hb : 1 < b := by rw [he]; exact Nat.one_lt_pow (by omega) (by decide)
+   133: rw [he]
+   139: have ha : 2^(s*u)=X := by unfold X; rw [he,pow_mul]
+   141: rw [← he] at hsmall
+   144: have h₁ : b^(k+1) = 2^(s*(k+1)) := by rw [he,pow_mul]
+   145: have h₂ : b^k = 2^(s*k) := by rw [he,pow_mul]
+## LowSieve.lean:31 theorem band_count  hyps=[('EVEN', 'he')]
+   60: have he' : b = 2 * (b / 2) := by obtain ⟨k,hk⟩ := he; omega
+## LowSieve.lean:68 theorem band_two  hyps=[('EVEN', 'he')]
+   71: (by omega) he (by unfold rootLen; omega) (by omega) (by omega) le_rfl _ le_rfl
+## LowSieve.lean:77 theorem band_three  hyps=[('EVEN', 'he')]
+   97: (by omega) he (by unfold rootLen; omega) hcl hch (Nat.pow_le_pow_left hcb _)
+## LowSieve.lean:113 theorem full_sieve  hyps=[('FAM', 'hf')]
+   115: obtain ⟨k,hk,hnd,hpow⟩ := hf
+## LowSieve.lean:148 theorem decouple_relative  hyps=[('FAM', 'hf')]
+   154: have hd := decouple p (by omega : 2 ≤ b) (fun _ hn => Joint.has_room h₀ h₁ hf hn) t
+   157: apply le_trans _ (full_sieve hf hb)
+## LowStart.lean:24 theorem split_diff  hyps=[('POW', 'hq')]
+   29: rw [hq,Nat.cast_pow,Nat.cast_ofNat] at h hn ⊢
+## LowStart.lean:41 theorem unit_square  hyps=[('POW', 'hq')]
+   48: apply split_diff (t := t) hq 2 hi.1 hz.1 hiz
+## LowStart.lean:56 theorem unit_cube  hyps=[('POW', 'hq')]
+   64: apply split_diff (t := t) hq 2 hi.1 hz.1 hiz
+   70: apply split_diff (t := t) hq 1 hj.1 hz.1 hjz
+## LowStart.lean:78 theorem unit_hits  hyps=[('POW', 'hq')]
+   84: (sum_le_sum (s := F) (fun d _ => unit_square hq hd t d))
+   87: (sum_le_sum (s := F) (fun d _ => unit_cube hq hd t d))
+## LowStart.lean:94 theorem first_clean  hyps=[('POW', 'hq')]
+   98: obtain ⟨hs,hc⟩ := unit_hits hq hd t F
+   100: (fun i => (t+i)^2 % b ∈ F) (fun i => (t+i)^3 % b ∈ F) (regular_cost hq t) hs hc
+   109: simp [good,bottom,dig,units_separate hq hd hh.1,hh.2.1,hh.2.2]⟩
+## LowStart.lean:111 theorem prefix_clean  hyps=[('POW', 'hq')]
+   122: have h := step_cost hq h4 hd hx.1 (x^2/b^k) (x^3/b^k) t D
+## LowStart.lean:138 theorem clean_step  hyps=[('POW', 'hq')]
+   150: exact prefix_clean hq h4 hd hb F hk h
+## LowStart.lean:158 theorem clean_bound  hyps=[('POW', 'hq')]
+   162: | base => simpa [startCost] using first_clean hq hd F
+   164: refine (clean_step hq h4 hd hb F hk).trans
+## LowStart.lean:172 theorem low_failures  hyps=[('POW', 'he')]
+   178: have hd : (2^(s/3))^3 ∣ b := by rw [he,← pow_mul]; exact Nat.pow_dvd_pow _ (by omega)
+   179: refine le_trans ?_ (clean_bound rfl h4 hd (by rw [he]; positivity) F k (by omega))
+## LowTransfer.lean:129 theorem block_step  hyps=[('POW', 'he')]
+   134: have hb : 0 < b := by rw [he]; positivity
+   143: exact block_mix hs he hu hr hr' hk (signed_bounded hν P) (signed_bounded hν Pᶜ))
+## LowTransfer.lean:165 theorem adjacent  hyps=[('POW', 'he')]
+   178: exact block_step hν hs he h₀ h₃ h₄ h₂ room
+## LowTransfer.lean:181 theorem transfer  hyps=[('POW', 'he')]
+   185: have hb : 0 < b := by rw [he]; positivity
+   191: | succ j => exact ⟨j,by omega,by omega,adjacent hν hs he (by omega) (by omega)⟩
+## ManyAddresses.lean:27 theorem place_lt  hyps=[('FAM', 'hf')]
+   31: have h := Joint.legal_bands hf hn
+## ManyAddresses.lean:47 theorem arg_grids  hyps=[('FAM', 'hf')]
+   52: have h := place_lt hf hs i
+## ManyRetain.lean:49 theorem retain_band  hyps=[('FAM', 'hf')]
+   62: exact (discard_sieve hb hH ha (place_lt hf hs) (address_inj s) (exponent_cases s) hu η).trans hbad
+## ManyTail.lean:72 theorem tail_cost  hyps=[('FAM', 'hf')]
+   75: apply le_trans _ (Nat.mul_le_mul_left _ (Low.full_sieve hf hb))
+## MiddleBand.lean:17 theorem band  hyps=[('FAM', 'hfam')]
+   28: have dy : ∃ u, b=2^u := by obtain ⟨u,_,_,hu⟩ := hfam; exact ⟨u,hu⟩
+   29: have a := normalize hfam (by omega) (divisor_pos c e) hd (by omega : 0 < M) hx hm hl
+## MiddlePositions.lean:11 theorem quarter  hyps=[('FAM', 'h')]
+   17: have hs := Joint.legal_bands h ha
+   26: (fun _ h => (mem_filter.mp h).2) (fun _ _ _ _ eq => by simpa using eq)
+## MiddleRate.lean:34 theorem normalize  hyps=[('FAM', 'hf')]
+   41: refine le_trans ?_ (Nat.mul_le_mul_left _ (Low.full_sieve hf hb))
+## MixBoth.lean:8 theorem two_ranges  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   32: have h := sparse_bound hf hb he (height_large p hc b) hn hr hz hl' hJ
+   38: have h := dense_bound hf hb he hn hr hz hl (by omega) (by omega)
+## MixConstants.lean:33 theorem exterior_small  hyps=[('FAM', 'hf')]
+   36: have hw := legal_bands hf hn
+## MixConstants.lean:44 theorem mix_room  hyps=[('FAM', 'hf')]
+   54: have hw := legal_bands hf hn
+## MixingRange.lean:6 theorem decay_per_pair  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   18: block_witness hf hb he hh h hℓ ((hi i).trans hs) ((hi i).trans ht)
+   34: Perm.pairs hb he hn hr hz r univ a c hd (fun i _ => hg i) (by simpa using hsmall)
+## MixingRange.lean:48 theorem permutation_numerical  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   57: apply unit_frequency_estimate hb he hh hn hr hz
+   58: apply (sum_le_sum (fun r h => decay_per_pair hf (by omega) he hh hn hr hz h hℓ hs ht hsmall)).trans
+## PairedLayoutChoice.lean:12 theorem Scale.locate  hyps=[('FAM', 'hf')]
+   28: fun w => h (mem_filter.mpr ⟨mem_range.mpr (place_lt hf hs i),w⟩)
+## PairedLayoutChoice.lean:94 theorem Scale.choose  hyps=[('FAM', 'hf')]
+   105: have := (l.locate i hf hs (hc i (mem_filter.mp hi).1)).2.2
+   112: obtain ⟨lo,sq,hi⟩ := l.locate i hf hs (hc i hi)
+## PairedLayoutF.lean:60 theorem Scale.factor_eq  hyps=[('FAM', 'pow')]
+   66: have h := Joint.legal_bands pow h₁
+## PairedLayoutFinal.lean:14 theorem final  hyps=[('FAM', 'pow')]
+   27: obtain ⟨j,a,p,sz⟩ := l.choose tp tu cap pow hs S cp des
+   34: exact l.weighted_bound hf pow hs hb z.scale W _ hw.1 e bound
+## PairedLayoutWeighted.lean:23 theorem Scale.identify  hyps=[('FAM', 'pow')]
+   45: simp only [signal,he,central,l.factor_eq hf pow hs,topAI,lowAI,P₀,part_lowAI,part_rawAI,
+## PairedLayoutWeighted.lean:79 theorem Scale.weighted_bound  hyps=[('FAM', 'pow')]
+   88: apply le_trans _ (normalize l pow hb hu)
+   91: rw [l.identify hf pow hs hb W E he]
+## PairedNormalize.lean:9 theorem normalize  hyps=[('FAM', 'hf')]
+   28: apply le_trans _ (UpperLayout.normalize hf hb B)
+## PermAlphabet.lean:81 theorem alphabet_gap  hyps=[('EVEN', 'he')]
+   91: obtain ⟨a,rfl⟩ := he
+## PermBands.lean:18 theorem two_bands  hyps=[('FAM', 'hf')]
+   25: · have key := legal_bands hf hn
+## PermBands.lean:36 theorem functional_bound  hyps=[('FAM', 'hf')]
+   40: have actual := two_bands hf (fun n => Contour.wordProduct f (sample b (word b 2 3 n))) hA
+   41: have proj := two_bands hf (fun n => projectedProduct p b n f) hP
+## PermBands.lean:50 theorem long_cores  hyps=[('FAM', 'hf')]
+   59: have key := legal_bands hf hn
+## PermCode.lean:148 theorem sparse_decay  hyps=[('EVEN', 'he')]
+   162: rw [(size_facts p hb he hn hr t).2] at hs
+   169: have key := marks hb he hn hr hz r hp hd I S m hm mark aux dis less cost
+## PermDense.lean:111 theorem dense_weighted  hyps=[('EVEN', 'he')]
+   136: rw [← card_pos, card_compl, (size_facts p hb he hn hr t).2]
+   138: have h : Good (tone p b n t r) E G i (9999/10000) := good_pair hb he hn hr hz hs hij
+   149: have red := factor_saving hf (residual_card hb he hn hr hz).symm free hz'
+## PermDense.lean:156 theorem dense_decay  hyps=[('EVEN', 'he')]
+   162: have ans := dense_weighted hb he hn hr hz r ∅ K (by simpa) (by simpa) (by simpa)
+## PermExterior.lean:23 theorem exterior_shifted  hyps=[('FAM', 'hf')]
+   31: have mass := absolute_four_blocks hf hb hℓ h₂ h₃
+## PermExterior.lean:41 theorem exterior_bound  hyps=[('FAM', 'hf')]
+   49: have hA := exterior_shifted hl hr hn hroom hf hb hℓ h₂ h₃ hu hp (fun r =>
+   51: have hB := exterior_shifted hl hr hn hroom hf hb hℓ h₂ h₃ (adjoint_bounded hu) hp (by
+## PermFar.lean:16 theorem projected_far  hyps=[('FAM', 'hf')]
+   23: have hr := has_room h0 h1 hf hn
+   24: obtain ⟨w₂,w₃,core⟩ := long_cores hf hb hn h0 h1
+   43: refine (inside_bound hl hr hf (by omega) hℓ (by omega) (by omega) h
+## PermInside.lean:54 theorem inside_bound  hyps=[('FAM', 'hf')]
+   63: exact projected_mask_bound hf hb hℓ h₂ h₃
+## PermMany.lean:16 theorem many_band  hyps=[('FAM', 'hf')]
+   29: have room := fun k (hk : k ∈ A b) => has_room h0 h1 hf hk
+   33: · obtain ⟨w₂,w₃,_⟩ := long_cores hf hb hma h0 h1
+   34: apply exterior_bound hml hmr hms room hf (by omega) hℓ (by omega) (by omega)
+   42: obtain ⟨w₂,w₃,_⟩ := long_cores hf hb hka h0 h1
+   52: refine (inside_bound hkl hkr hf (by omega) hℓ (by omega) (by omega) hu
+## PermMasks.lean:90 theorem masked_energy  hyps=[('FAM', 'hf')]
+   96: have h := large_sieve_pair hf hb hℓ s f
+## PermMasks.lean:109 theorem reserved_masks  hyps=[('FAM', 'hf')]
+   125: masked_energy hf hb hℓ a₂ a₃ hu
+   127: masked_energy hf hb hℓ c₂ c₃ hu
+## PermMasks.lean:139 theorem absolute_masks  hyps=[('FAM', 'hf')]
+   145: obtain ⟨B,hB,cap⟩ := reserved_masks hf hb hℓ h₂ h₃ hu
+## PermMasks.lean:165 theorem absolute_four_blocks  hyps=[('FAM', 'hf')]
+   170: simpa only [one_pow,mul_one] using absolute_masks hf hb hℓ h₂ h₃ hu
+## PermMass.lean:17 theorem segment_energy  hyps=[('FAM', 'hf')]
+   23: have h := large_sieve_pair hf hb hℓ s (fun y => (copies d y : ℂ))
+## PermMass.lean:37 theorem dense_bound  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   64: · exact reserve_product _ _ _ (segment_energy hf hb hℓ a₂ a₃ e)
+   65: (segment_energy hf hb hℓ c₂ c₃ e)
+   72: have hi := reserve_decay hb he hn hr hz r u v dis K (by rwa [eq]) (by rwa [eq])
+## PermProjection.lean:54 theorem complex_projection_bound  hyps=[('FAM', 'hf')]
+   63: exact absolute_masks hf hb hℓ h₂ h₃ hu h0 h1 S hs
+## PermProjection.lean:88 theorem real_projection_bound  hyps=[('FAM', 'hf')]
+   99: have hA := complex_projection_bound hf hb hℓ h₂ h₃ hu h0 h1 S hs
+   100: have hB := complex_projection_bound hf hb hℓ h₂ h₃ huv h0 h1 S
+## PermProjection.lean:106 theorem projected_mask_bound  hyps=[('FAM', 'hf')]
+   130: (real_projection_bound hf hb hℓ h₂ h₃ hu h0 h1 S hs)
+## PermReserve.lean:96 theorem reserve_decay  hyps=[('EVEN', 'he')]
+   116: have key := dense_weighted hb he hn hr hz r B K (by rwa [cardB]) (by rwa [cardB])
+## PermSparse.lean:54 theorem mark_mean  hyps=[('EVEN', 'he')]
+   60: apply (residual_mean hb he hn hr hz y).trans
+## PermSparse.lean:89 theorem sparse_size  hyps=[('EVEN', 'he')]
+   94: rw [card_compl, (size_facts p hb he hn hr none).2]
+## PermSparse.lean:102 theorem good_mark  hyps=[('EVEN', 'he')]
+   113: · have cap := (sparse_size hb he hn hr E hd hsmall).1
+   114: linarith [mark_mean hb he hn hr hz hp h, mul_le_mul_of_nonneg_left cap hp.le]
+## PermSparse.lean:119 theorem marks  hyps=[('EVEN', 'he')]
+   135: have free := (sparse_size hb he hn hr E hd hsmall').2
+   138: good_mark hb he hn hr hz hp hd (hit i) (hI _ i.property) (fun j hj hne => hS _ (aux _ j hj hne))
+   140: have bound := unweighted (tone_norm p b n t r) (residual_card hb he hn hr hz).symm
+   143: rw [card_univ, Fintype.card_coe, (size_facts p hb he hn hr t).2] at bound
+   144: rw [order_card hb he hn hr hz]
+## PermTokens.lean:106 theorem residual_mean  hyps=[('EVEN', 'he')]
+   111: rw [residual_card hb he hn hr hz, (size_facts p hb he hn hr t).2] at h
+## PermTokens.lean:117 theorem good_pair  hyps=[('EVEN', 'he')]
+   137: apply alphabet_gap he
+   141: rw [card_compl, (size_facts p hb he hn hr t).2]
+   145: linarith [residual_mean hb he hn hr hz x]
+## PermTokens.lean:159 theorem weighted_pairs  hyps=[('EVEN', 'he')]
+   180: rw [← card_pos, card_compl, (size_facts p hb he hn hr t).2]
+   182: apply groups (tone_norm p b n t r) (residual_card hb he hn hr hz).symm
+   185: · exact fun k hk => good_pair hb he hn hr hz hs (hgap k hk)
+## PermTokens.lean:188 theorem pairs  hyps=[('EVEN', 'he')]
+   196: have ans := weighted_pairs hb he hn hr hz r I a c hd hgap ∅
+## Ratio.lean:133 theorem scaled_sieve  hyps=[('EVEN', 'he')]
+   148: have he' : b = 2 * (b / 2) := by obtain ⟨k,hk⟩ := he; omega
+## Ratio.lean:155 theorem sieve_two_mod_five  hyps=[('EVEN', 'he')]
+   161: he (dvd_mul_right _ _) (by omega)
+## Ratio.lean:175 theorem sieve_three_mod_five  hyps=[('EVEN', 'he')]
+   197: he (dvd_mul_right _ _) (by omega)
+## Ratio.lean:217 theorem sieve_pos_on_family  hyps=[('FAM', 'hf')]
+   219: obtain ⟨k, hk, hnd, hpow⟩ := hf
+## SeparationPair.lean:19 theorem fraction_props  hyps=[('FAM', 'hf')]
+   24: obtain ⟨k,_,_,hk⟩ := hf
+## SeparationPair.lean:31 theorem diag_of_coincidence  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   38: obtain ⟨hu1,hu2,_,_,hu3,hu4⟩ := fraction_props hf hu
+   39: obtain ⟨hv1,hv2,_,_,hv3,hv4⟩ := fraction_props hf hv
+   60: have hm := fraction_props hf (rep_mem he hh hl)
+## Sieve.lean:47 theorem sieve_lower  hyps=[('EVEN', 'he')]
+   81: obtain ⟨k,hk⟩ := he
+## SignedBlocks.lean:34 theorem decode_inj  hyps=[('FAM', 'hf')]
+   41: (decode hf hq h1 h3 s ℓ hℓ (fun i hi => congrFun he (.inl ⟨i,hi⟩)))
+   42: (decode hf hq h2 h4 s ℓ hℓ (fun i hi => congrFun he (.inr ⟨i,hi⟩)))
+## SparseAll.lean:11 theorem all_lengths  hyps=[('FAM', 'hf')]
+   13: have a := legal_bands hf h
+   14: have c := legal_bands hf hy
+## SparseAll.lean:19 theorem bridge_at  hyps=[('FAM', 'hf'), ('POW', 'he')]
+   31: have hd := legal_bands hf hn
+   42: ⟨(all_lengths hf hn y hy).1.trans hlen,(all_lengths hf hn y hy).2.trans hlen'⟩
+   52: obtain ⟨u,hc₂⟩ := make_rows hf (by omega) he cheap hh ha (hpow (by omega)) hblock hm hf₂ hq₂ tc hlen
+   53: obtain ⟨v,hc₃⟩ := make_rows hf (by omega) he cheap hh ha (hpow (by omega)) hblock hu hf₃ hq₃ td hlen'
+   55: filter_true_of_mem fun y hy => (all_lengths hf hn y hy).1
+   57: exact apply_rows hf hb hbase (by omega) hlen'' (by unfold a;omega)
+## SparseSeries.lean:22 theorem sum_at_ref  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   29: apply (sum_le_sum (fun k _ => block_series hf hb he hh (k.val*ℓ) hℓ ha
+## SparseSeries.lean:38 theorem sparse_bound  hyps=[('FAM', 'hf'), ('EVEN', 'he')]
+   54: apply (sparse_decay hb he hn hr hz r (ref_integer hb a) hp hd hlarge m hm
+   66: apply (sum_le_sum (fun a ha => sum_at_ref hf hb he hh hℓ hJ hs ht ht0 ht1
+## StripPieces.lean:12 theorem Scale.limits  hyps=[('FAM', 'pow')]
+   16: have h := Joint.legal_bands pow h₁
+## StripPieces.lean:23 theorem Scale.factor_eq  hyps=[('FAM', 'pow')]
+   28: obtain ⟨x,y⟩ := l.limits pow hs
+## TierMass.lean:19 def pack  hyps=[('FAM', 'hf'), ('POW', 'he')]
+   30: near := fun _ hi => restore_coeff hf hb hh hi hc
+   32: raw := fun _ hz => boundAL hb he kp hz cheap f hc F quiet h
+   33: projected := fun _ hz => projected_boundAL hb he kp hz cheap f hc F quiet h
+   34: (sample_l1 hf hb hl hm (fun i => hc (a+i)))
+## TokenKernel.lean:16 theorem inventory_sum  hyps=[('EVEN', 'he')]
+   26: obtain ⟨m,h⟩ := he
+## TokenKernel.lean:56 theorem size_facts  hyps=[('EVEN', 'he')]
+   67: rw [inventory_sum he, list_total _ ht']
+## TokenKernel.lean:85 theorem local_as_sum  hyps=[('EVEN', 'he')]
+   90: rw [← sum_words p hb he n t (score p b n)]
+## TokenKernel.lean:103 theorem local_tokens  hyps=[('EVEN', 'he')]
+   106: rw [local_as_sum p hb he, ← multiplicity]
+   108: (size_facts p hb he hn ht t).1 (score p b n)
+## UpperFinal.lean:13 theorem cell_actual  hyps=[('DYA', 'pd'), ('DYA', 'qd'), ('DYA', 'rd')]
+   28: have ht := target_of_retained (w.retained (m:=m) (d:=d) (Nat.cast_le.mpr h.size) pd qd rd
+   31: w cell (h.controlled hl) pd qd rd sr ks (fun _ _ u => (hl u).wu) mf df hd hs tl
+## UpperLayoutMoment.lean:19 theorem Pick.cell  hyps=[('DYA', 'dy')]
+   35: (p.window hb) hc hi ha (dy.pow _) (dy.pow _) (dy.pow _) (p.toScale.ceiling (NeZero.pos b))
+## UpperLayoutPlenty.lean:18 theorem Pick.plenty  hyps=[('DYA', 'dy')]
+   39: apply (p.cell hb dy f h c inside active af df cost.lower cost.upper
+## UpperLayoutPlenty.lean:47 theorem plenty  hyps=[('DYA', 'dy')]
+   58: exact p.plenty hb dy _ _ (packet_target l hf hC sz den hp (by omega) (l.number j).2) cost sel
+## UpperNormalize.lean:7 theorem normalize  hyps=[('FAM', 'hf')]
+   12: refine le_trans ?_ (Nat.mul_le_mul_left _ (Low.full_sieve hf (by omega)))
+## UpperSlopeComplete.lean:45 theorem Blocks.dyadic_average  hyps=[('DYA', 'p'), ('DYA', 'q'), ('DYA', 'r')]
+   56: have hr := w.retained (Nat.cast_le.mpr ((Nat.le_self_pow (by decide) _).trans sr)) p q r mf df
+## UpperSlopeEnergy.lean:20 theorem cell_energy  hyps=[('DYA', 'pd'), ('DYA', 'qd'), ('DYA', 'rd')]
+   37: exact (z y).dyadic_average w pd qd rd sr le_rfl ks (ws y hy)
+## UpperSlopeMean.lean:51 theorem cell_mean  hyps=[('DYA', 'pd'), ('DYA', 'qd'), ('DYA', 'rd')]
+   62: have h := cell_energy z w cell cuts pd qd rd sr ks ws mf df hd hs tl tu hf hv
+## UpperSlopePowers.lean:13 theorem Dyadic.mul  hyps=[('DYA', 'p'), ('DYA', 'q')]
+   13: theorem Dyadic.mul (p : Dyadic P) (q : Dyadic Q) : Dyadic (P*Q) := by
+   14: obtain ⟨i,rfl⟩ := p
+   15: obtain ⟨j,rfl⟩ := q
+## UpperSlopePowers.lean:18 theorem Dyadic.pow  hyps=[('DYA', 'p')]
+   18: theorem Dyadic.pow (p : Dyadic P) (n : ℕ) : Dyadic (P^n) := by
+   19: obtain ⟨i,rfl⟩ := p
+## UpperSlopePowers.lean:22 theorem Dyadic.pos  hyps=[('DYA', 'p')]
+   22: theorem Dyadic.pos (p : Dyadic P) : 0 < P := by
+   23: obtain ⟨i,rfl⟩ := p
+## UpperSlopePowers.lean:26 theorem Dyadic.dvd  hyps=[('DYA', 'p'), ('DYA', 'q')]
+   26: theorem Dyadic.dvd (p : Dyadic P) (q : Dyadic Q) (le : P ≤ Q) : P ∣ Q := by
+   27: obtain ⟨i,rfl⟩ := p
+   28: obtain ⟨j,rfl⟩ := q
+## UpperSlopePowers.lean:31 theorem Dyadic.comparable  hyps=[('DYA', 'p'), ('DYA', 'q')]
+   31: theorem Dyadic.comparable (p : Dyadic P) (q : Dyadic Q) : P ∣ Q ∨ Q ∣ P :=
+   32: (le_total P Q).imp (p.dvd q) (q.dvd p)
+## UpperSlopePowers.lean:36 theorem Window.retained  hyps=[('DYA', 'p'), ('DYA', 'q'), ('DYA', 'r')]
+   41: have rp := r.pos
+   43: refine ⟨rr,r,w.pp,w.qp,((p.pow 2).mul (r.pow 38)).dvd q ?_,?_,mf,df⟩
+## UpperSlopePowers.lean:66 theorem Nuisance.of_cube  hyps=[('DYA', 'p'), ('DYA', 'q'), ('DYA', 'k'), ('DYA', 'd')]
+   69: refine .cubic D y d.pos ((p.pow 2).comparable d) offset ?_
+   71: · have v := (d.mul k).dvd q l
+   73: exact .inr ⟨q.dvd d ((Nat.le_mul_of_pos_right Q wp).trans h),h⟩
+## WeightedRows.lean:30 theorem response_saves  hyps=[('FAM', 'hf')]
+   41: masked_average hf hb hw hl he h h₂ h₃
+## WeylMasked.lean:28 theorem mask_sizes  hyps=[('FAM', 'hf')]
+   33: obtain ⟨n,hn⟩ := card_pos.mp (lt_of_lt_of_le (by positivity) (Low.full_sieve hf hb))
+   35: have v := Joint.legal_bands hf hn
+## WeylMasked.lean:40 theorem normalization  hyps=[('FAM', 'hf')]
+   44: have h := Low.full_sieve hf (by omega)
+## WeylMasked.lean:79 theorem masked_average  hyps=[('FAM', 'hf')]
+   93: obtain ⟨l₂,l₃,s₂,s₃⟩ := mask_sizes hf (by omega) hl
+   104: apply le_trans _ (normalization hf hb hx)
+## Words.lean:71 theorem test_indicator  hyps=[('EVEN', 'he')]
+   86: rw [← extract he t w hw, digitProduct_eq, MvPolynomial.coeff_monomial]
+## Words.lean:89 theorem rewrite_indicator  hyps=[('EVEN', 'he')]
+   94: rw [test_indicator he]
+## Words.lean:101 theorem sum_words  hyps=[('EVEN', 'he')]
+   114: rw [rewrite_indicator p hb he n t z]

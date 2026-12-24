@@ -1,0 +1,728 @@
+## AuxAvoidance.lean:292 theorem reductionU  hyps=[('POW', 'he')]
+   295: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   297: obtain ⟨hy,hh⟩ := cube_window_bounds he (by omega) (gapFor b s G)
+   298: have h := guard_bounds he hs hg ha
+   299: have hw := (window_size he hs hg).2
+   300: have hu := shift_budget (by omega : 300 ≤ b) (parameter_room he hs hg).2 (root_population he hs hg ha)
+## AuxAvoidance.lean:305 theorem cube_avoidance  hyps=[('POW', 'he')]
+   308: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   309: have hd := wide_room he hs'
+   310: have hi := ideal_of_retained he hs (retained_low he hs) (retained_high he hs)
+   311: obtain ⟨_,_,_,h⟩ := waves_of_oscillation he (by omega) (by omega) hd (ideal_to_oscillation he hs hi)
+   313: apply reductionU he hs' ha
+   314: have hy := (cube_window_bounds he (by omega) (gapFor b s G)).1
+## AuxComparison.lean:513 theorem low_savedL  hyps=[('POW', 'he')]
+   525: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   529: have hd : 2*d ≤ rootLen b := wide_room (G:=G) he ((Nat.mul_le_mul_right _ (by decide : 10 ≤ 6320)).trans hs)
+   530: obtain ⟨hB,hn⟩ := scale_actual (m:=72) (r:=4) (G:=G) he hs
+   531: have h := size_actual (g:=g) he (by omega) hb hd
+   532: have hS : SmallW f B := small_actual (g:=g) he (by omega) hb hd F (mode_bound hb' false g t k)
+   536: exact (collar_power he (by omega)).trans (pow_le_pow_right₀ (by exact_mod_cast hb') (Nat.le_add_left _ _))
+   552: hk hw (coeff_oneV (g:=g) he (by omega) hb hd k false) hh
+   553: (pair_rate (g:=g) he (by omega) hb k)
+## AuxComparison.lean:566 theorem retained_low  hyps=[('POW', 'he')]
+   569: apply (low_savedL he hs k).trans
+## AuxComparison.lean:573 theorem cube_of_high  hyps=[('POW', 'he')]
+   576: cube_of_retained he hs ha (retained_low he hs) hi
+## AuxComparison.lean:808 theorem short_massH  hyps=[('POW', 'he')]
+   821: have hh := size_actual (g:=g) he hs hb hd
+   824: have ht := height_truncation (g:=g) he hs (by unfold D meshC P B;positivity : 0 < D)
+## AuxComparison.lean:1369 theorem retained_high  hyps=[('POW', 'he')]
+   1381: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1385: have hd : 2*d ≤ rootLen b := wide_room (G:=G) he ((Nat.mul_le_mul_right _ (by decide : 10 ≤ 6320)).trans hs)
+   1386: obtain ⟨hB,hn⟩ := scale_actual (m:=72) (r:=4) (G:=G) he hs
+   1387: have h := size_actual (g:=g) he (by omega) hb hd
+   1388: have hS : SmallW f B := small_actual (g:=g) he (by omega) hb hd F (mode_bound hb' true g t k)
+   1392: exact (collar_power he (by omega)).trans (pow_le_pow_right₀ (by exact_mod_cast hb') (Nat.le_add_left _ _))
+   1397: have hc := coeff_oneV (g:=g) he (by omega) hb hd k true
+   1398: have h₁ := short_massH (g:=g) he (by omega) hb hd k
+## AuxComparison.lean:1422 theorem cube_comparison  hyps=[('POW', 'he')]
+   1424: cube_of_high he hs ha (retained_high he hs)
+## AuxCube.lean:449 theorem collar_power  hyps=[('POW', 'he')]
+   451: have h := (window_growth (G:=48000) he hs le_rfl).1
+## AuxCube.lean:462 theorem cube_window_bounds  hyps=[('POW', 'he')]
+   465: have hb : 0 < b := by rw [he];positivity
+   470: exact (collar_power he hs).trans (pow_le_pow_right₀ hb' (by omega))
+## AuxCube.lean:486 theorem cube_reduction  hyps=[('POW', 'he')]
+   489: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   491: obtain ⟨hy,hh⟩ := cube_window_bounds he (by omega) (gapFor b s G)
+   492: have h := guard_bounds he hs hg ha
+   493: have hw := (window_size he hs hg).2
+   494: have hu := shift_budget (by omega : 300 ≤ b) (parameter_room he hs hg).2 (root_population he hs hg ha)
+## AuxCube.lean:754 theorem cube_from_long  hyps=[('POW', 'he')]
+   757: apply cube_reduction he hs ha
+   758: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   759: have hy := (cube_window_bounds he (by omega) (gapFor b s G)).1
+## AuxCube.lean:1177 theorem height_truncation  hyps=[('POW', 'he')]
+   1185: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1193: apply (collar_power he hs).trans
+   1202: apply high_removal hb hd hu hv hS hc (collar_power he hs)
+## AuxDense.lean:458 theorem integratedAH  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   479: (fun _ => debit_posAH _ _ _ _ _ _) (total_boundAG s ru we lj pp x) hG hC hB ?_ ?_
+## AuxDense.lean:530 theorem ratiosAH  hyps=[('POW', 'we')]
+   533: have d : R^42*W=2^(a*42+k) := by rw [ha,we,pow_add,pow_mul]
+## AuxDense.lean:574 theorem possible_blockAH  hyps=[('POW', 'we')]
+   591: have a := ratiosAH s.base we b.band
+## AuxDistribution.lean:397 theorem no_smallAC  hyps=[('POW', 'hw'), ('POW', 'ht')]
+   401: have t := drop_shift hw ht (fun d => (Nat.le_of_dvd mp d).not_gt mu) k
+## AuxDistribution.lean:956 theorem ScaleAC.box  hyps=[('POW', 'ru'), ('POW', 'wi'), ('POW', 'lj')]
+   960: refine ⟨lp,?_,i,j*5,wi,?_,?_⟩
+   964: · rw [pow_mul,← lj,pow_succ' L 4]
+   966: · rw [pow_mul,← lj]
+   970: rw [ru,lj,← pow_mul] at a ⊢
+   973: rw [← pow_succ',wi,lj,← pow_mul]
+   974: rw [wi,lj,← pow_mul] at h
+## AuxDistribution.lean:1075 theorem slope_seriesAC  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   1090: exact mul_le_mul_of_nonneg_left (poly_testAC (s.box ru we lj) (by positivity) pp hk
+## AuxDistribution.lean:1253 theorem polynomial_feeAC  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   1262: (slope_seriesAC s ru we lj pp rw' x I coeff a b t)
+   1263: (slope_seriesAC s ru we lj pp (lr.trans rw') x I coeff a b t))
+## AuxEntropy.lean:325 theorem combined  hyps=[('POW', 'he')]
+   334: have hh := guard_bounds he hs hg he'
+   338: have hu := phase_decay he hs hg he' hp hpq hc hm ht hsize
+   340: have hr : b%5 ≠ 1 := he ▸ mod_five he'
+## AuxEntropy.lean:715 theorem sum_bound  hyps=[('POW', 'he')]
+   722: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   734: have hc := combined he hs hg he' h.1 h.2.1 h.2.2.2.1 (h.2.2.1.trans (hu.trans hq)) hmt hl h₁
+## AuxEntropy.lean:783 theorem identifies  hyps=[('POW', 'he')]
+   796: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   805: show b^(8*C*(b/s)) = 2^(s*(8*C*(b/s))) by rw [pow_mul 2 s,← he]]
+## AuxGuardPhases.lean:249 theorem guard_bounds  hyps=[('POW', 'he')]
+   252: obtain ⟨B,h₁,h₂,lo,hi⟩ := canonical_estimates he hs hg he'
+   254: have hp := c.positive (allowed_nonempty he (by omega))
+   255: have h : s < b := by rw [he];exact Nat.lt_two_pow_self
+   257: obtain ⟨hw,hw'⟩ := parameter_room he hs hg
+## AuxGuardPhases.lean:1797 theorem power_phase  hyps=[('POW', 'he')]
+   1808: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1810: rw [he,Nat.cast_pow,Nat.cast_ofNat,← pow_mul,← pow_succ']
+   1812: exact (guard_bounds he hs hg he').phase_bound (by omega) hp hpq hc
+## AuxGuardPhases.lean:1938 theorem phase_decay  hyps=[('POW', 'he')]
+   1951: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1953: obtain ⟨ha,hk,hw⟩ := power_phase he hs hg he' hp hpq hc hm ht hsize
+   1963: rw [he,Nat.cast_pow,Nat.cast_ofNat,Int.cast_pow,Int.cast_ofNat,← pow_mul,
+## AuxInclusion.lean:236 theorem span_boundsZ  hyps=[('POW', 'he')]
+   241: have hb : 8 ≤ B.b := by rw [he];exact Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 3 ≤ s)
+   268: rw [he,bandBlock,← pow_succ',← pow_add]
+   274: exact Nat.mul_le_mul (by omega) (B.block_card he (by omega) hl hc hf)
+   284: rw [he,Nat.cast_pow,Nat.cast_ofNat,← pow_mul,← pow_add,← pow_mul]
+   290: rw [he,Nat.cast_pow,Nat.cast_ofNat,← pow_mul,← pow_add,← pow_mul]
+   308: rw [he,← pow_mul,bandBlock]
+   311: have hc' := hq.trans (B.block_card he (by omega) hl hc hf)
+## AuxInclusion.lean:375 theorem readyZ  hyps=[('POW', 'he')]
+   378: obtain ⟨hx,hy,hu,hm⟩ := B.span_boundsZ he hs hc hf (by omega)
+   381: rw [he,Nat.cast_pow,Nat.cast_ofNat,qZ,← pow_succ']
+## AuxInclusion.lean:455 theorem unitsZ  hyps=[('POW', 'hq')]
+   462: have h := step_cost hq h4 (dvd_refl (q^3)) hx (x^2/P) (x^3/P) t D
+   472: · simpa [bottom,dig] using units_separate hq (dvd_mul_left (q^3) P) hr
+## AuxInclusion.lean:482 theorem baseZ  hyps=[('POW', 'hq')]
+   489: have hu := block_bound (dvd_trans (dvd_pow_self q (by decide : 3 ≠ 0)) hd') _ (regular_cost hq)
+   494: · exact (unitsZ hq h4 hd' hp hx Z).trans (Nat.le_add_right _ _)
+## AuxInclusion.lean:511 theorem prefixZ  hyps=[('POW', 'hq')]
+   522: have h := step_cost hq h4 hd hx.1.1 (x^2/b^k) (x^3/b^k) t D
+## AuxInclusion.lean:551 theorem stepZ  hyps=[('POW', 'hq')]
+   563: exact prefixZ Z hq h4 hd hb hk h
+## AuxInclusion.lean:569 theorem lowZ  hyps=[('POW', 'hq')]
+   573: | base => simpa [show 2+(2*Z.card+2)=2*Z.card+4 by omega] using baseZ hq h4 hd hb Z
+   575: apply (stepZ Z hq h4 (dvd_trans (pow_dvd_pow _ (by decide : 3 ≤ 6)) hd) hb hk).trans
+## AuxInclusion.lean:641 theorem budgetZ  hyps=[('POW', 'he')]
+   647: have hd : q^6 ∣ B.b := by rw [he];unfold q;rw [← pow_mul];exact Nat.pow_dvd_pow _ (by unfold depthZ;omega)
+## AuxInclusion.lean:691 theorem scalesZ  hyps=[('POW', 'he')]
+   700: obtain ⟨ha,hb⟩ := B.readyZ he hs hc hf hl
+   702: · rw [div_pow,one_pow,he,Nat.cast_pow,Nat.cast_ofNat,qZ,← pow_mul]
+   706: exact_mod_cast B.root_cap he (by omega) (by omega) hc hf j hj
+## AuxInclusion.lean:708 theorem qbaseZ  hyps=[('POW', 'he')]
+   708: theorem qbaseZ {s b : ℕ} (he : b=2^s) : qZ s ≤ b := by
+   709: rw [he,Nat.cast_pow,Nat.cast_ofNat]
+## AuxInclusion.lean:712 theorem start_lossZ  hyps=[('POW', 'he')]
+   717: apply (B.budgetZ he hs (B.scalesZ he hs hc hf hl) Z (by decide : 0 < 1152)).trans
+## AuxInclusion.lean:753 theorem openZ  hyps=[('POW', 'he')]
+   758: have hp : s < B.b := he.symm ▸ Nat.lt_two_pow_self
+   763: (B.start_lossZ he hs hc hf hl hd Z) (B.independent_cap _ _ _)
+   768: apply le_trans _ (div_le_div_of_nonneg_left (by positivity) hq (qbaseZ he))
+## AuxInclusion.lean:776 theorem classZ  hyps=[('POW', 'he')]
+   782: obtain ⟨d,_,hd,h⟩ := B.normalized_groups he (by omega) hc hf hL hg hg'
+   785: (add_le_add (h Z hu) (B.openZ he hs hc hf hl hd hz hu hm))
+## AuxInclusion.lean:797 theorem guardZ  hyps=[('POW', 'he')]
+   801: obtain ⟨B,h₁,h₂,_⟩ := canonical_estimates he hs hg ha
+   803: obtain ⟨hw,hw'⟩ := parameter_room he hs hg
+   804: have H := guard_bounds he hs hg ha
+   806: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   807: have hh : b%5 ≠ 1 := he ▸ mod_five ha
+   812: sum_pos (fun i _ => (B i).card_pos) (allowed_nonempty he (by omega))
+   818: have h := (B i).classZ (e.trans he) (by omega) (by rw [d,e]) p (by rw [r,z,e,hL])
+## AuxInclusion.lean:956 theorem uniform_lossZ  hyps=[('POW', 'he')]
+   959: have hb := qbaseZ he
+   960: have hz : 1 ≤ (b:ℝ) := by rw [he,Nat.cast_pow,Nat.cast_ofNat];exact one_le_pow₀ (by norm_num)
+## AuxInclusion.lean:974 theorem roomZ  hyps=[('POW', 'he')]
+   981: rw [← mul_assoc,he]
+## AuxInclusion.lean:1055 theorem energy_rateZ  hyps=[('POW', 'he')]
+   1057: rw [energyLimitZ,div_pow,one_pow,← pow_mul,div_mul_eq_mul_div,one_mul,he,Nat.cast_pow,Nat.cast_ofNat]
+## AuxInclusion.lean:1110 theorem log_powerZ  hyps=[('POW', 'he')]
+   1112: have hp : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1117: rw [he,Nat.cast_pow,Nat.cast_ofNat,log_pow]
+   1124: rw [he,Nat.cast_pow,Nat.cast_ofNat,mul_pow,← pow_mul,← mul_assoc]
+## AuxInclusion.lean:1137 theorem quiet_biasZ  hyps=[('POW', 'he')]
+   1141: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1145: apply le_trans _ (log_powerZ he hs)
+## AuxIntercept.lean:681 theorem mesh_scales  hyps=[('POW', 'he')]
+   688: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   701: exact hh.trans ((window_growth he (by omega) hg).1.trans (Nat.pow_le_pow_right hb (by omega)))
+## AuxIntercept.lean:764 theorem moment_from_grid  hyps=[('POW', 'he')]
+   767: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   768: have H := guard_bounds he (by omega) hg ha
+   769: obtain ⟨hk,hw,hp,hy,ht⟩ := mesh_scales he hs hg
+## AuxIntercept.lean:792 theorem square_from_independent_grid  hyps=[('POW', 'he')]
+   796: square_reduction he (by omega) hg ha (moment_from_grid he hs hg ha h)
+## AuxIntercept.lean:1064 theorem actual_trim  hyps=[('POW', 'he')]
+   1071: have hb : 0 < b := he.symm ▸ pow_pos (by decide : 0 < (2:ℕ)) _
+   1077: exact actual_major he hs hg k
+## AuxIntercept.lean:1425 theorem clean_approx  hyps=[('POW', 'he')]
+   1432: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1433: have H := guard_bounds he (by omega) hg ha
+   1434: obtain ⟨hk,_,_,_,hd⟩ := mesh_scales he hs hg
+   1442: (fun x => (actual_trim he (by omega) hg (by omega : 0 < K^6) (by positivity) hl k x).trans hr)
+## AuxIntercept.lean:1444 theorem grid_from_minor  hyps=[('POW', 'he')]
+   1447: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1452: apply (grid_transfer (by positivity) (by positivity) (clean_approx he hs hg ha k) _ _).trans
+## AuxIntercept.lean:1457 theorem square_from_minor  hyps=[('POW', 'he')]
+   1461: square_from_independent_grid he hs hg ha (grid_from_minor he hs hg ha h)
+## AuxIntercept.lean:1908 theorem divisor_rate  hyps=[('POW', 'he')]
+   1910: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1911: rw [show b^(2*g)=2^(s*(2*g)) by rw [pow_mul 2 s,← he],dyadic_divisors]
+## AuxIntercept.lean:1922 theorem minor_from_cost  hyps=[('POW', 'he')]
+   1925: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1928: have H := guard_bounds he (by omega) hg ha
+   1929: obtain ⟨hk,_,_,_,hd⟩ := mesh_scales he hs hg
+   1931: have h₃ := divisor_rate he hb (parameter_room he (by omega) hg).2
+   1940: (hh.trans ((window_growth he (by omega) hg).1.trans (Nat.pow_le_pow_right hp hv))))
+   1944: (fun _ => table_bound H _ _ _ _ _ _ _) (clean_approx he hs hg ha k).bounded
+## AuxIntercept.lean:1946 theorem square_from_cost  hyps=[('POW', 'he')]
+   1950: square_from_minor he hs hg ha (minor_from_cost he hs hg ha h)
+## AuxIntercept.lean:2262 theorem spike_sum  hyps=[('POW', 'he')]
+   2267: have h₁ : (B:ℝ)*2^n = K := by exact_mod_cast (show B*2^n=K by rw [← he,hk,sq])
+## AuxIntercept.lean:2315 theorem minor_estimate  hyps=[('POW', 'he')]
+   2323: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   2327: have hB : B=2^(s*g) := by unfold B;rw [pow_mul 2 s,← he]
+   2329: have ht := (parameter_room he (by omega) hg).2
+   2338: apply le_trans _ ((window_growth he (by omega) hg).1.trans (Nat.pow_le_pow_right hb' hv))
+   2356: have hp : 0 < Y := (window_size he (by omega) hg).1
+## AuxIntercept.lean:2362 theorem square_arithmetic  hyps=[('POW', 'he')]
+   2365: square_from_cost he hs hg ha (minor_estimate he hs hg)
+## AuxNice3.lean:1407 theorem dyadic_three  hyps=[('POW', 'hq')]
+   1411: rw [Nat.cast_pow, hq, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul,
+   1413: rw [hq,Nat.cast_pow,Nat.cast_ofNat] at hx hy ⊢
+## AuxNice3.lean:1417 theorem units_separate  hyps=[('POW', 'hq')]
+   1422: apply dyadic_three hq hb hr.1 hr.1
+## AuxNice3.lean:1427 theorem affine_injective  hyps=[('POW', 'hq')]
+   1431: have h := Nat.modEq_iff_dvd.mpr (dyadic_three hq hb hu hv hd)
+## AuxNice3.lean:1466 theorem block_slopes  hyps=[('POW', 'hq')]
+   1493: rw [hq,Nat.cast_pow,Nat.cast_ofNat] at hd
+   1494: exact hr.1 (by rw [hq,Nat.cast_pow,Nat.cast_ofNat]; exact hsplit a hd)
+   1499: apply affine_injective hq hb h₂ hr.1 (mem_range.mp hi) (mem_range.mp hj)
+   1506: apply affine_injective hq hb h₃ hr.1 (mem_range.mp hi) (mem_range.mp hj)
+   1515: apply affine_injective hq hb hr.1 hr.2.2 (mem_range.mp hi) (mem_range.mp hj)
+## AuxNice3.lean:1555 theorem step_cost  hyps=[('POW', 'hq')]
+   1560: obtain ⟨hf,hg,he⟩ := block_slopes hq h4 hb hr A B t
+## AuxNice3.lean:1567 theorem regular_cost  hyps=[('POW', 'hq')]
+   1587: (h 3 2 (by rw [hq]; exact (show Nat.Coprime 2 3 by decide).pow_left a))
+## AuxNice3.lean:1680 theorem first_cost  hyps=[('POW', 'hq')]
+   1684: apply le_trans _ (regular_cost hq t)
+   1689: simpa [bottom,dig] using units_separate hq hb hr
+## AuxNice3.lean:1691 theorem prefix_cost  hyps=[('POW', 'hq')]
+   1700: have h := step_cost hq h4 hd hx.1 (x^2/b^k) (x^3/b^k) t D
+## AuxNice3.lean:1729 theorem low_step  hyps=[('POW', 'hq')]
+   1741: exact prefix_cost hq h4 hd hb hk h
+## AuxNice3.lean:1747 theorem low_clear  hyps=[('POW', 'hq')]
+   1751: | base => simpa using first_cost hq hd
+   1753: apply (low_step hq h4 hd hb hk).trans
+## AuxNice3.lean:1766 theorem low_collisions  hyps=[('POW', 'hq')]
+   1772: apply le_trans _ (low_clear hq h4 hd hb k (by omega))
+## AuxNice3.lean:2493 theorem joint_start_loss  hyps=[('POW', 'hq')]
+   2504: apply le_trans _ (low_collisions hq h4 hd hb k)
+## AuxNice3.lean:2546 theorem opening_from_start  hyps=[('POW', 'hq')]
+   2563: ((joint_start_loss s I p hq h4 hd hb hn he he' hr hs sc pair).trans budget)
+## AuxNice3.lean:4938 theorem block_step  hyps=[('POW', 'he')]
+   4942: have hb : 1 < b := by rw [he]; exact Nat.one_lt_pow (by omega) (by decide)
+   4953: rw [he]
+   4959: have ha : 2^(s*u)=X := by unfold X;rw [he,pow_mul]
+   4961: rw [← he] at hsmall
+   4964: have h₁ : b^(k+1) = 2^(s*(k+1)) := by rw [he,pow_mul]
+   4965: have h₂ : b^k = 2^(s*k) := by rw [he,pow_mul]
+## AuxNice3.lean:4984 theorem low_adjacent  hyps=[('POW', 'he')]
+   4997: exact block_step hs he h₀ h₃ h₄ h₂ D hD hsize
+## AuxNice3.lean:5001 theorem low_survival  hyps=[('POW', 'he')]
+   5005: have hb : 0 < b := by rw [he];positivity
+   5018: exact ⟨i,by omega,by omega,low_adjacent hs he (by omega) D hD (by omega)⟩
+## AuxNice3.lean:5020 theorem lowCount_error  hyps=[('POW', 'he')]
+   5025: have hb : 0 < b := by rw [he];positivity
+   5027: have h := mul_le_mul_of_nonneg_left (low_survival hs he hT ht D hD hsize) hf.le
+## AuxNice3.lean:5539 theorem joint_transfer  hyps=[('POW', 'hX')]
+   5555: have hu : 0 < u := Nat.pos_of_ne_zero (by intro h;rw [hX,h,pow_zero] at hx;omega)
+   5556: have hu₁ : 2^(u*16)=X^16 := by rw [hX,pow_mul]
+   5557: have hu₂ : 2^(u*8)=X^8 := by rw [hX,pow_mul]
+   5558: have hu₃ : 2^(u*3)=X^3 := by rw [hX,pow_mul]
+## AuxNice3.lean:5689 theorem wide_divisors  hyps=[('POW', 'he')]
+   5691: conv => lhs; rw [he,← pow_mul,dyadic_divisors]
+   5692: have hs : s < b := by rw [he];exact Nat.lt_two_pow_self
+## AuxNice3.lean:5701 theorem joint_digits  hyps=[('POW', 'he')]
+   5721: have h₂ := joint_transfer (by rw [he,pow_mul] : b^u=2^(s*u))
+   5722: (Nat.one_lt_pow hu.ne' hb) ht (wide_divisors he hr' hX)
+## AuxNice3.lean:5858 theorem history_estimate  hyps=[('POW', 'he')]
+   5889: have ht := joint_digits he hb hu hX hr hr' hv J hJ hsize N L
+## AuxNice3.lean:6063 theorem unfrozen_estimate  hyps=[('POW', 'he')]
+   6093: have ht := history_estimate he hb hu hX hr hr' hv hc hz D hd G
+## AuxNice3.lean:6163 theorem guarded_transfer  hyps=[('POW', 'he')]
+   6182: apply (unfrozen_estimate he hb hu hX hr hr' hv hc hz _ _ hd hp).trans
+## AuxNice3.lean:6239 theorem joint_step  hyps=[('POW', 'he')]
+   6250: have h := guarded_transfer he hb hu hX hr hr' hv hc hZ A j k l t H
+## AuxNice3.lean:6395 theorem history_estimate  hyps=[('POW', 'he')]
+   6426: have ht := joint_digits he hb hu hX hr hr' hv J hJ hsize N L
+## AuxNice3.lean:6516 theorem unfrozen_estimate  hyps=[('POW', 'he')]
+   6546: have ht := history_estimate he hb hu hX hr hr' hv hc hz D hd G
+## AuxNice3.lean:6555 theorem guarded_transfer  hyps=[('POW', 'he')]
+   6574: apply (unfrozen_estimate he hb hu hX hr hr' hv hc hz _ _ hd hp).trans
+## AuxNice3.lean:6579 theorem joint_step  hyps=[('POW', 'he')]
+   6590: have h := guarded_transfer he hb hu hX hr hr' hv hc hZ A j k l t H
+## AuxNice3.lean:6923 theorem exterior_iteration  hyps=[('POW', 'he')]
+   6938: refine ⟨⟨s,he⟩,show 1 < b by omega,hu,hX,hc,L-g+v,?_,?_,?_⟩ <;>
+## AuxNice3.lean:10742 theorem one_drop  hyps=[('POW', 'he')]
+   10757: rw [he];exact_mod_cast absorb_head hc
+## AuxNice3.lean:10773 theorem bounded_drop  hyps=[('POW', 'he')]
+   10793: apply (add_le_add (B.one_drop he hs (by omega) hl hg hD hn) h).trans
+## AuxNice3.lean:10797 theorem leading_transfer  hyps=[('POW', 'he')]
+   10803: obtain ⟨i,hi,hi',_,h⟩ := B.bounded_drop he hs hT (by omega) hl hg hD hn
+## AuxNice3.lean:11338 theorem split_drop  hyps=[('POW', 'he')]
+   11354: rw [he];exact_mod_cast absorb_head hc
+## AuxNice3.lean:11370 theorem common_depth  hyps=[('POW', 'he')]
+   11392: apply (add_le_add (B.one_drop he hs (by omega) hl hg hD hn) (h D hD (by omega))).trans
+## AuxNice3.lean:11396 theorem unequal_transfer  hyps=[('POW', 'he')]
+   11410: obtain ⟨i,hi,hi',_,h⟩ := B.common_depth he hs hT hp (by omega) h₃
+   11414: apply (add_le_add (B.split_drop he hs (by omega) hl hg hD hn he' hf)
+## AuxNice3.lean:11677 theorem product_low  hyps=[('POW', 'hb')]
+   11697: exact low_survival hs hb hT hk _ (hr.trans hd) (by rw [hc,B.heads_len he hf];omega)
+## AuxNice3.lean:11791 theorem two_starts  hyps=[('POW', 'he')]
+   11801: obtain ⟨i,hi,hi',ht⟩ := B.unequal_transfer he hs hT hd hl hg
+   11806: have h₂ := B.product_low (d:=d) (e:=e) (f:=f) he hs (by omega) (by omega)
+## AuxNice3.lean:11915 theorem separation_rate  hyps=[('POW', '_he')]
+## AuxNice3.lean:11940 theorem room  hyps=[('POW', 'he')]
+   11947: have hh : 2^(32*B.b) ≤ (2^s)^u := hx.trans (by rw [← he])
+## AuxNice3.lean:11971 theorem four_groups  hyps=[('POW', 'he')]
+   11989: obtain ⟨hd,hg₁,hg₂,he₁,hf⟩ := B.room he hx hg hg' hv hu hl'
+   11991: obtain ⟨i,hi,hi',ht⟩ := B.two_starts (A:=2) (T:=3840) (d:=d) he hs
+   12000: obtain ⟨k,hk,hk',_,hk₁⟩ := exterior_iteration he (by omega) hclass B.h₂ B.h₃
+   12011: have hr := separation_rate (d:=d) (k:=k) he hb hx (by unfold d;omega) hl'
+## AuxNice3.lean:12092 theorem start_budget  hyps=[('POW', 'he')]
+   12097: obtain ⟨i,_,hi,h⟩ := B.unequal_transfer (A:=2) he hs (by decide) hd hl hg
+## AuxNice3.lean:12116 theorem block_choice  hyps=[('POW', 'he')]
+   12124: apply le_trans _ (le_of_eq (congrArg (fun x => x^(blockChoice b s v)) he.symm))
+## AuxNice3.lean:12135 theorem uniform_four_groups  hyps=[('POW', 'he')]
+   12142: obtain ⟨hu,hx,hv⟩ := block_choice (v:=v) he (by omega)
+   12143: obtain ⟨i,h₁,h₂,h⟩ := B.four_groups he hs hc h₃ hL hu hx hg hg' hv
+   12146: obtain ⟨hd,hg₁,hg₂,he₁,hf⟩ := B.room he hx hg hg' hv hu hl
+   12152: exact add_le_add le_rfl (B.start_budget he hs hd hg₁ hg₂ sdiff_subset (by omega) he₁ hf)
+## AuxNice3.lean:12166 theorem band_index  hyps=[('POW', 'he')]
+   12174: have hb : 2 ≤ b := he.symm ▸ Nat.le_self_pow (by omega) 2
+   12177: rw [he,bandBlock,← pow_succ',← pow_add]
+   12193: rw [he, ← pow_mul, ← pow_mul]
+   12201: rw [he,← pow_mul,← pow_mul]
+## AuxNice3.lean:12204 theorem block_size  hyps=[('POW', 'he')]
+   12210: rw [he,bandBlock,← pow_mul,← pow_mul,← pow_succ',← pow_add,← pow_add]
+## AuxNice3.lean:12243 theorem block_card  hyps=[('POW', 'he')]
+   12274: exact band_index he hs hl hm (hc ▸ B.ho) hi
+## AuxNice3.lean:12280 theorem population  hyps=[('POW', 'he')]
+   12287: exact (block_size he hl hm).trans (Nat.mul_le_mul_left _ (B.block_card he hs hl hc hf))
+## AuxNice3.lean:12289 theorem root_cap  hyps=[('POW', 'he')]
+   12314: rw [he,← pow_mul,← pow_mul]
+   12317: rw [he,bandBlock,show (4:ℕ)=2^2 by decide,← pow_add,← pow_add]
+   12321: exact bound.trans (Nat.mul_le_mul (by omega) (B.block_card he hs hl hc hf))
+## AuxNice3.lean:12362 theorem normalized_groups  hyps=[('POW', 'he')]
+   12370: obtain ⟨i,hi,hj,h⟩ := B.uniform_four_groups he hs hc hu hL hg hg'
+   12372: exact_mod_cast B.population he (by omega) hl hc hf
+## AuxNice3.lean:12417 theorem exclusion_cap  hyps=[('POW', 'he')]
+   12422: obtain ⟨i,_,hi,h⟩ := B.normalized_groups he hs hc hf hL hg hg'
+   12424: rw [he]
+## AuxNice3.lean:12449 theorem build_band  hyps=[('POW', 'he')]
+   12477: exact band_index he hs hl hm ha (mem_Ico.mpr ⟨le_rfl, by omega⟩)
+## AuxNice3.lean:12589 theorem joint_start_loss  hyps=[('POW', 'hq')]
+   12600: apply le_trans _ (low_collisions hq h4 hd hb k)
+## AuxNice3.lean:12704 theorem budget_bound  hyps=[('POW', 'he')]
+   12711: have hd : ((2:ℕ)^(s/3))^3 ∣ B.b := by rw [he,← pow_mul];exact Nat.pow_dvd_pow _ (by omega)
+## AuxNice3.lean:12729 theorem opening_lower  hyps=[('POW', 'he')]
+   12735: have h := le_of_mul_le_mul_left ((B.budget_bound he hs sc).trans budget)
+## AuxNice3.lean:12740 theorem class_lower  hyps=[('POW', 'he')]
+   12747: obtain ⟨d,h₁,h₂,h⟩ := B.normalized_groups he hs hc hf hL hg hg'
+   12750: rw [he]
+   12752: have hu := B.opening_lower he (by omega) sc (by omega) hb
+## AuxNice3.lean:12824 theorem finite_class  hyps=[('POW', 'he')]
+   12830: refine ⟨B.class_lower he (by omega) hc hf hL hg hg' (cost_small hs) ?_,
+   12831: B.exclusion_cap he (by omega) hc hf hL hg hg'⟩
+   12839: rw [he,Nat.cast_pow,Nat.cast_ofNat]
+   12850: exact_mod_cast B.root_cap he (by omega) hl hc hf j hj
+## AuxNice3.lean:12862 theorem span_bounds  hyps=[('POW', 'he')]
+   12867: have hb : 8 ≤ B.b := by rw [he];exact Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 3 ≤ s)
+   12894: rw [he,bandBlock,← pow_succ',← pow_add]
+   12900: exact Nat.mul_le_mul (by omega) (B.block_card he (by omega) hl hc hf)
+   12908: rw [he,Nat.cast_pow,Nat.cast_ofNat,← pow_mul,← pow_add,← pow_mul]
+   12914: rw [he,Nat.cast_pow,Nat.cast_ofNat,← pow_mul,← pow_add,← pow_mul]
+   12932: rw [he,← pow_mul,bandBlock]
+   12935: have hc' := hq.trans (B.block_card he (by omega) hl hc hf)
+## AuxNice3.lean:13001 theorem ready  hyps=[('POW', 'he')]
+   13004: obtain ⟨hx,hy,hu,hm⟩ := B.span_bounds he hs hc hf (by omega)
+   13006: rw [he,Nat.cast_pow,Nat.cast_ofNat]
+## AuxNice3.lean:13074 theorem LegalBand.class_estimates  hyps=[('POW', 'he')]
+   13079: apply B.finite_class he hs hc hf hL hg hg'
+   13082: exact B.ready he hs hc hf (by omega)
+## AuxNice3.lean:13088 theorem union_estimates  hyps=[('POW', 'he')]
+   13102: have ex := fun i => build_band he (by omega) hl (hf i) ht ht' hu hu' hx hy
+   13112: have w := (B i).class_estimates (e.trans he) hs (by rw [c,e]) p (by rw [r,z,e,hL])
+## AuxParameters.lean:20 theorem parameter_room  hyps=[('POW', 'he')]
+   24: have h : s < b := by rw [he];exact Nat.lt_two_pow_self
+## AuxParameters.lean:43 theorem power_classes  hyps=[('POW', 'he')]
+   52: have hm : b%5 ≠ 1 := he ▸ mod_five he'
+   53: have h : s < b := by rw [he];exact Nat.lt_two_pow_self
+   54: obtain ⟨h₁,h₂⟩ := parameter_room he hs hg
+   55: apply union_estimates he (by omega) _ _ _ _ _ _ _ _ h₁ h₂ S hn ha
+## AuxParameters.lean:65 theorem allowed_nonempty  hyps=[('POW', 'he')]
+   67: have hb : 2 ≤ b := by rw [he];exact Nat.le_self_pow (by omega) _
+   68: have h : 2 ∣ b := by rw [he]; exact dvd_pow_self _ (by omega)
+## AuxParameters.lean:166 theorem canonical_estimates  hyps=[('POW', 'he')]
+   175: have h : s < b := by rw [he];exact Nat.lt_two_pow_self
+   176: have hm : b%5 ≠ 1 := he ▸ mod_five he'
+   177: obtain ⟨B,good,lo,hi⟩ := power_classes he hs hg he' _ (allowed_nonempty he (by omega))
+## AuxReserved.lean:221 theorem actual_majorR  hyps=[('POW', 'he')]
+   236: apply major_exponential he hs hg
+## AuxReserved.lean:245 theorem square_reductionR  hyps=[('POW', 'he')]
+   249: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   250: obtain ⟨hy,hu⟩ := window_size he hs hg
+   251: exact square_of_momentR Z (guard_bounds he hs hg ha) hy hu (exp_pos _).le hm
+   252: (shift_budget (by omega) (parameter_room he hs hg).2 (root_population he hs hg ha))
+## AuxReserved.lean:286 theorem moment_from_gridR  hyps=[('POW', 'he')]
+   289: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   290: have H := guard_bounds he (by omega) hg ha
+   291: obtain ⟨hk,hw,hp,hy,ht⟩ := mesh_scales he hs hg
+## AuxReserved.lean:314 theorem square_from_independent_gridR  hyps=[('POW', 'he')]
+   318: square_reductionR Z he (by omega) hg ha (moment_from_gridR Z he hs hg ha h)
+## AuxReserved.lean:328 theorem actual_trimR  hyps=[('POW', 'he')]
+   335: have hb : 0 < b := he.symm ▸ pow_pos (by decide : 0 < (2:ℕ)) _
+   341: exact actual_majorR Z he hs hg k
+## AuxReserved.lean:354 theorem clean_approxR  hyps=[('POW', 'he')]
+   361: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   362: have H := guard_bounds he (by omega) hg ha
+   363: obtain ⟨hk,_,_,_,hd⟩ := mesh_scales he hs hg
+   371: (fun x => (actual_trimR Z he (by omega) hg (by omega : 0 < K^6) (by positivity) hl k x).trans hr)
+## AuxReserved.lean:373 theorem grid_from_minorR  hyps=[('POW', 'he')]
+   376: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   381: apply (grid_transfer (by positivity) (by positivity) (clean_approxR Z he hs hg ha k) _ _).trans
+## AuxReserved.lean:386 theorem square_from_minorR  hyps=[('POW', 'he')]
+   390: square_from_independent_gridR Z he hs hg ha (grid_from_minorR Z he hs hg ha h)
+## AuxReserved.lean:392 theorem minor_from_costR  hyps=[('POW', 'he')]
+   395: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   398: have H := guard_bounds he (by omega) hg ha
+   399: obtain ⟨hk,_,_,_,hd⟩ := mesh_scales he hs hg
+   401: have h₃ := divisor_rate he hb (parameter_room he (by omega) hg).2
+   410: (hh.trans ((window_growth he (by omega) hg).1.trans (Nat.pow_le_pow_right hp hv))))
+   414: (fun _ => table_boundR Z H _ _ _ _ _ _ _) (clean_approxR Z he hs hg ha k).bounded
+## AuxReserved.lean:416 theorem square_from_costR  hyps=[('POW', 'he')]
+   420: square_from_minorR Z he hs hg ha (minor_from_costR Z he hs hg ha h)
+## AuxReserved.lean:422 theorem square_arithmeticR  hyps=[('POW', 'he')]
+   425: square_from_costR Z he hs hg ha (minor_estimate he hs hg)
+## AuxReserved.lean:638 theorem square_avoidanceR  hyps=[('POW', 'he')]
+   647: have H := guard_bounds he (by omega) hg ha
+   651: have hx := square_arithmeticR Z he hs hg ha
+## AuxReserved.lean:854 theorem combinedR  hyps=[('POW', 'he')]
+   866: have hh := guard_bounds he hs hg he'
+## AuxReserved.lean:887 theorem sum_boundR  hyps=[('POW', 'he')]
+   897: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   908: have hc := combinedR he hs hg he' h.2.1 hl hz' hZ hd (dec x h)
+## AuxReserved.lean:1427 theorem decay_oneR  hyps=[('POW', 'he')]
+   1443: rw [he,Nat.cast_pow,Nat.cast_ofNat,← pow_succ',← pow_mul,← pow_succ']
+   1474: rw [he,Nat.cast_pow,Nat.cast_ofNat,Int.cast_pow,Int.cast_ofNat,← pow_mul,
+## AuxShear.lean:47 theorem looseZ  hyps=[('POW', 'hm'), ('POW', 'hr')]
+   49: have hp : 0 < M := by rw [hm];positivity
+   52: rcases loss_dichotomy (A:=2*modW M (quadZ u p)) hm hr with h|h
+   61: convert drop_shift hm hr hu b using 1;ring
+## AuxShear.lean:63 theorem forceZ  hyps=[('POW', 'hm'), ('POW', 'hr')]
+   66: have hp : 0 < M := by rw [hm];positivity
+   75: convert drop_shift hm hr hu a using 1;ring
+## AuxShear.lean:96 theorem separateZ  hyps=[('POW', 'hm'), ('POW', 'hr')]
+   101: have i := forceZ hm hr hu hk a
+   102: have j := forceZ hm hr hv hk b
+   109: convert drop_shift hm hr g z using 1; ring
+   110: have rp : 0 < R := by rw [hr];positivity
+## AuxShear.lean:149 theorem shear_meanZ  hyps=[('POW', 'hm'), ('POW', 'hr')]
+   152: have hp : 0 < M := by rw [hm];positivity
+   153: have hR : 0 < R := by rw [hr];positivity
+   189: exact separateZ hm hr hd hA hk hn hu.1.1.2 hv.1.1.2 le hu.1.2 hu.2.1 hu.2.2 hv.2.2)
+   198: (looseZ hm hr (mem_filter.mp hu).2 D hk)).trans
+## AuxShear.lean:653 theorem GroupZ.discard  hyps=[('POW', 'hm'), ('POW', 'hr')]
+   672: (sum_nonneg fun _ _ => sq_nonneg _)).trans (shear_meanZ hm hr hd ht hRT hA (mem_filter.mp hp).2)
+## AuxShear.lean:1109 theorem totalZ  hyps=[('POW', 'hm'), ('POW', 'hr')]
+   1113: have d := g.discard hm hr hd ht hRT hA hJ P
+## AuxShear.lean:1127 theorem aggregateZ  hyps=[('POW', 'hr')]
+   1142: have w := totalZ g hm hr d ht hRT hA hj hJ P
+## AuxShear.lean:1178 theorem comparison_keptZ  hyps=[('POW', 'hr')]
+   1194: (capY sc (Nat.le_of_dvd sc.bp htb) hf) hf' hm hr hRT hA hj hJ w.1 l
+## AuxShear.lean:1198 theorem low_shiftsZ  hyps=[('POW', 'ht')]
+   1202: have tp : 0 < T := by rw [ht];positivity
+   1211: have k := drop_shift hm ht g h
+## AuxShear.lean:2179 theorem comparison_highZ  hyps=[('POW', 'hr')]
+   2219: (yp.trans_le hp) hn hy ht' (by rw [hr];positivity : 0 < R) hr' (capY sc ht hf) f l
+   2220: apply (comparison_keptZ sc hn htb hpb hf hy yp hp he hs hw U₀ Z ha hz box f hm hr hRT hA hj hJ).trans
+## AuxSlopes.lean:100 theorem feeAG  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   105: have z := slope_seriesAC s ru we lj pp (le_refl W) x ({()} : Finset Unit)
+## AuxSlopes.lean:109 theorem totalAG  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   112: have z := feeAG s ru we lj pp x 0 0 0
+## AuxSlopes.lean:140 theorem smallAG  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   147: have wp : 0<W := we.symm ▸ (by positivity : 0<(2:ℕ)^e)
+   149: have y := feeAG s ru we lj pp x (d*a) (d*b) (d*t)
+## AuxSlopes.lean:333 theorem ratio_powAG  hyps=[('POW', 'hr'), ('POW', 'hu'), ('POW', 'hv')]
+   336: rw [hu,hv,hr,← pow_mul,← pow_add]
+## AuxSlopes.lean:534 theorem exceptionalAG  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   544: (fun q hq => smallAG s ru we lj pp (by positivity) (mem_filter.mp hq).2)
+   546: have b := (abs_le.mp (totalAG s ru we lj pp x)).2
+## AuxSlopes.lean:1216 theorem section15AG  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   1234: refine ⟨_,(exceptionalAG s ru we lj pp x tp u (S^10) (cubeAG (R^42) W x U 0) I).trans
+## AuxSlopes.lean:1299 theorem total_boundAG  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   1302: have a := (abs_le.mp (totalAG s ru we lj pp x)).2
+## AuxSlopes.lean:1331 theorem arc_boundAG  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   1339: have m : massAC J W y ≤ 3*W := total_boundAG s ru we lj pp x
+   1352: have a := (smallAG s ru we lj pp (by positivity) h).translate b
+## AuxSlopes.lean:1512 theorem pair_averageAG  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   1525: (arc_boundAG s ru we lj pp x kp ku hf (k.val/(K:ℝ)))
+## AuxSlopes.lean:1532 theorem pair_gridAG  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   1545: have z := sum_le_sum (s:=univ) (fun z _ => pair_averageAG s ru we lj pp x ku hd f n p q δ hf he z)
+## AuxSlopes.lean:1582 theorem separation_averageAG  hyps=[('POW', 'ru'), ('POW', 'we'), ('POW', 'lj')]
+   1595: apply pair_gridAG s ru we lj pp x ku hd f n _ _ _ (delta_fitAG base vp vb x le_rfl)
+## AuxSpectrum.lean:121 theorem reserve_roomF  hyps=[('POW', 'he')]
+   125: have hb : 0 < b := he.symm ▸ pow_pos (by decide) _
+   131: rw [he,← pow_add,show q=2^(s/4) by rfl,← pow_mul]
+## AuxSpectrum.lean:158 theorem grid_roomF  hyps=[('POW', 'he')]
+   160: have hp : s < b := he.symm ▸ Nat.lt_two_pow_self
+   170: rw [he,Nat.cast_pow,Nat.cast_ofNat]
+## AuxSpectrum.lean:177 theorem log_scaleF  hyps=[('POW', 'he')]
+   179: have hp : s < b := he.symm ▸ Nat.lt_two_pow_self
+   186: rw [he,Nat.cast_pow,Nat.cast_ofNat,div_eq_mul_one_div,Real.exp_nat_mul]
+## AuxSquare.lean:257 theorem cancel_two  hyps=[('POW', 'hb'), ('POW', 'ht')]
+   272: have c : T.Coprime p := ht.symm ▸ (Nat.prime_two.coprime_iff_not_dvd.mpr hn).pow_left k
+   277: rw [hb];exact (Nat.Coprime.coprime_dvd_left h₂ hc).symm.pow_right s
+## AuxSquare.lean:295 theorem nearby  hyps=[('POW', 'hb'), ('POW', 'ht')]
+   299: obtain ⟨x,hx,he⟩ := cancel_two hb ht hR hq hr a
+## AuxSquare.lean:326 theorem major_error  hyps=[('POW', 'hb'), ('POW', 'ht')]
+   331: obtain ⟨x,hx,hc⟩ := nearby hb ht hR hu hk hh
+## AuxSquare.lean:366 theorem major_coeff  hyps=[('POW', 'hb'), ('POW', 'ht')]
+   385: (fun _ hm => major_error hb ht hR hu hk hh hs hm)
+## AuxSquare.lean:436 theorem major_sum  hyps=[('POW', 'hb'), ('POW', 'ht')]
+   445: · exact sum_le_sum fun _ hh => major_coeff hb ht hR hu hk (mem_filter.mp hh).2 hs hf
+## AuxSquare.lean:966 theorem width_lower  hyps=[('POW', 'he')]
+   969: clear he
+## AuxSquare.lean:977 theorem window_growth  hyps=[('POW', 'he')]
+   980: have hb : 1 ≤ b := by rw [he];exact Nat.one_le_two_pow
+   981: have hl := width_lower he hs
+   984: rw [← pow_mul,show b^t=2^(s*t) by rw [pow_mul,← he]]
+## AuxSquare.lean:1024 theorem major_exponential  hyps=[('POW', 'he')]
+   1033: have hb : 18 ≤ b := by have h : s < b := he.symm ▸ Nat.lt_two_pow_self;omega
+   1038: obtain ⟨ht,hu⟩ := window_growth he hs hg
+   1051: apply (major_sum he (show b^extraFor b s = 2^(s*extraFor b s) by rw [pow_mul,← he])
+## AuxSquare.lean:1616 theorem root_population  hyps=[('POW', 'he')]
+   1619: obtain ⟨B,h₁,h₂,_⟩ := canonical_estimates he hs hg ha
+   1621: obtain ⟨a,h⟩ := allowed_nonempty he (by omega)
+   1623: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1624: have hm := (B a).population (hb.trans he) (by omega)
+## AuxSquare.lean:1665 theorem window_size  hyps=[('POW', 'he')]
+   1669: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1677: have hd := (window_growth he (by omega) hg).1
+   1690: have hw := (parameter_room he hs hg).2
+## AuxSquare.lean:1735 theorem actual_major  hyps=[('POW', 'he')]
+   1750: apply major_exponential he hs hg
+## AuxSquare.lean:1761 theorem central_shift  hyps=[('POW', 'he')]
+   1767: have hb : 0 < b := he.symm ▸ pow_pos (by decide : 0 < (2:ℕ)) _
+## AuxSquare.lean:1791 theorem square_reduction  hyps=[('POW', 'he')]
+   1795: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1796: obtain ⟨hy,hu⟩ := window_size he hs hg
+   1797: exact square_of_moment (guard_bounds he hs hg ha) hy hu (exp_pos _).le hm
+   1798: (shift_budget (by omega) (parameter_room he hs hg).2 (root_population he hs hg ha))
+## AuxUntwisted.lean:211 theorem bill_boundAA  hyps=[('POW', 'ht')]
+   218: have tp : 0 < T := by rw [ht];positivity
+   239: exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (low_shiftsZ hm ht hr i.1
+## AuxUntwisted.lean:300 theorem low_totalAA  hyps=[('POW', 'ht')]
+   335: have h := bill_boundAA hm ht hr hi hk hs Y
+## AuxUntwisted.lean:368 theorem comparison_lowAA  hyps=[('POW', 'ht'), ('POW', 'hr')]
+   407: have w := low_totalAA sc hn hd hm ht (by rw [hr];positivity : 0 < R)
+   410: apply (comparison_keptZ sc hn htb hpb hf (by omega) yp hp he hs hw U₀ Z ha hz box l hm hr hRT hA hj hJ).trans
+## AuxUntwisted.lean:719 theorem comparison_untwistedAA  hyps=[('POW', 'ht')]
+   730: obtain ⟨r,J,R,jp,lj,jr,rr,rt,rE⟩ := powersAA h32 ht' ht
+   737: have l := comparison_lowAA sc hn htb hpb fl cl w.twice w.pos yp he hs hw a Z ha hz hm ht rr rt rE w.upper jp jr
+## AuxUntwisted.lean:901 theorem endsAA  hyps=[('POW', 'ht')]
+   914: have d := comparison_untwistedAA sc hn htb hpb he hs hw hm ht ht' (hf k) a Z ha hz hj
+## AuxUntwisted.lean:1142 theorem sectionTen_uniformAA  hyps=[('POW', 'ht')]
+   1156: have h := endsAA hb (by omega : g < rootLen b) hP hT hp sc hn htb hpb he hs hw hm ht ht' hd _
+## AuxUntwisted.lean:1243 theorem base_scaleAA  hyps=[('POW', 'hb')]
+   1248: have bp : 0<b := by rw [hb];positivity
+   1258: have p (i : ℕ) : b^i = 2^(u*i) := by rw [pow_mul,← hb]
+## AuxUntwisted.lean:1284 theorem sectionTenAA  hyps=[('POW', 'hu')]
+   1298: have sc := base_scaleAA hu hn hg he hi hs
+   1308: have pow (i : ℕ) : b^i = 2^(u*i) := by rw [pow_mul,← hu]
+## AuxVertical.lean:10 theorem loss_dichotomy  hyps=[('POW', 'hm'), ('POW', 'hr')]
+   16: (show d ∣ 2^e from hm ▸ (show d ∣ M from ⟨g,by rw [mul_comm,h]⟩))
+   19: have ht : R ≤ d := by rw [hr,hi];exact Nat.pow_le_pow_right (by decide) he
+   22: have ht : d ∣ R := by rw [hr,hi];exact pow_dvd_pow _ he
+## AuxVertical.lean:25 theorem drop_shift  hyps=[('POW', 'hm'), ('POW', 'hr')]
+   27: have hp : 0 < M := by rw [hm];positivity
+   41: have hh : d ∣ 2^e := by rw [← hm];exact ⟨g,by rw [mul_comm,hd]⟩
+   44: rw [hr,hi]
+   49: rw [hr,hi];exact pow_dvd_pow _ he.le
+## AuxVertical.lean:81 theorem loose_energy  hyps=[('POW', 'hb'), ('POW', 'hr')]
+   85: have hp : 0 < B := by rw [hb];positivity
+   86: have hm : B^3 = 2^(e*3) := by rw [hb,pow_mul]
+   90: rcases loss_dichotomy (A:=2*modW (B^3) h.Q) hm hr with hd|hd
+   101: have he' := drop_shift hb hr hu he
+## AuxVertical.lean:105 theorem tight_div  hyps=[('POW', 'hb'), ('POW', 'hr')]
+   109: have hp : 0 < B := by rw [hb];positivity
+   110: have hm : B^3 = 2^(e*3) := by rw [hb,pow_mul]
+   131: have hs := drop_shift hm hr hu hh
+## AuxVertical.lean:145 theorem single_shift  hyps=[('POW', 'hb'), ('POW', 'hr')]
+   153: have h := tight_div hb hr hu' P hk hu''
+   154: have h' := tight_div hb hr hv' P hk hv''
+   163: have hr' : 0 < R := by rw [hr];positivity
+   164: have hp : 0 < B := by rw [hb];positivity
+## AuxVertical.lean:200 theorem vertical_mean  hyps=[('POW', 'hb'), ('POW', 'hr')]
+   204: have hp : 0 < B := by rw [hb];positivity
+   205: have hR : 0 < R := by rw [hr];positivity
+   221: unfold S;rw [filter_filter];exact single_shift hb hr hk hn hl
+   225: apply (sum_le_sum fun u hu => loose_energy hb hr (mem_filter.mp hu).2 P hk).trans
+## AuxVertical.lean:698 theorem slice_cut  hyps=[('POW', 'hb')]
+   708: exact vertical_mean hb hr hd P he (hl q hq)
+## AuxVertical.lean:723 theorem eliminationV  hyps=[('POW', 'hb')]
+   732: apply (sum_le_sum fun v hv => slice_cut hp hb hB hr hd hn
+## AuxVertical.lean:829 theorem paramV  hyps=[('POW', 'he')]
+   839: exact (collar_power he hs).trans (pow_le_pow_right₀ hb' (Nat.le_add_left _ _))
+   840: have hm : B=2^(s*d) := by rw [pow_mul,← he]
+   845: have h := width_lower he hs
+## AuxVertical.lean:850 theorem cut_actual  hyps=[('POW', 'he')]
+   862: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   866: have hd : 2*d ≤ rootLen b := wide_room (G:=G) he ((Nat.mul_le_mul_right _ (by decide : 10 ≤ 6320)).trans hs)
+   867: obtain ⟨hB,hn⟩ := scale_actual (m:=72) (r:=4) (G:=G) he hs
+   868: obtain ⟨h₁,h₂,h₃,h₄⟩ := paramV (g:=g) he (by omega) hb
+   869: have h := size_actual (g:=g) he (by omega) hb hd
+   870: have hS := small_actual (g:=g) he (by omega) hb hd F hf
+## AuxVertical.lean:917 theorem ideal_of_retained  hyps=[('POW', 'he')]
+   921: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   924: apply (cut_actual he hs (mode_bound hb i _ _ k)).trans
+## AuxVertical.lean:929 theorem cube_of_retained  hyps=[('POW', 'he')]
+   933: cube_of_ideal he hs ha (ideal_of_retained he hs lo hi)
+## AuxVertical.lean:1031 theorem pair_spacing  hyps=[('POW', 'hb'), ('POW', 'ht')]
+   1035: have hp : 0 < B := by rw [hb];positivity
+   1044: exact hk (drop_shift hb ht hu he)
+## AuxVertical.lean:1066 theorem low_shift_count  hyps=[('POW', 'he')]
+   1073: have hb : 0 < b := by rw [he];positivity
+   1077: exact pair_spacing (e:=s*(g+t)) (t:=s*t) (by rw [pow_mul,← he]) (by rw [pow_mul,← he])
+## AuxVertical.lean:1132 theorem pair_rate  hyps=[('POW', 'he')]
+   1141: apply (Nat.cast_le.mpr (low_shift_count he hr k Y i hi)).trans
+   1142: have ht : exp (60000*(b:ℝ)) ≤ ↑(b^t:ℕ) := by rw [Nat.cast_pow];exact collar_power he hs
+## AuxVertical.lean:1231 theorem coeff_oneV  hyps=[('POW', 'he')]
+   1241: have hh := size_actual (g:=g) he hs hb hd
+## AuxVertical.lean:1264 theorem diag_rate  hyps=[('POW', 'he')]
+   1272: have hh := pairWeight_sum (coeff_oneV he hs hb hd k false)
+   1278: exact mul_le_mul_of_nonneg_right (pair_rate (g:=g) he hs hb k i hi)
+## AuxWeyl.lean:507 theorem size_actual  hyps=[('POW', 'he')]
+   516: apply le_trans _ (collar_power he hs)
+## AuxWeyl.lean:565 theorem waves_of_oscillation  hyps=[('POW', 'he')]
+   568: have h := size_actual he hs hb hd
+## AuxWeyl.lean:571 theorem wide_room  hyps=[('POW', 'he')]
+   573: have h := (parameter_room he hs ((by decide : 48000 ≤ 100000).trans (Nat.le_add_left _ _))).2
+## AuxWeyl.lean:576 theorem cube_of_oscillation  hyps=[('POW', 'he')]
+   579: have ht : s < b := he.symm ▸ Nat.lt_two_pow_self
+   580: have hd := wide_room he hs
+   581: obtain ⟨_,_,_,h⟩ := waves_of_oscillation he (by omega) (by omega) hd ho
+   582: exact cube_from_long he hs ha (wave_to_long (by omega) (by omega) h)
+## AuxWeyl.lean:925 theorem scale_actual  hyps=[('POW', 'he')]
+   932: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+## AuxWeyl.lean:1072 theorem actual_saving  hyps=[('POW', 'he')]
+   1081: have h := scale_actual (m:=m) (r:=r+3) (G:=G) he (by rwa [show m+(r+3)+3=m+r+6 by omega])
+## AuxWeyl.lean:1557 theorem small_actual  hyps=[('POW', 'he')]
+   1566: have h := size_actual he hs hb hd
+   1577: exact (collar_power he hs).trans (pow_le_pow_right₀ hx (Nat.le_add_left _ _))
+## AuxWeyl.lean:1605 theorem ideal_to_oscillation  hyps=[('POW', 'he')]
+   1608: have hz : s < b := he.symm ▸ Nat.lt_two_pow_self
+   1619: have hd := wide_room (G:=G) he ((Nat.mul_le_mul_right _ (by decide : 10 ≤ 6320)).trans hs)
+   1620: obtain ⟨hB,hn⟩ := scale_actual (m:=72) (r:=4) (G:=G) he hs
+   1629: exact (collar_power he (by omega)).trans (pow_le_pow_right₀ (by linarith) (Nat.le_add_left _ _))
+   1633: have h₁ := small_actual he (by omega) hb hd _ (mode_bound hb' hi g t k)
+## AuxWeyl.lean:1713 theorem cube_of_ideal  hyps=[('POW', 'he')]
+   1716: cube_of_oscillation he ((Nat.mul_le_mul_right _ (by decide : 10 ≤ 6320)).trans hs) ha
+   1717: (ideal_to_oscillation he hs h)
+## AuxWindows.lean:812 theorem powerMixedW  hyps=[('POW', 'he')]
+   832: rw [he,Nat.cast_pow,Nat.cast_ofNat];exact hm
+   839: have H := mixedW he.le hr f hf I hi hp (fun A i h =>
+## AuxWindows.lean:992 theorem familyOffGridW  hyps=[('POW', 'he')]
+   996: apply offGridW (NeZero.pos b) he.le hd.1 hn (by positivity) _ hz
+   1003: rw [he,Nat.cast_pow,Nat.cast_ofNat]
+## LowArithmetic.lean:51 theorem dyadic_three  hyps=[('POW', 'hq')]
+   55: rw [Nat.cast_pow, hq, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul,
+   57: rw [hq,Nat.cast_pow,Nat.cast_ofNat] at hx hy ⊢
+## LowArithmetic.lean:61 theorem units_separate  hyps=[('POW', 'hq')]
+   66: apply dyadic_three hq hb hr.1 hr.1
+## LowArithmetic.lean:71 theorem affine_injective  hyps=[('POW', 'hq')]
+   75: have h := Nat.modEq_iff_dvd.mpr (dyadic_three hq hb hu hv hd)
+## LowArithmetic.lean:110 theorem block_slopes  hyps=[('POW', 'hq')]
+   137: rw [hq,Nat.cast_pow,Nat.cast_ofNat] at hd
+   138: exact hr.1 (by rw [hq,Nat.cast_pow,Nat.cast_ofNat]; exact hsplit a hd)
+   143: apply affine_injective hq hb h₂ hr.1 (mem_range.mp hi) (mem_range.mp hj)
+   150: apply affine_injective hq hb h₃ hr.1 (mem_range.mp hi) (mem_range.mp hj)
+   159: apply affine_injective hq hb hr.1 hr.2.2 (mem_range.mp hi) (mem_range.mp hj)
+## LowArithmetic.lean:199 theorem step_cost  hyps=[('POW', 'hq')]
+   204: obtain ⟨hf,hg,he⟩ := block_slopes hq h4 hb hr A B t
+## LowArithmetic.lean:211 theorem regular_cost  hyps=[('POW', 'hq')]
+   231: (h 3 2 (by rw [hq]; exact (show Nat.Coprime 2 3 by decide).pow_left a))
+## LowArithmetic.lean:324 theorem first_cost  hyps=[('POW', 'hq')]
+   328: apply le_trans _ (regular_cost hq t)
+   333: simpa [bottom,dig] using units_separate hq hb hr
+## LowArithmetic.lean:335 theorem prefix_cost  hyps=[('POW', 'hq')]
+   344: have h := step_cost hq h4 hd hx.1 (x^2/b^k) (x^3/b^k) t D
+## LowArithmetic.lean:373 theorem low_step  hyps=[('POW', 'hq')]
+   385: exact prefix_cost hq h4 hd hb hk h
+## LowArithmetic.lean:391 theorem low_clear  hyps=[('POW', 'hq')]
+   395: | base => simpa using first_cost hq hd
+   397: apply (low_step hq h4 hd hb hk).trans
+## LowArithmetic.lean:410 theorem low_collisions  hyps=[('POW', 'hq')]
+   416: apply le_trans _ (low_clear hq h4 hd hb k (by omega))
+## LowBand.lean:39 theorem band_index  hyps=[('POW', 'he')]
+   47: have hb : 2 ≤ b := he.symm ▸ Nat.le_self_pow (by omega) 2
+   50: rw [he,bandBlock,← pow_succ',← pow_add]
+   66: rw [he, ← pow_mul, ← pow_mul]
+   74: rw [he,← pow_mul,← pow_mul]
+## LowBand.lean:77 theorem block_size  hyps=[('POW', 'he')]
+   83: rw [he,bandBlock,← pow_mul,← pow_mul,← pow_succ',← pow_add,← pow_add]
+## LowBand.lean:116 theorem block_card  hyps=[('POW', 'he')]
+   147: exact band_index he hs hl hm (hc ▸ B.ho) hi
+## LowBand.lean:153 theorem population  hyps=[('POW', 'he')]
+   160: exact (block_size he hl hm).trans (Nat.mul_le_mul_left _ (B.block_card he hs hl hc hf))
+## LowBand.lean:162 theorem root_cap  hyps=[('POW', 'he')]
+   187: rw [he,← pow_mul,← pow_mul]
+   190: rw [he,bandBlock,show (4:ℕ)=2^2 by decide,← pow_add,← pow_add]
+   194: exact bound.trans (Nat.mul_le_mul (by omega) (B.block_card he hs hl hc hf))
+## LowBand.lean:204 theorem build_band  hyps=[('POW', 'he')]
+   232: exact band_index he hs hl hm ha (mem_Ico.mpr ⟨le_rfl, by omega⟩)
+## LowBand.lean:392 theorem span_bounds  hyps=[('POW', 'he')]
+   397: have hb : 8 ≤ B.b := by rw [he];exact Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : 3 ≤ s)
+   424: rw [he,bandBlock,← pow_succ',← pow_add]
+   430: exact Nat.mul_le_mul (by omega) (B.block_card he (by omega) hl hc hf)
+   438: rw [he,Nat.cast_pow,Nat.cast_ofNat,← pow_mul,← pow_add,← pow_mul]
+   444: rw [he,Nat.cast_pow,Nat.cast_ofNat,← pow_mul,← pow_add,← pow_mul]
+   462: rw [he,← pow_mul,bandBlock]
+   465: have hc' := hq.trans (B.block_card he (by omega) hl hc hf)
+## LowBand.lean:531 theorem ready  hyps=[('POW', 'he')]
+   534: obtain ⟨hx,hy,hu,hm⟩ := B.span_bounds he hs hc hf (by omega)
+   536: rw [he,Nat.cast_pow,Nat.cast_ofNat]
+## LowHead.lean:2024 theorem one_drop  hyps=[('POW', 'he')]
+   2039: rw [he];exact_mod_cast absorb_head hc
+## LowHead.lean:2055 theorem bounded_drop  hyps=[('POW', 'he')]
+   2075: apply (add_le_add (B.one_drop he hs (by omega) hl hg hD hn) h).trans
+## LowHead.lean:2079 theorem leading_transfer  hyps=[('POW', 'he')]
+   2085: obtain ⟨i,hi,hi',_,h⟩ := B.bounded_drop he hs hT (by omega) hl hg hD hn
+## Tariff.lean:431 theorem boundAL  hyps=[('POW', 'he')]
+   439: have e := productAL (m:=m) (by omega : 0<b) he.le zp hu hv f pc F quiet (le_refl _)
+## Tariff.lean:514 theorem tone_boundAL  hyps=[('POW', 'he')]
+   520: apply boundAL hb he kp zp cheap _ _ F _ h
+## Tariff.lean:548 theorem projected_boundAL  hyps=[('POW', 'he')]
+   557: (by unfold billAL;positivity) mass (fun θ _ => tone_boundAL hb he kp zp cheap f pc F quiet h θ)

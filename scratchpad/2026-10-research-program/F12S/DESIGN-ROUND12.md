@@ -6,7 +6,7 @@ not a Lean proof of conjecture 12**, and no milestone of this round may be descr
 ## State and next step
 
 - **Started:** 2026-12-24 03:58 UTC (first `date -u` of the designer of round 12, working alone).
-- **Last update of this section:** 04:32 UTC.
+- **Last update of this section:** 05:06 UTC.
 - **Field chosen: `c12_39`** (base 9·2^i + 1, i ≥ 58; text `contrib/lumen/nine-dyadic/PROOF.md`). Reasons in Part 1.
 - **Read in full:** the brief's reading list (7 files); the three candidate texts (nine-dyadic, nine-bridge,
   three-dyadic `PROOF.md`); nine-dyadic `NOTES.md`, `Half.lean`, `Local.lean`, `audit.py`, `sweep.py`; XII5 §§0–4
@@ -24,9 +24,20 @@ not a Lean proof of conjecture 12**, and no milestone of this round may be descr
   shift ±1/16, k₀ ≤ 12, **least interval length .0104167 against the required .01**, period 6 in i confirmed at
   i + 6, i + 12, i + 600). Round 11's sketch read at 04:22 UTC: only `R11Defs.lean` is published (its `Ugen`,
   `Fcut`, `cut7`, `triW`, `triPer` are the same objects as mine); my sketch does not import it (reasons in Part 3).
-- **Next step:** write `sketch/round12/R12Defs.lean`, `R12Half.lean`, `R12Local.lean` (copies), `R12Layer.lean`,
-  `R12Count.lean`, `R12Arc.lean`, `R12Final.lean`, `R12Probe.lean`; compile each on eventeo; then tests T3–T9,
-  the consumer check, Parts 3–6, `BRIEF-LEG12.md`.
+- **Done (05:06 UTC): the sketch compiles on eventeo** (`~/research/f12s-r6/src/R12*.lean`, the same bytes as
+  `F12S/sketch/round12/`, sha256 compared): `R12Defs` (exit 0, 21.1 s, 6,572 MB), `R12Half` and `R12Local`
+  (byte-identical copies of the contributed `Half.lean`, `Local.lean`; exit 0; standard axioms), `R12Layer` (exit 0,
+  5.4 s), `R12Ends` (exit 0, 5.3 s), `R12Final` (exit 0, 5.3 s; **`c12_39_R12 : Field39` is proved there from the
+  frozen statements**), `R12Probe` (no error; `Field39` is Expr-equal to the type of the field `c12_39`; 31
+  existing declarations `#check`ed; 38 sample rows of the interval table and the lists evaluated in Lean, equal to
+  the scripts). 36 frozen statements with `sorry`, 3 proved in the sketch (`tab_split`, `cube_end`, `no_end_12`)
+  besides the final theorem.
+- **Slip (05:03 UTC), reported in Part 7:** my first two compiles of `R12Probe` carried a 1,296-row literal; the
+  second ran for nine minutes inside the shared lock (another agent's batch `nice1-audit/batch.sh` waited that
+  long) until I killed my two recorded PIDs (28249, 28250). The probe now has 38 rows and compiles in seconds.
+- **Next step:** tests T3–T9 (`design12-work/`: the two reflections on scaled instances, `quad2`, `count2`,
+  `mass2`, the chain of constants = the consumer check script `chain.py`; T9 = actual square–cube collisions for
+  the 216 shape/side cases at i = 58 on eventeo), then Parts 3–7 of this file and `BRIEF-LEG12.md`.
 - **Anything of mine running:** nothing (ivory, eventeo).
 
 ## Part 1. The choice among `c12_39`, `c12_40`, `c12_41`

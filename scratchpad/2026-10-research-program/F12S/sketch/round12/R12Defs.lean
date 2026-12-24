@@ -44,12 +44,12 @@ noncomputable def Ucub (m : ℕ) (F : ℤ → ℝ) (T : ℕ) (k₀ h : ℤ) : �
   ∑ κ ∈ Finset.Ioo (-(T : ℤ)) T, (wT T κ : ℂ) * eX ((h : ℝ) * (F (k₀ + κ) / m))
 
 /-- a tested cube interval `lo ≤ k ≤ hi` of the phase `F` with the square window of the digit `x` at the
-addresses `A … A + E − 5` (sign `ε`): no square label is a cube label, the square labels are distinct, the cube
-labels are distinct (ND §1, last paragraph) -/
+addresses `A … A + E − 5` (sign `ε`): no square label is a cube label (`disjoint`), the square addresses are a
+window of an end of `x` itself (`win`: this gives the distinct square labels, `Window.inj`, and lets round 10's
+`median_mass` apply as it is), and the cube labels are distinct (`cinj`) (ND §1, last paragraph) -/
 structure Seg (m x E : ℕ) (ε A : ℤ) (F : ℤ → ℝ) (lo hi : ℤ) : Prop where
   disjoint : ∀ a k : ℤ, A ≤ a → a ≤ A + E - 5 → lo ≤ k → k ≤ hi → digit m (F k / m) ≠ square m x ε a
-  inj : ∀ a a' : ℤ, A ≤ a → a ≤ A + E - 5 → A ≤ a' → a' ≤ A + E - 5 →
-    square m x ε a = square m x ε a' → a = a'
+  win : ∃ lo' hi' : ℤ, Window m x E ε A lo' hi'
   cinj : ∀ k k' : ℤ, lo ≤ k → k ≤ hi → lo ≤ k' → k' ≤ hi → digit m (F k / m) = digit m (F k' / m) → k = k'
 
 /-- the standing hypotheses of ND §§2–3 on one test: `m = 9·2^i`, `X = dZ` in one of the three rows (`Z` odd;

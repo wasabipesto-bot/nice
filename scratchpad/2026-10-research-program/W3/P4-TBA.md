@@ -32,8 +32,12 @@ Working files: `W3/pa/`.*
      in §6).
 - 04:50 UTC: the director's added step (the outside Lean proof of conjecture 1 and (TBA)) is answered in §9
   below: **no**, neither by content nor by method; (TBA) stays open in the record for every base.
-- **Next step:** write §2 (Lemma AC with proof), then §3 (Lemma ME), §4 (ladder and Theorem U4), §5 ((TBA)),
-  §6 (table, not checked). Each section is saved before the next is begun.
+- 05:05 UTC: §2 (Lemma AC, AC′), §3 (marks, Proposition X′, Lemma ME) and §4 (Theorem U4 and Corollary U4, with
+  proof) are written in full below. **Main statement [P, not refereed]: for every δ ∈ (0, 1/3), b ≥ b₅(δ),
+  b mod 5 ≠ 1 and every J with |J| ≤ b^(1/3−δ): |#E(J, 1_J)/(#I_b·P_b(1_J)) − 1| ≤ 7b^(−δ/2)** (upper bound new,
+  lower bound = Corollary B1). It rests on the record's `invTop`/`linear_sum_bound` [L] and on line E.
+- **Next step:** a toy-size test of Lemma ME's mechanism (`W3/pa/me_test.py`); §5 ((TBA): summed form, per-position
+  form, the pair law); §6 narrowest open statement; §7 table; §8 not checked, rules, what runs; §0 result in short.
 
 ## 9. The outside proof of conjecture 1 and (TBA) (the director's added step)
 
@@ -252,3 +256,259 @@ is bounded run by run (error b^(−d)X per run), which allows a mark only where 
 its frequencies can move the three coefficients (Ω ≈ N·b^ω windings), against the spacing b^(κ+1) of the lattice
 in which the middle's coefficients live. So a mark may sit anywhere above the gap, the leading digits included,
 and any number r ≤ b/3 of marks is allowed at the price ∏W_i ≤ b^r in the error.
+
+## 4. Theorem U4: the upper bound for every label once, for all q ≤ b^(1/3−δ) [P on §§2–3 and the record's Lemmas W, B, LOW, TOP, TOP-k, G; not refereed]
+
+Notation of the record (`W2/P4-SINGLE-LABELS.md`): J a set of q ≥ 1 labels, E = E(J, 1_J) = {n ∈ I_b : every label
+of J occurs exactly once among the b digits of n², n³}, Y^S_J(n) ∈ ℕ^J the counts of the labels of J on the
+positions S, Z_S = |Y^S_J|, P_g(y) the model probability with g independent uniform digits, Pr = uniform on I_b.
+
+### 4.1 Parameters
+
+Given δ ∈ (0, 1/3), b, q:
+ ε := b^(−δ/2), R_b := ⌈q/ε⌉, K′ := ⌈max(e²q, q + ln(6/ε))⌉, **j := q + K′**,
+ ρ := 3q + ⌈2q/ln b⌉ + 9, σ := ⌈q/ln b⌉ + 6, ρ₂ := 2q + ⌈q/ln b⌉ + 9, k_max := ⌈(q + 5 ln b)/(δ ln b)⌉ + 1,
+and d, κ_Q, κ_B, W_Q, λ, N, η, G₁, 𝔈 as in §3 for these (j, ρ, σ, ρ₂). All of d, κ_B, G₁, W_Q are O(q + ln b) with
+absolute constants (d ≤ 28.3q + 1.5δ ln b + 20), and λ = O((q + ln b) ln b).
+**The ladder is in the top discard κ, at the same level 0:**
+ κ_i := κ_B + G₁ + i(G₁ + 1), ω_i := κ_i − G₁ (0 ≤ i ≤ k_max); so ω_0 = κ_B and **ω_(i+1) = κ_i + 1**.
+Position sets, for u ∈ U_b := {λ, 2λ, …, R_bλ} and 0 ≤ i < k_max (levels, in both powers e ∈ {2, 3}):
+ B_u = [0, u), Γ_u = [u, u + λ), mid_i(u) := 𝓜_(κ_i)(u) = [u + λ, e·m − κ_i − 2],
+ gap_i := [e·m − κ_i − 1, e·m − ω_i − 1] (G₁ + 1 levels per power, γ := 2(G₁ + 1) positions), top_i := 𝒯_(ω_i).
+Then Π = B_u ⊔ Γ_u ⊔ mid_i(u) ⊔ gap_i ⊔ top_i, **top_(i+1) = top_i ⊔ gap_i**, and the gaps are pairwise disjoint.
+The two leading positions lead = {(2, ℓ₂ − 1), (3, ℓ₃ − 1)} lie in top_0 (ℓ_e − 1 ≥ e·m); top_0 has at most
+ν₀ := 2ω_0 + 3 other positions (ℓ_e ≤ e·m + e); no gap position is leading.
+**Size conditions (S₄):** (i) b ≥ 2^100, b mod 5 ≠ 1, 1 ≤ q ≤ b^(1/3−δ); (ii) (W) of §3.2; (iii) (2R_b + 1)λ + κ_(k_max)
+≤ m; (iv) κ_(k_max) + ρ₂ + 5 ≤ L/3; (v) β* := 2(R_b + 1)λ + 2κ_(k_max) + 9 satisfies β* + q ≤ b/4; (vi) with
+x := (q/b)^(1/2): γx ≤ b^(−δ) and ν₀x ≤ 1; (vii) 16k_max ≤ b. All hold for b ≥ b₅(δ) (4.4).
+Put μ* := 1 − q(β* + q)/b − q²/b, 𝒦 := (1 + ε/(3μ*))·e^(2qβ*/b), F := e^(2q(β*+q)/b), y := (1 + x)^γ − 1,
+S_B := Σ_e Σ_(t<R_bλ) Σ_(v∈J) π_(e,t)(v) (Lemma LOW), ℓ_e(J) := 1.01·q^(1/e)/(b^(1/6) − 1) + q/#I_b (Lemma TOP (i)),
+ **𝒯₀ := ℓ₂(J) + 2ℓ₃(J) + 4.04·((1 + x)^(ν₀) − 1) + 4.04·(1 + x)^(ν₀)·y/(1 − y).**
+
+### 4.2 Statement
+
+**Theorem U4.** Under (S₄),
+ #E(J, 1_J)/#I_b ≤ [ P_b(1_J)·𝒦·(1 + F·(1 + b^(−L/4))·S_B + F·(1 + b^(−ρ₂))^q·𝒯₀) + b^(−4)e^(−q) ] / (1 − q/R_b).
+
+**Corollary U4.** For every δ ∈ (0, 1/3) there is an effective b₅(δ) such that for every b ≥ b₅(δ) with
+b mod 5 ≠ 1 (for composite b also 6^ω(b) ≤ b^(δ/2) and 14·3^ω(b) ≤ b^δ, as in Corollary B1) and every J with
+q ≤ b^(1/3−δ): **#E(J, 1_J) ≤ (1 + 7b^(−δ/2))·#I_b·P_b(1_J)**; with Corollary B1,
+ **| #E(J, 1_J)/(#I_b·P_b(1_J)) − 1 | ≤ 7b^(−δ/2).**
+This is the conclusion of the record's Theorem S without the hypothesis (TBA).
+
+### 4.3 Proof of Theorem U4
+
+**Step 0 (exceptional low parts; the bottom by Lemma G).** N := {n ∈ I_b : n mod b^λ ∉ 𝔈}. I_b is an interval, so
+#(I_b ∖ N) ≤ #𝔈·(#I_b/b^λ + 1) ≤ 2b^(−σ)#I_b (Proposition X′; b^λ ≤ #I_b). E_u := {Y^(Π∖Γ_u)_J = 1_J}; then
+E ⊆ E_u ∪ {Z_(Γ_u) ≥ 1}, the Γ_u are disjoint, and Lemma G gives
+ Pr(E)·(1 − q/R_b) ≤ max_(u∈U_b) Pr(E_u ∩ N) + 2b^(−σ). (G)
+No full blocks are needed anywhere below (Lemma ME holds on sub-intervals of fibres), so the term 3b^(−1/3) of the
+record's Theorems U, U2 does not occur.
+
+**Step 1 (the first clean gap).** For n let i*(n) := min{i ≥ 0 : Z_(gap_i)(n) = 0}; F_i := {i* = i} (i < k_max),
+F_∞ := {i* ≥ k_max}. Let 𝔐_i be the family of sets 𝔪 ⊆ top_i × J of marks with pairwise distinct positions,
+pairwise distinct labels, and pos(𝔪) ∩ gap_(i′) ≠ ∅ for every i′ < i (so ∅ ∈ 𝔐_i only for i = 0; |𝔪| ≤ q).
+For n ∈ E_u ∩ F_i put 𝔪(n) := {(p, digit_p(n)) : p ∈ top_i, digit_p(n) ∈ J}. Its labels are distinct (n ∈ E_u,
+top_i ∩ Γ_u = ∅); it meets every gap_(i′), i′ < i (gap_(i′) ⊆ top_i and Z_(gap_(i′))(n) ≥ 1); so 𝔪(n) ∈ 𝔐_i. As
+Z_(gap_i)(n) = 0: Y^(mid_i(u))_J(n) = 1_J − c_B(n) − 1_(lab 𝔪(n)), c_B := Y^(B_u)_J. With ψ_𝔪 ≥ 1[𝔪 exact] ≥ 0 (3.2):
+
+ 1[n ∈ E_u ∩ F_i] ≤ Σ_(𝔪∈𝔐_i) ψ_𝔪(n)·1[ Y^(mid_i(u))_J(n) = 1_J − c_B(n) − 1_(lab 𝔪) ]. (∗)
+
+**Step 2 (one fibre, one mark set).** Fix u, i, 𝔪 ∈ 𝔐_i, r := |𝔪|, and a fibre Φ = (H, a; [Y₁, Y₂)) at s = u with
+a mod b^λ ∉ 𝔈. c_B is constant on Φ; put y := 1_J − c_B(Φ) − 1_(lab 𝔪). If y ≱ 0 the indicator in (∗) vanishes on Φ.
+Otherwise, Lemma B (K = K′), upper inequality, times ψ_𝔪 ≥ 0:
+ ψ_𝔪·1[Y = y] ≤ ψ_𝔪·(Σ_(k<K′) (−1)^k T_k(Y) + T_(K′)(Y)), Y := Y^(mid_i(u))_J.
+Each T_k is a combination, with coefficients ≥ 0, of indicators of patterns on |y| + k ≤ q + K′ = j positions of
+mid_i(u) (as in line E's Lemma F), and the coefficients times b^(−#positions) sum to E_mod T_k (model with
+g := #mid_i(u) digits). Lemma ME applies with κ = κ_i, ω = ω_i, s = u (κ_i ≥ κ_B; κ_i − ω_i = G₁; λ ≤ u;
+2u + λ + κ_i ≤ m by (iii); r ≤ q ≤ b/3; the marks are in 𝒯_(ω_i), of degree < N, W_ψ ≤ b), so
+ Σ_(x∈Φ) ψ_𝔪·T_k(Y) = E_mod T_k·(Σ_(x∈Φ) ψ_𝔪 + 2θ·b^(r−ρ)·X) for k ≤ K′.
+By Lemma B in the model, Σ_(k<K′) (−1)^k E_mod T_k ≤ P_g(y) + E_mod T_(K′); and E_mod T_k ≤ q^k/k! (y! = 1). Hence
+ Σ_(x∈Φ) ψ_𝔪·1[Y = y] ≤ (P_g(y) + 2q^(K′)/K′!)·Σ_(x∈Φ) ψ_𝔪 + 2b^(r−ρ)e^q·X.
+b − g ≤ 2(u + λ) + 2κ_i + 7 ≤ β*. Lemma W: (f) 2q^(K′)/K′! ≤ (ε/3)e^(−q); (c) P_g(y) ≥ e^(−q)μ*; (e), with
+c := 1_J − y and g − q ≥ b/2: P_g(y) ≤ (b/(g − q))^(|c|)·P_g(1_J) ≤ F^([c≠0])·P_g(1_J); (d) P_g(1_J) ≤ e^(2qβ*/b)P_b(1_J). So
+
+ Σ_(x∈Φ) ψ_𝔪·1[Y = y] ≤ 𝒦·P_b(1_J)·F^([c≠0])·Σ_(x∈Φ) ψ_𝔪 + 2b^(r−ρ)e^q·X, c = c_B(Φ) + 1_(lab 𝔪). (∗∗)
+
+**Step 3 (sum over fibres and mark sets).** The fibres at level u that meet I_b number ≤ (#I_b/b^m + 2)b^u, and
+X = b^(m−u), b^m ≤ #I_b/2; so Σ_Φ X ≤ 2#I_b. From (∗), (∗∗), for fixed u:
+ #(E_u ∩ N ∩ ∪_(i<k_max) F_i) ≤ 𝒦P_b(1_J)·Σ_(i<k_max) Σ_(𝔪∈𝔐_i) Σ_(n∈I_b) F^([c(n,𝔪)≠0])ψ_𝔪(n) + 4e^q#I_b·Σ_i Σ_𝔪 b^(|𝔪|−ρ).
+(a) *𝔪 = ∅ (i = 0).* Σ_n F^([c_B(n)≠0]) ≤ #I_b + F·#{n ∈ I_b : Z_(B_u)(n) ≥ 1} ≤ #I_b·(1 + F(1 + b^(−L/4))S_B): for t < u
+the residues r mod b^(t+1) with digit_t(r^e) = v number π_(e,t)(v)b^(t+1), and each has ≤ #I_b/b^(t+1) + 1 elements
+in the interval I_b; b^(t+1) ≤ b^(R_bλ) ≤ b^(−L/4)#I_b by (iii).
+(b) *𝔪 ≠ ∅: from marks to digits (Lemma EN).* For r ≥ 1 marks at distinct positions of top_(k_max):
+ Σ_(n∈I_b) ψ_𝔪(n) ≤ c_N^r·#{n ∈ I_b : digit_p(n) = w ∀(p, w) ∈ 𝔪} + 4·4^r·b^(−ρ₂)·#I_b.
+*Proof.* By (ψ3), ψ_𝔪 ≤ ∏(c_N·1[θ_p ∈ I_w″] + b^(−ρ₂)) ≤ c_N^r∏1[θ_p ∈ I_w″] + r2^(r−1)b^(−ρ₂), and
+∏1[θ_p ∈ I_w″] ≤ 1[𝔪 exact] + Σ_p 1[θ_p ∈ I_w″ ∖ [w/b, (w+1)/b)]. The last set is inside two windows of length 3η.
+*Window count:* for p = (e, t) ∈ Π with top-distance d = ℓ_e − t and a window [c, c + ν) ⊂ ℝ/ℤ:
+#{n ∈ I_b : θ_p(n) ∈ window} ≤ ν·b·#I_b + 4b^(d−1) + 4. (For d ≥ 2 the proof of Lemma TOP (ii) with b^t replaced by
+ν·b^(t+1): ≤ ν(B − A) + νA + 2b^(d−1) + 2 per non-wrapping piece; for d = 1 only k = 0 occurs and the count is
+≤ ν·b·A/e + 1; and A ≤ #I_b·1.01/(b^(1/6) − 1).) With ν = 3η = 3b^(−1−ρ₂) and (iv): each position contributes
+≤ 7b^(−ρ₂)#I_b; c_N^r ≤ 2; 14r + r2^(r−1) ≤ 4·4^r. ∎
+(c) *The band's own law, one power at a time.* For S ⊆ top_(k_max) put S′ := S ∖ lead. Then
+ Pr(digit_p ∈ J ∀p ∈ S) ≤ 1.01·x^(|S′|), and ≤ ℓ_e(J) if S contains the leading position of power e.
+*Proof.* Lemma TOP-k on [A′, B′) = I_b for the k_e positions of S′ of power e (d₁ ≥ 2): the bound is
+(q/b)^(k_e)·(1 + [A·b^(2−d₁) + 2b^w + (B^e − A^e)/b^(t_k)]/#I_b) ≤ (q/b)^(k_e)·(1 + 1.01/(b^(1/6) − 1) + 4b^(d_k)/#I_b)
+≤ 1.01(q/b)^(k_e) (B^e ≤ 2b^(ℓ_e); d_k ≤ κ_(k_max) + 3; (iv)). The probability is ≤ the minimum over e, and
+min ≤ 1.01(q/b)^(max(k₂,k₃)) ≤ 1.01(q/b)^((k₂+k₃)/2). Leading digit: Lemma TOP (i) summed over w ∈ J. ∎
+For fixed positions S the events "digits at S equal a given injective labelling" are disjoint and inside
+{digit_p ∈ J ∀p ∈ S}. Hence Σ_(𝔪∈𝔐_i, 𝔪≠∅) Pr(𝔪 exact) ≤ Σ_S Pr(digit_p ∈ J ∀p ∈ S) over the non-empty S ⊆ top_i
+meeting gap_0, …, gap_(i−1). For i = 0: the three S ⊆ lead give ≤ ℓ₂(J) + 2ℓ₃(J); those with S′ ≠ ∅ give
+≤ 4·1.01·((1 + x)^(ν₀) − 1). For i ≥ 1: S = (S ∩ lead) ⊔ (S ∩ top_0 ∖ lead) ⊔ ⊔_(i′<i)(S ∩ gap_(i′)) with non-empty
+gap parts: ≤ 4·1.01·(1 + x)^(ν₀)·y^i. Sum over i (y < 1 by (vi)): **Σ_(i<k_max) Σ_(𝔪∈𝔐_i, 𝔪≠∅) Pr(𝔪 exact) ≤ 𝒯₀.**
+(d) *Error terms.* #{𝔪 ∈ 𝔐_i : |𝔪| = r} ≤ (bq)^r (|top_i| ≤ b). So Σ_𝔪 b^(|𝔪|) ≤ 2(b²q)^q ≤ 2b^(3q) and
+4e^q·k_max·2b^(3q−ρ) ≤ 8k_max·b^(−9)e^(−q) (b^(−⌈2q/ln b⌉) ≤ e^(−2q)); Σ_𝔪 4·4^(|𝔪|)b^(−ρ₂) ≤ 8(4bq)^q b^(−ρ₂) ≤ 8b^(2q−ρ₂)
+≤ 8b^(−9)e^(−q), times k_max and 𝒦P_bF ≤ 2.
+Together, for every u:
+ Pr(E_u ∩ N ∩ ∪_(i<k_max) F_i) ≤ 𝒦P_b(1_J)·[1 + F(1 + b^(−L/4))S_B + F·c_N^q·𝒯₀] + 24k_max·b^(−9)e^(−q).
+
+**Step 4 (no clean gap among k_max).** F_∞ ⊆ ∪ over (p_0, …, p_(k_max−1)) ∈ gap_0 × ⋯ × gap_(k_max−1) of
+{digit_(p_i) ∈ J ∀i}; by (c), Pr(F_∞) ≤ 1.01(γx)^(k_max) ≤ 1.01·b^(−δk_max) ≤ 1.01·b^(−5−δ)e^(−q) ((vi); the choice of k_max).
+
+**Step 5.** By Steps 3, 4 and (G), with 2b^(−σ) ≤ 2b^(−6)e^(−q) and (vii):
+24k_max b^(−9)e^(−q) + 1.01b^(−5−δ)e^(−q) + 2b^(−6)e^(−q) ≤ b^(−4)e^(−q). □
+
+### 4.4 Proof of Corollary U4, and the sizes
+
+Take ε = b^(−δ/2), q ≤ b^(1/3−δ). *Sizes:* K′ ≤ 7.39q + (δ/2)ln b + 3, j ≤ 8.39q + (δ/2)ln b + 3, ρ ≤ 3.05q + 10,
+d = 3j + ρ ≤ 28.3q + 1.5δ ln b + 20; κ_B = 257d + 8, G₁ = 74d + 2ρ₂ + 6 ≤ 2100q + 111δ ln b + 1600, both O(q + ln b);
+k_max ≤ q/(δ ln b) + 5/δ + 2; κ_(k_max) = O((q + ln b)(q/ln b + 1)/δ) = O(b^(2/3−2δ)/δ); λ = O((q + ln b)ln b);
+R_bλ = O(b^(δ/2)·q(q + ln b)ln b) = O(b^(2/3−3δ/2)ln b). So (ii)–(v), (vii) hold for b ≥ b₅(δ), and
+γx, ν₀x = O((q + ln b)·q^(1/2)·b^(−1/2)) = O(b^(−3δ/2) + b^(−1/3−δ/2)ln b): (vi) holds and both are o(ε) once
+b^(δ/2) exceeds an absolute constant (about 10⁵, from ν₀ ≈ 14,600q) times a few units; b₅(δ) = exp(O(1/δ)) from
+these, plus Corollary B1's requirement for composite b.
+*Terms:* q/R_b ≤ ε; μ* = 1 − O(b^(−3δ/2)ln b); qβ*/b = O(q·R_bλ/b + q·κ_(k_max)/b) = O(b^(−5δ/2)ln b + b^(−3δ)/δ) = o(ε), so
+𝒦 ≤ 1 + 0.34ε, F = 1 + o(ε). S_B ≤ q[(Z₂ + Z₃)/b + 2R_bλ/b + 14·3^ω b^(−1/2)] ≤ 2·6^ω b^(−δ) + o(ε) ≤ (2 + o(1))ε (as in
+Corollary B1; o(ε) for prime b, where π ≤ 3/b). ℓ₂(J) ≤ 1.01√q·b^(−1/6)(1 + o(1)) ≤ (1.01 + o(1))ε and
+ℓ₃(J) = O(b^(−1/18−δ/3)) = o(ε); the x-terms of 𝒯₀ are o(ε). b^(−4)e^(−q) ≤ 2b^(−4)P_b(1_J) (Lemma W (c) with g = b).
+Hence the ratio is ≤ (1 + 0.34ε)(1 + (3.01 + o(1))ε)(1 + 2b^(−4))/(1 − ε) ≤ 1 + 7ε for b ≥ b₅(δ)
+(prime b: ≤ 1 + 2.5ε). The lower bound is Corollary B1 of the record. □
+
+### 4.5 Where the exponent 1/3 enters, and what the ladder costs
+
+- The gaps: each of the k_max gaps has γ ≈ 4200q positions, and a gap is hit with probability ≈ γq/b by the
+ band's own law; one-power bounds give ≤ γ(q/b)^(1/2) per forced hit after the geometric mean. Both are o(1) iff
+ q³ ≪ b. Beyond q = b^(1/3) the hits in a gap of O(q) levels are no longer rare, and the route needs the middle
+ law with a shorter gap (G₁ = o(b/q)), i.e. an inverse theorem with a loss smaller than a power of δ = b^(−Θ(q)).
+ This is the same wall as line E's j ≈ b/(10⁴ log b) reached from the other side: here j ≈ 8.4q positions are
+ needed jointly and the discarded top is Θ(q) levels per step.
+- Lemma G for the bottom costs q/R_b = ε and needs R_bλ ≪ b, i.e. q²b^(δ/2)ln b ≪ b: no constraint below b^(1/3).
+- Nothing in the proof uses a top block: the determined set, T-good blocks, the tripling ladder ĥ_(i+1) = 3ĥ_i + κ
+ and the partial-block term 3b^(−1/3−h) of the record's Theorems U, U2, U3 do not occur.
+
+## 5. (TBA) itself [P on §§2–4; not refereed]
+
+Throughout, parameters and (S₄) as in §4. The record's band Θ₁ (P4T §5.1: levels e·m₁ − κ_rec − 1 ≤ t ≤ eL − ĥ₁ + D_T
+with ĥ₁ = κ_rec + 6 + D_T, κ_rec = 26d_rec + 1) lies in top_0: its lowest level is e·m − (e·ĥ₁ + κ_rec + 1), and
+e·ĥ₁ + κ_rec + 1 ≤ 4κ_rec + 19 + 3σ_rec ≤ 104d_rec + 23 + 3σ_rec ≤ 257d + 8 = ω_0, because d_rec = 3(j + 1) + ρ_rec ≤ d
+(ρ ≥ ρ_rec + 3) and σ_rec ≤ q/ln b + 6. Its positions have top-distance ≥ ĥ₁ − D_T − 2 = κ_rec + 4.
+
+### 5.1 The summed form (what Theorem S used) [P]
+
+**Proposition 5.1.** Under (S₄), for the set top_1 = top_0 ⊔ gap_0 of all positions of level ≥ e·m − κ_0 − 1
+(about 9,400q top levels of each power; it contains Θ₁):
+ Pr(E ∩ {Z_(top_1) ≥ 1}) ≤ 𝒦·F·(1 + b^(−ρ₂))^q·𝒯₀·P_b(1_J) + b^(−4)e^(−q) + (q/R_b)·Pr(E),
+and this is ≤ 3b^(−δ/2)·P_b(1_J) for b ≥ b₅(δ).
+*Proof.* E ∩ {Z_(top_1) ≥ 1} ⊆ (E_u ∩ {Z_(top_1) ≥ 1} ∩ N) ∪ (I_b ∖ N) ∪ (E ∩ {Z_(Γ_u) ≥ 1}) for every u; average over
+u ∈ U_b as in Lemma G. For n ∈ E_u ∩ {Z_(top_1) ≥ 1} ∩ F_i the mark set 𝔪(n) of Step 1 is not empty (i = 0:
+Z_(gap_0)(n) = 0, so the hit is in top_0; i ≥ 1: 𝔪(n) meets gap_0). So (∗) holds with the sum restricted to
+𝔪 ≠ ∅, and Steps 2–4 give the bound without the term 𝔪 = ∅. Sizes as in 4.4: 𝒯₀ ≤ (1.01 + o(1))ε, q/R_b ≤ ε,
+Pr(E) ≤ (1 + 7ε)P_b(1_J). □
+(The same with weights gives E[Z_(top_1); E] = O(b^(−δ/2))·P_b(1_J): on E_u ∩ F_i, Z_(top_1) ≤ |𝔪(n)|, and the sums of
+4.3 (c) with the weight |S| are bounded in the same way. Not written out.)
+
+### 5.2 Three lemmas for one band position
+
+**Lemma TOP-k′ (one digit prescribed).** In Lemma TOP-k let one position t_(i₀) ∈ S carry the condition
+digit = w₀ instead of digit ∈ J. Then the count is ≤ b^(−1)(q/b)^(k−1)·[(B′ − A′) + A·b^(2−d₁) + 2b^w + (B′^e − A′^e)/b^(t_k)].
+*Proof.* The proof of Lemma TOP-k uses the set G of residues mod b^w only through |G|; here |G| = q^(k−1)b^(w−k). ∎
+Hence, as in 4.3 (c): for S ⊆ top_(k_max) ∖ lead, p₀ ∈ S of power e₀, k₀ := #(S of power e₀) − 1, k₁ := #(S of the
+other power): Pr(digit_(p₀) = w₀, digit_p ∈ J ∀p ∈ S ∖ {p₀}) ≤ 1.01·min(b^(−1)(q/b)^(k₀), (q/b)^(k₁)) ≤ 1.01·b^(−1/2)x^(k₀+k₁).
+
+**Lemma TOP-low (a lower bound for one digit).** Let p = (e, t) with top-distance 3 ≤ d ≤ L/3 and w ∈ [b]. Then
+#{n ∈ I_b : digit_p(n) = w} ≥ 0.9·#I_b/b.
+*Proof.* y_k := k·b^(t+1) + w·b^t, f(z) = z^(1/e), S_k := {x ∈ [A, B) : y_k ≤ x^e < y_k + b^t}. Let k₁ be the least k with
+y_k ≥ A^e and k₂ the largest with y_k + b^t ≤ B^e. For k₁ ≤ k ≤ k₂, S_k is an interval of length
+f(y_k + b^t) − f(y_k) ≥ b^t f′(y_(k+1)) ≥ b^(−1)(f(y_(k+2)) − f(y_(k+1))) (f′ decreasing). Summing: Σ|S_k| ≥
+b^(−1)(f(y_(k₂+2)) − f(y_(k₁+1))) ≥ b^(−1)(B − A − A/b), since y_(k₂+2) > B^e and f(y_(k₁+1)) ≤ f(A^e + 2b^(t+1)) ≤
+A + 2b^(t+1)f′(A^e) ≤ A + A·b^(2−d) (A^e ≥ b^(ℓ_e−1)). Each S_k holds ≥ |S_k| − 1 integers and there are
+≤ (B^e − A^e)/b^(t+1) + 1 ≤ 2b^(d−1) + 1 values of k. So the count is ≥ (#I_b − A/b)/b − 2b^(d−1) − 1 ≥ 0.9#I_b/b
+(A ≤ #I_b; b^d ≤ b^(L/3)). ∎
+
+**Lemma PL (pair law: the deep digits of one power are independent of everything above them and of the other
+power).** Let d′, ρ₂′ ≥ 1 be integers, N′ := b^(1+2ρ₂′), e₀ ∈ {2, 3}, and 𝔪 = 𝔪_D ⊔ 𝔪_R a set of r ≤ b/3 marks
+(any real trigonometric polynomials ψ_i of degree < N′ at positions p_i = (e_i, t_i) ∈ Π, W_i = Σ|ψ̂_i|) such that
+(a) every mark of 𝔪_D has power e₀, they sit at distinct levels, and the highest of these levels, t_D, has
+ top-distance ℓ_(e₀) − t_D ≥ 257d′ + 11;
+(b) every mark of 𝔪_R of power e₀ has level ≥ t_D + 2ρ₂′ + 3;
+(c) every level is ≥ 74d′ + 2ρ₂′ + 7.
+Put Ψ_D(θ) := ∏_(i∈𝔪_D) ψ_i(b^(t_D−t_i)θ). Then
+ | E_(n∈I_b)[ψ_𝔪(n)] − (∫₀¹Ψ_D)·E_(n∈I_b)[ψ_(𝔪_R)(n)] | ≤ 1.02·b^(−d′)·∏_i W_i.
+*Proof.* ψ_(𝔪_D)(n) = Ψ_D(θ_D(n)) with θ_D(n) = n^(e₀)/b^(t_D+1) mod 1. Ψ_D is a trigonometric polynomial with
+Ψ̂_D(G) = Σ over (g_i) with Σg_i b^(t_D−t_i) = G of ∏ψ̂_i(g_i); Σ_G |Ψ̂_D(G)| ≤ ∏_(D)W_i, Ψ̂_D(0) = ∫Ψ_D. Expanding also
+the marks of 𝔪_R, the difference is Σ_(G≠0) Ψ̂_D(G) Σ_(𝐠′) ∏_(R)ψ̂_i(g_i′)·E_n[e(Φ(n))], Φ(n) = F₂n² + F₃n³,
+F_(e₀) = (G + Σ_(i∈𝔪_R, e_i=e₀) g_i′·b^(t_D−t_i))/b^(t_D+1). By (b) the sum over 𝔪_R here has modulus ≤ r·N′·b^(−2ρ₂′−3) ≤ 1/2−,
+so, G being a non-zero integer, |F_(e₀)| ≥ b^(−t_D−1)/2. Suppose |Σ_(A≤n<B) e(Φ(n))| ≥ b^(−d′)·B. Lemma AC′ on
+[A, B) ⊆ [0, B) (X = B, δ = b^(−d′); the coefficient of n^(e₀) is F_(e₀)): an integer 1 ≤ Q ≤ b^(74d′+3) with
+‖Q·F_(e₀)‖ ≤ b^(257d′+8)·B^(−e₀) ≤ b^(257d′+9−ℓ_(e₀)) (B^(e₀) ≥ b^(ℓ_(e₀)−1)). By (c), Q·|F_(e₀)| ≤ b^(74d′+3)·r·N′·b^(−t_min−1) ≤ 1/2, so
+‖Q·F_(e₀)‖ = Q|F_(e₀)| ≥ b^(−t_D−1)/2 ≥ b^(257d′+10−ℓ_(e₀))/2 by (a): a contradiction. So every such sum is < b^(−d′)B, and
+B/#I_b ≤ 1.02 (B ≤ βP + 1, #I_b ≥ (β − α)P − 1, β/α ≥ b^(1/6)). ∎
+*Addendum (the integral).* If the ψ_i of 𝔪_D are the marks ψ_(w_i) of 3.2 built with ρ₂′ (so η′ = b^(−1−ρ₂′)), then
+∫Ψ_D ≤ c^(r_D)·b^(−r_D) + 4^(r_D)·b^(−ρ₂′), r_D = |𝔪_D|, c = c_(N′): by (ψ3), and because under Lebesgue measure the events
+{b^(a)θ mod 1 ∈ [w/b, (w+1)/b)} for distinct a ≥ 0 are independent of probability 1/b, while each enlargement
+I″ ∖ [w/b, (w+1)/b) has measure 4η′.
+
+### 5.3 (TBA) with an absolute constant, for every band position below the top O(1/δ²) levels [P]
+
+Constants depending on δ only: **r* := ⌈2/δ⌉ + 3, d′ := 3r* + 4, ρ₂′ := 2r* + 4, g₀ := 2ρ₂′ + 3, D₀ := 257d′ + 11,
+D₂ := D₀ + r*·g₀** (= O(1/δ²)). n* := ν₀ + 1 + r*γ (≥ the number of positions of top_(r*) other than a given one).
+**(S₅):** (S₄); n*x ≤ b^(−δ/2); n*(D₂ + 1)q/b ≤ 0.01; 16q(n* + 2) ≤ b²; ρ₂′ ≤ ρ₂. (True for b ≥ b₆(δ).)
+
+**Theorem TBA.** Under (S₅), for every non-leading p₀ ∈ top_0 of top-distance ≥ D₂ and every w₀ ∈ J:
+ #{n ∈ E(J, 1_J) : digit_(p₀)(n) = w₀} ≤ (5/b + b^(−3))·#I_b·P_b(1_J) ≤ 6·#{n ∈ I_b : digit_(p₀)(n) = w₀}·P_b(1_J) + b^(−3)#I_bP_b(1_J).
+In particular **(TBA) of P4T §5.1 holds with C_A = 6** for every δ ∈ (0, 1/3), every b ≥ b_A(δ) and every J with
+q ≤ b^(1/3−δ): all p ∈ Θ₁ are in top_0 with top-distance ≥ κ_rec + 4 ≥ 39δ ln b, which is ≥ D₂ once ln b ≥ C/δ³.
+
+*Proof.* Write 𝒟 := {digit_(p₀) = w₀}. As in Lemma G, restricted to 𝒟:
+ Pr(E ∩ 𝒟)(1 − q/R_b) ≤ max_u Pr(E_u ∩ 𝒟 ∩ N) + 2b^(−σ).
+For n ∈ E_u ∩ 𝒟 ∩ F_i the mark set 𝔪(n) contains (p₀, w₀) (p₀ ∈ top_0 ⊆ top_i, w₀ ∈ J). So (∗) holds on 𝒟 with the sum
+over 𝔐_i(p₀, w₀) := {𝔪 ∈ 𝔐_i : (p₀, w₀) ∈ 𝔪}; Steps 2, 3 (b), (d) and 4 give
+ Pr(E_u ∩ 𝒟 ∩ N) ≤ 𝒦F·P_b(1_J)·c_N^q·Σ₀ + (24k_max b^(−9) + 1.01b^(−5−δ))e^(−q),
+ Σ₀ := Σ_(i<k_max) Σ_(𝔪∈𝔐_i(p₀,w₀)) Pr(𝔪 exact).
+Every position set S = pos(𝔪) belongs to exactly one i (S ⊆ top_i, S meets gap_(i−1) ⊄ top_(i−1)). Claim:
+**Σ₀ ≤ 4.4/b**; then Pr(E ∩ 𝒟) ≤ (5/b + b^(−3))P_b(1_J) for b ≥ b₆(δ) (𝒦F c_N^q/(1 − q/R_b) = 1 + o(1), e^(−q) ≤ 2P_b), and the
+second form follows from Lemma TOP-low (5/0.9 < 6).
+
+*Large sets, |S| > r*.* Lemma TOP-k′ (drop leading positions): the sum over the labellings of a fixed S of
+Pr(𝔪 exact) is ≤ 1.01·b^(−1/2)·x^(|S′|−1), S′ = S ∖ lead, |S′| − 1 ≥ r* − 2. For S ∈ pos(𝔐_i) with i ≥ r*: as in 4.3 (c),
+the sum of x^(|S′|−1) is ≤ 4(1 + x)^(ν₀)y^i, and Σ_(i≥r*) ≤ 24·(2b^(−δ))^(r*) (y ≤ 2γx ≤ 2b^(−δ), (1 + x)^(ν₀) ≤ e). For i < r*:
+S′ ∖ {p₀} is a set of ≥ r* − 2 positions among ≤ n*: ≤ 4·Σ_(k≥r*−2)(n*x)^k/k! ≤ 12·b^(−(δ/2)(r*−2)) per i. With r* ≥ 2/δ + 3:
+(δ/2)(r* − 2) ≥ 1 + δ/2, so the large sets contribute ≤ 1.01·b^(−1/2)·(24·2^(r*)b^(−2) + 12r*b^(−1−δ/2)) ≤ b^(−3/2) for b ≥ b₆(δ).
+
+*Small sets, |S| ≤ r*.* Then i ≤ r* − 1 and S ⊆ top_(r*). Split S: the positions of power e₀ other than the
+leading one have top-distances; the r* windows [D₀ + (k − 1)g₀, D₀ + k·g₀), 1 ≤ k ≤ r*, lie below D₂ ≤ d(p₀), and
+the ≤ r* − 1 positions of S other than p₀ leave one window, say the k-th, empty. Put S_D := positions of S of
+power e₀ with top-distance ≥ D₀ + k·g₀ (p₀ ∈ S_D), S_nd := the other non-leading positions of S of power e₀
+(top-distance < D₂), S₁ := the non-leading positions of the other power; 𝔪_D := the marks on S_D, 𝔪_R := the rest.
+With the marks ψ′ of 3.2 for ρ₂′ (majorants of the digit indicators), Pr(𝔪 exact) ≤ E_n[ψ′_𝔪], and Lemma PL
+applies ((a): top-distances in S_D are ≥ D₀; (b): a position of S_nd is more than g₀ levels above every position of
+S_D, and the leading position is higher still; (c): all levels are ≥ e·m − ω_(k_max); W ≤ b):
+ E_n[ψ′_𝔪] ≤ (∫Ψ_D)·E_n[ψ′_(𝔪_R)] + 1.02·b^(|S|−d′).
+Sum over the labellings (w₀ fixed): by the addendum, Σ_(labels of S_D∖p₀) ∫Ψ_D ≤ c^(r*)b^(−1)(q/b)^(|S_D|−1) + (4q)^(r*)b^(−ρ₂′); by
+Lemma EN (for ρ₂′) and 4.3 (c), Σ_(labels of 𝔪_R) E_n[ψ′_(𝔪_R)] ≤ 1.01c^(r*)(q/b)^(max(|S₁|,|S_nd|)) + (16q)^(r*)b^(−ρ₂′). So the sum
+over the labellings of S of Pr(𝔪 exact) is
+ ≤ (1.03/b)·(q/b)^(|S_D|−1)·(q/b)^(max(|S₁|,|S_nd|)) + 3(16q)^(r*)b^(−ρ₂′) + 1.02·q^(r*)·b^(r*−d′).
+S is determined by (S ∩ lead, S_D ∖ {p₀}, S_nd, S₁); S_D ∖ {p₀} and S₁ range over subsets of ≤ n* positions and
+S_nd over subsets of < D₂ positions. Hence the main terms sum to at most
+ (1.03/b)·4·(1 + q/b)^(n*)·[Σ_(k₁) C(n*, k₁)(q/b)^(k₁)(D₂ + 1)^(k₁) + Σ_(k′≥1) D₂^(k′)·k′·n*^(k′−1)(q/b)^(k′)]
+ ≤ (4.12/b)·e^(0.01)·[e^(0.01) + 0.02] ≤ 4.3/b
+((1 + q/b)^(n*) ≤ e^(n*q/b); in the bracket the first sum is the part |S_nd| ≤ |S₁|, with Σ_(k′≤k₁) C(D₂, k′) ≤ (D₂ + 1)^(k₁), the
+second the part |S_nd| = k′ > |S₁|; (S₅)). The two error terms, over the ≤ (n* + 2)^(r*) sets S: ≤ 3(16q(n* + 2))^(r*)b^(−ρ₂′)
++ 1.02(q(n* + 2)b)^(r*)b^(−d′) ≤ 3b^(2r*−ρ₂′) + 1.02b^(3r*−d′) ≤ 5b^(−4).
+Together Σ₀ ≤ 4.3/b + b^(−3/2) + 5b^(−4) ≤ 4.4/b. □
+
+**Remark (the top D₂ levels).** For a position p₀ of top-distance < D₂ (it is not in Θ₁ once ln b ≥ C/δ³) the
+same proof with Lemma TOP-k′ alone, in place of Lemma PL, gives the bound with 5/b replaced by
+C·(q + ln b)(1 + q³/b)/b [J: the sums are those above with min(b^(−1)(q/b)^(k₀), (q/b)^(k₁)); not written out]. An
+absolute constant there needs the joint law of one shallow digit of n^(e₀) with one or two digits of the other
+power: the frequencies of a shallow mark are major-arc for Lemma AC′, so Lemma PL does not apply as it stands.

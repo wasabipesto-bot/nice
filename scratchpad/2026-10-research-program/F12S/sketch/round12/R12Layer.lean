@@ -67,8 +67,9 @@ theorem cube_bounds {m : ℕ} (hm : 2 ≤ m) {X c₁ η : ℤ} (c₀ : ℝ) (hη
 /-! ## Group S: the two interior segments (ND §1 with XII8 §0 and Lemma 3) -/
 
 /-- S1 `seg_x1` (the segment of `X₁ = 3ac² − 2c³ = 27C²(3A − 2C)` at the positions `v + 4 … v + min(u, v) − 1`,
-with the high square window of `a = 3A`; from round 8's `mid_cube_digit`, `middle_runs`, the niceness of the word
-for the cube–cube distinctness, and the binomial rewriting of `Fmid` into (1): `η = −1`, `27 | c₁`) -/
+with the high square window of `a = 3A` (`Next.c12_0_holds` and `Lumen.Address.high` for `win`); from round 8's
+`mid_cube_digit`, `middle_runs`, the niceness of the word for the cube–cube distinctness, and the binomial
+rewriting of `Fmid` into (1): `η = −1`, `27 | c₁`) -/
 theorem seg_x1 {i n u v A C : ℕ} (hi58 : 58 ≤ i) (hA : Odd A) (hC : Odd C) (hAC : A ≠ C)
     (hAm : 3 * A < 9 * 2 ^ i) (hCm : 3 * C < 9 * 2 ^ i)
     (hd : Nat.digits (9 * 2 ^ i + 1) n = List.replicate v (3 * C) ++ List.replicate u (3 * A))
@@ -81,7 +82,8 @@ theorem seg_x1 {i n u v A C : ℕ} (hi58 : 58 ≤ i) (hA : Odd A) (hC : Odd C) (
   sorry
 
 /-- S2 `seg_x7` (the segment of `X₇ = 3a²c − 2a³ = 27A²(3C − 2A)` at the positions
-`max(2L, L + 2v) + 4 … 2L + v − 1`, `L = u + v`; XII8 Lemma 3 for the exponents above `max(2L, L + 2v)`) -/
+`max(2L, L + 2v) + 4 … 2L + v − 1`, `L = u + v`; XII8 Lemma 3 for the exponents above `max(2L, L + 2v)`:
+round 11's `mid7_digit` and `cross_windows` if built, else on the model of round 8's `mid_cube_digit`) -/
 theorem seg_x7 {i n u v A C : ℕ} (hi58 : 58 ≤ i) (hA : Odd A) (hC : Odd C) (hAC : A ≠ C)
     (hAm : 3 * A < 9 * 2 ^ i) (hCm : 3 * C < 9 * 2 ^ i)
     (hd : Nat.digits (9 * 2 ^ i + 1) n = List.replicate v (3 * C) ++ List.replicate u (3 * A))
@@ -122,7 +124,9 @@ theorem refl_half {i m q : ℕ} {X Z H t : ℤ} {lo hi : ℤ} (hi58 : 58 ≤ i) 
 
 /-- C1 `seg_cert` (ND (3); XII5 Lemmas 3–6 for an arbitrary cube phase, folded to `h ≥ 1`): weights
 `w h = (|V(h)| + |V(−h)|)/2 ∈ [0, 1]` of the median square average with `Σ 2f(h/b)·w h ≤ 2b/T` and
-`1/2 ≤ Σ 2f(h/b)·|U(h)|·w h + 8/b³`. Only `disjoint` and `inj` of the `Seg` are used -/
+`1/2 ≤ Σ 2f(h/b)·|U(h)|·w h + 8/b³`. Only `disjoint` and `win` of the `Seg` are used: `median_mass` (round 10)
+on the window of `win`, the certificate `cert1` for an arbitrary phase (round 11's `cert_cross`, `Ugen = Ucub`
+by `rfl`), `|U(−h)| = |U(h)|` and the finite support of `Fmin` -/
 theorem seg_cert {m x E : ℕ} {ε A : ℤ} {F : ℤ → ℝ} {lo hi : ℤ} (hm : 2 ≤ m) (hx1 : 1 ≤ x) (hxm : x < m)
     (hε : ε = 1 ∨ ε = -1) (hS : Seg m x E ε A F lo hi) {T : ℕ} (hT : 1 ≤ T) (hTE : 2 * T + 5 ≤ E) {k₀ : ℤ}
     (hlo : lo ≤ k₀ - T + 1) (hhi : k₀ + T - 1 ≤ hi) :

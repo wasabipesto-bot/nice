@@ -3,7 +3,7 @@
 Started 2026-12-24 00:44:36 UTC (`date -u` on ivory, first call of the round). Brief: `F12S/BRIEF-INT11.md`. Pattern:
 `NOTES-INT10.md`. No existing `.lean` file of the package edited except `CheckAll.lean`; no copied file edited;
 nothing written on ivory outside `F12S/conj12s/`; nothing pushed; nothing under `/tmp` or `/dev/shm` on ivory.
-STATUS OF THIS FILE: preparation (hand-backs 1 and 1b) written; the full build and the results follow (§§7–9).
+STATUS OF THIS FILE: preparation (§§1–6), the full build of record (§§7–8) written; round 10 (stage 16) follows in §9.
 
 ## 1. Name-clash check (before copying)
 
@@ -187,3 +187,33 @@ from-empty run of record anyway). A stub dry run of the new driver in the same d
 (02:37:42–02:38:36 UTC): 905 of 905, monitor line and the five EXCL pauses seen; its `build/` and log removed by the
 real start. **Second run (of record): started 2026-12-24 02:38:42 UTC from an empty `build/`, `nohup setsid
 ./build-all.sh`, PID 9293 in `build-all.pid` (driver PID 9318).** Results: §8.
+
+## 8. Result of the full build of record (verified by me, Thu Dec 24 05:15:54 AM UTC 2026, `date -u` of this write)
+
+- `build-all.sh start 2026-12-24T02:38:42Z` … `build-all.sh end 2026-12-24T05:12:16Z status 0` (eventeo
+  `~/research/f12s-int11/`, from an empty `build/`): **905 of 905 modules exit 0**, no other result line, no log with
+  "declaration uses 'sorry'", at most 2 Lean compiles at once; the sources still match `int-tools/ivory-src11.sha256`
+  after the run. 60 lock acquisitions (longest wait 373 s; the lock was shared with other agents' builds). The five
+  EXCL modules ran alone with lane B paused (`MixedLedger` 02:55, `Row62` 04:01, `R9F_C62Link` 04:02, `R9F_CasesOK`
+  05:03, `R9B2SplitA` 05:07). Monitor: 52 lines, lowest `MemAvailable` 10,779 MB.
+- Time and memory by lane: lane A (lock) 348 modules, 1.41 h of compile, peaks up to 9.43 GiB (`MixedLedger`; then
+  `R9F_C62Link` 8.92, `R9F_CasesOK` 8.71, `R9B2SplitA` 8.07, `Row62` 7.84, `R6Lines69_0` 7.73); lane B (outside the
+  lock, MemoryMax=3000M) 428 modules, 2.25 h, peak ≤ 2.44 GiB; lane A on light modules outside the lock 129, 0.70 h,
+  peak ≤ 1.97 GiB.
+- Axiom check (in the log): 15 of 15 files OK with the expected counts; `CheckAll` 144 lines: 138 exactly
+  `[propext, Classical.choice, Quot.sound]`, 3 a proper subset (`F12S.R6.rows69_survData` `[propext]`,
+  `F12S.R7.h9_rs9` `[propext]`, `F12S.R9.l6_cover` `[propext, Quot.sound]`), 3 with no axioms (`F12S.R7.LC9.cover63_rows69`,
+  `F12S.R7.pp9_eq`, `F12S.R7.cls9_eq`); no `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`. `CheckAll`'s output
+  copied to `int-tools/int11-evidence/CheckAll-int11.log`.
+- Final theorem of this build: `#check` prints `conj12_of_remaining15 : Remaining15 → Niceness.conj12`, where
+  `Niceness.conj12` is the statement of Dan's package at the rev pinned in `lakefile.toml`/`lake-manifest.json` (taken
+  built through `leanpath.txt`, not recompiled), and its axioms are the standard three. Its 16 hypotheses (fields of
+  `Remaining15`): `c12_1 c12_9 c12_44 c12_15E c12_16 c12_32 c12_34 c12_13 c12_64 c12_65o c12_67 c12_68 c12_41 c12_35
+  c12_40 c12_39`, i.e. `Remaining11`'s 20 minus `c12_69`, `c12_55s`, `c12_62` (proved) and `c12_63i` (derived from
+  `c12_67`, `c12_68`, which stay).
+- Manifest of the built tree: `int-tools/MANIFEST-INT11.tsv` (module, source, full sha256, exit, times, wall, peak,
+  lane; written by `int-tools/manifest_int11.py`, which checks each source on ivory against the 16-hex prefix in the log).
+  `build-all.log` copied back (1,171 lines, sha256 `97ffb541…`; INT10's kept as `int-tools/build-all.log.prev11`); the
+  first run's log as `int-tools/int11-evidence/build-all.log.reset1`.
+- README/status text: `README.md` is still INT10's (20 hypotheses, `conj12_of_remaining11` as headline); every
+  statement about the headline, the field list, the chain, the audits and the rebuild is stale; regenerated in §9.

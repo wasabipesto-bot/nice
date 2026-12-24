@@ -1,0 +1,848 @@
+genfile	line	name	flags	ambig	n_arch_files	arch_files
+AuxCarries.lean	13	Draw		AMBIG	16	CarryApprox.lean CarryBoundary.lean CarryBoxes.lean CarryCauchy.lean CarryCell.lean CarryChildren.lean CarryGrid.lean CarryJump.lean
+AuxCarries.lean	14	State		AMBIG	19	CarryApprox.lean CarryBoundary.lean CarryBoxes.lean CarryCauchy.lean CarryCell.lean CarryChildren.lean CarryContraction.lean CarryGap.lean
+AuxCarries.lean	17	join		AMBIG	1	CarryWord.lean
+AuxCarries.lean	27	value		AMBIG	25	Assembly.lean CarryJump.lean Compatibility.lean Completion.lean Costs.lean FiniteBound.lean Floors.lean IntegralCircle.lean
+AuxCarries.lean	29	next		AMBIG	11	CarryApprox.lean CarryBoxes.lean CarryChildren.lean CarryJump.lean CarryRows.lean CarryTwist.lean CarryWord.lean ManyWindows.lean
+AuxCarries.lean	31	legal		AMBIG	20	Bands.lean CarryApprox.lean CarryBoxes.lean CarryChildren.lean CarryContraction.lean CarryGap.lean CarryJump.lean CarryPhase.lean
+AuxCarries.lean	34	next_legal		AMBIG	9	CarryApprox.lean CarryBoxes.lean CarryChildren.lean CarryContraction.lean CarryJump.lean CarryMean.lean CarryPhase.lean CarryRows.lean
+AuxCarries.lean	61	word		AMBIG	40	BridgeConclusion.lean BridgeIdentity.lean BridgeWeights.lean BucketExact.lean CarryContraction.lean CarryFar.lean CarryWord.lean Completion.lean
+AuxCarries.lean	98	states			2	CarryBoxes.lean CarryChildren.lean
+AuxCarries.lean	101	entry		AMBIG	3	IntegralCompress.lean IntegralMatrix.lean ManyMoment.lean
+AuxCarries.lean	107	total		AMBIG	32	Batch.lean Binary.lean Compatibility.lean Completion.lean Energy.lean LowComplete.lean LowSieve.lean ManyStripTotal.lean
+AuxCarries.lean	110	step		AMBIG	62	BucketSquare.lean CarryDegree.lean CarryInverse.lean Dual.lean Elimination.lean Energy.lean Exterior.lean Floors.lean
+AuxCarries.lean	142	propagate		AMBIG	1	AllRows.lean
+AuxCarries.lean	187	no_wrap		AMBIG	4	PairedSlopeScale.lean StripSlopeGap.lean UpperSlopeGap.lean UpperSlopeScale.lean
+AuxCarries.lean	214	draws			2	ManyPath.lean ManyPathLaw.lean
+AuxCarries.lean	274	cyclic			4	CarryDegree.lean CarryMean.lean CarryRigid.lean ProgressionTail.lean
+AuxCarries.lean	313	sign			5	Exterior.lean Floors.lean LowMix.lean LowTokens.lean LowTransfer.lean
+AuxCarries.lean	318	half		AMBIG	5	Dual.lean Exterior.lean IntegralCharacter.lean ManyApprox.lean Strips.lean
+AuxCarries.lean	321	packet		AMBIG	15	CarryContraction.lean CarryFar.lean CarryWord.lean Joined.lean ManyDefect.lean ManyPacket.lean ManyTransfer.lean MiddleEnergy.lean
+AuxCarries.lean	324	left		AMBIG	25	BridgeWeights.lean Completion.lean Joined.lean ManyCut.lean ManyStripGap.lean ManyStripPick.lean ManyStripPlan.lean ManyStripScale.lean
+AuxCarries.lean	325	right		AMBIG	31	BlockPairs.lean BridgeWeights.lean CarryGrid.lean Completion.lean Costs.lean Exterior.lean IntegralCharacter.lean Interval.lean
+AuxCarries.lean	328	faces		AMBIG	5	CarryMixed.lean Dual.lean Floors.lean IntegralEntropy.lean IntegralNet.lean
+AuxCarries.lean	355	pairing		AMBIG	3	CarryMixed.lean CarryTwist.lean Energy.lean
+AuxCarries.lean	401	reflect		AMBIG	2	CarryCauchy.lean CarryMixed.lean
+AuxCarries.lean	417	freeze		AMBIG	7	BucketFreeze.lean BucketReduction.lean Joined.lean ProgressionAlign.lean ProgressionStep.lean StripFreeze.lean WeylQuadratic.lean
+AuxCarries.lean	488	split_axis		AMBIG	2	CarryMixed.lean CarryTwist.lean
+AuxCarries.lean	504	cancel_phase		AMBIG	1	CarryTwist.lean
+AuxCarries.lean	531	twist		AMBIG	6	CarryGap.lean CarryMean.lean CarryTriple.lean CarryTwist.lean Joined.lean WeylLarge.lean
+AuxCarries.lean	561	translated			9	BucketDrift.lean CarryDiff.lean Elimination.lean Pinning.lean ProgressionEdge.lean StripFreeze.lean UpperFinal.lean UpperSlopeMean.lean
+AuxCarries.lean	611	Expansion			2	Contour.lean ParticleExpand.lean
+AuxCarries.lean	649	entry_bound		AMBIG	2	IntegralCompress.lean IntegralMatrix.lean
+AuxCarries.lean	677	lift		AMBIG	16	BucketExact.lean ManyLinear.lean ProgressionLocal.lean UpperActual.lean UpperBand.lean UpperFit.lean UpperFour.lean UpperLayoutCopy.lean
+AuxCentered.lean	90	power_boxAH			1	MiddleDirect.lean
+AuxCentered.lean	170	rate_monoAH			1	MiddleDirect.lean
+AuxCentered.lean	364	constantAH			3	MiddleBudget.lean MiddleDirect.lean MiddleSelected.lean
+AuxCentered.lean	443	final_savingAH			1	MiddleDirect.lean
+AuxCube.lean	325	mode_bound		AMBIG	4	ManyModes.lean ManyPaired.lean ManyStrip.lean ProgressionMode.lean
+AuxCube.lean	545	corner			1	PairedLayoutIdentity.lean
+AuxCube.lean	677	short_mass		AMBIG	1	LowHeadInit.lean
+AuxCube.lean	870	horizontal			2	PairedSlopeCancel.lean PairedSlopeFamily.lean
+AuxDense.lean	16	BlockAH			5	PairedLayoutGood.lean PairedLayoutRows.lean PairedLayoutValid.lean ProgressionEdges.lean ProgressionFixed.lean
+AuxDense.lean	28	BlockAH.value		AMBIG	25	Assembly.lean CarryJump.lean Compatibility.lean Completion.lean Costs.lean FiniteBound.lean Floors.lean IntegralCircle.lean
+AuxDense.lean	38	copiesAH			2	PairedLayoutRows.lean PairedLayoutValid.lean
+AuxDense.lean	44	removeAH			1	PairedLayoutRows.lean
+AuxDense.lean	46	copies_valAH			1	PairedLayoutRows.lean
+AuxDense.lean	85	rootAH			1	ProgressionEdges.lean
+AuxDense.lean	87	power_gapAH			1	StripBlock.lean
+AuxDense.lean	93	edge_moveAH			1	ProgressionEdges.lean
+AuxDense.lean	167	possibleAH			3	UpperAverage.lean UpperSlopeReady.lean UpperWindow.lean
+AuxDense.lean	296	word_capAH			1	StripSingle.lean
+AuxDense.lean	300	word_varAH			1	StripSingle.lean
+AuxDense.lean	307	twin_capAH			2	ProgressionPaired.lean UpperWindow.lean
+AuxDense.lean	314	twin_varAH			2	ProgressionPaired.lean UpperWindow.lean
+AuxDense.lean	319	targetAH			3	UpperDigit.lean UpperTarget.lean UpperWindow.lean
+AuxDense.lean	340	integrationAH			3	UpperAverage.lean UpperCost.lean UpperWindow.lean
+AuxDense.lean	343	align_costAH			2	ProgressionMain.lean UpperWindow.lean
+AuxDense.lean	373	mainAH			5	ProgressionFixed.lean ProgressionPaired.lean UpperAverage.lean UpperPair.lean UpperWindow.lean
+AuxDense.lean	377	main_posAH			3	ProgressionFixed.lean UpperAverage.lean UpperWindow.lean
+AuxDense.lean	430	gatherAH			1	UpperAverage.lean
+AuxDense.lean	503	scaleAH			3	PairedLayoutBands.lean PairedLayoutGood.lean PairedLayoutValid.lean
+AuxDense.lean	505	scale_eqAH			2	PairedLayoutBands.lean PairedLayoutGood.lean
+AuxDense.lean	508	widthAH			1	PairedLayoutGood.lean
+AuxDense.lean	562	shapeAH			1	MiddleDirect.lean
+AuxDense.lean	633	TargetAH			1	MiddleDirect.lean
+AuxDense.lean	649	TargetAH.single		AMBIG	34	Bands.lean CarryCauchy.lean CarryJump.lean Contour.lean Depth.lean Dual.lean Energy.lean Exterior.lean
+AuxDense.lean	675	TargetAH.shift		AMBIG	31	AllRows.lean BridgeConclusion.lean BucketExact.lean CarryCauchy.lean CarryCell.lean CarryDiff.lean CarryRigid.lean IntegralFourier.lean
+AuxDense.lean	1060	denseAH	POW		1	MiddleDirect.lean
+AuxDistribution.lean	14	cubicAC			3	ParticleCubic.lean ProgressionPower.lean UpperWave.lean
+AuxDistribution.lean	68	weightedAC			3	ProgressionEdge.lean UpperBoundary.lean UpperMass.lean
+AuxDistribution.lean	71	transferAC			2	UpperBoundary.lean UpperMass.lean
+AuxDistribution.lean	198	doubleAC			1	ProgressionTail.lean
+AuxDistribution.lean	234	boundaryAC			2	ProgressionEdge.lean UpperBoundary.lean
+AuxDistribution.lean	267	digitAC			1	ProgressionEdges.lean
+AuxDistribution.lean	496	evenAC			1	ProgressionTail.lean
+AuxDistribution.lean	551	smallAC.translate		AMBIG	10	Elimination.lean ManyLayer.lean ManyPhase.lean ManyScalar.lean ParticleGap.lean Pivot.lean Row.lean WeylCorrelation.lean
+AuxDistribution.lean	560	smallAC.congr			74	AssembleCut.lean Binary.lean BridgeConclusion.lean BridgeWeights.lean BucketFreeze.lean BucketGroup.lean BucketRow.lean CarryInverse.lean
+AuxDistribution.lean	917	ScaleAC.ready		AMBIG	4	Joined.lean LowHeadInit.lean ManyPathLaw.lean ManyRoute.lean
+AuxDistribution.lean	942	ScaleAC.mass		AMBIG	37	BucketMoment.lean CarryGap.lean CarryMean.lean CarryTriple.lean CubeAxes.lean Exterior.lean LowBag.lean LowComplete.lean
+AuxDistribution.lean	950	ScaleAC.freq		AMBIG	29	BlockPairs.lean BridgeWeights.lean ClearDyadic.lean Compatibility.lean Completion.lean Decode.lean Diagonal.lean FrequencySum.lean
+AuxDistribution.lean	994	ScaleAC.valid		AMBIG	17	IntegralJoint.lean Joined.lean LowBag.lean ManyStripValid.lean PairedLayoutBands.lean PairedLayoutCover.lean PairedLayoutFinal.lean PairedLayoutFull.lean
+AuxDistribution.lean	1109	dirAC			7	PairedSlopeLaws.lean Particle.lean ParticleError.lean ParticleMass.lean ProgressionMode.lean StripSlopeGap.lean UpperSlopeAux.lean
+AuxDistribution.lean	1114	dir_nearAC			1	ParticleError.lean
+AuxDistribution.lean	1193	dir_sumAC			1	Particle.lean
+AuxEntropy.lean	41	mult		AMBIG	1	PairedChoice.lean
+AuxEntropy.lean	86	code		AMBIG	6	BlockSeries.lean IntegralEntropy.lean ProgressionAlign.lean ProgressionGrid.lean SignedBlocks.lean SparseSeries.lean
+AuxEntropy.lean	111	increment			1	Dual.lean
+AuxEntropy.lean	197	radius		AMBIG	20	CarryApprox.lean CarryBoundary.lean CarryGrid.lean CarryUniform.lean Energy.lean IntegralBound.lean OnlyStrips.lean PairedChoice.lean
+AuxEntropy.lean	233	weighted		AMBIG	17	Audit.lean Binary.lean BucketTranslate.lean Completion.lean Exterior.lean GridGram.lean Joined.lean ManyFiber.lean
+AuxEntropy.lean	261	gain		AMBIG	3	IntegralBound.lean IntegralExtract.lean IntegralPotential.lean
+AuxEntropy.lean	267	entropy			1	IntegralEntropy.lean
+AuxEntropy.lean	308	weight		AMBIG	47	BucketDrift.lean BucketMoment.lean BucketToll.lean BucketTranslate.lean Contour.lean Diagonal.lean IntegralCircle.lean IntegralJoint.lean
+AuxEntropy.lean	323	loss		AMBIG	27	CarryBoxes.lean CarryChildren.lean CarryGap.lean CarryRigid.lean CarryTriple.lean Costs.lean GridRestore.lean Joined.lean
+AuxEntropy.lean	325	combined	POW,COP,MOD5	AMBIG	3	Assembly.lean IntegralEntropy.lean TokenKernel.lean
+AuxEntropy.lean	451	pack		AMBIG	5	AssembleCut.lean ManyHeight.lean ManySignal.lean ManyWeyl.lean TierMass.lean
+AuxEntropy.lean	493	fiber			1	LowShift.lean
+AuxEntropy.lean	506	penalty			1	IntegralPotential.lean
+AuxEntropy.lean	551	block		AMBIG	31	BucketFreeze.lean BucketGrid.lean BucketLift.lean CarryWord.lean Exterior.lean IntegralEntropy.lean IntegralRound.lean IntegralSparse.lean
+AuxEntropy.lean	626	valid		AMBIG	17	IntegralJoint.lean Joined.lean LowBag.lean ManyStripValid.lean PairedLayoutBands.lean PairedLayoutCover.lean PairedLayoutFinal.lean PairedLayoutFull.lean
+AuxEntropy.lean	628	places		AMBIG	10	Joined.lean ManyExceptional.lean ManyMoment.lean ManyTail.lean PairedLayoutChoice.lean PermAlphabet.lean PermDense.lean PermFar.lean
+AuxEntropy.lean	629	label		AMBIG	15	Compatibility.lean Completion.lean Contour.lean Exterior.lean LowMix.lean LowStart.lean LowTokens.lean PermCollision.lean
+AuxEntropy.lean	631	window		AMBIG	28	ManyAddresses.lean ManyFour.lean ManyInverse.lean ManyLocalized.lean ManyPerturb.lean MiddleBand.lean MiddleDirect.lean MiddleEnergy.lean
+AuxEntropy.lean	632	score		AMBIG	10	BucketGrid.lean BucketLift.lean BucketToll.lean Diagonal.lean IntegralPotential.lean TokenKernel.lean UpperAverage.lean UpperCost.lean
+AuxEntropy.lean	702	blocks		AMBIG	16	Exterior.lean IntegralRound.lean IntegralSparse.lean ManyStripPick.lean PairedLayoutBands.lean PermCollision.lean PermReserve.lean PermTokens.lean
+AuxEntropy.lean	703	budget		AMBIG	9	Dual.lean Elimination.lean ManyBudgets.lean MiddleDirect.lean PairedLayoutFinal.lean ParticleCubic.lean ParticleTotal.lean ProgressionPower.lean
+AuxEntropy.lean	705	score_cap		AMBIG	2	BucketLift.lean BucketToll.lean
+AuxEntropy.lean	775	phases			4	BridgeNormalize.lean CarryDiff.lean ManyFreeze.lean Separation.lean
+AuxEntropy.lean	812	scaled		AMBIG	5	CubeAxes.lean PairedSlopeCancel.lean PairedSlopeScale.lean ProgressionLaw.lean StripSlopeGap.lean
+AuxEntropy.lean	836	total		AMBIG	32	Batch.lean Binary.lean Compatibility.lean Completion.lean Energy.lean LowComplete.lean LowSieve.lean ManyStripTotal.lean
+AuxEntropy.lean	840	uniform	POW,MOD5	AMBIG	32	CarryDiff.lean CarryGap.lean CarryRows.lean Completion.lean Depth.lean Exterior.lean IntegralMatrix.lean IntegralRound.lean
+AuxEntropy.lean	884	mass		AMBIG	37	BucketMoment.lean CarryGap.lean CarryMean.lean CarryTriple.lean CubeAxes.lean Exterior.lean LowBag.lean LowComplete.lean
+AuxEntropy.lean	901	coeff		AMBIG	15	Completion.lean FiniteBound.lean FloorRow.lean Floors.lean IntegralConclusion.lean IntegralJoint.lean IntegralProducts.lean Joint.lean
+AuxEntropy.lean	905	correction		AMBIG	1	WeylLarge.lean
+AuxEntropy.lean	920	middle		AMBIG	23	Audit.lean Joined.lean ManyConclusion.lean ManyCover.lean ManyLocalized.lean ManyStripPick.lean ManyStripScale.lean ManyWindows.lean
+AuxEntropy.lean	939	cutoff		AMBIG	12	Exterior.lean FloorRow.lean Floors.lean IntegralCharacter.lean IntegralCover.lean IntegralProducts.lean Levels.lean ManyCorrelation.lean
+AuxEntropy.lean	950	Arithmetic			2	Separation.lean UpperSlopeGap.lean
+AuxEntropy.lean	966	ready		AMBIG	4	Joined.lean LowHeadInit.lean ManyPathLaw.lean ManyRoute.lean
+AuxEntropy.lean	1012	character			9	Completion.lean Contour.lean IntegralCharacter.lean IntegralShift.lean Joined.lean PairedSlopeArc.lean PermProjection.lean PermReplace.lean
+AuxEntropy.lean	1013	project		AMBIG	3	ProgressionComplex.lean ProgressionMode.lean ProgressionTail.lean
+AuxFourCorners.lean	13	weight		AMBIG	47	BucketDrift.lean BucketMoment.lean BucketToll.lean BucketTranslate.lean Contour.lean Diagonal.lean IntegralCircle.lean IntegralJoint.lean
+AuxFourCorners.lean	14	blurX			3	Particle.lean ParticleEdge.lean ParticleError.lean
+AuxFourCorners.lean	17	partition			8	BucketExact.lean Joined.lean ManyCut.lean ManyDiscard.lean ManyGrid.lean ManyPartition.lean Particle.lean ParticleError.lean
+AuxFourCorners.lean	39	capX			1	ParticleEdge.lean
+AuxFourCorners.lean	51	weight_series			1	Particle.lean
+AuxFourCorners.lean	87	SpanX.scale		AMBIG	25	CarryScale.lean CarryTwist.lean Contour.lean Costs.lean CubeAxes.lean IntegralApprox.lean JointHeight.lean LowSieve.lean
+AuxFourCorners.lean	94	SpanX.product		AMBIG	41	AllRows.lean Binary.lean BucketFreeze.lean BucketLift.lean BucketReduction.lean BucketRow.lean BucketSquare.lean CarryDiff.lean
+AuxFourCorners.lean	136	SpanX.conjugate		AMBIG	7	Energy.lean ManyApprox.lean ManyCorners.lean ManyCost.lean UpperCompare.lean UpperFour.lean UpperTargetRim.lean
+AuxFourCorners.lean	370	PlanX.support			22	AllRows.lean IntegralBound.lean IntegralDetector.lean IntegralPotential.lean ManyAddresses.lean ManyFour.lean ManyPartition.lean ManyPolynomial.lean
+AuxFourCorners.lean	630	pool		AMBIG	3	Audit.lean BucketColumn.lean UpperSlopePool.lean
+AuxFourCorners.lean	715	ExpansionX.twist		AMBIG	6	CarryGap.lean CarryMean.lean CarryTriple.lean CarryTwist.lean Joined.lean WeylLarge.lean
+AuxFourCorners.lean	732	ExpansionX.drop			6	Assembly.lean BridgeWeights.lean Compatibility.lean Depth.lean Joint.lean LowShift.lean
+AuxFourCorners.lean	1057	shift_weight		AMBIG	2	BucketMoment.lean BucketTranslate.lean
+AuxFourCorners.lean	1228	ReadyX.transfer		AMBIG	10	CarryRows.lean Completion.lean LowExterior.lean LowHeadInit.lean LowInit.lean LowTransfer.lean ParticleAggregate.lean ParticleTotal.lean
+AuxGuardPhases.lean	61	Cover		AMBIG	5	IntegralCover.lean IntegralEntropy.lean Joined.lean PairedLayoutCover.lean WeylRecurrence.lean
+AuxGuardPhases.lean	70	residue		AMBIG	7	LowMix.lean LowShift.lean LowSieve.lean LowTransfer.lean PermSparse.lean ProgressionBias.lean ProgressionTail.lean
+AuxGuardPhases.lean	75	total		AMBIG	32	Batch.lean Binary.lean Compatibility.lean Completion.lean Energy.lean LowComplete.lean LowSieve.lean ManyStripTotal.lean
+AuxGuardPhases.lean	98	size		AMBIG	56	AssembleCut.lean Batch.lean CarryRigid.lean CarryScale.lean Completion.lean Depth.lean Elimination.lean Energy.lean
+AuxGuardPhases.lean	124	tested			1	Exterior.lean
+AuxGuardPhases.lean	126	LegalBand.weighted		AMBIG	17	Audit.lean Binary.lean BucketTranslate.lean Completion.lean Exterior.lean GridGram.lean Joined.lean ManyFiber.lean
+AuxGuardPhases.lean	148	Cover.mean		AMBIG	18	AllRows.lean Binary.lean CarryDiff.lean CarryRigid.lean Energy.lean IntegralBound.lean IntegralConclusion.lean IntegralNet.lean
+AuxGuardPhases.lean	181	kept			1	ProgressionOuter.lean
+AuxGuardPhases.lean	213	Cover.count		AMBIG	43	Assembly.lean BlockSeries.lean BridgeNormalize.lean BucketToll.lean Compatibility.lean Completion.lean Elimination.lean Exterior.lean
+AuxGuardPhases.lean	220	Cover.positive			18	BucketClose.lean Dual.lean Elimination.lean Energy.lean Exterior.lean Floors.lean IntegralFourier.lean Joined.lean
+AuxGuardPhases.lean	279	positive			18	BucketClose.lean Dual.lean Elimination.lean Energy.lean Exterior.lean Floors.lean IntegralFourier.lean Joined.lean
+AuxGuardPhases.lean	341	residue		AMBIG	7	LowMix.lean LowShift.lean LowSieve.lean LowTransfer.lean PermSparse.lean ProgressionBias.lean ProgressionTail.lean
+AuxGuardPhases.lean	342	carry			8	CarryBoundary.lean CarryBoxes.lean CarryJump.lean CarryRows.lean CubeAxes.lean ManyConclusion.lean PermTokens.lean UpperLayoutPacket.lean
+AuxGuardPhases.lean	343	centered		AMBIG	14	LowMix.lean ManyPath.lean ManyPathDetect.lean ManyPathLaw.lean ManyPhaseBox.lean ManyRoute.lean PairedCell.lean PairedSecond.lean
+AuxGuardPhases.lean	344	symbol		AMBIG	3	Decode.lean PermCode.lean SignedBlocks.lean
+AuxGuardPhases.lean	353	recurrence		AMBIG	14	Decode.lean Exterior.lean LowInit.lean ManyCubic.lean ManyExtrapolate.lean ManyFiber.lean ManyLeading.lean PermCode.lean
+AuxGuardPhases.lean	375	delta		AMBIG	10	AssembleCut.lean IntegralExtract.lean ManyDefect.lean ProgressionCouple.lean TierAll.lean TierMass.lean TierSum.lean UpperRetained.lean
+AuxGuardPhases.lean	420	recover	COP	AMBIG	2	BucketExact.lean BucketRow.lean
+AuxGuardPhases.lean	439	identify	COP	AMBIG	2	Joined.lean PairedLayoutWeighted.lean
+AuxGuardPhases.lean	469	support			22	AllRows.lean IntegralBound.lean IntegralDetector.lean IntegralPotential.lean ManyAddresses.lean ManyFour.lean ManyPartition.lean ManyPolynomial.lean
+AuxGuardPhases.lean	488	active			6	CarryRun.lean Floors.lean MiddleGate.lean UpperFinal.lean UpperFit.lean UpperLayoutPlenty.lean
+AuxGuardPhases.lean	539	encode		AMBIG	1	PermCollision.lean
+AuxGuardPhases.lean	542	rows		AMBIG	22	AllRows.lean CarryMean.lean CarryStep.lean Elimination.lean Joined.lean ManyElim.lean ManyLayer.lean PairedLayoutBound.lean
+AuxGuardPhases.lean	559	count		AMBIG	43	Assembly.lean BlockSeries.lean BridgeNormalize.lean BucketToll.lean Compatibility.lean Completion.lean Elimination.lean Exterior.lean
+AuxGuardPhases.lean	627	transfer		AMBIG	10	CarryRows.lean Completion.lean LowExterior.lean LowHeadInit.lean LowInit.lean LowTransfer.lean ParticleAggregate.lean ParticleTotal.lean
+AuxGuardPhases.lean	637	tail			3	Depth.lean Elimination.lean ProgressionBias.lean
+AuxGuardPhases.lean	659	deviation		AMBIG	3	CarryDiff.lean ProgressionBias.lean ProgressionShift.lean
+AuxGuardPhases.lean	750	freq		AMBIG	29	BlockPairs.lean BridgeWeights.lean ClearDyadic.lean Compatibility.lean Completion.lean Decode.lean Diagonal.lean FrequencySum.lean
+AuxGuardPhases.lean	853	residual		AMBIG	9	Compatibility.lean Dual.lean Energy.lean FrequencySum.lean IntegralDetector.lean PermCollision.lean PermSparse.lean PermTokens.lean
+AuxGuardPhases.lean	898	large		AMBIG	49	BucketDrift.lean CarryMean.lean CarryStep.lean IntegralEntropy.lean IntegralPotential.lean Joined.lean ManyHeight.lean ManyInverse.lean
+AuxGuardPhases.lean	1018	norm_exp			4	CarryPhase.lean FrequencySum.lean IntegralCharacter.lean IntegralCircle.lean
+AuxGuardPhases.lean	1067	tilt		AMBIG	2	Contour.lean IntegralCircle.lean
+AuxGuardPhases.lean	1141	magnitude		AMBIG	3	Separation.lean StripSlopeGap.lean UpperSlopeMean.lean
+AuxGuardPhases.lean	1193	point		AMBIG	17	Floors.lean IntegralFunctional.lean ManyCut.lean ManyLinear.lean ManyPartition.lean PermDense.lean ProgressionLocal.lean ProgressionPaired.lean
+AuxGuardPhases.lean	1194	mask			14	AllRows.lean CarryCell.lean Contour.lean IntegralCharacter.lean IntegralConclusion.lean IntegralFunctional.lean IntegralProducts.lean MiddleFar.lean
+AuxGuardPhases.lean	1244	coefficient		AMBIG	43	CarryParseval.lean Contour.lean Costs.lean CubeAxes.lean Elimination.lean FiniteBound.lean FloorRow.lean IntegralBound.lean
+AuxGuardPhases.lean	1248	extract		AMBIG	5	Audit.lean IntegralBound.lean IntegralExtract.lean Joint.lean Words.lean
+AuxGuardPhases.lean	1293	circle			2	Contour.lean UpperSlopeGap.lean
+AuxGuardPhases.lean	1345	factor		AMBIG	44	Assembly.lean Binary.lean BucketGrid.lean Completion.lean Dual.lean Estimate.lean Exterior.lean FiniteBound.lean
+AuxGuardPhases.lean	1540	expose		AMBIG	1	LowExterior.lean
+AuxGuardPhases.lean	1653	normalize		AMBIG	11	Contour.lean IntegralCover.lean IntegralDetector.lean IntegralFunctional.lean Joined.lean MiddleBand.lean MiddleRate.lean PairedLayoutWeighted.lean
+AuxIntercept.lean	38	cell		AMBIG	23	BucketColumn.lean BucketRow.lean CarryBoundary.lean CarryCell.lean PairedLayoutScale.lean PairedLayoutWeighted.lean ParticleLift.lean RAMBound.lean
+AuxIntercept.lean	388	coarse			2	CarryApprox.lean CarryGrid.lean
+AuxIntercept.lean	389	intercept		AMBIG	12	ManyAngles.lean PairedLayoutIdentity.lean PairedLayoutInput.lean PairedSlopeOffset.lean PairedSlopeOrbit.lean StripBlock.lean StripSingle.lean StripTarget.lean
+AuxIntercept.lean	407	stable		AMBIG	4	CarryApprox.lean StripApprox.lean StripTaylor.lean UpperCompare.lean
+AuxIntercept.lean	513	model		AMBIG	5	Assembly.lean CarryApprox.lean CarryUniform.lean FiniteBound.lean TokenKernel.lean
+AuxIntercept.lean	516	observed		AMBIG	4	FiniteBound.lean IntegralJoint.lean Joint.lean Ratio.lean
+AuxIntercept.lean	742	profile			1	Levels.lean
+AuxIntercept.lean	812	unpack		AMBIG	8	Compatibility.lean FrequencySum.lean PermInside.lean PermProjection.lean PermReplace.lean PermSplice.lean TokenKernel.lean Words.lean
+AuxIntercept.lean	922	spectrum		AMBIG	10	AssembleCut.lean BridgeIdentity.lean BridgeInput.lean BridgeWeights.lean ClearDyadic.lean GridGram.lean GridRestore.lean InnerMass.lean
+AuxIntercept.lean	1167	perturb		AMBIG	4	ManyAngles.lean ManyModes.lean ManyPerturb.lean ManyStrip.lean
+AuxIntercept.lean	1221	Approx		AMBIG	4	IntegralApprox.lean IntegralConclusion.lean IntegralFunctional.lean IntegralProducts.lean
+AuxIntercept.lean	1414	clean		AMBIG	12	Joined.lean LowStart.lean PairedLayoutBound.lean PairedLayoutBudget.lean PairedLayoutGood.lean PairedNumbers.lean PairedRates.lean ProgressionBias.lean
+AuxIntercept.lean	1530	drift		AMBIG	10	BucketDrift.lean BucketTranslate.lean ProgressionBias.lean ProgressionMass.lean ProgressionRate.lean ProgressionRow.lean ProgressionShift.lean ProgressionTail.lean
+AuxIntercept.lean	1531	moving			2	ManyLinear.lean ProgressionLocal.lean
+AuxIntercept.lean	2068	short_gap		AMBIG	1	UpperSlopeLinear.lean
+AuxIntercept.lean	2095	bucket		AMBIG	3	BucketGroup.lean CarryCell.lean UpperLayoutMoment.lean
+AuxIntercept.lean	2138	density		AMBIG	10	Contour.lean Costs.lean GuardScales.lean Joined.lean LowComplete.lean PairedChoice.lean SparseAll.lean UpperSlopeLinear.lean
+AuxIntercept.lean	2183	spike		AMBIG	4	CarryBoxes.lean CarryChildren.lean CarryRows.lean CarryStep.lean
+AuxIteration.lean	14	LawAE			35	ManyCombined.lean ManyFour.lean ManyLinear.lean ManyModes.lean ManyPaired.lean ManyParticle.lean ManyPath.lean ManyPathDetect.lean
+AuxIteration.lean	20	ShiftAE			10	ManyLinear.lean ManyParticle.lean ManyPath.lean ParticleExpand.lean ParticleMean.lean ParticlePath.lean ProgressionAverage.lean ProgressionCouple.lean
+AuxIteration.lean	25	LawAE.const			4	ParticleShift.lean ProgressionAverage.lean ProgressionCouple.lean ProgressionShift.lean
+AuxIteration.lean	32	LawAE.mono		AMBIG	10	BlockSeries.lean ManyApprox.lean ManyCost.lean ManyDefect.lean ParticleMean.lean ParticleShift.lean ProgressionAverage.lean ProgressionCouple.lean
+AuxIteration.lean	47	LawAE.jensen		AMBIG	1	Shift.lean
+AuxIteration.lean	85	WindowAD.move		AMBIG	7	ManyCorners.lean ManyFour.lean ParticleCopies.lean ParticleLift.lean PermAverage.lean PermGroups.lean ProgressionPaired.lean
+AuxIteration.lean	100	StageAE			8	ManyCombined.lean ManyFour.lean ManyLinear.lean ManyTransfer.lean ProgressionLocal.lean ProgressionStage.lean ProgressionWindow.lean UpperWindow.lean
+AuxIteration.lean	113	pairAE			8	ManyDefect.lean ManyLinear.lean ParticleGap.lean ParticlePath.lean ProgressionAverage.lean ProgressionLocal.lean ProgressionShift.lean ProgressionSparse.lean
+AuxIteration.lean	117	StageAE.nonneg		AMBIG	2	FiniteBound.lean ManyCost.lean
+AuxIteration.lean	120	StageAE.lift		AMBIG	16	BucketExact.lean ManyLinear.lean ProgressionLocal.lean UpperActual.lean UpperBand.lean UpperFit.lean UpperFour.lean UpperLayoutCopy.lean
+AuxIteration.lean	165	rawAE			2	ManyDefect.lean ProgressionShift.lean
+AuxIteration.lean	166	magAE			6	ManyLinear.lean ProgressionLocal.lean UpperAverage.lean UpperGround.lean UpperSlopeMean.lean UpperWindow.lean
+AuxIteration.lean	167	unitAE			25	Joined.lean ManyCombined.lean ManyFour.lean ManyLinear.lean ManyTransfer.lean PairedLayoutBound.lean PairedLayoutIdentity.lean ParticleGap.lean
+AuxIteration.lean	169	unitAE.pair		AMBIG	31	BucketFour.lean BucketLift.lean BucketRow.lean Compatibility.lean Elimination.lean Exterior.lean FrequencySum.lean IntegralApprox.lean
+AuxIteration.lean	180	mag_capAE			1	UpperAverage.lean
+AuxIteration.lean	228	fullAE			8	ManyCombined.lean ManyFour.lean ManyLinear.lean ManyTransfer.lean ProgressionLocal.lean ProgressionStage.lean ProgressionWindow.lean UpperWindow.lean
+AuxIteration.lean	232	budgetAE			3	ManyCombined.lean ManyLinear.lean ManyTransfer.lean
+AuxIteration.lean	236	cubeAE			7	ManyCombined.lean ManyDefect.lean ManyFour.lean ManyLinear.lean ProgressionLocal.lean ProgressionRow.lean ProgressionShift.lean
+AuxIteration.lean	248	full_capAE			2	ManyCombined.lean ProgressionLocal.lean
+AuxIteration.lean	254	liftsAE			2	ManyLinear.lean ProgressionLocal.lean
+AuxIteration.lean	256	lift_allAE			2	ManyLinear.lean ProgressionLocal.lean
+AuxIteration.lean	266	lift_budgetAE			1	ManyLinear.lean
+AuxIteration.lean	275	budget_eqAE			1	ManyLinear.lean
+AuxIteration.lean	339	iterationAE			1	ManyLinear.lean
+AuxIteration.lean	370	diffAE			3	ManyDefect.lean ProgressionAverage.lean ProgressionCouple.lean
+AuxIteration.lean	371	meanAE			5	ManyDefect.lean ProgressionAverage.lean ProgressionBias.lean ProgressionShift.lean UpperPair.lean
+AuxIteration.lean	372	powerAE			4	MiddleDirect.lean ProgressionMain.lean ProgressionPacket.lean UpperPair.lean
+AuxIteration.lean	402	power_shiftAE			1	ProgressionPacket.lean
+AuxIteration.lean	432	LinkAE			12	ManyDefect.lean ManyTransfer.lean Progression.lean ProgressionCouple.lean ProgressionMain.lean ProgressionPoint.lean ProgressionRow.lean ProgressionStage.lean
+AuxIteration.lean	439	LinkAE.delta		AMBIG	10	AssembleCut.lean IntegralExtract.lean ManyDefect.lean ProgressionCouple.lean TierAll.lean TierMass.lean TierSum.lean UpperRetained.lean
+AuxIteration.lean	441	LinkAE.weight		AMBIG	47	BucketDrift.lean BucketMoment.lean BucketToll.lean BucketTranslate.lean Contour.lean Diagonal.lean IntegralCircle.lean IntegralJoint.lean
+AuxIteration.lean	493	costAE			4	ManyDefect.lean ManyTransfer.lean ProgressionMain.lean UpperWindow.lean
+AuxIteration.lean	494	corrAE			2	ManyDefect.lean ProgressionCouple.lean
+AuxIteration.lean	498	cost_posAE			1	UpperWindow.lean
+AuxIteration.lean	518	corr_boundAE			2	ManyDefect.lean ProgressionMain.lean
+AuxIteration.lean	610	boundedAE			28	Joined.lean PairedLayoutBound.lean PairedLayoutIdentity.lean PairedLayoutPacket.lean PairedLayoutRows.lean PairedLayoutValid.lean ProgressionBias.lean ProgressionCouple.lean
+AuxIteration.lean	613	boundedAE.diff		AMBIG	14	CarryDegree.lean CarryDiff.lean CarryInverse.lean CarryMean.lean CarryRigid.lean CarryTriple.lean Joined.lean ManyCorners.lean
+AuxIteration.lean	619	gapAE			2	ProgressionCouple.lean ProgressionMain.lean
+AuxIteration.lean	644	offsetAE			1	ProgressionCouple.lean
+AuxIteration.lean	646	offset_diffAE			2	ProgressionCouple.lean ProgressionShift.lean
+AuxIteration.lean	656	gap_diffAE			1	ProgressionCouple.lean
+AuxIteration.lean	682	sliceAE			4	ProgressionCouple.lean ProgressionMain.lean ProgressionPacket.lean UpperPair.lean
+AuxIteration.lean	685	slice_diffAE			1	ProgressionCouple.lean
+AuxIteration.lean	706	mean_gapAE			1	ProgressionCouple.lean
+AuxIteration.lean	714	slicesAE			1	ProgressionCouple.lean
+AuxIteration.lean	746	alignedAE			2	ProgressionCouple.lean ProgressionMain.lean
+AuxIteration.lean	808	CycleAE			1	ProgressionBias.lean
+AuxIteration.lean	815	varAE			6	ProgressionBias.lean ProgressionMain.lean ProgressionPoint.lean ProgressionRow.lean ProgressionShift.lean UpperWindow.lean
+AuxIteration.lean	817	var_expandAE			1	UpperWindow.lean
+AuxIteration.lean	821	CycleAE.coeff		AMBIG	15	Completion.lean FiniteBound.lean FloorRow.lean Floors.lean IntegralConclusion.lean IntegralJoint.lean IntegralProducts.lean Joint.lean
+AuxIteration.lean	823	CycleAE.tail			3	Depth.lean Elimination.lean ProgressionBias.lean
+AuxIteration.lean	826	CycleAE.expand		AMBIG	8	Binary.lean Floors.lean GramDual.lean ParticleExpand.lean ParticleMean.lean PermAverage.lean Pinning.lean ProgressionBias.lean
+AuxIteration.lean	845	CycleAE.mass		AMBIG	37	BucketMoment.lean CarryGap.lean CarryMean.lean CarryTriple.lean CubeAxes.lean Exterior.lean LowBag.lean LowComplete.lean
+AuxIteration.lean	942	var_shiftAE			1	ProgressionShift.lean
+AuxIteration.lean	949	mean_shiftAE			1	ProgressionShift.lean
+AuxIteration.lean	954	incAE			3	ProgressionAverage.lean ProgressionCouple.lean ProgressionMain.lean
+AuxIteration.lean	955	orbitAE			2	UpperTarget.lean UpperWindow.lean
+AuxIteration.lean	969	discAE			3	UpperAverage.lean UpperSlopeAux.lean UpperWindow.lean
+AuxIteration.lean	972	lossAE			3	UpperAverage.lean UpperCost.lean UpperWindow.lean
+AuxIteration.lean	1021	nearAE			2	ProgressionMain.lean UpperWindow.lean
+AuxIteration.lean	1052	alignAE			1	ProgressionMain.lean
+AuxIteration.lean	1087	cyclicAE			5	ProgressionBias.lean ProgressionMain.lean UpperAverage.lean UpperSlopeAux.lean UpperWindow.lean
+AuxLinearWords.lean	14	windowAB			5	PairedLayoutCover.lean PairedSlopeOrbit.lean StripBlock.lean UpperLayoutBlocks.lean UpperLayoutCopy.lean
+AuxLinearWords.lean	21	linearAB			2	PairedLayoutRows.lean PairedSlopeOrbit.lean
+AuxLinearWords.lean	32	BandAB			9	MiddleDirect.lean PairedLayoutBands.lean PairedLayoutBound.lean PairedLayoutCover.lean PairedLayoutFull.lean PairedLayoutGood.lean PairedLayoutIdentity.lean PairedLayoutRows.lean
+AuxLinearWords.lean	42	digitAB			2	PairedLayoutCover.lean PairedLayoutRows.lean
+AuxLinearWords.lean	43	lineAB			1	PairedLayoutRows.lean
+AuxLinearWords.lean	47	productAB			1	PairedLayoutCover.lean
+AuxLinearWords.lean	65	fourAB			9	ManyCorners.lean ManyFour.lean PairedCell.lean PairedLayoutIdentity.lean PairedLayoutRows.lean ParticleCopies.lean ProgressionFixed.lean ProgressionOuter.lean
+AuxLinearWords.lean	129	liftAB			1	BucketGroup.lean
+AuxLinearWords.lean	173	stepAB			1	PairedFirst.lean
+AuxLinearWords.lean	175	classAB			1	PairedFirst.lean
+AuxLinearWords.lean	222	fejAB			7	BucketClose.lean BucketKernel.lean BucketLift.lean Particle.lean ProgressionEdge.lean ProgressionTail.lean UpperWave.lean
+AuxLinearWords.lean	224	fej_posAB			2	BucketLift.lean UpperWave.lean
+AuxLinearWords.lean	490	dirichletAB			1	UpperSlopeSelect.lean
+AuxLinearWords.lean	534	locAB			1	PairedCell.lean
+AuxLinearWords.lean	536	loc_divAB			1	PairedCell.lean
+AuxLinearWords.lean	600	factorAB			2	PairedCell.lean PairedSecond.lean
+AuxLinearWords.lean	603	factor_capAB			1	PairedSecond.lean
+AuxLinearWords.lean	890	freezeAB			2	BucketFreeze.lean PairedFreeze.lean
+AuxLinearWords.lean	892	freeze_capAB			1	PairedFreeze.lean
+AuxLinearWords.lean	898	freeze_errorAB			2	BucketFreeze.lean PairedFreeze.lean
+AuxLinearWords.lean	957	inputAB			1	MiddleDirect.lean
+AuxLinearWords.lean	1011	ray_moveAB			2	BucketClose.lean BucketKernel.lean
+AuxLinearWords.lean	1151	SetupAB.move		AMBIG	7	ManyCorners.lean ManyFour.lean ParticleCopies.lean ParticleLift.lean PermAverage.lean PermGroups.lean ProgressionPaired.lean
+AuxMiddle.lean	12	high		AMBIG	39	BucketDrift.lean FiniteBound.lean GuardScales.lean Joined.lean LowComplete.lean LowExterior.lean LowTokens.lean ManyRetain.lean
+AuxMiddle.lean	15	high_iff			1	WeylMasked.lean
+AuxMiddle.lean	50	separated		AMBIG	5	PermDense.lean PermReserve.lean StripPower.lean UpperSlopeFamily.lean WeylRecurrence.lean
+AuxMiddle.lean	88	slope		AMBIG	31	IntegralPotential.lean Joined.lean PairedLayoutGood.lean PairedSlopeLaws.lean PairedSlopeOffset.lean PairedSlopeOrbit.lean PairedSlopeScale.lean PairedSlopeSquare.lean
+AuxMiddle.lean	91	shifts			15	CubeAxes.lean Elimination.lean Floors.lean IntegralShift.lean Interval.lean ManyDirections.lean ManyPathDetect.lean ManyRegion.lean
+AuxMiddle.lean	105	perturb		AMBIG	4	ManyAngles.lean ManyModes.lean ManyPerturb.lean ManyStrip.lean
+AuxMiddle.lean	119	cutoff		AMBIG	12	Exterior.lean FloorRow.lean Floors.lean IntegralCharacter.lean IntegralCover.lean IntegralProducts.lean Levels.lean ManyCorrelation.lean
+AuxMiddle.lean	122	linear		AMBIG	33	Contour.lean Energy.lean IntegralCircle.lean IntegralFunctional.lean IntegralPotential.lean Joined.lean JointHeight.lean ManyCombined.lean
+AuxMiddle.lean	138	packet		AMBIG	15	CarryContraction.lean CarryFar.lean CarryWord.lean Joined.lean ManyDefect.lean ManyPacket.lean ManyTransfer.lean MiddleEnergy.lean
+AuxMiddle.lean	170	budget		AMBIG	9	Dual.lean Elimination.lean ManyBudgets.lean MiddleDirect.lean PairedLayoutFinal.lean ParticleCubic.lean ParticleTotal.lean ProgressionPower.lean
+AuxMiddle.lean	301	Room		AMBIG	23	Bands.lean BridgeConclusion.lean BridgeIdentity.lean Compatibility.lean Diagonal.lean FiniteBound.lean FrequencySum.lean IntegralJoint.lean
+AuxMiddle.lean	312	dyadic	DYA		4	LowSieve.lean StripSlopeGap.lean UpperSlopeDelta.lean UpperSlopePowers.lean
+AuxMiddle.lean	330	Room.lower			33	Costs.lean Joined.lean JointHeight.lean LowComplete.lean ManyBudgets.lean ManyLinear.lean ManyStripGap.lean ManyStripScale.lean
+AuxMiddle.lean	377	Room.upper		AMBIG	44	IntegralPotential.lean Joined.lean ManyConclusion.lean ManyCover.lean ManyEndpoint.lean ManyLocalized.lean ManyStripGap.lean ManyStripRates.lean
+AuxMiddle.lean	400	Room.square		AMBIG	32	BucketReduction.lean BucketRow.lean BucketSquare.lean BucketToll.lean Costs.lean Energy.lean IntegralBound.lean IntegralConclusion.lean
+AuxMiddle.lean	420	slack			1	IntegralBound.lean
+AuxMiddle.lean	456	Mode		AMBIG	3	PairedSlopeCancel.lean PairedSlopeSquare.lean PairedSlopeTests.lean
+AuxMiddle.lean	463	width		AMBIG	63	Assembly.lean BlockPairs.lean BlockSeries.lean BridgeIdentity.lean BridgeWeights.lean CarryBoxes.lean CarryChildren.lean CarryGap.lean
+AuxMiddle.lean	474	count		AMBIG	43	Assembly.lean BlockSeries.lean BridgeNormalize.lean BucketToll.lean Compatibility.lean Completion.lean Elimination.lean Exterior.lean
+AuxMiddle.lean	486	supported			1	Floors.lean
+AuxMiddle.lean	490	Scale		AMBIG	30	Joined.lean ManyBudgets.lean ManyStripPlan.lean ManyStripScale.lean ManyStripValid.lean PairedChoice.lean PairedLayoutBands.lean PairedLayoutChoice.lean
+AuxMiddle.lean	497	bounds			14	BucketKernel.lean Contour.lean CubeAxes.lean IntegralBound.lean IntegralMatrix.lean JointHeight.lean ManyStripValid.lean PermFar.lean
+AuxMiddle.lean	502	Scale.costs			11	Binary.lean CarryDiff.lean Contour.lean Costs.lean ManyCorners.lean ManyPartition.lean PermSparse.lean PermTokens.lean
+AuxMiddle.lean	684	split_sum			1	Pinning.lean
+AuxMiddle.lean	693	triple		AMBIG	5	CarryGap.lean CarryTriple.lean FloorRow.lean GroupRows.lean Pinning.lean
+AuxMiddle.lean	732	combined		AMBIG	3	Assembly.lean IntegralEntropy.lean TokenKernel.lean
+AuxMiddle.lean	834	core		AMBIG	10	BridgeIdentity.lean BridgeWeights.lean Compatibility.lean Completion.lean Diagonal.lean Joint.lean PermFar.lean PermMany.lean
+AuxMiddle.lean	836	block		AMBIG	31	BucketFreeze.lean BucketGrid.lean BucketLift.lean CarryWord.lean Exterior.lean IntegralEntropy.lean IntegralRound.lean IntegralSparse.lean
+AuxMiddle.lean	844	words			15	BridgeInput.lean Completion.lean IntegralJoint.lean LowShift.lean ManyCover.lean ManyDiscard.lean MiddleWord.lean PermActual.lean
+AuxMiddle.lean	861	decomposition			2	Contour.lean Dual.lean
+AuxMiddle.lean	886	correction		AMBIG	1	WeylLarge.lean
+AuxMiddle.lean	887	discrete			2	CarryJump.lean UpperSlopeAux.lean
+AuxMiddle.lean	942	vertical		AMBIG	4	PairedLayoutBound.lean PairedLayoutIdentity.lean PairedLayoutScale.lean PairedSlopeFamily.lean
+AuxMiddle.lean	972	horizontal			2	PairedSlopeCancel.lean PairedSlopeFamily.lean
+AuxMiddle.lean	994	Test		AMBIG	2	IntegralFunctional.lean IntegralJoint.lean
+AuxMiddle.lean	1052	twisted			1	CarryMean.lean
+AuxMiddle.lean	1122	interval		AMBIG	30	BucketDrift.lean BucketGrid.lean CubeAxes.lean Exterior.lean FloorRow.lean Floors.lean Interval.lean Joined.lean
+AuxMiddle.lean	1139	retained		AMBIG	22	Binary.lean Completion.lean Exterior.lean Joined.lean ManyRetain.lean ManySingle.lean ManyX.lean PairedLayoutBound.lean
+AuxMiddle.lean	1180	offset		AMBIG	27	Decode.lean Floors.lean ManyParticle.lean ManyPath.lean ManyPathDetect.lean ManyPathLaw.lean MiddleUniform.lean PairedLayoutGood.lean
+AuxNice3.lean	18	lowDigits			9	BridgeWeights.lean IntegralJoint.lean Joint.lean LowBag.lean LowMix.lean LowShift.lean LowStart.lean PermSplice.lean
+AuxNice3.lean	22	word		AMBIG	40	BridgeConclusion.lean BridgeIdentity.lean BridgeWeights.lean BucketExact.lean CarryContraction.lean CarryFar.lean CarryWord.lean Completion.lean
+AuxNice3.lean	25	Pandigital			2	Joint.lean RAMBound.lean
+AuxNice3.lean	32	Nice			3	Consequences.lean Joint.lean Levels.lean
+AuxNice3.lean	43	Admissible		AMBIG	4	UpperAverage.lean UpperCost.lean UpperFees.lean UpperSlopeReady.lean
+AuxNice3.lean	46	powTwoFamily	FAM		72	AssembleCut.lean Assembly.lean Bands.lean BlockPairs.lean BlockSeries.lean BridgeConclusion.lean BridgeIdentity.lean BridgeInput.lean
+AuxNice3.lean	51	rootLen			51	AssembleCut.lean Bands.lean Consequences.lean Estimate.lean GuardScales.lean Joined.lean Joint.lean LowComplete.lean
+AuxNice3.lean	64	DigitSumOK			1	WeylSieve.lean
+AuxNice3.lean	107	scaled		AMBIG	5	CubeAxes.lean PairedSlopeCancel.lean PairedSlopeScale.lean ProgressionLaw.lean StripSlopeGap.lean
+AuxNice3.lean	145	rate		AMBIG	21	Contour.lean GuardScales.lean IntegralConclusion.lean IntegralEntropy.lean IntegralProducts.lean Joined.lean ManyCover.lean ManyRate.lean
+AuxNice3.lean	203	factorization			2	PairedLayoutIdentity.lean PermSplice.lean
+AuxNice3.lean	208	good		AMBIG	20	BucketColumn.lean BucketReduction.lean BucketSquare.lean BucketToll.lean BucketTotal.lean Energy.lean LowHeadInit.lean LowInit.lean
+AuxNice3.lean	211	mask			14	AllRows.lean CarryCell.lean Contour.lean IntegralCharacter.lean IntegralConclusion.lean IntegralFunctional.lean IntegralProducts.lean MiddleFar.lean
+AuxNice3.lean	230	count_eq			1	LowTokens.lean
+AuxNice3.lean	238	centered		AMBIG	14	LowMix.lean ManyPath.lean ManyPathDetect.lean ManyPathLaw.lean ManyPhaseBox.lean ManyRoute.lean PairedCell.lean PairedSecond.lean
+AuxNice3.lean	286	transfer		AMBIG	10	CarryRows.lean Completion.lean LowExterior.lean LowHeadInit.lean LowInit.lean LowTransfer.lean ParticleAggregate.lean ParticleTotal.lean
+AuxNice3.lean	356	lengths			5	Bands.lean Exterior.lean ManyPaired.lean PermBands.lean PermReplace.lean
+AuxNice3.lean	402	high		AMBIG	39	BucketDrift.lean FiniteBound.lean GuardScales.lean Joined.lean LowComplete.lean LowExterior.lean LowTokens.lean ManyRetain.lean
+AuxNice3.lean	405	rest		AMBIG	4	Completion.lean PairedNumbers.lean PairedRates.lean PermMass.lean
+AuxNice3.lean	414	unused			3	Exterior.lean PermAverage.lean PermDense.lean
+AuxNice3.lean	471	test		AMBIG	28	CarryCell.lean Contour.lean GridGram.lean IntegralJoint.lean Joined.lean Joint.lean ManyDirections.lean ManyEndpoint.lean
+AuxNice3.lean	613	fill			1	LowBag.lean
+AuxNice3.lean	690	projected		AMBIG	11	Exterior.lean FiniteBound.lean IntegralConclusion.lean IntegralJoint.lean IntegralProducts.lean Joint.lean OneRemaining.lean PermExterior.lean
+AuxNice3.lean	753	initial			8	CarryDegree.lean Depth.lean Elimination.lean ManyCover.lean ManyScalar.lean Pivot.lean Removal.lean UpperAverage.lean
+AuxNice3.lean	1249	ExteriorData.lower			33	Costs.lean Joined.lean JointHeight.lean LowComplete.lean ManyBudgets.lean ManyLinear.lean ManyStripGap.lean ManyStripScale.lean
+AuxNice3.lean	1370	dyadic_split	DYA		1	LowStart.lean
+AuxNice3.lean	1404	regular			1	LowStart.lean
+AuxNice3.lean	1407	dyadic_three	POW,DYA		1	UpperSlopeDelta.lean
+AuxNice3.lean	1417	units_separate	POW		1	LowStart.lean
+AuxNice3.lean	1440	square_lift			1	LowStart.lean
+AuxNice3.lean	1448	cube_lift			1	LowStart.lean
+AuxNice3.lean	1457	regular_lift			1	LowStart.lean
+AuxNice3.lean	1527	failures			3	LowInit.lean LowStart.lean UpperFees.lean
+AuxNice3.lean	1537	count_three			1	LowStart.lean
+AuxNice3.lean	1555	step_cost	POW		1	LowStart.lean
+AuxNice3.lean	1567	regular_cost	POW		1	LowStart.lean
+AuxNice3.lean	1605	failures_sum			1	LowStart.lean
+AuxNice3.lean	1613	block_bound			1	LowStart.lean
+AuxNice3.lean	1629	bottom		AMBIG	11	LowStart.lean ManyStripScale.lean PairedLayoutCover.lean PairedLayoutScale.lean PairedLayoutValid.lean ProgressionPower.lean Strips.lean UpperLayoutBlocks.lean
+AuxNice3.lean	1633	bottom_length			1	LowStart.lean
+AuxNice3.lean	1638	bottom_perm			1	LowStart.lean
+AuxNice3.lean	1657	digit_shift			1	WeylVariation.lean
+AuxNice3.lean	1664	bottom_shift			1	LowStart.lean
+AuxNice3.lean	1723	failures_columns			1	LowStart.lean
+AuxNice3.lean	1760	failures_mono			1	LowStart.lean
+AuxNice3.lean	1944	pass		AMBIG	2	Exterior.lean LowBag.lean
+AuxNice3.lean	1946	signError		AMBIG	1	LowBag.lean
+AuxNice3.lean	1950	sign_identity		AMBIG	3	LowBag.lean LowTokens.lean LowTransfer.lean
+AuxNice3.lean	2037	normalized_transfer		AMBIG	1	LowBag.lean
+AuxNice3.lean	2053	descent			1	Pivot.lean
+AuxNice3.lean	2077	phase		AMBIG	28	CarryScale.lean CarryStep.lean CarryTwist.lean IntegralShift.lean JointHeight.lean ManyCubic.lean ManyParticle.lean ManyPhase.lean
+AuxNice3.lean	2078	slope		AMBIG	31	IntegralPotential.lean Joined.lean PairedLayoutGood.lean PairedSlopeLaws.lean PairedSlopeOffset.lean PairedSlopeOrbit.lean PairedSlopeScale.lean PairedSlopeSquare.lean
+AuxNice3.lean	2125	spaced_count			1	WeylRecurrence.lean
+AuxNice3.lean	2318	Position.power			13	Bands.lean Dual.lean IntegralEntropy.lean LowStart.lean ManyExceptional.lean ManyHeight.lean ManyWeyl.lean PairedLayoutBands.lean
+AuxNice3.lean	2319	Position.read		AMBIG	7	Completion.lean Consequences.lean Joined.lean StripLayoutBands.lean UpperLayoutBlocks.lean UpperLayoutCopy.lean UpperLayoutFour.lean
+AuxNice3.lean	2418	headOK			1	LowHeadInit.lean
+AuxNice3.lean	2421	head_start			1	LowHeadInit.lean
+AuxNice3.lean	2600	short_mod			2	LowShift.lean LowStart.lean
+AuxNice3.lean	2692	rootZ			2	TierInverse.lean WeylSieve.lean
+AuxNice3.lean	2717	root_period			1	WeylSieve.lean
+AuxNice3.lean	2746	root_orthogonal			2	TierInverse.lean WeylSieve.lean
+AuxNice3.lean	2776	lattice		AMBIG	6	FloorRow.lean GroupRows.lean LowBag.lean LowMix.lean LowShift.lean Row.lean
+AuxNice3.lean	2777	wave		AMBIG	23	BridgeWeights.lean CarryMean.lean CarryParseval.lean CarryTriple.lean CarryTwist.lean FrequencySum.lean GridGram.lean InnerMass.lean
+AuxNice3.lean	2780	energy		AMBIG	6	Dual.lean IntegralBound.lean IntegralExtract.lean UpperLayoutBudget.lean UpperSlopeComplete.lean UpperSlopeEnergy.lean
+AuxNice3.lean	2836	coeff		AMBIG	15	Completion.lean FiniteBound.lean FloorRow.lean Floors.lean IntegralConclusion.lean IntegralJoint.lean IntegralProducts.lean Joint.lean
+AuxNice3.lean	2912	move		AMBIG	7	ManyCorners.lean ManyFour.lean ParticleCopies.lean ParticleLift.lean PermAverage.lean PermGroups.lean ProgressionPaired.lean
+AuxNice3.lean	2957	residue		AMBIG	7	LowMix.lean LowShift.lean LowSieve.lean LowTransfer.lean PermSparse.lean ProgressionBias.lean ProgressionTail.lean
+AuxNice3.lean	2958	fiberZero			1	LowMix.lean
+AuxNice3.lean	3034	offsets		AMBIG	4	PairedLayoutBound.lean PairedLayoutInput.lean PairedSlopeArc.lean PairedSlopeFamily.lean
+AuxNice3.lean	3035	actualLine			1	LowMix.lean
+AuxNice3.lean	3054	mean_unit		AMBIG	1	PermMasks.lean
+AuxNice3.lean	3134	hits			6	ManyHits.lean ManyLeading.lean UpperSlopeDetect.lean UpperSlopePairs.lean WeylHeight.lean WeylRecurrence.lean
+AuxNice3.lean	3421	divisorsOf			1	LowMix.lean
+AuxNice3.lean	3633	excess			1	Completion.lean
+AuxNice3.lean	3767	rectangle		AMBIG	2	UpperSlopeAux.lean UpperSlopeReady.lean
+AuxNice3.lean	3997	kernel		AMBIG	11	Batch.lean BridgeConclusion.lean BridgeWeights.lean BucketClose.lean BucketKernel.lean Diagonal.lean Joint.lean Particle.lean
+AuxNice3.lean	4093	smooth		AMBIG	3	IntegralApprox.lean IntegralDetector.lean ParticleTotal.lean
+AuxNice3.lean	4221	edge		AMBIG	14	CarryApprox.lean CarryBoundary.lean ManyDiscard.lean ManyPartition.lean ManyStripEdges.lean ManyStripValid.lean MiddleDirect.lean ParticleCubic.lean
+AuxNice3.lean	4224	padded			1	Elimination.lean
+AuxNice3.lean	4269	real_blocks			5	BucketGrid.lean LowBag.lean LowMix.lean LowTransfer.lean PairedCell.lean
+AuxNice3.lean	4275	edge_count		AMBIG	1	ManyDiscard.lean
+AuxNice3.lean	4474	low_pair_bound			1	LowMix.lean
+AuxNice3.lean	4492	paired		AMBIG	37	Audit.lean CarryMixed.lean Levels.lean LowBag.lean LowMix.lean LowShift.lean LowStart.lean LowTransfer.lean
+AuxNice3.lean	4494	low_reduce			2	LowBag.lean LowMix.lean
+AuxNice3.lean	4503	low_cat			2	LowBag.lean LowShift.lean
+AuxNice3.lean	4512	pair_len			3	LowBag.lean LowExterior.lean LowTransfer.lean
+AuxNice3.lean	4522	pass_perm		AMBIG	1	LowBag.lean
+AuxNice3.lean	4579	highPart			1	LowMix.lean
+AuxNice3.lean	4581	fiber_sum			1	LowMix.lean
+AuxNice3.lean	4615	pass_bounds		AMBIG	1	LowBag.lean
+AuxNice3.lean	4657	lowWord			6	LowExterior.lean LowInit.lean LowMix.lean LowShift.lean LowStart.lean LowTransfer.lean
+AuxNice3.lean	4658	lowKeep			2	LowMix.lean LowTransfer.lean
+AuxNice3.lean	4660	lowFree			2	LowMix.lean LowTransfer.lean
+AuxNice3.lean	4667	low_layout			1	LowTransfer.lean
+AuxNice3.lean	4733	mixCost			1	LowMix.lean
+AuxNice3.lean	4895	absorb_signs			1	LowMix.lean
+AuxNice3.lean	4904	rate_step	POW		1	LowMix.lean
+AuxNice3.lean	4932	block_divisors			1	LowMix.lean
+AuxNice3.lean	4938	block_step	POW	AMBIG	1	LowTransfer.lean
+AuxNice3.lean	5204	moving			2	ManyLinear.lean ProgressionLocal.lean
+AuxNice3.lean	6361	combine		AMBIG	3	Completion.lean UpperSlopeEnergy.lean UpperSlopeIntegrate.lean
+AuxNice3.lean	6713	Sieve			2	Consequences.lean LowSieve.lean
+AuxNice3.lean	6729	upper		AMBIG	44	IntegralPotential.lean Joined.lean ManyConclusion.lean ManyCover.lean ManyEndpoint.lean ManyLocalized.lean ManyStripGap.lean ManyStripRates.lean
+AuxNice3.lean	6734	ratio		AMBIG	6	CarryJump.lean CarryMean.lean CarryStep.lean Contour.lean Exterior.lean PermScale.lean
+AuxNice3.lean	6735	labels		AMBIG	16	Completion.lean Contour.lean Exterior.lean IntegralBound.lean IntegralFunctional.lean IntegralShift.lean Joined.lean Levels.lean
+AuxNice3.lean	6737	local_step		AMBIG	1	ManyRegion.lean
+AuxNice3.lean	6810	Scale	POW,DYA	AMBIG	30	Joined.lean ManyBudgets.lean ManyStripPlan.lean ManyStripScale.lean ManyStripValid.lean PairedChoice.lean PairedLayoutBands.lean PairedLayoutChoice.lean
+AuxNice3.lean	6818	ratio_step		AMBIG	3	Exterior.lean LowBag.lean LowTransfer.lean
+AuxNice3.lean	6955	turnZ			48	BridgeNormalize.lean BridgeWeights.lean BucketClose.lean BucketFour.lean BucketKernel.lean Joined.lean ManyCubic.lean ManyFreeze.lean
+AuxNice3.lean	6958	turn_norm			18	BucketFour.lean BucketKernel.lean BucketReduction.lean BucketToll.lean Joined.lean ManyInverse.lean ManyPhaseBox.lean PairedFreeze.lean
+AuxNice3.lean	6960	turn_add			13	BucketFour.lean ManyFreeze.lean PairedCell.lean ParticleExpand.lean ParticleMass.lean ParticleMean.lean ProgressionTail.lean UpperSlopeArc.lean
+AuxNice3.lean	6963	turn_int			6	ManyFreeze.lean ProgressionTail.lean UpperSlopeArc.lean UpperSlopeSelect.lean WeylLarge.lean WeylQuadratic.lean
+AuxNice3.lean	7003	twist		AMBIG	6	CarryGap.lean CarryMean.lean CarryTriple.lean CarryTwist.lean Joined.lean WeylLarge.lean
+AuxNice3.lean	7005	twist_identity		AMBIG	2	UpperSlopeSelect.lean WeylMasked.lean
+AuxNice3.lean	7370	turn_neg			9	BridgeWeights.lean CutTransform.lean InnerMass.lean PairedCell.lean ParticleMode.lean ProgressionMode.lean UpperSlopeArc.lean UpperWave.lean
+AuxNice3.lean	7407	turn_lip			3	ManyFreeze.lean UpperSlopeArc.lean WeylQuadratic.lean
+AuxNice3.lean	7423	freq		AMBIG	29	BlockPairs.lean BridgeWeights.lean ClearDyadic.lean Compatibility.lean Completion.lean Decode.lean Diagonal.lean FrequencySum.lean
+AuxNice3.lean	7791	Strip			18	Joined.lean ManyStripEdges.lean ManyStripRates.lean ManyStripTotal.lean ManyStripValid.lean StripApprox.lean StripBlock.lean StripCost.lean
+AuxNice3.lean	7813	variation		AMBIG	5	PermTokens.lean StripFreeze.lean WeylLarge.lean WeylShift.lean WeylVariation.lean
+AuxNice3.lean	7873	cancel		AMBIG	25	CarryDegree.lean CarryDiff.lean CarryJump.lean CarryMean.lean CarryParseval.lean CarryPhase.lean CarryRigid.lean CarryStep.lean
+AuxNice3.lean	7912	block		AMBIG	31	BucketFreeze.lean BucketGrid.lean BucketLift.lean CarryWord.lean Exterior.lean IntegralEntropy.lean IntegralRound.lean IntegralSparse.lean
+AuxNice3.lean	7937	cyclic			4	CarryDegree.lean CarryMean.lean CarryRigid.lean ProgressionTail.lean
+AuxNice3.lean	7948	block_bound			1	LowStart.lean
+AuxNice3.lean	7962	corr		AMBIG	6	IntegralBound.lean PairedCell.lean PairedFirst.lean PairedSecond.lean Shift.lean WeylHeight.lean
+AuxNice3.lean	7965	corr_eq		AMBIG	1	PairedSecond.lean
+AuxNice3.lean	8125	mesh		AMBIG	5	CarryApprox.lean CarryBoundary.lean CarryGrid.lean CarryUniform.lean ProgressionStep.lean
+AuxNice3.lean	8183	line_unit		AMBIG	1	ProgressionOuter.lean
+AuxNice3.lean	8214	lifted		AMBIG	5	BucketGroup.lean BucketRow.lean ManyFour.lean ParticleActual.lean ParticleLift.lean
+AuxNice3.lean	8250	envelope		AMBIG	10	AllRows.lean Costs.lean GroupRows.lean ManyDirections.lean ManyElim.lean ManyEndpoint.lean ManyGroup.lean ManyPhase.lean
+AuxNice3.lean	8311	ends		AMBIG	11	CutTransform.lean LowCoeff.lean LowTokens.lean ManyHeight.lean ProgressionMass.lean ProgressionRate.lean ProgressionRow.lean Strips.lean
+AuxNice3.lean	8312	peak		AMBIG	2	UpperMass.lean UpperSlopeArc.lean
+AuxNice3.lean	8467	anchor		AMBIG	4	UpperBand.lean UpperFit.lean UpperLayoutCopy.lean UpperTaylor.lean
+AuxNice3.lean	8920	strip		AMBIG	32	Joined.lean ManyModes.lean ManyStrip.lean ManyStripEdges.lean ManyStripGap.lean ManyStripParticle.lean ManyStripPick.lean ManyStripPlan.lean
+AuxNice3.lean	8923	Regular		AMBIG	6	PairedLayoutGood.lean PairedSlopeFamily.lean PairedSlopeLaws.lean UpperSlopeAux.lean UpperSlopeFamily.lean UpperSlopePair.lean
+AuxNice3.lean	8945	loss		AMBIG	27	CarryBoxes.lean CarryChildren.lean CarryGap.lean CarryRigid.lean CarryTriple.lean Costs.lean GridRestore.lean Joined.lean
+AuxNice3.lean	8948	point		AMBIG	17	Floors.lean IntegralFunctional.lean ManyCut.lean ManyLinear.lean ManyPartition.lean PermDense.lean ProgressionLocal.lean ProgressionPaired.lean
+AuxNice3.lean	8950	kept			1	ProgressionOuter.lean
+AuxNice3.lean	8951	free			5	Exterior.lean LowTransfer.lean PermAverage.lean PermDense.lean PermSparse.lean
+AuxNice3.lean	8977	samples		AMBIG	2	ProgressionLaw.lean ProgressionStage.lean
+AuxNice3.lean	8981	extend		AMBIG	7	Joined.lean ManyHeight.lean MiddleWord.lean PairedLayoutF.lean PairedLayoutWeighted.lean PermReplace.lean StripRegion.lean
+AuxNice3.lean	9052	cell		AMBIG	23	BucketColumn.lean BucketRow.lean CarryBoundary.lean CarryCell.lean PairedLayoutScale.lean PairedLayoutWeighted.lean ParticleLift.lean RAMBound.lean
+AuxNice3.lean	9165	sampled			2	ManyDirections.lean ManyLinear.lean
+AuxNice3.lean	9302	Plan		AMBIG	4	Joined.lean ManyStripLength.lean ManyStripPick.lean ManyStripPlan.lean
+AuxNice3.lean	9342	powers			10	Bands.lean IntegralExtract.lean ManyStripParticle.lean ManyTail.lean PairedSlopeTests.lean ProgressionEdge.lean Strips.lean UpperLayoutCanonical.lean
+AuxNice3.lean	9344	sample		AMBIG	23	BridgeConclusion.lean BridgeIdentity.lean BridgeNormalize.lean IntegralJoint.lean Joined.lean ManyRegion.lean ManyRetain.lean MiddleWord.lean
+AuxNice3.lean	9367	width		AMBIG	63	Assembly.lean BlockPairs.lean BlockSeries.lean BridgeIdentity.lean BridgeWeights.lean CarryBoxes.lean CarryChildren.lean CarryGap.lean
+AuxNice3.lean	9370	mesh		AMBIG	5	CarryApprox.lean CarryBoundary.lean CarryGrid.lean CarryUniform.lean ProgressionStep.lean
+AuxNice3.lean	9393	noise			1	PermCode.lean
+AuxNice3.lean	9509	regular			1	LowStart.lean
+AuxNice3.lean	9739	scale		AMBIG	25	CarryScale.lean CarryTwist.lean Contour.lean Costs.lean CubeAxes.lean IntegralApprox.lean JointHeight.lean LowSieve.lean
+AuxNice3.lean	9740	root		AMBIG	20	Bands.lean Binary.lean CarryParseval.lean IntegralBound.lean Joined.lean Levels.lean LowComplete.lean LowHeadInit.lean
+AuxNice3.lean	9741	point		AMBIG	17	Floors.lean IntegralFunctional.lean ManyCut.lean ManyLinear.lean ManyPartition.lean PermDense.lean ProgressionLocal.lean ProgressionPaired.lean
+AuxNice3.lean	9744	mass		AMBIG	37	BucketMoment.lean CarryGap.lean CarryMean.lean CarryTriple.lean CubeAxes.lean Exterior.lean LowBag.lean LowComplete.lean
+AuxNice3.lean	9866	compare		AMBIG	2	ParticleAggregate.lean ParticleShift.lean
+AuxNice3.lean	9920	weights		AMBIG	18	Binary.lean Exterior.lean FrequencySum.lean IntegralPotential.lean Joined.lean LowTokens.lean MiddleWord.lean PairedLayoutF.lean
+AuxNice3.lean	9925	rounding			3	JointHeight.lean LowHeadInit.lean Strips.lean
+AuxNice3.lean	9933	sample_eq		AMBIG	1	ParticleEdge.lean
+AuxNice3.lean	10124	grid		AMBIG	26	BucketFreeze.lean BucketGrid.lean BucketSquare.lean CarryApprox.lean CarryCell.lean ManyAddresses.lean ManyCorrelation.lean ManyCut.lean
+AuxNice3.lean	10227	depth		AMBIG	31	AssembleCut.lean Elimination.lean GuardScales.lean Joined.lean LowExterior.lean LowHeadInit.lean LowInit.lean LowMix.lean
+AuxNice3.lean	10346	full		AMBIG	26	Binary.lean Dual.lean Elimination.lean Exterior.lean Joined.lean LowExterior.lean LowTransfer.lean ManyHeight.lean
+AuxNice3.lean	10349	cost_nonneg		AMBIG	1	UpperDerivative.lean
+AuxNice3.lean	10417	window		AMBIG	28	ManyAddresses.lean ManyFour.lean ManyInverse.lean ManyLocalized.lean ManyPerturb.lean MiddleBand.lean MiddleDirect.lean MiddleEnergy.lean
+AuxNice3.lean	10575	LegalBand			2	LowComplete.lean LowHeadInit.lean
+AuxNice3.lean	10599	volume			1	LowHeadInit.lean
+AuxNice3.lean	10797	leading_transfer	POW		1	LowHeadInit.lean
+AuxNice3.lean	11532	root		AMBIG	20	Bands.lean Binary.lean CarryParseval.lean IntegralBound.lean Joined.lean Levels.lean LowComplete.lean LowHeadInit.lean
+AuxNice3.lean	11533	pair		AMBIG	31	BucketFour.lean BucketLift.lean BucketRow.lean Compatibility.lean Elimination.lean Exterior.lean FrequencySum.lean IntegralApprox.lean
+AuxNice3.lean	11535	heads		AMBIG	4	LowComplete.lean LowExterior.lean LowHeadInit.lean LowShift.lean
+AuxNice3.lean	11536	indices		AMBIG	9	CubeAxes.lean Floors.lean LowComplete.lean LowHeadInit.lean UpperLayoutBlocks.lean UpperLayoutChoice.lean UpperLayoutFour.lean UpperLayoutScale.lean
+AuxNice3.lean	11537	stages		AMBIG	5	ManyLinear.lean ProgressionPoint.lean ProgressionStage.lean ProgressionWindow.lean UpperWindow.lean
+AuxNice3.lean	11868	sieve			14	IntegralJoint.lean Joint.lean Levels.lean LowComplete.lean LowExterior.lean LowShift.lean LowSieve.lean ManyRoots.lean
+AuxNice3.lean	11936	residual		AMBIG	9	Compatibility.lean Dual.lean Energy.lean FrequencySum.lean IntegralDetector.lean PermCollision.lean PermSparse.lean PermTokens.lean
+AuxNice3.lean	11940	room	POW	AMBIG	35	BucketColumn.lean BucketReduction.lean BucketSquare.lean BucketToll.lean BucketTotal.lean BucketTranslate.lean Exterior.lean FiniteBound.lean
+AuxNice3.lean	12204	block_size	POW	AMBIG	2	IntegralCover.lean IntegralEntropy.lean
+AuxNice3.lean	12214	fitsPowers			1	LowComplete.lean
+AuxNice3.lean	12240	CompleteBand			2	LowComplete.lean LowHeadInit.lean
+AuxNice3.lean	12280	population	POW	AMBIG	2	PermAverage.lean PermTokens.lean
+AuxNice3.lean	12289	root_cap	POW		1	LowHeadInit.lean
+AuxNice3.lean	12359	card_pos			26	CarryChildren.lean Dual.lean Energy.lean IntegralApprox.lean IntegralCompress.lean IntegralCover.lean IntegralEntropy.lean IntegralJoint.lean
+AuxNice3.lean	12449	build_band	POW		1	LowComplete.lean
+AuxNice3.lean	12532	head_start			1	LowHeadInit.lean
+AuxNice3.lean	12632	slots		AMBIG	13	LowHeadInit.lean PermAverage.lean PermCollision.lean PermExterior.lean PermFar.lean PermInside.lean PermMany.lean PermMasks.lean
+AuxNice3.lean	12635	slot_layout			1	LowHeadInit.lean
+AuxNice3.lean	12814	spanUnits			1	LowHeadInit.lean
+AuxNice3.lean	12815	spanRoots			1	LowHeadInit.lean
+AuxNice3.lean	12862	span_bounds	POW		1	LowHeadInit.lean
+AuxNice3.lean	13001	ready	POW	AMBIG	4	Joined.lean LowHeadInit.lean ManyPathLaw.lean ManyRoute.lean
+AuxSelection.lean	17	piecesAI			6	Joined.lean PairedLayoutChoice.lean PairedLayoutCover.lean UpperLayoutBlocks.lean UpperLayoutScale.lean UpperLayoutValid.lean
+AuxSelection.lean	18	lenAI			8	Joined.lean MiddleSelected.lean PairedLayoutChoice.lean PairedLayoutCover.lean UpperLayoutBlocks.lean UpperLayoutChoice.lean UpperLayoutScale.lean UpperLayoutValid.lean
+AuxSelection.lean	19	pieceAI			3	Joined.lean UpperLayoutScale.lean UpperLayoutValid.lean
+AuxSelection.lean	38	insideAI			5	Joined.lean MiddleSelected.lean PairedLayoutChoice.lean UpperLayoutChoice.lean UpperLayoutPacket.lean
+AuxSelection.lean	59	splitAI			2	Joined.lean UpperLayoutBlocks.lean
+AuxSelection.lean	77	chooseAI			3	Joined.lean PairedLayoutChoice.lean UpperLayoutChoice.lean
+AuxSelection.lean	106	WeightsAI			15	Joined.lean MiddleEstimate.lean MiddleSelected.lean MiddleWord.lean PairedLayoutCover.lean PairedLayoutWeighted.lean StripLayoutBands.lean StripPieces.lean
+AuxSelection.lean	111	sliceAI			6	MiddleSelected.lean PairedLayoutCover.lean PairedLayoutPacket.lean StripLayoutBands.lean UpperLayoutBlocks.lean UpperLayoutPacket.lean
+AuxSelection.lean	112	placeAI			1	PairedLayoutCover.lean
+AuxSelection.lean	113	bandAI			1	PairedLayoutCover.lean
+AuxSelection.lean	132	rawAI			10	Joined.lean MiddleWord.lean PairedLayoutCover.lean PairedLayoutF.lean PairedLayoutWeighted.lean StripLayoutBands.lean StripPieces.lean StripRegion.lean
+AuxSelection.lean	135	evalAI			3	PairedLayoutCover.lean StripLayoutBands.lean UpperLayoutBlocks.lean
+AuxSelection.lean	148	bands_eqAI			1	PairedLayoutCover.lean
+AuxSelection.lean	178	LayoutAI			2	MiddleBudget.lean MiddleSelected.lean
+AuxSelection.lean	183	loAI			2	MiddleEstimate.lean MiddleSelected.lean
+AuxSelection.lean	184	cubeAI			1	MiddleSelected.lean
+AuxSelection.lean	185	indicesAI			1	MiddleSelected.lean
+AuxSelection.lean	190	lengthsAI			1	MiddleSelected.lean
+AuxSelection.lean	209	centralAI			2	MiddleEstimate.lean MiddleSelected.lean
+AuxSelection.lean	212	selectAI			1	MiddleSelected.lean
+AuxSelection.lean	254	pairAI			1	MiddleSelected.lean
+AuxSelection.lean	266	othersAI			1	MiddleSelected.lean
+AuxSelection.lean	277	targetAI			1	MiddleSelected.lean
+AuxSelection.lean	295	widthAI			1	MiddleDirect.lean
+AuxSelection.lean	327	neighborsAI			1	MiddleSelected.lean
+AuxSelection.lean	391	gridAI			1	MiddleSelected.lean
+AuxSelection.lean	394	grid_eqAI			1	MiddleSelected.lean
+AuxSelection.lean	398	baseAI	POW		1	MiddleSelected.lean
+AuxSelection.lean	409	scalesAI			1	MiddleSelected.lean
+AuxSelection.lean	452	rawSumAI			2	MiddleEstimate.lean MiddleSelected.lean
+AuxSelection.lean	457	raw_eqAI			1	MiddleSelected.lean
+AuxSelection.lean	533	lossAI			1	MiddleBudget.lean
+AuxSelection.lean	534	divisorAI			2	MiddleBudget.lean MiddleEstimate.lean
+AuxSelection.lean	536	allowanceAI			2	MiddleBudget.lean MiddleEstimate.lean
+AuxSelection.lean	563	budgetAI			1	MiddleBudget.lean
+AuxSelection.lean	630	coreAI			4	MiddleBand.lean MiddleEstimate.lean MiddlePositions.lean MiddleUniform.lean
+AuxSelection.lean	633	movedAI			1	MiddleEstimate.lean
+AuxSelection.lean	842	partAI			3	Joined.lean PairedLayoutWeighted.lean UpperLayoutCanonical.lean
+AuxSelection.lean	845	part_capAI			4	Joined.lean MiddleEstimate.lean PairedLayoutWeighted.lean UpperLayoutCanonical.lean
+AuxSelection.lean	849	part_modAI			1	UpperLayoutCanonical.lean
+AuxSelection.lean	856	part_lowAI			3	Joined.lean PairedLayoutWeighted.lean UpperLayoutCanonical.lean
+AuxSelection.lean	860	part_rawAI			3	Joined.lean PairedLayoutWeighted.lean UpperLayoutCanonical.lean
+AuxSelection.lean	864	part_joinAI			5	Joined.lean PairedLayoutCover.lean PairedLayoutWeighted.lean StripPieces.lean UpperLayoutCanonical.lean
+AuxSelection.lean	868	topAI			4	Joined.lean MiddleEstimate.lean PairedLayoutWeighted.lean UpperLayoutCanonical.lean
+AuxSelection.lean	875	lowAI			3	Joined.lean PairedLayoutWeighted.lean UpperLayoutCanonical.lean
+AuxSelection.lean	880	top_jumpsAI			4	Joined.lean MiddleEstimate.lean PairedLayoutWeighted.lean UpperLayoutCanonical.lean
+AuxSelection.lean	888	roomAI			2	PairedLayoutWeighted.lean UpperLayoutCanonical.lean
+AuxSelection.lean	921	canonicalAI			3	MiddleEstimate.lean MiddleWord.lean UpperLayoutCanonical.lean
+AuxSelection.lean	928	part_endAI			3	PairedLayoutWeighted.lean StripPieces.lean UpperLayoutCanonical.lean
+AuxSelection.lean	935	canonical_eqAI			1	MiddleEstimate.lean
+AuxSelection.lean	976	bounded_mulAI			5	Joined.lean MiddleEstimate.lean PairedLayoutBound.lean PairedLayoutIdentity.lean PairedLayoutWeighted.lean
+AuxShear.lean	638	GroupZ.column		AMBIG	4	BucketColumn.lean BucketMoment.lean BucketToll.lean IntegralSparse.lean
+AuxShear.lean	653	GroupZ.discard	POW	AMBIG	3	ManyDiscard.lean ManyPartition.lean ManyPolynomial.lean
+AuxShiftLaws.lean	138	safeAF			1	ProgressionStep.lean
+AuxShiftLaws.lean	190	RoomAF			1	ProgressionStep.lean
+AuxShiftLaws.lean	214	hitAF			1	ProgressionStep.lean
+AuxShiftLaws.lean	264	straightAF			1	ProgressionStep.lean
+AuxShiftLaws.lean	278	lower_safeAF			1	ProgressionStep.lean
+AuxShiftLaws.lean	339	upper_hitAF			1	ProgressionStep.lean
+AuxShiftLaws.lean	370	alignedAF			3	Progression.lean ProgressionAlign.lean ProgressionWindow.lean
+AuxShiftLaws.lean	389	tagAF			1	Progression.lean
+AuxShiftLaws.lean	392	tag_eqAF			1	Progression.lean
+AuxShiftLaws.lean	398	picksAF			1	ManyPicks.lean
+AuxShiftLaws.lean	444	repAF			2	Progression.lean ProgressionWindow.lean
+AuxShiftLaws.lean	507	readyAF			3	Progression.lean ProgressionMain.lean UpperSlopeAux.lean
+AuxShiftLaws.lean	705	billAF			5	ManyFour.lean ProgressionLocal.lean ProgressionStage.lean ProgressionWindow.lean UpperWindow.lean
+AuxShiftLaws.lean	709	lift_billAF			1	ProgressionLocal.lean
+AuxShiftLaws.lean	796	iterationAF			1	ProgressionLocal.lean
+AuxShiftLaws.lean	846	section13AF			1	UpperWindow.lean
+AuxShiftLaws.lean	887	stageAF			2	ProgressionWindow.lean UpperWindow.lean
+AuxShiftLaws.lean	904	stage_valAF			2	ProgressionWindow.lean UpperWindow.lean
+AuxShiftLaws.lean	908	stage_feeAF			2	ProgressionWindow.lean UpperWindow.lean
+AuxShiftLaws.lean	956	roomAF			1	ProgressionStep.lean
+AuxShiftLaws.lean	976	scale_testAF			1	ProgressionStep.lean
+AuxShiftLaws.lean	1024	slopeAF			17	PairedLayoutIdentity.lean PairedSlopeOrbit.lean ProgressionBias.lean ProgressionFixed.lean ProgressionMain.lean ProgressionMode.lean ProgressionPaired.lean ProgressionPoint.lean
+AuxShiftLaws.lean	1029	embedAF			4	ProgressionMain.lean ProgressionPacket.lean UpperPair.lean UpperWindow.lean
+AuxShiftLaws.lean	1034	near_linkAF			2	ProgressionMain.lean UpperWindow.lean
+AuxShiftLaws.lean	1044	modesAF			2	PairedSlopeLaws.lean StripSlopeGap.lean
+AuxShiftLaws.lean	1048	alternativesAF			8	PairedSlopeLaws.lean Progression.lean ProgressionRow.lean ProgressionStage.lean ProgressionStep.lean ProgressionWindow.lean StripSlopeGap.lean UpperSlopeAux.lean
+AuxShiftLaws.lean	1054	section14AF			2	UpperSlopeAux.lean UpperWindow.lean
+AuxSlopes.lean	259	BaseAG	POW		1	MiddleDirect.lean
+AuxSlopes.lean	279	BaseAG.clear			1	LowComplete.lean
+AuxSlopes.lean	596	SceneAG.mode		AMBIG	10	ManyMoment.lean ManySignal.lean ManySingle.lean ManySmooth.lean ManyWeyl.lean ParticleExpand.lean ParticleMean.lean Separation.lean
+AuxSlopes.lean	607	SceneAG.paired		AMBIG	37	Audit.lean CarryMixed.lean Levels.lean LowBag.lean LowMix.lean LowShift.lean LowStart.lean LowTransfer.lean
+AuxSlopes.lean	623	SceneAG.square		AMBIG	32	BucketReduction.lean BucketRow.lean BucketSquare.lean BucketToll.lean Costs.lean Energy.lean IntegralBound.lean IntegralConclusion.lean
+AuxSlopes.lean	629	SceneAG.cross		AMBIG	4	GramDual.lean PairedSlopeCancel.lean PairedSlopeTests.lean PermAverage.lean
+AuxSlopes.lean	676	SceneAG.lower			33	Costs.lean Joined.lean JointHeight.lean LowComplete.lean ManyBudgets.lean ManyLinear.lean ManyStripGap.lean ManyStripScale.lean
+AuxSlopes.lean	701	SceneAG.upper		AMBIG	44	IntegralPotential.lean Joined.lean ManyConclusion.lean ManyCover.lean ManyEndpoint.lean ManyLocalized.lean ManyStripGap.lean ManyStripRates.lean
+AuxSlopes.lean	736	slotLossAG			1	ProgressionTail.lean
+AuxSlopes.lean	771	prefixAG			1	ProgressionTail.lean
+AuxSlopes.lean	774	prefix_boundAG			1	ProgressionTail.lean
+AuxSlopes.lean	820	jointAG			1	UpperSlopeAux.lean
+AuxSlopes.lean	892	bitAG			2	ProgressionBias.lean ProgressionTail.lean
+AuxSlopes.lean	974	startAG			1	ProgressionBias.lean
+AuxSlopes.lean	976	start_leAG			1	ProgressionBias.lean
+AuxSlopes.lean	980	bit_tailAG			1	ProgressionBias.lean
+AuxSlopes.lean	985	mean_tailAG			1	ProgressionBias.lean
+AuxSlopes.lean	1003	discAG			1	UpperSlopeAux.lean
+AuxSlopes.lean	1041	slope_modAG			1	UpperSlopeAux.lean
+AuxSlopes.lean	1053	joint_of_dirAG			1	UpperSlopeAux.lean
+AuxSlopes.lean	1073	SceneAG.disc			3	IntegralPotential.lean UpperAverage.lean UpperWindow.lean
+AuxSlopes.lean	1105	rect_rateAG			1	UpperSlopeAux.lean
+AuxSlopes.lean	1162	padAG			1	UpperSlopeAux.lean
+AuxSlopes.lean	1238	SceneAG.rectangle		AMBIG	2	UpperSlopeAux.lean UpperSlopeReady.lean
+AuxSlopes.lean	1408	weighted_pairAG			1	UpperPair.lean
+AuxSlopes.lean	1422	sepIndexAG			1	UpperPair.lean
+AuxSlopes.lean	1424	sep_arcAG			1	UpperPair.lean
+AuxSlopes.lean	1459	wordAG			6	PairedSlopeOrbit.lean ProgressionPacket.lean StripFixed.lean StripSingle.lean StripTarget.lean UpperTarget.lean
+AuxSlopes.lean	1462	twinsAG			8	PairedLayoutIdentity.lean PairedSlopeOrbit.lean ProgressionFixed.lean ProgressionPacket.lean ProgressionPaired.lean UpperPair.lean UpperTarget.lean UpperWindow.lean
+AuxSlopes.lean	1465	word_shiftAG			1	ProgressionPacket.lean
+AuxSlopes.lean	1484	twin_energyAG			1	UpperPair.lean
+AuxSpatial.lean	649	triangleY			1	PairedCell.lean
+AuxSpatial.lean	784	jumpsY			10	BucketFreeze.lean BucketReduction.lean Joined.lean MiddleDirect.lean MiddleEstimate.lean MiddleSelected.lean PairedFreeze.lean PairedLayoutWeighted.lean
+AuxSpatial.lean	916	extendY			1	StripFreeze.lean
+AuxSpatial.lean	918	countY			1	StripFreeze.lean
+AuxSquare.lean	105	tone		AMBIG	13	CarryParseval.lean FrequencySum.lean ManyCorrelation.lean Particle.lean ParticleMass.lean PermCollision.lean PermDense.lean PermMass.lean
+AuxSquare.lean	107	separated		AMBIG	5	PermDense.lean PermReserve.lean StripPower.lean UpperSlopeFamily.lean WeylRecurrence.lean
+AuxSquare.lean	363	residual		AMBIG	9	Compatibility.lean Dual.lean Energy.lean FrequencySum.lean IntegralDetector.lean PermCollision.lean PermSparse.lean PermTokens.lean
+AuxSquare.lean	461	remove_weight			4	BucketGrid.lean BucketGroup.lean BucketSquare.lean PairedSecond.lean
+AuxSquare.lean	472	corr		AMBIG	6	IntegralBound.lean PairedCell.lean PairedFirst.lean PairedSecond.lean Shift.lean WeylHeight.lean
+AuxSquare.lean	488	fourth		AMBIG	4	CarryInverse.lean CarryParseval.lean PairedFirst.lean PairedFourth.lean
+AuxSquare.lean	541	variation		AMBIG	5	PermTokens.lean StripFreeze.lean WeylLarge.lean WeylShift.lean WeylVariation.lean
+AuxSquare.lean	594	original		AMBIG	28	AllRows.lean Audit.lean BucketExact.lean Contour.lean Elimination.lean IntegralSparse.lean Interval.lean Joined.lean
+AuxSquare.lean	600	cost		AMBIG	52	Binary.lean BlockSeries.lean BucketFreeze.lean CarryDegree.lean CarryDiff.lean CarryGap.lean CarryInverse.lean CarryMean.lean
+AuxSquare.lean	603	translate		AMBIG	10	Elimination.lean ManyLayer.lean ManyPhase.lean ManyScalar.lean ParticleGap.lean Pivot.lean Row.lean WeylCorrelation.lean
+AuxSquare.lean	655	delta		AMBIG	10	AssembleCut.lean IntegralExtract.lean ManyDefect.lean ProgressionCouple.lean TierAll.lean TierMass.lean TierSum.lean UpperRetained.lean
+AuxSquare.lean	765	multi		AMBIG	1	UpperLayoutFour.lean
+AuxSquare.lean	1069	central		AMBIG	14	Joined.lean MiddlePositions.lean MiddleSelected.lean MiddleUniform.lean PairedCell.lean PairedLayoutFull.lean PairedLayoutRows.lean PairedLayoutWeighted.lean
+AuxSquare.lean	1226	rearrange		AMBIG	1	PermReserve.lean
+AuxSquare.lean	1233	sides		AMBIG	3	Completion.lean Joined.lean Pinning.lean
+AuxSquare.lean	1240	inventory		AMBIG	16	Assembly.lean Compatibility.lean Completion.lean IntegralConclusion.lean IntegralFunctional.lean IntegralJoint.lean LowComplete.lean LowExterior.lean
+AuxSquare.lean	1252	sample_eq		AMBIG	1	ParticleEdge.lean
+AuxSquare.lean	1280	covers			2	IntegralCover.lean IntegralEntropy.lean
+AuxSquare.lean	1378	term		AMBIG	28	AllRows.lean Completion.lean Consequences.lean Diagonal.lean Energy.lean Estimate.lean FrequencySum.lean JointHeight.lean
+AuxSquare.lean	1392	complex_blocks			3	BucketFreeze.lean PairedSecond.lean ParticleMass.lean
+AuxSquare.lean	1426	cuts		AMBIG	17	ProgressionEdges.lean ProgressionFixed.lean ProgressionPaired.lean ProgressionRow.lean StripApprox.lean StripEdges.lean StripFixed.lean StripMean.lean
+AuxSquare.lean	1643	normalize		AMBIG	11	Contour.lean IntegralCover.lean IntegralDetector.lean IntegralFunctional.lean Joined.lean MiddleBand.lean MiddleRate.lean PairedLayoutWeighted.lean
+AuxVertical.lean	1104	rare_rate		AMBIG	2	ManyScaling.lean ManyTail.lean
+AuxWeyl.lean	133	low_quadratic			2	ProgressionPower.lean UpperWave.lean
+AuxWeyl.lean	371	SizeW.high		AMBIG	39	BucketDrift.lean FiniteBound.lean GuardScales.lean Joined.lean LowComplete.lean LowExterior.lean LowTokens.lean ManyRetain.lean
+AuxWeyl.lean	449	SizeW.mesh		AMBIG	5	CarryApprox.lean CarryBoundary.lean CarryGrid.lean CarryUniform.lean ProgressionStep.lean
+AuxWeyl.lean	456	SizeW.width		AMBIG	63	Assembly.lean BlockPairs.lean BlockSeries.lean BridgeIdentity.lean BridgeWeights.lean CarryBoxes.lean CarryChildren.lean CarryGap.lean
+AuxWeyl.lean	638	WaveScale.size		AMBIG	56	AssembleCut.lean Batch.lean CarryRigid.lean CarryScale.lean Completion.lean Depth.lean Elimination.lean Energy.lean
+AuxWeyl.lean	854	ModeW.inside		AMBIG	12	Interval.lean Joined.lean LowSieve.lean PairedLayoutChoice.lean PairedLayoutPacket.lean PermInside.lean PermSplice.lean UpperFinal.lean
+AuxWeyl.lean	857	ModeW.mean		AMBIG	18	AllRows.lean Binary.lean CarryDiff.lean CarryRigid.lean Energy.lean IntegralBound.lean IntegralConclusion.lean IntegralNet.lean
+AuxWeyl.lean	860	ModeW.wave		AMBIG	23	BridgeWeights.lean CarryMean.lean CarryParseval.lean CarryTriple.lean CarryTwist.lean FrequencySum.lean GridGram.lean InnerMass.lean
+AuxWeyl.lean	967	ToneW.mode		AMBIG	10	ManyMoment.lean ManySignal.lean ManySingle.lean ManySmooth.lean ManyWeyl.lean ParticleExpand.lean ParticleMean.lean Separation.lean
+AuxWeyl.lean	969	ToneW.value		AMBIG	25	Assembly.lean CarryJump.lean Compatibility.lean Completion.lean Costs.lean FiniteBound.lean Floors.lean IntegralCircle.lean
+AuxWeyl.lean	972	ToneW.average		AMBIG	18	BridgeConclusion.lean Dual.lean Energy.lean Exterior.lean IntegralMatrix.lean IntegralShift.lean Interval.lean JointHeight.lean
+AuxWeyl.lean	1032	FamilyW.actual		AMBIG	42	Binary.lean Completion.lean Diagonal.lean Exterior.lean FiniteBound.lean FrequencySum.lean GroupRows.lean IntegralConclusion.lean
+AuxWeyl.lean	1038	FamilyW.control			8	CarryDiff.lean CarryParseval.lean Energy.lean ManyStripEdges.lean ManyTight.lean PermMass.lean Pinning.lean UpperSlopePowers.lean
+AuxWeyl.lean	1043	family_bound		AMBIG	4	PairedLayoutGood.lean PairedSlopeFamily.lean UpperSlopeFamily.lean UpperSlopePair.lean
+AuxWeyl.lean	1109	AtomW.eval		AMBIG	17	Energy.lean FloorRow.lean Floors.lean ManyAddresses.lean ManyDiscard.lean ManyElim.lean ManyGrid.lean ManyPartition.lean
+AuxWeyl.lean	1159	AtomW.join		AMBIG	1	CarryWord.lean
+AuxWeyl.lean	1175	SeriesW.eval		AMBIG	17	Energy.lean FloorRow.lean Floors.lean ManyAddresses.lean ManyDiscard.lean ManyElim.lean ManyGrid.lean ManyPartition.lean
+AuxWeyl.lean	1359	AtomW.limit		AMBIG	4	Joined.lean PairedChoice.lean Ratio.lean WindowWidth.lean
+AuxWindowRemoval.lean	14	floorAD			7	ParticleCopies.lean ParticleEdge.lean StripTarget.lean StripTaylor.lean UpperBand.lean UpperLayoutCopy.lean UpperTarget.lean
+AuxWindowRemoval.lean	15	edgeAD			15	ParticleEdge.lean ParticleError.lean ParticleProduct.lean ProgressionAlign.lean ProgressionEdge.lean ProgressionEdges.lean ProgressionStep.lean StripApprox.lean
+AuxWindowRemoval.lean	17	stableAD			4	ParticleEdge.lean StripTaylor.lean UpperCompare.lean UpperTarget.lean
+AuxWindowRemoval.lean	31	WindowAD			15	ProgressionEdges.lean ProgressionPaired.lean ProgressionPoint.lean ProgressionRow.lean ProgressionStage.lean ProgressionWindow.lean StripBlock.lean StripTarget.lean
+AuxWindowRemoval.lean	40	WindowAD.good		AMBIG	20	BucketColumn.lean BucketReduction.lean BucketSquare.lean BucketToll.lean BucketTotal.lean Energy.lean LowHeadInit.lean LowInit.lean
+AuxWindowRemoval.lean	43	WindowAD.frozen		AMBIG	4	Interval.lean Progression.lean ProgressionAlign.lean Shift.lean
+AuxWindowRemoval.lean	81	cutsAD			7	ProgressionEdges.lean StripApprox.lean StripEdges.lean UpperArc.lean UpperFees.lean UpperSlopeIntegrate.lean UpperWindow.lean
+AuxWindowRemoval.lean	105	shift_posAD			1	StripFreeze.lean
+AuxWindowRemoval.lean	120	shift_signedAD			1	ParticleGap.lean
+AuxWindows.lean	617	wordW			7	MiddleDirect.lean PairedLayoutCover.lean PairedLayoutPacket.lean StripLayoutBands.lean UpperLayoutBlocks.lean UpperLayoutChoice.lean UpperLayoutPacket.lean
+LowArithmetic.lean	14	dyadic_split	DYA		1	LowStart.lean
+LowArithmetic.lean	48	regular			1	LowStart.lean
+LowArithmetic.lean	51	dyadic_three	POW,DYA		1	UpperSlopeDelta.lean
+LowArithmetic.lean	61	units_separate	POW		1	LowStart.lean
+LowArithmetic.lean	84	square_lift			1	LowStart.lean
+LowArithmetic.lean	92	cube_lift			1	LowStart.lean
+LowArithmetic.lean	101	regular_lift			1	LowStart.lean
+LowArithmetic.lean	171	failures			3	LowInit.lean LowStart.lean UpperFees.lean
+LowArithmetic.lean	181	count_three			1	LowStart.lean
+LowArithmetic.lean	199	step_cost	POW		1	LowStart.lean
+LowArithmetic.lean	211	regular_cost	POW		1	LowStart.lean
+LowArithmetic.lean	249	failures_sum			1	LowStart.lean
+LowArithmetic.lean	257	block_bound			1	LowStart.lean
+LowArithmetic.lean	273	bottom		AMBIG	11	LowStart.lean ManyStripScale.lean PairedLayoutCover.lean PairedLayoutScale.lean PairedLayoutValid.lean ProgressionPower.lean Strips.lean UpperLayoutBlocks.lean
+LowArithmetic.lean	277	bottom_length			1	LowStart.lean
+LowArithmetic.lean	282	bottom_perm			1	LowStart.lean
+LowArithmetic.lean	301	digit_shift			1	WeylVariation.lean
+LowArithmetic.lean	308	bottom_shift			1	LowStart.lean
+LowArithmetic.lean	367	failures_columns			1	LowStart.lean
+LowArithmetic.lean	404	failures_mono			1	LowStart.lean
+LowBand.lean	20	root		AMBIG	20	Bands.lean Binary.lean CarryParseval.lean IntegralBound.lean Joined.lean Levels.lean LowComplete.lean LowHeadInit.lean
+LowBand.lean	21	pair		AMBIG	31	BucketFour.lean BucketLift.lean BucketRow.lean Compatibility.lean Elimination.lean Exterior.lean FrequencySum.lean IntegralApprox.lean
+LowBand.lean	23	heads		AMBIG	4	LowComplete.lean LowExterior.lean LowHeadInit.lean LowShift.lean
+LowBand.lean	24	indices		AMBIG	9	CubeAxes.lean Floors.lean LowComplete.lean LowHeadInit.lean UpperLayoutBlocks.lean UpperLayoutChoice.lean UpperLayoutFour.lean UpperLayoutScale.lean
+LowBand.lean	25	card_pos			26	CarryChildren.lean Dual.lean Energy.lean IntegralApprox.lean IntegralCompress.lean IntegralCover.lean IntegralEntropy.lean IntegralJoint.lean
+LowBand.lean	77	block_size	POW	AMBIG	2	IntegralCover.lean IntegralEntropy.lean
+LowBand.lean	87	fitsPowers			1	LowComplete.lean
+LowBand.lean	113	CompleteBand			2	LowComplete.lean LowHeadInit.lean
+LowBand.lean	153	population	POW	AMBIG	2	PermAverage.lean PermTokens.lean
+LowBand.lean	162	root_cap	POW		1	LowHeadInit.lean
+LowBand.lean	204	build_band	POW		1	LowComplete.lean
+LowBand.lean	287	head_start			1	LowHeadInit.lean
+LowBand.lean	348	slots		AMBIG	13	LowHeadInit.lean PermAverage.lean PermCollision.lean PermExterior.lean PermFar.lean PermInside.lean PermMany.lean PermMasks.lean
+LowBand.lean	351	slot_layout			1	LowHeadInit.lean
+LowBand.lean	371	spanUnits			1	LowHeadInit.lean
+LowBand.lean	372	spanRoots			1	LowHeadInit.lean
+LowBand.lean	392	span_bounds	POW		1	LowHeadInit.lean
+LowBand.lean	531	ready	POW	AMBIG	4	Joined.lean LowHeadInit.lean ManyPathLaw.lean ManyRoute.lean
+LowCurve.lean	15	fill			1	LowBag.lean
+LowCurve.lean	103	phase		AMBIG	28	CarryScale.lean CarryStep.lean CarryTwist.lean IntegralShift.lean JointHeight.lean ManyCubic.lean ManyParticle.lean ManyPhase.lean
+LowCurve.lean	104	slope		AMBIG	31	IntegralPotential.lean Joined.lean PairedLayoutGood.lean PairedSlopeLaws.lean PairedSlopeOffset.lean PairedSlopeOrbit.lean PairedSlopeScale.lean PairedSlopeSquare.lean
+LowCurve.lean	151	spaced_count			1	WeylRecurrence.lean
+LowCurve.lean	344	Position.power			13	Bands.lean Dual.lean IntegralEntropy.lean LowStart.lean ManyExceptional.lean ManyHeight.lean ManyWeyl.lean PairedLayoutBands.lean
+LowCurve.lean	345	Position.read		AMBIG	7	Completion.lean Consequences.lean Joined.lean StripLayoutBands.lean UpperLayoutBlocks.lean UpperLayoutCopy.lean UpperLayoutFour.lean
+LowCurve.lean	444	headOK			1	LowHeadInit.lean
+LowCurve.lean	447	head_start			1	LowHeadInit.lean
+LowCurve.lean	507	turnZ			48	BridgeNormalize.lean BridgeWeights.lean BucketClose.lean BucketFour.lean BucketKernel.lean Joined.lean ManyCubic.lean ManyFreeze.lean
+LowCurve.lean	510	turn_norm			18	BucketFour.lean BucketKernel.lean BucketReduction.lean BucketToll.lean Joined.lean ManyInverse.lean ManyPhaseBox.lean PairedFreeze.lean
+LowCurve.lean	512	turn_add			13	BucketFour.lean ManyFreeze.lean PairedCell.lean ParticleExpand.lean ParticleMass.lean ParticleMean.lean ProgressionTail.lean UpperSlopeArc.lean
+LowCurve.lean	515	turn_int			6	ManyFreeze.lean ProgressionTail.lean UpperSlopeArc.lean UpperSlopeSelect.lean WeylLarge.lean WeylQuadratic.lean
+LowCurve.lean	555	twist		AMBIG	6	CarryGap.lean CarryMean.lean CarryTriple.lean CarryTwist.lean Joined.lean WeylLarge.lean
+LowCurve.lean	557	twist_identity		AMBIG	2	UpperSlopeSelect.lean WeylMasked.lean
+LowCurve.lean	922	turn_neg			9	BridgeWeights.lean CutTransform.lean InnerMass.lean PairedCell.lean ParticleMode.lean ProgressionMode.lean UpperSlopeArc.lean UpperWave.lean
+LowCurve.lean	959	turn_lip			3	ManyFreeze.lean UpperSlopeArc.lean WeylQuadratic.lean
+LowCurve.lean	975	freq		AMBIG	29	BlockPairs.lean BridgeWeights.lean ClearDyadic.lean Compatibility.lean Completion.lean Decode.lean Diagonal.lean FrequencySum.lean
+LowCurve.lean	1343	Strip			18	Joined.lean ManyStripEdges.lean ManyStripRates.lean ManyStripTotal.lean ManyStripValid.lean StripApprox.lean StripBlock.lean StripCost.lean
+LowCurve.lean	1365	variation		AMBIG	5	PermTokens.lean StripFreeze.lean WeylLarge.lean WeylShift.lean WeylVariation.lean
+LowCurve.lean	1425	cancel		AMBIG	25	CarryDegree.lean CarryDiff.lean CarryJump.lean CarryMean.lean CarryParseval.lean CarryPhase.lean CarryRigid.lean CarryStep.lean
+LowCurve.lean	1464	block		AMBIG	31	BucketFreeze.lean BucketGrid.lean BucketLift.lean CarryWord.lean Exterior.lean IntegralEntropy.lean IntegralRound.lean IntegralSparse.lean
+LowCurve.lean	1489	cyclic			4	CarryDegree.lean CarryMean.lean CarryRigid.lean ProgressionTail.lean
+LowCurve.lean	1500	block_bound			1	LowStart.lean
+LowCurve.lean	1514	corr		AMBIG	6	IntegralBound.lean PairedCell.lean PairedFirst.lean PairedSecond.lean Shift.lean WeylHeight.lean
+LowCurve.lean	1517	corr_eq		AMBIG	1	PairedSecond.lean
+LowCurve.lean	1677	mesh		AMBIG	5	CarryApprox.lean CarryBoundary.lean CarryGrid.lean CarryUniform.lean ProgressionStep.lean
+LowCurve.lean	1735	line_unit		AMBIG	1	ProgressionOuter.lean
+LowCurve.lean	1766	lifted		AMBIG	5	BucketGroup.lean BucketRow.lean ManyFour.lean ParticleActual.lean ParticleLift.lean
+LowCurve.lean	1802	envelope		AMBIG	10	AllRows.lean Costs.lean GroupRows.lean ManyDirections.lean ManyElim.lean ManyEndpoint.lean ManyGroup.lean ManyPhase.lean
+LowCurve.lean	1863	ends		AMBIG	11	CutTransform.lean LowCoeff.lean LowTokens.lean ManyHeight.lean ProgressionMass.lean ProgressionRate.lean ProgressionRow.lean Strips.lean
+LowCurve.lean	1864	peak		AMBIG	2	UpperMass.lean UpperSlopeArc.lean
+LowCurve.lean	2019	anchor		AMBIG	4	UpperBand.lean UpperFit.lean UpperLayoutCopy.lean UpperTaylor.lean
+LowFourier.lean	15	short_mod			2	LowShift.lean LowStart.lean
+LowFourier.lean	107	rootZ			2	TierInverse.lean WeylSieve.lean
+LowFourier.lean	132	root_period			1	WeylSieve.lean
+LowFourier.lean	161	root_orthogonal			2	TierInverse.lean WeylSieve.lean
+LowFourier.lean	191	lattice		AMBIG	6	FloorRow.lean GroupRows.lean LowBag.lean LowMix.lean LowShift.lean Row.lean
+LowFourier.lean	192	wave		AMBIG	23	BridgeWeights.lean CarryMean.lean CarryParseval.lean CarryTriple.lean CarryTwist.lean FrequencySum.lean GridGram.lean InnerMass.lean
+LowFourier.lean	195	energy		AMBIG	6	Dual.lean IntegralBound.lean IntegralExtract.lean UpperLayoutBudget.lean UpperSlopeComplete.lean UpperSlopeEnergy.lean
+LowFourier.lean	251	coeff		AMBIG	15	Completion.lean FiniteBound.lean FloorRow.lean Floors.lean IntegralConclusion.lean IntegralJoint.lean IntegralProducts.lean Joint.lean
+LowFourier.lean	327	move		AMBIG	7	ManyCorners.lean ManyFour.lean ParticleCopies.lean ParticleLift.lean PermAverage.lean PermGroups.lean ProgressionPaired.lean
+LowFourier.lean	372	residue		AMBIG	7	LowMix.lean LowShift.lean LowSieve.lean LowTransfer.lean PermSparse.lean ProgressionBias.lean ProgressionTail.lean
+LowFourier.lean	373	fiberZero			1	LowMix.lean
+LowFourier.lean	449	offsets		AMBIG	4	PairedLayoutBound.lean PairedLayoutInput.lean PairedSlopeArc.lean PairedSlopeFamily.lean
+LowFourier.lean	450	actualLine			1	LowMix.lean
+LowFourier.lean	469	mean_unit		AMBIG	1	PermMasks.lean
+LowFourier.lean	549	hits			6	ManyHits.lean ManyLeading.lean UpperSlopeDetect.lean UpperSlopePairs.lean WeylHeight.lean WeylRecurrence.lean
+LowFourier.lean	836	divisorsOf			1	LowMix.lean
+LowFourier.lean	1048	excess			1	Completion.lean
+LowFourier.lean	1182	rectangle		AMBIG	2	UpperSlopeAux.lean UpperSlopeReady.lean
+LowFourier.lean	1412	kernel		AMBIG	11	Batch.lean BridgeConclusion.lean BridgeWeights.lean BucketClose.lean BucketKernel.lean Diagonal.lean Joint.lean Particle.lean
+LowFourier.lean	1508	smooth		AMBIG	3	IntegralApprox.lean IntegralDetector.lean ParticleTotal.lean
+LowFourier.lean	1636	edge		AMBIG	14	CarryApprox.lean CarryBoundary.lean ManyDiscard.lean ManyPartition.lean ManyStripEdges.lean ManyStripValid.lean MiddleDirect.lean ParticleCubic.lean
+LowFourier.lean	1639	padded			1	Elimination.lean
+LowFourier.lean	1684	real_blocks			5	BucketGrid.lean LowBag.lean LowMix.lean LowTransfer.lean PairedCell.lean
+LowFourier.lean	1690	edge_count		AMBIG	1	ManyDiscard.lean
+LowFourier.lean	1889	low_pair_bound			1	LowMix.lean
+LowFourier.lean	1907	paired		AMBIG	37	Audit.lean CarryMixed.lean Levels.lean LowBag.lean LowMix.lean LowShift.lean LowStart.lean LowTransfer.lean
+LowFourier.lean	1909	low_reduce			2	LowBag.lean LowMix.lean
+LowFourier.lean	1918	low_cat			2	LowBag.lean LowShift.lean
+LowFourier.lean	1927	pair_len			3	LowBag.lean LowExterior.lean LowTransfer.lean
+LowFourier.lean	1944	highPart			1	LowMix.lean
+LowFourier.lean	1946	fiber_sum			1	LowMix.lean
+LowFourier.lean	1983	lowWord			6	LowExterior.lean LowInit.lean LowMix.lean LowShift.lean LowStart.lean LowTransfer.lean
+LowFourier.lean	1984	lowKeep			2	LowMix.lean LowTransfer.lean
+LowFourier.lean	1986	lowFree			2	LowMix.lean LowTransfer.lean
+LowFourier.lean	1993	low_layout			1	LowTransfer.lean
+LowFourier.lean	2015	mixCost			1	LowMix.lean
+LowFourier.lean	2101	absorb_signs			1	LowMix.lean
+LowFourier.lean	2110	rate_step	POW		1	LowMix.lean
+LowFourier.lean	2138	block_divisors			1	LowMix.lean
+LowHead.lean	199	strip		AMBIG	32	Joined.lean ManyModes.lean ManyStrip.lean ManyStripEdges.lean ManyStripGap.lean ManyStripParticle.lean ManyStripPick.lean ManyStripPlan.lean
+LowHead.lean	202	Regular		AMBIG	6	PairedLayoutGood.lean PairedSlopeFamily.lean PairedSlopeLaws.lean UpperSlopeAux.lean UpperSlopeFamily.lean UpperSlopePair.lean
+LowHead.lean	224	loss		AMBIG	27	CarryBoxes.lean CarryChildren.lean CarryGap.lean CarryRigid.lean CarryTriple.lean Costs.lean GridRestore.lean Joined.lean
+LowHead.lean	227	point		AMBIG	17	Floors.lean IntegralFunctional.lean ManyCut.lean ManyLinear.lean ManyPartition.lean PermDense.lean ProgressionLocal.lean ProgressionPaired.lean
+LowHead.lean	229	kept			1	ProgressionOuter.lean
+LowHead.lean	230	free			5	Exterior.lean LowTransfer.lean PermAverage.lean PermDense.lean PermSparse.lean
+LowHead.lean	256	samples		AMBIG	2	ProgressionLaw.lean ProgressionStage.lean
+LowHead.lean	260	extend		AMBIG	7	Joined.lean ManyHeight.lean MiddleWord.lean PairedLayoutF.lean PairedLayoutWeighted.lean PermReplace.lean StripRegion.lean
+LowHead.lean	333	cell		AMBIG	23	BucketColumn.lean BucketRow.lean CarryBoundary.lean CarryCell.lean PairedLayoutScale.lean PairedLayoutWeighted.lean ParticleLift.lean RAMBound.lean
+LowHead.lean	447	sampled			2	ManyDirections.lean ManyLinear.lean
+LowHead.lean	584	Plan		AMBIG	4	Joined.lean ManyStripLength.lean ManyStripPick.lean ManyStripPlan.lean
+LowHead.lean	624	powers			10	Bands.lean IntegralExtract.lean ManyStripParticle.lean ManyTail.lean PairedSlopeTests.lean ProgressionEdge.lean Strips.lean UpperLayoutCanonical.lean
+LowHead.lean	626	sample		AMBIG	23	BridgeConclusion.lean BridgeIdentity.lean BridgeNormalize.lean IntegralJoint.lean Joined.lean ManyRegion.lean ManyRetain.lean MiddleWord.lean
+LowHead.lean	649	width		AMBIG	63	Assembly.lean BlockPairs.lean BlockSeries.lean BridgeIdentity.lean BridgeWeights.lean CarryBoxes.lean CarryChildren.lean CarryGap.lean
+LowHead.lean	652	mesh		AMBIG	5	CarryApprox.lean CarryBoundary.lean CarryGrid.lean CarryUniform.lean ProgressionStep.lean
+LowHead.lean	675	noise			1	PermCode.lean
+LowHead.lean	791	regular			1	LowStart.lean
+LowHead.lean	1021	scale		AMBIG	25	CarryScale.lean CarryTwist.lean Contour.lean Costs.lean CubeAxes.lean IntegralApprox.lean JointHeight.lean LowSieve.lean
+LowHead.lean	1022	root		AMBIG	20	Bands.lean Binary.lean CarryParseval.lean IntegralBound.lean Joined.lean Levels.lean LowComplete.lean LowHeadInit.lean
+LowHead.lean	1023	point		AMBIG	17	Floors.lean IntegralFunctional.lean ManyCut.lean ManyLinear.lean ManyPartition.lean PermDense.lean ProgressionLocal.lean ProgressionPaired.lean
+LowHead.lean	1026	mass		AMBIG	37	BucketMoment.lean CarryGap.lean CarryMean.lean CarryTriple.lean CubeAxes.lean Exterior.lean LowBag.lean LowComplete.lean
+LowHead.lean	1148	compare		AMBIG	2	ParticleAggregate.lean ParticleShift.lean
+LowHead.lean	1202	weights		AMBIG	18	Binary.lean Exterior.lean FrequencySum.lean IntegralPotential.lean Joined.lean LowTokens.lean MiddleWord.lean PairedLayoutF.lean
+LowHead.lean	1207	rounding			3	JointHeight.lean LowHeadInit.lean Strips.lean
+LowHead.lean	1215	sample_eq		AMBIG	1	ParticleEdge.lean
+LowHead.lean	1406	grid		AMBIG	26	BucketFreeze.lean BucketGrid.lean BucketSquare.lean CarryApprox.lean CarryCell.lean ManyAddresses.lean ManyCorrelation.lean ManyCut.lean
+LowHead.lean	1509	depth		AMBIG	31	AssembleCut.lean Elimination.lean GuardScales.lean Joined.lean LowExterior.lean LowHeadInit.lean LowInit.lean LowMix.lean
+LowHead.lean	1628	full		AMBIG	26	Binary.lean Dual.lean Elimination.lean Exterior.lean Joined.lean LowExterior.lean LowTransfer.lean ManyHeight.lean
+LowHead.lean	1631	cost_nonneg		AMBIG	1	UpperDerivative.lean
+LowHead.lean	1699	window		AMBIG	28	ManyAddresses.lean ManyFour.lean ManyInverse.lean ManyLocalized.lean ManyPerturb.lean MiddleBand.lean MiddleDirect.lean MiddleEnergy.lean
+LowHead.lean	1857	LegalBand			2	LowComplete.lean LowHeadInit.lean
+LowHead.lean	1881	volume			1	LowHeadInit.lean
+LowHead.lean	2079	leading_transfer	POW		1	LowHeadInit.lean
+Tariff.lean	13	smallAL			5	ClearDyadic.lean InnerMass.lean LowCoeff.lean TierAll.lean TierMass.lean
+Tariff.lean	15	witnessAL			1	ClearDyadic.lean
+Tariff.lean	153	chargeAL			1	InnerMass.lean
+Tariff.lean	249	betaAL			5	AssembleCut.lean BridgeInput.lean BridgeNormalize.lean CutTransform.lean TierMass.lean
+Tariff.lean	274	beta_capAL			1	BridgeNormalize.lean
+Tariff.lean	298	priceAL			3	AssembleCut.lean SparseAll.lean TierMass.lean
+Tariff.lean	345	cheapAL			1	SparseAll.lean
+Tariff.lean	361	sizeAL			1	InnerMass.lean
+Tariff.lean	367	spaceAL			1	InnerMass.lean
+Tariff.lean	380	billAL			2	TierMass.lean TierPrice.lean
+Tariff.lean	402	sparseAL			2	SparseCut.lean TierMass.lean
+Tariff.lean	425	fourierAL			5	AssembleCut.lean LowCoeff.lean TierInverse.lean TierMass.lean WeightedRows.lean
+Tariff.lean	431	boundAL	POW		1	TierMass.lean
+Tariff.lean	469	digit_phaseAL			1	CutTransform.lean
+Tariff.lean	483	spliceAL			1	CutTransform.lean
+Tariff.lean	486	splitAL			1	WordCut.lean
+Tariff.lean	511	toneAL			2	CutTransform.lean LowCoeff.lean
+Tariff.lean	533	projectedAL			7	AssembleCut.lean BridgeIdentity.lean BridgeInput.lean BridgeWeights.lean LowCoeff.lean TierMass.lean WordCut.lean
+Tariff.lean	538	projected_eqAL			1	LowCoeff.lean
+Tariff.lean	548	projected_boundAL	POW		1	TierMass.lean
+Tariff.lean	559	flagsAL			1	SparseCut.lean
+TariffBase.lean	12	high		AMBIG	39	BucketDrift.lean FiniteBound.lean GuardScales.lean Joined.lean LowComplete.lean LowExterior.lean LowTokens.lean ManyRetain.lean
+TariffBase.lean	15	high_iff			1	WeylMasked.lean
+TariffBase.lean	35	separated		AMBIG	5	PermDense.lean PermReserve.lean StripPower.lean UpperSlopeFamily.lean WeylRecurrence.lean
+TariffBase.lean	66	digitsAJ			12	AssembleCut.lean BridgeIdentity.lean BridgeInput.lean BridgeWeights.lean CutTransform.lean InnerMass.lean LowCoeff.lean MiddleWord.lean
+TariffBase.lean	69	transformAJ			1	CutTransform.lean
+TariffBase.lean	95	projectAJ			1	BridgeWeights.lean
+TariffBase.lean	97	hitsAK			1	SparseCut.lean
+TariffBase.lean	98	badAK			1	SparseCut.lean
+TariffBase.lean	105	chargeAK			1	SparseCut.lean
+TariffBase.lean	131	flagAK			2	AssembleCut.lean SparseCut.lean
+TariffBase.lean	132	revAK			1	SparseCut.lean
+TariffBase.lean	134	massAK			1	SparseCut.lean
+TariffBase.lean	146	thinAK			2	AssembleCut.lean SparseCut.lean
+TariffBase.lean	149	normalizedAK			1	CutTransform.lean
+TariffBase.lean	160	sampleAK			3	CutTransform.lean InnerMass.lean LowCoeff.lean
+WeylLinear.lean	15	separated		AMBIG	5	PermDense.lean PermReserve.lean StripPower.lean UpperSlopeFamily.lean WeylRecurrence.lean

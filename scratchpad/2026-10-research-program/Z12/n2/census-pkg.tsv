@@ -1,0 +1,429 @@
+tag	file	line	kind	name	lines	stmt_flags	body_flags	fam_arg_names	fam_passed_to
+pkg	AllRows.lean	28	def	Stack	10	TWOPOW			
+pkg	AllRows.lean	110	theorem	iterate_stack	49	TWOPOW	TWOPOW		
+pkg	AllRows.lean	159	theorem	remove_all_rows	12	TWOPOW			
+pkg	AssembleCut.lean	13	theorem	make_rows	19	F,P2,TWOPOW		hf	hi'
+pkg	AssembleCut.lean	32	theorem	apply_rows	31	F		hf	omega
+pkg	Assembly.lean	21	theorem	multiplicity	24		HALF		
+pkg	Assembly.lean	83	def	PermutationEstimate	6		F		
+pkg	Assembly.lean	89	def	ExteriorEstimate	6		F		
+pkg	Assembly.lean	130	theorem	combined	7	F			
+pkg	Bands.lean	43	theorem	legal_bands	24	F	PRIME	hf	by
+pkg	Bands.lean	67	theorem	has_room	12	F		hf	h'
+pkg	Bands.lean	79	def	Mixing	6		F		
+pkg	Bands.lean	85	theorem	from_three_estimates	10	F			
+pkg	BlockPairs.lean	8	theorem	spaced_sub	14	F		hf	by,hu
+pkg	BlockPairs.lean	22	theorem	spaced_choice	18	F,EV		hf	diag_of_coincidence,right,spaced_sub
+pkg	BlockPairs.lean	40	theorem	block_witness	25	F,EV		hf	by
+pkg	BlockSeries.lean	6	theorem	block_series	28	F,EV		hf	decode_inj
+pkg	BridgeConclusion.lean	22	theorem	shifted_band	30	F		hf	hn
+pkg	BridgeConclusion.lean	60	theorem	sparse_band	26	F		hf	exact,shifted_band
+pkg	BridgeIdentity.lean	22	theorem	shifted_formula	23	F		hf	h
+pkg	BridgeIdentity.lean	45	theorem	compare_formula	11	F		hf	omega
+pkg	BridgeInput.lean	18	def	BridgeInput	8		F		
+pkg	BridgeWeights.lean	26	theorem	factor_weight	21	F		hf	eq,hu
+pkg	CarryCauchy.lean	14	theorem	reflect_set	10	TWOPOW			
+pkg	CarryCauchy.lean	33	theorem	mixed_le	10		TWOPOW		
+pkg	CarryCell.lean	68	theorem	approx_le	15	TWOPOW			
+pkg	CarryContraction.lean	45	theorem	packet_contract	12	TWOPOW	TWOPOW		
+pkg	CarryDegree.lean	17	theorem	flat_raise	8	TWOPOW			
+pkg	CarryDegree.lean	66	theorem	to_two	22	TWOPOW			
+pkg	CarryDiff.lean	129	theorem	flat_of_cost	10	TWOPOW			
+pkg	CarryFar.lean	39	theorem	word_far	22		TWOPOW		
+pkg	CarryGap.lean	17	theorem	gap	49		TWOPOW		
+pkg	CarryInverse.lean	86	theorem	inverse	12	TWOPOW			
+pkg	CarryMixed.lean	34	theorem	paired	20		EV		
+pkg	CarryRows.lean	26	def	signed	2		EV		
+pkg	CarryScale.lean	15	theorem	size_bound	5	TWOPOW			
+pkg	CarryTwist.lean	31	theorem	cancel_phase	27		EV		
+pkg	CarryUniform.lean	31	theorem	row_uniform	19		TWOPOW		
+pkg	CarryUniform.lean	50	theorem	word_uniform	16		TWOPOW		
+pkg	CarryWord.lean	80	theorem	many_zero	26		EV		
+pkg	ClearDyadic.lean	11	theorem	reduced_mem	11	EV	EV,COP		
+pkg	ClearDyadic.lean	22	theorem	clear_dyadic	29	F,P2	TWOPOW	hf	by
+pkg	ClearDyadic.lean	54	theorem	small_near	27	F	P2	hf	omega
+pkg	Compatibility.lean	11	theorem	inventory_weight	28	EV	HALF		
+pkg	Compatibility.lean	90	theorem	actual_compatible	14	EV			
+pkg	Compatibility.lean	122	theorem	residual_card	9	EV			
+pkg	Compatibility.lean	131	theorem	freq_read	13	EV			
+pkg	Compatibility.lean	156	theorem	order_mod	22	EV			
+pkg	Consequences.lean	17	def	UniformCount	5		F		
+pkg	Consequences.lean	22	theorem	aggregate_error	20	F	EV		
+pkg	Contour.lean	143	theorem	scale_bound	13		TWOPOW		
+pkg	Contour.lean	346	theorem	near_bound	67		TWOPOW		
+pkg	Costs.lean	77	def	envelope	4		TWOPOW		
+pkg	Costs.lean	81	theorem	carry_term	18	TWOPOW	TWOPOW		
+pkg	Costs.lean	99	theorem	final_cancellation	31		TWOPOW		
+pkg	Decode.lean	40	theorem	decode	35	F		hf	h,hu,spaced_sub
+pkg	Depth.lean	65	def	totalDirections	6	TWOPOW			
+pkg	Diagonal.lean	15	def	rep	3		COP		
+pkg	Diagonal.lean	18	theorem	freq_rep	8		COP		
+pkg	Diagonal.lean	26	theorem	rep_mem	17	EV	EV,COP		
+pkg	Diagonal.lean	60	theorem	diagonal_subset	7	EV			
+pkg	Diagonal.lean	91	theorem	exact_kernel	13	EV			
+pkg	Diagonal.lean	110	theorem	order_card	7	EV			
+pkg	Diagonal.lean	117	theorem	token_formula	24	EV			
+pkg	Diagonal.lean	141	theorem	mixing_of_error	14	EV			
+pkg	Dual.lean	21	def	vertex	3		EV		
+pkg	Dual.lean	92	theorem	cubeMean_scale	18	TWOPOW			
+pkg	Dual.lean	110	theorem	cubePower_scale	7	TWOPOW	TWOPOW		
+pkg	Dual.lean	130	def	Good	4		TWOPOW		
+pkg	Dual.lean	134	def	threshold	3		TWOPOW		
+pkg	Dual.lean	141	theorem	threshold_le	10	TWOPOW	TWOPOW		
+pkg	Dual.lean	151	theorem	correlated_atom	20		TWOPOW		
+pkg	Dual.lean	198	theorem	split_cube	26		EV		
+pkg	Dual.lean	261	def	gowersNorm	3		TWOPOW		
+pkg	Dual.lean	264	theorem	gowersNorm_pow	4	TWOPOW			
+pkg	Dual.lean	268	theorem	Good.norm_le	8		TWOPOW		
+pkg	Elimination.lean	112	theorem	copies_card	12	TWOPOW			
+pkg	Elimination.lean	124	theorem	next_row_bound	7	TWOPOW			
+pkg	Elimination.lean	149	theorem	pad_row	10		TWOPOW		
+pkg	Elimination.lean	159	theorem	cutoff_small	7	TWOPOW			
+pkg	Estimate.lean	11	theorem	mainTerm_lower	29	HALF			
+pkg	Exact.lean	12	theorem	last_two_labels_expanded	10	F,HALF			
+pkg	Exterior.lean	257	theorem	mass_half	12	TWOPOW	TWOPOW		
+pkg	Exterior.lean	269	theorem	ratio_step	24		TWOPOW		
+pkg	FiniteBound.lean	25	theorem	finite_bounds	38	F,EV		hf	ha,has_room
+pkg	FiniteBound.lean	63	theorem	finite_conclusion	19	F,HALF	EV	hf	by,finite_bounds
+pkg	FiniteBound.lean	82	theorem	fixed_accuracy	8	F			
+pkg	Floors.lean	20	def	cornerAll	5	TWOPOW			
+pkg	Floors.lean	25	theorem	cornerDiff_bound	17	TWOPOW			
+pkg	Floors.lean	55	theorem	cornerDiff_floor_of_zero	16	TWOPOW			
+pkg	FrequencySum.lean	75	theorem	unit_frequency_estimate	11	EV			
+pkg	GridGram.lean	51	theorem	echo_off	10	F		hf	Perm.separated_reduced
+pkg	GridRestore.lean	10	theorem	restore	38	F		hf	trans
+pkg	GroupRows.lean	49	theorem	remove_grouped_floors	9	TWOPOW			
+pkg	GuardScales.lean	50	theorem	choose_guard	29	HALF			
+pkg	InnerMass.lean	22	theorem	sample_l2	19	F		hf	Perm.large_sieve
+pkg	InnerMass.lean	41	theorem	sample_l1	27	F		hf	eq,have,hu
+pkg	IntegralCharacter.lean	30	theorem	small_of_square	26		TWOPOW		
+pkg	IntegralCharacter.lean	74	def	SparseEstimate	4		F		
+pkg	IntegralCharacter.lean	78	def	FarEstimate	7		F		
+pkg	IntegralConclusion.lean	13	theorem	coefficient_of_indicator	20	F	EV	hf	by,fun
+pkg	IntegralConclusion.lean	33	theorem	coefficient_from_masks	32	F			
+pkg	IntegralConclusion.lean	65	def	MaskEstimates	9		F		
+pkg	IntegralCover.lean	12	theorem	dual_cover	39	F	TWOPOW		
+pkg	IntegralCover.lean	56	def	cutoff	2		TWOPOW		
+pkg	IntegralEntropy.lean	29	theorem	allNet_size	17	TWOPOW	TWOPOW		
+pkg	IntegralEntropy.lean	46	theorem	allNet_cover	28	TWOPOW	TWOPOW		
+pkg	IntegralEntropy.lean	74	theorem	block_size	14	TWOPOW	TWOPOW		
+pkg	IntegralEntropy.lean	88	theorem	allNet_entropy	26		TWOPOW		
+pkg	IntegralJoint.lean	34	theorem	sample_indicator	7	EV			
+pkg	IntegralJoint.lean	56	theorem	observed_apply	12	EV			
+pkg	IntegralJoint.lean	68	theorem	value_apply	25	EV			
+pkg	IntegralJoint.lean	93	theorem	functional_eq	15	EV			
+pkg	IntegralJoint.lean	108	theorem	inventory_exceptional	23		HALF		
+pkg	IntegralNet.lean	59	def	oriented	4		EV		
+pkg	IntegralNet.lean	74	theorem	net_size	8	TWOPOW			
+pkg	IntegralProducts.lean	13	theorem	uniform_approx	25	F			
+pkg	IntegralProducts.lean	38	theorem	coefficient_from_products	20	F			
+pkg	IntegralProducts.lean	58	def	ManyEstimates	5		F		
+pkg	IntegralProducts.lean	63	def	CommonEstimate	4		F		
+pkg	Joined.lean	77	theorem	Scale.identify	57	F		pow	b,ring
+pkg	Joined.lean	212	theorem	Scale.weighted_bound	57	F		pow	UpperLayout.normalize,rw
+pkg	Joined.lean	269	theorem	Pick.cancel	56	TWOPOW			
+pkg	Joined.lean	353	theorem	Pick.fixed	65	TWOPOW	TWOPOW		
+pkg	Joined.lean	652	theorem	Pick.rows	55	TWOPOW	TWOPOW		
+pkg	Joined.lean	854	theorem	Pick.weighted	44	F,TWOPOW		pow	refine
+pkg	Joint.lean	63	def	qty	4		EV		
+pkg	Joint.lean	71	theorem	hist_swap	21	EV			
+pkg	Joint.lean	102	theorem	extract	12	EV			
+pkg	Joint.lean	117	theorem	actual_extract	6	EV			
+pkg	Joint.lean	130	def	fractions	4		EV,COP		
+pkg	Joint.lean	187	theorem	projected_extract	10	EV			
+pkg	Joint.lean	197	theorem	discrepancy_eq	6	EV			
+pkg	Joint.lean	203	def	Discrepancy	5		F		
+pkg	Joint.lean	208	def	MainEvaluation	3		F		
+pkg	Joint.lean	228	theorem	uniform_of_projection	31		EV		
+pkg	Joint.lean	259	theorem	reduction	7	F			
+pkg	LargeSieve.lean	8	theorem	separated_reduced	14	F		hf	by,hu,obtain
+pkg	LargeSieve.lean	51	theorem	large_sieve	23	F		hf	separated_reduced
+pkg	LargeSievePair.lean	6	theorem	large_sieve_pair	22	F		hf	exact,fun
+pkg	Levels.lean	13	def	swaps	2		HALF		
+pkg	Levels.lean	15	theorem	mem_swaps	4	HALF			
+pkg	Levels.lean	19	theorem	card_swaps	5	HALF			
+pkg	Levels.lean	24	def	HasProfile	5		HALF		
+pkg	Levels.lean	29	instance		4		HALF		
+pkg	Levels.lean	38	def	evens	3		HALF		
+pkg	Levels.lean	41	def	odds	3		HALF		
+pkg	Levels.lean	44	theorem	mem_evens	4	HALF			
+pkg	Levels.lean	48	theorem	mem_odds	4	HALF			
+pkg	Levels.lean	131	theorem	atLevel_zero_iff_nice	39	EV	HALF		
+pkg	Levels.lean	170	theorem	q_zero_eq_niceList	10	EV			
+pkg	Levels.lean	180	theorem	q_one_bound	10	EV,HALF			
+pkg	Levels.lean	190	theorem	conj1_of_profiles	14	F	EV,TWOPOW		
+pkg	Levels.lean	204	theorem	conj1_of_uniform_relative_error	18	F			
+pkg	LowBag.lean	94	def	multiplier	3		TWOPOW		
+pkg	LowCoeff.lean	42	theorem	restore_coeff	17	F		hf	have,small_near
+pkg	LowComplete.lean	32	theorem	same_lengths	7	F		hf	by,hx
+pkg	LowComplete.lean	49	theorem	band_roots	29	F		hf	exact
+pkg	LowComplete.lean	78	theorem	single_class	20	F,P2,TWOPOW		hf	rfl
+pkg	LowComplete.lean	98	theorem	class_estimate	21	F,P2,TWOPOW		hf	have,hoff
+pkg	LowComplete.lean	119	theorem	high_law	41	F,P2,TWOPOW	EV	hf	class_estimate
+pkg	LowComplete.lean	160	theorem	exterior_bound	10	F,P2,TWOPOW		hf	exact,high_law
+pkg	LowComplete.lean	170	theorem	exponent_cutoff	5	P2,TWOPOW			
+pkg	LowComplete.lean	175	theorem	eventual_exterior	25	F			
+pkg	LowExterior.lean	63	theorem	high_first	20	P2,TWOPOW			
+pkg	LowExterior.lean	83	theorem	low_first	25	EV			
+pkg	LowExterior.lean	108	theorem	independent_bound	33	P2,TWOPOW	EV,TWOPOW		
+pkg	LowExterior.lean	141	theorem	exterior	31	F,P2,TWOPOW	EV	hf	decouple_relative
+pkg	LowHeadInit.lean	41	theorem	large_base	4	P2,TWOPOW			
+pkg	LowHeadInit.lean	45	theorem	bad_heads	29	P2,TWOPOW			
+pkg	LowHeadInit.lean	74	theorem	head_initial	61	P2,TWOPOW			
+pkg	LowHeadInit.lean	135	theorem	head_band	39	P2,TWOPOW			
+pkg	LowInit.lean	24	theorem	mean_start	27	P2,TWOPOW			
+pkg	LowInit.lean	98	theorem	inventory_start	30	P2,TWOPOW	EV,TWOPOW		
+pkg	LowInit.lean	128	theorem	inventory_low	13	P2,TWOPOW	EV		
+pkg	LowMix.lean	93	theorem	weighted_line	25	TWOPOW	TWOPOW		
+pkg	LowMix.lean	118	theorem	block_mix	47	P2,TWOPOW	TWOPOW		
+pkg	LowShift.lean	188	theorem	all_residues	23		COP		
+pkg	LowSieve.lean	31	theorem	band_count	37	EV	HALF		
+pkg	LowSieve.lean	68	theorem	band_two	9	EV			
+pkg	LowSieve.lean	77	theorem	band_three	36	EV	P2		
+pkg	LowSieve.lean	113	theorem	full_sieve	23	F	EV,TWOPOW	hf	by
+pkg	LowSieve.lean	148	theorem	decouple_relative	32	F		hf	full_sieve,fun
+pkg	LowStart.lean	24	theorem	split_diff	10	TWOPOW	P2		
+pkg	LowStart.lean	41	theorem	unit_square	15	TWOPOW	EV		
+pkg	LowStart.lean	56	theorem	unit_cube	22	TWOPOW	EV		
+pkg	LowStart.lean	78	theorem	unit_hits	11	TWOPOW			
+pkg	LowStart.lean	94	theorem	first_clean	17	TWOPOW			
+pkg	LowStart.lean	111	theorem	prefix_clean	27	TWOPOW			
+pkg	LowStart.lean	138	theorem	clean_step	18	TWOPOW			
+pkg	LowStart.lean	158	theorem	clean_bound	14	TWOPOW			
+pkg	LowStart.lean	172	theorem	low_failures	16	P2,TWOPOW	TWOPOW		
+pkg	LowTransfer.lean	129	theorem	block_step	36	P2,TWOPOW			
+pkg	LowTransfer.lean	165	theorem	adjacent	16	P2,TWOPOW			
+pkg	LowTransfer.lean	181	theorem	transfer	19	P2,TWOPOW			
+pkg	ManyAddresses.lean	27	theorem	place_lt	9	F		hf	hn
+pkg	ManyAddresses.lean	47	theorem	arg_grids	9	F		hf	i
+pkg	ManyAddresses.lean	56	def	Localized	5		TWOPOW		
+pkg	ManyAddresses.lean	61	theorem	Localized.window	11	TWOPOW			
+pkg	ManyAddresses.lean	72	theorem	piece_localized	22	TWOPOW			
+pkg	ManyBudgets.lean	12	theorem	order_size	12	TWOPOW			
+pkg	ManyCombined.lean	22	theorem	structured_scalar	26	TWOPOW	TWOPOW		
+pkg	ManyCombined.lean	48	theorem	mixed	29	TWOPOW	TWOPOW		
+pkg	ManyDefect.lean	31	theorem	packet_cube	21	TWOPOW			
+pkg	ManyDirections.lean	18	theorem	power_average	10	TWOPOW			
+pkg	ManyDirections.lean	44	def	endpoint	5	TWOPOW			
+pkg	ManyElim.lean	17	theorem	eliminate_simple	18	TWOPOW	TWOPOW		
+pkg	ManyElim.lean	35	theorem	eliminate	35	TWOPOW			
+pkg	ManyElim.lean	73	theorem	eliminate_fin	14	TWOPOW			
+pkg	ManyEndpoint.lean	12	theorem	envelope_power	30	TWOPOW	TWOPOW		
+pkg	ManyEndpoint.lean	42	theorem	structured_test	16	TWOPOW	TWOPOW		
+pkg	ManyExceptional.lean	31	theorem	count_rare	40	TWOPOW	TWOPOW		
+pkg	ManyFour.lean	40	theorem	Localized.four_window	7	TWOPOW			
+pkg	ManyFour.lean	47	theorem	four_mixed	29		TWOPOW		
+pkg	ManyGroup.lean	59	theorem	eliminate_layers	15	TWOPOW			
+pkg	ManyLayer.lean	49	theorem	hollow_cons	29		EV		
+pkg	ManyLinear.lean	36	theorem	shifted_linear	41	TWOPOW	TWOPOW		
+pkg	ManyLocalized.lean	12	def	LocalizedStep	10		F		
+pkg	ManyLocalized.lean	22	theorem	LocalizedStep.transition	33		TWOPOW		
+pkg	ManyParticle.lean	24	theorem	particle_mass	15	TWOPOW			
+pkg	ManyPathDetect.lean	17	theorem	price_lo	8	TWOPOW			
+pkg	ManyPathDetect.lean	31	theorem	integrated_detect	23		TWOPOW		
+pkg	ManyRate.lean	10	theorem	cancel_moment	17	TWOPOW	TWOPOW		
+pkg	ManyRegion.lean	30	def	Prior	4		F		
+pkg	ManyRegion.lean	43	def	Next	5		F		
+pkg	ManyRegion.lean	54	theorem	binary_bound	24		TWOPOW		
+pkg	ManyRetain.lean	49	theorem	retain_band	34	F		hf	place_lt
+pkg	ManyRoots.lean	9	theorem	exceptional_roots	31	F			
+pkg	ManyRoute.lean	41	theorem	route_detect	31	TWOPOW			
+pkg	ManyScaled.lean	13	theorem	scaled_smoothed	39	TWOPOW			
+pkg	ManySingle.lean	14	theorem	paired_particle	26	TWOPOW			
+pkg	ManySmooth.lean	11	theorem	paired_smoothed	27	TWOPOW			
+pkg	ManyStripParticle.lean	38	theorem	strip_particle	30	TWOPOW	TWOPOW		
+pkg	ManyStripRates.lean	11	structure	Rates	12	TWOPOW			
+pkg	ManyStripRates.lean	23	theorem	rates	41		TWOPOW		
+pkg	ManyStripRoom.lean	10	theorem	strip_order	11	TWOPOW			
+pkg	ManyStripSmooth.lean	14	theorem	strip_smooth	61	TWOPOW	TWOPOW		
+pkg	ManyStripTotal.lean	14	theorem	strip_total	37	TWOPOW	TWOPOW		
+pkg	ManyTail.lean	72	theorem	tail_cost	23	F		hf	Low.full_sieve
+pkg	ManyTransfer.lean	19	theorem	to_packet	35	TWOPOW	TWOPOW		
+pkg	ManyWindows.lean	10	def	Top	9		F		
+pkg	ManyWindows.lean	19	def	Transition	10		F		
+pkg	MiddleBand.lean	17	theorem	band	29	F	P2,TWOPOW	hfam	have,omega
+pkg	MiddleBudget.lean	12	def	Money	3		TWOPOW		
+pkg	MiddleBudget.lean	37	theorem	scales	30		TWOPOW		
+pkg	MiddleDirect.lean	30	theorem	direct	42	TWOPOW			
+pkg	MiddleEnergy.lean	11	theorem	zword_energy	20		TWOPOW		
+pkg	MiddleEstimate.lean	36	theorem	estimate	39	P2,TWOPOW			
+pkg	MiddleEstimate.lean	75	theorem	canonical	26	P2,TWOPOW			
+pkg	MiddlePositions.lean	11	theorem	quarter	31	F	HALF	h	fun,hn,mem_filter.mp
+pkg	MiddleRate.lean	34	theorem	normalize	31	F		hf	Low.full_sieve
+pkg	MiddleSelected.lean	15	theorem	selected	47	P2,TWOPOW	TWOPOW		
+pkg	MixBoth.lean	8	theorem	two_ranges	39	F,EV		hf	have,hfac
+pkg	MixConstants.lean	33	theorem	exterior_small	11	F		hf	by
+pkg	MixConstants.lean	44	theorem	mix_room	24	F		hf	have
+pkg	MixingRange.lean	6	theorem	decay_per_pair	30	F,EV		hf	block_witness
+pkg	MixingRange.lean	48	theorem	permutation_numerical	18	F,EV		hf	fun
+pkg	MixingTheorem.lean	12	theorem	permutation_l1	33	F	EV		
+pkg	MixingTheorem.lean	45	theorem	mixing_exponential	29		EV		
+pkg	OneProduct.lean	13	def	Remaining	5		F		
+pkg	OneRemaining.lean	16	def	FixedError	4		F		
+pkg	PairedCancel.lean	10	theorem	cancel	20	TWOPOW	TWOPOW		
+pkg	PairedLayoutBound.lean	31	theorem	Full.bound	65		TWOPOW		
+pkg	PairedLayoutBudget.lean	12	structure	Budget	19	TWOPOW			
+pkg	PairedLayoutChoice.lean	12	theorem	Scale.locate	47	F		hf	place_lt
+pkg	PairedLayoutChoice.lean	94	theorem	Scale.choose	34	F		hf	hi,l.locate
+pkg	PairedLayoutF.lean	60	theorem	Scale.factor_eq	32	F		pow	hm
+pkg	PairedLayoutFinal.lean	14	theorem	final	26	F		pow	cancel,obtain
+pkg	PairedLayoutWeighted.lean	23	theorem	Scale.identify	48	F		pow	omega
+pkg	PairedLayoutWeighted.lean	79	theorem	Scale.weighted_bound	45	F		pow	normalize,rw
+pkg	PairedNormalize.lean	9	theorem	normalize	26	F		hf	UpperLayout.normalize
+pkg	PairedSlopeOffset.lean	21	theorem	Target.offset	27	EV			
+pkg	PairedSlopeOffset.lean	48	theorem	Target.relative	11	EV			
+pkg	Particle.lean	21	theorem	kernel	6	TWOPOW			
+pkg	ParticleActual.lean	12	theorem	actual	42	TWOPOW	TWOPOW		
+pkg	ParticleAggregate.lean	31	def	loss	3		TWOPOW		
+pkg	ParticleExpand.lean	46	theorem	groupMass	12	TWOPOW			
+pkg	ParticleLift.lean	29	theorem	lifted	22	TWOPOW			
+pkg	ParticleMass.lean	38	theorem	mass	17	TWOPOW			
+pkg	ParticleMean.lean	63	theorem	averaged	20	TWOPOW			
+pkg	ParticleMode.lean	42	theorem	value_mass	10	TWOPOW			
+pkg	ParticlePrice.lean	8	theorem	mass_cost	20	TWOPOW			
+pkg	ParticlePrice.lean	28	theorem	loss_cost	23	TWOPOW	TWOPOW		
+pkg	ParticleShift.lean	11	theorem	compare	24	TWOPOW			
+pkg	ParticleTotal.lean	31	theorem	total_bound	27	TWOPOW			
+pkg	PermActual.lean	15	def	ActualMany	7		F		
+pkg	PermActual.lean	22	def	ActualFar	9		F		
+pkg	PermAlphabet.lean	81	theorem	alphabet_gap	32	EV			
+pkg	PermBands.lean	18	theorem	two_bands	18	F		hf	b
+pkg	PermBands.lean	36	theorem	functional_bound	14	F		hf	by,hA
+pkg	PermBands.lean	50	theorem	long_cores	15	F		hf	h'
+pkg	PermCode.lean	148	theorem	sparse_decay	33	EV			
+pkg	PermDense.lean	111	theorem	dense_weighted	45	EV			
+pkg	PermDense.lean	156	theorem	dense_decay	12	EV			
+pkg	PermExterior.lean	23	theorem	exterior_shifted	18	F		hf	have
+pkg	PermExterior.lean	41	theorem	exterior_bound	34	F		hf	by,have
+pkg	PermFar.lean	16	theorem	projected_far	33	F		hf	have,hn,inside_bound
+pkg	PermInside.lean	54	theorem	inside_bound	14	F		hf	exact
+pkg	PermInside.lean	68	theorem	many_inside	15	F			
+pkg	PermMany.lean	16	theorem	many_band	45	F		hf	T.card,h1,has_room,hka,inside_bound
+pkg	PermMasks.lean	90	theorem	masked_energy	19	F		hf	have
+pkg	PermMasks.lean	109	theorem	reserved_masks	30	F		hf	masked_energy
+pkg	PermMasks.lean	139	theorem	absolute_masks	26	F		hf	by
+pkg	PermMasks.lean	165	theorem	absolute_four_blocks	10	F		hf	by
+pkg	PermMass.lean	17	theorem	segment_energy	12	F		hf	e
+pkg	PermMass.lean	37	theorem	dense_bound	52	F,EV		hf	segment_energy
+pkg	PermProjection.lean	54	theorem	complex_projection_bound	11	F		hf	exact
+pkg	PermProjection.lean	88	theorem	real_projection_bound	18	F		hf	_,hs
+pkg	PermProjection.lean	106	theorem	projected_mask_bound	28	F		hf	real_projection_bound
+pkg	PermReserve.lean	96	theorem	reserve_decay	28	EV			
+pkg	PermSparse.lean	54	theorem	mark_mean	19	EV			
+pkg	PermSparse.lean	89	theorem	sparse_size	13	EV			
+pkg	PermSparse.lean	102	theorem	good_mark	17	EV			
+pkg	PermSparse.lean	119	theorem	marks	30	EV			
+pkg	PermTokens.lean	106	theorem	residual_mean	11	EV			
+pkg	PermTokens.lean	117	theorem	good_pair	34	EV			
+pkg	PermTokens.lean	159	theorem	weighted_pairs	29	EV			
+pkg	PermTokens.lean	188	theorem	pairs	15	EV			
+pkg	PhaseEscape.lean	6	def	Spaced	4		COP		
+pkg	Pinning.lean	104	theorem	expand_mass	14	TWOPOW			
+pkg	Pinning.lean	118	theorem	coeff_mass_le	10	TWOPOW	TWOPOW		
+pkg	Pinning.lean	128	theorem	pin_floors	14	TWOPOW			
+pkg	Pinning.lean	142	theorem	pin_on_support	22	TWOPOW			
+pkg	ProgressionAggregate.lean	13	def	RowBound	7		TWOPOW		
+pkg	ProgressionAggregate.lean	37	theorem	aggregate	23	TWOPOW	TWOPOW		
+pkg	ProgressionAllowance.lean	25	theorem	allowance_small	13	TWOPOW	TWOPOW		
+pkg	ProgressionCouple.lean	12	theorem	couple	44	TWOPOW	TWOPOW		
+pkg	ProgressionFixed.lean	19	theorem	fixed	55	TWOPOW			
+pkg	ProgressionLocal.lean	16	theorem	shifted_local	39	TWOPOW	TWOPOW		
+pkg	ProgressionLocal.lean	55	theorem	mixed_local	29	TWOPOW	TWOPOW		
+pkg	ProgressionMain.lean	25	theorem	main_bound	28	TWOPOW			
+pkg	ProgressionPacket.lean	11	theorem	main_word	11	TWOPOW			
+pkg	ProgressionPacket.lean	22	theorem	main_pair	6	TWOPOW			
+pkg	ProgressionPoint.lean	18	theorem	point	57	TWOPOW	TWOPOW		
+pkg	ProgressionRate.lean	36	def	priceFactor	2		TWOPOW		
+pkg	ProgressionRate.lean	38	theorem	price_rate	18		TWOPOW		
+pkg	ProgressionRate.lean	56	def	edgeFactor	3		TWOPOW		
+pkg	ProgressionRate.lean	59	theorem	fees_rate	12		TWOPOW		
+pkg	ProgressionRow.lean	27	def	price	4		TWOPOW		
+pkg	ProgressionRow.lean	46	def	terminal	2		TWOPOW		
+pkg	ProgressionShift.lean	28	theorem	after	24	TWOPOW			
+pkg	Ratio.lean	17	theorem	ratio_relative_error	27	F			
+pkg	Ratio.lean	52	theorem	ratio_counts_pos	17	F			
+pkg	Ratio.lean	72	theorem	ratio_four	25	F			
+pkg	Ratio.lean	97	def	ratioBases	3		F		
+pkg	Ratio.lean	133	theorem	scaled_sieve	22	EV	HALF		
+pkg	Ratio.lean	155	theorem	sieve_two_mod_five	20	EV			
+pkg	Ratio.lean	175	theorem	sieve_three_mod_five	37	EV			
+pkg	Ratio.lean	212	theorem	mod_five_pow_two	5	TWOPOW			
+pkg	Ratio.lean	217	theorem	sieve_pos_on_family	22	F	EV,TWOPOW	hf	by
+pkg	Ratio.lean	239	theorem	ratio_tendsto_four_on_family	13	F			
+pkg	Removal.lean	161	theorem	remove_pivots	22	TWOPOW	TWOPOW		
+pkg	Removal.lean	183	theorem	remove_row	29	TWOPOW	TWOPOW		
+pkg	SeparationPair.lean	6	theorem	reduced_unique	13	COP			
+pkg	SeparationPair.lean	19	theorem	fraction_props	12	F,COP	EV,COP	hf	hu
+pkg	SeparationPair.lean	31	theorem	diag_of_coincidence	38	F,EV		hf	hd,hu,this
+pkg	Sieve.lean	47	theorem	sieve_lower	46	EV	HALF		
+pkg	Sieve.lean	93	theorem	big_square_base	30	F	EV		
+pkg	SignedBlocks.lean	34	theorem	decode_inj	10	F		hf	decode
+pkg	SparseAll.lean	11	theorem	all_lengths	8	F		hf	by,h
+pkg	SparseAll.lean	19	theorem	bridge_at	41	F,P2,TWOPOW		hf	all_lengths,exact,hJ,hlen,omega
+pkg	SparseAll.lean	60	theorem	bridge_input	18		TWOPOW		
+pkg	SparseSeries.lean	22	theorem	sum_at_ref	11	F,EV		hf	fun
+pkg	SparseSeries.lean	38	theorem	sparse_bound	34	F,EV		hf	fun
+pkg	StripCost.lean	17	theorem	cost	22	TWOPOW			
+pkg	StripFixed.lean	17	theorem	fixed	50	TWOPOW	TWOPOW		
+pkg	StripPieces.lean	12	theorem	Scale.limits	11	F		pow	hm
+pkg	StripPieces.lean	23	theorem	Scale.factor_eq	14	F		pow	by
+pkg	StripSingle.lean	27	theorem	single	44	TWOPOW			
+pkg	Strips.lean	218	theorem	strip_outside_card	31		HALF		
+pkg	Strips.lean	249	theorem	strip_outside_small	18	HALF			
+pkg	Strips.lean	267	theorem	strip_finite_cover	23	HALF			
+pkg	TierMass.lean	19	def	pack	19	F,P2,TWOPOW		hf	positivity,sample_l1
+pkg	TokenKernel.lean	16	theorem	inventory_sum	16	EV			
+pkg	TokenKernel.lean	56	theorem	size_facts	22	EV			
+pkg	TokenKernel.lean	85	theorem	local_as_sum	14	EV			
+pkg	TokenKernel.lean	103	theorem	local_tokens	11	EV			
+pkg	TokenKernel.lean	114	def	TokenMixing	6		F		
+pkg	TokenKernel.lean	120	theorem	pointwise_of_tokens	16		EV		
+pkg	TokenKernel.lean	136	theorem	from_tokens	7	F			
+pkg	UpperAverage.lean	36	def	score	3		TWOPOW		
+pkg	UpperAverage.lean	39	def	mainCost	3		TWOPOW		
+pkg	UpperAverage.lean	47	theorem	along	36		TWOPOW		
+pkg	UpperBand.lean	25	structure	Valid	9	EV			
+pkg	UpperComplete.lean	14	theorem	upper_estimate	43		P2		
+pkg	UpperCost.lean	14	theorem	norm_factor	14	TWOPOW	TWOPOW		
+pkg	UpperDerivative.lean	46	def	cost	2		TWOPOW		
+pkg	UpperDerivative.lean	51	theorem	derivative_bound	14	TWOPOW	TWOPOW		
+pkg	UpperFinal.lean	13	theorem	cell_actual	31	P2,TWOPOW			
+pkg	UpperLayoutBudget.lean	8	structure	Budget	10	TWOPOW			
+pkg	UpperLayoutMoment.lean	19	theorem	Pick.cell	22	P2,TWOPOW			
+pkg	UpperLayoutPacket.lean	23	theorem	packet_norm	9		TWOPOW		
+pkg	UpperLayoutPlenty.lean	18	theorem	Pick.plenty	29	P2			
+pkg	UpperLayoutPlenty.lean	47	theorem	plenty	17	P2			
+pkg	UpperLayoutRate.lean	33	theorem	uniform	7	TWOPOW	TWOPOW		
+pkg	UpperNormalize.lean	7	theorem	normalize	23	F		hf	Low.full_sieve
+pkg	UpperPair.lean	31	theorem	sqrt_power	7	TWOPOW			
+pkg	UpperPair.lean	44	theorem	pair_fixed	21	TWOPOW			
+pkg	UpperPair.lean	65	theorem	pair_sum	15	TWOPOW			
+pkg	UpperSlopeComplete.lean	45	theorem	Blocks.dyadic_average	28	P2	P2		
+pkg	UpperSlopeDelta.lean	16	structure	Retained	10	P2,TWOPOW			
+pkg	UpperSlopeDelta.lean	43	theorem	Retained.no_small	17		P2,TWOPOW		
+pkg	UpperSlopeEnergy.lean	20	theorem	cell_energy	25	P2	P2		
+pkg	UpperSlopeMean.lean	51	theorem	cell_mean	22	P2,TWOPOW			
+pkg	UpperSlopePowers.lean	11	def	Dyadic	2	P2	TWOPOW		
+pkg	UpperSlopePowers.lean	13	theorem	Dyadic.mul	5	P2			
+pkg	UpperSlopePowers.lean	18	theorem	Dyadic.pow	4	P2			
+pkg	UpperSlopePowers.lean	22	theorem	Dyadic.pos	4	P2			
+pkg	UpperSlopePowers.lean	26	theorem	Dyadic.dvd	5	P2			
+pkg	UpperSlopePowers.lean	31	theorem	Dyadic.comparable	5	P2	P2		
+pkg	UpperSlopePowers.lean	36	theorem	Window.retained	19	P2			
+pkg	UpperSlopePowers.lean	66	theorem	Nuisance.of_cube	12	P2			
+pkg	UpperSlopeScale.lean	52	theorem	obstruction	64	EV			
+pkg	UpperSlopeTests.lean	24	inductive	Nuisance	7	EV			
+pkg	UpperSlopeTests.lean	52	theorem	cubic_test	10	EV			
+pkg	UpperWindow.lean	93	theorem	point	35	TWOPOW	TWOPOW		
+pkg	WeightedRows.lean	30	theorem	response_saves	13	F		hf	using
+pkg	WeylMasked.lean	28	theorem	mask_sizes	12	F		hf	Low.full_sieve,hn
+pkg	WeylMasked.lean	40	theorem	normalization	24	F		hf	by
+pkg	WeylMasked.lean	79	theorem	masked_average	38	F		hf	hw,normalization
+pkg	WindowChoices.lean	7	structure	Rates	12	TWOPOW			
+pkg	WindowChoices.lean	19	theorem	choose	32		TWOPOW		
+pkg	WindowWidth.lean	8	structure	Limit	5	TWOPOW			
+pkg	WindowWidth.lean	13	theorem	limit	13		TWOPOW		
+pkg	WindowWidth.lean	48	theorem	sparsity	13	TWOPOW			
+pkg	Words.lean	71	theorem	test_indicator	18	EV			
+pkg	Words.lean	89	theorem	rewrite_indicator	12	EV			
+pkg	Words.lean	101	theorem	sum_words	18	EV			

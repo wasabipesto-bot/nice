@@ -1,0 +1,544 @@
+tag	file	line	kind	name	lines	stmt_flags	body_flags	fam_arg_names	fam_passed_to
+gen39	AuxAvoidance.lean	292	theorem	reductionU	13	P2,TWOPOW			
+gen39	AuxAvoidance.lean	305	theorem	cube_avoidance	13	P2,TWOPOW			
+gen39	AuxAvoidance.lean	318	theorem	inclusion_from_square	42	P2,TWOPOW			
+gen39	AuxCarries.lean	313	def	sign	2		EV		
+gen39	AuxCarries.lean	328	theorem	faces	27		EV		
+gen39	AuxCarries.lean	419	theorem	reflect_many	44	TWOPOW	TWOPOW		
+gen39	AuxCarries.lean	463	theorem	cauchy	25	TWOPOW			
+gen39	AuxCarries.lean	504	theorem	cancel_phase	27		EV		
+gen39	AuxCarries.lean	561	theorem	translated	9		TWOPOW		
+gen39	AuxCentered.lean	37	theorem	faceAH	12		EV		
+gen39	AuxCentered.lean	109	theorem	power_wordAH	25	TWOPOW			
+gen39	AuxCentered.lean	139	theorem	contraction_boundAH	14		TWOPOW		
+gen39	AuxCentered.lean	153	theorem	centered_wordAH	11	TWOPOW			
+gen39	AuxCentered.lean	197	theorem	centered_denseAH	43	TWOPOW			
+gen39	AuxCentered.lean	307	def	discrepancyAH	2		TWOPOW		
+gen39	AuxCentered.lean	309	theorem	discrepancy_rateAH	16		TWOPOW		
+gen39	AuxCentered.lean	327	theorem	bill_rateAH	37		TWOPOW		
+gen39	AuxCentered.lean	374	theorem	cost_rateAH	19		TWOPOW		
+gen39	AuxCentered.lean	393	theorem	savingAH	30	TWOPOW			
+gen39	AuxCentered.lean	443	theorem	final_savingAH	30	TWOPOW			
+gen39	AuxCentered.lean	473	theorem	dense_productAH	74	TWOPOW	TWOPOW		
+gen39	AuxComparison.lean	513	theorem	low_savedL	53	P2,TWOPOW			
+gen39	AuxComparison.lean	566	theorem	retained_low	7	P2,TWOPOW			
+gen39	AuxComparison.lean	573	theorem	cube_of_high	5	P2,TWOPOW			
+gen39	AuxComparison.lean	578	theorem	comparisons_of_high	22	P2,TWOPOW			
+gen39	AuxComparison.lean	808	theorem	short_massH	41	P2,TWOPOW			
+gen39	AuxComparison.lean	1369	theorem	retained_high	53	P2,TWOPOW			
+gen39	AuxComparison.lean	1422	theorem	cube_comparison	4	P2,TWOPOW			
+gen39	AuxComparison.lean	1426	theorem	full_comparisons	10	P2,TWOPOW			
+gen39	AuxComparison.lean	1436	theorem	exterior_power_two	90	P2,TWOPOW			
+gen39	AuxCube.lean	449	theorem	collar_power	13	P2,TWOPOW			
+gen39	AuxCube.lean	462	theorem	cube_window_bounds	24	P2,TWOPOW			
+gen39	AuxCube.lean	486	theorem	cube_reduction	12	P2,TWOPOW			
+gen39	AuxCube.lean	498	theorem	comparisons_of_moment	21	P2,TWOPOW			
+gen39	AuxCube.lean	754	theorem	cube_from_long	19	P2,TWOPOW			
+gen39	AuxCube.lean	1177	theorem	height_truncation	43	P2,TWOPOW			
+gen39	AuxCube.lean	1220	theorem	comparisons_of_long	21	P2,TWOPOW			
+gen39	AuxCube.lean	1526	theorem	comparisons_of_waves	101	P2,TWOPOW			
+gen39	AuxDense.lean	87	theorem	power_gapAH	6	EV			
+gen39	AuxDense.lean	255	theorem	bill_boundAH	41		TWOPOW		
+gen39	AuxDense.lean	340	def	integrationAH	3		TWOPOW		
+gen39	AuxDense.lean	380	theorem	pointAH	50	TWOPOW	TWOPOW		
+gen39	AuxDense.lean	458	theorem	integratedAH	45	TWOPOW			
+gen39	AuxDense.lean	530	theorem	ratiosAH	29	TWOPOW	TWOPOW		
+gen39	AuxDense.lean	574	theorem	possible_blockAH	56	TWOPOW			
+gen39	AuxDense.lean	787	structure	DataAH	36	TWOPOW			
+gen39	AuxDense.lean	823	theorem	rowsAH	62	TWOPOW			
+gen39	AuxDense.lean	890	theorem	lower_momentAH	14	TWOPOW			
+gen39	AuxDense.lean	904	def	passesAH	6		TWOPOW		
+gen39	AuxDense.lean	1039	theorem	unpower_eqAH	6	TWOPOW			
+gen39	AuxDense.lean	1060	theorem	denseAH	83	TWOPOW			
+gen39	AuxDistribution.lean	397	theorem	no_smallAC	11	TWOPOW			
+gen39	AuxDistribution.lean	434	structure	BoxAC	5	TWOPOW			
+gen39	AuxDistribution.lean	956	theorem	ScaleAC.box	38	TWOPOW	EV		
+gen39	AuxDistribution.lean	1075	theorem	slope_seriesAC	34	TWOPOW			
+gen39	AuxDistribution.lean	1141	theorem	choose_twoAC	27		P2		
+gen39	AuxDistribution.lean	1168	def	levelsAC	2		TWOPOW		
+gen39	AuxDistribution.lean	1170	theorem	dir_majorAC	23	TWOPOW	TWOPOW		
+gen39	AuxDistribution.lean	1193	theorem	dir_sumAC	32	TWOPOW	TWOPOW		
+gen39	AuxDistribution.lean	1253	theorem	polynomial_feeAC	75	TWOPOW			
+gen39	AuxEntropy.lean	325	theorem	combined	44	P2,COP,TWOPOW			
+gen39	AuxEntropy.lean	371	theorem	ticket_small	17		TWOPOW		
+gen39	AuxEntropy.lean	626	def	valid	2		COP		
+gen39	AuxEntropy.lean	715	theorem	sum_bound	60	P2,TWOPOW			
+gen39	AuxEntropy.lean	775	def	phases	4		COP		
+gen39	AuxEntropy.lean	783	theorem	identifies	29	P2,TWOPOW	TWOPOW		
+gen39	AuxEntropy.lean	840	theorem	uniform	44	P2,TWOPOW			
+gen39	AuxEntropy.lean	901	def	coeff	4		TWOPOW		
+gen39	AuxEntropy.lean	971	theorem	section_five	25	P2,TWOPOW			
+gen39	AuxFourCorners.lean	1096	theorem	momentX	46	TWOPOW			
+gen39	AuxFourCorners.lean	1178	theorem	blur_error	44	TWOPOW			
+gen39	AuxFourCorners.lean	1228	theorem	ReadyX.transfer	10	TWOPOW			
+gen39	AuxFourCorners.lean	1399	theorem	short_twistX	16	TWOPOW			
+gen39	AuxFourCorners.lean	1415	theorem	short_plainX	88	TWOPOW			
+gen39	AuxGuardPhases.lean	249	theorem	guard_bounds	30	P2,TWOPOW			
+gen39	AuxGuardPhases.lean	320	theorem	digit_tail	21	TWOPOW			
+gen39	AuxGuardPhases.lean	420	theorem	recover	19	COP	COP		
+gen39	AuxGuardPhases.lean	439	theorem	identify	19	COP			
+gen39	AuxGuardPhases.lean	458	theorem	nonzero_block	11	COP			
+gen39	AuxGuardPhases.lean	471	theorem	support_lower	17	COP			
+gen39	AuxGuardPhases.lean	637	theorem	tail	22	TWOPOW			
+gen39	AuxGuardPhases.lean	1175	theorem	active_nonempty	18	COP			
+gen39	AuxGuardPhases.lean	1772	theorem	GuardBounds.phase_bound	25	COP			
+gen39	AuxGuardPhases.lean	1797	theorem	power_phase	25	P2,COP,TWOPOW			
+gen39	AuxGuardPhases.lean	1835	theorem	absorb_factor	16		TWOPOW		
+gen39	AuxGuardPhases.lean	1938	theorem	phase_decay	130	P2,COP,TWOPOW			
+gen39	AuxInclusion.lean	183	theorem	transferZ	50	P2,TWOPOW			
+gen39	AuxInclusion.lean	236	theorem	span_boundsZ	86	P2,TWOPOW	TWOPOW		
+gen39	AuxInclusion.lean	375	theorem	readyZ	77	P2,TWOPOW			
+gen39	AuxInclusion.lean	455	theorem	unitsZ	27	TWOPOW			
+gen39	AuxInclusion.lean	482	theorem	baseZ	29	TWOPOW			
+gen39	AuxInclusion.lean	511	theorem	prefixZ	40	TWOPOW			
+gen39	AuxInclusion.lean	551	theorem	stepZ	18	TWOPOW			
+gen39	AuxInclusion.lean	569	theorem	lowZ	24	TWOPOW			
+gen39	AuxInclusion.lean	641	theorem	budgetZ	33	P2,TWOPOW			
+gen39	AuxInclusion.lean	691	theorem	scalesZ	17	P2,TWOPOW			
+gen39	AuxInclusion.lean	708	theorem	qbaseZ	4	P2,TWOPOW			
+gen39	AuxInclusion.lean	712	theorem	start_lossZ	27	P2,TWOPOW			
+gen39	AuxInclusion.lean	753	theorem	openZ	21	P2,TWOPOW			
+gen39	AuxInclusion.lean	776	theorem	classZ	21	P2,TWOPOW			
+gen39	AuxInclusion.lean	797	theorem	guardZ	28	P2,TWOPOW			
+gen39	AuxInclusion.lean	840	theorem	count_errorZ	29	P2,TWOPOW			
+gen39	AuxInclusion.lean	882	theorem	inclusionZ	29	P2,TWOPOW			
+gen39	AuxInclusion.lean	956	theorem	uniform_lossZ	18	P2,TWOPOW			
+gen39	AuxInclusion.lean	974	theorem	roomZ	16	P2,TWOPOW	TWOPOW		
+gen39	AuxInclusion.lean	990	theorem	fixed_labelsZ	51	P2,TWOPOW			
+gen39	AuxInclusion.lean	1055	theorem	energy_rateZ	5	P2,TWOPOW			
+gen39	AuxInclusion.lean	1060	theorem	energy_budgetZ	11	P2,TWOPOW	TWOPOW		
+gen39	AuxInclusion.lean	1075	theorem	abundantZ	24	P2,TWOPOW	TWOPOW		
+gen39	AuxInclusion.lean	1110	theorem	log_powerZ	24	P2,TWOPOW	TWOPOW		
+gen39	AuxInclusion.lean	1137	theorem	quiet_biasZ	31	P2,TWOPOW			
+gen39	AuxInclusion.lean	1179	theorem	populationZ	16	P2,TWOPOW			
+gen39	AuxInclusion.lean	1213	theorem	conj3_of_middleZ	95	P2,TWOPOW	TWOPOW		
+gen39	AuxIntercept.lean	681	theorem	mesh_scales	37	P2,TWOPOW			
+gen39	AuxIntercept.lean	764	theorem	moment_from_grid	28	P2,TWOPOW			
+gen39	AuxIntercept.lean	792	theorem	square_from_independent_grid	17	P2,TWOPOW			
+gen39	AuxIntercept.lean	1064	theorem	actual_trim	24	P2,TWOPOW			
+gen39	AuxIntercept.lean	1425	theorem	clean_approx	19	P2,TWOPOW			
+gen39	AuxIntercept.lean	1444	theorem	grid_from_minor	13	P2,TWOPOW			
+gen39	AuxIntercept.lean	1457	theorem	square_from_minor	15	P2,TWOPOW			
+gen39	AuxIntercept.lean	1693	theorem	pair_limit	49		COP		
+gen39	AuxIntercept.lean	1783	def	gcdCut	2	COP			
+gen39	AuxIntercept.lean	1785	theorem	bad_rate	28	COP	COP		
+gen39	AuxIntercept.lean	1813	theorem	good_rate	41		HALF,COP		
+gen39	AuxIntercept.lean	1856	theorem	numerical_bound	16		COP		
+gen39	AuxIntercept.lean	1872	theorem	spectral_bound	22		COP		
+gen39	AuxIntercept.lean	1908	theorem	divisor_rate	10	P2,TWOPOW	P2,TWOPOW		
+gen39	AuxIntercept.lean	1922	theorem	minor_from_cost	24	P2,TWOPOW			
+gen39	AuxIntercept.lean	1946	theorem	square_from_cost	17	P2,TWOPOW			
+gen39	AuxIntercept.lean	2205	theorem	ladder	57	TWOPOW	TWOPOW		
+gen39	AuxIntercept.lean	2262	theorem	spike_sum	16	TWOPOW	TWOPOW		
+gen39	AuxIntercept.lean	2315	theorem	minor_estimate	47	P2,TWOPOW	TWOPOW		
+gen39	AuxIntercept.lean	2362	theorem	square_arithmetic	5	P2,TWOPOW			
+gen39	AuxIntercept.lean	2367	theorem	comparisons_of_cube	112	P2,TWOPOW			
+gen39	AuxIteration.lean	47	theorem	LawAE.jensen	8	TWOPOW			
+gen39	AuxIteration.lean	202	theorem	poweredAE	26	TWOPOW	TWOPOW		
+gen39	AuxIteration.lean	266	theorem	lift_budgetAE	9		TWOPOW		
+gen39	AuxIteration.lean	303	theorem	consAE	14	TWOPOW	TWOPOW		
+gen39	AuxIteration.lean	317	theorem	signedAE	22	TWOPOW			
+gen39	AuxIteration.lean	339	theorem	iterationAE	31	TWOPOW			
+gen39	AuxIteration.lean	575	theorem	discreteAE	35	TWOPOW			
+gen39	AuxIteration.lean	750	theorem	sample_testAE	58	TWOPOW	TWOPOW		
+gen39	AuxIteration.lean	972	def	lossAE	2		TWOPOW		
+gen39	AuxIteration.lean	1097	theorem	section13AE	39	TWOPOW			
+gen39	AuxLegalDense.lean	122	theorem	legalAI	30	P2,TWOPOW			
+gen39	AuxMiddle.lean	312	theorem	dyadic	9	P2,TWOPOW			
+gen39	AuxMiddle.lean	658	theorem	Scale.of_band	7	TWOPOW	P2		
+gen39	AuxMiddle.lean	942	theorem	vertical	30	EV			
+gen39	AuxNice3.lean	46	def	powTwoFamily	5	F	P2,TWOPOW		
+gen39	AuxNice3.lean	99	def	conj3	8		F		
+gen39	AuxNice3.lean	252	theorem	conj3_of_estimates	34	F			
+gen39	AuxNice3.lean	312	theorem	conj3_of_comparison	28	F			
+gen39	AuxNice3.lean	1010	theorem	alphabet_expand	24		TWOPOW		
+gen39	AuxNice3.lean	1034	theorem	alphabet_product	36	TWOPOW			
+gen39	AuxNice3.lean	1081	theorem	exponential_moment	42	TWOPOW			
+gen39	AuxNice3.lean	1155	theorem	single_tail	21	TWOPOW			
+gen39	AuxNice3.lean	1176	theorem	grid_exterior	40	TWOPOW			
+gen39	AuxNice3.lean	1228	structure	ExteriorData	21	TWOPOW			
+gen39	AuxNice3.lean	1255	theorem	conj3_of_windows	19	F			
+gen39	AuxNice3.lean	1353	theorem	avoided_error	17		P2		
+gen39	AuxNice3.lean	1370	theorem	dyadic_split	34	P2			
+gen39	AuxNice3.lean	1407	theorem	dyadic_three	10	P2,TWOPOW	P2		
+gen39	AuxNice3.lean	1417	theorem	units_separate	10	TWOPOW	P2		
+gen39	AuxNice3.lean	1427	theorem	affine_injective	13	TWOPOW	P2		
+gen39	AuxNice3.lean	1466	theorem	block_slopes	61	TWOPOW	COP,TWOPOW		
+gen39	AuxNice3.lean	1555	theorem	step_cost	12	TWOPOW			
+gen39	AuxNice3.lean	1567	theorem	regular_cost	32	TWOPOW	COP		
+gen39	AuxNice3.lean	1680	theorem	first_cost	11	TWOPOW			
+gen39	AuxNice3.lean	1691	theorem	prefix_cost	32	TWOPOW			
+gen39	AuxNice3.lean	1729	theorem	low_step	18	TWOPOW			
+gen39	AuxNice3.lean	1747	theorem	low_clear	13	TWOPOW			
+gen39	AuxNice3.lean	1766	theorem	low_collisions	10	TWOPOW			
+gen39	AuxNice3.lean	1776	theorem	family_low	14	TWOPOW			
+gen39	AuxNice3.lean	1790	theorem	sign_count	37	TWOPOW			
+gen39	AuxNice3.lean	1848	theorem	sign_sum	20	TWOPOW			
+gen39	AuxNice3.lean	1904	theorem	refresh_sum	40	TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	1975	theorem	signed_transfer	30	TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	2493	theorem	joint_start_loss	33	TWOPOW			
+gen39	AuxNice3.lean	2546	theorem	opening_from_start	28	TWOPOW			
+gen39	AuxNice3.lean	2606	theorem	mode_block	58	EV	P2,TWOPOW		
+gen39	AuxNice3.lean	2664	theorem	primitive_modes	28	EV,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	2877	theorem	mode_reduction	24	EV,TWOPOW	EV,TWOPOW		
+gen39	AuxNice3.lean	2901	theorem	active_count	11	TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	2989	theorem	mode_energy	16	TWOPOW	P2,TWOPOW		
+gen39	AuxNice3.lean	3005	theorem	low_grid_mixing	29	TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	3163	theorem	uniform_energy	14	TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	3177	theorem	actual_mixing	17	TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	3194	theorem	weighted_mixing	25	TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	3227	theorem	resonant_size	28	COP	COP		
+gen39	AuxNice3.lean	3270	theorem	quadratic_energy	41	COP			
+gen39	AuxNice3.lean	3338	theorem	offset_correlation	7	COP			
+gen39	AuxNice3.lean	3404	theorem	offset_energy	17	COP	COP		
+gen39	AuxNice3.lean	3423	theorem	gcd_product	7	COP	COP		
+gen39	AuxNice3.lean	3450	theorem	gcd_sum	20	COP	COP		
+gen39	AuxNice3.lean	3470	theorem	root_gcd_bound	22	COP	COP		
+gen39	AuxNice3.lean	3495	theorem	gcd_sum_real	4	COP	COP		
+gen39	AuxNice3.lean	3499	theorem	wave_bound	10	COP	COP		
+gen39	AuxNice3.lean	3509	theorem	band_energy	13		COP		
+gen39	AuxNice3.lean	3522	theorem	linear_energy	42		COP		
+gen39	AuxNice3.lean	3564	theorem	dyadic_divisors	16	P2,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	3580	theorem	reverse_gcd	10	COP	COP		
+gen39	AuxNice3.lean	3590	theorem	reverse_energy	17		COP		
+gen39	AuxNice3.lean	3744	theorem	reduced_low_mixing	20	TWOPOW			
+gen39	AuxNice3.lean	3838	theorem	dyadic_transfer_bound	24	P2,TWOPOW			
+gen39	AuxNice3.lean	4474	theorem	low_pair_bound	18	TWOPOW	P2		
+gen39	AuxNice3.lean	4737	theorem	low_word_mix	33	TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	4770	theorem	low_step_bound	50	TWOPOW			
+gen39	AuxNice3.lean	4871	theorem	cost_square	24	TWOPOW			
+gen39	AuxNice3.lean	4904	theorem	rate_step	23	TWOPOW	P2		
+gen39	AuxNice3.lean	4927	theorem	tau_linear	5	TWOPOW			
+gen39	AuxNice3.lean	4932	theorem	block_divisors	6	TWOPOW	P2		
+gen39	AuxNice3.lean	4938	theorem	block_step	46	P2,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	4984	theorem	low_adjacent	17	P2,TWOPOW			
+gen39	AuxNice3.lean	5001	theorem	low_survival	19	P2,TWOPOW			
+gen39	AuxNice3.lean	5020	theorem	lowCount_error	19	P2,TWOPOW			
+gen39	AuxNice3.lean	5058	theorem	speed_multiplicity	36	EV,TWOPOW	EV,TWOPOW		
+gen39	AuxNice3.lean	5170	theorem	slope_energy	34	EV,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	5234	theorem	varying_mode	20	EV,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	5254	theorem	varying_grid	30	EV,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	5284	theorem	progression_multiplicity	18	COP	COP		
+gen39	AuxNice3.lean	5310	theorem	progression_energy	31	COP,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	5356	theorem	prog_square	14	COP,TWOPOW			
+gen39	AuxNice3.lean	5389	theorem	progressions_max	29	COP,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	5460	theorem	selected_progressions	44	COP,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	5522	theorem	joint_numeric	17	TWOPOW			
+gen39	AuxNice3.lean	5539	theorem	joint_transfer	36	COP,TWOPOW	COP,TWOPOW		
+gen39	AuxNice3.lean	5622	theorem	uneven_bound	14	EV			
+gen39	AuxNice3.lean	5636	theorem	uneven_centered	25	EV			
+gen39	AuxNice3.lean	5661	theorem	inventory_budget	28	TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	5689	theorem	wide_divisors	9	P2,TWOPOW	P2,TWOPOW		
+gen39	AuxNice3.lean	5701	theorem	joint_digits	40	P2,TWOPOW	EV,COP,TWOPOW		
+gen39	AuxNice3.lean	5858	theorem	history_estimate	58	P2,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	5988	theorem	joint_unit	9		EV		
+gen39	AuxNice3.lean	6063	theorem	unfrozen_estimate	45	P2,TWOPOW			
+gen39	AuxNice3.lean	6163	theorem	guarded_transfer	32	P2,TWOPOW			
+gen39	AuxNice3.lean	6239	theorem	joint_step	36	P2,TWOPOW			
+gen39	AuxNice3.lean	6395	theorem	history_estimate	50	P2,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	6449	theorem	joint_unit	9		EV		
+gen39	AuxNice3.lean	6516	theorem	unfrozen_estimate	37	P2,TWOPOW			
+gen39	AuxNice3.lean	6555	theorem	guarded_transfer	24	P2,TWOPOW			
+gen39	AuxNice3.lean	6579	theorem	joint_step	36	P2,TWOPOW			
+gen39	AuxNice3.lean	6810	structure	Scale	8	P2,TWOPOW			
+gen39	AuxNice3.lean	6818	theorem	ratio_step	36		P2		
+gen39	AuxNice3.lean	6884	theorem	joint_transfer_complete	26		TWOPOW		
+gen39	AuxNice3.lean	6923	theorem	exterior_iteration	32	P2,TWOPOW			
+gen39	AuxNice3.lean	10730	theorem	absorb_head	12		TWOPOW		
+gen39	AuxNice3.lean	10742	theorem	one_drop	31	P2,TWOPOW			
+gen39	AuxNice3.lean	10773	theorem	bounded_drop	24	P2,TWOPOW			
+gen39	AuxNice3.lean	10797	theorem	leading_transfer	25	P2,TWOPOW			
+gen39	AuxNice3.lean	11338	theorem	split_drop	32	P2,TWOPOW			
+gen39	AuxNice3.lean	11370	theorem	common_depth	26	P2,TWOPOW			
+gen39	AuxNice3.lean	11396	theorem	unequal_transfer	38	P2,TWOPOW			
+gen39	AuxNice3.lean	11434	theorem	residue_sum	18	COP	COP		
+gen39	AuxNice3.lean	11458	theorem	drift_cap	33	COP			
+gen39	AuxNice3.lean	11491	theorem	independent_residue	41	COP			
+gen39	AuxNice3.lean	11561	theorem	independent_low	47	COP			
+gen39	AuxNice3.lean	11677	theorem	product_low	22	P2,TWOPOW			
+gen39	AuxNice3.lean	11770	theorem	start_independent	21	COP			
+gen39	AuxNice3.lean	11791	theorem	two_starts	33	P2,COP,TWOPOW			
+gen39	AuxNice3.lean	11915	theorem	separation_rate	16	P2,TWOPOW			
+gen39	AuxNice3.lean	11931	theorem	period_coprime	5	COP	COP		
+gen39	AuxNice3.lean	11940	theorem	room	31	P2,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	11971	theorem	four_groups	54	P2,TWOPOW	COP		
+gen39	AuxNice3.lean	12092	theorem	start_budget	22	P2,TWOPOW			
+gen39	AuxNice3.lean	12116	theorem	block_choice	13	P2,TWOPOW			
+gen39	AuxNice3.lean	12135	theorem	uniform_four_groups	29	P2,TWOPOW			
+gen39	AuxNice3.lean	12164	def	bandBlock	2		TWOPOW		
+gen39	AuxNice3.lean	12166	theorem	band_index	38	P2,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	12204	theorem	block_size	10	P2,TWOPOW			
+gen39	AuxNice3.lean	12243	theorem	block_card	37	P2,TWOPOW			
+gen39	AuxNice3.lean	12280	theorem	population	9	P2,TWOPOW			
+gen39	AuxNice3.lean	12289	theorem	root_cap	43	P2,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	12362	theorem	normalized_groups	32	P2,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	12417	theorem	exclusion_cap	16	P2,TWOPOW			
+gen39	AuxNice3.lean	12449	theorem	build_band	55	P2,TWOPOW			
+gen39	AuxNice3.lean	12589	theorem	joint_start_loss	43	TWOPOW			
+gen39	AuxNice3.lean	12704	theorem	budget_bound	19	P2,TWOPOW			
+gen39	AuxNice3.lean	12729	theorem	opening_lower	11	P2,TWOPOW			
+gen39	AuxNice3.lean	12740	theorem	class_lower	22	P2,TWOPOW			
+gen39	AuxNice3.lean	12762	theorem	cost_small	18		TWOPOW		
+gen39	AuxNice3.lean	12824	theorem	finite_class	36	P2,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	12862	theorem	span_bounds	84	P2,TWOPOW	TWOPOW		
+gen39	AuxNice3.lean	13001	theorem	ready	73	P2,TWOPOW			
+gen39	AuxNice3.lean	13074	theorem	LegalBand.class_estimates	10	P2,TWOPOW			
+gen39	AuxNice3.lean	13088	theorem	union_estimates	667	P2,TWOPOW			
+gen39	AuxParameters.lean	6	theorem	mod_five	9	TWOPOW			
+gen39	AuxParameters.lean	20	theorem	parameter_room	23	P2,TWOPOW			
+gen39	AuxParameters.lean	43	theorem	power_classes	20	P2,TWOPOW			
+gen39	AuxParameters.lean	65	theorem	allowed_nonempty	11	P2,TWOPOW	EV		
+gen39	AuxParameters.lean	166	theorem	canonical_estimates	25	P2,TWOPOW			
+gen39	AuxReserved.lean	221	theorem	actual_majorR	18	P2,TWOPOW			
+gen39	AuxReserved.lean	245	theorem	square_reductionR	19	P2,TWOPOW			
+gen39	AuxReserved.lean	286	theorem	moment_from_gridR	28	P2,TWOPOW			
+gen39	AuxReserved.lean	314	theorem	square_from_independent_gridR	6	P2,TWOPOW			
+gen39	AuxReserved.lean	328	theorem	actual_trimR	15	P2,TWOPOW			
+gen39	AuxReserved.lean	354	theorem	clean_approxR	19	P2,TWOPOW			
+gen39	AuxReserved.lean	373	theorem	grid_from_minorR	13	P2,TWOPOW			
+gen39	AuxReserved.lean	386	theorem	square_from_minorR	6	P2,TWOPOW			
+gen39	AuxReserved.lean	392	theorem	minor_from_costR	24	P2,TWOPOW			
+gen39	AuxReserved.lean	416	theorem	square_from_costR	6	P2,TWOPOW			
+gen39	AuxReserved.lean	422	theorem	square_arithmeticR	15	P2,TWOPOW			
+gen39	AuxReserved.lean	638	theorem	square_avoidanceR	29	P2,TWOPOW			
+gen39	AuxReserved.lean	667	theorem	inclusion_from_chargeR	26	P2,TWOPOW			
+gen39	AuxReserved.lean	854	theorem	combinedR	33	P2,TWOPOW			
+gen39	AuxReserved.lean	887	theorem	sum_boundR	60	P2,TWOPOW			
+gen39	AuxReserved.lean	951	theorem	uniformR	32	P2,TWOPOW			
+gen39	AuxReserved.lean	997	theorem	inclusion_from_decayR	31	P2,TWOPOW			
+gen39	AuxReserved.lean	1028	theorem	productR	29	TWOPOW			
+gen39	AuxReserved.lean	1057	theorem	momentR	53	TWOPOW			
+gen39	AuxReserved.lean	1427	theorem	decay_oneR	64	P2,COP,TWOPOW	TWOPOW		
+gen39	AuxReserved.lean	1491	def	allowanceR	1		TWOPOW		
+gen39	AuxReserved.lean	1492	theorem	allowance_sizeR	6		TWOPOW		
+gen39	AuxReserved.lean	1498	theorem	all_decayR	40	P2,TWOPOW	TWOPOW		
+gen39	AuxReserved.lean	1542	theorem	upperR	26	P2,TWOPOW			
+gen39	AuxReserved.lean	1568	theorem	exterior_inclusionR	37	P2,TWOPOW			
+gen39	AuxReserved.lean	1605	theorem	grid_budgetR	35	TWOPOW	TWOPOW		
+gen39	AuxReserved.lean	1644	theorem	balanced_countR	76	P2,TWOPOW	EV		
+gen39	AuxReserved.lean	1720	theorem	conj3_of_balanced_middleR	111	P2,TWOPOW	TWOPOW		
+gen39	AuxSelection.lean	398	theorem	baseAI	11	P2,TWOPOW			
+gen39	AuxSelection.lean	475	theorem	fixedAI	58	P2,TWOPOW	TWOPOW		
+gen39	AuxSelection.lean	533	def	lossAI	1		TWOPOW		
+gen39	AuxSelection.lean	563	theorem	budgetAI	39	TWOPOW	TWOPOW		
+gen39	AuxSelection.lean	602	theorem	ratesAI	28		TWOPOW		
+gen39	AuxSelection.lean	664	theorem	uniformAI	42	P2,TWOPOW	TWOPOW		
+gen39	AuxSelection.lean	728	theorem	dense_uniformAI	45	P2,TWOPOW			
+gen39	AuxSelection.lean	980	theorem	section15AI	44	P2,TWOPOW			
+gen39	AuxSelection.lean	1043	theorem	exponentialAI	64	P2,TWOPOW			
+gen39	AuxShear.lean	35	theorem	mult_energyZ	7	COP			
+gen39	AuxShear.lean	42	theorem	capZ	5		COP		
+gen39	AuxShear.lean	47	theorem	looseZ	16	TWOPOW			
+gen39	AuxShear.lean	63	theorem	forceZ	30	TWOPOW			
+gen39	AuxShear.lean	96	theorem	separateZ	50	TWOPOW			
+gen39	AuxShear.lean	149	theorem	shear_meanZ	70	TWOPOW			
+gen39	AuxShear.lean	653	theorem	GroupZ.discard	43	TWOPOW			
+gen39	AuxShear.lean	725	theorem	mix_pairZ	50	EV			
+gen39	AuxShear.lean	926	theorem	plain_gridZ	23	EV,TWOPOW			
+gen39	AuxShear.lean	949	theorem	signed_gridZ	36	EV,TWOPOW			
+gen39	AuxShear.lean	985	theorem	comparison_gridZ	56	EV,TWOPOW			
+gen39	AuxShear.lean	1055	theorem	column_eqZ	14	EV			
+gen39	AuxShear.lean	1109	theorem	totalZ	15	TWOPOW			
+gen39	AuxShear.lean	1127	theorem	aggregateZ	51	EV,TWOPOW			
+gen39	AuxShear.lean	1178	theorem	comparison_keptZ	20	EV,TWOPOW			
+gen39	AuxShear.lean	1198	theorem	low_shiftsZ	17	TWOPOW			
+gen39	AuxShear.lean	1291	theorem	differenceZ	14	EV			
+gen39	AuxShear.lean	1883	theorem	key_injZ	39		EV		
+gen39	AuxShear.lean	2179	theorem	comparison_highZ	136	EV,TWOPOW			
+gen39	AuxShiftLaws.lean	709	theorem	lift_billAF	28		TWOPOW		
+gen39	AuxShiftLaws.lean	750	theorem	poweredAF	10	TWOPOW	TWOPOW		
+gen39	AuxShiftLaws.lean	760	theorem	consAF	14	TWOPOW	TWOPOW		
+gen39	AuxShiftLaws.lean	774	theorem	signedAF	22	TWOPOW			
+gen39	AuxShiftLaws.lean	796	theorem	iterationAF	30	TWOPOW			
+gen39	AuxShiftLaws.lean	826	theorem	discreteAF	20	TWOPOW			
+gen39	AuxShiftLaws.lean	846	theorem	section13AF	41	TWOPOW			
+gen39	AuxSlopes.lean	33	theorem	gcdAG	18	COP	COP		
+gen39	AuxSlopes.lean	51	theorem	gaussAG	31		COP		
+gen39	AuxSlopes.lean	100	theorem	feeAG	9	TWOPOW			
+gen39	AuxSlopes.lean	109	theorem	totalAG	25	TWOPOW			
+gen39	AuxSlopes.lean	140	theorem	smallAG	19	TWOPOW			
+gen39	AuxSlopes.lean	259	structure	BaseAG	8	TWOPOW			
+gen39	AuxSlopes.lean	333	theorem	ratio_powAG	8	TWOPOW			
+gen39	AuxSlopes.lean	341	theorem	separateAG	52		P2		
+gen39	AuxSlopes.lean	534	theorem	exceptionalAG	51	TWOPOW			
+gen39	AuxSlopes.lean	1216	theorem	section15AG	22	TWOPOW			
+gen39	AuxSlopes.lean	1299	theorem	total_boundAG	29	TWOPOW			
+gen39	AuxSlopes.lean	1331	theorem	arc_boundAG	64	TWOPOW			
+gen39	AuxSlopes.lean	1512	theorem	pair_averageAG	20	TWOPOW			
+gen39	AuxSlopes.lean	1532	theorem	pair_gridAG	36	TWOPOW			
+gen39	AuxSlopes.lean	1582	theorem	separation_averageAG	96	TWOPOW			
+gen39	AuxSpatial.lean	374	theorem	climbY	39	EV			
+gen39	AuxSpatial.lean	488	theorem	pair_errorY	46	EV			
+gen39	AuxSpatial.lean	543	theorem	corner_errorY	40	EV			
+gen39	AuxSpatial.lean	583	theorem	sum_cornerY	12	EV			
+gen39	AuxSpatial.lean	595	theorem	plainY	20	EV,TWOPOW			
+gen39	AuxSpatial.lean	615	theorem	twistedY	34	EV,TWOPOW			
+gen39	AuxSpatial.lean	947	theorem	centered_twistY	64	EV,TWOPOW			
+gen39	AuxSpatial.lean	1011	theorem	comparison_twistY	54	EV,TWOPOW			
+gen39	AuxSpatial.lean	1082	theorem	signedY	55	EV,TWOPOW			
+gen39	AuxSpatial.lean	1141	theorem	comparison_plainY	87	EV,TWOPOW			
+gen39	AuxSpectrum.lean	15	def	probeF	3		EV		
+gen39	AuxSpectrum.lean	24	theorem	grid_boundF	16		EV		
+gen39	AuxSpectrum.lean	73	theorem	uniform_boundF	41		HALF		
+gen39	AuxSpectrum.lean	121	theorem	reserve_roomF	37	P2,TWOPOW	TWOPOW		
+gen39	AuxSpectrum.lean	158	theorem	grid_roomF	19	P2,TWOPOW			
+gen39	AuxSpectrum.lean	177	theorem	log_scaleF	26	P2,TWOPOW			
+gen39	AuxSpectrum.lean	203	theorem	balanced_tailF	93	P2,TWOPOW	EV		
+gen39	AuxSpectrum.lean	301	theorem	fourier_tailF	25	P2,TWOPOW			
+gen39	AuxSpectrum.lean	326	theorem	joint_fourierF	32	P2,TWOPOW			
+gen39	AuxSpectrum.lean	488	theorem	conj3_of_quiet_middleF	20	F	TWOPOW		
+gen39	AuxSpectrum.lean	632	theorem	uniformity_tailF	58	TWOPOW	TWOPOW		
+gen39	AuxSpectrum.lean	690	theorem	fourier_gowersF	83	P2,TWOPOW	TWOPOW		
+gen39	AuxSquare.lean	65	theorem	theta_mem	14	COP	COP		
+gen39	AuxSquare.lean	105	def	tone	2		TWOPOW		
+gen39	AuxSquare.lean	107	theorem	separated	31		EV		
+gen39	AuxSquare.lean	257	theorem	cancel_two	29	P2,TWOPOW	EV,COP		
+gen39	AuxSquare.lean	295	theorem	nearby	29	P2,TWOPOW			
+gen39	AuxSquare.lean	326	theorem	major_error	20	P2,TWOPOW			
+gen39	AuxSquare.lean	366	theorem	major_coeff	35	P2,TWOPOW			
+gen39	AuxSquare.lean	436	theorem	major_sum	25	P2,TWOPOW			
+gen39	AuxSquare.lean	682	theorem	key_count	33	COP	COP		
+gen39	AuxSquare.lean	765	def	multi	2		COP		
+gen39	AuxSquare.lean	791	theorem	multi_bound	22	COP	COP		
+gen39	AuxSquare.lean	884	def	bad	3		COP		
+gen39	AuxSquare.lean	887	theorem	bad_count	52		COP		
+gen39	AuxSquare.lean	966	theorem	width_lower	11	P2,TWOPOW	TWOPOW		
+gen39	AuxSquare.lean	977	theorem	window_growth	29	P2,TWOPOW	TWOPOW		
+gen39	AuxSquare.lean	1024	theorem	major_exponential	45	P2,TWOPOW	TWOPOW		
+gen39	AuxSquare.lean	1616	theorem	root_population	18	P2,TWOPOW	TWOPOW		
+gen39	AuxSquare.lean	1665	theorem	window_size	28	P2,TWOPOW			
+gen39	AuxSquare.lean	1735	theorem	actual_major	18	P2,TWOPOW			
+gen39	AuxSquare.lean	1761	theorem	central_shift	23	P2,TWOPOW			
+gen39	AuxSquare.lean	1791	theorem	square_reduction	9	P2,TWOPOW			
+gen39	AuxSquare.lean	1800	theorem	comparisons_reduction	108	P2,TWOPOW			
+gen39	AuxUntwisted.lean	211	theorem	bill_boundAA	50	TWOPOW			
+gen39	AuxUntwisted.lean	300	theorem	low_totalAA	57	TWOPOW			
+gen39	AuxUntwisted.lean	368	theorem	comparison_lowAA	64	EV,TWOPOW			
+gen39	AuxUntwisted.lean	443	theorem	powersAA	18	TWOPOW	TWOPOW		
+gen39	AuxUntwisted.lean	719	theorem	comparison_untwistedAA	47	EV,TWOPOW			
+gen39	AuxUntwisted.lean	901	theorem	endsAA	19	EV,TWOPOW			
+gen39	AuxUntwisted.lean	920	theorem	twisted_endsAA	38	EV,TWOPOW			
+gen39	AuxUntwisted.lean	1142	theorem	sectionTen_uniformAA	26	EV,TWOPOW			
+gen39	AuxUntwisted.lean	1168	theorem	sectionTen_twistAA	46	EV,TWOPOW			
+gen39	AuxUntwisted.lean	1243	theorem	base_scaleAA	41	P2,TWOPOW	P2,TWOPOW		
+gen39	AuxUntwisted.lean	1284	theorem	sectionTenAA	78	P2,TWOPOW	EV,TWOPOW		
+gen39	AuxVertical.lean	10	theorem	loss_dichotomy	15	COP,TWOPOW	COP,TWOPOW		
+gen39	AuxVertical.lean	25	theorem	drop_shift	29	TWOPOW	COP,TWOPOW		
+gen39	AuxVertical.lean	76	theorem	vert_cap	5		COP		
+gen39	AuxVertical.lean	81	theorem	loose_energy	24	TWOPOW	TWOPOW		
+gen39	AuxVertical.lean	105	theorem	tight_div	40	TWOPOW	TWOPOW		
+gen39	AuxVertical.lean	145	theorem	single_shift	34	TWOPOW			
+gen39	AuxVertical.lean	200	theorem	vertical_mean	40	TWOPOW			
+gen39	AuxVertical.lean	698	theorem	slice_cut	12	EV,TWOPOW			
+gen39	AuxVertical.lean	723	theorem	eliminationV	27	EV,TWOPOW	TWOPOW		
+gen39	AuxVertical.lean	829	theorem	paramV	21	P2,TWOPOW	EV,TWOPOW		
+gen39	AuxVertical.lean	850	theorem	cut_actual	59	P2,TWOPOW			
+gen39	AuxVertical.lean	917	theorem	ideal_of_retained	12	P2,TWOPOW			
+gen39	AuxVertical.lean	929	theorem	cube_of_retained	6	P2,TWOPOW			
+gen39	AuxVertical.lean	935	theorem	comparisons_of_retained	23	P2,TWOPOW			
+gen39	AuxVertical.lean	1031	theorem	pair_spacing	15	TWOPOW			
+gen39	AuxVertical.lean	1066	theorem	low_shift_count	24	P2,TWOPOW			
+gen39	AuxVertical.lean	1132	theorem	pair_rate	25	P2,TWOPOW			
+gen39	AuxVertical.lean	1231	theorem	coeff_oneV	24	P2,TWOPOW			
+gen39	AuxVertical.lean	1264	theorem	diag_rate	31	P2,TWOPOW			
+gen39	AuxWeyl.lean	507	theorem	size_actual	27	P2,TWOPOW			
+gen39	AuxWeyl.lean	565	theorem	waves_of_oscillation	6	P2,TWOPOW			
+gen39	AuxWeyl.lean	571	theorem	wide_room	5	P2,TWOPOW			
+gen39	AuxWeyl.lean	576	theorem	cube_of_oscillation	8	P2,TWOPOW			
+gen39	AuxWeyl.lean	584	theorem	comparisons_of_oscillation	21	P2,TWOPOW			
+gen39	AuxWeyl.lean	925	theorem	scale_actual	37	P2,TWOPOW			
+gen39	AuxWeyl.lean	1072	theorem	actual_saving	23	P2,TWOPOW			
+gen39	AuxWeyl.lean	1557	theorem	small_actual	39	P2,TWOPOW			
+gen39	AuxWeyl.lean	1605	theorem	ideal_to_oscillation	48	P2,TWOPOW			
+gen39	AuxWeyl.lean	1675	theorem	vertical_energy	9	COP			
+gen39	AuxWeyl.lean	1713	theorem	cube_of_ideal	6	P2,TWOPOW			
+gen39	AuxWeyl.lean	1719	theorem	comparisons_of_ideal	102	P2,TWOPOW			
+gen39	AuxWindows.lean	13	theorem	harmonicW	14	TWOPOW	TWOPOW		
+gen39	AuxWindows.lean	70	theorem	massW	45	TWOPOW			
+gen39	AuxWindows.lean	132	theorem	seriesW	36	TWOPOW			
+gen39	AuxWindows.lean	308	theorem	digitW	26	TWOPOW			
+gen39	AuxWindows.lean	334	theorem	jointW	29	TWOPOW			
+gen39	AuxWindows.lean	363	theorem	intervalW	33	TWOPOW			
+gen39	AuxWindows.lean	396	def	costW	1		TWOPOW		
+gen39	AuxWindows.lean	397	def	massRowW	2		TWOPOW		
+gen39	AuxWindows.lean	399	theorem	transitionW	46	TWOPOW	TWOPOW		
+gen39	AuxWindows.lean	445	theorem	countW	13	TWOPOW			
+gen39	AuxWindows.lean	458	theorem	windowsW	25	TWOPOW			
+gen39	AuxWindows.lean	483	theorem	quadraticW	5	TWOPOW			
+gen39	AuxWindows.lean	488	theorem	linearW	12	TWOPOW	TWOPOW		
+gen39	AuxWindows.lean	500	theorem	absorbW	29	TWOPOW	TWOPOW		
+gen39	AuxWindows.lean	542	theorem	liftW	26	TWOPOW			
+gen39	AuxWindows.lean	593	theorem	complexRowW	24	TWOPOW			
+gen39	AuxWindows.lean	620	theorem	wordBoundW	38	TWOPOW	EV		
+gen39	AuxWindows.lean	658	theorem	mixedW	29	TWOPOW			
+gen39	AuxWindows.lean	696	theorem	familyMixedW	35	TWOPOW			
+gen39	AuxWindows.lean	771	theorem	rootWordsW	32	P2,TWOPOW			
+gen39	AuxWindows.lean	812	theorem	powerMixedW	50	P2,TWOPOW			
+gen39	AuxWindows.lean	862	theorem	sectionNineW	35	P2,TWOPOW			
+gen39	AuxWindows.lean	908	theorem	offGridW	47	TWOPOW			
+gen39	AuxWindows.lean	955	theorem	farW	13	TWOPOW			
+gen39	AuxWindows.lean	992	theorem	familyOffGridW	65	P2,TWOPOW			
+gen39	LowArithmetic.lean	14	theorem	dyadic_split	34	P2			
+gen39	LowArithmetic.lean	51	theorem	dyadic_three	10	P2,TWOPOW	P2		
+gen39	LowArithmetic.lean	61	theorem	units_separate	10	TWOPOW	P2		
+gen39	LowArithmetic.lean	71	theorem	affine_injective	13	TWOPOW	P2		
+gen39	LowArithmetic.lean	110	theorem	block_slopes	61	TWOPOW	COP,TWOPOW		
+gen39	LowArithmetic.lean	199	theorem	step_cost	12	TWOPOW			
+gen39	LowArithmetic.lean	211	theorem	regular_cost	32	TWOPOW	COP		
+gen39	LowArithmetic.lean	324	theorem	first_cost	11	TWOPOW			
+gen39	LowArithmetic.lean	335	theorem	prefix_cost	32	TWOPOW			
+gen39	LowArithmetic.lean	373	theorem	low_step	18	TWOPOW			
+gen39	LowArithmetic.lean	391	theorem	low_clear	13	TWOPOW			
+gen39	LowArithmetic.lean	410	theorem	low_collisions	10	TWOPOW			
+gen39	LowArithmetic.lean	420	theorem	family_low	10	TWOPOW			
+gen39	LowBand.lean	37	def	bandBlock	2		TWOPOW		
+gen39	LowBand.lean	39	theorem	band_index	38	P2,TWOPOW	TWOPOW		
+gen39	LowBand.lean	77	theorem	block_size	10	P2,TWOPOW			
+gen39	LowBand.lean	116	theorem	block_card	37	P2,TWOPOW			
+gen39	LowBand.lean	153	theorem	population	9	P2,TWOPOW			
+gen39	LowBand.lean	162	theorem	root_cap	42	P2,TWOPOW	TWOPOW		
+gen39	LowBand.lean	204	theorem	build_band	55	P2,TWOPOW			
+gen39	LowBand.lean	392	theorem	span_bounds	84	P2,TWOPOW	TWOPOW		
+gen39	LowBand.lean	531	theorem	ready	68	P2,TWOPOW			
+gen39	LowFourier.lean	21	theorem	mode_block	58	EV	P2,TWOPOW		
+gen39	LowFourier.lean	79	theorem	primitive_modes	28	EV,TWOPOW	TWOPOW		
+gen39	LowFourier.lean	292	theorem	mode_reduction	24	EV,TWOPOW	EV,TWOPOW		
+gen39	LowFourier.lean	316	theorem	active_count	11	TWOPOW	TWOPOW		
+gen39	LowFourier.lean	404	theorem	mode_energy	16	TWOPOW	P2,TWOPOW		
+gen39	LowFourier.lean	420	theorem	low_grid_mixing	29	TWOPOW	TWOPOW		
+gen39	LowFourier.lean	578	theorem	uniform_energy	14	TWOPOW	TWOPOW		
+gen39	LowFourier.lean	592	theorem	actual_mixing	17	TWOPOW	TWOPOW		
+gen39	LowFourier.lean	609	theorem	weighted_mixing	25	TWOPOW	TWOPOW		
+gen39	LowFourier.lean	642	theorem	resonant_size	28	COP	COP		
+gen39	LowFourier.lean	685	theorem	quadratic_energy	41	COP			
+gen39	LowFourier.lean	753	theorem	offset_correlation	7	COP			
+gen39	LowFourier.lean	819	theorem	offset_energy	17	COP	COP		
+gen39	LowFourier.lean	838	theorem	gcd_product	7	COP	COP		
+gen39	LowFourier.lean	865	theorem	gcd_sum	20	COP	COP		
+gen39	LowFourier.lean	885	theorem	root_gcd_bound	22	COP	COP		
+gen39	LowFourier.lean	910	theorem	gcd_sum_real	4	COP	COP		
+gen39	LowFourier.lean	914	theorem	wave_bound	10	COP	COP		
+gen39	LowFourier.lean	924	theorem	band_energy	13		COP		
+gen39	LowFourier.lean	937	theorem	linear_energy	42		COP		
+gen39	LowFourier.lean	979	theorem	dyadic_divisors	16	P2,TWOPOW	TWOPOW		
+gen39	LowFourier.lean	995	theorem	reverse_gcd	10	COP	COP		
+gen39	LowFourier.lean	1005	theorem	reverse_energy	17		COP		
+gen39	LowFourier.lean	1159	theorem	reduced_low_mixing	20	TWOPOW			
+gen39	LowFourier.lean	1253	theorem	dyadic_transfer_bound	24	P2,TWOPOW			
+gen39	LowFourier.lean	1889	theorem	low_pair_bound	18	TWOPOW	P2		
+gen39	LowFourier.lean	2077	theorem	cost_square	24	TWOPOW			
+gen39	LowFourier.lean	2110	theorem	rate_step	23	TWOPOW	P2		
+gen39	LowFourier.lean	2133	theorem	tau_linear	5	TWOPOW			
+gen39	LowFourier.lean	2138	theorem	block_divisors	9	TWOPOW	P2		
+gen39	LowHead.lean	2012	theorem	absorb_head	12		TWOPOW		
+gen39	LowHead.lean	2024	theorem	one_drop	31	P2,TWOPOW			
+gen39	LowHead.lean	2055	theorem	bounded_drop	24	P2,TWOPOW			
+gen39	LowHead.lean	2079	theorem	leading_transfer	20	P2,TWOPOW			
+gen39	Tariff.lean	226	theorem	kernelAL	22	TWOPOW			
+gen39	Tariff.lean	305	theorem	tariff_boundAL	8	TWOPOW			
+gen39	Tariff.lean	313	theorem	productAL	32	TWOPOW			
+gen39	Tariff.lean	345	theorem	cheapAL	15		TWOPOW		
+gen39	Tariff.lean	431	theorem	boundAL	14	P2,TWOPOW			
+gen39	Tariff.lean	514	theorem	tone_boundAL	19	P2,TWOPOW			
+gen39	Tariff.lean	548	theorem	projected_boundAL	11	P2,TWOPOW			
+gen39	TariffBase.lean	44	theorem	harmonicW	13	TWOPOW	TWOPOW		

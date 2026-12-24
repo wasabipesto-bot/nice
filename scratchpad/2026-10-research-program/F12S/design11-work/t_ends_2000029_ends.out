@@ -1,0 +1,13 @@
+P = 2000029: E8 = 1198818, Etop = 2001059, L = 3200047; 99 even digits with a relation Q <= 9, |t| <= 17; 78 odd digits with a relation of case I (q <= 7) or II, |tau| <= 21
+  special digit x = 4P+2: J = 501844, K = 1585  (statement: both < 1198818)
+  special digit x = 4P-2: J = 3681, K = 1007604  (statement: both < 1198818)
+  even digits in the end list: 27; with an end >= E8: 1; largest end 2000036 (wall P + 32Q + 6, Etop 2001059)
+     Q = 2: 3 digits; largest end 2000036 = P + 7 at t = -2 (y odd); wall P + 70; ends >= E8: 1
+     Q = 4: 6 digits; largest end 1007604 = P + -992425 at t = -4 (y odd); wall P + 134; ends >= E8: 0
+     Q = 6: 18 digits; largest end 9115 = P + -1990914 at t = -14 (y odd); wall P + 198; ends >= E8: 0
+  even digits with odd Q <= 9: 60, largest end 987776 (statement E3: < 1198818)
+  even digits with even Q, not in the list (Q = 8, or |t| not of the list): 12, largest end 6593 (statement E4: < 1198818)
+  odd digits with a small relation: 78, largest end 7025 (statement odd_ends8: < 1198818)
+  random digits: 600, largest end 8890
+  skipped for the time budget: 0; elapsed 24 s
+t_ends ends: no statement violated

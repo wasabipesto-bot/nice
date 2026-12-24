@@ -1,199 +1,1171 @@
-build-all.sh start 2026-12-21T06:05:53Z in /home/claude/research/f12s-int, lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-=== Nine (Lumen/Nine.lean, sha256 9e0bc564bbbdd733) exit 0 06:05:53-06:06:07 [wall 13.9 s, peak RSS 2.07 GiB (2167404 KiB), exit 0]
-=== Wall (Lumen/Wall.lean, sha256 65f47402ef2dd623) exit 0 06:06:07-06:06:30 [wall 3.2 s, peak RSS 1.73 GiB (1815996 KiB), exit 0]
-=== Scaled (Lumen/Scaled.lean, sha256 d987019d0221f72b) exit 0 06:06:30-06:06:33 [wall 3.5 s, peak RSS 1.74 GiB (1824188 KiB), exit 0]
-=== Translate (Lumen/Translate.lean, sha256 670c89028149bb4e) exit 0 06:06:33-06:06:38 [wall 5.2 s, peak RSS 1.79 GiB (1876496 KiB), exit 0]
-=== Integral (Lumen/Integral.lean, sha256 ac4187c26c1f352c) exit 0 06:06:38-06:06:44 [wall 5.4 s, peak RSS 1.76 GiB (1840408 KiB), exit 0]
-=== Small (Lumen/Small.lean, sha256 679716bb62bc568a) exit 0 06:06:44-06:06:48 [wall 3.7 s, peak RSS 1.76 GiB (1847700 KiB), exit 0]
-=== Large (Lumen/Large.lean, sha256 1d9fdcf716d7a265) exit 0 06:06:48-06:06:54 [wall 6.0 s, peak RSS 1.78 GiB (1865432 KiB), exit 0]
-=== Combine (Lumen/Combine.lean, sha256 6e63989f5bc1c01f) exit 0 06:06:54-06:06:56 [wall 2.0 s, peak RSS 1.71 GiB (1788532 KiB), exit 0]
-=== Short (Lumen/Short.lean, sha256 fc60fbe6457d427e) exit 0 06:06:56-06:06:59 [wall 3.4 s, peak RSS 1.76 GiB (1847232 KiB), exit 0]
-=== Hit (Lumen/Hit.lean, sha256 1253ecde2d20970d) exit 0 06:06:59-06:07:13 [wall 13.9 s, peak RSS 2.05 GiB (2153692 KiB), exit 0]
-=== F12S.Defs (F12S/Defs.lean, sha256 89bf683492b1afff) exit 0 06:07:13-06:07:18 [wall 4.9 s, peak RSS 6.37 GiB (6675036 KiB), exit 0]
-=== F12S.Inputs (F12S/Inputs.lean, sha256 649440e36a9b70a1) exit 0 06:07:18-06:07:23 [wall 4.9 s, peak RSS 6.36 GiB (6670756 KiB), exit 0]
-=== F12S.Units (F12S/Units.lean, sha256 6e3d1d91ac2cf02a) exit 0 06:07:23-06:07:28 [wall 5.1 s, peak RSS 6.38 GiB (6690028 KiB), exit 0]
-=== F12S.NonUnits (F12S/NonUnits.lean, sha256 3da28bcc02fe5623) exit 0 06:07:28-06:07:34 [wall 6.0 s, peak RSS 6.37 GiB (6683292 KiB), exit 0]
-=== F12S.Assembly (F12S/Assembly.lean, sha256 c5df1dde9cb7e15a) exit 0 06:07:34-06:08:24 [wall 8.9 s, peak RSS 6.37 GiB (6675624 KiB), exit 0]
-=== F12S.Endpoints (F12S/Endpoints.lean, sha256 547fd42a33231978) exit 0 06:08:24-06:08:29 [wall 5.4 s, peak RSS 6.38 GiB (6692996 KiB), exit 0]
-=== F12S.Probe (F12S/Probe.lean, sha256 85b26f342beb09a4) exit 0 06:08:29-06:09:16 [wall 46.8 s, peak RSS 6.50 GiB (6816212 KiB), exit 0]
-=== F12S.Main (F12S/Main.lean, sha256 e18699c125ff451a) exit 0 06:09:16-06:10:28 [wall 28.0 s, peak RSS 6.13 GiB (6428560 KiB), exit 0]
-=== F12S.PropV (F12S/PropV.lean, sha256 1303aa4862a7f4a8) exit 0 06:10:28-06:10:35 [wall 7.1 s, peak RSS 6.27 GiB (6574720 KiB), exit 0]
-=== F12S.C70.Bridge (F12S/C70/Bridge.lean, sha256 cf0e684c78dc23ec) exit 0 06:10:36-06:10:50 [wall 14.5 s, peak RSS 6.32 GiB (6627424 KiB), exit 0]
-=== F12S.C70.Shapes (F12S/C70/Shapes.lean, sha256 1abe86ce6224c561) exit 0 06:10:50-06:11:02 [wall 12.1 s, peak RSS 6.36 GiB (6671156 KiB), exit 0]
-=== F12S.C70.Final (F12S/C70/Final.lean, sha256 c85b78d30b315ff1) exit 0 06:11:02-06:11:28 [wall 4.5 s, peak RSS 6.25 GiB (6549708 KiB), exit 0]
-=== F12S.C70.ProbeC70 (F12S/C70/ProbeC70.lean, sha256 738bf2046dc5ae40) exit 0 06:11:28-06:11:34 [wall 5.8 s, peak RSS 6.26 GiB (6560688 KiB), exit 0]
-=== F12S.Remaining (F12S/Remaining.lean, sha256 9db58c2f9e2df971) exit 0 06:11:34-06:11:39 [wall 5.2 s, peak RSS 6.26 GiB (6559392 KiB), exit 0]
-=== F12S.Next.Defs (F12S/Next/Defs.lean, sha256 e6863228f6726715) exit 0 06:11:39-06:11:44 [wall 4.9 s, peak RSS 6.25 GiB (6556756 KiB), exit 0]
-=== F12S.Next.Fields (F12S/Next/Fields.lean, sha256 8561392b76d32da1) exit 0 06:11:44-06:11:49 [wall 4.9 s, peak RSS 6.25 GiB (6554636 KiB), exit 0]
-=== F12S.Next.Shapes59 (F12S/Next/Shapes59.lean, sha256 b03bd966084d3558) exit 0 06:11:49-06:11:54 [wall 5.3 s, peak RSS 6.28 GiB (6583864 KiB), exit 0]
-=== F12S.Next.Assembly59 (F12S/Next/Assembly59.lean, sha256 2ff86c1ede48b727) exit 0 06:11:54-06:12:00 [wall 5.1 s, peak RSS 6.28 GiB (6580976 KiB), exit 0]
-=== F12S.Next.Assembly63 (F12S/Next/Assembly63.lean, sha256 eba47eada81b5197) exit 0 06:12:00-06:12:05 [wall 5.0 s, peak RSS 6.26 GiB (6565168 KiB), exit 0]
-=== F12S.Remaining2 (F12S/Remaining2.lean, sha256 ed78acff5d1c6501) exit 0 06:12:05-06:12:10 [wall 5.1 s, peak RSS 6.25 GiB (6558504 KiB), exit 0]
-=== F12S.Next.C0 (F12S/Next/C0.lean, sha256 d240d9ea54d8d230) exit 0 06:12:10-06:12:33 [wall 23.1 s, peak RSS 6.39 GiB (6697172 KiB), exit 0]
-=== F12S.Next.C56 (F12S/Next/C56.lean, sha256 e784b9ec4a9f5a68) exit 0 06:12:33-06:12:57 [wall 5.8 s, peak RSS 6.29 GiB (6600284 KiB), exit 0]
-=== F12S.C57.Engines (F12S/C57/Engines.lean, sha256 0495c2dab0d50b5e) exit 0 06:12:58-06:13:09 [wall 11.3 s, peak RSS 6.36 GiB (6671144 KiB), exit 0]
-=== F12S.C57.Cases37 (F12S/C57/Cases37.lean, sha256 5a9dae60df4eac8f) exit 0 06:13:09-06:13:37 [wall 27.8 s, peak RSS 6.36 GiB (6666264 KiB), exit 0]
-=== F12S.C57.Cases48 (F12S/C57/Cases48.lean, sha256 d3c3b202f21c9921) exit 0 06:13:37-06:13:48 [wall 11.4 s, peak RSS 6.34 GiB (6643016 KiB), exit 0]
-=== F12S.C57.Final (F12S/C57/Final.lean, sha256 eb3866072268df38) exit 0 06:13:48-06:13:53 [wall 4.7 s, peak RSS 6.26 GiB (6564692 KiB), exit 0]
-=== F12S.C57.ProbeC57 (F12S/C57/ProbeC57.lean, sha256 b4be6142beaf4411) exit 0 06:13:53-06:13:58 [wall 4.8 s, peak RSS 6.26 GiB (6563008 KiB), exit 0]
-=== F12S.Remaining3 (F12S/Remaining3.lean, sha256 eb6704b3c5164891) exit 0 06:13:58-06:14:03 [wall 4.9 s, peak RSS 6.26 GiB (6566816 KiB), exit 0]
-=== F12S.C55.Defs (F12S/C55/Defs.lean, sha256 b9033937d5775d87) exit 0 06:14:03-06:14:08 [wall 4.8 s, peak RSS 6.27 GiB (6573472 KiB), exit 0]
-=== F12S.C55.Smooth (F12S/C55/Smooth.lean, sha256 b60102b56effde57) exit 0 06:14:08-06:14:12 [wall 4.6 s, peak RSS 6.27 GiB (6572416 KiB), exit 0]
-=== F12S.C55.Table (F12S/C55/Table.lean, sha256 3b8d0d69bd00e320) exit 0 06:14:12-06:14:17 [wall 5.0 s, peak RSS 6.27 GiB (6577932 KiB), exit 0]
-=== F12S.C55.Assembly (F12S/C55/Assembly.lean, sha256 1f4dc2d136cba4a6) exit 0 06:14:17-06:14:47 [wall 5.3 s, peak RSS 6.29 GiB (6595112 KiB), exit 0]
-=== F12S.C55.C55n (F12S/C55/C55n.lean, sha256 26d40da70bfc92d8) exit 0 06:14:47-06:16:35 [wall 5.8 s, peak RSS 6.29 GiB (6590528 KiB), exit 0]
-=== F12S.Remaining4 (F12S/Remaining4.lean, sha256 e391fb2d0964be7e) exit 0 06:16:35-06:16:55 [wall 5.1 s, peak RSS 6.28 GiB (6582388 KiB), exit 0]
-=== F12S.Remaining5 (F12S/Remaining5.lean, sha256 749894eb1eb8ab12) exit 0 06:16:55-06:18:41 [wall 5.2 s, peak RSS 6.27 GiB (6579552 KiB), exit 0]
-=== F12S.C43.Engines (F12S/C43/Engines.lean, sha256 b03a9618405ad84b) exit 0 06:18:41-06:19:05 [wall 5.3 s, peak RSS 6.30 GiB (6603788 KiB), exit 0]
-=== F12S.C43.ExclH (F12S/C43/ExclH.lean, sha256 414dff6fa692a10e) exit 0 06:19:05-06:20:47 [wall 15.5 s, peak RSS 6.33 GiB (6632968 KiB), exit 0]
-=== F12S.C43.ExclI (F12S/C43/ExclI.lean, sha256 bab28297c8514856) exit 0 06:20:47-06:21:18 [wall 12.0 s, peak RSS 6.38 GiB (6689180 KiB), exit 0]
-=== F12S.C43.StepsS1 (F12S/C43/StepsS1.lean, sha256 cb41dc8f7bcdec6f) exit 0 06:21:18-06:23:16 [wall 30.6 s, peak RSS 6.35 GiB (6654916 KiB), exit 0]
-=== F12S.C43.ClassesA (F12S/C43/ClassesA.lean, sha256 9057d456b2be12a1) exit 0 06:23:16-06:24:10 [wall 12.5 s, peak RSS 6.37 GiB (6674652 KiB), exit 0]
-=== F12S.C43.ClassesB (F12S/C43/ClassesB.lean, sha256 f0293df89726df45) exit 0 06:24:10-06:25:18 [wall 7.9 s, peak RSS 6.36 GiB (6670092 KiB), exit 0]
-=== F12S.C43.Final (F12S/C43/Final.lean, sha256 4adef26be94e2b7e) exit 0 06:25:18-06:26:15 [wall 11.1 s, peak RSS 6.39 GiB (6696132 KiB), exit 0]
-=== F12S.C43.ProbeC43 (F12S/C43/ProbeC43.lean, sha256 5d9af4d41e09e903) exit 0 06:26:15-06:27:42 [wall 12.7 s, peak RSS 6.42 GiB (6729232 KiB), exit 0]
-=== F12S.Remaining6 (F12S/Remaining6.lean, sha256 630f9060ead532b4) exit 0 06:27:42-06:28:07 [wall 5.2 s, peak RSS 6.42 GiB (6730452 KiB), exit 0]
-=== WeylTop.Basic (WeylTop/Basic.lean, sha256 17e58b496817ece4) exit 0 06:28:07-06:29:35 [wall 6.4 s, peak RSS 6.42 GiB (6735584 KiB), exit 0]
-=== WeylTop.Expo (WeylTop/Expo.lean, sha256 e4e078fc4178f9ee) exit 0 06:29:35-06:30:01 [wall 6.8 s, peak RSS 6.44 GiB (6749496 KiB), exit 0]
-=== WeylTop.Vinogradov (WeylTop/Vinogradov.lean, sha256 4477074990d149b5) exit 0 06:30:01-06:31:40 [wall 18.8 s, peak RSS 6.45 GiB (6760316 KiB), exit 0]
-=== WeylTop.VanDerCorput (WeylTop/VanDerCorput.lean, sha256 322cdc252da80f1d) exit 0 06:31:40-06:31:45 [wall 5.0 s, peak RSS 6.41 GiB (6724852 KiB), exit 0]
-=== WeylTop.Main (WeylTop/Main.lean, sha256 2cd568a3c4e10bf8) exit 0 06:31:45-06:32:08 [wall 22.6 s, peak RSS 6.52 GiB (6838116 KiB), exit 0]
-=== WeylTop (WeylTop.lean, sha256 ad2ba0efc18b40ba) exit 0 06:32:08-06:32:12 [wall 4.3 s, peak RSS 6.37 GiB (6682260 KiB), exit 0]
-=== F12.Defs (F12/Defs.lean, sha256 1f7d21eaa950f5ff) exit 0 06:32:12-06:32:17 [wall 4.5 s, peak RSS 6.39 GiB (6700724 KiB), exit 0]
-=== F12.Digits (F12/Digits.lean, sha256 ee21faf10a3d3512) exit 0 06:32:17-06:32:23 [wall 6.3 s, peak RSS 6.45 GiB (6762448 KiB), exit 0]
-=== F12.Forms (F12/Forms.lean, sha256 406a54dcd93da339) exit 0 06:32:23-06:32:37 [wall 13.8 s, peak RSS 6.51 GiB (6824244 KiB), exit 0]
-=== F12.Expsum (F12/Expsum.lean, sha256 7657f31e5aa23b58) exit 0 06:32:37-06:32:43 [wall 5.6 s, peak RSS 6.45 GiB (6761952 KiB), exit 0]
-=== Residues (Lumen/Residues.lean, sha256 e19d3adb13ee3285) exit 0 06:32:43-06:32:47 [wall 4.6 s, peak RSS 6.41 GiB (6725472 KiB), exit 0]
-=== Quadratic (Lumen/Quadratic.lean, sha256 850f137a7476d814) exit 0 06:32:47-06:32:52 [wall 4.8 s, peak RSS 6.42 GiB (6730144 KiB), exit 0]
-=== Tent (Lumen/Tent.lean, sha256 ec05def135910437) exit 0 06:32:52-06:32:57 [wall 5.0 s, peak RSS 6.42 GiB (6736572 KiB), exit 0]
-=== LemmaC (Lumen/LemmaC.lean, sha256 b7ee403921b740f0) exit 0 06:32:57-06:33:02 [wall 4.8 s, peak RSS 6.42 GiB (6727892 KiB), exit 0]
-=== Denominator (Lumen/Denominator.lean, sha256 f6e92e12a9b71219) exit 0 06:33:02-06:33:07 [wall 4.8 s, peak RSS 6.42 GiB (6737004 KiB), exit 0]
-=== Address (Lumen/Address.lean, sha256 70e0602c418c125e) exit 0 06:33:07-06:33:14 [wall 7.4 s, peak RSS 6.46 GiB (6776320 KiB), exit 0]
-=== Labels (Lumen/Labels.lean, sha256 ce64611cb0c40b65) exit 0 06:33:14-06:33:20 [wall 5.5 s, peak RSS 6.44 GiB (6754660 KiB), exit 0]
-=== Windows (Lumen/Windows.lean, sha256 c6169ed1e709d271) exit 0 06:33:20-06:33:25 [wall 5.4 s, peak RSS 6.43 GiB (6739512 KiB), exit 0]
-=== Arc (Lumen/Arc.lean, sha256 2d696b72416ca349) exit 0 06:33:25-06:33:30 [wall 5.0 s, peak RSS 6.42 GiB (6734872 KiB), exit 0]
-=== Block (Lumen/Block.lean, sha256 67dbded1272bb137) exit 0 06:33:30-06:33:38 [wall 7.6 s, peak RSS 6.46 GiB (6772240 KiB), exit 0]
-=== Kernel (Lumen/Kernel.lean, sha256 4682edb592e2efe5) exit 0 06:33:38-06:33:43 [wall 5.1 s, peak RSS 6.43 GiB (6741052 KiB), exit 0]
-=== Physical (Lumen/Physical.lean, sha256 a3f4003681135475) exit 0 06:33:43-06:34:14 [wall 8.5 s, peak RSS 6.45 GiB (6761440 KiB), exit 0]
-=== Tail (Lumen/Tail.lean, sha256 e9aed15eba6732d7) exit 0 06:34:14-06:34:41 [wall 5.5 s, peak RSS 6.43 GiB (6741880 KiB), exit 0]
-=== Cost (Lumen/Cost.lean, sha256 735239aaa50d70c4) exit 0 06:34:41-06:34:52 [wall 10.3 s, peak RSS 6.46 GiB (6777976 KiB), exit 0]
-=== Pairing (Lumen/Pairing.lean, sha256 328fd5fd60c713c5) exit 0 06:34:52-06:35:01 [wall 9.3 s, peak RSS 6.46 GiB (6778492 KiB), exit 0]
-=== Zero (Lumen/Zero.lean, sha256 5e85adcfacd6c16d) exit 0 06:35:01-06:35:06 [wall 4.9 s, peak RSS 6.42 GiB (6736696 KiB), exit 0]
-=== Upper (Lumen/Upper.lean, sha256 ff188fc2f5854a25) exit 0 06:35:06-06:35:11 [wall 5.0 s, peak RSS 6.43 GiB (6744844 KiB), exit 0]
-=== Compare (Lumen/Compare.lean, sha256 b0215563d2f9150d) exit 0 06:35:11-06:35:16 [wall 4.8 s, peak RSS 6.42 GiB (6735528 KiB), exit 0]
-=== Grid (Lumen/Grid.lean, sha256 818920dd7f456786) exit 0 06:35:16-06:35:22 [wall 6.1 s, peak RSS 6.47 GiB (6783032 KiB), exit 0]
-=== Exclusion (Lumen/Exclusion.lean, sha256 aff019bc887e1c5c) exit 0 06:35:22-06:35:28 [wall 5.6 s, peak RSS 6.44 GiB (6754480 KiB), exit 0]
-=== F12S.C65a (F12S/C65a.lean, sha256 45a84df055802ef7) exit 0 06:35:28-06:35:32 [wall 4.4 s, peak RSS 6.43 GiB (6744696 KiB), exit 0]
-=== F12S.Remaining7 (F12S/Remaining7.lean, sha256 6689c9f24b11c4df) exit 0 06:35:32-06:35:37 [wall 5.2 s, peak RSS 6.44 GiB (6750244 KiB), exit 0]
-=== F12S.C55.Assembly2 (F12S/C55/Assembly2.lean, sha256 870175d78c40cd42) exit 0 06:35:37-06:35:43 [wall 5.3 s, peak RSS 6.44 GiB (6749208 KiB), exit 0]
-=== F12S.Remaining8 (F12S/Remaining8.lean, sha256 a1b9c8039f89513c) exit 0 06:35:43-06:35:48 [wall 5.4 s, peak RSS 6.46 GiB (6770576 KiB), exit 0]
-=== F12S.Smooth.Leaves (F12S/Smooth/Leaves.lean, sha256 0dec0546b9af5c44) exit 0 06:35:48-06:35:54 [wall 6.0 s, peak RSS 6.47 GiB (6780980 KiB), exit 0]
-=== F12S.Smooth.Big (F12S/Smooth/Big.lean, sha256 6b21ea3034fa8aec) exit 0 06:35:54-06:36:00 [wall 5.4 s, peak RSS 6.47 GiB (6781460 KiB), exit 0]
-=== F12S.Remaining9 (F12S/Remaining9.lean, sha256 708ed89750057f0a) exit 0 06:36:00-06:36:06 [wall 5.9 s, peak RSS 6.46 GiB (6773752 KiB), exit 0]
-=== Pairs (Lumen/Pairs.lean, sha256 92acf40c39ac8362) exit 0 06:36:06-06:36:11 [wall 4.9 s, peak RSS 6.43 GiB (6745536 KiB), exit 0]
-=== Roots (Lumen/Roots.lean, sha256 8e2f2f48c127f4ca) exit 0 06:36:11-06:36:16 [wall 5.2 s, peak RSS 6.44 GiB (6753516 KiB), exit 0]
-=== Affine (Lumen/Affine.lean, sha256 dee0022d6fefc785) exit 0 06:36:16-06:36:25 [wall 9.4 s, peak RSS 6.53 GiB (6847752 KiB), exit 0]
-=== Six (Lumen/Six.lean, sha256 ae953c1acbe0c5dd) exit 0 06:36:25-06:36:30 [wall 4.7 s, peak RSS 6.42 GiB (6728220 KiB), exit 0]
-=== Classes (Lumen/Classes.lean, sha256 7b4b6c6f712b7a2a) exit 0 06:36:30-06:36:36 [wall 5.8 s, peak RSS 6.45 GiB (6762568 KiB), exit 0]
-=== DigitInputs (Lumen/DigitInputs.lean, sha256 6048c81b8f70485e) exit 0 06:36:36-06:36:43 [wall 6.6 s, peak RSS 6.45 GiB (6758356 KiB), exit 0]
-=== DyadicRow (Lumen/DyadicRow.lean, sha256 4457b658889e01e7) exit 0 06:36:43-06:36:47 [wall 4.5 s, peak RSS 6.42 GiB (6736996 KiB), exit 0]
-=== SevenCheck (Lumen/SevenCheck.lean, sha256 46ebf833cd601f93) exit 0 06:36:47-06:36:52 [wall 4.8 s, peak RSS 6.43 GiB (6743316 KiB), exit 0]
-=== Ledger (Lumen/Ledger.lean, sha256 1a767deea76ed3de) exit 0 06:36:52-06:37:01 [wall 8.4 s, peak RSS 6.56 GiB (6877072 KiB), exit 0]
-=== CoverSeven (Lumen/CoverSeven.lean, sha256 c42947059c0ba484) exit 0 06:37:01-06:37:07 [wall 6.1 s, peak RSS 6.47 GiB (6788796 KiB), exit 0]
-=== SevenRow (Lumen/SevenRow.lean, sha256 b1e5abe26b8b427a) exit 0 06:37:07-06:37:13 [wall 6.1 s, peak RSS 6.47 GiB (6783728 KiB), exit 0]
-=== F12S.C37C58 (F12S/C37C58.lean, sha256 024decaf19b639a1) exit 0 06:37:13-06:37:18 [wall 5.1 s, peak RSS 6.45 GiB (6760240 KiB), exit 0]
-=== F12S.Remaining10 (F12S/Remaining10.lean, sha256 90b59ba1df0bf5fc) exit 0 06:37:18-06:37:23 [wall 5.2 s, peak RSS 6.45 GiB (6759776 KiB), exit 0]
-=== MixedCheck (Lumen/MixedCheck.lean, sha256 de761e24935ff5be) exit 0 06:37:23-06:37:28 [wall 4.7 s, peak RSS 6.43 GiB (6740388 KiB), exit 0]
-=== CubeRoots (Lumen/CubeRoots.lean, sha256 ddef9f623a2de001) exit 0 06:37:28-06:37:34 [wall 5.3 s, peak RSS 6.47 GiB (6783480 KiB), exit 0]
-=== MixedClasses (Lumen/MixedClasses.lean, sha256 2d8e74ebf90a6f5f) exit 0 06:37:34-06:37:40 [wall 6.5 s, peak RSS 6.47 GiB (6789080 KiB), exit 0]
-=== Rotation (Lumen/Rotation.lean, sha256 0d646c7775bd4d00) exit 0 06:37:40-06:37:46 [wall 6.3 s, peak RSS 6.50 GiB (6812104 KiB), exit 0]
-=== SixPairs (Lumen/SixPairs.lean, sha256 4ffe2a0a796fffc0) exit 0 06:37:46-06:37:52 [wall 5.5 s, peak RSS 6.48 GiB (6792824 KiB), exit 0]
-=== Gaps (Lumen/Gaps.lean, sha256 6884a7da297dde90) exit 0 06:37:52-06:37:58 [wall 5.7 s, peak RSS 6.48 GiB (6798816 KiB), exit 0]
-=== OddGap (Lumen/OddGap.lean, sha256 3bc2d2c1f9ddabfa) exit 0 06:37:58-06:38:03 [wall 5.5 s, peak RSS 6.45 GiB (6764700 KiB), exit 0]
-=== Sweep (Lumen/Sweep.lean, sha256 c6f1d4d3dddeb44f) exit 0 06:38:03-06:38:08 [wall 4.6 s, peak RSS 6.43 GiB (6738160 KiB), exit 0]
-=== MixedLedger (Generated/MixedLedger.lean, sha256 661fff7edc20c6c5) exit 0 06:38:08-06:40:24 [wall 136.1 s, peak RSS 9.38 GiB (9834860 KiB), exit 0]
-=== MixedRow (Lumen/MixedRow.lean, sha256 20bc8ff8ac812728) exit 0 06:40:24-06:40:29 [wall 5.0 s, peak RSS 6.45 GiB (6768172 KiB), exit 0]
-=== UpperRow (Lumen/UpperRow.lean, sha256 6a63df09f24791b5) exit 0 06:40:29-06:40:35 [wall 6.0 s, peak RSS 6.47 GiB (6782232 KiB), exit 0]
-=== Boundary (Lumen/Boundary.lean, sha256 1223e58e520da4b9) exit 0 06:40:35-06:40:42 [wall 6.9 s, peak RSS 6.48 GiB (6796008 KiB), exit 0]
-=== ShortStep (Lumen/ShortStep.lean, sha256 ad466abd10acbf98) exit 0 06:40:42-06:40:49 [wall 6.9 s, peak RSS 6.50 GiB (6813636 KiB), exit 0]
-=== BoundaryGaps (Lumen/BoundaryGaps.lean, sha256 5c64fb7dec6368e3) exit 0 06:40:49-06:40:55 [wall 6.2 s, peak RSS 6.48 GiB (6796844 KiB), exit 0]
-=== OddCert (Generated/OddCert.lean, sha256 12f9248f2a95d86a) exit 0 06:40:56-06:41:37 [wall 41.2 s, peak RSS 6.79 GiB (7117120 KiB), exit 0]
-=== FourThree (Lumen/FourThree.lean, sha256 834ac40391569fd0) exit 0 06:41:37-06:41:42 [wall 5.6 s, peak RSS 6.47 GiB (6779052 KiB), exit 0]
-=== Rectangle (Lumen/Rectangle.lean, sha256 dea38cb51be271ca) exit 0 06:41:42-06:41:48 [wall 5.4 s, peak RSS 6.46 GiB (6775980 KiB), exit 0]
-=== Placement (Lumen/Placement.lean, sha256 111e6d07b64d8632) exit 0 06:41:48-06:41:54 [wall 5.6 s, peak RSS 6.45 GiB (6762992 KiB), exit 0]
-=== FourPairs (Lumen/FourPairs.lean, sha256 cf25be28f27685d2) exit 0 06:41:54-06:41:59 [wall 5.1 s, peak RSS 6.43 GiB (6742260 KiB), exit 0]
-=== Shifts (Lumen/Shifts.lean, sha256 2f6174b081b9d69f) exit 0 06:41:59-06:42:04 [wall 5.4 s, peak RSS 6.45 GiB (6758388 KiB), exit 0]
-=== F12S.C38C45C46 (F12S/C38C45C46.lean, sha256 69328a1f8ebfaf39) exit 0 06:42:04-06:42:10 [wall 6.1 s, peak RSS 6.47 GiB (6780700 KiB), exit 0]
-=== F12S.Remaining11 (F12S/Remaining11.lean, sha256 0a16a7e23bfc0c8c) exit 0 06:42:10-06:42:15 [wall 4.8 s, peak RSS 6.47 GiB (6782100 KiB), exit 0]
-=== Check (Check.lean, sha256 f19ee1191201ef76) exit 0 06:42:15-06:42:20 [wall 4.3 s, peak RSS 6.39 GiB (6698608 KiB), exit 0]
-=== AxiomsY (probe-tools/AxiomsY.lean, sha256 d18428043c9b59ad) exit 0 06:42:20-06:42:24 [wall 4.4 s, peak RSS 6.39 GiB (6697332 KiB), exit 0]
-=== CheckV (CheckV.lean, sha256 d03266925becb23a) exit 0 06:42:24-06:42:29 [wall 4.8 s, peak RSS 6.40 GiB (6706496 KiB), exit 0]
-=== CheckC70 (CheckC70.lean, sha256 780408736ebacbce) exit 0 06:42:29-06:42:33 [wall 4.3 s, peak RSS 6.39 GiB (6703248 KiB), exit 0]
-=== CheckNext (CheckNext.lean, sha256 440655d1192a3c32) exit 0 06:42:33-06:42:38 [wall 4.3 s, peak RSS 6.39 GiB (6704692 KiB), exit 0]
-=== CheckC0 (CheckC0.lean, sha256 6ed47a646bab289e) exit 0 06:42:38-06:42:42 [wall 4.5 s, peak RSS 6.41 GiB (6720748 KiB), exit 0]
-=== CheckC56 (CheckC56.lean, sha256 25837c521aa54de2) exit 0 06:42:42-06:42:47 [wall 4.4 s, peak RSS 6.40 GiB (6712488 KiB), exit 0]
-=== CheckC57 (CheckC57.lean, sha256 44e2bd417bc1d50a) exit 0 06:42:47-06:42:51 [wall 4.3 s, peak RSS 6.41 GiB (6721332 KiB), exit 0]
-=== CheckC55 (CheckC55.lean, sha256 0415a6dd4a604a6e) exit 0 06:42:51-06:42:56 [wall 4.4 s, peak RSS 6.40 GiB (6715660 KiB), exit 0]
-=== CheckC55n (CheckC55n.lean, sha256 b48bedb4d93ea034) exit 0 06:42:56-06:43:00 [wall 4.4 s, peak RSS 6.40 GiB (6710508 KiB), exit 0]
-=== CheckL0C (CheckL0C.lean, sha256 bb2bf8815677cdf4) exit 0 06:43:00-06:43:05 [wall 4.4 s, peak RSS 6.40 GiB (6713400 KiB), exit 0]
-=== CheckC43 (CheckC43.lean, sha256 259f5e9d32236a07) exit 0 06:43:05-06:43:09 [wall 4.4 s, peak RSS 6.42 GiB (6734376 KiB), exit 0]
-=== CheckSmooth (CheckSmooth.lean, sha256 82a0c01fd7d5000b) exit 0 06:43:09-06:43:13 [wall 4.3 s, peak RSS 6.42 GiB (6734156 KiB), exit 0]
-=== CheckAll (CheckAll.lean, sha256 ef0fcfe47cd6b4e9) exit 0 06:43:13-06:43:18 [wall 4.4 s, peak RSS 6.46 GiB (6775828 KiB), exit 0]
-files compiled: 140 of 140
---- CheckAll axioms:
-'F12S.conj12_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining3' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining4' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining5' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining6' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining7' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining8' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining9' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining10' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.conj12_of_remaining11' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.propV_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.C70.c12_70_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.Next.c12_59_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.Next.c12_63_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.Next.C56.c12_56_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.Next.c12_0_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.C57.c12_57_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.C55.c12_55_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.C55.N.c12_55n_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.C43.c12_43L0_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.FiniteSquare.small_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.c12_65a_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.C55.c12_55_holds'' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.Smooth.smooth_big' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.Smooth.c12_45_holds'' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.Smooth.c12_46_holds'' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.remaining8_of_remaining7' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.remaining8_of_remaining9' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.remaining9_of_remaining8' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.c12_55f_of_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.f62_of_units' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.Dyadic.no_long' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.Dyadic.c12_37' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.Seven.no_long' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.Seven.c12_58' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.c12_37_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.c12_58_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.remaining9_of_remaining10' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.remaining10_of_remaining9' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.Mixed.c12_46r' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.Mixed.c12_45r' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.FourThree.c12_38' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.FourThree.no_long' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.UnitPairs.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Lumen.UnitPairs.c12_65b' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.c12_65b_of_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.c12_38_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.c12_46r_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.c12_45r_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.remaining10_of_remaining11' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F12S.remaining11_of_remaining10' depends on axioms: [propext, Classical.choice, Quot.sound]
-CheckAll: 54 of 54 axiom lines are exactly [propext, Classical.choice, Quot.sound] (expected 54 of 54)
-build-all.sh end 2026-12-21T06:43:18Z status 0
+build-all.sh start 2026-12-24T02:38:42Z in /home/claude/research/f12s-int11, lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+source hash lists: OK
+build11.py start 2026-12-24T02:38:42Z pid 9318 in /home/claude/research/f12s-int11; compiler lean; modules 905: 348 LOCK (5 EXCL), 557 LIGHT
+--- LOCK taken 02:38:42 (requested 02:38:42, waited 0 s)
+--- monitor 02:38:42 MemAvailable 15076 MB, load 2.04 1.35 0.95, running []
+=== R6Enc (R6/R6Enc.lean, sha256 a57b239e4734965f) exit 0 02:38:42-02:38:43 [wall 0.4 s, peak RSS 0.46 GiB (478764 KiB), exit 0] lane B
+=== R6Check69 (R6/R6Check69.lean, sha256 85a321367806122e) exit 0 02:38:43-02:38:44 [wall 1.0 s, peak RSS 0.48 GiB (507508 KiB), exit 0] lane B
+=== R6Check69P (R6/R6Check69P.lean, sha256 b4af1bf760bde100) exit 0 02:38:44-02:38:45 [wall 0.5 s, peak RSS 0.46 GiB (477464 KiB), exit 0] lane B
+=== R6Check69N4 (R6/R6Check69N4.lean, sha256 8f8230ac84dcd78f) exit 0 02:38:45-02:38:46 [wall 1.1 s, peak RSS 0.48 GiB (503368 KiB), exit 0] lane B
+=== Nine (Lumen/Nine.lean, sha256 9e0bc564bbbdd733) exit 0 02:38:42-02:38:57 [wall 14.5 s, peak RSS 2.04 GiB (2143180 KiB), exit 0] lane A
+=== Wall (Lumen/Wall.lean, sha256 65f47402ef2dd623) exit 0 02:38:57-02:39:00 [wall 3.2 s, peak RSS 1.73 GiB (1817676 KiB), exit 0] lane A
+=== Scaled (Lumen/Scaled.lean, sha256 d987019d0221f72b) exit 0 02:39:00-02:39:04 [wall 3.3 s, peak RSS 1.73 GiB (1811980 KiB), exit 0] lane A
+=== R6Check69N4T (R6/R6Check69N4T.lean, sha256 d709125ad87b9aea) exit 0 02:38:46-02:39:06 [wall 20.0 s, peak RSS 2.44 GiB (2555396 KiB), exit 0] lane B
+=== Translate (Lumen/Translate.lean, sha256 670c89028149bb4e) exit 0 02:39:04-02:39:09 [wall 5.0 s, peak RSS 1.79 GiB (1882052 KiB), exit 0] lane A
+=== Integral (Lumen/Integral.lean, sha256 ac4187c26c1f352c) exit 0 02:39:09-02:39:14 [wall 5.1 s, peak RSS 1.76 GiB (1845028 KiB), exit 0] lane A
+=== Small (Lumen/Small.lean, sha256 679716bb62bc568a) exit 0 02:39:14-02:39:17 [wall 3.5 s, peak RSS 1.77 GiB (1856928 KiB), exit 0] lane A
+=== Large (Lumen/Large.lean, sha256 1d9fdcf716d7a265) exit 0 02:39:17-02:39:23 [wall 5.5 s, peak RSS 1.77 GiB (1856892 KiB), exit 0] lane A
+=== Combine (Lumen/Combine.lean, sha256 6e63989f5bc1c01f) exit 0 02:39:23-02:39:25 [wall 2.1 s, peak RSS 1.70 GiB (1782032 KiB), exit 0] lane A
+--- LOCK released 02:39:25 after 42 s, 8 modules
+--- LOCK taken 02:39:25 (requested 02:39:25, waited 0 s)
+=== Short (Lumen/Short.lean, sha256 fc60fbe6457d427e) exit 0 02:39:25-02:39:28 [wall 3.5 s, peak RSS 1.75 GiB (1839332 KiB), exit 0] lane A
+=== R6Tables69 (R6/R6Tables69.lean, sha256 a6d95d2483e38e8e) exit 0 02:39:06-02:39:34 [wall 28.1 s, peak RSS 1.17 GiB (1222832 KiB), exit 0] lane B
+=== R6CheckLine (R6/R6CheckLine.lean, sha256 08f29e3c9ab619cc) exit 0 02:39:34-02:39:35 [wall 0.6 s, peak RSS 0.47 GiB (491308 KiB), exit 0] lane B
+=== R7Check69M9 (R7/R7Check69M9.lean, sha256 5b91ff5a753aa252) exit 0 02:39:35-02:39:35 [wall 0.4 s, peak RSS 0.46 GiB (480320 KiB), exit 0] lane B
+=== Hit (Lumen/Hit.lean, sha256 1253ecde2d20970d) exit 0 02:39:28-02:39:43 [wall 14.3 s, peak RSS 2.05 GiB (2153600 KiB), exit 0] lane A
+=== R7Tables9 (R7/R7Tables9.lean, sha256 74690bb7c06f26d9) exit 0 02:39:35-02:39:46 [wall 10.9 s, peak RSS 0.78 GiB (813632 KiB), exit 0] lane B
+=== R7CheckLine9 (R7/R7CheckLine9.lean, sha256 0c43da7d32446a39) exit 0 02:39:46-02:39:47 [wall 0.4 s, peak RSS 0.46 GiB (477972 KiB), exit 0] lane B
+=== R8SCheck (R8S/R8SCheck.lean, sha256 3ac0573fa2a5e477) exit 0 02:39:47-02:39:47 [wall 0.6 s, peak RSS 0.47 GiB (495644 KiB), exit 0] lane B
+=== F12S.Defs (F12S/Defs.lean, sha256 89bf683492b1afff) exit 0 02:39:43-02:39:48 [wall 4.9 s, peak RSS 6.36 GiB (6667784 KiB), exit 0] lane A
+=== F12S.Inputs (F12S/Inputs.lean, sha256 649440e36a9b70a1) exit 0 02:39:48-02:39:53 [wall 5.1 s, peak RSS 6.35 GiB (6662788 KiB), exit 0] lane A
+=== F12S.Units (F12S/Units.lean, sha256 6e3d1d91ac2cf02a) exit 0 02:39:53-02:39:58 [wall 5.3 s, peak RSS 6.37 GiB (6683816 KiB), exit 0] lane A
+=== F12S.NonUnits (F12S/NonUnits.lean, sha256 3da28bcc02fe5623) exit 0 02:39:58-02:40:05 [wall 6.5 s, peak RSS 6.37 GiB (6678868 KiB), exit 0] lane A
+=== R8SData (R8S/R8SData.lean, sha256 7a898962451e7245) exit 0 02:39:47-02:40:09 [wall 21.9 s, peak RSS 1.28 GiB (1339600 KiB), exit 0] lane B
+=== F12S.Assembly (F12S/Assembly.lean, sha256 c5df1dde9cb7e15a) exit 0 02:40:05-02:40:10 [wall 4.8 s, peak RSS 6.37 GiB (6677556 KiB), exit 0] lane A
+=== R8SDataOK (R8S/R8SDataOK.lean, sha256 505a36cf8bdd6708) exit 0 02:40:09-02:40:10 [wall 0.9 s, peak RSS 0.48 GiB (508336 KiB), exit 0] lane B
+=== R8STab_0 (R8S/R8STab_0.lean, sha256 d48e8b396197bd30) exit 0 02:40:10-02:40:13 [wall 2.6 s, peak RSS 0.64 GiB (667024 KiB), exit 0] lane B
+=== F12S.Endpoints (F12S/Endpoints.lean, sha256 547fd42a33231978) exit 0 02:40:10-02:40:15 [wall 5.0 s, peak RSS 6.37 GiB (6681016 KiB), exit 0] lane A
+--- LOCK released 02:40:15 after 50 s, 8 modules
+--- LOCK taken 02:40:15 (requested 02:40:15, waited 0 s)
+=== R8STab_1 (R8S/R8STab_1.lean, sha256 f3a98d073bb70cd9) exit 0 02:40:13-02:40:16 [wall 2.6 s, peak RSS 0.63 GiB (664996 KiB), exit 0] lane B
+=== R8STab_2 (R8S/R8STab_2.lean, sha256 d4c77051e119eeff) exit 0 02:40:16-02:40:18 [wall 2.5 s, peak RSS 0.64 GiB (669476 KiB), exit 0] lane B
+=== R8STab_3 (R8S/R8STab_3.lean, sha256 f1bcce442c737de1) exit 0 02:40:18-02:40:21 [wall 2.7 s, peak RSS 0.64 GiB (668280 KiB), exit 0] lane B
+=== R8STab_4 (R8S/R8STab_4.lean, sha256 881652e0fd77b288) exit 0 02:40:21-02:40:24 [wall 2.5 s, peak RSS 0.64 GiB (667576 KiB), exit 0] lane B
+=== R8STab_5 (R8S/R8STab_5.lean, sha256 ee9c5f5bbc05cd62) exit 0 02:40:24-02:40:26 [wall 2.5 s, peak RSS 0.64 GiB (668664 KiB), exit 0] lane B
+=== R8STab_6 (R8S/R8STab_6.lean, sha256 4542feaef6b1a571) exit 0 02:40:26-02:40:29 [wall 2.4 s, peak RSS 0.63 GiB (656056 KiB), exit 0] lane B
+=== R8STab_7 (R8S/R8STab_7.lean, sha256 8c8595787fbeccd2) exit 0 02:40:29-02:40:31 [wall 2.5 s, peak RSS 0.64 GiB (669124 KiB), exit 0] lane B
+=== R8STab_8 (R8S/R8STab_8.lean, sha256 1cc94db7f73494c4) exit 0 02:40:31-02:40:34 [wall 2.5 s, peak RSS 0.64 GiB (669724 KiB), exit 0] lane B
+=== R8STab_9 (R8S/R8STab_9.lean, sha256 17a07a7e1ba034e0) exit 0 02:40:34-02:40:36 [wall 2.5 s, peak RSS 0.64 GiB (668164 KiB), exit 0] lane B
+=== R8SRows_0 (R8S/R8SRows_0.lean, sha256 a612da3f4936404b) exit 0 02:40:36-02:40:40 [wall 3.6 s, peak RSS 0.58 GiB (613160 KiB), exit 0] lane B
+=== R8SRows_0_z (R8S/R8SRows_0_z.lean, sha256 1cb690a663252895) exit 0 02:40:40-02:40:50 [wall 9.7 s, peak RSS 1.22 GiB (1276424 KiB), exit 0] lane B
+=== R8SRows_0_e (R8S/R8SRows_0_e.lean, sha256 b8488f5c17a9f27f) exit 0 02:40:50-02:40:55 [wall 4.9 s, peak RSS 0.86 GiB (900964 KiB), exit 0] lane B
+=== R8SRows_1 (R8S/R8SRows_1.lean, sha256 f41932437427618a) exit 0 02:40:55-02:40:58 [wall 3.4 s, peak RSS 0.59 GiB (621524 KiB), exit 0] lane B
+=== F12S.Probe (F12S/Probe.lean, sha256 85b26f342beb09a4) exit 0 02:40:15-02:41:02 [wall 47.3 s, peak RSS 6.49 GiB (6806112 KiB), exit 0] lane A
+=== F12S.Main (F12S/Main.lean, sha256 e18699c125ff451a) exit 0 02:41:02-02:41:06 [wall 4.4 s, peak RSS 6.35 GiB (6658328 KiB), exit 0] lane A
+=== R8SRows_1_z (R8S/R8SRows_1_z.lean, sha256 514ff4838b825e48) exit 0 02:40:58-02:41:08 [wall 9.8 s, peak RSS 1.22 GiB (1277700 KiB), exit 0] lane B
+=== R8SRows_1_e (R8S/R8SRows_1_e.lean, sha256 32c7f9bb7dd97c20) exit 0 02:41:08-02:41:13 [wall 5.2 s, peak RSS 0.86 GiB (900896 KiB), exit 0] lane B
+=== F12S.PropV (F12S/PropV.lean, sha256 1303aa4862a7f4a8) exit 0 02:41:06-02:41:14 [wall 7.2 s, peak RSS 6.39 GiB (6696028 KiB), exit 0] lane A
+=== R8SRows_2 (R8S/R8SRows_2.lean, sha256 fa3d134ee0809482) exit 0 02:41:13-02:41:17 [wall 3.6 s, peak RSS 0.59 GiB (618320 KiB), exit 0] lane B
+=== R8SRows_2_z (R8S/R8SRows_2_z.lean, sha256 d8c0bd90eb75b7dc) exit 0 02:41:17-02:41:27 [wall 9.8 s, peak RSS 1.22 GiB (1279888 KiB), exit 0] lane B
+=== F12S.C70.Bridge (F12S/C70/Bridge.lean, sha256 cf0e684c78dc23ec) exit 0 02:41:14-02:41:28 [wall 14.7 s, peak RSS 6.44 GiB (6747848 KiB), exit 0] lane A
+=== R8SRows_2_e (R8S/R8SRows_2_e.lean, sha256 f2480ec3b728a283) exit 0 02:41:27-02:41:32 [wall 5.2 s, peak RSS 0.86 GiB (899076 KiB), exit 0] lane B
+=== R8SRows_3 (R8S/R8SRows_3.lean, sha256 205b569379497878) exit 0 02:41:32-02:41:37 [wall 4.8 s, peak RSS 0.59 GiB (620356 KiB), exit 0] lane B
+=== F12S.C70.Shapes (F12S/C70/Shapes.lean, sha256 1abe86ce6224c561) exit 0 02:41:28-02:41:41 [wall 12.5 s, peak RSS 6.47 GiB (6785340 KiB), exit 0] lane A
+--- monitor 02:41:42 MemAvailable 14186 MB, load 2.90 1.93 1.25, running [B:R8SRows_3_z, A:F12S.C70.Final]
+=== F12S.C70.Final (F12S/C70/Final.lean, sha256 c85b78d30b315ff1) exit 0 02:41:41-02:41:45 [wall 4.4 s, peak RSS 6.36 GiB (6667084 KiB), exit 0] lane A
+=== R8SRows_3_z (R8S/R8SRows_3_z.lean, sha256 d671763e59275180) exit 0 02:41:37-02:41:47 [wall 9.6 s, peak RSS 1.22 GiB (1277652 KiB), exit 0] lane B
+=== F12S.C70.ProbeC70 (F12S/C70/ProbeC70.lean, sha256 738bf2046dc5ae40) exit 0 02:41:45-02:41:51 [wall 5.5 s, peak RSS 6.37 GiB (6675584 KiB), exit 0] lane A
+=== R8SRows_3_e (R8S/R8SRows_3_e.lean, sha256 6f7119b426ef70e5) exit 0 02:41:47-02:41:52 [wall 5.0 s, peak RSS 0.86 GiB (900776 KiB), exit 0] lane B
+=== R8SRows_4 (R8S/R8SRows_4.lean, sha256 06bf6717b158b23f) exit 0 02:41:52-02:41:56 [wall 3.7 s, peak RSS 0.60 GiB (624440 KiB), exit 0] lane B
+=== F12S.Remaining (F12S/Remaining.lean, sha256 9db58c2f9e2df971) exit 0 02:41:51-02:41:56 [wall 4.9 s, peak RSS 6.37 GiB (6676244 KiB), exit 0] lane A
+--- LOCK released 02:41:56 after 101 s, 8 modules
+=== R8SRows_4_z (R8S/R8SRows_4_z.lean, sha256 f34fc9131ed3b3ad) exit 0 02:41:56-02:42:06 [wall 10.0 s, peak RSS 1.22 GiB (1279616 KiB), exit 0] lane B
+=== R8SRows_4_e (R8S/R8SRows_4_e.lean, sha256 b5ca83d3428f1235) exit 0 02:42:06-02:42:11 [wall 5.1 s, peak RSS 0.86 GiB (898808 KiB), exit 0] lane B
+=== R8SRows_5 (R8S/R8SRows_5.lean, sha256 7b8b26da96fd77d2) exit 0 02:42:11-02:42:15 [wall 3.5 s, peak RSS 0.59 GiB (618464 KiB), exit 0] lane B
+--- LOCK taken 02:42:19 (requested 02:41:56, waited 24 s)
+=== F12S.Next.Defs (F12S/Next/Defs.lean, sha256 e6863228f6726715) exit 0 02:42:19-02:42:24 [wall 4.5 s, peak RSS 6.36 GiB (6673640 KiB), exit 0] lane A
+=== R8SRows_5_z (R8S/R8SRows_5_z.lean, sha256 175757cf52814062) exit 0 02:42:15-02:42:24 [wall 9.6 s, peak RSS 1.22 GiB (1277596 KiB), exit 0] lane B
+=== F12S.Next.Fields (F12S/Next/Fields.lean, sha256 8561392b76d32da1) exit 0 02:42:24-02:42:29 [wall 4.8 s, peak RSS 6.36 GiB (6671292 KiB), exit 0] lane A
+=== R8SRows_5_e (R8S/R8SRows_5_e.lean, sha256 f860dd98f63fda83) exit 0 02:42:24-02:42:30 [wall 5.2 s, peak RSS 0.86 GiB (899252 KiB), exit 0] lane B
+=== R8SRows_6 (R8S/R8SRows_6.lean, sha256 7180b9a23d4b56a0) exit 0 02:42:30-02:42:33 [wall 3.7 s, peak RSS 0.60 GiB (628500 KiB), exit 0] lane B
+=== F12S.Next.Shapes59 (F12S/Next/Shapes59.lean, sha256 b03bd966084d3558) exit 0 02:42:29-02:42:34 [wall 5.4 s, peak RSS 6.39 GiB (6704788 KiB), exit 0] lane A
+=== F12S.Next.Assembly59 (F12S/Next/Assembly59.lean, sha256 2ff86c1ede48b727) exit 0 02:42:34-02:42:39 [wall 4.9 s, peak RSS 6.39 GiB (6699312 KiB), exit 0] lane A
+=== R8SRows_6_z (R8S/R8SRows_6_z.lean, sha256 69fb0420ce405145) exit 0 02:42:33-02:42:43 [wall 9.8 s, peak RSS 1.22 GiB (1279524 KiB), exit 0] lane B
+=== F12S.Next.Assembly63 (F12S/Next/Assembly63.lean, sha256 eba47eada81b5197) exit 0 02:42:39-02:42:44 [wall 4.9 s, peak RSS 6.37 GiB (6682096 KiB), exit 0] lane A
+=== R8SRows_6_e (R8S/R8SRows_6_e.lean, sha256 030ca4af2fba5453) exit 0 02:42:43-02:42:48 [wall 5.1 s, peak RSS 0.86 GiB (898948 KiB), exit 0] lane B
+=== F12S.Remaining2 (F12S/Remaining2.lean, sha256 ed78acff5d1c6501) exit 0 02:42:44-02:42:49 [wall 5.2 s, peak RSS 6.37 GiB (6677456 KiB), exit 0] lane A
+=== F12S.Next.C0 (F12S/Next/C0.lean, sha256 d240d9ea54d8d230) exit 0 02:42:49-02:43:14 [wall 24.4 s, peak RSS 6.50 GiB (6818888 KiB), exit 0] lane A
+=== F12S.Next.C56 (F12S/Next/C56.lean, sha256 e784b9ec4a9f5a68) exit 0 02:43:14-02:43:19 [wall 5.6 s, peak RSS 6.41 GiB (6717444 KiB), exit 0] lane A
+--- LOCK released 02:43:19 after 60 s, 8 modules
+=== R9F_C62 (R9/R9F_C62.lean, sha256 1cda88bb8b9aaba3) exit 0 02:42:48-02:43:25 [wall 36.5 s, peak RSS 1.84 GiB (1929080 KiB), exit 0] lane B
+=== R9F_Case_000 (R9/R9F_Case_000.lean, sha256 e6f95e3e868f9027) exit 0 02:43:25-02:43:32 [wall 7.5 s, peak RSS 1.05 GiB (1101164 KiB), exit 0] lane B
+=== R9F_Case_001 (R9/R9F_Case_001.lean, sha256 986950a8c58f1dbc) exit 0 02:43:32-02:43:40 [wall 7.0 s, peak RSS 1.04 GiB (1088916 KiB), exit 0] lane B
+=== R9F_Case_002 (R9/R9F_Case_002.lean, sha256 4d762dab52adb6f0) exit 0 02:43:40-02:43:46 [wall 6.8 s, peak RSS 1.05 GiB (1096252 KiB), exit 0] lane B
+=== R9F_Case_003 (R9/R9F_Case_003.lean, sha256 a720b403a6412655) exit 0 02:43:46-02:43:53 [wall 6.8 s, peak RSS 1.04 GiB (1094152 KiB), exit 0] lane B
+--- LOCK taken 02:43:54 (requested 02:43:19, waited 35 s)
+=== R9F_Case_004 (R9/R9F_Case_004.lean, sha256 60d8672f92f1da69) exit 0 02:43:53-02:44:01 [wall 7.5 s, peak RSS 1.05 GiB (1096224 KiB), exit 0] lane B
+=== F12S.C57.Engines (F12S/C57/Engines.lean, sha256 0495c2dab0d50b5e) exit 0 02:43:54-02:44:05 [wall 10.5 s, peak RSS 6.47 GiB (6781644 KiB), exit 0] lane A
+=== R9F_Case_005 (R9/R9F_Case_005.lean, sha256 be67ec5d46c1d3d0) exit 0 02:44:01-02:44:08 [wall 7.0 s, peak RSS 1.05 GiB (1096184 KiB), exit 0] lane B
+=== R9F_Case_006 (R9/R9F_Case_006.lean, sha256 b3257e0679a78554) exit 0 02:44:08-02:44:16 [wall 8.0 s, peak RSS 1.05 GiB (1098828 KiB), exit 0] lane B
+=== R9F_Case_007 (R9/R9F_Case_007.lean, sha256 d7d400b043a77f01) exit 0 02:44:16-02:44:23 [wall 6.9 s, peak RSS 1.05 GiB (1098808 KiB), exit 0] lane B
+=== R9F_Case_008 (R9/R9F_Case_008.lean, sha256 a4cb6393fbdde135) exit 0 02:44:23-02:44:30 [wall 6.7 s, peak RSS 1.05 GiB (1096792 KiB), exit 0] lane B
+=== F12S.C57.Cases37 (F12S/C57/Cases37.lean, sha256 5a9dae60df4eac8f) exit 0 02:44:05-02:44:32 [wall 27.7 s, peak RSS 6.47 GiB (6782732 KiB), exit 0] lane A
+=== R9F_Case_009 (R9/R9F_Case_009.lean, sha256 cb2a1ab4dad64f05) exit 0 02:44:30-02:44:37 [wall 7.2 s, peak RSS 1.05 GiB (1098824 KiB), exit 0] lane B
+--- monitor 02:44:42 MemAvailable 13920 MB, load 2.60 2.20 1.48, running [A:F12S.C57.Cases48, B:R9F_Case_010]
+=== F12S.C57.Cases48 (F12S/C57/Cases48.lean, sha256 d3c3b202f21c9921) exit 0 02:44:32-02:44:44 [wall 11.3 s, peak RSS 6.45 GiB (6766740 KiB), exit 0] lane A
+=== R9F_Case_010 (R9/R9F_Case_010.lean, sha256 f3c7bb14ac271541) exit 0 02:44:37-02:44:45 [wall 7.4 s, peak RSS 1.05 GiB (1099648 KiB), exit 0] lane B
+=== F12S.C57.Final (F12S/C57/Final.lean, sha256 eb3866072268df38) exit 0 02:44:44-02:44:48 [wall 4.6 s, peak RSS 6.38 GiB (6686080 KiB), exit 0] lane A
+=== R9F_Case_011 (R9/R9F_Case_011.lean, sha256 00e41dc703fb3baf) exit 0 02:44:45-02:44:52 [wall 7.0 s, peak RSS 1.05 GiB (1099696 KiB), exit 0] lane B
+=== F12S.C57.ProbeC57 (F12S/C57/ProbeC57.lean, sha256 b4be6142beaf4411) exit 0 02:44:48-02:44:53 [wall 5.0 s, peak RSS 6.37 GiB (6679968 KiB), exit 0] lane A
+=== F12S.Remaining3 (F12S/Remaining3.lean, sha256 eb6704b3c5164891) exit 0 02:44:53-02:44:58 [wall 5.0 s, peak RSS 6.37 GiB (6683812 KiB), exit 0] lane A
+=== R9F_Case_012 (R9/R9F_Case_012.lean, sha256 4443869a8a2453b9) exit 0 02:44:52-02:44:59 [wall 7.0 s, peak RSS 1.05 GiB (1101480 KiB), exit 0] lane B
+=== F12S.C55.Defs (F12S/C55/Defs.lean, sha256 b9033937d5775d87) exit 0 02:44:58-02:45:03 [wall 4.9 s, peak RSS 6.38 GiB (6688872 KiB), exit 0] lane A
+=== R9F_Case_013 (R9/R9F_Case_013.lean, sha256 ad694ddfb509edbb) exit 0 02:44:59-02:45:06 [wall 7.0 s, peak RSS 1.05 GiB (1101556 KiB), exit 0] lane B
+=== F12S.C55.Smooth (F12S/C55/Smooth.lean, sha256 b60102b56effde57) exit 0 02:45:03-02:45:08 [wall 4.9 s, peak RSS 6.38 GiB (6689736 KiB), exit 0] lane A
+--- LOCK released 02:45:08 after 74 s, 8 modules
+--- LOCK taken 02:45:08 (requested 02:45:08, waited 0 s)
+=== R9F_Case_014 (R9/R9F_Case_014.lean, sha256 009193dec7dcb3c6) exit 0 02:45:06-02:45:13 [wall 7.1 s, peak RSS 1.05 GiB (1101616 KiB), exit 0] lane B
+=== F12S.C55.Table (F12S/C55/Table.lean, sha256 3b8d0d69bd00e320) exit 0 02:45:08-02:45:13 [wall 5.1 s, peak RSS 6.39 GiB (6699244 KiB), exit 0] lane A
+=== F12S.C55.Assembly (F12S/C55/Assembly.lean, sha256 1f4dc2d136cba4a6) exit 0 02:45:13-02:45:19 [wall 5.3 s, peak RSS 6.39 GiB (6703236 KiB), exit 0] lane A
+=== R9F_Case_015 (R9/R9F_Case_015.lean, sha256 3ae7446485fb14ff) exit 0 02:45:13-02:45:20 [wall 7.0 s, peak RSS 1.05 GiB (1099768 KiB), exit 0] lane B
+=== F12S.C55.C55n (F12S/C55/C55n.lean, sha256 26d40da70bfc92d8) exit 0 02:45:19-02:45:25 [wall 6.1 s, peak RSS 6.40 GiB (6710456 KiB), exit 0] lane A
+=== R9F_Case_016 (R9/R9F_Case_016.lean, sha256 2bd650378200a4bc) exit 0 02:45:20-02:45:27 [wall 7.2 s, peak RSS 1.05 GiB (1101488 KiB), exit 0] lane B
+=== F12S.Remaining4 (F12S/Remaining4.lean, sha256 e391fb2d0964be7e) exit 0 02:45:25-02:45:30 [wall 5.5 s, peak RSS 6.39 GiB (6695616 KiB), exit 0] lane A
+=== R9F_Case_017 (R9/R9F_Case_017.lean, sha256 c9035b2955f68ce9) exit 0 02:45:27-02:45:34 [wall 7.0 s, peak RSS 1.05 GiB (1101528 KiB), exit 0] lane B
+=== F12S.Remaining5 (F12S/Remaining5.lean, sha256 749894eb1eb8ab12) exit 0 02:45:30-02:45:36 [wall 5.2 s, peak RSS 6.38 GiB (6695036 KiB), exit 0] lane A
+=== F12S.C43.Engines (F12S/C43/Engines.lean, sha256 b03a9618405ad84b) exit 0 02:45:36-02:45:41 [wall 5.4 s, peak RSS 6.40 GiB (6714676 KiB), exit 0] lane A
+=== R9F_Case_018 (R9/R9F_Case_018.lean, sha256 10e1dc17ff491fe8) exit 0 02:45:34-02:45:42 [wall 7.1 s, peak RSS 1.05 GiB (1101208 KiB), exit 0] lane B
+=== R9F_Case_019 (R9/R9F_Case_019.lean, sha256 b9d8e375bc9cb983) exit 0 02:45:42-02:45:49 [wall 7.6 s, peak RSS 1.05 GiB (1101336 KiB), exit 0] lane B
+=== R9F_Case_020 (R9/R9F_Case_020.lean, sha256 fd19ba7e6457ff3c) exit 0 02:45:49-02:45:56 [wall 7.1 s, peak RSS 1.05 GiB (1099176 KiB), exit 0] lane B
+=== F12S.C43.ExclH (F12S/C43/ExclH.lean, sha256 414dff6fa692a10e) exit 0 02:45:41-02:45:57 [wall 16.2 s, peak RSS 6.43 GiB (6745904 KiB), exit 0] lane A
+=== R9F_Case_021 (R9/R9F_Case_021.lean, sha256 932192b6cc054679) exit 0 02:45:56-02:46:04 [wall 7.4 s, peak RSS 1.05 GiB (1101264 KiB), exit 0] lane B
+=== F12S.C43.ExclI (F12S/C43/ExclI.lean, sha256 bab28297c8514856) exit 0 02:45:57-02:46:10 [wall 12.8 s, peak RSS 6.50 GiB (6815176 KiB), exit 0] lane A
+--- LOCK released 02:46:10 after 62 s, 8 modules
+=== R9F_Case_022 (R9/R9F_Case_022.lean, sha256 bc114804015d3658) exit 0 02:46:04-02:46:12 [wall 7.7 s, peak RSS 1.05 GiB (1103128 KiB), exit 0] lane B
+--- LOCK taken 02:46:18 (requested 02:46:10, waited 7 s)
+=== R9F_Case_023 (R9/R9F_Case_023.lean, sha256 a3e829c9605b299b) exit 0 02:46:12-02:46:19 [wall 6.9 s, peak RSS 1.05 GiB (1103112 KiB), exit 0] lane B
+=== R9F_Case_024 (R9/R9F_Case_024.lean, sha256 d8647521baf04aea) exit 0 02:46:19-02:46:26 [wall 7.3 s, peak RSS 1.05 GiB (1102844 KiB), exit 0] lane B
+=== R9F_Case_025 (R9/R9F_Case_025.lean, sha256 3277680b07413d64) exit 0 02:46:26-02:46:33 [wall 6.9 s, peak RSS 1.05 GiB (1103184 KiB), exit 0] lane B
+=== R9F_Case_026 (R9/R9F_Case_026.lean, sha256 57c73036ad87f882) exit 0 02:46:33-02:46:40 [wall 6.9 s, peak RSS 1.05 GiB (1103076 KiB), exit 0] lane B
+=== R9F_Case_027 (R9/R9F_Case_027.lean, sha256 0aa9df6dccc72dc9) exit 0 02:46:40-02:46:47 [wall 6.7 s, peak RSS 1.05 GiB (1101108 KiB), exit 0] lane B
+=== F12S.C43.StepsS1 (F12S/C43/StepsS1.lean, sha256 cb41dc8f7bcdec6f) exit 0 02:46:18-02:46:50 [wall 31.9 s, peak RSS 6.45 GiB (6767160 KiB), exit 0] lane A
+=== R9F_Case_028 (R9/R9F_Case_028.lean, sha256 96830fa89026b53f) exit 0 02:46:47-02:46:54 [wall 6.9 s, peak RSS 1.05 GiB (1102972 KiB), exit 0] lane B
+=== R9F_Case_029 (R9/R9F_Case_029.lean, sha256 35497d0930f09561) exit 0 02:46:54-02:47:03 [wall 8.6 s, peak RSS 1.05 GiB (1100672 KiB), exit 0] lane B
+=== F12S.C43.ClassesA (F12S/C43/ClassesA.lean, sha256 9057d456b2be12a1) exit 0 02:46:50-02:47:04 [wall 14.0 s, peak RSS 6.46 GiB (6774908 KiB), exit 0] lane A
+=== R9F_Case_030 (R9/R9F_Case_030.lean, sha256 4f456f8ef2a095b7) exit 0 02:47:03-02:47:10 [wall 7.3 s, peak RSS 1.05 GiB (1102648 KiB), exit 0] lane B
+=== F12S.C43.ClassesB (F12S/C43/ClassesB.lean, sha256 f0293df89726df45) exit 0 02:47:04-02:47:12 [wall 8.6 s, peak RSS 6.47 GiB (6781880 KiB), exit 0] lane A
+=== F12S.C43.Final (F12S/C43/Final.lean, sha256 4adef26be94e2b7e) exit 0 02:47:12-02:47:17 [wall 4.7 s, peak RSS 6.38 GiB (6685668 KiB), exit 0] lane A
+=== R9F_Case_031 (R9/R9F_Case_031.lean, sha256 ecbedff4a7ee7e57) exit 0 02:47:10-02:47:17 [wall 7.0 s, peak RSS 1.05 GiB (1102572 KiB), exit 0] lane B
+=== R9F_Case_032 (R9/R9F_Case_032.lean, sha256 58cf1cfe44b18ce6) exit 0 02:47:17-02:47:24 [wall 6.9 s, peak RSS 1.05 GiB (1105128 KiB), exit 0] lane B
+=== F12S.C43.ProbeC43 (F12S/C43/ProbeC43.lean, sha256 5d9af4d41e09e903) exit 0 02:47:17-02:47:29 [wall 12.0 s, peak RSS 6.39 GiB (6695164 KiB), exit 0] lane A
+=== R9F_Case_033 (R9/R9F_Case_033.lean, sha256 148d2f966b028026) exit 0 02:47:24-02:47:31 [wall 7.0 s, peak RSS 1.05 GiB (1105104 KiB), exit 0] lane B
+=== F12S.Remaining6 (F12S/Remaining6.lean, sha256 630f9060ead532b4) exit 0 02:47:29-02:47:35 [wall 5.3 s, peak RSS 6.39 GiB (6696064 KiB), exit 0] lane A
+=== R9F_Case_034 (R9/R9F_Case_034.lean, sha256 db2b13407d1495b6) exit 0 02:47:31-02:47:38 [wall 6.8 s, peak RSS 1.05 GiB (1105060 KiB), exit 0] lane B
+=== WeylTop.Basic (WeylTop/Basic.lean, sha256 17e58b496817ece4) exit 0 02:47:35-02:47:41 [wall 6.3 s, peak RSS 6.39 GiB (6698252 KiB), exit 0] lane A
+--- monitor 02:47:42 MemAvailable 14159 MB, load 2.53 2.32 1.66, running [B:R9F_Case_035, A:WeylTop.Expo]
+=== R9F_Case_035 (R9/R9F_Case_035.lean, sha256 5a5c7d6154ea6296) exit 0 02:47:38-02:47:45 [wall 7.2 s, peak RSS 1.05 GiB (1105128 KiB), exit 0] lane B
+=== WeylTop.Expo (WeylTop/Expo.lean, sha256 e4e078fc4178f9ee) exit 0 02:47:41-02:47:48 [wall 6.6 s, peak RSS 6.40 GiB (6714456 KiB), exit 0] lane A
+--- LOCK released 02:47:48 after 90 s, 8 modules
+=== R9F_Case_036 (R9/R9F_Case_036.lean, sha256 9797117d3ae5a09d) exit 0 02:47:45-02:47:53 [wall 7.1 s, peak RSS 1.05 GiB (1103168 KiB), exit 0] lane B
+--- LOCK taken 02:47:56 (requested 02:47:48, waited 8 s)
+=== R9F_Case_037 (R9/R9F_Case_037.lean, sha256 0a001d42e69f6ef8) exit 0 02:47:53-02:48:00 [wall 7.2 s, peak RSS 1.05 GiB (1105028 KiB), exit 0] lane B
+=== R9F_Case_038 (R9/R9F_Case_038.lean, sha256 b4189ac43d3ebf4a) exit 0 02:48:00-02:48:07 [wall 7.1 s, peak RSS 1.05 GiB (1102776 KiB), exit 0] lane B
+=== R9F_Case_039 (R9/R9F_Case_039.lean, sha256 2abd6a07468a9d28) exit 0 02:48:07-02:48:14 [wall 6.9 s, peak RSS 1.05 GiB (1104972 KiB), exit 0] lane B
+=== WeylTop.Vinogradov (WeylTop/Vinogradov.lean, sha256 4477074990d149b5) exit 0 02:47:56-02:48:16 [wall 19.7 s, peak RSS 6.41 GiB (6724588 KiB), exit 0] lane A
+=== WeylTop.VanDerCorput (WeylTop/VanDerCorput.lean, sha256 322cdc252da80f1d) exit 0 02:48:16-02:48:21 [wall 5.1 s, peak RSS 6.38 GiB (6693952 KiB), exit 0] lane A
+=== R9F_Case_040 (R9/R9F_Case_040.lean, sha256 f9be948f81fe0a0f) exit 0 02:48:14-02:48:21 [wall 6.9 s, peak RSS 1.05 GiB (1105128 KiB), exit 0] lane B
+=== R9F_Case_041 (R9/R9F_Case_041.lean, sha256 b9902e824d199467) exit 0 02:48:21-02:48:28 [wall 7.3 s, peak RSS 1.05 GiB (1105164 KiB), exit 0] lane B
+=== R9F_Case_042 (R9/R9F_Case_042.lean, sha256 7add07c4df978af6) exit 0 02:48:28-02:48:35 [wall 7.0 s, peak RSS 1.05 GiB (1103516 KiB), exit 0] lane B
+=== R9F_Case_043 (R9/R9F_Case_043.lean, sha256 6142b30e20fe5033) exit 0 02:48:35-02:48:42 [wall 6.8 s, peak RSS 1.05 GiB (1103604 KiB), exit 0] lane B
+=== WeylTop.Main (WeylTop/Main.lean, sha256 2cd568a3c4e10bf8) exit 0 02:48:21-02:48:44 [wall 23.4 s, peak RSS 6.48 GiB (6790436 KiB), exit 0] lane A
+=== WeylTop (WeylTop.lean, sha256 ad2ba0efc18b40ba) exit 0 02:48:44-02:48:49 [wall 4.4 s, peak RSS 6.34 GiB (6647064 KiB), exit 0] lane A
+=== R9F_Case_044 (R9/R9F_Case_044.lean, sha256 7ee221c5fc59026a) exit 0 02:48:42-02:48:49 [wall 7.0 s, peak RSS 1.05 GiB (1103740 KiB), exit 0] lane B
+=== F12.Defs (F12/Defs.lean, sha256 1f7d21eaa950f5ff) exit 0 02:48:49-02:48:53 [wall 4.6 s, peak RSS 6.35 GiB (6661600 KiB), exit 0] lane A
+=== R9F_Case_045 (R9/R9F_Case_045.lean, sha256 2abf64cafe30214c) exit 0 02:48:49-02:48:57 [wall 7.0 s, peak RSS 1.05 GiB (1103672 KiB), exit 0] lane B
+=== F12.Digits (F12/Digits.lean, sha256 ee21faf10a3d3512) exit 0 02:48:53-02:49:00 [wall 6.8 s, peak RSS 6.41 GiB (6722504 KiB), exit 0] lane A
+=== R9F_Case_046 (R9/R9F_Case_046.lean, sha256 9a2b4abbccfb15e6) exit 0 02:48:57-02:49:04 [wall 7.2 s, peak RSS 1.05 GiB (1105296 KiB), exit 0] lane B
+=== R9F_Case_047 (R9/R9F_Case_047.lean, sha256 59d5bc0139704994) exit 0 02:49:04-02:49:12 [wall 7.7 s, peak RSS 1.05 GiB (1105184 KiB), exit 0] lane B
+=== F12.Forms (F12/Forms.lean, sha256 406a54dcd93da339) exit 0 02:49:00-02:49:15 [wall 14.9 s, peak RSS 6.47 GiB (6782312 KiB), exit 0] lane A
+=== R9F_Case_048 (R9/R9F_Case_048.lean, sha256 8c04cc6760f3f1ab) exit 0 02:49:12-02:49:19 [wall 7.1 s, peak RSS 1.05 GiB (1103088 KiB), exit 0] lane B
+=== F12.Expsum (F12/Expsum.lean, sha256 7657f31e5aa23b58) exit 0 02:49:15-02:49:21 [wall 5.8 s, peak RSS 6.41 GiB (6719468 KiB), exit 0] lane A
+--- LOCK released 02:49:21 after 85 s, 8 modules
+=== R9F_Case_049 (R9/R9F_Case_049.lean, sha256 42242749538255ce) exit 0 02:49:19-02:49:26 [wall 7.2 s, peak RSS 1.05 GiB (1103244 KiB), exit 0] lane B
+--- LOCK taken 02:49:29 (requested 02:49:21, waited 8 s)
+=== R9F_Case_050 (R9/R9F_Case_050.lean, sha256 d9bdb2de9f35b24d) exit 0 02:49:26-02:49:33 [wall 7.1 s, peak RSS 1.05 GiB (1103252 KiB), exit 0] lane B
+=== Residues (Lumen/Residues.lean, sha256 e19d3adb13ee3285) exit 0 02:49:29-02:49:34 [wall 4.8 s, peak RSS 6.38 GiB (6685508 KiB), exit 0] lane A
+=== Quadratic (Lumen/Quadratic.lean, sha256 850f137a7476d814) exit 0 02:49:34-02:49:39 [wall 4.8 s, peak RSS 6.38 GiB (6693204 KiB), exit 0] lane A
+=== R9F_Case_051 (R9/R9F_Case_051.lean, sha256 a2987c2a2c98a732) exit 0 02:49:33-02:49:40 [wall 7.0 s, peak RSS 1.05 GiB (1103248 KiB), exit 0] lane B
+=== Tent (Lumen/Tent.lean, sha256 ec05def135910437) exit 0 02:49:39-02:49:44 [wall 5.0 s, peak RSS 6.39 GiB (6695776 KiB), exit 0] lane A
+=== R9F_Case_052 (R9/R9F_Case_052.lean, sha256 deef3cd28547155e) exit 0 02:49:40-02:49:48 [wall 7.0 s, peak RSS 1.05 GiB (1105144 KiB), exit 0] lane B
+=== LemmaC (Lumen/LemmaC.lean, sha256 b7ee403921b740f0) exit 0 02:49:44-02:49:49 [wall 4.9 s, peak RSS 6.38 GiB (6690256 KiB), exit 0] lane A
+=== Denominator (Lumen/Denominator.lean, sha256 f6e92e12a9b71219) exit 0 02:49:49-02:49:54 [wall 5.0 s, peak RSS 6.39 GiB (6700900 KiB), exit 0] lane A
+=== R9F_Case_053 (R9/R9F_Case_053.lean, sha256 81771b4e563a10f9) exit 0 02:49:48-02:49:55 [wall 7.1 s, peak RSS 1.05 GiB (1103376 KiB), exit 0] lane B
+=== Address (Lumen/Address.lean, sha256 70e0602c418c125e) exit 0 02:49:54-02:50:02 [wall 7.6 s, peak RSS 6.43 GiB (6738036 KiB), exit 0] lane A
+=== R9F_Case_054 (R9/R9F_Case_054.lean, sha256 f0f4cf12a6a5cc49) exit 0 02:49:55-02:50:02 [wall 7.3 s, peak RSS 1.05 GiB (1103176 KiB), exit 0] lane B
+=== Labels (Lumen/Labels.lean, sha256 ce64611cb0c40b65) exit 0 02:50:02-02:50:07 [wall 5.6 s, peak RSS 6.40 GiB (6710312 KiB), exit 0] lane A
+=== R9F_Case_055 (R9/R9F_Case_055.lean, sha256 38b2d0468950076d) exit 0 02:50:02-02:50:09 [wall 7.2 s, peak RSS 1.05 GiB (1103200 KiB), exit 0] lane B
+=== Windows (Lumen/Windows.lean, sha256 c6169ed1e709d271) exit 0 02:50:07-02:50:13 [wall 5.6 s, peak RSS 6.39 GiB (6703352 KiB), exit 0] lane A
+--- LOCK released 02:50:13 after 44 s, 8 modules
+--- LOCK taken 02:50:13 (requested 02:50:13, waited 0 s)
+=== R9F_Case_056 (R9/R9F_Case_056.lean, sha256 432c77662bbfb6b4) exit 0 02:50:09-02:50:16 [wall 7.1 s, peak RSS 1.05 GiB (1103180 KiB), exit 0] lane B
+=== Arc (Lumen/Arc.lean, sha256 2d696b72416ca349) exit 0 02:50:13-02:50:18 [wall 5.1 s, peak RSS 6.39 GiB (6696300 KiB), exit 0] lane A
+=== R9F_Case_057 (R9/R9F_Case_057.lean, sha256 597e86f3185f3228) exit 0 02:50:16-02:50:24 [wall 7.0 s, peak RSS 1.05 GiB (1103332 KiB), exit 0] lane B
+=== Block (Lumen/Block.lean, sha256 67dbded1272bb137) exit 0 02:50:18-02:50:26 [wall 7.7 s, peak RSS 6.43 GiB (6737952 KiB), exit 0] lane A
+=== R9F_Case_058 (R9/R9F_Case_058.lean, sha256 53668498e8efd5c7) exit 0 02:50:24-02:50:31 [wall 7.0 s, peak RSS 1.05 GiB (1104604 KiB), exit 0] lane B
+=== Kernel (Lumen/Kernel.lean, sha256 4682edb592e2efe5) exit 0 02:50:26-02:50:31 [wall 5.2 s, peak RSS 6.39 GiB (6700284 KiB), exit 0] lane A
+=== R9F_Case_059 (R9/R9F_Case_059.lean, sha256 d8bcca07d386b78f) exit 0 02:50:31-02:50:38 [wall 7.2 s, peak RSS 1.05 GiB (1104544 KiB), exit 0] lane B
+=== Physical (Lumen/Physical.lean, sha256 a3f4003681135475) exit 0 02:50:31-02:50:39 [wall 8.5 s, peak RSS 6.40 GiB (6707784 KiB), exit 0] lane A
+--- monitor 02:50:42 MemAvailable 14081 MB, load 2.34 2.34 1.79, running [B:R9F_Case_060, A:Tail]
+=== R9F_Case_060 (R9/R9F_Case_060.lean, sha256 eedbae8a59575314) exit 0 02:50:38-02:50:45 [wall 7.0 s, peak RSS 1.05 GiB (1104400 KiB), exit 0] lane B
+=== Tail (Lumen/Tail.lean, sha256 e9aed15eba6732d7) exit 0 02:50:39-02:50:45 [wall 5.7 s, peak RSS 6.39 GiB (6695268 KiB), exit 0] lane A
+=== R9F_Case_061 (R9/R9F_Case_061.lean, sha256 439845f7bbe4045a) exit 0 02:50:45-02:50:52 [wall 7.1 s, peak RSS 1.05 GiB (1102360 KiB), exit 0] lane B
+=== Cost (Lumen/Cost.lean, sha256 735239aaa50d70c4) exit 0 02:50:45-02:50:55 [wall 10.2 s, peak RSS 6.42 GiB (6734824 KiB), exit 0] lane A
+=== R9F_Case_062 (R9/R9F_Case_062.lean, sha256 405e0bfe04c2a79d) exit 0 02:50:52-02:50:59 [wall 6.9 s, peak RSS 1.05 GiB (1102560 KiB), exit 0] lane B
+=== Pairing (Lumen/Pairing.lean, sha256 328fd5fd60c713c5) exit 0 02:50:55-02:51:05 [wall 9.4 s, peak RSS 6.42 GiB (6736528 KiB), exit 0] lane A
+=== R9F_Case_063 (R9/R9F_Case_063.lean, sha256 6a736925aef7d901) exit 0 02:50:59-02:51:07 [wall 7.4 s, peak RSS 1.05 GiB (1102436 KiB), exit 0] lane B
+=== Zero (Lumen/Zero.lean, sha256 5e85adcfacd6c16d) exit 0 02:51:05-02:51:10 [wall 5.0 s, peak RSS 6.38 GiB (6692100 KiB), exit 0] lane A
+--- LOCK released 02:51:10 after 57 s, 8 modules
+--- LOCK taken 02:51:10 (requested 02:51:10, waited 0 s)
+=== R9F_Case_064 (R9/R9F_Case_064.lean, sha256 89ca031ec0f6c0b0) exit 0 02:51:07-02:51:14 [wall 7.1 s, peak RSS 1.05 GiB (1102520 KiB), exit 0] lane B
+=== Upper (Lumen/Upper.lean, sha256 ff188fc2f5854a25) exit 0 02:51:10-02:51:15 [wall 5.1 s, peak RSS 6.39 GiB (6699756 KiB), exit 0] lane A
+=== Compare (Lumen/Compare.lean, sha256 b0215563d2f9150d) exit 0 02:51:15-02:51:20 [wall 4.8 s, peak RSS 6.38 GiB (6689504 KiB), exit 0] lane A
+=== R9F_Case_065 (R9/R9F_Case_065.lean, sha256 75bd66135358b6a6) exit 0 02:51:14-02:51:21 [wall 7.1 s, peak RSS 1.05 GiB (1104568 KiB), exit 0] lane B
+=== Grid (Lumen/Grid.lean, sha256 818920dd7f456786) exit 0 02:51:20-02:51:26 [wall 6.2 s, peak RSS 6.42 GiB (6733700 KiB), exit 0] lane A
+=== R9F_Case_066 (R9/R9F_Case_066.lean, sha256 d351cfaaff3b8ef8) exit 0 02:51:21-02:51:28 [wall 7.1 s, peak RSS 1.05 GiB (1104644 KiB), exit 0] lane B
+=== Exclusion (Lumen/Exclusion.lean, sha256 aff019bc887e1c5c) exit 0 02:51:26-02:51:32 [wall 5.7 s, peak RSS 6.40 GiB (6709236 KiB), exit 0] lane A
+=== R9F_Case_067 (R9/R9F_Case_067.lean, sha256 641c74cbb3269c55) exit 0 02:51:28-02:51:35 [wall 7.0 s, peak RSS 1.05 GiB (1102588 KiB), exit 0] lane B
+=== F12S.C65a (F12S/C65a.lean, sha256 45a84df055802ef7) exit 0 02:51:32-02:51:37 [wall 4.5 s, peak RSS 6.39 GiB (6701316 KiB), exit 0] lane A
+=== F12S.Remaining7 (F12S/Remaining7.lean, sha256 6689c9f24b11c4df) exit 0 02:51:37-02:51:42 [wall 5.2 s, peak RSS 6.40 GiB (6709968 KiB), exit 0] lane A
+=== R9F_Case_068 (R9/R9F_Case_068.lean, sha256 a926eb101727f1f2) exit 0 02:51:35-02:51:42 [wall 7.0 s, peak RSS 1.05 GiB (1104484 KiB), exit 0] lane B
+=== F12S.C55.Assembly2 (F12S/C55/Assembly2.lean, sha256 870175d78c40cd42) exit 0 02:51:42-02:51:47 [wall 5.3 s, peak RSS 6.40 GiB (6705896 KiB), exit 0] lane A
+=== R9F_Case_069 (R9/R9F_Case_069.lean, sha256 c7bd8620b02155de) exit 0 02:51:42-02:51:50 [wall 7.2 s, peak RSS 1.05 GiB (1104888 KiB), exit 0] lane B
+=== F12S.Remaining8 (F12S/Remaining8.lean, sha256 a1b9c8039f89513c) exit 0 02:51:47-02:51:53 [wall 5.5 s, peak RSS 6.42 GiB (6726996 KiB), exit 0] lane A
+--- LOCK released 02:51:53 after 43 s, 8 modules
+=== R9F_Case_070 (R9/R9F_Case_070.lean, sha256 c7e477b262e58c86) exit 0 02:51:50-02:51:57 [wall 7.0 s, peak RSS 1.05 GiB (1102728 KiB), exit 0] lane B
+=== R9F_Case_071 (R9/R9F_Case_071.lean, sha256 80d1cc7987f83c07) exit 0 02:51:57-02:52:04 [wall 7.3 s, peak RSS 1.05 GiB (1102840 KiB), exit 0] lane B
+=== R9F_Case_072 (R9/R9F_Case_072.lean, sha256 b5bbf48bf1b48ad7) exit 0 02:52:04-02:52:11 [wall 6.9 s, peak RSS 1.05 GiB (1104988 KiB), exit 0] lane B
+=== R9F_Case_073 (R9/R9F_Case_073.lean, sha256 fa33b46b57a8843a) exit 0 02:52:11-02:52:18 [wall 6.9 s, peak RSS 1.05 GiB (1104980 KiB), exit 0] lane B
+=== R9F_Case_074 (R9/R9F_Case_074.lean, sha256 61d5b7b31e689d00) exit 0 02:52:18-02:52:25 [wall 6.9 s, peak RSS 1.05 GiB (1105052 KiB), exit 0] lane B
+=== R9F_Case_075 (R9/R9F_Case_075.lean, sha256 bce5e1af2effba97) exit 0 02:52:25-02:52:32 [wall 6.8 s, peak RSS 1.05 GiB (1104936 KiB), exit 0] lane B
+--- LOCK taken 02:52:32 (requested 02:51:53, waited 40 s)
+=== F12S.Smooth.Leaves (F12S/Smooth/Leaves.lean, sha256 0dec0546b9af5c44) exit 0 02:52:32-02:52:39 [wall 6.2 s, peak RSS 6.43 GiB (6743660 KiB), exit 0] lane A
+=== R9F_Case_076 (R9/R9F_Case_076.lean, sha256 7217db46075816de) exit 0 02:52:32-02:52:39 [wall 7.1 s, peak RSS 1.05 GiB (1104772 KiB), exit 0] lane B
+=== F12S.Smooth.Big (F12S/Smooth/Big.lean, sha256 6b21ea3034fa8aec) exit 0 02:52:39-02:52:44 [wall 5.5 s, peak RSS 6.42 GiB (6735012 KiB), exit 0] lane A
+=== R9F_Case_077 (R9/R9F_Case_077.lean, sha256 cbd906e9a44865bc) exit 0 02:52:39-02:52:46 [wall 7.0 s, peak RSS 1.05 GiB (1102928 KiB), exit 0] lane B
+=== F12S.Remaining9 (F12S/Remaining9.lean, sha256 708ed89750057f0a) exit 0 02:52:44-02:52:50 [wall 6.1 s, peak RSS 6.42 GiB (6729848 KiB), exit 0] lane A
+=== R9F_Case_078 (R9/R9F_Case_078.lean, sha256 a37b8713a284da54) exit 0 02:52:46-02:52:53 [wall 7.1 s, peak RSS 1.05 GiB (1104732 KiB), exit 0] lane B
+=== Pairs (Lumen/Pairs.lean, sha256 92acf40c39ac8362) exit 0 02:52:50-02:52:55 [wall 5.1 s, peak RSS 6.38 GiB (6692436 KiB), exit 0] lane A
+=== R9F_Case_079 (R9/R9F_Case_079.lean, sha256 f2b57107089b4a62) exit 0 02:52:53-02:53:01 [wall 7.1 s, peak RSS 1.05 GiB (1104780 KiB), exit 0] lane B
+=== Roots (Lumen/Roots.lean, sha256 8e2f2f48c127f4ca) exit 0 02:52:55-02:53:01 [wall 5.3 s, peak RSS 6.40 GiB (6710180 KiB), exit 0] lane A
+=== R9F_Case_080 (R9/R9F_Case_080.lean, sha256 09b2401b5d37c1ab) exit 0 02:53:01-02:53:08 [wall 7.0 s, peak RSS 1.06 GiB (1106920 KiB), exit 0] lane B
+=== Affine (Lumen/Affine.lean, sha256 dee0022d6fefc785) exit 0 02:53:01-02:53:10 [wall 9.4 s, peak RSS 6.47 GiB (6788528 KiB), exit 0] lane A
+=== R9F_Case_081 (R9/R9F_Case_081.lean, sha256 6059c46298b93f45) exit 0 02:53:08-02:53:15 [wall 7.1 s, peak RSS 1.06 GiB (1107060 KiB), exit 0] lane B
+=== Six (Lumen/Six.lean, sha256 ae953c1acbe0c5dd) exit 0 02:53:10-02:53:15 [wall 4.7 s, peak RSS 6.37 GiB (6683808 KiB), exit 0] lane A
+=== Classes (Lumen/Classes.lean, sha256 7b4b6c6f712b7a2a) exit 0 02:53:15-02:53:21 [wall 5.9 s, peak RSS 6.41 GiB (6721840 KiB), exit 0] lane A
+--- LOCK released 02:53:21 after 48 s, 8 modules
+=== R9F_Case_082 (R9/R9F_Case_082.lean, sha256 400232ec229df22d) exit 0 02:53:15-02:53:22 [wall 6.9 s, peak RSS 1.06 GiB (1107328 KiB), exit 0] lane B
+=== R9F_Case_083 (R9/R9F_Case_083.lean, sha256 7fd8deb6bf2cedbc) exit 0 02:53:22-02:53:29 [wall 7.4 s, peak RSS 1.05 GiB (1105412 KiB), exit 0] lane B
+=== R9F_Case_084 (R9/R9F_Case_084.lean, sha256 b14c4cdcbda3a340) exit 0 02:53:29-02:53:36 [wall 7.0 s, peak RSS 1.06 GiB (1107392 KiB), exit 0] lane B
+--- monitor 02:53:42 MemAvailable 13705 MB, load 2.14 2.23 1.85, running [B:R9F_Case_085]
+=== R9F_Case_085 (R9/R9F_Case_085.lean, sha256 cddb836bc3d0130d) exit 0 02:53:36-02:53:43 [wall 6.8 s, peak RSS 1.06 GiB (1107488 KiB), exit 0] lane B
+--- LOCK taken 02:53:44 (requested 02:53:21, waited 23 s)
+=== R9F_Case_086 (R9/R9F_Case_086.lean, sha256 561b35487f973128) exit 0 02:53:43-02:53:50 [wall 7.0 s, peak RSS 1.05 GiB (1105444 KiB), exit 0] lane B
+=== DigitInputs (Lumen/DigitInputs.lean, sha256 6048c81b8f70485e) exit 0 02:53:44-02:53:51 [wall 6.7 s, peak RSS 6.41 GiB (6719820 KiB), exit 0] lane A
+=== DyadicRow (Lumen/DyadicRow.lean, sha256 4457b658889e01e7) exit 0 02:53:51-02:53:55 [wall 4.6 s, peak RSS 6.38 GiB (6692812 KiB), exit 0] lane A
+=== R9F_Case_087 (R9/R9F_Case_087.lean, sha256 10e632e6a7e48c91) exit 0 02:53:50-02:53:57 [wall 7.1 s, peak RSS 1.05 GiB (1105040 KiB), exit 0] lane B
+=== SevenCheck (Lumen/SevenCheck.lean, sha256 46ebf833cd601f93) exit 0 02:53:55-02:54:00 [wall 4.9 s, peak RSS 6.39 GiB (6702012 KiB), exit 0] lane A
+=== R9F_Case_088 (R9/R9F_Case_088.lean, sha256 bee74f1988822196) exit 0 02:53:57-02:54:05 [wall 7.0 s, peak RSS 1.05 GiB (1105192 KiB), exit 0] lane B
+=== Ledger (Lumen/Ledger.lean, sha256 1a767deea76ed3de) exit 0 02:54:00-02:54:09 [wall 8.4 s, peak RSS 6.51 GiB (6831364 KiB), exit 0] lane A
+=== R9F_Case_089 (R9/R9F_Case_089.lean, sha256 c1e02f78fb2d5af0) exit 0 02:54:05-02:54:12 [wall 7.3 s, peak RSS 1.05 GiB (1105256 KiB), exit 0] lane B
+=== CoverSeven (Lumen/CoverSeven.lean, sha256 c42947059c0ba484) exit 0 02:54:09-02:54:15 [wall 6.3 s, peak RSS 6.44 GiB (6748664 KiB), exit 0] lane A
+=== R9F_Case_090 (R9/R9F_Case_090.lean, sha256 92468ff6e6904b2f) exit 0 02:54:12-02:54:19 [wall 7.1 s, peak RSS 1.06 GiB (1107188 KiB), exit 0] lane B
+=== SevenRow (Lumen/SevenRow.lean, sha256 b1e5abe26b8b427a) exit 0 02:54:15-02:54:21 [wall 6.2 s, peak RSS 6.43 GiB (6737644 KiB), exit 0] lane A
+=== R9F_Case_091 (R9/R9F_Case_091.lean, sha256 d83e6f4080c90162) exit 0 02:54:19-02:54:26 [wall 7.1 s, peak RSS 1.05 GiB (1104860 KiB), exit 0] lane B
+=== F12S.C37C58 (F12S/C37C58.lean, sha256 024decaf19b639a1) exit 0 02:54:21-02:54:27 [wall 5.3 s, peak RSS 6.41 GiB (6716804 KiB), exit 0] lane A
+=== F12S.Remaining10 (F12S/Remaining10.lean, sha256 90b59ba1df0bf5fc) exit 0 02:54:27-02:54:32 [wall 5.2 s, peak RSS 6.41 GiB (6716528 KiB), exit 0] lane A
+--- LOCK released 02:54:32 after 48 s, 8 modules
+=== R9F_Case_092 (R9/R9F_Case_092.lean, sha256 5e63493a10f24b52) exit 0 02:54:26-02:54:33 [wall 7.0 s, peak RSS 1.05 GiB (1105192 KiB), exit 0] lane B
+=== R9F_Case_093 (R9/R9F_Case_093.lean, sha256 30f9dba097873d6c) exit 0 02:54:33-02:54:41 [wall 7.2 s, peak RSS 1.06 GiB (1107468 KiB), exit 0] lane B
+=== R9F_Case_094 (R9/R9F_Case_094.lean, sha256 50886b422663af4d) exit 0 02:54:41-02:54:48 [wall 6.9 s, peak RSS 1.06 GiB (1107308 KiB), exit 0] lane B
+=== R9F_Case_095 (R9/R9F_Case_095.lean, sha256 fdd7cf579ead2579) exit 0 02:54:48-02:54:55 [wall 6.9 s, peak RSS 1.06 GiB (1107340 KiB), exit 0] lane B
+--- LOCK taken 02:54:56 (requested 02:54:32, waited 24 s)
+=== MixedCheck (Lumen/MixedCheck.lean, sha256 de761e24935ff5be) exit 0 02:54:56-02:55:01 [wall 4.8 s, peak RSS 6.39 GiB (6696240 KiB), exit 0] lane A
+=== R9F_Case_096 (R9/R9F_Case_096.lean, sha256 d080570200bd3aaf) exit 0 02:54:55-02:55:02 [wall 6.9 s, peak RSS 1.05 GiB (1106192 KiB), exit 0] lane B
+=== CubeRoots (Lumen/CubeRoots.lean, sha256 ddef9f623a2de001) exit 0 02:55:01-02:55:06 [wall 5.4 s, peak RSS 6.43 GiB (6740332 KiB), exit 0] lane A
+=== R9F_Case_097 (R9/R9F_Case_097.lean, sha256 0d573b96b30ef9f8) exit 0 02:55:02-02:55:09 [wall 7.1 s, peak RSS 1.05 GiB (1106036 KiB), exit 0] lane B
+=== MixedClasses (Lumen/MixedClasses.lean, sha256 2d8e74ebf90a6f5f) exit 0 02:55:06-02:55:13 [wall 6.7 s, peak RSS 6.44 GiB (6754272 KiB), exit 0] lane A
+=== R9F_Case_098 (R9/R9F_Case_098.lean, sha256 3dced6eea79f2ed7) exit 0 02:55:09-02:55:16 [wall 7.1 s, peak RSS 1.05 GiB (1106084 KiB), exit 0] lane B
+=== Rotation (Lumen/Rotation.lean, sha256 0d646c7775bd4d00) exit 0 02:55:13-02:55:20 [wall 6.4 s, peak RSS 6.46 GiB (6777876 KiB), exit 0] lane A
+=== R9F_Case_099 (R9/R9F_Case_099.lean, sha256 19009ff1a2ff94cf) exit 0 02:55:16-02:55:23 [wall 7.2 s, peak RSS 1.05 GiB (1106156 KiB), exit 0] lane B
+=== SixPairs (Lumen/SixPairs.lean, sha256 4ffe2a0a796fffc0) exit 0 02:55:20-02:55:25 [wall 5.7 s, peak RSS 6.43 GiB (6742360 KiB), exit 0] lane A
+=== R9F_Case_100 (R9/R9F_Case_100.lean, sha256 8dc6734a81639fa4) exit 0 02:55:23-02:55:31 [wall 7.2 s, peak RSS 1.05 GiB (1105928 KiB), exit 0] lane B
+=== Gaps (Lumen/Gaps.lean, sha256 6884a7da297dde90) exit 0 02:55:25-02:55:31 [wall 5.9 s, peak RSS 6.44 GiB (6749644 KiB), exit 0] lane A
+=== OddGap (Lumen/OddGap.lean, sha256 3bc2d2c1f9ddabfa) exit 0 02:55:31-02:55:37 [wall 5.5 s, peak RSS 6.41 GiB (6723284 KiB), exit 0] lane A
+=== R9F_Case_101 (R9/R9F_Case_101.lean, sha256 df684c944996f583) exit 0 02:55:31-02:55:38 [wall 7.1 s, peak RSS 1.05 GiB (1105696 KiB), exit 0] lane B
+=== Sweep (Lumen/Sweep.lean, sha256 c6f1d4d3dddeb44f) exit 0 02:55:37-02:55:41 [wall 4.6 s, peak RSS 6.38 GiB (6693720 KiB), exit 0] lane A
+--- LOCK released 02:55:41 after 45 s, 8 modules
+=== R9F_Case_102 (R9/R9F_Case_102.lean, sha256 dc38ef75ee55354f) exit 0 02:55:38-02:55:45 [wall 6.9 s, peak RSS 1.05 GiB (1105788 KiB), exit 0] lane B
+--- lane B paused for MixedLedger (EXCL) at 02:55:45
+--- LOCK taken 02:55:46 (requested 02:55:45, waited 2 s)
+--- monitor 02:56:42 MemAvailable 11770 MB, load 3.22 2.58 2.05, running [A:MixedLedger]
+=== MixedLedger (Generated/MixedLedger.lean, sha256 661fff7edc20c6c5) exit 0 02:55:46-02:58:00 [wall 133.1 s, peak RSS 9.43 GiB (9891256 KiB), exit 0] lane A
+--- LOCK released 02:58:00 after 133 s, 1 modules
+--- lane B resumed at 02:58:00
+--- LOCK taken 02:58:05 (requested 02:58:00, waited 5 s)
+=== R9F_Case_103 (R9/R9F_Case_103.lean, sha256 192a0a5a8d574b56) exit 0 02:58:00-02:58:07 [wall 7.0 s, peak RSS 1.06 GiB (1107772 KiB), exit 0] lane B
+=== MixedRow (Lumen/MixedRow.lean, sha256 20bc8ff8ac812728) exit 0 02:58:05-02:58:10 [wall 5.1 s, peak RSS 6.42 GiB (6728560 KiB), exit 0] lane A
+=== R9F_Case_104 (R9/R9F_Case_104.lean, sha256 3186ab16e6903ded) exit 0 02:58:07-02:58:14 [wall 7.0 s, peak RSS 1.06 GiB (1107592 KiB), exit 0] lane B
+=== UpperRow (Lumen/UpperRow.lean, sha256 6a63df09f24791b5) exit 0 02:58:10-02:58:16 [wall 6.2 s, peak RSS 6.43 GiB (6742352 KiB), exit 0] lane A
+=== R9F_Case_105 (R9/R9F_Case_105.lean, sha256 0f8cb273dbcef93c) exit 0 02:58:14-02:58:21 [wall 7.1 s, peak RSS 1.06 GiB (1107808 KiB), exit 0] lane B
+=== Boundary (Lumen/Boundary.lean, sha256 1223e58e520da4b9) exit 0 02:58:16-02:58:23 [wall 7.0 s, peak RSS 6.44 GiB (6755008 KiB), exit 0] lane A
+=== R9F_Case_106 (R9/R9F_Case_106.lean, sha256 00fb67873ed32922) exit 0 02:58:21-02:58:28 [wall 7.2 s, peak RSS 1.05 GiB (1105688 KiB), exit 0] lane B
+=== ShortStep (Lumen/ShortStep.lean, sha256 ad466abd10acbf98) exit 0 02:58:23-02:58:31 [wall 7.0 s, peak RSS 6.46 GiB (6768820 KiB), exit 0] lane A
+=== R9F_Case_107 (R9/R9F_Case_107.lean, sha256 d5d0f02c39e2b152) exit 0 02:58:28-02:58:35 [wall 7.1 s, peak RSS 1.05 GiB (1105712 KiB), exit 0] lane B
+=== BoundaryGaps (Lumen/BoundaryGaps.lean, sha256 5c64fb7dec6368e3) exit 0 02:58:31-02:58:37 [wall 6.3 s, peak RSS 6.46 GiB (6769864 KiB), exit 0] lane A
+=== R9F_Case_108 (R9/R9F_Case_108.lean, sha256 91b2abce33d8940b) exit 0 02:58:35-02:58:43 [wall 7.0 s, peak RSS 1.05 GiB (1105768 KiB), exit 0] lane B
+=== R9F_Case_109 (R9/R9F_Case_109.lean, sha256 8253a7037faeab9a) exit 0 02:58:43-02:58:49 [wall 6.8 s, peak RSS 1.05 GiB (1105528 KiB), exit 0] lane B
+=== R9F_Case_110 (R9/R9F_Case_110.lean, sha256 83b14b814c09f65a) exit 0 02:58:49-02:58:57 [wall 7.0 s, peak RSS 1.05 GiB (1105712 KiB), exit 0] lane B
+=== R9F_Case_111 (R9/R9F_Case_111.lean, sha256 6b8d535e02668de4) exit 0 02:58:57-02:59:04 [wall 7.0 s, peak RSS 1.06 GiB (1107876 KiB), exit 0] lane B
+=== R9F_Case_112 (R9/R9F_Case_112.lean, sha256 e2cb5c17b960d8d6) exit 0 02:59:04-02:59:11 [wall 7.0 s, peak RSS 1.06 GiB (1107724 KiB), exit 0] lane B
+=== R9F_Case_113 (R9/R9F_Case_113.lean, sha256 163cae44df905ef7) exit 0 02:59:11-02:59:18 [wall 7.0 s, peak RSS 1.05 GiB (1105808 KiB), exit 0] lane B
+=== OddCert (Generated/OddCert.lean, sha256 12f9248f2a95d86a) exit 0 02:58:37-02:59:22 [wall 44.7 s, peak RSS 6.73 GiB (7058584 KiB), exit 0] lane A
+=== R9F_Case_114 (R9/R9F_Case_114.lean, sha256 07ac4daf6fa4d8ac) exit 0 02:59:18-02:59:25 [wall 7.0 s, peak RSS 1.05 GiB (1105648 KiB), exit 0] lane B
+=== FourThree (Lumen/FourThree.lean, sha256 834ac40391569fd0) exit 0 02:59:22-02:59:27 [wall 5.8 s, peak RSS 6.41 GiB (6725704 KiB), exit 0] lane A
+=== R9F_Case_115 (R9/R9F_Case_115.lean, sha256 def94afdae3c6b18) exit 0 02:59:25-02:59:32 [wall 7.1 s, peak RSS 1.05 GiB (1105604 KiB), exit 0] lane B
+=== Rectangle (Lumen/Rectangle.lean, sha256 dea38cb51be271ca) exit 0 02:59:27-02:59:33 [wall 5.4 s, peak RSS 6.44 GiB (6749420 KiB), exit 0] lane A
+--- LOCK released 02:59:33 after 88 s, 8 modules
+--- LOCK taken 02:59:37 (requested 02:59:33, waited 4 s)
+=== R9F_Case_116 (R9/R9F_Case_116.lean, sha256 5ff09d9542511aec) exit 0 02:59:32-02:59:39 [wall 7.0 s, peak RSS 1.05 GiB (1105476 KiB), exit 0] lane B
+--- monitor 02:59:42 MemAvailable 14101 MB, load 2.11 2.33 2.04, running [A:Placement, B:R9F_Case_117]
+=== Placement (Lumen/Placement.lean, sha256 111e6d07b64d8632) exit 0 02:59:37-02:59:43 [wall 5.8 s, peak RSS 6.41 GiB (6718444 KiB), exit 0] lane A
+=== R9F_Case_117 (R9/R9F_Case_117.lean, sha256 69268283b66a8554) exit 0 02:59:39-02:59:46 [wall 7.0 s, peak RSS 1.06 GiB (1107804 KiB), exit 0] lane B
+=== FourPairs (Lumen/FourPairs.lean, sha256 cf25be28f27685d2) exit 0 02:59:43-02:59:49 [wall 5.3 s, peak RSS 6.39 GiB (6696976 KiB), exit 0] lane A
+=== R9F_Case_118 (R9/R9F_Case_118.lean, sha256 8378bacdcf4c9af9) exit 0 02:59:46-02:59:53 [wall 6.9 s, peak RSS 1.05 GiB (1105740 KiB), exit 0] lane B
+=== Shifts (Lumen/Shifts.lean, sha256 2f6174b081b9d69f) exit 0 02:59:49-02:59:54 [wall 5.5 s, peak RSS 6.39 GiB (6700676 KiB), exit 0] lane A
+=== F12S.C38C45C46 (F12S/C38C45C46.lean, sha256 69328a1f8ebfaf39) exit 0 02:59:54-03:00:00 [wall 6.2 s, peak RSS 6.43 GiB (6740700 KiB), exit 0] lane A
+=== R9F_Case_119 (R9/R9F_Case_119.lean, sha256 08238147796c3453) exit 0 02:59:53-03:00:00 [wall 7.0 s, peak RSS 1.06 GiB (1107728 KiB), exit 0] lane B
+=== F12S.Remaining11 (F12S/Remaining11.lean, sha256 0a16a7e23bfc0c8c) exit 0 03:00:00-03:00:05 [wall 4.9 s, peak RSS 6.43 GiB (6739524 KiB), exit 0] lane A
+=== R9F_Case_120 (R9/R9F_Case_120.lean, sha256 b4806d61e12e3f90) exit 0 03:00:00-03:00:07 [wall 7.1 s, peak RSS 1.05 GiB (1106200 KiB), exit 0] lane B
+=== R6Base (R6/R6Base.lean, sha256 a49dcf39230b59a3) exit 0 03:00:05-03:00:10 [wall 4.6 s, peak RSS 6.35 GiB (6658440 KiB), exit 0] lane A
+=== R9F_Case_121 (R9/R9F_Case_121.lean, sha256 21419fc2c150eb30) exit 0 03:00:07-03:00:15 [wall 7.1 s, peak RSS 1.05 GiB (1106036 KiB), exit 0] lane B
+=== R6EncSound (R6/R6EncSound.lean, sha256 36d3f7f7ecef189f) exit 0 03:00:10-03:00:19 [wall 9.4 s, peak RSS 6.46 GiB (6768836 KiB), exit 0] lane A
+=== R9F_Case_122 (R9/R9F_Case_122.lean, sha256 38f4e4ea552ed72e) exit 0 03:00:15-03:00:23 [wall 7.9 s, peak RSS 1.05 GiB (1104156 KiB), exit 0] lane B
+=== R6LayerDefs (R6/R6LayerDefs.lean, sha256 34bebd951e4b5769) exit 0 03:00:19-03:00:24 [wall 4.7 s, peak RSS 6.36 GiB (6673928 KiB), exit 0] lane A
+--- LOCK released 03:00:24 after 47 s, 8 modules
+--- LOCK taken 03:00:24 (requested 03:00:24, waited 0 s)
+=== R6LedgerDefs (R6/R6LedgerDefs.lean, sha256 f8e387bb2832a242) exit 0 03:00:24-03:00:29 [wall 5.4 s, peak RSS 6.37 GiB (6683816 KiB), exit 0] lane A
+=== R9F_Case_123 (R9/R9F_Case_123.lean, sha256 7c2769e356e3f7fb) exit 0 03:00:23-03:00:30 [wall 6.9 s, peak RSS 1.06 GiB (1106288 KiB), exit 0] lane B
+=== R9F_Case_124 (R9/R9F_Case_124.lean, sha256 0489d080690795dd) exit 0 03:00:30-03:00:37 [wall 7.2 s, peak RSS 1.05 GiB (1106152 KiB), exit 0] lane B
+=== R9F_Case_125 (R9/R9F_Case_125.lean, sha256 453978018338511a) exit 0 03:00:37-03:00:44 [wall 7.0 s, peak RSS 1.06 GiB (1106264 KiB), exit 0] lane B
+=== R6Check69SoundA (R6/R6Check69SoundA.lean, sha256 979d86954cc7327b) exit 0 03:00:29-03:00:46 [wall 16.7 s, peak RSS 6.45 GiB (6766892 KiB), exit 0] lane A
+=== R9F_Case_126 (R9/R9F_Case_126.lean, sha256 c265c6fb2a9d8224) exit 0 03:00:44-03:00:51 [wall 6.9 s, peak RSS 1.05 GiB (1106164 KiB), exit 0] lane B
+=== R6Check69SoundB (R6/R6Check69SoundB.lean, sha256 c63bc97f3ba97b9a) exit 0 03:00:46-03:00:52 [wall 5.9 s, peak RSS 6.42 GiB (6726928 KiB), exit 0] lane A
+=== R6Check69SoundC (R6/R6Check69SoundC.lean, sha256 8bbc56e692bffb21) exit 0 03:00:52-03:00:58 [wall 5.7 s, peak RSS 6.40 GiB (6709048 KiB), exit 0] lane A
+=== R9F_Case_127 (R9/R9F_Case_127.lean, sha256 47aa8ba0eb0385c4) exit 0 03:00:51-03:00:58 [wall 7.1 s, peak RSS 1.05 GiB (1104204 KiB), exit 0] lane B
+=== R9F_Case_128 (R9/R9F_Case_128.lean, sha256 35ea1e782964b1f0) exit 0 03:00:58-03:01:06 [wall 8.1 s, peak RSS 1.06 GiB (1106860 KiB), exit 0] lane B
+=== R6Trap (R6/R6Trap.lean, sha256 c578252e7fa5062b) exit 0 03:00:58-03:01:14 [wall 16.1 s, peak RSS 6.54 GiB (6855280 KiB), exit 0] lane A
+=== R9F_Case_129 (R9/R9F_Case_129.lean, sha256 607e6f561485d2e7) exit 0 03:01:06-03:01:14 [wall 7.8 s, peak RSS 1.05 GiB (1104772 KiB), exit 0] lane B
+=== R9F_Case_130 (R9/R9F_Case_130.lean, sha256 4ce1271023b92511) exit 0 03:01:14-03:01:22 [wall 7.1 s, peak RSS 1.06 GiB (1106688 KiB), exit 0] lane B
+=== R9F_Case_131 (R9/R9F_Case_131.lean, sha256 0a75a3e418f703e1) exit 0 03:01:22-03:01:29 [wall 7.0 s, peak RSS 1.06 GiB (1106788 KiB), exit 0] lane B
+=== R9F_Case_132 (R9/R9F_Case_132.lean, sha256 ed995d8523357ef1) exit 0 03:01:29-03:01:36 [wall 7.0 s, peak RSS 1.06 GiB (1107036 KiB), exit 0] lane B
+=== R9F_Case_133 (R9/R9F_Case_133.lean, sha256 7b65b1e71b90f968) exit 0 03:01:36-03:01:43 [wall 6.9 s, peak RSS 1.06 GiB (1106836 KiB), exit 0] lane B
+=== R9F_Case_134 (R9/R9F_Case_134.lean, sha256 1ed420ce29e0b68e) exit 0 03:01:43-03:01:50 [wall 6.9 s, peak RSS 1.06 GiB (1106884 KiB), exit 0] lane B
+=== R9F_Case_135 (R9/R9F_Case_135.lean, sha256 e157d7a612b2b4cb) exit 0 03:01:50-03:01:56 [wall 6.8 s, peak RSS 1.06 GiB (1106940 KiB), exit 0] lane B
+=== R6Check69SoundD (R6/R6Check69SoundD.lean, sha256 44dd9f3ddf3693d2) exit 0 03:01:14-03:02:01 [wall 47.4 s, peak RSS 6.46 GiB (6770752 KiB), exit 0] lane A
+=== R9F_Case_136 (R9/R9F_Case_136.lean, sha256 761dd0ca8b98148b) exit 0 03:01:57-03:02:03 [wall 6.8 s, peak RSS 1.06 GiB (1106540 KiB), exit 0] lane B
+=== R9F_Case_137 (R9/R9F_Case_137.lean, sha256 07b3c51e41987262) exit 0 03:02:03-03:02:11 [wall 7.2 s, peak RSS 1.06 GiB (1106804 KiB), exit 0] lane B
+=== R6Check69SoundE (R6/R6Check69SoundE.lean, sha256 9bdcc49229d2389c) exit 0 03:02:01-03:02:17 [wall 15.4 s, peak RSS 6.45 GiB (6766028 KiB), exit 0] lane A
+=== R9F_Case_138 (R9/R9F_Case_138.lean, sha256 da2ad57329807a4a) exit 0 03:02:11-03:02:18 [wall 7.0 s, peak RSS 1.06 GiB (1106476 KiB), exit 0] lane B
+=== R6Check69SoundF (R6/R6Check69SoundF.lean, sha256 f40379f8c83f686f) exit 0 03:02:17-03:02:24 [wall 6.8 s, peak RSS 6.39 GiB (6697864 KiB), exit 0] lane A
+--- LOCK released 03:02:24 after 120 s, 8 modules
+=== R9F_Case_139 (R9/R9F_Case_139.lean, sha256 05e2fa6c89a0ebb8) exit 0 03:02:18-03:02:25 [wall 7.0 s, peak RSS 1.06 GiB (1106856 KiB), exit 0] lane B
+--- LOCK taken 03:02:30 (requested 03:02:24, waited 7 s)
+=== R9F_Case_140 (R9/R9F_Case_140.lean, sha256 79415720ff4fa60f) exit 0 03:02:25-03:02:32 [wall 7.0 s, peak RSS 1.06 GiB (1107324 KiB), exit 0] lane B
+=== R6Check69SoundG (R6/R6Check69SoundG.lean, sha256 b1e7b96426a5d3d9) exit 0 03:02:30-03:02:36 [wall 5.6 s, peak RSS 6.42 GiB (6729180 KiB), exit 0] lane A
+=== R9F_Case_141 (R9/R9F_Case_141.lean, sha256 82f76737e239cb29) exit 0 03:02:32-03:02:39 [wall 7.1 s, peak RSS 1.06 GiB (1107288 KiB), exit 0] lane B
+--- monitor 03:02:42 MemAvailable 14051 MB, load 2.25 2.38 2.11, running [A:R6Check69SoundH, B:R9F_Case_142]
+=== R6Check69SoundH (R6/R6Check69SoundH.lean, sha256 b0dfeffc59c9af54) exit 0 03:02:36-03:02:43 [wall 7.1 s, peak RSS 6.41 GiB (6722124 KiB), exit 0] lane A
+=== R9F_Case_142 (R9/R9F_Case_142.lean, sha256 5193bf7b7f8a4ba7) exit 0 03:02:39-03:02:46 [wall 7.3 s, peak RSS 1.06 GiB (1107140 KiB), exit 0] lane B
+=== R9F_Case_143 (R9/R9F_Case_143.lean, sha256 177434d457dbb452) exit 0 03:02:46-03:02:53 [wall 7.0 s, peak RSS 1.06 GiB (1107032 KiB), exit 0] lane B
+=== R6Check69SoundI (R6/R6Check69SoundI.lean, sha256 b8c527e70a5f8632) exit 0 03:02:43-03:02:57 [wall 13.9 s, peak RSS 6.43 GiB (6742844 KiB), exit 0] lane A
+=== R9F_Case_144 (R9/R9F_Case_144.lean, sha256 3a1ec2d48e3ecca1) exit 0 03:02:53-03:03:01 [wall 7.0 s, peak RSS 1.06 GiB (1107008 KiB), exit 0] lane B
+=== R6Check69SoundJ (R6/R6Check69SoundJ.lean, sha256 41fa0ac9fc8e93fc) exit 0 03:02:57-03:03:02 [wall 4.7 s, peak RSS 6.37 GiB (6675956 KiB), exit 0] lane A
+=== R9F_Case_145 (R9/R9F_Case_145.lean, sha256 8264be6684616dd4) exit 0 03:03:01-03:03:08 [wall 7.1 s, peak RSS 1.06 GiB (1107044 KiB), exit 0] lane B
+=== R9F_Case_146 (R9/R9F_Case_146.lean, sha256 8679227c2f916da8) exit 0 03:03:08-03:03:15 [wall 7.4 s, peak RSS 1.06 GiB (1106904 KiB), exit 0] lane B
+=== R9F_Case_147 (R9/R9F_Case_147.lean, sha256 2d6e36314a13b081) exit 0 03:03:15-03:03:23 [wall 7.4 s, peak RSS 1.06 GiB (1106944 KiB), exit 0] lane B
+=== R9F_Case_148 (R9/R9F_Case_148.lean, sha256 0e5b1b6912681e12) exit 0 03:03:23-03:03:30 [wall 7.4 s, peak RSS 1.06 GiB (1107336 KiB), exit 0] lane B
+=== R9F_Case_149 (R9/R9F_Case_149.lean, sha256 e262c00f20887a01) exit 0 03:03:30-03:03:38 [wall 7.4 s, peak RSS 1.05 GiB (1105092 KiB), exit 0] lane B
+=== R9F_Case_150 (R9/R9F_Case_150.lean, sha256 eaf6c82f18017f28) exit 0 03:03:38-03:03:45 [wall 7.3 s, peak RSS 1.05 GiB (1105932 KiB), exit 0] lane B
+=== R9F_Case_151 (R9/R9F_Case_151.lean, sha256 ee78047148c5acfe) exit 0 03:03:45-03:03:52 [wall 7.1 s, peak RSS 1.06 GiB (1108044 KiB), exit 0] lane B
+=== R6Data69 (R6/R6Data69.lean, sha256 89ba26b034e4fd5c) exit 0 03:03:02-03:03:58 [wall 55.9 s, peak RSS 2.92 GiB (3066660 KiB), exit 0] lane A
+=== R9F_Case_152 (R9/R9F_Case_152.lean, sha256 3d502f5e8c331b71) exit 0 03:03:52-03:03:59 [wall 7.1 s, peak RSS 1.06 GiB (1108312 KiB), exit 0] lane B
+=== R6Check69SoundP (R6/R6Check69SoundP.lean, sha256 548d5939d39ff183) exit 0 03:03:58-03:04:07 [wall 8.9 s, peak RSS 6.66 GiB (6982980 KiB), exit 0] lane A
+=== R6Check69SoundK (R6/R6Check69SoundK.lean, sha256 406d1a4b2b749284) exit 0 03:04:07-03:04:12 [wall 5.5 s, peak RSS 6.43 GiB (6742640 KiB), exit 0] lane A
+=== R6Check69SoundL (R6/R6Check69SoundL.lean, sha256 60f0afe426df5586) exit 0 03:04:12-03:04:17 [wall 4.7 s, peak RSS 6.40 GiB (6714504 KiB), exit 0] lane A
+--- LOCK released 03:04:17 after 107 s, 8 modules
+--- LOCK taken 03:04:22 (requested 03:04:17, waited 5 s)
+=== R6Check69N4D_1 (R6/R6Check69N4D_1.lean, sha256 79a225270fede959) exit 0 03:04:22-03:05:02 [wall 39.7 s, peak RSS 3.36 GiB (3521180 KiB), exit 0] lane A
+=== R6Tab69OK_0 (R6/R6Tab69OK_0.lean, sha256 e7c8b1e7781ef635) exit 0 03:03:59-03:05:06 [wall 66.6 s, peak RSS 1.59 GiB (1668060 KiB), exit 0] lane B
+--- monitor 03:05:42 MemAvailable 10779 MB, load 2.06 2.27 2.11, running [A:R6Check69N4D_2, B:R6Tab69OK_1]
+=== R6Check69N4D_2 (R6/R6Check69N4D_2.lean, sha256 dfec0bde5dcc86fa) exit 0 03:05:02-03:05:45 [wall 43.0 s, peak RSS 3.70 GiB (3883648 KiB), exit 0] lane A
+=== R6Tab69OK_1 (R6/R6Tab69OK_1.lean, sha256 540b907f3cc19dd7) exit 0 03:05:06-03:06:09 [wall 62.5 s, peak RSS 1.58 GiB (1658316 KiB), exit 0] lane B
+=== R6Check69N4D_3 (R6/R6Check69N4D_3.lean, sha256 6d81eac6ae9e0daa) exit 0 03:05:45-03:06:34 [wall 49.7 s, peak RSS 4.10 GiB (4303680 KiB), exit 0] lane A
+=== R6Tab69OK_2 (R6/R6Tab69OK_2.lean, sha256 d45f2e350186c9fc) exit 0 03:06:09-03:07:09 [wall 60.3 s, peak RSS 1.61 GiB (1688596 KiB), exit 0] lane B
+=== R6Rows69D_0 (R6/R6Rows69D_0.lean, sha256 962c5427747b2387) exit 0 03:07:09-03:07:13 [wall 4.4 s, peak RSS 0.50 GiB (529484 KiB), exit 0] lane B
+=== R6Check69N4D_4 (R6/R6Check69N4D_4.lean, sha256 4b364b2bfc64184b) exit 0 03:06:34-03:07:29 [wall 55.1 s, peak RSS 4.47 GiB (4686992 KiB), exit 0] lane A
+--- LOCK released 03:07:29 after 188 s, 4 modules
+--- LOCK taken 03:07:29 (requested 03:07:29, waited 0 s)
+=== R6Rows69A_0_0 (R6/R6Rows69A_0_0.lean, sha256 6612bdbe9e94f5ec) exit 0 03:07:13-03:08:14 [wall 60.2 s, peak RSS 1.48 GiB (1554228 KiB), exit 0] lane B
+=== R6Check69N4D_5 (R6/R6Check69N4D_5.lean, sha256 55e3e84c4078c8de) exit 0 03:07:29-03:08:28 [wall 58.4 s, peak RSS 4.87 GiB (5101444 KiB), exit 0] lane A
+--- monitor 03:08:42 MemAvailable 13486 MB, load 2.02 2.15 2.09, running [B:R6Rows69A_0_1, A:R6Check69N4D_6]
+=== R6Rows69A_0_1 (R6/R6Rows69A_0_1.lean, sha256 e5d7ecf94df8e8e6) exit 0 03:08:14-03:09:15 [wall 61.7 s, peak RSS 1.49 GiB (1561408 KiB), exit 0] lane B
+=== R6Check69N4D_6 (R6/R6Check69N4D_6.lean, sha256 4c429fbfec73511c) exit 0 03:08:28-03:09:29 [wall 61.5 s, peak RSS 5.12 GiB (5373812 KiB), exit 0] lane A
+=== R6Rows69A_0_2 (R6/R6Rows69A_0_2.lean, sha256 998a64f317a6c8be) exit 0 03:09:15-03:10:17 [wall 61.8 s, peak RSS 1.49 GiB (1560004 KiB), exit 0] lane B
+=== R6Check69N4D_7 (R6/R6Check69N4D_7.lean, sha256 acde148a0a193566) exit 0 03:09:29-03:10:31 [wall 61.5 s, peak RSS 5.29 GiB (5548644 KiB), exit 0] lane A
+--- LOCK released 03:10:31 after 182 s, 3 modules
+--- LOCK taken 03:10:31 (requested 03:10:31, waited 0 s)
+=== R6Rows69A_0_3 (R6/R6Rows69A_0_3.lean, sha256 f566fc5d63bdf14c) exit 0 03:10:17-03:11:21 [wall 63.5 s, peak RSS 1.49 GiB (1565072 KiB), exit 0] lane B
+=== R6Check69N4D_8 (R6/R6Check69N4D_8.lean, sha256 ae69dc469b1b3a9a) exit 0 03:10:31-03:11:38 [wall 66.4 s, peak RSS 5.54 GiB (5805292 KiB), exit 0] lane A
+--- monitor 03:11:42 MemAvailable 14428 MB, load 2.08 2.12 2.09, running [B:R6Rows69B4_0_0, A:R6Check69N4D_9]
+=== R6Rows69B4_0_0 (R6/R6Rows69B4_0_0.lean, sha256 b583abff64569977) exit 0 03:11:21-03:12:31 [wall 70.5 s, peak RSS 1.96 GiB (2059456 KiB), exit 0] lane B
+=== R6Check69N4D_9 (R6/R6Check69N4D_9.lean, sha256 a75a1553288c807a) exit 0 03:11:38-03:12:42 [wall 64.6 s, peak RSS 5.44 GiB (5699756 KiB), exit 0] lane A
+=== R6Rows69B4_0_1 (R6/R6Rows69B4_0_1.lean, sha256 7d12a5ab821fa1e4) exit 0 03:12:31-03:13:42 [wall 70.8 s, peak RSS 1.97 GiB (2062696 KiB), exit 0] lane B
+=== R6Check69N4D_10 (R6/R6Check69N4D_10.lean, sha256 bb1cf08e17568197) exit 0 03:12:42-03:13:47 [wall 65.0 s, peak RSS 5.45 GiB (5719260 KiB), exit 0] lane A
+--- LOCK released 03:13:47 after 196 s, 3 modules
+--- monitor 03:14:42 MemAvailable 14114 MB, load 2.68 2.25 2.14, running [B:R6Rows69B4_0_2]
+=== R6Rows69B4_0_2 (R6/R6Rows69B4_0_2.lean, sha256 26352163492cc117) exit 0 03:13:42-03:14:58 [wall 75.1 s, peak RSS 1.97 GiB (2062820 KiB), exit 0] lane B
+--- LOCK taken 03:15:28 (requested 03:13:47, waited 101 s)
+=== R6Rows69B4_0_3 (R6/R6Rows69B4_0_3.lean, sha256 b097f120aa5ff05e) exit 0 03:14:58-03:16:10 [wall 72.2 s, peak RSS 1.95 GiB (2045552 KiB), exit 0] lane B
+=== R6Check69N4D_11 (R6/R6Check69N4D_11.lean, sha256 f5eda5f9bc5a4d90) exit 0 03:15:28-03:16:11 [wall 42.4 s, peak RSS 3.76 GiB (3946252 KiB), exit 0] lane A
+=== R6Check69SoundN4a (R6/R6Check69SoundN4a.lean, sha256 45e90b2a40a78833) exit 0 03:16:11-03:16:16 [wall 5.5 s, peak RSS 6.40 GiB (6709284 KiB), exit 0] lane A
+=== R6Check69SoundN4b (R6/R6Check69SoundN4b.lean, sha256 ea47345e259d9f87) exit 0 03:16:16-03:16:23 [wall 6.2 s, peak RSS 6.40 GiB (6710964 KiB), exit 0] lane A
+=== R6Arith (R6/R6Arith.lean, sha256 7e05ce34753027e2) exit 0 03:16:23-03:16:30 [wall 7.7 s, peak RSS 6.47 GiB (6786188 KiB), exit 0] lane A
+=== R6Costs (R6/R6Costs.lean, sha256 67980a065b771438) exit 0 03:16:30-03:16:57 [wall 26.9 s, peak RSS 6.51 GiB (6822132 KiB), exit 0] lane A
+=== R6Zero (R6/R6Zero.lean, sha256 4fcd03ccca81ecbc) exit 0 03:16:57-03:17:10 [wall 12.3 s, peak RSS 6.46 GiB (6769860 KiB), exit 0] lane A
+=== R6Rows69B4_0_4 (R6/R6Rows69B4_0_4.lean, sha256 e833d713432d2521) exit 0 03:16:10-03:17:26 [wall 75.6 s, peak RSS 1.97 GiB (2063108 KiB), exit 0] lane B
+=== R6Check69N4C (R6/R6Check69N4C.lean, sha256 5b99a2ec6fcdefe8) exit 0 03:17:26-03:17:27 [wall 1.0 s, peak RSS 0.51 GiB (532520 KiB), exit 0] lane B
+=== R6Master (R6/R6Master.lean, sha256 30fef75fcf578ebf) exit 0 03:17:10-03:17:37 [wall 27.4 s, peak RSS 6.54 GiB (6862388 KiB), exit 0] lane A
+=== R6Check69SoundN4 (R6/R6Check69SoundN4.lean, sha256 a4d8870e4f4fe4eb) exit 0 03:17:37-03:17:42 [wall 4.9 s, peak RSS 6.43 GiB (6740764 KiB), exit 0] lane A
+--- LOCK released 03:17:42 after 134 s, 8 modules
+--- monitor 03:17:42 MemAvailable 14540 MB, load 2.37 2.31 2.18, running [B:R6Rows69B5_0_0]
+=== R6Rows69B5_0_0 (R6/R6Rows69B5_0_0.lean, sha256 01e44ef6816eea0e) exit 0 03:17:27-03:18:17 [wall 50.6 s, peak RSS 0.96 GiB (1001656 KiB), exit 0] lane B
+=== R6Rows69B5_0_1 (R6/R6Rows69B5_0_1.lean, sha256 5b2604c8600ed810) exit 0 03:18:17-03:19:08 [wall 51.1 s, peak RSS 0.96 GiB (1002292 KiB), exit 0] lane B
+=== R6Rows69D_1 (R6/R6Rows69D_1.lean, sha256 d0c71bf3f09c28f5) exit 0 03:19:08-03:19:13 [wall 4.4 s, peak RSS 0.51 GiB (530052 KiB), exit 0] lane B
+=== R6Rows69A_1_0 (R6/R6Rows69A_1_0.lean, sha256 922d21a3b6416a14) exit 0 03:19:13-03:20:11 [wall 57.7 s, peak RSS 1.21 GiB (1271500 KiB), exit 0] lane B
+--- monitor 03:20:42 MemAvailable 13927 MB, load 2.87 2.72 2.37, running [B:R6Rows69A_1_1]
+--- LOCK taken 03:20:46 (requested 03:17:42, waited 184 s)
+=== R6Split (R6/R6Split.lean, sha256 a3c13ed4b9f30ba6) exit 0 03:20:46-03:21:04 [wall 18.3 s, peak RSS 6.59 GiB (6906260 KiB), exit 0] lane A
+=== R6Check69SoundT (R6/R6Check69SoundT.lean, sha256 0524ee91c353c71a) exit 0 03:21:04-03:21:15 [wall 10.7 s, peak RSS 6.52 GiB (6832804 KiB), exit 0] lane A
+=== R6Rows69A_1_1 (R6/R6Rows69A_1_1.lean, sha256 d9ce1961949f8fd5) exit 0 03:20:11-03:21:16 [wall 65.5 s, peak RSS 1.48 GiB (1554808 KiB), exit 0] lane B
+=== R6Check69SoundT2 (R6/R6Check69SoundT2.lean, sha256 be10b259df6eec22) exit 0 03:21:15-03:21:20 [wall 4.8 s, peak RSS 6.39 GiB (6704128 KiB), exit 0] lane A
+=== R6Row69OK (R6/R6Row69OK.lean, sha256 e4419576a07d9599) exit 0 03:21:20-03:21:25 [wall 4.6 s, peak RSS 6.44 GiB (6751564 KiB), exit 0] lane A
+=== R6Rows69OK_0 (R6/R6Rows69OK_0.lean, sha256 e9e65c8aaec5db41) exit 0 03:21:25-03:21:29 [wall 4.6 s, peak RSS 6.44 GiB (6751040 KiB), exit 0] lane A
+=== R6CheckLineSound (R6/R6CheckLineSound.lean, sha256 81730f134f4c3e2d) exit 0 03:21:29-03:22:08 [wall 38.2 s, peak RSS 6.48 GiB (6796988 KiB), exit 0] lane A
+=== R6Rows69A_1_2 (R6/R6Rows69A_1_2.lean, sha256 a6bf45966419b9ab) exit 0 03:21:16-03:22:20 [wall 63.2 s, peak RSS 1.48 GiB (1556132 KiB), exit 0] lane B
+=== R6Rows69A_1_3 (R6/R6Rows69A_1_3.lean, sha256 c14727705f7426cb) exit 0 03:22:20-03:23:21 [wall 61.3 s, peak RSS 1.49 GiB (1561064 KiB), exit 0] lane B
+=== R6Lines69_0 (R6/R6Lines69_0.lean, sha256 6d5c2a1bbfdb1fc4) exit 0 03:22:08-03:23:34 [wall 86.8 s, peak RSS 7.73 GiB (8103424 KiB), exit 0] lane A
+--- LOCK released 03:23:34 after 168 s, 7 modules
+--- monitor 03:23:42 MemAvailable 14032 MB, load 2.80 2.72 2.43, running [B:R6Rows69B4_1_0]
+=== R6Rows69B4_1_0 (R6/R6Rows69B4_1_0.lean, sha256 7d770df74e9a4ec2) exit 0 03:23:21-03:24:38 [wall 77.1 s, peak RSS 1.91 GiB (1999004 KiB), exit 0] lane B
+=== R6Rows69B4_1_1 (R6/R6Rows69B4_1_1.lean, sha256 27ed51f87205dcab) exit 0 03:24:38-03:25:51 [wall 73.0 s, peak RSS 1.97 GiB (2061244 KiB), exit 0] lane B
+--- LOCK taken 03:26:23 (requested 03:23:34, waited 168 s)
+--- monitor 03:26:42 MemAvailable 12364 MB, load 2.39 2.69 2.48, running [B:R6Rows69B4_1_2, A:R6Lines69_1]
+=== R6Rows69B4_1_2 (R6/R6Rows69B4_1_2.lean, sha256 0f787f9971236156) exit 0 03:25:51-03:27:03 [wall 71.9 s, peak RSS 1.96 GiB (2054884 KiB), exit 0] lane B
+=== R6Lines69_1 (R6/R6Lines69_1.lean, sha256 c2100f1f995849af) exit 0 03:26:23-03:27:45 [wall 82.5 s, peak RSS 7.59 GiB (7957204 KiB), exit 0] lane A
+=== R6Rows69B4_1_3 (R6/R6Rows69B4_1_3.lean, sha256 a2707323d825df1e) exit 0 03:27:03-03:28:14 [wall 71.0 s, peak RSS 1.97 GiB (2062684 KiB), exit 0] lane B
+=== R6Lines69_2 (R6/R6Lines69_2.lean, sha256 772b47368547e5f0) exit 0 03:27:45-03:29:11 [wall 85.4 s, peak RSS 7.59 GiB (7959384 KiB), exit 0] lane A
+--- LOCK released 03:29:11 after 168 s, 2 modules
+=== R6Rows69B4_1_4 (R6/R6Rows69B4_1_4.lean, sha256 bf923aad4535b3a1) exit 0 03:28:14-03:29:27 [wall 72.4 s, peak RSS 1.96 GiB (2059428 KiB), exit 0] lane B
+--- monitor 03:29:42 MemAvailable 14309 MB, load 2.68 2.57 2.46, running [B:R6Rows69B5_1_0]
+=== R6Rows69B5_1_0 (R6/R6Rows69B5_1_0.lean, sha256 662b22dea5c0825f) exit 0 03:29:27-03:30:25 [wall 57.9 s, peak RSS 0.96 GiB (1001560 KiB), exit 0] lane B
+=== R6Rows69B5_1_1 (R6/R6Rows69B5_1_1.lean, sha256 e877df78b6623999) exit 0 03:30:25-03:31:12 [wall 47.0 s, peak RSS 0.96 GiB (1002924 KiB), exit 0] lane B
+--- LOCK taken 03:31:13 (requested 03:29:11, waited 122 s)
+=== R6Rows69D_2 (R6/R6Rows69D_2.lean, sha256 f2088644473e9fd3) exit 0 03:31:12-03:31:17 [wall 4.4 s, peak RSS 0.50 GiB (527848 KiB), exit 0] lane B
+=== R6Rows69OK_1 (R6/R6Rows69OK_1.lean, sha256 f879546ae7d68f18) exit 0 03:31:13-03:31:18 [wall 4.6 s, peak RSS 6.44 GiB (6751360 KiB), exit 0] lane A
+=== R6Rows69A_2_0 (R6/R6Rows69A_2_0.lean, sha256 2af9fc741e9148a9) exit 0 03:31:17-03:32:20 [wall 63.8 s, peak RSS 1.48 GiB (1552536 KiB), exit 0] lane B
+=== R6Lines69_3 (R6/R6Lines69_3.lean, sha256 9de7623b4dc81933) exit 0 03:31:18-03:32:40 [wall 82.0 s, peak RSS 7.59 GiB (7956976 KiB), exit 0] lane A
+--- monitor 03:32:42 MemAvailable 13451 MB, load 2.17 2.40 2.41, running [B:R6Rows69A_2_1, A:R6Lines69_4]
+=== R6Rows69A_2_1 (R6/R6Rows69A_2_1.lean, sha256 8e05698f86c5aafb) exit 0 03:32:20-03:33:24 [wall 63.1 s, peak RSS 1.49 GiB (1559552 KiB), exit 0] lane B
+=== R6Lines69_4 (R6/R6Lines69_4.lean, sha256 b9dabaf86d9feb8b) exit 0 03:32:40-03:34:02 [wall 82.3 s, peak RSS 7.59 GiB (7955460 KiB), exit 0] lane A
+--- LOCK released 03:34:02 after 169 s, 3 modules
+=== R6Rows69A_2_2 (R6/R6Rows69A_2_2.lean, sha256 ac4b9444a66402fb) exit 0 03:33:24-03:34:23 [wall 59.7 s, peak RSS 1.48 GiB (1554288 KiB), exit 0] lane B
+--- LOCK taken 03:34:56 (requested 03:34:02, waited 54 s)
+=== R6Rows69A_2_3 (R6/R6Rows69A_2_3.lean, sha256 d3f625e75ac11c78) exit 0 03:34:23-03:35:28 [wall 64.8 s, peak RSS 1.47 GiB (1546228 KiB), exit 0] lane B
+=== R6Lines69_5 (R6/R6Lines69_5.lean, sha256 2baf04c5ac6654c8) exit 0 03:34:56-03:35:39 [wall 43.0 s, peak RSS 7.24 GiB (7589708 KiB), exit 0] lane A
+--- monitor 03:35:42 MemAvailable 13103 MB, load 2.15 2.26 2.35, running [B:R6Rows69B4_2_0, A:R6Lines69]
+=== R6Lines69 (R6/R6Lines69.lean, sha256 e157bc3a70667d20) exit 0 03:35:39-03:35:44 [wall 4.6 s, peak RSS 6.37 GiB (6675108 KiB), exit 0] lane A
+=== R6LinesCover (R6/R6LinesCover.lean, sha256 2ddf90f754ef9e1a) exit 0 03:35:44-03:35:51 [wall 7.1 s, peak RSS 6.41 GiB (6721648 KiB), exit 0] lane A
+=== R6Joint (R6/R6Joint.lean, sha256 1ba51591ec779bbc) exit 0 03:35:51-03:36:06 [wall 14.8 s, peak RSS 6.51 GiB (6823508 KiB), exit 0] lane A
+=== R6Row (R6/R6Row.lean, sha256 acd33f008e2218ce) exit 0 03:36:06-03:36:32 [wall 26.0 s, peak RSS 6.49 GiB (6801652 KiB), exit 0] lane A
+=== R6Rows69B4_2_0 (R6/R6Rows69B4_2_0.lean, sha256 78f92b5f1fac897f) exit 0 03:35:28-03:36:40 [wall 71.8 s, peak RSS 1.96 GiB (2059212 KiB), exit 0] lane B
+=== R6Line (R6/R6Line.lean, sha256 1d36cbb2e1910be4) exit 0 03:36:32-03:37:10 [wall 37.8 s, peak RSS 6.60 GiB (6922116 KiB), exit 0] lane A
+=== R6Diag (R6/R6Diag.lean, sha256 92bc683505dafa1f) exit 0 03:37:10-03:37:48 [wall 37.8 s, peak RSS 6.52 GiB (6836844 KiB), exit 0] lane A
+--- LOCK released 03:37:48 after 171 s, 7 modules
+=== R6Rows69B4_2_1 (R6/R6Rows69B4_2_1.lean, sha256 8ab042d7c2a86309) exit 0 03:36:40-03:37:52 [wall 71.6 s, peak RSS 1.97 GiB (2063000 KiB), exit 0] lane B
+--- LOCK taken 03:37:54 (requested 03:37:48, waited 6 s)
+=== R6DiagArith (R6/R6DiagArith.lean, sha256 3a04f1af54c343cb) exit 0 03:37:54-03:38:07 [wall 12.7 s, peak RSS 6.55 GiB (6872260 KiB), exit 0] lane A
+=== R6DiagId (R6/R6DiagId.lean, sha256 84e6b2687330d627) exit 0 03:38:07-03:38:24 [wall 17.7 s, peak RSS 6.49 GiB (6809080 KiB), exit 0] lane A
+--- monitor 03:38:42 MemAvailable 13071 MB, load 2.40 2.36 2.37, running [B:R6Rows69B4_2_2, A:R6DiagSound]
+=== R6Rows69B4_2_2 (R6/R6Rows69B4_2_2.lean, sha256 a4b6eb22c51c770c) exit 0 03:37:52-03:39:04 [wall 72.4 s, peak RSS 1.94 GiB (2038904 KiB), exit 0] lane B
+=== R6DiagSound (R6/R6DiagSound.lean, sha256 c0ffbdf77da767c0) exit 0 03:38:24-03:39:07 [wall 42.2 s, peak RSS 6.82 GiB (7147092 KiB), exit 0] lane A
+=== R6Final (R6/R6Final.lean, sha256 b0a83e7846bc352a) exit 0 03:39:07-03:39:24 [wall 17.1 s, peak RSS 6.57 GiB (6889588 KiB), exit 0] lane A
+=== R6Leaves69_D3 (R6/R6Leaves69_D3.lean, sha256 670efc70ee526872) exit 0 03:39:24-03:39:29 [wall 5.4 s, peak RSS 6.40 GiB (6707348 KiB), exit 0] lane A
+=== R6Leaves69_D4 (R6/R6Leaves69_D4.lean, sha256 5823980db89cc7dc) exit 0 03:39:29-03:39:37 [wall 7.5 s, peak RSS 6.46 GiB (6769700 KiB), exit 0] lane A
+=== R6Leaves69_1 (R6/R6Leaves69_1.lean, sha256 f414585afcd3afbb) exit 0 03:39:37-03:40:05 [wall 28.3 s, peak RSS 6.70 GiB (7028580 KiB), exit 0] lane A
+=== R6Rows69B4_2_3 (R6/R6Rows69B4_2_3.lean, sha256 d1f1d57e90e509e1) exit 0 03:39:04-03:40:19 [wall 74.2 s, peak RSS 1.97 GiB (2062900 KiB), exit 0] lane B
+=== R6Leaves69_D9 (R6/R6Leaves69_D9.lean, sha256 78eeec166d048ec9) exit 0 03:40:05-03:40:35 [wall 30.1 s, peak RSS 7.06 GiB (7407008 KiB), exit 0] lane A
+--- LOCK released 03:40:35 after 161 s, 8 modules
+--- LOCK taken 03:40:35 (requested 03:40:35, waited 0 s)
+=== R6Rows69B4_2_4 (R6/R6Rows69B4_2_4.lean, sha256 db489c3cffe94900) exit 0 03:40:19-03:41:31 [wall 72.6 s, peak RSS 1.96 GiB (2055032 KiB), exit 0] lane B
+--- monitor 03:41:42 MemAvailable 14433 MB, load 2.16 2.33 2.36, running [A:R6Leaves69_2, B:R6Rows69B5_2_0]
+=== R6Leaves69_2 (R6/R6Leaves69_2.lean, sha256 86c96c1967ed2a80) exit 0 03:40:35-03:41:43 [wall 67.3 s, peak RSS 7.25 GiB (7597232 KiB), exit 0] lane A
+=== R6Leaves69_3 (R6/R6Leaves69_3.lean, sha256 a37cf941fced3a2f) exit 0 03:41:43-03:42:08 [wall 25.0 s, peak RSS 7.41 GiB (7766360 KiB), exit 0] lane A
+=== R6Rows69B5_2_0 (R6/R6Rows69B5_2_0.lean, sha256 9254de5fac1c8c3b) exit 0 03:41:31-03:42:15 [wall 43.6 s, peak RSS 0.96 GiB (1004076 KiB), exit 0] lane B
+=== R6Leaves69_4 (R6/R6Leaves69_4.lean, sha256 c4e3e5bd2b6df951) exit 0 03:42:08-03:42:33 [wall 25.2 s, peak RSS 7.41 GiB (7768748 KiB), exit 0] lane A
+=== R6Leaves69_5 (R6/R6Leaves69_5.lean, sha256 988a20ea4742e968) exit 0 03:42:33-03:42:59 [wall 26.1 s, peak RSS 7.41 GiB (7773972 KiB), exit 0] lane A
+=== R6Rows69B5_2_1 (R6/R6Rows69B5_2_1.lean, sha256 1a0cd7addcdbda88) exit 0 03:42:15-03:43:01 [wall 46.0 s, peak RSS 0.96 GiB (1007320 KiB), exit 0] lane B
+=== R6Rows69D_3 (R6/R6Rows69D_3.lean, sha256 6cf78585e83b76f7) exit 0 03:43:01-03:43:06 [wall 4.4 s, peak RSS 0.51 GiB (530084 KiB), exit 0] lane B
+=== R6Leaves69_6 (R6/R6Leaves69_6.lean, sha256 5c1aac74c4946376) exit 0 03:42:59-03:43:26 [wall 27.2 s, peak RSS 7.42 GiB (7778272 KiB), exit 0] lane A
+--- LOCK released 03:43:26 after 171 s, 5 modules
+--- LOCK taken 03:43:26 (requested 03:43:26, waited 0 s)
+=== R6Rows69OK_2 (R6/R6Rows69OK_2.lean, sha256 759dd1d6f7e58ada) exit 0 03:43:26-03:43:31 [wall 4.5 s, peak RSS 6.44 GiB (6751296 KiB), exit 0] lane A
+=== R6Leaves69_7 (R6/R6Leaves69_7.lean, sha256 feba32a287cb908a) exit 0 03:43:31-03:43:57 [wall 25.7 s, peak RSS 7.41 GiB (7770712 KiB), exit 0] lane A
+=== R6Rows69A_3_0 (R6/R6Rows69A_3_0.lean, sha256 ca7dd88000c19a2f) exit 0 03:43:06-03:44:09 [wall 63.2 s, peak RSS 1.48 GiB (1548484 KiB), exit 0] lane B
+=== R6Leaves69_8 (R6/R6Leaves69_8.lean, sha256 376969a3a9f5986e) exit 0 03:43:57-03:44:24 [wall 27.8 s, peak RSS 7.42 GiB (7780880 KiB), exit 0] lane A
+--- monitor 03:44:42 MemAvailable 13277 MB, load 2.03 2.20 2.30, running [B:R6Rows69A_3_1, A:R6Leaves69_9]
+=== R6Leaves69_9 (R6/R6Leaves69_9.lean, sha256 f489d8efbed7e250) exit 0 03:44:24-03:44:50 [wall 25.8 s, peak RSS 7.42 GiB (7776420 KiB), exit 0] lane A
+=== R6Rows69A_3_1 (R6/R6Rows69A_3_1.lean, sha256 4b7b7c3406030705) exit 0 03:44:09-03:45:09 [wall 60.2 s, peak RSS 1.45 GiB (1525324 KiB), exit 0] lane B
+=== R6Leaves69_10 (R6/R6Leaves69_10.lean, sha256 bb7129b16b53244e) exit 0 03:44:50-03:45:16 [wall 26.0 s, peak RSS 7.42 GiB (7781368 KiB), exit 0] lane A
+=== R6Leaves69_11 (R6/R6Leaves69_11.lean, sha256 b35cca995aae6445) exit 0 03:45:16-03:45:42 [wall 25.8 s, peak RSS 7.42 GiB (7777540 KiB), exit 0] lane A
+=== R6Leaves69_12 (R6/R6Leaves69_12.lean, sha256 4dee5c8afffe5fb0) exit 0 03:45:42-03:46:09 [wall 26.8 s, peak RSS 7.42 GiB (7779784 KiB), exit 0] lane A
+--- LOCK released 03:46:09 after 163 s, 7 modules
+--- LOCK taken 03:46:09 (requested 03:46:09, waited 0 s)
+=== R6Rows69A_3_2 (R6/R6Rows69A_3_2.lean, sha256 2661c2acd7ab2088) exit 0 03:45:09-03:46:11 [wall 61.7 s, peak RSS 1.49 GiB (1560608 KiB), exit 0] lane B
+=== R6Leaves69_13 (R6/R6Leaves69_13.lean, sha256 6194ad581cd6fa13) exit 0 03:46:09-03:46:36 [wall 26.6 s, peak RSS 7.42 GiB (7780760 KiB), exit 0] lane A
+=== R6Leaves69_14 (R6/R6Leaves69_14.lean, sha256 bfd1f80513daeebe) exit 0 03:46:36-03:47:02 [wall 26.8 s, peak RSS 7.42 GiB (7782672 KiB), exit 0] lane A
+=== R6Leaves69_D (R6/R6Leaves69_D.lean, sha256 cefa080230029acc) exit 0 03:47:02-03:47:07 [wall 4.5 s, peak RSS 6.38 GiB (6694028 KiB), exit 0] lane A
+=== R6Rows69A_3_3 (R6/R6Rows69A_3_3.lean, sha256 96bfcf447d248a11) exit 0 03:46:11-03:47:13 [wall 61.8 s, peak RSS 1.49 GiB (1565316 KiB), exit 0] lane B
+=== R6Leaves69 (R6/R6Leaves69.lean, sha256 b2342665e026cacb) exit 0 03:47:07-03:47:22 [wall 15.3 s, peak RSS 6.44 GiB (6753116 KiB), exit 0] lane A
+=== R6Ledger (R6/R6Ledger.lean, sha256 96ee942087572a06) exit 0 03:47:22-03:47:27 [wall 4.4 s, peak RSS 6.39 GiB (6704504 KiB), exit 0] lane A
+=== R6Complete69 (R6/R6Complete69.lean, sha256 d2dd74b6738fa507) exit 0 03:47:27-03:47:34 [wall 6.9 s, peak RSS 6.43 GiB (6743040 KiB), exit 0] lane A
+=== R6Link (R6/R6Link.lean, sha256 600023f827dcba8c) exit 0 03:47:34-03:47:38 [wall 4.4 s, peak RSS 6.43 GiB (6738424 KiB), exit 0] lane A
+--- monitor 03:47:42 MemAvailable 13348 MB, load 2.33 2.28 2.31, running [B:R6Rows69B4_3_0, A:F12S.Remaining12]
+=== F12S.Remaining12 (F12S/Remaining12.lean, sha256 ec3e9497c5f04a25) exit 0 03:47:38-03:47:43 [wall 4.8 s, peak RSS 6.43 GiB (6740592 KiB), exit 0] lane A
+--- LOCK released 03:47:43 after 94 s, 8 modules
+--- LOCK taken 03:47:43 (requested 03:47:43, waited 0 s)
+=== R6Rows69B4_3_0 (R6/R6Rows69B4_3_0.lean, sha256 addc987feb1f7c56) exit 0 03:47:13-03:48:28 [wall 74.9 s, peak RSS 1.96 GiB (2059472 KiB), exit 0] lane B
+=== R7Data9 (R7/R7Data9.lean, sha256 318f6f2773847ad6) exit 0 03:47:43-03:48:39 [wall 55.7 s, peak RSS 2.92 GiB (3064940 KiB), exit 0] lane A
+=== R7Defs (R7/R7Defs.lean, sha256 e940706335f07732) exit 0 03:48:39-03:48:44 [wall 5.3 s, peak RSS 6.37 GiB (6676548 KiB), exit 0] lane A
+=== R7Check69M9SoundA (R7/R7Check69M9SoundA.lean, sha256 2dfaa82f074091b2) exit 0 03:48:44-03:48:56 [wall 11.8 s, peak RSS 6.41 GiB (6725096 KiB), exit 0] lane A
+=== R7Check69M9SoundB (R7/R7Check69M9SoundB.lean, sha256 e64e8be852c4de0d) exit 0 03:48:56-03:49:12 [wall 15.9 s, peak RSS 6.44 GiB (6753708 KiB), exit 0] lane A
+=== R7Check69M9SoundC (R7/R7Check69M9SoundC.lean, sha256 60ea7eee4d787b5e) exit 0 03:49:12-03:49:19 [wall 6.6 s, peak RSS 6.37 GiB (6681480 KiB), exit 0] lane A
+=== R7Check69M9SoundI (R7/R7Check69M9SoundI.lean, sha256 b51b13da095839cf) exit 0 03:49:19-03:49:32 [wall 13.5 s, peak RSS 6.42 GiB (6735208 KiB), exit 0] lane A
+=== R7Check69M9SoundT (R7/R7Check69M9SoundT.lean, sha256 f607c46fed0745db) exit 0 03:49:32-03:49:37 [wall 4.4 s, peak RSS 6.38 GiB (6690000 KiB), exit 0] lane A
+=== R6Rows69B4_3_1 (R6/R6Rows69B4_3_1.lean, sha256 037b7aa7235a84c4) exit 0 03:48:28-03:49:39 [wall 71.4 s, peak RSS 1.96 GiB (2053396 KiB), exit 0] lane B
+=== R7Check69M9SoundJ (R7/R7Check69M9SoundJ.lean, sha256 20b868d3aaf433d3) exit 0 03:49:37-03:49:41 [wall 4.8 s, peak RSS 6.44 GiB (6751912 KiB), exit 0] lane A
+--- LOCK released 03:49:41 after 118 s, 8 modules
+--- LOCK taken 03:49:41 (requested 03:49:41, waited 0 s)
+=== R7CheckLine9Sound (R7/R7CheckLine9Sound.lean, sha256 d9af22f1b002f8f1) exit 0 03:49:41-03:50:16 [wall 35.0 s, peak RSS 6.44 GiB (6755476 KiB), exit 0] lane A
+--- monitor 03:50:42 MemAvailable 13058 MB, load 2.06 2.22 2.28, running [B:R6Rows69B4_3_2, A:R7Lines9_0]
+=== R6Rows69B4_3_2 (R6/R6Rows69B4_3_2.lean, sha256 f679e19ef9fbe83f) exit 0 03:49:39-03:50:51 [wall 71.2 s, peak RSS 1.97 GiB (2061116 KiB), exit 0] lane B
+=== R7Lines9_0 (R7/R7Lines9_0.lean, sha256 e551b205453819bc) exit 0 03:50:16-03:51:38 [wall 81.4 s, peak RSS 7.59 GiB (7963280 KiB), exit 0] lane A
+=== R6Rows69B4_3_3 (R6/R6Rows69B4_3_3.lean, sha256 5dee65eee45e18ee) exit 0 03:50:51-03:52:02 [wall 71.4 s, peak RSS 1.97 GiB (2060836 KiB), exit 0] lane B
+=== R7Lines9_1 (R7/R7Lines9_1.lean, sha256 ad7502ffa686954b) exit 0 03:51:38-03:52:22 [wall 44.1 s, peak RSS 7.23 GiB (7580688 KiB), exit 0] lane A
+--- LOCK released 03:52:22 after 160 s, 3 modules
+--- LOCK taken 03:52:22 (requested 03:52:22, waited 0 s)
+=== R7Lines9 (R7/R7Lines9.lean, sha256 23b0b16074f656bc) exit 0 03:52:22-03:52:26 [wall 4.4 s, peak RSS 6.36 GiB (6669960 KiB), exit 0] lane A
+=== R7Cover (R7/R7Cover.lean, sha256 a5ebe1f3b1f15db2) exit 0 03:52:26-03:52:31 [wall 4.9 s, peak RSS 6.38 GiB (6689056 KiB), exit 0] lane A
+=== R7RowM (R7/R7RowM.lean, sha256 5a7dcfdf59a98dae) exit 0 03:52:31-03:53:07 [wall 36.1 s, peak RSS 6.48 GiB (6799472 KiB), exit 0] lane A
+=== R7Field69big (R7/R7Field69big.lean, sha256 3302e18842692285) exit 0 03:53:07-03:53:12 [wall 4.8 s, peak RSS 6.39 GiB (6704952 KiB), exit 0] lane A
+=== R6Rows69B4_3_4 (R6/R6Rows69B4_3_4.lean, sha256 e25b5ec32c199a65) exit 0 03:52:02-03:53:15 [wall 72.3 s, peak RSS 1.97 GiB (2061188 KiB), exit 0] lane B
+--- monitor 03:53:42 MemAvailable 13978 MB, load 2.47 2.26 2.28, running [A:R7LineM, B:R6Rows69B5_3_0]
+=== R7LineM (R7/R7LineM.lean, sha256 9729777455132974) exit 0 03:53:12-03:53:55 [wall 42.8 s, peak RSS 6.61 GiB (6927144 KiB), exit 0] lane A
+=== R6Rows69B5_3_0 (R6/R6Rows69B5_3_0.lean, sha256 0558390f73840155) exit 0 03:53:15-03:54:00 [wall 45.2 s, peak RSS 0.95 GiB (1000696 KiB), exit 0] lane B
+=== R7Assembly (R7/R7Assembly.lean, sha256 f4d394c7f5e796bb) exit 0 03:53:55-03:54:01 [wall 6.1 s, peak RSS 6.37 GiB (6676976 KiB), exit 0] lane A
+=== R7Final (R7/R7Final.lean, sha256 8d86143d9b183016) exit 0 03:54:01-03:54:06 [wall 4.4 s, peak RSS 6.37 GiB (6684444 KiB), exit 0] lane A
+=== R7Ledger (R7/R7Ledger.lean, sha256 e29cf055638da5af) exit 0 03:54:06-03:54:10 [wall 4.5 s, peak RSS 6.39 GiB (6699112 KiB), exit 0] lane A
+--- LOCK released 03:54:10 after 108 s, 8 modules
+--- LOCK taken 03:54:10 (requested 03:54:10, waited 0 s)
+=== R7Link (R7/R7Link.lean, sha256 487b66ffaf8075ff) exit 0 03:54:10-03:54:15 [wall 4.4 s, peak RSS 6.43 GiB (6739276 KiB), exit 0] lane A
+=== R8SDefs (R8S/R8SDefs.lean, sha256 4c5ee6fdffc614e1) exit 0 03:54:15-03:54:20 [wall 5.3 s, peak RSS 6.38 GiB (6691228 KiB), exit 0] lane A
+=== R8SVanish (R8S/R8SVanish.lean, sha256 d7d2db3602efe524) exit 0 03:54:20-03:54:26 [wall 6.3 s, peak RSS 6.40 GiB (6712096 KiB), exit 0] lane A
+=== R6Rows69B5_3_1 (R6/R6Rows69B5_3_1.lean, sha256 b20dc17c7614632f) exit 0 03:54:00-03:54:45 [wall 45.5 s, peak RSS 0.95 GiB (997276 KiB), exit 0] lane B
+=== R6Rows69D_4 (R6/R6Rows69D_4.lean, sha256 7c3cc6905b3320cb) exit 0 03:54:45-03:54:50 [wall 4.3 s, peak RSS 0.51 GiB (530160 KiB), exit 0] lane B
+=== R8STest (R8S/R8STest.lean, sha256 a1007a7b5fd024b8) exit 0 03:54:26-03:55:03 [wall 37.1 s, peak RSS 6.61 GiB (6927188 KiB), exit 0] lane A
+=== R6Rows69OK_3 (R6/R6Rows69OK_3.lean, sha256 21cd711a9b0c85b7) exit 0 03:55:03-03:55:08 [wall 4.6 s, peak RSS 6.44 GiB (6751344 KiB), exit 0] lane A
+=== R8SDefs2 (R8S/R8SDefs2.lean, sha256 f2ade2b6f160e7cf) exit 0 03:55:08-03:55:12 [wall 4.4 s, peak RSS 6.36 GiB (6668672 KiB), exit 0] lane A
+=== R8SPass (R8S/R8SPass.lean, sha256 45763257219c6573) exit 0 03:55:12-03:55:38 [wall 25.9 s, peak RSS 6.60 GiB (6920728 KiB), exit 0] lane A
+=== R6Rows69A_4_0 (R6/R6Rows69A_4_0.lean, sha256 2bb8915e2c6550fa) exit 0 03:54:50-03:55:57 [wall 67.3 s, peak RSS 1.49 GiB (1561220 KiB), exit 0] lane B
+=== R8SRanks (R8S/R8SRanks.lean, sha256 e262158ce9e077b5) exit 0 03:55:38-03:56:07 [wall 28.1 s, peak RSS 6.63 GiB (6951992 KiB), exit 0] lane A
+--- LOCK released 03:56:07 after 116 s, 8 modules
+--- LOCK taken 03:56:07 (requested 03:56:07, waited 0 s)
+=== R8SExtractCore (R8S/R8SExtractCore.lean, sha256 1ede5a68e31b50e7) exit 0 03:56:07-03:56:18 [wall 11.0 s, peak RSS 6.49 GiB (6800588 KiB), exit 0] lane A
+--- monitor 03:56:42 MemAvailable 13497 MB, load 2.82 2.56 2.39, running [B:R6Rows69A_4_1, A:R8SExtract]
+=== R6Rows69A_4_1 (R6/R6Rows69A_4_1.lean, sha256 cfb1c1ca8488eff1) exit 0 03:55:57-03:57:01 [wall 63.4 s, peak RSS 1.46 GiB (1531604 KiB), exit 0] lane B
+=== R8SExtract (R8S/R8SExtract.lean, sha256 984540876f4025af) exit 0 03:56:18-03:57:15 [wall 56.9 s, peak RSS 6.58 GiB (6901360 KiB), exit 0] lane A
+=== R8SFcut (R8S/R8SFcut.lean, sha256 69aeabd4d6ee8323) exit 0 03:57:15-03:57:39 [wall 24.2 s, peak RSS 6.55 GiB (6873352 KiB), exit 0] lane A
+=== R8SFinal (R8S/R8SFinal.lean, sha256 5520ee70b81ead3d) exit 0 03:57:39-03:57:44 [wall 5.3 s, peak RSS 6.39 GiB (6702440 KiB), exit 0] lane A
+=== R8SCheckSoundA (R8S/R8SCheckSoundA.lean, sha256 a5dbe5d60bdb5827) exit 0 03:57:44-03:57:52 [wall 7.3 s, peak RSS 6.43 GiB (6742272 KiB), exit 0] lane A
+=== R8SCheckSoundB (R8S/R8SCheckSoundB.lean, sha256 e85206224532c657) exit 0 03:57:52-03:57:58 [wall 6.4 s, peak RSS 6.43 GiB (6742836 KiB), exit 0] lane A
+=== R6Rows69A_4_2 (R6/R6Rows69A_4_2.lean, sha256 15b60ee93b516ea8) exit 0 03:57:01-03:58:06 [wall 65.4 s, peak RSS 1.49 GiB (1559176 KiB), exit 0] lane B
+=== R8SCheckSoundC (R8S/R8SCheckSoundC.lean, sha256 66de524045e266f6) exit 0 03:57:58-03:58:36 [wall 38.3 s, peak RSS 6.57 GiB (6884468 KiB), exit 0] lane A
+=== R8SLedgerRows (R8S/R8SLedgerRows.lean, sha256 ee07fbec3db62b0c) exit 0 03:58:36-03:58:41 [wall 4.7 s, peak RSS 6.42 GiB (6734812 KiB), exit 0] lane A
+--- LOCK released 03:58:41 after 155 s, 8 modules
+--- LOCK taken 03:58:41 (requested 03:58:41, waited 0 s)
+=== R8SM3H (R8S/R8SM3H.lean, sha256 0336455a7cf68adc) exit 0 03:58:41-03:58:46 [wall 5.0 s, peak RSS 6.45 GiB (6761512 KiB), exit 0] lane A
+=== R6Rows69A_4_3 (R6/R6Rows69A_4_3.lean, sha256 b67d7f6e460b61f7) exit 0 03:58:06-03:59:06 [wall 59.7 s, peak RSS 1.47 GiB (1544656 KiB), exit 0] lane B
+=== R8SMiddle (R8S/R8SMiddle.lean, sha256 66a4df827e7dd647) exit 0 03:58:46-03:59:11 [wall 25.2 s, peak RSS 6.50 GiB (6811856 KiB), exit 0] lane A
+=== R8SPair (R8S/R8SPair.lean, sha256 e1de1b864cddaa47) exit 0 03:59:11-03:59:41 [wall 29.9 s, peak RSS 6.60 GiB (6924428 KiB), exit 0] lane A
+--- monitor 03:59:42 MemAvailable 14633 MB, load 2.50 2.56 2.42, running [B:R6Rows69B4_4_0, A:R8SCross]
+=== R8SCross (R8S/R8SCross.lean, sha256 955707704047ab74) exit 0 03:59:41-03:59:49 [wall 7.8 s, peak RSS 6.42 GiB (6731996 KiB), exit 0] lane A
+=== R6Rows69B4_4_0 (R6/R6Rows69B4_4_0.lean, sha256 e34118d538332c57) exit 0 03:59:06-04:00:16 [wall 70.0 s, peak RSS 1.97 GiB (2061216 KiB), exit 0] lane B
+=== R8SCrossStage (R8S/R8SCrossStage.lean, sha256 0bf7e56ec426ab96) exit 0 03:59:49-04:00:23 [wall 33.6 s, peak RSS 6.60 GiB (6924188 KiB), exit 0] lane A
+=== R8SM3 (R8S/R8SM3.lean, sha256 6a25d728f604251f) exit 0 04:00:23-04:00:27 [wall 4.5 s, peak RSS 6.43 GiB (6740252 KiB), exit 0] lane A
+=== R8SCheckM3 (R8S/R8SCheckM3.lean, sha256 3f071c21da1d1f90) exit 0 04:00:27-04:00:32 [wall 4.5 s, peak RSS 6.48 GiB (6794640 KiB), exit 0] lane A
+=== R8SLink (R8S/R8SLink.lean, sha256 9d78520aa62d63d4) exit 0 04:00:32-04:00:36 [wall 4.5 s, peak RSS 6.43 GiB (6737316 KiB), exit 0] lane A
+--- LOCK released 04:00:36 after 115 s, 8 modules
+--- LOCK taken 04:00:36 (requested 04:00:36, waited 0 s)
+=== LayerSin (R9/LayerSin.lean, sha256 6dc6ae9b91797d5d) exit 0 04:00:36-04:00:54 [wall 17.3 s, peak RSS 6.43 GiB (6743652 KiB), exit 0] lane A
+=== Base (R9/Base.lean, sha256 c421ff9b5bc0bf65) exit 0 04:00:54-04:01:01 [wall 6.7 s, peak RSS 6.40 GiB (6707792 KiB), exit 0] lane A
+=== C62Check (R9/C62Check.lean, sha256 4f34848e3a819619) exit 0 04:01:01-04:01:05 [wall 4.8 s, peak RSS 6.36 GiB (6669132 KiB), exit 0] lane A
+--- LOCK released 04:01:05 after 29 s, 3 modules
+=== R6Rows69B4_4_1 (R6/R6Rows69B4_4_1.lean, sha256 6dbe4b778df21a23) exit 0 04:00:16-04:01:27 [wall 71.3 s, peak RSS 1.96 GiB (2057500 KiB), exit 0] lane B
+--- lane B paused for Row62 (EXCL) at 04:01:27
+--- LOCK taken 04:01:27 (requested 04:01:27, waited 0 s)
+=== Row62 (R9/Row62.lean, sha256 42bbb85b9718cea3) exit 0 04:01:27-04:02:15 [wall 47.3 s, peak RSS 7.84 GiB (8217676 KiB), exit 0] lane A
+--- LOCK released 04:02:15 after 47 s, 1 modules
+--- lane B resumed at 04:02:15
+--- lane B paused for R9F_C62Link (EXCL) at 04:02:15
+--- LOCK taken 04:02:15 (requested 04:02:15, waited 0 s)
+--- monitor 04:02:42 MemAvailable 12655 MB, load 1.67 2.25 2.33, running [A:R9F_C62Link]
+=== R9F_C62Link (R9/R9F_C62Link.lean, sha256 134062c321579530) exit 0 04:02:15-04:03:25 [wall 70.3 s, peak RSS 8.92 GiB (9351520 KiB), exit 0] lane A
+--- LOCK released 04:03:25 after 70 s, 1 modules
+--- lane B resumed at 04:03:25
+--- LOCK taken 04:03:25 (requested 04:03:25, waited 0 s)
+=== R8Defs (R8N/R8Defs.lean, sha256 977d96dd7328adbc) exit 0 04:03:25-04:03:30 [wall 5.0 s, peak RSS 6.38 GiB (6690076 KiB), exit 0] lane A
+=== R9Defs (R9/R9Defs.lean, sha256 1f2105c42ff0726c) exit 0 04:03:30-04:03:35 [wall 4.9 s, peak RSS 6.40 GiB (6712284 KiB), exit 0] lane A
+=== R9C2Alg (R9/R9C2Alg.lean, sha256 202cfc6bcbe15ea9) exit 0 04:03:35-04:03:47 [wall 12.0 s, peak RSS 6.49 GiB (6805492 KiB), exit 0] lane A
+=== R9D2Arcs (R9/R9D2Arcs.lean, sha256 b93acd05ddd9fa54) exit 0 04:03:47-04:04:20 [wall 32.4 s, peak RSS 6.78 GiB (7110776 KiB), exit 0] lane A
+=== R9D4Small (R9/R9D4Small.lean, sha256 1736ed69ce829e41) exit 0 04:04:20-04:04:33 [wall 13.3 s, peak RSS 6.42 GiB (6734836 KiB), exit 0] lane A
+=== R6Rows69B4_4_2 (R6/R6Rows69B4_4_2.lean, sha256 5eafece83e76680d) exit 0 04:03:25-04:04:40 [wall 75.2 s, peak RSS 1.96 GiB (2055084 KiB), exit 0] lane B
+=== R9E1Final (R9/R9E1Final.lean, sha256 43c421e9810c42f6) exit 0 04:04:33-04:04:49 [wall 15.9 s, peak RSS 6.39 GiB (6699312 KiB), exit 0] lane A
+=== R9D3Master (R9/R9D3Master.lean, sha256 ba34a19709d8de83) exit 0 04:04:49-04:05:10 [wall 21.2 s, peak RSS 6.52 GiB (6832284 KiB), exit 0] lane A
+--- monitor 04:05:42 MemAvailable 13443 MB, load 2.45 2.32 2.33, running [B:R6Rows69B4_4_3, A:R9D3Shift]
+=== R6Rows69B4_4_3 (R6/R6Rows69B4_4_3.lean, sha256 30aaeb3f81f764a6) exit 0 04:04:40-04:05:52 [wall 71.2 s, peak RSS 1.96 GiB (2055088 KiB), exit 0] lane B
+=== R9D3Shift (R9/R9D3Shift.lean, sha256 402c8aa2ed334b3e) exit 0 04:05:10-04:05:56 [wall 45.9 s, peak RSS 6.59 GiB (6915196 KiB), exit 0] lane A
+--- LOCK released 04:05:56 after 151 s, 8 modules
+--- LOCK taken 04:05:56 (requested 04:05:56, waited 0 s)
+=== R8NTent (R8N/R8NTent.lean, sha256 9a54e8cd61c2386d) exit 0 04:05:56-04:06:05 [wall 8.7 s, peak RSS 6.48 GiB (6790948 KiB), exit 0] lane A
+=== R8NPorts (R8N/R8NPorts.lean, sha256 6857986b21d68338) exit 0 04:06:05-04:06:20 [wall 14.7 s, peak RSS 6.55 GiB (6864656 KiB), exit 0] lane A
+=== R8NMaster (R8N/R8NMaster.lean, sha256 fa1cf0c11cdebd85) exit 0 04:06:20-04:06:29 [wall 9.7 s, peak RSS 6.51 GiB (6824788 KiB), exit 0] lane A
+=== R8NExpand (R8N/R8NExpand.lean, sha256 360bc88e329d8a23) exit 0 04:06:29-04:06:38 [wall 8.6 s, peak RSS 6.47 GiB (6785020 KiB), exit 0] lane A
+=== R8NMasterFinal (R8N/R8NMasterFinal.lean, sha256 6e8f5b2f4277b3f2) exit 0 04:06:38-04:06:43 [wall 4.8 s, peak RSS 6.39 GiB (6703632 KiB), exit 0] lane A
+=== R9A1Master (R9/R9A1Master.lean, sha256 a583babab4e05dc8) exit 0 04:06:43-04:06:50 [wall 7.5 s, peak RSS 6.44 GiB (6757876 KiB), exit 0] lane A
+=== R9C1Fej (R9/R9C1Fej.lean, sha256 dee23f265d9b5233) exit 0 04:06:50-04:06:59 [wall 8.4 s, peak RSS 6.46 GiB (6771972 KiB), exit 0] lane A
+=== R9C6Phase1 (R9/R9C6Phase1.lean, sha256 29d8d213e6e5cf74) exit 0 04:06:59-04:07:05 [wall 6.1 s, peak RSS 6.42 GiB (6736568 KiB), exit 0] lane A
+--- LOCK released 04:07:05 after 69 s, 8 modules
+--- LOCK taken 04:07:05 (requested 04:07:05, waited 0 s)
+=== R6Rows69B4_4_4 (R6/R6Rows69B4_4_4.lean, sha256 d894c891952144a1) exit 0 04:05:52-04:07:05 [wall 73.4 s, peak RSS 1.95 GiB (2049172 KiB), exit 0] lane B
+=== R9C6Phase2 (R9/R9C6Phase2.lean, sha256 a6ccd4dd9724f4d1) exit 0 04:07:05-04:07:25 [wall 19.9 s, peak RSS 6.48 GiB (6798884 KiB), exit 0] lane A
+=== R9C6Phase6 (R9/R9C6Phase6.lean, sha256 3fc6d296e84dd213) exit 0 04:07:25-04:07:30 [wall 5.3 s, peak RSS 6.43 GiB (6740536 KiB), exit 0] lane A
+=== R9C6Phase5 (R9/R9C6Phase5.lean, sha256 dd9cb0ad9dc149ee) exit 0 04:07:30-04:07:36 [wall 6.1 s, peak RSS 6.46 GiB (6769308 KiB), exit 0] lane A
+=== R9C6Phase7 (R9/R9C6Phase7.lean, sha256 c1cc9a8b27b9dbb0) exit 0 04:07:36-04:07:42 [wall 5.6 s, peak RSS 6.45 GiB (6762204 KiB), exit 0] lane A
+=== R6Rows69B5_4_0 (R6/R6Rows69B5_4_0.lean, sha256 63ee4558b87aaf29) exit 0 04:07:05-04:07:51 [wall 45.3 s, peak RSS 0.95 GiB (997032 KiB), exit 0] lane B
+=== R9C6Phase8 (R9/R9C6Phase8.lean, sha256 1306f144bb48a0d9) exit 0 04:07:42-04:07:56 [wall 13.8 s, peak RSS 6.45 GiB (6760256 KiB), exit 0] lane A
+=== R9C6Phase9 (R9/R9C6Phase9.lean, sha256 ab1a7d37790d49dd) exit 0 04:07:56-04:08:02 [wall 6.3 s, peak RSS 6.44 GiB (6752556 KiB), exit 0] lane A
+=== R9C6Phase10 (R9/R9C6Phase10.lean, sha256 95b0f0a90f53f06a) exit 0 04:08:02-04:08:09 [wall 6.5 s, peak RSS 6.44 GiB (6748120 KiB), exit 0] lane A
+=== R9C6Phase11 (R9/R9C6Phase11.lean, sha256 3301e3f4561e9a47) exit 0 04:08:09-04:08:14 [wall 5.3 s, peak RSS 6.43 GiB (6747040 KiB), exit 0] lane A
+--- LOCK released 04:08:14 after 69 s, 8 modules
+--- LOCK taken 04:08:14 (requested 04:08:14, waited 0 s)
+=== R9C6Phase12 (R9/R9C6Phase12.lean, sha256 9c29ed840aa59e16) exit 0 04:08:14-04:08:37 [wall 23.2 s, peak RSS 6.55 GiB (6863628 KiB), exit 0] lane A
+=== R6Rows69B5_4_1 (R6/R6Rows69B5_4_1.lean, sha256 82c14bbe2f746720) exit 0 04:07:51-04:08:38 [wall 47.0 s, peak RSS 0.95 GiB (999936 KiB), exit 0] lane B
+=== R6Rows69D_5 (R6/R6Rows69D_5.lean, sha256 eb525d4560bf2278) exit 0 04:08:38-04:08:42 [wall 4.4 s, peak RSS 0.50 GiB (527944 KiB), exit 0] lane B
+--- monitor 04:08:42 MemAvailable 14416 MB, load 2.24 2.32 2.34, running [A:R9C6Phase3, B:R6Rows69A_5_0]
+=== R9C6Phase3 (R9/R9C6Phase3.lean, sha256 3ddb93fd6bed1caa) exit 0 04:08:37-04:08:46 [wall 8.8 s, peak RSS 6.43 GiB (6745132 KiB), exit 0] lane A
+=== R6Rows69OK_4 (R6/R6Rows69OK_4.lean, sha256 06cfdfb0d40e9bb1) exit 0 04:08:46-04:08:51 [wall 4.5 s, peak RSS 6.44 GiB (6751464 KiB), exit 0] lane A
+=== R9C6Phase4 (R9/R9C6Phase4.lean, sha256 92b298d1363129f2) exit 0 04:08:51-04:08:56 [wall 5.0 s, peak RSS 6.42 GiB (6734356 KiB), exit 0] lane A
+=== R9C6Phase13 (R9/R9C6Phase13.lean, sha256 f867434e2206a121) exit 0 04:08:56-04:09:01 [wall 5.9 s, peak RSS 6.42 GiB (6732816 KiB), exit 0] lane A
+=== R9C6Phase14 (R9/R9C6Phase14.lean, sha256 1dc2aa4490cbb468) exit 0 04:09:01-04:09:07 [wall 5.7 s, peak RSS 6.43 GiB (6745392 KiB), exit 0] lane A
+=== R9C6Phase15 (R9/R9C6Phase15.lean, sha256 2828c15d6a8fc10f) exit 0 04:09:07-04:09:12 [wall 5.1 s, peak RSS 6.42 GiB (6733468 KiB), exit 0] lane A
+=== R6Rows69A_5_0 (R6/R6Rows69A_5_0.lean, sha256 50eef5a3303ea94a) exit 0 04:08:42-04:09:47 [wall 64.7 s, peak RSS 1.49 GiB (1563032 KiB), exit 0] lane B
+=== R9C6Phase16 (R9/R9C6Phase16.lean, sha256 d26177e73e4adb99) exit 0 04:09:12-04:10:39 [wall 86.8 s, peak RSS 6.55 GiB (6868880 KiB), exit 0] lane A
+--- LOCK released 04:10:39 after 145 s, 8 modules
+--- LOCK taken 04:10:39 (requested 04:10:39, waited 0 s)
+=== R9C6Phase17 (R9/R9C6Phase17.lean, sha256 f5d71451c2a8fb34) exit 0 04:10:39-04:10:47 [wall 7.4 s, peak RSS 6.46 GiB (6775588 KiB), exit 0] lane A
+=== R6Rows69A_5_1 (R6/R6Rows69A_5_1.lean, sha256 a9ee69a573c1305c) exit 0 04:09:47-04:10:49 [wall 61.7 s, peak RSS 1.45 GiB (1522248 KiB), exit 0] lane B
+=== R9C6Phase18 (R9/R9C6Phase18.lean, sha256 db29feb78a6f6ab6) exit 0 04:10:47-04:10:51 [wall 4.7 s, peak RSS 6.41 GiB (6723484 KiB), exit 0] lane A
+=== R9C5Tent (R9/R9C5Tent.lean, sha256 51ecdd46359b1a7d) exit 0 04:10:51-04:11:00 [wall 8.9 s, peak RSS 6.45 GiB (6765296 KiB), exit 0] lane A
+=== Check (Check.lean, sha256 f19ee1191201ef76) exit 0 04:11:00-04:11:05 [wall 4.4 s, peak RSS 6.35 GiB (6658020 KiB), exit 0] lane A
+=== AxiomsY (probe-tools/AxiomsY.lean, sha256 d18428043c9b59ad) exit 0 04:11:05-04:11:09 [wall 4.4 s, peak RSS 6.35 GiB (6654540 KiB), exit 0] lane A
+=== CheckV (CheckV.lean, sha256 d03266925becb23a) exit 0 04:11:09-04:11:14 [wall 4.8 s, peak RSS 6.35 GiB (6663604 KiB), exit 0] lane A
+=== CheckC70 (CheckC70.lean, sha256 780408736ebacbce) exit 0 04:11:14-04:11:19 [wall 4.4 s, peak RSS 6.35 GiB (6660936 KiB), exit 0] lane A
+=== CheckNext (CheckNext.lean, sha256 440655d1192a3c32) exit 0 04:11:19-04:11:23 [wall 4.4 s, peak RSS 6.36 GiB (6664528 KiB), exit 0] lane A
+--- LOCK released 04:11:23 after 44 s, 8 modules
+--- LOCK taken 04:11:23 (requested 04:11:23, waited 0 s)
+=== CheckC0 (CheckC0.lean, sha256 6ed47a646bab289e) exit 0 04:11:23-04:11:27 [wall 4.4 s, peak RSS 6.37 GiB (6678440 KiB), exit 0] lane A
+=== CheckC56 (CheckC56.lean, sha256 25837c521aa54de2) exit 0 04:11:27-04:11:32 [wall 4.4 s, peak RSS 6.36 GiB (6670188 KiB), exit 0] lane A
+=== CheckC57 (CheckC57.lean, sha256 44e2bd417bc1d50a) exit 0 04:11:32-04:11:36 [wall 4.4 s, peak RSS 6.37 GiB (6679080 KiB), exit 0] lane A
+=== CheckC55 (CheckC55.lean, sha256 0415a6dd4a604a6e) exit 0 04:11:36-04:11:41 [wall 4.4 s, peak RSS 6.36 GiB (6673948 KiB), exit 0] lane A
+--- monitor 04:11:42 MemAvailable 14216 MB, load 2.12 2.21 2.29, running [B:R6Rows69A_5_2, A:CheckC55n]
+=== CheckC55n (CheckC55n.lean, sha256 b48bedb4d93ea034) exit 0 04:11:41-04:11:45 [wall 4.4 s, peak RSS 6.36 GiB (6670804 KiB), exit 0] lane A
+=== CheckL0C (CheckL0C.lean, sha256 bb2bf8815677cdf4) exit 0 04:11:45-04:11:50 [wall 4.5 s, peak RSS 6.36 GiB (6669208 KiB), exit 0] lane A
+=== CheckC43 (CheckC43.lean, sha256 259f5e9d32236a07) exit 0 04:11:50-04:11:54 [wall 4.4 s, peak RSS 6.38 GiB (6690988 KiB), exit 0] lane A
+=== R6Rows69A_5_2 (R6/R6Rows69A_5_2.lean, sha256 afc4fd2a72baa202) exit 0 04:10:49-04:11:56 [wall 67.7 s, peak RSS 1.49 GiB (1557272 KiB), exit 0] lane B
+=== CheckSmooth (CheckSmooth.lean, sha256 82a0c01fd7d5000b) exit 0 04:11:54-04:11:59 [wall 4.4 s, peak RSS 6.38 GiB (6694500 KiB), exit 0] lane A
+--- LOCK released 04:11:59 after 36 s, 8 modules
+=== R6Rows69A_5_3 (R6/R6Rows69A_5_3.lean, sha256 1e7b9885969547e8) exit 0 04:11:56-04:12:58 [wall 61.7 s, peak RSS 1.49 GiB (1562328 KiB), exit 0] lane B
+=== R6Rows69B4_5_0 (R6/R6Rows69B4_5_0.lean, sha256 fd3ffaba0cbc933b) exit 0 04:11:59-04:13:08 [wall 69.6 s, peak RSS 1.97 GiB (2062912 KiB), exit 0] lane A-light
+=== R6Rows69B4_5_1 (R6/R6Rows69B4_5_1.lean, sha256 d7d45207b91b1653) exit 0 04:12:58-04:14:09 [wall 71.0 s, peak RSS 1.96 GiB (2055464 KiB), exit 0] lane B
+=== R6Rows69B4_5_2 (R6/R6Rows69B4_5_2.lean, sha256 f073d5347eb22f3e) exit 0 04:13:08-04:14:17 [wall 68.9 s, peak RSS 1.97 GiB (2061076 KiB), exit 0] lane A-light
+--- monitor 04:14:42 MemAvailable 12606 MB, load 2.00 2.11 2.23, running [B:R6Rows69B4_5_3, A-light:R6Rows69B4_5_4]
+=== R6Rows69B4_5_3 (R6/R6Rows69B4_5_3.lean, sha256 6e86a776397bc3e5) exit 0 04:14:09-04:15:20 [wall 70.7 s, peak RSS 1.96 GiB (2059308 KiB), exit 0] lane B
+=== R6Rows69B4_5_4 (R6/R6Rows69B4_5_4.lean, sha256 fc09ddfa3761d5fd) exit 0 04:14:17-04:15:27 [wall 69.2 s, peak RSS 1.97 GiB (2062612 KiB), exit 0] lane A-light
+=== R6Rows69B5_5_0 (R6/R6Rows69B5_5_0.lean, sha256 eb0cfc78ec083556) exit 0 04:15:20-04:16:01 [wall 41.4 s, peak RSS 0.95 GiB (995856 KiB), exit 0] lane B
+=== R6Rows69D_6 (R6/R6Rows69D_6.lean, sha256 37f0b0bca9615ae2) exit 0 04:16:01-04:16:06 [wall 4.4 s, peak RSS 0.51 GiB (529808 KiB), exit 0] lane B
+=== R6Rows69B5_5_1 (R6/R6Rows69B5_5_1.lean, sha256 90c3ce3817ec4d5a) exit 0 04:15:27-04:16:09 [wall 42.7 s, peak RSS 0.96 GiB (1001500 KiB), exit 0] lane A-light
+--- LOCK taken 04:16:09 (requested 04:16:09, waited 0 s)
+=== R6Rows69OK_5 (R6/R6Rows69OK_5.lean, sha256 e83cacb211a811ca) exit 0 04:16:09-04:16:14 [wall 4.5 s, peak RSS 6.44 GiB (6751532 KiB), exit 0] lane A
+--- LOCK released 04:16:14 after 5 s, 1 modules
+=== R6Rows69A_6_0 (R6/R6Rows69A_6_0.lean, sha256 a12dc3181ac3ceb1) exit 0 04:16:06-04:17:05 [wall 59.3 s, peak RSS 1.48 GiB (1556928 KiB), exit 0] lane B
+=== R6Rows69A_6_1 (R6/R6Rows69A_6_1.lean, sha256 fbc3fbe1004a1e92) exit 0 04:16:14-04:17:15 [wall 61.0 s, peak RSS 1.48 GiB (1553280 KiB), exit 0] lane A-light
+--- monitor 04:17:42 MemAvailable 13157 MB, load 2.07 2.09 2.19, running [B:R6Rows69A_6_2, A-light:R6Rows69A_6_3]
+=== R6Rows69A_6_2 (R6/R6Rows69A_6_2.lean, sha256 c005eaada71c8873) exit 0 04:17:05-04:18:10 [wall 64.3 s, peak RSS 1.48 GiB (1553028 KiB), exit 0] lane B
+=== R6Rows69A_6_3 (R6/R6Rows69A_6_3.lean, sha256 b08b8948c4bc46c0) exit 0 04:17:15-04:18:15 [wall 60.1 s, peak RSS 1.47 GiB (1544840 KiB), exit 0] lane A-light
+=== R6Rows69B4_6_0 (R6/R6Rows69B4_6_0.lean, sha256 674a4732a3c91ed2) exit 0 04:18:10-04:19:20 [wall 70.7 s, peak RSS 1.96 GiB (2050976 KiB), exit 0] lane B
+=== R6Rows69B4_6_1 (R6/R6Rows69B4_6_1.lean, sha256 bddd5caf8a3b63ea) exit 0 04:18:15-04:19:26 [wall 70.8 s, peak RSS 1.96 GiB (2056972 KiB), exit 0] lane A-light
+=== R6Rows69B4_6_2 (R6/R6Rows69B4_6_2.lean, sha256 a65f17535faa6e18) exit 0 04:19:20-04:20:30 [wall 69.5 s, peak RSS 1.97 GiB (2064544 KiB), exit 0] lane B
+=== R6Rows69B4_6_3 (R6/R6Rows69B4_6_3.lean, sha256 d52537f2a6398317) exit 0 04:19:26-04:20:38 [wall 71.8 s, peak RSS 1.97 GiB (2062928 KiB), exit 0] lane A-light
+--- monitor 04:20:42 MemAvailable 13343 MB, load 2.01 2.06 2.16, running [B:R6Rows69B4_6_4, A-light:R6Rows69B5_6_0]
+=== R6Rows69B5_6_0 (R6/R6Rows69B5_6_0.lean, sha256 95b762447870ba77) exit 0 04:20:38-04:21:23 [wall 44.9 s, peak RSS 0.95 GiB (996584 KiB), exit 0] lane A-light
+=== R6Rows69B4_6_4 (R6/R6Rows69B4_6_4.lean, sha256 657ce752463d84ad) exit 0 04:20:30-04:21:42 [wall 71.4 s, peak RSS 1.95 GiB (2044212 KiB), exit 0] lane B
+=== R6Rows69D_7 (R6/R6Rows69D_7.lean, sha256 24229add09db127a) exit 0 04:21:42-04:21:46 [wall 4.3 s, peak RSS 0.50 GiB (527908 KiB), exit 0] lane B
+=== R6Rows69B5_6_1 (R6/R6Rows69B5_6_1.lean, sha256 92952c42f3f3ccc2) exit 0 04:21:23-04:22:04 [wall 41.5 s, peak RSS 0.95 GiB (999104 KiB), exit 0] lane A-light
+--- LOCK taken 04:22:04 (requested 04:22:04, waited 0 s)
+=== R6Rows69OK_6 (R6/R6Rows69OK_6.lean, sha256 26ccf68265f7412b) exit 0 04:22:04-04:22:09 [wall 4.5 s, peak RSS 6.44 GiB (6751808 KiB), exit 0] lane A
+--- LOCK released 04:22:09 after 5 s, 1 modules
+=== R6Rows69A_7_0 (R6/R6Rows69A_7_0.lean, sha256 00e0194fb0616eb8) exit 0 04:21:46-04:22:52 [wall 66.2 s, peak RSS 1.49 GiB (1558312 KiB), exit 0] lane B
+=== R6Rows69A_7_1 (R6/R6Rows69A_7_1.lean, sha256 791c2a36a9469afe) exit 0 04:22:09-04:23:15 [wall 65.7 s, peak RSS 1.49 GiB (1558896 KiB), exit 0] lane A-light
+--- monitor 04:23:42 MemAvailable 13271 MB, load 2.01 2.04 2.13, running [B:R6Rows69A_7_2, A-light:R6Rows69A_7_3]
+=== R6Rows69A_7_2 (R6/R6Rows69A_7_2.lean, sha256 f92a4f02920653c4) exit 0 04:22:52-04:23:55 [wall 62.7 s, peak RSS 1.46 GiB (1527496 KiB), exit 0] lane B
+=== R6Rows69A_7_3 (R6/R6Rows69A_7_3.lean, sha256 ada41eb61e85e89e) exit 0 04:23:15-04:24:15 [wall 59.7 s, peak RSS 1.48 GiB (1547312 KiB), exit 0] lane A-light
+=== R6Rows69B4_7_0 (R6/R6Rows69B4_7_0.lean, sha256 f2f8d17c1ec317e7) exit 0 04:23:55-04:25:07 [wall 72.0 s, peak RSS 1.96 GiB (2056428 KiB), exit 0] lane B
+=== R6Rows69B4_7_1 (R6/R6Rows69B4_7_1.lean, sha256 1d963f67b40aeaa2) exit 0 04:24:15-04:25:27 [wall 71.9 s, peak RSS 1.97 GiB (2062792 KiB), exit 0] lane A-light
+=== R6Rows69B4_7_2 (R6/R6Rows69B4_7_2.lean, sha256 cd2985e308251b90) exit 0 04:25:07-04:26:19 [wall 71.9 s, peak RSS 1.96 GiB (2059320 KiB), exit 0] lane B
+=== R6Rows69B4_7_3 (R6/R6Rows69B4_7_3.lean, sha256 8ae436d95ecc4d14) exit 0 04:25:27-04:26:36 [wall 69.6 s, peak RSS 1.96 GiB (2054884 KiB), exit 0] lane A-light
+--- monitor 04:26:42 MemAvailable 14106 MB, load 2.05 2.05 2.11, running [B:R6Rows69B4_7_4, A-light:R6Rows69B5_7_0]
+=== R6Rows69B5_7_0 (R6/R6Rows69B5_7_0.lean, sha256 8794e7ff2eb9eaeb) exit 0 04:26:36-04:27:17 [wall 40.2 s, peak RSS 0.95 GiB (1000352 KiB), exit 0] lane A-light
+=== R6Rows69B4_7_4 (R6/R6Rows69B4_7_4.lean, sha256 19566b3c998c5dc5) exit 0 04:26:19-04:27:28 [wall 69.0 s, peak RSS 1.96 GiB (2057384 KiB), exit 0] lane B
+=== R6Rows69D_8 (R6/R6Rows69D_8.lean, sha256 2a06f570ee93903e) exit 0 04:27:28-04:27:33 [wall 4.4 s, peak RSS 0.50 GiB (529420 KiB), exit 0] lane B
+=== R6Rows69B5_7_1 (R6/R6Rows69B5_7_1.lean, sha256 04661e527e92668a) exit 0 04:27:17-04:28:01 [wall 44.1 s, peak RSS 0.95 GiB (998576 KiB), exit 0] lane A-light
+--- LOCK taken 04:28:01 (requested 04:28:01, waited 0 s)
+=== R6Rows69OK_7 (R6/R6Rows69OK_7.lean, sha256 d4dba67d389b20b2) exit 0 04:28:01-04:28:05 [wall 4.5 s, peak RSS 6.44 GiB (6751452 KiB), exit 0] lane A
+--- LOCK released 04:28:05 after 5 s, 1 modules
+=== R6Rows69A_8_0 (R6/R6Rows69A_8_0.lean, sha256 f9eb738364264153) exit 0 04:27:33-04:28:37 [wall 64.1 s, peak RSS 1.49 GiB (1558928 KiB), exit 0] lane B
+=== R6Rows69A_8_1 (R6/R6Rows69A_8_1.lean, sha256 b963bd7be0831602) exit 0 04:28:05-04:29:07 [wall 61.8 s, peak RSS 1.45 GiB (1524716 KiB), exit 0] lane A-light
+=== R6Rows69A_8_2 (R6/R6Rows69A_8_2.lean, sha256 62d3dc27a010edd0) exit 0 04:28:37-04:29:40 [wall 63.4 s, peak RSS 1.49 GiB (1562660 KiB), exit 0] lane B
+--- monitor 04:29:42 MemAvailable 13763 MB, load 2.02 2.04 2.09, running [A-light:R6Rows69A_8_3, B:R6Rows69B4_8_0]
+=== R6Rows69A_8_3 (R6/R6Rows69A_8_3.lean, sha256 ae7c54d6a67a9b6d) exit 0 04:29:07-04:30:11 [wall 63.6 s, peak RSS 1.49 GiB (1557496 KiB), exit 0] lane A-light
+=== R6Rows69B4_8_0 (R6/R6Rows69B4_8_0.lean, sha256 0ac45a7305aa768f) exit 0 04:29:40-04:30:52 [wall 71.4 s, peak RSS 1.97 GiB (2062668 KiB), exit 0] lane B
+=== R6Rows69B4_8_1 (R6/R6Rows69B4_8_1.lean, sha256 5b47936c7121ba12) exit 0 04:30:11-04:31:23 [wall 71.7 s, peak RSS 1.95 GiB (2046456 KiB), exit 0] lane A-light
+=== R6Rows69B4_8_2 (R6/R6Rows69B4_8_2.lean, sha256 2a4e08ec1c9712bf) exit 0 04:30:52-04:32:04 [wall 72.3 s, peak RSS 1.97 GiB (2063004 KiB), exit 0] lane B
+=== R6Rows69B4_8_3 (R6/R6Rows69B4_8_3.lean, sha256 63bf7fe6b031cab1) exit 0 04:31:23-04:32:34 [wall 71.7 s, peak RSS 1.97 GiB (2061288 KiB), exit 0] lane A-light
+--- monitor 04:32:42 MemAvailable 14140 MB, load 2.00 2.02 2.07, running [B:R6Rows69B4_8_4, A-light:R6Rows69B5_8_0]
+=== R6Rows69B4_8_4 (R6/R6Rows69B4_8_4.lean, sha256 18227b6794349964) exit 0 04:32:04-04:33:14 [wall 69.6 s, peak RSS 1.97 GiB (2063200 KiB), exit 0] lane B
+=== R6Rows69B5_8_0 (R6/R6Rows69B5_8_0.lean, sha256 2297b01db1128a38) exit 0 04:32:34-04:33:16 [wall 41.4 s, peak RSS 0.95 GiB (1000228 KiB), exit 0] lane A-light
+=== R6Rows69D_9 (R6/R6Rows69D_9.lean, sha256 4c885450c2730f05) exit 0 04:33:16-04:33:20 [wall 4.2 s, peak RSS 0.50 GiB (527584 KiB), exit 0] lane A-light
+--- LOCK taken 04:33:20 (requested 04:33:20, waited 0 s)
+=== R6Rows69All (R6/R6Rows69All.lean, sha256 1981b5e4b63b01f5) exit 0 04:33:20-04:33:25 [wall 5.1 s, peak RSS 6.44 GiB (6754212 KiB), exit 0] lane A
+--- LOCK released 04:33:25 after 5 s, 1 modules
+=== R6Rows69B5_8_1 (R6/R6Rows69B5_8_1.lean, sha256 7b5c3bfc99deb107) exit 0 04:33:14-04:33:54 [wall 40.3 s, peak RSS 0.96 GiB (1002180 KiB), exit 0] lane B
+=== R6Rows69A_9_0 (R6/R6Rows69A_9_0.lean, sha256 295de1b0983e1a7a) exit 0 04:33:25-04:34:29 [wall 63.5 s, peak RSS 1.48 GiB (1553320 KiB), exit 0] lane A-light
+--- LOCK taken 04:34:29 (requested 04:34:29, waited 0 s)
+=== R6Rows69OK_8 (R6/R6Rows69OK_8.lean, sha256 ee229672febd57c0) exit 0 04:34:29-04:34:33 [wall 4.6 s, peak RSS 6.44 GiB (6751696 KiB), exit 0] lane A
+--- LOCK released 04:34:33 after 5 s, 1 modules
+=== R6Rows69A_9_1 (R6/R6Rows69A_9_1.lean, sha256 4e7c6f80a3c851f5) exit 0 04:33:54-04:35:01 [wall 67.0 s, peak RSS 1.49 GiB (1560168 KiB), exit 0] lane B
+=== R6Rows69A_9_2 (R6/R6Rows69A_9_2.lean, sha256 c1d7b5f84042ad79) exit 0 04:34:33-04:35:39 [wall 65.1 s, peak RSS 1.49 GiB (1558608 KiB), exit 0] lane A-light
+--- monitor 04:35:42 MemAvailable 13669 MB, load 2.45 2.16 2.11, running [B:R6Rows69A_9_3, A-light:R6Rows69B4_9_0]
+=== R6Rows69A_9_3 (R6/R6Rows69A_9_3.lean, sha256 a961f394fcc5dc0d) exit 0 04:35:01-04:35:52 [wall 50.4 s, peak RSS 1.47 GiB (1537444 KiB), exit 0] lane B
+=== R6Rows69B4_9_0 (R6/R6Rows69B4_9_0.lean, sha256 63ed2aebefa9a8c7) exit 0 04:35:39-04:37:05 [wall 86.0 s, peak RSS 1.97 GiB (2063224 KiB), exit 0] lane A-light
+=== R6Rows69B4_9_1 (R6/R6Rows69B4_9_1.lean, sha256 4525267dc6996adc) exit 0 04:35:52-04:37:16 [wall 84.4 s, peak RSS 1.97 GiB (2061112 KiB), exit 0] lane B
+=== R6Rows69B4_9_2 (R6/R6Rows69B4_9_2.lean, sha256 bfec86fd1ffd2c98) exit 0 04:37:05-04:38:27 [wall 82.8 s, peak RSS 1.97 GiB (2062944 KiB), exit 0] lane A-light
+=== R6Rows69B4_9_3 (R6/R6Rows69B4_9_3.lean, sha256 378479343060d566) exit 0 04:37:16-04:38:37 [wall 80.0 s, peak RSS 1.96 GiB (2055444 KiB), exit 0] lane B
+--- monitor 04:38:42 MemAvailable 11220 MB, load 4.24 3.52 2.69, running [A-light:R6Rows69B4_9_4, B:R6Rows69B5_9_0]
+=== R6Rows69B5_9_0 (R6/R6Rows69B5_9_0.lean, sha256 e6b41e5c868237c1) exit 0 04:38:37-04:39:22 [wall 45.6 s, peak RSS 0.96 GiB (1002824 KiB), exit 0] lane B
+=== R6Rows69B4_9_4 (R6/R6Rows69B4_9_4.lean, sha256 9a473dba39b3a96f) exit 0 04:38:27-04:39:27 [wall 59.5 s, peak RSS 1.96 GiB (2057372 KiB), exit 0] lane A-light
+=== R7Rows9_1 (R7/R7Rows9_1.lean, sha256 25fc6d07ec5648fb) exit 0 04:39:27-04:39:30 [wall 3.1 s, peak RSS 0.67 GiB (699904 KiB), exit 0] lane A-light
+=== R7Rows9_1_n4 (R7/R7Rows9_1_n4.lean, sha256 7aa8060aaec022a3) exit 0 04:39:30-04:39:52 [wall 21.6 s, peak RSS 1.94 GiB (2032744 KiB), exit 0] lane A-light
+=== R7Rows9_1_n56 (R7/R7Rows9_1_n56.lean, sha256 4aaa049ce922c553) exit 0 04:39:52-04:40:07 [wall 14.8 s, peak RSS 1.28 GiB (1347124 KiB), exit 0] lane A-light
+=== R6Rows69B5_9_1 (R6/R6Rows69B5_9_1.lean, sha256 7be0b2bc990829b8) exit 0 04:39:22-04:40:10 [wall 48.1 s, peak RSS 0.94 GiB (987556 KiB), exit 0] lane B
+=== R7Rows9_2 (R7/R7Rows9_2.lean, sha256 1d4cfa833f505e34) exit 0 04:40:07-04:40:10 [wall 3.6 s, peak RSS 0.67 GiB (702252 KiB), exit 0] lane A-light
+=== R7Rows9_3 (R7/R7Rows9_3.lean, sha256 d2f53f4410ccb06e) exit 0 04:40:10-04:40:14 [wall 3.8 s, peak RSS 0.67 GiB (704568 KiB), exit 0] lane B
+=== R7Rows9_2_n4 (R7/R7Rows9_2_n4.lean, sha256 4668fa754b510ee6) exit 0 04:40:14-04:40:34 [wall 19.2 s, peak RSS 1.96 GiB (2053256 KiB), exit 0] lane B
+=== R7Rows9_2_n56 (R7/R7Rows9_2_n56.lean, sha256 4cd060c3d945ae5f) exit 0 04:40:34-04:40:49 [wall 15.4 s, peak RSS 1.43 GiB (1495356 KiB), exit 0] lane B
+=== R7Rows9_3_n4 (R7/R7Rows9_3_n4.lean, sha256 3dc80e492d61de41) exit 0 04:40:49-04:41:08 [wall 18.9 s, peak RSS 1.95 GiB (2047188 KiB), exit 0] lane B
+=== R7Rows9_3_n56 (R7/R7Rows9_3_n56.lean, sha256 8ffad0ef503d8734) exit 0 04:41:08-04:41:24 [wall 15.6 s, peak RSS 1.43 GiB (1495644 KiB), exit 0] lane B
+=== R7Rows9_4 (R7/R7Rows9_4.lean, sha256 ccd4e76a79a04228) exit 0 04:41:24-04:41:27 [wall 3.2 s, peak RSS 0.67 GiB (702060 KiB), exit 0] lane B
+--- monitor 04:41:42 MemAvailable 13270 MB, load 4.07 3.73 2.92, running [B:R7Rows9_4_n4]
+=== R7Rows9_4_n4 (R7/R7Rows9_4_n4.lean, sha256 aad3a6398a867dda) exit 0 04:41:27-04:41:47 [wall 19.7 s, peak RSS 1.94 GiB (2037044 KiB), exit 0] lane B
+--- LOCK taken 04:41:53 (requested 04:40:10, waited 103 s)
+=== R6Rows69OK_9 (R6/R6Rows69OK_9.lean, sha256 acc485514850d363) exit 0 04:41:53-04:41:58 [wall 4.5 s, peak RSS 6.44 GiB (6754232 KiB), exit 0] lane A
+=== R7Rows9_4_n56 (R7/R7Rows9_4_n56.lean, sha256 71e538cf0262b0f3) exit 0 04:41:47-04:42:01 [wall 14.3 s, peak RSS 1.42 GiB (1493636 KiB), exit 0] lane B
+=== R7Rows9_5 (R7/R7Rows9_5.lean, sha256 aa87dc349fd0c060) exit 0 04:42:01-04:42:04 [wall 2.9 s, peak RSS 0.67 GiB (702216 KiB), exit 0] lane B
+=== R6M3 (R6/R6M3.lean, sha256 2dd4ffbebbb04e74) exit 0 04:41:58-04:42:07 [wall 9.6 s, peak RSS 6.84 GiB (7170292 KiB), exit 0] lane A
+=== F12S.Remaining12M3 (F12S/Remaining12M3.lean, sha256 f4669dbc1994fd1e) exit 0 04:42:07-04:42:12 [wall 4.5 s, peak RSS 6.52 GiB (6832976 KiB), exit 0] lane A
+=== R6CheckM3 (R6/R6CheckM3.lean, sha256 beeb2fd58752587d) exit 0 04:42:12-04:42:16 [wall 4.6 s, peak RSS 6.51 GiB (6828192 KiB), exit 0] lane A
+--- LOCK released 04:42:16 after 23 s, 4 modules
+=== R7Rows9_5_n4 (R7/R7Rows9_5_n4.lean, sha256 fa89fcc986536e4c) exit 0 04:42:04-04:42:24 [wall 19.3 s, peak RSS 1.95 GiB (2049144 KiB), exit 0] lane B
+=== R7Rows9_5_n56 (R7/R7Rows9_5_n56.lean, sha256 27913a404ee63f67) exit 0 04:42:16-04:42:33 [wall 16.7 s, peak RSS 1.42 GiB (1491556 KiB), exit 0] lane A-light
+=== R7Tabs9A (R7/R7Tabs9A.lean, sha256 6d67420c0d825153) exit 0 04:42:24-04:43:02 [wall 38.2 s, peak RSS 1.33 GiB (1395988 KiB), exit 0] lane B
+=== R7Tabs9B (R7/R7Tabs9B.lean, sha256 d1b6cb857d0942a3) exit 0 04:42:33-04:43:19 [wall 45.9 s, peak RSS 1.38 GiB (1445580 KiB), exit 0] lane A-light
+=== R7Data9Eq (R7/R7Data9Eq.lean, sha256 91c78c89e82d3650) exit 0 04:43:02-04:43:22 [wall 20.4 s, peak RSS 2.22 GiB (2323676 KiB), exit 0] lane B
+=== R9F_Case_153 (R9/R9F_Case_153.lean, sha256 f95ab2d71611c81a) exit 0 04:43:22-04:43:29 [wall 7.1 s, peak RSS 1.06 GiB (1108396 KiB), exit 0] lane B
+=== R9F_Case_154 (R9/R9F_Case_154.lean, sha256 d1846d6d195f1370) exit 0 04:43:29-04:43:38 [wall 8.2 s, peak RSS 1.06 GiB (1108420 KiB), exit 0] lane B
+=== R9F_Case_155 (R9/R9F_Case_155.lean, sha256 5f70be4e31fec15b) exit 0 04:43:38-04:43:46 [wall 8.2 s, peak RSS 1.06 GiB (1108348 KiB), exit 0] lane B
+--- LOCK taken 04:43:48 (requested 04:43:19, waited 29 s)
+=== R9F_Case_156 (R9/R9F_Case_156.lean, sha256 4e46c374831dc165) exit 0 04:43:46-04:43:53 [wall 7.0 s, peak RSS 1.06 GiB (1108424 KiB), exit 0] lane B
+=== R7Resid9 (R7/R7Resid9.lean, sha256 23668b6effd70092) exit 0 04:43:48-04:43:53 [wall 5.2 s, peak RSS 6.42 GiB (6735420 KiB), exit 0] lane A
+=== R7Rows9Ok (R7/R7Rows9Ok.lean, sha256 8a080335446e7bfe) exit 0 04:43:53-04:43:58 [wall 4.6 s, peak RSS 6.47 GiB (6780852 KiB), exit 0] lane A
+=== R9F_Case_157 (R9/R9F_Case_157.lean, sha256 c3dcc8bf9003cb97) exit 0 04:43:53-04:44:00 [wall 7.0 s, peak RSS 1.06 GiB (1108392 KiB), exit 0] lane B
+=== R7M3H (R7/R7M3H.lean, sha256 52ff5c3a8c738333) exit 0 04:43:58-04:44:03 [wall 4.7 s, peak RSS 6.47 GiB (6784324 KiB), exit 0] lane A
+=== R9F_Case_158 (R9/R9F_Case_158.lean, sha256 f560a239240409db) exit 0 04:44:00-04:44:07 [wall 7.1 s, peak RSS 1.06 GiB (1108572 KiB), exit 0] lane B
+=== R7M3 (R7/R7M3.lean, sha256 464b1dd260c4534e) exit 0 04:44:03-04:44:07 [wall 4.6 s, peak RSS 6.48 GiB (6798736 KiB), exit 0] lane A
+=== F12S.Remaining13 (F12S/Remaining13.lean, sha256 1e919deb111d3587) exit 0 04:44:07-04:44:13 [wall 5.1 s, peak RSS 6.55 GiB (6871568 KiB), exit 0] lane A
+=== R9F_Case_159 (R9/R9F_Case_159.lean, sha256 64fd7544a9fda06a) exit 0 04:44:07-04:44:14 [wall 6.8 s, peak RSS 1.06 GiB (1108376 KiB), exit 0] lane B
+=== R7CheckAll (R7/R7CheckAll.lean, sha256 1a9a908e3fe52482) exit 0 04:44:13-04:44:17 [wall 4.7 s, peak RSS 6.54 GiB (6854704 KiB), exit 0] lane A
+=== R9F_Case_160 (R9/R9F_Case_160.lean, sha256 ef0d08baf7b7d30b) exit 0 04:44:14-04:44:21 [wall 6.8 s, peak RSS 1.06 GiB (1108588 KiB), exit 0] lane B
+=== F12S.Remaining14 (F12S/Remaining14.lean, sha256 a3b9ff51c0715a4a) exit 0 04:44:17-04:44:22 [wall 5.0 s, peak RSS 6.58 GiB (6899804 KiB), exit 0] lane A
+=== R8SCheckAll (R8S/R8SCheckAll.lean, sha256 6609be859e1b57e2) exit 0 04:44:22-04:44:27 [wall 4.7 s, peak RSS 6.57 GiB (6884680 KiB), exit 0] lane A
+--- LOCK released 04:44:27 after 39 s, 8 modules
+=== R9F_Case_161 (R9/R9F_Case_161.lean, sha256 e9d3a86f23d5bfea) exit 0 04:44:21-04:44:28 [wall 7.1 s, peak RSS 1.06 GiB (1106372 KiB), exit 0] lane B
+=== R9F_Case_162 (R9/R9F_Case_162.lean, sha256 fe79a91ed73291de) exit 0 04:44:27-04:44:36 [wall 8.8 s, peak RSS 1.06 GiB (1106412 KiB), exit 0] lane A-light
+=== R9F_Case_163 (R9/R9F_Case_163.lean, sha256 35a89244cedb6372) exit 0 04:44:28-04:44:37 [wall 8.6 s, peak RSS 1.06 GiB (1106552 KiB), exit 0] lane B
+--- monitor 04:44:42 MemAvailable 13596 MB, load 3.52 3.65 3.03, running [A-light:R9F_Case_164, B:R9F_Case_165]
+=== R9F_Case_164 (R9/R9F_Case_164.lean, sha256 67cb0338b657025f) exit 0 04:44:36-04:44:44 [wall 8.2 s, peak RSS 1.06 GiB (1106272 KiB), exit 0] lane A-light
+=== R9F_Case_165 (R9/R9F_Case_165.lean, sha256 2755e6d700d08183) exit 0 04:44:37-04:44:46 [wall 8.5 s, peak RSS 1.06 GiB (1108316 KiB), exit 0] lane B
+=== R9F_Case_166 (R9/R9F_Case_166.lean, sha256 64e55b07f22c66e2) exit 0 04:44:44-04:44:54 [wall 9.3 s, peak RSS 1.06 GiB (1106344 KiB), exit 0] lane A-light
+=== R9F_Case_167 (R9/R9F_Case_167.lean, sha256 0a330854ad5fa141) exit 0 04:44:46-04:44:54 [wall 8.5 s, peak RSS 1.06 GiB (1108504 KiB), exit 0] lane B
+=== R9F_Case_168 (R9/R9F_Case_168.lean, sha256 85f58e12b3b9a960) exit 0 04:44:54-04:45:01 [wall 7.4 s, peak RSS 1.06 GiB (1106480 KiB), exit 0] lane A-light
+=== R9F_Case_169 (R9/R9F_Case_169.lean, sha256 1259260a57ed9333) exit 0 04:44:54-04:45:02 [wall 7.4 s, peak RSS 1.06 GiB (1106304 KiB), exit 0] lane B
+=== R9F_Case_170 (R9/R9F_Case_170.lean, sha256 9d4cb8e8796244f7) exit 0 04:45:01-04:45:09 [wall 7.5 s, peak RSS 1.06 GiB (1108600 KiB), exit 0] lane A-light
+=== R9F_Case_171 (R9/R9F_Case_171.lean, sha256 4f9986ed383e1183) exit 0 04:45:02-04:45:09 [wall 7.4 s, peak RSS 1.06 GiB (1106312 KiB), exit 0] lane B
+=== R9F_Case_172 (R9/R9F_Case_172.lean, sha256 184823f911d9a5d5) exit 0 04:45:09-04:45:17 [wall 7.7 s, peak RSS 1.06 GiB (1106668 KiB), exit 0] lane A-light
+=== R9F_Case_173 (R9/R9F_Case_173.lean, sha256 7cde7d59c8a123be) exit 0 04:45:09-04:45:17 [wall 7.6 s, peak RSS 1.05 GiB (1104660 KiB), exit 0] lane B
+=== R9F_Case_174 (R9/R9F_Case_174.lean, sha256 d40f8164bf68f04e) exit 0 04:45:17-04:45:25 [wall 8.3 s, peak RSS 1.06 GiB (1106764 KiB), exit 0] lane A-light
+=== R9F_Case_175 (R9/R9F_Case_175.lean, sha256 7d206eddd0eed72e) exit 0 04:45:17-04:45:26 [wall 8.5 s, peak RSS 1.06 GiB (1106752 KiB), exit 0] lane B
+=== R9F_Case_176 (R9/R9F_Case_176.lean, sha256 61053bb6e22dcf79) exit 0 04:45:25-04:45:33 [wall 8.0 s, peak RSS 1.06 GiB (1106808 KiB), exit 0] lane A-light
+=== R9F_Case_177 (R9/R9F_Case_177.lean, sha256 411082018bb3dc50) exit 0 04:45:26-04:45:33 [wall 7.6 s, peak RSS 1.05 GiB (1104668 KiB), exit 0] lane B
+=== R9F_Case_178 (R9/R9F_Case_178.lean, sha256 8a434015c9349ee5) exit 0 04:45:33-04:45:41 [wall 8.0 s, peak RSS 1.06 GiB (1106772 KiB), exit 0] lane A-light
+=== R9F_Case_179 (R9/R9F_Case_179.lean, sha256 c99536af668029db) exit 0 04:45:33-04:45:41 [wall 8.1 s, peak RSS 1.06 GiB (1106712 KiB), exit 0] lane B
+=== R9F_Case_180 (R9/R9F_Case_180.lean, sha256 283b6b7fde0004b1) exit 0 04:45:41-04:45:49 [wall 7.9 s, peak RSS 1.06 GiB (1116680 KiB), exit 0] lane A-light
+=== R9F_Case_181 (R9/R9F_Case_181.lean, sha256 d0598cc154763959) exit 0 04:45:41-04:45:50 [wall 8.1 s, peak RSS 1.07 GiB (1123456 KiB), exit 0] lane B
+=== R9F_Case_182 (R9/R9F_Case_182.lean, sha256 17be75aaff610009) exit 0 04:45:49-04:45:57 [wall 8.1 s, peak RSS 1.09 GiB (1141892 KiB), exit 0] lane A-light
+=== R9F_Case_183 (R9/R9F_Case_183.lean, sha256 183cc304a633d852) exit 0 04:45:50-04:45:58 [wall 8.4 s, peak RSS 1.08 GiB (1131048 KiB), exit 0] lane B
+=== R9F_Case_184 (R9/R9F_Case_184.lean, sha256 c416f6f07137e059) exit 0 04:45:57-04:46:06 [wall 8.4 s, peak RSS 1.08 GiB (1133340 KiB), exit 0] lane A-light
+=== R9F_Case_185 (R9/R9F_Case_185.lean, sha256 21e8986dad140eb2) exit 0 04:45:58-04:46:06 [wall 8.3 s, peak RSS 1.08 GiB (1133356 KiB), exit 0] lane B
+=== R9F_Case_186 (R9/R9F_Case_186.lean, sha256 75b568679dbc5487) exit 0 04:46:06-04:46:14 [wall 8.3 s, peak RSS 1.08 GiB (1135728 KiB), exit 0] lane A-light
+=== R9F_Case_187 (R9/R9F_Case_187.lean, sha256 1c7ea3c2497d5b3d) exit 0 04:46:06-04:46:15 [wall 8.1 s, peak RSS 1.10 GiB (1149492 KiB), exit 0] lane B
+=== R9F_Case_188 (R9/R9F_Case_188.lean, sha256 bade40c26f6613aa) exit 0 04:46:14-04:46:22 [wall 8.0 s, peak RSS 1.10 GiB (1149216 KiB), exit 0] lane A-light
+=== R9F_Case_189 (R9/R9F_Case_189.lean, sha256 c44795620933e45d) exit 0 04:46:15-04:46:23 [wall 8.1 s, peak RSS 1.09 GiB (1147200 KiB), exit 0] lane B
+=== R9F_Case_190 (R9/R9F_Case_190.lean, sha256 89a95aa69d7f77a5) exit 0 04:46:22-04:46:31 [wall 8.6 s, peak RSS 1.10 GiB (1149820 KiB), exit 0] lane A-light
+=== R9F_Case_191 (R9/R9F_Case_191.lean, sha256 cdee68b5020f972f) exit 0 04:46:23-04:46:31 [wall 8.2 s, peak RSS 1.08 GiB (1135816 KiB), exit 0] lane B
+=== R9F_Case_193 (R9/R9F_Case_193.lean, sha256 7d2132fca33c6249) exit 0 04:46:31-04:46:40 [wall 8.5 s, peak RSS 1.09 GiB (1138336 KiB), exit 0] lane B
+=== R9F_Case_192 (R9/R9F_Case_192.lean, sha256 4dc9290a462954e2) exit 0 04:46:31-04:46:40 [wall 8.5 s, peak RSS 1.09 GiB (1140836 KiB), exit 0] lane A-light
+=== R9F_Case_194 (R9/R9F_Case_194.lean, sha256 a3df5554fc18ec2f) exit 0 04:46:40-04:46:48 [wall 8.2 s, peak RSS 1.09 GiB (1144976 KiB), exit 0] lane B
+=== R9F_Case_195 (R9/R9F_Case_195.lean, sha256 cc48dffc0845015f) exit 0 04:46:40-04:46:48 [wall 8.3 s, peak RSS 1.09 GiB (1138848 KiB), exit 0] lane A-light
+=== R9F_Case_196 (R9/R9F_Case_196.lean, sha256 96ab7a8f9efaa9a6) exit 0 04:46:48-04:46:57 [wall 8.6 s, peak RSS 1.10 GiB (1152156 KiB), exit 0] lane B
+=== R9F_Case_197 (R9/R9F_Case_197.lean, sha256 41b652ab7a262c9f) exit 0 04:46:48-04:46:57 [wall 8.6 s, peak RSS 1.10 GiB (1152184 KiB), exit 0] lane A-light
+=== R9F_Case_198 (R9/R9F_Case_198.lean, sha256 ad7ffd831b02a4a1) exit 0 04:46:57-04:47:05 [wall 8.0 s, peak RSS 1.10 GiB (1151908 KiB), exit 0] lane B
+=== R9F_Case_199 (R9/R9F_Case_199.lean, sha256 3382a3ec9533cec2) exit 0 04:46:57-04:47:05 [wall 8.1 s, peak RSS 1.10 GiB (1153936 KiB), exit 0] lane A-light
+=== R9F_Case_201 (R9/R9F_Case_201.lean, sha256 02b91a5bb1e864f7) exit 0 04:47:05-04:47:13 [wall 8.4 s, peak RSS 1.09 GiB (1138404 KiB), exit 0] lane A-light
+=== R9F_Case_200 (R9/R9F_Case_200.lean, sha256 382083f1945d9cad) exit 0 04:47:05-04:47:13 [wall 8.6 s, peak RSS 1.10 GiB (1151996 KiB), exit 0] lane B
+=== R9F_Case_203 (R9/R9F_Case_203.lean, sha256 3123a9f5901d81c3) exit 0 04:47:13-04:47:22 [wall 8.4 s, peak RSS 1.09 GiB (1140368 KiB), exit 0] lane B
+=== R9F_Case_202 (R9/R9F_Case_202.lean, sha256 91941711b2a7911a) exit 0 04:47:13-04:47:22 [wall 8.5 s, peak RSS 1.09 GiB (1137840 KiB), exit 0] lane A-light
+=== R9F_Case_204 (R9/R9F_Case_204.lean, sha256 22508f010f5cef64) exit 0 04:47:22-04:47:30 [wall 8.0 s, peak RSS 1.10 GiB (1153652 KiB), exit 0] lane B
+=== R9F_Case_205 (R9/R9F_Case_205.lean, sha256 39e54ab2667e6406) exit 0 04:47:22-04:47:30 [wall 8.1 s, peak RSS 1.10 GiB (1151020 KiB), exit 0] lane A-light
+=== R9F_Case_207 (R9/R9F_Case_207.lean, sha256 268f83e490affcf2) exit 0 04:47:30-04:47:38 [wall 7.9 s, peak RSS 1.10 GiB (1153552 KiB), exit 0] lane A-light
+=== R9F_Case_206 (R9/R9F_Case_206.lean, sha256 96ab7dd10d715313) exit 0 04:47:30-04:47:38 [wall 8.0 s, peak RSS 1.10 GiB (1153792 KiB), exit 0] lane B
+--- monitor 04:47:42 MemAvailable 13765 MB, load 3.78 3.71 3.16, running [A-light:R9F_Case_208, B:R9F_Case_209]
+=== R9F_Case_208 (R9/R9F_Case_208.lean, sha256 97647dfab5a29b91) exit 0 04:47:38-04:47:46 [wall 8.3 s, peak RSS 1.09 GiB (1139876 KiB), exit 0] lane A-light
+=== R9F_Case_209 (R9/R9F_Case_209.lean, sha256 7535982c2490ed2b) exit 0 04:47:38-04:47:46 [wall 8.4 s, peak RSS 1.09 GiB (1139784 KiB), exit 0] lane B
+=== R9F_Case_210 (R9/R9F_Case_210.lean, sha256 bfacc4ebeb0eea5f) exit 0 04:47:46-04:47:55 [wall 8.4 s, peak RSS 1.09 GiB (1139820 KiB), exit 0] lane A-light
+=== R9F_Case_211 (R9/R9F_Case_211.lean, sha256 0b952ec620bfefd6) exit 0 04:47:46-04:47:55 [wall 8.4 s, peak RSS 1.09 GiB (1139744 KiB), exit 0] lane B
+=== R9F_Case_213 (R9/R9F_Case_213.lean, sha256 e01c4c39f02f9091) exit 0 04:47:55-04:48:04 [wall 8.6 s, peak RSS 1.10 GiB (1157204 KiB), exit 0] lane B
+=== R9F_Case_212 (R9/R9F_Case_212.lean, sha256 2f6ace3cbe50eaa3) exit 0 04:47:55-04:48:04 [wall 8.6 s, peak RSS 1.09 GiB (1144184 KiB), exit 0] lane A-light
+=== R9F_Case_215 (R9/R9F_Case_215.lean, sha256 dbd77715b66d40d4) exit 0 04:48:04-04:48:12 [wall 8.1 s, peak RSS 1.10 GiB (1155516 KiB), exit 0] lane A-light
+=== R9F_Case_214 (R9/R9F_Case_214.lean, sha256 06bcf3194af5a2e6) exit 0 04:48:04-04:48:12 [wall 8.5 s, peak RSS 1.10 GiB (1157596 KiB), exit 0] lane B
+=== R9F_Case_216 (R9/R9F_Case_216.lean, sha256 d95ea138549a62d4) exit 0 04:48:12-04:48:20 [wall 8.3 s, peak RSS 1.09 GiB (1142076 KiB), exit 0] lane A-light
+=== R9F_Case_217 (R9/R9F_Case_217.lean, sha256 bb0ea31c882abb67) exit 0 04:48:12-04:48:20 [wall 8.3 s, peak RSS 1.09 GiB (1144176 KiB), exit 0] lane B
+=== R9F_Case_218 (R9/R9F_Case_218.lean, sha256 9b9e1317f238945c) exit 0 04:48:20-04:48:29 [wall 8.5 s, peak RSS 1.09 GiB (1144132 KiB), exit 0] lane A-light
+=== R9F_Case_219 (R9/R9F_Case_219.lean, sha256 26b76a555682f243) exit 0 04:48:20-04:48:29 [wall 8.4 s, peak RSS 1.09 GiB (1142052 KiB), exit 0] lane B
+=== R9F_Case_220 (R9/R9F_Case_220.lean, sha256 04f202388a912e75) exit 0 04:48:29-04:48:37 [wall 8.5 s, peak RSS 1.09 GiB (1142068 KiB), exit 0] lane A-light
+=== R9F_Case_221 (R9/R9F_Case_221.lean, sha256 50b04f379f56b5e6) exit 0 04:48:29-04:48:37 [wall 8.3 s, peak RSS 1.09 GiB (1144248 KiB), exit 0] lane B
+=== R9F_Case_223 (R9/R9F_Case_223.lean, sha256 4d4ddc516caeb5b8) exit 0 04:48:37-04:48:46 [wall 8.1 s, peak RSS 1.10 GiB (1156108 KiB), exit 0] lane B
+=== R9F_Case_222 (R9/R9F_Case_222.lean, sha256 1354c1b5fa13d911) exit 0 04:48:37-04:48:46 [wall 8.3 s, peak RSS 1.09 GiB (1147148 KiB), exit 0] lane A-light
+=== R9F_Case_224 (R9/R9F_Case_224.lean, sha256 16a412392fcfdbbd) exit 0 04:48:46-04:48:54 [wall 8.5 s, peak RSS 1.09 GiB (1140592 KiB), exit 0] lane B
+=== R9F_Case_225 (R9/R9F_Case_225.lean, sha256 b409043f716e26b8) exit 0 04:48:46-04:48:54 [wall 8.5 s, peak RSS 1.09 GiB (1138456 KiB), exit 0] lane A-light
+=== R9F_Case_227 (R9/R9F_Case_227.lean, sha256 9c531b0e66c25ac6) exit 0 04:48:54-04:49:02 [wall 8.2 s, peak RSS 1.10 GiB (1153240 KiB), exit 0] lane A-light
+=== R9F_Case_226 (R9/R9F_Case_226.lean, sha256 bbce1bed7c84f53b) exit 0 04:48:54-04:49:02 [wall 8.3 s, peak RSS 1.09 GiB (1144416 KiB), exit 0] lane B
+=== R9F_Case_228 (R9/R9F_Case_228.lean, sha256 e8a246e931fbac4c) exit 0 04:49:02-04:49:10 [wall 8.0 s, peak RSS 1.10 GiB (1157912 KiB), exit 0] lane A-light
+=== R9F_Case_229 (R9/R9F_Case_229.lean, sha256 afffb0232e93fc7c) exit 0 04:49:02-04:49:11 [wall 8.0 s, peak RSS 1.10 GiB (1157784 KiB), exit 0] lane B
+=== R9F_Case_230 (R9/R9F_Case_230.lean, sha256 64fe8f440a23a403) exit 0 04:49:10-04:49:18 [wall 8.0 s, peak RSS 1.10 GiB (1153524 KiB), exit 0] lane A-light
+=== R9F_Case_231 (R9/R9F_Case_231.lean, sha256 82fe5550db0f6034) exit 0 04:49:11-04:49:19 [wall 7.9 s, peak RSS 1.10 GiB (1157668 KiB), exit 0] lane B
+=== R9F_Case_233 (R9/R9F_Case_233.lean, sha256 30b40a8a92d00e30) exit 0 04:49:19-04:49:27 [wall 7.9 s, peak RSS 1.10 GiB (1155848 KiB), exit 0] lane B
+=== R9F_Case_232 (R9/R9F_Case_232.lean, sha256 1ed2973f2956f436) exit 0 04:49:18-04:49:27 [wall 8.2 s, peak RSS 1.10 GiB (1153072 KiB), exit 0] lane A-light
+=== R9F_Case_234 (R9/R9F_Case_234.lean, sha256 56953be800661750) exit 0 04:49:27-04:49:35 [wall 8.2 s, peak RSS 1.09 GiB (1146024 KiB), exit 0] lane B
+=== R9F_Case_235 (R9/R9F_Case_235.lean, sha256 3c0d9350b2db8d70) exit 0 04:49:27-04:49:35 [wall 8.1 s, peak RSS 1.10 GiB (1155756 KiB), exit 0] lane A-light
+=== R9F_Case_236 (R9/R9F_Case_236.lean, sha256 587ecbfe5176652a) exit 0 04:49:35-04:49:43 [wall 8.1 s, peak RSS 1.10 GiB (1157880 KiB), exit 0] lane B
+=== R9F_Case_237 (R9/R9F_Case_237.lean, sha256 26bf12762ad01130) exit 0 04:49:35-04:49:43 [wall 8.2 s, peak RSS 1.10 GiB (1155560 KiB), exit 0] lane A-light
+=== R9F_Case_238 (R9/R9F_Case_238.lean, sha256 8c810c9dee37ac59) exit 0 04:49:43-04:49:51 [wall 8.1 s, peak RSS 1.10 GiB (1154812 KiB), exit 0] lane B
+=== R9F_Case_239 (R9/R9F_Case_239.lean, sha256 3b81e042227e5c13) exit 0 04:49:43-04:49:51 [wall 8.2 s, peak RSS 1.09 GiB (1145288 KiB), exit 0] lane A-light
+=== R9F_Case_240 (R9/R9F_Case_240.lean, sha256 b4e6413bd5b9899d) exit 0 04:49:51-04:50:00 [wall 8.2 s, peak RSS 1.09 GiB (1148008 KiB), exit 0] lane B
+=== R9F_Case_241 (R9/R9F_Case_241.lean, sha256 c5ee7fb3e1c63c2b) exit 0 04:49:51-04:50:00 [wall 8.1 s, peak RSS 1.10 GiB (1152772 KiB), exit 0] lane A-light
+=== R9F_Case_242 (R9/R9F_Case_242.lean, sha256 dba329dc08aaac2b) exit 0 04:50:00-04:50:08 [wall 8.4 s, peak RSS 1.09 GiB (1143544 KiB), exit 0] lane B
+=== R9F_Case_243 (R9/R9F_Case_243.lean, sha256 2db2bb0285dbf482) exit 0 04:50:00-04:50:08 [wall 8.5 s, peak RSS 1.09 GiB (1143704 KiB), exit 0] lane A-light
+=== R9F_Case_244 (R9/R9F_Case_244.lean, sha256 4473bbd66569bba4) exit 0 04:50:08-04:50:17 [wall 8.4 s, peak RSS 1.09 GiB (1141748 KiB), exit 0] lane B
+=== R9F_Case_245 (R9/R9F_Case_245.lean, sha256 d57f07c52291e0d0) exit 0 04:50:08-04:50:17 [wall 8.4 s, peak RSS 1.09 GiB (1141860 KiB), exit 0] lane A-light
+=== R9F_Case_246 (R9/R9F_Case_246.lean, sha256 05915c7f03e60e81) exit 0 04:50:17-04:50:25 [wall 8.1 s, peak RSS 1.10 GiB (1155140 KiB), exit 0] lane B
+=== R9F_Case_247 (R9/R9F_Case_247.lean, sha256 6ea3b26c826492ff) exit 0 04:50:17-04:50:25 [wall 8.2 s, peak RSS 1.10 GiB (1152780 KiB), exit 0] lane A-light
+=== R9F_Case_248 (R9/R9F_Case_248.lean, sha256 d2d2d225cbeccd3b) exit 0 04:50:25-04:50:33 [wall 8.1 s, peak RSS 1.10 GiB (1154980 KiB), exit 0] lane B
+=== R9F_Case_249 (R9/R9F_Case_249.lean, sha256 2b2c98544b11e53a) exit 0 04:50:25-04:50:33 [wall 8.1 s, peak RSS 1.10 GiB (1155108 KiB), exit 0] lane A-light
+=== R9F_Case_250 (R9/R9F_Case_250.lean, sha256 cb4b0a36836fe8bb) exit 0 04:50:33-04:50:41 [wall 7.8 s, peak RSS 1.10 GiB (1155232 KiB), exit 0] lane B
+=== R9F_Case_251 (R9/R9F_Case_251.lean, sha256 6a6ba0c8dd220003) exit 0 04:50:33-04:50:41 [wall 8.2 s, peak RSS 1.10 GiB (1148260 KiB), exit 0] lane A-light
+--- monitor 04:50:42 MemAvailable 14356 MB, load 3.43 3.59 3.21, running [B:R9F_Case_252, A-light:R9F_Case_253]
+=== R9F_Case_252 (R9/R9F_Case_252.lean, sha256 00922791dcfa2c48) exit 0 04:50:41-04:50:49 [wall 8.0 s, peak RSS 1.10 GiB (1155440 KiB), exit 0] lane B
+=== R9F_Case_253 (R9/R9F_Case_253.lean, sha256 5d9f22ebbb33fae1) exit 0 04:50:41-04:50:50 [wall 8.2 s, peak RSS 1.09 GiB (1145404 KiB), exit 0] lane A-light
+=== R9F_Case_254 (R9/R9F_Case_254.lean, sha256 53274def164ffa84) exit 0 04:50:49-04:50:57 [wall 8.0 s, peak RSS 1.10 GiB (1155456 KiB), exit 0] lane B
+=== R9F_Case_255 (R9/R9F_Case_255.lean, sha256 b1598e810ede86d2) exit 0 04:50:50-04:50:58 [wall 8.1 s, peak RSS 1.10 GiB (1152944 KiB), exit 0] lane A-light
+=== R9F_Case_256 (R9/R9F_Case_256.lean, sha256 5b04e7f927dc655e) exit 0 04:50:57-04:51:05 [wall 7.8 s, peak RSS 1.10 GiB (1155140 KiB), exit 0] lane B
+=== R9F_Case_257 (R9/R9F_Case_257.lean, sha256 c3d42adf63c3d05c) exit 0 04:50:58-04:51:06 [wall 8.1 s, peak RSS 1.10 GiB (1155152 KiB), exit 0] lane A-light
+=== R9F_Case_258 (R9/R9F_Case_258.lean, sha256 f7886751c0eba5f4) exit 0 04:51:05-04:51:13 [wall 8.1 s, peak RSS 1.09 GiB (1145512 KiB), exit 0] lane B
+=== R9F_Case_259 (R9/R9F_Case_259.lean, sha256 7d8ef88c417be5aa) exit 0 04:51:06-04:51:14 [wall 8.2 s, peak RSS 1.09 GiB (1142004 KiB), exit 0] lane A-light
+=== R9F_Case_260 (R9/R9F_Case_260.lean, sha256 19f8e6a7888ada96) exit 0 04:51:13-04:51:21 [wall 8.1 s, peak RSS 1.05 GiB (1102128 KiB), exit 0] lane B
+=== R9F_Case_261 (R9/R9F_Case_261.lean, sha256 46056a516e96df57) exit 0 04:51:14-04:51:23 [wall 8.2 s, peak RSS 1.07 GiB (1122376 KiB), exit 0] lane A-light
+=== R9F_Case_262 (R9/R9F_Case_262.lean, sha256 cac7cc6c4b66e6b3) exit 0 04:51:21-04:51:29 [wall 8.1 s, peak RSS 1.08 GiB (1135080 KiB), exit 0] lane B
+=== R9F_Case_263 (R9/R9F_Case_263.lean, sha256 2cc8ea8c8f06afd6) exit 0 04:51:23-04:51:31 [wall 8.0 s, peak RSS 1.09 GiB (1144484 KiB), exit 0] lane A-light
+=== R9F_Case_264 (R9/R9F_Case_264.lean, sha256 e7de5353f5ec8718) exit 0 04:51:29-04:51:38 [wall 8.2 s, peak RSS 1.08 GiB (1134872 KiB), exit 0] lane B
+=== R9F_Case_265 (R9/R9F_Case_265.lean, sha256 a6e3b0125a23a4ec) exit 0 04:51:31-04:51:39 [wall 8.0 s, peak RSS 1.09 GiB (1144528 KiB), exit 0] lane A-light
+=== R9F_Case_266 (R9/R9F_Case_266.lean, sha256 f837b956560262c5) exit 0 04:51:38-04:51:46 [wall 8.0 s, peak RSS 1.10 GiB (1149544 KiB), exit 0] lane B
+=== R9F_Case_267 (R9/R9F_Case_267.lean, sha256 162ae07fb92b2392) exit 0 04:51:39-04:51:47 [wall 8.0 s, peak RSS 1.09 GiB (1147076 KiB), exit 0] lane A-light
+=== R9F_Case_268 (R9/R9F_Case_268.lean, sha256 77f81945ba206edd) exit 0 04:51:46-04:51:54 [wall 7.9 s, peak RSS 1.09 GiB (1147292 KiB), exit 0] lane B
+=== R9F_Case_269 (R9/R9F_Case_269.lean, sha256 e2b9e5645635ca41) exit 0 04:51:47-04:51:55 [wall 8.0 s, peak RSS 1.10 GiB (1149240 KiB), exit 0] lane A-light
+=== R9F_Case_270 (R9/R9F_Case_270.lean, sha256 10c4c8609e9097b5) exit 0 04:51:54-04:52:02 [wall 8.3 s, peak RSS 1.09 GiB (1138796 KiB), exit 0] lane B
+=== R9F_Case_271 (R9/R9F_Case_271.lean, sha256 beb6088318816eb3) exit 0 04:51:55-04:52:03 [wall 8.2 s, peak RSS 1.09 GiB (1138808 KiB), exit 0] lane A-light
+=== R9F_Case_272 (R9/R9F_Case_272.lean, sha256 1149be13390722df) exit 0 04:52:02-04:52:10 [wall 8.3 s, peak RSS 1.09 GiB (1138708 KiB), exit 0] lane B
+=== R9F_Case_273 (R9/R9F_Case_273.lean, sha256 ba4b5f1d016619d5) exit 0 04:52:03-04:52:11 [wall 8.2 s, peak RSS 1.09 GiB (1147276 KiB), exit 0] lane A-light
+=== R9F_Case_274 (R9/R9F_Case_274.lean, sha256 8483722f45c69706) exit 0 04:52:10-04:52:19 [wall 8.2 s, peak RSS 1.09 GiB (1138900 KiB), exit 0] lane B
+=== R9F_Case_275 (R9/R9F_Case_275.lean, sha256 8deddc8c653ff4e2) exit 0 04:52:11-04:52:20 [wall 8.3 s, peak RSS 1.09 GiB (1138896 KiB), exit 0] lane A-light
+=== R9F_Case_276 (R9/R9F_Case_276.lean, sha256 9c84b814075b5949) exit 0 04:52:19-04:52:27 [wall 8.3 s, peak RSS 1.09 GiB (1138668 KiB), exit 0] lane B
+=== R9F_Case_277 (R9/R9F_Case_277.lean, sha256 c75cd1c59c80951c) exit 0 04:52:20-04:52:28 [wall 8.0 s, peak RSS 1.10 GiB (1152052 KiB), exit 0] lane A-light
+=== R9F_Case_278 (R9/R9F_Case_278.lean, sha256 c585ebe4e9c88d3f) exit 0 04:52:27-04:52:35 [wall 8.1 s, peak RSS 1.09 GiB (1147176 KiB), exit 0] lane B
+=== R9F_Case_279 (R9/R9F_Case_279.lean, sha256 ed494371160319a4) exit 0 04:52:28-04:52:36 [wall 8.2 s, peak RSS 1.09 GiB (1139940 KiB), exit 0] lane A-light
+=== R9F_Case_280 (R9/R9F_Case_280.lean, sha256 d014a5bc5054d3a1) exit 0 04:52:35-04:52:43 [wall 8.2 s, peak RSS 1.09 GiB (1142176 KiB), exit 0] lane B
+=== R9F_Case_281 (R9/R9F_Case_281.lean, sha256 5b22ab02c0ad62b5) exit 0 04:52:36-04:52:44 [wall 8.1 s, peak RSS 1.10 GiB (1149512 KiB), exit 0] lane A-light
+=== R9F_Case_282 (R9/R9F_Case_282.lean, sha256 749352f6bc62ac6b) exit 0 04:52:43-04:52:52 [wall 8.1 s, peak RSS 1.10 GiB (1148712 KiB), exit 0] lane B
+=== R9F_Case_283 (R9/R9F_Case_283.lean, sha256 f4eb6bd11dd65be9) exit 0 04:52:44-04:52:52 [wall 8.0 s, peak RSS 1.10 GiB (1153656 KiB), exit 0] lane A-light
+=== R9F_Case_284 (R9/R9F_Case_284.lean, sha256 c9fb3a2ad77b87be) exit 0 04:52:52-04:53:00 [wall 8.0 s, peak RSS 1.10 GiB (1153508 KiB), exit 0] lane B
+=== R9F_Case_285 (R9/R9F_Case_285.lean, sha256 9f7778398eb2eaba) exit 0 04:52:52-04:53:00 [wall 7.9 s, peak RSS 1.10 GiB (1153600 KiB), exit 0] lane A-light
+=== R9F_Case_286 (R9/R9F_Case_286.lean, sha256 fedb0ddd2966618d) exit 0 04:53:00-04:53:08 [wall 8.0 s, peak RSS 1.10 GiB (1155652 KiB), exit 0] lane B
+=== R9F_Case_287 (R9/R9F_Case_287.lean, sha256 24cdb3dab4d5994c) exit 0 04:53:00-04:53:08 [wall 7.9 s, peak RSS 1.10 GiB (1153512 KiB), exit 0] lane A-light
+=== R9F_Case_288 (R9/R9F_Case_288.lean, sha256 ca40e387fac90a9f) exit 0 04:53:08-04:53:16 [wall 8.1 s, peak RSS 1.10 GiB (1152992 KiB), exit 0] lane B
+=== R9F_Case_289 (R9/R9F_Case_289.lean, sha256 56a4c2153581a9f8) exit 0 04:53:08-04:53:16 [wall 8.1 s, peak RSS 1.10 GiB (1153176 KiB), exit 0] lane A-light
+=== R9F_Case_290 (R9/R9F_Case_290.lean, sha256 b1afece9307795a3) exit 0 04:53:16-04:53:24 [wall 8.2 s, peak RSS 1.09 GiB (1142064 KiB), exit 0] lane B
+=== R9F_Case_291 (R9/R9F_Case_291.lean, sha256 6a0d558e7607a391) exit 0 04:53:16-04:53:25 [wall 8.2 s, peak RSS 1.09 GiB (1143768 KiB), exit 0] lane A-light
+=== R9F_Case_292 (R9/R9F_Case_292.lean, sha256 83daf94bfa89ab95) exit 0 04:53:24-04:53:32 [wall 8.1 s, peak RSS 1.10 GiB (1153208 KiB), exit 0] lane B
+=== R9F_Case_293 (R9/R9F_Case_293.lean, sha256 eb992826794173e0) exit 0 04:53:25-04:53:33 [wall 8.3 s, peak RSS 1.09 GiB (1139976 KiB), exit 0] lane A-light
+=== R9F_Case_294 (R9/R9F_Case_294.lean, sha256 4ea04738d642b257) exit 0 04:53:32-04:53:41 [wall 8.2 s, peak RSS 1.09 GiB (1145892 KiB), exit 0] lane B
+=== R9F_Case_295 (R9/R9F_Case_295.lean, sha256 50c74e562ea0e73a) exit 0 04:53:33-04:53:41 [wall 8.3 s, peak RSS 1.09 GiB (1142268 KiB), exit 0] lane A-light
+--- monitor 04:53:42 MemAvailable 14582 MB, load 3.20 3.43 3.21, running [B:R9F_Case_296, A-light:R9F_Case_297]
+=== R9F_Case_296 (R9/R9F_Case_296.lean, sha256 0f76500659f94245) exit 0 04:53:41-04:53:49 [wall 8.1 s, peak RSS 1.10 GiB (1155360 KiB), exit 0] lane B
+=== R9F_Case_297 (R9/R9F_Case_297.lean, sha256 ef4aa8f89d3dc420) exit 0 04:53:41-04:53:50 [wall 8.0 s, peak RSS 1.10 GiB (1157492 KiB), exit 0] lane A-light
+=== R9F_Case_298 (R9/R9F_Case_298.lean, sha256 a6538469e9c474f0) exit 0 04:53:49-04:53:57 [wall 8.0 s, peak RSS 1.10 GiB (1155420 KiB), exit 0] lane B
+=== R9F_Case_299 (R9/R9F_Case_299.lean, sha256 b5829c255f5cc289) exit 0 04:53:50-04:53:58 [wall 8.1 s, peak RSS 1.10 GiB (1150568 KiB), exit 0] lane A-light
+=== R9F_Case_300 (R9/R9F_Case_300.lean, sha256 55598db6ba3d45ca) exit 0 04:53:57-04:54:05 [wall 8.1 s, peak RSS 1.10 GiB (1150592 KiB), exit 0] lane B
+=== R9F_Case_301 (R9/R9F_Case_301.lean, sha256 11db7a4ec2baeaca) exit 0 04:53:58-04:54:06 [wall 8.1 s, peak RSS 1.09 GiB (1143580 KiB), exit 0] lane A-light
+=== R9F_Case_302 (R9/R9F_Case_302.lean, sha256 28fa209d218b32b5) exit 0 04:54:05-04:54:13 [wall 8.0 s, peak RSS 1.10 GiB (1154292 KiB), exit 0] lane B
+=== R9F_Case_303 (R9/R9F_Case_303.lean, sha256 912c8ce706932a5c) exit 0 04:54:06-04:54:14 [wall 7.9 s, peak RSS 1.10 GiB (1154264 KiB), exit 0] lane A-light
+=== R9F_Case_304 (R9/R9F_Case_304.lean, sha256 8f98ef4fbc16c4aa) exit 0 04:54:13-04:54:21 [wall 8.0 s, peak RSS 1.10 GiB (1154132 KiB), exit 0] lane B
+=== R9F_Case_305 (R9/R9F_Case_305.lean, sha256 877947b77ddfb4fe) exit 0 04:54:14-04:54:22 [wall 8.0 s, peak RSS 1.10 GiB (1156024 KiB), exit 0] lane A-light
+=== R9F_Case_306 (R9/R9F_Case_306.lean, sha256 f2386a77520d3916) exit 0 04:54:21-04:54:29 [wall 7.3 s, peak RSS 1.02 GiB (1068928 KiB), exit 0] lane B
+=== R9F_Case_307 (R9/R9F_Case_307.lean, sha256 a82447bbcfbcad41) exit 0 04:54:22-04:54:30 [wall 7.4 s, peak RSS 1.04 GiB (1087908 KiB), exit 0] lane A-light
+=== R9F_Case_308 (R9/R9F_Case_308.lean, sha256 23a8849fcafea8c8) exit 0 04:54:29-04:54:36 [wall 7.4 s, peak RSS 1.04 GiB (1092580 KiB), exit 0] lane B
+=== R9F_Case_309 (R9/R9F_Case_309.lean, sha256 81a9c09e84f1d198) exit 0 04:54:30-04:54:37 [wall 7.4 s, peak RSS 1.04 GiB (1094880 KiB), exit 0] lane A-light
+=== R9F_Case_310 (R9/R9F_Case_310.lean, sha256 c084ee8b59a81333) exit 0 04:54:36-04:54:44 [wall 7.5 s, peak RSS 1.05 GiB (1097004 KiB), exit 0] lane B
+=== R9F_Case_311 (R9/R9F_Case_311.lean, sha256 1d6451f6512ec671) exit 0 04:54:37-04:54:44 [wall 7.4 s, peak RSS 1.05 GiB (1096872 KiB), exit 0] lane A-light
+=== R9F_Case_312 (R9/R9F_Case_312.lean, sha256 4319fa15149db7af) exit 0 04:54:44-04:54:51 [wall 7.5 s, peak RSS 1.05 GiB (1099748 KiB), exit 0] lane B
+=== R9F_Case_313 (R9/R9F_Case_313.lean, sha256 69209b45e8dd0c37) exit 0 04:54:44-04:54:52 [wall 7.3 s, peak RSS 1.05 GiB (1099732 KiB), exit 0] lane A-light
+=== R9F_Case_314 (R9/R9F_Case_314.lean, sha256 5f3f466cedbc8f14) exit 0 04:54:51-04:54:59 [wall 7.5 s, peak RSS 1.05 GiB (1099676 KiB), exit 0] lane B
+=== R9F_Case_315 (R9/R9F_Case_315.lean, sha256 1355e0a2907c3ee1) exit 0 04:54:52-04:54:59 [wall 7.5 s, peak RSS 1.05 GiB (1097440 KiB), exit 0] lane A-light
+=== R9F_Case_316 (R9/R9F_Case_316.lean, sha256 5c662f57e7a461b8) exit 0 04:54:59-04:55:06 [wall 7.5 s, peak RSS 1.05 GiB (1100528 KiB), exit 0] lane B
+=== R9F_Case_317 (R9/R9F_Case_317.lean, sha256 ca41b15ba969fc6a) exit 0 04:54:59-04:55:07 [wall 7.5 s, peak RSS 1.05 GiB (1100512 KiB), exit 0] lane A-light
+=== R9F_Case_318 (R9/R9F_Case_318.lean, sha256 7f8bc0d8d7a85a79) exit 0 04:55:06-04:55:14 [wall 7.4 s, peak RSS 1.05 GiB (1102408 KiB), exit 0] lane B
+=== R9F_Case_319 (R9/R9F_Case_319.lean, sha256 9ec68a6598a9e1bd) exit 0 04:55:07-04:55:15 [wall 7.5 s, peak RSS 1.05 GiB (1102172 KiB), exit 0] lane A-light
+=== R9F_Case_320 (R9/R9F_Case_320.lean, sha256 1379cc041a431167) exit 0 04:55:14-04:55:21 [wall 7.5 s, peak RSS 1.05 GiB (1102228 KiB), exit 0] lane B
+=== R9F_Case_321 (R9/R9F_Case_321.lean, sha256 bd8452e96b2a3c50) exit 0 04:55:15-04:55:22 [wall 7.5 s, peak RSS 1.05 GiB (1102268 KiB), exit 0] lane A-light
+=== R9F_Case_322 (R9/R9F_Case_322.lean, sha256 5b0f6a0590c0c82a) exit 0 04:55:21-04:55:29 [wall 7.5 s, peak RSS 1.05 GiB (1102384 KiB), exit 0] lane B
+=== R9F_Case_323 (R9/R9F_Case_323.lean, sha256 66966866d3d1f8de) exit 0 04:55:22-04:55:30 [wall 7.5 s, peak RSS 1.05 GiB (1102180 KiB), exit 0] lane A-light
+=== R9F_Case_324 (R9/R9F_Case_324.lean, sha256 bd5245326c633154) exit 0 04:55:29-04:55:37 [wall 7.5 s, peak RSS 1.05 GiB (1102092 KiB), exit 0] lane B
+=== R9F_Case_325 (R9/R9F_Case_325.lean, sha256 48cccb71a89bc670) exit 0 04:55:30-04:55:37 [wall 7.5 s, peak RSS 1.05 GiB (1102104 KiB), exit 0] lane A-light
+=== R9F_Case_326 (R9/R9F_Case_326.lean, sha256 d2b628af7e132a99) exit 0 04:55:37-04:55:44 [wall 7.3 s, peak RSS 1.05 GiB (1101868 KiB), exit 0] lane B
+=== R9F_Case_327 (R9/R9F_Case_327.lean, sha256 d3c261ba192258ad) exit 0 04:55:37-04:55:45 [wall 7.5 s, peak RSS 1.05 GiB (1102132 KiB), exit 0] lane A-light
+=== R9F_Case_328 (R9/R9F_Case_328.lean, sha256 572ed6e34201f521) exit 0 04:55:44-04:55:52 [wall 7.7 s, peak RSS 1.06 GiB (1114424 KiB), exit 0] lane B
+=== R9F_Case_329 (R9/R9F_Case_329.lean, sha256 9318b4745bc305b1) exit 0 04:55:45-04:55:53 [wall 7.9 s, peak RSS 1.08 GiB (1135616 KiB), exit 0] lane A-light
+=== R9F_Case_330 (R9/R9F_Case_330.lean, sha256 c978863e0b4cff10) exit 0 04:55:52-04:56:00 [wall 7.9 s, peak RSS 1.09 GiB (1144384 KiB), exit 0] lane B
+=== R9F_Case_331 (R9/R9F_Case_331.lean, sha256 dcf37903eae4f63e) exit 0 04:55:53-04:56:01 [wall 7.9 s, peak RSS 1.09 GiB (1142532 KiB), exit 0] lane A-light
+=== R9F_Case_332 (R9/R9F_Case_332.lean, sha256 c2c642c4ee19de77) exit 0 04:56:00-04:56:08 [wall 7.8 s, peak RSS 1.09 GiB (1146660 KiB), exit 0] lane B
+=== R9F_Case_333 (R9/R9F_Case_333.lean, sha256 e1a453e31b31eeb0) exit 0 04:56:01-04:56:09 [wall 7.8 s, peak RSS 1.09 GiB (1144380 KiB), exit 0] lane A-light
+=== R9F_Case_334 (R9/R9F_Case_334.lean, sha256 ab1946a46752069c) exit 0 04:56:08-04:56:15 [wall 7.8 s, peak RSS 1.10 GiB (1149524 KiB), exit 0] lane B
+=== R9F_Case_335 (R9/R9F_Case_335.lean, sha256 303f77bcce0551f1) exit 0 04:56:09-04:56:17 [wall 7.9 s, peak RSS 1.10 GiB (1149660 KiB), exit 0] lane A-light
+=== R9F_Case_336 (R9/R9F_Case_336.lean, sha256 20e2d305b34d658b) exit 0 04:56:15-04:56:24 [wall 8.1 s, peak RSS 1.09 GiB (1140300 KiB), exit 0] lane B
+=== R9F_Case_337 (R9/R9F_Case_337.lean, sha256 725042802f43d571) exit 0 04:56:17-04:56:25 [wall 7.8 s, peak RSS 1.10 GiB (1149416 KiB), exit 0] lane A-light
+=== R9F_Case_338 (R9/R9F_Case_338.lean, sha256 b9ea339f17f146d7) exit 0 04:56:24-04:56:32 [wall 7.9 s, peak RSS 1.10 GiB (1150084 KiB), exit 0] lane B
+=== R9F_Case_339 (R9/R9F_Case_339.lean, sha256 84c6f9b59dc66b67) exit 0 04:56:25-04:56:33 [wall 8.0 s, peak RSS 1.10 GiB (1150200 KiB), exit 0] lane A-light
+=== R9F_Case_340 (R9/R9F_Case_340.lean, sha256 7ee76305eb50d2a9) exit 0 04:56:32-04:56:39 [wall 7.7 s, peak RSS 1.06 GiB (1114432 KiB), exit 0] lane B
+=== R9F_Case_341 (R9/R9F_Case_341.lean, sha256 aaf2d63dd0bb3ad4) exit 0 04:56:33-04:56:40 [wall 7.7 s, peak RSS 1.08 GiB (1135476 KiB), exit 0] lane A-light
+--- monitor 04:56:42 MemAvailable 13848 MB, load 3.06 3.25 3.17, running [B:R9F_Case_342, A-light:R9F_Case_343]
+=== R9F_Case_342 (R9/R9F_Case_342.lean, sha256 04312bc93e714548) exit 0 04:56:39-04:56:47 [wall 7.9 s, peak RSS 1.09 GiB (1142464 KiB), exit 0] lane B
+=== R9F_Case_343 (R9/R9F_Case_343.lean, sha256 bf24581ace0dec66) exit 0 04:56:40-04:56:48 [wall 7.7 s, peak RSS 1.09 GiB (1144468 KiB), exit 0] lane A-light
+=== R9F_Case_344 (R9/R9F_Case_344.lean, sha256 818ccbeceee60f61) exit 0 04:56:47-04:56:55 [wall 7.9 s, peak RSS 1.09 GiB (1146740 KiB), exit 0] lane B
+=== R9F_Case_345 (R9/R9F_Case_345.lean, sha256 15e28113e61908ba) exit 0 04:56:48-04:56:56 [wall 8.0 s, peak RSS 1.09 GiB (1144800 KiB), exit 0] lane A-light
+=== R9F_Case_346 (R9/R9F_Case_346.lean, sha256 dfee791c46d78578) exit 0 04:56:55-04:57:03 [wall 7.6 s, peak RSS 1.06 GiB (1114488 KiB), exit 0] lane B
+=== R9F_Case_347 (R9/R9F_Case_347.lean, sha256 977ad81580f9f428) exit 0 04:56:56-04:57:04 [wall 7.9 s, peak RSS 1.08 GiB (1135492 KiB), exit 0] lane A-light
+=== R9F_Case_348 (R9/R9F_Case_348.lean, sha256 916e1189d6a777cd) exit 0 04:57:03-04:57:11 [wall 8.0 s, peak RSS 1.09 GiB (1142092 KiB), exit 0] lane B
+=== R9F_Case_349 (R9/R9F_Case_349.lean, sha256 941af96f3505667b) exit 0 04:57:04-04:57:12 [wall 7.9 s, peak RSS 1.09 GiB (1142360 KiB), exit 0] lane A-light
+=== R9F_Case_350 (R9/R9F_Case_350.lean, sha256 ba0708cb39784a59) exit 0 04:57:11-04:57:19 [wall 7.8 s, peak RSS 1.06 GiB (1114544 KiB), exit 0] lane B
+=== R9F_Case_351 (R9/R9F_Case_351.lean, sha256 db3a4c1715a60a0b) exit 0 04:57:12-04:57:20 [wall 7.8 s, peak RSS 1.08 GiB (1135480 KiB), exit 0] lane A-light
+=== R9F_Case_352 (R9/R9F_Case_352.lean, sha256 c809d785a6905f01) exit 0 04:57:19-04:57:26 [wall 7.1 s, peak RSS 1.00 GiB (1050604 KiB), exit 0] lane B
+=== R9F_Round (R9/R9F_Round.lean, sha256 4e9fca1f3fa20d00) exit 0 04:57:26-04:57:27 [wall 0.6 s, peak RSS 0.47 GiB (490660 KiB), exit 0] lane B
+=== R9F_Case_353 (R9/R9F_Case_353.lean, sha256 3e8496ca4b225854) exit 0 04:57:20-04:57:31 [wall 11.3 s, peak RSS 1.34 GiB (1405120 KiB), exit 0] lane A-light
+=== R9F_RoundData (R9/R9F_RoundData.lean, sha256 3f3eaee52440866b) exit 0 04:57:27-04:57:39 [wall 12.1 s, peak RSS 0.85 GiB (886784 KiB), exit 0] lane B
+=== R9F_CaseList (R9/R9F_CaseList.lean, sha256 956acdf553cabf8d) exit 0 04:57:39-04:57:40 [wall 1.0 s, peak RSS 0.49 GiB (510392 KiB), exit 0] lane B
+=== R9F_RoundBase (R9/R9F_RoundBase.lean, sha256 dddb7f5991921064) exit 0 04:57:40-04:57:51 [wall 10.5 s, peak RSS 1.18 GiB (1237052 KiB), exit 0] lane B
+=== R9F_RoundRun0 (R9/R9F_RoundRun0.lean, sha256 03e46c0204a8a1a8) exit 0 04:57:51-04:57:55 [wall 3.9 s, peak RSS 0.71 GiB (749412 KiB), exit 0] lane B
+=== R9F_RoundRun1 (R9/R9F_RoundRun1.lean, sha256 abecaa78b28c580c) exit 0 04:57:55-04:57:58 [wall 2.8 s, peak RSS 0.64 GiB (668904 KiB), exit 0] lane B
+=== R9F_RoundRun2 (R9/R9F_RoundRun2.lean, sha256 356ace5209b7d787) exit 0 04:57:58-04:58:00 [wall 2.5 s, peak RSS 0.62 GiB (650228 KiB), exit 0] lane B
+=== R9F_RoundRun3 (R9/R9F_RoundRun3.lean, sha256 cfb5fa3f6007956f) exit 0 04:58:00-04:58:03 [wall 2.6 s, peak RSS 0.62 GiB (650324 KiB), exit 0] lane B
+=== R9D3Check (R9/R9D3Check.lean, sha256 4cf881aa25b0ee99) exit 0 04:58:03-04:58:03 [wall 0.4 s, peak RSS 0.46 GiB (484736 KiB), exit 0] lane B
+=== R9D3Data (R9/R9D3Data.lean, sha256 50fd5aca74b10d9d) exit 0 04:58:03-04:58:12 [wall 8.2 s, peak RSS 0.78 GiB (821472 KiB), exit 0] lane B
+=== R9D3Rows (R9/R9D3Rows.lean, sha256 b071b3caf64db4b4) exit 0 04:58:12-04:58:15 [wall 3.4 s, peak RSS 0.76 GiB (792168 KiB), exit 0] lane B
+=== R9D3Tab_0 (R9/R9D3Tab_0.lean, sha256 02bf00f803998827) exit 0 04:58:15-04:58:18 [wall 2.5 s, peak RSS 0.64 GiB (671264 KiB), exit 0] lane B
+=== R9D3Tab_1 (R9/R9D3Tab_1.lean, sha256 8062a2d4d49e97bc) exit 0 04:58:18-04:58:20 [wall 2.5 s, peak RSS 0.64 GiB (672924 KiB), exit 0] lane B
+=== R9D3Tab_2 (R9/R9D3Tab_2.lean, sha256 873bfc376f02bd6e) exit 0 04:58:20-04:58:23 [wall 2.6 s, peak RSS 0.64 GiB (672600 KiB), exit 0] lane B
+=== R9D3Tab_3 (R9/R9D3Tab_3.lean, sha256 35975aef8344c4b0) exit 0 04:58:23-04:58:26 [wall 2.5 s, peak RSS 0.64 GiB (672212 KiB), exit 0] lane B
+=== R8NYwDefs (R8N/R8NYwDefs.lean, sha256 64c646536116fd0e) exit 0 04:58:26-04:58:26 [wall 0.4 s, peak RSS 0.46 GiB (480600 KiB), exit 0] lane B
+--- monitor 04:59:42 MemAvailable 14426 MB, load 1.46 2.61 2.95, running []
+--- monitor 05:02:42 MemAvailable 14398 MB, load 1.09 1.89 2.61, running []
+--- LOCK taken 05:03:44 (requested 04:57:31, waited 373 s)
+--- LOCK released 05:03:44 after 0 s, 0 modules
+--- lane B paused for R9F_CasesOK (EXCL) at 05:03:44
+--- LOCK taken 05:03:44 (requested 05:03:44, waited 0 s)
+=== R9F_CasesOK (R9/R9F_CasesOK.lean, sha256 682ecefca1f68ab7) exit 0 05:03:44-05:04:14 [wall 29.7 s, peak RSS 8.71 GiB (9137320 KiB), exit 0] lane A
+--- LOCK released 05:04:14 after 30 s, 1 modules
+--- lane B resumed at 05:04:14
+--- LOCK taken 05:04:56 (requested 05:04:14, waited 42 s)
+=== R9F_RoundSoundA (R9/R9F_RoundSoundA.lean, sha256 b1c294cb030c0ae3) exit 0 05:04:56-05:05:03 [wall 7.1 s, peak RSS 6.45 GiB (6760016 KiB), exit 0] lane A
+=== R9F_RoundSoundB (R9/R9F_RoundSoundB.lean, sha256 9bd700c3ae8a3760) exit 0 05:05:03-05:05:09 [wall 6.4 s, peak RSS 6.42 GiB (6730508 KiB), exit 0] lane A
+=== R9F_RoundSoundC (R9/R9F_RoundSoundC.lean, sha256 0dd2ca7a8a0c59d3) exit 0 05:05:09-05:05:23 [wall 13.7 s, peak RSS 6.46 GiB (6770192 KiB), exit 0] lane A
+=== R9F_RoundSound (R9/R9F_RoundSound.lean, sha256 5af8f21109f2d032) exit 0 05:05:23-05:05:30 [wall 7.4 s, peak RSS 6.42 GiB (6733380 KiB), exit 0] lane A
+=== R9F_RoundLedger (R9/R9F_RoundLedger.lean, sha256 6fd02831d415a779) exit 0 05:05:30-05:05:35 [wall 4.5 s, peak RSS 6.39 GiB (6701008 KiB), exit 0] lane A
+=== R9F_CoverL9 (R9/R9F_CoverL9.lean, sha256 0b739e86054c4c31) exit 0 05:05:35-05:05:39 [wall 4.5 s, peak RSS 6.39 GiB (6701780 KiB), exit 0] lane A
+--- monitor 05:05:42 MemAvailable 14376 MB, load 2.31 2.05 2.53, running [A:R9D3CheckSound]
+=== R9D3CheckSound (R9/R9D3CheckSound.lean, sha256 a3708924e0a7d873) exit 0 05:05:39-05:06:10 [wall 30.6 s, peak RSS 6.52 GiB (6836792 KiB), exit 0] lane A
+=== R9D3Progs (R9/R9D3Progs.lean, sha256 12c43a80cd95c2ff) exit 0 05:06:10-05:06:15 [wall 4.5 s, peak RSS 6.41 GiB (6717412 KiB), exit 0] lane A
+--- LOCK released 05:06:15 after 79 s, 8 modules
+--- LOCK taken 05:07:16 (requested 05:06:15, waited 62 s)
+=== R9E1Ledger (R9/R9E1Ledger.lean, sha256 b63cdda4526bf70c) exit 0 05:07:16-05:07:21 [wall 4.5 s, peak RSS 6.41 GiB (6718516 KiB), exit 0] lane A
+=== R9M3H (R9/R9M3H.lean, sha256 25a84f8f0746283c) exit 0 05:07:21-05:07:25 [wall 4.5 s, peak RSS 6.40 GiB (6715080 KiB), exit 0] lane A
+=== R8NYw (R8N/R8NYw.lean, sha256 125ff70bf71ffc6f) exit 0 05:07:25-05:07:41 [wall 15.7 s, peak RSS 6.54 GiB (6855496 KiB), exit 0] lane A
+--- LOCK released 05:07:41 after 25 s, 3 modules
+--- lane B paused for R9B2SplitA (EXCL) at 05:07:41
+--- LOCK taken 05:08:23 (requested 05:07:41, waited 42 s)
+--- monitor 05:08:42 MemAvailable 13686 MB, load 3.47 2.52 2.61, running [A:R9B2SplitA]
+=== R9B2SplitA (R9/R9B2SplitA.lean, sha256 2d1277becae384dc) exit 0 05:08:23-05:08:56 [wall 33.5 s, peak RSS 8.07 GiB (8457824 KiB), exit 0] lane A
+--- LOCK released 05:08:56 after 34 s, 1 modules
+--- lane B resumed at 05:08:56
+--- LOCK taken 05:10:06 (requested 05:08:56, waited 69 s)
+=== R9B4Line1 (R9/R9B4Line1.lean, sha256 4c54685276377246) exit 0 05:10:06-05:10:18 [wall 12.3 s, peak RSS 6.49 GiB (6806820 KiB), exit 0] lane A
+=== R9B2Split (R9/R9B2Split.lean, sha256 e24e6e8e919eb8fe) exit 0 05:10:18-05:10:29 [wall 11.2 s, peak RSS 6.49 GiB (6801468 KiB), exit 0] lane A
+=== R9B4Line (R9/R9B4Line.lean, sha256 a6c417e9a0243e3c) exit 0 05:10:29-05:10:37 [wall 7.9 s, peak RSS 6.46 GiB (6776784 KiB), exit 0] lane A
+=== R9M3H2 (R9/R9M3H2.lean, sha256 2cf783c55083b4f7) exit 0 05:10:37-05:10:42 [wall 4.5 s, peak RSS 6.44 GiB (6749580 KiB), exit 0] lane A
+=== R9C6Phase (R9/R9C6Phase.lean, sha256 adbbf30888406fdb) exit 0 05:10:42-05:10:54 [wall 12.4 s, peak RSS 6.53 GiB (6847580 KiB), exit 0] lane A
+=== R9M3 (R9/R9M3.lean, sha256 e201767de8f2abbc) exit 0 05:10:54-05:10:59 [wall 4.5 s, peak RSS 6.45 GiB (6763392 KiB), exit 0] lane A
+=== F12S.Remaining15 (F12S/Remaining15.lean, sha256 1a7351e285b1d9f0) exit 0 05:10:59-05:11:04 [wall 5.0 s, peak RSS 6.62 GiB (6938868 KiB), exit 0] lane A
+=== R9CheckM3 (R9/R9CheckM3.lean, sha256 657ab17feff3b074) exit 0 05:11:04-05:11:08 [wall 4.5 s, peak RSS 6.51 GiB (6821024 KiB), exit 0] lane A
+--- LOCK released 05:11:08 after 63 s, 8 modules
+--- monitor 05:11:42 MemAvailable 14304 MB, load 2.49 2.63 2.64, running []
+--- LOCK taken 05:11:56 (requested 05:11:08, waited 48 s)
+=== R9CheckFrozen (R9/R9CheckFrozen.lean, sha256 038fccc27b6ae809) exit 0 05:11:56-05:12:02 [wall 5.6 s, peak RSS 6.46 GiB (6776120 KiB), exit 0] lane A
+=== R9CheckAllA (R9/R9CheckAllA.lean, sha256 9f11908c3681e4c1) exit 0 05:12:02-05:12:06 [wall 4.5 s, peak RSS 6.45 GiB (6758408 KiB), exit 0] lane A
+=== R9CheckL11 (R9/R9CheckL11.lean, sha256 18656ea8310b1fd4) exit 0 05:12:06-05:12:11 [wall 4.4 s, peak RSS 6.40 GiB (6713464 KiB), exit 0] lane A
+=== CheckAll (CheckAll.lean, sha256 44ea4322d2f90fba) exit 0 05:12:11-05:12:16 [wall 4.8 s, peak RSS 6.61 GiB (6930212 KiB), exit 0] lane A
+--- LOCK released 05:12:16 after 19 s, 4 modules
+files compiled: 905 of 905 (at most 2 Lean compiles at once)
+--- axioms CheckAll: 144 lines (expected 144): 138 exactly the three, 3 a proper subset, 3 no axioms, 0 other -> OK
+    'F12S.R6.rows69_survData' depends on axioms: [propext]
+    'F12S.R7.h9_rs9' depends on axioms: [propext]
+    'F12S.R7.LC9.cover63_rows69' does not depend on any axioms
+    'F12S.R7.pp9_eq' does not depend on any axioms
+    'F12S.R7.cls9_eq' does not depend on any axioms
+    'F12S.R9.l6_cover' depends on axioms: [propext, Quot.sound]
+--- axioms R6Link: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R6CheckM3: 24 lines (expected 24): 23 exactly the three, 1 a proper subset, 0 no axioms, 0 other -> OK
+    'F12S.R6.rows69_survData' depends on axioms: [propext]
+--- axioms F12S.Remaining12M3: 1 lines (expected 1): 1 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R7Link: 4 lines (expected 4): 4 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining13: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R7CheckAll: 48 lines (expected 48): 24 exactly the three, 21 a proper subset, 3 no axioms, 0 other -> OK
+    'F12S.R7.h9_rs9' depends on axioms: [propext]
+    'F12S.R7.LC9.cover63_rows69' does not depend on any axioms
+    'F12S.R7.pp9_eq' does not depend on any axioms
+    'F12S.R7.cls9_eq' does not depend on any axioms
+    'F12S.R7.C9.row9_1_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_1_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_1_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_1_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_n6' depends on axioms: [propext]
+--- axioms R8SCheckM3: 1 lines (expected 1): 1 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R8SLink: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining14: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R8SCheckAll: 60 lines (expected 60): 28 exactly the three, 7 a proper subset, 25 no axioms, 0 other -> OK
+    'F12S.R8.S.C55.row55_0_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_0_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_0_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_1_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_1_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_1_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_2_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_2_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_2_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_3_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_3_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_3_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_4_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_4_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_4_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_5_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_5_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_5_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_6_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_6_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_6_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.sq55_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_13_25_13_500_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_14_25_3_100_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_1_2_9_100_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_1_4_13_200_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_39_50_3_125_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_3_100_1_50_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_3_50_3_125_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_43_100_1_20_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_92_125_3_125_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_9_20_7_50_ok' does not depend on any axioms
+--- axioms F12S.Remaining15: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R9CheckM3: 1 lines (expected 1): 1 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R9CheckAllA: 35 lines (expected 35): 34 exactly the three, 1 a proper subset, 0 no axioms, 0 other -> OK
+    'F12S.R9.l6_cover' depends on axioms: [propext, Quot.sound]
+--- axioms R9CheckL11: 4 lines (expected 4): 4 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+build-all.sh end 2026-12-24T05:12:16Z status 0

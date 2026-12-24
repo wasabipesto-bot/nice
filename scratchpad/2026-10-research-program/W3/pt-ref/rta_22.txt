@@ -1,0 +1,38 @@
+== rt_22.txt: b = 22, q = 11, nodes of depth 1..11 with all their children (T_1..T_12 exact)
+T_k: 18 302 4171 45337 375321 2253272 9218785 23473281 32018948 17471236 1588161 0
+1. product bound T_k <= T_1 P_k for k = 1..12: ratios 1.00000 0.83889 0.64367 0.43728 0.25857 0.12936 0.05293 0.01685 0.00383 0.00052 0.00002 0/0
+   levels T_{i+1} <= (b-2i) T_i, i = 1..10: all hold
+2. (1.1) class structure of the children: 495 cells
+3. Lemma 2 per unit residue and depth: 99 cells
+4. Lemma P: 594 cells, largest N 2^m'/(P_i rho(i)) = 0.955622;  Lemma P': 90 cells, largest N 2^m'/P_i = 1.000000
+   (cells outside the hypothesis of P': 504, of which 0 exceed 2^-m' P_i: the hypothesis is not idle)
+5. Theorem C: 16 classes (i, m) with m <= (i-3)/2; per residue 144 cells
+6. Lemma A (every group, depth >= 5): 63 cells (depth, residue), violations per depth (letters, formula, digit pairs): 4:(0, 2190, 2658) 5:(0, 0, 0) 6:(0, 0, 0) 7:(0, 0, 0) 8:(0, 0, 0) 9:(0, 0, 0) 10:(0, 0, 0) 11:(0, 0, 0)
+   Lemma S: sum_u L >= 8i and (a): 63 cells; (b): 21 cells (groups with sum = 8i there: 0); (c): 56 cells
+   excluded cells (d = 1 or d | 2i or d | 2i-2): 42, of which 25 contain a group with sum_u L = 8i
+7. Lemma U: n1 = 4 residues, N_2 = 15 15 15 15 (<= 18); N_k <= P_k (1 - 1/(q-1)): 40 cells
+   (the other unit residues: N_2 = 19 19 19 20 19; b - 2 = 20)
+   k = 6: T_k = 2253272, right side of (4.1) = 19273943.1 (T_1 P_k = 17418240); Excess - Savings - n1/(q-1) = 1.9177
+   k = 7: T_k = 9218785, right side of (4.1) = 205748230.0 (T_1 P_k = 174182400); Excess - Savings - n1/(q-1) = 3.2620
+   k = 8: T_k = 23473281, right side of (4.1) = 1648715282.9 (T_1 P_k = 1393459200); Excess - Savings - n1/(q-1) = 3.2973
+   k = 9: T_k = 32018948, right side of (4.1) = 9991113754.8 (T_1 P_k = 8360755200); Excess - Savings - n1/(q-1) = 3.5100
+   k = 10: T_k = 17471236, right side of (4.1) = 39993308504.5 (T_1 P_k = 33443020800); Excess - Savings - n1/(q-1) = 3.5256
+   k = 11: T_k = 1588161, right side of (4.1) = 86445983867.8 (T_1 P_k = 66886041600); Excess - Savings - n1/(q-1) = 5.2639
+8. accounting (4.1) and its pieces (class 1 per residue; classes 2..M; classes > M per residue): 123 inequalities
+9. Theorem 2's lower bound, the factors of depths 1-4 (per residue with d >= 2): 32 cells
+10. per node, all depths 1..11:
+    even nodes                                   41144617  (count)
+    Lemma 3' (t, t+q same digits)                       0  (violations)
+    parities of new digits                              0  (violations)
+    Lemma P (a)                                         0  (violations)
+    in range of Claim 1 (diagonal)                  33632  (count)
+    Claim 1                                             0  (violations)
+    exceptional type                                  267  (count)
+    exceptional with ch = 2 f1                         32  (count)
+    diagonal, d >= 2, outside the range          18075918  (count)
+    of these exceeding 2(f-1)                     1646900  (count)
+    (1.1) per node                                      0  (violations)
+    halves per node                                     0  (violations)
+    Lemma 2 per unit node                               0  (violations)
+    low digits (strict)                                 0  (violations)
+RESULT rt_22.txt: 0 failures

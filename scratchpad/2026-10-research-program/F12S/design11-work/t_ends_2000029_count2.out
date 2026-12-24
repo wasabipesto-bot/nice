@@ -1,0 +1,5 @@
+P = 2000029, v0 = 2: 3 cube digits y, 8 square digits ys
+P = 2000029, v0 = -2: 3 cube digits y, 8 square digits ys
+  cube labels of 6 digits computed and spot-checked against the definitions, 9 s
+  576 windows pairs checked (48 of 48 pairs (v0, y, ys) x 2 cube ends x 2 square ends x 3 lengths (Ec, Es) = [(1198818, 2001229), (1400021, 1800026), (1600024, 1600024)]); fewest common labels: (45006, -2, 285369, 5714719, 'high', 'high', 1198818, 2001229); elapsed 188 s
+t_ends count: every tested window pair has a common label (count_hit holds on them)

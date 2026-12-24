@@ -1,0 +1,66 @@
+== rt_10.txt: b = 10, q = 5, nodes of depth 1..5 with all their children (T_1..T_6 exact)
+T_k: 6 36 126 147 22 0
+1. product bound T_k <= T_1 P_k for k = 1..6: ratios 1.00000 0.75000 0.43750 0.12760 0.00955 0/0
+   levels T_{i+1} <= (b-2i) T_i, i = 1..4: all hold
+2. (1.1) class structure of the children: 30 cells
+3. Lemma 2 per unit residue and depth: 15 cells
+4. Lemma P: 29 cells, largest N 2^m'/(P_i rho(i)) = 0.905415;  Lemma P': 12 cells, largest N 2^m'/P_i = 1.000000
+   (cells outside the hypothesis of P': 17, of which 0 exceed 2^-m' P_i: the hypothesis is not idle)
+5. Theorem C: 1 classes (i, m) with m <= (i-3)/2; per residue 1 cells
+6. Lemma A (every group, depth >= 5): 1 cells (depth, residue), violations per depth (letters, formula, digit pairs): 4:(0, 1, 7) 5:(0, 0, 0)
+   Lemma S: sum_u L >= 8i and (a): 1 cells; (b): 0 cells (groups with sum = 8i there: 0); (c): 0 cells
+   excluded cells (d = 1 or d | 2i or d | 2i-2): 1, of which 1 contain a group with sum_u L = 8i
+7. Lemma U: n1 = 0 residues, N_2 =  (<= 6); N_k <= P_k (1 - 1/(q-1)): 0 cells
+   (the other unit residues: N_2 = 7 7 8; b - 2 = 8)
+8. accounting (4.1) and its pieces (class 1 per residue; classes 2..M; classes > M per residue): 0 inequalities
+9. Theorem 2's lower bound, the factors of depths 1-4 (per residue with d >= 2): 8 cells
+10. per node, all depths 1..5:
+    even nodes                                        141  (count)
+    Lemma 3' (t, t+q same digits)                       0  (violations)
+    parities of new digits                              0  (violations)
+    Lemma P (a)                                         0  (violations)
+    in range of Claim 1 (diagonal)                      5  (count)
+    Claim 1                                             0  (violations)
+    exceptional type                                    3  (count)
+    exceptional with ch = 2 f1                          1  (count)
+    diagonal, d >= 2, outside the range                34  (count)
+    of these exceeding 2(f-1)                           0  (count)
+    (1.1) per node                                      0  (violations)
+    halves per node                                     0  (violations)
+    Lemma 2 per unit node                               0  (violations)
+    low digits (strict)                                 0  (violations)
+RESULT rt_10.txt: 0 failures
+== rt_14.txt: b = 14, q = 7, nodes of depth 1..7 with all their children (T_1..T_8 exact)
+T_k: 10 97 628 2546 5412 4738 675 0
+1. product bound T_k <= T_1 P_k for k = 1..8: ratios 1.00000 0.80833 0.52333 0.26521 0.09396 0.02056 0.00146 0/0
+   levels T_{i+1} <= (b-2i) T_i, i = 1..6: all hold
+2. (1.1) class structure of the children: 105 cells
+3. Lemma 2 per unit residue and depth: 35 cells
+4. Lemma P: 132 cells, largest N 2^m'/(P_i rho(i)) = 1.000000;  Lemma P': 19 cells, largest N 2^m'/P_i = 1.000000
+   (cells outside the hypothesis of P': 113, of which 2 exceed 2^-m' P_i: the hypothesis is not idle)
+5. Theorem C: 4 classes (i, m) with m <= (i-3)/2; per residue 18 cells
+6. Lemma A (every group, depth >= 5): 15 cells (depth, residue), violations per depth (letters, formula, digit pairs): 4:(0, 125, 171) 5:(0, 0, 0) 6:(0, 0, 0) 7:(0, 0, 0)
+   Lemma S: sum_u L >= 8i and (a): 15 cells; (b): 3 cells (groups with sum = 8i there: 0); (c): 12 cells
+   excluded cells (d = 1 or d | 2i or d | 2i-2): 12, of which 8 contain a group with sum_u L = 8i
+7. Lemma U: n1 = 2 residues, N_2 = 8 7 (<= 10); N_k <= P_k (1 - 1/(q-1)): 12 cells
+   (the other unit residues: N_2 = 12 11 11; b - 2 = 12)
+   k = 6: T_k = 4738, right side of (4.1) = 323840.2 (T_1 P_k = 230400); Excess - Savings - n1/(q-1) = 4.0556
+   k = 7: T_k = 675, right side of (4.1) = 791521.0 (T_1 P_k = 460800); Excess - Savings - n1/(q-1) = 7.1771
+8. accounting (4.1) and its pieces (class 1 per residue; classes 2..M; classes > M per residue): 23 inequalities
+9. Theorem 2's lower bound, the factors of depths 1-4 (per residue with d >= 2): 16 cells
+10. per node, all depths 1..7:
+    even nodes                                       6987  (count)
+    Lemma 3' (t, t+q same digits)                       0  (violations)
+    parities of new digits                              0  (violations)
+    Lemma P (a)                                         0  (violations)
+    in range of Claim 1 (diagonal)                     23  (count)
+    Claim 1                                             0  (violations)
+    exceptional type                                    2  (count)
+    exceptional with ch = 2 f1                          0  (count)
+    diagonal, d >= 2, outside the range              2485  (count)
+    of these exceeding 2(f-1)                         388  (count)
+    (1.1) per node                                      0  (violations)
+    halves per node                                     0  (violations)
+    Lemma 2 per unit node                               0  (violations)
+    low digits (strict)                                 0  (violations)
+RESULT rt_14.txt: 0 failures
