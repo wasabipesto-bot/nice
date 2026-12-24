@@ -1,0 +1,186 @@
+b=12 factors={2: 2, 3: 1} L=3 s=1 e=1
+  PropF P=4 Q=3: Fx empty
+  PropF P=3 Q=4 Mx=108 My=4 |Fx|=1 |Fy|=3 (every pair, 3): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 1, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 1, 3), (3, 3, 0)) Mx=54 My=8 |Fx|=2 |Fy|=2 (every pair, 4): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 2, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 4, 1), (3, 1, 1)) Mx=48 My=6 |Fx|=2 |Fy|=2 (every pair, 4): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 4, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=2 lowered) Mx=27 My=8 |Fx|=5 |Fy|=2 (every pair, 10): LemmaS cube fails 6, window!=win(y) 6, pinned passes 0, window clause hits 3, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=2 lowered) Mx=54 My=4 |Fx|=2 |Fy|=3 (every pair, 6): LemmaS cube fails 1, window!=win(y) 1, pinned passes 0, window clause hits 2, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=3 lowered) Mx=18 My=8 |Fx|=7 |Fy|=2 (every pair, 14): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 7, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=4 Q=3: classes 4 (P^s = 4), violations 0
+  twins P=3 Q=4: classes 3 (P^s = 3), violations 0
+b=18 factors={2: 1, 3: 2} L=4 s=2 e=0
+  PropF P=2 Q=9 Mx=144 My=81 |Fx|=2 |Fy|=4 (every pair, 8): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 3, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  PropF P=9 Q=2: Fx empty
+  general ((2, 2, 1), (3, 2, 3)) Mx=36 My=54 |Fx|=8 |Fy|=6 (every pair, 48): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 30, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 4, 0), (3, 0, 4)) Mx=16 My=81 |Fx|=19 |Fy|=4 (every pair, 76): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 31, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 3, 1), (3, 2, 3)) Mx=72 My=54 |Fx|=4 |Fy|=6 (every pair, 24): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 14, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 4, 0), (3, 1, 4)) Mx=48 My=81 |Fx|=6 |Fy|=4 (every pair, 24): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 9, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=2 lowered) Mx=18 My=54 |Fx|=17 |Fy|=6 (every pair, 102): LemmaS cube fails 27, window!=win(y) 27, pinned passes 0, window clause hits 62, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=2 lowered) Mx=36 My=27 |Fx|=8 |Fy|=12 (every pair, 96): LemmaS cube fails 36, window!=win(y) 36, pinned passes 0, window clause hits 53, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=3 lowered) Mx=12 My=54 |Fx|=25 |Fy|=6 (every pair, 150): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 93, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=3 lowered) Mx=36 My=18 |Fx|=8 |Fy|=18 (every pair, 144): LemmaS cube fails 72, window!=win(y) 72, pinned passes 0, window clause hits 74, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=2 Q=9: classes 4 (P^s = 4), violations 0
+  twins P=9 Q=2: classes 81 (P^s = 81), violations 0
+b=20 factors={2: 2, 5: 1} L=4 s=2 e=0
+  PropF P=4 Q=5: Fx empty
+  PropF P=5 Q=4: Fx empty
+  general ((2, 6, 1), (5, 0, 2)) Mx=64 My=50 |Fx|=6 |Fy|=8 (every pair, 48): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 27, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 0, 4), (5, 2, 1)) Mx=25 My=80 |Fx|=15 |Fy|=5 (every pair, 75): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 44, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 1, 4), (5, 2, 1)) Mx=50 My=80 |Fx|=7 |Fy|=5 (every pair, 35): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 22, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 4, 2), (5, 0, 2)) Mx=16 My=100 |Fx|=23 |Fy|=4 (every pair, 92): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 56, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=2 lowered) Mx=32 My=50 |Fx|=12 |Fy|=8 (every pair, 96): LemmaS cube fails 24, window!=win(y) 24, pinned passes 0, window clause hits 53, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=2 lowered) Mx=64 My=25 |Fx|=6 |Fy|=16 (every pair, 96): LemmaS cube fails 40, window!=win(y) 40, pinned passes 0, window clause hits 48, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=5 lowered) Mx=64 My=10 |Fx|=6 |Fy|=40 (every pair, 240): LemmaS cube fails 192, window!=win(y) 192, pinned passes 0, window clause hits 92, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=4 Q=5: classes 16 (P^s = 16), violations 0
+  twins P=5 Q=4: classes 25 (P^s = 25), violations 0
+b=24 factors={2: 3, 3: 1} L=5 s=2 e=1
+  PropF P=8 Q=3: Fx empty
+  PropF P=3 Q=8 Mx=1944 My=64 |Fx|=7 |Fy|=9 (every pair, 63): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 39, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 9, 3), (3, 1, 2)) Mx=1536 My=72 |Fx|=8 |Fy|=8 (every pair, 64): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 64, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 3, 6), (3, 5, 0)) Mx=1944 My=64 |Fx|=7 |Fy|=9 (every pair, 63): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 39, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 5, 5), (3, 3, 1)) Mx=864 My=96 |Fx|=15 |Fy|=6 (every pair, 90): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 90, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 6, 5), (3, 3, 1)) Mx=1728 My=96 |Fx|=7 |Fy|=6 (every pair, 42): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 42, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=2 lowered) Mx=768 My=72 |Fx|=17 |Fy|=8 (every pair, 136): LemmaS cube fails 36, window!=win(y) 36, pinned passes 0, window clause hits 121, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=2 lowered) Mx=1536 My=36 |Fx|=8 |Fy|=16 (every pair, 128): LemmaS cube fails 48, window!=win(y) 48, pinned passes 0, window clause hits 120, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=3 lowered) Mx=512 My=72 |Fx|=25 |Fy|=8 (every pair, 200): LemmaS cube fails 136, window!=win(y) 136, pinned passes 0, window clause hits 143, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=3 lowered) Mx=1536 My=24 |Fx|=8 |Fy|=24 (every pair, 192): LemmaS cube fails 96, window!=win(y) 96, pinned passes 0, window clause hits 155, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=8 Q=3: classes 64 (P^s = 64), violations 0
+  twins P=3 Q=8: classes 9 (P^s = 9), violations 0
+b=30 factors={2: 1, 3: 1, 5: 1} L=6 s=3 e=0
+  PropF P=2 Q=15 Mx=960 My=3375 |Fx|=28 |Fy|=8 (every pair, 224): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 152, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  PropF P=3 Q=10 Mx=7290 My=1000 |Fx|=3 |Fy|=27 (every pair, 81): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 52, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  PropF P=6 Q=5: Fx empty
+  PropF P=5 Q=6: Fx empty
+  PropF P=10 Q=3: Fx empty
+  PropF P=15 Q=2: Fx empty
+  general ((2, 2, 2), (3, 2, 2), (5, 2, 2)) Mx=900 My=900 |Fx|=29 |Fy|=30 (every pair, 870): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 485, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 0, 3), (3, 6, 0), (5, 0, 3)) Mx=729 My=1000 |Fx|=36 |Fy|=27 (every pair, 972): LemmaS cube fails 0, window!=win(y) 0, pinned passes 1, window clause hits 628, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 4
+  general ((2, 0, 3), (3, 0, 3), (5, 4, 1)) Mx=625 My=1080 |Fx|=42 |Fy|=25 (every pair, 1050): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 663, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 6, 0), (3, 2, 2), (5, 0, 3)) Mx=576 My=1125 |Fx|=45 |Fy|=24 (every pair, 1080): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 690, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=2 lowered) Mx=450 My=900 |Fx|=58 |Fy|=30 (every pair, 1740): LemmaS cube fails 435, window!=win(y) 435, pinned passes 0, window clause hits 906, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=2 lowered) Mx=900 My=450 |Fx|=29 |Fy|=60 (every pair, 1740): LemmaS cube fails 660, window!=win(y) 660, pinned passes 0, window clause hits 954, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=3 lowered) Mx=300 My=900 |Fx|=87 |Fy|=30 (every pair, 2610): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 1487, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=3 lowered) Mx=900 My=300 |Fx|=29 |Fy|=90 (every pair, 2610): LemmaS cube fails 1200, window!=win(y) 1200, pinned passes 0, window clause hits 1541, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=5 lowered) Mx=180 My=900 |Fx|=145 |Fy|=30 (every pair, 4350): LemmaS cube fails 2784, window!=win(y) 2784, pinned passes 0, window clause hits 2096, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=5 lowered) Mx=900 My=180 |Fx|=29 |Fy|=150 (every pair, 4350): LemmaS cube fails 3360, window!=win(y) 3360, pinned passes 0, window clause hits 2050, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=2 Q=15: classes 8 (P^s = 8), violations 0
+  twins P=3 Q=10: classes 27 (P^s = 27), violations 0
+  twins P=6 Q=5: classes 216 (P^s = 216), violations 0
+  twins P=5 Q=6: classes 125 (P^s = 125), violations 0
+  twins P=10 Q=3: classes 1000 (P^s = 1000), violations 0
+  twins P=15 Q=2: classes 3375 (P^s = 3375), violations 0
+b=33 factors={3: 1, 11: 1} L=7 s=3 e=1
+  PropF P=3 Q=11 Mx=264627 My=1331 |Fx|=4 |Fy|=27 (every pair, 108): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 78, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  PropF P=11 Q=3: Fx empty
+  general ((3, 3, 2), (11, 3, 2)) Mx=35937 My=1089 |Fx|=32 |Fy|=33 (every pair, 1056): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 1056, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((3, 7, 0), (11, 1, 3)) Mx=24057 My=1331 |Fx|=48 |Fy|=27 (every pair, 1296): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 846, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((3, 1, 3), (11, 3, 2)) Mx=3993 My=3267 |Fx|=288 |Fy|=11 (every pair, 3168): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 3168, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((3, 2, 3), (11, 3, 2)) Mx=11979 My=3267 |Fx|=96 |Fy|=11 (every pair, 1056): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 1056, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=3 lowered) Mx=11979 My=1089 |Fx|=96 |Fy|=33 (every pair, 3168): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 3168, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=3 lowered) Mx=35937 My=363 |Fx|=32 |Fy|=99 (every pair, 3168): LemmaS cube fails 1452, window!=win(y) 1452, pinned passes 0, window clause hits 2887, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=11 lowered) Mx=3267 My=1089 |Fx|=352 |Fy|=33 (every pair, 11616): LemmaS cube fails 9600, window!=win(y) 9600, pinned passes 0, window clause hits 8263, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=11 lowered) Mx=35937 My=99 |Fx|=32 |Fy|=363 (every pair, 11616): LemmaS cube fails 10560, window!=win(y) 10560, pinned passes 0, window clause hits 6587, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=3 Q=11: classes 27 (P^s = 27), violations 0
+  twins P=11 Q=3: classes 1331 (P^s = 1331), violations 0
+b=34 factors={2: 1, 17: 1} L=7 s=3 e=1
+  PropF P=2 Q=17 Mx=36992 My=4913 |Fx|=35 |Fy|=8 (every pair, 280): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 228, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  PropF P=17 Q=2: Fx empty
+  general ((2, 3, 2), (17, 3, 2)) Mx=39304 My=1156 |Fx|=33 |Fy|=34 (every pair, 1122): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 1122, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 1, 3), (17, 3, 2)) Mx=9826 My=2312 |Fx|=132 |Fy|=17 (every pair, 2244): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 2244, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 2, 3), (17, 3, 2)) Mx=19652 My=2312 |Fx|=66 |Fy|=17 (every pair, 1122): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 1122, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 4, 2), (17, 3, 2)) Mx=78608 My=1156 |Fx|=16 |Fy|=34 (every pair, 544): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 544, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=2 lowered) Mx=19652 My=1156 |Fx|=66 |Fy|=34 (every pair, 2244): LemmaS cube fails 561, window!=win(y) 561, pinned passes 0, window clause hits 2081, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=2 lowered) Mx=39304 My=578 |Fx|=33 |Fy|=68 (every pair, 2244): LemmaS cube fails 850, window!=win(y) 850, pinned passes 0, window clause hits 2004, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=17 lowered) Mx=2312 My=1156 |Fx|=561 |Fy|=34 (every pair, 19074): LemmaS cube fails 16896, window!=win(y) 16896, pinned passes 0, window clause hits 13219, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=17 lowered) Mx=39304 My=68 |Fx|=33 |Fy|=578 (every pair, 19074): LemmaS cube fails 17952, window!=win(y) 17952, pinned passes 0, window clause hits 9677, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=2 Q=17: classes 8 (P^s = 8), violations 0
+  twins P=17 Q=2: classes 4913 (P^s = 4913), violations 0
+b=38 factors={2: 1, 19: 1} L=8 s=4 e=0
+  PropF P=2 Q=19 Mx=92416 My=6859 |Fx|=22 |Fy|=304 (every pair, 6688): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 5154, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  PropF P=19 Q=2: Fx empty
+  general ((2, 6, 1), (19, 2, 3)) Mx=23104 My=13718 |Fx|=88 |Fy|=152 (every pair, 13376): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 10688, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 4, 2), (19, 2, 3)) Mx=5776 My=27436 |Fx|=351 |Fy|=76 (every pair, 26676): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 22254, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 5, 2), (19, 2, 3)) Mx=11552 My=27436 |Fx|=176 |Fy|=76 (every pair, 13376): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 11152, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 7, 1), (19, 2, 3)) Mx=46208 My=13718 |Fx|=44 |Fy|=152 (every pair, 6688): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 5362, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=2 lowered) Mx=11552 My=13718 |Fx|=176 |Fy|=152 (every pair, 26752): LemmaS cube fails 6688, window!=win(y) 6688, pinned passes 0, window clause hits 21094, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=2 lowered) Mx=23104 My=6859 |Fx|=88 |Fy|=304 (every pair, 26752): LemmaS cube fails 10032, window!=win(y) 10032, pinned passes 0, window clause hits 21015, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=19 lowered) Mx=1216 My=13718 |Fx|=1669 |Fy|=152 (60000 random pairs, 60000): LemmaS cube fails 53776, window!=win(y) 53776, pinned passes 0, window clause hits 44034, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=19 lowered) Mx=23104 My=722 |Fx|=88 |Fy|=2888 (60000 random pairs, 60000): LemmaS cube fails 56747, window!=win(y) 56747, pinned passes 0, window clause hits 36803, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=2 Q=19: classes 16 (P^s = 16), violations 0
+  twins P=19 Q=2: classes 130321 (P^s = 130321), violations 0
+b=40 factors={2: 3, 5: 1} L=8 s=4 e=0
+  PropF P=8 Q=5: Fx empty
+  PropF P=5 Q=8: Fx empty
+  general ((2, 14, 5), (5, 0, 4)) Mx=16384 My=20000 |Fx|=153 |Fy|=128 (every pair, 19584): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 13454, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 0, 12), (5, 6, 1)) Mx=15625 My=20480 |Fx|=159 |Fy|=125 (every pair, 19875): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 14726, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 4, 10), (5, 4, 2)) Mx=10000 My=25600 |Fx|=249 |Fy|=100 (every pair, 24900): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 17962, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 5, 10), (5, 4, 2)) Mx=20000 My=25600 |Fx|=124 |Fy|=100 (every pair, 12400): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 8929, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=2 lowered) Mx=8192 My=20000 |Fx|=305 |Fy|=128 (every pair, 39040): LemmaS cube fails 9728, window!=win(y) 9728, pinned passes 0, window clause hits 25809, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=2 lowered) Mx=16384 My=10000 |Fx|=153 |Fy|=256 (every pair, 39168): LemmaS cube fails 14592, window!=win(y) 14592, pinned passes 0, window clause hits 26309, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=5 lowered) Mx=16384 My=4000 |Fx|=153 |Fy|=640 (60000 random pairs, 60000): LemmaS cube fails 46129, window!=win(y) 46129, pinned passes 0, window clause hits 36480, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=8 Q=5: classes 4096 (P^s = 4096), violations 0
+  twins P=5 Q=8: classes 625 (P^s = 625), violations 0
+b=42 factors={2: 1, 3: 1, 7: 1} L=9 s=4 e=1
+  PropF P=2 Q=21 Mx=225792 My=194481 |Fx|=565 |Fy|=16 (every pair, 9040): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 7457, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  PropF P=3 Q=14 Mx=3857868 My=38416 |Fx|=33 |Fy|=81 (every pair, 2673): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 2096, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  PropF P=6 Q=7: Fx empty
+  PropF P=7 Q=6: Fx empty
+  PropF P=14 Q=3: Fx empty
+  PropF P=21 Q=2: Fx empty
+  general ((2, 9, 0), (3, 5, 2), (7, 1, 4)) Mx=870912 My=21609 |Fx|=147 |Fy|=144 (every pair, 21168): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 17300, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 1, 4), (3, 3, 3), (7, 5, 2)) Mx=907578 My=21168 |Fx|=140 |Fy|=147 (every pair, 20580): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 20580, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 3, 3), (3, 5, 2), (7, 3, 3)) Mx=666792 My=24696 |Fx|=191 |Fy|=126 (every pair, 24066): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 24066, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 3, 3), (3, 9, 0), (7, 1, 4)) Mx=1102248 My=19208 |Fx|=116 |Fy|=162 (every pair, 18792): LemmaS cube fails 0, window!=win(y) 0, pinned passes 1, window clause hits 14716, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 3
+  M2 (alpha of p=2 lowered) Mx=435456 My=21609 |Fx|=293 |Fy|=144 (every pair, 42192): LemmaS cube fails 10512, window!=win(y) 10512, pinned passes 0, window clause hits 38324, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=3 lowered) Mx=290304 My=21609 |Fx|=440 |Fy|=144 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 49086, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=3 lowered) Mx=870912 My=7203 |Fx|=147 |Fy|=432 (60000 random pairs, 60000): LemmaS cube fails 26521, window!=win(y) 26521, pinned passes 0, window clause hits 49080, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=7 lowered) Mx=124416 My=21609 |Fx|=1025 |Fy|=144 (60000 random pairs, 60000): LemmaS cube fails 36724, window!=win(y) 36724, pinned passes 0, window clause hits 44421, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=7 lowered) Mx=870912 My=3087 |Fx|=147 |Fy|=1008 (60000 random pairs, 60000): LemmaS cube fails 50174, window!=win(y) 50174, pinned passes 0, window clause hits 42439, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=2 Q=21: classes 16 (P^s = 16), violations 0
+  twins P=3 Q=14: classes 81 (P^s = 81), violations 0
+  twins P=6 Q=7: classes 1296 (P^s = 1296), violations 0
+  twins P=7 Q=6: classes 2401 (P^s = 2401), violations 0
+  twins P=14 Q=3: classes 38416 (P^s = 38416), violations 0
+  twins P=21 Q=2: classes 194481 (P^s = 194481), violations 0
+b=45 factors={3: 2, 5: 1} L=9 s=4 e=1
+  PropF P=9 Q=5: Fx empty
+  PropF P=5 Q=9 Mx=158203125 My=6561 |Fx|=1 |Fy|=625 (every pair, 625): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 454, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((3, 8, 5), (5, 3, 3)) Mx=820125 My=30375 |Fx|=220 |Fy|=135 (every pair, 29700): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 29700, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((3, 2, 8), (5, 7, 1)) Mx=703125 My=32805 |Fx|=257 |Fy|=125 (every pair, 32125): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 32125, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((3, 3, 8), (5, 7, 1)) Mx=2109375 My=32805 |Fx|=86 |Fy|=125 (every pair, 10750): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 10750, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((3, 10, 4), (5, 1, 4)) Mx=295245 My=50625 |Fx|=611 |Fy|=81 (every pair, 49491): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 49491, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=3 lowered) Mx=273375 My=30375 |Fx|=660 |Fy|=135 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 60000, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=3 lowered) Mx=820125 My=10125 |Fx|=220 |Fy|=405 (60000 random pairs, 60000): LemmaS cube fails 26797, window!=win(y) 26797, pinned passes 0, window clause hits 49854, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=5 lowered) Mx=164025 My=30375 |Fx|=1100 |Fy|=135 (60000 random pairs, 60000): LemmaS cube fails 38300, window!=win(y) 38300, pinned passes 0, window clause hits 47438, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=5 lowered) Mx=820125 My=6075 |Fx|=220 |Fy|=675 (60000 random pairs, 60000): LemmaS cube fails 46139, window!=win(y) 46139, pinned passes 0, window clause hits 41609, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=9 Q=5: classes 6561 (P^s = 6561), violations 0
+  twins P=5 Q=9: classes 625 (P^s = 625), violations 0
+b=50 factors={2: 1, 5: 2} L=10 s=5 e=0
+  PropF P=2 Q=25 Mx=640000 My=390625 |Fx|=479 |Fy|=800 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 47340, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  PropF P=25 Q=2: Fx empty
+  general ((2, 0, 5), (5, 8, 6)) Mx=390625 My=500000 |Fx|=784 |Fy|=625 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 42734, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 4, 3), (5, 6, 7)) Mx=250000 My=625000 |Fx|=1225 |Fy|=500 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 42819, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 5, 3), (5, 6, 7)) Mx=500000 My=625000 |Fx|=612 |Fy|=500 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 43078, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 10, 0), (5, 4, 8)) Mx=640000 My=390625 |Fx|=479 |Fy|=800 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 47436, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=2 lowered) Mx=390625 My=250000 |Fx|=784 |Fy|=1250 (60000 random pairs, 60000): LemmaS cube fails 22574, window!=win(y) 22574, pinned passes 0, window clause hits 40736, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=5 lowered) Mx=78125 My=500000 |Fx|=3920 |Fy|=625 (60000 random pairs, 60000): LemmaS cube fails 38328, window!=win(y) 38328, pinned passes 0, window clause hits 39739, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=5 lowered) Mx=390625 My=100000 |Fx|=784 |Fy|=3125 (60000 random pairs, 60000): LemmaS cube fails 46201, window!=win(y) 46201, pinned passes 0, window clause hits 38673, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  twins P=2 Q=25: classes 32 (P^s = 32), violations 0
+  twins P=25 Q=2: classes 9765625 (P^s = 9765625), violations 0
+b=60 factors={2: 2, 3: 1, 5: 1} L=12 s=6 e=0
+  PropF P=4 Q=15: Fx empty
+  PropF P=3 Q=20 Mx=4251528000 My=3200000 |Fx|=10 |Fy|=14580 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 1, window clause hits 52681, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 6
+  PropF P=12 Q=5: Fx empty
+  PropF P=5 Q=12: Fx empty
+  PropF P=20 Q=3: Fx empty
+  PropF P=15 Q=4: Fx empty
+  general ((2, 8, 8), (3, 4, 4), (5, 4, 4)) Mx=12960000 My=12960000 |Fx|=3540 |Fy|=3600 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 44285, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 14, 5), (3, 6, 3), (5, 0, 6)) Mx=11943936 My=13500000 |Fx|=3841 |Fy|=3456 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 46425, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  general ((2, 0, 12), (3, 12, 0), (5, 2, 5)) Mx=13286025 My=12800000 |Fx|=3453 |Fy|=3645 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 52075, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 6
+  general ((2, 0, 12), (3, 6, 3), (5, 6, 3)) Mx=11390625 My=13824000 |Fx|=4027 |Fy|=3375 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 45525, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=2 lowered) Mx=6480000 My=12960000 |Fx|=7080 |Fy|=3600 (60000 random pairs, 60000): LemmaS cube fails 15040, window!=win(y) 15040, pinned passes 0, window clause hits 43877, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=2 lowered) Mx=12960000 My=6480000 |Fx|=3540 |Fy|=7200 (60000 random pairs, 60000): LemmaS cube fails 22360, window!=win(y) 22360, pinned passes 0, window clause hits 42396, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=3 lowered) Mx=4320000 My=12960000 |Fx|=10620 |Fy|=3600 (60000 random pairs, 60000): LemmaS cube fails 0, window!=win(y) 0, pinned passes 0, window clause hits 45398, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=3 lowered) Mx=12960000 My=4320000 |Fx|=3540 |Fy|=10800 (60000 random pairs, 60000): LemmaS cube fails 26448, window!=win(y) 26448, pinned passes 0, window clause hits 41804, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (alpha of p=5 lowered) Mx=2592000 My=12960000 |Fx|=17700 |Fy|=3600 (60000 random pairs, 60000): LemmaS cube fails 38258, window!=win(y) 38258, pinned passes 0, window clause hits 43640, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0
+  M2 (gamma of p=5 lowered) Mx=12960000 My=2592000 |Fx|=3540 |Fy|=18000 (60000 random pairs, 60000): LemmaS cube fails 46036, window!=win(y) 46036, pinned passes 0, window clause hits 39469, JoinPasses!=reduced 0, mutation M1 (window dropped) mismatches 0

@@ -1,0 +1,27 @@
+b=101 s=10 e=0 n=10 zones: squares 31..100, cubes 31..100; descents 100; reached full depth: 6; dead ends by depth: {2: 9, 3: 18, 4: 22, 5: 12, 6: 10, 7: 13, 8: 7, 9: 3}
+  final list lengths (sq, cu) of full descents: [(1, 9), (2, 9), (9, 4), (9, 5)]
+  children by depth (min / mean): 0:3/3.0 1:52/88.3 2:0/39.3 3:0/20.3 4:0/11.2 5:0/6.1 6:0/2.7 7:0/0.6 8:0/0.6 9:0/0.7
+b=101 s=10 e=0 n=10 zones: squares 21..100, cubes 21..100; descents 100; reached full depth: 21; dead ends by depth: {2: 7, 3: 2, 4: 18, 5: 12, 6: 10, 7: 9, 8: 9, 9: 12}
+  final list lengths (sq, cu) of full descents: [(0, 9), (1, 9), (2, 9), (4, 9), (5, 9), (6, 9), (8, 7), (9, 1), (9, 2), (9, 3), (9, 4), (9, 5)]
+  children by depth (min / mean): 0:3/3.0 1:52/81.4 2:0/60.2 3:0/42.8 4:0/29.9 5:0/20.5 6:0/11.7 7:0/8.2 8:0/4.5 9:0/1.4
+b=101 s=10 e=0 n=10 zones: squares 11..100, cubes 11..100; descents 100; reached full depth: 35; dead ends by depth: {2: 6, 3: 1, 4: 8, 5: 8, 6: 9, 7: 8, 8: 12, 9: 13}
+  final list lengths (sq, cu) of full descents: [(1, 9), (2, 9), (4, 9), (5, 9), (6, 9), (8, 7), (8, 9), (9, 1), (9, 2), (9, 3), (9, 5), (9, 6)]
+  children by depth (min / mean): 0:3/3.0 1:52/81.9 2:0/74.3 3:0/59.6 4:0/46.3 5:0/31.9 6:0/26.4 7:0/19.6 8:0/16.8 9:0/8.7
+b=151 s=15 e=0 n=15 zones: squares 46..150, cubes 46..150; descents 100; reached full depth: 1; dead ends by depth: {2: 11, 3: 17, 4: 22, 5: 16, 6: 11, 7: 5, 8: 5, 9: 6, 10: 3, 11: 2, 12: 1}
+  final list lengths (sq, cu) of full descents: [(14, 1)]
+  children by depth (min / mean): 0:3/3.0 1:76/127.0 2:0/67.7 3:0/34.7 4:0/30.0 5:0/9.9 6:0/11.0 7:0/14.5 8:0/17.8 9:0/0.8 10:0/0.6 11:0/0.5 12:0/0.5 13:1/1.0 14:1/1.0
+b=151 s=15 e=0 n=15 zones: squares 31..150, cubes 31..150; descents 100; reached full depth: 2; dead ends by depth: {2: 9, 3: 11, 4: 10, 5: 11, 6: 11, 7: 7, 8: 10, 9: 11, 10: 10, 12: 5, 13: 2, 14: 1}
+  final list lengths (sq, cu) of full descents: [(7, 14), (14, 2)]
+  children by depth (min / mean): 0:3/3.0 1:76/126.2 2:0/83.8 3:0/65.2 4:0/38.8 5:0/17.7 6:0/23.7 7:0/16.0 8:0/8.1 9:0/5.5 10:0/8.0 11:1/1.1 12:0/0.5 13:0/0.6 14:0/0.7
+b=151 s=15 e=0 n=15 zones: squares 16..150, cubes 16..150; descents 100; reached full depth: 24; dead ends by depth: {2: 4, 3: 3, 4: 6, 5: 4, 6: 3, 7: 8, 8: 4, 9: 10, 10: 7, 11: 8, 12: 4, 13: 7, 14: 8}
+  final list lengths (sq, cu) of full descents: [(3, 14), (4, 14), (7, 14), (8, 14), (10, 14), (13, 14), (14, 1), (14, 2), (14, 5), (14, 6), (14, 7), (14, 9)]
+  children by depth (min / mean): 0:3/3.0 1:76/122.5 2:0/115.7 3:0/97.9 4:0/82.2 5:0/72.2 6:0/55.9 7:0/52.9 8:0/40.4 9:0/29.1 10:0/30.9 11:0/28.1 12:0/30.0 13:0/22.1 14:0/18.9
+b=199 s=20 e=0 n=20 zones: squares 60..198, cubes 60..198; descents 100; reached full depth: 0; dead ends by depth: {2: 13, 3: 15, 4: 22, 5: 11, 6: 11, 7: 10, 8: 5, 9: 4, 10: 1, 11: 1, 12: 5, 13: 2}
+  final list lengths (sq, cu) of full descents: []
+  children by depth (min / mean): 0:3/3.0 1:100/166.3 2:0/87.2 3:0/59.4 4:0/32.4 5:0/23.9 6:0/9.7 7:0/11.9 8:0/5.3 9:0/0.8 10:0/0.9 11:0/0.9 12:0/0.3 13:0/0.0
+b=199 s=20 e=0 n=20 zones: squares 40..198, cubes 40..198; descents 100; reached full depth: 1; dead ends by depth: {2: 9, 3: 9, 4: 9, 5: 13, 6: 11, 7: 10, 8: 7, 9: 11, 10: 4, 11: 5, 12: 2, 13: 2, 14: 3, 15: 1, 17: 1, 18: 1, 19: 1}
+  final list lengths (sq, cu) of full descents: [(19, 2)]
+  children by depth (min / mean): 0:3/3.0 1:100/167.3 2:0/114.6 3:0/69.4 4:0/52.3 5:0/42.2 6:0/35.9 7:0/27.2 8:0/21.3 9:0/13.5 10:0/3.1 11:0/8.5 12:0/0.9 13:0/0.8 14:0/0.6 15:0/0.8 16:1/1.0 17:0/0.8 18:0/0.7 19:0/0.5
+b=199 s=20 e=0 n=20 zones: squares 20..198, cubes 20..198; descents 100; reached full depth: 7; dead ends by depth: {2: 4, 4: 5, 5: 6, 6: 5, 7: 8, 8: 9, 9: 6, 10: 3, 11: 9, 12: 8, 13: 7, 14: 8, 15: 4, 16: 5, 17: 6}
+  final list lengths (sq, cu) of full descents: [(1, 19), (3, 19), (5, 19), (7, 19), (15, 19), (17, 19), (19, 19)]
+  children by depth (min / mean): 0:3/3.0 1:100/161.4 2:0/160.3 3:1/130.3 4:0/108.4 5:0/103.8 6:0/82.4 7:0/66.5 8:0/47.1 9:0/38.8 10:0/43.5 11:0/24.9 12:0/22.7 13:0/20.7 14:0/24.0 15:0/18.9 16:0/17.0 17:0/9.5 18:1/10.7 19:1/28.4

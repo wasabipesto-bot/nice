@@ -1,0 +1,7 @@
+R2: bases 40..400, all G splits with 1 <= r <= s, 3576 strings (incl. smallest and largest R), failures 0
+mutant fails 40 8 5 r 3 R 1600 x 268435456
+mutant fails 40 8 5 r 3 R 63999 x 301989888
+mutant fails 40 8 5 r 3 R 46509 x 184549376
+mutant fails 40 8 5 r 3 R 44330 x 234881024
+mutant fails 40 8 5 r 3 R 45259 x 150994944
+R2 (mutant: b^m <= Mprime): bases 40..400, all G splits with 1 <= r <= s, 5772 strings (incl. smallest and largest R), failures 5772

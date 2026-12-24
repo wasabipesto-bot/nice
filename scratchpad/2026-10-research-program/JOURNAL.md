@@ -21,6 +21,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Recorder, 2026-12-24 12:38 UTC (round 114):** round 113 published (`1f246baf`) and synced. TL.4 recorded (the exact one-step law of the tree at 2q, refereed; no new range; the sequential-measure route stops at (SPLIT)). Z12.5 recorded (ten replacement lemmas for odd prime powers refereed; existence there not proved).
 - **Recorder, 2026-12-24 17:31 UTC (round 115):** round 114 published (`91c8e908`) and synced. F12S.19 recorded: rounds 11 and 12 integrated (13 hypotheses), audited, and the whole tree re-checked by a second kernel; still not a Lean proof of conjecture 12. The published package moves to a snapshot of this audited tree (its README status brought to the audited state first).
 - **Recorder, 2026-12-24 18:23 UTC (round 116):** round 115 published (`17cdc59a`) and synced. The user decided both open questions: the eight proof files of the rate theorem (Z12.4) are published with their existing headers (done in this round), and the fork branch's history is left alone (no rewrite, no force-push).
+- **Recorder, 2026-12-24 19:37 UTC (round 117):** round 116 published (`c43da207`) and synced. The conjecture-4 line C4Q recorded as C4.5 (four reports, each refereed once; separated families, Theorem I as an implication, Proposition E ruled out on separated families under two modelling assumptions [J]; conjecture 4 open in both directions); C4.4 note; README, OPEN, DEAD-ENDS; its files lifted; not pushed.
 
 ## 2026-12-23, 04:00 UTC: conjecture 3 proved in Lean elsewhere, audited here
 

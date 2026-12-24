@@ -1,0 +1,34 @@
+b=30 s=3 e=0 Mx=243 My=1000
+  family sizes |X|=108 |Y|=27
+  Lemma S checked on 2916 pairs: window(x,y) != window(0,y) in 0
+  alive x: 94; y alive with window avoiding E(y): 6
+  passing pairs in the family: 4
+  pinned JoinPasses vs product rule on 564 sampled pairs: 0 mismatches
+  family frontier (|Y|=k: max |X|): 1:2
+  max min(|X|,|Y|) inside the family: 1
+  witness 2 x 1: X=[10449, 12393] Y=[20000] pinned check: True
+b=33 s=3 e=1 Mx=8019 My=1331
+  family sizes |X|=143 |Y|=27
+  Lemma S checked on 3861 pairs: window(x,y) != window(0,y) in 0
+  alive x: 96; y alive with window avoiding E(y): 4
+  passing pairs in the family: 1
+  pinned JoinPasses vs product rule on 384 sampled pairs: 0 mismatches
+  family frontier (|Y|=k: max |X|): 1:1
+  max min(|X|,|Y|) inside the family: 1
+  witness 1 x 1: X=[152361] Y=[1331] pinned check: True
+b=34 s=3 e=1 Mx=2176 My=4913
+  family sizes |X|=596 |Y|=8
+  Lemma S checked on 4768 pairs: window(x,y) != window(0,y) in 0
+  alive x: 383; y alive with window avoiding E(y): 0
+  passing pairs in the family: 0
+  pinned JoinPasses vs product rule on 0 sampled pairs: 0 mismatches
+  family frontier (|Y|=k: max |X|): 
+  max min(|X|,|Y|) inside the family: 0
+b=38 s=4 e=0 Mx=92416 My=6859
+  family sizes |X|=22 |Y|=304
+  Lemma S checked on 6688 pairs: window(x,y) != window(0,y) in 0
+  alive x: 14; y alive with window avoiding E(y): 0
+  passing pairs in the family: 0
+  pinned JoinPasses vs product rule on 0 sampled pairs: 0 mismatches
+  family frontier (|Y|=k: max |X|): 
+  max min(|X|,|Y|) inside the family: 0

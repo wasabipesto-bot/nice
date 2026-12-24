@@ -116,6 +116,88 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.5 Conjecture 4: separated families, on which the cube window depends on the suffix alone and the join test is single-entry conditions plus one disjointness of digit sets; an implication from a sampling statement to "conjecture 4 as pinned fails under the Orthogonal Vectors conjecture"; a trade-off that rules that sampling statement out on every separated family UNDER TWO MODELLING ASSUMPTIONS; the exact largest all-pass rectangles at b = 17 to 32 (ours; written; four reports by one author, each refereed once by one referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; the statement (Q) stays open; not in Lean) (2026-12-24, author 18:05–19:24 UTC, referee from 18:50 UTC, repairs confirmed 19:22–19:25 UTC; `W3/C4-Q.md`, `W3/C4-QS.md`, `W3/C4-QC.md`, `W3/C4-QE.md`; referee reports `W3/C4-Q-REFEREE.md`, `W3/C4-QS-REFEREE.md`, `W3/C4-QC-REFEREE.md`, `W3/C4-QE-REFEREE.md`; files `W3/c4q/`, `W3/c4qs/`, `W3/c4qc/`, `W3/c4qe/` and the four `-ref` folders)
+
+- **Limits first.** Conjecture 4 is open in both directions. Proposition E is unproved by anyone and, under the two modelling
+  assumptions of the fourth report (both [J]), does not hold on any separated family. Nothing here gives an algorithm or a lower
+  bound for the pinned statement. One author, one referee per report, no Lean. The referee's first line on the second report:
+  "The implication of Theorem I is proved (after two small repairs below). It does NOT refute conjecture 4".
+- **Report 1, `W3/C4-Q.md` (refereed; repaired; repairs confirmed).** Proved as stated (the referee's table): **Lemma S** (if
+  b^e | x³, b^(s+e) | 3x²y and b^(2s+e) | 3xy², then n³ ≡ y³ (mod b^(L+s)) and the window of (x, y) is the window of (0, y)); the
+  family conditions imply (S1)–(S3) WITH the factor 3 of 3x²y, 3xy² kept (the referee's defect 1: at p = 3 it gives one unit of
+  slack); **Theorem P** (on F_x × F_y every condition of `JoinPasses` becomes a condition on one entry, except the disjointness of
+  D(x) and S(y) = E(y) ∪ window(y)) and Corollary P′; **Proposition F** (explicit families for every b = P·Q with gcd(P, Q) = 1; the
+  sizes count VALID entries, not live ones; the bound e^(Θ(b ln b)) for b = 3Q is asymptotic, as b → ∞ along b = 3Q, 9 ∤ b; b alone
+  fixes s, e, L); **Proposition PP** (prime-power bases have no separated family with live entries); the single-entry statement
+  (Q_S), its equivalence with (Q) inside one separated family, and "(Q_S) gives a yes to (Q)".
+- **[computed], report 1.** Largest all-pass rectangles of complete lists: max min(|X|, |Y|) = 2, 2, 3, 5, 5, 7, 5, 5, 6, 6 at
+  b = 17, 18, 20, 22, 24, 25, 28, 29, 30, 32; exhaustive at every base except 32, where 6 is a lower bound (run cut); the referee
+  reproduced b = 17, 18, 20 exactly with its own program. The extremes come from shrinking the forced sets, not from control of the
+  window. The frontiers agree with the independent-window model at every base up to 30 (not run at 32). Inside one separated family
+  each at b = 30, 33, 34, 38, exhaustively: at most 2 × 1. From measured single-entry rates the predicted sides are 2^(−13) to
+  2^(−25) at b = 57–300; [J] extrapolated, the families give large rectangles only from about b ≈ 3,000 on (a judgement; the
+  referee checked its labelling only).
+- **The referee's reading of the record (report 1, §5): C4.4 is NOT contradicted.** Its §6.1 is untouched (the model does not
+  describe separated families, which §6.1 itself allows for); §5.3 is true as written; §8's sentence on equidistribution is true as
+  an implication; Proposition Q is correct and its rate hypothesis is not met by encodings inside separated families; one sentence
+  of §6.2 needs "with the window left to chance".
+- **Report 2, `W3/C4-QS.md` (refereed; repaired; repairs confirmed).** **Proposition E** stated in full as a HYPOTHESIS (an
+  encoding of Orthogonal Vectors into one separated family, with markers): a constant κ ≥ 1 and ε(d) → 0 such that for every
+  d ≥ 2 there are, computable in d^κ operations, a base 5d − 3 ≤ b ≤ κd, moduli (Mx, My) satisfying the family conditions,
+  residues, digits a₁, …, a_d and digit sets Z_D, Z_S, and randomized procedures PRE and SUF whose outputs satisfy (P1)–(P3) and
+  (S1)–(S3), each succeeding with probability at least 2^(−ε(d)·d) on every input. **Theorem I** (proved after the referee's
+  repairs: error 1/2 → 1/3 and a rational δ′): Proposition E and the pinned `conj4` together contradict the Orthogonal Vectors
+  conjecture; the referee checked the quantifiers, the valid inputs, pass ⇔ orthogonal, the read-back, the cost cut and the
+  simulation against the pinned text. Also proved: the variant E_det; the remark "a sampler of success 2^(−o(b)) at b = O(d)
+  suffices" (the proviso b = O(d) is needed); remark (2) of Proposition E, repaired (b ≥ 5d − 3 for even d, b ≥ 5d + 2 for odd d);
+  **Proposition G** (family G: P^(2s+e)·Q^e | x and Q^s | y); **Lemma Z and Corollary GZ** (if y³ < b^L the window is s zeros; for
+  b^(1/3) < P < b^(1/2) family G has e^(Θ(b ln b)) suffixes with zero window); **Lemma R2** (a prefix whose D(x) begins with a given
+  square string, in poly(b) operations; repaired hypothesis: every prime of Mx divides b). Where it stops: the statements (C) (prefix
+  side, the cube list) and (E) (suffix side, the forced carries); the referee: precise enough to attack after fixing quantifiers;
+  (C) at 2^(−o(b)) is implausible under the random-digit model (which gives 2^(−Θ(b))), (E) plausible.
+- **Report 3, `W3/C4-QC.md` (refereed; the referee's wording points in a director's note dated 19:29 UTC at the head of its State
+  section).** Proved: the bookkeeping (s ∈ [(b − 6)/10, (b + 3)/10], fixed by b; d ≤ (b + 3)/5; in family G the top-down design
+  leaves (2s + e)·log_b P + O(1) levels undesigned, o(b) exactly when log_b P → 0 and Θ(b/ln b) for bounded P; the cube list is
+  asserted there and true by the same estimate; "Lemma Z then fails" reads "Corollary GZ leaves only y = 0"); **Lemma A** (over
+  all children of a node the newly final entry takes at most ⌊W/b^p⌋ + 2 consecutive values); **Lemma L** (the idealised line
+  count; the referee: exhaustive over every κ and ℓ at 17 odd bases up to 101); **Corollary L′** as a statement about the
+  IDEALISED one-step law only: its hypothesis is never met by the true digits (in 1,493 sampled nodes 3σ − 2τ was never constant
+  over the children). [computed], not covered by the referee: random walks reach full depth in 6–35 % of walks at b = 101, 1–24 % at
+  151, 0–7 % at 199; depth-first search with disjoint zones of 40 % each finds full prefixes at b = 100 and 200 (divisibility and
+  markers ignored); [J] with the carry windows inside the free zone the worst case reaches only depth about 0.04·b < s. The missing
+  carry-resolution statement (K) is "not yet precise enough to attack" (the referee: it needs a quantifier on b, the Mx-grid with
+  the residue and the interval, a bound for the look-ahead, and the mechanism separated from the conclusion). The suffix sentence
+  ("only P pairs on a line") is true (the referee's two-line proof).
+- **Report 4, `W3/C4-QE.md` (refereed; the referee's defects 1 to 4 in a director's note dated 19:29 UTC at the head of its State
+  section).** Proved: the exact parameters (s and e fixed by b, e ≤ 1; a prefix has exactly s + e digits, a suffix AT MOST s, the
+  referee's defect 1); **Lemma T0** (every rectangle on which Lemma S holds for all pairs lies in some separated family) in the form
+  WITH v_p(3), for X, Y of nonzero entries inside the valid ranges, and false without v_p(3) (b = 30: X = {10449, 12393},
+  Y = {20000}); **Proposition T** (α + γ ≥ (s + 2e/3)·v − 2t/3 at every prime, t = v_p(3); hence Mx·My ≥ b^(s + 2e/3)·3^(−2/3)
+  and |F_x|·|F_y| ≤ 4·3^(2/3)·b^(s + e/3) unless one side has at most one entry: the family conditions remove about s + 2e/3 of the
+  2s + e free digits, whatever the family; the referee's enumeration over every b in [7, 400]: 0 failures). **The conditional
+  verdict, under TWO assumptions, both [J]:** (A), in the referee's precise form "for every sampler of cost poly(b) on F_x (resp.
+  F_y), Pr[output good] ≤ b^O(1)·ρ^(2s − 2f_x − O(1)) (resp. ρ^(2s − 2f_y − O(1)))" (its design half fits Lemmas A, B1 and R2, none
+  of which proves it; its probability half is pure model), and |D(x₀)| ≥ 2s − O(1) (the referee's defect 3: the first report's
+  extremal rectangles use short D(x), so this assumption does real work). Under both: about 4s entries must be good, at most
+  2s + O(1) can be designed, the two sampler densities multiply to at most 0.81^(2s − O(1)), and one of them is 2^(−Θ(b)), against
+  the 2^(−o(b)) that Theorem I needs; more primes, prime powers and the zero-window option do not change the sum. What would evade
+  it (the report): digits forced explicitly by the divisibility itself (none known), an encoding on rectangles where Lemma S fails
+  but the window is controlled by other means, or a refutation of (A). (Q) itself is untouched: the restated (Q_S), with
+  Mx = P^(2s+e)·Q^e and My = Q^s, is "a" sufficient statement for (Q), not equivalent to the first report's (Q_S) (it fixes family
+  G); its model counts are [J].
+- **Who checked what.** One referee for all four reports, with its own transcription of the pinned definitions and no code of the
+  author's. The referee's working time, measured by the director from the session's log: about 11 minutes on report 1,
+  5 on report 2, 3 on the confirmation of the repairs and report 3 together, and 2.5 on report 4: the checks of reports 3 and 4
+  are short, and "refereed once" means no more than that for them. (The heading "Repairs confirmed (… 19:22–19:30 UTC)" in two
+  referee reports carries a typed end time; that turn ended at 19:25 UTC.) Not covered: report 1, §2 beyond b = 17, 18, 20, the window sweeps and model rows, §5's rates and extrapolation (labelling
+  only), the §6 leads; report 2, the author's [computed] runs and §5; report 3, the walks and searches, the slope remarks, the [J]
+  parts; report 4, the model counts of §3 (labelling only) and the [J] claim that shortening a list costs a digit.
+- **Leads of the director that were wrong.** The first brief's premise that an equidistribution theorem would answer (Q) with no
+  (it cannot be used where the window digits are constant along x, as on separated families); and the joint design of the top
+  digits of x² and x³ digit by digit, wrong in the places the third report lists (the count per node is not uniform over offsets;
+  the slopes are 2m and 3m², not 2c² and 3c³; the leading digits tie the zones to the mantissa range; the claimed depth is below s;
+  the sharper form holds only for the idealised law). The director's decision: no fifth leg; the line stops here.
+
 ## F12S.19 Conjecture 12 in Lean, integration INT12: rounds 11 and 12 integrated; `conj12_of_remaining18`, 13 hypotheses; audited (independent rebuild from empty, own statement comparison at the level of kernel terms, second kernel on the WHOLE integrated tree): VERIFIED WITH RESERVATIONS. A Lean check of the ASSEMBLY of the written proof of conjecture 12 from 13 named hypotheses; NOT a Lean proof of conjecture 12. (2026-12-24; builder 11:17–11:43 UTC; audit run of record 12:05–14:48 UTC, second kernel 14:48–17:18 UTC, report closed 17:27 UTC; eventeo; `F12S/conj12s/AUDIT-INT12.md`, `F12S/conj12s/NOTES-INT12.md`; the auditor's evidence folder is not published)
 
 - **What it is.** The final theorem `F12S.conj12_of_remaining18 : F12S.Remaining18 → Niceness.conj12` (closed, one binder; axioms exactly
@@ -535,7 +617,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   smoothness bound of §5.3 (the inequality for all x; the conclusion on the window for b^h | x); **Lemma R** (a pointwise reduction
   needs a rectangle of 2^⌊d/2⌋ × 2^⌈d/2⌉ valid entries on which every pair passes); **Propositions Q, Q′** (replication on an encoding
   through clause 2 reaches only a bounded dimension: c < (21.3 to 23.0)·δ/(2 − δ), respectively (5.9 to 6.4)·δ/(2 − δ) with one
-  marker per coordinate, with the measured window rate as hypothesis); the scope count; the residue route (if the residue
+  marker per coordinate, with the measured window rate as hypothesis) [Note 2026-12-24: see C4.5: on separated families the window
+  is not left to chance; Proposition Q is correct and does not apply there]; the scope count; the residue route (if the residue
   condition separates orthogonal from non-orthogonal pairs, writing the instance already costs more than N²).
 - **[computed]** Orthogonal Vectors in dimension 5 carried by clauses 1 and 2, found by search at b = 57, 62, 82, 102: exactly the 243
   orthogonal pairs of 1,024 pass clauses 1 and 2; of them 12, 13, 5, 0 pass the window (the entries from the author's search, every

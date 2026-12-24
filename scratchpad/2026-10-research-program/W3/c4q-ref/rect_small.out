@@ -1,0 +1,18 @@
+b=17 L=4 s=2 |X|=272 |Y|=289 edges=106 live_x=22 live_y=89
+  F(k)  (k suffixes): 2 2 2 2 2 1 1 1 1 1 1   closed sets 28
+  F'(j) (j prefixes): 11 5   closed sets 28
+  max min(|X|,|Y|) = 2 (x-side closure) / 2 (y-side closure)
+  max product any = 11/11; both sides >= 2: 10/10
+  time 0.1 s
+b=18 L=4 s=2 |X|=306 |Y|=324 edges=136 live_x=30 live_y=87
+  F(k)  (k suffixes): 4 3 2 2 1 1 1 1 1 1 1   closed sets 57
+  F'(j) (j prefixes): 11 4 2 1   closed sets 57
+  max min(|X|,|Y|) = 2 (x-side closure) / 2 (y-side closure)
+  max product any = 11/11; both sides >= 2: 8/8
+  time 0.1 s
+b=20 L=4 s=2 |X|=380 |Y|=400 edges=1784 live_x=236 live_y=229
+  F(k)  (k suffixes): 13 8 5 3 3 3 2 2 1 1 1 1 1 1 1 1 1   closed sets 2167
+  F'(j) (j prefixes): 17 8 6 3 3 2 2 2 1 1 1 1 1   closed sets 2167
+  max min(|X|,|Y|) = 3 (x-side closure) / 3 (y-side closure)
+  max product any = 18/18; both sides >= 2: 18/18
+  time 0.3 s

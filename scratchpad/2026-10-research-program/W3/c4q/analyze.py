@@ -111,5 +111,100 @@ def U_any(b):
 if __name__ == '__main__':
     if sys.argv[1] == 'table':
         table(sys.argv[2:])
+    elif sys.argv[1] in ('table2', 'wstats'):
+        pass
     else:
         struct(sys.argv[2:-2], int(sys.argv[-2]), int(sys.argv[-1]))
+
+
+def parse2(files):
+    """frontier2 lines: '[MODEL ]fixedk b=B w=W mode=M side=S: 1:F1 2:F2 ... end ...' -> {(b,w,mode,model,seedidx): {side: [(F, exact)]}}"""
+    runs = {}
+    cnt = {}
+    for fn in files:
+        for line in open(fn):
+            t = line.split()
+            if not t:
+                continue
+            model = t[0] == 'MODEL'
+            if model:
+                t = t[1:]
+            if t[0] != 'fixedk':
+                continue
+            d = dict(x.rstrip(':').split('=', 1) for x in t[1:5])
+            vals = []
+            for x in t[5:]:
+                if x == 'end':
+                    break
+                k, f = x.split(':')
+                vals.append((int(f.rstrip('+')), not f.endswith('+')))
+            complete = 'end' in t
+            key = (int(d['b']), int(d['w']), d['mode'], model)
+            c = cnt.setdefault((key, d['side']), 0)
+            cnt[(key, d['side'])] = c + 1
+            runs.setdefault(key + (c,), {})[d['side']] = (vals, complete)
+    return runs
+
+
+def table2(files):
+    runs = parse2(files)
+    print("| b | w | window | kind | F(k) by suffix count k = 1, 2, ... | F'(j) by prefix count j = 1, 2, ... | max min | max product (sides >= 2) | max product (any) | transposition check |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    for key in sorted(runs):
+        b, w, mode, model, rep = key
+        r = runs[key]
+        fy, cy = r.get('y', ([], False)); fx, cx = r.get('x', ([], False))
+        def fmt(v, c):
+            return ' '.join(f"{f}{'' if ex else '+'}" for f, ex in v) + ('' if c else ' (run cut)')
+        exact = all(ex for f, ex in fy + fx) and cy and cx
+        mm = max([min(k + 1, f) for k, (f, ex) in enumerate(fy)] + [min(j + 1, f) for j, (f, ex) in enumerate(fx)], default=0)
+        mp2 = max([(k + 1) * f for k, (f, ex) in enumerate(fy) if k >= 1 and f >= 2] +
+                  [(j + 1) * f for j, (f, ex) in enumerate(fx) if j >= 1 and f >= 2], default=0)
+        mpa = max([(k + 1) * f for k, (f, ex) in enumerate(fy)] + [(j + 1) * f for j, (f, ex) in enumerate(fx)], default=0)
+        chk = 'ok'
+        for k, (j, ex) in enumerate(fy):
+            k1 = k + 1
+            if ex and j <= len(fx) and fx[j - 1][1]:
+                if fx[j - 1][0] < k1:
+                    chk = 'FAIL'
+                if j + 1 <= len(fx) and fx[j][1] and fx[j][0] >= k1:
+                    chk = 'FAIL'
+        tag = ('model' if model else 'true') + (f" #{rep + 1}" if model else '')
+        print(f"| {b} | {w} | {'lowest' if mode == 'lo' else 'highest'} | {tag} | {fmt(fy, cy)} | {fmt(fx, cx)} | {mm}{'' if exact else ' (lower bound)'} | {mp2} | {mpa} | {chk} |")
+
+
+if __name__ == '__main__' and sys.argv[1] == 'table2':
+    table2(sys.argv[2:])
+
+
+def wstats(files, bases):
+    """Per witness (both sides >= 2): mean |D(x)| over X, |union D(X)|, |union E(Y)| and the number of distinct E-lists
+    in Y; compared with 2s."""
+    runs = parse(files)
+    for key, r in sorted(runs.items()):
+        b, w = key[0], key[1]
+        if b not in bases or key[4]:
+            continue
+        s = root_len(b) // 2
+        seen = set()
+        for X, Y in r['wit']:
+            if min(len(X), len(Y)) < 2:
+                continue
+            sig = (tuple(sorted(X)), tuple(sorted(Y)))
+            if sig in seen:
+                continue
+            seen.add(sig)
+            Ds = [Dlist(b, x) for x in X]
+            Es = [tuple(forced(b, U_any(b), y)[:2 * s]) for y in Y]
+            UD = set().union(*map(set, Ds)); UE = set().union(*map(set, Es))
+            print(f"b={b} w={w} side={key[3]} {len(X)}x{len(Y)}: 2s={2 * s} mean|D(x)|={sum(map(len, Ds)) / len(Ds):.1f} "
+                  f"|union D|={len(UD)} |union E|={len(UE)} distinct E-lists={len(set(Es))} distinct E-sets={len(set(map(frozenset, Es)))}")
+
+
+def Dlist(b, x):
+    s = root_len(b) // 2
+    return forced(b, x, 0)[2 * s:]
+
+
+if __name__ == '__main__' and sys.argv[1] == 'wstats':
+    wstats(sys.argv[2:-1], {int(v) for v in sys.argv[-1].split(',')})

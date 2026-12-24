@@ -65,6 +65,9 @@ def choices(b):
             continue
         if min(al // a for mx, my, al, ga, a in combo) > s / 2:
             continue
+        # (Ly') digit 0 of y^2 and of y^3 can differ: some multiple y of My has y^2 (y - 1) != 0 mod b
+        if not any(y * y * (y - 1) % b for y in range(0, My * b, My)):
+            continue
         nx = (U - 1) // Mx - (U // b - 1) // Mx
         ny = (B - 1) // My + 1
         out.append((min(nx, ny), nx, ny, Mx, My))

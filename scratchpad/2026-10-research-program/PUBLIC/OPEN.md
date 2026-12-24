@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-24 17:31 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-24 19:37 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -450,6 +450,14 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     uncovered); no reduction from Orthogonal Vectors was found, the window clause is where it fails, and replication reaches only
     a bounded dimension. *The two open statements:* WQ, and (Q): are there c > 0 and infinitely many bases b with valid lists X, Y
     of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses`? (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`.)
+    On separated families (C4.5; written, each report refereed once) the join test is single-entry conditions plus one
+    disjointness, and (Q) inside one family is equivalent to (Q_S): many prefixes of one progression with D(x) duplicate-free
+    inside a digit set Z, many suffixes with E(y) duplicate-free, the window avoiding E(y), and E(y) ∪ window avoiding Z; open
+    (the model predicts large rectangles only from about b ≈ 3,000 [J]). Proposition E plus the pinned statement contradict the
+    Orthogonal Vectors conjecture (Theorem I); Proposition E is ruled out on separated families under two modelling assumptions
+    [J], which only explicit digits forced by the divisibility, window control outside separated families or a refutation of
+    assumption (A) would evade. The carry-resolution statement (K) of the prefix side is not yet a precise statement.
+    (`W3/C4-Q.md`, `W3/C4-QE.md`.)
 - **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for
   admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on
   b = 2ᵏ: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at

@@ -109,6 +109,17 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
 - [J] **The window query of conjecture 4's dense regime (C4.3 §5).** Classes on which the window is constant (C4.2's route) lose
   every saving at window width 2s/3; linearisation in the upper half of the prefix, both halves free, counting by bilinear sums
   instead of listing, and smooth rectangles each stop at the window digits, at a factor e^(Θ(b)). `W3/C4-PROVE.md` §5.
+- [P/J] **Proposition E on separated families (C4.5; nearest earlier item: C4.4 above).** In every separated family the family
+  conditions remove about s + 2e/3 of the 2s + e free digits (Proposition T, proved). Under two modelling assumptions [J]
+  (assumption (A) of `W3/C4-QE.md` and |D(x₀)| ≥ 2s − O(1)) about 4s entries must be good and at most 2s + O(1) can be designed,
+  so one of the two samplers has density 2^(−Θ(b)), against the 2^(−o(b)) that Theorem I needs. More primes, prime powers and the
+  zero-window option do not help: the sum is fixed by Proposition T and e ≤ 1, so they only move the loss between the sides.
+  `W3/C4-QE.md` §§1–2.
+- [P/J] **Designing the top digits of x² and x³ together, digit by digit (C4.5).** It works only for an idealised one-step law
+  (Lemma L, Corollary L′): the true slopes are not integers and carries make the new digits provisional; by Lemma A the newly final
+  entries over all children of a node take only a few consecutive values, so the count of good children is close to
+  all-or-nothing; with the carry windows inside the free zone the worst case reaches depth about 0.04·b against s ≈ b/10 [J].
+  `W3/C4-QC.md` §§2–3.
 
 - [P/J] **The outside paper's section-3 averaging at b = 2q (TL.1; nearest earlier item: TB.3's composite bases).** Its proof of
   the tail law needs every frequency outside the projection to have a denominator above b^k; at b = 2q frequencies with 2-power

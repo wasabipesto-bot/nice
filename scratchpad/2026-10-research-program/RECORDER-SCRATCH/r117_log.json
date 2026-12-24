@@ -1,0 +1,44 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.5 inserted above F12S.19",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 617,
+  "old": "  marker per coordinate, with the measured window rate as hypothesis); the scope count;",
+  "new": "  marker per coordinate, with the measured window rate as hypothesis) [Note 2026-12-24: see C4.5: on separated families the window\n  is not left to chance; Proposition Q is correct and does not apply there]; the scope count;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **A judgement of the director:** the pinned statement asserts an algorithm.",
+  "new": "- **Separated families (C4.5; written, each report refereed once; neither a proof nor a refutation):** they exist for every base\n  with two coprime factors and reduce the join test to single-entry conditions plus one disjointness of digit sets. (Q) inside one\n  family is the single-entry statement (Q_S), open (the model predicts large rectangles only from about b ≈ 3,000 [J]). The route to\n  a conditional refutation: the implication is proved (Theorem I: Proposition E and the pinned statement contradict the Orthogonal\n  Vectors conjecture); its hypothesis is ruled out on separated families under two modelling assumptions [J].\n- **A judgement of the director:** the pinned statement asserts an algorithm.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 452,
+  "old": "(`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`.)\n- **(h) Conjecture 6",
+  "new": "(`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`.)\n    On separated families (C4.5; written, each report refereed once) the join test is single-entry conditions plus one\n    disjointness, and (Q) inside one family is equivalent to (Q_S): many prefixes of one progression with D(x) duplicate-free\n    inside a digit set Z, many suffixes with E(y) duplicate-free, the window avoiding E(y), and E(y) ∪ window avoiding Z; open\n    (the model predicts large rectangles only from about b ≈ 3,000 [J]). Proposition E plus the pinned statement contradict the\n    Orthogonal Vectors conjecture (Theorem I); Proposition E is ruled out on separated families under two modelling assumptions\n    [J], which only explicit digits forced by the divisibility, window control outside separated families or a refutation of\n    assumption (A) would evade. The carry-resolution statement (K) of the prefix side is not yet a precise statement.\n    (`W3/C4-Q.md`, `W3/C4-QE.md`.)\n- **(h) Conjecture 6",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 111,
+  "old": "  instead of listing, and smooth rectangles each stop at the window digits, at a factor e^(Θ(b)). `W3/C4-PROVE.md` §5.\n",
+  "new": "  instead of listing, and smooth rectangles each stop at the window digits, at a factor e^(Θ(b)). `W3/C4-PROVE.md` §5.\n- [P/J] **Proposition E on separated families (C4.5; nearest earlier item: C4.4 above).** In every separated family the family\n  conditions remove about s + 2e/3 of the 2s + e free digits (Proposition T, proved). Under two modelling assumptions [J]\n  (assumption (A) of `W3/C4-QE.md` and |D(x₀)| ≥ 2s − O(1)) about 4s entries must be good and at most 2s + O(1) can be designed,\n  so one of the two samplers has density 2^(−Θ(b)), against the 2^(−o(b)) that Theorem I needs. More primes, prime powers and the\n  zero-window option do not help: the sum is fixed by Proposition T and e ≤ 1, so they only move the loss between the sides.\n  `W3/C4-QE.md` §§1–2.\n- [P/J] **Designing the top digits of x² and x³ together, digit by digit (C4.5).** It works only for an idealised one-step law\n  (Lemma L, Corollary L′): the true slopes are not integers and carries make the new digits provisional; by Lemma A the newly final\n  entries over all children of a node take only a few consecutive values, so the count of good children is close to\n  all-or-nothing; with the carry windows inside the free zone the worst case reaches depth about 0.04·b against s ≈ b/10 [J].\n  `W3/C4-QC.md` §§2–3.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "guard prefixes W3/C4-Q, W3/c4q",
+  "new": "removed; 16 COPY entries; two before-repairs excluded by name; ID C4.5",
+  "times": 1
+ }
+]
