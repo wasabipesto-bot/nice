@@ -1,0 +1,16 @@
+theorem F12S.R13.c12_40_R13 : F12S.R13.Field40 := _
+
+def F12S.R13.Field40 :
+  Sort 0 :=
+  forall (i : Nat),
+  LE.le (OfNat.ofNat 21) i → LE.le i (OfNat.ofNat 57) → F12S.NoTwoRun
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) (HPow.hPow (OfNat.ofNat 2) i)) (OfNat.ofNat 1))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 67990 declarations with no errors
+MEASURE wall_s=5948.3 peak_rss_MiB=1531 user_s=17466.6 sys_s=362.1 exit=0

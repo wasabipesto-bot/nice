@@ -1,0 +1,5 @@
+PASS R2 three_centres14: a repeat at one of three centres   5712 instances, 0 without a repeat; control (centres shifted by 1): 0 of 5712 repeat
+PASS R3 two_centres14: a repeat at one of two centres, or TD (6)   11856 instances, 0 fail; repeat in 11815, relation (6) with m|t'| < 192 b |t| in 8192
+PASS R1 refl_int41: a repeat at z -+ qD or z -+ 2qD at every centre   27864 instances, 0 fail; (i, d) reached: [(8, 3), (9, 3), (10, 3), (10, 8), (11, 1), (11, 3), (11, 8), (12, 1), (12, 3), (12, 8), (13, 1), (13, 3), (13, 8), (14, 1), (14, 3), (14, 8), (15, 1), (15, 3), (15, 8), (16, 1), (16, 3), (16, 8), (23, 1), (23, 3), (23, 8), (24, 1), (24, 3), (24, 8), (25, 1), (25, 3), (25, 8), (26, 1), (26, 3), (26, 8), (27, 1), (27, 3), (27, 8)]
+PASS R1 as used in N2 (d = 3, D = 2, q = 2, |t'| <= 443998, i >= 25)   576 instances, 0 fail
+ALL PASS

@@ -1,0 +1,67 @@
+== A. cost14 (TD 4.1): the three costs, without the two terms -1/2 of the text (as round 13)
+ok     cost14 d=1 at (m0, .04199 m0)  cost 0.497157  margin 0.002843  (with the -1/2 terms 0.475057; TD: .476 .453 .462)
+ok     cost14 d=1 decreasing in m (i = 23..60)  
+ok     cost14 d=1 at the real T41, i = 23..60  max 0.497095
+       cost14 d=1 first fails (going down) at i = 21: 0.502880
+ok     cost14 d=8 at (m0, .04199 m0)  cost 0.474373  margin 0.025627  (with the -1/2 terms 0.452273; TD: .476 .453 .462)
+ok     cost14 d=8 decreasing in m (i = 23..60)  
+ok     cost14 d=8 at the real T41, i = 23..60  max 0.474340
+       cost14 d=8 first fails (going down) at i = 21: 0.507009
+ok     cost14 d=3 at (m0, .04199 m0)  cost 0.492428  margin 0.007572  (with the -1/2 terms 0.461128; TD: .476 .453 .462)
+ok     cost14 d=3 decreasing in m (i = 23..60)  
+ok     cost14 d=3 at the real T41, i = 23..60  max 0.492396
+       cost14 d=3 first fails (going down) at i = 20: 0.502134
+ok     levels decreasing k = 8..17, u_18 = 0  
+== B. T41 m >= .04199 m (statement t41_ge, hypothesis 300000 <= m)
+ok     T41 m >= .04199 m for 300000 <= m <= 400000  largest failing m 299619
+ok     T41 m >= .04199 m for m = 3*2^i, i = 23..200  
+ok     2*T41 + 5 <= E41, 1 <= T41 at m0  
+== C. lengths (TD 1): E + E' <= L + 1, so a run shorter than E forces the other to reach E'
+ok     E + E' <= L + 1 for every 1 <= m <= 200000  
+ok     E + E' <= L + 1 for m = 3*2^i, i = 23..200  
+ok     E <= E', 8 <= E at m0  E 2113930 E' 2919236 L 5033165
+ok     E' <= L - 1 at i = 23..200 (an end of length E' is an admissible length)  
+== D. ubound_r14 (TD 4.1, 'the bound |U| < u_k holds whenever r >= 2^k')
+ok     first bound at r = 2^8 below u_8  relative margin of the squares 3.192e-03
+ok     first bound at r = 2^9 below u_9  relative margin of the squares 2.635e-04
+ok     first bound at r = 2^10 below u_10  relative margin of the squares 6.353e-05
+ok     first bound at r = 2^11 below u_11  relative margin of the squares 2.617e-04
+ok     first bound at r = 2^12 below u_12  relative margin of the squares 1.205e-04
+ok     first bound at r = 2^13 below u_13  relative margin of the squares 5.259e-05
+ok     first bound at r = 2^14 below u_14  relative margin of the squares 7.802e-06
+ok     first bound at r = 2^15 below u_15  relative margin of the squares 1.449e-04
+ok     first bound at r = 2^16 below u_16  relative margin of the squares 5.082e-04
+ok     first bound at r = 2^17 below u_17  relative margin of the squares 1.731e-04
+       smallest relative margin of the squares: 7.802e-06
+ok     first bound decreasing up to r = T (3 T^2 < 4 T^2)  
+ok     second bound sqrt(m/d)/T below u_15, d=1  relative margin of the squares 2.620e-01
+ok     second bound sqrt(m/d)/T below u_17, d=8  relative margin of the squares 6.336e-01
+ok     second bound sqrt(m/d)/T below u_17, d=3  relative margin of the squares 2.304e-02
+ok     2^17 <= T0 (every k <= last+1 has 2^k <= T)  T0 = 1056712.9
+== E. theta14, inv_odd14 (TD (5)), inv_even14
+ok     theta <= .001 at gam = 221/5000, R = 384  
+ok     theta <= .001 at gam = 313/5000, R = 128  
+ok     inv_odd14 d=1: every |NZ| >= 84 is excluded (largest r odd = 3)  largest surviving 82
+ok     inv_even14 d=1: every |t| = 2 mod 4 that survives is below 6300  largest 6258
+ok     Rev d=1 is the largest even r < 2^9 dividing m/d  found 384
+ok     inv_odd14 d=8: every |NZ| >= 84 is excluded (largest r odd = 3)  largest surviving 82
+ok     inv_even14 d=8: every |t| = 2 mod 4 that survives is below 6300  largest 6258
+ok     Rev d=8 is the largest even r < 2^9 dividing m/d  found 384
+ok     inv_odd14 d=3: every |NZ| >= 32 is excluded (largest r odd = 1)  largest surviving 30
+ok     inv_even14 d=3: every |t| = 2 mod 4 that survives is below 2310  largest 2306
+ok     Rev d=3 is the largest even r < 2^8 dividing m/d  found 128
+== F. nec_even14 (TD 4.2): the scalar conditions of R1, R2, R3
+ok     R2 (d = 1, 8) and R3 (d = 3) sizes and rooms, i = 23..57, 100, 200  
+ok     two_centres14 gives |t'| < 444000 from |t| <= 2309 (worst m = m0)  largest |t'| 443328
+       R1 (q = 2, D = 2, d = 3, |t'| <= 443999) at i = 23: size False, room True
+       R1 (q = 2, D = 2, d = 3, |t'| <= 443999) at i = 24: size False, room True
+       R1 (q = 2, D = 2, d = 3, |t'| <= 443999) at i = 25: size True, room True
+       R1 (q = 2, D = 2, d = 3, |t'| <= 443999) at i = 26: size True, room True
+       R1 (q = 2, D = 2, d = 3, |t'| <= 443999) at i = 57: size True, room True
+ok     R1 removes (6) exactly for i >= 25  
+ok     chkU range: t' = 12u - 443994, u < 74000, is every t' = 6 mod 12 with |t'| < 444000  74000 values
+== G. end_rows41 (TD 1): g >= 12 is impossible for an end of length E
+ok     12 (E - 4) > m for m = 3*2^i, i = 23..200  
+       (fails first at i = 10 going down)
+ok     11 (E - 4) <= m at m0 (g = 3, 4 are not excluded)  
+ALL PASS

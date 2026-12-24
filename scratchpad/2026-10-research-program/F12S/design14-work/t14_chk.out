@@ -1,0 +1,6 @@
+PASS (a) rows: Row41, gd14, Zrow41 on every digit, i = 5..12   16320 digits in a row, 8152 excluded (all with g >= 12), 0 wrong
+PASS (b) grid: the reduced data of a frequency (A1c, A5, A6, A7), i = 6..9   86340 cases, 0 wrong
+PASS (c) chkCT: the enumeration is exactly the set of solutions, every residue T, i = 7..11   547584 (h, c, T), 0 wrong, 0 root checks failed, 46 pairs (h, c)
+PASS (d) cover: Nec14 (first alternative) is reached by the loops, i = 8..11   2319 digits, 0 missed
+PASS (d) cover: Nec14 (second alternative, scaled constant) is reached by the loop over u, i = 9..11   1056 digits, 0 missed
+ALL PASS

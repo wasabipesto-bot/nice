@@ -1,0 +1,51 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry F12S.20 inserted above C4.7",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 61,
+  "old": "| 12 | the only nice root made of two constant runs is 69 | settled: written proof with computations (AI-checked, not in Lean as a whole); exact computation to 1.6·10⁷ |",
+  "new": "| 12 | the only nice root made of two constant runs is 69 | settled: written proof with computations (AI-checked; in Lean only the assembly from 13 hypotheses); exact computation to 1.6·10⁷ |",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 258,
+  "old": "six of the earlier hypotheses are proved in the package and one (`c12_63i`) is derived from two that remain;",
+  "new": "six of the earlier hypotheses are proved in the package and one (`c12_63i`) is derived from two that remain; the hypothesis `c12_40` is proved in Lean as a stand-alone audited theorem (F12S.20), not yet integrated;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 322,
+  "old": "which remain hypotheses); the audit rebuilt the whole tree from empty, and a second kernel accepted the closure of the final theorem (\"Checked 74264 declarations with no errors\").",
+  "new": "which remain hypotheses); the audit rebuilt the whole tree from empty, and a second kernel accepted the closure of the final theorem (\"Checked 74264 declarations with no errors\"). In addition, `c12_40` (no nice two-run number in base 9·2^i + 1 for 21 ≤ i ≤ 57) is proved in Lean as a stand-alone theorem, audited with a second kernel (F12S.20, verified with two reservations); it is not yet integrated, so the package still has 13 hypotheses.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 258,
+  "old": "C12.65 (b) narrowed to its ordinary part, C12.41, C12.35, C12.40).",
+  "new": "C12.65 (b) narrowed to its ordinary part, C12.41, C12.35, C12.40; C12.40 has since been proved in Lean as a stand-alone theorem, F12S.20).",
+  "times": 2
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 324,
+  "old": "a Lean proof of the whole (the 13 hypotheses of the package),",
+  "new": "a Lean proof of the whole (the 13 hypotheses of the package; `c12_40` among them is proved separately, not yet integrated),",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "COPY entry AUDIT-R13.md by name; ID F12S.20",
+  "times": 1
+ }
+]

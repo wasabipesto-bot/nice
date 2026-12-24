@@ -219,18 +219,15 @@ Each "free" quantity was checked for K1's failure mode, a bound made vacuous or 
 
 ## State and next step (phase 2)
 
-(2026-12-24 20:24 UTC) **Phase 2 written; the second kernel on the full closure is PENDING.**
-- It runs detached: PID 146036, marker `~/research/f12s-r13-audit/cmp/FULL_DONE`, expected about 22:30 to 23:30
-  UTC.
-- When it ends: record its result line below and, if it passes, drop the word "pending" from the verdict.
-- My hold file stays until then.
+(2026-12-24 22:45 UTC) **Phase 2 finished. Verdict: VERIFIED WITH RESERVATIONS (R1, R2).**
+- The second kernel accepted the full closure.
+- Nothing of mine runs on eventeo or ivory.
+- My hold file `~/research/keep-up.f12s-r13-audit` was removed at 22:45 UTC; no other hold file was touched.
+- The 374 MB export file was deleted; its hash is below.
 
-**Verdict: VERIFIED WITH RESERVATIONS, pending the second kernel. If the second kernel rejects the closure, the
-verdict becomes NOT VERIFIED.**
-
-What is verified, by Lean's kernel on my rebuild from empty:
-- the stand-alone theorem `F12S.R13.c12_40_R13 : Field40`, i.e. no nice two-run number in base 9·2^i + 1 for
-  21 ≤ i ≤ 57;
+**Verdict: VERIFIED WITH RESERVATIONS.** Verified:
+- by Lean's kernel on my rebuild from empty, and by a second kernel (nanoda) on its whole closure: the stand-alone
+  theorem `F12S.R13.c12_40_R13 : Field40` (no nice two-run number in base 9·2^i + 1 for 21 ≤ i ≤ 57);
 - `Field40` is term-equal to the field `c12_40` of `Remaining11`, and of `Remaining18` in the integrated tree;
 - its axioms are exactly `[propext, Classical.choice, Quot.sound]`.
 
@@ -239,14 +236,16 @@ and it is **not a Lean proof of conjecture 12**: the package stays a Lean check 
 
 Reservations:
 - **R1.** `chkT_sound` and `chkU_sound` are proved with a type that is definitionally, but not syntactically, the
-  frozen one (core's `instPowNat` against Mathlib's `NPow.toPow` in `2 ^ i`). The proposition is the same, and
-  every use is kernel-checked. Strictly, the DONE rule's "verbatim type" holds up to instance unfolding only.
-  Repair if wanted: import `Mathlib` (or the sketch's imports) in `R13S4Loops`.
-- **R2.** As in rounds 10 to 12, the proof bodies were read in full only for the modules named in (5); rounds 8, 10,
-  11 and 12 are taken from their audited from-empty trees, not rebuilt.
-- **R3.** The builders' statement "every leg DONE with no changed statement" is true up to R1.
+  frozen one: core's `instPowNat` against Mathlib's `NPow.toPow` in `2 ^ i`.
+  - The proposition is the same, and every use is kernel-checked, now by two kernels.
+  - The DONE rule's "verbatim type" holds only up to instance unfolding.
+  - Repair if wanted: the sketch's imports in `R13S4Loops`.
+- **R2.** As in rounds 10 to 12:
+  - the proof bodies were read in full only for the modules named in (5);
+  - rounds 8, 10, 11 and 12 are taken from their audited from-empty trees, not rebuilt.
 
-No defect was found: no false or weakened statement, no gap in the certificates' coverage, no failed run.
+No defect was found: no false or weakened statement, no gap in the certificates' coverage, no failed run, no
+rejection by the second kernel.
 
 Evidence in `F12S/audit19-work/p2/`.
 
@@ -400,17 +399,32 @@ checks only.
 
 - **One run theorem.** `r6_21_0` (one block of 500 values of u) with its closure: export 13,789 lines; nanoda
   (1 thread, cap 3 GB): "Checked 315 declarations with no errors", 6.0 s, 336 MiB.
-- **The closure of `c12_40_R13`: PENDING.** Started detached at 20:23:29 UTC (`cmpfull.sh`, PID 146036): the export
-  of `R13F1Field`'s closure under the lock, then nanoda (3 threads, permitted axioms exactly the three, Nat and String
-  extensions, `ulimit -v` 9 GB, timeout 4.5 h).
-  - Marker: `~/research/f12s-r13-audit/cmp/FULL_DONE`; the result is in `cmp/full.log` and `cmp/full.nanoda.log`.
-  - Expected about 22:30 to 23:30 UTC (the runs are about 21,000 s of single-thread kernel work, at the rate
-    measured on `r6_21_0`); at the latest about 01:00 UTC.
+- **The closure of `c12_40_R13`: ACCEPTED.** My driver `cmpfull.sh` (PID 146036), with the program's tools:
+  lean4export `cd26dd8c`, nanoda_lib `7aa17cf6`.
+  - **Export** of the closure from my `R13F1Field`, under the lock: 20:23:29–20:24:05 UTC, exit 0, 34.2 s, peak
+    6,745 MiB, 374,478,885 bytes, 6,983,375 lines, sha256
+    `7e0453113a0f3ff81320d9e5032438298f3eaf027ba492293c915acd0490cbac`.
+  - **nanoda**: 3 threads; permitted axioms exactly the three, any other a hard error; Nat and String extensions;
+    `ulimit -v` 9 GB.
+    - It ended 22:03:13 UTC with exit 0, after 5,948.3 s of wall time (17,466.6 s user) and a peak of 1,531 MiB.
+    - It prints `theorem F12S.R13.c12_40_R13 : F12S.R13.Field40 := _`.
+    - It prints `def F12S.R13.Field40 : Sort 0 := forall (i : Nat), LE.le (OfNat.ofNat 21) i → LE.le i
+      (OfNat.ofNat 57) → F12S.NoTwoRun (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) (HPow.hPow (OfNat.ofNat 2) i))
+      (OfNat.ofNat 1))`.
+    - It prints exactly the axioms `propext`, `Classical.choice`, `Quot.sound`.
+    - Its final line, verbatim: **"Checked 67990 declarations with no errors"**.
+  - The closure includes the 169 kernel-run modules' 4,228 theorems, so the runs were replayed by the second
+    kernel.
+  - Logs: `cmp_full.log`, `cmp_full.nanoda.log`, `cmp_full.nanoda.json`, `cmpfull.sh` in `F12S/audit19-work/p2/`.
+- **Files of a later round.** Another agent compiled `R14*` and `R15*` files into the shared
+  `~/research/f12s-r6/build/` between about 22:03 and 22:43 UTC. They play no part here:
+  - my rebuild never had `f12s-r6` on its path (`LEAN_PATH` = the audited trees, my `runs/` and my `build/`);
+  - my folder contains no `R14*` or `R15*` file;
+  - the export was made at 20:24:05 UTC, before those files existed.
 
 ## (7) Not covered, slips
 
 **Not covered:**
-- the second kernel on the full closure (pending);
 - line-by-line reading of the sampled modules;
 - the ends count;
 - rebuilding rounds 8 to 12, Mathlib and the author's package (trusted pinned builds).
