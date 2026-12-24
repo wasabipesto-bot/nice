@@ -1,0 +1,72 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "(none)",
+  "new": "SL.4, TB.12 added above TB.11",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 112,
+  "old": "- **Open:** the product bound at q = 13, 17, 19, 23, 29, 31, 37, 41, 43 for depths 6 to q (q = 5, 7, 11 hold at every depth by exact\n  count); the per-level form (Conjecture T itself) above the computed ranges; composite bases other than 2q.",
+  "new": "- **Open:** the product bound at q = 13, 17, 19, 23, 29, 31, 37, 41, 43 for depths 6 to q (q = 5, 7, 11 hold at every depth by exact\n  count); the per-level form (Conjecture T itself) above the computed ranges; composite bases other than 2q. [Superseded 2026-12-24 by TB.12: the product bound holds at every depth for every prime 5 ≤ q ≤ 61, so for every prime q ≥ 5.]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 363,
+  "old": "  remains, the edge moment bound (BM). (TBA) and (TB*) are well posed and OPEN.",
+  "new": "  remains, the edge moment bound (BM). (TBA) and (TB*) are well posed and OPEN. [Superseded 2026-12-24 by SL.4: (TBA) holds with C_A = 6 for every q ≤ b^(1/3−δ), b ≥ b_A(δ).]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 271,
+  "old": "- **Open:** \"(TBA) for c₁(ln b)³/ln ln b ≤ |J| ≤ b^(1/3−δ) (the narrowest open statement), and for multiplicities ≥ 2 also (BM).\"",
+  "new": "- **Open:** \"(TBA) for c₁(ln b)³/ln ln b ≤ |J| ≤ b^(1/3−δ) (the narrowest open statement), and for multiplicities ≥ 2 also (BM).\" [Superseded 2026-12-24 by SL.4: (TBA) holds with C_A = 6 for every q ≤ b^(1/3−δ), b ≥ b_A(δ).]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 225,
+  "old": "- **(P4) Single labels: lower bound for up to b^(1/3−δ) labels, two-sided for about (ln b)³/ln ln b labels prescribed once.** For\n  a set J of labels and prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the\n  multinomial model. *State (SL.1–SL.3), in the referees' sentences:* \"over all b digits of n², n³ on I_b,\n  #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for every J, m with M ≤ b^(1/3−δ), b ≥ b₁(δ), b ≢ 1 mod 5\" (SL.1); \"for every\n  ε ∈ (0, 1/8] and c₁ < 1/(6√3·ln 3) ≈ 0.0876 there is b₄ such that for every b ≥ b₄ with b mod 5 ≠ 1 and every set J of\n  q ≤ c₁(ln b)³/ln ln b labels, each prescribed exactly once, the number of roots of I_b in which each label of J occurs exactly\n  once among the b digits of n², n³ lies between (1 − 2ε) and (1 + 3ε) times #I_b·P_b(1_J)\" (SL.3); for bounded multiplicities\n  ≥ 2 the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b (SL.1). Written proofs, conditional on line E's E1, M1 (and, for SL.2\n  and SL.3, Lemma 1.2), each checked once. *Open:* \"(TBA) for c₁(ln b)³/ln ln b ≤ |J| ≤ b^(1/3−δ) (the narrowest open\n  statement), and for multiplicities ≥ 2 also (BM)\" (SL.3). (TBA), as stated in `W2/P4T2-BAND-JOINT.md` §7: there are an\n  absolute C_A and, for each δ ∈ (0, 1/3), a b_A(δ), such that for every b ≥ b_A(δ) with b mod 5 ≠ 1, every label set J with\n  c₁(ln b)³/ln ln b ≤ |J| ≤ b^(1/3−δ) (c₁ < 0.0876), every position p of the band Θ₁ of `W2/P4T-TOP-BAND.md` §5.1 and every\n  w ∈ J: #{n ∈ I_b : digit_p(n) = w, every label of J exactly once among the b digits of n², n³} ≤ C_A·#{n ∈ I_b : digit_p(n) =\n  w}·P_b(1_J) + b^(−3)#I_b·P_b(1_J). It follows from the fibre statement (TB*) and from the comparison (CF_η) at precision\n  b^(−3)P_b(1_J); whether it follows from the report's own (TB) is not shown. Nothing moves for conjectures 1, 2, 4. Files:\n  `W2/P4-SINGLE-LABELS.md`, `W2/P4T-TOP-BAND.md`, `W2/P4T2-BAND-JOINT.md`.",
+  "new": "- **(P4) Single labels: two-sided for up to b^(1/3−δ) labels prescribed once; (TBA) proved.** For a set J of labels and\n  prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the multinomial model.\n  *State:* for labels prescribed once (SL.4; written, refereed once, repairs confirmed by the referee, not in Lean): for every\n  δ ∈ (0, 1/3) and b ≥ b₅(δ) (effective) with b mod 5 ≠ 1, every J with |J| ≤ b^(1/3−δ) has\n  |#E(J, 1_J)/(#I_b·P_b(1_J)) − 1| ≤ 7b^(−δ/2), and the averaged top-band statement (TBA) holds with C_A = 6 for b ≥ b_A(δ). It\n  rests on the record's refereed lemmas (line E's, checked once; SL.1–SL.3's) and two audited Lean statements; no open\n  hypothesis. The lower bound for prescribed multiplicities, #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for M ≤ b^(1/3−δ), is SL.1's;\n  for bounded multiplicities ≥ 2 the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b (SL.1). *Open:* the same two-sided count for\n  b^(1/3−δ) < |J| ≤ b^(1/2−δ) (the narrowest open statement of `W3/P4-TBA.md` §6; the exponent 1/3 comes from three losses of the\n  method, each with a named repair, none done); multiplicities ≥ 2 beyond SL.1 (the edge moment bound (BM)). Nothing moves for\n  conjectures 1, 2, 4. Files: `W2/P4-SINGLE-LABELS.md`, `W2/P4T-TOP-BAND.md`, `W2/P4T2-BAND-JOINT.md`, `W3/P4-TBA.md`.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 178,
+  "old": "writing); the exact product for 2q, q ≥ 47 (in writing).**",
+  "new": "writing); the exact product for every 2q, q ≥ 5 prime (in writing).**",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 199,
+  "old": "at q = 61, k = 7; the record's exact count at level 3 under the depths 4 and 5 for 47 ≤ q ≤ 73); for q = 5, 7, 11 the bound holds at\n  every depth by exact counts.",
+  "new": "at q = 61, k = 7; the record's exact count at level 3 under the depths 4 and 5 for 47 ≤ q ≤ 73); and for every prime 5 ≤ q ≤ 61 (TB.12;\n  written, refereed once, not in Lean): Proposition H with five exact integers per prime, counted by three programs, so the product\n  bound holds at every depth for every prime q ≥ 5.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 202,
+  "old": "*Open:* the product bound at q = 13, 17, 19, 23, 29, 31, 37, 41, 43 for depths 6 to q;\n  level 5",
+  "new": "*Open:* level 5",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 86,
+  "old": "refereed once, not in Lean) and for q = 5, 7, 11 by exact counts; it is open at q = 13 to 43 for depths 6 to q.",
+  "new": "refereed once, not in Lean) and for every prime 5 ≤ q ≤ 61 (TB.12, ours; written proof plus exact integers per prime, refereed once, not in Lean), so for every prime q ≥ 5.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 336,
+  "old": "(d) Nothing in the record implies (TB) or (TBA):\n  line E's E3 conditions only",
+  "new": "(d) Nothing in the record before SL.4 implied (TB) or (TBA) (SL.4 proves (TBA) by another route: marks on the top positions and a\n  ladder in the top discard):\n  line E's E3 conditions only",
+  "times": 1
+ }
+]

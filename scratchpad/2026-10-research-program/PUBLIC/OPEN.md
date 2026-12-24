@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-24 05:30 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-24 06:45 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -175,7 +175,7 @@ from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2
 readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX/`. Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P15.
 
 - **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing); every base with an explicit constant (in
-  writing); the exact product for 2q, q ≥ 47 (in writing).** TB.1 (ours, in writing) and TB.2 (contributed, pull request 158): for prime b the bound T_k(b) ≤
+  writing); the exact product for every 2q, q ≥ 5 prime (in writing).** TB.1 (ours, in writing) and TB.2 (contributed, pull request 158): for prime b the bound T_k(b) ≤
   (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤ (b − 2)·∏_{i=1}^{L−1}(b − 2i) are proved in Lean on the pinned
   definitions; for every prime power b = p^a, T_k ≤ (b − p^⌊a/2⌋ − 1)·∏_{1≤i<k}(b − 2i) in writing. TB.3 (ours; written,
   refereed once): for every base T_1(b) = b − ∏_{p^a∥b}(p^⌊a/2⌋ + 1), and T_k(b) ≤ 2.55·T_1(b)·∏_{1≤i<k}(b − 2i) for every
@@ -196,10 +196,10 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   for q ≥ 149. *The product bound at every depth for 2q (TB.11; written, refereed once with the referee's own rigorous computation,
   not in Lean):* "T_k(2q) ≤ T_1(2q)·∏_(1≤i<k)(2q − 2i) for every prime q ≥ 47 and every k ≥ 1": by hand for q ≥ 1000, and two
   computed parts (the inequality (4.1) evaluated rigorously by the referee for the 154 primes 47 ≤ q ≤ 997, least margin 0.0319683…
-  at q = 61, k = 7; the record's exact count at level 3 under the depths 4 and 5 for 47 ≤ q ≤ 73); for q = 5, 7, 11 the bound holds at
-  every depth by exact counts. The per-level form is computed by TB.11's Theorem 2 on explicit ranges (every level
-  1 ≤ i ≤ 39009 at q = 100003, for example). *Open:* the product bound at q = 13, 17, 19, 23, 29, 31, 37, 41, 43 for depths 6 to q;
-  level 5 at the primes 71 ≤ q ≤ 139; the gaps below the thresholds at each level; the levels between about √(q/96) and q − 1
+  at q = 61, k = 7; the record's exact count at level 3 under the depths 4 and 5 for 47 ≤ q ≤ 73); and for every prime 5 ≤ q ≤ 61 (TB.12;
+  written, refereed once, not in Lean): Proposition H with the exact integers of depth 4 per prime, counted by three programs, so the product
+  bound holds at every depth for every prime q ≥ 5. The per-level form is computed by TB.11's Theorem 2 on explicit ranges (every level
+  1 ≤ i ≤ 39009 at q = 100003, for example). *Open:* level 5 at the primes 71 ≤ q ≤ 139; the gaps below the thresholds at each level; the levels between about √(q/96) and q − 1
   (outside Theorem 2's computed ranges), of
   which, in the TB.9 referee's words, "at the top level i = q − 1 every node with more than b − 2i children lies at the residue
   3s ≡ −1, and level q − 1 follows from one inequality on the residual class R_{q−1}, which holds in the counts but is not proved"
@@ -222,22 +222,17 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   finite b. The problem as posed: the same for the leading digits (state the carry convention), and for k + k′ ≤ L the number of
   n ∈ I_b whose 2(k + k′) end letters are distinct: N_b·exp(b·G(2(k + k′)/b) + o(b)). Then the first overlap layers,
   k + k′ = L + o with o fixed, at finite b (the record has small overlaps only through `E3`, b ≥ 2^100).
-- **(P4) Single labels: lower bound for up to b^(1/3−δ) labels, two-sided for about (ln b)³/ln ln b labels prescribed once.** For
-  a set J of labels and prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the
-  multinomial model. *State (SL.1–SL.3), in the referees' sentences:* "over all b digits of n², n³ on I_b,
-  #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for every J, m with M ≤ b^(1/3−δ), b ≥ b₁(δ), b ≢ 1 mod 5" (SL.1); "for every
-  ε ∈ (0, 1/8] and c₁ < 1/(6√3·ln 3) ≈ 0.0876 there is b₄ such that for every b ≥ b₄ with b mod 5 ≠ 1 and every set J of
-  q ≤ c₁(ln b)³/ln ln b labels, each prescribed exactly once, the number of roots of I_b in which each label of J occurs exactly
-  once among the b digits of n², n³ lies between (1 − 2ε) and (1 + 3ε) times #I_b·P_b(1_J)" (SL.3); for bounded multiplicities
-  ≥ 2 the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b (SL.1). Written proofs, conditional on line E's E1, M1 (and, for SL.2
-  and SL.3, Lemma 1.2), each checked once. *Open:* "(TBA) for c₁(ln b)³/ln ln b ≤ |J| ≤ b^(1/3−δ) (the narrowest open
-  statement), and for multiplicities ≥ 2 also (BM)" (SL.3). (TBA), as stated in `W2/P4T2-BAND-JOINT.md` §7: there are an
-  absolute C_A and, for each δ ∈ (0, 1/3), a b_A(δ), such that for every b ≥ b_A(δ) with b mod 5 ≠ 1, every label set J with
-  c₁(ln b)³/ln ln b ≤ |J| ≤ b^(1/3−δ) (c₁ < 0.0876), every position p of the band Θ₁ of `W2/P4T-TOP-BAND.md` §5.1 and every
-  w ∈ J: #{n ∈ I_b : digit_p(n) = w, every label of J exactly once among the b digits of n², n³} ≤ C_A·#{n ∈ I_b : digit_p(n) =
-  w}·P_b(1_J) + b^(−3)#I_b·P_b(1_J). It follows from the fibre statement (TB*) and from the comparison (CF_η) at precision
-  b^(−3)P_b(1_J); whether it follows from the report's own (TB) is not shown. Nothing moves for conjectures 1, 2, 4. Files:
-  `W2/P4-SINGLE-LABELS.md`, `W2/P4T-TOP-BAND.md`, `W2/P4T2-BAND-JOINT.md`.
+- **(P4) Single labels: two-sided for up to b^(1/3−δ) labels prescribed once; (TBA) proved.** For a set J of labels and
+  prescribed multiplicities, the number of roots in which each label of J occurs as prescribed, against the multinomial model.
+  *State:* for labels prescribed once (SL.4; written, refereed once, repairs confirmed by the referee, not in Lean): for every
+  δ ∈ (0, 1/3) and b ≥ b₅(δ) (effective) with b mod 5 ≠ 1, every J with |J| ≤ b^(1/3−δ) has
+  |#E(J, 1_J)/(#I_b·P_b(1_J)) − 1| ≤ 7b^(−δ/2), and the averaged top-band statement (TBA) holds with C_A = 6 for b ≥ b_A(δ). It
+  rests on the record's refereed lemmas (line E's, checked once; SL.1–SL.3's) and two audited Lean statements; no open
+  hypothesis. The lower bound for prescribed multiplicities, #E(J, m) ≥ (1 − 7b^(−δ/2))·#I_b·P_b(m) for M ≤ b^(1/3−δ), is SL.1's;
+  for bounded multiplicities ≥ 2 the ratio lies in [1 − 2ε, 1 + 5ε] for M ≤ ε·log₃ b (SL.1). *Open:* the same two-sided count for
+  b^(1/3−δ) < |J| ≤ b^(1/2−δ) (the narrowest open statement of `W3/P4-TBA.md` §6; the exponent 1/3 comes from three losses of the
+  method, each with a named repair, none done); multiplicities ≥ 2 beyond SL.1 (the edge moment bound (BM)). Nothing moves for
+  conjectures 1, 2, 4. Files: `W2/P4-SINGLE-LABELS.md`, `W2/P4T-TOP-BAND.md`, `W2/P4T2-BAND-JOINT.md`, `W3/P4-TBA.md`.
 - **(P5) Withdrawn.** It asked for a member of the family of `C6A/PROOF.md` §1 with D(n) ≥ (13/15 − o(1))·b and a
   matching upper bound. The table it rested on was a model's output and was wrong off the canonical member: no
   member attains 13/15. The corrected question (three-lane members: ideal packing 0.90, disjoint exterior families) is

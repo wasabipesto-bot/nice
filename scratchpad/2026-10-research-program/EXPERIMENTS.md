@@ -5,6 +5,73 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## SL.4 Single labels prescribed once: the count is within 7·b^(−δ/2) of the model for up to b^(1/3−δ) labels, and the averaged statement (TBA) holds with the constant 6 (ours; a written proof; refereed once, two defects in the size conditions found by the referee and repaired, the repaired places read again by the referee; not in Lean; problem P4) (2026-12-24 04:02–06:21 UTC, referee to 06:39 UTC with its confirmation of the repairs, a remark of §4.4 corrected by the director at 06:41 UTC; `W3/P4-TBA.md`, `W3/pa/`, `W3/REFEREE-P4-TBA.md` (its final table, section "Confirmation of the repairs", is the authority), `W3/pa-ref/`)
+
+- **Corollary U4** (proved as stated): for every δ ∈ (0, 1/3) there is an effective b₅(δ) such that for every b ≥ b₅(δ) with b mod 5 ≠ 1
+  (composite b: also 6^ω(b) ≤ b^(δ/2), 14·3^ω(b) ≤ b^δ, as in Corollary B1) and every J with |J| ≤ b^(1/3−δ):
+  |#E(J, 1_J)/(#I_b·P_b(1_J)) − 1| ≤ 7b^(−δ/2). The upper bound is new (Theorem U4); the lower bound is the record's Corollary B1 (SL.1).
+- **Theorem U4** (proved as stated, under (S₄) (i)–(viii); (viii), μ* ≥ ε/3, is the repair of defect 1). **Theorem TBA** (proved as
+  stated, for b ≥ b₆(δ)), and **"(TBA) of P4T §5.1 holds with C_A = 6", for b ≥ b_A(δ)** (proved as stated). **Proposition 5.1**: its
+  first display under (S₄) (i)–(viii) and "≤ 3b^(−δ/2)·P_b(1_J) for b ≥ b₅(δ)" proved as stated; the weighted form after it is [J],
+  not proved and not used. Also proved as stated: Lemma AC with Remark (M), Lemma AC′, the marks (ψ1)–(ψ4), Proposition X′ (on line
+  E's Proposition X), Lemma ME with its Claim, Lemma EN, Lemma TOP-k′, Lemma TOP-low, Lemma PL with its addendum.
+- **The two defects** (found by the referee, repaired, the repairs confirmed): (1) (S₄) did not give μ* > 0: the referee's
+  counterexample to Theorem U4 as first written (b = 2^(10^14 + 1), δ = 2.46·10⁻¹³, an integer q near b^(1/3−δ): (S₄)(i)–(vii) true,
+  μ* = −2.4931·10⁻⁵); it lies below b₅(δ), so Corollary U4 was not touched. (2) (S₅) was false for small q (its clause ρ₂′ ≤ ρ₂ fails
+  for q = 1..6 to 1..39 at δ = 0.3 to 0.05) and was not what the proof of Theorem TBA uses; replaced by its two uses and by the two
+  conditions (B1), (B2) of b₆(δ).
+- **What it rests on** (the referee): the record's lemmas taken with their referees' verdicts: line E's Lemmas B, F, Proposition X (its
+  proof read, not re-derived), Lemma 1.1 and D3, D4 (`PUSH24/E/PROOF.md`, `LEAN610/BLUEPRINT-6.md`; `PUSH24/E/CHECK.md`: correct, with
+  its remark G1); Lemma W, Lemma G, Lemma LOW, Lemma TOP and Corollary B1 (`W2/P4-SINGLE-LABELS.md`, refereed); Lemma TOP-k
+  (`W2/P4T2-BAND-JOINT.md`, refereed); (TBA) and Theorem S (`W2/P4T-TOP-BAND.md`, refereed); two Lean statements, `invTop` and
+  `linear_sum_bound` (`LEANC/weyl-top/`, audited), whose source the referee read. "No open hypothesis"; "Nothing is used more strongly
+  than it is stated and refereed."
+- **The computations** [computed, the referee's `W3/pa-ref/`]: exact chains of the exponents and constants (Lemma AC from the Lean
+  exponents, the sizes of §4.4 and §5.3; "all equal to the text"); toy-size tests of two mechanisms (Lemma AC at toy size; the
+  mechanism of Lemma ME at b = 6), which support only the shape: the lemmas are empty below X = 2^226 and b = 2^100. No numerical test
+  of Theorem U4 or Theorem TBA. The author's table of §3.5 is recorded as a table only.
+- **The thresholds** are effective, not numbers. The referee's computed sizes: (S₄) holds on a grid of q from log₂ b = 24.07/δ on
+  (δ ≤ 0.2); the conditions of §5.3 and b_A from log₂ b = 1090, 2110, 7657, 30813 at δ = 0.3, 0.2, 0.1, 0.05. In the corrected form,
+  b₅(δ) = exp(O(δ⁻¹ ln(1/δ) + (1 − 3δ)⁻¹)) (a remark, not a numbered statement).
+- **Not covered by the referee:** the weighted form after Proposition 5.1; the Lean build (not re-run; its audit relied on); the
+  thresholds b₅, b₆ beyond grids of q and a few δ; any numerical test of Theorem U4 or Theorem TBA themselves.
+- **Open after this** (the author's §6): the same two-sided count for b^(1/3−δ) < |J| ≤ b^(1/2−δ) (the author's (N), the narrowest
+  open statement; the exponent 1/3 comes from three losses of the method, each with a named repair, none done); multiplicities ≥ 2
+  ((BM)). The outside Lean proof of conjecture 1 neither contains nor implies (TBA) (the author's §9).
+- **Conjectures 1, 2, 4:** no claim about the existence of nice numbers; conjecture 4 stays open.
+
+## TB.12 The product bound of Conjecture T for b = 2q at every depth for every prime 5 ≤ q ≤ 61, hence, with TB.11, for EVERY prime q ≥ 5 (ours; a written proof plus exact integers per prime; refereed once, the integers recounted by the referee's own program; not in Lean) (2026-12-24 05:35–06:13 UTC, referee 06:15–06:43 UTC; `W3/P1T-SMALL-PRIMES.md`, `W3/pt2/`, `W3/REFEREE-P1T-SMALL-PRIMES.md`, `W3/pt2-ref/`)
+
+- **Theorem 3** (the referee: "proved, resting on Proposition H [P] and the 5 + 3 integers per prime [C] counted by three programs"):
+  T_k(2q) ≤ T_1(2q)·∏_(1≤i<k)(2q − 2i) for every prime 5 ≤ q ≤ 61 and every 1 ≤ k ≤ q (for k > q both sides vanish). **Corollary 4**
+  (follows from Theorem 3 and TB.11's Theorem 1): the product bound for b = 2q at every depth for every prime q ≥ 5; at q = 47, 53, 59,
+  61 both proofs apply.
+- **The verdicts:** Lemma D (a), (b) (including the node-dependent mixed pattern) and Proposition H: proved as stated, no error and no
+  gap; the §2.3 table (144 integers, 16 primes) confirmed exactly by the referee's own program; B°_k ≤ T_1·P_k for 5 ≤ k ≤ q
+  confirmed exactly at all 16 primes. Largest ratio B°_k/(T_1P_k) at the nine primes 13 to 43 (rounded up): 0.9198, 0.8815, 0.8711,
+  0.8721, 0.8923, 0.8937, 0.9081, 0.9183, 0.9165, each at k = q; least room at q = 61 (0.9416) and, among the nine, q = 13 and 41
+  (about 8 %).
+- **What it rests on** (the referee's §7): written proof: Lemma D and Proposition H, with P1T Lemma 1, Lemma 2, Lemma 3′ (a), (b) and
+  Theorem C from the refereed record (Theorem C used only at 2m + 3 ≤ j ≤ k − 1 < q); exact computation: per prime the eight
+  integers T_1 … T_4, U_4, |X_(4,1)| … |X_(4,4)|, counted by three programs with no shared code (the author's `tally.c` and `cert.py`,
+  the referee's `rref.c`; for q ≤ 17 also TB.11's referee's `rt.c`), and the exact evaluation of B°_k ≤ T_1P_k by two programs (the
+  author's `hybrid.py`/`cert_check.py`, the referee's `beval.py`); nothing in Lean. Proposition H was also tested part by part
+  against exact full trees (b = 10, 14, 22, 26; 596 comparisons, 0 parts below the true count).
+- **The level-by-level inequality T_(i+1) ≤ (b − 2i)·T_i is NOT part of this entry**, except at b = 26, where the full exact tree is
+  counted: T_1 … T_13 = 22, 477, 8,501, 124,182, 1,460,388, 13,485,392, 94,382,112, 479,208,297, 1,658,857,420, 3,572,862,338,
+  4,122,356,277, 1,902,776,240, 146,416,039. By the referee's table: T_1, T_2 from the record and three programs (rt.c, ptree,
+  rref), T_3, T_4 also from tally.c and cert.py; T_5 … T_8 from the record and three programs; T_9 from three programs (rt.c, ptree,
+  rref); T_10 … T_13 from two (ptree, rref); the 90 class sizes of depth ≤ 12 equal. So at b = 26 the product bound and
+  T_(i+1) ≤ (b − 2i)T_i for 1 ≤ i ≤ 12 hold by two independent counts.
+- **Lemmas V, W, W4** (unit nodes; the twin rule and the rule mod 4): proved as stated (full reading). Theorem 3 does not use them.
+  The author's computed remark (§3.4, floating point, not refereed numerically): with W4 the accounting (4.1) of TB.11 closes at eight
+  of the nine primes and fails at q = 13. §3.4 is not part of this entry.
+- **Not covered** (the referee): P1T Lemma 2, Lemma 3′, Theorem C and TB.11's Theorem 1 not re-derived; the author's per-node tests
+  (`wtest.c`, `xcheck.py`) not re-run, `acc41.py` and the figures of §3.4 not re-evaluated, §4's cost estimates for q ≥ 17 not
+  checked; no second referee of §2.
+- **Open:** the per-level form (Conjecture T itself) for 2q outside the computed ranges; 2q² beyond level 4; other composite bases.
+  Nothing is claimed about nice numbers; no status of the twelve conjectures changes.
+
 ## TB.11 The product bound of Conjecture T for bases b = 2q at EVERY depth, for every prime q ≥ 47 (ours; a written proof with two computed parts; refereed once, the referee's own rigorous computation included; not in Lean) (2026-12-24 03:58–05:27 UTC, referee 05:04–05:20 UTC, repairs 05:27:34 UTC; `W3/P1T-MIDDLE.md`, `W3/pt/`, `W3/REFEREE-P1T-MIDDLE.md`, `W3/pt-ref/` (programs `rt.c`, `acc.py`, `t2.py`, `rta.py`, `misc.py`, `samp.py` and outputs))
 
 - **Theorem 1** (the referee: "proved as stated, the computed part now being rigorous"): T_k(2q) ≤ T_1(2q)·∏_(1≤i<k)(2q − 2i) for every
@@ -43,7 +110,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   only); the tree at b = 26 beyond T₉; any exhaustive tree test at a prime q ≥ 47 (not feasible at full depth; the lemmas were tested
   exhaustively at q = 5, 7, 11, 13, 17 and by sampling at q = 47, 61, 73, 1009)."
 - **Open:** the product bound at q = 13, 17, 19, 23, 29, 31, 37, 41, 43 for depths 6 to q (q = 5, 7, 11 hold at every depth by exact
-  count); the per-level form (Conjecture T itself) above the computed ranges; composite bases other than 2q.
+  count); the per-level form (Conjecture T itself) above the computed ranges; composite bases other than 2q. [Superseded 2026-12-24 by TB.12: the product bound holds at every depth for every prime 5 ≤ q ≤ 61, so for every prime q ≥ 5.]
 - **How it sits in the record:** it completes the product bound for 2q that TB.4 to TB.8 gave for k ≤ 9 (q ≥ 521) and up to
   k ≈ √(q/96): for q ≥ 47 at every depth. It does not prove the per-level statement: level 5 itself, T₆ ≤ (b − 10)·T₅, rests for
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
@@ -201,7 +268,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Tests [computed]** (the referee): "T1 'supports' and T2 'no evidence either way' are what the fixed rules give"; T1 tests the
   main term of TOP-k (a consistency check, not evidence for the proof); "T2 does not test JT⁺ as stated (the author says so)"; the
   shape deviation is declared (shape τ = 3 untested).
-- **Open:** "(TBA) for c₁(ln b)³/ln ln b ≤ |J| ≤ b^(1/3−δ) (the narrowest open statement), and for multiplicities ≥ 2 also (BM)."
+- **Open:** "(TBA) for c₁(ln b)³/ln ln b ≤ |J| ≤ b^(1/3−δ) (the narrowest open statement), and for multiplicities ≥ 2 also (BM)." [Superseded 2026-12-24 by SL.4: (TBA) holds with C_A = 6 for every q ≤ b^(1/3−δ), b ≥ b_A(δ).]
 - **Not checked by the referee:** C10U's proofs (only the cited conditions); es_chain's proof (D2, taken as stated); line E itself;
   b₄; the composite-base absorption; run 2 of the author (`params_u3.py`) beyond the comparison of results; the author's T1/T2
   data beyond the per-base maxima.
@@ -293,7 +360,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   m ≡ 1, q ≤ b^(1/3−δ), b ≥ b_S(δ), b mod 5 ≠ 1. **Proposition 5.2** (proved as stated, C_A = 2C): the fibre statement (TB*) implies
   (TBA). In the repaired wording: "(TB*) suffices for m ≡ 1 (Proposition 5.2 and Theorem S); (TB*) strengthens the report's (TB) in
   three ways (§5.3); **whether the report's (TB) itself suffices is not shown.**" For multiplicities ≥ 2 a second open input
-  remains, the edge moment bound (BM). (TBA) and (TB*) are well posed and OPEN.
+  remains, the edge moment bound (BM). (TBA) and (TB*) are well posed and OPEN. [Superseded 2026-12-24 by SL.4: (TBA) holds with C_A = 6 for every q ≤ b^(1/3−δ), b ≥ b_A(δ).]
 - **Tests [computed]:** the protocol fixed before the programs and runs; run A exhaustive at 12 bases 17 ≤ b ≤ 30 (the referee
   recounted b = 23: all 46 per-position counts match); run B with 3·10⁸ samples at b = 102, 128, 199, 200, with the two declared
   deviations from the protocol (3·10⁸ samples; model controls at 10⁸). By the rules fixed before the runs the verdict is **"no

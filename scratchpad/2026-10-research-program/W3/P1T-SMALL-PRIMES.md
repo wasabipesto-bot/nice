@@ -3,25 +3,32 @@
 *One agent of this program, working alone. Started Thu Dec 24 05:35:13 AM UTC 2026 (`date -u` in the same call). Working files `W3/pt2/`.
 Labels: [P] proved here, [C] computed (program and range), [J] judgement, [L] a lead not re-proved, [T] taken from
 the refereed record. "MID" = `W3/P1T-MIDDLE.md` (refereed once, `W3/REFEREE-P1T-MIDDLE.md`); "P1T", "ALL" as there.
-Nothing in this file has been refereed.*
+Refereed once: `W3/REFEREE-P1T-SMALL-PRIMES.md` (the dated line is in the State section); §3.4 is not refereed numerically.*
 
 ## State and next step
 
-State at Thu Dec 24 06:13:24 AM UTC 2026 (`date -u` in the same call). The assignment is handed back with this state.
+State at Thu Dec 24 06:46:30 AM UTC 2026 (`date -u` in the same call). The assignment is handed back with this state.
 
-- **Written and computed, not refereed:** Theorem 3 (§0, §2): the product bound T_k(2q) ≤ T_1·P_k at every depth
+- **Written, computed, refereed:** Theorem 3 (§0, §2): the product bound T_k(2q) ≤ T_1·P_k at every depth
   for every prime 5 ≤ q ≤ 61, in particular the nine primes 13 ≤ q ≤ 43. Proof: Proposition H [P] (Lemma D of this
   file plus P1T Lemma 2, Lemma 3′, Theorem C) and, per prime, five exact integers of the nodes of depth 4 [C],
-  counted by two programs of mine at the nine primes (and by the referee's program up to q = 17).
-  With MID Theorem 1: every prime q ≥ 5 (Corollary 4).
+  counted by three programs without shared code (`tally.c` at all 16 primes, `cert.py` at the 12 primes q ≤ 43,
+  the referee's `W3/pt2-ref/rref.c` at all 16 primes). With MID Theorem 1: every prime q ≥ 5 (Corollary 4).
 - **Item 1:** Lemma V, Lemma W, Lemma W4 [P] (§3): value functions for unit nodes from the twin rule and from
-  the rule mod 4; tested per node and per class. With W4 the hybrid closes from the nodes of depth 2 alone at all
-  nine primes, and the accounting (4.1) of MID closes at eight of them, not at q = 13 (−0.26; §3.4).
+  the rule mod 4; tested per node and per class; the three lemmas are refereed. With W4 the hybrid closes from the
+  nodes of depth 2 alone at all nine primes, and the accounting (4.1) of MID closes at eight of them, not at
+  q = 13 (−0.26; §3.4; these numbers are not refereed).
 - **Item 2:** §4: the full exact tree of b = 26 is counted (T_1, …, T_13; the product bound and Conjecture T level
-  by level at b = 26 by count); cost of direct counts for the other primes.
+  by level at b = 26 by count; recounted by the referee's own program, equal); cost of direct counts for the
+  other primes.
 - **Item 3:** §5.
-- **Next step (not mine):** an independent referee reads §2 (Lemma D, Proposition H, the table of §2.3), and §3
-  if Lemmas V, W, W4 are to be used, before anything is recorded. Nothing of mine is left to run.
+- **Refereed** (this line written Thu Dec 24 06:46:30 AM UTC 2026, `date -u` in the same call): `W3/REFEREE-P1T-SMALL-PRIMES.md`, evidence
+  `W3/pt2-ref/`: no error or gap; Lemma D (a), (b), Proposition H, Theorem 3, Corollary 4 and Lemmas V, W, W4 are
+  proved as stated; §3.4 is not refereed numerically (Theorem 3 is recorded without it). Changed after the report,
+  wording and status only, no statement: the header; this section; §0 (the status words at Corollary 4, at "What
+  W and W4 give" and at "What stays open"); §2.2 (note N1: where S° ≥ S is proved); §2.4 (N2, N3: the counts by
+  other programs); §3.4 (one line added on top, the rest as it was); §4 (N2: the recount of b = 26); §5 (status);
+  §6 (one row: which referee's files); §7 (N2, N3, status). Nothing of mine is left to run.
 - **Slips:** (1) at the first run on ivory the load read 2.65 (above the 2.5 of IVORY-RULES) and five instant
   runs were started in the same call all the same; (2) three runs of `wtest` on ivory (b = 22 to depth 8, b = 26
   to depth 7, b = 34 to depth 6; 3.5·10⁷, 1.1·10⁸, 1.7·10⁸ nodes) were not timed; by the rate measured later
@@ -65,8 +72,8 @@ q ∈ {13, 17, 19, 23, 29, 31, 37, 41, 43}, and every 1 ≤ k ≤ q,
   every 5 ≤ k ≤ q (`W3/pt2/hybrid.py`); for k ≤ 4 the exact T_k ≤ T_1·P_k. Largest B°_k/(T_1P_k) over k at the
   nine primes (rounded up): 0.9198, 0.8815, 0.8711, 0.8721, 0.8923, 0.8937, 0.9081, 0.9183, 0.9165, each at k = q.
 
-**Corollary 4 [as its two sources].** With Theorem 1 of MID (every prime q ≥ 47, refereed) and Theorem 3 (not
-refereed): for every prime q ≥ 5 and every k ≥ 1, T_k(2q) ≤ T_1(2q)·∏_{1≤i<k}(2q − 2i). At q = 47, 53, 59, 61 both
+**Corollary 4 [as its two sources].** With Theorem 1 of MID (every prime q ≥ 47, refereed) and Theorem 3 (refereed,
+`W3/REFEREE-P1T-SMALL-PRIMES.md`): for every prime q ≥ 5 and every k ≥ 1, T_k(2q) ≤ T_1(2q)·∏_{1≤i<k}(2q − 2i). At q = 47, 53, 59, 61 both
 proofs apply. The level-by-level inequality T_{i+1} ≤ (b − 2i)·T_i (Conjecture T itself) is not claimed anywhere.
 
 **Lemma V, Lemma W, Lemma W4 [P]** (§3, the assignment's item 1). The b children of a unit node come in q twins
@@ -76,7 +83,7 @@ next square digits of opposite parity, which one being decided by d₂ mod 4. Fr
 functions bound the number of descendants n levels below a unit node of depth ≥ 2: W_n(f₀, f₁, π) (twin rule
 only) and the smaller W4_n(f₀, f₁, π) (with the rule mod 4).
 
-**What W and W4 give [C]** (§3.4). (i) The unit part of every bound drops by a factor θ: with W between 0.99
+**What W and W4 give [C; not refereed numerically]** (§3.4). (i) The unit part of every bound drops by a factor θ: with W between 0.99
 and 0.85 (it stalls near 0.875 for large q); with W4 it goes on falling, to 0.75 at q = 13 and 0.58 at q = 43 at
 k = q − 1. (ii) With W4 the hybrid closes with the tallies of depth J = 2 alone at every prime 11 ≤ q ≤ 61, so at
 all nine primes (largest ratio 0.9954, at q = 13, k = 12); with W only for 19 ≤ q ≤ 61; with Lemma 2 at no prime.
@@ -89,7 +96,7 @@ T_1, …, T_13 of b = 26 are in §4 (1.2·10¹⁰ nodes, 20 minutes of one M4 co
 q = 13 at every depth without any lemma, and also T_{i+1} ≤ (b − 2i)·T_i at every level 1 ≤ i ≤ 12 of b = 26.
 For q ≥ 17 only the first 6 to 10 levels are within a day.
 
-**What stays open (item 3):** for the product bound at b = 2q, q ≥ 5 prime: no prime and no depth, once Theorem 3
+**What stays open (item 3):** for the product bound at b = 2q, q ≥ 5 prime: no prime and no depth; Theorem 3
 is refereed (§5).
 
 ## 1. Setting, notation, and what is taken
@@ -159,9 +166,10 @@ Fix J ≥ 1. For 1 ≤ m ≤ J and 2 ≤ e ≤ 2J let E_J[m][e] be the number of
 even node has e ≥ 2: its two letters of digit 0, r₀² and r₀³ mod b, are even). Put
 
   S(m, n) = Σ_e E_J[m][e]·D_n(q − e, q − (2J − e)),
-  D°_n = max{ D_n(q − e, q − (2J − e)) : 2 ≤ e ≤ 2J, e ≤ q, 2J − e ≤ q },  S°(m, n) = |X_{J,m}|·D°_n ≥ S(m, n),
+  D°_n = max{ D_n(q − e, q − (2J − e)) : 2 ≤ e ≤ 2J, e ≤ q, 2J − e ≤ q },  S°(m, n) = |X_{J,m}|·D°_n
 
-and for 1 ≤ m < k: i_m = max(J, 2m + 3), n_m = min(k, i_m) − J.
+(S° ≥ S; this is proved at the end of the proof of Proposition H), and for 1 ≤ m < k: i_m = max(J, 2m + 3),
+n_m = min(k, i_m) − J.
 
 **Proposition H [P].** For 1 ≤ J < k ≤ q,
 
@@ -245,10 +253,16 @@ The same with other choices, as a measure of the room [C] (`W3/pt2/hybrid_summar
 
 ### 2.4 Tests of §2 on exact trees [C]
 
-- The tallies against a second implementation: T_i, U_J and the class sizes above every residue r₀ at J = 2, 3, 4
-  agree with the referee's exact trees `W3/pt-ref/rt_<b>*.txt` (program `rt.c`, not mine, read only) at b = 10, 14,
-  22, 26, 34: 444 numbers compared, 0 differences (`W3/pt2/xcheck.py`, `xcheck_out.txt`). The letter tallies
-  E_J[m][e] have no second implementation; B°_k does not use them.
+- The tallies against programs that are not mine. (i) T_i, U_J and the class sizes above every residue r₀ at
+  J = 2, 3, 4 agree with the exact trees `W3/pt-ref/rt_<b>*.txt` of the referee of MID (program `rt.c`, read only)
+  at b = 10, 14, 22, 26, 34: 444 numbers compared, 0 differences (`W3/pt2/xcheck.py`, `xcheck_out.txt`). (ii) The
+  referee of this file counted with a program of its own (`W3/pt2-ref/rref.c`: another digit method, no shared
+  code; `W3/REFEREE-P1T-SMALL-PRIMES.md` §3) at all 16 primes 5 ≤ q ≤ 61: T_1, …, T_4, U_4 and the |X_{4,m}|
+  equal the table of §2.3 (144 numbers, 0 differences), and the letter tallies E_4[m][e] and the unit tallies by
+  e equal the lines of `tally_<b>_4.txt`. At J = 2, 3 the referee's evaluation of B_k from its own tallies gives
+  the ratios of §2.3 to the four places printed (its `beval_J2.txt`, `beval_J3.txt`); the tallies of J = 2, 3
+  were not compared line by line. The split of the unit tallies by Π₂ (P_J[e][π], used in §3 only) has no second
+  implementation. B°_k uses no letter tally.
 - The certificate by a second pair of programs of mine, sharing no code with the first: `W3/pt2/cert.py` counts
   T_1, …, T_4, U_4 and the |X_{4,m}| from the definitions (every digit from (R′)² and (R′)³ mod b^(i+1) in Python
   integers, letters as sets, no linear digit formula), and `W3/pt2/cert_check.py` evaluates B°_k ≤ T_1·P_k from
@@ -256,9 +270,10 @@ The same with other choices, as a measure of the room [C] (`W3/pt2/hybrid_summar
   the same largest ratios as `hybrid.py` to the six places printed (`cert_check_out.txt`). `cert.py`:
   agrees with the table at b = 10, 14, 22, 26, 34, 38 (ivory, `cert_out_ivory.txt`) and at b = 46, 58, 62, 74, 82,
   86 (M4, `cert_out_m4.txt`): all twelve lines are equal to the lines made from `tally.c`, so at the nine primes
-  every integer of the certificate is counted twice. `cert_check.py` on the six lines of the M4: PASS six times
+  every integer of the certificate is counted twice by me (and a third time by the referee, see above). `cert_check.py` on the six lines of the M4: PASS six times
   with the ratios of the table (`cert_check_m4_out.txt`). The rows q = 47, 53, 59, 61 (not among the nine primes)
-  are from `tally.c` alone.
+  are from `tally.c` and from the referee's `rref.c`. The evaluation of B°_k ≤ T_1·P_k was repeated by the
+  referee's `beval.py` at all 16 primes: same largest ratios (its report §3).
 - Lemma D per node (`W3/pt2/wtest.c`: every node returns its exact numbers of descendants n levels below;
   compared with D_n of its state for every n): b = 10 (depth ≤ 5), 14 (≤ 7), 22 (≤ 8), 26 (≤ 7), 34 (≤ 6): 141,
   6 987, 16 828 261, 53 654 703, 81 744 267 even nodes, 0 violations of (a); the capped nodes among them
@@ -270,10 +285,11 @@ The same with other choices, as a measure of the room [C] (`W3/pt2/hybrid_summar
   22 (≤ 8), 26 (≤ 7), 34 (≤ 6): 119, 2 659, 274 515, 395 092, 409 113 comparisons, 0 violations.
 - Proposition H per class: every one of the parts of B_k (unit; class m for each m; capped) against the true number
   of nodes of that class at every depth of the exact trees (b = 10, 14, 22 to full depth,
-  `W3/pt/out_<b>.txt`; b = 26 to full depth, `pt2/tree_26.txt` of §4; b = 34 to depth 6, from the referee's
-  `rt_34_K5.txt` converted to `pt2/tree_34.txt`), for J = 2, 3, 4: 805 comparisons
+  `W3/pt/out_<b>.txt`; b = 26 to full depth, `pt2/tree_26.txt` of §4; b = 34 to depth 6, from
+  `rt_34_K5.txt` of the referee of MID converted to `pt2/tree_34.txt`), for J = 2, 3, 4: 805 comparisons
   (the unit part three times: Lemma 2, W, W4), none below the true count; the largest true/part ratio is
-  0.85 (`hybrid_summary.txt`).
+  0.85 (`hybrid_summary.txt`). The referee of this file repeated the comparison for the parts of B_k with its own
+  trees (b = 10, 14, 22, 26 to full depth; 596 comparisons, none below the true count; its report §4).
 
 ## 3. Unit nodes (item 1)
 
@@ -390,6 +406,9 @@ term UW4_k.
 
 ### 3.4 What W gives [C]
 
+*Not refereed numerically: the referee read Lemmas V, W, W4 (proved as stated) and did not re-evaluate the numbers
+of this subsection (its note N4); Theorem 3 is recorded without it.*
+
 (i) *The size of the saving.* θ_k = UW_k/(U_J·Π(J, k)) and θ4_k = UW4_k/(U_J·Π(J, k)) for J = 2
 (`hybrid_<b>_2.txt`):
 
@@ -474,8 +493,11 @@ every node of depth ≤ 12 with its children counted), one residue r₀ after th
 | T_k(26) | 479 208 297 | 1 658 857 420 | 3 572 862 338 | 4 122 356 277 | 1 902 776 240 | 146 416 039 |
 | T_k/(T_1P_k) | 0.0426 | 0.0148 | 0.00397 | 0.000764 | 8.82·10⁻⁵ | 3.39·10⁻⁶ |
 
-T_1, …, T_8 agree with the record and T_9 with the referee's `W3/pt-ref/rt_26_K8.txt`; T_10, …, T_13 come from this
-one program (the sum of the children counted at depth i equals T_{i+1} at every depth, an internal check only).
+T_1, …, T_8 agree with the record and T_9 with `W3/pt-ref/rt_26_K8.txt` of the referee of MID. T_10, …, T_13 were
+first counted by this one program (the sum of the children counted at depth i equals T_{i+1} at every depth, an
+internal check only) and then recounted by the referee of this file with a program of its own
+(`W3/pt2-ref/rref.c`, output `W3/pt2-ref/tree_26_K13.txt`; its report §4): T_1, …, T_13 and all 90 class sizes of
+depth ≤ 12 are equal, so the consequences below rest on two independent programs.
 Consequences [C]: (1) the product bound at q = 13 at every depth, by count alone; (2) Conjecture T level by level
 at b = 26: T_{i+1} ≤ (b − 2i)·T_i for every 1 ≤ i ≤ 12, with quotients T_{i+1}/((b − 2i)T_i) = 0.903, 0.810, 0.730,
 0.653, 0.577, 0.500, 0.423, 0.346, 0.269, 0.192, 0.115, 0.0385 (from i = 6 on within 10⁻⁴ of (b − 2i − 1)/b, the
@@ -499,13 +521,13 @@ timed one by one; the largest, b = 122, enumerates 1.6·10⁶ nodes of depth 3).
 
 ## 5. What stays open (item 3)
 
-- Product bound at b = 2q, q ≥ 5 prime, every depth: nothing, once Theorem 3 is refereed. The narrowest
-  statements a referee has to confirm: Lemma D (b) (the halving along prescribed levels), the bookkeeping of the
-  classes in Proposition H (which levels are prescribed, and that P1T Theorem C is applied only at levels
-  j ≥ 2m + 3, j < q), and the 5 integers per prime of the table in §2.3.
+- Product bound at b = 2q, q ≥ 5 prime, every depth: nothing. Theorem 3 is refereed (`W3/REFEREE-P1T-SMALL-PRIMES.md`);
+  the referee confirmed the three narrowest points: Lemma D (b) (the halving along prescribed levels), the
+  bookkeeping of the classes in Proposition H (which levels are prescribed, and that P1T Theorem C is applied only
+  at levels j ≥ 2m + 3, j < q), and the 5 integers per prime of the table in §2.3 (by its own count).
 - A proof without the depth-4 count: (a) the hybrid at J = 2 with Lemmas V and W4 closes at every prime
-  11 ≤ q ≤ 61 (§3.4 (ii)); it needs the nodes of depth 2 only and is open only in the sense that Lemmas V, W4
-  are not refereed; it fails at q = 5, 7, which are exact counts in the record. (b) The accounting (4.1) with W4
+  11 ≤ q ≤ 61 (§3.4 (ii)); it needs the nodes of depth 2 only and is open only in the sense that its
+  numbers are not refereed (Lemmas V, W4 are); it fails at q = 5, 7, which are exact counts in the record. (b) The accounting (4.1) with W4
   closes for 17 ≤ q ≤ 43 and stays open at q = 13 for k = 8, 9, 10, 11 by 0.26, 0.12, 0.04, 0.13 (§3.4 (iii)).
 - Not touched here: Conjecture T level by level (T_{i+1} ≤ (b − 2i)·T_i) at any level beyond those of the record;
   composite bases other than 2q.
@@ -520,7 +542,7 @@ All in `W3/pt2/`; every run on ivory under `nice -n 19 ionice -c3`, a memory lim
 | `hybrid.py` | D, W, W4, the parts of B_k, B′_k, B″_k, B°_k, exact comparison with T_1P_k; comparison of every part with the exact trees (`W3/pt/out_<b>.txt`, or `tree_<b>.txt` here) when present | `hybrid_<b>_<J>.txt`, `hybrid_summary.txt` |
 | `wtest.c` (`wtest b K`) | per-node test of Lemma D (a), (b), Lemma W and Lemma W4 on the exact tree to depth K | `wtest_<b>_<K>.txt` for (10, 5), (14, 7), (22, 6), (22, 7), (26, 6), (34, 5) on ivory; (22, 8), (26, 7), (34, 6) on the M4 (1, 3, 4 seconds; these replace the files of an earlier version of the program run on ivory, whose lines for Lemma D (a), (b) and Lemma W they repeat exactly) |
 | `W3/pt/ptree.c` (first assignment) | the exact tree of b = 26 to depth 12 with children (M4, `~/claude/w3-pt/full26/`, script `run26.sh`) | `tree_26.txt` |
-| `xcheck.py` | tallies against the referee's `W3/pt-ref/rt_<b>*.txt` | `xcheck_out.txt` |
+| `xcheck.py` | tallies against `W3/pt-ref/rt_<b>*.txt` of the referee of MID | `xcheck_out.txt` |
 | `cert.py` (`cert.py b …`) | second count of T_1..T_4, U_4, \|X_{4,m}\| from the definitions | `cert_out_ivory.txt` (b = 10, …, 38), `cert_out_m4.txt` (b = 46, …, 86; 23 seconds on the M4 for the six) |
 | `cert_check.py` | second evaluation of B°_k ≤ T_1P_k (J = 4) from the lines of `cert.py` | `cert_check_out.txt` (input `cert_from_tally.txt`, the numbers of the table), `cert_check_m4_out.txt` (input `cert_out_m4.txt`) |
 | `acc41.py` | (4.1) with the unit term replaced by W and by W4 (floating point for the even part) | `acc41_out.txt` |
@@ -531,17 +553,25 @@ of these: `python3 -I cert.py 86 > c.txt; python3 -I cert_check.py c.txt` (secon
 
 ## 7. Not checked
 
-- Nothing in this file has been refereed. Lemma D, Proposition H, Lemma V, Lemma W, Lemma W4 are written here
-  for the first time. Lemma W4 was written last.
-- The class sizes of depth 4 are confirmed by a program that is not mine (the referee's `rt.c`) only at b ≤ 34
-  (q = 5, 7, 11, 13, 17); beyond that, at b = 38, 46, 58, 62, 74, 82, 86, by my two programs `tally.c` and `cert.py` (no shared code, but
-  one author), and at b = 94, 106, 118, 122 by `tally.c` alone. `rt.c` can recount them (its tables allow
-  b ≤ 64; b = 74, 82, 86 need them enlarged) in a few seconds each.
-- The letter tallies E_J[m][e] and P_J[e][π] (used by B_k, B′_k, B″_k, not by B°_k) have no second implementation;
-  `wtest.c` computes states independently of `tally.c` only in the sense of a second program of mine.
+Refereed once (`W3/REFEREE-P1T-SMALL-PRIMES.md`, evidence `W3/pt2-ref/`): Lemma D (a), (b), Proposition H, Theorem 3,
+Corollary 4, Lemma V, Lemma W, Lemma W4 are proved as stated, no error or gap. Three items of the first version
+of this section are now checked by the referee's own programs (no code shared with mine):
+- the class sizes of depth 4, with T_1, …, T_4 and U_4, at all 16 bases b = 10, …, 122 (its §3); before, a program
+  not mine (`rt.c` of the referee of MID) had confirmed them at b ≤ 34 only;
+- the letter tallies E_4[m][e] and the unit tallies by e at all 16 bases (its §3); before, they had no second
+  implementation;
+- T_1, …, T_13 of b = 26 with the 90 class sizes of depth ≤ 12 (its §4); before, T_10, …, T_13 came from `ptree`
+  alone.
+
+Still not checked:
+- §3.4 is not refereed numerically: θ and θ4, the hybrid at J = 2 with W and W4, and the margins of (4.1) are my
+  computations alone. `acc41.py` is floating point for the even part; its margins were not enclosed rigorously
+  (the smallest in absolute value is 0.04, at q = 13, k = 10, with W4). Nothing is deduced from it.
+- The letter tallies at J = 2, 3 were not compared line by line with another program (the referee's ratios of
+  B_k at J = 2, 3, from its own tallies, agree with mine); the split P_J[e][π] of the unit tallies by Π₂ (used by
+  B′_k, B″_k only) has no second implementation; `wtest.c` computes states independently of `tally.c` only in the
+  sense of a second program of mine.
+- The per-node tests of `wtest.c` and `xcheck.py` were not re-run by the referee.
 - P1T Lemma 2, Lemma 3′, Theorem C and MID Theorem 1 are taken as refereed; I did not re-derive Theorem C
-  (it rests on TB.3 Lemma 3).
-- `acc41.py` is floating point for the even part; its margins were not enclosed rigorously (the smallest in
-  absolute value is 0.04, at q = 13, k = 10, with W4). Nothing is deduced from it.
-- T_10, …, T_13 of b = 26 (§4) come from one program, `ptree`; no second count.
-- The estimates of §4 for the other primes are extrapolations.
+  (it rests on TB.3 Lemma 3), nor did the referee.
+- The estimates of §4 for the other primes are extrapolations, not checked by the referee.

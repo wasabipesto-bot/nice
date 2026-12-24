@@ -5,11 +5,12 @@ range), [J] judgement, [L] lead from elsewhere, not re-proved.
 
 ## State and next step
 
-- (@@STATE_TIME@@) **Finished. No reduction of Orthogonal Vectors to the pinned problem was found.** The report
+- (2026-12-24 06:45 UTC) **Finished. No reduction of Orthogonal Vectors to the pinned problem was found.** The report
   says at which condition the attempt fails (the window clause, §5 and §6) and with which test (§7), what is
   proved on the way (§2, §3, Lemma T1, Lemma W1, Lemma R, Propositions Q and Q′), and what weaker statement
   survives (§8). All sections 0 to 9 are written.
-- Computations, all on the M4 in `~/claude/w3-c4b/` (nice 19, one at a time), outputs copied to `W3/c4b/`:
+- Computations, all on the M4 in this assignment's folder `w3-c4b` of the leased directory (nice 19, one at a
+  time), outputs copied to `W3/c4b/`:
   `selftest.py` (PID 7759, started 06:25:20 UTC), `exp_rect.py` for seven bases (PID 7829, started 06:26:52 UTC),
   `exp_ov.py` for four bases (PID 7916, started 06:28:59 UTC), `b3_test.py` (PID 8159, started 06:36:30 UTC).
   All four have ended.
@@ -41,8 +42,9 @@ in §9, nothing on eventeo).
    b ≥ 1.385·d − 2 (b ≥ 5d − 3 with one marker digit per coordinate); if each copy pair passes the window with
    probability at most e^(−γb), repeating prefixes and suffixes gives a subquadratic algorithm for Orthogonal
    Vectors in dimension c·log₂ N only for c < 2δ·ln 2/(βγ(2 − δ)) with β = 1.385 or 5: with the measured
-   γ ≈ 0.047, c < 22·δ/(2 − δ), respectively c < 6·δ/(2 − δ). A bounded dimension, where the conjecture says
-   nothing.
+   γ ≈ 0.047, c < 21·δ/(2 − δ), respectively c < 5.9·δ/(2 − δ). A bounded dimension, where the conjecture says
+   nothing. This covers encodings in which non-orthogonal pairs fail at clause 2 (the encoding of the brief),
+   not one in which they would fail at the window (scope paragraph of §6.2).
 4. **[P] Digit control at the bottom (§3):** for a unit y₀ the pair (digit i of y², digit i of y³) runs, as digit i
    of y varies, over exactly the b points of one line 3y₀(σ − c) ≡ 2(κ − c′) (mod b); so one of the two digits can
    be prescribed (subject to a parity condition when b is even, a condition mod 3 when 3 | b) and never both
@@ -437,8 +439,9 @@ proof that none exists.
   The two known mechanisms of control need what clause 2 forbids (short suffixes and sparse prefixes, C4.1) or
   reach only the leading digits (smooth prefixes, Lemma W), §5.3. On families built for clauses 1 and 2 the
   window passes at the rate (1 − |F|/b)^s ≈ e^(−0.047·b) ([C], §7), a pointwise reduction needs a rectangle of
-  side 2^⌊d/2⌋ with rate 1 ([P], Lemma R), and replication pays only up to dimension about 6·log₂ N ([P],
-  Proposition Q).
+  side 2^⌊d/2⌋ with rate 1 ([P], Lemma R), and replication on top of an encoding through clause 2 pays only up
+  to dimension about 21·(δ/(2 − δ))·log₂ N, about 6·(δ/(2 − δ))·log₂ N with one marker per coordinate ([P],
+  Propositions Q and Q′, with the measured rate as hypothesis).
 - **These routes fail, for these reasons** (none of this says that no reduction exists): (1) encoding through
   D(x) ∩ E(y) with the window left to chance: the window rate, §7, and Proposition Q; (2) transplanting C4.1
   (the window carries the inner product): its window identity needs y² < B and a sparse prefix, and then clause 2
@@ -448,8 +451,11 @@ proof that none exists.
   (5) closed forms for the top digits (denominators (b ∓ 1)^j): repeats between the list of x² and that of x³,
   §4; (6) encoding through the residue condition (ii): R_b is a product set over the prime factors of b − 1 (for
   even b and squarefree b − 1 it is {r : r ≡ 0 or −1 mod each prime}), and x ≡ u_j, y ≡ v_j − 1 (mod p_j) would
-  make (ii) say exactly ⟨u, v⟩ = 0; but d distinct odd primes dividing b − 1 force b ≥ e^((1+o(1))·d·ln d), so
-  b^k is not N^(o(1)) [P, one line: b − 1 ≥ p_1 ⋯ p_d].
+  make (ii) say exactly ⟨u, v⟩ = 0; but [P] whenever (ii) is the clause that separates orthogonal from
+  non-orthogonal pairs, u ↦ x_u mod (b − 1) is injective (the argument of Lemma R with the unit vectors), so
+  b − 1 ≥ 2^d ≥ N^c (with d odd primes, b − 1 ≥ 3^d); a single prefix then has at least
+  (ℓ − 1)·log₂ b ≥ ((b − 12)/10)·log₂ b > N bits for N ≥ 2^11, so writing the instance already costs more than N²,
+  and b^k is not N^(o(1)) for any k ≥ 1.
 
 **What survives, under the Orthogonal Vectors conjecture.**
 - [L] C4.1 (refereed twice elsewhere): no poly(b)·(M^(2−δ) + Z) algorithm for the relative with clause 2 replaced
@@ -474,15 +480,20 @@ did not attempt it.
 ## 9. Weakest step, what was not covered, slips, what runs
 
 - **Weakest step.** Everything labelled [P] is elementary (Lemmas B1, T1, W1, R; Corollary B2; Theorem B3;
-  Proposition Q is arithmetic on a hypothesis). The conclusion of the report rests on judgement at one point: that
-  no family controls the whole window together with clause 2 (§5.3, "no third family was found"). It is supported
-  by the identity of Lemma W1, by the two failed mechanisms and by the measured rates, not by a proof.
+  Proposition Q′; Proposition Q is arithmetic on two hypotheses, of which the rate p ≤ e^(−γb) is measured, not
+  proved). The conclusion of the report rests on judgement at one point: that no family controls the whole window
+  together with clause 2 (§5.3, "no third family was found"). It is supported by the identity of Lemma W1, by the
+  two failed mechanisms and by the measured rates, not by a proof. The second weakest: replication is excluded
+  only for encodings in which non-orthogonal pairs fail at clause 2 (the scope paragraph of §6.2).
 - **Not covered.** Lemma W1 for odd L (the tests of §7 include odd L; the identity is written for even L only).
   A proof of marker placement and of the residue condition x ≡ r₁, y ≡ r₂ (mod b − 1) on the suffix side (both
   are single forced digits in the sense of Remark 2 of §3; in the search they are met by trying). Any proof on
   the prefix side. Dimensions other than 5 and seeds other than 1 in `exp_ov.py`; bases above 102 there. Reductions
   from problems other than Orthogonal Vectors, and randomised reductions other than the replication of
-  Proposition Q. No statement was formalised for the pinned machine; nothing was compiled.
+  Proposition Q. An encoding in which non-orthogonal pairs fail at the window and the base is o(d) (§6.2, scope).
+  The equidistribution statement behind (Q) of §8. No statement was formalised for the pinned machine; nothing
+  was compiled. The [P] items were checked by me only (and by the tests of §7 where a test exists): no second
+  reader.
 - **Slips against the rules.** (1) My first start of `selftest.py` was on ivory with the load read in the same
   command: the load was 3.24, above the limit of 2.5, and the run started anyway; it stopped at an import error
   after 0.04 s. Nothing else was computed on ivory. (2) This report held only its first entry from 04:47 UTC
@@ -490,3 +501,9 @@ did not attempt it.
   (3) On the M4 one busy count (before PID 7916) was read in a call that also copied output files, not in a call
   of its own; the count was 1 each time. (4) The M4 runs were shell loops of several Python runs in sequence under
   one recorded PID each; the PIDs of the individual Python runs were not recorded.
+- **What runs.** Nothing. Checked at 2026-12-24 06:45 UTC: on the M4 none of the PIDs 7759, 7829, 7916, 8159 exists
+  (`ps -p`); on ivory `ps -o pid,ni,etimes,cmd -u $USER` shows no process of this assignment (the user's other
+  processes there belong to other sessions and were not touched); nothing was started on eventeo and no keep-up
+  file was created there. Files of mine: `W3/C4-REFUTE.md`, `W3/c4b/` (five programs, four outputs), and the
+  copies in the folder `w3-c4b` on the M4 (programs, outputs, empty error files). Nothing else was changed. The
+  docstring of `selftest.py` says "on ivory"; it was run on the M4 (the file is left as it was run).
