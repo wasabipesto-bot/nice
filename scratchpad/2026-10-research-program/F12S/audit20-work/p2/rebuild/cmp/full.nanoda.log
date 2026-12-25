@@ -1,0 +1,16 @@
+theorem F12S.R14.c12_41a_R14 : F12S.R14.Half41a := _
+
+def F12S.R14.Half41a :
+  Sort 0 :=
+  forall (i : Nat),
+  LE.le (OfNat.ofNat 23) i → LE.le i (OfNat.ofNat 57) → F12S.NoTwoRun
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 2) i)) (OfNat.ofNat 1))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 53395 declarations with no errors
+MEASURE wall_s=617.9 peak_rss_MiB=1446 user_s=1798.7 sys_s=42.0 exit=0

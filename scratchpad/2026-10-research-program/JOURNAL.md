@@ -4,6 +4,10 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-25: recorder round 122; round 14 of the Lean package
+
+- **Recorder, 2026-12-25 00:54 UTC (round 122):** F12S.21 recorded: round 14 of the Lean package, `F12S.R14.c12_41a_R14 : Half41a` (bases 3·2^i + 1, 23 ≤ i ≤ 57; one half of `c12_41`, the field not proved), audited, VERIFIED WITH RESERVATIONS (R1), second kernel "Checked 53395 declarations with no errors"; NOT integrated (13 hypotheses; pin unchanged; not a Lean proof of conjecture 12); F12S.20's integration and next lines brought to the current state; the audit report lifted by name; README section of conjecture 12; not pushed.
+
 ## 2026-12-24: recorder round 103; five Lean audits; a power interruption; wave 3
 
 - **Recorder, 2026-12-24 04:01 UTC (round 103):** round 102 published and synced at 22:53 and 22:54 UTC on 2026-12-23. A power interruption at the machines' site at 02:14–02:15 UTC restarted three runs (the integration build, the P6 Part B verification, the level-5 count at q = 67) and stopped track N's kernel stream; it changes no result. The user's order of about 03:45 UTC is in `DECIDED.md` (last section): no budget ceiling until the limit, the two meters balanced, new subagents on the stronger model. Wave 3 started at 03:58 UTC; nothing of it is recorded. The Lean line: five hypotheses of the assembly (`c12_69`, `c12_63i` from `c12_67` and `c12_68`, `c12_55s`, `c12_62`, `c12_32`) are proved in Lean as stand-alone theorems, each audited from a rebuild from empty, and are not yet integrated; the package remains a Lean check of the assembly from 20 hypotheses, not a Lean proof of conjecture 12, and no hypothesis is discharged in it; the integration build runs and its published copy is unchanged. Recorded: F12S.15, SL.3, TB.10.

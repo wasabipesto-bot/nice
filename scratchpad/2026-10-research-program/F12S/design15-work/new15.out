@@ -1,0 +1,5 @@
+W0 cube3_digits41: i = 3..13, the digits with 9y^3 = +-9 (mod m) are exactly 3 and m - 3
+W1 three_end41: labels 27 = 27 (k = 2, a = 3) and 81 = 81 (k = -2, a = 9) for m = 100..4000 and 3*2^i, i = 6..70; largest m < 100 where an identity fails: 81
+W2 mthree_end41: exponents 8..70 where the construction fails: [] | works for every i from 8 to 70
+L  section 8 modulo 128: residues [1, 41, 51, 77, 87, 127] ; of the 36 ordered pairs only the 6 diagonal ones pass both interior tests
+TT two thresholds: E + E' <= L + 1 and E <= E' for i = 58..70 (so u + v >= L - 1 ... see the design; u < E forces v >= E')

@@ -1,0 +1,22 @@
+A0: largest failing m in [1,1.2e6]: 299619
+A2 d=1 cost=0.497157 margin=0.002843  (the text's form, with -1/2 and 47.2: 0.475442)
+   A2 d=1 first fails going down at i=21
+A2 d=8 cost=0.474373 margin=0.025627  (the text's form, with -1/2 and 47.2: 0.452467)
+   A2 d=8 first fails going down at i=21
+A2 d=3 cost=0.492428 margin=0.007572  (the text's form, with -1/2 and 47.2: 0.461321)
+   A2 d=3 first fails going down at i=20
+A1: least relative margin of the squared first bound: 7.802e-06 at i=23 d=1 k=14 (.04199m)
+A1: second bound margin d=1: 0.2620
+A1: second bound margin d=8: 0.6336
+A1: second bound margin d=3: 0.0230
+A6 d=1 gamma=221/5000 R=3 largest surviving |t| = 82 (frozen bound 83)
+A7 d=1 R=384 largest surviving |t| = 6258 (frozen bound < 6300)
+A6 d=8 gamma=221/5000 R=3 largest surviving |t| = 82 (frozen bound 83)
+A7 d=8 R=384 largest surviving |t| = 6258 (frozen bound < 6300)
+A6 d=3 gamma=313/5000 R=1 largest surviving |t| = 30 (frozen bound 31)
+A7 d=3 R=128 largest surviving |t| = 2306 (frozen bound < 2310)
+A7: largest even r | m/d below 2^k0: 384, 384, 128 (i = 23, 24, 57, 100)
+s5 at i=24: False  at i=25: True
+s4 largest |t'| at i=23 with |t|<=2306: 442752
+N1: 12(E-4) > m fails last at i = 10
+FAILS: none

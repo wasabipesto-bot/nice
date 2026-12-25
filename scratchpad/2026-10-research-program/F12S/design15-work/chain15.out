@@ -1,0 +1,24 @@
+A  2b/T < 47.7                                                                 least margin 4199928338210467/51881467707308110
+A  T >= .04199 m                                                               least margin 113490710609736490625/113463689011972276224
+B  (1 + r^2/4T^2)^2 < .0012^2 r at r = 700000                                  least margin 1.008
+B  integer test size 71 d|t|q D^2 <= 10 m                                      least margin 6.86482
+B  m theta < 5 500 000: r^3 < (5.5e6*3.14*.04199)^4 * .0012^2                  least margin 1.16097
+C  47*.009 + 47.7*.0012 + 8/b^3 < .5                                           least margin 0.01976
+C  inversion at r = 3, gamma = .009: 27 < (200*3.14*.04199)^4 * .009^2         least margin 1.45059
+D  1/(3.14*.04199) < 7.59                                                      least margin 0.00554328
+D  whole error < .06                                                           least margin 0.00276
+E  delta+ - delta- <= .9837                                                    least margin 0.00089
+E  sa: |delta(0)| < 1/2 (d = 1)                                                least margin 0.2
+E  sa: |delta(0)| < 1/2 (d = 8)                                                least margin 0.5
+E  sa: |delta(0)| < 983/1000 (d = 3)                                           least margin 0.0005
+E  sb: drift d|t| lam H0/m <= 3/1000 (d = 1)                                   least margin 0.0001
+E  sb: drift d|t| lam H0/m <= 3/1000 (d = 8)                                   least margin 0.0002
+E  sb: drift d|t| lam H0/m <= 31/100000 (d = 3)                                least margin 1e-05
+E  sc: N0 (1 - .9837) - 8 > 4 l R                                              least margin 1.01875
+E  sd: E0 - 7 - 2 q lam H0 >= c m                                              least margin 1.00696
+G  mass scalar for every k = 20..70                                            least margin 0.00380885
+G  mass: R^2 S^2/P - P^2 (R+S)/(2*3001)^2 >= .003 S^2 R                        least margin 0.00380916
+H  positivity: (3 H0 S)^2 > 10^6 P^3                                           least margin 2.27775
+I  separation size (q^2 rho0^2 + w^3 t^2) 3000^3 < P                           least margin 1668
+J  E <= E' and E + E' <= ceil(b/5) + 1                                         least margin 0
+ALL CHECKS PASSED

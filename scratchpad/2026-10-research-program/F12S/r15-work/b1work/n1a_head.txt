@@ -1,0 +1,169 @@
+import R12N1aCore
+import R12N1aSin
+import R15Defs
+
+/-!
+# Round 15, leg N1a (`R15N1aW`): the numeric interface of TD (7)
+
+Leg N1a of round 15, proved (builder 1); statement frozen (`F12S/DESIGN-ROUND15.md` Part 3). Model modules: `R12N1aCore`, `R12N1aSin`, `R12N1aTabA` (47 entries instead of 143; the arguments `j/24`).
+The model's `n1a_fmin`, `n1a_up`, `n1a_lo` with `72 → 24`, `144 → 48`, `9·2^58 → 3·2^58` (`n1a_fmin24`, `n1a_up24`,
+`n1a_lo24`); the 47 entries `n1a_w1` … `n1a_w47`, each one inequality of naturals by `decide +kernel`.
+Written proof: `contrib/lumen/three-dyadic/PROOF.md` (TD). Part of a Lean check of the assembly of a written
+proof from named hypotheses, not a Lean proof of conjecture 12.
+-/
+
+namespace F12S.R15
+
+open Real Finset F12S Lumen.Address F12S.R10 F12S.R12 F12S.R13 F12S.R14
+
+/-- `2·Fmin(j/24) = (2 − j/24 + sin(πj/24)/π)/2` -/
+theorem n1a_fmin24 (j : ℕ) (hj : j ≤ 47) :
+    2 * Fmin ((j : ℝ) / 24) = (2 - (j : ℝ) / 24 + sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) / π) / 2 := by
+  have h0 : (0 : ℝ) ≤ (j : ℝ) / 24 := by positivity
+  have hjR : (j : ℝ) ≤ 47 := by exact_mod_cast hj
+  have h2 : |(j : ℝ) / 24| ≤ 2 := by rw [abs_of_nonneg h0]; linarith
+  unfold Fmin
+  rw [if_pos h2, abs_of_nonneg h0]
+  push_cast
+  rw [show π * ((j : ℝ) / 24) = π * (j : ℝ) / 24 by ring]
+  ring
+
+open LayerI in
+/-- an entry `j ≤ 24` from one inequality of naturals -/
+theorem n1a_up24 (j N : ℕ) (hj1 : 1 ≤ j) (hj : j ≤ 24) (hw : w24 j = (N : ℚ) / 1000000)
+    (hchk : 48 * 2 * (sinU j 24).2 * LN * (3 * 2 ^ 58) * 10 ^ 6 +
+        (sinU j 24).1 * PD * 48 * (3 * 2 ^ 58) * 10 ^ 6 + 2 * 48 * 2 * (sinU j 24).2 * LN * 10 ^ 6 ≤
+      N * 48 * 2 * (sinU j 24).2 * LN * (3 * 2 ^ 58) + j * 2 * (sinU j 24).2 * LN * (3 * 2 ^ 58) * 10 ^ 6) :
+    min 1 (2 * Fmin ((j : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 j : ℚ) : ℝ) := by
+  refine le_trans (min_le_right _ _) ?_
+  rw [n1a_fmin24 j (by omega), hw]
+  have hS := abs_sin_le_sinU j 24 (by norm_num)
+  have hden := sinU_den_pos j 24 (by norm_num)
+  generalize sinU j 24 = su at hS hden hchk
+  have hPD : (0 : ℝ) < PD := by unfold PD; norm_num
+  have hLN : (0 : ℝ) < LN := by unfold LN; norm_num
+  have hsd : (0 : ℝ) < su.2 := by exact_mod_cast hden
+  have hs0 : (0 : ℝ) ≤ su.1 := Nat.cast_nonneg _
+  have hsd' : (su.2 : ℝ) ≠ 0 := hsd.ne'
+  have hLN' : (LN : ℝ) ≠ 0 := hLN.ne'
+  have hPD' : (PD : ℝ) ≠ 0 := hPD.ne'
+  have hsinpi : sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) / π ≤ (su.1 : ℝ) * PD / ((su.2 : ℝ) * LN) := by
+    have h1 : sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) ≤ (su.1 : ℝ) / su.2 := le_trans (le_abs_self _) hS
+    have h2 : (LN : ℝ) / PD ≤ π := pi_lo.le
+    have hq0 : (0 : ℝ) ≤ (su.1 : ℝ) / su.2 := by positivity
+    calc sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) / π ≤ ((su.1 : ℝ) / su.2) / π :=
+          div_le_div_of_nonneg_right h1 pi_pos.le
+      _ ≤ ((su.1 : ℝ) / su.2) / ((LN : ℝ) / PD) := div_le_div_of_nonneg_left hq0 (by positivity) h2
+      _ = (su.1 : ℝ) * PD / ((su.2 : ℝ) * LN) := by field_simp
+  have hc : ((48 * 2 * su.2 * LN * (3 * 2 ^ 58) * 10 ^ 6 +
+        su.1 * PD * 48 * (3 * 2 ^ 58) * 10 ^ 6 + 2 * 48 * 2 * su.2 * LN * 10 ^ 6 : ℕ) : ℝ) ≤
+      ((N * 48 * 2 * su.2 * LN * (3 * 2 ^ 58) + j * 2 * su.2 * LN * (3 * 2 ^ 58) * 10 ^ 6 : ℕ) : ℝ) := by
+    exact_mod_cast hchk
+  push_cast at hc
+  have hD : (0 : ℝ) < 48 * 2 * (su.2 : ℝ) * LN * (3 * 2 ^ 58) * 10 ^ 6 := by positivity
+  have e1 : (2 - (j : ℝ) / 24 + (su.1 : ℝ) * PD / ((su.2 : ℝ) * LN)) / 2 + 2 / (3 * 2 ^ 58) =
+      (48 * 2 * (su.2 : ℝ) * LN * (3 * 2 ^ 58) * 10 ^ 6 + (su.1 : ℝ) * PD * 48 * (3 * 2 ^ 58) * 10 ^ 6 +
+        2 * 48 * 2 * (su.2 : ℝ) * LN * 10 ^ 6 - j * 2 * (su.2 : ℝ) * LN * (3 * 2 ^ 58) * 10 ^ 6) /
+      (48 * 2 * (su.2 : ℝ) * LN * (3 * 2 ^ 58) * 10 ^ 6) := by
+    field_simp
+    ring
+  have e2 : (((N : ℚ) / 1000000 : ℚ) : ℝ) = (N * 48 * 2 * (su.2 : ℝ) * LN * (3 * 2 ^ 58)) /
+      (48 * 2 * (su.2 : ℝ) * LN * (3 * 2 ^ 58) * 10 ^ 6) := by
+    push_cast
+    field_simp
+    ring
+  calc (2 - (j : ℝ) / 24 + sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) / π) / 2 + 2 / (3 * 2 ^ 58)
+      ≤ (2 - (j : ℝ) / 24 + (su.1 : ℝ) * PD / ((su.2 : ℝ) * LN)) / 2 + 2 / (3 * 2 ^ 58) := by linarith
+    _ = _ := e1
+    _ ≤ _ := div_le_div_of_nonneg_right (by linarith) hD.le
+    _ = _ := e2.symm
+
+open LayerI in
+/-- an entry `j ≥ 24` from one inequality of naturals -/
+theorem n1a_lo24 (j N : ℕ) (hj1 : 24 ≤ j) (hj : j ≤ 47) (hw : w24 j = (N : ℚ) / 1000000)
+    (hpos : tm (LN * min (j % 24) (24 - j % 24)) (PD * 24) 8 + sinNeg (HN * min (j % 24) (24 - j % 24)) (PD * 24) ≤
+      sinPos (LN * min (j % 24) (24 - j % 24)) (PD * 24))
+    (hchk : 48 * 2 * HN * ((PD * 24) ^ 17 * F17) * (3 * 2 ^ 58) * 10 ^ 6 +
+        2 * 48 * 2 * HN * ((PD * 24) ^ 17 * F17) * 10 ^ 6 +
+        (tm (LN * min (j % 24) (24 - j % 24)) (PD * 24) 8 + sinNeg (HN * min (j % 24) (24 - j % 24)) (PD * 24)) *
+          PD * 48 * (3 * 2 ^ 58) * 10 ^ 6 ≤
+      N * 48 * 2 * HN * ((PD * 24) ^ 17 * F17) * (3 * 2 ^ 58) +
+        j * 2 * HN * ((PD * 24) ^ 17 * F17) * (3 * 2 ^ 58) * 10 ^ 6 +
+        sinPos (LN * min (j % 24) (24 - j % 24)) (PD * 24) * PD * 48 * (3 * 2 ^ 58) * 10 ^ 6) :
+    min 1 (2 * Fmin ((j : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 j : ℚ) : ℝ) := by
+  refine le_trans (min_le_right _ _) ?_
+  rw [n1a_fmin24 j hj, hw]
+  have hB := n1a_sin_ge j 24 (by norm_num)
+  generalize sinPos (LN * min (j % 24) (24 - j % 24)) (PD * 24) = P at hB hpos hchk
+  generalize tm (LN * min (j % 24) (24 - j % 24)) (PD * 24) 8 = T at hB hpos hchk
+  generalize sinNeg (HN * min (j % 24) (24 - j % 24)) (PD * 24) = Ng at hB hpos hchk
+  have hjR : (24 : ℝ) ≤ j := by exact_mod_cast hj1
+  have hjR' : (j : ℝ) ≤ 47 := by exact_mod_cast hj
+  have hsin0 : sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) ≤ 0 := by
+    have hx : π * (j : ℝ) / ((24 : ℕ) : ℝ) - π = π * ((j : ℝ) - 24) / 24 := by push_cast; ring
+    have h1 : 0 ≤ sin (π * (j : ℝ) / ((24 : ℕ) : ℝ) - π) := by
+      rw [hx]
+      apply sin_nonneg_of_nonneg_of_le_pi
+      · have : (0 : ℝ) ≤ (j : ℝ) - 24 := by linarith
+        exact div_nonneg (mul_nonneg pi_pos.le this) (by norm_num)
+      · rw [div_le_iff₀ (by norm_num)]
+        nlinarith [pi_pos]
+    rw [sin_sub_pi] at h1
+    linarith
+  have hPD : (0 : ℝ) < PD := by unfold PD; norm_num
+  have hHN : (0 : ℝ) < HN := by unfold HN; norm_num
+  have hD17 : (0 : ℝ) < ((PD * 24 : ℕ) : ℝ) ^ 17 * (F17 : ℝ) := by
+    have : (0 : ℝ) < ((PD * 24 : ℕ) : ℝ) := by unfold PD; norm_num
+    unfold F17; positivity
+  have hposR : (T : ℝ) + Ng ≤ P := by exact_mod_cast hpos
+  have hsinpi : sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) / π ≤
+      -(((P : ℝ) - T - Ng) / (((PD * 24 : ℕ) : ℝ) ^ 17 * (F17 : ℝ)) * PD / HN) := by
+    have hB0 : 0 ≤ ((P : ℝ) - T - Ng) / (((PD * 24 : ℕ) : ℝ) ^ 17 * (F17 : ℝ)) :=
+      div_nonneg (by linarith) hD17.le
+    rw [abs_of_nonpos hsin0] at hB
+    have h2 : π ≤ (HN : ℝ) / PD := pi_hi.le
+    have e : sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) / π = -(-sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) / π) := by ring
+    rw [e]
+    have h3 : ((P : ℝ) - T - Ng) / (((PD * 24 : ℕ) : ℝ) ^ 17 * (F17 : ℝ)) / ((HN : ℝ) / PD) ≤
+        -sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) / π := by
+      calc ((P : ℝ) - T - Ng) / (((PD * 24 : ℕ) : ℝ) ^ 17 * (F17 : ℝ)) / ((HN : ℝ) / PD)
+          ≤ ((P : ℝ) - T - Ng) / (((PD * 24 : ℕ) : ℝ) ^ 17 * (F17 : ℝ)) / π :=
+            div_le_div_of_nonneg_left hB0 pi_pos h2
+        _ ≤ -sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) / π := div_le_div_of_nonneg_right hB pi_pos.le
+    have e2 : ((P : ℝ) - T - Ng) / (((PD * 24 : ℕ) : ℝ) ^ 17 * (F17 : ℝ)) / ((HN : ℝ) / PD) =
+        ((P : ℝ) - T - Ng) / (((PD * 24 : ℕ) : ℝ) ^ 17 * (F17 : ℝ)) * PD / HN := by
+      field_simp
+    rw [e2] at h3
+    linarith
+  have hc : ((48 * 2 * HN * ((PD * 24) ^ 17 * F17) * (3 * 2 ^ 58) * 10 ^ 6 +
+        2 * 48 * 2 * HN * ((PD * 24) ^ 17 * F17) * 10 ^ 6 + (T + Ng) * PD * 48 * (3 * 2 ^ 58) * 10 ^ 6 : ℕ) :
+        ℝ) ≤
+      ((N * 48 * 2 * HN * ((PD * 24) ^ 17 * F17) * (3 * 2 ^ 58) +
+        j * 2 * HN * ((PD * 24) ^ 17 * F17) * (3 * 2 ^ 58) * 10 ^ 6 + P * PD * 48 * (3 * 2 ^ 58) * 10 ^ 6 : ℕ) :
+        ℝ) := by
+    exact_mod_cast hchk
+  push_cast at hc
+  generalize hG : ((PD * 24 : ℕ) : ℝ) ^ 17 * (F17 : ℝ) = G at hD17 hsinpi
+  have hGG : ((PD : ℝ) * 24) ^ 17 * (F17 : ℝ) = G := by rw [← hG]; push_cast; ring
+  rw [hGG] at hc
+  have hD : (0 : ℝ) < 48 * 2 * HN * G * (3 * 2 ^ 58) * 10 ^ 6 := by positivity
+  have hG' : G ≠ 0 := hD17.ne'
+  have hHN' : (HN : ℝ) ≠ 0 := hHN.ne'
+  have hPD' : (PD : ℝ) ≠ 0 := hPD.ne'
+  have e1 : (2 - (j : ℝ) / 24 + -(((P : ℝ) - T - Ng) / G * PD / HN)) / 2 + 2 / (3 * 2 ^ 58) =
+      (48 * 2 * HN * G * (3 * 2 ^ 58) * 10 ^ 6 + 2 * 48 * 2 * HN * G * 10 ^ 6 +
+        ((T : ℝ) + Ng) * PD * 48 * (3 * 2 ^ 58) * 10 ^ 6 - j * 2 * HN * G * (3 * 2 ^ 58) * 10 ^ 6 -
+        (P : ℝ) * PD * 48 * (3 * 2 ^ 58) * 10 ^ 6) / (48 * 2 * HN * G * (3 * 2 ^ 58) * 10 ^ 6) := by
+    field_simp
+    ring
+  have e2 : (((N : ℚ) / 1000000 : ℚ) : ℝ) = (N * 48 * 2 * HN * G * (3 * 2 ^ 58)) /
+      (48 * 2 * HN * G * (3 * 2 ^ 58) * 10 ^ 6) := by
+    push_cast
+    field_simp
+    ring
+  calc (2 - (j : ℝ) / 24 + sin (π * (j : ℝ) / ((24 : ℕ) : ℝ)) / π) / 2 + 2 / (3 * 2 ^ 58)
+      ≤ (2 - (j : ℝ) / 24 + -(((P : ℝ) - T - Ng) / G * PD / HN)) / 2 + 2 / (3 * 2 ^ 58) := by linarith
+    _ = _ := e1
+    _ ≤ _ := div_le_div_of_nonneg_right (by linarith) hD.le
+    _ = _ := e2.symm
+

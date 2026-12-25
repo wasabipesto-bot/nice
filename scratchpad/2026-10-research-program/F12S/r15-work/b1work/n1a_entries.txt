@@ -1,0 +1,140 @@
+theorem n1a_w1 : min 1 (2 * Fmin (((1 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 1 : ℚ) : ℝ) :=
+  n1a_up24 1 999941 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w2 : min 1 (2 * Fmin (((2 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 2 : ℚ) : ℝ) :=
+  n1a_up24 2 999526 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w3 : min 1 (2 * Fmin (((3 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 3 : ℚ) : ℝ) :=
+  n1a_up24 3 998406 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w4 : min 1 (2 * Fmin (((4 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 4 : ℚ) : ℝ) :=
+  n1a_up24 4 996245 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w5 : min 1 (2 * Fmin (((5 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 5 : ℚ) : ℝ) :=
+  n1a_up24 5 992721 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w6 : min 1 (2 * Fmin (((6 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 6 : ℚ) : ℝ) :=
+  n1a_up24 6 987540 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w7 : min 1 (2 * Fmin (((7 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 7 : ℚ) : ℝ) :=
+  n1a_up24 7 980433 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w8 : min 1 (2 * Fmin (((8 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 8 : ℚ) : ℝ) :=
+  n1a_up24 8 971166 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w9 : min 1 (2 * Fmin (((9 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 9 : ℚ) : ℝ) :=
+  n1a_up24 9 959540 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w10 : min 1 (2 * Fmin (((10 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 10 : ℚ) : ℝ) :=
+  n1a_up24 10 945399 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w11 : min 1 (2 * Fmin (((11 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 11 : ℚ) : ℝ) :=
+  n1a_up24 11 928627 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w12 : min 1 (2 * Fmin (((12 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 12 : ℚ) : ℝ) :=
+  n1a_up24 12 909155 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w13 : min 1 (2 * Fmin (((13 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 13 : ℚ) : ℝ) :=
+  n1a_up24 13 886961 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w14 : min 1 (2 * Fmin (((14 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 14 : ℚ) : ℝ) :=
+  n1a_up24 14 862066 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w15 : min 1 (2 * Fmin (((15 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 15 : ℚ) : ℝ) :=
+  n1a_up24 15 834540 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w16 : min 1 (2 * Fmin (((16 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 16 : ℚ) : ℝ) :=
+  n1a_up24 16 804499 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w17 : min 1 (2 * Fmin (((17 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 17 : ℚ) : ℝ) :=
+  n1a_up24 17 772100 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w18 : min 1 (2 * Fmin (((18 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 18 : ℚ) : ℝ) :=
+  n1a_up24 18 737540 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w19 : min 1 (2 * Fmin (((19 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 19 : ℚ) : ℝ) :=
+  n1a_up24 19 701055 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w20 : min 1 (2 * Fmin (((20 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 20 : ℚ) : ℝ) :=
+  n1a_up24 20 662911 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w21 : min 1 (2 * Fmin (((21 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 21 : ℚ) : ℝ) :=
+  n1a_up24 21 623406 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w22 : min 1 (2 * Fmin (((22 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 22 : ℚ) : ℝ) :=
+  n1a_up24 22 582859 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w23 : min 1 (2 * Fmin (((23 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 23 : ℚ) : ℝ) :=
+  n1a_up24 23 541608 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w24 : min 1 (2 * Fmin (((24 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 24 : ℚ) : ℝ) :=
+  n1a_up24 24 500001 (by norm_num) (by norm_num) (by rfl) (by decide +kernel)
+
+theorem n1a_w25 : min 1 (2 * Fmin (((25 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 25 : ℚ) : ℝ) :=
+  n1a_lo24 25 458393 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w26 : min 1 (2 * Fmin (((26 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 26 : ℚ) : ℝ) :=
+  n1a_lo24 26 417142 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w27 : min 1 (2 * Fmin (((27 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 27 : ℚ) : ℝ) :=
+  n1a_lo24 27 376595 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w28 : min 1 (2 * Fmin (((28 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 28 : ℚ) : ℝ) :=
+  n1a_lo24 28 337090 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w29 : min 1 (2 * Fmin (((29 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 29 : ℚ) : ℝ) :=
+  n1a_lo24 29 298946 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w30 : min 1 (2 * Fmin (((30 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 30 : ℚ) : ℝ) :=
+  n1a_lo24 30 262461 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w31 : min 1 (2 * Fmin (((31 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 31 : ℚ) : ℝ) :=
+  n1a_lo24 31 227901 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w32 : min 1 (2 * Fmin (((32 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 32 : ℚ) : ℝ) :=
+  n1a_lo24 32 195502 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w33 : min 1 (2 * Fmin (((33 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 33 : ℚ) : ℝ) :=
+  n1a_lo24 33 165461 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w34 : min 1 (2 * Fmin (((34 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 34 : ℚ) : ℝ) :=
+  n1a_lo24 34 137935 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w35 : min 1 (2 * Fmin (((35 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 35 : ℚ) : ℝ) :=
+  n1a_lo24 35 113040 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w36 : min 1 (2 * Fmin (((36 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 36 : ℚ) : ℝ) :=
+  n1a_lo24 36 90846 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w37 : min 1 (2 * Fmin (((37 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 37 : ℚ) : ℝ) :=
+  n1a_lo24 37 71374 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w38 : min 1 (2 * Fmin (((38 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 38 : ℚ) : ℝ) :=
+  n1a_lo24 38 54602 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w39 : min 1 (2 * Fmin (((39 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 39 : ℚ) : ℝ) :=
+  n1a_lo24 39 40461 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w40 : min 1 (2 * Fmin (((40 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 40 : ℚ) : ℝ) :=
+  n1a_lo24 40 28835 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w41 : min 1 (2 * Fmin (((41 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 41 : ℚ) : ℝ) :=
+  n1a_lo24 41 19568 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w42 : min 1 (2 * Fmin (((42 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 42 : ℚ) : ℝ) :=
+  n1a_lo24 42 12461 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w43 : min 1 (2 * Fmin (((43 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 43 : ℚ) : ℝ) :=
+  n1a_lo24 43 7280 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w44 : min 1 (2 * Fmin (((44 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 44 : ℚ) : ℝ) :=
+  n1a_lo24 44 3756 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w45 : min 1 (2 * Fmin (((45 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 45 : ℚ) : ℝ) :=
+  n1a_lo24 45 1595 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w46 : min 1 (2 * Fmin (((46 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 46 : ℚ) : ℝ) :=
+  n1a_lo24 46 475 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)
+
+theorem n1a_w47 : min 1 (2 * Fmin (((47 : ℕ) : ℝ) / 24) + 2 / (3 * 2 ^ 58)) ≤ ((w24 47 : ℚ) : ℝ) :=
+  n1a_lo24 47 60 (by norm_num) (by norm_num) (by rfl) (by decide +kernel) (by decide +kernel)

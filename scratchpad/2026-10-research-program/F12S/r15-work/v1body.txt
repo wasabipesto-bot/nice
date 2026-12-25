@@ -1,0 +1,30 @@
+  obtain ⟨hyodd, hrow'⟩ := hrow
+  have hZ : Zrow41 d y = (y : ℤ) ^ 3 := by
+    unfold Zrow41; split_ifs with h3
+    · omega
+    · rfl
+  rw [hZ] at hrel
+  have hq : ((d = 1 ∧ q = 1) ∨ (d = 8 ∧ (q = 4 ∨ q = 8 ∨ q = 16))) ∧ t.natAbs = q := by
+    rcases hd with rfl | rfl <;> simp [CubeTab41] at hmem <;> omega
+  obtain ⟨ε, hε, htε⟩ : ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ t = ε * q := by
+    rcases Int.natAbs_eq t with h1 | h1
+    · exact ⟨1, Or.inl rfl, by rw [h1, hq.2]; ring⟩
+    · exact ⟨-1, Or.inr rfl, by rw [h1, hq.2]; ring⟩
+  obtain ⟨a, hqa, ha4⟩ : ∃ a, q = 2 ^ a ∧ a ≤ 4 := by
+    rcases hq.1 with ⟨-, h1⟩ | ⟨-, h1 | h1 | h1⟩ <;> rw [h1]
+    · exact ⟨0, by norm_num, by norm_num⟩
+    · exact ⟨2, by norm_num, by norm_num⟩
+    · exact ⟨3, by norm_num, by norm_num⟩
+    · exact ⟨4, by norm_num, by norm_num⟩
+  obtain ⟨u, hqu⟩ : ∃ u, q * u = 2 ^ i := ⟨2 ^ (i - a), by rw [hqa, ← pow_add]; congr 1; omega⟩
+  have hcub : (y : ℤ) ^ 3 = 3 * u * H + ε := by
+    have hm : ((3 * 2 ^ i : ℕ) : ℤ) = 3 * q * u := by rw [← hqu]; push_cast; ring
+    rw [hm, htε] at hrel
+    have hq0 : (q : ℤ) ≠ 0 := by rw [hqa]; positivity
+    apply mul_left_cancel₀ hq0
+    linear_combination hrel
+  rcases hq.1 with ⟨hd1, hq1⟩ | ⟨hd8, hq8⟩
+  · have hxy : x = 1 * y := by rcases hrow' with ⟨-, h1, -⟩ | ⟨h0, -⟩ | ⟨h0, -⟩ <;> omega
+    exact v1b_core hi58 hqa ha4 hqu (Or.inl ⟨rfl, hq1⟩) hyodd hxy hx1 hxm hε hcub hco
+  · have hxy : x = 2 * y := by rcases hrow' with ⟨h0, -⟩ | ⟨-, h1, -⟩ | ⟨h0, -⟩ <;> omega
+    exact v1b_core hi58 hqa ha4 hqu (Or.inr ⟨rfl, hq8⟩) hyodd hxy hx1 hxm hε hcub hco

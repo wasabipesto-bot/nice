@@ -1,0 +1,7 @@
+/-- C6 `seven41` (TD (7), with the rational table): a relation `qZ = mH + t`, `gcd(q, H) = 1`, `q ≤ 47`,
+`0 < |t| ≤ 200` of a tested phase gives `.44 ≤ S7q d q |t|` (from C4b, round 12's `cube_bounds`, N1a). Round
+12's `five` with the constants of TD -/
+theorem seven41 {i m d : ℕ} {X Z : ℤ} {x : ℕ} {ε A c₁ η : ℤ} {c₀ : ℝ} {lo hi : ℤ}
+    (hT : Tested41 i m d X Z x ε A c₁ η c₀ lo hi) {q : ℕ} {H t : ℤ} (hq1 : 1 ≤ q) (hq : q ≤ 47) (ht0 : t ≠ 0)
+    (ht : |t| ≤ 200) (hco : Int.gcd H q = 1) (hrel : (q : ℤ) * Z = (m : ℤ) * H + t) :
+    (44 / 100 : ℚ) ≤ S7q d q t.natAbs := by

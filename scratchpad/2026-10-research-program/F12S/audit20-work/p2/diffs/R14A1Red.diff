@@ -1,0 +1,116 @@
+--- r13-work/src/R13A1Red.lean	2026-12-24 17:38:17.343952514 +0000
++++ r14-work/src/R14A1Red.lean	2026-12-24 23:17:25.264571337 +0000
+@@ -1,64 +1,40 @@
+-import R13Defs
++import R14Defs
+ 
+ /-!
+-# Round 13, leg A1bc: `red_exists`, `sub_r` (NB §2) (`R13A1Red`)
++# Round 14, leg A1c (`R14A1Red`): TD §4.1: the subgroups
+ 
+-Part of `F12S/conj12s`, a Lean check of the assembly of a written proof from named hypotheses, not a Lean proof
+-of conjecture 12. The statements are the frozen ones of `sketch/round13/R13Layer.lean`, verbatim.
+-
+-- `red_exists`: `r = m/g`, `a = hX/g` with `g = gcd(hX, m)`.
+-- `sub_r`: if `r < 2^(k+1)`, write `r = 2^j·r'` (`r'` odd, `j ≤ k`) and `d = 2^v·d'` (`d'` odd, `v = 0, 3, 0`);
+-  `2^i | h·d·|Z|·r` and the odd factors give `2^(i−v−j) | h`, and `m/(K·2^k) = 2^(i−k−v)` divides that.
+-Helpers carry the prefix `a1b_`, `a1c_`.
++FROZEN STUB (`F12S/DESIGN-ROUND14.md` Part 3). The import lines above are the import list of the leg: the
++builder keeps them (he may add an import and says so in his notes; he never removes one) and replaces
++each `sorry` by the proof without touching the statement. Written proof:
++`contrib/lumen/three-dyadic/PROOF.md` (TD). Part of a Lean check of the assembly of a written proof from
++named hypotheses, not a Lean proof of conjecture 12.
+ -/
+ 
+-namespace F12S.R13
+-
+-open Real Finset F12S Lumen.Address F12S.R10 F12S.R12
++namespace F12S.R14
+ 
+-/-- A1b `red_exists`: every frequency has its fraction `h·X/m = a/r` in lowest terms -/
+-theorem red_exists {m : ℕ} (hm : 1 ≤ m) (X : ℤ) (h : ℕ) :
+-    ∃ (r : ℕ) (a : ℤ), 1 ≤ r ∧ Int.gcd a r = 1 ∧ (h : ℤ) * X * r = a * m := by
+-  have hm0 : (m : ℤ) ≠ 0 := by exact_mod_cast (show m ≠ 0 by omega)
+-  have hcop := Int.gcd_ediv_gcd_ediv_gcd_of_ne_zero_right (n := (h : ℤ) * X) hm0
+-  have hgpos := Int.gcd_pos_of_ne_zero_right ((h : ℤ) * X) hm0
+-  obtain ⟨n', hn'⟩ := Int.gcd_dvd_left ((h : ℤ) * X) (m : ℤ)
+-  obtain ⟨m', hm'⟩ := Int.gcd_dvd_right ((h : ℤ) * X) (m : ℤ)
+-  generalize Int.gcd ((h : ℤ) * X) (m : ℤ) = g at hcop hgpos hn' hm'
+-  have hg0 : (g : ℤ) ≠ 0 := by exact_mod_cast hgpos.ne'
+-  have hmpos : (0 : ℤ) < m := by exact_mod_cast (show 0 < m by omega)
+-  have hm'pos : 0 < m' := by
+-    by_contra hneg
+-    push Not at hneg
+-    have : (g : ℤ) * m' ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) hneg
+-    linarith
+-  rw [hn', Int.mul_ediv_cancel_left _ hg0] at hcop
+-  rw [hm', Int.mul_ediv_cancel_left _ hg0] at hcop
+-  refine ⟨m'.toNat, n', by omega, ?_, ?_⟩
+-  · rw [Int.toNat_of_nonneg hm'pos.le]; exact hcop
+-  · rw [Int.toNat_of_nonneg hm'pos.le, hn', hm']; ring
++open Real Finset F12S Lumen.Address F12S.R10 F12S.R12 F12S.R13
+ 
+ /-- the factor `d = 2^v·d'` and the subgroup index `m = K·2^k·2^(i−k−v)` -/
+-lemma a1c_dec {i m d k : ℕ} (hi21 : 21 ≤ i) (hm : m = 9 * 2 ^ i) (hd : d = 1 ∨ d = 8 ∨ d = 9)
+-    (hk : k ≤ 17) :
+-    ∃ v d' : ℕ, d = 2 ^ v * d' ∧ ¬ 2 ∣ d' ∧ v ≤ 3 ∧ Kgrid d * 2 ^ k * 2 ^ (i - k - v) = m := by
++lemma a1c_dec14 {i m d k : ℕ} (hi23 : 23 ≤ i) (hm : m = 3 * 2 ^ i) (hd : d = 1 ∨ d = 8 ∨ d = 3)
++    (hk : k ≤ 16) :
++    ∃ v d' : ℕ, d = 2 ^ v * d' ∧ ¬ 2 ∣ d' ∧ v ≤ 3 ∧ Kg14 d * 2 ^ k * 2 ^ (i - k - v) = m := by
+   rcases hd with rfl | rfl | rfl
+   · refine ⟨0, 1, by norm_num, by norm_num, by norm_num, ?_⟩
+     have : 2 ^ i = 2 ^ k * 2 ^ (i - k - 0) := by rw [← pow_add]; congr 1; omega
+-    rw [hm, this, show Kgrid 1 = 9 by rfl]; ring
++    rw [hm, this, show Kg14 1 = 3 by rfl]; ring
+   · refine ⟨3, 1, by norm_num, by norm_num, le_rfl, ?_⟩
+     have : 2 ^ i = 2 ^ 3 * 2 ^ k * 2 ^ (i - k - 3) := by rw [← pow_add, ← pow_add]; congr 1; omega
+-    rw [hm, this, show Kgrid 8 = 72 by rfl]; ring
+-  · refine ⟨0, 9, by norm_num, by norm_num, by norm_num, ?_⟩
++    rw [hm, this, show Kg14 8 = 24 by rfl]; ring
++  · refine ⟨0, 3, by norm_num, by norm_num, by norm_num, ?_⟩
+     have : 2 ^ i = 2 ^ k * 2 ^ (i - k - 0) := by rw [← pow_add]; congr 1; omega
+-    rw [hm, this, show Kgrid 9 = 9 by rfl]; ring
++    rw [hm, this, show Kg14 3 = 3 by rfl]; ring
+ 
+-/-- A1c `sub_r` (NB §2, "the frequencies with 2-part of `r` at most `2^k` are precisely the multiples of
++/-- A1c `sub_r14` (TD §4.1, "the frequencies with 2-part of `r` at most `2^k` are precisely the multiples of
+ `m/(K·2^k)`", the half that is used): outside the subgroup the denominator is at least `2^(k+1)` -/
+-theorem sub_r {i m d : ℕ} {Z : ℤ} (hi21 : 21 ≤ i) (hm : m = 9 * 2 ^ i) (hd : d = 1 ∨ d = 8 ∨ d = 9)
++theorem sub_r14 {i m d : ℕ} {Z : ℤ} (hi23 : 23 ≤ i) (hm : m = 3 * 2 ^ i) (hd : d = 1 ∨ d = 8 ∨ d = 3)
+     (hZ : Odd Z) {h r k : ℕ} {a : ℤ} (hr : 1 ≤ r) (ha : Int.gcd a r = 1)
+-    (hrel : (h : ℤ) * ((d : ℤ) * Z) * r = a * m) (hk : k ≤ 17)
+-    (hout : ¬ (m / (Kgrid d * 2 ^ k)) ∣ h) : 2 ^ (k + 1) ≤ r := by
++    (hrel : (h : ℤ) * ((d : ℤ) * Z) * r = a * m) (hk : k ≤ 16)
++    (hout : ¬ (m / (Kg14 d * 2 ^ k)) ∣ h) : 2 ^ (k + 1) ≤ r := by
+   by_contra hlt
+   push Not at hlt
+   apply hout
+@@ -66,7 +42,7 @@
+     have := congrArg Int.natAbs hrel
+     simp only [Int.natAbs_mul, Int.natAbs_natCast] at this
+     exact this
+-  obtain ⟨v, d', hdd, hd', hv, hKm⟩ := a1c_dec hi21 hm hd hk
++  obtain ⟨v, d', hdd, hd', hv, hKm⟩ := a1c_dec14 hi23 hm hd hk
+   obtain ⟨j, r', hr', hrr⟩ := Nat.exists_eq_pow_mul_and_not_dvd (n := r) (by omega) 2 (by norm_num)
+   have hr'0 : 1 ≤ r' := by
+     rcases Nat.eq_zero_or_pos r' with h0 | h0
+@@ -94,15 +70,15 @@
+     have e : (h * 2 ^ (v + j)) * (d' * Z.natAbs * r') = h * (d * Z.natAbs) * r := by
+       rw [hdd, hrr, pow_add]; ring
+     rw [e, hN, hm]
+-    exact Dvd.intro_left (a.natAbs * 9) (by ring)
++    exact Dvd.intro_left (a.natAbs * 3) (by ring)
+   have hdiv2 : 2 ^ i ∣ h * 2 ^ (v + j) := hcop.dvd_of_dvd_mul_right hdiv
+   have hsplit : 2 ^ i = 2 ^ (i - (v + j)) * 2 ^ (v + j) := by rw [← pow_add]; congr 1; omega
+   rw [hsplit] at hdiv2
+   have hdiv3 : 2 ^ (i - (v + j)) ∣ h := Nat.dvd_of_mul_dvd_mul_right (by positivity) hdiv2
+-  have hM : m / (Kgrid d * 2 ^ k) = 2 ^ (i - k - v) := by
++  have hM : m / (Kg14 d * 2 ^ k) = 2 ^ (i - k - v) := by
+     rw [← hKm]
+-    exact Nat.mul_div_cancel_left _ (by unfold Kgrid; split_ifs <;> positivity)
++    exact Nat.mul_div_cancel_left _ (by unfold Kg14; split_ifs <;> positivity)
+   rw [hM]
+   exact dvd_trans (pow_dvd_pow 2 (by omega)) hdiv3
+ 
+-end F12S.R13
++end F12S.R14

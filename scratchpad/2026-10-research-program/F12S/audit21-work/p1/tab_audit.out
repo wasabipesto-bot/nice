@@ -1,0 +1,4 @@
+N1a: all 47 entries of w24 exceed min(1, 2f(j/24) + 2/m1); least excess 2.939e-09 at j = 22, largest 1.000e-06 at j = 24
+d=1: admissible 1295; pass with w24: [(1, 1), (1, 5), (1, 7), (1, 11), (1, 13), (1, 17), (1, 19), (1, 23), (1, 25), (1, 29)]; pass with true weights identical: True; equal to Tab41: True; equal to TD: True; least passing S7 0.4567, largest failing S7 0.3997
+d=8: admissible 100; pass with w24: [(4, 4), (4, 20), (4, 28), (8, 8), (16, 16)]; pass with true weights identical: True; equal to Tab41: True; equal to TD: True; least passing S7 0.5222, largest failing S7 0.3998
+d=3: admissible 744; pass with w24: [(1, 3), (1, 9), (3, 3)]; pass with true weights identical: True; equal to Tab41: True; equal to TD: True; least passing S7 0.5000, largest failing S7 0.3556

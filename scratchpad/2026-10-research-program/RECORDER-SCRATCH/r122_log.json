@@ -1,0 +1,58 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry F12S.21 inserted above F12S.20",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 185,
+  "old": "round 13 is\n  integrated together with the next round, in one integration with one integration audit; after it 12 hypotheses would remain.\n",
+  "new": "round 13 is\n  integrated together with round 14 and the round for i ≥ 58 of `c12_41`, in one integration with one integration audit (see\n  F12S.21).\n",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 189,
+  "old": "- **Next:** a design for the first half of `c12_41` (bases 3·2^i + 1, 23 ≤ i ≤ 57) exists and is not yet audited; nothing of it\n  is claimed.\n",
+  "new": "- **Next:** see F12S.21.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 258,
+  "old": "the hypothesis `c12_40` is proved in Lean as a stand-alone audited theorem (F12S.20), not yet integrated;",
+  "new": "the hypothesis `c12_40` (F12S.20) and the half 23 ≤ i ≤ 57 of the hypothesis `c12_41` (F12S.21) are proved in Lean as stand-alone audited theorems, not yet integrated;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 322,
+  "old": "In addition, `c12_40` (no nice two-run number in base 9·2^i + 1 for 21 ≤ i ≤ 57) is proved in Lean as a stand-alone theorem, audited with a second kernel (F12S.20, verified with two reservations); it is not yet integrated, so the package still has 13 hypotheses.",
+  "new": "In addition, two stand-alone theorems are proved in Lean and audited with a second kernel, not yet integrated: `c12_40` (no nice two-run number in base 9·2^i + 1 for 21 ≤ i ≤ 57; F12S.20, verified with two reservations) and one half of `c12_41` (base 3·2^i + 1 for 23 ≤ i ≤ 57; F12S.21, verified with one reservation; the other half, i ≥ 58, is not proved); the package still has 13 hypotheses.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 258,
+  "old": "C12.40; C12.40 has since been proved in Lean as a stand-alone theorem, F12S.20)",
+  "new": "C12.40; C12.40 and the half 23 ≤ i ≤ 57 of C12.41 have since been proved in Lean as stand-alone theorems, F12S.20 and F12S.21)",
+  "times": 2
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 324,
+  "old": "`c12_40` among them is proved separately, not yet integrated)",
+  "new": "`c12_40` and half of `c12_41` among them are proved separately, not yet integrated)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "COPY entry AUDIT-R14.md by name; ID F12S.21",
+  "times": 1
+ }
+]

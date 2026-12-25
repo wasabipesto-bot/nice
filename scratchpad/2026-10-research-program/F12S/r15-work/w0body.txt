@@ -1,0 +1,58 @@
+  subst hq
+  obtain ⟨hyo, hc⟩ := hrow
+  have hxy : x = 3 * y := by rcases hc with ⟨h, -⟩ | ⟨h, -⟩ | ⟨-, h⟩ <;> omega
+  have hZ : Zrow41 3 y = 9 * (y : ℤ) ^ 3 := by simp [Zrow41]
+  rw [hZ] at hrel
+  obtain ⟨ε, hε, htε⟩ : ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ t = 9 * ε := by
+    rcases Int.natAbs_eq t with h1 | h1
+    · exact ⟨1, Or.inl rfl, by rw [h1, ht]; norm_num⟩
+    · exact ⟨-1, Or.inr rfl, by rw [h1, ht]; norm_num⟩
+  -- `3(y³ − ε) = 2^i·H`, so `2^i ∣ y³ − ε`, so `2^i ∣ y − ε` (round 12's `v1_mod2`)
+  have h3 : ((y : ℤ) ^ 3 - ε) * 3 = (2 : ℤ) ^ i * H := by
+    have h9 : (3 : ℤ) * (((y : ℤ) ^ 3 - ε) * 3) = 3 * ((2 : ℤ) ^ i * H) := by
+      push_cast at hrel
+      rw [htε] at hrel
+      linear_combination hrel
+    exact mul_left_cancel₀ (by norm_num) h9
+  have hco : IsCoprime ((2 : ℤ) ^ i) 3 := by
+    apply IsCoprime.pow_left
+    rw [Int.isCoprime_iff_gcd_eq_one]; rfl
+  have h2 : (2 : ℤ) ^ i ∣ (y : ℤ) ^ 3 - ε := hco.dvd_of_dvd_mul_right ⟨H, h3⟩
+  have hyoZ : Odd (y : ℤ) := by
+    obtain ⟨k, hk⟩ := hyo
+    exact ⟨k, by rw [hk]; push_cast; ring⟩
+  obtain ⟨k, hk⟩ := v1_mod2 hε hyoZ h2
+  -- `1 ≤ y < 2^i`
+  have hy1 : (1 : ℤ) ≤ y := by
+    have : 1 ≤ y := hyo.pos
+    exact_mod_cast this
+  have hyP : (y : ℤ) < (2 : ℤ) ^ i := by
+    have : y < 2 ^ i := by omega
+    exact_mod_cast this
+  have hP : (2 : ℤ) ≤ (2 : ℤ) ^ i := by
+    calc (2 : ℤ) = 2 ^ 1 := by norm_num
+      _ ≤ 2 ^ i := pow_le_pow_right₀ (by norm_num) (by omega)
+  rcases hε with rfl | rfl
+  · -- `y = 1`
+    have hk0 : k = 0 := by
+      rcases lt_trichotomy k 0 with h | h | h
+      · nlinarith
+      · exact h
+      · nlinarith
+    rw [hk0, mul_zero] at hk
+    left
+    have : y = 1 := by omega
+    omega
+  · -- `y = 2^i − 1`
+    have hk1 : k = 1 := by
+      rcases lt_trichotomy k 1 with h | h | h
+      · have : k ≤ 0 := by omega
+        nlinarith
+      · exact h
+      · have : 2 ≤ k := by omega
+        nlinarith
+    rw [hk1, mul_one] at hk
+    right
+    have h' : ((y + 1 : ℕ) : ℤ) = ((2 ^ i : ℕ) : ℤ) := by push_cast; linarith
+    have : y + 1 = 2 ^ i := by exact_mod_cast h'
+    omega

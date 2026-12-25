@@ -1,0 +1,6 @@
+/-- an integer label: `(M + 1)·(N mod D)/D = c` when `0 ≤ N < D` and `(M + 1)·N = r + D·c` with `0 ≤ r < D` -/
+theorem w1_lab {M D N c r : ℤ} (hD : 0 < D) (hN0 : 0 ≤ N) (hND : N < D) (hr0 : 0 ≤ r) (hr : r < D)
+    (hm1 : (M + 1) * N = r + D * c) : (M + 1) * (N % D) / D = c := by
+  rw [Int.emod_eq_of_lt hN0 hND, hm1, Int.add_mul_ediv_left _ _ hD.ne', Int.ediv_eq_zero_of_lt hr0 hr,
+    zero_add]
+

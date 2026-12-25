@@ -76,3 +76,58 @@ One message, full sentences, under 350 words: the verdict first ("the design may
 built after the changes I list", or "must not be built", with the smallest instance of every false statement);
 then what you derived and tested and how; the notes for the builders' brief (imports, stubs, anything else);
 what is not covered; your slips; that nothing of yours runs and your hold file is removed.
+
+---
+
+# Phase 2: the built round (added by the director after the build; read with the message that resumes you)
+
+The three builders report every leg DONE and builder 3 has run the final chain (its evidence list is in
+`F12S/r14-work/NOTES-3.md`; the other notes are `NOTES-1.md`, `NOTES-2.md`; the sources of record are
+`F12S/r14-work/src/`, the run sources and the generated glue included). The builders' claims are claims: you
+verify them. **Your report: a section "# Phase 2" in `F12S/r14-work/AUDIT-R14.md`, with its own "State and next
+step" at its top; your evidence: `F12S/audit20-work/p2/`.** The pattern is `F12S/r13-work/AUDIT-R13.md`, section
+"# Phase 2": read it first and follow its items (1) to (6); what differs for this round is below.
+
+1. **Rebuild from empty** in your own tree `~/research/f12s-r14-audit/` on eventeo, from the sources on ivory
+   (hash list first; none of the builders', the designer's or the director's compiled files on your path; the
+   earlier rounds from their audited from-empty trees as in round 13, and round 13 itself from YOUR OWN
+   colleague's audited tree `~/research/f12s-r13-audit/` (read only), not from the shared build folder). ONE
+   compiled checker throughout (`R14Chk` compiled once by your runner; round 13's `R13Chk` from the round-13
+   audit tree). Your own re-run of the 51 kernel-run modules (the designer measured 0.667 core-hours in all:
+   run them outside the lock, niced, under a memory cap, in at most three lanes, with a PID file and an end
+   marker; never poll: hand back with the marker and be resumed, or read the log once when it is due). The
+   Mathlib-importing modules one at a time under the lock through your own copy of the compile script pointed
+   at your tree (as the round-13 audit did), every exit code recorded.
+2. **The generated files** (run modules, glue, `R14Fin`, `R14Check`) regenerated with the designer's generators
+   and compared byte for byte; the certificate coverage counted by you from the sources (every row and every
+   exponent 23 ≤ i ≤ 57 covered exactly, no gap, no overlap); builder 3 counted 52 end lines for 51 run
+   modules: say what the 52nd is.
+3. **Statements at the level of kernel terms.** Every frozen statement of the 23 against the stub's type
+   (alpha-equal and strictly equal, or say exactly what differs: the lesson of R1; in particular every `2 ^ i`
+   in `R14S0Eq`'s lemmas and their consumers after the added `import R14Defs`); the 27 lines of `R14Dump`
+   against `F12S/design14-work/types14.txt`; `c12_41a_R14 : Half41a`; and **the top**: `c12_41_R15 : Field41`
+   typechecks from the two halves, `Field41` is term-equal to the field `c12_41` of `Remaining18` in the
+   integrated tree, and the ONLY `sorry` under `c12_41_R15` is round 15's half (`R15F9Half`): show it by the
+   axioms of `c12_41a_R14` (exactly `propext`, `Classical.choice`, `Quot.sound`) and by reading `R15F9Field`.
+   Round 14 closes on `c12_41a_R14` alone: your verdict is about that theorem, and it says that the field
+   `c12_41` is NOT proved.
+4. **Read in FULL:** `R14S2Ends` (the new logic: two windows, three tables, the disjunction; the weakest point
+   by the design), `R14S0Eq`, `R14S3Chk`, `R14S4Loops`, `R14S5Fin`, `R14R2Three`, `R14R3Two`, `R14N1Rows`,
+   `R14F1Field`. For the other legs: `diff` against the round-13 model and read what differs. Greps over all
+   sources: no `sorry` outside the frozen header comment line, no `admit`, `axiom`, `native_decide`, `opaque`,
+   `implemented_by`, `extern`, `unsafe`, every `set_option` line (the builders report none), every import
+   against the stub's list (added imports: only `R14Defs` in `R14S0Eq` is reported).
+5. **The second kernel** (nanoda, as in round 13: the export of the closure of `c12_41a_R14`, exactly the three
+   standard axioms permitted) after the rebuild; start it detached with a PID file and an end marker, tell me
+   the marker and your estimate, and hand back: I resume you when it has ended. Never poll.
+6. **The verdict** in the form of round 13's: VERIFIED / VERIFIED WITH RESERVATIONS (each named) / NOT
+   VERIFIED, with what is and is not covered, your rule log and slips, and the list of files (with sha256) an
+   integration must carry. The package sentence stays: a Lean check of the assembly from hypotheses, **not a
+   Lean proof of conjecture 12**.
+
+Rules: as in phase 1, word for word (`TOOLS/IVORY-RULES.md`; nothing under `/tmp` or `/dev/shm`; every tool
+call under ten minutes; no sleep, wait loop or polling; your hold file `~/research/keep-up.f12s-r14-audit`
+while anything of yours runs; never write into the shared build folder or another agent's tree; kill only
+recorded PIDs; clock times only from `date -u`; no model name in any file; nothing pushed, posted or sent).
+The designer may be compiling stubs of the next round under the same lock while you work: the lock serialises
+you; its `R15*` files are no part of this round and must not be on your path.

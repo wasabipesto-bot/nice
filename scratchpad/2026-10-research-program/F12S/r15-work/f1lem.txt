@@ -1,0 +1,39 @@
+/-- `E = ⌈.084m⌉ ≥ .084m` -/
+lemma f1b_E (m : ℕ) : 84 * m ≤ E41 m * 1000 := by
+  unfold E41 cdiv
+  omega
+
+lemma f1b_mbig {i : ℕ} (hi58 : 58 ≤ i) : 864691128455135232 ≤ 3 * 2 ^ i := by
+  have h2i : 2 ^ 58 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) hi58
+  norm_num at h2i
+  omega
+
+/-- the row data of F1b: the conditions on `Zrow41 d y`, and `x³ = d·Zrow41 d y` -/
+lemma f1b_row {d x y : ℕ} (hrow : Row41 d x y) :
+    (((d = 1 ∨ d = 8) ∧ ¬ (3 : ℤ) ∣ Zrow41 d y) ∨ (d = 3 ∧ (3 : ℤ) ∣ Zrow41 d y)) ∧ Odd (Zrow41 d y) ∧
+      ((x : ℤ) ^ 3) = (d : ℤ) * Zrow41 d y := by
+  obtain ⟨hyo, hc⟩ := hrow
+  have hyoZ : Odd (y : ℤ) := by
+    obtain ⟨k, hk⟩ := hyo
+    exact ⟨k, by rw [hk]; push_cast; ring⟩
+  have h3y : ¬ 3 ∣ y → ¬ (3 : ℤ) ∣ (y : ℤ) ^ 3 := by
+    intro h3 h
+    apply h3
+    have : (3 : ℤ) ∣ (y : ℤ) := Int.prime_three.dvd_of_dvd_pow h
+    exact_mod_cast this
+  rcases hc with ⟨hd1, hxy, h3⟩ | ⟨hd8, hxy, h3⟩ | ⟨hd3, hxy⟩
+  · subst hd1
+    have hZ : Zrow41 1 y = (y : ℤ) ^ 3 := by simp [Zrow41]
+    rw [hZ, hxy]
+    exact ⟨Or.inl ⟨Or.inl rfl, h3y h3⟩, hyoZ.pow, by push_cast; ring⟩
+  · subst hd8
+    have hZ : Zrow41 8 y = (y : ℤ) ^ 3 := by simp [Zrow41]
+    rw [hZ, hxy]
+    exact ⟨Or.inl ⟨Or.inr rfl, h3y h3⟩, hyoZ.pow, by push_cast; ring⟩
+  · subst hd3
+    have hZ : Zrow41 3 y = 9 * (y : ℤ) ^ 3 := by simp [Zrow41]
+    rw [hZ, hxy]
+    refine ⟨Or.inr ⟨rfl, ⟨3 * (y : ℤ) ^ 3, by ring⟩⟩, ?_, by push_cast; ring⟩
+    have h9o : Odd (9 : ℤ) := ⟨4, by norm_num⟩
+    exact h9o.mul hyoZ.pow
+

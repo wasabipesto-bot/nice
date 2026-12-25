@@ -116,6 +116,45 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## F12S.21 Conjecture 12 in Lean, round 14: one HALF of the hypothesis `c12_41` (no nice two-run number in base 3·2^i + 1 for 23 ≤ i ≤ 57) proved in Lean from its written proof as a stand-alone theorem, audited (independent rebuild from empty, own statement comparison at the level of kernel terms, second kernel on the whole closure): VERIFIED WITH RESERVATIONS; the field `c12_41` is NOT proved; NOT in the integrated tree. This is not a Lean proof of conjecture 12. (2026-12-24/25; design audit phase 1 to 23:09 UTC; three builders 23:11–23:40 UTC; audit phase 2 23:40–00:52 UTC; eventeo; `F12S/r14-work/AUDIT-R14.md` ("Phase 2"); the sources, notes, design and the auditor's evidence folder are not published)
+
+- **The theorem:** `F12S.R14.c12_41a_R14 : Half41a`: no nice two-run number in base 3·2^i + 1 for 23 ≤ i ≤ 57; axioms exactly
+  [propext, Classical.choice, Quot.sound], no `sorryAx`. **It is one half of the hypothesis `c12_41` (i ≥ 23); the field is NOT
+  proved by this round** (the half i ≥ 58 is a later round). `Field41` is term-equal to the field `c12_41` of `Remaining11` and of
+  `Remaining18` in the integrated tree; `c12_41_R15 : Field41` typechecks from the two halves, and its only placeholder is the
+  other half's stub (`sorryAx`).
+- **How it was made:** a design with every statement frozen in a stub module; an independent audit of the design before the build
+  ("the design may be built as frozen"; no frozen statement false); three builders; the round is the argument of round 13
+  (F12S.20) with other constants. Built as frozen: no statement changed, no limit raised (the one `set_option` is the frozen
+  linter line of the check file), one added import (`import R14Defs` in `R14S0Eq`, as the design audit's note N1 asked).
+- **The rebuild:** a new tree from empty in the auditor's own folder; 114 sources, sha256 equal on both machines; the checker
+  `R14Chk` compiled once and used throughout. The 51 kernel-run modules, 23:41:28–23:55:19 UTC: every one exit 0, none killed;
+  2,461 CPU-seconds in all, the longest `R14Run6_23_0` 119.7 s, the highest peak 948 MB. Phase A (`R14Defs` and the 19 legs) and
+  phase B (35 glue modules and the final, check and dump files): all exit 0, peaks to 6,651 MB. The 90 generated files regenerated
+  byte for byte. Coverage counted from the sources: 576 kernel theorems in 51 modules, every exponent 23 to 57 covered exactly, no
+  gap and no overlap. All 23 frozen statements alpha-equal and strictly equal to their stubs' types (23 of 23); in every `2 ^ i`
+  the power instance is the library's, so round 13's reservation R1 does not recur. Greps: no forbidden construct.
+- **The second kernel accepted:** nanoda on the whole closure of `c12_41a_R14` (export 361,376,101 bytes), 3 threads, exactly the
+  three standard axioms permitted: exit 0 at 00:19:01 UTC after 617.9 s of wall time, peak 1,446 MiB; its final line, verbatim:
+  "Checked 53395 declarations with no errors". The closure contains the 576 kernel-run theorems, so the runs were replayed by
+  the second kernel. "No defect was found: no false or weakened statement, no gap in the certificates' coverage, no failed run, no
+  rejection by the second kernel."
+- **The reservation.** **R1:** as in rounds 10 to 13, the proof bodies were read in full only for the modules the report names and
+  for the eight legs compared line by line with their round-13 models; the glue, the final, check and dump files are covered by
+  regeneration, compile and kernel-term checks; rounds 8, 10, 11 and 12 are taken from their audited from-empty trees and round 13
+  from its auditor's tree, not rebuilt.
+- **Not covered** (the auditor's list): line-by-line reading of the glue, `R14Fin` and the check files; rebuilding rounds 8 to 13,
+  Mathlib and the conjectures' author's package; the ends count; the kernel runs' content beyond their acceptance by two
+  kernels; round 15 entirely; the integration of round 14 into the package tree.
+- **State: NOT integrated; the count stays 13.** The package's integrated and audited tree is still INT12 (F12S.19):
+  `conj12_of_remaining18`, 13 hypotheses, `c12_40` and `c12_41` among them; the published package stays pinned at the INT12
+  snapshot. A half of a hypothesis removes no hypothesis. The director's decision: rounds 13 and 14 are integrated together with
+  the round for the other half of `c12_41`, in one integration with one integration audit, once that round is audited; if it
+  fails, rounds 13 and 14 are integrated with `c12_41` narrowed to its open half. The package is a Lean check of the assembly of
+  the written proof from hypotheses, not a Lean proof of conjecture 12.
+- **Next:** the round for the other half (i ≥ 58) is designed, its design is audited, and it is being built; nothing of it is
+  claimed.
+
 ## F12S.20 Conjecture 12 in Lean, round 13: the hypothesis `c12_40` (no nice two-run number in base 9·2^i + 1 for 21 ≤ i ≤ 57) proved in Lean from its written proof as a stand-alone theorem, audited (independent rebuild from empty, own statement comparison at the level of kernel terms, second kernel on the whole closure): VERIFIED WITH RESERVATIONS; NOT in the integrated tree. This is not a Lean proof of conjecture 12. (2026-12-24; four builders about 17:26–17:52 UTC; audit phase 1 to 14:40 UTC, phase 2 17:54–22:45 UTC; eventeo; `F12S/r13-work/AUDIT-R13.md` ("Phase 2"); the sources, notes, design and the auditor's evidence folder are not published)
 
 - **The theorem:** `F12S.R13.c12_40_R13 : Field40`: no nice two-run number in base 9·2^i + 1 for 21 ≤ i ≤ 57; axioms exactly
@@ -144,10 +183,10 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   Mathlib and the conjectures' author's package (trusted pinned builds).
 - **State: NOT integrated.** The package's integrated and audited tree is still INT12 (F12S.19): `conj12_of_remaining18`, 13
   hypotheses, `c12_40` among them; the published package stays pinned at the INT12 snapshot. The director's decision: round 13 is
-  integrated together with the next round, in one integration with one integration audit; after it 12 hypotheses would remain.
+  integrated together with round 14 and the round for i ≥ 58 of `c12_41`, in one integration with one integration audit (see
+  F12S.21).
   The package is a Lean check of the assembly of the written proof from hypotheses, not a Lean proof of conjecture 12.
-- **Next:** a design for the first half of `c12_41` (bases 3·2^i + 1, 23 ≤ i ≤ 57) exists and is not yet audited; nothing of it
-  is claimed.
+- **Next:** see F12S.21.
 
 ## C4.7 Conjecture 4: every rectangle on which the window is a function of the suffix alone carries the reduction of Theorem P (Corollary P\*); the size bound holds for every rectangle with the translated congruence (C\*) (Theorem T\*, both sides at least 2); what stays open is the bound for rectangles that contain a carry ((T′_carry), equivalent to the statement (M)); no family beating b^(s + e/3) in an exact search at small parameters; the two inequalities tried for the carry case cannot reach the exponent (ours; written; two reports by one author, each refereed once by the referee of C4.6 with its own programs (about 8 minutes of work on the first report, about 2 on the second); NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-24; first report 21:05–21:21 UTC, referee 21:23–21:31 UTC; second report 21:24–21:29 UTC, referee 21:32–21:34 UTC; `W3/C4-QW.md`, files `W3/c4qw/`, referee `W3/C4-QW-REFEREE.md`, files `W3/c4qw-ref/`; `W3/C4-QX.md`, files `W3/c4qx/`, referee `W3/C4-QX-REFEREE.md`, files `W3/c4qx-ref/`)
 

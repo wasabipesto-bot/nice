@@ -1,0 +1,124 @@
+POWC t41_ge: 0 instance(s); instPowNat false; library monoid power false; consts []
+POWC ubound_r14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC sub_r14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC cost14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Real,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Real.instMonoid]
+POWC claim14: 0 instance(s); instPowNat false; library monoid power false; consts []
+POWC freq14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC theta14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Real,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Real.instMonoid]
+POWC inv_odd14: 0 instance(s); instPowNat false; library monoid power false; consts []
+POWC inv_even14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC refl_int41: 2 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Int,
+ Int.instMonoid]
+POWC three_centres14: 2 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Int,
+ Int.instMonoid]
+POWC two_centres14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC end_rows41: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC end_tested14: 3 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Int,
+ Int.instMonoid,
+ Real,
+ Real.instMonoid]
+POWC nec_even14: 0 instance(s); instPowNat false; library monoid power false; consts []
+POWC ends_sound14: 0 instance(s); instPowNat false; library monoid power false; consts []
+POWC ret_prod14: 0 instance(s); instPowNat false; library monoid power false; consts []
+POWC chkCT_sound14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC chkT_sound14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC chkJ_sound14: 0 instance(s); instPowNat false; library monoid power false; consts []
+POWC chkU_sound14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC fin_of_runs14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC fin14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC s0_chkCT14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC s0_chkT14_succ: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC s0_chkU14_succ: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC ends41: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC m_big14: 1 instance(s); instPowNat false; library monoid power false; consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+POWC c12_41a_R14: 0 instance(s); instPowNat false; library monoid power false; consts []
+POWSUM with core instPowNat: []; with Monoid.Pow: []

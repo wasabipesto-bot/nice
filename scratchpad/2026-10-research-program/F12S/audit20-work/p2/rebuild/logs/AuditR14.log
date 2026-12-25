@@ -1,0 +1,103 @@
+src/AuditR14.lean:9:8: warning: declaration uses `sorry`
+src/AuditR14.lean:12:8: warning: declaration uses `sorry`
+src/AuditR14.lean:18:8: warning: declaration uses `sorry`
+src/AuditR14.lean:24:8: warning: declaration uses `sorry`
+src/AuditR14.lean:32:8: warning: declaration uses `sorry`
+src/AuditR14.lean:38:8: warning: declaration uses `sorry`
+src/AuditR14.lean:44:8: warning: declaration uses `sorry`
+src/AuditR14.lean:50:8: warning: declaration uses `sorry`
+src/AuditR14.lean:57:8: warning: declaration uses `sorry`
+src/AuditR14.lean:66:8: warning: declaration uses `sorry`
+src/AuditR14.lean:76:8: warning: declaration uses `sorry`
+src/AuditR14.lean:86:8: warning: declaration uses `sorry`
+src/AuditR14.lean:97:8: warning: declaration uses `sorry`
+src/AuditR14.lean:102:8: warning: declaration uses `sorry`
+src/AuditR14.lean:108:8: warning: declaration uses `sorry`
+src/AuditR14.lean:114:8: warning: declaration uses `sorry`
+src/AuditR14.lean:120:8: warning: declaration uses `sorry`
+src/AuditR14.lean:123:8: warning: declaration uses `sorry`
+src/AuditR14.lean:129:8: warning: declaration uses `sorry`
+src/AuditR14.lean:134:8: warning: declaration uses `sorry`
+src/AuditR14.lean:139:8: warning: declaration uses `sorry`
+src/AuditR14.lean:144:8: warning: declaration uses `sorry`
+src/AuditR14.lean:154:8: warning: declaration uses `sorry`
+STMT t41_ge: alpha true strict true levels true defeq true; no structural difference; pow instances []
+STMT ubound_r14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT sub_r14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT cost14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT claim14: alpha true strict true levels true defeq true; no structural difference; pow instances []
+STMT freq14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT theta14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT inv_odd14: alpha true strict true levels true defeq true; no structural difference; pow instances []
+STMT inv_even14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT refl_int41: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow,
+ instHPow]
+STMT three_centres14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow,
+ instHPow]
+STMT two_centres14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT end_rows41: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT end_tested14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow,
+ instHPow,
+ instHPow]
+STMT nec_even14: alpha true strict true levels true defeq true; no structural difference; pow instances []
+STMT ends_sound14: alpha true strict true levels true defeq true; no structural difference; pow instances []
+STMT ret_prod14: alpha true strict true levels true defeq true; no structural difference; pow instances []
+STMT chkCT_sound14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT chkT_sound14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT chkJ_sound14: alpha true strict true levels true defeq true; no structural difference; pow instances []
+STMT chkU_sound14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT fin_of_runs14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STMT fin14: alpha true strict true levels true defeq true; no structural difference; pow instances [instHPow]
+STATEMENTS 23: alpha 23 strict 23
+POW F12S.R14.s0_E14: []
+POW F12S.R14.s0_E14': []
+POW F12S.R14.s0_exc14: []
+POW F12S.R14.s0_sqOK_nil: []
+POW F12S.R14.s0_sqOK_cons: []
+POW F12S.R14.s0_endsOK14: []
+POW F12S.R14.s0_lifts14_zero: []
+POW F12S.R14.s0_lifts14_succ: []
+POW F12S.R14.s0_chkCT14: [instHPow]
+POW F12S.R14.s0_chkT14_zero: []
+POW F12S.R14.s0_chkT14_succ: [instHPow]
+POW F12S.R14.s0_chkJ14_zero: []
+POW F12S.R14.s0_chkJ14_succ: []
+POW F12S.R14.s0_chkU14_zero: []
+POW F12S.R14.s0_chkU14_succ: [instHPow]
+POW F12S.R14.inv14: []
+POW F12S.R14.nec14: []
+POW F12S.R14.ends41: [instHPow]
+POW F12S.R14.c12_41a_R14: []
+POW F12S.R14.len41: []
+POW F12S.R14.m_big14: [instHPow]
+FIELD R11 closed true vs Field41 alpha true strict true; Field41 vs frozen text alpha true strict true
+HALF F12S.R14.Half41a: vs frozen text alpha true strict true
+HALF F12S.R14.Half41b: vs frozen text alpha true strict true
+TOP c12_41a_R14 : Half41a true; c12_41_R15 : Field41 true; c12_41b_R15 : Half41b true
+'F12S.R14.t41_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.ubound_r14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.sub_r14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.cost14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.claim14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.freq14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.theta14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.inv_odd14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.inv_even14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.refl_int41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.three_centres14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.two_centres14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.end_rows41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.end_tested14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.nec_even14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.ends_sound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.ret_prod14' depends on axioms: [propext, Quot.sound]
+'F12S.R14.chkCT_sound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.chkT_sound14' depends on axioms: [propext, Quot.sound]
+'F12S.R14.chkJ_sound14' depends on axioms: [propext, Quot.sound]
+'F12S.R14.chkU_sound14' depends on axioms: [propext, Quot.sound]
+'F12S.R14.fin_of_runs14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.fin14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.c12_41a_R14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.c12_41_R15' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'F12S.R14.c12_41_of_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.c12_41b_R15' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
