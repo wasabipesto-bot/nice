@@ -1,0 +1,72 @@
+b=2 s=4 B=16 Pmax=12: shapes g>=P 7 (skipped g>2000: 0), in Z1's range 7; triples of Z(c) 0
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 0
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.127 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=2 s=6 B=64 Pmax=12: shapes g>=P 91 (skipped g>2000: 0), in Z1's range 81; triples of Z(c) 160
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 160
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.139 | mutants: j=0 triples in 2V<=12h (outside Z1) 24; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=2 s=8 B=256 Pmax=12: shapes g>=P 447 (skipped g>2000: 0), in Z1's range 389; triples of Z(c) 32208
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 10704
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.127 | mutants: j=0 triples in 2V<=12h (outside Z1) 248; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=2 s=10 B=1024 Pmax=10: shapes g>=P 1623 (skipped g>2000: 0), in Z1's range 1493; triples of Z(c) 1962656
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 336544
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.127 | mutants: j=0 triples in 2V<=12h (outside Z1) 1712; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=3 s=4 B=81 Pmax=12: shapes g>=P 238 (skipped g>2000: 0), in Z1's range 174; triples of Z(c) 8910
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 8100
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.201 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=3 s=6 B=729 Pmax=12: shapes g>=P 2404 (skipped g>2000: 0), in Z1's range 2138; triples of Z(c) 6063552
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 2157084
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.201 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=4 s=4 B=256 Pmax=12: shapes g>=P 677 (skipped g>2000: 0), in Z1's range 591; triples of Z(c) 86160
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 16528
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.127 | mutants: j=0 triples in 2V<=12h (outside Z1) 248; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=4 s=5 B=1024 Pmax=10: shapes g>=P 2439 (skipped g>2000: 0), in Z1's range 2262; triples of Z(c) 4203488
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 508896
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.127 | mutants: j=0 triples in 2V<=12h (outside Z1) 1712; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=5 s=4 B=625 Pmax=12: shapes g>=P 947 (skipped g>2000: 0), in Z1's range 861; triples of Z(c) 813475
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 207225
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.112 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=7 s=3 B=343 Pmax=12: shapes g>=P 458 (skipped g>2000: 0), in Z1's range 400; triples of Z(c) 157955
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 37905
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.126 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=6 s=2 B=36 Pmax=20: shapes g>=P 224 (skipped g>2000: 0), in Z1's range 129; triples of Z(c) 1728
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 1242
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.269 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=6 s=3 B=216 Pmax=20: shapes g>=P 1885 (skipped g>2000: 0), in Z1's range 1471; triples of Z(c) 839580
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 374952
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.291 | mutants: j=0 triples in 2V<=12h (outside Z1) 576; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=6 s=4 B=1296 Pmax=12: shapes g>=P 6783 (skipped g>2000: 0), in Z1's range 6120; triples of Z(c) 122731092
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 34333110
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.326 | mutants: j=0 triples in 2V<=12h (outside Z1) 12252; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=10 s=2 B=100 Pmax=20: shapes g>=P 552 (skipped g>2000: 0), in Z1's range 504; triples of Z(c) 2011
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 95
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.283 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=10 s=3 B=1000 Pmax=16: shapes g>=P 5467 (skipped g>2000: 0), in Z1's range 5080; triples of Z(c) 6667394
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 418310
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.343 | mutants: j=0 triples in 2V<=12h (outside Z1) 1420; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=12 s=2 B=144 Pmax=20: shapes g>=P 1349 (skipped g>2000: 0), in Z1's range 1036; triples of Z(c) 238848
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 107328
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.391 | mutants: j=0 triples in 2V<=12h (outside Z1) 540; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=12 s=3 B=1728 Pmax=12: shapes g>=P 9959 (skipped g>2000: 0), in Z1's range 9231; triples of Z(c) 344507886
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 90381738
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.458 | mutants: j=0 triples in 2V<=12h (outside Z1) 21384; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=15 s=2 B=225 Pmax=20: shapes g>=P 1702 (skipped g>2000: 0), in Z1's range 1501; triples of Z(c) 227112
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 72600
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.467 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=15 s=3 B=3375 Pmax=12: shapes g>=P 18080 (skipped g>2000: 942), in Z1's range 18004; triples of Z(c) 46790982
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 6335937
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.564 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 621
+b=30 s=1 B=30 Pmax=30: shapes g>=P 220 (skipped g>2000: 0), in Z1's range 145; triples of Z(c) 558
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 468
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.413 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=30 s=2 B=900 Pmax=20: shapes g>=P 9484 (skipped g>2000: 0), in Z1's range 8620; triples of Z(c) 37220898
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 9629568
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.579 | mutants: j=0 triples in 2V<=12h (outside Z1) 4800; |Z| < 3+(12hg)^(1/3)/2 fails 36
+b=42 s=2 B=1764 Pmax=20: shapes g>=P 18370 (skipped g>2000: 0), in Z1's range 17174; triples of Z(c) 184207392
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 42594684
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.579 | mutants: j=0 triples in 2V<=12h (outside Z1) 15834; |Z| < 3+(12hg)^(1/3)/2 fails 108
+b=210 s=1 B=210 Pmax=40: shapes g>=P 3322 (skipped g>2000: 0), in Z1's range 2737; triples of Z(c) 246252
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 116358
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.429 | mutants: j=0 triples in 2V<=12h (outside Z1) 276; |Z| < 3+(12hg)^(1/3)/2 fails 0
+b=2310 s=1 B=2310 Pmax=30: shapes g>=P 34368 (skipped g>2000: 1982), in Z1's range 34302; triples of Z(c) 93668496
+  Lemma Z: congruence failures 0, bound failures 0, j<0 0 | mutant S = hQ' fails 19570890
+  Z1: consecutive triples with j=0 in range 0, |Z(c)| >= 5+(12hg)^(1/3) 0, bound > 9.17 D 0, largest |Z|/bound 0.586 | mutants: j=0 triples in 2V<=12h (outside Z1) 0; |Z| < 3+(12hg)^(1/3)/2 fails 456

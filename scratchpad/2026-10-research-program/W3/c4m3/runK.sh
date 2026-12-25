@@ -1,0 +1,2 @@
+# Theorem KP checks at prime powers (all shapes with g >= P, P <= Pmax, every h, every c)
+for a in "2 4 10" "2 6 10" "2 8 10" "2 10 10" "2 12 10" "2 14 8" "2 16 6" "2 18 4" "4 5 10" "4 7 8" "8 4 8" "8 6 4" "16 4 6" "3 3 10" "3 5 10" "3 7 10" "3 9 8" "3 11 4" "9 4 8" "27 3 6" "5 3 10" "5 5 10" "5 7 6" "25 3 6" "7 3 10" "7 5 8" "11 3 10" "11 4 8" "13 3 10" "49 2 10"; do sh -c "./kc $a" & echo $! >> runK.pids; wait; done

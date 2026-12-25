@@ -1,0 +1,24 @@
+b=49 s=1 e=0: maximal (W*) rectangles 541 (|X|>=3: 154; blocks of >=3 prefixes found: 0); triple-columns 17988, pair-columns 3437
+  LY fail 0 (mutant |z'|<(P-1)b^e: 15) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 1326)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 1 fail 0 (mutant M+1: 0)
+  G0 extra: mutant span < B/(K-2): 6 failures; largest k/(2(w-1)+g) 0.667; largest Kk/(12B+Kg) 0.0755 | LT largest (k-1)/M 0.000, mutant k <= M/2+1: 0 failures | mutants: AB mod U (e>=1) 0, C0 without the 3 0, C0 with y for y^2 0
+b=81 s=1 e=0: maximal (W*) rectangles 1563 (|X|>=3: 370; blocks of >=3 prefixes found: 0); triple-columns 109769, pair-columns 13951
+  LY fail 0 (mutant |z'|<(P-1)b^e: 0) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 3253)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 31 fail 0 (mutant M+1: 0)
+  G0 extra: mutant span < B/(K-2): 17 failures; largest k/(2(w-1)+g) 0.200; largest Kk/(12B+Kg) 0.0660 | LT largest (k-1)/M 0.667, mutant k <= M/2+1: 3 failures | mutants: AB mod U (e>=1) 0, C0 without the 3 0, C0 with y for y^2 0
+b=64 s=1 e=0: maximal (W*) rectangles 1073 (|X|>=3: 281; blocks of >=3 prefixes found: 0); triple-columns 45214, pair-columns 7666
+  LY fail 0 (mutant |z'|<(P-1)b^e: 14) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 2299)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 21 fail 0 (mutant M+1: 0)
+  G0 extra: mutant span < B/(K-2): 24 failures; largest k/(2(w-1)+g) 0.333; largest Kk/(12B+Kg) 0.0705 | LT largest (k-1)/M 0.250, mutant k <= M/2+1: 0 failures | mutants: AB mod U (e>=1) 0, C0 without the 3 0, C0 with y for y^2 0
+b=9 s=2 e=0: maximal (W*) rectangles 1297 (|X|>=3: 273; blocks of >=3 prefixes found: 0); triple-columns 79479, pair-columns 11129
+  LY fail 0 (mutant |z'|<(P-1)b^e: 0) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 2563)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 31 fail 0 (mutant M+1: 0)
+  G0 extra: mutant span < B/(K-2): 10 failures; largest k/(2(w-1)+g) 0.200; largest Kk/(12B+Kg) 0.0606 | LT largest (k-1)/M 0.667, mutant k <= M/2+1: 3 failures | mutants: AB mod U (e>=1) 0, C0 without the 3 0, C0 with y for y^2 0
+b=4 s=3 e=0: maximal (W*) rectangles 643 (|X|>=3: 148; blocks of >=3 prefixes found: 0); triple-columns 19572, pair-columns 4265
+  LY fail 0 (mutant |z'|<(P-1)b^e: 11) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 1273)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 21 fail 0 (mutant M+1: 0)
+  G0 extra: mutant span < B/(K-2): 5 failures; largest k/(2(w-1)+g) 0.333; largest Kk/(12B+Kg) 0.0556 | LT largest (k-1)/M 0.250, mutant k <= M/2+1: 0 failures | mutants: AB mod U (e>=1) 0, C0 without the 3 0, C0 with y for y^2 0
+b=3 s=4: gap pairs 169, passing the gcd filter 12, window evaluations 107406, block triples 0; largest k/(6 maxgap) on the filtered pairs 0.167 (x=27, g=(3,3), k=3)
+b=4 s=4: gap pairs 1764, passing the gcd filter 22, window evaluations 2045184, block triples 0; largest k/(6 maxgap) on the filtered pairs 0.083 (x=64, g=(4,4), k=2)
+b=5 s=4: gap pairs 10816, passing the gcd filter 32, window evaluations 20400000, block triples 0; largest k/(6 maxgap) on the filtered pairs 0.047 (x=546, g=(25,25), k=7)
+b=6 s=4: gap pairs 46656, passing the gcd filter 2602, window evaluations 6825901356, block triples 0; largest k/(6 maxgap) on the filtered pairs 0.167 (x=216, g=(1,1), k=1)

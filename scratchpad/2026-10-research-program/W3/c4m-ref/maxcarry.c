@@ -1,0 +1,76 @@
+/* Referee of W3/C4-M.md: the largest (W*) rectangle WITH a carry, both sides >= 2, by closure (my own program).
+ * Usage: maxcarry b s e
+ * window w(x, y) = floor(n^3/b^L) mod B, cube c(x, y) = n^3 mod b^(L+s); prefixes [U/b, U), suffixes [0, B).
+ * Generators: for every y, every window class of >= 2 prefixes.  Every maximal (W*) rectangle with |X| >= 2 has as X
+ * an intersection of generators (X = intersection over y in Y of the class containing X); the closure of the
+ * generators under intersection (sets of size >= 2) is enumerated.  For each closed X: Y(X) = {y : w constant on X};
+ * a carry = some y in Y(X) with two different cubes on X.  A carry rectangle inside a maximal one keeps a carry only
+ * if it keeps the pair, so the largest carry rectangle is found by also trying, for each closed X with a carry in
+ * some column, X itself (all of Y(X)): the carry is inherited by X x Y(X) (Y(X) contains that column).  Reported:
+ * largest |X||Y| with a carry and |X|, |Y| >= 2, the rectangle, and its ratios to b^(s+e/3) and b^((s+e)/2).
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <math.h>
+typedef unsigned __int128 u128; typedef uint64_t u64;
+static u64 ipow(u64 x, int k) { u64 r = 1; while (k--) r *= x; return r; }
+static long nx, words; static u64 B;
+static u64 *W, *C; static u64 gy;
+static int cmpw(const void *a, const void *bb) { long p = *(const long *)a, q = *(const long *)bb; u64 wp = W[p * B + gy], wq = W[q * B + gy]; return wp < wq ? -1 : (wp > wq ? 1 : (p < q ? -1 : 1)); }
+static u64 hb(const u64 *v) { u64 h = 1469598103934665603ULL; for (long i = 0; i < words; i++) { h ^= v[i]; h *= 1099511628211ULL; h ^= h >> 31; } return h; }
+/* hash set of bitsets */
+static u64 **tab; static u64 tcap; static u64 tcount;
+static int insert(u64 *v) { u64 h = hb(v); u64 i = h & (tcap - 1); while (tab[i]) { if (!memcmp(tab[i], v, words * 8)) return 0; i = (i + 1) & (tcap - 1); } tab[i] = v; tcount++; return 1; }
+static int popc(const u64 *v) { int c = 0; for (long i = 0; i < words; i++) c += __builtin_popcountll(v[i]); return c; }
+int main(int argc, char **argv) {
+    long b = atol(argv[1]), s = atol(argv[2]), e = atol(argv[3]);
+    int L = 2 * s + e; u64 U = ipow(b, s + e); B = ipow(b, s); u64 BL = ipow(b, L), BLS = ipow(b, L + s);
+    u64 x0 = U / b; nx = U - x0; words = (nx + 63) / 64;
+    W = malloc(nx * B * 8); C = malloc(nx * B * 8);
+    for (long i = 0; i < nx; i++) for (u64 y = 0; y < B; y++) { u128 n = (u128)(x0 + i) * B + y; u128 c = (n * n % BLS) * n % BLS; C[i * B + y] = (u64)c; W[i * B + y] = (u64)(c / BL); }
+    tcap = 1 << 22; tab = calloc(tcap, sizeof(u64 *)); tcount = 0;
+    u64 **list = malloc(sizeof(u64 *) * (1 << 22)); long nl = 0, cap = 1 << 22;
+    /* generators */
+    long *ord = malloc(nx * sizeof(long));
+    long ngen = 0;
+    for (u64 y = 0; y < B; y++) {
+        /* group x by window (counting sort over window values is too big: use simple sort) */
+        for (long i = 0; i < nx; i++) ord[i] = i;
+        /* insertion by window via qsort on keys */
+        gy = y; qsort(ord, nx, sizeof(long), cmpw);
+        for (long a = 0; a < nx;) { long c = a; while (c < nx && W[ord[c] * B + y] == W[ord[a] * B + y]) c++;
+            if (c - a >= 2) { u64 *v = calloc(words, 8); for (long q = a; q < c; q++) v[ord[q] >> 6] |= 1ULL << (ord[q] & 63);
+                if (insert(v)) { list[nl++] = v; ngen++; } else free(v); }
+            a = c; }
+    }
+    long gens = nl;
+    /* closure: intersect every list element with every generator */
+    u64 *tmp = malloc(words * 8);
+    for (long i = 0; i < nl; i++) {
+        for (long g = 0; g < gens; g++) {
+            int cnt = 0; for (long w = 0; w < words; w++) { tmp[w] = list[i][w] & list[g][w]; cnt += __builtin_popcountll(tmp[w]); }
+            if (cnt < 2) continue;
+            u64 *v = malloc(words * 8); memcpy(v, tmp, words * 8);
+            if (insert(v)) { if (nl == cap) { printf("closure too large\n"); return 1; } list[nl++] = v; } else free(v);
+            if (tcount * 2 > tcap) { printf("hash full\n"); return 1; }
+        }
+    }
+    double best = 0; long bX = 0, bY = 0, bi = -1; long carryrects = 0;
+    long *xs = malloc(nx * sizeof(long));
+    for (long i = 0; i < nl; i++) {
+        long K = 0; for (long w = 0; w < words; w++) { u64 m = list[i][w]; while (m) { xs[K++] = w * 64 + __builtin_ctzll(m); m &= m - 1; } }
+        long k = 0; int carry = 0;
+        for (u64 y = 0; y < B; y++) {
+            int same = 1; for (long q = 1; q < K; q++) if (W[xs[q] * B + y] != W[xs[0] * B + y]) { same = 0; break; }
+            if (!same) continue; k++;
+            for (long q = 1; q < K; q++) if (C[xs[q] * B + y] != C[xs[0] * B + y]) { carry = 1; break; }
+        }
+        if (k >= 2 && carry) { carryrects++; if ((double)K * k > best) { best = (double)K * k; bX = K; bY = k; bi = i; } }
+    }
+    printf("b=%ld s=%ld e=%ld: generators %ld, closed sets %ld, maximal rectangles with a carry (both sides >= 2) %ld; largest %ld x %ld = %.0f, r1 = %.4f, r2 = %.4f\n",
+           b, s, e, gens, nl, carryrects, bX, bY, best, best / pow(b, s + e / 3.0), best / pow(b, (s + e) / 2.0));
+    (void)bi;
+    return 0;
+}

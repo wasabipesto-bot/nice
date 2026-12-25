@@ -1,0 +1,15 @@
+b=2 s=4 (p=2) span<=100: triples 56, max |Y|/D 1.0000, failures of |Y| <= 20.41 D: 0; mutant (carry-free part only) fails 1
+b=2 s=6 (p=2) span<=100: triples 4960, max |Y|/D 1.0000, failures of |Y| <= 20.41 D: 0; mutant (carry-free part only) fails 51
+b=4 s=3 (p=2) span<=100: triples 17296, max |Y|/D 1.0000, failures of |Y| <= 20.41 D: 0; mutant (carry-free part only) fails 200
+b=2 s=8 (p=2) span<=48: triples 107536, max |Y|/D 1.0000, failures of |Y| <= 20.41 D: 0; mutant (carry-free part only) fails 332
+b=8 s=3 (p=2) span<=48: triples 468496, max |Y|/D 1.0000, failures of |Y| <= 20.41 D: 0; mutant (carry-free part only) fails 829
+b=3 s=3 (p=3) span<=100: triples 816, max |Y|/D 1.3333, failures of |Y| <= 9.24 D: 0; mutant (carry-free part only) fails 12
+b=3 s=4 (p=3) span<=100: triples 24804, max |Y|/D 1.0000, failures of |Y| <= 9.24 D: 0; mutant (carry-free part only) fails 224
+b=9 s=2 (p=3) span<=100: triples 59640, max |Y|/D 1.0000, failures of |Y| <= 9.24 D: 0; mutant (carry-free part only) fails 501
+b=3 s=5 (p=3) span<=40: triples 105040, max |Y|/D 1.0000, failures of |Y| <= 9.24 D: 0; mutant (carry-free part only) fails 490
+b=5 s=2 (p=5) span<=100: triples 1140, max |Y|/D 2.0000, failures of |Y| <= 8.41 D: 0; mutant (carry-free part only) fails 37
+b=5 s=3 (p=5) span<=100: triples 161700, max |Y|/D 1.0000, failures of |Y| <= 8.41 D: 0; mutant (carry-free part only) fails 1183
+b=7 s=2 (p=7) span<=100: triples 11480, max |Y|/D 2.0000, failures of |Y| <= 8.41 D: 0; mutant (carry-free part only) fails 219
+b=7 s=3 (p=7) span<=40: triples 208000, max |Y|/D 2.0000, failures of |Y| <= 8.41 D: 0; mutant (carry-free part only) fails 479
+b=11 s=2 (p=11) span<=200: triples 215820, max |Y|/D 1.0000, failures of |Y| <= 8.41 D: 0; mutant (carry-free part only) fails 1780
+b=13 s=2 (p=13) span<=200: triples 620620, max |Y|/D 1.0000, failures of |Y| <= 8.41 D: 0; mutant (carry-free part only) fails 3664

@@ -1,0 +1,72 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.8 inserted above F12S.22",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 365,
+  "old": "  b^(s + e/3). Nobody checked whether the 326 × 2 rectangle contains a carry; if it does, 652/26^(3/2) = 4.92 exceeds the\n  constant 4.1 of (J2).\n",
+  "new": "  b^(s + e/3). The 326 × 2 rectangle contains no carry (one cube class per column; checked by an author and a referee, C4.8), so\n  the constant 4.1 of (J2) is not affected.\n",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 372,
+  "old": "  cubic expressions D of Y, which lead 1 (one pair at a time) cannot provide\".\n",
+  "new": "  cubic expressions D of Y, which lead 1 (one pair at a time) cannot provide\". [2026-12-25, C4.8: proved at e = 0 for every\n  prime-power base (Theorem MP); open at composite bases with e = 0, where it reduces to (VH), and at e = 1.]\n",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 376,
+  "old": "  (T′_carry), (M), (J2), pinned s ≥ 3, whether the b = 26 rectangle contains a carry.",
+  "new": "  (T′_carry), (M), (J2), pinned s ≥ 3 [2026-12-25: the b = 26 rectangle was checked since, C4.8].",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.7; written, each report refereed once or twice;",
+  "new": "- **Separated families (C4.5–C4.8; written, each report refereed once or twice;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 133,
+  "old": " The size bound holds\n  for every rectangle with the translated cube congruence (C4.6, C4.7); open for rectangles containing a carry.\n",
+  "new": " The size bound holds\n  for every rectangle with the translated cube congruence (C4.6, C4.7) and, at e = 0, for every rectangle on which the window is\n  a function of the suffix alone, carry or not, at every prime-power base (C4.8, Theorem MP). Open: composite bases at e = 0\n  (reduced to one counting statement, (VH)) and every base at e = 1. None of this bears on the truth of conjecture 4.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 459,
+  "old": "    assumption (A), or rectangles containing a carry ((T′_carry), equivalently (M), open) would evade; every rectangle with the\n    translated congruence and both sides at least 2 obeys the size bound (C4.6, C4.7). (M): for every b ≥ 7 and an absolute C,\n    ν(Y)·|Y| ≤ C·b^(s+e/3) for every set Y of suffixes with |Y| ≥ 2 whose maximising class contains a carry, ν(Y) being the\n    largest number of valid x sharing one window tuple on Y.",
+  "new": "    assumption (A), or rectangles containing a carry ((T′_carry), equivalently (M)) would evade; every rectangle with the\n    translated congruence and both sides at least 2 obeys the size bound (C4.6, C4.7), and at e = 0 every rectangle on which\n    the window is a function of the suffix alone obeys it at every prime-power base (C4.8, Theorem MP). (M): for every b ≥ 7\n    and an absolute C, ν(Y)·|Y| ≤ C·b^(s+e/3) for every set Y of suffixes with |Y| ≥ 2 whose maximising class contains a carry,\n    ν(Y) being the largest number of valid x sharing one window tuple on Y. Open: (M) at e = 1, and at e = 0 at composite\n    bases, where it follows from (VH): an absolute C₀ with max over c of #{z ∈ [0, g) : |3hz(z + cg) mod± g²| < g²/(P·b^s)}\n    ≤ C₀·h·max(α, β) for every \"very hard\" shape (g = gcd(3h²αβP, b^s) ≥ P, g² > P·b^s·max(gcd(3h, g²), 1.5h)).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 466,
+  "old": "`W3/C4-QW.md`, `W3/C4-QX.md`.)",
+  "new": "`W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 118,
+  "old": "it is open only for rectangles containing a carry (no such rectangle\n  near the bound in an exact search at small parameters). `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4, `W3/C4-QW.md` §4.\n",
+  "new": "for rectangles containing a carry it is proved at e = 0 at every\n  prime-power base (C4.8) and open otherwise (no such rectangle near the bound in an exact search at small parameters).\n  `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4, `W3/C4-QW.md` §4, `W3/C4-M3.md` §2.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "16 COPY entries (C4.8); ID C4.8",
+  "times": 1
+ }
+]

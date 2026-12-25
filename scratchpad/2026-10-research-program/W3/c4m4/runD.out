@@ -1,0 +1,48 @@
+b=6 s=2 B=36 Pmax=40 Hmax=100000 primes=2: shapes(g>=P) 278, hard 22, full 236; max K/D all 1.0000, hard 0.7500, full 0.7500
+  top hard shape: h=2 al=1 be=2 full=1 g=36 K=3 K/D=0.7500 | direct max_x1 |Y(triple)| = 2 (all y) |Y|/D=0.5000
+  top hard shape: h=2 al=2 be=1 full=1 g=36 K=3 K/D=0.7500 | direct max_x1 |Y(triple)| = 2 (all y) |Y|/D=0.5000
+  top hard shape: h=1 al=1 be=3 full=1 g=36 K=2 K/D=0.6667 | direct max_x1 |Y(triple)| = 1 (all y) |Y|/D=0.3333
+b=6 s=3 B=216 Pmax=40 Hmax=100000 primes=2: shapes(g>=P) 3337, hard 376, full 2712; max K/D all 1.0000, hard 1.0000, full 0.7500
+  top hard shape: h=6 al=1 be=1 full=0 g=216 K=6 K/D=1.0000 | direct max_x1 |Y(triple)| = 6 (all y) |Y|/D=1.0000
+  top hard shape: h=2 al=1 be=2 full=1 g=72 K=3 K/D=0.7500 | direct max_x1 |Y(triple)| = 2 (all y) |Y|/D=0.5000
+  top hard shape: h=2 al=2 be=1 full=1 g=72 K=3 K/D=0.7500 | direct max_x1 |Y(triple)| = 2 (all y) |Y|/D=0.5000
+b=6 s=4 B=1296 Pmax=30 Hmax=100000 primes=2: shapes(g>=P) 16999, hard 2509, full 13120; max K/D all 1.0000, hard 0.8333, full 0.5833
+  top hard shape: h=12 al=1 be=1 full=0 g=432 K=10 K/D=0.8333 | direct max_x1 |Y(triple)| = 8 (all y) |Y|/D=0.6667
+  top hard shape: h=12 al=1 be=2 full=1 g=1296 K=14 K/D=0.5833 | direct max_x1 |Y(triple)| = 10 (all y) |Y|/D=0.4167
+  top hard shape: h=12 al=2 be=1 full=1 g=1296 K=14 K/D=0.5833 | direct max_x1 |Y(triple)| = 10 (all y) |Y|/D=0.4167
+b=30 s=1 B=30 Pmax=40 Hmax=100000 primes=3: shapes(g>=P) 220, hard 12, full 124; max K/D all 1.0000, hard 0.6667, full 0.6667
+  top hard shape: h=1 al=2 be=3 full=1 g=30 K=2 K/D=0.6667 | direct max_x1 |Y(triple)| = 1 (all y) |Y|/D=0.3333
+  top hard shape: h=1 al=3 be=2 full=1 g=30 K=2 K/D=0.6667 | direct max_x1 |Y(triple)| = 1 (all y) |Y|/D=0.3333
+  top hard shape: h=1 al=1 be=4 full=0 g=30 K=2 K/D=0.5000 | direct max_x1 |Y(triple)| = 1 (all y) |Y|/D=0.2500
+b=30 s=2 B=900 Pmax=40 Hmax=100000 primes=3: shapes(g>=P) 17636, hard 1779, full 7120; max K/D all 1.0000, hard 0.5000, full 0.5000
+  top hard shape: h=2 al=2 be=3 full=1 g=180 K=3 K/D=0.5000 | direct max_x1 |Y(triple)| = 2 (all y) |Y|/D=0.3333
+  top hard shape: h=2 al=3 be=2 full=1 g=180 K=3 K/D=0.5000 | direct max_x1 |Y(triple)| = 2 (all y) |Y|/D=0.3333
+  top hard shape: h=1 al=3 be=5 full=1 g=180 K=2 K/D=0.4000 | direct max_x1 |Y(triple)| = 1 (all y) |Y|/D=0.2000
+b=30 s=3 B=27000 Pmax=30 Hmax=3000 primes=3: shapes(g>=P) 392732, hard 39572, full 149206; max K/D all 1.0000, hard 0.3200, full 0.3333
+  top hard shape: h=5 al=4 be=5 full=1 g=13500 K=8 K/D=0.3200 | direct max_x1 |Y(triple)| = 2 (y in (B/g)Z) |Y|/D=0.0800
+  top hard shape: h=5 al=5 be=4 full=1 g=13500 K=8 K/D=0.3200 | direct max_x1 |Y(triple)| = 2 (y in (B/g)Z) |Y|/D=0.0800
+  top hard shape: h=1 al=9 be=16 full=1 g=5400 K=4 K/D=0.2500 | direct max_x1 |Y(triple)| = 3 (y in (B/g)Z) |Y|/D=0.1875
+b=210 s=1 B=210 Pmax=40 Hmax=100000 primes=4: shapes(g>=P) 3322, hard 314, full 516; max K/D all 1.0000, hard 0.8000, full 0.5714
+  top hard shape: h=1 al=2 be=5 full=0 g=210 K=4 K/D=0.8000 | direct max_x1 |Y(triple)| = 2 (all y) |Y|/D=0.4000
+  top hard shape: h=1 al=5 be=2 full=0 g=210 K=4 K/D=0.8000 | direct max_x1 |Y(triple)| = 2 (all y) |Y|/D=0.4000
+  top hard shape: h=1 al=3 be=7 full=1 g=210 K=4 K/D=0.5714 | direct max_x1 |Y(triple)| = 2 (all y) |Y|/D=0.2857
+b=210 s=2 B=44100 Pmax=30 Hmax=3000 primes=4: shapes(g>=P) 576140, hard 42920, full 72086; max K/D all 1.0000, hard 0.1905, full 0.1905
+  top hard shape: h=1 al=4 be=21 full=1 g=6300 K=4 K/D=0.1905 | direct max_x1 |Y(triple)| = 1 (y in (B/g)Z) |Y|/D=0.0476
+  top hard shape: h=1 al=21 be=4 full=1 g=6300 K=4 K/D=0.1905 | direct max_x1 |Y(triple)| = 1 (y in (B/g)Z) |Y|/D=0.0476
+  top hard shape: h=1 al=3 be=25 full=1 g=6300 K=4 K/D=0.1600 | direct max_x1 |Y(triple)| = 1 (y in (B/g)Z) |Y|/D=0.0400
+b=2310 s=1 B=2310 Pmax=40 Hmax=100000 primes=5: shapes(g>=P) 45270, hard 2454, full 938; max K/D all 1.0000, hard 0.6364, full 0.6364
+  top hard shape: h=1 al=10 be=11 full=1 g=2310 K=7 K/D=0.6364 | direct max_x1 |Y(triple)| = 3 (all y) |Y|/D=0.2727
+  top hard shape: h=1 al=11 be=10 full=1 g=2310 K=7 K/D=0.6364 | direct max_x1 |Y(triple)| = 3 (all y) |Y|/D=0.2727
+  top hard shape: h=1 al=11 be=14 full=0 g=2310 K=6 K/D=0.4286 | direct max_x1 |Y(triple)| = 3 (all y) |Y|/D=0.2143
+b=10 s=3 B=1000 Pmax=40 Hmax=100000 primes=2: shapes(g>=P) 11687, hard 1759, full 8326; max K/D all 1.0000, hard 0.2000, full 0.3333
+  top hard shape: h=25 al=1 be=1 full=0 g=250 K=5 K/D=0.2000 | direct max_x1 |Y(triple)| = 5 (all y) |Y|/D=0.2000
+  top hard shape: h=50 al=1 be=1 full=0 g=1000 K=7 K/D=0.1400 | direct max_x1 |Y(triple)| = 6 (all y) |Y|/D=0.1200
+  top hard shape: h=100 al=1 be=1 full=0 g=1000 K=12 K/D=0.1200 | direct max_x1 |Y(triple)| = 11 (all y) |Y|/D=0.1100
+b=15 s=3 B=3375 Pmax=40 Hmax=100000 primes=2: shapes(g>=P) 54534, hard 4667, full 26044; max K/D all 1.0000, hard 0.2667, full 0.3333
+  top hard shape: h=15 al=1 be=1 full=0 g=675 K=4 K/D=0.2667 | direct max_x1 |Y(triple)| = 4 (all y) |Y|/D=0.2667
+  top hard shape: h=75 al=1 be=1 full=0 g=3375 K=17 K/D=0.2267 | direct max_x1 |Y(triple)| = 17 (all y) |Y|/D=0.2267
+  top hard shape: h=5 al=2 be=3 full=1 g=1125 K=3 K/D=0.2000 | direct max_x1 |Y(triple)| = 3 (all y) |Y|/D=0.2000
+b=42 s=2 B=1764 Pmax=40 Hmax=100000 primes=3: shapes(g>=P) 33148, hard 2238, full 10102; max K/D all 1.0000, hard 0.5000, full 0.5000
+  top hard shape: h=1 al=3 be=4 full=1 g=252 K=2 K/D=0.5000 | direct max_x1 |Y(triple)| = 1 (all y) |Y|/D=0.2500
+  top hard shape: h=1 al=4 be=3 full=1 g=252 K=2 K/D=0.5000 | direct max_x1 |Y(triple)| = 1 (all y) |Y|/D=0.2500
+  top hard shape: h=7 al=1 be=1 full=0 g=294 K=2 K/D=0.2857 | direct max_x1 |Y(triple)| = 1 (all y) |Y|/D=0.1429

@@ -1,0 +1,31 @@
+p=2 E=1 (u all): cases 2, max solutions 1, failures 0, mutant failures 0
+p=2 E=2 (u all): cases 16, max solutions 2, failures 0, mutant failures 0
+p=2 E=3 (u all): cases 64, max solutions 4, failures 0, mutant failures 8
+p=2 E=4 (u all): cases 512, max solutions 4, failures 0, mutant failures 64
+p=2 E=5 (u all): cases 4096, max solutions 4, failures 0, mutant failures 512
+p=2 E=6 (u all): cases 32768, max solutions 4, failures 0, mutant failures 4096
+p=2 E=7 (u all): cases 262144, max solutions 4, failures 0, mutant failures 32768
+p=2 E=8 (u all): cases 2097152, max solutions 4, failures 0, mutant failures 262144
+p=2 E=9 (u all): cases 16777216, max solutions 4, failures 0, mutant failures 2097152
+p=2 E=10 (u every 37th): cases 3670016, max solutions 4, failures 0, mutant failures 458752
+p=2 E=11 (u every 37th): cases 29360128, max solutions 4, failures 0, mutant failures 3670016
+p=2 E=12 (u every 37th): cases 234881024, max solutions 4, failures 0, mutant failures 29360128
+p=3 E=1 (u all): cases 6, max solutions 2, failures 0, mutant failures 2
+p=3 E=2 (u all): cases 162, max solutions 2, failures 0, mutant failures 54
+p=3 E=3 (u all): cases 4374, max solutions 2, failures 0, mutant failures 1458
+p=3 E=4 (u all): cases 118098, max solutions 2, failures 0, mutant failures 39366
+p=3 E=5 (u all): cases 3188646, max solutions 2, failures 0, mutant failures 1062882
+p=3 E=6 (u every 37th): cases 2480058, max solutions 2, failures 0, mutant failures 826686
+p=3 E=7 (u every 37th): cases 63772920, max solutions 2, failures 0, mutant failures 21257640
+p=5 E=1 (u all): cases 20, max solutions 2, failures 0, mutant failures 8
+p=5 E=2 (u all): cases 2500, max solutions 2, failures 0, mutant failures 1000
+p=5 E=3 (u all): cases 312500, max solutions 2, failures 0, mutant failures 125000
+p=5 E=4 (u every 37th): cases 1093750, max solutions 2, failures 0, mutant failures 437500
+p=5 E=5 (u every 37th): cases 132812500, max solutions 2, failures 0, mutant failures 53125000
+p=7 E=1 (u all): cases 42, max solutions 2, failures 0, mutant failures 18
+p=7 E=2 (u all): cases 14406, max solutions 2, failures 0, mutant failures 6174
+p=7 E=3 (u all): cases 4941258, max solutions 2, failures 0, mutant failures 2117682
+p=7 E=4 (u every 37th): cases 46118408, max solutions 2, failures 0, mutant failures 19765032
+p=11 E=1 (u all): cases 110, max solutions 2, failures 0, mutant failures 50
+p=11 E=2 (u all): cases 146410, max solutions 2, failures 0, mutant failures 66550
+p=11 E=3 (u every 37th): cases 5314683, max solutions 2, failures 0, mutant failures 2415765

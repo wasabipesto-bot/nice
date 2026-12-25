@@ -1,0 +1,82 @@
+b=7 s=1 e=0: maximal (W*) rectangles 8 (|X|>=3: 3; blocks of >=3 prefixes found: 0); triple-columns 30, pair-columns 47
+  LY fail 0 (mutant |z'|<(P-1)b^e: 2) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 18)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 1 fail 0 (mutant M+1: 0)
+b=9 s=1 e=0: maximal (W*) rectangles 13 (|X|>=3: 5; blocks of >=3 prefixes found: 0); triple-columns 66, pair-columns 83
+  LY fail 0 (mutant |z'|<(P-1)b^e: 0) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 21)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 4 fail 0 (mutant M+1: 0)
+b=16 s=1 e=0: maximal (W*) rectangles 51 (|X|>=3: 13; blocks of >=3 prefixes found: 0); triple-columns 515, pair-columns 316
+  LY fail 0 (mutant |z'|<(P-1)b^e: 4) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 92)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 5 fail 0 (mutant M+1: 0)
+b=27 s=1 e=0: maximal (W*) rectangles 130 (|X|>=3: 32; blocks of >=3 prefixes found: 0); triple-columns 3356, pair-columns 1157
+  LY fail 0 (mutant |z'|<(P-1)b^e: 0) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 250)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 4 fail 0 (mutant M+1: 0)
+b=49 s=1 e=0: maximal (W*) rectangles 541 (|X|>=3: 154; blocks of >=3 prefixes found: 0); triple-columns 17988, pair-columns 3437
+  LY fail 0 (mutant |z'|<(P-1)b^e: 15) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 1326)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 1 fail 0 (mutant M+1: 0)
+b=64 s=1 e=0: maximal (W*) rectangles 1073 (|X|>=3: 281; blocks of >=3 prefixes found: 0); triple-columns 45214, pair-columns 7666
+  LY fail 0 (mutant |z'|<(P-1)b^e: 14) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 2299)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 21 fail 0 (mutant M+1: 0)
+b=81 s=1 e=0: maximal (W*) rectangles 1563 (|X|>=3: 370; blocks of >=3 prefixes found: 0); triple-columns 109769, pair-columns 13951
+  LY fail 0 (mutant |z'|<(P-1)b^e: 0) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 3253)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 31 fail 0 (mutant M+1: 0)
+b=128 s=1 e=0: maximal (W*) rectangles 4465 (|X|>=3: 1107; blocks of >=3 prefixes found: 0); triple-columns 380337, pair-columns 33423
+  LY fail 0 (mutant |z'|<(P-1)b^e: 30) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 9968)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 84 fail 0 (mutant M+1: 0)
+b=243 s=1 e=0: maximal (W*) rectangles 15646 (|X|>=3: 3942; blocks of >=3 prefixes found: 0); triple-columns 3134190, pair-columns 145419
+  LY fail 0 (mutant |z'|<(P-1)b^e: 0) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 35101)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 31 fail 0 (mutant M+1: 0)
+b=343 s=1 e=0: maximal (W*) rectangles 31675 (|X|>=3: 8910; blocks of >=3 prefixes found: 0); triple-columns 6662643, pair-columns 205585
+  LY fail 0 (mutant |z'|<(P-1)b^e: 72) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 78910)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 37 fail 0 (mutant M+1: 0)
+b=7 s=2 e=0: maximal (W*) rectangles 433 (|X|>=3: 112; blocks of >=3 prefixes found: 0); triple-columns 11923, pair-columns 2607
+  LY fail 0 (mutant |z'|<(P-1)b^e: 13) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 1007)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 1 fail 0 (mutant M+1: 0)
+b=8 s=2 e=0: maximal (W*) rectangles 859 (|X|>=3: 217; blocks of >=3 prefixes found: 0); triple-columns 31516, pair-columns 5976
+  LY fail 0 (mutant |z'|<(P-1)b^e: 14) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 1799)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 21 fail 0 (mutant M+1: 0)
+b=9 s=2 e=0: maximal (W*) rectangles 1297 (|X|>=3: 273; blocks of >=3 prefixes found: 0); triple-columns 79479, pair-columns 11129
+  LY fail 0 (mutant |z'|<(P-1)b^e: 0) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 2563)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 31 fail 0 (mutant M+1: 0)
+b=3 s=3 e=0: maximal (W*) rectangles 70 (|X|>=3: 16; blocks of >=3 prefixes found: 0); triple-columns 1032, pair-columns 558
+  LY fail 0 (mutant |z'|<(P-1)b^e: 0) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 124)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 4 fail 0 (mutant M+1: 0)
+b=4 s=3 e=0: maximal (W*) rectangles 643 (|X|>=3: 148; blocks of >=3 prefixes found: 0); triple-columns 19572, pair-columns 4265
+  LY fail 0 (mutant |z'|<(P-1)b^e: 11) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 1273)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 21 fail 0 (mutant M+1: 0)
+b=9 s=1 e=1: maximal (W*) rectangles 633 (|X|>=3: 0; blocks of >=3 prefixes found: 0); triple-columns 12085, pair-columns 5694
+  LY fail 0 (mutant |z'|<(P-1)b^e: 22) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 0)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 0 fail 0 (mutant M+1: 0)
+b=8 s=1 e=1: maximal (W*) rectangles 386 (|X|>=3: 0; blocks of >=3 prefixes found: 0); triple-columns 6526, pair-columns 3345
+  LY fail 0 (mutant |z'|<(P-1)b^e: 54) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 0)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 0 fail 0 (mutant M+1: 0)
+b=16 s=1 e=1: maximal (W*) rectangles 6535 (|X|>=3: 0; blocks of >=3 prefixes found: 0); triple-columns 210375, pair-columns 62261
+  LY fail 0 (mutant |z'|<(P-1)b^e: 460) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 0)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 0 fail 0 (mutant M+1: 0)
+b=27 s=1 e=1: maximal (W*) rectangles 56708 (|X|>=3: 0; blocks of >=3 prefixes found: 0); triple-columns 4794540, pair-columns 596473
+  LY fail 0 (mutant |z'|<(P-1)b^e: 2599) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 0)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 0 fail 0 (mutant M+1: 0)
+b=49 s=1 e=1: maximal (W*) rectangles 643275 (|X|>=3: 0; blocks of >=3 prefixes found: 0); triple-columns 57678092, pair-columns 6038183
+  LY fail 0 (mutant |z'|<(P-1)b^e: 12740) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 0)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 0 fail 0 (mutant M+1: 0)
+b=3 s=2 e=1: maximal (W*) rectangles 68 (|X|>=3: 0; blocks of >=3 prefixes found: 0); triple-columns 134, pair-columns 262
+  LY fail 0 (mutant |z'|<(P-1)b^e: 6) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 0)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 0 fail 0 (mutant M+1: 0)
+b=7 s=2 e=1: maximal (W*) rectangles 15910 (|X|>=3: 0; blocks of >=3 prefixes found: 0); triple-columns 771627, pair-columns 120318
+  LY fail 0 (mutant |z'|<(P-1)b^e: 113) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 0)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 0 fail 0 (mutant M+1: 0)
+b=9 s=2 e=1: maximal (W*) rectangles 68302 (|X|>=3: 0; blocks of >=3 prefixes found: 0); triple-columns 5772197, pair-columns 564146
+  LY fail 0 (mutant |z'|<(P-1)b^e: 785) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 0)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 0 fail 0 (mutant M+1: 0)
+b=7 s=1 e=2: maximal (W*) rectangles 2941 (|X|>=3: 0; blocks of >=3 prefixes found: 0); triple-columns 715143, pair-columns 94084
+  LY fail 0 (mutant |z'|<(P-1)b^e: 2138) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 0)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 0 fail 0 (mutant M+1: 0)
+b=4 s=2 e=1: maximal (W*) rectangles 496 (|X|>=3: 0; blocks of >=3 prefixes found: 0); triple-columns 3416, pair-columns 2474
+  LY fail 0 (mutant |z'|<(P-1)b^e: 36) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 0)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 0 fail 0 (mutant M+1: 0)
+b=120 s=1 e=0: generators 2677, closed sets 3987, maximal rectangles with a carry (both sides >= 2) 3760; largest 2 x 11 = 22, r1 = 0.1833, r2 = 2.0083
+b=300 s=1 e=0: generators 17971, closed sets 24178, maximal rectangles with a carry (both sides >= 2) 23894; largest 2 x 15 = 30, r1 = 0.1000, r2 = 1.7321
+b=45 s=1 e=1: generators 1995, closed sets 434487, maximal rectangles with a carry (both sides >= 2) 431217; largest 22 x 3 = 66, r1 = 0.4123, r2 = 1.4667
+hash full
+b=25 s=2 e=0: generators 82483, closed sets 97023, maximal rectangles with a carry (both sides >= 2) 96997; largest 12 x 6 = 72, r1 = 0.1152, r2 = 2.8800
+runF.sh: line 2: 36152 Terminated: 15          ./maxcarry $a
+b=12 s=2 e=1: generators 19789, closed sets 358319, maximal rectangles with a carry (both sides >= 2) 336690; largest 24 x 2 = 48, r1 = 0.1456, r2 = 1.1547

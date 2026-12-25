@@ -1,0 +1,54 @@
+b=2 s=6 Gmax=32: triples 4960 (hard 168), carry columns on g>=P triples 7
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 44
+  mutants: |nu| < V/2 fails 7; c without hK fails 4; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 7; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.500
+b=2 s=8 Gmax=64: triples 258048 (hard 5360), carry columns on g>=P triples 225
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 1, with a carry column: 663
+  mutants: |nu| < V/2 fails 134; c without hK fails 140; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 111; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.375
+b=2 s=10 Gmax=32: triples 490496 (hard 4672), carry columns on g>=P triples 273
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 264
+  mutants: |nu| < V/2 fails 146; c without hK fails 126; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 0; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.312
+b=3 s=4 Gmax=40: triples 24076 (hard 912), carry columns on g>=P triples 130
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 96
+  mutants: |nu| < V/2 fails 72; c without hK fails 116; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 126; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.667
+b=3 s=5 Gmax=40: triples 193600 (hard 5394), carry columns on g>=P triples 624
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 366
+  mutants: |nu| < V/2 fails 290; c without hK fails 202; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 494; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.556
+b=3 s=6 Gmax=40: triples 712000 (hard 6174), carry columns on g>=P triples 1018
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 480
+  mutants: |nu| < V/2 fails 320; c without hK fails 768; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 170; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.444
+b=4 s=4 Gmax=40: triples 241600 (hard 5648), carry columns on g>=P triples 273
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 559
+  mutants: |nu| < V/2 fails 148; c without hK fails 168; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 103; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.375
+b=4 s=5 Gmax=32: triples 752640 (hard 7232), carry columns on g>=P triples 413
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 407
+  mutants: |nu| < V/2 fails 224; c without hK fails 190; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 0; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.312
+b=6 s=3 Gmax=36: triples 185328 (hard 25550), carry columns on g>=P triples 4070
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 24
+  mutants: |nu| < V/2 fails 2399; c without hK fails 3358; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 3577; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 1.000
+b=9 s=3 Gmax=40: triples 971200 (hard 8442), carry columns on g>=P triples 1362
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 653
+  mutants: |nu| < V/2 fails 425; c without hK fails 1027; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 228; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.444
+b=12 s=2 Gmax=24: triples 61632 (hard 11568), carry columns on g>=P triples 2385
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 27
+  mutants: |nu| < V/2 fails 1623; c without hK fails 2175; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 2231; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.667
+b=12 s=3 Gmax=24: triples 897984 (hard 65380), carry columns on g>=P triples 7991
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 38
+  mutants: |nu| < V/2 fails 3216; c without hK fails 6091; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 4273; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.667
+b=10 s=3 Gmax=30: triples 782100 (hard 26820), carry columns on g>=P triples 565
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 320
+  mutants: |nu| < V/2 fails 392; c without hK fails 565; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 168; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.200
+b=7 s=3 Gmax=30: triples 236700 (hard 490), carry columns on g>=P triples 61
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 526
+  mutants: |nu| < V/2 fails 17; c without hK fails 61; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 0; NB1 with |Y| <= h fails 0 | largest |Y|/D 2.000, on hard triples 0.107
+b=7 s=4 Gmax=20: triples 814800 (hard 0), carry columns on g>=P triples 0
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 220
+  mutants: |nu| < V/2 fails 0; c without hK fails 0; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 0; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.000
+b=13 s=3 Gmax=20: triples 802800 (hard 0), carry columns on g>=P triples 0
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 299
+  mutants: |nu| < V/2 fails 0; c without hK fails 0; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 0; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.000
+b=30 s=2 Gmax=40: triples 1326400 (hard 115120), carry columns on g>=P triples 7419
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 114
+  mutants: |nu| < V/2 fails 1867; c without hK fails 5429; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 560; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.333
+b=6 s=4 Gmax=30: triples 944100 (hard 81660), carry columns on g>=P triples 9281
+  Lemma K failures 0 (residue form 0, |Y| <= kub 0, u,v-independence of kub 0) | NB1 failures 0 | g<P triples with |Y| > 3^(2/3)h+1: 0, with a carry column: 86
+  mutants: |nu| < V/2 fails 3014; c without hK fails 8577; NB1 threshold 4PBA (carry in a triple it would declare non-hard) 3451; NB1 with |Y| <= h fails 0 | largest |Y|/D 1.000, on hard triples 0.667

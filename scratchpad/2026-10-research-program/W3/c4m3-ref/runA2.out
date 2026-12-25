@@ -1,0 +1,15 @@
+b=3 s=3 e=0: maximal (W*) rectangles with |X| >= 2: 70; largest 18 x 1 = 18, |X||Y|/b^s = 0.6667; prime power: yes, C0 = 9.23, Theorem MP failures 0 (bound (2 + 2C0) b^s = 20.46 b^s); mutant |X||Y| <= b^s fails 0
+b=3 s=4 e=0: maximal (W*) rectangles with |X| >= 2: 743; largest 54 x 1 = 54, |X||Y|/b^s = 0.6667; prime power: yes, C0 = 9.23, Theorem MP failures 0 (bound (2 + 2C0) b^s = 20.46 b^s); mutant |X||Y| <= b^s fails 0
+b=3 s=5 e=0: maximal (W*) rectangles with |X| >= 2: 7213; largest 162 x 1 = 162, |X||Y|/b^s = 0.6667; prime power: yes, C0 = 9.23, Theorem MP failures 0 (bound (2 + 2C0) b^s = 20.46 b^s); mutant |X||Y| <= b^s fails 0
+b=3 s=6 e=0: maximal (W*) rectangles with |X| >= 2: 69798; largest 486 x 1 = 486, |X||Y|/b^s = 0.6667; prime power: yes, C0 = 9.23, Theorem MP failures 0 (bound (2 + 2C0) b^s = 20.46 b^s); mutant |X||Y| <= b^s fails 0
+TIMEOUT or error: 3 7
+b=4 s=2 e=0: maximal (W*) rectangles with |X| >= 2: 34; largest 12 x 1 = 12, |X||Y|/b^s = 0.7500; prime power: yes, C0 = 20.40, Theorem MP failures 0 (bound (2 + 2C0) b^s = 42.80 b^s); mutant |X||Y| <= b^s fails 0
+b=4 s=3 e=0: maximal (W*) rectangles with |X| >= 2: 643; largest 48 x 1 = 48, |X||Y|/b^s = 0.7500; prime power: yes, C0 = 20.40, Theorem MP failures 0 (bound (2 + 2C0) b^s = 42.80 b^s); mutant |X||Y| <= b^s fails 0
+b=4 s=4 e=0: maximal (W*) rectangles with |X| >= 2: 10371; largest 192 x 1 = 192, |X||Y|/b^s = 0.7500; prime power: yes, C0 = 20.40, Theorem MP failures 0 (bound (2 + 2C0) b^s = 42.80 b^s); mutant |X||Y| <= b^s fails 0
+TIMEOUT or error: 4 5
+hash full
+TIMEOUT or error: 4 6
+b=5 s=1 e=0: maximal (W*) rectangles with |X| >= 2: 2; largest 3 x 3 = 9, |X||Y|/b^s = 1.8000; prime power: yes, C0 = 8.40, Theorem MP failures 0 (bound (2 + 2C0) b^s = 18.80 b^s); mutant |X||Y| <= b^s fails 1
+b=5 s=2 e=0: maximal (W*) rectangles with |X| >= 2: 92; largest 20 x 1 = 20, |X||Y|/b^s = 0.8000; prime power: yes, C0 = 8.40, Theorem MP failures 0 (bound (2 + 2C0) b^s = 18.80 b^s); mutant |X||Y| <= b^s fails 0
+b=5 s=3 e=0: maximal (W*) rectangles with |X| >= 2: 2695; largest 100 x 1 = 100, |X||Y|/b^s = 0.8000; prime power: yes, C0 = 8.40, Theorem MP failures 0 (bound (2 + 2C0) b^s = 18.80 b^s); mutant |X||Y| <= b^s fails 0
+b=5 s=4 e=0: maximal (W*) rectangles with |X| >= 2: 69054; largest 500 x 1 = 500, |X||Y|/b^s = 0.8000; prime power: yes, C0 = 8.40, Theorem MP failures 0 (bound (2 + 2C0) b^s = 18.80 b^s); mutant |X||Y| <= b^s fails 0

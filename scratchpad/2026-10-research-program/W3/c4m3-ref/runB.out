@@ -1,0 +1,101 @@
+p=2 E=1: (u, c') cases 1; max solutions with the proviso 1 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 2 fails in 0 cases
+p=2 E=2: (u, c') cases 4; max solutions with the proviso 2 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 2 fails in 0 cases
+p=2 E=3: (u, c') cases 16; max solutions with the proviso 4 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 2; mutant bound 2 fails in 8 cases
+p=2 E=4: (u, c') cases 64; max solutions with the proviso 4 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 4; mutant bound 2 fails in 32 cases
+p=2 E=5: (u, c') cases 256; max solutions with the proviso 4 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 8; mutant bound 2 fails in 128 cases
+p=2 E=6: (u, c') cases 1024; max solutions with the proviso 4 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 8; mutant bound 2 fails in 512 cases
+p=2 E=7: (u, c') cases 4096; max solutions with the proviso 4 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 16; mutant bound 2 fails in 2048 cases
+p=2 E=8: (u, c') cases 16384; max solutions with the proviso 4 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 16; mutant bound 2 fails in 8192 cases
+p=2 E=9: (u, c') cases 768; max solutions with the proviso 4 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 32; mutant bound 2 fails in 384 cases
+p=2 E=10: (u, c') cases 1536; max solutions with the proviso 4 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 32; mutant bound 2 fails in 768 cases
+p=2 E=11: (u, c') cases 3072; max solutions with the proviso 4 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 64; mutant bound 2 fails in 1536 cases
+p=2 E=12: (u, c') cases 6144; max solutions with the proviso 4 (claim 4); without it (p = 2, c' = 2 mod 4, E >= 3) 64; mutant bound 2 fails in 3072 cases
+p=3 E=1: (u, c') cases 2; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 2 cases
+p=3 E=2: (u, c') cases 18; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 18 cases
+p=3 E=3: (u, c') cases 162; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 162 cases
+p=3 E=4: (u, c') cases 1458; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 1458 cases
+p=3 E=5: (u, c') cases 13122; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 13122 cases
+p=3 E=6: (u, c') cases 729; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 729 cases
+p=3 E=7: (u, c') cases 2187; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 2187 cases
+p=5 E=1: (u, c') cases 4; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 4 cases
+p=5 E=2: (u, c') cases 100; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 100 cases
+p=5 E=3: (u, c') cases 2500; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 2500 cases
+p=5 E=4: (u, c') cases 375; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 375 cases
+p=5 E=5: (u, c') cases 1875; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 1875 cases
+p=7 E=1: (u, c') cases 6; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 6 cases
+p=7 E=2: (u, c') cases 294; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 294 cases
+p=7 E=3: (u, c') cases 147; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 147 cases
+p=7 E=4: (u, c') cases 1029; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 1029 cases
+p=11 E=1: (u, c') cases 10; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 10 cases
+p=11 E=2: (u, c') cases 1210; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 1210 cases
+p=11 E=3: (u, c') cases 363; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 363 cases
+p=13 E=1: (u, c') cases 12; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 12 cases
+p=13 E=2: (u, c') cases 2028; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 2028 cases
+p=13 E=3: (u, c') cases 507; max solutions with the proviso 2 (claim 2); without it (p = 2, c' = 2 mod 4, E >= 3) 0; mutant bound 1 fails in 507 cases
+b=2 s=8 B=256 Pmax=20: shapes with g>=P 639 (skipped g>4096: 0), hard 107
+  prime power p=2: KP first form failures 0, second form 0, kub <= C0 D (C0 = 20.399) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.8727 | mutants: kub <= Z fails 57, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.5000 (h=8 al=1 be=1), largest kub/h 1.0000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=2 s=10 B=1024 Pmax=16: shapes with g>=P 2435 (skipped g>4096: 0), hard 329
+  prime power p=2: KP first form failures 0, second form 0, kub <= C0 D (C0 = 20.399) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9648 | mutants: kub <= Z fails 219, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.3750 (h=16 al=1 be=1), largest kub/h 0.5000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=2 s=11 B=2048 Pmax=12: shapes with g>=P 3755 (skipped g>4096: 0), hard 409
+  prime power p=2: KP first form failures 0, second form 0, kub <= C0 D (C0 = 20.399) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9821 | mutants: kub <= Z fails 317, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.3750 (h=16 al=1 be=1), largest kub/h 0.5000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=3 s=5 B=243 Pmax=20: shapes with g>=P 1136 (skipped g>4096: 0), hard 134
+  prime power p=3: KP first form failures 0, second form 0, kub <= C0 D (C0 = 9.232) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9651 | mutants: kub <= Z fails 134, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.5556 (h=9 al=1 be=1), largest kub/h 1.3333; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=3 s=7 B=2187 Pmax=12: shapes with g>=P 7268 (skipped g>4096: 0), hard 694
+  prime power p=3: KP first form failures 0, second form 0, kub <= C0 D (C0 = 9.232) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9928 | mutants: kub <= Z fails 694, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.4444 (h=27 al=1 be=1), largest kub/h 0.5556; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=4 s=5 B=1024 Pmax=16: shapes with g>=P 3661 (skipped g>4096: 0), hard 511
+  prime power p=2: KP first form failures 0, second form 0, kub <= C0 D (C0 = 20.399) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9648 | mutants: kub <= Z fails 348, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.3750 (h=16 al=1 be=1), largest kub/h 0.5000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=5 s=4 B=625 Pmax=20: shapes with g>=P 1401 (skipped g>4096: 0), hard 171
+  prime power p=5: KP first form failures 0, second form 0, kub <= C0 D (C0 = 8.399) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9603 | mutants: kub <= Z fails 95, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.2800 (h=25 al=1 be=1), largest kub/h 0.2800; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=5 s=5 B=3125 Pmax=12: shapes with g>=P 4805 (skipped g>4096: 0), hard 461
+  prime power p=5: KP first form failures 0, second form 0, kub <= C0 D (C0 = 8.399) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9918 | mutants: kub <= Z fails 413, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.2400 (h=25 al=1 be=1), largest kub/h 0.2800; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=7 s=4 B=2401 Pmax=20: shapes with g>=P 4810 (skipped g>4096: 0), hard 418
+  prime power p=7: KP first form failures 0, second form 0, kub <= C0 D (C0 = 8.149) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9863 | mutants: kub <= Z fails 418, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.2245 (h=49 al=1 be=1), largest kub/h 0.2245; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=8 s=3 B=512 Pmax=20: shapes with g>=P 2431 (skipped g>4096: 0), hard 443
+  prime power p=2: KP first form failures 0, second form 0, kub <= C0 D (C0 = 20.399) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9320 | mutants: kub <= Z fails 239, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.5000 (h=16 al=1 be=1), largest kub/h 0.5000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=9 s=3 B=729 Pmax=20: shapes with g>=P 4753 (skipped g>4096: 0), hard 474
+  prime power p=3: KP first form failures 0, second form 0, kub <= C0 D (C0 = 9.232) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9881 | mutants: kub <= Z fails 474, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.4444 (h=9 al=1 be=1), largest kub/h 0.5556; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=11 s=3 B=1331 Pmax=16: shapes with g>=P 1922 (skipped g>4096: 0), hard 200
+  prime power p=11: KP first form failures 0, second form 0, kub <= C0 D (C0 = 7.965) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9647 | mutants: kub <= Z fails 200, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.1074 (h=121 al=1 be=1), largest kub/h 0.1818; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=13 s=3 B=2197 Pmax=16: shapes with g>=P 3065 (skipped g>4096: 0), hard 247
+  prime power p=13: KP first form failures 0, second form 0, kub <= C0 D (C0 = 7.923) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9749 | mutants: kub <= Z fails 247, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.0888 (h=169 al=1 be=1), largest kub/h 0.2308; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=16 s=3 B=4096 Pmax=12: shapes with g>=P 14143 (skipped g>4096: 0), hard 1219
+  prime power p=2: KP first form failures 0, second form 0, kub <= C0 D (C0 = 20.399) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9910 | mutants: kub <= Z fails 1000, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.2500 (h=16 al=1 be=1), largest kub/h 0.3750; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=25 s=2 B=625 Pmax=20: shapes with g>=P 1689 (skipped g>4096: 0), hard 209
+  prime power p=5: KP first form failures 0, second form 0, kub <= C0 D (C0 = 8.399) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9603 | mutants: kub <= Z fails 123, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.2800 (h=25 al=1 be=1), largest kub/h 0.2800; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=27 s=2 B=729 Pmax=20: shapes with g>=P 5156 (skipped g>4096: 0), hard 531
+  prime power p=3: KP first form failures 0, second form 0, kub <= C0 D (C0 = 9.232) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9881 | mutants: kub <= Z fails 531, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.4444 (h=9 al=1 be=1), largest kub/h 0.5556; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=49 s=2 B=2401 Pmax=20: shapes with g>=P 5489 (skipped g>4096: 0), hard 469
+  prime power p=7: KP first form failures 0, second form 0, kub <= C0 D (C0 = 8.149) failures 0, count of nu = 0 (c = 0) != Z: 0; largest kub/bound1 0.9863 | mutants: kub <= Z fails 469, C0 with rho halved fails 0
+  hard shapes: largest max_c kub/D 0.2245 (h=49 al=1 be=1), largest kub/h 0.2245; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.0000
+b=6 s=4 B=1296 Pmax=20: shapes with g>=P 11761 (skipped g>4096: 0), hard 1771
+  hard shapes: largest max_c kub/D 0.8333 (h=12 al=1 be=1), largest kub/h 2.0000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.3000
+b=10 s=3 B=1000 Pmax=20: shapes with g>=P 6555 (skipped g>4096: 0), hard 899
+  hard shapes: largest max_c kub/D 0.2000 (h=25 al=1 be=1), largest kub/h 0.6000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.1200
+b=12 s=3 B=1728 Pmax=20: shapes with g>=P 17291 (skipped g>4096: 0), hard 2533
+  hard shapes: largest max_c kub/D 1.0000 (h=12 al=1 be=1), largest kub/h 2.5000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.4000
+b=30 s=2 B=900 Pmax=30: shapes with g>=P 13790 (skipped g>4096: 0), hard 1495
+  hard shapes: largest max_c kub/D 0.5000 (h=2 al=2 be=3), largest kub/h 4.0000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.5000
+b=42 s=2 B=1764 Pmax=40: shapes with g>=P 33148 (skipped g>4096: 0), hard 2238
+  hard shapes: largest max_c kub/D 0.5000 (h=1 al=3 be=4), largest kub/h 2.0000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.5000
+runB.sh: line 3: 39228 Terminated: 15          ./kp $a
+b=210 s=1 B=210 Pmax=40: shapes with g>=P 3322 (skipped g>4096: 0), hard 314
+  hard shapes: largest max_c kub/D 0.8000 (h=1 al=2 be=5), largest kub/h 4.0000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.8000
+runB.sh: line 3: 39624 Terminated: 15          ./kp $a
+b=2310 s=1 B=2310 Pmax=40: shapes with g>=P 45270 (skipped g>4096: 0), hard 2454
+  hard shapes: largest max_c kub/D 0.6364 (h=1 al=10 be=11), largest kub/h 7.0000; on hard shapes with (al be P)_b >= 4P: largest kub/D 0.6364

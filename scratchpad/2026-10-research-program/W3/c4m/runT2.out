@@ -1,0 +1,54 @@
+b=12 s=1 e=0: triple-columns checked 186, triples 165; failures {'LY': 0, 'LYmut': 0, 'LYmut3': 0, 'LY0': 0, 'LY0mut3': 0, 'LY0mutP': 0, 'AF': 0, 'AFmut': 0}; max |z'|/(P b^e) 0.0000; LY0 max count/bound 0.5000, attained 0
+b=30 s=1 e=0: triple-columns checked 4498, triples 3654; failures {'LY': 0, 'LYmut': 4, 'LYmut3': 25, 'LY0': 0, 'LY0mut3': 0, 'LY0mutP': 0, 'AF': 0, 'AFmut': 4}; max |z'|/(P b^e) 0.8889; LY0 max count/bound 1.0000, attained 5
+b=60 s=1 e=0: triple-columns checked 41512, triples 32509; failures {'LY': 0, 'LYmut': 0, 'LYmut3': 207, 'LY0': 0, 'LY0mut3': 0, 'LY0mutP': 0, 'AF': 0, 'AFmut': 0}; max |z'|/(P b^e) 0.8571; LY0 max count/bound 0.5000, attained 0
+b=9 s=2 e=0: triple-columns checked 72400, triples 59640; failures {'LY': 0, 'LYmut': 0, 'LYmut3': 489, 'LY0': 0, 'LY0mut3': 0, 'LY0mutP': 0, 'AF': 0, 'AFmut': 0}; max |z'|/(P b^e) 0.9231; LY0 max count/bound 0.3333, attained 0
+b=12 s=2 e=0: triple-columns checked 487043, triples 374660; failures {'LY': 0, 'LYmut': 10, 'LYmut3': 2575, 'LY0': 0, 'LY0mut3': 0, 'LY0mutP': 0, 'AF': 0, 'AFmut': 10}; max |z'|/(P b^e) 0.9730; LY0 max count/bound 0.5000, attained 0
+b=6 s=3 e=0: triple-columns checked 1246259, triples 955860; failures {'LY': 0, 'LYmut': 3, 'LYmut3': 3651, 'LY0': 0, 'LY0mut3': 0, 'LY0mutP': 0, 'AF': 0, 'AFmut': 3}; max |z'|/(P b^e) 0.9600; LY0 max count/bound 0.3333, attained 0
+b=12 s=1 e=1: triple-columns checked 34292, triples 32668; failures {'LY': 0, 'LYmut': 108, 'LYmut3': 20307, 'LY0': 0, 'LY0mut3': 0, 'LY0mutP': 0, 'AF': 0, 'AFmut': 0}; max |z'|/(P b^e) 0.9031
+b=15 s=1 e=1: triple-columns checked 94591, triples 91260; failures {'LY': 0, 'LYmut': 276, 'LYmut3': 79178, 'LY0': 0, 'LY0mut3': 0, 'LY0mutP': 0, 'AF': 0, 'AFmut': 0}; max |z'|/(P b^e) 0.9474
+b=24 s=1 e=1: triple-columns checked 1622392, triples 1540411; failures {'LY': 0, 'LYmut': 1218, 'LYmut3': 948131, 'LY0': 0, 'LY0mut3': 0, 'LY0mutP': 0, 'AF': 0, 'AFmut': 0}; max |z'|/(P b^e) 0.9894
+b=6 s=2 e=1: triple-columns checked 51896, triples 43646; failures {'LY': 0, 'LYmut': 36, 'LYmut3': 18053, 'LY0': 0, 'LY0mut3': 0, 'LY0mutP': 0, 'AF': 0, 'AFmut': 0}; max |z'|/(P b^e) 0.9627
+b=5 s=1 e=0: {'ABpaircols': 15, 'ABtriplecols': 4, 'collineartriples': 4, 'rects': 2, 'blocks': 0, 'S0fail': 0, 'S0mut': 2, 'ABfail': 0, 'ABmut': 2, 'carrycols': 0, 'bigblocks': 0}
+b=6 s=1 e=0: {'ABpaircols': 18, 'ABtriplecols': 10, 'collineartriples': 10, 'rects': 4, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 0, 'carrycols': 0, 'bigblocks': 0}
+b=7 s=1 e=0: {'ABpaircols': 47, 'ABtriplecols': 20, 'collineartriples': 20, 'rects': 8, 'blocks': 0, 'S0fail': 0, 'S0mut': 2, 'ABfail': 0, 'ABmut': 9, 'carrycols': 0, 'bigblocks': 0}
+b=8 s=1 e=0: {'ABpaircols': 50, 'ABtriplecols': 35, 'collineartriples': 35, 'rects': 10, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 7, 'carrycols': 0, 'bigblocks': 0}
+b=9 s=1 e=0: {'ABpaircols': 83, 'ABtriplecols': 62, 'collineartriples': 58, 'rects': 13, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 2, 'carrycols': 0, 'bigblocks': 0}
+b=10 s=1 e=0: {'ABpaircols': 110, 'ABtriplecols': 86, 'collineartriples': 85, 'rects': 22, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 26, 'carrycols': 0, 'bigblocks': 0}
+b=11 s=1 e=0: {'ABpaircols': 183, 'ABtriplecols': 120, 'collineartriples': 120, 'rects': 29, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 61, 'carrycols': 0, 'bigblocks': 0}
+b=12 s=1 e=0: {'ABpaircols': 155, 'ABtriplecols': 198, 'collineartriples': 177, 'rects': 19, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 21, 'carrycols': 0, 'bigblocks': 0}
+b=13 s=1 e=0: {'ABpaircols': 196, 'ABtriplecols': 220, 'collineartriples': 220, 'rects': 39, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 60, 'carrycols': 0, 'bigblocks': 0}
+b=14 s=1 e=0: {'ABpaircols': 284, 'ABtriplecols': 300, 'collineartriples': 293, 'rects': 54, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 69, 'carrycols': 0, 'bigblocks': 0}
+b=15 s=1 e=0: {'ABpaircols': 282, 'ABtriplecols': 436, 'collineartriples': 388, 'rects': 43, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 38, 'carrycols': 0, 'bigblocks': 0}
+b=16 s=1 e=0: {'ABpaircols': 316, 'ABtriplecols': 481, 'collineartriples': 468, 'rects': 51, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 78, 'carrycols': 0, 'bigblocks': 0}
+b=17 s=1 e=0: {'ABpaircols': 363, 'ABtriplecols': 560, 'collineartriples': 560, 'rects': 63, 'blocks': 0, 'S0fail': 0, 'S0mut': 2, 'ABfail': 0, 'ABmut': 116, 'carrycols': 0, 'bigblocks': 0}
+b=18 s=1 e=0: {'ABpaircols': 454, 'ABtriplecols': 876, 'collineartriples': 753, 'rects': 54, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 38, 'carrycols': 0, 'bigblocks': 0}
+b=19 s=1 e=0: {'ABpaircols': 527, 'ABtriplecols': 816, 'collineartriples': 816, 'rects': 86, 'blocks': 0, 'S0fail': 0, 'S0mut': 2, 'ABfail': 0, 'ABmut': 186, 'carrycols': 0, 'bigblocks': 0}
+b=20 s=1 e=0: {'ABpaircols': 468, 'ABtriplecols': 1037, 'collineartriples': 1003, 'rects': 66, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 92, 'carrycols': 0, 'bigblocks': 0}
+b=21 s=1 e=0: {'ABpaircols': 746, 'ABtriplecols': 1410, 'collineartriples': 1230, 'rects': 96, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 145, 'carrycols': 0, 'bigblocks': 0}
+b=22 s=1 e=0: {'ABpaircols': 740, 'ABtriplecols': 1430, 'collineartriples': 1380, 'rects': 123, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 201, 'carrycols': 0, 'bigblocks': 0}
+b=23 s=1 e=0: {'ABpaircols': 740, 'ABtriplecols': 1540, 'collineartriples': 1540, 'rects': 130, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 252, 'carrycols': 0, 'bigblocks': 0}
+b=24 s=1 e=0: {'ABpaircols': 1145, 'ABtriplecols': 2426, 'collineartriples': 2025, 'rects': 138, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 213, 'carrycols': 0, 'bigblocks': 0}
+b=25 s=1 e=0: {'ABpaircols': 848, 'ABtriplecols': 2036, 'collineartriples': 2030, 'rects': 134, 'blocks': 0, 'S0fail': 0, 'S0mut': 2, 'ABfail': 0, 'ABmut': 300, 'carrycols': 0, 'bigblocks': 0}
+b=26 s=1 e=0: {'ABpaircols': 1196, 'ABtriplecols': 2568, 'collineartriples': 2434, 'rects': 192, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 329, 'carrycols': 0, 'bigblocks': 0}
+b=27 s=1 e=0: {'ABpaircols': 1157, 'ABtriplecols': 3304, 'collineartriples': 2832, 'rects': 130, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 221, 'carrycols': 0, 'bigblocks': 0}
+b=28 s=1 e=0: {'ABpaircols': 1356, 'ABtriplecols': 3279, 'collineartriples': 3098, 'rects': 187, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 371, 'carrycols': 0, 'bigblocks': 0}
+b=29 s=1 e=0: {'ABpaircols': 1242, 'ABtriplecols': 3276, 'collineartriples': 3276, 'rects': 213, 'blocks': 0, 'S0fail': 0, 'S0mut': 2, 'ABfail': 0, 'ABmut': 447, 'carrycols': 0, 'bigblocks': 0}
+b=30 s=1 e=0: {'ABpaircols': 1684, 'ABtriplecols': 4978, 'collineartriples': 4144, 'rects': 189, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 176, 'carrycols': 0, 'bigblocks': 0}
+b=31 s=1 e=0: {'ABpaircols': 1443, 'ABtriplecols': 4060, 'collineartriples': 4060, 'rects': 229, 'blocks': 0, 'S0fail': 0, 'S0mut': 2, 'ABfail': 0, 'ABmut': 526, 'carrycols': 0, 'bigblocks': 0}
+b=32 s=1 e=0: {'ABpaircols': 1671, 'ABtriplecols': 4930, 'collineartriples': 4709, 'rects': 241, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 440, 'carrycols': 0, 'bigblocks': 0}
+b=33 s=1 e=0: {'ABpaircols': 2114, 'ABtriplecols': 6310, 'collineartriples': 5410, 'rects': 263, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 496, 'carrycols': 0, 'bigblocks': 0}
+b=34 s=1 e=0: {'ABpaircols': 2072, 'ABtriplecols': 5960, 'collineartriples': 5708, 'rects': 296, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 673, 'carrycols': 0, 'bigblocks': 0}
+b=35 s=1 e=0: {'ABpaircols': 1769, 'ABtriplecols': 6028, 'collineartriples': 6006, 'rects': 277, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 605, 'carrycols': 0, 'bigblocks': 0}
+b=36 s=1 e=0: {'ABpaircols': 2609, 'ABtriplecols': 9218, 'collineartriples': 7554, 'rects': 251, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 395, 'carrycols': 0, 'bigblocks': 0}
+b=37 s=1 e=0: {'ABpaircols': 2028, 'ABtriplecols': 7140, 'collineartriples': 7140, 'rects': 363, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 749, 'carrycols': 0, 'bigblocks': 0}
+b=38 s=1 e=0: {'ABpaircols': 2562, 'ABtriplecols': 8514, 'collineartriples': 8142, 'rects': 387, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 793, 'carrycols': 0, 'bigblocks': 0}
+b=39 s=1 e=0: {'ABpaircols': 3058, 'ABtriplecols': 10812, 'collineartriples': 9228, 'rects': 393, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 698, 'carrycols': 0, 'bigblocks': 0}
+b=40 s=1 e=0: {'ABpaircols': 2683, 'ABtriplecols': 10137, 'collineartriples': 9631, 'rects': 376, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 693, 'carrycols': 0, 'bigblocks': 0}
+b=3 s=2 e=0: {'ABpaircols': 36, 'ABtriplecols': 20, 'collineartriples': 20, 'rects': 8, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 0, 'carrycols': 0, 'bigblocks': 0}
+b=4 s=2 e=0: {'ABpaircols': 184, 'ABtriplecols': 228, 'collineartriples': 224, 'rects': 34, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 40, 'carrycols': 0, 'bigblocks': 0}
+b=5 s=2 e=0: {'ABpaircols': 553, 'ABtriplecols': 1144, 'collineartriples': 1142, 'rects': 92, 'blocks': 0, 'S0fail': 0, 'S0mut': 2, 'ABfail': 0, 'ABmut': 183, 'carrycols': 0, 'bigblocks': 0}
+b=6 s=2 e=0: {'ABpaircols': 1890, 'ABtriplecols': 5668, 'collineartriples': 4672, 'rects': 198, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 302, 'carrycols': 0, 'bigblocks': 0}
+b=7 s=2 e=0: {'ABpaircols': 2607, 'ABtriplecols': 11579, 'collineartriples': 11529, 'rects': 433, 'blocks': 0, 'S0fail': 0, 'S0mut': 2, 'ABfail': 0, 'ABmut': 996, 'carrycols': 0, 'bigblocks': 0}
+b=8 s=2 e=0: {'ABpaircols': 5976, 'ABtriplecols': 30940, 'collineartriples': 29271, 'rects': 859, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 1678, 'carrycols': 0, 'bigblocks': 0}
+b=3 s=3 e=0: {'ABpaircols': 558, 'ABtriplecols': 1020, 'collineartriples': 882, 'rects': 70, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 114, 'carrycols': 0, 'bigblocks': 0}
+b=4 s=3 e=0: {'ABpaircols': 4265, 'ABtriplecols': 19223, 'collineartriples': 18230, 'rects': 643, 'blocks': 0, 'S0fail': 0, 'S0mut': 0, 'ABfail': 0, 'ABmut': 1175, 'carrycols': 0, 'bigblocks': 0}

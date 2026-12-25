@@ -1,0 +1,7 @@
+b=26 L=5 s=2 e=1 B=676 U=17576 N=11881376
+class of x=697 under windows at Y=[0, 338]: |X| = 326; first: [697, 713, 801, 817, 905, 921, 1009, 1025, 1113, 1129, 1217, 1233]; windows (130, 503)
+closure (all y < B with constant window on X): [0, 338]
+y=0: number of distinct cubes mod b^(L+s) on X = 1 (1 means no carry at y); (C) at y: False; max |T(x,y)-T(x0,y) mod N|/U = 0.0000
+y=338: number of distinct cubes mod b^(L+s) on X = 1 (1 means no carry at y); (C) at y: False; max |T(x,y)-T(x0,y) mod N|/U = 0.0000
+(C*)-classes of X w.r.t. Y: m = 1, sizes (sorted, top 10) [326]
+|X||Y| = 652; / b^(s+e/3) = 0.32557; / b^((s+e)/2) = 4.9180

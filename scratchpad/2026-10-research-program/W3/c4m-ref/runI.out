@@ -1,0 +1,8 @@
+b=49 s=1 e=0: maximal (W*) rectangles 541 (|X|>=3: 154; blocks of >=3 prefixes found: 0); triple-columns 17988, pair-columns 3437
+  LY fail 0 (mutant |z'|<(P-1)b^e: 15) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 1326)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 1 fail 0 (mutant M+1: 0)
+  G0 extra: mutant span < B/(K-2): 6 failures; largest k/(2(w-1)+g) 0.667; largest Kk/(12B+Kg) 0.0755 | LT largest (k-1)/M 0.000, mutant k <= M/2+1: 0 failures | mutants: AB mod U (e>=1) 0, C0 without the 3 0, C0 with y for y^2 0, C0 with y dropped 2111, difference = rho only 629
+b=9 s=2 e=0: maximal (W*) rectangles 1297 (|X|>=3: 273; blocks of >=3 prefixes found: 0); triple-columns 79479, pair-columns 11129
+  LY fail 0 (mutant |z'|<(P-1)b^e: 0) | LY0 fail 0 (mutant gcd(Q,B): 0) | AF fail 0 | AB fail 0 | C0 fail 0, diff-set fail 0 (carry pair-columns 2563)
+  G0 fail 0 (mutants: constant 4: 0; g of the worst consecutive triple: 0; g dropped: 0; k <= (w-1)+g: 0; g := gcd(Q,B): 0) | S0(c) fail 0 | S0+ (no block) fail 0 | LT classes 31 fail 0 (mutant M+1: 0)
+  G0 extra: mutant span < B/(K-2): 10 failures; largest k/(2(w-1)+g) 0.200; largest Kk/(12B+Kg) 0.0606 | LT largest (k-1)/M 0.667, mutant k <= M/2+1: 3 failures | mutants: AB mod U (e>=1) 0, C0 without the 3 0, C0 with y for y^2 0, C0 with y dropped 7747, difference = rho only 1268
