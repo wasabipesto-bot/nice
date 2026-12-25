@@ -53,7 +53,11 @@ SRCDIR = [("nine-translates/", "", ["Large", "Combine", "Translate"]), ("six-cla
 assert sorted(n for _, _, ns in SRCDIR for n in ns) == sorted(LUMEN)
 INT10 = "**Previous round (INT10: `c12_38`, `c12_46r`, `c12_45r` derived from six other fields, `c12_65b` narrowed to `c12_65o`, `Remaining11`): built on 2026-12-21 06:05:53–06:43:18 UTC (eventeo `date -u`; 140 of 140 files exit 0, no sorry, `CheckAll` 54 of 54 axiom lines exactly `[propext, Classical.choice, Quot.sound]`); independent audit `AUDIT-INT10.md` (own rebuild from empty; report last written 2026-12-21 07:14 UTC): no defect found in the Lean, the copies, the two generated files, the build scripts or the record-level dependency of the six fields; this file's status wording brought up to date after the report, at 07:15 UTC.**"
 INT9 = "**Earlier round (INT9: `c12_37`, `c12_58` derived from six other fields, `Remaining10`): built on 2026-12-20 18:25:33–18:40:31 UTC (eventeo `date -u`; 118 of 118 files exit 0, no sorry, `CheckAll` 41 of 41 axiom lines exactly `[propext, Classical.choice, Quot.sound]`); independent audit `AUDIT-INT9.md` (own rebuild from empty; report last written 2026-12-20 19:01 UTC): no defect in the Lean, the copies or the record-level dependency of the six fields; its one finding (a sentence of this file that said too much about C12.58) and its remarks on stale status wording corrected after the report, at 19:01 UTC.**"
-STATUS = sys.argv[2] if len(sys.argv) > 2 else None  # round status line, e.g. "integration built on ...; audit pending"
+STATUS = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else None  # round status line
+# INT13 documentation step (after AUDIT-INT13.md became final): the state paragraph, used when no status is given
+STATUS13 = "the 1,510-module tree was built on eventeo by the builder in steps, each module's last compile exit 0: 905 modules from an empty `build/` on 2026-12-24 02:38:42–05:12:16 UTC (`build-all.log`) and 37 incrementally 05:17:45–05:32:51 UTC (`build-incr.log`, round INT11), 156 incrementally 11:17:20–11:43:02 UTC (`build-incr12.log`, round INT12), and for round INT13 three incremental runs on 2026-12-25: 01:42:25–04:00:31 UTC (`build-incr13a.log`, 376 modules of rounds 13 and 14 and `Remaining19`, status 0), 05:06:15–05:12:45 UTC (`build-incr13b.log`, round 15's 36 modules exit 0, then `Remaining20` exit 1 on the duplicate names described below, status 1) and 05:25:21–05:35:08 UTC (`build-incr13c.log`, 27 modules after the repair, status 0). The integration of rounds 13 to 15 was then rebuilt from empty by an independent audit (`AUDIT-INT13.md`): 1,510 of 1,510 modules exit 0, no error, no sorry, all 23 axiom checks OK, the sources unchanged after the run; its final verdict is \"VERIFIED WITH RESERVATIONS\", and a second kernel (nanoda) re-checked the closure of the final theorem, 95,755 declarations with no errors and only the three standard axioms. `F12S.conj12_of_remaining20` depends on exactly `[propext, Classical.choice, Quot.sound]`. The 11 remaining hypotheses are `c12_1`, `c12_9`, `c12_44`, `c12_15E`, `c12_16`, `c12_13`, `c12_64`, `c12_65o`, `c12_67`, `c12_68`, `c12_35`. This is a Lean check of the assembly of conjecture 12 from these 11 hypotheses, not a Lean proof of conjecture 12"
+if STATUS is None:
+    STATUS = STATUS13
 
 def fields(path, struct):
     lines = (pkg / path).read_text().split("\n")
@@ -139,11 +143,12 @@ LABEL = {
      "theorem (`AUDIT-R7.md`, verdict yes); integrated and audited (`AUDIT-INT11.md`, `AUDIT-INT12.md`)",
  "F12S.R13.c12_40_R13": "C12.40 (the field `c12_40`, bases 9·2^i + 1 with 21 ≤ i ≤ 57), PROVED in Lean from its "
      "written proof (nine-bridge with XII5) and 169 kernel runs, round 13; a closed theorem, no hypothesis; audited as "
-     "a stand-alone theorem (`AUDIT-R13.md`, verified with reservations); integration not yet audited",
+     "a stand-alone theorem (`AUDIT-R13.md`, verified with reservations); its integration audited (`AUDIT-INT13.md`, "
+     "verified with reservations)",
  "F12S.R14.c12_41_R15": "C12.41 (the field `c12_41`, bases 3·2^i + 1 with i ≥ 23) = `c12_41_of_halves c12_41a_R14 "
      "c12_41b_R15`: round 14's half (23 ≤ i ≤ 57, written proof and 51 kernel runs) and round 15's half (i ≥ 58, "
      "written proof); closed, no hypothesis; audited as stand-alone theorems (`AUDIT-R14.md`, `AUDIT-R15.md`, verified "
-     "with reservations); integration not yet audited",
+     "with reservations); their integration audited (`AUDIT-INT13.md`, verified with reservations)",
  "F12S.R11.c12_34_R11": "C12.34 (the field `c12_34`), PROVED in Lean from its written proof (eight-bridge, with "
      "cofactor-eight §§1, 3.4, 4.3, eight-24 §§1–2, XII5 Lemmas 1–8, XII8 Lemmas 1–4, XII14 Lemma W, XII2 Lemma 5), "
      "round 11; a closed theorem, no hypothesis; audited as a stand-alone theorem (`AUDIT-R11.md`, verified with "
@@ -304,11 +309,14 @@ def audit_info(p):
     if re.match(r"AUDIT-R\d+\.md$", p.name):   # the round reports: final verdict in their phase-2 section
         title = title.replace(", phase 1 (reading)", "").replace("phase 1 (reading)", "").replace(", phase 1: reading audit", "").replace(", phase 1: a reading audit of the design", "")
         fin = re.findall(r"\*\*FINAL for ([^*]*?): (VERIFIED[^*]*)\*\*", t)   # INT13: round 15's form
-        if fin:
-            return title.strip(), "; ".join(f"**{v.strip()}** for {w}" for w, v in fin)
+        if fin:   # (whitespace, line breaks included, joined so that no bold verdict is broken)
+            return title.strip(), "; ".join(f"**{' '.join(v.split())}** for {' '.join(w.split())}" for w, v in fin)
         m = re.search(r"\*\*Verdict: ((?:yes|YES|VERIFIED)[^*]*)\*\*", t)
         if m:
             return title.strip(), "**" + " ".join(m.group(1).split()) + "**"
+    mf = re.search(r"\*\*Final verdict: ([^*]+)\*\*", t)   # an integration audit with a later final verdict (INT13 §11)
+    if mf:
+        return title, "**" + " ".join(mf.group(1).split()) + "** (its final verdict, §11)"
     return title, (m.group(1) if m and "@@" not in m.group(1) else None)  # placeholder = in progress
 ainfo = [(p.name, *audit_info(p)) for p in audits]
 units = [("the `F12S/C55/` files (`c12_55_holds`, `c12_55n_holds`)", "c12_55_holds"), ("`Remaining4`", "Remaining4"),
@@ -386,7 +394,7 @@ o.append("**Nine fields of `Remaining11` are no longer hypotheses: `c12_69`, `c1
          "(`remaining12_of_remaining11`, …) shows that nothing is strengthened. Each of the nine Lean theorems (for `c12_41` its two halves) was "
          "built and audited as a STAND-ALONE theorem in its own round (independent auditor, own rebuild from empty, "
          "type compared with the package's field); the integration of rounds 6 to 10 (round INT11) is audited (`AUDIT-INT11.md`, verified with reservations); "
-         "the integration of rounds 11 and 12 (round INT12) is audited (`AUDIT-INT12.md`, verified with reservations; a second kernel accepted the closure of the final theorem); the integration of rounds 13 to 15 (round INT13) has no independent audit yet (pending). Each round's files are copied unmodified (except 18 files of round 14, changed by the namespace lines described below) into `R6/`, `R7/`, `R8S/`, `R9/`, `R10/`, `R11/`, `R12/`, `R13/`, `R14/`, `R15/` (and the track-N modules round 9 imports into `R8N/`) (hashes and origins in each "
+         "the integration of rounds 11 and 12 (round INT12) is audited (`AUDIT-INT12.md`, verified with reservations; a second kernel accepted the closure of the final theorem); the integration of rounds 13 to 15 (round INT13) is audited (`AUDIT-INT13.md`, verified with reservations; a second kernel accepted the closure of the final theorem). Each round's files are copied unmodified (except 18 files of round 14, changed by the namespace lines described below) into `R6/`, `R7/`, `R8S/`, `R9/`, `R10/`, `R11/`, `R12/`, `R13/`, `R14/`, `R15/` (and the track-N modules round 9 imports into `R8N/`) (hashes and origins in each "
          "directory's `SHA256SUMS`; the stage files in `int-tools/stages11.sha256`); the round reports are copied "
          "as `AUDIT-R6.md` … `AUDIT-R15.md`. Kernel evaluation is `decide +kernel` throughout, never "
          "`native_decide`; Lean's kernel and its GMP-accelerated `Nat` arithmetic are trusted.")
@@ -452,7 +460,7 @@ o.append("**Rounds 14 and 15, `c12_41` (C12.41, bases 3·2^i + 1, i ≥ 23): `F1
          "51 run modules) and round 15's `F12S.R14.c12_41b_R15 : Half41b` (i ≥ 58; `R15/R15F9Half.lean`). Closed, no "
          "hypothesis; `Field41` term-equal to the field. Audited as stand-alone theorems (round 14: verified with "
          "reservation R1; round 15: verified with reservations R1, R2 for the half and R1–R3 for the whole field; "
-         "the second kernel accepted the whole field's closure); integration not yet audited.** Round 14's stubs of "
+         "the second kernel accepted the whole field's closure); integration audited (`AUDIT-INT13.md`, verified with reservations).** Round 14's stubs of "
          "round 15's files are not carried: `R15F9Half` and `R15F9Field` come from round 15's sources. Round 15 adds "
          "three helper modules to its frozen chain (`R15K5aScal`, `R15K5aLem`, `R15V3Lem`) and imports rounds 12 and "
          "14 and the contributed `R15Local.lean` (its first line, naming its contributor, copied unchanged). Round 14's "
@@ -471,6 +479,32 @@ o.append("**Rounds 14 and 15, `c12_41` (C12.41, bases 3·2^i + 1, i ≥ 23): `F1
          "runs beyond their acceptance by two kernels; the integration itself.\" Round 15's routes are recorded in "
          "`AUDIT-R15.md` (4) (e.g. the builder's route in `R15W2MThree`). Details: `NOTES-INT13.md`.")
 o.append("")
+o.append("**The integration of rounds 13 to 15 is audited: final verdict \"VERIFIED WITH RESERVATIONS\" "
+         "(`AUDIT-INT13.md` §0 and §11).** In the auditor's words: \"The integration of rounds 13 to 15 — "
+         "`conj12_of_remaining20`, conjecture 12's statement from 11 named hypotheses — was rebuilt from empty by an "
+         "independent audit and verified with reservations, and a second kernel (nanoda) re-checked its closure of "
+         "95,755 declarations with no errors and only the three standard axioms; it is a Lean check of the assembly from "
+         "those hypotheses and must not be called a Lean proof of conjecture 12.\" The second kernel (§11): \"Checked "
+         "95755 declarations with no errors\", exit 0, wall 25,398.7 s on one thread, peak 4,101 MiB, admitted axioms "
+         "exactly `propext`, `Classical.choice`, `Quot.sound`. The six standing reservations (`AUDIT-INT13.md` §0): "
+         "(1) deviation from the audited bytes, recorded and harmless: 18 files of round 14 differ from what its auditor "
+         "checked by the namespace lines (below), nothing else differs at byte or term level; (2) the builder's rebuild "
+         "recipe is wrong: `B11_BMEM=2000M` would very probably kill 57 light modules that used more than 2,000 MB in the "
+         "rebuild from empty (largest `R6Check69N4T`, 2,557,672 KiB); the working setting is `B11_BMEM=3000M`, the "
+         "default; (3) duplicate declarations accepted by Lean's import rule, with no consequence: 46 constant names in "
+         "two to four modules, 45 of them generated equation lemmas and one the hand-written `F12S.R6.C69.lenN_eq` with "
+         "Expr-identical types, carried once by the export; (4) carried from the round audits, not re-judged: round 13's "
+         "R1 (`chkT_sound`, `chkU_sound` only definitionally the frozen types) and R2, round 14's R1, round 15's R1–R3, "
+         "rounds 11 and 12's raised `set_option` limits and round 12's false frozen K1 `count2` (not used); (5) remarks on "
+         "this file, corrected by the builder after the audit (the corrections were read by the coordinator, not by the auditor); (6) `autoImplicit`: the build uses bare `lean`, so the lakefile's `autoImplicit = "
+         "false` is not applied; the auditor elaborated `Remaining19`, `Remaining20` with it off (exit 0), not the 415 "
+         "round files. What the result rests on, per the audit: the round audits `AUDIT-R6.md` … `AUDIT-R15.md` for the "
+         "mathematics of each discharged field; Mathlib, taken built; the conjectures' author's package at the pinned rev; "
+         "the Lean 4.36.0 kernel with its GMP arithmetic; nanoda. Not covered, per the audit: the truth of the 11 "
+         "hypotheses; the proof bodies of rounds 13 to 15 beyond kernel acceptance; the faithfulness of the round Lean "
+         "to the written texts; the generators of rounds 13 to 15 (not run); `autoImplicit`-off elaboration of the round "
+         "files; whether the 45 merged equation lemmas have equal values (immaterial for theorems).")
+o.append("")
 o.append("**A deviation from the audited sources (round INT13): 18 files of round 14 differ from the files its auditor "
          "checked.** Rounds 13 and 14 both declared the same 296 kernel-run theorem names at the root namespace "
          "(`r6_23_0` … `r6_23_147` and `r6_24_0` … `r6_24_147`, in `R13Run6_{23,24}_k` and `R14Run6_{23,24}_k`, with "
@@ -485,7 +519,7 @@ o.append("**Round 13, `c12_40` (C12.40, bases 9·2^i + 1, 21 ≤ i ≤ 57): `F12
          "(`R13/R13F1Field.lean`), closed, no hypothesis, `Field40` term-equal to the field; proved in Lean from its "
          "written proof (nine-bridge with XII5) and 169 kernel run modules (each importing only the checker `R13Chk`). "
          "Audited as a stand-alone theorem (verified with reservations R1, R2; the second kernel accepted the full "
-         "closure); integration not yet audited.** Reservation R1, in its auditor's words, unrepaired by the director's "
+         "closure); integration audited (`AUDIT-INT13.md`, verified with reservations).** Reservation R1, in its auditor's words, unrepaired by the director's "
          "decision: \"`chkT_sound` and `chkU_sound` are proved with a type that is definitionally, but not "
          "syntactically, the frozen one: core's `instPowNat` against Mathlib's `NPow.toPow` in `2 ^ i`. The proposition "
          "is the same, and every use is kernel-checked, now by two kernels.\" R2: the proof bodies read in full only "
@@ -561,7 +595,8 @@ o.append("**Round 9, `c12_62` (C12.62, `contrib/lumen/two-lifts/`): `F12S.R9.c12
          "(`R9CheckAll`, which imports it, is not built).")
 o.append("")
 o.append("**Axioms.** Some results of rounds 6 to 15 depend on fewer than the three standard axioms "
-         "(`F12S.R6.rows69_survData` on `[propext]` only, `F12S.R9.l6_cover` on `[propext, Quot.sound]`; kernel facts of "
+         "(`F12S.R6.rows69_survData` on `[propext]` only, `F12S.R9.l6_cover` and round 13's `F12S.R13.chkT_sound`, "
+         "`F12S.R13.chkU_sound` on `[propext, Quot.sound]`; kernel facts of "
          "rounds 7 and 8 on `[propext]` or on none); "
          f"from round INT11 on, `build-all.sh` accepts for each `#print axioms` line {STD} (the exact three, a proper "
          "subset, or \"does not depend on any axioms\", counted apart) and nothing else.")
@@ -819,7 +854,10 @@ o.append("On a machine with the resolved packages (Mathlib and Dan's package alr
          "`build/`, and compiles every `.lean` file of the package with `lean -o` in dependency order (a module starts "
          "only when all its imports have compiled), in two lanes run by `int-tools/build11.py`: modules that import "
          "Mathlib (and the heavy Mathlib-free ones) one at a time under a shared lock, in batches of at most eight per "
-         "acquisition; the light Mathlib-free modules of rounds 6 to 9 outside the lock under a memory limit. It stops "
+         "acquisition; the light Mathlib-free modules (of rounds 6 to 9, and the 220 run modules of rounds 13 and 14 with "
+         "their checkers `R13Chk`, `R14Chk`) outside the lock, each in a scope with a memory limit (`B11_BMEM`, default "
+         "3000M); with `B11_LANESB=2` a second worker takes light modules beside the first, so that at most three "
+         "compiles run at once. It stops "
          "at the first non-zero exit or the first `declaration uses 'sorry'`, and checks that every axiom line of "
          "`CheckAll` and of the rounds' check files names " + STD + " or no axiom, with the expected number of lines. "
          "The order is checked against the imports by `int-tools/toposort.py . --check build-all.sh`. The log of the "

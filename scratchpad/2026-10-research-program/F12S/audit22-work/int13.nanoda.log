@@ -1,0 +1,20 @@
+theorem F12S.conj12_of_remaining20 (R : F12S.Remaining20) : Niceness.conj12 := _
+
+def Niceness.conj12 :
+  Sort 0 :=
+  forall (b n u v a c : Nat),
+  LE.le (OfNat.ofNat 2) b → LE.le (OfNat.ofNat 1) u → LE.le (OfNat.ofNat 1) v → Ne a c → Ne a
+      (OfNat.ofNat 0) →
+  LT.lt a b → LT.lt c b → Eq (Nat.digits b n) (HAppend.hAppend (List.replicate v c) (List.replicate u a)) →
+  Niceness.Nice b n → And (Eq b (OfNat.ofNat 10)) (Eq n (OfNat.ofNat 69))
+
+inductive F12S.Remaining20 : Sort 0
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 95755 declarations with no errors
+MEASURE wall_s=25398.7 peak_rss_MiB=4101 user_s=24876.5 sys_s=514.2 exit=0

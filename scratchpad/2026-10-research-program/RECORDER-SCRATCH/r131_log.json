@@ -1,0 +1,142 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry F12S.23 inserted above C4.14",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 985,
+  "old": "`c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39`) and one DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses).",
+  "new": "`c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39`) and one DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses) [2026-12-25: integrated and audited in INT13, 11 hypotheses: see F12S.23].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 708,
+  "old": "- **State: NOT integrated.**",
+  "new": "- **State: NOT integrated [2026-12-25: integrated and audited in INT13, 11 hypotheses: see F12S.23].**",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 674,
+  "old": "- **State: NOT integrated; the count stays 13.**",
+  "new": "- **State: NOT integrated; the count stays 13 [2026-12-25: integrated and audited in INT13, 11 hypotheses: see F12S.23].**",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 639,
+  "old": "- **State: NOT integrated; the count stays 13.**",
+  "new": "- **State: NOT integrated; the count stays 13 [2026-12-25: integrated and audited in INT13, 11 hypotheses: see F12S.23].**",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 642,
+  "old": "- **Next:** the integration of rounds 13, 14 and 15 is being built and will have its own audit; nothing of it is claimed.",
+  "new": "- **Next:** the integration of rounds 13, 14 and 15 is being built and will have its own audit; nothing of it is claimed [2026-12-25: integrated and audited in INT13, 11 hypotheses: see F12S.23].",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 61,
+  "old": "(AI-checked; in Lean only the assembly from 13 hypotheses)",
+  "new": "(AI-checked; in Lean only the assembly from 11 hypotheses)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 265,
+  "old": "(`F12S/conj12s/`, integrated and audited, with a second kernel on the whole tree, F12S.19): `conj12_of_remaining18 : Remaining18 → Niceness.conj12` derives Dan's statement, imported unchanged, from 13 recorded results taken as hypotheses; this is not a Lean proof of conjecture 12; six of the earlier hypotheses are proved in the package and one (`c12_63i`) is derived from two that remain; the hypotheses `c12_40` (F12S.20) and `c12_41` (both halves, F12S.21 and F12S.22) are proved in Lean as stand-alone audited theorems, not yet integrated;",
+  "new": "(`F12S/conj12s/`, integrated and audited, with a second kernel on the whole tree, F12S.23): `conj12_of_remaining20 : Remaining20 → Niceness.conj12` derives Dan's statement, imported unchanged, from 11 recorded results taken as hypotheses; this is not a Lean proof of conjecture 12; eight of the earlier hypotheses are proved in the package and one (`c12_63i`) is derived from two that remain;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 329,
+  "old": "(`F12S/conj12s/`, integrated and audited in round INT12, F12S.19; earlier rounds F12S.2–F12S.18): `conj12_of_remaining18 : Remaining18 → Niceness.conj12` derives Dan's statement, imported unchanged, from 13 recorded results taken as hypotheses (`c12_1`, `c12_9`, `c12_44`, `c12_15E`, `c12_16`, `c12_13`, `c12_64`, `c12_65o` (narrowed: the ordinary part of C12.65 (b)), `c12_67`, `c12_68`, `c12_41`, `c12_35`, `c12_40`); this is not a Lean proof of conjecture 12. Six of the earlier hypotheses are proved in the package (`c12_69`, `c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39`; round 12 with one inner design statement corrected, the written text not affected) and one is DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses); the audit rebuilt the whole tree from empty, and a second kernel accepted the closure of the final theorem (\"Checked 74264 declarations with no errors\"). In addition, two hypotheses are proved in Lean as stand-alone theorems, audited with a second kernel, not yet integrated: `c12_40` (no nice two-run number in base 9·2^i + 1 for 21 ≤ i ≤ 57; F12S.20, verified with reservations) and `c12_41` (base 3·2^i + 1 for every i ≥ 23, from two halves: 23 ≤ i ≤ 57, F12S.21, and i ≥ 58, F12S.22; each verified with reservations); the package still has 13 hypotheses.",
+  "new": "(`F12S/conj12s/`, integrated and audited in round INT13, F12S.23; earlier rounds F12S.2–F12S.22): `conj12_of_remaining20 : Remaining20 → Niceness.conj12` derives Dan's statement, imported unchanged, from 11 recorded results taken as hypotheses (`c12_1`, `c12_9`, `c12_44`, `c12_15E`, `c12_16`, `c12_13`, `c12_64`, `c12_65o` (narrowed: the ordinary part of C12.65 (b)), `c12_67`, `c12_68`, `c12_35`); this is not a Lean proof of conjecture 12. Eight of the earlier hypotheses are proved in the package (`c12_69`, `c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39`, `c12_40`, `c12_41`; round 12 with one inner design statement corrected, the written text not affected) and one is DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses); the integration audit rebuilt the whole tree from empty and verified it with reservations, and a second kernel accepted the closure of the final theorem (\"Checked 95755 declarations with no errors\"). The round-14 files inside the package differ from the files the round-14 audit checked by namespace lines only, and the integration audit compared them at byte and term level.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 265,
+  "old": "C12.40 and C12.41 have since been proved in Lean as stand-alone theorems, F12S.20 to F12S.22)",
+  "new": "C12.40 and C12.41 have since been proved in Lean and integrated, F12S.20 to F12S.23)",
+  "times": 2
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 331,
+  "old": "(the 13 hypotheses of the package; `c12_40` and `c12_41` among them are proved separately, not yet integrated)",
+  "new": "(the 11 hypotheses of the package)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 28,
+  "old": "the assembly from 13 named hypotheses (integrated and audited, F12S.19)",
+  "new": "the assembly from 11 named hypotheses (integrated and audited, F12S.23)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 504,
+  "old": "(`conj12_of_remaining18`: Dan's statement\n  from 13 named hypotheses; integrated and audited, F12S.19, a second kernel on the whole tree;",
+  "new": "(`conj12_of_remaining20`: Dan's statement\n  from 11 named hypotheses; integrated and audited, F12S.23, a second kernel on the whole tree;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 507,
+  "old": "  discharge the 13 hypotheses, items (x)–(x5).",
+  "new": "  discharge the 11 hypotheses, items (x)–(x5).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 509,
+  "old": "- **(x) The 13 remaining hypotheses of `F12S/conj12s/` (`Remaining18`):** `c12_1`, `c12_9`, `c12_44`, `c12_15E`, `c12_16`, `c12_13`, `c12_64`,\n  `c12_65o`, `c12_67`, `c12_68`, `c12_41`, `c12_35`, `c12_40`. Of the 20 of `Remaining11`, `c12_69`, `c12_55s`, `c12_62`, `c12_32`, `c12_34`,\n  `c12_39` are proved in the package and `c12_63i` derived (F12S.16, F12S.19).",
+  "new": "- **(x) The 11 remaining hypotheses of `F12S/conj12s/` (`Remaining20`):** `c12_1`, `c12_9`, `c12_44`, `c12_15E`, `c12_16`, `c12_13`, `c12_64`,\n  `c12_65o`, `c12_67`, `c12_68`, `c12_35`. Of the 20 of `Remaining11`, `c12_69`, `c12_55s`, `c12_62`, `c12_32`, `c12_34`,\n  `c12_39`, `c12_40`, `c12_41` are proved in the package and `c12_63i` derived (F12S.16, F12S.19, F12S.23).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 515,
+  "old": "  C12.40); what is trusted in place of those computations",
+  "new": "  C12.40; C12.40 and C12.41 have since been proved in Lean and integrated, F12S.23); what is trusted in place of those computations",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 101,
+  "old": "(iii) Lean: `F12S.conj12_of_remaining18 : Remaining18 → Niceness.conj12`\n  derives his statement from 13 named hypotheses,",
+  "new": "(iii) Lean: `F12S.conj12_of_remaining20 : Remaining20 → Niceness.conj12`\n  derives his statement from 11 named hypotheses,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 106,
+  "old": "hypotheses of the earlier stage `Remaining11` (five of them since proved or derived in Lean)",
+  "new": "hypotheses of the earlier stage `Remaining11` (nine of the 20 since proved or derived in Lean)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 109,
+  "old": "- **Start.** [`Remaining18.lean`](F12S/conj12s/F12S/Remaining18.lean), structure `Remaining18` (lines 22 to 66):\n  the 13 hypotheses,",
+  "new": "- **Start.** [`Remaining20.lean`](F12S/conj12s/F12S/Remaining20.lean), structure `Remaining20` (lines 23 to 64):\n  the 11 hypotheses,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "_PIN conj12s-int12",
+  "new": "_PIN conj12s-int13; comment; ID F12S.23",
+  "times": 1
+ }
+]

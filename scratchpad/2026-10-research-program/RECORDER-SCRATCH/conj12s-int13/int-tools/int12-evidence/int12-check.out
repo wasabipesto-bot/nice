@@ -1,0 +1,10 @@
+build-all.sh end 2026-12-24T11:43:02Z status 0
+156
+0
+incremental from /home/claude/research/f12s-int12/prev-int11.log: 941 modules up to date (skipped), 156 to compile
+files compiled: 1097 of 1097 (at most 1 Lean compiles at once)
+0
+--- axioms CheckAll: 167 lines (expected 167): 161 exactly the three, 3 a proper subset, 3 no axioms, 0 other -> OK
+--- axioms F12S.Remaining17: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining18: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+src-ok

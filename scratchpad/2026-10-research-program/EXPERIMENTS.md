@@ -116,6 +116,65 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## F12S.23 Conjecture 12 in Lean, integration INT13: rounds 13, 14 and 15 integrated; `conj12_of_remaining20`, 11 hypotheses; audited (independent rebuild from empty, own statement comparison at the level of kernel terms, second kernel on the WHOLE integrated tree): VERIFIED WITH RESERVATIONS. A Lean check of the ASSEMBLY from the hypotheses; NOT a Lean proof of conjecture 12. (2026-12-25; builder 01:42–05:35 UTC; audit run of record 05:53:40–10:06:52 UTC, second kernel 10:06:52–17:10:10 UTC, final verdict 17:26 UTC; eventeo; `F12S/conj12s/AUDIT-INT13.md` (§0 and §11), `F12S/conj12s/NOTES-INT13.md`; the auditor's evidence folder is not published)
+
+- **Limits first.** Not a Lean proof of conjecture 12: the 11 hypotheses are assumed, not proved, in Lean. The result rests on the
+  round audits (`AUDIT-R6.md` … `AUDIT-R15.md`) for the mathematics of each discharged field, on Mathlib and the conjectures' author's
+  package at the pinned revision (trusted, not audited here), on the Lean 4.36.0 kernel with its GMP arithmetic, and on nanoda.
+  **Not covered** (the report's list): the truth of the 11 hypotheses; the proof bodies of rounds 13 to 15 beyond kernel acceptance;
+  the faithfulness of the round Lean to the written texts; the generators of rounds 13 to 15 (not run); `autoImplicit`-off
+  elaboration of the round files; whether the 45 merged equation lemmas have equal values (immaterial for theorems by proof
+  irrelevance).
+- **What it is.** The final theorem `F12S.conj12_of_remaining20 : F12S.Remaining20 → Niceness.conj12` (closed, one binder; axioms
+  exactly [propext, Classical.choice, Quot.sound]). `Remaining20` has exactly 11 fields, each Expr-identical to the field of its name in
+  `Remaining11` … `Remaining18`: `c12_1`, `c12_9`, `c12_44`, `c12_15E`, `c12_16`, `c12_13`, `c12_64`, `c12_65o`, `c12_67`, `c12_68`, `c12_35`.
+  The two new discharges are exactly the audited stand-alone theorems: `c12_40 := F12S.R13.c12_40_R13 : Field40` (F12S.20) and
+  `c12_41 := F12S.R14.c12_41_R15 : Field41`, which is `c12_41_of_halves c12_41a_R14 c12_41b_R15` (F12S.21, F12S.22); `Field40` and
+  `Field41` are Expr-identical to the fields they fill. In Lean, audited and integrated: eight hypotheses proved (`c12_69`, `c12_55s`,
+  `c12_62`, `c12_32`, `c12_34`, `c12_39`, `c12_40`, `c12_41`) and one DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain
+  hypotheses).
+- **The 18 changed round-14 files.** The round-14 files published inside the package differ from the files the round-14 audit checked
+  by the namespace lines only (the 16 run files gained `namespace R14Runs6` … `end R14Runs6`, the 2 glue files `open R14Runs6`;
+  Lean's import rule had rejected two rounds' theorems of equal name and different type), and the integration audit compared them at
+  byte and term level: nothing else differs, and all 296 run theorems have Expr-identical types to the round-14 audit's compiled
+  modules.
+- **The builds.** The builder's three incremental runs on 2026-12-25: 01:42:25–04:00:31 UTC (376 modules of rounds 13 and 14 and
+  `Remaining19`, status 0), 05:06:15–05:12:45 UTC (round 15's 36 modules exit 0, then `Remaining20` exit 1 on the duplicate names,
+  status 1) and, after the repair, 05:25:21–05:35:08 UTC (27 modules, status 0). The audit's run of record: 1,510 of 1,510 modules
+  from empty in its own folder, 05:53:40 to 10:04:40 UTC (4 h 11 min), each exit 0, no error and no sorry; the 23 axiom checks OK
+  (`CheckAll`: 181 lines, 173 exactly the three, 5 a proper subset, 3 none); the sources unchanged after the run; the heaviest
+  compile `MixedLedger` (9.40 GiB peak). Against the INT12-audited snapshot: 1,311 files identical, 8 changed (each diff read whole),
+  491 new, 0 gone.
+- **The second kernel, verbatim: "Checked 95755 declarations with no errors"** (nanoda, one thread, exit 0, ended 17:10:10 UTC, wall
+  25,398.7 s, peak 4,101 MiB); it printed the final theorem, the structure and only the three axioms. The export: 1,026,616,574 bytes,
+  19,219,708 lines, sha256 d8679a45309650564effac0437951d0db4a195ece60039f25948d7133efab319; **this sha256 was read after the run,
+  not recorded before** (the auditor's own statement); the driver wrote the file from the run of record one second before its END
+  line with "sources-after OK". Against INT12's 74,264: the 21,491 more are the closures of rounds 13 to 15; neither Lean's kernel
+  nor the builder gives a count to compare.
+- **The reservations that stand** (the report's 1 to 6): (1) the 18 round-14 files above, a recorded and harmless deviation from the
+  audited bytes; (2) the builder's rebuild recipe was wrong (`B11_BMEM=2000M`; in the audit's from-empty build 57 light modules used
+  more than 2,000 MB; the working setting is 3000M; corrected by the builder in dated notes after the audit); (3) 46 constant names
+  declared in two to four modules, merged by Lean's import rule (45 generated equation lemmas, one hand-written `lenN_eq` with
+  Expr-identical types), no consequence; (4) what is carried from the round audits and not re-judged (round 13: R1, R2; round 14: R1;
+  round 15: R1–R3; rounds 11 and 12: raised limits, round 12's false frozen K1 `count2`, not used); (5) remarks on the package README
+  (a stale lane description, an incomplete axioms paragraph, a line break), none saying more than is checked; (6) `autoImplicit`
+  is not applied by the bare-`lean` build (the two new structure files elaborated with it off, the 415 round files not). The
+  reservation on the second kernel is closed (§11).
+- **The audit's sentence for the record:** "The integration of rounds 13 to 15 — `conj12_of_remaining20`, conjecture 12's statement
+  from 11 named hypotheses — was rebuilt from empty by an independent audit and verified with reservations, and a second kernel
+  (nanoda) re-checked its closure of 95,755 declarations with no errors and only the three standard axioms; it is a Lean check of the
+  assembly from those hypotheses and must not be called a Lean proof of conjecture 12."
+- **After the audit's run, measured by the director (not audited):** the builder changed three documentation files (the package
+  `README.md` through its generator, `NOTES-INT13.md`, `F12S/conj12s/int-tools/gen_readme13.py`); the director compared the tree with the auditor's
+  pinned list: 1,578 of 1,578 files identical (the three documentation files are not in that list); the only files modified since the
+  audit's run began are those three and `AUDIT-INT13.md`; the README is byte-identical to its generator's output; the director read
+  every changed README sentence and changed one clause (reservation 5's summary: the corrections were made by the builder after the
+  audit and read by the coordinator, not by the auditor). The driver `F12S/conj12s/int-tools/build11.py` was not edited. The auditor's last
+  session was 38 seconds on an 850-byte log: a short job.
+- **The published package** is the tree audited in INT13, snapshotted by the recorder (1,810 files; every row of
+  `F12S/conj12s/int-tools/MANIFEST-INT13.tsv` and of the auditor's pinned list matches). It is a Lean check of the assembly of the written proof of
+  conjecture 12 from 11 hypotheses, not a Lean proof of conjecture 12.
+
 ## C4.14 Conjecture 4 at e = 1, prime bases: every (W\*) rectangle with two columns has at most 30·b^s prefixes (Theorem S2, by a Fejér majorant and one Weyl differencing); so (S2p) holds and (MF) at prime bases, s ≥ 2, follows from (NF) alone; unconditionally only |X||Y| ≤ 124.2·b^(s+4/3) (ours; written; one author, one referee with its own programs, Theorem S2 audited by a new reader; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 15:16–15:26 UTC, referee 15:29–15:33 and 15:49–15:50 UTC, audit 15:49–15:54 UTC; `W3/C4-M11.md`, files `W3/c4m11/`; referee `W3/C4-M11-REFEREE.md`, files `W3/c4m11-ref/`; audit `W3/C4-M11-AUDIT.md`, files `W3/c4m11-aud/`)
 
 - **Limits first.** Conjecture 4 is open in both directions. (MF) is NOT proved at any base: at prime bases it now rests on (NF)
@@ -577,10 +636,10 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Not covered** (the auditor's list): line-by-line reading of every adapted leg beyond its diff against the model, and of the
   generated table beyond regeneration and compile; rebuilding rounds 8 to 14, the library and the conjectures' author's package;
   the content of the kernel runs beyond their acceptance by two kernels; the integration itself.
-- **State: NOT integrated; the count stays 13.** The package's integrated and audited tree is still INT12 (F12S.19):
+- **State: NOT integrated; the count stays 13 [2026-12-25: integrated and audited in INT13, 11 hypotheses: see F12S.23].** The package's integrated and audited tree is still INT12 (F12S.19):
   `conj12_of_remaining18`, 13 hypotheses, `c12_40` and `c12_41` among them; the published package stays pinned at the INT12
   snapshot. The package is a Lean check of the assembly of the written proof from hypotheses, not a Lean proof of conjecture 12.
-- **Next:** the integration of rounds 13, 14 and 15 is being built and will have its own audit; nothing of it is claimed.
+- **Next:** the integration of rounds 13, 14 and 15 is being built and will have its own audit; nothing of it is claimed [2026-12-25: integrated and audited in INT13, 11 hypotheses: see F12S.23].
 
 ## F12S.21 Conjecture 12 in Lean, round 14: one HALF of the hypothesis `c12_41` (no nice two-run number in base 3·2^i + 1 for 23 ≤ i ≤ 57) proved in Lean from its written proof as a stand-alone theorem, audited (independent rebuild from empty, own statement comparison at the level of kernel terms, second kernel on the whole closure): VERIFIED WITH RESERVATIONS; the field `c12_41` is NOT proved; NOT in the integrated tree. This is not a Lean proof of conjecture 12. (2026-12-24/25; design audit phase 1 to 23:09 UTC; three builders 23:11–23:40 UTC; audit phase 2 23:40–00:52 UTC; eventeo; `F12S/r14-work/AUDIT-R14.md` ("Phase 2"); the sources, notes, design and the auditor's evidence folder are not published)
 
@@ -612,7 +671,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Not covered** (the auditor's list): line-by-line reading of the glue, `R14Fin` and the check files; rebuilding rounds 8 to 13,
   Mathlib and the conjectures' author's package; the ends count; the kernel runs' content beyond their acceptance by two
   kernels; round 15 entirely; the integration of round 14 into the package tree.
-- **State: NOT integrated; the count stays 13.** The package's integrated and audited tree is still INT12 (F12S.19):
+- **State: NOT integrated; the count stays 13 [2026-12-25: integrated and audited in INT13, 11 hypotheses: see F12S.23].** The package's integrated and audited tree is still INT12 (F12S.19):
   `conj12_of_remaining18`, 13 hypotheses, `c12_40` and `c12_41` among them; the published package stays pinned at the INT12
   snapshot. A half of a hypothesis removes no hypothesis. The director's decision: rounds 13 and 14 are integrated together with
   the round for the other half of `c12_41`, in one integration with one integration audit, once that round is audited; if it
@@ -646,7 +705,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   modules the report names; rounds 8, 10, 11 and 12 are taken from their audited from-empty trees, not rebuilt.
 - **Not covered** (the auditor's list): line-by-line reading of the sampled modules; the ends count; rebuilding rounds 8 to 12,
   Mathlib and the conjectures' author's package (trusted pinned builds).
-- **State: NOT integrated.** The package's integrated and audited tree is still INT12 (F12S.19): `conj12_of_remaining18`, 13
+- **State: NOT integrated [2026-12-25: integrated and audited in INT13, 11 hypotheses: see F12S.23].** The package's integrated and audited tree is still INT12 (F12S.19): `conj12_of_remaining18`, 13
   hypotheses, `c12_40` among them; the published package stays pinned at the INT12 snapshot. The director's decision: round 13 is
   integrated together with round 14 and the round for i ≥ 58 of `c12_41`, in one integration with one integration audit (see
   F12S.21, F12S.22).
@@ -923,7 +982,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   `c12_1`, `c12_9`, `c12_44`, `c12_15E`, `c12_16`, `c12_13`, `c12_64`, `c12_65o`, `c12_67`, `c12_68`, `c12_41`, `c12_35`, `c12_40`. The two new
   discharges: `c12_34 := F12S.R11.c12_34_R11`, `c12_39 := F12S.R12.c12_39_R12` (`Field34`, `Field39` term-equal to the fields they fill);
   every other argument of the stage maps is a bare projection. In Lean, audited and integrated: six hypotheses proved (`c12_69`,
-  `c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39`) and one DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses).
+  `c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39`) and one DERIVED (`c12_63i`, from `c12_67` and `c12_68`, which remain hypotheses) [2026-12-25: integrated and audited in INT13, 11 hypotheses: see F12S.23].
 - **The builds.** The builder's incremental build: the 153 round modules, the two stage files and `CheckAll`, 11:17:20 to 11:43:02 UTC.
   The audit's run of record: 1,097 modules from empty in its own folder, 12:05:03 to 14:45:48 UTC, each exit 0, no error and no sorry,
   none of the builder's compiled files used; the heaviest compile `MixedLedger` (9.44 GiB peak); the axiom checks 18 of 18 OK (`CheckAll`:

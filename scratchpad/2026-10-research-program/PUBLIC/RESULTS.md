@@ -98,16 +98,16 @@ number of distinct values among the base-b digits of n² and n³.
   model of another vendor), extended to every m > 16,000,000 by Lumen, who wrote most of the chain (pull requests
   60 to 106). Every contributed step was read by at least two independent AI referees, the computed parts re-run
   in full by a referee's own program, the chain read a third time as one argument; the tighter of the two ledgers
-  that fix the cutoff 10⁹ holds by 1.6 %. (iii) Lean: `F12S.conj12_of_remaining18 : Remaining18 → Niceness.conj12`
-  derives his statement from 13 named hypotheses, recorded results that Lean does not prove (three are the
+  that fix the cutoff 10⁹ holds by 1.6 %. (iii) Lean: `F12S.conj12_of_remaining20 : Remaining20 → Niceness.conj12`
+  derives his statement from 11 named hypotheses, recorded results that Lean does not prove (three are the
   computations of (i)); integrated and audited, re-checked as a whole by a second kernel. **This is not a Lean proof of conjecture 12.** In Lean with no hypothesis:
   b ≥ 10^5,592,406 + 1 (`F12C.conj12_ge`); prime b − 1 with b ≥ 2²⁴ (`F12.conj12_prime`).
 - **Not claimed.** A Lean proof, or any reading by a person. By our designers' assessment, 10 of the 20
-  hypotheses of the earlier stage `Remaining11` (five of them since proved or derived in Lean) are written mathematics and 10 contain computations that the Lean kernel cannot replay. Weak
+  hypotheses of the earlier stage `Remaining11` (nine of the 20 since proved or derived in Lean) are written mathematics and 10 contain computations that the Lean kernel cannot replay. Weak
   points: from 10⁶ to 1.6·10⁷, one run of one program; for b − 1 = 3·prime, inequalities checked beyond their
   thresholds at spot points only. A search (2026-12-18) found no earlier work on the reduction or proof devices.
-- **Start.** [`Remaining18.lean`](F12S/conj12s/F12S/Remaining18.lean), structure `Remaining18` (lines 22 to 66):
-  the 13 hypotheses, each with its evidence in a comment. Ten minutes: mark those you would not accept unread.
+- **Start.** [`Remaining20.lean`](F12S/conj12s/F12S/Remaining20.lean), structure `Remaining20` (lines 23 to 64):
+  the 11 hypotheses, each with its evidence in a comment. Ten minutes: mark those you would not accept unread.
 
 ## Part 2: one further result
 

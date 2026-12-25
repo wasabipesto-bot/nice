@@ -344,3 +344,41 @@ No sentence found that is wrong or says more than is established; the quotations
 - **Slips:** in phase 1, one compile was attempted before the sources were shipped ("no default toolchain"; nothing
   ran). In phase 1 I had re-read `IVORY-RULES.md` only in part; it was re-read whole in phase 2.
 - **Disk:** my folder takes 2.2 GB, and eventeo has 54 GB free. My INT11 folder is kept.
+
+## 11. Addition of 2026-12-25 17:26 UTC (`date -u`): the second kernel's result, and the final verdict
+
+**Final verdict: VERIFIED WITH RESERVATIONS.** The second kernel accepted the closure of the final theorem.
+Reservation 7 ("Second kernel: pending") is **closed**. Reservations 1 to 6 stand unchanged. The words "pending the
+second kernel" in §0 are superseded by this section.
+
+- **nanoda's result.** I read the log whole: `int13.nanoda.log`, 850 bytes, copy in `audit22-work/`.
+  - Marker: `NANODA-END 2026-12-25T17:10:10Z exit 0 (MEASURE wall_s=25398.7 peak_rss_MiB=4101 user_s=24876.5
+    sys_s=514.2 exit=0)`.
+  - Last line: **"Checked 95755 declarations with no errors"**.
+  - It printed `theorem F12S.conj12_of_remaining20 (R : F12S.Remaining20) : Niceness.conj12`. This matches
+    `F12S/Remaining20.lean` (`theorem conj12_of_remaining20 (R : Remaining20) : Niceness.conj12`).
+  - It printed `inductive F12S.Remaining20 : Sort 0`. This matches `structure Remaining20 : Prop`; a structure is an
+    inductive type in the kernel.
+  - It printed the definition of `Niceness.conj12`, identical to the one printed in INT12.
+  - **The admitted axioms are exactly `propext`, `Classical.choice` and `Quot.sound`**, with no other and none of the
+    package's own. Any other axiom would have been a hard error under the configuration.
+- **The export checked** is `audit/cmp/int13.ndjson`, as the configuration names it: 1,026,616,574 bytes, 19,219,708
+  lines, sha256 `d8679a45309650564effac0437951d0db4a195ece60039f25948d7133efab319`.
+  - I did not record this sha256 before the run. It was read after the run, so it identifies the file nanoda read,
+    not a prior record.
+  - My driver wrote the file at 10:06:51 UTC from my `build/` of the run of record. The END line followed one second
+    later with `sources-after OK`: all 1,578 shipped files still matched my pinned list `audit22-work/ivory-src.sha256`,
+    which is the tree audited here.
+- **The count.**
+  - Lean's own kernel and the builder report no declaration count.
+  - INT12's closure had 74,264 declarations. The 21,491 more here are the closures of rounds 13 to 15: the run
+    modules' theorems and the legs, glue and checkers of the three rounds.
+  - Round 13's own export alone was checked before by its auditor.
+- **What the public record may say (one sentence):** "The integration of rounds 13 to 15 — `conj12_of_remaining20`,
+  conjecture 12's statement from 11 named hypotheses — was rebuilt from empty by an independent audit and verified
+  with reservations, and a second kernel (nanoda) re-checked its closure of 95,755 declarations with no errors and
+  only the three standard axioms; it is a Lean check of the assembly from those hypotheses and must not be called a
+  Lean proof of conjecture 12."
+- **State, final.** Nothing of mine runs on eventeo (`ps`, 17:25:58 UTC) or on ivory. The hold file was removed at 17:26:22 UTC
+  (`date -u`). Left on eventeo: `~/research/f12s-int13-audit/`, about 2.2 GB, with the build of record and the export
+  (kept).
