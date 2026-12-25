@@ -1,0 +1,15 @@
+b=3 s=3 e=1 Tmax=20: class triples 2448; LY0c failures 0 (mutant |Y| <= g_c: 0); AFc failures 0; Kc failures 0, |Y| > kub 0 (mutant V/2: 82); largest kub/D_t 1.500
+  more mutants: LY0c with |Y| <= 2(P-1) (g_c dropped) fails 54; AFc divisibility y in (B/g_c)Z also when g_c < P fails 0
+  LTc: carry-free triples 2330, stated bound failures 0, my bound (sqrt3 h + 1, or h + 1 if 3 does not divide b) failures 0, largest (|Y|-1)/h 0.667; mutant |Y| <= h/2 + 1 fails 150
+b=6 s=2 e=1 Tmax=20: class triples 22920; LY0c failures 0 (mutant |Y| <= g_c: 0); AFc failures 0; Kc failures 0, |Y| > kub 0 (mutant V/2: 1566); largest kub/D_t 3.000
+  more mutants: LY0c with |Y| <= 2(P-1) (g_c dropped) fails 460; AFc divisibility y in (B/g_c)Z also when g_c < P fails 0
+  LTc: carry-free triples 20669, stated bound failures 0, my bound (sqrt3 h + 1, or h + 1 if 3 does not divide b) failures 0, largest (|Y|-1)/h 0.667; mutant |Y| <= h/2 + 1 fails 1290
+b=9 s=2 e=1 Tmax=20: class triples 183600; LY0c failures 0 (mutant |Y| <= g_c: 0); AFc failures 0; Kc failures 0, |Y| > kub 0 (mutant V/2: 3958); largest kub/D_t 2.000
+  more mutants: LY0c with |Y| <= 2(P-1) (g_c dropped) fails 2794; AFc divisibility y in (B/g_c)Z also when g_c < P fails 4
+  LTc: carry-free triples 174757, stated bound failures 0, my bound (sqrt3 h + 1, or h + 1 if 3 does not divide b) failures 0, largest (|Y|-1)/h 0.667; mutant |Y| <= h/2 + 1 fails 9886
+b=12 s=2 e=1 Tmax=20: class triples 532800; LY0c failures 0 (mutant |Y| <= g_c: 0); AFc failures 0; Kc failures 0, |Y| > kub 0 (mutant V/2: 31200); largest kub/D_t 3.000
+  more mutants: LY0c with |Y| <= 2(P-1) (g_c dropped) fails 12671; AFc divisibility y in (B/g_c)Z also when g_c < P fails 0
+  LTc: carry-free triples 464228, stated bound failures 0, my bound (sqrt3 h + 1, or h + 1 if 3 does not divide b) failures 0, largest (|Y|-1)/h 0.667; mutant |Y| <= h/2 + 1 fails 26786
+b=7 s=2 e=1 Tmax=20: class triples 58800; LY0c failures 0 (mutant |Y| <= g_c: 0); AFc failures 0; Kc failures 0, |Y| > kub 0 (mutant V/2: 492); largest kub/D_t 1.000
+  more mutants: LY0c with |Y| <= 2(P-1) (g_c dropped) fails 3; AFc divisibility y in (B/g_c)Z also when g_c < P fails 300
+  LTc: carry-free triples 57038, stated bound failures 0, my bound (sqrt3 h + 1, or h + 1 if 3 does not divide b) failures 0, largest (|Y|-1)/h 0.000; mutant |Y| <= h/2 + 1 fails 0

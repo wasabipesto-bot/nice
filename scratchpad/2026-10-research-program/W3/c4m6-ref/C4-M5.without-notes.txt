@@ -1,0 +1,208 @@
+# C4-M5: (W*) rectangles at e = 1 (leg 5 of the line C4-M)
+
+Brief: `W3/BRIEF-C4M5.md` (read whole). Files: `W3/c4m5/`. Builds on `W3/C4-M.md` = [M], `W3/C4-M2.md` = [M2],
+`W3/C4-M3.md` = [M3], `W3/C4-M4.md` = [M4] (refereed, entry C4.8). Labels [P], [C], [J].
+
+## State and next step
+
+- (2026-12-25 04:36 UTC) Started. Next: exact enumeration of maximal (W*) rectangles at e = 1 with the shape of X.
+- (04:45 UTC) Enumeration runE done (exact); Lemma L4 proved, tests runL; class reduction
+  (§4) proved and tested (runK1); runP (pinned b = 22–26) and the last test batches running.
+- (04:49 UTC) Tests runK2, runK3 done; runL stopped after 9 sets (to free a slot; slip 2); report complete. runP still
+  runs. Handed back.
+- **Next step (for the director):** a referee for §2 (Lemmas L4, TT, Corollary L4p) and §4 (LY0c, AFc, Kc, LTc,
+  Theorems C1, KPc and the Corollary). Open: (Kc-1/3) and (CL) of §5.
+
+## Running processes
+
+On the M4, folder `w3-c4m/m5`: runP (wrapper 41435, inner shell 41437, current child `en5 24 2 1 6 4` 41774, PIDs
+in `runP.pids`), marker `runP.done`, output `runP.out` (pinned b = 24, 25, 26 remain; data only). Everything else
+ended with its marker or was stopped (§6). Nothing on ivory.
+
+## 0. Result in short
+
+1. **[C] No family beats b^(s+1/3) at e = 1** in any exact range: every maximal (W\*) rectangle with both sides ≥ 2,
+   exhaustive, at (s, e) = (1, 1) for b = 4 … 60, (2, 1) for b = 3 … 14, (3, 1) for b = 3 … 6, and pinned b = 22, 23
+   (b = 24–26 see State). Largest |X||Y|/b^(s+1/3): 0.945 (b = 4, s = 1), ≤ 0.90 for b ≥ 7 at s = 1, ≤ 0.62 at s = 2
+   (0.53 for b ≥ 7), ≤ 0.46 at s = 3, 0.17 and 0.04 at pinned b = 22, 23. **Shapes:** at s ≥ 2 the large rectangles
+   have X in ONE residue class mod b (b = 6, 8, 9, 10, 11, 22, 23: one class, an arithmetic progression of step
+   a multiple of b or of b/gcd), or in two classes (b = 12, 14: two interleaved progressions), or in three classes
+   (b = 7, 13: classes forming cube-root triples mod p, p ≡ 1 mod 3). Rectangles meeting ≥ 4 classes mod b are small
+   at s ≥ 2 (≤ 0.16·b^(s+1/3)).
+2. **[P] Lemma L4 (four prefixes, any e).** For four prefixes of a (W\*) rectangle with Y ≠ ∅, the third divided
+   difference of the lifts kills y entirely: z = Σc′ᵢH_y(xᵢ) ≡ B²·V/δ (mod N), |z| < M₊·U (V = Vandermonde of the four,
+   c′ the reduced weights, M₊ their positive mass). If M₊·b^e ≤ B then z = 0 and **b^e | V/δ**. (The director's lead,
+   two translated triples, is the case of an arithmetic progression; the general two-triple elimination is
+   Lemma TT, §2.)
+3. **[P] Corollary L4p (e = 1).** For every prime p | b, four prefixes of X pairwise incongruent mod p cannot lie in a
+   window of length (B/(2b))^(1/3): **every such short window of X meets at most 3 classes mod p.** (Data: 3 classes
+   occur, as cube-root triples mod 7, 13.)
+4. **[P] Inside one class mod b (e = 1)** the chain of [M]–[M3] carries over with x = r + bt: LY0c (exact count with
+   g = gcd(3b·Q_t, b^s)), AFc, Lemma Kc (the same kub formula with this g), and **LTc: a carry-free class part has
+   |Y| ≤ 3^(2/3)·b^(1/3)·M_t + 1** — this is where the exponent 1/3 comes from. Theorem C1: a (W\*) rectangle with X
+   in one class satisfies |X||Y| < 2|Y| + 2C′·b^s whenever every hard class triple has kub ≤ C·D_t, with
+   C′ = max(6, 3^(2/3)b^(1/3) + 1, C). For prime-power b the valuation count gives C ≤ 1.74 + 10.67·b + 8 (Theorem KPc),
+   so **one-class rectangles at prime-power b satisfy |X||Y| < 2|Y| + (21.4·b + 19.5)·b^s** — exponent s + 1, not
+   s + 1/3; the data have kub/D_t ≤ 4 (≈ 1.3·b^(1/3)) up to b = 30.
+5. **Where I stop.** (a) The per-class count with O(b^(1/3)) instead of O(b) (statement (Kc-1/3), §5); (b) the
+   combination of classes: Lemma L4 restricts classes only in windows of length (B/(2b))^(1/3), far below the scale
+   |Y|·b^(2/3) the counting needs (§5, (CL)).
+
+## 1. Data [C]
+
+**Program** `c4m5/en5.c` (own; exact; the DFS with closure of [M] `cm.c`, recording EVERY maximal rectangle with
+|X|, |Y| ≥ 2, with the number κ of classes of X mod b, the largest class, gcd of differences). Pruning only by
+|class|·B ≤ the smallest tracked maximum, so every tracked maximum (best per κ = 1, 2, 3, ≥ 4, best single-class part,
+top 6) is exact. Check: the overall maxima equal the (W\*) maxima of `W3/c4qw/runB.out` at b = 5, 7, 10, 13, 14, 16
+(s = 1, e = 1): 8, 12, 10, 24, 30, 24 (`c4m5/check_fg.out`). Outputs `c4m5/runE.out`, `c4m5/runP.out`.
+
+| (s, e) | bases | max r₁ = \|X\|\|Y\|/b^(s+1/3) | by κ = 1 / 2 / 3 / ≥ 4 | best single-class part |
+|---|---|---|---|---|
+| (1, 1) | 4 … 60 (57) | 0.945 (b = 4) | 0.94 / 0.95 / 0.95 / 0.90 | 0.94 |
+| (2, 1) | 3 … 14 (12) | 0.616 (b = 3) | 0.62 / 0.53 / 0.32 / 0.16 | 0.62 |
+| (3, 1) | 3 … 6 (4) | 0.462 (b = 3) | 0.46 / 0.21 / 0.15 / 0.04 | 0.46 |
+| pinned (2, 1) | 22, 23 | 0.171, 0.044 | one class | 0.171, 0.044 |
+
+At s = 1 (B = b) the size bound is nearly trivial and Lemma L4 never applies (M₊·b ≤ b is impossible); s ≥ 2 is the
+informative range. Examples (s = 2): b = 9: 24 × 3, X = 81 + 27·[0, 24) (one class, step 3b); b = 12: 88 × 2,
+X = 144 + 18·[0, 88) (classes 0 and 6 mod 12); b = 14: 92 × 2, two interleaved progressions of step 56; b = 13:
+27 × 2, gcd 1, three classes (a cube-root triple mod 13, largest class 24); b = 7: 15 × 2, three classes, largest 12.
+
+## 2. Four prefixes [P]
+
+Setting: any (b, s, e), B = b^s, U = b^(s+e), N = BU; X × Y with (W\*); H_y the lift of Lemma 0 of [M] (H_y ≡ T mod N,
+all H_y(x), x ∈ X, in one half-open interval of length U).
+
+**Lemma L4.** Let Y ≠ ∅ and x₁ < x₂ < x₃ < x₄ in X; V = ∏_{i<j}(x_j − x_i), cᵢ = V/∏_{j≠i}(xᵢ − x_j), δ = gcd(c₁, …, c₄),
+c′ᵢ = cᵢ/δ, M₊ = Σ_{c′ᵢ>0} c′ᵢ. For every y ∈ Y, z := Σc′ᵢH_y(xᵢ) satisfies z ≡ B²·V/δ (mod N) and |z| < M₊·U.
+If M₊·b^e ≤ B, then z = 0 and b^e | V/δ.
+*Proof.* The factors of V containing i are ±∏_{j≠i}(xᵢ − x_j), so cᵢ is ± the product of the three differences not
+involving i: an integer. Σᵢ f(xᵢ)/∏_{j≠i}(xᵢ − x_j) is the third divided difference, = 1 for f = x³ and 0 for
+f = 1, x, x². Hence Σcᵢxᵢ^k = V·[k = 3] (k ≤ 3) and Σc′ᵢT(xᵢ, y) = Σc′ᵢ(B²xᵢ³ + 3Bxᵢ²y + 3xᵢy²) = B²V/δ, so
+z ≡ B²V/δ (mod N). As Σc′ᵢ = 0, z = Σc′ᵢ(Hᵢ − λ) with λ the left end of the interval: the positive part lies in
+[0, M₊U), the negative part in (−M₊U, 0], so |z| < M₊U. N = B²b^e, so B² | z; if M₊b^e ≤ B then |z| < B², z = 0, and
+B²V/δ ≡ 0 (mod B²b^e). ∎
+*Remark (size of M₊).* |cᵢ| ≤ w³ with w = x₄ − x₁, so M₊ ≤ (Σ|c′ᵢ|)/2 ≤ 2w³: the hypothesis holds when 2w³b^e ≤ B.
+For a progression of step h: c′ = (−1, 3, −3, 1), M₊ = 4, V/δ = 6h³: **4b ≤ B ⇒ b | 6h³** (e = 1), the director's lead.
+
+**Lemma TT (two triples; the director's lead in general).** For two triples τ₁, τ₂ of X with the data (Pᵢ, Qᵢ, Sᵢ) of
+Lemma LY of [M] and d = gcd(Q₁, Q₂), for every y ∈ Y: (Q₂/d)z′₁ − (Q₁/d)z′₂ ≡ B(Q₁Q₂/d)(S₁ − S₂) (mod U) and the left
+side has absolute value < (Q₂P₁ + Q₁P₂)b^e/d. If (Q₂P₁ + Q₁P₂)b^e/d ≤ B, the left side is 0 and b^e | (Q₁Q₂/d)(S₁ − S₂).
+*Proof.* Multiply z′ᵢ ≡ BQᵢSᵢ + 3Qᵢy (Lemma LY) by Q₂/d resp. Q₁/d and subtract: y cancels. The bound is |z′ᵢ| <
+Pᵢb^e. The right side is ≡ 0 (mod B) and B | U, so the left side is a multiple of B; if its absolute value is < B it
+is 0, and then B·(Q₁Q₂/d)(S₁ − S₂) ≡ 0 (mod b^eB). ∎ (Translated triples of one shape: d = Q, S₁ − S₂ = 3t:
+2Pb^e ≤ B ⇒ b^e | 3Qt. Lemma TT is not separately tested; it is the elimination of y between two instances of
+Lemma LY, which is tested in [M].)
+
+**Corollary L4p (e = 1).** Let p be a prime dividing b. If x₁ < … < x₄ in X are pairwise incongruent mod p, then
+M₊·b > B, in particular x₄ − x₁ > (B/(2b))^(1/3). So every window of X of length ≤ (B/(2b))^(1/3) meets at most 3
+residue classes mod p.
+*Proof.* Otherwise L4 gives b | V/δ, and V/δ divides V (V = δ·(V/δ)), so p | V: two of the four differ by a
+multiple of p. ∎
+
+**Tests** (`c4m5/l4test.c`, `runL.out`): every 4-set of valid prefixes with equal windows at some y, every y, at
+(b, s, e) = (4, 2, 1), (5, 2, 1), …, (12, 2, 1) (runL was stopped after these 9 sets, §6): up to 7.3·10⁸ 4-sets per set;
+congruence and bound 0 failures; with M₊b^e ≤ B (up to 1.35·10⁶ sets per set): z = 0 and b^e | V/δ, 0 failures.
+Mutant (the conclusion under M₊b^e ≤ bB): fails at b = 5, 7, 8, 9, 10, 11, 12 (17 to 2,018 sets); it did not fail at
+b = 4, 6.
+
+## 3. What Lemma L4 forces on X (e = 1)
+
+Prime p | b, s ≥ 2: by Corollary L4p, inside every window of length W_p := (B/(2b))^(1/3), X meets ≤ 3 classes mod p.
+For a prime b ≥ 5 and a four-term progression of step h in X: 4b ≤ B forces b | h (b | 6h³). Translated copies of a
+triple shape with Q prime to b must be translated by multiples of b (Lemma TT). This matches the data's shapes
+(one class; two classes for b = 12, 14 where b is not prime; three classes = cube-root triples mod p ≡ 1 mod 3). It
+does NOT give a global statement: four prefixes in four classes are allowed once they are more than W_p apart, and
+the data contain such rectangles (≥ 4 classes, all small at s ≥ 2).
+
+## 4. Inside one residue class mod b (e = 1) [P]
+
+Let X′ ⊆ X lie in one class r mod b; write x = r + bt (t ∈ [B/b − 1, B), a range of length < B). A "class triple"
+has t-gaps hα, hβ (x-gaps bhα, bhβ), gcd(α, β) = 1, P = α + β, Q_t = h²αβP, D_t = h·max(α, β), g_c = gcd(3bQ_t, B).
+
+**LY0c.** For every class triple, |Y(triple)| ≤ g_c(2⌊(P − 1)/g_c⌋ + 1) ≤ 2(P − 1) + g_c; and if g_c ≥ P the lifts are
+collinear at every common suffix (AFc), and every common suffix is a multiple of B/g_c.
+*Proof.* In Lemma LY the x-data are Q = b²Q_t, so z′ ≡ b²(BQ_tS + 3Q_ty) (mod U = bB): b | z′; z′ = bz″ with |z″| < P and
+z″ ≡ b(BQ_tS + 3Q_ty) ≡ 3bQ_t·y (mod B). y runs over all residues mod B: the count of LY0 of [M] with 3bQ_t in place
+of 3Q. If g_c ≥ P then g_c | z″ forces z″ = 0, so z = 0 (collinear) and 3bQ_ty ≡ 0 (mod B). ∎
+
+**Lemma Kc.** If g_c ≥ P, then every common suffix is y = (B/g_c)z, z ∈ [0, g_c), and the slope (per t-step) of the
+collinear lifts, divided by b, is Λ̃ = (B/g_c)²·ν with ν ≡ 3h·z(z + c·g_c) (mod g_c²), |ν| < g_c²/(PB),
+c = (2x₁ + bhK) mod g_c (K = uα² + vP², uα + vP = 1). Hence |Y(triple)| ≤ kub(c) with the formula of [M2] and g = g_c.
+*Proof.* Lemma AB of [M] with content M = bh, R = P: H(x₁ + bht) = H(x₁) + Λt, Λ ∈ ℤ, |Λ|P < U = bB. Lifts in one
+class are ≡ mod b (T(x, y) − T(x′, y) = (x − x′)(n² + nn′ + n′²) with b | x − x′, and b | N), so b | Λα, b | ΛP, b | Λ;
+Λ̃ = Λ/b, |Λ̃|P < B. With ñ = x₁B + y: bΛ̃t ≡ 3bhñ²t + 3b²h²Bñt² + b³h³B²t³ (mod bB²); divide by b: Λ̃t ≡ 3hñ²t +
+3bh²Bñt² (mod B²). For E = Λ̃ − 3hñ², Et ≡ 3bh²Bñt² at t = α, P, so E ≡ 3bh²BñK; with ñ² ≡ 2x₁By + y² and ñ ≡ y
+(mod B): Λ̃ ≡ 3hy(y + (2x₁ + bhK)B) (mod B²). Put y = (B/g_c)z, B = (B/g_c)g_c: Λ̃ ≡ 3h(B/g_c)²z(z + cg_c)
+(mod (B/g_c)²g_c²). ∎
+
+**LTc (carry-free class part; the exponent 1/3).** If X′ (|X′| ≥ 2, one class) × Y has no carry, then
+|Y| ≤ 3^(2/3)·b^(1/3)·M_t + 1, M_t = M(X′)/b the t-content (≤ b^(1/3)M_t + 1 if 3 ∤ b).
+*Proof.* With d = x − x′₀ (b | d), ñ = x′₀B + y: T(x, y) − T(x′₀, y) = 3dñ² + 3d²Bñ + d³B², and bB² | d³B². No carry:
+bB² | 3dñ² + 3d²Bñ. At p | b (n = v_p(B), a = v_p(b), δ = v_p(d) ≥ a, η = v_p(ñ), t = v_p(3)): a₁ = t + δ + 2η,
+a₂ = t + 2δ + n + η; if a₁ ≠ a₂ both are ≥ 2n + a; if a₁ = a₂ then η = δ + n and a₁ = t + 3δ + 2n ≥ 2n + a (3δ ≥ a).
+So (i) t + δ + 2η ≥ 2n + a, (ii) t + 2δ + η ≥ n + a. At a d with δ = v_p(M(X′)) and a y with η minimal (= γ_p):
+3(δ + η) + 2t ≥ 3n + 2a. Over p | b: M(X′)·G ≥ B·b^(2/3)·3^(−2/3) (G = ∏p^(γ_p)); the ñ are multiples of G in an
+interval of length B: |Y| ≤ B/G + 1 ≤ 3^(2/3)·M(X′)·b^(−2/3) + 1 = 3^(2/3)b^(1/3)M_t + 1. ∎
+
+**Theorem C1 (one class).** Let X × Y be (W\*) at e = 1 with X in one class mod b, and suppose every class triple of
+X with g_c ≥ P and g_c² > P·B·gcd(3h, g_c²) has max_c kub(c) ≤ C·D_t. Then |X||Y| < 2|Y| + 2C′·b^s with
+C′ = max(6, 3^(2/3)b^(1/3) + 1, C).
+*Proof.* As Proposition R of [M3], in the variable t: split X at t-gaps ≥ k/C′ (k = |Y|). A run of three gives a
+class triple with D_t < k/C′ and Y(triple) ⊇ Y, |Y(triple)| > C′D_t ≥ 6D_t; then hP ≤ 2D_t ≤ k/3 and LY0c force
+g_c ≥ P (else k ≤ 3(P − 1) < k), so Lemma Kc applies. If g_c² ≤ P·B·gcd(3h, g_c²) then ν ∈ gcd(3h, g_c²)ℤ with
+|ν| < gcd(3h, g_c²) forces ν = 0: no carry, and LTc gives |Y(triple)| ≤ 3^(2/3)b^(1/3)h + 1 ≤ (3^(2/3)b^(1/3) + 1)D_t <
+C′D_t; otherwise the hypothesis gives ≤ CD_t. Contradiction: runs have ≤ 2 points; the t-gaps ≥ k/C′ sum to < B, so
+|X| < 2 + 2C′B/k. ∎
+
+**Theorem KPc (prime powers b = p^a).** For a class shape with g_c ≥ P, every c:
+kub(c) ≤ √(3h) + 2ρ(p²/(p² − 1))·b·h + ρp/(p − 1) (ρ = 4 if p = 2, 2 otherwise), hence ≤ (1.74 + 10.67b + 8)D_t.
+*Proof.* Word for word Theorem KP of [M3] with γ = v_p(g_c) = min(n, t + a + 2m + q): Lemma R and the zero count are
+unchanged, and Lemma W becomes W = V/p^(t+m) ≤ p^(a+m+q)/P ≤ b·h (2γ ≤ n + t + a + 2m + q). ∎
+**Corollary.** At e = 1 and b = p^a, a (W\*) rectangle with X in one class mod b has |X||Y| < 2|Y| +
+2(10.67b + 9.74)·b^s ≤ (21.4·b + 19.5)·b^s (Theorem C1 with C = 10.67b + 9.74 ≥ 3^(2/3)b^(1/3) + 1, 6).
+
+**Tests** (`c4m5/kc1.c` mode 2, `runK1.out`, `runK2.out`; every class shape with P ≤ Pmax, every x₁, ALL y < B by direct
+windows) at (b, s) = (3, 3), (3, 4), (4, 2), (5, 2), (6, 2), (7, 2), (8, 2), (9, 2), (10, 2), (12, 2), (4, 3), (5, 3),
+(6, 3), (2, 6), (2, 8): Lemma Kc (y ∈ (B/g_c)ℤ and |Y| ≤ kub): 0 failures in up to 418,080 triples per set; mutant
+(V/2) fails in every set (21 to 28,928). LY0c: 0 failures; LTc: 0 failures on up to 363,533 carry-free triples per set.
+Added mutants (`runK2.out`, same sets): LTc with "|Y| ≤ h/2 + 1" fails in 6 of 11 sets (up to 9,214 triples); LTc
+without b^(1/3) and LY0c with P − 1, or without the factor b, never failed: in this range the largest (|Y| − 1)/h of a
+carry-free class triple is 0.67, so the b^(1/3) of LTc is not attained here and LY0c's count is never tight (LY0c is
+the count of [M]'s LY0 applied to Lemma LY, tested in [M]; I give it no failing mutant of its own). Theorem KPc
+(`c4m5/kc1.c` with the KPc check, `runK3.out`, mode 0, every class shape, every c) at the prime powers b = 2 (s = 6,
+8, 10, 12), 4, 8, 16, 3 (s = 4, 6), 9, 27, 5 (s = 2, 3), 25, 7 (s = 2, 3), 49, 11, 13: 0 failures (up to 9,759 shapes
+per set); the mutant of Lemma W without p^a fails in 17 of 19 sets (up to 3,430 shapes).
+Statistics (mode 0): max kub/D_t over class shapes: 1.0 at the primes 5, 7, 13, 17; 1.5 (b = 3, 4), 2.0 (8, 9, 16),
+3.0 (6, 12, 27), 3.5 (24), 4.0 (30) — at most ≈ 1.3·b^(1/3) in every set run (more in `runK1.out`).
+
+## 5. Where I stop: the exact missing statements
+
+> **(Kc-1/3)** There is an absolute C with max_c kub(c) ≤ C·b^(1/3)·D_t for every class shape at e = 1 (g = g_c).
+
+With Theorem C1 this gives, for X in one class, |X||Y| < 2|Y| + 2C″·b^(s+1/3): the size bound for one-class
+rectangles. My count (Theorem KPc) gives b instead of b^(1/3) because Lemma W only bounds W by b·h; the data stay
+below 1.3·b^(1/3)·D_t.
+
+> **(CL)** Combining classes: a statement that bounds Σ over classes r of |X ∩ r| (or the number of classes met at
+> the scale |Y|·b^(2/3)/C) for a (W\*) rectangle at e = 1.
+
+Lemma L4 controls classes only inside windows of length (B/(2b))^(1/3); the run argument of Theorem C1 needs control
+at the scale of the gaps k/C′ in t, i.e. b·k/C′ in x, which is far larger once |Y| is large. In the data the
+rectangles meeting many classes are small, but I have no argument. **Exponent:** the 1/3 enters only through LTc
+(b^(2/3) | the x-differences' content, from bB² | d³B² and (i)+(ii)); the current complete result for one class has
+exponent s + 1.
+
+## 6. Not covered; slips
+
+- **Not covered.** (Kc-1/3) and (CL); a size bound at e = 1 for rectangles meeting several classes; composite b
+  beyond the data; pinned b = 24–26 enumeration (running); Lemma TT has no separate test; s = 1 at e = 1 is
+  degenerate for Lemma L4 (M₊·b ≤ b never holds).
+- **Slips.** (1) To free a slot I stopped runK1 (statistics only) by its recorded wrapper 41748 and child 41794; its
+  inner shell 41749 (not recorded) went on to the next sets, and I stopped it and its next child 41964 (recorded in
+  `runK1.pids`) by PIDs read with `ps`. (2) For the same reason I stopped runL after 9 of its 19 sets (wrapper 41620,
+  child 41678 recorded; inner shell 41622 read with `ps`); the sets b = 13 (s = 2), s = 3, 4 and e = 2, 0 are not in
+  `runL.out`. (3) Drivers record child PIDs through $!; the inner `sh run*.sh` PIDs were not recorded at start except
+  for runK2 (first line of the script) and runK3 (wrapper file). (4) The quick foreground checks (`check_fg.out`,
+  `kc1_quick.out`) ran without recorded PIDs (each under a minute). (5) My first status line used "04:4x" in place of
+  a `date -u` time; corrected.

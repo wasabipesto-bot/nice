@@ -53,6 +53,10 @@ if (pkg / "R13").exists():          # INT13: rounds 13, 14 in a dependency order
     k = max(i for i, m in enumerate(order13) if m.startswith("R13"))
     new += order13[:k + 1] + ["F12S.Remaining19"] + order13[k + 1:]
     assert all(m.startswith("R13") for m in order13[:k + 1]) or True
+if (pkg / "R15").exists():          # INT13, second run: round 15 in the chain order of its auditor's list, then stage 20
+    r15 = [l.split()[1][:-5] for l in (pkg / "R15/SHA256SUMS").read_text().split("\n") if l and not l.startswith("#")]
+    assert len(r15) == 36
+    new += r15 + ["F12S.Remaining20"]
 mods = head + new + checks
 lanes = subprocess.run([sys.executable, "-I", str(pkg / "int-tools/lanes11.py"), str(pkg), " ".join(mods)],
                        capture_output=True, text=True, check=True).stdout
@@ -72,13 +76,16 @@ if (pkg / "R11").exists():
     AX += " F12S.Remaining17:2 F12S.Remaining18:2"
 if (pkg / "R13").exists():
     AX += " F12S.Remaining19:2 R13Check:38 R14Axioms:1"
+if (pkg / "R15").exists():
+    AX += " F12S.Remaining20:2 R15Axioms:2"
 s = f'''#!/bin/bash
 # Compile EVERY .lean file of the package conj12s on eventeo, from an EMPTY ./build, in dependency order, and stop at
 # the first non-zero exit or the first "declaration uses 'sorry'"; then check the axiom lines (below).
 #
 # INT11 (rounds 6, 7, 8: R6/, R7/, R8S/, F12S/Remaining12 ... 14; round 9: R9/, the
 # track-N modules it imports in R8N/, F12S/Remaining15; round 10: R10/, F12S/Remaining16; INT12: rounds 11, 12: R11/, R12/,
-# F12S/Remaining17, F12S/Remaining18; INT13: rounds 13, 14: R13/, R14/, F12S/Remaining19). Written by int-tools/gen_build_all11.py; the
+# F12S/Remaining17, F12S/Remaining18; INT13: rounds 13, 14, 15: R13/, R14/, R15/,
+# F12S/Remaining19, F12S/Remaining20). Written by int-tools/gen_build_all11.py; the
 # compiles are run by int-tools/build11.py (stdlib Python, two lanes):
 #   lane A: every module not in LIGHT, with `nice -n 10 python3 -I int-tools/wrap.py timeout 900 lean -o OUT SRC`, only
 #           inside `flock ~/research/pr-lean.lock` (fcntl.flock on that file): ONE acquisition per batch of at most 8
@@ -122,7 +129,7 @@ else
   exec > >(tee build-all.log) 2>&1
 fi
 echo "build-all.sh start $(date -u +%Y-%m-%dT%H:%M:%SZ) in $PWD, lean $(lean --version | head -1)"
-for d in R6 R7 R8S{" R8N R9" if R9 else ""}{" R10" if (pkg / "R10").exists() else ""}{" R11 R12" if (pkg / "R11").exists() else ""}{" R13 R14" if (pkg / "R13").exists() else ""} Lumen Generated; do
+for d in R6 R7 R8S{" R8N R9" if R9 else ""}{" R10" if (pkg / "R10").exists() else ""}{" R11 R12" if (pkg / "R11").exists() else ""}{" R13 R14" if (pkg / "R13").exists() else ""}{" R15" if (pkg / "R15").exists() else ""} Lumen Generated; do
   (cd $d && sha256sum -c --quiet SHA256SUMS) || {{ echo "SOURCE HASH CHECK FAILED in $d"; echo "build-all.sh end $(date -u +%Y-%m-%dT%H:%M:%SZ) status 8"; exit 8; }}
 done
 sha256sum -c --quiet int-tools/stages11.sha256 || {{ echo "SOURCE HASH CHECK FAILED (stages)"; echo "build-all.sh end $(date -u +%Y-%m-%dT%H:%M:%SZ) status 8"; exit 8; }}

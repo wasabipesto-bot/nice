@@ -1,0 +1,6 @@
+b=24 s=2 e=1 U=13824 B=576 N=7962624
+Lemma A: carry pairs 84562138: |delta|<U failures 0, gcd<U failures 0, gcd(3y,b)=1 gcd identity failures 0, max|delta|/U 0.9998; mutant |delta|<U/b failures 78469004
+|Y|=2: 165600 suffix sets
+Part 1 (all Y with 2<=|Y|<=2): (W*) groups 49295352; largest ratio (W*) 0.8860 (736 x 2, y1=0); (W) 0.8860; (C*) 0.8860 (736 x 2); (C*) not (C) 0.8860
+Theorem T*: failures 0, largest (C*) ratio / bound 0.0473; mutant '(C*) => (C)': 3039982 classes fail
+Corollary D: failures 0, largest |X||Y|/(18.72 m b^(s+e/3)) 0.0473, max m 96; mutant without singleton classes: 46286137 failures

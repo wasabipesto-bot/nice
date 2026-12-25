@@ -5,8 +5,9 @@ pattern: `NOTES-INT12.md`. The package is a Lean check of the ASSEMBLY of the wr
 hypotheses; it is **not a Lean proof of conjecture 12**. No audited file is edited; nothing is pushed; nothing is
 written under `/tmp` or `/dev/shm` on ivory; on ivory I write only in `F12S/conj12s/`, on eventeo only in
 `~/research/f12s-int13/`.
-STATUS OF THIS FILE: preparation of rounds 13 and 14 written; first incremental run (rounds 13, 14, `Remaining19`) started
-(§6); round 15, stage 20, `CheckAll` and the README generator follow in a second incremental run on the director's word.
+STATUS OF THIS FILE: rounds 13 and 14 compiled (run 1, §7); round 15, stage 20, `CheckAll` and the README generator
+prepared and the second incremental run started (§8); run 2 stopped at `F12S.Remaining20` (§9); repair (b) made by
+`int-tools/ns14.py` (§10); the whole-package scan's one further duplicate accepted by the director; run 3 started (§10).
 
 ## 1. What is integrated (so far)
 
@@ -89,3 +90,109 @@ compiled modules copied read-only from its auditor's tree (`~/research/f12s-r13-
   two lane-B workers at MemoryMax=2000M, lane A helping when no locked module is ready) and 153 under the lock, one at
   a time (the other modules of rounds 13 and 14 and `F12S.Remaining19`). End marker: the line
   `build-all.sh end <time> status <n>` in `~/research/f12s-int13/build-incr.log`.
+
+## 7. Result of run 1 (checked 2026-12-25 05:03 UTC; log copied to the package as `build-incr13a.log`)
+
+- `build-all.sh start 2026-12-25T01:42:25Z` … `build-all.sh end 2026-12-25T04:00:31Z status 0` (2 h 18 min). 1,097 up
+  to date, **376 compiled, 376 lines `exit 0`, no other result line**; no log of the 376 with "declaration uses 'sorry'"
+  or "error"; sources unchanged after the run (`sha256sum -c` OK); at most 3 Lean compiles at once.
+- By lane (my parse of the log): lane A (lock) 153 modules, 1,178 s of compile, longest `R13A6Odd` 47.9 s, peak
+  6.78 GiB (`F12S.Remaining19`); lane B 78 modules, 8,179 s, longest `R13Run3_57` 237.5 s, peak 1.34 GiB; **lane B2
+  (the new second worker) 81 modules, 8,190 s, longest `R13Run3_23` 229.2 s, peak 1.30 GiB**; lane A on light modules
+  outside the lock 64, 7,097 s, peak 1.31 GiB. The 2000M scope cap was never reached. 22 lock acquisitions; 47 monitor
+  lines, lowest `MemAvailable` 12,125 MB.
+- Axiom check: every file OK, among them `F12S.Remaining19` (2 lines, exactly the three), `R13Check` (38: 35 exactly
+  the three, 3 a proper subset), `R14Axioms` (1, exactly the three).
+- Warnings (`int-tools/int13-evidence/run1-warnings.txt`): five modules, all known from the audits: `R13A1Red` 2,
+  `R13A7Even` 2, `R14A1Red` 2, `R14A7Even` 2 (unused frozen hypotheses), `R14A6Odd` 4 (deprecations).
+
+## 8. Round 15 and stage 20 (director's word of 2026-12-25 ~05:00 UTC; round 15 audit FINAL, VERIFIED WITH RESERVATIONS)
+
+- Copies (`int-tools/copy13.py`, round-15 section added; 05:03:57 UTC): the 36 files of `r15-work/src/`, each equal to
+  `F12S/audit21-work/p2/integration-src.sha256` before and after copying: **36 of 36**; no name clash; `R15/SHA256SUMS`.
+  `R15F9Half` (round 15's, replacing round 14's stub, which was never copied) and `R15F9Field` (round 14's file
+  unchanged) come from round 15's sources. Kept: the check files `R15Check`, `R15Dump`, `R15Axioms` (the last is
+  axiom-checked by the build). `R15Local`'s first line names its contributor and a model: copied unchanged.
+  Rounds 13 and 14 were re-verified by the same run of the script (266 and 114 files equal). `AUDIT-R15.md` copied
+  byte-identical (sha256 `e907d8c2…`).
+- Stage 20 (`int-tools/gen_remaining13.py`): `F12S/Remaining20.lean`, 11 fields `c12_1 c12_9 c12_44 c12_15E c12_16
+  c12_13 c12_64 c12_65o c12_67 c12_68 c12_35`; `c12_41 := F12S.R14.c12_41_R15` (l. 78); `conj12_of_remaining20 R :=
+  conj12_of_remaining19 (remaining19_of_remaining20 R)`; imports `F12S.Remaining19`, `R15F9Field`. Stages 12–19
+  regenerate unchanged (`int-tools/stages11.sha256` OK; `Remaining20` appended).
+- `CheckAll.lean` (previous `.prev13`): "twenty-two forms"; the field links for `c12_40`/`Field40` and
+  `c12_41`/`Field41` as four `example`s; 6 `#check`; 14 more `#print axioms` (stages 19, 20 and their maps,
+  `c12_40_R13`, `chkT_sound`, `chkU_sound`, `fin13`, `c12_41a_R14`, `c12_41b_legs`, `c12_41b_R15`, `c12_41_R15`): 181 lines.
+- `int-tools/gen_readme13.py` (from `gen_readme12.py`, which stays; one-off patch
+  `int-tools/int11-evidence/patch_readme_int13.py`): stages 19, 20; paragraphs for round 13 and for rounds 14–15 with
+  the reservations and "not covered" lists in the auditors' words; round 13's R1 as its auditor states it; Round 4's
+  "others" now 8 (`c12_40`, `c12_41` proved); the generator names itself. README regenerated after the run.
+- Build files: `build-all.sh` (1,510 modules, `toposort --check` clean): round 15 in its auditor's chain order after
+  rounds 13–14, then `F12S.Remaining20`; source hash check includes `R15`; AXCHECK adds `F12S.Remaining20:2`,
+  `R15Axioms:2`. All round-15 modules go under the lock (they import Mathlib; auditor's peaks 6,557–6,903 MB, 383 s in
+  all, `int-tools/int11-evidence/r15a-compile-times.tsv`).
+- **Run 2** started 2026-12-25 05:06:15 UTC (run 1's log kept on eventeo as `build-incr-run1.log`, `prev-int13a.log` =
+  `prev-int12.log` + run 1): `INTDIR=$HOME/research/f12s-int13 B11_INCREMENTAL=$HOME/research/f12s-int13/prev-int13a.log
+  B11_LANESB=2 B11_BMEM=2000M nohup setsid ./build-all.sh`, PID 180957 in `build-incr.pid`, driver PID 180985.
+  **1,472 modules up to date, 38 to compile**, all under the lock, none outside it: the 36 of round 15,
+  `F12S.Remaining20`, `CheckAll`. End marker: `build-all.sh end <time> status <n>` in `~/research/f12s-int13/build-incr.log`.
+
+## 9. Run 2 stopped: duplicate declaration names between rounds 13 and 14 (diagnosis only, 2026-12-25 05:1x UTC)
+
+- `build-incr.log` (run 2): the 36 round-15 modules exit 0; `F12S.Remaining20` exit 1, `import R14Run6_23_0 failed,
+  environment already contains 'r6_23_3' from R13Run6_23_0`; `build-all.sh end 2026-12-25T05:12:45Z status 1`.
+  `Remaining19` imports round 13 only, `R15F9Field` round 14 only, so `Remaining20` is the first module that imports
+  both. My clash check of §2 compared module (file) names only, not declaration names: my slip.
+- Extent (`int-tools/declscan13.py`, a source scan of `R13/`, `R14/`, `R15/` with namespaces tracked and comments
+  removed; it does not see names made by macros, `deriving`, structure projections or equation lemmas; output
+  `int-tools/int13-evidence/declscan13.out`): **296 names in 16 module pairs, all between rounds 13 and 14, all at the
+  root namespace**: `R13Run6_{23,24}_k` against `R14Run6_{23,24}_k` (k = 0…7), theorems `r6_23_0` … `r6_23_147` and
+  `r6_24_0` … `r6_24_147` (20 per pair, 8 in the last). None with round 15.
+- Content: 0 pairs identical; 14 identical up to the round prefix (`R13Chk`/`R14Chk`, `R13K.chkU`/`R14K.chkU`, header
+  text), 2 different (round 13's last file of each i has one more theorem, `r6_i_148`). Same parameters, but each
+  calls its own round's checker on its own base (9·2^i + 1 against 3·2^i + 1): different data, not interchangeable.
+- References: only the glue of the same round and exponent (`R13Glue_23/24`: 421 each; `R14Glue_23/24`: 148 each).
+
+## 10. Repair (b) on round 14's side (director's decision) and the whole-package scan
+
+- **The script** `int-tools/ns14.py` (input: the 18 pristine round-14 files, kept in `int-tools/ns14-pristine/` with
+  their `SHA256SUMS`, each refused unless equal to `F12S/audit20-work/p2/integration-src.sha256`; re-runnable from
+  them): wraps `R14Run6_{23,24}_k` (k = 0…7) in `namespace R14Runs6` (inserted before the first `theorem` line, l. 3) …
+  `end R14Runs6` (appended as the last line), and adds `open R14Runs6` after the last `import` line of `R14Glue_23` and
+  `R14Glue_24` (l. 11). The name `R14Runs6` occurs in no other file of the package or of the round folders. It checks
+  for each file that removing exactly the inserted lines gives the pristine text back, and prints the pristine hash,
+  the new hash and the inserted lines (`int-tools/int13-evidence/ns14.out`). Run 2026-12-25 05:2x UTC (my call; load
+  0.03).
+- **Round 14 against its auditor's list:** 96 of 114 files equal (94 Lean modules in `R14/` and the list's two text
+  files `order.txt`, `runs.txt`, which are kept in `R14/gen-text/`); 18 differ by
+  exactly the script's lines (16 × 2 lines, 2 × 1 line). `R14/SHA256SUMS` regenerated by `int-tools/copy13.py` (the 18
+  marked "int-tools/ns14.py from … (pristine sha256 …)"); rounds 13 and 15 untouched and re-verified by the same run
+  (266 and 36 files equal to their lists); all four `sha256sum -c` OK. The 18 in round 14 no longer carry the
+  auditor's bytes; the pristine copies do.
+- **What the integration auditor has to check:** that the diff of each of the 18 against the pristine copy is only the
+  script's lines (re-run `ns14.py`, compare); that `Half41a`, `Field41`, `c12_41a_R14`, `c12_41_R15` and round 14's
+  frozen statements are unchanged at the term level (the run theorems are now `R14Runs6.r6_i_k`, same types); the
+  axioms; and the second kernel over the final closure.
+- **Whole-package scan** (`int-tools/declscan_all.py`, all 1,510 modules of `MODS`; the method and limits of
+  `declscan13.py`, private declarations skipped; output `int-tools/int13-evidence/declscan_all.out`): 19,967
+  declarations seen, 19,966 distinct names; the 296 round-13/14 clashes are gone; **one name is declared in two modules:
+  `F12S.R6.C69.lenN_eq` in `R6Check69SoundC` (l. 15) and `R6Check69SoundN4a` (l. 127)**, with the same statement
+  (`lenN l = l.length`) and, as far as the text shows, the same proof. Both are in `CheckAll`'s import closure (1,391
+  modules; 30 modules have both in their closure, e.g. `R7M3`, `R7CheckAll`, `R8SCheckAll`, `CheckAll`), and every one
+  of those compiled with exit 0 in the INT11 build of record, its audit's rebuild from empty and INT12/INT13 run 1.
+  So Lean accepted this duplicate where it rejected `r6_23_3` (whose two statements differ: `R13K.chkU` against
+  `R14K.chkU`); my reading is that Lean's import admits a duplicated theorem when both copies are the same, but I have
+  not verified that rule in the Lean sources. I stopped and did not start run 3; the director accepted it as a known
+  duplicate (his word, 2026-12-25 ~05:25 UTC).
+- **Open point for the integration auditor (exact words of the director):** a duplicate public theorem of identical
+  statement in two modules of round 6 (`F12S.R6.C69.lenN_eq`, `R6/R6Check69SoundC.lean` l. 15 and
+  `R6/R6Check69SoundN4a.lean` l. 127), accepted by this Lean version (`leanprover/lean4:v4.36.0`) on import, present
+  since INT11; the auditor says whether the second kernel's export carries it once or twice and whether anything
+  depends on which copy is used. Round 6 is not changed.
+- **Run 3** (director's word of ~05:25 UTC): run 2's log kept on eventeo as `build-incr-run2.log`; the 19 changed
+  files shipped (`int-tools/ship13c-changed.list`, hashes `int-tools/ivory-src13c.sha256`, OK on eventeo);
+  `prev-int13b.log` = `prev-int13a.log` + run 2. Started 2026-12-25 05:25:21 UTC, `INTDIR=$HOME/research/f12s-int13
+  B11_INCREMENTAL=$HOME/research/f12s-int13/prev-int13b.log B11_LANESB=2 B11_BMEM=2000M nohup setsid ./build-all.sh`,
+  PID 181741 in `build-incr.pid`, driver 181768: **1,483 up to date, 27 to compile** — 16 outside the lock (the
+  wrapped run modules) and 11 under it (`R14Glue_23`, `R14Glue_24`, `R14Fin`, `R14F1Field`, `R14Check`, `R14Dump`,
+  `R14Axioms`, `R15F9Field`, `R15Axioms`, `F12S.Remaining20`, `CheckAll`). End marker: `build-all.sh end <time>
+  status <n>` in `~/research/f12s-int13/build-incr.log`.

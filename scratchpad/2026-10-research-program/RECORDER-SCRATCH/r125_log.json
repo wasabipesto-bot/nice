@@ -1,0 +1,58 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.9 inserted above C4.8",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 181,
+  "old": "At e = 1 nothing is covered: the\n  author's diagnosis is that the block argument fails at its first step (Theorem S0 (a)), and the referee notes that the same\n  counting gives only b^(s+e) there.",
+  "new": "At e = 1 nothing is covered: the\n  author's diagnosis is that the block argument fails at its first step (Theorem S0 (a)), and the referee notes that the same\n  counting gives only b^(s+e) there [2026-12-25: current state at e = 1, see C4.9].",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.8;",
+  "new": "- **Separated families (C4.5–C4.9;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 135,
+  "old": " Open: composite bases at e = 0\n  (reduced to one counting statement, (VH)) and every base at e = 1. None of this bears on the truth of conjecture 4.\n",
+  "new": " Open: composite bases at e = 0\n  (reduced to one counting statement, (VH)) and every base at e = 1: there a four-prefix lemma and a one-class bound conditional\n  on an open statement (C4.9), but no bound with exponent s + 1/3 is proved; no rectangle beats it in the exhaustive ranges.\n  None of this bears on the truth of conjecture 4.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 463,
+  "old": " Open: (M) at e = 1, and at e = 0 at composite\n    bases, where it follows from (VH):",
+  "new": " Open: (M) at e = 1 (C4.9: inside one residue class\n    modulo b at prime-power bases it reduces, for s ≥ 2, to the run statement (RUN); rectangles meeting several classes and\n    composite bases are untouched), and at e = 0 at composite bases, where it follows from (VH):",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 467,
+  "old": "`W3/C4-M3.md`, `W3/C4-M4.md`.)",
+  "new": "`W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "",
+  "new": "one item (C4.9)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "8 COPY entries (C4.9); ID C4.9",
+  "times": 1
+ }
+]

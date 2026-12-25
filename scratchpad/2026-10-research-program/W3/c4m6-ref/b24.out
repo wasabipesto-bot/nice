@@ -1,0 +1,5 @@
+|X| = 736, x in [576, 13806] (valid range [576, 13824)); Y with one window on X: 2 suffixes: 0 384
+  column y = 0: 1 cube classes mod b^(L+s) (carry iff > 1)
+  column y = 384: 1 cube classes mod b^(L+s) (carry iff > 1)
+classes of X: mod 24: 4 ( 0 6 12 18 ), mod 2: 1, mod 3: 1
+valid prefixes with the same windows at Y: 736 (maximal iff 736); ratio 736*2 / 24^(7/3) = 0.8873

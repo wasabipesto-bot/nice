@@ -1,0 +1,18 @@
+b=5 s=1 e=1 B=5 U=25 nodes=80
+  best by number of classes mod b (k=1..4, last = >=4): k1:8(0.936) k2:8(0.936) k3:8(0.936) k4:0(0.000) | best single-class part 8 (0.936)
+  #1 8 = 2 x 4 r1=0.9357 r2=1.6000 classes mod b 1 (largest 2) gcd(X-x0)=5
+b=7 s=1 e=1 B=7 U=49 nodes=347
+  best by number of classes mod b (k=1..4, last = >=4): k1:10(0.747) k2:10(0.747) k3:12(0.896) k4:8(0.597) | best single-class part 10 (0.747)
+  #1 12 = 6 x 2 r1=0.8962 r2=1.7143 classes mod b 3 (largest 3) gcd(X-x0)=1
+b=10 s=1 e=1 B=10 U=100 nodes=1358
+  best by number of classes mod b (k=1..4, last = >=4): k1:10(0.464) k2:10(0.464) k3:10(0.464) k4:10(0.464) | best single-class part 10 (0.464)
+  #1 10 = 2 x 5 r1=0.4642 r2=1.0000 classes mod b 1 (largest 2) gcd(X-x0)=40
+b=13 s=1 e=1 B=13 U=169 nodes=4784
+  best by number of classes mod b (k=1..4, last = >=4): k1:12(0.393) k2:16(0.523) k3:24(0.785) k4:14(0.458) | best single-class part 20 (0.654)
+  #1 24 = 12 x 2 r1=0.7852 r2=1.8462 classes mod b 3 (largest 10) gcd(X-x0)=1
+b=14 s=1 e=1 B=14 U=196 nodes=6408
+  best by number of classes mod b (k=1..4, last = >=4): k1:30(0.889) k2:22(0.652) k3:26(0.771) k4:14(0.415) | best single-class part 30 (0.889)
+  #1 30 = 10 x 3 r1=0.8891 r2=2.1429 classes mod b 1 (largest 10) gcd(X-x0)=14
+b=16 s=1 e=1 B=16 U=256 nodes=10328
+  best by number of classes mod b (k=1..4, last = >=4): k1:12(0.298) k2:16(0.397) k3:24(0.595) k4:18(0.446) | best single-class part 12 (0.298)
+  #1 24 = 12 x 2 r1=0.5953 r2=1.5000 classes mod b 3 (largest 6) gcd(X-x0)=4

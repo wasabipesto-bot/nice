@@ -17,6 +17,10 @@ import F12S.Remaining15
 import F12S.Remaining16
 import F12S.Remaining17
 import F12S.Remaining18
+import F12S.Remaining19
+import F12S.Remaining20
+import R13S4Loops
+import R13Fin
 import R11OddEnds
 import R12K1Count
 import R12K5aScal
@@ -32,17 +36,18 @@ import R9D3Shift
 import R9D3Master
 import R9F_RoundLedger
 
-/-! Axioms of the twenty forms of the main theorem (`conj12_of_inputs`, `conj12_of_remaining`,
-`conj12_of_remaining2` … `conj12_of_remaining18`, with `conj12_of_remaining12_M3`), of every discharged or proved
-statement, of the maps between `Remaining7` … `Remaining18`, of the seven theorems of rounds 6 to 12 that replace the
-fields `c12_69`, `c12_63i`, `c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39` (`F12S.R6.c12_69_M3`,
+/-! Axioms of the twenty-two forms of the main theorem (`conj12_of_inputs`, `conj12_of_remaining`,
+`conj12_of_remaining2` … `conj12_of_remaining20`, with `conj12_of_remaining12_M3`), of every discharged or proved
+statement, of the maps between `Remaining7` … `Remaining20`, of the nine theorems of rounds 6 to 15 that replace the
+fields `c12_69`, `c12_63i`, `c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39`, `c12_40`, `c12_41` (`F12S.R6.c12_69_M3`,
 `F12S.R7.c12_63i_M3`, `F12S.R8.S.c12_55s_M3`, `F12S.R9.c12_62_M3`, `F12S.R10.c12_32_R10`, `F12S.R11.c12_34_R11`,
-`F12S.R12.c12_39_R12`) and of the
+`F12S.R12.c12_39_R12`, `F12S.R13.c12_40_R13`, `F12S.R14.c12_41_R15` from the halves `F12S.R14.c12_41a_R14` and
+`F12S.R14.c12_41b_R15`) and of the
 main intermediate results their auditors listed (`AUDIT-R6.md` §8 item 4, `AUDIT-R7.md` §8 item 5, `AUDIT-R8.md`
 "For phase 2"; for round 9 the main results of its `R9CheckAllA`; for rounds 11 and 12 those of their phase-2
 axiom lists, among them round 12's primed `count2'` and `k1_count2_false`, the negation of the frozen `count2`), with the links of each round's field types to the package's fields. Expected for each line: a
 subset of `propext`, `Classical.choice`, `Quot.sound` (INT11: a subset is accepted, e.g. `rows69_survData` is
-`[propext]`), or "does not depend on any axioms" (counted separately). `build-all.sh` counts the lines (167). -/
+`[propext]`), or "does not depend on any axioms" (counted separately). `build-all.sh` counts the lines (181). -/
 
 open F12S
 
@@ -262,3 +267,30 @@ example (R : F12S.Remaining11) : F12S.Remaining11 := { R with c12_39 := F12S.R12
 #print axioms F12S.R12.cube_end
 #print axioms F12S.R12.tab_split
 #print axioms F12S.R12.no_end_12
+
+-- rounds 13, 14, 15 (INT13): `Remaining19`, `Remaining20`; the fields `c12_40`, `c12_41` have exactly the types
+-- `Field40`, `Field41`
+example (R : F12S.Remaining11) : F12S.R13.Field40 := R.c12_40
+example (R : F12S.Remaining11) : F12S.Remaining11 := { R with c12_40 := F12S.R13.c12_40_R13 }
+example (R : F12S.Remaining11) : F12S.R14.Field41 := R.c12_41
+example (R : F12S.Remaining11) : F12S.Remaining11 := { R with c12_41 := F12S.R14.c12_41_R15 }
+#check @F12S.conj12_of_remaining19
+#check @F12S.conj12_of_remaining20
+#check @F12S.R13.c12_40_R13
+#check @F12S.R14.c12_41a_R14
+#check @F12S.R14.c12_41b_R15
+#check @F12S.R14.c12_41_R15
+#print axioms F12S.conj12_of_remaining19
+#print axioms F12S.conj12_of_remaining20
+#print axioms F12S.remaining18_of_remaining19
+#print axioms F12S.remaining19_of_remaining18
+#print axioms F12S.remaining19_of_remaining20
+#print axioms F12S.remaining20_of_remaining19
+#print axioms F12S.R13.c12_40_R13
+#print axioms F12S.R13.chkT_sound
+#print axioms F12S.R13.chkU_sound
+#print axioms F12S.R13.fin13
+#print axioms F12S.R14.c12_41a_R14
+#print axioms F12S.R15.c12_41b_legs
+#print axioms F12S.R14.c12_41b_R15
+#print axioms F12S.R14.c12_41_R15

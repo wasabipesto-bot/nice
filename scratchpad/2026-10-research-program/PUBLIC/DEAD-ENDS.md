@@ -118,6 +118,10 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   separated family (C4.6, C4.7; constant below 18.72); for rectangles containing a carry it is proved at e = 0 at every
   prime-power base (C4.8) and open otherwise (no such rectangle near the bound in an exact search at small parameters).
   `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4, `W3/C4-QW.md` §4, `W3/C4-M3.md` §2.
+- [P/C] **Counting through kub at e = 1 (C4.9).** Inside one residue class the carry-free part contributes no power of b
+  (LTc, sharper form), so a power of b can enter the one-class bound only through kub; and a count through kub cannot do
+  better than about b^((3−s)/4)/√p per triple at b = p^a (a proved lower bound), so at s = 1 it gives only the exponent
+  s + 1/2. `W3/C4-M5.md` §4, `W3/C4-M6.md` §2.
 - [P/C] **Two per-pair inequalities for the carry case (C4.7).** For each pair of prefixes, a bound on the suffixes at which
   the difference of the two cube terms is within U of 0 mod N (points close to a parabola), and its dual for each pair of
   suffixes: used as per-pair size bounds with absolute constants they give b^(13s/9 + 2e/3) at best and cannot go below

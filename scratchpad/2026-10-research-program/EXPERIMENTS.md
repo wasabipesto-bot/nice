@@ -116,13 +116,71 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.9 Conjecture 4 at e = 1: a lemma on four prefixes (L4) and what it forces on residue classes; inside one residue class modulo b the chain of C4.8 carries over; at prime-power bases and s ≥ 2 the one-class size bound with exponent s + 1/3 is proved ONLY conditionally on an open statement (RUN); no rectangle beats b^(s+1/3) in the exhaustive ranges (ours; written; two reports by one author, each refereed once with the referee's own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 04:36–04:50 UTC and, with the repairs, 05:03–05:17 UTC; referee 04:51–05:02 and 05:19–05:26 UTC; `W3/C4-M5.md` (with seven dated notes), files `W3/c4m5/`, referee `W3/C4-M5-REFEREE.md`, files `W3/c4m5-ref/`; `W3/C4-M6.md`, files `W3/c4m6/`, referee `W3/C4-M6-REFEREE.md`, files `W3/c4m6-ref/`)
+
+- **Limits first.** Conjecture 4 is open in both directions; nothing here bears directly on it. **No size bound with exponent
+  s + 1/3 is proved at e = 1.** Proved unconditionally for a rectangle with X in one residue class modulo b at a prime-power
+  base: only the exponent s + 1 (Theorem KPc and its Corollary, as repaired). The conditional Theorem C2 needs (RUN), which is
+  open; the referee found that "at most one run" is false at s = 1 (two runs at b = 1024, 2048, 8192) and no case with more
+  than two runs; at s ≥ 2 and at composite bases its exact counts show at most one. Rectangles meeting several classes: nothing
+  proved (the statement (CL) is stated only as a goal). Composite bases at e = 1: not covered. (VH) of C4.8 (e = 0, composite
+  bases) is untouched. One author, one referee, no Lean.
+- **[computed], the author's, with the referee's recomputation.** Every maximal (W\*) rectangle with both sides at least 2 at
+  e = 1, exhaustive, at (s, e) = (1, 1) for b = 4 … 60, (2, 1) for b = 3 … 14, (3, 1) for b = 3 … 6, and pinned b = 22 … 26: the
+  largest |X||Y|/b^(s+1/3) is 0.945 (b = 4, s = 1), at most 0.62 at s = 2 and 0.46 at s = 3 in the virtual sets. Shapes at
+  s ≥ 2: X in one class modulo b (an arithmetic progression), in two interleaved classes (b = 12, 14), or in three classes forming
+  cube-root triples modulo p ≡ 1 (mod 3) (b = 7, 13). Pinned rows: b = 22: 116 × 2 (0.171); 23: 33 × 2 (0.044); **24: 736 × 2,
+  X = 576 + 18·[0, 736), four classes modulo 24, ratio 0.886**; 25: 67 × 2 (0.073); 26: 326 × 2 (0.326). **The referee's
+  correction:** at b = 24 "Y = {0, 384}; NO carry (a (C\*) rectangle); 4 classes mod 24 but 1 class mod 2 and mod 3", covered
+  by Theorem T\*; it is the largest at b = 24 among all groups with |Y| = 2 (the referee did not run |Y| ≥ 3). The referee
+  recomputed the rectangle enumeration at (1, 1) for twelve bases and (2, 1) for b = 3 … 10, 12, 13 (equal to the author's), and
+  the b = 24 rectangle; not (2, 1) at b = 14, (3, 1), or the pinned b = 22, 23, 25, 26.
+- **Fifth report, `W3/C4-M5.md`** (the referee's verdicts). **Lemma L4** (any e; proved): "for four prefixes of a (W\*)
+  rectangle with Y ≠ ∅, the reduced third difference of the lifts is ≡ B²V/δ (mod N) and of absolute value < M₊U; if M₊b^e ≤ b^s
+  it vanishes and b^e | V/δ"; at e = 0 its conclusion is only z = 0, at e = 2 it gives b² | V/δ when M₊b² ≤ B. **Lemma TT**
+  (two triples; proved; untested by the author, tested by the referee). **Corollary L4p** (e = 1; proved; content only for
+  p ≥ 5): "inside every window of length (b^s/(2b))^(1/3), X meets at most three classes modulo each prime p ≥ 5 dividing b
+  (trivial for p = 2, 3)". **Inside one class modulo b:** LY0c ("≤"), AFc, Lemma Kc proved as stated; **LTc in the referee's
+  sharper form: |Y| ≤ √3·M_t + 1 (M_t + 1 if 3 ∤ b), no power of b**; Theorem C1 with C′ = max(6, C); Theorem KPc; so "for
+  b = p^k, a (W\*) rectangle with X in one class modulo b has |X||Y| < 2|Y| + (21.4b + 19.5)·b^s (exponent s + 1)".
+- **Sixth report, `W3/C4-M6.md`** (the referee's verdicts). LB0 and LB2 (lower bounds for kub at c = 0 and at the cluster
+  centred at g/2) proved; the order lower bound at b = p^a proved only from below (max kub/D_t ≥ about b^((3−s)/4)/√p; the
+  "true order" b^((3−s)/4) is a proved lower bound plus data); Proposition RN (kub(c) ≤ #big + 2 + R(c)·(2√(2V/(3h)) + 2), any
+  base), Lemma VS and Corollary KR (b = p^a: kub(c) ≤ 5 + 4.17·b^(1/3)·D_t + R(c)·(4.43·b^(3/4)B^(−1/4)·D_t + 2)) proved.
+  **Theorem C2 (conditional on (RUN), in full):** "Let b = p^a, e = 1, s ≥ 2, and suppose (RUN) holds with R₀. Then every (W\*)
+  rectangle X × Y with X in one residue class mod b satisfies |X||Y| < 2|Y| + 2C″·b^s with C″ = 5 + 2R₀ + (4.17 + 4.43R₀)·b^(1/3)";
+  the referee: "C2 is proved conditionally on (RUN) with some absolute R₀, and C2 holds at s ≥ 2 for every R₀; the record must
+  not write R₀ = 1". At s = 1 the same argument gives only the exponent s + 1/2, which the theorem does not claim.
+- **The open statement (RUN)** (as the sixth report states it): "There is an absolute R₀ such that, at every prime-power base b
+  and e = 1, for every class shape with g ≥ P and every c, Z(c) contains at most R₀ maximal runs of small consecutive
+  z-triples." The referee's data: R(c) ≤ 2 in every set computed; R(c) = 2 only at s = 1, at b = 1024 (h = 219, c = 511: runs
+  (112, 113, 114) and (910, 911, 912)), b = 2048 (h = 451, c = 1023) and b = 8192 (h = 1547, c = 4095), mirror images about g/2 on
+  the two arms of one parabola; R(c) ≤ 1 at every s ≥ 2 set and every composite set.
+- **Defects and corrections.** (1) The fifth report attributed the exponent 1/3 to LTc: wrong; LTc holds with no power of b (the
+  referee's defect 1; the author checked the argument and accepted it by dated notes). (2) The Corollary of KPc dropped 2|Y| in
+  its chain (defect 2). (3) The fifth report's sentences "rectangles meeting four or more classes are small" were withdrawn by
+  the author after its own pinned run (b = 24). (4) The referee withdrew its own fit of the first job (exponent about 0.33 along
+  2^k and 3^k): it mixed s = 2 and s = 3; with s fixed the data follow b^((3−s)/4): b^(1/2) at s = 1, b^(1/4) at s = 2, bounded
+  from s = 3. (5) The sixth report's [C] that the only run is the cluster ("R(c) ≤ 1") is false at s = 1 (the three cases
+  above). (6) The sixth report counts "six notes" in the fifth; there are seven. (7) The b = 24 rectangle has no carry (above).
+  The director's lead (Lemma LY on two triples) is the progression case of L4, and Lemma TT its general form.
+- **What is open, exactly:** (RUN); (CL), the combination of classes; composite bases at e = 1; and, from C4.8, (VH) at e = 0.
+- **Who checked what; slips.** One referee for both reports, its own programs, none of the author's code; the director compared
+  each referee report's "read whole" with the session's log: they agree (`W3/C4-M5.md` and `W3/C4-M6.md` each read whole; of
+  `W3/C4-M5.md` in the second job the notes whole and the rest through a filtered copy, as the report says). Not covered by the
+  referee: (RUN), (CL), |Y| ≥ 3 at b = 24, TT on all pairs of triples, pinned b = 24–26 in its first job. Slips: the author
+  stopped its own runs to free slots (some inner PIDs read with `ps`), wrote one output file into the wrong directory for a
+  minute, and once typed a clock time; the referee ran a zsh loop that did not split its arguments (rerun), stopped one run
+  before its last sets, ran some foreground checks without recorded PIDs, and printed one ratio from a hard-coded divisor
+  (0.8873 for 0.886).
+
 ## C4.8 Conjecture 4: at e = 0 the size bound holds for EVERY rectangle on which the window is a function of the suffix alone, with or without a carry, at every prime-power base (Theorem MP); at composite bases it holds outside the "very hard" triples (Corollary Z1′) and is otherwise reduced to one counting statement (VH) about a quadratic congruence; the loose end of C4.7 at pinned b = 26 is closed (ours; written; four reports by one author, each refereed once with the referee's own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 02:21–02:59 UTC, then three legs of about 18, 7 and 7 minutes; referee 03:00–03:17, 03:40–03:47, 03:50–04:02 UTC and a fourth job of about 5 minutes; `W3/C4-M.md`, `W3/C4-M2.md`, `W3/C4-M3.md`, `W3/C4-M4.md` with files `W3/c4m/`, `W3/c4m2/`, `W3/c4m3/`, `W3/c4m4/`; referee reports `W3/C4-M-REFEREE.md`, `W3/C4-M2-REFEREE.md`, `W3/C4-M3-REFEREE.md`, `W3/C4-M4-REFEREE.md` with files `W3/c4m-ref/`, `W3/c4m2-ref/`, `W3/c4m3-ref/`, `W3/c4m4-ref/`)
 
 - **Limits first.** Conjecture 4 is open in both directions; the statement (Q) is untouched; nothing here bears directly on
   conjecture 4. Everything proved here is at e = 0. At composite bases the statement (VH) is open (the author's and the
   referee's [J]: plausible; exact counts to b = 2310 show no growth with the number of primes). At e = 1 nothing is covered: the
   author's diagnosis is that the block argument fails at its first step (Theorem S0 (a)), and the referee notes that the same
-  counting gives only b^(s+e) there. One author, one referee, no Lean. What the line is for (C4.5 to C4.7): a rectangle beating
+  counting gives only b^(s+e) there [2026-12-25: current state at e = 1, see C4.9]. One author, one referee, no Lean. What the line is for (C4.5 to C4.7): a rectangle beating
   b^(s+e/3) would reopen the sampling route towards a conditional refutation; at e = 0 and prime-power bases that door is now
   closed for every rectangle on which the reduction applies.
 - **The loose end of C4.7** (the referee's sentence): "at pinned b = 26 the 326 × 2 rectangle (Y = {0, 338}) contains no carry

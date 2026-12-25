@@ -34,10 +34,10 @@ d9f809df82c313fdab22ad508f58f1697a22f1b756756874c34f6d27f5a4e72b  R14Axioms.lean
 9a9ec2cd6684a4913862792c2055bf241aa026ade71437bdac8c5508da64adde  R14F1Field.lean
 # <- r14-work/src/R14Fin.lean [other]
 451085947b63e4f02909ebf3e643a1a0194b16c43a1eff43a5ff6222a6b0c94a  R14Fin.lean
-# <- r14-work/src/R14Glue_23.lean [glue]
-e9be83ad927bef07d323df9be9aca753a78b861b2dbbc8b5831fe762c1167299  R14Glue_23.lean
-# <- r14-work/src/R14Glue_24.lean [glue]
-b31e07ddb73139e20d1fbf0277624f948b93f1709d1aa23b0ebd7182af692b54  R14Glue_24.lean
+# <- int-tools/ns14.py from r14-work/src/R14Glue_23.lean [glue] (pristine sha256 e9be83ad927bef07d323df9be9aca753a78b861b2dbbc8b5831fe762c1167299, in int-tools/ns14-pristine/)
+b376d7424e3c44ed276bdf2b620fc2242c311a28b971751afb5742498c925aed  R14Glue_23.lean
+# <- int-tools/ns14.py from r14-work/src/R14Glue_24.lean [glue] (pristine sha256 b31e07ddb73139e20d1fbf0277624f948b93f1709d1aa23b0ebd7182af692b54, in int-tools/ns14-pristine/)
+17cc0c4f160ff731d038f6ab396b070a47199455cf99380e59d828b0dc4f6ea8  R14Glue_24.lean
 # <- r14-work/src/R14Glue_25.lean [glue]
 20eddc68b19d47c29c1560c0def802f1b09130e2bf4d73088a1706e09b7ac3c3  R14Glue_25.lean
 # <- r14-work/src/R14Glue_26.lean [glue]
@@ -184,38 +184,38 @@ e588c3a79f91b8c15734efee15de6fc939040fed50c504c1df0b0eba605254b6  R14Run5_54.lea
 cc21a746c8ce8a4a2b9f10214e1c75fdd1b9989ede9a5acabc76d32596444955  R14Run5_56.lean
 # <- r14-work/src/R14Run5_57.lean [run]
 37b52caac5eb486c6266032276ad6b23677c4c9508ca74eb88c2a7743133a730  R14Run5_57.lean
-# <- r14-work/src/R14Run6_23_0.lean [run]
-b55a2ca7c6d9b1ddac72e3501e4ede6286ac05ec66d7ecb06d659b666805f92b  R14Run6_23_0.lean
-# <- r14-work/src/R14Run6_23_1.lean [run]
-e3a4c9e45e665c6d162cff6aebfdd37586c3d720e88df51b6767159fb618e29e  R14Run6_23_1.lean
-# <- r14-work/src/R14Run6_23_2.lean [run]
-9adaa9c927d5e95ade01e5a519faa8f0d8702e8125b0168b53537e7b43bcbce9  R14Run6_23_2.lean
-# <- r14-work/src/R14Run6_23_3.lean [run]
-be26ac6b2c273c65805917f4a1dec20506b80545b3d0602e5c1fe740cf013d1f  R14Run6_23_3.lean
-# <- r14-work/src/R14Run6_23_4.lean [run]
-49229766ac892edfd44399f92b11bf04f42d8280339b1f2fcc4ac056b8c7d5de  R14Run6_23_4.lean
-# <- r14-work/src/R14Run6_23_5.lean [run]
-6cd4760bd1636752f2f4fcf14fd234335bd595f7614fb02741f82f16ce242e1d  R14Run6_23_5.lean
-# <- r14-work/src/R14Run6_23_6.lean [run]
-24b688b87fe96c0ccd00074c804968ff7566daed2610f9db4ca8a7bc3c836d1c  R14Run6_23_6.lean
-# <- r14-work/src/R14Run6_23_7.lean [run]
-92723ac35ef36c5ded780c8e2084a83125e88467a03a25308bc49d89afcd7f19  R14Run6_23_7.lean
-# <- r14-work/src/R14Run6_24_0.lean [run]
-657ffca6ff9aedd510f4aa72c07a9ed69f3cc1146e3423368dec664394a438b8  R14Run6_24_0.lean
-# <- r14-work/src/R14Run6_24_1.lean [run]
-2c2e8080a0d1ef3f0276bb68e6ce6987864fed8fee5970ce167d97e39ec52c6d  R14Run6_24_1.lean
-# <- r14-work/src/R14Run6_24_2.lean [run]
-8cfeacb1209312398175692f312ef873576c7238125d7281e3b17852dacbc5bc  R14Run6_24_2.lean
-# <- r14-work/src/R14Run6_24_3.lean [run]
-a6821a91ce5901971b04e439515b8f1e88e9e26e9927932540ee71bbef57dd10  R14Run6_24_3.lean
-# <- r14-work/src/R14Run6_24_4.lean [run]
-754eec00dd504de5cba19e940f1012b29f482887bb834fdf93867e325185b55d  R14Run6_24_4.lean
-# <- r14-work/src/R14Run6_24_5.lean [run]
-4249c9ae02f912e75b1d939ec90a2195ebf49e1986e217b31cf4f1901579ead7  R14Run6_24_5.lean
-# <- r14-work/src/R14Run6_24_6.lean [run]
-f4aa7dfa27a16e05a0381cabdc3f4634dcdc0141bdb68f11972de1e8eee17a7c  R14Run6_24_6.lean
-# <- r14-work/src/R14Run6_24_7.lean [run]
-ac4de3cbb264887da4c9480f118edd0805288ece0d2de19262adcb4e0fe2e0ee  R14Run6_24_7.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_23_0.lean [run] (pristine sha256 b55a2ca7c6d9b1ddac72e3501e4ede6286ac05ec66d7ecb06d659b666805f92b, in int-tools/ns14-pristine/)
+c9f4d43de88ab971044d5b33f33715c3ec9b34ebcc354d65f7e44523eaec71ef  R14Run6_23_0.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_23_1.lean [run] (pristine sha256 e3a4c9e45e665c6d162cff6aebfdd37586c3d720e88df51b6767159fb618e29e, in int-tools/ns14-pristine/)
+8852056af4d8518bd8531b2b9c34b4f4d0e682478c73e45f316a364097de42b1  R14Run6_23_1.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_23_2.lean [run] (pristine sha256 9adaa9c927d5e95ade01e5a519faa8f0d8702e8125b0168b53537e7b43bcbce9, in int-tools/ns14-pristine/)
+66c240cf50b2e6a7c1cd7d785f7cb523d52cf0139096614acb7814c72a426d4e  R14Run6_23_2.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_23_3.lean [run] (pristine sha256 be26ac6b2c273c65805917f4a1dec20506b80545b3d0602e5c1fe740cf013d1f, in int-tools/ns14-pristine/)
+0456b4728518ba584f615c9c35d9231a183365f5f65de003006486eb5941c568  R14Run6_23_3.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_23_4.lean [run] (pristine sha256 49229766ac892edfd44399f92b11bf04f42d8280339b1f2fcc4ac056b8c7d5de, in int-tools/ns14-pristine/)
+31a8e35ce80e6cfd2dae24f3d84d50a001a0977a1097118a5b923395997417d5  R14Run6_23_4.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_23_5.lean [run] (pristine sha256 6cd4760bd1636752f2f4fcf14fd234335bd595f7614fb02741f82f16ce242e1d, in int-tools/ns14-pristine/)
+7a4b32b0898bfe732ed0e48a4112bbfcae4e3791cde04c6a1255b083fc446020  R14Run6_23_5.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_23_6.lean [run] (pristine sha256 24b688b87fe96c0ccd00074c804968ff7566daed2610f9db4ca8a7bc3c836d1c, in int-tools/ns14-pristine/)
+8fe00be06f7a9191638e9cdbb3a821efdf93419f6d18f1c393f249d6281cc203  R14Run6_23_6.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_23_7.lean [run] (pristine sha256 92723ac35ef36c5ded780c8e2084a83125e88467a03a25308bc49d89afcd7f19, in int-tools/ns14-pristine/)
+c50bc40d06b4ccbb120364cd15112344cf38b4540e540307a44746c2d5a234bc  R14Run6_23_7.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_24_0.lean [run] (pristine sha256 657ffca6ff9aedd510f4aa72c07a9ed69f3cc1146e3423368dec664394a438b8, in int-tools/ns14-pristine/)
+85318692cd7cd94af85b47369f6d99faa5e10eadc417a2088aeaaf18caed0057  R14Run6_24_0.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_24_1.lean [run] (pristine sha256 2c2e8080a0d1ef3f0276bb68e6ce6987864fed8fee5970ce167d97e39ec52c6d, in int-tools/ns14-pristine/)
+bf02c810ece96cc179028cde672e7dc49d55fc9762348d704866a69351ff3302  R14Run6_24_1.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_24_2.lean [run] (pristine sha256 8cfeacb1209312398175692f312ef873576c7238125d7281e3b17852dacbc5bc, in int-tools/ns14-pristine/)
+751813961b808aa08cab858b3d119f0b9063cc2db99dcf2765849058640d30a6  R14Run6_24_2.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_24_3.lean [run] (pristine sha256 a6821a91ce5901971b04e439515b8f1e88e9e26e9927932540ee71bbef57dd10, in int-tools/ns14-pristine/)
+910b355d82461c6f11ec07e6bda57cf06d7a25b64fe94dd3dd2ec22dd819e815  R14Run6_24_3.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_24_4.lean [run] (pristine sha256 754eec00dd504de5cba19e940f1012b29f482887bb834fdf93867e325185b55d, in int-tools/ns14-pristine/)
+bd570e5f9488abe733954a2ada959ca27f472f8b8ef5e36862fa76831801bbe4  R14Run6_24_4.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_24_5.lean [run] (pristine sha256 4249c9ae02f912e75b1d939ec90a2195ebf49e1986e217b31cf4f1901579ead7, in int-tools/ns14-pristine/)
+2000ce8b398a9416a3ebf64b96370a5d71d0db3e667530a6c89450976ea7ac0c  R14Run6_24_5.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_24_6.lean [run] (pristine sha256 f4aa7dfa27a16e05a0381cabdc3f4634dcdc0141bdb68f11972de1e8eee17a7c, in int-tools/ns14-pristine/)
+fbca7e95786a459d8131b658aa4a2d8282ff67089c386a7f580f16b3fe6faa40  R14Run6_24_6.lean
+# <- int-tools/ns14.py from r14-work/src/R14Run6_24_7.lean [run] (pristine sha256 ac4de3cbb264887da4c9480f118edd0805288ece0d2de19262adcb4e0fe2e0ee, in int-tools/ns14-pristine/)
+15b810db0e7363e4027f94552fd6e7542f30aff964caea8bc3707b873c552938  R14Run6_24_7.lean
 # <- r14-work/src/R14S0Eq.lean [other]
 8bd14fef41bf2a896f6fd9d61ed7a5cb0adf4fc0791a02554007d3e8086f1069  R14S0Eq.lean
 # <- r14-work/src/R14S2Ends.lean [other]

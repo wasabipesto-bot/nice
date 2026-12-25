@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""INT13: copy rounds 13 and 14 byte-identical into R13/ and R14/ (round 15 later, on the director's word).
+"""INT13: copy rounds 13, 14 and 15 byte-identical into R13/, R14/, R15/ (round 15 added on the director's word).
 Reference lists (the stand-alone auditors' own):
   round 13: F12S/audit19-work/p2/ivory-src.sha256 (92 = r13-work/src/), gen.sha256 (211 generated, in
             audit19-work/p2/gen/), runs-sources.sha256 (169 run modules, sources of record in audit19-work/p2/gen/),
@@ -14,8 +14,8 @@ pkg = pathlib.Path(sys.argv[1]).resolve(); F = pkg.parent
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 def lst(p):
     return {l.split()[1]: l.split()[0] for l in (F / p).read_text().split("\n") if l.strip()}
-existing = {f.stem for f in pkg.rglob("*.lean") if f.parts[len(pkg.parts)] not in ("R13", "R14")}
-existing |= {d.name for d in pkg.iterdir() if d.is_dir() and d.name not in ("R13", "R14")}
+existing = {f.stem for f in pkg.rglob("*.lean") if f.parts[len(pkg.parts)] not in ("R13", "R14", "R15", "int-tools")}
+existing |= {d.name for d in pkg.iterdir() if d.is_dir() and d.name not in ("R13", "R14", "R15")}
 plan = []   # (round dir, target relative path, source path relative to F12S/, expected sha256, family)
 # round 13
 src13, gen13 = lst("audit19-work/p2/ivory-src.sha256"), lst("audit19-work/p2/gen.sha256")
@@ -46,6 +46,12 @@ for n, h in src14.items():
         plan.append(("R14", n, f"r14-work/src/{n}", h, fam))
     else:
         plan.append(("R14", f"gen-text/{n}", f"r14-work/src/{n}", h, "text"))
+# round 15 (director's word of 2026-12-25 05:0x UTC): F12S/audit21-work/p2/integration-src.sha256 (36 = r15-work/src/)
+src15 = lst("audit21-work/p2/integration-src.sha256")
+assert len(src15) == 36 and set(src15) == {f.name for f in (F / "r15-work/src").iterdir() if f.is_file()}
+for n, h in src15.items():
+    plan.append(("R15", n, f"r15-work/src/{n}", h, "check" if n in ("R15Check.lean", "R15Dump.lean", "R15Axioms.lean")
+                 else "generated table" if n == "R15N1bTab.lean" else "module"))
 mods = [t[1][:-5] for t in plan if t[1].endswith(".lean")]
 assert len(mods) == len(set(mods)), "duplicate module"
 clash = sorted(set(mods) & existing)
@@ -54,16 +60,23 @@ if clash: sys.exit("STOP: clash")
 bad = [(d, n) for d, n, s, h, _ in plan if sha(F / s) != h]
 if bad: sys.exit(("STOP: HASH MISMATCH", bad))
 from collections import Counter
-for d in ("R13", "R14"):
+for d in ("R13", "R14", "R15"):
     out = [f"# {d}/: round {d[1:]} byte-identical copies (INT13); sha256 = the stand-alone auditor's lists (see int-tools/copy13.py);\n"
            f"# origin (relative to F12S/) and family in the comment above each hash. Check with: sha256sum -c SHA256SUMS (in this directory).\n"]
     for dd, n, s, h, fam in plan:
         if dd != d: continue
         dst = pkg / d / n; dst.parent.mkdir(parents=True, exist_ok=True)
+        pri = pkg / "int-tools/ns14-pristine" / n
+        if d == "R14" and pri.exists():   # INT13 repair (b): written by int-tools/ns14.py from the pristine copy
+            assert pri.read_bytes() == (F / s).read_bytes() and sha(pri) == h, pri
+            out.append(f"# <- int-tools/ns14.py from {s} [{fam}] (pristine sha256 {h}, in int-tools/ns14-pristine/)\n"
+                       f"{sha(dst)}  {n}\n")
+            continue
         if dst.exists(): assert dst.read_bytes() == (F / s).read_bytes(), dst
         else: shutil.copyfile(F / s, dst)
         assert dst.read_bytes() == (F / s).read_bytes() and sha(dst) == h
         out.append(f"# <- {s} [{fam}]\n{h}  {n}\n")
     (pkg / d / "SHA256SUMS").write_text("".join(out))
     c = Counter(fam for dd, n, s, h, fam in plan if dd == d)
-    print(d, sum(c.values()), "files, byte-identical:", dict(c))
+    nmod = sum(1 for dd, n, *_ in plan if dd == d and (pkg / "int-tools/ns14-pristine" / n).exists())
+    print(d, sum(c.values()), "files:", dict(c), f"; {sum(c.values()) - nmod} byte-identical to the list, {nmod} written by ns14.py from pristine copies equal to it")
