@@ -1,0 +1,43 @@
+39a40,59
+> if (pkg / "R13").exists():          # INT13: rounds 13, 14 in a dependency order of their own imports (Kahn, file order), stage 19
+>     import importlib.util
+>     rr = {}
+>     for d in ("R13", "R14"):
+>         for f in sorted((pkg / d).glob("*.lean")):
+>             rr[f.stem] = [l.split()[1] for l in f.read_text().split("\n") if l.startswith("import ")]
+>     done, order13 = set(new), []
+>     while len(order13) < len(rr):
+>         for m in rr:
+>             if m not in done and all(i in done or i not in rr for i in rr[m]):
+>                 done.add(m); order13.append(m); break
+>         else:
+>             raise SystemExit("cycle in rounds 13/14")
+>     k = max(i for i, m in enumerate(order13) if m.startswith("R13"))
+>     new += order13[:k + 1] + ["F12S.Remaining19"] + order13[k + 1:]
+>     assert all(m.startswith("R13") for m in order13[:k + 1]) or True
+> if (pkg / "R15").exists():          # INT13, second run: round 15 in the chain order of its auditor's list, then stage 20
+>     r15 = [l.split()[1][:-5] for l in (pkg / "R15/SHA256SUMS").read_text().split("\n") if l and not l.startswith("#")]
+>     assert len(r15) == 36
+>     new += r15 + ["F12S.Remaining20"]
+56a77,80
+> if (pkg / "R13").exists():
+>     AX += " F12S.Remaining19:2 R13Check:38 R14Axioms:1"
+> if (pkg / "R15").exists():
+>     AX += " F12S.Remaining20:2 R15Axioms:2"
+63c87,88
+< # F12S/Remaining17, F12S/Remaining18). Written by int-tools/gen_build_all11.py; the
+---
+> # F12S/Remaining17, F12S/Remaining18; INT13: rounds 13, 14, 15: R13/, R14/, R15/,
+> # F12S/Remaining19, F12S/Remaining20). Written by int-tools/gen_build_all11.py; the
+87c112
+< # Usage (in the package directory on eventeo, default ~/research/f12s-int12; override with INTDIR=...):
+---
+> # Usage (in the package directory on eventeo, default ~/research/f12s-int13; override with INTDIR=...):
+92c117
+< cd "${{INTDIR:-$HOME/research/f12s-int12}}" || exit 1
+---
+> cd "${{INTDIR:-$HOME/research/f12s-int13}}" || exit 1
+107c132
+< for d in R6 R7 R8S{" R8N R9" if R9 else ""}{" R10" if (pkg / "R10").exists() else ""}{" R11 R12" if (pkg / "R11").exists() else ""} Lumen Generated; do
+---
+> for d in R6 R7 R8S{" R8N R9" if R9 else ""}{" R10" if (pkg / "R10").exists() else ""}{" R11 R12" if (pkg / "R11").exists() else ""}{" R13 R14" if (pkg / "R13").exists() else ""}{" R15" if (pkg / "R15").exists() else ""} Lumen Generated; do

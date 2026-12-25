@@ -116,12 +116,72 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.10 Conjecture 4: the size bound (M) at e = 0 is proved at every base (every (W\*) rectangle has |X||Y| < 2|Y| + 93.4·b^s), which settles (VH) of C4.8; at e = 1 the one-class bound at prime-power bases with s ≥ 2 holds without the condition (RUN) (ours; written; one author, one referee with its own programs, and one independent audit of the whole chain of the e = 0 theorem from the definitions; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 10:22–10:34 UTC, referee 10:35–10:50 UTC, auditor 10:51–11:19 UTC; `W3/C4-M7.md`, files `W3/c4m7/`; referee `W3/C4-M7-REFEREE.md`, files `W3/c4m7-ref/`; audit `W3/C4-M7-AUDIT.md`, files `W3/c4m7-aud/`)
+
+- **Limits first.** Conjecture 4 is open in both directions; (M) is a bound on rectangles, and nothing here says anything
+  about conjecture 4 or about (Q). At e = 1 only rectangles with X in ONE residue class modulo b are covered: exponent
+  s + 1/3 at prime powers with s ≥ 2 (Theorem C2′), exponent s + 1/2 at any base (Corollary E1) and at s = 1; rectangles
+  meeting several classes need (CL), a statement without a proof. (RUN) is neither proved nor needed any more (the author's
+  argument bounds the number of runs only by about r/h, and the referee did not check that bound; the data show at most two).
+  The constant 93.4 is not sharp: the largest value of (|X||Y| − 2|Y|)/b^s in the enumerations is below 1, and the largest
+  |X||Y| with |X| ≥ 3 is 1.80·b^s. Written, not formally verified. The reports of this line were written and read quickly
+  (the measured times are in the heading: the author about 12 minutes, the referee about 15); the audit of the whole chain
+  (about 28 minutes) is the check on that.
+- **The statements** (`W3/C4-M7.md` §2–§3), each with the referee's verdict. **Lemma A** (a small triple with gaps d₁, d₂ has
+  d₁d₂ < r², r = √(2V/(3h)); proved). **Lemma B** ("the nearer of two points u < w of a run on one arm is within V/(3h(w − u))
+  of the vertex": the director's lead in exact form; proved, its two side remarks right but unused). **Lemma C** (the vertex of
+  a run lies on −cg/2 + (g²/(6hd))ℤ; one Z(c) has at most 3 distinct run vertices; proved). **Lemma D** (the points of all runs
+  with one vertex number at most 6r + 4; proved, every constant rechecked). **Theorem RP**: "the runs of Z(c) contain at most
+  18r + 12 points in all; hence kub(c) ≤ 17 + (12hg)^(1/3) + 18·√(2V/(3h)) for every shape and every c" (proved for every shape
+  with V ≤ g/2: every e = 0 shape and every e = 1 class shape). **Corollary E0** (e = 0, every base): max_c kub ≤ 46.7·D, and
+  with Proposition R (b) of `W3/C4-M3.md` **every (W\*) rectangle at e = 0 has |X||Y| < 2|Y| + 93.4·b^s** (pinned or virtual,
+  any base; proved). **Corollary E1** (e = 1, any base, X in one class): |X||Y| < 2|Y| + 2(17 + 4.17b^(1/3) + 25.5b^(1/2))·b^s
+  (proved). **Theorem C2′** (e = 1, b = p^a, s ≥ 2, X in one class; unconditional): |X||Y| < 2|Y| + (34 + 88.2·b^(1/3))·b^s
+  (proved). The referee: Lemma Z of `W3/C4-M4.md` and Proposition RN of `W3/C4-M6.md` hold word for word at e = 0 for every
+  shape (only V ≤ g/2 is used; the auditor: the record should name RN's hypothesis "V ≤ g/2", not "e = 1 class shapes"). One
+  [J] of the report is wrong (the referee: the symmetry z ↦ g − z of f modulo g² holds at c = g − 1 for every g, odd included;
+  nothing proved depends on it). **(CL)**, as the author states it: "There is an absolute K such that every (W\*) rectangle at
+  e = 1 has Σᵢ |Xᵢ| ≤ K·max(maxᵢ |Xᵢ|, b^(s+1/3)/|Y|)"; the referee: well-formed; "|X|, |Y| ≥ 2" to be added; the known
+  rectangles need K ≤ 0.89 (pinned b = 24: 0.886).
+- **The audit of the chain** (`W3/C4-M7-AUDIT.md`; a reader with no part in the line, its verdicts written before it read the
+  referee's reports, which the director checked in the session's log): **verdict PROVED, no new repair.** The theorem rests on
+  Lemma 0, the divided-difference identity, Lemma LY, Corollary LY0 (repaired "≤"), Lemma AF, the e = 0 clause of Lemma AB and
+  Proposition LT of `W3/C4-M.md`; Lemma K and Theorem NB1 in its true clause only (g ≥ P) of `W3/C4-M2.md`; Proposition R of
+  `W3/C4-M3.md`; Lemma Z and the count of big triples of `W3/C4-M4.md`; two parts of Proposition RN of `W3/C4-M6.md`; Lemmas A–D,
+  Theorem RP and Corollary E0 of `W3/C4-M7.md`. The only case split is g < P against g ≥ P; "hard" and "very hard" play no
+  role. The three repairs (LY0, NB1, the remark of Proposition R) are load-bearing and in place. Its sentence for the record:
+  "For every base b ≥ 2 and s ≥ 1, at e = 0 (pinned or virtual parameters), every rectangle of valid prefixes and suffixes on
+  which, for each suffix, the cube window is the same for all prefixes ((W\*), with or without a carry) has |X|·|Y| < 2|Y| +
+  93.4·b^s; this is the statement (M) at e = 0, now for every base (one author, one referee, one independent audit; not in
+  Lean)." It must not state: that conjecture 4 or (Q) is proved or refuted; anything at e = 1 beyond the one-class bounds;
+  that the constant 93.4 is sharp; that it is formally verified. The auditor also found a smaller counterexample to NB1's
+  original clause for g < P: b = 5, s = 3 (B = 125), prefixes 38, 44, 67, Y(triple) = {0, 82, 83, 84}.
+- **[computed], the author's:** 28 sets (e = 1: the referee's three s = 1 cases, s = 2, 3, 8 sets and composite bases; e = 0:
+  nine sets), every (shape, c), 0 failures; **the tested constants (23, 18, 52.7) are those of a draft, looser than the proved
+  17, 12, 46.7** (the author's slip 1); the mutant "at most one vertex" fails exactly at the referee's three cases.
+- **[computed], the referee's** (`rp.c`, the PROVED constants, exact integers): 65 sets, 8.7·10⁸ (shape, c) pairs, e = 0 and
+  e = 1, composite bases up to 30030: 0 failures; at most 2 distinct run vertices anywhere, 2 only in the five known pairs at
+  s = 1; largest ratios to the bounds 0.60 (RP) and at most 0.034 (E0, E1, C2′); the mutants of Lemmas A–D fail as they must,
+  none for the RP kub bound in reach (the bound is far from tight). Rectangles at e = 0 and composite b, 13 sets: largest
+  (|X||Y| − 2|Y|)/b^s 0.986 (b = 210, s = 1); not reached: (2310, 1), (6, 4), (10, 3), (12, 3), (30, 2), (42, 2).
+- **[computed], the auditor's** (`aud.c`, from the definitions): every closed (W\*) rectangle with |X| ≥ 3 by brute force from
+  the windows at 40 sets, composite bases and the pinned e = 0 bases 17 to 21 included: 0 failures, largest (|X||Y| − 2|Y|)/b^s
+  0.964, largest |X||Y|/b^s with |X| ≥ 3 and |Y| ≥ 2 1.80 (b = 5, s = 1); every triple at 21 sets; the lemmas on every (shape, c)
+  at 20 e = 0 sets (at most 1 vertex at e = 0); it finished (6, 4), (10, 3), (30, 2), which the referee did not.
+- **What is open, exactly:** at e = 1: (CL); composite bases (one class: only exponent s + 1/2); s = 1. Not open any more:
+  (VH) (settled); (RUN) (not needed; still unproved).
+- **Who checked what; slips.** The referee read `W3/C4-M7.md` whole and `W3/C4-M3.md` in part (Proposition R and Theorem MP)
+  in this job; the auditor read all seven reports whole (the director checked both against the logs). Slips: the author's tests
+  used a draft's constants; the referee looked at its runs six times within five minutes and recorded the PIDs of `timeout`
+  rather than of its programs; the auditor polled its jobs, recorded `nice` PIDs rather than the programs', and ran three
+  processes at once on the M4 for a few seconds.
+
 ## C4.9 Conjecture 4 at e = 1: a lemma on four prefixes (L4) and what it forces on residue classes; inside one residue class modulo b the chain of C4.8 carries over; at prime-power bases and s ≥ 2 the one-class size bound with exponent s + 1/3 is proved ONLY conditionally on an open statement (RUN); no rectangle beats b^(s+1/3) in the exhaustive ranges (ours; written; two reports by one author, each refereed once with the referee's own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 04:36–04:50 UTC and, with the repairs, 05:03–05:17 UTC; referee 04:51–05:02 and 05:19–05:26 UTC; `W3/C4-M5.md` (with seven dated notes), files `W3/c4m5/`, referee `W3/C4-M5-REFEREE.md`, files `W3/c4m5-ref/`; `W3/C4-M6.md`, files `W3/c4m6/`, referee `W3/C4-M6-REFEREE.md`, files `W3/c4m6-ref/`)
 
 - **Limits first.** Conjecture 4 is open in both directions; nothing here bears directly on it. **No size bound with exponent
   s + 1/3 is proved at e = 1.** Proved unconditionally for a rectangle with X in one residue class modulo b at a prime-power
   base: only the exponent s + 1 (Theorem KPc and its Corollary, as repaired). The conditional Theorem C2 needs (RUN), which is
-  open; the referee found that "at most one run" is false at s = 1 (two runs at b = 1024, 2048, 8192) and no case with more
+  open [2026-12-25: C2 holds without the condition as Theorem C2′, see C4.10; (RUN) itself is not proved]; the referee found that "at most one run" is false at s = 1 (two runs at b = 1024, 2048, 8192) and no case with more
   than two runs; at s ≥ 2 and at composite bases its exact counts show at most one. Rectangles meeting several classes: nothing
   proved (the statement (CL) is stated only as a goal). Composite bases at e = 1: not covered. (VH) of C4.8 (e = 0, composite
   bases) is untouched. One author, one referee, no Lean.
@@ -150,7 +210,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   **Theorem C2 (conditional on (RUN), in full):** "Let b = p^a, e = 1, s ≥ 2, and suppose (RUN) holds with R₀. Then every (W\*)
   rectangle X × Y with X in one residue class mod b satisfies |X||Y| < 2|Y| + 2C″·b^s with C″ = 5 + 2R₀ + (4.17 + 4.43R₀)·b^(1/3)";
   the referee: "C2 is proved conditionally on (RUN) with some absolute R₀, and C2 holds at s ≥ 2 for every R₀; the record must
-  not write R₀ = 1". At s = 1 the same argument gives only the exponent s + 1/2, which the theorem does not claim.
+  not write R₀ = 1" [2026-12-25: C2 holds without the condition as Theorem C2′, see C4.10; (RUN) itself is not proved]. At s = 1 the same argument gives only the exponent s + 1/2, which the theorem does not claim.
 - **The open statement (RUN)** (as the sixth report states it): "There is an absolute R₀ such that, at every prime-power base b
   and e = 1, for every class shape with g ≥ P and every c, Z(c) contains at most R₀ maximal runs of small consecutive
   z-triples." The referee's data: R(c) ≤ 2 in every set computed; R(c) = 2 only at s = 1, at b = 1024 (h = 219, c = 511: runs
@@ -164,7 +224,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   from s = 3. (5) The sixth report's [C] that the only run is the cluster ("R(c) ≤ 1") is false at s = 1 (the three cases
   above). (6) The sixth report counts "six notes" in the fifth; there are seven. (7) The b = 24 rectangle has no carry (above).
   The director's lead (Lemma LY on two triples) is the progression case of L4, and Lemma TT its general form.
-- **What is open, exactly:** (RUN); (CL), the combination of classes; composite bases at e = 1; and, from C4.8, (VH) at e = 0.
+- **What is open, exactly:** (RUN) [2026-12-25: C2 holds without the condition as Theorem C2′, see C4.10; (RUN) itself is not proved]; (CL), the combination of classes; composite bases at e = 1; and, from C4.8, (VH) at e = 0. [2026-12-25: (VH) is settled, see C4.10.]
 - **Who checked what; slips.** One referee for both reports, its own programs, none of the author's code; the director compared
   each referee report's "read whole" with the session's log: they agree (`W3/C4-M5.md` and `W3/C4-M6.md` each read whole; of
   `W3/C4-M5.md` in the second job the notes whole and the rest through a filtered copy, as the report says). Not covered by the
@@ -178,7 +238,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 - **Limits first.** Conjecture 4 is open in both directions; the statement (Q) is untouched; nothing here bears directly on
   conjecture 4. Everything proved here is at e = 0. At composite bases the statement (VH) is open (the author's and the
-  referee's [J]: plausible; exact counts to b = 2310 show no growth with the number of primes). At e = 1 nothing is covered: the
+  referee's [J]: plausible; exact counts to b = 2310 show no growth with the number of primes) [2026-12-25: (VH) is settled, see C4.10]. At e = 1 nothing is covered: the
   author's diagnosis is that the block argument fails at its first step (Theorem S0 (a)), and the referee notes that the same
   counting gives only b^(s+e) there [2026-12-25: current state at e = 1, see C4.9]. One author, one referee, no Lean. What the line is for (C4.5 to C4.7): a rectangle beating
   b^(s+e/3) would reopen the sampling route towards a conditional refutation; at e = 0 and prime-power bases that door is now
@@ -222,7 +282,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   j ≥ 0, |S| < 2P′V); **Theorem Z1**: if g² ≤ (3/2)·h·P·b^s, then kub(c) < 5 + (12hg)^(1/3) ≤ 9.17·D; **Corollary Z1′** (the
   referee's sentence): "for every base, every (W\*) rectangle in which no three consecutive prefixes with both gaps below
   |Y|/9.2 form a very hard triple satisfies |X||Y| < 2|Y| + 18.4·b^s" (very hard: g ≥ P and g² > P·b^s·max(gcd(3h, g²), 1.5h)).
-  **The open statement (VH)**, in the referee's quantified form: "there is an absolute C₀ such that for every e = 0 parameter set
+  **The open statement (VH)** [2026-12-25: (VH) is settled, see C4.10], in the referee's quantified form: "there is an absolute C₀ such that for every e = 0 parameter set
   (b, s) and every shape (h, α, β) with gcd(α, β) = 1, P = α + β, g = gcd(3h²αβP, b^s) ≥ P and g² > P·b^s·max(gcd(3h, g²), 1.5h),
   max over c ∈ [0, g) of #{z ∈ [0, g) : |3hz(z + cg) mod± g²| < g²/(P·b^s)} ≤ C₀·h·max(α, β); it would give (M) at e = 0 for every
   base with constant 2 + 2·max(C₀, 9.2). It is needed only at composite bases (Theorem KP covers prime powers)."

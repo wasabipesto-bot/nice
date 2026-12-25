@@ -1,0 +1,65 @@
+rect b=2 s=5 B=32 nodes=12 max|X||Y|=16 (16x1) ratio=0.5000 max(|X|-2)|Y|=14 (16x1) ratio=0.4375 | |Y|>=2: max|X||Y|=9 (3x3) ratio=0.2812 | fails=0 mutant0.5_fails=0
+rect b=2 s=6 B=64 nodes=46 max|X||Y|=32 (32x1) ratio=0.5000 max(|X|-2)|Y|=30 (32x1) ratio=0.4688 | |Y|>=2: max|X||Y|=16 (8x2) ratio=0.2500 | fails=0 mutant0.5_fails=0
+rect b=2 s=7 B=128 nodes=184 max|X||Y|=64 (64x1) ratio=0.5000 max(|X|-2)|Y|=62 (64x1) ratio=0.4844 | |Y|>=2: max|X||Y|=32 (16x2) ratio=0.2500 | fails=0 mutant0.5_fails=0
+rect b=2 s=8 B=256 nodes=800 max|X||Y|=128 (128x1) ratio=0.5000 max(|X|-2)|Y|=126 (128x1) ratio=0.4922 | |Y|>=2: max|X||Y|=64 (32x2) ratio=0.2500 | fails=0 mutant0.5_fails=0
+rect b=2 s=9 B=512 nodes=3381 max|X||Y|=256 (256x1) ratio=0.5000 max(|X|-2)|Y|=254 (256x1) ratio=0.4961 | |Y|>=2: max|X||Y|=128 (64x2) ratio=0.2500 | fails=0 mutant0.5_fails=0
+rect b=2 s=10 B=1024 nodes=14052 max|X||Y|=512 (512x1) ratio=0.5000 max(|X|-2)|Y|=510 (512x1) ratio=0.4980 | |Y|>=2: max|X||Y|=256 (128x2) ratio=0.2500 | fails=0 mutant0.5_fails=0
+rect b=3 s=3 B=27 nodes=16 max|X||Y|=18 (18x1) ratio=0.6667 max(|X|-2)|Y|=16 (18x1) ratio=0.5926 | |Y|>=2: max|X||Y|=18 (6x3) ratio=0.6667 | fails=0 mutant0.5_fails=1
+rect b=3 s=4 B=81 nodes=118 max|X||Y|=54 (54x1) ratio=0.6667 max(|X|-2)|Y|=52 (54x1) ratio=0.6420 | |Y|>=2: max|X||Y|=54 (18x3) ratio=0.6667 | fails=0 mutant0.5_fails=4
+rect b=3 s=5 B=243 nodes=1395 max|X||Y|=162 (162x1) ratio=0.6667 max(|X|-2)|Y|=160 (162x1) ratio=0.6584 | |Y|>=2: max|X||Y|=162 (54x3) ratio=0.6667 | fails=0 mutant0.5_fails=4
+rect b=4 s=3 B=64 nodes=148 max|X||Y|=48 (48x1) ratio=0.7500 max(|X|-2)|Y|=46 (48x1) ratio=0.7188 | |Y|>=2: max|X||Y|=24 (12x2) ratio=0.3750 | fails=0 mutant0.5_fails=1
+rect b=4 s=4 B=256 nodes=2294 max|X||Y|=192 (192x1) ratio=0.7500 max(|X|-2)|Y|=190 (192x1) ratio=0.7422 | |Y|>=2: max|X||Y|=96 (48x2) ratio=0.3750 | fails=0 mutant0.5_fails=1
+rect b=5 s=2 B=25 nodes=27 max|X||Y|=20 (20x1) ratio=0.8000 max(|X|-2)|Y|=18 (20x1) ratio=0.7200 | |Y|>=2: max|X||Y|=9 (3x3) ratio=0.3600 | fails=0 mutant0.5_fails=1
+rect b=5 s=3 B=125 nodes=673 max|X||Y|=100 (100x1) ratio=0.8000 max(|X|-2)|Y|=98 (100x1) ratio=0.7840 | |Y|>=2: max|X||Y|=20 (4x5) ratio=0.1600 | fails=0 mutant0.5_fails=1
+rect b=6 s=2 B=36 nodes=30 max|X||Y|=30 (30x1) ratio=0.8333 max(|X|-2)|Y|=28 (30x1) ratio=0.7778 | |Y|>=2: max|X||Y|=30 (10x3) ratio=0.8333 | fails=0 mutant0.5_fails=4
+rect b=6 s=3 B=216 nodes=1647 max|X||Y|=180 (180x1) ratio=0.8333 max(|X|-2)|Y|=178 (180x1) ratio=0.8241 | |Y|>=2: max|X||Y|=180 (60x3) ratio=0.8333 | fails=0 mutant0.5_fails=4
+rect b=7 s=1 B=7 nodes=3 max|X||Y|=8 (4x2) ratio=1.1429 max(|X|-2)|Y|=4 (6x1) ratio=0.5714 | |Y|>=2: max|X||Y|=8 (4x2) ratio=1.1429 | fails=0 mutant0.5_fails=2
+rect b=7 s=2 B=49 nodes=112 max|X||Y|=42 (42x1) ratio=0.8571 max(|X|-2)|Y|=40 (42x1) ratio=0.8163 | |Y|>=2: max|X||Y|=14 (7x2) ratio=0.2857 | fails=0 mutant0.5_fails=1
+rect b=7 s=3 B=343 nodes=6233 max|X||Y|=294 (294x1) ratio=0.8571 max(|X|-2)|Y|=292 (294x1) ratio=0.8513 | |Y|>=2: max|X||Y|=48 (6x8) ratio=0.1399 | fails=0 mutant0.5_fails=1
+rect b=8 s=1 B=8 nodes=3 max|X||Y|=7 (7x1) ratio=0.8750 max(|X|-2)|Y|=5 (7x1) ratio=0.6250 | |Y|>=2: max|X||Y|=6 (3x2) ratio=0.7500 | fails=0 mutant0.5_fails=1
+rect b=8 s=2 B=64 nodes=217 max|X||Y|=56 (56x1) ratio=0.8750 max(|X|-2)|Y|=54 (56x1) ratio=0.8438 | |Y|>=2: max|X||Y|=28 (14x2) ratio=0.4375 | fails=0 mutant0.5_fails=1
+rect b=8 s=3 B=512 nodes=14140 max|X||Y|=448 (448x1) ratio=0.8750 max(|X|-2)|Y|=446 (448x1) ratio=0.8711 | |Y|>=2: max|X||Y|=224 (112x2) ratio=0.4375 | fails=0 mutant0.5_fails=1
+rect b=9 s=1 B=9 nodes=5 max|X||Y|=9 (3x3) ratio=1.0000 max(|X|-2)|Y|=6 (8x1) ratio=0.6667 | |Y|>=2: max|X||Y|=9 (3x3) ratio=1.0000 | fails=0 mutant0.5_fails=1
+rect b=9 s=2 B=81 nodes=273 max|X||Y|=72 (72x1) ratio=0.8889 max(|X|-2)|Y|=70 (72x1) ratio=0.8642 | |Y|>=2: max|X||Y|=72 (24x3) ratio=0.8889 | fails=0 mutant0.5_fails=4
+rect b=10 s=1 B=10 nodes=6 max|X||Y|=9 (9x1) ratio=0.9000 max(|X|-2)|Y|=7 (9x1) ratio=0.7000 | |Y|>=2: max|X||Y|=6 (3x2) ratio=0.6000 | fails=0 mutant0.5_fails=1
+rect b=10 s=2 B=100 nodes=521 max|X||Y|=90 (90x1) ratio=0.9000 max(|X|-2)|Y|=88 (90x1) ratio=0.8800 | |Y|>=2: max|X||Y|=46 (23x2) ratio=0.4600 | fails=0 mutant0.5_fails=1
+rect b=11 s=1 B=11 nodes=9 max|X||Y|=10 (10x1) ratio=0.9091 max(|X|-2)|Y|=8 (10x1) ratio=0.7273 | |Y|>=2: max|X||Y|=9 (3x3) ratio=0.8182 | fails=0 mutant0.5_fails=1
+rect b=11 s=2 B=121 nodes=847 max|X||Y|=110 (110x1) ratio=0.9091 max(|X|-2)|Y|=108 (110x1) ratio=0.8926 | |Y|>=2: max|X||Y|=20 (10x2) ratio=0.1653 | fails=0 mutant0.5_fails=1
+rect b=12 s=1 B=12 nodes=7 max|X||Y|=12 (4x3) ratio=1.0000 max(|X|-2)|Y|=9 (11x1) ratio=0.7500 | |Y|>=2: max|X||Y|=12 (4x3) ratio=1.0000 | fails=0 mutant0.5_fails=3
+rect b=12 s=2 B=144 nodes=1063 max|X||Y|=132 (132x1) ratio=0.9167 max(|X|-2)|Y|=130 (132x1) ratio=0.9028 | |Y|>=2: max|X||Y|=132 (44x3) ratio=0.9167 | fails=0 mutant0.5_fails=4
+rect b=14 s=2 B=196 nodes=2303 max|X||Y|=182 (182x1) ratio=0.9286 max(|X|-2)|Y|=180 (182x1) ratio=0.9184 | |Y|>=2: max|X||Y|=92 (46x2) ratio=0.4694 | fails=0 mutant0.5_fails=1
+rect b=15 s=2 B=225 nodes=2725 max|X||Y|=210 (210x1) ratio=0.9333 max(|X|-2)|Y|=208 (210x1) ratio=0.9244 | |Y|>=2: max|X||Y|=210 (70x3) ratio=0.9333 | fails=0 mutant0.5_fails=4
+rect b=17 s=2 B=289 nodes=5493 max|X||Y|=272 (272x1) ratio=0.9412 max(|X|-2)|Y|=270 (272x1) ratio=0.9343 | |Y|>=2: max|X||Y|=18 (6x3) ratio=0.0623 | fails=0 mutant0.5_fails=1
+rect b=18 s=2 B=324 nodes=5417 max|X||Y|=306 (306x1) ratio=0.9444 max(|X|-2)|Y|=304 (306x1) ratio=0.9383 | |Y|>=2: max|X||Y|=306 (102x3) ratio=0.9444 | fails=0 mutant0.5_fails=4
+rect b=19 s=2 B=361 nodes=8707 max|X||Y|=342 (342x1) ratio=0.9474 max(|X|-2)|Y|=340 (342x1) ratio=0.9418 | |Y|>=2: max|X||Y|=34 (17x2) ratio=0.0942 | fails=0 mutant0.5_fails=1
+rect b=20 s=2 B=400 nodes=9400 max|X||Y|=380 (380x1) ratio=0.9500 max(|X|-2)|Y|=378 (380x1) ratio=0.9450 | |Y|>=2: max|X||Y|=190 (95x2) ratio=0.4750 | fails=0 mutant0.5_fails=1
+rect b=21 s=2 B=441 nodes=12097 max|X||Y|=420 (420x1) ratio=0.9524 max(|X|-2)|Y|=418 (420x1) ratio=0.9478 | |Y|>=2: max|X||Y|=420 (140x3) ratio=0.9524 | fails=0 mutant0.5_fails=4
+rect b=30 s=1 B=30 nodes=35 max|X||Y|=30 (10x3) ratio=1.0000 max(|X|-2)|Y|=27 (29x1) ratio=0.9000 | |Y|>=2: max|X||Y|=30 (10x3) ratio=1.0000 | fails=0 mutant0.5_fails=4
+rect b=30 s=2 B=900 nodes=50217 max|X||Y|=870 (870x1) ratio=0.9667 max(|X|-2)|Y|=868 (870x1) ratio=0.9644 | |Y|>=2: max|X||Y|=870 (290x3) ratio=0.9667 | fails=0 mutant0.5_fails=4
+rect b=6 s=4 B=1296 nodes=70907 max|X||Y|=1080 (1080x1) ratio=0.8333 max(|X|-2)|Y|=1078 (1080x1) ratio=0.8318 | |Y|>=2: max|X||Y|=1080 (360x3) ratio=0.8333 | fails=0 mutant0.5_fails=4
+rect b=10 s=3 B=1000 nodes=57894 max|X||Y|=900 (900x1) ratio=0.9000 max(|X|-2)|Y|=898 (900x1) ratio=0.8980 | |Y|>=2: max|X||Y|=450 (225x2) ratio=0.4500 | fails=0 mutant0.5_fails=1
+tri b=2 s=6 B=64 triples=4960 with|Y|>=2=268 gP=224 carrytriples=7 maxY=3 max|Y|/D=1.0000 max kub(c(x1))/D=0.5000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=7
+tri b=2 s=8 B=256 triples=341376 with|Y|>=2=20753 gP=19840 carrytriples=235 maxY=7 max|Y|/D=1.0000 max kub(c(x1))/D=0.5000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=143
+tri b=2 s=10 B=1024 triples=22238720 with|Y|>=2=1383504 gP=892808 carrytriples=4151 maxY=11 max|Y|/D=0.6667 max kub(c(x1))/D=0.5000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=2112
+tri b=3 s=4 B=81 triples=24804 with|Y|>=2=2546 gP=2448 carrytriples=126 maxY=5 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=72
+tri b=3 s=6 B=729 triples=19013940 with|Y|>=2=2105308 gP=1397082 carrytriples=9154 maxY=11 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=4342
+tri b=4 s=4 B=256 triples=1161280 with|Y|>=2=72384 gP=63536 carrytriples=637 maxY=8 max|Y|/D=1.0000 max kub(c(x1))/D=0.5000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=394
+tri b=4 s=5 B=1024 triples=75202816 with|Y|>=2=4707172 gP=2606656 carrytriples=10419 maxY=16 max|Y|/D=0.6667 max kub(c(x1))/D=0.5000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=5398
+tri b=5 s=3 B=125 triples=161700 with|Y|>=2=1275 gP=254 carrytriples=162 maxY=6 max|Y|/D=1.0000 max kub(c(x1))/D=0.2400 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=84
+tri b=6 s=2 B=36 triples=4060 with|Y|>=2=600 gP=600 carrytriples=64 maxY=6 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=64
+tri b=6 s=3 B=216 triples=955860 with|Y|>=2=156542 gP=150743 carrytriples=4652 maxY=12 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=3205
+tri b=6 s=4 B=1296 triples=209369160 with|Y|>=2=34804180 gP=25082560 carrytriples=133280 maxY=36 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=76990
+tri b=7 s=3 B=343 triples=4192244 with|Y|>=2=13393 gP=2847 carrytriples=2141 maxY=10 max|Y|/D=2.0000 max kub(c(x1))/D=0.2041 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=904
+tri b=8 s=3 B=512 triples=14885696 with|Y|>=2=934858 gP=625528 carrytriples=4014 maxY=9 max|Y|/D=0.5000 max kub(c(x1))/D=0.5000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=2106
+tri b=9 s=3 B=729 triples=45139896 with|Y|>=2=5014713 gP=2931342 carrytriples=14600 maxY=27 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=6487
+tri b=10 s=2 B=100 triples=117480 with|Y|>=2=7374 gP=4449 carrytriples=89 maxY=5 max|Y|/D=1.0000 max kub(c(x1))/D=0.5000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=55
+tri b=10 s=3 B=1000 triples=121095300 with|Y|>=2=7768550 gP=2100164 carrytriples=25240 maxY=20 max|Y|/D=0.5000 max kub(c(x1))/D=0.5000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=9973
+tri b=12 s=2 B=144 triples=374660 with|Y|>=2=61552 gP=52381 carrytriples=2619 maxY=12 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=1857
+tri b=14 s=2 B=196 triples=988260 with|Y|>=2=63900 gP=23705 carrytriples=1811 maxY=7 max|Y|/D=1.0000 max kub(c(x1))/D=0.5000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=628
+tri b=15 s=2 B=225 triples=1521520 with|Y|>=2=170658 gP=91297 carrytriples=2102 maxY=15 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=1008
+tri b=17 s=2 B=289 triples=3317040 with|Y|>=2=11273 gP=680 carrytriples=680 maxY=4 max|Y|/D=1.0000 max kub(c(x1))/D=0.2353 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=321
+tri b=18 s=2 B=324 triples=4728720 with|Y|>=2=779876 gP=652490 carrytriples=6344 maxY=18 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=4249
+tri b=19 s=2 B=361 triples=6608580 with|Y|>=2=19356 gP=2466 carrytriples=2466 maxY=4 max|Y|/D=1.0000 max kub(c(x1))/D=0.2105 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=1057
+tri b=20 s=2 B=400 triples=9073260 with|Y|>=2=583256 gP=354145 carrytriples=5598 maxY=10 max|Y|/D=1.0000 max kub(c(x1))/D=0.5000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=2706
+tri b=21 s=2 B=441 triples=12259940 with|Y|>=2=1369229 gP=446328 carrytriples=7444 maxY=21 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=3229
+tri b=30 s=2 B=900 triples=109372340 with|Y|>=2=18348185 gP=8842166 carrytriples=73808 maxY=36 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=44885

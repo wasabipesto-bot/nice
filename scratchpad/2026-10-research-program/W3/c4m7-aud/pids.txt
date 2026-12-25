@@ -1,0 +1,163 @@
+49041 fg-brute 2 2
+49044 fg-rect 2 2
+49046 fg-brute 2 3
+49048 fg-rect 2 3
+49050 fg-brute 2 4
+49052 fg-rect 2 4
+49054 fg-brute 3 1
+49056 fg-rect 3 1
+49058 fg-brute 3 2
+49060 fg-rect 3 2
+49062 fg-brute 4 2
+49064 fg-rect 4 2
+49066 fg-brute 5 1
+49068 fg-rect 5 1
+49070 fg-brute 6 1
+49072 fg-rect 6 1
+49074 fg-brute 7 1
+49076 fg-rect 7 1
+49078 fg-brute 10 1
+49080 fg-rect 10 1
+49082 fg-brute 12 1
+49084 fg-rect 12 1
+49086 fg-brute 13 1
+49088 fg-rect 13 1
+49090 fg-brute 14 1
+49092 fg-rect 14 1
+49094 fg-brute 15 1
+49096 fg-rect 15 1
+49098 fg-brute 16 1
+49040 fg-rect 16 1
+49128 fg-rect 6 2
+49132 fg-rect 6 3
+49136 fg-tri 6 3
+49140 fg-run 2 10 10 0
+49144 fg-gen 4 60
+runAB driver 49200
+jobA driver 49200
+jobA child 49204 rect 2 5
+jobA child 49206 rect 2 6
+jobA child 49208 rect 2 7
+jobA child 49210 rect 2 8
+jobA child 49212 rect 2 9
+jobA child 49214 rect 2 10
+jobA child 49216 rect 3 3
+jobA child 49218 rect 3 4
+jobA child 49220 rect 3 5
+jobA child 49222 rect 4 3
+jobA child 49224 rect 4 4
+jobA child 49226 rect 5 2
+jobA child 49228 rect 5 3
+jobA child 49230 rect 6 2
+jobA child 49232 rect 6 3
+jobA child 49234 rect 7 1
+jobA child 49236 rect 7 2
+jobA child 49238 rect 7 3
+jobA child 49240 rect 8 1
+jobA child 49242 rect 8 2
+jobA child 49244 rect 8 3
+jobA child 49246 rect 9 1
+jobA child 49248 rect 9 2
+jobA child 49250 rect 10 1
+jobA child 49252 rect 10 2
+jobA child 49254 rect 11 1
+jobA child 49256 rect 11 2
+jobA child 49258 rect 12 1
+jobA child 49260 rect 12 2
+jobA child 49262 rect 14 2
+jobA child 49264 rect 15 2
+jobA child 49266 rect 17 2
+jobA child 49268 rect 18 2
+jobA child 49270 rect 19 2
+jobA child 49272 rect 20 2
+jobA child 49274 rect 21 2
+jobA child 49276 rect 30 1
+jobA child 49278 rect 30 2
+jobA child 49280 rect 6 4
+jobA child 49283 rect 10 3
+jobA child 49285 tri 2 6
+jobA child 49287 tri 2 8
+jobA child 49289 tri 2 10
+jobA child 49293 tri 3 4
+jobA child 49295 tri 3 6
+jobA child 49297 tri 4 4
+jobA child 49299 tri 4 5
+jobA child 49303 tri 5 3
+jobA child 49305 tri 6 2
+jobA child 49307 tri 6 3
+jobA child 49309 tri 6 4
+jobA child 49416 tri 7 3
+jobA child 49418 tri 8 3
+jobA child 49422 tri 9 3
+jobA child 49426 tri 10 2
+jobA child 49428 tri 10 3
+jobA child 49431 tri 12 2
+jobA child 49433 tri 14 2
+jobA child 49435 tri 15 2
+jobA child 49437 tri 17 2
+jobA child 49439 tri 18 2
+jobA child 49442 tri 19 2
+jobA child 49444 tri 20 2
+jobA child 49446 tri 21 2
+jobA child 49448 tri 30 2
+jobA child 49490 tri 12 3
+read-by-ps 11:07 UTC: aud child of 49490 is 49491 (tri 12 3)
+jobA child 49829 tri 42 2
+stopped 49490 (tri 12 3) at 11:07:30 UTC by kill -TERM, to start job B sooner
+stopped 49829 (tri 42 2) at 11:07:35 UTC by kill -TERM, too large for its 300 s limit
+jobB driver 49200
+jobB child 49849 run 2 8 10 0
+jobB child 49851 run 2 10 10 0
+jobB child 49854 run 2 12 10 0
+jobB child 49910 run 3 6 10 0
+jobB child 49912 run 3 8 10 0
+stopped driver 49200 and child 49912 (run 3 8) at 11:08:51 UTC: job B list too heavy, replaced by job B2
+jobB2 driver 50051
+jobB2 child 50053 run 4 5 10 0
+jobB2 child 50055 run 5 4 10 0
+jobB2 child 50057 run 7 3 10 0
+jobB2 child 50059 run 8 3 10 0
+jobB2 child 50061 run 9 3 10 0
+jobB2 child 50063 run 6 3 20 0
+jobB2 child 50065 run 6 4 20 0
+jobB2 child 50095 run 10 3 20 0
+jobB2 child 50110 run 12 3 20 0
+jobB2 child 50203 run 30 2 20 0
+jobB2 child 50218 run 42 2 20 0
+jobB2 child 50290 run 210 1 40 0
+jobB2 child 50292 run 2 11 10 0
+jobB2 child 50307 run 3 7 10 0
+jobB2 child 50347 run 8 4 10 0
+jobB2 child 50456 run 60 2 20 0
+jobB2 child 50949 gen 8 120
+jobB2 child 50951 gen2 256 36 86
+jobB2 child 50953 gen2 360 51 120
+jobB2 child 50955 gen2 512 73 171
+jobB2 child 50957 gen2 720 102 240
+jobB2 child 50959 gen2 1024 146 342
+jobB2 child 50964 run 256 1 2 1
+jobB2 child 50966 run 64 2 4 1
+jobB2 child 51211 run 1024 1 2 1
+jobB2 child 51227 run 2048 1 2 1
+jobC driver 50051
+jobC child 51291 tri 2 4
+jobC child 51293 tri 3 2
+jobC child 51295 tri 2 5
+jobC child 51297 tri 6 2
+jobC child 51299 tri 2 6
+jobC child 51301 tri 4 3
+jobC child 51303 tri 3 4
+jobC child 51305 tri 9 2
+jobC child 51307 tri 10 2
+jobC child 51309 tri 11 2
+jobC child 51311 tri 2 7
+jobC child 51313 tri 5 3
+jobC child 51315 tri 12 2
+jobC child 51317 tri 13 2
+jobC child 51319 tri 14 2
+jobC child 51321 tri 15 2
+jobC child 51323 tri 16 2
+jobC child 51326 tri 2 8
+jobC child 51328 tri 4 4
+jobC child 51330 tri 3 5
+jobC child 51332 tri 7 3

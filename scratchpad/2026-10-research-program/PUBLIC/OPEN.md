@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-25 05:28 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-25 11:21 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -460,11 +460,12 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     translated congruence and both sides at least 2 obeys the size bound (C4.6, C4.7), and at e = 0 every rectangle on which
     the window is a function of the suffix alone obeys it at every prime-power base (C4.8, Theorem MP). (M): for every b ≥ 7
     and an absolute C, ν(Y)·|Y| ≤ C·b^(s+e/3) for every set Y of suffixes with |Y| ≥ 2 whose maximising class contains a carry,
-    ν(Y) being the largest number of valid x sharing one window tuple on Y. Open: (M) at e = 1 (C4.9: inside one residue class
-    modulo b at prime-power bases it reduces, for s ≥ 2, to the run statement (RUN); rectangles meeting several classes and
-    composite bases are untouched), and at e = 0 at composite bases, where it follows from (VH): an absolute C₀ with max over c of #{z ∈ [0, g) : |3hz(z + cg) mod± g²| < g²/(P·b^s)}
-    ≤ C₀·h·max(α, β) for every "very hard" shape (g = gcd(3h²αβP, b^s) ≥ P, g² > P·b^s·max(gcd(3h, g²), 1.5h)). The carry-resolution statement (K) of the prefix side is not yet a precise statement.
-    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`.)
+    ν(Y) being the largest number of valid x sharing one window tuple on Y. At e = 0, (M) holds at every base (C4.10: |X||Y| < 2|Y| + 93.4·b^s for every
+    such rectangle; written, refereed once, the chain audited once). Open: (M) at e = 1, where only rectangles with X in one
+    residue class modulo b are bounded (C4.9, C4.10: exponent s + 1/3 at prime-power bases with s ≥ 2, s + 1/2 otherwise); the
+    missing statement is (CL): an absolute K with Σᵢ |Xᵢ| ≤ K·max(maxᵢ |Xᵢ|, b^(s+1/3)/|Y|) for every such rectangle with
+    |X|, |Y| ≥ 2 at e = 1, Xᵢ the parts of X in the residue classes modulo b. The carry-resolution statement (K) of the prefix side is not yet a precise statement.
+    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`.)
 - **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for
   admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on
   b = 2ᵏ: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at

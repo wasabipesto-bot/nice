@@ -116,8 +116,8 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   zero-window option do not help: the sum is fixed by Proposition T and e ≤ 1, so they only move the loss between the sides.
   The bound holds for every rectangle with the translated cube congruence and both sides at least 2, also outside every
   separated family (C4.6, C4.7; constant below 18.72); for rectangles containing a carry it is proved at e = 0 at every
-  prime-power base (C4.8) and open otherwise (no such rectangle near the bound in an exact search at small parameters).
-  `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4, `W3/C4-QW.md` §4, `W3/C4-M3.md` §2.
+  base (C4.8, C4.10) and at e = 1 only for one residue class (C4.9, C4.10); open otherwise (no such rectangle near the bound
+  in an exact search at small parameters). `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4, `W3/C4-QW.md` §4, `W3/C4-M7.md` §3.
 - [P/C] **Counting through kub at e = 1 (C4.9).** Inside one residue class the carry-free part contributes no power of b
   (LTc, sharper form), so a power of b can enter the one-class bound only through kub; and a count through kub cannot do
   better than about b^((3−s)/4)/√p per triple at b = p^a (a proved lower bound), so at s = 1 it gives only the exponent

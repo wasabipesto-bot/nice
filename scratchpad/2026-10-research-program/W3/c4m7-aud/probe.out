@@ -1,0 +1,10 @@
+rect b=6 s=2 B=36 nodes=30 max|X||Y|=30 (30x1) ratio=0.8333 max(|X|-2)|Y|=28 (30x1) ratio=0.7778 fails=0 mutant0.5_fails=4
+real 0.00
+rect b=6 s=3 B=216 nodes=1647 max|X||Y|=180 (180x1) ratio=0.8333 max(|X|-2)|Y|=178 (180x1) ratio=0.8241 fails=0 mutant0.5_fails=4
+real 0.00
+tri b=6 s=3 B=216 triples=955860 with|Y|>=2=156542 gP=150743 carrytriples=4652 maxY=12 max|Y|/D=1.0000 max kub(c(x1))/D=1.0000 | fails LY0=0 PropRa=0 G0=0 collinear=0 nu=0 |Y|<=kub=0 E0=0 | mutant V/2 fails=3205
+real 0.23
+run b=2 s=10 e1=0 Pmax=10 shapes=1623 cases=191904 maxk=11 maxvertices=1 maxruns=1 max pts/vertex/(r+1)=1.275 min RP slack=19.534 max kub/D=1.0000 | fails Z=0 A=0 RN=0 B=0 Ca=0 C(<=3)=0 delta<r=0 Da=0 D(6r+4)=0 RPpts=0 RP=0 E0=0 big=0 Z1span=0 iso=0 | mutants: >1 vertex=0 >2 vertices=0 pts<=2r+1 fails=0 kub<=5+cbrt fails=0 kub<=D/2 fails=2
+real 0.72
+gen H=4 G=60 cases=36580 maxk=7 maxvertices=1 maxruns=1 max pts/vertex/(r+1)=1.381 min RP slack=23.253 max kub/D=0.0000 | fails Z=0 A=0 RN=0 B=0 Ca=0 C(<=3)=0 delta<r=0 Da=0 D(6r+4)=0 RPpts=0 RP=0 E0=0 big=0 Z1span=0 iso=0 | mutants: >1 vertex=0 >2 vertices=0 pts<=2r+1 fails=0 kub<=5+cbrt fails=0 kub<=D/2 fails=0
+real 0.01

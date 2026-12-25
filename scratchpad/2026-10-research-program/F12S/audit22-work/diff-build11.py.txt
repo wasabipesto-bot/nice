@@ -1,0 +1,49 @@
+29c29,32
+< LEAN = os.environ.get("B11_LEAN", "lean")   # test hook only (a stub for a dry run of the scheduler); unset in a build
+---
+> LEAN = os.environ.get("B11_LEAN", "lean")
+> NB = int(os.environ.get("B11_LANESB", "1"))       # INT13: number of lane-B workers (default 1, as INT11/INT12)
+> BMEM = os.environ.get("B11_BMEM", "3000M")        # INT13: MemoryMax of each lane-B scope (default 3000M)
+> assert 1 <= NB <= 2, "at most two lane-B workers (with lane A, at most three Lean processes)"   # test hook only (a stub for a dry run of the scheduler); unset in a build
+37c40
+<     + sorted(pkg.glob("R8S/*.lean")) + sorted(pkg.glob("R8N/*.lean")) + sorted(pkg.glob("R9/*.lean")) + sorted(pkg.glob("R10/*.lean")) + sorted(pkg.glob("R11/*.lean")) + sorted(pkg.glob("R12/*.lean"))
+---
+>     + sorted(pkg.glob("R8S/*.lean")) + sorted(pkg.glob("R8N/*.lean")) + sorted(pkg.glob("R9/*.lean")) + sorted(pkg.glob("R10/*.lean")) + sorted(pkg.glob("R11/*.lean")) + sorted(pkg.glob("R12/*.lean")) + sorted(pkg.glob("R13/*.lean")) + sorted(pkg.glob("R14/*.lean")) + sorted(pkg.glob("R15/*.lean"))
+41c44
+<     flat = r.parts[0] in ("Lumen", "probe-tools", "Generated", "R6", "R7", "R8S", "R8N", "R9", "R10", "R11", "R12") or len(r.parts) == 1
+---
+>     flat = r.parts[0] in ("Lumen", "probe-tools", "Generated", "R6", "R7", "R8S", "R8N", "R9", "R10", "R11", "R12", "R13", "R14", "R15") or len(r.parts) == 1
+60c63,64
+< print(f"build11.py start {now():%Y-%m-%dT%H:%M:%SZ} pid {os.getpid()} in {pkg}; compiler {LEAN}; modules {len(MODS)}: "
+---
+> print(f"build11.py start {now():%Y-%m-%dT%H:%M:%SZ} pid {os.getpid()} in {pkg}; compiler {LEAN}; lane-B workers {NB} "
+>       f"(MemoryMax={BMEM}); modules {len(MODS)}: "
+100c104
+<         cmd = ["systemd-run", "--user", "--scope", "--quiet", "-p", "MemoryMax=3000M", "-p", "MemorySwapMax=0"] + cmd
+---
+>         cmd = ["systemd-run", "--user", "--scope", "--quiet", "-p", f"MemoryMax={BMEM}", "-p", "MemorySwapMax=0"] + cmd
+131c135
+< def lane_b():
+---
+> def lane_b(name="B"):
+141c145
+<         compile1(m, "B")
+---
+>         compile1(m, name)
+163c167
+<                 while "B" in running:
+---
+>                 while any(k.startswith("B") for k in running):
+227c231,232
+<     ta = threading.Thread(target=lane_a); tb = threading.Thread(target=lane_b)
+---
+>     ta = threading.Thread(target=lane_a)
+>     tbs = [threading.Thread(target=lane_b, args=("B" if k == 0 else f"B{k + 1}",)) for k in range(NB)]
+229,231c234,236
+<     ta.start(); tb.start(); tm.start()
+<     while ta.is_alive() or tb.is_alive():
+<         ta.join(1); tb.join(1)
+---
+>     ta.start(); [tb.start() for tb in tbs]; tm.start()
+>     while ta.is_alive() or any(tb.is_alive() for tb in tbs):
+>         ta.join(1); [tb.join(1) for tb in tbs]

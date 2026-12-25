@@ -1,0 +1,52 @@
+19a20,23
+> import F12S.Remaining19
+> import F12S.Remaining20
+> import R13S4Loops
+> import R13Fin
+35,38c39,42
+< /-! Axioms of the twenty forms of the main theorem (`conj12_of_inputs`, `conj12_of_remaining`,
+< `conj12_of_remaining2` … `conj12_of_remaining18`, with `conj12_of_remaining12_M3`), of every discharged or proved
+< statement, of the maps between `Remaining7` … `Remaining18`, of the seven theorems of rounds 6 to 12 that replace the
+< fields `c12_69`, `c12_63i`, `c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39` (`F12S.R6.c12_69_M3`,
+---
+> /-! Axioms of the twenty-two forms of the main theorem (`conj12_of_inputs`, `conj12_of_remaining`,
+> `conj12_of_remaining2` … `conj12_of_remaining20`, with `conj12_of_remaining12_M3`), of every discharged or proved
+> statement, of the maps between `Remaining7` … `Remaining20`, of the nine theorems of rounds 6 to 15 that replace the
+> fields `c12_69`, `c12_63i`, `c12_55s`, `c12_62`, `c12_32`, `c12_34`, `c12_39`, `c12_40`, `c12_41` (`F12S.R6.c12_69_M3`,
+40c44,45
+< `F12S.R12.c12_39_R12`) and of the
+---
+> `F12S.R12.c12_39_R12`, `F12S.R13.c12_40_R13`, `F12S.R14.c12_41_R15` from the halves `F12S.R14.c12_41a_R14` and
+> `F12S.R14.c12_41b_R15`) and of the
+45c50
+< `[propext]`), or "does not depend on any axioms" (counted separately). `build-all.sh` counts the lines (167). -/
+---
+> `[propext]`), or "does not depend on any axioms" (counted separately). `build-all.sh` counts the lines (181). -/
+264a270,296
+> 
+> -- rounds 13, 14, 15 (INT13): `Remaining19`, `Remaining20`; the fields `c12_40`, `c12_41` have exactly the types
+> -- `Field40`, `Field41`
+> example (R : F12S.Remaining11) : F12S.R13.Field40 := R.c12_40
+> example (R : F12S.Remaining11) : F12S.Remaining11 := { R with c12_40 := F12S.R13.c12_40_R13 }
+> example (R : F12S.Remaining11) : F12S.R14.Field41 := R.c12_41
+> example (R : F12S.Remaining11) : F12S.Remaining11 := { R with c12_41 := F12S.R14.c12_41_R15 }
+> #check @F12S.conj12_of_remaining19
+> #check @F12S.conj12_of_remaining20
+> #check @F12S.R13.c12_40_R13
+> #check @F12S.R14.c12_41a_R14
+> #check @F12S.R14.c12_41b_R15
+> #check @F12S.R14.c12_41_R15
+> #print axioms F12S.conj12_of_remaining19
+> #print axioms F12S.conj12_of_remaining20
+> #print axioms F12S.remaining18_of_remaining19
+> #print axioms F12S.remaining19_of_remaining18
+> #print axioms F12S.remaining19_of_remaining20
+> #print axioms F12S.remaining20_of_remaining19
+> #print axioms F12S.R13.c12_40_R13
+> #print axioms F12S.R13.chkT_sound
+> #print axioms F12S.R13.chkU_sound
+> #print axioms F12S.R13.fin13
+> #print axioms F12S.R14.c12_41a_R14
+> #print axioms F12S.R15.c12_41b_legs
+> #print axioms F12S.R14.c12_41b_R15
+> #print axioms F12S.R14.c12_41_R15

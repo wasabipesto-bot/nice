@@ -1,0 +1,30 @@
+brute b=2 s=2 B=4 max|X||Y|(|X|>=3)=-1 max(|X|-2)|Y|=-1
+rect b=2 s=2 B=4 nodes=0 max|X||Y|=-1 (0x0) ratio=-0.2500 max(|X|-2)|Y|=-1 (0x0) ratio=-0.2500 fails=0 mutant0.5_fails=0
+brute b=2 s=3 B=8 max|X||Y|(|X|>=3)=4 max(|X|-2)|Y|=2
+rect b=2 s=3 B=8 nodes=1 max|X||Y|=4 (4x1) ratio=0.5000 max(|X|-2)|Y|=2 (4x1) ratio=0.2500 fails=0 mutant0.5_fails=0
+brute b=2 s=4 B=16 max|X||Y|(|X|>=3)=8 max(|X|-2)|Y|=6
+rect b=2 s=4 B=16 nodes=2 max|X||Y|=8 (8x1) ratio=0.5000 max(|X|-2)|Y|=6 (8x1) ratio=0.3750 fails=0 mutant0.5_fails=0
+brute b=3 s=1 B=3 max|X||Y|(|X|>=3)=-1 max(|X|-2)|Y|=-1
+rect b=3 s=1 B=3 nodes=0 max|X||Y|=-1 (0x0) ratio=-0.3333 max(|X|-2)|Y|=-1 (0x0) ratio=-0.3333 fails=0 mutant0.5_fails=0
+brute b=3 s=2 B=9 max|X||Y|(|X|>=3)=6 max(|X|-2)|Y|=4
+rect b=3 s=2 B=9 nodes=1 max|X||Y|=6 (6x1) ratio=0.6667 max(|X|-2)|Y|=4 (6x1) ratio=0.4444 fails=0 mutant0.5_fails=0
+brute b=4 s=2 B=16 max|X||Y|(|X|>=3)=12 max(|X|-2)|Y|=10
+rect b=4 s=2 B=16 nodes=9 max|X||Y|=12 (12x1) ratio=0.7500 max(|X|-2)|Y|=10 (12x1) ratio=0.6250 fails=0 mutant0.5_fails=1
+brute b=5 s=1 B=5 max|X||Y|(|X|>=3)=9 max(|X|-2)|Y|=3
+rect b=5 s=1 B=5 nodes=2 max|X||Y|=9 (3x3) ratio=1.8000 max(|X|-2)|Y|=3 (3x3) ratio=0.6000 fails=0 mutant0.5_fails=1
+brute b=6 s=1 B=6 max|X||Y|(|X|>=3)=5 max(|X|-2)|Y|=3
+rect b=6 s=1 B=6 nodes=1 max|X||Y|=5 (5x1) ratio=0.8333 max(|X|-2)|Y|=3 (5x1) ratio=0.5000 fails=0 mutant0.5_fails=1
+brute b=7 s=1 B=7 max|X||Y|(|X|>=3)=8 max(|X|-2)|Y|=4
+rect b=7 s=1 B=7 nodes=3 max|X||Y|=8 (4x2) ratio=1.1429 max(|X|-2)|Y|=4 (6x1) ratio=0.5714 fails=0 mutant0.5_fails=2
+brute b=10 s=1 B=10 max|X||Y|(|X|>=3)=9 max(|X|-2)|Y|=7
+rect b=10 s=1 B=10 nodes=6 max|X||Y|=9 (9x1) ratio=0.9000 max(|X|-2)|Y|=7 (9x1) ratio=0.7000 fails=0 mutant0.5_fails=1
+brute b=12 s=1 B=12 max|X||Y|(|X|>=3)=12 max(|X|-2)|Y|=9
+rect b=12 s=1 B=12 nodes=7 max|X||Y|=12 (4x3) ratio=1.0000 max(|X|-2)|Y|=9 (11x1) ratio=0.7500 fails=0 mutant0.5_fails=3
+brute b=13 s=1 B=13 max|X||Y|(|X|>=3)=12 max(|X|-2)|Y|=10
+rect b=13 s=1 B=13 nodes=9 max|X||Y|=12 (12x1) ratio=0.9231 max(|X|-2)|Y|=10 (12x1) ratio=0.7692 fails=0 mutant0.5_fails=1
+brute b=14 s=1 B=14 max|X||Y|(|X|>=3)=13 max(|X|-2)|Y|=11
+rect b=14 s=1 B=14 nodes=14 max|X||Y|=13 (13x1) ratio=0.9286 max(|X|-2)|Y|=11 (13x1) ratio=0.7857 fails=0 mutant0.5_fails=1
+brute b=15 s=1 B=15 max|X||Y|(|X|>=3)=15 max(|X|-2)|Y|=12
+rect b=15 s=1 B=15 nodes=5 max|X||Y|=15 (5x3) ratio=1.0000 max(|X|-2)|Y|=12 (14x1) ratio=0.8000 fails=0 mutant0.5_fails=3
+brute b=16 s=1 B=16 max|X||Y|(|X|>=3)=15 max(|X|-2)|Y|=13
+rect b=16 s=1 B=16 nodes=13 max|X||Y|=15 (15x1) ratio=0.9375 max(|X|-2)|Y|=13 (15x1) ratio=0.8125 fails=0 mutant0.5_fails=1
