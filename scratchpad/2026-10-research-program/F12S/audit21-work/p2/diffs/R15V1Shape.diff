@@ -1,0 +1,223 @@
+--- r12-work/src/R12V1Shape.lean	2026-12-24 10:29:23.486178639 +0000
++++ r15-work/src/R15V1Shape.lean	2026-12-25 00:53:58.313407542 +0000
+@@ -1,56 +1,42 @@
+-import R12Defs
++import R12V1Shape
++import R15Defs
+ 
+ /-!
+-# Round 12, leg L22 (V1 `cube_shape`), builder 4
++# Round 15, leg V1 (`R15V1Shape`): TD §7.1, first paragraph: the shapes
+ 
+-ND §5, first paragraph: for `|t| = q` in a row prime to three, `y³ ≡ ε (mod m/q)`, hence `y ≡ ε (mod m/(3q))`
+-(cubing is injective on odd residues modulo `2^j`; modulo `9`, `y³ ≡ ±1` forces `y ≡ ±1 (mod 3)`), so
+-`x = αm + e` with `e = ±1` (`d = 1`) or `±2` (`d = 8`), `α = h|e|/(3q)`; `h` is odd when `q > 1` because
+-`3H = h(y² + εy + 1)` and `H` is prime to `q`.
++PROVED leg of round 15 (`F12S/DESIGN-ROUND15.md` Part 3; the statement is frozen and untouched). The proof is
++round 12's `cube_shape` (model module `R12V1Shape`; its `v1_mod2` is used as it is) with `α = h|e|/q`, no
++factor three, 16 shapes: `v1b_mod3` (modulo 3) and `v1b_core` (the shape) are the model's `v1_mod3`, `v1_core`.
++Written proof: `contrib/lumen/three-dyadic/PROOF.md` (TD). Part of a Lean check of the assembly of a written
++proof from named hypotheses, not a Lean proof of conjecture 12.
+ -/
+ 
+-namespace F12S.R12
++namespace F12S.R15
+ 
+-open Real Finset F12S Lumen.Address F12S.R10
++open Real Finset F12S Lumen.Address F12S.R10 F12S.R12 F12S.R13 F12S.R14
+ 
+-/-- modulo `9`: `9 ∣ y³ − ε` gives `3 ∣ y − ε` -/
+-theorem v1_mod3 {y ε : ℤ} (hε : ε = 1 ∨ ε = -1) (h9 : (9 : ℤ) ∣ y ^ 3 - ε) : (3 : ℤ) ∣ y - ε := by
+-  obtain ⟨k, hk⟩ := h9
+-  have hy : y = 9 * (y / 9) + y % 9 := by have := Int.emod_add_ediv_mul y 9; linarith
+-  have h0 := Int.emod_nonneg y (show (9 : ℤ) ≠ 0 by norm_num)
+-  have h1 := Int.emod_lt_of_pos y (show (0 : ℤ) < 9 by norm_num)
+-  obtain ⟨r, hr⟩ : ∃ r, r = y % 9 := ⟨_, rfl⟩
+-  obtain ⟨a, ha⟩ : ∃ a, a = y / 9 := ⟨_, rfl⟩
++/-- modulo `3`: `3 ∣ y³ − ε` gives `3 ∣ y − ε` -/
++theorem v1b_mod3 {y ε : ℤ} (hε : ε = 1 ∨ ε = -1) (h3 : (3 : ℤ) ∣ y ^ 3 - ε) : (3 : ℤ) ∣ y - ε := by
++  obtain ⟨k, hk⟩ := h3
++  have hy : y = 3 * (y / 3) + y % 3 := by have := Int.emod_add_ediv_mul y 3; linarith
++  have h0 := Int.emod_nonneg y (show (3 : ℤ) ≠ 0 by norm_num)
++  have h1 := Int.emod_lt_of_pos y (show (0 : ℤ) < 3 by norm_num)
++  obtain ⟨r, hr⟩ : ∃ r, r = y % 3 := ⟨_, rfl⟩
++  obtain ⟨a, ha⟩ : ∃ a, a = y / 3 := ⟨_, rfl⟩
+   rw [← hr, ← ha] at hy
+   rw [← hr] at h0 h1
+-  have hr9 : (9 : ℤ) ∣ r ^ 3 - ε := ⟨k - (81 * a ^ 3 + 27 * a ^ 2 * r + 3 * a * r ^ 2), by
+-    linear_combination hk - (y ^ 2 + y * (9 * a + r) + (9 * a + r) ^ 2) * hy⟩
++  have hr3 : (3 : ℤ) ∣ r ^ 3 - ε := ⟨k - (9 * a ^ 3 + 9 * a ^ 2 * r + 3 * a * r ^ 2), by
++    linear_combination hk - (y ^ 2 + y * (3 * a + r) + (3 * a + r) ^ 2) * hy⟩
+   rcases hε with rfl | rfl <;> interval_cases r <;> omega
+ 
+-/-- modulo `2^j`: `2^j ∣ y³ − ε` with `y` odd gives `2^j ∣ y − ε` -/
+-theorem v1_mod2 {y ε : ℤ} {j : ℕ} (hε : ε = 1 ∨ ε = -1) (hy : Odd y) (h : (2 : ℤ) ^ j ∣ y ^ 3 - ε) :
+-    (2 : ℤ) ^ j ∣ y - ε := by
+-  have hf : y ^ 3 - ε = (y - ε) * (y ^ 2 + ε * y + 1) := by
+-    rcases hε with rfl | rfl <;> ring
+-  have hodd : Odd (y ^ 2 + ε * y + 1) := by
+-    rcases hε with rfl | rfl
+-    · simpa using (hy.pow.add_odd hy).add_one
+-    · have : Odd (-y) := hy.neg
+-      simpa [neg_mul, one_mul, ← sub_eq_add_neg] using (hy.pow.add_odd this).add_one
+-  have hc : IsCoprime (2 : ℤ) (y ^ 2 + ε * y + 1) := by
+-    rw [Prime.coprime_iff_not_dvd Int.prime_two]
+-    rw [← even_iff_two_dvd]
+-    exact Int.not_even_iff_odd.mpr hodd
+-  rw [hf] at h
+-  exact (hc.pow_left).dvd_of_dvd_mul_right h
+-
+-/-- the shape, from `y³ = 9uH + ε`, `qu = 2^i` and `x = s·y` (`s = |e|`) -/
+-theorem v1_core {i q u y x s : ℕ} {a : ℕ} {ε H : ℤ} (hi : 58 ≤ i) (hqa : q = 2 ^ a) (ha5 : a ≤ 5)
+-    (hqu : q * u = 2 ^ i) (hs : (s = 1 ∧ (q = 1 ∨ q = 4)) ∨ (s = 2 ∧ (q = 4 ∨ q = 8 ∨ q = 16 ∨ q = 32)))
+-    (hy : Odd y) (hxy : x = s * y) (hx1 : 1 ≤ x) (hxm : x < 9 * 2 ^ i) (hε : ε = 1 ∨ ε = -1)
+-    (hcub : (y : ℤ) ^ 3 = 9 * u * H + ε) (hco : Int.gcd H q = 1) :
+-    ∃ (h : ℕ) (e : ℤ), Shape39 q h e ∧
+-      3 * (q : ℤ) * (x : ℤ) = (h : ℤ) * |e| * ((9 * 2 ^ i : ℕ) : ℤ) + 3 * (q : ℤ) * e := by
++/-- the shape, from `y³ = 3uH + ε`, `qu = 2^i` and `x = s·y` (`s = |e|`); round 12's `v1_core` without the
++factor three -/
++theorem v1b_core {i q u y x s : ℕ} {a : ℕ} {ε H : ℤ} (hi : 58 ≤ i) (hqa : q = 2 ^ a) (ha4 : a ≤ 4)
++    (hqu : q * u = 2 ^ i) (hs : (s = 1 ∧ q = 1) ∨ (s = 2 ∧ (q = 4 ∨ q = 8 ∨ q = 16)))
++    (hy : Odd y) (hxy : x = s * y) (hx1 : 1 ≤ x) (hxm : x < 3 * 2 ^ i) (hε : ε = 1 ∨ ε = -1)
++    (hcub : (y : ℤ) ^ 3 = 3 * u * H + ε) (hco : Int.gcd H q = 1) :
++    ∃ (h : ℕ) (e : ℤ), Shape41 q h e ∧
++      (q : ℤ) * (x : ℤ) = (h : ℤ) * |e| * ((3 * 2 ^ i : ℕ) : ℤ) + (q : ℤ) * e := by
+   have hu : u = 2 ^ (i - a) := by
+     have h1 : 2 ^ i = 2 ^ a * 2 ^ (i - a) := by rw [← pow_add]; congr 1; omega
+     rw [hqa, h1] at hqu
+@@ -60,9 +46,9 @@
+   -- `y ≡ ε (mod 3u)`
+   have h2 : (2 : ℤ) ^ (i - a) ∣ (y : ℤ) - ε := by
+     apply v1_mod2 hε (by exact_mod_cast hy.natCast)
+-    refine ⟨9 * H, ?_⟩
++    refine ⟨3 * H, ?_⟩
+     rw [hcub, hu]; push_cast; ring
+-  have h3 : (3 : ℤ) ∣ (y : ℤ) - ε := v1_mod3 hε ⟨u * H, by rw [hcub]; ring⟩
++  have h3 : (3 : ℤ) ∣ (y : ℤ) - ε := v1b_mod3 hε ⟨u * H, by rw [hcub]; ring⟩
+   have h6 : 3 * (u : ℤ) ∣ (y : ℤ) - ε := by
+     have hc : IsCoprime (3 : ℤ) ((2 : ℤ) ^ (i - a)) := by
+       apply IsCoprime.pow_right
+@@ -78,11 +64,11 @@
+     by_contra hc
+     have : 3 * (u : ℤ) * h' < 0 := mul_neg_of_pos_of_neg (by positivity) (by omega)
+     omega
+-  -- `3H = h'(y² + εy + 1)`
+-  have h3H : 3 * H = h' * ((y : ℤ) ^ 2 + ε * y + 1) := by
++  -- `H = h'(y² + εy + 1)`
++  have h3H : H = h' * ((y : ℤ) ^ 2 + ε * y + 1) := by
+     have hf : (y : ℤ) ^ 3 - ε = ((y : ℤ) - ε) * ((y : ℤ) ^ 2 + ε * y + 1) := by
+       rcases hε with rfl | rfl <;> ring
+-    have : 3 * (u : ℤ) * (3 * H) = 3 * (u : ℤ) * (h' * ((y : ℤ) ^ 2 + ε * y + 1)) := by
++    have : 3 * (u : ℤ) * H = 3 * (u : ℤ) * (h' * ((y : ℤ) ^ 2 + ε * y + 1)) := by
+       linear_combination -hcub + hf + ((y : ℤ) ^ 2 + ε * y + 1) * hh'
+     exact mul_left_cancel₀ (by positivity) this
+   -- `h` is odd when `q > 1`
+@@ -95,14 +81,14 @@
+       intro h2H
+       have : (2 : ℤ) ∣ (Int.gcd H q : ℤ) := Int.dvd_coe_gcd h2H h2q
+       rw [hco] at this; norm_num at this
+-    have h3Hodd : Odd (3 * H) := by
+-      rw [← Int.not_even_iff_odd, even_iff_two_dvd]; omega
+-    rw [h3H] at h3Hodd
+-    exact (Int.odd_mul.mp h3Hodd).1
++    have hHo : Odd H := by
++      rw [← Int.not_even_iff_odd, even_iff_two_dvd]; exact hHodd
++    rw [h3H] at hHo
++    exact (Int.odd_mul.mp hHo).1
+   have hsv : (s : ℤ) = 1 ∨ (s : ℤ) = 2 := by rcases hs with ⟨h1, -⟩ | ⟨h1, -⟩ <;> rw [h1] <;> norm_num
+   have hx' : (x : ℤ) = s * ε + 3 * s * u * h' := by
+     rw [hxy]; push_cast; linear_combination (s : ℤ) * hh'
+-  have hm : ((9 * 2 ^ i : ℕ) : ℤ) = 9 * q * u := by rw [← hqu]; push_cast; ring
++  have hm : ((3 * 2 ^ i : ℕ) : ℤ) = 3 * q * u := by rw [← hqu]; push_cast; ring
+   have he : |(s : ℤ) * ε| = s := by
+     rcases hε with rfl | rfl <;> simp
+   have hu58 : (2 : ℤ) ≤ u := by
+@@ -114,11 +100,11 @@
+   refine ⟨h'.toNat, (s : ℤ) * ε, ⟨?_, ?_, ?_, ?_, ?_⟩, ?_⟩
+   · rcases hs with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> rw [h1] <;> rcases hε with rfl | rfl <;> norm_num <;> omega
+   · rw [he, Int.toNat_of_nonneg hh0]
+-    have hxm' : (x : ℤ) < 9 * q * u := by rw [← hm]; exact_mod_cast hxm
++    have hxm' : (x : ℤ) < 3 * q * u := by rw [← hm]; exact_mod_cast hxm
+     rw [hx'] at hxm'
+     by_contra hc
+-    have hc' : 3 * (q : ℤ) + 1 ≤ h' * s := Int.lt_iff_add_one_le.mp (not_le.mp hc)
+-    have : 3 * (u : ℤ) * (3 * q + 1) ≤ 3 * u * (h' * s) := by
++    have hc' : (q : ℤ) + 1 ≤ h' * s := Int.lt_iff_add_one_le.mp (not_le.mp hc)
++    have : 3 * (u : ℤ) * (q + 1) ≤ 3 * u * (h' * s) := by
+       apply mul_le_mul_of_nonneg_left hc' (by positivity)
+     rcases hε with rfl | rfl <;> rcases hsv with h1 | h1 <;> rw [h1] at hxm' this <;> nlinarith
+   · intro hq1
+@@ -132,7 +118,7 @@
+     linarith
+   · rintro ⟨h0, hpos⟩
+     rw [he, Int.toNat_of_nonneg hh0] at h0
+-    have hxm' : (x : ℤ) < 9 * q * u := by rw [← hm]; exact_mod_cast hxm
++    have hxm' : (x : ℤ) < 3 * q * u := by rw [← hm]; exact_mod_cast hxm
+     rw [hx'] at hxm'
+     have : 3 * (s : ℤ) * u * h' = 3 * u * (h' * s) := by ring
+     rw [this, h0] at hxm'
+@@ -140,45 +126,43 @@
+   · rw [he, Int.toNat_of_nonneg hh0, hm, hx']
+     ring
+ 
+-/-- V1 `cube_shape` (ND §5, first paragraph): `|t| = q` in a row prime to three gives `x = αm + e`,
+-`α = h|e|/(3q)`, in one of the 108 shapes -/
+-theorem cube_shape {i d x y q : ℕ} {H t : ℤ} (hi58 : 58 ≤ i) (hrow : Row39 d x y) (hd : d = 1 ∨ d = 8)
+-    (hx1 : 1 ≤ x) (hxm : x < 9 * 2 ^ i)
+-    (hrel : (q : ℤ) * Zrow d y = ((9 * 2 ^ i : ℕ) : ℤ) * H + t) (hco : Int.gcd H q = 1)
+-    (hmem : (q, t.natAbs) ∈ CubeTab d) :
+-    ∃ (h : ℕ) (e : ℤ), Shape39 q h e ∧
+-      3 * (q : ℤ) * (x : ℤ) = (h : ℤ) * |e| * ((9 * 2 ^ i : ℕ) : ℤ) + 3 * (q : ℤ) * e := by
++/-- V1 `cube_shape41` (TD §7.1, first paragraph): `|t| = q` in a row prime to three gives `x = αm + e`,
++`α = h|e|/q`, in one of the 16 shapes. Round 12's `cube_shape` without the factor three -/
++theorem cube_shape41 {i d x y q : ℕ} {H t : ℤ} (hi58 : 58 ≤ i) (hrow : Row41 d x y) (hd : d = 1 ∨ d = 8)
++    (hx1 : 1 ≤ x) (hxm : x < 3 * 2 ^ i)
++    (hrel : (q : ℤ) * Zrow41 d y = ((3 * 2 ^ i : ℕ) : ℤ) * H + t) (hco : Int.gcd H q = 1)
++    (hmem : (q, t.natAbs) ∈ CubeTab41 d) :
++    ∃ (h : ℕ) (e : ℤ), Shape41 q h e ∧
++      (q : ℤ) * (x : ℤ) = (h : ℤ) * |e| * ((3 * 2 ^ i : ℕ) : ℤ) + (q : ℤ) * e := by
+   obtain ⟨hyodd, hrow'⟩ := hrow
+-  have hZ : Zrow d y = (y : ℤ) ^ 3 := by
+-    unfold Zrow; split_ifs with h9
++  have hZ : Zrow41 d y = (y : ℤ) ^ 3 := by
++    unfold Zrow41; split_ifs with h3
+     · omega
+     · rfl
+   rw [hZ] at hrel
+-  have hq : ((d = 1 ∧ (q = 1 ∨ q = 4)) ∨ (d = 8 ∧ (q = 4 ∨ q = 8 ∨ q = 16 ∨ q = 32))) ∧ t.natAbs = q := by
+-    rcases hd with rfl | rfl <;> simp [CubeTab] at hmem <;> omega
++  have hq : ((d = 1 ∧ q = 1) ∨ (d = 8 ∧ (q = 4 ∨ q = 8 ∨ q = 16))) ∧ t.natAbs = q := by
++    rcases hd with rfl | rfl <;> simp [CubeTab41] at hmem <;> omega
+   obtain ⟨ε, hε, htε⟩ : ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ t = ε * q := by
+     rcases Int.natAbs_eq t with h1 | h1
+     · exact ⟨1, Or.inl rfl, by rw [h1, hq.2]; ring⟩
+     · exact ⟨-1, Or.inr rfl, by rw [h1, hq.2]; ring⟩
+-  obtain ⟨a, hqa, ha5⟩ : ∃ a, q = 2 ^ a ∧ a ≤ 5 := by
+-    rcases hq.1 with ⟨-, h1 | h1⟩ | ⟨-, h1 | h1 | h1 | h1⟩ <;> rw [h1]
++  obtain ⟨a, hqa, ha4⟩ : ∃ a, q = 2 ^ a ∧ a ≤ 4 := by
++    rcases hq.1 with ⟨-, h1⟩ | ⟨-, h1 | h1 | h1⟩ <;> rw [h1]
+     · exact ⟨0, by norm_num, by norm_num⟩
+     · exact ⟨2, by norm_num, by norm_num⟩
+-    · exact ⟨2, by norm_num, by norm_num⟩
+     · exact ⟨3, by norm_num, by norm_num⟩
+     · exact ⟨4, by norm_num, by norm_num⟩
+-    · exact ⟨5, by norm_num, by norm_num⟩
+   obtain ⟨u, hqu⟩ : ∃ u, q * u = 2 ^ i := ⟨2 ^ (i - a), by rw [hqa, ← pow_add]; congr 1; omega⟩
+-  have hcub : (y : ℤ) ^ 3 = 9 * u * H + ε := by
+-    have hm : ((9 * 2 ^ i : ℕ) : ℤ) = 9 * q * u := by rw [← hqu]; push_cast; ring
++  have hcub : (y : ℤ) ^ 3 = 3 * u * H + ε := by
++    have hm : ((3 * 2 ^ i : ℕ) : ℤ) = 3 * q * u := by rw [← hqu]; push_cast; ring
+     rw [hm, htε] at hrel
+     have hq0 : (q : ℤ) ≠ 0 := by rw [hqa]; positivity
+     apply mul_left_cancel₀ hq0
+     linear_combination hrel
+   rcases hq.1 with ⟨hd1, hq1⟩ | ⟨hd8, hq8⟩
+   · have hxy : x = 1 * y := by rcases hrow' with ⟨-, h1, -⟩ | ⟨h0, -⟩ | ⟨h0, -⟩ <;> omega
+-    exact v1_core hi58 hqa ha5 hqu (Or.inl ⟨rfl, hq1⟩) hyodd hxy hx1 hxm hε hcub hco
++    exact v1b_core hi58 hqa ha4 hqu (Or.inl ⟨rfl, hq1⟩) hyodd hxy hx1 hxm hε hcub hco
+   · have hxy : x = 2 * y := by rcases hrow' with ⟨h0, -⟩ | ⟨-, h1, -⟩ | ⟨h0, -⟩ <;> omega
+-    exact v1_core hi58 hqa ha5 hqu (Or.inr ⟨rfl, hq8⟩) hyodd hxy hx1 hxm hε hcub hco
++    exact v1b_core hi58 hqa ha4 hqu (Or.inr ⟨rfl, hq8⟩) hyodd hxy hx1 hxm hε hcub hco
+ 
+-end F12S.R12
++end F12S.R15

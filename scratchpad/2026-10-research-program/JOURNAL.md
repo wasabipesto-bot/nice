@@ -7,6 +7,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 ## 2026-12-25: recorder round 122; round 14 of the Lean package
 
 - **Recorder, 2026-12-25 00:54 UTC (round 122):** F12S.21 recorded: round 14 of the Lean package, `F12S.R14.c12_41a_R14 : Half41a` (bases 3·2^i + 1, 23 ≤ i ≤ 57; one half of `c12_41`, the field not proved), audited, VERIFIED WITH RESERVATIONS (R1), second kernel "Checked 53395 declarations with no errors"; NOT integrated (13 hypotheses; pin unchanged; not a Lean proof of conjecture 12); F12S.20's integration and next lines brought to the current state; the audit report lifted by name; README section of conjecture 12; not pushed.
+- **Recorder, 2026-12-25 02:11 UTC (round 123):** F12S.22 recorded: round 15 of the Lean package, `c12_41b_R15 : Half41b` (i ≥ 58) and with round 14 the whole field `c12_41_R15 : Field41`, audited, VERIFIED WITH RESERVATIONS, second kernel "Checked 56185 declarations with no errors"; NOT integrated (13 hypotheses; pin unchanged; not a Lean proof of conjecture 12); F12S.21's and F12S.20's forward sentences updated; the audit report lifted by name; README section of conjecture 12; not pushed.
 
 ## 2026-12-24: recorder round 103; five Lean audits; a power interruption; wave 3
 

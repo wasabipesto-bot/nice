@@ -1,0 +1,210 @@
+src/AuditR15.lean:9:8: warning: declaration uses `sorry`
+src/AuditR15.lean:20:8: warning: declaration uses `sorry`
+src/AuditR15.lean:31:8: warning: declaration uses `sorry`
+src/AuditR15.lean:40:8: warning: declaration uses `sorry`
+src/AuditR15.lean:46:8: warning: declaration uses `sorry`
+src/AuditR15.lean:54:8: warning: declaration uses `sorry`
+src/AuditR15.lean:59:8: warning: declaration uses `sorry`
+src/AuditR15.lean:63:8: warning: declaration uses `sorry`
+src/AuditR15.lean:69:8: warning: declaration uses `sorry`
+src/AuditR15.lean:75:8: warning: declaration uses `sorry`
+src/AuditR15.lean:82:8: warning: declaration uses `sorry`
+src/AuditR15.lean:88:8: warning: declaration uses `sorry`
+src/AuditR15.lean:106:8: warning: declaration uses `sorry`
+src/AuditR15.lean:114:8: warning: declaration uses `sorry`
+src/AuditR15.lean:122:8: warning: declaration uses `sorry`
+src/AuditR15.lean:126:8: warning: declaration uses `sorry`
+src/AuditR15.lean:135:8: warning: declaration uses `sorry`
+src/AuditR15.lean:141:8: warning: declaration uses `sorry`
+src/AuditR15.lean:145:8: warning: declaration uses `sorry`
+src/AuditR15.lean:150:8: warning: declaration uses `sorry`
+src/AuditR15.lean:156:8: warning: declaration uses `sorry`
+src/AuditR15.lean:160:8: warning: declaration uses `sorry`
+src/AuditR15.lean:164:8: warning: declaration uses `sorry`
+src/AuditR15.lean:169:8: warning: declaration uses `sorry`
+src/AuditR15.lean:178:8: warning: declaration uses `sorry`
+src/AuditR15.lean:185:8: warning: declaration uses `sorry`
+src/AuditR15.lean:190:8: warning: declaration uses `sorry`
+src/AuditR15.lean:197:8: warning: declaration uses `sorry`
+src/AuditR15.lean:201:8: warning: declaration uses `sorry`
+STMT seg_x1_41: alpha true strict true levels true defeq true; no structural difference; pow instances 2 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Int,
+ Int.instMonoid]
+STMT seg_x7_41: alpha true strict true levels true defeq true; no structural difference; pow instances 2 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Int,
+ Int.instMonoid]
+STMT refl_half41: alpha true strict true levels true defeq true; no structural difference; pow instances 2 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Real,
+ Real.instMonoid]
+STMT even_small41: alpha true strict true levels true defeq true; no structural difference; pow instances 0 instPowNat false consts []
+STMT grid_cert41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Real,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Real.instMonoid]
+STMT odd_rel41: alpha true strict true levels true defeq true; no structural difference; pow instances 0 instPowNat false consts []
+STMT w24_le: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Real,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Real.instMonoid]
+STMT seven41: alpha true strict true levels true defeq true; no structural difference; pow instances 0 instPowNat false consts []
+STMT pairs41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Real,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Real.instMonoid]
+STMT mass41: alpha true strict true levels true defeq true; no structural difference; pow instances 3 instPowNat false consts [instHPow,
+ Int,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Int.instMonoid,
+ Real,
+ Real.instMonoid,
+ Nat.instMonoid]
+STMT sep_noncube41: alpha true strict true levels true defeq true; no structural difference; pow instances 2 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Int,
+ Int.instMonoid]
+STMT count_setup41: alpha true strict true levels true defeq true; no structural difference; pow instances 2 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Int,
+ Int.instMonoid]
+STMT count_end41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT cube_shape41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT arc_all41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT arc_hit41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT cube3_digits41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT three_end41: alpha true strict true levels true defeq true; no structural difference; pow instances 0 instPowNat false consts []
+STMT mthree_end41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT end_tested41: alpha true strict true levels true defeq true; no structural difference; pow instances 3 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Int,
+ Int.instMonoid,
+ Real,
+ Real.instMonoid]
+STMT tab_complete41: alpha true strict true levels true defeq true; no structural difference; pow instances 0 instPowNat false consts []
+STMT f3_short: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT end_short41: alpha true strict true levels true defeq true; no structural difference; pow instances 2 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Int,
+ Int.instMonoid]
+STMT interior41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT cube_end41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT no_end_12_41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT cube3_end41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT no_end3_41: alpha true strict true levels true defeq true; no structural difference; pow instances 1 instPowNat false consts [instHPow,
+ Nat,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid]
+STMT c12_41b_legs: alpha true strict true levels true defeq true; no structural difference; pow instances 0 instPowNat false consts []
+STATEMENTS 29: alpha 29 strict 29; with core instPowNat: []
+FIELD R11 closed true vs Field41 alpha true strict true; Field41 vs frozen text alpha true strict true
+HALF Half41b vs frozen text alpha true strict true
+TOP c12_41a_R14 : Half41a true; c12_41_R15 : Field41 true; c12_41b_R15 : Half41b true
+'F12S.R15.seg_x1_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.seg_x7_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.refl_half41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.even_small41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.grid_cert41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.odd_rel41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.w24_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.seven41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.pairs41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.mass41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.sep_noncube41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.count_setup41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.count_end41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.cube_shape41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.arc_all41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.arc_hit41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.cube3_digits41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.three_end41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.mthree_end41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.end_tested41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.tab_complete41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.f3_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.end_short41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.interior41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.cube_end41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.no_end_12_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.cube3_end41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.no_end3_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R15.c12_41b_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.c12_41a_R14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.c12_41_of_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.c12_41b_R15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F12S.R14.c12_41_R15' depends on axioms: [propext, Classical.choice, Quot.sound]

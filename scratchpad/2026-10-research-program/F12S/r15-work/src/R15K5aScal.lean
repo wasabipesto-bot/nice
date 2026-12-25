@@ -132,4 +132,109 @@ theorem k5a41_d3 (i q t : ℕ) (hi : 58 ≤ i) (hqt : (q, t) ∈ NonCube41 3) : 
     · rw [div_le_iff₀ hm0, hmc]; push_cast; linarith
     · rw [hmc]; push_cast; linarith
 
+theorem k5a41_d1 (i q t : ℕ) (hi : 58 ≤ i) (hqt : (q, t) ∈ NonCube41 1) : k5a41_goal i 1 q t := by
+  -- d = 1: g = 1, l = 3, λ = 3, P = 2^i, m = 3P, N₀ = 3P, E₀ = E
+  unfold k5a41_goal
+  intro m g l lam P N₀ H₀ S R E
+  have hH : H₀ * 10000 ≤ P := Nat.div_mul_le_self P 10000
+  have hS : S * 100 ≤ 4 * P := Nat.div_mul_le_self (4 * P) 100
+  have hR : R * 1000 ≤ 4 * P := Nat.div_mul_le_self (4 * P) 1000
+  have hE : 84 * m ≤ E * 1000 := by
+    have h1 : E = E41 m := by simp [E, E0c]
+    rw [h1]; exact k5a41_E_ge m
+  have hP : 2 ^ 58 ≤ P := Nat.pow_le_pow_right (by norm_num) (by unfold kcnt; split <;> omega)
+  have hmP : m = 3 * P := by
+    show 3 * 2 ^ i = 3 * 2 ^ kcnt _ i
+    unfold kcnt; split <;> first | rfl | omega
+  have hg : g = 1 := by simp [g]
+  have hN : N₀ = 3 * P := by rw [show N₀ = m / g from rfl, hg, hmP, Nat.div_one]
+  have hl : l = 3 := rfl
+  have hlam : lam = 3 := rfl
+  have hL : NonCube41 1 = [(1, 5), (1, 7), (1, 11), (1, 13), (1, 17), (1, 19), (1, 23), (1, 25), (1, 29)] := by
+    decide
+  obtain ⟨hc1, hc2, hc3⟩ := k5a41_c1
+  rw [hc1, hc2, hc3]
+  clear_value m g l lam P N₀ H₀ S R E
+  subst hmP hN hg hl hlam
+  have hHq : (H₀ : ℚ) * 10000 ≤ P := by exact_mod_cast hH
+  have hSq : (S : ℚ) * 100 ≤ 4 * P := by exact_mod_cast hS
+  have hRq : (R : ℚ) * 1000 ≤ 4 * P := by exact_mod_cast hR
+  have hEq : 84 * (3 * (P : ℚ)) ≤ E * 1000 := by exact_mod_cast hE
+  have hPq : (288230376151711744 : ℚ) ≤ P := by norm_num at hP; exact_mod_cast hP
+  have hH0 : (0 : ℚ) ≤ H₀ := by positivity
+  have hm0 : (0 : ℚ) < ((3 * P : ℕ) : ℚ) := by push_cast; linarith
+  have hm17 : (100000000000000000 : ℚ) ≤ ((3 * P : ℕ) : ℚ) := by push_cast; linarith
+  have hc : ((3 * P : ℕ) : ℚ) * (163 / 10000) - 8 > 4 * ((3 : ℕ) : ℚ) * R := by push_cast; linarith
+  have he : (((3 : ℕ) * (2 * S + 2) : ℕ) : ℚ) ≤ (E : ℚ) - 3 := by push_cast; linarith
+  have hK : (1 / 2 : ℚ) + 2 * (3 / 1000) ≤ 9837 / 10000 := by norm_num
+  generalize hx : ((1 : ℕ) : ℚ) * (t : ℚ) / ((3 * P : ℕ) : ℚ) = x
+  have hx1 : x * 100000000000000000 ≤ ((1 : ℕ) : ℚ) * t := by
+    rw [← hx, div_mul_eq_mul_div, div_le_iff₀ hm0]
+    exact mul_le_mul_of_nonneg_left hm17 (by positivity)
+  rw [div_le_iff₀ hm0, ← lt_sub_iff_add_lt, max_lt_iff]
+  rw [hL] at hqt
+  simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hqt
+  rcases hqt with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  all_goals
+    refine ⟨⟨?_, ?_⟩, ?_, hK, hc, ?_, he⟩
+  all_goals (norm_num at hx1 ⊢; try linarith)
+
+theorem k5a41_d8 (i q t : ℕ) (hi : 58 ≤ i) (hqt : (q, t) ∈ NonCube41 8) : k5a41_goal i 8 q t := by
+  -- d = 8: g = 4, l = 6, λ = 3, P = 2^(i−3), m = 24P, N₀ = 6P, E₀ = E
+  unfold k5a41_goal
+  intro m g l lam P N₀ H₀ S R E
+  have hH : H₀ * 10000 ≤ P := Nat.div_mul_le_self P 10000
+  have hS : S * 100 ≤ 4 * P := Nat.div_mul_le_self (4 * P) 100
+  have hR : R * 1000 ≤ 4 * P := Nat.div_mul_le_self (4 * P) 1000
+  have hE : 84 * m ≤ E * 1000 := by
+    have h1 : E = E41 m := by simp [E, E0c]
+    rw [h1]; exact k5a41_E_ge m
+  obtain ⟨j, rfl⟩ : ∃ j, i = j + 3 := ⟨i - 3, by omega⟩
+  have hP : 2 ^ 55 ≤ P := Nat.pow_le_pow_right (by norm_num) (by unfold kcnt; split <;> omega)
+  have hmP : m = 24 * P := by
+    show 3 * 2 ^ (j + 3) = 24 * 2 ^ kcnt 8 (j + 3)
+    unfold kcnt; split
+    · rw [Nat.add_sub_cancel, pow_add]; ring
+    · omega
+  have hg : g = 4 := by simp [g]
+  have hN : N₀ = 6 * P := by rw [show N₀ = m / g from rfl, hg, hmP]; omega
+  have hl : l = 6 := rfl
+  have hlam : lam = 3 := rfl
+  have hL : NonCube41 8 = [(4, 20), (4, 28)] := by decide
+  obtain ⟨hc1, hc2, hc3⟩ := k5a41_c8
+  rw [hc1, hc2, hc3]
+  clear_value m g l lam P N₀ H₀ S R E
+  subst hmP hN hg hl hlam
+  have hHq : (H₀ : ℚ) * 10000 ≤ P := by exact_mod_cast hH
+  have hSq : (S : ℚ) * 100 ≤ 4 * P := by exact_mod_cast hS
+  have hRq : (R : ℚ) * 1000 ≤ 4 * P := by exact_mod_cast hR
+  have hEq : 84 * (24 * (P : ℚ)) ≤ E * 1000 := by exact_mod_cast hE
+  have hPq : (36028797018963968 : ℚ) ≤ P := by norm_num at hP; exact_mod_cast hP
+  have hH0 : (0 : ℚ) ≤ H₀ := by positivity
+  have hm0 : (0 : ℚ) < ((24 * P : ℕ) : ℚ) := by push_cast; linarith
+  have hm17 : (100000000000000000 : ℚ) ≤ ((24 * P : ℕ) : ℚ) := by push_cast; linarith
+  have hc : ((6 * P : ℕ) : ℚ) * (163 / 10000) - 8 > 4 * ((6 : ℕ) : ℚ) * R := by push_cast; linarith
+  have he : (((6 : ℕ) * (2 * S + 2) : ℕ) : ℚ) ≤ (E : ℚ) - 3 := by push_cast; linarith
+  have hK : (1 / 2 : ℚ) + 2 * (3 / 1000) ≤ 9837 / 10000 := by norm_num
+  generalize hx : ((8 : ℕ) : ℚ) * (t : ℚ) / ((24 * P : ℕ) : ℚ) = x
+  have hx1 : x * 100000000000000000 ≤ ((8 : ℕ) : ℚ) * t := by
+    rw [← hx, div_mul_eq_mul_div, div_le_iff₀ hm0]
+    exact mul_le_mul_of_nonneg_left hm17 (by positivity)
+  rw [div_le_iff₀ hm0, ← lt_sub_iff_add_lt, max_lt_iff]
+  rw [hL] at hqt
+  simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hqt
+  rcases hqt with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  all_goals
+    refine ⟨⟨?_, ?_⟩, ?_, hK, hc, ?_, he⟩
+  all_goals (norm_num at hx1 ⊢; try linarith)
+
+/-- the six inequalities of TD §6.1 for every `i ≥ 58`, every row and every pair of `NonCube41 d` -/
+theorem k5a41_scalars (i d q t : ℕ) (hi : 58 ≤ i) (hd : d = 1 ∨ d = 8 ∨ d = 3)
+    (hqt : (q, t) ∈ NonCube41 d) : k5a41_goal i d q t := by
+  rcases hd with rfl | rfl | rfl
+  · exact k5a41_d1 i q t hi hqt
+  · exact k5a41_d8 i q t hi hqt
+  · exact k5a41_d3 i q t hi hqt
+
 end F12S.R15

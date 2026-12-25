@@ -1,0 +1,55 @@
+START 2026-12-25T01:32:51Z
+END 2026-12-25T01:39:16Z status 0
+START 2026-12-25T01:39:16Z
+END 2026-12-25T01:39:22Z status 0
+R15Defs exit 0 start 01:32:51 wall 6.4 s peak 6557 MB avail_before 15000 MB
+R15Local exit 0 start 01:32:58 wall 2.6 s peak 1766 MB avail_before 14984 MB
+R15N1bCore exit 0 start 01:33:00 wall 4.7 s peak 6571 MB avail_before 14967 MB
+R15N1bTab exit 0 start 01:33:05 wall 10.5 s peak 6728 MB avail_before 14974 MB
+R15V2T58 exit 0 start 01:33:16 wall 5.4 s peak 6575 MB avail_before 14991 MB
+R15S1Seg exit 0 start 01:33:21 wall 6.4 s peak 6615 MB avail_before 14979 MB
+R15S2Seg exit 0 start 01:33:28 wall 6.4 s peak 6603 MB avail_before 14888 MB
+R15R2Half exit 0 start 01:33:34 wall 8.1 s peak 6600 MB avail_before 14982 MB
+R15C4Even exit 0 start 01:33:42 wall 23.1 s peak 6720 MB avail_before 14853 MB
+R15C4bGrid exit 0 start 01:34:05 wall 7.9 s peak 6592 MB avail_before 14972 MB
+R15C5Odd exit 0 start 01:34:13 wall 15.1 s peak 6658 MB avail_before 14976 MB
+R15N1aW exit 0 start 01:34:28 wall 11.7 s peak 6695 MB avail_before 14973 MB
+R15C6Seven exit 0 start 01:34:40 wall 19.1 s peak 6718 MB avail_before 14964 MB
+R15C7Pairs exit 0 start 01:34:59 wall 7.4 s peak 6630 MB avail_before 14942 MB
+R15K3Mass exit 0 start 01:35:07 wall 9.5 s peak 6639 MB avail_before 14961 MB
+R15K4Sep exit 0 start 01:35:16 wall 7.8 s peak 6603 MB avail_before 14970 MB
+R15K5aScal exit 0 start 01:35:24 wall 18.9 s peak 6658 MB avail_before 14940 MB
+R15K5aLem exit 0 start 01:35:43 wall 10.8 s peak 6640 MB avail_before 14974 MB
+R15K5aSetup exit 0 start 01:35:54 wall 29.9 s peak 6675 MB avail_before 14970 MB
+R15K5End exit 0 start 01:36:24 wall 11.0 s peak 6626 MB avail_before 14965 MB
+R15V1Shape exit 0 start 01:36:35 wall 26.8 s peak 6605 MB avail_before 14955 MB
+R15V2Arc exit 0 start 01:37:02 wall 6.6 s peak 6629 MB avail_before 14969 MB
+R15V3Lem exit 0 start 01:37:09 wall 13.7 s peak 6731 MB avail_before 14983 MB
+R15V3Hit exit 0 start 01:37:22 wall 34.8 s peak 6903 MB avail_before 14969 MB
+R15W0Digits exit 0 start 01:37:57 wall 14.9 s peak 6572 MB avail_before 14967 MB
+R15W1Three exit 0 start 01:38:12 wall 9.8 s peak 6602 MB avail_before 14984 MB
+R15W2MThree exit 0 start 01:38:22 wall 9.9 s peak 6635 MB avail_before 14988 MB
+R15F1Tested exit 0 start 01:38:32 wall 4.7 s peak 6564 MB avail_before 14893 MB
+R15F3Short exit 0 start 01:38:37 wall 5.0 s peak 6595 MB avail_before 14782 MB
+R15F4Int exit 0 start 01:38:42 wall 4.8 s peak 6604 MB avail_before 14967 MB
+R15F8Half exit 0 start 01:38:47 wall 6.5 s peak 6675 MB avail_before 14798 MB
+R15F9Half exit 0 start 01:38:53 wall 4.3 s peak 6600 MB avail_before 14895 MB
+R15F9Field exit 0 start 01:38:58 wall 4.4 s peak 6625 MB avail_before 14950 MB
+R15Check exit 0 start 01:39:02 wall 5.2 s peak 6619 MB avail_before 14954 MB
+R15Dump exit 0 start 01:39:07 wall 4.6 s peak 6615 MB avail_before 14920 MB
+R15Axioms exit 0 start 01:39:12 wall 4.4 s peak 6621 MB avail_before 14804 MB
+AuditR15 exit 0 start 01:39:16 wall 5.7 s peak 6712 MB avail_before 14845 MB
+logs/AuditR15.log
+---
+      5 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+      3 src/R15C6Seven.lean: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+      3 src/R15C6Seven.lean: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+      2 src/R15V2Arc.lean: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+      2 src/R15V2Arc.lean: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+      2 src/R15K5aScal.lean: warning: Unused tactic linter: `try` can be removed.
+      2 src/R15K5aLem.lean: warning: Unused tactic linter: `ring` is never executed.
+      2 src/R15K5aLem.lean: warning: Unused tactic linter: `<;>` can be removed.
+      2 src/R15K5aLem.lean: warning: this tactic is never executed
+      2 src/R15K4Sep.lean: warning: This simp argument is unused:
+      2 src/R15K3Mass.lean: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+      2 src/R15F8Half.lean: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead

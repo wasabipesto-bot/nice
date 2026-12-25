@@ -1,0 +1,24 @@
+theorem F12S.R14.c12_41_R15 : F12S.R14.Field41 := _
+
+def F12S.R14.Field41 :
+  Sort 0 :=
+  forall (i : Nat),
+  LE.le (OfNat.ofNat 23) i → F12S.NoTwoRun
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 2) i)) (OfNat.ofNat 1))
+
+theorem F12S.R14.c12_41b_R15 : F12S.R14.Half41b := _
+
+def F12S.R14.Half41b :
+  Sort 0 :=
+  forall (i : Nat),
+  LE.le (OfNat.ofNat 58) i → F12S.NoTwoRun
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (OfNat.ofNat 2) i)) (OfNat.ofNat 1))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 56185 declarations with no errors
+MEASURE wall_s=738.8 peak_rss_MiB=1575 user_s=2123.1 sys_s=50.1 exit=0

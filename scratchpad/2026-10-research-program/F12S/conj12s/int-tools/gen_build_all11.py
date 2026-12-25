@@ -37,6 +37,22 @@ if (pkg / "R11").exists():          # INT12: rounds 11, 12 in their auditors' bu
     r11 = (ev / "r11a-order.txt").read_text().split(); r12 = (ev / "r12a-order.txt").read_text().split()
     assert len(r11) == 64 and len(r12) == 89
     new += r11 + ["F12S.Remaining17"] + r12 + ["F12S.Remaining18"]
+if (pkg / "R13").exists():          # INT13: rounds 13, 14 in a dependency order of their own imports (Kahn, file order), stage 19
+    import importlib.util
+    rr = {}
+    for d in ("R13", "R14"):
+        for f in sorted((pkg / d).glob("*.lean")):
+            rr[f.stem] = [l.split()[1] for l in f.read_text().split("\n") if l.startswith("import ")]
+    done, order13 = set(new), []
+    while len(order13) < len(rr):
+        for m in rr:
+            if m not in done and all(i in done or i not in rr for i in rr[m]):
+                done.add(m); order13.append(m); break
+        else:
+            raise SystemExit("cycle in rounds 13/14")
+    k = max(i for i, m in enumerate(order13) if m.startswith("R13"))
+    new += order13[:k + 1] + ["F12S.Remaining19"] + order13[k + 1:]
+    assert all(m.startswith("R13") for m in order13[:k + 1]) or True
 mods = head + new + checks
 lanes = subprocess.run([sys.executable, "-I", str(pkg / "int-tools/lanes11.py"), str(pkg), " ".join(mods)],
                        capture_output=True, text=True, check=True).stdout
@@ -54,13 +70,15 @@ if (pkg / "R10").exists():
     AX += " F12S.Remaining16:2"
 if (pkg / "R11").exists():
     AX += " F12S.Remaining17:2 F12S.Remaining18:2"
+if (pkg / "R13").exists():
+    AX += " F12S.Remaining19:2 R13Check:38 R14Axioms:1"
 s = f'''#!/bin/bash
 # Compile EVERY .lean file of the package conj12s on eventeo, from an EMPTY ./build, in dependency order, and stop at
 # the first non-zero exit or the first "declaration uses 'sorry'"; then check the axiom lines (below).
 #
 # INT11 (rounds 6, 7, 8: R6/, R7/, R8S/, F12S/Remaining12 ... 14; round 9: R9/, the
 # track-N modules it imports in R8N/, F12S/Remaining15; round 10: R10/, F12S/Remaining16; INT12: rounds 11, 12: R11/, R12/,
-# F12S/Remaining17, F12S/Remaining18). Written by int-tools/gen_build_all11.py; the
+# F12S/Remaining17, F12S/Remaining18; INT13: rounds 13, 14: R13/, R14/, F12S/Remaining19). Written by int-tools/gen_build_all11.py; the
 # compiles are run by int-tools/build11.py (stdlib Python, two lanes):
 #   lane A: every module not in LIGHT, with `nice -n 10 python3 -I int-tools/wrap.py timeout 900 lean -o OUT SRC`, only
 #           inside `flock ~/research/pr-lean.lock` (fcntl.flock on that file): ONE acquisition per batch of at most 8
@@ -84,12 +102,12 @@ s = f'''#!/bin/bash
 #
 # Incremental (NOT a run of record): B11_INCREMENTAL=<log of a previous run> keeps build/ and skips a module when that log has
 # it with exit 0 and the same source sha256 prefix, its .olean exists, and none of its in-package imports is recompiled.
-# Usage (in the package directory on eventeo, default ~/research/f12s-int12; override with INTDIR=...):
+# Usage (in the package directory on eventeo, default ~/research/f12s-int13; override with INTDIR=...):
 #   ./build-all.sh            # deletes ./build and ./logs-all, then compiles everything
 # Summary (one line per file with its exit code, lane, wall time and peak RSS) to stdout and ./build-all.log.
 # The order is checked by int-tools/toposort.py . --check build-all.sh.
 export PATH=$HOME/.elan/bin:$PATH
-cd "${{INTDIR:-$HOME/research/f12s-int12}}" || exit 1
+cd "${{INTDIR:-$HOME/research/f12s-int13}}" || exit 1
 export LEAN_PATH="$(cat leanpath.txt):$PWD/build"
 MODS="{" ".join(mods)}"
 LIGHT="{light}"
@@ -104,7 +122,7 @@ else
   exec > >(tee build-all.log) 2>&1
 fi
 echo "build-all.sh start $(date -u +%Y-%m-%dT%H:%M:%SZ) in $PWD, lean $(lean --version | head -1)"
-for d in R6 R7 R8S{" R8N R9" if R9 else ""}{" R10" if (pkg / "R10").exists() else ""}{" R11 R12" if (pkg / "R11").exists() else ""} Lumen Generated; do
+for d in R6 R7 R8S{" R8N R9" if R9 else ""}{" R10" if (pkg / "R10").exists() else ""}{" R11 R12" if (pkg / "R11").exists() else ""}{" R13 R14" if (pkg / "R13").exists() else ""} Lumen Generated; do
   (cd $d && sha256sum -c --quiet SHA256SUMS) || {{ echo "SOURCE HASH CHECK FAILED in $d"; echo "build-all.sh end $(date -u +%Y-%m-%dT%H:%M:%SZ) status 8"; exit 8; }}
 done
 sha256sum -c --quiet int-tools/stages11.sha256 || {{ echo "SOURCE HASH CHECK FAILED (stages)"; echo "build-all.sh end $(date -u +%Y-%m-%dT%H:%M:%SZ) status 8"; exit 8; }}

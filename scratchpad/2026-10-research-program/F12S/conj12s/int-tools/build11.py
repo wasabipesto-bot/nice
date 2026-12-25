@@ -26,7 +26,10 @@ EXCL = set(os.environ.get("EXCL", "").split())
 AXCHECK = [(x.split(":")[0], int(x.split(":")[1])) for x in os.environ["AXCHECK"].split()]
 LOCKFILE = os.path.expanduser(os.environ.get("B11_LOCK", "~/research/pr-lean.lock"))  # B11_LOCK: test hook only
 BATCH_MAX, HOLD_MAX = 8, 150.0
-LEAN = os.environ.get("B11_LEAN", "lean")   # test hook only (a stub for a dry run of the scheduler); unset in a build
+LEAN = os.environ.get("B11_LEAN", "lean")
+NB = int(os.environ.get("B11_LANESB", "1"))       # INT13: number of lane-B workers (default 1, as INT11/INT12)
+BMEM = os.environ.get("B11_BMEM", "3000M")        # INT13: MemoryMax of each lane-B scope (default 3000M)
+assert 1 <= NB <= 2, "at most two lane-B workers (with lane A, at most three Lean processes)"   # test hook only (a stub for a dry run of the scheduler); unset in a build
 now = lambda: datetime.datetime.now(datetime.timezone.utc)
 hms = lambda: now().strftime("%H:%M:%S")
 
@@ -34,11 +37,11 @@ hms = lambda: now().strftime("%H:%M:%S")
 files = sorted(pkg.glob("F12S/**/*.lean")) + sorted(pkg.glob("Lumen/*.lean")) + sorted(pkg.glob("*.lean")) \
     + sorted(pkg.glob("probe-tools/*.lean")) + sorted(pkg.glob("WeylTop/**/*.lean")) + sorted(pkg.glob("F12/**/*.lean")) \
     + sorted(pkg.glob("Generated/*.lean")) + sorted(pkg.glob("R6/*.lean")) + sorted(pkg.glob("R7/*.lean")) \
-    + sorted(pkg.glob("R8S/*.lean")) + sorted(pkg.glob("R8N/*.lean")) + sorted(pkg.glob("R9/*.lean")) + sorted(pkg.glob("R10/*.lean")) + sorted(pkg.glob("R11/*.lean")) + sorted(pkg.glob("R12/*.lean"))
+    + sorted(pkg.glob("R8S/*.lean")) + sorted(pkg.glob("R8N/*.lean")) + sorted(pkg.glob("R9/*.lean")) + sorted(pkg.glob("R10/*.lean")) + sorted(pkg.glob("R11/*.lean")) + sorted(pkg.glob("R12/*.lean")) + sorted(pkg.glob("R13/*.lean")) + sorted(pkg.glob("R14/*.lean")) + sorted(pkg.glob("R15/*.lean"))
 src, out = {}, {}
 for f in files:
     r = f.relative_to(pkg)
-    flat = r.parts[0] in ("Lumen", "probe-tools", "Generated", "R6", "R7", "R8S", "R8N", "R9", "R10", "R11", "R12") or len(r.parts) == 1
+    flat = r.parts[0] in ("Lumen", "probe-tools", "Generated", "R6", "R7", "R8S", "R8N", "R9", "R10", "R11", "R12", "R13", "R14", "R15") or len(r.parts) == 1
     name = r.stem if flat else ".".join(r.with_suffix("").parts)
     assert name not in src, name
     src[name] = str(r)
@@ -57,7 +60,8 @@ bad = [m for m in LIGHT if m not in src or not isfree(m)]
 assert not bad, ("LIGHT modules that are not Mathlib-free", bad)
 assert not (LIGHT & EXCL)
 
-print(f"build11.py start {now():%Y-%m-%dT%H:%M:%SZ} pid {os.getpid()} in {pkg}; compiler {LEAN}; modules {len(MODS)}: "
+print(f"build11.py start {now():%Y-%m-%dT%H:%M:%SZ} pid {os.getpid()} in {pkg}; compiler {LEAN}; lane-B workers {NB} "
+      f"(MemoryMax={BMEM}); modules {len(MODS)}: "
       f"{len(MODS) - len(LIGHT)} LOCK ({len(EXCL)} EXCL), {len(LIGHT)} LIGHT", flush=True)
 
 st = {m: None for m in MODS}        # None = waiting, "run" = running, int = exit code
@@ -97,7 +101,7 @@ def pick(kind):
 def compile1(m, lane):
     cmd = ["nice", "-n", "10", "python3", "-I", "int-tools/wrap.py", "timeout", "900", LEAN, "-o", out[m], src[m]]
     if m in LIGHT:
-        cmd = ["systemd-run", "--user", "--scope", "--quiet", "-p", "MemoryMax=3000M", "-p", "MemorySwapMax=0"] + cmd
+        cmd = ["systemd-run", "--user", "--scope", "--quiet", "-p", f"MemoryMax={BMEM}", "-p", "MemorySwapMax=0"] + cmd
     os.makedirs(os.path.dirname(out[m]), exist_ok=True)
     h = hashlib.sha256((pkg / src[m]).read_bytes()).hexdigest()[:16]
     t0 = hms()
@@ -128,7 +132,7 @@ def compile1(m, lane):
 def finished():
     return all(isinstance(v, int) for v in st.values())
 
-def lane_b():
+def lane_b(name="B"):
     while True:
         with cv:
             while True:
@@ -138,7 +142,7 @@ def lane_b():
                 if m:
                     st[m] = "run"; break
                 cv.wait(20)
-        compile1(m, "B")
+        compile1(m, name)
 
 def lane_a():
     while True:
@@ -160,7 +164,7 @@ def lane_a():
         if m in EXCL:
             with cv:
                 pause_b["flag"] = True
-                while "B" in running:
+                while any(k.startswith("B") for k in running):
                     cv.wait(5)
             say(f"--- lane B paused for {m} (EXCL) at {hms()}")
         fd = os.open(LOCKFILE, os.O_RDWR | os.O_CREAT, 0o664)
@@ -224,11 +228,12 @@ signal.signal(signal.SIGINT, on_signal)
 if os.environ.get("B11_AXONLY"):    # test hook only: no compile, re-run the axiom check on the logs in logs-all/
     st = {m: 0 for m in MODS}
 else:
-    ta = threading.Thread(target=lane_a); tb = threading.Thread(target=lane_b)
+    ta = threading.Thread(target=lane_a)
+    tbs = [threading.Thread(target=lane_b, args=("B" if k == 0 else f"B{k + 1}",)) for k in range(NB)]
     tm = threading.Thread(target=monitor, daemon=True)
-    ta.start(); tb.start(); tm.start()
-    while ta.is_alive() or tb.is_alive():
-        ta.join(1); tb.join(1)
+    ta.start(); [tb.start() for tb in tbs]; tm.start()
+    while ta.is_alive() or any(tb.is_alive() for tb in tbs):
+        ta.join(1); [tb.join(1) for tb in tbs]
 ndone = sum(isinstance(v, int) for v in st.values())
 print(f"files compiled: {ndone} of {len(MODS)} (at most {nlean['max']} Lean compiles at once)", flush=True)
 status = stop["status"]

@@ -28,8 +28,8 @@ lemma k541_triP_nonneg (N R : ℕ) (z₀ z : ℤ) : 0 ≤ triP N R z₀ z := by
   · exact le_max_left _ _
   · exact le_rfl
 
-/-- the real inequality of the count:  for , ,  (the
-designer's test proof ) -/
+/-- the real inequality of the count: `.003·H₀·S > P·√P` for `P ≥ 2^55`, `H₀ = ⌊P/10000⌋`, `S = ⌊.04P⌋` (the
+designer's test proof `t1_pos`) -/
 lemma k541_main {P H S : ℝ} (hP : 36028797018963968 ≤ P) (hH : P / 10000 - 1 ≤ H) (hS : 4 / 100 * P - 1 ≤ S) :
     P * √P < 3 / 1000 * H * S := by
   have hP0 : 0 ≤ P := by linarith

@@ -1,0 +1,4 @@
+{"export_file_path": "/home/claude/research/f12s-r15-audit/p2/cmp/full.ndjson", "use_stdin": false, "num_threads": 3, "stack_size_bytes": 1073741824,
+ "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"], "unpermitted_axiom_hard_error": true,
+ "nat_extension": true, "string_extension": true, "pp_declars": ["F12S.R14.c12_41_R15", "F12S.R14.Field41", "F12S.R14.c12_41b_R15", "F12S.R14.Half41b"],
+ "pp_to_stdout": true, "pp_options": {"proofs": false, "width": 120, "declar_sep": "\n\n"}, "print_success_message": true}

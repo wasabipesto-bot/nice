@@ -95,3 +95,66 @@ then the eight new statements one by one (derived? tested how? at which exponent
 you recomputed); sufficiency; the notes for the builders' brief; what is not covered; your slips; that nothing
 of yours runs and your hold file is removed. Take the time the derivations need: there is no deadline, and a
 complete check of the new statements is worth more than a quick pass over all thirty.
+
+---
+
+# Phase 2: the built round (added by the director after the build; read with the message that resumes you)
+
+The three builders report all 20 legs DONE and builder 3 has run the final chain (its evidence is at the head
+of `F12S/r15-work/NOTES-3.md`; the other notes are `NOTES-1.md`, `NOTES-2.md`; the sources of record are
+`F12S/r15-work/src/`; the chain list actually run is `F12S/r15-work/final-chain15-b3.txt`: the design's 33
+modules with three helper modules of builder 2 inserted). The builders' claims are claims: you verify them.
+**Your report: a section "# Phase 2" in `F12S/r15-work/AUDIT-R15.md`, with its own "State and next step" at its
+top; your evidence: `F12S/audit21-work/p2/`.** The patterns are the sections "# Phase 2" of
+`F12S/r14-work/AUDIT-R14.md` (the nearest: same stub scheme, same tools) and `F12S/r13-work/AUDIT-R13.md`:
+read the first in full and follow its items; what differs for this round is below.
+
+1. **Rebuild from empty** in your own tree `~/research/f12s-r15-audit/` on eventeo, from the sources on ivory
+   (hash list first). On your path only: the audited from-empty trees of the earlier rounds as the round-14
+   audit used them, round 13 from `~/research/f12s-r13-audit/` and **round 14 from `~/research/f12s-r14-audit/`**
+   (both read only), and your own folder; never the shared build folder `~/research/f12s-r6/`, never a
+   builder's or the designer's compiled file. Every module of the chain list compiled by you in dependency
+   order (the three generated modules included: the designer measured 20.9 s), each exit code, time and peak
+   recorded; Mathlib-importing modules one at a time under the lock through your own copy of the compile
+   script pointed at your tree; as ONE detached driver with a PID file and an end marker, after which you hand
+   back and are resumed. Never poll (in phase 1 you looked at your own running jobs about twenty times: not
+   again; read a log once when it is due).
+2. **Generated and copied files:** the three generated modules regenerated with the designer's generator and
+   compared byte for byte; `R15Check` and `R15Dump` regenerated; `R15Local` byte-identical with the
+   contributed source; the 13 copied files against `design15-work/SHA256SUMS`; the chain list against the
+   import lines (your own check, not only the designer's script).
+3. **Statements at the level of kernel terms:** each of the 29 frozen statements against its frozen type
+   (alpha-equal and strictly equal, or exactly what differs; the power instance of every `2 ^ i`); the 29
+   lines of `R15Dump` against `F12S/design15-work/types15.txt`; `c12_41b_R15 : Half41b`; **the top:
+   `c12_41_R15 : Field41` with axioms exactly `[propext, Classical.choice, Quot.sound]` (no placeholder left
+   anywhere under it)**, and `Field41` term-equal to the field `c12_41` of `Remaining18` in the integrated
+   tree. Your verdict is about `c12_41b_R15` and about `c12_41_R15` (the whole field, resting on round 14's
+   audited half): say for each exactly what is verified.
+4. **Read in FULL** (new mathematics, new logic, or deviations): `R15W0Digits`, `R15W1Three`, `R15W2MThree`
+   (builder 1 left the design's route: j = ⌊√n⌋ with n = ⌊(8h − 3)m/108⌋ instead of the least index; the
+   statement is the frozen one: check the proof is one), `R15K5aScal`, `R15K5aLem`, `R15K5aSetup` (the weakest
+   point by the design; the thinnest margins), `R15K3Mass` (the model's general lemma restated with new
+   constants), `R15V3Lem`, `R15V3Hit` (must hold for every certificate `ArcOK41` admits), `R15C6Seven` (three
+   failed compiles before explicit steps; a heartbeat limit its model does not have at that place),
+   `R15N1aW` (47 kernel decisions), and the nine modules the designer proved over the stubs (the table, the
+   assembly, `R15F3Short`, `R15F4Int`, `R15F8Half`, `R15F9Half`). For the other adapted legs: `diff` each
+   against its round-12 model and read every line that differs; say for each "constants only" or what logic
+   changed. Greps over all 36 sources: no placeholder keyword except the one comment line of `R15F9Field`; no
+   `admit`, `axiom`, `native_decide`, `opaque`, `implemented_by`, `extern`, `unsafe`; EVERY `set_option` line
+   with file, line and value against the builders' lists (reported: `R15C6Seven` l. 81; `R15K4Sep` l. 105;
+   `R15K5End` l. 58; `R15V3Hit` l. 21; `R15K5aLem` l. 160; `R15K5aSetup` l. 24, 246; the contributor's two in
+   `R15Local`) and against the model's limit at the corresponding theorem; every import against the stub's
+   list (added: `Windows` in `R15W2MThree`; the three helpers).
+5. **The second kernel** (nanoda, as in rounds 13 and 14) on the closure of `c12_41_R15` (it contains both
+   halves), exactly the three standard axioms permitted; detached, with PID file and end marker; hand back
+   with the marker and your estimate.
+6. **The verdict** in the form of round 14's: VERIFIED / VERIFIED WITH RESERVATIONS (each named) / NOT
+   VERIFIED, what is and is not covered, your rule log and slips, and the list with sha256 of the files an
+   integration must carry (rounds 14 and 15 together discharge the field `c12_41`). The package sentence
+   stays: a Lean check of the assembly from hypotheses, **not a Lean proof of conjecture 12**.
+
+Rules: as in phase 1, word for word (hold file `~/research/keep-up.f12s-r15-audit` while anything of yours
+runs; nothing under `/tmp` or `/dev/shm`; every tool call under ten minutes; no sleep, wait loop or polling;
+never write into the shared build folder or another agent's tree; kill only recorded PIDs; clock times only
+from `date -u`; no model name in any file of yours; in-place edits on ivory under the wrapper after a load
+reading; nothing pushed, posted or sent).
