@@ -1,0 +1,8 @@
+F b=21 s=2 (a=1, l=1): groups 54 (largest any 280); largest two-fibre group 280 vs formula 2^l(b-1)B/(3b) = 280.0; fibres 2, classes mod b 2, mod 3b 2; |Y(X)| = 2; |X||Y| = 1.2698 b^s = 0.4603 b^(s+1/3); part (d) (not applicable, B < 27b): violations 0, mutant 'one class mod 3^(a+2)' fails 0 groups
+T b=21 s=2 t=3 (M = 567, B < M): cases 26460, Lemma T failures 0; converse (equal windows => equal R) failures (n/a) 0; mutant modulus t^2 b fails 26040
+Q b=12 s=3 t=4: triples of columns 1, pairs 18816, Lemma T3 failures 0; mutant t^3 b fails 9502; mutant without the 3 fails 0; groups meeting two fibres 0
+grp b=14 s=2 Y={45,98}: largest two-fibre group 15 (exact check ok); Y(X) = {45,98}; fibres 2, x1 = 302, |X||Y(X)| = 0.1531 b^s
+b=24 s=2 t=12: nodes 2361; [|Y|=2] 48 (24 x 2, 2 fibres, x1=605, k = {5,7}, 0.0833 b^s); [|Y|=3] 0;
+b=24 s=2 t=16: nodes 13344; [|Y|=2] 36 (18 x 2, 2 fibres, x1=786, k = {6,10}, 0.0625 b^s); [|Y|=3] 0;
+b=24 s=2 t=18: nodes 5247; [|Y|=2] 164 (82 x 2, 4 fibres, x1=617, k = {2,6}, 0.2847 b^s); [|Y|=3] 328 (82 x 4, 4 fibres, x1=617, k = {2,6,10,14}, 0.5694 b^s);
+SUMMARY b=24 s=2 T=18: [|Y|=2] 164 (82 x 2, 4 fibres, t=18, k = {2,6}) = 0.2847 b^s = 0.0987 b^(s+1/3); [|Y|=3] 328 (82 x 4, 4 fibres, t=18, k = {2,6,10,14}) = 0.5694 b^s = 0.1974 b^(s+1/3);

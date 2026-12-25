@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-25 13:17 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-25 14:21 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -469,8 +469,10 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     with s ≥ 2 (C4.11, Theorem CL′); composite bases and s = 1 stay open. At prime bases (MF) is reduced to two open
     statements (C4.12): (NF) every triple of valid prefixes meeting two fibres has at most c₀ common columns, c₀ absolute
     (false with c₀ = 4: a triple at b = 19 has five), and (S2p) every such rectangle meeting two fibres with |Y| ≥ 2 has
-    |X| ≤ C·b^(s+1/3). The carry-resolution statement (K) of the prefix side is not yet a precise statement.
-    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`, `W3/C4-M8.md`, `W3/C4-M9.md`.)
+    |X| ≤ C·b^(s+1/3). Any constant in (MF) is at least 0.46027 (C4.13: an explicit family at b = 21 and further composite
+    bases). Also open: a derivation of a second family on the columns (B/9)·{1, 3, 5, 7}, and a size-restricted form (MC′)
+    of the statement that large rectangles meeting two fibres have all their columns in (B/t)ℤ with t bounded. The carry-resolution statement (K) of the prefix side is not yet a precise statement.
+    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`, `W3/C4-M8.md`, `W3/C4-M9.md`, `W3/C4-M10.md`.)
 - **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for
   admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on
   b = 2ᵏ: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at

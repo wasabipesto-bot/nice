@@ -127,6 +127,11 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
 - [C] **Counting the common columns of a pair of prefixes at e = 1 (C4.12).** It does not separate two fibres from one: pairs
   in two fibres have as many common columns as pairs in one fibre (the largest ≈ 1 to 1.7·√B; 25 at b = 19), and the one
   digit through which the fibres enter (Corollary P1) does not make such pairs rarer. `W3/C4-M9.md` §3.
+- [C] **Two shortcuts around the family on the columns B/3, 2B/3 (C4.13).** (a) The statement (MC), that every large rectangle
+  meeting two fibres has all its columns in (B/t)ℤ with t bounded, is false as stated (b = 14 with columns {45, 98}; b = 21
+  with {1, 294}); only a size-restricted form (MC′) is open. (b) There is no approximate version of the family at columns near
+  B/3 and 2B/3: moving one column by 1 at b = 21 drops the group from 280 prefixes to 7 or 8, and with 3 ∤ b the nearest
+  columns carry at most 5. `W3/C4-M10.md` §5.
 - [P/C] **Counting through kub at e = 1 (C4.9).** Inside one residue class the carry-free part contributes no power of b
   (LTc, sharper form), so a power of b can enter the one-class bound only through kub; and a count through kub cannot do
   better than about b^((3−s)/4)/√p per triple at b = p^a (a proved lower bound), so at s = 1 it gives only the exponent

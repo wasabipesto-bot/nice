@@ -14,6 +14,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Recorder, 2026-12-25 11:21 UTC (round 126):** C4.10 recorded (one report, refereed once, the e = 0 chain audited once: (M) at e = 0 at every base, settling (VH); Theorem C2′ at e = 1 without (RUN), one class only; (CL) open); pointers in C4.8 and C4.9; README, OPEN, DEAD-ENDS clause; their files lifted; not pushed.
 - **Recorder, 2026-12-25 12:25 UTC (round 127):** C4.11 recorded (one report at e = 1, refereed once: Lemmas W, FS, LYF, 2C, Corollary W0 corrected, Theorem F1, Theorem CL′ conditional on the open (MF) and (F0); (PT) fails on 0-fibres; the two-column count too weak); pointers in C4.10; README, OPEN, DEAD-ENDS; its files lifted; not pushed.
 - **Recorder, 2026-12-25 13:17 UTC (round 128):** C4.12 recorded (one report at e = 1, refereed once; (MF) not proved; Lemma P, Corollary P1, Lemma X, Proposition R9; (NF) with c₀ = 4 false; the referee's 280 × 2 two-fibre rectangle at b = 21 and its family at composite bases); two dated corrections in C4.11; README label, OPEN, DEAD-ENDS; its files lifted; not pushed.
+- **Recorder, 2026-12-25 14:21 UTC (round 129):** C4.13 recorded (one report at e = 1, refereed once: Lemma T, Lemma F3a, Theorem F3 deriving the referee's family; (MF) needs C ≥ 0.46027; Lemma T3; (MC) false; exact search over columns in (B/t)ℤ: nothing beats the family); pointer in C4.12; README, OPEN, DEAD-ENDS; its files lifted; not pushed.
 
 ## 2026-12-24: recorder round 103; five Lean audits; a power interruption; wave 3
 

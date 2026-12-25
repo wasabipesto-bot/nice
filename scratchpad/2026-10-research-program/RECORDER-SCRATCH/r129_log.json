@@ -1,0 +1,58 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.13 inserted above C4.12",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 187,
+  "old": "the referee's reading [J], not derived.",
+  "new": "the referee's reading [J], not derived [2026-12-25: derived and proved, Theorem F3 of C4.13].",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.12;",
+  "new": "- **Separated families (C4.5–C4.13;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 137,
+  "old": "(the statements (MF) and (F0), composite bases, s = 1). No\n  rectangle beats b^(s+e/3) in the exact ranges.",
+  "new": "(the statements (MF) and (F0), composite bases, s = 1). No\n  rectangle beats b^(s+e/3) in the exact ranges; the largest known ones meeting several fibres are an explicit proved\n  family, at most 0.46·b^(s+1/3) (C4.13).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 472,
+  "old": "    |X| ≤ C·b^(s+1/3). The carry-resolution statement (K)",
+  "new": "    |X| ≤ C·b^(s+1/3). Any constant in (MF) is at least 0.46027 (C4.13: an explicit family at b = 21 and further composite\n    bases). Also open: a derivation of a second family on the columns (B/9)·{1, 3, 5, 7}, and a size-restricted form (MC′)\n    of the statement that large rectangles meeting two fibres have all their columns in (B/t)ℤ with t bounded. The carry-resolution statement (K)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 475,
+  "old": "`W3/C4-M8.md`, `W3/C4-M9.md`.)",
+  "new": "`W3/C4-M8.md`, `W3/C4-M9.md`, `W3/C4-M10.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "",
+  "new": "one item (C4.13)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "4 COPY entries (C4.13); ID C4.13",
+  "times": 1
+ }
+]

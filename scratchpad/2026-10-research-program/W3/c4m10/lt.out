@@ -1,0 +1,10 @@
+LT b=21 s=2 t=3: (x, column) cases 17640, failures 0; mutant (modulus t^2 b) fails 17640; B >= t^3 b: no
+LT b=21 s=3 t=3: (x, column) cases 370440, failures 0; mutant (modulus t^2 b) fails 370440; B >= t^3 b: yes
+LT b=12 s=2 t=4: (x, column) cases 4752, failures 0; mutant (modulus t^2 b) fails 4703; B >= t^3 b: no
+LT b=12 s=2 t=6: (x, column) cases 7920, failures 0; mutant (modulus t^2 b) fails 7898; B >= t^3 b: no
+LT b=12 s=3 t=9: (x, column) cases 152064, failures 0; mutant (modulus t^2 b) fails 152064; B >= t^3 b: no
+LT b=18 s=2 t=6: (x, column) cases 27540, failures 0; mutant (modulus t^2 b) fails 27489; B >= t^3 b: no
+LT b=20 s=2 t=5: (x, column) cases 30400, failures 0; mutant (modulus t^2 b) fails 30279; B >= t^3 b: no
+LT b=8 s=3 t=4: (x, column) cases 10752, failures 0; mutant (modulus t^2 b) fails 10752; B >= t^3 b: yes
+LT b=63 s=2 t=3: (x, column) cases 492156, failures 0; mutant (modulus t^2 b) fails 492156; B >= t^3 b: yes
+LT b=10 s=3 t=5: (x, column) cases 36000, failures 0; mutant (modulus t^2 b) fails 36000; B >= t^3 b: no

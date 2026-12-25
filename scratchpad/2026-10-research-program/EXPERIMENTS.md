@@ -116,6 +116,61 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.13 Conjecture 4 at e = 1: the rectangles on the columns B/3 and 2B/3 that meet several fibres, derived and proved (Lemma T, Lemma F3a, Theorem F3: size (4/3)·2^(ℓ−1)·(1 − 1/b)·b^s in 2^ℓ fibres); a necessary condition for three columns in (B/t)ℤ (Lemma T3); in an exact search over columns in (B/t)ℤ nothing beats this family or comes near b^(s+1/3); (MF) is NOT proved and its constant is at least 0.46027 (ours; written; one author, one referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 13:26–13:44 UTC, referee 13:46–13:52 and 14:18–14:19 UTC; `W3/C4-M10.md`, files `W3/c4m10/`; referee `W3/C4-M10-REFEREE.md`, files `W3/c4m10-ref/`)
+
+- **Limits first.** Conjecture 4 is open in both directions. (MF) is not proved at any base. What is proved concerns the two
+  exact columns B/3, 2B/3 (Theorem F3), a necessary condition for three columns in (B/t)ℤ (Lemma T3, which by the author's own
+  sentence does not bound |X| uniformly in t), and prime bases (no column shared across fibres is a multiple of B/t with
+  t < √B). Theorem F3 (d), the maximality for these two columns, is proved only for B ≥ 27b: at b = 21, s = 2 it is data. That
+  Y(X₀) has exactly two columns is data, not proved and not claimed. **"Nothing beats the family" is [computed]:** an exact
+  search over rectangles whose columns ALL lie in (B/t)ℤ, for t ≤ T dividing B (T from 12 to 48 by base), at 20 sets (s = 2
+  for b = 6 to 168, s = 3 for b = 12, 24); rectangles with a column outside (B/t)ℤ are not in this search (for those the
+  exhaustive enumerations of C4.12 stand, with their ranges). The second family is not derived. The counts labelled [J] in §4 of
+  the report are not proved. Every "falls with b" is a statement about the range computed, except the family's ratio, which
+  is proved to tend to 0.
+- **Where it comes from.** The family is the referee's finding of C4.12; the director's lead (at y = kB/3 the number is
+  (B/3)(3x + k), so the window depends on (3x + k)³ modulo 27b; primitive cube roots of unity modulo a prime ≡ 1 (mod 3)) and
+  its prediction of about 2.66·b^s at b = 273 were checked by the author and independently by the referee: 99,008 × 2 =
+  2.6569·b^s from all windows, four fibres.
+- **The statements** (`W3/C4-M10.md` §2, §4, §5), each with the referee's verdict. **Lemma T** (proved; t | B, 0 ≤ k < t, every
+  s ≥ 1): "w(x, kB/t) = ⌊B·((tx + k)³ mod t³b)/(t³b)⌋; equal windows ⇔ equal residues when B ≥ t³b". **Lemma F3a** (proved):
+  for valid x, x′, the congruences (3x′ + 1)³ ≡ (3x + 1)³ and (3x′ + 2)³ ≡ (3x + 2)³ (mod 27b), b = 3^a·m, 3 ∤ m, hold if and
+  only if (i) x′ ≡ x (mod 3^(a+1)), and (ii) for every p^e ∥ m: x′ ≡ x (mod p^e), or p ≡ 1 (mod 3), u² + u + 1 ≡ 0 (mod p^e) with
+  u = 3x + 1, and x′ ≡ −1 − x (mod p^e). **Theorem F3** (3 | b, s ≥ 2, ℓ ≥ 1 primes ≡ 1 (mod 3) dividing b; x₀ with 3x₀ + 1 a
+  primitive cube root of unity modulo every such p^e; X₀ the valid x with x ≡ x₀ (mod 3^(a+1)), x ≡ x₀ at the other p^e ∥ m,
+  and x ≡ x₀ or −1 − x₀ at those p^e): (a) X₀ × {B/3, 2B/3} is a (W\*) rectangle; (b) X₀ is exactly 2^ℓ classes mod 3b, meeting
+  2^ℓ classes mod b and 2^ℓ fibres; (c) |X₀||Y| = (4/3)·2^(ℓ−1)·(1 − 1/b)·b^s exactly; (d) for B ≥ 27b only, every X with these two
+  columns lies in a set of this form, so X₀ is the largest (proved; (a)–(c) confirmed from the windows at b = 21, 39, 42, 63,
+  147, 273). Which bases: exactly those with 3 | b and a prime factor ≡ 1 (mod 3); powers of 3 do not matter, and p^e with
+  e ≥ 2 counts once. The ratio to b^(s+1/3) has supremum 0.46027 (b = 21, every s) and tends to 0 along the family; **(MF)
+  needs C ≥ 0.46027** (the referee: the argument gives 0.46027; the author wrote 0.4602). **Lemma T3** (proved; a harmless
+  sign slip): with three columns k_iB/t in Y and B ≥ t³b, t²b | 3Π(x′ − x), Π = (k₂ − k₁)(k₃ − k₂)(k₃ − k₁); so X lies in one
+  class modulo t²b/gcd(t²b, 3Π), and meeting two fibres needs a prime p | b with v_p(3Π) > 2v_p(t); it does not bound |X|
+  uniformly in t. **At prime bases** (proved, from Lemma X of C4.12): no column shared across fibres is a multiple of B/t with
+  t < √B.
+- **[computed], the referee's exact search** (the record; `col4.c`): the t = 3 family is the largest rectangle wherever it
+  exists (b = 21, 42, 84, 168 in the search; 1.270 to 1.325·b^s); with four or more columns the largest is a second family on
+  the columns (B/9)·{1, 3, 5, 7} at every base with 12 | b (about 0.57 to 0.59·b^s when 24 | b, about 0.27 to 0.29·b^s
+  otherwise; 82 × 4 at b = 24 is exhaustively the largest for t ≤ 36); at b = 168 both families, and no combination larger; a
+  two-column rectangle at b = 96 in 8 fibres (2703 × 2, 0.587·b^s); the largest ratio to b^(s+1/3) in the whole search is
+  0.4603 at b = 21; with four or more columns the ratio falls with b (0.197 at b = 24 to 0.107 at b = 168). Not covered: t > T
+  at each base. The author's own data: Theorem F3's size by residues at 14 family bases up to b = 160797 = 3·7·13·19·31 (ℓ = 4:
+  10.67·b^s, 0.196·b^(s+1/3)); columns near B/3 carry nothing (one column moved by 1 at b = 21 drops the group from 280 to 7 or
+  8; with 3 ∤ b at most 5).
+- **False as stated:** the author's (MC) ("there are absolute c₁, T such that every (W\*) rectangle at e = 1 meeting two
+  fibres with |X| ≥ c₁ has all its columns in (B/t)ℤ for some t ≤ T"): b = 14 with {45, 98}, b = 21 with {1, 294}; the
+  referee's groups are one larger than the author's (15 × 2 and 16 × 2). (MC′), the size-restricted form ("every such
+  rectangle with |X||Y| ≥ c₂·b^s has all its columns in (B/t)ℤ for some t ≤ T"), is an unproved statement; data: with
+  c₂ = 0.16, T = 12 it fits b = 12, 14, 15, 18, 20, 21 (s = 2), the largest exception-carrying rectangle being 0.153·b^s.
+- **What is open, exactly:** as in C4.12 ((MF); (NF) with an absolute c₀; (S2p); (MFp); (F0); composite bases and s = 1), and
+  now: a derivation of the second family; whether Y(X₀) is exactly two columns; (MC′); a bound for rectangles with all columns in
+  (B/t)ℤ that is uniform in t.
+- **Who checked what; slips.** The referee read `W3/C4-M10.md` whole, compared the four dated notes in `W3/C4-M9.md` by diff,
+  and read none of the author's files. Slips: the author's runs had two programs append to one file (lines attributed by
+  their products), and a header comment of one program overstates its exactness; the referee made busy counts in a shared
+  call (repeated alone), and placed a copy of its session transcript in its M4 folder for a text comparison, deleted in the
+  same call (not to be done again: the director's judgement).
+
 ## C4.12 Conjecture 4 at e = 1: what two fibres force on a common column (Lemma P, Corollary P1, Lemma X at prime bases) and a reduction of (MF) at prime bases to two open statements; (MF) is NOT proved; the statement (NF) with c₀ = 4 is false; at composite bases with 3 | b rectangles meeting two fibres reach 1.3·b^s, still below b^(s+1/3) (ours; written; one author, one referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 12:24–12:41 UTC, referee 12:42–12:47 and 13:12–13:15 UTC; `W3/C4-M9.md`, files `W3/c4m9/`; referee `W3/C4-M9-REFEREE.md`, files `W3/c4m9-ref/`)
 
 - **Limits first.** Conjecture 4 is open in both directions. Nothing new is proved about whole rectangles at e = 1: (MF) is
@@ -129,7 +184,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   {B/3, 2B/3}, |X||Y| = 560 = 1.270·b^s = 0.460·b^(s+1/3). With the same two columns the same structure appears at b = 39, 42,
   57, 63, 93, 105 (s = 2: 1.299 to 1.321·b^s), with the ratio unchanged in s where computed (b = 21: s = 2, 3, 4; b = 39: s = 2,
   3); in the data at every tested b with 3 | b and a prime factor ≡ 1 (mod 3), and at no other multiple of 3 tested (6 … 18, 24,
-  27, 30, 33, 48, 51, 69, 75, 87): the referee's reading [J], not derived. As a ratio to b^(s+1/3) it falls with b (0.46 to 0.28):
+  27, 30, 33, 48, 51, 69, 75, 87): the referee's reading [J], not derived [2026-12-25: derived and proved, Theorem F3 of C4.13]. As a ratio to b^(s+1/3) it falls with b (0.46 to 0.28):
   it does not refute (MF), occurs only at composite bases, and touches no [P] statement and not (MFp). It refutes the author's
   [C] "≤ 0.155·b^s for b ≥ 15" and "the largest ratio falls with b" (the author's data stopped at b = 20) and the referee's own
   sentence "the ratio falls with b" in its report on `W3/C4-M8.md` (based on b ≤ 14 at s = 2).

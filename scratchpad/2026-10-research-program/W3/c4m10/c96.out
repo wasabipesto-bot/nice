@@ -1,0 +1,7 @@
+b=96 s=2 tmax=9
+  b=96 s=2 t=2 exact-columns=yes: best 0 = 0 x 0 (0.0000 b^s, 0.0000 b^(s+1/3); k = ); best with |Y|>=3: 0 = 0 x 0 (0.0000 b^s; k = )
+  b=96 s=2 t=3 exact-columns=yes: best 0 = 0 x 0 (0.0000 b^s, 0.0000 b^(s+1/3); k = ); best with |Y|>=3: 0 = 0 x 0 (0.0000 b^s; k = )
+  b=96 s=2 t=4 exact-columns=yes: best 0 = 0 x 0 (0.0000 b^s, 0.0000 b^(s+1/3); k = ); best with |Y|>=3: 0 = 0 x 0 (0.0000 b^s; k = )
+  b=96 s=2 t=6 exact-columns=no: best 0 = 0 x 0 (0.0000 b^s, 0.0000 b^(s+1/3); k = ); best with |Y|>=3: 0 = 0 x 0 (0.0000 b^s; k = )
+  b=96 s=2 t=8 exact-columns=no: best 0 = 0 x 0 (0.0000 b^s, 0.0000 b^(s+1/3); k = ); best with |Y|>=3: 0 = 0 x 0 (0.0000 b^s; k = )
+  b=96 s=2 t=9 exact-columns=no: best 5408 = 1352 x 4 (0.5868 b^s, 0.1282 b^(s+1/3); k = 1,3,5,7,); best with |Y|>=3: 5408 = 1352 x 4 (0.5868 b^s; k = 1,3,5,7,)
