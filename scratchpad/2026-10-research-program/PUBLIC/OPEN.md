@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-25 20:27 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-25 21:30 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -470,11 +470,12 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     (C4.14, C4.15; a rectangle with two columns has at most 30·b^s prefixes, proved): (NF′) every triple of valid prefixes
     meeting two fibres has at most c·b^(1/3) common columns, c absolute; in doubt (8 at p = 31, exhaustive, and at least 24 at
     p = 613, so c ≥ 2.83; neither proved nor refuted). An aim, not proved: a bound |X| ≤ C·b^(s+1/3)/|Y| for rectangles
-    meeting two fibres; it is proved only when the prefixes contain a tight cluster (C4.16), and what is left there is the
-    rectangles in which every triple of prefixes and every triple of columns has a confinement count above the target. Also open there: a bound for the common columns of a pair of prefixes (data: about √B). Any constant in (MF) is at least 0.46027 (C4.13: an explicit family at b = 21 and further composite
+    meeting two fibres; it is proved only when the prefixes contain a tight cluster (C4.16) or the prefix set is large (|X| at least a
+    threshold T₀ of order p^(3/4)·b^(3s/4), C4.17), and what is left there is the rectangles below T₀ in which every triple of
+    prefixes and every triple of columns has a confinement count above the target. Also open there: a bound for the common columns of a pair of prefixes (data: about √B). Any constant in (MF) is at least 0.46027 (C4.13: an explicit family at b = 21 and further composite
     bases). Also open: a derivation of a second family on the columns (B/9)·{1, 3, 5, 7}, and a size-restricted form (MC′)
     of the statement that large rectangles meeting two fibres have all their columns in (B/t)ℤ with t bounded. The carry-resolution statement (K) of the prefix side is not yet a precise statement.
-    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`, `W3/C4-M8.md`, `W3/C4-M9.md`, `W3/C4-M10.md`, `W3/C4-M11.md`, `W3/C4-M12.md`, `W3/C4-M13.md`.)
+    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`, `W3/C4-M8.md`, `W3/C4-M9.md`, `W3/C4-M10.md`, `W3/C4-M11.md`, `W3/C4-M12.md`, `W3/C4-M13.md`, `W3/C4-M14.md`.)
 - **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for
   admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on
   b = 2ᵏ: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at

@@ -1,0 +1,58 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.17 inserted above C4.16",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 253,
+  "old": "- **What is open, exactly:** (MF) at prime bases outside the class of Corollary Y3\\*;",
+  "new": "- **What is open, exactly:** (MF) at prime bases outside the class of Corollary Y3\\* [2026-12-25: also proved for every rectangle with\n  |X| ≥ T₀, see C4.17];",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 406,
+  "old": "K = ⌊B/2⌋, and there is no hypothesis on fibres.\"",
+  "new": "K = ⌊B/2⌋, and there is no hypothesis on fibres.\" [2026-12-25: the second form is used in C4.17 for an inverse statement and Theorem L.]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.16;",
+  "new": "- **Separated families (C4.5–C4.17;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 140,
+  "old": "Second differences of the window give identities and\n  confinement lemmas at every base, and for prime-base rectangles whose prefixes contain a tight cluster the bound of the\n  wanted shape is proved; in general the exponent s + 4/3 stands, and a bound trading prefixes against columns is still what\n  is missing (C4.16). No",
+  "new": "At prime bases the bound of the wanted shape is now proved for\n  rectangles whose prefixes contain a tight cluster (C4.16) and for every rectangle with a large prefix set (C4.17; this has\n  content only for long blocks and is tested on no data); between the two, the exponent s + 4/3 stands. No",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 473,
+  "old": "it is proved only when the prefixes contain a tight cluster (C4.16), and what is left there is the\n    rectangles in which every triple of prefixes and every triple of columns has a confinement count above the target.",
+  "new": "it is proved only when the prefixes contain a tight cluster (C4.16) or the prefix set is large (|X| at least a\n    threshold T₀ of order p^(3/4)·b^(3s/4), C4.17), and what is left there is the rectangles below T₀ in which every triple of\n    prefixes and every triple of columns has a confinement count above the target.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 478,
+  "old": "`W3/C4-M12.md`, `W3/C4-M13.md`.)",
+  "new": "`W3/C4-M12.md`, `W3/C4-M13.md`, `W3/C4-M14.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "4 COPY entries (C4.17); ID C4.17",
+  "times": 1
+ }
+]

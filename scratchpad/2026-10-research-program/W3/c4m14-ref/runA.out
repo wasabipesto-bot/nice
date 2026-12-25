@@ -1,0 +1,43 @@
+(a) p: c_p; least s with T0 <= min(N_x, 30B); least s with T0 <= B
+  p=2: c_p = 283.9; instance possible from s = 20; T0 <= B from s = 20
+  p=3: c_p = 646.3; instance possible from s = 13; T0 <= B from s = 16
+  p=5: c_p = 261.1; instance possible from s = 7; T0 <= B from s = 11
+  p=7: c_p = 271.8; instance possible from s = 6; T0 <= B from s = 9
+  p=11: c_p = 272.7; instance possible from s = 4; T0 <= B from s = 8
+  p=13: c_p = 270.8; instance possible from s = 4; T0 <= B from s = 8
+  p=17: c_p = 266.4; instance possible from s = 4; T0 <= B from s = 8
+  p=19: c_p = 264.3; instance possible from s = 3; T0 <= B from s = 7
+  p=23: c_p = 260.3; instance possible from s = 3; T0 <= B from s = 7
+  p=29: c_p = 255.3; instance possible from s = 3; T0 <= B from s = 7
+  p=31: c_p = 253.9; instance possible from s = 3; T0 <= B from s = 7
+  p=37: c_p = 250.1; instance possible from s = 3; T0 <= B from s = 7
+  p=41: c_p = 247.9; instance possible from s = 3; T0 <= B from s = 7
+  p=43: c_p = 246.9; instance possible from s = 3; T0 <= B from s = 7
+  p=47: c_p = 245.0; instance possible from s = 3; T0 <= B from s = 6
+  p=53: c_p = 242.6; instance possible from s = 3; T0 <= B from s = 6
+  p=59: c_p = 240.5; instance possible from s = 3; T0 <= B from s = 6
+  p=61: c_p = 239.8; instance possible from s = 3; T0 <= B from s = 6
+  p=67: c_p = 238.1; instance possible from s = 3; T0 <= B from s = 6
+  p=71: c_p = 237.0; instance possible from s = 3; T0 <= B from s = 6
+  p=73: c_p = 236.5; instance possible from s = 3; T0 <= B from s = 6
+  p=79: c_p = 235.1; instance possible from s = 3; T0 <= B from s = 6
+  p=83: c_p = 234.2; instance possible from s = 3; T0 <= B from s = 6
+  p=89: c_p = 233.0; instance possible from s = 3; T0 <= B from s = 6
+  p=97: c_p = 231.5; instance possible from s = 3; T0 <= B from s = 6
+  p=101: c_p = 230.9; instance possible from s = 3; T0 <= B from s = 6
+(b) p = 2, X = {x = x0 mod 32}, columns jB/4:
+  s=6: B=64, |X| = 2, the four windows equal on X: yes; |Y(X)| = 4; T0 = 689 (|X| >= T0: no)
+  s=7: B=128, |X| = 4, the four windows equal on X: yes; |Y(X)| = 4; T0 = 1159 (|X| >= T0: no)
+  s=8: B=256, |X| = 8, the four windows equal on X: yes; |Y(X)| = 4; T0 = 1949 (|X| >= T0: no)
+  s=9: B=512, |X| = 16, the four windows equal on X: yes; |Y(X)| = 4; T0 = 3277 (|X| >= T0: no)
+  s=10: B=1024, |X| = 32, the four windows equal on X: yes; |Y(X)| = 4; T0 = 5512 (|X| >= T0: no)
+  s=11: B=2048, |X| = 64, the four windows equal on X: yes; |Y(X)| = 4; T0 = 9270 (|X| >= T0: no)
+  s=12: B=4096, |X| = 128, the four windows equal on X: yes; |Y(X)| = 4; T0 = 15590 (|X| >= T0: no)
+  |X| = B/32 >= T0 first at s = 40 (B = 2^40)
+PROF b=7 s=2: closed sets (|X| >= 2, |Y| >= 1) 15910; m(2..6,8) = 6 4 2 2 2 2; largest r with m(r) >= 2: 12; max m(r) r/(B b^(1/3)) 0.2560 (r = 12); m1(2,3,4,6) = 15 5 3 2; max m1(r) r/(B b^(1/3)) 0.3201 (r = 2)
+PROF b=11 s=2: closed sets (|X| >= 2, |Y| >= 1) 222145; m(2..6,8) = 5 4 2 2 2 2; largest r with m(r) >= 2: 9; max m(r) r/(B b^(1/3)) 0.0669 (r = 9); m1(2,3,4,6) = 18 6 4 2; max m1(r) r/(B b^(1/3)) 0.1338 (r = 2)
+PROF b=13 s=2: closed sets (|X| >= 2, |Y| >= 1) 637060; m(2..6,8) = 5 3 2 2 2 2; largest r with m(r) >= 2: 18; max m(r) r/(B b^(1/3)) 0.0906 (r = 18); m1(2,3,4,6) = 27 8 7 2; max m1(r) r/(B b^(1/3)) 0.1359 (r = 2)
+PROF b=5 s=3: closed sets (|X| >= 2, |Y| >= 1) 50349; m(2..6,8) = 4 3 2 2 2 2; largest r with m(r) >= 2: 12; max m(r) r/(B b^(1/3)) 0.1123 (r = 12); m1(2,3,4,6) = 13 9 4 3; max m1(r) r/(B b^(1/3)) 0.1263 (r = 3)
+PROF b=7 s=3: closed sets (|X| >= 2, |Y| >= 1) 792211; m(2..6,8) = 5 4 3 2 2 2; largest r with m(r) >= 2: 18; max m(r) r/(B b^(1/3)) 0.0549 (r = 18); m1(2,3,4,6) = 35 13 6 6; max m1(r) r/(B b^(1/3)) 0.1067 (r = 2)
+PROF b=5 s=4: closed sets (|X| >= 2, |Y| >= 1) 1309092; m(2..6,8) = 4 3 2 2 2 2; largest r with m(r) >= 2: 15; max m(r) r/(B b^(1/3)) 0.0281 (r = 15); m1(2,3,4,6) = 26 20 20 13; max m1(r) r/(B b^(1/3)) 0.0936 (r = 5)
+PROF b=17 s=2: closed sets (|X| >= 2, |Y| >= 1) 3061786; m(2..6,8) = 5 3 3 2 2 2; largest r with m(r) >= 2: 13; max m(r) r/(B b^(1/3)) 0.0350 (r = 13); m1(2,3,4,6) = 12 9 3 2; max m1(r) r/(B b^(1/3)) 0.0458 (r = 17)

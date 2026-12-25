@@ -1,0 +1,159 @@
+PROF14 b=7 s=4 B=2401 prime=1: closed nodes 39728405, time 511.6 s; S2 check (|Y|>=2: |X|<=30B) failures 0, mutant (|X|<=ceil(b^(1/3))) failures 5863706
+table r: m(r) m(r)*r/(B b^(1/3)) | m1(r) m1(r)*r/(B b^(1/3))
+  r=2: 6 0.0026 | 83 0.0361
+  r=3: 3 0.0020 | 42 0.0274
+  r=4: 3 0.0026 | 42 0.0366
+  r=5: 3 0.0033 | 42 0.0457
+  r=6: 2 0.0026 | 42 0.0549
+  r=7: 2 0.0030 | 42 0.0640
+  r=8: 2 0.0035 | 41 0.0714
+  r=9: 2 0.0039 | 13 0.0255
+  r=10: 2 0.0044 | 6 0.0131
+  r=11: 2 0.0048 | 4 0.0096
+  r=12: 2 0.0052 | 2 0.0052
+  r=13: 2 0.0057 | 2 0.0057
+  r=14: 2 0.0061 | 2 0.0061
+  r=15: 2 0.0065 | 2 0.0065
+  r=16: 2 0.0070 | 2 0.0070
+  r=17: 2 0.0074 | 2 0.0074
+  r=18: 2 0.0078 | 2 0.0078
+  r=19: 2 0.0083 | 2 0.0083
+  r=20: 2 0.0087 | 2 0.0087
+  r=21: 2 0.0091 | 2 0.0091
+  r=22: 2 0.0096 | 2 0.0096
+  r=23: 2 0.0100 | 2 0.0100
+  r=24: 2 0.0105 | 2 0.0105
+  r=25: 2 0.0109 | 2 0.0109
+  r=26: 2 0.0113 | 2 0.0113
+  r=27: 0 0.0000 | 2 0.0118
+  r=28: 0 0.0000 | 2 0.0122
+  r=29: 0 0.0000 | 2 0.0126
+  r=30: 0 0.0000 | 2 0.0131
+  r=31: 0 0.0000 | 2 0.0135
+  r=32: 0 0.0000 | 2 0.0139
+  r=33: 0 0.0000 | 2 0.0144
+  r=34: 0 0.0000 | 2 0.0148
+  r=35: 0 0.0000 | 2 0.0152
+  r=36: 0 0.0000 | 2 0.0157
+  r=37: 0 0.0000 | 2 0.0161
+  r=38: 0 0.0000 | 2 0.0165
+  r=39: 0 0.0000 | 2 0.0170
+  r=40: 0 0.0000 | 2 0.0174
+  r=41: 0 0.0000 | 2 0.0179
+  r=42: 0 0.0000 | 2 0.0183
+TWO-FIBRE r=2 m=6 (attained at |Y|=2) m*r/(B b^(1/3))=0.0026
+   X (6): 4067 7236 8373 10946 12776 16093 
+   gcd of prefix differences 1 (v_b 0); fibres met 3: 0 1 6 ; residues of x mod b: 0 1 5 
+   Y (2): 800 801 
+   column differences (consecutive, v_b): 1(0) ; gcd 1 (v_b 0)
+ANY r=2 m=83 (attained at |Y|=2) m*r/(B b^(1/3))=0.0361
+   X (83): 3015 3113 3358 3456 3701 3799 4044 4142 4238 4387 4485 4730 4828 5073 5171 5416 5514 5690 5759 5857 6102 6200 6445 6543 ...
+   gcd of prefix differences 1 (v_b 0); fibres met 1: 6 ; residues of x mod b: 3 5 6 
+   Y (2): 0 102 
+   column differences (consecutive, v_b): 102(0) ; gcd 102 (v_b 0)
+TWO-FIBRE r=3 m=3 (attained at |Y|=3) m*r/(B b^(1/3))=0.0020
+   X (3): 13543 14140 15124 
+   gcd of prefix differences 3 (v_b 0); fibres met 3: 0 1 6 ; residues of x mod b: 0 4 5 
+   Y (3): 264 265 267 
+   column differences (consecutive, v_b): 1(0) 2(0) ; gcd 1 (v_b 0)
+ANY r=3 m=42 (attained at |Y|=7) m*r/(B b^(1/3))=0.0274
+   X (42): 2401 2744 3087 3430 3773 4116 4459 4802 5145 5488 5831 6174 6517 6860 7203 7546 7889 8232 8575 8918 9261 9604 9947 10290 ...
+   gcd of prefix differences 343 (v_b 3); fibres met 1: 0 ; residues of x mod b: 0 
+   Y (7): 0 343 686 1029 1372 1715 2058 
+   column differences (consecutive, v_b): 343(3) 343(3) 343(3) 343(3) 343(3) 343(3) ; gcd 343 (v_b 3)
+TWO-FIBRE r=4 m=3 (attained at |Y|=4) m*r/(B b^(1/3))=0.0026
+   X (3): 13633 14321 16055 
+   gcd of prefix differences 2 (v_b 0); fibres met 2: 1 6 ; residues of x mod b: 4 6 
+   Y (4): 602 798 799 800 
+   column differences (consecutive, v_b): 196(2) 1(0) 1(0) ; gcd 1 (v_b 0)
+ANY r=4 m=42 (attained at |Y|=7) m*r/(B b^(1/3))=0.0366
+   X (42): 2401 2744 3087 3430 3773 4116 4459 4802 5145 5488 5831 6174 6517 6860 7203 7546 7889 8232 8575 8918 9261 9604 9947 10290 ...
+   gcd of prefix differences 343 (v_b 3); fibres met 1: 0 ; residues of x mod b: 0 
+   Y (7): 0 343 686 1029 1372 1715 2058 
+   column differences (consecutive, v_b): 343(3) 343(3) 343(3) 343(3) 343(3) 343(3) ; gcd 343 (v_b 3)
+TWO-FIBRE r=5 m=3 (attained at |Y|=5) m*r/(B b^(1/3))=0.0033
+   X (3): 3993 4479 4484 
+   gcd of prefix differences 1 (v_b 0); fibres met 2: 1 6 ; residues of x mod b: 3 4 6 
+   Y (5): 796 797 799 800 801 
+   column differences (consecutive, v_b): 1(0) 2(0) 1(0) 1(0) ; gcd 1 (v_b 0)
+ANY r=5 m=42 (attained at |Y|=7) m*r/(B b^(1/3))=0.0457
+   X (42): 2401 2744 3087 3430 3773 4116 4459 4802 5145 5488 5831 6174 6517 6860 7203 7546 7889 8232 8575 8918 9261 9604 9947 10290 ...
+   gcd of prefix differences 343 (v_b 3); fibres met 1: 0 ; residues of x mod b: 0 
+   Y (7): 0 343 686 1029 1372 1715 2058 
+   column differences (consecutive, v_b): 343(3) 343(3) 343(3) 343(3) 343(3) 343(3) ; gcd 343 (v_b 3)
+TWO-FIBRE r=6 m=2 (attained at |Y|=6) m*r/(B b^(1/3))=0.0026
+   X (2): 9602 9606 
+   gcd of prefix differences 4 (v_b 0); fibres met 2: 1 6 ; residues of x mod b: 2 5 
+   Y (6): 1 8 15 22 29 1698 
+   column differences (consecutive, v_b): 7(1) 7(1) 7(1) 7(1) 1669(0) ; gcd 1 (v_b 0)
+ANY r=6 m=42 (attained at |Y|=7) m*r/(B b^(1/3))=0.0549
+   X (42): 2401 2744 3087 3430 3773 4116 4459 4802 5145 5488 5831 6174 6517 6860 7203 7546 7889 8232 8575 8918 9261 9604 9947 10290 ...
+   gcd of prefix differences 343 (v_b 3); fibres met 1: 0 ; residues of x mod b: 0 
+   Y (7): 0 343 686 1029 1372 1715 2058 
+   column differences (consecutive, v_b): 343(3) 343(3) 343(3) 343(3) 343(3) 343(3) ; gcd 343 (v_b 3)
+TWO-FIBRE r=8 m=2 (attained at |Y|=8) m*r/(B b^(1/3))=0.0035
+   X (2): 4559 16569 
+   gcd of prefix differences 12010 (v_b 0); fibres met 2: 0 1 ; residues of x mod b: 0 2 
+   Y (8): 1 100 200 900 1500 1600 2200 2300 
+   column differences (consecutive, v_b): 99(0) 100(0) 700(1) 600(0) 100(0) 600(0) 100(0) ; gcd 1 (v_b 0)
+ANY r=8 m=41 (attained at |Y|=8) m*r/(B b^(1/3))=0.0714
+   X (41): 3015 3358 3701 4044 4387 4730 5073 5416 5759 6102 6445 6788 7131 7474 7817 8160 8503 8846 9189 9532 9875 10218 10561 10904 ...
+   gcd of prefix differences 343 (v_b 3); fibres met 1: 6 ; residues of x mod b: 5 
+   Y (8): 0 102 343 686 1029 1372 1715 2058 
+   column differences (consecutive, v_b): 102(0) 241(0) 343(3) 343(3) 343(3) 343(3) 343(3) ; gcd 1 (v_b 0)
+TWO-FIBRE r=10 m=2 (attained at |Y|=10) m*r/(B b^(1/3))=0.0044
+   X (2): 9605 14584 
+   gcd of prefix differences 4979 (v_b 0); fibres met 2: 1 6 ; residues of x mod b: 1 3 
+   Y (10): 5 248 383 626 1706 1719 1949 2084 2089 2327 
+   column differences (consecutive, v_b): 243(0) 135(0) 243(0) 1080(0) 13(0) 230(0) 135(0) 5(0) 238(1) ; gcd 1 (v_b 0)
+ANY r=10 m=6 (attained at |Y|=10) m*r/(B b^(1/3))=0.0131
+   X (6): 3005 5063 7121 9179 11237 13295 
+   gcd of prefix differences 2058 (v_b 3); fibres met 1: 1 ; residues of x mod b: 2 
+   Y (10): 0 343 686 800 801 1029 1318 1372 1715 2058 
+   column differences (consecutive, v_b): 343(3) 343(3) 114(0) 1(0) 228(0) 289(0) 54(0) 343(3) 343(3) ; gcd 1 (v_b 0)
+TWO-FIBRE r=12 m=2 (attained at |Y|=12) m*r/(B b^(1/3))=0.0052
+   X (2): 3601 6003 
+   gcd of prefix differences 2402 (v_b 0); fibres met 2: 1 6 ; residues of x mod b: 3 4 
+   Y (12): 1 240 351 520 799 800 1080 1249 1360 1599 1640 1920 
+   column differences (consecutive, v_b): 239(0) 111(0) 169(0) 279(0) 1(0) 280(1) 169(0) 111(0) 239(0) 41(0) 280(1) ; gcd 1 (v_b 0)
+ANY r=12 m=2 (attained at |Y|=12) m*r/(B b^(1/3))=0.0052
+   X (2): 11907 12250 
+   gcd of prefix differences 343 (v_b 3); fibres met 1: 0 ; residues of x mod b: 0 
+   Y (12): 0 1 2 3 4 198 343 686 1029 1372 1715 2058 
+   column differences (consecutive, v_b): 1(0) 1(0) 1(0) 1(0) 194(0) 145(0) 343(3) 343(3) 343(3) 343(3) 343(3) ; gcd 1 (v_b 0)
+TWO-FIBRE r=16 m=2 (attained at |Y|=16) m*r/(B b^(1/3))=0.0070
+   X (2): 4800 9604 
+   gcd of prefix differences 4804 (v_b 0); fibres met 2: 0 6 ; residues of x mod b: 0 5 
+   Y (16): 2 200 352 800 801 941 1081 1221 1250 1501 1600 1781 1921 2061 2201 2341 
+   column differences (consecutive, v_b): 198(0) 152(0) 448(1) 1(0) 140(1) 140(1) 140(1) 29(0) 251(0) 99(0) 181(0) 140(1) 140(1) 140(1) 140(1) ; gcd 1 (v_b 0)
+ANY r=16 m=2 (attained at |Y|=16) m*r/(B b^(1/3))=0.0070
+   X (2): 8400 8407 
+   gcd of prefix differences 7 (v_b 1); fibres met 1: 0 ; residues of x mod b: 0 
+   Y (16): 0 1 3 5 7 9 11 13 15 17 19 21 23 25 27 1386 
+   column differences (consecutive, v_b): 1(0) 2(0) 2(0) 2(0) 2(0) 2(0) 2(0) 2(0) 2(0) 2(0) 2(0) 2(0) 2(0) 2(0) 1359(0) ; gcd 1 (v_b 0)
+TWO-FIBRE r=20 m=2 (attained at |Y|=20) m*r/(B b^(1/3))=0.0087
+   X (2): 12776 12806 
+   gcd of prefix differences 30 (v_b 0); fibres met 2: 1 6 ; residues of x mod b: 1 3 
+   Y (20): 68 616 1718 2371 2372 2373 2374 2375 2376 2377 2380 2381 2384 2391 2394 2395 2397 2398 2399 2400 
+   column differences (consecutive, v_b): 548(0) 1102(0) 653(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 3(0) 1(0) 3(0) 7(1) 3(0) 1(0) 2(0) 1(0) 1(0) 1(0) ; gcd 1 (v_b 0)
+ANY r=20 m=2 (attained at |Y|=20) m*r/(B b^(1/3))=0.0087
+   X (2): 7134 12952 
+   gcd of prefix differences 5818 (v_b 0); fibres met 1: 1 ; residues of x mod b: 1 2 
+   Y (20): 0 17 153 289 408 425 544 561 680 697 816 833 952 969 1088 1105 1224 1241 1360 1496 
+   column differences (consecutive, v_b): 17(0) 136(0) 136(0) 119(1) 17(0) 119(1) 17(0) 119(1) 17(0) 119(1) 17(0) 119(1) 17(0) 119(1) 17(0) 119(1) 17(0) 119(1) 136(0) ; gcd 17 (v_b 0)
+TWO-FIBRE r=24 m=2 (attained at |Y|=26) m*r/(B b^(1/3))=0.0105
+   X (2): 9603 14407 
+   gcd of prefix differences 4804 (v_b 0); fibres met 2: 1 6 ; residues of x mod b: 1 6 
+   Y (26): 100 120 240 260 380 400 520 540 660 680 800 820 940 960 1080 1240 1360 1380 1500 1520 1640 1660 1780 2060 ...
+   column differences (consecutive, v_b): 20(0) 120(0) 20(0) 120(0) 20(0) 120(0) 20(0) 120(0) 20(0) 120(0) 20(0) 120(0) 20(0) 120(0) 160(0) 120(0) 20(0) 120(0) 20(0) 120(0) 20(0) 120(0) 280(1) 20(0) ; gcd 20 (v_b 0)
+ANY r=24 m=2 (attained at |Y|=24) m*r/(B b^(1/3))=0.0105
+   X (2): 9193 9214 
+   gcd of prefix differences 21 (v_b 1); fibres met 1: 1 ; residues of x mod b: 2 
+   Y (24): 0 787 789 792 794 796 797 798 799 800 801 802 803 804 805 806 807 808 809 810 811 812 814 816 
+   column differences (consecutive, v_b): 787(0) 2(0) 3(0) 2(0) 2(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 1(0) 2(0) 2(0) ; gcd 1 (v_b 0)
+TWO-FIBRE r=32 m=0 (attained at |Y|=0) m*r/(B b^(1/3))=0.0000
+ANY r=32 m=2 (attained at |Y|=37) m*r/(B b^(1/3))=0.0139
+   X (2): 4200 12607 
+   gcd of prefix differences 8407 (v_b 1); fibres met 1: 0 ; residues of x mod b: 0 
+   Y (37): 0 40 80 120 160 200 240 280 320 360 400 440 480 560 600 640 680 720 760 800 840 880 920 1000 ...
+   column differences (consecutive, v_b): 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 80(0) 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 40(0) 80(0) 80(0) ; gcd 1 (v_b 0)
