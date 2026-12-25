@@ -1,0 +1,79 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.14 inserted above C4.13",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 240,
+  "old": "to (NF) with some absolute c₀ and (S2p), both\n  open;",
+  "new": "to (NF) with some absolute c₀ and (S2p), both\n  open [2026-12-25: (S2p) is proved, with b^s, Theorem S2 of C4.14; (MF) at prime bases rests on (NF) alone];",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 264,
+  "old": "(S2p) is needed only for |Y| ≤ c₀. **(MFp)**",
+  "new": "(S2p) is needed only for |Y| ≤ c₀ [2026-12-25: (S2p) is proved, with b^s, Theorem S2 of C4.14; (MF) at prime bases rests on (NF) alone]. **(MFp)**",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 278,
+  "old": "- **What is open, exactly:** (MF); (NF) with an absolute c₀; (S2p); (MFp);",
+  "new": "- **What is open, exactly:** (MF); (NF) with an absolute c₀; (S2p) [2026-12-25: (S2p) is proved, with b^s, Theorem S2 of C4.14; (MF) at prime bases rests on (NF) alone]; (MFp);",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 228,
+  "old": "as in C4.12 ((MF); (NF) with an absolute c₀; (S2p); (MFp);",
+  "new": "as in C4.12 ((MF); (NF) with an absolute c₀; (S2p) [2026-12-25: proved, C4.14]; (MFp);",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 328,
+  "old": "The two-column count: about b^s at primes (1.05 to 1.33·b^s), but",
+  "new": "The two-column count: about b^s at primes (1.05 to 1.33·b^s) [2026-12-25: at prime bases now proved to be at most 30·b^s,\n  Theorem S2 of C4.14; it is still blind to |Y|], but",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.13;",
+  "new": "- **Separated families (C4.5–C4.14;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 137,
+  "old": "whole rectangles are open (the statements (MF) and (F0), composite bases, s = 1). No",
+  "new": "whole rectangles are open (the statements (MF) and (F0), composite bases, s = 1); at prime bases a\n  rectangle with two or more columns has at most 30·b^s prefixes (proved, C4.14), and the bound for rectangles meeting\n  several fibres there rests on one open statement, (NF). No",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 469,
+  "old": " At prime bases (MF) is reduced to two open\n    statements (C4.12): (NF) every triple of valid prefixes meeting two fibres has at most c₀ common columns, c₀ absolute\n    (false with c₀ = 4: a triple at b = 19 has five), and (S2p) every such rectangle meeting two fibres with |Y| ≥ 2 has\n    |X| ≤ C·b^(s+1/3).",
+  "new": " At prime bases with s ≥ 2, (MF) follows from (NF)\n    alone (C4.12, C4.14; a rectangle with two columns has at most 30·b^s prefixes, proved): (NF) every triple of valid\n    prefixes meeting two fibres has at most c₀ common columns, c₀ absolute (false with c₀ = 4: a triple at b = 19 has five).\n    Also open there: a bound for the common columns of a pair of prefixes (data: about √B).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 475,
+  "old": "`W3/C4-M9.md`, `W3/C4-M10.md`.)",
+  "new": "`W3/C4-M9.md`, `W3/C4-M10.md`, `W3/C4-M11.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "6 COPY entries (C4.14); ID C4.14",
+  "times": 1
+ }
+]

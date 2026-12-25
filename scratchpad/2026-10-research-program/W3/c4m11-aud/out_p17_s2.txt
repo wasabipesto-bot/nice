@@ -1,0 +1,4 @@
+p=17 s=2 B=289 Nx=4624 K=144 pairs=41616
+ A: fail(M2>form1)=0 fail(form1>form2)=0 fail(form2>30B)=0  max M2/form1=0.0037 at (y,y')=(0,1) M2=12; max form2/(30B)=0.5810
+ A: max M2=12 (=0.0415 B) at (0,1); max M2 by v: v0:12 v1:4
+ B: fail(cong)=0 fail(open arc)=0 fail(closed |.|<=N-1)=0  mutation(half-length N-B) violations=262

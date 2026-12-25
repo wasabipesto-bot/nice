@@ -1,0 +1,6 @@
+p=11 s=2 B=121 Nx=1210 K=60 pairs=7260
+ A: fail(M2>form1)=0 fail(form1>form2)=0 fail(form2>30B)=0  max M2/form1=0.0115 at (y,y')=(0,112) M2=18; max form2/(30B)=0.6305
+ A: max M2=18 (=0.1488 B) at (0,112); max M2 by v: v0:18 v1:4
+ B: fail(cong)=0 fail(open arc)=0 fail(closed |.|<=N-1)=0  mutation(half-length N-B) violations=104
+ C: W2 cases=428340 fail=0 max ratio=0.4042; mutant (Nx^2/q'+Nx) violations=32063
+ C: Lemma G fail=0; mutant gamma=1 violations=13200

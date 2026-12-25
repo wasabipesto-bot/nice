@@ -1,0 +1,69 @@
+S2 p=2 s=2: pairs 6; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 0; mutant S2 <= N_x/sqrt q fails 5; mutant without error term fails 0
+  largest S2 = 4 = 1.0000 b^s (y = 0, 2); largest S2/bound 0.0896; true largest two-column class 1 = 0.2500 b^s (y = 0, 1)
+  by v: v=0: S2 0.7500 b^s, S2/bound 0.0755, class 0.2500 b^s; v=1: S2 1.0000 b^s, S2/bound 0.0896, class 0.2500 b^s;
+S2 p=2 s=3: pairs 28; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 0; mutant S2 <= N_x/sqrt q fails 22; mutant without error term fails 0
+  largest S2 = 5 = 0.6250 b^s (y = 1, 4); largest S2/bound 0.0601; true largest two-column class 2 = 0.2500 b^s (y = 0, 1)
+  by v: v=0: S2 0.6250 b^s, S2/bound 0.0601, class 0.2500 b^s; v=1: S2 0.6250 b^s, S2/bound 0.0534, class 0.2500 b^s; v=2: S2 0.5000 b^s, S2/bound 0.0369, class 0.1250 b^s;
+S2 p=2 s=4: pairs 120; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 5; mutant S2 <= N_x/sqrt q fails 82; mutant without error term fails 0
+  largest S2 = 8 = 0.5000 b^s (y = 4, 6); largest S2/bound 0.0506; true largest two-column class 3 = 0.1875 b^s (y = 0, 1)
+  by v: v=0: S2 0.3750 b^s, S2/bound 0.0426, class 0.1875 b^s; v=1: S2 0.5000 b^s, S2/bound 0.0506, class 0.1250 b^s; v=2: S2 0.3750 b^s, S2/bound 0.0329, class 0.1250 b^s; v=3: S2 0.5000 b^s, S2/bound 0.0368, class 0.1250 b^s;
+S2 p=2 s=5: pairs 496; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 30; mutant S2 <= N_x/sqrt q fails 284; mutant without error term fails 0
+  largest S2 = 16 = 0.5000 b^s (y = 8, 24); largest S2/bound 0.0405; true largest two-column class 4 = 0.1250 b^s (y = 0, 16)
+  by v: v=0: S2 0.2188 b^s, S2/bound 0.0317, class 0.1250 b^s; v=1: S2 0.3125 b^s, S2/bound 0.0405, class 0.0938 b^s; v=2: S2 0.2500 b^s, S2/bound 0.0282, class 0.0938 b^s; v=3: S2 0.2500 b^s, S2/bound 0.0238, class 0.0625 b^s; v=4: S2 0.5000 b^s, S2/bound 0.0390, class 0.1250 b^s;
+S2 p=2 s=6: pairs 2016; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 87; mutant S2 <= N_x/sqrt q fails 854; mutant without error term fails 0
+  largest S2 = 32 = 0.5000 b^s (y = 16, 48); largest S2/bound 0.0419; true largest two-column class 8 = 0.1250 b^s (y = 0, 32)
+  by v: v=0: S2 0.1562 b^s, S2/bound 0.0300, class 0.0781 b^s; v=1: S2 0.1875 b^s, S2/bound 0.0323, class 0.0625 b^s; v=2: S2 0.1875 b^s, S2/bound 0.0282, class 0.0469 b^s; v=3: S2 0.1250 b^s, S2/bound 0.0159, class 0.0469 b^s; v=4: S2 0.2500 b^s, S2/bound 0.0262, class 0.0312 b^s; v=5: S2 0.5000 b^s, S2/bound 0.0419, class 0.1250 b^s;
+S2 p=2 s=7: pairs 8128; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 306; mutant S2 <= N_x/sqrt q fails 332; mutant without error term fails 0
+  largest S2 = 64 = 0.5000 b^s (y = 32, 96); largest S2/bound 0.0450; true largest two-column class 16 = 0.1250 b^s (y = 0, 64)
+  by v: v=0: S2 0.0859 b^s, S2/bound 0.0222, class 0.0469 b^s; v=1: S2 0.1406 b^s, S2/bound 0.0327, class 0.0391 b^s; v=2: S2 0.0938 b^s, S2/bound 0.0191, class 0.0234 b^s; v=3: S2 0.0938 b^s, S2/bound 0.0163, class 0.0156 b^s; v=4: S2 0.1250 b^s, S2/bound 0.0179, class 0.0156 b^s; v=5: S2 0.2500 b^s, S2/bound 0.0288, class 0.0312 b^s; v=6: S2 0.5000 b^s, S2/bound 0.0450, class 0.1250 b^s;
+S2 p=2 s=8: pairs 32640; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 1320; mutant S2 <= N_x/sqrt q fails 540; mutant without error term fails 0
+  largest S2 = 128 = 0.5000 b^s (y = 64, 192); largest S2/bound 0.0478; true largest two-column class 32 = 0.1250 b^s (y = 0, 128)
+  by v: v=0: S2 0.0781 b^s, S2/bound 0.0275, class 0.0430 b^s; v=1: S2 0.0742 b^s, S2/bound 0.0236, class 0.0234 b^s; v=2: S2 0.0781 b^s, S2/bound 0.0218, class 0.0195 b^s; v=3: S2 0.0469 b^s, S2/bound 0.0112, class 0.0117 b^s; v=4: S2 0.0625 b^s, S2/bound 0.0124, class 0.0078 b^s; v=5: S2 0.1250 b^s, S2/bound 0.0199, class 0.0078 b^s; v=6: S2 0.2500 b^s, S2/bound 0.0312, class 0.0312 b^s; v=7: S2 0.5000 b^s, S2/bound 0.0478, class 0.1250 b^s;
+S2 p=2 s=9: pairs 130816; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 5383; mutant S2 <= N_x/sqrt q fails 738; mutant without error term fails 0
+  largest S2 = 256 = 0.5000 b^s (y = 128, 384); largest S2/bound 0.0503; true largest two-column class 64 = 0.1250 b^s (y = 0, 256)
+  by v: v=0: S2 0.0391 b^s, S2/bound 0.0188, class 0.0215 b^s; v=1: S2 0.0684 b^s, S2/bound 0.0298, class 0.0215 b^s; v=2: S2 0.0391 b^s, S2/bound 0.0150, class 0.0098 b^s; v=3: S2 0.0391 b^s, S2/bound 0.0129, class 0.0078 b^s; v=4: S2 0.0312 b^s, S2/bound 0.0086, class 0.0039 b^s; v=5: S2 0.0625 b^s, S2/bound 0.0138, class 0.0039 b^s; v=6: S2 0.1250 b^s, S2/bound 0.0217, class 0.0078 b^s; v=7: S2 0.2500 b^s, S2/bound 0.0334, class 0.0312 b^s; v=8: S2 0.5000 b^s, S2/bound 0.0503, class 0.1250 b^s;
+S2 p=3 s=2: pairs 36; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 8; mutant S2 <= N_x/sqrt q fails 20; mutant without error term fails 0
+  largest S2 = 12 = 1.3333 b^s (y = 3, 6); largest S2/bound 0.0690; true largest two-column class 3 = 0.3333 b^s (y = 0, 1)
+  by v: v=0: S2 1.1111 b^s, S2/bound 0.0690, class 0.3333 b^s; v=1: S2 1.3333 b^s, S2/bound 0.0662, class 0.2222 b^s;
+S2 p=3 s=3: pairs 351; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 72; mutant S2 <= N_x/sqrt q fails 28; mutant without error term fails 0
+  largest S2 = 36 = 1.3333 b^s (y = 9, 18); largest S2/bound 0.0684; true largest two-column class 6 = 0.2222 b^s (y = 0, 1)
+  by v: v=0: S2 0.5926 b^s, S2/bound 0.0508, class 0.2222 b^s; v=1: S2 0.6667 b^s, S2/bound 0.0459, class 0.1481 b^s; v=2: S2 1.3333 b^s, S2/bound 0.0684, class 0.2222 b^s;
+S2 p=3 s=4: pairs 3240; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 628; mutant S2 <= N_x/sqrt q fails 91; mutant without error term fails 0
+  largest S2 = 108 = 1.3333 b^s (y = 27, 54); largest S2/bound 0.0766; true largest two-column class 18 = 0.2222 b^s (y = 0, 27)
+  by v: v=0: S2 0.2716 b^s, S2/bound 0.0367, class 0.1111 b^s; v=1: S2 0.4444 b^s, S2/bound 0.0486, class 0.0370 b^s; v=2: S2 0.6667 b^s, S2/bound 0.0548, class 0.0247 b^s; v=3: S2 1.3333 b^s, S2/bound 0.0766, class 0.2222 b^s;
+S2 p=3 s=5: pairs 29403; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 4618; mutant S2 <= N_x/sqrt q fails 253; mutant without error term fails 0
+  largest S2 = 324 = 1.3333 b^s (y = 81, 162); largest S2/bound 0.0847; true largest two-column class 54 = 0.2222 b^s (y = 0, 81)
+  by v: v=0: S2 0.1646 b^s, S2/bound 0.0363, class 0.0741 b^s; v=1: S2 0.2222 b^s, S2/bound 0.0400, class 0.0165 b^s; v=2: S2 0.4444 b^s, S2/bound 0.0606, class 0.0123 b^s; v=3: S2 0.6667 b^s, S2/bound 0.0640, class 0.0247 b^s; v=4: S2 1.3333 b^s, S2/bound 0.0847, class 0.2222 b^s;
+S2 p=3 s=6: pairs 265356; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 42176; mutant S2 <= N_x/sqrt q fails 820; mutant without error term fails 0
+  largest S2 = 972 = 1.3333 b^s (y = 243, 486); largest S2/bound 0.0913; true largest two-column class 162 = 0.2222 b^s (y = 0, 243)
+  by v: v=0: S2 0.0796 b^s, S2/bound 0.0290, class 0.0370 b^s; v=1: S2 0.1481 b^s, S2/bound 0.0444, class 0.0082 b^s; v=2: S2 0.2222 b^s, S2/bound 0.0509, class 0.0082 b^s; v=3: S2 0.4444 b^s, S2/bound 0.0722, class 0.0041 b^s; v=4: S2 0.6667 b^s, S2/bound 0.0721, class 0.0247 b^s; v=5: S2 1.3333 b^s, S2/bound 0.0913, class 0.2222 b^s;
+S2 p=5 s=2: pairs 300; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 198; mutant S2 <= N_x/sqrt q fails 251; mutant without error term fails 0
+  largest S2 = 28 = 1.1200 b^s (y = 5, 20); largest S2/bound 0.0578; true largest two-column class 6 = 0.2400 b^s (y = 0, 22)
+  by v: v=0: S2 0.8000 b^s, S2/bound 0.0523, class 0.2400 b^s; v=1: S2 1.1200 b^s, S2/bound 0.0578, class 0.1600 b^s;
+S2 p=5 s=3: pairs 7750; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 4815; mutant S2 <= N_x/sqrt q fails 724; mutant without error term fails 0
+  largest S2 = 100 = 0.8000 b^s (y = 25, 100); largest S2/bound 0.0567; true largest two-column class 13 = 0.1040 b^s (y = 0, 54)
+  by v: v=0: S2 0.2480 b^s, S2/bound 0.0320, class 0.1040 b^s; v=1: S2 0.3840 b^s, S2/bound 0.0396, class 0.0320 b^s; v=2: S2 0.8000 b^s, S2/bound 0.0567, class 0.0320 b^s;
+S2 p=5 s=4: pairs 195000; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 127862; mutant S2 <= N_x/sqrt q fails 1311; mutant without error term fails 0
+  largest S2 = 500 = 0.8000 b^s (y = 125, 500); largest S2/bound 0.0723; true largest two-column class 26 = 0.0416 b^s (y = 0, 172)
+  by v: v=0: S2 0.0832 b^s, S2/bound 0.0223, class 0.0416 b^s; v=1: S2 0.1728 b^s, S2/bound 0.0374, class 0.0080 b^s; v=2: S2 0.3200 b^s, S2/bound 0.0484, class 0.0064 b^s; v=3: S2 0.8000 b^s, S2/bound 0.0723, class 0.0320 b^s;
+S2 p=7 s=2: pairs 1176; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 1803; mutant S2 <= N_x/sqrt q fails 1032; mutant without error term fails 0
+  largest S2 = 54 = 1.1020 b^s (y = 7, 42); largest S2/bound 0.0565; true largest two-column class 15 = 0.3061 b^s (y = 0, 4)
+  by v: v=0: S2 0.6122 b^s, S2/bound 0.0420, class 0.3061 b^s; v=1: S2 1.1020 b^s, S2/bound 0.0565, class 0.0612 b^s;
+S2 p=7 s=3: pairs 58653; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 85271; mutant S2 <= N_x/sqrt q fails 990; mutant without error term fails 0
+  largest S2 = 294 = 0.8571 b^s (y = 49, 294); largest S2/bound 0.0653; true largest two-column class 35 = 0.1020 b^s (y = 0, 102)
+  by v: v=0: S2 0.1778 b^s, S2/bound 0.0292, class 0.1020 b^s; v=1: S2 0.2799 b^s, S2/bound 0.0349, class 0.0292 b^s; v=2: S2 0.8571 b^s, S2/bound 0.0653, class 0.0175 b^s;
+S2 p=11 s=2: pairs 7260; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 29676; mutant S2 <= N_x/sqrt q fails 4230; mutant without error term fails 0
+  largest S2 = 130 = 1.0744 b^s (y = 11, 110); largest S2/bound 0.0577; true largest two-column class 18 = 0.1488 b^s (y = 0, 112)
+  by v: v=0: S2 0.3884 b^s, S2/bound 0.0300, class 0.1488 b^s; v=1: S2 1.0744 b^s, S2/bound 0.0577, class 0.0331 b^s;
+S2 p=13 s=2: pairs 14196; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 84198; mutant S2 <= N_x/sqrt q fails 1750; mutant without error term fails 0
+  largest S2 = 180 = 1.0651 b^s (y = 26, 143); largest S2/bound 0.0587; true largest two-column class 27 = 0.1598 b^s (y = 0, 36)
+  by v: v=0: S2 0.3373 b^s, S2/bound 0.0275, class 0.1598 b^s; v=1: S2 1.0651 b^s, S2/bound 0.0587, class 0.0296 b^s;
+S2 p=17 s=2: pairs 41616; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 435900; mutant S2 <= N_x/sqrt q fails 556; mutant without error term fails 0
+  largest S2 = 304 = 1.0519 b^s (y = 51, 238); largest S2/bound 0.0608; true largest two-column class 12 = 0.0415 b^s (y = 0, 1)
+  by v: v=0: S2 0.2561 b^s, S2/bound 0.0229, class 0.0415 b^s; v=1: S2 1.0519 b^s, S2/bound 0.0608, class 0.0138 b^s;
+S2 p=19 s=2: pairs 64980; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 869696; mutant S2 <= N_x/sqrt q fails 101; mutant without error term fails 0
+  largest S2 = 378 = 1.0471 b^s (y = 19, 342); largest S2/bound 0.0617; true largest two-column class 24 = 0.0665 b^s (y = 0, 195)
+  by v: v=0: S2 0.2299 b^s, S2/bound 0.0214, class 0.0665 b^s; v=1: S2 1.0471 b^s, S2/bound 0.0617, class 0.0111 b^s;
+S2 p=23 s=2: pairs 139656; Theorem S2 failures 0, S2 > 30 b^s: 0; Step 1 (D = g mod N, spread <= 2U-2 on every joint class) failures 0, mutant spread <= U-1 fails 2789433; mutant S2 <= N_x/sqrt q fails 11; mutant without error term fails 0
+  largest S2 = 550 = 1.0397 b^s (y = 23, 506); largest S2/bound 0.0636; true largest two-column class 33 = 0.0624 b^s (y = 0, 427)
+  by v: v=0: S2 0.1928 b^s, S2/bound 0.0193, class 0.0624 b^s; v=1: S2 1.0397 b^s, S2/bound 0.0636, class 0.0095 b^s;

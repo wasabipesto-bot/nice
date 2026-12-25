@@ -116,6 +116,69 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.14 Conjecture 4 at e = 1, prime bases: every (W\*) rectangle with two columns has at most 30·b^s prefixes (Theorem S2, by a Fejér majorant and one Weyl differencing); so (S2p) holds and (MF) at prime bases, s ≥ 2, follows from (NF) alone; unconditionally only |X||Y| ≤ 124.2·b^(s+4/3) (ours; written; one author, one referee with its own programs, Theorem S2 audited by a new reader; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 15:16–15:26 UTC, referee 15:29–15:33 and 15:49–15:50 UTC, audit 15:49–15:54 UTC; `W3/C4-M11.md`, files `W3/c4m11/`; referee `W3/C4-M11-REFEREE.md`, files `W3/c4m11-ref/`; audit `W3/C4-M11-AUDIT.md`, files `W3/c4m11-aud/`)
+
+- **Limits first.** Conjecture 4 is open in both directions. (MF) is NOT proved at any base: at prime bases it now rests on (NF)
+  (an absolute bound for the common columns of a triple of prefixes meeting two fibres), which is open and for which the data
+  give at most 5 in the ranges of C4.12. The unconditional bound for whole rectangles at prime bases (Proposition U) has the
+  exponent s + 4/3, a full power of b above the conjectured s + 1/3. The count does not reach the columns of a pair of prefixes
+  (the author's statement: the complete-block lemma fails there); the remarks on three columns and on composite bases are [J]
+  or opinion, not proved. Theorem S2 is for prime bases, s ≥ 2, e = 1 only. Corollary MF-NF and Proposition U rest on the
+  earlier theorems of this line (Proposition R9, Theorem F1 (a), Theorem C2′), each refereed once and never audited as a chain:
+  the audit of this round covers Theorem S2 and Corollary S2p only. Not in Lean.
+- **Where it comes from.** The author had written in `W3/C4-M9.md` that it could not bound the two-column count because its
+  chain works class by class; the director's lead (count directly: the phase of Lemma 2C in an arc of length 2/B, a Fejér or
+  Selberg majorant, Weyl differencing, and no logarithm on the main term because the leading denominator is a prime power)
+  held, with one correction at p = 3.
+- **The statements** (`W3/C4-M11.md` §2, §3), each with the referee's verdict. **Step 1** (proved; the referee's integer form,
+  derived from the window's definition without Lemma 2C): for two columns y < y′ of a (W\*) rectangle, δ = y′ − y, σ = y + y′,
+  g(x) = 3δx(Bx + σ) modulo pB² lies in 2pB − 1 consecutive residues for all x ∈ X. **Step 2** (proved): the Fejér kernel F_K is
+  ≥ 0 and ≥ 4K/π² for ‖θ‖ ≤ 1/(2K), K = ⌊B/2⌋. **Lemma W2 with Lemma Q** (proved): |S_h|² ≤ 2N_x²/q′_h + N_x(9 + 6 ln(pB)).
+  **Lemma G** (proved): Σ_{h≤H} √gcd(2h, q) ≤ γ_p·H for q a power of p, γ_p = 1 + p^(−1/2) (p odd), 1 + √2 (p = 2). **Theorem S2**
+  (proved), the referee's sentence: "at a prime base b = p with s ≥ 2, every (W\*) rectangle at e = 1 with two columns y < y′ has
+  |X| ≤ (π²/4)(N_x/K + 2√2·γ_p·N_x/√q + 2√(N_x(9 + 6 ln pB))) ≤ 29.23·b^s ≤ 30·b^s. Here q = pB/gcd(3δ, pB), N_x = (p − 1)B,
+  K = ⌊B/2⌋, and there is no hypothesis on fibres." The three uniform cases: 26.24 (p = 2), 29.23 (p = 3), 26.21 (p ≥ 5); the best
+  uniform constant of this argument is 29.23. The main term is of order p^((s+1+v)/2), v = v_p(δ) (p ≠ 3), so only v = s − 1
+  reaches b^s; at p = 3, q = 3^(s−v) (the factor 3 of 3δ costs a constant). **Corollary S2p** (proved): (S2p) holds, with b^s in
+  place of b^(s+1/3). **Corollary MF-NF** (proved): at a prime base with s ≥ 2, if every triple of valid prefixes meeting two
+  fibres has at most c₀ common columns, every (W\*) rectangle at e = 1 with |X|, |Y| ≥ 2 meeting two fibres has |X||Y| ≤
+  max(2|Y|, 30c₀·b^s), and every such rectangle has |X||Y| ≤ max(2|Y|, 30c₀·b^s, 6|Y| + (102 + 264.6·b^(1/3))·b^s) ≤ (2 + 30c₀ +
+  102 + 264.6·b^(1/3))·b^s (the referee: the last form needs c₀ ≥ 2/15). **Lemma V** and **Proposition U** (proved; a partial
+  result): at a prime base with s ≥ 2 and |Y| ≥ 2, |X||Y| ≤ min(30|Y|, 2p|Y|/b^s + 34p + 88.2·p^(4/3))·b^s ≤ 124.2·b^(s+4/3).
+- **The audit of Theorem S2** (`W3/C4-M11-AUDIT.md`; a reader that wrote none of the line): **verdict PROVED as stated**; no gap,
+  no statement used outside its hypotheses, no counterexample; every statement of its list proved as stated (Step 1 the same
+  polynomial, modulus, arc and range as the report's and as Lemma 2C; Steps 2–4; both forms; the three uniform constants with
+  their monotonicity; Corollary S2p). **One citation slip, not a gap:** the report cites "Lemma 2C of [M9]"; Lemma 2C is in
+  `W3/C4-M8.md` §5. Its sentence for the record: "at a prime base p with s ≥ 2 and e = 1, every rectangle X × Y on which the cube
+  window depends on the column alone ((W\*)), and which has at least two columns, has |X| ≤ 30·p^s." It must not say that this
+  bounds |X|·|Y|, that it settles (M) or (MF), or anything about conjecture 4, composite bases, or s = 1. Its own test, from the
+  definitions, exhaustive over every pair of columns and every valid x at 24 prime sets (p = 2, s = 2 to 10; p = 3, s = 2 to 6;
+  p = 5, s = 2 to 4; p = 7, s = 2, 3; p = 11 to 23 at s = 2): the largest joint window class never exceeds either form (largest
+  ratio 0.025) and equals the referee's "true largest two-column |X|" in all 23 common sets; Step 1 exact in every case; the
+  arc shortened to half fails in every set. From the session's log (measured by the director): a short audit of a short proof
+  (15:49:22 to 15:53:43 UTC, 26 tool results); its verdicts were written (15:52:44) before it opened the referee's report
+  (15:53:13); its statement that it derived Step 1 before reading the author's is its statement, not confirmed by the log.
+  Coverage: `W3/C4-M11.md` and the setting read whole, `W3/C4-Q.md` §1 only, Lemma 0 of `W3/C4-M.md` found by search,
+  `W3/C4-M8.md` §5 only. Scope: Theorem S2 and Corollary S2p.
+- **[computed], the referee's:** the exact two-column count S₂ for every pair of columns at 23 prime sets (p = 2, s = 2 to 9;
+  p = 3, s = 2 to 6; p = 5, s = 2 to 4; p = 7, s = 2, 3; p = 11 to 23 at s = 2): 0 failures of Theorem S2, S₂ ≤ (4/3)·b^s, largest
+  count/bound 0.0913 (p = 3, s = 6); S₂ reaches the order b^s exactly at v = s − 1 (0.5·b^s at p = 2, 4/3·b^s at p = 3, 0.8 to
+  1.12·b^s at p ≥ 5) and falls by about √p per step down in v; the true largest rectangle with two columns is at most
+  0.333·b^s, of order b^s only at p = 2 and 3, where it uses the column 0 and so lies in one fibre. The Weyl sums against
+  Lemma W2 at 11 sets: 0 failures, largest ratio 0.44. Mutants fail where they should, except Theorem S2 without its error term,
+  which does not fail in range (reported as such). The author's tests: 19 prime sets, 0 failures, largest S₂/bound 0.085.
+- **Not proved, to be said as such:** the pair count (data: about √B); the two-phase reading for three columns [J]; composite
+  bases ([J] of the author, and the referee's opinion, labelled as an opinion: Steps 1 to 3 do not use that b is prime; the same
+  count covers the pairs of columns with gcd(3δ, bB) up to about B/b and leaves out exactly the pairs of the two families of
+  C4.13).
+- **What is open, exactly:** (NF) with an absolute c₀ (now the only statement between the line and (MF) at prime bases with
+  s ≥ 2); (MFp); (F0); the pair count; composite bases and s = 1 at e = 1; from C4.13: the second family, (MC′), a bound uniform
+  in t for columns in (B/t)ℤ. **(S2p) leaves the list: proved.**
+- **Who checked what; slips.** The referee read `W3/C4-M11.md` whole, compared the seven dated notes (four subjects) in
+  `W3/C4-M10.md` by diff, and read none of the author's files. Slips: the author looked at its run once before its written
+  due time, which had been estimated much too long; the referee reports one non-failing mutant and no other slip; the auditor
+  looked at its run 17 seconds after the start, and one copy failed on a quoting error and was redone.
+
 ## C4.13 Conjecture 4 at e = 1: the rectangles on the columns B/3 and 2B/3 that meet several fibres, derived and proved (Lemma T, Lemma F3a, Theorem F3: size (4/3)·2^(ℓ−1)·(1 − 1/b)·b^s in 2^ℓ fibres); a necessary condition for three columns in (B/t)ℤ (Lemma T3); in an exact search over columns in (B/t)ℤ nothing beats this family or comes near b^(s+1/3); (MF) is NOT proved and its constant is at least 0.46027 (ours; written; one author, one referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 13:26–13:44 UTC, referee 13:46–13:52 and 14:18–14:19 UTC; `W3/C4-M10.md`, files `W3/c4m10/`; referee `W3/C4-M10-REFEREE.md`, files `W3/c4m10-ref/`)
 
 - **Limits first.** Conjecture 4 is open in both directions. (MF) is not proved at any base. What is proved concerns the two
@@ -162,7 +225,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   referee's groups are one larger than the author's (15 × 2 and 16 × 2). (MC′), the size-restricted form ("every such
   rectangle with |X||Y| ≥ c₂·b^s has all its columns in (B/t)ℤ for some t ≤ T"), is an unproved statement; data: with
   c₂ = 0.16, T = 12 it fits b = 12, 14, 15, 18, 20, 21 (s = 2), the largest exception-carrying rectangle being 0.153·b^s.
-- **What is open, exactly:** as in C4.12 ((MF); (NF) with an absolute c₀; (S2p); (MFp); (F0); composite bases and s = 1), and
+- **What is open, exactly:** as in C4.12 ((MF); (NF) with an absolute c₀; (S2p) [2026-12-25: proved, C4.14]; (MFp); (F0); composite bases and s = 1), and
   now: a derivation of the second family; whether Y(X₀) is exactly two columns; (MC′); a bound for rectangles with all columns in
   (B/t)ℤ that is uniform in t.
 - **Who checked what; slips.** The referee read `W3/C4-M10.md` whole, compared the four dated notes in `W3/C4-M9.md` by diff,
@@ -175,7 +238,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 - **Limits first.** Conjecture 4 is open in both directions. Nothing new is proved about whole rectangles at e = 1: (MF) is
   open at every base; Proposition R9 only reduces it, at prime bases with s ≥ 2, to (NF) with some absolute c₀ and (S2p), both
-  open; (F0) was not attempted; composite bases and s = 1 as before. The statements on growth are [computed] in small exact
+  open [2026-12-25: (S2p) is proved, with b^s, Theorem S2 of C4.14; (MF) at prime bases rests on (NF) alone]; (F0) was not attempted; composite bases and s = 1 as before. The statements on growth are [computed] in small exact
   ranges (s = 2 for b ≤ 23, (29, 2) not reached; s = 3 for b ≤ 10; s = 4 to 8 at small b; the family below at 28 targeted sets),
   and one of the author's [C] claims and one of the referee's own earlier sentences were refuted by a larger base in this job:
   every "falls with b" of this line is a statement about the range computed.
@@ -198,7 +261,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   exact; besides (NF) and (S2p) it uses only Theorem F1 (a) and Lemma FS of C4.11): at b = p prime, s ≥ 2,
   - **(NF)** "every triple of valid prefixes meeting two fibres has |Y(triple)| ≤ c₀", and
   - **(S2p)** "every (W\*) rectangle meeting two fibres with |Y| ≥ 2 has |X| ≤ C·b^(s+1/3)"
-  give (MF) with constant c₀C; (S2p) is needed only for |Y| ≤ c₀. **(MFp)**, an unproved statement: "at a prime base, every
+  give (MF) with constant c₀C; (S2p) is needed only for |Y| ≤ c₀ [2026-12-25: (S2p) is proved, with b^s, Theorem S2 of C4.14; (MF) at prime bases rests on (NF) alone]. **(MFp)**, an unproved statement: "at a prime base, every
   (W\*) rectangle at e = 1 with |X| ≥ 3 and |Y| ≥ 2 meeting two fibres has |X||Y| ≤ C₀"; data: |X||Y| ≤ 15 and |X| ≤ 5 at prime
   bases in every set computed.
 - **(NF)**, the referee's sentence for the record: "(NF) with c₀ = 4 is false: at b = 19, s = 2 the triple 1802, 2092, 2185
@@ -212,7 +275,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   exhaustive search beyond the ranges above; beyond b = 23 only the family was computed. The referee's rectangle maxima use a
   64-bit hash of candidates: "exact up to that (negligible) risk" (its own note). Every test of Lemma P, Corollary P1 and
   Lemma X: 0 failures (up to 6.5·10⁷ cases per set); the mutants fail where they should.
-- **What is open, exactly:** (MF); (NF) with an absolute c₀; (S2p); (MFp); (F0); composite bases and s = 1 at e = 1. The
+- **What is open, exactly:** (MF); (NF) with an absolute c₀; (S2p) [2026-12-25: (S2p) is proved, with b^s, Theorem S2 of C4.14; (MF) at prime bases rests on (NF) alone]; (MFp); (F0); composite bases and s = 1 at e = 1. The
   untested [J] on parallelogram quadruples (a translate pair of progressions across two fibres has at most about √B + 1 terms)
   is the author's, labelled as such, not checked by the referee.
 - **Who checked what; slips.** The referee read `W3/C4-M9.md` whole, compared the six dated notes in `W3/C4-M8.md` by diff,
@@ -262,7 +325,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
     author's triple data (largest 4 at b = 12, at most 3 elsewhere) [2026-12-25: (NF) with c₀ = 4 is false, see C4.12].
 - **Failures.** (PT) is false on 0-fibres: the triples (x, x + b′, x + 2b′), b′ = p^⌈a/3⌉, reach |Y(triple)| = 2 at b = 8, 25, 27,
   32, 64, 125, with |Y|·b^(2/3)/D = 4, 3.42, 6, 5.04, 8, 10 (the referee's instance at b = 125, which the author did not run:
-  x = 162750, Y = {0, 13021}, ratio 10). The two-column count: about b^s at primes (1.05 to 1.33·b^s), but 7.33·b^s =
+  x = 162750, Y = {0, 13021}, ratio 10). The two-column count: about b^s at primes (1.05 to 1.33·b^s) [2026-12-25: at prime bases now proved to be at most 30·b^s,
+  Theorem S2 of C4.14; it is still blind to |Y|], but 7.33·b^s =
   1.40·b^(s+2/3) at b = 12, where the true largest |X| is 11; it does not decrease with |Y|. The director's pointer (two columns
   at once) is Lemma 2C and does not suffice.
 - **What is open, exactly:** (MF); (F0); composite bases at e = 1; s = 1 at e = 1. (CL) is now proved with K = 3 inside one fibre
