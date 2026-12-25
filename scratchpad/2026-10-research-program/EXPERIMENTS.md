@@ -116,6 +116,69 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.15 Conjecture 4 at e = 1, prime bases: three prefixes meeting two fibres can share 8 columns at p = 31 and at least 24 at p = 613, so (NF) holds with no small absolute constant and (NF′) is in doubt; the exact criterion for a common column at a rational column (Lemma H) and a cap for runs (Lemma RUN); no theorem about (MF) (ours; written; one author, one referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 16:01–16:14, 17:35–17:46 and 18:34–18:36 UTC; referee 17:48–17:54, 18:10–18:11 and 18:34–18:35 UTC; `W3/C4-M12.md`, files `W3/c4m12/`; referee `W3/C4-M12-REFEREE.md`, files `W3/c4m12-ref/`)
+
+- **Limits first.** Conjecture 4 is open in both directions. This leg proves nothing about (MF): it proves lemmas and finds data.
+  (NF′) is neither proved nor refuted: no family of triples is constructed, and the growth law is not known (the data fit the
+  exponents 1/3 and 1/2 about equally well; the referee: "The data do not decide between the exponents 1/3 and 1/2"). The count
+  b^((s+1)/6) is a heuristic of the director's, [J], not decided by the referee's small data at s = 3 and 4 (near it at
+  p ≡ 1 (mod 3), below it at p ≡ 2 (mod 3); the primes are too small). The search values are
+  LOWER bounds from a search with fixed parameters (differences up to p², three centres B/2, B/3, 2B/3); 0 at p = 509 means not
+  found. Exhaustive values exist only at s = 2 for p ≤ 47 and for a few small sets at s = 3 and 4. The lemmas are refereed once
+  and not audited. No rectangle found exceeds 30·b^(s+1/3). Not in Lean.
+- **Where it comes from.** The director asked for the weakest statement that still gives (MF) after Theorem S2 and for the run
+  structure of the common columns of a pair. Of the director's leads, the run cap held with a correction (a gap case); the centre
+  lead (runs of order p^(1/3) for prefixes near pB/2) is not supported by the data; the first heuristics (3.6·p^(2/7), then
+  p^(1/6)) are superseded; and the reading that the records sit at rational columns held and became Lemma H.
+- **The statements** (`W3/C4-M12.md` §2, §3, §5), each with the referee's verdict. **Corollary NF′** (proved): with (NF′) "there
+  is an absolute c such that, at a prime base with s ≥ 2, every triple of valid prefixes meeting two fibres has at most c·b^(1/3)
+  common columns", every (W\*) rectangle at e = 1 meeting two fibres with |X|, |Y| ≥ 2 has |X||Y| ≤ max(2|Y|, 30c·b^(s+1/3)).
+  **Lemma A12** (proved; integer identities): the phases of the three pairs of a triple add exactly, cube terms included.
+  **Lemma RUN** (proved with the cap +2): for valid x < x′, d = x′ − x, and an integer q ≥ 1 with 6dq² + 4pB < pB², if y, y + q, …,
+  y + (L − 1)q are all common columns of x and x′ (a run: consecutive terms of one progression), the values r(y + jq) are those of
+  one quadratic with leading coefficient 3dq² and L ≤ max(2, 2√(2pB/(3dq²)) + 2); the sharper +1 the author's tests checked is
+  tested, not proved (it can fail only in the gap case); the lemma does not bound the number of runs. **Lemma C12** (proved; its
+  consequences [J]). **Lemma H** (proved; every s, B ≥ 3, no fibre hypothesis, and p ∤ t is not needed): at a rational column
+  y = (kB + ε)/t, with u = tx + k, n′³/N − n³/N = (u′³ − u³)·B/(t³p) + 3d(2u + td)·ε/(t²p) + 3d·ε²/(t²pB); writing it as LB + δ
+  with −B/2 ≤ δ < B/2, y is a common column of x and x′ if and only if 0 ≤ {n³/N} + δ < 1. **Corollary H** (proved for every t,
+  with the clause (u′³ − u³)/(t²p) ≡ KkB (mod t)): on aligned pairs δ ≡ Rε/(t²p) + 3dε²/(t²pB) (mod B). **Corollary NF_k**
+  (proved): (NF_k), "at a prime base with s ≥ 2, every k valid prefixes meeting two fibres have at most c·b^(1/3) common
+  columns", implies that every (W\*) rectangle at e = 1 meeting two fibres with |X|, |Y| ≥ 2 has |X||Y| ≤ max((k − 1)·b^s,
+  30c·b^(s+1/3)). The referee's sentence on the pinned parameters: "(NF_(s+2)) would give (MF) only with a constant depending on
+  s, which (M) does not allow at the pinned parameters (s ≈ b/10)." The claim on p ≡ 1 (mod 3) holds only for Corollary H's
+  aligned pairs: common columns of two-fibre triples do not need it (p = 29, 41, 47 have 5, 4 and 5).
+- **[computed].** Exhaustive maxima of the common columns of a triple meeting two fibres at s = 2: 3, 3, 3, 4, 5, 3, 5, 8, 7, 4, 8 at
+  p = 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43 (two independent programs agree at p = 7, 19, 23, 29, 31, 37, 41, 43, the
+  author's sets; the values at p = 11, 13, 17 are the referee's alone), and 5 at p = 47 (the referee's alone: the author's run was cut by its time limit; prefixes 3953,
+  5237, 10212, columns 1075, 1076, 1077, 1079, 1080). The record triples: p = 31, (6826, 7038, 7540), columns 475 to 482; p = 37,
+  (48633, 48926, 49625), columns 909 to 915; p = 43, (5507, 6081, 6449), columns 919 and 921 to 927. Lower bounds by the author's
+  targeted search, every triple verified from the definition: 8, 7, 8, 8, 10, 14, 11, 14, 20, none found, 24 at p = 31, 37, 43, 61,
+  97, 151, 211, 307, 409, 509, 613; the triples at 409 (20 columns) and 613 (24 columns, all within 30 of 2B/3) recomputed by the
+  referee in exact arithmetic. At s = 3 and 4 the referee's exact maxima: 3, 4, 3, 4 at p = 5, 7, 11, 13 (s = 3; 3, 4, 3 at
+  p = 5, 7, 11 equal the author's) and 3, 5 at p = 5, 7 (s = 4); the referee's reading, labelled as its reading: at p ≡ 1 (mod 3),
+  where the aligned pairs of Corollary H exist, the values sit near b^((s+1)/6), at p ≡ 2 (mod 3) they stay at 3, and these
+  primes are too small to decide the exponent. Pairs across fibres (the author's, [C]): the largest number of common columns over
+  √B is 1.71, 1.39, 1.32, 1.36, 1.43 at p = 7, 13, 19, 31, 37 (the last two with bounded differences), and the longest run is 24 at
+  p = 31 and 28 at p = 37. Tests: Lemma H and Corollary H by the referee at t = 2 to 5 (up to 4.2·10⁸ cases per set) and by the
+  author, Lemma RUN by both, Lemma C12 by the author: 0 failures, and every mutant fails.
+- **What this does to (NF).** C4.12 recorded at most 5 common columns in every exhaustive set reached, and C4.14 said that (MF) at
+  prime bases rests on (NF) with an absolute c₀. Now: 8 at p = 31 (exhaustive) and at least 24 at p = 613; an absolute c₀ would
+  have to be at least 24, the lower bounds are still rising, and it is not proved that the number is unbounded. (NF′) (at most
+  c·b^(1/3)) still suffices by Corollary NF′ and needs c ≥ 2.83 at p = 613.
+- **Not proved, to be said as such:** the number of runs of a pair (so neither the pair count nor (NF′)); a family against (NF′)
+  (the two obstacles the author names: the distribution of a cubic form modulo tpB and the control of {n³/N} along a run; the
+  choice R = 0 forces one fibre at t = 2); the count b^((s+1)/6) [J].
+- **Opinions of the referee, labelled as opinions:** the count is a plausible existence heuristic, to be tested at s ≥ 3; the line
+  should aim at a bound |X| ≤ C·b^(s+1/3)/|Y| for rectangles meeting two fibres, by Lemma H and Lemma RUN and a two-dimensional form
+  of Theorem S2.
+- **What is open, exactly:** (NF′) (in doubt); the trade-off statement above (not proved, an aim); the pair count; and from C4.14:
+  (MFp), (F0), composite bases and s = 1 at e = 1, the second family, (MC′), a bound uniform in t for columns in (B/t)ℤ.
+- **Who checked what; slips.** The referee read `W3/C4-M12.md` whole, compared the five dated notes in `W3/C4-M11.md` against the
+  public commit, and read none of the author's files. The author's seven dated notes of 18:35 UTC in `W3/C4-M12.md` came after the
+  referee's report and were not seen by it; they repeat its findings. Slips: the author looked at its runs early, ran more processes
+  than allowed for a while, computed a nine-point fit on ivory, had a first test run that tested no column (rerun), and a first
+  version of one program that took the largest rectangle over |Y| ≥ 1; the referee looked once early.
+
 ## F12S.23 Conjecture 12 in Lean, integration INT13: rounds 13, 14 and 15 integrated; `conj12_of_remaining20`, 11 hypotheses; audited (independent rebuild from empty, own statement comparison at the level of kernel terms, second kernel on the WHOLE integrated tree): VERIFIED WITH RESERVATIONS. A Lean check of the ASSEMBLY from the hypotheses; NOT a Lean proof of conjecture 12. (2026-12-25; builder 01:42–05:35 UTC; audit run of record 05:53:40–10:06:52 UTC, second kernel 10:06:52–17:10:10 UTC, final verdict 17:26 UTC; eventeo; `F12S/conj12s/AUDIT-INT13.md` (§0 and §11), `F12S/conj12s/NOTES-INT13.md`; the auditor's evidence folder is not published)
 
 - **Limits first.** Not a Lean proof of conjecture 12: the 11 hypotheses are assumed, not proved, in Lean. The result rests on the
@@ -179,7 +242,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 - **Limits first.** Conjecture 4 is open in both directions. (MF) is NOT proved at any base: at prime bases it now rests on (NF)
   (an absolute bound for the common columns of a triple of prefixes meeting two fibres), which is open and for which the data
-  give at most 5 in the ranges of C4.12. The unconditional bound for whole rectangles at prime bases (Proposition U) has the
+  give at most 5 in the ranges of C4.12 [2026-12-25: 8 at p = 31 and at least 24 at p = 613, see C4.15; (NF′) with c·b^(1/3) still suffices and is in doubt]. The unconditional bound for whole rectangles at prime bases (Proposition U) has the
   exponent s + 4/3, a full power of b above the conjectured s + 1/3. The count does not reach the columns of a pair of prefixes
   (the author's statement: the complete-block lemma fails there); the remarks on three columns and on composite bases are [J]
   or opinion, not proved. Theorem S2 is for prime bases, s ≥ 2, e = 1 only. Corollary MF-NF and Proposition U rest on the
@@ -231,7 +294,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   count covers the pairs of columns with gcd(3δ, bB) up to about B/b and leaves out exactly the pairs of the two families of
   C4.13).
 - **What is open, exactly:** (NF) with an absolute c₀ (now the only statement between the line and (MF) at prime bases with
-  s ≥ 2); (MFp); (F0); the pair count; composite bases and s = 1 at e = 1; from C4.13: the second family, (MC′), a bound uniform
+  s ≥ 2) [2026-12-25: 8 at p = 31 and at least 24 at p = 613, see C4.15; (NF′) with c·b^(1/3) still suffices and is in doubt]; (MFp); (F0); the pair count; composite bases and s = 1 at e = 1; from C4.13: the second family, (MC′), a bound uniform
   in t for columns in (B/t)ℤ. **(S2p) leaves the list: proved.**
 - **Who checked what; slips.** The referee read `W3/C4-M11.md` whole, compared the seven dated notes (four subjects) in
   `W3/C4-M10.md` by diff, and read none of the author's files. Slips: the author looked at its run once before its written
@@ -326,7 +389,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **(NF)**, the referee's sentence for the record: "(NF) with c₀ = 4 is false: at b = 19, s = 2 the triple 1802, 2092, 2185
   (three fibres) has five common columns {115, 116, 119, 120, 121}. In every exhaustive set reached (s = 2, b ≤ 23; s = 3, b ≤ 10;
   s ≤ 8 at small b) triples meeting two fibres have at most 5 common columns, with 5 only at b = 19 and 21. Whether an absolute c₀
-  exists is open."
+  exists is open." [2026-12-25: 8 at p = 31 and at least 24 at p = 613, see C4.15.]
 - **[computed], further.** Pairs in two fibres have as many common columns as pairs in one fibre (the same distribution; the
   largest ≈ 1 to 1.7·√B, e.g. 25 for the pair (3310, 3320) at b = 19, against 19 for the largest same-fibre pair there). The
   referee's tables by b and s (largest |Y(triple)| for triples meeting two fibres, 3 to 5 at s = 2, not rising with s; largest

@@ -1,0 +1,4 @@
+PAIR12 b=7 s=3 Dcap=600: largest |Y(x,x')| across fibres 18 (= 0.972 sqrt(B)) at x=2078 d=5 (x/(bB) = 0.8655, 2x+d-bB = 1760)
+  longest run of consecutive common columns 11 at x=433 d=26 (cap of Lemma RUN 16.7); runs along q: q=1:11(d=26) q=2:8(d=12) q=3:7(d=6) q=4:6(d=3) q=5:7(d=2) q=6:5(d=2)
+  Lemma RUN: runs of >= 3 terms checked (term-cases) 2881, failures 0; mutant (sqrt without the 2) fails 679
+  record pair: Y = [112..112],[114..115],[117..117],[119..120],[124..125],[129..130],[133..136],[138..141]

@@ -1,0 +1,1 @@
+runA.sh: line 16: 59003 Alarm clock: 14         nice -n 19 perl -e '$t = shift; alarm $t; exec @ARGV' 3600 "$@" > $o 2>&1

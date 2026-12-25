@@ -127,6 +127,10 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
 - [C] **Counting the common columns of a pair of prefixes at e = 1 (C4.12).** It does not separate two fibres from one: pairs
   in two fibres have as many common columns as pairs in one fibre (the largest ≈ 1 to 1.7·√B; 25 at b = 19), and the one
   digit through which the fibres enter (Corollary P1) does not make such pairs rarer. `W3/C4-M9.md` §3.
+- [C] **(NF) with a small absolute constant as the route to (MF) at prime bases (C4.15).** Three prefixes meeting two fibres share
+  8 columns at p = 31 (exhaustive) and at least 24 at p = 613 (a lower bound by search), so no small absolute bound on their common
+  columns holds; whether some absolute bound does is not decided. The weaker form with c·b^(1/3) is open and in doubt.
+  `W3/C4-M12.md` §§4–5.
 - [C] **Two shortcuts around the family on the columns B/3, 2B/3 (C4.13).** (a) The statement (MC), that every large rectangle
   meeting two fibres has all its columns in (B/t)ℤ with t bounded, is false as stated (b = 14 with columns {45, 98}; b = 21
   with {1, 294}); only a size-restricted form (MC′) is open. (b) There is no approximate version of the family at columns near

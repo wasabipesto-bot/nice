@@ -1,0 +1,72 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.15 inserted above F12S.23",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 243,
+  "old": "which is open and for which the data\n  give at most 5 in the ranges of C4.12.",
+  "new": "which is open and for which the data\n  give at most 5 in the ranges of C4.12 [2026-12-25: 8 at p = 31 and at least 24 at p = 613, see C4.15; (NF′) with c·b^(1/3) still suffices and is in doubt].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 295,
+  "old": "- **What is open, exactly:** (NF) with an absolute c₀ (now the only statement between the line and (MF) at prime bases with\n  s ≥ 2);",
+  "new": "- **What is open, exactly:** (NF) with an absolute c₀ (now the only statement between the line and (MF) at prime bases with\n  s ≥ 2) [2026-12-25: 8 at p = 31 and at least 24 at p = 613, see C4.15; (NF′) with c·b^(1/3) still suffices and is in doubt];",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 390,
+  "old": "with 5 only at b = 19 and 21. Whether an absolute c₀\n  exists is open.\"",
+  "new": "with 5 only at b = 19 and 21. Whether an absolute c₀\n  exists is open.\" [2026-12-25: 8 at p = 31 and at least 24 at p = 613, see C4.15.]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.14;",
+  "new": "- **Separated families (C4.5–C4.15;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 138,
+  "old": ", and the bound for rectangles meeting\n  several fibres there rests on one open statement, (NF). No",
+  "new": "; the bound for rectangles meeting several\n  fibres there does not follow from a small bound on the common columns of three prefixes (they share 8 columns at p = 31 and\n  at least 24 at p = 613), its weaker form (at most c·b^(1/3)) is in doubt, and a bound trading prefixes against columns is\n  what is missing (C4.15). No",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 469,
+  "old": "At prime bases with s ≥ 2, (MF) follows from (NF)\n    alone (C4.12, C4.14; a rectangle with two columns has at most 30·b^s prefixes, proved): (NF) every triple of valid\n    prefixes meeting two fibres has at most c₀ common columns, c₀ absolute (false with c₀ = 4: a triple at b = 19 has five).\n    Also open there:",
+  "new": "At prime bases with s ≥ 2, (MF) follows from (NF′)\n    (C4.14, C4.15; a rectangle with two columns has at most 30·b^s prefixes, proved): (NF′) every triple of valid prefixes\n    meeting two fibres has at most c·b^(1/3) common columns, c absolute; in doubt (8 at p = 31, exhaustive, and at least 24 at\n    p = 613, so c ≥ 2.83; neither proved nor refuted). An aim, not proved: a bound |X| ≤ C·b^(s+1/3)/|Y| for rectangles\n    meeting two fibres. Also open there:",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 476,
+  "old": "`W3/C4-M10.md`, `W3/C4-M11.md`.)",
+  "new": "`W3/C4-M10.md`, `W3/C4-M11.md`, `W3/C4-M12.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "",
+  "new": "one item (C4.15)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "4 COPY entries (C4.15); ID C4.15",
+  "times": 1
+ }
+]

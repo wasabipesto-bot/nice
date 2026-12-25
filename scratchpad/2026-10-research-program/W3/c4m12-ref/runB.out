@@ -1,0 +1,28 @@
+named p=31 s=2 B=961: x=6826 (valid yes, x^3 mod p = 30) x=7038 (valid yes, x^3 mod p = 1) x=7540 (valid yes, x^3 mod p = 2)
+  common columns: [475..482]
+  number of common columns 8
+named p=37 s=2 B=1369: x=48633 (valid yes, x^3 mod p = 8) x=48926 (valid yes, x^3 mod p = 26) x=49625 (valid yes, x^3 mod p = 31)
+  common columns: [909..915]
+  number of common columns 7
+named p=43 s=2 B=1849: x=5507 (valid yes, x^3 mod p = 27) x=6081 (valid yes, x^3 mod p = 27) x=6449 (valid yes, x^3 mod p = 42)
+  common columns: [919..919] [921..927]
+  number of common columns 8
+named p=409 s=2 B=167281: x=16010361 (valid yes, x^3 mod p = 155) x=16089199 (valid yes, x^3 mod p = 248) x=16132991 (valid yes, x^3 mod p = 119)
+  common columns: [55739..55740] [55742..55745] [55747..55747] [55749..55750] [55753..55753] [55756..55765]
+  number of common columns 20
+named p=613 s=2 B=375769: x=34970939 (valid yes, x^3 mod p = 376) x=34982160 (valid yes, x^3 mod p = 19) x=35207662 (valid yes, x^3 mod p = 343)
+  common columns: [250504..250504] [250508..250508] [250510..250516] [250518..250519] [250521..250521] [250524..250528] [250531..250531] [250533..250533] [250536..250539] [250542..250542]
+  number of common columns 24
+hand check p=31 t=2 k=1 pair (6826, 7038): d = 212, u mod p = 13, u' mod p = 3, u^3 mod p = 27, u'^3 mod p = 27; u'^3 = u^3 mod t^2 p: yes; R = 8, K = 296 (even); A = (u'^3 - u^3)/(t^2 p) even; A = K k B mod t: yes; x^3 mod p: 30, 1
+hand check p=31 t=2 k=1 pair (7038, 7540): d = 502, u mod p = 3, u' mod p = 15, u^3 mod p = 27, u'^3 mod p = 27; u'^3 = u^3 mod t^2 p: yes; R = 14, K = 737 (odd); A = (u'^3 - u^3)/(t^2 p) odd; A = K k B mod t: yes; x^3 mod p: 1, 2
+H p=7 s=2 t=2 cap=100000: (pair, column, k) cases 2110479 (common 58131); expansion failures 0; criterion failures 0, mutant without the fractional part fails 20939 | aligned pairs (Corollary H hypotheses) 4091, cases 200459, failures 0, mutant without the quadratic term fails 199741
+H p=7 s=2 t=3 cap=100000: (pair, column, k) cases 4220958 (common 116262); expansion failures 0; criterion failures 0, mutant without the fractional part fails 41878 | aligned pairs (Corollary H hypotheses) 11046, cases 541254, failures 0, mutant without the quadratic term fails 539920
+H p=7 s=2 t=5 cap=100000: (pair, column, k) cases 8441916 (common 232524); expansion failures 0; criterion failures 0, mutant without the fractional part fails 83756 | aligned pairs (Corollary H hypotheses) 2624, cases 128576, failures 0, mutant without the quadratic term fails 128488
+H p=13 s=2 t=2 cap=400: (pair, column, k) cases 123539000 (common 881226); expansion failures 0; criterion failures 0, mutant without the fractional part fails 362087 | aligned pairs (Corollary H hypotheses) 39549, cases 6683781, failures 0, mutant without the quadratic term fails 6677373
+H p=13 s=2 t=3 cap=400: (pair, column, k) cases 247078000 (common 1762452); expansion failures 0; criterion failures 0, mutant without the fractional part fails 724174 | aligned pairs (Corollary H hypotheses) 105777, cases 17876313, failures 0, mutant without the quadratic term fails 17864083
+H p=13 s=2 t=4 cap=300: (pair, column, k) cases 285567750 (common 2039106); expansion failures 0; criterion failures 0, mutant without the fractional part fails 836046 | aligned pairs (Corollary H hypotheses) 45069, cases 7616661, failures 0, mutant without the quadratic term fails 7611027
+H p=13 s=2 t=5 cap=300: (pair, column, k) cases 380757000 (common 2718808); expansion failures 0; criterion failures 0, mutant without the fractional part fails 1114728 | aligned pairs (Corollary H hypotheses) 18935, cases 3200015, failures 0, mutant without the quadratic term fails 3200015
+H p=31 s=2 t=2 cap=15: (pair, column, k) cases 415469130 (common 460645); expansion failures 0; criterion failures 0, mutant without the fractional part fails 216874 | aligned pairs (Corollary H hypotheses) 6537, cases 6282057, failures 0, mutant without the quadratic term fails 6282057
+R p=7 s=2 cap=100000: runs of >= 3 terms (q = 1..6) 414; outside the hypothesis 43; second difference != 6dq^2 0; L > 2 sqrt(2pB/(3dq^2)) + 2 (the lemma): 0; L > ... + 1 (the sharper, unproved cap): 0; mutant without the factor 2 fails 3; longest run 8, largest L/cap 2.080
+R p=13 s=2 cap=100000: runs of >= 3 terms (q = 1..6) 4663; outside the hypothesis 19; second difference != 6dq^2 0; L > 2 sqrt(2pB/(3dq^2)) + 2 (the lemma): 0; L > ... + 1 (the sharper, unproved cap): 0; mutant without the factor 2 fails 41; longest run 11, largest L/cap 1.734
+R p=19 s=2 cap=300: runs of >= 3 terms (q = 1..6) 9579; outside the hypothesis 0; second difference != 6dq^2 0; L > 2 sqrt(2pB/(3dq^2)) + 2 (the lemma): 0; L > ... + 1 (the sharper, unproved cap): 0; mutant without the factor 2 fails 144; longest run 15, largest L/cap 0.766
