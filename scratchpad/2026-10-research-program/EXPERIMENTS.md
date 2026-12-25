@@ -116,6 +116,55 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.12 Conjecture 4 at e = 1: what two fibres force on a common column (Lemma P, Corollary P1, Lemma X at prime bases) and a reduction of (MF) at prime bases to two open statements; (MF) is NOT proved; the statement (NF) with c₀ = 4 is false; at composite bases with 3 | b rectangles meeting two fibres reach 1.3·b^s, still below b^(s+1/3) (ours; written; one author, one referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 12:24–12:41 UTC, referee 12:42–12:47 and 13:12–13:15 UTC; `W3/C4-M9.md`, files `W3/c4m9/`; referee `W3/C4-M9-REFEREE.md`, files `W3/c4m9-ref/`)
+
+- **Limits first.** Conjecture 4 is open in both directions. Nothing new is proved about whole rectangles at e = 1: (MF) is
+  open at every base; Proposition R9 only reduces it, at prime bases with s ≥ 2, to (NF) with some absolute c₀ and (S2p), both
+  open; (F0) was not attempted; composite bases and s = 1 as before. The statements on growth are [computed] in small exact
+  ranges (s = 2 for b ≤ 23, (29, 2) not reached; s = 3 for b ≤ 10; s = 4 to 8 at small b; the family below at 28 targeted sets),
+  and one of the author's [C] claims and one of the referee's own earlier sentences were refuted by a larger base in this job:
+  every "falls with b" of this line is a statement about the range computed.
+- **The referee's finding** (reported first; its own enumeration, checked by a separate program `chk21.c`): at b = 21, s = 2 a
+  280 × 2 rectangle meeting two fibres, X = 442 + {0, 18} + 63ℤ (classes 1 and 19 mod 21, fibres κ = 1 and 13), Y = {147, 294} =
+  {B/3, 2B/3}, |X||Y| = 560 = 1.270·b^s = 0.460·b^(s+1/3). With the same two columns the same structure appears at b = 39, 42,
+  57, 63, 93, 105 (s = 2: 1.299 to 1.321·b^s), with the ratio unchanged in s where computed (b = 21: s = 2, 3, 4; b = 39: s = 2,
+  3); in the data at every tested b with 3 | b and a prime factor ≡ 1 (mod 3), and at no other multiple of 3 tested (6 … 18, 24,
+  27, 30, 33, 48, 51, 69, 75, 87): the referee's reading [J], not derived. As a ratio to b^(s+1/3) it falls with b (0.46 to 0.28):
+  it does not refute (MF), occurs only at composite bases, and touches no [P] statement and not (MFp). It refutes the author's
+  [C] "≤ 0.155·b^s for b ≥ 15" and "the largest ratio falls with b" (the author's data stopped at b = 20) and the referee's own
+  sentence "the ratio falls with b" in its report on `W3/C4-M8.md` (based on b ≤ 14 at s = 2).
+- **The statements** (`W3/C4-M9.md` §2, §4), each with the referee's verdict. **Lemma P** (proved): for valid x < x′ with a
+  common column y, d = x′ − x, m = x + x′, Δ = (x′³ − x³) mod b, F(y) = 3dy(Bm + y): B²Δ + F(y) ≡ r (mod bB²) with |r| < bB.
+  **Corollary P1** (proved, a necessary condition only; needs B > 2b): F(y) = qB² + ρ with |ρ| < bB and q ≡ −Δ (mod b); at most
+  one column per admissible q; "one digit", in the referee's words: the condition splits into a homogeneous part, the same for
+  pairs in one fibre or two, and one digit condition on the quotient q mod b, so the pair's fibres enter only through Δ.
+  **Lemma X** (proved; prime b, any s ≥ 1): every column common to two prefixes in different fibres has y ≠ 0 and v_p(y) ≤
+  ⌊s/2⌋; the bound is attained in every prime set except b = 3 with s even. **Proposition R9** (proved; the implication is
+  exact; besides (NF) and (S2p) it uses only Theorem F1 (a) and Lemma FS of C4.11): at b = p prime, s ≥ 2,
+  - **(NF)** "every triple of valid prefixes meeting two fibres has |Y(triple)| ≤ c₀", and
+  - **(S2p)** "every (W\*) rectangle meeting two fibres with |Y| ≥ 2 has |X| ≤ C·b^(s+1/3)"
+  give (MF) with constant c₀C; (S2p) is needed only for |Y| ≤ c₀. **(MFp)**, an unproved statement: "at a prime base, every
+  (W\*) rectangle at e = 1 with |X| ≥ 3 and |Y| ≥ 2 meeting two fibres has |X||Y| ≤ C₀"; data: |X||Y| ≤ 15 and |X| ≤ 5 at prime
+  bases in every set computed.
+- **(NF)**, the referee's sentence for the record: "(NF) with c₀ = 4 is false: at b = 19, s = 2 the triple 1802, 2092, 2185
+  (three fibres) has five common columns {115, 116, 119, 120, 121}. In every exhaustive set reached (s = 2, b ≤ 23; s = 3, b ≤ 10;
+  s ≤ 8 at small b) triples meeting two fibres have at most 5 common columns, with 5 only at b = 19 and 21. Whether an absolute c₀
+  exists is open."
+- **[computed], further.** Pairs in two fibres have as many common columns as pairs in one fibre (the same distribution; the
+  largest ≈ 1 to 1.7·√B, e.g. 25 for the pair (3310, 3320) at b = 19, against 19 for the largest same-fibre pair there). The
+  referee's tables by b and s (largest |Y(triple)| for triples meeting two fibres, 3 to 5 at s = 2, not rising with s; largest
+  multi-fibre rectangles: at prime bases ≤ 15, at prime powers ≤ 20 (b = 8, s = 3), at composite bases up to 560 at b = 21). Not reached: (29, 2);
+  exhaustive search beyond the ranges above; beyond b = 23 only the family was computed. The referee's rectangle maxima use a
+  64-bit hash of candidates: "exact up to that (negligible) risk" (its own note). Every test of Lemma P, Corollary P1 and
+  Lemma X: 0 failures (up to 6.5·10⁷ cases per set); the mutants fail where they should.
+- **What is open, exactly:** (MF); (NF) with an absolute c₀; (S2p); (MFp); (F0); composite bases and s = 1 at e = 1. The
+  untested [J] on parallelogram quadruples (a translate pair of progressions across two fibres has at most about √B + 1 terms)
+  is the author's, labelled as such, not checked by the referee.
+- **Who checked what; slips.** The referee read `W3/C4-M9.md` whole, compared the six dated notes in `W3/C4-M8.md` by diff,
+  and used none of the author's code. Slips: the author's first triple run had a missing argument (rerun), a debugging run
+  spun for two minutes and was killed by its recorded PID, and its looks came before their due times; the referee ran a text
+  extraction on ivory, looked once at each marker with one corrupted transfer (repeated), and did not record two compiles.
+
 ## C4.11 Conjecture 4 at e = 1: the unit is the fibre of x ↦ x³ mod b; rectangles in one fibre are bounded at prime bases and in fibres of units at prime-power bases (s ≥ 2); the bound for whole rectangles is proved only conditionally on two open statements, (MF) and (F0); no rectangle beats b^(s+1/3) in the exact ranges (ours; written; one author, one referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 11:28–11:54 UTC, referee 11:55–12:23 UTC; `W3/C4-M8.md`, files `W3/c4m8/`; referee `W3/C4-M8-REFEREE.md`, files `W3/c4m8-ref/`)
 
 - **Limits first.** Conjecture 4 is open in both directions. **The size bound for whole rectangles at e = 1 is NOT proved at any
@@ -130,7 +179,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   s ≥ 2, in ONE fibre in every set: b = 7, 13 (three classes mod b, one fibre); b = 12, 14, 26 (two classes, one fibre); pinned
   b = 24 (four classes mod 24, the fibre 6ℤ); pinned b = 25 (five classes, the fibre 5ℤ). Rectangles meeting two or more fibres
   (the referee, 52 sets, s = 1 to 8): at most 0.945·b^(s+1/3) (b = 4, s = 1) and 0.394 at s ≥ 2, falling with b and with s, no
-  growing family. One-fibre rectangles in fibres of non-units (the referee, over all |Y|): at most 0.473·b^(s+1/3) at s ≥ 2.
+  growing family [2026-12-25: outdated by C4.12: 0.460·b^(s+1/3) at b = 21, s = 2 (280 × 2), and about 1.3·b^s at further
+  composite bases with 3 | b; 'falling with b' held only for b ≤ 14]. One-fibre rectangles in fibres of non-units (the referee, over all |Y|): at most 0.473·b^(s+1/3) at s ≥ 2.
   **The referee's correction:** the author's "≤ 0.63·b^s" for these holds only at |Y| = 2; over all |Y| they reach 0.89·b^s
   (b = 9, s = 2, 24 × 3) and 0.75·b^s (b = 4, s = 2, 2 × 6). Not reached by the referee: the pinned rows b = 22 to 26 and the
   (2, 1) sets at b ≥ 15. Missing from the author's runs (stopped drivers): pinned b = 25, 26 in the fibre enumeration, and the
@@ -154,7 +204,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
     one fibre of non-units (p | x³ mod b) has |X||Y| ≤ C·(|Y| + b^(s+1/3))."
   - (a) b prime: with (MF), |X||Y| ≤ max(2|Y| + C·b^(s+1/3), 6|Y| + (102 + 264.6·b^(1/3))·b^s); (b) b = p^a: with (MF) and (F0)
     likewise. (NF) ("a triple meeting two fibres has |Y(triple)| ≤ 4") is an unproved statement, true in every set of the
-    author's triple data (largest 4 at b = 12, at most 3 elsewhere).
+    author's triple data (largest 4 at b = 12, at most 3 elsewhere) [2026-12-25: (NF) with c₀ = 4 is false, see C4.12].
 - **Failures.** (PT) is false on 0-fibres: the triples (x, x + b′, x + 2b′), b′ = p^⌈a/3⌉, reach |Y(triple)| = 2 at b = 8, 25, 27,
   32, 64, 125, with |Y|·b^(2/3)/D = 4, 3.42, 6, 5.04, 8, 10 (the referee's instance at b = 125, which the author did not run:
   x = 162750, Y = {0, 13021}, ratio 10). The two-column count: about b^s at primes (1.05 to 1.33·b^s), but 7.33·b^s =

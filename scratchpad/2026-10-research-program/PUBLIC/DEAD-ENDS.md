@@ -124,6 +124,9 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   two common columns, so |Y(triple)|·b^(2/3)/D grows like b^(1/3); a bound for such a fibre must use the whole rectangle. The
   count from two columns alone does not decrease with |Y| and at composite bases is too weak by up to b^(1/3) (7.33·b^s at
   b = 12, where the true largest |X| is 11). `W3/C4-M8.md` §§4–5.
+- [C] **Counting the common columns of a pair of prefixes at e = 1 (C4.12).** It does not separate two fibres from one: pairs
+  in two fibres have as many common columns as pairs in one fibre (the largest ≈ 1 to 1.7·√B; 25 at b = 19), and the one
+  digit through which the fibres enter (Corollary P1) does not make such pairs rarer. `W3/C4-M9.md` §3.
 - [P/C] **Counting through kub at e = 1 (C4.9).** Inside one residue class the carry-free part contributes no power of b
   (LTc, sharper form), so a power of b can enter the one-class bound only through kub; and a count through kub cannot do
   better than about b^((3−s)/4)/√p per triple at b = p^a (a proved lower bound), so at s = 1 it gives only the exponent

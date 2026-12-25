@@ -45,7 +45,7 @@ int main(int argc, char **argv) {
     printf("  largest |Y| of a triple NOT in one fibre: %llu (%llu %llu %llu)\n", (unsigned long long)maxYN, (unsigned long long)exYN[0], (unsigned long long)exYN[1], (unsigned long long)exYN[2]);
     printf("  NOT-one-fibre triples: |Y| histogram 0..6,>=7:"); for (int k = 0; k < 8; k++) printf(" %ld", histN[k]);
     printf("; columns of the largest:"); for (u64 t = 0; t < nyl; t++) printf(" %llu", (unsigned long long)yl[t]);
-    printf("; fibres %llu %llu %llu\n", (unsigned long long)fib[exYN[0] - X0], (unsigned long long)fib[exYN[1] - X0], (unsigned long long)fib[exYN[2] - X0]);
+    if (maxYN) printf("; fibres %llu %llu %llu\n", (unsigned long long)fib[exYN[0] - X0], (unsigned long long)fib[exYN[1] - X0], (unsigned long long)fib[exYN[2] - X0]); else printf("\n");
     printf("  largest |Y|*b^(2/3)/D with |Y|>=2: one fibre %.3f (%llu %llu %llu, |Y|=%llu), all %.3f\n", maxrF, (unsigned long long)exrF[0], (unsigned long long)exrF[1], (unsigned long long)exrF[2], (unsigned long long)exrF[3], maxrA);
     for (int k = 1; k <= KMAX; k++) {
         printf("  k=%d: Dmin F %s", k, dF[k] == UINT64_MAX ? "-" : "");

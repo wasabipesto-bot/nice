@@ -1,0 +1,15 @@
+LX p=2 s=4 Dcap=1000: (cross pair, y) cases 52, failures 0, largest v_p(y) 2 (bound 2); mutant (v <= 1) fails 6
+LX p=2 s=5 Dcap=1000: (cross pair, y) cases 234, failures 0, largest v_p(y) 2 (bound 2); mutant (v <= 1) fails 32
+LX p=2 s=6 Dcap=1000: (cross pair, y) cases 991, failures 0, largest v_p(y) 3 (bound 3); mutant (v <= 2) fails 66
+LX p=2 s=8 Dcap=2000: (cross pair, y) cases 15900, failures 0, largest v_p(y) 4 (bound 4); mutant (v <= 3) fails 518
+LX p=3 s=3 Dcap=1000: (cross pair, y) cases 866, failures 0, largest v_p(y) 1 (bound 1); mutant (v <= 0) fails 216
+LX p=3 s=4 Dcap=1000: (cross pair, y) cases 7844, failures 0, largest v_p(y) 1 (bound 2); mutant (v <= 1) fails 0
+LX p=3 s=5 Dcap=1000: (cross pair, y) cases 75242, failures 0, largest v_p(y) 2 (bound 2); mutant (v <= 1) fails 5838
+LX p=5 s=2 Dcap=1000: (cross pair, y) cases 3810, failures 0, largest v_p(y) 1 (bound 1); mutant (v <= 0) fails 628
+LX p=5 s=3 Dcap=1000: (cross pair, y) cases 96209, failures 0, largest v_p(y) 1 (bound 1); mutant (v <= 0) fails 16048
+LX p=5 s=4 Dcap=400: (cross pair, y) cases 730919, failures 0, largest v_p(y) 2 (bound 2); mutant (v <= 1) fails 23356
+LX p=7 s=2 Dcap=1000: (cross pair, y) cases 25996, failures 0, largest v_p(y) 1 (bound 1); mutant (v <= 0) fails 3245
+LX p=7 s=3 Dcap=600: (cross pair, y) cases 634803, failures 0, largest v_p(y) 1 (bound 1); mutant (v <= 0) fails 79252
+LX p=11 s=2 Dcap=2000: (cross pair, y) cases 659061, failures 0, largest v_p(y) 1 (bound 1); mutant (v <= 0) fails 55010
+LX p=13 s=2 Dcap=2500: (cross pair, y) cases 1595612, failures 0, largest v_p(y) 1 (bound 1); mutant (v <= 0) fails 114063
+LX p=17 s=2 Dcap=2000: (cross pair, y) cases 6799241, failures 0, largest v_p(y) 1 (bound 1); mutant (v <= 0) fails 377712

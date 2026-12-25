@@ -1,0 +1,56 @@
+b=5 s=2 Dcap=1000
+  cross: pairs 4000, largest |Y| 6 (x=36 x'=88 first y 1), largest |Y| sqrt(d/(bB)) 4.219 (x=28 x'=117 |Y|=5); |Y| histogram 0..6,>=7: 1505 1504 735 198 49 8 1 0
+  same: pairs 950, largest |Y| 6 (x=55 x'=120 first y 0), largest |Y| sqrt(d/(bB)) 4.327 (x=55 x'=120 |Y|=6); |Y| histogram 0..6,>=7: 0 414 366 144 22 3 1 0
+  Lemma P on cross pairs: (pair, y) cases 3810, failures 0; mutant (|r| < B) holds in 1152 (fails in 2658)
+b=7 s=2 Dcap=1000
+  cross: pairs 26460, largest |Y| 12 (x=313 x'=315 first y 13), largest |Y| sqrt(d/(bB)) 6.109 (x=71 x'=271 |Y|=8); |Y| histogram 0..6,>=7: 9852 9904 4687 1505 402 81 21 8
+  same: pairs 16611, largest |Y| 10 (x=199 x'=201 first y 0), largest |Y| sqrt(d/(bB)) 7.058 (x=50 x'=317 |Y|=8); |Y| histogram 0..6,>=7: 0 6623 6062 2737 859 260 55 15
+  Lemma P on cross pairs: (pair, y) cases 25996, failures 0; mutant (|r| < B) holds in 6063 (fails in 19933)
+b=11 s=2 Dcap=2000
+  cross: pairs 665500, largest |Y| 9 (x=237 x'=1281 first y 3), largest |Y| sqrt(d/(bB)) 7.971 (x=237 x'=1281 |Y|=9); |Y| histogram 0..6,>=7: 246444 244381 123359 39824 9406 1739 279 68
+  same: pairs 65945, largest |Y| 8 (x=208 x'=879 first y 0), largest |Y| sqrt(d/(bB)) 6.613 (x=124 x'=1312 |Y|=7); |Y| histogram 0..6,>=7: 0 26643 24064 10815 3433 803 163 24
+  Lemma P on cross pairs: (pair, y) cases 659061, failures 0; mutant (|r| < B) holds in 104928 (fails in 554133)
+b=13 s=2 Dcap=3000
+  cross: pairs 1606176, largest |Y| 18 (x=914 x'=915 first y 129), largest |Y| sqrt(d/(bB)) 7.879 (x=237 x'=1921 |Y|=9); |Y| histogram 0..6,>=7: 593875 591428 295421 96298 23203 4665 940 346
+  same: pairs 449202, largest |Y| 19 (x=1281 x'=1282 first y 0), largest |Y| sqrt(d/(bB)) 13.456 (x=214 x'=1982 |Y|=15); |Y| histogram 0..6,>=7: 0 171708 165560 78030 25410 6526 1424 544
+  Lemma P on cross pairs: (pair, y) cases 1595612, failures 0; mutant (|r| < B) holds in 218859 (fails in 1376753)
+b=4 s=2 Dcap=1000
+  cross: pairs 720, largest |Y| 5 (x=19 x'=28 first y 2), largest |Y| sqrt(d/(bB)) 2.342 (x=18 x'=57 |Y|=3); |Y| histogram 0..6,>=7: 306 262 115 29 4 4 0 0
+  same: pairs 408, largest |Y| 6 (x=16 x'=30 first y 0), largest |Y| sqrt(d/(bB)) 2.806 (x=16 x'=30 |Y|=6); |Y| histogram 0..6,>=7: 0 174 133 85 15 0 1 0
+  Lemma P on cross pairs: (pair, y) cases 615, failures 0; mutant (|r| < B) holds in 244 (fails in 371)
+b=8 s=2 Dcap=1000
+  cross: pairs 68992, largest |Y| 8 (x=195 x'=397 first y 19), largest |Y| sqrt(d/(bB)) 5.135 (x=68 x'=443 |Y|=6); |Y| histogram 0..6,>=7: 26305 25413 12378 3767 910 171 38 10
+  same: pairs 31136, largest |Y| 9 (x=114 x'=316 first y 0), largest |Y| sqrt(d/(bB)) 6.264 (x=88 x'=498 |Y|=7); |Y| histogram 0..6,>=7: 0 11210 11458 5712 2234 460 48 14
+  Lemma P on cross pairs: (pair, y) cases 66264, failures 0; mutant (|r| < B) holds in 13979 (fails in 52285)
+b=9 s=2 Dcap=1000
+  cross: pairs 139968, largest |Y| 7 (x=104 x'=690 first y 8), largest |Y| sqrt(d/(bB)) 6.276 (x=104 x'=690 |Y|=7); |Y| histogram 0..6,>=7: 53552 50750 25635 7763 1835 356 56 21
+  same: pairs 69660, largest |Y| 9 (x=81 x'=324 first y 0), largest |Y| sqrt(d/(bB)) 7.348 (x=81 x'=567 |Y|=9); |Y| histogram 0..6,>=7: 0 25057 23932 13341 4948 1575 179 628
+  Lemma P on cross pairs: (pair, y) cases 134912, failures 0; mutant (|r| < B) holds in 26153 (fails in 108759)
+b=12 s=2 Dcap=2000
+  cross: pairs 1097712, largest |Y| 8 (x=319 x'=516 first y 1), largest |Y| sqrt(d/(bB)) 5.555 (x=195 x'=1676 |Y|=6); |Y| histogram 0..6,>=7: 429256 396056 192607 60903 15273 2873 661 83
+  same: pairs 156024, largest |Y| 18 (x=144 x'=1440 first y 0), largest |Y| sqrt(d/(bB)) 15.588 (x=144 x'=1440 |Y|=18); |Y| histogram 0..6,>=7: 0 38961 44695 33117 15197 7831 5634 10589
+  Lemma P on cross pairs: (pair, y) cases 1043990, failures 0; mutant (|r| < B) holds in 157133 (fails in 886857)
+b=14 s=2 Dcap=3000
+  cross: pairs 2616796, largest |Y| 11 (x=317 x'=322 first y 113), largest |Y| sqrt(d/(bB)) 7.408 (x=310 x'=2663 |Y|=8); |Y| histogram 0..6,>=7: 940601 959702 497570 165981 42185 8656 1653 448
+  same: pairs 628082, largest |Y| 12 (x=719 x'=1167 first y 0), largest |Y| sqrt(d/(bB)) 8.889 (x=255 x'=2047 |Y|=11); |Y| histogram 0..6,>=7: 0 211521 227657 118688 46765 14080 3711 5660
+  Lemma P on cross pairs: (pair, y) cases 2678006, failures 0; mutant (|r| < B) holds in 453585 (fails in 2224421)
+b=5 s=3 Dcap=1000
+  cross: pairs 100000, largest |Y| 12 (x=126 x'=498 first y 6), largest |Y| sqrt(d/(bB)) 9.258 (x=126 x'=498 |Y|=12); |Y| histogram 0..6,>=7: 37875 36997 18055 5512 1292 237 22 10
+  same: pairs 24750, largest |Y| 10 (x=282 x'=592 first y 0), largest |Y| sqrt(d/(bB)) 7.043 (x=282 x'=592 |Y|=10); |Y| histogram 0..6,>=7: 0 9694 8719 3948 1215 627 394 153
+  Lemma P on cross pairs: (pair, y) cases 96209, failures 0; mutant (|r| < B) holds in 34720 (fails in 61489)
+b=7 s=3 Dcap=3000
+  cross: pairs 1296540, largest |Y| 18 (x=2078 x'=2083 first y 112), largest |Y| sqrt(d/(bB)) 9.899 (x=383 x'=2017 |Y|=12); |Y| histogram 0..6,>=7: 487007 476250 234284 75555 18585 3845 777 237
+  same: pairs 820113, largest |Y| 16 (x=1774 x'=1783 first y 0), largest |Y| sqrt(d/(bB)) 9.297 (x=347 x'=2062 |Y|=11); |Y| histogram 0..6,>=7: 0 307838 301795 144372 46172 11519 2457 5960
+  Lemma P on cross pairs: (pair, y) cases 1271604, failures 0; mutant (|r| < B) holds in 337302 (fails in 934302)
+b=17 s=2 Dcap=5000
+  cross: pairs 10061824, largest |Y| 13 (x=593 x'=1412 first y 17), largest |Y| sqrt(d/(bB)) 8.744 (x=523 x'=4279 |Y|=10); |Y| histogram 0..6,>=7: 3707822 3699303 1862539 609581 148042 28798 4643 1096
+  same: pairs 626552, largest |Y| 17 (x=484 x'=4428 first y 0), largest |Y| sqrt(d/(bB)) 15.232 (x=484 x'=4428 |Y|=17); |Y| histogram 0..6,>=7: 0 242286 234683 107248 32150 7806 1731 648
+  Lemma P on cross pairs: (pair, y) cases 10025202, failures 0; mutant (|r| < B) holds in 1081399 (fails in 8943803)
+b=19 s=2 Dcap=7000
+  cross: pairs 17895492, largest |Y| 25 (x=3310 x'=3320 first y 52), largest |Y| sqrt(d/(bB)) 15.671 (x=2319 x'=6530 |Y|=20); |Y| histogram 0..6,>=7: 6597481 6578471 3300391 1085814 267517 53278 9767 2773
+  same: pairs 3213261, largest |Y| 19 (x=4190 x'=4193 first y 0), largest |Y| sqrt(d/(bB)) 12.066 (x=447 x'=5542 |Y|=14); |Y| histogram 0..6,>=7: 0 1202781 1187917 580147 185872 44972 9181 2391
+  Lemma P on cross pairs: (pair, y) cases 17853041, failures 0; mutant (|r| < B) holds in 1738077 (fails in 16114964)
+b=23 s=2 Dcap=2000
+  cross: pairs 20360175, largest |Y| 14 (x=11588 x'=11655 first y 65), largest |Y| sqrt(d/(bB)) 3.833 (x=650 x'=2438 |Y|=10); |Y| histogram 0..6,>=7: 7482451 7503660 3761997 1238577 302039 58985 10173 2293
+  same: pairs 914825, largest |Y| 14 (x=2522 x'=2591 first y 0), largest |Y| sqrt(d/(bB)) 3.585 (x=1013 x'=2577 |Y|=10); |Y| histogram 0..6,>=7: 0 353316 338408 156230 49616 12763 3211 1281
+  Lemma P on cross pairs: (pair, y) cases 20324272, failures 0; mutant (|r| < B) holds in 1657236 (fails in 18667036)

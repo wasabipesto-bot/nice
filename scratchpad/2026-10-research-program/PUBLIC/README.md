@@ -126,7 +126,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 - **Proved about the pinned statement, the proving side (C4.3; written, refereed once; not a proof of the conjecture):** the join test is four conditions of different kinds, and a per-suffix window query WQ at cost |A|^(1−δ₀) + output would give the pinned bound on every input with M ≥ b²·4^b; explicit families of valid lists have empty output while a pair-by-pair window test pays for every forced-compatible pair.
 - **Proved about the pinned statement, the refuting side (C4.4; written, refereed once; a negative result about our routes):** no reduction from Orthogonal Vectors was found; the window clause is where it fails; a pointwise reduction needs large rectangles on which every pair passes, and replication reaches only a bounded dimension.
 - **Where each side stops:** the window query WQ (C4.3) and the statement (Q) (C4.4): are there c > 0 and infinitely many bases with valid lists of at least 2^(b^c) entries each on which every pair passes?
-- **Separated families (C4.5–C4.11; written, each report refereed once or twice; neither a proof nor a refutation):** they exist for every base
+- **Separated families (C4.5–C4.12; written, each report refereed once or twice; neither a proof nor a refutation):** they exist for every base
   with two coprime factors and reduce the join test to single-entry conditions plus one disjointness of digit sets. (Q) inside one
   family is the single-entry statement (Q_S), open (the model predicts large rectangles only from about b ≈ 3,000 [J]). The route to
   a conditional refutation: the implication is proved (Theorem I: Proposition E and the pinned statement contradict the Orthogonal

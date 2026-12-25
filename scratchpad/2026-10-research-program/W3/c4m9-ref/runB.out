@@ -1,0 +1,52 @@
+b=3 s=3: pairs: largest |Y| cross 4 (27, 50), same 5 | Lemma P cases 866 failures 0, mutant |r|<B fails 472 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 866 | Lemma X (prime): failures 0, bound attained 216 times, mutant floor(s/2)-1 fails 216
+  triples meeting >= 2 fibres with |Y| >= 2: 2:2; largest 2 (28, 39, 62; kappa 1 0 2; Y = {6, 8})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 6 (3 x 2, 3 fibres, x1 = 28, Y = {6, 8}) = 0.2222 b^s = 0.1541 b^(s+1/3); largest |X| 3; candidates 2
+b=4 s=3: pairs: largest |Y| cross 8 (159, 224), same 8 | Lemma P cases 10892 failures 0, mutant |r|<B fails 6469 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 8659 | Lemma X (not prime): failures 0, bound attained 0 times, mutant floor(s/2)-1 fails 0
+  triples meeting >= 2 fibres with |Y| >= 2: 2:85; largest 2 (64, 104, 201; kappa 0 0 1; Y = {46, 61})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 8 (4 x 2, 2 fibres, x1 = 137, Y = {21, 22}) = 0.1250 b^s = 0.0787 b^(s+1/3); largest |X| 4; candidates 80
+b=5 s=3: pairs: largest |Y| cross 12 (126, 498), same 10 | Lemma P cases 96209 failures 0, mutant |r|<B fails 61489 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 96209 | Lemma X (prime): failures 0, bound attained 16048 times, mutant floor(s/2)-1 fails 16048
+  triples meeting >= 2 fibres with |Y| >= 2: 2:553 3:1; largest 3 (260, 569, 618; kappa 0 4 2; Y = {16, 20, 97})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 9 (3 x 3, 3 fibres, x1 = 260, Y = {16, 20, 97}) = 0.0720 b^s = 0.0421 b^(s+1/3); largest |X| 4; candidates 542
+b=6 s=3: pairs: largest |Y| cross 10 (419, 876), same 18 | Lemma P cases 447088 failures 0, mutant |r|<B fails 326936 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 359581 | Lemma X (not prime): failures 0, bound attained 0 times, mutant floor(s/2)-1 fails 0
+  triples meeting >= 2 fibres with |Y| >= 2: 2:2897 3:4; largest 3 (246, 889, 1014; kappa 0 1 0; Y = {11, 27, 189})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 12 (6 x 2, 2 fibres, x1 = 217, Y = {27, 189}) = 0.0556 b^s = 0.0306 b^(s+1/3); largest |X| 6; candidates 1763
+b=7 s=3: pairs: largest |Y| cross 18 (2078, 2083), same 16 | Lemma P cases 1271604 failures 0, mutant |r|<B fails 934302 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 1271604 | Lemma X (prime): failures 0, bound attained 158760 times, mutant floor(s/2)-1 fails 158760
+  triples meeting >= 2 fibres with |Y| >= 2: 2:5420 3:35 4:3; largest 4 (750, 770, 810; kappa 1 0 6; Y = {110, 112, 114, 115})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 12 (4 x 3, 2 fibres, x1 = 355, Y = {227, 228, 229}) = 0.0350 b^s = 0.0183 b^(s+1/3); largest |X| 5; candidates 5401
+b=8 s=3: pairs: largest |Y| cross 15 (1359, 1371), same 16 | Lemma P cases 4338901 failures 0, mutant |r|<B fails 3346335 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 3950067 | Lemma X (not prime): failures 0, bound attained 0 times, mutant floor(s/2)-1 fails 0
+  triples meeting >= 2 fibres with |Y| >= 2: 2:13617 3:102 4:8; largest 4 (817, 889, 1227; kappa 1 1 3; Y = {170, 171, 172, 173})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 20 (10 x 2, 3 fibres, x1 = 997, Y = {170, 171}) = 0.0391 b^s = 0.0195 b^(s+1/3); largest |X| 10; candidates 12443
+b=9 s=3: pairs: largest |Y| cross 12 (752, 4443), same 27 | Lemma P cases 11198129 failures 0, mutant |r|<B fails 8905717 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 11198129 | Lemma X (not prime): failures 0, bound attained 0 times, mutant floor(s/2)-1 fails 0
+  triples meeting >= 2 fibres with |Y| >= 2: 2:27920 3:15; largest 3 (770, 3143, 4510; kappa 8 8 1; Y = {116, 428, 573})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 14 (7 x 2, 2 fibres, x1 = 1484, Y = {149, 439}) = 0.0192 b^s = 0.0092 b^(s+1/3); largest |X| 7; candidates 24822
+b=10 s=3: pairs: largest |Y| cross 14 (1392, 8607), same 25 | Lemma P cases 35763884 failures 0, mutant |r|<B fails 29200224 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 31842833 | Lemma X (not prime): failures 0, bound attained 0 times, mutant floor(s/2)-1 fails 0
+  triples meeting >= 2 fibres with |Y| >= 2: 2:68096 3:25; largest 3 (1087, 8935, 9624; kappa 3 5 4; Y = {199, 723, 822})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 18 (9 x 2, 2 fibres, x1 = 1118, Y = {73, 751}) = 0.0180 b^s = 0.0084 b^(s+1/3); largest |X| 9; candidates 59075
+b=3 s=4: pairs: largest |Y| cross 8 (116, 189), same 9 | Lemma P cases 7844 failures 0, mutant |r|<B fails 3488 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 7844 | Lemma X (prime): failures 0, bound attained 0 times, mutant floor(s/2)-1 fails 0
+  triples meeting >= 2 fibres with |Y| >= 2: 2:20; largest 2 (82, 93, 162; kappa 1 0 0; Y = {31, 52})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 6 (3 x 2, 2 fibres, x1 = 82, Y = {31, 52}) = 0.0741 b^s = 0.0514 b^(s+1/3); largest |X| 3; candidates 20
+b=4 s=4: pairs: largest |Y| cross 8 (287, 352), same 10 | Lemma P cases 179086 failures 0, mutant |r|<B fails 103167 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 143480 | Lemma X (not prime): failures 0, bound attained 0 times, mutant floor(s/2)-1 fails 0
+  triples meeting >= 2 fibres with |Y| >= 2: 2:497 3:4; largest 3 (265, 289, 747; kappa 1 1 3; Y = {85, 86, 245})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 12 (6 x 2, 2 fibres, x1 = 385, Y = {85, 86}) = 0.0469 b^s = 0.0295 b^(s+1/3); largest |X| 6; candidates 456
+b=5 s=4: pairs: largest |Y| cross 15 (728, 1596), same 13 | Lemma P cases 2477485 failures 0, mutant |r|<B fails 1614619 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 2477485 | Lemma X (prime): failures 0, bound attained 79986 times, mutant floor(s/2)-1 fails 79986
+  triples meeting >= 2 fibres with |Y| >= 2: 2:2963 3:1; largest 3 (1244, 1713, 2695; kappa 4 2 0; Y = {201, 396, 592})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 9 (3 x 3, 3 fibres, x1 = 1244, Y = {201, 396, 592}) = 0.0144 b^s = 0.0084 b^(s+1/3); largest |X| 4; candidates 2953
+b=3 s=5: pairs: largest |Y| cross 8 (261, 710), same 12 | Lemma P cases 75242 failures 0, mutant |r|<B fails 36466 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 75242 | Lemma X (prime): failures 0, bound attained 5838 times, mutant floor(s/2)-1 fails 5838
+  triples meeting >= 2 fibres with |Y| >= 2: 2:116; largest 2 (253, 287, 416; kappa 1 2 2; Y = {24, 239})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 8 (4 x 2, 3 fibres, x1 = 296, Y = {71, 154}) = 0.0329 b^s = 0.0228 b^(s+1/3); largest |X| 4; candidates 104
+b=2 s=4: pairs: largest |Y| cross 4 (19, 28), same 3 | Lemma P cases 52 failures 0, mutant |r|<B fails 16 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 0 | Lemma X (prime): failures 0, bound attained 6 times, mutant floor(s/2)-1 fails 6
+  triples meeting >= 2 fibres with |Y| >= 2:; largest 0 (0, 0, 0; kappa -1 -1 -1; Y = {})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 0 (0 x 0, 0 fibres, x1 = 0, Y = {}) = 0.0000 b^s = 0.0000 b^(s+1/3); largest |X| 0; candidates 0
+b=2 s=5: pairs: largest |Y| cross 5 (35, 52), same 5 | Lemma P cases 234 failures 0, mutant |r|<B fails 60 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 0 | Lemma X (prime): failures 0, bound attained 32 times, mutant floor(s/2)-1 fails 32
+  triples meeting >= 2 fibres with |Y| >= 2: 2:4; largest 2 (35, 41, 52; kappa 1 1 0; Y = {14, 20})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 6 (3 x 2, 2 fibres, x1 = 35, Y = {14, 20}) = 0.1875 b^s = 0.1488 b^(s+1/3); largest |X| 3; candidates 4
+b=2 s=6: pairs: largest |Y| cross 7 (75, 116), same 6 | Lemma P cases 991 failures 0, mutant |r|<B fails 314 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 0 | Lemma X (prime): failures 0, bound attained 66 times, mutant floor(s/2)-1 fails 66
+  triples meeting >= 2 fibres with |Y| >= 2: 2:3; largest 2 (78, 82, 101; kappa 0 0 1; Y = {1, 26})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 6 (3 x 2, 2 fibres, x1 = 78, Y = {1, 26}) = 0.0938 b^s = 0.0744 b^(s+1/3); largest |X| 3; candidates 3
+b=2 s=8: pairs: largest |Y| cross 7 (306, 397), same 10 | Lemma P cases 15900 failures 0, mutant |r|<B fails 4416 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 0 | Lemma X (prime): failures 0, bound attained 518 times, mutant floor(s/2)-1 fails 518
+  triples meeting >= 2 fibres with |Y| >= 2: 2:18; largest 2 (264, 300, 367; kappa 0 0 1; Y = {38, 172})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 6 (3 x 2, 2 fibres, x1 = 264, Y = {38, 172}) = 0.0234 b^s = 0.0186 b^(s+1/3); largest |X| 3; candidates 18
+b=3 s=6: pairs: largest |Y| cross 8 (776, 2139), same 27 | Lemma P cases 682412 failures 0, mutant |r|<B fails 302882 | P1 (B > 2b): failures 0, pairs with two columns on one q 0, mutant q=+Delta fails 682412 | Lemma X (prime): failures 0, bound attained 0 times, mutant floor(s/2)-1 fails 0
+  triples meeting >= 2 fibres with |Y| >= 2: 2:360; largest 2 (729, 1111, 1352; kappa 0 1 2; Y = {321, 390})
+  rectangles meeting >= 2 fibres, |X| >= 3, |Y| >= 2: largest |X||Y| = 8 (4 x 2, 2 fibres, x1 = 764, Y = {280, 299}) = 0.0110 b^s = 0.0076 b^(s+1/3); largest |X| 4; candidates 340
+ended by signal or error (142): ./mf9 29 2
