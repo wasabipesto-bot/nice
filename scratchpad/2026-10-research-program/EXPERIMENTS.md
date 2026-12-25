@@ -116,6 +116,78 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.16 Conjecture 4 at e = 1: second differences of the window give two identities at every base and every block length, with no hypothesis on fibres or primality; three prefixes confine their common columns and three columns confine the prefixes (Lemmas Y3, X3); a bound of the wanted shape, |X||Y| ≤ C·b^(s+1/3), for prime-base rectangles whose prefixes contain a tight cluster; no exponent below s + 4/3 in general (ours; written; one author, one referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 19:26:57–19:39:46 and 19:51:06–19:53:20 UTC; referee 19:44:00–19:50:01 and 20:23:39–20:25:02 UTC; `W3/C4-M13.md`, files `W3/c4m13/`; referee `W3/C4-M13-REFEREE.md`, files `W3/c4m13-ref/`)
+
+- **Limits first.** Conjecture 4 is open in both directions. (MF) is not proved: the best exponent proved for |X||Y| in general at
+  prime bases is still s + 4/3 (Proposition U of C4.14). Corollary Y3\* covers only rectangles whose prefix set has 2⌈b^(1/3)⌉ + 1
+  prefixes within C₀·b^(1/3); Theorem S2 leaves an average gap of at least (b − 1)/30 between prefixes, so such a cluster is not
+  forced. At composite bases the lemmas hold but give no bound on the size of a rectangle (Theorem S2 is proved at prime bases
+  only), except the bound for three columns in arithmetic progression below (a class only). The director's sketch of a general
+  bound b^(s+1/2) (and b^(s+7/15)) was NOT proved and stays [J]; the report says where it breaks and the referee agrees. Lemmas Y3
+  and X3 say nothing when their clusters overlap, and their counts exceed the trivial bound much earlier (below). Refereed once,
+  not audited. Not in Lean.
+- **Where it comes from.** The director proposed second differences (the two identities in unreduced form, checked by hand) and a
+  sketch of a trade-off; the author proved the identities in a stronger, reduced form, proved the two lemmas and two
+  corollaries, and showed where the sketch fails.
+- **The statements** (`W3/C4-M13.md` §1–§2, §4–§5), each with the referee's verdict. Setting: e = 1, any b ≥ 2, any s ≥ 1,
+  T(x, y) = n³/N, window ⌊T⌋ mod B. **Lemma 1** (proved): (a) a common column y of x, x′ gives T(x′, y) − T(x, y) ∈ Bℤ + (−1, 1); (b)
+  on a (W\*) rectangle, T(x, y′) − T(x, y) ∈ c + Bℤ + (−1, 1) with c depending on y, y′ only. **The weights** (β, −P, α) for gaps
+  mα, mβ, gcd(α, β) = 1, P = α + β (right; the reduced forms are stronger than the unreduced). **Identity 1** (proved, every base,
+  every s): two prefixes x′ = x + d with three common columns of gaps kα, kβ satisfy 3d·k²αβP ∈ bB²ℤ + (−2P·bB, 2P·bB).
+  **Identity 2** (proved, every base, every s): three prefixes of a (W\*) rectangle with gaps hα, hβ and two of its columns with
+  δ = y′ − y satisfy 3δ·h²αβP ∈ bBℤ + (−2P·b, 2P·b). **Lemma Y3** (proved): for three prefixes with gaps g₁, g₂, h = gcd,
+  Q = g₁g₂(g₁ + g₂)/h, Λ = bB/(3Q), w = 2b/(3g₁g₂), every difference δ of two columns on which they have equal windows satisfies
+  |δ − jΛ| < w for some integer j ≥ 0, and |Y′| ≤ (⌊(B − 1 + w)/Λ⌋ + 1)·⌈2w⌉ ≤ (3Q/b + 1 + 2(g₁ + g₂)/(hB))·(4b/(3g₁g₂) + 1).
+  **Lemma X3** (proved): for three columns with gaps h₁, h₂, k = gcd, Q′ = h₁h₂(h₁ + h₂)/k, Λ′ = bB²/(3Q′), w′ = 2bB/(3h₁h₂), every
+  difference d of two prefixes with equal windows at the three satisfies |d − jΛ′| < w′, and |X′| ≤ (⌊((b − 1)B − 1 + w′)/Λ′⌋ +
+  1)·⌈2w′⌉ ≤ (3Q′(b − 1)/(bB) + 1 + 2(h₁ + h₂)/(kB))·(4bB/(3h₁h₂) + 1). In the referee's corrected wording: each lemma says nothing
+  when (not "exactly when") the clusters overlap (g₁ + g₂ ≥ hB/4, resp. h₁ + h₂ ≥ kB/4); the counts exceed the trivial bound
+  already when 3Q ≥ bB (resp. 3Q′ > bB²); and the lattice condition can still bind there (at b = 21 only δ ≡ 0, ±6 mod 49).
+  **Corollary X3\*** (proved, every base): if h₁, h₂ ∈ [B^(1/3), 2B^(1/3)] and B ≥ 64, |X′| ≤ (350/3)·b^(1+s/3). **Corollary Y3\***
+  (proved): at a prime base with s ≥ 2, a (W\*) rectangle with |Y| ≥ 2 whose X contains 2⌈b^(1/3)⌉ + 1 prefixes in an interval of
+  length ℓ ≤ C₀·b^(1/3), ℓ ≤ B/2, has |Y| ≤ ((3/4)C₀³ + 2)·(7/3)·b^(1/3) and |X||Y| ≤ 70·((3/4)C₀³ + 2)·b^(s+1/3) (3500·b^(s+1/3)
+  at C₀ = 4), whatever the fibres; the bound on |Y| holds at every base, and primality, s ≥ 2 and |Y| ≥ 2 enter only through
+  Theorem S2; every constant is absolute, so Corollary Y3\* is a statement of the form (MF) for its class, also at the pinned
+  parameters (s about b/10). **Third differences** (right): mixed differences of order two in both variables vanish identically,
+  so they add nothing.
+- **Two statements of the referee, checked by the author as a second reader** ([P], two readers, the referee and the author in
+  exchanged roles; not separately refereed). *Gap law:* for three columns with common windows on X′, every difference d of two
+  prefixes of X′ satisfies d < w′ or d > Λ′ − w′ (both strict); nothing when Λ′ ≤ 2w′. *Three columns in arithmetic progression:*
+  y, y + k, y + 2k with B/4 ≤ k² ≤ 4B give |X′| ≤ 24·(16b/3 + 1) = 128b + 24 ≤ 140·b at every base b ≥ 2 and every s ≥ 1 (empty
+  for B ≤ 3); so a rectangle whose Y contains such a progression has |X||Y| ≤ 140·b^(s+1): exponent s + 1 for that class only, at
+  every base, a first bound below the trivial one at composite bases for that class (the referee's first constant 165·b is
+  superseded). Lemma X3's bound is always above 8(b − 1) − 8/B, so Lemma X3 alone cannot reach (MF) when Y is dense. The
+  author's run `ap13.c` (every such column triple at 14 sets with B ≤ 169): 0 failures, largest true |X′| = 11 at (12, 2).
+- **[computed].** The author's tests (`id13.c`, 15 sets, b = 2 to 30, s = 1, 2, 3, 6): 0 failures of the four statements, largest
+  true/bound 0.25, the mutants fail (Lemma X3 not run by the author where B > 125). The referee's own programs from the pinned
+  definition (`id3.c`, `fam13.c`): 20 sets, prime and composite bases, s = 1 to 8, seven of them with B > 125 (up to B = 625): 0
+  failures of Identities 1 and 2, Lemma Y3, Lemma X3 over every triple of columns (up to 40,495,000 triples in a set), Corollary
+  Y3\*'s bound on |Y| (6,729 cases) and Corollary X3\* (166,759 cases). Sharpness: Lemma Y3 largest true/bound 0.231 at (7, 1);
+  Lemma X3 0.500 at (12, 2), (6, 3), (21, 2), (24, 2), each at columns 0, B/k, 2B/k (a progression through the column 0, a class
+  inside one fibre), so the author's "at most 0.25" holds for the author's sets (B ≤ 125) only; the two corollaries are far from
+  sharp (at most 0.026 and 0.002). The family checks by program: b = 21, s = 2: the triple 442, 460, 505 has exactly the common
+  columns 147, 294 (Lemma Y3's bound 809); b = 24, s = 2: the largest class with equal windows at 64, 192, 320 has 82 prefixes
+  (Lemma X3's bound 328). Mutants: Identity 1 with half the interval fails in every set, Identity 2 in 15 of 20; the referee's
+  own mutants of Lemmas Y3 and X3 (w halved) fail nowhere and are reported by it as non-failing, while the author's one-cluster
+  mutants fail in the author's runs. The leg-12 record triples make Lemma Y3 vacuous (their gaps are too large).
+- **Where the sketch breaks** (the report's §3, the referee: "fair"): on the X side a good triple needs a cluster (Corollary
+  Y3\*'s case), and consecutive triples with gaps of order b give a useless bound; on the Y side the pigeonhole controls the span
+  and the smallest gap but not the product h₁h₂, and the author's optimisation gives only 5s/3 + 1/2 [J]; X in an interval of
+  length C·B is not proved, since Identity 1 still wraps.
+- **What is left at prime bases, s ≥ 2** (the referee's exact form, which the author's note accepts; the author's own list is
+  sufficient, not complete): |Y| > C·b^(1/3), |X| > C·b^(s+1/3)/|Y|, every triple of X has Lemma Y3's count at least |Y|, and every
+  triple of Y has Lemma X3's count at least |X|.
+- **Opinions of the referee, labelled as opinions:** dense Y does not reach (MF) by these lemmas (Lemma X3 never gives less than
+  about 8(b − 1)); the hard region includes dense Y with |X| between b^(1/3) and 8b; leg 14 should aim at |X| ≤ C·b^(s+1/3)/|Y| for
+  two-fibre rectangles by a two-dimensional exponential sum, or at the pure third difference in y for the number of runs of a pair.
+- **What is open, exactly:** (MF) at prime bases outside the class of Corollary Y3\*; any bound below the trivial one at composite
+  bases beyond the class of three columns in arithmetic progression; from C4.15: (NF′) (in doubt), the trade-off statement (an
+  aim), the pair count; from C4.14: (MFp), (F0), composite bases and s = 1 at e = 1, the second family, (MC′), a bound uniform in t
+  for columns in (B/t)ℤ.
+- **Who checked what; slips.** The referee read the report whole and neither the director's lead nor the author's files, and
+  read the author's five dated notes afterwards (right). Slips: the author's first run used the unreduced forms (outputs kept in
+  `W3/c4m13/unreduced/`, that version of the source overwritten); the referee's Y3 and X3 mutants do not fail (it names this).
+
 ## C4.15 Conjecture 4 at e = 1, prime bases: three prefixes meeting two fibres can share 8 columns at p = 31 and at least 24 at p = 613, so (NF) holds with no small absolute constant and (NF′) is in doubt; the exact criterion for a common column at a rational column (Lemma H) and a cap for runs (Lemma RUN); no theorem about (MF) (ours; written; one author, one referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 16:01–16:14, 17:35–17:46 and 18:34–18:36 UTC; referee 17:48–17:54, 18:10–18:11 and 18:34–18:35 UTC; `W3/C4-M12.md`, files `W3/c4m12/`; referee `W3/C4-M12-REFEREE.md`, files `W3/c4m12-ref/`)
 
 - **Limits first.** Conjecture 4 is open in both directions. This leg proves nothing about (MF): it proves lemmas and finds data.
@@ -171,7 +243,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Opinions of the referee, labelled as opinions:** the count is a plausible existence heuristic, to be tested at s ≥ 3; the line
   should aim at a bound |X| ≤ C·b^(s+1/3)/|Y| for rectangles meeting two fibres, by Lemma H and Lemma RUN and a two-dimensional form
   of Theorem S2.
-- **What is open, exactly:** (NF′) (in doubt); the trade-off statement above (not proved, an aim); the pair count; and from C4.14:
+- **What is open, exactly:** (NF′) (in doubt); the trade-off statement above (not proved, an aim) [2026-12-25: for rectangles whose prefixes contain a tight cluster the bound b^(s+1/3) is proved, see C4.16; in general
+  the exponent s + 4/3 stands]; the pair count; and from C4.14:
   (MFp), (F0), composite bases and s = 1 at e = 1, the second family, (MC′), a bound uniform in t for columns in (B/t)ℤ.
 - **Who checked what; slips.** The referee read `W3/C4-M12.md` whole, compared the five dated notes in `W3/C4-M11.md` against the
   public commit, and read none of the author's files. The author's seven dated notes of 18:35 UTC in `W3/C4-M12.md` came after the

@@ -127,6 +127,10 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
 - [C] **Counting the common columns of a pair of prefixes at e = 1 (C4.12).** It does not separate two fibres from one: pairs
   in two fibres have as many common columns as pairs in one fibre (the largest ≈ 1 to 1.7·√B; 25 at b = 19), and the one
   digit through which the fibres enter (Corollary P1) does not make such pairs rarer. `W3/C4-M9.md` §3.
+- [J] **A general bound b^(s+1/2) from one well-chosen triple on each side (C4.16).** Lemmas Y3 and X3 bound a rectangle once X
+  has a triple of prefixes with gaps near b^(1/3), or Y a triple of columns with a large gap product; neither triple need exist
+  (Theorem S2 leaves an average gap of order b between prefixes, and a pigeonhole on columns does not control the gap product),
+  so this route gives no exponent below s + 4/3 in general. The bound itself is not shown false. `W3/C4-M13.md` §3.
 - [C] **(NF) with a small absolute constant as the route to (MF) at prime bases (C4.15).** Three prefixes meeting two fibres share
   8 columns at p = 31 (exhaustive) and at least 24 at p = 613 (a lower bound by search), so no small absolute bound on their common
   columns holds; whether some absolute bound does is not decided. The weaker form with c·b^(1/3) is open and in doubt.
