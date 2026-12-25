@@ -1,0 +1,121 @@
+(a) snapshot 1319 files, package 1810: identical 1311 (1098 .lean), changed 8, new 491, gone 0
+   CHANGED CheckAll.lean
+   CHANGED README.md
+   CHANGED build-all.sh
+   CHANGED int-tools/build11.py
+   CHANGED int-tools/gen_build_all11.py
+   CHANGED int-tools/lanes11.py
+   CHANGED int-tools/stages11.sha256
+   CHANGED int-tools/toposort.py
+   NEW by top: {'(root)': 11, 'F12S': 2, 'R13': 267, 'R14': 115, 'R15': 37, 'int-tools': 59}
+   NEW AUDIT-INT13.md
+   NEW AUDIT-R13.md
+   NEW AUDIT-R14.md
+   NEW AUDIT-R15.md
+   NEW CheckAll.lean.prev13
+   NEW F12S/Remaining19.lean
+   NEW F12S/Remaining20.lean
+   NEW NOTES-INT13.md
+   NEW README.md.prev13
+   NEW build-all.sh.prev13
+   NEW build-incr13a.log
+   NEW build-incr13b.log
+   NEW build-incr13c.log
+   NEW int-tools/MANIFEST-INT13.tsv
+   NEW int-tools/build11.py.prev13
+   NEW int-tools/copy13.py
+   NEW int-tools/declscan13.py
+   NEW int-tools/declscan_all.py
+   NEW int-tools/gen_build_all11.py.prev13
+   NEW int-tools/gen_readme12.py.prev13
+   NEW int-tools/gen_readme13.py
+   NEW int-tools/gen_remaining12.py.prev13
+   NEW int-tools/gen_remaining13.py
+   NEW int-tools/int11-evidence/patch_int13.py
+   NEW int-tools/int11-evidence/patch_readme_int13.py
+   NEW int-tools/int11-evidence/r13a-A.run.log
+   NEW int-tools/int11-evidence/r13a-B.run.log
+   NEW int-tools/int11-evidence/r13a-krun.log
+   NEW int-tools/int11-evidence/r14a-A.run.log
+   NEW int-tools/int11-evidence/r14a-B.run.log
+   NEW int-tools/int11-evidence/r14a-krun.log
+   NEW int-tools/int11-evidence/r15a-compile-times.tsv
+   NEW int-tools/int13-evidence/CheckAll.log
+   NEW int-tools/int13-evidence/F12S.Remaining19.log
+   NEW int-tools/int13-evidence/F12S.Remaining20.log
+   NEW int-tools/int13-evidence/R13Check.log
+   NEW int-tools/int13-evidence/R14Axioms.log
+   NEW int-tools/int13-evidence/R15Axioms.log
+   NEW int-tools/int13-evidence/declscan13.out
+   NEW int-tools/int13-evidence/declscan_all.out
+   NEW int-tools/int13-evidence/ns14.out
+   NEW int-tools/int13-evidence/run1-warnings.txt
+   NEW int-tools/ivory-src13.sha256
+   NEW int-tools/ivory-src13b.sha256
+   NEW int-tools/ivory-src13c.sha256
+   NEW int-tools/lanes11.py.prev13
+   NEW int-tools/ns14-pristine/R14Glue_23.lean
+   NEW int-tools/ns14-pristine/R14Glue_24.lean
+   NEW int-tools/ns14-pristine/R14Run6_23_0.lean
+   NEW int-tools/ns14-pristine/R14Run6_23_1.lean
+   NEW int-tools/ns14-pristine/R14Run6_23_2.lean
+   NEW int-tools/ns14-pristine/R14Run6_23_3.lean
+   NEW int-tools/ns14-pristine/R14Run6_23_4.lean
+   NEW int-tools/ns14-pristine/R14Run6_23_5.lean
+   NEW int-tools/ns14-pristine/R14Run6_23_6.lean
+   NEW int-tools/ns14-pristine/R14Run6_23_7.lean
+   NEW int-tools/ns14-pristine/R14Run6_24_0.lean
+   NEW int-tools/ns14-pristine/R14Run6_24_1.lean
+   NEW int-tools/ns14-pristine/R14Run6_24_2.lean
+   NEW int-tools/ns14-pristine/R14Run6_24_3.lean
+   NEW int-tools/ns14-pristine/R14Run6_24_4.lean
+   NEW int-tools/ns14-pristine/R14Run6_24_5.lean
+   NEW int-tools/ns14-pristine/R14Run6_24_6.lean
+   NEW int-tools/ns14-pristine/R14Run6_24_7.lean
+   NEW int-tools/ns14-pristine/SHA256SUMS
+   NEW int-tools/ns14.py
+   NEW int-tools/ship13.list
+   NEW int-tools/ship13b-new.list
+   NEW int-tools/ship13b.list
+   NEW int-tools/ship13c-changed.list
+   NEW int-tools/status13.txt
+   NEW int-tools/toposort.py.prev13
+(b) R13: 266 files (excl. SHA256SUMS), equal to the audited list 266, not equal 0; list names 266, list names absent from package: []
+(b) R14: 114 files (excl. SHA256SUMS), equal to the audited list 96, not equal 18; list names 114, list names absent from package: []
+    differs/unlisted: R14/R14Glue_23.lean listed
+    differs/unlisted: R14/R14Glue_24.lean listed
+    differs/unlisted: R14/R14Run6_23_0.lean listed
+    differs/unlisted: R14/R14Run6_23_1.lean listed
+    differs/unlisted: R14/R14Run6_23_2.lean listed
+    differs/unlisted: R14/R14Run6_23_3.lean listed
+    differs/unlisted: R14/R14Run6_23_4.lean listed
+    differs/unlisted: R14/R14Run6_23_5.lean listed
+    differs/unlisted: R14/R14Run6_23_6.lean listed
+    differs/unlisted: R14/R14Run6_23_7.lean listed
+    differs/unlisted: R14/R14Run6_24_0.lean listed
+    differs/unlisted: R14/R14Run6_24_1.lean listed
+    differs/unlisted: R14/R14Run6_24_2.lean listed
+    differs/unlisted: R14/R14Run6_24_3.lean listed
+    differs/unlisted: R14/R14Run6_24_4.lean listed
+    differs/unlisted: R14/R14Run6_24_5.lean listed
+    differs/unlisted: R14/R14Run6_24_6.lean listed
+    differs/unlisted: R14/R14Run6_24_7.lean listed
+(b) R15: 36 files (excl. SHA256SUMS), equal to the audited list 36, not equal 0; list names 36, list names absent from package: []
+(c) R14Glue_23.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Glue_24.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_23_0.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_23_1.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_23_2.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_23_3.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_23_4.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_23_5.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_23_6.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_23_7.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_24_0.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_24_1.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_24_2.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_24_3.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_24_4.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_24_5.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_24_6.lean: pristine == r14-work/src: True; == audited list: True
+(c) R14Run6_24_7.lean: pristine == r14-work/src: True; == audited list: True
