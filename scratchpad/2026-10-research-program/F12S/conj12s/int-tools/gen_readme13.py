@@ -386,7 +386,7 @@ o.append("**Nine fields of `Remaining11` are no longer hypotheses: `c12_69`, `c1
          "(`remaining12_of_remaining11`, …) shows that nothing is strengthened. Each of the nine Lean theorems (for `c12_41` its two halves) was "
          "built and audited as a STAND-ALONE theorem in its own round (independent auditor, own rebuild from empty, "
          "type compared with the package's field); the integration of rounds 6 to 10 (round INT11) is audited (`AUDIT-INT11.md`, verified with reservations); "
-         "the integration of rounds 11 and 12 (round INT12) is audited (`AUDIT-INT12.md`, verified with reservations; a second kernel accepted the closure of the final theorem); the integration of rounds 13 to 15 (round INT13) has no independent audit yet (pending). Each round's files are copied unmodified into `R6/`, `R7/`, `R8S/`, `R9/`, `R10/`, `R11/`, `R12/`, `R13/`, `R14/`, `R15/` (and the track-N modules round 9 imports into `R8N/`) (hashes and origins in each "
+         "the integration of rounds 11 and 12 (round INT12) is audited (`AUDIT-INT12.md`, verified with reservations; a second kernel accepted the closure of the final theorem); the integration of rounds 13 to 15 (round INT13) has no independent audit yet (pending). Each round's files are copied unmodified (except 18 files of round 14, changed by the namespace lines described below) into `R6/`, `R7/`, `R8S/`, `R9/`, `R10/`, `R11/`, `R12/`, `R13/`, `R14/`, `R15/` (and the track-N modules round 9 imports into `R8N/`) (hashes and origins in each "
          "directory's `SHA256SUMS`; the stage files in `int-tools/stages11.sha256`); the round reports are copied "
          "as `AUDIT-R6.md` … `AUDIT-R15.md`. Kernel evaluation is `decide +kernel` throughout, never "
          "`native_decide`; Lean's kernel and its GMP-accelerated `Nat` arithmetic are trusted.")
@@ -470,6 +470,16 @@ o.append("**Rounds 14 and 15, `c12_41` (C12.41, bases 3·2^i + 1, i ≥ 23): `F1
          "adapted leg beyond its diff against the model […]; rebuilding rounds 8 to 14 […]; the content of the kernel "
          "runs beyond their acceptance by two kernels; the integration itself.\" Round 15's routes are recorded in "
          "`AUDIT-R15.md` (4) (e.g. the builder's route in `R15W2MThree`). Details: `NOTES-INT13.md`.")
+o.append("")
+o.append("**A deviation from the audited sources (round INT13): 18 files of round 14 differ from the files its auditor "
+         "checked.** Rounds 13 and 14 both declared the same 296 kernel-run theorem names at the root namespace "
+         "(`r6_23_0` … `r6_23_147` and `r6_24_0` … `r6_24_147`, in `R13Run6_{23,24}_k` and `R14Run6_{23,24}_k`, with "
+         "different statements: each calls its own round's checker), so no module could import both rounds. "
+         "`int-tools/ns14.py` therefore wraps round 14's 16 run files `R14Run6_{23,24}_k` in `namespace R14Runs6` … `end "
+         "R14Runs6` and adds the line `open R14Runs6` to `R14Glue_23` and `R14Glue_24`; nothing else changes (no "
+         "statement, no proof text, no import). The script starts from the auditor's files (kept unchanged in "
+         "`int-tools/ns14-pristine/`, refused unless their hashes are the audited ones) and can be re-run to compare. "
+         "The other 96 files of round 14, and all files of rounds 13 and 15, are byte-identical to their auditors' lists.")
 o.append("")
 o.append("**Round 13, `c12_40` (C12.40, bases 9·2^i + 1, 21 ≤ i ≤ 57): `F12S.R13.c12_40_R13 : F12S.R13.Field40` "
          "(`R13/R13F1Field.lean`), closed, no hypothesis, `Field40` term-equal to the field; proved in Lean from its "
@@ -755,7 +765,8 @@ if stale:
     o.append("")
 o.append("## Copied sources")
 o.append("")
-o.append("Every file below is a byte-identical copy; none is edited. Contributed files (from the working copy of "
+o.append("Every file below is a byte-identical copy, except 18 files of round 14 (namespace lines added by `int-tools/ns14.py`, "
+         "see the end of this section); no other is edited. Contributed files (from the working copy of "
          "`wasabipesto-bot/niceness-conjectures`, `contrib/lumen/<directory>/`) are compiled flat as top-level modules "
          "from `Lumen/`, hashes in `Lumen/SHA256SUMS`:")
 o.append("")
@@ -773,7 +784,9 @@ o.append("Generated files of ours (not copies; see above), compiled as top-level
          "generators and dates in `Generated/SHA256SUMS`: " + ", ".join(f"`{g}`" for g in GENERATED) + ".")
 o.append("")
 cnt = {d: len(list((pkg / d).glob("*.lean"))) for d in ("R6", "R7", "R8S", "R8N", "R9", "R10", "R11", "R12", "R13", "R14", "R15")}
-o.append("Rounds 6 to 15 (rounds INT11 to INT13), byte-identical copies of the audited sources (origins relative to `F12S/` "
+o.append("Rounds 6 to 15 (rounds INT11 to INT13), byte-identical copies of the audited sources except 18 files of round 14 "
+         "(`R14Run6_{23,24}_k`, `R14Glue_23`, `R14Glue_24`: the namespace lines of `int-tools/ns14.py`, pristine copies in "
+         "`int-tools/ns14-pristine/`) (origins relative to `F12S/` "
          "in the comment above each hash), compiled flat as top-level modules: "
          f"`R6/` ({cnt['R6']} files: the 222 modules of `R6/MANIFEST-R6.txt`, `R6Link`, `R6CheckM3`), "
          f"`R7/` ({cnt['R7']}: the 45 modules of `R7/MANIFEST-R7.txt`, `R7CheckAll`), "

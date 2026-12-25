@@ -1,0 +1,135 @@
+build-all.sh start 2026-12-25T05:25:21Z in /home/claude/research/f12s-int13, lean Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+source hash lists: OK
+build11.py start 2026-12-25T05:25:22Z pid 181768 in /home/claude/research/f12s-int13; compiler lean; lane-B workers 2 (MemoryMax=2000M); modules 1510: 730 LOCK (5 EXCL), 780 LIGHT
+incremental from /home/claude/research/f12s-int13/prev-int13b.log: 1483 modules up to date (skipped), 27 to compile
+--- monitor 05:25:22 MemAvailable 14982 MB, load 0.00 0.08 0.20, running [B:R14Run6_23_1, A-light:R14Run6_23_0]
+=== R14Run6_23_2 (R14/R14Run6_23_2.lean, sha256 66c240cf50b2e6a7) exit 0 05:25:22-05:27:07 [wall 104.7 s, peak RSS 0.92 GiB (965628 KiB), exit 0] lane B2
+=== R14Run6_23_1 (R14/R14Run6_23_1.lean, sha256 8852056af4d8518b) exit 0 05:25:22-05:27:08 [wall 105.3 s, peak RSS 0.92 GiB (965456 KiB), exit 0] lane B
+=== R14Run6_23_0 (R14/R14Run6_23_0.lean, sha256 c9f4d43de88ab971) exit 0 05:25:22-05:27:09 [wall 107.0 s, peak RSS 0.92 GiB (963088 KiB), exit 0] lane A-light
+--- monitor 05:28:22 MemAvailable 13694 MB, load 2.85 1.41 0.70, running [B2:R14Run6_23_3, B:R14Run6_23_4, A-light:R14Run6_23_5]
+=== R14Run6_23_3 (R14/R14Run6_23_3.lean, sha256 0456b4728518ba58) exit 0 05:27:07-05:28:52 [wall 104.8 s, peak RSS 0.92 GiB (964800 KiB), exit 0] lane B2
+=== R14Run6_23_4 (R14/R14Run6_23_4.lean, sha256 31a8e35ce80e6cfd) exit 0 05:27:08-05:28:52 [wall 104.3 s, peak RSS 0.93 GiB (973608 KiB), exit 0] lane B
+=== R14Run6_23_5 (R14/R14Run6_23_5.lean, sha256 7a4b32b0898bfe73) exit 0 05:27:09-05:28:56 [wall 106.9 s, peak RSS 0.91 GiB (958896 KiB), exit 0] lane A-light
+=== R14Run6_23_7 (R14/R14Run6_23_7.lean, sha256 c50bc40d06b4ccbb) exit 0 05:28:52-05:29:33 [wall 41.1 s, peak RSS 0.81 GiB (853056 KiB), exit 0] lane B
+=== R14Run6_23_6 (R14/R14Run6_23_6.lean, sha256 8fe00be06f7a9191) exit 0 05:28:52-05:30:37 [wall 104.7 s, peak RSS 0.93 GiB (973840 KiB), exit 0] lane B2
+=== R14Run6_24_0 (R14/R14Run6_24_0.lean, sha256 85318692cd7cd94a) exit 0 05:28:56-05:30:40 [wall 103.6 s, peak RSS 0.92 GiB (964336 KiB), exit 0] lane A-light
+--- LOCK taken 05:30:40 (requested 05:30:40, waited 0 s)
+=== R14Glue_23 (R14/R14Glue_23.lean, sha256 b376d7424e3c44ed) exit 0 05:30:40-05:30:50 [wall 9.6 s, peak RSS 6.46 GiB (6774848 KiB), exit 0] lane A
+--- LOCK released 05:30:50 after 10 s, 1 modules
+=== R14Run6_24_1 (R14/R14Run6_24_1.lean, sha256 bf02c810ece96cc1) exit 0 05:29:33-05:31:21 [wall 107.3 s, peak RSS 0.92 GiB (962152 KiB), exit 0] lane B
+--- monitor 05:31:22 MemAvailable 14048 MB, load 3.04 2.15 1.12, running [B2:R14Run6_24_2, A-light:R14Run6_24_3, B:R14Run6_24_4]
+=== R14Run6_24_2 (R14/R14Run6_24_2.lean, sha256 751813961b808aa0) exit 0 05:30:37-05:32:23 [wall 105.9 s, peak RSS 0.92 GiB (967964 KiB), exit 0] lane B2
+=== R14Run6_24_3 (R14/R14Run6_24_3.lean, sha256 910b355d82461c6f) exit 0 05:30:50-05:32:34 [wall 103.9 s, peak RSS 0.92 GiB (959512 KiB), exit 0] lane A-light
+=== R14Run6_24_4 (R14/R14Run6_24_4.lean, sha256 bd570e5f9488abe7) exit 0 05:31:21-05:33:05 [wall 104.6 s, peak RSS 0.92 GiB (959672 KiB), exit 0] lane B
+=== R14Run6_24_7 (R14/R14Run6_24_7.lean, sha256 15b810db0e7363e4) exit 0 05:33:05-05:33:47 [wall 41.4 s, peak RSS 0.82 GiB (860816 KiB), exit 0] lane B
+=== R14Run6_24_5 (R14/R14Run6_24_5.lean, sha256 2000ce8b398a9416) exit 0 05:32:23-05:34:07 [wall 103.9 s, peak RSS 0.92 GiB (965604 KiB), exit 0] lane B2
+=== R14Run6_24_6 (R14/R14Run6_24_6.lean, sha256 fbca7e95786a459d) exit 0 05:32:34-05:34:16 [wall 102.3 s, peak RSS 0.92 GiB (965792 KiB), exit 0] lane A-light
+--- LOCK taken 05:34:16 (requested 05:34:16, waited 0 s)
+--- monitor 05:34:22 MemAvailable 14364 MB, load 2.50 2.41 1.42, running [A:R14Glue_24]
+=== R14Glue_24 (R14/R14Glue_24.lean, sha256 17cc0c4f160ff731) exit 0 05:34:16-05:34:25 [wall 8.6 s, peak RSS 6.46 GiB (6774948 KiB), exit 0] lane A
+=== R14Fin (R14/R14Fin.lean, sha256 451085947b63e4f0) exit 0 05:34:25-05:34:29 [wall 4.5 s, peak RSS 6.41 GiB (6717088 KiB), exit 0] lane A
+=== R14F1Field (R14/R14F1Field.lean, sha256 9a9ec2cd6684a491) exit 0 05:34:29-05:34:35 [wall 5.6 s, peak RSS 6.49 GiB (6809692 KiB), exit 0] lane A
+=== R14Axioms (R14/R14Axioms.lean, sha256 d9f809df82c313fd) exit 0 05:34:35-05:34:39 [wall 4.4 s, peak RSS 6.44 GiB (6754372 KiB), exit 0] lane A
+=== R14Check (R14/R14Check.lean, sha256 5b95d6c51328dbcb) exit 0 05:34:39-05:34:44 [wall 5.0 s, peak RSS 6.45 GiB (6768348 KiB), exit 0] lane A
+=== R14Dump (R14/R14Dump.lean, sha256 3240ca48ed52e799) exit 0 05:34:44-05:34:49 [wall 4.5 s, peak RSS 6.46 GiB (6771756 KiB), exit 0] lane A
+=== R15F9Field (R15/R15F9Field.lean, sha256 aa0e8d39078d0dcb) exit 0 05:34:49-05:34:53 [wall 4.4 s, peak RSS 6.47 GiB (6784984 KiB), exit 0] lane A
+=== R15Axioms (R15/R15Axioms.lean, sha256 1518a600636c2a56) exit 0 05:34:53-05:34:58 [wall 4.4 s, peak RSS 6.47 GiB (6779888 KiB), exit 0] lane A
+--- LOCK released 05:34:58 after 42 s, 8 modules
+--- LOCK taken 05:34:58 (requested 05:34:58, waited 0 s)
+=== F12S.Remaining20 (F12S/Remaining20.lean, sha256 e439af88cd7a76ac) exit 0 05:34:58-05:35:03 [wall 5.0 s, peak RSS 6.81 GiB (7145516 KiB), exit 0] lane A
+=== CheckAll (CheckAll.lean, sha256 48c25658ecf1cadd) exit 0 05:35:03-05:35:08 [wall 4.9 s, peak RSS 6.81 GiB (7137636 KiB), exit 0] lane A
+--- LOCK released 05:35:08 after 10 s, 2 modules
+files compiled: 1510 of 1510 (at most 3 Lean compiles at once)
+--- axioms CheckAll: 181 lines (expected 181): 173 exactly the three, 5 a proper subset, 3 no axioms, 0 other -> OK
+    'F12S.R6.rows69_survData' depends on axioms: [propext]
+    'F12S.R7.h9_rs9' depends on axioms: [propext]
+    'F12S.R7.LC9.cover63_rows69' does not depend on any axioms
+    'F12S.R7.pp9_eq' does not depend on any axioms
+    'F12S.R7.cls9_eq' does not depend on any axioms
+    'F12S.R9.l6_cover' depends on axioms: [propext, Quot.sound]
+    'F12S.R13.chkT_sound' depends on axioms: [propext, Quot.sound]
+    'F12S.R13.chkU_sound' depends on axioms: [propext, Quot.sound]
+--- axioms R6Link: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R6CheckM3: 24 lines (expected 24): 23 exactly the three, 1 a proper subset, 0 no axioms, 0 other -> OK
+    'F12S.R6.rows69_survData' depends on axioms: [propext]
+--- axioms F12S.Remaining12M3: 1 lines (expected 1): 1 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R7Link: 4 lines (expected 4): 4 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining13: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R7CheckAll: 48 lines (expected 48): 24 exactly the three, 21 a proper subset, 3 no axioms, 0 other -> OK
+    'F12S.R7.h9_rs9' depends on axioms: [propext]
+    'F12S.R7.LC9.cover63_rows69' does not depend on any axioms
+    'F12S.R7.pp9_eq' does not depend on any axioms
+    'F12S.R7.cls9_eq' does not depend on any axioms
+    'F12S.R7.C9.row9_1_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_1_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_1_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_1_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_2_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_3_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_4_n6' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_p1' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_n4' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_n5' depends on axioms: [propext]
+    'F12S.R7.C9.row9_5_n6' depends on axioms: [propext]
+--- axioms R8SCheckM3: 1 lines (expected 1): 1 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R8SLink: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining14: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R8SCheckAll: 60 lines (expected 60): 28 exactly the three, 7 a proper subset, 25 no axioms, 0 other -> OK
+    'F12S.R8.S.C55.row55_0_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_0_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_0_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_1_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_1_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_1_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_2_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_2_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_2_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_3_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_3_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_3_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_4_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_4_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_4_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_5_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_5_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_5_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.row55_6_a' does not depend on any axioms
+    'F12S.R8.S.C55.row55_6_z' does not depend on any axioms
+    'F12S.R8.S.C55.row55_6_e' depends on axioms: [propext]
+    'F12S.R8.S.C55.sq55_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_13_25_13_500_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_14_25_3_100_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_1_2_9_100_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_1_4_13_200_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_39_50_3_125_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_3_100_1_50_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_3_50_3_125_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_43_100_1_20_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_92_125_3_125_ok' does not depend on any axioms
+    'F12S.R8.S.C55.tab55_9_20_7_50_ok' does not depend on any axioms
+--- axioms F12S.Remaining15: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R9CheckM3: 1 lines (expected 1): 1 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R9CheckAllA: 35 lines (expected 35): 34 exactly the three, 1 a proper subset, 0 no axioms, 0 other -> OK
+    'F12S.R9.l6_cover' depends on axioms: [propext, Quot.sound]
+--- axioms R9CheckL11: 4 lines (expected 4): 4 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining16: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining17: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining18: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining19: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R13Check: 38 lines (expected 38): 35 exactly the three, 3 a proper subset, 0 no axioms, 0 other -> OK
+    'F12S.R13.chkT_sound' depends on axioms: [propext, Quot.sound]
+    'F12S.R13.chkJ_sound' depends on axioms: [propext, Quot.sound]
+    'F12S.R13.chkU_sound' depends on axioms: [propext, Quot.sound]
+--- axioms R14Axioms: 1 lines (expected 1): 1 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms F12S.Remaining20: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+--- axioms R15Axioms: 2 lines (expected 2): 2 exactly the three, 0 a proper subset, 0 no axioms, 0 other -> OK
+build-all.sh end 2026-12-25T05:35:08Z status 0
