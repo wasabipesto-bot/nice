@@ -20,6 +20,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Recorder, 2026-12-25 18:37 UTC (round 132):** C4.15 recorded (one report at e = 1, refereed once: Lemmas H, RUN, A12, C12, Corollaries NF′, H, NF_k; 8 common columns at p = 31, at least 24 at p = 613; (NF′) in doubt; no theorem about (MF)); pointers in C4.12 and C4.14; README, OPEN, DEAD-ENDS; its files lifted; not pushed.
 - **Recorder, 2026-12-25 20:27 UTC (round 133):** C4.16 recorded (one report at e = 1, refereed once: Identities 1 and 2, Lemmas Y3 and X3, Corollaries X3* and Y3*; the bound of the wanted shape for clustered prefixes only; the 3-AP bound 140·b by two readers; s + 4/3 stands in general); pointer in C4.15; README, OPEN, DEAD-ENDS; its files lifted; not pushed.
 - **Recorder, 2026-12-25 21:30 UTC (round 134):** C4.17 recorded (one report at e = 1, refereed once: Propositions A1–A3, I, Corollary I, Theorem L for |X| ≥ T₀, tested on no data; the exact two-fibre profile at 15 small sets); pointers in C4.16 and C4.14; README, OPEN; its files lifted; not pushed.
+- **Recorder, 2026-12-25 23:01 UTC (round 135):** C4.18 recorded (one report at e = 1, refereed once and audited once: Lemma PC0, Corollaries PC and PC′, Theorems SX, MR and M with the table, constant 1000, tested on no data); pointers in C4.17; README, OPEN; its files lifted; not pushed.
 
 ## 2026-12-24: recorder round 103; five Lean audits; a power interruption; wave 3
 

@@ -1,0 +1,88 @@
+THR15 K=1000
+p | covered s-intervals within [2, s_max] | s_max (ln pB <= 1400) | last s with ln(pB) <= 1318.7
+2 | covered s-intervals: [85, 2018] | s_max 2018 | log line 1901
+3 | covered s-intervals: [58, 1273] | s_max 1273 | log line 1199
+5 | covered s-intervals: [43, 868] | s_max 868 | log line 818
+7 | covered s-intervals: [37, 718] | s_max 718 | log line 676
+11 | covered s-intervals: [32, 582] | s_max 582 | log line 548
+13 | covered s-intervals: [30, 544] | s_max 544 | log line 513
+17 | covered s-intervals: [28, 493] | s_max 493 | log line 464
+19 | covered s-intervals: [27, 471] | s_max 474 | log line 446
+23 | covered s-intervals: [26, 438] | s_max 445 | log line 419
+29 | covered s-intervals: [25, 404] | s_max 414 | log line 390
+31 | covered s-intervals: [25, 395] | s_max 406 | log line 383
+37 | covered s-intervals: [24, 374] | s_max 386 | log line 364
+41 | covered s-intervals: [23, 362] | s_max 375 | log line 354
+43 | covered s-intervals: [23, 357] | s_max 371 | log line 349
+47 | covered s-intervals: [23, 348] | s_max 362 | log line 341
+53 | covered s-intervals: [22, 337] | s_max 351 | log line 331
+59 | covered s-intervals: [22, 327] | s_max 342 | log line 322
+61 | covered s-intervals: [22, 325] | s_max 339 | log line 319
+67 | covered s-intervals: [22, 317] | s_max 331 | log line 312
+71 | covered s-intervals: [21, 312] | s_max 327 | log line 308
+73 | covered s-intervals: [21, 310] | s_max 325 | log line 306
+79 | covered s-intervals: [21, 304] | s_max 319 | log line 300
+83 | covered s-intervals: [21, 301] | s_max 315 | log line 297
+89 | covered s-intervals: [21, 296] | s_max 310 | log line 292
+97 | covered s-intervals: [20, 290] | s_max 305 | log line 287
+101 | covered s-intervals: [20, 287] | s_max 302 | log line 284
+pinned prime bases with e = 1 (b <= 3000): b, s, covered
+  b=23 s=2 covered=0 (ln M_SX 2.40, ln lo 12.78, ln hi 8.25, ln T0 9.91, ln m0 9.09)
+  b=43 s=4 covered=0 (ln M_SX 9.81, ln lo 15.44, ln hi 16.93, ln T0 16.93, ln m0 14.08)
+  b=53 s=5 covered=0 (ln M_SX 12.57, ln lo 17.58, ln hi 20.68, ln T0 20.68, ln m0 16.70)
+  b=73 s=7 covered=0 (ln M_SX 18.40, ln lo 22.13, ln hi 28.55, ln T0 28.55, ln m0 22.13)
+  b=83 s=8 covered=0 (ln M_SX 21.45, ln lo 24.92, ln hi 32.63, ln T0 32.63, ln m0 24.92)
+  b=103 s=10 covered=0 (ln M_SX 27.74, ln lo 30.65, ln hi 41.03, ln T0 41.03, ln m0 30.65)
+  b=113 s=11 covered=0 (ln M_SX 30.98, ln lo 33.58, ln hi 45.34, ln T0 45.34, ln m0 33.58)
+  b=163 s=16 covered=0 (ln M_SX 47.85, ln lo 48.72, ln hi 67.72, ln T0 67.72, ln m0 48.72)
+  b=173 s=17 covered=0 (ln M_SX 51.34, ln lo 51.84, ln hi 72.34, ln T0 72.34, ln m0 51.84)
+  b=193 s=19 covered=1 (ln M_SX 58.43, ln lo 58.14, ln hi 81.71, ln T0 81.71, ln m0 58.14)
+  b=223 s=22 covered=1 (ln M_SX 68.96, ln lo 67.78, ln hi 96.04, ln T0 96.04, ln m0 67.78)
+  b=233 s=23 covered=1 (ln M_SX 72.19, ln lo 71.04, ln hi 100.89, ln T0 100.89, ln m0 71.04)
+  b=263 s=26 covered=1 (ln M_SX 82.00, ln lo 80.92, ln hi 115.60, ln T0 115.60, ln m0 80.92)
+  b=283 s=28 covered=1 (ln M_SX 88.64, ln lo 87.60, ln hi 125.55, ln T0 125.55, ln m0 87.60)
+  b=293 s=29 covered=1 (ln M_SX 91.98, ln lo 90.96, ln hi 130.57, ln T0 130.57, ln m0 90.96)
+  b=313 s=31 covered=1 (ln M_SX 98.72, ln lo 97.73, ln hi 140.67, ln T0 140.67, ln m0 97.73)
+  b=353 s=35 covered=1 (ln M_SX 112.37, ln lo 111.46, ln hi 161.15, ln T0 161.15, ln m0 111.46)
+  b=373 s=37 covered=1 (ln M_SX 119.29, ln lo 118.41, ln hi 171.52, ln T0 171.52, ln m0 118.41)
+  b=383 s=38 covered=1 (ln M_SX 122.76, ln lo 121.90, ln hi 176.74, ln T0 176.74, ln m0 121.90)
+  b=1783 s=178 covered=0 (ln M_SX 676.78, ln lo 676.79, ln hi 1007.73, ln T0 1007.73, ln m0 676.79)
+  b=1823 s=182 covered=0 (ln M_SX 693.78, ln lo 693.80, ln hi 1033.24, ln T0 1033.24, ln m0 693.80)
+  b=1873 s=187 covered=0 (ln M_SX 715.10, ln lo 715.13, ln hi 1065.21, ln T0 1065.21, ln m0 715.13)
+  b=1913 s=191 covered=0 (ln M_SX 732.20, ln lo 732.24, ln hi 1090.86, ln T0 1090.86, ln m0 732.24)
+  b=1933 s=193 covered=0 (ln M_SX 740.76, ln lo 740.81, ln hi 1103.70, ln T0 1103.70, ln m0 740.81)
+  b=1973 s=197 covered=0 (ln M_SX 757.92, ln lo 757.99, ln hi 1129.45, ln T0 1129.45, ln m0 757.99)
+  b=1993 s=199 covered=0 (ln M_SX 766.52, ln lo 766.59, ln hi 1142.34, ln T0 1142.34, ln m0 766.59)
+  b=2003 s=200 covered=0 (ln M_SX 770.82, ln lo 770.89, ln hi 1148.79, ln T0 1148.79, ln m0 770.89)
+  b=2053 s=205 covered=0 (ln M_SX 792.37, ln lo 792.45, ln hi 1181.11, ln T0 1181.11, ln m0 792.45)
+  b=2063 s=206 covered=0 (ln M_SX 796.68, ln lo 796.77, ln hi 1187.58, ln T0 1187.58, ln m0 796.77)
+  b=2083 s=208 covered=0 (ln M_SX 805.32, ln lo 805.42, ln hi 1200.54, ln T0 1200.54, ln m0 805.42)
+  b=2113 s=211 covered=0 (ln M_SX 818.30, ln lo 818.40, ln hi 1220.01, ln T0 1220.01, ln m0 818.40)
+  b=2143 s=214 covered=0 (ln M_SX 831.30, ln lo 831.41, ln hi 1239.51, ln T0 1239.51, ln m0 831.41)
+  b=2153 s=215 covered=0 (ln M_SX 835.64, ln lo 835.75, ln hi 1246.02, ln T0 1246.02, ln m0 835.75)
+  b=2203 s=220 covered=0 (ln M_SX 857.36, ln lo 857.49, ln hi 1278.60, ln T0 1278.60, ln m0 857.49)
+  b=2213 s=221 covered=0 (ln M_SX 861.71, ln lo 861.84, ln hi 1285.13, ln T0 1285.13, ln m0 861.84)
+  b=2243 s=224 covered=0 (ln M_SX 874.78, ln lo 874.92, ln hi 1304.73, ln T0 1304.73, ln m0 874.92)
+  b=2273 s=227 covered=0 (ln M_SX 887.87, ln lo 888.01, ln hi 1324.36, ln T0 1324.36, ln m0 888.01)
+  b=2293 s=229 covered=0 (ln M_SX 896.60, ln lo 896.75, ln hi 1337.47, ln T0 1337.47, ln m0 896.75)
+  b=2333 s=233 covered=0 (ln M_SX 914.10, ln lo 914.26, ln hi 1363.71, ln T0 1363.71, ln m0 914.26)
+  b=2383 s=238 covered=0 (ln M_SX 936.02, ln lo 936.20, ln hi 1396.60, ln T0 1396.60, ln m0 936.20)
+  b=2393 s=239 covered=0 (ln M_SX 940.41, ln lo 940.59, ln hi 1403.18, ln T0 1403.18, ln m0 940.59)
+  b=2423 s=242 covered=0 (ln M_SX 953.60, ln lo 953.78, ln hi 1422.96, ln T0 1422.96, ln m0 953.78)
+  b=2473 s=247 covered=0 (ln M_SX 975.61, ln lo 975.81, ln hi 1455.98, ln T0 1455.98, ln m0 975.81)
+  b=2503 s=250 covered=0 (ln M_SX 988.85, ln lo 989.05, ln hi 1475.83, ln T0 1475.83, ln m0 989.05)
+  b=2543 s=254 covered=0 (ln M_SX 1006.52, ln lo 1006.73, ln hi 1502.34, ln T0 1502.34, ln m0 1006.73)
+  b=2593 s=259 covered=0 (ln M_SX 1028.65, ln lo 1028.87, ln hi 1535.54, ln T0 1535.54, ln m0 1028.87)
+  b=2633 s=263 covered=0 (ln M_SX 1046.39, ln lo 1046.62, ln hi 1562.15, ln T0 1562.15, ln m0 1046.62)
+  b=2663 s=266 covered=0 (ln M_SX 1059.72, ln lo 1059.95, ln hi 1582.14, ln T0 1582.14, ln m0 1059.95)
+  b=2683 s=268 covered=0 (ln M_SX 1068.61, ln lo 1068.85, ln hi 1595.48, ln T0 1595.48, ln m0 1068.85)
+  b=2693 s=269 covered=0 (ln M_SX 1073.06, ln lo 1073.30, ln hi 1602.15, ln T0 1602.15, ln m0 1073.30)
+  b=2713 s=271 covered=0 (ln M_SX 1081.97, ln lo 1082.21, ln hi 1615.51, ln T0 1615.51, ln m0 1082.21)
+  b=2753 s=275 covered=0 (ln M_SX 1099.80, ln lo 1100.05, ln hi 1642.26, ln T0 1642.26, ln m0 1100.05)
+  b=2803 s=280 covered=0 (ln M_SX 1122.13, ln lo 1122.39, ln hi 1675.75, ln T0 1675.75, ln m0 1122.39)
+  b=2833 s=283 covered=0 (ln M_SX 1135.55, ln lo 1135.82, ln hi 1695.88, ln T0 1695.88, ln m0 1135.82)
+  b=2843 s=284 covered=0 (ln M_SX 1140.03, ln lo 1140.30, ln hi 1702.60, ln T0 1702.60, ln m0 1140.30)
+  b=2903 s=290 covered=0 (ln M_SX 1166.92, ln lo 1167.20, ln hi 1742.94, ln T0 1742.94, ln m0 1167.20)
+  b=2953 s=295 covered=0 (ln M_SX 1189.38, ln lo 1189.68, ln hi 1776.63, ln T0 1776.63, ln m0 1189.68)
+  b=2963 s=296 covered=0 (ln M_SX 1193.88, ln lo 1194.17, ln hi 1783.38, ln T0 1783.38, ln m0 1194.17)
+pinned e=1 prime bases b<=3000 with s>=2: 108, covered 60, first covered 193

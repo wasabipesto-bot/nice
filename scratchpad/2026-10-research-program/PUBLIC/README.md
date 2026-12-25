@@ -126,7 +126,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 - **Proved about the pinned statement, the proving side (C4.3; written, refereed once; not a proof of the conjecture):** the join test is four conditions of different kinds, and a per-suffix window query WQ at cost |A|^(1−δ₀) + output would give the pinned bound on every input with M ≥ b²·4^b; explicit families of valid lists have empty output while a pair-by-pair window test pays for every forced-compatible pair.
 - **Proved about the pinned statement, the refuting side (C4.4; written, refereed once; a negative result about our routes):** no reduction from Orthogonal Vectors was found; the window clause is where it fails; a pointwise reduction needs large rectangles on which every pair passes, and replication reaches only a bounded dimension.
 - **Where each side stops:** the window query WQ (C4.3) and the statement (Q) (C4.4): are there c > 0 and infinitely many bases with valid lists of at least 2^(b^c) entries each on which every pair passes?
-- **Separated families (C4.5–C4.17; written, each report refereed once or twice; neither a proof nor a refutation):** they exist for every base
+- **Separated families (C4.5–C4.18; written, each report refereed once or twice; neither a proof nor a refutation):** they exist for every base
   with two coprime factors and reduce the join test to single-entry conditions plus one disjointness of digit sets. (Q) inside one
   family is the single-entry statement (Q_S), open (the model predicts large rectangles only from about b ≈ 3,000 [J]). The route to
   a conditional refutation: the implication is proved (Theorem I: Proposition E and the pinned statement contradict the Orthogonal
@@ -137,9 +137,10 @@ The short forms are paraphrases; the authoritative statements are on the conject
   bases with s ≥ 2 (C4.9 to C4.11); whole rectangles are open (the statements (MF) and (F0), composite bases, s = 1); at prime bases a
   rectangle with two or more columns has at most 30·b^s prefixes (proved, C4.14); the bound for rectangles meeting several
   fibres there does not follow from a small bound on the common columns of three prefixes (they share 8 columns at p = 31 and
-  at least 24 at p = 613), its weaker form (at most c·b^(1/3)) is in doubt (C4.15). At prime bases the bound of the wanted shape is now proved for
-  rectangles whose prefixes contain a tight cluster (C4.16) and for every rectangle with a large prefix set (C4.17; this has
-  content only for long blocks and is tested on no data); between the two, the exponent s + 4/3 stands. No
+  at least 24 at p = 613), its weaker form (at most c·b^(1/3)) is in doubt (C4.15). At prime bases the bound with an absolute constant (1000) is now
+  proved for every rectangle when the block length lies in an explicit interval depending on the base (C4.18; at the program's
+  parameters, the prime bases with e = 1 from 193 to 1753; tested on no data, since no enumerable set lies in it); outside it
+  only special cases are proved (C4.16, C4.17), the exponent s + 4/3 stands, and the conjecture is open. No
   rectangle beats b^(s+e/3) in the exact ranges; at s ≥ 2 the largest known ones meeting several fibres are an explicit
   proved family, at most 0.46·b^(s+1/3) (C4.13). None of this bears on the truth of conjecture 4, which stays open.
 - **A judgement of the director:** the pinned statement asserts an algorithm. A refutation would be a lower bound for every program of the pinned machine; our routes give none. A conditional refutation through Orthogonal Vectors would have to work for every δ > 0; by C4.4 replication reaches only a bounded dimension, so it needs large rectangles on which every pair passes (statement (Q)), of which we found none. On the proving side every route we have loses a factor e^(Θ(b)) at the window digits. No further attack is running.

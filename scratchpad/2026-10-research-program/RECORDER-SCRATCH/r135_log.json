@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.18 inserted above C4.17",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 270,
+  "old": "- **What is open, exactly:** (MF) at prime bases for |X| < T₀ outside the class of Corollary Y3\\*;",
+  "new": "- **What is open, exactly:** (MF) at prime bases for |X| < T₀ outside the class of Corollary Y3\\* [2026-12-25: for the block\n  lengths of C4.18's table the size bound is proved for every |X| with constant 1000, see C4.18];",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 268,
+  "old": "but needs stationary phase, which the line's tools lack,",
+  "new": "but needs stationary phase, which the line's tools lack [2026-12-25: an elementary pair count is proved in C4.18],",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.17;",
+  "new": "- **Separated families (C4.5–C4.18;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 140,
+  "old": "At prime bases the bound of the wanted shape is now proved for\n  rectangles whose prefixes contain a tight cluster (C4.16) and for every rectangle with a large prefix set (C4.17; this has\n  content only for long blocks and is tested on no data); between the two, the exponent s + 4/3 stands. No",
+  "new": "At prime bases the bound with an absolute constant (1000) is now\n  proved for every rectangle when the block length lies in an explicit interval depending on the base (C4.18; at the program's\n  parameters, the prime bases with e = 1 from 193 to 1753; tested on no data, since no enumerable set lies in it); outside it\n  only special cases are proved (C4.16, C4.17), the exponent s + 4/3 stands, and the conjecture is open. No",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 473,
+  "old": "or the prefix set is large (|X| at least a\n    threshold T₀ of order p^(3/4)·b^(3s/4), C4.17), and what is left there is the rectangles below T₀ in which every triple of\n    prefixes and every triple of columns has a confinement count above the target.",
+  "new": "or the prefix set is large (|X| at least a\n    threshold T₀ of order p^(3/4)·b^(3s/4), C4.17), and with constant 1000 for every rectangle when s lies in an explicit\n    interval per prime base (C4.18; at the pinned parameters the prime bases with e = 1 from 193 to 1753). What is left is the\n    block lengths outside those intervals (every enumerable set among them) and composite bases; outside the intervals at prime\n    bases, the rectangles below T₀ in which every triple of prefixes and every triple of columns has a confinement count above\n    the target.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 478,
+  "old": "Also open there: a bound for the common columns of a pair of prefixes (data: about √B).",
+  "new": "A bound for the common columns of two prefixes at difference d, of the shape (d/b)^(1/3)·B^(1/3) + √(bB/d), is proved at every base\n    (C4.18; its constants are 16 to 80 times the exact maxima).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 482,
+  "old": "`W3/C4-M13.md`, `W3/C4-M14.md`.)",
+  "new": "`W3/C4-M13.md`, `W3/C4-M14.md`, `W3/C4-M15.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "6 COPY entries (C4.18); ID C4.18",
+  "times": 1
+ }
+]

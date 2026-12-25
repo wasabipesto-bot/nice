@@ -1,0 +1,8 @@
+PID 64633
+prog 64635 cc thr
+prog 64642 cc pc0
+prog 64645 cc pcc
+prog 64649 ./thr
+prog 64654 ./pc0 0 3000 1
+prog 64669 ./pc0 1 3000 2
+prog 64672 ./pc0 2 3000 3

@@ -1,0 +1,10 @@
+family C: cases 3000 failures 0 worst ratio 0.0069 at (176, 1, 73488, 1966583680, 558567, 1000000000, -772, 2073, 153, 22111.99) | mutant (no slope term) failures 18 worst 11.019
+family C-steps: cases 3000 with a failed intermediate claim 0 first None | max blocks 4 max block length 153 max slopes 4
+family E: cases 3000 failures 0 worst ratio 0.0114 at (16384, 82415, 25511, 131072, 1, 16, 1003, 28, 6, 526.43) | mutant (no slope term) failures 0 worst 0.389
+family E-steps: cases 3000 with a failed intermediate claim 0 first None | max blocks 13 max block length 38 max slopes 13
+family L: cases 3000 failures 0 worst ratio 0.0111 at (812572, 219201, 261622, 1000000, 59400, 1000000, 0, 5444, 728, 65333.21) | mutant (no slope term) failures 0 worst 0.106
+family L-steps: cases 3000 with a failed intermediate claim 0 first None | max blocks 15 max block length 4 max slopes 15
+family R: cases 3000 failures 0 worst ratio 0.0608 at (366975801190, 319185083374, 464423624138, 591179535876, 44499, 1000000, -4131, 1, 1, 16.44) | mutant (no slope term) failures 0 worst 0.270
+family R-steps: cases 3000 with a failed intermediate claim 0 first None | max blocks 6 max block length 4 max slopes 6
+family W: cases 2673 failures 0 worst ratio 0.0337 at (70560, 929, 1770, 1792, 1, 8, 0, 8, 6, 178.16) | mutant (no slope term) failures 0 worst 0.288
+family W-steps: cases 2673 with a failed intermediate claim 0 first None | max blocks 1 max block length 5 max slopes 1

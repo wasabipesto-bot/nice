@@ -1,0 +1,10 @@
+PC15 b=4 s=3 B=64: pairs with dB>=171b 16471, (PC) failures 0, exact-form failures 0, mutant M1 (first term dropped) failures 0, mutant M2 (shape, constants 1) failures over all pairs 0
+  largest c/bound 0.0142 at x=114 d=102 (c=8); largest c/shape 0.6757 at x=99 d=17 (c=7)
+  d in [1,2): pairs 191, largest c 3, largest c/bound 0.0000, largest c/shape 0.1620
+  d in [2,4): pairs 379, largest c 5, largest c/bound 0.0000, largest c/shape 0.3451
+  d in [4,8): pairs 746, largest c 5, largest c/bound 0.0000, largest c/shape 0.4167
+  d in [8,16): pairs 1444, largest c 6, largest c/bound 0.0032, largest c/shape 0.5609
+  d in [16,32): pairs 2696, largest c 7, largest c/bound 0.0061, largest c/shape 0.6757
+  d in [32,64): pairs 4624, largest c 6, largest c/bound 0.0087, largest c/shape 0.5045
+  d in [64,128): pairs 6176, largest c 8, largest c/bound 0.0142, largest c/shape 0.6603
+  d in [128,256): pairs 2080, largest c 5, largest c/bound 0.0106, largest c/shape 0.3502
