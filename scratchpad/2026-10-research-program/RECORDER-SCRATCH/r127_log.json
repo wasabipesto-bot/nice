@@ -1,0 +1,72 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.11 inserted above C4.10",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 195,
+  "old": "  nothing proved depends on it). **(CL)**,",
+  "new": "  nothing proved depends on it) [2026-12-25: the author's dated note correcting it is now in `W3/C4-M7.md`, see C4.11]. **(CL)**,",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 223,
+  "old": "- **What is open, exactly:** at e = 1: (CL);",
+  "new": "- **What is open, exactly:** at e = 1: (CL) [2026-12-25: inside one fibre proved with K = 3 at prime bases and for fibres of units\n  at prime powers; in general reduced to (MF) and (F0), see C4.11];",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.10;",
+  "new": "- **Separated families (C4.5–C4.11;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 136,
+  "old": "  At e = 1 only rectangles with all prefixes in one residue class modulo b are bounded (exponent s + 1/3 at prime-power bases\n  with s ≥ 2, s + 1/2 otherwise; C4.9, C4.10); open: rectangles meeting several classes, composite bases and s = 1. No\n  rectangle beats b^(s+e/3) in the exhaustive ranges. None of this bears on the truth of conjecture 4, which stays open.\n",
+  "new": "  At e = 1 the bound is proved only inside one fibre of x ↦ x³ mod b, at prime bases and for fibres of units at prime-power\n  bases with s ≥ 2 (C4.9 to C4.11); whole rectangles are open (the statements (MF) and (F0), composite bases, s = 1). No\n  rectangle beats b^(s+e/3) in the exact ranges. None of this bears on the truth of conjecture 4, which stays open.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 464,
+  "old": " Open: (M) at e = 1, where only rectangles with X in one\n    residue class modulo b are bounded (C4.9, C4.10: exponent s + 1/3 at prime-power bases with s ≥ 2, s + 1/2 otherwise); the\n    missing statement is (CL): an absolute K with Σᵢ |Xᵢ| ≤ K·max(maxᵢ |Xᵢ|, b^(s+1/3)/|Y|) for every such rectangle with\n    |X|, |Y| ≥ 2 at e = 1, Xᵢ the parts of X in the residue classes modulo b.",
+  "new": " Open: (M) at e = 1, where the bound is proved only inside one\n    fibre of x ↦ x³ mod b at prime bases and for fibres of units at prime-power bases with s ≥ 2 (C4.9 to C4.11). Missing: (MF)\n    there is an absolute C such that every (W*) rectangle at e = 1 with |X|, |Y| ≥ 2 whose X meets at least two fibres has\n    |X||Y| ≤ 2|Y| + C·b^(s+1/3); and, at prime powers, (F0) there is an absolute C such that, at b = p^a and s ≥ 2, every such\n    rectangle with X in one fibre of non-units has |X||Y| ≤ C·(|Y| + b^(s+1/3)). With both, the bound follows at prime powers\n    with s ≥ 2 (C4.11, Theorem CL′); composite bases and s = 1 stay open.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 470,
+  "old": "`W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`.)",
+  "new": "`W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`, `W3/C4-M8.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 119,
+  "old": "and at e = 1 only for one residue class (C4.9, C4.10); open otherwise",
+  "new": "and at e = 1 only inside one residue class or one fibre of x ↦ x³ mod b with at most three classes (C4.9 to\n  C4.11); open otherwise",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 0,
+  "old": "",
+  "new": "one clause; one item (C4.11)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "4 COPY entries (C4.11); ID C4.11",
+  "times": 1
+ }
+]

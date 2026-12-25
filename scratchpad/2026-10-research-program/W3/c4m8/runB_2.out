@@ -1,0 +1,36 @@
+F bmax=600: (b, kappa) cases 180299, Lemma FS failures 0; mutant (unit fibres of prime powers have 1 class) fails 4776; largest unit fibre at a prime power 3
+W b=8 s=3: pairs 1835008, Lemma W failures 0, W0 failures 0; mutant (no kappa term) fails 917504
+W b=3 s=5: pairs 118098, Lemma W failures 0, W0 failures 0; mutant (no kappa term) fails 78732
+b=3 s=2 STEP=1 pairs 36: max S2 = 12 (delta 3, sigma 9) = 1.333 b^s = 0.924 b^(s+1/3) = 0.641 b^(s+2/3); true count at that pair 2
+b=4 s=2 STEP=1 pairs 120: max S2 = 16 (delta 1, sigma 21) = 1.000 b^s = 0.630 b^(s+1/3) = 0.397 b^(s+2/3); true count at that pair 4
+b=5 s=2 STEP=1 pairs 300: max S2 = 28 (delta 15, sigma 25) = 1.120 b^s = 0.655 b^(s+1/3) = 0.383 b^(s+2/3); true count at that pair 2
+b=6 s=2 STEP=1 pairs 630: max S2 = 120 (delta 12, sigma 36) = 3.333 b^s = 1.834 b^(s+1/3) = 1.010 b^(s+2/3); true count at that pair 10
+b=7 s=2 STEP=1 pairs 1176: max S2 = 54 (delta 7, sigma 49) = 1.102 b^s = 0.576 b^(s+1/3) = 0.301 b^(s+2/3); true count at that pair 2
+b=8 s=2 STEP=1 pairs 2016: max S2 = 56 (delta 32, sigma 64) = 0.875 b^s = 0.437 b^(s+1/3) = 0.219 b^(s+2/3); true count at that pair 8
+b=9 s=2 STEP=1 pairs 3240: max S2 = 216 (delta 27, sigma 81) = 2.667 b^s = 1.282 b^(s+1/3) = 0.616 b^(s+2/3); true count at that pair 24
+b=10 s=2 STEP=1 pairs 4950: max S2 = 180 (delta 20, sigma 100) = 1.800 b^s = 0.835 b^(s+1/3) = 0.388 b^(s+2/3); true count at that pair 8
+b=11 s=2 STEP=1 pairs 7260: max S2 = 130 (delta 11, sigma 121) = 1.074 b^s = 0.483 b^(s+1/3) = 0.217 b^(s+2/3); true count at that pair 2
+b=12 s=2 STEP=1 pairs 10296: max S2 = 1056 (delta 96, sigma 144) = 7.333 b^s = 3.203 b^(s+1/3) = 1.399 b^(s+2/3); true count at that pair 11
+b=13 s=2 STEP=1 pairs 14196: max S2 = 180 (delta 13, sigma 169) = 1.065 b^s = 0.453 b^(s+1/3) = 0.193 b^(s+2/3); true count at that pair 2
+b=14 s=2 STEP=1 pairs 19110: max S2 = 364 (delta 28, sigma 196) = 1.857 b^s = 0.771 b^(s+1/3) = 0.320 b^(s+2/3); true count at that pair 8
+b=15 s=2 STEP=1 pairs 25200: max S2 = 1050 (delta 125, sigma 225) = 4.667 b^s = 1.892 b^(s+1/3) = 0.767 b^(s+2/3); true count at that pair 16
+b=16 s=2 STEP=1 pairs 32640: max S2 = 240 (delta 128, sigma 256) = 0.938 b^s = 0.372 b^(s+1/3) = 0.148 b^(s+2/3); true count at that pair 15
+b=3 s=3 STEP=1 pairs 351: max S2 = 36 (delta 9, sigma 27) = 1.333 b^s = 0.924 b^(s+1/3) = 0.641 b^(s+2/3); true count at that pair 6
+b=4 s=3 STEP=1 pairs 2016: max S2 = 48 (delta 32, sigma 64) = 0.750 b^s = 0.472 b^(s+1/3) = 0.298 b^(s+2/3); true count at that pair 3
+b=5 s=3 STEP=1 pairs 7750: max S2 = 100 (delta 25, sigma 125) = 0.800 b^s = 0.468 b^(s+1/3) = 0.274 b^(s+2/3); true count at that pair 4
+b=6 s=3 STEP=1 pairs 23220: max S2 = 720 (delta 72, sigma 216) = 3.333 b^s = 1.834 b^(s+1/3) = 1.010 b^(s+2/3); true count at that pair 60
+b=7 s=3 STEP=1 pairs 58653: max S2 = 294 (delta 49, sigma 343) = 0.857 b^s = 0.448 b^(s+1/3) = 0.234 b^(s+2/3); true count at that pair 6
+b=8 s=2 d=2 m=2: triples 222, |Y|>=2: 2, |Y|>=3: 0; largest |Y| = 2 at x = 72 (Y starts 0 21); |Y| b^(2/3)/D = 4.000
+b=8 s=3 d=2 m=2: triples 1790, |Y|>=2: 2, |Y|>=3: 0; largest |Y| = 2 at x = 1448 (Y starts 0 171); |Y| b^(2/3)/D = 4.000
+b=4 s=3 d=2 m=2: triples 94, |Y|>=2: 0, |Y|>=3: 0; largest |Y| = 1 at x = 64 (Y starts 0); |Y| b^(2/3)/D = 1.260
+b=9 s=3 d=3 m=3: triples 1942, |Y|>=2: 0, |Y|>=3: 0; largest |Y| = 1 at x = 729 (Y starts 0); |Y| b^(2/3)/D = 1.442
+b=16 s=2 d=4 m=4: triples 958, |Y|>=2: 0, |Y|>=3: 0; largest |Y| = 1 at x = 256 (Y starts 0); |Y| b^(2/3)/D = 1.587
+b=27 s=2 d=3 m=3: triples 6316, |Y|>=2: 6, |Y|>=3: 0; largest |Y| = 2 at x = 3459 (Y starts 0 364); |Y| b^(2/3)/D = 6.000
+b=32 s=2 d=4 m=4: triples 7934, |Y|>=2: 3, |Y|>=3: 0; largest |Y| = 2 at x = 7504 (Y starts 0 683); |Y| b^(2/3)/D = 5.040
+b=64 s=2 d=4 m=4: triples 64510, |Y|>=2: 11, |Y|>=3: 0; largest |Y| = 2 at x = 13648 (Y starts 0 2731); |Y| b^(2/3)/D = 8.000
+b=27 s=3 d=3 m=3: triples 170584, |Y|>=2: 6, |Y|>=3: 0; largest |Y| = 2 at x = 24600 (Y starts 0 9842); |Y| b^(2/3)/D = 6.000
+b=17 s=2 STEP=1 pairs 41616: max S2 = 304 (delta 51, sigma 289) = 1.052 b^s = 0.409 b^(s+1/3) = 0.159 b^(s+2/3); true count at that pair 2
+b=24 s=2 STEP=5 pairs 33350: max S2 = 4416 (delta 256, sigma 576) = 7.667 b^s = 2.658 b^(s+1/3) = 0.921 b^(s+2/3); true count at that pair 11
+b=125 s=2 d=5 m=5: triples 387498, |Y|>=2: 17, |Y|>=3: 0; largest |Y| = 2 at x = 162750 (Y starts 0 13021); |Y| b^(2/3)/D = 10.000
+  kappa=0 |F|=170586 M2=6318 (y=6561) 2*M2/b^(s+1/3)=0.2140 classes mod b 1
+b=27 s=3: max 2*M2 = 12636 = 0.2140 b^(s+1/3) = 0.6420 b^s (kappa 0, y 6561, classes mod b 1)

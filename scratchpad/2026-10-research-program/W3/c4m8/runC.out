@@ -1,0 +1,20 @@
+2C b=7 s=2 Dcap=294: (triple, pair y<y') cases 13903, failures 0; mutant (|eps| < Pb) fails 38
+LYF b=7 s=2 Dcap=294: (one-fibre triple, y) cases 675308, failures 0, G>=bP cases 44175 failures 0; mutant (mod b^2 B) fails 10958
+2C b=5 s=2 Dcap=100: (triple, pair y<y') cases 260, failures 0; mutant (|eps| < Pb) fails 3
+LYF b=5 s=2 Dcap=100: (one-fibre triple, y) cases 5897, failures 0, G>=bP cases 3996 failures 0; mutant (mod b^2 B) fails 186
+2C b=4 s=3 Dcap=192: (triple, pair y<y') cases 6589, failures 0; mutant (|eps| < Pb) fails 6
+LYF b=4 s=3 Dcap=192: (one-fibre triple, y) cases 183520, failures 0, G>=bP cases 48325 failures 0; mutant (mod b^2 B) fails 1917
+2C b=3 s=4 Dcap=162: (triple, pair y<y') cases 24772, failures 0; mutant (|eps| < Pb) fails 4
+LYF b=3 s=4 Dcap=162: (one-fibre triple, y) cases 90374, failures 0, G>=bP cases 65002 failures 0; mutant (mod b^2 B) fails 738
+2C b=9 s=2 Dcap=300: (triple, pair y<y') cases 104509, failures 0; mutant (|eps| < Pb) fails 221
+LYF b=9 s=2 Dcap=300: (one-fibre triple, y) cases 2282054, failures 0, G>=bP cases 589336 failures 0; mutant (mod b^2 B) fails 23966
+2C b=12 s=2 Dcap=150: (triple, pair y<y') cases 91660, failures 0; mutant (|eps| < Pb) fails 26
+LYF b=12 s=2 Dcap=150: (one-fibre triple, y) cases 339379, failures 0, G>=bP cases 305997 failures 0; mutant (mod b^2 B) fails 25243
+2C b=13 s=2 Dcap=150: (triple, pair y<y') cases 5531, failures 0; mutant (|eps| < Pb) fails 34
+LYF b=13 s=2 Dcap=150: (one-fibre triple, y) cases 1021208, failures 0, G>=bP cases 105820 failures 0; mutant (mod b^2 B) fails 4661
+2C b=5 s=3 Dcap=200: (triple, pair y<y') cases 3409, failures 0; mutant (|eps| < Pb) fails 14
+LYF b=5 s=3 Dcap=200: (one-fibre triple, y) cases 286470, failures 0, G>=bP cases 125597 failures 0; mutant (mod b^2 B) fails 2454
+2C b=2 s=8 Dcap=300: (triple, pair y<y') cases 53120, failures 0; mutant (|eps| < Pb) fails 1
+LYF b=2 s=8 Dcap=300: (one-fibre triple, y) cases 728793, failures 0, G>=bP cases 208536 failures 0; mutant (mod b^2 B) fails 1466
+2C b=8 s=3 Dcap=100: (triple, pair y<y') cases 16474, failures 0; mutant (|eps| < Pb) fails 2
+LYF b=8 s=3 Dcap=100: (one-fibre triple, y) cases 2284732, failures 0, G>=bP cases 356741 failures 0; mutant (mod b^2 B) fails 4331

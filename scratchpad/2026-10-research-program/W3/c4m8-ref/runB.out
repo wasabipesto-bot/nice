@@ -1,0 +1,49 @@
+W b=7 s=2: pairs 14406; Lemma W failures 0; W0 (w(x,0) = kappa b^(s-1)) failures 0; mutant without kappa fails 12348
+W b=12 s=2: pairs 228096; Lemma W failures 0; W0 (w(x,0) = kappa b^(s-1)) failures 0; mutant without kappa fails 190080
+W b=13 s=2: pairs 342732; Lemma W failures 0; W0 (w(x,0) = kappa b^(s-1)) failures 0; mutant without kappa fails 316368
+W b=24 s=2: pairs 7630848; Lemma W failures 0; W0 (w(x,0) = kappa b^(s-1)) failures 0; mutant without kappa fails 6359040
+W b=25 s=2: pairs 9375000; Lemma W failures 0; W0 (w(x,0) = kappa b^(s-1)) failures 0; mutant without kappa fails 7500000
+W b=8 s=3: pairs 1835008; Lemma W failures 0; W0 (w(x,0) = kappa b^(s-1)) failures 0; mutant without kappa fails 917504
+W b=3 s=5: pairs 118098; Lemma W failures 0; W0 (w(x,0) = kappa b^(s-1)) failures 0; mutant without kappa fails 78732
+W b=30 s=2: pairs 23490000; Lemma W failures 0; W0 (w(x,0) = kappa b^(s-1)) failures 0; mutant without kappa fails 22707000
+F b <= 2000: nonempty fibres 1005013; Lemma FS count failures 0 (incl. (iv)); case (ii) fibres 157, failures of v_p(x) = v / <= 3 classes mod p^(a-2v): 0; largest unit fibre at a prime power 3 classes (b = 7); mutant 0-fibre p^(a - floor(a/3)) fails 320006; mutant every unit fibre at a prime power one class fails 47780
+L b=7 s=2 cap=294: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 675308, failures 0; collinear case G >= bP 44175, failures 0; mutant mod b^2 B fails 10958 | 2C (triple, pair) cases 13903, failures 0; mutant |eps| < Pb fails 38; pairs (0, y') on one fibre 12828, failures of 'spread < U and |eps| < Pb' 0
+L b=5 s=2 cap=100: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 5897, failures 0; collinear case G >= bP 3996, failures 0; mutant mod b^2 B fails 186 | 2C (triple, pair) cases 260, failures 0; mutant |eps| < Pb fails 3; pairs (0, y') on one fibre 197, failures of 'spread < U and |eps| < Pb' 0
+L b=4 s=3 cap=192: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 183520, failures 0; collinear case G >= bP 48325, failures 0; mutant mod b^2 B fails 1917 | 2C (triple, pair) cases 6589, failures 0; mutant |eps| < Pb fails 6; pairs (0, y') on one fibre 6048, failures of 'spread < U and |eps| < Pb' 0
+L b=9 s=2 cap=300: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 2282054, failures 0; collinear case G >= bP 589336, failures 0; mutant mod b^2 B fails 23966 | 2C (triple, pair) cases 104509, failures 0; mutant |eps| < Pb fails 221; pairs (0, y') on one fibre 74354, failures of 'spread < U and |eps| < Pb' 0
+L b=12 s=2 cap=150: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 339379, failures 0; collinear case G >= bP 305997, failures 0; mutant mod b^2 B fails 25243 | 2C (triple, pair) cases 91660, failures 0; mutant |eps| < Pb fails 26; pairs (0, y') on one fibre 68539, failures of 'spread < U and |eps| < Pb' 0
+L b=13 s=2 cap=150: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 1021208, failures 0; collinear case G >= bP 105820, failures 0; mutant mod b^2 B fails 4661 | 2C (triple, pair) cases 5531, failures 0; mutant |eps| < Pb fails 34; pairs (0, y') on one fibre 5088, failures of 'spread < U and |eps| < Pb' 0
+L b=8 s=3 cap=60: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 808800, failures 0; collinear case G >= bP 131112, failures 0; mutant mod b^2 B fails 955 | 2C (triple, pair) cases 1135, failures 0; mutant |eps| < Pb fails 0; pairs (0, y') on one fibre 1086, failures of 'spread < U and |eps| < Pb' 0
+L b=2 s=8 cap=300: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 728793, failures 0; collinear case G >= bP 208536, failures 0; mutant mod b^2 B fails 1466 | 2C (triple, pair) cases 53120, failures 0; mutant |eps| < Pb fails 1; pairs (0, y') on one fibre 46041, failures of 'spread < U and |eps| < Pb' 0
+L b=6 s=2 cap=180: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 32190, failures 0; collinear case G >= bP 32190, failures 0; mutant mod b^2 B fails 1586 | 2C (triple, pair) cases 11448, failures 0; mutant |eps| < Pb fails 22; pairs (0, y') on one fibre 7830, failures of 'spread < U and |eps| < Pb' 0
+L b=27 s=2 cap=20: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 107383, failures 0; collinear case G >= bP 44190, failures 0; mutant mod b^2 B fails 56 | 2C (triple, pair) cases 59, failures 0; mutant |eps| < Pb fails 0; pairs (0, y') on one fibre 59, failures of 'spread < U and |eps| < Pb' 0
+L b=3 s=4 cap=162: Lemma 0 spread >= U: 0; LYF (one-fibre triple, y) cases 90374, failures 0; collinear case G >= bP 65002, failures 0; mutant mod b^2 B fails 738 | 2C (triple, pair) cases 24772, failures 0; mutant |eps| < Pb fails 4; pairs (0, y') on one fibre 15962, failures of 'spread < U and |eps| < Pb' 0
+T b=4 s=2: b' = 2; 0-fibre triples 22, with |Y| >= 2: 0; largest |Y| 1 (x = 16, Y = {0}); |Y| b^(2/3)/b' = 1.260
+T b=8 s=2: b' = 2; 0-fibre triples 222, with |Y| >= 2: 2; largest |Y| 2 (x = 72, Y = {0, 21}); |Y| b^(2/3)/b' = 4.000
+T b=8 s=3: b' = 2; 0-fibre triples 1790, with |Y| >= 2: 2; largest |Y| 2 (x = 1448, Y = {0, 171}); |Y| b^(2/3)/b' = 4.000
+T b=9 s=2: b' = 3; 0-fibre triples 214, with |Y| >= 2: 0; largest |Y| 1 (x = 81, Y = {0}); |Y| b^(2/3)/b' = 1.442
+T b=16 s=2: b' = 4; 0-fibre triples 958, with |Y| >= 2: 0; largest |Y| 1 (x = 256, Y = {0}); |Y| b^(2/3)/b' = 1.587
+T b=27 s=2: b' = 3; 0-fibre triples 6316, with |Y| >= 2: 6; largest |Y| 2 (x = 3459, Y = {0, 364}); |Y| b^(2/3)/b' = 6.000
+T b=32 s=2: b' = 4; 0-fibre triples 7934, with |Y| >= 2: 3; largest |Y| 2 (x = 7504, Y = {0, 683}); |Y| b^(2/3)/b' = 5.040
+T b=64 s=2: b' = 4; 0-fibre triples 64510, with |Y| >= 2: 11; largest |Y| 2 (x = 13648, Y = {0, 2731}); |Y| b^(2/3)/b' = 8.000
+T b=25 s=2: b' = 5; 0-fibre triples 2998, with |Y| >= 2: 5; largest |Y| 2 (x = 1610, Y = {0, 104}); |Y| b^(2/3)/b' = 3.420
+T b=81 s=2: b' = 9; 0-fibre triples 58318, with |Y| >= 2: 0; largest |Y| 1 (x = 6561, Y = {0}); |Y| b^(2/3)/b' = 2.080
+T b=64 s=2 (one x): b' = 4; 0-fibre triples 1, with |Y| >= 2: 1; largest |Y| 2 (x = 13648, Y = {0, 2731}); |Y| b^(2/3)/b' = 8.000
+S b=3 s=2: max S2 = 12 = 1.333 b^s = 0.641 b^(s+2/3) at y = 3, y' = 6; true largest X with these two columns 2
+S b=4 s=2: max S2 = 16 = 1.000 b^s = 0.397 b^(s+2/3) at y = 5, y' = 14; true largest X with these two columns 2
+S b=5 s=2: max S2 = 28 = 1.120 b^s = 0.383 b^(s+2/3) at y = 5, y' = 20; true largest X with these two columns 2
+S b=6 s=2: max S2 = 120 = 3.333 b^s = 1.010 b^(s+2/3) at y = 6, y' = 30; true largest X with these two columns 6
+S b=7 s=2: max S2 = 54 = 1.102 b^s = 0.301 b^(s+2/3) at y = 7, y' = 42; true largest X with these two columns 2
+S b=8 s=2: max S2 = 56 = 0.875 b^s = 0.219 b^(s+2/3) at y = 16, y' = 48; true largest X with these two columns 8
+S b=9 s=2: max S2 = 216 = 2.667 b^s = 0.616 b^(s+2/3) at y = 27, y' = 54; true largest X with these two columns 24
+S b=10 s=2: max S2 = 180 = 1.800 b^s = 0.388 b^(s+2/3) at y = 10, y' = 90; true largest X with these two columns 2
+S b=11 s=2: max S2 = 130 = 1.074 b^s = 0.217 b^(s+2/3) at y = 11, y' = 110; true largest X with these two columns 2
+S b=12 s=2: max S2 = 1056 = 7.333 b^s = 1.399 b^(s+2/3) at y = 24, y' = 120; true largest X with these two columns 11
+S b=13 s=2: max S2 = 180 = 1.065 b^s = 0.193 b^(s+2/3) at y = 26, y' = 143; true largest X with these two columns 2
+S b=14 s=2: max S2 = 364 = 1.857 b^s = 0.320 b^(s+2/3) at y = 14, y' = 182; true largest X with these two columns 2
+S b=15 s=2: max S2 = 1050 = 4.667 b^s = 0.767 b^(s+2/3) at y = 50, y' = 175; true largest X with these two columns 16
+S b=17 s=2: max S2 = 304 = 1.052 b^s = 0.159 b^(s+2/3) at y = 51, y' = 238; true largest X with these two columns 2
+S b=3 s=3: max S2 = 36 = 1.333 b^s = 0.641 b^(s+2/3) at y = 9, y' = 18; true largest X with these two columns 6
+S b=5 s=3: max S2 = 100 = 0.800 b^s = 0.274 b^(s+2/3) at y = 25, y' = 100; true largest X with these two columns 4
+T b=125 s=2: b' = 5; 0-fibre triples 387498, with |Y| >= 2: 17; largest |Y| 2 (x = 162750, Y = {0, 13021}); |Y| b^(2/3)/b' = 10.000
+T b=27 s=3: b' = 3; 0-fibre triples 170584, with |Y| >= 2: 6; largest |Y| 2 (x = 24600, Y = {0, 9842}); |Y| b^(2/3)/b' = 6.000

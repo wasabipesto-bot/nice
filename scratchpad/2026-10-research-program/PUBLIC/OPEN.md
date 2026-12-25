@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-25 11:21 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-25 12:25 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -461,11 +461,13 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
     the window is a function of the suffix alone obeys it at every prime-power base (C4.8, Theorem MP). (M): for every b ≥ 7
     and an absolute C, ν(Y)·|Y| ≤ C·b^(s+e/3) for every set Y of suffixes with |Y| ≥ 2 whose maximising class contains a carry,
     ν(Y) being the largest number of valid x sharing one window tuple on Y. At e = 0, (M) holds at every base (C4.10: |X||Y| < 2|Y| + 93.4·b^s for every
-    such rectangle; written, refereed once, the chain audited once). Open: (M) at e = 1, where only rectangles with X in one
-    residue class modulo b are bounded (C4.9, C4.10: exponent s + 1/3 at prime-power bases with s ≥ 2, s + 1/2 otherwise); the
-    missing statement is (CL): an absolute K with Σᵢ |Xᵢ| ≤ K·max(maxᵢ |Xᵢ|, b^(s+1/3)/|Y|) for every such rectangle with
-    |X|, |Y| ≥ 2 at e = 1, Xᵢ the parts of X in the residue classes modulo b. The carry-resolution statement (K) of the prefix side is not yet a precise statement.
-    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`.)
+    such rectangle; written, refereed once, the chain audited once). Open: (M) at e = 1, where the bound is proved only inside one
+    fibre of x ↦ x³ mod b at prime bases and for fibres of units at prime-power bases with s ≥ 2 (C4.9 to C4.11). Missing: (MF)
+    there is an absolute C such that every (W*) rectangle at e = 1 with |X|, |Y| ≥ 2 whose X meets at least two fibres has
+    |X||Y| ≤ 2|Y| + C·b^(s+1/3); and, at prime powers, (F0) there is an absolute C such that, at b = p^a and s ≥ 2, every such
+    rectangle with X in one fibre of non-units has |X||Y| ≤ C·(|Y| + b^(s+1/3)). With both, the bound follows at prime powers
+    with s ≥ 2 (C4.11, Theorem CL′); composite bases and s = 1 stay open. The carry-resolution statement (K) of the prefix side is not yet a precise statement.
+    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`, `W3/C4-M8.md`.)
 - **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for
   admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on
   b = 2ᵏ: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at

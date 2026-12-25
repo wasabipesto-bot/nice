@@ -1,0 +1,161 @@
+# C4-M7: the statement (RUN) at e = 1 (leg 7 of the line C4-M)
+
+Brief: `W3/BRIEF-C4M7.md` (read whole); referee report `W3/C4-M6-REFEREE.md` (read whole). Files: `W3/c4m7/`.
+Builds on [M]–[M6]. Labels [P], [C], [J].
+
+## State and next step
+
+- (2026-12-25 10:23 UTC) Part 1 done (three dated notes in [M6]: §0 item 4, §4, the count of notes). Next: where a run can sit.
+- (10:29 UTC) A count of run POINTS (not runs) through the vertex lattice looks within reach: at most 3 vertex positions (Farey spacing) and O(r) points per vertex (annuli). Testing before writing.
+- (10:32 UTC) Lemmas A–D, Theorem RP and its corollaries proved; tests runT (27 sets, the referee's three s = 1 cases first):
+  0 failures. Report written. runT finished at 10:33 UTC (all 28 sets, `c4m7/runT.out`). Handed back.
+- **Next step (for the director):** a referee for §2 (Lemmas A–D, Theorem RP) and §3 (Corollaries E0, E1, PP; Theorem C2′).
+  If they stand, (M) holds at e = 0 for EVERY base (Corollary E0), which closes the open statement (VH) of `W3/C4-M4.md`.
+
+## Running processes
+
+On the M4, folder `w3-c4m/m7`: runT (PIDs in `c4m7/runT.pids`) finished (marker `runT.done` seen at 10:33 UTC). Nothing runs. Nothing on ivory.
+
+## 0. Result in short
+
+1. **Part 1** (dated notes in `W3/C4-M6.md`): at §0 item 4 and §4, "R(c) ≤ 1" is true for my 19 sets (none at s = 1),
+   false in general (the referee's R(c) = 2 at s = 1, b = 1024, 2048, 8192); at §1, seven notes, not six.
+2. **I do not prove (RUN) as stated** (a bound on the NUMBER of runs). I prove what Theorem C2 needs instead, a bound on
+   the number of POINTS in runs, at every base and both e = 0 and e = 1 (class shapes):
+   - **Lemma B (where a run sits)** [P]: the director's lead is right in the exact form "the nearer of two points u < w
+     of a run on one arm is within V/(3h(w − u)) of the vertex".
+   - **Lemma C (which vertices)** [P]: the vertex of a run with gap gcd d lies on −cg/2 + (g²/(6hd))ℤ, with d < r := √(2V/(3h));
+     distinct vertices are Farey-separated, so **one Z(c) has at most 3 distinct run vertices**.
+   - **Theorem RP** [P]: **the runs of Z(c) contain at most 18r + 12 points in all**; hence
+     **kub(c) ≤ 17 + (12hg)^(1/3) + 18·√(2V/(3h))** for every shape and every c.
+3. **Consequences** [P]:
+   - **Corollary E0 (e = 0, every base): max_c kub ≤ 46.7·D.** With Proposition R of [M3]: **(M) at e = 0 for every base,
+     |X||Y| < 2|Y| + 93.4·b^s** (any (W\*) rectangle, carry or not). This is (VH) of [M4] with C₀ = 46.7.
+   - **Theorem C2′ (e = 1, b = p^a, s ≥ 2, X in one class mod b), unconditional:** |X||Y| < 2|Y| + (34 + 88.2·b^(1/3))·b^s.
+   - **Corollary E1 (e = 1, any base, X in one class):** |X||Y| < 2|Y| + 2(17 + 4.17b^(1/3) + 25.5·b^(1/2))·b^s.
+4. [C] The referee's three cases are among the tests: 2 vertices, 2 runs, all bounds hold; the mutant "at most one
+   vertex" fails exactly there. Everywhere else ≤ 1 vertex and ≤ 1 run.
+5. **Where I stop:** (CL), §4 — the passage from one class to a whole rectangle at e = 1 (an exact statement, no proof).
+
+## 1. Part 1
+
+Three dated notes in `W3/C4-M6.md` (10:24 UTC): the [C] sentences of §0 item 4 and §4 (true for my 19 sets, none at
+s = 1; false in general: R(c) = 2 at s = 1, b = 1024 (h = 219, c = 511), 2048 (h = 451, c = 1023), 8192 (h = 1547,
+c = 4095), α = β = 1, mirror runs about g/2; nowhere more than 2; (RUN) with R₀ = 1 false, with R₀ = 2 open), and §1 (seven
+notes, not six).
+
+## 2. Runs: where they sit, which vertices, how many points [P]
+
+**Setting** (any base; e = 0 with g = gcd(3h²αβP, B), or e = 1 class shapes with g = gcd(3bh²αβP, B), Lemma Kc of [M5]):
+a shape with g ≥ P, an integer c, f(z) = 3h·z(z + cg), ν(z) its centred residue mod g², V = g²/(PB) ≤ g/2,
+Z(c) = {z ∈ [0, g) : |ν(z)| < V}, r := √(2V/(3h)). Triples, "small" (S = 3hQ′ exactly), "big", runs, as in [M6] §3.
+Proposition RN of [M6]: the points of a run C lie on one real quadratic q_C(z) = 3hz² + λ_C z + μ_C, with q_C = ν on C;
+its vertex is z*_C = −λ_C/(6h).
+
+**Lemma A (gaps).** If (z₁, z₂, z₃) is a small triple with gaps d₁, d₂, then 3h·d₁d₂ < 2V, i.e. d₁d₂ < r². Hence a run's gap
+gcd d_C satisfies d_C < r; and if 3h ≥ 2V there are no runs.
+*Proof.* With d₁ = h′α′, d₂ = h′β′, P′ = α′ + β′: Q′ = h′²α′β′P′ = d₁d₂P′. Small: S = 3hQ′, and |S| < 2P′V (Lemma Z of
+[M4]); so 3hd₁d₂P′ < 2P′V. d_C² ≤ d₁d₂ for any consecutive triple of C. If 3h ≥ 2V no pair d₁, d₂ ≥ 1 qualifies. ∎
+
+**Lemma B (where a run sits).** Let u < w be two points of a run C on the same side of z*_C (both ≥ z*_C or both ≤ z*_C).
+Then (w − u)·(|w − z*_C| + |u − z*_C|) < r², so the nearer of u, w lies within r²/(2(w − u)) = V/(3h(w − u)) of z*_C.
+Every run has two points on one side, at distance ≥ d_C; so **z*_C ∈ (−r²/(2d_C), g + r²/(2d_C))**. Each side of a run
+spans less than r, and a point on the other side, if alone, lies within distance r of the mirror of a same-side point.
+*Proof.* q_C(w) − q_C(u) = 3h((w − z*)² − (u − z*)²) = 3h(w − u)(w + u − 2z*), and on one side |w + u − 2z*| =
+|w − z*| + |u − z*| ≥ (w − u) + 2·dist; |q_C| < V at both points gives |q_C(w) − q_C(u)| < 2V = 3hr². The points are in
+[0, g). For the span W of one side: W·W < r². A lone point v on the other side: 3h|(v − z*)² − (u − z*)²| < 2V gives
+|dist(v)² − dist(u)²| < r², so dist(v) < dist(u) + r. ∎ (This is the director's lead, exactly.)
+
+**Lemma C (which vertices).** (a) (λ_C − 3hcg)·d_C ∈ g²ℤ, so z*_C = −cg/2 − g²·φ_C/(6h) with φ_C = j_C/d_C, j_C ∈ ℤ.
+(b) In one Z(c) the run vertices take at most **3** distinct values.
+*Proof.* (a) For z, z′ ∈ C: q_C(z) − f(z) = (λ_C − 3hcg)z + μ_C ∈ g²ℤ (q_C = ν ≡ f mod g²), so (λ_C − 3hcg)(z − z′) ∈ g²ℤ;
+d_C is an integer combination of the differences. (b) By Lemma B, the φ_C = −(z*_C + cg/2)·6h/g² lie in an interval of
+length ℓ′ = (g + r²)·6h/g²; they are fractions with denominators < r (Lemma A), and two distinct such fractions differ by
+> 1/r² (|j/d − j′/d′| ≥ 1/(dd′)). So the number of distinct values is < ℓ′r² + 1, and ℓ′r² = 4V/g + 4Vr²/g² (6hr² = 4V)
+≤ 2 + 8V²/(3hg²) ≤ 2 + 2/(3h) ≤ 8/3 (V ≤ g/2). ∎
+
+**Lemma D (one vertex: the annuli).** Fix a vertex value z* of Lemma C, with φ = j/δ in lowest terms (δ < r), and put
+G(z) = 3h(z − z*)². (a) Every run C with vertex z* has q_C = G + m_C, and all these m_C lie in one coset m₀ + (g²/δ)ℤ.
+(b) The points of all runs with vertex z* number at most 6r + 4.
+*Proof.* (a) All these runs have the same λ = −6hz*, so q_C − G is the constant m_C = q_C(z*). From the proof of
+Lemma C (a), (λ − 3hcg)z + μ_C ∈ g²ℤ for z ∈ C, with λ − 3hcg = g²j/δ: μ_C ∈ g²ℤ − g²jz/δ, so μ_C − μ_C′ ∈ (g²/δ)ℤ, and
+m_C − m_C′ = μ_C − μ_C′. (b) Put T = −m_C ∈ −m₀ + (g²/δ)ℤ; the points of C satisfy |G(z) − T| < V. If T < −V there is
+none. If −V ≤ T < V: |z − z*| < √((T + V)/(3h)) ≤ r, an interval of length ≤ 2r: at most 2r + 1 integers; and only one
+value T of the coset lies in [−V, V) (the spacing g²/δ > g²/r ≥ g^(3/2) > 2V). If T ≥ V: two arcs, each of length
+√((T + V)/(3h)) − √((T − V)/(3h)) ≤ 2V/√(3h(T + V)) =: F(T) ≤ r. A run has two points u < w (w − u ≥ 1) on one side, in one
+open arc, so F(T) > 1, i.e. T < 4V²/(3h) = 3hr⁴. The admissible T ≥ V, spaced by Δ = g²/δ > g²/r, number at most
+3hr⁴·r/g² + 1 ≤ r/(3h) + 1 (3hr⁴ = 4V²/(3h) ≤ g²/(3h)). F decreases, so Σ F(T_k) ≤ F(T₁) + Δ⁻¹∫_V^{3hr⁴} F ≤ r +
+(r/g²)(2V/√(3h))·2√(3hr⁴ + V) ≤ r + (4Vr³ + 4V^(3/2)r/√(3h))/g² ≤ r + 2r/(3h) + 0.471/h (using V ≤ g/2 and r² = 2V/(3h)).
+Integers in an open arc of length L: ≤ L + 1. So the points with T ≥ V number ≤ 2(r + 2r/(3h) + 0.471/h) + 2(r/(3h) + 1),
+and in all ≤ 2r + 1 + 2r + 2r/h + 0.942/h + 2 ≤ 6r + 4 (h ≥ 1). ∎
+
+**Theorem RP.** For every shape (e = 0, or e = 1 class) with g ≥ P and every c: the runs of Z(c) contain at most 18r + 12
+points, and **kub(c) ≤ 17 + (12hg)^(1/3) + 18·√(2V/(3h))**.
+*Proof.* Lemmas C (b) and D (b): ≤ 3(6r + 4). Every point of Z(c) is in a run or isolated, and #isolated ≤ #big + 2 ≤ 5 +
+(12hg)^(1/3) (Proposition RN of [M6]). If 3h ≥ 2V there are no runs (Lemma A) and the bound holds a fortiori. ∎
+(The number of runs itself is bounded only by 3·(2(r/(3h) + 1) + 1) by this argument: (RUN) with an absolute R₀ is not
+proved; it is no longer needed.)
+
+**The referee's three cases, in this notation** (s = 1, b = 2^k, α = β = 1, odd h, c = g/2 − 1, g = b): r < 2, so only
+d = 1; the lattice −cg/2 + (g²/(6h))ℤ has spacing g²/(6h) < g when h > g/6, so two lattice points fall in [0, g)
+(b = 1024, h = 219: spacing 798, vertices ≈ 113 and 911, the referee's runs (112–114) and (910–912)); and f(g − z) − f(z) =
+3hg(c + 1)(g − 2z) = 3h(g/2 − z)g² ≡ 0 (mod g²) when c + 1 = g/2, so Z(c) is symmetric about g/2 and the second run is the
+mirror of the first. That is what "two arms of the same parabola modulo g²" means here: two consecutive lattice points
+of Lemma C, exchanged by the symmetry z ↦ g − z of f mod g². [J] Why not at 3^k: the symmetry z ↦ g − z needs g even
+(and c = g/2 − 1); for odd p the corresponding involution z ↦ −cg − z does not map [0, g) to itself.
+
+## 3. Consequences [P]
+
+**Corollary E0 (e = 0, every base).** For every shape with g ≥ P and every c: kub(c) ≤ 46.7·D. Hence (Proposition R of
+[M3], with C₀ = 46.7 ≥ 6) **every (W\*) rectangle at e = 0 has |X||Y| < 2|Y| + 93.4·b^s** (pinned or virtual, any base).
+*Proof.* g | 3h²αβP, so 12hg ≤ 36h³αβP ≤ 72h³M³ (αβ ≤ P²/4, P ≤ 2M, M = max(α, β)): (12hg)^(1/3) ≤ 4.17hM = 4.17D. And
+V = g²/(PB) ≤ g/P (g ≤ B), so V/(3h) ≤ 3h²αβP/(3hP) = hαβ ≤ hM², √(2V/(3h)) ≤ √2·√h·M ≤ √2·D. So kub ≤ 17 + 4.17D +
+18√2·D ≤ 46.7D (D ≥ 1). Proposition R (b) of [M3] (its part (a) uses NB1 only for g ≥ P, the proved case). ∎
+This is (VH) of [M4] with C₀ = 46.7: **with it, the open part of (M) at e = 0 (composite bases) is closed.**
+
+**Corollary E1 (e = 1, any base, one class).** For every class shape: kub(c) ≤ (17 + 4.17·b^(1/3) + 25.5·b^(1/2))·D_t; hence a
+(W\*) rectangle at e = 1 with X in one residue class mod b has |X||Y| < 2|Y| + 2(17 + 4.17b^(1/3) + 25.5b^(1/2))·b^s.
+*Proof.* g | 3bh²αβP: (12hg)^(1/3) ≤ (72b)^(1/3)hM, and V/(3h) ≤ bhαβ ≤ b·h·M², so √(2V/(3h)) ≤ √(2b)·D; Theorem C1 of [M5]
+(C′ = max(6, C) after the repair). ∎
+
+**Theorem C2′ (e = 1, b = p^a, s ≥ 2, one class; unconditional).** kub(c) ≤ (17 + 44.1·b^(1/3))·D_t, and every (W\*)
+rectangle with X in one residue class mod b has **|X||Y| < 2|Y| + (34 + 88.2·b^(1/3))·b^s**.
+*Proof.* Lemma VS of [M6]: (12hg)^(1/3) ≤ 4.17b^(1/3)D_t and √(2V/(3h)) ≤ √2·6^(1/4)·b^((3−s)/4)·D_t ≤ 2.214·b^(1/4)·D_t ≤
+2.214·b^(1/3)D_t (s ≥ 2); 17 + 4.17b^(1/3) + 39.9b^(1/3) ≤ (17 + 44.1b^(1/3)) (D_t ≥ 1); Theorem C1 of [M5]. ∎
+At s = 1 the same gives exponent s + 1/2 (b^((3−s)/4) = b^(1/2)), and the data show it is reached by kub (and by |Y(triple)|)
+there ([M6] §2). At composite b and e = 1, Corollary E1 is the best I have (exponent s + 1/2); Lemma VS (a) is what loses.
+
+**Tests** (`c4m7/tp.c`, `runT.out`; every shape with α + β ≤ Pmax, h ≤ Hmax (or the stated h-window), and EVERY c):
+e = 1: the referee's cases (1024, 1) (h ≤ 511), (2048, 1) (h = 440–460), (8192, 1) (h = 1545–1550) with α = β = 1; s = 2:
+b = 8, 16, 32, 64, 9, 27, 81, 25, and 6, 12, 30; s = 3: b = 8; s = 8: b = 2; s = 1: 64, 256, 243. e = 0: (2, 10), (3, 6),
+(6, 4), (30, 2), (10, 3), and (12, 3), (7, 3), (210, 1), (6, 3) (28 sets in all). Checked on every (shape, c), up to
+1,090,980 per set: (A) d_C < r; (B) the vertex window and (λ − 3hcg)d_C ∈ g²ℤ (exact rationals); (C) ≤ 3 vertices;
+(D) run points ≤ 18r + 18; (K) kub ≤ 23 + (12hg)^(1/3) + 18r; (E0) kub ≤ 52.7D at e = 0; (P) the C2′ bound at prime powers,
+e = 1. **0 failures of every check in every set finished.** (The tested constants 18 and 23, 52.7 are the looser ones of
+an earlier draft; the proved 12 and 17, 46.7 are smaller; a run with the exact constants is not separately recorded.)
+Mutants: "at most 1 vertex" fails exactly at the referee's three cases (one (shape, c) each in the windows run; R = 2 there);
+"run points ≤ r + 2" fails in 14 of the 28 sets (11 at e = 1, 3 at e = 0; up to 216 per set). Largest numbers seen: 2 vertices and 2 runs (only the
+referee's cases), run points ≤ 2.69·(r + 1); max kub/D 1.0 at e = 0, ≤ 5 at e = 1, s ≥ 2 (15 at (1024, 1)).
+
+## 4. (CL), as an exact statement (no proof)
+
+From one class to a whole rectangle at e = 1: write X = ⊔ᵢ Xᵢ over the classes rᵢ mod b met by X. Then |X||Y| = Σ|Xᵢ||Y|,
+each term bounded by Theorem C2′ (prime powers, s ≥ 2) or Corollary E1. What is missing:
+
+> **(CL)** There is an absolute K such that every (W\*) rectangle at e = 1 has Σᵢ |Xᵢ| ≤ K·max(maxᵢ |Xᵢ|, b^(s+1/3)/|Y|).
+
+Data it must meet: b = 12 (88 × 2, two classes, 44 + 44), b = 14 (92 × 2, two classes), b = 7 and 13 (three classes:
+cube-root triples), pinned b = 24 (736 × 2 in four classes mod 24, 184 each, no carry; one class mod 6 = rad(24)). The
+b = 24 case suggests the right unit is the class modulo rad(b), or modulo the part of b that the cube term sees: x³ mod b
+is constant on the four classes of that rectangle. For a prime b ≥ 5, Corollary L4p of [M5] gives at most three classes
+in windows of length (B/(2b))^(1/3); a global form "at most three classes mod p for a prime base p ≥ 5" would give (CL)
+with K = 3 there [J: not proved; the windows are the obstacle].
+
+## 5. Not covered; slips
+
+- **Not covered.** (RUN) with an absolute R₀ (bypassed, not proved); (CL); e = 1 beyond one class; s = 1 at the exponent
+  s + 1/3; a test with the exact (smaller) constants of Theorem RP; Corollary E0 tested only through its kub bound (the
+  rectangle bound is Proposition R of [M3], refereed).
+- **Slips.** (1) The tested constants (23, 18, 52.7) are those of an earlier draft of Lemma D; the written proof gives
+  smaller ones (17, 12, 46.7), so the tests check weaker inequalities than the proved ones.
+

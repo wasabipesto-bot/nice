@@ -1,0 +1,25 @@
+b=12 s=2 e=1 B=144 U=1728 nodes=1034228
+  best by number of classes mod b (k=1..4, last = >=4): k1:132(0.400) k2:176(0.534) k3:12(0.036) k4:10(0.030) | best single-class part 132 (0.400)
+  best by number of fibres of x^3 mod b: f1:176(0.534) f2:40(0.121) f3:12(0.036) f4:10(0.030) | best single-fibre part 176 (0.534)
+  best by number of classes mod rad(b)=6: r1:176(0.534) r2:34(0.103) r3:12(0.036) r4:10(0.030)
+  #1 176 = 88 x 2 r1=0.5339 r2=4.2339 classes mod b 2 (largest 44) gcd(X-x0)=18
+    X:    fibres 1 (largest 88), classes mod rad 1, classes mod p: p2:1 p3:1
+ 144 162 180 198 216 234 252 270 288 306 324 342 360 378 396 414 432 450 468 486 504 522 540 558 ...
+    Y: 0 96
+  #2 176 = 88 x 2 r1=0.5339 r2=4.2339 classes mod b 2 (largest 44) gcd(X-x0)=18
+    X:    fibres 1 (largest 88), classes mod rad 1, classes mod p: p2:1 p3:1
+ 150 168 186 204 222 240 258 276 294 312 330 348 366 384 402 420 438 456 474 492 510 528 546 564 ...
+    Y: 0 96
+  #3 176 = 88 x 2 r1=0.5339 r2=4.2339 classes mod b 2 (largest 44) gcd(X-x0)=18
+    X:    fibres 1 (largest 88), classes mod rad 1, classes mod p: p2:1 p3:1
+ 156 174 192 210 228 246 264 282 300 318 336 354 372 390 408 426 444 462 480 498 516 534 552 570 ...
+    Y: 0 96
+b=7 s=2 e=1 Dcap=400 triples 3220564
+  largest |Y| of a triple NOT in one fibre: 3 (50 105 137)
+  largest |Y|*b^(2/3)/D with |Y|>=2: one fibre 1.830 (104 108 111, |Y|=2), all 3.659
+  k=1: Dmin F 2 (50 51 53) D/(k b^(2/3))=0.547 | notF 1 (151 152 153)
+  k=2: Dmin F 4 (104 108 111) D/(k b^(2/3))=0.547 | notF 2 (112 114 115)
+  k=3: Dmin F 9 (88 93 102) D/(k b^(2/3))=0.820 | notF 22 (108 111 133)
+  k=4: Dmin F 67 (209 223 290) D/(k b^(2/3))=4.577 | notF -
+  k=5: Dmin F - | notF -
+  k=6: Dmin F - | notF -

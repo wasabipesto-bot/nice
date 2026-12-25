@@ -116,6 +116,58 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.11 Conjecture 4 at e = 1: the unit is the fibre of x ↦ x³ mod b; rectangles in one fibre are bounded at prime bases and in fibres of units at prime-power bases (s ≥ 2); the bound for whole rectangles is proved only conditionally on two open statements, (MF) and (F0); no rectangle beats b^(s+1/3) in the exact ranges (ours; written; one author, one referee with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 11:28–11:54 UTC, referee 11:55–12:23 UTC; `W3/C4-M8.md`, files `W3/c4m8/`; referee `W3/C4-M8-REFEREE.md`, files `W3/c4m8-ref/`)
+
+- **Limits first.** Conjecture 4 is open in both directions. **The size bound for whole rectangles at e = 1 is NOT proved at any
+  base:** Theorem CL′ is conditional on (MF) (rectangles meeting two or more fibres; the only gap at prime bases with s ≥ 2) and,
+  at prime powers, also on (F0) (one fibre of non-units). Composite bases (one fibre: only exponent s + 1/2, with a factor that
+  grows with the number of classes) and s = 1 are not covered. "The fibre is the unit" is [computed], in exact ranges only. The
+  per-triple route is closed on fibres that are not classes, and the two-column count is too weak (both [computed], confirmed
+  by the referee). One author, one referee, no Lean, no audit of a chain (nothing here is a closed theorem about whole
+  rectangles). The referee: the column y = 0 is a (W\*) column at every parameter set, never an all-pass column (E(0) repeats
+  the digit 0), which is harmless because the line concerns (W\*) rectangles.
+- **[computed], the author's, with the referee's recomputation.** The largest (W\*) rectangles with both sides at least 2 lie, at
+  s ≥ 2, in ONE fibre in every set: b = 7, 13 (three classes mod b, one fibre); b = 12, 14, 26 (two classes, one fibre); pinned
+  b = 24 (four classes mod 24, the fibre 6ℤ); pinned b = 25 (five classes, the fibre 5ℤ). Rectangles meeting two or more fibres
+  (the referee, 52 sets, s = 1 to 8): at most 0.945·b^(s+1/3) (b = 4, s = 1) and 0.394 at s ≥ 2, falling with b and with s, no
+  growing family. One-fibre rectangles in fibres of non-units (the referee, over all |Y|): at most 0.473·b^(s+1/3) at s ≥ 2.
+  **The referee's correction:** the author's "≤ 0.63·b^s" for these holds only at |Y| = 2; over all |Y| they reach 0.89·b^s
+  (b = 9, s = 2, 24 × 3) and 0.75·b^s (b = 4, s = 2, 2 × 6). Not reached by the referee: the pinned rows b = 22 to 26 and the
+  (2, 1) sets at b ≥ 15. Missing from the author's runs (stopped drivers): pinned b = 25, 26 in the fibre enumeration, and the
+  0-fibre of b = 125 in `fib2` (the referee ran b = 125 in its own (PT) check).
+- **The statements** (`W3/C4-M8.md` §3–§6), each with the referee's verdict. **Lemma W** (proved): w(x, y) = (κ(x)·b^(s−1) +
+  ⌊φ(x, y)⌋) mod B, κ(x) = x³ mod b. **Corollary W0**, in the referee's corrected wording: "for every (W\*) rectangle, 0 ∈ Y ⇒ X
+  lies in one fibre; X lies in one fibre ⇔ 0 ∈ Y(X); adding the column 0 to a one-fibre (W\*) rectangle keeps it (W\*). The
+  wording '0 ∈ Y iff X lies in one fibre' holds only for rectangles maximal in Y"; nothing built on it is affected. **Lemma FS**
+  (proved; verified on every fibre of every b ≤ 2000): the number of classes mod b in a fibre; at a prime base at most 3, at
+  b = p^a every fibre of units at most 3, the 0-fibre p^(a−⌈a/3⌉) ≤ b^(2/3). **Theorem F1** (proved): "one fibre meeting c
+  classes gives c times the one-class bound: (a) for b = p^a, s ≥ 2; (b) for any base, with exponent s + 1/2. Hence at prime
+  bases (all fibres) and for fibres of units at prime powers, with s ≥ 2: |X||Y| < 6|Y| + (102 + 264.6b^(1/3))·b^s, and (CL)
+  with K = 3 for these one-fibre rectangles." Covered: b = 7, 13 by (a) with c = 3; pinned b = 25 by (a) with c = 5; pinned
+  b = 24 only by (b) with c = 4 (exponent s + 1/2; the report's sentence there should say "(b)"). **Lemma LYF** (proved; Lemma LY
+  on one fibre without its cube term: z′ ≡ 3Qy (mod bB), |z′| < Pb). **Lemma 2C** (proved; two columns, every triple of X: ε ≡
+  3Qδ (mod bB), |ε| < 2Pb; with the columns 0 and δ it is LYF with half the bound). **(PT) for class triples** with C = 61.1
+  (proved). **Theorem CL′** (the implication is exact), with the two open statements in full:
+  - **(MF)** "There is an absolute C such that every (W\*) rectangle at e = 1 with |X|, |Y| ≥ 2 whose X meets at least two
+    fibres of x ↦ x³ mod b has |X||Y| ≤ 2|Y| + C·b^(s+1/3)."
+  - **(F0)** "There is an absolute C such that, at b = p^a and s ≥ 2, every (W\*) rectangle at e = 1 with |X|, |Y| ≥ 2 and X in
+    one fibre of non-units (p | x³ mod b) has |X||Y| ≤ C·(|Y| + b^(s+1/3))."
+  - (a) b prime: with (MF), |X||Y| ≤ max(2|Y| + C·b^(s+1/3), 6|Y| + (102 + 264.6·b^(1/3))·b^s); (b) b = p^a: with (MF) and (F0)
+    likewise. (NF) ("a triple meeting two fibres has |Y(triple)| ≤ 4") is an unproved statement, true in every set of the
+    author's triple data (largest 4 at b = 12, at most 3 elsewhere).
+- **Failures.** (PT) is false on 0-fibres: the triples (x, x + b′, x + 2b′), b′ = p^⌈a/3⌉, reach |Y(triple)| = 2 at b = 8, 25, 27,
+  32, 64, 125, with |Y|·b^(2/3)/D = 4, 3.42, 6, 5.04, 8, 10 (the referee's instance at b = 125, which the author did not run:
+  x = 162750, Y = {0, 13021}, ratio 10). The two-column count: about b^s at primes (1.05 to 1.33·b^s), but 7.33·b^s =
+  1.40·b^(s+2/3) at b = 12, where the true largest |X| is 11; it does not decrease with |Y|. The director's pointer (two columns
+  at once) is Lemma 2C and does not suffice.
+- **What is open, exactly:** (MF); (F0); composite bases at e = 1; s = 1 at e = 1. (CL) is now proved with K = 3 inside one fibre
+  at prime bases and for fibres of units at prime powers; in general it follows from (MF) and (F0).
+- **Who checked what; slips.** The referee read `W3/C4-M8.md` whole (the log agrees), compared the three dated notes in
+  `W3/C4-M7.md` by diff, and used none of the author's code; not covered by it: proofs of (MF), (F0), (NF); the [J] on the slope
+  with the column 0; (NF) data. Slips: the author stopped two drivers (the sets above are missing) and looked at its jobs about
+  ten times in sixteen minutes; the referee waited on its runs with a blocking call in the background, which the rules do not
+  allow (the director's judgement), and the harness wrote those two tasks' outputs under /tmp.
+
 ## C4.10 Conjecture 4: the size bound (M) at e = 0 is proved at every base (every (W\*) rectangle has |X||Y| < 2|Y| + 93.4·b^s), which settles (VH) of C4.8; at e = 1 the one-class bound at prime-power bases with s ≥ 2 holds without the condition (RUN) (ours; written; one author, one referee with its own programs, and one independent audit of the whole chain of the e = 0 theorem from the definitions; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 10:22–10:34 UTC, referee 10:35–10:50 UTC, auditor 10:51–11:19 UTC; `W3/C4-M7.md`, files `W3/c4m7/`; referee `W3/C4-M7-REFEREE.md`, files `W3/c4m7-ref/`; audit `W3/C4-M7-AUDIT.md`, files `W3/c4m7-aud/`)
 
 - **Limits first.** Conjecture 4 is open in both directions; (M) is a bound on rectangles, and nothing here says anything
@@ -140,7 +192,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   (proved). The referee: Lemma Z of `W3/C4-M4.md` and Proposition RN of `W3/C4-M6.md` hold word for word at e = 0 for every
   shape (only V ≤ g/2 is used; the auditor: the record should name RN's hypothesis "V ≤ g/2", not "e = 1 class shapes"). One
   [J] of the report is wrong (the referee: the symmetry z ↦ g − z of f modulo g² holds at c = g − 1 for every g, odd included;
-  nothing proved depends on it). **(CL)**, as the author states it: "There is an absolute K such that every (W\*) rectangle at
+  nothing proved depends on it) [2026-12-25: the author's dated note correcting it is now in `W3/C4-M7.md`, see C4.11]. **(CL)**, as the author states it: "There is an absolute K such that every (W\*) rectangle at
   e = 1 has Σᵢ |Xᵢ| ≤ K·max(maxᵢ |Xᵢ|, b^(s+1/3)/|Y|)"; the referee: well-formed; "|X|, |Y| ≥ 2" to be added; the known
   rectangles need K ≤ 0.89 (pinned b = 24: 0.886).
 - **The audit of the chain** (`W3/C4-M7-AUDIT.md`; a reader with no part in the line, its verdicts written before it read the
@@ -168,7 +220,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   the windows at 40 sets, composite bases and the pinned e = 0 bases 17 to 21 included: 0 failures, largest (|X||Y| − 2|Y|)/b^s
   0.964, largest |X||Y|/b^s with |X| ≥ 3 and |Y| ≥ 2 1.80 (b = 5, s = 1); every triple at 21 sets; the lemmas on every (shape, c)
   at 20 e = 0 sets (at most 1 vertex at e = 0); it finished (6, 4), (10, 3), (30, 2), which the referee did not.
-- **What is open, exactly:** at e = 1: (CL); composite bases (one class: only exponent s + 1/2); s = 1. Not open any more:
+- **What is open, exactly:** at e = 1: (CL) [2026-12-25: inside one fibre proved with K = 3 at prime bases and for fibres of units
+  at prime powers; in general reduced to (MF) and (F0), see C4.11]; composite bases (one class: only exponent s + 1/2); s = 1. Not open any more:
   (VH) (settled); (RUN) (not needed; still unproved).
 - **Who checked what; slips.** The referee read `W3/C4-M7.md` whole and `W3/C4-M3.md` in part (Proposition R and Theorem MP)
   in this job; the auditor read all seven reports whole (the director checked both against the logs). Slips: the author's tests

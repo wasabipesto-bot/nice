@@ -1,0 +1,1316 @@
+b=4 s=1 e=1 B=4 U=16 nodes=28
+  best by number of classes mod b (k=1..4, last = >=4): k1:4(0.630) k2:6(0.945) k3:6(0.945) k4:0(0.000) | best single-class part 4 (0.630)
+  best by number of fibres of x^3 mod b: f1:6(0.945) f2:6(0.945) f3:0(0.000) f4:0(0.000) | best single-fibre part 6 (0.945)
+  best by number of classes mod rad(b)=2: r1:6(0.945) r2:6(0.945) r3:0(0.000) r4:0(0.000)
+  #1 6 = 3 x 2 r1=0.9449 r2=1.5000 classes mod b 2 (largest 2) gcd(X-x0)=2
+    fibres 1 (largest 3), classes mod rad 1, classes mod p: p2:1
+    X: 4 6 10
+    Y: 0 1
+  #2 6 = 2 x 3 r1=0.9449 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=2
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 4 6
+    Y: 0 1 3
+  #3 6 = 2 x 3 r1=0.9449 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=6
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 8 14
+    Y: 0 1 3
+  #4 6 = 2 x 3 r1=0.9449 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=2
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 4 6
+    Y: 0 1 3
+  #5 6 = 2 x 3 r1=0.9449 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=6
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 8 14
+    Y: 0 1 3
+  #6 6 = 2 x 3 r1=0.9449 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=2
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 4 6
+    Y: 0 1 3
+b=5 s=1 e=1 B=5 U=25 nodes=80
+  best by number of classes mod b (k=1..4, last = >=4): k1:8(0.936) k2:8(0.936) k3:8(0.936) k4:0(0.000) | best single-class part 8 (0.936)
+  best by number of fibres of x^3 mod b: f1:8(0.936) f2:8(0.936) f3:8(0.936) f4:0(0.000) | best single-fibre part 8 (0.936)
+  best by number of classes mod rad(b)=5: r1:8(0.936) r2:8(0.936) r3:8(0.936) r4:0(0.000)
+  #1 8 = 2 x 4 r1=0.9357 r2=1.6000 classes mod b 1 (largest 2) gcd(X-x0)=5
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 10 15
+    Y: 0 1 3 4
+  #2 8 = 2 x 4 r1=0.9357 r2=1.6000 classes mod b 1 (largest 2) gcd(X-x0)=5
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 10 15
+    Y: 0 1 3 4
+  #3 8 = 2 x 4 r1=0.9357 r2=1.6000 classes mod b 1 (largest 2) gcd(X-x0)=5
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 10 15
+    Y: 0 1 3 4
+  #4 8 = 2 x 4 r1=0.9357 r2=1.6000 classes mod b 1 (largest 2) gcd(X-x0)=5
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 9 14
+    Y: 0 1 2 4
+  #5 8 = 2 x 4 r1=0.9357 r2=1.6000 classes mod b 1 (largest 2) gcd(X-x0)=5
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 19 24
+    Y: 0 1 2 4
+  #6 8 = 2 x 4 r1=0.9357 r2=1.6000 classes mod b 1 (largest 2) gcd(X-x0)=5
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 9 14
+    Y: 0 1 2 4
+b=6 s=1 e=1 B=6 U=36 nodes=160
+  best by number of classes mod b (k=1..4, last = >=4): k1:6(0.550) k2:8(0.734) k3:6(0.550) k4:0(0.000) | best single-class part 6 (0.550)
+  best by number of fibres of x^3 mod b: f1:6(0.550) f2:8(0.734) f3:6(0.550) f4:0(0.000) | best single-fibre part 6 (0.550)
+  best by number of classes mod rad(b)=6: r1:6(0.550) r2:8(0.734) r3:6(0.550) r4:0(0.000)
+  #1 8 = 4 x 2 r1=0.7338 r2=1.3333 classes mod b 2 (largest 2) gcd(X-x0)=2
+    fibres 2 (largest 2), classes mod rad 2, classes mod p: p2:1 p3:2
+    X: 6 8 24 26
+    Y: 2 4
+  #2 8 = 4 x 2 r1=0.7338 r2=1.3333 classes mod b 2 (largest 2) gcd(X-x0)=2
+    fibres 2 (largest 2), classes mod rad 2, classes mod p: p2:1 p3:2
+    X: 12 14 30 32
+    Y: 2 4
+  #3 8 = 4 x 2 r1=0.7338 r2=1.3333 classes mod b 2 (largest 2) gcd(X-x0)=2
+    fibres 2 (largest 2), classes mod rad 2, classes mod p: p2:1 p3:2
+    X: 9 11 27 29
+    Y: 2 4
+  #4 8 = 4 x 2 r1=0.7338 r2=1.3333 classes mod b 2 (largest 2) gcd(X-x0)=2
+    fibres 2 (largest 2), classes mod rad 2, classes mod p: p2:1 p3:2
+    X: 15 17 33 35
+    Y: 2 4
+  #5 6 = 2 x 3 r1=0.5503 r2=1.0000 classes mod b 1 (largest 2) gcd(X-x0)=18
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 6 24
+    Y: 0 2 4
+  #6 6 = 2 x 3 r1=0.5503 r2=1.0000 classes mod b 1 (largest 2) gcd(X-x0)=18
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 12 30
+    Y: 0 2 4
+b=7 s=1 e=1 B=7 U=49 nodes=347
+  best by number of classes mod b (k=1..4, last = >=4): k1:10(0.747) k2:10(0.747) k3:12(0.896) k4:8(0.597) | best single-class part 10 (0.747)
+  best by number of fibres of x^3 mod b: f1:12(0.896) f2:9(0.672) f3:9(0.672) f4:0(0.000) | best single-fibre part 12 (0.896)
+  best by number of classes mod rad(b)=7: r1:10(0.747) r2:10(0.747) r3:12(0.896) r4:8(0.597)
+  #1 12 = 6 x 2 r1=0.8962 r2=1.7143 classes mod b 3 (largest 3) gcd(X-x0)=1
+    fibres 1 (largest 6), classes mod rad 3, classes mod p: p7:3
+    X: 8 15 18 32 44 46
+    Y: 0 1
+  #2 12 = 6 x 2 r1=0.8962 r2=1.7143 classes mod b 3 (largest 3) gcd(X-x0)=1
+    fibres 1 (largest 6), classes mod rad 3, classes mod p: p7:3
+    X: 13 24 26 33 40 41
+    Y: 0 5
+  #3 12 = 6 x 2 r1=0.8962 r2=1.7143 classes mod b 3 (largest 3) gcd(X-x0)=1
+    fibres 1 (largest 6), classes mod rad 3, classes mod p: p7:3
+    X: 33 34 38 40 41 48
+    Y: 0 6
+  #4 10 = 5 x 2 r1=0.7468 r2=1.4286 classes mod b 1 (largest 5) gcd(X-x0)=7
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p7:1
+    X: 14 21 28 35 42
+    Y: 0 4
+  #5 10 = 5 x 2 r1=0.7468 r2=1.4286 classes mod b 2 (largest 3) gcd(X-x0)=1
+    fibres 1 (largest 5), classes mod rad 2, classes mod p: p7:2
+    X: 16 29 36 37 43
+    Y: 0 2
+  #6 10 = 5 x 2 r1=0.7468 r2=1.4286 classes mod b 2 (largest 4) gcd(X-x0)=1
+    fibres 1 (largest 5), classes mod rad 2, classes mod p: p7:2
+    X: 13 20 27 34 40
+    Y: 0 3
+b=8 s=1 e=1 B=8 U=64 nodes=570
+  best by number of classes mod b (k=1..4, last = >=4): k1:6(0.375) k2:12(0.750) k3:12(0.750) k4:14(0.875) | best single-class part 6 (0.375)
+  best by number of fibres of x^3 mod b: f1:14(0.875) f2:10(0.625) f3:9(0.563) f4:10(0.625) | best single-fibre part 14 (0.875)
+  best by number of classes mod rad(b)=2: r1:14(0.875) r2:10(0.625) r3:0(0.000) r4:0(0.000)
+  #1 14 = 7 x 2 r1=0.8750 r2=1.7500 classes mod b 4 (largest 3) gcd(X-x0)=2
+    fibres 1 (largest 7), classes mod rad 1, classes mod p: p2:1
+    X: 8 16 44 52 54 58 60
+    Y: 0 1
+  #2 12 = 2 x 6 r1=0.7500 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=2
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 52 54
+    Y: 0 1 2 3 5 6
+  #3 12 = 2 x 6 r1=0.7500 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=2
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 52 54
+    Y: 0 1 2 3 5 6
+  #4 12 = 2 x 6 r1=0.7500 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=2
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 52 54
+    Y: 0 1 2 3 5 6
+  #5 12 = 2 x 6 r1=0.7500 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=2
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 52 54
+    Y: 0 1 2 3 5 6
+  #6 12 = 2 x 6 r1=0.7500 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=2
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 52 54
+    Y: 0 1 2 3 5 6
+b=9 s=1 e=1 B=9 U=81 nodes=940
+  best by number of classes mod b (k=1..4, last = >=4): k1:10(0.534) k2:12(0.641) k3:10(0.534) k4:8(0.427) | best single-class part 10 (0.534)
+  best by number of fibres of x^3 mod b: f1:12(0.641) f2:12(0.641) f3:8(0.427) f4:0(0.000) | best single-fibre part 12 (0.641)
+  best by number of classes mod rad(b)=3: r1:12(0.641) r2:12(0.641) r3:8(0.427) r4:0(0.000)
+  #1 12 = 6 x 2 r1=0.6410 r2=1.3333 classes mod b 2 (largest 3) gcd(X-x0)=3
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 30 33 39 42 48 51
+    Y: 0 1
+  #2 12 = 6 x 2 r1=0.6410 r2=1.3333 classes mod b 2 (largest 3) gcd(X-x0)=3
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 57 60 66 69 75 78
+    Y: 0 1
+  #3 12 = 6 x 2 r1=0.6410 r2=1.3333 classes mod b 2 (largest 3) gcd(X-x0)=6
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 22 34 40 52 58 70
+    Y: 0 2
+  #4 12 = 4 x 3 r1=0.6410 r2=1.3333 classes mod b 2 (largest 2) gcd(X-x0)=12
+    fibres 1 (largest 4), classes mod rad 1, classes mod p: p3:1
+    X: 10 34 46 70
+    Y: 0 4 5
+  #5 12 = 6 x 2 r1=0.6410 r2=1.3333 classes mod b 2 (largest 3) gcd(X-x0)=6
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 10 22 28 40 46 58
+    Y: 0 7
+  #6 12 = 6 x 2 r1=0.6410 r2=1.3333 classes mod b 2 (largest 3) gcd(X-x0)=3
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 29 32 38 41 47 50
+    Y: 0 8
+b=10 s=1 e=1 B=10 U=100 nodes=1358
+  best by number of classes mod b (k=1..4, last = >=4): k1:10(0.464) k2:10(0.464) k3:10(0.464) k4:10(0.464) | best single-class part 10 (0.464)
+  best by number of fibres of x^3 mod b: f1:10(0.464) f2:10(0.464) f3:10(0.464) f4:10(0.464) | best single-fibre part 10 (0.464)
+  best by number of classes mod rad(b)=10: r1:10(0.464) r2:10(0.464) r3:10(0.464) r4:10(0.464)
+  #1 10 = 2 x 5 r1=0.4642 r2=1.0000 classes mod b 1 (largest 2) gcd(X-x0)=40
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 22 62
+    Y: 0 1 2 5 9
+  #2 10 = 2 x 5 r1=0.4642 r2=1.0000 classes mod b 1 (largest 2) gcd(X-x0)=40
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 22 62
+    Y: 0 1 2 5 9
+  #3 10 = 2 x 5 r1=0.4642 r2=1.0000 classes mod b 1 (largest 2) gcd(X-x0)=40
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 22 62
+    Y: 0 1 2 5 9
+  #4 10 = 2 x 5 r1=0.4642 r2=1.0000 classes mod b 1 (largest 2) gcd(X-x0)=40
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 22 62
+    Y: 0 1 2 5 9
+  #5 10 = 2 x 5 r1=0.4642 r2=1.0000 classes mod b 1 (largest 2) gcd(X-x0)=40
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 22 62
+    Y: 0 1 2 5 9
+  #6 10 = 2 x 5 r1=0.4642 r2=1.0000 classes mod b 1 (largest 2) gcd(X-x0)=40
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 37 77
+    Y: 0 1 5 8 9
+b=11 s=1 e=1 B=11 U=121 nodes=1944
+  best by number of classes mod b (k=1..4, last = >=4): k1:15(0.613) k2:10(0.409) k3:12(0.491) k4:10(0.409) | best single-class part 15 (0.613)
+  best by number of fibres of x^3 mod b: f1:15(0.613) f2:10(0.409) f3:12(0.491) f4:10(0.409) | best single-fibre part 15 (0.613)
+  best by number of classes mod rad(b)=11: r1:15(0.613) r2:10(0.409) r3:12(0.491) r4:10(0.409)
+  #1 15 = 3 x 5 r1=0.6132 r2=1.3636 classes mod b 1 (largest 3) gcd(X-x0)=44
+    fibres 1 (largest 3), classes mod rad 1, classes mod p: p11:1
+    X: 16 60 104
+    Y: 0 1 5 6 10
+  #2 15 = 3 x 5 r1=0.6132 r2=1.3636 classes mod b 1 (largest 3) gcd(X-x0)=44
+    fibres 1 (largest 3), classes mod rad 1, classes mod p: p11:1
+    X: 16 60 104
+    Y: 0 1 5 6 10
+  #3 15 = 3 x 5 r1=0.6132 r2=1.3636 classes mod b 1 (largest 3) gcd(X-x0)=44
+    fibres 1 (largest 3), classes mod rad 1, classes mod p: p11:1
+    X: 16 60 104
+    Y: 0 1 5 6 10
+  #4 15 = 3 x 5 r1=0.6132 r2=1.3636 classes mod b 1 (largest 3) gcd(X-x0)=44
+    fibres 1 (largest 3), classes mod rad 1, classes mod p: p11:1
+    X: 16 60 104
+    Y: 0 1 5 6 10
+  #5 15 = 3 x 5 r1=0.6132 r2=1.3636 classes mod b 1 (largest 3) gcd(X-x0)=44
+    fibres 1 (largest 3), classes mod rad 1, classes mod p: p11:1
+    X: 16 60 104
+    Y: 0 1 5 6 10
+  #6 15 = 3 x 5 r1=0.6132 r2=1.3636 classes mod b 1 (largest 3) gcd(X-x0)=44
+    fibres 1 (largest 3), classes mod rad 1, classes mod p: p11:1
+    X: 16 60 104
+    Y: 0 1 5 6 10
+b=12 s=1 e=1 B=12 U=144 nodes=3080
+  best by number of classes mod b (k=1..4, last = >=4): k1:12(0.437) k2:16(0.582) k3:10(0.364) k4:12(0.437) | best single-class part 12 (0.437)
+  best by number of fibres of x^3 mod b: f1:16(0.582) f2:10(0.364) f3:10(0.364) f4:12(0.437) | best single-fibre part 16 (0.582)
+  best by number of classes mod rad(b)=6: r1:16(0.582) r2:10(0.364) r3:10(0.364) r4:12(0.437)
+  #1 16 = 8 x 2 r1=0.5824 r2=1.3333 classes mod b 2 (largest 4) gcd(X-x0)=18
+    fibres 1 (largest 8), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 12 30 48 66 84 102 120 138
+    Y: 0 8
+  #2 16 = 8 x 2 r1=0.5824 r2=1.3333 classes mod b 2 (largest 4) gcd(X-x0)=18
+    fibres 1 (largest 8), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 14 32 50 68 86 104 122 140
+    Y: 0 8
+  #3 16 = 8 x 2 r1=0.5824 r2=1.3333 classes mod b 2 (largest 4) gcd(X-x0)=18
+    fibres 1 (largest 8), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 16 34 52 70 88 106 124 142
+    Y: 0 8
+  #4 14 = 7 x 2 r1=0.5096 r2=1.1667 classes mod b 2 (largest 4) gcd(X-x0)=18
+    fibres 1 (largest 7), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 18 36 54 72 90 108 126
+    Y: 0 8
+  #5 14 = 7 x 2 r1=0.5096 r2=1.1667 classes mod b 2 (largest 4) gcd(X-x0)=18
+    fibres 1 (largest 7), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 24 42 60 78 96 114 132
+    Y: 0 8
+  #6 14 = 7 x 2 r1=0.5096 r2=1.1667 classes mod b 2 (largest 4) gcd(X-x0)=18
+    fibres 1 (largest 7), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 20 38 56 74 92 110 128
+    Y: 0 8
+b=13 s=1 e=1 B=13 U=169 nodes=4784
+  best by number of classes mod b (k=1..4, last = >=4): k1:12(0.393) k2:16(0.523) k3:24(0.785) k4:14(0.458) | best single-class part 20 (0.654)
+  best by number of fibres of x^3 mod b: f1:24(0.785) f2:12(0.393) f3:12(0.393) f4:14(0.458) | best single-fibre part 24 (0.785)
+  best by number of classes mod rad(b)=13: r1:12(0.393) r2:16(0.523) r3:24(0.785) r4:14(0.458)
+  #1 24 = 12 x 2 r1=0.7852 r2=1.8462 classes mod b 3 (largest 10) gcd(X-x0)=1
+    fibres 1 (largest 12), classes mod rad 3, classes mod p: p13:3
+    X: 49 62 75 88 90 101 108 114 127 140 153 166
+    Y: 0 3
+  #2 22 = 11 x 2 r1=0.7197 r2=1.6923 classes mod b 3 (largest 4) gcd(X-x0)=1
+    fibres 1 (largest 11), classes mod rad 3, classes mod p: p13:3
+    X: 41 45 80 96 97 109 119 122 135 149 158
+    Y: 0 7
+  #3 22 = 11 x 2 r1=0.7197 r2=1.6923 classes mod b 3 (largest 9) gcd(X-x0)=1
+    fibres 1 (largest 11), classes mod rad 3, classes mod p: p13:3
+    X: 15 18 28 41 54 67 80 84 93 106 119
+    Y: 0 10
+  #4 20 = 10 x 2 r1=0.6543 r2=1.5385 classes mod b 3 (largest 7) gcd(X-x0)=1
+    fibres 1 (largest 10), classes mod rad 3, classes mod p: p13:3
+    X: 20 34 86 89 102 115 128 141 154 167
+    Y: 0 11
+  #5 18 = 9 x 2 r1=0.5889 r2=1.3846 classes mod b 3 (largest 6) gcd(X-x0)=1
+    fibres 1 (largest 9), classes mod rad 3, classes mod p: p13:3
+    X: 14 27 29 40 48 53 66 79 107
+    Y: 0 2
+  #6 18 = 9 x 2 r1=0.5889 r2=1.3846 classes mod b 3 (largest 4) gcd(X-x0)=1
+    fibres 1 (largest 9), classes mod rad 3, classes mod p: p13:3
+    X: 43 62 64 82 114 121 155 160 166
+    Y: 0 4
+b=14 s=1 e=1 B=14 U=196 nodes=6408
+  best by number of classes mod b (k=1..4, last = >=4): k1:30(0.889) k2:22(0.652) k3:26(0.771) k4:14(0.415) | best single-class part 30 (0.889)
+  best by number of fibres of x^3 mod b: f1:30(0.889) f2:22(0.652) f3:12(0.356) f4:14(0.415) | best single-fibre part 30 (0.889)
+  best by number of classes mod rad(b)=14: r1:30(0.889) r2:22(0.652) r3:26(0.771) r4:14(0.415)
+  #1 30 = 10 x 3 r1=0.8891 r2=2.1429 classes mod b 1 (largest 10) gcd(X-x0)=14
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p7:1
+    X: 59 73 87 101 115 129 143 157 171 185
+    Y: 0 3 11
+  #2 27 = 9 x 3 r1=0.8002 r2=1.9286 classes mod b 1 (largest 9) gcd(X-x0)=14
+    fibres 1 (largest 9), classes mod rad 1, classes mod p: p2:1 p7:1
+    X: 24 38 52 66 80 94 108 122 136
+    Y: 0 3 11
+  #3 26 = 13 x 2 r1=0.7706 r2=1.8571 classes mod b 3 (largest 11) gcd(X-x0)=2
+    fibres 1 (largest 13), classes mod rad 3, classes mod p: p2:1 p7:3
+    X: 45 59 73 87 101 115 129 143 153 157 159 171 185
+    Y: 0 3
+  #4 26 = 13 x 2 r1=0.7706 r2=1.8571 classes mod b 3 (largest 10) gcd(X-x0)=2
+    fibres 1 (largest 13), classes mod rad 3, classes mod p: p2:1 p7:3
+    X: 59 73 83 87 101 103 115 129 143 157 171 181 185
+    Y: 0 11
+  #5 22 = 11 x 2 r1=0.6520 r2=1.5714 classes mod b 3 (largest 9) gcd(X-x0)=2
+    fibres 1 (largest 11), classes mod rad 3, classes mod p: p2:1 p7:3
+    X: 24 38 52 66 80 94 104 108 110 122 136
+    Y: 0 3
+  #6 22 = 11 x 2 r1=0.6520 r2=1.5714 classes mod b 2 (largest 10) gcd(X-x0)=2
+    fibres 1 (largest 11), classes mod rad 2, classes mod p: p2:1 p7:2
+    X: 24 34 38 52 66 80 94 108 122 136 150
+    Y: 0 11
+b=15 s=1 e=1 B=15 U=225 nodes=7274
+  best by number of classes mod b (k=1..4, last = >=4): k1:15(0.405) k2:12(0.324) k3:10(0.270) k4:12(0.324) | best single-class part 15 (0.405)
+  best by number of fibres of x^3 mod b: f1:15(0.405) f2:12(0.324) f3:10(0.270) f4:12(0.324) | best single-fibre part 15 (0.405)
+  best by number of classes mod rad(b)=15: r1:15(0.405) r2:12(0.324) r3:10(0.270) r4:12(0.324)
+  #1 15 = 5 x 3 r1=0.4055 r2=1.0000 classes mod b 1 (largest 5) gcd(X-x0)=45
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p3:1 p5:1
+    X: 15 60 105 150 195
+    Y: 0 5 10
+  #2 15 = 5 x 3 r1=0.4055 r2=1.0000 classes mod b 1 (largest 5) gcd(X-x0)=45
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p3:1 p5:1
+    X: 30 75 120 165 210
+    Y: 0 5 10
+  #3 15 = 5 x 3 r1=0.4055 r2=1.0000 classes mod b 1 (largest 5) gcd(X-x0)=45
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p3:1 p5:1
+    X: 15 60 105 150 195
+    Y: 0 5 10
+  #4 15 = 5 x 3 r1=0.4055 r2=1.0000 classes mod b 1 (largest 5) gcd(X-x0)=45
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p3:1 p5:1
+    X: 30 75 120 165 210
+    Y: 0 5 10
+  #5 15 = 5 x 3 r1=0.4055 r2=1.0000 classes mod b 1 (largest 5) gcd(X-x0)=45
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p3:1 p5:1
+    X: 16 61 106 151 196
+    Y: 0 5 10
+  #6 15 = 5 x 3 r1=0.4055 r2=1.0000 classes mod b 1 (largest 5) gcd(X-x0)=45
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p3:1 p5:1
+    X: 31 76 121 166 211
+    Y: 0 5 10
+b=16 s=1 e=1 B=16 U=256 nodes=10328
+  best by number of classes mod b (k=1..4, last = >=4): k1:12(0.298) k2:16(0.397) k3:24(0.595) k4:18(0.446) | best single-class part 12 (0.298)
+  best by number of fibres of x^3 mod b: f1:24(0.595) f2:16(0.397) f3:12(0.298) f4:14(0.347) | best single-fibre part 24 (0.595)
+  best by number of classes mod rad(b)=2: r1:24(0.595) r2:16(0.397) r3:0(0.000) r4:0(0.000)
+  #1 24 = 12 x 2 r1=0.5953 r2=1.5000 classes mod b 3 (largest 6) gcd(X-x0)=4
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p2:1
+    X: 88 104 120 136 152 168 172 180 204 212 236 244
+    Y: 0 1
+  #2 22 = 11 x 2 r1=0.5457 r2=1.3750 classes mod b 3 (largest 5) gcd(X-x0)=4
+    fibres 1 (largest 11), classes mod rad 1, classes mod p: p2:1
+    X: 30 50 54 98 126 146 150 194 222 242 246
+    Y: 0 11
+  #3 20 = 10 x 2 r1=0.4961 r2=1.2500 classes mod b 3 (largest 4) gcd(X-x0)=4
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1
+    X: 54 78 102 126 150 174 194 198 222 242
+    Y: 0 10
+  #4 18 = 9 x 2 r1=0.4465 r2=1.1250 classes mod b 4 (largest 3) gcd(X-x0)=4
+    fibres 1 (largest 9), classes mod rad 1, classes mod p: p2:1
+    X: 38 42 94 118 162 174 198 202 254
+    Y: 0 9
+  #5 18 = 9 x 2 r1=0.4465 r2=1.1250 classes mod b 3 (largest 3) gcd(X-x0)=4
+    fibres 1 (largest 9), classes mod rad 1, classes mod p: p2:1
+    X: 38 62 86 110 130 134 158 178 226
+    Y: 0 10
+  #6 18 = 6 x 3 r1=0.4465 r2=1.1250 classes mod b 3 (largest 2) gcd(X-x0)=4
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p2:1
+    X: 54 126 150 194 222 242
+    Y: 0 10 11
+b=17 s=1 e=1 B=17 U=289 nodes=12436
+  best by number of classes mod b (k=1..4, last = >=4): k1:15(0.343) k2:12(0.275) k3:14(0.320) k4:14(0.320) | best single-class part 15 (0.343)
+  best by number of fibres of x^3 mod b: f1:15(0.343) f2:12(0.275) f3:14(0.320) f4:14(0.320) | best single-fibre part 15 (0.343)
+  best by number of classes mod rad(b)=17: r1:15(0.343) r2:12(0.275) r3:14(0.320) r4:14(0.320)
+  #1 15 = 5 x 3 r1=0.3432 r2=0.8824 classes mod b 1 (largest 5) gcd(X-x0)=51
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p17:1
+    X: 34 85 136 187 238
+    Y: 0 8 15
+  #2 15 = 5 x 3 r1=0.3432 r2=0.8824 classes mod b 1 (largest 5) gcd(X-x0)=51
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p17:1
+    X: 34 85 136 187 238
+    Y: 0 8 15
+  #3 15 = 5 x 3 r1=0.3432 r2=0.8824 classes mod b 1 (largest 5) gcd(X-x0)=51
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p17:1
+    X: 56 107 158 209 260
+    Y: 0 11 12
+  #4 15 = 5 x 3 r1=0.3432 r2=0.8824 classes mod b 1 (largest 5) gcd(X-x0)=51
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p17:1
+    X: 56 107 158 209 260
+    Y: 0 11 12
+  #5 15 = 5 x 3 r1=0.3432 r2=0.8824 classes mod b 1 (largest 5) gcd(X-x0)=51
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p17:1
+    X: 28 79 130 181 232
+    Y: 0 5 6
+  #6 15 = 5 x 3 r1=0.3432 r2=0.8824 classes mod b 1 (largest 5) gcd(X-x0)=51
+    fibres 1 (largest 5), classes mod rad 1, classes mod p: p17:1
+    X: 50 101 152 203 254
+    Y: 0 2 9
+b=18 s=1 e=1 B=18 U=324 nodes=18896
+  best by number of classes mod b (k=1..4, last = >=4): k1:18(0.382) k2:24(0.509) k3:26(0.551) k4:20(0.424) | best single-class part 18 (0.382)
+  best by number of fibres of x^3 mod b: f1:26(0.551) f2:24(0.509) f3:12(0.254) f4:20(0.424) | best single-fibre part 26 (0.551)
+  best by number of classes mod rad(b)=6: r1:26(0.551) r2:24(0.509) r3:12(0.254) r4:20(0.424)
+  #1 26 = 13 x 2 r1=0.5512 r2=1.4444 classes mod b 3 (largest 5) gcd(X-x0)=24
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 18 42 66 90 114 138 162 186 210 234 258 282 306
+    Y: 0 9
+  #2 26 = 13 x 2 r1=0.5512 r2=1.4444 classes mod b 3 (largest 5) gcd(X-x0)=24
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 24 48 72 96 120 144 168 192 216 240 264 288 312
+    Y: 0 9
+  #3 26 = 13 x 2 r1=0.5512 r2=1.4444 classes mod b 3 (largest 5) gcd(X-x0)=24
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 30 54 78 102 126 150 174 198 222 246 270 294 318
+    Y: 0 9
+  #4 26 = 13 x 2 r1=0.5512 r2=1.4444 classes mod b 3 (largest 5) gcd(X-x0)=24
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 19 43 67 91 115 139 163 187 211 235 259 283 307
+    Y: 0 9
+  #5 26 = 13 x 2 r1=0.5512 r2=1.4444 classes mod b 3 (largest 5) gcd(X-x0)=24
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 25 49 73 97 121 145 169 193 217 241 265 289 313
+    Y: 0 9
+  #6 26 = 13 x 2 r1=0.5512 r2=1.4444 classes mod b 3 (largest 5) gcd(X-x0)=24
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 31 55 79 103 127 151 175 199 223 247 271 295 319
+    Y: 0 9
+b=19 s=1 e=1 B=19 U=361 nodes=23312
+  best by number of classes mod b (k=1..4, last = >=4): k1:27(0.533) k2:36(0.710) k3:40(0.789) k4:16(0.316) | best single-class part 36 (0.710)
+  best by number of fibres of x^3 mod b: f1:40(0.789) f2:20(0.394) f3:18(0.355) f4:16(0.316) | best single-fibre part 40 (0.789)
+  best by number of classes mod rad(b)=19: r1:27(0.533) r2:36(0.710) r3:40(0.789) r4:16(0.316)
+  #1 40 = 20 x 2 r1=0.7890 r2=2.1053 classes mod b 3 (largest 18) gcd(X-x0)=1
+    fibres 1 (largest 20), classes mod rad 3, classes mod p: p19:3
+    X: 29 48 67 86 105 124 143 162 181 200 219 222 238 243 257 276 295 314 333 352
+    Y: 0 5
+  #2 36 = 18 x 2 r1=0.7101 r2=1.8947 classes mod b 2 (largest 17) gcd(X-x0)=1
+    fibres 1 (largest 18), classes mod rad 2, classes mod p: p19:2
+    X: 27 46 65 84 103 122 141 160 179 189 198 217 236 255 274 293 312 331
+    Y: 0 14
+  #3 27 = 9 x 3 r1=0.5325 r2=1.4211 classes mod b 1 (largest 9) gcd(X-x0)=38
+    fibres 1 (largest 9), classes mod rad 1, classes mod p: p19:1
+    X: 47 85 123 161 199 237 275 313 351
+    Y: 0 4 15
+  #4 27 = 9 x 3 r1=0.5325 r2=1.4211 classes mod b 1 (largest 9) gcd(X-x0)=38
+    fibres 1 (largest 9), classes mod rad 1, classes mod p: p19:1
+    X: 47 85 123 161 199 237 275 313 351
+    Y: 0 4 15
+  #5 26 = 13 x 2 r1=0.5128 r2=1.3684 classes mod b 3 (largest 9) gcd(X-x0)=1
+    fibres 1 (largest 13), classes mod rad 3, classes mod p: p19:3
+    X: 42 47 85 123 161 196 199 237 251 275 313 329 351
+    Y: 0 15
+  #6 24 = 12 x 2 r1=0.4734 r2=1.2632 classes mod b 3 (largest 9) gcd(X-x0)=1
+    fibres 1 (largest 12), classes mod rad 3, classes mod p: p19:3
+    X: 23 47 85 123 161 199 232 234 237 275 313 351
+    Y: 0 4
+b=20 s=1 e=1 B=20 U=400 nodes=24070
+  best by number of classes mod b (k=1..4, last = >=4): k1:15(0.276) k2:16(0.295) k3:10(0.184) k4:12(0.221) | best single-class part 15 (0.276)
+  best by number of fibres of x^3 mod b: f1:15(0.276) f2:16(0.295) f3:10(0.184) f4:12(0.221) | best single-fibre part 15 (0.276)
+  best by number of classes mod rad(b)=10: r1:15(0.276) r2:16(0.295) r3:10(0.184) r4:12(0.221)
+  #1 16 = 2 x 8 r1=0.2947 r2=0.8000 classes mod b 2 (largest 1) gcd(X-x0)=7
+    fibres 2 (largest 1), classes mod rad 2, classes mod p: p2:2 p5:2
+    X: 82 89
+    Y: 1 2 3 4 5 6 7 8
+  #2 16 = 2 x 8 r1=0.2947 r2=0.8000 classes mod b 2 (largest 1) gcd(X-x0)=7
+    fibres 2 (largest 1), classes mod rad 2, classes mod p: p2:2 p5:2
+    X: 82 89
+    Y: 1 2 3 4 5 6 7 8
+  #3 16 = 2 x 8 r1=0.2947 r2=0.8000 classes mod b 2 (largest 1) gcd(X-x0)=7
+    fibres 2 (largest 1), classes mod rad 2, classes mod p: p2:2 p5:2
+    X: 82 89
+    Y: 1 2 3 4 5 6 7 8
+  #4 16 = 2 x 8 r1=0.2947 r2=0.8000 classes mod b 2 (largest 1) gcd(X-x0)=7
+    fibres 2 (largest 1), classes mod rad 2, classes mod p: p2:2 p5:2
+    X: 82 89
+    Y: 1 2 3 4 5 6 7 8
+  #5 16 = 2 x 8 r1=0.2947 r2=0.8000 classes mod b 2 (largest 1) gcd(X-x0)=7
+    fibres 2 (largest 1), classes mod rad 2, classes mod p: p2:2 p5:2
+    X: 82 89
+    Y: 1 2 3 4 5 6 7 8
+  #6 16 = 2 x 8 r1=0.2947 r2=0.8000 classes mod b 2 (largest 1) gcd(X-x0)=7
+    fibres 2 (largest 1), classes mod rad 2, classes mod p: p2:2 p5:2
+    X: 82 89
+    Y: 1 2 3 4 5 6 7 8
+b=21 s=1 e=1 B=21 U=441 nodes=35381
+  best by number of classes mod b (k=1..4, last = >=4): k1:21(0.362) k2:28(0.483) k3:20(0.345) k4:16(0.276) | best single-class part 21 (0.362)
+  best by number of fibres of x^3 mod b: f1:28(0.483) f2:28(0.483) f3:12(0.207) f4:16(0.276) | best single-fibre part 28 (0.483)
+  best by number of classes mod rad(b)=21: r1:21(0.362) r2:28(0.483) r3:20(0.345) r4:16(0.276)
+  #1 28 = 14 x 2 r1=0.4833 r2=1.3333 classes mod b 2 (largest 7) gcd(X-x0)=9
+    fibres 1 (largest 14), classes mod rad 2, classes mod p: p3:1 p7:2
+    X: 27 45 90 108 153 171 216 234 279 297 342 360 405 423
+    Y: 0 7
+  #2 28 = 14 x 2 r1=0.4833 r2=1.3333 classes mod b 2 (largest 7) gcd(X-x0)=9
+    fibres 1 (largest 14), classes mod rad 2, classes mod p: p3:1 p7:2
+    X: 27 54 90 117 153 180 216 243 279 306 342 369 405 432
+    Y: 0 14
+  #3 28 = 14 x 2 r1=0.4833 r2=1.3333 classes mod b 2 (largest 7) gcd(X-x0)=9
+    fibres 1 (largest 14), classes mod rad 2, classes mod p: p3:1 p7:2
+    X: 41 59 104 122 167 185 230 248 293 311 356 374 419 437
+    Y: 0 7
+  #4 28 = 14 x 2 r1=0.4833 r2=1.3333 classes mod b 2 (largest 7) gcd(X-x0)=9
+    fibres 1 (largest 14), classes mod rad 2, classes mod p: p3:1 p7:2
+    X: 26 62 89 125 152 188 215 251 278 314 341 377 404 440
+    Y: 0 14
+  #5 28 = 14 x 2 r1=0.4833 r2=1.3333 classes mod b 2 (largest 7) gcd(X-x0)=9
+    fibres 1 (largest 14), classes mod rad 2, classes mod p: p3:1 p7:2
+    X: 34 52 97 115 160 178 223 241 286 304 349 367 412 430
+    Y: 0 7
+  #6 28 = 14 x 2 r1=0.4833 r2=1.3333 classes mod b 2 (largest 7) gcd(X-x0)=9
+    fibres 1 (largest 14), classes mod rad 2, classes mod p: p3:1 p7:2
+    X: 34 61 97 124 160 187 223 250 286 313 349 376 412 439
+    Y: 0 14
+b=22 s=1 e=1 B=22 U=484 nodes=35457
+  best by number of classes mod b (k=1..4, last = >=4): k1:22(0.357) k2:16(0.260) k3:16(0.260) k4:18(0.292) | best single-class part 22 (0.357)
+  best by number of fibres of x^3 mod b: f1:22(0.357) f2:16(0.260) f3:16(0.260) f4:18(0.292) | best single-fibre part 22 (0.357)
+  best by number of classes mod rad(b)=22: r1:22(0.357) r2:16(0.260) r3:16(0.260) r4:18(0.292)
+  #1 22 = 11 x 2 r1=0.3569 r2=1.0000 classes mod b 1 (largest 11) gcd(X-x0)=44
+    fibres 1 (largest 11), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 43 87 131 175 219 263 307 351 395 439 483
+    Y: 0 13
+  #2 20 = 10 x 2 r1=0.3244 r2=0.9091 classes mod b 1 (largest 10) gcd(X-x0)=44
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 22 66 110 154 198 242 286 330 374 418
+    Y: 0 9
+  #3 20 = 10 x 2 r1=0.3244 r2=0.9091 classes mod b 1 (largest 10) gcd(X-x0)=44
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 44 88 132 176 220 264 308 352 396 440
+    Y: 0 9
+  #4 20 = 10 x 2 r1=0.3244 r2=0.9091 classes mod b 1 (largest 10) gcd(X-x0)=44
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 54 98 142 186 230 274 318 362 406 450
+    Y: 0 13
+  #5 20 = 10 x 2 r1=0.3244 r2=0.9091 classes mod b 1 (largest 10) gcd(X-x0)=44
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 76 120 164 208 252 296 340 384 428 472
+    Y: 0 13
+  #6 20 = 10 x 2 r1=0.3244 r2=0.9091 classes mod b 1 (largest 10) gcd(X-x0)=44
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 33 77 121 165 209 253 297 341 385 429
+    Y: 0 9
+b=23 s=1 e=1 B=23 U=529 nodes=43258
+  best by number of classes mod b (k=1..4, last = >=4): k1:36(0.550) k2:14(0.214) k3:12(0.183) k4:14(0.214) | best single-class part 36 (0.550)
+  best by number of fibres of x^3 mod b: f1:36(0.550) f2:14(0.214) f3:12(0.183) f4:14(0.214) | best single-fibre part 36 (0.550)
+  best by number of classes mod rad(b)=23: r1:36(0.550) r2:14(0.214) r3:12(0.183) r4:14(0.214)
+  #1 36 = 18 x 2 r1=0.5504 r2=1.5652 classes mod b 1 (largest 18) gcd(X-x0)=23
+    fibres 1 (largest 18), classes mod rad 1, classes mod p: p23:1
+    X: 133 156 179 202 225 248 271 294 317 340 363 386 409 432 455 478 501 524
+    Y: 0 13
+  #2 34 = 17 x 2 r1=0.5198 r2=1.4783 classes mod b 1 (largest 17) gcd(X-x0)=23
+    fibres 1 (largest 17), classes mod rad 1, classes mod p: p23:1
+    X: 27 50 73 96 119 142 165 188 211 234 257 280 303 326 349 372 395
+    Y: 0 10
+  #3 22 = 11 x 2 r1=0.3363 r2=0.9565 classes mod b 1 (largest 11) gcd(X-x0)=46
+    fibres 1 (largest 11), classes mod rad 1, classes mod p: p23:1
+    X: 23 69 115 161 207 253 299 345 391 437 483
+    Y: 0 21
+  #4 22 = 11 x 2 r1=0.3363 r2=0.9565 classes mod b 1 (largest 11) gcd(X-x0)=23
+    fibres 1 (largest 11), classes mod rad 1, classes mod p: p23:1
+    X: 254 277 300 323 346 369 392 415 438 461 484
+    Y: 0 19
+  #5 22 = 11 x 2 r1=0.3363 r2=0.9565 classes mod b 1 (largest 11) gcd(X-x0)=23
+    fibres 1 (largest 11), classes mod rad 1, classes mod p: p23:1
+    X: 44 67 90 113 136 159 182 205 228 251 274
+    Y: 0 4
+  #6 22 = 11 x 2 r1=0.3363 r2=0.9565 classes mod b 1 (largest 11) gcd(X-x0)=23
+    fibres 1 (largest 11), classes mod rad 1, classes mod p: p23:1
+    X: 297 320 343 366 389 412 435 458 481 504 527
+    Y: 0 4
+b=24 s=1 e=1 B=24 U=576 nodes=62504
+  best by number of classes mod b (k=1..4, last = >=4): k1:24(0.347) k2:18(0.260) k3:32(0.462) k4:62(0.896) | best single-class part 24 (0.347)
+  best by number of fibres of x^3 mod b: f1:62(0.896) f2:18(0.260) f3:14(0.202) f4:16(0.231) | best single-fibre part 62 (0.896)
+  best by number of classes mod rad(b)=6: r1:62(0.896) r2:18(0.260) r3:14(0.202) r4:16(0.231)
+  #1 62 = 31 x 2 r1=0.8956 r2=2.5833 classes mod b 4 (largest 8) gcd(X-x0)=18
+    fibres 1 (largest 31), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 24 42 60 78 96 114 132 150 168 186 204 222 240 258 276 294 312 330 348 366 384 402 420 438 ...
+    Y: 0 16
+  #2 62 = 31 x 2 r1=0.8956 r2=2.5833 classes mod b 4 (largest 8) gcd(X-x0)=18
+    fibres 1 (largest 31), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 30 48 66 84 102 120 138 156 174 192 210 228 246 264 282 300 318 336 354 372 390 408 426 444 ...
+    Y: 0 16
+  #3 62 = 31 x 2 r1=0.8956 r2=2.5833 classes mod b 4 (largest 8) gcd(X-x0)=18
+    fibres 1 (largest 31), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 26 44 62 80 98 116 134 152 170 188 206 224 242 260 278 296 314 332 350 368 386 404 422 440 ...
+    Y: 0 16
+  #4 62 = 31 x 2 r1=0.8956 r2=2.5833 classes mod b 4 (largest 8) gcd(X-x0)=18
+    fibres 1 (largest 31), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 32 50 68 86 104 122 140 158 176 194 212 230 248 266 284 302 320 338 356 374 392 410 428 446 ...
+    Y: 0 16
+  #5 62 = 31 x 2 r1=0.8956 r2=2.5833 classes mod b 4 (largest 8) gcd(X-x0)=18
+    fibres 1 (largest 31), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 28 46 64 82 100 118 136 154 172 190 208 226 244 262 280 298 316 334 352 370 388 406 424 442 ...
+    Y: 0 16
+  #6 62 = 31 x 2 r1=0.8956 r2=2.5833 classes mod b 4 (largest 8) gcd(X-x0)=18
+    fibres 1 (largest 31), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 34 52 70 88 106 124 142 160 178 196 214 232 250 268 286 304 322 340 358 376 394 412 430 448 ...
+    Y: 0 16
+b=25 s=1 e=1 B=25 U=625 nodes=63256
+  best by number of classes mod b (k=1..4, last = >=4): k1:26(0.356) k2:18(0.246) k3:22(0.301) k4:26(0.356) | best single-class part 26 (0.356)
+  best by number of fibres of x^3 mod b: f1:26(0.356) f2:18(0.246) f3:20(0.274) f4:16(0.219) | best single-fibre part 26 (0.356)
+  best by number of classes mod rad(b)=5: r1:26(0.356) r2:18(0.246) r3:20(0.274) r4:16(0.219)
+  #1 26 = 13 x 2 r1=0.3557 r2=1.0400 classes mod b 5 (largest 8) gcd(X-x0)=5
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p5:1
+    X: 45 85 160 235 300 310 385 420 440 460 530 535 610
+    Y: 0 19
+  #2 26 = 13 x 2 r1=0.3557 r2=1.0400 classes mod b 5 (largest 8) gcd(X-x0)=5
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p5:1
+    X: 50 60 135 170 190 210 280 285 360 435 510 565 585
+    Y: 0 19
+  #3 26 = 13 x 2 r1=0.3557 r2=1.0400 classes mod b 1 (largest 13) gcd(X-x0)=25
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p5:1
+    X: 27 52 77 102 127 152 177 202 227 252 277 302 327
+    Y: 0 4
+  #4 26 = 13 x 2 r1=0.3557 r2=1.0400 classes mod b 1 (largest 13) gcd(X-x0)=25
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p5:1
+    X: 297 322 347 372 397 422 447 472 497 522 547 572 597
+    Y: 0 21
+  #5 24 = 12 x 2 r1=0.3283 r2=0.9600 classes mod b 1 (largest 12) gcd(X-x0)=50
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p5:1
+    X: 26 76 126 176 226 276 326 376 426 476 526 576
+    Y: 0 2
+  #6 24 = 12 x 2 r1=0.3283 r2=0.9600 classes mod b 1 (largest 12) gcd(X-x0)=50
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p5:1
+    X: 28 78 128 178 228 278 328 378 428 478 528 578
+    Y: 0 11
+b=26 s=1 e=1 B=26 U=676 nodes=82461
+  best by number of classes mod b (k=1..4, last = >=4): k1:42(0.545) k2:38(0.493) k3:40(0.519) k4:24(0.312) | best single-class part 42 (0.545)
+  best by number of fibres of x^3 mod b: f1:42(0.545) f2:16(0.208) f3:24(0.312) f4:22(0.286) | best single-fibre part 42 (0.545)
+  best by number of classes mod rad(b)=26: r1:42(0.545) r2:38(0.493) r3:40(0.519) r4:24(0.312)
+  #1 42 = 21 x 2 r1=0.5453 r2=1.6154 classes mod b 1 (largest 21) gcd(X-x0)=26
+    fibres 1 (largest 21), classes mod rad 1, classes mod p: p2:1 p13:1
+    X: 130 156 182 208 234 260 286 312 338 364 390 416 442 468 494 520 546 572 598 624 650
+    Y: 0 15
+  #2 40 = 20 x 2 r1=0.5193 r2=1.5385 classes mod b 3 (largest 7) gcd(X-x0)=2
+    fibres 1 (largest 20), classes mod rad 3, classes mod p: p2:1 p13:3
+    X: 33 47 63 137 151 167 241 255 271 345 359 375 449 463 479 553 567 583 657 671
+    Y: 0 13
+  #3 40 = 20 x 2 r1=0.5193 r2=1.5385 classes mod b 3 (largest 7) gcd(X-x0)=2
+    fibres 1 (largest 20), classes mod rad 3, classes mod p: p2:1 p13:3
+    X: 34 50 124 138 154 228 242 258 332 346 362 436 450 466 540 554 570 644 658 674
+    Y: 0 13
+  #4 40 = 20 x 2 r1=0.5193 r2=1.5385 classes mod b 1 (largest 20) gcd(X-x0)=26
+    fibres 1 (largest 20), classes mod rad 1, classes mod p: p2:1 p13:1
+    X: 51 77 103 129 155 181 207 233 259 285 311 337 363 389 415 441 467 493 519 545
+    Y: 0 11
+  #5 38 = 19 x 2 r1=0.4933 r2=1.4615 classes mod b 2 (largest 18) gcd(X-x0)=2
+    fibres 1 (largest 19), classes mod rad 2, classes mod p: p2:1 p13:2
+    X: 56 220 246 272 298 324 350 376 402 428 454 480 506 532 558 584 610 636 662
+    Y: 0 11
+  #6 36 = 18 x 2 r1=0.4674 r2=1.3846 classes mod b 3 (largest 6) gcd(X-x0)=2
+    fibres 1 (largest 18), classes mod rad 3, classes mod p: p2:1 p13:3
+    X: 85 99 115 189 203 219 293 307 323 397 411 427 501 515 531 605 619 635
+    Y: 0 13
+b=27 s=1 e=1 B=27 U=729 nodes=98174
+  best by number of classes mod b (k=1..4, last = >=4): k1:27(0.333) k2:39(0.481) k3:30(0.370) k4:48(0.593) | best single-class part 27 (0.333)
+  best by number of fibres of x^3 mod b: f1:48(0.593) f2:36(0.444) f3:18(0.222) f4:18(0.222) | best single-fibre part 48 (0.593)
+  best by number of classes mod rad(b)=3: r1:48(0.593) r2:36(0.444) r3:14(0.173) r4:0(0.000)
+  #1 48 = 24 x 2 r1=0.5926 r2=1.7778 classes mod b 4 (largest 9) gcd(X-x0)=3
+    fibres 1 (largest 24), classes mod rad 1, classes mod p: p3:1
+    X: 267 300 348 381 429 462 495 504 522 531 549 558 576 585 603 612 630 639 657 666 684 693 711 720
+    Y: 0 1
+  #2 46 = 23 x 2 r1=0.5679 r2=1.7037 classes mod b 4 (largest 9) gcd(X-x0)=3
+    fibres 1 (largest 23), classes mod rad 1, classes mod p: p3:1
+    X: 57 105 138 186 219 252 261 279 288 306 315 333 342 360 369 387 396 414 423 441 450 468 477
+    Y: 0 1
+  #3 46 = 23 x 2 r1=0.5679 r2=1.7037 classes mod b 4 (largest 9) gcd(X-x0)=3
+    fibres 1 (largest 23), classes mod rad 1, classes mod p: p3:1
+    X: 54 72 108 126 162 180 216 234 270 288 324 342 378 396 399 429 432 450 486 504 561 591 723
+    Y: 0 11
+  #4 44 = 22 x 2 r1=0.5432 r2=1.6296 classes mod b 4 (largest 8) gcd(X-x0)=3
+    fibres 1 (largest 22), classes mod rad 1, classes mod p: p3:1
+    X: 36 45 63 72 90 99 117 126 144 153 171 180 198 207 225 234 525 528 606 609 687 690
+    Y: 0 1
+  #5 40 = 20 x 2 r1=0.4938 r2=1.4815 classes mod b 6 (largest 8) gcd(X-x0)=3
+    fibres 1 (largest 20), classes mod rad 1, classes mod p: p3:1
+    X: 165 177 297 315 351 369 405 423 459 477 513 531 567 585 621 639 642 672 675 693
+    Y: 0 11
+  #6 39 = 13 x 3 r1=0.4815 r2=1.4444 classes mod b 2 (largest 7) gcd(X-x0)=36
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p3:1
+    X: 76 112 184 220 292 328 400 436 508 544 616 652 724
+    Y: 0 13 14
+b=28 s=1 e=1 B=28 U=784 nodes=115409
+  best by number of classes mod b (k=1..4, last = >=4): k1:28(0.329) k2:39(0.459) k3:42(0.494) k4:40(0.470) | best single-class part 28 (0.329)
+  best by number of fibres of x^3 mod b: f1:42(0.494) f2:28(0.329) f3:30(0.353) f4:40(0.470) | best single-fibre part 42 (0.494)
+  best by number of classes mod rad(b)=14: r1:39(0.459) r2:42(0.494) r3:36(0.423) r4:40(0.470)
+  #1 42 = 14 x 3 r1=0.4940 r2=1.5000 classes mod b 3 (largest 7) gcd(X-x0)=2
+    fibres 1 (largest 14), classes mod rad 2, classes mod p: p2:1 p7:2
+    X: 216 556 570 584 598 612 626 640 654 668 682 696 710 724
+    Y: 0 6 22
+  #2 42 = 14 x 3 r1=0.4940 r2=1.5000 classes mod b 3 (largest 7) gcd(X-x0)=2
+    fibres 1 (largest 14), classes mod rad 2, classes mod p: p2:1 p7:2
+    X: 216 556 570 584 598 612 626 640 654 668 682 696 710 724
+    Y: 0 6 22
+  #3 40 = 20 x 2 r1=0.4705 r2=1.4286 classes mod b 6 (largest 5) gcd(X-x0)=1
+    fibres 4 (largest 8), classes mod rad 4, classes mod p: p2:2 p7:3
+    X: 38 52 66 80 94 108 122 136 363 420 647 661 675 689 703 717 731 745 759 773
+    Y: 6 22
+  #4 39 = 13 x 3 r1=0.4587 r2=1.3929 classes mod b 2 (largest 7) gcd(X-x0)=14
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p2:1 p7:1
+    X: 360 374 388 402 416 430 444 458 472 486 500 514 528
+    Y: 0 6 22
+  #5 39 = 13 x 3 r1=0.4587 r2=1.3929 classes mod b 2 (largest 7) gcd(X-x0)=14
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p2:1 p7:1
+    X: 164 178 192 206 220 234 248 262 276 290 304 318 332
+    Y: 0 6 22
+  #6 36 = 18 x 2 r1=0.4234 r2=1.2857 classes mod b 5 (largest 7) gcd(X-x0)=2
+    fibres 1 (largest 18), classes mod rad 3, classes mod p: p2:1 p7:3
+    X: 54 216 314 542 556 570 584 598 612 626 640 654 668 682 696 698 710 724
+    Y: 0 6
+b=30 s=1 e=1 B=30 U=900 nodes=133699
+  best by number of classes mod b (k=1..4, last = >=4): k1:30(0.322) k2:20(0.215) k3:18(0.193) k4:20(0.215) | best single-class part 30 (0.322)
+  best by number of fibres of x^3 mod b: f1:30(0.322) f2:20(0.215) f3:18(0.193) f4:20(0.215) | best single-fibre part 30 (0.322)
+  best by number of classes mod rad(b)=30: r1:30(0.322) r2:20(0.215) r3:18(0.193) r4:20(0.215)
+  #1 30 = 10 x 3 r1=0.3218 r2=1.0000 classes mod b 1 (largest 10) gcd(X-x0)=90
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1 p5:1
+    X: 30 120 210 300 390 480 570 660 750 840
+    Y: 0 10 20
+  #2 30 = 10 x 3 r1=0.3218 r2=1.0000 classes mod b 1 (largest 10) gcd(X-x0)=90
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1 p5:1
+    X: 60 150 240 330 420 510 600 690 780 870
+    Y: 0 10 20
+  #3 30 = 10 x 3 r1=0.3218 r2=1.0000 classes mod b 1 (largest 10) gcd(X-x0)=90
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1 p5:1
+    X: 30 120 210 300 390 480 570 660 750 840
+    Y: 0 10 20
+  #4 30 = 10 x 3 r1=0.3218 r2=1.0000 classes mod b 1 (largest 10) gcd(X-x0)=90
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1 p5:1
+    X: 60 150 240 330 420 510 600 690 780 870
+    Y: 0 10 20
+  #5 30 = 10 x 3 r1=0.3218 r2=1.0000 classes mod b 1 (largest 10) gcd(X-x0)=90
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1 p5:1
+    X: 31 121 211 301 391 481 571 661 751 841
+    Y: 0 10 20
+  #6 30 = 10 x 3 r1=0.3218 r2=1.0000 classes mod b 1 (largest 10) gcd(X-x0)=90
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1 p5:1
+    X: 61 151 241 331 421 511 601 691 781 871
+    Y: 0 10 20
+b=36 s=1 e=1 B=36 U=1296 nodes=336666
+  best by number of classes mod b (k=1..4, last = >=4): k1:36(0.303) k2:48(0.404) k3:54(0.454) k4:48(0.404) | best single-class part 36 (0.303)
+  best by number of fibres of x^3 mod b: f1:54(0.454) f2:28(0.236) f3:24(0.202) f4:24(0.202) | best single-fibre part 54 (0.454)
+  best by number of classes mod rad(b)=6: r1:54(0.454) r2:28(0.236) r3:16(0.135) r4:24(0.202)
+  #1 54 = 27 x 2 r1=0.4543 r2=1.5000 classes mod b 3 (largest 9) gcd(X-x0)=48
+    fibres 1 (largest 27), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 36 84 132 180 228 276 324 372 420 468 516 564 612 660 708 756 804 852 900 948 996 1044 1092 1140 ...
+    Y: 0 18
+  #2 54 = 27 x 2 r1=0.4543 r2=1.5000 classes mod b 3 (largest 9) gcd(X-x0)=48
+    fibres 1 (largest 27), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 42 90 138 186 234 282 330 378 426 474 522 570 618 666 714 762 810 858 906 954 1002 1050 1098 1146 ...
+    Y: 0 18
+  #3 54 = 27 x 2 r1=0.4543 r2=1.5000 classes mod b 3 (largest 9) gcd(X-x0)=48
+    fibres 1 (largest 27), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 37 85 133 181 229 277 325 373 421 469 517 565 613 661 709 757 805 853 901 949 997 1045 1093 1141 ...
+    Y: 0 18
+  #4 54 = 27 x 2 r1=0.4543 r2=1.5000 classes mod b 3 (largest 9) gcd(X-x0)=48
+    fibres 1 (largest 27), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 38 86 134 182 230 278 326 374 422 470 518 566 614 662 710 758 806 854 902 950 998 1046 1094 1142 ...
+    Y: 0 18
+  #5 54 = 27 x 2 r1=0.4543 r2=1.5000 classes mod b 3 (largest 9) gcd(X-x0)=48
+    fibres 1 (largest 27), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 44 92 140 188 236 284 332 380 428 476 524 572 620 668 716 764 812 860 908 956 1004 1052 1100 1148 ...
+    Y: 0 18
+  #6 54 = 27 x 2 r1=0.4543 r2=1.5000 classes mod b 3 (largest 9) gcd(X-x0)=48
+    fibres 1 (largest 27), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 39 87 135 183 231 279 327 375 423 471 519 567 615 663 711 759 807 855 903 951 999 1047 1095 1143 ...
+    Y: 0 18
+b=40 s=1 e=1 B=40 U=1600 nodes=442953
+  best by number of classes mod b (k=1..4, last = >=4): k1:30(0.219) k2:40(0.292) k3:40(0.292) k4:22(0.161) | best single-class part 30 (0.219)
+  best by number of fibres of x^3 mod b: f1:40(0.292) f2:26(0.190) f3:22(0.161) f4:22(0.161) | best single-fibre part 40 (0.292)
+  best by number of classes mod rad(b)=10: r1:40(0.292) r2:26(0.190) r3:16(0.117) r4:20(0.146)
+  #1 40 = 20 x 2 r1=0.2924 r2=1.0000 classes mod b 2 (largest 10) gcd(X-x0)=60
+    fibres 1 (largest 20), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 264 324 384 444 504 564 624 684 744 804 864 924 984 1044 1104 1164 1224 1284 1344 1404
+    Y: 0 6
+  #2 40 = 20 x 2 r1=0.2924 r2=1.0000 classes mod b 2 (largest 10) gcd(X-x0)=60
+    fibres 1 (largest 20), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 316 376 436 496 556 616 676 736 796 856 916 976 1036 1096 1156 1216 1276 1336 1396 1456
+    Y: 0 26
+  #3 40 = 20 x 2 r1=0.2924 r2=1.0000 classes mod b 3 (largest 10) gcd(X-x0)=10
+    fibres 1 (largest 20), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 86 206 326 446 456 566 636 686 696 806 876 926 936 1046 1116 1166 1176 1356 1416 1596
+    Y: 0 27
+  #4 38 = 19 x 2 r1=0.2778 r2=0.9500 classes mod b 3 (largest 13) gcd(X-x0)=10
+    fibres 1 (largest 19), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 112 122 172 242 352 362 412 482 592 602 652 722 842 962 1082 1202 1322 1442 1562
+    Y: 0 37
+  #5 38 = 19 x 2 r1=0.2778 r2=0.9500 classes mod b 3 (largest 9) gcd(X-x0)=10
+    fibres 1 (largest 19), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 58 78 138 158 218 238 298 318 378 398 1248 1288 1328 1368 1408 1448 1488 1528 1568
+    Y: 0 31
+  #6 36 = 18 x 2 r1=0.2632 r2=0.9000 classes mod b 3 (largest 12) gcd(X-x0)=10
+    fibres 1 (largest 18), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 60 100 140 180 220 260 300 340 380 420 460 500 1390 1410 1470 1490 1550 1570
+    Y: 0 1
+b=3 s=2 e=1 B=9 U=27 nodes=120
+  best by number of classes mod b (k=1..4, last = >=4): k1:8(0.616) k2:4(0.308) k3:0(0.000) k4:0(0.000) | best single-class part 8 (0.616)
+  best by number of fibres of x^3 mod b: f1:8(0.616) f2:4(0.308) f3:0(0.000) f4:0(0.000) | best single-fibre part 8 (0.616)
+  best by number of classes mod rad(b)=3: r1:8(0.616) r2:4(0.308) r3:0(0.000) r4:0(0.000)
+  #1 8 = 2 x 4 r1=0.6163 r2=1.5396 classes mod b 1 (largest 2) gcd(X-x0)=12
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p3:1
+    X: 13 25
+    Y: 0 2 4 5
+  #2 8 = 2 x 4 r1=0.6163 r2=1.5396 classes mod b 1 (largest 2) gcd(X-x0)=12
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p3:1
+    X: 13 25
+    Y: 0 2 4 5
+  #3 8 = 2 x 4 r1=0.6163 r2=1.5396 classes mod b 1 (largest 2) gcd(X-x0)=12
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p3:1
+    X: 10 22
+    Y: 0 4 5 7
+  #4 8 = 2 x 4 r1=0.6163 r2=1.5396 classes mod b 1 (largest 2) gcd(X-x0)=12
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p3:1
+    X: 13 25
+    Y: 0 2 4 5
+  #5 8 = 2 x 4 r1=0.6163 r2=1.5396 classes mod b 1 (largest 2) gcd(X-x0)=12
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p3:1
+    X: 10 22
+    Y: 0 4 5 7
+  #6 8 = 2 x 4 r1=0.6163 r2=1.5396 classes mod b 1 (largest 2) gcd(X-x0)=12
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p3:1
+    X: 13 25
+    Y: 0 2 4 5
+b=4 s=2 e=1 B=16 U=64 nodes=842
+  best by number of classes mod b (k=1..4, last = >=4): k1:8(0.315) k2:12(0.472) k3:6(0.236) k4:0(0.000) | best single-class part 8 (0.315)
+  best by number of fibres of x^3 mod b: f1:12(0.472) f2:10(0.394) f3:6(0.236) f4:0(0.000) | best single-fibre part 12 (0.472)
+  best by number of classes mod rad(b)=2: r1:12(0.472) r2:10(0.394) r3:0(0.000) r4:0(0.000)
+  #1 12 = 2 x 6 r1=0.4725 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=14
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 16 30
+    Y: 0 5 9 10 11 15
+  #2 12 = 2 x 6 r1=0.4725 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=14
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 16 30
+    Y: 0 5 9 10 11 15
+  #3 12 = 2 x 6 r1=0.4725 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=14
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 16 30
+    Y: 0 5 9 10 11 15
+  #4 12 = 2 x 6 r1=0.4725 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=14
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 16 30
+    Y: 0 5 9 10 11 15
+  #5 12 = 2 x 6 r1=0.4725 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=14
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 16 30
+    Y: 0 5 9 10 11 15
+  #6 12 = 2 x 6 r1=0.4725 r2=1.5000 classes mod b 2 (largest 1) gcd(X-x0)=14
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p2:1
+    X: 16 30
+    Y: 0 5 9 10 11 15
+b=5 s=2 e=1 B=25 U=125 nodes=2984
+  best by number of classes mod b (k=1..4, last = >=4): k1:12(0.281) k2:12(0.281) k3:8(0.187) k4:0(0.000) | best single-class part 12 (0.281)
+  best by number of fibres of x^3 mod b: f1:12(0.281) f2:12(0.281) f3:8(0.187) f4:0(0.000) | best single-fibre part 12 (0.281)
+  best by number of classes mod rad(b)=5: r1:12(0.281) r2:12(0.281) r3:8(0.187) r4:0(0.000)
+  #1 12 = 2 x 6 r1=0.2807 r2=1.0733 classes mod b 1 (largest 2) gcd(X-x0)=65
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 55 120
+    Y: 0 4 8 12 17 23
+  #2 12 = 2 x 6 r1=0.2807 r2=1.0733 classes mod b 1 (largest 2) gcd(X-x0)=65
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 55 120
+    Y: 0 4 8 12 17 23
+  #3 12 = 2 x 6 r1=0.2807 r2=1.0733 classes mod b 1 (largest 2) gcd(X-x0)=65
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 55 120
+    Y: 0 4 8 12 17 23
+  #4 12 = 2 x 6 r1=0.2807 r2=1.0733 classes mod b 1 (largest 2) gcd(X-x0)=65
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 55 120
+    Y: 0 4 8 12 17 23
+  #5 12 = 2 x 6 r1=0.2807 r2=1.0733 classes mod b 1 (largest 2) gcd(X-x0)=65
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 55 120
+    Y: 0 4 8 12 17 23
+  #6 12 = 2 x 6 r1=0.2807 r2=1.0733 classes mod b 1 (largest 2) gcd(X-x0)=65
+    fibres 1 (largest 2), classes mod rad 1, classes mod p: p5:1
+    X: 55 120
+    Y: 0 4 8 12 17 23
+b=6 s=2 e=1 B=36 U=216 nodes=11402
+  best by number of classes mod b (k=1..4, last = >=4): k1:30(0.459) k2:12(0.183) k3:6(0.092) k4:8(0.122) | best single-class part 30 (0.459)
+  best by number of fibres of x^3 mod b: f1:30(0.459) f2:12(0.183) f3:6(0.092) f4:8(0.122) | best single-fibre part 30 (0.459)
+  best by number of classes mod rad(b)=6: r1:30(0.459) r2:12(0.183) r3:6(0.092) r4:8(0.122)
+  #1 30 = 10 x 3 r1=0.4586 r2=2.0412 classes mod b 1 (largest 10) gcd(X-x0)=18
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 36 54 72 90 108 126 144 162 180 198
+    Y: 0 12 24
+  #2 30 = 10 x 3 r1=0.4586 r2=2.0412 classes mod b 1 (largest 10) gcd(X-x0)=18
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 42 60 78 96 114 132 150 168 186 204
+    Y: 0 12 24
+  #3 30 = 10 x 3 r1=0.4586 r2=2.0412 classes mod b 1 (largest 10) gcd(X-x0)=18
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 48 66 84 102 120 138 156 174 192 210
+    Y: 0 12 24
+  #4 30 = 10 x 3 r1=0.4586 r2=2.0412 classes mod b 1 (largest 10) gcd(X-x0)=18
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 36 54 72 90 108 126 144 162 180 198
+    Y: 0 12 24
+  #5 30 = 10 x 3 r1=0.4586 r2=2.0412 classes mod b 1 (largest 10) gcd(X-x0)=18
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 42 60 78 96 114 132 150 168 186 204
+    Y: 0 12 24
+  #6 30 = 10 x 3 r1=0.4586 r2=2.0412 classes mod b 1 (largest 10) gcd(X-x0)=18
+    fibres 1 (largest 10), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 48 66 84 102 120 138 156 174 192 210
+    Y: 0 12 24
+b=7 s=2 e=1 B=49 U=343 nodes=32719
+  best by number of classes mod b (k=1..4, last = >=4): k1:16(0.171) k2:26(0.277) k3:30(0.320) k4:8(0.085) | best single-class part 24 (0.256)
+  best by number of fibres of x^3 mod b: f1:30(0.320) f2:24(0.256) f3:12(0.128) f4:0(0.000) | best single-fibre part 30 (0.320)
+  best by number of classes mod rad(b)=7: r1:16(0.171) r2:26(0.277) r3:30(0.320) r4:8(0.085)
+  #1 30 = 15 x 2 r1=0.3201 r2=1.6198 classes mod b 3 (largest 12) gcd(X-x0)=1
+    fibres 1 (largest 15), classes mod rad 3, classes mod p: p7:3
+    X: 58 93 107 142 156 191 205 240 249 254 267 289 303 330 338
+    Y: 0 4
+  #2 26 = 13 x 2 r1=0.2774 r2=1.4039 classes mod b 2 (largest 12) gcd(X-x0)=1
+    fibres 1 (largest 13), classes mod rad 2, classes mod p: p7:2
+    X: 65 86 114 135 163 184 200 212 233 261 282 310 331
+    Y: 0 4
+  #3 26 = 13 x 2 r1=0.2774 r2=1.4039 classes mod b 2 (largest 12) gcd(X-x0)=1
+    fibres 1 (largest 13), classes mod rad 2, classes mod p: p7:2
+    X: 71 72 79 121 128 170 177 219 226 268 275 317 324
+    Y: 0 4
+  #4 24 = 12 x 2 r1=0.2560 r2=1.2959 classes mod b 3 (largest 10) gcd(X-x0)=1
+    fibres 1 (largest 12), classes mod rad 3, classes mod p: p7:3
+    X: 53 71 88 93 102 137 151 186 200 235 249 284
+    Y: 0 45
+  #5 24 = 12 x 2 r1=0.2560 r2=1.2959 classes mod b 3 (largest 10) gcd(X-x0)=1
+    fibres 1 (largest 12), classes mod rad 3, classes mod p: p7:3
+    X: 60 81 109 130 142 148 158 179 207 228 256 277
+    Y: 0 45
+  #6 24 = 12 x 2 r1=0.2560 r2=1.2959 classes mod b 3 (largest 10) gcd(X-x0)=1
+    fibres 1 (largest 12), classes mod rad 3, classes mod p: p7:3
+    X: 67 74 116 120 123 165 172 214 221 263 270 338
+    Y: 0 45
+b=8 s=2 e=1 B=64 U=512 nodes=66135
+  best by number of classes mod b (k=1..4, last = >=4): k1:28(0.219) k2:28(0.219) k3:26(0.203) k4:20(0.156) | best single-class part 28 (0.219)
+  best by number of fibres of x^3 mod b: f1:28(0.219) f2:16(0.125) f3:12(0.094) f4:8(0.062) | best single-fibre part 28 (0.219)
+  best by number of classes mod rad(b)=2: r1:28(0.219) r2:16(0.125) r3:0(0.000) r4:0(0.000)
+  #1 28 = 14 x 2 r1=0.2187 r2=1.2374 classes mod b 1 (largest 14) gcd(X-x0)=32
+    fibres 1 (largest 14), classes mod rad 1, classes mod p: p2:1
+    X: 64 96 128 160 192 224 256 288 320 352 384 416 448 480
+    Y: 0 32
+  #2 28 = 14 x 2 r1=0.2187 r2=1.2374 classes mod b 1 (largest 14) gcd(X-x0)=32
+    fibres 1 (largest 14), classes mod rad 1, classes mod p: p2:1
+    X: 66 98 130 162 194 226 258 290 322 354 386 418 450 482
+    Y: 0 32
+  #3 28 = 14 x 2 r1=0.2187 r2=1.2374 classes mod b 1 (largest 14) gcd(X-x0)=32
+    fibres 1 (largest 14), classes mod rad 1, classes mod p: p2:1
+    X: 68 100 132 164 196 228 260 292 324 356 388 420 452 484
+    Y: 0 32
+  #4 28 = 14 x 2 r1=0.2187 r2=1.2374 classes mod b 1 (largest 14) gcd(X-x0)=32
+    fibres 1 (largest 14), classes mod rad 1, classes mod p: p2:1
+    X: 70 102 134 166 198 230 262 294 326 358 390 422 454 486
+    Y: 0 32
+  #5 28 = 14 x 2 r1=0.2187 r2=1.2374 classes mod b 1 (largest 14) gcd(X-x0)=32
+    fibres 1 (largest 14), classes mod rad 1, classes mod p: p2:1
+    X: 72 104 136 168 200 232 264 296 328 360 392 424 456 488
+    Y: 0 32
+  #6 28 = 14 x 2 r1=0.2187 r2=1.2374 classes mod b 1 (largest 14) gcd(X-x0)=32
+    fibres 1 (largest 14), classes mod rad 1, classes mod p: p2:1
+    X: 74 106 138 170 202 234 266 298 330 362 394 426 458 490
+    Y: 0 32
+b=9 s=2 e=1 B=81 U=729 nodes=147459
+  best by number of classes mod b (k=1..4, last = >=4): k1:72(0.427) k2:26(0.154) k3:24(0.142) k4:8(0.047) | best single-class part 72 (0.427)
+  best by number of fibres of x^3 mod b: f1:72(0.427) f2:14(0.083) f3:10(0.059) f4:0(0.000) | best single-fibre part 72 (0.427)
+  best by number of classes mod rad(b)=3: r1:72(0.427) r2:14(0.083) r3:10(0.059) r4:0(0.000)
+  #1 72 = 24 x 3 r1=0.4273 r2=2.6667 classes mod b 1 (largest 24) gcd(X-x0)=27
+    fibres 1 (largest 24), classes mod rad 1, classes mod p: p3:1
+    X: 81 108 135 162 189 216 243 270 297 324 351 378 405 432 459 486 513 540 567 594 621 648 675 702
+    Y: 0 27 54
+  #2 72 = 24 x 3 r1=0.4273 r2=2.6667 classes mod b 1 (largest 24) gcd(X-x0)=27
+    fibres 1 (largest 24), classes mod rad 1, classes mod p: p3:1
+    X: 84 111 138 165 192 219 246 273 300 327 354 381 408 435 462 489 516 543 570 597 624 651 678 705
+    Y: 0 27 54
+  #3 72 = 24 x 3 r1=0.4273 r2=2.6667 classes mod b 1 (largest 24) gcd(X-x0)=27
+    fibres 1 (largest 24), classes mod rad 1, classes mod p: p3:1
+    X: 87 114 141 168 195 222 249 276 303 330 357 384 411 438 465 492 519 546 573 600 627 654 681 708
+    Y: 0 27 54
+  #4 72 = 24 x 3 r1=0.4273 r2=2.6667 classes mod b 1 (largest 24) gcd(X-x0)=27
+    fibres 1 (largest 24), classes mod rad 1, classes mod p: p3:1
+    X: 90 117 144 171 198 225 252 279 306 333 360 387 414 441 468 495 522 549 576 603 630 657 684 711
+    Y: 0 27 54
+  #5 72 = 24 x 3 r1=0.4273 r2=2.6667 classes mod b 1 (largest 24) gcd(X-x0)=27
+    fibres 1 (largest 24), classes mod rad 1, classes mod p: p3:1
+    X: 93 120 147 174 201 228 255 282 309 336 363 390 417 444 471 498 525 552 579 606 633 660 687 714
+    Y: 0 27 54
+  #6 72 = 24 x 3 r1=0.4273 r2=2.6667 classes mod b 1 (largest 24) gcd(X-x0)=27
+    fibres 1 (largest 24), classes mod rad 1, classes mod p: p3:1
+    X: 96 123 150 177 204 231 258 285 312 339 366 393 420 447 474 501 528 555 582 609 636 663 690 717
+    Y: 0 27 54
+b=10 s=2 e=1 B=100 U=1000 nodes=235012
+  best by number of classes mod b (k=1..4, last = >=4): k1:46(0.214) k2:16(0.074) k3:9(0.042) k4:10(0.046) | best single-class part 46 (0.214)
+  best by number of fibres of x^3 mod b: f1:46(0.214) f2:16(0.074) f3:9(0.042) f4:10(0.046) | best single-fibre part 46 (0.214)
+  best by number of classes mod rad(b)=10: r1:46(0.214) r2:16(0.074) r3:9(0.042) r4:10(0.046)
+  #1 46 = 23 x 2 r1=0.2135 r2=1.4546 classes mod b 1 (largest 23) gcd(X-x0)=40
+    fibres 1 (largest 23), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 100 140 180 220 260 300 340 380 420 460 500 540 580 620 660 700 740 780 820 860 900 940 980
+    Y: 0 50
+  #2 46 = 23 x 2 r1=0.2135 r2=1.4546 classes mod b 1 (largest 23) gcd(X-x0)=40
+    fibres 1 (largest 23), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 110 150 190 230 270 310 350 390 430 470 510 550 590 630 670 710 750 790 830 870 910 950 990
+    Y: 0 50
+  #3 46 = 23 x 2 r1=0.2135 r2=1.4546 classes mod b 1 (largest 23) gcd(X-x0)=40
+    fibres 1 (largest 23), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 101 141 181 221 261 301 341 381 421 461 501 541 581 621 661 701 741 781 821 861 901 941 981
+    Y: 0 50
+  #4 46 = 23 x 2 r1=0.2135 r2=1.4546 classes mod b 1 (largest 23) gcd(X-x0)=40
+    fibres 1 (largest 23), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 111 151 191 231 271 311 351 391 431 471 511 551 591 631 671 711 751 791 831 871 911 951 991
+    Y: 0 50
+  #5 46 = 23 x 2 r1=0.2135 r2=1.4546 classes mod b 1 (largest 23) gcd(X-x0)=40
+    fibres 1 (largest 23), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 102 142 182 222 262 302 342 382 422 462 502 542 582 622 662 702 742 782 822 862 902 942 982
+    Y: 0 50
+  #6 46 = 23 x 2 r1=0.2135 r2=1.4546 classes mod b 1 (largest 23) gcd(X-x0)=40
+    fibres 1 (largest 23), classes mod rad 1, classes mod p: p2:1 p5:1
+    X: 112 152 192 232 272 312 352 392 432 472 512 552 592 632 672 712 752 792 832 872 912 952 992
+    Y: 0 50
+b=11 s=2 e=1 B=121 U=1331 nodes=404574
+  best by number of classes mod b (k=1..4, last = >=4): k1:36(0.134) k2:18(0.067) k3:9(0.033) k4:10(0.037) | best single-class part 36 (0.134)
+  best by number of fibres of x^3 mod b: f1:36(0.134) f2:18(0.067) f3:9(0.033) f4:10(0.037) | best single-fibre part 36 (0.134)
+  best by number of classes mod rad(b)=11: r1:36(0.134) r2:18(0.067) r3:9(0.033) r4:10(0.037)
+  #1 36 = 18 x 2 r1=0.1338 r2=0.9868 classes mod b 1 (largest 18) gcd(X-x0)=11
+    fibres 1 (largest 18), classes mod rad 1, classes mod p: p11:1
+    X: 261 360 382 481 503 602 624 723 745 844 866 965 987 1086 1108 1207 1229 1328
+    Y: 0 112
+  #2 36 = 18 x 2 r1=0.1338 r2=0.9868 classes mod b 1 (largest 18) gcd(X-x0)=11
+    fibres 1 (largest 18), classes mod rad 1, classes mod p: p11:1
+    X: 272 349 393 470 514 591 635 712 756 833 877 954 998 1075 1119 1196 1240 1317
+    Y: 0 112
+  #3 36 = 18 x 2 r1=0.1338 r2=0.9868 classes mod b 1 (largest 18) gcd(X-x0)=11
+    fibres 1 (largest 18), classes mod rad 1, classes mod p: p11:1
+    X: 283 338 404 459 525 580 646 701 767 822 888 943 1009 1064 1130 1185 1251 1306
+    Y: 0 112
+  #4 36 = 18 x 2 r1=0.1338 r2=0.9868 classes mod b 1 (largest 18) gcd(X-x0)=11
+    fibres 1 (largest 18), classes mod rad 1, classes mod p: p11:1
+    X: 294 327 415 448 536 569 657 690 778 811 899 932 1020 1053 1141 1174 1262 1295
+    Y: 0 112
+  #5 36 = 18 x 2 r1=0.1338 r2=0.9868 classes mod b 1 (largest 18) gcd(X-x0)=11
+    fibres 1 (largest 18), classes mod rad 1, classes mod p: p11:1
+    X: 305 316 426 437 547 558 668 679 789 800 910 921 1031 1042 1152 1163 1273 1284
+    Y: 0 112
+  #6 32 = 16 x 2 r1=0.1189 r2=0.8771 classes mod b 1 (largest 16) gcd(X-x0)=11
+    fibres 1 (largest 16), classes mod rad 1, classes mod p: p11:1
+    X: 123 222 244 343 365 464 486 585 607 706 728 827 849 948 970 1069
+    Y: 0 9
+b=12 s=2 e=1 B=144 U=1728 nodes=1034228
+  best by number of classes mod b (k=1..4, last = >=4): k1:132(0.400) k2:176(0.534) k3:12(0.036) k4:10(0.030) | best single-class part 132 (0.400)
+  best by number of fibres of x^3 mod b: f1:176(0.534) f2:40(0.121) f3:12(0.036) f4:10(0.030) | best single-fibre part 176 (0.534)
+  best by number of classes mod rad(b)=6: r1:176(0.534) r2:34(0.103) r3:12(0.036) r4:10(0.030)
+  #1 176 = 88 x 2 r1=0.5339 r2=4.2339 classes mod b 2 (largest 44) gcd(X-x0)=18
+    fibres 1 (largest 88), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 144 162 180 198 216 234 252 270 288 306 324 342 360 378 396 414 432 450 468 486 504 522 540 558 ...
+    Y: 0 96
+  #2 176 = 88 x 2 r1=0.5339 r2=4.2339 classes mod b 2 (largest 44) gcd(X-x0)=18
+    fibres 1 (largest 88), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 150 168 186 204 222 240 258 276 294 312 330 348 366 384 402 420 438 456 474 492 510 528 546 564 ...
+    Y: 0 96
+  #3 176 = 88 x 2 r1=0.5339 r2=4.2339 classes mod b 2 (largest 44) gcd(X-x0)=18
+    fibres 1 (largest 88), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 156 174 192 210 228 246 264 282 300 318 336 354 372 390 408 426 444 462 480 498 516 534 552 570 ...
+    Y: 0 96
+  #4 176 = 88 x 2 r1=0.5339 r2=4.2339 classes mod b 2 (largest 44) gcd(X-x0)=18
+    fibres 1 (largest 88), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 146 164 182 200 218 236 254 272 290 308 326 344 362 380 398 416 434 452 470 488 506 524 542 560 ...
+    Y: 0 96
+  #5 176 = 88 x 2 r1=0.5339 r2=4.2339 classes mod b 2 (largest 44) gcd(X-x0)=18
+    fibres 1 (largest 88), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 152 170 188 206 224 242 260 278 296 314 332 350 368 386 404 422 440 458 476 494 512 530 548 566 ...
+    Y: 0 96
+  #6 176 = 88 x 2 r1=0.5339 r2=4.2339 classes mod b 2 (largest 44) gcd(X-x0)=18
+    fibres 1 (largest 88), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 158 176 194 212 230 248 266 284 302 320 338 356 374 392 410 428 446 464 482 500 518 536 554 572 ...
+    Y: 0 96
+b=13 s=2 e=1 B=169 U=2197 nodes=1309513
+  best by number of classes mod b (k=1..4, last = >=4): k1:30(0.075) k2:48(0.121) k3:54(0.136) k4:10(0.025) | best single-class part 48 (0.121)
+  best by number of fibres of x^3 mod b: f1:54(0.136) f2:36(0.091) f3:10(0.025) f4:8(0.020) | best single-fibre part 54 (0.136)
+  best by number of classes mod rad(b)=13: r1:30(0.075) r2:48(0.121) r3:54(0.136) r4:10(0.025)
+  #1 54 = 27 x 2 r1=0.1359 r2=1.1521 classes mod b 3 (largest 24) gcd(X-x0)=1
+    fibres 1 (largest 27), classes mod rad 3, classes mod p: p13:3
+    X: 236 288 318 405 457 574 626 743 795 912 964 1081 1133 1250 1302 1419 1471 1588 1640 1757 1809 1851 1926 1978 ...
+    Y: 0 36
+  #2 52 = 26 x 2 r1=0.1309 r2=1.1094 classes mod b 3 (largest 24) gcd(X-x0)=1
+    fibres 1 (largest 26), classes mod rad 3, classes mod p: p13:3
+    X: 239 249 275 418 444 587 613 756 782 925 951 1094 1120 1263 1289 1432 1458 1601 1627 1696 1770 1796 1939 1965 ...
+    Y: 0 36
+  #3 50 = 25 x 2 r1=0.1258 r2=1.0667 classes mod b 3 (largest 23) gcd(X-x0)=1
+    fibres 1 (largest 25), classes mod rad 3, classes mod p: p13:3
+    X: 314 379 483 548 652 717 821 886 990 1055 1159 1189 1224 1328 1393 1497 1562 1666 1731 1835 1900 2004 2069 2173 ...
+    Y: 0 36
+  #4 48 = 24 x 2 r1=0.1208 r2=1.0241 classes mod b 2 (largest 23) gcd(X-x0)=1
+    fibres 1 (largest 24), classes mod rad 2, classes mod p: p13:2
+    X: 301 392 470 561 639 730 808 899 977 1068 1146 1237 1315 1406 1484 1575 1653 1744 1822 1865 1913 1991 2082 2160
+    Y: 0 36
+  #5 48 = 24 x 2 r1=0.1208 r2=1.0241 classes mod b 2 (largest 23) gcd(X-x0)=1
+    fibres 1 (largest 24), classes mod rad 2, classes mod p: p13:2
+    X: 327 366 496 535 665 704 834 873 1003 1042 1172 1211 1341 1344 1380 1510 1549 1679 1718 1848 1887 2017 2056 2186
+    Y: 0 36
+  #6 48 = 24 x 2 r1=0.1208 r2=1.0241 classes mod b 3 (largest 22) gcd(X-x0)=1
+    fibres 1 (largest 24), classes mod rad 3, classes mod p: p13:3
+    X: 340 353 509 513 522 678 691 847 860 1016 1029 1185 1198 1354 1367 1523 1536 1692 1705 1861 1874 2020 2030 2043
+    Y: 0 36
+b=14 s=2 e=1 B=196 U=2744 nodes=2255289
+  best by number of classes mod b (k=1..4, last = >=4): k1:92(0.195) k2:184(0.390) k3:44(0.093) k4:10(0.021) | best single-class part 92 (0.195)
+  best by number of fibres of x^3 mod b: f1:184(0.390) f2:48(0.102) f3:16(0.034) f4:10(0.021) | best single-fibre part 184 (0.390)
+  best by number of classes mod rad(b)=14: r1:92(0.195) r2:184(0.390) r3:44(0.093) r4:10(0.021)
+  #1 184 = 92 x 2 r1=0.3895 r2=3.5126 classes mod b 2 (largest 46) gcd(X-x0)=8
+    fibres 1 (largest 92), classes mod rad 2, classes mod p: p2:1 p7:2
+    X: 197 205 253 261 309 317 365 373 421 429 477 485 533 541 589 597 645 653 701 709 757 765 813 821 ...
+    Y: 0 98
+  #2 184 = 92 x 2 r1=0.3895 r2=3.5126 classes mod b 2 (largest 46) gcd(X-x0)=8
+    fibres 1 (largest 92), classes mod rad 2, classes mod p: p2:1 p7:2
+    X: 211 219 267 275 323 331 379 387 435 443 491 499 547 555 603 611 659 667 715 723 771 779 827 835 ...
+    Y: 0 98
+  #3 184 = 92 x 2 r1=0.3895 r2=3.5126 classes mod b 2 (largest 46) gcd(X-x0)=8
+    fibres 1 (largest 92), classes mod rad 2, classes mod p: p2:1 p7:2
+    X: 204 212 260 268 316 324 372 380 428 436 484 492 540 548 596 604 652 660 708 716 764 772 820 828 ...
+    Y: 0 98
+  #4 182 = 91 x 2 r1=0.3853 r2=3.4744 classes mod b 2 (largest 46) gcd(X-x0)=8
+    fibres 1 (largest 91), classes mod rad 2, classes mod p: p2:1 p7:2
+    X: 198 246 254 302 310 358 366 414 422 470 478 526 534 582 590 638 646 694 702 750 758 806 814 862 ...
+    Y: 0 98
+  #5 182 = 91 x 2 r1=0.3853 r2=3.4744 classes mod b 2 (largest 46) gcd(X-x0)=8
+    fibres 1 (largest 91), classes mod rad 2, classes mod p: p2:1 p7:2
+    X: 218 226 274 282 330 338 386 394 442 450 498 506 554 562 610 618 666 674 722 730 778 786 834 842 ...
+    Y: 0 98
+  #6 180 = 90 x 2 r1=0.3810 r2=3.4362 classes mod b 2 (largest 45) gcd(X-x0)=8
+    fibres 1 (largest 90), classes mod rad 2, classes mod p: p2:1 p7:2
+    X: 225 233 281 289 337 345 393 401 449 457 505 513 561 569 617 625 673 681 729 737 785 793 841 849 ...
+    Y: 0 98
+b=3 s=3 e=1 B=27 U=81 nodes=1280
+  best by number of classes mod b (k=1..4, last = >=4): k1:18(0.462) k2:8(0.205) k3:6(0.154) k4:0(0.000) | best single-class part 18 (0.462)
+  best by number of fibres of x^3 mod b: f1:18(0.462) f2:8(0.205) f3:6(0.154) f4:0(0.000) | best single-fibre part 18 (0.462)
+  best by number of classes mod rad(b)=3: r1:18(0.462) r2:8(0.205) r3:6(0.154) r4:0(0.000)
+  #1 18 = 6 x 3 r1=0.4622 r2=2.0000 classes mod b 1 (largest 6) gcd(X-x0)=9
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 27 36 45 54 63 72
+    Y: 0 9 18
+  #2 18 = 6 x 3 r1=0.4622 r2=2.0000 classes mod b 1 (largest 6) gcd(X-x0)=9
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 30 39 48 57 66 75
+    Y: 0 9 18
+  #3 18 = 6 x 3 r1=0.4622 r2=2.0000 classes mod b 1 (largest 6) gcd(X-x0)=9
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 33 42 51 60 69 78
+    Y: 0 9 18
+  #4 18 = 6 x 3 r1=0.4622 r2=2.0000 classes mod b 1 (largest 6) gcd(X-x0)=9
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 27 36 45 54 63 72
+    Y: 0 9 18
+  #5 18 = 6 x 3 r1=0.4622 r2=2.0000 classes mod b 1 (largest 6) gcd(X-x0)=9
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 30 39 48 57 66 75
+    Y: 0 9 18
+  #6 18 = 6 x 3 r1=0.4622 r2=2.0000 classes mod b 1 (largest 6) gcd(X-x0)=9
+    fibres 1 (largest 6), classes mod rad 1, classes mod p: p3:1
+    X: 33 42 51 60 69 78
+    Y: 0 9 18
+b=4 s=3 e=1 B=64 U=256 nodes=15997
+  best by number of classes mod b (k=1..4, last = >=4): k1:24(0.236) k2:18(0.177) k3:6(0.059) k4:0(0.000) | best single-class part 24 (0.236)
+  best by number of fibres of x^3 mod b: f1:24(0.236) f2:16(0.157) f3:6(0.059) f4:0(0.000) | best single-fibre part 24 (0.236)
+  best by number of classes mod rad(b)=2: r1:24(0.236) r2:16(0.157) r3:0(0.000) r4:0(0.000)
+  #1 24 = 12 x 2 r1=0.2362 r2=1.5000 classes mod b 1 (largest 12) gcd(X-x0)=16
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p2:1
+    X: 64 80 96 112 128 144 160 176 192 208 224 240
+    Y: 0 32
+  #2 24 = 12 x 2 r1=0.2362 r2=1.5000 classes mod b 1 (largest 12) gcd(X-x0)=16
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p2:1
+    X: 66 82 98 114 130 146 162 178 194 210 226 242
+    Y: 0 32
+  #3 24 = 12 x 2 r1=0.2362 r2=1.5000 classes mod b 1 (largest 12) gcd(X-x0)=16
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p2:1
+    X: 68 84 100 116 132 148 164 180 196 212 228 244
+    Y: 0 32
+  #4 24 = 12 x 2 r1=0.2362 r2=1.5000 classes mod b 1 (largest 12) gcd(X-x0)=16
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p2:1
+    X: 70 86 102 118 134 150 166 182 198 214 230 246
+    Y: 0 32
+  #5 24 = 12 x 2 r1=0.2362 r2=1.5000 classes mod b 1 (largest 12) gcd(X-x0)=16
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p2:1
+    X: 72 88 104 120 136 152 168 184 200 216 232 248
+    Y: 0 32
+  #6 24 = 12 x 2 r1=0.2362 r2=1.5000 classes mod b 1 (largest 12) gcd(X-x0)=16
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p2:1
+    X: 74 90 106 122 138 154 170 186 202 218 234 250
+    Y: 0 32
+b=5 s=3 e=1 B=125 U=625 nodes=92616
+  best by number of classes mod b (k=1..4, last = >=4): k1:27(0.126) k2:24(0.112) k3:9(0.042) k4:8(0.037) | best single-class part 27 (0.126)
+  best by number of fibres of x^3 mod b: f1:27(0.126) f2:24(0.112) f3:9(0.042) f4:8(0.037) | best single-fibre part 27 (0.126)
+  best by number of classes mod rad(b)=5: r1:27(0.126) r2:24(0.112) r3:9(0.042) r4:8(0.037)
+  #1 27 = 9 x 3 r1=0.1263 r2=1.0800 classes mod b 1 (largest 9) gcd(X-x0)=50
+    fibres 1 (largest 9), classes mod rad 1, classes mod p: p5:1
+    X: 189 239 289 339 389 439 489 539 589
+    Y: 0 39 98
+  #2 27 = 9 x 3 r1=0.1263 r2=1.0800 classes mod b 1 (largest 9) gcd(X-x0)=50
+    fibres 1 (largest 9), classes mod rad 1, classes mod p: p5:1
+    X: 189 239 289 339 389 439 489 539 589
+    Y: 0 39 98
+  #3 26 = 13 x 2 r1=0.1216 r2=1.0400 classes mod b 1 (largest 13) gcd(X-x0)=25
+    fibres 1 (largest 13), classes mod rad 1, classes mod p: p5:1
+    X: 320 345 370 395 420 445 470 495 520 545 570 595 620
+    Y: 0 54
+  #4 24 = 12 x 2 r1=0.1123 r2=0.9600 classes mod b 1 (largest 12) gcd(X-x0)=25
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p5:1
+    X: 296 321 346 371 396 421 446 471 496 521 546 571
+    Y: 0 47
+  #5 24 = 12 x 2 r1=0.1123 r2=0.9600 classes mod b 1 (largest 12) gcd(X-x0)=25
+    fibres 1 (largest 12), classes mod rad 1, classes mod p: p5:1
+    X: 329 354 379 404 429 454 479 504 529 554 579 604
+    Y: 0 71
+  #6 24 = 2 x 12 r1=0.1123 r2=0.9600 classes mod b 2 (largest 1) gcd(X-x0)=372
+    fibres 2 (largest 1), classes mod rad 2, classes mod p: p5:2
+    X: 126 498
+    Y: 6 21 34 41 49 56 69 76 84 91 104 119
+b=6 s=3 e=1 B=216 U=1296 nodes=673573
+  best by number of classes mod b (k=1..4, last = >=4): k1:180(0.459) k2:20(0.051) k3:9(0.023) k4:8(0.020) | best single-class part 180 (0.459)
+  best by number of fibres of x^3 mod b: f1:180(0.459) f2:20(0.051) f3:9(0.023) f4:8(0.020) | best single-fibre part 180 (0.459)
+  best by number of classes mod rad(b)=6: r1:180(0.459) r2:20(0.051) r3:9(0.023) r4:8(0.020)
+  #1 180 = 60 x 3 r1=0.4586 r2=5.0000 classes mod b 1 (largest 60) gcd(X-x0)=18
+    fibres 1 (largest 60), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 216 234 252 270 288 306 324 342 360 378 396 414 432 450 468 486 504 522 540 558 576 594 612 630 ...
+    Y: 0 72 144
+  #2 180 = 60 x 3 r1=0.4586 r2=5.0000 classes mod b 1 (largest 60) gcd(X-x0)=18
+    fibres 1 (largest 60), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 222 240 258 276 294 312 330 348 366 384 402 420 438 456 474 492 510 528 546 564 582 600 618 636 ...
+    Y: 0 72 144
+  #3 180 = 60 x 3 r1=0.4586 r2=5.0000 classes mod b 1 (largest 60) gcd(X-x0)=18
+    fibres 1 (largest 60), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 228 246 264 282 300 318 336 354 372 390 408 426 444 462 480 498 516 534 552 570 588 606 624 642 ...
+    Y: 0 72 144
+  #4 180 = 60 x 3 r1=0.4586 r2=5.0000 classes mod b 1 (largest 60) gcd(X-x0)=18
+    fibres 1 (largest 60), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 216 234 252 270 288 306 324 342 360 378 396 414 432 450 468 486 504 522 540 558 576 594 612 630 ...
+    Y: 0 72 144
+  #5 180 = 60 x 3 r1=0.4586 r2=5.0000 classes mod b 1 (largest 60) gcd(X-x0)=18
+    fibres 1 (largest 60), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 222 240 258 276 294 312 330 348 366 384 402 420 438 456 474 492 510 528 546 564 582 600 618 636 ...
+    Y: 0 72 144
+  #6 180 = 60 x 3 r1=0.4586 r2=5.0000 classes mod b 1 (largest 60) gcd(X-x0)=18
+    fibres 1 (largest 60), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 228 246 264 282 300 318 336 354 372 390 408 426 444 462 480 498 516 534 552 570 588 606 624 642 ...
+    Y: 0 72 144
+b=22 s=2 e=1 B=484 U=10648 nodes=28344560
+  best by number of classes mod b (k=1..4, last = >=4): k1:232(0.171) k2:34(0.025) k3:12(0.009) k4:10(0.007) | best single-class part 232 (0.171)
+  best by number of fibres of x^3 mod b: f1:232(0.171) f2:34(0.025) f3:12(0.009) f4:10(0.007) | best single-fibre part 232 (0.171)
+  best by number of classes mod rad(b)=22: r1:232(0.171) r2:34(0.025) r3:12(0.009) r4:10(0.007)
+  #1 232 = 116 x 2 r1=0.1711 r2=2.2483 classes mod b 1 (largest 116) gcd(X-x0)=88
+    fibres 1 (largest 116), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 484 572 660 748 836 924 1012 1100 1188 1276 1364 1452 1540 1628 1716 1804 1892 1980 2068 2156 2244 2332 2420 2508 ...
+    Y: 0 242
+  #2 232 = 116 x 2 r1=0.1711 r2=2.2483 classes mod b 1 (largest 116) gcd(X-x0)=88
+    fibres 1 (largest 116), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 506 594 682 770 858 946 1034 1122 1210 1298 1386 1474 1562 1650 1738 1826 1914 2002 2090 2178 2266 2354 2442 2530 ...
+    Y: 0 242
+  #3 232 = 116 x 2 r1=0.1711 r2=2.2483 classes mod b 1 (largest 116) gcd(X-x0)=88
+    fibres 1 (largest 116), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 485 573 661 749 837 925 1013 1101 1189 1277 1365 1453 1541 1629 1717 1805 1893 1981 2069 2157 2245 2333 2421 2509 ...
+    Y: 0 242
+  #4 232 = 116 x 2 r1=0.1711 r2=2.2483 classes mod b 1 (largest 116) gcd(X-x0)=88
+    fibres 1 (largest 116), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 507 595 683 771 859 947 1035 1123 1211 1299 1387 1475 1563 1651 1739 1827 1915 2003 2091 2179 2267 2355 2443 2531 ...
+    Y: 0 242
+  #5 232 = 116 x 2 r1=0.1711 r2=2.2483 classes mod b 1 (largest 116) gcd(X-x0)=88
+    fibres 1 (largest 116), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 486 574 662 750 838 926 1014 1102 1190 1278 1366 1454 1542 1630 1718 1806 1894 1982 2070 2158 2246 2334 2422 2510 ...
+    Y: 0 242
+  #6 232 = 116 x 2 r1=0.1711 r2=2.2483 classes mod b 1 (largest 116) gcd(X-x0)=88
+    fibres 1 (largest 116), classes mod rad 1, classes mod p: p2:1 p11:1
+    X: 508 596 684 772 860 948 1036 1124 1212 1300 1388 1476 1564 1652 1740 1828 1916 2004 2092 2180 2268 2356 2444 2532 ...
+    Y: 0 242
+b=23 s=2 e=1 B=529 U=12167 nodes=35706907
+  best by number of classes mod b (k=1..4, last = >=4): k1:66(0.044) k2:30(0.020) k3:12(0.008) k4:10(0.007) | best single-class part 66 (0.044)
+  best by number of fibres of x^3 mod b: f1:66(0.044) f2:30(0.020) f3:12(0.008) f4:10(0.007) | best single-fibre part 66 (0.044)
+  best by number of classes mod rad(b)=23: r1:66(0.044) r2:30(0.020) r3:12(0.008) r4:10(0.007)
+  #1 66 = 33 x 2 r1=0.0439 r2=0.5983 classes mod b 1 (largest 33) gcd(X-x0)=23
+    fibres 1 (largest 33), classes mod rad 1, classes mod p: p23:1
+    X: 3606 3997 4135 4526 4664 5055 5193 5584 5722 6113 6251 6642 6780 7171 7309 7700 7838 8229 8367 8758 8896 9287 9425 9816 ...
+    Y: 0 427
+  #2 66 = 33 x 2 r1=0.0439 r2=0.5983 classes mod b 1 (largest 33) gcd(X-x0)=23
+    fibres 1 (largest 33), classes mod rad 1, classes mod p: p23:1
+    X: 3629 3974 4158 4503 4687 5032 5216 5561 5745 6090 6274 6619 6803 7148 7332 7677 7861 8206 8390 8735 8919 9264 9448 9793 ...
+    Y: 0 427
+  #3 66 = 33 x 2 r1=0.0439 r2=0.5983 classes mod b 1 (largest 33) gcd(X-x0)=23
+    fibres 1 (largest 33), classes mod rad 1, classes mod p: p23:1
+    X: 3652 3951 4181 4480 4710 5009 5239 5538 5768 6067 6297 6596 6826 7125 7355 7654 7884 8183 8413 8712 8942 9241 9471 9770 ...
+    Y: 0 427
+  #4 66 = 33 x 2 r1=0.0439 r2=0.5983 classes mod b 1 (largest 33) gcd(X-x0)=23
+    fibres 1 (largest 33), classes mod rad 1, classes mod p: p23:1
+    X: 3675 3928 4204 4457 4733 4986 5262 5515 5791 6044 6320 6573 6849 7102 7378 7631 7907 8160 8436 8689 8965 9218 9494 9747 ...
+    Y: 0 427
+  #5 66 = 33 x 2 r1=0.0439 r2=0.5983 classes mod b 1 (largest 33) gcd(X-x0)=23
+    fibres 1 (largest 33), classes mod rad 1, classes mod p: p23:1
+    X: 3698 3905 4227 4434 4756 4963 5285 5492 5814 6021 6343 6550 6872 7079 7401 7608 7930 8137 8459 8666 8988 9195 9517 9724 ...
+    Y: 0 427
+  #6 64 = 32 x 2 r1=0.0425 r2=0.5802 classes mod b 1 (largest 32) gcd(X-x0)=23
+    fibres 1 (largest 32), classes mod rad 1, classes mod p: p23:1
+    X: 3721 3882 4250 4411 4779 4940 5308 5469 5837 5998 6366 6527 6895 7056 7424 7585 7953 8114 8482 8643 9011 9172 9540 9701 ...
+    Y: 0 427
+b=24 s=2 e=1 B=576 U=13824 nodes=75301061
+  best by number of classes mod b (k=1..4, last = >=4): k1:552(0.332) k2:84(0.051) k3:72(0.043) k4:1472(0.886) | best single-class part 552 (0.332)
+  best by number of fibres of x^3 mod b: f1:1472(0.886) f2:84(0.051) f3:24(0.014) f4:328(0.197) | best single-fibre part 1472 (0.886)
+  best by number of classes mod rad(b)=6: r1:1472(0.886) r2:84(0.051) r3:18(0.011) r4:10(0.006)
+  #1 1472 = 736 x 2 r1=0.8860 r2=12.5196 classes mod b 4 (largest 184) gcd(X-x0)=18
+    fibres 1 (largest 736), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 576 594 612 630 648 666 684 702 720 738 756 774 792 810 828 846 864 882 900 918 936 954 972 990 ...
+    Y: 0 384
+  #2 1472 = 736 x 2 r1=0.8860 r2=12.5196 classes mod b 4 (largest 184) gcd(X-x0)=18
+    fibres 1 (largest 736), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 582 600 618 636 654 672 690 708 726 744 762 780 798 816 834 852 870 888 906 924 942 960 978 996 ...
+    Y: 0 384
+  #3 1472 = 736 x 2 r1=0.8860 r2=12.5196 classes mod b 4 (largest 184) gcd(X-x0)=18
+    fibres 1 (largest 736), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 588 606 624 642 660 678 696 714 732 750 768 786 804 822 840 858 876 894 912 930 948 966 984 1002 ...
+    Y: 0 384
+  #4 1472 = 736 x 2 r1=0.8860 r2=12.5196 classes mod b 4 (largest 184) gcd(X-x0)=18
+    fibres 1 (largest 736), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 578 596 614 632 650 668 686 704 722 740 758 776 794 812 830 848 866 884 902 920 938 956 974 992 ...
+    Y: 0 384
+  #5 1472 = 736 x 2 r1=0.8860 r2=12.5196 classes mod b 4 (largest 184) gcd(X-x0)=18
+    fibres 1 (largest 736), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 584 602 620 638 656 674 692 710 728 746 764 782 800 818 836 854 872 890 908 926 944 962 980 998 ...
+    Y: 0 384
+  #6 1472 = 736 x 2 r1=0.8860 r2=12.5196 classes mod b 4 (largest 184) gcd(X-x0)=18
+    fibres 1 (largest 736), classes mod rad 1, classes mod p: p2:1 p3:1
+    X: 590 608 626 644 662 680 698 716 734 752 770 788 806 824 842 860 878 896 914 932 950 968 986 1004 ...
+    Y: 0 384
