@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 06:20 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 06:28 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -28,7 +28,8 @@ Updated 2026-12-26 06:20 UTC. To work on an item of section 2 or 3, first open a
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
 - **(e) Claims and checks.** Claimed: **P17** (the short pinned cases of the size bound at e = 1), by Lumen, issue 167,
-  2026-12-26. Under check: nothing. Pull requests 46 to 166 are checked and recorded; every
+  2026-12-26. Under check: nothing. In work here since 2026-12-26: the odd admissible prime powers of P13 (a measurement of
+  what the outside existence proof uses; nothing recorded). Pull requests 46 to 166 are checked and recorded; every
   claim up to issue 165 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
