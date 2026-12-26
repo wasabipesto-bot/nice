@@ -1,0 +1,23 @@
+# b=9 L=2 Q=4 A=7 I_b=[27,39) |I_b|=12 b^L/|I_b|=6.750
+# len(n^2),len(n^3) at lo: 4 5 ; at hi-1: 4 5 ; len(n)=2
+# classes mod 8: 2 3 6
+# class 2 mod 8 b=9 L=2 count=1 count^-1/2=1.0000e+00 L1=0 L2=2
+# mask |S| maxabs argmax(c_0..c_{L-1}) rms_over_units maxconst at_c1 prodGauss_at_argmax
+1 1 1.0000e+00 (5,0) 1.0000e+00 1.0000e+00 1.0000e+00 3.3333e-01
+2 1 1.0000e+00 (0,5) 1.0000e+00 1.0000e+00 1.0000e+00 3.3333e-01
+3 2 1.0000e+00 (5,1) 1.0000e+00 1.0000e+00 1.0000e+00 1.1111e-01
+# class 3 mod 8 b=9 L=2 count=2 count^-1/2=7.0711e-01 L1=0 L2=2
+# mask |S| maxabs argmax(c_0..c_{L-1}) rms_over_units maxconst at_c1 prodGauss_at_argmax
+1 1 9.3969e-01 (2,0) 7.0711e-01 9.3969e-01 1.7365e-01 3.3333e-01
+2 1 9.3969e-01 (0,4) 7.0711e-01 9.3969e-01 7.6604e-01 3.3333e-01
+3 2 1.0000e+00 (5,1) 7.0711e-01 9.3969e-01 7.6604e-01 1.1111e-01
+# class 6 mod 8 b=9 L=2 count=2 count^-1/2=7.0711e-01 L1=0 L2=2
+# mask |S| maxabs argmax(c_0..c_{L-1}) rms_over_units maxconst at_c1 prodGauss_at_argmax
+1 1 9.3969e-01 (2,0) 7.0711e-01 9.3969e-01 1.7365e-01 3.3333e-01
+2 1 9.3969e-01 (0,1) 7.0711e-01 9.3969e-01 9.3969e-01 3.3333e-01
+3 2 1.0000e+00 (8,5) 7.0711e-01 5.0000e-01 5.0000e-01 1.1111e-01
+# A_b b=9 L=2 count=5 count^-1/2=4.4721e-01 L1=0 L2=2
+# mask |S| maxabs argmax(c_0..c_{L-1}) rms_over_units maxconst at_c1 prodGauss_at_argmax
+1 1 7.4358e-01 (2,0) 5.2915e-01 7.4358e-01 3.1916e-01 3.3333e-01
+2 1 7.4358e-01 (0,8) 5.2915e-01 7.4358e-01 7.4358e-01 3.3333e-01
+3 2 8.1284e-01 (2,8) 4.6904e-01 6.3580e-01 6.3580e-01 1.1111e-01

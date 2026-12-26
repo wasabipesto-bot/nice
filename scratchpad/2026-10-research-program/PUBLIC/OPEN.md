@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 13:07 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 14:27 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,9 +27,9 @@ Updated 2026-12-26 13:07 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** No claim is open; under check: nothing. In work here since 2026-12-26: existence at odd admissible prime powers
-  (P13): a Lean version of the outside existence proof for b = p^a (nothing of it is recorded); recorded so far: the measurement Z12.6. Pull requests 46 to 174 are checked and recorded; every
-  claim up to issue 173 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+- **(e) Claims and checks.** Claimed: nothing; under check: nothing. In work here since 2026-12-26: existence at odd admissible prime powers
+  (P13): a Lean version of the outside existence proof for b = p^a (nothing of it is recorded); recorded so far: the measurement Z12.6. Pull requests 46 to 180 are checked and recorded; every
+  claim up to issue 179 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -195,6 +195,16 @@ Updated 2026-12-26 13:07 UTC. To work on an item of section 2 or 3, first open a
 - **The size bound at e = 1 for block lengths 1 to 7 at every base** (contributed by Lumen, pull request 174, checked three
   times here: `contrib-checks/pr174/`): an absolute constant K that the proof does not determine; non-effective. With 168 and
   172: every base and every block length, constant max(1000, K) (`contrib/lumen/short-periods/`; `EXPERIMENTS.md` C4.26).
+- **The pure quadratic lemma for cubes in the full range** (contributed by Lumen, pull request 176, read three times here:
+  `contrib-checks/pr176/`): a power saving N^(−η) for every S with |S| ≥ τL at every sufficiently large admissible base; (O1)
+  of P13 settled in writing; η and the threshold not evaluated, nothing at any computable base (`contrib/lumen/local-slopes/`;
+  `EXPERIMENTS.md` EX.18).
+- **A twisted version with a few free digit factors** (contributed by Lumen, pull request 178, read twice here:
+  `contrib-checks/pr178/`): free factors at at most ηL/2 positions, η undetermined and tiny; a part of (O2), not H1, nothing
+  at any computable base (`contrib/lumen/twisted-slopes/`; `EXPERIMENTS.md` EX.19).
+- **An explicit constant in the strip of the size bound** (contributed by Lumen, pull request 180, read twice here:
+  `contrib-checks/pr180/`): K = 2^(2^96035) for 1 ≤ s ≤ 7 at every base, 1000 only at bases with b^(1/48000) ≥ 2^40 and
+  τ(b) ≤ b^(1/48000); below that only the trivial count is explicit (`contrib/lumen/effective-strip/`; `EXPERIMENTS.md` C4.27).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -213,16 +223,19 @@ names the item (for example `claim: P16`).
    [Corrected 2026-12-26: this line said earlier today that either statement decides the direction; that was wrong for (Q).]
    Results about methods in a model do not count.
 2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length (C4.23, C4.25,
-   C4.26, contributed; P16 and P17 answered). What is open and worth most on this line, in this order: (i) **an explicit constant
-   in the strip b ≥ 210, 1 ≤ s ≤ 7** (make the contradiction argument of C4.26 effective, or extend C4.25's argument below
-   s = 8); (ii) **a Lean proof of the size bound in a range** (C4.23's chain is explicit at 2 ≤ b ≤ 209; its three inequalities
+   C4.26, contributed; P16 and P17 answered). What is open and worth most on this line, in this order: (i) **a constant of moderate size
+   in the strip b ≥ 210, 1 ≤ s ≤ 7 at the bases where condition (A) of C4.27 fails** (all computable ones): the constant there
+   is explicit but astronomically large (K = 2^(2^96035), C4.27), and only the trivial count is explicit below the cutoff; a
+   moderate constant would change no status, since the size bound does not decide conjecture 4; (ii) **a Lean proof of the size bound in a range** (C4.23's chain is explicit at 2 ≤ b ≤ 209; its three inequalities
    are compiled, the links are not); (iii) on the proving side, **a query statement that C4.24 leaves open** (restricted to the
    join's own classes, to alive suffixes or to large arrays), since WQ as quantified is closed under that conjecture. None of
    this decides conjecture 4, which stays the one open conjecture of the twelve.
 3. **A nice number in every large base of a second family** (P13). Existence is settled only for b = 2^k. Nearest: the odd
    admissible prime powers: the argument D10 is not used by the existence theorem (Z12.6); what is missing is M1, M3, M4, M5
    of Z12.5, which a Lean version for b = p^a would settle at once; in work here; then b = 2q.
-4. **The middle digits** (P13: H1 and its open parts, (O1) first). H1 carries our conditional existence theorem for odd prime
+4. **The middle digits** (P13: H1 and its open parts). (O1), the pure lemma in the full range, is settled in writing (EX.18,
+   contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions; a first step with at most ηL/2 free
+   positions, EX.19), then H1. H1 carries our conditional existence theorem for odd prime
    powers (EX.3) and the sharp constant of P15; exact single-label resolution on the middle digits is the obstruction behind
    conjecture 4 and every listing question (2(g)).
 5. **Conjecture 12 in Lean, complete** (2(x)): the 11 remaining hypotheses of `F12S/conj12s/`. Each one proved is recorded on
@@ -375,19 +388,24 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   quadratic special case and first statement is Lemma Q (EX.1): let τ > 0 and K > 0 be fixed; for every set S of at least
   τL middle indices in [.01L, .99L], units c_i mod b (i ∈ S) and digit factors of modulus ≤ 1 at all other positions,
   |E_(n∈A_b) ∏_(i∈S) e(c_i·d_(L+i)(n³)²/b)·∏ f_j(digit_j)| ≤ e^(−Kb) for b ≥ b₀(τ, K). H1 cannot be proved by the outside
-  paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. Methods (EX.5): ℓ¹ methods cannot reach H1 as stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions): a single-digit function of flatness F has Fourier ℓ¹ mass ≥ 1/F, and quadratic phases have exactly √b; the pure case (all other factors equal to 1) below half the band is proved by an ℓ¹ method (EX.6). The sup-norm method along squares is the one published method of the right kind; it breaks for cubes at a named step (after two
+  paper's dense estimate (EX.1); exact tests at b ≤ 29 show no resonance. Methods (EX.5): ℓ¹ methods cannot reach H1 as stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions): a single-digit function of flatness F has Fourier ℓ¹ mass ≥ 1/F, and quadratic phases have exactly √b; the pure case (all other factors equal to 1) is proved below half the band by an ℓ¹ method (EX.6) and in the full range,
+  with a power saving, by differencing first (EX.18, contributed). The sup-norm method along squares is the one published method of the right kind; it breaks for cubes at a named step (after two
   van der Corput steps the cube window is longer than n, and the alternating sum over four shifted cubes is 6rs′n + const, not
   constant). Also open: second readers for §§2–8 and 10; effective thresholds. *Kill criteria:* a Fourier-flat product over the cube's middle digits whose
   root average is far above the model's at some base (H1 false); or a proof that every reduction to linear windows
   retains a Gowers cube of dimension ≥ 3. Files: `EX/`, `ADVISOR/2026-12-23-exist.md`.
-  - *Proved toward it (EX.6; written, refereed once):* pure Lemma Q for cubes, |E_(A_b) ∏_(i∈S) e(c_i d_(L+i)(n³)²/b)| ≤ e^(−Kb)
+  - *Proved toward it (EX.18; contributed; written, read three times; not in Lean):* pure Lemma Q for cubes in the full range:
+    for every fixed τ ∈ (0, 1] there are η(τ) > 0 and b₀(τ) (neither evaluated) such that for every admissible b ≥ b₀, every
+    S ⊆ [0, L) with |S| ≥ τL and all units c_j, the average over A_b (and over each class modulo b − 1) is at most N^(−η), so (O1)
+    is settled in writing; asymptotic, nothing at any computable base. *(EX.19; contributed; written, read twice):* a twisted
+    version with arbitrary single-digit factors at at most ηL/2 further positions, η undetermined. *(EX.6; ours; written,
+    refereed once):* pure Lemma Q for cubes, |E_(A_b) ∏_(i∈S) e(c_i d_(L+i)(n³)²/b)| ≤ e^(−Kb)
     for every S ⊆ [0, L) with 2(Kb + 1)/ln(b/2) ≤ |S| ≤ (1/2 − 2ε)L and all units c_i, for b ≥ b₀(ε, K); also with arbitrary
     factors at the lowest and top positions, trivial gaps and fewer than (Δ/2 − ε)L heavy band factors. b₀ is astronomically
     large (about 10^150 for K = 3, |S| ≤ L/4, from the written chain).
-  - *Open, exactly:* (O1) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L (a cubic Weyl saving at the high levels would give it: θ(x) > min(x, s) − s/2
-    at levels x ≥ 1/4 + s/2 − η, statement W′ of EX.11; the uniform form W(θ) over all classes and levels is false for θ > 1/3,
-    and with the known exponents no positional bookkeeping goes past |S| < L/2, EX.11); (O2) arbitrary factors at Θ(L) band positions, or any factors at the gaps (the
-    core of H1).
+  - *Open, exactly:* (O2) arbitrary factors at Θ(L) band positions, or at a positive proportion of all positions fixed in
+    advance (a first step: at most ηL/2 free positions with an undetermined η, EX.19, contributed); H1 itself; explicit η and
+    thresholds for EX.18 and EX.19; either of them in Lean.
   - *Numerical adversary (EX.17, computed, refereed once), the referee's sentences:* "at bases 3 to 9 and D ≤ 2, no window digit family
     was found whose comparison error |avg(𝓑 − 𝓓)| fails to decrease as L grows at fixed (b, D); the worst families either sit on the
     bottom or top window digit and track the non-uniform digit marginals of cubes there (decaying like b^(−μ/3), checked exactly), or
@@ -474,11 +492,11 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   `EX/P16-EXT.md`) would raise its standing beyond the two referees' readings; it would not change the dependence on H1.
   Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.
 - **(P16) The size bound at e = 1 at bases with three or more distinct prime factors: answered** (contributed, C4.25 and C4.26):
-  for s ≥ 8 with constant 1000, free of the number of prime factors (C4.25, b ≥ 210; C4.23 below); for s ≤ 7 with the absolute
-  constant K that C4.26 does not determine (conjecture 4, 2(g); definitions: `W3/C4-Q.md` §1, `W3/C4-M8.md`, `W3/C4-M16.md`).
+  for s ≥ 8 with constant 1000, free of the number of prime factors (C4.25, b ≥ 210; C4.23 below); for s ≤ 7 with the explicit,
+  astronomically large constant K = 2^(2^96035) of C4.27 (1000 at bases with its condition (A)) (conjecture 4, 2(g); definitions: `W3/C4-Q.md` §1, `W3/C4-M8.md`, `W3/C4-M16.md`).
 - **(P17) The size bound at e = 1 for short blocks: answered** (contributed, C4.23 and C4.26): constant 1000 at every b ≤ 209
-  and every block length (C4.23), so at every pinned base; beyond 209 at s ≤ 7 only the undetermined K (C4.26). What stays:
-  an explicit constant in the strip b ≥ 210, 1 ≤ s ≤ 7 (high-value item 2).
+  and every block length (C4.23), so at every pinned base; beyond 209 at s ≤ 7 the explicit K = 2^(2^96035) (C4.27), and 1000 at bases with
+  its condition (A). What stays: a constant of moderate size in the strip at the bases where (A) fails (high-value item 2).
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head
@@ -544,20 +562,21 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     such rectangle; written, refereed once, the chain audited once). At e = 1, (M), the statement (MF) (an absolute C with |X||Y| ≤ C·b^(s+1/3) for every (W*) rectangle with
     |X|, |Y| ≥ 2, whatever the fibres of x ↦ x³ mod b) and with it (F0) hold at every base and every block length (C4.23,
     C4.25, C4.26, contributed; written, each checked twice or three times; not in Lean): C = 1000 at 2 ≤ b ≤ 209 and at
-    b ≥ 210 with s ≥ 8, hence at every pinned parameter; in the strip b ≥ 210, 1 ≤ s ≤ 7 only an absolute K that the proof
-    does not determine. The earlier partial results are superseded as size bounds and stay as tools: inside one fibre at
+    b ≥ 210 with s ≥ 8, hence at every pinned parameter; in the strip b ≥ 210, 1 ≤ s ≤ 7 the constant is explicit but
+    astronomically large (K = 2^(2^96035), C4.27), 1000 holds there at every base with condition (A) of C4.27, and below that
+    cutoff only the trivial count is explicit. The earlier partial results are superseded as size bounds and stay as tools: inside one fibre at
     prime bases and for fibres of units at prime-power bases with s ≥ 2 (C4.9 to C4.11, Theorem CL′); two columns have at
     most 30·b^s prefixes at prime bases with s ≥ 2 (C4.14, C4.15); rectangles with a tight cluster of prefixes (C4.16) or a
     large prefix set (C4.17); above explicit thresholds at prime bases (C4.19) and at bases with at most two distinct prime
-    factors (C4.20); every base for s ≥ 8 with a factor in the number of primes (C4.21, contributed). Open on this side: an
-    explicit constant in that strip; the bound in Lean in any range; and, no longer needed for the size bound, (NF′): every
+    factors (C4.20); every base for s ≥ 8 with a factor in the number of primes (C4.21, contributed). Open on this side: a
+    constant of moderate size in that strip at the bases where (A) fails (all computable ones); the bound in Lean in any range; and, no longer needed for the size bound, (NF′): every
     triple of valid prefixes meeting two fibres has at most c·b^(1/3) common columns, c absolute (in doubt: 8 at p = 31,
     exhaustive, and at least 24 at p = 613, so c ≥ 2.83; neither proved nor refuted). None of this is a statement about the
     actual lists. A bound for the common columns of two prefixes at difference d, of the shape (d/b)^(1/3)·B^(1/3) + √(bB/d), is proved at every base
     (C4.18; its constants are 16 to 80 times the exact maxima at the tested small sets). Any constant in (MF) is at least 0.46027 (C4.13: an explicit family at b = 21 and further composite
     bases). Also open: a derivation of a second family on the columns (B/9)·{1, 3, 5, 7}, and a size-restricted form (MC′)
     of the statement that large rectangles meeting two fibres have all their columns in (B/t)ℤ with t bounded. The carry-resolution statement (K) of the prefix side is not yet a precise statement.
-    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`, `W3/C4-M8.md`, `W3/C4-M9.md`, `W3/C4-M10.md`, `W3/C4-M11.md`, `W3/C4-M12.md`, `W3/C4-M13.md`, `W3/C4-M14.md`, `W3/C4-M15.md`, `W3/C4-M16.md`, `W3/C4-M17.md`; contributed: `contrib/lumen/short-windows/`, `uniform-columns/`, `short-periods/`, `query-barrier/`.)
+    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`, `W3/C4-M8.md`, `W3/C4-M9.md`, `W3/C4-M10.md`, `W3/C4-M11.md`, `W3/C4-M12.md`, `W3/C4-M13.md`, `W3/C4-M14.md`, `W3/C4-M15.md`, `W3/C4-M16.md`, `W3/C4-M17.md`; contributed: `contrib/lumen/short-windows/`, `uniform-columns/`, `short-periods/`, `query-barrier/`, `effective-strip/`.)
 - **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for
   admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on
   b = 2ᵏ: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at

@@ -1,0 +1,9 @@
+# b=4 L=1 Q=2 A=3 I_b=[2,3) |I_b|=1 b^L/|I_b|=4.000
+# len(n^2),len(n^3) at lo: 2 2 ; at hi-1: 2 2 ; len(n)=1
+# classes mod 3: 0 2
+# class 2 mod 3 b=4 L=1 count=1 count^-1/2=1.0000e+00 L1=0 L2=1
+# mask |S| maxabs argmax(c_0..c_{L-1}) rms_over_units maxconst at_c1 prodGauss_at_argmax
+1 1 1.0000e+00 (1) 1.0000e+00 1.0000e+00 1.0000e+00 7.0711e-01
+# A_b b=4 L=1 count=1 count^-1/2=1.0000e+00 L1=0 L2=1
+# mask |S| maxabs argmax(c_0..c_{L-1}) rms_over_units maxconst at_c1 prodGauss_at_argmax
+1 1 1.0000e+00 (1) 1.0000e+00 1.0000e+00 1.0000e+00 7.0711e-01

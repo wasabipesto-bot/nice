@@ -1,0 +1,10 @@
+(a) curvature identity: max relative residual 1.096e-62 ; mixed difference inside xy[min,max]|z''| and negative in 2000 of 2000
+(b) twist difference identity failures: 0 of 2000
+(c) carry linearisation G_t: failures 0 of 27000
+(d) digit Fourier factorisation: max |direct - product| = 9.38e-15; max |factor|*(1+|u|) = 1.964
+(e) sec.5 mass <= product of costs: violations 0 ; mass/bound ratios [0.248, 0.15, 0.142, 0.158, 0.284, 0.104, 0.172, 0.06, 0.207, 0.256, 0.21, 0.327, 0.258, 0.165, 0.28]
+    cost of unused digit (b, cost; compare C log 2b): [(3, 2.333), (4, 2.544), (5, 2.7), (6, 2.824), (7, 2.927)]
+    max cost of an arbitrary factor / b: 0.7793333333333333
+(f) fibres larger than gcd(2,b): 0
+(g) class count above p+1: 0 ; max count/(p+1) = 0.75
+(h) box inequality failures: 0 of 300

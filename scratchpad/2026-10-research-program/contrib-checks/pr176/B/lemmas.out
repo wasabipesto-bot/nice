@@ -1,0 +1,23 @@
+A root interval endpoints (v-intervals, exact) and sieve class, admissible 4<=b<=60: PASS 35 bases, 0 failures
+B wrap identity (square difference linear in old digit), 2<=b<=40: PASS 44278 cases
+C at most two preimages (one for odd b), 2<=b<=128, all units: PASS max preimages 2
+D expansion (13) exact: PASS 3000 x 16 vertices
+E identity (14): alternating sum of B_J^2 = 2(D01 D23 + D02 D13 + D03 D12): PASS 20000 random integer inputs
+E2 pairing with carries fixed: mixed difference (C03,C12) = 2, (C03,C13) = 0: PASS 5000 cases
+F digit of a vertex = (sum of input digits + incoming carry) mod b; carries <= 10: PASS max carry 8
+G four-corner identity of section 2 (exact rationals, actual digit placement): PASS 3000 cases
+H digit Fourier majorant: |coef| <= C prod 1/(1+|u_i|), u_i = digit_i(m) - A_i centered: PASS worst ratio C = 1.212
+H digit Fourier majorant: |coef| <= C prod 1/(1+|u_i|), u_i = digit_i(m) - A_i centered: PASS worst ratio C = 1.212
+I spacing: t-increment >= h/(bN) on [N/b, N): PASS 2100 cases
+MUTANT I' spacing bound 10 b^3 times larger (must fail): PASS detected in 2100 cases
+J pieces of the three floors <= 1 + sum of ranges: PASS 400 cases
+MUTANT J' pieces <= 1 + max range (must fail): PASS detected in 105 cases
+K (20) differences of m0 on the 1/b^(7k) grid: PASS 2000 cases
+MUTANT K' F12 beyond b^(7k) (must fail): PASS detected in 1415 cases
+MUTANT B' wrap identity without s^2 (must fail): PASS detected in 7766 cases
+MUTANT B'' wrap identity ignoring the incoming carry (must fail): PASS detected in 8326 cases
+MUTANT C' non-unit multiplier: more than two preimages (must fail): PASS detected for 37 (b, c)
+MUTANT E' identity (14) with a wrong partner (must fail): PASS detected in 1810 cases
+MUTANT F' vertex digit without the incoming carry (must fail): PASS detected in 549 digits
+MUTANT G' four-corner with U in ordinary digit order (must fail): PASS detected in 1357 cases
+MUTANT G'' mixed term over D instead of D^2 (must fail): PASS detected in 1473 cases

@@ -1,0 +1,12 @@
+start 2026-12-26T13:21:59Z module Slopes
+free: total 15 avail 14
+aa2ea5b145431190a70cf902a0a95aa959db46a667dfab56a594464566ea9974  src/Slopes.lean
+'Lumen.Slopes.oddSieve' depends on axioms: [propext, Quot.sound]
+'Lumen.Slopes.wrapped' depends on axioms: [propext, Quot.sound]
+'Lumen.Slopes.mixed' depends on axioms: [propext, Quot.sound]
+'Lumen.Slopes.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Slopes.twoPreimages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Slopes.complementary' depends on axioms: [propext]
+'Lumen.Slopes.expansion' depends on axioms: [propext]
+=== wall 11.2 s, peak RSS 1.83 GiB (1913852 KiB), exit 0
+rc 0 end 2026-12-26T13:22:10Z

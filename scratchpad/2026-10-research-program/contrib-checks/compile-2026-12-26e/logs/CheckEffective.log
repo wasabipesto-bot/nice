@@ -1,0 +1,27 @@
+start 2026-12-26T14:03:12Z module CheckEffective
+free: total 15 avail 14
+78f32479a180db0b7456d2712e95c68afe65e92cff0d627659105228ad61e885  mine/CheckEffective.lean
+@Lumen.Effective.coverMass : ∀ {u : ℝ}, 2 ^ 40 ≤ u → ∀ {j j₀ : ℕ}, j ≤ 48000 → 1 / 160 < 1 / 80 - ↑(j - j₀) / u
+Lumen.Effective.noCover : ∀ (cover : ℕ → Prop),
+  ∀ a ≤ 48005,
+    ∀ (j₀ : ℕ),
+      a ≤ 47993 ∧ j₀ = 0 ∨ j₀ = 24 →
+        (∀ j ≤ 48000, cover j → ↑j ≤ a - 15998) →
+          (∀ (j : ℕ),
+              j₀ ≤ j →
+                j < 48000 →
+                  cover j →
+                    cover (j + 1) ∨
+                      a ≤ 3 * a - 96000 - ↑j + 12 ∨
+                        a ≤ 2 * ↑j + 3 ∧ (a ≤ 7 * a / 3 - 13 * 48000 / 9 + 8 ∨ a ≤ 24001 ∨ a ≤ 2 * a - 56000 + 7)) →
+            ¬cover j₀
+@Lumen.Effective.recover : ∀ {A G M m r e : ℝ},
+  0 < M → 0 < A → 0 < r → 0 ≤ m → G ≤ 3 * M → A = r ^ 2 * G → e ≤ m / 2 → m ≤ 2 * A / r + e → m ^ 2 / (A * M) ≤ 48
+@Lumen.Effective.roundBound : ∀ {u t z : ℝ},
+  1 < u → 0 < t → t ≤ u ^ 32900 → |z| ≤ u ^ 4100 / u ^ 72000 → |z| * t ^ 2 < 1
+'Lumen.Effective.coverMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Effective.noCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Effective.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Effective.roundBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.4 s, peak RSS 1.74 GiB (1828072 KiB), exit 0
+rc 0 end 2026-12-26T14:03:13Z

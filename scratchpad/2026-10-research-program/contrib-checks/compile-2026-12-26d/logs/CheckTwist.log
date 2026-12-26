@@ -1,0 +1,28 @@
+start 2026-12-26T13:22:31Z module CheckTwist
+free: total 15 avail 14
+06e620f092c3f9ba865aaeb6d69d4bad4d710ea727cd007f1efb2b7552d6459f  mine/CheckTwist.lean
+def Lumen.Twist.poly : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a b c e n => a * n ^ 3 + b * n ^ 2 + c * n + e
+def Lumen.Twist.block : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun G x y u v => (G * x + y) * (u + G * v)
+Lumen.Twist.shift : ∀ (a b c e n d h r : ℝ),
+  Lumen.Twist.poly a b c e (n + d * (r + h)) - Lumen.Twist.poly a b c e (n + d * r) =
+    3 * a * d ^ 3 * h * r ^ 2 + (6 * a * d ^ 2 * h * n + 3 * a * d ^ 3 * h ^ 2 + 2 * b * d ^ 2 * h) * r +
+      (Lumen.Twist.poly a b c e (n + d * h) - Lumen.Twist.poly a b c e n)
+Lumen.Twist.curvature : ∀ (A B C D W x y : ℝ),
+  W * (B ^ 2 - A ^ 2) = x →
+    W * (D ^ 2 - C ^ 2) = x →
+      W * (C ^ 2 - A ^ 2) = y →
+        W * (D ^ 2 - B ^ 2) = y →
+          (B + C - A - D) * W ^ 2 * (A + B) * (C + D) * (A + C) * (B + D) = x * y * (A + B + C + D)
+Lumen.Twist.mixed : ∀ (G x x' y y' u u' v v' : ℤ),
+  Lumen.Twist.block G x y u v - Lumen.Twist.block G x' y u' v - Lumen.Twist.block G x y' u v' +
+      Lumen.Twist.block G x' y' u' v' =
+    G ^ 2 * ((x - x') * (v - v')) + (u - u') * (y - y')
+@Lumen.Twist.impossible : ∀ {a b t : ℝ} {m : ℤ}, t + |b| < |a| → |a| + |b| + t < 1 → |a + b - ↑m| ≤ t → False
+'Lumen.Twist.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Twist.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Twist.mixed' depends on axioms: [propext, Quot.sound]
+'Lumen.Twist.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.4 s, peak RSS 1.74 GiB (1829044 KiB), exit 0
+rc 0 end 2026-12-26T13:22:32Z

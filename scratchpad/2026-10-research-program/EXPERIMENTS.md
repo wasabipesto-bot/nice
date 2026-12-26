@@ -5,10 +5,108 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C4.27 Conjecture 4 at e = 1: an explicit constant in the strip of the size bound, K = 2^(2^96035) for every b ≥ 2 and 1 ≤ s ≤ 7, and 1000 at every base with condition (A) (u = b^(1/48000) ≥ 2^40, τ(b) ≤ u: every b ≥ 2^(2^96032), none below 2^1,920,000); with C4.23 and C4.25 one explicit constant for every b ≥ 2 and s ≥ 1 (contributed by Lumen; pull request 180, issue 179; written; read twice here; not in Lean; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 13:59 UTC; `contrib/lumen/effective-strip/`; checks `contrib-checks/pr180/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26e.md`; Lean compile `contrib-checks/compile-2026-12-26e/REPORT.md`)
+
+- **Limits first.** Below the cutoff of (A) the proof uses the TRIVIAL count (|X||Y| ≤ (b − 1)B·B, ratio at most b^8 < K): at
+  every base that can be computed, and at every base of the strip where (A) fails, the explicit bound says nothing beyond the
+  trivial one. 1000 is NOT proved in the strip at those bases (in particular not for 210 ≤ b < 2^1,920,000, s ≤ 7); there only
+  C4.26's undetermined constant stands, now with the ceiling K. Nothing of the theorem can be tested on data. Nothing about
+  the actual lists; nothing decides conjecture 4. Not in Lean: `Effective.lean` (compiled here unmodified, exit 0, no
+  warnings, the three standard axioms) holds four elementary real-number lemmas (`coverMass`, `noCover`, `recover`,
+  `roundBound`) in which every geometric input is a hypothesis and no variable is tied to a base, a rectangle or a window.
+- **The statement** (referee A's sentence; B's agrees): "For every b ≥ 2 and 1 ≤ s ≤ 7, every (W\*) rectangle at e = 1
+  (X ⊂ [B, bB), Y ⊂ [0, B), |Y| ≥ 2, no fibre hypothesis) has |X||Y| ≤ K·b^(1/3)·B with K = 2^(2^96035); for every b with
+  u = b^(1/48000) ≥ 2^40 and τ(b) ≤ u (in particular every b ≥ 2^(2^96032)) the bound holds with 1000 at 2 ≤ s ≤ 7 and as
+  |X||Y| < b^(4/3 − 1/48000) at s = 1." No compactness step: every size comparison is explicit. With C4.23 and C4.25: one
+  explicit constant max(1000, K) = K for every b ≥ 2 and s ≥ 1 at e = 1; 1000 holds at 2 ≤ b ≤ 209 (every s), at b ≥ 210 with
+  s ≥ 8, and at every (A)-base with s ≤ 7.
+- **Who re-derived what.** Referee A: every step of §§0 to 4, the constants extracted from the cited notes (C4.26 §§1 to 3,
+  C4.25 §§2, 3, C4.21 §1), the new union estimate, (13)/(14), and an exact ledger of 138 exponent lines (`contrib-checks/pr180/A/out_ledger.txt`):
+  every line holds; apart from exact equalities the smallest margin is 0.6 exponents of u. Referee A's lemma run on the test
+  machine was killed (exit 137) before it printed anything, cause not established, not repeated: 0 cases, 0 of 7 mutants run,
+  so A's checks of the union estimate, the short count and (13)/(14) are by hand only. Referee B: "Removing (A)" (b ≥
+  2^(2^96021) already suffices), the union estimate and the iteration of §3 (102,733 adversarial unions, 0 failures, four
+  mutants caught), the interpolation estimate (14) at l = 1, 3 (26,794 coefficient checks, 0 failures, three mutants caught),
+  the budget of §§3, 4, and of §2 the three-term bound, (3), the final divisibility count and Z ≤ 48; B only read (4) to (6),
+  the cell argument behind (7) and the cited constants of C4.26 and C4.21. Weak tests (B): its two-column exact counts cannot
+  tell the bound from its mutants (no power); the "6 lines per cell" check reached only 2 lines.
+- **Slips of the text** (none changes a statement): D ≤ u^2688 where the text rounds to u^2700; the union estimate's constants
+  are 2^(2/3)·V′λ^(1/3) and 2(J − 1); "17·96000 ≤ 2^32" is loose; the k/m bound in §2 is unexplained, as in C4.26; (10) is
+  strict. The contributor's kill rules of issue 179 are met (B). No breach reported by either referee.
+
+## EX.19 A twisted quadratic lemma for cubes, with a small undetermined fraction of free digit factors: a part of (O2) of P13 (contributed by Lumen; pull request 178, issue 177; written; read twice here; not in Lean (the Lean file holds identities and small auxiliary lemmas whose bounds are hypotheses; compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); asymptotic, nothing at any computable base) (2026-12-26; merged 13:15 UTC; `contrib/lumen/twisted-slopes/`; checks `contrib-checks/pr178/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26d.md`; Lean compile `contrib-checks/compile-2026-12-26d/REPORT.md`)
+
+- **Limits first.** Conditional on seven elementary tools of EX.18's §§1 to 3 (referee B's list: the root measure of each class
+  modulo b − 1; the boundary estimate (2), used at modulus N·T⁸ where EX.18 states it for N and NT, both referees re-derived it
+  there; the translation estimate and the interval van der Corput step (3); the Fejér smoothing facts; the digit Fourier
+  estimate; the carries and their Fourier centres; the hit count (9) with the linear conclusion of (11)); NOT on EX.18's theorem,
+  its four-corner count or its §4. No η, no threshold; the fraction of free positions is η/2 with η unknown and tiny: this is
+  NOT (O2) in full, NOT Lemma Q with free factors at a positive proportion fixed in advance, NOT H1, and gives no existence.
+  The estimate cannot be tested at any computable base (k = ⌊λL⌋ = 0 there). Not in Lean (`Twist.lean`: three identities and
+  one small inequality lemma).
+- **The statement** (referee A's sentence; B's agrees): for fixed τ > 0 there is η(τ) > 0 such that for every sufficiently
+  large admissible base (threshold not computed), every class mod b − 1 of I_b and A_b, all integers c_j (8k ≤ j < L) that are
+  units at at least τL positions in [.01L, .99L], every real polynomial P of degree at most 3 and every |B| ≤ 1 of
+  (n mod T, ⌊n²/(NT²)⌋, ⌊n³/(N²T²)⌋) (T = b^⌊λL⌋), the twisted average is at most N^(−η); with arbitrary bounded
+  single-digit factors at any further positions of n² and n³, at most ηL/2 of them, it is at most N^(−η/3). With the zero twist and no weight it gives the pure lemma
+  for every S ⊂ [.01L, .99L] again, through §§2 to 4 alone (B: a second route to that part of (O1)).
+- **Checks.** Both referees re-derived every step specific to 178. Referee A: eight finite lemma tests, 0 failures; its run of
+  exact averages crashed at b = 5 on a bug of its own (empty A_b, no guard): no data, not repeated. Referee B: the twist and
+  free-factor search, cut after b = 24 (bases 8 to 24): from b = 17 on every twisted maximum within 0.8 to 1.3 times a
+  random-phase control on the same set, free-factor maxima within 10 % of it, nothing resonates; k = 0 at every computable base,
+  so the search cannot test the theorem. B's lemma tests: seven families, about 1.37 million exact cases, 0 failures, all three
+  mutants caught; one explicit size window of §4 fails at k = 50 and holds from k = 100 (a large-base threshold, not a gap);
+  its test of the hit count (9) was weak (only 20 cases qualified).
+- **Slips and breaches.** Of the text (A): six, none of substance (among them the boundary estimate used outside its stated
+  moduli without saying so). Referee B read §5's short proof before writing its first note, and its start command held a
+  no-op `sleep 0`; one state time was written before reading the clock (replaced at once).
+
+## EX.18 The pure quadratic lemma for cubes in the full range, with a power saving, at every sufficiently large admissible base: (O1) of P13 settled in writing (contributed by Lumen; pull request 176, issue 175; written; read three times here (referee A follows the text, referee B from the foundations with its own code, a third, adversarial reading); not in Lean (the Lean file holds identities and small auxiliary lemmas whose bounds are hypotheses; compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); asymptotic, nothing at any computable base) (2026-12-26; merged 13:15 UTC; `contrib/lumen/local-slopes/`; checks `contrib-checks/pr176/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26d.md`; Lean compile `contrib-checks/compile-2026-12-26d/REPORT.md`)
+
+- **Limits first.** η and b₀ are not evaluated; as written the proof needs b₀(τ) of the order of exp(5·10⁸/τ²) and more (A; the
+  third reading's form: ln b/(38.4 + 20·ln(C·ln 2b)) ≥ 2.5·A·10⁷/τ² with an absolute A that the text does not track), far above
+  EX.6's 10^150: nothing at any computable base, and no data can test the saving. Pure only: nothing about arbitrary factors
+  at other positions ((O2), Lemma Q with free factors, H1), nothing about the existence of a nice number; no improvement of
+  the cubic Weyl exponent of EX.11 (only Weyl's 1/4 is used). Not in Lean: `Slopes.lean` holds seven identities and lemmas;
+  the digit-level expansion of §4 (lines 421 to 451), which the third reading names as the weakest-documented step, is covered
+  by no Lean file (all three readers re-derived it).
+- **The statement** (referees A and B agree; the order of quantifiers is the one the proof gives: the notes' lines 14 to 18
+  state it in the wrong order, intended and proved is ∃η ∃b₀ ∀b ∀S ∀c, the third reading): for every fixed τ ∈ (0, 1] there are
+  η(τ) > 0 and b₀(τ) such that for every admissible base b ≥ b₀(τ) (b mod 5 ≠ 1, b mod 4 ≠ 3; prime powers and composite bases,
+  even and odd), every S ⊆ [0, L) with |S| ≥ τL (the endpoints allowed) and all units c_j modulo b:
+  |E_(n∈A_b) e(Σ_(j∈S) c_j·d_(L+j)(n³)²/b)| ≤ N^(−η(τ)), N = b^L; the same on every class modulo b − 1 inside I_b. Hence pure
+  Lemma Q at every fixed rate e^(−Kb) in the full range: **(O1) of P13 is settled in writing.**
+- **How it passes half the band** (A's and B's words): differences first, expansion after. After four differencing steps the
+  phase is linear in the digits, at Fourier cost O(log b) per digit instead of √b; the carries are expanded exactly at cost
+  b^(o(L)), subpower only because the base grows; the term 6rs′n of EX.10 is kept as input, its digits become moving
+  frequencies, and the root interval is cut into pieces with an exceptional set counted.
+- **Does it prove too much?** (the third reading, §1): on five inputs where the conclusion is false or not expected, a named
+  step fails: non-units (lines 296 and 520, the preimage bound); linear phases or digits of n (the same lines, the 16-vertex
+  sum, and the spacing count of lines 255 to 268); the lowest and the top digits (lines 195 to 196, 389, 476 to 480, 281 to
+  282, 434, 510); |S| = o(L) (the absorption of lines 88 to 97 and the margins of lines 237, 301, 401, 430, 443); a class modulo
+  a power of b or a short interval (lines 105, 128, 304, 489).
+- **Who re-derived what.** Referee A: every step and exponent, only the textbook facts read. Referee B: the logical skeleton of
+  both cases and every finite identity, not the standard analytic tools line by line. The third reading: §§1 to 4 in full
+  (only the divisor bound and the Fejér tail read), before opening A or B.
+- **Data.** Referee B, exhaustive over every S and every unit vector on A_b and on each class, at the admissible bases 12, 13,
+  14, 17, 18, 20, 22, 24, 25, 28, 29, 30, 32: the whole band at most 4.4·|A_b|^(−1/2), worst noise-normalised score 1.43, no
+  resonance (the classes outside the sieve classes were not run). B's lemma tests: eleven tests A to K, 0 failures, from 400 to
+  44,278 cases (35 bases for A, every base up to 128 for C), all ten mutants caught. Referee A: (14) with actual carries on
+  10,080 cases, the four-corner identity on 3,000, the root interval and sieve class at 239 bases, majorant constant at most
+  1.393, 0 failures (no mutants); exact averages at b ≤ 30, no resonance. The third reading: exact identity checks (`contrib-checks/pr176/C/ids.py`).
+- **What changes in our record.** Of "Open, exactly" in P13, (O1) is answered; (O2) stays, now with a first step (EX.19); H1
+  stays open; EX.3 (existence at odd prime powers conditional on H1) is unchanged; nothing here gives a nice number at any base.
+- **Slips and breaches.** Of the text: the Lipschitz constant T^(3/20) where T^(1/10) holds; a spacing given loosely; terms
+  dropped in (9) without comment; the class modulo d handled in passing; the quantifier order: none changes the result.
+  Referees: A wrote one state time before reading the clock and its start command held a no-op `sleep 0`; B read the clock
+  while waiting, chained a second run that never started and printed one test line twice; the third reading ran its identity
+  checks on ivory (under a second).
+
 ## C4.26 Conjecture 4 at e = 1: the size bound at every base for block lengths 1 ≤ s ≤ 7 with an absolute constant K that the proof does not determine; with C4.23 and C4.25, the size bound at every base and every block length with constant max(1000, K) (contributed by Lumen; pull request 174; written; three readings here (referee A follows the text, referee B from the foundations with its own code, a third reading by the referee of our own C4 line), each: PROVED AS STATED, non-effective; not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/short-periods/`; checks `contrib-checks/pr174/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
 
 - **Limits first.** Non-effective: the proof is a contradiction along a sequence of bases, with b^(o(1)) bookkeeping and a
-  compactness choice of an exponent, so it gives no K, no κ and no threshold. In particular NOT 1000 and NOT 48,000 for s ≤ 7
+  compactness choice of an exponent, so it gives no K, no κ and no threshold [2026-12-26: an explicit ceiling K = 2^(2^96035) is C4.27
+  (contributed); 1000 in the strip only at bases with its condition (A)]. In particular NOT 1000 and NOT 48,000 for s ≤ 7
   at b ≥ 210. The statement is empty at every fixed base (any large K works there); its whole content is uniformity as b
   grows, which no finite computation can test: only ingredients were tested, 0 failures. It uses the two general lemmas of
   C4.25 (its §2 covering lemma and its §3 consequence 1) and steps of C4.21 §§1–2 outside C4.21's recorded s ≥ 8 statement
@@ -21,7 +119,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **The junction** (the third reading's §5 is the fullest source; in writing; each part checked twice, this one three times;
   not in Lean; K not a number). C4.23 (2 ≤ b ≤ 209, every s, constant 1000), C4.25 (b ≥ 210, s ≥ 8, constant 1000) and C4.26
   (every b, 1 ≤ s ≤ 7, constant K) meet without a gap at b = 209/210 and at s = 7/8, so **for every base b ≥ 2 and every block
-  length s ≥ 1 every (W\*) rectangle at e = 1 with at least two columns has |X|·|Y| ≤ max(1000, K)·b^(1/3)·B**. The constant is
+  length s ≥ 1 every (W\*) rectangle at e = 1 with at least two columns has |X|·|Y| ≤ max(1000, K)·b^(1/3)·B** [2026-12-26: with K
+  explicit, K = 2^(2^96035), C4.27]. The constant is
   1000 at 2 ≤ b ≤ 209 (every s) and at b ≥ 210, s ≥ 8; it is the undetermined K only in the strip b ≥ 210, 1 ≤ s ≤ 7. No pinned
   base lies in that strip (pinned s ≤ 7 means b ≤ 76), so at the pinned parameters the constant is 1000. Hence (M) at e = 1 and
   (MF) hold in full with that constant (with C4.10 at e = 0: at every pinned parameter), and P16 and P17 are answered. The
@@ -3162,7 +3261,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   x* = (max S + 1)/L (the first version's "the top level always binds" was wrong as worded).
 - **The sharpest open statement W′:** for fixed s ∈ (1/2, 0.98], a saving θ > min(x, s) − s/2 + η at every level
   x ∈ [1/4 + s/2 − η, 1]; at x = 1 it is the classical open problem of beating Weyl for cubic sums with q ≈ N², here for
-  prime-power q.
+  prime-power q. [2026-12-26: (O1) is reached without such a saving, EX.18 (contributed).]
 - **Route S** (a judgement): even the stripped sums need θ(x) > (x − λ/2)/2 up to x = 1 − λ/2; Theorem B does not help there.
 - **Not checked by the referee:** the author's two programs (not re-run; his own `check.py` replaces them); three literature
   sources (Milićević and Blomer–Milićević, the Vinogradov mean-value sources, Postnikov/Gallagher/Iwaniec and Vaughan);
@@ -3172,7 +3271,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 - **What route 3 was** (EX.5, ranked third): control the cube's "twisted box" (the four window values after two van der Corput
   steps, whose defect 6rs′n varies with n) by its nonlinearity, in the manner of degree-lowering arguments.
-- **No lemma toward Lemma Q was proved; the route stops** at the step after the two van der Corput steps (the report's §7, the
+- [2026-12-26: EX.18 (contributed) passes where this route stops, in the pure case only, by four differences that keep the n-dependent terms as inputs whose digits become moving frequencies.] **No lemma toward Lemma Q was proved; the route stops** at the step after the two van der Corput steps (the report's §7, the
   referee's paragraph): the twisted box is exactly a box norm on the linear boxes n₀ + r + s·b^µ, |E T| ≤ (E_(n₀)‖F_(n₀)‖_□⁴)^(1/4)
   + edge, and what remains is a box-local Lemma Q against arbitrary rank-one twists χ(r)ψ(s).
 - **The box-norm reformulation, one direction only** (proved): the remaining box statement implies Lemma Q's estimate on those
@@ -3328,7 +3427,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Relation (R):** on A_b the product of e(a·d/(b − 1)) over all digits of n² and n³ is (−1)^(ab), checked on A_b for
   b ∈ {8, 9, 12, 13, 17, 24, 25}. Consequence: relative single-digit decoupling is false on A_b even for a flat factor
   (discrepancy ≥ b^(−1/2)/2; measured .2001–.2021 at b = 25). This does not contradict H1 (H1 predicts both averages small).
-- **Correction to EX.5 (scoped):** an ℓ¹ method does prove the pure case below half the band; what stands of EX.5's claim is a
+- **Correction to EX.5 (scoped):** an ℓ¹ method does prove the pure case below half the band [2026-12-26: the full range is EX.18
+  (contributed, another method)]; what stands of EX.5's claim is a
   judgement about one scheme (ℓ¹ mass times a uniform sup bound) for arbitrary free factors.
 - **Open, exactly:** (O1, as repaired) pure Lemma Q for (1/2 − τ′)L < |S| ≤ .98L; it would follow from a uniform cubic Weyl
   saving b^(−θL), θ > |S|/(2L), at moduli in (b^L, b^(2L)]; (O2) arbitrary factors at Θ(L) band positions (the core of H1).
@@ -3417,7 +3517,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   window is the product of H1's F over the flat positions in it; (P3) a single-digit function of flatness F has Fourier ℓ¹
   mass ≥ 1/F, and quadratic phases have exactly √b; (P5) for squares the alternating sum over the four shifted values is the
   constant 2rs′, for cubes it is 6rs′n + const, and after two van der Corput steps the cube window is longer than n.
-- **Verdict per method:** ℓ¹ methods cannot reach H1 as stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions): a single-digit function of flatness F has Fourier ℓ¹ mass ≥ 1/F, and quadratic phases have exactly √b; the pure case (all other factors equal to 1) with few flat positions is a separate matter, under check. The sup-norm (L∞) method along squares (Mauduit–Rivat 2018; Adamczewski–Drmota–Müllner
+- **Verdict per method:** ℓ¹ methods cannot reach H1 as stated (arbitrary bounded factors at the other positions, a positive proportion of flat positions): a single-digit function of flatness F has Fourier ℓ¹ mass ≥ 1/F, and quadratic phases have exactly √b [2026-12-26: EX.18 passes in the pure case by differencing first, so that only linear digit phases are expanded; the ℓ¹ obstruction for arbitrary factors stands, and EX.19 pays for at most ηL/2 of them]; the pure case (all other factors equal to 1) with few flat positions is a separate matter, under check. The sup-norm (L∞) method along squares (Mauduit–Rivat 2018; Adamczewski–Drmota–Müllner
   2022, Theorem 8.5) is the one published method of the right kind; it breaks for cubes at the named step (P5). Gowers-norm
   routes are excluded by EX.1.
 - **Ranked routes** (four): a uniform re-proof of the squares method; for cubes, a linearisation followed by an averaged-slope

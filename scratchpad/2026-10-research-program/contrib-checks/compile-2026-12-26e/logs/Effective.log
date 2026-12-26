@@ -1,0 +1,9 @@
+start 2026-12-26T14:03:01Z module Effective
+free: total 15 avail 14
+e2c35b8009e240730ff09c3a41fb8befe946f3088a9a6b8c1b5b9ffea6aaf9ab  src/Effective.lean
+'Lumen.Effective.coverMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Effective.noCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Effective.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Effective.roundBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.3 s, peak RSS 1.78 GiB (1863384 KiB), exit 0
+rc 0 end 2026-12-26T14:03:04Z

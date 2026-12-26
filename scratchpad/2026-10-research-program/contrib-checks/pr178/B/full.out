@@ -1,0 +1,121 @@
+b=8 L=2 |A|=2 int,c=1    pure=0.3827 pure_maxclass=1 | best_twist=1 (rational) best_maxclass=1 | model_prodF=0.532 |A|^-1/2=0.707
+b=8 L=2 |A|=2 int,c=rnd  pure=0.3827 pure_maxclass=1 | best_twist=1 (rational) best_maxclass=1 | model_prodF=0.532 |A|^-1/2=0.707
+b=8 L=2 |A|=2 full,c=1   pure=0.7071 pure_maxclass=1 | best_twist=1 (rational) best_maxclass=1 | model_prodF=0.283 |A|^-1/2=0.707
+b=8 L=2 |A|=2 int,c=adv  pure=0.9239 pure_maxclass=1 | best_twist=1 (rational) best_maxclass=1 | model_prodF=0.532 |A|^-1/2=0.707
+b=8 L=2 |A|=2 CONTROL    pure=1 pure_maxclass=1 | best_twist=1 (none) best_maxclass=1 | model_prodF=1 |A|^-1/2=0.707
+b=8 L=2 |A|=2 CONTROL    free u=1: max L1=1 at pos sq0-1 (pure 0.7071; ratio 1.41; b^(u/2)=2.83)
+b=8 L=2 |A|=2 CONTROL    free u=2: max L1=1 at pos sq0,sq1 (pure 0.3827; ratio 2.61; b^(u/2)=8)
+b=8 L=2 |A|=2 int,c=1    free u=1: max L1=1 at pos sq0-1 (pure 0.3827; ratio 2.61; b^(u/2)=2.83)
+b=8 L=2 |A|=2 int,c=1    free u=2: max L1=1 at pos sq0,sq1 (pure 0.3827; ratio 2.61; b^(u/2)=8)
+b=8 L=2 |A|=2 full,c=1   free u=1: max L1=1 at pos sq0-1 (pure 0.7071; ratio 1.41; b^(u/2)=2.83)
+b=8 L=2 |A|=2 full,c=1   free u=2: max L1=1 at pos sq0,sq1 (pure 0.7071; ratio 1.41; b^(u/2)=8)
+b=9 L=2 |A|=5 int,c=1    pure=0.7436 pure_maxclass=1 | best_twist=0.9991 (random+asc) best_maxclass=1 | model_prodF=0.534 |A|^-1/2=0.447
+b=9 L=2 |A|=5 int,c=rnd  pure=0.4304 pure_maxclass=1 | best_twist=0.9964 (rational+asc) best_maxclass=1 | model_prodF=0.476 |A|^-1/2=0.447
+b=9 L=2 |A|=5 full,c=1   pure=0.6358 pure_maxclass=1 | best_twist=0.9987 (random+asc) best_maxclass=1 | model_prodF=0.286 |A|^-1/2=0.447
+b=9 L=2 |A|=5 int,c=adv  pure=0.7436 pure_maxclass=1 | best_twist=0.9986 (rational+asc) best_maxclass=1 | model_prodF=0.534 |A|^-1/2=0.447
+b=9 L=2 |A|=5 CONTROL    pure=0.1064 pure_maxclass=1 | best_twist=0.9964 (rational+asc) best_maxclass=1 | model_prodF=1 |A|^-1/2=0.447
+b=9 L=2 |A|=5 CONTROL    free u=1: max L1=1 at pos sq2-1 (pure 0.6977; ratio 1.43; b^(u/2)=3)
+b=9 L=2 |A|=5 CONTROL    free u=2: max L1=1 at pos sq0,sq1 (pure 0.8692; ratio 1.15; b^(u/2)=9)
+b=9 L=2 |A|=5 int,c=1    free u=1: max L1=1 at pos sq2-1 (pure 0.7436; ratio 1.34; b^(u/2)=3)
+b=9 L=2 |A|=5 int,c=1    free u=2: max L1=1 at pos sq0,sq1 (pure 0.7436; ratio 1.34; b^(u/2)=9)
+b=9 L=2 |A|=5 full,c=1   free u=1: max L1=1 at pos sq2-1 (pure 0.6358; ratio 1.57; b^(u/2)=3)
+b=9 L=2 |A|=5 full,c=1   free u=2: max L1=1 at pos sq0,sq1 (pure 0.6358; ratio 1.57; b^(u/2)=9)
+b=10 L=2 |A|=24 int,c=1    pure=0.07108 pure_maxclass=0.8727 | best_twist=0.7448 (rational+asc) best_maxclass=0.9319 | model_prodF=0.488 |A|^-1/2=0.204
+b=10 L=2 |A|=24 int,c=rnd  pure=0.1564 pure_maxclass=0.3333 | best_twist=0.7174 (rational+asc) best_maxclass=0.7777 | model_prodF=0.544 |A|^-1/2=0.204
+b=10 L=2 |A|=24 full,c=1   pure=0.1684 pure_maxclass=0.8552 | best_twist=0.6644 (rational+asc) best_maxclass=0.9011 | model_prodF=0.238 |A|^-1/2=0.204
+b=10 L=2 |A|=24 int,c=adv  pure=0.1564 pure_maxclass=0.3333 | best_twist=0.7174 (rational+asc) best_maxclass=0.7777 | model_prodF=0.544 |A|^-1/2=0.204
+b=10 L=2 |A|=24 CONTROL    pure=0.3424 pure_maxclass=0.7327 | best_twist=0.6856 (rational+asc) best_maxclass=0.8254 | model_prodF=1 |A|^-1/2=0.204
+b=10 L=2 |A|=24 CONTROL    free u=1: max L1=0.6883 at pos cu4-1 (pure 0.2433; ratio 2.83; b^(u/2)=3.16)
+b=10 L=2 |A|=24 CONTROL    free u=2: max L1=1 at pos sq0,sq2 (pure 0.1172; ratio 8.53; b^(u/2)=10)
+b=10 L=2 |A|=24 int,c=1    free u=1: max L1=0.7119 at pos cu1-1 (pure 0.07108; ratio 10; b^(u/2)=3.16)
+b=10 L=2 |A|=24 int,c=1    free u=2: max L1=1 at pos sq0,sq2 (pure 0.07108; ratio 14.1; b^(u/2)=10)
+b=10 L=2 |A|=24 full,c=1   free u=1: max L1=0.6179 at pos sq2-1 (pure 0.1684; ratio 3.67; b^(u/2)=3.16)
+b=10 L=2 |A|=24 full,c=1   free u=2: max L1=1 at pos sq0,sq2 (pure 0.1684; ratio 5.94; b^(u/2)=10)
+b=12 L=3 |A|=33 int,c=1    pure=0.2221 pure_maxclass=0.2536 | best_twist=0.5592 (rational+asc) best_maxclass=0.6004 | model_prodF=0.201 |A|^-1/2=0.174
+b=12 L=3 |A|=33 int,c=rnd  pure=0.2148 pure_maxclass=0.2708 | best_twist=0.5839 (rational+asc) best_maxclass=0.7536 | model_prodF=0.201 |A|^-1/2=0.174
+b=12 L=3 |A|=33 full,c=1   pure=0.1014 pure_maxclass=0.28 | best_twist=0.5536 (rational+asc) best_maxclass=0.6567 | model_prodF=0.0898 |A|^-1/2=0.174
+b=12 L=3 |A|=33 int,c=adv  pure=0.2385 pure_maxclass=0.3973 | best_twist=0.54 (rational+asc) best_maxclass=0.6462 | model_prodF=0.201 |A|^-1/2=0.174
+b=12 L=3 |A|=33 CONTROL    pure=0.07904 pure_maxclass=0.2993 | best_twist=0.5836 (rational+asc) best_maxclass=0.6723 | model_prodF=1 |A|^-1/2=0.174
+b=12 L=3 |A|=33 CONTROL    free u=1: max L1=0.5576 at pos sq3-1 (pure 0.1632; ratio 3.42; b^(u/2)=3.46)
+b=12 L=3 |A|=33 CONTROL    free u=2: max L1=0.9551 at pos cu2,cu6 (pure 0.05249; ratio 18.2; b^(u/2)=12)
+b=12 L=3 |A|=33 int,c=1    free u=1: max L1=0.5589 at pos cu3-1 (pure 0.2221; ratio 2.52; b^(u/2)=3.46)
+b=12 L=3 |A|=33 int,c=1    free u=2: max L1=1 at pos sq3,cu3 (pure 0.2221; ratio 4.5; b^(u/2)=12)
+b=12 L=3 |A|=33 full,c=1   free u=1: max L1=0.5954 at pos sq2-1 (pure 0.1014; ratio 5.87; b^(u/2)=3.46)
+b=12 L=3 |A|=33 full,c=1   free u=2: max L1=0.9898 at pos sq2,cu2 (pure 0.1014; ratio 9.76; b^(u/2)=12)
+b=13 L=3 |A|=36 int,c=1    pure=0.1228 pure_maxclass=0.2551 | best_twist=0.6286 (rational+asc) best_maxclass=0.7458 | model_prodF=0.225 |A|^-1/2=0.167
+b=13 L=3 |A|=36 int,c=rnd  pure=0.09087 pure_maxclass=0.1857 | best_twist=0.6546 (rational+asc) best_maxclass=0.6908 | model_prodF=0.203 |A|^-1/2=0.167
+b=13 L=3 |A|=36 full,c=1   pure=0.1587 pure_maxclass=0.3466 | best_twist=0.6057 (matched-all+asc) best_maxclass=0.6351 | model_prodF=0.107 |A|^-1/2=0.167
+b=13 L=3 |A|=36 int,c=adv  pure=0.3879 pure_maxclass=0.4278 | best_twist=0.5819 (rational+asc) best_maxclass=0.5916 | model_prodF=0.269 |A|^-1/2=0.167
+b=13 L=3 |A|=36 CONTROL    pure=0.176 pure_maxclass=0.2824 | best_twist=0.5956 (random+asc) best_maxclass=0.6389 | model_prodF=1 |A|^-1/2=0.167
+b=13 L=3 |A|=36 CONTROL    free u=1: max L1=0.6512 at pos cu6-1 (pure 0.1455; ratio 4.47; b^(u/2)=3.61)
+b=13 L=3 |A|=36 CONTROL    free u=2: max L1=1 at pos sq3,sq4 (pure 0.2468; ratio 4.05; b^(u/2)=13)
+b=13 L=3 |A|=36 int,c=1    free u=1: max L1=0.6396 at pos sq3-1 (pure 0.1228; ratio 5.21; b^(u/2)=3.61)
+b=13 L=3 |A|=36 int,c=1    free u=2: max L1=1 at pos sq3,sq4 (pure 0.1228; ratio 8.15; b^(u/2)=13)
+b=13 L=3 |A|=36 full,c=1   free u=1: max L1=0.6402 at pos cu1-1 (pure 0.1587; ratio 4.03; b^(u/2)=3.61)
+b=13 L=3 |A|=36 full,c=1   free u=2: max L1=1 at pos sq3,sq4 (pure 0.1587; ratio 6.3; b^(u/2)=13)
+b=14 L=3 |A|=62 int,c=1    pure=0.06851 pure_maxclass=0.155 | best_twist=0.4715 (rational+asc) best_maxclass=0.5223 | model_prodF=0.163 |A|^-1/2=0.127
+b=14 L=3 |A|=62 int,c=rnd  pure=0.007167 pure_maxclass=0.154 | best_twist=0.456 (rational+asc) best_maxclass=0.5263 | model_prodF=0.204 |A|^-1/2=0.127
+b=14 L=3 |A|=62 full,c=1   pure=0.0407 pure_maxclass=0.1545 | best_twist=0.4522 (rational+asc) best_maxclass=0.5304 | model_prodF=0.066 |A|^-1/2=0.127
+b=14 L=3 |A|=62 int,c=adv  pure=0.2221 pure_maxclass=0.4189 | best_twist=0.4317 (rational+asc) best_maxclass=0.5472 | model_prodF=0.186 |A|^-1/2=0.127
+b=14 L=3 |A|=62 CONTROL    pure=0.07832 pure_maxclass=0.2252 | best_twist=0.4376 (rational+asc) best_maxclass=0.4646 | model_prodF=1 |A|^-1/2=0.127
+b=14 L=3 |A|=62 CONTROL    free u=1: max L1=0.4336 at pos sq1-1 (pure 0.16; ratio 2.71; b^(u/2)=3.74)
+b=14 L=3 |A|=62 CONTROL    free u=2: max L1=0.9725 at pos sq1,sq2 (pure 0.1829; ratio 5.32; b^(u/2)=14)
+b=14 L=3 |A|=62 int,c=1    free u=1: max L1=0.4622 at pos sq2-1 (pure 0.06851; ratio 6.75; b^(u/2)=3.74)
+b=14 L=3 |A|=62 int,c=1    free u=2: max L1=0.9781 at pos sq2,sq4 (pure 0.06851; ratio 14.3; b^(u/2)=14)
+b=14 L=3 |A|=62 full,c=1   free u=1: max L1=0.4598 at pos cu2-1 (pure 0.0407; ratio 11.3; b^(u/2)=3.74)
+b=14 L=3 |A|=62 full,c=1   free u=2: max L1=0.9426 at pos sq1,sq2 (pure 0.0407; ratio 23.2; b^(u/2)=14)
+b=17 L=4 |A|=483 int,c=1    pure=0.02461 pure_maxclass=0.02461 | best_twist=0.1589 (matched-all+asc) best_maxclass=0.1589 | model_prodF=0.0659 |A|^-1/2=0.0455
+b=17 L=4 |A|=483 int,c=rnd  pure=0.06983 pure_maxclass=0.06983 | best_twist=0.1653 (rational+asc) best_maxclass=0.1653 | model_prodF=0.0709 |A|^-1/2=0.0455
+b=17 L=4 |A|=483 full,c=1   pure=0.0162 pure_maxclass=0.0162 | best_twist=0.1738 (rational+asc) best_maxclass=0.1738 | model_prodF=0.0266 |A|^-1/2=0.0455
+b=17 L=4 |A|=483 int,c=adv  pure=0.126 pure_maxclass=0.126 | best_twist=0.1665 (matched-all+asc) best_maxclass=0.1665 | model_prodF=0.053 |A|^-1/2=0.0455
+b=17 L=4 |A|=483 CONTROL    pure=0.003844 pure_maxclass=0.003844 | best_twist=0.183 (rational+asc) best_maxclass=0.183 | model_prodF=1 |A|^-1/2=0.0455
+b=17 L=4 |A|=483 CONTROL    free u=1: max L1=0.1933 at pos cu1-1 (pure 0.0352; ratio 5.49; b^(u/2)=4.12)
+b=17 L=4 |A|=483 CONTROL    free u=2: max L1=0.6885 at pos cu8,cu9 (pure 0.03998; ratio 17.2; b^(u/2)=17)
+b=17 L=4 |A|=483 int,c=1    free u=1: max L1=0.1991 at pos cu3-1 (pure 0.02461; ratio 8.09; b^(u/2)=4.12)
+b=17 L=4 |A|=483 int,c=1    free u=2: max L1=0.6849 at pos cu0,cu9 (pure 0.02461; ratio 27.8; b^(u/2)=17)
+b=17 L=4 |A|=483 full,c=1   free u=1: max L1=0.2077 at pos sq5-1 (pure 0.0162; ratio 12.8; b^(u/2)=4.12)
+b=17 L=4 |A|=483 full,c=1   free u=2: max L1=0.6953 at pos cu8,cu9 (pure 0.0162; ratio 42.9; b^(u/2)=17)
+b=18 L=4 |A|=1112 int,c=1    pure=0.04155 pure_maxclass=0.04946 | best_twist=0.1065 (rational+asc) best_maxclass=0.123 | model_prodF=0.0468 |A|^-1/2=0.03
+b=18 L=4 |A|=1112 int,c=rnd  pure=0.02405 pure_maxclass=0.03092 | best_twist=0.1225 (matched-all+asc) best_maxclass=0.1308 | model_prodF=0.0497 |A|^-1/2=0.03
+b=18 L=4 |A|=1112 full,c=1   pure=0.03081 pure_maxclass=0.05354 | best_twist=0.1166 (matched-all+asc) best_maxclass=0.1319 | model_prodF=0.0169 |A|^-1/2=0.03
+b=18 L=4 |A|=1112 int,c=adv  pure=0.05759 pure_maxclass=0.07247 | best_twist=0.1132 (rational+asc) best_maxclass=0.1172 | model_prodF=0.0549 |A|^-1/2=0.03
+b=18 L=4 |A|=1112 CONTROL    pure=0.01917 pure_maxclass=0.03211 | best_twist=0.1161 (matched-all+asc) best_maxclass=0.1287 | model_prodF=1 |A|^-1/2=0.03
+b=18 L=4 |A|=1112 CONTROL    free u=1: max L1=0.133 at pos sq3-1 (pure 0.0179; ratio 7.43; b^(u/2)=4.24)
+b=18 L=4 |A|=1112 CONTROL    free u=2: max L1=0.4843 at pos sq2,cu8 (pure 0.006519; ratio 74.3; b^(u/2)=18)
+b=18 L=4 |A|=1112 int,c=1    free u=1: max L1=0.1478 at pos sq5-1 (pure 0.04155; ratio 3.56; b^(u/2)=4.24)
+b=18 L=4 |A|=1112 int,c=1    free u=2: max L1=0.4961 at pos sq2,cu9 (pure 0.04155; ratio 11.9; b^(u/2)=18)
+b=18 L=4 |A|=1112 full,c=1   free u=1: max L1=0.1234 at pos sq4-1 (pure 0.03081; ratio 4.01; b^(u/2)=4.24)
+b=18 L=4 |A|=1112 full,c=1   free u=2: max L1=0.4864 at pos sq3,cu3 (pure 0.03081; ratio 15.8; b^(u/2)=18)
+b=20 L=4 |A|=10638 int,c=1    pure=0.03182 pure_maxclass=0.0329 | best_twist=0.04829 (matched-sample+asc) best_maxclass=0.05961 | model_prodF=0.0404 |A|^-1/2=0.0097
+b=20 L=4 |A|=10638 int,c=rnd  pure=0.03378 pure_maxclass=0.03789 | best_twist=0.04869 (matched-sample+asc) best_maxclass=0.05417 | model_prodF=0.0518 |A|^-1/2=0.0097
+b=20 L=4 |A|=10638 full,c=1   pure=0.008707 pure_maxclass=0.01365 | best_twist=0.03611 (random+asc) best_maxclass=0.04096 | model_prodF=0.0139 |A|^-1/2=0.0097
+b=20 L=4 |A|=10638 int,c=adv  pure=0.05858 pure_maxclass=0.06509 | best_twist=0.06031 (rational+asc) best_maxclass=0.06452 | model_prodF=0.0518 |A|^-1/2=0.0097
+b=20 L=4 |A|=10638 CONTROL    pure=0.004814 pure_maxclass=0.01944 | best_twist=0.03791 (matched-sample+asc) best_maxclass=0.03989 | model_prodF=1 |A|^-1/2=0.0097
+b=20 L=4 |A|=10638 CONTROL    free u=1: max L1=0.04865 at pos sq3-1 (pure 0.01181; ratio 4.12; b^(u/2)=4.47)
+b=20 L=4 |A|=10638 CONTROL    free u=2: max L1=0.1812 at pos cu3,cu10 (pure 0.01469; ratio 12.3; b^(u/2)=20)
+b=20 L=4 |A|=10638 int,c=1    free u=1: max L1=0.05399 at pos cu1-1 (pure 0.03182; ratio 1.7; b^(u/2)=4.47)
+b=20 L=4 |A|=10638 int,c=1    free u=2: max L1=0.1853 at pos sq4,sq5 (pure 0.03182; ratio 5.82; b^(u/2)=20)
+b=20 L=4 |A|=10638 full,c=1   free u=1: max L1=0.04688 at pos cu9-1 (pure 0.008707; ratio 5.38; b^(u/2)=4.47)
+b=20 L=4 |A|=10638 full,c=1   free u=2: max L1=0.1833 at pos sq3,cu9 (pure 0.008707; ratio 21.1; b^(u/2)=20)
+b=22 L=5 |A|=80406 int,c=1    pure=0.003566 pure_maxclass=0.01442 | best_twist=0.0136 (matched-sample+asc) best_maxclass=0.01751 | model_prodF=0.0117 |A|^-1/2=0.00353
+b=22 L=5 |A|=80406 int,c=rnd  pure=0.001543 pure_maxclass=0.01198 | best_twist=0.01265 (matched-sample+asc) best_maxclass=0.01619 | model_prodF=0.0144 |A|^-1/2=0.00353
+b=22 L=5 |A|=80406 full,c=1   pure=0.007804 pure_maxclass=0.01176 | best_twist=0.01181 (random+asc) best_maxclass=0.01715 | model_prodF=0.00383 |A|^-1/2=0.00353
+b=22 L=5 |A|=80406 int,c=adv  pure=0.01082 pure_maxclass=0.01738 | best_twist=0.01197 (rational+asc) best_maxclass=0.01483 | model_prodF=0.0152 |A|^-1/2=0.00353
+b=22 L=5 |A|=80406 CONTROL    pure=0.002285 pure_maxclass=0.009074 | best_twist=0.01066 (matched-sample+asc) best_maxclass=0.01524 | model_prodF=1 |A|^-1/2=0.00353
+b=22 L=5 |A|=80406 CONTROL    free u=1: max L1=0.01707 at pos cu4-1 (pure 0.002517; ratio 6.78; b^(u/2)=4.69)
+b=22 L=5 |A|=80406 CONTROL    free u=2: max L1=0.07222 at pos sq6,cu1 (pure 0.001839; ratio 39.3; b^(u/2)=22)
+b=22 L=5 |A|=80406 int,c=1    free u=1: max L1=0.0167 at pos cu10-1 (pure 0.003566; ratio 4.68; b^(u/2)=4.69)
+b=22 L=5 |A|=80406 int,c=1    free u=2: max L1=0.07236 at pos sq3,cu11 (pure 0.003566; ratio 20.3; b^(u/2)=22)
+b=22 L=5 |A|=80406 full,c=1   free u=1: max L1=0.01764 at pos sq4-1 (pure 0.007804; ratio 2.26; b^(u/2)=4.69)
+b=22 L=5 |A|=80406 full,c=1   free u=2: max L1=0.07166 at pos sq2,sq4 (pure 0.007804; ratio 9.18; b^(u/2)=22)
+b=24 L=5 |A|=98707 int,c=1    pure=0.007367 pure_maxclass=0.009921 | best_twist=0.01228 (matched-level+asc) best_maxclass=0.01285 | model_prodF=0.00932 |A|^-1/2=0.00318
+b=24 L=5 |A|=98707 int,c=rnd  pure=0.007255 pure_maxclass=0.008368 | best_twist=0.01175 (matched-level+asc) best_maxclass=0.01438 | model_prodF=0.0135 |A|^-1/2=0.00318
+b=24 L=5 |A|=98707 full,c=1   pure=0.002874 pure_maxclass=0.005329 | best_twist=0.01041 (matched-sample+asc) best_maxclass=0.01185 | model_prodF=0.0029 |A|^-1/2=0.00318
+b=24 L=5 |A|=98707 int,c=adv  pure=0.01475 pure_maxclass=0.01587 | best_twist=0.0148 (none+asc) best_maxclass=0.0159 | model_prodF=0.0163 |A|^-1/2=0.00318
+b=24 L=5 |A|=98707 CONTROL    pure=0.002752 pure_maxclass=0.004455 | best_twist=0.01012 (random+asc) best_maxclass=0.01058 | model_prodF=1 |A|^-1/2=0.00318
+b=24 L=5 |A|=98707 CONTROL    free u=1: max L1=0.0168 at pos sq2-1 (pure 0.004294; ratio 3.91; b^(u/2)=4.9)
+b=24 L=5 |A|=98707 CONTROL    free u=2: max L1=0.07193 at pos sq6,cu3 (pure 0.005204; ratio 13.8; b^(u/2)=24)
+b=24 L=5 |A|=98707 int,c=1    free u=1: max L1=0.01662 at pos cu3-1 (pure 0.007367; ratio 2.26; b^(u/2)=4.9)
+b=24 L=5 |A|=98707 int,c=1    free u=2: max L1=0.07196 at pos cu4,cu10 (pure 0.007367; ratio 9.77; b^(u/2)=24)
+b=24 L=5 |A|=98707 full,c=1   free u=1: max L1=0.01476 at pos cu12-1 (pure 0.002874; ratio 5.14; b^(u/2)=4.9)
+b=24 L=5 |A|=98707 full,c=1   free u=2: max L1=0.07198 at pos sq5,cu3 (pure 0.002874; ratio 25; b^(u/2)=24)

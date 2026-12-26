@@ -362,7 +362,121 @@ Nothing here is a result: no statement about an odd base is proved until leg 14 
 - For later legs: `head_band`, `head_initial`, `large_base` (LowHeadInit, leg 12) still hold `he : B.b = 2^s`; pass
   `2^s ≤ B.b` to `leading_transfer`.
 
-## Leg 11 (LowBand): in progress
+## Leg 11 (LowBand): done, commit `0c22b44` "after leg 11"
 
-- State (13:09 UTC, `date -u`): leg started 13:04; eventeo woken 13:05, hold file `~/research/keep-up.n5leg11`, tree clean
-  at `15a558c`, `STALE.txt` empty. Editing LowBand (band block through the real sixth root of b^h, not 2^(s·h/6)).
+- State (13:19 UTC, `date -u`; eventeo powered off 13:19 by `off_if_idle.sh`, hold file removed): the tree compiles, `STALE.txt` empty, `Audit` and `Corollaries` compiled 13:18 after
+  the last edit; local commit `0c22b44`; patch `port-after-leg11.patch` (68 files) in the unsynced folder. Leg
+  started 13:04; eventeo woken 13:05, hold file `~/research/keep-up.n5leg11`.
+- Why the design's replacement was not used: `bandBlock s h = 2^(s·h/6−s−1)` with s = Nat.log 2 b is off from
+  b^(h/6)/(2b) by (b/2^s)^(h/6), unbounded since h ≈ 6·L grows with b; the window [β, 2β) then misses the band
+  (b^(h−1) ≤ r^6 fails). N2 §2.9 (c1b) says the stand-in must become ⌊b^(h/6)⌋-like; done so, as a size.
+- New definition (not a change of an old one): `C3.rootBlock b h := Nat.findGreatest (fun i => (2*b*i)^6 ≤ b^h)
+  (b^h)` (greatest i with (2bi)^6 ≤ b^h). `bandBlock`, `block_size` stay unchanged (P = 2 case).
+- New lemmas (LowBand, `Niceness.C3`; sizes, N2 §2.9; no hypothesis on P): `rootBlock_props`: "(hb : 46656 ≤ b)
+  (hh : 7 ≤ h) : (2*b*rootBlock b h)^6 ≤ b^h ∧ b^h < (2*b*(rootBlock b h+1))^6 ∧ b^(h-1) ≤ ((b-1)*rootBlock b h)^6
+  ∧ 1 ≤ rootBlock b h" (the third from the second by (2b(β+1))^6 ≤ 6^6·max((b−1)β, b)^6 ≤ b^h); `bandBlock_le`:
+  "(he : b=2^s) (hs : 3 ≤ s) (hh : 8 ≤ h) : bandBlock s h ≤ rootBlock b h"; `LegalBand.root_span`: "(hb : 2 ≤ b)
+  (h1 : 1 ≤ β) : 2*b*(β+1) ≤ (b-1)*(8*β)".
+- Restated (no hypothesis on P anywhere): `band_index`: "(hb : 46656 ≤ b) (hh : 7 ≤ h)" and the window
+  `Ico (rootBlock b h) (2*rootBlock b h)` in place of `he : b=2^s`, `hs`, `hl`, `6*(L-1)+2 ≤ h` and bandBlock.
+  `LegalBand.block_card`: `hsb : 2^s ≤ B.b` in place of `he`, conclusion `rootBlock B.b (min …) ≤ card`.
+  `LegalBand.root_cap`, `span_bounds`, `ready`, `build_band`: `hsb : 2^s ≤ b` in `he`'s place (s only a size,
+  thresholds 18 and 120000 kept), conclusions word for word. `span_bounds` now gets its slack from the top of the
+  window, B.b^h < spanRoots^6, and (2K)^3 ≤ b. `population`: statement unchanged (`he : B.b=2^s`, P = 2 only; it
+  has no user in the tree), proof through `bandBlock_le` and the new `block_card`.
+- Definitions or fields changed: none. Heartbeats: none raised; `set_option exponentiation.threshold 512 in` on
+  `span_bounds` only (the literal 2^400 otherwise gives a warning).
+- Call sites (P = 2, `he.ge`): LowHeadInit `bad_heads` (`root_cap`, `ready`) and `head_band` (`span_bounds`;
+  its own statement untouched, leg 12); LowComplete `class_estimate` (`build_band`).
+- Deviations: from the design (§2 row "LowBand") as above: a new block through the sixth root, not
+  `b·bandBlock ≤ 2^(s·h/6) < 4·b·bandBlock` (that inequality pair does not give the band for b ≠ 2^s).
+- Compiled: 65 Lean processes 13:11–13:18, 381 s; one failure (LowBand: `norm_num` does not evaluate 2^400, replaced
+  by `decide`); no refusals. No warnings in edited modules.
+- For later legs: leg 12 passes its own `2^s ≤ b` (s = Nat.log 2 b) to `root_cap`, `ready`, `span_bounds`,
+  `build_band`; nothing in LowBand needs b = P^a. `population`, `block_size`, `bandBlock` are the P = 2 case only
+  (unused); the AuxNiceness copies in AuxNice3/AuxInclusion are another namespace, outside this cone.
+
+## Leg 12 (LowHeadInit, LowComplete): done, commit `81c4cb5` "after leg 12"
+
+- State (13:31 UTC, `date -u`): the tree compiles, `STALE.txt` empty, `Audit` and `Corollaries` compiled 13:30 after
+  the last edit; local commit `81c4cb5`; patch `port-after-leg12.patch` (68 files) in the unsynced folder; hold file
+  removed, eventeo powered off 13:30 by `off_if_idle.sh`. Leg started 13:21; eventeo woken 13:21, hold file
+  `~/research/keep-up.n5leg12`.
+- Restated (size `hsb : 2^s ≤ b` in place of `he : b = 2^s`; s only a size, thresholds 120000 kept; no hypothesis
+  on P): `Low.large_base` ("(hsb : 2^s ≤ b) (hs : 120000 ≤ s) : 2^130 ≤ b"), private `bad_heads`, `head_initial`,
+  `Low.head_band` (LowHeadInit; `hsb` passed to `root_cap`, `ready`, `span_bounds`, `leading_transfer`); private
+  `single_class`, `Low.class_estimate` (`build_band hsb`), `Low.high_law` (LowComplete). `high_law` also takes
+  "t = none ∨ Even b" after `t` in place of the evenness it derived from `b = 2^s` (A12, as `inventory_sum`).
+  `Low.exterior_bound`: `{P k} (hpp : P.Prime) (h3 : P ≠ 3) (he : b = P^k) (hs : 120000 ≤ s) (hsb : 2^s ≤ b)` and
+  "t = none ∨ Even b" after `t`; passes its own P, k, `hsb` and that disjunction to `exterior` and `high_law`.
+  Private `exponent_cutoff`: "(h : 2^n ≤ b) : n ≤ Nat.log 2 b" (was `n ≤ s` from `b = 2^s`).
+  `Low.eventual_exterior`: statement unchanged; the proof no longer opens the family: P, k from `family_primePow`,
+  s = Nat.log 2 b (`Nat.pow_log_le_self`), P ≠ 3 from `family_not_three`, evenness `Or.inr (family_even hf)`.
+- Interface lemma added (LowComplete, namespace Joint): `Joint.family_not_three : b ∈ powTwoFamily → ¬ 3 ∣ b`
+  (true for `ppFamily` too). New N2 lemmas: none needed. Definitions or fields changed: none.
+- Deviations: none from the design. `hf` stays in `class_estimate`, `high_law`, `exterior_bound` and the private
+  `same_lengths`, `band_roots`, `single_class`, read only through `family_two_le`/`family_not_five` (for
+  `legal_bands`) and passed to `exterior` (for `decouple_relative`): pass-through, leg 14.
+- Compiled: 62 Lean processes 13:24–13:30, 312 s, all exit 0, first attempt for both edited modules, no refusals.
+  No warnings in edited modules (the one warning is `ManyStripEdges`', as in earlier legs). No heartbeats or
+  `set_option` added.
+- For later legs: leg 14 must replace `Or.inr (family_even hf)` in `eventual_exterior` (its statement is over all
+  targets t, like `coefficient_from_masks`): split by target, t = none needs no evenness; re-prove
+  `family_not_three` for the new family. Nothing in LowHeadInit or LowComplete still needs b = 2^s.
+
+## Leg 13 (Tariff, SparseAll, MiddleBand, UpperComplete; MiddleEstimate, the upper `Dyadic` readers): done, commit `ea26db6` "after leg 13"
+
+- State (13:49 UTC, `date -u`): the tree compiles, `STALE.txt` empty, `Audit` and `Corollaries` compiled 13:49 after
+  the last edit; local commit `ea26db6`; patch `port-after-leg13.patch` (77 files) in the unsynced folder. Leg started
+  13:31; eventeo woken 13:32, hold file `~/research/keep-up.n5leg13`, removed; eventeo powered off 13:50 by `off_if_idle.sh`.
+- Restated (size `bs : b ≤ 2^s` in place of `he : b = 2^s`; s only a size; no hypothesis on P): `SparseWork.boundAL`,
+  `tone_boundAL`, `projected_boundAL` (Tariff; the proofs used only `he.le`), `TierMass.pack`, `AssembleCut.make_rows`
+  (call sites on the chain, pass-through of `bs`), `SparseWork.bridge_at` (SparseAll). `SparseWork.bridge_input`:
+  statement unchanged; the proof no longer opens the family: s = Nat.log 2 b + 1 (b < 2^s ≤ 2b), threshold
+  `M ≤ Nat.log 2 b` from `2^M ≤ b`.
+  `Core.estimate`, `Core.canonical` (MiddleEstimate): `dy` is "∃ p u, p.Prime ∧ b = p^u" (was "∃ u, b = 2^u"), passed
+  to `selected` unchanged. `Core.band` (MiddleBand): statement unchanged; `dy` from `Joint.family_primePow hfam`.
+  The `Dyadic` readers, now `{p₀} (hp₀ : p₀.Prime)` and `PScale p₀` in place of `Dyadic` (2.8 (a)):
+  `UpperSlope.Blocks.dyadic_average` (passes `hp₀` to `Window.retained` in place of `Nat.prime_two`), `cell_energy`,
+  `cell_mean`, `Upper.cell_actual`, `UpperLayout.Pick.cell`, `Pick.plenty`, `plenty` (b in `PScale p₀`).
+  `UpperLayout.upper_estimate` (UpperComplete): statement unchanged; p₀ and `PScale p₀ b` from `family_primePow hf`.
+- New lemma (Tariff, size, N2 §2.9 c1b): `SparseWork.cheap_halfAL`: "(k : ℕ) : ∃ N, ∀ s≥N, 2*priceAL s^(4*k) ≤
+  (2:ℝ)^s" (from `cheapAL (k+1)` and priceAL s ≥ 30). Interface lemmas: none added. Definitions or fields changed:
+  none (`UpperSlope.Dyadic` stays, as `PScale 2`; its only reader left is the unused `Nuisance.of_cube`).
+- Deviations: (1) `estimate`/`canonical` take only "b is a prime power", not the prompt's "prime p ≠ 3, b = p^A,
+  2^s ≤ b": their proof needs nothing more (`selected` takes that existential since leg 7). (2) `boundAL` takes
+  `b ≤ 2^s` with s = Nat.log 2 b + 1 as the design says, but `cheap` then needs the factor-2 lemma above. (3) The
+  chain `pack`, `make_rows` (TierMass, AssembleCut, not this leg's modules) was restated too, as call sites.
+  No heartbeats raised, no `set_option` added.
+- Compiled: 115 Lean processes 13:36–13:49, 724 s, all exit 0, first attempt for every edited module; one refusal
+  (TierMass asked before its imports were rebuilt). No warnings in edited modules (warnings only in BridgeWeights,
+  WindowChoices, Particle*, ManyStripEdges, as in earlier legs).
+- For leg 14 (pass-through of the family; each needs the new family's `family_two_le`, `family_not_five`,
+  `family_primePow` or the facts the named callee needs): `SparseWork.all_lengths`, `bridge_at` (hf for
+  `legal_bands`, `make_rows`, `apply_rows`), `make_rows`/`pack` (hf for `restore_coeff`, `sample_l1`),
+  `BridgeInput` (quantifies over the family); `Core.band` (hfam for MiddleRate `normalize`);
+  `UpperLayout.upper_estimate` (`Many.Top` and UpperNormalize `normalize hf`). Nothing in Tariff or MiddleEstimate
+  still needs b = 2^s; no `Dyadic` reader is left in the upper range.
+
+## Leg 14 (the family switch, SievePos, Corollaries, target theorems): in progress
+
+- State (13:53 UTC, `date -u`): leg started 13:51; eventeo woken 13:52, hold file `~/research/keep-up.n5leg14`;
+  `STALE.txt` empty, tree clean at `ea26db6`. Checklist written before any edit; [ ] open, [x] done, [!] reported.
+- Checklist (log lines naming leg 14, and the design's rows):
+  [ ] L5: the whole tree compiles after the switch; `#print axioms` for the targets and `conjecture_one`.
+  [ ] L18: unused `he`/`hf` in `Diagonal.diagonal_subset`, `SeparationPair`, `BlockPairs`, `BridgeWeights` (if linted).
+  [ ] L115: AuxSelection `uniformAI`, `dense_uniformAI`, `section15AI`, `exponentialAI`, AuxVertical chain (`b=2^s`).
+  [ ] L134: `coefficient_from_masks` split by target (t = none without evenness).
+  [ ] L155: TokenKernel `size_facts`, `local_as_sum`, `local_tokens`, `pointwise_of_tokens` (`Even b`).
+  [ ] L183: `IntegralProducts` statement over the family.
+  [ ] L290: `two_ranges`, `order_card`, `token_formula`, `good_pair` (`Even b`); `alphabet_gap (Or.inr 9 ≤ b)`.
+  [ ] L331/L343: `Low.exterior`, `decouple_relative` and callers (family).
+  [ ] L419: `class_estimate`, `high_law`, `exterior_bound`, `same_lengths`, `band_roots`, `single_class` (family).
+  [ ] L423: `eventual_exterior` split by target; `family_not_three` for the new family.
+  [ ] L454: `all_lengths`, `bridge_at`, `make_rows`/`pack`, `BridgeInput`, `Core.band`, `UpperLayout.upper_estimate`.
+  [ ] D§1.3/1.4: `ppFamily`; `family_primePow`, `family_two_le`, `family_not_five`, `family_not_three`,
+      `family_mod_four`, `family_mod_five` for it (not `family_even`).
+  [ ] D§3 row 14: the 153 pass-through statements; `finite_bounds` and the A12 trio split by target;
+      SievePos `A_pos`, `digitSum_of_dvd` (Lemmas 2.3, 2.4); Corollaries.
+  [ ] D§3.1: `every_large_base_pp`, `many_nice_pp` for `ppFamily` (11·M ≤ 25·#nice); old statements as corollaries,
+      pinned files and `conjecture_one` untouched.

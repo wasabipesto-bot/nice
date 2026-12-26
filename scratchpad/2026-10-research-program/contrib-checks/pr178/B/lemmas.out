@@ -1,0 +1,20 @@
+1 curvature identity: max relative error over 20000 random cases (80-digit decimals): 1.083e-48
+2 block expansion: cases 3000 where mixed difference != (7) mod 1: 0
+3 linear recurrence (9): cases with density >= 4*Delta: 20  worst min_v ||v g||*delta*P/Delta: 2.006
+4 integrality: trivial identity holds: True
+5 spacing b=10 L=40 k=2: min spacing*bN/(2W0) = 1.0017 (>=1 claimed)
+5 spacing b=12 L=60 k=3: min spacing*bN/(2W0) = 1.0001 (>=1 claimed)
+5 spacing b=16 L=80 k=4: min spacing*bN/(2W0) = 1.0021 (>=1 claimed)
+6 b=1000 k=50: case 2 inequalities at both ends and between: False (1.0, (-6.52, 0.48, -49530.0, -6.3)) ; case 1 at |A|=T^3: True
+6 b=1000 k=100: case 2 inequalities at both ends and between: True  ; case 1 at |A|=T^3: True
+6 b=1000 k=150: case 2 inequalities at both ends and between: True  ; case 1 at |A|=T^3: True
+6 b=1000 k=200: case 2 inequalities at both ends and between: True  ; case 1 at |A|=T^3: True
+6 b=1000 k=300: case 2 inequalities at both ends and between: True  ; case 1 at |A|=T^3: True
+6 b=1000 k=500: case 2 inequalities at both ends and between: True  ; case 1 at |A|=T^3: True
+6 b=1000 k=1000: case 2 inequalities at both ends and between: True  ; case 1 at |A|=T^3: True
+7 carry centre identity: cases 1344798 failures 0
+8 preimage bound gcd(2,b) for units, bases 2..60: exceptions none
+9 box inequality: violations in 500 random f: 0
+M1 mutant (7) without b^(i0-i1): failures 278 of 300 (must be > 0)
+M2 mutant curvature with W0 not W0^2: failures 300 of 300 (must be > 0)
+M3 mutant centre without delta: failures 171224 (must be > 0)

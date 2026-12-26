@@ -1,0 +1,8 @@
+b L |A_b| I_b-in-[N/b,N) |pure c=1| max|pure rand units| |interior c=1| max_a|cubic twist| argmax amax 1/sqrt|A|
+Traceback (most recent call last):
+  File "/Users/justin/claude/contrib-check-pr178-a/t2_averages.py", line 50, in <module>
+    p1 = avg([1] * L, full)
+  File "/Users/justin/claude/contrib-check-pr178-a/t2_averages.py", line 47, in avg
+    return abs(s) / len(A)
+           ~~~~~~~^~~~~~~~
+ZeroDivisionError: division by zero

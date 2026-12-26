@@ -1,0 +1,16 @@
+# tw b 0 1 on the M4 (pure averages over A_b, three configs), run 2026-12-26 before the detached run
+b=8 L=2 |I|=7 |A|=2 classes=2 len2=3 len3=5 pure: interior,c=1 0.3827 | full,c=1 0.7071 | interior,c=j-dep 0.9239 | |A|^-1/2 0.707
+b=9 L=2 |I|=12 |A|=5 classes=3 len2=4 len3=5 pure: interior,c=1 0.7436 | full,c=1 0.6358 | interior,c=j-dep 0.7436 | |A|^-1/2 0.447
+b=10 L=2 |I|=53 |A|=24 classes=4 len2=4 len3=6 pure: interior,c=1 0.07108 | full,c=1 0.1684 | interior,c=j-dep 0.07108 | |A|^-1/2 0.204
+b=12 L=3 |I|=186 |A|=33 classes=2 len2=5 len3=7 pure: interior,c=1 0.2221 | full,c=1 0.1014 | interior,c=j-dep 0.2222 | |A|^-1/2 0.174
+b=13 L=3 |I|=212 |A|=36 classes=2 len2=5 len3=8 pure: interior,c=1 0.1228 | full,c=1 0.1587 | interior,c=j-dep 0.1234 | |A|^-1/2 0.167
+b=14 L=3 |I|=405 |A|=62 classes=2 len2=6 len3=8 pure: interior,c=1 0.06851 | full,c=1 0.0407 | interior,c=j-dep 0.05354 | |A|^-1/2 0.127
+b=17 L=4 |I|=7720 |A|=483 classes=1 len2=7 len3=10 pure: interior,c=1 0.02461 | full,c=1 0.0162 | interior,c=j-dep 0.03649 | |A|^-1/2 0.0455
+b=18 L=4 |I|=9459 |A|=1112 classes=2 len2=7 len3=11 pure: interior,c=1 0.04155 | full,c=1 0.03081 | interior,c=j-dep 0.02564 | |A|^-1/2 0.03
+b=20 L=4 |I|=101055 |A|=10638 classes=2 len2=8 len3=12 pure: interior,c=1 0.03182 | full,c=1 0.008707 | interior,c=j-dep 0.0909 | |A|^-1/2 0.0097
+b=22 L=5 |I|=422139 |A|=80406 classes=4 len2=9 len3=13 pure: interior,c=1 0.003566 | full,c=1 0.007804 | interior,c=j-dep 0.004791 | |A|^-1/2 0.00353
+b=24 L=5 |I|=1135124 |A|=98707 classes=2 len2=10 len3=14 pure: interior,c=1 0.007367 | full,c=1 0.002874 | interior,c=j-dep 0.08167 | |A|^-1/2 0.00318
+b=25 L=5 |I|=6425828 |A|=1606456 classes=6 len2=10 len3=15 pure: interior,c=1 0.001789 | full,c=1 0.0004868 | interior,c=j-dep 0.002018 | |A|^-1/2 0.000789
+b=28 L=6 |I|=38807894 |A|=5749318 classes=4 len2=11 len3=17 pure: interior,c=1 0.001561 | full,c=1 0.0009978 | interior,c=j-dep 0.0002838 | |A|^-1/2 0.000417
+b=29 L=6 |I|=83151498 |A|=5939393 classes=2 len2=12 len3=17 pure: interior,c=1 0.0006783 | full,c=1 0.0002399 | interior,c=j-dep 0.0003444 | |A|^-1/2 0.00041
+# note: "c=j-dep" uses c_j = (7919 j mod (b-1)) + 1, not all units (at b = 20, 24 some are even); not a unit test.

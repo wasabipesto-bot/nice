@@ -1,0 +1,9 @@
+start 2026-12-26T13:22:13Z module Twist
+free: total 15 avail 14
+269d286e24b477a269d76b7a56224ddcbe0e67765031d69465cbf40aa5f680f3  src/Twist.lean
+'Lumen.Twist.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Twist.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Twist.mixed' depends on axioms: [propext, Quot.sound]
+'Lumen.Twist.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.2 s, peak RSS 1.79 GiB (1871840 KiB), exit 0
+rc 0 end 2026-12-26T13:22:15Z
