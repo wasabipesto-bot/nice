@@ -1,0 +1,128 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entries TB.13, TL.6, TL.5 inserted above SL.4",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 1634,
+  "old": "A partial range: d ≤ 0.085·b;",
+  "new": "A partial range: d ≤ 0.085·b [2026-12-26: at the same threshold the range is every d ≤ q, saturation included, TL.5 (contributed)];",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 1721,
+  "old": "Depths d ≤ b/16 only.",
+  "new": "Depths d ≤ b/16 only. [2026-12-26: at the same threshold the range is every d ≤ q, saturation included, TL.5 (contributed)]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 2409,
+  "old": "- **OPEN:** the levels between about √(q/96) and q − 1 (the tree has q − 1 levels;",
+  "new": "- **OPEN:** the levels between about √(q/96) and q − 1 [2026-12-26: for b = 2q above an astronomical threshold every level follows from TL.6 with TB.8; open at every finite range] (the tree has q − 1 levels;",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 3467,
+  "old": "- **Open:** the exact product bound for composite bases that are not prime powers. Conjecture 2 is unchanged.",
+  "new": "- **Open:** the exact product bound for composite bases that are not prime powers [2026-12-26: for every sufficiently large base, TB.13 with TL.6 (contributed); not effective]. Conjecture 2 is unchanged.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "exclusion line of the 2026-12-26 batch removed; HOME_RULES: awk login filter rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "- **(e) Claims and checks.** No claim is open. Under check since 2026-12-26, each by two referees, nothing of them recorded:\n  pull requests 160 (for P13), 162 (for P2) and 164 (for P1); their claims (issues 159, 161, 163) were delivered and are\n  closed. Pull requests 46 to 158 are checked and recorded; every claim up to issue 156 was delivered and is closed,",
+  "new": "- **(e) Claims and checks.** No claim is open; under check: nothing. Pull requests 46 to 164 are checked and recorded; every\n  claim up to issue 163 was delivered and is closed,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 170,
+  "old": "  triples (C12.69) (`contrib/lumen/phase-box/`, `contrib/lumen/box-descent/`, `contrib/lumen/progression-grid/`).\n\n## 2.",
+  "new": "  triples (C12.69) (`contrib/lumen/phase-box/`, `contrib/lumen/box-descent/`, `contrib/lumen/progression-grid/`).\n- **The tail law at b = 2q through saturation** (contributed by Lumen, pull request 160, checked twice here: `contrib-checks/pr160/`):\n  |T_d/M_d − 1| ≤ 14,000,000/b for every depth 1 ≤ d ≤ q when ln b ≥ 2760; asymptotic, nothing at any computable base\n  (`contrib/lumen/dyadic-tail/`; `EXPERIMENTS.md` TL.5).\n- **The tail law at every large base** (contributed by Lumen, pull request 162, checked twice here: `contrib-checks/pr162/`):\n  for every base b ≥ b₀ of any factorisation and every depth d ≤ ⌊b/2⌋, |T_d/M_d − 1| ≤ 13·⌈ln b⌉²·τ(b)²·c(b)/b, with b₀ not\n  computed (about exp(exp(10^1238))); asymptotic, nothing at any computable base (`contrib/lumen/all-tails/`; `EXPERIMENTS.md` TL.6).\n- **Conjecture T at every level in every large base** (contributed by Lumen, pull requests 162 and 164, each checked twice\n  here: `contrib-checks/pr162/`, `contrib-checks/pr164/`): the levels i ≥ ⌈ln b⌉ (162) and 1 ≤ i ≤ ⌈ln b⌉ (164) meet, so\n  T_(i+1) ≤ (b − 2i)·T_i at every level for every b ≥ b₀ (not computed); asymptotic, nothing at any computable base\n  (`contrib/lumen/early-loss/`; `EXPERIMENTS.md` TB.13, TL.6).\n\n## 2.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 204,
+  "old": "   on the family 2^k; the tail law for the primes 613 < b < 3·10²³ (P2); the digit-sum theorems (2(f)).",
+  "new": "   on the family 2^k; the tail law for the primes 613 < b < 3·10²³ (P2); the digit-sum theorems (2(f)); the tail law and\n   Conjecture T in every large base (TL.6, TB.13: about exp(exp(10^1238))) and the tail law at 2q (TL.5: e^2760).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 208,
+  "old": "\nUnder check since 2026-12-26 02:10 UTC, not recorded and not to be built on yet: the tail law at b = 2q through the last\nlevel (pull request 160, for P13), the tail law at every large base (162, for P2) and the early levels of Conjecture T at\nevery large base (164, for P1).\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 216,
+  "old": "- **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing); every base with an explicit constant (in\n  writing); the exact product for every 2q, q ≥ 5 prime (in writing).**",
+  "new": "- **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing); every base with an explicit constant (in\n  writing); the exact product for every 2q, q ≥ 5 prime (in writing); Conjecture T for every sufficiently large base\n  (contributed, in writing, not effective).**",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 224,
+  "old": "*Open:* **Conjecture T:** T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and every i ≥ 1 (hence the exact product with\n  first factor T_1(b)); verified",
+  "new": "*Conjecture T in every sufficiently large base (TB.13 with TL.6; contributed by Lumen, pull requests 162 and 164,\n  each checked twice here; in writing, not in Lean):* T_{i+1}(b) ≤ (b − 2i)·T_i(b) at every level for every b ≥ b₀, b₀ not\n  computed (about exp(exp(10^1238))); nothing at any computable base. *Open:* **Conjecture T:** T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and every i ≥ 1 (hence the exact product with\n  first factor T_1(b)), with an explicit threshold and at every base below it; verified",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 250,
+  "old": "every level ≥ 5 for b = 2q²; every level of every other composite\n  base that is not a prime power.",
+  "new": "every level ≥ 5 for b = 2q²; every level of every other composite\n  base that is not a prime power below the (unknown) threshold of TB.13, where the counts are the only evidence.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 254,
+  "old": "- **(P2) The tail law: answered for large prime powers; explicit for primes.**",
+  "new": "- **(P2) The tail law: answered for every sufficiently large base (contributed, not effective); explicit for primes and for\n  b = 2q with ln b ≥ 2760.** *Every large base (TL.6; contributed by Lumen, pull request 162, checked twice here; in writing):*\n  |T_d/M_d − 1| ≤ 13·⌈ln b⌉²·τ(b)²·c(b)/b for every d ≤ ⌊b/2⌋ and every b ≥ b₀, b₀ not computed (about exp(exp(10^1238))).\n  *b = 2q (TL.5; contributed, pull request 160, checked twice here; in writing):* |T_d/M_d − 1| ≤ 14,000,000/b for every\n  1 ≤ d ≤ q when ln b ≥ 2760.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 266,
+  "old": "*Open:* those primes; for prime powers that are not primes an explicit b₀ (the explicit theorem covers primes\n  only; the outside constants give ln b₀ in the thousands).",
+  "new": "*Open:* those primes; explicit thresholds elsewhere (for prime powers that are not primes the outside constants give\n  ln b₀ in the thousands; for other bases TL.6 gives none).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 334,
+  "old": "at b = 2q (q prime) the weak tail law is proved for every depth\n  d ≤ 0.085·b when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 3·q^(−1/6) for d ≤ b/16, TL.2; ≤ 4·q^(−0.0158) for d ≤ 0.085·b, TL.3; the exact one-step law of the tree: TL.4); open: the range\n  0.085·b < d ≤ b/5, for example from the hypothesis (B‴) of `W3/TL-2Q-BP.md` §8.2, \"#{v ∈ N_j : |u₀ − u₁| > q/50, or I_2(S(v)) > q^(0.7),\n  or I_3(S(v)) > q^(0.7)} ≤ q^(−3)·M_j for ⌊0.066·b⌋ − n < j ≤ 0.4q − n\", or by any other route (the sequential-measure route stops at the\n  inequality (SPLIT) of `W3/TL-2Q-JC.md` §5 and would reach 0.109·b at best with the crude overlap [J]); small b; the tail law in form (a));",
+  "new": "at b = 2q (q prime) the weak tail law holds at every depth\n  1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5, contributed; earlier ranges TL.2, TL.3; the\n  exact one-step law of the tree: TL.4), and for every sufficiently large 2q by TL.6; open: small b; the tail law in form (a) with a\n  known constant below the threshold; existence of a nice number at 2q, which no tail law touches);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 87,
+  "old": "the exact product bound for other composite bases (Conjecture T) holds in every count made and is open in general;",
+  "new": "the exact product bound for other composite bases (Conjecture T) holds in every count made, is proved at every level for every sufficiently large base (TB.13 with TL.6, contributed, written, checked twice; not effective, nothing at any computable base), and is open at every finite base outside the families below;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 87,
+  "old": "two-sided, at b = 2q, the weak tail law for every depth d ≤ 0.085·b at large bases (ln b ≥ 2,760) only (TL.1 to TL.3; written, refereed; the range up to b/5 is open).",
+  "new": "two-sided, at b = 2q, the weak tail law at every depth through saturation at large bases (ln b ≥ 2,760) only (TL.1 to TL.3, ours; TL.5, contributed, written, checked twice), and at every sufficiently large base of any shape (TL.6, contributed; not effective).",
+  "times": 1
+ }
+]

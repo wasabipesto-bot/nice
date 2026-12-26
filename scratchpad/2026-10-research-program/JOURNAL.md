@@ -8,6 +8,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
 - **Recorder, 2026-12-26 00:20 UTC (round 136):** C4.19 recorded (one report at e = 1, refereed once and audited once, both: proved, no repair: Theorem S2′ without the logarithm; Theorem M′ with constant 1000 for rectangles with at least two columns above a threshold in s, every pinned prime base with e = 1 from 193 on, tested on no data); pointers in C4.18 and C4.14; README, OPEN; its files lifted; not pushed.
 - **Recorder, 2026-12-26 02:23 UTC (round 137):** C4.20 recorded (one report at e = 1, composite bases, refereed once and audited once, proved after repair with the theorem unchanged: Theorem S2″, Corollary I″, Theorem M″ for at most two prime factors up to 10⁸ and long blocks, tested on no data; three prime factors not covered); pointers in C4.19 and C4.13; README, OPEN, DEAD-ENDS; its files lifted; not pushed.
+- **Recorder, 2026-12-26 02:35 UTC (round 138):** TL.5, TL.6, TB.13 recorded (pull requests 160, 162, 164, each checked twice; asymptotic: the tail law at 2q through saturation, the tail law in every large base, Conjecture T at every level in every large base); pointers in TL.2, TL.3, TB.8, TB.2; README, OPEN; the batch's exclusion removed; not pushed.
 
 ## 2026-12-25: recorder round 122; round 14 of the Lean package
 

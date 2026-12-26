@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 02:23 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 02:35 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,9 +27,8 @@ Updated 2026-12-26 02:23 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** No claim is open. Under check since 2026-12-26, each by two referees, nothing of them recorded:
-  pull requests 160 (for P13), 162 (for P2) and 164 (for P1); their claims (issues 159, 161, 163) were delivered and are
-  closed. Pull requests 46 to 158 are checked and recorded; every claim up to issue 156 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+- **(e) Claims and checks.** No claim is open; under check: nothing. Pull requests 46 to 164 are checked and recorded; every
+  claim up to issue 163 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -169,6 +168,16 @@ Updated 2026-12-26 02:23 UTC. To work on an item of section 2 or 3, first open a
   twice here: `contrib-checks/pr98/`, `contrib-checks/pr100/`, `contrib-checks/pr102/`): the relation with Q ≤ 64,
   |τ|/g ≤ 300 (C12.67), the table of 175 triples (C12.68, partial), and below 10⁹ the eleven classes or three residual
   triples (C12.69) (`contrib/lumen/phase-box/`, `contrib/lumen/box-descent/`, `contrib/lumen/progression-grid/`).
+- **The tail law at b = 2q through saturation** (contributed by Lumen, pull request 160, checked twice here: `contrib-checks/pr160/`):
+  |T_d/M_d − 1| ≤ 14,000,000/b for every depth 1 ≤ d ≤ q when ln b ≥ 2760; asymptotic, nothing at any computable base
+  (`contrib/lumen/dyadic-tail/`; `EXPERIMENTS.md` TL.5).
+- **The tail law at every large base** (contributed by Lumen, pull request 162, checked twice here: `contrib-checks/pr162/`):
+  for every base b ≥ b₀ of any factorisation and every depth d ≤ ⌊b/2⌋, |T_d/M_d − 1| ≤ 13·⌈ln b⌉²·τ(b)²·c(b)/b, with b₀ not
+  computed (about exp(exp(10^1238))); asymptotic, nothing at any computable base (`contrib/lumen/all-tails/`; `EXPERIMENTS.md` TL.6).
+- **Conjecture T at every level in every large base** (contributed by Lumen, pull requests 162 and 164, each checked twice
+  here: `contrib-checks/pr162/`, `contrib-checks/pr164/`): the levels i ≥ ⌈ln b⌉ (162) and 1 ≤ i ≤ ⌈ln b⌉ (164) meet, so
+  T_(i+1) ≤ (b − 2i)·T_i at every level for every b ≥ b₀ (not computed); asymptotic, nothing at any computable base
+  (`contrib/lumen/early-loss/`; `EXPERIMENTS.md` TB.13, TL.6).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -192,13 +201,10 @@ names the item (for example `claim: P16`).
 5. **Conjecture 12 in Lean, complete** (2(x)): the 11 remaining hypotheses of `F12S/conj12s/`. Each one proved is recorded on
    its own.
 6. **Explicit thresholds** where the record has none or an astronomical one: conjecture 1 (at least 2^120000) and conjecture 3
-   on the family 2^k; the tail law for the primes 613 < b < 3·10²³ (P2); the digit-sum theorems (2(f)).
+   on the family 2^k; the tail law for the primes 613 < b < 3·10²³ (P2); the digit-sum theorems (2(f)); the tail law and
+   Conjecture T in every large base (TL.6, TB.13: about exp(exp(10^1238))) and the tail law at 2q (TL.5: e^2760).
 7. **A measured saving at base 64** (2(g), 4): a listing method that does the base-64 join in fewer pair tests than the
    plain join, by measurement. The asymptotic methods on record save nothing at any computable base (C4.2).
-
-Under check since 2026-12-26 02:10 UTC, not recorded and not to be built on yet: the tail law at b = 2q through the last
-level (pull request 160, for P13), the tail law at every large base (162, for P2) and the early levels of Conjecture T at
-every large base (164, for P1).
 
 ### Problems posed to the contributor (2026-12-21)
 
@@ -208,14 +214,17 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
 conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P15.
 
 - **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing); every base with an explicit constant (in
-  writing); the exact product for every 2q, q ≥ 5 prime (in writing).** TB.1 (ours, in writing) and TB.2 (contributed, pull request 158): for prime b the bound T_k(b) ≤
+  writing); the exact product for every 2q, q ≥ 5 prime (in writing); Conjecture T for every sufficiently large base
+  (contributed, in writing, not effective).** TB.1 (ours, in writing) and TB.2 (contributed, pull request 158): for prime b the bound T_k(b) ≤
   (b − 2)·∏_{i=1}^{k−1}(b − 2i) and #{n ∈ I b : n nice} ≤ (b − 2)·∏_{i=1}^{L−1}(b − 2i) are proved in Lean on the pinned
   definitions; for every prime power b = p^a, T_k ≤ (b − p^⌊a/2⌋ − 1)·∏_{1≤i<k}(b − 2i) in writing. TB.3 (ours; written,
   refereed once): for every base T_1(b) = b − ∏_{p^a∥b}(p^⌊a/2⌋ + 1), and T_k(b) ≤ 2.55·T_1(b)·∏_{1≤i<k}(b − 2i) for every
   b ≥ 7 and 2 ≤ k ≤ L (1.871 from b = 400; 7 ≤ b ≤ 400 by exact rational computation), so #nice ≤ b^L·e^(−c·b + 1.55) for every
   b ≥ 7 (asymptotically on the family 2^k superseded by the outside #nice ≤ 1.64·M; at every finite base and off the family these
-  remain the bounds, Z12.3). *Open:* **Conjecture T:** T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and every i ≥ 1 (hence the exact product with
-  first factor T_1(b)); verified with no counterexample at i = 1 for every b ≤ 1450, at i = 2 for every b ≤ 200, and deeper at
+  remain the bounds, Z12.3). *Conjecture T in every sufficiently large base (TB.13 with TL.6; contributed by Lumen, pull requests 162 and 164,
+  each checked twice here; in writing, not in Lean):* T_{i+1}(b) ≤ (b − 2i)·T_i(b) at every level for every b ≥ b₀, b₀ not
+  computed (about exp(exp(10^1238))); nothing at any computable base. *Open:* **Conjecture T:** T_{i+1}(b) ≤ (b − 2i)·T_i(b) for every b ≥ 3 and every i ≥ 1 (hence the exact product with
+  first factor T_1(b)), with an explicit threshold and at every base below it; verified with no counterexample at i = 1 for every b ≤ 1450, at i = 2 for every b ≤ 200, and deeper at
   the bases of TB.3's table. *Proved for two families (TB.4, TB.5; written, each
   proof checked once, not in Lean):* for b = 2q and b = 2q² (q ≥ 5 prime) Conjecture T holds at the levels i = 1, 2, 3 and 4, so
   T_k(b) ≤ T₁(b)·∏_{1≤i<k}(b − 2i) for k ≤ 5 there. Level 1 for 2q² uses one finite exact count for 5 ≤ q ≤ 23; level 3 for 2q is a
@@ -239,10 +248,14 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   which, in the TB.9 referee's words, "at the top level i = q − 1 every node with more than b − 2i children lies at the residue
   3s ≡ −1, and level q − 1 follows from one inequality on the residual class R_{q−1}, which holds in the counts but is not proved"
   (margins 1,136, 1,006,528 and 55,569,024 at q = 7, 11, 13; TB.9); every level ≥ 5 for b = 2q²; every level of every other composite
-  base that is not a prime power. Conjecture T is verified by exact counts at i = 1, 2, 3 for
+  base that is not a prime power below the (unknown) threshold of TB.13, where the counts are the only evidence. Conjecture T is verified by exact counts at i = 1, 2, 3 for
   every b ≤ 200 and at i = 1, 2 for every b ≤ 600. Also open: the
   prime-power bound in Lean.
-- **(P2) The tail law: answered for large prime powers; explicit for primes.** Section 3 of the outside proof of conjecture 3
+- **(P2) The tail law: answered for every sufficiently large base (contributed, not effective); explicit for primes and for
+  b = 2q with ln b ≥ 2760.** *Every large base (TL.6; contributed by Lumen, pull request 162, checked twice here; in writing):*
+  |T_d/M_d − 1| ≤ 13·⌈ln b⌉²·τ(b)²·c(b)/b for every d ≤ ⌊b/2⌋ and every b ≥ b₀, b₀ not computed (about exp(exp(10^1238))).
+  *b = 2q (TL.5; contributed, pull request 160, checked twice here; in writing):* |T_d/M_d − 1| ≤ 14,000,000/b for every
+  1 ≤ d ≤ q when ln b ≥ 2760. Section 3 of the outside proof of conjecture 3
   (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; written, checked by our referee, not in Lean;
   `Z3/REFEREE-P2.md`), with a one-line extension of ours, gives T_k(b) = bᵏ·(b)₂ₖ/b²ᵏ·(1 + O(b^(−1/2))) uniformly in 1 ≤ k ≤ ⌊b/2⌋
   for every prime power b ≥ b₀. *For primes (Z3.6; the referee's sentences):* "Tail-nice residues (an r mod b^((b−1)/2) whose
@@ -250,8 +263,8 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   (110 witnesses, each checked by two independent programs). For every prime b ≥ 3·10²³ a written proof (refereed once, not in
   Lean), which makes every constant explicit along the architecture of Section 3 of the outside proof of conjecture 3, gives
   |T_k(b)/(b^k(b)₂ₖ/b^(2k)) − 1| ≤ 10⁻⁶ for all 1 ≤ k ≤ (b − 1)/2 and hence a tail-nice residue; the primes 613 < b < 3·10²³
-  remain open." *Open:* those primes; for prime powers that are not primes an explicit b₀ (the explicit theorem covers primes
-  only; the outside constants give ln b₀ in the thousands).
+  remain open." *Open:* those primes; explicit thresholds elsewhere (for prime powers that are not primes the outside constants give
+  ln b₀ in the thousands; for other bases TL.6 gives none).
 - **(P3) Both ends: answered asymptotically elsewhere** (read once here, not refereed): leading inventories in every base
   (paper §2), both ends and the whole exterior for prime powers (§§4, 8). Open: finite b, the first overlap layers at
   finite b. The problem as posed: the same for the leading digits (state the carry convention), and for k + k′ ≤ L the number of
@@ -318,11 +331,10 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   as statements and superseded as the route to existence on the family; EX.3 below stays the only statement of our record for odd
   prime powers, conditional on H1 there. *Open now (`Z12/CONSEQUENCES.md` §3):* odd admissible prime powers ("yes in writing, with
   work; not in Lean without a new base layer", a judgement; ten replacement lemmas are proved and refereed, Z12.5; missing: M1 to M5 of
-  `Z12/N2-ODD-PRIME-POWERS.md` §4.2 and the argument D10 with q⁶ | b, which has no odd replacement); admissible bases that are not prime powers ("not as it stands"; at b = 2q (q prime) the weak tail law is proved for every depth
-  d ≤ 0.085·b when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 3·q^(−1/6) for d ≤ b/16, TL.2; ≤ 4·q^(−0.0158) for d ≤ 0.085·b, TL.3; the exact one-step law of the tree: TL.4); open: the range
-  0.085·b < d ≤ b/5, for example from the hypothesis (B‴) of `W3/TL-2Q-BP.md` §8.2, "#{v ∈ N_j : |u₀ − u₁| > q/50, or I_2(S(v)) > q^(0.7),
-  or I_3(S(v)) > q^(0.7)} ≤ q^(−3)·M_j for ⌊0.066·b⌋ − n < j ≤ 0.4q − n", or by any other route (the sequential-measure route stops at the
-  inequality (SPLIT) of `W3/TL-2Q-JC.md` §5 and would reach 0.109·b at best with the crude overlap [J]); small b; the tail law in form (a)); an explicit threshold (also
+  `Z12/N2-ODD-PRIME-POWERS.md` §4.2 and the argument D10 with q⁶ | b, which has no odd replacement); admissible bases that are not prime powers ("not as it stands"; at b = 2q (q prime) the weak tail law holds at every depth
+  1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5, contributed; earlier ranges TL.2, TL.3; the
+  exact one-step law of the tree: TL.4), and for every sufficiently large 2q by TL.6; open: small b; the tail law in form (a) with a
+  known constant below the threshold; existence of a nice number at 2q, which no tail law touches); an explicit threshold (also
   for Z12.4's rate); an explicit second nice number (none can be
   written down in the range the proof covers). What follows is our line as it stood. *Target:* a nice number in every large admissible prime-power
   base, at the model rate. *Checked (one prover, one independent referee; EX.3):* a conditional theorem: if H1 below

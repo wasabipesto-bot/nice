@@ -5,6 +5,90 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## TB.13 Conjecture T at the early levels 1 ≤ i ≤ ⌈ln b⌉ in every sufficiently large base, uniformly in the factorisation; with TL.6, Conjecture T at every level in every sufficiently large base (contributed by Lumen; written; checked twice here (referee A follows the text and recomputes every constant exactly, referee B starts from the foundations with its own code); not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, the three standard axioms or a subset); asymptotic; NOTHING at any computable base) (2026-12-26; pull request 164, issue 163, `contrib/lumen/early-loss/`; checks `contrib-checks/pr164/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26.md`; Lean compile `contrib-checks/compile-2026-12-26/REPORT.md`)
+
+- **Limits first.** No threshold: the truncation G = ⌊b^0.001⌋ is 1 below b = 2^1000, so the written argument gives nothing
+  below about 10^301, and uniformly in the shape of b it needs far more (referee B: ln ln b of order 2000 for highly composite
+  b); **nothing at any computable base.** The implied constants of the Weyl, Fejér and coefficient-sum estimates were checked
+  as proofs, not tested (no finite test reaches G ≥ 2). No per-node or per-gcd-class claim is made: the count averages over
+  all parents. Not a statement about nice numbers. Not in Lean.
+- **The statement** (both referees, PROVED AS STATED; referee B's words): "For every ε > 0 there is b₀(ε) such that for every
+  integer b ≥ b₀ and every integer i with 1 ≤ i ≤ ⌈ln b⌉, b·T_i − T_(i+1) ≥ (4i − ε)·b^i, where T_i counts residues r mod b^i whose
+  i low digits of r² and of r³ (zero padding) are 2i distinct values." Hence Conjecture T, T_(i+1) ≤ (b − 2i)·T_i, at those levels
+  for all sufficiently large b, uniformly in the factorisation of b (the claim is normalised by b^i, stronger than by T_i).
+- **The junction** (in writing; each half checked twice; not effective; not in Lean). The ranges of TB.13 (1 ≤ i ≤ ⌈ln b⌉) and
+  TL.6 (i ≥ ⌈ln b⌉) meet at i = ⌈ln b⌉, so **Conjecture T, T_(i+1) ≤ (b − 2i)·T_i, holds at every level in every sufficiently
+  large base**, and with it the exact product bound T_k(b) ≤ T_1(b)·∏_(1≤i<k)(b − 2i) there. The larger threshold is about
+  exp(exp(10^1238)) (TL.6). Open after it: every explicit threshold and every base below it. TB.4 to TB.12 stay the only
+  statements at finite 2q and 2q², and the counts stay the only evidence at other finite composite bases.
+- **Checks.** Directions of every correction (truncated counts only in lower bounds, overlaps only above, dead parents
+  subtracted with an upper bound); the 16 exponent inequalities in exact fractions (B); the lemmas of §2 and §4, the congruence
+  (4) and both expansions of Z/b (203,936 exact rational cases, A), the grid bound |avg − 1| ≤ g²/b and the counting identity on
+  exact data at levels 1 to 4. Referee A's loss counts equal the notes' table (6612/33483, 17925/149940, 11869/124608, 612/6215);
+  referee B's T_1 equals TB.3's formula b − ∏(p^⌊a/2⌋ + 1) at 1,506 bases. At finite bases the normalised loss passes 4i only
+  from about b = 200 at level 1 (below 4b last at b = 180) and about b = 300 at level 2; at level 1 it is 1.23 to 2.00 times 4b at
+  the bases 2310 to 32768 (1.23 at 19683 = 3⁹, 2.00 at 9240); at levels 3 to 5 it stays below 4i within reach (the dead fraction
+  ≈ 2i²/b): consistent with the theorem, and no finite information. Conjecture T itself held at every base and level run.
+- **Lean** (`Overlap.lean`, compiled here unmodified, exit 0, no warnings; axioms propext alone for `necessary`, the three
+  standard ones otherwise): `necessary` (the congruence elimination (4)), `first` and `higher` (two ring identities over ℝ with
+  free variables, saying nothing about floors), `grid` (injectivity of j ↦ kj mod m for coprime m, k). None states a count, an
+  estimate or the theorem. The compile report was written by the director from the compiling agent's returned text; its logs
+  are transcriptions.
+- **Slips and breaches.** Two wording slips (B: the single-hit average is over all b^i parents, not per live parent; a
+  boundary term of the partial summation), neither touching the argument. Referee A looked at its run once before the due
+  time; referee B looked five times early, and its first build stored digits in 8 bits, so its rows for b ≥ 257 were discarded
+  and rerun (the bad output kept, named as such: `contrib-checks/pr164/B/out1_BAD_ge257.txt`).
+
+## TL.6 The tail law at every sufficiently large base, whatever its factorisation, at every depth through saturation; hence Conjecture T at every level i ≥ ⌈ln b⌉ (contributed by Lumen; written; checked twice here (referee A follows the text and recomputes every constant exactly, referee B starts from the foundations with its own code); not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, the three standard axioms or a subset); asymptotic; NOTHING at any computable base) (2026-12-26; pull request 162, issue 161, `contrib/lumen/all-tails/`; checks `contrib-checks/pr162/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26.md`; Lean compile `contrib-checks/compile-2026-12-26/REPORT.md`)
+
+- **Limits first.** b₀ is not computed; by the referees' estimates it is about exp(exp(10^1238)) (B; A: ln ln b₀ ≳ 84·2^4096·2838);
+  **nothing at any computable base.** Proposition TV (TL.2) and TB.8 are used as recorded, not re-derived. §6's explicit
+  alternative at 2q is conditional on TL.5 and was checked as arithmetic only: not recorded. Not a statement about nice numbers:
+  T_⌊b/2⌋ > 0 gives a tail-nice residue, not a nice number. Not in Lean.
+- **The statement** (both referees, PROVED AS STATED; referee B's words): "There is an absolute b₀ (effective in principle, not
+  computed …) such that for every integer b ≥ b₀ and every 1 ≤ d ≤ ⌊b/2⌋, with T_d and M_d = (b)_(2d)/b^d the objects of our TB/TL
+  entries (no parity or gcd weights): |T_d/M_d − 1| ≤ C·⌈ln b⌉²·τ(b)²·c(b)/b with an absolute C (C = 13 suffices …);
+  |T_d/M_d − T_D/M_D| ≤ b^(−10) for D = ⌈ln b⌉ ≤ d ≤ ⌊b/2⌋, saturation included, every shape of b; hence T_(i+1) ≤ (b − 2i)·T_i for
+  every D ≤ i < b/2 (Conjecture T at the levels i ≥ ⌈ln b⌉), and T_⌊b/2⌋ > 0." Here τ is the divisor count and c(b) the largest
+  integer whose square divides b. **The per-level step rests on the increment bound (4), error at most 2b^(−40) + b^(−15), not on
+  the headline bound**: both referees checked exactly this. With TB.8 (Theorem H (a)–(c)), Conjecture T at every level for every
+  b = 2q ≥ b₀. With TB.13 the ranges meet at i = ⌈ln b⌉: Conjecture T at every level in every sufficiently large base (see TB.13).
+- **Checks.** Constants exact; frequency separation at 6,174,266 cases (B); the identity (3) in exact fractions; the survival
+  bound at 84,167 primitive pairs (A); the budgets of §5 against exact T_d at 116 pairs (A); the contributor's count 108,095
+  confirmed (A). Exact T_d at full depth for every 5 ≤ b ≤ 24, to depth 7 at b = 30 and depth 6 at b = 36, 48, 60 (B): Conjecture T
+  at every level computed (tightest: level 1 at b = 60, 0.970), and ρ_d freezes after 3 to 5 levels through saturation at every
+  shape (small bases cannot test b^(−10)).
+- **Lean** (`Mixed.lean`, compiled here unmodified, exit 0, no warnings, standard axioms or a subset): `frequencies` (the
+  distinctness of §3) and `step` (the one-line real inequality of §6). Neither proves the bounds, Proposition TV or the
+  induction. Its import `Mathlib.Basic.Real.Basic` is the current name of the module of the reals in our Mathlib (the compile).
+- **Slips and breaches.** §5's "at most three solutions" is one; §6 cites TB.8 for "levels 1, 2, 4" where Theorem H (c) gives
+  1 to 4; harmless. Referee B looked at its batch once early and stopped it by recorded PIDs.
+
+## TL.5 The tail law at b = 2q at every depth through saturation, with an explicit constant, for ln b ≥ 2760 (contributed by Lumen; written; checked twice here (referee A follows the text and recomputes every constant exactly, referee B starts from the foundations with its own code); not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, the three standard axioms or a subset); asymptotic above an explicit threshold; NOTHING at any computable base) (2026-12-26; pull request 160, issue 159, `contrib/lumen/dyadic-tail/`; checks `contrib-checks/pr160/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26.md`; Lean compile `contrib-checks/compile-2026-12-26/REPORT.md`)
+
+- **Limits first.** Nothing at any computable base (b ≥ e^2760). Below the threshold an absolute constant exists only as a
+  finite maximum nobody has computed: Conjecture TL2Q (a) is NOT recorded with a known constant there. §8 of the notes (a
+  separate route for d ≤ b/5) is an asymptotic sketch, not effective at e^2760 (its bracket is about 1.59 there and below 1 only
+  from about ln b = 7000), its last steps asserted: NOT recorded. A tail-nice residue is not a nice number. Not in Lean.
+- **The statement** (both referees, PROVED AS STATED; referee A's words): "For every prime q ≥ 5 with ln(2q) ≥ 2760, b = 2q, and
+  every 1 ≤ d ≤ q simultaneously: |T_d/M_d − 1| ≤ 14,000,000/b, where T_d counts v mod b^d whose d low digits of v² and of v³ (zero
+  padding included) are 2d distinct values and M_d = (b)_(2d)/b^d. Hence |T_d/M_d − (b − 4)/(b − 1)| ≤ 14,000,004/b, and T_q > 0." This
+  is Conjecture TL2Q (a) of `W3/TL-2Q.md` §2 in that range. It is relative to our Proposition W (TL.3; with Proposition TV of TL.2
+  and step (2) of Theorem R of TL.1) and Lemma Z (TL.1), each used within its hypotheses and not re-proved by the referees.
+- **The new step.** The induction of (8) with one fixed a-priori bound R = b^0.55 over all admissible letter lists: the
+  increments add, the constant does not grow with the depth, and only R is inherited, never the error. Constants recomputed
+  (12·1080² = 13,996,800 against 14,000,000); the slip in §6 (r + 2 suffices for r + 3, and 12 modes for 16) is generous.
+- **Exact data.** Full trees at b = 10, 14, 22 to d = q and b = 26 to depth 7: b·(T_d/M_d − 1) at saturation −3.94, −2.57, −3.84,
+  at most 3.94, 3.23, 3.88 in absolute value over all depths, flat near −3.84 at b = 22 from d = 3 through d = q: an O(1/b) error
+  at saturation, constant about 4 in the data. The chain (4), (5), (8), (9) held in 68 actual-tree cases (B); (8) exact in 48 of
+  48 (B) and in 13 plus 20 cases (A), where a mutated normalisation fails 20 of 20.
+- **Lean** (`Permanent.lean`, `Transfer.lean` on the contributed `Tree` of pull request 158; compiled here unmodified, exit 0, no
+  warnings, the three standard axioms): the injectivity of frequencies, a second-moment identity for symmetrised sums, and the
+  exchange identity (8) with a double-counting transfer inequality. None states the tail law or a tree count.
+- **Breaches of the referees.** A looked at a finished run once early. B read the proof before writing its first note, and one
+  waiting call was moved to the background by the harness and began a file under the temporary directory of ivory (stopped,
+  the file deleted); B also ran its constants script on ivory (under a second; its report says so in its list of computations).
+
 ## SL.4 Single labels prescribed once: the count is within 7·b^(−δ/2) of the model for up to b^(1/3−δ) labels, and the averaged statement (TBA) holds with the constant 6 (ours; a written proof; refereed once, two defects in the size conditions found by the referee and repaired, the repaired places read again by the referee; not in Lean; problem P4) (2026-12-24 04:02–06:21 UTC, referee to 06:39 UTC with its confirmation of the repairs, a remark of §4.4 corrected by the director at 06:41 UTC; `W3/P4-TBA.md`, `W3/pa/`, `W3/REFEREE-P4-TBA.md` (its final table, section "Confirmation of the repairs", is the authority), `W3/pa-ref/`)
 
 - **Corollary U4** (proved as stated): for every δ ∈ (0, 1/3) there is an effective b₅(δ) such that for every b ≥ b₅(δ) with b mod 5 ≠ 1
@@ -1547,7 +1631,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 ## TL.3 The weak tail law at b = 2q for every depth d ≤ 0.085·b, by counting the parity-unbalanced nodes (ours; written proofs; refereed in two rounds by one referee with its own enumerations; large bases only: ln b ≥ 2,760; a PARTIAL range: the depth b/5 that an existence proof needs is NOT reached, and this method cannot reach it; not in Lean) (2026-12-24, report to 11:50 UTC (repairs 11:13–11:36 UTC), referee round 1 to 11:12 UTC, round 2 11:51–11:56 UTC; `W3/TL-2Q-BP.md`, `W3/tl2q-bp/` (without the superseded copy of the report kept there by the referee, not published), `W3/TL-2Q-BP-REFEREE.md`, `W3/tl2q-bp-ref/`)
 
-- **Limits first.** Large bases only (ln b ≥ 2,760; nothing for smaller b). A partial range: d ≤ 0.085·b; the method's own limit is
+- **Limits first.** Large bases only (ln b ≥ 2,760; nothing for smaller b). A partial range: d ≤ 0.085·b [2026-12-26: at the same threshold the range is every d ≤ q, saturation included, TL.5 (contributed)]; the method's own limit is
   near 0.09·b (c < 0.0878 recomputed by the referee; c < 0.0901 with the distinctness bound, the author's computation, not
   recomputed); b/5 is not reached, and **no existence statement for bases 2q follows.** **Not proved:** the range above 0.085·b up to
   b/5; the hypotheses of Corollary B‴ and (B″); the two inequalities (W1), (W2) of the weight route; the arithmetic of §5 and §8.4 is
@@ -1634,7 +1718,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 - **Limits first.** Large bases only: ln b ≥ 2,760, a base of about 1,200 decimal digits; nothing is claimed below it. The threshold
   comes from Proposition TV's hypothesis τ(P) ≤ b^(m/16) and the constants of the chain, not from an attempt to make it small; every
-  base of TL.1's tables is far below it, so the data and the theorem do not overlap. Depths d ≤ b/16 only. **Not proved:** the
+  base of TL.1's tables is far below it, so the data and the theorem do not overlap. Depths d ≤ b/16 only. [2026-12-26: at the same threshold the range is every d ≤ q, saturation included, TL.5 (contributed)] **Not proved:** the
   inequality (B′) (the count of nodes whose letter set is not balanced); hence the tail law for b/16 < d ≤ b/5, and b/5 is what an
   existence argument needs: **no existence statement for bases 2q follows.** [Superseded 2026-12-24: the proved range is now
   d ≤ 0.085·b, see TL.3; TL.2's bound stays the better one for d ≤ b/16.] Also not proved: the tail law in form (a) with the
@@ -2322,7 +2406,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **The referee's independent exact tests** (his own code; tests, not proof): family-bound LPs at i = 3, 5, 9, 11 (2,160 at i = 9 and
   3,344 at i = 11), grandparent LPs at i = 6, 10, 12 (672, 2,400, 1,824), the zero-pattern enumeration to i = 80: 0 failures. His tests
   share with the author's code the definitions of Lb and E.
-- **OPEN:** the levels between about √(q/96) and q − 1 (the tree has q − 1 levels; the method sets a slope of order q against
+- **OPEN:** the levels between about √(q/96) and q − 1 [2026-12-26: for b = 2q above an astronomical threshold every level follows from TL.6 with TB.8; open at every finite range] (the tree has q − 1 levels; the method sets a slope of order q against
   constants of order i² and stops near i ≈ √q: the last clause a judgement) [Superseded 2026-12-24 in part by TB.11: the product bound T_k(2q) ≤ T₁(2q)·∏(2q − 2i) holds at every depth for every prime q ≥ 47; the per-level form above √(q/96) stays open outside the computed ranges of TB.11's Theorem 2]; level 5 at 41 ≤ q ≤ 139 [Superseded 2026-12-24: level 5 holds at q = 41, 43, 47, 53, 59, 61, 67 by exact counts (TB.10, computed); open at 71 ≤ q ≤ 139; the product bound for 2q holds at every depth for every prime q ≥ 47 (TB.11).]; the gaps below the thresholds at
   each level; every level ≥ 5 for b = 2q²; every level of every other composite base that is not a prime power. Conjecture T stays
   open in general.
@@ -3380,7 +3464,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   2^m included); for every base, T_L ≤ b^L·e^(−c·b + O(1)), c = ½(0.4 + 0.6·ln 0.6), as an asymptotic statement: the error
   constant is not given (about 1.4·10⁴ along the notes' route, measured peak about 89), so it is below the main term only
   for large b.
-- **Open:** the exact product bound for composite bases that are not prime powers. Conjecture 2 is unchanged.
+- **Open:** the exact product bound for composite bases that are not prime powers [2026-12-26: for every sufficiently large base, TB.13 with TL.6 (contributed); not effective]. Conjecture 2 is unchanged.
 
 ## C12.86 Conjecture 12, the contributor's generated Lean files for pull requests 138 and 140 and the accepted-key list of pull request 144, in the repository and checked (contributed by Lumen) (2026-12-21; pull request 157, `contrib/lumen/generated-lean/`; checks `contrib-checks/pr157/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-21b.md`; Lean compiles `contrib-checks/compile-2026-12-21/REPORT.md`)
 
