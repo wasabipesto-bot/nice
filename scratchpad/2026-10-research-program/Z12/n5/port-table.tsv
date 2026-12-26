@@ -1,0 +1,75 @@
+pos	module	declaration	consumes	replacement	new_statement	source_lines	est_lines
+11	AuxVertical	AuxNiceness.C3.Cost.drop_shift	Qv	2.8 (drop_shift)	no	28	32
+25	AuxDistribution	AuxNiceness.C3.Cost.Mid.ScaleAC.box	Qv	2.8 + size	no	20	24
+29	AuxSlopes	AuxNiceness.C3.Cost.Mid.ratio_powAG	Qv	2.8 + size	no	7	11
+29	AuxSlopes	AuxNiceness.C3.Cost.Mid.section15AG	Qv	2.8 + size	no	21	25
+29	AuxSlopes	AuxNiceness.C3.Cost.Mid.separateAG	Qv	2.8 + size	no	33	37
+29	AuxSlopes	AuxNiceness.C3.Cost.Mid.smallAG	Qv	2.8 + size	no	18	22
+30	AuxDense	AuxNiceness.C3.Cost.Mid.denseAH	Qv	2.8 + size	no	29	33
+30	AuxDense	AuxNiceness.C3.Cost.Mid.ratiosAH	QtQv	2.8 + size	no	10	14
+32	AuxSelection	AuxNiceness.C3.Cost.Mid.baseAI	Qv	2.8 + size	no	10	14
+55	Sieve	Niceness.Audit.sieve_lower	Ev	2.3, 2.4	yes	45	72
+59	Joint	Niceness.Audit.Joint.hist_swap	Ev	A12: split by target	yes	20	24
+64	TokenKernel	Niceness.Audit.Joint.inventory_sum	Ev	A12: split by target	yes	15	19
+65	Bands	Niceness.Audit.Joint.legal_bands	FQv	2.2 (three bands, 5 not dividing b)	no	23	27
+68	IntegralConclusion	Niceness.Audit.Circle.coefficient_of_indicator	FQv	A14 (2 <= b)	no	18	13
+71	IntegralCover	Niceness.Audit.Circle.dual_cover	FQv	2.10	yes	38	80
+75	Compatibility	Niceness.Audit.Joint.inventory_weight	Ev	A12: split by target	yes	27	31
+76	Diagonal	Niceness.Audit.Joint.rep_mem	EvOt	2.5(c)	no	16	12
+105	LowArithmetic	Niceness.C3.block_slopes	Qv	2.7, 2.8(b,c)	yes	53	136
+105	LowArithmetic	Niceness.C3.dyadic_three	Qv	2.7, 2.8(b,c)	yes	9	26
+105	LowArithmetic	Niceness.C3.regular_cost	Qv	2.7, 2.8(b,c)	yes	31	82
+106	LowFourier	Niceness.C3.cost_square	QtQv	2.8, 2.9 (tau(p^e) = e+1)	yes	23	50
+106	LowFourier	Niceness.C3.dyadic_divisors	Qv	2.8, 2.9 (tau(p^e) = e+1)	yes	15	34
+114	UpperSlopeDelta	Niceness.Audit.UpperSlope.Retained.no_small	Qv	2.8(c,h)	no	16	20
+125	UpperSlopePowers	Niceness.Audit.UpperSlope.Dyadic.dvd	QvYv	2.8(a) (PScale P)	no	4	8
+125	UpperSlopePowers	Niceness.Audit.UpperSlope.Dyadic.mul	QvYv	2.8(a) (PScale P)	no	4	8
+125	UpperSlopePowers	Niceness.Audit.UpperSlope.Dyadic.pos	QvYv	2.8(a) (PScale P)	no	3	7
+125	UpperSlopePowers	Niceness.Audit.UpperSlope.Dyadic.pow	QvYv	2.8(a) (PScale P)	no	3	7
+125	UpperSlopePowers	Niceness.Audit.UpperSlope.Window.retained	Yv	2.8(a) (PScale P)	no	20	24
+153	MiddleSelected	Niceness.Audit.Core.selected	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	44	48
+156	SeparationPair	Niceness.Audit.Joint.fraction_props	FQv	2.5(a)	no	11	10
+160	PermAlphabet	Niceness.Audit.Joint.Perm.alphabet_gap	Ev	2.6	yes	30	64
+182	MixingTheorem	Niceness.Audit.Joint.mixing_exponential	FQv	A14 (2 <= b)	no	24	16
+182	MixingTheorem	Niceness.Audit.Joint.permutation_l1	FQv	A14 (2 <= b)	no	32	20
+183	LowMix	Niceness.Audit.Low.block_mix	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	46	50
+183	LowMix	Niceness.Audit.Low.weighted_line	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	22	26
+186	LowTransfer	Niceness.Audit.Low.block_step	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	35	39
+186	LowTransfer	Niceness.Audit.Low.transfer	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	16	20
+187	LowStart	Niceness.Audit.Low.low_failures	Qv	2.7	yes	14	46
+187	LowStart	Niceness.Audit.Low.split_diff	Qv	2.7	yes	9	31
+188	LowInit	Niceness.Audit.Low.inventory_start	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	29	33
+188	LowInit	Niceness.Audit.Low.mean_start	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	28	32
+190	LowSieve	Niceness.Audit.Low.band_count	Ev	2.3, 2.4	yes	36	58
+190	LowSieve	Niceness.Audit.Low.full_sieve	FQtQv	2.3, 2.4	yes	24	40
+191	LowExterior	Niceness.Audit.Low.exterior	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	29	33
+191	LowExterior	Niceness.Audit.Low.high_first	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	19	23
+191	LowExterior	Niceness.Audit.Low.independent_bound	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	31	35
+193	LowHead	Niceness.C3.LegalBand.bounded_drop	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	23	27
+193	LowHead	Niceness.C3.LegalBand.leading_transfer	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	15	19
+193	LowHead	Niceness.C3.LegalBand.one_drop	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	19	23
+194	LowBand	Niceness.C3.LegalBand.block_card	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	36	40
+194	LowBand	Niceness.C3.LegalBand.ready	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	65	69
+194	LowBand	Niceness.C3.LegalBand.root_cap	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	33	37
+194	LowBand	Niceness.C3.LegalBand.span_bounds	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	76	80
+194	LowBand	Niceness.C3.band_index	QtQv	size (s = Nat.log 2 b; b = P^a for exponents)	no	37	41
+194	LowBand	Niceness.C3.build_band	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	47	51
+195	LowHeadInit	Niceness.Audit.Low.bad_heads	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	28	32
+195	LowHeadInit	Niceness.Audit.Low.head_band	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	36	40
+195	LowHeadInit	Niceness.Audit.Low.head_initial	Qt	size (s = Nat.log 2 b; b = P^a for exponents)	no	59	63
+195	LowHeadInit	Niceness.Audit.Low.large_base	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	2	6
+196	LowComplete	Niceness.Audit.Low.class_estimate	FQv	size (s = Nat.log 2 b; b = P^a for exponents)	no	20	24
+196	LowComplete	Niceness.Audit.Low.eventual_exterior	FQv	size (s = Nat.log 2 b; b = P^a for exponents)	no	21	25
+196	LowComplete	Niceness.Audit.Low.exponent_cutoff	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	3	7
+196	LowComplete	Niceness.Audit.Low.exterior_bound	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	10	14
+196	LowComplete	Niceness.Audit.Low.high_law	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	40	44
+199	Tariff	Niceness.SparseWork.boundAL	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	13	17
+200	ClearDyadic	Niceness.SparseWork.clear_dyadic	FQv	2.5(b,d)	no	28	32
+200	ClearDyadic	Niceness.SparseWork.reduced_mem	Ot	2.5(b,d)	no	10	14
+237	SparseAll	Niceness.SparseWork.bridge_at	Qv	size (s = Nat.log 2 b; b = P^a for exponents)	no	40	44
+237	SparseAll	Niceness.SparseWork.bridge_input	FQv	size (s = Nat.log 2 b; b = P^a for exponents)	no	17	21
+422	MiddleBand	Niceness.Audit.Core.band	FQv	size (s = Nat.log 2 b; b = P^a for exponents)	no	26	30
+456	UpperComplete	Niceness.Audit.UpperLayout.upper_estimate	FQv	size (s = Nat.log 2 b; b = P^a for exponents)	no	39	43
+494	SievePos	Niceness.Audit.SievePos.A_pos	FQtQv	2.3, 2.4	yes	66	103
+494	SievePos	Niceness.Audit.SievePos.digitSum_of_dvd	Ev	2.3, 2.4	yes	13	24
+495	Corollaries	Niceness.Audit.Corollaries.many_nice	FQv	A14 + final family	yes	13	24

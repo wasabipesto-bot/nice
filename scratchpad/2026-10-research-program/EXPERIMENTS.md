@@ -5,6 +5,50 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z12.6 The outside existence proof's dependency closure, read off the compiled environment: the block argument with q⁶ ∣ b (D10) and the statements D7 to D9 are outside it; 74 declarations in it consume the family b = 2^k or the prime 2, every one of a kind for which Z12.5 has a written odd replacement; the existence statement for odd prime-power bases is still NOT proved (ours; a MEASUREMENT by one agent with its own compiled Lean file; not checked by a second reader; nothing of the outside package modified or rebuilt) (2026-12-26 06:30–06:42:40 UTC; `Z12/N3-CLOSURE.md`, files `Z12/n3/`)
+
+- **Limits first.** One agent, one program, no second reader. The closure itself is exact; the classification of consumers
+  is by a walk of proof terms that sees a hypothesis only by its type at a binder: a use through a structure field is seen
+  only where the field is bound to a variable, and a fact about 2 inside `decide` or `norm_num` with no binder (a literal
+  `24 ≤ 2^5`) is not seen. Consumers were matched to Z12.5's tables by name and module, eleven of them only by module or by
+  count, not by re-reading every proof. Three consumers are in the conjectures' author's corollary files, which Z12.5 did not
+  read; their kinds (A10 and A14) are ones Z12.5's Lemmas 2.3 and 2.4 and its A12 treatment replace. The port estimate is an
+  estimate [J], not a measurement of work done. Nothing is proved at any odd base; no Lean version for b = p^a exists.
+- **The measurement [C]** (`Z12/n3/N3Closure.lean`, ours, proves nothing; compiled against the audit's build on eventeo, read
+  only, nothing rebuilt). Closures (type and value constants, transitively, the audit's method): `every_large_base` (a nice
+  number in every large 2^k) 58,831 constants, of them 7,666 of the package's 17,462 declarations (44 %) in 466 modules, 40,502
+  source lines in its 4,601 named declarations; `many_nice` 7,626; `eventual_bounds` 7,581; `finite_bounds` 210 in 11 modules;
+  `conjecture_one` 7,696 in 469 modules. The two big counts equal the audit's (7,666 and 7,696).
+- **The consumers** (the report's §2). 74 declarations of the existence closure consume the family (membership, `Even`/`Odd`
+  of a variable, `Dyadic`, or an equation x = 2^y), 1,873 source lines: 71 listed in Z12.5's tables (11 of them only by module
+  or count), 3 not listed (`A_pos` and `digitSum_of_dvd` of the author's SievePos, kind A10; `many_nice` of the author's
+  Corollaries, kind A14), 0 of an unlisted kind. Excluded as not about b (read): 21 declarations with `Even` of a term and four
+  equations `2^_` not about b. Also 2-adic without such a binder: `dyadic_split` and nine LowFourier statements (D3 and Lemma
+  2.8, 218 lines).
+- **D7 to D10 are out of every closure** (the report's §3). D7 (`AuxParameters`): 0 declarations. D8 (`guard_bounds`,
+  `power_phase`, `phase_decay`, `combined`): out. D9 (`separated`, `cancel_two` of AuxSquare): out. D10: `AuxInclusion` 0 of 239
+  declarations; `divisor_rate`, `loss_dichotomy` and the modules `AuxAvoidance`, `AuxComparison`, `AuxReserved`, `AuxUntwisted`
+  in no closure. So the block argument with q⁶ ∣ b is not needed, and the question of a q with q⁶ ∣ b at b = p^a, a ≤ 5, does not
+  arise. The only sub-digit scales consumed are q³ ∣ b in LowStart and LowArithmetic (A6 to A8, D1), which Z12.5's Lemma 2.7
+  replaces.
+- **Correction to Z12.5.** The trio `hist_swap`, `inventory_sum`, `inventory_weight` (row A12, which Z12.5's report marks "not
+  needed") IS in the closure of `every_large_base`, and `hist_swap` and `inventory_sum` are in the 210-declaration closure of
+  `finite_bounds`, whose statement takes `Even b`. Mathematically Z12.5 may be right that the pandigital target needs no
+  parity, but a port cannot drop them: `finite_bounds` and the three must be restated for the pandigital target (or split by
+  target). A restatement, not a new argument [J].
+- **The port estimate** [J on measured counts]: 216 named declarations of the closure carry the family, a power-of-2 equation,
+  `Even` or `Odd` in their type (63 consumers; 153 only pass the hypothesis on), plus 11 statements about divisibility by powers
+  of 2 (218 lines) and three definitions; the 74 consumers' proofs touched; about 290 declarations restated, 74 to 85 of them
+  with new or adapted proofs, about 2,100 lines of proof and 300 of signatures, about 6 % of the closure's 40,502 lines. The
+  first three leaves in port order: the denominators A1 to A4 (Lemma 2.5); the low initialisation A6 to A8 with D1 (Lemma 2.7,
+  the only leaf with a new argument); the bands and sieve A9, A10 with the author's `A_pos` (Lemmas 2.2 to 2.4; p ≠ 5 first).
+- **What it changes.** Of Z12.5's list of what is missing, M2 (which of D7 to D10 are needed) is settled: none is, and the
+  missing odd replacement for D10 is no longer an obstacle. M1, M3, M4 and M5 stand (M6, the refereeing of the ten lemmas, was
+  done in Z12.5). The route named in Z12.5's report §4.2, the generalisation in Lean, is the next step and is in work here
+  (a design; nothing of it is recorded). No nice number is proved at any odd base.
+- **Slips.** One failed compile (39 s under the lock); the first run's flagging counted nested quantifier ranges as
+  consumers, corrected in a second run, both outputs kept (`n3-decls.tsv`, `n3-direct.tsv`).
+
 ## C4.21 Conjecture 4 at e = 1: the size bound for (W\*) rectangles with at least two columns at EVERY base for block lengths s ≥ 8: |X||Y| ≤ 1000·(32/S)·F·b^(1/3)·B for B = b^s ≥ S¹²·b^(19/3), 1 ≤ S ≤ 32, F = (3/2)^max(0, ω(b) − 2); so 32000·F for every b ≥ 2, s ≥ 8, and 1000·F once B ≥ 2⁶⁰·b^(19/3) (contributed by Lumen; pull request 166, issue 165; written; checked three times here: referee A follows the text and recomputes every constant exactly, referee B starts from the definition with its own programs, a third reading by the referee of our own chain checks every use of our reports; each: PROVED AS STATED; not in Lean (the Lean file holds five auxiliary lemmas, compiled here unmodified, exit 0, no warnings, the three standard axioms); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 05:44 UTC; `contrib/lumen/column-fibres/`; checks `contrib-checks/pr166/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26b.md`; Lean compile `contrib-checks/compile-2026-12-26b/REPORT.md`)
 
 - **Limits first.** e = 1 and at least two columns only. s ≥ 8 only: nothing for s < 8 (s ≥ 8 is used for bT³ ≤ B in §2, the
@@ -1673,10 +1717,10 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   proved by anyone. Every statement about the outside Lean package and the outside paper in the report is [L] (read as text; nothing was
   compiled for odd p). Missing, as the report's §4.2 lists them: M1, odd-p versions of the regenerated layer's statements D1 to D6 with
   checkable proofs (D4 and the bulk of D6 not checked line by line by anyone here for any p); M2, which further statements of that layer
-  are needed (D7 to D10), undetermined by text; M3, the sizes expressed through s, not re-derived; M4, the archive's own pass-through of
+  are needed (D7 to D10), undetermined by text [2026-12-26: D7 to D10 are outside the closure of the existence theorem, Z12.6]; M3, the sizes expressed through s, not re-derived; M4, the archive's own pass-through of
   the dyadic hypotheses, not re-read with p; M5, the constant, not re-derived. In the referee's judgement these, not the ten lemmas, decide
   N2: above all the second sub-digit-scale argument with q⁶ | b (the report's D10), which for b = p or p² has no analogue and no
-  replacement yet; the sizes; the regenerated layer D1 to D6. Who checked what: one author, one referee; no Lean for odd p.
+  replacement yet [2026-12-26: D7 to D10 are outside the closure of the existence theorem, Z12.6]; the sizes; the regenerated layer D1 to D6. Who checked what: one author, one referee; no Lean for odd p.
 - **The verdict:** all ten lemmas, every part and Corollary 2.9′ "proved as stated"; "No lemma is 'not proved' and none needed a repair of
   substance." Two editorial points: u₁, u₂ are read as natural numbers in Lemma 2.5; b = p² (9, 49, 169, …) is the other case without a
   scale besides the primes. The lemma numbers run one ahead of the section numbers (§2.6 holds Lemma 2.7, and so on).

@@ -1,0 +1,51 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entry Z12.6 inserted at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 1719,
+  "old": "M2, which further statements of that layer\n  are needed (D7 to D10), undetermined by text;",
+  "new": "M2, which further statements of that layer\n  are needed (D7 to D10), undetermined by text [2026-12-26: D7 to D10 are outside the closure of the existence theorem, Z12.6];",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 1722,
+  "old": "which for b = p or p² has no analogue and no\n  replacement yet;",
+  "new": "which for b = p or p² has no analogue and no\n  replacement yet [2026-12-26: D7 to D10 are outside the closure of the existence theorem, Z12.6];",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 31,
+  "old": "In work here since 2026-12-26: the odd admissible prime powers of P13 (a measurement of\n  what the outside existence proof uses; nothing recorded).",
+  "new": "In work here since 2026-12-26: existence at odd admissible prime powers\n  (P13): the design of a Lean version of the outside existence proof for b = p^a; recorded so far: the measurement Z12.6.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 205,
+  "old": "Nearest: the odd\n   admissible prime powers (the lemmas M1 to M5 and an odd replacement for the argument D10); then b = 2q.",
+  "new": "Nearest: the odd\n   admissible prime powers: the argument D10 is not used by the existence theorem (Z12.6); what is missing is M1, M3, M4, M5\n   of Z12.5, which a Lean version for b = p^a would settle at once; in work here; then b = 2q.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 343,
+  "old": "missing: M1 to M5 of\n  `Z12/N2-ODD-PRIME-POWERS.md` §4.2 and the argument D10 with q⁶ | b, which has no odd replacement);",
+  "new": "missing: M1, M3, M4, M5 of\n  `Z12/N2-ODD-PRIME-POWERS.md` §4.2 (M2 settled by the measurement Z12.6: the argument D10 with q⁶ | b and D7 to D9 are not in\n  the closure of the existence theorem; the swap labels of row A12 are, and need a restatement); a Lean version for b = p^a is in\n  design here);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "COPY Z12/N3-CLOSURE.md, Z12/n3; ID Z12.6",
+  "times": 1
+ }
+]

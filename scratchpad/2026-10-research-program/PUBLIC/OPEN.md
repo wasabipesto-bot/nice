@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 06:28 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 06:52 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -28,8 +28,8 @@ Updated 2026-12-26 06:28 UTC. To work on an item of section 2 or 3, first open a
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
 - **(e) Claims and checks.** Claimed: **P17** (the short pinned cases of the size bound at e = 1), by Lumen, issue 167,
-  2026-12-26. Under check: nothing. In work here since 2026-12-26: the odd admissible prime powers of P13 (a measurement of
-  what the outside existence proof uses; nothing recorded). Pull requests 46 to 166 are checked and recorded; every
+  2026-12-26. Under check: nothing. In work here since 2026-12-26: existence at odd admissible prime powers
+  (P13): the design of a Lean version of the outside existence proof for b = p^a; recorded so far: the measurement Z12.6. Pull requests 46 to 166 are checked and recorded; every
   claim up to issue 165 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
@@ -203,7 +203,8 @@ names the item (for example `claim: P16`).
    s ≥ 8 with constant 1000·F, F = (3/2)^max(0, ω(b) − 2), for long blocks (b^s ≥ 2⁶⁰·b^(19/3); C4.21, contributed), after C4.19
    and C4.20. Wanted: the short blocks (P17, claimed) and a constant free of the number of prime factors.
 3. **A nice number in every large base of a second family** (P13). Existence is settled only for b = 2^k. Nearest: the odd
-   admissible prime powers (the lemmas M1 to M5 and an odd replacement for the argument D10); then b = 2q.
+   admissible prime powers: the argument D10 is not used by the existence theorem (Z12.6); what is missing is M1, M3, M4, M5
+   of Z12.5, which a Lean version for b = p^a would settle at once; in work here; then b = 2q.
 4. **The middle digits** (P13: H1 and its open parts, (O1) first). H1 carries our conditional existence theorem for odd prime
    powers (EX.3) and the sharp constant of P15; exact single-label resolution on the middle digits is the obstruction behind
    conjecture 4 and every listing question (2(g)).
@@ -339,8 +340,10 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   4 | k there is nothing to prove: I_b = ∅). The outside proof proves neither H1 nor (Δ-H1_K); H1 and the line below are untouched
   as statements and superseded as the route to existence on the family; EX.3 below stays the only statement of our record for odd
   prime powers, conditional on H1 there. *Open now (`Z12/CONSEQUENCES.md` §3):* odd admissible prime powers ("yes in writing, with
-  work; not in Lean without a new base layer", a judgement; ten replacement lemmas are proved and refereed, Z12.5; missing: M1 to M5 of
-  `Z12/N2-ODD-PRIME-POWERS.md` §4.2 and the argument D10 with q⁶ | b, which has no odd replacement); admissible bases that are not prime powers ("not as it stands"; at b = 2q (q prime) the weak tail law holds at every depth
+  work; not in Lean without a new base layer", a judgement; ten replacement lemmas are proved and refereed, Z12.5; missing: M1, M3, M4, M5 of
+  `Z12/N2-ODD-PRIME-POWERS.md` §4.2 (M2 settled by the measurement Z12.6: the argument D10 with q⁶ | b and D7 to D9 are not in
+  the closure of the existence theorem; the swap labels of row A12 are, and need a restatement); a Lean version for b = p^a is in
+  design here); admissible bases that are not prime powers ("not as it stands"; at b = 2q (q prime) the weak tail law holds at every depth
   1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5, contributed; earlier ranges TL.2, TL.3; the
   exact one-step law of the tree: TL.4), and for every sufficiently large 2q by TL.6; open: small b; the tail law in form (a) with a
   known constant below the threshold; existence of a nice number at 2q, which no tail law touches); an explicit threshold (also

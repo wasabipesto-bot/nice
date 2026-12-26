@@ -1,0 +1,498 @@
+NicenessConjectures.Basic	
+NicenessConjectures.Machine	
+NicenessConjectures.Statements	
+AuxNice3	
+AuxParameters	AuxNice3
+AuxGuardPhases	AuxParameters
+AuxEntropy	AuxGuardPhases
+AuxSquare	AuxEntropy
+AuxIntercept	AuxSquare
+AuxCube	AuxIntercept
+AuxWeyl	AuxCube
+AuxVertical	AuxWeyl
+AuxComparison	AuxVertical
+AuxAvoidance	AuxComparison
+AuxReserved	AuxAvoidance
+AuxSpectrum	AuxReserved
+AuxInclusion	AuxSpectrum
+AuxCarries	AuxInclusion
+AuxWindows	AuxCarries
+AuxMiddle	AuxWindows
+AuxFourCorners	AuxMiddle
+AuxSpatial	AuxFourCorners
+AuxShear	AuxSpatial
+AuxUntwisted	AuxShear
+AuxLinearWords	AuxUntwisted
+AuxDistribution	AuxLinearWords
+AuxWindowRemoval	AuxDistribution
+AuxIteration	AuxWindowRemoval
+AuxShiftLaws	AuxIteration
+AuxSlopes	AuxShiftLaws
+AuxDense	AuxSlopes
+AuxCentered	AuxDense
+AuxSelection	AuxCentered
+UpperScale	AuxDistribution
+UpperWave	UpperScale
+UpperMass	UpperWave
+UpperCoefficient	UpperMass
+UpperWindow	AuxDense
+UpperTarget	UpperWindow
+IntegralRound	
+IntegralSparse	IntegralRound
+NicenessConjectures.Lemmas	
+Energy	NicenessConjectures.Lemmas
+Dual	Energy
+IntegralMatrix	IntegralSparse Dual
+IntegralCompress	IntegralMatrix
+IntegralNet	IntegralCompress
+IntegralEntropy	IntegralNet
+IntegralCircle	
+IntegralPotential	IntegralCircle
+IntegralExtract	IntegralPotential
+IntegralBound	IntegralExtract
+Contour	
+Levels	NicenessConjectures.Lemmas
+RAMBound	NicenessConjectures.Lemmas
+Sieve	NicenessConjectures.Lemmas
+Estimate	NicenessConjectures.Lemmas
+Consequences	Levels RAMBound Sieve Estimate
+Ratio	Consequences
+Joint	Ratio
+Completion	
+Assembly	Joint Completion
+Words	Assembly
+IntegralFunctional	IntegralBound Contour Words
+TokenKernel	Words
+Bands	TokenKernel
+FiniteBound	Bands
+IntegralJoint	IntegralFunctional FiniteBound
+IntegralConclusion	IntegralJoint
+IntegralDetector	IntegralConclusion
+IntegralApprox	IntegralDetector
+IntegralCover	IntegralEntropy IntegralApprox
+IntegralProducts	IntegralCover
+IntegralCharacter	IntegralProducts
+IntegralU2	IntegralCharacter
+Compatibility	FiniteBound
+Diagonal	Compatibility
+FrequencySum	Diagonal
+IntegralShift	IntegralU2 FrequencySum
+IntegralFourier	IntegralShift
+CarryDiff	IntegralFourier
+CarryRigid	CarryDiff
+CarryDegree	CarryRigid
+CarryParseval	CarryDegree
+CarryInverse	CarryParseval
+CarryRows	CarryInverse
+CarryBoxes	CarryRows
+CarryChildren	CarryBoxes
+CarryPhase	CarryChildren
+CarryJump	CarryPhase
+CarryStep	CarryJump
+CarryScale	CarryStep
+CarryTwist	CarryScale
+CarryMean	CarryTwist
+CarryTriple	CarryMean
+CarryGap	CarryTriple
+CarryWord	CarryGap
+CarryRun	CarryWord
+CarryContraction	CarryRun
+CarryFar	CarryContraction
+CarryMixed	CarryFar
+CarryCauchy	CarryMixed
+UpperDerivative	CarryCauchy
+UpperPair	UpperDerivative AuxDense
+UpperAverage	UpperWindow UpperPair
+LowArithmetic	NicenessConjectures.Basic
+LowFourier	LowArithmetic
+LowCurve	LowFourier
+JointHeight	NicenessConjectures.Lemmas
+WeylLinear	LowCurve JointHeight
+WeylShift	WeylLinear
+WeylCorrelation	WeylShift
+WeylRecurrence	WeylLinear
+WeylQuadratic	WeylCorrelation WeylRecurrence
+UpperSlopeDelta	WeylQuadratic
+UpperSlopeArc	UpperSlopeDelta
+UpperRetained	UpperAverage UpperSlopeArc
+UpperSlopeLinear	WeylQuadratic
+UpperSlopePairs	UpperSlopeLinear
+UpperSlopeDetect	UpperSlopePairs
+UpperSlopeGap	UpperSlopeDetect
+UpperSlopeScale	UpperSlopeGap
+UpperSlopeTests	UpperSlopeScale
+UpperSlopeFamily	UpperSlopeTests
+UpperSlopePair	UpperSlopeFamily
+UpperSlopePowers	UpperSlopeArc UpperSlopeTests
+UpperSlopeInput	UpperTarget UpperRetained UpperSlopePair UpperSlopePowers
+UpperBand	UpperCoefficient UpperSlopeInput
+PermActual	IntegralCharacter
+Pivot	NicenessConjectures.Lemmas
+Depth	NicenessConjectures.Lemmas
+Elimination	Pivot Depth
+Pinning	NicenessConjectures.Lemmas
+Row	Elimination Pinning
+Shift	NicenessConjectures.Lemmas
+Interval	Shift
+Removal	Row Interval
+AllRows	Removal
+FloorRow	Removal
+GroupRows	AllRows FloorRow
+ManyLayer	GroupRows Dual
+ManyCost	ManyLayer
+ManyApprox	ManyCost
+Strips	NicenessConjectures.Lemmas
+ManyRegion	PermActual ManyApprox Strips Bands
+ManyCover	ManyRegion
+ManyPacket	CarryFar PermActual
+ManyWindows	ManyCover ManyPacket
+UpperLayoutScale	AuxSelection UpperBand ManyWindows
+MiddleGate	CarryFar
+MiddleEnergy	MiddleGate
+AuxLegalDense	AuxSelection
+MiddleDirect	MiddleEnergy AuxLegalDense
+MiddleSelected	MiddleDirect
+MiddleBudget	MiddleSelected
+MiddleEstimate	MiddleBudget
+SeparationPair	FrequencySum
+PhaseEscape	SeparationPair
+PermAverage	TokenKernel
+PermGroups	PermAverage
+PermAlphabet	PermGroups FrequencySum
+PermTokens	PermAlphabet
+BlockPairs	PhaseEscape PermTokens
+MixingRange	BlockPairs
+PermSparse	PermTokens
+PermCode	PermSparse
+Decode	MixingRange PermCode
+SignedBlocks	Decode
+BlockSeries	SignedBlocks
+SparseSeries	BlockSeries
+SparsePrice	SparseSeries
+ChooseBlocks	SparsePrice
+MixConstants	ChooseBlocks Bands
+PermDense	PermCode
+PermReserve	PermDense
+PermCollision	PermReserve
+GramDual	FrequencySum
+LargeSieve	GramDual SparseSeries
+LargeSievePair	LargeSieve
+PermMass	PermCollision LargeSievePair
+MixBoth	MixConstants PermMass
+PermScale	PermMass
+MixingTheorem	MixBoth PermScale
+LowMix	LowFourier
+Exterior	
+LowTokens	TokenKernel Exterior
+LowTransfer	LowMix LowTokens
+LowStart	LowTransfer
+LowInit	LowStart
+LowShift	LowInit Bands
+LowSieve	LowShift
+LowExterior	LowSieve FiniteBound
+LowBag	LowCurve LowExterior
+LowHead	LowBag
+LowBand	LowHead
+LowHeadInit	LowBand
+LowComplete	LowHeadInit
+OneRemaining	MixingTheorem LowComplete FiniteBound IntegralCharacter
+TariffBase	LowCurve PermAlphabet
+Tariff	TariffBase
+ClearDyadic	Tariff LargeSieve
+GridGram	ClearDyadic
+GridRestore	GridGram
+CutTransform	GridRestore
+LowCoeff	CutTransform
+InnerMass	LowCoeff
+TierMass	InnerMass
+TierPrice	TierMass
+TierSum	TierPrice
+TierAll	TierSum
+WeylMasks	TariffBase
+TierInverse	TierAll WeylMasks
+BridgeInput	CutTransform PermActual
+SparseCut	TierInverse BridgeInput
+WordCut	SparseCut
+WeylSieve	WeylMasks LowSieve
+WeylVariation	WeylSieve
+WeylDifference	WeylQuadratic
+WeylHeight	WeylDifference
+WeylLarge	WeylHeight
+WeylMasked	WeylVariation WeylLarge
+WeightedRows	WordCut WeylMasked
+AssembleCut	WeightedRows
+GuardScales	SparseCut ChooseBlocks
+PermMasks	PermMass IntegralProducts
+PermProjection	PermMasks
+BridgeWeights	BridgeInput PermProjection
+PermSplice	PermProjection
+PermInside	PermSplice PermActual IntegralFourier
+PermReplace	PermInside
+PermExterior	PermReplace
+PermBands	PermExterior ChooseBlocks
+BridgeNormalize	BridgeWeights PermBands
+BridgeIdentity	BridgeNormalize
+BridgeConclusion	BridgeIdentity
+PermMany	PermBands
+PermFar	PermMany
+SparseAll	AssembleCut GuardScales BridgeConclusion PermFar
+TwoProducts	OneRemaining SparseAll
+MiddleWord	MiddleEstimate TwoProducts
+UpperLayoutChoice	UpperLayoutScale MiddleWord
+UpperLayoutPacket	UpperLayoutChoice
+UpperSlopeAux	UpperSlopeFamily AuxSlopes
+PairedSlopeDetect	UpperSlopeAux
+UpperSlopeSelect	UpperSlopeArc AuxLinearWords
+PairedSlopeArc	PairedSlopeDetect UpperSlopeSelect UpperPair
+PairedSlopeScale	PairedSlopeDetect UpperSlopePowers
+PairedSlopeCancel	PairedSlopeScale
+PairedSlopeSquare	PairedSlopeCancel
+PairedSlopeTests	PairedSlopeSquare
+PairedSlopeOffset	PairedSlopeArc PairedSlopeTests
+ManyGroup	ManyLayer
+ManyElim	ManyGroup ManyCost
+Floors	NicenessConjectures.Lemmas
+ManyPhase	ManyElim Floors LargeSieve
+ManyDirections	ManyElim
+ManyScalar	ManyPhase ManyDirections
+ManyCut	ManyScalar
+ManyCorrelation	ManyScalar CarryParseval PermAlphabet
+ManyGrid	ManyCut ManyCorrelation
+ManyScalarProduct	ManyScalar
+ManyPartition	ManyGrid ManyScalarProduct
+ManyPolynomial	ManyPartition
+ManyHeight	WeylLarge ManyPolynomial
+ManyWeyl	ManyHeight
+ManySignal	ManyWeyl
+ManyMoment	ManySignal
+ManyExceptional	ManyMoment
+ManyRate	ManyExceptional
+ManyScaling	ManyRate
+ManyTail	ManyScaling LowSieve
+ManyRoots	ManyTail
+ManyDiscard	ManyRoots
+ManyDefect	ManyPacket MiddleDirect
+ManyEndpoint	ManyDirections
+ManyLinear	ManyDirections AuxIteration
+ManyCombined	ManyEndpoint ManyScalar ManyLinear
+ManyTransfer	ManyDefect ManyCombined
+ManyPicks	ManyLinear AuxShiftLaws
+CarryGrid	CarryCauchy
+CarryCell	CarryCauchy CarryGrid
+CarryBoundary	CarryGrid
+CarryApprox	CarryCell CarryBoundary
+CarryUniform	CarryApprox
+ManyConclusion	ManyWindows ManyTransfer ManyPicks CarryUniform
+ManyAddresses	ManyDiscard ManyConclusion
+ManyRetain	ManyAddresses
+ManyLocalized	ManyRetain
+PairedLayoutScale	UpperLayoutPacket PairedSlopeOffset ManyLocalized
+PairedLayoutChoice	PairedLayoutScale
+PairedLayoutPacket	PairedLayoutChoice
+PairedSlopeFamily	PairedSlopeTests
+PairedSlopeLaws	PairedSlopeFamily
+UpperBoundary	UpperCoefficient UpperWindow
+UpperArc	UpperBoundary UpperWindow
+ProgressionEdge	UpperArc
+ProgressionPower	ProgressionEdge
+PairedLayoutBands	PairedLayoutPacket PairedSlopeLaws ProgressionPower
+PairedLayoutCover	PairedLayoutBands
+ProgressionLocal	ManyCombined AuxShiftLaws
+ManyCorners	ManyLocalized ProgressionLocal
+PairedLayoutF	PairedLayoutScale ManyCorners
+BucketExact	AuxLinearWords
+BucketGroup	BucketExact
+BucketRow	BucketGroup
+BucketClose	BucketExact
+BucketLift	BucketRow BucketClose
+BucketGrid	BucketLift
+BucketFreeze	BucketGrid AuxLinearWords
+PairedCell	BucketFreeze
+PairedFirst	PairedCell
+PairedSecond	PairedCell
+PairedFourth	PairedFirst PairedSecond
+PairedFreeze	PairedFourth
+MiddleRate	LowSieve
+UpperNormalize	MiddleRate
+PairedNormalize	PairedLayoutScale UpperNormalize
+UpperLayoutCanonical	UpperLayoutScale MiddleWord BucketRow
+PairedLayoutWeighted	PairedLayoutF PairedFreeze PairedNormalize UpperLayoutCanonical
+PairedLayoutFull	PairedLayoutCover PairedLayoutWeighted
+ProgressionLaw	ManyLinear AuxShiftLaws
+ProgressionSparse	ProgressionLaw
+ProgressionAverage	ProgressionSparse
+PairedSlopeOrbit	PairedSlopeOffset ProgressionAverage
+ProgressionGrid	ProgressionLaw
+ProgressionStep	ProgressionLaw
+ProgressionAlign	ProgressionGrid ProgressionStep
+ProgressionTag	ProgressionGrid
+Progression	ProgressionAlign ProgressionTag
+UpperFees	UpperAverage
+ProgressionWindow	Progression UpperFees
+PairedLayoutRows	PairedLayoutCover PairedSlopeOrbit ProgressionWindow
+ProgressionCouple	ProgressionAverage ProgressionWindow
+ProgressionMain	ProgressionCouple
+ProgressionMode	ProgressionSparse AuxSlopes
+ProgressionTail	ProgressionMode
+ProgressionComplex	ProgressionMode
+ProgressionBias	ProgressionTail ProgressionComplex
+ProgressionShift	ProgressionAverage ProgressionBias
+ProgressionStage	ProgressionWindow ProgressionLocal
+ProgressionRow	ProgressionMain ProgressionShift ProgressionStage
+ProgressionPoint	ProgressionRow
+ProgressionPacket	ProgressionMain UpperPair
+ProgressionMass	ProgressionPoint ProgressionPacket
+UpperCost	UpperAverage
+UpperSlopeReady	UpperSlopeInput UpperSlopeAux UpperCost
+UpperSlopeSize	UpperSlopeReady
+UpperSlopeComplete	UpperSlopeSize UpperFees
+UpperSlopeIntegrate	UpperSlopeComplete
+UpperSlopeDiscard	UpperSlopeSelect
+UpperSlopeMass	UpperSlopeDiscard UpperMass
+UpperSlopeEnergy	UpperSlopeIntegrate UpperSlopeMass
+UpperSlopeMean	UpperSlopeEnergy
+ProgressionAggregate	ProgressionMass UpperSlopeMean
+ManyFour	ManyCorners PairedCell
+ProgressionPaired	ProgressionAggregate ManyFour
+ProgressionEdges	ProgressionPower UpperFees
+ProgressionFixed	ProgressionPaired ProgressionEdges
+ProgressionOuter	AuxIteration PairedFourth
+PairedLayoutBudget	PairedLayoutScale ProgressionFixed ProgressionOuter
+PairedLayoutIdentity	PairedLayoutFull PairedLayoutRows PairedLayoutBudget
+PairedLayoutInput	PairedLayoutIdentity
+PairedLayoutValid	PairedLayoutFull PairedLayoutRows
+PairedLayoutGood	PairedLayoutValid PairedLayoutBudget
+PairedLayoutBound	PairedLayoutInput PairedLayoutGood
+PairedLayoutFinal	PairedLayoutBound
+UpperLayoutBudget	UpperLayoutScale UpperSlopeIntegrate
+UpperLayoutRate	UpperLayoutBudget
+ProgressionRate	ProgressionMass
+ProgressionAllowance	ProgressionRate ProgressionFixed
+WindowRate	UpperLayoutRate ProgressionAllowance
+WindowChoices	WindowRate
+PairedNumbers	PairedLayoutFinal WindowChoices
+PairedRates	PairedNumbers
+ManyPath	ProgressionSparse
+ParticlePath	ManyPath
+Particle	AuxDistribution
+ParticleMass	Particle
+ParticleEdge	ParticleMass AuxWindowRemoval
+ParticleError	ParticleEdge
+ParticleMode	ParticlePath ParticleError
+ParticleExpand	ParticleMode
+ManyHits	WeylQuadratic
+ManyLeading	ManyHits
+ManyExtrapolate	ManyLeading
+ManyDensity	ManyHits
+ManyFiber	ManyExtrapolate ManyDensity
+ManyRoute	ManyFiber
+ManyCubic	ManyRoute WeylLarge
+ManyTight	ManyCubic
+ManyFreeze	ManyTight
+ManyInverse	ManyFreeze
+ManyPathLaw	ManyPath ManyRoute
+ManyPhaseBox	ManyInverse ManyPathLaw
+ManyPathDetect	ManyPhaseBox
+ParticleMean	ParticleExpand ManyPathDetect
+ParticleGap	ParticleMean
+ParticleShift	ParticleGap
+ParticleProduct	ParticleShift
+ParticleAggregate	ParticleProduct
+ParticleCubic	ParticleAggregate ProgressionEdges
+ParticleCopies	ParticleCubic ManyFour PairedLayoutF
+ParticleEdges	ParticleCopies
+ParticlePrice	ParticleAggregate
+ParticleTotal	ParticlePrice
+ManyBudgets	PairedLayoutScale
+ManyX	ManyPathDetect
+Separation	NicenessConjectures.Lemmas
+ManyAngles	ManyPhaseBox Separation
+ManyModes	ManyX ManyAngles
+ManyPerturb	ManyAngles
+ManyPaired	ManyModes ManyPerturb
+ManyParticle	ManyPaired ParticleMean
+ManySingle	ManyParticle
+ManySmooth	ManySingle
+ManyScales	ManySmooth PairedLayoutScale
+ManyScaled	ManyBudgets ManyScales
+ParticleLift	ParticleEdges ParticleTotal ManyScaled
+ParticleActual	ParticleLift PairedLayoutInput
+PairedCancel	ParticleActual
+WindowWidth	ManyScaled
+PairedChoice	PairedRates PairedCancel WindowWidth
+MiddleBand	MiddleWord MiddleRate
+MiddlePositions	MiddleWord
+MiddleFar	MiddleBand MiddlePositions
+MiddleUniform	MiddleFar CarryUniform ManyRegion
+MiddlePrior	MiddleUniform
+OneProduct	MiddlePrior ManyConclusion
+BucketKernel	AuxLinearWords
+BucketDrift	UpperMass BucketKernel
+BucketTranslate	BucketDrift BucketLift
+BucketFour	BucketLift
+BucketMoment	BucketTranslate BucketFour
+UpperSlopePool	UpperSlopeMass
+BucketColumn	BucketMoment UpperSlopePool
+BucketToll	BucketColumn BucketGrid
+BucketTotal	BucketToll
+BucketSquare	BucketTotal BucketFreeze
+BucketReduction	BucketSquare
+UpperDigit	UpperTarget
+UpperActual	UpperBand UpperDigit
+UpperLayoutBlocks	UpperLayoutPacket UpperLayoutCanonical UpperActual
+UpperLayoutValid	UpperLayoutBlocks
+UpperLayoutCopy	UpperLayoutValid
+UpperLayoutFour	UpperLayoutCopy
+UpperRoom	UpperBand UpperDigit
+UpperTaylor	UpperRoom
+UpperFit	UpperTaylor UpperArc UpperSlopeIntegrate
+UpperCompare	UpperFit
+UpperGround	UpperCompare
+UpperTargetRim	UpperCompare UpperActual
+UpperFour	UpperTargetRim UpperSlopeMean
+UpperFinal	UpperGround UpperFour
+UpperLayoutMoment	UpperLayoutFour UpperFinal BucketColumn
+UpperLayoutPlenty	UpperLayoutMoment UpperLayoutBudget
+UpperLayoutGrowth	UpperLayoutScale
+UpperComplete	BucketReduction UpperLayoutPlenty UpperLayoutGrowth UpperLayoutRate UpperNormalize
+TwoWindows	OneProduct ManyLocalized UpperComplete
+OnlyStrips	PairedChoice TwoWindows
+ManyStripScale	ManyLocalized
+StripRegion	ManyStripScale PairedLayoutF
+StripPieces	StripRegion
+StripPower	ProgressionEdge ManyTight
+StripBlock	StripPower ProgressionFixed
+StripTaylor	StripBlock
+StripEdges	StripTaylor
+StripTarget	StripBlock
+StripApprox	StripEdges StripTarget
+StripSingle	StripApprox
+StripMean	StripSingle
+StripFreeze	StripMean
+ManyStripValid	ManyStripScale StripBlock
+ManyStripGap	ManyStripValid
+ManyStrip	ManyModes
+ManyStripParticle	ManyStrip ManyParticle
+ManyStripRoom	ManyStripParticle
+ManyStripSmooth	ManyStripRoom ManyScales ParticlePrice
+ManyStripEdges	StripPower ParticleCopies
+ManyStripTotal	ManyStripSmooth ManyStripEdges ParticleTotal
+StripCost	ProgressionAllowance
+StripFixed	StripSingle StripCost
+ManyStripRates	WindowRate StripCost
+ManyStripPlan	ManyStripScale
+ManyStripPick	ManyStripPlan
+ManyStripLength	ManyStripPlan
+StripLayoutBands	ManyStripValid StripEdges UpperLayoutPacket
+StripSlopeDetect	UpperSlopeAux
+StripSlopeGap	StripBlock StripSlopeDetect PairedSlopeScale
+Joined	OnlyStrips StripPieces StripFreeze ManyCorners UpperLayoutCanonical ManyStripScale UpperNormalize UpperLayoutRate ManyStripGap ManyStripTotal StripSingle StripFixed ManyStripRates ManyStripPick PairedLayoutPacket ManyStripLength StripLayoutBands StripTarget StripSlopeGap
+Exact	NicenessConjectures.Statements Joined
+Binary	NicenessConjectures.Lemmas
+Costs	NicenessConjectures.Lemmas
+CubeAxes	Separation
+Audit	Exact OnlyStrips PairedRates PairedCancel TwoWindows OneProduct ManyScalarProduct ManyGrid UpperSlopeComplete UpperDigit TwoProducts CarryFar ManyElim ManyApprox UpperSlopeGap OneRemaining Binary Costs Dual Floors GroupRows Strips CubeAxes Joint JointHeight FiniteBound Contour Exterior
+SievePos	NicenessConjectures.Lemmas
+Corollaries	Joined Consequences SievePos
+AuditR3	
+AuditR3Cor	
