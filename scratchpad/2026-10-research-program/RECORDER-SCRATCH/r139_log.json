@@ -1,0 +1,114 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entries C4.21, C4.22 inserted above TB.13",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 303,
+  "old": "e = 1 only. At most two distinct prime factors. b ≤ 10⁸:",
+  "new": "e = 1 only. At most two distinct prime factors [2026-12-26: for s ≥ 8 superseded by C4.21 (contributed): every base, constant 1000·F from B ≥ 2⁶⁰·b^(19/3)]. b ≤ 10⁸:",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 374,
+  "old": "- **What is open, exactly:** bases with three or more distinct prime factors; composite bases above 10⁸ with constant 1000;",
+  "new": "- **What is open, exactly:** bases with three or more distinct prime factors; composite bases above 10⁸ with constant 1000 [2026-12-26: for s ≥ 8 superseded by C4.21 (contributed): every base, constant 1000·F from B ≥ 2⁶⁰·b^(19/3)];",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 386,
+  "old": "three or more prime factors stay open]",
+  "new": "three or more prime factors stay open] [2026-12-26: for s ≥ 8 superseded by C4.21 (contributed): every base, constant 1000·F from B ≥ 2⁶⁰·b^(19/3)]",
+  "times": 2
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.20;",
+  "new": "- **Separated families (C4.5–C4.22;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 130,
+  "old": "(Q) inside one\n  family is the single-entry statement (Q_S), open (the model predicts large rectangles only from about b ≈ 3,000 [J]).",
+  "new": "(Q) inside one\n  family is the single-entry statement (Q_S), open (the model predicts large rectangles only from about b ≈ 3,000 [J]); a yes to\n  (Q) contradicts nothing by itself, since the pinned bound pays for the output, and the (Q_S) line is closed as a route (C4.22).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 141,
+  "old": "At prime bases the bound with an absolute constant (1000) is now\n  proved for every rectangle with at least two columns when the block length is above an explicit threshold depending on the\n  base (C4.19; at the program's parameters, every prime base with e = 1 from 193 on), and likewise at bases up to 10⁸ with at\n  most two distinct prime factors (C4.20; at the program's parameters, every such base with e = 1 from 172 on); the thresholds\n  lie far above every enumerable set, so this is tested on no data, and bases with three or more prime factors, short blocks\n  and the conjecture itself are open. No",
+  "new": "The bound is now proved for every rectangle with at least two\n  columns at every base for block lengths s ≥ 8, with constant 1000·(3/2)^max(0, ω(b) − 2) once b^s ≥ 2⁶⁰·b^(19/3) and 32 times\n  that below (C4.21, contributed; at the program's parameters every base with e = 1 from 82 on, with the smaller constant from\n  152 on), after C4.19 (prime bases) and C4.20 (two prime factors); it is tested on no data, its constant grows with the number\n  of prime factors, and short blocks and the conjecture itself are open. No",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "- **(e) Claims and checks.** Claimed: **P17** (the short pinned cases of the size bound at e = 1), by Lumen, issue 167,\n  2026-12-26. Under check since 2026-12-26 05:44 UTC, by two referees and a third reading, nothing of it recorded: pull\n  request 166 (for P16: a size bound at e = 1 at every base for s ≥ 8; its claim, issue 165, was delivered and is closed).\n  In work here since 2026-12-26: (Q_S), the counting statement behind (Q) of item 2(g), 4 (an assessment; nothing recorded).\n  Pull requests 46 to 164 are checked and recorded; every\n  claim up to issue 163 was delivered and is closed,",
+  "new": "- **(e) Claims and checks.** Claimed: **P17** (the short pinned cases of the size bound at e = 1), by Lumen, issue 167,\n  2026-12-26. Under check: nothing. Pull requests 46 to 166 are checked and recorded; every\n  claim up to issue 165 was delivered and is closed,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 181,
+  "old": "  (`contrib/lumen/early-loss/`; `EXPERIMENTS.md` TB.13, TL.6).\n",
+  "new": "  (`contrib/lumen/early-loss/`; `EXPERIMENTS.md` TB.13, TL.6).\n- **The size bound at e = 1 at every base for s ≥ 8** (contributed by Lumen, pull request 166, checked three times here:\n  `contrib-checks/pr166/`): every (W\\*) rectangle with at least two columns has |X||Y| ≤ 1000·(32/S)·F·b^(s+1/3) when\n  b^s ≥ S¹²·b^(19/3), 1 ≤ S ≤ 32, F = (3/2)^max(0, ω(b) − 2); the constant grows with the number of prime factors; nothing for\n  s < 8; tested on no data (`contrib/lumen/column-fibres/`; `EXPERIMENTS.md` C4.21).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 201,
+  "old": "It stands with constant 1000 at\n   prime bases for long blocks (C4.19). Wanted: bases with three or more distinct prime factors (P16); the short blocks and\n   the nine pinned prime bases below the threshold (P17). It also stands, for long\n   blocks, at bases up to 10⁸ with at most two distinct prime factors (C4.20).",
+  "new": "It stands at every base for\n   s ≥ 8 with constant 1000·F, F = (3/2)^max(0, ω(b) − 2), for long blocks (b^s ≥ 2⁶⁰·b^(19/3); C4.21, contributed), after C4.19\n   and C4.20. Wanted: the short blocks (P17, claimed) and a constant free of the number of prime factors.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 455,
+  "old": "[2026-12-26: a contributed answer, pull request 166, is under check; not recorded]",
+  "new": "[2026-12-26: answered for s ≥ 8 with a constant depending on ω, as allowed here (C4.21, contributed); what stays: s < 8 at\n  three or more prime factors, and a constant free of ω]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 468,
+  "old": "[claimed by Lumen, issue 167, 2026-12-26]",
+  "new": "[claimed by Lumen, issue 167, 2026-12-26; C4.21 covers every pinned base with e = 1 from 82 on, so the short pinned cases are\n  the 30 bases with e = 1 below 82]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 549,
+  "old": "and the block lengths below the thresholds (every\n    enumerable set among them; at the pinned parameters the 51 composite bases up to 152 with at most two prime factors and the\n    nine prime bases below 193), where",
+  "new": "and the block lengths below the thresholds (every\n    enumerable set among them; at the pinned parameters the 51 composite bases up to 152 with at most two prime factors and the\n    nine prime bases below 193) [2026-12-26: for s ≥ 8 all three are covered by C4.21 (contributed) with constant 1000·F,\n    F = (3/2)^max(0, ω(b) − 2), from b^s ≥ 2⁶⁰·b^(19/3); what is left at e = 1 is s < 8 (the 30 pinned bases below 82) and a\n    constant free of ω], where",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 522,
+  "old": "*The two open statements:* WQ, and (Q): are there c > 0 and infinitely many bases b with valid lists X, Y\n    of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses`? (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`.)",
+  "new": "*The two open statements:* WQ, and (Q): are there c > 0 and infinitely many bases b with valid lists X, Y\n    of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses`? (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`.)\n    A yes to (Q) contradicts nothing by itself (the pinned bound pays for the output); (Q_S) was assessed and its line closed\n    as a route to the conjecture (C4.22).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 134,
+  "old": "- [C] **One class modulo a large modulus at bases with three or more prime factors (C4.20).**",
+  "new": "- [P] **(Q_S) and large all-pass rectangles as a route to refute conjecture 4 (C4.22).** They do not bear on the pinned\n  statement at all: its bound C·b^k·(1 + max(|X|, |Y|)^(2−δ) + Z) pays for the output Z, so an all-pass rectangle of any size\n  contradicts nothing; (Q) is only necessary for a pointwise reduction from Orthogonal Vectors. As a counting problem (Q_S)\n  needs three open lemmas, and for the prefix count no method in the record reaches a positive proportion of the labels\n  (closing is a judgement). `W3/C4-QD.md`, `W3/C4-QD-REFEREE.md`.\n- [C] **One class modulo a large modulus at bases with three or more prime factors (C4.20).**",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "second batch exclusion removed; 4 COPY entries (C4.22); IDs C4.21, C4.22",
+  "times": 1
+ }
+]

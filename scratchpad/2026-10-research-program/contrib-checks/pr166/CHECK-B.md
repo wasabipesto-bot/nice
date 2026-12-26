@@ -2,7 +2,7 @@
 
 **Verdict: PROVED AS STATED** (written proof; every step checked line by line, every constant recomputed; the cited
 statements of M13–M17 are used inside their stated hypotheses, all of which are base-free). No gap, no counterexample.
-Three slips, none affecting the statement (§4). The theorem itself is out of reach of data: at every (b, s) that can be
+Three slips, none affecting the statement (§4). All tests (§5) pass. The theorem itself is out of reach of data: at every (b, s) that can be
 enumerated it is empty (§5).
 
 **The sentence the record may state.** For integers b ≥ 2 and s ≥ 8, B = b^s, F = (3/2)^max(0, ω(b) − 2), and real
@@ -125,12 +125,37 @@ integers. Every claim below is tested with a mutant of its constant, to see that
   h₁h₂ ≥ 4bB/3 (§3a). Mutant for the combined arc: < 2/B.
 - **T5** (2f, 1e, F ≤ t and the numerical constants): every base 2 ≤ b ≤ 10⁶; mutants Γ ≤ 3.5F, 2·3^ω ≤ 8Ft, F ≤ t/2.
 
-**Results of T1, T4 and the win.c list: PENDING at hand-back.** They run as run 1 on the M4 (folder
-`contrib-check-pr166-b/`, PID 73429 in `run1.pid`, started 05:56:37 UTC, marker `run1.done`, due 06:16 UTC; outputs
-`t1.out`, `t4.out`, `run1.out` there). T5 is `run2.sh` there, NOT started (one process at a time; start it after
-`run1.done` exists, marker `run2.done`, output `t5.out`). Only T0 above is a result. The verdict does not rest on
-any test: every statement was checked in writing (§3), and the tests are controls of the intermediate statements at
-small sizes. The (30, 2) set {4, 548, 629}: G, q, M and its largest joint class are printed in `run1.out`.
+**Results (run 1, 05:56:37–06:03:11 UTC; collected 06:16 UTC; copies in `B/out/`). No failure anywhere; no
+verdict changed.**
+- **T1:** 0 failures in 1,129,000 sets over the 17 bases listed (exhaustive pairs+triples at (2,1), (2,3), (3,2),
+  (4,2), (6,2), (10,2), (12,2), (30,1); random+structured elsewhere). Mutants bite where they should: weights 1 fail at
+  every composite base (e.g. 377,931 of 517,490 at (12,2)); weights b/p fail only where p² | b (4, 12, 18, 36); G without
+  the 3 fails at every b with 3 | b (e.g. all 12,872 at (3,2)), never otherwise.
+- **T4:** cube fibres for p ∈ {2,3,5,7,13}, k ≤ 7: 0 violations (zero target exactly p^(k−⌈k/3⌉)). Two-offset local
+  counts: 0 failures in about 200,000 cases. **3p^(2j) is attained** (worst ratio 1.000 at p = 3), and the mutant without
+  the 3 fails at p = 3, 7, 13 (e.g. 8,920 of 12,000). The mutant 3p^(2j−1) fails at p = 3, 5, 7. The CRT count mod bT² is
+  ≤ 3^ω (V−U)² in all 1,344 cases; the mutant without 3^ω fails at (6,3) 13 times and at (6,6) 20 times.
+- **win.c, all pairs, s ≥ 8:** (2,10) 523,776 pairs, (2,11) 2,096,128 pairs, (2,12) 8,386,560 pairs (9.1 M joint
+  classes). Results:
+  - P2, P3, P4, (1a), (1b) and the arc test: 0 failures.
+  - The P3 mutant fails on 2,984 of 2,984 classes.
+  - The worst ratio to the pre-absorbed form of (1) is 0.020, and 0.035–0.050 for the arc counts.
+  - At (2,12), 256 sets with 482 X3 triples: 0 failures.
+- **(3,8)**, 208,184 sampled+structured pairs: 0 failures. The P2 mutant fails 245 times. The P4 bound is attained
+  (ratio 1.000), and its mutant without 3^ω fails.
+- **Composite and small-s controls** (6,2), (6,3), (10,2), (10,3), (12,2), (12,3), (210,1), (4,4), (3,5): 0 failures
+  in every test. Mutants fail as follows:
+  - The P2 mutant fails at 6, 10 and 210, the last 14,887 times.
+  - The combined-arc mutant (2/B) fails at every ω ≥ 2 base, e.g. 77,459 times at (210,1).
+  - The arc-count mutant (÷8) fails at (10,3) 928 times and at (12,3) 732 times. So the constants of (1) are within a
+    factor of about 6 of the data there (worst 0.17).
+- **(30,2) set {4, 548, 629}:** G = 3, q = 9000, M = 1, Σc_p = 31, gcd(bB, a) = 3 (selector exact), largest joint
+  class m = 2. Both inequalities of (1) hold (m ≤ 12,482; m² = 4 ≤ 2.5·10⁸), but the derivation of (1) does not apply
+  there (s = 2, J = 0). Over 31,152 sampled pairs and 230 sets at (30,2): 0 failures; the combined-arc mutant fails 569
+  times.
+- **T5** (run 2, 06:17 UTC): every base 2 ≤ b ≤ 10⁶ satisfies Γ ≤ 4F (worst 0.952), 2·3^ω ≤ 48Ft (worst 0.252) and
+  F ≤ t (worst 0.794). The mutants fail at 351, 35 and 6 bases. All 20 numerical constants check, and b⁷ < 171 only
+  at b = 2. Nothing of mine is still running (PIDs 73429, 74002 have ended).
 
 ## 6. What data cannot reach
 

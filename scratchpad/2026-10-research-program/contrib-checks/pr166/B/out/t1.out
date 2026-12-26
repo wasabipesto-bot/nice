@@ -1,0 +1,17 @@
+b=2 s=1 B=2 exhaustive pairs+triples+structured: sets=7678 fail=0 mutant(w=1) fails=0 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=0
+b=2 s=3 B=8 exhaustive pairs+triples+structured: sets=15401 fail=0 mutant(w=1) fails=0 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=0
+b=3 s=2 B=9 exhaustive pairs+triples+structured: sets=12872 fail=0 mutant(w=1) fails=0 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=12872
+b=4 s=2 B=16 exhaustive pairs+triples+structured: sets=17305 fail=0 mutant(w=1) fails=0 mutant(w=b/p) fails=17305 mutant(no 3 in G) fails=0
+b=6 s=2 B=36 exhaustive pairs+triples+structured: sets=27233 fail=0 mutant(w=1) fails=15066 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=26948
+b=6 s=3 B=216 random+structured: sets=39898 fail=0 mutant(w=1) fails=23882 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=39598
+b=10 s=2 B=100 exhaustive pairs+triples+structured: sets=186444 fail=0 mutant(w=1) fails=130651 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=0
+b=12 s=2 B=144 exhaustive pairs+triples+structured: sets=517490 fail=0 mutant(w=1) fails=377931 mutant(w=b/p) fails=517271 mutant(no 3 in G) fails=516311
+b=12 s=3 B=1728 random+structured: sets=39968 fail=0 mutant(w=1) fails=23253 mutant(w=b/p) fails=39831 mutant(no 3 in G) fails=39274
+b=18 s=2 B=324 random+structured: sets=39850 fail=0 mutant(w=1) fails=24833 mutant(w=b/p) fails=39698 mutant(no 3 in G) fails=39850
+b=30 s=1 B=30 exhaustive pairs+triples+structured: sets=24233 fail=0 mutant(w=1) fails=16199 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=23513
+b=30 s=2 B=900 random+structured: sets=39995 fail=0 mutant(w=1) fails=27579 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=39108
+b=36 s=2 B=1296 random+structured: sets=39998 fail=0 mutant(w=1) fails=25216 mutant(w=b/p) fails=39998 mutant(no 3 in G) fails=39940
+b=210 s=1 B=210 random+structured: sets=39982 fail=0 mutant(w=1) fails=26796 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=38373
+b=210 s=2 B=44100 random+structured: sets=39998 fail=0 mutant(w=1) fails=30017 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=39156
+b=2310 s=1 B=2310 random+structured: sets=39999 fail=0 mutant(w=1) fails=28193 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=38129
+b=30030 s=1 B=30030 random+structured: sets=40000 fail=0 mutant(w=1) fails=30915 mutant(w=b/p) fails=0 mutant(no 3 in G) fails=38166

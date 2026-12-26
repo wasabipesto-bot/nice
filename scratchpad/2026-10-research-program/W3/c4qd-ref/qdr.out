@@ -1,0 +1,12 @@
+lemmaD fails: {(57, 3): 0, (60, 5): 0, (70, 7): 0, (91, 7): 0}
+forced (58, 2) n,repeat at level 0,surviving y mod P,P=3 cube-lag fails: (64, 64, [], 0)
+forced (57, 3) n,repeat at level 0,surviving y mod P,P=3 cube-lag fails: (729, 486, [2], 0)
+forced (60, 3) n,repeat at level 0,surviving y mod P,P=3 cube-lag fails: (729, 486, [2], 0)
+forced (70, 7) n,repeat at level 0,surviving y mod P,P=3 cube-lag fails: (823543, 235298, [2, 3, 4, 5, 6], 0)
+X2 (57, 3) j range, in lemma, fails: (1, 4, 2266, 0)
+X2 (60, 3) j range, in lemma, fails: (1, 5, 2422, 0)
+X2 (141, 3) j range, in lemma, fails: (752, 52961, 2535, 0)
+tree (57, 3, 6) T_d, ratio: (118, 0.5619801997905394)
+tree (60, 3, 6) T_d, ratio: (108, 0.48111087135678987)
+tree (60, 5, 6) T_d, ratio: (3417, 0.7101889260880972)
+tree (93, 3, 9) T_d, ratio: (1415, 0.41756297890860167)

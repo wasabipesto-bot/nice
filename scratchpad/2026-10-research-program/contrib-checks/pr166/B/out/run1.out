@@ -1,0 +1,144 @@
+start Sat Dec 26 05:56:37 UTC 2026
+== win 2 10 0 400 11
+b=2 s=10 B=1024 N=1024 omega=1 F=1.000 Gamma=2.4142 r=45.25 J=128 15b^3<=6r:1 mode=all pairs
+ pairs=523776 classes(>=2)=547813
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=0
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=2984 fails=0 | mutant(p*bT^3) fails=2984
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=28 fails=0 worst=0.3333 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=523776 fails=0 worst=0.0193 | mutant(/8) fails=0 ; stated (1a) n=523776 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=3000 fails=0 worst=0.0501 | mutant(/8) fails=0
+ S3 single-column rigidity: classes=586 fails=0 | mutant fails=585
+ sets=248 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=0 ; (1) on sets fails=0 worst(1a)=0.0005 ; X3 m<=3+3Q'/B n=441 fails=0
+== win 2 11 0 400 12
+b=2 s=11 B=2048 N=2048 omega=1 F=1.000 Gamma=2.4142 r=64.00 J=256 15b^3<=6r:1 mode=all pairs
+ pairs=2096128 classes(>=2)=2091595
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=0
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=2984 fails=0 | mutant(p*bT^3) fails=2984
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=28 fails=0 worst=0.3333 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=2096128 fails=0 worst=0.0192 | mutant(/8) fails=0 ; stated (1a) n=2096128 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=3000 fails=0 worst=0.0405 | mutant(/8) fails=0
+ S3 single-column rigidity: classes=586 fails=0 | mutant fails=585
+ sets=254 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=0 ; (1) on sets fails=0 worst(1a)=0.0004 ; X3 m<=3+3Q'/B n=469 fails=0
+== win 2 12 0 400 13
+b=2 s=12 B=4096 N=4096 omega=1 F=1.000 Gamma=2.4142 r=90.51 J=512 15b^3<=6r:1 mode=all pairs
+ pairs=8386560 classes(>=2)=9149811
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=0
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=2984 fails=0 | mutant(p*bT^3) fails=2984
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=28 fails=0 worst=0.3333 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=8386560 fails=0 worst=0.0201 | mutant(/8) fails=0 ; stated (1a) n=8386560 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=3000 fails=0 worst=0.0351 | mutant(/8) fails=0
+ S3 single-column rigidity: classes=586 fails=0 | mutant fails=585
+ sets=256 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=0 ; (1) on sets fails=0 worst(1a)=0.0003 ; X3 m<=3+3Q'/B n=482 fails=0
+== win 3 8 200000 400 14
+b=3 s=8 B=6561 N=13122 omega=1 F=1.000 Gamma=2.2307 r=140.30 J=364 15b^3<=6r:1 mode=sampled
+ pairs=208184 classes(>=2)=1141396
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=245
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=99 fails=0 | mutant(p*bT^3) fails=99
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=3 fails=0 worst=1.0000 | mutant(no 3^w) fails=1
+ P1 pre-absorbed (1), pair maxima: n=208184 fails=0 worst=0.0215 | mutant(/8) fails=0 ; stated (1a) n=208184 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=2147 fails=0 worst=0.0527 | mutant(/8) fails=0
+ S3 single-column rigidity: classes=507 fails=0 | mutant fails=504
+ sets=293 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=0 ; (1) on sets fails=0 worst(1a)=0.0001 ; X3 m<=3+3Q'/B n=538 fails=0
+== win 6 2 0 400 15
+b=6 s=2 B=36 N=180 omega=2 F=1.000 Gamma=3.8081 r=14.70 J=0 15b^3<=6r:0 mode=all pairs
+ pairs=630 classes(>=2)=8260
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=7
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=0 fails=0 | mutant(p*bT^3) fails=0
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=0 fails=0 worst=0.0000 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=0 fails=0 worst=0.0000 | mutant(/8) fails=0 ; stated (1a) n=0 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=0 fails=0 worst=0.0000 | mutant(/8) fails=0
+ S3 single-column rigidity: classes=6 fails=0 | mutant fails=3
+ sets=296 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=23 ; (1) on sets fails=0 worst(1a)=0.0000 ; X3 m<=3+3Q'/B n=0 fails=0
+== win 6 3 0 400 16
+b=6 s=3 B=216 N=1080 omega=2 F=1.000 Gamma=3.8081 r=36.00 J=3 15b^3<=6r:0 mode=all pairs
+ pairs=23220 classes(>=2)=408199
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=195
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=78 fails=0 | mutant(p*bT^3) fails=69
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=4 fails=0 worst=0.3333 | mutant(no 3^w) fails=2
+ P1 pre-absorbed (1), pair maxima: n=23220 fails=0 worst=0.0077 | mutant(/8) fails=0 ; stated (1a) n=0 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=240 fails=0 worst=0.1447 | mutant(/8) fails=27
+ S3 single-column rigidity: classes=66 fails=0 | mutant fails=45
+ sets=298 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=42 ; (1) on sets fails=0 worst(1a)=0.0000 ; X3 m<=3+3Q'/B n=111 fails=0
+== win 10 2 0 400 17
+b=10 s=2 B=100 N=900 omega=2 F=1.000 Gamma=3.4939 r=31.62 J=0 15b^3<=6r:0 mode=all pairs
+ pairs=4950 classes(>=2)=202524
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=36
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=40 fails=0 | mutant(p*bT^3) fails=40
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=1 fails=0 worst=0.1111 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=0 fails=0 worst=0.0000 | mutant(/8) fails=0 ; stated (1a) n=0 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=0 fails=0 worst=0.0000 | mutant(/8) fails=0
+ S3 single-column rigidity: classes=50 fails=0 | mutant fails=45
+ sets=301 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=32 ; (1) on sets fails=0 worst(1a)=0.0000 ; X3 m<=3+3Q'/B n=5 fails=0
+== win 10 3 100000 300 18
+b=10 s=3 B=1000 N=9000 omega=2 F=1.000 Gamma=3.4939 r=100.00 J=5 15b^3<=6r:0 mode=sampled
+ pairs=109982 classes(>=2)=5442895
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=287
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=480 fails=0 | mutant(p*bT^3) fails=480
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=3 fails=0 worst=0.1111 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=109982 fails=0 worst=0.0042 | mutant(/8) fails=0 ; stated (1a) n=0 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=1134 fails=0 worst=0.1708 | mutant(/8) fails=928
+ S3 single-column rigidity: classes=370 fails=0 | mutant fails=365
+ sets=230 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=3 ; (1) on sets fails=0 worst(1a)=0.0000 ; X3 m<=3+3Q'/B n=172 fails=0
+== win 12 2 0 400 19
+b=12 s=2 B=144 N=1584 omega=2 F=1.000 Gamma=3.8081 r=41.57 J=0 15b^3<=6r:0 mode=all pairs
+ pairs=10296 classes(>=2)=717455
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=0
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=48 fails=0 | mutant(p*bT^3) fails=48
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=1 fails=0 worst=0.1111 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=0 fails=0 worst=0.0000 | mutant(/8) fails=0 ; stated (1a) n=0 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=0 fails=0 worst=0.0000 | mutant(/8) fails=0
+ S3 single-column rigidity: classes=57 fails=0 | mutant fails=54
+ sets=311 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=183 ; (1) on sets fails=0 worst(1a)=0.0000 ; X3 m<=3+3Q'/B n=21 fails=0
+== win 12 3 100000 300 20
+b=12 s=3 B=1728 N=19008 omega=2 F=1.000 Gamma=3.8081 r=144.00 J=6 15b^3<=6r:0 mode=sampled
+ pairs=111237 classes(>=2)=10147818
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=0
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=0 fails=0 | mutant(p*bT^3) fails=0
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=0 fails=0 worst=0.0000 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=111237 fails=0 worst=0.0045 | mutant(/8) fails=0 ; stated (1a) n=0 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=1147 fails=0 worst=0.1734 | mutant(/8) fails=732
+ S3 single-column rigidity: classes=495 fails=0 | mutant fails=474
+ sets=218 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=4 ; (1) on sets fails=0 worst(1a)=0.0000 ; X3 m<=3+3Q'/B n=193 fails=0
+== win 30 2 20000 300 21 4 548 629
+set: 4 548 629 | G=3 q=9000 M=1 sum c_p=31 gcd(bB,a)=3 largest joint class m=2 ; (1a) 20F r^2/sqrt q + 24r = 12481.8 ; (1b) 4096F^2 r^2 M = 248832000.0 vs m^2 = 4
+explicit set given: tested
+b=30 s=2 B=900 N=26100 omega=3 F=1.500 Gamma=5.5111 r=164.32 J=0 15b^3<=6r:0 mode=sampled
+ pairs=31152 classes(>=2)=14760204
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=1161
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=0 fails=0 | mutant(p*bT^3) fails=0
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=0 fails=0 worst=0.0000 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=0 fails=0 worst=0.0000 | mutant(/8) fails=0 ; stated (1a) n=0 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=0 fails=0 worst=0.0000 | mutant(/8) fails=0
+ S3 single-column rigidity: classes=330 fails=0 | mutant fails=225
+ sets=230 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=569 ; (1) on sets fails=0 worst(1a)=0.0000 ; X3 m<=3+3Q'/B n=76 fails=0
+== win 210 1 0 300 22
+b=210 s=1 B=210 N=43890 omega=4 F=2.250 Gamma=7.5941 r=210.00 J=0 15b^3<=6r:0 mode=all pairs
+ pairs=21945 classes(>=2)=254169637
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=14887
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=0 fails=0 | mutant(p*bT^3) fails=0
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=0 fails=0 worst=0.0000 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=0 fails=0 worst=0.0000 | mutant(/8) fails=0 ; stated (1a) n=0 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=0 fails=0 worst=0.0000 | mutant(/8) fails=0
+ S3 single-column rigidity: classes=90 fails=0 | mutant fails=45
+ sets=228 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=77459 ; (1) on sets fails=0 worst(1a)=0.0000 ; X3 m<=3+3Q'/B n=0 fails=0
+== win 4 4 0 300 23
+b=4 s=4 B=256 N=768 omega=1 F=1.000 Gamma=2.4142 r=32.00 J=8 15b^3<=6r:0 mode=all pairs
+ pairs=32640 classes(>=2)=203506
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=0
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=336 fails=0 | mutant(p*bT^3) fails=336
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=6 fails=0 worst=0.3333 | mutant(no 3^w) fails=0
+ P1 pre-absorbed (1), pair maxima: n=32640 fails=0 worst=0.0120 | mutant(/8) fails=0 ; stated (1a) n=0 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=337 fails=0 worst=0.1261 | mutant(/8) fails=1
+ S3 single-column rigidity: classes=147 fails=0 | mutant fails=146
+ sets=197 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=0 ; (1) on sets fails=0 worst(1a)=0.0000 ; X3 m<=3+3Q'/B n=181 fails=0
+== win 3 5 0 300 24
+b=3 s=5 B=243 N=486 omega=1 F=1.000 Gamma=2.2307 r=27.00 J=13 15b^3<=6r:0 mode=all pairs
+ pairs=29403 classes(>=2)=89636
+ P2 progression <=2 k-classes mod D: fails=0 | mutant(<=1) fails=136
+ P3 pair rigidity mod bT^3 (bT^3<=B): classes=27 fails=0 | mutant(p*bT^3) fails=27
+ P4 count m<=3^w (V-U)^2 ceil(N/bT^2): pairs=3 fails=0 worst=1.0000 | mutant(no 3^w) fails=2
+ P1 pre-absorbed (1), pair maxima: n=29403 fails=0 worst=0.0206 | mutant(/8) fails=0 ; stated (1a) n=0 fails=0 ; (1b) m^2 fails=0
+ ARC count vs pre-absorbed: n=304 fails=0 worst=0.0833 | mutant(/8) fails=0
+ S3 single-column rigidity: classes=21 fails=0 | mutant fails=18
+ sets=217 selector fails=0 combined-arc fails=0 | mutant(arc 2/B) fails=0 ; (1) on sets fails=0 worst(1a)=0.0000 ; X3 m<=3+3Q'/B n=221 fails=0
+end Sat Dec 26 06:03:11 UTC 2026

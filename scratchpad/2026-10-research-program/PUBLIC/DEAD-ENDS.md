@@ -131,6 +131,11 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   has a triple of prefixes with gaps near b^(1/3), or Y a triple of columns with a large gap product; neither triple need exist
   (Theorem S2 leaves an average gap of order b between prefixes, and a pigeonhole on columns does not control the gap product),
   so this route gives no exponent below s + 4/3 in general. The bound itself is not shown false. `W3/C4-M13.md` §3.
+- [P] **(Q_S) and large all-pass rectangles as a route to refute conjecture 4 (C4.22).** They do not bear on the pinned
+  statement at all: its bound C·b^k·(1 + max(|X|, |Y|)^(2−δ) + Z) pays for the output Z, so an all-pass rectangle of any size
+  contradicts nothing; (Q) is only necessary for a pointwise reduction from Orthogonal Vectors. As a counting problem (Q_S)
+  needs three open lemmas, and for the prefix count no method in the record reaches a positive proportion of the labels
+  (closing is a judgement). `W3/C4-QD.md`, `W3/C4-QD-REFEREE.md`.
 - [C] **One class modulo a large modulus at bases with three or more prime factors (C4.20).** At two prime factors a large
   prefix set puts all columns in one class (Corollary I″); with three, pairwise large common factors with a power of b do not
   give a common modulus: combinatorially (four columns coloured by the three perfect matchings of K₄, b = 30) and in real

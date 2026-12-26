@@ -5,6 +5,103 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## C4.21 Conjecture 4 at e = 1: the size bound for (W\*) rectangles with at least two columns at EVERY base for block lengths s ≥ 8: |X||Y| ≤ 1000·(32/S)·F·b^(1/3)·B for B = b^s ≥ S¹²·b^(19/3), 1 ≤ S ≤ 32, F = (3/2)^max(0, ω(b) − 2); so 32000·F for every b ≥ 2, s ≥ 8, and 1000·F once B ≥ 2⁶⁰·b^(19/3) (contributed by Lumen; pull request 166, issue 165; written; checked three times here: referee A follows the text and recomputes every constant exactly, referee B starts from the definition with its own programs, a third reading by the referee of our own chain checks every use of our reports; each: PROVED AS STATED; not in Lean (the Lean file holds five auxiliary lemmas, compiled here unmodified, exit 0, no warnings, the three standard axioms); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 05:44 UTC; `contrib/lumen/column-fibres/`; checks `contrib-checks/pr166/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26b.md`; Lean compile `contrib-checks/compile-2026-12-26b/REPORT.md`)
+
+- **Limits first.** e = 1 and at least two columns only. s ≥ 8 only: nothing for s < 8 (s ≥ 8 is used for bT³ ≤ B in §2, the
+  binding use, and for J ≥ 2); at the program's parameters that is the 30 pinned bases with e = 1 below 82. The constant grows
+  with the number of distinct prime factors: F = (3/2)^max(0, ω(b) − 2) is unbounded as b runs through bases with many prime
+  factors, so the bound is uniform only along families of bounded ω (the primes, ω ≤ 2), NOT the uniform form C4.5's conditional
+  verdict asks for at every base (in general a loss of b^(o(1)), the third reading). The theorem is empty at every size that can
+  be enumerated (m ≤ (b − 1)·B always; at |Y| = 2, S = 1 it says nothing below b ≈ 2·10⁶), so **it is tested on no data**: what
+  was tested is its intermediate statements. The cited steps of our C4.16 to C4.20 reports are used inside their hypotheses,
+  except the Fejér and trapezoid steps of C4.19's report (§1), whose transfer to the combined phase (a weighted sum of up to ω
+  column differences, any real linear coefficient, an arc of half-width b²/B) is stated in one sentence and not written out;
+  the third reading checked it (true), and referee B recomputed the sum over the grid points. Nothing about (MF) in full, the
+  actual lists or conjecture 4. Not in Lean.
+- **The statement** (referee B's sentence; referee A's is the same up to notation): "For integers b ≥ 2 and s ≥ 8, B = b^s,
+  F = (3/2)^max(0, ω(b) − 2), and real 1 ≤ S ≤ 32 with B ≥ S¹²·b^(19/3): if X ⊂ [B, bB) and Y ⊂ [0, B) are sets of integers with
+  |Y| ≥ 2 such that, for each y ∈ Y, ⌊(xB + y)³/(bB²)⌋ mod B is constant on X (the window condition (W\*) at e = 1, any
+  constants, no fibre hypothesis), then |X|·|Y| ≤ (32000/S)·F·b^(1/3)·B; in particular ≤ 32000·F·b^(1/3)·B for every s ≥ 8, and
+  ≤ 1000·F·b^(1/3)·B when B ≥ 2⁶⁰·b^(19/3)." By-product (A): at s ≥ 8 every (W\*) rectangle with two columns has
+  |X| ≤ 48·F·b^(1/3)·B.
+- **The new steps.** §1, the selector: for every prime p of q = bB/G a column y_p with p ∤ u_(y_p)/G and the weights
+  b/p^(v_p(b)), so that ONE weighted sum of at most ω column differences has gcd with bB exactly G = gcd(bB, 3(y − y₀) over Y),
+  caps included (the place where the first version of C4.20's report had a false identity; here the cap is built into G and
+  q, all three readers say so); the estimate (1): m ≤ 20F·r²/√q + 24r and m² ≤ 4096F²·r²·M with r = √(bB), all of Y in one class
+  modulo M = G/gcd(3, G). §2, two columns: a progression and grid step, then the lowest common denominator T of the offsets
+  with bT³ ≤ B, so both cubes are fixed modulo bT³; the count of simultaneous cube congruences (local fibres at 2, 3 and
+  non-unit targets paid: 3p^(2j) per prime), giving (2): m ≤ 48F·b^(1/3)·B. §3, the assembly: many prefixes (Lemma X3 on a triple
+  of columns, ≤ 133H), few prefixes (Corollary PC″ in the class modulo M, ≤ 946H; clusters and Proposition A2, ≤ 576H) and
+  three exceptions, all ≤ 1000H. Constants: all recomputed exactly by A, 0 failures; closest margins 2π² = 19.74 against 20
+  and Γ/(4F) ≤ 0.952.
+- **What it means inside the line** (the third reading, part 3). Wherever s ≥ 8 it supersedes C4.19 and C4.20: at ω ≤ 2, F = 1
+  and the constant is 1000 from B ≥ 2⁶⁰·b^(19/3) (against 8.9·10²¹ and 1.49·10²⁴ there), with no ceiling on b, and three or
+  more prime factors are included with 1000·F. At the program's parameters it applies from b = 82 (s = 8, constant about
+  17,300 at ω ≤ 2) and gives 1000·F from b = 152 (s = 15); up to 3000 it covers 1,460 of the 1,490 pinned bases with e = 1 and
+  s ≥ 2 (all from 82), 807 of them with constant 1000, and 624 of the 626 with ω ≥ 3 (all but 42 and 66). Still open: the 30
+  pinned bases with e = 1 below 82 (claimed: P17, issue 167), a constant free of ω, (MF) in full, and conjecture 4 itself
+  (nothing about it follows: the line derives no statement about conjecture 4 from (M)).
+- **Tests** (own programs of each reader, from the definition; all 0 failures). Referee A: the selector and one class at
+  1,535,761 sets (exhaustive over pairs where B ≤ 1500, random and structured above); the local two-offset cube count at
+  54,518 cases and the CRT count at 888, both bounds attained (so the mutant 2p^(2j) fails); real two-column window classes,
+  exhaustive at (b, 1) for b ≤ 13, (b, 2) for b ≤ 7 and (6, 3): 451,667 classes, where the mutant "one class mod D" fails in
+  220. Referee B: all pairs at (2, 8) and (2, 9), where the mutant of the cube rigidity fails on 168 of 168 and 73 of 74
+  classes; all pairs at (2, 10), (2, 11), (2, 12) (the theorem's range of s; 9.1 million joint classes), the rigidity mutant
+  failing on 2,984 of 2,984; the selector at 1,129,000 sets over 17 bases (exhaustive pairs and triples at eight); at (30, 2)
+  the progression mutant fails 1,040 times and the combined-arc mutant 569 times; Γ ≤ 4F, 2·3^ω ≤ 48F·t and F ≤ t at every
+  2 ≤ b ≤ 10⁶; the constants of (1) far from binding (worst ratios 0.020 and 0.035 to 0.057; within a factor of about 6 at
+  (10, 3), (12, 3)). Reader C: the pinned count (`contrib-checks/pr166/C/pin.c`). None of these is a test of the theorem, which is empty there.
+- **Lean and the script.** `Fibres.lean` (compiled here unmodified, exit 0, no warnings, the three standard axioms) states the
+  selector identity gcd(G·q, Σ weight·G·a(p)) = G with Σ weight ≤ b², a unit lift (x³ ≡ (x + h)³ mod p^k ⇒ p^k | 3h), and three
+  real inequalities with free variables (`inverse`, `resolution`, `rotation`); it does not state the phase estimate (1), the
+  cube count, §3 or the theorem. `check.py` and `reproduce.sh` were read, not run. The compile report was written by the
+  director from the compiling agent's returned text; its logs are copies.
+- **Slips and breaches.** Of the text (none changes a statement): A's S1 to S5 (the case b = 2, s = 8 ends without its
+  conclusion; a compressed use of F = 1; "three" grid points where two suffice; 12B²/M where 8B²/M follows; a crude Σc_p ≤ b²);
+  B's three (PC″ stated for M ≥ 2 and applied at M = 1, where Corollary PC is stronger; a redundant condition; the same b = 2,
+  s = 8 case). Readers: A read the M4 busy count once in the same call as a file copy, then again in a call of its own; C put
+  the compile and the program into one background list, so its recorded PID is the list's.
+
+## C4.22 Conjecture 4, the refuting side: a yes to (Q) contradicts nothing (the pinned bound pays for the output); the counting statement (Q_S) on Proposition F's families: the suffix side is a tree with branching P (Lemma D), forced cases at P = 2 and P = 3, exact counts close to the model; a chain of five lemmas to (Q_S) of which three are open; the line is CLOSED as a route to conjecture 4 (ours; written; one author, one referee with its own programs; a NEGATIVE result about a route and a correction of our own wording; nothing about the truth of conjecture 4; not in Lean) (2026-12-26; author 05:51–06:11 UTC, referee to 06:17 UTC, the author's notes 06:17 UTC; `W3/C4-QD.md`, files `W3/c4qd/`; referee `W3/C4-QD-REFEREE.md`, files `W3/c4qd-ref/`)
+
+- **Limits first, and a correction.** Neither (Q) nor (Q_S) decides conjecture 4. The pinned statement (the referee read the
+  pinned Lean text, `Statements.lean` lines 116 to 122) bounds the cost by C·b^k·(1 + max(|X|, |Y|)^(2−δ) + Z), with Z the number of
+  passing pairs: on an all-pass rectangle Z = |X||Y| and the trivial join meets the bound, so a yes to (Q), at any size,
+  contradicts nothing. (Q) is only a NECESSARY condition for a pointwise reduction from Orthogonal Vectors (Lemma R, C4.4); a
+  refutation needs the Orthogonal Vectors conjecture and a sampler (Proposition E with Theorem I, C4.5), which (Q_S) does not
+  give. **The director's brief for this leg and one line of the public `OPEN.md` (the high-value block, 02:15 to 06:13 UTC on
+  2026-12-26) said that (Q) would decide the conjecture: that was wrong, and is corrected.** The line was not closed by a
+  counting obstruction (a forced repeat empties P = 2 only). The counts are at small bases with Z = ∅ and no window. No
+  mutation tests were run by the author. Not in Lean.
+- **Proved [P], refereed** (`W3/C4-QD.md` §2, §3 with its notes). e = 1 forces 0 into the window list. **Lemma D:** on
+  Proposition F's families (b = PQ, gcd(P, Q) = 1, Q^γ | y, 2γ ≥ s) the s low digits of y² are the first s base-b digits of
+  w/P^s; each digit is c_k + Q·a_k with an offset c_k fixed by the parent and a quotient a_k ∈ [0, P) (the same for y³ when
+  3γ ≥ s). **(D1)** with the hypothesis "P prime, P ∤ 6" (the referee's one-word repair; false as first written at P = 2, 3):
+  the new P-adic digit moves the quotient bijectively. **(D2)** P = 2 forces a repeat in every E(y), so Y_Z is empty. **(D3)**
+  P = 3 forces y ≡ 2 (mod 3) at level 0 and leaves the cube labels without a free digit. **Lemma BL:** inside a block of up to K
+  levels above level K the labels are affine in the new digits. **Lemma X2** (e = 0, s even): the prefix square list is the
+  s-digit expansion of P^(3s)·j² (a real test only at b = 141: at b = 57 and 60 the samples repeat at most five cases).
+  **Lemma PB** (b ≥ 100): product targets of duplicate-free tuples give less than one entry in the model (the degenerate case
+  of an empty A_i noted).
+- **[computed].** The P-ary suffix tree, exhaustive: the ratio to the model P^d·(b)_(2d)/b^(2d) is 0.40 to 0.56 at P = 3 (seven
+  bases, 57 to 150, to d = s) and 0.68 to 0.72 at P = 5 (three bases), flat after the forced level 0 (ratio 1/3, resp. 3/5);
+  the referee reproduced four entries exactly with its own program (T_d = 118, 108, 3,417, 1,415). Lemma D, (D2), (D3) and BL
+  checked on samples by both. The reading "freezes as in TL.6" is [J] on seven and three small bases.
+- **The design and why it closes.** Five lemmas: L1 (the lemmas above) [P]; L2, a P-adic tail law (method: TL.6 transferred,
+  [J]), L3, a window count (Weyl sums against one interval per digit), and L4, the prefix count, are open; L5, the assembly,
+  [P] given the others. For L4 the record has no method that reaches a positive proportion of the labels: the top-digit
+  methods of SL.3, LEAN610.6 and EX.12 reach about (ln b)³/ln ln b labels at best (the referee's wording; the author's "no
+  method" is read so). The kill criterion written before the leg (continue only with a chain of at most six lemmas of which
+  at most two are open with a named method; close on a forced repetition or a counting obstruction) is not met in either
+  direction literally; the referee agrees with closing the (Q_S) line as a route to conjecture 4, since even a proof of (Q_S)
+  would not bear on it. Closing does not forbid L2, a P-adic tail law, which would be a result in its own right. The
+  referee's sentence for the record: "(Q) and (Q_S) do not decide conjecture 4 … The (Q_S) line is closed as a route to
+  conjecture 4."
+- **Slips.** The author: one quoting error on the M4 (nothing ran), its first state line nine minutes in, no mutation tests,
+  and a literature sentence from memory, now marked unchecked (in the record Mauduit–Rivat appears only in EX.12; the other
+  work named is in none of our files). The referee: one early look at its run, and a busy count read in a call shared with a
+  file edit (read again on its own before the start).
+
 ## TB.13 Conjecture T at the early levels 1 ≤ i ≤ ⌈ln b⌉ in every sufficiently large base, uniformly in the factorisation; with TL.6, Conjecture T at every level in every sufficiently large base (contributed by Lumen; written; checked twice here (referee A follows the text and recomputes every constant exactly, referee B starts from the foundations with its own code); not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, the three standard axioms or a subset); asymptotic; NOTHING at any computable base) (2026-12-26; pull request 164, issue 163, `contrib/lumen/early-loss/`; checks `contrib-checks/pr164/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26.md`; Lean compile `contrib-checks/compile-2026-12-26/REPORT.md`)
 
 - **Limits first.** No threshold: the truncation G = ⌊b^0.001⌋ is 1 below b = 2^1000, so the written argument gives nothing
@@ -203,7 +300,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 ## C4.20 Conjecture 4 at e = 1, composite bases: the two-column bound at every base (Theorem S2″); at bases with at most two distinct prime factors a large prefix set forces all columns into one class modulo a large M (Corollary I″, by a lemma on two complete multipartite graphs); for 4 ≤ b ≤ 10⁸ with at most two distinct prime factors and every block length s with b^s ≥ 8.9·10²¹·b^(19/3), every rectangle with at least two columns satisfies |X||Y| ≤ 1000·b^(s+1/3) (Theorem M″); in particular at every pinned base 172 ≤ b ≤ 10⁸ with e = 1 and at most two distinct prime factors (ours; written; one author, one referee with its own programs, one independent audit: PROVED AFTER REPAIR, the repairs inside the text, the theorem unchanged; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-26; author 01:20–02:00 UTC with one interim and dated notes at 02:21 UTC; referee and auditor from 02:07 UTC, the audit finished 02:18 UTC; `W3/C4-M17.md`, files `W3/c4m17/`; referee `W3/C4-M17-REFEREE.md`, files `W3/c4m17-ref/`; audit `W3/C4-M17-AUDIT.md`, files `W3/c4m17-aud/`)
 
 - **Limits first.** Conjecture 4 is open in both directions; nothing about it follows, and the conditional verdict of C4.5
-  stays conditional. e = 1 only. At most two distinct prime factors. b ≤ 10⁸: above it only a constant K_b that grows like
+  stays conditional. e = 1 only. At most two distinct prime factors [2026-12-26: for s ≥ 8 superseded by C4.21 (contributed): every base, constant 1000·F from B ≥ 2⁶⁰·b^(19/3)]. b ≤ 10⁸: above it only a constant K_b that grows like
   b^(1/6) is proved, and it passes 1000 at about b = 1.86·10⁸; the restriction comes from the method's top range (one pair of
   columns allows |X| of order √b·B in S2″), it is not a statement about rectangles [J]. Only block lengths above the threshold
   (s₀(b) = ⌈19/3 + 50.535/ln b⌉, 43 at b = 4, 35 at 6, 17 at 121), which is far above every enumerable set, so **Theorem M″ is
@@ -274,7 +371,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Opinions of the referee, labelled** (its §6): first a two-column bound |X| ≤ C·b^(1/3)·B at composite bases, which would
   remove b ≤ 10⁸ and make the family uniform in b (the obstacle: pairs with gcd(3δ, bB) near 3B, the t = 3 family); then an
   inverse statement at three prime factors. Not proved.
-- **What is open, exactly:** bases with three or more distinct prime factors; composite bases above 10⁸ with constant 1000;
+- **What is open, exactly:** bases with three or more distinct prime factors; composite bases above 10⁸ with constant 1000 [2026-12-26: for s ≥ 8 superseded by C4.21 (contributed): every base, constant 1000·F from B ≥ 2⁶⁰·b^(19/3)];
   block lengths below the thresholds (every enumerable set; the 51 pinned composite bases up to 152 with at most two prime
   factors and the nine pinned primes below 193); one-column classes; the least constant; conjecture 4 itself.
 - **Who checked what; slips.** The referee read the report whole in its first state, the reused proofs and one line of the
@@ -290,7 +387,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 - **Limits first.** Conjecture 4 is open in both directions; nothing about it follows (the author, the referee and the auditor
   each say so). Prime bases only: at composite bases nothing of this is proved (Theorem S2′'s step 4 and Proposition I′ need a
-  prime power; most pinned bases are composite) [2026-12-26: composite bases with at most two distinct prime factors up to 10⁸ are covered for long blocks in C4.20; three or more prime factors stay open]. e = 1 only. Block lengths below the threshold are not covered (the proved
+  prime power; most pinned bases are composite) [2026-12-26: composite bases with at most two distinct prime factors up to 10⁸ are covered for long blocks in C4.20; three or more prime factors stay open] [2026-12-26: for s ≥ 8 superseded by C4.21 (contributed): every base, constant 1000·F from B ≥ 2⁶⁰·b^(19/3)]. e = 1 only. Block lengths below the threshold are not covered (the proved
   threshold is s ≥ ⌈19/3 + 55.66/ln p⌉: 87 at p = 2, 57 at 3, 41 at 5, 19 at p = 83 to 101, never below 7): **every enumerable
   set is below it, so Theorem M′ is tested nowhere on exact data and rests on the proofs alone**; the tests are of Theorem S2′
   and of its steps at small sets. Among the pinned prime bases with e = 1 it does not cover 23, 43, 53, 73, 83, 103, 113 (by
@@ -361,7 +458,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   there, with the t = 3 family of C4.13 as the test case. The lower end comes from the cubic term of Proposition A2 and
   concerns finitely many pinned bases. Not proved.
 - **What is open, exactly:** the size bound at composite bases with e = 1 (the two-column bound there; the inverse statement
-  there) [2026-12-26: composite bases with at most two distinct prime factors up to 10⁸ are covered for long blocks in C4.20; three or more prime factors stay open]; at prime bases the block lengths below the threshold (every enumerable set; the pinned primes 23, 43, 53, 73, 83,
+  there) [2026-12-26: composite bases with at most two distinct prime factors up to 10⁸ are covered for long blocks in C4.20; three or more prime factors stay open] [2026-12-26: for s ≥ 8 superseded by C4.21 (contributed): every base, constant 1000·F from B ≥ 2⁶⁰·b^(19/3)]; at prime bases the block lengths below the threshold (every enumerable set; the pinned primes 23, 43, 53, 73, 83,
   103, 113 and, by proof, 163 and 173); the least constant; one-column classes are not part of the statement; conjecture 4
   itself.
 - **Who checked what; slips.** The referee read the report whole, the chain's earlier proofs (C4.14's Lemma G, C4.17's §3,

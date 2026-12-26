@@ -40,9 +40,9 @@ by itself before 06:04:23 UTC (one look); the other runs were foreground calls u
    structure; obstacle: the survival bound needs P above an absolute constant, and the early levels sit on P-adic
    grids) and a window count (L3, method: Weyl sums against one interval per digit after a block design of Z;
    obstacle: major arcs from the divisibility of the coefficients). The prefix half (L4) has NO method: at least
-   3s/2 of its 2s labels have no free digit, the only distinctness counter in the record is the tail-tree recursion,
+   3s/2 of its 2s labels have no free digit, [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): read "no method in the record that reaches a positive proportion of the labels": the record has top-digit methods (SL.3, `W2/P4T2-BAND-JOINT.md`; the WeylTop sums of LEAN610.6; C10.0/EX.12), which reach about (ln b)³/ln ln b labels or stop at a band of leading digits; referee §3. The same reading applies to "no method" throughout §§0, 5, 7, 8.] the only distinctness counter in the record is the tail-tree recursion,
    and product targets cannot work (Lemma PB).
-5. **Verdict:** the line does not meet its continuation condition (three open lemmas, one with no method). It also
+5. **Verdict:** the line does not meet its continuation condition (three open lemmas, one with no method). [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): "no method in the record that reaches a positive proportion of the labels", referee §3.] It also
    does not meet the closing condition literally (no forced repetition empties every family; one lemma, not three,
    lacks a method). With step 0, I recommend closing: even a proof of (Q_S) would not bear on conjecture 4. Paragraph
    for the record in §8.
@@ -102,7 +102,7 @@ Q^s·w = b^s·(w/P^s). ∎
 
 *Consequences* [P]. (D1) c_k depends only on y mod P^k (equivalently η mod P^k): the offset of level k is fixed by the
 parent, the new P-adic digit of η moves only the quotient a_k; for P prime and y a unit mod P it moves a_k
-bijectively (Hensel: the k-th digit of y² moves by 2y·Q^γ·t, of y³ by 3y²·Q^γ·t, t the new digit). E(y) depends only on
+bijectively (Hensel: the k-th digit of y² moves by 2y·Q^γ·t, of y³ by 3y²·Q^γ·t, t the new digit). [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): the hypothesis is "P prime, P ∤ 6"; as written the bijectivity is false at P = 2 (square step 2y·Q^γ·t) and P = 3 (cube step 3y²·Q^γ·t), the cases (D2), (D3) treat; referee §1.] E(y) depends only on
 η mod P^s (this is the twin remark of `W3/C4-Q.md` §3). (D2) Level 0: c_0 = 0, so the bottom digits of y² and y³ are
 Q·(Q^(−1)y² mod P) and Q·(Q^(−1)y³ mod P); they coincide iff P | y²(y − 1). **For P = 2 every y ∈ F_y has a repeat in
 E(y)** (y² ≡ y³ mod 2), so Y_Z = ∅ for every Z; for prime P the class y mod P must avoid {0, 1}. (D3) **P = 3:** for
@@ -130,7 +130,7 @@ upper half of N is fixed by them. The cube list is the top of x³/b^(2s) = P^(4s
 are pairwise disjoint and ∏|A_i| ≤ (b/m)^m. Hence for any candidate set F, |F|·∏(|A_i|/b) ≤ |F|·m^(−m). For F = F_x
 (|F_x| ≤ b^(s+1)) and m = 2s this is at most b·(b/(4s²))^s < 1 for every b ≥ 100 (s ≥ (b − 6)/10); for F = F_y
 (|F_y| ≤ b^s) likewise. *Proof.* a ∈ A_i ∩ A_j would give a tuple with a in coordinates i and j; then Σ|A_i| ≤ b and
-AM–GM. At b = 100, s ≥ 9.4: s·ln(4s²/b) ≥ 11.9 > ln b, and the left side increases with b. ∎
+AM–GM. At b = 100, s ≥ 9.4: s·ln(4s²/b) ≥ 11.9 > ln b, and the left side increases with b. ∎ [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): degenerate case: if some A_i is empty the product set is empty and "pairwise disjoint" need not hold; the bound ∏|A_i| ≤ (b/m)^m holds anyway (the product is 0); referee §1.]
 *Meaning:* no count of the form "#{x ∈ F : D(x) ∈ A} ≈ |F|·|A|/b^(2s)" with a product target A of duplicate-free tuples
 (the form of digit-cylinder Fourier counts) can give one entry of X_Z or Y_Z; distinctness must be counted as a
 non-product event.
@@ -176,17 +176,17 @@ restriction:
   distinct and inside Z, an event of model probability e^(−Θ(b)) whose count needs a theorem at that precision.
 - **Equidistribution** (Weyl sums for (x², x³) at the scales that matter) gives product targets, excluded by Lemma PB.
   **Explicit construction** with no equidistribution: closed forms for leading digits repeat between the two lists
-  (`W3/C4-REFUTE.md` §4, route (5) of §8 [L]); sparse j give zeros in P^(3s)j² (repeats). I found no construction.
+  (`W3/C4-REFUTE.md` §4, route (5) of §8 [L]); sparse j give zeros in P^(3s)j² (repeats). I found no construction. [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): the record's top-digit methods (SL.3; the WeylTop sums of LEAN610.6; C10.0/EX.12) control the joint top digits of n², n³ but reach only about (ln b)³/ln ln b labels, not the ≈ 3s/2 that L4 needs; so: no method in the record that reaches a positive proportion of the labels; referee §3.]
 - **Literature** [J, not verified at a source in this leg]: results on digits of polynomial values (Mauduit–Rivat on
   digit sums of squares; Maynard on polynomial values with restricted digits in large bases) prescribe few excluded
-  digits or digit sums, product conditions; none prescribes distinctness of a positive proportion of digits.
+  digits or digit sums, product conditions; none prescribes distinctness of a positive proportion of digits. [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): [from memory, not checked at a source]. In the record Mauduit–Rivat appears only in EX.12 ("the double van der Corput method of Mauduit–Rivat and Drmota–Mauduit–Rivat along squares", its referee's words, the papers marked "not checked"); Maynard's work on restricted digits does not appear in our files; referee §3.]
 
 ## 6. Numbers [C] (the M4, folder `w3-c4qd`; script `W3/c4qd/qd.py`, outputs copied to `W3/c4qd/`)
 
 - **Lemma D and (D2), (D3)** (`qd.py lemmaD`, `checks.out`): digit formula on 3,000 random η per base, both powers, all s
   digits: 0 failures at b = 57, 141, 201 (P = 3) and 70 (P = 7); P = 3 lag: 0 failures; level-0 survivors y ≡ 2 (P = 3),
   y ≡ 2…6 (P = 7). **Lemma X2** (`qd.py lemmaX`, `checks.out`): b = 57, 141, 201 (e = 0, s even): 0 failures among
-  2,266 / 2,535 / 2,609 samples with len(N) = s (the rest had len(N) = s − 1, outside the lemma). **Lemma BL**
+  2,266 / 2,535 / 2,609 samples with len(N) = s (the rest had len(N) = s − 1, outside the lemma). [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): at b = 57 the admissible j are only 1…4 (at b = 60, 1…5), so the samples there repeat at most five cases (sampling with replacement); only b = 141 (j up to 52,961) is a real test of Lemma X2; referee §1.] **Lemma BL**
   (`qd.py lin`, `lin.out`): 0 failures in 4,620 / 9,834 / 6,864 / 4,698 checks at (b, P) = (57, 3), (150, 3),
   (110, 5), (70, 7). No mutation test was run.
 - **The P-ary suffix tree** (`qd.py tree`, driver `run_tree.sh`; `tree3.out`, `tree5.out`, `tree150.out`): T_d = #{η mod
@@ -228,7 +228,7 @@ automatically disjoint, and Y_Z needs: E duplicate-free inside G-digits, window 
 | L1 | Lemma D, BL, X2, PB (§3) | [P] here | none |
 | L2 | P-adic tail law with avoidance: for η uniform mod P^d, Pr[2d labels distinct, quotients in G] = ρ·model·(1 + o(1)), ρ ≥ c₀ > 0, uniformly for d ≤ s | open; method: TL.6 transferred (§4(b)) | P-adic Proposition TV for the offsets; survival bound needs P ≥ P₀; the early levels' grid coincidences |
 | L3 | Window count: for a good class η₀ and every class mod b − 1, #{t < Q^(s−γ) : win(Q^γ(η₀ + P^s t)) ⊆ K-digits} ≥ Q^(s−γ)·3^(−s)·e^(−o(b)) | open; method: Weyl/Vinogradov sums for the cubic in t against a product of intervals, with the archimedean density of the top digits as main term | major arcs: the coefficients carry P^s and powers of Q, so many frequencies h have h·coefficient/b^k of small denominator; saving needed only e^(O(s log log b)) but uniformly in h up to b^s |
-| L4 | Prefix count: #{j : x = Mx·j ∈ I, x ≡ r₁, D(x) duplicate-free inside the H-digits} ≥ 2^(b^c) | open; **no method** | ≥ 3s/2 labels without a free digit (§5), distinctness is not a product event (Lemma PB), the tail-tree recursion needs a free digit per level and the leading digits have no levels |
+| L4 | Prefix count: #{j : x = Mx·j ∈ I, x ≡ r₁, D(x) duplicate-free inside the H-digits} ≥ 2^(b^c) | open; **no method** [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): no method in the record that reaches a positive proportion of the labels; the nearest are SL.3 and the WeylTop sums, which reach about (ln b)³/ln ln b labels; referee §3.] | ≥ 3s/2 labels without a free digit (§5), distinctness is not a product event (Lemma PB), the tail-tree recursion needs a free digit per level and the leading digits have no levels |
 | L5 | Assembly: L2 + L3 + L4 ⇒ (Q_S) (Corollary P′, residues r₁ + r₂ ∈ R_b, interval I) | [P] given L3 in every class mod b − 1 and L4 in one class | none |
 
 **What a counterexample would look like.** L2: a P-adic grid coincidence that recurs at every level (offsets of a
@@ -259,13 +259,13 @@ jointly with the lower labels.
 ## 8. Verdict against the kill criterion, and the paragraph for the record
 
 - **Continuation condition** (≤ 6 lemmas, ≤ 2 open, each with method and obstacle, first stated for a prover): **NOT
-  met.** Five lemmas, three open (L2, L3, L4), and L4 has no method.
+  met.** Five lemmas, three open (L2, L3, L4), and L4 has no method. [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): L4 has no method in the record that reaches a positive proportion of the labels (SL.3, LEAN610.6, EX.12 reach about (ln b)³/ln ln b labels); referee §3.]
 - **Closing condition** (a forced repetition or counting obstruction empties (Q_S) on every family of Proposition F's
   kind, or > 2 lemmas without method): **not met literally.** P = 2 is emptied by a forced repeat [P]; P = 3 keeps one
-  class of three and its suffix tree follows the model [C]; P ≥ 5 shows no repeat; one lemma lacks a method.
+  class of three and its suffix tree follows the model [C]; P ≥ 5 shows no repeat; one lemma lacks a method. [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): the line was NOT closed by a counting obstruction (a forced repeat empties P = 2 only); referee §4.]
 - **Recommendation:** close the line. Step 0 makes it moot for conjecture 4: (Q_S), even proved, refutes nothing and
   does not supply Proposition E. A proof of L2 alone would be a result in its own right (a P-adic tail law) but
-  serves no open statement of the program.
+  serves no open statement of the program. [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): closing the (Q_S) line as a route to conjecture 4 does not forbid L2; the record should say so; referee §3.]
 - **Paragraph for the record.** *C4QD (2026-12-26): (Q) and (Q_S) do not decide conjecture 4: the pinned bound pays
   for the output, so an all-pass rectangle contradicts nothing; (Q) is only necessary for a pointwise reduction from
   Orthogonal Vectors (Lemma R), and a refutation needs the OV conjecture and Proposition E. On Proposition F's
@@ -277,7 +277,7 @@ jointly with the lower labels.
   with a frozen ratio after level 0. A proof of (Q_S) needs three open lemmas: a P-adic tail law (TL.6 transferred,
   complete sums modulo P^m in place of Proposition TV), a Weyl-sum window count, and a prefix count for which no
   method is known (at least 3s/2 of the 2s prefix labels have no free digit, and distinctness is not a product
-  event). The line is closed.*
+  event). The line is closed.* [Note 2026-12-26 06:17 UTC, after the referee (`W3/C4-QD-REFEREE.md`): the wording for the record is the referee's (§4 of its report): "a prefix count for which no method in the record reaches a positive proportion of the labels", and "The (Q_S) line is closed as a route to conjecture 4"; the record must not state that (Q) or (Q_S) would refute conjecture 4, nor the literature sentence of §5 as checked.]
 
 ## 9. Weakest steps, not covered, slips
 

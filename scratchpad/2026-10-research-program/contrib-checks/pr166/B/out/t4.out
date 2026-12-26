@@ -1,0 +1,74 @@
+single cube fibres z^3 = c mod p^k (zero target exactly p^(k-ceil(k/3)); others <= 3 p^(2w)):
+  p=2 k=1: targets=2 violations=0 largest fibre=1
+  p=2 k=2: targets=3 violations=0 largest fibre=2
+  p=2 k=3: targets=5 violations=0 largest fibre=4
+  p=2 k=4: targets=10 violations=0 largest fibre=4
+  p=2 k=5: targets=19 violations=0 largest fibre=8
+  p=2 k=6: targets=37 violations=0 largest fibre=16
+  p=2 k=7: targets=74 violations=0 largest fibre=16
+  p=3 k=1: targets=3 violations=0 largest fibre=1
+  p=3 k=2: targets=3 violations=0 largest fibre=3
+  p=3 k=3: targets=7 violations=0 largest fibre=9
+  p=3 k=4: targets=21 violations=0 largest fibre=9
+  p=3 k=5: targets=57 violations=0 largest fibre=27
+  p=3 k=6: targets=169 violations=0 largest fibre=81
+  p=3 k=7: targets=507 violations=0 largest fibre=81
+  p=5 k=1: targets=5 violations=0 largest fibre=1
+  p=5 k=2: targets=21 violations=0 largest fibre=5
+  p=5 k=3: targets=101 violations=0 largest fibre=25
+  p=5 k=4: targets=505 violations=0 largest fibre=25
+  p=5 k=5: targets=2521 violations=0 largest fibre=125
+  p=5 k=6: targets=12601 violations=0 largest fibre=625
+  p=5 k=7: targets=63005 violations=0 largest fibre=625
+  p=7 k=1: targets=3 violations=0 largest fibre=3
+  p=7 k=2: targets=15 violations=0 largest fibre=7
+  p=7 k=3: targets=99 violations=0 largest fibre=49
+  p=7 k=4: targets=689 violations=0 largest fibre=147
+  p=7 k=5: targets=4817 violations=0 largest fibre=343
+  p=7 k=6: targets=33713 violations=0 largest fibre=2401
+  p=13 k=1: targets=5 violations=0 largest fibre=3
+  p=13 k=2: targets=53 violations=0 largest fibre=13
+  p=13 k=3: targets=677 violations=0 largest fibre=169
+  p=13 k=4: targets=8793 violations=0 largest fibre=507
+local two-offset counts:
+  p=2 v_p(b)=1 l=0 unitT=1: cases=8 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=2 v_p(b)=1 l=0 unitT=3: cases=8 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=2 v_p(b)=1 l=1 unitT=1: cases=512 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=2 v_p(b)=1 l=1 unitT=3: cases=512 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=2 v_p(b)=2 l=0 unitT=1: cases=32 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=2 v_p(b)=2 l=0 unitT=3: cases=32 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=2 v_p(b)=2 l=1 unitT=1: cases=2048 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=2 v_p(b)=2 l=1 unitT=3: cases=2048 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=3 v_p(b)=1 l=0 unitT=1: cases=27 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=3 v_p(b)=1 l=0 unitT=2: cases=27 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=3 v_p(b)=1 l=1 unitT=1: cases=12000 fails=0 mutant(no 3) fails=8040 mutant(3p^(2j-1)) fails=0 worst/bound=1.000
+  p=3 v_p(b)=1 l=1 unitT=2: cases=12000 fails=0 mutant(no 3) fails=8040 mutant(3p^(2j-1)) fails=0 worst/bound=1.000
+  p=3 v_p(b)=2 l=0 unitT=1: cases=243 fails=0 mutant(no 3) fails=162 mutant(3p^(2j-1)) fails=0 worst/bound=1.000
+  p=3 v_p(b)=2 l=0 unitT=2: cases=243 fails=0 mutant(no 3) fails=162 mutant(3p^(2j-1)) fails=0 worst/bound=1.000
+  p=3 v_p(b)=2 l=1 unitT=1: cases=12000 fails=0 mutant(no 3) fails=8920 mutant(3p^(2j-1)) fails=880 worst/bound=1.000
+  p=3 v_p(b)=2 l=1 unitT=2: cases=12000 fails=0 mutant(no 3) fails=8920 mutant(3p^(2j-1)) fails=880 worst/bound=1.000
+  p=5 v_p(b)=1 l=0 unitT=1: cases=125 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=5 v_p(b)=1 l=0 unitT=2: cases=125 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=5 v_p(b)=1 l=1 unitT=1: cases=12000 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=384 worst/bound=0.333
+  p=5 v_p(b)=1 l=1 unitT=2: cases=12000 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=384 worst/bound=0.333
+  p=5 v_p(b)=2 l=0 unitT=1: cases=3125 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=5 v_p(b)=2 l=0 unitT=2: cases=3125 fails=0 mutant(no 3) fails=0 mutant(3p^(2j-1)) fails=0 worst/bound=0.333
+  p=7 v_p(b)=1 l=0 unitT=1: cases=343 fails=0 mutant(no 3) fails=294 mutant(3p^(2j-1)) fails=0 worst/bound=0.667
+  p=7 v_p(b)=1 l=0 unitT=2: cases=343 fails=0 mutant(no 3) fails=294 mutant(3p^(2j-1)) fails=0 worst/bound=0.667
+  p=7 v_p(b)=1 l=1 unitT=1: cases=12000 fails=0 mutant(no 3) fails=216 mutant(3p^(2j-1)) fails=216 worst/bound=0.667
+  p=7 v_p(b)=1 l=1 unitT=2: cases=12000 fails=0 mutant(no 3) fails=216 mutant(3p^(2j-1)) fails=216 worst/bound=0.667
+  p=7 v_p(b)=2 l=0 unitT=1: cases=9800 fails=0 mutant(no 3) fails=8428 mutant(3p^(2j-1)) fails=0 worst/bound=0.667
+  p=7 v_p(b)=2 l=0 unitT=2: cases=9800 fails=0 mutant(no 3) fails=8428 mutant(3p^(2j-1)) fails=0 worst/bound=0.667
+  p=13 v_p(b)=1 l=0 unitT=1: cases=2197 fails=0 mutant(no 3) fails=2028 mutant(3p^(2j-1)) fails=0 worst/bound=0.667
+  p=13 v_p(b)=1 l=0 unitT=2: cases=2197 fails=0 mutant(no 3) fails=2028 mutant(3p^(2j-1)) fails=0 worst/bound=0.667
+  p=13 v_p(b)=2 l=0 unitT=1: cases=12000 fails=0 mutant(no 3) fails=11100 mutant(3p^(2j-1)) fails=0 worst/bound=0.667
+  p=13 v_p(b)=2 l=0 unitT=2: cases=12000 fails=0 mutant(no 3) fails=11100 mutant(3p^(2j-1)) fails=0 worst/bound=0.667
+global CRT counts mod bT^2:
+  b=6 T=1: cases=168 fails=0 mutant(no 3^omega) fails=0
+  b=6 T=2: cases=168 fails=0 mutant(no 3^omega) fails=0
+  b=6 T=3: cases=168 fails=0 mutant(no 3^omega) fails=13
+  b=10 T=1: cases=168 fails=0 mutant(no 3^omega) fails=0
+  b=12 T=1: cases=168 fails=0 mutant(no 3^omega) fails=0
+  b=12 T=2: cases=168 fails=0 mutant(no 3^omega) fails=0
+  b=30 T=1: cases=168 fails=0 mutant(no 3^omega) fails=0
+  b=6 T=6: cases=168 fails=0 mutant(no 3^omega) fails=20
