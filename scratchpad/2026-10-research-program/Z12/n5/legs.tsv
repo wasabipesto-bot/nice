@@ -1,14 +1,15 @@
 leg	modules	est_lines	recompile_modules	recompile_seconds
-1	AuxVertical AuxDistribution AuxSlopes	151	251	1497
-2	AuxDense AuxSelection Sieve Joint	157	304	1837
-3	TokenKernel Bands IntegralConclusion IntegralCover Compatibility	170	285	1720
-4	Diagonal LowArithmetic	256	340	2047
-5	LowFourier UpperSlopeDelta UpperSlopePowers	158	238	1501
-6	MiddleSelected SeparationPair PermAlphabet MixingTheorem	158	180	1073
-7	LowMix LowTransfer LowStart	212	111	781
-8	LowInit LowSieve	163	108	762
-9	LowExterior LowHead	160	66	435
-10	LowBand	318	63	345
-11	LowHeadInit LowComplete	255	62	335
-12	Tariff ClearDyadic SparseAll MiddleBand	158	82	549
-13	UpperComplete SievePos Corollaries	194	8	54
+1	Joint.fractions SeparationPair Diagonal ClearDyadic	74	289	1744
+2	AuxVertical AuxDistribution AuxSlopes	151	251	1497
+3	AuxDense AuxSelection Sieve Joint	157	304	1837
+4	TokenKernel Bands IntegralConclusion IntegralCover Compatibility	170	285	1720
+5	LowArithmetic	244	239	1508
+6	LowFourier UpperSlopeDelta UpperSlopePowers	158	238	1501
+7	MiddleSelected PermAlphabet MixingTheorem LowMix	224	192	1223
+8	LowTransfer LowStart LowInit	201	110	773
+9	LowSieve LowExterior	189	106	748
+10	LowHead	69	64	420
+11	LowBand	318	63	345
+12	LowHeadInit LowComplete	255	62	335
+13	Tariff SparseAll MiddleBand UpperComplete	155	82	549
+14	SievePos Corollaries	151	2	16

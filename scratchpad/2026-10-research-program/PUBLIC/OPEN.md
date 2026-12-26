@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 06:52 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 13:07 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,10 +27,9 @@ Updated 2026-12-26 06:52 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: **P17** (the short pinned cases of the size bound at e = 1), by Lumen, issue 167,
-  2026-12-26. Under check: nothing. In work here since 2026-12-26: existence at odd admissible prime powers
-  (P13): the design of a Lean version of the outside existence proof for b = p^a; recorded so far: the measurement Z12.6. Pull requests 46 to 166 are checked and recorded; every
-  claim up to issue 165 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+- **(e) Claims and checks.** No claim is open; under check: nothing. In work here since 2026-12-26: existence at odd admissible prime powers
+  (P13): a Lean version of the outside existence proof for b = p^a (nothing of it is recorded); recorded so far: the measurement Z12.6. Pull requests 46 to 174 are checked and recorded; every
+  claim up to issue 173 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -184,6 +183,18 @@ Updated 2026-12-26 06:52 UTC. To work on an item of section 2 or 3, first open a
   `contrib-checks/pr166/`): every (W\*) rectangle with at least two columns has |X||Y| ≤ 1000·(32/S)·F·b^(s+1/3) when
   b^s ≥ S¹²·b^(19/3), 1 ≤ S ≤ 32, F = (3/2)^max(0, ω(b) − 2); the constant grows with the number of prime factors; nothing for
   s < 8; tested on no data (`contrib/lumen/column-fibres/`; `EXPERIMENTS.md` C4.21).
+- **The size bound at e = 1 for 2 ≤ b ≤ 209 and every block length** (contributed by Lumen, pull request 168, checked twice here:
+  `contrib-checks/pr168/`): |X||Y| ≤ 1000·b^(s+1/3) for every (W\*) rectangle with at least two columns; a bound on rectangles,
+  nothing about the actual lists (`contrib/lumen/short-windows/`; `EXPERIMENTS.md` C4.23).
+- **WQ is hard even when restricted** (contributed by Lumen, pull request 170, checked twice here: `contrib-checks/pr170/`):
+  under the Orthogonal Vectors conjecture the hypothesis of Theorem K fails at e = 1 even with the mask fixed to {1} or the
+  suffix fixed; conditional, and the implication stays true (`contrib/lumen/query-barrier/`; `EXPERIMENTS.md` C4.24).
+- **The size bound at e = 1 for b ≥ 210 and s ≥ 8, free of the number of prime factors** (contributed by Lumen, pull request
+  172, checked twice here: `contrib-checks/pr172/`): constant 1000 with no further condition on B; tested on no data, nothing
+  for s ≤ 7 (`contrib/lumen/uniform-columns/`; `EXPERIMENTS.md` C4.25).
+- **The size bound at e = 1 for block lengths 1 to 7 at every base** (contributed by Lumen, pull request 174, checked three
+  times here: `contrib-checks/pr174/`): an absolute constant K that the proof does not determine; non-effective. With 168 and
+  172: every base and every block length, constant max(1000, K) (`contrib/lumen/short-periods/`; `EXPERIMENTS.md` C4.26).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -193,15 +204,21 @@ The targets that would change the record most, each with the item below that car
 names the item (for example `claim: P16`).
 
 1. **Conjecture 4, the only one of the twelve still open: a statement about actual lists** (2(g), 4). On the proving side: WQ (a
-   per-suffix window query at cost |A|^(1−δ₀) + output), which would give the pinned bound on every input with M ≥ b²·4^b. On
+   per-suffix window query at cost |A|^(1−δ₀) + output), which would give the pinned bound on every input with M ≥ b²·4^b; under
+   the Orthogonal Vectors conjecture WQ as quantified fails, and so do its two restricted forms with the mask or the suffix
+   fixed (C4.24). On
    the refuting side nothing is known without a hardness assumption: the pinned bound pays for the output, so (Q) (infinitely
    many bases with valid lists of at least 2^(b^c) entries each, every pair passing) contradicts nothing by itself; it is only
    necessary for a pointwise reduction from Orthogonal Vectors, which would need a sampler as well (Proposition E of C4.5).
    [Corrected 2026-12-26: this line said earlier today that either statement decides the direction; that was wrong for (Q).]
    Results about methods in a model do not count.
-2. **The size bound for rectangles at e = 1 where our route stops** (P16 and P17; 2(g), 4). It stands at every base for
-   s ≥ 8 with constant 1000·F, F = (3/2)^max(0, ω(b) − 2), for long blocks (b^s ≥ 2⁶⁰·b^(19/3); C4.21, contributed), after C4.19
-   and C4.20. Wanted: the short blocks (P17, claimed) and a constant free of the number of prime factors.
+2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length (C4.23, C4.25,
+   C4.26, contributed; P16 and P17 answered). What is open and worth most on this line, in this order: (i) **an explicit constant
+   in the strip b ≥ 210, 1 ≤ s ≤ 7** (make the contradiction argument of C4.26 effective, or extend C4.25's argument below
+   s = 8); (ii) **a Lean proof of the size bound in a range** (C4.23's chain is explicit at 2 ≤ b ≤ 209; its three inequalities
+   are compiled, the links are not); (iii) on the proving side, **a query statement that C4.24 leaves open** (restricted to the
+   join's own classes, to alive suffixes or to large arrays), since WQ as quantified is closed under that conjecture. None of
+   this decides conjecture 4, which stays the one open conjecture of the twelve.
 3. **A nice number in every large base of a second family** (P13). Existence is settled only for b = 2^k. Nearest: the odd
    admissible prime powers: the argument D10 is not used by the existence theorem (Z12.6); what is missing is M1, M3, M4, M5
    of Z12.5, which a Lean version for b = p^a would settle at once; in work here; then b = 2q.
@@ -343,7 +360,7 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   work; not in Lean without a new base layer", a judgement; ten replacement lemmas are proved and refereed, Z12.5; missing: M1, M3, M4, M5 of
   `Z12/N2-ODD-PRIME-POWERS.md` §4.2 (M2 settled by the measurement Z12.6: the argument D10 with q⁶ | b and D7 to D9 are not in
   the closure of the existence theorem; the swap labels of row A12 are, and need a restatement); a Lean version for b = p^a is in
-  design here); admissible bases that are not prime powers ("not as it stands"; at b = 2q (q prime) the weak tail law holds at every depth
+  work here); admissible bases that are not prime powers ("not as it stands"; at b = 2q (q prime) the weak tail law holds at every depth
   1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5, contributed; earlier ranges TL.2, TL.3; the
   exact one-step law of the tree: TL.4), and for every sufficiently large 2q by TL.6; open: small b; the tail law in form (a) with a
   known constant below the threshold; existence of a nice number at 2q, which no tail law touches); an explicit threshold (also
@@ -456,27 +473,12 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   open" (written before the outside proof). *What remains:* for the sharper constant, H1 (P13). A Lean formalisation of the pattern argument (Theorem J^R and the §8 chain of
   `EX/P16-EXT.md`) would raise its standing beyond the two referees' readings; it would not change the dependence on H1.
   Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.
-- **(P16) The size bound at e = 1 at bases with three or more distinct prime factors** [2026-12-26: answered for s ≥ 8 with a constant depending on ω, as allowed here (C4.21, contributed); what stays: s < 8 at
-  three or more prime factors, and a constant free of ω] (conjecture 4, 2(g)). Definitions:
-  `W3/C4-Q.md` §1 (the pinned n = xB + y, B = b^s, the window, L = ⌊(b + 3)/5⌋, s = ⌊L/2⌋, e = L − 2s), `W3/C4-M8.md` (the
-  statement (MF)) and `W3/C4-M16.md` (the (W\*) rectangles X × Y of valid prefixes and columns; Theorem M′). At a prime base p
-  with s above an explicit threshold, every (W\*) rectangle with at least two columns has |X||Y| ≤ 1000·p^(s+1/3) (C4.19); the same holds at
-  bases up to 10⁸ with at most two distinct prime factors (C4.20). At three prime factors one class is not forced in real closed
-  rectangles at (30, 2) (C4.20).
-  *Wanted:* the same bound, with a constant that may depend on the number of prime factors and for s ≥ s₀(b), at the bases
-  with three or more distinct prime factors (b = 30 is the first; among the program's bases with e = 1 it is b = 42), or a family of rectangles that violates it. The proof at
-  a prime base passes from "many prefixes share two columns" to "all columns lie in one class modulo a large power of p".
-  With three prime factors the pairwise differences of a column set can each share a large factor with a power of b without
-  any common modulus (colour the six pairs of four points by the three perfect matchings), so the point is a structure
-  statement for such column sets, or a bound that needs none. Exact data at (b, s) = (30, 1), (30, 2) and (42, 1) are within reach.
-- **(P17) The size bound at e = 1 at prime bases below the threshold** [claimed by Lumen, issue 167, 2026-12-26; C4.21 covers every pinned base with e = 1 from 82 on, so the short pinned cases are
-  the 30 bases with e = 1 below 82] (conjecture 4, 2(g)). Theorem M′ (C4.19) needs
-  p^s ≥ 53.27^14·p^(19/3). At the pinned parameters that leaves the prime bases 23, 43, 53, 73, 83, 103 and 113, and 163 and 173,
-  which a scan of the exact conditions covers and the proved threshold does not. *Wanted:* |X||Y| ≤ K·p^(s+1/3) with an absolute
-  K (1000 or any other) for every (W\*) rectangle with at least two columns at those pinned parameters: by a proof with a
-  lower threshold, or at p = 23 (s = 2) by exhaustive computation; more generally the least block length s₀(p) at which the
-  bound holds, and the least K (at composite bases any constant is at least 0.46027, C4.13). The composite counterpart: the 51
-  pinned composite bases up to 152 with at most two prime factors, and b above 10⁸ (C4.20).
+- **(P16) The size bound at e = 1 at bases with three or more distinct prime factors: answered** (contributed, C4.25 and C4.26):
+  for s ≥ 8 with constant 1000, free of the number of prime factors (C4.25, b ≥ 210; C4.23 below); for s ≤ 7 with the absolute
+  constant K that C4.26 does not determine (conjecture 4, 2(g); definitions: `W3/C4-Q.md` §1, `W3/C4-M8.md`, `W3/C4-M16.md`).
+- **(P17) The size bound at e = 1 for short blocks: answered** (contributed, C4.23 and C4.26): constant 1000 at every b ≤ 209
+  and every block length (C4.23), so at every pinned base; beyond 209 at s ≤ 7 only the undetermined K (C4.26). What stays:
+  an explicit constant in the strip b ≥ 210, 1 ≤ s ≤ 7 (high-value item 2).
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head
@@ -533,35 +535,29 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     (the model predicts large rectangles only from about b ≈ 3,000 [J]). Proposition E plus the pinned statement contradict the
     Orthogonal Vectors conjecture (Theorem I); Proposition E is ruled out on separated families under two modelling assumptions
     [J], which only explicit digits forced by the divisibility, window control outside separated families, a refutation of
-    assumption (A), or rectangles containing a carry ((T′_carry), equivalently (M)) would evade; every rectangle with the
+    assumption (A), or rectangles containing a carry ((T′_carry), equivalently (M)) would evade (the last no longer: (M) holds at every pinned
+    parameter, see below); every rectangle with the
     translated congruence and both sides at least 2 obeys the size bound (C4.6, C4.7), and at e = 0 every rectangle on which
     the window is a function of the suffix alone obeys it at every prime-power base (C4.8, Theorem MP). (M): for every b ≥ 7
     and an absolute C, ν(Y)·|Y| ≤ C·b^(s+e/3) for every set Y of suffixes with |Y| ≥ 2 whose maximising class contains a carry,
     ν(Y) being the largest number of valid x sharing one window tuple on Y. At e = 0, (M) holds at every base (C4.10: |X||Y| < 2|Y| + 93.4·b^s for every
-    such rectangle; written, refereed once, the chain audited once). Open: (M) at e = 1, where the bound is proved only inside one
-    fibre of x ↦ x³ mod b at prime bases and for fibres of units at prime-power bases with s ≥ 2 (C4.9 to C4.11). Missing: (MF)
-    there is an absolute C such that every (W*) rectangle at e = 1 with |X|, |Y| ≥ 2 whose X meets at least two fibres has
-    |X||Y| ≤ 2|Y| + C·b^(s+1/3); and, at prime powers, (F0) there is an absolute C such that, at b = p^a and s ≥ 2, every such
-    rectangle with X in one fibre of non-units has |X||Y| ≤ C·(|Y| + b^(s+1/3)). With both, the bound follows at prime powers
-    with s ≥ 2 (C4.11, Theorem CL′); composite bases and s = 1 stay open. At prime bases with s ≥ 2, (MF) follows from (NF′)
-    (C4.14, C4.15; a rectangle with two columns has at most 30·b^s prefixes, proved): (NF′) every triple of valid prefixes
-    meeting two fibres has at most c·b^(1/3) common columns, c absolute; in doubt (8 at p = 31, exhaustive, and at least 24 at
-    p = 613, so c ≥ 2.83; neither proved nor refuted). An aim, not proved: a bound |X| ≤ C·b^(s+1/3)/|Y| for rectangles
-    meeting two fibres; it is proved only when the prefixes contain a tight cluster (C4.16) or the prefix set is large (|X| at least a
-    threshold T₀ of order p^(3/4)·b^(3s/4), C4.17), and, with constant 1000, for every rectangle with at least two
-    columns when s is above an explicit threshold per prime base (C4.19; at the pinned parameters every prime base with e = 1
-    from 193 on) and at bases up to 10⁸ with at most two distinct prime factors (C4.20; every such pinned base with e = 1 from 172
-    on). What is left is bases with three or more distinct prime factors (one class modulo a large modulus is not forced there),
-    composite bases above 10⁸ (only a constant growing like b^(1/6) is proved), and the block lengths below the thresholds (every
-    enumerable set among them; at the pinned parameters the 51 composite bases up to 152 with at most two prime factors and the
-    nine prime bases below 193) [2026-12-26: for s ≥ 8 all three are covered by C4.21 (contributed) with constant 1000·F,
-    F = (3/2)^max(0, ω(b) − 2), from b^s ≥ 2⁶⁰·b^(19/3); what is left at e = 1 is s < 8 (the 30 pinned bases below 82) and a
-    constant free of ω], where the rectangles below T₀ in which every triple of prefixes and every triple of columns has
-    a confinement count above the target remain. A bound for the common columns of two prefixes at difference d, of the shape (d/b)^(1/3)·B^(1/3) + √(bB/d), is proved at every base
+    such rectangle; written, refereed once, the chain audited once). At e = 1, (M), the statement (MF) (an absolute C with |X||Y| ≤ C·b^(s+1/3) for every (W*) rectangle with
+    |X|, |Y| ≥ 2, whatever the fibres of x ↦ x³ mod b) and with it (F0) hold at every base and every block length (C4.23,
+    C4.25, C4.26, contributed; written, each checked twice or three times; not in Lean): C = 1000 at 2 ≤ b ≤ 209 and at
+    b ≥ 210 with s ≥ 8, hence at every pinned parameter; in the strip b ≥ 210, 1 ≤ s ≤ 7 only an absolute K that the proof
+    does not determine. The earlier partial results are superseded as size bounds and stay as tools: inside one fibre at
+    prime bases and for fibres of units at prime-power bases with s ≥ 2 (C4.9 to C4.11, Theorem CL′); two columns have at
+    most 30·b^s prefixes at prime bases with s ≥ 2 (C4.14, C4.15); rectangles with a tight cluster of prefixes (C4.16) or a
+    large prefix set (C4.17); above explicit thresholds at prime bases (C4.19) and at bases with at most two distinct prime
+    factors (C4.20); every base for s ≥ 8 with a factor in the number of primes (C4.21, contributed). Open on this side: an
+    explicit constant in that strip; the bound in Lean in any range; and, no longer needed for the size bound, (NF′): every
+    triple of valid prefixes meeting two fibres has at most c·b^(1/3) common columns, c absolute (in doubt: 8 at p = 31,
+    exhaustive, and at least 24 at p = 613, so c ≥ 2.83; neither proved nor refuted). None of this is a statement about the
+    actual lists. A bound for the common columns of two prefixes at difference d, of the shape (d/b)^(1/3)·B^(1/3) + √(bB/d), is proved at every base
     (C4.18; its constants are 16 to 80 times the exact maxima at the tested small sets). Any constant in (MF) is at least 0.46027 (C4.13: an explicit family at b = 21 and further composite
     bases). Also open: a derivation of a second family on the columns (B/9)·{1, 3, 5, 7}, and a size-restricted form (MC′)
     of the statement that large rectangles meeting two fibres have all their columns in (B/t)ℤ with t bounded. The carry-resolution statement (K) of the prefix side is not yet a precise statement.
-    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`, `W3/C4-M8.md`, `W3/C4-M9.md`, `W3/C4-M10.md`, `W3/C4-M11.md`, `W3/C4-M12.md`, `W3/C4-M13.md`, `W3/C4-M14.md`, `W3/C4-M15.md`, `W3/C4-M16.md`, `W3/C4-M17.md`.)
+    (`W3/C4-Q.md`, `W3/C4-QE.md`, `W3/C4-QT.md`, `W3/C4-QW.md`, `W3/C4-QX.md`, `W3/C4-M3.md`, `W3/C4-M4.md`, `W3/C4-M5.md`, `W3/C4-M6.md`, `W3/C4-M7.md`, `W3/C4-M7-AUDIT.md`, `W3/C4-M8.md`, `W3/C4-M9.md`, `W3/C4-M10.md`, `W3/C4-M11.md`, `W3/C4-M12.md`, `W3/C4-M13.md`, `W3/C4-M14.md`, `W3/C4-M15.md`, `W3/C4-M16.md`, `W3/C4-M17.md`; contributed: `contrib/lumen/short-windows/`, `uniform-columns/`, `short-periods/`, `query-barrier/`.)
 - **(h) Conjecture 6, existence form.** Every θ < 0.7793 for all sufficiently large b (contributed, C6E.1, C6E.2); for
   admissible prime powers θ = 0.95 at e^(−0.867b)·|A_b| (outside work, written, existence only). Explicit roots on
   b = 2ᵏ: θ → 5/6 for the family of `C6A/PROOF.md` (its Theorem 7.1), and for odd k ≥ 21 at

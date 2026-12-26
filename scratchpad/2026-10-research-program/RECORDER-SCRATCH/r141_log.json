@@ -1,0 +1,142 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entries C4.26, C4.25, C4.24, C4.23 inserted at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 155,
+  "old": "- **Limits first",
+  "new": "[2026-12-26: superseded as size bounds by C4.23, C4.25, C4.26 (contributed): every base, every block length; its lemmas remain as tools; nothing in it is contradicted] ",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 447,
+  "old": "- **Limits first",
+  "new": "[2026-12-26: superseded as size bounds by C4.23, C4.25, C4.26 (contributed): every base, every block length; its lemmas remain as tools; nothing in it is contradicted] ",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 533,
+  "old": "- **Limits first",
+  "new": "[2026-12-26: superseded as size bounds by C4.23, C4.25, C4.26 (contributed): every base, every block length; its lemmas remain as tools; nothing in it is contradicted] ",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 623,
+  "old": "- **Limits first",
+  "new": "[2026-12-26: superseded as size bounds by C4.23, C4.25, C4.26 (contributed): every base, every block length; its lemmas remain as tools; nothing in it is contradicted] ",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 1671,
+  "old": "Nothing here gives an algorithm or a lower\n  bound for the pinned statement.",
+  "new": "Nothing here gives an algorithm or a lower\n  bound for the pinned statement. [2026-12-26: the size bound with an absolute constant now holds at every base, constant max(1000, K)\n  (C4.23, C4.25, C4.26, contributed); this stays a conditional statement about one route, under its two modelling assumptions.]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 2181,
+  "old": "  **WQ is the open kernel of the dense regime.**",
+  "new": "  **WQ is the open kernel of the dense regime.** [2026-12-26: under the Orthogonal Vectors conjecture WQ fails at e = 1 even with the mask\n  fixed to {1} or the suffix fixed (C4.24, contributed); the implication stays true.]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 214,
+  "old": "- **Limits first, and a correction.** Neither (Q) nor (Q_S) decides conjecture 4.",
+  "new": "- **Limits first, and a correction.** Neither (Q) nor (Q_S) decides conjecture 4 [2026-12-26: consistent with C4.24].",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "third-batch exclusion line removed; IDs C4.23-C4.26",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.22;",
+  "new": "- **Separated families (C4.5–C4.26;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 138,
+  "old": "whole rectangles are open (the statements (MF) and (F0), composite bases, s = 1);",
+  "new": "whole rectangles were open until the contributed results at the end of this paragraph;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 141,
+  "old": "The bound is now proved for every rectangle with at least two\n  columns at every base for block lengths s ≥ 8, with constant 1000·(3/2)^max(0, ω(b) − 2) once b^s ≥ 2⁶⁰·b^(19/3) and 32 times\n  that below (C4.21, contributed; at the program's parameters every base with e = 1 from 82 on, with the smaller constant from\n  152 on), after C4.19 (prime bases) and C4.20 (two prime factors); it is tested on no data, its constant grows with the number\n  of prime factors, and short blocks and the conjecture itself are open. No",
+  "new": "The bound is now proved for every rectangle with at least two\n  columns at every base and every block length (C4.23, C4.25, C4.26, contributed; written, each checked twice or three times;\n  not in Lean): constant 1000 at 2 ≤ b ≤ 209 and at b ≥ 210 with s ≥ 8, so at every pinned parameter, and an absolute K that\n  the proof does not determine in the strip b ≥ 210, 1 ≤ s ≤ 7; nothing at b ≥ 210 is tested on data, and it decides nothing\n  about conjecture 4. No",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "(e) under-check sentence",
+  "new": "no claim open; under check nothing; 46 to 174; issue 173",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 185,
+  "old": "  s < 8; tested on no data (`contrib/lumen/column-fibres/`; `EXPERIMENTS.md` C4.21).\n",
+  "new": "  s < 8; tested on no data (`contrib/lumen/column-fibres/`; `EXPERIMENTS.md` C4.21).\n- **The size bound at e = 1 for 2 ≤ b ≤ 209 and every block length** (contributed by Lumen, pull request 168, checked twice here:\n  `contrib-checks/pr168/`): |X||Y| ≤ 1000·b^(s+1/3) for every (W\\*) rectangle with at least two columns; a bound on rectangles,\n  nothing about the actual lists (`contrib/lumen/short-windows/`; `EXPERIMENTS.md` C4.23).\n- **WQ is hard even when restricted** (contributed by Lumen, pull request 170, checked twice here: `contrib-checks/pr170/`):\n  under the Orthogonal Vectors conjecture the hypothesis of Theorem K fails at e = 1 even with the mask fixed to {1} or the\n  suffix fixed; conditional, and the implication stays true (`contrib/lumen/query-barrier/`; `EXPERIMENTS.md` C4.24).\n- **The size bound at e = 1 for b ≥ 210 and s ≥ 8, free of the number of prime factors** (contributed by Lumen, pull request\n  172, checked twice here: `contrib-checks/pr172/`): constant 1000 with no further condition on B; tested on no data, nothing\n  for s ≤ 7 (`contrib/lumen/uniform-columns/`; `EXPERIMENTS.md` C4.25).\n- **The size bound at e = 1 for block lengths 1 to 7 at every base** (contributed by Lumen, pull request 174, checked three\n  times here: `contrib-checks/pr174/`): an absolute constant K that the proof does not determine; non-effective. With 168 and\n  172: every base and every block length, constant max(1000, K) (`contrib/lumen/short-periods/`; `EXPERIMENTS.md` C4.26).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 207,
+  "old": "   per-suffix window query at cost |A|^(1−δ₀) + output), which would give the pinned bound on every input with M ≥ b²·4^b. On",
+  "new": "   per-suffix window query at cost |A|^(1−δ₀) + output), which would give the pinned bound on every input with M ≥ b²·4^b; under\n   the Orthogonal Vectors conjecture WQ as quantified fails, and so do its two restricted forms with the mask or the suffix\n   fixed (C4.24). On",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 215,
+  "old": "2. **The size bound for rectangles at e = 1 where our route stops** (P16 and P17; 2(g), 4). It stands at every base for\n   s ≥ 8 with constant 1000·F, F = (3/2)^max(0, ω(b) − 2), for long blocks (b^s ≥ 2⁶⁰·b^(19/3); C4.21, contributed), after C4.19\n   and C4.20. Wanted: the short blocks (P17, claimed) and a constant free of the number of prime factors.",
+  "new": "2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length (C4.23, C4.25,\n   C4.26, contributed; P16 and P17 answered). What is open and worth most on this line, in this order: (i) **an explicit constant\n   in the strip b ≥ 210, 1 ≤ s ≤ 7** (make the contradiction argument of C4.26 effective, or extend C4.25's argument below\n   s = 8); (ii) **a Lean proof of the size bound in a range** (C4.23's chain is explicit at 2 ≤ b ≤ 209; its three inequalities\n   are compiled, the links are not); (iii) on the proving side, **a query statement that C4.24 leaves open** (restricted to the\n   join's own classes, to alive suffixes or to large arrays), since WQ as quantified is closed under that conjecture. None of\n   this decides conjecture 4, which stays the one open conjecture of the twelve.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 476,
+  "old": "P16, P17 bodies",
+  "new": "P16, P17 answered (two items, in place)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 543,
+  "old": "Open: (M) at e = 1, where the bound is proved only inside one\n    fibre",
+  "new": "[2026-12-26: (M) at e = 1 and (MF) now hold at every base and every block length with constant max(1000, K), K undetermined\n    in the strip b ≥ 210, 1 ≤ s ≤ 7 (C4.23, C4.25, C4.26, contributed); what follows is the state before them.] Open: (M) at e = 1, where the bound is proved only inside one\n    fibre",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 567,
+  "old": "`W3/C4-M16.md`, `W3/C4-M17.md`.)",
+  "new": "`W3/C4-M16.md`, `W3/C4-M17.md`; contributed: `contrib/lumen/short-windows/`, `uniform-columns/`, `short-periods/`, `query-barrier/`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 134,
+  "old": "- [P] **(Q_S) and large all-pass rectangles as a route to refute conjecture 4 (C4.22).**",
+  "new": "- [P] **Supplying WQ as quantified, or with the mask or the suffix fixed, as the proving route through Theorem K (C4.24).**\n  Under the Orthogonal Vectors conjecture each form gives a subquadratic Orthogonal Vectors algorithm, so none can be supplied\n  unless that conjecture fails; a query restricted to the join's own classes, alive suffixes or large arrays is not touched.\n  Contributed, checked twice (`contrib-checks/pr170/`).\n- [P] **(Q_S) and large all-pass rectangles as a route to refute conjecture 4 (C4.22).**",
+  "times": 1
+ }
+]

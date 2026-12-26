@@ -1,0 +1,8 @@
+start 2026-12-26T11:57:02Z module Query
+free: total 15 avail 14
+386bb11b395c5e5802e000c924cc7d289829979a9c2e5a5237bc5da4b62a2a6f  src/Query.lean
+'Lumen.Query.window' depends on axioms: [propext]
+'Lumen.Query.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Query.fixed' depends on axioms: [propext, Quot.sound]
+=== wall 3.3 s, peak RSS 1.78 GiB (1863416 KiB), exit 0
+rc 0 end 2026-12-26T12:04:03Z

@@ -1,0 +1,31 @@
+start 2026-12-26T12:09:39Z module CheckUniform
+free: total 15 avail 14
+75c8d7b95c06902490e93634a84c3ba972b77755016751cca6630e5f68324319  mine/CheckUniform.lean
+@Lumen.Uniform.approximate : ∀ {a c b : ℕ},
+  0 < c → a ≤ c → 0 < b → ∃ k j, 0 < k ∧ k ≤ b ∧ j ≤ b ∧ b * (k * a) < b * (j * c) + c ∧ b * (j * c) < b * (k * a) + c
+@Lumen.Uniform.proportional : ∀ {a c b : ℕ},
+  0 < a →
+    a ≤ c →
+      0 < b →
+        (∀ (k j : ℕ),
+            0 < k → k ≤ b → j ≤ b → b * (k * a) < b * (j * c) + c → b * (j * c) < b * (k * a) + c → k * a = j * c) →
+          ∃ k j, 0 < k ∧ 0 < j ∧ k ≤ b ∧ j ≤ b ∧ k * a = j * c
+@Lumen.Uniform.twoClasses : ∀ {p d e u v w : ℕ},
+  Nat.Prime p →
+    d ≤ e →
+      ¬p ∣ u →
+        u + v = w ∨ u + w = v ∨ v + w = u →
+          p ^ d * p ^ e ∣ p ^ d * u * (p ^ d * v) * (p ^ d * w) → p ^ (e - d) ∣ p ^ d * v ∨ p ^ (e - d) ∣ p ^ d * w
+@Lumen.Uniform.gridImpossible : ∀ {b M n : ℝ},
+  210 ≤ b → 1 ≤ M → 0 ≤ n → 200 * b ^ 7 < n ^ 2 * M → M ≤ 4 * b ^ 2 → n * M ^ 2 ≤ (M + 8 * b ^ 2) * (M + 4 * b) → False
+@Lumen.Uniform.pack : ∀ {m N Q M w D : ℝ},
+  0 ≤ m →
+    0 < N →
+      0 < Q → 0 < D → N ≤ 3 * M * Q ^ 2 → 4 * w ≤ m → 2 * w ≤ D → m ≤ 2 * N / Q + w * (1 + m / D) → m ^ 2 ≤ 192 * N * M
+'Lumen.Uniform.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Uniform.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Uniform.twoClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Uniform.gridImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Uniform.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.5 s, peak RSS 1.80 GiB (1886532 KiB), exit 0
+rc 0 end 2026-12-26T12:09:41Z

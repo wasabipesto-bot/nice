@@ -1,0 +1,70 @@
+T2 b=45 s=1 pairs=990 class_claim_failures=0 max m/sqrt(bBM)=0.6667 (y=0 y'=1 m=30 M=1) viol(75)=0 mutant c1=0.1000 viol=517
+T3 b=45 s=1 pairs(d>=400, >=5 common)=8065 classes=1770209 viol(2)=0 min slack=5.376 (x=134 d=405 M=44 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=251 nonflat_triples=92083 max nonflat/bound=0.441 max flat/bound=0.083 mutant(n<=1.000 u)=viol 2919
+T2 b=64 s=1 pairs=2016 class_claim_failures=0 max m/sqrt(bBM)=0.6719 (y=0 y'=1 m=43 M=1) viol(75)=0 mutant c1=0.1000 viol=278
+T3 b=64 s=1 pairs(d>=400, >=5 common)=26612 classes=8008823 viol(2)=0 min slack=4.678 (x=698 d=400 M=63 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=3222 nonflat_triples=200045 max nonflat/bound=0.508 max flat/bound=0.208 mutant(n<=1.000 u)=viol 1396
+T2 b=96 s=1 pairs=4560 class_claim_failures=0 max m/sqrt(bBM)=0.5000 (y=0 y'=1 m=48 M=1) viol(75)=0 mutant c1=0.1000 viol=73
+T3 b=96 s=1 pairs(d>=400, >=5 common)=189558 classes=94293197 viol(2)=0 min slack=4.082 (x=190 d=408 M=93 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=29690 nonflat_triples=2411800 max nonflat/bound=0.620 max flat/bound=0.265 mutant(n<=1.000 u)=viol 50228
+T2 b=128 s=1 pairs=8128 class_claim_failures=0 max m/sqrt(bBM)=0.5391 (y=0 y'=1 m=69 M=1) viol(75)=0 mutant c1=0.1000 viol=114
+T3 b=128 s=1 pairs(d>=400, >=5 common)=524818 classes=333610435 viol(2)=0 min slack=3.643 (x=15867 d=401 M=126 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=106217 nonflat_triples=4433742 max nonflat/bound=0.561 max flat/bound=0.370 mutant(n<=1.000 u)=viol 77250
+T2 b=150 s=1 pairs=11175 class_claim_failures=0 max m/sqrt(bBM)=0.3333 (y=0 y'=1 m=50 M=1) viol(75)=0 mutant c1=0.1000 viol=19
+T3 b=150 s=1 pairs(d>=400, >=5 common)=1083084 classes=853846330 viol(2)=0 min slack=3.226 (x=1444 d=433 M=36 n=5) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=216897 nonflat_triples=12892486 max nonflat/bound=0.554 max flat/bound=0.376 mutant(n<=1.000 u)=viol 210081
+T2 b=180 s=1 pairs=16110 class_claim_failures=0 max m/sqrt(bBM)=0.6667 (y=0 y'=1 m=120 M=1) viol(75)=0 mutant c1=0.1000 viol=49
+T3 b=180 s=1 pairs(d>=400, >=5 common)=3016640 classes=3072544254 viol(2)=0 min slack=3.261 (x=207 d=400 M=173 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=511528 nonflat_triples=64341277 max nonflat/bound=0.626 max flat/bound=0.379 mutant(n<=1.000 u)=viol 1317072
+T2 b=198 s=1 pairs=19503 class_claim_failures=0 max m/sqrt(bBM)=0.6667 (y=0 y'=1 m=132 M=1) viol(75)=0 mutant c1=0.1000 viol=65
+T3 b=198 s=1 pairs(d>=400, >=5 common)=3314067 classes=3597656677 viol(2)=0 min slack=3.162 (x=672 d=402 M=190 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=591061 nonflat_triples=47706847 max nonflat/bound=0.625 max flat/bound=0.399 mutant(n<=1.000 u)=viol 859170
+T2 b=204 s=1 pairs=20706 class_claim_failures=0 max m/sqrt(bBM)=0.3333 (y=0 y'=1 m=68 M=1) viol(75)=0 mutant c1=0.1000 viol=29
+T3 b=204 s=1 pairs(d>=400, >=5 common)=3648796 classes=3927568066 viol(2)=0 min slack=3.020 (x=2254 d=589 M=49 n=5) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=700252 nonflat_triples=38291252 max nonflat/bound=0.641 max flat/bound=0.412 mutant(n<=1.000 u)=viol 757722
+T2 b=209 s=1 pairs=21736 class_claim_failures=0 max m/sqrt(bBM)=0.3589 (y=0 y'=158 m=75 M=1) viol(75)=0 mutant c1=0.1000 viol=142
+T3 b=209 s=1 pairs(d>=400, >=5 common)=3407867 classes=3603850644 viol(2)=0 min slack=2.918 (x=11045 d=585 M=51 n=5) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=672448 nonflat_triples=27759087 max nonflat/bound=0.663 max flat/bound=0.461 mutant(n<=1.000 u)=viol 507549
+T2 b=7 s=2 pairs=1176 class_claim_failures=0 max m/sqrt(bBM)=0.8099 (y=0 y'=4 m=15 M=1) viol(75)=0 mutant c1=0.1000 viol=1029
+T3 b=7 s=2 skipped (no pair with d >= 400)
+T2 b=10 s=2 pairs=4950 class_claim_failures=0 max m/sqrt(bBM)=0.4427 (y=0 y'=49 m=14 M=1) viol(75)=0 mutant c1=0.1000 viol=89
+T3 b=10 s=2 pairs(d>=400, >=5 common)=1419 classes=701948 viol(2)=0 min slack=8.280 (x=174 d=410 M=96 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=2 nonflat_triples=18809 max nonflat/bound=0.252 max flat/bound=0.082 mutant(n<=1.000 u)=viol 0
+T2 b=12 s=2 pairs=10296 class_claim_failures=0 max m/sqrt(bBM)=0.5774 (y=0 y'=1 m=24 M=1) viol(75)=0 mutant c1=0.1000 viol=68
+T3 b=12 s=2 pairs(d>=400, >=5 common)=13422 classes=12625325 viol(2)=0 min slack=7.673 (x=152 d=414 M=143 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=94 nonflat_triples=545516 max nonflat/bound=0.541 max flat/bound=0.084 mutant(n<=1.000 u)=viol 3960
+T2 b=16 s=2 pairs=32640 class_claim_failures=0 max m/sqrt(bBM)=0.3536 (y=0 y'=86 m=32 M=2) viol(75)=0 mutant c1=0.1000 viol=189
+T3 b=16 s=2 pairs(d>=400, >=5 common)=48606 classes=66978692 viol(2)=0 min slack=6.875 (x=979 d=400 M=251 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=1036 nonflat_triples=719493 max nonflat/bound=0.444 max flat/bound=0.206 mutant(n<=1.000 u)=viol 26
+T2 b=22 s=2 pairs=116886 class_claim_failures=0 max m/sqrt(bBM)=0.2907 (y=0 y'=1 m=30 M=1) viol(75)=0 mutant c1=0.1000 viol=24
+T3 b=22 s=2 pairs(d>=400, >=5 common)=298882 classes=789469058 viol(2)=0 min slack=6.168 (x=1191 d=401 M=472 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=10617 nonflat_triples=4098269 max nonflat/bound=0.366 max flat/bound=0.281 mutant(n<=1.000 u)=viol 2
+T2 b=23 s=2 pairs=139656 class_claim_failures=0 max m/sqrt(bBM)=0.2992 (y=0 y'=427 m=33 M=1) viol(75)=0 mutant c1=0.1000 viol=25
+T3 b=23 s=2 pairs(d>=400, >=5 common)=259187 classes=701559483 viol(2)=0 min slack=6.066 (x=2999 d=401 M=518 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=12923 nonflat_triples=2163679 max nonflat/bound=0.391 max flat/bound=0.282 mutant(n<=1.000 u)=viol 4
+T2 b=26 s=2 pairs=228150 class_claim_failures=0 max m/sqrt(bBM)=0.2866 (y=0 y'=337 m=38 M=1) viol(75)=0 mutant c1=0.1000 viol=47
+T3 b=26 s=2 pairs(d>=400, >=5 common)=1039736 classes=3801918593 viol(2)=0 min slack=5.781 (x=8448 d=400 M=672 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=52032 nonflat_triples=12924846 max nonflat/bound=0.497 max flat/bound=0.403 mutant(n<=1.000 u)=viol 47
+T2 b=30 s=2 pairs=404550 class_claim_failures=0 max m/sqrt(bBM)=0.7303 (y=0 y'=1 m=120 M=1) viol(75)=0 mutant c1=0.1000 viol=53
+T3 b=30 s=2 pairs(d>=400, >=5 common)=3518261 classes=23627344332 viol(2)=0 min slack=5.578 (x=2190 d=403 M=867 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=220321 nonflat_triples=271801606 max nonflat/bound=0.599 max flat/bound=0.320 mutant(n<=1.000 u)=viol 376739
+T2 b=4 s=3 pairs=2016 class_claim_failures=0 max m/sqrt(bBM)=0.5625 (y=0 y'=1 m=9 M=1) viol(75)=0 mutant c1=0.1000 viol=975
+T3 b=4 s=3 skipped (no pair with d >= 400)
+T2 b=5 s=3 pairs=7750 class_claim_failures=0 max m/sqrt(bBM)=0.5200 (y=0 y'=54 m=13 M=1) viol(75)=0 mutant c1=0.1000 viol=548
+T3 b=5 s=3 pairs(d>=400, >=5 common)=30 classes=18443 viol(2)=0 min slack=10.246 (x=162 d=405 M=121 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=0 nonflat_triples=245 max nonflat/bound=0.111 max flat/bound=0.000 mutant(n<=1.000 u)=viol 0
+T2 b=6 s=3 pairs=23220 class_claim_failures=0 max m/sqrt(bBM)=0.6667 (y=0 y'=1 m=24 M=1) viol(75)=0 mutant c1=0.1000 viol=101
+T3 b=6 s=3 pairs(d>=400, >=5 common)=6966 classes=10642153 viol(2)=0 min slack=9.558 (x=224 d=414 M=215 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=4 nonflat_triples=413131 max nonflat/bound=0.547 max flat/bound=0.162 mutant(n<=1.000 u)=viol 1368
+T2 b=8 s=3 pairs=130816 class_claim_failures=0 max m/sqrt(bBM)=0.3757 (y=0 y'=342 m=34 M=2) viol(75)=0 mutant c1=0.1000 viol=375
+T3 b=8 s=3 pairs(d>=400, >=5 common)=71050 classes=211485572 viol(2)=0 min slack=8.576 (x=1017 d=400 M=503 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=831 nonflat_triples=1596368 max nonflat/bound=0.380 max flat/bound=0.161 mutant(n<=1.000 u)=viol 3
+T2 b=3 s=4 pairs=3240 class_claim_failures=0 max m/sqrt(bBM)=0.5774 (y=0 y'=1 m=9 M=1) viol(75)=0 mutant c1=0.1000 viol=1396
+T3 b=3 s=4 skipped (no pair with d >= 400)
+T2 b=4 s=4 pairs=32640 class_claim_failures=0 max m/sqrt(bBM)=0.3750 (y=0 y'=1 m=12 M=1) viol(75)=0 mutant c1=0.1000 viol=242
+T3 b=4 s=4 pairs(d>=400, >=5 common)=1244 classes=1791082 viol(2)=0 min slack=10.833 (x=511 d=401 M=252 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=1 nonflat_triples=24037 max nonflat/bound=0.257 max flat/bound=0.082 mutant(n<=1.000 u)=viol 0
+T2 b=2 s=6 pairs=2016 class_claim_failures=0 max m/sqrt(bBM)=0.4419 (y=0 y'=1 m=5 M=1) viol(75)=0 mutant c1=0.1000 viol=518
+T3 b=2 s=6 skipped (no pair with d >= 400)
+T2 b=2 s=8 pairs=32640 class_claim_failures=0 max m/sqrt(bBM)=0.4861 (y=0 y'=1 m=11 M=1) viol(75)=0 mutant c1=0.1000 viol=210
+T3 b=2 s=8 skipped (no pair with d >= 400)
+T2 b=2 s=10 pairs=523776 class_claim_failures=0 max m/sqrt(bBM)=0.4640 (y=0 y'=1 m=21 M=1) viol(75)=0 mutant c1=0.1000 viol=229
+T3 b=2 s=10 pairs(d>=400, >=5 common)=6883 classes=45380845 viol(2)=0 min slack=13.514 (x=1048 d=400 M=1015 n=2) eps_fail=0 nonflat_viol=0 flat_viol=0 two_lines_one_slope=0 flat_triples=9 nonflat_triples=267820 max nonflat/bound=0.381 max flat/bound=0.082 mutant(n<=1.000 u)=viol 0
+b=6 s=1 B=6: cases=40035 fail_class=0 fail_main=0 overlap_cases=0 shared2=0 sharedodd=0 more3=0 bad_shape=0 mut11_fail=0 mutsum_fail=0 max_cols=2
+b=12 s=1 B=12: cases=40286 fail_class=0 fail_main=0 overlap_cases=0 shared2=0 sharedodd=0 more3=0 bad_shape=0 mut11_fail=0 mutsum_fail=0 max_cols=2
+b=30 s=1 B=30: cases=44495 fail_class=0 fail_main=0 overlap_cases=17975 shared2=3792 sharedodd=14183 more3=0 bad_shape=0 mut11_fail=3792 mutsum_fail=3881 max_cols=3
+b=60 s=1 B=60: cases=75990 fail_class=0 fail_main=0 overlap_cases=21453 shared2=3986 sharedodd=17467 more3=0 bad_shape=0 mut11_fail=3986 mutsum_fail=5075 max_cols=3
+b=90 s=1 B=90: cases=161485 fail_class=0 fail_main=0 overlap_cases=39685 shared2=7005 sharedodd=32680 more3=0 bad_shape=0 mut11_fail=7005 mutsum_fail=9655 max_cols=3
+b=150 s=1 B=150: cases=602475 fail_class=0 fail_main=0 overlap_cases=105930 shared2=16355 sharedodd=89575 more3=0 bad_shape=0 mut11_fail=16355 mutsum_fail=29185 max_cols=3
+b=180 s=1 B=180: cases=1011970 fail_class=0 fail_main=0 overlap_cases=204343 shared2=30206 sharedodd=174137 more3=0 bad_shape=0 mut11_fail=30206 mutsum_fail=56603 max_cols=3
+b=198 s=1 B=198: cases=1333699 fail_class=0 fail_main=0 overlap_cases=236738 shared2=20359 sharedodd=216379 more3=0 bad_shape=0 mut11_fail=20359 mutsum_fail=35761 max_cols=3
+b=204 s=1 B=204: cases=1454910 fail_class=0 fail_main=0 overlap_cases=234627 shared2=13795 sharedodd=220832 more3=0 bad_shape=0 mut11_fail=13795 mutsum_fail=24751 max_cols=3
+b=6 s=2 B=36: cases=47770 fail_class=0 fail_main=0 overlap_cases=0 shared2=0 sharedodd=0 more3=0 bad_shape=0 mut11_fail=0 mutsum_fail=0 max_cols=3
+b=12 s=2 B=144: cases=537640 fail_class=0 fail_main=0 overlap_cases=0 shared2=0 sharedodd=0 more3=0 bad_shape=0 mut11_fail=0 mutsum_fail=0 max_cols=3
+b=30 s=2 B=900: cases=40899 fail_class=0 fail_main=0 overlap_cases=11692 shared2=2560 sharedodd=9132 more3=0 bad_shape=0 mut11_fail=2560 mutsum_fail=2263 max_cols=3
+b=6 s=3 B=216: cases=1719580 fail_class=0 fail_main=0 overlap_cases=0 shared2=0 sharedodd=0 more3=0 bad_shape=0 mut11_fail=0 mutsum_fail=0 max_cols=3
+b=60 s=2 B=3600: cases=43599 fail_class=0 fail_main=0 overlap_cases=10554 shared2=2295 sharedodd=8259 more3=0 bad_shape=0 mut11_fail=2295 mutsum_fail=2005 max_cols=3
+b=210 s=1 B=210: cases=1583465 fail_class=0 fail_main=0 overlap_cases=488218 shared2=2860 sharedodd=37140 more3=33 bad_shape=448218 mut11_fail=2860 mutsum_fail=7871 max_cols=4
+TOTAL {'cases': 8738298, 'fail_class': 0, 'fail_main': 0, 'overlap_cases': 1371215, 'shared2': 103213, 'sharedodd': 819784, 'more3': 33, 'bad_shape': 448218, 'mut11_fail': 103213, 'mutsum_fail': 177050, 'max_cols': 4}
+inside hypotheses: {'cases': 728, 'two': 0, 'flatviol': 0, 'nonflatviol': 0, 'flats': 327}
+mutant L = 4/eps: {'cases': 728, 'two': 0}

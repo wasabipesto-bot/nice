@@ -1,0 +1,42 @@
+start 2026-12-26T12:09:31Z module CheckShort
+free: total 15 avail 14
+9bebffe111f6dd45db9bf2d62e2b9267baa59c7b21e966ef1796f630663e5a57  mine/CheckShort.lean
+@Lumen.Short.slopes : ∀ {N : ℕ} {R ε a L : ℝ},
+  0 < R →
+    0 ≤ ε →
+      a * R ^ 2 = 2 * ε →
+        24 * ε * R ≤ 1 →
+          ∀ (q c : ℕ → ℝ),
+            (∀ i ≤ N, 1 ≤ q i ∧ q i ≤ R) →
+              (∀ i < N, 1 ≤ (c (i + 1) - c i) * q i * q (i + 1) + 2 * ε * (q i + q (i + 1))) →
+                c N - c 0 ≤ 2 * a * L → R * ∑ i ∈ Finset.range (N + 1), 1 / q i ≤ R + 24 / 5 * L * ε
+@Lumen.Short.assemble : ∀ {b t B m n w u v d : ℝ},
+  0 < b →
+    0 < t →
+      b ≤ 209 →
+        t ^ 3 = b →
+          b ≤ B →
+            0 ≤ m →
+              m ≤ b * B →
+                0 ≤ w →
+                  w ≤ 1 →
+                    d * m ≤ 600 * b * B →
+                      b * u ^ 3 = d * B * w →
+                        400 * v ^ 2 ≤ b * B * w →
+                          m ^ 2 * w ≤ 5625 * b * B → n ≤ 23 / 10 * u + 2 * v + 2 + 20 * w → m * n ≤ 1000 * t * B
+@Lumen.Short.parallel : ∀ {x y z w a β γ c e ε q : ℝ},
+  0 ≤ a →
+    0 < ε →
+      0 < q →
+        2 * q ≤ y - x →
+          2 * q ≤ w - z →
+            y < z →
+              ε * (w - x) ≤ 1 →
+                ∀ (g : ℝ → ℝ),
+                  (∀ (u : ℝ), g u = a * u ^ 2 + β * u + γ) →
+                    |g x - c| < ε → |g y - c| < ε → |g z - e| < ε → |g w - e| < ε → q * |e - c| < 1
+'Lumen.Short.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Short.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Short.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.4 s, peak RSS 1.75 GiB (1831088 KiB), exit 0
+rc 0 end 2026-12-26T12:09:32Z

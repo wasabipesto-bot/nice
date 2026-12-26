@@ -1,0 +1,12 @@
+start 2026-12-26T12:09:19Z module Periods
+free: total 15 avail 14
+a540b713e6542004e4b3c80ab1272959a92bc954152fdc990127a87b49a45f83  src/Periods.lean
+'Lumen.Periods.normalize' depends on axioms: [propext]
+'Lumen.Periods.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Periods.step' depends on axioms: [propext]
+'Lumen.Periods.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Periods.zeroStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Periods.cubicDenom' depends on axioms: [propext, Quot.sound]
+'Lumen.Periods.quadraticRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 1.84 GiB (1926484 KiB), exit 0
+rc 0 end 2026-12-26T12:09:21Z

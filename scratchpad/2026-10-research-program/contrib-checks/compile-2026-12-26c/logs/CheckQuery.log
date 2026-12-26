@@ -1,0 +1,27 @@
+start 2026-12-26T12:09:35Z module CheckQuery
+free: total 15 avail 14
+9720bed97f58f55ff4d6af41e357b76d30114a63d54d3d79bfaf44859ba81c3a  mine/CheckQuery.lean
+Lumen.Query.window : ∀ (b B x y P F H R : ℕ),
+  x = B + P + F →
+    P * y ^ 2 = H * B + R →
+      b * B ∣ x ^ 2 →
+        0 < b →
+          0 < B →
+            3 * B * (R + F * y ^ 2) + y ^ 3 < B ^ 2 →
+              3 * (y ^ 2 + H) / b < B → (x * B + y) ^ 3 / (b * B ^ 2) % B = 3 * (y ^ 2 + H) / b
+Lumen.Query.carry : ∀ (b c dot tail : ℕ),
+  b = 3 * c ^ 2 + 9 →
+    2 ≤ c → 10 * dot < c → (3 * c ^ 2 + 6 * c * dot + b ^ 2 * tail) / b = (if dot = 0 then 0 else 1) + b * tail
+Lumen.Query.fixed : ∀ (b B E T : ℕ),
+  1 < b →
+    0 < B →
+      B = b * T →
+        B ∣ E ^ 2 →
+          b ∣ E →
+            3 * b * (1 + E) * B + b ^ 2 < B ^ 2 →
+              T + 3 + 6 * E + 3 * b < B → ((1 + B + E) * B + b) ^ 3 / (b * B ^ 2) % B = T + 3 + 6 * E + 3 * b
+'Lumen.Query.window' depends on axioms: [propext]
+'Lumen.Query.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Query.fixed' depends on axioms: [propext, Quot.sound]
+=== wall 1.4 s, peak RSS 1.72 GiB (1807256 KiB), exit 0
+rc 0 end 2026-12-26T12:09:36Z

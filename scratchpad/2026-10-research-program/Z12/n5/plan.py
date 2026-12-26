@@ -78,8 +78,12 @@ for r in rows:
     if r['mod'] not in mods:
         mods.append(r['mod'])
 est = {m: sum(r['est'] for r in rows if r['mod'] == m) for m in mods}
-legs, cur = [], []
-for m in mods:
+PILOT = ['SeparationPair', 'Diagonal', 'ClearDyadic']  # leaf A1-A4 (with the definition in Joint): leg 1, done
+est['Joint.fractions'] = 6
+legs, cur = [['Joint.fractions'] + PILOT], []
+for m in [x for x in mods if x not in PILOT]:
+    if cur and sum(est[x] for x in cur) + est[m] > 350:  # never above 350 unless one module is
+        legs.append(cur); cur = []
     cur.append(m)
     if sum(est[x] for x in cur) >= 150:
         legs.append(cur); cur = []
@@ -93,7 +97,7 @@ out = []
 all_changed = set()
 for k, L in enumerate(legs, 1):
     all_changed |= set(L)
-    R = downstream(L)
+    R = downstream([x.split('.')[0] for x in L])
     t = sum(secs.get(m, 0) for m in R)
     out.append((k, L, sum(est[x] for x in L), len(R), t))
 with open(os.path.join(Z, 'n5/legs.tsv'), 'w') as f:
@@ -110,3 +114,12 @@ print('consumers', len(rows), 'source lines', sum(r['n'] for r in rows), 'estima
 for k, L, n, r, t in out:
     print(f'leg {k}: {n} lines, recompile {r} modules {t} s: {" ".join(L)}')
 print('sum of leg recompiles', sum(t for *_, t in out), 's')
+
+# legs that can be prepared side by side: neither leg's modules lie downstream of the other's
+mods_of = {k: set(x.split('.')[0] for x in L) for k, L, *_ in out}
+pairs = []
+for a in mods_of:
+    for b in mods_of:
+        if a < b and not (mods_of[a] & downstream(mods_of[b])) and not (mods_of[b] & downstream(mods_of[a])):
+            pairs.append((a, b))
+print('independent leg pairs:', ' '.join(f'{a}|{b}' for a, b in pairs))

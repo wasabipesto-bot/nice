@@ -1,0 +1,38 @@
+== mut1 4
+one d=1 b=372 s=37 pairs=4 injective=True cumulative_bad=0
+one d=2 b=2892 s=289 pairs=16 injective=True cumulative_bad=3
+one d=3 b=2892 s=289 pairs=64 injective=True cumulative_bad=25
+one d=4 b=5052 s=505 pairs=256 injective=True cumulative_bad=147
+one TOTAL pairs=340 bad=147
+== mut2 4
+one d=1 b=372 s=37 pairs=4 injective=True cumulative_bad=1
+one d=2 b=2892 s=289 pairs=16 injective=True cumulative_bad=7
+one d=3 b=2892 s=289 pairs=64 injective=True cumulative_bad=34
+one d=4 b=5052 s=505 pairs=256 injective=True cumulative_bad=142
+one TOTAL pairs=340 bad=142
+== mut3 4
+two d=1 b=142 s=14 pairs=4 injective=True cumulative_bad=1
+two d=2 b=182 s=18 pairs=16 injective=True cumulative_bad=6
+two d=3 b=222 s=22 pairs=64 injective=True cumulative_bad=27
+two d=4 b=262 s=26 pairs=256 injective=True cumulative_bad=106
+two TOTAL pairs=340 bad=106
+== two 10
+two d=1 b=142 s=14 pairs=4 injective=True cumulative_bad=0
+two d=2 b=182 s=18 pairs=16 injective=True cumulative_bad=0
+two d=3 b=222 s=22 pairs=64 injective=True cumulative_bad=0
+two d=4 b=262 s=26 pairs=256 injective=True cumulative_bad=0
+two d=5 b=302 s=30 pairs=1024 injective=True cumulative_bad=0
+two d=6 b=342 s=34 pairs=4096 injective=True cumulative_bad=0
+two d=7 b=382 s=38 pairs=16384 injective=True cumulative_bad=0
+two d=8 b=422 s=42 pairs=65536 injective=True cumulative_bad=0
+two d=9 b=462 s=46 pairs=262144 injective=True cumulative_bad=0
+two d=10 b=502 s=50 pairs=1048576 injective=True cumulative_bad=0
+two TOTAL pairs=1398100 bad=0
+== one 6
+one d=1 b=372 s=37 pairs=4 injective=True cumulative_bad=0
+one d=2 b=2892 s=289 pairs=16 injective=True cumulative_bad=0
+one d=3 b=2892 s=289 pairs=64 injective=True cumulative_bad=0
+one d=4 b=5052 s=505 pairs=256 injective=True cumulative_bad=0
+one d=5 b=11172 s=1117 pairs=1024 injective=True cumulative_bad=0
+one d=6 b=11172 s=1117 pairs=4096 injective=True cumulative_bad=0
+one TOTAL pairs=5460 bad=0

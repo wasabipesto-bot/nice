@@ -12,6 +12,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Recorder, 2026-12-26 02:35 UTC (round 138):** TL.5, TL.6, TB.13 recorded (pull requests 160, 162, 164, each checked twice; asymptotic: the tail law at 2q through saturation, the tail law in every large base, Conjecture T at every level in every large base); pointers in TL.2, TL.3, TB.8, TB.2; README, OPEN; the batch's exclusion removed; not pushed.
 - **Recorder, 2026-12-26 06:20 UTC (round 139):** C4.21 (pull request 166, three readings: the size bound at every base for s ≥ 8, constant growing with ω) and C4.22 ((Q) decides nothing by itself; the (Q_S) line closed) recorded; pointers in C4.20, C4.19; README, OPEN, DEAD-ENDS; the second batch's exclusion removed; not pushed.
 - **Recorder, 2026-12-26 06:52 UTC (round 140):** Z12.6 recorded (the measurement N3: D7 to D10 outside the closure, 74 consumers of known kinds, the A12 correction; computed, one program); pointers in Z12.5; OPEN 1(e), block item 3, P13; its files lifted; not pushed.
+- **Recorder, 2026-12-26 13:07 UTC (round 141):** C4.23 (168), C4.24 (170), C4.25 (172), C4.26 (174, with the junction) recorded: the size bound at every base and block length with constant max(1000, K); WQ OV-hard even restricted; pointers in C4.18–C4.21, C4.5, C4.3, C4.22; README, OPEN, DEAD-ENDS; the third batch's exclusion removed; not pushed.
 
 ## 2026-12-25: recorder round 122; round 14 of the Lean package
 

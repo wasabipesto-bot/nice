@@ -1,0 +1,16 @@
+leg 1: 74 lines, recompile 289 modules 1744 s: Joint.fractions SeparationPair Diagonal ClearDyadic
+leg 2: 151 lines, recompile 251 modules 1497 s: AuxVertical AuxDistribution AuxSlopes
+leg 3: 157 lines, recompile 304 modules 1837 s: AuxDense AuxSelection Sieve Joint
+leg 4: 170 lines, recompile 285 modules 1720 s: TokenKernel Bands IntegralConclusion IntegralCover Compatibility
+leg 5: 244 lines, recompile 239 modules 1508 s: LowArithmetic
+leg 6: 158 lines, recompile 238 modules 1501 s: LowFourier UpperSlopeDelta UpperSlopePowers
+leg 7: 224 lines, recompile 192 modules 1223 s: MiddleSelected PermAlphabet MixingTheorem LowMix
+leg 8: 201 lines, recompile 110 modules 773 s: LowTransfer LowStart LowInit
+leg 9: 189 lines, recompile 106 modules 748 s: LowSieve LowExterior
+leg 10: 69 lines, recompile 64 modules 420 s: LowHead
+leg 11: 318 lines, recompile 63 modules 345 s: LowBand
+leg 12: 255 lines, recompile 62 modules 335 s: LowHeadInit LowComplete
+leg 13: 155 lines, recompile 82 modules 549 s: Tariff SparseAll MiddleBand UpperComplete
+leg 14: 151 lines, recompile 2 modules 16 s: SievePos Corollaries
+sum of leg recompiles 14216 s
+independent leg pairs: 1|2 2|4 2|5 2|6 2|8 2|9 2|10 2|11 2|12 3|5 3|6 4|5 4|6

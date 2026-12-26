@@ -1,0 +1,8 @@
+(output of: s3_win.py 30 2 example, run on the M4 in the foreground at about 11:56 UTC; copied from the terminal)
+G 3 q 9000 M 1 pairwise [24, 375, 27]
+classes>=2: [[3553, 14144], [12553, 23144]]
+closure [3553, 14144] 3 [4, 548, 629]
+ closure G 3 M 1
+closure [12553, 23144] 3 [4, 548, 629]
+ closure G 3 M 1
+30 2 example {'classes': 2, 'triples': 0, 'f6': 0, 'm6': 0, 'pairs2x': 6, 'f2x': 0, 'm2x': 6, 'fQ': 0, 'cov': 0, 'fcov': 0, 'f5': 0, 'qdiv': 0, 'qdiv_tot': 0}

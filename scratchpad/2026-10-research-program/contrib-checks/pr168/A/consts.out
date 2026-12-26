@@ -1,0 +1,20 @@
+OK   27/(4pi^2) > 2/3
+OK   Gamma(2,3,5) < 5.6  (upper 5.51222)
+OK   33+3*5.6*sqrt3+3pi^2sqrt2/4 < 75 (upper 72.5682)
+OK   sum 2/(j-1/2)^2 -> pi^2 (9.869602)
+OK   B<=9J+8<=11J, J>=5 for 45<=B<=10^6
+OK   2/(3*400) <= 1/576
+OK   12 < 2.3^3
+OK   2*sqrt(2/3) <= 2
+OK   8 + 48/5 < 20
+OK   600*75^2 == 150^3
+OK   44^3*44^2 < 10^9
+OK   1000*2^(1/3) > 1200
+OK   finish max over b<=209: 932.331 at b=209 < 1000
+OK   text split sums 942.5, 987
+OK   omega(b) <= 3 for b <= 209
+OK   30 pinned e=1 bases with 2<=s<8, 42 and 66 in, (23,2)
+OK   pinned e=1, 210<=b<5000: s>=20, s>=(b-6)/10, b^(3s-19)>=2^180
+selector trials 202522 failures 0 with overlap 11777
+OK   selector: gcd(bB,U)=G and Y in one class mod M, 1<=M<B
+ALL True

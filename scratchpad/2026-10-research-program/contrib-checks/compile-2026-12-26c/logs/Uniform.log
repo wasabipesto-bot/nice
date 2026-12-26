@@ -1,0 +1,10 @@
+start 2026-12-26T12:04:06Z module Uniform
+free: total 15 avail 14
+4d13e1f95785e5aba592cdf455f4248149bc448e364abc1ca357d1a6a630650b  src/Uniform.lean
+'Lumen.Uniform.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Uniform.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Uniform.twoClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Uniform.gridImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Uniform.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.7 s, peak RSS 1.85 GiB (1940968 KiB), exit 0
+rc 0 end 2026-12-26T12:09:16Z

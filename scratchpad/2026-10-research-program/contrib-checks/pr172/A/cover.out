@@ -1,0 +1,8 @@
+largest (size-2^w)/(2V/sqrtQ): [(0.7348469228349533, 6, 40, 28), (0.6894291116568839, 2, 40, 41), (0.6889189901577687, 6, 32, 22), (0.685009694274468, 2, 32, 33), (0.6776439986371081, 2, 24, 25), (0.6717514421272202, 8, 40, 21), (0.6655122646461624, 2, 17, 18), (0.6634034720037774, 6, 24, 17)]
+structured [(2, 5, 1)] Q 32 size 51 bound 143.42135623730948 all triples ok
+structured [(3, 5, 1)] Q 243 size 10 bound 53.32002392796673 all triples ok
+structured [(2, 3, 1), (3, 3, 1)] Q 216 size 45 bound 58.433105395181734 all triples ok
+structured [(2, 4, 1), (3, 3, 1), (5, 3, 1)] Q 54000 size 1 bound 11.442651863295481 all triples ok
+structured [(2, 1, 0), (3, 1, 0), (5, 1, 0), (7, 1, 0)] Q 210 size 31 bound 71.20524474738835 all triples ok
+structured [(2, 3, 0), (3, 3, 0)] Q 216 size 8 bound 58.433105395181734 all triples ok
+structured [(5, 4, None), (2, 5, 2)] Q 20000 size 5 bound 9.65685424949238 all triples ok
