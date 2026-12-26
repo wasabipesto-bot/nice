@@ -1,0 +1,19 @@
+j>=968 fails at: [] min j: 974 at i = 1153
+n(i)-n(i-1) takes values [-1, 0, 1]
+c=2: kappa_i < 1 from i=546 (n=84); log2 kappa_1153 = -95.71
+c=3: kappa_i < 1 from i=828 (n=128); log2 kappa_1153 = -43.36
+c=4: kappa_i < 1 from i=1098 (n=171); log2 kappa_1153 = -6.21
+c=4.19: kappa_i < 1 from i=1152 (n=179); log2 kappa_1153 = -0.22
+c=5: kappa_i < 1 from i=1374 (n=214); log2 kappa_1153 = 22.60
+N=4096 c=2: cap starts at i=26154; sum_(1153<=i<cap) kappa = 1.4417e-28; log2 kappa_cap = -11385.0; log2(capped total bound) = -3194.0
+N=4096 c=3: cap starts at i=26154; sum_(1153<=i<cap) kappa = 1.0113e-12; log2 kappa_cap = -10187.0; log2(capped total bound) = -1996.0
+N=4096 c=5: cap starts at i=26154; sum_(1153<=i<cap) kappa = 1.0872e+08; log2 kappa_cap = -8677.7; log2(capped total bound) = -486.7
+N=6000 c=2: cap starts at i=38310; sum_(1153<=i<cap) kappa = 1.4417e-28; log2 kappa_cap = -18328.0; log2(capped total bound) = -6329.0
+N=6000 c=3: cap starts at i=38310; sum_(1153<=i<cap) kappa = 1.0113e-12; log2 kappa_cap = -16573.1; log2(capped total bound) = -4574.1
+N=6000 c=5: cap starts at i=38310; sum_(1153<=i<cap) kappa = 1.0872e+08; log2 kappa_cap = -14362.2; log2(capped total bound) = -2363.2
+report form at N=4096: -2000.520556259402  exact: -1994.020243490715
+c=3.5: sum_(1153<=i<30000) kappa = 1.095e-06
+c=4.0: sum_(1153<=i<30000) kappa = 1.874e-01
+c=4.2: sum_(1153<=i<30000) kappa = 1.537e+01
+c=4.3: sum_(1153<=i<30000) kappa = 1.289e+02
+max log2 E1 terms over i>=1152: ell-part -23864, b-part -44518

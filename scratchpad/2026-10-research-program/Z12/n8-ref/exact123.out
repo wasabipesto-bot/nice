@@ -1,0 +1,12 @@
+T1 sign identity: 2 cases exact
+rc=0
+T2 E|P_u|^2 = 1/n!: b in {6,10,14}, n <= 4, u in {1,3}: all hold
+rc=0
+T3 b=6 n=1 size=8: both-even part = D_(n-1) exactly, all c; per-letter density constant (geometric mean) 1.250
+T3 b=6 n=2 size=8: both-even part = D_(n-1) exactly, all c; per-letter density constant (geometric mean) 1.309
+T3 b=10 n=2 size=10: both-even part = D_(n-1) exactly, all c; per-letter density constant (geometric mean) 1.461
+T3 b=10 n=2 size=10: both-even part = D_(n-1) exactly, all c; per-letter density constant (geometric mean) 1.265
+T3 b=14 n=2 size=14: both-even part = D_(n-1) exactly, all c; per-letter density constant (geometric mean) 1.482
+T3 b=6 n=3 size=8: both-even part = D_(n-1) exactly, all c; per-letter density constant (geometric mean) 1.827
+T3 max |D_n - D_(n-1)| / ((4^n-4^(n-1)) sqrt(cmax^n/n!)) = 0.170 (<= 1 required)
+rc=0

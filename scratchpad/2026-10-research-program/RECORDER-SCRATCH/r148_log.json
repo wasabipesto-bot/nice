@@ -1,0 +1,79 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entry Z12.11 at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 65,
+  "old": "is neither proved nor refuted. (iv)",
+  "new": "is neither proved nor refuted [2026-12-26: the weighted form the proof needs is proved on paper, Z12.11; the per-step form\n  stays open]. (iv)",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 93,
+  "old": "R14 is a second obstruction]",
+  "new": "R14 is a second obstruction; the transfer replaced on paper by a weighted bound in Z12.11]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 684,
+  "old": "",
+  "new": "TL.6 pointer",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "is recorded as Z12.9 and Z12.10.",
+  "new": "is recorded as Z12.9, Z12.10 and Z12.11.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 249,
+  "old": "item 3",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 402,
+  "old": "(the same proof stops at its sparse bridge and at its low-to-high transfer at every even base that is not a power of 2: those\n  steps need new arguments, Z12.9, Z12.10;",
+  "new": "(the same proof stops at its sparse bridge at every even base that is not a power of 2: that step needs a new argument, Z12.9;\n  its low-to-high transfer is replaced on paper, Z12.10, Z12.11;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 442,
+  "old": "  The low-to-high transfer stops too: its two uniform lemmas (`low_pair_bound`, `low_grid_mixing`) are false at b = 2ℓ in the\n  whole range the step needs (one explicit wave), so that step also needs a new argument; its conclusion is open (Z12.10).\n  `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`, `Z12/N7-CONSUMERS.md`, `Z12/N7-REFEREE.md`.\n",
+  "new": "  The low-to-high transfer's two uniform lemmas (`low_pair_bound`, `low_grid_mixing`) are false at b = 2ℓ in the whole range the\n  step needs (one explicit wave, Z12.10), so the proof's route through them is closed; the step they serve is replaced on paper\n  by a weighted bound (Z12.11), and the per-step statement stays open. The dead end that remains is the sparse bridge, and\n  generalising in place. `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`, `Z12/N7-CONSUMERS.md`, `Z12/N7-REFEREE.md`,\n  `Z12/N8-LOW-TRANSFER.md`, `Z12/N8-REFEREE.md`.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 435,
+  "old": "- [P] **Generalising the Lean existence proof in place to b = 2ℓ (Z12.9, Z12.10).**",
+  "new": "- [P] **Generalising the Lean existence proof in place to b = 2ℓ (Z12.9, Z12.10, Z12.11).**",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "why the same proof stops there: Z12.9, Z12.10)",
+  "new": "why the same proof stops there: Z12.9, Z12.10; one of the two steps replaced on paper: Z12.11)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 156,
+  "old": "`Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N7-CONSUMERS.md`)",
+  "new": "`Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N7-CONSUMERS.md`; one step replaced on paper: `Z12/N8-LOW-TRANSFER.md`)",
+  "times": 1
+ }
+]

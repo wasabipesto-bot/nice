@@ -5,6 +5,46 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z12.11 At b = 2ℓ (ℓ an odd prime, b ≥ 2^8192) the existence proof's low-to-high transfer, two of whose lemmas are false there (Z12.10), is replaced on paper by a weighted bound that is all the proof takes from it: |mixed ν g g − mixed ν g 1152| ≤ 10^(−10)·|A_b| against 0.035·|A_b| needed, under the package's own hypothesis on the high digits; the method of the contributed tail law TL.6, re-derived for tokens (ours; written; refereed once with every lemma re-derived and four exact identity tests; repaired; given Proposition TV and Lemma N6.3; NOT in Lean, nothing compiled; NOTHING about the existence of nice numbers at b = 2ℓ follows) (2026-12-26; repairs 22:59 UTC; `Z12/N8-LOW-TRANSFER.md`, files `Z12/n8/`; referee `Z12/N8-REFEREE.md`, files `Z12/n8-ref/`)
+
+- **Limits first** (the referee's section F). (i) On paper only: the replacement of `high_first` is not written in Lean, nothing
+  compiled. (ii) At b = 2ℓ `exterior` still depends on `HighLaw g 1152 t` (supplied in the package by `high_law`, the high side:
+  not examined at b = 2ℓ by anybody) and on `decouple_relative` with its family hypothesis (not examined). (iii) `block_step`
+  itself (per ν, per step, b^(−3)) stays open at b = 2ℓ; it is not needed on the path of the existence theorem. (iv) The sparse
+  bridge (Z12.9) is untouched. (v) Cited, not re-proved: Proposition TV (recorded, read twice: `W3/TL-2Q-PE-REFEREE.md` §3,
+  `W3/TL-2Q-TV-READER.md`), whose hypotheses the referee checked in this use; Lemma N6.3 of Z12.9 (refereed once), used here at
+  every depth from 974 to 1152 where the Lean proof uses the start estimate only at 1152. (vi) Read by nobody: `high_law` and
+  `decouple_relative` at b = 2ℓ; the proofs of TV and N6.3 beyond their recorded verdicts; the bodies of the LowFourier chain.
+  The referee did not read TL.6 (it re-derived the permutation bound independently). One author (who had been the referee of
+  Z12.10), one referee who took no part before. The threshold 2^8192 is the package's; the proof uses it in three places and
+  holds from about 2^8000 (the author's remark; the referee checked the part about N only).
+- **The statement** (the referee's "What the record may say"): for b = 2ℓ, ℓ an odd prime, b ≥ 2^8192, the inventory ν of a target,
+  every g with 1152 ≤ g and 8g ≤ b, under `HighLaw g 1152 t` (a hypothesis of `exterior` in the package) and the start estimate
+  |normalized ν j − 1| ≤ 1/100 at 974 ≤ j ≤ 1152 (the package's `inventory_start` with N6.3 in place of `low_failures`):
+  |mixed ν g g − mixed ν g 1152| ≤ 10^(−10)·|A_b|. Consequence, on paper: step h₁ of `independent_bound` holds at b = 2ℓ without
+  `transfer`, `adjacent`, `block_step`, `block_mix` or the two false lemmas, and these have no other user in the dependency closure
+  of the existence theorem (`inventory_low`, the only other user of `transfer`, is outside the closure: read off an earlier
+  audit's table by the referee).
+- **How** (the report's sections 3 and 4). The proof needs only a weighted drift with budget 0.035·|A_b| (its own arithmetic:
+  0.035 + 0.055 + 0.01 = 0.1). Lemma N8.2 (projection to the classes mod 2^m·ℓ^k: the part of the test that is not constant on
+  them is killed by the prime ℓ, through TV and an ℓ-adic root count; the rest is evaluated exactly as a sampling probability
+  D_n), stated after the repair for every 1 ≤ n ≤ ⌊i/6⌋. Lemma N8.3 (one step costs κ_i·ρ_j with κ_i = 4^n·(3^n/n!)^(1/2), by the
+  permutation bound and the orthogonality v₂(b^a − b^(a′)) = min(a, a′)). The number n of retained top digits grows with the
+  depth (about d/6.4, at most ½·log₂ b), which is why the argument starts at depth 1152. The weighted induction (Theorem N8).
+  Lemma N8.1 (parity forcing at every even base, b = 2^s included) is a remark only, in its repaired form.
+- **Checks** (the referee's). Every lemma and the theorem re-derived [P]; the users of `transfer` by text search and the closure
+  table [L]; TV's hypotheses in this use; sizes recomputed: Σ_(i>1152) κ_i = 1.011·10^(−12); the residue constant is 2 + o(1), the
+  proof's 3 has room: the sums stay small up to a constant between 3.5 and 4 (at 4 the sum is already 0.19, above the 0.033
+  needed); the capped range totals 2^(−1994.0) at N = 4096; four exact tests at small sizes (the sign identity; E|P_u|² = 1/n!;
+  the both-even part equals D_(n−1); Lemma N8.2's exact part computed two ways at b = 6 and 10), no identity failed. Five
+  defects, all repaired, none changing a result: N8.2 stated for n = n(i) only but used at (i − 1, n(i) − 1); the residue
+  count's denominator F − 2n + 1, not F − n + 1; the capped-range size 2^(−1994.0), not ≤ 2^(−2000); the remark "prime-power bases
+  have no such effect" false (deleted); an undefined "exact missing statement" replaced. The author's two programs
+  (`Z12/n8/kappa.py`, `steps.py`); the referee's (`Z12/n8-ref/exact.py`, `sizes.py`).
+- **Credit.** The method is TL.6's (contributed by Lumen: the projection to residue classes and the permutation bound); the
+  adaptation to tokens, the depth-dependent n and the weighted form are the author's.
+- **Slips.** None reported; the author notes one run stopped on its own assertion (a wrong index, fixed).
+
 ## Z12.10 At b = 2ℓ the Lean existence proof (Z12.2, Z12.7, Z12.8) stops at a second place besides the sparse bridge (Z12.9): in the low-to-high transfer two of its lemmas are false (one explicit wave), and the conclusion of that step is open; the seven other statements that Z12.9 found false at b = 2ℓ are replaced by statements about the prime ℓ alone that serve their consumers (ours; an assessment with proofs on paper and readings of the Lean text; refereed once and repaired; NOTHING about the existence of nice numbers at b = 2ℓ is proved or excluded; no Lean, nothing compiled) (2026-12-26; author 22:05–22:13 UTC, repairs 22:32 UTC; referee 22:18–22:26 UTC; `Z12/N7-CONSUMERS.md`, files `Z12/n7/`; referee `Z12/N7-REFEREE.md`, files `Z12/n7-ref/`)
 
 - **Limits first.** Nothing about existence at b = 2ℓ. Every "survives" is a replaced step proved on paper [P] plus the consumer
@@ -22,7 +62,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   X > 111·2^(k+2), which covers the whole range the step needs. (iii) The conclusion of the step, the port's `Low.block_step`
   with b = 2ℓ in place of b = p^A (b = 2ℓ, ℓ an odd prime, s ≥ 8192, 2^s ≤ b; every ν : Fin b → ℕ with D ν ≤ 4 and room
   b + 4(r + k + 1) ≤ 2·size ν; 12 ≤ u, 80u ≤ r, r + 16u ≤ 192u, k + 1 = 16u: |normalized ν (r+k+1) − normalized ν (r+k)| ≤ b^(−3)),
-  is neither proved nor refuted. (iv) A lead, not a result: in the referee's exact data the actual centred test carries about
+  is neither proved nor refuted [2026-12-26: the weighted form the proof needs is proved on paper, Z12.11; the per-step form
+  stays open]. (iv) A lead, not a result: in the referee's exact data the actual centred test carries about
   0.06/ℓ^(2k) of its energy on those modes, and the quantity the step needs tracks b^(−(k+1)/2) as at the prime-power control;
   weights that are functions of the low word cancel the wave for x of small 2-adic valuation (proved for that case only). So
   a bound specific to the tests, or to weights of that kind, is not excluded.
@@ -49,7 +90,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   compiled; the closure tables are an earlier audit's. Proposition N6.2′ is the referee's own, re-derived by the author; Lemma
   N6.7 (roots modulo 2^t) was written by the author AFTER the referee and was checked by the director only (a ten-line case
   analysis), the referee having computed the same maximum for t ≤ 7. The consumers of the scale rows (R15b to R21), of R14 and
-  of R22 were not read [2026-12-26: read in Z12.10: seven survive with ℓ alone, R14 is a second obstruction]: for those rows the report says what is false and what weaker statement is true, not whether the
+  of R22 were not read [2026-12-26: read in Z12.10: seven survive with ℓ alone, R14 is a second obstruction; the transfer replaced on paper by a weighted bound in Z12.11]: for those rows the report says what is false and what weaker statement is true, not whether the
   weaker one suffices. Hidden uses of one prime inside sizes or `decide` were not searched. Bases all of whose prime-power
   components exceed e^(3·10^9) are not touched by the obstruction and were not examined further.
 - **What the record may say** (the referee's sentence): "at every even b that is not a power of 2, and every b with a prime p with
@@ -640,6 +681,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 ## TL.6 The tail law at every sufficiently large base, whatever its factorisation, at every depth through saturation; hence Conjecture T at every level i ≥ ⌈ln b⌉ (contributed by Lumen; written; checked twice here (referee A follows the text and recomputes every constant exactly, referee B starts from the foundations with its own code); not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, the three standard axioms or a subset); asymptotic; NOTHING at any computable base) (2026-12-26; pull request 162, issue 161, `contrib/lumen/all-tails/`; checks `contrib-checks/pr162/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26.md`; Lean compile `contrib-checks/compile-2026-12-26/REPORT.md`)
 
+- [2026-12-26: its method is reused for tokens at b = 2ℓ in Z12.11.]
 - **Limits first.** b₀ is not computed; by the referees' estimates it is about exp(exp(10^1238)) (B; A: ln ln b₀ ≳ 84·2^4096·2838);
   **nothing at any computable base.** Proposition TV (TL.2) and TB.8 are used as recorded, not re-derived. §6's explicit
   alternative at 2q is conditional on TL.5 and was checked as arithmetic only: not recorded. Not a statement about nice numbers:
