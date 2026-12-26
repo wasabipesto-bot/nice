@@ -1,0 +1,10 @@
+(transcribed on ivory from the full `cat` of this log printed in the compiling call; the copy of the file itself failed)
+start 2026-12-26T02:12:51Z module Overlap
+free: total 15 avail 14
+ce740b8638fbe7ea57b9e324c58755017cd7ea1cb15fc2947ac207d1d6e082bb  src/Overlap.lean
+'Lumen.Early.necessary' depends on axioms: [propext]
+'Lumen.Early.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Early.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Early.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.7 s, peak RSS 1.66 GiB (1735460 KiB), exit 0
+rc 0 end 2026-12-26T02:12:52Z

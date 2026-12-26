@@ -1,0 +1,35 @@
+(transcribed on ivory from the full `cat` of this log printed in the compiling call; the copy of the file itself failed)
+start 2026-12-26T02:13:15Z module Check1226
+free: total 15 avail 14
+29973117a784e417b722c0f6787c14c91fa21becc369f5e95ef66acf6519a2e7  mine/Check1226.lean
+'Lumen.Tail.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.unit' depends on axioms: [propext, Quot.sound]
+'Lumen.Tail.next' depends on axioms: [propext, Quot.sound]
+'Lumen.Tail.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.atOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.prime_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.headDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.prime_nice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.level_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Tail.square_digit' depends on axioms: [propext]
+'Lumen.Tail.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.factorial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.mean_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.enlargement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Mixed.frequencies' depends on axioms: [propext, Quot.sound]
+'Lumen.Mixed.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Early.necessary' depends on axioms: [propext]
+'Lumen.Early.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Early.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Early.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 4.3 s, peak RSS 6.34 GiB (6646768 KiB), exit 0
+rc 0 end 2026-12-26T02:13:19Z

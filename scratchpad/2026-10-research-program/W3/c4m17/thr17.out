@@ -1,0 +1,848 @@
+THR17 K=1000 ln A=50.535
+b (prime factors) | proved s0 | exact covered s-intervals | s_max
+4 (1) | 43 | [42, 3605] | 3605
+6 (2) | 35 | [33, 2789] | 2789
+8 (1) | 31 | [29, 2403] | 2403
+9 (1) | 30 | [26, 2274] | 2274
+10 (2) | 29 | [27, 2170] | 2170
+12 (2) | 27 | [25, 2011] | 2011
+14 (2) | 26 | [24, 1893] | 1893
+15 (2) | 25 | [22, 1845] | 1845
+16 (1) | 25 | [23, 1802] | 1802
+18 (2) | 24 | [23, 1728] | 1728
+20 (2) | 24 | [22, 1668] | 1668
+21 (2) | 23 | [20, 1641] | 1641
+22 (2) | 23 | [22, 1616] | 1616
+24 (2) | 23 | [21, 1572] | 1572
+25 (1) | 23 | [19, 1552] | 1552
+26 (2) | 22 | [21, 1533] | 1533
+27 (1) | 22 | [19, 1516] | 1516
+28 (2) | 22 | [20, 1499] | 1499
+32 (1) | 21 | [20, 1441] | 1441
+33 (2) | 21 | [18, 1428] | 1428
+34 (2) | 21 | [20, 1416] | 1416
+35 (2) | 21 | [18, 1405] | 1405
+36 (2) | 21 | [19, 1394] | 1394
+38 (2) | 21 | [19, 1373] | 1373
+39 (2) | 21 | [18, 1363] | 1363
+40 (2) | 21 | [19, 1354] | 1354
+44 (2) | 20 | [19, 1320] | 1320
+45 (2) | 20 | [17, 1312] | 1312
+46 (2) | 20 | [19, 1304] | 1304
+48 (2) | 20 | [18, 1290] | 1290
+49 (1) | 20 | [17, 1283] | 1283
+50 (2) | 20 | [18, 1277] | 1277
+51 (2) | 20 | [17, 1270] | 1270
+52 (2) | 20 | [18, 1264] | 1264
+54 (2) | 20 | [18, 1252] | 1252
+55 (2) | 19 | [17, 1246] | 1246
+56 (2) | 19 | [18, 1241] | 1241
+57 (2) | 19 | [17, 1235] | 1235
+58 (2) | 19 | [18, 1230] | 1230
+62 (2) | 19 | [18, 1210] | 1210
+63 (2) | 19 | [17, 1205] | 1205
+64 (1) | 19 | [18, 1201] | 1201
+65 (2) | 19 | [16, 1196] | 1196
+68 (2) | 19 | [17, 1183] | 1183
+69 (2) | 19 | [16, 1179] | 1179
+72 (2) | 19 | [17, 1168] | 1168
+74 (2) | 19 | [17, 1160] | 1160
+75 (2) | 19 | [16, 1157] | 1157
+76 (2) | 19 | [17, 1153] | 1153
+77 (2) | 18 | [16, 1150] | 1150
+80 (2) | 18 | [17, 1140] | 1140
+81 (1) | 18 | [16, 1136] | 1136
+82 (2) | 18 | [17, 1133] | 1133
+85 (2) | 18 | [16, 1124] | 1124
+86 (2) | 18 | [17, 1121] | 1121
+87 (2) | 18 | [16, 1118] | 1118
+88 (2) | 18 | [17, 1115] | 1115
+91 (2) | 18 | [16, 1107] | 1107
+92 (2) | 18 | [17, 1104] | 1104
+93 (2) | 18 | [16, 1102] | 1102
+94 (2) | 18 | [17, 1099] | 1099
+95 (2) | 18 | [16, 1096] | 1096
+96 (2) | 18 | [17, 1094] | 1094
+98 (2) | 18 | [17, 1089] | 1089
+99 (2) | 18 | [16, 1087] | 1087
+100 (2) | 18 | [17, 1084] | 1084
+104 (2) | 18 | [16, 1075] | 1075
+106 (2) | 18 | [16, 1071] | 1071
+108 (2) | 18 | [16, 1066] | 1066
+111 (2) | 18 | [15, 1060] | 1060
+112 (2) | 18 | [16, 1058] | 1058
+115 (2) | 17 | [15, 1052] | 1052
+116 (2) | 17 | [16, 1050] | 1050
+117 (2) | 17 | [15, 1048] | 1048
+118 (2) | 17 | [16, 1047] | 1047
+119 (2) | 17 | [15, 1045] | 1045
+121 (1) | 17 | [15, 1041] | 1041
+122 (2) | 17 | [16, 1039] | 1039
+123 (2) | 17 | [15, 1038] | 1038
+124 (2) | 17 | [16, 1036] | 1036
+125 (1) | 17 | [15, 1034] | 1034
+128 (1) | 17 | [16, 1029] | 1029
+129 (2) | 17 | [15, 1027] | 1027
+133 (2) | 17 | [15, 1021] | 1021
+134 (2) | 17 | [16, 1019] | 1019
+135 (2) | 17 | [15, 1018] | 1018
+136 (2) | 17 | [16, 1016] | 1016
+141 (2) | 17 | [15, 1009] | 1009
+142 (2) | 17 | [16, 1007] | 1007
+143 (2) | 17 | [15, 1006] | 1006
+144 (2) | 17 | [16, 1005] | 1005
+145 (2) | 17 | [15, 1003] | 1003
+146 (2) | 17 | [16, 1002] | 1002
+147 (2) | 17 | [15, 1000] | 1000
+148 (2) | 17 | [16, 999] | 999
+152 (2) | 17 | [16, 994] | 994
+153 (2) | 17 | [15, 992] | 992
+155 (2) | 17 | [15, 990] | 990
+158 (2) | 17 | [16, 986] | 986
+159 (2) | 17 | [15, 985] | 985
+160 (2) | 17 | [16, 984] | 984
+161 (2) | 17 | [15, 982] | 982
+162 (2) | 17 | [16, 981] | 981
+164 (2) | 17 | [16, 979] | 979
+166 (2) | 17 | [16, 977] | 977
+169 (1) | 17 | [15, 973] | 973
+171 (2) | 17 | [15, 971] | 971
+172 (2) | 17 | [16, 970] | 970
+175 (2) | 17 | [15, 967] | 967
+176 (2) | 17 | [16, 966] | 966
+177 (2) | 17 | [15, 964] | 964
+178 (2) | 17 | [15, 963] | 963
+183 (2) | 17 | [15, 958] | 958
+184 (2) | 17 | [15, 957] | 957
+185 (2) | 17 | [14, 956] | 956
+187 (2) | 16 | [14, 954] | 954
+188 (2) | 16 | [15, 953] | 953
+189 (2) | 16 | [14, 952] | 952
+192 (2) | 16 | [15, 950] | 950
+194 (2) | 16 | [15, 948] | 948
+196 (2) | 16 | [15, 946] | 946
+200 (2) | 16 | [15, 942] | 942
+pinned composite bases b <= 3000 with e = 1, s >= 2: b, prime factors, s, proved s0, proved, exact
+  b=22 np=2 s=2 s0=23 proved=0 exact=0
+  b=24 np=2 s=2 s0=23 proved=0 exact=0
+  b=25 np=1 s=2 s0=23 proved=0 exact=0
+  b=26 np=2 s=2 s0=22 proved=0 exact=0
+  b=32 np=1 s=3 s0=21 proved=0 exact=0
+  b=33 np=2 s=3 s0=21 proved=0 exact=0
+  b=34 np=2 s=3 s0=21 proved=0 exact=0
+  b=35 np=2 s=3 s0=21 proved=0 exact=0
+  b=36 np=2 s=3 s0=21 proved=0 exact=0
+  b=42 np=3 s=4: not covered (three or more prime factors)
+  b=44 np=2 s=4 s0=20 proved=0 exact=0
+  b=45 np=2 s=4 s0=20 proved=0 exact=0
+  b=46 np=2 s=4 s0=20 proved=0 exact=0
+  b=52 np=2 s=5 s0=20 proved=0 exact=0
+  b=54 np=2 s=5 s0=20 proved=0 exact=0
+  b=55 np=2 s=5 s0=19 proved=0 exact=0
+  b=56 np=2 s=5 s0=19 proved=0 exact=0
+  b=62 np=2 s=6 s0=19 proved=0 exact=0
+  b=63 np=2 s=6 s0=19 proved=0 exact=0
+  b=64 np=1 s=6 s0=19 proved=0 exact=0
+  b=65 np=2 s=6 s0=19 proved=0 exact=0
+  b=66 np=3 s=6: not covered (three or more prime factors)
+  b=72 np=2 s=7 s0=19 proved=0 exact=0
+  b=74 np=2 s=7 s0=19 proved=0 exact=0
+  b=75 np=2 s=7 s0=19 proved=0 exact=0
+  b=76 np=2 s=7 s0=19 proved=0 exact=0
+  b=82 np=2 s=8 s0=18 proved=0 exact=0
+  b=84 np=3 s=8: not covered (three or more prime factors)
+  b=85 np=2 s=8 s0=18 proved=0 exact=0
+  b=86 np=2 s=8 s0=18 proved=0 exact=0
+  b=92 np=2 s=9 s0=18 proved=0 exact=0
+  b=93 np=2 s=9 s0=18 proved=0 exact=0
+  b=94 np=2 s=9 s0=18 proved=0 exact=0
+  b=95 np=2 s=9 s0=18 proved=0 exact=0
+  b=96 np=2 s=9 s0=18 proved=0 exact=0
+  b=102 np=3 s=10: not covered (three or more prime factors)
+  b=104 np=2 s=10 s0=18 proved=0 exact=0
+  b=105 np=3 s=10: not covered (three or more prime factors)
+  b=106 np=2 s=10 s0=18 proved=0 exact=0
+  b=112 np=2 s=11 s0=18 proved=0 exact=0
+  b=114 np=3 s=11: not covered (three or more prime factors)
+  b=115 np=2 s=11 s0=17 proved=0 exact=0
+  b=116 np=2 s=11 s0=17 proved=0 exact=0
+  b=122 np=2 s=12 s0=17 proved=0 exact=0
+  b=123 np=2 s=12 s0=17 proved=0 exact=0
+  b=124 np=2 s=12 s0=17 proved=0 exact=0
+  b=125 np=1 s=12 s0=17 proved=0 exact=0
+  b=126 np=3 s=12: not covered (three or more prime factors)
+  b=132 np=3 s=13: not covered (three or more prime factors)
+  b=133 np=2 s=13 s0=17 proved=0 exact=0
+  b=134 np=2 s=13 s0=17 proved=0 exact=0
+  b=135 np=2 s=13 s0=17 proved=0 exact=0
+  b=136 np=2 s=13 s0=17 proved=0 exact=0
+  b=142 np=2 s=14 s0=17 proved=0 exact=0
+  b=143 np=2 s=14 s0=17 proved=0 exact=0
+  b=144 np=2 s=14 s0=17 proved=0 exact=0
+  b=145 np=2 s=14 s0=17 proved=0 exact=0
+  b=146 np=2 s=14 s0=17 proved=0 exact=0
+  b=152 np=2 s=15 s0=17 proved=0 exact=0
+  b=153 np=2 s=15 s0=17 proved=0 exact=1
+  b=154 np=3 s=15: not covered (three or more prime factors)
+  b=155 np=2 s=15 s0=17 proved=0 exact=1
+  b=156 np=3 s=15: not covered (three or more prime factors)
+  b=162 np=2 s=16 s0=17 proved=0 exact=1
+  b=164 np=2 s=16 s0=17 proved=0 exact=1
+  b=165 np=3 s=16: not covered (three or more prime factors)
+  b=166 np=2 s=16 s0=17 proved=0 exact=1
+  b=172 np=2 s=17 s0=17 proved=1 exact=1
+  b=174 np=3 s=17: not covered (three or more prime factors)
+  b=175 np=2 s=17 s0=17 proved=1 exact=1
+  b=176 np=2 s=17 s0=17 proved=1 exact=1
+  b=182 np=3 s=18: not covered (three or more prime factors)
+  b=183 np=2 s=18 s0=17 proved=1 exact=1
+  b=184 np=2 s=18 s0=17 proved=1 exact=1
+  b=185 np=2 s=18 s0=17 proved=1 exact=1
+  b=186 np=3 s=18: not covered (three or more prime factors)
+  b=192 np=2 s=19 s0=16 proved=1 exact=1
+  b=194 np=2 s=19 s0=16 proved=1 exact=1
+  b=195 np=3 s=19: not covered (three or more prime factors)
+  b=196 np=2 s=19 s0=16 proved=1 exact=1
+  b=202 np=2 s=20 s0=16 proved=1 exact=1
+  b=203 np=2 s=20 s0=16 proved=1 exact=1
+  b=204 np=3 s=20: not covered (three or more prime factors)
+  b=205 np=2 s=20 s0=16 proved=1 exact=1
+  b=206 np=2 s=20 s0=16 proved=1 exact=1
+  b=212 np=2 s=21 s0=16 proved=1 exact=1
+  b=213 np=2 s=21 s0=16 proved=1 exact=1
+  b=214 np=2 s=21 s0=16 proved=1 exact=1
+  b=215 np=2 s=21 s0=16 proved=1 exact=1
+  b=216 np=2 s=21 s0=16 proved=1 exact=1
+  b=222 np=3 s=22: not covered (three or more prime factors)
+  b=224 np=2 s=22 s0=16 proved=1 exact=1
+  b=225 np=2 s=22 s0=16 proved=1 exact=1
+  b=226 np=2 s=22 s0=16 proved=1 exact=1
+  b=232 np=2 s=23 s0=16 proved=1 exact=1
+  b=234 np=3 s=23: not covered (three or more prime factors)
+  b=235 np=2 s=23 s0=16 proved=1 exact=1
+  b=236 np=2 s=23 s0=16 proved=1 exact=1
+  b=242 np=2 s=24 s0=16 proved=1 exact=1
+  b=243 np=1 s=24 s0=16 proved=1 exact=1
+  b=244 np=2 s=24 s0=16 proved=1 exact=1
+  b=245 np=2 s=24 s0=16 proved=1 exact=1
+  b=246 np=3 s=24: not covered (three or more prime factors)
+  b=252 np=3 s=25: not covered (three or more prime factors)
+  b=253 np=2 s=25 s0=16 proved=1 exact=1
+  b=254 np=2 s=25 s0=16 proved=1 exact=1
+  b=255 np=3 s=25: not covered (three or more prime factors)
+  b=256 np=1 s=25 s0=16 proved=1 exact=1
+  b=262 np=2 s=26 s0=16 proved=1 exact=1
+  b=264 np=3 s=26: not covered (three or more prime factors)
+  b=265 np=2 s=26 s0=16 proved=1 exact=1
+  b=266 np=3 s=26: not covered (three or more prime factors)
+  b=272 np=2 s=27 s0=16 proved=1 exact=1
+  b=273 np=3 s=27: not covered (three or more prime factors)
+  b=274 np=2 s=27 s0=16 proved=1 exact=1
+  b=275 np=2 s=27 s0=16 proved=1 exact=1
+  b=276 np=3 s=27: not covered (three or more prime factors)
+  b=282 np=3 s=28: not covered (three or more prime factors)
+  b=284 np=2 s=28 s0=16 proved=1 exact=1
+  b=285 np=3 s=28: not covered (three or more prime factors)
+  b=286 np=3 s=28: not covered (three or more prime factors)
+  b=292 np=2 s=29 s0=16 proved=1 exact=1
+  b=294 np=3 s=29: not covered (three or more prime factors)
+  b=295 np=2 s=29 s0=16 proved=1 exact=1
+  b=296 np=2 s=29 s0=16 proved=1 exact=1
+  b=306 np=3 s=30: not covered (three or more prime factors)
+  b=312 np=3 s=31: not covered (three or more prime factors)
+  b=315 np=3 s=31: not covered (three or more prime factors)
+  b=322 np=3 s=32: not covered (three or more prime factors)
+  b=336 np=3 s=33: not covered (three or more prime factors)
+  b=342 np=3 s=34: not covered (three or more prime factors)
+  b=345 np=3 s=34: not covered (three or more prime factors)
+  b=354 np=3 s=35: not covered (three or more prime factors)
+  b=364 np=3 s=36: not covered (three or more prime factors)
+  b=366 np=3 s=36: not covered (three or more prime factors)
+  b=372 np=3 s=37: not covered (three or more prime factors)
+  b=374 np=3 s=37: not covered (three or more prime factors)
+  b=385 np=3 s=38: not covered (three or more prime factors)
+  b=396 np=3 s=39: not covered (three or more prime factors)
+  b=402 np=3 s=40: not covered (three or more prime factors)
+  b=406 np=3 s=40: not covered (three or more prime factors)
+  b=414 np=3 s=41: not covered (three or more prime factors)
+  b=426 np=3 s=42: not covered (three or more prime factors)
+  b=434 np=3 s=43: not covered (three or more prime factors)
+  b=435 np=3 s=43: not covered (three or more prime factors)
+  b=442 np=3 s=44: not covered (three or more prime factors)
+  b=444 np=3 s=44: not covered (three or more prime factors)
+  b=455 np=3 s=45: not covered (three or more prime factors)
+  b=456 np=3 s=45: not covered (three or more prime factors)
+  b=462 np=4 s=46: not covered (three or more prime factors)
+  b=465 np=3 s=46: not covered (three or more prime factors)
+  b=474 np=3 s=47: not covered (three or more prime factors)
+  b=476 np=3 s=47: not covered (three or more prime factors)
+  b=483 np=3 s=48: not covered (three or more prime factors)
+  b=492 np=3 s=49: not covered (three or more prime factors)
+  b=494 np=3 s=49: not covered (three or more prime factors)
+  b=495 np=3 s=49: not covered (three or more prime factors)
+  b=504 np=3 s=50: not covered (three or more prime factors)
+  b=506 np=3 s=50: not covered (three or more prime factors)
+  b=516 np=3 s=51: not covered (three or more prime factors)
+  b=522 np=3 s=52: not covered (three or more prime factors)
+  b=525 np=3 s=52: not covered (three or more prime factors)
+  b=532 np=3 s=53: not covered (three or more prime factors)
+  b=534 np=3 s=53: not covered (three or more prime factors)
+  b=546 np=4 s=54: not covered (three or more prime factors)
+  b=552 np=3 s=55: not covered (three or more prime factors)
+  b=555 np=3 s=55: not covered (three or more prime factors)
+  b=564 np=3 s=56: not covered (three or more prime factors)
+  b=572 np=3 s=57: not covered (three or more prime factors)
+  b=574 np=3 s=57: not covered (three or more prime factors)
+  b=582 np=3 s=58: not covered (three or more prime factors)
+  b=585 np=3 s=58: not covered (three or more prime factors)
+  b=594 np=3 s=59: not covered (three or more prime factors)
+  b=595 np=3 s=59: not covered (three or more prime factors)
+  b=602 np=3 s=60: not covered (three or more prime factors)
+  b=606 np=3 s=60: not covered (three or more prime factors)
+  b=612 np=3 s=61: not covered (three or more prime factors)
+  b=615 np=3 s=61: not covered (three or more prime factors)
+  b=616 np=3 s=61: not covered (three or more prime factors)
+  b=624 np=3 s=62: not covered (three or more prime factors)
+  b=636 np=3 s=63: not covered (three or more prime factors)
+  b=642 np=3 s=64: not covered (three or more prime factors)
+  b=644 np=3 s=64: not covered (three or more prime factors)
+  b=645 np=3 s=64: not covered (three or more prime factors)
+  b=646 np=3 s=64: not covered (three or more prime factors)
+  b=654 np=3 s=65: not covered (three or more prime factors)
+  b=663 np=3 s=66: not covered (three or more prime factors)
+  b=665 np=3 s=66: not covered (three or more prime factors)
+  b=666 np=3 s=66: not covered (three or more prime factors)
+  b=672 np=3 s=67: not covered (three or more prime factors)
+  b=682 np=3 s=68: not covered (three or more prime factors)
+  b=684 np=3 s=68: not covered (three or more prime factors)
+  b=693 np=3 s=69: not covered (three or more prime factors)
+  b=696 np=3 s=69: not covered (three or more prime factors)
+  b=702 np=3 s=70: not covered (three or more prime factors)
+  b=705 np=3 s=70: not covered (three or more prime factors)
+  b=714 np=4 s=71: not covered (three or more prime factors)
+  b=715 np=3 s=71: not covered (three or more prime factors)
+  b=726 np=3 s=72: not covered (three or more prime factors)
+  b=732 np=3 s=73: not covered (three or more prime factors)
+  b=735 np=3 s=73: not covered (three or more prime factors)
+  b=742 np=3 s=74: not covered (three or more prime factors)
+  b=744 np=3 s=74: not covered (three or more prime factors)
+  b=754 np=3 s=75: not covered (three or more prime factors)
+  b=756 np=3 s=75: not covered (three or more prime factors)
+  b=762 np=3 s=76: not covered (three or more prime factors)
+  b=765 np=3 s=76: not covered (three or more prime factors)
+  b=774 np=3 s=77: not covered (three or more prime factors)
+  b=782 np=3 s=78: not covered (three or more prime factors)
+  b=786 np=3 s=78: not covered (three or more prime factors)
+  b=792 np=3 s=79: not covered (three or more prime factors)
+  b=795 np=3 s=79: not covered (three or more prime factors)
+  b=804 np=3 s=80: not covered (three or more prime factors)
+  b=805 np=3 s=80: not covered (three or more prime factors)
+  b=806 np=3 s=80: not covered (three or more prime factors)
+  b=812 np=3 s=81: not covered (three or more prime factors)
+  b=814 np=3 s=81: not covered (three or more prime factors)
+  b=816 np=3 s=81: not covered (three or more prime factors)
+  b=822 np=3 s=82: not covered (three or more prime factors)
+  b=825 np=3 s=82: not covered (three or more prime factors)
+  b=826 np=3 s=82: not covered (three or more prime factors)
+  b=834 np=3 s=83: not covered (three or more prime factors)
+  b=836 np=3 s=83: not covered (three or more prime factors)
+  b=846 np=3 s=84: not covered (three or more prime factors)
+  b=852 np=3 s=85: not covered (three or more prime factors)
+  b=854 np=3 s=85: not covered (three or more prime factors)
+  b=855 np=3 s=85: not covered (three or more prime factors)
+  b=874 np=3 s=87: not covered (three or more prime factors)
+  b=876 np=3 s=87: not covered (three or more prime factors)
+  b=882 np=3 s=88: not covered (three or more prime factors)
+  b=884 np=3 s=88: not covered (three or more prime factors)
+  b=885 np=3 s=88: not covered (three or more prime factors)
+  b=894 np=3 s=89: not covered (three or more prime factors)
+  b=902 np=3 s=90: not covered (three or more prime factors)
+  b=903 np=3 s=90: not covered (three or more prime factors)
+  b=906 np=3 s=90: not covered (three or more prime factors)
+  b=912 np=3 s=91: not covered (three or more prime factors)
+  b=915 np=3 s=91: not covered (three or more prime factors)
+  b=924 np=4 s=92: not covered (three or more prime factors)
+  b=935 np=3 s=93: not covered (three or more prime factors)
+  b=936 np=3 s=93: not covered (three or more prime factors)
+  b=942 np=3 s=94: not covered (three or more prime factors)
+  b=945 np=3 s=94: not covered (three or more prime factors)
+  b=946 np=3 s=94: not covered (three or more prime factors)
+  b=952 np=3 s=95: not covered (three or more prime factors)
+  b=954 np=3 s=95: not covered (three or more prime factors)
+  b=962 np=3 s=96: not covered (three or more prime factors)
+  b=966 np=4 s=96: not covered (three or more prime factors)
+  b=975 np=3 s=97: not covered (three or more prime factors)
+  b=984 np=3 s=98: not covered (three or more prime factors)
+  b=986 np=3 s=98: not covered (three or more prime factors)
+  b=994 np=3 s=99: not covered (three or more prime factors)
+  b=996 np=3 s=99: not covered (three or more prime factors)
+  b=1002 np=3 s=100: not covered (three or more prime factors)
+  b=1005 np=3 s=100: not covered (three or more prime factors)
+  b=1012 np=3 s=101: not covered (three or more prime factors)
+  b=1014 np=3 s=101: not covered (three or more prime factors)
+  b=1015 np=3 s=101: not covered (three or more prime factors)
+  b=1022 np=3 s=102: not covered (three or more prime factors)
+  b=1023 np=3 s=102: not covered (three or more prime factors)
+  b=1026 np=3 s=102: not covered (three or more prime factors)
+  b=1032 np=3 s=103: not covered (three or more prime factors)
+  b=1034 np=3 s=103: not covered (three or more prime factors)
+  b=1035 np=3 s=103: not covered (three or more prime factors)
+  b=1036 np=3 s=103: not covered (three or more prime factors)
+  b=1044 np=3 s=104: not covered (three or more prime factors)
+  b=1045 np=3 s=104: not covered (three or more prime factors)
+  b=1054 np=3 s=105: not covered (three or more prime factors)
+  b=1056 np=3 s=105: not covered (three or more prime factors)
+  b=1062 np=3 s=106: not covered (three or more prime factors)
+  b=1064 np=3 s=106: not covered (three or more prime factors)
+  b=1065 np=3 s=106: not covered (three or more prime factors)
+  b=1066 np=3 s=106: not covered (three or more prime factors)
+  b=1074 np=3 s=107: not covered (three or more prime factors)
+  b=1085 np=3 s=108: not covered (three or more prime factors)
+  b=1086 np=3 s=108: not covered (three or more prime factors)
+  b=1092 np=4 s=109: not covered (three or more prime factors)
+  b=1095 np=3 s=109: not covered (three or more prime factors)
+  b=1102 np=3 s=110: not covered (three or more prime factors)
+  b=1104 np=3 s=110: not covered (three or more prime factors)
+  b=1105 np=3 s=110: not covered (three or more prime factors)
+  b=1106 np=3 s=110: not covered (three or more prime factors)
+  b=1113 np=3 s=111: not covered (three or more prime factors)
+  b=1116 np=3 s=111: not covered (three or more prime factors)
+  b=1122 np=4 s=112: not covered (three or more prime factors)
+  b=1134 np=3 s=113: not covered (three or more prime factors)
+  b=1144 np=3 s=114: not covered (three or more prime factors)
+  b=1146 np=3 s=114: not covered (three or more prime factors)
+  b=1155 np=4 s=115: not covered (three or more prime factors)
+  b=1162 np=3 s=116: not covered (three or more prime factors)
+  b=1164 np=3 s=116: not covered (three or more prime factors)
+  b=1166 np=3 s=116: not covered (three or more prime factors)
+  b=1173 np=3 s=117: not covered (three or more prime factors)
+  b=1176 np=3 s=117: not covered (three or more prime factors)
+  b=1182 np=3 s=118: not covered (three or more prime factors)
+  b=1185 np=3 s=118: not covered (three or more prime factors)
+  b=1194 np=3 s=119: not covered (three or more prime factors)
+  b=1196 np=3 s=119: not covered (three or more prime factors)
+  b=1204 np=3 s=120: not covered (three or more prime factors)
+  b=1206 np=3 s=120: not covered (three or more prime factors)
+  b=1212 np=3 s=121: not covered (three or more prime factors)
+  b=1222 np=3 s=122: not covered (three or more prime factors)
+  b=1224 np=3 s=122: not covered (three or more prime factors)
+  b=1232 np=3 s=123: not covered (three or more prime factors)
+  b=1235 np=3 s=123: not covered (three or more prime factors)
+  b=1236 np=3 s=123: not covered (three or more prime factors)
+  b=1242 np=3 s=124: not covered (three or more prime factors)
+  b=1245 np=3 s=124: not covered (three or more prime factors)
+  b=1246 np=3 s=124: not covered (three or more prime factors)
+  b=1254 np=4 s=125: not covered (three or more prime factors)
+  b=1265 np=3 s=126: not covered (three or more prime factors)
+  b=1266 np=3 s=126: not covered (three or more prime factors)
+  b=1272 np=3 s=127: not covered (three or more prime factors)
+  b=1274 np=3 s=127: not covered (three or more prime factors)
+  b=1275 np=3 s=127: not covered (three or more prime factors)
+  b=1276 np=3 s=127: not covered (three or more prime factors)
+  b=1284 np=3 s=128: not covered (three or more prime factors)
+  b=1292 np=3 s=129: not covered (three or more prime factors)
+  b=1295 np=3 s=129: not covered (three or more prime factors)
+  b=1302 np=4 s=130: not covered (three or more prime factors)
+  b=1305 np=3 s=130: not covered (three or more prime factors)
+  b=1314 np=3 s=131: not covered (three or more prime factors)
+  b=1316 np=3 s=131: not covered (three or more prime factors)
+  b=1326 np=4 s=132: not covered (three or more prime factors)
+  b=1332 np=3 s=133: not covered (three or more prime factors)
+  b=1334 np=3 s=133: not covered (three or more prime factors)
+  b=1335 np=3 s=133: not covered (three or more prime factors)
+  b=1342 np=3 s=134: not covered (three or more prime factors)
+  b=1344 np=3 s=134: not covered (three or more prime factors)
+  b=1353 np=3 s=135: not covered (three or more prime factors)
+  b=1356 np=3 s=135: not covered (three or more prime factors)
+  b=1362 np=3 s=136: not covered (three or more prime factors)
+  b=1364 np=3 s=136: not covered (three or more prime factors)
+  b=1365 np=4 s=136: not covered (three or more prime factors)
+  b=1374 np=3 s=137: not covered (three or more prime factors)
+  b=1386 np=4 s=138: not covered (three or more prime factors)
+  b=1392 np=3 s=139: not covered (three or more prime factors)
+  b=1394 np=3 s=139: not covered (three or more prime factors)
+  b=1395 np=3 s=139: not covered (three or more prime factors)
+  b=1404 np=3 s=140: not covered (three or more prime factors)
+  b=1406 np=3 s=140: not covered (three or more prime factors)
+  b=1414 np=3 s=141: not covered (three or more prime factors)
+  b=1416 np=3 s=141: not covered (three or more prime factors)
+  b=1422 np=3 s=142: not covered (three or more prime factors)
+  b=1425 np=3 s=142: not covered (three or more prime factors)
+  b=1426 np=3 s=142: not covered (three or more prime factors)
+  b=1434 np=3 s=143: not covered (three or more prime factors)
+  b=1435 np=3 s=143: not covered (three or more prime factors)
+  b=1442 np=3 s=144: not covered (three or more prime factors)
+  b=1443 np=3 s=144: not covered (three or more prime factors)
+  b=1446 np=3 s=144: not covered (three or more prime factors)
+  b=1452 np=3 s=145: not covered (three or more prime factors)
+  b=1455 np=3 s=145: not covered (three or more prime factors)
+  b=1456 np=3 s=145: not covered (three or more prime factors)
+  b=1462 np=3 s=146: not covered (three or more prime factors)
+  b=1463 np=3 s=146: not covered (three or more prime factors)
+  b=1464 np=3 s=146: not covered (three or more prime factors)
+  b=1474 np=3 s=147: not covered (three or more prime factors)
+  b=1476 np=3 s=147: not covered (three or more prime factors)
+  b=1482 np=4 s=148: not covered (three or more prime factors)
+  b=1484 np=3 s=148: not covered (three or more prime factors)
+  b=1485 np=3 s=148: not covered (three or more prime factors)
+  b=1494 np=3 s=149: not covered (three or more prime factors)
+  b=1495 np=3 s=149: not covered (three or more prime factors)
+  b=1496 np=3 s=149: not covered (three or more prime factors)
+  b=1505 np=3 s=150: not covered (three or more prime factors)
+  b=1506 np=3 s=150: not covered (three or more prime factors)
+  b=1512 np=3 s=151: not covered (three or more prime factors)
+  b=1515 np=3 s=151: not covered (three or more prime factors)
+  b=1524 np=3 s=152: not covered (three or more prime factors)
+  b=1526 np=3 s=152: not covered (three or more prime factors)
+  b=1533 np=3 s=153: not covered (three or more prime factors)
+  b=1534 np=3 s=153: not covered (three or more prime factors)
+  b=1542 np=3 s=154: not covered (three or more prime factors)
+  b=1545 np=3 s=154: not covered (three or more prime factors)
+  b=1554 np=4 s=155: not covered (three or more prime factors)
+  b=1562 np=3 s=156: not covered (three or more prime factors)
+  b=1564 np=3 s=156: not covered (three or more prime factors)
+  b=1566 np=3 s=156: not covered (three or more prime factors)
+  b=1572 np=3 s=157: not covered (three or more prime factors)
+  b=1575 np=3 s=157: not covered (three or more prime factors)
+  b=1582 np=3 s=158: not covered (three or more prime factors)
+  b=1584 np=3 s=158: not covered (three or more prime factors)
+  b=1586 np=3 s=158: not covered (three or more prime factors)
+  b=1595 np=3 s=159: not covered (three or more prime factors)
+  b=1596 np=4 s=159: not covered (three or more prime factors)
+  b=1602 np=3 s=160: not covered (three or more prime factors)
+  b=1605 np=3 s=160: not covered (three or more prime factors)
+  b=1606 np=3 s=160: not covered (three or more prime factors)
+  b=1612 np=3 s=161: not covered (three or more prime factors)
+  b=1614 np=3 s=161: not covered (three or more prime factors)
+  b=1615 np=3 s=161: not covered (three or more prime factors)
+  b=1624 np=3 s=162: not covered (three or more prime factors)
+  b=1626 np=3 s=162: not covered (three or more prime factors)
+  b=1632 np=3 s=163: not covered (three or more prime factors)
+  b=1634 np=3 s=163: not covered (three or more prime factors)
+  b=1635 np=3 s=163: not covered (three or more prime factors)
+  b=1644 np=3 s=164: not covered (three or more prime factors)
+  b=1645 np=3 s=164: not covered (three or more prime factors)
+  b=1652 np=3 s=165: not covered (three or more prime factors)
+  b=1653 np=3 s=165: not covered (three or more prime factors)
+  b=1656 np=3 s=165: not covered (three or more prime factors)
+  b=1662 np=3 s=166: not covered (three or more prime factors)
+  b=1665 np=3 s=166: not covered (three or more prime factors)
+  b=1666 np=3 s=166: not covered (three or more prime factors)
+  b=1672 np=3 s=167: not covered (three or more prime factors)
+  b=1674 np=3 s=167: not covered (three or more prime factors)
+  b=1683 np=3 s=168: not covered (three or more prime factors)
+  b=1686 np=3 s=168: not covered (three or more prime factors)
+  b=1692 np=3 s=169: not covered (three or more prime factors)
+  b=1694 np=3 s=169: not covered (three or more prime factors)
+  b=1695 np=3 s=169: not covered (three or more prime factors)
+  b=1702 np=3 s=170: not covered (three or more prime factors)
+  b=1704 np=3 s=170: not covered (three or more prime factors)
+  b=1705 np=3 s=170: not covered (three or more prime factors)
+  b=1716 np=4 s=171: not covered (three or more prime factors)
+  b=1722 np=4 s=172: not covered (three or more prime factors)
+  b=1725 np=3 s=172: not covered (three or more prime factors)
+  b=1734 np=3 s=173: not covered (three or more prime factors)
+  b=1736 np=3 s=173: not covered (three or more prime factors)
+  b=1742 np=3 s=174: not covered (three or more prime factors)
+  b=1743 np=3 s=174: not covered (three or more prime factors)
+  b=1746 np=3 s=174: not covered (three or more prime factors)
+  b=1752 np=3 s=175: not covered (three or more prime factors)
+  b=1755 np=3 s=175: not covered (three or more prime factors)
+  b=1764 np=3 s=176: not covered (three or more prime factors)
+  b=1776 np=3 s=177: not covered (three or more prime factors)
+  b=1782 np=3 s=178: not covered (three or more prime factors)
+  b=1785 np=4 s=178: not covered (three or more prime factors)
+  b=1786 np=3 s=178: not covered (three or more prime factors)
+  b=1794 np=4 s=179: not covered (three or more prime factors)
+  b=1802 np=3 s=180: not covered (three or more prime factors)
+  b=1804 np=3 s=180: not covered (three or more prime factors)
+  b=1806 np=4 s=180: not covered (three or more prime factors)
+  b=1812 np=3 s=181: not covered (three or more prime factors)
+  b=1815 np=3 s=181: not covered (three or more prime factors)
+  b=1824 np=3 s=182: not covered (three or more prime factors)
+  b=1826 np=3 s=182: not covered (three or more prime factors)
+  b=1833 np=3 s=183: not covered (three or more prime factors)
+  b=1834 np=3 s=183: not covered (three or more prime factors)
+  b=1836 np=3 s=183: not covered (three or more prime factors)
+  b=1842 np=3 s=184: not covered (three or more prime factors)
+  b=1845 np=3 s=184: not covered (three or more prime factors)
+  b=1846 np=3 s=184: not covered (three or more prime factors)
+  b=1854 np=3 s=185: not covered (three or more prime factors)
+  b=1855 np=3 s=185: not covered (three or more prime factors)
+  b=1862 np=3 s=186: not covered (three or more prime factors)
+  b=1866 np=3 s=186: not covered (three or more prime factors)
+  b=1872 np=3 s=187: not covered (three or more prime factors)
+  b=1876 np=3 s=187: not covered (three or more prime factors)
+  b=1884 np=3 s=188: not covered (three or more prime factors)
+  b=1885 np=3 s=188: not covered (three or more prime factors)
+  b=1886 np=3 s=188: not covered (three or more prime factors)
+  b=1892 np=3 s=189: not covered (three or more prime factors)
+  b=1896 np=3 s=189: not covered (three or more prime factors)
+  b=1902 np=3 s=190: not covered (three or more prime factors)
+  b=1904 np=3 s=190: not covered (three or more prime factors)
+  b=1905 np=3 s=190: not covered (three or more prime factors)
+  b=1914 np=4 s=191: not covered (three or more prime factors)
+  b=1924 np=3 s=192: not covered (three or more prime factors)
+  b=1925 np=3 s=192: not covered (three or more prime factors)
+  b=1926 np=3 s=192: not covered (three or more prime factors)
+  b=1932 np=4 s=193: not covered (three or more prime factors)
+  b=1935 np=3 s=193: not covered (three or more prime factors)
+  b=1946 np=3 s=194: not covered (three or more prime factors)
+  b=1953 np=3 s=195: not covered (three or more prime factors)
+  b=1955 np=3 s=195: not covered (three or more prime factors)
+  b=1956 np=3 s=195: not covered (three or more prime factors)
+  b=1962 np=3 s=196: not covered (three or more prime factors)
+  b=1965 np=3 s=196: not covered (three or more prime factors)
+  b=1972 np=3 s=197: not covered (three or more prime factors)
+  b=1974 np=4 s=197: not covered (three or more prime factors)
+  b=1976 np=3 s=197: not covered (three or more prime factors)
+  b=1986 np=3 s=198: not covered (three or more prime factors)
+  b=1992 np=3 s=199: not covered (three or more prime factors)
+  b=1995 np=4 s=199: not covered (three or more prime factors)
+  b=2002 np=4 s=200: not covered (three or more prime factors)
+  b=2004 np=3 s=200: not covered (three or more prime factors)
+  b=2006 np=3 s=200: not covered (three or more prime factors)
+  b=2013 np=3 s=201: not covered (three or more prime factors)
+  b=2014 np=3 s=201: not covered (three or more prime factors)
+  b=2015 np=3 s=201: not covered (three or more prime factors)
+  b=2016 np=3 s=201: not covered (three or more prime factors)
+  b=2022 np=3 s=202: not covered (three or more prime factors)
+  b=2024 np=3 s=202: not covered (three or more prime factors)
+  b=2034 np=3 s=203: not covered (three or more prime factors)
+  b=2035 np=3 s=203: not covered (three or more prime factors)
+  b=2044 np=3 s=204: not covered (three or more prime factors)
+  b=2046 np=4 s=204: not covered (three or more prime factors)
+  b=2052 np=3 s=205: not covered (three or more prime factors)
+  b=2054 np=3 s=205: not covered (three or more prime factors)
+  b=2055 np=3 s=205: not covered (three or more prime factors)
+  b=2064 np=3 s=206: not covered (three or more prime factors)
+  b=2065 np=3 s=206: not covered (three or more prime factors)
+  b=2072 np=3 s=207: not covered (three or more prime factors)
+  b=2074 np=3 s=207: not covered (three or more prime factors)
+  b=2076 np=3 s=207: not covered (three or more prime factors)
+  b=2082 np=3 s=208: not covered (three or more prime factors)
+  b=2085 np=3 s=208: not covered (three or more prime factors)
+  b=2086 np=3 s=208: not covered (three or more prime factors)
+  b=2093 np=3 s=209: not covered (three or more prime factors)
+  b=2094 np=3 s=209: not covered (three or more prime factors)
+  b=2106 np=3 s=210: not covered (three or more prime factors)
+  b=2112 np=3 s=211: not covered (three or more prime factors)
+  b=2114 np=3 s=211: not covered (three or more prime factors)
+  b=2115 np=3 s=211: not covered (three or more prime factors)
+  b=2124 np=3 s=212: not covered (three or more prime factors)
+  b=2132 np=3 s=213: not covered (three or more prime factors)
+  b=2134 np=3 s=213: not covered (three or more prime factors)
+  b=2135 np=3 s=213: not covered (three or more prime factors)
+  b=2136 np=3 s=213: not covered (three or more prime factors)
+  b=2142 np=4 s=214: not covered (three or more prime factors)
+  b=2145 np=4 s=214: not covered (three or more prime factors)
+  b=2146 np=3 s=214: not covered (three or more prime factors)
+  b=2154 np=3 s=215: not covered (three or more prime factors)
+  b=2156 np=3 s=215: not covered (three or more prime factors)
+  b=2162 np=3 s=216: not covered (three or more prime factors)
+  b=2163 np=3 s=216: not covered (three or more prime factors)
+  b=2166 np=3 s=216: not covered (three or more prime factors)
+  b=2172 np=3 s=217: not covered (three or more prime factors)
+  b=2175 np=3 s=217: not covered (three or more prime factors)
+  b=2184 np=4 s=218: not covered (three or more prime factors)
+  b=2185 np=3 s=218: not covered (three or more prime factors)
+  b=2193 np=3 s=219: not covered (three or more prime factors)
+  b=2196 np=3 s=219: not covered (three or more prime factors)
+  b=2202 np=3 s=220: not covered (three or more prime factors)
+  b=2204 np=3 s=220: not covered (three or more prime factors)
+  b=2205 np=3 s=220: not covered (three or more prime factors)
+  b=2212 np=3 s=221: not covered (three or more prime factors)
+  b=2214 np=3 s=221: not covered (three or more prime factors)
+  b=2222 np=3 s=222: not covered (three or more prime factors)
+  b=2223 np=3 s=222: not covered (three or more prime factors)
+  b=2226 np=4 s=222: not covered (three or more prime factors)
+  b=2232 np=3 s=223: not covered (three or more prime factors)
+  b=2233 np=3 s=223: not covered (three or more prime factors)
+  b=2235 np=3 s=223: not covered (three or more prime factors)
+  b=2236 np=3 s=223: not covered (three or more prime factors)
+  b=2242 np=3 s=224: not covered (three or more prime factors)
+  b=2244 np=4 s=224: not covered (three or more prime factors)
+  b=2254 np=3 s=225: not covered (three or more prime factors)
+  b=2255 np=3 s=225: not covered (three or more prime factors)
+  b=2256 np=3 s=225: not covered (three or more prime factors)
+  b=2262 np=4 s=226: not covered (three or more prime factors)
+  b=2265 np=3 s=226: not covered (three or more prime factors)
+  b=2266 np=3 s=226: not covered (three or more prime factors)
+  b=2274 np=3 s=227: not covered (three or more prime factors)
+  b=2275 np=3 s=227: not covered (three or more prime factors)
+  b=2282 np=3 s=228: not covered (three or more prime factors)
+  b=2286 np=3 s=228: not covered (three or more prime factors)
+  b=2292 np=3 s=229: not covered (three or more prime factors)
+  b=2294 np=3 s=229: not covered (three or more prime factors)
+  b=2295 np=3 s=229: not covered (three or more prime factors)
+  b=2296 np=3 s=229: not covered (three or more prime factors)
+  b=2314 np=3 s=231: not covered (three or more prime factors)
+  b=2316 np=3 s=231: not covered (three or more prime factors)
+  b=2322 np=3 s=232: not covered (three or more prime factors)
+  b=2324 np=3 s=232: not covered (three or more prime factors)
+  b=2325 np=3 s=232: not covered (three or more prime factors)
+  b=2332 np=3 s=233: not covered (three or more prime factors)
+  b=2334 np=3 s=233: not covered (three or more prime factors)
+  b=2343 np=3 s=234: not covered (three or more prime factors)
+  b=2345 np=3 s=234: not covered (three or more prime factors)
+  b=2346 np=4 s=234: not covered (three or more prime factors)
+  b=2352 np=3 s=235: not covered (three or more prime factors)
+  b=2354 np=3 s=235: not covered (three or more prime factors)
+  b=2355 np=3 s=235: not covered (three or more prime factors)
+  b=2356 np=3 s=235: not covered (three or more prime factors)
+  b=2364 np=3 s=236: not covered (three or more prime factors)
+  b=2365 np=3 s=236: not covered (three or more prime factors)
+  b=2366 np=3 s=236: not covered (three or more prime factors)
+  b=2373 np=3 s=237: not covered (three or more prime factors)
+  b=2376 np=3 s=237: not covered (three or more prime factors)
+  b=2382 np=3 s=238: not covered (three or more prime factors)
+  b=2385 np=3 s=238: not covered (three or more prime factors)
+  b=2392 np=3 s=239: not covered (three or more prime factors)
+  b=2394 np=4 s=239: not covered (three or more prime factors)
+  b=2405 np=3 s=240: not covered (three or more prime factors)
+  b=2406 np=3 s=240: not covered (three or more prime factors)
+  b=2412 np=3 s=241: not covered (three or more prime factors)
+  b=2414 np=3 s=241: not covered (three or more prime factors)
+  b=2415 np=4 s=241: not covered (three or more prime factors)
+  b=2422 np=3 s=242: not covered (three or more prime factors)
+  b=2424 np=3 s=242: not covered (three or more prime factors)
+  b=2436 np=4 s=243: not covered (three or more prime factors)
+  b=2442 np=4 s=244: not covered (three or more prime factors)
+  b=2444 np=3 s=244: not covered (three or more prime factors)
+  b=2445 np=3 s=244: not covered (three or more prime factors)
+  b=2454 np=3 s=245: not covered (three or more prime factors)
+  b=2464 np=3 s=246: not covered (three or more prime factors)
+  b=2465 np=3 s=246: not covered (three or more prime factors)
+  b=2466 np=3 s=246: not covered (three or more prime factors)
+  b=2472 np=3 s=247: not covered (three or more prime factors)
+  b=2475 np=3 s=247: not covered (three or more prime factors)
+  b=2482 np=3 s=248: not covered (three or more prime factors)
+  b=2484 np=3 s=248: not covered (three or more prime factors)
+  b=2485 np=3 s=248: not covered (three or more prime factors)
+  b=2486 np=3 s=248: not covered (three or more prime factors)
+  b=2492 np=3 s=249: not covered (three or more prime factors)
+  b=2494 np=3 s=249: not covered (three or more prime factors)
+  b=2496 np=3 s=249: not covered (three or more prime factors)
+  b=2502 np=3 s=250: not covered (three or more prime factors)
+  b=2505 np=3 s=250: not covered (three or more prime factors)
+  b=2506 np=3 s=250: not covered (three or more prime factors)
+  b=2514 np=3 s=251: not covered (three or more prime factors)
+  b=2516 np=3 s=251: not covered (three or more prime factors)
+  b=2522 np=3 s=252: not covered (three or more prime factors)
+  b=2526 np=3 s=252: not covered (three or more prime factors)
+  b=2532 np=3 s=253: not covered (three or more prime factors)
+  b=2534 np=3 s=253: not covered (three or more prime factors)
+  b=2535 np=3 s=253: not covered (three or more prime factors)
+  b=2542 np=3 s=254: not covered (three or more prime factors)
+  b=2544 np=3 s=254: not covered (three or more prime factors)
+  b=2546 np=3 s=254: not covered (three or more prime factors)
+  b=2552 np=3 s=255: not covered (three or more prime factors)
+  b=2553 np=3 s=255: not covered (three or more prime factors)
+  b=2555 np=3 s=255: not covered (three or more prime factors)
+  b=2556 np=3 s=255: not covered (three or more prime factors)
+  b=2562 np=4 s=256: not covered (three or more prime factors)
+  b=2565 np=3 s=256: not covered (three or more prime factors)
+  b=2574 np=4 s=257: not covered (three or more prime factors)
+  b=2576 np=3 s=257: not covered (three or more prime factors)
+  b=2583 np=3 s=258: not covered (three or more prime factors)
+  b=2584 np=3 s=258: not covered (three or more prime factors)
+  b=2585 np=3 s=258: not covered (three or more prime factors)
+  b=2586 np=3 s=258: not covered (three or more prime factors)
+  b=2595 np=3 s=259: not covered (three or more prime factors)
+  b=2596 np=3 s=259: not covered (three or more prime factors)
+  b=2604 np=4 s=260: not covered (three or more prime factors)
+  b=2613 np=3 s=261: not covered (three or more prime factors)
+  b=2616 np=3 s=261: not covered (three or more prime factors)
+  b=2622 np=4 s=262: not covered (three or more prime factors)
+  b=2625 np=3 s=262: not covered (three or more prime factors)
+  b=2626 np=3 s=262: not covered (three or more prime factors)
+  b=2632 np=3 s=263: not covered (three or more prime factors)
+  b=2634 np=3 s=263: not covered (three or more prime factors)
+  b=2635 np=3 s=263: not covered (three or more prime factors)
+  b=2646 np=3 s=264: not covered (three or more prime factors)
+  b=2652 np=4 s=265: not covered (three or more prime factors)
+  b=2655 np=3 s=265: not covered (three or more prime factors)
+  b=2664 np=3 s=266: not covered (three or more prime factors)
+  b=2665 np=3 s=266: not covered (three or more prime factors)
+  b=2666 np=3 s=266: not covered (three or more prime factors)
+  b=2674 np=3 s=267: not covered (three or more prime factors)
+  b=2676 np=3 s=267: not covered (three or more prime factors)
+  b=2682 np=3 s=268: not covered (three or more prime factors)
+  b=2684 np=3 s=268: not covered (three or more prime factors)
+  b=2685 np=3 s=268: not covered (three or more prime factors)
+  b=2686 np=3 s=268: not covered (three or more prime factors)
+  b=2694 np=3 s=269: not covered (three or more prime factors)
+  b=2695 np=3 s=269: not covered (three or more prime factors)
+  b=2702 np=3 s=270: not covered (three or more prime factors)
+  b=2703 np=3 s=270: not covered (three or more prime factors)
+  b=2706 np=4 s=270: not covered (three or more prime factors)
+  b=2712 np=3 s=271: not covered (three or more prime factors)
+  b=2714 np=3 s=271: not covered (three or more prime factors)
+  b=2715 np=3 s=271: not covered (three or more prime factors)
+  b=2716 np=3 s=271: not covered (three or more prime factors)
+  b=2724 np=3 s=272: not covered (three or more prime factors)
+  b=2726 np=3 s=272: not covered (three or more prime factors)
+  b=2736 np=3 s=273: not covered (three or more prime factors)
+  b=2742 np=3 s=274: not covered (three or more prime factors)
+  b=2745 np=3 s=274: not covered (three or more prime factors)
+  b=2754 np=3 s=275: not covered (three or more prime factors)
+  b=2755 np=3 s=275: not covered (three or more prime factors)
+  b=2756 np=3 s=275: not covered (three or more prime factors)
+  b=2765 np=3 s=276: not covered (three or more prime factors)
+  b=2766 np=3 s=276: not covered (three or more prime factors)
+  b=2772 np=4 s=277: not covered (three or more prime factors)
+  b=2774 np=3 s=277: not covered (three or more prime factors)
+  b=2775 np=3 s=277: not covered (three or more prime factors)
+  b=2782 np=3 s=278: not covered (three or more prime factors)
+  b=2784 np=3 s=278: not covered (three or more prime factors)
+  b=2786 np=3 s=278: not covered (three or more prime factors)
+  b=2793 np=3 s=279: not covered (three or more prime factors)
+  b=2794 np=3 s=279: not covered (three or more prime factors)
+  b=2795 np=3 s=279: not covered (three or more prime factors)
+  b=2796 np=3 s=279: not covered (three or more prime factors)
+  b=2802 np=3 s=280: not covered (three or more prime factors)
+  b=2805 np=4 s=280: not covered (three or more prime factors)
+  b=2806 np=3 s=280: not covered (three or more prime factors)
+  b=2812 np=3 s=281: not covered (three or more prime factors)
+  b=2814 np=4 s=281: not covered (three or more prime factors)
+  b=2822 np=3 s=282: not covered (three or more prime factors)
+  b=2826 np=3 s=282: not covered (three or more prime factors)
+  b=2832 np=3 s=283: not covered (three or more prime factors)
+  b=2834 np=3 s=283: not covered (three or more prime factors)
+  b=2835 np=3 s=283: not covered (three or more prime factors)
+  b=2842 np=3 s=284: not covered (three or more prime factors)
+  b=2844 np=3 s=284: not covered (three or more prime factors)
+  b=2852 np=3 s=285: not covered (three or more prime factors)
+  b=2856 np=4 s=285: not covered (three or more prime factors)
+  b=2862 np=3 s=286: not covered (three or more prime factors)
+  b=2865 np=3 s=286: not covered (three or more prime factors)
+  b=2874 np=3 s=287: not covered (three or more prime factors)
+  b=2882 np=3 s=288: not covered (three or more prime factors)
+  b=2884 np=3 s=288: not covered (three or more prime factors)
+  b=2886 np=4 s=288: not covered (three or more prime factors)
+  b=2892 np=3 s=289: not covered (three or more prime factors)
+  b=2895 np=3 s=289: not covered (three or more prime factors)
+  b=2904 np=3 s=290: not covered (three or more prime factors)
+  b=2905 np=3 s=290: not covered (three or more prime factors)
+  b=2912 np=3 s=291: not covered (three or more prime factors)
+  b=2914 np=3 s=291: not covered (three or more prime factors)
+  b=2915 np=3 s=291: not covered (three or more prime factors)
+  b=2922 np=3 s=292: not covered (three or more prime factors)
+  b=2924 np=3 s=292: not covered (three or more prime factors)
+  b=2925 np=3 s=292: not covered (three or more prime factors)
+  b=2926 np=4 s=292: not covered (three or more prime factors)
+  b=2934 np=3 s=293: not covered (three or more prime factors)
+  b=2945 np=3 s=294: not covered (three or more prime factors)
+  b=2946 np=3 s=294: not covered (three or more prime factors)
+  b=2952 np=3 s=295: not covered (three or more prime factors)
+  b=2954 np=3 s=295: not covered (three or more prime factors)
+  b=2955 np=3 s=295: not covered (three or more prime factors)
+  b=2964 np=4 s=296: not covered (three or more prime factors)
+  b=2975 np=3 s=297: not covered (three or more prime factors)
+  b=2976 np=3 s=297: not covered (three or more prime factors)
+  b=2982 np=4 s=298: not covered (three or more prime factors)
+  b=2985 np=3 s=298: not covered (three or more prime factors)
+  b=2992 np=3 s=299: not covered (three or more prime factors)
+  b=2994 np=3 s=299: not covered (three or more prime factors)
+  b=2996 np=3 s=299: not covered (three or more prime factors)
+pinned composite e=1 bases b<=3000: 1382; with <= 2 prime factors 756 (proved 700, exact 705); with >= 3: 626

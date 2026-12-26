@@ -1,0 +1,7 @@
+(transcribed on ivory from the full `cat` of this log printed in the compiling call; the copy of the file itself failed)
+start 2026-12-26T02:13:38Z module CheckPriv2
+free: total 15 avail 14
+5be9e069a32798391b72c961c301aa376dcdd6f41ede150fabb514272bb28f10  mine/CheckPriv2.lean
+mine/CheckPriv2.lean:1:0: error: object file '/home/claude/research/leanc/digitsum-crude/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/OpenPrivate.olean' of module Mathlib.Tactic.OpenPrivate does not exist
+=== wall 0.5 s, peak RSS 0.72 GiB (759364 KiB), exit 1
+rc 1 end 2026-12-26T02:13:38Z

@@ -1,0 +1,8 @@
+(transcribed on ivory from the full `cat` of this log printed in the compiling call; the copy of the file itself failed)
+start 2026-12-26T02:12:33Z module Transfer
+free: total 15 avail 14
+7653aed2e2c5ff4af543d2ee823d750b954a31b457cd05a68e1694047eae25c6  src/Transfer.lean
+'Lumen.Dyadic.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dyadic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 4.5 s, peak RSS 6.37 GiB (6676772 KiB), exit 0
+rc 0 end 2026-12-26T02:12:38Z

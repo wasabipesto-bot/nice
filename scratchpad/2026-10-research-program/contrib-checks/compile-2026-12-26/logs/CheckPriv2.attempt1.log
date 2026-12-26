@@ -1,0 +1,14 @@
+(transcribed on ivory from the full `cat` of this log printed in the compiling call; the copy of the file itself failed)
+start 2026-12-26T02:13:29Z module CheckPriv2
+free: total 15 avail 14
+3ed516c7fda6a7d11547d0d4298b578752d9628a132dd2626942a25cc2f45a23  mine/CheckPriv2.lean
+mine/CheckPriv2.lean:5:4: error: unexpected token 'private'; expected 'scoped' or identifier
+mine/CheckPriv2.lean:5:12: error: unexpected identifier; expected 'lemma'
+mine/CheckPriv2.lean:6:14: error(lean.unknownIdentifier): Unknown constant `apart`
+mine/CheckPriv2.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `apart`
+mine/CheckPriv2.lean:10:4: error: unexpected token 'private'; expected 'scoped' or identifier
+mine/CheckPriv2.lean:10:12: error: unexpected identifier; expected 'lemma'
+mine/CheckPriv2.lean:11:14: error(lean.unknownIdentifier): Unknown constant `apart`
+mine/CheckPriv2.lean:12:8: error(lean.unknownIdentifier): Unknown identifier `apart`
+=== wall 1.6 s, peak RSS 2.04 GiB (2139064 KiB), exit 1
+rc 1 end 2026-12-26T02:13:31Z

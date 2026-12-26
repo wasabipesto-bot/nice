@@ -1,0 +1,10 @@
+(transcribed on ivory from the full `cat` of this log printed in the compiling call; the copy of the file itself failed)
+start 2026-12-26T02:13:21Z module CheckPriv
+free: total 15 avail 14
+07bf0f499f3fcd953044f64e9c10a0153f4693a51181766454d46480ed145e9c  mine/CheckPriv.lean
+mine/CheckPriv.lean:4:14: error(lean.unknownIdentifier): Unknown constant `_private.Permanent`
+mine/CheckPriv.lean:4:32: error: unexpected token '.'; expected command
+mine/CheckPriv.lean:5:14: error(lean.unknownIdentifier): Unknown constant `_private.Mixed`
+mine/CheckPriv.lean:5:28: error: unexpected token '.'; expected command
+=== wall 1.6 s, peak RSS 2.04 GiB (2134692 KiB), exit 1
+rc 1 end 2026-12-26T02:13:22Z

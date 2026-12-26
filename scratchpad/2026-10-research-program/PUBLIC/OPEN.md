@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 00:20 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 02:14 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,8 +27,9 @@ Updated 2026-12-26 00:20 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** No claim is open. Under check: nothing. Pull requests 46 to 158 are checked and recorded;
-  every claim up to issue 156 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+- **(e) Claims and checks.** No claim is open. Under check since 2026-12-26, each by two referees, nothing of them recorded:
+  pull requests 160 (for P13), 162 (for P2) and 164 (for P1); their claims (issues 159, 161, 163) were delivered and are
+  closed. Pull requests 46 to 158 are checked and recorded; every claim up to issue 156 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -171,11 +172,40 @@ Updated 2026-12-26 00:20 UTC. To work on an item of section 2 or 3, first open a
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
+### High-value targets (2026-12-26; a judgement, highest first)
+
+The targets that would change the record most, each with the item below that carries the definitions and the state. A claim
+names the item (for example `claim: P16`).
+
+1. **Conjecture 4, the only one of the twelve still open: a statement about actual lists** (2(g), 4). Either of its two open
+   statements decides the direction: WQ (a per-suffix window query at cost |A|^(1−δ₀) + output) or (Q) (infinitely many bases
+   with valid lists of at least 2^(b^c) entries each, every pair passing). Results about methods in a model do not count.
+2. **The size bound for rectangles at e = 1 where our route stops** (P16 and P17; 2(g), 4). It stands with constant 1000 at
+   prime bases for long blocks (C4.19). Wanted: bases with three or more distinct prime factors (P16); the short blocks and
+   the nine pinned prime bases below the threshold (P17). Composite bases with at most two prime factors are under check
+   here; nothing of that is recorded.
+3. **A nice number in every large base of a second family** (P13). Existence is settled only for b = 2^k. Nearest: the odd
+   admissible prime powers (the lemmas M1 to M5 and an odd replacement for the argument D10); then b = 2q.
+4. **The middle digits** (P13: H1 and its open parts, (O1) first). H1 carries our conditional existence theorem for odd prime
+   powers (EX.3) and the sharp constant of P15; exact single-label resolution on the middle digits is the obstruction behind
+   conjecture 4 and every listing question (2(g)).
+5. **Conjecture 12 in Lean, complete** (2(x)): the 11 remaining hypotheses of `F12S/conj12s/`. Each one proved is recorded on
+   its own.
+6. **Explicit thresholds** where the record has none or an astronomical one: conjecture 1 (at least 2^120000) and conjecture 3
+   on the family 2^k; the tail law for the primes 613 < b < 3·10²³ (P2); the digit-sum theorems (2(f)).
+7. **A measured saving at base 64** (2(g), 4): a listing method that does the base-64 join in fewer pair tests than the
+   plain join, by measurement. The asymptotic methods on record save nothing at any computable base (C4.2).
+
+Under check since 2026-12-26 02:10 UTC, not recorded and not to be built on yet: the tail law at b = 2q through the last
+level (pull request 160, for P13), the tail law at every large base (162, for P2) and the early levels of Conjecture T at
+every large base (164, for P1).
+
 ### Problems posed to the contributor (2026-12-21)
 
 Posed on 2026-12-21 from the research agenda (`AGENDA/AGENDA-2026-12-21.md` §3; order = priority), P8 and P9 the same day
 from `C6B/`, P10 to P12 on 2026-12-22 from round 2 of the agenda (`AGENDA/ROUND2-2026-12-22.md`), P13 and P14 on 2026-12-23 from the
-readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX/`. Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P15.
+readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX/`, P16 and P17 on 2026-12-26 from the
+conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 2(x)–(x5) are checked after those on P1–P15.
 
 - **(P1) The tree bound: done for primes (in Lean) and prime powers (in writing); every base with an explicit constant (in
   writing); the exact product for every 2q, q ≥ 5 prime (in writing).** TB.1 (ours, in writing) and TB.2 (contributed, pull request 158): for prime b the bound T_k(b) ≤
@@ -402,6 +432,22 @@ readings of the outside proof of conjecture 3 (`Z3/`), P15 the same day from `EX
   open" (written before the outside proof). *What remains:* for the sharper constant, H1 (P13). A Lean formalisation of the pattern argument (Theorem J^R and the §8 chain of
   `EX/P16-EXT.md`) would raise its standing beyond the two referees' readings; it would not change the dependence on H1.
   Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.
+- **(P16) The size bound at e = 1 at bases with three or more distinct prime factors** (conjecture 4, 2(g)). Definitions:
+  `W3/C4-Q.md` §1 (the pinned n = xB + y, B = b^s, the window, L = ⌊(b + 3)/5⌋, s = ⌊L/2⌋, e = L − 2s), `W3/C4-M8.md` (the
+  statement (MF)) and `W3/C4-M16.md` (the (W\*) rectangles X × Y of valid prefixes and columns; Theorem M′). At a prime base p
+  with s above an explicit threshold, every (W\*) rectangle with at least two columns has |X||Y| ≤ 1000·p^(s+1/3) (C4.19).
+  *Wanted:* the same bound, with a constant that may depend on the number of prime factors and for s ≥ s₀(b), at the bases
+  with three or more distinct prime factors (b = 30 is the first), or a family of rectangles that violates it. The proof at
+  a prime base passes from "many prefixes share two columns" to "all columns lie in one class modulo a large power of p".
+  With three prime factors the pairwise differences of a column set can each share a large factor with a power of b without
+  any common modulus (colour the six pairs of four points by the three perfect matchings), so the point is a structure
+  statement for such column sets, or a bound that needs none. Exact data at (b, s) = (30, 1), (30, 2) and (42, 1) are within reach.
+- **(P17) The size bound at e = 1 at prime bases below the threshold** (conjecture 4, 2(g)). Theorem M′ (C4.19) needs
+  p^s ≥ 53.27^14·p^(19/3). At the pinned parameters that leaves the prime bases 23, 43, 53, 73, 83, 103 and 113, and 163 and 173,
+  which a scan of the exact conditions covers and the proved threshold does not. *Wanted:* |X||Y| ≤ K·p^(s+1/3) with an absolute
+  K (1000 or any other) for every (W\*) rectangle with at least two columns at those pinned parameters: by a proof with a
+  lower threshold, or at p = 23 (s = 2) by exhaustive computation; more generally the least block length s₀(p) at which the
+  bound holds, and the least K (at composite bases any constant is at least 0.46027, C4.13).
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head

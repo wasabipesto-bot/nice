@@ -1,0 +1,85 @@
+== bc
+gamma*6 = 3.808060412490446846043265529611
+gamma*10 = 3.493882689906728854483302166839
+gamma*30 = 5.511076801441352519708143187427
+C''(4) = 45.933656505878127185078849762308
+C''(6) = 41.340290855290314466570964786077
+c''sup (b div by 6) 3(6.17 g6)^2 = 1656.1483716827080564338652260093\
+33
+c''6 = 1150.103035890769483634628629173128
+c''10 = 376.419388732286247072088819458843
+c''4 = 124.808517770203257866242433857057
+c''9 = 224.513689265396674053636743948832
+c''25 = 73.481508211006492498439402426240
+c'' at b=5 (least?) = 51.028825146532286457249585018220
+(4*21^2*64/3)^(1/4) = 13.928018180908375626281988525161
+(12*1657)^(1/3) = 27.091595638270473989442043286324
+U1 2*45.94+6.169 = 98.049
+U2 e3 3.205e9 c^3/1e15 = 14581.276959565000000000000000000000
+   B >= (x/104.2)^2 b^(5/3): 19581.938411251536304849785496664017
+U2 e4 9.885e6 c^2/1e9 = 27140.740365000000000000000000000000
+   B >= (x/104.2)^2 b^3: 67843.452864558074611517788396004675
+U2 e6 1111.6 c/1000 = 1841.921200000000000000000000000000
+   B >= (x/104.2)^2 b^(4/3): 312.468796811226012282595481154279
+U2 e5 (7.074e17 c^6/1e21)^(1/5) = 1710.487958559652073572280597868278
+   B >= (x/104.2)^10 b^(19/3): 1420767527072.07976097237552010216711\
+7889306
+U3 cap2 (104.2*52.55/1000)^10 = 24232844.376611002834318952639726703\
+579
+U3 cap3 (104.2*369/1000)^2 = 1478.387120040000000000000000000000
+U3 cap4 (104.2*214.7/1000)^6 = 125371430.259079425805476934249480192\
+576
+U3 cap5 104.2*354.6/1000 = 36.949320000000000000000000000000
+   36.95^14 = 8843052395375852252855.0909167185652131597900390625
+   14 ln 36.95 = 50.533919063518950930947094185118
+U3 cap6 (104.2*14.67/1000)^2 = 2.336660760996000000000000000000
+U3 cap7 (104.2*1111.6/1000)^2 = 13416.292376838400000000000000000000
+U4 (4c^2/3)^(1/4) = 43.741728270547561705693656108928
+U4 (104.2*393/1000)^2 = 1676.951640360000000000000000000000
+U4 (43.75*393/1000)^4 = 87394.163720704650878906250000000000
+U4 (43.75*14.67/1000)^4 = .169680792853917251586914062500
+K^3 vs 10376*1657 = 17193032
+top: 3.085*3.8082*sqrt(3) = 20.348647306409018400916617271564
+top at 1e8: 40.72 b^(1/6) + 104.4 b^(-1/3) + 27.1 = 904.610728762622\
+380160936010534880
+top = 1000 at b =186021269.712879732076056573198979140734
+pinned at 168: 16.2 - 19/3 - 50.535/ln 168 = .0041851575977157525479\
+41643486
+pinned at 167: 16.1 - 19/3 - 50.535/ln 167 = -.107319479505908237683\
+482503510
+== thr
+14 ln 36.95 = 50.533919 ; 36.95^14 = 8.843052e+21
+b=   4 : 42..>=3605 ; intervals 1 ; s0 proved 43 ; first 42 ; s>=s0 covered yes
+b=   6 : 33..>=2789 ; intervals 1 ; s0 proved 35 ; first 33 ; s>=s0 covered yes
+b=   8 : 29..>=2403 ; intervals 1 ; s0 proved 31 ; first 29 ; s>=s0 covered yes
+b=   9 : 26..>=2274 ; intervals 1 ; s0 proved 30 ; first 26 ; s>=s0 covered yes
+b=  10 : 27..>=2170 ; intervals 1 ; s0 proved 29 ; first 27 ; s>=s0 covered yes
+b=  12 : 25..>=2011 ; intervals 1 ; s0 proved 27 ; first 25 ; s>=s0 covered yes
+b=  15 : 22..>=1845 ; intervals 1 ; s0 proved 25 ; first 22 ; s>=s0 covered yes
+b=  21 : 20..>=1641 ; intervals 1 ; s0 proved 23 ; first 20 ; s>=s0 covered yes
+b=  25 : 19..>=1552 ; intervals 1 ; s0 proved 23 ; first 19 ; s>=s0 covered yes
+b=  36 : 19..>=1394 ; intervals 1 ; s0 proved 21 ; first 19 ; s>=s0 covered yes
+b=  49 : 17..>=1283 ; intervals 1 ; s0 proved 20 ; first 17 ; s>=s0 covered yes
+b= 100 : 17..>=1084 ; intervals 1 ; s0 proved 18 ; first 17 ; s>=s0 covered yes
+b= 121 : 15..>=1041 ; intervals 1 ; s0 proved 17 ; first 15 ; s>=s0 covered yes
+pinned composite e=1 s>=2, w<=2, not proved: 22 24 25 26 32 33 34 35 36 44 45 46 52 54 55 56 62 63 64 65 72 74 75 76 82 85 86 92 93 94 95 96 104 106 112 115 116 122 123 124 125 133 134 135 136 142 143 144 145 146 152 153(scan) 155(scan) 162(scan) 164(scan) 166(scan)
+composite pinned 1382 ; w<=2 756 ; w>=3 626 ; proved 700 (from 172) ; scan 705
+pinned e=1, 168<=b<=2e6 (any omega): 999915 bases, failures 0, least margin 0.8493 at 172
+== ex30
+class size 2, prefixes: 14144 3553
+class size 2, prefixes: 23144 12553
+ex30: classes with >=2 prefixes: 2 ; largest 2
+ycore (6,2) B=36 N=180 prefix pairs 16110 ; Y with |Y|>=2: 4987 (largest |Y| 9, skipped >3000: 0)
+   uncapped core Gmin==Gall fails 0 ; capped core fails 0 ; Ys whose least valuation exceeds a cap 233 ; column pairs 14709, of which a cap binds 724
+ycore (6,3) B=216 N=1080 prefix pairs 582660 ; Y with |Y|>=2: 189215 (largest |Y| 18, skipped >3000: 0)
+   uncapped core Gmin==Gall fails 0 ; capped core fails 0 ; Ys whose least valuation exceeds a cap 3415 ; column pairs 893545, of which a cap binds 52078
+ycore (10,2) B=100 N=900 prefix pairs 404550 ; Y with |Y|>=2: 119545 (largest |Y| 11, skipped >3000: 0)
+   uncapped core Gmin==Gall fails 0 ; capped core fails 0 ; Ys whose least valuation exceeds a cap 4099 ; column pairs 257989, of which a cap binds 13738
+ycore (12,2) B=144 N=1584 prefix pairs 1253736 ; Y with |Y|>=2: 389463 (largest |Y| 18, skipped >3000: 0)
+   uncapped core Gmin==Gall fails 0 ; capped core fails 0 ; Ys whose least valuation exceeds a cap 7487 ; column pairs 1313892, of which a cap binds 44314
+ycore (4,4) B=256 N=768 prefix pairs 294528 ; Y with |Y|>=2: 121409 (largest |Y| 10, skipped >3000: 0)
+   uncapped core Gmin==Gall fails 0 ; capped core fails 0 ; Ys whose least valuation exceeds a cap 0 ; column pairs 317461, of which a cap binds 0
+ycore (14,2) B=196 N=2548 prefix pairs 3244878 ; Y with |Y|>=2: 1133054 (largest |Y| 12, skipped >3000: 0)
+   uncapped core Gmin==Gall fails 0 ; capped core fails 0 ; Ys whose least valuation exceeds a cap 41522 ; column pairs 2572694, of which a cap binds 145383
+ycore (15,2) B=225 N=3150 prefix pairs 4959675 ; Y with |Y|>=2: 1403040 (largest |Y| 15, skipped >3000: 0)
+   uncapped core Gmin==Gall fails 0 ; capped core fails 0 ; Ys whose least valuation exceeds a cap 30975 ; column pairs 3787323, of which a cap binds 120563

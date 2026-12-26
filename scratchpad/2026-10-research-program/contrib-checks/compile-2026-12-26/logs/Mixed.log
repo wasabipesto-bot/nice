@@ -1,0 +1,8 @@
+(transcribed on ivory from the full `cat` of this log printed in the compiling call; the copy of the file itself failed)
+start 2026-12-26T02:12:46Z module Mixed
+free: total 15 avail 14
+494cadc7599d8c43af80e2e83faa25dc8be5b9663d2b0a476ea9324ecca5eb1d  src/Mixed.lean
+'Lumen.Mixed.frequencies' depends on axioms: [propext, Quot.sound]
+'Lumen.Mixed.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 3.0 s, peak RSS 1.78 GiB (1864788 KiB), exit 0
+rc 0 end 2026-12-26T02:12:49Z
