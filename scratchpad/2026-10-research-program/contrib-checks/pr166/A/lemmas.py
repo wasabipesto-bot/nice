@@ -157,6 +157,8 @@ def t4(sets):
                     for x in X:
                         K[x % Q].add((x // Q) % D)
                     assert max(len(v) for v in K.values()) <= 2, (b, s, y, z, X)
+                    if max(len(v) for v in K.values()) == 2:
+                        MUT[0] += 1          # mutant "one class mod D" fails here
                     # count per residue class mod Q <= 2(1 + (b-1)B/(QD)) (the text's 3(...) is weaker)
                     per = Counter(x % Q for x in X)
                     Lk = -(-((b - 1) * B) // Q)
@@ -167,7 +169,10 @@ def t4(sets):
                         mod = b * T**3
                         assert len({pow(T * x + U, 3, mod) for x in X}) == 1
                         assert len({pow(T * x + V, 3, mod) for x in X}) == 1
-    print("T4 real two-column classes: sets", sets, "pairs", pairs, "classes with repeats", classes, "failures 0")
+    print("T4 real two-column classes: sets", sets, "pairs", pairs, "classes with repeats", classes, "failures 0;",
+          "mutant (<= 1 class of k mod D) fails in", MUT[0], "classes")
+
+MUT = [0]
 
 # ---------- T5: sum_{h<=j} sqrt(g_h gcd(h,q)) <= j*Gamma, q | bB, g_h = gcd(2, q/gcd(h,q))
 def t5():

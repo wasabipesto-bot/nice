@@ -1,0 +1,7 @@
+lemmaD b=57 P=3 Q=19 s=6 e=0 gamma=5: digit-formula failures 0 of 36000; P=3 lag failures 0; residues y mod P with digit0(y^2) != digit0(y^3): [2]
+lemmaD b=141 P=3 Q=47 s=14 e=0 gamma=11: digit-formula failures 0 of 84000; P=3 lag failures 0; residues y mod P with digit0(y^2) != digit0(y^3): [2]
+lemmaD b=201 P=3 Q=67 s=20 e=0 gamma=15: digit-formula failures 0 of 120000; P=3 lag failures 0; residues y mod P with digit0(y^2) != digit0(y^3): [2]
+lemmaD b=70 P=7 Q=10 s=7 e=0 gamma=6: digit-formula failures 0 of 42000; P=3 lag failures 0; residues y mod P with digit0(y^2) != digit0(y^3): [2, 3, 4, 5, 6]
+lemmaX b=57 s=6: j in [1,4] (4 values); D-square == digits(27^s j^2) failures 0 of 2266 (with len = s); 734 samples with len(N) < s
+lemmaX b=141 s=14: j in [752,52961] (52210 values); D-square == digits(27^s j^2) failures 0 of 2535 (with len = s); 465 samples with len(N) < s
+lemmaX b=201 s=20: j in [2600920,261392388] (258791469 values); D-square == digits(27^s j^2) failures 0 of 2609 (with len = s); 391 samples with len(N) < s

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 05:45 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 06:12 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -190,9 +190,13 @@ Updated 2026-12-26 05:45 UTC. To work on an item of section 2 or 3, first open a
 The targets that would change the record most, each with the item below that carries the definitions and the state. A claim
 names the item (for example `claim: P16`).
 
-1. **Conjecture 4, the only one of the twelve still open: a statement about actual lists** (2(g), 4). Either of its two open
-   statements decides the direction: WQ (a per-suffix window query at cost |A|^(1−δ₀) + output) or (Q) (infinitely many bases
-   with valid lists of at least 2^(b^c) entries each, every pair passing). Results about methods in a model do not count.
+1. **Conjecture 4, the only one of the twelve still open: a statement about actual lists** (2(g), 4). On the proving side: WQ (a
+   per-suffix window query at cost |A|^(1−δ₀) + output), which would give the pinned bound on every input with M ≥ b²·4^b. On
+   the refuting side nothing is known without a hardness assumption: the pinned bound pays for the output, so (Q) (infinitely
+   many bases with valid lists of at least 2^(b^c) entries each, every pair passing) contradicts nothing by itself; it is only
+   necessary for a pointwise reduction from Orthogonal Vectors, which would need a sampler as well (Proposition E of C4.5).
+   [Corrected 2026-12-26: this line said earlier today that either statement decides the direction; that was wrong for (Q).]
+   Results about methods in a model do not count.
 2. **The size bound for rectangles at e = 1 where our route stops** (P16 and P17; 2(g), 4). It stands with constant 1000 at
    prime bases for long blocks (C4.19). Wanted: bases with three or more distinct prime factors (P16); the short blocks and
    the nine pinned prime bases below the threshold (P17). It also stands, for long
