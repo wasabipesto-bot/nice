@@ -5,6 +5,40 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z12.10 At b = 2ℓ the Lean existence proof (Z12.2, Z12.7, Z12.8) stops at a second place besides the sparse bridge (Z12.9): in the low-to-high transfer two of its lemmas are false (one explicit wave), and the conclusion of that step is open; the seven other statements that Z12.9 found false at b = 2ℓ are replaced by statements about the prime ℓ alone that serve their consumers (ours; an assessment with proofs on paper and readings of the Lean text; refereed once and repaired; NOTHING about the existence of nice numbers at b = 2ℓ is proved or excluded; no Lean, nothing compiled) (2026-12-26; author 22:05–22:13 UTC, repairs 22:32 UTC; referee 22:18–22:26 UTC; `Z12/N7-CONSUMERS.md`, files `Z12/n7/`; referee `Z12/N7-REFEREE.md`, files `Z12/n7-ref/`)
+
+- **Limits first.** Nothing about existence at b = 2ℓ. Every "survives" is a replaced step proved on paper [P] plus the consumer
+  read as text [L]: a restated consumer is not a compiled consumer. R16 only for ℓ > 2^(701/29) (about 1.9·10^7); R22 only as
+  the Lean step (the outside paper's text beyond its line 1380 was read by nobody). Read by nobody (the referee's list): the
+  paper's §15 beyond l. 1380; `Window.retained` and `Blocks.dyadic_average`'s use of `Dyadic`; `SceneAG.lower/.upper/.cross`;
+  whether TL.6 covers `normalized ν`; the bodies of `cell_*`, `moment`, `combine`; how the caller of `ScaleAC.box` would choose
+  W at b = 2ℓ. Closure membership is read from an earlier audit's tables. The exact data are tiny sizes (b = 6, 10, 14; k ≤ 2),
+  one test family, not the signed tests of the step itself. One author, one referee.
+- **The low transfer (row R14).** (i) Proposition N7.0 (proved by the author, proved and computed again by the referee): the
+  modes p = (ℓ^(k+1)w₁, ℓ^(k+1)w), w odd, are not killed and at w₁ = 0 have N_p/B = 2^(−⌈(k+1)/2⌉), so one saving X valid for every
+  non-killed mode has X ≤ 2^(⌈(k+1)/2⌉+1), while the step needs 111·20^(4d)·b⁶ ≤ X = b^u (k + 1 = 16u, d ≥ 96u). (ii) The referee's
+  single wave (re-checked by the author against the sources): at b = 2ℓ the lemmas `low_pair_bound` and `low_grid_mixing`, in
+  the form the proof uses (one saving; arbitrary bounded weights; arbitrary fibre-centred test), are FALSE once
+  X > 111·2^(k+2), which covers the whole range the step needs. (iii) The conclusion of the step, the port's `Low.block_step`
+  with b = 2ℓ in place of b = p^A (b = 2ℓ, ℓ an odd prime, s ≥ 8192, 2^s ≤ b; every ν : Fin b → ℕ with D ν ≤ 4 and room
+  b + 4(r + k + 1) ≤ 2·size ν; 12 ≤ u, 80u ≤ r, r + 16u ≤ 192u, k + 1 = 16u: |normalized ν (r+k+1) − normalized ν (r+k)| ≤ b^(−3)),
+  is neither proved nor refuted. (iv) A lead, not a result: in the referee's exact data the actual centred test carries about
+  0.06/ℓ^(2k) of its energy on those modes, and the quantity the step needs tracks b^(−(k+1)/2) as at the prime-power control;
+  weights that are functions of the low word cancel the wave for x of small 2-adic valuation (proved for that case only). So
+  a bound specific to the tests, or to weights of that kind, is not excluded.
+- **The seven rows that survive** (the report's table): R18, R19 (Lemma N7.1: W ∤ a′m by the ℓ-adic valuation, under the bounds
+  c ≤ R^17, J ≤ R^5, which must be carried into three consumers, the referee's point; the consumer needs only the
+  non-divisibility and sizes); R15b, R21 (Lemma N7.2; `bandAI` the only band constructor on the path, confirmed by the referee);
+  R17 (Lemmas N7.3, N7.4; the constant C ≤ 7 derived by the referee from `Selection.pool`; `small_rate` holds with a wide
+  margin); R16, R22 (N6.6 of Z12.9, with its restriction on ℓ).
+- **Counts.** Of the eight rows examined: seven survive at the level stated, one (R14) is open with two of its lemmas false.
+  With Z12.9: two obstructions at b = 2ℓ known so far, the sparse bridge and the low transfer.
+- **Checks.** The referee's six verdicts: R14 and Proposition N7.0 confirmed after the repair given (the lemmas false, the step
+  open), the other claims confirmed at the level "replaced step proved on paper plus consumer read"; its two programs
+  (`Z12/n7-ref/energy.py`, `n70.py` and their outputs); the author's `Z12/n7/parity.py` (decay at tiny sizes, nothing at the
+  needed precision: both agree). All eight of the referee's points were accepted by the author, none disputed.
+- **Slips.** None reported by either.
+
 ## Z12.9 The Lean existence proof (Z12.2, Z12.7, Z12.8) does not extend as it stands to bases that are not prime powers: at every even base that is not a power of 2 (and every base with a small prime-power component) no frequency set serves both consumers of its sparse bridge, so that step needs a new argument, not a restated lemma; every use of the one-prime hypothesis classified at b = 2ℓ (ours; an assessment with proofs and exact counterexamples; refereed once and repaired; NOTHING about the existence of nice numbers at such bases is proved or excluded; no Lean) (2026-12-26; author 20:54–21:17 UTC, repairs 21:38 UTC; referee 21:26–21:35 UTC; `Z12/N6-NOT-PRIME-POWERS.md`, files `Z12/n6/`; referee `Z12/N6-REFEREE.md`, files `Z12/n6-ref/`)
 
 - **Limits first.** Nothing is proved or disproved about existence at any base that is not a prime power. The obstruction is to
@@ -15,7 +49,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   compiled; the closure tables are an earlier audit's. Proposition N6.2′ is the referee's own, re-derived by the author; Lemma
   N6.7 (roots modulo 2^t) was written by the author AFTER the referee and was checked by the director only (a ten-line case
   analysis), the referee having computed the same maximum for t ≤ 7. The consumers of the scale rows (R15b to R21), of R14 and
-  of R22 were not read: for those rows the report says what is false and what weaker statement is true, not whether the
+  of R22 were not read [2026-12-26: read in Z12.10: seven survive with ℓ alone, R14 is a second obstruction]: for those rows the report says what is false and what weaker statement is true, not whether the
   weaker one suffices. Hidden uses of one prime inside sizes or `decide` were not searched. Bases all of whose prime-power
   components exceed e^(3·10^9) are not touched by the obstruction and were not examined further.
 - **What the record may say** (the referee's sentence): "at every even b that is not a power of 2, and every b with a prime p with

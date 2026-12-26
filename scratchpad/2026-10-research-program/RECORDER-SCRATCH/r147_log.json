@@ -1,0 +1,72 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entry Z12.10 at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 51,
+  "old": "The consumers of the scale rows (R15b to R21), of R14 and\n  of R22 were not read:",
+  "new": "The consumers of the scale rows (R15b to R21), of R14 and\n  of R22 were not read [2026-12-26: read in Z12.10: seven survive with ℓ alone, R14 is a second obstruction]:",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "COPY Z12.10 four entries; ID Z12.10",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "why the same proof stops at bases that are not prime powers is recorded as Z12.9.",
+  "new": "why the same proof stops at bases that are not prime powers is recorded as Z12.9 and Z12.10.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 249,
+  "old": "The same proof does not extend as it\n   stands: at every even base that is not a power of 2 its sparse bridge needs a new argument, not a restated lemma (Z12.9;\n   nothing about existence follows). First targets, in order: (a) **the sparse comparison at b = 2ℓ** by an argument that tolerates clustered\n   off-diagonal pairs (θ, θ + c/2^f) or treats the frequencies near r/q with 2^(a+1) ∣ q as minor arcs (a decay bound for the\n   digit word's Fourier coefficient there); (b) whether the low-to-high transfer survives the modes that keep only the 2-adic\n   saving (row R14; TL.6 does this for the low tail law alone); (c) whether the middle and upper estimates can run with scales\n   that are powers of ℓ alone or of b with size slack (rows R15b to R22); (d) bases all of whose prime-power components exceed\n   e^(3·10^9), which the obstruction does not touch and nothing else has examined.",
+  "new": "The same proof stops at\n   b = 2ℓ at exactly two places known so far (Z12.9, Z12.10; nothing about existence follows). Targets, in order: (a) **the\n   sparse comparison at b = 2ℓ** by an argument that tolerates clustered off-diagonal pairs (θ, θ + c/2^f) or treats the\n   frequencies near r/q with 2^(a+1) ∣ q as minor arcs (a decay bound for the digit word's Fourier coefficient there);\n   (b) **the low-to-high transfer at b = 2ℓ**: prove the conclusion of that step for the actual signed tests (the exact\n   statement is in Z12.10), where the two uniform lemmas are false; leads: a bound for the tests' own energy on the modes that\n   keep only the 2-adic saving (exact data at tiny sizes point that way), the conditioning of TL.6 (which does this for the\n   plain low tail law); (c) the middle and upper estimates: seven steps restated with the prime ℓ alone, proved on paper and\n   read against the Lean text (Z12.10); open: a compiled version, and the parts read by nobody (the outside paper's §15 beyond\n   line 1380, `Window.retained`, `SceneAG.lower/.upper/.cross`); (d) bases all of whose prime-power components exceed\n   e^(3·10^9), which the obstruction does not touch and nothing else has examined.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 402,
+  "old": "(the same proof stops at its sparse bridge at every even base that is not a power of 2: that step needs a new argument, Z12.9;",
+  "new": "(the same proof stops at its sparse bridge and at its low-to-high transfer at every even base that is not a power of 2: those\n  steps need new arguments, Z12.9, Z12.10;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 435,
+  "old": "- [P] **Generalising the Lean existence proof in place to b = 2ℓ (Z12.9).**",
+  "new": "- [P] **Generalising the Lean existence proof in place to b = 2ℓ (Z12.9, Z12.10).**",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 442,
+  "old": "  `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`.\n",
+  "new": "  The low-to-high transfer stops too: its two uniform lemmas (`low_pair_bound`, `low_grid_mixing`) are false at b = 2ℓ in the\n  whole range the step needs (one explicit wave), so that step also needs a new argument; its conclusion is open (Z12.10).\n  `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`, `Z12/N7-CONSUMERS.md`, `Z12/N7-REFEREE.md`.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "why the same proof stops there: Z12.9)",
+  "new": "why the same proof stops there: Z12.9, Z12.10)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 156,
+  "old": "(why the same proof stops there: `Z12/N6-NOT-PRIME-POWERS.md`)",
+  "new": "(why the same proof stops there: `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N7-CONSUMERS.md`)",
+  "times": 1
+ }
+]

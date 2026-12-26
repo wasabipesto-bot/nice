@@ -1,0 +1,8 @@
+c=3 freqs=4^n: kappa<1 from d=828 (n=128); d0=1152 (n=179), sum_(d>1152) kappa = 1.011e-12
+c=3 freqs=2^(n+1): kappa<1 from d=216 (n=32); d0=1152 (n=179), sum_(d>1152) kappa = 1.638e-66
+c=5 freqs=4^n: kappa<1 from d=1374 (n=214); d0=1473 (n=229), sum_(d>1152) kappa = inf
+c=5 freqs=2^(n+1): kappa<1 from d=348 (n=53); d0=1152 (n=179), sum_(d>1152) kappa = 1.325e-46
+1152 179 log2 kappa(c=5,4^n) = 22.6 log2 kappa(c=5,2^(n+1)) = -155.4
+1500 234 log2 kappa(c=5,4^n) = -15.0 log2 kappa(c=5,2^(n+1)) = -248.0
+2000 312 log2 kappa(c=5,4^n) = -84.0 log2 kappa(c=5,2^(n+1)) = -395.0
+2500 390 log2 kappa(c=5,4^n) = -167.1 log2 kappa(c=5,2^(n+1)) = -556.1
