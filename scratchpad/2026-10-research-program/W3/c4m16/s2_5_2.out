@@ -1,0 +1,3 @@
+S2P16 p=5 s=2 B=25: column pairs 300; S2' failures 0, old S2 failures 0; largest class/S2' 0.0146 (y=0, delta=22, class 6), largest class/old 0.0145; mutant M1 (main term alone) failures 0, M2 (Nx/(2 sqrt q)) failures 3
+  largest class/S2' by v = v_p(delta): v=0: 0.0146 v=1: 0.0087
+  identity: (delta, h) cases 264, largest |direct - Gauss form| 3.655e-10; per-h bound failures 0, largest |T_h|/bound 0.6236; mutant (q'^2 term dropped) failures 83

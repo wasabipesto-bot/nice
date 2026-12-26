@@ -1,0 +1,15 @@
+B p=2 s=4 B=16 N=16 pairs=120 fail_S2'=0 fail_step4=0 worst_ratio=0.00709 (y=0 y'=1 class=3 q=32) worst_step4=0.02510 maxclass=3 mutant_N/(2sqrt q)_exceeded=23
+B p=2 s=5 B=32 N=32 pairs=496 fail_S2'=0 fail_step4=0 worst_ratio=0.00674 (y=0 y'=21 class=4 q=64) worst_step4=0.03059 maxclass=4 mutant_N/(2sqrt q)_exceeded=17
+B p=2 s=6 B=64 N=64 pairs=2016 fail_S2'=0 fail_step4=0 worst_ratio=0.00777 (y=0 y'=32 class=8 q=4) worst_step4=0.03256 maxclass=8 mutant_N/(2sqrt q)_exceeded=34
+B p=2 s=8 B=256 N=256 pairs=32640 fail_S2'=0 fail_step4=0 worst_ratio=0.01267 (y=0 y'=128 class=32 q=4) worst_step4=0.03343 maxclass=32 mutant_N/(2sqrt q)_exceeded=18
+B p=2 s=9 B=512 N=512 pairs=130816 fail_S2'=0 fail_step4=0 worst_ratio=0.01552 (y=0 y'=256 class=64 q=4) worst_step4=0.03351 maxclass=64 mutant_N/(2sqrt q)_exceeded=8
+B p=3 s=3 B=27 N=54 pairs=351 fail_S2'=0 fail_step4=0 worst_ratio=0.01508 (y=0 y'=1 class=6 q=27) worst_step4=0.04842 maxclass=6 mutant_N/(2sqrt q)_exceeded=2
+B p=3 s=4 B=81 N=162 pairs=3240 fail_S2'=0 fail_step4=0 worst_ratio=0.01725 (y=0 y'=27 class=18 q=3) worst_step4=0.04326 maxclass=18 mutant_N/(2sqrt q)_exceeded=0
+B p=3 s=5 B=243 N=486 pairs=29403 fail_S2'=0 fail_step4=0 worst_ratio=0.02278 (y=0 y'=81 class=54 q=3) worst_step4=0.05100 maxclass=54 mutant_N/(2sqrt q)_exceeded=12
+B p=5 s=2 B=25 N=100 pairs=300 fail_S2'=0 fail_step4=0 worst_ratio=0.01459 (y=0 y'=22 class=6 q=125) worst_step4=0.02768 maxclass=6 mutant_N/(2sqrt q)_exceeded=3
+B p=5 s=3 B=125 N=500 pairs=7750 fail_S2'=0 fail_step4=0 worst_ratio=0.01475 (y=0 y'=54 class=13 q=625) worst_step4=0.01486 maxclass=13 mutant_N/(2sqrt q)_exceeded=4
+B p=7 s=2 B=49 N=294 pairs=1176 fail_S2'=0 fail_step4=0 worst_ratio=0.02355 (y=0 y'=4 class=15 q=343) worst_step4=0.02390 maxclass=15 mutant_N/(2sqrt q)_exceeded=12
+B p=7 s=3 B=343 N=2058 pairs=58653 fail_S2'=0 fail_step4=0 worst_ratio=0.02168 (y=0 y'=102 class=35 q=2401) worst_step4=0.02179 maxclass=35 mutant_N/(2sqrt q)_exceeded=5
+B p=11 s=2 B=121 N=1210 pairs=7260 fail_S2'=0 fail_step4=0 worst_ratio=0.01527 (y=0 y'=112 class=18 q=1331) worst_step4=0.01537 maxclass=18 mutant_N/(2sqrt q)_exceeded=1
+B p=13 s=2 B=169 N=2028 pairs=14196 fail_S2'=0 fail_step4=0 worst_ratio=0.01815 (y=0 y'=36 class=27 q=2197) worst_step4=0.01823 maxclass=27 mutant_N/(2sqrt q)_exceeded=2
+B p=17 s=2 B=289 N=4624 pairs=41616 fail_S2'=0 fail_step4=0 worst_ratio=0.00553 (y=0 y'=1 class=12 q=4913) worst_step4=0.00554 maxclass=12 mutant_N/(2sqrt q)_exceeded=0

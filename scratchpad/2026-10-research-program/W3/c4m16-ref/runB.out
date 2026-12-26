@@ -1,0 +1,30 @@
+set (2,2) B=4 N=4 pairs=6 fail=0 maxratio=0.00459 (delta=1 class=1) maxclass=1 (delta=1)
+  needed alone: class*sqrt(q)/(gamma N) max=0.2929 ; class/sqrt(pB) max=0.3536
+  mutants: Ca=0 fails 0 ; Cb=0 fails 0 ; gammaN/(2sqrt q) alone fails 0 ; sqrt(pB)/2 alone fails 0
+set (2,3) B=8 N=8 pairs=28 fail=0 maxratio=0.00660 (delta=1 class=2) maxclass=2 (delta=1)
+  needed alone: class*sqrt(q)/(gamma N) max=0.4142 ; class/sqrt(pB) max=0.5000
+  mutants: Ca=0 fails 0 ; Cb=0 fails 0 ; gammaN/(2sqrt q) alone fails 0 ; sqrt(pB)/2 alone fails 0
+set (3,2) B=9 N=18 pairs=36 fail=0 maxratio=0.01263 (delta=1 class=3) maxclass=3 (delta=1)
+  needed alone: class*sqrt(q)/(gamma N) max=0.3170 ; class/sqrt(pB) max=0.5774
+  mutants: Ca=0 fails 0 ; Cb=0 fails 0 ; gammaN/(2sqrt q) alone fails 0 ; sqrt(pB)/2 alone fails 4
+set (2,7) B=128 N=128 pairs=8128 fail=0 maxratio=0.01005 (delta=64 class=16) maxclass=16 (delta=64)
+  needed alone: class*sqrt(q)/(gamma N) max=0.3107 ; class/sqrt(pB) max=1.0000
+  mutants: Ca=0 fails 0 ; Cb=0 fails 0 ; gammaN/(2sqrt q) alone fails 0 ; sqrt(pB)/2 alone fails 1
+set (3,5) B=243 N=486 pairs=29403 fail=0 maxratio=0.02278 (delta=81 class=54) maxclass=54 (delta=81)
+  needed alone: class*sqrt(q)/(gamma N) max=0.3660 ; class/sqrt(pB) max=2.0000
+  mutants: Ca=0 fails 0 ; Cb=0 fails 0 ; gammaN/(2sqrt q) alone fails 0 ; sqrt(pB)/2 alone fails 15
+set (2,10) B=1024 N=1024 pairs=523776 fail=0 maxratio=0.01843 (delta=512 class=128) maxclass=128 (delta=512)
+  needed alone: class*sqrt(q)/(gamma N) max=0.3844 ; class/sqrt(pB) max=2.8284
+  mutants: Ca=0 fails 0 ; Cb=0 fails 0 ; gammaN/(2sqrt q) alone fails 0 ; sqrt(pB)/2 alone fails 6
+set (3,6) B=729 N=1458 pairs=265356 fail=0 maxratio=0.02782 (delta=243 class=162) maxclass=162 (delta=243)
+  needed alone: class*sqrt(q)/(gamma N) max=0.3170 ; class/sqrt(pB) max=3.4641
+  mutants: Ca=0 fails 0 ; Cb=0 fails 0 ; gammaN/(2sqrt q) alone fails 0 ; sqrt(pB)/2 alone fails 9
+set (11,3) B=1331 N=13310 pairs=885115 fail=0 maxratio=0.02079 (delta=1080 class=78) maxclass=78 (delta=1080)
+  needed alone: class*sqrt(q)/(gamma N) max=0.5448 ; class/sqrt(pB) max=0.6446
+  mutants: Ca=0 fails 0 ; Cb=0 fails 0 ; gammaN/(2sqrt q) alone fails 1 ; sqrt(pB)/2 alone fails 2
+set (29,2) B=841 N=23548 pairs=353220 fail=0 maxratio=0.00642 (delta=235 class=30) maxclass=30 (delta=235)
+  needed alone: class*sqrt(q)/(gamma N) max=0.1678 ; class/sqrt(pB) max=0.1921
+  mutants: Ca=0 fails 0 ; Cb=0 fails 0 ; gammaN/(2sqrt q) alone fails 0 ; sqrt(pB)/2 alone fails 0
+set (37,2) B=1369 N=49284 pairs=936396 fail=0 maxratio=0.01053 (delta=844 class=70) maxclass=70 (delta=844)
+  needed alone: class*sqrt(q)/(gamma N) max=0.2745 ; class/sqrt(pB) max=0.3110
+  mutants: Ca=0 fails 0 ; Cb=0 fails 0 ; gammaN/(2sqrt q) alone fails 0 ; sqrt(pB)/2 alone fails 0

@@ -4,6 +4,10 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-26: recorder round 136
+
+- **Recorder, 2026-12-26 00:20 UTC (round 136):** C4.19 recorded (one report at e = 1, refereed once and audited once, both: proved, no repair: Theorem S2′ without the logarithm; Theorem M′ with constant 1000 for rectangles with at least two columns above a threshold in s, every pinned prime base with e = 1 from 193 on, tested on no data); pointers in C4.18 and C4.14; README, OPEN; its files lifted; not pushed.
+
 ## 2026-12-25: recorder round 122; round 14 of the Lean package
 
 - **Daily cycle, 2026-12-25 05:45 UTC (cycle 46):** reconcile clean (Vast $0.00; #286 unchanged, 22 passed / 3 cancelled / 3 skipped, main `4c4432fa`; public queue empty, contributor quiet 91 h; outside repositories unchanged; 19 new discussion comments, no claim on a conjecture). In flight: INT13 (the 11-hypothesis tree compiled 05:35 UTC after the namespace repair of round 14; builder finishing; integration auditor next); conjecture 4 leg 7 ((RUN) for s ≥ 2, then (CL)) waits for the pace line (38 % all-models, 36 % Fable; checkpoints 42 % at 14:00 UTC 12-25, 59 % 12-26). Report `REPORTS/2026-12-25.md`.

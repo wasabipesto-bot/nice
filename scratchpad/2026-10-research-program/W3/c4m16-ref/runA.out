@@ -1,0 +1,131 @@
+== bc
+S2' constants:(pi^2/4)(5/4) = 3.084251375340424568385778437453
+pi^4/4 = 24.352272758500609309110083172067
+(pi^2/2)(5/4) = 6.168502750680849136771556874908
+C_b(2) = 24.36*sqrt(2)*2 = 68.900484758817190777618274643462
+C_b(3) = 36.540000000000000000000000000000
+C_b(5) = 30.450000000000000000000000000000
+m0' coefficient 2*68.91+12.338 = 150.158
+c'2 = 55.470452342312559051663303936489
+c'3 = 126.288950211785629155170668471245
+c'5 = 51.028825146532286457249585018220
+c'7 = 53.107124869319676608203443490892
+c'11 = 53.294313671158629799544923044161
+c'13 = 52.925626414996443266380510187770
+c'inf = 38.0689
+(4*38^2*8/3)^(1/4) = 11.140353688326702178184126135432
+L' const p=2: (12*55.48)^(1/3) / 2^(1/3) = 6.93046807971723765143350\
+7290321
+L' const p=3: (24*126.3)^(1/3) / 3^(1/3) = 10.0345471784715719902055\
+77994463
+L' const p>=5: (12*53.30)^(1/3) = 8.615943023722114311999514200289
+K^3 vs 10376*126.3 = 1310488.8
+U2 entry3 3.205e9 c^3/1e15 = 6.457108522635000000000000000000
+U2 entry4 9.885e6 c^2/1e9 = 157.682455650000000000000000000000
+   B >= (x/150.2)^2 p^3, x = 1.102114926206434781254820470174
+U2 entry6 1111.6 c/1000 = 140.395080000000000000000000000000
+U2 entry5 (7.074e17 c^6/1e21)^(1/5) = 77.914274621861900852068509540\
+133
+   B >= (t/150.2)^10 p^(19/3), coefficient = .0014108179965527014928\
+47246885
+U3 cap1 1000^1.5/36 = 878.410461157883147777470429009083
+U3 cap2 (150.2*52.55/1000)^10 = 938483259.85989581185053373000538746\
+3517
+U3 cap3 (150.2*369/1000)^2 = 3071.797606440000000000000000000000
+U3 cap4 (150.2*214.7/1000)^6 = 1124635692.64146465732038345950128137\
+7856
+U3 cap5 150.2*354.6/1000 = 53.260920000000000000000000000000
+   53.27^14 = 1481691382332005887797428.2451671939632570211804360609
+   14*ln(53.27) = 55.655226493004708827946480147034
+U3 cap6 (150.2*14.67/1000)^2 = 4.855121392356000000000000000000
+U3 cap7 (150.2*1111.6/1000)^2 = 27876.416299782400000000000000000000
+U4 (4c^2/3)^(1/4) = 12.076368576575471022236867800006
+U4 1000/14.67 = 68.166325835037491479209270620313
+U4 (150.2*393/1000)^2 = 3484.375617960000000000000000000000
+U4 (12.08*393/1000)^4 = 507.969853124875845672960000000000
+U4 (150.2/(1000/14.67))^2 = 4.855121392356000000000000000000
+U4 (12.08/(1000/14.67))^4 = .000986252671283320627823001600
+sec5 at 193: 18.7 - 19/3 - 14 ln53.27/ln193 = 1.79123385659163200200\
+0788345187
+|Y|<=1: 31600^(2/3) = 999.519769415502865734233554993246
+== thr
+14 ln 53.27 = 55.655226 ; 53.27^14 = 1.481691e+24
+p : covered s (intervals, scan to ln(pB) <= 5000) ; s0 proved ; first covered ; proved s0 covered onward?
+  2 : 85..>=7212 ; intervals 1 ; s0 87 (exact 87) ; first 85 ; s>=s0 all covered: yes
+  3 : 48..>=4550 ; intervals 1 ; s0 57 (exact 57) ; first 48 ; s>=s0 all covered: yes
+  5 : 34..>=3105 ; intervals 1 ; s0 41 (exact 41) ; first 34 ; s>=s0 all covered: yes
+  7 : 28..>=2568 ; intervals 1 ; s0 35 (exact 35) ; first 28 ; s>=s0 all covered: yes
+ 11 : 24..>=2084 ; intervals 1 ; s0 30 (exact 30) ; first 24 ; s>=s0 all covered: yes
+ 13 : 23..>=1948 ; intervals 1 ; s0 29 (exact 29) ; first 23 ; s>=s0 all covered: yes
+ 17 : 21..>=1763 ; intervals 1 ; s0 26 (exact 26) ; first 21 ; s>=s0 all covered: yes
+ 19 : 21..>=1697 ; intervals 1 ; s0 26 (exact 26) ; first 21 ; s>=s0 all covered: yes
+ 23 : 20..>=1593 ; intervals 1 ; s0 25 (exact 25) ; first 20 ; s>=s0 all covered: yes
+ 29 : 19..>=1483 ; intervals 1 ; s0 23 (exact 23) ; first 19 ; s>=s0 all covered: yes
+ 31 : 19..>=1455 ; intervals 1 ; s0 23 (exact 23) ; first 19 ; s>=s0 all covered: yes
+ 37 : 18..>=1383 ; intervals 1 ; s0 22 (exact 22) ; first 18 ; s>=s0 all covered: yes
+ 41 : 18..>=1345 ; intervals 1 ; s0 22 (exact 22) ; first 18 ; s>=s0 all covered: yes
+ 43 : 18..>=1328 ; intervals 1 ; s0 22 (exact 22) ; first 18 ; s>=s0 all covered: yes
+ 47 : 17..>=1297 ; intervals 1 ; s0 21 (exact 21) ; first 17 ; s>=s0 all covered: yes
+ 53 : 17..>=1258 ; intervals 1 ; s0 21 (exact 21) ; first 17 ; s>=s0 all covered: yes
+ 59 : 17..>=1225 ; intervals 1 ; s0 20 (exact 20) ; first 17 ; s>=s0 all covered: yes
+ 61 : 17..>=1215 ; intervals 1 ; s0 20 (exact 20) ; first 17 ; s>=s0 all covered: yes
+ 67 : 16..>=1188 ; intervals 1 ; s0 20 (exact 20) ; first 16 ; s>=s0 all covered: yes
+ 71 : 16..>=1171 ; intervals 1 ; s0 20 (exact 20) ; first 16 ; s>=s0 all covered: yes
+ 73 : 16..>=1164 ; intervals 1 ; s0 20 (exact 20) ; first 16 ; s>=s0 all covered: yes
+ 79 : 16..>=1143 ; intervals 1 ; s0 20 (exact 20) ; first 16 ; s>=s0 all covered: yes
+ 83 : 16..>=1130 ; intervals 1 ; s0 19 (exact 19) ; first 16 ; s>=s0 all covered: yes
+ 89 : 16..>=1112 ; intervals 1 ; s0 19 (exact 19) ; first 16 ; s>=s0 all covered: yes
+ 97 : 16..>=1091 ; intervals 1 ; s0 19 (exact 19) ; first 16 ; s>=s0 all covered: yes
+101 : 16..>=1082 ; intervals 1 ; s0 19 (exact 19) ; first 16 ; s>=s0 all covered: yes
+pinned prime bases, e = 1, s >= 2, b <= 3000:
+  not proved: b=23 s=2 scan=0
+  not proved: b=43 s=4 scan=0
+  not proved: b=53 s=5 scan=0
+  not proved: b=73 s=7 scan=0
+  not proved: b=83 s=8 scan=0
+  not proved: b=103 s=10 scan=0
+  not proved: b=113 s=11 scan=0
+  not proved: b=163 s=16 scan=1
+  not proved: b=173 s=17 scan=1
+total 108, proved 99 (from 193), scan 101
+section 5 check up to 1e6: 19654 pinned primes with e=1, failures 0, least margin s - need = 2.0912 at b=193
+== idt 2 3 1
+set (2,3) y<=1 B=8 N=8 R=2 W=9.0 K=4 cases=39 (q'=1: 0, q'=2: 2)
+  identity: max|diff|=1.884e-15 (relative to W 2.093e-16)
+  |G|<=sqrt(g'q'): fails 0 max ratio 1.000000 ; |what|<=min(W,1/(4R||xi||^2)): fails 0
+  sum_k|what|<=W+pi^2q'^2/(4R): fails 0 max ratio 0.3624 ; per-h bound: fails 0 max ratio 0.1702 ; mutant without q'^2 term: fails 6
+== idt 2 5 1
+set (2,5) y<=1 B=32 N=32 R=8 W=39.0 K=16 cases=915 (q'=1: 10, q'=2: 24)
+  identity: max|diff|=1.036e-14 (relative to W 2.656e-16)
+  |G|<=sqrt(g'q'): fails 0 max ratio 1.000000 ; |what|<=min(W,1/(4R||xi||^2)): fails 0
+  sum_k|what|<=W+pi^2q'^2/(4R): fails 0 max ratio 0.9922 ; per-h bound: fails 0 max ratio 0.9922 ; mutant without q'^2 term: fails 98
+== idt 2 6 1
+set (2,6) y<=1 B=64 N=64 R=16 W=79.0 K=32 cases=3875 (q'=1: 34, q'=2: 64)
+  identity: max|diff|=2.929e-14 (relative to W 3.707e-16)
+  |G|<=sqrt(g'q'): fails 0 max ratio 1.000000 ; |what|<=min(W,1/(4R||xi||^2)): fails 0
+  sum_k|what|<=W+pi^2q'^2/(4R): fails 0 max ratio 0.9981 ; per-h bound: fails 0 max ratio 0.9981 ; mutant without q'^2 term: fails 324
+== idt 3 2 1
+set (3,2) y<=1 B=9 N=18 R=5 W=22.0 K=4 cases=45 (q'=1: 4, q'=2: 0)
+  identity: max|diff|=5.617e-15 (relative to W 2.553e-16)
+  |G|<=sqrt(g'q'): fails 0 max ratio 1.000000 ; |what|<=min(W,1/(4R||xi||^2)): fails 0
+  sum_k|what|<=W+pi^2q'^2/(4R): fails 0 max ratio 0.8472 ; per-h bound: fails 0 max ratio 0.8397 ; mutant without q'^2 term: fails 2
+== idt 3 3 1
+set (3,3) y<=1 B=27 N=54 R=14 W=67.0 K=13 cases=612 (q'=1: 28, q'=2: 0)
+  identity: max|diff|=2.177e-14 (relative to W 3.250e-16)
+  |G|<=sqrt(g'q'): fails 0 max ratio 1.000000 ; |what|<=min(W,1/(4R||xi||^2)): fails 0
+  sum_k|what|<=W+pi^2q'^2/(4R): fails 0 max ratio 0.9974 ; per-h bound: fails 0 max ratio 0.9974 ; mutant without q'^2 term: fails 18
+== idt 3 4 1
+set (3,4) y<=1 B=81 N=162 R=41 W=202.0 K=40 cases=6201 (q'=1: 136, q'=2: 0)
+  identity: max|diff|=1.005e-13 (relative to W 4.975e-16)
+  |G|<=sqrt(g'q'): fails 0 max ratio 1.000000 ; |what|<=min(W,1/(4R||xi||^2)): fails 0
+  sum_k|what|<=W+pi^2q'^2/(4R): fails 0 max ratio 0.9997 ; per-h bound: fails 0 max ratio 0.9997 ; mutant without q'^2 term: fails 195
+== idt 5 2 1
+set (5,2) y<=1 B=25 N=100 R=25 W=124.0 K=12 cases=517 (q'=1: 0, q'=2: 0)
+  identity: max|diff|=3.217e-14 (relative to W 2.594e-16)
+  |G|<=sqrt(g'q'): fails 0 max ratio 1.000000 ; |what|<=min(W,1/(4R||xi||^2)): fails 0
+  sum_k|what|<=W+pi^2q'^2/(4R): fails 0 max ratio 0.6678 ; per-h bound: fails 0 max ratio 0.6678 ; mutant without q'^2 term: fails 167
+== idt 7 2 1
+set (7,2) y<=1 B=49 N=294 R=74 W=367.0 K=24 cases=2185 (q'=1: 0, q'=2: 0)
+  identity: max|diff|=1.005e-13 (relative to W 2.740e-16)
+  |G|<=sqrt(g'q'): fails 0 max ratio 1.000000 ; |what|<=min(W,1/(4R||xi||^2)): fails 0
+  sum_k|what|<=W+pi^2q'^2/(4R): fails 0 max ratio 0.8391 ; per-h bound: fails 0 max ratio 0.8279 ; mutant without q'^2 term: fails 575

@@ -1,0 +1,14 @@
+A p=2 s=4 K=8 R=4 W=19 sumw*R==W*R:1 w==1 on I:1
+A p=2 s=4 cases=203 (q'=1: 2, q'=2: 8) identity_fail(>1e-7 W)=0 maxdiff=4.896e-15 maxdiff/W=2.577e-16 G_fail=0 max|G|/sqrt(g'q')=1.000000 perh_fail=0 max_ratio_perh=0.33105 step2_fail=0 max_class/step2=0.27640
+A p=2 s=5 K=16 R=8 W=39 sumw*R==W*R:1 w==1 on I:1
+A p=2 s=5 cases=915 (q'=1: 10, q'=2: 24) identity_fail(>1e-7 W)=0 maxdiff=1.036e-14 maxdiff/W=2.656e-16 G_fail=0 max|G|/sqrt(g'q')=1.000000 perh_fail=0 max_ratio_perh=0.99215 step2_fail=0 max_class/step2=0.33254
+A p=2 s=6 K=32 R=16 W=79 sumw*R==W*R:1 w==1 on I:1
+A p=2 s=6 cases=3875 (q'=1: 34, q'=2: 64) identity_fail(>1e-7 W)=0 maxdiff=2.972e-14 maxdiff/W=3.762e-16 G_fail=0 max|G|/sqrt(g'q')=1.000000 perh_fail=0 max_ratio_perh=0.99805 step2_fail=0 max_class/step2=0.32833
+A p=3 s=3 K=13 R=14 W=67 sumw*R==W*R:1 w==1 on I:1
+A p=3 s=3 cases=612 (q'=1: 28, q'=2: 0) identity_fail(>1e-7 W)=0 maxdiff=1.785e-14 maxdiff/W=2.665e-16 G_fail=0 max|G|/sqrt(g'q')=1.000000 perh_fail=0 max_ratio_perh=0.99738 step2_fail=0 max_class/step2=0.28381
+A p=3 s=4 K=40 R=41 W=202 sumw*R==W*R:1 w==1 on I:1
+A p=3 s=4 cases=6201 (q'=1: 136, q'=2: 0) identity_fail(>1e-7 W)=0 maxdiff=8.527e-14 maxdiff/W=4.221e-16 G_fail=0 max|G|/sqrt(g'q')=1.000000 perh_fail=0 max_ratio_perh=0.99970 step2_fail=0 max_class/step2=0.31985
+A p=5 s=2 K=12 R=25 W=124 sumw*R==W*R:1 w==1 on I:1
+A p=5 s=2 cases=517 (q'=1: 0, q'=2: 0) identity_fail(>1e-7 W)=0 maxdiff=3.020e-14 maxdiff/W=2.435e-16 G_fail=0 max|G|/sqrt(g'q')=1.000000 perh_fail=0 max_ratio_perh=0.66780 step2_fail=0 max_class/step2=0.12633
+A p=7 s=2 K=24 R=74 W=367 sumw*R==W*R:1 w==1 on I:1
+A p=7 s=2 cases=2185 (q'=1: 0, q'=2: 0) identity_fail(>1e-7 W)=0 maxdiff=1.352e-13 maxdiff/W=3.684e-16 G_fail=0 max|G|/sqrt(g'q')=1.000000 perh_fail=0 max_ratio_perh=0.82793 step2_fail=0 max_class/step2=0.16948

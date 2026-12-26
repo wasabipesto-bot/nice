@@ -116,6 +116,96 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.19 Conjecture 4 at e = 1, prime bases: the two-column bound without the logarithm (Theorem S2′, by a smooth weight and complete Gauss sums); from it, for every block length s with p^s ≥ 1.49·10²⁴·p^(19/3), every rectangle with at least two columns satisfies |X||Y| ≤ 1000·p^(s+1/3), whatever the fibres (Theorem M′); in particular at every pinned prime base with e = 1 from 193 on (ours; written; one author, one referee with its own programs, one independent audit: PROVED, no repair; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25 and 2026-12-26; author 2026-12-25 23:47:44–23:56:14 UTC and 2026-12-26 00:16:46–00:17:10 UTC; referee 2026-12-25 23:58:55 to 2026-12-26 00:15:50 UTC; auditor 2026-12-25 23:58:55 to 2026-12-26 00:07:05 UTC; `W3/C4-M16.md`, files `W3/c4m16/`; referee `W3/C4-M16-REFEREE.md`, files `W3/c4m16-ref/`; audit `W3/C4-M16-AUDIT.md`, files `W3/c4m16-aud/`)
+
+- **Limits first.** Conjecture 4 is open in both directions; nothing about it follows (the author, the referee and the auditor
+  each say so). Prime bases only: at composite bases nothing of this is proved (Theorem S2′'s step 4 and Proposition I′ need a
+  prime power; most pinned bases are composite). e = 1 only. Block lengths below the threshold are not covered (the proved
+  threshold is s ≥ ⌈19/3 + 55.66/ln p⌉: 87 at p = 2, 57 at 3, 41 at 5, 19 at p = 83 to 101, never below 7): **every enumerable
+  set is below it, so Theorem M′ is tested nowhere on exact data and rests on the proofs alone**; the tests are of Theorem S2′
+  and of its steps at small sets. Among the pinned prime bases with e = 1 it does not cover 23, 43, 53, 73, 83, 103, 113 (by
+  neither proof nor scan), and 163 and 173 are covered only by the scan of the exact conditions [C], not by the proved threshold.
+  Rectangles with ONE column are outside the theorem (only the trivial bound, for p ≤ 31,600); the line's statements (M) and
+  (MF) concern rectangles with both sides at least 2, so this is no loss against them (the referee, §5), but the theorem's
+  sentence always carries "with at least two columns". The constant is 1000 (the chain as written needs K ≥ 308; the least K was
+  not looked for). The line's (MF) asks for every base and every s ≥ 2: it is NOT proved; the fair name is "(MF) at prime bases
+  for s ≥ s₀(p), with C = 1000", never shortened (the referee; the author's dated note takes it). Refereed once, audited once.
+  Not in Lean.
+- **Where it comes from.** The referee of C4.18 held that the one obstruction at the pinned prime bases was the logarithm of
+  Theorem S2 (C4.14); the director sketched a proof without differencing (a trapezoid weight on the prefixes, residues modulo
+  the reduced denominator, complete Gauss sums); the author proved it with two refinements and carried it through the chain
+  of C4.17 and C4.18.
+- **The statements** (`W3/C4-M16.md` §0–§5; setting e = 1, p prime, B = p^s, N_x = (p − 1)B, (W\*) rectangles X × Y). Both
+  readers: proved as stated, every one. **Theorem S2′:** "at a prime base with s ≥ 2, every (W\*) rectangle with two columns
+  y < y′ (δ = y′ − y, q = pB/gcd(3δ, pB)) has |X| ≤ 3.085·γ_p·N_x/√q + C_b(p)·√(pB) + 6.169·p, C_b(p) = 24.36·√g_p·p/(p − 1)"
+  (g₂ = 2, g_p = 1 for p odd; C_b ≤ 68.91, and ≤ 30.45 for p ≥ 5). Against Theorem S2 the term 2√(N_x(9 + 6 ln(pB))) is gone and
+  the main coefficient is 3.085·γ_p for 6.98·γ_p. The method: a Fejér majorant over a trapezoid weight that is 1 on the prefix
+  interval, then each weighted sum split by residues modulo the reduced denominator q′ into complete Gauss sums |G| ≤ √(g′q′)
+  against the weight's transform at a shifted grid of q′ points, and the sum over h by Lemma G and partial summation; no Weyl
+  differencing. Primality enters in step 4 only (Lemma G needs q to be a prime power) and in the form of q; steps 1 to 3 hold
+  at every base. **Proposition I′:** for |X| ≥ m₀′ := 2(C_b(p)√(pB) + 6.169p) ≤ 150.2·√(pB), |X| ≤ 6.17γ_p·N_x/√q and
+  p^(s−1−v) ≤ c′_p·(B/|X|)², with c′_p = (6.17γ_p(p − 1)/p)² ≤ 55.5 for p ≠ 3 and c′₃ = 126.3. **Corollary I′:** then all columns of Y
+  are congruent modulo p^μ with p^μ ≥ B/(p·c′_p·(B/|X|)²). **Theorem L′:** for |X| ≥ T₀′ := max{m₀′, (4c′_p²p³B³/3)^(1/4)},
+  |Y| ≤ 2 + 10.1·p^(1/3)·B/|X|, and for |Y| ≥ 2, |X||Y| ≤ (60 + 10.1p^(1/3))·B. **Theorem MR′:** Theorem MR of C4.18 with c′_p and m₀′.
+  **Theorem M′:** "let p be prime, s ≥ 2, K = 1000, and B = p^s ≥ 53.27^14·p^(19/3) (53.27^14 ≤ 1.49·10²⁴). Then every (W\*)
+  rectangle at e = 1 with |Y| ≥ 2 has |X||Y| ≤ 1000·p^(s+1/3)", any fibres; no upper end in s and no window; the binding
+  condition is the fifth cap of Theorem SX (C4.18), from the cubic term of Proposition A2 (C4.17). **The pinned bases:** for a
+  prime p with e = 1 the pinned s is at least (p − 6)/10, which exceeds 19/3 + 55.656/ln p for every prime p ≥ 193 (margin 1.79
+  at 193 with that bound, 2.09 with the pinned s = 19); the referee checked the inequality at every pinned prime with e = 1 up
+  to 10⁶ (19,654 bases), 0 failures.
+- **Notes of the readers, none changing a statement** (and the author's three dated notes). The value 68.18 in step (U4)
+  follows from the exact 4(8p/3 + 2) ≤ (44/3)p, not from the printed 14.67p (which gives 68.166); the referee called it an unsafe
+  rounding, the auditor right through 44/3, and the conditions it feeds hold either way. The additive 60 of Theorem L′ rests on
+  the old Theorem S2 (|X| ≤ 30B, C4.14, audited), since S2′ does not give 30B at small B. In the earlier proofs c_p and A₀ enter
+  only through what is replaced (both readers reread those proofs). The referee's own constants (3.08425,
+  24.3523·√g_p·p/(p − 1), 6.16850·p; 6.93, 10.04, 8.62 for Theorem L′) are below the printed ones.
+- **[computed].** The author (`s2p16.c`): Theorem S2′ at 475,329 column pairs of 14 prime sets, 0 failures, largest
+  class/bound 0.0235; the identity of step 3 to 1.2·10⁻⁸ in double precision at 2,145 cases; the per-h bound up to 0.997, failing
+  without its q′² term; the mutant N_x/(2√q) fails in 10 of 14 sets. The referee (`s2c.c`, `s2a.c`, `idt.c`): 3,001,464 column
+  pairs at ten sets on window classes, 0 failures, largest 0.028; on the arc count (the quantity the proof bounds) 44,983 pairs
+  at thirteen sets, 0 failures, largest 0.104; step 3 at 14,389 cases with exactly reduced phases (212 with q′ = 1, 90 with
+  q′ = 2): the identity to 1.0·10⁻¹³, the per-h bound 0 failures with largest ratio 0.9997, its mutant without the q′² term
+  failing in all eight sets. **No mutant of C_a or C_b alone (the other terms kept) fails anywhere in reach**; the main term
+  alone at γ_p·N_x/(2√q) fails (once on window classes, at (11, 3); on the arc count at (3, 4)). The auditor (`s2aud.c`):
+  330,033 column pairs at 15 prime sets (p = 2 and 3 included), 0 failures, largest 0.0236; 14,508 cases of step 3 (210 with
+  q′ = 1, 96 with q′ = 2): the identity to 1.4·10⁻¹³, the Gauss bound and the per-h bound never fail (largest 0.9997); the
+  Fejér inequality with the exact sums never fails (ratio at most 0.33); Lemma G for p ≤ 13, 0 failures. **The table:** three
+  scans (author, referee, auditor) of the exact conditions agree at every prime p ≤ 101: covered from s = 85, 48, 34, 28, 24 at
+  p = 2, 3, 5, 7, 11, down to 16 from p = 67 on, each to the end of the scan (ln(pB) = 5000), one interval each; the proved
+  threshold loses 2 to 9 in s against the scan. Pinned prime bases with e = 1 up to 3000: 108; 99 by the proved threshold
+  (exactly those from 193 on), 101 by the scan (also 163, 173). (The auditor notes that the author's table prints p = 29's
+  scan end as 1455 where it is 1483; immaterial.)
+- **What it means inside the line** (the referee's §4). The size bound with an absolute constant for rectangles with both
+  sides at least 2 that contain a carry, the statement C4.7 left open, now holds with C = 1000 at every pinned prime base with
+  e = 1 from 193 on, carry or not, any fibres: an infinite family, where C4.18 had 60 bases. With C4.10 (e = 0, every base) a
+  bound of that kind holds at every pinned prime base from 193 on, whatever e; so the trade-off of C4.5, and with it C4.5's
+  conditional verdict under its two modelling assumptions (both [J]), extends at those bases to every rectangle on which the
+  reduction applies: a statement along an infinite sequence of bases, but along the prime bases only. The verdict stays
+  conditional. Still missing for the same at all pinned bases: every composite base with e = 1, and the nine pinned primes
+  below 193. The referee: "Nothing about conjecture 4 itself follows: no file of the line derives a statement about conjecture
+  4 from (M), and C4.5's verdict is conditional on two [J] assumptions and concerns one route to a conditional refutation."
+- **Opinions of the referee, labelled as opinions** (its §6). Composite bases come next: the two-column bound should extend to
+  every base, since Lemma G's sum is multiplicative (its own short argument by hand, not checked by program, not refereed,
+  [J]); what breaks at a composite base is the inverse statement (Proposition I′, Corollary I′: a small q for every pair does
+  not put the columns in one class modulo a large modulus), and the aim would be an inverse statement or a structure theorem
+  there, with the t = 3 family of C4.13 as the test case. The lower end comes from the cubic term of Proposition A2 and
+  concerns finitely many pinned bases. Not proved.
+- **What is open, exactly:** the size bound at composite bases with e = 1 (the two-column bound there; the inverse statement
+  there); at prime bases the block lengths below the threshold (every enumerable set; the pinned primes 23, 43, 53, 73, 83,
+  103, 113 and, by proof, 163 and 173); the least constant; one-column classes are not part of the statement; conjecture 4
+  itself.
+- **Who checked what; slips.** The referee read the report whole, the chain's earlier proofs (C4.14's Lemma G, C4.17's §3,
+  C4.18's §3–§5) and the author's table output, none of the author's code, and did not look for the audit. The auditor wrote
+  Theorem S2′'s route from its statement before reading the proof, audited the chain line by line with the earlier proofs
+  reread, wrote its verdicts (00:05 UTC) before it opened the referee's report (00:06:23 UTC, then a draft), and read the
+  author's outputs but not its programs. Slips: the author had a failed first compile, one early look at a run, and draft
+  constants rounded down and corrected before the report was finished; the auditor over-counted the error term in its first
+  sketch of step 4 and corrected a wrong pair count, and by the director's reading of its log its own attempt at Theorem S2′
+  before reading the author's proof took about a minute, with the route named in its brief; the referee lists its own slips
+  (§8: a broken copy refetched, hand values replaced by bc values, text extraction and counts on ivory while waiting), and by
+  the director's reading of its log it passed the wait for its due times with 79 clock readings on ivory instead of handing
+  back: no load and no look at the runs, but a wait in substance. Nothing runs.
+
 ## C4.18 Conjecture 4 at e = 1, prime bases: for the block lengths s of an explicit interval per base (for example 85 ≤ s ≤ 2018 at p = 2, the end of the scan, and 20 ≤ s ≤ 290 at p = 97), every rectangle satisfies |X||Y| ≤ 1000·b^(s+1/3), whatever the fibres (Theorem M); an elementary pair count at every base (Lemma PC0, Corollary PC) (ours; written; one author, one referee and one auditor, each with its own programs; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25; author 22:01:45–22:16:06 and 22:38:58–22:41:25 UTC; referee 22:18:51–22:26:06 and 22:53:28–22:57:07 UTC; auditor 22:26:28–22:37:48 UTC; `W3/C4-M15.md`, files `W3/c4m15/`; referee `W3/C4-M15-REFEREE.md`, files `W3/c4m15-ref/`; audit `W3/C4-M15-AUDIT.md`, files `W3/c4m15-aud/`)
 
 - **Limits first.** Conjecture 4 is open in both directions, and nothing about it follows from this entry. (MF) is not proved at
@@ -127,7 +217,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   range.** At the pinned parameters it covers 60 of the 108 pinned prime bases with e = 1 and b ≤ 3000, exactly those with
   193 ≤ b < 1783 (the last is 1753); not 23, 43, 53, 73, 83, 103, 113, 163, 173 (s too small), and none from 1783 on. Above each
   interval a window of prefix counts reopens; it closes only with a loss (ln(pB))^(1/3) in the constant, not checked by program
-  [J]. Outside the table the best general exponent stays s + 4/3. The tests of the pair count are exhaustive over pairs only at
+  [J] [2026-12-26: Theorem S2 without the logarithm is proved in C4.19; the upper ends and the window are gone, see C4.19]. Outside the table the best general exponent stays s + 4/3. The tests of the pair count are exhaustive over pairs only at
   small sets; the tests of Lemma PC0 are random. Refereed once, audited once. Not in Lean.
 - **Where it comes from.** The director asked for a pair count in y (C4.17's referee had thought one would need stationary
   phase) and for the size bound below Theorem L's threshold T₀ of C4.17, assembled for long blocks. The author gave a pair count
@@ -197,7 +287,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   proved; composite bases would remain, where Theorem S2 itself is missing.
 - **What is open, exactly:** (MF) outside the table: block lengths below the lower ends (every enumerable set among them; for
   example at b = 73, s = 7 the prefix counts between about 9.8·10⁷ and 4.1·10⁹ are left), above the upper ends (the window), and
-  so the pinned prime bases below 193 and from 1783 on; Theorem S2 without the logarithm; composite bases beyond Corollary PC
+  so the pinned prime bases below 193 and from 1783 on; Theorem S2 without the logarithm [2026-12-26: Theorem S2 without the logarithm is proved in C4.19; the upper ends and the window are gone, see C4.19]; composite bases beyond Corollary PC
   and Theorem SX; sharp constants in the pair count; and the rest of C4.17's open list.
 - **Who checked what; slips.** The referee read the report whole and, for its final version, the author's five dated notes and
   the audit's §0, §2 and §5; it read none of the author's files. The auditor wrote Lemma PC0's route from the statement before
@@ -497,7 +587,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   **Lemma G** (proved): Σ_{h≤H} √gcd(2h, q) ≤ γ_p·H for q a power of p, γ_p = 1 + p^(−1/2) (p odd), 1 + √2 (p = 2). **Theorem S2**
   (proved), the referee's sentence: "at a prime base b = p with s ≥ 2, every (W\*) rectangle at e = 1 with two columns y < y′ has
   |X| ≤ (π²/4)(N_x/K + 2√2·γ_p·N_x/√q + 2√(N_x(9 + 6 ln pB))) ≤ 29.23·b^s ≤ 30·b^s. Here q = pB/gcd(3δ, pB), N_x = (p − 1)B,
-  K = ⌊B/2⌋, and there is no hypothesis on fibres." [2026-12-25: the second form is used in C4.17 for an inverse statement and Theorem L.] The three uniform cases: 26.24 (p = 2), 29.23 (p = 3), 26.21 (p ≥ 5); the best
+  K = ⌊B/2⌋, and there is no hypothesis on fibres." [2026-12-25: the second form is used in C4.17 for an inverse statement and Theorem L.] [2026-12-26: a form without the logarithm, with a smaller main coefficient, is Theorem S2′ of C4.19] The three uniform cases: 26.24 (p = 2), 29.23 (p = 3), 26.21 (p ≥ 5); the best
   uniform constant of this argument is 29.23. The main term is of order p^((s+1+v)/2), v = v_p(δ) (p ≠ 3), so only v = s − 1
   reaches b^s; at p = 3, q = 3^(s−v) (the factor 3 of 3δ costs a constant). **Corollary S2p** (proved): (S2p) holds, with b^s in
   place of b^(s+1/3). **Corollary MF-NF** (proved): at a prime base with s ≥ 2, if every triple of valid prefixes meeting two

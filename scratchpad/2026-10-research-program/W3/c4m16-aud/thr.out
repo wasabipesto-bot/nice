@@ -1,0 +1,44 @@
+ln(53.27^14) = 55.655226, 53.27^14 = 1.481691e+24
+p=2 s0_proved=87 covered: 85..>=7213  intervals=1 proved-but-not-covered=0
+p=3 s0_proved=57 covered: 48..>=4551  intervals=1 proved-but-not-covered=0
+p=5 s0_proved=41 covered: 34..>=3106  intervals=1 proved-but-not-covered=0
+p=7 s0_proved=35 covered: 28..>=2569  intervals=1 proved-but-not-covered=0
+p=11 s0_proved=30 covered: 24..>=2085  intervals=1 proved-but-not-covered=0
+p=13 s0_proved=29 covered: 23..>=1949  intervals=1 proved-but-not-covered=0
+p=17 s0_proved=26 covered: 21..>=1764  intervals=1 proved-but-not-covered=0
+p=19 s0_proved=26 covered: 21..>=1698  intervals=1 proved-but-not-covered=0
+p=23 s0_proved=25 covered: 20..>=1594  intervals=1 proved-but-not-covered=0
+p=29 s0_proved=23 covered: 19..>=1484  intervals=1 proved-but-not-covered=0
+p=31 s0_proved=23 covered: 19..>=1456  intervals=1 proved-but-not-covered=0
+p=37 s0_proved=22 covered: 18..>=1384  intervals=1 proved-but-not-covered=0
+p=41 s0_proved=22 covered: 18..>=1346  intervals=1 proved-but-not-covered=0
+p=43 s0_proved=22 covered: 18..>=1329  intervals=1 proved-but-not-covered=0
+p=47 s0_proved=21 covered: 17..>=1298  intervals=1 proved-but-not-covered=0
+p=53 s0_proved=21 covered: 17..>=1259  intervals=1 proved-but-not-covered=0
+p=59 s0_proved=20 covered: 17..>=1226  intervals=1 proved-but-not-covered=0
+p=61 s0_proved=20 covered: 17..>=1216  intervals=1 proved-but-not-covered=0
+p=67 s0_proved=20 covered: 16..>=1189  intervals=1 proved-but-not-covered=0
+p=71 s0_proved=20 covered: 16..>=1172  intervals=1 proved-but-not-covered=0
+p=73 s0_proved=20 covered: 16..>=1165  intervals=1 proved-but-not-covered=0
+p=79 s0_proved=20 covered: 16..>=1144  intervals=1 proved-but-not-covered=0
+p=83 s0_proved=19 covered: 16..>=1131  intervals=1 proved-but-not-covered=0
+p=89 s0_proved=19 covered: 16..>=1113  intervals=1 proved-but-not-covered=0
+p=97 s0_proved=19 covered: 16..>=1092  intervals=1 proved-but-not-covered=0
+p=101 s0_proved=19 covered: 16..>=1083  intervals=1 proved-but-not-covered=0
+pinned prime bases, e = 1, s >= 2:
+  b=23 L=5 s=2 proved=0 covered=0 margin s-(19/3+ln(53.27^14)/ln b)=-22.083
+  b=43 L=9 s=4 proved=0 covered=0 margin s-(19/3+ln(53.27^14)/ln b)=-17.131
+  b=53 L=11 s=5 proved=0 covered=0 margin s-(19/3+ln(53.27^14)/ln b)=-15.351
+  b=73 L=15 s=7 proved=0 covered=0 margin s-(19/3+ln(53.27^14)/ln b)=-12.305
+  b=83 L=17 s=8 proved=0 covered=0 margin s-(19/3+ln(53.27^14)/ln b)=-10.928
+  b=103 L=21 s=10 proved=0 covered=0 margin s-(19/3+ln(53.27^14)/ln b)=-8.342
+  b=113 L=23 s=11 proved=0 covered=0 margin s-(19/3+ln(53.27^14)/ln b)=-7.106
+  b=163 L=33 s=16 proved=0 covered=1 margin s-(19/3+ln(53.27^14)/ln b)=-1.260
+  b=173 L=35 s=17 proved=0 covered=1 margin s-(19/3+ln(53.27^14)/ln b)=-0.133
+  b=193 L=39 s=19 proved=1 covered=1 margin s-(19/3+ln(53.27^14)/ln b)=2.091
+  b=223 L=45 s=22 proved=1 covered=1 margin s-(19/3+ln(53.27^14)/ln b)=5.374
+  b=233 L=47 s=23 proved=1 covered=1 margin s-(19/3+ln(53.27^14)/ln b)=6.457
+  b=263 L=53 s=26 proved=1 covered=1 margin s-(19/3+ln(53.27^14)/ln b)=9.679
+  b=283 L=57 s=28 proved=1 covered=1 margin s-(19/3+ln(53.27^14)/ln b)=11.808
+  b=293 L=59 s=29 proved=1 covered=1 margin s-(19/3+ln(53.27^14)/ln b)=12.869
+pinned total=108 proved=99 covered=101

@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.19 inserted above C4.18",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 219,
+  "old": "it closes only with a loss (ln(pB))^(1/3) in the constant, not checked by program\n  [J].",
+  "new": "it closes only with a loss (ln(pB))^(1/3) in the constant, not checked by program\n  [J] [2026-12-26: Theorem S2 without the logarithm is proved in C4.19; the upper ends and the window are gone, see C4.19].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 290,
+  "old": "so the pinned prime bases below 193 and from 1783 on; Theorem S2 without the logarithm;",
+  "new": "so the pinned prime bases below 193 and from 1783 on; Theorem S2 without the logarithm [2026-12-26: Theorem S2 without the logarithm is proved in C4.19; the upper ends and the window are gone, see C4.19];",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 590,
+  "old": "K = ⌊B/2⌋, and there is no hypothesis on fibres.\" [2026-12-25: the second form is used in C4.17 for an inverse statement and Theorem L.]",
+  "new": "K = ⌊B/2⌋, and there is no hypothesis on fibres.\" [2026-12-25: the second form is used in C4.17 for an inverse statement and Theorem L.] [2026-12-26: a form without the logarithm, with a smaller main coefficient, is Theorem S2′ of C4.19]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.18;",
+  "new": "- **Separated families (C4.5–C4.19;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 140,
+  "old": "At prime bases the bound with an absolute constant (1000) is now\n  proved for every rectangle when the block length lies in an explicit interval depending on the base (C4.18; at the program's\n  parameters, the prime bases with e = 1 from 193 to 1753; tested on no data, since no enumerable set lies in it); outside it\n  only special cases are proved (C4.16, C4.17), the exponent s + 4/3 stands, and the conjecture is open. No",
+  "new": "At prime bases the bound with an absolute constant (1000) is now\n  proved for every rectangle with at least two columns when the block length is above an explicit threshold depending on the\n  base (C4.19; at the program's parameters, every prime base with e = 1 from 193 on; the threshold lies far above every\n  enumerable set, so it is tested on no data); below the threshold and at composite bases it is not proved, and the conjecture\n  is open. No",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 474,
+  "old": "and with constant 1000 for every rectangle when s lies in an explicit\n    interval per prime base (C4.18; at the pinned parameters the prime bases with e = 1 from 193 to 1753). What is left is the\n    block lengths outside those intervals (every enumerable set among them) and composite bases; outside the intervals at prime\n    bases, the rectangles below T₀ in which every triple of prefixes and every triple of columns has a confinement count above\n    the target.",
+  "new": "and, with constant 1000, for every rectangle with at least two\n    columns when s is above an explicit threshold per prime base (C4.19; at the pinned parameters every prime base with e = 1\n    from 193 on). What is left is composite bases at e = 1 (there the two-column bound and an inverse statement are missing)\n    and, at prime bases, the block lengths below the threshold (every enumerable set among them), where the rectangles below\n    T₀ in which every triple of prefixes and every triple of columns has a confinement count above the target remain.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 482,
+  "old": "`W3/C4-M14.md`, `W3/C4-M15.md`.)",
+  "new": "`W3/C4-M14.md`, `W3/C4-M15.md`, `W3/C4-M16.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "6 COPY entries (C4.19); ID C4.19",
+  "times": 1
+ }
+]
