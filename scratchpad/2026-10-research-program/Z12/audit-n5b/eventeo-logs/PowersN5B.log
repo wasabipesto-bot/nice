@@ -1,0 +1,12 @@
+PowersN5B.lean:35:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+n5b_three_pow : ∀ (a : ℕ), 3 ^ a ∈ Niceness.primePowFamily ↔ a % 4 = 2
+n5b_five_pow : ∀ (a : ℕ), 5 ^ a ∈ Niceness.primePowFamily ↔ 2 ≤ a
+'n5b_three_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'n5b_five_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 5.0 s, peak RSS 6.63 GiB (6953164 KiB), exit 0

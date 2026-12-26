@@ -1,0 +1,17 @@
+{
+  "export_file_path": "~/research/nice1-port-audit2-cmp/n5b.ndjson",
+  "use_stdin": false,
+  "num_threads": 2,
+  "stack_size_bytes": 1073741824,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": ["Niceness.Audit.Corollaries.every_large_base_primePow", "Niceness.Audit.Corollaries.many_nice_primePow", "Niceness.primePowFamily",
+    "Niceness.Audit.Corollaries.every_large_base_pp", "Niceness.Audit.Corollaries.many_nice_pp",
+    "Niceness.Audit.Corollaries.every_large_base", "Niceness.Audit.Corollaries.many_nice", "Niceness.conjecture_one",
+    "Niceness.conj1", "Niceness.ppFamily", "Niceness.powTwoFamily", "Niceness.Nice", "Niceness.Pandigital"],
+  "pp_to_stdout": true,
+  "pp_options": {"proofs": false, "width": 120, "declar_sep": "\n\n"},
+  "print_success_message": true
+}

@@ -1,0 +1,142 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entry Z12.8 at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 123,
+  "old": "b mod 5 ≠ 1) the ones NOT covered are exactly 3^a with a ≡ 2 (mod 4) (9, 729, 59049, …) and 5^a with a ≥ 2.",
+  "new": "b mod 5 ≠ 1) the ones NOT covered are exactly 3^a with a ≡ 2 (mod 4) (9, 729, 59049, …) and 5^a with a ≥ 2 [2026-12-26: covered\n  in Z12.8, every admissible prime power].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 148,
+  "old": "Definitions: 29 changed (16 by replacing the family, 3 split by target, 10 other generalisations)",
+  "new": "Definitions: 29 changed (16 by replacing the family, 3 split by target, 10 other generalisations) [2026-12-26: the second audit,\n  Z12.8: the first heading lists 15 names and the third 11; 29 either way]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 160,
+  "old": "in the record covering powers of 3 and of 5, conditionally. Z12.4's count",
+  "new": "in the record covering powers of 3 and of 5, conditionally [2026-12-26: no longer: Z12.8 covers them]. Z12.4's count",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 3708,
+  "old": "statement in the record covering powers of 3 and of 5, conditionally.] **",
+  "new": "statement in the record covering powers of 3 and of 5, conditionally.] [2026-12-26: superseded for every admissible prime power by\n  Z12.8.] **",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 2074,
+  "old": "there, by the builders' account].",
+  "new": "there, by the builders' account] [2026-12-26: for every admissible prime power, Z12.8].",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "COPY Z12/AUDIT-N5B.md, Z12/audit-n5b; ID Z12.8",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "In work here: the powers of 3 and of 5 by the same\n  Lean method (nothing of it is recorded). Existence at prime powers is recorded as a result: the outside existence proof\n  generalised in Lean to every large prime-power base P^a with P ∉ {3, 5} (Z12.7; audited).",
+  "new": "In work here: nothing. Existence at prime powers is\n  recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,\n  Z12.8; audited twice).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 243,
+  "old": "3. **A nice number in every large base beyond the prime powers P^a, P ∉ {3, 5}** (P13). Existence is proved in Lean for\n   b = 2^k elsewhere (Z12.2) and here for every large prime power P^a with P ∉ {3, 5} and the admissible residues (Z12.7). Next,\n   in order of cost: (i) the powers of 3 with a ≡ 2 (mod 4) and the powers of 5 (a ≥ 2), which would complete the admissible\n   prime powers (the same Lean method; in work here, nothing recorded); (ii) every admissible base that is not a prime power,\n   first b = 2q (new mathematics:\n   no proof and no recorded route, since the block structure both proofs use is that of a prime power).",
+  "new": "3. **A nice number in every large base that is not a prime power, first b = 2q** (P13). Existence is proved in Lean for\n   b = 2^k elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8). What is left needs new mathematics:\n   no proof and no recorded route, since the block structure both proofs use is that of a prime power (at b = 2q the weak tail\n   law is proved at every depth for large b, TL.5, TL.6; existence is not touched by a tail law).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 250,
+  "old": "H1 is no longer needed for existence at prime powers with P ∉ {3, 5}\n   (Z12.7); it still carries EX.3 at the powers of 3 and 5 and the sharp constant of P15, and exact single-label resolution on\n   the middle digits",
+  "new": "H1 is no longer needed for existence at prime powers\n   (Z12.7, Z12.8); it still carries the sharp constant of P15, and exact single-label resolution on\n   the middle digits",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 380,
+  "old": "- **(P13) Existence of a nice number past conjecture 3: settled on 2^k and on the prime powers P^a with P ∉ {3, 5}; open\n  for the powers of 3 and 5 and for every base that is not a prime power.**",
+  "new": "- **(P13) Existence of a nice number past conjecture 3: settled on 2^k and on every admissible prime power; open for every\n  base that is not a prime power.**",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 383,
+  "old": "*Settled here (Z12.7; Lean, audited with a second\n  kernel):* the outside proof generalised: every sufficiently large prime-power base P^a with P ∉ {3, 5}, b mod 4 ≠ 3,\n  b mod 5 ≠ 1 has a nice number, and at least 11/25 of the main term many.",
+  "new": "*Settled here (Z12.7, Z12.8; Lean, audited twice, each time with a\n  second kernel):* the outside proof generalised: every sufficiently large prime-power base b = P^a (any prime P) with\n  b mod 4 ≠ 3, b mod 5 ≠ 1 has a nice number, and at least 11/25 of the main term many.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 388,
+  "old": "*Open:* (i) the powers of 3 with a ≡ 2 (mod 4) and the powers of 5 (a ≥ 2), which would complete the admissible prime\n  powers (in work here, not done; conditionally on H1 they are in EX.3); (ii) every admissible base that is not a prime power, first b = 2q",
+  "new": "*Open:* (i) every admissible base that is not a prime power, first b = 2q",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 393,
+  "old": "Z12.4's rate); (iv) the count at these prime powers",
+  "new": "Z12.4's rate); (iii) the count at these prime powers",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 392,
+  "old": "TL.6; existence at 2q is not touched by a tail law); (iii) an explicit threshold",
+  "new": "TL.6; existence at 2q is not touched by a tail law); (ii) an explicit threshold",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 555,
+  "old": "settled elsewhere for the family and here for every large prime power P^a with P ∉ {3, 5} (Z12.7; P13).",
+  "new": "settled elsewhere for the family and here for every large admissible prime power (Z12.7, Z12.8; P13).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 4,
+  "old": "(ours, in Lean and audited, Z12.7: the outside proof generalised to every sufficiently large prime-power base P^a with\nP ∉ {3, 5}, b mod 4 ≠ 3, b mod 5 ≠ 1, again with no explicit threshold;",
+  "new": "(ours, in Lean and audited twice, Z12.7, Z12.8: the outside proof generalised to every sufficiently large prime-power base\nwith b mod 4 ≠ 3 and b mod 5 ≠ 1, again existence only and with no explicit threshold;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "- **Beyond the conjecture's family, ours (Z12.7; Lean; the outside proof generalised; audited with a fresh build and a second kernel; the modified sources are not published):** a nice number in every sufficiently large prime-power base P^a with P ∉ {3, 5}, b mod 4 ≠ 3, b mod 5 ≠ 1; the threshold is not a number (at least 2^120000), and the powers of 3 and 5 and every base that is not a prime power are not covered.",
+  "new": "- **Beyond the conjecture's family, ours (Z12.7, Z12.8; Lean; the outside proof generalised; audited twice, each with a fresh build and a second kernel; checked by machine only; the modified sources are not published):** a nice number in every sufficiently large prime-power base with b mod 4 ≠ 3 and b mod 5 ≠ 1; existence only, the threshold is not a number (at least 2^120000), and every base that is not a prime power is not covered.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 17,
+  "old": "| 5 | A nice number in every sufficiently large prime-power base P^a, P ∉ {3, 5} (b mod 4 ≠ 3, b mod 5 ≠ 1) |",
+  "new": "| 5 | A nice number in every sufficiently large prime-power base with b mod 4 ≠ 3, b mod 5 ≠ 1 |",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 142,
+  "old": "section 5",
+  "new": "section 5 rewritten",
+  "times": 1
+ }
+]

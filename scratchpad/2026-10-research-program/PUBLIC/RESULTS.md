@@ -1,4 +1,4 @@
-# Results in brief (state of 2026-12-26)
+# Results in brief (state of 2026-12-26 20:46 UTC)
 
 A *nice number* in base b is an n whose square and cube together use each base-b digit exactly once (69 in base 10).
 Part 1: the results here that address a problem posed in public by someone else. Part 2: one more, chosen by us.
@@ -14,7 +14,7 @@ and its few definitions; as far as we know, only AI agents have. The main theore
 | 2 | Dan Stoyell's "niceness conjectures" 5, 6 (both forms), 7, 10; and 8, 9 | his published conjectures, in his own Lean statements | **Lean**; 8, 9: exact counts |
 | 3 | Stoyell's conjecture 12 (two-run nice numbers: only 69), with the classification behind it | his published conjecture | written proof and computations, AI referees; **not a Lean proof** |
 | 4 | Digits of n² and n³ together in a large base: number of distinct digits, histograms | no posed problem | **Lean** (law of large numbers); written, AI referees (the rest) |
-| 5 | A nice number in every sufficiently large prime-power base P^a, P ∉ {3, 5} (b mod 4 ≠ 3, b mod 5 ≠ 1) | the outside proof of conjecture 1 (bases 2^k), generalised | **Lean** (audited; the modified sources are not published) |
+| 5 | A nice number in every sufficiently large prime-power base with b mod 4 ≠ 3, b mod 5 ≠ 1 | the outside proof of conjecture 1 (bases 2^k), generalised | **Lean** (audited; the modified sources are not published) |
 
 ## Part 1: results that address a published problem
 
@@ -139,18 +139,19 @@ number of distinct values among the base-b digits of n² and n³.
 - **Start.** [`PUSH24/E/edge/AUDIT.md`](PUSH24/E/edge/AUDIT.md), §4, "The statements, in plain mathematics" (64
   lines). Ten minutes: compare §4.2 with the Lean statement `LLN` ([file](PUSH24/E/edge/Edge/LLN.lean), line 298).
 
-### 5. A nice number in every large prime-power base P^a with P ∉ {3, 5}
+### 5. A nice number in every large admissible prime-power base
 
-- **Statement.** There is a threshold B such that every base b ≥ B that is a power P^a of a prime P ∉ {3, 5}, with b ≢ 3 (mod 4)
-  and b ≢ 1 (mod 5), has a nice number, and indeed at least 11/25 of the main term M(b) = |A_b|·(b − 1)·b!/b^b many of them.
+- **Statement.** There is a threshold B such that every base b ≥ B that is a prime power P^a (any prime P, a ≥ 1) with
+  b ≢ 3 (mod 4) and b ≢ 1 (mod 5) has a nice number, and indeed at least 11/25 of the main term M(b) = |A_b|·(b − 1)·b!/b^b
+  many of them.
 - **Problem.** The outside Lean proof of Stoyell's conjecture 1 (perfperfperf, 2026-12-23) shows existence for b = 2^k (k ≥ 3,
-  4 ∤ k). This is that proof generalised in place to the prime powers above, by AI agents of this program on the lemmas of
-  our note N2 (`Z12/N2-ODD-PRIME-POWERS.md`).
-- **Checked.** Lean: `Niceness.Audit.Corollaries.every_large_base_pp` and `many_nice_pp`, over Stoyell's pinned definitions
-  (`Nice`, `niceList`) and the new `ppFamily`; audited by an AI agent that took no part in the port: a fresh build on Mathlib
-  alone (498 modules, no `sorry`), the three standard axioms, the statements' type closures, and the independent checker
-  nanoda ("Checked 60072 declarations with no errors"). The modified sources are not published; they are identified by
-  commit and patch hash in the audit.
-- **Not claimed.** A threshold one can compute with (the proof's is at least 2^120000) or any nice number exhibited; the powers
-  of 3 and of 5; any base that is not a prime power; any reading of the added proof lines by a person.
-- **Start.** [`Z12/AUDIT-N5.md`](Z12/AUDIT-N5.md), "The theorem in one sentence" and "Reservations" (30 lines).
+  4 ∤ k). This is that proof generalised in place to every admissible prime power, by AI agents of this program on the lemmas
+  of our note N2 (`Z12/N2-ODD-PRIME-POWERS.md`).
+- **Checked.** Lean: `Niceness.Audit.Corollaries.every_large_base_primePow` and `many_nice_primePow`, over Stoyell's pinned
+  definitions (`Nice`, `niceList`) and the new `primePowFamily`; audited twice, each time by an AI agent that took no part in
+  the port: a fresh build on Mathlib alone (498 modules, no `sorry`), the three standard axioms, the statements' type closures,
+  and the independent checker nanoda ("Checked 60093 declarations with no errors" in the second audit). Checked by machine
+  only. The modified sources are not published; they are identified by commit and patch hash in the audits.
+- **Not claimed.** A threshold one can compute with (the proof's is at least 2^120000) or any nice number exhibited; any base
+  that is not a prime power; anything at b ≡ 3 (mod 4) or b ≡ 1 (mod 5); any reading of the added proof lines by a person.
+- **Start.** [`Z12/AUDIT-N5B.md`](Z12/AUDIT-N5B.md), "The theorem in one sentence" and "Reservations" (32 lines).

@@ -5,6 +5,50 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z12.8 Existence of a nice number, and at least 11/25 of the main term many, in every sufficiently large prime-power base b = P^a (any prime P, a ≥ 1) with b mod 4 ≠ 3, b mod 5 ≠ 1, b ≥ 8: Z12.7 without its exclusion of the primes 3 and 5 (ours; a Lean proof: the outside package of Z12.2 generalised in place; audited independently here a second time: a fresh build on Mathlib alone, the axioms, the statements against the pinned definitions and against the first audit's record, a second kernel; the modified sources are not published) (2026-12-26; audit 19:21–20:39 UTC; `Z12/AUDIT-N5B.md`, evidence `Z12/audit-n5b/`)
+
+- **Limits first** (the audit's reservations, in its words where possible). (1) The threshold is not a number: the proof's B is at
+  least 2^120000, the same witness as in Z12.7 (the three legs did not change it): "nothing follows for any base one can compute
+  with". (2) Prime powers only: every base that is not a prime power is outside (10, 12, 14, 18, 20, …), and so is every
+  b ≡ 3 (mod 4) or ≡ 1 (mod 5) and b < 8. Within the two residue conditions no prime power ≥ 8 is left out; proved in Lean by
+  the audit: 3^a is in the family exactly when a ≡ 2 (mod 4), 5^a exactly when a ≥ 2. Whether a prime power outside the two
+  residue conditions can have a nice number is not a question of the audit: the theorem says nothing there. (3) Existence
+  only: no n constructed or bounded, no explicit value of the main term at any base. (4) Inherited: `eventual_bounds` and
+  `Joint.finite_bounds` unfold through the changed `Joint.fractions`, as in Z12.7; one `set_option exponentiation.threshold 512`
+  remains, a limit only. (5) Checked by machine only: the 384 lines the three legs add were not read as proofs; Mathlib's
+  compiled files taken as built; `leanchecker --fresh` not run. The modified sources are not published here: they are
+  identified by the commit `4b7358e74c02eb6d06b12800fa6f22d7ef7c9dba` (tree `8c27e8edaacf1130f2b9fe9db382b3bde7634f20`) of a
+  local repository and by the normalised sha256 of the patch against the audited sources of Z12.2,
+  `5145890c7f0ed5f8f3b13fa3b338a859f6133db0f736f0077bc2deee1a339d32` (115 files, 2,411 lines added, 1,094 removed; the three legs
+  alone: 52 files, 384 added, 207 removed).
+- **The statements** (check B): `Niceness.Audit.Corollaries.every_large_base_primePow : ∃ B, ∀ b ∈ primePowFamily, B ≤ b → ∃ n,
+  Nice b n` and `Niceness.Audit.Corollaries.many_nice_primePow : ∃ B, ∀ b ∈ primePowFamily, B ≤ b → 11 * Audit.mainTerm b ≤ 25 *
+  ↑(niceList b).length`, with `primePowFamily` = `{b | ∃ P a, Nat.Prime P ∧ 1 ≤ a ∧ b = P ^ a ∧ b % 4 ≠ 3 ∧ b % 5 ≠ 1 ∧ 8 ≤ b}`.
+  The audit's sentence: "There is a threshold B such that every base b ≥ B that is a prime power P^a (any prime P, a ≥ 1) with
+  b ≢ 3 (mod 4) and b ≢ 1 (mod 5) has a nice number (an n whose square and cube together use each digit of base b exactly
+  once), and indeed at least 11/25 of the main term M(b) = |A_b|·(b−1)·b!/b^b many of them." Z12.7's two theorems and the old
+  five print word for word as accepted in Z12.7 and are now corollaries (by `pp_mem_primePow` and `powTwo_mem_pp`).
+- **What was checked** (the audit, [verified]). The fresh build: 498 modules, 0 failures, 0 "declaration uses 'sorry'", 19
+  linter warnings, 54 minutes, every module compiled there. Axioms [propext, Classical.choice, Quot.sound]. The closure of the
+  two statements' TYPES: only unchanged definitions of the pinned statement files, `mainTerm`, and `primePowFamily` (new). The
+  pinned files' hashes equal those of Z12.2. Membership examples without `native_decide` (8, 9, 13, 25, 32, 125, 169, 729 in;
+  7, 11, 12, 16, 27, 81, 243 out). Since the commit of Z12.7: 1 definition added (`primePowFamily`), 18 changed by the family
+  name only (none in the type closure of a new or Z12.7 theorem; confirmed at kernel level), no `set_option`, axiom, `sorry` or
+  `native_decide` added, 6 theorems added, none removed; cumulative against the outside sources 29 definitions changed, 6 added,
+  0 removed. The second kernel (nanoda): "Checked 60093 declarations with no errors", permitted axioms exactly the three; its
+  print of the older theorems identical to the first audit's. The builders' patch equals the audit's own diff after
+  normalisation. The audit corrects a count of the first audit: its heading "family replaced (16)" lists 15 names and "other
+  generalisations (10)" lists 11 (29 either way).
+- **Whose work.** As Z12.7: the method and nearly all the text are the outside author's (the user perfperfperf); ours: the
+  generalisation, by AI agents of this program, three further legs on 2026-12-26, on the lemmas of our note N2 (Z12.5) for the
+  prime 5 (the fourth band) and the prime 3 (the branch p = 3), by the builders' account; the audit checks the theorems, not a
+  mapping to N2.
+- **What changes in our record.** Z12.7's reservation on the powers of 3 and 5 is removed by this entry. EX.3 (existence at
+  prime powers conditional on H1) is superseded for every admissible prime power: it no longer covers any base that this entry
+  does not. Z12.4's count remains for 2^k only. No status of any of the twelve conjectures changes.
+- **The audit's own slips.** One failed compile of a check file (a membership example's last tactic; fixed and recompiled); the
+  second-kernel run was looked at twice before its due time.
+
 ## EX.21 The joint law of a cube word ending at 2L, a square word around L and the low digits of n is within N^(−η) of uniform in total variation, for widths with a + c + z + κ < min(2/3, 1 − c, (6 − 4a)/7); the cube word alone for any a < 6/11; H1's conclusion when the flat positions lie inside the cube word (contributed by Lumen; pull request 184, issue 183; written; read twice here; not in Lean (the Lean file holds identities and small auxiliary lemmas; compiled here unmodified, exit 0, no warnings, the three standard axioms); asymptotic, nothing at any computable base) (2026-12-26; `contrib/lumen/dual-band/`; checks `contrib-checks/pr184/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26f.md`; Lean compile `contrib-checks/compile-2026-12-26f/REPORT.md`)
 
 - **Limits first.** No η, no threshold, nothing at a computable base (the contributor's own small-base total variations are 0.78,
@@ -76,7 +120,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   at least 2^120000, as in the audited package, "and nothing follows for any base one can compute with". (2) Which bases: the
   family `ppFamily` = {P^a : P prime, P ≠ 3, P ≠ 5, a ≥ 1, b mod 4 ≠ 3, b mod 5 ≠ 1, b ≥ 8}; every base that is not a prime
   power is outside, and so are all powers of 3 and of 5. (3) Among the admissible prime powers b ≥ 8 (b mod 4 ≠ 3,
-  b mod 5 ≠ 1) the ones NOT covered are exactly 3^a with a ≡ 2 (mod 4) (9, 729, 59049, …) and 5^a with a ≥ 2. (4) Existence
+  b mod 5 ≠ 1) the ones NOT covered are exactly 3^a with a ≡ 2 (mod 4) (9, 729, 59049, …) and 5^a with a ≥ 2 [2026-12-26: covered
+  in Z12.8, every admissible prime power]. (4) Existence
   only: no n is constructed or bounded; the count is a lower bound in terms of the main term, with no explicit value at any
   base. (5) Two OLD intermediate theorems (`eventual_bounds`, `Joint.finite_bounds`) print word for word as before but now
   unfold through the changed definition `Joint.fractions` ("odd" became "coprime to b"); on 2^k the two conditions define
@@ -100,7 +145,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   statement files and `mainTerm`, plus `ppFamily` (new). The pinned statement files' hashes equal those of Z12.2. Membership
   examples (8, 13, 17, 32, 169 in; 7, 27, 11, 16, 9, 25 out) compile without `native_decide`. The old five theorems print
   identically. Escape hatches: the one added `set_option exponentiation.threshold 512` (it raises a limit only).
-  Definitions: 29 changed (16 by replacing the family, 3 split by target, 10 other generalisations), 5 added, 0 removed; no
+  Definitions: 29 changed (16 by replacing the family, 3 split by target, 10 other generalisations) [2026-12-26: the second audit,
+  Z12.8: the first heading lists 15 names and the third 11; 29 either way], 5 added, 0 removed; no
   class, instance, inductive, notation, macro, syntax, opaque or axiom added, removed or changed. The second kernel (nanoda):
   "Checked 60072 declarations with no errors", permitted axioms exactly the three. The builders' patch equals the audit's
   own diff after normalisation.
@@ -111,7 +157,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   checks the theorem, not a mapping to those items, and no separate written proof of them exists.
 - **What changes in our record.** High-value item 3 (a nice number in every large base of a second family) is answered for these
   prime powers. EX.3 (existence at prime powers conditional on H1) is no longer the route there; it remains the only statement
-  in the record covering powers of 3 and of 5, conditionally. Z12.4's count (the model count up to 1 + O(b^(−1/9))) is for 2^k
+  in the record covering powers of 3 and of 5, conditionally [2026-12-26: no longer: Z12.8 covers them]. Z12.4's count (the model count up to 1 + O(b^(−1/9))) is for 2^k
   only and was not ported. No status of any of the twelve conjectures changes.
 
 ## C4.27 Conjecture 4 at e = 1: an explicit constant in the strip of the size bound, K = 2^(2^96035) for every b ≥ 2 and 1 ≤ s ≤ 7, and 1000 at every base with condition (A) (u = b^(1/48000) ≥ 2^40, τ(b) ≤ u: every b ≥ 2^(2^96032), none below 2^1,920,000); with C4.23 and C4.25 one explicit constant for every b ≥ 2 and s ≥ 1 (contributed by Lumen; pull request 180, issue 179; written; read twice here; not in Lean; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 13:59 UTC; `contrib/lumen/effective-strip/`; checks `contrib-checks/pr180/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26e.md`; Lean compile `contrib-checks/compile-2026-12-26e/REPORT.md`)
@@ -2025,7 +2071,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 - **Limits first.** N2's statement (there are c > 0 and B with #nice(b) ≥ c·M(b) for every odd admissible prime power b ≥ B) is not
   proved by anyone [2026-12-26: the existence statement is now proved in Lean for P ∉ {3, 5}, Z12.7; the missing items supplied
-  there, by the builders' account]. Every statement about the outside Lean package and the outside paper in the report is [L] (read as text; nothing was
+  there, by the builders' account] [2026-12-26: for every admissible prime power, Z12.8]. Every statement about the outside Lean package and the outside paper in the report is [L] (read as text; nothing was
   compiled for odd p). Missing, as the report's §4.2 lists them: M1, odd-p versions of the regenerated layer's statements D1 to D6 with
   checkable proofs (D4 and the bulk of D6 not checked line by line by anyone here for any p); M2, which further statements of that layer
   are needed (D7 to D10), undetermined by text [2026-12-26: D7 to D10 are outside the closure of the existence theorem, Z12.6]; M3, the sizes expressed through s, not re-derived; M4, the archive's own pass-through of
@@ -3659,7 +3705,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 ## EX.3 Conditional existence theorem: Lemma F′ (product form), the permutation lemma and named statements of the outside paper imply nice numbers in every large admissible prime-power base (written proof, one prover, one independent referee) (2026-12-23 05:52 and 06:01 UTC; `EX/CONDITIONAL.md`, `EX/c/`, `EX/REFEREE-CONDITIONAL.md`, `EX/d/`)
 
 - [2026-12-26: unconditionally proved in Lean for prime powers P^a with P ∉ {3, 5}, Z12.7; this theorem remains the only
-  statement in the record covering powers of 3 and of 5, conditionally.] **Theorem (conditional):** under H1, H2 and H3, for every sufficiently large admissible prime power b (b mod 5 ≠ 1,
+  statement in the record covering powers of 3 and of 5, conditionally.] [2026-12-26: superseded for every admissible prime power by
+  Z12.8.] **Theorem (conditional):** under H1, H2 and H3, for every sufficiently large admissible prime power b (b mod 5 ≠ 1,
   b mod 4 ≠ 3), #{n ∈ A_b : n nice} ≥ (1 − o(1))·(b − 1)·b!/b^b·|A_b|, the uniform model's count; in particular a nice number
   exists. All thresholds ineffective.
 - **H1 (Lemma F′, product form; open):** there is b₀ such that for every admissible prime power b ≥ b₀ (b mod 5 ≠ 1, b mod 4 ≠ 3; L = ⌈b/5⌉): if φ_j (j over the digit positions of n² and n³) are functions [b] → ℂ with |φ_j| ≤ 1, and a set 𝒥 of cube positions L + i with .01L ≤ i < .99L has |𝒥| ≥ c\*L and F(φ_j) ≤ η_b for j ∈ 𝒥, then |E_(n∈A_b) ∏_j φ_j(digit_j(n², n³))| ≤ e^(−Kb); here c\* = 5·10⁻¹⁸, η_b = (log b)^(−1/4), F(φ) = sup_(β∈ℝ) |mean_(d<b) φ(d)e(βd)|, and any fixed K > 1 + 2.2·ln 2 ≈ 2.53 suffices (K = 3 in the text).
