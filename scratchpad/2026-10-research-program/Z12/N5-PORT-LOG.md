@@ -458,25 +458,47 @@ Nothing here is a result: no statement about an odd base is proved until leg 14 
   `UpperLayout.upper_estimate` (`Many.Top` and UpperNormalize `normalize hf`). Nothing in Tariff or MiddleEstimate
   still needs b = 2^s; no `Dyadic` reader is left in the upper range.
 
-## Leg 14 (the family switch, SievePos, Corollaries, target theorems): in progress
+## Leg 14 (the family switch, SievePos, Corollaries, target theorems): done, commit `46f45a7` "after leg 14"
 
-- State (13:53 UTC, `date -u`): leg started 13:51; eventeo woken 13:52, hold file `~/research/keep-up.n5leg14`;
-  `STALE.txt` empty, tree clean at `ea26db6`. Checklist written before any edit; [ ] open, [x] done, [!] reported.
-- Checklist (log lines naming leg 14, and the design's rows):
-  [ ] L5: the whole tree compiles after the switch; `#print axioms` for the targets and `conjecture_one`.
-  [ ] L18: unused `he`/`hf` in `Diagonal.diagonal_subset`, `SeparationPair`, `BlockPairs`, `BridgeWeights` (if linted).
-  [ ] L115: AuxSelection `uniformAI`, `dense_uniformAI`, `section15AI`, `exponentialAI`, AuxVertical chain (`b=2^s`).
-  [ ] L134: `coefficient_from_masks` split by target (t = none without evenness).
-  [ ] L155: TokenKernel `size_facts`, `local_as_sum`, `local_tokens`, `pointwise_of_tokens` (`Even b`).
-  [ ] L183: `IntegralProducts` statement over the family.
-  [ ] L290: `two_ranges`, `order_card`, `token_formula`, `good_pair` (`Even b`); `alphabet_gap (Or.inr 9 ≤ b)`.
-  [ ] L331/L343: `Low.exterior`, `decouple_relative` and callers (family).
-  [ ] L419: `class_estimate`, `high_law`, `exterior_bound`, `same_lengths`, `band_roots`, `single_class` (family).
-  [ ] L423: `eventual_exterior` split by target; `family_not_three` for the new family.
-  [ ] L454: `all_lengths`, `bridge_at`, `make_rows`/`pack`, `BridgeInput`, `Core.band`, `UpperLayout.upper_estimate`.
-  [ ] D§1.3/1.4: `ppFamily`; `family_primePow`, `family_two_le`, `family_not_five`, `family_not_three`,
-      `family_mod_four`, `family_mod_five` for it (not `family_even`).
-  [ ] D§3 row 14: the 153 pass-through statements; `finite_bounds` and the A12 trio split by target;
-      SievePos `A_pos`, `digitSum_of_dvd` (Lemmas 2.3, 2.4); Corollaries.
-  [ ] D§3.1: `every_large_base_pp`, `many_nice_pp` for `ppFamily` (11·M ≤ 25·#nice); old statements as corollaries,
-      pinned files and `conjecture_one` untouched.
+- State (14:54 UTC, `date -u`): compiles, `STALE.txt` empty, `Corollaries` 14:52; commits `0e57f71` (step 1), `cde6a85`
+  (step 2), `46f45a7` "after leg 14" (empty); patches `port-after-leg14{-step1,-step2,}.patch`; eventeo off 14:54.
+- Checklist (13 log lines naming leg 14, and the design's rows), all [x]: L5 compile + axioms (below); L18 unused
+  `he`/`hf` removed (`diagonal_subset`, `diag_of_coincidence`, `spaced_sub`, `factor_weight`); L115 AuxSelection
+  `uniformAI` chain, AuxVertical: none in the targets' closure (query), left as the 2^k case; L134, L423 split by
+  target; L155, L290 A12 lemmas weakened; L183, L331, L343, L419, L454 switched; design §1, §3 row 14, §3.1 below.
+- Definition added: `Niceness.ppFamily` (Joint), design §1.4. Changed (split by target; same on 2^k): `Discrepancy`,
+  `Mixing`, `FixedError`: "∀ t, (t = none ∨ Even b) → …" in place of "∀ t".
+- Interface lemmas re-proved for `ppFamily` (no hypothesis on P): `family_primePow`, `family_two_le`, `family_not_five`,
+  `family_not_three`, `family_mod_four`, `family_mod_five`; `family_even` stays (2^k). New `Joint.powTwo_mem_pp`.
+- Switched to `ppFamily` (112 lines, 63 modules): every statement in the closure of `many_nice` that named the family
+  (110 found by a query of the elaborated environment). Kept on `powTwoFamily` (they state or feed only conj1, which
+  uses the swap targets): `MainEvaluation`, `reduction`, `uniform_of_projection`, `from_three_estimates`, TokenKernel
+  `TokenMixing`/`pointwise_of_tokens`/`from_tokens`, Assembly, `finite_conclusion`, `fixed_accuracy`, Levels, Ratio,
+  Sieve, Consequences, Exact (deviation from "153"): they reach the switched ones via `powTwo_mem_pp`, `family_even`.
+- Split by target ("t = none ∨ Even b" in place of `Even b`, t moved before it where it was explicit): Words
+  (3), IntegralJoint (4), Compatibility (4), Diagonal (3), FrequencySum, TokenKernel (3), PermTokens (4, `good_pair`:
+  `alphabet_gap (Or.inr _)` from its `1000·(…) ≤ b`), PermSparse (3), PermCode, PermDense (2), PermReserve, PermMass,
+  MixBoth, MixingRange (2), SparseSeries, `coefficient_of_indicator`, `coefficient_from_masks`,
+  `coefficient_from_products`, `permutation_l1`, `eventual_exterior`. `Even b` removed where unused: `exact_kernel`,
+  `block_series`, `sum_at_ref`, `sparse_size`, `spaced_choice`, `block_witness` (also its family).
+- Step 2 (linter): the family hypothesis, unused since leg 1, removed from the chain it named (28 theorems: `decode`,
+  `decode_inj`, `block_series`, `sum_at_ref`, `sparse_bound`, `separated_reduced`, `large_sieve(_pair)`, `sample_l1/2`,
+  `echo_off`, `restore`, PermMasks (4), `segment_energy`, `dense_bound`, `two_ranges`, PermExterior (2), PermProjection
+  (3), `inside_bound`, `shifted_formula`, `compare_formula`, `shifted_band`, `sparse_band`). Not done:
+  `allNet_entropy`'s unused section instance (leg 4b; a recompile from position 48).
+- New: `finite_bounds_pp` (`(hf : b ∈ ppFamily) (hb) {t} (he : t = none ∨ Even b) (h : Bounds p b t)`);
+  `SievePos.A_pos_pp` (`b ∈ ppFamily → 512 ≤ b → 0 < |A b|`, from `Low.full_sieve`, N2 2.3/2.4; old `A_pos`,
+  `digitSum_of_dvd` kept, P = 2); Corollaries `eventual_bounds_pp`, `many_nice_pp`, `every_large_base_pp`.
+  `finite_bounds`, `eventual_bounds`, `many_nice`, `every_large_base` are now corollaries, their `#check` output
+  identical to the audit's build (diffed); pinned files and `conjecture_one` untouched.
+- Targets (exact): `theorem many_nice_pp : ∃ B : ℕ, ∀ b ∈ ppFamily, B ≤ b → 11 * mainTerm b ≤ 25 *
+  ((niceList b).length : ℝ)`; `theorem every_large_base_pp : ∃ B : ℕ, ∀ b ∈ ppFamily, B ≤ b → ∃ n, Nice b n`.
+  `#print axioms` (own check file `~/research/nice1-port/check14/Axioms.lean`): both, the two old ones and
+  `Niceness.conjecture_one`: `[propext, Classical.choice, Quot.sound]`. Closure of `every_large_base_pp`: 0
+  declarations with `powTwoFamily` in their type, 64 with `ppFamily`.
+- Compiled: 450 Lean processes 13:57–14:52, 2,629 s (step 1: 290, 1,699 s; step 2: 160, 930 s), all exit 0, first
+  attempt, no refusals. Warnings left: the audit's own and leg 4b's. No `set_option`, heartbeats or axioms added.
+
+## Leg 15 (P = 5, first leg: `legal_bands` four bands, its call sites, `full_sieve`): in progress
+
+- State (17:16 UTC, `date -u`): edits made (Bands, 20 call-site modules, LowSieve band_zero); first compile from Bands next.

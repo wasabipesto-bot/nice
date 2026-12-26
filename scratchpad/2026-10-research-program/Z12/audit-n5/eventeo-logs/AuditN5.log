@@ -1,0 +1,9 @@
+Audit.Corollaries.every_large_base_pp : ∃ B, ∀ b ∈ ppFamily, B ≤ b → ∃ n, Nice b n
+Audit.Corollaries.many_nice_pp : ∃ B, ∀ b ∈ ppFamily, B ≤ b → 11 * Audit.mainTerm b ≤ 25 * ↑(niceList b).length
+@Audit.Joint.powTwo_mem_pp : ∀ {b : ℕ}, b ∈ powTwoFamily → b ∈ ppFamily
+def Niceness.ppFamily : Set ℕ :=
+{b | ∃ P a, Nat.Prime P ∧ P ≠ 3 ∧ P ≠ 5 ∧ 1 ≤ a ∧ b = P ^ a ∧ b % 4 ≠ 3 ∧ b % 5 ≠ 1 ∧ 8 ≤ b}
+'Niceness.Audit.Corollaries.every_large_base_pp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice_pp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Joint.powTwo_mem_pp' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 5.1 s, peak RSS 6.61 GiB (6930656 KiB), exit 0

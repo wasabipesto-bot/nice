@@ -1,0 +1,114 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entry Z12.7 at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 266,
+  "old": "- **The consumers** (the report's §2). 74 declarations",
+  "new": "- [2026-12-26: generalised to prime powers in Z12.7.] **The consumers** (the report's §2). 74 declarations",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 1961,
+  "old": "for every odd admissible prime power b ≥ B) is not\n  proved by anyone.",
+  "new": "for every odd admissible prime power b ≥ B) is not\n  proved by anyone [2026-12-26: the existence statement is now proved in Lean for P ∉ {3, 5}, Z12.7; the missing items supplied\n  there, by the builders' account].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 3596,
+  "old": "- **Theorem (conditional):** under H1, H2 and H3, for every sufficiently large admissible prime power b",
+  "new": "- [2026-12-26: unconditionally proved in Lean for prime powers P^a with P ∉ {3, 5}, Z12.7; this theorem remains the only\n  statement in the record covering powers of 3 and of 5, conditionally.] **Theorem (conditional):** under H1, H2 and H3, for every sufficiently large admissible prime power b",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 2365,
+  "old": "- **This is not our result.** The audit accepts the Lean;",
+  "new": "- [2026-12-26: generalised to prime powers in Z12.7; the audited package itself is unchanged.] **This is not our result.** The audit accepts the Lean;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "COPY Z12/AUDIT-N5.md, Z12/audit-n5 (comment on its own line); ID Z12.7",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "In work here since 2026-12-26: existence at odd admissible prime powers\n  (P13): a Lean version of the outside existence proof for b = p^a (nothing of it is recorded); recorded so far: the measurement Z12.6.",
+  "new": "In work here: nothing. Existence at prime\n  powers is recorded as a result: the outside existence proof generalised in Lean to every large prime-power base P^a with\n  P ∉ {3, 5} (Z12.7; audited).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 234,
+  "old": "3. **A nice number in every large base of a second family** (P13). Existence is settled only for b = 2^k. Nearest: the odd\n   admissible prime powers: the argument D10 is not used by the existence theorem (Z12.6); what is missing is M1, M3, M4, M5\n   of Z12.5, which a Lean version for b = p^a would settle at once; in work here; then b = 2q.",
+  "new": "3. **A nice number in every large base beyond the prime powers P^a, P ∉ {3, 5}** (P13). Existence is proved in Lean for\n   b = 2^k elsewhere (Z12.2) and here for every large prime power P^a with P ∉ {3, 5} and the admissible residues (Z12.7). Next,\n   in order of cost: (i) the powers of 3 with a ≡ 2 (mod 4) and the powers of 5 (a ≥ 2), which would complete the admissible\n   prime powers (the same Lean method); (ii) every admissible base that is not a prime power, first b = 2q (new mathematics:\n   no proof and no recorded route, since the block structure both proofs use is that of a prime power).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 241,
+  "old": "then H1. H1 carries our conditional existence theorem for odd prime\n   powers (EX.3) and the sharp constant of P15; exact single-label resolution on the middle digits is the obstruction behind\n   conjecture 4 and every listing question (2(g)).",
+  "new": "then H1. H1 is no longer needed for existence at prime powers with P ∉ {3, 5}\n   (Z12.7); it still carries EX.3 at the powers of 3 and 5 and the sharp constant of P15, and exact single-label resolution on\n   the middle digits is the obstruction behind conjecture 4 and every listing question (2(g)): its value is now the listing\n   side and the sharp constants, not existence at prime powers.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 371,
+  "old": "P13 head paragraph",
+  "new": "rewritten to the current state",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 4,
+  "old": "(our own conditional route to existence: [`OPEN.md`](OPEN.md) P13, `EX/`)",
+  "new": "(ours, in Lean and audited, Z12.7: the outside proof generalised to every sufficiently large prime-power base P^a with\nP ∉ {3, 5}, b mod 4 ≠ 3, b mod 5 ≠ 1, again with no explicit threshold; [`OPEN.md`](OPEN.md) P13)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "- **Ours, on top of the outside proof (Z12.4;",
+  "new": "- **Beyond the conjecture's family, ours (Z12.7; Lean; the outside proof generalised; audited with a fresh build and a second kernel; the modified sources are not published):** a nice number in every sufficiently large prime-power base P^a with P ∉ {3, 5}, b mod 4 ≠ 3, b mod 5 ≠ 1; the threshold is not a number (at least 2^120000), and the powers of 3 and 5 and every base that is not a prime power are not covered.\n- **Ours, on top of the outside proof (Z12.4;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 1,
+  "old": "# Results in brief (state of 2026-12-23)",
+  "new": "# Results in brief (state of 2026-12-26)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 16,
+  "old": "| 4 | Digits of n² and n³ together in a large base: number of distinct digits, histograms | no posed problem | **Lean** (law of large numbers); written, AI referees (the rest) |",
+  "new": "| 4 | Digits of n² and n³ together in a large base: number of distinct digits, histograms | no posed problem | **Lean** (law of large numbers); written, AI referees (the rest) |\n| 5 | A nice number in every sufficiently large prime-power base P^a, P ∉ {3, 5} (b mod 4 ≠ 3, b mod 5 ≠ 1) | the outside proof of conjecture 1 (bases 2^k), generalised | **Lean** (audited; the modified sources are not published) |",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 113,
+  "old": "## Part 2: one further result",
+  "new": "## Part 2: further results",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 0,
+  "old": "",
+  "new": "row 5 and section 5; date; Part 2 title",
+  "times": 1
+ }
+]

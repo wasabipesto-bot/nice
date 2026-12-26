@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 14:27 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 17:13 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,8 +27,10 @@ Updated 2026-12-26 14:27 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing; under check: nothing. In work here since 2026-12-26: existence at odd admissible prime powers
-  (P13): a Lean version of the outside existence proof for b = p^a (nothing of it is recorded); recorded so far: the measurement Z12.6. Pull requests 46 to 180 are checked and recorded; every
+- **(e) Claims and checks.** Claimed: nothing; under check: nothing. In work here: the powers of 3 and of 5 by the same
+  Lean method (nothing of it is recorded). Existence at prime powers is recorded as a result: the outside existence proof
+  generalised in Lean to every large prime-power base P^a with P ∉ {3, 5} (Z12.7; audited). Pull requests 46 to 180 are
+  checked and recorded; every
   claim up to issue 179 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
@@ -230,14 +232,18 @@ names the item (for example `claim: P16`).
    are compiled, the links are not); (iii) on the proving side, **a query statement that C4.24 leaves open** (restricted to the
    join's own classes, to alive suffixes or to large arrays), since WQ as quantified is closed under that conjecture. None of
    this decides conjecture 4, which stays the one open conjecture of the twelve.
-3. **A nice number in every large base of a second family** (P13). Existence is settled only for b = 2^k. Nearest: the odd
-   admissible prime powers: the argument D10 is not used by the existence theorem (Z12.6); what is missing is M1, M3, M4, M5
-   of Z12.5, which a Lean version for b = p^a would settle at once; in work here; then b = 2q.
+3. **A nice number in every large base beyond the prime powers P^a, P ∉ {3, 5}** (P13). Existence is proved in Lean for
+   b = 2^k elsewhere (Z12.2) and here for every large prime power P^a with P ∉ {3, 5} and the admissible residues (Z12.7). Next,
+   in order of cost: (i) the powers of 3 with a ≡ 2 (mod 4) and the powers of 5 (a ≥ 2), which would complete the admissible
+   prime powers (the same Lean method; in work here, nothing recorded); (ii) every admissible base that is not a prime power,
+   first b = 2q (new mathematics:
+   no proof and no recorded route, since the block structure both proofs use is that of a prime power).
 4. **The middle digits** (P13: H1 and its open parts). (O1), the pure lemma in the full range, is settled in writing (EX.18,
    contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions; a first step with at most ηL/2 free
-   positions, EX.19), then H1. H1 carries our conditional existence theorem for odd prime
-   powers (EX.3) and the sharp constant of P15; exact single-label resolution on the middle digits is the obstruction behind
-   conjecture 4 and every listing question (2(g)).
+   positions, EX.19), then H1. H1 is no longer needed for existence at prime powers with P ∉ {3, 5}
+   (Z12.7); it still carries EX.3 at the powers of 3 and 5 and the sharp constant of P15, and exact single-label resolution on
+   the middle digits is the obstruction behind conjecture 4 and every listing question (2(g)): its value is now the listing
+   side and the sharp constants, not existence at prime powers.
 5. **Conjecture 12 in Lean, complete** (2(x)): the 11 remaining hypotheses of `F12S/conj12s/`. Each one proved is recorded on
    its own.
 6. **Explicit thresholds** where the record has none or an astronomical one: conjecture 1 (at least 2^120000) and conjecture 3
@@ -364,21 +370,22 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   degree, which lies between 0.312 and 0.747 by proof and about 0.19–0.22 at b = 30, 40 by floating-point LP (an extrapolation
   suggests about 0.33, not evidence of the constant), and the whole question with the real constraints (leading digits, digit
   sum, two words, block laws)"; Lean for MB.1 and MB.2 (`MB/`, `W2/P12-MOMENT.md`).
-- **(P13) Existence of a nice number past conjecture 3: settled elsewhere on the family 2^k; open for odd prime powers and other
-  bases.** *Settled elsewhere (Z12.2, Z12.3):* a nice number in every large base b = 2^k (k ≥ 3, 4 ∤ k), at 0.44 to 1.64 of the
-  model count, in Lean, audited here; and, ours on top of it (Z12.4; Lean, audited), #nice(b) = (1 + O(b^(−1/9)))·M_b on that family; the threshold is not a number (at least 2^120000) and no nice number is exhibited (for
-  4 | k there is nothing to prove: I_b = ∅). The outside proof proves neither H1 nor (Δ-H1_K); H1 and the line below are untouched
-  as statements and superseded as the route to existence on the family; EX.3 below stays the only statement of our record for odd
-  prime powers, conditional on H1 there. *Open now (`Z12/CONSEQUENCES.md` §3):* odd admissible prime powers ("yes in writing, with
-  work; not in Lean without a new base layer", a judgement; ten replacement lemmas are proved and refereed, Z12.5; missing: M1, M3, M4, M5 of
-  `Z12/N2-ODD-PRIME-POWERS.md` §4.2 (M2 settled by the measurement Z12.6: the argument D10 with q⁶ | b and D7 to D9 are not in
-  the closure of the existence theorem; the swap labels of row A12 are, and need a restatement); a Lean version for b = p^a is in
-  work here); admissible bases that are not prime powers ("not as it stands"; at b = 2q (q prime) the weak tail law holds at every depth
-  1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5, contributed; earlier ranges TL.2, TL.3; the
-  exact one-step law of the tree: TL.4), and for every sufficiently large 2q by TL.6; open: small b; the tail law in form (a) with a
-  known constant below the threshold; existence of a nice number at 2q, which no tail law touches); an explicit threshold (also
-  for Z12.4's rate); an explicit second nice number (none can be
-  written down in the range the proof covers). What follows is our line as it stood. *Target:* a nice number in every large admissible prime-power
+- **(P13) Existence of a nice number past conjecture 3: settled on 2^k and on the prime powers P^a with P ∉ {3, 5}; open
+  for the powers of 3 and 5 and for every base that is not a prime power.** *Settled elsewhere (Z12.2, Z12.3):* a nice number in
+  every large base b = 2^k (k ≥ 3, 4 ∤ k), at 0.44 to 1.64 of the model count, in Lean, audited here; and, ours on top of it
+  (Z12.4; Lean, audited), #nice(b) = (1 + O(b^(−1/9)))·M_b on that family. *Settled here (Z12.7; Lean, audited with a second
+  kernel):* the outside proof generalised: every sufficiently large prime-power base P^a with P ∉ {3, 5}, b mod 4 ≠ 3,
+  b mod 5 ≠ 1 has a nice number, and at least 11/25 of the main term many. In both the threshold is not a number (at least
+  2^120000) and no nice number is exhibited (for 4 | k there is nothing to prove: I_b = ∅). The outside proof proves neither
+  H1 nor (Δ-H1_K); H1 and the line below are untouched as statements and are no longer the route to existence at these prime
+  powers. *Open:* (i) the powers of 3 with a ≡ 2 (mod 4) and the powers of 5 (a ≥ 2), which would complete the admissible prime
+  powers (in work here, not done; conditionally on H1 they are in EX.3); (ii) every admissible base that is not a prime power, first b = 2q
+  (no proof and no recorded route: the block structure both proofs use is that of a prime power; at b = 2q (q prime) the weak
+  tail law holds at every depth 1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5,
+  contributed; earlier ranges TL.2, TL.3; the exact one-step law of the tree: TL.4), and for every sufficiently large 2q by
+  TL.6; existence at 2q is not touched by a tail law); (iii) an explicit threshold (the proof's is at least 2^120000; also for
+  Z12.4's rate); (iv) the count at these prime powers (the analogue of Z12.4); an explicit second nice number (none can be
+  written down in the range the proofs cover). What follows is our line as it stood. *Target:* a nice number in every large admissible prime-power
   base, at the model rate. *Checked (one prover, one independent referee; EX.3):* a conditional theorem: if H1 below
   holds, then for every sufficiently large admissible prime power b, #nice ≥ (1 − o(1))·(b − 1)·b!/b^b·|A_b|, the uniform
   model's count. It also uses the permutation phase lemma (two independent readers, EX.2) and written statements of the
@@ -535,7 +542,7 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   - 3: proved in Lean elsewhere for b = 2ᵏ (zeolite311, `github.com/zeolite311/Nice3-proof`, commit `389b0ab`; audited here, `Z3/AUDIT-LEAN.md`) and in writing for every
     admissible prime power at the model rate; the exterior clause alone holds at the model rate, two-sided (paper §8 (1)).
     Left here: Lean for odd prime powers, for the constant 1 − o(1) and for the companion's two theorems; an explicit
-    threshold; nice numbers themselves: settled elsewhere for the family (P13).
+    threshold; nice numbers themselves: settled elsewhere for the family and here for every large prime power P^a with P ∉ {3, 5} (Z12.7; P13).
   - 4: Hopcroft-hard for arbitrary lists; under the Orthogonal Vectors conjecture its relative with one fixed forbidden
     set has no M^(2−δ) algorithm (C4.1), so an algorithm must use the forced digits or the lists' structure. On dense lists
     with a shortened window an asymptotic M^(2−δ) algorithm exists (C4.2, δ = 1/16 and 1/40), with no saving at any
