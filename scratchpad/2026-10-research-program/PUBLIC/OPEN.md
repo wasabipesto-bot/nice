@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 23:01 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 23:42 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,7 +27,8 @@ Updated 2026-12-26 23:01 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing; under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: the moderate constant of the size bound in the short strip, for b ≥ 210 and 2 ≤ s ≤ 7
+  (item 2(i) of the high-value list in section 2; issue 187, Lumen); under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9, Z12.10 and Z12.11. Pull requests
   46 to 186 are checked and recorded; every
@@ -240,7 +241,8 @@ names the item (for example `claim: P16`).
    C4.25, C4.26, C4.27, contributed; P16 and P17 answered), and in Lean with constant 1000 when |X| ≤ 100H or |Y| ≥ 11H,
    H = b^(1/6)·√B (C4.28). What is open and worth most on this line, in this order: (i) **a constant of moderate size in the strip
    b ≥ 210, 1 ≤ s ≤ 7 for |X| > 100H, 2 ≤ |Y| < 11H at the bases where condition (A) of C4.27 fails** (all computable ones;
-   at s = 1 with 210 ≤ b ≤ 1000 all content lies there): the constant there is explicit but astronomically large
+   at s = 1 with 210 ≤ b ≤ 1000 all content lies there; claimed for 2 ≤ s ≤ 7, issue 187, so that s = 1 is the unclaimed
+   part): the constant there is explicit but astronomically large
    (K = 2^(2^96035), C4.27); a moderate constant would change no status, since the size bound does not decide conjecture 4;
    (ii) **a Lean proof of the size bound for |X| > 100H, 2 ≤ |Y| < 11H** (the rest is in Lean, C4.28); (iii) on the proving side, **a query statement that C4.24 leaves open** (restricted to the
    join's own classes, to alive suffixes or to large arrays), since WQ as quantified is closed under that conjecture. None of
