@@ -499,6 +499,115 @@ Nothing here is a result: no statement about an odd base is proved until leg 14 
 - Compiled: 450 Lean processes 13:57–14:52, 2,629 s (step 1: 290, 1,699 s; step 2: 160, 930 s), all exit 0, first
   attempt, no refusals. Warnings left: the audit's own and leg 4b's. No `set_option`, heartbeats or axioms added.
 
-## Leg 15 (P = 5, first leg: `legal_bands` four bands, its call sites, `full_sieve`): in progress
+## Leg 15 (P = 5, first leg: `legal_bands` with four bands, its call sites, `full_sieve`): done, commit `647bc47` "after leg 15"
 
-- State (17:16 UTC, `date -u`): edits made (Bands, 20 call-site modules, LowSieve band_zero); first compile from Bands next.
+- State (17:48 UTC, `date -u`): the tree compiles, `STALE.txt` empty, `Audit` and `Corollaries` compiled 17:47 after
+  the last edit; local commits `b08ab0d` "leg 15 step 1", `647bc47` "after leg 15" (empty); patch
+  `port-after-leg15.patch` (115 files) in the unsynced folder. Leg started 17:11; eventeo woken 17:12, hold file
+  `~/research/keep-up.n5leg15`, removed at the end.
+- Restated: `Joint.legal_bands`: hypothesis "5 does not divide b" removed (only `2 ≤ b`); conclusion the four-way
+  disjunction of Lemma 2.2, the fourth alternative "5·L = b ∧ len(n²) = 2L ∧ len(n³) = 3L" (it implies 5 ∣ b).
+  The proof is the old `omega` without the line excluding b = 5L. `Joint.has_room`: the same hypothesis removed
+  (Room holds in band 4). `Circle.coefficient_of_indicator`: "5 does not divide b" removed (it was only passed to
+  `has_room`). `Low.full_sieve`: "5 does not divide b" removed (hypotheses now 512 ≤ b, b mod 5 ≠ 1, b even or
+  b ≡ 1 (mod 4)); case b mod 5 = 0 added.
+- New lemma (LowSieve, private, N2 Lemma 2.4 for the fourth band, size): `band_zero`: "(hb : 512 ≤ b) {ρ} (hρ : ρ <
+  b-1) (hcl : ρ^2 + ρ^3 ≡ b*(b-1)/2 [MOD b-1]) (hm : b%5 = 0) : b^(rootLen b - 2) ≤ (A b).card" (roots in
+  [b²−2b, b²)·b^(L−2) in the class ρ, through leg 9's `band_count` with u = 3, v = 5). Interface lemmas: none
+  added. Definitions or fields changed: none. No heartbeats or `set_option` added.
+- Call sites (all 16 places of Table B row A9 plus the others): `legal_bands` 15 (LowComplete 3, WeylMasked,
+  PairedLayoutF, StripPieces, ManyAddresses, MiddlePositions, PermBands 2, MixConstants 2, SparseAll 3) and the one
+  in `has_room`: no fourth branch needed in any proof (each ends in `omega`, which closes band 4 as N2's table says),
+  but where no lower bound on b was in context (PermBands `two_bands` and `long_cores`, SparseAll `all_lengths`,
+  StripPieces `Scale.limits`, ManyAddresses `place_lt`, PairedLayoutF `Scale.factor_eq`) a line `have :=
+  family_two_le …` was added: with 5L = b, b = 0 would give L = 0. `has_room` 8 (PermFar, BridgeConclusion, PermMany,
+  FiniteBound 2, LowSieve, MixingTheorem 2) and `from_three_estimates` (Bands), `coefficient_of_indicator` 1
+  (IntegralConclusion), `full_sieve` 7 (WeylMasked 2, ManyTail, MiddleRate, UpperNormalize, LowSieve, SievePos):
+  the argument `family_not_five hf` dropped. No consumer was left with a 5 ∤ b hypothesis.
+- Deviations: none from the design. Item 3 (`full_sieve`, fourth band) done in the same recompile.
+- Compiled: 280 Lean processes 17:17–17:47, 1,672 s, one recompile from `Bands`; one failure (PermBands: `omega`
+  without `2 ≤ b` in band 4, fixed as above), no refusals. No warnings in edited modules (warnings only in
+  WindowChoices, Particle*, ManyStripEdges, as in earlier legs).
+- For leg 16: no declaration in the tree still excludes 5 except (1) the definition `Niceness.ppFamily` (`P ≠ 5`;
+  kept word for word, as the leg's brief says) and (2) the interface lemma `Joint.family_not_five`, which now has
+  NO user. The other interface lemmas (`family_primePow`, `family_two_le`, `family_not_three`, `family_mod_four`,
+  `family_mod_five`) are true for b = 5^a too. So for P = 5 what remains is the new family with P = 5 admitted,
+  these five lemmas re-proved for it, and the new target theorems (the final leg's work); the old `Ratio`,
+  `AuxParameters`, `SievePos.A_pos` mod-5 arguments are the 2^k case only.
+
+## Leg 16 (P = 3: the Fourier side, then the start side): done, commit `f90998d` "after leg 16"
+
+- State (18:39 UTC, `date -u`): the tree compiles, `STALE.txt` empty, `Audit` and `Corollaries` compiled 18:38 after
+  the last edit; local commits `02e7abe` "leg 16 step 1" (18:24), `f90998d` "after leg 16"; patches
+  `port-after-leg16-step1.patch`, `port-after-leg16.patch` (115 files) in the unsynced folder. Leg started 17:51;
+  eventeo woken 17:52, hold file `~/research/keep-up.n5leg16` removed, eventeo powered off 18:38 by `off_if_idle.sh`.
+- Step 1 (Fourier side). New lemmas (LowFourier, `Niceness.C3`; N2 Lemma 2.9, branch p = 3, block form):
+  `three_mode_block`: "(c u v t : ℕ) (h : ¬3 ∣ u ∨ ¬3 ∣ v) : ((range (3^c)).filter (fun i => 3^c*3^c*3 ∣
+  2*u*(t+i)+3*v*(t+i)^2)).card ≤ 2" (3 ∤ u: the root is a multiple of 3^c; 3 ∣ u: divide by 3, then `pp_split`
+  as for p ≥ 5 with v a unit); `three_primitive_modes`: "(hv : ¬3 ∣ u ∨ ¬3 ∣ v) (hq : 3^(2*c+1) ∣ Q) (hb : Q ∣ B) :
+  3^c * ((range B).filter (fun x => Q ∣ 2*u*x+3*v*x^2)).card ≤ B*2". Like leg 6's form (N ≤ 2p^⌈t/2⌉) it is weaker
+  than Lemma 2.9 but closes Corollary 2.9′ at X = 3^a: c = a needs 2a + 1 ≤ t, and t ≥ k + 1 ≥ 2a + 2.
+  Restated (hypothesis `p₀ ≠ 3` removed; constants unchanged): `pp_active_count` (case p₀ = 3 added), `mode_energy`,
+  `low_grid_mixing`, `uniform_energy`, `actual_mixing`, `weighted_mixing`, `reduced_low_mixing`,
+  `dyadic_transfer_bound`, `low_pair_bound` (LowFourier); `Low.weighted_line`, `Low.block_mix` (LowMix);
+  `Low.block_step`, `Low.adjacent`, `Low.transfer` (LowTransfer). Call sites: `inventory_low`, `high_first`.
+- Step 2 (start side). `Low.low_failures`: `p ≠ 3` removed, conclusion "≤ 2 * (b^k * startCost k F.card)" for every p
+  (was without the 2; a weaker bound for all p, as the brief allows); p = 3 case: `pp_low (ppScale_three …)` and
+  2^(s/3) ≤ 2·3^⌊(A+1)/3⌋ (cubes: 2^s ≤ 3^A ≤ 3·3^(3j) ≤ (2·3^j)^3). `Low.mean_start`: `p ≠ 3` removed, constant 3 → 6.
+  `Low.inventory_start`: `p ≠ 3` removed, statement otherwise word for word (hypothesis 1000·(2T+10)² ≤ 2^(s/3) kept):
+  the factor 2 is absorbed by its own slack, (2T+10)² ≥ 2·startCost(T, 4); N2's 2000 is not needed.
+  `inventory_low`, `high_first`, `independent_bound`, `exterior` (LowInit, LowExterior), `exterior_bound`
+  (LowComplete): `p ≠ 3` removed. `eventual_exterior`: statement unchanged; its `P ≠ 3` step (the one use of
+  `Joint.family_not_three`) deleted.
+- Definitions or fields changed: none (`ppFamily` untouched). Interface lemmas added: none. No `set_option`,
+  heartbeats or axioms; `#print axioms` in `Audit` unchanged ([propext, Classical.choice, Quot.sound]).
+- Deviations: none from the brief; the doubled constant stops at `inventory_start` (inside its proof).
+- Compiled: step 1 239 Lean processes 17:56–18:23, 1,519 s; step 2 110 processes 18:24–18:38, 760 s; all exit 0,
+  first attempt, no refusals. No warnings in edited modules after step 2 (step 1 left an unused `h3` in
+  `high_first`, removed in step 2); other warnings the audit's own (WindowChoices, Particle*, Many*, BucketReduction).
+- For leg 17: `Joint.family_not_three` has NO user. Still excluding 3 in the tree: (1) the definition
+  `Niceness.ppFamily` (`P ≠ 3`, `P ≠ 5`; kept word for word); (2) `Joint.family_not_three` (true, unused);
+  (3) case lemmas used only in their p ∉ {2, 3} branch: `C3.pp_mode_block`, `C3.pp_primitive_modes` (LowFourier),
+  `C3.ppScale_of` (LowArithmetic). No consumer in the proof chain takes `p ≠ 3`. What remains for P ∈ {3, 5}: the
+  new family, its interface lemmas re-proved (`family_primePow`, `family_two_le`, `family_mod_four`,
+  `family_mod_five`), and the target theorems.
+
+## Leg 17 (the family of all admissible prime powers, `primePowFamily`; the new targets): done, commit `4b7358e` "after leg 17"
+
+- State (19:18 UTC, `date -u`): the tree compiles, `STALE.txt` empty, `Audit` 19:15 and `Corollaries` 19:15 compiled after
+  the last edit; local commit `4b7358e` "after leg 17" (from `f90998d`); patch `port-after-leg17.patch` (115 files) in
+  the unsynced folder. Leg started 18:40; eventeo woken 18:41, hold file `~/research/keep-up.n5leg17` removed, eventeo off 19:18.
+- Definition added (Joint, beside `ppFamily`): `def primePowFamily : Set ℕ := {b | ∃ P a, P.Prime ∧ 1 ≤ a ∧ b = P ^ a ∧
+  b % 4 ≠ 3 ∧ b % 5 ≠ 1 ∧ 8 ≤ b}` (as `_root_.Niceness.primePowFamily`). New lemma `Joint.pp_mem_primePow : b ∈ ppFamily →
+  b ∈ primePowFamily` (drops the two exclusions). No other definition added.
+- Targets (Corollaries, exact): `theorem many_nice_primePow : ∃ B : ℕ, ∀ b ∈ primePowFamily, B ≤ b → 11 * mainTerm b ≤
+  25 * ((niceList b).length : ℝ)`; `theorem every_large_base_primePow : ∃ B : ℕ, ∀ b ∈ primePowFamily, B ≤ b → ∃ n,
+  Nice b n` (leg 14's proofs on the new family); `many_nice_pp`, `every_large_base_pp` are corollaries by
+  `pp_mem_primePow`, statements unchanged, and `many_nice`, `every_large_base` still go through them.
+- Switched: 77 statement lines in 45 modules by one script (every line in the tree naming `ppFamily` outside the
+  kept ones below), plus `eventual_bounds_pp` in Corollaries: 78 lines, 46 modules. Kept on `ppFamily`: the definition,
+  `powTwo_mem_pp`, `family_not_three` (LowComplete) and `family_not_five` (Bands), both true and without user, and the
+  two `_pp` targets. Six call sites now pass `pp_mem_primePow (powTwo_mem_pp hf)` (Bands 2, FiniteBound, OneRemaining,
+  Joint, Corollaries). Restated in place on the new family, no twins: `finite_bounds_pp`, `eventual_bounds_pp`, `A_pos_pp`.
+- Family name replaced, nothing else: the 16 definitions of the audit's section D and the three split by target
+  (`Joint.Discrepancy`, `Mixing`, `FixedError`). Interface lemmas re-proved for the new family (pattern only):
+  `family_primePow`, `family_two_le`, `family_mod_four`, `family_mod_five`. No consumer needed more (no edit at
+  `ppScale_three`). Stop rules: none fired.
+- Checks (`~/research/nice1-port/check17/`, run by `check17/run.sh` = the driver's wrapper: toolchain, LEAN_PATH, lock,
+  nice 10, 12 GiB, 560 s; logged in `port.log`): `#check`/`#print` of the five audited statements, the `_pp` pair,
+  `ppFamily`, `powTwoFamily`, `mainTerm`, `conj1`, `Nice`, `niceList` on the build of `f90998d` (18:44) and after: `diff`
+  identical. `#print axioms` of the two new, the two `_pp`, `every_large_base`, `many_nice`, `conjecture_one`: all
+  `[propext, Classical.choice, Quot.sound]`. The brief's statements and membership ↔ its text (`Iff.rfl`) as `example`s.
+  Membership, no `native_decide`: 9, 25, 125, 729, 8, 13 ∈ (`norm_num`); 27, 81, 7, 16 ∉ (`omega`); 12 ∉
+  (`interval_cases`; second attempt). Closure of `every_large_base_primePow`: 62 constants with `primePowFamily` in
+  the type, 0 with `ppFamily` or `powTwoFamily`. `Audit` does not import `Corollaries` (no lines there); two
+  `#print axioms` lines added at the end of `Corollaries`.
+- Compiled: 290 Lean processes 18:45–19:15, 1,704 s, five driver calls, all exit 0, first attempt, no refusals;
+  warnings only the audit's own. Check files: 5 runs, 1 failure (the 12 example).
+- For the audit (differences from `46f45a7`, besides those of legs 15 and 16, by name): definition added
+  `Niceness.primePowFamily`; lemma added `Joint.pp_mem_primePow`; definitions with the family replaced by
+  `primePowFamily` (the 19 above, earlier on `ppFamily`); statements now on `primePowFamily`: the 78 lines above,
+  including `finite_bounds_pp`, `eventual_bounds_pp`, `A_pos_pp` and the four interface lemmas; new theorems
+  `many_nice_primePow`, `every_large_base_primePow`; `many_nice_pp`, `every_large_base_pp` re-proved as corollaries,
+  statements word for word; Corollaries gains two `#print axioms` lines; no `set_option`, heartbeats, axiom,
+  `native_decide` or `sorry` added in this leg (diff scanned).

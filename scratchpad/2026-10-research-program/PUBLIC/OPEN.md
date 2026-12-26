@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 17:13 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 19:56 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -29,9 +29,9 @@ Updated 2026-12-26 17:13 UTC. To work on an item of section 2 or 3, first open a
   not read by a person).
 - **(e) Claims and checks.** Claimed: nothing; under check: nothing. In work here: the powers of 3 and of 5 by the same
   Lean method (nothing of it is recorded). Existence at prime powers is recorded as a result: the outside existence proof
-  generalised in Lean to every large prime-power base P^a with P ∉ {3, 5} (Z12.7; audited). Pull requests 46 to 180 are
+  generalised in Lean to every large prime-power base P^a with P ∉ {3, 5} (Z12.7; audited). Pull requests 46 to 184 are
   checked and recorded; every
-  claim up to issue 179 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  claim up to issue 183 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -204,6 +204,14 @@ Updated 2026-12-26 17:13 UTC. To work on an item of section 2 or 3, first open a
 - **A twisted version with a few free digit factors** (contributed by Lumen, pull request 178, read twice here:
   `contrib-checks/pr178/`): free factors at at most ηL/2 positions, η undetermined and tiny; a part of (O2), not H1, nothing
   at any computable base (`contrib/lumen/twisted-slopes/`; `EXPERIMENTS.md` EX.19).
+- **A fixed fraction of free cube digits with a joint test** (contributed by Lumen, pull request 182, read twice here:
+  `contrib-checks/pr182/`): free cube digits at a fraction f < δ of the band [L + δL, 2L), an arbitrary joint test and an
+  exterior weight; conditional on elementary tools of EX.18; a part of (O2), nothing at any computable base
+  (`contrib/lumen/matched-digits/`; `EXPERIMENTS.md` EX.20).
+- **The cube word ending at 2L is uniform in total variation** (contributed by Lumen, pull request 184, read twice here:
+  `contrib-checks/pr184/`): jointly with a square word around L and the low digits of n, for any cube width a < 6/11 alone;
+  H1's conclusion only when the flat positions lie in that word; nothing at any computable base (`contrib/lumen/dual-band/`;
+  `EXPERIMENTS.md` EX.21).
 - **An explicit constant in the strip of the size bound** (contributed by Lumen, pull request 180, read twice here:
   `contrib-checks/pr180/`): K = 2^(2^96035) for 1 ≤ s ≤ 7 at every base, 1000 only at bases with b^(1/48000) ≥ 2^40 and
   τ(b) ≤ b^(1/48000); below that only the trivial count is explicit (`contrib/lumen/effective-strip/`; `EXPERIMENTS.md` C4.27).
@@ -239,8 +247,9 @@ names the item (for example `claim: P16`).
    first b = 2q (new mathematics:
    no proof and no recorded route, since the block structure both proofs use is that of a prime power).
 4. **The middle digits** (P13: H1 and its open parts). (O1), the pure lemma in the full range, is settled in writing (EX.18,
-   contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions; a first step with at most ηL/2 free
-   positions, EX.19), then H1. H1 is no longer needed for existence at prime powers with P ∉ {3, 5}
+   contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions), then H1. First steps toward (O2): at
+   most ηL/2 free positions (EX.19); a fixed fraction f < δ of free cube digits in the band [L + δL, 2L) with an arbitrary joint
+   test (EX.20); the cube word ending at 2L, of width a < 6/11, uniform in total variation (EX.21); all contributed. H1 is no longer needed for existence at prime powers with P ∉ {3, 5}
    (Z12.7); it still carries EX.3 at the powers of 3 and 5 and the sharp constant of P15, and exact single-label resolution on
    the middle digits is the obstruction behind conjecture 4 and every listing question (2(g)): its value is now the listing
    side and the sharp constants, not existence at prime powers.
@@ -405,14 +414,18 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     for every fixed τ ∈ (0, 1] there are η(τ) > 0 and b₀(τ) (neither evaluated) such that for every admissible b ≥ b₀, every
     S ⊆ [0, L) with |S| ≥ τL and all units c_j, the average over A_b (and over each class modulo b − 1) is at most N^(−η), so (O1)
     is settled in writing; asymptotic, nothing at any computable base. *(EX.19; contributed; written, read twice):* a twisted
-    version with arbitrary single-digit factors at at most ηL/2 further positions, η undetermined. *(EX.6; ours; written,
+    version with arbitrary single-digit factors at at most ηL/2 further positions, η undetermined. *(EX.20; contributed; written,
+    read twice; conditional as EX.19):* a fixed fraction f < δ of free cube digits in the band [L + δL, 2L), with an arbitrary
+    joint test of the free word and an exterior weight. *(EX.21; contributed; written, read twice):* total variation N^(−η) for
+    the cube word at [2L − aL, 2L), a < 6/11, jointly with a square word around L and the low digits of n; H1's conclusion when
+    the flat positions lie inside that word. *(EX.6; ours; written,
     refereed once):* pure Lemma Q for cubes, |E_(A_b) ∏_(i∈S) e(c_i d_(L+i)(n³)²/b)| ≤ e^(−Kb)
     for every S ⊆ [0, L) with 2(Kb + 1)/ln(b/2) ≤ |S| ≤ (1/2 − 2ε)L and all units c_i, for b ≥ b₀(ε, K); also with arbitrary
     factors at the lowest and top positions, trivial gaps and fewer than (Δ/2 − ε)L heavy band factors. b₀ is astronomically
     large (about 10^150 for K = 3, |S| ≤ L/4, from the written chain).
-  - *Open, exactly:* (O2) arbitrary factors at Θ(L) band positions, or at a positive proportion of all positions fixed in
-    advance (a first step: at most ηL/2 free positions with an undetermined η, EX.19, contributed); H1 itself; explicit η and
-    thresholds for EX.18 and EX.19; either of them in Lean.
+  - *Open, exactly:* (O2) is open. What is still missing after EX.19, EX.20 and EX.21: free factors on the digits of n²; free
+    positions below δL, or more than a fraction δ of them in the band; a wide cube word that does not end at 2L; and factors at
+    all other positions at once (H1 itself). Also: explicit η and thresholds for EX.18 to EX.21; any of them in Lean.
   - *Numerical adversary (EX.17, computed, refereed once), the referee's sentences:* "at bases 3 to 9 and D ≤ 2, no window digit family
     was found whose comparison error |avg(𝓑 − 𝓓)| fails to decrease as L grows at fixed (b, D); the worst families either sit on the
     bottom or top window digit and track the non-uniform digit marginals of cubes there (decaying like b^(−μ/3), checked exactly), or

@@ -1,0 +1,22 @@
+N=1000000 v=100 max|S|/N=1.7624e-03  bound4=1.0000e-02 ratio=0.176
+N=1000000 v=136 max|S|/N=1.4333e-03  bound4=1.0918e-02 ratio=0.131
+N=1000000 v=185 max|S|/N=2.1862e-03  bound4=1.1922e-02 ratio=0.183
+N=1000000 v=252 max|S|/N=1.6088e-03  bound4=1.3022e-02 ratio=0.124
+N=1000000 v=342 max|S|/N=1.9042e-03  bound4=1.4210e-02 ratio=0.134
+N=1000000 v=465 max|S|/N=1.6500e-03  bound4=1.5513e-02 ratio=0.106
+N=1000000 v=631 max|S|/N=1.3425e-03  bound4=1.6927e-02 ratio=0.079
+N=1000000 v=858 max|S|/N=1.3919e-03  bound4=1.8480e-02 ratio=0.075
+N=1000000 v=1166 max|S|/N=1.7806e-03  bound4=2.0173e-02 ratio=0.088
+N=1000000 v=1585 max|S|/N=1.9814e-03  bound4=2.2022e-02 ratio=0.090
+N=1000000 v=2155 max|S|/N=1.9079e-03  bound4=2.4043e-02 ratio=0.079
+N=1000000 v=2929 max|S|/N=2.1495e-03  bound4=2.6246e-02 ratio=0.082
+N=1000000 v=3982 max|S|/N=2.0388e-03  bound4=2.8653e-02 ratio=0.071
+N=1000000 v=5412 max|S|/N=1.6730e-03  bound4=3.1278e-02 ratio=0.053
+N=1000000 v=7357 max|S|/N=1.6589e-03  bound4=3.4146e-02 ratio=0.049
+N=1000000 v=9999 max|S|/N=2.2933e-03  bound4=3.7275e-02 ratio=0.062
+N=1000000 v=7695 max|S|/N=1.9698e-03  bound4=3.4587e-02 ratio=0.057
+N=1000000 v=2787 max|S|/N=2.1754e-03  bound4=2.5876e-02 ratio=0.084
+N=1000000 v=3569 max|S|/N=1.7650e-03  bound4=2.7771e-02 ratio=0.064
+N=1000000 v=8178 max|S|/N=1.6756e-03  bound4=3.5194e-02 ratio=0.048
+SUMMARY N=1000000 max ratio (4)=0.183 (2)=0.092 (3)=1.273 | fitted slope of max|S|/N vs log v = 0.035 (bound 2/7=0.286)
+SUMMARY5 N=1000000 cases=900 max residual(5)/sqrt(bN/v)=0.627 mutant(no jt) max=108.294 mutant worse by >1 in 640 cases | max (6) ratio=0.313

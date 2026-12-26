@@ -1,0 +1,148 @@
+rows 23076
+mode 2 N 100000 b 10 n 1000  max S/N/(2) 0.7532  max S/N/(4) 2.733  MUTANT drop N^-1/3: max S/sqrt((|v|+|r|)N) 4.385  max S/(N^(2/3)|v|^(-1/3)) 3.989
+mode 2 N 100000 b 30 n 1000  max S/N/(2) 0.8029  max S/N/(4) 2.649  MUTANT drop N^-1/3: max S/sqrt((|v|+|r|)N) 3.63  max S/(N^(2/3)|v|^(-1/3)) 3.42
+mode 2 N 300000 b 10 n 500  max S/N/(2) 0.7353  max S/N/(4) 2.889  MUTANT drop N^-1/3: max S/sqrt((|v|+|r|)N) 4.772  max S/(N^(2/3)|v|^(-1/3)) 4.293
+mode 2 N 300000 b 30 n 500  max S/N/(2) 0.6222  max S/N/(4) 2.097  MUTANT drop N^-1/3: max S/sqrt((|v|+|r|)N) 3.261  max S/(N^(2/3)|v|^(-1/3)) 4.534
+mode 2 N 1000000 b 10 n 266  max S/N/(2) 0.4412  max S/N/(4) 1.639  MUTANT drop N^-1/3: max S/sqrt((|v|+|r|)N) 2.493  max S/(N^(2/3)|v|^(-1/3)) 3.368
+mode 2 N 1000000 b 30 n 266  max S/N/(2) 0.4491  max S/N/(4) 1.695  MUTANT drop N^-1/3: max S/sqrt((|v|+|r|)N) 2.772  max S/(N^(2/3)|v|^(-1/3)) 3.047
+mode 2 N 3000000 b 10 n 100  max S/N/(2) 0.5612  max S/N/(4) 2.302  MUTANT drop N^-1/3: max S/sqrt((|v|+|r|)N) 3.255  max S/(N^(2/3)|v|^(-1/3)) 3.884
+mode 2 N 3000000 b 30 n 100  max S/N/(2) 0.3055  max S/N/(4) 1.445  MUTANT drop N^-1/3: max S/sqrt((|v|+|r|)N) 2.44  max S/(N^(2/3)|v|^(-1/3)) 4.736
+mode 2 N 10000000 b 10 n 40  max S/N/(2) 0.1398  max S/N/(4) 0.4435  MUTANT drop N^-1/3: max S/sqrt((|v|+|r|)N) 0.6385  max S/(N^(2/3)|v|^(-1/3)) 2.92
+mode 2 N 10000000 b 30 n 40  max S/N/(2) 0.1614  max S/N/(4) 0.7123  MUTANT drop N^-1/3: max S/sqrt((|v|+|r|)N) 1.176  max S/(N^(2/3)|v|^(-1/3)) 2.154
+mode 3 N 100000 b 10 n 1000  max S/N/(2) 5.595  max S/N/(3) 0.8331  MUTANT drop 1/sqrt(N|r|): max S/sqrt(|r|N) 2159
+mode 3 N 100000 b 30 n 1000  max S/N/(2) 0.6812  max S/N/(3) 0.8111  MUTANT drop 1/sqrt(N|r|): max S/sqrt(|r|N) 29.9
+mode 3 N 300000 b 10 n 500  max S/N/(2) 0.1965  max S/N/(3) 0.7431  MUTANT drop 1/sqrt(N|r|): max S/sqrt(|r|N) 5.583
+mode 3 N 300000 b 30 n 500  max S/N/(2) 2.371  max S/N/(3) 0.715  MUTANT drop 1/sqrt(N|r|): max S/sqrt(|r|N) 530.2
+mode 3 N 1000000 b 10 n 266  max S/N/(2) 0.2685  max S/N/(3) 0.7724  MUTANT drop 1/sqrt(N|r|): max S/sqrt(|r|N) 10.71
+mode 3 N 1000000 b 30 n 266  max S/N/(2) 0.1961  max S/N/(3) 0.722  MUTANT drop 1/sqrt(N|r|): max S/sqrt(|r|N) 5.864
+mode 3 N 3000000 b 10 n 100  max S/N/(2) 0.08859  max S/N/(3) 0.5056  MUTANT drop 1/sqrt(N|r|): max S/sqrt(|r|N) 4.086
+mode 3 N 3000000 b 30 n 100  max S/N/(2) 0.1324  max S/N/(3) 0.7988  MUTANT drop 1/sqrt(N|r|): max S/sqrt(|r|N) 11.74
+mode 3 N 10000000 b 10 n 40  max S/N/(2) 0.1516  max S/N/(3) 0.6415  MUTANT drop 1/sqrt(N|r|): max S/sqrt(|r|N) 7.345
+mode 3 N 10000000 b 30 n 40  max S/N/(2) 0.08809  max S/N/(3) 0.6299  MUTANT drop 1/sqrt(N|r|): max S/sqrt(|r|N) 2.537
+mode 4 N 100000 b 10 n 3000  max S/N/(2) 0.1447  max S/N/(4) 0.2868
+    transformation residual/sqrt(bN/v): max 0.7456  MUTANT no jt: max 37.42 (#>1: 2163)  MUTANT conj c0: max 35.45 (#>1: 2140)  interior terms 2231235  max dual/(v L^(1/14)) 0.5492
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.2868
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.5251
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.9842
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 2.489  max S/sqrt(N) 2.24  max S/N^0.45 3.983
+mode 4 N 100000 b 30 n 3000  max S/N/(2) 0.1562  max S/N/(4) 0.3102
+    transformation residual/sqrt(bN/v): max 0.5408  MUTANT no jt: max 25.35 (#>1: 1896)  MUTANT conj c0: max 21.55 (#>1: 1898)  interior terms 2281612  max dual/(v L^(1/14)) 0.5507
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.3102
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.6101
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 1.2
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 3.143  max S/sqrt(N) 2.732  max S/N^0.45 4.858
+mode 4 N 300000 b 10 n 1500  max S/N/(2) 0.1105  max S/N/(4) 0.2214
+    transformation residual/sqrt(bN/v): max 0.6985  MUTANT no jt: max 49.12 (#>1: 1108)  MUTANT conj c0: max 50.21 (#>1: 1100)  interior terms 2200781  max dual/(v L^(1/14)) 0.4205
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.2214
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.4755
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 1.021
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 2.667  max S/sqrt(N) 2.514  max S/N^0.45 4.724
+mode 4 N 300000 b 30 n 1500  max S/N/(2) 0.1301  max S/N/(4) 0.2604
+    transformation residual/sqrt(bN/v): max 0.6263  MUTANT no jt: max 35.06 (#>1: 1012)  MUTANT conj c0: max 40.84 (#>1: 1021)  interior terms 2340559  max dual/(v L^(1/14)) 0.49
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.2604
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.4747
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 1.029
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 3.316  max S/sqrt(N) 2.534  max S/N^0.45 4.76
+mode 4 N 1000000 b 10 n 800  max S/N/(2) 0.1039  max S/N/(4) 0.2072
+    transformation residual/sqrt(bN/v): max 0.7182  MUTANT no jt: max 78.21 (#>1: 617)  MUTANT conj c0: max 92.09 (#>1: 627)  interior terms 2280229  max dual/(v L^(1/14)) 0.4029
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.2072
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.4087
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.8995
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 3.194  max S/sqrt(N) 2.413  max S/N^0.45 4.815
+mode 4 N 1000000 b 30 n 800  max S/N/(2) 0.08135  max S/N/(4) 0.1658
+    transformation residual/sqrt(bN/v): max 0.5505  MUTANT no jt: max 41.27 (#>1: 558)  MUTANT conj c0: max 62.3 (#>1: 545)  interior terms 2289391  max dual/(v L^(1/14)) 0.2996
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.1658
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.4003
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.9663
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 3.384  max S/sqrt(N) 2.592  max S/N^0.45 5.172
+mode 4 N 3000000 b 10 n 300  max S/N/(2) 0.05226  max S/N/(4) 0.1043
+    transformation residual/sqrt(bN/v): max 0.621  MUTANT no jt: max 74.81 (#>1: 235)  MUTANT conj c0: max 103.3 (#>1: 233)  interior terms 1882226  max dual/(v L^(1/14)) 0.1864
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.1043
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.2198
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.7099
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 2.497  max S/sqrt(N) 2.06  max S/N^0.45 4.342
+mode 4 N 3000000 b 30 n 300  max S/N/(2) 0.06197  max S/N/(4) 0.1265
+    transformation residual/sqrt(bN/v): max 0.5632  MUTANT no jt: max 53.02 (#>1: 214)  MUTANT conj c0: max 39.91 (#>1: 215)  interior terms 1701667  max dual/(v L^(1/14)) 0.2167
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.1265
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.3229
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.8644
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 2.54  max S/sqrt(N) 2.508  max S/N^0.45 5.287
+mode 4 N 10000000 b 10 n 120  max S/N/(2) 0.03426  max S/N/(4) 0.07152
+    transformation residual/sqrt(bN/v): max 0.597  MUTANT no jt: max 125.7 (#>1: 96)  MUTANT conj c0: max 124.3 (#>1: 98)  interior terms 1728809  max dual/(v L^(1/14)) 0.1344
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.07152
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.2117
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.6267
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 2.227  max S/sqrt(N) 1.982  max S/N^0.45 4.437
+mode 4 N 10000000 b 30 n 120  max S/N/(2) 0.05025  max S/N/(4) 0.1071
+    transformation residual/sqrt(bN/v): max 0.5809  MUTANT no jt: max 70.01 (#>1: 94)  MUTANT conj c0: max 64.44 (#>1: 96)  interior terms 927253  max dual/(v L^(1/14)) 0.189
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.1071
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.3144
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.9235
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 2.712  max S/sqrt(N) 2.92  max S/N^0.45 6.538
+mode 5 N 100000 b 10 n 1000  max S/N/(2) 0.1089  max S/N/(4) 0.2591
+    transformation residual/sqrt(bN/v): max 16.83  MUTANT no jt: max 38.39 (#>1: 727)  MUTANT conj c0: max 31.52 (#>1: 722)  interior terms 394952  max dual/(v L^(1/14)) 0.3994
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.2591
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.5864
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 1.396
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 3.325  max S/sqrt(N) 3.178  max S/N^0.45 5.651
+mode 5 N 100000 b 30 n 1000  max S/N/(2) 0.1343  max S/N/(4) 0.2884
+    transformation residual/sqrt(bN/v): max 10.88  MUTANT no jt: max 24.97 (#>1: 686)  MUTANT conj c0: max 24.27 (#>1: 673)  interior terms 515706  max dual/(v L^(1/14)) 0.4638
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.2884
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.551
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 1.053
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 3.004  max S/sqrt(N) 2.396  max S/N^0.45 4.261
+mode 5 N 300000 b 10 n 500  max S/N/(2) 0.1197  max S/N/(4) 0.2644
+    transformation residual/sqrt(bN/v): max 18.22  MUTANT no jt: max 38.01 (#>1: 384)  MUTANT conj c0: max 40.67 (#>1: 382)  interior terms 375650  max dual/(v L^(1/14)) 0.4002
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.2644
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.5063
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 1.097
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 2.376  max S/sqrt(N) 2.7  max S/N^0.45 5.073
+mode 5 N 300000 b 30 n 500  max S/N/(2) 0.08299  max S/N/(4) 0.1992
+    transformation residual/sqrt(bN/v): max 16.88  MUTANT no jt: max 26.61 (#>1: 344)  MUTANT conj c0: max 30.42 (#>1: 344)  interior terms 409525  max dual/(v L^(1/14)) 0.3217
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.1992
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.3857
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.9784
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 3.166  max S/sqrt(N) 2.408  max S/N^0.45 4.525
+mode 5 N 1000000 b 10 n 266  max S/N/(2) 0.06747  max S/N/(4) 0.1595
+    transformation residual/sqrt(bN/v): max 21.09  MUTANT no jt: max 60.23 (#>1: 210)  MUTANT conj c0: max 53.7 (#>1: 211)  interior terms 394361  max dual/(v L^(1/14)) 0.233
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.1595
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.333
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.7327
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 2.082  max S/sqrt(N) 1.966  max S/N^0.45 3.922
+mode 5 N 1000000 b 30 n 266  max S/N/(2) 0.08026  max S/N/(4) 0.1745
+    transformation residual/sqrt(bN/v): max 11.51  MUTANT no jt: max 32.79 (#>1: 184)  MUTANT conj c0: max 34.56 (#>1: 187)  interior terms 398398  max dual/(v L^(1/14)) 0.282
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.1745
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.3374
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.7434
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 2.161  max S/sqrt(N) 1.994  max S/N^0.45 3.979
+mode 5 N 3000000 b 10 n 100  max S/N/(2) 0.07292  max S/N/(4) 0.1746
+    transformation residual/sqrt(bN/v): max 22.92  MUTANT no jt: max 71.63 (#>1: 78)  MUTANT conj c0: max 81.11 (#>1: 79)  interior terms 278617  max dual/(v L^(1/14)) 0.1742
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.1746
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.3554
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.7237
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 1.844  max S/sqrt(N) 2.1  max S/N^0.45 4.426
+mode 5 N 3000000 b 30 n 100  max S/N/(2) 0.05314  max S/N/(4) 0.1161
+    transformation residual/sqrt(bN/v): max 19.38  MUTANT no jt: max 62.42 (#>1: 76)  MUTANT conj c0: max 62.93 (#>1: 74)  interior terms 301851  max dual/(v L^(1/14)) 0.2104
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.1161
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.245
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.6532
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 2.414  max S/sqrt(N) 1.895  max S/N^0.45 3.995
+mode 5 N 10000000 b 10 n 40  max S/N/(2) 0.02411  max S/N/(4) 0.06207
+    transformation residual/sqrt(bN/v): max 50.36  MUTANT no jt: max 83.93 (#>1: 27)  MUTANT conj c0: max 104 (#>1: 27)  interior terms 305460  max dual/(v L^(1/14)) 0.07102
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.06207
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.1472
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.3585
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 1.655  max S/sqrt(N) 1.134  max S/N^0.45 2.538
+mode 5 N 10000000 b 30 n 40  max S/N/(2) 0.03538  max S/N/(4) 0.07395
+    transformation residual/sqrt(bN/v): max 20.73  MUTANT no jt: max 32.01 (#>1: 30)  MUTANT conj c0: max 31.15 (#>1: 29)  interior terms 120482  max dual/(v L^(1/14)) 0.1313
+    exponent mutant gamma=0.2857: max S/(N^(4/7)|v|^gamma) 0.07395
+    exponent mutant gamma=0.1429: max S/(N^(4/7)|v|^gamma) 0.1641
+    exponent mutant gamma=0.0000: max S/(N^(4/7)|v|^gamma) 0.4536
+    exponent mutant gamma=-0.1429: max S/(N^(4/7)|v|^gamma) 1.7  max S/sqrt(N) 1.434  max S/N^0.45 3.211
+mode 6 N 4782969 b 3 n 40  max S/N/(2) 0.09284  max S/N/(4) 0.3326
+mode 6 N 5764801 b 7 n 40  max S/N/(2) 0.04425  max S/N/(4) 0.1339
+mode 6 N 8388608 b 2 n 40  max S/N/(2) 0.06088  max S/N/(4) 0.2974
+mode 6 N 9765625 b 5 n 40  max S/N/(2) 0.06989  max S/N/(4) 0.3458
+mode 6 N 19487171 b 11 n 40  max S/N/(2) 0.04934  max S/N/(4) 0.2589
+fit b=10 on 11 bin maxima: log max|S| = 0.416 + 0.431 log N + 0.172 log v   (bound (4): 4/7=0.571, 2/7=0.286)
+fit b=30 on 11 bin maxima: log max|S| = 0.630 + 0.477 log N + 0.074 log v   (bound (4): 4/7=0.571, 2/7=0.286)

@@ -5,6 +5,71 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## EX.21 The joint law of a cube word ending at 2L, a square word around L and the low digits of n is within N^(−η) of uniform in total variation, for widths with a + c + z + κ < min(2/3, 1 − c, (6 − 4a)/7); the cube word alone for any a < 6/11; H1's conclusion when the flat positions lie inside the cube word (contributed by Lumen; pull request 184, issue 183; written; read twice here; not in Lean (the Lean file holds identities and small auxiliary lemmas; compiled here unmodified, exit 0, no warnings, the three standard axioms); asymptotic, nothing at any computable base) (2026-12-26; `contrib/lumen/dual-band/`; checks `contrib-checks/pr184/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26f.md`; Lean compile `contrib-checks/compile-2026-12-26f/REPORT.md`)
+
+- **Limits first.** No η, no threshold, nothing at a computable base (the contributor's own small-base total variations are 0.78,
+  0.08, 0.15 at b = 12, 20, 22). The cube word must END at 2L: a word ending lower multiplies the real frequencies by a power of
+  b, so width alone gives no other location. No factor outside the three words. Not full (O2), not H1, not Lemma Q in full;
+  no improvement of the cubic Weyl exponent at reduced denominators (EX.11 untouched); nothing on existence or conjecture 4.
+  Unconditional except for one cited elementary fact, the root measure of a class (EX.18's §1, covered by its readings)
+  (referee A's wording; referee B calls it unconditional).
+- **The statement** (both referees, PROVED AS STATED; the H1 consequence only in its localised form): for fixed a, c, z, κ ≥ 0 with
+  V = a + c + z + κ < min(2/3, 1 − c, (6 − 4a)/7) there is η > 0 such that for every sufficiently large admissible b, on every
+  class of I_b mod b − 1 and on A_b, the joint law of the ⌊aL⌋ cube digits at [2L − ⌊aL⌋, 2L), the square digits at
+  [L − ⌊cL⌋, L + ⌊zL⌋) and the ⌊κL⌋ low digits of n is within N^(−η) of the uniform product law in total variation. Corollary:
+  the cube word alone for any fixed a < 6/11. Consequence, LOCALISED: with single-digit factors of mean at most (log b)^(−1/4)
+  at τL positions inside the cube word and any bounded joint function of the other positions of the three words, the average
+  is below e^(−Kb) eventually for every fixed K.
+- **Standing.** Both referees re-derived (2), (3), the transformation (5), (6) and (4) from classical statements (the
+  second-derivative estimate, the transformation to the dual sum, two differencings with the fourth derivative: the exponent
+  pair (2/7, 4/7)); nothing is claimed beyond them. Every N^(o(1)) loss depends on b alone.
+- **Checks.** Referee A: line by line, every endpoint and truncation error of §3 written out, the §5 ledger and the three terms
+  of the minimum and 6/11 derived. Referee B, its content and possible failures written before the proof: 23,076 sums at N from
+  10^5 to 10^7 (phases exact, sums in double precision), no violation of (2), (3), (4), (6); the transformation's residual at
+  most 0.75·√(bN/v); mutants caught (j·t dropped, the Fresnel constant conjugated, the hypothesis of (5) dropped, a non-positive
+  exponent, N^0.45, each secondary term dropped); NOT caught, as predicted: the exponent 2/7 replaced by 1/7, and the hypothesis
+  |r| ≤ |v|/b² dropped for (4). At these sizes the sums are near square-root size, so the data cannot tell the claimed bound
+  from a stronger one; the verdicts rest on the derivations. B's eight raw per-sum outputs (`contrib-checks/pr184/B/out_m2_b10.csv`
+  to `out_m5_b30.csv`, 2.6 MB) are not published: `contrib-checks/pr184/B/sums.c` regenerates them and
+  `contrib-checks/pr184/B/summary.txt` holds the figures.
+- **Slips.** Of the text, constants only: referee A lists four, referee B three (among them a derivative bound and an interval
+  end stated loosely, the class intervals' placement said only later, and two terms of the exponent calculation missing from
+  `Dual.lean`, trivially true). The kill rules of issue 183: all met (A's list). `Dual.lean`: a ring identity, a rational identity,
+  four derivative formulas, linear arithmetic on exponents. Referees: A wrote its first note after reading the proof and put
+  one `sleep 1` in a launch command; B looked at its run three times before it was due.
+
+## EX.20 A matched-digit lemma for cubes: a fixed fraction f of free cube digits in the band [L + δL, 2L), with an arbitrary joint test and an exterior weight (contributed by Lumen; pull request 182, issue 181; written; read twice here; not in Lean (the Lean file holds identities and small auxiliary lemmas; compiled here unmodified, exit 0, no warnings, the three standard axioms); conditional on elementary tools of EX.18; asymptotic, nothing at any computable base) (2026-12-26; `contrib/lumen/matched-digits/`; checks `contrib-checks/pr182/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26f.md`; Lean compile `contrib-checks/compile-2026-12-26f/REPORT.md`)
+
+- **Limits first.** No η, no threshold, empty at every computable base (g, ⌊κL⌋ and τL are at most 2 there). Free factors only
+  on cube digits in the band [L + δL, 2L), a fraction f below δ (exactly κ + f < σ ≤ δ), none on n², none outside the band.
+  Conditional on elementary tools of EX.18's §§1 to 3: EX.19's seven tools without EX.18's (3) (the root measure of a class;
+  the Weyl calculation and its Fejér majorant, here at the NEW modulus N·b^a, re-derived by both referees; the Fejér facts; the
+  digit Fourier estimate; carries and Fourier centres; (9); the linear conclusion of (11)); not on EX.18's theorem, its
+  four-corner count or its §4, nor on EX.19's theorem. Part of (O2); not full (O2), not Lemma Q with free factors in general,
+  not H1; nothing on existence or conjecture 4.
+- **The statement** (both referees, PROVED AS STATED): for fixed 0 < δ < 1, f ≥ 0, κ ≥ 0, κ + f < σ ≤ δ, τ > 0 there is η > 0 such
+  that for every sufficiently large admissible b, every class of I_b mod b − 1 and A_b, every set J of at most fL indices in the
+  band [⌈δL⌉, L) (cube positions L + j), all integers c_j with at least τL units mod b outside J, every |B| ≤ 1 of the exterior
+  data E(n) = (n mod b^⌊κL⌋, ⌊n/N^σ⌋, ⌊n²/N^(1+σ)⌋, ⌊n³/N^(2+σ)⌋) and the cube digits at L + J, and every real cubic P, the
+  average of B·e(P(n) + (1/b)·Σ c_j d_(L+j)(n³)²) is at most N^(−η).
+- **New against EX.19.** The number of free positions is a fraction f fixed BEFORE η (EX.19: at most ηL/2, η undetermined), and B
+  is an arbitrary joint function (a lookup table) of the free word and the exterior data, not a product of single-digit factors.
+- **Checks.** Both referees: no gap, no counterexample. Referee A: every exponent recomputed (its table); 469,291 exact checks;
+  four of five mutants failed as required, the fifth (a bound without the factor b) too weak to fail at the sizes tested.
+  Referee B, the statement's content written before the proof was opened: ten test families, about 5.8 million cases, 0
+  failures, 18 of 18 mutants caught, two families (T4, T6) in floating point. The decisive points: b^g paid once and every later
+  loss relative to π = (2/b)^g; the second translation's relative error; one frequency function fixed before the shifts; the
+  zero frequency at (2/b)^(τL), even bases included. Every N^(o(1)) loss depends on b alone. The kill rules of issue 181: met
+  except, in form, "entropy in both varying blocks" (the method replaces the blocks by the shift average; nothing needs it).
+  Not checked: EX.18's (9) and (11) at asymptotic sizes (read; re-derived by the earlier readings of 176 and 178); anything
+  asymptotic by data. Referee A did not compare with EX.6's weight budget (one read-only call declined to it); referee B did
+  (EX.6's conditions are sufficient conditions, not limits). `Match.lean`: a carry-equation fact, three ring identities, the
+  gcd-sum inequality; nothing tied to digits or the theorem.
+- **Slips.** Of the text, none changing a step: referee A lists four (constant factors in an exclusion radius, a two-sided use of
+  an estimate, a loose size bound, a parameter example that fits only with the floors as written), referee B five (a slope
+  range stated loosely, a hit-density sentence too weak alone, a negligible extra term, EX.18's (2) cited outside its stated
+  moduli, the exact form f < σ ≤ δ). Referee B did not note the run's due time before its one look.
+
 ## Z12.7 Existence of a nice number, and at least 11/25 of the main term many, in every sufficiently large prime-power base b = P^a with P ∉ {3, 5}, b mod 4 ≠ 3, b mod 5 ≠ 1, b ≥ 8 (ours; a Lean proof: the outside package of Z12.2 generalised in place from b = 2^k; audited independently here: a fresh build on Mathlib alone, the axioms, the statements against the pinned definitions, a second kernel; the modified sources are not published) (2026-12-26; audit 14:57–17:06 UTC; `Z12/AUDIT-N5.md`, evidence `Z12/audit-n5/`)
 
 - **Limits first** (the audit's reservations, in its words where possible). (1) The threshold is not a number: the proof's B is
@@ -80,7 +145,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 ## EX.19 A twisted quadratic lemma for cubes, with a small undetermined fraction of free digit factors: a part of (O2) of P13 (contributed by Lumen; pull request 178, issue 177; written; read twice here; not in Lean (the Lean file holds identities and small auxiliary lemmas whose bounds are hypotheses; compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); asymptotic, nothing at any computable base) (2026-12-26; merged 13:15 UTC; `contrib/lumen/twisted-slopes/`; checks `contrib-checks/pr178/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26d.md`; Lean compile `contrib-checks/compile-2026-12-26d/REPORT.md`)
 
-- **Limits first.** Conditional on seven elementary tools of EX.18's §§1 to 3 (referee B's list: the root measure of each class
+- [2026-12-26: a fraction of free positions fixed before η, with a joint test, in EX.20.] **Limits first.** Conditional on seven elementary tools of EX.18's §§1 to 3 (referee B's list: the root measure of each class
   modulo b − 1; the boundary estimate (2), used at modulus N·T⁸ where EX.18 states it for N and NT, both referees re-derived it
   there; the translation estimate and the interval van der Corput step (3); the Fejér smoothing facts; the digit Fourier
   estimate; the carries and their Fourier centres; the hit count (9) with the linear conclusion of (11)); NOT on EX.18's theorem,
@@ -138,7 +203,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   44,278 cases (35 bases for A, every base up to 128 for C), all ten mutants caught. Referee A: (14) with actual carries on
   10,080 cases, the four-corner identity on 3,000, the root interval and sieve class at 239 bases, majorant constant at most
   1.393, 0 failures (no mutants); exact averages at b ≤ 30, no resonance. The third reading: exact identity checks (`contrib-checks/pr176/C/ids.py`).
-- **What changes in our record.** Of "Open, exactly" in P13, (O1) is answered; (O2) stays, now with a first step (EX.19); H1
+- **What changes in our record.** Of "Open, exactly" in P13, (O1) is answered; (O2) stays, now with a first step (EX.19) [2026-12-26: and further steps EX.20, EX.21]; H1
   stays open; EX.3 (existence at odd prime powers conditional on H1) is unchanged; nothing here gives a nice number at any base.
 - **Slips and breaches.** Of the text: the Lipschitz constant T^(3/20) where T^(1/10) holds; a spacing given loosely; terms
   dropped in (9) without comment; the class modulo d handled in passing; the quantifier order: none changes the result.

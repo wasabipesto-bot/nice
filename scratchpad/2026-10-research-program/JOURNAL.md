@@ -15,6 +15,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Recorder, 2026-12-26 13:07 UTC (round 141):** C4.23 (168), C4.24 (170), C4.25 (172), C4.26 (174, with the junction) recorded: the size bound at every base and block length with constant max(1000, K); WQ OV-hard even restricted; pointers in C4.18–C4.21, C4.5, C4.3, C4.22; README, OPEN, DEAD-ENDS; the third batch's exclusion removed; not pushed.
 - **Recorder, 2026-12-26 14:27 UTC (round 142):** EX.18 (176, (O1) settled in writing), EX.19 (178, a part of (O2)), C4.27 (180, the strip's constant explicit) recorded; pointers in EX.5, EX.6, EX.10, EX.11, C4.26; OPEN and README rewritten to the current state; the fourth and fifth batches' exclusions removed; not pushed.
 - **Recorder, 2026-12-26 17:13 UTC (round 143):** Z12.7 recorded (the Lean port of the outside existence proof to prime powers P^a, P ∉ {3, 5}; audited, accepted with reservations); pointers in Z12.6, Z12.5, EX.3, Z12.2; OPEN, README, RESULTS current; the audit and its evidence lifted; not pushed.
+- **Recorder, 2026-12-26 19:56 UTC (round 144):** EX.20 (182) and EX.21 (184) recorded; pointers in EX.19, EX.18; OPEN current; batch f published, 184-B's raw CSVs excluded; not pushed.
 
 ## 2026-12-25: recorder round 122; round 14 of the Lean package
 

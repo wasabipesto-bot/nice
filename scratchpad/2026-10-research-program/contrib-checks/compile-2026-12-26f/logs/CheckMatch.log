@@ -1,0 +1,17 @@
+start 2026-12-26T19:25:19Z module CheckMatch
+free: total 15 avail 14
+225bf11dcae707ebec68a9da0aeab2069eef0a1bc846f01a3a9cddeb4dc84bd9  mine/CheckMatch.lean
+@Lumen.Match.matchDigit : ∀ {b x y c k : ℕ}, 2 ≤ b → y < b → c ≤ 1 → k ≤ 1 → x + y + c = x + b * k → y = 0 ∨ y = b - 1
+Lumen.Match.centered : ∀ (n s : ℝ), (n + s) ^ 3 - n ^ 3 = 3 * s * ((n + s / 2) ^ 2 + s ^ 2 / 12)
+Lumen.Match.translate : ∀ (n s d r : ℝ),
+  (n + s + d * r) ^ 3 - (n + s) ^ 3 - 3 * d * n ^ 2 * r =
+    3 * d * r * (2 * n * s + s ^ 2) + 3 * (n + s) * (d * r) ^ 2 + (d * r) ^ 3
+Lumen.Match.slope : ∀ (n d u : ℝ), (n + d * u) ^ 3 - n ^ 3 = u * (3 * d * n ^ 2 + 3 * d ^ 2 * u * n + d ^ 3 * u ^ 2)
+Lumen.Match.averaged : ∀ (D H m : ℕ), 0 < m → 0 < D → ∑ h ∈ Finset.Icc 1 H, (D * h).gcd m ≤ D * (m.divisors.card * H)
+'Lumen.Match.matchDigit' depends on axioms: [propext, Quot.sound]
+'Lumen.Match.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Match.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Match.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Match.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.4 s, peak RSS 1.77 GiB (1858744 KiB), exit 0
+rc 0 end 2026-12-26T19:25:27Z

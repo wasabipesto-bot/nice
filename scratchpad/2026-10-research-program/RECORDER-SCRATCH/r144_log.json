@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entries EX.21, EX.20 at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 148,
+  "old": "- **Limits first.** Conditional on seven elementary tools of EX.18's §§1 to 3",
+  "new": "- [2026-12-26: a fraction of free positions fixed before η, with a joint test, in EX.20.] **Limits first.** Conditional on seven elementary tools of EX.18's §§1 to 3",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 206,
+  "old": "(O2) stays, now with a first step (EX.19)",
+  "new": "(O2) stays, now with a first step (EX.19) [2026-12-26: and further steps EX.20, EX.21]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "batch f exclusion removed; eight CSVs excluded; IDs EX.20, EX.21",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests 46 to 180 are\n  checked and recorded; every\n  claim up to issue 179 was delivered and is closed,",
+  "new": "Pull requests 46 to 184 are\n  checked and recorded; every\n  claim up to issue 183 was delivered and is closed,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 206,
+  "old": "  at any computable base (`contrib/lumen/twisted-slopes/`; `EXPERIMENTS.md` EX.19).\n",
+  "new": "  at any computable base (`contrib/lumen/twisted-slopes/`; `EXPERIMENTS.md` EX.19).\n- **A fixed fraction of free cube digits with a joint test** (contributed by Lumen, pull request 182, read twice here:\n  `contrib-checks/pr182/`): free cube digits at a fraction f < δ of the band [L + δL, 2L), an arbitrary joint test and an\n  exterior weight; conditional on elementary tools of EX.18; a part of (O2), nothing at any computable base\n  (`contrib/lumen/matched-digits/`; `EXPERIMENTS.md` EX.20).\n- **The cube word ending at 2L is uniform in total variation** (contributed by Lumen, pull request 184, read twice here:\n  `contrib-checks/pr184/`): jointly with a square word around L and the low digits of n, for any cube width a < 6/11 alone;\n  H1's conclusion only when the flat positions lie in that word; nothing at any computable base (`contrib/lumen/dual-band/`;\n  `EXPERIMENTS.md` EX.21).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 250,
+  "old": "the target is (O2) in full (arbitrary factors at Θ(L) band positions; a first step with at most ηL/2 free\n   positions, EX.19), then H1.",
+  "new": "the target is (O2) in full (arbitrary factors at Θ(L) band positions), then H1. First steps toward (O2): at\n   most ηL/2 free positions (EX.19); a fixed fraction f < δ of free cube digits in the band [L + δL, 2L) with an arbitrary joint\n   test (EX.20); the cube word ending at 2L, of width a < 6/11, uniform in total variation (EX.21); all contributed.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 417,
+  "old": "version with arbitrary single-digit factors at at most ηL/2 further positions, η undetermined. *(EX.6; ours; written,",
+  "new": "version with arbitrary single-digit factors at at most ηL/2 further positions, η undetermined. *(EX.20; contributed; written,\n    read twice; conditional as EX.19):* a fixed fraction f < δ of free cube digits in the band [L + δL, 2L), with an arbitrary\n    joint test of the free word and an exterior weight. *(EX.21; contributed; written, read twice):* total variation N^(−η) for\n    the cube word at [2L − aL, 2L), a < 6/11, jointly with a square word around L and the low digits of n; H1's conclusion when\n    the flat positions lie inside that word. *(EX.6; ours; written,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 426,
+  "old": "  - *Open, exactly:* (O2) arbitrary factors at Θ(L) band positions, or at a positive proportion of all positions fixed in\n    advance (a first step: at most ηL/2 free positions with an undetermined η, EX.19, contributed); H1 itself; explicit η and\n    thresholds for EX.18 and EX.19; either of them in Lean.",
+  "new": "  - *Open, exactly:* (O2) is open. What is still missing after EX.19, EX.20 and EX.21: free factors on the digits of n²; free\n    positions below δL, or more than a fraction δ of them in the band; a wide cube word that does not end at 2L; and factors at\n    all other positions at once (H1 itself). Also: explicit η and thresholds for EX.18 to EX.21; any of them in Lean.",
+  "times": 1
+ }
+]

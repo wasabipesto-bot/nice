@@ -1,0 +1,11 @@
+commit 4b7358e74c02eb6d06b12800fa6f22d7ef7c9dba tree 8c27e8edaacf1130f2b9fe9db382b3bde7634f20 parent f90998d9a7a33bd62cef6546699c0de23626081c
+first-parent chain to 46f45a7: f90998d 02e7abe 647bc47 b08ab0d 46f45a7 (merge-base --is-ancestor: yes)
+git status --porcelain lines: 0; git remote -v lines: 0; remote.* config lines: 0
+archive.tar sha256 34ba500f1c83f085d4bb910963cf283eb0b6227d573e265541e4f5b66b438e0d
+src files: 498, all .lean: 498; order.txt modules 498, same set as first audit order.txt; order.py exit 0
+LEAN_PATH entries containing nice1-audit or nice1-port: 0
+src-sha256.txt sha256 af176b0d2ec90d86974bf943cd1ab9b424617862253c7f86690846074454b62d
+g-diff.raw (outside audited -> 4b7358e) sha256 f3c6a68e5c81942e19f0faf7856dfe1e21d222795e32b4d578c100c88563cf34 bytes 383605
+legs-diff.raw (46f45a7 -> 4b7358e) sha256 4b06860b6459a098caaa4bbe836939e684e9e7792520040e8afcba0f0c91d985 bytes 103149 files 52
+pid 1877 start 2026-12-26T19:20:59Z due 2026-12-26T20:30:59Z
+driver pid 1879 (subshell 1877) start 2026-12-26T19:21:00Z (build.log) due 2026-12-26T20:30:59Z

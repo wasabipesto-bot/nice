@@ -1,0 +1,33 @@
+start 2026-12-26T19:25:28Z module CheckDual
+free: total 15 avail 14
+d106961d984295e704e52fc775baa28b517c60e599490525158c63387ca6c6ad  mine/CheckDual.lean
+Lumen.Dual.stationary : ∀ (v y h : ℝ),
+  v * (y + h) ^ 3 - 3 * v * y ^ 2 * (y + h) = -2 * v * y ^ 3 + v * h ^ 2 * (3 * y + h)
+@Lumen.Dual.tails : ∀ {x j : ℝ}, x + j ≠ 0 → x - j ≠ 0 → 1 / (x + j) + 1 / (x - j) = 2 * x / ((x + j) * (x - j))
+Lumen.Dual.chain : ∀ (c β t a x : ℝ),
+  β < x →
+    HasDerivAt (fun y => c * ((y - β) * √(y - β)) + t * y + a) (3 * c / 2 * √(x - β) + t) x ∧
+      HasDerivAt (fun y => 3 * c / 2 * √(y - β) + t) (3 * c / 4 * (√(x - β))⁻¹) x ∧
+        HasDerivAt (fun y => 3 * c / 4 * (√(y - β))⁻¹) (-3 * c / 8 * (√(x - β) ^ 3)⁻¹) x ∧
+          HasDerivAt (fun y => -3 * c / 8 * (√(y - β) ^ 3)⁻¹) (9 * c / 16 * (√(x - β) ^ 5)⁻¹) x
+@Lumen.Dual.shifts : ∀ {x : ℝ},
+  1 / 3 ≤ x →
+    x ≤ 2 / 3 →
+      have l := 1 - 3 * x;
+      have i := -l / 7;
+      have j := -2 * l / 7;
+      0 ≤ i ∧
+        i ≤ j ∧
+          j ≤ x ∧
+            -2 * i = 2 * l / 7 ∧
+              -j = 2 * l / 7 ∧
+                (l + i + j) / 2 = 2 * l / 7 ∧
+                  -x - (l + i + j) / 2 ≤ 2 * l / 7 ∧ (x - 1) / 2 + l / 14 = -3 / 7 + 2 * x / 7
+Lumen.Dual.cutoff : ∀ (a : ℝ), a + 2 * (-3 / 7 + 2 * a / 7) < 0 ↔ a < 6 / 11
+'Lumen.Dual.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dual.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dual.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dual.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dual.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.9 s, peak RSS 2.47 GiB (2593776 KiB), exit 0
+rc 0 end 2026-12-26T19:25:33Z

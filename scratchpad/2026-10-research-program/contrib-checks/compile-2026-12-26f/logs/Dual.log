@@ -1,0 +1,10 @@
+start 2026-12-26T19:25:10Z module Dual
+free: total 15 avail 14
+200d6e69317dc7cbec9ff3c899dbca2ea64d610fe54632aca5d6690abcd0c2a1  src/Dual.lean
+'Lumen.Dual.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dual.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dual.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dual.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Dual.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 3.3 s, peak RSS 2.52 GiB (2641360 KiB), exit 0
+rc 0 end 2026-12-26T19:25:18Z

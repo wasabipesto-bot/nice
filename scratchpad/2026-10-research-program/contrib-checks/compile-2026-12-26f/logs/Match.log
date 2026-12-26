@@ -1,0 +1,10 @@
+start 2026-12-26T19:25:01Z module Match
+free: total 15 avail 14
+7a8333d6d573a00046f844c078b302cdf3b6590507d4e1711a46c28f002cfb5e  src/Match.lean
+'Lumen.Match.matchDigit' depends on axioms: [propext, Quot.sound]
+'Lumen.Match.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Match.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Match.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Match.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.7 s, peak RSS 1.80 GiB (1890320 KiB), exit 0
+rc 0 end 2026-12-26T19:25:04Z

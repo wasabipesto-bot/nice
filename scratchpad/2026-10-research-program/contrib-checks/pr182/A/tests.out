@@ -1,0 +1,22 @@
+checks: 469291 failures: 1
+A match digit in {0,b-1}: 83536 checks, 0 failures
+A mutant zero-only fails: 1 checks, 0 failures
+A |S| = Q(2/b)^g: 56 checks, 0 failures
+B T identity: 79164 checks, 0 failures
+B cell count <= 1+bN/(WQ): 54 checks, 0 failures
+B mutant without b fails: 1 checks, 1 failures
+B root: 79164 checks, 0 failures
+B slope identity: 79164 checks, 0 failures
+C gcd sum: 57600 checks, 0 failures
+C gcd(Dh,m) <= D gcd(h,m): 57600 checks, 0 failures
+C mutant without tau fails: 1 checks, 0 failures
+D cube l=2 exhaustive: 1012 checks, 0 failures
+D cube random: 60 checks, 0 failures
+D mutant nu^(l+1) fails: 1 checks, 0 failures
+E lift: 2565 checks, 0 failures
+F <=2 preimages: 13110 checks, 0 failures
+F mutant <=1 fails: 1 checks, 0 failures
+G linear per pattern: 16200 checks, 0 failures
+G majorant constant <= 3: 1 checks, 0 failures
+G worst factor*(1+|r|): 1.9498
+mutant hits: A 41768 B 0 C 21705 D 55 F 2367

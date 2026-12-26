@@ -1,0 +1,15 @@
+T1 match condition, centre 2c(t_i+nu_i), |S|=2^g b^(k-g): cases=2589522 failures=0 [digit must be 0: CAUGHT] [match iff t_i=0: CAUGHT] [centre c*u: CAUGHT]
+   (condition is necessary only, not sufficient: True)
+T2 averaged gcd sum_h gcd(Dh,m) <= D H tau(m) (+ retained-shift form): cases=288000 failures=0 [no factor D: CAUGHT] [m=0: CAUGHT] [single shift, m=Dh: CAUGHT]
+T3 cube count >= nu^(2^l) in Z_n; lift of block cubes in Z_(4R0): cases=2447 failures=0 [nu^(l+1): CAUGHT] [group order R0+1: CAUGHT]
+T4 formula (4): |coef| <= prod 2/(1+|r_i|) at centres 2c(t_i+nu_i), m-digit i (low end) <-> word digit i (high end): cases=419974 failures=0 [centre c(t+nu): CAUGHT] [digit pairing reversed: CAUGHT]
+   (floats; worst ratio |coef|/bound = 0.4378)
+T5 zero frequency: <=2 solutions per unit digit (all b<=200), P(m=0 | t in S) <= (2/b)^#units: cases=16431 failures=0 [non-unit c: CAUGHT] [1/b per digit (even b): CAUGHT]
+T6 Fejer: K<=C1 K*, |K'|<=C2 M K*, K*(v+e)<=4K*(v) for |e|<=1/M: cases=80000 failures=0 [|K'|<=4K* (no M): CAUGHT]
+   (floats; C1 max 1.277, C2 max 3.672, doubling max 3.952)
+T7 identities: T(n)=W((n+s/2)^2/N^2+s^2/12N^2), alpha, Taylor errors, gamma_h/beta_h: cases=3000 failures=0 [s^2/4: CAUGHT] [beta without 3p3ds^2: CAUGHT]
+T8 (3): integers per (branch, cell) <= 1 + bN/(WQ), any xi, class step d: cases=2427057 failures=0 [drop the 1+: CAUGHT]
+   (worst ratio 0.923)
+T9 (10): count <= (Lj/q'+1)(2 Delta q'+1), q' = u/gcd(u,m); count/W = O(Delta + gcd/u): cases=4000 failures=0 [denominator u (gcd ignored): CAUGHT]
+T10 (9): |l-th difference of A*Z| between min and max of |Z^(l)| prod|r_i| on the corner hull: cases=360 failures=0 [Z^(1-l) instead of Z^(1-2l): CAUGHT]
+TOTAL failures=0; mutants not caught=[]
