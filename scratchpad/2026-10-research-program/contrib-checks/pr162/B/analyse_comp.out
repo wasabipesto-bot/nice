@@ -1,0 +1,12 @@
+b=30 D=4 tau=8 c=1 T1formula=True full=False  rho: 0.7586 0.7923 0.7865 0.7810 0.7807 0.7817 0.7819
+     b*|rho-1| max=7.241  shape D^2tau^2c/b=34.13  b*(rho_{d+1}-rho_d): +1.010 -0.172 -0.167 -0.008 +0.028 +0.006
+     ConjT levels 1..6: YYYYYY  slack T_(i+1)/((b-2i)T_i): 0.940 0.827 0.761 0.700 0.634 0.567
+b=36 D=4 tau=9 c=6 T1formula=True full=False  rho: 0.6857 0.6683 0.6679 0.6667 0.6668 0.6668
+     b*|rho-1| max=11.997  shape D^2tau^2c/b=216.00  b*(rho_{d+1}-rho_d): -0.627 -0.016 -0.041 +0.003 -0.001
+     ConjT levels 1..5: YYYYY  slack T_(i+1)/((b-2i)T_i): 0.893 0.861 0.804 0.750 0.694
+b=48 D=4 tau=10 c=4 T1formula=True full=False  rho: 0.8085 0.7711 0.7698 0.7681 0.7678 0.7679
+     b*|rho-1| max=11.145  shape D^2tau^2c/b=133.33  b*(rho_{d+1}-rho_d): -1.794 -0.064 -0.082 -0.014 +0.005
+     ConjT levels 1..5: YYYYY  slack T_(i+1)/((b-2i)T_i): 0.894 0.894 0.852 0.812 0.771
+b=60 D=5 tau=12 c=2 T1formula=True full=False  rho: 0.8136 0.8308 0.8256 0.8257 0.8259 0.8259
+     b*|rho-1| max=11.186  shape D^2tau^2c/b=120.00  b*(rho_{d+1}-rho_d): +1.037 -0.315 +0.006 +0.010 +0.002
+     ConjT levels 1..5: YYYYY  slack T_(i+1)/((b-2i)T_i): 0.970 0.911 0.883 0.850 0.817

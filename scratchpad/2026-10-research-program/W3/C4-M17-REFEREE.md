@@ -11,7 +11,7 @@ Brief: `W3/BRIEF-C4M17-REF.md`. Files: `W3/c4m17-ref/`. M4 folder: `w3-c4m-ref/m
 - Of the author's files: one line of `W3/c4m17/t17.c` (line 80, the q its test uses), to answer the brief's question
   "which q do the tests use"; none of the author's code was used. The audit: not looked for. `W3/BRIEF-C4M17.md`: not read.
 
-**Status: interim** (every part final except the S2″ tests of runB, pending: marker `w3-c4m-ref/m17/runB.done`, due 02:19 UTC).
+**Status: final.**
 
 **Failures and differences first.**
 - **A false sentence (§2): the identity gcd(3δ, bB) = θ_b·gcd_b(δ) of §1 ("no cap ever binds") is false** whenever b has two or
@@ -38,7 +38,8 @@ Brief: `W3/BRIEF-C4M17-REF.md`. Files: `W3/c4m17-ref/`. M4 folder: `w3-c4m-ref/m
   700 by proof (exactly from 172), 705 by scan; 626 with ω ≥ 3.
 - The core of Corollary I″ holds at all 3,360,713 closed column sets of seven sets, in the capped and uncapped readings;
   caps bind at 3–6 % of column pairs at two-prime bases.
-- Theorem S2″ tests: pending (runB, due 02:19 UTC).
+- Theorem S2″ at 1,312,696 column pairs of 17 runs (arc counts and window classes), 0 failures with the true q and with
+  q_rep, largest ratio 0.117; q_rep ≤ q at every pair, a cap binding at up to 9.7 % of pairs.
 
 ## 1. Verdicts
 
@@ -54,7 +55,7 @@ Brief: `W3/BRIEF-C4M17-REF.md`. Files: `W3/c4m17-ref/`. M4 folder: `w3-c4m-ref/m
 | Theorem M″ | Proved; b ≤ 10⁸ enters only the top range; the constant without it is right. "Cannot be replaced by a condition in s" is a remark about the method, not a theorem. |
 | The pinned bases | Proved for every b ≥ 168 with e = 1 (with ω ≤ 2, b ≤ 10⁸ for Theorem M″). My list to 3000 equals the author's (700 by proof from 172, 705 by scan). |
 | Three prime factors | Covering lemma and Corollary I‴ proved; the K₄ example right; the (30, 2) example: confirmed from the definition (two classes, |X| = 2). |
-| [C] tests | Core of Corollary I″: 3,360,713 closed column sets, 0 failures (capped and uncapped); caps bind at 3–6 % of pairs at two-prime bases, never at (4, 4). Scan and pinned list equal the author's. S2″: pending (runB). |
+| [C] tests | Core of Corollary I″: 3,360,713 closed column sets, 0 failures (capped and uncapped); caps bind at 3–6 % of pairs at two-prime bases, never at (4, 4). Scan and pinned list equal the author's. S2″: 1,312,696 pairs (arc and class), 0 failures with the true q and with q_rep; q_rep > q nowhere. |
 
 ## 2. The identity gcd(3δ, bB) = θ_b·gcd_b(δ), decided first
 
@@ -241,9 +242,35 @@ is its combinatorial core, in both readings.
 162, 164, 166); not covered 51 (22 … 152).** Equal to the author's. The pinned inequality at every b with e = 1 from 168 to
 2·10⁶ (999,915 bases): 0 failures, least margin 0.849 at 172.
 
-**Theorem S2″ at every column pair (runB, `s2b.c`): pending** (marker `runB.done`, due 02:19 UTC): arc counts at (6, 2), (6, 3),
-(10, 2), (12, 2), (14, 2), (15, 2), (18, 2), (4, 4), (8, 2), (9, 2); window classes at (6, 3), (4, 4), (8, 3), (9, 3), (22, 2), (24, 2),
-(30, 2); each with the true q and with q_rep, and the count of pairs where a cap binds.
+**Theorem S2″ at every column pair (runB, `s2b.c`; finished 02:12:11 UTC, looked at once at 02:19:01).** 0 failures with the true q
+and with q_rep at every set; **q_rep > q nowhere**; the ratios with q_rep equal those with the true q to 4 digits (the maxima are
+at pairs where no cap binds).
+
+| set | kind | pairs | largest ratio (true q) | largest ratio (q_rep) | pairs where a cap binds | largest count |
+|---|---|---|---|---|---|---|
+| (6, 2) | arc | 630 | 0.0796 | 0.0796 | 33 | 120 |
+| (6, 3) | arc | 23,220 | 0.1074 | 0.1074 | 813 | 720 |
+| (10, 2) | arc | 4,950 | 0.0681 | 0.0681 | 264 | 180 |
+| (12, 2) | arc | 10,296 | 0.1144 | 0.1144 | 331 | 1,056 |
+| (14, 2) | arc | 19,110 | 0.0779 | 0.0779 | 1,104 | 364 |
+| (15, 2) | arc | 25,200 | 0.1166 | 0.1166 | 828 | 1,050 |
+| (18, 2) | arc | 52,326 | 0.1046 | 0.1046 | 3,120 | 1,836 |
+| (4, 4) | arc | 32,640 | 0.0546 | 0.0546 | 0 | 192 |
+| (8, 2) | arc | 2,016 | 0.0316 | 0.0316 | 0 | 56 |
+| (9, 2) | arc | 3,240 | **0.1170** | 0.1170 | 0 | 216 |
+| (6, 3) | class | 23,220 | 0.0112 | 0.0112 | 813 | 60 |
+| (4, 4) | class | 32,640 | 0.0136 | 0.0136 | 0 | 48 |
+| (8, 3) | class | 130,816 | 0.0121 | 0.0121 | 0 | 112 |
+| (9, 3) | class | 265,356 | 0.0187 | 0.0187 | 0 | 216 |
+| (22, 2) | class | 116,886 | 0.0062 | 0.0062 | 7,080 | 116 |
+| (24, 2) | class | 165,600 | 0.0149 | 0.0149 | 5,859 | 736 |
+| (30, 2) | class | 404,550 | 0.0112 | 0.0112 | 39,188 | 290 |
+
+- **1,312,696 pairs (173,628 arc, 1,139,068 class), 0 failures in both readings.** Caps bind at up to 9.7 % of pairs ((30, 2), ω = 3)
+  and never at prime powers.
+- Mutants: C_a = 0 and C_b = 0 (other terms kept) fail nowhere: **no failing mutant of C_a or C_b is in reach**. The main term
+  alone at γ\*N/(2√q) fails on arc counts at (15, 2) (4 pairs) and (9, 2) (40 pairs), so the counts do reach the order of the
+  main term.
 
 ## 5. What Theorem M″ means inside the line
 
@@ -296,21 +323,42 @@ Up to 3000 that is 700 of the 756 composite pinned bases with ω ≤ 2 and e = 1
   distinct prime factors; anything for b > 10⁸ with constant 1000; anything for s below the threshold; "cannot be replaced
   by a condition in s" as a theorem; anything about conjecture 4.
 
+## 7a. Corrections for the author, by section and line of `W3/C4-M17.md`
+
+1. **§1, lines 42–43 (the false sentence).** Replace "As δ < B, v_p(δ) < v_p(B) for every p | b, so gcd(3δ, bB) = Π_{p|b}
+   p^(v_p(3δ)) = θ_b·gcd_b(δ) exactly (no cap ever binds; …)" by: "gcd(3δ, bB) = Π_{p|b} p^(min(v_p(3δ), v_p(bB))) ≤ θ_b·gcd_b(δ),
+   with equality when b is a prime power (δ < B forces v_p(δ) < v_p(B)); at bases with two or more prime factors a cap can
+   bind (b = 6, δ = 32: 24 against 96)."
+2. **§0 line 26, §1 line 52 (Theorem S2″), and §6 line 169 where S2″ is named for the record.** The q to name: **q = bB/gcd(3δ, bB)** (the true reduced denominator,
+   as in line 41 and in the test `t17.c`). The printed q = bB/(θ_b·gcd_b(δ)) may stay only with the remark that it is ≤ the
+   true q, so that form is weaker.
+3. **§3 line 73 (Proposition I″).** Replace "θ_b·gcd_b(δ) = gcd(3δ, bB) ≥ G" by "**θ_b·gcd_b(δ) ≥ gcd(3δ, bB) ≥ G**"; line 74:
+   "gcd(3δ, bB) = bB/q" with the true q.
+4. **§3 lines 80–86 (Corollary I″).** No change of statement; add: "m_p is the uncapped least valuation; M | b^∞ and M < B,
+   but M need not divide B; the proof uses θ_b·gcd_b(δ) ≥ G from item 3."
+5. **§5 line 131 (Theorem L″).** "≥ 14 (c″ ≥ 21, b ≥ 4)": with c″ = 21 it is 13.93; write "≥ 13.9 ≥ 10" (or use c″ > 38: ≥ 18.7).
+6. **§5 lines 149–151.** "cannot be replaced by one" is a remark about the argument (S2″'s one-pair bound grows like √b·B),
+   not a [P] statement about rectangles: label it so.
+7. **§1 line 53** (minor): γ\*₁₀ = 3.4939, not 3.4936 (not used in any bound).
+8. **§6 line 173** (the record's sentence): the pinned-bases clause must carry b ≤ 10⁸ (see §7).
+
 ## 8. Not covered; slips; what runs
 
 **Not covered.** No test of Corollary I″, Theorems L″, MR″ or M″ in their own range: m₀″ exceeds N_x in every reachable set
 (e.g. (6, 3): m₀″ ≈ 3,050 > N_x = 1,080), so I tested the combinatorial core and the caps instead. I did not re-derive Lemma
 PC0 or Proposition A2 (refereed in legs 14 and 15); I reread them for uses of a prime base only.
 
-**Slips.** (1) **I looked at runA early**: at 02:14:28 UTC against its due time of 02:16 (it had finished at 02:11:31). The
+**Slips.** (0) Finishing, I read the clock twice (02:18:11, 02:18:33 UTC) in conditional calls that would look only if runB
+was due; both found it not due and made no look. The second reading was one too many under the added rule.
+(1) **I looked at runA early**: at 02:14:28 UTC against its due time of 02:16 (it had finished at 02:11:31). The
 date was printed in the look itself, so I saw it only afterwards. (2) I read the clock twice inside writing calls
 (02:13:49 and 02:14:00 UTC) to judge whether a look was due; there were no idle calls.
 
-**What runs.**
+**What runs: nothing.**
 - runA (bc, `thr`, `ex30`, seven `ycore` runs): started 02:11:30 UTC after a busy count of 0 in its own call; finished 02:11:31;
   looked at once (early, 02:14:28). Its PIDs are in `runA.pids`.
-- **runB (ten `s2b` arc runs, then seven `s2b` class runs): started 02:11:30 UTC; marker `w3-c4m-ref/m17/runB.done`, due 02:19 UTC;
-  not yet looked at.** Its PIDs are in `w3-c4m-ref/m17/runB.pids` on the M4.
+- runB (ten `s2b` arc runs, seven class runs): started 02:11:30 UTC; finished 02:12:11; looked at once, at 02:19:01.
+- **Nothing runs:** at 02:19 UTC no PID in `runA.pids` or `runB.pids` was alive (checked after the look).
 - Every program was started through `perl exec`, so the recorded PID is the program's own. Nothing was copied to the M4
   from outside the program directory; nothing was computed on ivory (python ran there only for text replacement in this
   report); nothing was written under /tmp or /dev/shm on ivory.

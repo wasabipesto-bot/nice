@@ -1,0 +1,93 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 119,
+  "old": "",
+  "new": "entry C4.20 inserted above C4.19",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 208,
+  "old": "Prime bases only: at composite bases nothing of this is proved (Theorem S2′'s step 4 and Proposition I′ need a\n  prime power; most pinned bases are composite).",
+  "new": "Prime bases only: at composite bases nothing of this is proved (Theorem S2′'s step 4 and Proposition I′ need a\n  prime power; most pinned bases are composite) [2026-12-26: composite bases with at most two distinct prime factors up to 10⁸ are covered for long blocks in C4.20; three or more prime factors stay open].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 279,
+  "old": "- **What is open, exactly:** the size bound at composite bases with e = 1 (the two-column bound there; the inverse statement\n  there);",
+  "new": "- **What is open, exactly:** the size bound at composite bases with e = 1 (the two-column bound there; the inverse statement\n  there) [2026-12-26: composite bases with at most two distinct prime factors up to 10⁸ are covered for long blocks in C4.20; three or more prime factors stay open];",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 764,
+  "old": "(MFp); (F0); composite bases and s = 1), and",
+  "new": "(MFp); (F0); composite bases [2026-12-26: for long blocks at bases with at most two distinct prime factors up to 10⁸, see C4.20] and s = 1), and",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 129,
+  "old": "- **Separated families (C4.5–C4.19;",
+  "new": "- **Separated families (C4.5–C4.20;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 142,
+  "old": "base (C4.19; at the program's parameters, every prime base with e = 1 from 193 on; the threshold lies far above every\n  enumerable set, so it is tested on no data); below the threshold and at composite bases it is not proved, and the conjecture\n  is open. No",
+  "new": "base (C4.19; at the program's parameters, every prime base with e = 1 from 193 on), and likewise at bases up to 10⁸ with at\n  most two distinct prime factors (C4.20; at the program's parameters, every such base with e = 1 from 172 on); the thresholds\n  lie far above every enumerable set, so this is tested on no data, and bases with three or more prime factors, short blocks\n  and the conjecture itself are open. No",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 185,
+  "old": "Composite bases with at most two prime factors are under check\n   here; nothing of that is recorded.",
+  "new": "It also stands, for long\n   blocks, at bases up to 10⁸ with at most two distinct prime factors (C4.20).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 522,
+  "old": "from 193 on). What is left is composite bases at e = 1 (there the two-column bound and an inverse statement are missing)\n    and, at prime bases, the block lengths below the threshold (every enumerable set among them), where the rectangles below\n    T₀ in which every triple of prefixes and every triple of columns has a confinement count above the target remain.",
+  "new": "from 193 on) and at bases up to 10⁸ with at most two distinct prime factors (C4.20; every such pinned base with e = 1 from 172\n    on). What is left is bases with three or more distinct prime factors (one class modulo a large modulus is not forced there),\n    composite bases above 10⁸ (only a constant growing like b^(1/6) is proved), and the block lengths below the thresholds (every\n    enumerable set among them; at the pinned parameters the 51 composite bases up to 152 with at most two prime factors and the\n    nine prime bases below 193), where the rectangles below T₀ in which every triple of prefixes and every triple of columns has\n    a confinement count above the target remain.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 438,
+  "old": "every (W\\*) rectangle with at least two columns has |X||Y| ≤ 1000·p^(s+1/3) (C4.19).\n  *Wanted:*",
+  "new": "every (W\\*) rectangle with at least two columns has |X||Y| ≤ 1000·p^(s+1/3) (C4.19); the same holds at\n  bases up to 10⁸ with at most two distinct prime factors (C4.20). At three prime factors one class is not forced in real closed\n  rectangles at (30, 2) (C4.20).\n  *Wanted:*",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 452,
+  "old": "bound holds, and the least K (at composite bases any constant is at least 0.46027, C4.13).",
+  "new": "bound holds, and the least K (at composite bases any constant is at least 0.46027, C4.13). The composite counterpart: the 51\n  pinned composite bases up to 152 with at most two prime factors, and b above 10⁸ (C4.20).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 534,
+  "old": "`W3/C4-M15.md`, `W3/C4-M16.md`.)",
+  "new": "`W3/C4-M15.md`, `W3/C4-M16.md`, `W3/C4-M17.md`.)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 134,
+  "old": "- [C] **(NF) with a small absolute constant as the route to (MF) at prime bases (C4.15).**",
+  "new": "- [C] **One class modulo a large modulus at bases with three or more prime factors (C4.20).** At two prime factors a large\n  prefix set puts all columns in one class (Corollary I″); with three, pairwise large common factors with a power of b do not\n  give a common modulus: combinatorially (four columns coloured by the three perfect matchings of K₄, b = 30) and in real\n  closed rectangles (b = 30, s = 2: columns 4, 548, 629, each difference divisible by a large power of a different prime), with\n  small prefix sets only; only |Y|^(1/ω) columns in one class are forced, too weak for the chain. `W3/C4-M17.md` §4.\n- [C] **(NF) with a small absolute constant as the route to (MF) at prime bases (C4.15).**",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "6 COPY entries (C4.20); ID C4.20",
+  "times": 1
+ }
+]

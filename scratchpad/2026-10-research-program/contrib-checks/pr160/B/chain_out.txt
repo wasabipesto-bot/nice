@@ -1,0 +1,132 @@
+(6) b=10 n=1 H=2: E|P_a|^2 for a=0..1: 1.000000, 1.000000  [1/n! = 1.000000]
+(6) b=10 n=2 H=4: E|P_a|^2 for a=0..3: 1.000000, 0.500000, 0.500000, 0.500000  [1/n! = 0.500000]
+(6) b=10 n=3 H=8: E|P_a|^2 for a=0..7: 1.000000, 0.166667, 0.166667, 0.166667, 0.333333, 0.166667, 0.166667, 0.166667  [1/n! = 0.166667]
+(6) b=14 n=1 H=2: E|P_a|^2 for a=0..1: 1.000000, 1.000000  [1/n! = 1.000000]
+(6) b=14 n=2 H=4: E|P_a|^2 for a=0..3: 1.000000, 0.500000, 0.500000, 0.500000  [1/n! = 0.500000]
+(6) b=14 n=3 H=8: E|P_a|^2 for a=0..7: 1.000000, 0.166667, 0.166667, 0.166667, 0.333333, 0.166667, 0.166667, 0.166667  [1/n! = 0.166667]
+(6) b=22 n=1 H=2: E|P_a|^2 for a=0..1: 1.000000, 1.000000  [1/n! = 1.000000]
+(6) b=22 n=2 H=4: E|P_a|^2 for a=0..3: 1.000000, 0.500000, 0.500000, 0.500000  [1/n! = 0.500000]
+(6) b=22 n=3 H=8: E|P_a|^2 for a=0..7: 1.000000, 0.166667, 0.166667, 0.166667, 0.333333, 0.166667, 0.166667, 0.166667  [1/n! = 0.166667]
+(6) b=26 n=1 H=2: E|P_a|^2 for a=0..1: 1.000000, 1.000000  [1/n! = 1.000000]
+(6) b=26 n=2 H=4: E|P_a|^2 for a=0..3: 1.000000, 0.500000, 0.500000, 0.500000  [1/n! = 0.500000]
+(6) b=26 n=3 H=8: E|P_a|^2 for a=0..7: 1.000000, 0.166667, 0.166667, 0.166667, 0.333333, 0.166667, 0.166667, 0.166667  [1/n! = 0.166667]
+(6) b=14 n=4 H=16: E|P_a|^2 for a=0..15: 1.000000, 0.041667, 0.041667, 0.041667, 0.083333, 0.041667, 0.041667, 0.041667, 0.250000, 0.041667, 0.041667, 0.041667, 0.083333, 0.041667, 0.041667, 0.041667  [1/n! = 0.041667]
+b=10 tree [1, 6, 36, 126, 147, 22]
+(8) exact b=10 A=[] j=1 n=2: lhs=16937/252 rhs=16937/252 equal=True
+(8) exact b=10 A=[] j=2 n=2: lhs=54239/756 rhs=54239/756 equal=True
+(8) exact b=10 A=[] j=0 n=3: lhs=331/3 rhs=331/3 equal=True
+(8) exact b=10 A=[] j=1 n=3: lhs=16937/252 rhs=16937/252 equal=True
+(8) exact b=10 A=[0] j=1 n=2: lhs=74545/756 rhs=74545/756 equal=True
+(8) exact b=10 A=[0] j=2 n=2: lhs=146395/1512 rhs=146395/1512 equal=True
+(8) exact b=10 A=[0] j=0 n=3: lhs=751/6 rhs=751/6 equal=True
+(8) exact b=10 A=[0] j=1 n=3: lhs=74545/756 rhs=74545/756 equal=True
+(8) exact b=10 A=[1] j=1 n=2: lhs=61105/756 rhs=61105/756 equal=True
+(8) exact b=10 A=[1] j=2 n=2: lhs=17935/189 rhs=17935/189 equal=True
+(8) exact b=10 A=[1] j=0 n=3: lhs=247/2 rhs=247/2 equal=True
+(8) exact b=10 A=[1] j=1 n=3: lhs=61105/756 rhs=61105/756 equal=True
+(8) exact b=10 A=[5] j=1 n=2: lhs=62995/756 rhs=62995/756 equal=True
+(8) exact b=10 A=[5] j=2 n=2: lhs=142165/1512 rhs=142165/1512 equal=True
+(8) exact b=10 A=[5] j=0 n=3: lhs=1993/18 rhs=1993/18 equal=True
+(8) exact b=10 A=[5] j=1 n=3: lhs=62995/756 rhs=62995/756 equal=True
+(8) exact b=10 A=[0, 1] j=1 n=2: lhs=10537/84 rhs=10537/84 equal=True
+(8) exact b=10 A=[0, 1] j=0 n=3: lhs=285/2 rhs=285/2 equal=True
+(8) exact b=10 A=[2, 5] j=1 n=2: lhs=2006/21 rhs=2006/21 equal=True
+(8) exact b=10 A=[2, 5] j=0 n=3: lhs=3443/28 rhs=3443/28 equal=True
+b=10 A=[] d=2 n=2 j=0 |Vj|=1 rho_d=0.71429 rho_d-1=0.66667 inc=+0.04762 W_d=0.87302 W_d-1=0.88889 proj_inc=-0.01587 err_d=-0.15873 err_d-1=-0.22222 mode_bound=0.14476 perm_bound=6.84738 via8=6.84738 R=1.0000 final=6.84738 (4)err=5.2e-16 chain_ok=True
+b=10 A=[] d=3 n=2 j=1 |Vj|=6 rho_d=0.83333 rho_d-1=0.71429 inc=+0.11905 W_d=0.74603 W_d-1=0.70238 proj_inc=+0.04365 err_d=+0.08730 err_d-1=+0.01190 mode_bound=0.23902 perm_bound=4.45903 via8=4.45903 R=1.0714 final=7.33648 (4)err=5.3e-16 chain_ok=True
+b=10 A=[] d=4 n=2 j=2 |Vj|=36 rho_d=0.81019 rho_d-1=0.83333 inc=-0.02315 W_d=0.82099 W_d-1=0.81349 proj_inc=+0.00750 err_d=-0.01080 err_d-1=+0.01984 mode_bound=0.50462 perm_bound=4.80312 via8=4.80312 R=1.1905 final=8.15164 (4)err=5.4e-16 chain_ok=True
+b=10 A=[] d=5 n=2 j=3 |Vj|=126 rho_d=0.60626 rho_d-1=0.81019 inc=-0.20392 W_d=0.88624 W_d-1=0.85538 proj_inc=+0.03086 err_d=-0.27998 err_d-1=-0.04519 mode_bound=1.93845 perm_bound=5.66759 via8=5.66759 R=1.5873 final=10.86885 (4)err=8.6e-16 chain_ok=True
+b=10 A=[] d=3 n=3 j=0 |Vj|=1 rho_d=0.83333 rho_d-1=0.71429 inc=+0.11905 W_d=0.87513 W_d-1=0.87302 proj_inc=+0.00212 err_d=-0.04180 err_d-1=-0.15873 mode_bound=0.05507 perm_bound=14.63292 via8=14.63292 R=1.0000 final=14.63292 (4)err=2.1e-15 chain_ok=True
+b=10 A=[] d=4 n=3 j=1 |Vj|=6 rho_d=0.81019 rho_d-1=0.83333 inc=-0.02315 W_d=0.74638 W_d-1=0.74603 proj_inc=+0.00035 err_d=+0.06380 err_d-1=+0.08730 mode_bound=0.34092 perm_bound=9.75528 via8=9.75528 R=1.1905 final=17.42015 (4)err=2.1e-15 chain_ok=True
+b=10 A=[] d=5 n=3 j=2 |Vj|=36 rho_d=0.60626 rho_d-1=0.81019 inc=-0.20392 W_d=0.81746 W_d-1=0.82099 proj_inc=-0.00353 err_d=-0.21120 err_d-1=-0.01080 mode_bound=1.25153 perm_bound=10.29796 via8=10.29796 R=1.6667 final=24.38820 (4)err=2.0e-15 chain_ok=True
+b=10 A=[0] d=2 n=2 j=0 |Vj|=1 rho_d=0.82672 rho_d-1=0.83333 inc=-0.00661 W_d=0.89947 W_d-1=0.88889 proj_inc=+0.01058 err_d=-0.07275 err_d-1=-0.05556 mode_bound=0.09524 perm_bound=6.71405 via8=6.71405 R=1.0000 final=6.71405 (4)err=5.2e-16 chain_ok=True
+b=10 A=[0] d=3 n=2 j=1 |Vj|=6 rho_d=1.04167 rho_d-1=0.82672 inc=+0.21495 W_d=0.80952 W_d-1=0.76720 proj_inc=+0.04233 err_d=+0.23214 err_d-1=+0.05952 mode_bound=0.43369 perm_bound=5.44992 via8=5.44992 R=1.1905 final=7.99291 (4)err=5.1e-16 chain_ok=True
+b=10 A=[0] d=4 n=2 j=2 |Vj|=25 rho_d=1.04718 rho_d-1=1.04167 inc=+0.00551 W_d=1.07584 W_d-1=0.99206 proj_inc=+0.08377 err_d=-0.02866 err_d-1=+0.04960 mode_bound=1.18612 perm_bound=5.32806 via8=5.32806 R=1.5476 final=10.39078 (4)err=5.1e-16 chain_ok=True
+b=10 A=[0] d=3 n=3 j=0 |Vj|=1 rho_d=1.04167 rho_d-1=0.82672 inc=+0.21495 W_d=0.89947 W_d-1=0.89947 proj_inc=+0.00000 err_d=+0.14220 err_d-1=-0.07275 mode_bound=0.04656 perm_bound=14.10303 via8=14.10303 R=1.0000 final=14.10303 (4)err=2.1e-15 chain_ok=True
+b=10 A=[0] d=4 n=3 j=1 |Vj|=6 rho_d=1.04718 rho_d-1=1.04167 inc=+0.00551 W_d=0.81834 W_d-1=0.80952 proj_inc=+0.00882 err_d=+0.22884 err_d-1=+0.23214 mode_bound=0.59340 perm_bound=11.64099 via8=11.64099 R=1.3333 final=18.80404 (4)err=2.2e-15 chain_ok=True
+b=10 A=[1] d=2 n=2 j=0 |Vj|=1 rho_d=0.79365 rho_d-1=0.69444 inc=+0.09921 W_d=0.87302 W_d-1=0.88889 proj_inc=-0.01587 err_d=-0.07937 err_d-1=-0.19444 mode_bound=0.09524 perm_bound=6.71405 via8=6.71405 R=1.0000 final=6.71405 (4)err=5.2e-16 chain_ok=True
+b=10 A=[1] d=3 n=2 j=1 |Vj|=5 rho_d=0.99206 rho_d-1=0.79365 inc=+0.19841 W_d=0.84656 W_d-1=0.79365 proj_inc=+0.05291 err_d=+0.14550 err_d-1=+0.00000 mode_bound=0.24339 perm_bound=4.49190 via8=4.49190 R=1.1905 final=7.99291 (4)err=5.3e-16 chain_ok=True
+b=10 A=[1] d=4 n=2 j=2 |Vj|=24 rho_d=0.96451 rho_d-1=0.99206 inc=-0.02756 W_d=0.91711 W_d-1=0.91270 proj_inc=+0.00441 err_d=+0.04740 err_d-1=+0.07937 mode_bound=0.85676 perm_bound=5.09278 via8=5.09278 R=1.3095 final=8.79220 (4)err=7.2e-16 chain_ok=True
+b=10 A=[1] d=3 n=3 j=0 |Vj|=1 rho_d=0.99206 rho_d-1=0.79365 inc=+0.19841 W_d=0.87513 W_d-1=0.87302 proj_inc=+0.00212 err_d=+0.11693 err_d-1=-0.07937 mode_bound=0.04656 perm_bound=14.10303 via8=14.10303 R=1.0000 final=14.10303 (4)err=2.0e-15 chain_ok=True
+b=10 A=[1] d=4 n=3 j=1 |Vj|=5 rho_d=0.96451 rho_d-1=0.99206 inc=-0.02756 W_d=0.84303 W_d-1=0.84656 proj_inc=-0.00353 err_d=+0.12147 err_d-1=+0.14550 mode_bound=0.57560 perm_bound=9.92080 via8=9.92080 R=1.3333 final=18.80404 (4)err=2.1e-15 chain_ok=True
+b=10 A=[5] d=2 n=2 j=0 |Vj|=1 rho_d=0.95899 rho_d-1=0.83333 inc=+0.12566 W_d=0.87302 W_d-1=0.88889 proj_inc=-0.01587 err_d=+0.08598 err_d-1=-0.05556 mode_bound=0.09524 perm_bound=6.71405 via8=6.71405 R=1.0000 final=6.71405 (4)err=5.2e-16 chain_ok=True
+b=10 A=[5] d=3 n=2 j=1 |Vj|=6 rho_d=1.09127 rho_d-1=0.95899 inc=+0.13228 W_d=1.05820 W_d-1=0.99206 proj_inc=+0.06614 err_d=+0.03307 err_d-1=-0.03307 mode_bound=0.43369 perm_bound=5.44992 via8=5.44992 R=1.1905 final=7.99291 (4)err=5.4e-16 chain_ok=True
+b=10 A=[5] d=4 n=2 j=2 |Vj|=29 rho_d=0.90939 rho_d-1=1.09127 inc=-0.18188 W_d=1.10229 W_d-1=1.11111 proj_inc=-0.00882 err_d=-0.19290 err_d-1=-0.01984 mode_bound=1.26562 perm_bound=6.45726 via8=6.45726 R=1.6667 final=11.19008 (4)err=7.2e-16 chain_ok=True
+b=10 A=[5] d=3 n=3 j=0 |Vj|=1 rho_d=1.09127 rho_d-1=0.95899 inc=+0.13228 W_d=0.89101 W_d-1=0.87302 proj_inc=+0.01799 err_d=+0.20026 err_d-1=+0.08598 mode_bound=0.22003 perm_bound=14.80022 via8=14.80022 R=1.0000 final=14.80022 (4)err=2.1e-15 chain_ok=True
+b=10 A=[5] d=4 n=3 j=1 |Vj|=6 rho_d=0.90939 rho_d-1=1.09127 inc=-0.18188 W_d=1.04409 W_d-1=1.05820 proj_inc=-0.01411 err_d=-0.13470 err_d-1=+0.03307 mode_bound=0.70748 perm_bound=12.43114 via8=12.43114 R=1.3333 final=19.73363 (4)err=2.2e-15 chain_ok=True
+b=10 A=[0, 1] d=2 n=2 j=0 |Vj|=1 rho_d=0.89286 rho_d-1=0.89286 inc=+0.00000 W_d=0.86667 W_d-1=0.85714 proj_inc=+0.00952 err_d=+0.02619 err_d-1=+0.03571 mode_bound=0.01905 perm_bound=6.56302 via8=6.56302 R=1.0000 final=6.56302 (4)err=5.2e-16 chain_ok=True
+b=10 A=[0, 1] d=3 n=2 j=1 |Vj|=5 rho_d=1.38889 rho_d-1=0.89286 inc=+0.49603 W_d=0.95238 W_d-1=0.90476 proj_inc=+0.04762 err_d=+0.43651 err_d-1=-0.01190 mode_bound=0.42857 perm_bound=5.61204 via8=5.61204 R=1.3333 final=8.75069 (4)err=6.0e-16 chain_ok=True
+b=10 A=[0, 1] d=3 n=3 j=0 |Vj|=1 rho_d=1.38889 rho_d-1=0.89286 inc=+0.49603 W_d=0.86667 W_d-1=0.86667 proj_inc=+0.00000 err_d=+0.52222 err_d-1=+0.02619 mode_bound=0.06349 perm_bound=13.32212 via8=13.32212 R=1.0000 final=13.32212 (4)err=2.5e-15 chain_ok=True
+b=10 A=[2, 5] d=2 n=2 j=0 |Vj|=1 rho_d=0.83333 rho_d-1=0.89286 inc=-0.05952 W_d=0.71429 W_d-1=0.85714 proj_inc=-0.14286 err_d=+0.11905 err_d-1=+0.03571 mode_bound=0.30476 perm_bound=6.99159 via8=6.99159 R=1.0000 final=6.99159 (4)err=5.8e-16 chain_ok=True
+b=10 A=[2, 5] d=3 n=2 j=1 |Vj|=5 rho_d=1.14087 rho_d-1=0.83333 inc=+0.30754 W_d=1.11905 W_d-1=0.95238 proj_inc=+0.16667 err_d=+0.02183 err_d-1=-0.11905 mode_bound=0.83698 perm_bound=6.18347 via8=6.18347 R=1.3333 final=9.32212 (4)err=5.8e-16 chain_ok=True
+b=10 A=[2, 5] d=3 n=3 j=0 |Vj|=1 rho_d=1.14087 rho_d-1=0.83333 inc=+0.30754 W_d=0.72381 W_d-1=0.71429 proj_inc=+0.00952 err_d=+0.41706 err_d-1=+0.11905 mode_bound=0.44336 perm_bound=15.33011 via8=15.33011 R=1.0000 final=15.33011 (4)err=2.1e-15 chain_ok=True
+b=10 A=[1, 3, 5] d=2 n=2 j=0 |Vj|=1 rho_d=1.19048 rho_d-1=0.95238 inc=+0.23810 W_d=1.16190 W_d-1=1.04762 proj_inc=+0.11429 err_d=+0.02857 err_d-1=-0.09524 mode_bound=0.41905 perm_bound=6.32632 via8=6.32632 R=1.0000 final=6.32632 (4)err=5.3e-16 chain_ok=True
+b=14 tree [1, 10, 97, 628, 2546, 5412, 4738, 675]
+(8) exact b=14 A=[] j=1 n=2: lhs=24329/143 rhs=24329/143 equal=True
+(8) exact b=14 A=[] j=2 n=2: lhs=6845209/38610 rhs=6845209/38610 equal=True
+(8) exact b=14 A=[] j=0 n=3: lhs=224 rhs=224 equal=True
+(8) exact b=14 A=[] j=1 n=3: lhs=24329/143 rhs=24329/143 equal=True
+(8) exact b=14 A=[0] j=1 n=2: lhs=945511/4290 rhs=945511/4290 equal=True
+(8) exact b=14 A=[0] j=2 n=2: lhs=36835603/154440 rhs=36835603/154440 equal=True
+(8) exact b=14 A=[0] j=0 n=3: lhs=1469/6 rhs=1469/6 equal=True
+(8) exact b=14 A=[0] j=1 n=3: lhs=945511/4290 rhs=945511/4290 equal=True
+(8) exact b=14 A=[1] j=1 n=2: lhs=327194/2145 rhs=327194/2145 equal=True
+(8) exact b=14 A=[1] j=2 n=2: lhs=24936149/154440 rhs=24936149/154440 equal=True
+(8) exact b=14 A=[1] j=0 n=3: lhs=18983/78 rhs=18983/78 equal=True
+(8) exact b=14 A=[1] j=1 n=3: lhs=327194/2145 rhs=327194/2145 equal=True
+(8) exact b=14 A=[7] j=1 n=2: lhs=57141/286 rhs=57141/286 equal=True
+(8) exact b=14 A=[7] j=2 n=2: lhs=16137709/77220 rhs=16137709/77220 equal=True
+(8) exact b=14 A=[7] j=0 n=3: lhs=17585/78 rhs=17585/78 equal=True
+(8) exact b=14 A=[7] j=1 n=3: lhs=57141/286 rhs=57141/286 equal=True
+(8) exact b=14 A=[0, 1] j=1 n=2: lhs=60116/297 rhs=60116/297 equal=True
+(8) exact b=14 A=[0, 1] j=2 n=2: lhs=2717813/11880 rhs=2717813/11880 equal=True
+(8) exact b=14 A=[0, 1] j=0 n=3: lhs=1609/6 rhs=1609/6 equal=True
+(8) exact b=14 A=[0, 1] j=1 n=3: lhs=60116/297 rhs=60116/297 equal=True
+(8) exact b=14 A=[2, 5] j=1 n=2: lhs=2107/10 rhs=2107/10 equal=True
+(8) exact b=14 A=[2, 5] j=2 n=2: lhs=252371/1485 rhs=252371/1485 equal=True
+(8) exact b=14 A=[2, 5] j=0 n=3: lhs=8348/33 rhs=8348/33 equal=True
+(8) exact b=14 A=[2, 5] j=1 n=3: lhs=2107/10 rhs=2107/10 equal=True
+(8) exact b=14 A=[1, 3, 5] j=1 n=2: lhs=249571/990 rhs=249571/990 equal=True
+(8) exact b=14 A=[1, 3, 5] j=2 n=2: lhs=681541/2970 rhs=681541/2970 equal=True
+(8) exact b=14 A=[1, 3, 5] j=0 n=3: lhs=3039/11 rhs=3039/11 equal=True
+(8) exact b=14 A=[1, 3, 5] j=1 n=3: lhs=249571/990 rhs=249571/990 equal=True
+b=14 A=[] d=2 n=2 j=0 |Vj|=1 rho_d=0.79138 rho_d-1=0.76923 inc=+0.02214 W_d=0.91608 W_d-1=0.92308 proj_inc=-0.00699 err_d=-0.12471 err_d-1=-0.15385 mode_bound=0.07215 perm_bound=6.94262 via8=6.94262 R=1.0000 final=6.94262 (4)err=5.2e-16 chain_ok=True
+b=14 A=[] d=3 n=2 j=1 |Vj|=10 rho_d=0.79700 rho_d-1=0.79138 inc=+0.00562 W_d=0.80233 W_d-1=0.78671 proj_inc=+0.01562 err_d=-0.00534 err_d-1=+0.00466 mode_bound=0.12740 perm_bound=5.30752 via8=5.30752 R=1.0606 final=7.36339 (4)err=5.2e-16 chain_ok=True
+b=14 A=[] d=4 n=2 j=2 |Vj|=97 rho_d=0.80778 rho_d-1=0.79700 inc=+0.01079 W_d=0.79656 W_d-1=0.79953 proj_inc=-0.00298 err_d=+0.01123 err_d-1=-0.00254 mode_bound=0.18840 perm_bound=5.51164 via8=5.51164 R=1.1714 final=8.13245 (4)err=5.5e-16 chain_ok=True
+b=14 A=[] d=5 n=2 j=3 |Vj|=628 rho_d=0.80131 rho_d-1=0.80778 inc=-0.00647 W_d=0.79990 W_d-1=0.80021 proj_inc=-0.00032 err_d=+0.00141 err_d-1=+0.00757 mode_bound=0.35639 perm_bound=5.56646 via8=5.56646 R=1.2332 final=8.56199 (4)err=6.4e-16 chain_ok=True
+b=14 A=[] d=6 n=2 j=4 |Vj|=2546 rho_d=0.81844 rho_d-1=0.80131 inc=+0.01713 W_d=0.80833 W_d-1=0.80821 proj_inc=+0.00013 err_d=+0.01010 err_d-1=-0.00690 mode_bound=0.72315 perm_bound=5.62679 via8=5.62679 R=1.2261 final=8.51235 (4)err=7.8e-16 chain_ok=True
+b=14 A=[] d=7 n=2 j=5 |Vj|=5412 rho_d=0.81619 rho_d-1=0.81844 inc=-0.00225 W_d=0.80082 W_d-1=0.80136 proj_inc=-0.00054 err_d=+0.01537 err_d-1=+0.01708 mode_bound=2.13376 perm_bound=5.56934 via8=5.56934 R=1.2688 final=8.80857 (4)err=9.8e-16 chain_ok=True
+b=14 A=[] d=6 n=3 j=3 |Vj|=628 rho_d=0.81844 rho_d-1=0.80131 inc=+0.01713 W_d=0.79712 W_d-1=0.79990 proj_inc=-0.00278 err_d=+0.02132 err_d-1=+0.00141 mode_bound=0.44541 perm_bound=11.68227 via8=11.68227 R=1.5591 final=22.76553 (4)err=2.5e-15 chain_ok=True
+b=14 A=[] d=7 n=3 j=4 |Vj|=2546 rho_d=0.81619 rho_d-1=0.81844 inc=-0.00225 W_d=0.80637 W_d-1=0.80833 proj_inc=-0.00196 err_d=+0.00982 err_d-1=+0.01010 mode_bound=1.59736 perm_bound=11.87664 via8=11.87664 R=1.5764 final=23.01848 (4)err=2.6e-15 chain_ok=True
+b=14 A=[0] d=2 n=2 j=0 |Vj|=1 rho_d=0.94802 rho_d-1=0.89744 inc=+0.05058 W_d=0.93147 W_d-1=0.92308 proj_inc=+0.00839 err_d=+0.01655 err_d-1=-0.02564 mode_bound=0.04196 perm_bound=6.87669 via8=6.87669 R=1.0000 final=6.87669 (4)err=5.2e-16 chain_ok=True
+b=14 A=[0] d=3 n=2 j=1 |Vj|=10 rho_d=0.98609 rho_d-1=0.94802 inc=+0.03807 W_d=0.93551 W_d-1=0.90723 proj_inc=+0.02828 err_d=+0.05058 err_d-1=+0.04079 mode_bound=0.15710 perm_bound=6.11028 via8=6.11028 R=1.2727 final=8.75215 (4)err=5.5e-16 chain_ok=True
+b=14 A=[0] d=4 n=2 j=2 |Vj|=83 rho_d=0.98535 rho_d-1=0.98609 inc=-0.00074 W_d=0.96959 W_d-1=0.96452 proj_inc=+0.00508 err_d=+0.01576 err_d-1=+0.02157 mode_bound=0.28688 perm_bound=6.47171 via8=6.47171 R=1.4601 final=10.04066 (4)err=5.7e-16 chain_ok=True
+b=14 A=[0] d=5 n=2 j=3 |Vj|=444 rho_d=0.95507 rho_d-1=0.98535 inc=-0.03028 W_d=0.99337 W_d-1=0.98694 proj_inc=+0.00643 err_d=-0.03830 err_d-1=-0.00159 mode_bound=0.58240 perm_bound=6.74414 via8=6.74414 R=1.5591 final=10.72138 (4)err=6.4e-16 chain_ok=True
+b=14 A=[0] d=6 n=2 j=4 |Vj|=1331 rho_d=1.00603 rho_d-1=0.95507 inc=+0.05096 W_d=0.99320 W_d-1=0.98343 proj_inc=+0.00977 err_d=+0.01283 err_d-1=-0.02835 mode_bound=1.35806 perm_bound=6.71427 via8=6.71427 R=1.5764 final=10.84051 (4)err=9.9e-16 chain_ok=True
+b=14 A=[0] d=6 n=3 j=3 |Vj|=444 rho_d=1.00603 rho_d-1=0.95507 inc=+0.05096 W_d=0.98945 W_d-1=0.99337 proj_inc=-0.00392 err_d=+0.01658 err_d-1=-0.03830 mode_bound=0.98054 perm_bound=14.33302 via8=14.33302 R=1.8693 final=27.08540 (4)err=2.5e-15 chain_ok=True
+b=14 A=[1] d=2 n=2 j=0 |Vj|=1 rho_d=0.66247 rho_d-1=0.62821 inc=+0.03427 W_d=0.91608 W_d-1=0.92308 proj_inc=-0.00699 err_d=-0.25361 err_d-1=-0.29487 mode_bound=0.04196 perm_bound=6.87669 via8=6.87669 R=1.0000 final=6.87669 (4)err=5.2e-16 chain_ok=True
+b=14 A=[1] d=3 n=2 j=1 |Vj|=7 rho_d=0.69071 rho_d-1=0.66247 inc=+0.02824 W_d=0.64180 W_d-1=0.63636 proj_inc=+0.00544 err_d=+0.04891 err_d-1=+0.02611 mode_bound=0.11735 perm_bound=4.32069 via8=4.32069 R=0.8909 final=6.12651 (4)err=5.4e-16 chain_ok=True
+b=14 A=[1] d=4 n=2 j=2 |Vj|=58 rho_d=0.67442 rho_d-1=0.69071 inc=-0.01629 W_d=0.66634 W_d-1=0.67262 proj_inc=-0.00629 err_d=+0.00808 err_d-1=+0.01808 mode_bound=0.20834 perm_bound=4.60891 via8=4.60891 R=1.0641 final=7.31777 (4)err=5.6e-16 chain_ok=True
+b=14 A=[1] d=5 n=2 j=3 |Vj|=311 rho_d=0.62652 rho_d-1=0.67442 inc=-0.04790 W_d=0.67432 W_d-1=0.67982 proj_inc=-0.00550 err_d=-0.04779 err_d-1=-0.00539 mode_bound=0.43192 perm_bound=4.82973 via8=4.82973 R=1.1961 final=8.22540 (4)err=6.4e-16 chain_ok=True
+b=14 A=[1] d=6 n=2 j=4 |Vj|=911 rho_d=0.58887 rho_d-1=0.62652 inc=-0.03766 W_d=0.65384 W_d-1=0.64733 proj_inc=+0.00651 err_d=-0.06497 err_d-1=-0.02080 mode_bound=1.00498 perm_bound=4.71013 via8=4.71013 R=1.1549 final=7.94177 (4)err=9.9e-16 chain_ok=True
+b=14 A=[1] d=6 n=3 j=3 |Vj|=311 rho_d=0.58887 rho_d-1=0.62652 inc=-0.03766 W_d=0.66707 W_d-1=0.67432 proj_inc=-0.00725 err_d=-0.07820 err_d-1=-0.04779 mode_bound=0.64503 perm_bound=10.08623 via8=10.08623 R=1.6696 final=24.32488 (4)err=2.4e-15 chain_ok=True
+b=14 A=[7] d=2 n=2 j=0 |Vj|=1 rho_d=0.92517 rho_d-1=0.89744 inc=+0.02774 W_d=0.95105 W_d-1=0.92308 proj_inc=+0.02797 err_d=-0.02587 err_d-1=-0.02564 mode_bound=0.16466 perm_bound=7.03054 via8=7.03054 R=1.0000 final=7.03054 (4)err=5.2e-16 chain_ok=True
+b=14 A=[7] d=3 n=2 j=1 |Vj|=10 rho_d=0.96166 rho_d-1=0.92517 inc=+0.03649 W_d=0.97177 W_d-1=0.93007 proj_inc=+0.04170 err_d=-0.01011 err_d-1=-0.00490 mode_bound=0.19570 perm_bound=6.24735 via8=6.24735 R=1.2727 final=8.94796 (4)err=5.2e-16 chain_ok=True
+b=14 A=[7] d=4 n=2 j=2 |Vj|=81 rho_d=0.98979 rho_d-1=0.96166 inc=+0.02813 W_d=0.95992 W_d-1=0.96198 proj_inc=-0.00205 err_d=+0.02987 err_d-1=-0.00032 mode_bound=0.31852 perm_bound=6.48994 via8=6.48994 R=1.4601 final=10.26529 (4)err=5.6e-16 chain_ok=True
+b=14 A=[7] d=5 n=2 j=3 |Vj|=433 rho_d=0.99238 rho_d-1=0.98979 inc=+0.00259 W_d=0.96511 W_d-1=0.96494 proj_inc=+0.00017 err_d=+0.02728 err_d-1=+0.02485 mode_bound=0.65277 perm_bound=6.78534 via8=6.78534 R=1.5591 final=10.96124 (4)err=6.4e-16 chain_ok=True
+b=14 A=[7] d=6 n=2 j=4 |Vj|=1337 rho_d=1.07012 rho_d-1=0.99238 inc=+0.07773 W_d=0.98767 W_d-1=0.99646 proj_inc=-0.00879 err_d=+0.08245 err_d-1=-0.00407 mode_bound=1.43836 perm_bound=6.98985 via8=6.98985 R=1.5764 final=11.08304 (4)err=9.9e-16 chain_ok=True
+b=14 A=[7] d=6 n=3 j=3 |Vj|=433 rho_d=1.07012 rho_d-1=0.99238 inc=+0.07773 W_d=0.95614 W_d-1=0.96511 proj_inc=-0.00897 err_d=+0.11398 err_d-1=+0.02728 mode_bound=1.06152 perm_bound=14.28773 via8=14.28773 R=1.8693 final=27.67696 (4)err=2.5e-15 chain_ok=True
+b=14 A=[0, 1] d=2 n=2 j=0 |Vj|=1 rho_d=0.82492 rho_d-1=0.74242 inc=+0.08249 W_d=0.91515 W_d-1=0.90909 proj_inc=+0.00606 err_d=-0.09024 err_d-1=-0.16667 mode_bound=0.01212 perm_bound=6.81015 via8=6.81015 R=1.0000 final=6.81015 (4)err=5.2e-16 chain_ok=True
+b=14 A=[0, 1] d=3 n=2 j=1 |Vj|=7 rho_d=0.89091 rho_d-1=0.82492 inc=+0.06599 W_d=0.76364 W_d-1=0.74949 proj_inc=+0.01414 err_d=+0.12727 err_d-1=+0.07542 mode_bound=0.11313 perm_bound=5.02852 via8=5.02852 R=1.0889 final=7.41550 (4)err=5.1e-16 chain_ok=True
+b=14 A=[0, 1] d=4 n=2 j=2 |Vj|=50 rho_d=0.82767 rho_d-1=0.89091 inc=-0.06324 W_d=0.85281 W_d-1=0.84141 proj_inc=+0.01139 err_d=-0.02514 err_d-1=+0.04949 mode_bound=0.30070 perm_bound=5.60062 via8=5.60062 R=1.3611 final=9.26938 (4)err=5.8e-16 chain_ok=True
+b=14 A=[0, 1] d=5 n=2 j=3 |Vj|=216 rho_d=0.74554 rho_d-1=0.82767 inc=-0.08212 W_d=0.89036 W_d-1=0.87496 proj_inc=+0.01540 err_d=-0.14482 err_d-1=-0.04730 mode_bound=0.75950 perm_bound=6.11775 via8=6.11775 R=1.6696 final=11.37043 (4)err=6.2e-16 chain_ok=True
+b=14 A=[0, 1] d=5 n=3 j=2 |Vj|=50 rho_d=0.74554 rho_d-1=0.82767 inc=-0.08212 W_d=0.86530 W_d-1=0.85281 proj_inc=+0.01249 err_d=-0.11976 err_d-1=-0.02514 mode_bound=0.45599 perm_bound=11.93812 via8=11.93812 R=1.6204 final=23.36971 (4)err=2.2e-15 chain_ok=True
+b=14 A=[2, 5] d=2 n=2 j=0 |Vj|=1 rho_d=0.69293 rho_d-1=0.84848 inc=-0.15556 W_d=0.85051 W_d-1=0.90909 proj_inc=-0.05859 err_d=-0.15758 err_d-1=-0.06061 mode_bound=0.13333 perm_bound=6.99197 via8=6.99197 R=1.0000 final=6.99197 (4)err=5.3e-16 chain_ok=True
+b=14 A=[2, 5] d=3 n=2 j=1 |Vj|=8 rho_d=0.67643 rho_d-1=0.69293 inc=-0.01650 W_d=0.84848 W_d-1=0.83434 proj_inc=+0.01414 err_d=-0.17205 err_d-1=-0.14141 mode_bound=0.23604 perm_bound=5.93273 via8=5.93273 R=1.2444 final=8.70112 (4)err=5.3e-16 chain_ok=True
+b=14 A=[2, 5] d=4 n=2 j=2 |Vj|=42 rho_d=0.71025 rho_d-1=0.67643 inc=+0.03382 W_d=0.64163 W_d-1=0.65581 proj_inc=-0.01418 err_d=+0.06863 err_d-1=+0.02062 mode_bound=0.34040 perm_bound=4.91009 via8=4.91009 R=1.2056 final=8.42921 (4)err=5.5e-16 chain_ok=True
+b=14 A=[2, 5] d=5 n=2 j=3 |Vj|=164 rho_d=0.72084 rho_d-1=0.71025 inc=+0.01059 W_d=0.69843 W_d-1=0.68880 proj_inc=+0.00962 err_d=+0.02241 err_d-1=+0.02145 mode_bound=0.68824 perm_bound=4.79560 via8=4.79560 R=1.2341 final=8.62861 (4)err=6.7e-16 chain_ok=True
+b=14 A=[2, 5] d=5 n=3 j=2 |Vj|=42 rho_d=0.72084 rho_d-1=0.71025 inc=+0.01059 W_d=0.64029 W_d-1=0.64163 proj_inc=-0.00134 err_d=+0.08055 err_d-1=+0.06863 mode_bound=0.36523 perm_bound=10.08842 via8=10.08842 R=1.5556 final=22.47374 (4)err=2.2e-15 chain_ok=True
+b=14 A=[1, 3, 5] d=2 n=2 j=0 |Vj|=1 rho_d=0.81667 rho_d-1=0.89091 inc=-0.07424 W_d=1.01818 W_d-1=0.98182 proj_inc=+0.03636 err_d=-0.20152 err_d-1=-0.09091 mode_bound=0.12929 perm_bound=6.71978 via8=6.71978 R=1.0000 final=6.71978 (4)err=5.2e-16 chain_ok=True
+b=14 A=[1, 3, 5] d=3 n=2 j=1 |Vj|=7 rho_d=0.81667 rho_d-1=0.81667 inc=+0.00000 W_d=0.92727 W_d-1=0.90505 proj_inc=+0.02222 err_d=-0.11061 err_d-1=-0.08838 mode_bound=0.29001 perm_bound=6.00344 via8=6.00344 R=1.3611 final=9.14637 (4)err=5.1e-16 chain_ok=True
+b=14 A=[1, 3, 5] d=4 n=2 j=2 |Vj|=33 rho_d=0.64096 rho_d-1=0.81667 inc=-0.17571 W_d=0.82020 W_d-1=0.84141 proj_inc=-0.02121 err_d=-0.17924 err_d-1=-0.02475 mode_bound=0.62606 perm_bound=5.56204 via8=5.56204 R=1.4259 final=9.58191 (4)err=6.4e-16 chain_ok=True
+ALL_OK=True

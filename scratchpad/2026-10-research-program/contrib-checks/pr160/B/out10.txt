@@ -1,0 +1,20 @@
+b=10 d=1 T=6 M=9.000000 rho=0.666667 b*(rho-1)=-3.3333 b*(rho-c)=0.0000
+b=10 d=2 T=36 M=50.400000 rho=0.714286 b*(rho-1)=-2.8571 b*(rho-c)=0.4762
+b=10 d=3 T=126 M=151.200000 rho=0.833333 b*(rho-1)=-1.6667 b*(rho-c)=1.6667
+b=10 d=4 T=147 M=181.440000 rho=0.810185 b*(rho-1)=-1.8981 b*(rho-c)=1.4352
+b=10 d=5 T=22 M=36.288000 rho=0.606261 b*(rho-1)=-3.9374 b*(rho-c)=-0.6041
+b=10 d=1 |A|=0 sets=1 max_rho=0.66667 (A=0) min_rho=0.66667 (A=0)
+b=10 d=1 |A|=1 sets=10 max_rho=0.83333 (A=20) min_rho=0.41667 (A=200)
+b=10 d=1 |A|=2 sets=45 max_rho=1.07143 (A=21) min_rho=0.00000 (A=210)
+b=10 d=1 |A|=3 sets=120 max_rho=1.19048 (A=121) min_rho=0.00000 (A=310)
+b=10 d=1 |A|=4 sets=210 max_rho=1.33333 (A=1a1) min_rho=0.00000 (A=390)
+b=10 d=2 |A|=0 sets=1 max_rho=0.71429 (A=0) min_rho=0.71429 (A=0)
+b=10 d=2 |A|=1 sets=10 max_rho=0.95899 (A=20) min_rho=0.39683 (A=200)
+b=10 d=2 |A|=2 sets=45 max_rho=1.19048 (A=21) min_rho=0.00000 (A=210)
+b=10 d=2 |A|=3 sets=120 max_rho=1.66667 (A=128) min_rho=0.00000 (A=340)
+b=10 d=3 |A|=0 sets=1 max_rho=0.83333 (A=0) min_rho=0.83333 (A=0)
+b=10 d=3 |A|=1 sets=10 max_rho=1.09127 (A=20) min_rho=0.46296 (A=200)
+b=10 d=3 |A|=2 sets=45 max_rho=1.58730 (A=21) min_rho=0.00000 (A=210)
+b=10 d=4 |A|=0 sets=1 max_rho=0.81019 (A=0) min_rho=0.81019 (A=0)
+b=10 d=4 |A|=1 sets=10 max_rho=1.10229 (A=8) min_rho=0.44092 (A=200)
+b=10 d=5 |A|=0 sets=1 max_rho=0.60626 (A=0) min_rho=0.60626 (A=0)

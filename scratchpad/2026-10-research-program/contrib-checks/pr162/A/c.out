@@ -1,0 +1,16 @@
+retained product:
+  retained b=6 h=2 i=2 l=1 |A|=0: formula=direct=0.500000 rho_i=0.400000 rho_j=0.400000
+  retained b=6 h=3 i=2 l=1 |A|=0: formula=direct=0.300000 rho_i=0.400000 rho_j=0.400000
+  retained b=10 h=2 i=2 l=1 |A|=0: formula=direct=0.702381 rho_i=0.714286 rho_j=0.666667
+  retained b=10 h=5 i=2 l=1 |A|=1: formula=direct=0.777116 rho_i=0.826720 rho_j=0.833333
+  retained b=12 h=4 i=2 l=1 |A|=0: formula=direct=0.581818 rho_i=0.545455 rho_j=0.545455
+  retained b=12 h=3 i=3 l=1 |A|=0: formula=direct=0.522078 rho_i=0.548052 rho_j=0.545455
+  retained b=7 h=7 i=2 l=1 |A|=0: formula=direct=0.933333 rho_i=0.933333 rho_j=0.833333
+  retained b=7 h=1 i=3 l=1 |A|=0: formula=direct=0.933333 rho_i=0.680556 rho_j=0.933333
+  retained b=8 h=8 i=3 l=1 |A|=1: formula=direct=0.203175 rho_i=0.203175 rho_j=0.304762
+discarded modes:
+  discarded modes b=6 h=2 n=2 |S|=6: max |D_n-D_(n-1)-sum| = 5.0e-16; max |E e|/E|P_u| = 0.0845; E|P_u|^2=1/n! ok
+  discarded modes b=10 h=2 n=2 |S|=6: max |D_n-D_(n-1)-sum| = 5.0e-16; max |E e|/E|P_u| = 0.0845; E|P_u|^2=1/n! ok
+  discarded modes b=12 h=3 n=2 |S|=6: max |D_n-D_(n-1)-sum| = 6.8e-15; max |E e|/E|P_u| = 0.1503; E|P_u|^2=1/n! ok
+  discarded modes b=15 h=3 n=2 |S|=6: max |D_n-D_(n-1)-sum| = 6.6e-15; max |E e|/E|P_u| = 0.6474; E|P_u|^2=1/n! ok
+  discarded modes b=12 h=4 n=2 |S|=6: max |D_n-D_(n-1)-sum| = 1.1e-14; max |E e|/E|P_u| = 0.3890; E|P_u|^2=1/n! ok

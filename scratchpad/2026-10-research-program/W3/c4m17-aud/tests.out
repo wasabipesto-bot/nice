@@ -1,0 +1,25 @@
+S b=6 s=2 B=36 NX=180 gamma*=3.80806 Cb=41.3403 pairs=630 capbinds=33 failTrueQ=0 failPrintedQ=0 worstTrue=0.01343 (y=0 d=1 class=12 q=72) worstPrinted=0.01343 mutantN/2sqrtq_fail=4
+S b=10 s=2 B=100 NX=900 gamma*=3.49388 Cb=38.2780 pairs=4950 capbinds=264 failTrueQ=0 failPrintedQ=0 worstTrue=0.00887 (y=0 d=49 class=14 q=1000) worstPrinted=0.00887 mutantN/2sqrtq_fail=0
+S b=12 s=2 B=144 NX=1584 gamma*=3.80806 Cb=37.5821 pairs=10296 capbinds=331 failTrueQ=0 failPrintedQ=0 worstTrue=0.00995 (y=0 d=1 class=24 q=576) worstPrinted=0.00995 mutantN/2sqrtq_fail=0
+S b=14 s=2 B=196 NX=2548 gamma*=3.32670 Cb=37.1003 pairs=19110 capbinds=1104 failTrueQ=0 failPrintedQ=0 worstTrue=0.01320 (y=0 d=98 class=92 q=28) worstPrinted=0.01320 mutantN/2sqrtq_fail=0
+S b=15 s=2 B=225 NX=3150 gamma*=2.28276 Cb=26.1000 pairs=25200 capbinds=828 failTrueQ=0 failPrintedQ=0 worstTrue=0.01321 (y=0 d=1 class=30 q=1125) worstPrinted=0.01321 mutantN/2sqrtq_fail=0
+S b=6 s=3 B=216 NX=1080 gamma*=3.80806 Cb=41.3403 pairs=23220 capbinds=813 failTrueQ=0 failPrintedQ=0 worstTrue=0.01124 (y=0 d=1 class=24 q=432) worstPrinted=0.01124 mutantN/2sqrtq_fail=0
+S b=4 s=3 B=64 NX=192 gamma*=2.41421 Cb=45.9337 pairs=2016 capbinds=0 failTrueQ=0 failPrintedQ=0 worstTrue=0.01060 (y=0 d=1 class=9 q=256) worstPrinted=0.01060 mutantN/2sqrtq_fail=3
+S b=8 s=2 B=64 NX=448 gamma*=2.41421 Cb=39.3717 pairs=2016 capbinds=0 failTrueQ=0 failPrintedQ=0 worstTrue=0.01287 (y=0 d=43 class=14 q=512) worstPrinted=0.01287 mutantN/2sqrtq_fail=4
+S b=9 s=2 B=81 NX=648 gamma*=1.57735 Cb=27.4050 pairs=3240 capbinds=0 failTrueQ=0 failPrintedQ=0 worstTrue=0.01804 (y=0 d=1 class=18 q=243) worstPrinted=0.01804 mutantN/2sqrtq_fail=0
+S b=25 s=2 B=625 NX=15000 gamma*=1.44721 Cb=25.3750 pairs=195000 capbinds=0 failTrueQ=0 failPrintedQ=0 worstTrue=0.01735 (y=0 d=453 class=67 q=15625) worstPrinted=0.01735 mutantN/2sqrtq_fail=4
+S b=16 s=2 B=256 NX=3840 gamma*=2.41421 Cb=36.7469 pairs=32640 capbinds=0 failTrueQ=0 failPrintedQ=0 worstTrue=0.01038 (y=0 d=86 class=32 q=2048) worstPrinted=0.01038 mutantN/2sqrtq_fail=0
+S b=7 s=2 B=49 NX=294 gamma*=1.37796 Cb=28.4200 pairs=1176 capbinds=0 failTrueQ=0 failPrintedQ=0 worstTrue=0.02355 (y=0 d=4 class=15 q=343) worstPrinted=0.02355 mutantN/2sqrtq_fail=12
+S b=21 s=2 B=441 NX=8820 gamma*=2.17353 Cb=25.5780 pairs=97020 capbinds=3384 failTrueQ=0 failPrintedQ=0 worstTrue=0.01807 (y=0 d=147 class=280 q=21) worstPrinted=0.01807 mutantN/2sqrtq_fail=0
+S b=18 s=2 B=324 NX=5508 gamma*=3.80806 Cb=36.4767 pairs=52326 capbinds=3120 failTrueQ=0 failPrintedQ=0 worstTrue=0.01650 (y=0 d=1 class=72 q=1944) worstPrinted=0.01650 mutantN/2sqrtq_fail=4
+S b=20 s=2 B=400 NX=7600 gamma*=3.49388 Cb=36.2634 pairs=79800 capbinds=432 failTrueQ=0 failPrintedQ=0 worstTrue=0.00858 (y=0 d=134 class=40 q=4000) worstPrinted=0.00858 mutantN/2sqrtq_fail=0
+S b=10 s=3 B=1000 NX=9000 gamma*=3.49388 Cb=38.2780 pairs=499500 capbinds=15128 failTrueQ=0 failPrintedQ=0 worstTrue=0.00950 (y=0 d=666 class=50 q=5000) worstPrinted=0.00950 mutantN/2sqrtq_fail=0
+G b=6 s=2 omega=2 closed=5004 withY>=2=3961 Gmin!=Gall=0 maxratio=1
+G b=9 s=2 omega=1 closed=68302 withY>=2=62017 Gmin!=Gall=0 maxratio=1
+G b=10 s=2 omega=2 closed=120249 withY>=2=110564 Gmin!=Gall=0 maxratio=1
+G b=30 s=1 omega=3 closed=79371 withY>=2=78471 Gmin!=Gall=2513 maxratio=9 example |X|=2 Y=2,11,27
+G b=42 s=1 omega=3 closed=343810 withY>=2=342118 Gmin!=Gall=9072 maxratio=7 example |X|=2 Y=0,8,35
+G b=12 s=2 omega=2 closed=358319 withY>=2=339237 Gmin!=Gall=0 maxratio=1
+G b=15 s=2 omega=2 closed=1364177 withY>=2=1314872 Gmin!=Gall=0 maxratio=1
+G b=14 s=2 omega=2 closed=1025367 withY>=2=987587 Gmin!=Gall=0 maxratio=1
+R b=30 s=2 cols=4,548,629 classes>=2:2 largest=2 X=3553,14144 closure=4 548 629  | classes(>=2) whose closure is exactly the given columns: 2

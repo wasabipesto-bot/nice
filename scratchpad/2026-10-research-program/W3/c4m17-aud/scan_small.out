@@ -1,0 +1,28 @@
+2 proved s0 80  exact s0 85  fails at proved s0: ['lo>MSX(cap5)']
+3 proved s0 53  exact s0 48  fails at proved s0: []
+4 proved s0 43  exact s0 42  fails at proved s0: []
+6 proved s0 35  exact s0 33  fails at proved s0: []
+8 proved s0 31  exact s0 29  fails at proved s0: []
+9 proved s0 30  exact s0 26  fails at proved s0: []
+10 proved s0 29  exact s0 27  fails at proved s0: []
+12 proved s0 27  exact s0 25  fails at proved s0: []
+15 proved s0 25  exact s0 22  fails at proved s0: []
+21 proved s0 23  exact s0 20  fails at proved s0: []
+25 proved s0 23  exact s0 19  fails at proved s0: []
+36 proved s0 21  exact s0 19  fails at proved s0: []
+49 proved s0 20  exact s0 17  fails at proved s0: []
+100 proved s0 18  exact s0 17  fails at proved s0: []
+121 proved s0 17  exact s0 15  fails at proved s0: []
+b=2 s=78..90: [(78, ['lo>MSX(cap5)']), (79, ['lo>MSX(cap5)']), (80, ['lo>MSX(cap5)']), (81, ['lo>MSX(cap5)']), (82, ['lo>MSX(cap5)']), (83, ['lo>MSX(cap5)']), (84, ['lo>MSX(cap5)']), (85, []), (86, []), (87, []), (88, []), (89, []), (90, [])]
+b=3 s=50..58: [(50, []), (51, []), (52, []), (53, []), (54, []), (55, []), (56, []), (57, []), (58, [])]
+K_b at 1e8: 904.6107287626222
+K_b = 1000 at b = 185811479.86608696
+ln 36.95^14 = 50.53391906351895  b=168 margin 0.004396114678092644
+b 4 gamma* 2.414213562373095 C 45.93365650587813 c 124.80851777020327
+b 6 gamma* 3.808060412490447 C 41.34029085529032 c 1150.1030358907694
+b 9 gamma* 1.5773502691896257 C 27.405 c 224.51368926539658
+b 10 gamma* 3.493882689906729 C 38.27804708823177 c 376.4193887322862
+b 12 gamma* 3.808060412490447 C 37.582082595718475 c 1391.624673427831
+b 2 gamma* 2.414213562373095 C 68.9004847588172 c 55.470452342312555
+b 3 gamma* 1.5773502691896257 C 36.54 c 126.28895021178562
+sup c (6|b): 1656.1483716827083

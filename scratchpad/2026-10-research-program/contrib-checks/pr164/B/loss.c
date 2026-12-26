@@ -27,7 +27,7 @@ int main(int argc, char **argv){
     double ov=0, xy=0, dead=0, live=0, Tn=0, affbad=0;
     double hxg1=0, hyg1=0; /* hits on live parents with g = 1 (the truncation actually used below b = 2^1000) */
     int *pos = malloc(sizeof(int)*b);
-    unsigned char *dg = malloc(2*(i+1));
+    u64 *dg = malloc(sizeof(u64)*2*(i+1));
     /* per-R grid check */
     double worst_excess = -1e9; u64 nviol = 0;
     double *acc = calloc(2*P, sizeof(double)); /* per R: sum over t of g*[A==d mod g] for (word,pos) */
@@ -38,7 +38,7 @@ int main(int argc, char **argv){
       if (i>=2 && t==0) memset(acc,0,sizeof(double)*2*P);
       u128 s = ((u128)r*r) % M, c = (s*(u128)r) % M;
       u128 s2=s, c2=c;
-      for (int k=0;k<=i;k++){ dg[k]=(unsigned char)(s2%b); s2/=b; dg[i+1+k]=(unsigned char)(c2%b); c2/=b; }
+      for (int k=0;k<=i;k++){ dg[k]=(u64)(s2%b); s2/=b; dg[i+1+k]=(u64)(c2%b); c2/=b; }
       /* old letters: square digits 0..i-1 -> positions 0..i-1, cube digits 0..i-1 -> positions i..2i-1 */
       u64 old[64];
       for(int k=0;k<i;k++){ old[k]=dg[k]; old[i+k]=dg[i+1+k]; }

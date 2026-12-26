@@ -1,0 +1,17 @@
+True weyl k=4: 0.95/8 > 0.11
+True weyl k=2,3 stronger
+True §2 Pr(g>G) exp -g/2 < 0
+True §2 dead removal G*b^-1/2 <0
+True §4 i>=2 G^2/b <0
+True §4 i=1 Q range: b^(1-h) >= b^0.95
+True §4 i=1 Q <= b^(1+g) <= b^(2-0.95)
+True §4 i=1 err1 tau G^2 H^-1/2 <0
+True §4 i=1 err2 tau^2 G^3 H b^-0.11 <0
+True §5 L1 a=2 Q in [b^(2-h), b^2] within [0.95, 2.05]
+True §5 L1 a=3 Q in [b^(1-h), b] within [0.95, 3.05]
+True §5 L1 W: H*b^-0.11 < b^-0.019
+True §5 i=2 Q >= b/(3HG) >= b^0.95
+True §5 i>=3 W ~ H G /b < b^-0.019
+True (5): 1/H = b^-0.02 <= b^-0.019
+True §6 i^2 G b^-0.019 -> 0
+ALL True

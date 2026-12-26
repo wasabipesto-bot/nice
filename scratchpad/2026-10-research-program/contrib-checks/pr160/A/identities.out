@@ -1,0 +1,5 @@
+(6) checked: b in 10,14,22,26; n<=4; every odd a gives 1/n!, a=0 does not (n>=2)
+(4),(5) checked: 720 cases at b=10,14 (|S| = 2n, 2n+1, 2n+3), failures 0
+(7) density bound: 45 cases, failures 0
+(8) exchange: 13 exact cases at b=10,14 with |A|+j+n<=q, failures 0
+§6 formula and |h| <= r+3: 80 cases, failures 0

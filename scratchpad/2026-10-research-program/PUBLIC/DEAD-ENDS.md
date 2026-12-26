@@ -131,6 +131,11 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   has a triple of prefixes with gaps near b^(1/3), or Y a triple of columns with a large gap product; neither triple need exist
   (Theorem S2 leaves an average gap of order b between prefixes, and a pigeonhole on columns does not control the gap product),
   so this route gives no exponent below s + 4/3 in general. The bound itself is not shown false. `W3/C4-M13.md` §3.
+- [C] **One class modulo a large modulus at bases with three or more prime factors (C4.20).** At two prime factors a large
+  prefix set puts all columns in one class (Corollary I″); with three, pairwise large common factors with a power of b do not
+  give a common modulus: combinatorially (four columns coloured by the three perfect matchings of K₄, b = 30) and in real
+  closed rectangles (b = 30, s = 2: columns 4, 548, 629, each difference divisible by a large power of a different prime), with
+  small prefix sets only; only |Y|^(1/ω) columns in one class are forced, too weak for the chain. `W3/C4-M17.md` §4.
 - [C] **(NF) with a small absolute constant as the route to (MF) at prime bases (C4.15).** Three prefixes meeting two fibres share
   8 columns at p = 31 (exhaustive) and at least 24 at p = 613 (a lower bound by search), so no small absolute bound on their common
   columns holds; whether some absolute bound does is not decided. The weaker form with c·b^(1/3) is open and in doubt.

@@ -1,0 +1,15 @@
+(K)_m >= (K/e)^m, 1<=m<=K<=300: failures 0
+n! >= (n/e)^n for n<=400: True
+1 - (b)_(2d)/b^(2d) <= 2d^2/b, b<120: True ; C(2d,2) < 2d^2: True
+ln(16e^2) in [4.772588, 4.772592]
+(2): b-part needs ln b >= 10494.856064 ; J-part exponent per level -43.950224 (<= -ln4 needed): True
+floor(i/6) >= i/7 for i>=35: True ; first failing i: 29
+floor(i/6) - i/100 >= i/8 for i >= 120: True
+(2e)^(2D) < b^5/2 once ln b > 2.5280001784713924
+telescoping (b/2)(2b^-40+b^-15) <= b^-10 for 2<=b<=50: True
+ln ln b must exceed about 84 ln H* >= 84 J (ln J - 1): ln J - 1 >= 2838.130112 ; J has 1234 digits
+sampling (b/H+1)/(b/2-n+1) <= 3/H, 64<=b<3000, H<=sqrt b, n<=ln b: True
+section 6 algebra and M_(i+1)/M_i = x(x-1)/b: ok
+PR160 bridge arithmetic at ln b = 2760: ln(2*3200*196*L^2) = 29.888139846000673 < L; 1.10 L > ln 4: True
+TB.8 thresholds at i = 1080: 36i^2-18i = 41970960 ; 96i^2+16i = 111991680
+1080/300 = 18/5

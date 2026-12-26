@@ -116,11 +116,97 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   41 ≤ q ≤ 67 on the counts of TB.10 alone, for 149 ≤ q < 251 on TB.6's referee bound and from 251 on TB.6's proof; 71 ≤ q ≤ 139 stays
   open at level 5. Nothing is claimed about nice numbers. Nothing moves for the twelve conjectures.
 
+## C4.20 Conjecture 4 at e = 1, composite bases: the two-column bound at every base (Theorem S2″); at bases with at most two distinct prime factors a large prefix set forces all columns into one class modulo a large M (Corollary I″, by a lemma on two complete multipartite graphs); for 4 ≤ b ≤ 10⁸ with at most two distinct prime factors and every block length s with b^s ≥ 8.9·10²¹·b^(19/3), every rectangle with at least two columns satisfies |X||Y| ≤ 1000·b^(s+1/3) (Theorem M″); in particular at every pinned base 172 ≤ b ≤ 10⁸ with e = 1 and at most two distinct prime factors (ours; written; one author, one referee with its own programs, one independent audit: PROVED AFTER REPAIR, the repairs inside the text, the theorem unchanged; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-26; author 01:20–02:00 UTC with one interim and dated notes at 02:21 UTC; referee and auditor from 02:07 UTC, the audit finished 02:18 UTC; `W3/C4-M17.md`, files `W3/c4m17/`; referee `W3/C4-M17-REFEREE.md`, files `W3/c4m17-ref/`; audit `W3/C4-M17-AUDIT.md`, files `W3/c4m17-aud/`)
+
+- **Limits first.** Conjecture 4 is open in both directions; nothing about it follows, and the conditional verdict of C4.5
+  stays conditional. e = 1 only. At most two distinct prime factors. b ≤ 10⁸: above it only a constant K_b that grows like
+  b^(1/6) is proved, and it passes 1000 at about b = 1.86·10⁸; the restriction comes from the method's top range (one pair of
+  columns allows |X| of order √b·B in S2″), it is not a statement about rectangles [J]. Only block lengths above the threshold
+  (s₀(b) = ⌈19/3 + 50.535/ln b⌉, 43 at b = 4, 35 at 6, 17 at 121), which is far above every enumerable set, so **Theorem M″ is
+  tested on no data** and rests on the proofs alone. b = 2 and b = 3 are primes and belong to C4.19: the report's summaries
+  had dropped "b ≥ 4" and so included b = 2, where nothing is proved for s = 80 to 84 (the audit's gap A2, repaired by a dated
+  note; b = 3 also goes through, the author's note and the auditor). **Three or more distinct prime factors: NOT covered, and
+  one class modulo one large M is not forced there**, combinatorially and in real closed rectangles at (30, 2) (columns 4, 548,
+  629, with prefix sets of size 2); only a weaker statement is proved (a subset of |Y|^(1/ω) columns in one class), too weak for
+  the chain. Of the pinned bases with e = 1 up to 3000: 756 composite with at most two prime factors, 700 covered by proof
+  (exactly those from 172 on), 705 by a scan of the exact conditions (also 153, 155, 162, 164, 166, [C] only), 51 not covered
+  (all ≤ 152); 626 with three or more prime factors, not covered. Corollary I″ has no instance in reach of any test (its
+  hypothesis never holds at an enumerable set); its combinatorial core (a pair attaining both least valuations) is what was
+  tested. Refereed once, audited once. Not in Lean.
+- **Where it comes from.** The referee of C4.19 named composite bases as the next target and gave the multiplicative form of
+  Lemma G; the director proposed the graph lemma for two prime factors; the author carried the chain of C4.17 to C4.19 to
+  composite bases.
+- **The statements** (`W3/C4-M17.md` with its dated notes; setting e = 1, B = b^s, N_x = (b − 1)B, (W\*) rectangles X × Y,
+  gcd_b(n) := Π_{p|b} p^(v_p(n)), θ_b := 3 if 3 | b and 1 otherwise, γ\*_b := (√2 if 2 | b)·Π_{p|b}(1 + p^(−1/2))).
+  **Theorem S2″** (proved, both readers, with the true q): at every base b ≥ 2 and s ≥ 2, every (W\*) rectangle with two columns
+  y < y′ has |X| ≤ 3.085·γ\*_b·N_x/√q + C_b″·√(bB) + 6.169·b, with **q = bB/gcd(3δ, bB)** and C_b″ = 24.36·√g_b·b/(b − 1) (g_b = 2 for
+  b even, 1 otherwise); γ\*_b ≤ 3.8082 and C_b″ ≤ 45.94 for composite b ≥ 4 with at most two prime factors. **Proposition I″**
+  (proved after repair): if |X| ≥ m₀″ := 2(C_b″√(bB) + 6.169b), then for every two columns θ_b·gcd_b(δ) ≥ gcd(3δ, bB) ≥
+  G := bB/(6.17·γ\*_b·(b − 1)·L)², L := B/|X|. **The graph lemma** (proved): two complete multipartite graphs on one vertex set,
+  each with at least two parts, share an edge. **Corollary I″** (proved as stated): if b has at most two distinct prime factors,
+  |X| ≥ m₀″ and |Y| ≥ 2, all columns of Y lie in one class modulo M := Π_{p|b} p^(m_p) (m_p the least valuation over pairs),
+  M ≥ B/(b·c″_b·L²) with c″_b := θ_b·(6.17·γ\*_b·(b − 1)/b)² ≤ 1657; M divides a power of b and is less than B, and need not
+  divide B (no later step needs it to). **Corollary PC″:** Corollary PC′ of C4.18 with any modulus 2 ≤ M ≤ B. **Theorem L″**
+  (proved): at most two prime factors, |Y| ≥ 2, |X| ≥ T₀″ := max{m₀″, (4c″_b²b³B³/3)^(1/4)} give |Y| ≤ 2 + 27.1·b^(1/3)·B/|X|.
+  **Theorem MR″:** Theorem MR of C4.18 with b, c″_b, m₀″ and M. **Theorem M″** (proved as stated): let 4 ≤ b ≤ 10⁸ have at most
+  two distinct prime factors, K = 1000 and B = b^s ≥ 36.95¹⁴·b^(19/3) (36.95¹⁴ ≤ 8.9·10²¹); then every (W\*) rectangle at e = 1
+  with |Y| ≥ 2 has |X||Y| ≤ 1000·b^(s+1/3), any fibres (the top range gives 904.6·b^(s+1/3) at b = 10⁸). **The pinned bases:**
+  the inequality holds from b = 168 on, but 168 = 2³·3·7 has three prime factors; the clause is "every pinned base
+  172 ≤ b ≤ 10⁸ with e = 1 and at most two distinct prime factors". **Three prime factors** (proved): the covering lemma (if
+  every pair of an n-set is related in one of ω equivalence relations with largest classes t_i, then n ≤ t₁⋯t_ω) and
+  Corollary I‴ (a subset of at least |Y|^(1/ω) columns in one class modulo some p^k ≥ (G/θ_b)^(1/ω)); at b = 30 four columns
+  coloured by the three perfect matchings of K₄ have large pairwise common factors and no common modulus.
+- **The repairs** (all inside the text, by the author's dated notes; no theorem changed). The identity gcd(3δ, bB) =
+  θ_b·gcd_b(δ) of the first version ("no cap ever binds") is false at every base with two or more prime factors (b = 6, s = 2,
+  δ = 16: the true q is 9, the printed 4.5); the referee and the auditor each found it; only "≤" holds, it was used only in
+  the safe direction, the author's test used the true q, and a cap binds at up to 9.7 % of the column pairs the referee
+  tested. The range b ≥ 4 is restored in the summaries (A2). The pinned clause carries b ≤ 10⁸ (A4) and starts at 172. Theorem
+  L″'s "≥ 14" is 13.9, enough (≥ 10 is needed). The list of pinned bases with three prime factors is corrected (30, 70, 78, 110
+  have e = 0; the list begins 42, 66, 84, 102; the count 626 stands). The remark that b ≤ 10⁸ "cannot be replaced by a condition
+  in s" is relabelled as a remark on the method [J]. γ\*₁₀ is 3.4939, not 3.4936 (unused).
+- **[computed], three hands.** The author (`t17.c`, true q): Theorem S2″ at every column pair of 21 sets (ω = 2, prime powers,
+  and ω = 3 at s = 1), 563,553 pairs, 0 failures, largest ratio 0.0181 at (21, 2) (the t = 3 family of C4.13); the core of the
+  graph lemma on every closed rectangle of 13 sets with ω ≤ 2, 29.0 million rectangles, 0 exceptions. The referee (`s2b.c`,
+  `ycore.c`, `ex30.c`, `thr.c`): Theorem S2″ at 1,312,696 column pairs in 17 runs (arc counts and window classes), 0 failures
+  with the true q and with the printed q, largest ratio 0.117; the core of Corollary I″ at all 3,360,713 closed column sets of
+  seven sets in both readings (capped and uncapped), 0 failures; the (30, 2) example from the definition (two classes, |X| = 2);
+  the scan and the pinned list equal to the author's; the pinned inequality at every b with e = 1 from 168 to 2·10⁶. The auditor
+  (`aud.c`, `scan.py`): Theorem S2″ at every column pair of 16 sets with both q, 0 failures, worst ratio 0.01807 at (21, 2); the
+  core on about 2.8 million closed rectangles of six sets with ω ≤ 2, 0 exceptions; at ω = 3, exceptions at (30, 1) and (42, 1)
+  as the author found; the (30, 2) example confirmed; the scan to 3000 equal to the author's. The tests of S2″ and of the core
+  are exhaustive over their sets. **Mutants:** no failing mutant of the main-term coefficient C_a or of C_b alone (the other
+  terms kept) is in reach; the cruder main term N_x/(2√q) alone fails at 5 or 6 small sets (author, auditor) and on arc counts
+  at (15, 2) and (9, 2) (referee), so the counts reach the order of the main term. At ω = 3 the core fails in real closed
+  rectangles at every set tried (for example (30, 2): ratio 32, columns 4, 548, 629, |X| = 2), only with |X| ≤ 8, far below m₀″;
+  whether it survives at |X| ≥ m₀″ is open [J].
+- **What it means inside the line** (the referee's §5). At e = 1 the size bound (M) with C = 1000, for every (W\*) rectangle
+  with |Y| ≥ 2 and any fibres, now holds at every pinned prime base from 193 (C4.19) and at every pinned base 172 ≤ b ≤ 10⁸ with
+  at most two distinct prime factors (C4.20). Missing: three or more prime factors (626 of the 1,382 composite pinned bases
+  with e = 1 up to 3000, a growing share beyond); the bases with at most two prime factors below 172 and the nine primes below
+  193; composite bases above 10⁸ with constant 1000, "an infinite gap", so along the composite pinned bases with at most two
+  prime factors the statement is not uniform as b grows, which is the form C4.5's verdict needs. The referee: "Nothing about
+  conjecture 4 itself follows: no file of the line derives a statement about conjecture 4 from (M); C4.5's verdict is
+  conditional on two [J] assumptions and concerns one route to a conditional refutation."
+- **Opinions of the referee, labelled** (its §6): first a two-column bound |X| ≤ C·b^(1/3)·B at composite bases, which would
+  remove b ≤ 10⁸ and make the family uniform in b (the obstacle: pairs with gcd(3δ, bB) near 3B, the t = 3 family); then an
+  inverse statement at three prime factors. Not proved.
+- **What is open, exactly:** bases with three or more distinct prime factors; composite bases above 10⁸ with constant 1000;
+  block lengths below the thresholds (every enumerable set; the 51 pinned composite bases up to 152 with at most two prime
+  factors and the nine pinned primes below 193); one-column classes; the least constant; conjecture 4 itself.
+- **Who checked what; slips.** The referee read the report whole in its first state, the reused proofs and one line of the
+  author's test, and did not look for the audit. The auditor worked its own attempt at the two key steps before opening the
+  report, wrote its verdicts before any computation and before it opened the referee's interim report (the director's
+  reading of the logs: verdicts at 02:12:26 UTC, the referee's report opened at 02:17:07 UTC), and read two of the author's
+  files last. Slips: the author looked at a run twice before its due time and had draft constants rounded the unsafe way,
+  corrected by its own bc check before the report; the referee looked at a run early once and read the clock while waiting;
+  the auditor wrote its own attempt into the report only afterwards, reran one test (a shell slip) and corrected one estimate
+  (K_b = 1000 at 1.6·10⁸ in a draft); the director's brief quoted the claim with b ≥ 2. Nothing runs.
+
 ## C4.19 Conjecture 4 at e = 1, prime bases: the two-column bound without the logarithm (Theorem S2′, by a smooth weight and complete Gauss sums); from it, for every block length s with p^s ≥ 1.49·10²⁴·p^(19/3), every rectangle with at least two columns satisfies |X||Y| ≤ 1000·p^(s+1/3), whatever the fibres (Theorem M′); in particular at every pinned prime base with e = 1 from 193 on (ours; written; one author, one referee with its own programs, one independent audit: PROVED, no repair; NEITHER a proof NOR a refutation of conjecture 4; not in Lean) (2026-12-25 and 2026-12-26; author 2026-12-25 23:47:44–23:56:14 UTC and 2026-12-26 00:16:46–00:17:10 UTC; referee 2026-12-25 23:58:55 to 2026-12-26 00:15:50 UTC; auditor 2026-12-25 23:58:55 to 2026-12-26 00:07:05 UTC; `W3/C4-M16.md`, files `W3/c4m16/`; referee `W3/C4-M16-REFEREE.md`, files `W3/c4m16-ref/`; audit `W3/C4-M16-AUDIT.md`, files `W3/c4m16-aud/`)
 
 - **Limits first.** Conjecture 4 is open in both directions; nothing about it follows (the author, the referee and the auditor
   each say so). Prime bases only: at composite bases nothing of this is proved (Theorem S2′'s step 4 and Proposition I′ need a
-  prime power; most pinned bases are composite). e = 1 only. Block lengths below the threshold are not covered (the proved
+  prime power; most pinned bases are composite) [2026-12-26: composite bases with at most two distinct prime factors up to 10⁸ are covered for long blocks in C4.20; three or more prime factors stay open]. e = 1 only. Block lengths below the threshold are not covered (the proved
   threshold is s ≥ ⌈19/3 + 55.66/ln p⌉: 87 at p = 2, 57 at 3, 41 at 5, 19 at p = 83 to 101, never below 7): **every enumerable
   set is below it, so Theorem M′ is tested nowhere on exact data and rests on the proofs alone**; the tests are of Theorem S2′
   and of its steps at small sets. Among the pinned prime bases with e = 1 it does not cover 23, 43, 53, 73, 83, 103, 113 (by
@@ -191,7 +277,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   there, with the t = 3 family of C4.13 as the test case. The lower end comes from the cubic term of Proposition A2 and
   concerns finitely many pinned bases. Not proved.
 - **What is open, exactly:** the size bound at composite bases with e = 1 (the two-column bound there; the inverse statement
-  there); at prime bases the block lengths below the threshold (every enumerable set; the pinned primes 23, 43, 53, 73, 83,
+  there) [2026-12-26: composite bases with at most two distinct prime factors up to 10⁸ are covered for long blocks in C4.20; three or more prime factors stay open]; at prime bases the block lengths below the threshold (every enumerable set; the pinned primes 23, 43, 53, 73, 83,
   103, 113 and, by proof, 163 and 173); the least constant; one-column classes are not part of the statement; conjecture 4
   itself.
 - **Who checked what; slips.** The referee read the report whole, the chain's earlier proofs (C4.14's Lemma G, C4.17's §3,
@@ -675,7 +761,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   referee's groups are one larger than the author's (15 × 2 and 16 × 2). (MC′), the size-restricted form ("every such
   rectangle with |X||Y| ≥ c₂·b^s has all its columns in (B/t)ℤ for some t ≤ T"), is an unproved statement; data: with
   c₂ = 0.16, T = 12 it fits b = 12, 14, 15, 18, 20, 21 (s = 2), the largest exception-carrying rectangle being 0.153·b^s.
-- **What is open, exactly:** as in C4.12 ((MF); (NF) with an absolute c₀; (S2p) [2026-12-25: proved, C4.14]; (MFp); (F0); composite bases and s = 1), and
+- **What is open, exactly:** as in C4.12 ((MF); (NF) with an absolute c₀; (S2p) [2026-12-25: proved, C4.14]; (MFp); (F0); composite bases [2026-12-26: for long blocks at bases with at most two distinct prime factors up to 10⁸, see C4.20] and s = 1), and
   now: a derivation of the second family; whether Y(X₀) is exactly two columns; (MC′); a bound for rectangles with all columns in
   (B/t)ℤ that is uniform in t.
 - **Who checked what; slips.** The referee read `W3/C4-M10.md` whole, compared the four dated notes in `W3/C4-M9.md` by diff,
