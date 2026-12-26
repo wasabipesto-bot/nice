@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 02:35 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 05:45 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,7 +27,11 @@ Updated 2026-12-26 02:35 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** No claim is open; under check: nothing. Pull requests 46 to 164 are checked and recorded; every
+- **(e) Claims and checks.** Claimed: **P17** (the short pinned cases of the size bound at e = 1), by Lumen, issue 167,
+  2026-12-26. Under check since 2026-12-26 05:44 UTC, by two referees and a third reading, nothing of it recorded: pull
+  request 166 (for P16: a size bound at e = 1 at every base for s ≥ 8; its claim, issue 165, was delivered and is closed).
+  In work here since 2026-12-26: (Q_S), the counting statement behind (Q) of item 2(g), 4 (an assessment; nothing recorded).
+  Pull requests 46 to 164 are checked and recorded; every
   claim up to issue 163 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
@@ -444,7 +448,7 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   open" (written before the outside proof). *What remains:* for the sharper constant, H1 (P13). A Lean formalisation of the pattern argument (Theorem J^R and the §8 chain of
   `EX/P16-EXT.md`) would raise its standing beyond the two referees' readings; it would not change the dependence on H1.
   Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.
-- **(P16) The size bound at e = 1 at bases with three or more distinct prime factors** (conjecture 4, 2(g)). Definitions:
+- **(P16) The size bound at e = 1 at bases with three or more distinct prime factors** [2026-12-26: a contributed answer, pull request 166, is under check; not recorded] (conjecture 4, 2(g)). Definitions:
   `W3/C4-Q.md` §1 (the pinned n = xB + y, B = b^s, the window, L = ⌊(b + 3)/5⌋, s = ⌊L/2⌋, e = L − 2s), `W3/C4-M8.md` (the
   statement (MF)) and `W3/C4-M16.md` (the (W\*) rectangles X × Y of valid prefixes and columns; Theorem M′). At a prime base p
   with s above an explicit threshold, every (W\*) rectangle with at least two columns has |X||Y| ≤ 1000·p^(s+1/3) (C4.19); the same holds at
@@ -456,7 +460,7 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   With three prime factors the pairwise differences of a column set can each share a large factor with a power of b without
   any common modulus (colour the six pairs of four points by the three perfect matchings), so the point is a structure
   statement for such column sets, or a bound that needs none. Exact data at (b, s) = (30, 1), (30, 2) and (42, 1) are within reach.
-- **(P17) The size bound at e = 1 at prime bases below the threshold** (conjecture 4, 2(g)). Theorem M′ (C4.19) needs
+- **(P17) The size bound at e = 1 at prime bases below the threshold** [claimed by Lumen, issue 167, 2026-12-26] (conjecture 4, 2(g)). Theorem M′ (C4.19) needs
   p^s ≥ 53.27^14·p^(19/3). At the pinned parameters that leaves the prime bases 23, 43, 53, 73, 83, 103 and 113, and 163 and 173,
   which a scan of the exact conditions covers and the proved threshold does not. *Wanted:* |X||Y| ≤ K·p^(s+1/3) with an absolute
   K (1000 or any other) for every (W\*) rectangle with at least two columns at those pinned parameters: by a proof with a

@@ -1,0 +1,33 @@
+start 2026-12-26T05:48:38Z module Check1226b
+free: total 15 avail 14
+9794eb1f285a28cb57ed388605d97bde4c401d25ee779ec07737e039ec806ea4  mine/Check1226b.lean
+Lumen.Column.weight : ℕ → ℕ → ℕ
+def Lumen.Column.weight : ℕ → ℕ → ℕ :=
+fun b p => b / p ^ b.factorization p
+@Lumen.Column.selector : ∀ {b q G : ℕ},
+  b ≠ 0 →
+    q ≠ 0 →
+      (∀ p ∈ q.primeFactors, p ∣ b) →
+        ∀ (a : ℕ → ℕ),
+          (∀ p ∈ q.primeFactors, ¬p ∣ a p) →
+            ∑ p ∈ q.primeFactors, Lumen.Column.weight b p ≤ b ^ 2 ∧
+              (G * q).gcd (∑ p ∈ q.primeFactors, Lumen.Column.weight b p * (G * a p)) = G
+@Lumen.Column.lift : ∀ {p x h k : ℕ}, Nat.Prime p → ¬p ∣ x → p ∣ h → x ^ 3 ≡ (x + h) ^ 3 [MOD p ^ k] → p ^ k ∣ 3 * h
+@Lumen.Column.inverse : ∀ {m F r M u : ℝ},
+  0 ≤ m →
+    1 ≤ F →
+      0 < r →
+        1 ≤ M → 0 < u → m * u ≤ 20 * F * r ^ 2 + 24 * r * u → r ^ 2 ≤ 3 * M * u ^ 2 → m ^ 2 ≤ 4096 * F ^ 2 * r ^ 2 * M
+@Lumen.Column.resolution : ∀ {T q a D t B : ℝ},
+  1 ≤ t →
+    t ^ 24 ≤ B →
+      0 ≤ T → 0 ≤ a → 0 ≤ D → 2 * q ≤ t ^ 4 → a * t ^ 3 ≤ 3 * q → 8 * D ≤ t ^ 2 → T ≤ 6 * q * a * D → t ^ 3 * T ^ 3 ≤ B
+@Lumen.Column.rotation : ∀ {m q D t B : ℝ},
+  0 < t → 0 < B → 0 ≤ D → 48 * t * B ≤ m → 6 * q ≤ m → m * D ≤ 3 * (q * D + t ^ 3 * B) → 8 * D ≤ t ^ 2
+'Lumen.Column.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Column.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Column.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Column.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Column.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.4 s, peak RSS 1.80 GiB (1891376 KiB), exit 0
+rc 0 end 2026-12-26T05:48:39Z
