@@ -1,0 +1,14 @@
+start 2026-12-26T21:25:31Z module PinCheck
+free: total 15 avail 14
+39104c147fe97d23c8b12594fd1054438f4fcf34600d545126512f33700b6f54  mine/PinCheck.lean
+check : ∀ (b : ℕ),
+  2 ≤ b →
+    ∀ (X Y : List ℕ),
+      rootLen b = 2 * (rootLen b / 2) + 1 →
+        JoinInput b X Y →
+          Lumen.Windows.Covered (b * (b ^ (rootLen b / 2)) ^ 3) X.length Y.length →
+            (∀ x ∈ X, ∀ u ∈ X, ∀ y ∈ Y, joinWindow b x y = joinWindow b u y) →
+              (X.length * Y.length) ^ 3 ≤ 1000 ^ 3 * b * (b ^ (rootLen b / 2)) ^ 3
+'PinAudit.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.5 s, peak RSS 1.76 GiB (1840860 KiB), exit 0
+rc 0 end 2026-12-26T21:25:33Z

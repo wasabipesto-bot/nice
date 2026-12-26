@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 20:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-26 21:58 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -29,9 +29,9 @@ Updated 2026-12-26 20:46 UTC. To work on an item of section 2 or 3, first open a
   not read by a person).
 - **(e) Claims and checks.** Claimed: nothing; under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
-  Z12.8; audited twice). Pull requests 46 to 184 are
-  checked and recorded; every
-  claim up to issue 183 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9. Pull requests
+  46 to 186 are checked and recorded; every
+  claim up to issue 185 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -192,10 +192,10 @@ Updated 2026-12-26 20:46 UTC. To work on an item of section 2 or 3, first open a
   under the Orthogonal Vectors conjecture the hypothesis of Theorem K fails at e = 1 even with the mask fixed to {1} or the
   suffix fixed; conditional, and the implication stays true (`contrib/lumen/query-barrier/`; `EXPERIMENTS.md` C4.24).
 - **The size bound at e = 1 for b ≥ 210 and s ≥ 8, free of the number of prime factors** (contributed by Lumen, pull request
-  172, checked twice here: `contrib-checks/pr172/`): constant 1000 with no further condition on B; tested on no data, nothing
+  172, checked twice here: `contrib-checks/pr172/`): constant 1000 for |Y| ≥ 2 with no further condition on B; tested on no data, nothing
   for s ≤ 7 (`contrib/lumen/uniform-columns/`; `EXPERIMENTS.md` C4.25).
 - **The size bound at e = 1 for block lengths 1 to 7 at every base** (contributed by Lumen, pull request 174, checked three
-  times here: `contrib-checks/pr174/`): an absolute constant K that the proof does not determine; non-effective. With 168 and
+  times here: `contrib-checks/pr174/`): for |Y| ≥ 2, an absolute constant K that the proof does not determine; non-effective. With 168 and
   172: every base and every block length, constant max(1000, K) (`contrib/lumen/short-periods/`; `EXPERIMENTS.md` C4.26).
 - **The pure quadratic lemma for cubes in the full range** (contributed by Lumen, pull request 176, read three times here:
   `contrib-checks/pr176/`): a power saving N^(−η) for every S with |S| ≥ τL at every sufficiently large admissible base; (O1)
@@ -213,8 +213,12 @@ Updated 2026-12-26 20:46 UTC. To work on an item of section 2 or 3, first open a
   H1's conclusion only when the flat positions lie in that word; nothing at any computable base (`contrib/lumen/dual-band/`;
   `EXPERIMENTS.md` EX.21).
 - **An explicit constant in the strip of the size bound** (contributed by Lumen, pull request 180, read twice here:
-  `contrib-checks/pr180/`): K = 2^(2^96035) for 1 ≤ s ≤ 7 at every base, 1000 only at bases with b^(1/48000) ≥ 2^40 and
+  `contrib-checks/pr180/`): for |Y| ≥ 2, K = 2^(2^96035) for 1 ≤ s ≤ 7 at every base, 1000 only at bases with b^(1/48000) ≥ 2^40 and
   τ(b) ≤ b^(1/48000); below that only the trivial count is explicit (`contrib/lumen/effective-strip/`; `EXPERIMENTS.md` C4.27).
+- **The size bound in Lean for the covered sizes** (contributed by Lumen, pull request 186, read twice here and compiled:
+  `contrib-checks/pr186/`): |X|·|Y| ≤ 1000·b^(1/3)·B for every b and s when |X| ≤ 100H or |Y| ≥ 11H (H = b^(1/6)·√B), no
+  condition on |Y|; not covered: |X| > 100H with |Y| < 11H, where at |Y| = 1 the bound is false (`contrib/lumen/lean-windows/`;
+  `EXPERIMENTS.md` C4.28).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -232,18 +236,24 @@ names the item (for example `claim: P16`).
    necessary for a pointwise reduction from Orthogonal Vectors, which would need a sampler as well (Proposition E of C4.5).
    [Corrected 2026-12-26: this line said earlier today that either statement decides the direction; that was wrong for (Q).]
    Results about methods in a model do not count.
-2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length (C4.23, C4.25,
-   C4.26, contributed; P16 and P17 answered). What is open and worth most on this line, in this order: (i) **a constant of moderate size
-   in the strip b ≥ 210, 1 ≤ s ≤ 7 at the bases where condition (A) of C4.27 fails** (all computable ones): the constant there
-   is explicit but astronomically large (K = 2^(2^96035), C4.27), and only the trivial count is explicit below the cutoff; a
-   moderate constant would change no status, since the size bound does not decide conjecture 4; (ii) **a Lean proof of the size bound in a range** (C4.23's chain is explicit at 2 ≤ b ≤ 209; its three inequalities
-   are compiled, the links are not); (iii) on the proving side, **a query statement that C4.24 leaves open** (restricted to the
+2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length for |Y| ≥ 2 (C4.23,
+   C4.25, C4.26, C4.27, contributed; P16 and P17 answered), and in Lean with constant 1000 when |X| ≤ 100H or |Y| ≥ 11H,
+   H = b^(1/6)·√B (C4.28). What is open and worth most on this line, in this order: (i) **a constant of moderate size in the strip
+   b ≥ 210, 1 ≤ s ≤ 7 for |X| > 100H, 2 ≤ |Y| < 11H at the bases where condition (A) of C4.27 fails** (all computable ones;
+   at s = 1 with 210 ≤ b ≤ 1000 all content lies there): the constant there is explicit but astronomically large
+   (K = 2^(2^96035), C4.27); a moderate constant would change no status, since the size bound does not decide conjecture 4;
+   (ii) **a Lean proof of the size bound for |X| > 100H, 2 ≤ |Y| < 11H** (the rest is in Lean, C4.28); (iii) on the proving side, **a query statement that C4.24 leaves open** (restricted to the
    join's own classes, to alive suffixes or to large arrays), since WQ as quantified is closed under that conjecture. None of
    this decides conjecture 4, which stays the one open conjecture of the twelve.
-3. **A nice number in every large base that is not a prime power, first b = 2q** (P13). Existence is proved in Lean for
-   b = 2^k elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8). What is left needs new mathematics:
-   no proof and no recorded route, since the block structure both proofs use is that of a prime power (at b = 2q the weak tail
-   law is proved at every depth for large b, TL.5, TL.6; existence is not touched by a tail law).
+3. **A nice number in every large base that is not a prime power, first b = 2ℓ** (P13). Existence is proved in Lean for b = 2^k
+   elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8). The same proof does not extend as it
+   stands: at every even base that is not a power of 2 its sparse bridge needs a new argument, not a restated lemma (Z12.9;
+   nothing about existence follows). First targets, in order: (a) **the sparse comparison at b = 2ℓ** by an argument that tolerates clustered
+   off-diagonal pairs (θ, θ + c/2^f) or treats the frequencies near r/q with 2^(a+1) ∣ q as minor arcs (a decay bound for the
+   digit word's Fourier coefficient there); (b) whether the low-to-high transfer survives the modes that keep only the 2-adic
+   saving (row R14; TL.6 does this for the low tail law alone); (c) whether the middle and upper estimates can run with scales
+   that are powers of ℓ alone or of b with size slack (rows R15b to R22); (d) bases all of whose prime-power components exceed
+   e^(3·10^9), which the obstruction does not touch and nothing else has examined.
 4. **The middle digits** (P13: H1 and its open parts). (O1), the pure lemma in the full range, is settled in writing (EX.18,
    contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions), then H1. First steps toward (O2): at
    most ηL/2 free positions (EX.19); a fixed fraction f < δ of free cube digits in the band [L + δL, 2L) with an arbitrary joint
@@ -386,7 +396,8 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   2^120000) and no nice number is exhibited (for 4 | k there is nothing to prove: I_b = ∅). The outside proof proves neither
   H1 nor (Δ-H1_K); H1 and the line below are untouched as statements and are no longer the route to existence at these prime
   powers. *Open:* (i) every admissible base that is not a prime power, first b = 2q
-  (no proof and no recorded route: the block structure both proofs use is that of a prime power; at b = 2q (q prime) the weak
+  (the same proof stops at its sparse bridge at every even base that is not a power of 2: that step needs a new argument, Z12.9; first targets in
+  high-value item 3; at b = 2q (q prime) the weak
   tail law holds at every depth 1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5,
   contributed; earlier ranges TL.2, TL.3; the exact one-step law of the tree: TL.4), and for every sufficiently large 2q by
   TL.6; existence at 2q is not touched by a tail law); (ii) an explicit threshold (the proof's is at least 2^120000; also for
@@ -509,11 +520,12 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   `EX/P16-EXT.md`) would raise its standing beyond the two referees' readings; it would not change the dependence on H1.
   Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.
 - **(P16) The size bound at e = 1 at bases with three or more distinct prime factors: answered** (contributed, C4.25 and C4.26):
-  for s ≥ 8 with constant 1000, free of the number of prime factors (C4.25, b ≥ 210; C4.23 below); for s ≤ 7 with the explicit,
-  astronomically large constant K = 2^(2^96035) of C4.27 (1000 at bases with its condition (A)) (conjecture 4, 2(g); definitions: `W3/C4-Q.md` §1, `W3/C4-M8.md`, `W3/C4-M16.md`).
-- **(P17) The size bound at e = 1 for short blocks: answered** (contributed, C4.23 and C4.26): constant 1000 at every b ≤ 209
+  for |Y| ≥ 2 and s ≥ 8 with constant 1000, free of the number of prime factors (C4.25, b ≥ 210; C4.23 below); for s ≤ 7 with the explicit,
+  astronomically large constant K = 2^(2^96035) of C4.27 (1000 at bases with its condition (A), and 1000 in Lean when |X| ≤ 100H or |Y| ≥ 11H, C4.28) (conjecture 4, 2(g); definitions: `W3/C4-Q.md` §1, `W3/C4-M8.md`, `W3/C4-M16.md`).
+- **(P17) The size bound at e = 1 for short blocks: answered** (contributed, C4.23 and C4.26): for |Y| ≥ 2, constant 1000 at every b ≤ 209
   and every block length (C4.23), so at every pinned base; beyond 209 at s ≤ 7 the explicit K = 2^(2^96035) (C4.27), and 1000 at bases with
-  its condition (A). What stays: a constant of moderate size in the strip at the bases where (A) fails (high-value item 2).
+  its condition (A). What stays: a constant of moderate size in the strip for |X| > 100H, 2 ≤ |Y| < 11H at the bases where (A)
+  fails (high-value item 2; the other sizes have 1000 in Lean, C4.28).
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head
@@ -580,13 +592,15 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     |X|, |Y| ≥ 2, whatever the fibres of x ↦ x³ mod b) and with it (F0) hold at every base and every block length (C4.23,
     C4.25, C4.26, contributed; written, each checked twice or three times; not in Lean): C = 1000 at 2 ≤ b ≤ 209 and at
     b ≥ 210 with s ≥ 8, hence at every pinned parameter; in the strip b ≥ 210, 1 ≤ s ≤ 7 the constant is explicit but
-    astronomically large (K = 2^(2^96035), C4.27), 1000 holds there at every base with condition (A) of C4.27, and below that
-    cutoff only the trivial count is explicit. The earlier partial results are superseded as size bounds and stay as tools: inside one fibre at
+    astronomically large (K = 2^(2^96035), C4.27), 1000 holds there at every base with condition (A) of C4.27, and
+    in Lean at every base when |X| ≤ 100H or |Y| ≥ 11H, H = b^(1/6)·√B (C4.28; no condition on |Y| there; at |Y| = 1 with
+    |X| > 100H the bound fails). The earlier partial results are superseded as size bounds and stay as tools: inside one fibre at
     prime bases and for fibres of units at prime-power bases with s ≥ 2 (C4.9 to C4.11, Theorem CL′); two columns have at
     most 30·b^s prefixes at prime bases with s ≥ 2 (C4.14, C4.15); rectangles with a tight cluster of prefixes (C4.16) or a
     large prefix set (C4.17); above explicit thresholds at prime bases (C4.19) and at bases with at most two distinct prime
     factors (C4.20); every base for s ≥ 8 with a factor in the number of primes (C4.21, contributed). Open on this side: a
-    constant of moderate size in that strip at the bases where (A) fails (all computable ones); the bound in Lean in any range; and, no longer needed for the size bound, (NF′): every
+    constant of moderate size in that strip for |X| > 100H, 2 ≤ |Y| < 11H at the bases where (A) fails (all computable ones); the
+    bound in Lean for those sizes; and, no longer needed for the size bound, (NF′): every
     triple of valid prefixes meeting two fibres has at most c·b^(1/3) common columns, c absolute (in doubt: 8 at p = 31,
     exhaustive, and at least 24 at p = 613, so c ≥ 2.83; neither proved nor refuted). None of this is a statement about the
     actual lists. A bound for the common columns of two prefixes at difference d, of the shape (d/b)^(1/3)·B^(1/3) + √(bB/d), is proved at every base

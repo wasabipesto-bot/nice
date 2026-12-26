@@ -5,11 +5,80 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z12.9 The Lean existence proof (Z12.2, Z12.7, Z12.8) does not extend as it stands to bases that are not prime powers: at every even base that is not a power of 2 (and every base with a small prime-power component) no frequency set serves both consumers of its sparse bridge, so that step needs a new argument, not a restated lemma; every use of the one-prime hypothesis classified at b = 2ℓ (ours; an assessment with proofs and exact counterexamples; refereed once and repaired; NOTHING about the existence of nice numbers at such bases is proved or excluded; no Lean) (2026-12-26; author 20:54–21:17 UTC, repairs 21:38 UTC; referee 21:26–21:35 UTC; `Z12/N6-NOT-PRIME-POWERS.md`, files `Z12/n6/`; referee `Z12/N6-REFEREE.md`, files `Z12/n6-ref/`)
+
+- **Limits first.** Nothing is proved or disproved about existence at any base that is not a prime power. The obstruction is to
+  the package's DESIGN (one frequency set that must be near every small frequency and satisfy the large sieve's off-diagonal
+  bound at digit position ℓ), within its parameter relations; the statement the bridge feeds (`BridgeInput`) is NOT shown false,
+  and it is a statement about the port's spectrum (denominators coprime to b), so a route that changes the spectrum changes that
+  statement too. One author, one referee; the readings of the outside package are readings of Lean text by both, nothing
+  compiled; the closure tables are an earlier audit's. Proposition N6.2′ is the referee's own, re-derived by the author; Lemma
+  N6.7 (roots modulo 2^t) was written by the author AFTER the referee and was checked by the director only (a ten-line case
+  analysis), the referee having computed the same maximum for t ≤ 7. The consumers of the scale rows (R15b to R21), of R14 and
+  of R22 were not read: for those rows the report says what is false and what weaker statement is true, not whether the
+  weaker one suffices. Hidden uses of one prime inside sizes or `decide` were not searched. Bases all of whose prime-power
+  components exceed e^(3·10^9) are not touched by the obstruction and were not examined further.
+- **What the record may say** (the referee's sentence): "at every even b that is not a power of 2, and every b with a prime p with
+  p^(a·v_p(b)+1) ≤ height, no frequency set satisfies both the near-grid property for every small frequency (used by
+  `restore_coeff`) and the off-diagonal Gram bound of the large sieve at position ℓ (used by `sample_l1`) under the sparse
+  bridge's own parameter relations; so the package's sparse bridge needs a new argument there, not a restated lemma. Nothing
+  about the existence of nice numbers in such bases follows."
+- **What is proved** ([P], author and referee each): Proposition N6.0 (b = 2ℓ is admissible iff ℓ ≢ 3 mod 5; for general b the two
+  residue conditions are necessary and sufficient for |A_b| ≥ b^(L−2), b ≥ 64); Proposition N6.1 (the clearing criterion:
+  ⌊log_p H⌋ ≤ a·v_p(b) for every prime p ∣ b) and its reading at the package's sizes; Propositions N6.2 and N6.2′ (the
+  obstruction; the stronger form: the Gram value of the pair is ≥ 2N/π > H²) and the extension to every p ∣ b with
+  p^(a·v_p(b)+1) ≤ H; Lemma N6.3 (the low initialisation at b = 2ℓ holds), N6.5 (the divisor bound), N6.6 (`separateAG` with
+  scales b^g for ℓ > 2^24.2). Computed: the ten counterexamples C1 to C10 (C3 in the repaired form), recomputed by the referee.
+- **The table** (27 rows): 13 true word for word, 4 true with a changed constant (proved), 1 needing a different argument (the
+  outside paper's §15 §2 valuation step), 9 false at b = 2ℓ (the bridge's clearing; the active count; five scale statements;
+  the band ratio; the interface itself). The four places where the ported proof opens "b is a prime power" (`clear_dyadic`;
+  `Low.eventual_exterior`; `Core.band`; `UpperLayout.upper_estimate`), confirmed by the referee from the patch.
+- **The referee.** Its errors found, all repaired in the report as it stands: the consumer chain first named for N6.2 was not in
+  the closure (the right one is `sample_l1` at position ℓ beside `restore_coeff`; `restore` itself is not obstructed); C3
+  violated a hypothesis of the package statement (replaced); a citation of an odd-p lemma at p = 2 (now Lemma N6.7); one module
+  name. The record may NOT say that the obstruction runs through `phase_escape`/`block_witness`, nor that `BridgeInput` is false
+  at b = 2ℓ.
+- **What changes in our record.** The open list's sentence "no proof and no recorded route, since the block structure both
+  proofs use is that of a prime power" is replaced by this account, with first targets: the sparse comparison at b = 2ℓ by an
+  argument that tolerates clustered off-diagonal pairs or treats the frequencies near r/q with 2^(a+1) ∣ q as minor arcs; the
+  low-to-high transfer for the modes that keep only the 2-adic saving (row R14); the middle and upper estimates with scales
+  that are powers of ℓ alone or of b with size slack (rows R15b to R22). No status of any of the twelve conjectures changes.
+- **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
+  process each).
+
+## C4.28 Conjecture 4 at e = 1: the size bound |X|·|Y| ≤ 1000·b^(1/3)·B in Lean for every b ≥ 2 and s ≥ 0 when |X| ≤ 100H or |Y| ≥ 11H (H = b^(1/6)·√B), with no fibre hypothesis and no condition on |Y| (contributed by Lumen; pull request 186, issue 185; Lean, compiled here unmodified against our Mathlib: exit 0, no warnings, the three standard axioms; statements read by two referees; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 21:18 UTC; `contrib/lumen/lean-windows/`; checks `contrib-checks/pr186/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26g.md`; Lean compile `contrib-checks/compile-2026-12-26g/REPORT.md`)
+
+- **Limits first** (both reports). (1) The range |X| > 100H with |Y| < 11H is not covered, and it is not an artefact: at |Y| = 1
+  the bound is false there with any absolute constant (referee B's family: Y = {0}, b = c³, c ≥ 1001, X the multiples of c in
+  [B, bB), every s ≥ 1). (2) The covered range says nothing beyond the trivial count (b − 1)·B² at s = 0, at s = 1 for b ≤ 1000,
+  at s = 2 for b ≤ 15, at b = 2 for s ≤ 10, at b = 3 for s ≤ 5; in the strip b ≥ 210, 1 ≤ s ≤ 7 it has content at s = 2 to 7 for
+  every b and at s = 1 only for b ≥ 1001. (3) `oddLength` and the pinned check cover odd root length only (b mod 10 from 2 to
+  6); the pinned check uses our copies of the four definitions (by reading, with the two files' hashes), not the author's
+  compiled constants. (4) No listing method; conjecture 4 stays open. (5) Not checked: the Lean tactic proofs were read only as
+  text by A and only in part by B (the kernel is the check); data cannot test the constant 1000.
+- **The statement** (referee B's sentence, with A's clause on the pinned definitions): for every b ≥ 2 and s ≥ 0, with B = b^s and
+  H = b^(1/6)·√B, every (W\*) rectangle X × Y at e = 1 (X ⊂ [B, bB), Y ⊂ [0, B), the window ⌊(xB + y)³/(bB²)⌋ mod B constant
+  on X for each y ∈ Y; no fibre hypothesis and no condition on |Y|) with |X| ≤ 100H or |Y| ≥ 11H has |X|·|Y| ≤ 1000·b^(1/3)·B;
+  under |X| ≤ 100H the same holds for every integer B ≥ b and X ⊂ [0, bB); the same for the pinned `JoinInput`/`joinWindow` at
+  bases with ⌊(b + 3)/5⌋ odd. Lean names: `windows`, `rectangle`, `extended`, `lists`, `oddLength`, `Covered`.
+- **Checks.** The compile (the report, written by the director from the compiling agent's returned text, the agent's write
+  declined). Referee A: every numerical inequality of the guide recomputed; the strip lemma on 114,137 exact cases with a
+  failing mutant; the rounding in `scales` on 24,414 cases. Referee B: exact checks of the finite steps by the tens of millions
+  (36.5 million common-column incidences, 42 million edge tests, 38 million intermediate-edge checks, and more), 0 failures; 29
+  exact rectangle maxima, no violation, largest ratio 4.96 (an |Y| = 1 class of the family above, outside the covered range;
+  with |X|, |Y| ≥ 2 the largest is 0.79); three mutants without power, said so. All kill rules of issue 185 met (A).
+- **Against the record.** No contradiction with C4.23, C4.25, C4.26, C4.27, whose STATEMENTS require |Y| ≥ 2 (B quotes the
+  lines); their TITLES omitted it and now carry "(|Y| ≥ 2)". What C4.28 adds: Lean; the constant 1000 in the strip for the
+  covered sizes (item 2(i) in part); no condition on |Y| in the covered range.
+- **Slips.** Three agents ran `git fetch` in the public working copy (it lacked the merge; remote refs only; the assignment should
+  have said how to obtain the merged files: the director's omission); referee B: one `sleep 1` and two mutant runs without
+  power; the compile agent's report write was declined by the harness.
+
 ## Z12.8 Existence of a nice number, and at least 11/25 of the main term many, in every sufficiently large prime-power base b = P^a (any prime P, a ≥ 1) with b mod 4 ≠ 3, b mod 5 ≠ 1, b ≥ 8: Z12.7 without its exclusion of the primes 3 and 5 (ours; a Lean proof: the outside package of Z12.2 generalised in place; audited independently here a second time: a fresh build on Mathlib alone, the axioms, the statements against the pinned definitions and against the first audit's record, a second kernel; the modified sources are not published) (2026-12-26; audit 19:21–20:39 UTC; `Z12/AUDIT-N5B.md`, evidence `Z12/audit-n5b/`)
 
 - **Limits first** (the audit's reservations, in its words where possible). (1) The threshold is not a number: the proof's B is at
   least 2^120000, the same witness as in Z12.7 (the three legs did not change it): "nothing follows for any base one can compute
-  with". (2) Prime powers only: every base that is not a prime power is outside (10, 12, 14, 18, 20, …), and so is every
+  with". (2) Prime powers only: every base that is not a prime power is outside (10, 12, 14, 18, 20, …) [2026-12-26: why the same method stops there, Z12.9], and so is every
   b ≡ 3 (mod 4) or ≡ 1 (mod 5) and b < 8. Within the two residue conditions no prime power ≥ 8 is left out; proved in Lean by
   the audit: 3^a is in the family exactly when a ≡ 2 (mod 4), 5^a exactly when a ≥ 2. Whether a prime power outside the two
   residue conditions can have a nice number is not a question of the audit: the theorem says nothing there. (3) Existence
@@ -119,7 +188,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Limits first** (the audit's reservations, in its words where possible). (1) The threshold is not a number: the proof's B is
   at least 2^120000, as in the audited package, "and nothing follows for any base one can compute with". (2) Which bases: the
   family `ppFamily` = {P^a : P prime, P ≠ 3, P ≠ 5, a ≥ 1, b mod 4 ≠ 3, b mod 5 ≠ 1, b ≥ 8}; every base that is not a prime
-  power is outside, and so are all powers of 3 and of 5. (3) Among the admissible prime powers b ≥ 8 (b mod 4 ≠ 3,
+  power is outside [2026-12-26: why the same method stops there, Z12.9], and so are all powers of 3 and of 5. (3) Among the admissible prime powers b ≥ 8 (b mod 4 ≠ 3,
   b mod 5 ≠ 1) the ones NOT covered are exactly 3^a with a ≡ 2 (mod 4) (9, 729, 59049, …) and 5^a with a ≥ 2 [2026-12-26: covered
   in Z12.8, every admissible prime power]. (4) Existence
   only: no n is constructed or bounded; the count is a lower bound in terms of the main term, with no explicit value at any
@@ -160,7 +229,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   in the record covering powers of 3 and of 5, conditionally [2026-12-26: no longer: Z12.8 covers them]. Z12.4's count (the model count up to 1 + O(b^(−1/9))) is for 2^k
   only and was not ported. No status of any of the twelve conjectures changes.
 
-## C4.27 Conjecture 4 at e = 1: an explicit constant in the strip of the size bound, K = 2^(2^96035) for every b ≥ 2 and 1 ≤ s ≤ 7, and 1000 at every base with condition (A) (u = b^(1/48000) ≥ 2^40, τ(b) ≤ u: every b ≥ 2^(2^96032), none below 2^1,920,000); with C4.23 and C4.25 one explicit constant for every b ≥ 2 and s ≥ 1 (contributed by Lumen; pull request 180, issue 179; written; read twice here; not in Lean; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 13:59 UTC; `contrib/lumen/effective-strip/`; checks `contrib-checks/pr180/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26e.md`; Lean compile `contrib-checks/compile-2026-12-26e/REPORT.md`)
+## C4.27 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28]: an explicit constant in the strip of the size bound, K = 2^(2^96035) for every b ≥ 2 and 1 ≤ s ≤ 7, and 1000 at every base with condition (A) (u = b^(1/48000) ≥ 2^40, τ(b) ≤ u: every b ≥ 2^(2^96032), none below 2^1,920,000); with C4.23 and C4.25 one explicit constant for every b ≥ 2 and s ≥ 1 (contributed by Lumen; pull request 180, issue 179; written; read twice here; not in Lean; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 13:59 UTC; `contrib/lumen/effective-strip/`; checks `contrib-checks/pr180/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26e.md`; Lean compile `contrib-checks/compile-2026-12-26e/REPORT.md`)
 
 - **Limits first.** Below the cutoff of (A) the proof uses the TRIVIAL count (|X||Y| ≤ (b − 1)B·B, ratio at most b^8 < K): at
   every base that can be computed, and at every base of the strip where (A) fails, the explicit bound says nothing beyond the
@@ -257,7 +326,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   while waiting, chained a second run that never started and printed one test line twice; the third reading ran its identity
   checks on ivory (under a second).
 
-## C4.26 Conjecture 4 at e = 1: the size bound at every base for block lengths 1 ≤ s ≤ 7 with an absolute constant K that the proof does not determine; with C4.23 and C4.25, the size bound at every base and every block length with constant max(1000, K) (contributed by Lumen; pull request 174; written; three readings here (referee A follows the text, referee B from the foundations with its own code, a third reading by the referee of our own C4 line), each: PROVED AS STATED, non-effective; not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/short-periods/`; checks `contrib-checks/pr174/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
+## C4.26 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28]: the size bound at every base for block lengths 1 ≤ s ≤ 7 with an absolute constant K that the proof does not determine; with C4.23 and C4.25, the size bound at every base and every block length with constant max(1000, K) (contributed by Lumen; pull request 174; written; three readings here (referee A follows the text, referee B from the foundations with its own code, a third reading by the referee of our own C4 line), each: PROVED AS STATED, non-effective; not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/short-periods/`; checks `contrib-checks/pr174/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
 
 - **Limits first.** Non-effective: the proof is a contradiction along a sequence of bases, with b^(o(1)) bookkeeping and a
   compactness choice of an exponent, so it gives no K, no κ and no threshold [2026-12-26: an explicit ceiling K = 2^(2^96035) is C4.27
@@ -302,7 +371,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   their due times and read the clock while waiting; referee B wrote two clock times by hand before reading them (corrected
   within a minute).
 
-## C4.25 Conjecture 4 at e = 1: the size bound for b ≥ 210 and s ≥ 8 with constant 1000, at every number of distinct prime factors and with no further condition on B (contributed by Lumen; pull request 172; written; checked twice here (referee A follows the text and recomputes every constant exactly, referee B starts from the foundations with its own code); not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/uniform-columns/`; checks `contrib-checks/pr172/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
+## C4.25 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28]: the size bound for b ≥ 210 and s ≥ 8 with constant 1000, at every number of distinct prime factors and with no further condition on B (contributed by Lumen; pull request 172; written; checked twice here (referee A follows the text and recomputes every constant exactly, referee B starts from the foundations with its own code); not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/uniform-columns/`; checks `contrib-checks/pr172/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
 
 - **Limits first.** No instance is within computational reach (B ≥ 210⁸ ≈ 3.8·10¹⁸): the theorem is tested on no data, only its
   lemmas (the covering lemma, the counts of §3, the gcd identities, (6), the constants). Nothing for s ≤ 7. Not conjecture 4,
@@ -341,7 +410,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips and breaches.** One citation slip: §3 cites C4.1's convention where `W3/C4-PROVE.md` §1 is meant (B); A's S1 to S4
   (wording). Referee B looked at its run before the due time (twice).
 
-## C4.23 Conjecture 4 at e = 1: the size bound for 2 ≤ b ≤ 209 and every block length s ≥ 1 with constant 1000 (the chain gives 933) (contributed by Lumen; pull request 168; written; checked twice here (referee A follows the text and recomputes every constant exactly, referee B starts from the foundations with its own code); not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/short-windows/`; checks `contrib-checks/pr168/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
+## C4.23 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added, as the statement below says; in this range of bases the case |Y| = 1 is covered by the trivial count, C4.28]: the size bound for 2 ≤ b ≤ 209 and every block length s ≥ 1 with constant 1000 (the chain gives 933) (contributed by Lumen; pull request 168; written; checked twice here (referee A follows the text and recomputes every constant exactly, referee B starts from the foundations with its own code); not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/short-windows/`; checks `contrib-checks/pr168/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
 
 - **Limits first.** A bound on the size of rectangles with equal windows, not conjecture 4 and nothing about the actual lists.
   The claim is empty where (b − 1)·b^s ≤ 1000·b^(1/3) (s ≤ 10 at b = 2, s ≤ 2 at b = 7 to 13, s = 1 at b = 14 to 63; referee A's
@@ -2069,7 +2138,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 ## Z12.5 Odd admissible prime powers (N2): the ten lemmas that replace the outside package's uses of b = 2^k are proved and refereed; the existence statement for odd prime-power bases is NOT proved, and the list of what is missing stands (ours; written; one referee with its own exhaustive checks; not in Lean) (2026-12-24, referee 12:24–12:34 UTC; `Z12/N2-ODD-PRIME-POWERS.md` (§§0, 2, 4), `Z12/N2-REFEREE.md`, `Z12/n2-ref/`; of `Z12/n2/` only our programs and the check output are published)
 
-- **Limits first.** N2's statement (there are c > 0 and B with #nice(b) ≥ c·M(b) for every odd admissible prime power b ≥ B) is not
+- [2026-12-26: N2's tables are the row list that Z12.9 classifies at b = 2ℓ.] **Limits first.** N2's statement (there are c > 0 and B with #nice(b) ≥ c·M(b) for every odd admissible prime power b ≥ B) is not
   proved by anyone [2026-12-26: the existence statement is now proved in Lean for P ∉ {3, 5}, Z12.7; the missing items supplied
   there, by the builders' account] [2026-12-26: for every admissible prime power, Z12.8]. Every statement about the outside Lean package and the outside paper in the report is [L] (read as text; nothing was
   compiled for odd p). Missing, as the report's §4.2 lists them: M1, odd-p versions of the regenerated layer's statements D1 to D6 with

@@ -1,0 +1,184 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entries Z12.9, C4.28 at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 232,
+  "old": "## C4.27 Conjecture 4 at e = 1:",
+  "new": "## C4.27 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28]:",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 329,
+  "old": "## C4.26 Conjecture 4 at e = 1:",
+  "new": "## C4.26 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28]:",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 374,
+  "old": "## C4.25 Conjecture 4 at e = 1:",
+  "new": "## C4.25 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28]:",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 413,
+  "old": "## C4.23 Conjecture 4 at e = 1:",
+  "new": "## C4.23 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28]:",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 81,
+  "old": "every base that is not a prime power is outside (10, 12, 14, 18, 20, …)",
+  "new": "every base that is not a prime power is outside (10, 12, 14, 18, 20, …) [2026-12-26: why the same method stops there, Z12.9]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 191,
+  "old": "power is outside, and so are all powers of 3 and of 5.",
+  "new": "power is outside [2026-12-26: why the same method stops there, Z12.9], and so are all powers of 3 and of 5.",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 2141,
+  "old": "- **Limits first.** N2's statement (there are c > 0",
+  "new": "- [2026-12-26: N2's tables are the row list that Z12.9 classifies at b = 2ℓ.] **Limits first.** N2's statement (there are c > 0",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 0,
+  "old": "",
+  "new": "batch g exclusion removed; COPY Z12.9 four; IDs C4.28, Z12.9",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Z12.8; audited twice). Pull requests 46 to 184 are\n  checked and recorded; every\n  claim up to issue 183 was delivered and is closed,",
+  "new": "Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9. Pull requests\n  46 to 186 are checked and recorded; every\n  claim up to issue 185 was delivered and is closed,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 217,
+  "old": "  τ(b) ≤ b^(1/48000); below that only the trivial count is explicit (`contrib/lumen/effective-strip/`; `EXPERIMENTS.md` C4.27).\n",
+  "new": "  τ(b) ≤ b^(1/48000); below that only the trivial count is explicit (`contrib/lumen/effective-strip/`; `EXPERIMENTS.md` C4.27).\n- **The size bound in Lean for the covered sizes** (contributed by Lumen, pull request 186, read twice here and compiled:\n  `contrib-checks/pr186/`): |X|·|Y| ≤ 1000·b^(1/3)·B for every b and s when |X| ≤ 100H or |Y| ≥ 11H (H = b^(1/6)·√B), no\n  condition on |Y|; not covered: |X| > 100H with |Y| < 11H, where at |Y| = 1 the bound is false (`contrib/lumen/lean-windows/`;\n  `EXPERIMENTS.md` C4.28).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 239,
+  "old": "2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length (C4.23, C4.25,\n   C4.26, contributed; P16 and P17 answered). What is open and worth most on this line, in this order: (i) **a constant of moderate size\n   in the strip b ≥ 210, 1 ≤ s ≤ 7 at the bases where condition (A) of C4.27 fails** (all computable ones): the constant there\n   is explicit but astronomically large (K = 2^(2^96035), C4.27), and only the trivial count is explicit below the cutoff; a\n   moderate constant would change no status, since the size bound does not decide conjecture 4; (ii) **a Lean proof of the size bound in a range** (C4.23's chain is explicit at 2 ≤ b ≤ 209; its three inequalities\n   are compiled, the links are not);",
+  "new": "2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length for |Y| ≥ 2 (C4.23,\n   C4.25, C4.26, C4.27, contributed; P16 and P17 answered), and in Lean with constant 1000 when |X| ≤ 100H or |Y| ≥ 11H,\n   H = b^(1/6)·√B (C4.28). What is open and worth most on this line, in this order: (i) **a constant of moderate size in the strip\n   b ≥ 210, 1 ≤ s ≤ 7 for |X| > 100H, 2 ≤ |Y| < 11H at the bases where condition (A) of C4.27 fails** (all computable ones;\n   at s = 1 with 210 ≤ b ≤ 1000 all content lies there): the constant there is explicit but astronomically large\n   (K = 2^(2^96035), C4.27); a moderate constant would change no status, since the size bound does not decide conjecture 4;\n   (ii) **a Lean proof of the size bound for |X| > 100H, 2 ≤ |Y| < 11H** (the rest is in Lean, C4.28);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 248,
+  "old": "3. **A nice number in every large base that is not a prime power, first b = 2q** (P13). Existence is proved in Lean for\n   b = 2^k elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8). What is left needs new mathematics:\n   no proof and no recorded route, since the block structure both proofs use is that of a prime power (at b = 2q the weak tail\n   law is proved at every depth for large b, TL.5, TL.6; existence is not touched by a tail law).",
+  "new": "3. **A nice number in every large base that is not a prime power, first b = 2ℓ** (P13). Existence is proved in Lean for b = 2^k\n   elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8). The same proof does not extend as it\n   stands: its sparse bridge fails by design at every even base that is not a power of 2 (Z12.9; nothing about existence\n   follows). First targets, in order: (a) **the sparse comparison at b = 2ℓ** by an argument that tolerates clustered\n   off-diagonal pairs (θ, θ + c/2^f) or treats the frequencies near r/q with 2^(a+1) ∣ q as minor arcs (a decay bound for the\n   digit word's Fourier coefficient there); (b) whether the low-to-high transfer survives the modes that keep only the 2-adic\n   saving (row R14; TL.6 does this for the low tail law alone); (c) whether the middle and upper estimates can run with scales\n   that are powers of ℓ alone or of b with size slack (rows R15b to R22); (d) bases all of whose prime-power components exceed\n   e^(3·10^9), which the obstruction does not touch and nothing else has examined.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 398,
+  "old": "*Open:* (i) every admissible base that is not a prime power, first b = 2q\n  (no proof and no recorded route: the block structure both proofs use is that of a prime power; at b = 2q (q prime) the weak",
+  "new": "*Open:* (i) every admissible base that is not a prime power, first b = 2q\n  (the same proof stops at its sparse bridge at every even base that is not a power of 2, by design, Z12.9; first targets in\n  high-value item 3; at b = 2q (q prime) the weak",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 522,
+  "old": "- **(P16) The size bound at e = 1 at bases with three or more distinct prime factors: answered** (contributed, C4.25 and C4.26):\n  for s ≥ 8",
+  "new": "- **(P16) The size bound at e = 1 at bases with three or more distinct prime factors: answered** (contributed, C4.25 and C4.26):\n  for |Y| ≥ 2 and s ≥ 8",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 524,
+  "old": "(1000 at bases with its condition (A)) (conjecture 4, 2(g);",
+  "new": "(1000 at bases with its condition (A), and 1000 in Lean when |X| ≤ 100H or |Y| ≥ 11H, C4.28) (conjecture 4, 2(g);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 525,
+  "old": "- **(P17) The size bound at e = 1 for short blocks: answered** (contributed, C4.23 and C4.26): constant 1000 at every b ≤ 209",
+  "new": "- **(P17) The size bound at e = 1 for short blocks: answered** (contributed, C4.23 and C4.26): for |Y| ≥ 2, constant 1000 at every b ≤ 209",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 527,
+  "old": "What stays: a constant of moderate size in the strip at the bases where (A) fails (high-value item 2).",
+  "new": "What stays: a constant of moderate size in the strip for |X| > 100H, 2 ≤ |Y| < 11H at the bases where (A)\n  fails (high-value item 2; the other sizes have 1000 in Lean, C4.28).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 595,
+  "old": "1000 holds there at every base with condition (A) of C4.27, and below that\n    cutoff only the trivial count is explicit.",
+  "new": "1000 holds there at every base with condition (A) of C4.27, and\n    in Lean at every base when |X| ≤ 100H or |Y| ≥ 11H, H = b^(1/6)·√B (C4.28; no condition on |Y| there; at |Y| = 1 with\n    |X| > 100H the bound fails).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 601,
+  "old": "Open on this side: a\n    constant of moderate size in that strip at the bases where (A) fails (all computable ones); the bound in Lean in any range;",
+  "new": "Open on this side: a\n    constant of moderate size in that strip for |X| > 100H, 2 ≤ |Y| < 11H at the bases where (A) fails (all computable ones); the\n    bound in Lean for those sizes;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "- **Separated families (C4.5–C4.27;",
+  "new": "- **Separated families (C4.5–C4.28;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 143,
+  "old": "The bound is now proved for every rectangle with at least two\n  columns at every base and every block length (C4.23,",
+  "new": "The bound is now proved for every rectangle with at least two\n  columns (|Y| ≥ 2) at every base and every block length (C4.23,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 152,
+  "old": "- **Contributed:** **C4.2 (contributed by Lumen, pull request 155;",
+  "new": "- **Contributed:** **C4.28 (contributed by Lumen, pull request 186; Lean, compiled here; statements read by two referees):** the size bound |X|·|Y| ≤ 1000·b^(1/3)·B in Lean for every base and block length when |X| ≤ 100H or |Y| ≥ 11H (H = b^(1/6)·√B), with no condition on |Y|; the range |X| > 100H, |Y| < 11H is not covered (at |Y| = 1 the bound fails there); the written bounds above need |Y| ≥ 2.\n- **Contributed:** **C4.2 (contributed by Lumen, pull request 155;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "and every base that is not a prime power is not covered.",
+  "new": "and every base that is not a prime power is not covered (why the same proof stops there: Z12.9).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 156,
+  "old": "  that is not a prime power; anything at b ≡ 3 (mod 4)",
+  "new": "  that is not a prime power (why the same proof stops there: `Z12/N6-NOT-PRIME-POWERS.md`); anything at b ≡ 3 (mod 4)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 435,
+  "old": "\n## 4. Conjecture 10",
+  "new": "- [P] **Generalising the Lean existence proof in place to b = 2ℓ (Z12.9).** The package's sparse bridge needs one frequency set\n  that is near every small frequency (for `restore_coeff`) and satisfies the large sieve's off-diagonal Gram bound at digit\n  position ℓ (for `sample_l1`); at every even base that is not a power of 2, and every base with a small prime-power component,\n  no such set exists under the bridge's own parameter relations (Propositions N6.2, N6.2′: the Gram entry of a forced pair is\n  ≥ 2N/π > H²). So that step needs a new argument, not a restated lemma. Nothing about existence at those bases follows, and\n  the statement the bridge feeds is not shown false. What would reopen it: a sparse comparison that tolerates clustered\n  off-diagonal pairs, or a minor-arc decay bound for the digit word's Fourier coefficient near r/q with 2^(a+1) ∣ q.\n  `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`.\n\n## 4. Conjecture 10",
+  "times": 1
+ }
+]

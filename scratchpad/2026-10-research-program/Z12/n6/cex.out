@@ -1,0 +1,50 @@
+clear_dyadic	b=10 a=3 q=2^4=16<=H=b^a r=1 frac=1/2	FALSE
+spaced_sub(enlarged spectrum)	b=10 u=1/3 v=5/6 u-v=-1/2 d*b^1=-5	FALSE
+active_count	b=10 K=b^2 X=b B=b^3 u=v=l^3 hyp=True N=500 X*N=5000 2B=2000	FALSE
+pp_active_count(package form)	b=10 a=1 k=3 X=b K=b^3 B=b^4 u=v=l^4 hyp=True N=2500 X*N=25000 2B=20000	FALSE
+split(b-scales)	b=10 x=4 y=l^2 b^2|xy=True	FALSE
+dyadic_three(q=b)	b=10 x=8 y=l^3 z=1 b^3|xyz=True	FALSE
+drop_shift(b-scales)	b=10 M=b^2 R=b u=32 a=l^2 hyp=True	FALSE
+no_smallAC(b-scales)	b=10 W=b^2 T=b A=b a=l^2 m=4 hyp=True	FALSE
+Retained.no_small(R=b)	b=10 m=2^15 d=l^15 G=b^15 q=j=1 hyp=True	FALSE
+divisor_of_scale(b-scales)	b=10 2|b	FALSE
+clear_dyadic	b=14 a=3 q=2^4=16<=H=b^a r=1 frac=1/2	FALSE
+spaced_sub(enlarged spectrum)	b=14 u=1/3 v=5/6 u-v=-1/2 d*b^1=-7	FALSE
+active_count	b=14 K=b^2 X=b B=b^3 u=v=l^3 hyp=True N=1372 X*N=19208 2B=5488	FALSE
+pp_active_count(package form)	b=14 a=1 k=3 X=b K=b^3 B=b^4 u=v=l^4 hyp=True N=9604 X*N=134456 2B=76832	FALSE
+split(b-scales)	b=14 x=4 y=l^2 b^2|xy=True	FALSE
+dyadic_three(q=b)	b=14 x=8 y=l^3 z=1 b^3|xyz=True	FALSE
+drop_shift(b-scales)	b=14 M=b^2 R=b u=32 a=l^2 hyp=True	FALSE
+no_smallAC(b-scales)	b=14 W=b^2 T=b A=b a=l^2 m=4 hyp=True	FALSE
+Retained.no_small(R=b)	b=14 m=2^15 d=l^15 G=b^15 q=j=1 hyp=True	FALSE
+divisor_of_scale(b-scales)	b=14 2|b	FALSE
+clear_dyadic	b=26 a=3 q=2^4=16<=H=b^a r=1 frac=1/2	FALSE
+spaced_sub(enlarged spectrum)	b=26 u=1/3 v=5/6 u-v=-1/2 d*b^1=-13	FALSE
+active_count	b=26 K=b^2 X=b B=b^3 u=v=l^3 hyp=True N=8788 X*N=228488 2B=35152	FALSE
+pp_active_count(package form)	b=26 a=1 k=3 X=b K=b^3 B=b^4 u=v=l^4 hyp=True N=114244 X*N=2970344 2B=913952	FALSE
+split(b-scales)	b=26 x=4 y=l^2 b^2|xy=True	FALSE
+dyadic_three(q=b)	b=26 x=8 y=l^3 z=1 b^3|xyz=True	FALSE
+drop_shift(b-scales)	b=26 M=b^2 R=b u=32 a=l^2 hyp=True	FALSE
+no_smallAC(b-scales)	b=26 W=b^2 T=b A=b a=l^2 m=4 hyp=True	FALSE
+Retained.no_small(R=b)	b=26 m=2^15 d=l^15 G=b^15 q=j=1 hyp=True	FALSE
+divisor_of_scale(b-scales)	b=26 2|b	FALSE
+clear_dyadic	b=202 a=3 q=2^4=16<=H=b^a r=1 frac=1/2	FALSE
+spaced_sub(enlarged spectrum)	b=202 u=1/3 v=5/6 u-v=-1/2 d*b^1=-101	FALSE
+split(b-scales)	b=202 x=4 y=l^2 b^2|xy=True	FALSE
+dyadic_three(q=b)	b=202 x=8 y=l^3 z=1 b^3|xyz=True	FALSE
+drop_shift(b-scales)	b=202 M=b^2 R=b u=32 a=l^2 hyp=True	FALSE
+no_smallAC(b-scales)	b=202 W=b^2 T=b A=b a=l^2 m=4 hyp=True	FALSE
+Retained.no_small(R=b)	b=202 m=2^15 d=l^15 G=b^15 q=j=1 hyp=True	FALSE
+divisor_of_scale(b-scales)	b=202 2|b	FALSE
+clear_dyadic	b=2018 a=3 q=2^4=16<=H=b^a r=1 frac=1/2	FALSE
+spaced_sub(enlarged spectrum)	b=2018 u=1/3 v=5/6 u-v=-1/2 d*b^1=-1009	FALSE
+split(b-scales)	b=2018 x=4 y=l^2 b^2|xy=True	FALSE
+dyadic_three(q=b)	b=2018 x=8 y=l^3 z=1 b^3|xyz=True	FALSE
+drop_shift(b-scales)	b=2018 M=b^2 R=b u=32 a=l^2 hyp=True	FALSE
+no_smallAC(b-scales)	b=2018 W=b^2 T=b A=b a=l^2 m=4 hyp=True	FALSE
+Retained.no_small(R=b)	b=2018 m=2^15 d=l^15 G=b^15 q=j=1 hyp=True	FALSE
+divisor_of_scale(b-scales)	b=2018 2|b	FALSE
+separateAG(R=b)	b=2062 r=2^10 j=1 C=l^730 Q=R^730 d=(chosen mod 2^720) hyp=True Q|C*X=True	FALSE
+separateAG(R=b)	b=16382 r=2^10 j=1 C=l^730 Q=R^730 d=(chosen mod 2^720) hyp=True Q|C*X=True	FALSE
+separateAG(R=b)	b=1048574 r=2^10 j=1 C=l^730 Q=R^730 d=(chosen mod 2^720) hyp=True Q|C*X=True	FALSE
+p2_roots(t<=6)	max N*2^(t/2)/2^t = 2.000000	holds

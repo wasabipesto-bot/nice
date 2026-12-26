@@ -1,0 +1,65 @@
+== constants of the guide (exact)
+OK  1/2+4/9 < 1  17/18
+OK  3*4400 > 2*81^2  (13200, 13122)
+OK  2187*450000 < 1000^3  984150000
+OK  2*2187 = 6*729 (A d^3 step)  4374
+OK  729*1100^3 < 100^6 (reduce, m<=9n)  970299000000
+OK  1100^3 < 2*1000^3 (m>1100)  1331000000
+OK  10*1100 <= 11*(1100-1)? (10k<=11(k-1) iff k>=11)  
+OK  440000+10000 = 450000 (t m^2)  
+OK  11*48400? : 10*m*n^2 >= 100000q > 11*4400q=48400q  48400
+OK  n>=109 -> p=floor((n-1)/54)>=2  
+OK  p>=2 -> 54p+54 <= 81p  
+OK  (1000^3*2)^(1/3) > 1100 i.e. m^3>2e9  1259
+== scales: t and p on all admissible (m,n) for sample (b,B)
+cases 24414 violations 0
+== vacuity: smallest b for each s (search b <= 10^6), and smallest s at b = 2, 210
+s=0: smallest b nonvacuous: any 33621, m<=100H None, n>=11H None, uncovered 33621
+s=1: smallest b nonvacuous: any 64, m<=100H 1001, n>=11H 1331, uncovered 64
+s=2: smallest b nonvacuous: any 14, m<=100H 16, n>=11H 18, uncovered 14
+s=3: smallest b nonvacuous: any 7, m<=100H 7, n>=11H 7, uncovered 8
+s=4: smallest b nonvacuous: any 5, m<=100H 5, n>=11H 5, uncovered 6
+s=5: smallest b nonvacuous: any 4, m<=100H 4, n>=11H 4, uncovered 5
+s=6: smallest b nonvacuous: any 3, m<=100H 3, n>=11H 3, uncovered 4
+s=7: smallest b nonvacuous: any 3, m<=100H 3, n>=11H 3, uncovered 4
+s=8: smallest b nonvacuous: any 3, m<=100H 3, n>=11H 3, uncovered 3
+s=9: smallest b nonvacuous: any 3, m<=100H 3, n>=11H 3, uncovered 3
+s=10: smallest b nonvacuous: any 3, m<=100H 3, n>=11H 3, uncovered 3
+s=11: smallest b nonvacuous: any 2, m<=100H 2, n>=11H 2, uncovered 3
+s=12: smallest b nonvacuous: any 2, m<=100H 2, n>=11H 2, uncovered 3
+b=2: smallest s nonvacuous: any 11, m<=100H 11, n>=11H 11, uncovered 14
+b=3: smallest s nonvacuous: any 6, m<=100H 6, n>=11H 6, uncovered 8
+b=7: smallest s nonvacuous: any 3, m<=100H 3, n>=11H 3, uncovered 4
+b=14: smallest s nonvacuous: any 2, m<=100H 3, n>=11H 3, uncovered 2
+b=63: smallest s nonvacuous: any 2, m<=100H 2, n>=11H 2, uncovered 2
+b=64: smallest s nonvacuous: any 1, m<=100H 2, n>=11H 2, uncovered 1
+b=210: smallest s nonvacuous: any 1, m<=100H 2, n>=11H 2, uncovered 1
+b=1000: smallest s nonvacuous: any 1, m<=100H 2, n>=11H 2, uncovered 1
+b=1001: smallest s nonvacuous: any 1, m<=100H 1, n>=11H 2, uncovered 1
+b=1331: smallest s nonvacuous: any 1, m<=100H 1, n>=11H 1, uncovered 1
+== strip b>=210, 1<=s<=7: smallest b with the covered part non-vacuous
+s=1: covered part non-vacuous from b=1001 (at b=210: (True, False, False, True))
+s=2: covered part non-vacuous from b=210 (at b=210: (True, True, True, True))
+s=3: covered part non-vacuous from b=210 (at b=210: (True, True, True, True))
+s=4: covered part non-vacuous from b=210 (at b=210: (True, True, True, True))
+s=5: covered part non-vacuous from b=210 (at b=210: (True, True, True, True))
+s=6: covered part non-vacuous from b=210 (at b=210: (True, True, True, True))
+s=7: covered part non-vacuous from b=210 (at b=210: (True, True, True, True))
+== parity of L = floor((b+3)/5), b in 2..200
+L odd exactly for b mod 10 in [2, 3, 4, 5, 6] ; check: True
+== strip lemma on exact windows (all x<u in [0,bB), all y<B with equal windows)
+b=2 s=1: equal-window triples 4, failures 0; mutant q/4 failures 1
+b=2 s=2: equal-window triples 26, failures 0; mutant q/4 failures 10
+b=2 s=3: equal-window triples 132, failures 0; mutant q/4 failures 42
+b=2 s=4: equal-window triples 660, failures 0; mutant q/4 failures 214
+b=3 s=1: equal-window triples 27, failures 0; mutant q/4 failures 18
+b=3 s=2: equal-window triples 392, failures 0; mutant q/4 failures 136
+b=3 s=3: equal-window triples 4317, failures 0; mutant q/4 failures 1716
+b=5 s=1: equal-window triples 274, failures 0; mutant q/4 failures 126
+b=5 s=2: equal-window triples 8538, failures 0; mutant q/4 failures 3940
+b=7 s=1: equal-window triples 1441, failures 0; mutant q/4 failures 572
+b=10 s=1: equal-window triples 4814, failures 0; mutant q/4 failures 2431
+b=12 s=1: equal-window triples 10682, failures 0; mutant q/4 failures 5178
+b=20 s=1: equal-window triples 80318, failures 0; mutant q/4 failures 41442
+b=4 s=2: equal-window triples 2512, failures 0; mutant q/4 failures 906
+DONE

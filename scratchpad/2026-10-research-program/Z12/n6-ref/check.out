@@ -1,0 +1,74 @@
+N62 34 4 1 32 hyp True k0 small True k1 small True k1/b^(a+m) mod 1 = 1/2 chain True
+N62 34 4 2 34 hyp True k0 small True k1 small True k1/b^(a+m) mod 1 = 1/2 chain True
+N62 38 5 1 64 hyp True k0 small True k1 small True k1/b^(a+m) mod 1 = 1/2 chain True
+N62 62 6 3 128 hyp True k0 small True k1 small True k1/b^(a+m) mod 1 = 1/2 chain True
+N62-pkg H^40<=b^l True l<=a True 2l<=m True 2^(a+1)<=H True k0 small True k1 small True k1/b^(a+m) mod 1 1/2
+N62-s=l 34 4 3 32 1 N*2delta*b^l = 4.7892146885214497e-05 < 1/2: True 2N/pi > H^2: False
+N62-s=l 38 5 4 64 2 N*2delta*b^l = 1.6154442936247703e-06 < 1/2: True 2N/pi > H^2: False
+N62-s=l 15251194969974 12 24 8192 12 N*2delta*b^l = 1.0346023538709106e-154 < 1/2: True 2N/pi > H^2: True
+N61 exhaustive b<=30, a<=3, H<=min(b^a,60): cases 3638 disagreements 0
+N60 digit-sum class: b in [3,400), mismatches 0
+N63 10 1 m 0 b*f 60 <= b^k*C 60 True C<=2sc True
+N63 10 1 m 1 b*f 60 <= b^k*C 110 True C<=2sc True
+N63 10 1 m 3 b*f 80 <= b^k*C 210 True C<=2sc True
+N63 10 1 m 4 b*f 80 <= b^k*C 260 True C<=2sc True
+N63 10 2 m 0 b*f 780 <= b^k*C 1600 True C<=2sc True
+N63 10 2 m 1 b*f 850 <= b^k*C 2500 True C<=2sc True
+N63 10 2 m 3 b*f 970 <= b^k*C 4300 True C<=2sc True
+N63 10 2 m 4 b*f 980 <= b^k*C 5200 True C<=2sc True
+N63 10 3 m 0 b*f 9200 <= b^k*C 34000 True C<=2sc True
+N63 10 3 m 1 b*f 9580 <= b^k*C 47000 True C<=2sc True
+N63 10 3 m 3 b*f 9970 <= b^k*C 73000 True C<=2sc True
+N63 10 3 m 4 b*f 9980 <= b^k*C 86000 True C<=2sc True
+N63 14 1 m 0 b*f 84 <= b^k*C 84 True C<=2sc True
+N63 14 1 m 1 b*f 84 <= b^k*C 154 True C<=2sc True
+N63 14 1 m 3 b*f 140 <= b^k*C 294 True C<=2sc True
+N63 14 1 m 5 b*f 126 <= b^k*C 434 True C<=2sc True
+N63 14 2 m 0 b*f 1750 <= b^k*C 3136 True C<=2sc True
+N63 14 2 m 1 b*f 1904 <= b^k*C 4900 True C<=2sc True
+N63 14 2 m 3 b*f 2520 <= b^k*C 8428 True C<=2sc True
+N63 14 2 m 5 b*f 2576 <= b^k*C 11956 True C<=2sc True
+N63 14 3 m 0 b*f 32046 <= b^k*C 93296 True C<=2sc True
+N63 14 3 m 1 b*f 34034 <= b^k*C 128968 True C<=2sc True
+N63 14 3 m 3 b*f 37660 <= b^k*C 200312 True C<=2sc True
+N63 14 3 m 5 b*f 38108 <= b^k*C 271656 True C<=2sc True
+N63 22 1 m 0 b*f 132 <= b^k*C 132 True C<=2sc True
+N63 22 1 m 1 b*f 132 <= b^k*C 242 True C<=2sc True
+N63 22 1 m 3 b*f 242 <= b^k*C 462 True C<=2sc True
+N63 22 1 m 8 b*f 330 <= b^k*C 1012 True C<=2sc True
+N63 22 2 m 0 b*f 4840 <= b^k*C 7744 True C<=2sc True
+N63 22 2 m 1 b*f 5346 <= b^k*C 12100 True C<=2sc True
+N63 22 2 m 3 b*f 7678 <= b^k*C 20812 True C<=2sc True
+N63 22 2 m 8 b*f 9856 <= b^k*C 42592 True C<=2sc True
+N63 22 3 m 0 b*f 153626 <= b^k*C 362032 True C<=2sc True
+N63 22 3 m 1 b*f 168982 <= b^k*C 500456 True C<=2sc True
+N63 22 3 m 3 b*f 206140 <= b^k*C 777304 True C<=2sc True
+N63 22 3 m 8 b*f 231242 <= b^k*C 1469424 True C<=2sc True
+N63 26 1 m 0 b*f 156 <= b^k*C 156 True C<=2sc True
+N63 26 1 m 1 b*f 156 <= b^k*C 286 True C<=2sc True
+N63 26 1 m 3 b*f 260 <= b^k*C 546 True C<=2sc True
+N63 26 1 m 9 b*f 468 <= b^k*C 1326 True C<=2sc True
+N63 26 2 m 0 b*f 6318 <= b^k*C 10816 True C<=2sc True
+N63 26 2 m 1 b*f 7254 <= b^k*C 16900 True C<=2sc True
+N63 26 2 m 3 b*f 10764 <= b^k*C 29068 True C<=2sc True
+N63 26 2 m 9 b*f 15756 <= b^k*C 65572 True C<=2sc True
+N63 26 3 m 0 b*f 256256 <= b^k*C 597584 True C<=2sc True
+N63 26 3 m 1 b*f 289926 <= b^k*C 826072 True C<=2sc True
+N63 26 3 m 3 b*f 366860 <= b^k*C 1283048 True C<=2sc True
+N63 26 3 m 9 b*f 445666 <= b^k*C 2653976 True C<=2sc True
+N65 (193u)^2 <= 16^u for 12<=u<400: True  u=11: True
+C1 10 True C4 True C5 True C6 True C7 True C8 True
+C1 14 True C4 True C5 True C6 True C7 True C8 True
+C1 26 True C4 True C5 True C6 True C7 True C8 True
+C1 202 True C4 True C5 True C6 True C7 True C8 True
+C1 2018 True C4 True C5 True C6 True C7 True C8 True
+C3 written 10 hyp True N 500 X*N 5000 2B 2000 2a+1<=k (a=1,k=2): False
+C3 written 14 hyp True N 1372 X*N 19208 2B 5488 2a+1<=k (a=1,k=2): False
+C3 written 26 hyp True N 8788 X*N 228488 2B 35152 2a+1<=k (a=1,k=2): False
+C3 repaired 10 a,k,e 1 3 4 hyp True N 2500 X*N 25000 2B 20000 violates: True
+C3 repaired 14 a,k,e 1 3 4 hyp True N 9604 X*N 134456 2B 76832 violates: True
+C9 1031 hyp True Q | C*X: True
+C9 8191 hyp True Q | C*X: True
+C9 524287 hyp True Q | C*X: True
+C10 38 fits True BaseAG without dy True ratioAG holds: False
+C10 74 fits True BaseAG without dy True ratioAG holds: False

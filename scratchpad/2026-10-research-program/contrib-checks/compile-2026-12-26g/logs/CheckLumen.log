@@ -1,0 +1,116 @@
+start 2026-12-26T21:25:20Z module CheckLumen
+free: total 15 avail 14
+19699138f473e66f5131ab6f31eb22be9a5a9c0b2d9f38ceb9be290911879b43  mine/CheckLumen.lean
+structure Lumen.Windows.Edge (q B : ℤ) : Type
+number of parameters: 2
+fields:
+  Lumen.Windows.Edge.h : ℤ
+  Lumen.Windows.Edge.a : ℤ
+  Lumen.Windows.Edge.r : ℤ
+  Lumen.Windows.Edge.pos : 0 < self.h
+  Lumen.Windows.Edge.small : 9 * self.h ≤ B
+  Lumen.Windows.Edge.lo : -2 * q ≤ q * B * self.r - self.h * self.a
+  Lumen.Windows.Edge.hi : q * B * self.r - self.h * self.a ≤ 2 * q
+constructor:
+  Lumen.Windows.Edge.mk {q B : ℤ} (h a r : ℤ) (pos : 0 < h) (small : 9 * h ≤ B) (lo : -2 * q ≤ q * B * r - h * a)
+    (hi : q * B * r - h * a ≤ 2 * q) : Lumen.Windows.Edge q B
+def Lumen.Windows.Edge.Same : {q B : ℤ} → Lumen.Windows.Edge q B → Lumen.Windows.Edge q B → Prop :=
+fun {q B} e f => e.h * f.r = f.h * e.r
+structure Lumen.Windows.Point (q B A L C : ℤ) : Type
+number of parameters: 5
+fields:
+  Lumen.Windows.Point.x : ℤ
+  Lumen.Windows.Point.z : ℤ
+  Lumen.Windows.Point.lo : -q ≤ A * self.x ^ 2 + L * self.x + C - q * B * self.z
+  Lumen.Windows.Point.hi : A * self.x ^ 2 + L * self.x + C - q * B * self.z ≤ q
+constructor:
+  Lumen.Windows.Point.mk {q B A L C : ℤ} (x z : ℤ) (lo : -q ≤ A * x ^ 2 + L * x + C - q * B * z)
+    (hi : A * x ^ 2 + L * x + C - q * B * z ≤ q) : Lumen.Windows.Point q B A L C
+def Lumen.Windows.Point.edge : {q B A L C : ℤ} →
+  (x y : Lumen.Windows.Point q B A L C) → x.x < y.x → 9 * (y.x - x.x) ≤ B → Lumen.Windows.Edge q B :=
+fun {q B A L C} x y h s =>
+  { h := y.x - x.x, a := A * (x.x + y.x) + L, r := y.z - x.z, pos := ⋯, small := s, lo := ⋯, hi := ⋯ }
+def Lumen.Windows.rank : Finset ℕ → ℕ → ℕ :=
+fun S i => if h : i < S.card then (S.orderEmbOfFin ⋯) ⟨i, h⟩ else 0
+def Lumen.Windows.window : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b B x y => (x * B + y) ^ 3 / (b * B ^ 2) % B
+def Lumen.Windows.Covered : ℕ → ℕ → ℕ → Prop :=
+fun R m n => m ^ 6 ≤ 100 ^ 6 * R ∨ 11 ^ 6 * R ≤ n ^ 6 ∨ m ≤ 9 * n
+def Lumen.Windows.block : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b s x y => List.map (fun i => (x * b ^ s + y) ^ 3 / b ^ (2 * s + 1 + i) % b) (List.range s)
+Lumen.Windows.windows : ∀ (b B : ℕ),
+  2 ≤ b →
+    b ≤ B →
+      ∀ (X Y : Finset ℕ),
+        (∀ x ∈ X, x < b * B) →
+          (∀ y ∈ Y, y < B) →
+            X.card ^ 6 ≤ 10000 ^ 3 * b * B ^ 3 →
+              (∀ x ∈ X, ∀ u ∈ X, ∀ y ∈ Y, Lumen.Windows.window b B x y = Lumen.Windows.window b B u y) →
+                (X.card * Y.card) ^ 3 ≤ 1000 ^ 3 * b * B ^ 3
+Lumen.Windows.rectangle : ∀ (b s : ℕ),
+  2 ≤ b →
+    ∀ (X Y : Finset ℕ),
+      (∀ x ∈ X, b ^ s ≤ x ∧ x < b * b ^ s) →
+        (∀ y ∈ Y, y < b ^ s) →
+          X.card ^ 6 ≤ 10000 ^ 3 * b * (b ^ s) ^ 3 →
+            (∀ x ∈ X, ∀ u ∈ X, ∀ y ∈ Y, Lumen.Windows.window b (b ^ s) x y = Lumen.Windows.window b (b ^ s) u y) →
+              (X.card * Y.card) ^ 3 ≤ 1000 ^ 3 * b * (b ^ s) ^ 3
+Lumen.Windows.extended : ∀ (b s : ℕ),
+  2 ≤ b →
+    ∀ (X Y : Finset ℕ),
+      (∀ x ∈ X, b ^ s ≤ x ∧ x < b * b ^ s) →
+        (∀ y ∈ Y, y < b ^ s) →
+          Lumen.Windows.Covered (b * (b ^ s) ^ 3) X.card Y.card →
+            (∀ x ∈ X, ∀ u ∈ X, ∀ y ∈ Y, Lumen.Windows.window b (b ^ s) x y = Lumen.Windows.window b (b ^ s) u y) →
+              (X.card * Y.card) ^ 3 ≤ 1000 ^ 3 * b * (b ^ s) ^ 3
+Lumen.Windows.lists : ∀ (b s : ℕ),
+  2 ≤ b →
+    ∀ (X Y : List ℕ),
+      X.Nodup →
+        Y.Nodup →
+          (∀ x ∈ X, b ^ s ≤ x ∧ x < b * b ^ s) →
+            (∀ y ∈ Y, y < b ^ s) →
+              Lumen.Windows.Covered (b * (b ^ s) ^ 3) X.length Y.length →
+                (∀ x ∈ X, ∀ u ∈ X, ∀ y ∈ Y, Lumen.Windows.block b s x y = Lumen.Windows.block b s u y) →
+                  (X.length * Y.length) ^ 3 ≤ 1000 ^ 3 * b * (b ^ s) ^ 3
+Lumen.Windows.oddLength : ∀ (b : ℕ),
+  2 ≤ b →
+    ∀ (X Y : List ℕ),
+      have L : ℕ := (b + 3) / 5;
+      have s : ℕ := L / 2;
+      L = 2 * s + 1 →
+        (X.Nodup ∧ Y.Nodup ∧ (∀ x ∈ X, b ^ (L - s - 1) ≤ x ∧ x < b ^ (L - s)) ∧ ∀ y ∈ Y, y < b ^ s) →
+          Lumen.Windows.Covered (b * (b ^ s) ^ 3) X.length Y.length →
+            (∀ x ∈ X,
+                ∀ u ∈ X,
+                  ∀ y ∈ Y,
+                    List.map (fun i => (x * b ^ s + y) ^ 3 / b ^ (L + i) % b) (List.range s) =
+                      List.map (fun i => (u * b ^ s + y) ^ 3 / b ^ (L + i) % b) (List.range s)) →
+              (X.length * Y.length) ^ 3 ≤ 1000 ^ 3 * b * (b ^ s) ^ 3
+'Lumen.Windows.Edge.flip' does not depend on any axioms
+'Lumen.Windows.Edge.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.Edge.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.Edge.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.Edge.betweenEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.Edge.productBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.Point.shortEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.Point.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.rankMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.rankGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.smallSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.pointExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.countY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.equalWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Windows.oddLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.5 s, peak RSS 1.75 GiB (1831368 KiB), exit 0
+rc 0 end 2026-12-26T21:25:21Z
