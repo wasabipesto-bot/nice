@@ -1,0 +1,12 @@
+commit 924fbbb9b8a674368eb2e846c0761597a9a85ac3 tree 6364644af77632dc31c368b8348b05590589314c ("after leg E1"), = HEAD = main
+history: 11 commits, linear; root 81b9b1c ("port at 4b7358e (base of nice1-fam)") has tree 8c27e8edaacf1130f2b9fe9db382b3bde7634f20 = the tree of 4b7358e accepted by the second audit
+legs (oldest first): b664036 A1, e08a233 A2, 11762f6 B3b, 1895a9f B4, 124e5a8 B2, f7e5b5d B1, fd2fd96 C1, 5d6ebdc C2, 0d436d6 C3, 924fbbb E1
+git status --porcelain lines: 0; git remote -v lines: 0; remote.* config lines: 0
+archive.tar sha256 ebef2178a795d3c6d10ea66d6d6f1a7a9bcdf772411805d2ecbe2e760301b18e
+src files: 513, all .lean: 513 (498 of 4b7358e + 15 new: 7 contributed, 8 Fam/*; 0 removed)
+src-sha256.txt (eventeo-logs/) sha256 8cff1ae380cfacd413c58e4026e9a791f86324a5a3d0b1eb5a7b7fec20cc63a9
+order.txt = the builders' order file (sha256 9e26d3558c316abf8e60713ea226a0729cb3efcd4e46b6a352eccd4803079269): 513 distinct modules, same set as src, 0 import-order violations (checked by our script against every project import); our order.py on the same src: exit 0, 513 modules (order-mine.txt)
+LEAN_PATH = the second audit's leanpath.txt (nine Mathlib package directories, toolchain lib/lean; entries naming nice1-audit, nice1-port or nice1-fam: 0) and our build/ only
+h-diff.raw (4b7358e sources of the second audit -> 924fbbb) sha256 79ba2d379ee04ba7331f0b2e4b58def6acdc774180cab4c52edfa5a1c08663df bytes 373497
+g-diff.raw (outside audited sources -> 924fbbb) sha256 21b59cc875f515dc30bb509d69047a9528414f3022e73470178bab362fc1e04f bytes 648049
+build: driver build-fam.sh pid 1972 (launcher 1971) start 2026-12-27T19:10:33Z due 2026-12-27T20:25:33Z

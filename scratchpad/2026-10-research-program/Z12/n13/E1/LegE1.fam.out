@@ -1,0 +1,90 @@
+@Fam.sites_of_comp : ∀ {Φ : BaseFamily},
+  (∀ b ∈ Φ, ∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 10) →
+    (∃ B₁, ∀ b ∈ Φ, B₁ ≤ b → ∃ q ∈ b.primeFactors, q ≠ 2) → Sites Φ
+def Niceness.Fam.FWide : BaseFamily :=
+{
+  carrier :=
+    {b |
+      b % 4 ≠ 3 ∧
+        b % 5 ≠ 1 ∧ 8 ≤ b ∧ (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 10) ∧ ∃ q ∈ b.primeFactors, q ≠ 2},
+  mod_four := Fam.FWide._proof_1, mod_five := Fam.FWide._proof_2, eight_le := Fam.FWide._proof_3 }
+@Fam.mem_FWide : ∀ {b : ℕ},
+  b ∈ Fam.FWide ↔
+    b % 4 ≠ 3 ∧
+      b % 5 ≠ 1 ∧ 8 ≤ b ∧ (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 10) ∧ ∃ q ∈ b.primeFactors, q ≠ 2
+Fam.sites_FWide : Sites Fam.FWide
+Fam.every_large_base_FWide : ∃ B, ∀ b ∈ Fam.FWide, B ≤ b → ∃ n, Nice b n
+Fam.many_nice_FWide : ∃ B, ∀ b ∈ Fam.FWide, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+def Niceness.Fam.F3 : BaseFamily :=
+{ carrier := {b | ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p < q ∧ q < p ^ 9 ∧ b = p * q ∧ b % 4 = 1 ∧ b % 5 ≠ 1},
+  mod_four := Fam.F3._proof_4, mod_five := Fam.F3._proof_5, eight_le := Fam.F3._proof_6 }
+@Fam.mem_F3 : ∀ {b : ℕ},
+  b ∈ Fam.F3 ↔ ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ p < q ∧ q < p ^ 9 ∧ b = p * q ∧ b % 4 = 1 ∧ b % 5 ≠ 1
+Fam.sites_F3 : Sites Fam.F3
+Fam.every_large_base_F3 : ∃ B, ∀ b ∈ Fam.F3, B ≤ b → ∃ n, Nice b n
+Fam.many_nice_F3 : ∃ B, ∀ b ∈ Fam.F3, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+def Niceness.Fam.F16 : BaseFamily :=
+{
+  carrier :=
+    {b | b % 4 ≠ 3 ∧ b % 5 ≠ 1 ∧ 2 ≤ b.primeFactors.card ∧ ∀ p ∈ b.primeFactors, b < (p ^ b.factorization p) ^ 10},
+  mod_four := Fam.F16._proof_2, mod_five := Fam.F16._proof_3, eight_le := Fam.F16._proof_4 }
+@Fam.mem_F16 : ∀ {b : ℕ},
+  b ∈ Fam.F16 ↔ b % 4 ≠ 3 ∧ b % 5 ≠ 1 ∧ 2 ≤ b.primeFactors.card ∧ ∀ p ∈ b.primeFactors, b < (p ^ b.factorization p) ^ 10
+Fam.sites_F16 : Sites Fam.F16
+Fam.every_large_base_F16 : ∃ B, ∀ b ∈ Fam.F16, B ≤ b → ∃ n, Nice b n
+Fam.many_nice_F16 : ∃ B, ∀ b ∈ Fam.F16, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+Fam.every_large_base_comp : ∃ B,
+  ∀ (b : ℕ), B ≤ b → b % 4 ≠ 3 → b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 10) → ∃ n, Nice b n
+Fam.many_nice_comp : ∃ B,
+  ∀ (b : ℕ),
+    B ≤ b →
+      b % 4 ≠ 3 →
+        b % 5 ≠ 1 →
+          (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 10) → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+Fam.every_large_base_two_primes : ∃ B,
+  ∀ (p q : ℕ),
+    Nat.Prime p → Nat.Prime q → p < q → q ≤ p ^ 9 → B ≤ p * q → p * q % 4 ≠ 3 → p * q % 5 ≠ 1 → ∃ n, Nice (p * q) n
+Fam.many_nice_two_primes : ∃ B,
+  ∀ (p q : ℕ),
+    Nat.Prime p →
+      Nat.Prime q →
+        p < q →
+          q ≤ p ^ 9 →
+            B ≤ p * q → p * q % 4 ≠ 3 → p * q % 5 ≠ 1 → 11 * mainTerm (p * q) ≤ 25 * ↑(niceList (p * q)).length
+@Fam.pq_comp : ∀ {p q : ℕ},
+  Nat.Prime p →
+    Nat.Prime q →
+      p ≠ q → p * q ≤ p ^ 10 → p * q ≤ q ^ 10 → ∀ t ∈ (p * q).primeFactors, p * q ≤ (t ^ (p * q).factorization t) ^ 10
+@Fam.pq_le_left : ∀ {p q : ℕ}, q ≤ p ^ 9 → p * q ≤ p ^ 10
+@Fam.pq_le_right : ∀ {p q : ℕ}, 0 < q → p ≤ q → p * q ≤ q ^ 10
+@Fam.two_primeFactors : ∀ {b : ℕ}, 2 ≤ b.primeFactors.card → ∃ p ∈ b.primeFactors, ∃ q ∈ b.primeFactors, p < q
+@Fam.six_le_of_two_primeFactors : ∀ {b : ℕ}, 2 ≤ b.primeFactors.card → 6 ≤ b
+@Fam.mem_primePow_of_two : ∀ {b : ℕ},
+  8 ≤ b → b % 4 ≠ 3 → b % 5 ≠ 1 → (¬∃ q ∈ b.primeFactors, q ≠ 2) → b ∈ primePowFamily
+Sites : BaseFamily → Prop
+primePow_sites : Sites primePowBase
+@every_large_base_of_sites : ∀ {Φ : BaseFamily}, Sites Φ → ∃ B, ∀ b ∈ Φ, B ≤ b → ∃ n, Nice b n
+@many_nice_of_sites : ∀ {Φ : BaseFamily}, Sites Φ → ∃ B, ∀ b ∈ Φ, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+every_large_base_primePow : ∃ B, ∀ b ∈ primePowFamily, B ≤ b → ∃ n, Nice b n
+many_nice_primePow : ∃ B, ∀ b ∈ primePowFamily, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+'Niceness.Fam.sites_of_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.sites_FWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.every_large_base_FWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.many_nice_FWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.sites_F3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.every_large_base_F3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.many_nice_F3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.sites_F16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.every_large_base_F16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.many_nice_F16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.every_large_base_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.many_nice_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.every_large_base_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.many_nice_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.pq_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.mem_primePow_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.primePow_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.every_large_base_of_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice_of_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.every_large_base_primePow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice_primePow' depends on axioms: [propext, Classical.choice, Quot.sound]

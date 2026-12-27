@@ -267,8 +267,8 @@ names the item (for example `claim: P16`).
 
 First, what would turn the candidates on paper for bases with large prime-power components (Z12.15 to Z12.18) into theorems:
 a machine check of the generalised existence proof with the family in place (in work here for the families with large
-components, items 3(b) and 3(d)); the transfer by weighted drift at components of constant size (Z12.18) is written only and
-not part of that check.
+components, items 3(b) and 3(d)); the transfer by weighted drift at components of constant size (Z12.18) is written only; its machine
+check is a further stage of the same work, in design here.
 
 
 1. **Conjecture 4, the only one of the twelve still open: a statement about actual lists** (2(g), 4). On the proving side:
