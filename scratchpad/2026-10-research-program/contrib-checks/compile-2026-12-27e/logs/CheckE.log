@@ -1,0 +1,65 @@
+start 2026-12-27T17:14:55Z module CheckE (warningAsError)
+free: total 15 avail 14
+ccc7057131c5114e2adb55fde80be9bad92222da850e0f88130918cc5567929b  mine/CheckE.lean
+@unique : ∀ {p u v a b k : ℕ},
+  Nat.Prime p →
+    3 < p →
+      1 ≤ k →
+        ¬(p ∣ u ∧ p ∣ v) →
+          ¬p ∣ a → ¬p ∣ b → p ^ k ∣ a * (2 * u + 3 * v * a) → p ^ k ∣ b * (2 * u + 3 * v * b) → a ≡ b [MOD p ^ k]
+@subgroup : ∀ {p R m l : ℕ}, l ≤ m → (p * R) ^ (m - l) * R ^ l = p ^ (m - l) * R ^ m
+@continuation : ∀ {p R r n w x y : ℕ},
+  0 < R →
+    R.Coprime p → r ≤ n → (w + (p * R) ^ r * x ≡ w + (p * R) ^ r * y [MOD R ^ (n + 1)] ↔ x ≡ y [MOD R ^ (n - r + 1)])
+@offset : ∀ {p R n w x y : ℕ},
+  0 < R → R.Coprime p → (w + (p * R) ^ n * x ≡ w + (p * R) ^ n * y [MOD R ^ (n + 1)] ↔ x ≡ y [MOD R])
+@lines : ∀ {p R r m x z c s t S T : ℕ},
+  0 < p →
+    0 < R →
+      p.Coprime R →
+        m ≤ r →
+          R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)] →
+            R ^ (r + m) ∣ s →
+              R ^ (r + m) ∣ t →
+                R ^ (r + m) ∣ S →
+                  R ^ (r + m) ∣ T →
+                    s ≡ x ^ 2 [MOD p ^ (r + m)] →
+                      t ≡ x ^ 3 [MOD p ^ (r + m)] →
+                        S ≡ (x + p ^ r * z) ^ 2 [MOD p ^ (r + m)] →
+                          T ≡ (x + p ^ r * z) ^ 3 [MOD p ^ (r + m)] →
+                            S / (p * R) ^ r ≡ s / (p * R) ^ r + R ^ m * (c * (2 * x * z)) [MOD (p * R) ^ m] ∧
+                              T / (p * R) ^ r ≡ t / (p * R) ^ r + R ^ m * (c * (3 * x ^ 2 * z)) [MOD (p * R) ^ m]
+@charge : ∀ {ι : Type u_1} (s : Finset ι) (u : ι → ℝ) (x L q : ℝ),
+  0 ≤ q →
+    ↑s.card ≤ Real.exp L →
+      Real.exp x ≤ ∑ i ∈ s, Real.exp (u i) →
+        q * x * ∑ i ∈ s, Real.exp (u i) ≤
+          q * (L + 1) * ∑ i ∈ s, Real.exp (u i) + (∑ i ∈ s, Real.exp ((1 + q) * u i) - ∑ i ∈ s, Real.exp (u i))
+@paired : ∀ {x y : ℝ}, 0 ≤ x → x ≤ y → Real.exp x + Real.exp (-x) ≤ Real.exp y + Real.exp (-y)
+def Lumen.Offset.bank : (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun B h i => ∑ k ∈ Finset.range i, B k - ∑ k ∈ Finset.range (i + 1 - h), B k
+bank_pos : ∀ (B : ℕ → ℝ) {h : ℕ}, 1 ≤ h → (∀ (k : ℕ), 0 ≤ B k) → ∀ (i : ℕ), 0 ≤ bank B h i
+bank_step : ∀ (B : ℕ → ℝ) {h i : ℕ}, h ≤ i + 1 → bank B h (i + 1) = bank B h i + B i - B (i + 1 - h)
+delayed : ∀ (A B : ℕ → ℝ) {h d N : ℕ},
+  1 ≤ h →
+    h ≤ d →
+      (∀ (k : ℕ), 0 ≤ B k) →
+        ∀ {c M : ℝ},
+          0 ≤ c →
+            0 ≤ M →
+              (∀ i ≤ d, A i + bank B h i + 1 ≤ M) →
+                (∀ (i : ℕ), d ≤ i → i < N → A (i + 1) ≤ A i - B i + B (i + 1 - h) + c * (A (i + 1 - h) + 1)) →
+                  A N ≤ M * Real.exp (↑N * c)
+'Lumen.Offset.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Offset.subgroup' depends on axioms: [propext]
+'Lumen.Offset.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Offset.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Offset.lines' depends on axioms: [propext, Quot.sound]
+'Lumen.Offset.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Offset.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Offset.bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Offset.bank_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Offset.bank_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Offset.delayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.7 s, peak RSS 2.07 GiB (2167104 KiB), exit 0
+rc 0 end 2026-12-27T17:14:57Z

@@ -337,6 +337,7 @@ EXCLUDE_PREFIXES = (
                     "F12B/scratch-12b-snapshot/", "F12B/BRIEF-LEG.md",
                     "F12C/scratch-12c-snapshot/", "F12C/BRIEF-LEG.md", "F12C/ASSESSMENT.md",
                     # referee work in progress (remove each line when both reports of that pull request are in and read):
+                    "contrib-checks/pr204/", "contrib-checks/compile-2026-12-27e/",
                     # an empty output file of a run that hit its timeout
                     "contrib-checks/pr202/A/out.txt",
                     "contrib-checks/BRIEF-RECOMP.md",
