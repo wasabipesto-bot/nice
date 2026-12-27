@@ -1,0 +1,14 @@
+b=210 s=2 start q=44100 r=0 fam=all M=0 y0=0 |X|=209 candidates=44100
+ table self-check mismatches=0
+ table: +3 constant columns: n=3 m=209 ratio=0.0024
+ table: add y=7350: n=4 m=105 ratio=0.0016
+ table: +2 constant columns: n=6 m=105 ratio=0.0024
+ table: add y=1: n=7 m=35 ratio=0.0009
+ table: +0 constant columns: n=7 m=35 ratio=0.0009
+ table: add y=2: n=8 m=9 ratio=0.0003
+ table: +0 constant columns: n=8 m=9 ratio=0.0003
+ table: add y=3: n=9 m=4 ratio=0.0001
+ table: +0 constant columns: n=9 m=4 ratio=0.0001
+ table: add y=4: n=10 m=2 ratio=0.0001
+ table: +1 constant columns: n=11 m=2 ratio=0.0001
+RESULT b=210 q=44100 r=0 fam=all M=0 y0=0 best ratio over n>=2, n*m/(t*B)=0.0024 at n=6 m=105

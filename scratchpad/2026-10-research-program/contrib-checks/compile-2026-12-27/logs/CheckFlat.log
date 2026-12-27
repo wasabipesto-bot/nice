@@ -1,0 +1,61 @@
+start 2026-12-27T01:36:59Z module CheckFlat (warningAsError)
+free: total 15 avail 14
+f8b39b1497529b9af3d905980714119fe2ea1f93bbe8f5f8d05d6486d3e6f083  mine/CheckFlat.lean
+Lumen.Flat.shift : ∀ (b S j x y : ℤ),
+  have B := b * S;
+  ((x + j * B) * B + y) ^ 3 - (x * B + y) ^ 3 =
+    B ^ 2 * (3 * j * y * (2 * x * B + y)) +
+      b * B ^ 3 * (3 * j * x ^ 2 * S + 3 * j ^ 2 * S * (x * B + y) + j ^ 3 * b ^ 2 * S ^ 3)
+@Lumen.Flat.uniqueStep : ∀ {B b z c j k : ℤ},
+  0 < b → b ^ 2 ≤ B → z ≠ 0 → |z| < b → 0 < j → j < b → 0 < k → k < b → B ∣ c * j - z → B ∣ c * k - z → j = k
+@Lumen.Flat.divisor : ∀ {B b z j y r k g : ℤ},
+  3 * j * y * (2 * r * B + y) = z + k * b * B → g ∣ 6 * j * y → g ∣ b → g ∣ 2 * z
+@Lumen.Flat.grid : ∀ {n K b M B U : ℝ},
+  0 < B →
+    0 < U →
+      0 < K → B ≤ K * U → M * U ≤ b * B → n * (B * M * U) ≤ (B + 2 * K * U) * (M * U + B) → n * M ≤ M + (2 * b + 3) * K
+@Lumen.Flat.localTriple : ∀ {a c h D Z M G Q : ℝ},
+  0 < a →
+    0 < c →
+      0 < D →
+        0 < M →
+          0 < G →
+            0 < Q → a + c ≤ 21 / 10 * h → 2500000 * D ≤ Z → G ≤ 3 * M → h ^ 2 * Z * M = Q → a * c * (2 * D) * G < Q
+@Lumen.Flat.powers : ∀ {b u w v T C : ℝ},
+  210 ≤ b →
+    0 < u →
+      0 < w →
+        0 < T →
+          0 < C →
+            w ^ 8 = u →
+              w ^ 24 = b →
+                v ^ 26 ≤ u →
+                  T ≤ 130 * w →
+                    T ≤ 550 * v →
+                      C = 1 ∨ 1250000 * C ≤ T ^ 2 → 80 * C ^ 9 * T ^ 4 ≤ 130 ^ 4 * b ∧ C ^ 9 * T ^ 8 ≤ 130 ^ 8 * u
+@Lumen.Flat.secondCost : ∀ {x y b u C T : ℝ},
+  210 ≤ b →
+    0 < u →
+      80 * C ^ 9 * T ^ 4 ≤ 130 ^ 4 * b →
+        C ^ 9 * T ^ 8 ≤ 130 ^ 8 * u →
+          x ^ 6 * b ^ 3 ≤ (23 / 5) ^ 6 * 16 * C ^ 9 * T ^ 4 →
+            y ^ 6 * u * 2500 ^ 2 ≤ (23 / 5) ^ 6 * 4 * C ^ 9 * T ^ 8 → x + y ≤ 298
+@Lumen.Flat.assemble : ∀ {a x y μ M C J f n : ℝ},
+  0 < M →
+    a ^ 3 ≤ (23 / 10) ^ 3 * (21 / 10) * 2500000 →
+      x + y ≤ 298 →
+        μ ≤ 17 →
+          μ ≤ 2 * M →
+            C * μ ≤ 2 * M →
+              J * μ * M ≤ μ * M + C * μ →
+                f ≤ 100 → n * μ * M ≤ (a + x + y + f + 6 * J * μ) * M + 18 * (C + 1) * μ → n * μ ≤ 984
+'Lumen.Flat.shift' depends on axioms: [propext]
+'Lumen.Flat.uniqueStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.localTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.secondCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.5 s, peak RSS 1.74 GiB (1829704 KiB), exit 0
+rc 0 end 2026-12-27T01:37:01Z

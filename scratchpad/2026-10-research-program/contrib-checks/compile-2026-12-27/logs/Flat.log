@@ -1,0 +1,13 @@
+start 2026-12-27T01:36:43Z module Flat (warningAsError)
+free: total 15 avail 14
+56d5cfc54b30d1b60b99a05cdb23af19ed1b961d6f15e2521869ff6c2e2b9662  src/Flat.lean
+'Lumen.Flat.shift' depends on axioms: [propext]
+'Lumen.Flat.uniqueStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.localTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.secondCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Flat.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 10.6 s, peak RSS 1.78 GiB (1871408 KiB), exit 0
+rc 0 end 2026-12-27T01:36:53Z

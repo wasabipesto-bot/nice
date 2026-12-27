@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 01:34 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 02:20 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,13 +27,11 @@ Updated 2026-12-27 01:34 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing. Under check: pull request 188 (Lumen; delivered on issue 187): the size bound
-  with constant 1000 for b ≥ 210, s ≥ 2 and at least two columns, a written proof (item 2(i) of the high-value list in section 2;
-  not yet refereed, so nothing of it is recorded). In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: nothing. Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.13. Pull requests
-  46 to 186 are checked and recorded; every
-  claim up to issue 185 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  46 to 188 are checked and recorded; every
+  claim up to issue 187 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -221,6 +219,11 @@ Updated 2026-12-27 01:34 UTC. To work on an item of section 2 or 3, first open a
   `contrib-checks/pr186/`): |X|·|Y| ≤ 1000·b^(1/3)·B for every b and s when |X| ≤ 100H or |Y| ≥ 11H (H = b^(1/6)·√B), no
   condition on |Y|; not covered: |X| > 100H with |Y| < 11H, where at |Y| = 1 the bound is false (`contrib/lumen/lean-windows/`;
   `EXPERIMENTS.md` C4.28).
+- **The size bound with constant 1000 from three digits on, and at two digits up to a threshold** (contributed by Lumen, pull
+  request 188, checked twice here: `contrib-checks/pr188/`): for |Y| ≥ 2, |X|·|Y| ≤ 1000·b^(1/3)·B at b ≥ 210 for 3 ≤ s ≤ 7, and
+  for s = 2 when b ≤ (1000/121)^40 ≈ 4.88·10^36, at every size; the contributed text claims every s ≥ 2, but one line of its §4
+  fails at s = 2 above the threshold; a written proof with eight auxiliary lemmas in Lean (`contrib/lumen/flat-columns/`;
+  `EXPERIMENTS.md` C4.29).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -239,12 +242,14 @@ names the item (for example `claim: P16`).
    [Corrected 2026-12-26: this line said earlier today that either statement decides the direction; that was wrong for (Q).]
    Results about methods in a model do not count.
 2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length for |Y| ≥ 2 (C4.23,
-   C4.25, C4.26, C4.27, contributed; P16 and P17 answered), and in Lean with constant 1000 when |X| ≤ 100H or |Y| ≥ 11H,
-   H = b^(1/6)·√B (C4.28). What is open and worth most on this line, in this order: (i) **a constant of moderate size in the strip
-   b ≥ 210, 1 ≤ s ≤ 7 for |X| > 100H, 2 ≤ |Y| < 11H at the bases where condition (A) of C4.27 fails** (all computable ones;
-   at s = 1 with 210 ≤ b ≤ 1000 all content lies there; under check for 2 ≤ s ≤ 7, pull request 188, so that s = 1 is the unclaimed
-   part): the constant there is explicit but astronomically large
-   (K = 2^(2^96035), C4.27); a moderate constant would change no status, since the size bound does not decide conjecture 4;
+   C4.25, C4.26, C4.27, contributed; P16 and P17 answered): with constant 1000 at every base for s ≥ 3 and at s = 2 for
+   b ≤ (1000/121)^40 ≈ 4.88·10^36 (C4.23, C4.25, C4.29), and at s = 1 for b ≤ 209 (C4.23); in Lean with constant 1000 when
+   |X| ≤ 100H or |Y| ≥ 11H, H = b^(1/6)·√B (C4.28). What is open and worth most on this line, in this order: (i) **a constant of
+   moderate size where it is still astronomically large** (K = 2^(2^96035), C4.27): s = 1 with b ≥ 210, and s = 2 with
+   b > (1000/121)^40, for |X| > 100H, 2 ≤ |Y| < 11H at the bases where condition (A) of C4.27 fails (at s = 1 with
+   210 ≤ b ≤ 1000 all content lies there); at s = 2 one line of C4.29's proof is all that fails (a count of the z < B/M with
+   ‖zθ‖ < K/B that does not lose the factor b would close it); at s = 1 the proof's two uses of B ≥ b² fail; a moderate
+   constant would change no status, since the size bound does not decide conjecture 4;
    (ii) **a Lean proof of the size bound for |X| > 100H, 2 ≤ |Y| < 11H** (the rest is in Lean, C4.28); (iii) on the proving side, **a query statement that C4.24 leaves open** (restricted to the
    join's own classes, to alive suffixes or to large arrays), since WQ as quantified is closed under that conjecture. None of
    this decides conjecture 4, which stays the one open conjecture of the twelve.
@@ -530,11 +535,11 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   `EX/P16-EXT.md`) would raise its standing beyond the two referees' readings; it would not change the dependence on H1.
   Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.
 - **(P16) The size bound at e = 1 at bases with three or more distinct prime factors: answered** (contributed, C4.25 and C4.26):
-  for |Y| ≥ 2 and s ≥ 8 with constant 1000, free of the number of prime factors (C4.25, b ≥ 210; C4.23 below); for s ≤ 7 with the explicit,
+  for |Y| ≥ 2 and s ≥ 8 with constant 1000, free of the number of prime factors (C4.25, b ≥ 210; C4.23 below); for s ≤ 7 with constant 1000 at 3 ≤ s ≤ 7 and at s = 2 up to b ≈ 4.88·10^36 (C4.29), and otherwise with the explicit,
   astronomically large constant K = 2^(2^96035) of C4.27 (1000 at bases with its condition (A), and 1000 in Lean when |X| ≤ 100H or |Y| ≥ 11H, C4.28) (conjecture 4, 2(g); definitions: `W3/C4-Q.md` §1, `W3/C4-M8.md`, `W3/C4-M16.md`).
 - **(P17) The size bound at e = 1 for short blocks: answered** (contributed, C4.23 and C4.26): for |Y| ≥ 2, constant 1000 at every b ≤ 209
-  and every block length (C4.23), so at every pinned base; beyond 209 at s ≤ 7 the explicit K = 2^(2^96035) (C4.27), and 1000 at bases with
-  its condition (A). What stays: a constant of moderate size in the strip for |X| > 100H, 2 ≤ |Y| < 11H at the bases where (A)
+  and every block length (C4.23), so at every pinned base; beyond 209, 1000 at 3 ≤ s ≤ 7 and at s = 2 up to b ≈ 4.88·10^36 (C4.29); at s = 1, and at s = 2 above that, the explicit
+  K = 2^(2^96035) (C4.27), and 1000 at bases with its condition (A). What stays: a constant of moderate size there for |X| > 100H, 2 ≤ |Y| < 11H at the bases where (A)
   fails (high-value item 2; the other sizes have 1000 in Lean, C4.28).
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
@@ -601,15 +606,15 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     such rectangle; written, refereed once, the chain audited once). At e = 1, (M), the statement (MF) (an absolute C with |X||Y| ≤ C·b^(s+1/3) for every (W*) rectangle with
     |X|, |Y| ≥ 2, whatever the fibres of x ↦ x³ mod b) and with it (F0) hold at every base and every block length (C4.23,
     C4.25, C4.26, contributed; written, each checked twice or three times; not in Lean): C = 1000 at 2 ≤ b ≤ 209 and at
-    b ≥ 210 with s ≥ 8, hence at every pinned parameter; in the strip b ≥ 210, 1 ≤ s ≤ 7 the constant is explicit but
-    astronomically large (K = 2^(2^96035), C4.27), 1000 holds there at every base with condition (A) of C4.27, and
+    b ≥ 210 with s ≥ 3, or s = 2 and b ≤ 4.88·10^36 (C4.29 for 2 ≤ s ≤ 7), hence at every pinned parameter; at b ≥ 210 with s = 1,
+    and with s = 2 above that bound, the constant is explicit but astronomically large (K = 2^(2^96035), C4.27), 1000 holds there at every base with condition (A) of C4.27, and
     in Lean at every base when |X| ≤ 100H or |Y| ≥ 11H, H = b^(1/6)·√B (C4.28; no condition on |Y| there; at |Y| = 1 with
     |X| > 100H the bound fails). The earlier partial results are superseded as size bounds and stay as tools: inside one fibre at
     prime bases and for fibres of units at prime-power bases with s ≥ 2 (C4.9 to C4.11, Theorem CL′); two columns have at
     most 30·b^s prefixes at prime bases with s ≥ 2 (C4.14, C4.15); rectangles with a tight cluster of prefixes (C4.16) or a
     large prefix set (C4.17); above explicit thresholds at prime bases (C4.19) and at bases with at most two distinct prime
     factors (C4.20); every base for s ≥ 8 with a factor in the number of primes (C4.21, contributed). Open on this side: a
-    constant of moderate size in that strip for |X| > 100H, 2 ≤ |Y| < 11H at the bases where (A) fails (all computable ones); the
+    constant of moderate size in that range for |X| > 100H, 2 ≤ |Y| < 11H at the bases where (A) fails (all computable ones); the
     bound in Lean for those sizes; and, no longer needed for the size bound, (NF′): every
     triple of valid prefixes meeting two fibres has at most c·b^(1/3) common columns, c absolute (in doubt: 8 at p = 31,
     exhaustive, and at least 24 at p = 613, so c ≥ 2.83; neither proved nor refuted). None of this is a statement about the

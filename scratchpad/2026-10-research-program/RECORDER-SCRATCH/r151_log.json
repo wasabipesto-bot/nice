@@ -1,0 +1,114 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 225,
+  "old": "",
+  "new": "entry C4.29 above C4.28",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 455,
+  "old": "## C4.27 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28]",
+  "new": "## C4.27 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28] [2026-12-27: constant 1000 for 3 ≤ s ≤ 7 at b ≥ 210 and for s = 2 up to b ≈ 4.88·10^36, C4.29]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 552,
+  "old": "## C4.26 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28]",
+  "new": "## C4.26 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28] [2026-12-27: constant 1000 for 3 ≤ s ≤ 7 at b ≥ 210 and for s = 2 up to b ≈ 4.88·10^36, C4.29]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 274,
+  "old": "(1) The range |X| > 100H with |Y| < 11H is not covered,",
+  "new": "(1) The range |X| > 100H with |Y| < 11H is not covered [2026-12-27: for |Y| ≥ 2 constant 1000 there at b ≥ 210 for 3 ≤ s ≤ 7 and for s = 2 up to b ≈ 4.88·10^36, C4.29],",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 329,
+  "old": "                    # pull request 188: referees and the compile at work\n                    \"contrib-checks/pr188/\", \"contrib-checks/compile-2026-12-27/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Claimed: nothing. Under check: pull request 188 (Lumen; delivered on issue 187): the size bound\n  with constant 1000 for b ≥ 210, s ≥ 2 and at least two columns, a written proof (item 2(i) of the high-value list in section 2;\n  not yet refereed, so nothing of it is recorded). In work here: nothing.",
+  "new": "Claimed: nothing. Under check: nothing. In work here: nothing.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 33,
+  "old": "46 to 186 are checked and recorded; every\n  claim up to issue 185 was delivered",
+  "new": "46 to 188 are checked and recorded; every\n  claim up to issue 187 was delivered",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 221,
+  "old": "  `EXPERIMENTS.md` C4.28).\n",
+  "new": "  `EXPERIMENTS.md` C4.28).\n- **The size bound with constant 1000 from three digits on, and at two digits up to a threshold** (contributed by Lumen, pull\n  request 188, checked twice here: `contrib-checks/pr188/`): for |Y| ≥ 2, |X|·|Y| ≤ 1000·b^(1/3)·B at b ≥ 210 for 3 ≤ s ≤ 7, and\n  for s = 2 when b ≤ (1000/121)^40 ≈ 4.88·10^36, at every size; the contributed text claims every s ≥ 2, but one line of its §4\n  fails at s = 2 above the threshold; a written proof with eight auxiliary lemmas in Lean (`contrib/lumen/flat-columns/`;\n  `EXPERIMENTS.md` C4.29).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 244,
+  "old": "high-value item 2 up to (ii)",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 538,
+  "old": "for s ≤ 7 with the explicit,\n  astronomically large constant K = 2^(2^96035) of C4.27 (",
+  "new": "for s ≤ 7 with constant 1000 at 3 ≤ s ≤ 7 and at s = 2 up to b ≈ 4.88·10^36 (C4.29), and otherwise with the explicit,\n  astronomically large constant K = 2^(2^96035) of C4.27 (",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 541,
+  "old": "beyond 209 at s ≤ 7 the explicit K = 2^(2^96035) (C4.27), and 1000 at bases with\n  its condition (A). What stays: a constant of moderate size in the strip for",
+  "new": "beyond 209, 1000 at 3 ≤ s ≤ 7 and at s = 2 up to b ≈ 4.88·10^36 (C4.29); at s = 1, and at s = 2 above that, the explicit\n  K = 2^(2^96035) (C4.27), and 1000 at bases with its condition (A). What stays: a constant of moderate size there for",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 608,
+  "old": "C = 1000 at 2 ≤ b ≤ 209 and at\n    b ≥ 210 with s ≥ 8, hence at every pinned parameter; in the strip b ≥ 210, 1 ≤ s ≤ 7 the constant is explicit but\n    astronomically large",
+  "new": "C = 1000 at 2 ≤ b ≤ 209 and at\n    b ≥ 210 with s ≥ 3, or s = 2 and b ≤ 4.88·10^36 (C4.29 for 2 ≤ s ≤ 7), hence at every pinned parameter; at b ≥ 210 with s = 1,\n    and with s = 2 above that bound, the constant is explicit but astronomically large",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 617,
+  "old": "constant of moderate size in that strip for",
+  "new": "constant of moderate size in that range for",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "(C4.5–C4.28;",
+  "new": "(C4.5–C4.29;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 143,
+  "old": "The bound is now proved for every rectangle",
+  "new": "The bound is proved for every rectangle",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 145,
+  "old": "and in the strip b ≥ 210,\n  1 ≤ s ≤ 7 an explicit but astronomically large constant (C4.27, contributed);",
+  "new": "and at b ≥ 210 also for 3 ≤ s ≤ 7, and for s = 2\n  up to b ≈ 4.88·10^36 (C4.29, contributed; checked twice; not established at s = 2 above that); at b ≥ 210 with s = 1, and with s = 2\n  above that bound, an explicit but astronomically large constant (C4.27, contributed);",
+  "times": 1
+ }
+]

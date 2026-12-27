@@ -128,7 +128,7 @@ The short forms are paraphrases; the authoritative statements are on the conject
 - **Proved about the pinned statement, the proving side (C4.3; written, refereed once; not a proof of the conjecture):** the join test is four conditions of different kinds, and a per-suffix window query WQ at cost |A|^(1−δ₀) + output would give the pinned bound on every input with M ≥ b²·4^b; explicit families of valid lists have empty output while a pair-by-pair window test pays for every forced-compatible pair.
 - **Proved about the pinned statement, the refuting side (C4.4; written, refereed once; a negative result about our routes):** no reduction from Orthogonal Vectors was found; the window clause is where it fails; a pointwise reduction needs large rectangles on which every pair passes, and replication reaches only a bounded dimension.
 - **Where each side stops:** the window query WQ (C4.3) and the statement (Q) (C4.4): are there c > 0 and infinitely many bases with valid lists of at least 2^(b^c) entries each on which every pair passes?
-- **Separated families (C4.5–C4.28; written, each report refereed once or twice; neither a proof nor a refutation):** they exist for every base
+- **Separated families (C4.5–C4.29; written, each report refereed once or twice; neither a proof nor a refutation):** they exist for every base
   with two coprime factors and reduce the join test to single-entry conditions plus one disjointness of digit sets. (Q) inside one
   family is the single-entry statement (Q_S), open (the model predicts large rectangles only from about b ≈ 3,000 [J]); a yes to
   (Q) contradicts nothing by itself, since the pinned bound pays for the output, and the (Q_S) line is closed as a route (C4.22). The route to
@@ -140,10 +140,11 @@ The short forms are paraphrases; the authoritative statements are on the conject
   bases with s ≥ 2 (C4.9 to C4.11); whole rectangles were open until the contributed results at the end of this paragraph; at prime bases a
   rectangle with two or more columns has at most 30·b^s prefixes (proved, C4.14); the bound for rectangles meeting several
   fibres there does not follow from a small bound on the common columns of three prefixes (they share 8 columns at p = 31 and
-  at least 24 at p = 613), its weaker form (at most c·b^(1/3)) is in doubt (C4.15). The bound is now proved for every rectangle with at least two
+  at least 24 at p = 613), its weaker form (at most c·b^(1/3)) is in doubt (C4.15). The bound is proved for every rectangle with at least two
   columns (|Y| ≥ 2) at every base and every block length (C4.23, C4.25, C4.26, contributed; written, each checked twice or three times;
-  not in Lean): constant 1000 at 2 ≤ b ≤ 209 and at b ≥ 210 with s ≥ 8, so at every pinned parameter, and in the strip b ≥ 210,
-  1 ≤ s ≤ 7 an explicit but astronomically large constant (C4.27, contributed); nothing at b ≥ 210 is tested on data, and it decides nothing
+  not in Lean): constant 1000 at 2 ≤ b ≤ 209 and at b ≥ 210 with s ≥ 8, so at every pinned parameter, and at b ≥ 210 also for 3 ≤ s ≤ 7, and for s = 2
+  up to b ≈ 4.88·10^36 (C4.29, contributed; checked twice; not established at s = 2 above that); at b ≥ 210 with s = 1, and with s = 2
+  above that bound, an explicit but astronomically large constant (C4.27, contributed); nothing at b ≥ 210 is tested on data, and it decides nothing
   about conjecture 4. No
   rectangle beats b^(s+e/3) in the exact ranges; at s ≥ 2 the largest known ones meeting several fibres are an explicit
   proved family, at most 0.46·b^(s+1/3) (C4.13). None of this bears on the truth of conjecture 4, which stays open.

@@ -1,0 +1,46 @@
+b=216 s=2 start q=6 r=0 fam=near0 M=100 y0=0 |X|=1671840 candidates=100
+ +1 constant columns: n=1 m=1671840 ratio=5.9722
+ add y=1: n=2 m=2640 ratio=0.0189
+ table self-check mismatches=0
+ table: +0 constant columns: n=2 m=2640 ratio=0.0189
+ table: add y=15552: n=3 m=2592 ratio=0.0278
+ table: +1 constant columns: n=4 m=2592 ratio=0.0370
+ table: add y=7776: n=5 m=1296 ratio=0.0231
+ table: +2 constant columns: n=7 m=1296 ratio=0.0324
+ table: add y=2: n=8 m=324 ratio=0.0093
+ table: +0 constant columns: n=8 m=324 ratio=0.0093
+ table: add y=3: n=9 m=144 ratio=0.0046
+ table: +0 constant columns: n=9 m=144 ratio=0.0046
+ table: add y=4: n=10 m=81 ratio=0.0029
+ table: +0 constant columns: n=10 m=81 ratio=0.0029
+ table: add y=5: n=11 m=52 ratio=0.0020
+ table: +0 constant columns: n=11 m=52 ratio=0.0020
+ table: add y=6: n=12 m=36 ratio=0.0015
+ table: +0 constant columns: n=12 m=36 ratio=0.0015
+ table: add y=7: n=13 m=27 ratio=0.0013
+ table: +0 constant columns: n=13 m=27 ratio=0.0013
+ table: add y=8: n=14 m=20 ratio=0.0010
+ table: +0 constant columns: n=14 m=20 ratio=0.0010
+ table: add y=9: n=15 m=16 ratio=0.0009
+ table: +0 constant columns: n=15 m=16 ratio=0.0009
+ table: add y=10: n=16 m=13 ratio=0.0007
+ table: +0 constant columns: n=16 m=13 ratio=0.0007
+ table: add y=11: n=17 m=11 ratio=0.0007
+ table: +0 constant columns: n=17 m=11 ratio=0.0007
+ table: add y=12: n=18 m=9 ratio=0.0006
+ table: +0 constant columns: n=18 m=9 ratio=0.0006
+ table: add y=13: n=19 m=8 ratio=0.0005
+ table: +0 constant columns: n=19 m=8 ratio=0.0005
+ table: add y=14: n=20 m=7 ratio=0.0005
+ table: +0 constant columns: n=20 m=7 ratio=0.0005
+ table: add y=15: n=21 m=6 ratio=0.0005
+ table: +0 constant columns: n=21 m=6 ratio=0.0005
+ table: add y=16: n=22 m=5 ratio=0.0004
+ table: +1 constant columns: n=23 m=5 ratio=0.0004
+ table: add y=18: n=24 m=4 ratio=0.0003
+ table: +1 constant columns: n=25 m=4 ratio=0.0004
+ table: add y=20: n=26 m=3 ratio=0.0003
+ table: +3 constant columns: n=29 m=3 ratio=0.0003
+ table: add y=24: n=30 m=2 ratio=0.0002
+ table: +8 constant columns: n=38 m=2 ratio=0.0003
+RESULT b=216 q=6 r=0 fam=near0 M=100 y0=0 best ratio over n>=2, n*m/(t*B)=0.0370 at n=4 m=2592

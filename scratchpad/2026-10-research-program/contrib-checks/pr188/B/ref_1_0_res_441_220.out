@@ -1,0 +1,11 @@
+b=210 s=2 start q=1 r=0 fam=res M=441 y0=220 |X|=9216900 candidates=100
+ add y=32413: n=1 m=334 ratio=0.0013
+ table self-check mismatches=0
+ table: +0 constant columns: n=1 m=334 ratio=0.0013
+ table: add y=0: n=2 m=27 ratio=0.0002
+ table: +11 constant columns: n=13 m=27 ratio=0.0013
+ table: add y=4288: n=14 m=9 ratio=0.0005
+ table: +0 constant columns: n=14 m=9 ratio=0.0005
+ table: add y=12349: n=15 m=3 ratio=0.0002
+ table: +0 constant columns: n=15 m=3 ratio=0.0002
+RESULT b=210 q=1 r=0 fam=res M=441 y0=220 best ratio over n>=2, n*m/(t*B)=0.0013 at n=13 m=27

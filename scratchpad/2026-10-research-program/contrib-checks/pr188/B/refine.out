@@ -1,0 +1,3 @@
+seed=1 trials=20000 mode=0 claim_fail=0 max_excess=-32.714 | mutants: one-interval fail=0 (max -31.714), no-slope-term fail=0 (max -22.725), length R/4 fail=0 (max -32.707) | cells with points outside one interval=11934
+seed=2 trials=20000 mode=1 claim_fail=0 max_excess=-9.237 | mutants: one-interval fail=45 (max 29.219), no-slope-term fail=0 (max -7.244), length R/4 fail=196 (max 68.909) | cells with points outside one interval=13760
+seed=3 trials=400 mode=2 claim_fail=0 max_excess=-11.058 | mutants: one-interval fail=2 (max 24.069), no-slope-term fail=0 (max -8.595), length R/4 fail=6 (max 65.069) | cells with points outside one interval=380

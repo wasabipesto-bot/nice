@@ -1,0 +1,2 @@
+(A) approximation: tests=1806000 failures=0 | mutant c/(D+2) failures=65808 | mutant i<=D-1 failures=110596
+(B) grid: tests=3230608 product-bound failures=0; with U>=B/K: 1381371 tests, 1+(2b+3)K/M failures=0; U<B/K non-integral=0 | mutants: drop the 1 in first factor fail=1368907, 1+(2bK-M)/M fail=0

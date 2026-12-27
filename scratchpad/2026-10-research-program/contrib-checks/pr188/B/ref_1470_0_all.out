@@ -1,0 +1,16 @@
+b=210 s=2 start q=1470 r=0 fam=all M=0 y0=0 |X|=6270 candidates=44100
+ table self-check mismatches=0
+ table: +1 constant columns: n=1 m=6270 ratio=0.0239
+ table: add y=14700: n=2 m=2090 ratio=0.0159
+ table: +1 constant columns: n=3 m=2090 ratio=0.0239
+ table: add y=7350: n=4 m=523 ratio=0.0080
+ table: +2 constant columns: n=6 m=523 ratio=0.0120
+ table: add y=3675: n=7 m=131 ratio=0.0035
+ table: +5 constant columns: n=12 m=131 ratio=0.0060
+ table: add y=525: n=13 m=19 ratio=0.0009
+ table: +71 constant columns: n=84 m=19 ratio=0.0061
+ table: add y=1: n=85 m=3 ratio=0.0010
+ table: +1 constant columns: n=86 m=3 ratio=0.0010
+ table: add y=4999: n=87 m=2 ratio=0.0007
+ table: +1 constant columns: n=88 m=2 ratio=0.0007
+RESULT b=210 q=1470 r=0 fam=all M=0 y0=0 best ratio over n>=2, n*m/(t*B)=0.0239 at n=3 m=2090
