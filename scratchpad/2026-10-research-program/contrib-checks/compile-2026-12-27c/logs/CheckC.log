@@ -1,0 +1,249 @@
+start 2026-12-27T11:51:33Z module CheckC (warningAsError)
+free: total 15 avail 14
+84946f5d0507ce4e1e10ace98206970d1352818176e138afc66ef2534b68edbf  mine/CheckC.lean
+def Lumen.Shifts.det : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun i x y j u v k r s => i * (u * s - r * v) + j * (r * y - x * s) + k * (x * v - u * y)
+def Lumen.Shifts.err : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun T i r z w => 3 * i * z ^ 2 + 6 * T * i * r * z + T ^ 2 * w
+def Lumen.Retention.keep : ℕ → ℕ → Prop :=
+fun R x => ¬R ∣ x ∧ (R ^ 15).gcd x < R ^ 5
+def Lumen.Retention.cover : ℕ → ℕ → Finset ℕ :=
+fun R k =>
+  Finset.image (fun t => R * t) (Finset.range (R ^ (k + 4) + 1)) ∪
+    Finset.image (fun x => x.1 * x.2) ((R ^ 15).divisors ×ˢ Finset.range (R ^ k + 1))
+def Lumen.Retention.startCost : ℕ → ℕ → ℕ :=
+fun k t => 2 * k ^ 2 + k + (2 * k + 3) * t
+def Lumen.Band.scale : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun R W start width => (R ^ 42 * W) ^ 2 / (start * width)
+def Lumen.Windows.window : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b B x y => (x * B + y) ^ 3 / (b * B ^ 2) % B
+@Lumen.Shifts.shift : ∀ {T g x j z : ℕ},
+  0 < T →
+    0 < g →
+      Lumen.Windows.window (g * T) (g * T) x (g * z) = Lumen.Windows.window (g * T) (g * T) (x + g * T * j) (g * z) →
+        ∃ E w, ↑g * |E| ≤ ↑T ∧ E = 3 * ↑j * ↑z ^ 2 + 6 * ↑T * ↑j * ↑x * ↑z + ↑T ^ 2 * w
+Lumen.Shifts.volume : ∀ (T z t i j k r u v a b c d e f : ℤ),
+  T ^ 3 ∣
+    Lumen.Shifts.det i (Lumen.Shifts.err T i r z a) (Lumen.Shifts.err T i r t b) j (Lumen.Shifts.err T j u z c)
+      (Lumen.Shifts.err T j u t d) k (Lumen.Shifts.err T k v z e) (Lumen.Shifts.err T k v t f)
+Lumen.Shifts.minor : ∀ (d q a b r s z u v : ℤ),
+  ∃ w,
+    a * Lumen.Shifts.err (d * q) b s z v - b * Lumen.Shifts.err (d * q) a r z u = d * q * w ∧
+      q ∣ w - 6 * a * b * (s - r) * z
+@Lumen.Shifts.lift : ∀ {T q k h : ℕ},
+  0 < T →
+    q ∣ T →
+      q.Coprime k →
+        ∀ (z r U : ℤ),
+          ↑T ∣ U - 3 * ↑h * z ^ 2 →
+            ↑T ^ 2 ∣ ↑(T / q) * (↑k * U - 3 * ↑k * ↑h * z ^ 2 - 6 * ↑T * ↑k * ↑h * r * z) →
+              ↑T * ↑q ∣ U - 3 * ↑h * (z + ↑T * r) ^ 2
+@Lumen.Shifts.content : ∀ {Q T h : ℕ}, Q ∣ T → Q.Coprime h → (3 * h).gcd (T * Q) = (3 * h).gcd T
+@Lumen.Shifts.angle : ∀ {x y u v s t : ℝ},
+  0 < x →
+    0 < u →
+      x + |y| ≤ 2 →
+        u + |v| ≤ 2 → (x + |y|) * s = y → (u + |v|) * t = v → 0 < x * v - u * y → x * v - u * y ≤ 4 * (t - s)
+Lumen.Shifts.rays : ∀ (M P : ℕ → ℝ) (q n : ℝ),
+  0 < q →
+    0 < n →
+      ∀ (J : ℕ),
+        1 ≤ J →
+          -1 ≤ P 0 →
+            P J ≤ 1 →
+              (∀ i ≤ J, 1 ≤ M i) →
+                (∀ i < J, n * M i * M (i + 1) ≤ 12 * q * (P (i + 1) - P i)) →
+                  n * ∑ i ∈ Finset.range (J + 1), M i ≤ 48 * q
+@Lumen.Shifts.align : ∀ {T g h k U V : ℤ},
+  0 < T →
+    0 < g →
+      T ∣ h * V - k * U →
+        4 * h ^ 2 < T * g ^ 2 → 4 * k ^ 2 < T * g ^ 2 → 4 * g ^ 2 * U ^ 2 < T → 4 * g ^ 2 * V ^ 2 < T → h * V = k * U
+@Lumen.Shifts.total : ∀ {b B g T m n l m0 m1 m2 m3 : ℝ},
+  0 < b →
+    0 < B →
+      1 ≤ g →
+        0 < T →
+          0 < n →
+            n ≤ 10 * B →
+              n ≤ 2 * l →
+                m = m0 + m1 + m2 + m3 →
+                  m0 ≤ b →
+                    m1 * n ≤ 48 * 6 * b * (4 * B) →
+                      m2 ≤ 48 * b → m3 * l ≤ 2 * T * (1800 * B) → b = g * T → 0 ≤ m3 → m * n ≤ 10000 * b * B
+Lumen.Missing.block : ∀ (n a b : ℕ), n % (a * b) = n % a + a * (n / a % b)
+Lumen.Missing.phase : ∀ (x r F H j B C d z t : ℕ),
+  x = r + F * H * j →
+    d * H = C * t →
+      (x * B + d * z) ^ 3 =
+        (r * B + d * z) ^ 3 + B ^ 2 * F * C * (j * t * (3 * (x + r) * z)) +
+            B ^ 3 * F * H * j * (x ^ 2 + x * r + r ^ 2) +
+          3 * F * H * j * B * (d * z) ^ 2
+Lumen.Missing.slope : ∀ (d H z u w : ℤ), z ^ 2 - u ^ 2 = H * w → H * ((d * z) ^ 2 - (d * u) ^ 2) = (d * H) ^ 2 * w
+Lumen.Missing.covariance : ∀ (M c h : ℝ), 4 * (M * (M * c ^ 2 + 2 * c * h + h) - (M * c + h) ^ 2) ≤ M ^ 2
+Lumen.Missing.lift : ∀ (E V W : ℕ),
+  V ≤ W →
+    W ≤ E →
+      have a := E + V - 2 * W;
+      W + a ≤ E ∧ E + V ≤ 2 * (W + a)
+Lumen.Missing.schedule : ∀ (s e k : ℕ),
+  e + 1 ≤ s → k ≤ s → s - min (s - (e + 1)) ((s + k) / 2) = max (e + 1) ((s - k + 1) / 2)
+Lumen.Missing.absorb : ∀ (m n b T : ℝ),
+  0 < n → 0 < b → 0 < T → 4 * m * n ^ 2 ≤ 27 * b ^ 3 * T * n * 18 * b ^ 2 → m * n ≤ 122 * b ^ 5 * T
+Lumen.Missing.correlation : ∀ (I : Finset ℕ) (a c : ℕ → ℝ),
+  ∑ i ∈ I, c i ^ 2 = ∑ i ∈ I, a i ^ 2 → ∑ i ∈ I, a i * c i ≤ ∑ i ∈ I, a i ^ 2
+Lumen.Missing.fibers : ∀ (I J : Finset ℕ) (a c : ℕ → ℕ) (L A T : ℕ),
+  I.card * J.card ≤ A * T → (∀ i ∈ I, ∀ j ∈ J, a i * c j ≤ L) → (∑ i ∈ I, a i) * ∑ j ∈ J, c j ≤ A * T * L
+Lumen.Missing.projection : ∀ (I R Z : Finset ℕ) (c : ℕ → ℕ → ℕ → ℝ) (w : ℕ → ℕ → ℝ) (b : ℝ),
+  0 < b →
+    I ⊆ R →
+      0 < ↑R.card →
+        0 < ↑Z.card →
+          (∀ j ∈ I, ↑Z.card ^ 2 ≤ 27 * b ^ 3 * ∑ z ∈ Z, ∑ u ∈ Z, c j z u) →
+            (∀ j ∈ R, 0 ≤ ∑ z ∈ Z, ∑ u ∈ Z, c j z u) →
+              (∀ z ∈ Z, ∀ u ∈ Z, 4 * ∑ j ∈ R, c j z u ≤ ↑R.card * w z u) →
+                (∀ z ∈ Z, ∑ u ∈ Z, w z u ≤ 18 * b ^ 2) → ↑I.card * ↑Z.card ≤ 122 * b ^ 5 * ↑R.card
+@Lumen.Retention.no_small : ∀ {R G q j m d : ℕ},
+  4 ≤ R →
+    R ^ 15 ∣ G →
+      0 < q →
+        q ≤ R ^ 2 → 0 < j → j ≤ R ^ 2 → Lumen.Retention.keep R m → Lumen.Retention.keep R d → ¬G ∣ q * 3 * j * m * d
+Lumen.Retention.tau : ∀ (R : ℕ), 0 < R → (R ^ 15).divisors.card ≤ R ^ 4
+Lumen.Retention.cover_card : ∀ (R k : ℕ), 0 < R → (Lumen.Retention.cover R k).card ≤ 4 * R ^ (k + 4)
+@Lumen.Retention.mem_cover : ∀ {R x k : ℕ},
+  0 < R → x ≤ R ^ (k + 5) → ¬Lumen.Retention.keep R x → x ∈ Lumen.Retention.cover R k
+@Lumen.Retention.shift_count : ∀ {R : ℕ},
+  0 < R → {d ∈ Finset.range (R ^ 25) | d < R ^ 20 ∨ ¬Lumen.Retention.keep R d}.card ≤ 5 * R ^ 24
+@Lumen.Retention.strip_card : ∀ {c E N : ℕ},
+  0 < c →
+    c ≤ E →
+      E < N →
+        ∀ (S : Finset ℕ) (z : ℕ → ℕ), (∀ a ∈ S, a < N ∧ c * a ≤ z a * N + E ∧ z a * N ≤ c * a + E) → S.card ≤ 6 * E
+@Lumen.Retention.discard_count : ∀ {R : ℕ},
+  4 ≤ R →
+    ∀ (m z : ℕ → ℕ),
+      (∀ a < R ^ 210, 0 < m a ∧ m a ≤ R ^ 100) →
+        (∀ a < R ^ 210, 6 * m a * a ≤ z a * R ^ 210 + R ^ 110 ∧ z a * R ^ 210 ≤ 6 * m a * a + R ^ 110) →
+          {a ∈ Finset.range (R ^ 210) | ¬Lumen.Retention.keep R (m a)}.card ≤ 24 * R ^ 209
+@Lumen.Retention.clear_selection : ∀ {R W a m : ℕ} {z : ℤ},
+  4 ≤ R →
+    0 < W →
+      |6 * ↑m * (↑W * ↑a) / (↑W * ↑R ^ 210) - ↑z| ≤ 1 / ↑R ^ 100 →
+        6 * m * a ≤ z.toNat * R ^ 210 + R ^ 110 ∧ z.toNat * R ^ 210 ≤ 6 * m * a + R ^ 110
+@Lumen.Retention.pooled : ∀ {R W : ℕ},
+  4 ≤ R →
+    0 < W →
+      ∀ (m : ℕ → ℕ) (z : ℕ → ℤ),
+        (∀ a < R ^ 210, 0 < m a ∧ m a ≤ R ^ 100) →
+          (∀ a < R ^ 210, |6 * ↑(m a) * (↑W * ↑a) / (↑W * ↑R ^ 210) - ↑(z a)| ≤ 1 / ↑R ^ 100) →
+            have B := {a ∈ Finset.range (R ^ 210) | ¬Lumen.Retention.keep R (m a)}.card;
+            have D := {d ∈ Finset.range (R ^ 25) | d < R ^ 20 ∨ ¬Lumen.Retention.keep R d}.card;
+            2 * ↑W * ↑B / (↑W * ↑R ^ 210) + 2 * ↑D / ↑R ^ 25 ≤ 58 / ↑R
+@Lumen.Retention.small_rate : ∀ {R y : ℝ},
+  1 / R ≤ y ^ 4 → y ^ 2 ≤ 1 → 4 * (32 / R + 128 * (3 * y ^ 2 + 58 / R)) ≤ (1000 * y) ^ 2
+Lumen.Retention.third : ∀ (a j : ℕ),
+  0 < a → j = (a + 2) / 3 → 0 < j ∧ j ≤ a ∧ a ≤ 3 * j ∧ 3 * (j - 1) < a ∧ 2 * (j - 1) ≤ a - j
+@Lumen.Retention.start : ∀ {q b t : ℕ} (f : ℕ → ℕ),
+  q * f 1 ≤ b * (3 + 7 * t) →
+    (∀ (k : ℕ), 1 ≤ k → q * f (k + 1) ≤ b * (q * f k) + b ^ (k + 1) * (5 * (2 * k + t) + 1)) →
+      ∀ (k : ℕ), 1 ≤ k → q * f k ≤ b ^ k * (3 * Lumen.Retention.startCost k t)
+@Lumen.Retention.kernel : ∀ {u v L : ℕ}, L.gcd (u.gcd v) = 1 → L.gcd (3 * v) ∣ 2 * u → L.gcd (3 * v) ∣ 6
+Lumen.Retention.tv_slack : ∀ (s m : ℕ), 120000 ≤ s → 192 ≤ m → 16 * (9 * (3 + s + m)) ≤ s * m
+Lumen.Retention.transfer_slack : ∀ (s i m : ℕ),
+  120000 ≤ s →
+    192 ≤ m → i / 6 = m → 1000 * (4 * i + 7) ≤ s * m ∧ 40 * (4000 + m) ≤ 1000 * (m - 1) ∧ 32 * (4000 + m) ≤ 1000 * m
+@Lumen.Band.lift : ∀ {R C r t : ℤ}, R ^ 28 ∣ t → R ^ 730 ∣ C * (r - t) → R ^ 730 ∣ C * r ^ 27
+@Lumen.Band.large : ∀ {R C r t : ℤ}, 2 ≤ R → 0 < C → C < R ^ 700 → |r| ≤ R → r ≠ 0 → R ^ 28 ∣ t → ¬R ^ 730 ∣ C * (r - t)
+@Lumen.Band.short : ∀ {R U V r j : ℤ},
+  2 ≤ R → 0 < U → 0 ≤ V → |r| ≤ R → |j| ≤ R → V ≤ U * R ^ 28 → |r * U + j * V| ≤ U * R ^ 30
+@Lumen.Band.separate : ∀ {R U V Q W C r j : ℤ},
+  2 ≤ R →
+    0 < U →
+      0 ≤ V →
+        0 < Q →
+          R ^ 42 * W = U * Q →
+            R ^ 730 ∣ Q →
+              0 < C →
+                C < R ^ 700 →
+                  |r| ≤ R →
+                    |j| ≤ R →
+                      r * U + j * V ≠ 0 →
+                        V ≤ U * R ^ 10 ∨ r ≠ 0 → V ≤ U * R ^ 28 ∨ U * R ^ 28 ∣ V → ¬R ^ 42 * W ∣ C * (r * U + j * V)
+Lumen.Band.scale_power : ∀ (b g w s l : ℕ),
+  2 ≤ b →
+    b ^ s * b ^ l ∣ ((b ^ g) ^ 42 * b ^ w) ^ 2 →
+      Lumen.Band.scale (b ^ g) (b ^ w) (b ^ s) (b ^ l) = b ^ ((g * 42 + w) * 2 - (s + l))
+Lumen.Band.compare_at : ∀ (b g u v k : ℕ), 2 ≤ b → b ^ v ≤ b ^ u * (b ^ g) ^ k ∨ b ^ u * (b ^ g) ^ k ∣ b ^ v
+Lumen.Band.both : ∀ (b g w s l u : ℕ),
+  2 ≤ b →
+    b ^ s * b ^ l ∣ ((b ^ g) ^ 42 * b ^ w) ^ 2 →
+      have V := Lumen.Band.scale (b ^ g) (b ^ w) (b ^ s) (b ^ l);
+      (V ≤ b ^ u * (b ^ g) ^ 10 ∨ b ^ u * (b ^ g) ^ 10 ∣ V) ∧ (V ≤ b ^ u * (b ^ g) ^ 28 ∨ b ^ u * (b ^ g) ^ 28 ∣ V)
+Lumen.Band.band_separate : ∀ (b g w s l u R U V W : ℕ) (Q C r j : ℤ),
+  2 ≤ b →
+    1 ≤ g →
+      R = b ^ g →
+        U = b ^ u →
+          W = b ^ w →
+            V = Lumen.Band.scale R W (b ^ s) (b ^ l) →
+              b ^ s * b ^ l ∣ (R ^ 42 * W) ^ 2 →
+                0 < Q →
+                  ↑R ^ 42 * ↑W = ↑U * Q →
+                    ↑R ^ 730 ∣ Q →
+                      0 < C →
+                        C < ↑R ^ 700 →
+                          |r| ≤ ↑R →
+                            |j| ≤ ↑R →
+                              r * ↑U + j * ↑V ≠ 0 → V ≤ U * R ^ 10 ∨ r ≠ 0 → ¬↑R ^ 42 * ↑W ∣ C * (r * ↑U + j * ↑V)
+Lumen.Band.log_bound : ∀ (s : ℕ), 120000 ≤ s → s ≤ 2 ^ (s / 4)
+Lumen.Band.tv_slack : ∀ (s m : ℕ), 120000 ≤ s → 192 ≤ m → 16 * (40 * (3 + s / 4 + m)) ≤ s * m
+Lumen.Band.step_slack : ∀ (s i m : ℕ),
+  120000 ≤ s →
+    192 ≤ m → i / 6 = m → 3000 * (4 * i + 7) ≤ s * m ∧ 160 * (3300 + m) ≤ 3000 * (m - 1) ∧ 32 * (3300 + m) ≤ 3000 * m
+'Lumen.Shifts.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Shifts.volume' depends on axioms: [propext, Quot.sound]
+'Lumen.Shifts.minor' depends on axioms: [propext, Quot.sound]
+'Lumen.Shifts.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Shifts.content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Shifts.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Shifts.rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Shifts.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Shifts.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Missing.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Missing.phase' depends on axioms: [propext]
+'Lumen.Missing.slope' depends on axioms: [propext, Quot.sound]
+'Lumen.Missing.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Missing.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Missing.schedule' depends on axioms: [propext, Quot.sound]
+'Lumen.Missing.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Missing.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Missing.fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Missing.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.no_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.mem_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.shift_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.strip_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.discard_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.clear_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.small_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.kernel' depends on axioms: [propext, Quot.sound]
+'Lumen.Retention.tv_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Retention.transfer_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Band.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Band.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Band.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Band.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Band.scale_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Band.compare_at' depends on axioms: [propext, Quot.sound]
+'Lumen.Band.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Band.band_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Band.log_bound' depends on axioms: [propext, Quot.sound]
+'Lumen.Band.tv_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Band.step_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.7 s, peak RSS 1.81 GiB (1894472 KiB), exit 0
+rc 0 end 2026-12-27T11:51:35Z

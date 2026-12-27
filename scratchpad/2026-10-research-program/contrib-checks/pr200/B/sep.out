@@ -1,0 +1,8 @@
+T1 separate (k=28, cap 700, guard): 234324 tuples meeting every hypothesis, 0 with divisibility (must be 0)
+T2a guard removed (R=6,U=1,W=R^688,Q=V=R^730,C=j=1,r=0): mutant hypotheses hold and divisibility holds: True; real hypotheses hold: False
+T2b cap raised to R^702 (U=1,V=R^28-1,r=j=R,C=R^701, R in 2,3,6,10): mutant fails at all four: True
+T2c comparison at 24 (p=2, q=8388617 prime True): mutant hypotheses hold and divisibility holds: True; real hypotheses (k=28) hold: False; V > R^28: True; R^28 | V: False
+T3 p=5 q=9765629: q prime True, p^10 <= q < 2p^10 True, pq mod 4 = 1, pq mod 5 = 0, p^40 >= pq True; (single-comparison hyp, divisibility, both-comparison hyp, V>R^28, R^28|V) = (True, True, False, True, False)
+T3 family p=13 (13 mod 20), q=137858491853 (q mod 20 = 13, prime True, p^10 <= q < 2p^10 True), pq mod 4 = 1, pq mod 5 = 4: (True, True, False, True, False)
+T3 p=5 q=9765629 at g=2: (True, True, False, True, False)
+T4 band scales: 3080 (b,g,w,s,l,u) cases, failures of either comparison: 0 (must be 0)

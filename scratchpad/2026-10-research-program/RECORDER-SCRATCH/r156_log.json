@@ -1,0 +1,191 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 329,
+  "old": "",
+  "new": "entries C4.34, C4.33 above C4.32",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entries Z12.17, Z12.16 above Z12.15",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 560,
+  "old": "## C4.31 Conjecture 4 at e = 1, s = 1 (|Y| ≥ 2): a partial size bound with constant 10000:",
+  "new": "## C4.31 Conjecture 4 at e = 1, s = 1 (|Y| ≥ 2) [2026-12-27: its open range is closed, constant 10000 at every base, C4.33]: a partial size bound with constant 10000:",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 871,
+  "old": "inside the open range of C4.31]",
+  "new": "inside the open range of C4.31] [2026-12-27: superseded at s = 1 by 10000 at every base, C4.33]",
+  "times": 2
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 556,
+  "old": "least 2^(c·b) at infinitely many b (necessary for any pointwise Orthogonal Vectors refutation, Lemma T′).",
+  "new": "least 2^(c·b) at infinitely many b (necessary for any pointwise Orthogonal Vectors refutation, Lemma T′) [2026-12-27: a bound is on record, C4.34: it says something from b ≈ 445 and allows sides up to about B^(1/2), so it does not exclude sides 2^(c·b)].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 90,
+  "old": "`Z12/N12-CROSS-A.md`, `Z12/N12-CROSS-B.md`] (ours;",
+  "new": "`Z12/N12-CROSS-A.md`, `Z12/N12-CROSS-B.md`] [2026-12-27: extended on paper to two to nine prime-power components above b^(1/10), even bases included, Z12.16, and for b = p·q to q ≤ p³⁹, Z12.17; both conditional, not compiled] (ours;",
+  "times": 1
+ },
+ {
+  "file": "Z12/N12-LARGE-COMPONENTS.md",
+  "line": 126,
+  "old": "- N12.4 and N7.4's `small_rate` use one prime r with r^g ≥ R^(1/2) (the largest prime, q > √b). With three or more\n  components the largest may be below √b.\n",
+  "new": "- N12.4 and N7.4's `small_rate` use one prime r with r^g ≥ R^(1/2) (the largest prime, q > √b). With three or more\n  components the largest may be below √b.\n  [Coordinator's correction, 2026-12-27: N12.4's own proof (§2.3) already works with the complementary product over several primes; only `small_rate` used the large prime (found by the second referee of pull request 198; Z12.16 removes that use on paper).]\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 338,
+  "old": "                    \"contrib-checks/pr194/\", \"contrib-checks/pr196/\", \"contrib-checks/pr198/\", \"contrib-checks/pr200/\", \"contrib-checks/compile-2026-12-27c/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 338,
+  "old": "                    \"contrib-checks/BRIEF-RECOMP.md\",\n",
+  "new": "                    \"contrib-checks/BRIEF-RECOMP.md\",\n                    # it rebuilds the outside package's modified tree from a patch that is not public (same rule as Z12/n12-refA/port.py)\n                    \"contrib-checks/pr200/A/port.py\",\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "1(e) under check",
+  "new": "nothing",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "at bases b = p·q with both primes large a candidate on paper, not compiled, Z12.15. Pull requests\n  46 to 192 are checked and recorded; every\n  claim up to issue 191 was delivered",
+  "new": "at bases all of whose prime-power components are large a candidate on paper, not compiled, Z12.15 to Z12.17. Pull requests\n  46 to 200 are checked and recorded; every\n  claim up to issue 199 was delivered",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 234,
+  "old": "computation and four auxiliary inequalities in Lean (`contrib/lumen/one-digit/`; `EXPERIMENTS.md` C4.31).\n",
+  "new": "computation and four auxiliary inequalities in Lean (`contrib/lumen/one-digit/`; `EXPERIMENTS.md` C4.31; its open range: C4.33).\n- **The size bound at one digit at every base** (contributed by Lumen, pull request 194, checked twice here: `contrib-checks/pr194/`):\n  for |Y| ≥ 2 at s = 1, |X|·|Y| ≤ 10000·b^(4/3) at every base; written, with a finite exact computation recomputed twice and\n  nine local lemmas in Lean, the counting in writing (`contrib/lumen/common-shifts/`; `EXPERIMENTS.md` C4.33).\n- **A bound on rectangles in which every suffix misses a window digit** (contributed by Lumen, pull request 196, checked twice\n  here: `contrib-checks/pr196/`): |X|·|Y| ≤ b^(e+2)·B·τ(B)·(122·b⁵)^(1+⌈log₂ s⌉), so for every all-pass rectangle on valid\n  lists; written, ten local lemmas in Lean; it says something only from b = 437 at pinned lengths and allows sides up to\n  about B^(1/2) (`contrib/lumen/missing-digit/`; `EXPERIMENTS.md` C4.34).\n- **A joint retention rule and a low side from one whole component** (contributed by Lumen, pull request 198, checked twice\n  here: `contrib-checks/pr198/`): local lemmas in Lean and a written low start and transfer; they extend the candidate Z12.15 on\n  paper to two to nine prime-power components above b^(1/10), even bases included; conditional, not compiled, not a theorem\n  of the record (`contrib/lumen/joint-retention/`; `EXPERIMENTS.md` Z12.16).\n- **A separation step for two scales of one base** (contributed by Lumen, pull request 200, checked twice here:\n  `contrib-checks/pr200/`): a local lemma in Lean; it extends the candidate Z12.15 on paper for b = p·q to q ≤ p³⁹;\n  conditional, not compiled, not a theorem of the record (`contrib/lumen/band-ratio/`; `EXPERIMENTS.md` Z12.17).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 252,
+  "old": "### High-value targets (2026-12-26; a judgement, highest first)",
+  "new": "### High-value targets (2026-12-27; a judgement, highest first)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 268,
+  "old": "rectangle with sides at least 2^(c·b) at infinitely many b, or a bound on the largest one (a bound is submitted, pull request 196, under check);",
+  "new": "rectangle with sides at least 2^(c·b) at infinitely many b, or a bound that excludes one: the bound on record (C4.34,\n   contributed) holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned lengths, and\n   allows sides up to about B^(1/2), far above 2^(c·b);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 275,
+  "old": "item 2",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 303,
+  "old": "item 3(d)",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 458,
+  "old": "at b = p·q with both primes large\n  (q < p⁹) every place is replaced on paper, a candidate not compiled, Z12.15;",
+  "new": "at bases all of whose prime-power components\n  are large (b = p·q with q ≤ p³⁹, or two to nine components above b^(1/10)) every place is replaced on paper, a candidate not\n  compiled, Z12.15 to Z12.17;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 584,
+  "old": "for s ≤ 7 with constant 1000 at 2 ≤ s ≤ 7 (C4.29, C4.30), at s = 1 with 10000 for b < 2,162,160 (C4.31), and otherwise with the explicit,\n  astronomically large constant K = 2^(2^96035) of C4.27 (1000 at bases with its condition (A), and 1000 in Lean when |X| ≤ 100H or |Y| ≥ 11H, C4.28)",
+  "new": "for s ≤ 7 with constant 1000 at 2 ≤ s ≤ 7 (C4.29, C4.30) and 10000 at s = 1 (C4.33; 1000 at bases with condition (A) of\n  C4.27, and 1000 in Lean when |X| ≤ 100H or |Y| ≥ 11H, C4.28)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 587,
+  "old": "beyond 209, 1000 at 2 ≤ s ≤ 7 (C4.29, C4.30); at s = 1, 10000 for b < 2,162,160 (C4.31), and beyond that the explicit\n  K = 2^(2^96035) (C4.27), and 1000 at bases with its condition (A). What stays: a constant of moderate size at s = 1 in the open range\n  of C4.31 (high-value item 2).",
+  "new": "beyond 209, 1000 at 2 ≤ s ≤ 7 (C4.29, C4.30) and 10000 at s = 1 (C4.31, C4.33), and 1000 at bases with condition (A) of C4.27.\n  What stays: Lean for the sizes C4.28 does not cover (high-value item 2).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 656,
+  "old": "at b ≥ 210 with s = 1 it is 10000 for\n    b < 2,162,160 (C4.31) and beyond that explicit but astronomically large (K = 2^(2^96035), C4.27), 1000 holds there at every base with condition (A) of C4.27, and",
+  "new": "at b ≥ 210 with s = 1 it is 10000 at\n    every base (C4.31, C4.33), 1000 holds there at every base with condition (A) of C4.27, and",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 663,
+  "old": "Open on this side: a\n    constant of moderate size at s = 1 in the open range of C4.31 (b ≥ 2,162,160 failing (A), 161 ≤ |Y| < 10·b^(1/3)); the\n    bound in Lean for those sizes;",
+  "new": "Open on this side: the\n    bound in Lean for |X| > 100H, 2 ≤ |Y| < 11H;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 153,
+  "old": "- [J] **The one-digit route of C4.31 beyond its range (the contributor's account).** At s = 1 its shift count still costs a factor\n  (1 + H(t_y))^(2/3) when T = b, unbounded along prime powers with growing exponent, so it stops at the open range of C4.31\n  (b ≥ 2,162,160 failing condition (A) of C4.27); confirmed as an account, not as a theorem. `contrib-checks/pr192/CHECK-A.md`, `CHECK-B.md`.",
+  "new": "- [J] **The single-column shift count at s = 1 (C4.31; the contributor's account).** A bound through one column's shift count\n  costs a factor (1 + H(t_y))^(2/3) when T = b, unbounded along prime powers with growing exponent (confirmed as an account,\n  not as a theorem); the range where it stopped was closed by a route that uses no single column's shift count (C4.33).\n  `contrib-checks/pr192/CHECK-A.md`, `CHECK-B.md`, `contrib-checks/pr194/CHECK-A.md`.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 132,
+  "old": "(C4.5–C4.31;",
+  "new": "(C4.5–C4.34;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 146,
+  "old": "at s = 1, 1000 for\n  b ≤ 209 and under condition (A) of C4.27, 10000 for 210 ≤ b < 2,162,160 (C4.31, contributed), and beyond that an explicit but\n  astronomically large constant (C4.27), with a stated open range (C4.31);",
+  "new": "at s = 1, 1000 for\n  b ≤ 209 and 10000 at every base (C4.31, C4.33, contributed; the counting in writing);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "are there c > 0 and infinitely many bases with valid lists of at least 2^(b^c) entries each on which every pair passes?",
+  "new": "are there c > 0 and infinitely many bases with valid lists of at least 2^(b^c) entries each on which every pair passes? A bound on every all-pass rectangle on valid lists is on record (C4.34, contributed): it says something only from b ≈ 445 at pinned lengths and allows sides up to about B^(1/2), so it excludes neither (Q) nor single-mask all-pass rectangles with sides 2^(c·b).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "replaced by statements proved for these b, each read by two referees; read as text, not compiled, not a theorem of the record (Z12.15).",
+  "new": "replaced by statements proved for these b, each read by two referees (Z12.15); extended on paper to q ≤ p³⁹ (Z12.17) and to two to nine prime-power components above b^(1/10), even bases included (Z12.16), both contributed and conditional on wirings not compiled; read as text, not compiled, not a theorem of the record.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 156,
+  "old": "a candidate on paper, each lemma read by two referees, read as text, not compiled, not a result: `Z12/N12-LARGE-COMPONENTS.md`)",
+  "new": "a candidate on paper, each lemma read by two referees, read as text, not compiled, not a result: `Z12/N12-LARGE-COMPONENTS.md`; extended on paper to q ≤ p³⁹ and to two to nine prime-power components above b^(1/10), even bases included, both contributed, conditional, not compiled: `contrib/lumen/band-ratio/NOTES.md`, `contrib/lumen/joint-retention/NOTES.md`)",
+  "times": 1
+ }
+]

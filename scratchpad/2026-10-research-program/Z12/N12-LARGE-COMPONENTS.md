@@ -125,6 +125,7 @@ Targets: for odd b only t = none, as the port already does for odd prime powers 
 **Does anything depend on the number of prime factors?** Yes, in two places, so the general family is not done:
 - N12.4 and N7.4's `small_rate` use one prime r with r^g ≥ R^(1/2) (the largest prime, q > √b). With three or more
   components the largest may be below √b.
+  [Coordinator's correction, 2026-12-27: N12.4's own proof (§2.3) already works with the complementary product over several primes; only `small_rate` used the large prime (found by the second referee of pull request 198; Z12.16 removes that use on paper).]
 - N12.5's slack is per component (component > b^(1/10)), which allows up to 9 components.
 For "all components > b^(1/10)" with at most two components the arguments below go through unchanged [J]. For three
 or more, R17 needs a joint version, not written.

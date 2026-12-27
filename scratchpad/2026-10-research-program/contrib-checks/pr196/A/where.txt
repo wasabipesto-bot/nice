@@ -1,0 +1,22 @@
+pinned, (1) below the trivial b^e B^2: first b = 437, last failing b <= 20000: 444
+pinned, sqrt(1) below the trivial min(m,n) <= B: first b = 437, last failing b: 456
+pinned, prime-power bound 122 b^9 B below trivial (formula only, any b): first b = 102, last failing: 101
+b=2 e=0: least s with (1) nontrivial = 105; least s with the min(m,n) bound nontrivial = 105
+b=2 e=1: least s with (1) nontrivial = 105; least s with the min(m,n) bound nontrivial = 106
+b=3 e=0: least s with (1) nontrivial = 81; least s with the min(m,n) bound nontrivial = 81
+b=3 e=1: least s with (1) nontrivial = 81; least s with the min(m,n) bound nontrivial = 83
+b=10 e=0: least s with (1) nontrivial = 56; least s with the min(m,n) bound nontrivial = 56
+b=10 e=1: least s with (1) nontrivial = 56; least s with the min(m,n) bound nontrivial = 57
+b=30 e=0: least s with (1) nontrivial = 51; least s with the min(m,n) bound nontrivial = 51
+b=30 e=1: least s with (1) nontrivial = 51; least s with the min(m,n) bound nontrivial = 52
+b=100 e=0: least s with (1) nontrivial = 47; least s with the min(m,n) bound nontrivial = 47
+b=100 e=1: least s with (1) nontrivial = 47; least s with the min(m,n) bound nontrivial = 48
+b=210 e=0: least s with (1) nontrivial = 47; least s with the min(m,n) bound nontrivial = 47
+b=210 e=1: least s with (1) nontrivial = 47; least s with the min(m,n) bound nontrivial = 48
+b=1000 e=0: least s with (1) nontrivial = 44; least s with the min(m,n) bound nontrivial = 44
+b=1000 e=1: least s with (1) nontrivial = 44; least s with the min(m,n) bound nontrivial = 45
+pinned b=500: s=50, log_B of b^(e+2) tau A^q = 0.8792  (min(m,n) <= B^0.9396)
+pinned b=1000: s=100, log_B of b^(e+2) tau A^q = 0.4922  (min(m,n) <= B^0.7461)
+pinned b=2000: s=200, log_B of b^(e+2) tau A^q = 0.2720  (min(m,n) <= B^0.6360)
+pinned b=5000: s=500, log_B of b^(e+2) tau A^q = 0.1188  (min(m,n) <= B^0.5594)
+pinned b=20000: s=2000, log_B of b^(e+2) tau A^q = 0.0348  (min(m,n) <= B^0.5174)

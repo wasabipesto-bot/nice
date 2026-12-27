@@ -8,6 +8,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
 - **Director, 05:47 UTC.** Since the last report: pull requests 166 to 192 of the contributor checked and recorded (C4.21, C4.23 to C4.31, EX.18 to EX.21); our own lines: C4.22 (the counting statement (Q_S) closed), Z12.6 to Z12.8 (existence at every large admissible prime-power base, in Lean), Z12.9 to Z12.14 (why the proof stops at b = 2ℓ), Z12.15 (b = p·q with both primes large: a candidate on paper). Today: claim 193 (the one-digit range left by C4.31) acknowledged; outside watch: conjecture 12 resolved on the conjectures market on the user's submission; started the assessment C4WQR (the window query restricted to what Theorem K asks) and a second reading of Z12.15's lemmas. Report: `REPORTS/2026-12-27.md`. The week ends at 14:00 UTC: `WEEKS/2026-12-21.md` and a new plan then.
 - **Recorder, 2026-12-27 06:19 UTC (round 155):** C4.32 recorded; pointers C4.3, C4.24; Z12.15 second readings (bracket and bullet); OPEN (1(e), item 1, 2(iii), 3(d), 2(g)), DEAD-ENDS (C4.24 item, new C4.32 item), README, RESULTS; not pushed.
+- **Recorder, 2026-12-27 12:38 UTC (round 156):** C4.33, C4.34, Z12.16, Z12.17 recorded (pull requests 194 to 200); pointers C4.31, C4.27, C4.26, C4.32, Z12.15; correction line in `Z12/N12-LARGE-COMPONENTS.md` §1; OPEN, README, RESULTS, DEAD-ENDS current; publish.py (exclusions, pr200/A/port.py out); not pushed.
 
 ## 2026-12-27: recorder round 149
 

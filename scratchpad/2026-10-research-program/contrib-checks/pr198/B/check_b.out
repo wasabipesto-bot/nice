@@ -1,0 +1,28 @@
+T1 R=385 old rule fails: True | new K(m): True K(d): False
+T2 exclusion holds at [4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20, 24, 30, 36] fails at []
+T2 mutants (lists of R where the mutant FAILS, must be non-empty except R=3 note): {'thr R^6': [6, 12, 15], 'old rule (no gcd clause)': [6, 10, 12], 'q<=R^3': [6], 'R=3 (below range), thr 5': []}
+T3 Moebius formula = brute at 5 cases
+T3 R=4..60: D/(5R^24) max 0.2006; bad multiplier values/(4R^99) max 0.2502; R*cost(value-count x 6E) max 14.010 <= 58
+T3 note R=6, X=R^8: exact bad 280117 bound 4R^7 = 1119744
+T4 strip: violations 0 max count/(6E) 0.500
+T4 mutant c > E: cases exceeding 6E: 8
+T5 (Q=2 or 3 cases have no regular digit; bounds then trivial) low start, 26 (base, component) cases: all bounds hold: True []
+T5 mutants (Q=p^a ; j=ceil(a/2)) failing cases: [(24, 2, ['sqcube_differ', 'recurrence'], []), (18, 3, ['sqcube_differ', 'recurrence'], []), (36, 3, ['sqcube_differ', 'recurrence'], []), (48, 2, ['sqcube_differ', 'recurrence'], []), (54, 3, ['roots', 'sqcube_differ', 'recurrence'], []), (72, 2, ['sqcube_differ', 'recurrence'], []), (72, 3, ['sqcube_differ'], []), (40, 2, ['sqcube_differ', 'recurrence'], []), (80, 2, ['sqcube_differ', 'recurrence'], []), (96, 2, ['roots', 'sqcube_differ', 'recurrence'], []), (108, 3, ['roots', 'sqcube_differ', 'recurrence'], []), (144, 2, ['sqcube_differ', 'recurrence'], []), (144, 3, ['sqcube_differ'], []), (45, 3, ['sqcube_differ'], []), (63, 3, ['sqcube_differ'], []), (192, 2, ['roots', 'sqcube_differ', 'recurrence'], []), (108, 3, ['roots', 'sqcube_differ', 'recurrence'], []), (162, 3, ['roots', 'sqcube_differ', 'recurrence'], [])]
+T6 kernel: primitive (u,v): max solutions 3 violations 0 | non-primitive cases > 6 (mutant): 281
+T6 survival b=6 m=2: violations 0, max Pr*L/7 = 0.286
+T6 survival b=10 m=2: violations 0, max Pr*L/7 = 0.286
+T6 survival b=12 m=2: violations 0, max Pr*L/7 = 0.286
+T6 survival b=4 m=3: violations 0, max Pr*L/7 = 0.286
+T6 survival b=6 m=3: violations 0, max Pr*L/7 = 0.429
+T7 b=6 m=2 random: E_unif Psi 0.187104, Fourier sum 0.187104, killed-mode residue 0.0e+00
+T7 b=6 m=2 top-parity: E_unif Psi 0.814815, Fourier sum 0.814815, killed-mode residue 0.0e+00
+T7 b=4 m=2 random: E_unif Psi 0.377948, Fourier sum 0.377948, killed-mode residue 0.0e+00
+T7 b=4 m=2 top-parity: E_unif Psi 1.000000, Fourier sum 1.000000, killed-mode residue 0.0e+00
+T8 refresh identity b=6 i=2: True
+T8 refresh identity b=6 i=3: True
+T8 refresh identity b=10 i=2: True
+T8 refresh identity b=10 i=3: True
+T8 refresh identity b=12 i=2: True
+T8 refresh identity b=12 i=3: True
+T8 split identity 4^i E[G phi] = weight at b=6, i=2, all n < 36: True
+done

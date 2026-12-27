@@ -1,0 +1,9 @@
+Sun Dec 27 11:53:03 UTC 2026
+rc=0
+Sun Dec 27 11:53:03 UTC 2026
+q prime: True; p^10 = 9765625; p^10 <= q < 2p^10: True; b = 48828145, b%4 = 1, b%5 = 0, p^40 >= b: True, q > p^9: True
+g=1: eq=True, den=True, C=True, r=True, j=True, nz=True, old_ratio=True, div=True, V_gt_R28=True, R28_ndiv=True, V_power_of_b=False
+g=2: eq=True, den=True, C=True, r=True, j=True, nz=True, old_ratio=True, div=True, V_gt_R28=True, R28_ndiv=True, V_power_of_b=False
+comparison exponents k for which both cases close (den 730, C < R^700): [26, 27, 28]
+scaled analogue D=12, c=2, k=6: 260874 cases, divisible (should be 0): 0
+tv_slack boundary: True; step_slack boundary: True; (s-640)(m-160) - 104320 at s=120000,m=192: 3715200

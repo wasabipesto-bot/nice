@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 11:49 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 12:38 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,15 +27,11 @@ Updated 2026-12-27 11:49 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing. Under check (contributed by Lumen; merged; two referees and a compile
-  each; nothing of them is recorded before the reports are in): pull request 194, a constant 10000 at s = 1 for every base (item
-  2(i)); 196, a bound on all-pass rectangles (item 1, statement (b)); 198, the retained-scale step for up to nine large
-  prime-power components, even bases included (items 3(d1) and 3(d3)); 200, the separation step for two primes up to q ≤ p³⁹
-  (item 3(d2)). In work here: these checks. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: nothing. Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
-  Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases b = p·q with both primes large a candidate on paper, not compiled, Z12.15. Pull requests
-  46 to 192 are checked and recorded; every
-  claim up to issue 191 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases all of whose prime-power components are large a candidate on paper, not compiled, Z12.15 to Z12.17. Pull requests
+  46 to 200 are checked and recorded; every
+  claim up to issue 199 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -235,11 +231,25 @@ Updated 2026-12-27 11:49 UTC. To work on an item of section 2 or 3, first open a
 - **A partial size bound at one digit** (contributed by Lumen, pull request 192, checked twice here: `contrib-checks/pr192/`): for
   |Y| ≥ 2 at s = 1, |X|·|Y| ≤ 10000·b^(4/3) for every b ≥ 210 under any one of several conditions, hence at every
   210 ≤ b < 2,162,160 (with C4.23 at every 2 ≤ b < 2,162,160); a stated open range remains above; written, with a finite exact
-  computation and four auxiliary inequalities in Lean (`contrib/lumen/one-digit/`; `EXPERIMENTS.md` C4.31).
+  computation and four auxiliary inequalities in Lean (`contrib/lumen/one-digit/`; `EXPERIMENTS.md` C4.31; its open range: C4.33).
+- **The size bound at one digit at every base** (contributed by Lumen, pull request 194, checked twice here: `contrib-checks/pr194/`):
+  for |Y| ≥ 2 at s = 1, |X|·|Y| ≤ 10000·b^(4/3) at every base; written, with a finite exact computation recomputed twice and
+  nine local lemmas in Lean, the counting in writing (`contrib/lumen/common-shifts/`; `EXPERIMENTS.md` C4.33).
+- **A bound on rectangles in which every suffix misses a window digit** (contributed by Lumen, pull request 196, checked twice
+  here: `contrib-checks/pr196/`): |X|·|Y| ≤ b^(e+2)·B·τ(B)·(122·b⁵)^(1+⌈log₂ s⌉), so for every all-pass rectangle on valid
+  lists; written, ten local lemmas in Lean; it says something only from b = 437 at pinned lengths and allows sides up to
+  about B^(1/2) (`contrib/lumen/missing-digit/`; `EXPERIMENTS.md` C4.34).
+- **A joint retention rule and a low side from one whole component** (contributed by Lumen, pull request 198, checked twice
+  here: `contrib-checks/pr198/`): local lemmas in Lean and a written low start and transfer; they extend the candidate Z12.15 on
+  paper to two to nine prime-power components above b^(1/10), even bases included; conditional, not compiled, not a theorem
+  of the record (`contrib/lumen/joint-retention/`; `EXPERIMENTS.md` Z12.16).
+- **A separation step for two scales of one base** (contributed by Lumen, pull request 200, checked twice here:
+  `contrib-checks/pr200/`): a local lemma in Lean; it extends the candidate Z12.15 on paper for b = p·q to q ≤ p³⁹;
+  conditional, not compiled, not a theorem of the record (`contrib/lumen/band-ratio/`; `EXPERIMENTS.md` Z12.17).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
-### High-value targets (2026-12-26; a judgement, highest first)
+### High-value targets (2026-12-27; a judgement, highest first)
 
 The targets that would change the record most, each with the item below that carries the definitions and the state. A claim
 names the item (for example `claim: P16`).
@@ -255,25 +265,24 @@ names the item (for example `claim: P16`).
    and SMK_≥, the same when both sides have at least (b·2^b)^(1−2δ) entries: both lie between conjecture 4 and the dense bound,
    and whether SMK_≥ is easier than the dense bound, or follows from it, is open. Open and takeable: (a) whether the dense
    bound gives SMK_≥ on single-mask inputs below about (b·2^b)^(2−η) (padding gives it above); (b) a single-mask all-pass
-   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound on the largest one (a bound is submitted, pull request 196, under check); (c) any lemma toward the bound of
+   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound that excludes one: the bound on record (C4.34,
+   contributed) holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned lengths, and
+   allows sides up to about B^(1/2), far above 2^(c·b); (c) any lemma toward the bound of
    SMK_≥ (no method toward it is in the record). On the refuting side nothing is known without a hardness assumption: the
    pinned bound pays for the output, so (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each, every
    pair passing) contradicts nothing by itself; it is only necessary for a pointwise reduction from Orthogonal Vectors, which
    would need a sampler as well (Proposition E of C4.5). Results about methods in a model do not count.
-2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length for |Y| ≥ 2 (C4.23,
-   C4.25, C4.26, C4.27, contributed; P16 and P17 answered): with constant 1000 at every base for every s ≥ 2 (C4.23, C4.25,
-   C4.29, C4.30); at s = 1 with constant 1000 for b ≤ 209 (C4.23), 10000 for 210 ≤ b < 2,162,160 (C4.31), and 1000 at the bases
-   with condition (A) of C4.27; in Lean with constant 1000 when |X| ≤ 100H or |Y| ≥ 11H, H = b^(1/6)·√B (C4.28), and at s = 2
-   the last step from explicit hypotheses (C4.30). What is open and worth most on this line, in this order: (i) **a constant of
-   moderate size at s = 1 in the one range where it is still astronomically large** (K = 2^(2^96035), C4.27), submitted for every base with constant 10000 (Lumen, pull request 194) and under check: the
-   open range of C4.31, b ≥ 2,162,160 failing condition (A) of C4.27, 161 ≤ |Y| < 10·b^(1/3) (indeed |Y| > 89·b^(1/12)), T > √b,
-   some t_y > √b and every such t_y has 4 + 4H(t_y) > 1000·√(b/T) (so t_y ≥ 2,162,160), 1000·b·√(b/T) < |X| ≤ b·min over t_y > √b of
-   (4 + 4H(t_y)), and |X|·|Y| > 10000·b^(4/3) (notation of C4.31: t_y = b/gcd(b, y), T their lcm, H multiplicative); the
-   contributed route stops at a factor (1 + H(t_y))^(2/3) when T = b, unbounded along prime powers with growing exponent; a
-   moderate constant would change no status, since the size bound does not decide conjecture 4;
-   (ii) **a Lean proof of the size bound for |X| > 100H, 2 ≤ |Y| < 11H** (the rest is in Lean, C4.28; at s = 2 the last step is
-   in Lean from explicit hypotheses, C4.30, the delivery of the hypotheses is not); (iii) on the proving side, the open statements (a) to (c) of item 1. None of
-   this decides conjecture 4, which stays the one open conjecture of the twelve.
+2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length for |Y| ≥ 2 with a
+   moderate constant (P16 and P17 answered): 1000 for every s ≥ 2 (C4.23, C4.25, C4.29, C4.30); at s = 1, 1000 for b ≤ 209
+   (C4.23) and 10000 at every base (C4.33, contributed, written and checked twice, which closed the open range of C4.31; C4.26
+   and C4.27 gave it earlier with an astronomically large constant); in Lean with constant 1000 when |X| ≤ 100H or |Y| ≥ 11H,
+   H = b^(1/6)·√B (C4.28), and at s = 2 the last step from explicit hypotheses (C4.30). What is open and worth most on this line,
+   in this order: (i) **a Lean proof of the size bound for |X| > 100H, 2 ≤ |Y| < 11H** (the rest is in Lean, C4.28; at s = 2 the
+   last step is in Lean from explicit hypotheses, C4.30, the delivery of the hypotheses is not; at s = 1 the counting of C4.33
+   is not in Lean either: its nine Lean lemmas are local); (ii) on the proving side, the open statements (a) to (c) of item 1;
+   (iii) **the missing-digit bound at the bases a computer reaches**: C4.34 says nothing below b = 437 at pinned lengths; a
+   bound of its kind that beats the trivial one at b = 64 or at any base below 437 would be new. None of this decides
+   conjecture 4, which stays the one open conjecture of the twelve.
 3. **A nice number in every large base that is not a prime power, first b = 2ℓ** (P13). Existence is proved in Lean for b = 2^k
    elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8). At b = 2ℓ (ℓ ≢ 3 mod 5) the same proof
    uses "b is a power of one prime" at four places; three have replacements on paper (Z12.9 to Z12.11) and the high-digit side
@@ -292,15 +301,17 @@ names the item (for example `claim: P16`).
    with the consumers of the sparse step among the restated steps (it would also settle the one gap of the census); then the
    paper replacements in Lean; (c) the parts read by nobody (the outside paper's §15 beyond line 1380, `SceneAG.lower/.upper/.cross`,
    `choose_cut`); the per-step form of the transfer stays open and is not needed; (d) bases all of whose prime-power components are
-   large: for b = p·q with p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5, each of the four places is replaced on paper by
-   statements proved for these b, each read by two referees; a candidate on paper, read as text, not
-   compiled, not a theorem of the record (Z12.15; a compile would settle its census and its one known gap). Open on it: (d1)
-   three or more large prime-power components (the retained-scale step, R17 of the report, needs a joint argument over the
-   primes; Lemma N12.5 allows up to nine components); (d2) two primes with q ≥ p^10, down to the clearing threshold p⁴⁰ ≥ b
-   (Lemma N12.5 is where the argument stops); (d3) two prime-power components in general, even bases with a large power of 2
-   included (the low start N12.2 uses b odd and prime to 3). Submitted and under check: a joint retained-scale step with low
-   estimates for prime-power components (pull request 198, toward (d1) and (d3)) and the separation step down to the clearing
-   threshold (pull request 200, toward (d2)); both would extend a candidate on paper and claim no existence theorem.
+   large. A candidate on paper, read as text, not compiled, not a theorem of the record: each of the four places is replaced
+   by statements proved for these b. For b = p·q (p < q primes, pq ≡ 1 mod 4, pq ≢ 1 mod 5) with q < p⁹ every lemma was read
+   by two referees (Z12.15); a separation lemma in Lean extends it on paper to q ≤ p³⁹ (Z12.17, contributed); a joint retention
+   rule in Lean with a low start and a transfer in writing extends it on paper to b ≥ 2^120000, b mod 4 ≠ 3, b mod 5 ≠ 1, with
+   two to nine whole prime-power components each above b^(1/10), even bases included (Z12.16, contributed). All of it is
+   conditional on the census of the remaining steps with its one known gap, and each extension on a wiring of the package's
+   declarations that is described and not compiled; a compile with the family in place would settle the census, the gap and
+   the wirings. Open on it: (d1) **components between b^(1/40) and b^(1/10)**: the margins of the two extensions together are
+   right as arithmetic, the steps of Z12.16 were checked at b^(1/10) only; (d2) **a component below the clearing threshold
+   b^(1/40)**, where the clearing lemma stops: this includes b = 2ℓ (targets (a) to (c) above) and every base with a small
+   prime-power component; (d3) **an effective threshold** for the family (the candidate's is at least 2^120000).
 4. **The middle digits** (P13: H1 and its open parts). (O1), the pure lemma in the full range, is settled in writing (EX.18,
    contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions), then H1. First steps toward (O2): at
    most ηL/2 free positions (EX.19); a fixed fraction f < δ of free cube digits in the band [L + δL, 2L) with an arbitrary joint
@@ -444,8 +455,9 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   H1 nor (Δ-H1_K); H1 and the line below are untouched as statements and are no longer the route to existence at these prime
   powers. *Open:* (i) every admissible base that is not a prime power, first b = 2q
   (on paper existence at b = 2ℓ, ℓ ≢ 3 mod 5, follows from one open statement, the common-character form of the sparse
-  comparison, Z12.13 (the proof's own form is false there; the route through the package's rows is blocked by a worst-case digit statement, Z12.14); every other step is replaced on paper or needs nothing, Z12.9 to Z12.12; at b = p·q with both primes large
-  (q < p⁹) every place is replaced on paper, a candidate not compiled, Z12.15; first targets in
+  comparison, Z12.13 (the proof's own form is false there; the route through the package's rows is blocked by a worst-case digit statement, Z12.14); every other step is replaced on paper or needs nothing, Z12.9 to Z12.12; at bases all of whose prime-power components
+  are large (b = p·q with q ≤ p³⁹, or two to nine components above b^(1/10)) every place is replaced on paper, a candidate not
+  compiled, Z12.15 to Z12.17; first targets in
   high-value item 3; at b = 2q (q prime) the weak
   tail law holds at every depth 1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5,
   contributed; earlier ranges TL.2, TL.3; the exact one-step law of the tree: TL.4), and for every sufficiently large 2q by
@@ -569,12 +581,11 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   `EX/P16-EXT.md`) would raise its standing beyond the two referees' readings; it would not change the dependence on H1.
   Files: `EX/P15-EXTERIOR.md`, `EX/P16-EXT.md` and their referee reports.
 - **(P16) The size bound at e = 1 at bases with three or more distinct prime factors: answered** (contributed, C4.25 and C4.26):
-  for |Y| ≥ 2 and s ≥ 8 with constant 1000, free of the number of prime factors (C4.25, b ≥ 210; C4.23 below); for s ≤ 7 with constant 1000 at 2 ≤ s ≤ 7 (C4.29, C4.30), at s = 1 with 10000 for b < 2,162,160 (C4.31), and otherwise with the explicit,
-  astronomically large constant K = 2^(2^96035) of C4.27 (1000 at bases with its condition (A), and 1000 in Lean when |X| ≤ 100H or |Y| ≥ 11H, C4.28) (conjecture 4, 2(g); definitions: `W3/C4-Q.md` §1, `W3/C4-M8.md`, `W3/C4-M16.md`).
+  for |Y| ≥ 2 and s ≥ 8 with constant 1000, free of the number of prime factors (C4.25, b ≥ 210; C4.23 below); for s ≤ 7 with constant 1000 at 2 ≤ s ≤ 7 (C4.29, C4.30) and 10000 at s = 1 (C4.33; 1000 at bases with condition (A) of
+  C4.27, and 1000 in Lean when |X| ≤ 100H or |Y| ≥ 11H, C4.28) (conjecture 4, 2(g); definitions: `W3/C4-Q.md` §1, `W3/C4-M8.md`, `W3/C4-M16.md`).
 - **(P17) The size bound at e = 1 for short blocks: answered** (contributed, C4.23 and C4.26): for |Y| ≥ 2, constant 1000 at every b ≤ 209
-  and every block length (C4.23), so at every pinned base; beyond 209, 1000 at 2 ≤ s ≤ 7 (C4.29, C4.30); at s = 1, 10000 for b < 2,162,160 (C4.31), and beyond that the explicit
-  K = 2^(2^96035) (C4.27), and 1000 at bases with its condition (A). What stays: a constant of moderate size at s = 1 in the open range
-  of C4.31 (high-value item 2).
+  and every block length (C4.23), so at every pinned base; beyond 209, 1000 at 2 ≤ s ≤ 7 (C4.29, C4.30) and 10000 at s = 1 (C4.31, C4.33), and 1000 at bases with condition (A) of C4.27.
+  What stays: Lean for the sizes C4.28 does not cover (high-value item 2).
 - **(a) Conjecture 12: settled; left are Lean ((u), (x)–(x5)) and a reading by a person ((v)).**
 - **(b) Conjecture 6, constructive form: done in Lean.** The pinned `Niceness.conj6constructive` is proved in Lean,
   unconditionally (`Conj6Full.conj6constructive`, `F6FULL/conj6full/`, audited; C6R.4). What a reader must know: the statement is the pinned one exactly (conjectures repository rev `7eb2feab`, the same at head
@@ -642,16 +653,15 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     such rectangle; written, refereed once, the chain audited once). At e = 1, (M), the statement (MF) (an absolute C with |X||Y| ≤ C·b^(s+1/3) for every (W*) rectangle with
     |X|, |Y| ≥ 2, whatever the fibres of x ↦ x³ mod b) and with it (F0) hold at every base and every block length (C4.23,
     C4.25, C4.26, contributed; written, each checked twice or three times; not in Lean): C = 1000 at 2 ≤ b ≤ 209 and at
-    b ≥ 210 with s ≥ 2 (C4.29, C4.30 for 2 ≤ s ≤ 7), hence at every pinned parameter; at b ≥ 210 with s = 1 it is 10000 for
-    b < 2,162,160 (C4.31) and beyond that explicit but astronomically large (K = 2^(2^96035), C4.27), 1000 holds there at every base with condition (A) of C4.27, and
+    b ≥ 210 with s ≥ 2 (C4.29, C4.30 for 2 ≤ s ≤ 7), hence at every pinned parameter; at b ≥ 210 with s = 1 it is 10000 at
+    every base (C4.31, C4.33), 1000 holds there at every base with condition (A) of C4.27, and
     in Lean at every base when |X| ≤ 100H or |Y| ≥ 11H, H = b^(1/6)·√B (C4.28; no condition on |Y| there; at |Y| = 1 with
     |X| > 100H the bound fails). The earlier partial results are superseded as size bounds and stay as tools: inside one fibre at
     prime bases and for fibres of units at prime-power bases with s ≥ 2 (C4.9 to C4.11, Theorem CL′); two columns have at
     most 30·b^s prefixes at prime bases with s ≥ 2 (C4.14, C4.15); rectangles with a tight cluster of prefixes (C4.16) or a
     large prefix set (C4.17); above explicit thresholds at prime bases (C4.19) and at bases with at most two distinct prime
-    factors (C4.20); every base for s ≥ 8 with a factor in the number of primes (C4.21, contributed). Open on this side: a
-    constant of moderate size at s = 1 in the open range of C4.31 (b ≥ 2,162,160 failing (A), 161 ≤ |Y| < 10·b^(1/3)); the
-    bound in Lean for those sizes; and, no longer needed for the size bound, (NF′): every
+    factors (C4.20); every base for s ≥ 8 with a factor in the number of primes (C4.21, contributed). Open on this side: the
+    bound in Lean for |X| > 100H, 2 ≤ |Y| < 11H; and, no longer needed for the size bound, (NF′): every
     triple of valid prefixes meeting two fibres has at most c·b^(1/3) common columns, c absolute (in doubt: 8 at p = 31,
     exhaustive, and at least 24 at p = 613, so c ≥ 2.83; neither proved nor refuted). None of this is a statement about the
     actual lists. A bound for the common columns of two prefixes at difference d, of the shape (d/b)^(1/3)·B^(1/3) + √(bB/d), is proved at every base

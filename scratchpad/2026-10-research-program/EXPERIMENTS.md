@@ -5,7 +5,89 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
-## Z12.15 Bases b = p·q with both primes large (p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5): each of the four places where the Lean existence proof for prime-power bases uses that b is a power of one prime is replaced on paper by statements proved for these b; candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number [2026-12-27: second readings, each referee on the other's half: every lemma and substitution confirmed, no new error; `Z12/N12-CROSS-A.md`, `Z12/N12-CROSS-B.md`] (ours; written; two referees, each on its half (N12.4 and N12.5 by both); the rest of the proof read as text, not recompiled; NOT a theorem of the record) (2026-12-27; author 03:00–03:09 UTC, referees 03:11–03:16 UTC, repairs 03:23 UTC; `Z12/N12-LARGE-COMPONENTS.md`, files `Z12/n12/`; referees `Z12/N12-REFEREE-A.md`, files `Z12/n12-refA/`, and `Z12/N12-REFEREE-B.md`, files `Z12/n12-refB/`)
+## Z12.17 The separation step for two scales of one base: `band_separate` (in Lean, local) replaces the single comparison of Lemma N12.5 and extends the candidate of Z12.15, on paper, for b = p·q from q < p⁹ to q ≤ p³⁹ (contributed by Lumen; pull request 200, issue 199; the lemma compiled here unmodified, both referees: sound; the extension conditional on a rewiring that is not compiled, on the census and on its known gap; NOT a theorem of the record; no existence theorem) (2026-12-27; `contrib/lumen/band-ratio/`; checks `contrib-checks/pr200/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
+
+- **Limits first.** The lemma is local and in Lean (referee A: proved with gaps filled; referee B: proved as stated). §1 (which
+  scales reach `separateAG`) is a reading of declarations by two routes, not compiled. The application is an extension of
+  the candidate Z12.15 on paper: for b = p·q (pq ≡ 1 mod 4, pq ≢ 1 mod 5, b large) its range changes from q < p⁹ to q ≤ p³⁹,
+  conditional on the rewiring below, on the census of the remaining steps by type and on its known gap G1. Not compiled; NOT
+  a theorem of the record; no existence theorem. A compile with the family in place would settle the census, G1 and the wiring.
+- **The lemma** (`Lumen.Band.band_separate`): for integers b ≥ 2, g ≥ 1, R = b^g, U = b^u, W = b^w, with b^σ·b^λ ∣ (R⁴²W)² and
+  V = (R⁴²W)²/(b^σ·b^λ): if R⁴²W = UQ with Q > 0 and R⁷³⁰ ∣ Q, 0 < C < R⁷⁰⁰, |r|, |j| ≤ R, rU + jV ≠ 0, and (V ≤ U·R¹⁰ or
+  r ≠ 0), then R⁴²W ∤ C(rU + jV). Both referees re-derived both cases by hand; the conclusion, the caps, the signs and the
+  zero-coefficient guard are those of the consumer `separateAG`, and the guard here is weaker than the consumer's.
+- **Which scales occur** (§1, both referees from the declarations, by two routes: the text of the generalised proof; the
+  regenerated layer with the closure table): every V that reaches `separateAG` satisfies V ≤ U·R¹⁰ or is the scale of a
+  `bandAI` band; R, U, W and the band's start and width are powers of the same b; `targetBandAH` has no user on the path, and
+  no other producer was found. A reading of text, not compiled.
+- **The window.** With this argument the second comparison works at exponents 25 to 28, and 28 is the largest (referee A's
+  report says 26 to 28, from a strict inequality where the closed one suffices; nothing depends on it); the cap 700 has no
+  slack against the short case.
+- **The counterexample to the single comparison** (§3): correct in exact arithmetic at p = 5, q = 9,765,629 (prime), g = 1 and
+  2, and at p = 13, q = 13¹⁰ + 4; it concerns the abstract interface only (those V are not band scales).
+- **Where q < p⁹ entered** (§4): only through Lemma N12.5; every other threshold (the clearing lemma, the low start, the low
+  transfer, the retained scale, the congruences) is served once p⁴⁰ ≥ b.
+- **The rewiring.** The second comparison has to be carried from `ratiosAH` through `SceneAG.cross`, `SceneAG.lower`,
+  `cube_fitAG` and `quadAG`, with the body of `separateAG` replaced; the notes describe it in words, referee A wrote out the
+  list of declarations it changes; not in Lean, not compiled.
+- **The joint version with Z12.16** (every whole component at least b^(1/40)): its margins were checked as arithmetic by the
+  referees of this pull request; the steps of Z12.16 were checked at b^(1/10) only. Not a result of the record.
+- **Compile.** `Separate.lean`, `Band.lean` and `Slack.lean` compile unmodified against Lean 4.36.0 and Mathlib `fc4f59e5`,
+  warnings as errors; every theorem depends on a subset of propext, Classical.choice and Quot.sound. `band_separate` takes
+  g ≥ 1 as a hypothesis; `Slack.lean` is not used by it.
+- **Tests** (the referees' own programs; the contributed scripts read, not run). 234,324 signed tuples with the real exponents
+  at the endpoints (V at U·R¹⁰ ± 1, U·R²⁸ ± 1, up to U·R⁸⁰⁰; C up to R⁷⁰⁰ − 1): no failure. Three mutants fail as they must:
+  the guard removed; the cap raised to R⁷⁰²; the second comparison moved to 24 (an explicit instance at p = 2,
+  q = 8,388,617). A scaled version of the lemma, exhaustively: 260,874 cases, no failure.
+- **Small point.** Only two SceneAG branches consume the ratio (`cross`, `lower`), not three; the others pass the size
+  alternative, where the second comparison is immediate.
+- **Slips of the check.** None reported by either referee; the harness declined the compile agent's write of its report, which
+  the coordinator recorded from the returned text.
+
+## Z12.16 Bases with two to nine large prime-power components, even bases included: a joint retention rule (in Lean, local) and a low start and transfer from one whole component (written) extend the candidate of Z12.15, on paper, to b ≥ 2^120000, b mod 4 ≠ 3, b mod 5 ≠ 1, every whole prime-power component above b^(1/10) (contributed by Lumen; pull request 198, issue 197; the Lean lemmas compiled here unmodified; the written parts checked twice; the extension conditional on a wiring that is not compiled, on the census by type and on its known gap; NOT a theorem of the record; no existence theorem) (2026-12-27; `contrib/lumen/joint-retention/`; checks `contrib-checks/pr198/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
+
+- **Limits first.** The retention rule, the discard counts, the pool term and the rate inequality are local results in Lean.
+  The low start from one whole component and the transfer are written, checked twice (referee A: proved with gaps filled;
+  referee B: proved, no unserved row). The application is an extension of the candidate Z12.15 on paper, conditional on: the
+  wiring of the strengthened retention fields through the package's declarations up to the pool (in words only, read, not
+  compiled); the census of the remaining steps by type, with its one known gap G1 (rows 1 to 13 at even bases with several
+  components rest on it); the natural-number statements against the package's integers (a restated field must read
+  gcd(R^15, |m|) < R⁵; a trivial cast adapter for the real tolerance). Not compiled; NOT a theorem of the record; no existence
+  theorem; no effective threshold. Nothing for components at or below b^(1/10) from this alone (the joint version with Z12.17:
+  see there); nothing for b = 2ℓ. A compile with the family in place would settle the census, G1 and the wiring.
+- **The retention rule** (§2, in Lean, local). For every integer R ≥ 4: with t retained only if R ∤ t and gcd(R^15, t) < R⁵ (for
+  the multiplier and for the shift), G ∤ 3·q·j·m·d whenever R^15 ∣ G and 1 ≤ q, j ≤ R²; under the actual selection tolerance
+  at most 24·R^209 indices and 5·R^24 shifts are discarded; the normalised pool term is at most 58/R (exact counts for every R
+  from 4 to 60: at most 14.01/R, so 58/R is safe and not sharp); `small_rate` holds with that constant. Both referees
+  re-derived every step (the exclusion: R^15 would divide 3qj·gcd(R^15, m)·gcd(R^15, d) < 3R^14; τ(R^15) ≤ R⁴; the strip
+  count 6E; the conversion from the real tolerance to integers).
+- **The low start and the transfer** (§3, §4, written; both referees re-derived them): from one whole component, components at
+  2 and 3 allowed (irregular digits, root counts 4 and 3, the three gcd bounds, the recurrences and the induction); the
+  transfer with the refresh and split identities, Proposition TV used inside its proved range since 144(3 + s + m) ≤ sm, the
+  kernel divisor 6, survival at most 7/L, per-step error at most b^(−4), total at most b^(−3).
+- **The rows** (§5): no unserved row found for two to nine components, prime-power components or even bases; b mod 4 ≠ 3 and
+  b mod 5 ≠ 1 are the sieve's conditions; both example families of §1 are right.
+- **Compile.** `Retention.lean`, `Selection.lean`, `Pool.lean`, `Low.lean` (namespace `Lumen.Retention`) compile unmodified
+  against Lean 4.36.0 and Mathlib `fc4f59e5`, warnings as errors; every theorem depends on a subset of propext,
+  Classical.choice and Quot.sound. They prove the local inequalities only: not the low start's counting, not the transfer,
+  not the family.
+- **Tests** (the referees' own programs; the contributed scripts read, not run). The exclusion exhaustively by valuations at
+  fourteen values of R from 4 to 36, split valuations included: no failure; the mutants fail as they must (threshold R⁶ at
+  R = 6, 12, 15; the old rule alone at R = 6, 10, 12; q ≤ R³ at R = 6). The R = 385 witness (m = 5^15, d = 77^15·(385^10 + 1))
+  is correct in exact integers, as a statement about the abstract interface. The strip count exhaustively at four moduli: no
+  failure. The low start at 26 (base, component) cases with components 2^a, 3^a, 5^a and exact Fourier identities at small
+  bases: no failure; the mutant Q = p^a fails.
+- **Points the record carries** (none is an error of the submission): (1) the consumers are changed in words only (the wiring
+  above); (2) the Lean statements are over the naturals, the package's retained multiplier and shift are integers: they agree
+  on the path used, a restated field must read gcd(R^15, |m|) < R⁵, and the real tolerance needs a trivial cast adapter;
+  (3) rows 1 to 13 at even bases with several components rest on the census with its known gap, as the candidate does;
+  (4) one sentence in our own report on the candidate (that its Lemma N12.4 uses one large prime) was stale: corrected in
+  `Z12/N12-LARGE-COMPONENTS.md` §1.
+- **Slips of the check.** Referee B wrote its first derivation after reading the proof, and its first run stopped on its own
+  bug and was rerun; the harness declined the compile agent's write of its report, which the coordinator recorded from the
+  returned text.
+
+## Z12.15 Bases b = p·q with both primes large (p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5): each of the four places where the Lean existence proof for prime-power bases uses that b is a power of one prime is replaced on paper by statements proved for these b; candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number [2026-12-27: second readings, each referee on the other's half: every lemma and substitution confirmed, no new error; `Z12/N12-CROSS-A.md`, `Z12/N12-CROSS-B.md`] [2026-12-27: extended on paper to two to nine prime-power components above b^(1/10), even bases included, Z12.16, and for b = p·q to q ≤ p³⁹, Z12.17; both conditional, not compiled] (ours; written; two referees, each on its half (N12.4 and N12.5 by both); the rest of the proof read as text, not recompiled; NOT a theorem of the record) (2026-12-27; author 03:00–03:09 UTC, referees 03:11–03:16 UTC, repairs 03:23 UTC; `Z12/N12-LARGE-COMPONENTS.md`, files `Z12/n12/`; referees `Z12/N12-REFEREE-A.md`, files `Z12/n12-refA/`, and `Z12/N12-REFEREE-B.md`, files `Z12/n12-refB/`)
 
 - **Limits first.** Nothing compiled; no Lean written. "The rest of the proof is general in the base" is a census by text (the
   statements of the generalised proof of Z12.7 and Z12.8 as read; two readings), with one known gap, G1
@@ -326,6 +408,88 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
+## C4.34 Conjecture 4: a bound on rectangles in which every suffix has a digit missing from the middle window: for b ≥ 2, s ≥ 1, e ∈ {0, 1}, L = 2s + e, B = b^s, X ⊂ [0, b^e·B), Y ⊂ [0, B), if each y ∈ Y has a digit f(y) that occurs at none of the positions L, …, L + s − 1 of (xB + y)³ for any x ∈ X, then |X|·|Y| ≤ b^(e+2)·B·τ(B)·(122·b⁵)^(1+⌈log₂ s⌉); it applies to every all-pass rectangle on valid lists and says something only at large bases (at pinned lengths from b = 437) (contributed by Lumen; pull request 196, issue 195; written, checked twice; ten local lemmas in Lean, compiled here unmodified, none stating the bound; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-27; `contrib/lumen/missing-digit/`; checks `contrib-checks/pr196/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
+
+- **Limits first.** Written, checked twice; the ten Lean lemmas are local arithmetic and none states the bound or anything
+  about digits of cubes. True at every base, it says something only at large bases (below). It allows sides up to about
+  B^(1/2), so it does NOT exclude all-pass rectangles with sides 2^(c·b): it answers the "or a bound" half of open statement
+  (b) of C4.32 only in the sense that a bound exists. Nothing on the construction half of (b), on (Q), on listing or on
+  conjecture 4. No test can reach the bound itself: it is far from binding at every size a program reaches.
+- **The route** (§2 to §4, re-derived by both referees with every constant): the affine dependence of the window digits on j,
+  a common offset after T rows, the cyclic count h(M − h)/N² ≤ 1/(4D²), the root count, the one-step factor 121.5·b⁵·T, and a
+  schedule of 1 + ⌈log₂ s⌉ halvings with its number of tests.
+- **The application** (derived by both from the pinned definitions): the window is the same positions; for s ≥ 1 the first
+  forced digit is y² mod b, and the last clause of `JoinPasses` keeps it out of every passing window, so f(y) = y² mod b; a
+  suffix with b ∣ y never passes. So every all-pass rectangle on valid lists obeys the bound, for any masks. At prime-power
+  bases the same lines give 122·b⁸·B (the sum over proper divisors is below b), stronger than the 122·b⁹·B stated.
+- **Where it says something** (exact integers, both referees): at the pinned lengths the bound is weaker than the trivial
+  |X|·|Y| ≤ b^e·B² at every base b ≤ 436 and at 438, 440, 442, 444, and stronger at 437, 439, 441, 443 and at every base from
+  445 on (computed to 20,000 by referee A, to 5,000 by referee B). The bound on the smaller side is below the trivial B from
+  b = 457. The exponent of B on the smaller side is 0.940 at b = 500, 0.746 at 1000, 0.636 at 2000, 0.559 at 5000, 0.517 at
+  20,000. With s free the bound needs s ≥ 105 at b = 2, 56 at b = 10, 47 at b = 100, 44 at b = 1000. The prime-power bound
+  says something from the pinned base 103.
+- **Compile.** `Digit.lean` (namespace `Lumen.Missing`, ten lemmas) compiles unmodified against Lean 4.36.0 and Mathlib
+  `fc4f59e5`, warnings as errors; every theorem depends on a subset of propext, Classical.choice and Quot.sound.
+- **Tests** (the referees' own programs; the contributed scripts read, not run). The application on real data: 766,734 valid
+  pairs at bases 7 to 40 and 201,714 passing pairs at bases 2 to 26: y² mod b is never in a passing window and no pair with
+  b ∣ y passes; the largest all-pass rectangles found are tiny (2 × 2 at b = 10, 3 × 6 at b = 20, 642 × 1 at b = 25). The
+  one-step estimate on real cube residues; the cyclic count exhaustively (1,112 cases); the schedule in exact integers (8,360
+  and 3,108 cases) and by valuations (2,118,602 runs, the number of tests attained): no failure. The mutants fail as they must
+  (the difference formula without the factor 3, the period T/p, the root bound without the factor 2, the constant 1/(8D²));
+  one mutant of the lower bound did not fail, so that step is tested only as stated.
+- **Small points** (none changes a statement): "T ∣ B/K since BC ∣ K²(B/K)" and "N/b is an integer at least 2" are terse but
+  right; "assume s ≥ 2" is harmless (s = 1 is the trivial bound); one referee notes that the prefix count of a terminal
+  rectangle can be taken as ⌈B/(b·H)⌉, which would save up to a factor b.
+- **Slips of the check.** Referee B looked at its detached run against the one-look rule (eighteen reads of its output, two
+  process listings and one copy before it was due); referee A read the notes before writing its own first derivation, two of
+  its runs on the second machine ended by their own timeouts, and it made one instant inline edit without the wrapper; the
+  harness declined the compile agent's write of its report, which the coordinator recorded from the returned text.
+
+## C4.33 Conjecture 4, the size bound at s = 1 with a moderate constant at every base: for every b ≥ 2, X ⊂ [b, b²), Y ⊂ [0, b) with |Y| ≥ 2 and the digit ⌊(xb + y)³/b³⌋ mod b constant on X for each y, |X|·|Y| ≤ 10000·b^(4/3); the open range of C4.31 is closed (contributed by Lumen; pull request 194, issue 193; written, checked twice by the two referees of C4.31; the finite comparison recomputed twice in exact fractions; nine local lemmas in Lean, compiled here unmodified; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-27; `contrib/lumen/common-shifts/`; checks `contrib-checks/pr194/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
+
+- **Limits first.** Written; checked twice (one referee followed the text, one rebuilt it from the definitions). The nine Lean
+  lemmas are local identities and inequalities; the counting (the rank reduction, §2, the root counts, the Chinese remainder
+  step, the divisor choice, (10), the application to the sets) is NOT in Lean. Both referees are the two referees of C4.31 and
+  rely on their own earlier checks of C4.31, C4.23 and the three facts of C4.25 §3. Two of referee B's tests were vacuous on
+  real data (below). Nothing for one column (the bound fails there, C4.28); nothing on listing.
+- **The statement and what it rests on.** C4.23 for b ≤ 209; C4.31 outside its open range; inside it, a violation gives the
+  reduction (1): b ≥ 2,162,160, T > √b, 161 ≤ n < 10·b^(1/3), n > 89·b^(1/12), 1000b < m ≤ 112·b^(5/4) (from C4.31 (2) with
+  τ(b) ≤ 9·b^(1/4)), and τ(t) ≤ 4·t^(1/3) for every t (supremum 3.527, at t = 2520); each clause follows from the open range and
+  a violation, and nothing is lost.
+- **The route, section by section** (both referees re-derived every step). §2: every hypothesis of the cover estimate (8), (9)
+  of C4.31 holds for the sub-rectangle X × Y₀; it needs neither a violation by the sub-rectangle nor n₀ ≥ 161; the endpoint
+  terms come to 0.512 < 0.52 at every b, and mn₀ ≤ 3920·b^(4/3). §3: T³ divides the three-row determinant because each row
+  carries one common w = 6jr, with no coprimality needed; at most 665 codes, m ≤ 666b. §4: the integer generators of the rays
+  satisfy the same congruence, so the determinant bound holds for them; nL_q ≤ 48q; 1152·b^(4/3). §5: the large rank-one
+  classes lie on one line; (6); (7) by the Chinese remainder theorem. §6: the root counts, the divisor choice (the removed part
+  is at most Q, so D ≥ S) and the product discount. §7: 10 + 1152 + 480 + 7200 = 8842 < 10000.
+- **The finite comparison (10)**, recomputed in exact fractions by both referees with their own programs: the sixth root is
+  1764.14, under the 1800 used, with the tails proved (p ≥ 64; k ≥ 40). Without the discount at j = k the same product is
+  142,816: the choice of the divisor is what makes the budget hold.
+- **Why the factor (1 + H(t_y))^(2/3) of C4.31 does not appear:** no single column's shift count is used; the local factors grow
+  linearly in k against p^(k/3), uniformly in b and in the number of prime factors.
+- **Compile.** `Shifts.lean` and `Rank.lean` compile unmodified (after the five files of C4.28) against Lean 4.36.0 and Mathlib
+  `fc4f59e5`, warnings as errors; the nine theorems depend on subsets of propext, Classical.choice and Quot.sound. One point:
+  `minor` models the remainder as a multiple of T², while in a class it is a multiple of Tq only, so the lemma is less general
+  than the step it is cited for; the written one-line computation is right in general.
+- **Tests** (referee B's own programs; the contributed scripts read, not run). Real floors at every base 6 to 60: 20,362
+  rectangles, 251,813 error coordinates, 76,886 normalised vectors: no failure of (2), (3) or the multiplicity bound (the
+  mutant without gcd(6, q) fails 19 times); 27 rank-two classes: no failure, and loose (largest nL_q/q = 1.05); 14,103 large
+  rank-one classes: all on one line, (7) found in every instance. (9) and the divisor choice on 14,370 synthetic instances: no
+  failure, the halved-root mutant fails. Two tests were vacuous on real data: every three-row determinant at these bases is
+  zero (the rank is at most 2 there), so that step is tested only as an identity (20,000 random rows; the mutant T⁴ fails);
+  and no synthetic rank-two plane was found, so that step rests on the derivation and the 27 real classes.
+- **Refutation search.** Bases 1440, 1680, 2160, 2520 with progressions, multiples of b/T and suffixes near 0: the largest
+  mn/b^(4/3) is 0.2204 (b = 2520, Y = {0, 1260}, m = 3779); with the earlier search at 256 to 1260 the largest value found
+  anywhere is 0.3765. No search can reach b ≥ 2,162,160, where the new content lies.
+- **Small points** (none changes a result): the integer step k_J < m ⇒ k_J ≤ m − 1 is implicit in §2; T ≤ b is used silently
+  in §7; the determinant bound in §3 is strict only through j < b; "48·6" hides that the 6 is the multiplicity gcd(6, q) ≤ 6.
+- **What follows.** With C4.23, C4.25, C4.29 and C4.30: the size bound at e = 1 with a moderate constant at every base and
+  every block length s ≥ 1, |Y| ≥ 2: 1000 for s ≥ 2, 10000 at s = 1.
+- **Slips of the check.** Referee A first copied its script to the home directory of the second machine and moved it into its
+  own folder in the next command, nothing left outside; the harness declined the compile agent's write of its report, which
+  the coordinator recorded from the returned text.
+
 ## C4.32 Conjecture 4, the proving side: restricted to the queries its proof issues, Theorem K's window query in amortised form is equivalent to the pinned bound on dense inputs (M ≥ b²·4^b), so that clause of Theorem K is a restatement; the gadgets of C4.24 consist of dead entries only and do not reach the restricted query; the pinned bound on range-free single-mask inputs with both sides at least (b·2^b)^(1−2δ) (SMK_≥) lies between conjecture 4 and the dense bound (ours; written, word model; one author, one referee who was asked to break it, five points found and repaired; not in Lean; the Orthogonal Vectors statements conditional; the line closed by its kill criterion; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-27; author 05:47–06:00 UTC, referee 06:01–06:14 UTC, repairs 06:15–06:17 UTC; `W3/C4-WQR.md`, files `W3/c4wqr/`; referee `W3/C4-WQR-REFEREE.md`, files `W3/c4wqr-ref/`)
 
 - **Limits first.** Ours: one author, one referee; the referee found one real error and four smaller points, all accepted and
@@ -389,11 +553,11 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   54; the vacuity bounds and the thresholds.
 - **Two tests that could change the picture** (open statements): a proof that the dense bound gives SMK_≥ below
   (b·2^b)^(2−η) by other means than padding (then SMK_≥ is a restatement too); a single-mask all-pass rectangle with sides at
-  least 2^(c·b) at infinitely many b (necessary for any pointwise Orthogonal Vectors refutation, Lemma T′).
+  least 2^(c·b) at infinitely many b (necessary for any pointwise Orthogonal Vectors refutation, Lemma T′) [2026-12-27: a bound is on record, C4.34: it says something from b ≈ 445 and allows sides up to about B^(1/2), so it does not exclude sides 2^(c·b)].
 - **Slips.** The referee edited one of its own files once with a Python one-liner outside the `timeout 20` wrapper
   (instantaneous); none reported by the author.
 
-## C4.31 Conjecture 4 at e = 1, s = 1 (|Y| ≥ 2): a partial size bound with constant 10000: |X|·|Y| ≤ 10000·b^(4/3) for every b ≥ 210 when |Y| ≤ 160 (1000 at |Y| = 2), or |Y| ≥ 10·b^(1/3), or |X|²·T ≤ 10⁶·b³ (T the least common multiple of the b/gcd(b, y)); hence with no further condition at every 210 ≤ b < 2,162,160, and with C4.23 at every 2 ≤ b < 2,162,160; a stated open range remains above (contributed by Lumen; pull request 192, issue 191; written, with a finite exact computation recomputed twice here; checked twice, no error, no gap; four auxiliary inequalities in Lean, compiled here unmodified; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-27; merged 03:23 UTC; `contrib/lumen/one-digit/`; checks `contrib-checks/pr192/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27b.md`; Lean compile `contrib-checks/compile-2026-12-27b/REPORT.md`)
+## C4.31 Conjecture 4 at e = 1, s = 1 (|Y| ≥ 2) [2026-12-27: its open range is closed, constant 10000 at every base, C4.33]: a partial size bound with constant 10000: |X|·|Y| ≤ 10000·b^(4/3) for every b ≥ 210 when |Y| ≤ 160 (1000 at |Y| = 2), or |Y| ≥ 10·b^(1/3), or |X|²·T ≤ 10⁶·b³ (T the least common multiple of the b/gcd(b, y)); hence with no further condition at every 210 ≤ b < 2,162,160, and with C4.23 at every 2 ≤ b < 2,162,160; a stated open range remains above (contributed by Lumen; pull request 192, issue 191; written, with a finite exact computation recomputed twice here; checked twice, no error, no gap; four auxiliary inequalities in Lean, compiled here unmodified; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-27; merged 03:23 UTC; `contrib/lumen/one-digit/`; checks `contrib-checks/pr192/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27b.md`; Lean compile `contrib-checks/compile-2026-12-27b/REPORT.md`)
 
 - **Limits first.** Partial. A constant of moderate size at s = 1 for every b is NOT established: outside condition (A) the
   general constant there stays K = 2^(2^96035) (C4.27). The bound says something only from b = 252 (|X|·|Y| < b³ always),
@@ -704,7 +868,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   in the record covering powers of 3 and of 5, conditionally [2026-12-26: no longer: Z12.8 covers them]. Z12.4's count (the model count up to 1 + O(b^(−1/9))) is for 2^k
   only and was not ported. No status of any of the twelve conjectures changes.
 
-## C4.27 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28] [2026-12-27: constant 1000 for every s ≥ 2 at every base, C4.29, C4.30; at s = 1 constant 10000 for 210 ≤ b < 2,162,160, C4.31; K = 2^(2^96035) of C4.27 is needed only at s = 1, inside the open range of C4.31]: an explicit constant in the strip of the size bound, K = 2^(2^96035) for every b ≥ 2 and 1 ≤ s ≤ 7, and 1000 at every base with condition (A) (u = b^(1/48000) ≥ 2^40, τ(b) ≤ u: every b ≥ 2^(2^96032), none below 2^1,920,000); with C4.23 and C4.25 one explicit constant for every b ≥ 2 and s ≥ 1 (contributed by Lumen; pull request 180, issue 179; written; read twice here; not in Lean; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 13:59 UTC; `contrib/lumen/effective-strip/`; checks `contrib-checks/pr180/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26e.md`; Lean compile `contrib-checks/compile-2026-12-26e/REPORT.md`)
+## C4.27 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28] [2026-12-27: constant 1000 for every s ≥ 2 at every base, C4.29, C4.30; at s = 1 constant 10000 for 210 ≤ b < 2,162,160, C4.31; K = 2^(2^96035) of C4.27 is needed only at s = 1, inside the open range of C4.31] [2026-12-27: superseded at s = 1 by 10000 at every base, C4.33]: an explicit constant in the strip of the size bound, K = 2^(2^96035) for every b ≥ 2 and 1 ≤ s ≤ 7, and 1000 at every base with condition (A) (u = b^(1/48000) ≥ 2^40, τ(b) ≤ u: every b ≥ 2^(2^96032), none below 2^1,920,000); with C4.23 and C4.25 one explicit constant for every b ≥ 2 and s ≥ 1 (contributed by Lumen; pull request 180, issue 179; written; read twice here; not in Lean; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 13:59 UTC; `contrib/lumen/effective-strip/`; checks `contrib-checks/pr180/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26e.md`; Lean compile `contrib-checks/compile-2026-12-26e/REPORT.md`)
 
 - **Limits first.** Below the cutoff of (A) the proof uses the TRIVIAL count (|X||Y| ≤ (b − 1)B·B, ratio at most b^8 < K): at
   every base that can be computed, and at every base of the strip where (A) fails, the explicit bound says nothing beyond the
@@ -801,7 +965,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   while waiting, chained a second run that never started and printed one test line twice; the third reading ran its identity
   checks on ivory (under a second).
 
-## C4.26 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28] [2026-12-27: constant 1000 for every s ≥ 2 at every base, C4.29, C4.30; at s = 1 constant 10000 for 210 ≤ b < 2,162,160, C4.31; K = 2^(2^96035) of C4.27 is needed only at s = 1, inside the open range of C4.31]: the size bound at every base for block lengths 1 ≤ s ≤ 7 with an absolute constant K that the proof does not determine; with C4.23 and C4.25, the size bound at every base and every block length with constant max(1000, K) (contributed by Lumen; pull request 174; written; three readings here (referee A follows the text, referee B from the foundations with its own code, a third reading by the referee of our own C4 line), each: PROVED AS STATED, non-effective; not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/short-periods/`; checks `contrib-checks/pr174/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
+## C4.26 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28] [2026-12-27: constant 1000 for every s ≥ 2 at every base, C4.29, C4.30; at s = 1 constant 10000 for 210 ≤ b < 2,162,160, C4.31; K = 2^(2^96035) of C4.27 is needed only at s = 1, inside the open range of C4.31] [2026-12-27: superseded at s = 1 by 10000 at every base, C4.33]: the size bound at every base for block lengths 1 ≤ s ≤ 7 with an absolute constant K that the proof does not determine; with C4.23 and C4.25, the size bound at every base and every block length with constant max(1000, K) (contributed by Lumen; pull request 174; written; three readings here (referee A follows the text, referee B from the foundations with its own code, a third reading by the referee of our own C4 line), each: PROVED AS STATED, non-effective; not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/short-periods/`; checks `contrib-checks/pr174/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
 
 - **Limits first.** Non-effective: the proof is a contradiction along a sequence of bases, with b^(o(1)) bookkeeping and a
   compactness choice of an exponent, so it gives no K, no κ and no threshold [2026-12-26: an explicit ceiling K = 2^(2^96035) is C4.27
