@@ -1,0 +1,95 @@
+start 2026-12-27T16:20:24Z module CheckD (warningAsError)
+free: total 15 avail 14
+2bfbf454b581c09e17a82f17833c40f9904e99cb5ab1823a8878126968006e41  mine/CheckD.lean
+@length : ∀ {η : ℝ} {b w : ℕ},
+  0 < η →
+    η ≤ 1 / 20 → 20 ≤ η * ↑b → w < Lumen.LinearGuard.guard η b / 2 + 1 → η * ↑b ≤ 4 * ↑(Lumen.LinearGuard.guard η b - w)
+@constant : ∀ {η C : ℝ} {b w A : ℕ},
+  0 ≤ C →
+    0 < η →
+      η ≤ 1 / 20 →
+        20 ≤ η * ↑b →
+          w < Lumen.LinearGuard.guard η b / 2 + 1 →
+            Real.exp (4 * C / η) ≤ ↑A → height C b ≤ A ^ (Lumen.LinearGuard.guard η b - w)
+@fortieth : ∀ {A b a H : ℕ}, H ^ 40 ≤ b ^ a → b ≤ A ^ 40 → H ≤ A ^ a
+@remaining : ∀ {b a H q : ℕ},
+  b ≠ 0 →
+    0 < q → q ≤ H → (∀ (p : ℕ), Nat.Prime p → p ∣ b → H ≤ (p ^ b.factorization p) ^ a) → b.Coprime (q / q.gcd (b ^ a))
+@reduce : ∀ {b d : ℕ},
+  0 < d → b.Coprime d → ∀ (y : ℤ), ∃ j t z, j < t ∧ t ≤ d ∧ j.Coprime t ∧ b.Coprime t ∧ y * ↑t = (↑j + z * ↑t) * ↑d
+@clear : ∀ {b a H : ℕ}, b ≠ 0 → (∀ (p : ℕ), Nat.Prime p → p ∣ b → H ≤ (p ^ b.factorization p) ^ a) → Cleared b a H
+@spectrum : ∀ {b a H q : ℕ},
+  Cleared b a H →
+    0 < q → q ≤ H → ∀ (r : ℤ), ∃ j t z, j < t ∧ t ≤ H ∧ j.Coprime t ∧ b.Coprime t ∧ ↑r * ↑b ^ a / ↑q = ↑j / ↑t + ↑z
+@allCuts : ∀ {η C : ℝ} {b w : ℕ},
+  0 ≤ C →
+    0 < η →
+      η ≤ 1 / 20 →
+        b ≠ 0 →
+          20 ≤ η * ↑b →
+            w < Lumen.LinearGuard.guard η b / 2 + 1 →
+              height C b ^ 40 ≤ b ^ (Lumen.LinearGuard.guard η b - w) →
+                (∀ (p : ℕ),
+                    Nat.Prime p →
+                      p ∣ b → b ≤ (p ^ b.factorization p) ^ 40 ∨ Real.exp (4 * C / η) ≤ ↑(p ^ b.factorization p)) →
+                  Cleared b (Lumen.LinearGuard.guard η b - w) (height C b)
+@start : ∀ {p e : ℕ}, Nat.Prime p → 2 ^ 200 ≤ p ^ e → 1000 * (2 * 1152 + 10) ^ 2 ≤ p ^ ((e + 2) / 3) / 4
+@one : ∀ {m r p e : ℕ},
+  192 ≤ m → r ≤ 6 * m → Nat.Prime p → 2 ^ 200 ≤ p ^ e → ((p ^ e) ^ r).divisors.card ^ 16 ≤ (p ^ e) ^ m
+@tv : ∀ {b m r : ℕ},
+  b ≠ 0 →
+    192 ≤ m →
+      r ≤ 6 * m →
+        (∀ (p : ℕ), Nat.Prime p → p ∣ b → 2 ^ 200 ≤ p ^ b.factorization p) → (b ^ r).divisors.card ^ 16 ≤ b ^ m
+step : ∀ (i : ℕ), 1152 ≤ i → loss (i + 1) ≤ tailBound i - tailBound (i + 1)
+drift : ∀ (ρ : ℕ → ℝ) {d : ℕ},
+  1152 ≤ d →
+    (∀ (i : ℕ), 1152 ≤ i → i < d → |ρ (i + 1) - ρ i| ≤ loss (i + 1)) → |ρ d - ρ 1152| ≤ tailBound 1152 - tailBound d
+@weighted : ∀ {ι : Type u_1} (s : Finset ι) (w : ι → ℝ) (ρ : ι → ℕ → ℝ) {d : ℕ},
+  1152 ≤ d →
+    ∀ {A : ℝ},
+      (∀ n ∈ s, 0 ≤ w n) →
+        ∑ n ∈ s, w n ≤ 2 * A →
+          (∀ n ∈ s, 0 < w n → ∀ (i : ℕ), 1152 ≤ i → i < d → |ρ n (i + 1) - ρ n i| ≤ loss (i + 1)) →
+            |∑ n ∈ s, w n * ρ n d - ∑ n ∈ s, w n * ρ n 1152| ≤ 2 * A / 1000
+inputs : ∀ (F : ℕ → Prop),
+  grows F →
+    ∀ {C η : ℝ},
+      0 ≤ C →
+        0 < η →
+          η ≤ 1 / 20 →
+            ∃ N,
+              ∀ (b : ℕ),
+                N ≤ b →
+                  F b →
+                    large (2 ^ 200) b ∧
+                      (∀ w < Lumen.LinearGuard.guard η b / 2 + 1,
+                          Cleared b (Lumen.LinearGuard.guard η b - w) (height C b)) ∧
+                        ∀ (m r : ℕ), 192 ≤ m → r ≤ 6 * m → (b ^ r).divisors.card ^ 16 ≤ b ^ m
+cutoff : ∀ (P : ℕ → Prop),
+  (∀ (F : ℕ → Prop), (∀ (b : ℕ), F b → admissible b) → grows F → ∃ N, ∀ (b : ℕ), N ≤ b → F b → P b) →
+    ∃ K N, ∀ (b : ℕ), N ≤ b → admissible b → large K b → P b
+multiples : ∀ (K N : ℕ), ∃ M, 0 < M ∧ ∀ (b : ℕ), 0 < b → M ∣ b → N ≤ b ∧ admissible b ∧ large K b
+progression : ∀ (P : ℕ → Prop),
+  (∀ (F : ℕ → Prop), (∀ (b : ℕ), F b → admissible b) → grows F → ∃ N, ∀ (b : ℕ), N ≤ b → F b → P b) →
+    ∃ M, 0 < M ∧ ∀ (b : ℕ), 0 < b → M ∣ b → P b
+'Lumen.LinearGuard.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.fortieth' depends on axioms: [propext]
+'Lumen.LinearGuard.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.allCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.start' depends on axioms: [propext, Quot.sound]
+'Lumen.LinearGuard.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.LinearGuard.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.7 s, peak RSS 2.07 GiB (2172900 KiB), exit 0
+rc 0 end 2026-12-27T16:20:25Z

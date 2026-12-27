@@ -1,0 +1,14 @@
+import LowFourier
+open Niceness.C3
+#check @mode_energy
+#check @low_grid_mixing
+#check @uniform_energy
+#check @actual_mixing
+#check @weighted_mixing
+#check @reduced_low_mixing
+#check @dyadic_transfer_bound
+#check @low_pair_bound
+#check @cost_square
+#check @rate_step
+#print mixCost
+#check @pp_active_count
