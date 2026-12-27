@@ -10,6 +10,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Recorder, 2026-12-27 00:31 UTC (round 150):** Z12.13 recorded (N9: `BridgeInput` false at b = 2ℓ; Z12.12 re-based on the common-character form); pointers in Z12.12 (three), Z12.9 (two), Z12.10; OPEN, DEAD-ENDS, README, RESULTS current; not pushed.
 - **Recorder, 2026-12-27 02:20 UTC (round 151):** C4.29 recorded (pull request 188: constant 1000 at b ≥ 210 for 3 ≤ s ≤ 7, s = 2 up to 4.88·10^36; §4 fails at s = 2 above); pointers in C4.26, C4.27, C4.28; OPEN, README, RESULTS current; pr188 and compile exclusions removed; not pushed.
 - **Recorder, 2026-12-27 03:12 UTC (round 152):** Z12.14 recorded (N11: the open lemma is a worst-case digit statement, route blocked; odd n leaves a mixed diagonal); pointers in Z12.13 (two); OPEN (1(e), item 3, P13), DEAD-ENDS §3b, README, RESULTS current; not pushed.
+- **Recorder, 2026-12-27 03:32 UTC (round 153):** Z12.15 recorded (N12: b = p·q with both primes large, candidate on paper, not compiled); pointer in Z12.13; OPEN (1(e) with pull requests 190 and 192 under check, 2(i), 3(d), P13), DEAD-ENDS §3b one sentence, README, RESULTS; not pushed.
 
 ## 2026-12-26: recorder round 136
 

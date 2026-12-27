@@ -437,7 +437,8 @@ recorded as what they are: our routes, and why they failed.
   digit position ℓ (for `sample_l1`); at every even base that is not a power of 2, and every base with a small prime-power
   component, no such set exists under the bridge's own parameter relations (Propositions N6.2, N6.2′: the Gram entry of a forced
   pair is ≥ 2N/π > H²). The low-to-high transfer's two uniform lemmas (`low_pair_bound`, `low_grid_mixing`) are false at b = 2ℓ in
-  the whole range the step needs (one explicit wave, Z12.10), so the route through them is closed; the step they serve is replaced
+  the whole range the step needs (one explicit wave, Z12.10), and the uniform low lemma is false in its stated form at
+  b = p·q as well (off the path there once Lemma N12.3 replaces it, Z12.15), so the route through them is closed; the step they serve is replaced
   on paper by a weighted bound (Z12.11), and the per-step statement stays open. Further dead ends: (1) proving the sparse
   comparison at b = 2ℓ as the package states it: it is false there (Z12.13: masks with a different 2-adic phase at each position
   give a quadratic Gauss sum of size 2^(−(G+1)/2) that the coprime spectrum cannot contain), also on the family of odd n (a mixed

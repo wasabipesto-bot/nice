@@ -12,19 +12,34 @@ modified copy is reproduced: declaration names, single quoted statements, words.
   `kill.py` T1–T3 on ivory, one at a time, each under `timeout 20` with nice/ionice/ulimit, load ≤ 0.42. The first T1
   run hit the 20 s cap (my range included 13³ residues cubed); it was rerun on smaller ranges in seconds.
 - 03:07 UTC (date -u): report written; wording fixes 03:09 UTC (date -u). **Nothing of mine runs anywhere**; the M4 and eventeo were not used.
-- **Next step (for the director):** referee N12.1–N12.5; a compile with F₃ in place of `primePowFamily` (N10
-  referee's §5 recipe) would settle the census part by machine.
+- 03:23 UTC (date -u): repaired after Referees A and B (section "Corrections after the referees"). Nothing of mine
+  runs. A compile with F₃ in place of `primePowFamily` (N10 referee's §5 recipe) would settle the census and G1.
 
 ## 0. Result in brief (limits first)
 
 **Limits.**
-- Nothing is compiled; no Lean was written. Every restated step is a paper argument by one author, not yet refereed.
+- Nothing is compiled; no Lean was written. Every restated step is a paper argument, checked by one referee
+  (N12.4 and N12.5 by both).
 - The step "the rest of the proof is base-general" is read off the TYPES of the compiled port. This is N10's method;
   its census was confirmed by N10's referee, with one gap (G1, `PairedLayout.Scale.locate`) that only a compile
   closes.
-- Read by nobody for this family (§6): the bodies of `mean_start` beyond its use of the failure bound; N2's
-  Lemma 2.7, which I read only through N6.3; the proof of Proposition TV.
+- Read by nobody for this family (last section): the bodies of `mean_start` beyond its use of the failure bound;
+  the proof of Proposition TV. N2's Lemma 2.7 I read only through N6.3; Referee B read it in N2 itself and checked
+  N12.2 against it (coordinator's correction, 2026-12-27, from `Z12/N12-REFEREE-B.md` §1).
 - **Nothing about the existence of nice numbers is claimed as proved.**
+
+**Corrections after the referees** (`Z12/N12-REFEREE-A.md`, `Z12/N12-REFEREE-B.md`):
+1. Referee B §1 (N12.2's induction): accepted. 2·startCost replaced by 3·startCost, and the displayed chain
+   rewritten (§2.2); the conclusion Λ·failures ≤ 2·b^k·startCost is unchanged.
+2. Referee A E1: accepted. The dichotomy in §3.2 is now F − w ≤ a against F − w > a (block frequency b^w/p^F).
+3. Referee A E2: accepted. The Gauss-sum sentence is restricted to F − w = a + 1; `BridgeInput` rests on §2.1
+   alone (§0, §3.2).
+4. Referee A E4: accepted. `full_sieve` (`family_mod_five`, `family_mod_four`) via `apply_rows` →
+   `response_saves` → `masked_average` → `mask_sizes`, `normalization` is named, and both facts hold on F₃ (§2.1).
+5. Referee A E3: accepted. "NO open statement remains" is replaced by "none found by the author or by either
+   referee; candidate on paper, read as text, not compiled", with who checked what (§0, §4, Kill criterion).
+6. Remark on N12.3: accepted. One line added on where the square root is taken (N8.2 (d)'s Cauchy–Schwarz).
+7. Unread parts: accepted. The referees' unread lists and "census by text, two readings" added (last section).
 
 **The family** [P, §1]:
 F₃ = { b = p·q : p < q primes, q < p⁹ (i.e. p > b^(1/10)), pq ≡ 1 (mod 4), pq ≢ 1 (mod 5) }.
@@ -35,7 +50,8 @@ F₃ = { b = p·q : p < q primes, q < p⁹ (i.e. p > b^(1/10)), pq ≡ 1 (mod 4)
 - "Admissible in the package's sense" is the port's family conditions minus "power of one prime": b % 4 ≠ 3,
   b % 5 ≠ 1, 8 ≤ b. For odd b the class of A_b is non-empty iff b ≡ 1 mod 4 (N6.0 [L]).
 
-**Answer.** On F₃ every one of the four prime-power sites is served on paper. None is open:
+**Answer.** On F₃ every one of the four prime-power sites is served on paper. No open statement was found by the
+author or by either referee (candidate, read as text, not compiled):
 - **(1) `clear_dyadic`:** every small frequency is cleared. Lemma N12.1 [P]: the exact condition is p^(a+1) > height
   and q^(a+1) > height at the bridge's own a. It holds because `bridge_at` supplies height⁴⁰ ≤ b^a [L] and
   p, q > b^(1/40).
@@ -47,22 +63,25 @@ F₃ = { b = p·q : p < q primes, q < p⁹ (i.e. p > b^(1/10)), pq ≡ 1 (mod 4)
 - **(3) `Core.band`, (4) `upper_estimate`:** N7.2 verbatim (powers of b); N7.3/N7.4 with q (the larger prime,
   q > √b) in place of ℓ; N7.1 and N6.6 replaced by Lemmas N12.4 and N12.5 [P]. These take apart the divisibility by
   b^A through the b-part with BOTH primes ("component transfer") instead of one prime.
-- **`BridgeInput`** (mask by mask) holds on F₃ on paper. The port's proof of `bridge_input` reads the family only
-  through `clear_dyadic` (N10 census) and `legal_bands` (2 ≤ b).
-- **The N9.1 witness with p in place of 2 is harmless.** At levels f ≤ a the frequency is cleared, hence in the
-  model. At levels f > a, p^f > height, so the frequency is not small at all, and its Gauss-sum size p^(−f/2) is
-  below height^(−1/2) ≤ e^(−5·10^7·b) (§3.2).
+- **`BridgeInput`** (mask by mask) holds on F₃ on paper (§2.1): the compiled proof with N12.1 in place of
+  `clear_dyadic`. The port's proof of `bridge_input` reads the family through `clear_dyadic`, through
+  `legal_bands` (2 ≤ b), and through `full_sieve` (mod 5, mod 4) via `apply_rows` … `mask_sizes`.
+- **The N9.1 witness with p in place of 2 does not arise.** At block levels F − w ≤ a the frequency is cleared. At
+  F − w > a, p^(F−w) > height, so the frequency is not small (§3.2).
 
-**Resulting statement (candidate, on paper; for the referee)** (§4): there is B (at least 2^120000; not effective,
+**Resulting statement (candidate, on paper, read as text, not compiled)** (§4): there is B (at least 2^120000; not effective,
 from the proof's own ∃) such that every b ∈ F₃ with b ≥ B has a nice number. Given:
-- the compiled port at leg 17 for every step marked C in §3, read off its types [L];
-- the restatements N12.1–N12.5 [P, this report, unrefereed];
-- N7.2, N7.3, N7.4 with q (Z12.10, refereed once);
+- the compiled port at leg 17 for every step marked C in §3, read off its types (a census by text, two readings,
+  not compiled) [L];
+- the restatements N12.1–N12.5 [P], each checked by one referee:
+  - N12.1: Referee A;
+  - N12.2 (after its repair), N12.3: Referee B;
+  - N12.4, N12.5: both referees, independently;
+- N7.2 verbatim and N7.3, N7.4 with q (Z12.10, refereed once; the substitution checked by Referee B);
 - Proposition TV (proved, read twice);
 - N6.0 (refereed once).
-NO open statement remains in the chain as read. The weakest hypotheses and the kill attempts are in §4–§5.
-
-**Most exposed:** N12.2 (rests on N6.3's form of N2's recursion, not read in N2).
+No open statement was found by the author or by either referee. This is a candidate on paper, read as text, not
+compiled. The weakest hypotheses and the kill attempts are in §4–§5.
 
 ## 1. The family and why every small frequency is cleared
 
@@ -115,8 +134,12 @@ or more, R17 needs a joint version, not written.
 ### 2.1 `clear_dyadic` (the bridge): served by N12.1
 
 - The port's `bridge_input` → `bridge_at` → `make_rows` → `pack` → `restore_coeff` → `small_near` → `clear_dyadic`.
-  It reads the family through `family_primePow` only in `clear_dyadic`, and otherwise through `legal_bands`
-  (2 ≤ b) and sizes (2^s ≤ b in the port; `priceAL s` with s a size) [L, N10 census, its referee §2(ii) and §4 D].
+  It reads the family through `family_primePow` only in `clear_dyadic`. Otherwise it reads it through:
+  - `legal_bands` (2 ≤ b);
+  - `full_sieve` with `family_mod_five` and `family_mod_four`, via `apply_rows` → `response_saves` →
+    `masked_average` → `mask_sizes` and `normalization` (WeylMasked) [L, Referee A's E4]. Both facts hold on F₃:
+    b % 5 ≠ 1 by definition, and b % 4 = 1 gives the "Even b ∨ b % 4 = 1" form;
+  - sizes (2^s ≤ b in the port; `priceAL s` with s a size) [L, N10 census, its referee §2(ii) and §4 D].
 - `bridge_at` also needs b ≥ 4·10^8 and the `choose_length` relations: base-general [L].
 - So `BridgeInput p (density p)` over F₃ holds on paper for every p with C₀ = 100000001, 0 < η ≤ 1/20: the
   compiled proof with N12.1 in place of the port's `clear_dyadic` [P for N12.1; J for "compiled by type"].
@@ -128,7 +151,7 @@ The pair (P, k) went only to `inventory_start` → `mean_start` → `low_failure
 
 **Lemma N12.2 [P, with N2's recursion as N6.3 states it, L] (low start at b = pq, p, q ≥ 5).**
 In N2 Lemma 2.7's notation (W_k, good, F, m = |F|): b·#{n < b^k : n mod b irregular or W_k(n) not good} ≤
-b^k·(3(p + q) + 2·startCost(k, m)). Hence the conclusion of `low_failures` holds with Λ := ⌊p/4⌋ in place of
+b^k·(3(p + q) + 3·startCost(k, m)). Hence the conclusion of `low_failures` holds with Λ := ⌊p/4⌋ in place of
 2^⌊s/3⌋: Λ·failures ≤ 2·b^k·startCost.
 *Proof.*
 - **Irregular first digits:** x₀ ≡ 0, 1 or 2·3⁻¹ modulo p or modulo q. That is at most 3q + 3p residues in [0, b).
@@ -138,9 +161,14 @@ b^k·(3(p + q) + 2·startCost(k, m)). Hence the conclusion of `low_failures` hol
   - the digits are d_k(n²) ≡ c₂ + 2x₀z and d_k(n³) ≡ c₃ + 3x₀²z;
   - for regular x₀: gcd(2x₀, b) = gcd(3x₀², b) = gcd(x₀(3x₀ − 2), b) = 1 (p, q odd, ≠ 3, units);
   - so at most 2|D| + 1 bad z, with |D| ≤ 2k + m.
-- **Induction:** b·f_k ≤ b^k[3(p+q) + 13m + Σ_{i<k}(4i + 1 + 2m)] ≤ b^k[3(p+q) + 2·startCost].
-- **The scale:** with S = startCost ≥ 3 and Λ ≤ p/4,
-  Λ(3(p+q) + 2S) ≤ (p/4)·6q + (p/4)·2S ≤ 1.5b + pS/2 ≤ 2bS. ∎
+- **Induction** (repaired after Referee B):
+  b·f_k ≤ b^k[3(p+q) + 13m + Σ_{1≤i<k}(4i + 1 + 2m)] = b^k[3(p+q) + 2k² − k − 1 + (2k + 11)m] ≤ b^k[3(p+q) + 3S],
+  with S = startCost(k, m) = 2k² + k + (2k+3)m. The last step uses 2k² − k − 1 ≤ 3(2k² + k) and
+  2k + 11 ≤ 3(2k + 3) (k ≥ 1). (With 2S in place of 3S it fails at k = 1, 2: 13 > 10, 15 > 14.)
+- **The scale:** with S ≥ 3, Λ ≤ p/4 and p + q ≤ 2q,
+  Λ(3(p+q) + 3S) ≤ (p/4)·6q + (3p/4)·S ≤ 1.5b + 0.75b·S ≤ 2b·S.
+  Since f_k ≤ b^(k−1)(3(p+q) + 3S), this gives Λ·f_k ≤ 2·b^k·S: Λ·failures ≤ 2·b^k·startCost, as `low_failures`
+  states it. ∎
 
 **Consumer [L, port `mean_start`, `inventory_start`].** They use the failure bound through the number 2^(s/3) only.
 Restated with Λ, `mean_start` gives |mean − 1| ≤ 6·startCost/Λ. `inventory_start` needs 2000·startCost(T) ≤ Λ for
@@ -160,6 +188,9 @@ retained top word is a single digit pair and no 2-adic class is kept.
   (r+1)^ω.
 - (e′) E[φ | W mod L] averages the top digit pair uniformly. Undoing the signs, the φ̃ part equals ρ_(i−1)(μ)
   exactly (`mass_add`; D ≡ 1).
+- Where the square root is taken: N8.2 (d)'s Cauchy–Schwarz, |E G f|² ≤ 16·E_x Ψ, gives |E G f| ≤ 4(E_x Ψ)^(1/2).
+  So the exponent (m−1)/2 of E_unif Ψ becomes (m−1)/4 in E(i): √(32c^(−(m−1)/2)) = √32·c^(−(m−1)/4), and
+  4^i·4^i·4·√32 ≤ 16^i·32.
 - Sizes: c ≥ 2^200 and b ≥ 2^120000 give 16^i·32·c^(−(m−1)/4) ≤ 2^(4i+5−50(i/6−2)) = 2^(105−4.33i). The b-part is
   ≤ 2^(262−38.6i) as in N8. ∎
 **Consequence.** Σ_(i=1153..g) E(i) < 2^(−4800). So |mixed ν g g − mixed ν g 1152| ≤ high ν g·2^(−4800) (`expose_high`,
@@ -223,7 +254,6 @@ holds for b = pq with large p.
 - `absorb_signs` in powers of 2 is a size [L, port log leg 9].
 - The `Nat.prime_two` sites in the closure (`units_separate`, `affine_injective`, `first_clean`, `pp_mode_block`)
   lie below rows 14/15, replaced by N12.2/N12.3 [L, N10 referee E1].
-- `Dyadic` has no closure user [L, N10 referee].
 
 ## 3. The 25 steps of N10, on F₃, and the sparse comparison
 
@@ -266,17 +296,22 @@ Counts on F₃: C 13, S 11 (rows 14–24), O 0, F off the path 1 group.
 
 - **True on paper** (§2.1), for every p with C₀ = 100000001 and 0 < η ≤ 1/20, mask by mask: the compiled proof
   plus N12.1. So CommonSparse (Z12.13) is not needed here: the stronger form holds.
-- **The analogue of N9.1** [P]: masks f_i(d) = e(−d·b^i/p^F) at every position make the digit word e(−n²/p^F).
-  - If F ≤ a: p^F ∣ b^a, the frequency is cleared (N12.1) and the model contains it; the restore bound of N9.3
-    applies.
-  - If F > a: p^F ≥ p^(a+1) > height ≥ e^(10^8·b), so the frequency is not small. The band average is a Gauss sum
-    of modulus about p^(−F/2) ≤ height^(−1/2) ≤ e^(−5·10^7·b), far below the budget e^(−101b)·|A_b|/|band|
-    (|band| ≥ |A_b|/b).
+- **The analogue of N9.1** [P, repaired after Referee A]. Masks f_i(d) = e(−d·b^i/p^F) at every position make the
+  digit word e(−n²/p^F). The bridge compares block by block (`bridge_at` cuts at w, a := guard − w), so the block
+  frequency is b^w/p^F, with p-part p^(F−w). The dichotomy is therefore F − w ≤ a against F − w > a:
+  - If F − w ≤ a: p^(F−w) ∣ b^a, the frequency is cleared (N12.1) and the restore bound of N9.3 applies.
+  - If F − w > a: p^(F−w) ≥ p^(a+1) > height, so the frequency is not small. It is then covered by the compiled
+    proof's general bounds for frequencies that are not small, not by a Gauss-sum estimate. Only at F − w = a + 1
+    is the gap a Gauss sum of modulus p^(−(a+1)/2) < height^(−1/2) (Referee A's toy matches it there). For larger
+    F − w the band average is an incomplete sum and can be larger (Referee A: b = 33, F = 9, 0.0225 against
+    p^(−F/2) = 0.0071).
+  - `BridgeInput` on F₃ rests on §2.1 alone; this item only explains why the N9.1 mechanism does not arise.
   - The difference with F₂: there 2^(G+2) ≤ height while 2^(G+2) ∤ b^a. A prime that is small against b is what
     makes a small frequency uncleared. On F₃ no prime is small.
 ## 4. The resulting statement and its hypotheses
 
-**Statement (candidate; on paper; not compiled; unrefereed).** There is B such that every b = pq ∈ F₃ with b ≥ B has
+**Statement (candidate; on paper; read as text; not compiled; each restated step checked by one referee as listed
+in §0).** There is B such that every b = pq ∈ F₃ with b ≥ B has
 a nice number. B ≥ 2^120000 (`eventual_exterior`'s cutoff), and B also absorbs the bridge's N and the other ∃'s of
 the proof: not effective.
 
@@ -298,7 +333,8 @@ the proof: not effective.
 - **"q > √b" in R17:** automatic for b = pq with p < q.
 - **No hypothesis of the form "the sparse comparison holds":** it is derived (§3.2).
 - **Exposed** (could be false, not shown false):
-  - N12.2's reliance on N2's recursion in N6.3's form;
+  - N12.2's reliance on N2's recursion in N6.3's form (checked against N2's own text by Referee B, §1 of the
+    report: N6.3 states it correctly and N12.2 uses it correctly; coordinator's correction, 2026-12-27);
   - the claim that the rest is base-general by type (G1 of N10's referee: `PairedLayout.Scale.locate` runs `tauto`
     with the membership in context).
 
@@ -309,7 +345,6 @@ the proof: not effective.
   attained. It cannot show the TV part of N12.3 (needs r ≥ 5m and huge b).
 - **T2** (clearing iff, N12.1 and N6.1): b ∈ {35, 77, 65}, a ≤ 3, H ≤ 2000: 1631 cases, 0 mismatches. It cannot
   reach the bridge's true sizes (H ≥ e^(10^8 b)).
-- **T3** (b = 35, B = 35², K = 35, a thin sample of non-killed modes): N/B ≤ 0.2, half of 2/5 (CRT product form).
 - **Not computed, and why:**
   - N12.2 needs N2's definition of "good", not read;
   - N12.4 and N12.5 have exponents in the hundreds (R⁷³⁰), out of reach at small b; their proofs are two lines of
@@ -322,8 +357,9 @@ the proof: not effective.
 
 ## Kill criterion
 
-Not met. No step on the path is false without a restatement serving its consumer, and no open statement remains,
-at the levels above. This is [J] until refereed: three of the five restatements are new here.
+Not met. No step on the path was found false without a restatement serving its consumer. No open statement was found
+by the author or by either referee, at the levels above. This is [J]: the census is by text (two readings), nothing is
+compiled, and each restated step was checked by one referee (N12.4 and N12.5 by both).
 
 ## What was read, what was not
 
@@ -338,8 +374,15 @@ at the levels above. This is [J] until refereed: three of the five restatements 
   - the proof of TV;
   - N11 (not used);
   - N9 beyond §3.2 and the record.
-- **Not done:** the general family with three or more components (R17 needs a joint argument); a compile (it would
-  settle the census and G1).
+- **Left unread by the referees** (from their lists):
+  - the consumers of N7.3/N7.4 beyond N7 and its referee: `SceneAG`, `moment`, `combine`, `Retained.factor`;
+  - the proof of Proposition TV;
+  - N8.2 (e) beyond the case n = 1 (Referee B re-derived only that case);
+  - the bodies of `Rows.summed`, `response_saves`, `boundAL`;
+  - gap G1 (`PairedLayout.Scale.locate`), which only a compile closes.
+- **The census is by text:** two readings (N10's author and referee; Referee A here), not a compile.
+- **Not done:** the general family with three or more components (R17 needs a joint argument). A compile would settle
+  the census and G1.
 
 ## Slips
 

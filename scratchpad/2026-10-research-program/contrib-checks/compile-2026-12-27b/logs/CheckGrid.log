@@ -1,0 +1,59 @@
+start 2026-12-27T03:30:56Z module CheckGrid (warningAsError)
+free: total 15 avail 14
+22e90fd9321ac9ce7b561ffc3d75bc3cd45f17ddff09ca9a99c42c9eec8bbb53  mine/CheckGrid.lean
+def Lumen.Grid.det : (ℕ → ℤ) → ℕ → ℕ → ℤ :=
+fun e x y => ↑x * e y - ↑y * e x
+Lumen.Grid.columns : ∀ (b y₀ Δ K : ℕ) (X Y : Finset ℕ),
+  130 ^ 8 ≤ b →
+    (∀ x ∈ X, x < b ^ 3) →
+      (∀ y ∈ Y, y₀ ≤ y ∧ y < b ^ 2) →
+        (∀ x ∈ X, ∀ u ∈ X, ∀ y ∈ Y, Lumen.Windows.window b (b ^ 2) x y = Lumen.Windows.window b (b ^ 2) u y) →
+          ∀ (E : ℕ → ℤ),
+            (∀ y ∈ Y, |3 * ↑Δ * ↑(y - y₀) - ↑b ^ 3 * E y| ≤ ↑b * ↑K) →
+              have G := (b ^ 3).gcd (Y.gcd fun y => 3 * (y - y₀));
+              have M := G / G.gcd 3;
+              0 < Δ * G →
+                Δ * G < b ^ 3 →
+                  0 < K →
+                    625000 * K * b ^ 3 * M ≤ X.card ^ 2 →
+                      X.card ^ 24 ≤ 130 ^ 24 * b ^ 37 * M ^ 12 →
+                        X.card ^ 3 ≤ 17 ^ 3 * b ^ 7 → (X.card * Y.card) ^ 3 ≤ 1000 ^ 3 * b ^ 7
+@Lumen.One.smallT : ∀ {m b T : ℝ},
+  0 < m → 0 < b → 0 < T → m ^ 3 ≤ 500 ^ 3 * b ^ 4 → m * T ^ 2 ≤ 4 * b ^ 2 → m ^ 2 * T ≤ 1000 ^ 2 * b ^ 3
+@Lumen.One.dyadic : ∀ {j : ℕ} {a e r c : ℝ} (f : ℕ → ℝ),
+  f 0 ≤ a →
+    (∀ i < j, f (i + 1) ≤ f i + r + e / 8 ^ i + c / 2 ^ i) →
+      f j + 8 / 7 * e / 8 ^ j + 2 * c / 2 ^ j ≤ a + ↑j * r + 8 / 7 * e + 2 * c
+@Lumen.One.terminal : ∀ {m n T b D : ℝ},
+  0 < m →
+    1 ≤ n →
+      0 < T →
+        1 ≤ b →
+          T ≤ b →
+            m ^ 2 * T ≤ 1000 ^ 2 * b ^ 3 →
+              10000 ^ 3 * b ^ 4 < (m * n) ^ 3 →
+                0 ≤ D → D * n ^ 2 ≤ 6400 * T ^ 2 → (D * n) ^ 3 ≤ 640 ^ 3 * b ^ 5 ∧ D ^ 3 * n ^ 2 ≤ 640 ^ 3 * b ^ 5
+@Lumen.One.finish : ∀ {b m n T Z : ℝ},
+  0 < b →
+    0 < m →
+      0 < n →
+        Z ^ 3 * m = b * T →
+          m ^ 2 * T ≤ 1000 ^ 2 * b ^ 3 → n ≤ n / 5 + 40 * n / 100 + 39 * Z → (m * n) ^ 3 ≤ 10000 ^ 3 * b ^ 4
+def Lumen.Windows.window : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b B x y => (x * B + y) ^ 3 / (b * B ^ 2) % B
+'Lumen.Grid.gridLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Grid.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Grid.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Grid.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Grid.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Grid.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Grid.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Grid.fromT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Grid.twoDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Grid.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.One.smallT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.One.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.One.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.One.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.4 s, peak RSS 1.77 GiB (1851688 KiB), exit 0
+rc 0 end 2026-12-27T03:30:58Z

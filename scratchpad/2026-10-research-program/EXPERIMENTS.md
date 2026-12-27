@@ -5,6 +5,52 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z12.15 Bases b = p·q with both primes large (p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5): each of the four places where the Lean existence proof for prime-power bases uses that b is a power of one prime is replaced on paper by statements proved for these b; candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number (ours; written; two referees, each on its half (N12.4 and N12.5 by both); the rest of the proof read as text, not recompiled; NOT a theorem of the record) (2026-12-27; author 03:00–03:09 UTC, referees 03:11–03:16 UTC, repairs 03:23 UTC; `Z12/N12-LARGE-COMPONENTS.md`, files `Z12/n12/`; referees `Z12/N12-REFEREE-A.md`, files `Z12/n12-refA/`, and `Z12/N12-REFEREE-B.md`, files `Z12/n12-refB/`)
+
+- **Limits first.** Nothing compiled; no Lean written. "The rest of the proof is general in the base" is a census by text (the
+  statements of the generalised proof of Z12.7 and Z12.8 as read; two readings), with one known gap, G1
+  (`PairedLayout.Scale.locate`, which runs `tauto` with the membership in context), that only a compile closes. Each restated
+  step was checked by one referee: N12.1 by A; N12.2 (after its repair) and N12.3 by B; N12.4 and N12.5 by both, independently;
+  the substitutions in N7.3/N7.4 by B. Unread by the referees: the consumers of N7.3/N7.4 beyond what N7 and its referee read
+  (`SceneAG`, `moment`, `combine`, `Retained.factor`); the proof of Proposition TV (used as recorded, its proof read twice
+  earlier, by neither referee here); N8.2 (e) beyond the case n = 1; the bodies of `Rows.summed`, `response_saves`, `boundAL`;
+  G1. The bound B is at least 2^120000 and not effective. The modified sources of the generalised proof are not published.
+  Computations are of toy size and cannot reach the proof's regime: the author's T1 shows the survival count of N12.3 is sharp
+  (r ≤ 13, e ≤ 3), not the part that needs TV; T2 checks the clearing criterion at b = 35, 65, 77 (1,631 cases, 0 mismatches);
+  referee B's checks N12.2's bound at b ≤ 247, k ≤ 2 (40 cases) and the survival bound per prime; referee A's toy tests the
+  bridge's mechanism at b ≤ 77 (see below). Nothing about any computable base.
+- **The family** (referee A §2): F₃ = {b = p·q : p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5}. q < p⁹ (every component
+  above b^(1/10)) comes from Lemma N12.5; clearing alone needs p⁴⁰ ≥ b, the low transfer components above 2^200. pq ≡ 1 mod 4
+  and pq ≢ 1 mod 5 are the proof's own conditions at odd b. Infinite: p, q ≡ 13 mod 20 with p < q < 2p.
+- **The four places.** (1) The clearing of small frequencies: Lemma N12.1 [P]: for b ≥ 2, a ≥ 1, H ≥ 1 with H⁴⁰ ≤ b^a and
+  every prime power p^e ∥ b with p^(40e) ≥ b, every r·b^a/q with 0 < q ≤ H is ≡ j/d mod 1 with gcd(d, b) = 1 and d ≤ H; the
+  hypothesis H⁴⁰ ≤ b^a is one the proof already holds at that point (`make_rows`, `bridge_at`). (2) The low side: Lemma N12.2
+  (the start, scale ⌊p/4⌋ in place of 2^⌊s/3⌋) and Lemma N12.3 (the transfer per step, given Proposition TV; the total of
+  the step errors is below 2^(−4800)); Z12.11 is not needed here. (3), (4) The middle and upper divisibility rows: N7.2
+  verbatim, N7.3 and N7.4 with the larger prime q > √b in place of ℓ, Lemma N12.4 (in place of N7.1; holds for every b ≥ 6)
+  and Lemma N12.5 (in place of N6.6; needs every component above b^(1/10)).
+- **The sparse comparison holds here, on paper** (in contrast with b = 2ℓ, Z12.13): no prime of b is small against b, so every
+  small frequency is cleared and `BridgeInput` holds mask by mask by the compiled proof with N12.1; the analogue of
+  Z12.13's witness with p in place of 2 does not arise. Referee A's kill attempt: the witness at b = 33, 65, 77 (gaps 0.19 to
+  0.025, projection onto the coprime spectrum at most 1.5·10^(−3)) shows that the spectrum never absorbs a p-adic frequency
+  and that the bridge holds by size (p^(a+1) > height); it cannot show the compiled bounds in the real regime.
+- **The census** (the report's §3.1): 13 steps base-general as compiled statements read by type, 11 on paper for this
+  family, none found open, one group false and off the path (the package's uniform low lemma, false at p·q in its stated
+  form: referee B §2).
+- **Errors found by the referees and repaired.** B: the induction constant of N12.2 (3·startCost, not 2·startCost; the
+  conclusion unchanged). A: E1 the exponent in the witness dichotomy is F − w, not F; E2 the band average is a Gauss sum only
+  at F − w = a + 1; E3 the level of "no open statement remains" (now: none found by the author or by either referee); E4 a
+  third reader of the family (`full_sieve` through `apply_rows`). All accepted by the author.
+- **Not covered:** three or more prime factors (the retained-scale step R17 needs a joint argument); q ≥ p^10 (where N12.5's
+  argument stops: not a proven boundary); two prime-power components in general, even bases included (judgement only; N12.2
+  uses b odd and prime to 3). A compile of the generalised proof with this family in place of the prime-power family would
+  settle the census and G1; none has been made.
+- **Origin and checks.** Target 3(d) of the open list, set by the research coordinator after Z12.13 and Z12.14 (the cause of
+  the failure at b = 2ℓ is a prime that is small against b); the author is the author of Z12.12's assembly; referee A is its
+  referee, referee B the author of Z12.9 and Z12.10. Two lines of the report's reading record were corrected by the
+  coordinator from referee B's report (dated in the file).
+- **Slips.** The author's first T1 run hit its own 20-second cap and was rerun smaller; neither referee reports a slip.
+
 ## Z12.14 The 2-adic frequencies at b = 2ℓ: the open lemma of Z12.13 is a worst-case statement about the base-2ℓ digits of c·ℓ^f (no averaged form is weaker); the best bounds read are logarithmic against a need of order b/ln b, so the route through the package's rows is blocked, not refuted; restricting the count to odd n leaves exactly a mixed diagonal (Lemma N11.1) and the same kind of statement there (ours; written; refereed once, the referee with its own programs; repaired; nothing about existence) (2026-12-27; author 02:50–02:55 UTC, referee 02:59–03:07 UTC, repairs 03:10 UTC; `Z12/N11-ODD-FAMILY.md`, files `Z12/n11/`; referee `Z12/N11-REFEREE.md`, files `Z12/n11-ref/`)
 
 - **Limits first.** Nothing about existence is proved or refuted. "Blocked" is a judgement of author and referee: there is no
@@ -49,7 +95,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** None by the author; the referee made two instantaneous edits without the run wrapper and converted two fetched
   preprints to text under a 30-second limit, above the 20-second cap of its brief (each about a second).
 
-## Z12.13 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the sparse comparison as the Lean existence proof states it (`BridgeInput`, `SparseEstimate`, with the generalised proof's spectrum) is FALSE: masks with a different 2-adic phase at each digit position turn the digit word into e(−n²/2^(G+2)), whose band average is a quadratic Gauss sum of size 2^(−(G+1)/2), which a model with denominators coprime to b cannot contain; so the conditional statement of Z12.12 is empty as written. The proof's one consumer needs only a weaker form (ONE common phased character off at most ρb positions: "CommonSparse"), which is open and not shown false; the conditional statement is re-based on it [2026-12-27: the open lemma is a worst-case digit statement; the route is blocked, not refuted: Z12.14] (ours; proved on paper; refereed once, the referee with its own derivation and computations; repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-27; referee 00:18–00:28 UTC, repairs 00:29 UTC; `Z12/N9-SPARSE-COMPARISON.md`, files `Z12/n9/`; referee `Z12/N9-REFEREE.md`, files `Z12/n9-ref/`)
+## Z12.13 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the sparse comparison as the Lean existence proof states it (`BridgeInput`, `SparseEstimate`, with the generalised proof's spectrum) is FALSE: masks with a different 2-adic phase at each digit position turn the digit word into e(−n²/2^(G+2)), whose band average is a quadratic Gauss sum of size 2^(−(G+1)/2), which a model with denominators coprime to b cannot contain; so the conditional statement of Z12.12 is empty as written. The proof's one consumer needs only a weaker form (ONE common phased character off at most ρb positions: "CommonSparse"), which is open and not shown false; the conditional statement is re-based on it [2026-12-27: the open lemma is a worst-case digit statement; the route is blocked, not refuted: Z12.14] [2026-12-27: at bases b = p·q with both primes large the obstruction is absent, on paper: Z12.15] (ours; proved on paper; refereed once, the referee with its own derivation and computations; repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-27; referee 00:18–00:28 UTC, repairs 00:29 UTC; `Z12/N9-SPARSE-COMPARISON.md`, files `Z12/n9/`; referee `Z12/N9-REFEREE.md`, files `Z12/n9-ref/`)
 
 - **Limits first.** (i) One author and one referee; nothing compiled; no Lean. (ii) CommonSparse is OPEN: not proved; not shown
   false (the referee's attempt to break it failed: the best gap it found is about b^(−(G−t)/2) with t exceptional positions,

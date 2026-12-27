@@ -1,0 +1,79 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entry Z12.15 at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 98,
+  "old": "re-based on it [2026-12-27: the open lemma is a worst-case digit statement; the route is blocked, not refuted: Z12.14]",
+  "new": "re-based on it [2026-12-27: the open lemma is a worst-case digit statement; the route is blocked, not refuted: Z12.14] [2026-12-27: at bases b = p·q with both primes large the obstruction is absent, on paper: Z12.15]",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Claimed: issue 189 (Lumen): the correction of C4.29 at s = 2 for b > (1000/121)^40, constant 1000\n  (part of item 2(i) of the high-value list in section 2; s = 1 is not claimed). Under check: nothing. In work here: item 3(d) of the high-value list in section 2 (bases whose prime-power components are all large): a census on paper, under check, nothing recorded.",
+  "new": "Claimed: nothing. Under check: pull request 190 (Lumen; the correction of C4.29 at s = 2 for\n  b > (1000/121)^40, constant 1000) and pull request 192 (Lumen; a partial bound at s = 1, constant 10000, with a stated open\n  range), both merged on 2026-12-27 at 03:23 UTC, two referees each and a separate compile of their Lean files; nothing is\n  recorded before both reports of a pull request are in. In work here: nothing.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 35,
+  "old": "is recorded as Z12.9 to Z12.14.",
+  "new": "is recorded as Z12.9 to Z12.14; at bases b = p·q with both primes large a candidate on paper, not compiled, Z12.15.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 36,
+  "old": "every\n  claim up to issue 187 was delivered",
+  "new": "every\n  claim up to issue 191 was delivered",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 251,
+  "old": "s = 1 with b ≥ 210 (unclaimed), and s = 2 with\n   b > (1000/121)^40 (claimed, issue 189),",
+  "new": "s = 1 with b ≥ 210 (a partial result under check: pull request 192;\n   unclaimed beyond it), and s = 2 with b > (1000/121)^40 (under check: pull request 190),",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 276,
+  "old": "(d) bases all of whose prime-power components\n   exceed e^(3·10^9), which the obstruction does not touch and nothing else has examined (in work here).\n",
+  "new": "(d) bases all of whose prime-power components are\n   large: for b = p·q with p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5, each of the four places is replaced on paper by\n   statements proved for these b, each checked by one referee (two for two of them); a candidate on paper, read as text, not\n   compiled, not a theorem of the record (Z12.15; a compile would settle its census and its one known gap). Open on it: (d1)\n   three or more large prime-power components (the retained-scale step, R17 of the report, needs a joint argument over the\n   primes; Lemma N12.5 allows up to nine components); (d2) two primes with q ≥ p^10, down to the clearing threshold p⁴⁰ ≥ b\n   (Lemma N12.5 is where the argument stops); (d3) two prime-power components in general, even bases with a large power of 2\n   included (the low start N12.2 uses b odd and prime to 3); (d4) an independent reading of Lemmas N12.1 to N12.5 and of the\n   substitutions (each has one referee so far).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 428,
+  "old": "Z12.14); every other step is replaced on paper or needs nothing, Z12.9 to Z12.12;",
+  "new": "Z12.14); every other step is replaced on paper or needs nothing, Z12.9 to Z12.12; at b = p·q with both primes large\n  (q < p⁹) every place is replaced on paper, a candidate not compiled, Z12.15;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 439,
+  "old": "are false at b = 2ℓ in\n  the whole range the step needs (one explicit wave, Z12.10), so the route through them is closed;",
+  "new": "are false at b = 2ℓ in\n  the whole range the step needs (one explicit wave, Z12.10), and the uniform low lemma is false in its stated form at\n  b = p·q as well (off the path there once Lemma N12.3 replaces it, Z12.15), so the route through them is closed;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "the one route found to that statement is blocked by a worst-case digit statement: Z12.14).",
+  "new": "the one route found to that statement is blocked by a worst-case digit statement: Z12.14). For b = p·q with p < q primes, q < p⁹, pq ≡ 1 (mod 4), pq ≢ 1 (mod 5) a candidate on paper: each of the proof's four uses of a prime-power base replaced by statements proved for these b; read as text, not compiled, not a theorem of the record (Z12.15).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 156,
+  "old": "the one route found to it blocked by a worst-case digit statement: `Z12/N11-ODD-FAMILY.md`)",
+  "new": "the one route found to it blocked by a worst-case digit statement: `Z12/N11-ODD-FAMILY.md`; for b = p·q with both primes large (q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5) a candidate on paper, read as text, not compiled, not a result: `Z12/N12-LARGE-COMPONENTS.md`)",
+  "times": 1
+ }
+]

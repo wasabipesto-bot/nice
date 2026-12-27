@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 03:12 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 03:32 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,12 +27,14 @@ Updated 2026-12-27 03:12 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: issue 189 (Lumen): the correction of C4.29 at s = 2 for b > (1000/121)^40, constant 1000
-  (part of item 2(i) of the high-value list in section 2; s = 1 is not claimed). Under check: nothing. In work here: item 3(d) of the high-value list in section 2 (bases whose prime-power components are all large): a census on paper, under check, nothing recorded. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: nothing. Under check: pull request 190 (Lumen; the correction of C4.29 at s = 2 for
+  b > (1000/121)^40, constant 1000) and pull request 192 (Lumen; a partial bound at s = 1, constant 10000, with a stated open
+  range), both merged on 2026-12-27 at 03:23 UTC, two referees each and a separate compile of their Lean files; nothing is
+  recorded before both reports of a pull request are in. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
-  Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14. Pull requests
+  Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases b = p·q with both primes large a candidate on paper, not compiled, Z12.15. Pull requests
   46 to 188 are checked and recorded; every
-  claim up to issue 187 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  claim up to issue 191 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -246,8 +248,8 @@ names the item (for example `claim: P16`).
    C4.25, C4.26, C4.27, contributed; P16 and P17 answered): with constant 1000 at every base for s ≥ 3 and at s = 2 for
    b ≤ (1000/121)^40 ≈ 4.88·10^36 (C4.23, C4.25, C4.29), and at s = 1 for b ≤ 209 (C4.23); in Lean with constant 1000 when
    |X| ≤ 100H or |Y| ≥ 11H, H = b^(1/6)·√B (C4.28). What is open and worth most on this line, in this order: (i) **a constant of
-   moderate size where it is still astronomically large** (K = 2^(2^96035), C4.27): s = 1 with b ≥ 210 (unclaimed), and s = 2 with
-   b > (1000/121)^40 (claimed, issue 189), for |X| > 100H, 2 ≤ |Y| < 11H at the bases where condition (A) of C4.27 fails (at s = 1 with
+   moderate size where it is still astronomically large** (K = 2^(2^96035), C4.27): s = 1 with b ≥ 210 (a partial result under check: pull request 192;
+   unclaimed beyond it), and s = 2 with b > (1000/121)^40 (under check: pull request 190), for |X| > 100H, 2 ≤ |Y| < 11H at the bases where condition (A) of C4.27 fails (at s = 1 with
    210 ≤ b ≤ 1000 all content lies there); at s = 2 one line of C4.29's proof is all that fails (a count of the z < B/M with
    ‖zθ‖ < K/B that does not lose the factor b would close it); at s = 1 the proof's two uses of B ≥ b² fail; a moderate
    constant would change no status, since the size bound does not decide conjecture 4;
@@ -271,8 +273,15 @@ names the item (for example `claim: P16`).
    of the reduction**: the generalised proof compiled with the family replaced by these bases and the four sites as hypotheses,
    with the consumers of the sparse step among the restated steps (it would also settle the one gap of the census); then the
    paper replacements in Lean; (c) the parts read by nobody (the outside paper's §15 beyond line 1380, `SceneAG.lower/.upper/.cross`,
-   `choose_cut`); the per-step form of the transfer stays open and is not needed; (d) bases all of whose prime-power components
-   exceed e^(3·10^9), which the obstruction does not touch and nothing else has examined (in work here).
+   `choose_cut`); the per-step form of the transfer stays open and is not needed; (d) bases all of whose prime-power components are
+   large: for b = p·q with p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5, each of the four places is replaced on paper by
+   statements proved for these b, each checked by one referee (two for two of them); a candidate on paper, read as text, not
+   compiled, not a theorem of the record (Z12.15; a compile would settle its census and its one known gap). Open on it: (d1)
+   three or more large prime-power components (the retained-scale step, R17 of the report, needs a joint argument over the
+   primes; Lemma N12.5 allows up to nine components); (d2) two primes with q ≥ p^10, down to the clearing threshold p⁴⁰ ≥ b
+   (Lemma N12.5 is where the argument stops); (d3) two prime-power components in general, even bases with a large power of 2
+   included (the low start N12.2 uses b odd and prime to 3); (d4) an independent reading of Lemmas N12.1 to N12.5 and of the
+   substitutions (each has one referee so far).
 4. **The middle digits** (P13: H1 and its open parts). (O1), the pure lemma in the full range, is settled in writing (EX.18,
    contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions), then H1. First steps toward (O2): at
    most ηL/2 free positions (EX.19); a fixed fraction f < δ of free cube digits in the band [L + δL, 2L) with an arbitrary joint
@@ -416,7 +425,8 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   H1 nor (Δ-H1_K); H1 and the line below are untouched as statements and are no longer the route to existence at these prime
   powers. *Open:* (i) every admissible base that is not a prime power, first b = 2q
   (on paper existence at b = 2ℓ, ℓ ≢ 3 mod 5, follows from one open statement, the common-character form of the sparse
-  comparison, Z12.13 (the proof's own form is false there; the route through the package's rows is blocked by a worst-case digit statement, Z12.14); every other step is replaced on paper or needs nothing, Z12.9 to Z12.12; first targets in
+  comparison, Z12.13 (the proof's own form is false there; the route through the package's rows is blocked by a worst-case digit statement, Z12.14); every other step is replaced on paper or needs nothing, Z12.9 to Z12.12; at b = p·q with both primes large
+  (q < p⁹) every place is replaced on paper, a candidate not compiled, Z12.15; first targets in
   high-value item 3; at b = 2q (q prime) the weak
   tail law holds at every depth 1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5,
   contributed; earlier ranges TL.2, TL.3; the exact one-step law of the tree: TL.4), and for every sufficiently large 2q by
