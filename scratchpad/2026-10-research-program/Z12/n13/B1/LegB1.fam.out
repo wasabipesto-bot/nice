@@ -1,0 +1,137 @@
+Cleared : Joint.Params → ℕ → ℕ → Prop
+ClearedCuts : Joint.Params → ℕ → Prop
+@cleared_pp : ∀ {p : Joint.Params} {b a : ℕ}, b ∈ primePowBase → Joint.height p b ≤ b ^ a → Cleared p b a
+@small_near_of : ∀ {p : Joint.Params} {b a m k : ℕ},
+  Cleared p b a →
+    2 ≤ b →
+      k ∈ smallAL (b ^ (a + m + a)) (Joint.height p b) → NearGrid p b (b ^ a) (b ^ m) (↑k / ↑b ^ (a + m + a) * ↑b ^ a)
+@restore_coeff_of : ∀ {b a m k : ℕ} {p : Joint.Params},
+  Cleared p b a →
+    2 ≤ b →
+      k ∈ smallAL (b ^ (a + m + a)) (Joint.height p b) →
+        ∀ {f : Masks},
+          cap b f →
+            ‖fourierAL (b ^ (a + m + a)) (digitsAJ b (a + m + a) f) k -
+                  fourierAL (b ^ (a + m + a)) (projectedAL (SparseWork.spectrum p b) b a m f) k‖ ≤
+              loss (Joint.height p b) (b ^ a) (b ^ m)
+@pack_of : {b s k a m ℓ : ℕ} →
+  {p : Joint.Params} →
+    Cleared p b a →
+      1 < b →
+        b ≤ 2 ^ s →
+          0 < k →
+            priceAL s ^ (4 * k) ≤ ↑b →
+              0 < Joint.height p b →
+                (Joint.height p b + 1) ^ 4 ≤ b ^ ℓ →
+                  2 * ℓ ≤ m →
+                    (f : Masks) →
+                      cap b f →
+                        (F : ℕ → ℕ) →
+                          (∀ i < a + m + a, F i = 0 → ∃ β, f i = betaAL β) →
+                            sparseAL (a + m + a) k F → Rows b (Joint.height p b) k
+@make_rows_of : ∀ {b s a m w ℓ : ℕ} {p : Joint.Params} {f : Masks},
+  Cleared p b a →
+    2 ≤ b →
+      b ≤ 2 ^ s →
+        priceAL s ^ (4 * depth) ≤ ↑b →
+          2 ≤ Joint.height p b →
+            Joint.height p b ^ 40 ≤ b ^ a →
+              Joint.height p b ^ 40 ≤ b ^ m →
+                (Joint.height p b + 1) ^ 4 ≤ b ^ ℓ →
+                  2 * ℓ ≤ m →
+                    cap b f →
+                      ∀ {I : Finset ℕ} {L : ℕ},
+                        (∀ i < L, i ∉ I → ∃ β, f i = betaAL β) →
+                          thinAK I depth L w → L = w + (a + m + a) + w → ∃ u, RowSpec p b w a m f u
+@apply_rows_of : ∀ {b a l m w : ℕ} {p : Joint.Params} {f g : Masks} {Φ : BaseFamily},
+  b ∈ Φ →
+    400000000 ≤ b →
+      Real.exp (100000000 * ↑b) ≤ ↑(Joint.height p b) →
+        10 * w ≤ rootLen b →
+          (∀ n ∈ A b, len b (n ^ 2) = w + (a + m + a) + w ∧ len b (n ^ 3) = w + (a + l + a) + w) →
+            Joint.guard p b = w + a →
+              a + m + a ≤ b →
+                a + l + a ≤ b →
+                  cap b f →
+                    cap b g →
+                      ∀ {u v : Rows b (Joint.height p b) depth},
+                        RowSpec p b w a m f u →
+                          RowSpec p b w a l g v →
+                            ‖∑ n ∈ A b, compareAt p b (w + (a + m + a) + w) (w + (a + l + a) + w) f g n‖ ≤
+                              Real.exp (-101 * ↑b) * ↑(A b).card
+@bridge_at_of : ∀ {Φ : BaseFamily} {b s n ℓ : ℕ} {p : Joint.Params},
+  p.C₀ = rate →
+    0 < p.η →
+      p.η ≤ 1 / 20 →
+        b ∈ Φ →
+          ClearedCuts p b →
+            400000000 ≤ b →
+              b ≤ 2 ^ s →
+                10 ≤ p.η * ↑b →
+                  priceAL s ^ (4 * depth) ≤ ↑b →
+                    ↑ℓ ≤ p.η / 20 * ↑b →
+                      Joint.height p b ^ 40 ≤ b ^ ℓ →
+                        (Joint.height p b + 1) ^ 4 ≤ b ^ ℓ →
+                          n ∈ A b →
+                            ∀ {f g : Masks},
+                              FewMasks b (len b (n ^ 2)) (density p) f →
+                                FewMasks b (len b (n ^ 3)) (density p) g →
+                                  ‖∑ y ∈ Circle.band b (len b (n ^ 2)),
+                                        compareAt p b (len b (n ^ 2)) (len b (n ^ 3)) f g y‖ ≤
+                                    Real.exp (-101 * ↑b) * ↑(A b).card
+@cut_height : ∀ {b ℓ : ℕ} {p : Joint.Params},
+  0 < p.η →
+    p.η ≤ 1 / 20 →
+      100 ≤ b →
+        10 ≤ p.η * ↑b →
+          ↑ℓ ≤ p.η / 20 * ↑b →
+            Joint.height p b ^ 40 ≤ b ^ ℓ →
+              ∀ w < Joint.guard p b / 2 + 1, Joint.height p b ^ 40 ≤ b ^ (Joint.guard p b - w)
+@clearedCuts_pp : ∀ {b ℓ : ℕ} {p : Joint.Params},
+  b ∈ primePowBase →
+    0 < p.η →
+      p.η ≤ 1 / 20 → 100 ≤ b → 10 ≤ p.η * ↑b → ↑ℓ ≤ p.η / 20 * ↑b → Joint.height p b ^ 40 ≤ b ^ ℓ → ClearedCuts p b
+@comp_mono : ∀ {b κ κ' : ℕ},
+  κ ≤ κ' →
+    (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ κ) → ∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ κ'
+@cleared_comp : ∀ {b : ℕ} {p : Joint.Params} {κ a : ℕ},
+  0 < b → (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ κ) → Joint.height p b ^ κ ≤ b ^ a → Cleared p b a
+@clearedCuts_comp : ∀ {b ℓ : ℕ} {p : Joint.Params},
+  0 < p.η →
+    p.η ≤ 1 / 20 →
+      100 ≤ b →
+        10 ≤ p.η * ↑b →
+          ↑ℓ ≤ p.η / 20 * ↑b →
+            Joint.height p b ^ 40 ≤ b ^ ℓ → (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 40) → ClearedCuts p b
+@clearedCuts_comp_eventually : ∀ {p : Joint.Params},
+  p.C₀ = rate →
+    0 < p.η →
+      p.η ≤ 1 / 20 →
+        ∃ N₀, ∀ (b : ℕ), N₀ ≤ b → (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 40) → ClearedCuts p b
+@bridge_input_of : ∀ {Φ : BaseFamily} {p : Joint.Params},
+  p.C₀ = rate → 0 < p.η → p.η ≤ 1 / 20 → (∃ N₀, ∀ b ∈ Φ, N₀ ≤ b → ClearedCuts p b) → BridgeInput Φ p (density p)
+@bridge_input_comp : ∀ {Φ : BaseFamily} {p : Joint.Params},
+  p.C₀ = rate →
+    0 < p.η →
+      p.η ≤ 1 / 20 → (∀ b ∈ Φ, ∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 40) → BridgeInput Φ p (density p)
+@bridge_field_of : ∀ {Φ : BaseFamily},
+  (∀ (p : Joint.Params), p.C₀ = rate → 0 < p.η → p.η ≤ 1 / 20 → ∃ N₀, ∀ b ∈ Φ, N₀ ≤ b → ClearedCuts p b) →
+    ∀ (p : Joint.Params), p.C₀ = rate → 0 < p.η → p.η ≤ 1 / 20 → BridgeInput Φ p (density p)
+@bridge_field_comp : ∀ {Φ : BaseFamily} {κ : ℕ},
+  κ ≤ 40 →
+    (∀ b ∈ Φ, ∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ κ) →
+      ∀ (p : Joint.Params), p.C₀ = rate → 0 < p.η → p.η ≤ 1 / 20 → BridgeInput Φ p (density p)
+@clear_comp : ∀ {p : Joint.Params} {b a q κ : ℕ},
+  0 < b →
+    (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ κ) →
+      0 < q →
+        q ≤ Joint.height p b →
+          Joint.height p b ^ κ ≤ b ^ a → ∀ (r : ℤ), ∃ θ ∈ SparseWork.spectrum p b, ∃ z, ↑r * ↑b ^ a / ↑q = θ + ↑z
+'Niceness.SparseWork.bridge_field_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.bridge_field_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.bridge_input_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.bridge_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.sparse_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.primePow_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.every_large_base_of_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice_of_sites' depends on axioms: [propext, Classical.choice, Quot.sound]

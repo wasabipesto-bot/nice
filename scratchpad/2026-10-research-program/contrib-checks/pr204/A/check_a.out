@@ -1,0 +1,19 @@
+crt words 5596
+line identity (cases, fails) (17988, 0)
+line identity MUTANT 2r<i (cases, fails; fails expected) (11052, 9116)
+initial depth, worst excluded per level, p = 11 {1: 0, 2: 7}
+initial depth, worst excluded per level, p = 13 {1: 1, 2: 6}
+simple-root pairs 32640
+narrow classes 8339
+projection identity (parents, losing mass) (6, 6)
+2*sum(3/16)^k (to k=199) < 6/13 : True
+F_c(k) <= 2^k for k <= p//2, p < 400 : True
+lambda_s >= 3/4 for 12 <= b <= 10^5 : True
+lambda_s >= 3/4 fails at some b < 12 : [7]
+q0/2 - pi1 : 1/30
+1/6 - q0/4 - pi1/2 : 1/60
+pi1 < 1/6 : True
+3.1 exponent per i : -2/25
+(1): smallest i with (m-l)/2 >= i/400 + 1 : 160600
+(1): need p^(1/400-1/1000) > 1024, i.e. log2 p > : 20000/3
+section 8: first prime with all conditions, last failures (11, [7])

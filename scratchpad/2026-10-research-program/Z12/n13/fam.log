@@ -855,3 +855,93 @@
 2026-12-27T17:09:46Z check(base) check/LegB2Old.lean exit 0 seconds 4
 2026-12-27T17:09:56Z check(fam) check/LegB2.lean exit 0 seconds 4
 2026-12-27T17:10:07Z check(fam) check/Targets.lean exit 0 seconds 5
+2026-12-27T17:17:55Z ClearDyadic exit 0 seconds 26 warnings 0
+2026-12-27T17:18:00Z Fam.Clear exit 0 seconds 5 warnings 0
+REFUSED LowCoeff
+2026-12-27T17:18:10Z GridGram exit 0 seconds 5 warnings 0
+2026-12-27T17:18:15Z GridRestore exit 0 seconds 5 warnings 0
+2026-12-27T17:18:30Z CutTransform exit 0 seconds 15 warnings 0
+2026-12-27T17:18:34Z LowCoeff exit 0 seconds 4 warnings 0
+2026-12-27T17:18:40Z InnerMass exit 0 seconds 5 warnings 0
+2026-12-27T17:18:45Z TierMass exit 0 seconds 5 warnings 0
+2026-12-27T17:18:51Z TierPrice exit 0 seconds 6 warnings 0
+2026-12-27T17:18:56Z TierSum exit 0 seconds 5 warnings 0
+2026-12-27T17:19:01Z TierAll exit 0 seconds 5 warnings 0
+2026-12-27T17:19:06Z TierInverse exit 0 seconds 5 warnings 0
+2026-12-27T17:19:11Z BridgeInput exit 0 seconds 4 warnings 0
+2026-12-27T17:19:15Z SparseCut exit 0 seconds 4 warnings 0
+2026-12-27T17:19:20Z WordCut exit 0 seconds 4 warnings 0
+2026-12-27T17:19:25Z WeightedRows exit 0 seconds 5 warnings 0
+2026-12-27T17:21:03Z AssembleCut exit 0 seconds 98 warnings 0
+2026-12-27T17:21:09Z GuardScales exit 0 seconds 6 warnings 0
+2026-12-27T17:21:20Z BridgeWeights exit 0 seconds 11 warnings 0
+2026-12-27T17:21:25Z BridgeNormalize exit 0 seconds 5 warnings 0
+2026-12-27T17:21:29Z BridgeIdentity exit 0 seconds 4 warnings 0
+2026-12-27T17:21:34Z BridgeConclusion exit 0 seconds 4 warnings 0
+2026-12-27T17:21:43Z SparseAll exit 0 seconds 8 warnings 0
+2026-12-27T17:21:48Z TwoProducts exit 0 seconds 5 warnings 0
+2026-12-27T17:21:53Z MiddleWord exit 0 seconds 5 warnings 0
+2026-12-27T17:21:59Z UpperLayoutChoice exit 0 seconds 6 warnings 0
+2026-12-27T17:22:04Z UpperLayoutPacket exit 0 seconds 5 warnings 0
+2026-12-27T17:22:10Z PairedLayoutScale exit 0 seconds 6 warnings 0
+2026-12-27T17:22:16Z PairedLayoutChoice exit 0 seconds 6 warnings 0
+2026-12-27T17:22:21Z PairedLayoutPacket exit 0 seconds 4 warnings 0
+2026-12-27T17:22:27Z PairedLayoutBands exit 0 seconds 5 warnings 0
+2026-12-27T17:22:32Z PairedLayoutCover exit 0 seconds 5 warnings 0
+2026-12-27T17:22:38Z PairedLayoutF exit 0 seconds 5 warnings 0
+2026-12-27T17:22:43Z PairedNormalize exit 0 seconds 5 warnings 0
+2026-12-27T17:22:48Z UpperLayoutCanonical exit 0 seconds 5 warnings 0
+2026-12-27T17:22:54Z PairedLayoutWeighted exit 0 seconds 5 warnings 0
+2026-12-27T17:22:59Z PairedLayoutFull exit 0 seconds 5 warnings 0
+2026-12-27T17:23:03Z PairedLayoutRows exit 0 seconds 4 warnings 0
+2026-12-27T17:23:08Z PairedLayoutBudget exit 0 seconds 4 warnings 0
+2026-12-27T17:23:13Z PairedLayoutIdentity exit 0 seconds 4 warnings 0
+2026-12-27T17:23:18Z PairedLayoutInput exit 0 seconds 4 warnings 0
+2026-12-27T17:23:23Z PairedLayoutValid exit 0 seconds 5 warnings 0
+2026-12-27T17:23:28Z PairedLayoutGood exit 0 seconds 5 warnings 0
+2026-12-27T17:23:34Z PairedLayoutBound exit 0 seconds 5 warnings 0
+2026-12-27T17:23:39Z PairedLayoutFinal exit 0 seconds 4 warnings 0
+2026-12-27T17:23:44Z PairedNumbers exit 0 seconds 5 warnings 0
+2026-12-27T17:23:50Z PairedRates exit 0 seconds 5 warnings 0
+2026-12-27T17:23:55Z ParticleCopies exit 0 seconds 5 warnings 1
+2026-12-27T17:23:59Z ParticleEdges exit 0 seconds 4 warnings 2
+2026-12-27T17:24:04Z ManyBudgets exit 0 seconds 4 warnings 0
+2026-12-27T17:24:10Z ManyScales exit 0 seconds 5 warnings 0
+2026-12-27T17:24:15Z ManyScaled exit 0 seconds 5 warnings 0
+2026-12-27T17:24:20Z ParticleLift exit 0 seconds 5 warnings 1
+2026-12-27T17:24:25Z ParticleActual exit 0 seconds 4 warnings 0
+2026-12-27T17:24:30Z PairedCancel exit 0 seconds 4 warnings 0
+2026-12-27T17:24:35Z WindowWidth exit 0 seconds 4 warnings 0
+2026-12-27T17:24:40Z PairedChoice exit 0 seconds 4 warnings 0
+2026-12-27T17:24:45Z MiddleBand exit 0 seconds 4 warnings 18
+2026-12-27T17:24:51Z MiddlePositions exit 0 seconds 5 warnings 0
+2026-12-27T17:24:56Z MiddleFar exit 0 seconds 5 warnings 0
+2026-12-27T17:25:01Z MiddleUniform exit 0 seconds 4 warnings 0
+2026-12-27T17:25:07Z MiddlePrior exit 0 seconds 5 warnings 0
+2026-12-27T17:25:17Z OneProduct exit 0 seconds 5 warnings 0
+2026-12-27T17:25:22Z UpperLayoutBlocks exit 0 seconds 5 warnings 0
+2026-12-27T17:25:27Z UpperLayoutValid exit 0 seconds 5 warnings 0
+2026-12-27T17:25:32Z UpperLayoutCopy exit 0 seconds 5 warnings 0
+2026-12-27T17:25:38Z UpperLayoutFour exit 0 seconds 5 warnings 0
+2026-12-27T17:25:43Z UpperLayoutMoment exit 0 seconds 5 warnings 0
+2026-12-27T17:25:48Z UpperLayoutPlenty exit 0 seconds 5 warnings 0
+2026-12-27T17:25:53Z UpperComplete exit 0 seconds 5 warnings 0
+2026-12-27T17:25:57Z TwoWindows exit 0 seconds 4 warnings 0
+2026-12-27T17:26:02Z OnlyStrips exit 0 seconds 4 warnings 0
+2026-12-27T17:26:08Z StripRegion exit 0 seconds 6 warnings 0
+2026-12-27T17:26:13Z StripPieces exit 0 seconds 5 warnings 0
+2026-12-27T17:26:18Z ManyStripSmooth exit 0 seconds 5 warnings 0
+2026-12-27T17:26:23Z ManyStripEdges exit 0 seconds 4 warnings 1
+2026-12-27T17:26:29Z ManyStripTotal exit 0 seconds 6 warnings 0
+2026-12-27T17:26:34Z StripLayoutBands exit 0 seconds 5 warnings 0
+2026-12-27T17:26:47Z Joined exit 0 seconds 13 warnings 0
+2026-12-27T17:26:51Z Exact exit 0 seconds 4 warnings 0
+2026-12-27T17:26:56Z Audit exit 0 seconds 4 warnings 0
+2026-12-27T17:27:03Z Corollaries exit 0 seconds 6 warnings 0
+2026-12-27T17:27:08Z AuditR3 exit 0 seconds 4 warnings 0
+2026-12-27T17:27:13Z AuditR3Cor exit 0 seconds 4 warnings 0
+2026-12-27T17:27:42Z check(fam) check/LegB1Old.lean exit 0 seconds 4
+2026-12-27T17:27:49Z check(base) check/LegB1Old.lean exit 0 seconds 4
+2026-12-27T17:28:13Z check(fam) check/LegB1.lean exit 1 seconds 4
+2026-12-27T17:28:27Z check(fam) check/LegB1.lean exit 0 seconds 5
+2026-12-27T17:28:36Z check(fam) check/Targets.lean exit 0 seconds 5

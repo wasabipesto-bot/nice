@@ -1,0 +1,109 @@
+@clear_dyadic : ∀ {p : Audit.Joint.Params} {b a q : ℕ},
+  b ∈ primePowFamily →
+    0 < q →
+      q ≤ Audit.Joint.height p b →
+        Audit.Joint.height p b ≤ b ^ a → ∀ (r : ℤ), ∃ θ ∈ SparseWork.spectrum p b, ∃ z, ↑r * ↑b ^ a / ↑q = θ + ↑z
+@small_near : ∀ {p : Audit.Joint.Params} {b a m k : ℕ},
+  b ∈ primePowFamily →
+    2 ≤ b →
+      Audit.Joint.height p b ≤ b ^ a →
+        k ∈ smallAL (b ^ (a + m + a)) (Audit.Joint.height p b) →
+          NearGrid p b (b ^ a) (b ^ m) (↑k / ↑b ^ (a + m + a) * ↑b ^ a)
+@restore_coeff : ∀ {b a m k : ℕ} {p : Audit.Joint.Params},
+  b ∈ primePowFamily →
+    2 ≤ b →
+      Audit.Joint.height p b ≤ b ^ a →
+        k ∈ smallAL (b ^ (a + m + a)) (Audit.Joint.height p b) →
+          ∀ {f : Masks},
+            cap b f →
+              ‖fourierAL (b ^ (a + m + a)) (digitsAJ b (a + m + a) f) k -
+                    fourierAL (b ^ (a + m + a)) (projectedAL (SparseWork.spectrum p b) b a m f) k‖ ≤
+                loss (Audit.Joint.height p b) (b ^ a) (b ^ m)
+@pack : {b s k a m ℓ : ℕ} →
+  {p : Audit.Joint.Params} →
+    b ∈ primePowFamily →
+      1 < b →
+        b ≤ 2 ^ s →
+          0 < k →
+            priceAL s ^ (4 * k) ≤ ↑b →
+              0 < Audit.Joint.height p b →
+                Audit.Joint.height p b ≤ b ^ a →
+                  (Audit.Joint.height p b + 1) ^ 4 ≤ b ^ ℓ →
+                    2 * ℓ ≤ m →
+                      (f : Masks) →
+                        cap b f →
+                          (F : ℕ → ℕ) →
+                            (∀ i < a + m + a, F i = 0 → ∃ β, f i = betaAL β) →
+                              sparseAL (a + m + a) k F → Rows b (Audit.Joint.height p b) k
+@make_rows : ∀ {b s a m w ℓ : ℕ} {p : Audit.Joint.Params} {f : Masks},
+  b ∈ primePowFamily →
+    2 ≤ b →
+      b ≤ 2 ^ s →
+        priceAL s ^ (4 * depth) ≤ ↑b →
+          2 ≤ Audit.Joint.height p b →
+            Audit.Joint.height p b ^ 40 ≤ b ^ a →
+              Audit.Joint.height p b ^ 40 ≤ b ^ m →
+                (Audit.Joint.height p b + 1) ^ 4 ≤ b ^ ℓ →
+                  2 * ℓ ≤ m →
+                    cap b f →
+                      ∀ {I : Finset ℕ} {L : ℕ},
+                        (∀ i < L, i ∉ I → ∃ β, f i = betaAL β) →
+                          thinAK I depth L w → L = w + (a + m + a) + w → ∃ u, RowSpec p b w a m f u
+@apply_rows : ∀ {b a l m w : ℕ} {p : Audit.Joint.Params} {f g : Masks},
+  b ∈ primePowFamily →
+    400000000 ≤ b →
+      Real.exp (100000000 * ↑b) ≤ ↑(Audit.Joint.height p b) →
+        10 * w ≤ rootLen b →
+          (∀ n ∈ A b, len b (n ^ 2) = w + (a + m + a) + w ∧ len b (n ^ 3) = w + (a + l + a) + w) →
+            Audit.Joint.guard p b = w + a →
+              a + m + a ≤ b →
+                a + l + a ≤ b →
+                  cap b f →
+                    cap b g →
+                      ∀ {u v : Rows b (Audit.Joint.height p b) depth},
+                        RowSpec p b w a m f u →
+                          RowSpec p b w a l g v →
+                            ‖∑ n ∈ A b, compareAt p b (w + (a + m + a) + w) (w + (a + l + a) + w) f g n‖ ≤
+                              Real.exp (-101 * ↑b) * ↑(A b).card
+@bridge_at : ∀ {b s n ℓ : ℕ} {p : Audit.Joint.Params},
+  p.C₀ = rate →
+    0 < p.η →
+      p.η ≤ 1 / 20 →
+        b ∈ primePowFamily →
+          400000000 ≤ b →
+            b ≤ 2 ^ s →
+              10 ≤ p.η * ↑b →
+                priceAL s ^ (4 * depth) ≤ ↑b →
+                  ↑ℓ ≤ p.η / 20 * ↑b →
+                    Audit.Joint.height p b ^ 40 ≤ b ^ ℓ →
+                      (Audit.Joint.height p b + 1) ^ 4 ≤ b ^ ℓ →
+                        n ∈ A b →
+                          ∀ {f g : Masks},
+                            FewMasks b (len b (n ^ 2)) (density p) f →
+                              FewMasks b (len b (n ^ 3)) (density p) g →
+                                ‖∑ y ∈ Audit.Circle.band b (len b (n ^ 2)),
+                                      compareAt p b (len b (n ^ 2)) (len b (n ^ 3)) f g y‖ ≤
+                                  Real.exp (-101 * ↑b) * ↑(A b).card
+@bridge_input : ∀ {p : Audit.Joint.Params}, p.C₀ = rate → 0 < p.η → p.η ≤ 1 / 20 → BridgeInput p (density p)
+@sparse_comparison : ∀ {p : Audit.Joint.Params},
+  p.C₀ = rate → 0 < p.η → p.η ≤ 1 / 20 → Audit.Circle.SparseEstimate p (density p)
+@choose_guard : ∀ {p : Audit.Joint.Params} {b ℓ : ℕ},
+  0 < p.η →
+    p.η ≤ 1 / 20 →
+      100 ≤ b →
+        10 ≤ p.η * ↑b →
+          ↑ℓ ≤ p.η / 20 * ↑b →
+            ∀ {I J : Finset ℕ},
+              ↑I.card ≤ density p * ↑b →
+                ↑J.card ≤ density p * ↑b →
+                  2 * ℓ ≤ Audit.Joint.guard p b ∧
+                    5 * Audit.Joint.guard p b ≤ rootLen b ∧
+                      2 * (depth * I.card) + 2 * (depth * J.card) < Audit.Joint.guard p b / 2 + 1
+@choose_cut : ∀ {k W L₂ L₃ : ℕ} (I J : Finset ℕ),
+  W ≤ L₂ → W ≤ L₃ → 2 * (k * I.card) + 2 * (k * J.card) < W → ∃ w < W, thinAK I k L₂ w ∧ thinAK J k L₃ w
+@choose_length : ∀ {p : Audit.Joint.Params},
+  p.C₀ = rate →
+    0 < p.η →
+      ∃ N,
+        ∀ b ≥ N,
+          ∃ ℓ, ↑ℓ ≤ p.η / 20 * ↑b ∧ Audit.Joint.height p b ^ 40 ≤ b ^ ℓ ∧ (Audit.Joint.height p b + 1) ^ 4 ≤ b ^ ℓ
