@@ -1,0 +1,128 @@
+0.31
+b=35 p=5 q=7 irregular=27 <= 3(p+q)=36: True
+ k=1 m=0 F=first  f_k=27 b*f_k/b^k=27.00 bracket=36 3(p+q)+3S=45 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=0 F=spread f_k=27 b*f_k/b^k=27.00 bracket=36 3(p+q)+3S=45 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=1 F=first  f_k=27 b*f_k/b^k=27.00 bracket=49 3(p+q)+3S=60 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=1 F=spread f_k=27 b*f_k/b^k=27.00 bracket=49 3(p+q)+3S=60 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=3 F=first  f_k=29 b*f_k/b^k=29.00 bracket=75 3(p+q)+3S=90 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=3 F=spread f_k=27 b*f_k/b^k=27.00 bracket=75 3(p+q)+3S=90 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=6 F=first  f_k=35 b*f_k/b^k=35.00 bracket=114 3(p+q)+3S=135 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=1 m=6 F=spread f_k=27 b*f_k/b^k=27.00 bracket=114 3(p+q)+3S=135 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=2 m=0 F=first  f_k=985 b*f_k/b^k=28.14 bracket=41 3(p+q)+3S=66 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=0 F=spread f_k=985 b*f_k/b^k=28.14 bracket=41 3(p+q)+3S=66 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=1 F=first  f_k=999 b*f_k/b^k=28.54 bracket=56 3(p+q)+3S=87 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=1 F=spread f_k=998 b*f_k/b^k=28.51 bracket=56 3(p+q)+3S=87 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=3 F=first  f_k=1079 b*f_k/b^k=30.83 bracket=86 3(p+q)+3S=129 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=3 F=spread f_k=1022 b*f_k/b^k=29.20 bracket=86 3(p+q)+3S=129 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=6 F=first  f_k=1225 b*f_k/b^k=35.00 bracket=131 3(p+q)+3S=192 maxbadz=0 (<= 17) checks=(True, True, True, True)
+ k=2 m=6 F=spread f_k=1070 b*f_k/b^k=30.57 bracket=131 3(p+q)+3S=192 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ k=3 m=0 F=first  f_k=36515 b*f_k/b^k=29.81 bracket=50 3(p+q)+3S=99 maxbadz=9 (<= 9) checks=(True, True, True, True)
+ k=3 m=0 F=spread f_k=36515 b*f_k/b^k=29.81 bracket=50 3(p+q)+3S=99 maxbadz=9 (<= 9) checks=(True, True, True, True)
+ k=3 m=1 F=first  f_k=37257 b*f_k/b^k=30.41 bracket=67 3(p+q)+3S=126 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=3 m=1 F=spread f_k=37249 b*f_k/b^k=30.41 bracket=67 3(p+q)+3S=126 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=3 m=3 F=first  f_k=39719 b*f_k/b^k=32.42 bracket=101 3(p+q)+3S=180 maxbadz=15 (<= 15) checks=(True, True, True, True)
+ k=3 m=3 F=spread f_k=38495 b*f_k/b^k=31.42 bracket=101 3(p+q)+3S=180 maxbadz=15 (<= 15) checks=(True, True, True, True)
+ k=3 m=6 F=first  f_k=42875 b*f_k/b^k=35.00 bracket=152 3(p+q)+3S=261 maxbadz=0 (<= 21) checks=(True, True, True, True)
+ k=3 m=6 F=spread f_k=40188 b*f_k/b^k=32.81 bracket=152 3(p+q)+3S=261 maxbadz=21 (<= 21) checks=(True, True, True, True)
+ALL OK: True
+rc=0
+0.31
+b=55 p=5 q=11 irregular=39 <= 3(p+q)=48: True
+ k=1 m=0 F=first  f_k=39 b*f_k/b^k=39.00 bracket=48 3(p+q)+3S=57 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=0 F=spread f_k=39 b*f_k/b^k=39.00 bracket=48 3(p+q)+3S=57 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=1 F=first  f_k=39 b*f_k/b^k=39.00 bracket=61 3(p+q)+3S=72 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=1 F=spread f_k=39 b*f_k/b^k=39.00 bracket=61 3(p+q)+3S=72 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=3 F=first  f_k=45 b*f_k/b^k=45.00 bracket=87 3(p+q)+3S=102 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=3 F=spread f_k=40 b*f_k/b^k=40.00 bracket=87 3(p+q)+3S=102 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=6 F=first  f_k=49 b*f_k/b^k=49.00 bracket=126 3(p+q)+3S=147 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=1 m=6 F=spread f_k=42 b*f_k/b^k=42.00 bracket=126 3(p+q)+3S=147 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=2 m=0 F=first  f_k=2222 b*f_k/b^k=40.40 bracket=53 3(p+q)+3S=78 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=0 F=spread f_k=2222 b*f_k/b^k=40.40 bracket=53 3(p+q)+3S=78 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=1 F=first  f_k=2251 b*f_k/b^k=40.93 bracket=68 3(p+q)+3S=99 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=1 F=spread f_k=2250 b*f_k/b^k=40.91 bracket=68 3(p+q)+3S=99 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=3 F=first  f_k=2578 b*f_k/b^k=46.87 bracket=98 3(p+q)+3S=141 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=3 F=spread f_k=2355 b*f_k/b^k=42.82 bracket=98 3(p+q)+3S=141 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=6 F=first  f_k=2788 b*f_k/b^k=50.69 bracket=143 3(p+q)+3S=204 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ k=2 m=6 F=spread f_k=2511 b*f_k/b^k=45.65 bracket=143 3(p+q)+3S=204 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ALL OK: True
+rc=0
+0.31
+b=77 p=7 q=11 irregular=45 <= 3(p+q)=54: True
+ k=1 m=0 F=first  f_k=45 b*f_k/b^k=45.00 bracket=54 3(p+q)+3S=63 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=0 F=spread f_k=45 b*f_k/b^k=45.00 bracket=54 3(p+q)+3S=63 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=1 F=first  f_k=46 b*f_k/b^k=46.00 bracket=67 3(p+q)+3S=78 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=1 F=spread f_k=45 b*f_k/b^k=45.00 bracket=67 3(p+q)+3S=78 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=3 F=first  f_k=53 b*f_k/b^k=53.00 bracket=93 3(p+q)+3S=108 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=3 F=spread f_k=49 b*f_k/b^k=49.00 bracket=93 3(p+q)+3S=108 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=6 F=first  f_k=61 b*f_k/b^k=61.00 bracket=132 3(p+q)+3S=153 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=1 m=6 F=spread f_k=50 b*f_k/b^k=50.00 bracket=132 3(p+q)+3S=153 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=2 m=0 F=first  f_k=3621 b*f_k/b^k=47.03 bracket=59 3(p+q)+3S=84 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=0 F=spread f_k=3621 b*f_k/b^k=47.03 bracket=59 3(p+q)+3S=84 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=1 F=first  f_k=3752 b*f_k/b^k=48.73 bracket=74 3(p+q)+3S=105 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=1 F=spread f_k=3679 b*f_k/b^k=47.78 bracket=74 3(p+q)+3S=105 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=3 F=first  f_k=4329 b*f_k/b^k=56.22 bracket=104 3(p+q)+3S=147 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=3 F=spread f_k=4062 b*f_k/b^k=52.75 bracket=104 3(p+q)+3S=147 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=6 F=first  f_k=4948 b*f_k/b^k=64.26 bracket=149 3(p+q)+3S=210 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ k=2 m=6 F=spread f_k=4277 b*f_k/b^k=55.55 bracket=149 3(p+q)+3S=210 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ALL OK: True
+rc=0
+0.31
+b=85 p=5 q=17 irregular=57 <= 3(p+q)=66: True
+ k=1 m=0 F=first  f_k=57 b*f_k/b^k=57.00 bracket=66 3(p+q)+3S=75 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=0 F=spread f_k=57 b*f_k/b^k=57.00 bracket=66 3(p+q)+3S=75 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=1 F=first  f_k=57 b*f_k/b^k=57.00 bracket=79 3(p+q)+3S=90 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=1 F=spread f_k=57 b*f_k/b^k=57.00 bracket=79 3(p+q)+3S=90 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=3 F=first  f_k=65 b*f_k/b^k=65.00 bracket=105 3(p+q)+3S=120 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=3 F=spread f_k=57 b*f_k/b^k=57.00 bracket=105 3(p+q)+3S=120 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=6 F=first  f_k=69 b*f_k/b^k=69.00 bracket=144 3(p+q)+3S=165 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=1 m=6 F=spread f_k=62 b*f_k/b^k=62.00 bracket=144 3(p+q)+3S=165 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=2 m=0 F=first  f_k=4984 b*f_k/b^k=58.64 bracket=71 3(p+q)+3S=96 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=0 F=spread f_k=4984 b*f_k/b^k=58.64 bracket=71 3(p+q)+3S=96 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=1 F=first  f_k=5037 b*f_k/b^k=59.26 bracket=86 3(p+q)+3S=117 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=1 F=spread f_k=5036 b*f_k/b^k=59.25 bracket=86 3(p+q)+3S=117 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=3 F=first  f_k=5740 b*f_k/b^k=67.53 bracket=116 3(p+q)+3S=159 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=3 F=spread f_k=5140 b*f_k/b^k=60.47 bracket=116 3(p+q)+3S=159 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=6 F=first  f_k=6124 b*f_k/b^k=72.05 bracket=161 3(p+q)+3S=222 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ k=2 m=6 F=spread f_k=5642 b*f_k/b^k=66.38 bracket=161 3(p+q)+3S=222 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ALL OK: True
+rc=0
+0.31
+b=143 p=11 q=13 irregular=63 <= 3(p+q)=72: True
+ k=1 m=0 F=first  f_k=63 b*f_k/b^k=63.00 bracket=72 3(p+q)+3S=81 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=0 F=spread f_k=63 b*f_k/b^k=63.00 bracket=72 3(p+q)+3S=81 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=1 F=first  f_k=64 b*f_k/b^k=64.00 bracket=85 3(p+q)+3S=96 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=1 F=spread f_k=63 b*f_k/b^k=63.00 bracket=85 3(p+q)+3S=96 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=3 F=first  f_k=71 b*f_k/b^k=71.00 bracket=111 3(p+q)+3S=126 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=3 F=spread f_k=63 b*f_k/b^k=63.00 bracket=111 3(p+q)+3S=126 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=6 F=first  f_k=81 b*f_k/b^k=81.00 bracket=150 3(p+q)+3S=171 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=1 m=6 F=spread f_k=69 b*f_k/b^k=69.00 bracket=150 3(p+q)+3S=171 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=2 m=0 F=first  f_k=9406 b*f_k/b^k=65.78 bracket=77 3(p+q)+3S=102 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=0 F=spread f_k=9406 b*f_k/b^k=65.78 bracket=77 3(p+q)+3S=102 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=1 F=first  f_k=9697 b*f_k/b^k=67.81 bracket=92 3(p+q)+3S=123 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=1 F=spread f_k=9553 b*f_k/b^k=66.80 bracket=92 3(p+q)+3S=123 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=3 F=first  f_k=10930 b*f_k/b^k=76.43 bracket=122 3(p+q)+3S=165 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=3 F=spread f_k=9863 b*f_k/b^k=68.97 bracket=122 3(p+q)+3S=165 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=6 F=first  f_k=12611 b*f_k/b^k=88.19 bracket=167 3(p+q)+3S=228 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ k=2 m=6 F=spread f_k=11079 b*f_k/b^k=77.48 bracket=167 3(p+q)+3S=228 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ALL OK: True
+rc=0
+0.31
+b=221 p=13 q=17 irregular=81 <= 3(p+q)=90: True
+ k=1 m=0 F=first  f_k=81 b*f_k/b^k=81.00 bracket=90 3(p+q)+3S=99 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=0 F=spread f_k=81 b*f_k/b^k=81.00 bracket=90 3(p+q)+3S=99 maxbadz=0 (<= 1) checks=(True, True, True, True)
+ k=1 m=1 F=first  f_k=82 b*f_k/b^k=82.00 bracket=103 3(p+q)+3S=114 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=1 F=spread f_k=81 b*f_k/b^k=81.00 bracket=103 3(p+q)+3S=114 maxbadz=0 (<= 3) checks=(True, True, True, True)
+ k=1 m=3 F=first  f_k=91 b*f_k/b^k=91.00 bracket=129 3(p+q)+3S=144 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=3 F=spread f_k=83 b*f_k/b^k=83.00 bracket=129 3(p+q)+3S=144 maxbadz=0 (<= 7) checks=(True, True, True, True)
+ k=1 m=6 F=first  f_k=102 b*f_k/b^k=102.00 bracket=168 3(p+q)+3S=189 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=1 m=6 F=spread f_k=88 b*f_k/b^k=88.00 bracket=168 3(p+q)+3S=189 maxbadz=0 (<= 13) checks=(True, True, True, True)
+ k=2 m=0 F=first  f_k=18594 b*f_k/b^k=84.14 bracket=95 3(p+q)+3S=120 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=0 F=spread f_k=18594 b*f_k/b^k=84.14 bracket=95 3(p+q)+3S=120 maxbadz=5 (<= 5) checks=(True, True, True, True)
+ k=2 m=1 F=first  f_k=19087 b*f_k/b^k=86.37 bracket=110 3(p+q)+3S=141 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=1 F=spread f_k=18858 b*f_k/b^k=85.33 bracket=110 3(p+q)+3S=141 maxbadz=7 (<= 7) checks=(True, True, True, True)
+ k=2 m=3 F=first  f_k=21527 b*f_k/b^k=97.41 bracket=140 3(p+q)+3S=183 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=3 F=spread f_k=19824 b*f_k/b^k=89.70 bracket=140 3(p+q)+3S=183 maxbadz=11 (<= 11) checks=(True, True, True, True)
+ k=2 m=6 F=first  f_k=24532 b*f_k/b^k=111.00 bracket=185 3(p+q)+3S=246 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ k=2 m=6 F=spread f_k=21659 b*f_k/b^k=98.00 bracket=185 3(p+q)+3S=246 maxbadz=17 (<= 17) checks=(True, True, True, True)
+ALL OK: True
+rc=0

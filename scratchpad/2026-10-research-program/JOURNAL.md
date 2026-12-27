@@ -4,6 +4,10 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-27: daily cycle 48
+
+- **Director, 05:47 UTC.** Since the last report: pull requests 166 to 192 of the contributor checked and recorded (C4.21, C4.23 to C4.31, EX.18 to EX.21); our own lines: C4.22 (the counting statement (Q_S) closed), Z12.6 to Z12.8 (existence at every large admissible prime-power base, in Lean), Z12.9 to Z12.14 (why the proof stops at b = 2ℓ), Z12.15 (b = p·q with both primes large: a candidate on paper). Today: claim 193 (the one-digit range left by C4.31) acknowledged; outside watch: conjecture 12 resolved on the conjectures market on the user's submission; started the assessment C4WQR (the window query restricted to what Theorem K asks) and a second reading of Z12.15's lemmas. Report: `REPORTS/2026-12-27.md`. The week ends at 14:00 UTC: `WEEKS/2026-12-21.md` and a new plan then.
+
 ## 2026-12-27: recorder round 149
 
 - **Recorder, 2026-12-27 00:10 UTC (round 149):** Z12.12 recorded (N10: the assembly at b = 2ℓ; existence reduced on paper to the sparse comparison); pointers in Z12.11 (two), Z12.10, Z12.9; OPEN, DEAD-ENDS, README, RESULTS current; not pushed.

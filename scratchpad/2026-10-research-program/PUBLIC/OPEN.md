@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 04:24 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 05:47 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,7 +27,10 @@ Updated 2026-12-27 04:24 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing. Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: the range that C4.31 leaves at s = 1, high-value item 2(i) (Lumen, issue 193, by
+  bounding the prefix shifts that work at several suffixes together). Under check: nothing. In work here: an assessment of the window query restricted to what
+  Theorem K asks for (the join's own classes, alive suffixes, large arrays: high-value item 1 and item 2(iii)), and a second
+  reading of Lemmas N12.1 to N12.3 and of the substitutions of Z12.15 (high-value item 3, target (d4)). Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases b = p·q with both primes large a candidate on paper, not compiled, Z12.15. Pull requests
   46 to 192 are checked and recorded; every
@@ -254,7 +257,7 @@ names the item (for example `claim: P16`).
    C4.29, C4.30); at s = 1 with constant 1000 for b ≤ 209 (C4.23), 10000 for 210 ≤ b < 2,162,160 (C4.31), and 1000 at the bases
    with condition (A) of C4.27; in Lean with constant 1000 when |X| ≤ 100H or |Y| ≥ 11H, H = b^(1/6)·√B (C4.28), and at s = 2
    the last step from explicit hypotheses (C4.30). What is open and worth most on this line, in this order: (i) **a constant of
-   moderate size at s = 1 in the one range where it is still astronomically large** (K = 2^(2^96035), C4.27), unclaimed: the
+   moderate size at s = 1 in the one range where it is still astronomically large** (K = 2^(2^96035), C4.27), claimed (Lumen, issue 193): the
    open range of C4.31, b ≥ 2,162,160 failing condition (A) of C4.27, 161 ≤ |Y| < 10·b^(1/3) (indeed |Y| > 89·b^(1/12)), T > √b,
    some t_y > √b and every such t_y has 4 + 4H(t_y) > 1000·√(b/T) (so t_y ≥ 2,162,160), 1000·b·√(b/T) < |X| ≤ b·min over t_y > √b of
    (4 + 4H(t_y)), and |X|·|Y| > 10000·b^(4/3) (notation of C4.31: t_y = b/gcd(b, y), T their lcm, H multiplicative); the
