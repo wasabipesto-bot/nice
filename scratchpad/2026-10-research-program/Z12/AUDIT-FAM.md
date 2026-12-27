@@ -3,8 +3,11 @@ ACCEPTED WITH RESERVATIONS (984c6ba): `Niceness.Fam.every_large_base_const`, `ma
 
 # FAM audit: independent audit of the generalisation to families of bases (commit 924fbbb, increment 984c6ba)
 
-Written 2026-12-27 by one agent of this program, working alone (`Z12/BRIEF-FAM-AUDIT.md`, with the rules and checks of
-`Z12/BRIEF-N5-AUDIT.md` and `Z12/BRIEF-N5-AUDIT2.md`); it took no part in the work or in the earlier audits. Labels as
+*Redacted by the research coordinator before publication: the labels of the builders' commits, the names of two patch
+files and of three briefs are replaced by descriptions in six places. Nothing else is changed.*
+
+Written 2026-12-27 by one agent of this program, working alone (under a brief of the coordinator, with the rules and
+checks of the two earlier audits' briefs; the briefs are not public); it took no part in the work or in the earlier audits. Labels as
 in `Z12/AUDIT-LEAN.md`: **[verified]** = checked by me, with how; **[read]** = read only; **[observed]** = seen in
 somebody else's record; **[claim]** = the builders' claim, unchecked; **[judgement]**. Evidence: `Z12/audit-fam/`
 (scripts, check files) and `Z12/audit-fam/eventeo-logs/` (logs, outputs); on eventeo `~/research/nice1-fam-audit/`
@@ -50,7 +53,7 @@ somebody else's record; **[claim]** = the builders' claim, unchecked; **[judgeme
 
 - `~/research/nice1-fam/tree` at stage 1 (19:09:50Z): HEAD = `main` = `924fbbb9b8a674368eb2e846c0761597a9a85ac3`, tree
   `6364644a…`, clean, no remote or `remote.*` configuration; a root whose tree is `8c27e8ed…` (= the tree of `4b7358e`),
-  then ten leg commits A1, A2, B3b, B4, B2, B1, C1, C2, C3, E1 (the brief says eleven legs). Head now `984c6ba`.
+  then ten commits of the builders (the brief says eleven steps; one of them was a reading and made no commit). Head now `984c6ba`.
 - Sources: `git archive 924fbbb` (tar sha256 `ebef2178…01b18e`), read-only: 513 `.lean` files = the 498 of `4b7358e`
   + 15 new (7 contributed, 8 `Fam/*`), none removed. A re-hash after all checks equals the list made before the build.
 - Order: the builders' order file, checked by our script against every project `import` (513 distinct modules, same
@@ -178,7 +181,7 @@ contributed file).
 - **`SparseWork.pack`:** hypothesis `b ∈ primePowFamily` → `b ∈ primePowBase`; its body now calls the new `pack_of`,
   with the same data fields (`size`, `f`, `g`, `err`); only the proof field `near` comes from a new lemma. The same
   rows in value [judgement]; proofs only.
-- **In substance (2), as claimed for "Leg C3":** `Bucket.Plenty`: two hypotheses added, gcd(R^15, d) < R^5 and
+- **In substance (2), as the builders claim for the upper estimate:** `Bucket.Plenty`: two hypotheses added, gcd(R^15, d) < R^5 and
   gcd(R^15, m(a)) < R^5 (fewer cases required: weaker). `UpperSlope.Retained`: field `dyadic` (∃ p e, p prime ∧
   R = p^e) removed; fields `mkeep`, `dkeep` (gcd(R^15, |m|) < R^5, gcd(R^15, |d|) < R^5) added (the script's
   "`dfree` changed" is a parser artefact: the new docstring after it). **Neither reaches any target's TYPE** (§B).
@@ -225,7 +228,7 @@ in reservations 1 and 3; bases with only the prime 2 are covered through the pri
 
 ## H. The patch on ivory is the diff **[verified]** (`audit-fam/norm_patch.py`)
 
-- `fam-after-legE1.patch` (368,367 bytes, sha256 `a9d79b85…19b9ecda2`) against our `diff -ruN` of the second audit's
+- The builders' cumulative patch for `924fbbb`, kept on ivory and not public (368,367 bytes, sha256 `a9d79b85…19b9ecda2`) against our `diff -ruN` of the second audit's
   sources and our archive (373,497 bytes): normalised **both 95 files, 4,555 added and 497 removed lines, 7,374 lines,
   sha256 `5d368b66c7e1a323dc1cb1c463be18065e3ede9fa66d6b287826df3f530bd665`: identical**, as claimed (15 new files,
   80 changed). Outside audited → 924fbbb: 141 files, 6,685 added, 1,310 removed lines.
@@ -236,14 +239,14 @@ in reservations 1 and 3; bases with only the prime 2 are covered through the pri
 ## Increment to 984c6ba
 
 - **1. The diff [verified].** `~/research/nice1-fam/tree`: HEAD = `main` = `984c6ba360c22b2838a71e676ae6dde73b4928b8`
-  (tree `ecea8c00…`), clean, no remote; `924fbbb` → `6722f2f` ("R5-1", 7 files) → `984c6ba` ("R5-2", 2 files).
+  (tree `ecea8c00…`), clean, no remote; `924fbbb` → `6722f2f` (7 files) → `984c6ba` (2 files).
   `git archive 984c6ba` (tar sha256 `5d33f20d…12f4b`): 522 files. `diff -ruN` against our 924fbbb sources: **exactly
   the nine added files** (`Guard`, `Clearing`, `Components`, `Transfer`, `Family`, `Fam.ConstClear`,
   `Fam.ConstTransfer`, `Fam.ConstExterior`, `Fam.ConstFamilies`), 958 added lines, **0 removed lines, no existing
   file changed**. The builders' order file (outside the tree) gained exactly these nine names (inserted before
   `AuditR3`, `AuditR3Cor`); 522 distinct modules, 0 import-order violations. The five contributed files: sha256 equal
   to the public working copy `contrib/lumen/linear-guard/` (clean, at `8da78a54`): `63134a56…` Guard, `429c9250…`
-  Clearing, `0cbfad0c…` Components, `5abb39d2…` Transfer, `ea7d6cb7…` Family. `fam-after-legR5-2.patch` (418,945
+  Clearing, `0cbfad0c…` Components, `5abb39d2…` Transfer, `ea7d6cb7…` Family. The builders' cumulative patch for `984c6ba`, not public (418,945
   bytes, sha256 `9aff1098…f2c87`) against our diff of the second audit's sources and the 984c6ba archive: normalised
   **both 104 files, 5,513 added and 497 removed lines, 8,368 lines, sha256 `cc11e09d…aad0bc`: identical**.
 - **2. Escape hatches and definitions [verified]** (`scan-inc.out`, `defs-inc.out`). In the nine files: no

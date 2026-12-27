@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 20:53 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 21:01 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,10 +27,10 @@ Updated 2026-12-27 20:53 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: full common heads in family G against a low set and the window (issue 207; item 1 (b)). Under check: a count of prefixes for a shortened test on the three-part family (pull request 206, `contrib/lumen/paired-heads/`, written, no Lean; item 8). In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: full common heads in family G against a low set and the window (issue 207; item 1 (b)). Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
-  46 to 204 are checked and recorded; every
+  46 to 206 are checked and recorded; every
   claim up to issue 205 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
@@ -255,6 +255,11 @@ Updated 2026-12-27 20:53 UTC. To work on an item of section 2 or 3, first open a
   distinct nonzero low digits of y², y³ (y = R^s·η): the suffix half of C4.35's construction at infinitely many bases; a
   written proof read twice, four Lean files of local lemmas; nothing about (X) or conjecture 4 (`contrib/lumen/offset-words/`;
   `EXPERIMENTS.md` C4.36).
+- **A count of prefixes for a shortened test** (contributed by Lumen, pull request 206, checked twice here:
+  `contrib-checks/pr206/`): at bases b = p·2^α·5^γ with p a large prime, the multiples x of M_x whose first d = ⌊θs⌋ digits of
+  each common head are repetition-free, nonzero and outside E₀ (θ < 4/9) have the random-model proportion; a written
+  argument, one part (the re-run of C4.36 at larger R) checked in outline only; nothing in Lean; not (X), nothing on
+  conjecture 4 (`contrib/lumen/paired-heads/`; `EXPERIMENTS.md` C4.37).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -284,8 +289,8 @@ independent rebuild**.
    allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real lists at small
    bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in one three-part family a construction
    lacks on paper only the prefix count (X) (item 8 below; `W3/C4-AP.md` §1.1): the suffix half (Y0) is proved on paper at
-   infinitely many of its bases (C4.36, contributed; threshold not effective), and the rectangle is empty at the bases
-   computed (C4.35); a side question of low value: (Y0) at a small fixed P such as P = 3, proved only for b = 2P and b = 15; (c) any lemma toward the bound of
+   infinitely many of its bases (C4.36, contributed; threshold not effective), for (X) the first d < 4s/9 digits of each head are counted on paper
+   (C4.37, contributed; a shortened test, not (X)), and the rectangle is empty at the bases computed (C4.35); a side question of low value: (Y0) at a small fixed P such as P = 3, proved only for b = 2P and b = 15; (c) any lemma toward the bound of
    SMK_≥ (no method toward it is in the record). On the refuting side nothing is known without a hardness assumption: the
    pinned bound pays for the output, so (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each, every
    pair passing) contradicts nothing by itself; it is only necessary for a pointwise reduction from Orthogonal Vectors, which
@@ -349,7 +354,10 @@ independent rebuild**.
    x of one modulus Mx in [U/b, U), in one class mod b − 1, whose list D(x) of common leading digits of the squares and
    cubes of the ends of [xB, xB + B) is duplicate-free inside a prescribed set of b − 1 − 2s digits; wanted: at least
    2^(b^c) of them (or 2^(cb) with one prescribed set) at infinitely many b. With (Y0), proved on paper at those bases
-   (C4.36), it gives all-pass rectangles (C4.35, Theorem TZ); it decides nothing about conjecture 4 itself.
+   (C4.36), it gives all-pass rectangles (C4.35, Theorem TZ); it decides nothing about conjecture 4 itself. Current state:
+   the first d < 4s/9 digits of each head are counted on paper at infinitely many bases with large p (C4.37: the shortened
+   test D_d has the random-model proportion); open: the remaining digits up to s in each head (in the random model a
+   survivor passes them with probability about e^(−0.047b)), any fixed small p, a prescribed E₀.
 
 ### Problems posed to the contributor (2026-12-21)
 
