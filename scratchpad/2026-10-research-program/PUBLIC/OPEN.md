@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 12:38 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 14:07 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,7 +27,10 @@ Updated 2026-12-27 12:38 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing. Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: nothing. Under check: nothing. In work here: (i) a machine check of the candidate for bases with large
+  prime-power components (Z12.15 to Z12.17): a Lean compile of the generalised existence proof with the family in place,
+  first with the four places as explicit hypotheses (high-value items 3(b) and 3(d)); (ii) conjecture 4: all-pass
+  rectangles on valid lists, a bound that excludes sides 2^(c·b) or a construction (high-value item 1, statement (b)). Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases all of whose prime-power components are large a candidate on paper, not compiled, Z12.15 to Z12.17. Pull requests
   46 to 200 are checked and recorded; every
@@ -265,7 +268,7 @@ names the item (for example `claim: P16`).
    and SMK_≥, the same when both sides have at least (b·2^b)^(1−2δ) entries: both lie between conjecture 4 and the dense bound,
    and whether SMK_≥ is easier than the dense bound, or follows from it, is open. Open and takeable: (a) whether the dense
    bound gives SMK_≥ on single-mask inputs below about (b·2^b)^(2−η) (padding gives it above); (b) a single-mask all-pass
-   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound that excludes one: the bound on record (C4.34,
+   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound that excludes one (in work here): the bound on record (C4.34,
    contributed) holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned lengths, and
    allows sides up to about B^(1/2), far above 2^(c·b); (c) any lemma toward the bound of
    SMK_≥ (no method toward it is in the record). On the refuting side nothing is known without a hardness assumption: the
@@ -297,7 +300,7 @@ names the item (for example `claim: P16`).
    blocked, not refuted; restricting to odd n leaves the same statement on the mixed diagonal (Z12.14). The digit statement is
    a target of its own, since a proof of it would reopen the route: for every odd c < 2^f, a < f ≤ f* = O(b), c·ℓ^f has of
    order b/ln b base-2ℓ digits away from any common value; (b) **a machine check
-   of the reduction**: the generalised proof compiled with the family replaced by these bases and the four sites as hypotheses,
+   of the reduction** (in work here, as the first stage of the check of (d)): the generalised proof compiled with the family replaced by these bases and the four sites as hypotheses,
    with the consumers of the sparse step among the restated steps (it would also settle the one gap of the census); then the
    paper replacements in Lean; (c) the parts read by nobody (the outside paper's §15 beyond line 1380, `SceneAG.lower/.upper/.cross`,
    `choose_cut`); the per-step form of the transfer stays open and is not needed; (d) bases all of whose prime-power components are
@@ -308,7 +311,7 @@ names the item (for example `claim: P16`).
    two to nine whole prime-power components each above b^(1/10), even bases included (Z12.16, contributed). All of it is
    conditional on the census of the remaining steps with its one known gap, and each extension on a wiring of the package's
    declarations that is described and not compiled; a compile with the family in place would settle the census, the gap and
-   the wirings. Open on it: (d1) **components between b^(1/40) and b^(1/10)**: the margins of the two extensions together are
+   the wirings (in work here). Open on it: (d1) **components between b^(1/40) and b^(1/10)**: the margins of the two extensions together are
    right as arithmetic, the steps of Z12.16 were checked at b^(1/10) only; (d2) **a component below the clearing threshold
    b^(1/40)**, where the clearing lemma stops: this includes b = 2ℓ (targets (a) to (c) above) and every base with a small
    prime-power component; (d3) **an effective threshold** for the family (the candidate's is at least 2^120000).
