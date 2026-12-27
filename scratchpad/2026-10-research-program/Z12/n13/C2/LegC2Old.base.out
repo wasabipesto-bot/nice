@@ -1,0 +1,700 @@
+BaseAG : ℕ → ℕ → ℕ → ℕ → Prop
+@separateAG : ∀ {Q W R U V : ℕ},
+  BaseAG R W Q U →
+    ∀ {r j C : ℤ},
+      V ≤ U * R ^ 10 ∨ U * R ^ 10 ∣ V ∧ r ≠ 0 →
+        |r| ≤ ↑R → |j| ≤ ↑R → 0 < C → C < ↑R ^ 700 → r * ↑U + j * ↑V ≠ 0 → ¬↑R ^ 42 * ↑W ∣ C * (r * ↑U + j * ↑V)
+@quadAG : ∀ {Q W R U V : ℕ},
+  BaseAG R W Q U →
+    ∀ {r j : ℤ},
+      V ≤ U * R ^ 10 ∨ U * R ^ 10 ∣ V ∧ r ≠ 0 →
+        |r| ≤ ↑R →
+          |j| ≤ ↑R →
+            r * ↑U + j * ↑V ≠ 0 →
+              ∀ {d : ℕ}, 0 < d → d ≤ R ^ 2 → ∀ (b : ℤ), cleanAG W (R ^ 300) (↑d * (3 * (r * ↑U + j * ↑V)) * ↑(R ^ 42)) b
+@linearAG : ∀ {Q W R U : ℕ},
+  BaseAG R W Q U →
+    ∀ {r v : ℤ}, |r| ≤ ↑R → |v| ≤ ↑R → r ≠ 0 → v ≠ 0 → ∀ {d : ℕ}, 0 < d → d ≤ R ^ 2 → ¬↑W ∣ ↑d * (-6 * r * ↑U * v)
+@cube_fitAG : ∀ {Q W R T U V : ℕ},
+  BaseAG R W Q U →
+    ∀ {r j y : ℤ},
+      V ≤ U * R ^ 10 ∨ U * R ^ 10 ∣ V ∧ r ≠ 0 →
+        |r| ≤ ↑R →
+          |j| ≤ ↑R →
+            (r * ↑U + j * ↑V = 0 → r ≠ 0 ∧ ∃ v, v ≠ 0 ∧ |v| ≤ ↑R ∧ ↑W ∣ ↑V * (y - v)) →
+              ∀ (x : ℕ),
+                T ≤ R ^ 2 →
+                  fitsAG (R ^ 42) W x T (R ^ 300) (mixAG (cubeAG (R ^ 42) W x U 0) (cubeAG (R ^ 42) W x V y) r j)
+@square_fitAG : ∀ {Q W R T U V : ℕ},
+  BaseAG R W Q U →
+    ∀ {r : ℤ},
+      |r| ≤ ↑R →
+        r ≠ 0 →
+          ∀ (j y : ℤ) (x : ℕ),
+            T ≤ R ^ 2 →
+              fitsAG (R ^ 42) W x T (R ^ 300) (mixAG (cubeAG (R ^ 42) W x U 0) (squareAG (R ^ 42) W x V y) r j)
+ratioAG : ℕ → ℕ → ℕ → Prop
+@ratio_powAG : ∀ {R U V p a b c : ℕ}, 0 < p → R = p ^ a → U = p ^ b → V = p ^ c → ratioAG R U V
+SceneAG : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset (ℕ → ℝ) → Prop
+@SceneAG.mode : ∀ {Q W R S H T U x i : ℕ} {I : Finset (ℕ → ℝ)},
+  SceneAG R W Q U x T S H i I →
+    ∀ {g : ℕ → ℝ},
+      g ∈ I →
+        ∀ {ex : ℤ → ℤ → Prop},
+          (∀ (r j : ℤ),
+              r ≠ 0 →
+                |r| ≤ ↑R →
+                  |j| ≤ ↑R → ¬ex r j → fitsAG (R ^ 42) W x T (R ^ 300) (mixAG (cubeAG (R ^ 42) W x U 0) g r j)) →
+            modesAF H S (cubeAG (R ^ 42) W x U 0 i) (g i) ex
+@SceneAG.paired : ∀ {Q W R S H T U x i : ℕ} {I : Finset (ℕ → ℝ)},
+  SceneAG R W Q U x T S H i I →
+    ∀ {v : ℤ},
+      v ≠ 0 →
+        |v| ≤ ↑R →
+          cubeAG (R ^ 42) W x U v ∈ I →
+            ∀ {r j : ℤ},
+              r.natAbs ≤ S ^ 10 →
+                j.natAbs ≤ S ^ 10 →
+                  r ≠ 0 ∨ j ≠ 0 →
+                    ∀ (N : ℕ), dirAC N (↑r * cubeAG (R ^ 42) W x U 0 i + ↑j * cubeAG (R ^ 42) W x U v i) ≤ 160 * ↑T
+@SceneAG.square : ∀ {Q W D R S K H T U V x i : ℕ} {I : Finset (ℕ → ℝ)},
+  SceneAG R W Q U x T S H i I →
+    ∀ {y : ℤ},
+      squareAG (R ^ 42) W x V y ∈ I → alternativesAF H S K D (cubeAG (R ^ 42) W x U 0 i) (squareAG (R ^ 42) W x V y i)
+@SceneAG.cross : ∀ {Q W D R S K H T U V x i : ℕ} {I : Finset (ℕ → ℝ)},
+  SceneAG R W Q U x T S H i I →
+    ∀ {y v : ℤ},
+      cubeAG (R ^ 42) W x V y ∈ I →
+        ratioAG R U V →
+          v ≠ 0 →
+            |v| ≤ ↑R →
+              ↑W ∣ ↑V * (y - v) → alternativesAF H S K D (cubeAG (R ^ 42) W x U 0 i) (cubeAG (R ^ 42) W x V y i)
+@SceneAG.far : ∀ {Q W D R S K H T U V x i : ℕ} {I : Finset (ℕ → ℝ)},
+  SceneAG R W Q U x T S H i I →
+    ∀ {y : ℤ},
+      cubeAG (R ^ 42) W x V y ∈ I →
+        R * V < U → alternativesAF H S K D (cubeAG (R ^ 42) W x U 0 i) (cubeAG (R ^ 42) W x V y i)
+@SceneAG.lower : ∀ {Q W D R S K H T U V x i : ℕ} {I : Finset (ℕ → ℝ)},
+  SceneAG R W Q U x T S H i I →
+    ∀ {y : ℤ} {d : ℕ},
+      cubeAG (R ^ 42) W x V y ∈ I →
+        ratioAG R U V →
+          V = U * d → K ∣ d → alternativesAF H S K D (cubeAG (R ^ 42) W x U 0 i) (cubeAG (R ^ 42) W x V y i)
+@upper_relationAG : ∀ {Q W R U V : ℕ},
+  BaseAG R W Q U →
+    ∀ {y : ℤ} {d : ℕ},
+      U = V * d →
+        ↑R ^ 42 * ↑W ∣ ↑U * y → ∀ (x i : ℕ), ∃ n, cubeAG (R ^ 42) W x U 0 i = ↑d * cubeAG (R ^ 42) W x V y i + ↑n
+@SceneAG.upper : ∀ {Q W D R S K H T U V x i : ℕ} {I : Finset (ℕ → ℝ)},
+  SceneAG R W Q U x T S H i I →
+    ∀ {y : ℤ} {d : ℕ},
+      cubeAG (R ^ 42) W x V y ∈ I →
+        U = V * d →
+          D ≤ d → ↑R ^ 42 * ↑W ∣ ↑U * y → alternativesAF H S K D (cubeAG (R ^ 42) W x U 0 i) (cubeAG (R ^ 42) W x V y i)
+@SceneAG.disc : ∀ {Q W R S H T U x i : ℕ} {I : Finset (ℕ → ℝ)},
+  SceneAG R W Q U x T S H i I →
+    ∀ [inst : NeZero (R ^ 42 * W)] {v : ℤ},
+      v ≠ 0 →
+        |v| ≤ ↑R →
+          cubeAG (R ^ 42) W x U v ∈ I →
+            ∀ (d : ℕ),
+              0 < d →
+                S ^ 10 ≤ R ^ 42 * W →
+                  discAE R (slopeAF (R ^ 42 * W) (numeratorAG (R ^ 42) x U 0 i))
+                    (slopeAF (R ^ 42 * W) (numeratorAG (R ^ 42) x U v i)) (cyclicAE (R ^ 42 * W))
+                    (cyclicAE (R ^ 42 * W)) (rectLossAG R (R ^ 42 * W) (S ^ 10) d (160 * ↑T) / ↑R)
+@SceneAG.rectangle : ∀ {Q W R S H U x i : ℕ} {I : Finset (ℕ → ℝ)},
+  SceneAG R W Q U x (degreeAG S) S H i I →
+    ∀ [inst : NeZero (R ^ 42 * W)] {v : ℤ},
+      v ≠ 0 →
+        |v| ≤ ↑R →
+          cubeAG (R ^ 42) W x U v ∈ I →
+            256 ≤ S →
+              S ^ 100 ≤ R →
+                discAE R (slopeAF (R ^ 42 * W) (numeratorAG (R ^ 42) x U 0 i))
+                  (slopeAF (R ^ 42 * W) (numeratorAG (R ^ 42) x U v i)) (cyclicAE (R ^ 42 * W)) (cyclicAE (R ^ 42 * W))
+                  (264 / ↑S ^ 4)
+@feeAG : ∀ {P W R J L p₀ c u j e : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              ∀ (x : ℕ) (a b : ℤ) (t : ℝ),
+                ‖weightedAC J W (diffAC (R ^ 42) P W c x) (phaseAG (R ^ 42) W x a b t) -
+                      ∑ i ∈ Finset.range W, AuxNiceness.C3.turnZ (phaseAG (R ^ 42) W x a b t i)‖ ≤
+                  ↑J * (8 * ↑W / ↑L)
+@totalAG : ∀ {P W R J L p₀ c u j e : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e → L = p₀ ^ j → 0 < P → ∀ (x : ℕ), |massAC J W (diffAC (R ^ 42) P W c x) - ↑W| ≤ ↑J * (8 * ↑W / ↑L)
+@smallAG : ∀ {P W R M J L T p₀ c u j e x : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              0 < M →
+                ∀ {f : ℕ → ℝ}, fitsAG (R ^ 42) W x T M f → smallAC J W T (diffAC (R ^ 42) P W c x) f (costAG W J L M)
+@exceptionalAG : ∀ {P W R J L T p₀ c u j e : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              ∀ (x : ℕ),
+                0 < T →
+                  T ≤ R ^ 2 →
+                    ∀ (B : ℕ) (f : ℕ → ℝ) (I : Finset (ℕ → ℝ)),
+                      ∑ i ∈ exceptAG (R ^ 42) W x T (R ^ 300) B f I, fejAB J (diffAC (R ^ 42) P W c x i) ≤
+                        20 * ↑I.card * (2 * ↑B + 1) ^ 2 * ↑W / ↑T
+@section15AG : ∀ {P Q W R S J L U p₀ c u j e : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              BaseAG R W Q U →
+                256 ≤ S →
+                  S ^ 100 ≤ R →
+                    ∀ (x : ℕ) (I : Finset (ℕ → ℝ)),
+                      ∃ B,
+                        ∑ i ∈ B, fejAB J (diffAC (R ^ 42) P W c x i) ≤ 57600 * ↑I.card * ↑W / ↑S ^ 10 ∧
+                          ∀ i < W, i ∉ B → SceneAG R W Q U x (degreeAG S) S R.sqrt i I
+@delta_fitAG : ∀ {Q W R T U : ℕ},
+  BaseAG R W Q U →
+    ∀ {v : ℤ},
+      v ≠ 0 → |v| ≤ ↑R ^ 17 → ∀ (x : ℕ), T ≤ R ^ 2 → fitsAG (R ^ 42) W x T (R ^ 300) (separationAG (R ^ 42) Q x v)
+@total_boundAG : ∀ {P W R J L p₀ c u j e : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u → W = p₀ ^ e → L = p₀ ^ j → 0 < P → ∀ (x : ℕ), massAC J W (diffAC (R ^ 42) P W c x) ≤ 3 * ↑W
+@arc_boundAG : ∀ {P W R K J L p₀ c u j e : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              ∀ (x : ℕ),
+                0 < K →
+                  K ≤ R ^ 2 →
+                    ∀ {f : ℕ → ℝ},
+                      fitsAG (R ^ 42) W x (R ^ 2) (R ^ 300) f →
+                        ∀ (b : ℝ), ∑ i ∈ arcAG W K f b, fejAB J (diffAC (R ^ 42) P W c x i) ≤ 1280 * ↑W / ↑K
+@pair_averageAG : ∀ {P W D R K M J L : ℕ} [inst : NeZero K] [NeZero M] {p₀ c u j e : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              ∀ (x : ℕ),
+                K ≤ R ^ 2 →
+                  ∀ (hd : M = K * D) (f : ZMod K → ℂ) (n : ℕ) (p q δ : ℕ → ℝ),
+                    fitsAG (R ^ 42) W x (R ^ 2) (R ^ 300) δ →
+                      (∀ i ∈ Finset.range W, ∃ a, (q i - p i) / ↑K = δ i + ↑a) →
+                        ∀ (z : ZMod M),
+                          ∑ i ∈ Finset.range W,
+                              fejAB J (diffAC (R ^ 42) P W c x i) *
+                                √(powerAE (n + 1) (sliceAE (embedAF hd) (twinsAG f (p i) (q i)) z)) ≤
+                            1280 * ↑W * √(powerAE (n + 2) f)
+@pair_gridAG : ∀ {P W D R K M J L : ℕ} [inst : NeZero K] [inst_1 : NeZero M] {p₀ c u j e : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              ∀ (x : ℕ),
+                K ≤ R ^ 2 →
+                  ∀ (hd : M = K * D) (f : ZMod K → ℂ) (n : ℕ) (p q δ : ℕ → ℝ),
+                    fitsAG (R ^ 42) W x (R ^ 2) (R ^ 300) δ →
+                      (∀ i ∈ Finset.range W, ∃ a, (q i - p i) / ↑K = δ i + ↑a) →
+                        ∑ i ∈ Finset.range W,
+                            fejAB J (diffAC (R ^ 42) P W c x i) *
+                              ∑ z,
+                                1 / ↑(Fintype.card (ZMod M)) *
+                                  √(powerAE (n + 1) (sliceAE (embedAF hd) (twinsAG f (p i) (q i)) z)) ≤
+                          1280 * ↑W * √(powerAE (n + 2) f)
+@separation_averageAG : ∀ {P Q W D R K M J L U p₀ c u j e Z : ℕ} [inst : NeZero K] [inst_1 : NeZero M],
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              ∀ (x : ℕ),
+                K ≤ R ^ 2 →
+                  ∀ (hd : M = K * D) (f : ZMod K → ℂ) (n : ℕ),
+                    BaseAG R W (R ^ 39 * Q) U →
+                      M = R ^ 78 * Q * Z →
+                        ∀ {v : ℤ},
+                          v ≠ 0 →
+                            |v| ≤ ↑R ^ 17 →
+                              ∑ i ∈ Finset.range W,
+                                  fejAB J (diffAC (R ^ 42) P W c x i) *
+                                    ∑ z,
+                                      1 / ↑(Fintype.card (ZMod M)) *
+                                        √(powerAE (n + 1)
+                                            (sliceAE (embedAF hd)
+                                              (twinsAG f (interceptAG K (R ^ 42) M Q x 0 i)
+                                                (interceptAG K (R ^ 42) M Q x (↑R ^ 39 * ↑Q * ↑Z * v) i))
+                                              z)) ≤
+                                1280 * ↑W * √(powerAE (n + 2) f)
+@BaseAG.dy_pow : ∀ {Q W R U p₀ : ℕ}, Nat.Prime p₀ → BaseAG R W Q U → (∃ e, W = p₀ ^ e) → ∃ u, R = p₀ ^ u
+@ratiosAH : ∀ {Q W R U p₀ k : ℕ},
+  Nat.Prime p₀ → BaseAG R W Q U → W = p₀ ^ k → ∀ (b : BandAB (R ^ 42 * W)), ratioAG R U (scaleAH b)
+@possible_blockAH : ∀ {Q W R S K H T U x i : ℕ} {τ : ℝ} {p₀ e : ℕ},
+  Nat.Prime p₀ →
+    W = p₀ ^ e →
+      ∀ {h v : ℤ},
+        v ≠ 0 →
+          |v| ≤ ↑R →
+            ↑W ∣ h →
+              ↑Q ∣ h →
+                ∀ {l : List (BlockAH (R ^ 42 * W))},
+                  SceneAG R W Q U x T S H i (slopesAH (R ^ 42) W x U v l) →
+                    ∀ b ∈ l,
+                      shapeAH R W U K S τ b.band →
+                        b.offset = 0 ∨ b.offset = h ∨ b.offset = v ∨ b.offset = v + h →
+                          possibleAH K S H τ (↑(numeratorAG (R ^ 42) x U 0 i) / ↑(R ^ 42 * W))
+                            (b.win (rootAH (R ^ 42) x i))
+@integratedAH : ∀ {P W D N R S K M J L T x : ℕ} {τ : ℝ} {p₀ c u j e : ℕ} [inst : NeZero K] [inst_1 : NeZero M],
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              ∀ (hd : M = K * D),
+                256 ≤ S →
+                  0 < τ →
+                    τ ≤ 1 →
+                      ↑K ≤ 8 * ↑S ^ 3 * τ →
+                        ∀ (l : List (BlockAH M)),
+                          l ≠ [] →
+                            ∀ {f : ZMod K → ℂ},
+                              boundedAE f →
+                                ∀ (a X Y : ℕ → ℤ) (p q r t : ℕ → ℝ) (B : Finset ℕ),
+                                  ∑ i ∈ B, fejAB J (diffAC (R ^ 42) P W c x i) ≤ 57600 * ↑N * ↑W / ↑S ^ 10 →
+                                    ∑ i ∈ Finset.range W,
+                                          fejAB J (diffAC (R ^ 42) P W c x i) * debitAH R R.sqrt τ (a i) l 0 ≤
+                                        billAH R W R.sqrt T l.length 0 →
+                                      ∑ i ∈ Finset.range W,
+                                            fejAB J (diffAC (R ^ 42) P W c x i) * mainAH hd f l.length (p i) (q i) ≤
+                                          1280 * ↑W * √(powerAE (l.length + 2) f) →
+                                        (∀ i < W,
+                                            i ∉ B → ∀ b ∈ l, possibleAH K S R.sqrt τ (↑(X i) / ↑M) (b.win (a i))) →
+                                          (∀ i < W,
+                                              i ∉ B →
+                                                discAE R (slopeAF M (X i)) (slopeAF M (Y i)) (cyclicAE M) (cyclicAE M)
+                                                  (264 / ↑S ^ 4)) →
+                                            ∑ i ∈ Finset.range W,
+                                                fejAB J (diffAC (R ^ 42) P W c x i) *
+                                                  magAE R (rowAH l (a i) (X i) (Y i) f (p i) (q i) (r i) (t i)) ^
+                                                    2 ^ l.length ≤
+                                              denseCostAH R W T S K N l.length τ (powerAE (l.length + 2) f)
+@sep_baseAH : ∀ {Q W R U Z : ℕ}, BaseAG R W Q U → R ^ 42 * W = R ^ 78 * Q * Z → BaseAG R W (R ^ 39 * Q) (R ^ 39 * Z)
+DataAH : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ → Prop
+@rowsAH : ∀ {P Q W D R S K J L T U : ℕ} {τ : ℝ} {c Z : ℕ} [inst : NeZero K] [inst_1 : NeZero (R ^ 42 * W)]
+  {f : ZMod K → ℂ} {p₀ : ℕ},
+  DataAH p₀ R W L J c P Q U S K T τ →
+    ∀ (x : ℕ),
+      R ^ 42 * W = K * D →
+        R ^ 42 * W = R ^ 78 * Q * Z →
+          boundedAE f →
+            ∀ {v : ℤ},
+              v ≠ 0 →
+                |v| ≤ ↑R →
+                  ∀ (l : List (BlockAH (R ^ 42 * W))),
+                    l ≠ [] →
+                      (∀ b ∈ l, shapeAH R W U K S τ b.band) →
+                        (∀ b ∈ l,
+                            b.offset = 0 ∨ b.offset = stepAH R Q Z ↑c ∨ b.offset = v ∨ b.offset = v + stepAH R Q Z ↑c) →
+                          ∑ i ∈ Finset.range W,
+                              fejAB J (diffAC (R ^ 42) P W c x i) *
+                                magAE R (rawRowAH l U Q K f (rootAH (R ^ 42) x i) (stepAH R Q Z ↑c) v) ^ 2 ^ l.length ≤
+                            denseCostAH R W T S K (l.length + 1) l.length τ (powerAE (l.length + 2) f)
+@progressionAH : ∀ {P Q W D R S K M J L T U : ℕ} {τ : ℝ} {ι : Type} [inst : DecidableEq ι] {c Z : ℕ} [inst_1 : NeZero K]
+  [NeZero M] {I : Finset ι} {k : ι} {f : ZMod K → ℂ} {δ : ℝ} {p₀ : ℕ},
+  DataAH p₀ R W L J c P Q U S K T τ →
+    ∀ (x : ℕ),
+      M = R ^ 42 * W →
+        M = K * D →
+          M = R ^ 78 * Q * Z →
+            ∀ (d : ι → BandAB M),
+              k ∈ I →
+                0 < (I.erase k).card →
+                  TargetAH M Q K U f (d k) →
+                    (∀ j ∈ I.erase k, shapeAH R W U K S τ (d j)) →
+                      ∀ {v : ℤ},
+                        v ≠ 0 →
+                          |v| ≤ ↑R →
+                            0 ≤ δ →
+                              passesAH R W T S K (4 * (I.erase k).card) τ δ (powerAE (4 * (I.erase k).card + 2) f) →
+                                ∑ i ∈ Finset.range W,
+                                    fejAB J (diffAC (R ^ 42) P W c x i) *
+                                      magAE R (innerAH I d (rootAH (R ^ 42) x i) (stepAH R Q Z ↑c) v) ≤
+                                  δ * ↑W
+@weight_bridgeAH : ∀ {P Q W D N R S Y K L B T U : ℕ} {τ : ℝ} {ι : Type} [inst : DecidableEq ι] {I : Finset ι} {k : ι}
+  {Z : ℕ} [inst_1 : NeZero K] {f : ZMod K → ℂ} {δ : ℝ} {p₀ : ℕ} [NeZero (Y * N)],
+  224 ≤ Y →
+    Y ^ 2 ≤ R →
+      Y * B = R ^ 42 →
+        N = B * W →
+          P = R ^ 3 * W →
+            Y * N = K * D →
+              Y * N = R ^ 78 * Q * Z →
+                (∀ (c : ℕ), 0 < c → c ≤ R ^ 17 → DataAH p₀ R W L (R ^ 4) c P Q U S K T τ) →
+                  ∀ (d : ι → BandAB (Y * N)),
+                    k ∈ I →
+                      0 < (I.erase k).card →
+                        TargetAH (Y * N) Q K U f (d k) →
+                          (∀ j ∈ I.erase k, shapeAH R W U K S τ (d j)) →
+                            0 ≤ δ →
+                              passesAH R W T S K (4 * (I.erase k).card) τ δ (powerAE (4 * (I.erase k).card + 2) f) →
+                                ∀ {m : ℕ → ℕ},
+                                  GoodAB Y B (R ^ 12) m →
+                                    ∀ {a : ℕ},
+                                      0 < a →
+                                        a < R ^ 4 * Y →
+                                          ∀ {v : ℕ},
+                                            0 < v →
+                                              v < Y →
+                                                have h := heightAB P B m a;
+                                                have w := omegaAB (R ^ 4) Y (cubePhaseAB ((Y * N) ^ 2 * R ^ 3)) h;
+                                                weightedWordsAB I d R w h v ≤ δ * (↑Y * ↑N * ↑R)
+@denseAH : ∀ {Q W D N R S Y K B T U V : ℕ} {τ : ℝ} {ι : Type} [inst : DecidableEq ι] {I : Finset ι} {k : ι} {Z : ℕ}
+  [inst_1 : NeZero K] {f : ZMod K → ℂ} [NeZero (Y * N)],
+  224 ≤ Y →
+    Y ^ 2 ≤ R →
+      0 < V →
+        Y * B = R ^ 42 →
+          N = B * V * R ^ 39 →
+            W = V * R ^ 39 →
+              R ^ 32032 ≤ W →
+                (∃ p e, Nat.Prime p ∧ W = p ^ e) →
+                  BaseAG R W Q U →
+                    Y * N = K * D →
+                      Y * N = R ^ 78 * Q * Z →
+                        256 ≤ S →
+                          S ^ 100 ≤ R →
+                            0 < τ →
+                              τ ≤ 1 →
+                                ↑K ≤ 8 * ↑S ^ 3 * τ →
+                                  K ≤ R ^ 2 →
+                                    0 < T →
+                                      T ≤ R ^ 300 →
+                                        32 * ↑T * τ ≤ 1 →
+                                          ∀ (d : ι → BandAB (Y * N)),
+                                            k ∈ I →
+                                              0 < (I.erase k).card →
+                                                TargetAH (Y * N) Q K U f (d k) →
+                                                  (∀ j ∈ I.erase k, shapeAH R W U K S τ (d j)) →
+                                                    ∀ (Z₀ U₀ F : ℕ → ℂ),
+                                                      (∀ (i : ℕ), ‖Z₀ i‖ ≤ 1) →
+                                                        (∀ (i : ℕ), ‖U₀ i‖ ≤ 1) →
+                                                          (∀ (i : ℕ), ‖F i‖ ≤ 1) →
+                                                            ∀ (ξ : ℝ),
+                                                              have s := 4 * (I.erase k).card;
+                                                              have δ := rateAH R W T S K s τ (powerAE (s + 2) f);
+                                                              ‖inputAB I d R (R ^ 42 * V) (R ^ 3) Z₀ U₀ F ξ‖ ≤
+                                                                2 * ↑Y * ↑(jumpsY (Y * N * R) Z₀).card +
+                                                                  ↑Y * ↑N * ↑R * finalRateAB Y δ
+@centered_denseAH : ∀ {Q W D N R S Y b B T : ℕ} {ι : Type} [inst : DecidableEq ι] {I : Finset ι} {k : ι} {Z U V : ℕ}
+  {τ : ℝ} {m s₀ k₀ : ℕ} [inst_1 : NeZero b] [inst_2 : NeZero (b ^ m)] [NeZero (Y * N)],
+  224 ≤ Y →
+    Y ^ 2 ≤ R →
+      0 < V →
+        Y * B = R ^ 42 →
+          N = B * V * R ^ 39 →
+            W = V * R ^ 39 →
+              R ^ 32032 ≤ W →
+                (∃ p e, Nat.Prime p ∧ W = p ^ e) →
+                  BaseAG R W Q U →
+                    Y * N = b ^ m * D →
+                      Y * N = R ^ 78 * Q * Z →
+                        256 ≤ S →
+                          S ^ 100 ≤ R →
+                            0 < τ →
+                              τ ≤ 1 →
+                                ↑(b ^ m) ≤ 8 * ↑S ^ 3 * τ →
+                                  b ^ m ≤ R ^ 2 →
+                                    0 < T →
+                                      T ≤ R ^ 300 →
+                                        32 * ↑T * τ ≤ 1 →
+                                          ∀ (d : ι → BandAB (Y * N)),
+                                            k ∈ I →
+                                              0 < (I.erase k).card →
+                                                b ≤ 2 ^ s₀ →
+                                                  4 * (I.erase k).card + 2 ∈ Finset.Icc 2 k₀ →
+                                                    ∀ (f : ℕ → ℕ → ℂ),
+                                                      (∀ i < m, ∀ a < b, ‖f i a‖ ≤ 1) →
+                                                        ∀ {C : Finset ℕ},
+                                                          C ⊆ Finset.range m →
+                                                            (∀ i ∈ C,
+                                                                ∃ D,
+                                                                  AuxNiceness.C3.Cost.familyZ b s₀ k₀ D ∧
+                                                                    f i =
+                                                                      AuxNiceness.C3.Cost.Carry.centeredDigitW b D) →
+                                                              TargetAH (Y * N) Q (b ^ m) U
+                                                                  (AuxNiceness.C3.Cost.Carry.wordW b m f) (d k) →
+                                                                (∀ j ∈ I.erase k, shapeAH R W U (b ^ m) S τ (d j)) →
+                                                                  ∀ (Z₀ U₀ F : ℕ → ℂ),
+                                                                    (∀ (i : ℕ), ‖Z₀ i‖ ≤ 1) →
+                                                                      (∀ (i : ℕ), ‖U₀ i‖ ≤ 1) →
+                                                                        (∀ (i : ℕ), ‖F i‖ ≤ 1) →
+                                                                          ∀ (ξ : ℝ),
+                                                                            have s := 4 * (I.erase k).card;
+                                                                            have δ :=
+                                                                              rateAH R W T S (b ^ m) s τ
+                                                                                (contractionAH s₀ (s + 2) ^ C.card);
+                                                                            ⋯ ≤ ⋯
+@dense_productAH : ∀ {Q W D N R S Y b B T : ℕ} {ι : Type} [inst : DecidableEq ι] {I : Finset ι} {k : ι}
+  {Z U V m s₀ k₀ : ℕ} [inst_1 : NeZero b] [inst_2 : NeZero (b ^ m)] [NeZero (Y * N)],
+  224 ≤ Y →
+    Y ^ 2 ≤ R →
+      0 < V →
+        Y * B = R ^ 42 →
+          N = B * V * R ^ 39 →
+            W = V * R ^ 39 →
+              R ^ 32032 ≤ W →
+                (∃ p e, Nat.Prime p ∧ W = p ^ e) →
+                  BaseAG R W Q U →
+                    Y * N = b ^ m * D →
+                      Y * N = R ^ 78 * Q * Z →
+                        256 ≤ S →
+                          S ^ 100 ≤ R →
+                            0 < T →
+                              T ≤ S →
+                                b ^ m ≤ S →
+                                  ∀ (d : ι → BandAB (Y * N)),
+                                    k ∈ I →
+                                      0 < (I.erase k).card →
+                                        b ≤ 2 ^ s₀ →
+                                          4 * (I.erase k).card + 2 ∈ Finset.Icc 2 k₀ →
+                                            ∀ (f : ℕ → ℕ → ℂ),
+                                              (∀ i < m, ∀ a < b, ‖f i a‖ ≤ 1) →
+                                                ∀ {C : Finset ℕ},
+                                                  C ⊆ Finset.range m →
+                                                    (∀ i ∈ C,
+                                                        ∃ D,
+                                                          AuxNiceness.C3.Cost.familyZ b s₀ k₀ D ∧
+                                                            f i = AuxNiceness.C3.Cost.Carry.centeredDigitW b D) →
+                                                      TargetAH (Y * N) Q (b ^ m) U
+                                                          (AuxNiceness.C3.Cost.Carry.wordW b m f) (d k) →
+                                                        (∀ j ∈ I.erase k,
+                                                            shapeAH R W U (b ^ m) S (1 / (32 * ↑T)) (d j)) →
+                                                          ∀ (Z₀ U₀ F : ℕ → ℂ),
+                                                            (∀ (i : ℕ), ‖Z₀ i‖ ≤ 1) →
+                                                              (∀ (i : ℕ), ‖U₀ i‖ ≤ 1) →
+                                                                (∀ (i : ℕ), ‖F i‖ ≤ 1) →
+                                                                  ∀ (ξ ε : ℝ),
+                                                                    0 ≤ ε →
+                                                                      ε ≤ 1 →
+                                                                        1 / ↑Y ≤ ε ^ 4 →
+                                                                          have s := 4 * (I.erase k).card;
+                                                                          contractionAH s₀ (s + 2) ^ 40 * 2 ^ s₀ ≤ 1 →
+                                                                            T ^ (40 * (s + 2)) ≤ b ^ C.card →
+                                                                              constantAH s / 3 ≤ ε ^ (4 * 2 ^ s) * ↑T →
+                                                                                ‖⋯‖ ≤ ⋯ + ↑Y * ↑N * ↑R * (39000 * ε)
+@baseAI : ∀ {L b g t : ℕ} [NeZero b] {q : ℕ},
+  LayoutAI L g t →
+    256 ≤ b →
+      (∃ p e, Nat.Prime p ∧ b = p ^ e) →
+        1000 * g ≤ q → q + 1000 * g ≤ L → BaseAG (b ^ g) (b ^ (L - 43 * g)) (b ^ q) (b ^ (L - g - q))
+@fixedAI : ∀ {L b g T t : ℕ} [inst : NeZero b],
+  LayoutAI L g t →
+    ∀ (f h : WeightsAI b) {s₀ : ℕ} {C : Finset ℕ},
+      256 ≤ b →
+        (∃ p e, Nat.Prime p ∧ b = p ^ e) →
+          b ≤ 2 ^ s₀ →
+            centralAI L g C →
+              C.Nonempty →
+                designatedAI L g s₀ 10000000000000 h C →
+                  0 < T →
+                    T ≤ b ^ t →
+                      (∀ i ≤ 10000000000000, T ^ (40 * i) ≤ b ^ (C.card / 100000000000)) →
+                        (∀ i ≤ 10000000000000, contractionAH s₀ i ^ 40 * 2 ^ s₀ ≤ 1) →
+                          ∀ {ε : ℝ},
+                            0 ≤ ε →
+                              ε ≤ 1 →
+                                1 / ↑(b ^ (g / 2)) ≤ ε ^ 4 →
+                                  (∀ s ≤ 10000000000000, constantAH s / 3 ≤ ε ^ (4 * 2 ^ s) * ↑T) →
+                                    ∀ (Z U₀ F : ℕ → ℂ),
+                                      (∀ (i : ℕ), ‖Z i‖ ≤ 1) →
+                                        (∀ (i : ℕ), ‖U₀ i‖ ≤ 1) →
+                                          (∀ (i : ℕ), ‖F i‖ ≤ 1) →
+                                            ∀ (ξ : ℝ),
+                                              ‖rawSumAI L g f h Z U₀ F ξ‖ ≤
+                                                2 * ↑(b ^ (g / 2)) * ↑(jumpsY (b ^ L) Z).card + ↑(b ^ L) * (39000 * ε)
+uniformAI : ∀ (c : ℕ),
+  ∃ D N,
+    0 < D ∧
+      ∀ (b s L : ℕ) [inst : NeZero b],
+        N ≤ b →
+          D ≤ L →
+            b = 2 ^ s →
+              ∀ (f h : WeightsAI b) (C : Finset ℕ),
+                L ≤ c * C.card →
+                  coreAI L C →
+                    (∀ i ∈ C,
+                        ∃ E,
+                          AuxNiceness.C3.Cost.familyZ b s 10000000000000 E ∧
+                            h.f (L + i) = AuxNiceness.C3.Cost.Carry.centeredDigitW b E) →
+                      ∀ (Z U₀ F : ℕ → ℂ),
+                        (∀ (i : ℕ), ‖Z i‖ ≤ 1) →
+                          (∀ (i : ℕ), ‖U₀ i‖ ≤ 1) →
+                            (∀ (i : ℕ), ‖F i‖ ≤ 1) →
+                              ∀ (ξ : ℝ),
+                                have g := L / 10000000;
+                                ‖rawSumAI L g f h Z U₀ F ξ‖ ≤
+                                  2 * ↑(b ^ (g / 2)) * ↑(jumpsY (b ^ L) Z).card +
+                                    ↑(b ^ L) * (39000 * (1 / ↑b ^ (L / D)))
+@pairAI : {M L b g t : ℕ} → [NeZero b] → LayoutAI L g t → M = b ^ (L - g) → WeightsAI b → WeightsAI b → ℕ ⊕ ℕ → BandAB M
+@direct : ∀ {Y N B R W U V D Q Z T S b m M r e n : ℕ} {ι : Type} [inst : DecidableEq ι] {I : Finset ι} {k : ι}
+  [inst_1 : NeZero b] [inst_2 : NeZero (b ^ m)] [NeZero (Y * N)],
+  224 ≤ Y →
+    Y ^ 2 ≤ R →
+      0 < V →
+        Y * B = R ^ 42 →
+          N = B * V * R ^ 39 →
+            W = V * R ^ 39 →
+              R ^ 32032 ≤ W →
+                (∃ p e, Nat.Prime p ∧ W = p ^ e) →
+                  BaseAG R W Q U →
+                    Y * N = b ^ m * D →
+                      Y * N = R ^ 78 * Q * Z →
+                        256 ≤ S →
+                          S ^ 100 ≤ R →
+                            0 < T →
+                              T ≤ S →
+                                b ^ m ≤ S →
+                                  ∀ (d : ι → BandAB (Y * N)),
+                                    k ∈ I →
+                                      0 < (I.erase k).card →
+                                        ∀ {P : (Fin b → ℂ) → Prop} {q : ℝ},
+                                          0 < q →
+                                            q ≤ 1 →
+                                              Ready r q P →
+                                                4 * (I.erase k).card + 2 ∈ Finset.Icc 2 r →
+                                                  ∀ (f : ℕ → ℕ → ℂ),
+                                                    (∀ (i a : ℕ), a < b → ‖f i a‖ ≤ 1) →
+                                                      ∀ {C : Finset ℕ},
+                                                        C ⊆ Finset.range m →
+                                                          (∀ i ∈ C, P (restrict f i)) →
+                                                            e * n + 2 ≤ C.card →
+                                                              TargetAH (Y * N) Q (b ^ m) U
+                                                                  (AuxNiceness.C3.Cost.Carry.wordW b m f) (d k) →
+                                                                (∀ j ∈ I.erase k,
+                                                                    shapeAH R W U (b ^ m) S (1 / (32 * ↑T)) (d j)) →
+                                                                  ∀ (Z₀ U₀ F : ℕ → ℂ),
+                                                                    (∀ (i : ℕ), ‖Z₀ i‖ ≤ 1) →
+                                                                      (∀ (i : ℕ), ‖U₀ i‖ ≤ 1) →
+                                                                        (∀ (i : ℕ), ‖F i‖ ≤ 1) →
+                                                                          ∀ (ξ : ℝ) {ε : ℝ},
+                                                                            0 ≤ ε → ε ≤ 1 → 1 / ↑Y ≤ ε ^ 4 → ⋯ → ⋯
+@selected : ∀ {b L g t e n M T : ℕ} [inst : NeZero b] {P : (Fin b → ℂ) → Prop} {q ε : ℝ},
+  LayoutAI L g t →
+    ∀ (f h : WeightsAI b),
+      256 ≤ b →
+        (∃ p u, Nat.Prime p ∧ b = p ^ u) →
+          0 < q →
+            q ≤ 1 →
+              Ready order q P →
+                ∀ (C : Finset ℕ),
+                  centralAI L g C →
+                    parts * (e * n + 2) ≤ C.card →
+                      (∀ i ∈ C, P (restrict h.f (loAI L g + i))) →
+                        0 < T →
+                          T ≤ b ^ t →
+                            (∀ i ≤ order, T ^ (40 * i) ≤ M ^ n) →
+                              (q ^ e) ^ 40 * ↑M ≤ 1 →
+                                0 ≤ ε →
+                                  ε ≤ 1 →
+                                    1 / ↑(b ^ (g / 2)) ≤ ε ^ 4 →
+                                      (∀ s ≤ order, constantAH s / 3 ≤ ε ^ (4 * 2 ^ s) * ↑T) →
+                                        ∀ (Z U F : ℕ → ℂ),
+                                          (∀ (i : ℕ), ‖Z i‖ ≤ 1) →
+                                            (∀ (i : ℕ), ‖U i‖ ≤ 1) →
+                                              (∀ (i : ℕ), ‖F i‖ ≤ 1) →
+                                                ∀ (ξ : ℝ),
+                                                  ‖rawSumAI L g f h Z U F ξ‖ ≤
+                                                    2 * ↑(b ^ (g / 2)) * ↑(jumpsY (b ^ L) Z).card +
+                                                      ↑(b ^ L) * (39000 * ε)
+@estimate : ∀ {b L e M c : ℕ} [inst : NeZero b] {P : (Fin b → ℂ) → Prop} {q : ℝ},
+  Money order M →
+    M ≤ b →
+      0 < c →
+        0 < e →
+          divisor c e ≤ L →
+            c * (4 * e + 4 * parts) ≤ L →
+              (∃ p u, Nat.Prime p ∧ b = p ^ u) →
+                0 < q →
+                  q ≤ 1 →
+                    Ready order q P →
+                      (q ^ e) ^ 40 * ↑M ≤ 1 →
+                        ∀ (f h : WeightsAI b) (C : Finset ℕ),
+                          coreAI L C →
+                            L ≤ c * C.card →
+                              (∀ i ∈ C, P (restrict h.f (L + i))) →
+                                ∀ (Z U F : ℕ → ℂ),
+                                  (∀ (i : ℕ), ‖Z i‖ ≤ 1) →
+                                    (∀ (i : ℕ), ‖U i‖ ≤ 1) →
+                                      (∀ (i : ℕ), ‖F i‖ ≤ 1) →
+                                        ∀ (ξ : ℝ),
+                                          have g := L / 10000000;
+                                          (jumpsY (b ^ L) Z).card ≤ b ^ (L - g + 2) →
+                                            ‖rawSumAI L g f h Z U F ξ‖ ≤ ↑b ^ L / ↑M ^ (L / divisor c e - 1)
+@canonical : ∀ {b e M c : ℕ} [inst : NeZero b] {P : (Fin b → ℂ) → Prop} {q : ℝ},
+  Money order M →
+    M ≤ b →
+      0 < c →
+        0 < e →
+          divisor c e ≤ Niceness.rootLen b →
+            c * (4 * e + 4 * parts) ≤ Niceness.rootLen b →
+              (∃ p u, Nat.Prime p ∧ b = p ^ u) →
+                0 < q →
+                  q ≤ 1 →
+                    Ready order q P →
+                      (q ^ e) ^ 40 * ↑M ≤ 1 →
+                        ∀ (f h : WeightsAI b) (C : Finset ℕ),
+                          coreAI (Niceness.rootLen b) C →
+                            Niceness.rootLen b ≤ c * C.card →
+                              (∀ i ∈ C, P (restrict h.f (Niceness.rootLen b + i))) →
+                                ∀ (G : ℕ → ℕ → ℂ),
+                                  (∀ (i j : ℕ), ‖G i j‖ ≤ 1) →
+                                    ∀ (ξ : ℝ),
+                                      ‖canonicalAI f h G ξ‖ ≤
+                                        ↑b ^ Niceness.rootLen b / ↑M ^ (Niceness.rootLen b / divisor c e - 1)
+check/LegC2Old.lean:53:8: error(lean.unknownIdentifier): Unknown identifier `band_of`
+@band : ∀ {b s e c M : ℕ} [inst : NeZero b] {F : Niceness.Audit.Circle.Masks b} {q x : ℝ} {P : (Fin b → ℂ) → Prop},
+  Money order M →
+    M ≤ b →
+      0 < c →
+        0 < e →
+          100 * divisor c e ≤ b →
+            c * (4 * e + 4 * parts) ≤ Niceness.rootLen b →
+              b ∈ Niceness.primePowFamily →
+                0 < q →
+                  q ≤ 1 →
+                    Ready order q P →
+                      (q ^ e) ^ 40 * ↑M ≤ 1 →
+                        0 < x →
+                          20 * ↑(divisor c e) * x ≤ Real.log ↑M →
+                            3 * Real.log ↑b ≤ x * ↑b →
+                              (∀ (i : Fin b), Niceness.Audit.Contour.Bounded (F i)) →
+                                ∀ (C : Finset ℕ),
+                                  coreAI (Niceness.rootLen b) C →
+                                    Niceness.rootLen b ≤ c * C.card →
+                                      selected_positions b s F P C →
+                                        ‖Niceness.Audit.Circle.bandSum b s F‖ ≤
+                                          Real.exp (-x * ↑b) * ↑(Niceness.A b).card
+check/LegC2Old.lean:55:8: error(lean.unknownIdentifier): Unknown identifier `BandSite`
+check/LegC2Old.lean:56:8: error(lean.unknownIdentifier): Unknown identifier `bandSite_primePowBase`
