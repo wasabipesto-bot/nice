@@ -1,0 +1,17 @@
+Corollaries.many_nice_primePow : ∃ B, ∀ b ∈ primePowFamily, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+Corollaries.every_large_base_primePow : ∃ B, ∀ b ∈ primePowFamily, B ≤ b → ∃ n, Nice b n
+Corollaries.many_nice_pp : ∃ B, ∀ b ∈ ppFamily, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+Corollaries.many_nice : ∃ B, ∀ b ∈ powTwoFamily, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+Corollaries.every_large_base : ∃ B, ∀ b ∈ powTwoFamily, B ≤ b → ∃ n, Nice b n
+Corollaries.eventual_bounds_pp : ∃ B,
+  ∀ b ∈ primePowFamily, B ≤ b → ∀ (t : Joint.Target b), t = none ∨ Even b → ∃ p, Joint.Bounds p b t
+@Joint.finite_bounds_pp : ∀ {p : Joint.Params} {b : ℕ},
+  b ∈ primePowFamily →
+    2 ≤ b →
+      ∀ {t : Joint.Target b},
+        t = none ∨ Even b →
+          Joint.Bounds p b t → 11 * mainTerm b ≤ 25 * Joint.observed b t ∧ 25 * Joint.observed b t ≤ 41 * mainTerm b
+@SievePos.A_pos_pp : ∀ {b : ℕ}, b ∈ primePowFamily → 512 ≤ b → 0 < (A b).card
+conjecture_one : conj1
+'Niceness.Audit.Corollaries.many_nice_primePow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.every_large_base_primePow' depends on axioms: [propext, Classical.choice, Quot.sound]

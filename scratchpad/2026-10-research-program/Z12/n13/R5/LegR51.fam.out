@@ -1,0 +1,84 @@
+@SparseWork.cleared_of_lumen : ∀ {p : Joint.Params} {b a : ℕ},
+  Lumen.LinearGuard.Cleared b a (Joint.height p b) → SparseWork.Cleared p b a
+SparseWork.lumen_guard : ∀ (p : Joint.Params) (b : ℕ), Lumen.LinearGuard.guard p.η b = Joint.guard p b
+SparseWork.lumen_height : ∀ (p : Joint.Params) (b : ℕ), Lumen.LinearGuard.height p.C₀ b = Joint.height p b
+@SparseWork.clearedCuts_const : ∀ {p : Joint.Params} {b : ℕ},
+  p.C₀ = SparseWork.rate →
+    0 < p.η →
+      p.η ≤ 1 / 20 →
+        b ≠ 0 →
+          20 ≤ p.η * ↑b →
+            (∀ (q : ℕ), Nat.Prime q → q ∣ b → Real.exp (4 * p.C₀ / p.η) ≤ ↑(q ^ b.factorization q)) →
+              SparseWork.ClearedCuts p b
+@SparseWork.bridge_field_grow : ∀ {Φ : BaseFamily},
+  (∀ (K : ℕ), ∃ N, ∀ b ∈ Φ, N ≤ b → ∀ q ∈ b.primeFactors, K ≤ q ^ b.factorization q) →
+    ∀ (p : Joint.Params),
+      p.C₀ = SparseWork.rate → 0 < p.η → p.η ≤ 1 / 20 → SparseWork.BridgeInput Φ p (SparseWork.density p)
+@Low.high_first_drift : ∀ {b g : ℕ} {ν : Fin b → ℕ},
+  Completion.D ν ≤ 4 →
+    Low.size ν = b →
+      0 < b →
+        (∀ (μ : Fin b → ℕ),
+            Completion.D μ ≤ 4 →
+              Low.size μ ≤ b →
+                ∀ (i : ℕ),
+                  1152 ≤ i →
+                    b + 4 * (i + 1) ≤ 2 * Low.size μ →
+                      |Low.normalized μ (i + 1) - Low.normalized μ i| ≤ Lumen.LinearGuard.loss (i + 1)) →
+          1152 ≤ g → 8 * g ≤ b → ∀ {a : ℝ}, Low.high ν g ≤ 2 * a → |Low.mixed ν g g - Low.mixed ν g 1152| ≤ 2 * a / 1000
+Low.lossRate : ℕ → ℕ
+@Low.loss_eq : ∀ {d : ℕ}, 1152 ≤ d → Lumen.LinearGuard.loss d = 1 / ↑(Low.lossRate d)
+Low.TransferRateAt : ℕ → (ℕ → ℕ) → Prop
+@Low.transferRateAt_const : ∀ {b s : ℕ},
+  (∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q) → 120000 ≤ s → 2 ^ s ≤ b → Low.TransferRateAt b Low.lossRate
+@Low.block_step_pt : ∀ {b : ℕ} {ν : Fin b → ℕ},
+  Completion.D ν ≤ 4 →
+    ∀ {N r k u : ℕ},
+      2 ≤ b →
+        0 < N →
+          (∃ S ≤ b ^ u, C3.ActiveCount (b ^ (k + 1)) (b ^ k) S ∧ 111 * 20 ^ (4 * (r + k + 1)) * N ^ 2 ≤ S) →
+            12 ≤ u →
+              80 * u ≤ r →
+                r + 16 * u ≤ 192 * u →
+                  k + 1 = 16 * u →
+                    b + 4 * (r + k + 1) ≤ 2 * Low.size ν →
+                      |Low.normalized ν (r + k + 1) - Low.normalized ν (r + k)| ≤ 1 / ↑N
+@Low.adjacent_at : ∀ {b : ℕ} {ν : Fin b → ℕ},
+  Completion.D ν ≤ 4 →
+    ∀ {N : ℕ → ℕ} {j : ℕ},
+      2 ≤ b →
+        (∀ (d : ℕ), 0 < N d) →
+          Low.TransferRateAt b N →
+            1152 ≤ j + 1 →
+              b + 4 * (j + 1) ≤ 2 * Low.size ν → |Low.normalized ν (j + 1) - Low.normalized ν j| ≤ 1 / ↑(N (j + 1))
+@Low.drift_step_const : ∀ {b s : ℕ},
+  (∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q) →
+    120000 ≤ s →
+      2 ^ s ≤ b →
+        ∀ (μ : Fin b → ℕ),
+          Completion.D μ ≤ 4 →
+            Low.size μ ≤ b →
+              ∀ (i : ℕ),
+                1152 ≤ i →
+                  b + 4 * (i + 1) ≤ 2 * Low.size μ →
+                    |Low.normalized μ (i + 1) - Low.normalized μ i| ≤ Lumen.LinearGuard.loss (i + 1)
+@Low.high_first_const : ∀ {b g s : ℕ} {ν : Fin b → ℕ},
+  Completion.D ν ≤ 4 →
+    Low.size ν = b →
+      (∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q) →
+        120000 ≤ s →
+          2 ^ s ≤ b →
+            1152 ≤ g →
+              8 * g ≤ b → ∀ {a : ℝ}, Low.high ν g ≤ 2 * a → |Low.mixed ν g g - Low.mixed ν g 1152| ≤ 2 * a / 1000
+'Niceness.SparseWork.cleared_of_lumen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.lumen_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.lumen_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.clearedCuts_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.bridge_field_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.high_first_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.loss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.transferRateAt_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.block_step_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.adjacent_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.drift_step_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.high_first_const' depends on axioms: [propext, Classical.choice, Quot.sound]

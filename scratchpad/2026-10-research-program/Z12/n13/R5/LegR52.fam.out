@@ -1,0 +1,100 @@
+@Low.inventory_start_const : ∀ {b q : ℕ},
+  2 ^ 1080 ≤ b →
+    q ∈ b.primeFactors →
+      q ≠ 2 →
+        2 ^ 1024 ≤ q ^ b.factorization q →
+          ∀ (t : Joint.Target b), t = none ∨ Even b → |Low.normalized (Joint.inventory b t) 1152 - 1| ≤ 1 / 100
+@Low.independent_bound_const : ∀ {b g s : ℕ},
+  512 ≤ b →
+    (∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q) →
+      120000 ≤ s →
+        2 ^ s ≤ b →
+          1152 ≤ g →
+            8 * g ≤ b →
+              ∀ {t : Joint.Target b},
+                t = none ∨ Even b →
+                  |Low.normalized (Joint.inventory b t) 1152 - 1| ≤ 1 / 100 →
+                    Low.HighLaw g 1152 t → |Low.mixed (Joint.inventory b t) g g - ↑(A b).card| ≤ ↑(A b).card / 10
+@Low.exterior_const : ∀ {Φ : BaseFamily} {b s : ℕ} {p : Joint.Params},
+  0 ≤ p.η →
+    p.η ≤ 1 / 20 →
+      b ∈ Φ →
+        512 ≤ b →
+          (∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q) →
+            120000 ≤ s →
+              2 ^ s ≤ b →
+                1152 ≤ Joint.guard p b →
+                  ∀ {t : Joint.Target b},
+                    t = none ∨ Even b →
+                      |Low.normalized (Joint.inventory b t) 1152 - 1| ≤ 1 / 100 →
+                        Low.HighLaw (Joint.guard p b) 1152 t →
+                          5 *
+                              |∑ n ∈ A b, Joint.assignments p b n t -
+                                  Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+                            Joint.expectedInjections b (Joint.exteriorSize p b)
+@Low.exterior_bound_const : ∀ {Φ : BaseFamily} {b s : ℕ} {p : Joint.Params},
+  0 ≤ p.η →
+    p.η ≤ 1 / 20 →
+      b ∈ Φ →
+        (∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q) →
+          120000 ≤ s →
+            2 ^ s ≤ b →
+              3840 ≤ Joint.guard p b →
+                ∀ (t : Joint.Target b),
+                  t = none ∨ Even b →
+                    |Low.normalized (Joint.inventory b t) 1152 - 1| ≤ 1 / 100 →
+                      5 * |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+                        Joint.expectedInjections b (Joint.exteriorSize p b)
+@Low.exteriorSite_const : ∀ {Φ : BaseFamily},
+  (∃ B₀, ∀ b ∈ Φ, B₀ ≤ b → ∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q) →
+    (∃ B₁, ∀ b ∈ Φ, B₁ ≤ b → ∃ q ∈ b.primeFactors, q ≠ 2) → Low.ExteriorSite Φ
+Fam.FGrow : (F : ℕ → Prop) → (∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b) → BaseFamily
+@Fam.grow_components : ∀ {F : ℕ → Prop} {hF : ∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b},
+  Lumen.LinearGuard.grows F →
+    ∀ (K : ℕ), ∃ N, ∀ b ∈ Fam.FGrow F hF, N ≤ b → ∀ q ∈ b.primeFactors, K ≤ q ^ b.factorization q
+@Fam.sites_grow : ∀ {F : ℕ → Prop} {hF : ∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b},
+  Lumen.LinearGuard.grows F → Corollaries.Sites (Fam.FGrow F hF)
+Fam.eventually_nice_grow : ∀ (F : ℕ → Prop),
+  (∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b) →
+    Lumen.LinearGuard.grows F → ∃ N, ∀ (b : ℕ), N ≤ b → F b → ∃ n, Nice b n
+Fam.eventually_many_grow : ∀ (F : ℕ → Prop),
+  (∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b) →
+    Lumen.LinearGuard.grows F → ∃ N, ∀ (b : ℕ), N ≤ b → F b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+Fam.every_large_base_const : ∃ K B,
+  ∀ (b : ℕ), B ≤ b → b % 4 ≠ 3 → b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, K ≤ t ^ b.factorization t) → ∃ n, Nice b n
+Fam.many_nice_const : ∃ K B,
+  ∀ (b : ℕ),
+    B ≤ b →
+      b % 4 ≠ 3 →
+        b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, K ≤ t ^ b.factorization t) → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+Fam.nice_multiples : ∃ M, 0 < M ∧ ∀ (b : ℕ), 0 < b → M ∣ b → ∃ n, Nice b n
+Fam.F40 : BaseFamily
+@Fam.comp40_large : ∀ {b : ℕ},
+  (2 ^ 1024) ^ 40 ≤ b →
+    (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 40) → ∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q
+Fam.sites_F40 : Corollaries.Sites Fam.F40
+Fam.every_large_base_comp40 : ∃ B,
+  ∀ (b : ℕ), B ≤ b → b % 4 ≠ 3 → b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 40) → ∃ n, Nice b n
+Fam.many_nice_comp40 : ∃ B,
+  ∀ (b : ℕ),
+    B ≤ b →
+      b % 4 ≠ 3 →
+        b % 5 ≠ 1 →
+          (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 40) → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+'Niceness.Audit.Low.inventory_start_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.independent_bound_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.exterior_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.exterior_bound_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.exteriorSite_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.sites_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.eventually_nice_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.eventually_many_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.every_large_base_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.many_nice_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.nice_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.sites_F40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.every_large_base_comp40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.many_nice_comp40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.primePow_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.every_large_base_primePow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice_primePow' depends on axioms: [propext, Classical.choice, Quot.sound]

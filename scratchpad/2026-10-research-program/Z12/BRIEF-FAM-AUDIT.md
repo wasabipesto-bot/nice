@@ -98,3 +98,50 @@ H. **The patch on ivory is the diff**: the newest `~/projects/nice/scratchpad/20
   be published: they do not name the builders' log or design files, the builders' hold files, a model, a login or
   an absolute home path; every clock time from `date -u` in the same call.
 - Hand back in under 150 words, as the first brief says.
+
+## Stage 3 (added by the coordinator while your build ran): the increment to commit `984c6ba`
+
+Do stage 2 first and write its verdict on `924fbbb` complete, as the first line of the report. Then this, as a
+section of its own, "Increment to 984c6ba", with its own verdict line in capitals as the SECOND line of the report
+(the report may then be 330 lines).
+
+After the commit you audited, two more legs added to the same tree (commits `6722f2f`, then `984c6ba`, the head
+now). The builders' claims, to be checked:
+
+- the increment adds nine new modules and lines in `order.txt` and changes NO existing file: five contributed files
+  (`Guard`, `Clearing`, `Components`, `Transfer`, `Family`), byte for byte as in the public repository
+  (`~/projects/niceness-conjectures/contrib/lumen/linear-guard/`, read only), and four of ours (`Fam.ConstClear`,
+  `Fam.ConstTransfer`, `Fam.ConstExterior`, `Fam.ConstFamilies`);
+- they give, with the three standard axioms only:
+  `every_large_base_const : ∃ K B, ∀ (b : ℕ), B ≤ b → b % 4 ≠ 3 → b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, K ≤ t ^ b.factorization t) → ∃ n, Nice b n`,
+  `many_nice_const` (the same hypotheses, the count), `nice_multiples : ∃ M, 0 < M ∧ ∀ (b : ℕ), 0 < b → M ∣ b → ∃ n, Nice b n`,
+  `every_large_base_comp40` and `many_nice_comp40` (hypothesis `b ≤ (t ^ b.factorization t) ^ 40`, ∃ B only), and
+  `sites_grow : grows F → Sites (FGrow F hF)`;
+- no `sorry`, axiom, `native_decide`; the `set_option` lines, if any, limits only.
+
+Checks, in your own directories only (the tree stays read-only for you):
+
+1. `git archive 984c6ba` beside your sources of `924fbbb`; `diff -ruN` of the two: exactly nine added files and
+   `order.txt`? Any changed existing file is a finding. sha256 of the five contributed files against the public
+   working copy. The newest patch on ivory, `fam-after-legR5-2.patch`, against your own diff from the second
+   audit's sources.
+2. Compile the nine new modules, in import order, into your own build on top of your fresh build of `924fbbb`
+   (one at a time under the lock; `LEAN_PATH` as in check A: Mathlib and your build only). Escape hatches and
+   definitions in the nine files, as in checks C and D.
+3. Statements: `#check` and `#print axioms` of the six theorems above and of the helpers they are built from
+   (`bridge_field_grow`, `exteriorSite_const`, `eventually_nice_grow`, `eventually_many_grow`, `high_first_const`,
+   `transferRateAt_const`, `cleared_of_lumen`); `#print` of `FGrow`, `F40`, `TransferRateAt`, `lossRate` and of the
+   contributed `grows`, `large`, `admissible`, `Cleared`, `loss`. Closure of the TYPES of the five plain targets:
+   nothing but `Nice`, `niceList`, `mainTerm` and what they unfold to, unchanged; report any other.
+4. The assembly is discharged, not assumed: the contributed `cutoff` and `progression` take a hypothesis
+   (`assembly`: every growing admissible family is eventually good). Show from the proof terms or the dependency
+   closure that the targets apply them to a PROVED statement (`eventually_nice_grow`, `eventually_many_grow`) and
+   that no target or helper carries that hypothesis in its own type. Say where the prime-power theorems enter
+   (the builders say: only for bases whose only prime factor is 2).
+5. Second kernel on the dependency closure of the five plain targets and `sites_grow`.
+6. In words, one sentence per plain target that a number theorist can read, then the limits: K, B and M are not
+   numbers (the builders say they come from an argument by contradiction: can any witness be read off? say what you
+   find); existence only; which bases are covered (give an explicit infinite family for each target, and say
+   whether the hypothesis on the components can hold for b in every residue class the two conditions allow) and
+   which are not (every base with a whole component below K: b = 2ℓ, bases with v₂(b) = 1, …); that "positive
+   density" is a consequence of `nice_multiples` in words and not a compiled statement.
