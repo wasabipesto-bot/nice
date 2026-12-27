@@ -1,0 +1,90 @@
+@Niceness.Fam.comp_no_small : ∀ {b g x R W L c J : ℕ},
+  R = b ^ g →
+    W = b ^ x →
+      36 ≤ R →
+        R ^ 430 ≤ L →
+          L ^ 16 ≤ W →
+            0 < c →
+              c ≤ R ^ 17 →
+                J ≤ R ^ 5 →
+                  ∀ {j : ℤ},
+                    j ≠ 0 →
+                      |j| < ↑J → ∀ (a : ℤ) {m : ℕ}, 0 < m → m ≤ 4 * L ^ 4 → ¬↑W ∣ (3 * ↑c * j + ↑(R ^ 42) * a) * ↑m
+@Niceness.Fam.comp_no_small_field : ∀ {b g x R W L : ℕ},
+  R = b ^ g →
+    W = b ^ x →
+      36 ≤ R →
+        R ^ 430 ≤ L →
+          L ^ 16 ≤ W →
+            ∀ (c : ℕ) (j a : ℤ) (m : ℕ),
+              0 < c →
+                c ≤ R ^ 17 → j ≠ 0 → |j| < ↑R ^ 5 → 0 < m → m ≤ 4 * L ^ 4 → ¬↑W ∣ (3 * ↑c * j + ↑(R ^ 42) * a) * ↑m
+SlopeBoxAC : ℕ → ℕ → ℕ → ℕ → ℕ → Prop
+@rational_ofAC : ∀ {W K L : ℕ},
+  0 < L →
+    24 * L ^ 9 ≤ W →
+      K ≤ W →
+        ∀ {a : ℤ},
+          (∀ (m : ℕ), 0 < m → m ≤ 4 * L ^ 4 → ¬↑W ∣ a * ↑m) →
+            ∀ (b c : ℝ), ‖∑ i ∈ Finset.range K, AuxNiceness.C3.turnZ (↑a / ↑W * ↑i ^ 2 + b * ↑i + c)‖ ≤ 8 * ↑W / ↑L
+@BoxAC.slope : ∀ {W J L A : ℕ}, BoxAC W A L → ∀ {c : ℕ}, 0 < c → 3 * c * J ≤ A → SlopeBoxAC W A L J c
+@slope_test_ofAC : ∀ {W K J L A c : ℕ},
+  SlopeBoxAC W A L J c →
+    K ≤ W →
+      0 < J →
+        ∀ (u v : ℝ) (a : ℤ) (b t : ℝ),
+          ‖weightedAC J K (phaseAC c W u v) (slopeAC A W a b t) -
+                ∑ i ∈ Finset.range K, AuxNiceness.C3.turnZ (slopeAC A W a b t i)‖ ≤
+            ↑J * (8 * ↑W / ↑L)
+@actual_slope_ofAC : ∀ {P W K J L A c : ℕ},
+  SlopeBoxAC W A L J c →
+    0 < A →
+      0 < P →
+        K ≤ W →
+          0 < J →
+            ∀ (x : ℕ) (a : ℤ) (b t : ℝ),
+              ‖∑ i ∈ Finset.range K,
+                    (↑(fejAB J (deltaAB (A ^ 2 * P * W) (P * c) (A * i + x))) - 1) *
+                      AuxNiceness.C3.turnZ (slopeAC A W a b t i)‖ ≤
+                ↑J * (8 * ↑W / ↑L)
+@poly_test_ofAC : ∀ {P W K J L A c : ℕ},
+  SlopeBoxAC W A L J c →
+    0 < A →
+      0 < P →
+        K ≤ W →
+          0 < J →
+            ∀ (x : ℕ) (a : ℤ) (b t : ℝ),
+              ‖∑ i ∈ Finset.range K,
+                    (↑(fejAB J (diffAC A P W c x i)) - 1) * AuxNiceness.C3.turnZ (polyAC A W x a b t i)‖ ≤
+                ↑J * (8 * ↑W / ↑L)
+@ScaleAC.box_pp : ∀ {W R J L c : ℕ},
+  ScaleAC R W L J c → ∀ {p i j u : ℕ}, Nat.Prime p → R = p ^ u → W = p ^ i → L = p ^ j → SlopeBoxAC W (R ^ 42) L J c
+@ScaleAC.box_comp : ∀ {W R J L c : ℕ},
+  ScaleAC R W L J c → ∀ {q u e : ℕ}, R = q ^ u → W = q ^ e → SlopeBoxAC W (R ^ 42) L J c
+@slope_series_ofAC : ∀ {P W R K J L c : ℕ},
+  ScaleAC R W L J c →
+    SlopeBoxAC W (R ^ 42) L J c →
+      0 < P →
+        K ≤ W →
+          ∀ (x : ℕ) {ι : Type} (I : Finset ι) (coeff : ι → ℂ) (a : ι → ℤ) (b t : ι → ℝ),
+            ‖∑ i ∈ Finset.range K,
+                  (↑(fejAB J (diffAC (R ^ 42) P W c x i)) - 1) *
+                    ∑ l ∈ I, coeff l * AuxNiceness.C3.turnZ (polyAC (R ^ 42) W x (a l) (b l) (t l) i)‖ ≤
+              (∑ l ∈ I, ‖coeff l‖) * (↑J * (8 * ↑W / ↑L))
+@polynomial_fee_ofAC : ∀ {P W R J L c : ℕ},
+  ScaleAC R W L J c →
+    SlopeBoxAC W (R ^ 42) L J c →
+      0 < P →
+        ∀ (x : ℕ) {ι : Type} (I : Finset ι) (coeff : ι → ℂ) (a : ι → ℤ) (b t : ι → ℝ) (l r : ℕ),
+          l ≤ r →
+            r ≤ W →
+              ‖∑ i ∈ Finset.Ico l r,
+                    (↑(fejAB J (diffAC (R ^ 42) P W c x i)) - 1) *
+                      ∑ q ∈ I, coeff q * AuxNiceness.C3.turnZ (polyAC (R ^ 42) W x (a q) (b q) (t q) i)‖ ≤
+                2 * ((∑ q ∈ I, ‖coeff q‖) * (↑J * (8 * ↑W / ↑L)))
+'Niceness.Fam.comp_no_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuxNiceness.C3.Cost.Mid.ScaleAC.box_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuxNiceness.C3.Cost.Mid.slope_series_ofAC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuxNiceness.C3.Cost.Mid.polynomial_fee_ofAC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuxNiceness.C3.Cost.Mid.slope_seriesAC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuxNiceness.C3.Cost.Mid.polynomial_feeAC' depends on axioms: [propext, Classical.choice, Quot.sound]

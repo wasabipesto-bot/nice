@@ -1,0 +1,102 @@
+BoxAC : ℕ → ℕ → ℕ → Prop
+@no_smallAC : ∀ {W A T p r e : ℕ},
+  Nat.Prime p → W = p ^ e → T = p ^ r → A * T ∣ W → ∀ {a : ℤ}, ¬↑A ∣ a → ∀ {m : ℕ}, 0 < m → m < T → ¬↑W ∣ a * ↑m
+@rationalAC : ∀ {W K L A : ℕ},
+  BoxAC W A L →
+    K ≤ W →
+      ∀ {a : ℤ},
+        ¬↑A ∣ a →
+          ∀ (b c : ℝ), ‖∑ i ∈ Finset.range K, AuxNiceness.C3.turnZ (↑a / ↑W * ↑i ^ 2 + b * ↑i + c)‖ ≤ 8 * ↑W / ↑L
+@slope_testAC : ∀ {W K J L A : ℕ},
+  BoxAC W A L →
+    K ≤ W →
+      0 < J →
+        ∀ {c : ℕ},
+          0 < c →
+            3 * c * J ≤ A →
+              ∀ (u v : ℝ) (a : ℤ) (b t : ℝ),
+                ‖weightedAC J K (phaseAC c W u v) (slopeAC A W a b t) -
+                      ∑ i ∈ Finset.range K, AuxNiceness.C3.turnZ (slopeAC A W a b t i)‖ ≤
+                  ↑J * (8 * ↑W / ↑L)
+@actual_slopeAC : ∀ {P W K J L A c : ℕ},
+  BoxAC W A L →
+    0 < A →
+      0 < P →
+        K ≤ W →
+          0 < J →
+            0 < c →
+              3 * c * J ≤ A →
+                ∀ (x : ℕ) (a : ℤ) (b t : ℝ),
+                  ‖∑ i ∈ Finset.range K,
+                        (↑(fejAB J (deltaAB (A ^ 2 * P * W) (P * c) (A * i + x))) - 1) *
+                          AuxNiceness.C3.turnZ (slopeAC A W a b t i)‖ ≤
+                    ↑J * (8 * ↑W / ↑L)
+@poly_testAC : ∀ {P W K J L A c : ℕ},
+  BoxAC W A L →
+    0 < A →
+      0 < P →
+        K ≤ W →
+          0 < J →
+            0 < c →
+              3 * c * J ≤ A →
+                ∀ (x : ℕ) (a : ℤ) (b t : ℝ),
+                  ‖∑ i ∈ Finset.range K,
+                        (↑(fejAB J (diffAC A P W c x i)) - 1) * AuxNiceness.C3.turnZ (polyAC A W x a b t i)‖ ≤
+                    ↑J * (8 * ↑W / ↑L)
+ScaleAC : ℕ → ℕ → ℕ → ℕ → ℕ → Prop
+@ScaleAC.box : ∀ {W R J L c : ℕ},
+  ScaleAC R W L J c → ∀ {p i j u : ℕ}, Nat.Prime p → R = p ^ u → W = p ^ i → L = p ^ j → BoxAC W (R ^ 42) L
+@slope_seriesAC : ∀ {P W R K J L p₀ c u j e : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              K ≤ W →
+                ∀ (x : ℕ) {ι : Type} (I : Finset ι) (coeff : ι → ℂ) (a : ι → ℤ) (b t : ι → ℝ),
+                  ‖∑ i ∈ Finset.range K,
+                        (↑(fejAB J (diffAC (R ^ 42) P W c x i)) - 1) *
+                          ∑ l ∈ I, coeff l * AuxNiceness.C3.turnZ (polyAC (R ^ 42) W x (a l) (b l) (t l) i)‖ ≤
+                    (∑ l ∈ I, ‖coeff l‖) * (↑J * (8 * ↑W / ↑L))
+@polynomial_feeAC : ∀ {P W R J L c p₀ u j e : ℕ},
+  ScaleAC R W L J c →
+    Nat.Prime p₀ →
+      R = p₀ ^ u →
+        W = p₀ ^ e →
+          L = p₀ ^ j →
+            0 < P →
+              ∀ (x : ℕ) {ι : Type} (I : Finset ι) (coeff : ι → ℂ) (a : ι → ℤ) (b t : ι → ℝ) (l r : ℕ),
+                l ≤ r →
+                  r ≤ W →
+                    ‖∑ i ∈ Finset.Ico l r,
+                          (↑(fejAB J (diffAC (R ^ 42) P W c x i)) - 1) *
+                            ∑ q ∈ I, coeff q * AuxNiceness.C3.turnZ (polyAC (R ^ 42) W x (a q) (b q) (t q) i)‖ ≤
+                      2 * ((∑ q ∈ I, ‖coeff q‖) * (↑J * (8 * ↑W / ↑L)))
+@actual_scaleAC : ∀ {W R J c : ℕ},
+  36 ≤ R → R ^ 32032 ≤ W → 0 < J → 0 < c → J ≤ R ^ 5 → c ≤ R ^ 17 → ScaleAC R W (R ^ 2002) J c
+@distributionAC : ∀ {P Q W R K J L c : ℕ},
+  ScaleAC R W L J c →
+    0 < P →
+      W ≤ Q →
+        ∀ (a : ℕ),
+          a = 2 ∧ Q ≤ W * R ^ 44 ∨ a = 3 ∧ Q ≤ (R ^ 42 * W) ^ 2 →
+            K ≤ W →
+              ∀ (x : ℕ) (r : ℤ) (l u : ℕ),
+                l ≤ u →
+                  u ≤ Q →
+                    |countAC J K (diffAC (R ^ 42) P W c x) (residueAC (R ^ 42) Q a r) l u - ↑(u - l) / ↑Q * ↑K| ≤
+                      12301 * ↑W / ↑R ^ 120
+@edgeAC : ∀ {P Q W R K J H L c : ℕ},
+  ScaleAC R W L J c →
+    0 < P →
+      W ≤ Q →
+        ∀ (a : ℕ),
+          a = 2 ∧ Q ≤ W * R ^ 44 ∨ a = 3 ∧ Q ≤ (R ^ 42 * W) ^ 2 →
+            K ≤ W →
+              ∀ (x : ℕ) (r t : ℝ),
+                0 < H →
+                  H ≤ R ^ 300 →
+                    ∀ I ⊆ Finset.range K,
+                      (∀ i ∈ I, ∃ p, 32 * ↑H * |digitAC (R ^ 42) Q a r t i - ↑p| ≤ 1) →
+                        ∑ i ∈ I, fejAB J (diffAC (R ^ 42) P W c x i) ≤ 12 * ↑W / ↑H
