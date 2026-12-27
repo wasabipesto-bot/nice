@@ -1,0 +1,234 @@
+@Fam.keep_iff : ∀ {R x : ℕ}, Lumen.Retention.keep R x ↔ ¬R ∣ x ∧ (R ^ 15).gcd x < R ^ 5
+@Fam.keep_of_prime : ∀ {p R : ℕ}, Nat.Prime p → (∃ e, R = p ^ e) → ∀ {n : ℕ}, ¬R ∣ n → (R ^ 15).gcd n < R ^ 5
+@Fam.keep_of_prime_int : ∀ {p R : ℕ},
+  Nat.Prime p → (∃ e, R = p ^ e) → ∀ {m : ℤ}, ¬↑R ∣ m → (R ^ 15).gcd m.natAbs < R ^ 5
+@Fam.no_small_int : ∀ {R G q j : ℕ} {m d : ℤ},
+  4 ≤ R →
+    R ^ 15 ∣ G →
+      0 < j →
+        j ≤ R ^ 2 →
+          0 < q →
+            q ≤ R ^ 2 →
+              ¬↑R ∣ m →
+                ¬↑R ∣ d → (R ^ 15).gcd m.natAbs < R ^ 5 → (R ^ 15).gcd d.natAbs < R ^ 5 → ¬↑G ∣ ↑q * (3 * ↑j * m * d)
+@Fam.pooled_sel : ∀ {R W P : ℕ},
+  4 ≤ R →
+    0 < W →
+      P = W * R ^ 210 →
+        ∀ (m : ℕ → ℕ),
+          (∀ (a : ℕ), 1 ≤ m a) →
+            (∀ (a : ℕ), m a ≤ R ^ 100) →
+              (∀ (a : ℕ), ∃ z, |6 * ↑(m a) * ↑(W * a) / ↑P - ↑z| ≤ 1 / ↑R ^ 100) →
+                2 * ↑W * ↑{a ∈ Finset.range (R ^ 210) | ¬Lumen.Retention.keep R (m a)}.card / ↑P +
+                    2 * ↑{d ∈ Finset.range (R ^ 25) | d < R ^ 20 ∨ ¬Lumen.Retention.keep R d}.card / ↑R ^ 25 ≤
+                  58 / ↑R
+@UpperSlope.Window.retained_of : ∀ {X : ℝ} {P Q R : ℕ} {m d : ℤ} {p₀ : ℕ},
+  UpperSlope.Window X P Q (R ^ 20) →
+    X ≤ ↑R →
+      1 < p₀ →
+        UpperSlope.PScale p₀ P →
+          UpperSlope.PScale p₀ Q →
+            UpperSlope.PScale p₀ R →
+              ¬↑R ∣ m →
+                ¬↑R ∣ d → (R ^ 15).gcd m.natAbs < R ^ 5 → (R ^ 15).gcd d.natAbs < R ^ 5 → UpperSlope.Retained R P Q m d
+@UpperSlope.Blocks.dyadic_average_of : ∀ {τ : ℝ} {R P Q K s S H D : ℕ} {x m d : ℤ} [inst : NeZero Q] [inst_1 : NeZero K]
+  {p₀ : ℕ},
+  1 < p₀ →
+    ∀ (z : UpperSlope.Blocks P Q K s x),
+      UpperSlope.Window (↑S) P Q (R ^ 20) →
+        UpperSlope.PScale p₀ P →
+          UpperSlope.PScale p₀ Q →
+            UpperSlope.PScale p₀ R →
+              S ^ 1000 ≤ R →
+                S ^ 400 ≤ H →
+                  K ≤ S →
+                    (∀ (u : Fin s), z.W u ≤ S) →
+                      ¬↑R ∣ m →
+                        ¬↑R ∣ d →
+                          (R ^ 15).gcd m.natAbs < R ^ 5 →
+                            (R ^ 15).gcd d.natAbs < R ^ 5 →
+                              Q = K * D →
+                                0 < s →
+                                  1 / ↑S ≤ τ →
+                                    τ ≤ 1 →
+                                      ∀ {f : ZMod K → ℂ},
+                                        AuxNiceness.C3.Cost.Mid.boundedAE f →
+                                          Dual.gowersNorm (s + 2) f ≤ τ →
+                                            ∑ j ∈ Finset.range (R ^ 20),
+                                                ∑ i ∈ Finset.range (R ^ 20),
+                                                  Upper.score Q R s f (z.family (↑S) R m d j) i ≤
+                                              ↑(R ^ 20) ^ 2 * ((Upper.constant s + (↑s + 2) * 9) * τ) +
+                                                2 ^ s * (4 * (↑(R ^ 20) ^ 2 * Upper.ends s H 0 + z.cuts R τ) / ↑R)
+@UpperSlope.cell_energy_of : ∀ {τ : ℝ} {R W P Q K s S D p m d : ℕ} [inst : NeZero K] [inst_1 : NeZero Q] {p₀ : ℕ},
+  1 < p₀ →
+    ∀ (z : (y : ℕ) → UpperSlope.Blocks P Q K s ↑(p + y)),
+      UpperSlope.Window (↑S) P Q (R ^ 20) →
+        Upper.Cell R P W (m * d) →
+          UpperSlope.Controlled z (Upper.weight R P (m * d) p) R W τ →
+            UpperSlope.PScale p₀ P →
+              UpperSlope.PScale p₀ Q →
+                UpperSlope.PScale p₀ R →
+                  S ^ 1000 ≤ R →
+                    K ≤ S →
+                      (∀ y ∈ Finset.range W, ∀ (u : Fin s), (z y).W u ≤ S) →
+                        ¬R ∣ m →
+                          ¬R ∣ d →
+                            (R ^ 15).gcd m < R ^ 5 →
+                              (R ^ 15).gcd d < R ^ 5 →
+                                Q = K * D →
+                                  0 < s →
+                                    1 / ↑S ≤ τ →
+                                      τ ≤ 1 →
+                                        ∀ {f : ZMod K → ℂ},
+                                          AuxNiceness.C3.Cost.Mid.boundedAE f →
+                                            Dual.gowersNorm (s + 2) f ≤ τ →
+                                              UpperSlope.energy z W R S m d f ≤
+                                                ↑W * ↑(R ^ 20) ^ 2 * (UpperSlope.coefficient s * τ)
+@UpperSlope.cell_mean_of : ∀ {τ η : ℝ} {R W P Q K s S D p m d : ℕ} [inst : NeZero K] [inst_1 : NeZero Q] {p₀ : ℕ},
+  1 < p₀ →
+    ∀ (z : (y : ℕ) → UpperSlope.Blocks P Q K s ↑(p + y)),
+      UpperSlope.Window (↑S) P Q (R ^ 20) →
+        Upper.Cell R P W (m * d) →
+          UpperSlope.Controlled z (Upper.weight R P (m * d) p) R W τ →
+            UpperSlope.PScale p₀ P →
+              UpperSlope.PScale p₀ Q →
+                UpperSlope.PScale p₀ R →
+                  S ^ 1000 ≤ R →
+                    K ≤ S →
+                      (∀ y ∈ Finset.range W, ∀ (u : Fin s), (z y).W u ≤ S) →
+                        ¬R ∣ m →
+                          ¬R ∣ d →
+                            (R ^ 15).gcd m < R ^ 5 →
+                              (R ^ 15).gcd d < R ^ 5 →
+                                Q = K * D →
+                                  0 < s →
+                                    1 / ↑S ≤ τ →
+                                      τ ≤ 1 →
+                                        ∀ {f : ZMod K → ℂ},
+                                          AuxNiceness.C3.Cost.Mid.boundedAE f →
+                                            Dual.gowersNorm (s + 2) f ≤ τ →
+                                              0 < η →
+                                                UpperSlope.coefficient s * τ ≤ η ^ 2 ^ s →
+                                                  ∑ y ∈ Finset.range W,
+                                                      Upper.weight R P (m * d) p y *
+                                                        ∑ j ∈ Finset.range (R ^ 20),
+                                                          ∑ i ∈ Finset.range (R ^ 20),
+                                                            UpperSlope.magnitude z R m d f y j i ≤
+                                                    ↑W * ↑(R ^ 20) ^ 2 * (3 * η)
+@Upper.cell_actual_of : ∀ {R P Q W K S D m d p s : ℕ} {τ η : ℝ} [inst : NeZero K] [NeZero Q] {p₀ : ℕ},
+  1 < p₀ →
+    ∀ {l : Fin s → Upper.Band},
+      (∀ (u : Fin s), (l u).Valid R P Q K S) →
+        UpperSlope.Window (↑S) P Q (R ^ 20) →
+          Upper.Cell R P W (m * d) →
+            p + W ≤ P →
+              R ≤ m * d →
+                UpperSlope.PScale p₀ P →
+                  UpperSlope.PScale p₀ Q →
+                    UpperSlope.PScale p₀ R →
+                      S ^ 1000 ≤ R →
+                        K ≤ S →
+                          ¬R ∣ m →
+                            ¬R ∣ d →
+                              (R ^ 15).gcd m < R ^ 5 →
+                                (R ^ 15).gcd d < R ^ 5 →
+                                  Q = K * D →
+                                    0 < s →
+                                      1 / ↑S ≤ τ →
+                                        τ ≤ 1 / 128 →
+                                          ∀ {f : ZMod K → ℂ},
+                                            AuxNiceness.C3.Cost.Mid.boundedAE f →
+                                              Dual.gowersNorm (s + 2) f ≤ τ →
+                                                0 < η →
+                                                  UpperSlope.coefficient s * τ ≤ η ^ 2 ^ s →
+                                                    ∑ y ∈ Finset.range W,
+                                                        Upper.weight R P (m * d) p y *
+                                                          ∑ j ∈ Finset.range (R ^ 20),
+                                                            ∑ i ∈ Finset.range (R ^ 20),
+                                                              ‖∑ z ∈ Finset.range R,
+                                                                  Upper.originalFour P Q l f (Upper.loc p y)
+                                                                    (Upper.step R (m * d)) j i ↑z‖ ≤
+                                                      ↑W * ↑(R ^ 20) ^ 2 * ↑R * (3 * η + (↑s + 4) * (3072 * τ))
+@UpperLayout.Pick.cell_of : ∀ {b L g t j m d x : ℕ} [inst : NeZero b] {τ η : ℝ},
+  UpperLayout.Pick L g t j →
+    1000 ≤ b →
+      ∀ {p₀ : ℕ},
+        1 < p₀ →
+          UpperSlope.PScale p₀ b →
+            ∀ (f h : AuxNiceness.C3.Cost.Mid.WeightsAI b),
+              Upper.Cell (b ^ g) (UpperLayout.period b L g) (UpperLayout.width b L g) (m * d) →
+                x + UpperLayout.width b L g ≤ UpperLayout.period b L g →
+                  b ^ g ≤ m * d →
+                    ¬b ^ g ∣ m →
+                      ¬b ^ g ∣ d →
+                        ((b ^ g) ^ 15).gcd m < (b ^ g) ^ 5 →
+                          ((b ^ g) ^ 15).gcd d < (b ^ g) ^ 5 →
+                            1 / ↑(b ^ t) ≤ τ →
+                              τ ≤ 1 / 128 →
+                                Dual.gowersNorm (UpperLayout.directions L g t j + 2) (UpperLayout.target h L g t j) ≤
+                                    τ →
+                                  0 < η →
+                                    UpperSlope.coefficient (UpperLayout.directions L g t j) * τ ≤
+                                        η ^ 2 ^ UpperLayout.directions L g t j →
+                                      Bucket.moment (b ^ g) (UpperLayout.period b L g) ((b ^ g) ^ 20)
+                                          (UpperLayout.width b L g) (m * d) x (UpperLayout.central f h L g) ≤
+                                        ↑(UpperLayout.width b L g) * ↑((b ^ g) ^ 20) ^ 2 * ↑(b ^ g) *
+                                          (3 * η + (↑(UpperLayout.directions L g t j) + 4) * (3072 * τ))
+@UpperLayout.Pick.plenty_of : ∀ {b L g t j : ℕ} [inst : NeZero b] {τ η D y : ℝ},
+  UpperLayout.Pick L g t j →
+    1000 ≤ b →
+      ∀ {p₀ : ℕ},
+        1 < p₀ →
+          UpperSlope.PScale p₀ b →
+            ∀ (f h : AuxNiceness.C3.Cost.Mid.WeightsAI b),
+              Dual.gowersNorm (UpperLayout.directions L g t j + 2) (UpperLayout.target h L g t j) ≤ Real.exp (-D * ↑b) →
+                UpperLayout.Budget b t D τ η y →
+                  ∀ {u : ℕ → ℕ},
+                    UpperSlope.Selection (b ^ g) (UpperLayout.width b L g) (UpperLayout.period b L g) u →
+                      Bucket.Plenty (b ^ g) (UpperLayout.width b L g) (UpperLayout.period b L g) ((b ^ g) ^ 20) u
+                        (UpperLayout.central f h L g) y
+@UpperLayout.plenty_of : ∀ {b g t s : ℕ} [inst : NeZero b] {τ η lam D y : ℝ},
+  UpperLayout.Scale (rootLen b) g t →
+    1000 ≤ b →
+      ∀ {p₀ : ℕ},
+        1 < p₀ →
+          UpperSlope.PScale p₀ b →
+            ∀ {F : Circle.Masks b} (hf : ∀ (i : Fin b), Contour.Bounded (F i)) {C : Finset (Fin b)},
+              (∀ i ∈ C, Many.upper UpperLayout.radius b s i) →
+                0 < lam →
+                  lam * ↑b ≤ ↑C.card →
+                    Many.PacketSmall UpperLayout.order (lam / ↑UpperLayout.count) D C F →
+                      UpperLayout.Budget b t D τ η y →
+                        ∀ {u : ℕ → ℕ},
+                          UpperSlope.Selection (b ^ g) (UpperLayout.width b (rootLen b) g)
+                              (UpperLayout.period b (rootLen b) g) u →
+                            Bucket.Plenty (b ^ g) (UpperLayout.width b (rootLen b) g)
+                              (UpperLayout.period b (rootLen b) g) ((b ^ g) ^ 20) u
+                              (UpperLayout.central (Core.weights 0 F hf) (Core.weights s F hf) (rootLen b) g) y
+@UpperSlope.Selection.pool_of : ∀ {R W P : ℕ} {m : ℕ → ℕ} {ε : ℝ},
+  UpperSlope.Selection R W P m →
+    1000 ≤ R →
+      0 < W →
+        P = W * R ^ 210 →
+          0 ≤ ε →
+            ∀ (F : ℕ → ℕ → ℝ),
+              (∀ d ∈ (Finset.range (R ^ 25)).erase 0, ∀ a ∈ Finset.range (R ^ 210), F d a ≤ 2 * ↑W) →
+                (∀ d ∈ Finset.range (R ^ 25),
+                    R ^ 20 ≤ d →
+                      ¬R ∣ d →
+                        (R ^ 15).gcd d < R ^ 5 →
+                          ∀ a ∈ Finset.range (R ^ 210), ¬R ∣ m a → (R ^ 15).gcd (m a) < R ^ 5 → F d a ≤ ↑W * ε) →
+                  ∑ d ∈ (Finset.range (R ^ 25)).erase 0, ∑ a ∈ Finset.range (R ^ 210), F d a ≤
+                    ↑(R ^ 25) * ↑P * (ε + 1028 / ↑R)
+@UpperLayout.upper_estimate_of : ∀ {Φ : BaseFamily}, Many.Top Φ (Many.upper UpperLayout.radius)
+UpperLayout.upperSite_any : ∀ (Φ : BaseFamily), Many.Top Φ (Many.upper UpperLayout.radius)
+'Niceness.Fam.no_small_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.pooled_sel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperSlope.Selection.pool_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperLayout.plenty_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperLayout.upper_estimate_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperLayout.upperSite_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.UpperLayout.upper_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.primePow_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.every_large_base_of_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice_of_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
