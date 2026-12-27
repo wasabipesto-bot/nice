@@ -326,6 +326,8 @@ EXCLUDE_PREFIXES = (
                     "F12B/scratch-12b-snapshot/", "F12B/BRIEF-LEG.md",
                     "F12C/scratch-12c-snapshot/", "F12C/BRIEF-LEG.md", "F12C/ASSESSMENT.md",
                     # referee work in progress (remove each line when both reports of that pull request are in and read):
+                    # pull request 188: referees and the compile at work
+                    "contrib-checks/pr188/", "contrib-checks/compile-2026-12-27/",
                     "contrib-checks/BRIEF-RECOMP.md",
                     "F12S/BRIEF-DESIGN.md", "F12S/BRIEF-LEG.md", "F12S/BRIEF-C43.md", "F12S/sketch/",   # design briefs, sketches with sorry
                     "F12S/l0c-work/", "F12S/l0d-work/", "F12S/l0e-work/", "F12S/c43-l0b-work/", "F12S/c57e-work/",   # provers' work directories
