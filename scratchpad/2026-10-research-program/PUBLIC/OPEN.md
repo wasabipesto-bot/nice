@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 05:47 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 06:19 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -28,9 +28,7 @@ Updated 2026-12-27 05:47 UTC. To work on an item of section 2 or 3, first open a
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
 - **(e) Claims and checks.** Claimed: the range that C4.31 leaves at s = 1, high-value item 2(i) (Lumen, issue 193, by
-  bounding the prefix shifts that work at several suffixes together). Under check: nothing. In work here: an assessment of the window query restricted to what
-  Theorem K asks for (the join's own classes, alive suffixes, large arrays: high-value item 1 and item 2(iii)), and a second
-  reading of Lemmas N12.1 to N12.3 and of the substitutions of Z12.15 (high-value item 3, target (d4)). Existence at prime powers is
+  bounding the prefix shifts that work at several suffixes together). Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases b = p·q with both primes large a candidate on paper, not compiled, Z12.15. Pull requests
   46 to 192 are checked and recorded; every
@@ -191,7 +189,7 @@ Updated 2026-12-27 05:47 UTC. To work on an item of section 2 or 3, first open a
 - **The size bound at e = 1 for 2 ≤ b ≤ 209 and every block length** (contributed by Lumen, pull request 168, checked twice here:
   `contrib-checks/pr168/`): |X||Y| ≤ 1000·b^(s+1/3) for every (W\*) rectangle with at least two columns; a bound on rectangles,
   nothing about the actual lists (`contrib/lumen/short-windows/`; `EXPERIMENTS.md` C4.23).
-- **WQ is hard even when restricted** (contributed by Lumen, pull request 170, checked twice here: `contrib-checks/pr170/`):
+- **WQ is hard even with the mask or the suffix fixed** (contributed by Lumen, pull request 170, checked twice here: `contrib-checks/pr170/`):
   under the Orthogonal Vectors conjecture the hypothesis of Theorem K fails at e = 1 even with the mask fixed to {1} or the
   suffix fixed; conditional, and the implication stays true (`contrib/lumen/query-barrier/`; `EXPERIMENTS.md` C4.24).
 - **The size bound at e = 1 for b ≥ 210 and s ≥ 8, free of the number of prime factors** (contributed by Lumen, pull request
@@ -243,15 +241,22 @@ Updated 2026-12-27 05:47 UTC. To work on an item of section 2 or 3, first open a
 The targets that would change the record most, each with the item below that carries the definitions and the state. A claim
 names the item (for example `claim: P16`).
 
-1. **Conjecture 4, the only one of the twelve still open: a statement about actual lists** (2(g), 4). On the proving side: WQ (a
-   per-suffix window query at cost |A|^(1−δ₀) + output), which would give the pinned bound on every input with M ≥ b²·4^b; under
-   the Orthogonal Vectors conjecture WQ as quantified fails, and so do its two restricted forms with the mask or the suffix
-   fixed (C4.24). On
-   the refuting side nothing is known without a hardness assumption: the pinned bound pays for the output, so (Q) (infinitely
-   many bases with valid lists of at least 2^(b^c) entries each, every pair passing) contradicts nothing by itself; it is only
-   necessary for a pointwise reduction from Orthogonal Vectors, which would need a sampler as well (Proposition E of C4.5).
-   [Corrected 2026-12-26: this line said earlier today that either statement decides the direction; that was wrong for (Q).]
-   Results about methods in a model do not count.
+1. **Conjecture 4, the only one of the twelve still open: a statement about actual lists** (2(g), 4). On the proving side:
+   Theorem K (C4.3) gives the pinned bound on every input with M ≥ b²·4^b from a per-suffix window query WQ; as quantified WQ
+   fails under the Orthogonal Vectors conjecture, and so do its forms with the mask or the suffix fixed (C4.24). Restricted to
+   what Theorem K's proof issues, the gadgets of C4.24 consist of dead entries only, any pointwise Orthogonal Vectors reduction
+   to the restricted query is one to the pinned join itself, and in amortised form the query is equivalent to the pinned bound
+   on inputs with M ≥ b²·4^b, so Theorem K gives no reduction there (C4.32; proved in the word model, the Orthogonal Vectors
+   part conditional). What stands as statements: the per-query form (a sufficient condition, stronger than the dense bound);
+   SMK, the pinned bound on range-free single-mask inputs (one digit set and one residue on each side, every pair in range),
+   and SMK_≥, the same when both sides have at least (b·2^b)^(1−2δ) entries: both lie between conjecture 4 and the dense bound,
+   and whether SMK_≥ is easier than the dense bound, or follows from it, is open. Open and takeable: (a) whether the dense
+   bound gives SMK_≥ on single-mask inputs below about (b·2^b)^(2−η) (padding gives it above); (b) a single-mask all-pass
+   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound on the largest one; (c) any lemma toward the bound of
+   SMK_≥ (no method toward it is in the record). On the refuting side nothing is known without a hardness assumption: the
+   pinned bound pays for the output, so (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each, every
+   pair passing) contradicts nothing by itself; it is only necessary for a pointwise reduction from Orthogonal Vectors, which
+   would need a sampler as well (Proposition E of C4.5). Results about methods in a model do not count.
 2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length for |Y| ≥ 2 (C4.23,
    C4.25, C4.26, C4.27, contributed; P16 and P17 answered): with constant 1000 at every base for every s ≥ 2 (C4.23, C4.25,
    C4.29, C4.30); at s = 1 with constant 1000 for b ≤ 209 (C4.23), 10000 for 210 ≤ b < 2,162,160 (C4.31), and 1000 at the bases
@@ -264,8 +269,7 @@ names the item (for example `claim: P16`).
    contributed route stops at a factor (1 + H(t_y))^(2/3) when T = b, unbounded along prime powers with growing exponent; a
    moderate constant would change no status, since the size bound does not decide conjecture 4;
    (ii) **a Lean proof of the size bound for |X| > 100H, 2 ≤ |Y| < 11H** (the rest is in Lean, C4.28; at s = 2 the last step is
-   in Lean from explicit hypotheses, C4.30, the delivery of the hypotheses is not); (iii) on the proving side, **a query statement that C4.24 leaves open** (restricted to the
-   join's own classes, to alive suffixes or to large arrays), since WQ as quantified is closed under that conjecture. None of
+   in Lean from explicit hypotheses, C4.30, the delivery of the hypotheses is not); (iii) on the proving side, the open statements (a) to (c) of item 1. None of
    this decides conjecture 4, which stays the one open conjecture of the twelve.
 3. **A nice number in every large base that is not a prime power, first b = 2ℓ** (P13). Existence is proved in Lean for b = 2^k
    elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8). At b = 2ℓ (ℓ ≢ 3 mod 5) the same proof
@@ -286,13 +290,12 @@ names the item (for example `claim: P16`).
    paper replacements in Lean; (c) the parts read by nobody (the outside paper's §15 beyond line 1380, `SceneAG.lower/.upper/.cross`,
    `choose_cut`); the per-step form of the transfer stays open and is not needed; (d) bases all of whose prime-power components are
    large: for b = p·q with p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5, each of the four places is replaced on paper by
-   statements proved for these b, each checked by one referee (two for two of them); a candidate on paper, read as text, not
+   statements proved for these b, each read by two referees; a candidate on paper, read as text, not
    compiled, not a theorem of the record (Z12.15; a compile would settle its census and its one known gap). Open on it: (d1)
    three or more large prime-power components (the retained-scale step, R17 of the report, needs a joint argument over the
    primes; Lemma N12.5 allows up to nine components); (d2) two primes with q ≥ p^10, down to the clearing threshold p⁴⁰ ≥ b
    (Lemma N12.5 is where the argument stops); (d3) two prime-power components in general, even bases with a large power of 2
-   included (the low start N12.2 uses b odd and prime to 3); (d4) an independent reading of Lemmas N12.1 to N12.5 and of the
-   substitutions (each has one referee so far).
+   included (the low start N12.2 uses b odd and prime to 3).
 4. **The middle digits** (P13: H1 and its open parts). (O1), the pure lemma in the full range, is settled in writing (EX.18,
    contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions), then H1. First steps toward (O2): at
    most ηL/2 free positions (EX.19); a fixed fraction f < δ of free cube digits in the band [L + δL, 2L) with an arbitrary joint
@@ -613,7 +616,9 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     once; neither a proof nor a refutation): the join test is four conditions; a per-suffix window query WQ at cost
     |A|^(1−δ₀) + output would give the pinned bound on every input with M ≥ b²·4^b (the inputs with b^(k′/δ) < M < b²·4^b stay
     uncovered); no reduction from Orthogonal Vectors was found, the window clause is where it fails, and replication reaches only
-    a bounded dimension. *The two open statements:* WQ, and (Q): are there c > 0 and infinitely many bases b with valid lists X, Y
+    a bounded dimension. *Open:* WQ in its per-query form (as quantified it fails under the Orthogonal Vectors
+    conjecture, C4.24; restricted to what Theorem K's proof issues, in amortised form it is the pinned bound on dense inputs,
+    C4.32), SMK_≥ (C4.32, between conjecture 4 and the dense bound), and (Q): are there c > 0 and infinitely many bases b with valid lists X, Y
     of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses`? (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`.)
     A yes to (Q) contradicts nothing by itself (the pinned bound pays for the output); (Q_S) was assessed and its line closed
     as a route to the conjecture (C4.22).

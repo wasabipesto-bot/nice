@@ -1,0 +1,19 @@
+gadget1 d=1 b=372 s=37 prefixes=2 in[B,B+b^(s-3))=True D starts 1,0,0: True alive prefixes=0 suffixes=2 alive suffixes=0
+gadget1 d=2 b=2892 s=289 prefixes=4 in[B,B+b^(s-3))=True D starts 1,0,0: True alive prefixes=0 suffixes=4 alive suffixes=0
+gadget1 d=3 b=2892 s=289 prefixes=8 in[B,B+b^(s-3))=True D starts 1,0,0: True alive prefixes=0 suffixes=8 alive suffixes=0
+gadget1 d=4 b=5052 s=505 prefixes=16 in[B,B+b^(s-3))=True D starts 1,0,0: True alive prefixes=0 suffixes=16 alive suffixes=0
+gadget2 d=1 b=142 s=14 prefixes=2 in[B,B+b^(s-3))=True D starts 1,0,0: True alive prefixes=0 suffixes=1 alive suffixes=0
+gadget2 d=2 b=182 s=18 prefixes=4 in[B,B+b^(s-3))=True D starts 1,0,0: True alive prefixes=0 suffixes=1 alive suffixes=0
+gadget2 d=3 b=222 s=22 prefixes=8 in[B,B+b^(s-3))=True D starts 1,0,0: True alive prefixes=0 suffixes=1 alive suffixes=0
+gadget2 d=4 b=262 s=26 prefixes=16 in[B,B+b^(s-3))=True D starts 1,0,0: True alive prefixes=0 suffixes=1 alive suffixes=0
+gadget2 d=5 b=302 s=30 prefixes=32 in[B,B+b^(s-3))=True D starts 1,0,0: True alive prefixes=0 suffixes=1 alive suffixes=0
+LemmaG b=32 s=3 e=1 tested=1 violations=0 first x>=B (step b^(s-4)) without 1,0,0 start: B + 15*step = B + 15.00*b^(s-3)
+LemmaG b=33 s=3 e=1 tested=1 violations=0 first x>=B (step b^(s-4)) without 1,0,0 start: B + 16*step = B + 16.00*b^(s-3)
+LemmaG b=34 s=3 e=1 tested=1 violations=0 first x>=B (step b^(s-4)) without 1,0,0 start: B + 16*step = B + 16.00*b^(s-3)
+LemmaG b=52 s=5 e=1 tested=2704 violations=0 first x>=B (step b^(s-4)) without 1,0,0 start: B + 1352*step = B + 26.00*b^(s-3)
+LemmaG b=53 s=5 e=1 tested=2809 violations=0 first x>=B (step b^(s-4)) without 1,0,0 start: B + 1405*step = B + 26.51*b^(s-3)
+LemmaG b=54 s=5 e=1 tested=2916 violations=0 first x>=B (step b^(s-4)) without 1,0,0 start: B + 1458*step = B + 27.00*b^(s-3)
+LemmaG b=72 s=7 e=1 tested=402 violations=0 first x>=B (step b^(s-4)) without 1,0,0 start: B + 2592*step = B + 36.00*b^(s-3)
+LemmaG b=73 s=7 e=1 tested=402 violations=0 first x>=B (step b^(s-4)) without 1,0,0 start: B + 2665*step = B + 36.51*b^(s-3)
+LemmaG b=92 s=9 e=1 tested=402 violations=0 first x>=B (step b^(s-4)) without 1,0,0 start: B + 4232*step = B + 46.00*b^(s-3)
+LemmaG b=132 s=13 e=1 tested=402 violations=0 first x>=B (step b^(s-4)) without 1,0,0 start: B + 8712*step = B + 66.00*b^(s-3)

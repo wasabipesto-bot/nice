@@ -5,7 +5,7 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
-## Z12.15 Bases b = p·q with both primes large (p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5): each of the four places where the Lean existence proof for prime-power bases uses that b is a power of one prime is replaced on paper by statements proved for these b; candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number (ours; written; two referees, each on its half (N12.4 and N12.5 by both); the rest of the proof read as text, not recompiled; NOT a theorem of the record) (2026-12-27; author 03:00–03:09 UTC, referees 03:11–03:16 UTC, repairs 03:23 UTC; `Z12/N12-LARGE-COMPONENTS.md`, files `Z12/n12/`; referees `Z12/N12-REFEREE-A.md`, files `Z12/n12-refA/`, and `Z12/N12-REFEREE-B.md`, files `Z12/n12-refB/`)
+## Z12.15 Bases b = p·q with both primes large (p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5): each of the four places where the Lean existence proof for prime-power bases uses that b is a power of one prime is replaced on paper by statements proved for these b; candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number [2026-12-27: second readings, each referee on the other's half: every lemma and substitution confirmed, no new error; `Z12/N12-CROSS-A.md`, `Z12/N12-CROSS-B.md`] (ours; written; two referees, each on its half (N12.4 and N12.5 by both); the rest of the proof read as text, not recompiled; NOT a theorem of the record) (2026-12-27; author 03:00–03:09 UTC, referees 03:11–03:16 UTC, repairs 03:23 UTC; `Z12/N12-LARGE-COMPONENTS.md`, files `Z12/n12/`; referees `Z12/N12-REFEREE-A.md`, files `Z12/n12-refA/`, and `Z12/N12-REFEREE-B.md`, files `Z12/n12-refB/`)
 
 - **Limits first.** Nothing compiled; no Lean written. "The rest of the proof is general in the base" is a census by text (the
   statements of the generalised proof of Z12.7 and Z12.8 as read; two readings), with one known gap, G1
@@ -49,6 +49,20 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   the failure at b = 2ℓ is a prime that is small against b); the author is the author of Z12.12's assembly; referee A is its
   referee, referee B the author of Z12.9 and Z12.10. Two lines of the report's reading record were corrected by the
   coordinator from referee B's report (dated in the file).
+- **Second readings** (each referee on the other's half; the census and G1 not part of them; the level does not change).
+  Referee A (`Z12/N12-CROSS-A.md`, files `Z12/n12-refA/cross/`): N12.2 derived from N2's Lemma 2.7 itself (at b = pq every gcd
+  is 1), tested exhaustively at b = 35, 55, 77, 85, 143, 221, the per-step bound 2|D| + 1 attained exactly at b = 35; N12.3
+  (Proposition TV used inside its proved range; total below 2^(−4880); "Z12.11 is not needed" right); the substitutions (N7.3
+  needs only q ≳ b^0.31; `small_rate` is the one place that needs q > √b). Referee B (`Z12/N12-CROSS-B.md`, files
+  `Z12/n12-refB/cross/`): N12.1 with E1 (E2 accepted, not re-derived, not load-bearing); height⁴⁰ ≤ b^a available from the
+  declarations' statements; the bridge (it can read four facts of the family; three hold, the fourth is read only where N12.1
+  replaces it: a stronger form of E4); the family and its infinitude; its own test "small ⇒ NearGrid" at b = 65, 77, 33
+  (0 failures where clearing holds, failures exactly at the boundary H = p^(a+1); it cannot reach the bridge's regime); a
+  wording point on §3.2's "not small" branch ("not small, or small through a rational with denominator at most the height and
+  then cleared"). Every item CONFIRMED, no new error, no difference of substance. Still unread: TV's proof, the further
+  consumers of N7.3/N7.4, N8.2's identities beyond the one-pair case, the compiled raw bounds for non-small frequencies beyond
+  their statements, E2's size computation. Slips: referee A made one inline Python edit without the wrapper, and read
+  referee B's report after deriving but before its test (as its report says); none by B.
 - **Slips.** The author's first T1 run hit its own 20-second cap and was rerun smaller; neither referee reports a slip.
 
 ## Z12.14 The 2-adic frequencies at b = 2ℓ: the open lemma of Z12.13 is a worst-case statement about the base-2ℓ digits of c·ℓ^f (no averaged form is weaker); the best bounds read are logarithmic against a need of order b/ln b, so the route through the package's rows is blocked, not refuted; restricting the count to odd n leaves exactly a mixed diagonal (Lemma N11.1) and the same kind of statement there (ours; written; refereed once, the referee with its own programs; repaired; nothing about existence) (2026-12-27; author 02:50–02:55 UTC, referee 02:59–03:07 UTC, repairs 03:10 UTC; `Z12/N11-ODD-FAMILY.md`, files `Z12/n11/`; referee `Z12/N11-REFEREE.md`, files `Z12/n11-ref/`)
@@ -311,6 +325,73 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   that are powers of ℓ alone or of b with size slack (rows R15b to R22). No status of any of the twelve conjectures changes.
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
+
+## C4.32 Conjecture 4, the proving side: restricted to the queries its proof issues, Theorem K's window query in amortised form is equivalent to the pinned bound on dense inputs (M ≥ b²·4^b), so that clause of Theorem K is a restatement; the gadgets of C4.24 consist of dead entries only and do not reach the restricted query; the pinned bound on range-free single-mask inputs with both sides at least (b·2^b)^(1−2δ) (SMK_≥) lies between conjecture 4 and the dense bound (ours; written, word model; one author, one referee who was asked to break it, five points found and repaired; not in Lean; the Orthogonal Vectors statements conditional; the line closed by its kill criterion; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-27; author 05:47–06:00 UTC, referee 06:01–06:14 UTC, repairs 06:15–06:17 UTC; `W3/C4-WQR.md`, files `W3/c4wqr/`; referee `W3/C4-WQR-REFEREE.md`, files `W3/c4wqr-ref/`)
+
+- **Limits first.** Ours: one author, one referee; the referee found one real error and four smaller points, all accepted and
+  repaired. Written; every algorithmic statement is in the word model of `W3/C4-PROVE.md` §1 (operation counts in writing, no
+  RAM program); not in Lean; computations at small parameters only (gadgets d ≤ 5, decomposition b ≤ 24). The statements about
+  Orthogonal Vectors are conditional on that conjecture (deterministic form) and concern reductions, that is methods.
+  Proposition A covers the amortised form after Hölder (the total over one join); a class-sensitive amortised budget before
+  Hölder is NOT covered (the referee's item 2: the dense bound does not give it through the pinned program). Lemma T, Lemma
+  P(b) and Lemma T′ cover pointwise reductions only; Lemma P(a) any reduction. No lemma toward the bound of SMK_≥ itself; no
+  method toward its bound is in the record. No lower bound on the number of alive entries is in the record, so "SMK_≥ is not
+  empty at the dense bases" is a model figure [J]. Unread by the author: C4.5's reports, `W3/C4-REFUTE.md` outside §§0 to 2 and
+  §6.1, C4.1's notes, C4.24's Lean file and script, `W3/C4-QD-REFEREE.md`; by the referee: the checks of pull request 170,
+  C4.24's Lean file and script, the author's gadget script, `W3/C4-QD.md` and its referee report, `W3/C4-REFUTE.md` outside
+  §6.1, the EXPERIMENTS entries.
+- **The kill criterion and the verdict.** Written before the leg: the line closes if (K1) the gadgets embed, or (K2) the
+  remaining statement is equivalent to the pinned bound with no smaller kernel in between. (K1) not met; (K2) met for the
+  amortised form; the statement found in between (SMK_≥) is not shown smaller and has no lemma toward its bound, so the line
+  closes.
+- **WQ\*.** The query set Q\* of Theorem K's proof: one query per alive suffix y and prefix class c with H_c ∩ G(y) = ∅ and a
+  compatible residue, with mask F = H_c ∪ G(y), the range of (i) and the class array; its answers partition `joinOutput`. The
+  per-query form (preprocessing c·b^k₀·|A_c|^(2−δ₀), each query c·b^k₀·(1 + |A_c|^(1−δ₀) + out)) and the amortised form (all
+  answers of one dense input at total cost c·b^k₀·(1 + (b·2^b)^δ₀·M^(2−δ₀) + Z)); for its dense clause the proof needs only the
+  amortised total. The large-array form needs only arrays with |A_c| ≥ (b·2^b)^(1−2δ₀) (Lemma S).
+- **Proposition A** [P]: the amortised form gives the dense bound (Theorem K's proof), and the dense bound gives the amortised
+  form (run the pinned program and group its output by query); so Theorem K's dense clause, read in that form, is a
+  restatement. What Theorem K still gives: its per-query form is a sufficient condition stronger than the dense bound, not
+  known to follow from conjecture 4.
+- **The barrier of C4.24 does not reach it.** Lemma G [P]: for s ≥ 3 every prefix x with B ≤ x < B + b^(s−3) is dead (both
+  squares begin 1, 0, 0); every gadget prefix and every gadget suffix of C4.24 is dead (the referee's exhaustive check: gadget
+  1 at d ≤ 4, gadget 2 at d ≤ 5). Lemma T [P, conditional]: a pointwise reduction from Orthogonal Vectors to the restricted
+  query is one to the pinned join itself, so it would refute conjecture 4. Lemma P [P]: a reduction to the amortised form or the
+  dense bound needs b < log₂N, one to the large-array form b < (2 + o(1))·log₂N/(1 − 2δ₀); a pointwise one needs at least about
+  5C(1 − 2δ₀) coordinates per prefix digit (for gadget 2 in the large-array form only when 20·C·(1 − 2δ₀) > 1, as repaired).
+- **SMK and SMK_≥.** A valid input is single-mask if all its prefixes are alive with one digit set and one residue, all its
+  suffixes likewise, compatibly; range-free if moreover every pair meets the range condition (i); there only the window against
+  one fixed mask remains. SMK: the pinned bound on range-free single-mask inputs; SMK_≥: the same when both sides have at least
+  τ_b = (b·2^b)^(1−2δ) entries. The chain as repaired: conjecture 4 ⇒ SMK ⇒ Theorem K's conclusion on every valid input; WQ\* ⇒
+  SMK ⇒ SMK_≥ ⇒ Theorem K\*'s bound on every valid input ⇒ the dense bound ⟺ the amortised WQ\*. Theorem K\*: from SMK_≥, the
+  pinned join on every valid input at cost C′·b^k′·(1 + (b·2^b)^δ·M^(2−δ) + τ_b·b·2^b·M + Z), and on dense inputs at
+  C″·b^k″·(1 + M^(2−δ/2) + Z); it does not give Theorem K's bound below the dense size (the extra term). Lemma N (conjecture 4
+  ⇒ SMK ⇒ SMK_≥), Lemma B (outside a band at most two prefixes meet the range), Lemma U (unbalanced lists by blocks), Lemma T′
+  (a pointwise reduction to SMK_≥ needs an all-pass rectangle inside one key-class pair of side exponential in b).
+- **What is known about SMK_≥ against the dense bound** (the referee's item 5, [P] there): padding with dead suffixes gives it
+  from the dense bound on single-mask inputs above about (b·2^b)^(2−η), 2 − η = (8 − 4δ′)/(4 − δ′); no black-box use of a dense
+  program reaches the smaller ones; so SMK_≥ is the dense bound together with the pinned bound on single-mask inputs between
+  τ_b and that size; whether that follows from the dense bound is open. SMK_≥ is empty up to b = 646, 366, 86, 26, 16 for
+  δ = 0.05, 0.1, 0.25, 0.4, 0.45.
+- **Side facts by computation** (the author; recomputed by the referee with exact integer checks at 28 bases): dense inputs
+  first exist at b = 1,048,752 and fail for the last time at 1,048,861, so Theorem K's dense clause says nothing below
+  1,048,752; padding the suffixes works from 1,048,937 (the referee: padding the prefixes works at every base with a dense input).
+- **Errors found by the referee and repaired.** (1) The chain's middle link "SMK_≥ ⇒ Theorem K's conclusion on every valid
+  input" was unproved (Theorem K\* adds a term not absorbed below the dense size); repaired as above. (2) "Strictly smaller
+  kernel" withdrawn: neither strictness nor "smaller" is proved, and SMK_≥ implies the dense bound. (3) Lemma P: gadget 2 is
+  excluded by part (a) in the large-array form only under the added condition. (4) Theorem K's proof uses the query sum and the
+  preprocessing sum; the amortised form covers the dense clause, not the bound on every valid input. (5) The author's
+  decomposition test does not run Theorem K\*'s algorithm; the referee's program does.
+- **Computations.** The author: the gadgets (every entry dead, d ≤ 3 and d ≤ 4), the class-pair decomposition against the
+  pinned join at ten bases up to 20, the padding thresholds up to 4·10⁶. The referee: `kstar.py` runs Theorem K\*'s algorithm as
+  written and equals the brute-force join at nine complete bases up to 20 and on a 3,000 × 576 input at b = 24; at these bases
+  one-key classes have at most 3 entries, so the size steps are tested as bookkeeping only; Lemma G exhaustively at b = 52, 53,
+  54; the vacuity bounds and the thresholds.
+- **Two tests that could change the picture** (open statements): a proof that the dense bound gives SMK_≥ below
+  (b·2^b)^(2−η) by other means than padding (then SMK_≥ is a restatement too); a single-mask all-pass rectangle with sides at
+  least 2^(c·b) at infinitely many b (necessary for any pointwise Orthogonal Vectors refutation, Lemma T′).
+- **Slips.** The referee edited one of its own files once with a Python one-liner outside the `timeout 20` wrapper
+  (instantaneous); none reported by the author.
 
 ## C4.31 Conjecture 4 at e = 1, s = 1 (|Y| ≥ 2): a partial size bound with constant 10000: |X|·|Y| ≤ 10000·b^(4/3) for every b ≥ 210 when |Y| ≤ 160 (1000 at |Y| = 2), or |Y| ≥ 10·b^(1/3), or |X|²·T ≤ 10⁶·b³ (T the least common multiple of the b/gcd(b, y)); hence with no further condition at every 210 ≤ b < 2,162,160, and with C4.23 at every 2 ≤ b < 2,162,160; a stated open range remains above (contributed by Lumen; pull request 192, issue 191; written, with a finite exact computation recomputed twice here; checked twice, no error, no gap; four auxiliary inequalities in Lean, compiled here unmodified; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-27; merged 03:23 UTC; `contrib/lumen/one-digit/`; checks `contrib-checks/pr192/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27b.md`; Lean compile `contrib-checks/compile-2026-12-27b/REPORT.md`)
 
@@ -790,7 +871,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Limits first.** Conditional on the Orthogonal Vectors conjecture (deterministic form), like everything on this side.
   Theorem K (C4.3) stays a true implication; only its hypothesis is refuted, conditionally. A query restricted to the join's own
   classes, to alive suffixes (every gadget suffix has a repeat in E(y)) or to large arrays (the gadgets have |A| ≤ 2^d, far
-  below b²·4^b) is untouched. Every pair of both gadgets fails the join test, so they say nothing about actual lists; nothing
+  below b²·4^b) is untouched [2026-12-27: examined in C4.32: the gadgets do not reach it; in amortised form it is the pinned bound on dense inputs]. Every pair of both gadgets fails the join test, so they say nothing about actual lists; nothing
   about the truth of conjecture 4; consistent with C4.22 (which concerns (Q) and the output-paying bound; this concerns WQ's
   per-query cost with zero output). Not in Lean.
 - **The statement** (referee A's sentence): "Under the Orthogonal Vectors conjecture (deterministic form), the hypothesis of
@@ -2879,7 +2960,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   imported oleans are the package's sources compiled (Z12.2's hash lists); an elaboration with `autoImplicit false`; numerics.
 - This is not a statement about any base one can compute with; conjecture 1 itself is the package's theorem.
 
-## C4.3 Conjecture 4, the proving side: the join test as four conditions, the dense regime reduced to one open window query, and explicit families of valid lists with empty output (ours; written; refereed once with the referee's own transcription of the pinned definitions and its own counts; seven repairs made and confirmed; NOT a proof or a refutation of conjecture 4; not in Lean) (2026-12-24, repairs 06:31 UTC; `W3/C4-PROVE.md`, `W3/c4a/`, `W3/REFEREE-C4-PROVE.md` (final table §10), `W3/c4a-ref/`)
+## C4.3 Conjecture 4, the proving side: the join test as four conditions, the dense regime reduced to one open window query [2026-12-27: in the amortised form its proof needs, the window query is equivalent to the pinned bound on dense inputs, C4.32], and explicit families of valid lists with empty output (ours; written; refereed once with the referee's own transcription of the pinned definitions and its own counts; seven repairs made and confirmed; NOT a proof or a refutation of conjecture 4; not in Lean) (2026-12-24, repairs 06:31 UTC; `W3/C4-PROVE.md`, `W3/c4a/`, `W3/REFEREE-C4-PROVE.md` (final table §10), `W3/c4a-ref/`)
 
 - **Nothing here settles conjecture 4**, and the dense regime is not closed. The referee: "Nothing in the report claims conjecture 4,
   and nothing should be recorded as such."

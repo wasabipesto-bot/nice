@@ -1,0 +1,114 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 315,
+  "old": "",
+  "new": "entry C4.32 above C4.31",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 2949,
+  "old": "the dense regime reduced to one open window query, and explicit families",
+  "new": "the dense regime reduced to one open window query [2026-12-27: in the amortised form its proof needs, the window query is equivalent to the pinned bound on dense inputs, C4.32], and explicit families",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 860,
+  "old": "below b²·4^b) is untouched.",
+  "new": "below b²·4^b) is untouched [2026-12-27: examined in C4.32: the gadgets do not reach it; in amortised form it is the pinned bound on dense inputs].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number (ours;",
+  "new": "candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number [2026-12-27: second readings, each referee on the other's half: every lemma and substitution confirmed, no new error; `Z12/N12-CROSS-A.md`, `Z12/N12-CROSS-B.md`] (ours;",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 52,
+  "old": "- **Slips.** The author's first T1 run hit its own 20-second cap and was rerun smaller; neither referee reports a slip.\n",
+  "new": "- **Second readings** (each referee on the other's half; the census and G1 not part of them; the level does not change).\n  Referee A (`Z12/N12-CROSS-A.md`, files `Z12/n12-refA/cross/`): N12.2 derived from N2's Lemma 2.7 itself (at b = pq every gcd\n  is 1), tested exhaustively at b = 35, 55, 77, 85, 143, 221, the per-step bound 2|D| + 1 attained exactly at b = 35; N12.3\n  (Proposition TV used inside its proved range; total below 2^(−4880); \"Z12.11 is not needed\" right); the substitutions (N7.3\n  needs only q ≳ b^0.31; `small_rate` is the one place that needs q > √b). Referee B (`Z12/N12-CROSS-B.md`, files\n  `Z12/n12-refB/cross/`): N12.1 with E1 (E2 accepted, not re-derived, not load-bearing); height⁴⁰ ≤ b^a available from the\n  declarations' statements; the bridge (it can read four facts of the family; three hold, the fourth is read only where N12.1\n  replaces it: a stronger form of E4); the family and its infinitude; its own test \"small ⇒ NearGrid\" at b = 65, 77, 33\n  (0 failures where clearing holds, failures exactly at the boundary H = p^(a+1); it cannot reach the bridge's regime); a\n  wording point on §3.2's \"not small\" branch (\"not small, or small through a rational with denominator at most the height and\n  then cleared\"). Every item CONFIRMED, no new error, no difference of substance. Still unread: TV's proof, the further\n  consumers of N7.3/N7.4, N8.2's identities beyond the one-pair case, the compiled raw bounds for non-small frequencies beyond\n  their statements, E2's size computation. Slips: referee A made one inline Python edit without the wrapper, and read\n  referee B's report after deriving but before its test (as its report says); none by B.\n- **Slips.** The author's first T1 run hit its own 20-second cap and was rerun smaller; neither referee reports a slip.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 31,
+  "old": "In work here: an assessment of the window query restricted to what\n  Theorem K asks for (the join's own classes, alive suffixes, large arrays: high-value item 1 and item 2(iii)), and a second\n  reading of Lemmas N12.1 to N12.3 and of the substitutions of Z12.15 (high-value item 3, target (d4)).",
+  "new": "In work here: nothing.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 244,
+  "old": "high-value item 1",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 272,
+  "old": "(iii) on the proving side, **a query statement that C4.24 leaves open** (restricted to the\n   join's own classes, to alive suffixes or to large arrays), since WQ as quantified is closed under that conjecture. None of",
+  "new": "(iii) on the proving side, the open statements (a) to (c) of item 1. None of",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 293,
+  "old": "statements proved for these b, each checked by one referee (two for two of them);",
+  "new": "statements proved for these b, each read by two referees;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 298,
+  "old": "   included (the low start N12.2 uses b odd and prime to 3); (d4) an independent reading of Lemmas N12.1 to N12.5 and of the\n   substitutions (each has one referee so far).\n",
+  "new": "   included (the low start N12.2 uses b odd and prime to 3).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 619,
+  "old": "*The two open statements:* WQ, and (Q):",
+  "new": "*Open:* WQ in its per-query form (as quantified it fails under the Orthogonal Vectors\n    conjecture, C4.24; restricted to what Theorem K's proof issues, in amortised form it is the pinned bound on dense inputs,\n    C4.32), SMK_≥ (C4.32, between conjecture 4 and the dense bound), and (Q):",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 136,
+  "old": "unless that conjecture fails; a query restricted to the join's own classes, alive suffixes or large arrays is not touched.\n  Contributed, checked twice (`contrib-checks/pr170/`).",
+  "new": "unless that conjecture fails. Restricted to what Theorem K's proof issues the gadgets do not reach the query (their entries\n  are all dead, C4.32). Contributed, checked twice (`contrib-checks/pr170/`).\n- [P] **Theorem K as a route to the pinned bound on dense inputs (C4.32).** In the amortised form its proof needs, the window\n  query restricted to what that proof issues is equivalent to the pinned bound on inputs with M ≥ b²·4^b (word model), so the\n  route is circular there; what the proof does reduce the dense bound to is SMK_≥ (the pinned bound on range-free single-mask\n  inputs with both sides at least (b·2^b)^(1−2δ)), which conjecture 4 implies and which is not shown easier than the dense\n  bound. `W3/C4-WQR.md`, `W3/C4-WQR-REFEREE.md`.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 130,
+  "old": "- **Where each side stops:** the window query WQ (C4.3) and the statement (Q) (C4.4):",
+  "new": "- **The window query after C4.24 (C4.32; ours, written, refereed once, repaired):** restricted to what Theorem K's proof issues, in the amortised form that proof needs, the window query is equivalent to the pinned bound on inputs with M ≥ b²·4^b, so that clause of Theorem K is a restatement; the gadgets of C4.24 consist of dead entries only; the pinned bound on range-free single-mask inputs with both sides at least (b·2^b)^(1−2δ) (SMK_≥) lies between conjecture 4 and the dense bound and is not shown easier than it.\n- **Where each side stops:** the per-query window query and SMK_≥ (C4.3, C4.32) and the statement (Q) (C4.4):",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 132,
+  "old": "(C4.5–C4.31;",
+  "new": "(C4.5–C4.32;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "replaced by statements proved for these b; read as text, not compiled, not a theorem of the record (Z12.15).",
+  "new": "replaced by statements proved for these b, each read by two referees; read as text, not compiled, not a theorem of the record (Z12.15).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 156,
+  "old": "for b = p·q with both primes large (q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5) a candidate on paper, read as text, not compiled, not a result:",
+  "new": "for b = p·q with both primes large (q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5) a candidate on paper, each lemma read by two referees, read as text, not compiled, not a result:",
+  "times": 1
+ }
+]

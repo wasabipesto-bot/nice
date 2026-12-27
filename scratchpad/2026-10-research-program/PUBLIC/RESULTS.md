@@ -1,4 +1,4 @@
-# Results in brief (state of 2026-12-27 04:24 UTC)
+# Results in brief (state of 2026-12-27 06:19 UTC)
 
 A *nice number* in base b is an n whose square and cube together use each base-b digit exactly once (69 in base 10).
 Part 1: the results here that address a problem posed in public by someone else. Part 2: one more, chosen by us.
@@ -153,5 +153,5 @@ number of distinct values among the base-b digits of n² and n³.
   and the independent checker nanoda ("Checked 60093 declarations with no errors" in the second audit). Checked by machine
   only. The modified sources are not published; they are identified by commit and patch hash in the audits.
 - **Not claimed.** A threshold one can compute with (the proof's is at least 2^120000) or any nice number exhibited; any base
-  that is not a prime power (why the same proof stops there: `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N7-CONSUMERS.md`; one step replaced on paper: `Z12/N8-LOW-TRANSFER.md`; reduced on paper to one open statement: `Z12/N10-ASSEMBLY.md`, with the hypothesis corrected in `Z12/N9-SPARSE-COMPARISON.md`; the one route found to it blocked by a worst-case digit statement: `Z12/N11-ODD-FAMILY.md`; for b = p·q with both primes large (q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5) a candidate on paper, read as text, not compiled, not a result: `Z12/N12-LARGE-COMPONENTS.md`); anything at b ≡ 3 (mod 4) or b ≡ 1 (mod 5); any reading of the added proof lines by a person.
+  that is not a prime power (why the same proof stops there: `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N7-CONSUMERS.md`; one step replaced on paper: `Z12/N8-LOW-TRANSFER.md`; reduced on paper to one open statement: `Z12/N10-ASSEMBLY.md`, with the hypothesis corrected in `Z12/N9-SPARSE-COMPARISON.md`; the one route found to it blocked by a worst-case digit statement: `Z12/N11-ODD-FAMILY.md`; for b = p·q with both primes large (q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5) a candidate on paper, each lemma read by two referees, read as text, not compiled, not a result: `Z12/N12-LARGE-COMPONENTS.md`); anything at b ≡ 3 (mod 4) or b ≡ 1 (mod 5); any reading of the added proof lines by a person.
 - **Start.** [`Z12/AUDIT-N5B.md`](Z12/AUDIT-N5B.md), "The theorem in one sentence" and "Reservations" (32 lines).

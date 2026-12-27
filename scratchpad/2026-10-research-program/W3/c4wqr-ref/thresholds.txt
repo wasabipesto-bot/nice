@@ -1,0 +1,5 @@
+P dense exists: first b where it holds = 1048752; last failing b = 1048861; holds at 56 bases below the last failure; min |log margin| = 0.0344
+S pad Y: first b where it holds = 1048817; last failing b = 1048936; holds at 62 bases below the last failure; min |log margin| = 0.0368
+X pad X: first b where it holds = 1048752; last failing b = 1048861; holds at 56 bases below the last failure; min |log margin| = 0.0344
+exact integer comparison at 28 bases near the thresholds: 0 disagreements with the log scan
+tail: for b > 4e6, (s-2) ln b >= ((b-26)/10) ln b > b ln 4 + 0 needs ln b > 10 ln4 * b/(b-26): ln(4e6) = 15.202 > 13.863*(4e6/(4e6-26)) = 13.863

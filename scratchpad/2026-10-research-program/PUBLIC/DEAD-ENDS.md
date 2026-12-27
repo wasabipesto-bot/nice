@@ -133,8 +133,13 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   so this route gives no exponent below s + 4/3 in general. The bound itself is not shown false. `W3/C4-M13.md` §3.
 - [P] **Supplying WQ as quantified, or with the mask or the suffix fixed, as the proving route through Theorem K (C4.24).**
   Under the Orthogonal Vectors conjecture each form gives a subquadratic Orthogonal Vectors algorithm, so none can be supplied
-  unless that conjecture fails; a query restricted to the join's own classes, alive suffixes or large arrays is not touched.
-  Contributed, checked twice (`contrib-checks/pr170/`).
+  unless that conjecture fails. Restricted to what Theorem K's proof issues the gadgets do not reach the query (their entries
+  are all dead, C4.32). Contributed, checked twice (`contrib-checks/pr170/`).
+- [P] **Theorem K as a route to the pinned bound on dense inputs (C4.32).** In the amortised form its proof needs, the window
+  query restricted to what that proof issues is equivalent to the pinned bound on inputs with M ≥ b²·4^b (word model), so the
+  route is circular there; what the proof does reduce the dense bound to is SMK_≥ (the pinned bound on range-free single-mask
+  inputs with both sides at least (b·2^b)^(1−2δ)), which conjecture 4 implies and which is not shown easier than the dense
+  bound. `W3/C4-WQR.md`, `W3/C4-WQR-REFEREE.md`.
 - [P] **(Q_S) and large all-pass rectangles as a route to refute conjecture 4 (C4.22).** They do not bear on the pinned
   statement at all: its bound C·b^k·(1 + max(|X|, |Y|)^(2−δ) + Z) pays for the output Z, so an all-pass rectangle of any size
   contradicts nothing; (Q) is only necessary for a pointwise reduction from Orthogonal Vectors. As a counting problem (Q_S)
