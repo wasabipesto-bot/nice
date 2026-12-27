@@ -1,0 +1,160 @@
+# total 498 modules 3355 s; without time: []
+# cone	modules	seconds
+Joint	292	1713
+Bands	281	1643
+ClearDyadic	83	533
+LowCoeff	74	476
+LowComplete	63	327
+MiddleBand	13	73
+MiddleRate	30	158
+UpperComplete	9	53
+UpperNormalize	24	128
+BridgeInput	72	468
+SparseAll	62	323
+LowArithmetic	242	1516
+LowStart	112	768
+LowInit	111	762
+LowFourier	241	1509
+LowMix	114	783
+LowTransfer	113	774
+LowExterior	68	434
+AuxVertical	253	1442
+AuxDistribution	223	1180
+AuxSlopes	163	857
+AuxDense	148	761
+AuxSelection	101	533
+MiddleSelected	63	326
+MiddleEstimate	61	315
+UpperSlopePowers	103	527
+UpperSlopeDelta	116	595
+Corollaries	2	11
+PairedLayoutChoice	24	128
+# family mentions	pos	module	line	kind	declaration	form
+F	60	Joint	137	def	_root_.Niceness.primePowFamily	other
+F	60	Joint	141	theorem	pp_mem_primePow	other
+F	60	Joint	162	theorem	family_primePow	hyp
+F	60	Joint	240	def	Discrepancy	forall
+F	66	Bands	44	theorem	family_two_le	hyp
+F	66	Bands	92	def	Mixing	forall
+F	67	FiniteBound	27	theorem	finite_bounds_pp	hyp
+F	69	IntegralConclusion	32	theorem	coefficient_from_masks	forall
+F	69	IntegralConclusion	66	def	MaskEstimates	forall
+F	73	IntegralProducts	15	theorem	uniform_approx	forall
+F	73	IntegralProducts	40	theorem	coefficient_from_products	forall
+F	73	IntegralProducts	60	def	ManyEstimates	forall
+F	73	IntegralProducts	64	def	CommonEstimate	forall
+F	74	IntegralCharacter	75	def	SparseEstimate	forall
+F	74	IntegralCharacter	80	def	FarEstimate	forall
+F	129	PermActual	17	def	ActualMany	forall
+F	129	PermActual	24	def	ActualFar	forall
+F	145	ManyRegion	32	def	Prior	forall
+F	145	ManyRegion	45	def	Next	forall
+F	148	ManyWindows	12	def	Top	forall
+F	148	ManyWindows	21	def	Transition	forall
+F	173	MixConstants	34	theorem	exterior_small	hyp
+F	173	MixConstants	44	theorem	mix_room	hyp
+F	183	MixingTheorem	15	theorem	permutation_l1	forall
+F	191	LowSieve	265	theorem	family_mod_four	hyp
+F	191	LowSieve	274	theorem	family_mod_five	hyp
+F	191	LowSieve	297	theorem	decouple_relative	hyp
+F	192	LowExterior	151	theorem	exterior	hyp
+F	197	LowComplete	43	theorem	same_lengths	hyp
+F	197	LowComplete	60	theorem	band_roots	hyp
+F	197	LowComplete	89	theorem	single_class	hyp
+F	197	LowComplete	109	theorem	class_estimate	hyp
+F	197	LowComplete	130	theorem	high_law	hyp
+F	197	LowComplete	172	theorem	exterior_bound	hyp
+F	197	LowComplete	187	theorem	eventual_exterior	forall
+F	198	OneRemaining	17	def	FixedError	forall
+F	201	ClearDyadic	22	theorem	clear_dyadic	hyp
+F	201	ClearDyadic	56	theorem	small_near	hyp
+F	205	LowCoeff	42	theorem	restore_coeff	hyp
+F	207	TierMass	19	def	pack	hyp
+F	213	BridgeInput	19	def	BridgeInput	forall
+F	221	WeylMasked	28	theorem	mask_sizes	hyp
+F	221	WeylMasked	40	theorem	normalization	hyp
+F	221	WeylMasked	79	theorem	masked_average	hyp
+F	222	WeightedRows	30	theorem	response_saves	hyp
+F	223	AssembleCut	13	theorem	make_rows	hyp
+F	223	AssembleCut	32	theorem	apply_rows	hyp
+F	229	PermInside	70	theorem	many_inside	other
+F	232	PermBands	18	theorem	two_bands	hyp
+F	232	PermBands	37	theorem	functional_bound	hyp
+F	232	PermBands	51	theorem	long_cores	hyp
+F	236	PermMany	16	theorem	many_band	hyp
+F	237	PermFar	16	theorem	projected_far	hyp
+F	238	SparseAll	11	theorem	all_lengths	hyp
+F	238	SparseAll	21	theorem	bridge_at	hyp
+F	271	ManyTail	72	theorem	tail_cost	hyp
+F	272	ManyRoots	10	theorem	exceptional_roots	forall
+F	286	ManyAddresses	27	theorem	place_lt	hyp
+F	286	ManyAddresses	48	theorem	arg_grids	hyp
+F	287	ManyRetain	49	theorem	retain_band	hyp
+F	288	ManyLocalized	14	def	LocalizedStep	forall
+F	290	PairedLayoutChoice	13	theorem	Scale.locate	hyp
+F	290	PairedLayoutChoice	96	theorem	Scale.choose	hyp
+F	302	PairedLayoutF	61	theorem	Scale.factor_eq	hyp
+F	315	MiddleRate	34	theorem	normalize	hyp
+F	316	UpperNormalize	7	theorem	normalize	hyp
+F	317	PairedNormalize	9	theorem	normalize	hyp
+F	319	PairedLayoutWeighted	24	theorem	Scale.identify	hyp
+F	319	PairedLayoutWeighted	80	theorem	Scale.weighted_bound	hyp
+F	366	PairedLayoutFinal	15	theorem	final	hyp
+F	423	MiddleBand	20	theorem	band	hyp
+F	424	MiddlePositions	11	theorem	quarter	hyp
+F	428	OneProduct	15	def	Remaining	forall
+F	462	StripPieces	12	theorem	Scale.limits	hyp
+F	462	StripPieces	25	theorem	Scale.factor_eq	hyp
+F	489	Joined	78	theorem	Scale.identify	hyp
+F	489	Joined	213	theorem	Scale.weighted_bound	hyp
+F	489	Joined	855	theorem	Pick.weighted	hyp
+F	495	SievePos	167	theorem	A_pos_pp	hyp
+F	496	Corollaries	29	theorem	eventual_bounds_pp	forall
+F	496	Corollaries	55	theorem	many_nice_primePow	forall
+F	496	Corollaries	155	theorem	every_large_base_primePow	forall
+# definitions over the family, with use sites (lines naming them, all modules)
+D	60	Joint	_root_.Niceness.primePowFamily	88	46
+D	60	Joint	Discrepancy	27	13
+D	66	Bands	Mixing	7	5
+D	69	IntegralConclusion	MaskEstimates	2	1
+D	73	IntegralProducts	ManyEstimates	7	5
+D	73	IntegralProducts	CommonEstimate	3	2
+D	74	IntegralCharacter	SparseEstimate	8	6
+D	74	IntegralCharacter	FarEstimate	6	4
+D	129	PermActual	ActualMany	13	11
+D	129	PermActual	ActualFar	6	5
+D	145	ManyRegion	Prior	12	6
+D	145	ManyRegion	Next	6	3
+D	148	ManyWindows	Top	6	4
+D	148	ManyWindows	Transition	7	3
+D	198	OneRemaining	FixedError	5	2
+D	207	TierMass	pack	16	6
+D	213	BridgeInput	BridgeInput	5	5
+D	288	ManyLocalized	LocalizedStep	10	6
+D	428	OneProduct	Remaining	3	2
+# interface lemma call sites
+I	family_primePow	5	5
+I	family_two_le	32	16
+I	family_mod_four	9	6
+I	family_mod_five	9	6
+I	family_not_three	1	1
+I	family_not_five	1	1
+I	family_even	4	3
+I	pp_mem_primePow	10	5
+I	powTwo_mem_pp	10	5
+S	MiddleFar	3	15	MiddleRate(5) MiddleBand(5) MiddleFar(5)
+S	MiddlePrior	5	25	MiddleRate(5) MiddleBand(5) MiddleFar(5) MiddleUniform(4) MiddlePrior(6)
+S	Corollaries	5	34	UpperComplete(5) TwoWindows(5) OnlyStrips(4) Joined(13) Corollaries(7)
+S	TwoWindows	2	10	UpperComplete(5) TwoWindows(5)
+S	LowCoeff	5	34	ClearDyadic(5) GridGram(5) GridRestore(5) CutTransform(14) LowCoeff(5)
+S	SparseAll	22	218	ClearDyadic(5) GridGram(5) GridRestore(5) CutTransform(14) LowCoeff(5) InnerMass(5) TierMass(5) TierPrice(6) TierSum(5) TierAll(5) TierInverse(5) BridgeInput(4) SparseCut(4) WordCut(5) WeightedRows(5) AssembleCut(97) GuardScales(6) BridgeWeights(10) BridgeNormalize(5) BridgeIdentity(4) BridgeConclusion(5) SparseAll(8)
+M	MiddleRate	pos 315	imports: LowSieve	imported by: UpperNormalize MiddleBand
+M	MiddleBand	pos 423	imports: MiddleWord MiddleRate	imported by: MiddleFar
+M	MiddleFar	pos 425	imports: MiddleBand MiddlePositions	imported by: MiddleUniform
+M	MiddlePrior	pos 427	imports: MiddleUniform	imported by: OneProduct
+M	UpperComplete	pos 457	imports: BucketReduction UpperLayoutPlenty UpperLayoutGrowth UpperLayoutRate UpperNormalize	imported by: TwoWindows
+M	UpperNormalize	pos 316	imports: MiddleRate	imported by: PairedNormalize UpperComplete Joined
+M	ClearDyadic	pos 201	imports: Tariff LargeSieve	imported by: GridGram
+M	LowCoeff	pos 205	imports: CutTransform	imported by: InnerMass
+M	TwoWindows	pos 458	imports: OneProduct ManyLocalized UpperComplete	imported by: OnlyStrips Audit
+M	Joint	pos 60	imports: Ratio	imported by: Assembly Audit

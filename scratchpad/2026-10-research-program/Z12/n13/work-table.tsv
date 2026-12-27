@@ -1,0 +1,55 @@
+leg	stage	module	declaration	place or wiring	change	est. lines	source
+A1	R1	Joint	BaseFamily, its Membership instance, BaseFamily.two_le / even_or / not_one	family	NEW (compiled in the pilot as module FamilyBase)	30	design §1
+A1	R1	Joint	primePowBase, mem_primePowBase	family	NEW (compiled in the pilot)	15	design §1
+A1	R1	Joint	pp_mem_primePow	family	restated (result in primePowBase)	2	port leg 17
+A1	R1	Bands, LowSieve	family_two_le, family_mod_four, family_mod_five	family	restated over a family Φ; one line each from the structure's fields (50 call sites unchanged)	6	census I rows
+A1	R1	17 modules	Discrepancy, Mixing, MaskEstimates, ManyEstimates, CommonEstimate, SparseEstimate, FarEstimate, ActualMany, ActualFar, Prior, Next, Top, Transition, FixedError, BridgeInput, LocalizedStep, Remaining	family	definitions: a first explicit parameter (Φ : BaseFamily); about 130 lines naming them get the argument	150	census D rows
+A1	R1	46 modules	52 theorem statements with a hypothesis (h : b ∈ primePowFamily)	family	token switch to b ∈ Φ; one line variable {Φ : BaseFamily} per module	100	census F rows
+A1	R1	9 statements	theorem statements of the shape ∃ N, ∀ b ∈ primePowFamily	family	explicit (Φ : BaseFamily)	20	census F rows
+A1	R1	ClearDyadic, LowCoeff, TierMass, AssembleCut, SparseAll	clear_dyadic, small_near, restore_coeff, pack, make_rows, apply_rows, bridge_at, bridge_input, sparse_comparison	place 1	stay on primePowBase (they hold the one-prime fact)	10	design §1
+A1	R1	LowComplete, UpperComplete	eventual_exterior, upper_estimate	places 2, 4	statements on primePowBase	4	design §1
+A2	R1	MiddleBand	BandSite, bandSite_primePowBase; band on primePowBase	place 3	NEW definition and instance (compiled in the pilot)	25	pilot
+A2	R1	MiddleFar, MiddlePrior	actual_far, prior	place 3	take (h : BandSite Φ); conclusion over Φ	10	callers of band
+A2	R1	OneProduct, TwoWindows	of_original_products call, of_remaining, of_two_windows	places 3, 4	pass the hypotheses on (the conjecture-1 side may stay on primePowBase)	15	callers
+A2	R1	Corollaries	Sites (structure), actual_many, eventual_bounds_of_sites, many_nice_of_sites, every_large_base_of_sites, primePow_sites	all four	NEW; the two primePow targets re-derived, statements word for word	90	design §1
+A2	R1	check files	#check diff of the four old targets against the snapshot; #print axioms; closure query (no family_primePow); the instance at b = 2ℓ	regression, census	NEW (ours)	40	N10 referee §5
+B0	R2	(reading)	the eight statements of LowFourier and block_mix against N12.3 (c′)(d′)(e′), N8.2 (a)-(d)	place 2	reading leg, no Lean; decides the hypothesis shape of B3	0	design §6
+B1	R2	new Fam.Clear	clear_comp (Lemma N12.1 in the package's vocabulary)	place 1	NEW from paper	90	N12 §1
+B1	R2	ClearDyadic	clear_dyadic, small_near	place 1	restated: component hypothesis (40) and height^40 ≤ b^a in place of the family and height ≤ b^a; prime powers an instance	30	N12 §1
+B1	R2	LowCoeff, TierMass, AssembleCut	restore_coeff, pack, make_rows	place 1	restated (hypothesis passed on; make_rows already holds the 40th power)	20	N12 §1
+B1	R2	SparseAll	bridge_at, bridge_input (as bridge_input_of over Φ), sparse_comparison	place 1	restated over Φ with the component hypothesis	20	N12 §2.1
+B2	R2	new Fam.Low	comp_low and its chain (first digits, fibres, next digit, induction) for one whole component p^a of b; closes with Lumen.Retention.start	place 2, low start	NEW from paper; contributed Low.lean imported unmodified (third, start)	280	N12.2; Z12.16 NOTES §3
+B2	R2	LowStart	low_failures	place 2	restated with a scale Λ; prime-power proof kept as the case Λ = 2^(s/3)	30	N12.2
+B2	R2	LowInit	mean_start, inventory_start, inventory_low	place 2	restated: hypothesis 1000(2T+10)² ≤ Λ and the failure bound at Λ	40	N12 §2.2
+B3a	R2	new Fam.Active	comp_active_count (survival count at modulus b^(k+1), one killing component; uses Lumen.Retention.kernel)	place 2, transfer	NEW from paper	200	N12.3 (c′)(d′); CHECK-A 198 §3
+B3a	R2	new Fam.Tau	comp_block_divisors (τ(b^r) ≤ b^u when every component exceeds b^(1/10))	place 2, transfer	NEW from paper; arithmetic from tv_slack	120	N12.3; Low.lean
+B3b	R2	LowFourier	mode_energy, low_grid_mixing, uniform_energy, actual_mixing, weighted_mixing, reduced_low_mixing, dyadic_transfer_bound, low_pair_bound	place 2, transfer	restated: moduli M, K and the active count as a hypothesis (rate Λ, constant C); pp_active_count gives the old statements	200	port leg 6
+B3b	R2	LowFourier	mixCost, cost_square, rate_step	place 2, transfer	definition and two lemmas: rate Λ in place of p^a	30	port leg 6
+B4	R2	LowMix	weighted_line, block_mix, absorb_ge	place 2, transfer	restated: component hypothesis (10) in place of b = p^A; sizes by transfer_slack	120	N12.3; Low.lean
+B4	R2	LowTransfer	block_step, adjacent, transfer	place 2, transfer	restated; per-step bound a parameter δ (1/b³ kept at components above b^(1/10))	60	N12.3
+B4	R2	LowExterior	high_first, independent_bound, exterior	place 2	restated: scale Λ, rate δ, component hypothesis in place of {p k} hpp he	60	N10 §2
+B4	R2	LowComplete	exterior_bound, eventual_exterior (as eventual_exterior_of over Φ)	place 2	restated	30	N10 §2
+C1	R2	new Fam.NoSmall	comp_no_small (Lemma N12.4: W ∤ (3cj + Aa)m)	places 3, R19	NEW from paper	150	N12 §2.3
+C1	R2	AuxDistribution	BoxAC (field powers replaced by the non-divisibility its reader uses)	places 3, R19	definition changed (pure generalisation: ScaleAC.box still builds it from one prime)	15	N10 §3 fields
+C1	R2	AuxDistribution	ScaleAC.box (kept), ScaleAC.box_comp (NEW: R, W powers of one b), rationalAC, no_smallAC (kept for the builder), slope_testAC, slope_seriesAC, polynomial_feeAC	places 3, R19	restated / re-proved	90	N12.4; port legs 2, 3b
+C2	R2	new Fam.Separate	comp_separate (Lemma N12.5), comp_split (several primes)	place 3, R16/R20/R22	NEW from paper	110	N12 §2.3
+C2	R2	AuxSlopes	BaseAG (field dy: R = c^g with every component of c above c^(1/10); a prime c is the old case)	place 3	definition changed (pure generalisation)	10	N10 §3 fields
+C2	R2	AuxSlopes	separateAG (re-proved by comp_separate), prime_splitAG (kept), feeAG, totalAG, smallAG, exceptionalAG, section15AG, total_boundAG, arc_boundAG, pair_averageAG, pair_gridAG, separation_averageAG	place 3	restated (binders: powers of c in place of powers of a prime)	70	port leg 3b
+C2	R2	AuxDense	DataAH (fields prime, dw, dl), dy_pow, ratiosAH, possible_blockAH, rowsAH, progressionAH, weight_bridgeAH, integratedAH, denseAH	place 3, R21/R15	definition changed and readers restated (ratio_powAG needs only 0 < p: N7.2 verbatim)	60	port legs 3, 3b
+C2	R2	AuxCentered, AuxSelection, MiddleDirect, MiddleSelected, MiddleEstimate, MiddleBand	centered_denseAH, dense_productAH, baseAI, fixedAI, uniformAI, direct, selected, estimate, canonical, band (as band_of over Φ)	place 3	restated (hypothesis dy passed on)	50	port legs 3b, 7, 13
+C3	R2	new modules Retention, Selection, Pool	Lumen.Retention.keep, no_small, tau, cover, cover_card, mem_cover, shift_count, strip_card, discard_count, clear_selection, pooled, small_rate	place 4, R17	contributed, imported unmodified	0	Z12.16
+C3	R2	new Fam.Cast	no_small_int (naturals to integers through natAbs), keep for integers	place 4, R17	NEW adapter	30	CHECK-A 198 §1.2
+C3	R2	UpperSlopeDelta	Retained (field dyadic replaced by the two gcd conditions), Retained.no_small (re-proved), Retained.mode (unchanged reader)	place 4, R17	definition changed; NOT a generalisation (see §6)	40	CHECK-A 198 §1.1
+C3	R2	UpperSlopePowers	Window.retained	place 4	restated (builder supplies the gcd conditions)	25	N10 §3
+C3	R2	UpperSlopeSelect, UpperSlopeMass	discarded, badD, Selection.badD_mass	place 4, R17	definitions changed (gcd conditions added)	40	CHECK-A 198 §1.1
+C3	R2	UpperSlopePool, BucketColumn, BucketSquare	Selection.pool, Plenty, pooled, square (small_rate unchanged: 58 ≤ 1028)	place 4, R17	restated / re-proved from discard_count, shift_count, clear_selection	90	CHECK-A 198 §2
+C3	R2	UpperSlopeComplete, UpperSlopeEnergy, UpperSlopeMean, UpperFinal, UpperLayoutMoment, UpperLayoutPlenty, UpperComplete	dyadic_average, cell_energy, cell_mean, cell_actual, Pick.cell, Pick.plenty, plenty, upper_estimate (as upper_estimate_of over Φ)	place 4	restated (PScale of b; the prime binder dropped)	70	port leg 13
+E1	R2	Corollaries (or new module)	Comp facts at b = pq, F3 as a BaseFamily, sites_F3, every_large_base_F3, many_nice_F3; check files	family	NEW	150	N12 §1, §4
+D1	R3	new modules Separate, Band, Slack	Lumen.Band.lift, large, short, separate, scale, scale_power, compare_at, both, band_separate, log_bound, tv_slack, step_slack	place 3	contributed, imported unmodified	0	Z12.17
+D1	R3	AuxSlopes	ratioAG (conjunction with the comparison at 28), ratio_powAG, separateAG (body: Lumen.Band.separate with a cast adapter), quadAG, cube_fitAG, square_fitAG, linearAG (unchanged), SceneAG.cross, SceneAG.lower (hypothesis), SceneAG.paired, SceneAG.far, SceneAG.upper (second conjunct from the first), BaseAG (field dy dropped)	place 3, rewiring	restated / re-proved	150	CHECK-A 200 G1′
+D1	R3	AuxDense	ratiosAH (conclusion: both comparisons, by Band.both), possible_blockAH	place 3, rewiring	restated	50	CHECK-A 200 G1′
+D2	R3	LowMix, LowTransfer, LowExterior, LowComplete	block_mix, block_step, adjacent, transfer, high_first, independent_bound (rate δ = b^(-11/10) per step by step_slack)	place 2	sizes only if B4 took δ as a parameter	80	CHECK-A 200 (d)
+D2	R3	Corollaries	F3' (q ≤ p^39) as a BaseFamily, its sites and targets; check files	family	NEW	100	Z12.17 NOTES §4
+G1	R4	Fam.Low, LowStart	comp_low at p = 2 and p = 3 (four square roots, three cube roots, the three gcd bounds)	place 2, low start	extended	200	Z12.16 NOTES §3
+G2	R4	Fam.Active, Fam.Tau, LowFourier, LowMix	comp_active_count at 2 and 3 (six roots), comp_block_divisors for up to nine components (tv_slack), sizes (transfer_slack)	place 2, transfer	extended	200	Z12.16 NOTES §4
+G3	R4	Corollaries	F16 as a BaseFamily, sites_F16, every_large_base_F16, many_nice_F16; even bases through the targets t = none ∨ Even b; check files	family	NEW	150	Z12.16 NOTES §5

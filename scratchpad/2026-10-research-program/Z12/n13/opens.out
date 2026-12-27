@@ -1,0 +1,10 @@
+declarations holding a named membership: 64  uses of it: 123
+opened (destructured, rewritten or projected): 4
+  OPEN Joint family_primePow
+  OPEN Bands family_two_le
+  OPEN LowSieve family_mod_four
+  OPEN LowSieve family_mod_five
+declarations with the family in the statement but no named membership found: 22
+  Joint:pp_mem_primePow Joint:Discrepancy Bands:Mixing FiniteBound:Bounds IntegralConclusion:MaskEstimates IntegralProducts:ManyEstimates IntegralProducts:CommonEstimate IntegralCharacter:SparseEstimate IntegralCharacter:FarEstimate PermActual:ActualMany PermActual:ActualFar ManyRegion:Prior ManyRegion:Next ManyWindows:Top ManyWindows:Transition OneRemaining:FixedError BridgeInput:BridgeInput ManyLocalized:LocalizedStep SievePos:A_pos Corollaries:actual_many Corollaries:eventual_bounds Corollaries:exists_other_nice
+passed to (last identifier before the membership), by count:
+  b 19, family_two_le 15, Joint.family_two_le 13, Joint.family_mod_five 7, Joint.family_mod_four 7, hf 6, h₁ 3, long_cores 3, all_lengths 3, place_lt 3, _ 2, B 2, Joint.family_primePow 2, two_bands 2, make_rows 2, i 2, UpperLayout.normalize 2, l.limits 2, sq_nonneg 1, N 1, hκ 1, mix_room 1, same_lengths 1, class_estimate 1, high_law 1, family_primePow 1, clear_dyadic 1, small_near 1, restore_coeff 1, mask_sizes 1, normalization 1, masked_average 1, pack 1, response_saves 1, apply_rows 1, tail_cost 1, l 1, cap 1, normalize 1, mem_filter.mp 1, finite_bounds_pp 1, SievePos.A_pos_pp 1

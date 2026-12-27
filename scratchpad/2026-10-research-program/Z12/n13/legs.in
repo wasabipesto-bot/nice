@@ -1,0 +1,16 @@
+# leg: modules it edits (existing modules only; standalone new modules have no cone)
+A1: Joint
+A2: MiddleBand MiddleFar MiddlePrior OneProduct TwoWindows Corollaries
+B1: ClearDyadic LowCoeff TierMass AssembleCut SparseAll
+B2: LowStart LowInit
+B3: LowFourier
+B4: LowMix LowTransfer LowInit LowExterior LowComplete
+C1: AuxDistribution
+C2: AuxSlopes AuxDense AuxCentered AuxSelection MiddleDirect MiddleSelected MiddleEstimate MiddleBand
+C3: UpperSlopeDelta UpperSlopePowers UpperSlopeSelect UpperSlopeMass UpperSlopePool BucketColumn BucketSquare UpperSlopeComplete UpperSlopeEnergy UpperSlopeMean UpperFinal UpperLayoutMoment UpperLayoutPlenty UpperComplete
+E1: Corollaries
+D1: AuxSlopes AuxDense
+D2: LowMix LowTransfer LowExterior LowComplete Corollaries
+G1: LowStart LowInit
+G2: LowFourier LowMix
+G3: Corollaries
