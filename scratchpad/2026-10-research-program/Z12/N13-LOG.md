@@ -226,3 +226,7 @@
 - Axioms of every theorem above, `primePow_sites`, the two site targets and the two prime-power targets: propext, Classical.choice, Quot.sound. No `sorry`, axiom, `native_decide` or heartbeat change.
 - Deviations: (1) one module (`Fam.Families`) instead of two; (2) the count form for two primes added (`many_nice_two_primes`); (3) the wide family is named `FWide`.
 - Patch `fam-after-legE1.patch` (cumulative, 95 files, 7,374 lines) in the unsynced port folder; work copy under its `work/e1/`. Slips: two failed compiles (names and types not checked first: the `Finsupp` ascription, `if_neg`'s result); one stray `order.txt` copied into `tree/` before the commit and removed before it (not committed).
+
+## Legs R5-1 and R5-2 (R5: components above a constant)
+
+- State at 19:25, 2026-12-27 UTC (`date -u`): started; tree at `924fbbb`, `STALE.txt` empty, 513 modules, clean; hold file set.
