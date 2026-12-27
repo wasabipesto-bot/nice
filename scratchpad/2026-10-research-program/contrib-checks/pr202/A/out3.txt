@@ -1,0 +1,5 @@
+tv: X 50 components 15 log2 b 3038 tau(b^r)^16 <= b^m holds at m=192,300
+tv: X 200 components 46 log2 b 9342 tau(b^r)^16 <= b^m holds at m=192,300
+tv: X 450 components 87 log2 b 17700 tau(b^r)^16 <= b^m holds at m=192,300
+tv: per-component bound holds even for A_p = 2 at m = 192: (6m+1)^16 has 163 bits <= 2^192
+clearing: (b,a,H) cases 2392000 b<=300 a<=4 H<=2000; mismatches with the exact criterion 0

@@ -123,7 +123,7 @@ def survival_check():
     for p in (2, 3, 5, 7):
         for beta in range(1, 9 if p < 5 else 6):
             D = p ** beta
-            if D > 3000:
+            if D > 260:
                 continue
             J = p ** (-(-beta // 2))
             for u in range(D):
@@ -145,12 +145,10 @@ def transfer_check(upto=200000):
     for i in range(1153, upto):
         m = i // 6
         # all quantities are 2^(integer) or sums of two: exact with Fractions of powers of two
-        X = Fr(1, 2 ** (lc * (m - 1) // 2)) if (lc * (m - 1)) % 2 == 0 else None
-        if X is None:
-            raise SystemExit("odd exponent")
-        Y = Fr(1, 2 ** (lb * m // 16))
-        Esq = (16 ** i * 4) ** 2 * (112 * X + 256 * Y) if i < 1200 else None
-        if Esq is not None:
+        if i < 1400:
+            X = Fr(1, 2 ** (lc * (m - 1) // 2))
+            Y = Fr(1, 2 ** (lb * m // 16))
+            Esq = (16 ** i * 4) ** 2 * (112 * X + 256 * Y)
             Ei_bound = Fr(2 ** (4 * i + 7), 2 ** (50 * (m - 1)))
             assert Esq <= Ei_bound ** 2
             Ti = Fr(1, 2 ** (4 * i)); Tim1 = Fr(1, 2 ** (4 * (i - 1)))

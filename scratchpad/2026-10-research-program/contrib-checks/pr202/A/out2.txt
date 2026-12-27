@@ -1,0 +1,11 @@
+transfer: i from 1153 to 199999 violations of 8i+7 <= 50(m-1): 0
+transfer: 8i+7 <= 50(m-1) for every i > 293
+transfer: total drift per inventory <= 2^-4608; weighted <= 2a*2^-4608 <= 2a/1000
+transfer mutant c=2^96: log2 E_i at i=1153,6000,60000: [35, 31, 31]
+multiples: checked
+example: X 450 primes 87 components in [X, X^2), max^40 < b: True b % 20 == 0: True
+density: K 6 period 1800 count 336 formula 14/75 = 0.18666666666666668
+density: K 8 period 88200 count 14448 formula 86/525 = 0.16380952380952382
+density: K 10 period 529200 count 65360 formula 817/6615 = 0.1235071806500378
+density: K 12 period 64033200 skipped exhaustive count
+density: residue test = factorisation test for b < 20000 at K = 10
