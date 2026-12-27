@@ -1,0 +1,35 @@
+@Fam.comp_block_divisors : ∀ {b u r : ℕ}, 0 < b → 12 ≤ u → r ≤ 192 * u → (b ^ r).divisors.card ≤ b ^ u
+@Fam.comp_block_divisorsOf : ∀ {b u r : ℕ}, 0 < b → 12 ≤ u → r ≤ 192 * u → (Niceness.C3.divisorsOf (b ^ r)).card ≤ b ^ u
+@Fam.comp_active_count : ∀ {b k S : ℕ},
+  0 < b →
+    1 ≤ k →
+      (∀ q ∈ b.primeFactors, S ≤ q ^ ((b.factorization q * k - 1) / 2)) →
+        ∀ (p : ℕ × ℕ),
+          ¬(b ^ (k + 1) ∣ p.1 * b ^ k ∧ b ^ (k + 1) ∣ p.2 * b ^ k) →
+            S * {x ∈ Finset.range (b ^ (k + 1)) | b ^ (k + 1) ∣ Niceness.C3.speed p x}.card ≤ b ^ (k + 1) * 2
+@Fam.comp_active_count_large : ∀ {b k S : ℕ},
+  0 < b →
+    2 ≤ k →
+      (∀ q ∈ b.primeFactors, b ≤ (q ^ b.factorization q) ^ 10) →
+        S ^ 20 ≤ b ^ (k - 2) →
+          ∀ (p : ℕ × ℕ),
+            ¬(b ^ (k + 1) ∣ p.1 * b ^ k ∧ b ^ (k + 1) ∣ p.2 * b ^ k) →
+              S * {x ∈ Finset.range (b ^ (k + 1)) | b ^ (k + 1) ∣ Niceness.C3.speed p x}.card ≤ b ^ (k + 1) * 2
+@Fam.comp_active_count_block : ∀ {b u k : ℕ},
+  0 < b →
+    1 ≤ u →
+      k + 1 = 16 * u →
+        (∀ q ∈ b.primeFactors, b ≤ (q ^ b.factorization q) ^ 10) →
+          ∀ (p : ℕ × ℕ),
+            ¬(b ^ (k + 1) ∣ p.1 * b ^ k ∧ b ^ (k + 1) ∣ p.2 * b ^ k) →
+              b ^ ((16 * u - 3) / 20) ≤ b ^ u ∧
+                b ^ ((16 * u - 3) / 20) * {x ∈ Finset.range (b ^ (k + 1)) | b ^ (k + 1) ∣ Niceness.C3.speed p x}.card ≤
+                  b ^ (k + 1) * 2
+@Fam.comp_saving_rate : ∀ {b s u d : ℕ},
+  14000 ≤ s → 2 ^ s ≤ b → 12 ≤ u → d ≤ 192 * u → 111 * 20 ^ (4 * d) * b ^ 6 ≤ b ^ ((16 * u - 3) / 20)
+'Fam.comp_block_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fam.comp_block_divisorsOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fam.comp_active_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fam.comp_active_count_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fam.comp_active_count_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fam.comp_saving_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
