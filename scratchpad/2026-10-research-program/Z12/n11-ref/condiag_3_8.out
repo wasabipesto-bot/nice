@@ -1,0 +1,10 @@
+W=3: per level pair (f,g): max over odd u (level f), odd v (level g), odd n0 of |avg_t|; diagonal g = f-1 detail
+f=1 g=0 DIAG max|avg|=1.0000 at (u,v,n0)=(1, 0, 1); largest fraction of n0 classes with nonzero avg = 1.0000  [2^-(f-2)=2.0000, 2^-(W-2)=0.5000, 2^-(f-W)/2=2.0000]
+f=2 g=1 DIAG max|avg|=1.0000 at (u,v,n0)=(1, 1, 1); largest fraction of n0 classes with nonzero avg = 1.0000  [2^-(f-2)=1.0000, 2^-(W-2)=0.5000, 2^-(f-W)/2=1.4142]
+f=3 g=2 DIAG max|avg|=1.0000 at (u,v,n0)=(5, 1, 5); largest fraction of n0 classes with nonzero avg = 0.5000  [2^-(f-2)=0.5000, 2^-(W-2)=0.5000, 2^-(f-W)/2=1.0000]
+f=4 g=3 DIAG max|avg|=1.0000 at (u,v,n0)=(1, 7, 7); largest fraction of n0 classes with nonzero avg = 0.2500  [2^-(f-2)=0.2500, 2^-(W-2)=0.5000, 2^-(f-W)/2=0.7071]
+f=5 g=4 DIAG max|avg|=0.7071 at (u,v,n0)=(3, 5, 3); largest fraction of n0 classes with nonzero avg = 0.2500  [2^-(f-2)=0.1250, 2^-(W-2)=0.5000, 2^-(f-W)/2=0.5000]
+f=6 g=5 DIAG max|avg|=0.5000 at (u,v,n0)=(55, 17, 3); largest fraction of n0 classes with nonzero avg = 0.2500  [2^-(f-2)=0.0625, 2^-(W-2)=0.5000, 2^-(f-W)/2=0.3536]
+f=7 g=6 DIAG max|avg|=0.3536 at (u,v,n0)=(99, 29, 3); largest fraction of n0 classes with nonzero avg = 0.2500  [2^-(f-2)=0.0312, 2^-(W-2)=0.5000, 2^-(f-W)/2=0.2500]
+f=8 g=7 DIAG max|avg|=0.2500 at (u,v,n0)=(141, 19, 3); largest fraction of n0 classes with nonzero avg = 0.2500  [2^-(f-2)=0.0156, 2^-(W-2)=0.5000, 2^-(f-W)/2=0.1768]
+all other (f,g) pairs with f>=2 or g>=1: average exactly 0 (not printed)

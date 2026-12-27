@@ -5,7 +5,51 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
-## Z12.13 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the sparse comparison as the Lean existence proof states it (`BridgeInput`, `SparseEstimate`, with the generalised proof's spectrum) is FALSE: masks with a different 2-adic phase at each digit position turn the digit word into e(−n²/2^(G+2)), whose band average is a quadratic Gauss sum of size 2^(−(G+1)/2), which a model with denominators coprime to b cannot contain; so the conditional statement of Z12.12 is empty as written. The proof's one consumer needs only a weaker form (ONE common phased character off at most ρb positions: "CommonSparse"), which is open and not shown false; the conditional statement is re-based on it (ours; proved on paper; refereed once, the referee with its own derivation and computations; repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-27; referee 00:18–00:28 UTC, repairs 00:29 UTC; `Z12/N9-SPARSE-COMPARISON.md`, files `Z12/n9/`; referee `Z12/N9-REFEREE.md`, files `Z12/n9-ref/`)
+## Z12.14 The 2-adic frequencies at b = 2ℓ: the open lemma of Z12.13 is a worst-case statement about the base-2ℓ digits of c·ℓ^f (no averaged form is weaker); the best bounds read are logarithmic against a need of order b/ln b, so the route through the package's rows is blocked, not refuted; restricting the count to odd n leaves exactly a mixed diagonal (Lemma N11.1) and the same kind of statement there (ours; written; refereed once, the referee with its own programs; repaired; nothing about existence) (2026-12-27; author 02:50–02:55 UTC, referee 02:59–03:07 UTC, repairs 03:10 UTC; `Z12/N11-ODD-FAMILY.md`, files `Z12/n11/`; referee `Z12/N11-REFEREE.md`, files `Z12/n11-ref/`)
+
+- **Limits first.** Nothing about existence is proved or refuted. "Blocked" is a judgement of author and referee: there is no
+  proof that the digit statement is false or unprovable. No Lean. Computations: complete sums at 2-adic levels K ≤ 8
+  exhaustively, K = 10 and 12 by samples; the conditional law at w = 3, 4 and f ≤ 8; witnesses up to F = 20. Literature: two
+  preprints read by the referee (arXiv 1704.00432; arXiv 2511.15850 v2); Stewart's and Senge and Straus's papers themselves not
+  read. The boundary errors of the pairing are proved in outline only (constants not written). The main term, the local factor
+  at 2 and the four sites of Z12.12 under the restriction to odd n are judgement only. CommonSparse itself (Z12.13) is neither
+  proved nor shown false.
+- **The lemma is a worst-case statement** [P, both]: the sum in the open lemma has at most b⁶H³ non-negative terms against a
+  bound H^(−25), so it is equivalent, up to that factor, to a pointwise bound at every 2-adic small frequency; at frequency
+  A·c/2^f it is a statement about every odd c; an L² bound over c is equivalent to the worst c up to the factor 2^f ≤ H. The
+  sentences of Z12.13's report that the averaged form is the one to attack and should go by an L² bound are marked withdrawn there.
+- **The digit statement and what is known.** In digit form, for every odd c < 2^f (a < f), the number c·ℓ^f must have of order
+  b/ln b base-2ℓ digits away from any common value. With a direct pairing in place of the rows the need is an L¹ bound of about
+  e^(−508b)·b^(−8) (read in the Lean text by the referee: the budget of `tier_bottom`, the mass `billAL`): the same kind of
+  statement. A run argument (Liouville) gives only b^(−O(log f)) [P]. The best results read are of order log f: Stewart's
+  theorem as stated in arXiv 1704.00432 (for pure powers, more than (log n)/(2 log log n) nonzero digits), and arXiv 2511.15850
+  v2, Theorem 3 (elementary: if a ∣ b and N is divisible by a^n but not by b, the base-b digit sum of N exceeds C·log n; with
+  a = ℓ, b = 2ℓ it applies to every c·ℓ^f, c odd). No linear-count result was found.
+- **Odd n: Lemma N11.1** [P, both; C]: for K ≥ 4 and integers u, v not both even, the sum over odd n mod 2^K of
+  e((u n² + v n³)/2^K) vanishes unless u is odd and v₂(v) = 1 (square at level f, cube at level f − 1); computed for every
+  primitive pair at K ≤ 8 (and samples at 10, 12); on the diagonal the modulus is 2^(−(K−3)/2)·2^(K−1).
+- **Witnesses** [P, C]: the witness of Z12.13 averages to 0 over odd n; the mixed witness e(−(n² + 2n³)/2^F) has average of
+  modulus exactly 2^(−(F−3)/2) over odd n; so `BridgeInput` is false on the odd family too, and `SparseEstimate` with one
+  exceptional mask (the referee's repair: the odd family may have two bands, and one mask at the shorter band's position kills
+  that band).
+- **What the pairing needs.** Given the outer digits, pure 2-adic pairs and off-diagonal mixed pairs sum to 0 over a period
+  (the conditional law, proved by the referee; boundary errors in outline); only pairs with the square's level equal to the
+  cube's level plus 1 survive; there the response is a full class fraction for f ≤ w + 1 and has size 2^(−(f−w−1)/2) for
+  f ≥ w + 1, so the need is confined to levels a < f ≤ f* ≈ w + 2620b. No restriction of n to a class mod 2^j (it would need
+  j ≥ f* + w), or to n coprime to b, removes the diagonal. **Open: Statement D** (the referee's weighted form): for large
+  b ∈ F₂, every inner window, every β and masks equal to one phased character off at most ρb positions, the sum over diagonal
+  pairs (r₁ at level f ≥ a + 1, r₂ at level f − 1, both small frequencies) of |Ŵ₂(r₁)|·|Ŵ₃(r₂)|·min(1, 2^(−(f−w−1)/2)) is at
+  most e^(−108b)/2; for the worst masks it is the worst-case digit statement again.
+- **Origin and checks.** The three leads (the lemma is pointwise; the run bound; odd n) came from the research coordinator;
+  the author confirmed two and refuted the third at one exact place (the mixed diagonal). The referee re-derived every item with
+  its own programs and found four errors: E1 the literature paragraph (wrong attribution, Senge and Straus is 1973, and a
+  logarithmic bound for every c·ℓ^f exists); E2 the claim on `SparseEstimate` on the odd family needed the band repair; E3 the
+  right-hand side of Statement D was garbled; E4 the value of f* (w + 2620b). All four accepted and repaired by the author, with
+  the exact diagonal response taken over; Z12.13's report edited as the referee asked.
+- **Slips.** None by the author; the referee made two instantaneous edits without the run wrapper and converted two fetched
+  preprints to text under a 30-second limit, above the 20-second cap of its brief (each about a second).
+
+## Z12.13 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the sparse comparison as the Lean existence proof states it (`BridgeInput`, `SparseEstimate`, with the generalised proof's spectrum) is FALSE: masks with a different 2-adic phase at each digit position turn the digit word into e(−n²/2^(G+2)), whose band average is a quadratic Gauss sum of size 2^(−(G+1)/2), which a model with denominators coprime to b cannot contain; so the conditional statement of Z12.12 is empty as written. The proof's one consumer needs only a weaker form (ONE common phased character off at most ρb positions: "CommonSparse"), which is open and not shown false; the conditional statement is re-based on it [2026-12-27: the open lemma is a worst-case digit statement; the route is blocked, not refuted: Z12.14] (ours; proved on paper; refereed once, the referee with its own derivation and computations; repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-27; referee 00:18–00:28 UTC, repairs 00:29 UTC; `Z12/N9-SPARSE-COMPARISON.md`, files `Z12/n9/`; referee `Z12/N9-REFEREE.md`, files `Z12/n9-ref/`)
 
 - **Limits first.** (i) One author and one referee; nothing compiled; no Lean. (ii) CommonSparse is OPEN: not proved; not shown
   false (the referee's attempt to break it failed: the best gap it found is about b^(−(G−t)/2) with t exceptional positions,
@@ -46,7 +90,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Route R.** Spectrum, kernel and main evaluation unchanged; Lemma N9.3 (small frequencies whose denominator has 2-adic valuation
   at most a restore with the coprime spectrum); Lemma N9.4 (at the others the projected coefficient is at most 2H^(−38)·|Low·High|,
   the constant as corrected by the referee's E1); Lemma N9.5 (a pairing bound for the actual coefficient). **Open, exactly: Lemma
-  S_avg**: for a common phase off at most ρb positions, the L¹ sum over the 2-adic small frequencies of the inner digit word's
+  S_avg** [2026-12-27: the open lemma is a worst-case digit statement; the route is blocked, not refuted: Z12.14]: for a common phase off at most ρb positions, the L¹ sum over the 2-adic small frequencies of the inner digit word's
   Fourier coefficient is at most H^(−25); in digit form, ℓ^f·c has many large base-b digits for odd c < 2^f. In the report's
   table (§3.4) the referee raised R2 to proved for `normalize_words`/`remove_phase` and corrected R5's constant.
 - **Checks.** The referee's five verdicts: N9.1, N9.2 and the refuted lead confirmed; N9.3 to N9.5 confirmed after the repair given

@@ -13,8 +13,10 @@ port is in this file: declaration names, single quoted statements, words. Throug
 - 00:09 UTC (`date -u`): read N10 and the Lean statements listed in §5; `n9/parity_bias.py` run (timeout 20, < 1 s).
 - 00:10 UTC (`date -u`): `n9/checks.py` parts `gauss`, `bias`, `spread` run on ivory one at a time (nice 19, ionice,
   ulimit, timeout 20; load 0.16–0.33; each under 20 s). No process of mine left (`ps` read).
-- 00:13 UTC (`date -u`): §0–§6 written and checked against the outputs; final `ps`: no process of mine. **Next step (not mine to start):** a referee check of Prop N9.1 (the refutation) and
-  Prop N9.2 (the consumer's need); then a session on Lemma S_avg (§3.4), the one open statement of the route.
+- 00:13 UTC (`date -u`): §0–§6 written and checked against the outputs; final `ps`: no process of mine.
+- 03:09 UTC (`date -u`), present state: N9 refereed (`Z12/N9-REFEREE.md`, repairs applied); Lemma S_avg examined in
+  `Z12/N11-ODD-FAMILY.md` (refereed in `Z12/N11-REFEREE.md`): it is a worst-case digit statement and route R is recorded
+  as blocked by it (N11 §1.3); restricting to odd n does not remove it (N11 §3–§4). No further step on this report.
 - Nothing of mine runs anywhere. The M4 and eventeo were not used.
 
 ## 0. Result in brief (limits first)
@@ -63,9 +65,10 @@ port is in this file: declaration names, single quoted statements, words. Throug
   2-adic frequencies), N9.5 (pairing bound for the actual coefficient). **Open (exact, §3.4): Lemma S_avg** (L¹ over
   the 2-adic small frequencies of the inner word's coefficient ≤ H^(−25), common β off ≤ ρb positions). Its worst-case
   form needs many large base-b digits of every ℓ^f·c (c odd < 2^f) [J: a digit problem of Stewart type, no
-  linear-count result known to me]; the averaged form is the one to attack. **Refuted:** route (β) as stated;
+  linear-count result known to me]; [WITHDRAWN, see `Z12/N11-ODD-FAMILY.md` §1.1: S_avg is equivalent to the worst
+  case up to b⁶H³, so no averaged form is weaker; route R is blocked by the digit statement.] **Refuted:** route (β) as stated;
   `BridgeInput`/`SparseEstimate` on F₂ (N9.1). Restating `Rows.near` with the package's own precision for 2-adic k
-  needs |coefficient| ≤ H^(−28); with the needed count of good positions this is [J] plausible but unproved.
+  needs |coefficient| ≤ H^(−28); with the needed count of good positions this is [J] plausible but unproved (blocked: N11 §1.3).
 
 ## 1. What the consumers take [L, read in the archive; port differences from N6's referee and N10]
 
@@ -280,11 +283,13 @@ b ∈ F₂, b ≥ N, every a, m, w as produced by `bridge_at` (H⁴⁰ ≤ b^a, 
 |I| ≤ ρb, every f with cap 1 and f_i = `betaAL` β for i ∉ I:
 Σ { |fourierAL(b^(2a+m), digitsAJ b (2a+m) f)(k)| : k ∈ smallAL(b^(2a+m), H), some q ≤ H with |qk − zA| ≤ H has
 v₂(q) > a } ≤ H^(−25).
-Plausible [J, C]: by N9.5 it follows from "for every odd c'' < 2^f with a < f ≤ log₂ H, ℓ^f·c'' has at least
+Plausible [J, C] (blocked: N11 §1.3): by N9.5 it follows from "for every odd c'' < 2^f with a < f ≤ log₂ H, ℓ^f·c'' has at least
 κ·(a − log_b H) base-b digits in [√b, b − √b] among its top a positions" plus the corresponding statement with an odd
 part q₂ and an offset; [C] shows κ ≈ 1 at small sizes. The worst-case digit statement is of the type "many large
 digits of a structured multiple in a second base" [J: I know only logarithmic lower bounds of Senge–Straus/Stewart
-type for such counts, cited from memory, not checked]. The averaged form (L¹ over c) should go by an L² bound over
+type for such counts, cited from memory, not checked; corrected literature: N11 §1.3, a bound logarithmic in f for
+every c·ℓ^f (Radcliffe, arXiv 2511.15850 v2, Theorem 3, as read by the N11 referee)]. [WITHDRAWN by N11 §1.1: the L² form is equivalent to the
+worst c up to 2^f ≤ H, so it is not weaker.] (Withdrawn text:) The averaged form (L¹ over c) should go by an L² bound over
 the 2^f-subgroup (Parseval: Σ_{c mod 2^f}|Ŵ(c/2^f)|² = E_r|E(W | N ≡ r mod 2^f)|²) minus the cleared part, i.e. a
 martingale-difference bound for a common-character digit product between 2-adic levels a and f — not attempted.
 
@@ -338,3 +343,4 @@ martingale-difference bound for a common-character digit product between 2-adic 
 - §0: the referee's exact forms of CommonSparse(p) (budget e^(−100b); the e^(−c₁b), c₁ > ln 3 variant as a remark), BridgeInput_common, and the corrected conditional statement of its §F adopted.
 - §4: the referee's kill attempts on CommonSparse (its §C) and on S_avg's worst-case form (its §E) recorded as the referee's.
 - No point disputed. No new research, no Python run for this repair.
+- 03:10 UTC (`date -u`), after the N11 referee (`Z12/N11-REFEREE.md` §8): the two "plausible" sentences (§0, §3.4) marked "(blocked: N11 §1.3)"; the literature remark points to the corrected paragraph of N11 §1.3; the state section's stale next step replaced by the present state. Results unchanged.
