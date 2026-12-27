@@ -1,0 +1,43 @@
+b=60 N=216000/1=216000 xi=0/1 log_b N=3.000 points=54000 z*=47
+  i= 0 passes=   54000  A_i/p_i=1.0000  (sd 0.004)
+  i= 1 passes=   35252  A_i/p_i=1.0870  (sd 0.005)
+  i= 2 passes=   19605  A_i/p_i=1.0992  (sd 0.007)
+  i= 3 passes=    9855  A_i/p_i=1.1014  (sd 0.010)
+  i= 4 passes=    4466  A_i/p_i=1.0956  (sd 0.015)
+  i= 5 passes=    1831  A_i/p_i=1.0911  (sd 0.023)
+  i= 6 passes=     631  A_i/p_i=1.0163  (sd 0.040)
+  i= 7 passes=       0  A_i/p_i=0.0000  (sd 1.000)
+  i= 8 passes=       0  A_i/p_i=0.0000  (sd 1.000)
+b=60 N=216007/1=216007 xi=1/3 log_b N=3.000 points=54001 z*=47
+  i= 0 passes=   54001  A_i/p_i=1.0000  (sd 0.004)
+  i= 1 passes=   35254  A_i/p_i=1.0871  (sd 0.005)
+  i= 2 passes=   19605  A_i/p_i=1.0991  (sd 0.007)
+  i= 3 passes=    9861  A_i/p_i=1.1020  (sd 0.010)
+  i= 4 passes=    4494  A_i/p_i=1.1024  (sd 0.015)
+  i= 5 passes=    1876  A_i/p_i=1.1179  (sd 0.023)
+  i= 6 passes=     716  A_i/p_i=1.1532  (sd 0.037)
+  i= 7 passes=     246  A_i/p_i=1.1986  (sd 0.064)
+  i= 8 passes=      70  A_i/p_i=1.1627  (sd 0.120)
+b=60 N=216000/1=216000 xi=0/1 log_b N=3.000 points=54000 z*=47
+  i= 0 passes=   54000  A_i/p_i=1.0000  (sd 0.004)
+  i= 1 passes=   35404  A_i/p_i=1.0917  (sd 0.005)
+  i= 2 passes=   20290  A_i/p_i=1.1376  (sd 0.007)
+  i= 3 passes=   10177  A_i/p_i=1.1374  (sd 0.010)
+  i= 4 passes=    4727  A_i/p_i=1.1596  (sd 0.015)
+  i= 5 passes=    1825  A_i/p_i=1.0876  (sd 0.023)
+  i= 6 passes=     658  A_i/p_i=1.0598  (sd 0.039)
+  i= 7 passes=       0  A_i/p_i=0.0000  (sd 1.000)
+  i= 8 passes=       0  A_i/p_i=0.0000  (sd 1.000)
+b=200 N=2000003/1=2e+06 xi=2/7 log_b N=2.738 points=500000 z*=159
+  i= 0 passes=  500000  A_i/p_i=1.0000  (sd 0.001)
+  i= 1 passes=  320730  A_i/p_i=1.0214  (sd 0.002)
+  i= 2 passes=  197040  A_i/p_i=1.0248  (sd 0.002)
+  i= 3 passes=  117626  A_i/p_i=1.0251  (sd 0.003)
+  i= 4 passes=   68405  A_i/p_i=1.0254  (sd 0.004)
+  i= 5 passes=   38983  A_i/p_i=1.0320  (sd 0.005)
+  i= 6 passes=   21323  A_i/p_i=1.0239  (sd 0.007)
+  i= 7 passes=   11451  A_i/p_i=1.0248  (sd 0.009)
+  i= 8 passes=    5908  A_i/p_i=1.0129  (sd 0.013)
+b=300 p=3 P2=4 Q=25 s=30 random E0; Mx steps; log_b(N)=1.687
+class  d=0:ratio d=1:ratio d=2:ratio d=3:ratio d=4:ratio d=5:ratio d=6:ratio d=7:ratio d=8:ratio d=9:ratio d=10:ratio
+ dense 1500000/1500000=1.000 934652/948033=0.986 579762/589171=0.984 354591/359984=0.985 213154/216214=0.986 125511/127638=0.983 72811/74047=0.983 41576/42209=0.985 23165/23637=0.980 12717/13002=0.978 6857/7024=0.976

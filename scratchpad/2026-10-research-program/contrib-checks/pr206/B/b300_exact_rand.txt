@@ -1,0 +1,14 @@
+b=300 p=3 P2=4 Q=25 s=30 random E0; Mx steps; log_b(N)=1.687
+points 1130844, per class 3782.1
+d  p_d        passes  expected  ratio   chi2/df(E>=5)  maxdev(sd)  minratio maxratio classes_used
+ 0 1.000e+00  1130844  1130844.0  1.0000     0.000      0.00     1.000   1.000 299  pooled-chi2/df  0.000  mutant(z*+1) ratio  1.0000
+ 1 6.320e-01   704389   714718.5  0.9855     0.501      0.78     0.984   0.987 299  pooled-chi2/df  0.002  mutant(z*+1) ratio  0.9773
+ 2 3.928e-01   437333   444173.7  0.9846     0.594      1.49     0.961   1.019 299  pooled-chi2/df  0.245  mutant(z*+1) ratio  0.9682
+ 3 2.400e-01   267153   271390.2  0.9844     0.753      1.98     0.934   1.063 299  pooled-chi2/df  0.540  mutant(z*+1) ratio  0.9598
+ 4 1.441e-01   160398   163003.0  0.9840     0.964      2.69     0.886   1.115 299  pooled-chi2/df  0.838  mutant(z*+1) ratio  0.9512
+ 5 8.509e-02    94579    96226.1  0.9829     0.977      3.24     0.861   1.181 299  pooled-chi2/df  0.898  mutant(z*+1) ratio  0.9419
+ 6 4.936e-02    54938    55824.0  0.9841     0.984      3.05     0.776   1.141 299  pooled-chi2/df  0.952  mutant(z*+1) ratio  0.9349
+ 7 2.814e-02    31082    31820.9  0.9768     1.073      3.72     0.639   1.250 299  pooled-chi2/df  1.040  mutant(z*+1) ratio  0.9198
+ 8 1.576e-02    17286    17819.7  0.9700     1.086      3.55     0.554   1.460 299  pooled-chi2/df  1.064  mutant(z*+1) ratio  0.9054
+ 9 8.668e-03     9414     9802.0  0.9604     1.006      2.93     0.488   1.403 299  pooled-chi2/df  0.994  mutant(z*+1) ratio  0.8884
+10 4.683e-03     5008     5295.3  0.9457     1.009      2.92     0.395   1.694 299  pooled-chi2/df  1.012  mutant(z*+1) ratio  0.8669

@@ -1,0 +1,112 @@
+nanoda start 2026-12-27T20:46:18Z
+theorem Niceness.Fam.every_large_base_const :
+  Exists
+    (fun (K : Nat) =>
+    Exists
+      (fun (B : Nat) =>
+      forall (b : Nat),
+      LE.le B b → Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod b (OfNat.ofNat 5))
+          (OfNat.ofNat 1) →
+      (forall (t : Nat),
+        Membership.mem (Nat.primeFactors b) t → LE.le K (HPow.hPow t (DFunLike.coe (Nat.factorization b) t))) →
+      Exists (fun (n : Nat) => Niceness.Nice b n))) :=
+  _
+
+theorem Niceness.Fam.many_nice_const :
+  Exists
+    (fun (K : Nat) =>
+    Exists
+      (fun (B : Nat) =>
+      forall (b : Nat),
+      LE.le B b → Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod b (OfNat.ofNat 5))
+          (OfNat.ofNat 1) →
+      (forall (t : Nat),
+        Membership.mem (Nat.primeFactors b) t → LE.le K (HPow.hPow t (DFunLike.coe (Nat.factorization b) t))) →
+      LE.le (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+        (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b)))))) :=
+  _
+
+theorem Niceness.Fam.nice_multiples :
+  Exists
+    (fun (M : Nat) =>
+    And (LT.lt (OfNat.ofNat 0) M)
+      (forall (b : Nat), LT.lt (OfNat.ofNat 0) b → Dvd.dvd M b → Exists (fun (a : Nat) => Niceness.Nice b a))) :=
+  _
+
+theorem Niceness.Fam.every_large_base_comp40 :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    LE.le B b → Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod b (OfNat.ofNat 5))
+        (OfNat.ofNat 1) →
+    (forall (t : Nat),
+      Membership.mem (Nat.primeFactors b) t → LE.le b
+        (HPow.hPow (HPow.hPow t (DFunLike.coe (Nat.factorization b) t)) (OfNat.ofNat 40))) →
+    Exists (fun (n : Nat) => Niceness.Nice b n)) :=
+  _
+
+theorem Niceness.Fam.many_nice_comp40 :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    LE.le B b → Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod b (OfNat.ofNat 5))
+        (OfNat.ofNat 1) →
+    (forall (t : Nat),
+      Membership.mem (Nat.primeFactors b) t → LE.le b
+        (HPow.hPow (HPow.hPow t (DFunLike.coe (Nat.factorization b) t)) (OfNat.ofNat 40))) →
+    LE.le (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.Fam.sites_grow :
+  forall {F : Nat → Sort 0} {hF : (forall (b : Nat), F b → Lumen.LinearGuard.admissible b)},
+  Lumen.LinearGuard.grows F → Niceness.Audit.Corollaries.Sites (Niceness.Fam.FGrow F _) :=
+  _
+
+def Niceness.Fam.FGrow (F : Nat → Sort 0) (hF : (forall (b : Nat), F b → Lumen.LinearGuard.admissible b)) :
+  Niceness.BaseFamily :=
+  Niceness.BaseFamily.mk
+    (Set.ofPred
+      (fun (b : Nat) =>
+      And (F b)
+        (And (LE.le (OfNat.ofNat 8) b)
+          (Exists (fun (q : Nat) => And (Membership.mem (Nat.primeFactors b) q) (Ne q (OfNat.ofNat 2))))))) _ _ _
+
+def Niceness.Fam.F40 :
+  Niceness.BaseFamily :=
+  Niceness.BaseFamily.mk
+    (Set.ofPred
+      (fun (b : Nat) =>
+      And (Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3))
+        (And (Ne (HMod.hMod b (OfNat.ofNat 5)) (OfNat.ofNat 1))
+          (And (LE.le (OfNat.ofNat 8) b)
+            (And
+              (forall (t : Nat),
+              Membership.mem (Nat.primeFactors b) t → LE.le b
+                (HPow.hPow (HPow.hPow t (DFunLike.coe (Nat.factorization b) t)) (OfNat.ofNat 40)))
+              (Exists (fun (q : Nat) => And (Membership.mem (Nat.primeFactors b) q) (Ne q (OfNat.ofNat 2))))))))) _ _ _
+
+def Lumen.LinearGuard.grows (F : Nat → Sort 0) : Sort 0 :=
+  forall (K : Nat), Exists (fun (N : Nat) => forall (b : Nat), LE.le N b → F b → Lumen.LinearGuard.large K b)
+
+def Lumen.LinearGuard.large (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  forall (p : Nat),
+  Nat.Prime p → Dvd.dvd p a._@._internal._hyg.0 → LE.le n
+    (HPow.hPow p (DFunLike.coe (Nat.factorization a._@._internal._hyg.0) p))
+
+def Lumen.LinearGuard.admissible (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And (Ne (HMod.hMod a._@._internal._hyg.0 (OfNat.ofNat 4)) (OfNat.ofNat 3))
+    (Ne (HMod.hMod a._@._internal._hyg.0 (OfNat.ofNat 5)) (OfNat.ofNat 1))
+
+def Niceness.Nice (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  Niceness.Pandigital n (Niceness.word n (OfNat.ofNat 2) (OfNat.ofNat 3) a._@._internal._hyg.0)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 60904 declarations with no errors
+MEASURE wall_s=60.6 peak_rss_MiB=617 user_s=111.1 sys_s=0.3 exit=0
+nanoda exit 0 end 2026-12-27T20:47:18Z

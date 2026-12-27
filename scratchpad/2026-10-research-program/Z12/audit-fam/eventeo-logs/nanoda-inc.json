@@ -1,0 +1,14 @@
+{
+  "export_file_path": "~/research/nice1-fam-audit-cmp/inc.ndjson",
+  "use_stdin": false,
+  "num_threads": 2,
+  "stack_size_bytes": 1073741824,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": ["Niceness.Fam.every_large_base_const", "Niceness.Fam.many_nice_const", "Niceness.Fam.nice_multiples", "Niceness.Fam.every_large_base_comp40", "Niceness.Fam.many_nice_comp40", "Niceness.Fam.sites_grow", "Niceness.Fam.FGrow", "Niceness.Fam.F40", "Lumen.LinearGuard.grows", "Lumen.LinearGuard.large", "Lumen.LinearGuard.admissible", "Niceness.Nice"],
+  "pp_to_stdout": true,
+  "pp_options": {"proofs": false, "width": 120, "declar_sep": "\n\n"},
+  "print_success_message": true
+}

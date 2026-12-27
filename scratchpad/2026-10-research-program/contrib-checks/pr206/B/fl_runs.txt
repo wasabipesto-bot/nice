@@ -1,0 +1,36 @@
+p=11 R=20 b=220 s=22 samples=20000 lambda_s=0.8000
+total mass nu_s(1) ~ 0.6661   unweighted valid fraction 0.0056
+max_u |nu_s[u in S] - lambda_s| = 0.8000  (letters u = 1..b-1, including the level-0 letters)
+bin c: mean nu_s[u in S] over the letters of the bin;  same for the normalized unweighted law (mutant)
+  c=  0 weighted 0.4265   unweighted/normalized 0.6655
+  c=  1 weighted 0.4982   unweighted/normalized 0.7434
+  c=  2 weighted 0.5406   unweighted/normalized 0.8005
+  c=  3 weighted 0.5005   unweighted/normalized 0.7578
+  c=  4 weighted 0.5504   unweighted/normalized 0.8198
+  c=  5 weighted 0.5525   unweighted/normalized 0.8238
+  c=  6 weighted 0.5435   unweighted/normalized 0.8182
+  c=  7 weighted 0.5401   unweighted/normalized 0.8174
+  c=  8 weighted 0.5421   unweighted/normalized 0.8109
+  c=  9 weighted 0.5429   unweighted/normalized 0.8109
+  c= 10 weighted 0.5338   unweighted/normalized 0.8013
+  c= 11 weighted 0.5380   unweighted/normalized 0.8222
+  c= 12 weighted 0.5448   unweighted/normalized 0.8101
+  c= 13 weighted 0.5303   unweighted/normalized 0.7916
+  c= 14 weighted 0.5452   unweighted/normalized 0.8142
+  c= 15 weighted 0.5461   unweighted/normalized 0.8166
+  c= 16 weighted 0.5382   unweighted/normalized 0.8109
+  c= 17 weighted 0.5420   unweighted/normalized 0.8174
+  c= 18 weighted 0.5343   unweighted/normalized 0.8037
+  c= 19 weighted 0.5452   unweighted/normalized 0.8134
+p=31 R=8 b=248 s=25 samples=20000 lambda_s=0.7984
+total mass nu_s(1) ~ 1.4748   unweighted valid fraction 0.0047
+max_u |nu_s[u in S] - lambda_s| = 0.7984  (letters u = 1..b-1, including the level-0 letters)
+bin c: mean nu_s[u in S] over the letters of the bin;  same for the normalized unweighted law (mutant)
+  c=  0 weighted 1.0327   unweighted/normalized 0.7249
+  c=  1 weighted 1.1431   unweighted/normalized 0.7817
+  c=  2 weighted 1.1692   unweighted/normalized 0.7993
+  c=  3 weighted 1.2038   unweighted/normalized 0.8214
+  c=  4 weighted 1.2243   unweighted/normalized 0.8183
+  c=  5 weighted 1.2108   unweighted/normalized 0.8095
+  c=  6 weighted 1.2100   unweighted/normalized 0.8112
+  c=  7 weighted 1.2117   unweighted/normalized 0.8119

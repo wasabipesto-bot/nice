@@ -1,5 +1,5 @@
 ACCEPTED WITH RESERVATIONS (924fbbb): `Niceness.Fam.every_large_base_comp`, `many_nice_comp`, `every_large_base_two_primes`, `many_nice_two_primes`, `sites_`/`every_large_base_`/`many_nice_` OF `FWide`, `F3`, `F16`, `sites_of_comp`, AND `Niceness.Audit.Corollaries.every_large_base_of_sites`, `many_nice_of_sites`, `primePow_sites` COMPILE FROM COMMIT 924fbbb (TREE 6364644a) BUILT AFRESH ON MATHLIB ALONE WITH LEAN 4.36.0 (513 MODULES, 0 FAILURES), AXIOMS [propext, Classical.choice, Quot.sound]; THE PLAIN FORMS' TYPES ARE CLOSED OVER UNCHANGED STATEMENT-FILE DEFINITIONS AND `mainTerm` ONLY; `every_large_base_comp` PRINTS EXACTLY AS THE BUILDERS CLAIM; THE PRIME-POWER STATEMENTS OF THE SECOND AUDIT PRINT WORD FOR WORD; THE CLOSURES OF THE TWO `_of_sites` TARGETS ASSUME NO PRIME POWER; SECOND KERNEL (nanoda): "Checked 60951 declarations with no errors"; CONTRARY TO THE BUILDERS' CLAIM 15 `set_option` LINES WERE ADDED (LIMITS ONLY)
-INCREMENT 984c6ba: NO VERDICT YET (STAGE 3 IN PROGRESS)
+ACCEPTED WITH RESERVATIONS (984c6ba): `Niceness.Fam.every_large_base_const`, `many_nice_const`, `nice_multiples`, `every_large_base_comp40`, `many_nice_comp40` AND `sites_grow` COMPILE FROM COMMIT 984c6ba (TREE ecea8c00): NINE NEW LEAF MODULES, NO EXISTING FILE CHANGED, BUILT ON THE FRESH BUILD OF 924fbbb (0 FAILURES), AXIOMS [propext, Classical.choice, Quot.sound], NO `set_option`; THE FIVE PLAIN TYPES ARE CLOSED OVER UNCHANGED STATEMENT-FILE DEFINITIONS AND `mainTerm` ONLY AND PRINT AS CLAIMED; THE `assembly` HYPOTHESIS OF `cutoff`/`progression` IS DISCHARGED BY THE PROVED `eventually_nice_grow`/`eventually_many_grow`; SECOND KERNEL (nanoda): "Checked 60904 declarations with no errors"; K, B AND M ARE NOT EXPLICIT (AN ARGUMENT BY CONTRADICTION)
 
 # FAM audit: independent audit of the generalisation to families of bases (commit 924fbbb, increment 984c6ba)
 
@@ -12,7 +12,11 @@ somebody else's record; **[claim]** = the builders' claim, unchecked; **[judgeme
 
 ## State and next step
 
-- **State (2026-12-27T20:40Z): stage 2 done; stage 3 in progress.** Fresh build PID 1972: started 19:10:33Z, `ALL-DONE 2026-12-27T20:06:20Z failures 0`. Second kernel PID 21003: started 20:34:39Z, `ALL-DONE 20:36:34Z`. Increment build started 20:35:17Z, due 20:47:17Z.
+- **State (2026-12-27T20:48:38Z): the audit is finished (stages 1–3).** Fresh build PID 1972 (19:10:33Z → `ALL-DONE
+  20:06:20Z failures 0`); second kernel PID 21003 (20:34:39Z → 20:36:34Z); increment build PID 21205 (20:35:17Z →
+  `ALL-DONE 20:36:01Z failures 0`); increment kernel PID 22712 (20:45:27Z → 20:47:18Z). Nothing of mine runs on
+  eventeo or ivory; my hold file removed; `off_if_idle.sh` powered eventeo off at 20:48:38Z. Left on eventeo:
+  `~/research/nice1-fam-audit/` (~0.35 GB), `~/research/nice1-fam-audit-cmp/` (~1 GB, two exports); deletable.
 
 ## The theorems in words (commit 924fbbb)
 
@@ -231,10 +235,6 @@ in reservations 1 and 3; bases with only the prime 2 are covered through the pri
 
 ## Increment to 984c6ba
 
-**Claims (brief, stage 3):** nine new leaf modules (five contributed, four builders'), no existing file changed; six
-theorems with the three standard axioms; the `assembly` hypothesis of the contributed `cutoff`/`progression`
-discharged; no escape hatch.
-
 - **1. The diff [verified].** `~/research/nice1-fam/tree`: HEAD = `main` = `984c6ba360c22b2838a71e676ae6dde73b4928b8`
   (tree `ecea8c00…`), clean, no remote; `924fbbb` → `6722f2f` ("R5-1", 7 files) → `984c6ba` ("R5-2", 2 files).
   `git archive 984c6ba` (tar sha256 `5d33f20d…12f4b`): 522 files. `diff -ruN` against our 924fbbb sources: **exactly
@@ -278,7 +278,10 @@ discharged; no escape hatch.
   flags only these and `C3.regular_cost` (block length, not the base; §F); they enter through `eventually_*_grow`
   and `every_large_base_comp40`/`many_nice_comp40`, as in 924fbbb. `sites_grow`'s closure (36,304 constants) contains
   no prime-power family at all.
-@@E3@@
+- **5. Second kernel [verified]** (`run-cmp-inc.sh`, `cmp-inc.log`, `nanoda-inc.log`): export from our build, module
+  `Fam.ConstFamilies`, roots the five plain targets and `sites_grow`, Mathlib and core included: 537,062,083 bytes,
+  sha256 `485b8ac22dc13c6867e9f257b46303849d4241c4ce82b548bb02a355baf4f386`; nanoda, permitted axioms exactly the three:
+  **"Checked 60904 declarations with no errors"**, exit 0 (driver PID 22712, 20:45:27Z → `ALL-DONE 20:47:18Z`).
 - **6. In words, and the limits [read, judgement].**
   - `every_large_base_const`: there are K and B such that every base b ≥ B with b ≢ 3 (mod 4), b ≢ 1 (mod 5) and every
     whole prime-power component t^v ∥ b at least K has a nice number. `many_nice_const`: the same bases have at least
@@ -304,8 +307,7 @@ discharged; no escape hatch.
 
 ## Not covered
 
-Proofs not read; Mathlib not rebuilt; `leanchecker --fresh` not run; nanoda counts not itemised; no explicit infinite
-subfamily of `F3`.
+Proofs not read; Mathlib not rebuilt; `leanchecker --fresh` not run; nanoda counts not itemised; no infinite F3 family.
 
 ## Rule notes
 
@@ -320,7 +322,8 @@ subfamily of `F3`.
 - Looks at detached runs: the fresh build was looked at once to see it start (19:11:07Z) and once more, by a slip,
   for its first line (19:13:56Z), then once when due. The stage-2 second kernel (due 20:40:39Z) was looked at twice
   early: at 20:35:10Z (END not yet written) and at 20:39:17Z (finished at 20:36:34Z).
-- The increment build (my due 20:47:17Z) was looked at once, 3.4 min early (20:43:54Z; it had ended 20:36:01Z).
+- The increment build (my due 20:47:17Z) was looked at once, 3.4 min early (20:43:54Z; it had ended 20:36:01Z); the increment kernel
+  (no due time written; launched 20:45:27Z) was looked at once, at 20:48:10Z, after it had ended.
 - My own check files: `AuditFam.lean` failed twice (two tactic steps in the 45^k examples), fixed; `IncFam.lean`'s
   assembly read-off printed nothing (my use of `value?`), redone in `IncFam2.lean` (whose first run hit the same).
 - No source text, hunk or proof excerpt of the package is under the program directory.
