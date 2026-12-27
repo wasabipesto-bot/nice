@@ -1,0 +1,28 @@
+== guard: a = G - w, w < floor(G/2)+1, G = floor(3*eta*floor((b+3)/5)) ==
+eta=1/20: fails at cuts with eta*b>=20: 0; max eta*b/a_min = 3.59167 (<=4 needed); mutant 3a: 200000 fails; mutant full window: 200000 fails; largest failing eta*b below 20: 8.3
+eta=2/43: fails at cuts with eta*b>=20: 0; max eta*b/a_min = 3.61240 (<=4 needed); mutant 3a: 200000 fails; mutant full window: 200000 fails; largest failing eta*b below 20: 8.186046511627907
+eta=1/137: fails at cuts with eta*b>=20: 0; max eta*b/a_min = 3.60827 (<=4 needed); mutant 3a: 200000 fails; mutant full window: 200000 fails; largest failing eta*b below 20: 8.328467153284672
+eta=1/1000: fails at cuts with eta*b>=20: 0; max eta*b/a_min = 3.61100 (<=4 needed); mutant 3a: 200000 fails; mutant full window: 200000 fails; largest failing eta*b below 20: 8.331
+eta=3/61: fails at cuts with eta*b>=20: 0; max eta*b/a_min = 3.61475 (<=4 needed); mutant 3a: 200000 fails; mutant full window: 200000 fails; largest failing eta*b below 20: 8.163934426229508
+== clearing criterion (exact, small): all q<=H have b-part | b^a  <=>  all p|b: p^(a e_p + 1) > H ==
+cases 31059: criterion mismatches 0; sufficient form H<=A^a fails 0; mutant H<=p*A^a fails 82 (must be >0)
+== summation: E_i = 16^i*64*(c^-(m-1)/4 + b^-m/32), m=floor(i/6), i>=1153, b=2^120000, c=2^k ==
+k=96: log2 first term 35.00; worst-subsequence non-decreasing: True; partial sum (24000 steps) ~ 9.608e+18  budget 1/1000 -> FAILS
+k=97: log2 first term -12.75; worst-subsequence non-decreasing: False; partial sum (24000 steps) ~ 6.378e+01  budget 1/1000 -> FAILS
+k=110: log2 first term -633.50; worst-subsequence non-decreasing: False; partial sum (24000 steps) ~ 0.000e+00  budget 1/1000 -> OK
+k=150: log2 first term -2543.50; worst-subsequence non-decreasing: False; partial sum (24000 steps) ~ 0.000e+00  budget 1/1000 -> OK
+k=200: log2 first term -4931.00; worst-subsequence non-decreasing: False; partial sum (24000 steps) ~ 0.000e+00  budget 1/1000 -> OK
+8i+7 <= 50(m-1) holds for all i >= 294 (notes need i >= 1153)
+mutant 'constant per-step error times number of steps': eps*(g-1152) with g=b/8 exceeds 1/1000 once g > 1152+1/(1000 eps)
+== TV divisor charge per component: (1+e r)^16 <= A^m, r<=6m, m>=192 ==
+failures with A >= 2^200: 0; smallest A that passes at m=192 per prime: p=2:2, p=3:3, p=5:5, p=7:7, p=11:11, p=13:13
+b = prod over 17 primes <= 60 (components in [X, X^2)): tau(b^r)^16 <= b^m: True
+== density of {admissible, c(b) >= K} over a full period, and multiples of M ==
+K=6: period 1800, count 336, density 14/75, formula 14/75, equal: True
+K=7: period 1800, count 336, density 14/75, formula 14/75, equal: True
+K=8: period 88200, count 14448, density 86/525, formula 86/525, equal: True
+K=9: period 176400, count 24080, density 43/315, formula 43/315, equal: True
+K=10: period 529200, count 65360, density 817/6615, formula 817/6615, equal: True
+multiples of M=20(N+1)(K!)^K, 3 (K,N) pairs x 40 multiples: failures 0
+mutant M=20(N+1)K! at K=9: components {2: 10, 3: 4, 5: 2, 7: 1} -> large K: False (must be False)
+DONE
