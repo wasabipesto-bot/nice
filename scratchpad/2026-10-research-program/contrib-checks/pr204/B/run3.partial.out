@@ -1,0 +1,92 @@
+== proj 7 10 7 1 17:36:59
+memcap [] 2684354560
+proj p=7 R=10 l=1: depth 2: actual nu 1.633333 projected 1.633333 rel.diff +0.0000
+proj p=7 R=10 l=1: depth 3: actual nu 1.633333 projected 1.633333 rel.diff +0.0000
+proj p=7 R=10 l=1: depth 4: actual nu 1.526420 projected 1.536111 rel.diff -0.0063
+proj p=7 R=10 l=1: depth 5: actual nu 1.383542 projected 1.387022 rel.diff -0.0025
+proj p=7 R=10 l=1: depth 6: actual nu 1.159836 projected 1.163198 rel.diff -0.0029
+proj p=7 R=10 l=1: depth 7: actual nu 0.891917 projected 0.891006 rel.diff +0.0010
+DONE
+== proj 7 10 7 2 17:37:00
+memcap [] 2684354560
+proj p=7 R=10 l=2: depth 3: actual nu 1.633333 projected 1.633333 rel.diff -0.0000
+proj p=7 R=10 l=2: depth 4: actual nu 1.526420 projected 1.552778 rel.diff -0.0173
+proj p=7 R=10 l=2: depth 5: actual nu 1.383542 projected 1.402822 rel.diff -0.0139
+proj p=7 R=10 l=2: depth 6: actual nu 1.159836 projected 1.173134 rel.diff -0.0115
+proj p=7 R=10 l=2: depth 7: actual nu 0.891917 projected 0.896526 rel.diff -0.0052
+DONE
+== proj 11 6 6 1 17:37:03
+memcap [] 2684354560
+proj p=11 R=6 l=1: depth 2: actual nu 1.344444 projected 1.344444 rel.diff +0.0000
+proj p=11 R=6 l=1: depth 3: actual nu 1.338639 projected 1.344444 rel.diff -0.0043
+proj p=11 R=6 l=1: depth 4: actual nu 1.327679 projected 1.338639 rel.diff -0.0083
+proj p=11 R=6 l=1: depth 5: actual nu 1.317850 projected 1.319095 rel.diff -0.0009
+proj p=11 R=6 l=1: depth 6: actual nu 1.285337 projected 1.285536 rel.diff -0.0002
+DONE
+== proj 13 4 5 1 17:37:04
+memcap [] 2684354560
+proj p=13 R=4 l=1: depth 2: actual nu 1.280303 projected 1.280303 rel.diff +0.0000
+proj p=13 R=4 l=1: depth 3: actual nu 1.290711 projected 1.280303 rel.diff +0.0081
+proj p=13 R=4 l=1: depth 4: actual nu 1.301136 projected 1.290711 rel.diff +0.0080
+proj p=13 R=4 l=1: depth 5: actual nu 1.286660 projected 1.292177 rel.diff -0.0043
+DONE
+== proj 11 6 6 2 17:37:05
+memcap [] 2684354560
+proj p=11 R=6 l=2: depth 3: actual nu 1.338639 projected 1.344444 rel.diff -0.0043
+proj p=11 R=6 l=2: depth 4: actual nu 1.327679 projected 1.344444 rel.diff -0.0126
+proj p=11 R=6 l=2: depth 5: actual nu 1.317850 projected 1.333129 rel.diff -0.0116
+proj p=11 R=6 l=2: depth 6: actual nu 1.285337 projected 1.285347 rel.diff -0.0000
+DONE
+== proj 7 10 7 3 17:37:20
+memcap [] 2684354560
+proj p=7 R=10 l=3: depth 4: actual nu 1.526420 projected 1.531359 rel.diff -0.0032
+proj p=7 R=10 l=3: depth 5: actual nu 1.383542 projected 1.409442 rel.diff -0.0187
+proj p=7 R=10 l=3: depth 6: actual nu 1.159836 projected 1.181043 rel.diff -0.0183
+proj p=7 R=10 l=3: depth 7: actual nu 0.891917 projected 0.906537 rel.diff -0.0164
+DONE
+== walk 7 125000 w 1 17:38:03
+memcap [] 2684354560
+walk p=7 R=125000 b=875000 L=175000 s=87500 depth=87500 mode=w seed=1 offsets=true cap=3
+ i=8750 lam=0.9800 meanload=0.140 maxload=3 (Poisson E#bins>=max 51.5) Dbin=0.409 bins|dev|>=0.1: 16315 minav=5 avgav=6.86 log10nu=0.052 log10knuth=7310.5 t=1s rss=0.02GB
+ DEAD at level 10375 (weighted measure killed this path)
+ final load histogram (load: bins, Poisson expectation):
+   0: 105884  105880.8
+   1: 17561  17576.2
+   2: 1476  1458.8
+   3: 79  80.7
+ log10 claim bound -9551.3; log10 random model 65780.7; log10 Knuth est (to depth 10375) 8651.8; log10 nu est -0.009
+DONE
+== walk 7 125000 u 1 17:38:04
+memcap [] 2684354560
+walk p=7 R=125000 b=875000 L=175000 s=87500 depth=87500 mode=u seed=1 offsets=true cap=3
+ i=8750 lam=0.9800 meanload=0.140 maxload=3 (Poisson E#bins>=max 51.5) Dbin=0.409 bins|dev|>=0.1: 16424 minav=4 avgav=6.87 log10nu=0.000 log10knuth=7318.1 t=1s rss=0.02GB
+ i=17500 lam=0.9600 meanload=0.280 maxload=4 (Poisson E#bins>=max 25.6) Dbin=0.531 bins|dev|>=0.1: 30636 minav=3 avgav=6.73 log10nu=0.000 log10knuth=14460.5 t=3s rss=0.03GB
+ i=26250 lam=0.9400 meanload=0.420 maxload=5 (Poisson E#bins>=max 9.61) Dbin=0.654 bins|dev|>=0.1: 8336 minav=2 avgav=6.59 log10nu=0.000 log10knuth=21425.5 t=6s rss=0.03GB
+ i=35000 lam=0.9200 meanload=0.560 maxload=6 (Poisson E#bins>=max 3.32) Dbin=0.777 bins|dev|>=0.1: 13596 minav=1 avgav=6.46 log10nu=0.000 log10knuth=28221.7 t=10s rss=0.03GB
+ i=43750 lam=0.9000 meanload=0.700 maxload=7 (Poisson E#bins>=max 1.11) Dbin=0.900 bins|dev|>=0.1: 19424 minav=1 avgav=6.33 log10nu=0.000 log10knuth=34848.4 t=16s rss=0.04GB
+ DEAD at level 45257 (no good child)
+ final load histogram (load: bins, Poisson expectation):
+   0: 60370  60594.4
+   1: 44142  43877.1
+   2: 16000  15886.0
+   3: 3708  3834.4
+   4: 671  694.1
+   5: 91  100.5
+   6: 17  12.1
+   7: 1  1.3
+ log10 claim bound -9551.3; log10 random model 65780.7; log10 Knuth est (to depth 45257) -inf; log10 nu est 0.000
+DONE
+== walk 211 44522 w 1 17:38:21
+memcap [] 2684354560
+walk p=211 R=44522 b=9394142 L=1878829 s=939414 depth=939414 mode=w seed=1 offsets=true cap=105
+run3.sh: line 5:  9033 Terminated: 15          timeout 1500 nice -n 19 $P -I -B b204p.py $args
+== walk 1009 1010 w 1 17:39:52
+memcap [] 2684354560
+walk p=1009 R=1010 b=1019090 L=203818 s=101909 depth=101909 mode=w seed=1 offsets=true cap=504
+ i=10190 lam=0.9800 meanload=20.178 maxload=37 (Poisson E#bins>=max 0.501) Dbin=0.017 bins|dev|>=0.1: 0 minav=950 avgav=988.94 log10nu=-0.002 log10knuth=30517.4 t=7s rss=0.02GB
+ i=20381 lam=0.9600 meanload=40.358 maxload=64 (Poisson E#bins>=max 0.363) Dbin=0.023 bins|dev|>=0.1: 0 minav=903 avgav=969.19 log10nu=0.001 log10knuth=60860.3 t=17s rss=0.02GB
+ i=30572 lam=0.9400 meanload=60.539 maxload=88 (Poisson E#bins>=max 0.55) Dbin=0.027 bins|dev|>=0.1: 0 minav=861 avgav=949.71 log10nu=-0.021 log10knuth=91019.1 t=30s rss=0.03GB
+ i=40763 lam=0.9200 meanload=80.719 maxload=108 (Poisson E#bins>=max 2.19) Dbin=0.027 bins|dev|>=0.1: 0 minav=820 avgav=930.45 log10nu=-0.089 log10knuth=120988.7 t=46s rss=0.03GB
+ i=50954 lam=0.9000 meanload=100.899 maxload=134 (Poisson E#bins>=max 0.956) Dbin=0.033 bins|dev|>=0.1: 0 minav=777 avgav=911.47 log10nu=-0.158 log10knuth=150765.6 t=65s rss=0.03GB
+ i=61145 lam=0.8800 meanload=121.079 maxload=154 (Poisson E#bins>=max 2.26) Dbin=0.033 bins|dev|>=0.1: 0 minav=742 avgav=892.73 log10nu=-0.129 log10knuth=180344.6 t=87s rss=0.03GB
+ i=71336 lam=0.8600 meanload=141.259 maxload=179 (Poisson E#bins>=max 1.27) Dbin=0.037 bins|dev|>=0.1: 0 minav=687 avgav=874.30 log10nu=0.062 log10knuth=209723.3 t=112s rss=0.03GB

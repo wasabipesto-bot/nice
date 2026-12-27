@@ -1,0 +1,10 @@
+ seed 1: depth 1030/1030 maxload 31 at offset 34 (E#bins>=max 1.55); square=cube offset 12 times (expected 10.1); load of offset 0: 15
+ seed 2: depth 1030/1030 maxload 32 at offset 3 (E#bins>=max 0.939); square=cube offset 8 times (expected 10.1); load of offset 0: 24
+ seed 3: depth 1030/1030 maxload 30 at offset 56 (E#bins>=max 2.49); square=cube offset 8 times (expected 10.1); load of offset 0: 26
+ seed 4: depth 1030/1030 maxload 34 at offset 20 (E#bins>=max 0.318); square=cube offset 9 times (expected 10.1); load of offset 0: 26
+ seed 5: depth 1030/1030 maxload 31 at offset 61 (E#bins>=max 1.55); square=cube offset 20 times (expected 10.1); load of offset 0: 29
+ seed 6: depth 1030/1030 maxload 35 at offset 14 (E#bins>=max 0.178); square=cube offset 9 times (expected 10.1); load of offset 0: 31
+ seed 7: depth 1030/1030 maxload 33 at offset 33 (E#bins>=max 0.554); square=cube offset 17 times (expected 10.1); load of offset 0: 25
+ seed 8: depth 1030/1030 maxload 33 at offset 37 (E#bins>=max 0.554); square=cube offset 11 times (expected 10.1); load of offset 0: 19
+maxstat p=101 R=102 offsets=rand: max loads [30, 31, 31, 32, 33, 33, 34, 35]
+DONE

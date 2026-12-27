@@ -191,6 +191,96 @@ def mode_exact(p, R, depth, y0):
         rss_check()
 
 
+def mode_proj(p, R, depth, l, y0=2):
+    """Actual weighted mass nu_{j+l} against the projected one (Sec. 3.4, (2) with f = 1):
+    nu_j * E[draw mass of l independent uniform pairs in the classes mod R^l]."""
+    b = p * R
+    T = Tree(p, R)
+    cap = p // 2
+    root = Node(p, R)
+    d2, d3 = T.cands(root)[y0 % p]
+    n = T.child(root, y0 % p, d2, d3)
+    cnt = Counter([d2 % R, d3 % R])
+    lvl = [(n, frozenset([d2, d3]), cnt, wt(cnt, p, cap))]
+    nus = {1: lvl[0][3]}
+    projs = {}
+    Rl = R**l
+    pinvRl = pow(p, -1, Rl)
+    for i in range(1, depth + 1):
+        ret = [x for x in lvl if x[3] > 0]
+        nus[i] = sum(x[3] for x in ret) / p**(i - 1)
+        if i + l <= depth:
+            tot = 0.0
+            for (nd, used, c0, w) in ret:
+                cls = [(-(nd.U2 % Rl) * pow(pinvRl, i, Rl)) % Rl, (-(nd.U3 % Rl) * pow(pinvRl, i, Rl)) % Rl]
+                words = [[[(C + Rl * k) // b**j % b for j in range(l)] for k in range(p**l)] for C in cls]
+                M = 0.0
+                for w2 in words[0]:
+                    for w3 in words[1]:
+                        u = set(used); cc = c0.copy(); r = 1.0
+                        for j in range(l):
+                            for a in (w2[j], w3[j]):
+                                c = a % R
+                                if a == 0 or a in u or cc[c] + 1 > cap:
+                                    r = 0.0; break
+                                r *= p / (p - (c == 0) - cc[c])
+                                u.add(a); cc[c] += 1
+                            if r == 0.0:
+                                break
+                        M += r
+                tot += w * M / p**(2 * l)
+            projs[i + l] = tot / p**(i - 1)
+        if i == depth:
+            break
+        nxt = []
+        for (nd, used, cnt, w) in lvl:
+            for t, (e2, e3) in enumerate(T.cands(nd)):
+                if e2 == 0 or e3 == 0 or e2 == e3 or e2 in used or e3 in used:
+                    continue
+                c2 = cnt.copy(); c2[e2 % R] += 1; c2[e3 % R] += 1
+                nxt.append((T.child(nd, t, e2, e3), used | {e2, e3}, c2, wt(c2, p, cap)))
+        lvl = nxt
+        rss_check()
+    for i in sorted(projs):
+        print(f'proj p={p} R={R} l={l}: depth {i}: actual nu {nus[i]:.6f} projected {projs[i]:.6f} '
+              f'rel.diff {(nus[i]-projs[i])/nus[i]:+.4f}', flush=True)
+
+
+def mode_maxstat(p, R, seeds, offsets):
+    """Uniform-among-good paths to the pinned depth: max offset load, its bin, square=cube offset rate."""
+    b = p * R
+    L, s = pinned(b)
+    T = Tree(p, R)
+    lam = 2 * s / R
+    tail = lambda x: sum(math.exp(-lam + j * math.log(lam) - math.lgamma(j + 1)) for j in range(x, x + 400))
+    res = []
+    for seed in range(1, seeds + 1):
+        rng = random.Random(seed)
+        nd = Node(p, R); used = set(); load = Counter(); same = 0; k = 0
+        for k in range(s):
+            cands = T.cands(nd)
+            if offsets == 'rand' and k >= 1:
+                o2, o3 = rng.randrange(R), rng.randrange(R)
+                shown = [(o2 + R * (d2 // R), o3 + R * (d3 // R)) for d2, d3 in cands]
+            else:
+                shown = cands
+            ts = [2] if k == 0 else range(p)
+            goods = [t for t in ts if shown[t][0] and shown[t][1] and shown[t][0] != shown[t][1]
+                     and shown[t][0] not in used and shown[t][1] not in used]
+            if not goods:
+                break
+            t = rng.choice(goods)
+            e2, e3 = shown[t]
+            same += (e2 % R == e3 % R)
+            nd = T.child(nd, t, *cands[t])
+            used.add(e2); used.add(e3); load[e2 % R] += 1; load[e3 % R] += 1
+        c, mx = max(load.items(), key=lambda x: x[1])
+        res.append(mx)
+        print(f' seed {seed}: depth {nd.k}/{s} maxload {mx} at offset {c} (E#bins>=max {R*tail(mx):.3g}); '
+              f'square=cube offset {same} times (expected {nd.k/R:.1f}); load of offset 0: {load[0]}', flush=True)
+    print(f'maxstat p={p} R={R} offsets={offsets}: max loads {sorted(res)}', flush=True)
+
+
 def wt(cnt, p, cap):
     w = 1.0
     for c, k in cnt.items():
@@ -327,7 +417,7 @@ def mode_walk(p, R, mode, seed, depth=None, offsets='true'):
             nbad = sum(d >= 0.1 for d in devs) + ((R - touched) if abs(1 - lam) >= 0.1 else 0)
             # Poisson prediction of the number of bins with load >= mx
             lamP = mean
-            tail = 1 - sum(math.exp(-lamP) * lamP**j / math.factorial(j) for j in range(mx)) if mx < 170 else 0.0
+            tail = sum(math.exp(-lamP + j * math.log(lamP) - math.lgamma(j + 1)) for j in range(mx, mx + 400))
             print(f' i={i} lam={lam:.4f} meanload={mean:.3f} maxload={mx} (Poisson E#bins>=max {R*tail:.3g}) '
                   f'Dbin={dmax:.3f} bins|dev|>=0.1: {nbad} minav={minav} avgav={avsum/max(avn,1):.2f} '
                   f'log10nu={lognu/math.log(10):.3f} log10knuth={logknuth/math.log(10):.1f} '
@@ -337,7 +427,7 @@ def mode_walk(p, R, mode, seed, depth=None, offsets='true'):
     lamP = 2 * i / R
     print(' final load histogram (load: bins, Poisson expectation):', flush=True)
     for j in sorted(hist):
-        print(f'   {j}: {hist[j]}  {R*math.exp(-lamP)*lamP**j/math.factorial(j):.1f}' if j < 170 else f'   {j}: {hist[j]}', flush=True)
+        print(f'   {j}: {hist[j]}  {R*math.exp(-lamP + j*math.log(lamP) - math.lgamma(j+1)) if lamP > 0 else 0:.1f}', flush=True)
     claim = (s - 1) * math.log10(p) - math.log10(2) - s * math.log10(9)
     model = (s - 1) * math.log10(p) + sum(math.log10((b - j) / b) for j in range(1, 2 * s + 1))
     print(f' log10 claim bound {claim:.1f}; log10 random model {model:.1f}; log10 Knuth est (to depth {i}) '
@@ -352,6 +442,10 @@ if __name__ == '__main__':
         mode_verify(int(a[1]), int(a[2]), int(a[3]))
     elif m == 'exact':
         mode_exact(int(a[1]), int(a[2]), int(a[3]), int(a[4]))
+    elif m == 'maxstat':
+        mode_maxstat(int(a[1]), int(a[2]), int(a[3]), a[4])
+    elif m == 'proj':
+        mode_proj(int(a[1]), int(a[2]), int(a[3]), int(a[4]))
     elif m == 'next':
         mode_next(int(a[1]), int(a[2]), int(a[3]))
     elif m == 'unif':

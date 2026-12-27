@@ -1,0 +1,9 @@
+memcap [] 2684354560
+walk p=5 R=15626 b=78130 L=15626 s=7813 depth=7813 mode=w seed=1 offsets=true cap=2
+ DEAD at level 651 (weighted measure killed this path)
+ final load histogram (load: bins, Poisson expectation):
+   0: 14375  14376.8
+   1: 1200  1197.9
+   2: 51  49.9
+ log10 claim bound -1995.4; log10 random model 4731.3; log10 Knuth est (to depth 651) 449.9; log10 nu est 0.291
+DONE

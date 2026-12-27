@@ -160,3 +160,7 @@
 - Axioms of `bridge_field_comp`, `bridge_field_of`, `bridge_input_of`, `bridge_input`, `sparse_comparison`, `primePow_sites` and the two site targets: propext, Classical.choice, Quot.sound. No `sorry`, axiom, `native_decide` or heartbeat change (`apply_rows_of` carries the 1600000 of `apply_rows`, `bridge_at_of` the 1000000 of `bridge_at`, which keeps its own line).
 - Deviations: (1) the general forms take the cleared property (`Cleared`, `ClearedCuts`), not the size condition (coordinator's item 1); the κ = 40 supply sits in `SparseAll`, not in `make_rows`. (2) `Fam.Clear` unchanged; the supply lemmas are in `SparseAll`. (3) `apply_rows` gained a general form (not in the work table) because `bridge_at_of` over Φ needs it.
 - Patch `fam-after-legB1.patch` (cumulative, 68 files, 4,371 lines) in the unsynced port folder. Slips: the first driver call named the six modules, so the driver refused `LowCoeff` for stale intermediates (`--stale` was the right call); one check run failed on my own example.
+
+## Leg C1 (R2: the band place, first leg: Fam.NoSmall and AuxDistribution)
+
+- State at 17:33, 2026-12-27 UTC (`date -u`): in progress. Tree checked clean on `main` at `f7e5b5d`, `STALE.txt` empty; editing `AuxDistribution`.

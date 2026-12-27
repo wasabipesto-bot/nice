@@ -1,0 +1,309 @@
+== walk 5 15626 u 1 17:31:44
+memcap [] 2684354560
+walk p=5 R=15626 b=78130 L=15626 s=7813 depth=7813 mode=u seed=1 offsets=true cap=2
+ i=781 lam=0.9800 meanload=0.100 maxload=3 (Poisson E#bins>=max 2.41) Dbin=0.580 bins|dev|>=0.1: 1485 minav=3 avgav=4.90 log10nu=0.000 log10knuth=537.3 t=0s rss=0.02GB
+ i=1562 lam=0.9600 meanload=0.200 maxload=4 (Poisson E#bins>=max 0.887) Dbin=0.760 bins|dev|>=0.1: 2820 minav=2 avgav=4.79 log10nu=0.000 log10knuth=1058.8 t=0s rss=0.02GB
+ i=2343 lam=0.9400 meanload=0.300 maxload=4 (Poisson E#bins>=max 4.15) Dbin=0.740 bins|dev|>=0.1: 4038 minav=2 avgav=4.70 log10nu=0.000 log10knuth=1566.3 t=0s rss=0.02GB
+ i=3125 lam=0.9200 meanload=0.400 maxload=4 (Poisson E#bins>=max 12.1) Dbin=0.720 bins|dev|>=0.1: 5170 minav=1 avgav=4.62 log10nu=0.000 log10knuth=2058.7 t=0s rss=0.02GB
+ DEAD at level 3481 (no good child)
+ final load histogram (load: bins, Poisson expectation):
+   0: 9984  10008.1
+   1: 4487  4459.0
+   2: 1009  993.3
+   3: 127  147.5
+   4: 19  16.4
+ log10 claim bound -1995.4; log10 random model 4731.3; log10 Knuth est (to depth 3481) -inf; log10 nu est 0.000
+DONE
+== walk 5 15626 u 2 0 rand 17:31:44
+memcap [] 2684354560
+walk p=5 R=15626 b=78130 L=15626 s=7813 depth=7813 mode=u seed=2 offsets=rand cap=2
+ i=781 lam=0.9800 meanload=0.100 maxload=3 (Poisson E#bins>=max 2.41) Dbin=0.580 bins|dev|>=0.1: 1479 minav=3 avgav=4.89 log10nu=0.000 log10knuth=537.2 t=0s rss=0.02GB
+ i=1562 lam=0.9600 meanload=0.200 maxload=4 (Poisson E#bins>=max 0.887) Dbin=0.760 bins|dev|>=0.1: 2830 minav=1 avgav=4.80 log10nu=0.000 log10knuth=1059.5 t=0s rss=0.02GB
+ DEAD at level 2323 (no good child)
+ final load histogram (load: bins, Poisson expectation):
+   0: 11610  11607.0
+   1: 3451  3451.1
+   2: 503  513.0
+   3: 59  50.8
+   4: 3  3.8
+ log10 claim bound -1995.4; log10 random model 4731.3; log10 Knuth est (to depth 2323) -inf; log10 nu est 0.000
+DONE
+== walk 7 117650 w 1 17:31:44
+memcap [] 2684354560
+walk p=7 R=117650 b=823550 L=164710 s=82355 depth=82355 mode=w seed=1 offsets=true cap=3
+ DEAD at level 7132 (weighted measure killed this path)
+ final load histogram (load: bins, Poisson expectation):
+   0: 104186  104216.8
+   1: 12694  12635.3
+   2: 740  766.0
+   3: 30  31.0
+ log10 claim bound -8989.7; log10 random model 61912.7; log10 Knuth est (to depth 7132) 5971.0; log10 nu est 0.170
+DONE
+== walk 7 117650 u 1 17:31:45
+memcap [] 2684354560
+walk p=7 R=117650 b=823550 L=164710 s=82355 depth=82355 mode=u seed=1 offsets=true cap=3
+ i=8235 lam=0.9800 meanload=0.140 maxload=4 (Poisson E#bins>=max 1.68) Dbin=0.551 bins|dev|>=0.1: 15401 minav=2 avgav=6.87 log10nu=0.000 log10knuth=6883.7 t=1s rss=0.02GB
+ i=16471 lam=0.9600 meanload=0.280 maxload=4 (Poisson E#bins>=max 24.1) Dbin=0.531 bins|dev|>=0.1: 28784 minav=2 avgav=6.73 log10nu=0.000 log10knuth=13608.4 t=2s rss=0.03GB
+ i=24706 lam=0.9400 meanload=0.420 maxload=6 (Poisson E#bins>=max 0.627) Dbin=0.797 bins|dev|>=0.1: 7854 minav=2 avgav=6.59 log10nu=0.000 log10knuth=20165.0 t=5s rss=0.03GB
+ i=32942 lam=0.9200 meanload=0.560 maxload=7 (Poisson E#bins>=max 0.247) Dbin=0.920 bins|dev|>=0.1: 12805 minav=1 avgav=6.45 log10nu=0.000 log10knuth=26548.1 t=9s rss=0.03GB
+ i=41177 lam=0.9000 meanload=0.700 maxload=7 (Poisson E#bins>=max 1.05) Dbin=0.900 bins|dev|>=0.1: 18365 minav=1 avgav=6.32 log10nu=0.000 log10knuth=32755.1 t=14s rss=0.04GB
+ DEAD at level 47094 (no good child)
+ final load histogram (load: bins, Poisson expectation):
+   0: 52916  52833.0
+   1: 42249  42296.9
+   2: 16826  16931.0
+   3: 4530  4518.2
+   4: 963  904.3
+   5: 153  144.8
+   6: 11  19.3
+   7: 2  2.2
+ log10 claim bound -8989.7; log10 random model 61912.7; log10 Knuth est (to depth 47094) -inf; log10 nu est 0.000
+DONE
+== walk 101 102 w 1 17:32:03
+memcap [] 2684354560
+walk p=101 R=102 b=10302 L=2061 s=1030 depth=1030 mode=w seed=1 offsets=true cap=50
+ i=103 lam=0.9800 meanload=2.020 maxload=7 (Poisson E#bins>=max 0.487) Dbin=0.049 bins|dev|>=0.1: 0 minav=94 avgav=98.97 log10nu=0.016 log10knuth=203.5 t=0s rss=0.02GB
+ i=206 lam=0.9600 meanload=4.039 maxload=9 (Poisson E#bins>=max 2.3) Dbin=0.049 bins|dev|>=0.1: 0 minav=87 avgav=97.04 log10nu=-0.002 log10knuth=407.3 t=0s rss=0.02GB
+ i=309 lam=0.9400 meanload=6.059 maxload=12 (Poisson E#bins>=max 2.19) Dbin=0.059 bins|dev|>=0.1: 0 minav=83 avgav=95.00 log10nu=-0.021 log10knuth=609.0 t=0s rss=0.02GB
+ i=412 lam=0.9200 meanload=8.078 maxload=16 (Poisson E#bins>=max 0.914) Dbin=0.078 bins|dev|>=0.1: 0 minav=76 avgav=93.04 log10nu=-0.037 log10knuth=808.8 t=0s rss=0.02GB
+ i=515 lam=0.9000 meanload=10.098 maxload=20 (Poisson E#bins>=max 0.391) Dbin=0.098 bins|dev|>=0.1: 0 minav=72 avgav=91.08 log10nu=-0.036 log10knuth=1006.5 t=0s rss=0.02GB
+ i=618 lam=0.8800 meanload=12.118 maxload=27 (Poisson E#bins>=max 0.0158) Dbin=0.147 bins|dev|>=0.1: 2 minav=66 avgav=89.10 log10nu=-0.022 log10knuth=1202.1 t=0s rss=0.02GB
+ i=721 lam=0.8600 meanload=14.137 maxload=31 (Poisson E#bins>=max 0.00726) Dbin=0.167 bins|dev|>=0.1: 2 minav=56 avgav=87.32 log10nu=-0.040 log10knuth=1396.0 t=0s rss=0.02GB
+ i=824 lam=0.8400 meanload=16.157 maxload=34 (Poisson E#bins>=max 0.00736) Dbin=0.177 bins|dev|>=0.1: 3 minav=56 avgav=85.57 log10nu=0.035 log10knuth=1588.1 t=0s rss=0.02GB
+ i=927 lam=0.8200 meanload=18.176 maxload=39 (Poisson E#bins>=max 0.00152) Dbin=0.206 bins|dev|>=0.1: 4 minav=50 avgav=83.77 log10nu=0.275 log10knuth=1777.5 t=0s rss=0.02GB
+ i=1030 lam=0.8000 meanload=20.196 maxload=42 (Poisson E#bins>=max 0.00151) Dbin=0.216 bins|dev|>=0.1: 4 minav=45 avgav=82.05 log10nu=0.182 log10knuth=1965.2 t=0s rss=0.02GB
+ final load histogram (load: bins, Poisson expectation):
+   9: 1  0.3
+   10: 1  0.5
+   11: 1  1.0
+   14: 5  3.7
+   15: 5  5.0
+   16: 8  6.3
+   17: 6  7.5
+   18: 14  8.4
+   19: 8  9.0
+   20: 10  9.1
+   21: 5  8.7
+   22: 10  8.0
+   23: 7  7.0
+   24: 3  5.9
+   25: 6  4.8
+   26: 4  3.7
+   27: 3  2.8
+   28: 2  2.0
+   29: 1  1.4
+   31: 1  0.6
+   42: 1  0.0
+ log10 claim bound 1079.3; log10 random model 1966.3; log10 Knuth est (to depth 1030) 1965.2; log10 nu est 0.182
+DONE
+== walk 101 102 w 2 17:32:03
+memcap [] 2684354560
+walk p=101 R=102 b=10302 L=2061 s=1030 depth=1030 mode=w seed=2 offsets=true cap=50
+ i=103 lam=0.9800 meanload=2.020 maxload=7 (Poisson E#bins>=max 0.487) Dbin=0.049 bins|dev|>=0.1: 0 minav=92 avgav=98.70 log10nu=0.005 log10knuth=203.4 t=0s rss=0.02GB
+ i=206 lam=0.9600 meanload=4.039 maxload=9 (Poisson E#bins>=max 2.3) Dbin=0.049 bins|dev|>=0.1: 0 minav=87 avgav=97.11 log10nu=0.005 log10knuth=407.4 t=0s rss=0.02GB
+ i=309 lam=0.9400 meanload=6.059 maxload=13 (Poisson E#bins>=max 0.97) Dbin=0.069 bins|dev|>=0.1: 0 minav=82 avgav=95.17 log10nu=0.007 log10knuth=609.2 t=0s rss=0.02GB
+ i=412 lam=0.9200 meanload=8.078 maxload=15 (Poisson E#bins>=max 1.9) Dbin=0.069 bins|dev|>=0.1: 0 minav=79 avgav=93.29 log10nu=0.021 log10knuth=809.3 t=0s rss=0.02GB
+ i=515 lam=0.9000 meanload=10.098 maxload=19 (Poisson E#bins>=max 0.807) Dbin=0.088 bins|dev|>=0.1: 0 minav=70 avgav=91.34 log10nu=0.023 log10knuth=1007.2 t=0s rss=0.02GB
+ i=618 lam=0.8800 meanload=12.118 maxload=19 (Poisson E#bins>=max 4.13) Dbin=0.068 bins|dev|>=0.1: 0 minav=70 avgav=89.55 log10nu=0.010 log10knuth=1203.6 t=0s rss=0.02GB
+ i=721 lam=0.8600 meanload=14.137 maxload=22 (Poisson E#bins>=max 3.22) Dbin=0.078 bins|dev|>=0.1: 0 minav=67 avgav=87.78 log10nu=-0.062 log10knuth=1397.9 t=0s rss=0.02GB
+ i=824 lam=0.8400 meanload=16.157 maxload=23 (Poisson E#bins>=max 6.45) Dbin=0.081 bins|dev|>=0.1: 0 minav=60 avgav=85.96 log10nu=0.040 log10knuth=1589.9 t=0s rss=0.02GB
+ i=927 lam=0.8200 meanload=18.176 maxload=29 (Poisson E#bins>=max 1.18) Dbin=0.117 bins|dev|>=0.1: 2 minav=60 avgav=84.15 log10nu=0.285 log10knuth=1779.6 t=0s rss=0.02GB
+ i=1030 lam=0.8000 meanload=20.196 maxload=31 (Poisson E#bins>=max 1.55) Dbin=0.117 bins|dev|>=0.1: 4 minav=55 avgav=82.37 log10nu=0.367 log10knuth=1967.2 t=0s rss=0.02GB
+ final load histogram (load: bins, Poisson expectation):
+   9: 1  0.3
+   10: 2  0.5
+   14: 2  3.7
+   15: 4  5.0
+   16: 8  6.3
+   17: 9  7.5
+   18: 8  8.4
+   19: 11  9.0
+   20: 12  9.1
+   21: 9  8.7
+   22: 7  8.0
+   23: 7  7.0
+   24: 5  5.9
+   25: 8  4.8
+   26: 4  3.7
+   27: 2  2.8
+   28: 2  2.0
+   31: 1  0.6
+ log10 claim bound 1079.3; log10 random model 1966.3; log10 Knuth est (to depth 1030) 1967.2; log10 nu est 0.367
+DONE
+== walk 101 102 w 1 0 rand 17:32:03
+memcap [] 2684354560
+walk p=101 R=102 b=10302 L=2061 s=1030 depth=1030 mode=w seed=1 offsets=rand cap=50
+ i=103 lam=0.9800 meanload=2.020 maxload=6 (Poisson E#bins>=max 1.76) Dbin=0.039 bins|dev|>=0.1: 0 minav=93 avgav=98.81 log10nu=0.006 log10knuth=203.5 t=0s rss=0.02GB
+ i=206 lam=0.9600 meanload=4.039 maxload=10 (Poisson E#bins>=max 0.884) Dbin=0.059 bins|dev|>=0.1: 0 minav=88 avgav=97.08 log10nu=0.011 log10knuth=407.3 t=0s rss=0.02GB
+ i=309 lam=0.9400 meanload=6.059 maxload=11 (Poisson E#bins>=max 4.6) Dbin=0.050 bins|dev|>=0.1: 0 minav=83 avgav=95.24 log10nu=-0.005 log10knuth=609.4 t=0s rss=0.02GB
+ i=412 lam=0.9200 meanload=8.078 maxload=14 (Poisson E#bins>=max 3.73) Dbin=0.059 bins|dev|>=0.1: 0 minav=79 avgav=93.36 log10nu=0.052 log10knuth=809.5 t=0s rss=0.02GB
+ i=515 lam=0.9000 meanload=10.098 maxload=20 (Poisson E#bins>=max 0.391) Dbin=0.098 bins|dev|>=0.1: 0 minav=70 avgav=91.39 log10nu=0.130 log10knuth=1007.4 t=0s rss=0.02GB
+ i=618 lam=0.8800 meanload=12.118 maxload=22 (Poisson E#bins>=max 0.688) Dbin=0.098 bins|dev|>=0.1: 0 minav=70 avgav=89.46 log10nu=0.179 log10knuth=1203.2 t=0s rss=0.02GB
+ i=721 lam=0.8600 meanload=14.137 maxload=26 (Poisson E#bins>=max 0.302) Dbin=0.117 bins|dev|>=0.1: 1 minav=62 avgav=87.53 log10nu=-0.008 log10knuth=1396.9 t=0s rss=0.02GB
+ i=824 lam=0.8400 meanload=16.157 maxload=29 (Poisson E#bins>=max 0.256) Dbin=0.127 bins|dev|>=0.1: 2 minav=59 avgav=85.72 log10nu=0.029 log10knuth=1588.7 t=0s rss=0.02GB
+ i=927 lam=0.8200 meanload=18.176 maxload=29 (Poisson E#bins>=max 1.18) Dbin=0.111 bins|dev|>=0.1: 2 minav=59 avgav=83.98 log10nu=0.058 log10knuth=1778.7 t=0s rss=0.02GB
+ i=1030 lam=0.8000 meanload=20.196 maxload=32 (Poisson E#bins>=max 0.939) Dbin=0.117 bins|dev|>=0.1: 2 minav=51 avgav=82.23 log10nu=0.028 log10knuth=1966.4 t=0s rss=0.02GB
+ final load histogram (load: bins, Poisson expectation):
+   10: 1  0.5
+   12: 1  1.7
+   13: 4  2.6
+   14: 2  3.7
+   15: 6  5.0
+   16: 5  6.3
+   17: 10  7.5
+   18: 6  8.4
+   19: 12  9.0
+   20: 10  9.1
+   21: 7  8.7
+   22: 7  8.0
+   23: 10  7.0
+   24: 5  5.9
+   25: 3  4.8
+   26: 6  3.7
+   27: 1  2.8
+   28: 4  2.0
+   29: 1  1.4
+   32: 1  0.4
+ log10 claim bound 1079.3; log10 random model 1966.3; log10 Knuth est (to depth 1030) 1966.4; log10 nu est 0.028
+DONE
+== walk 101 102 w 1 0 stuck 17:32:04
+memcap [] 2684354560
+walk p=101 R=102 b=10302 L=2061 s=1030 depth=1030 mode=w seed=1 offsets=stuck cap=50
+ DEAD at level 25 (weighted measure killed this path)
+ final load histogram (load: bins, Poisson expectation):
+   0: 101  62.5
+   50: 1  0.0
+ log10 claim bound 1079.3; log10 random model 1966.3; log10 Knuth est (to depth 25) 42.8; log10 nu est 0.031
+DONE
+== walk 211 212 w 1 17:32:04
+memcap [] 2684354560
+walk p=211 R=212 b=44732 L=8947 s=4473 depth=4473 mode=w seed=1 offsets=true cap=105
+ i=447 lam=0.9800 meanload=4.217 maxload=10 (Poisson E#bins>=max 2.42) Dbin=0.027 bins|dev|>=0.1: 0 minav=195 avgav=206.81 log10nu=0.003 log10knuth=1032.7 t=0s rss=0.02GB
+ i=894 lam=0.9600 meanload=8.434 maxload=16 (Poisson E#bins>=max 2.75) Dbin=0.036 bins|dev|>=0.1: 0 minav=187 avgav=202.74 log10nu=-0.000 log10knuth=2060.0 t=0s rss=0.02GB
+ i=1341 lam=0.9400 meanload=12.651 maxload=25 (Poisson E#bins>=max 0.296) Dbin=0.059 bins|dev|>=0.1: 0 minav=176 avgav=198.69 log10nu=0.034 log10knuth=3079.1 t=0s rss=0.02GB
+ i=1789 lam=0.9200 meanload=16.877 maxload=28 (Poisson E#bins>=max 1.71) Dbin=0.053 bins|dev|>=0.1: 0 minav=161 avgav=194.64 log10nu=-0.003 log10knuth=4092.1 t=0s rss=0.02GB
+ i=2236 lam=0.9000 meanload=21.094 maxload=36 (Poisson E#bins>=max 0.412) Dbin=0.071 bins|dev|>=0.1: 0 minav=157 avgav=190.73 log10nu=-0.057 log10knuth=5094.7 t=0s rss=0.02GB
+ i=2683 lam=0.8800 meanload=25.311 maxload=41 (Poisson E#bins>=max 0.534) Dbin=0.074 bins|dev|>=0.1: 0 minav=150 avgav=186.85 log10nu=0.070 log10knuth=6088.7 t=0s rss=0.02GB
+ i=3131 lam=0.8600 meanload=29.538 maxload=47 (Poisson E#bins>=max 0.389) Dbin=0.083 bins|dev|>=0.1: 0 minav=140 avgav=182.99 log10nu=0.022 log10knuth=7075.8 t=0s rss=0.02GB
+ i=3578 lam=0.8400 meanload=33.755 maxload=50 (Poisson E#bins>=max 1.11) Dbin=0.077 bins|dev|>=0.1: 0 minav=132 avgav=179.22 log10nu=0.122 log10knuth=8052.0 t=0s rss=0.02GB
+ i=4025 lam=0.8200 meanload=37.972 maxload=56 (Poisson E#bins>=max 0.769) Dbin=0.085 bins|dev|>=0.1: 0 minav=115 avgav=175.44 log10nu=0.186 log10knuth=9018.2 t=1s rss=0.02GB
+ i=4473 lam=0.8000 meanload=42.198 maxload=60 (Poisson E#bins>=max 1.21) Dbin=0.091 bins|dev|>=0.1: 0 minav=115 avgav=171.75 log10nu=0.457 log10knuth=9977.5 t=1s rss=0.02GB
+ final load histogram (load: bins, Poisson expectation):
+   23: 1  0.1
+   27: 1  0.7
+   28: 1  1.1
+   29: 1  1.5
+   30: 1  2.2
+   31: 5  2.9
+   32: 2  3.9
+   33: 3  5.0
+   34: 2  6.2
+   35: 7  7.4
+   36: 14  8.7
+   37: 6  9.9
+   38: 13  11.0
+   39: 13  11.9
+   40: 13  12.6
+   41: 10  13.0
+   42: 19  13.0
+   43: 16  12.8
+   44: 13  12.3
+   45: 12  11.5
+   46: 8  10.5
+   47: 8  9.5
+   48: 15  8.3
+   49: 5  7.2
+   50: 5  6.0
+   51: 3  5.0
+   52: 4  4.1
+   53: 7  3.2
+   54: 1  2.5
+   58: 1  0.8
+   60: 2  0.4
+ log10 claim bound 6125.6; log10 random model 9976.8; log10 Knuth est (to depth 4473) 9977.5; log10 nu est 0.457
+DONE
+== walk 211 44521 w 1 17:32:04
+memcap [] 2684354560
+Traceback (most recent call last):
+  File "/Users/justin/claude/contrib-check-pr204-b/b204.py", line 360, in <module>
+    mode_walk(int(a[1]), int(a[2]), a[3], int(a[4]),
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              int(a[5]) if len(a) > 5 and a[5] != '0' else None, a[6] if len(a) > 6 else 'true')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/justin/claude/contrib-check-pr204-b/b204.py", line 248, in mode_walk
+    T = Tree(p, R)
+  File "/Users/justin/claude/contrib-check-pr204-b/b204.py", line 57, in __init__
+    assert math.gcd(p, R) == 1
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError
+== walk 101 10202 w 1 17:32:04
+memcap [] 2684354560
+walk p=101 R=10202 b=1030402 L=206081 s=103040 depth=103040 mode=w seed=1 offsets=true cap=50
+ i=10304 lam=0.9800 meanload=2.020 maxload=9 (Poisson E#bins>=max 2.6) Dbin=0.069 bins|dev|>=0.1: 0 minav=89 avgav=99.00 log10nu=-0.000 log10knuth=20560.2 t=2s rss=0.02GB
+ i=20608 lam=0.9600 meanload=4.040 maxload=14 (Poisson E#bins>=max 0.863) Dbin=0.099 bins|dev|>=0.1: 0 minav=84 avgav=97.02 log10nu=-0.068 log10knuth=40939.2 t=6s rss=0.02GB
+ i=30912 lam=0.9400 meanload=6.060 maxload=16 (Poisson E#bins>=max 5.76) Dbin=0.098 bins|dev|>=0.1: 0 minav=76 avgav=95.09 log10nu=-0.052 log10knuth=61133.1 t=12s rss=0.03GB
+ i=41216 lam=0.9200 meanload=8.080 maxload=21 (Poisson E#bins>=max 1.1) Dbin=0.128 bins|dev|>=0.1: 4 minav=71 avgav=93.16 log10nu=-0.114 log10knuth=81133.3 t=21s rss=0.03GB
+ i=51520 lam=0.9000 meanload=10.100 maxload=23 (Poisson E#bins>=max 3.45) Dbin=0.128 bins|dev|>=0.1: 17 minav=64 avgav=91.26 log10nu=-0.354 log10knuth=100937.9 t=32s rss=0.03GB
+ i=61824 lam=0.8800 meanload=12.120 maxload=29 (Poisson E#bins>=max 0.275) Dbin=0.167 bins|dev|>=0.1: 30 minav=62 avgav=89.39 log10nu=-1.266 log10knuth=120541.5 t=46s rss=0.03GB
+ i=72128 lam=0.8600 meanload=14.140 maxload=33 (Poisson E#bins>=max 0.132) Dbin=0.187 bins|dev|>=0.1: 77 minav=59 avgav=87.54 log10nu=-1.739 log10knuth=139938.4 t=62s rss=0.03GB
+ i=82432 lam=0.8400 meanload=16.160 maxload=33 (Poisson E#bins>=max 1.59) Dbin=0.167 bins|dev|>=0.1: 127 minav=52 avgav=85.72 log10nu=-1.502 log10knuth=159127.8 t=80s rss=0.04GB
+ i=92736 lam=0.8200 meanload=18.180 maxload=37 (Poisson E#bins>=max 0.714) Dbin=0.186 bins|dev|>=0.1: 156 minav=51 avgav=83.93 log10nu=-3.061 log10knuth=178105.0 t=101s rss=0.04GB
+ i=103040 lam=0.8000 meanload=20.200 maxload=40 (Poisson E#bins>=max 0.667) Dbin=0.196 bins|dev|>=0.1: 232 minav=44 avgav=82.17 log10nu=-3.599 log10knuth=196862.0 t=124s rss=0.04GB
+ final load histogram (load: bins, Poisson expectation):
+   6: 2  1.6
+   7: 3  4.7
+   8: 11  11.8
+   9: 23  26.6
+   10: 56  53.7
+   11: 100  98.5
+   12: 164  165.9
+   13: 221  257.8
+   14: 377  371.9
+   15: 468  500.9
+   16: 651  632.3
+   17: 768  751.4
+   18: 839  843.2
+   19: 955  896.4
+   20: 876  905.4
+   21: 876  870.9
+   22: 844  799.6
+   23: 702  702.3
+   24: 579  591.1
+   25: 480  477.6
+   26: 367  371.1
+   27: 293  277.6
+   28: 179  200.3
+   29: 132  139.5
+   30: 99  93.9
+   31: 47  61.2
+   32: 31  38.6
+   33: 34  23.7
+   34: 12  14.1
+   35: 8  8.1
+   36: 2  4.6
+   37: 2  2.5
+   40: 1  0.3
+ log10 claim bound 108197.8; log10 random model 196908.7; log10 Knuth est (to depth 103040) 196862.0; log10 nu est -3.599
+DONE
+== walk 1009 1010 w 1 17:34:08
+memcap [] 2684354560
+walk p=1009 R=1010 b=1019090 L=203818 s=101909 depth=101909 mode=w seed=1 offsets=true cap=504
+ i=10190 lam=0.9800 meanload=20.178 maxload=37 (Poisson E#bins>=max 0.501) Dbin=0.017 bins|dev|>=0.1: 0 minav=950 avgav=988.94 log10nu=-0.002 log10knuth=30517.4 t=7s rss=0.02GB
+ i=20381 lam=0.9600 meanload=40.358 maxload=64 (Poisson E#bins>=max 0.363) Dbin=0.023 bins|dev|>=0.1: 0 minav=903 avgav=969.19 log10nu=0.001 log10knuth=60860.3 t=17s rss=0.02GB
+ i=30572 lam=0.9400 meanload=60.539 maxload=88 (Poisson E#bins>=max 0.55) Dbin=0.027 bins|dev|>=0.1: 0 minav=861 avgav=949.71 log10nu=-0.021 log10knuth=91019.1 t=29s rss=0.02GB
+ i=40763 lam=0.9200 meanload=80.719 maxload=108 (Poisson E#bins>=max 2.19) Dbin=0.027 bins|dev|>=0.1: 0 minav=820 avgav=930.45 log10nu=-0.089 log10knuth=120988.7 t=45s rss=0.03GB
+ i=50954 lam=0.9000 meanload=100.899 maxload=134 (Poisson E#bins>=max 0.956) Dbin=0.033 bins|dev|>=0.1: 0 minav=777 avgav=911.47 log10nu=-0.158 log10knuth=150765.6 t=64s rss=0.03GB
+Traceback (most recent call last):
+  File "/Users/justin/claude/contrib-check-pr204-b/b204.py", line 360, in <module>
+    mode_walk(int(a[1]), int(a[2]), a[3], int(a[4]),
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              int(a[5]) if len(a) > 5 and a[5] != '0' else None, a[6] if len(a) > 6 else 'true')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/justin/claude/contrib-check-pr204-b/b204.py", line 330, in mode_walk
+    tail = 1 - sum(math.exp(-lamP) * lamP**j / math.factorial(j) for j in range(mx)) if mx < 170 else 0.0
+               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/justin/claude/contrib-check-pr204-b/b204.py", line 330, in <genexpr>
+    tail = 1 - sum(math.exp(-lamP) * lamP**j / math.factorial(j) for j in range(mx)) if mx < 170 else 0.0
+                                     ~~~~^^~
+OverflowError: (34, 'Result too large')
+MARK-RUN2-END 17:35:34

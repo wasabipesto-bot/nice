@@ -1,0 +1,255 @@
+== verify 5 15626 30
+memcap [] 2684354560
+verify 5 15626 30 trials 200 mismatches 0
+verify mutant (offset sign flipped): runs failing 50 of 50
+DONE
+== verify 101 10202 25
+memcap [] 2684354560
+verify 101 10202 25 trials 200 mismatches 0
+verify mutant (offset sign flipped): runs failing 50 of 50
+DONE
+== verify 7 117650 12
+memcap [] 2684354560
+verify 7 117650 12 trials 200 mismatches 0
+verify mutant (offset sign flipped): runs failing 50 of 50
+DONE
+== exact 5 6 3 2
+memcap [] 2684354560
+exact p=5 R=6 b=30 L=6 s=3 depth=3 y0=2
+ depth 1: good 1 retained 1 nu 2.083333 model 0.9022 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 5 retained 5 nu 2.083333 model 3.519 claim-shape 0.03086
+   level 2: max excluded 3 (bound 4l+3 = 11)
+ depth 3: good 16 retained 12 nu 1.223958 model 11.73 claim-shape 0.01715
+DONE
+== exact 7 8 5 2
+memcap [] 2684354560
+exact p=7 R=8 b=56 L=11 s=5 depth=5 y0=2
+ depth 1: good 1 retained 1 nu 1.633333 model 0.9471 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 7 retained 7 nu 1.633333 model 5.826 claim-shape 0.04321
+   level 2: max excluded 3 (bound 4l+3 = 11)
+ depth 3: good 39 retained 39 nu 1.626852 model 33.16 claim-shape 0.03361
+   level 3: max excluded 5 (bound 4l+3 = 15)
+ depth 4: good 193 retained 191 nu 1.539676 model 174.1 claim-shape 0.02614
+   level 4: max excluded 7 (bound 4l+3 = 19)
+ depth 5: good 928 retained 830 nu 1.205432 model 840.2 claim-shape 0.02033
+DONE
+== exact 13 4 5 2
+memcap [] 2684354560
+exact p=13 R=4 b=52 L=11 s=5 depth=5 y0=2
+ depth 1: good 1 retained 1 nu 1.280303 model 0.943 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 13 retained 13 nu 1.280303 model 10.66 claim-shape 0.08025
+   level 2: max excluded 6 (bound 4l+3 = 11)
+ depth 3: good 138 retained 138 nu 1.290711 model 110.8 claim-shape 0.1159
+   level 3: max excluded 8 (bound 4l+3 = 15)
+ depth 4: good 1322 retained 1322 nu 1.301136 model 1055 claim-shape 0.1674
+   level 4: max excluded 11 (bound 4l+3 = 19)
+ depth 5: good 11472 retained 11456 nu 1.286660 model 9161 claim-shape 0.2418
+DONE
+== exact 11 6 6 2
+memcap [] 2684354560
+exact p=11 R=6 b=66 L=13 s=6 depth=6 y0=2
+ depth 1: good 1 retained 1 nu 1.344444 model 0.955 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 11 retained 11 nu 1.344444 model 9.42 claim-shape 0.0679
+   level 2: max excluded 4 (bound 4l+3 = 11)
+ depth 3: good 103 retained 103 nu 1.338639 model 87.06 claim-shape 0.08299
+   level 3: max excluded 7 (bound 4l+3 = 15)
+ depth 4: good 882 retained 882 nu 1.327679 model 752.3 claim-shape 0.1014
+   level 4: max excluded 9 (bound 4l+3 = 19)
+ depth 5: good 7106 retained 7096 nu 1.317850 model 6064 claim-shape 0.124
+   level 5: max excluded 11 (bound 4l+3 = 23)
+ depth 6: good 53270 retained 52808 nu 1.285337 model 4.548e+04 claim-shape 0.1515
+DONE
+== exact 7 10 7 2
+memcap [] 2684354560
+exact p=7 R=10 b=70 L=14 s=7 depth=7 y0=2
+ depth 1: good 1 retained 1 nu 1.633333 model 0.9576 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 7 retained 7 nu 1.633333 model 6.049 claim-shape 0.04321
+   level 2: max excluded 3 (bound 4l+3 = 11)
+ depth 3: good 42 retained 42 nu 1.633333 model 35.95 claim-shape 0.03361
+   level 3: max excluded 4 (bound 4l+3 = 15)
+ depth 4: good 235 retained 229 nu 1.526420 model 200.6 claim-shape 0.02614
+   level 4: max excluded 6 (bound 4l+3 = 19)
+ depth 5: good 1231 retained 1155 nu 1.383542 model 1049 claim-shape 0.02033
+   level 5: max excluded 7 (bound 4l+3 = 23)
+ depth 6: good 5983 retained 5163 nu 1.159836 model 5127 claim-shape 0.01581
+   level 6: max excluded 7 (bound 4l+3 = 27)
+ depth 7: good 27346 retained 20559 nu 0.891917 model 2.338e+04 claim-shape 0.0123
+DONE
+== exact 5 18 9 2
+memcap [] 2684354560
+exact p=5 R=18 b=90 L=18 s=9 depth=9 y0=2
+ depth 1: good 1 retained 1 nu 2.083333 model 0.9669 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 5 retained 5 nu 2.083333 model 4.466 claim-shape 0.03086
+   level 2: max excluded 0 (bound 4l+3 = 11)
+ depth 3: good 25 retained 25 nu 2.083333 model 19.68 claim-shape 0.01715
+   level 3: max excluded 4 (bound 4l+3 = 15)
+ depth 4: good 107 retained 104 nu 1.911458 model 82.69 claim-shape 0.009526
+   level 4: max excluded 4 (bound 4l+3 = 19)
+ depth 5: good 440 retained 401 nu 1.648698 model 330.8 claim-shape 0.005292
+   level 5: max excluded 5 (bound 4l+3 = 23)
+ depth 6: good 1678 retained 1353 nu 1.290430 model 1258 claim-shape 0.00294
+   level 6: max excluded 5 (bound 4l+3 = 27)
+ depth 7: good 6099 retained 4057 nu 0.920003 model 4545 claim-shape 0.001633
+   level 7: max excluded 5 (bound 4l+3 = 31)
+ depth 8: good 20801 retained 10369 nu 0.566790 model 1.557e+04 claim-shape 0.0009074
+   level 8: max excluded 5 (bound 4l+3 = 35)
+ depth 9: good 67797 retained 23626 nu 0.318552 model 5.052e+04 claim-shape 0.0005041
+DONE
+== exact 5 15626 8 2
+memcap [] 2684354560
+exact p=5 R=15626 b=78130 L=15626 s=7813 depth=8 y0=2
+ depth 1: good 1 retained 1 nu 2.083333 model 1 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 5 retained 5 nu 2.083333 model 4.999 claim-shape 0.03086
+   level 2: max excluded 0 (bound 4l+3 = 11)
+ depth 3: good 25 retained 25 nu 2.083333 model 24.99 claim-shape 0.01715
+   level 3: max excluded 0 (bound 4l+3 = 15)
+ depth 4: good 125 retained 125 nu 2.083333 model 124.9 claim-shape 0.009526
+   level 4: max excluded 0 (bound 4l+3 = 19)
+ depth 5: good 625 retained 625 nu 2.083333 model 624.6 claim-shape 0.005292
+   level 5: max excluded 0 (bound 4l+3 = 23)
+ depth 6: good 3125 retained 3125 nu 2.083333 model 3122 claim-shape 0.00294
+   level 6: max excluded 0 (bound 4l+3 = 27)
+ depth 7: good 15625 retained 15625 nu 2.083333 model 1.56e+04 claim-shape 0.001633
+   level 7: max excluded 3 (bound 4l+3 = 31)
+ depth 8: good 78089 retained 78085 nu 2.083067 model 7.799e+04 claim-shape 0.0009074
+DONE
+== exact 7 117650 7 2
+memcap [] 2684354560
+exact p=7 R=117650 b=823550 L=164710 s=82355 depth=7 y0=2
+ depth 1: good 1 retained 1 nu 1.633333 model 1 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 7 retained 7 nu 1.633333 model 7 claim-shape 0.04321
+   level 2: max excluded 0 (bound 4l+3 = 11)
+ depth 3: good 49 retained 49 nu 1.633333 model 49 claim-shape 0.03361
+   level 3: max excluded 0 (bound 4l+3 = 15)
+ depth 4: good 343 retained 343 nu 1.633333 model 343 claim-shape 0.02614
+   level 4: max excluded 0 (bound 4l+3 = 19)
+ depth 5: good 2401 retained 2401 nu 1.633333 model 2401 claim-shape 0.02033
+   level 5: max excluded 0 (bound 4l+3 = 23)
+ depth 6: good 16807 retained 16807 nu 1.633333 model 1.681e+04 claim-shape 0.01581
+   level 6: max excluded 0 (bound 4l+3 = 27)
+ depth 7: good 117649 retained 117649 nu 1.633333 model 1.176e+05 claim-shape 0.0123
+DONE
+== exact 11 1771562 5 2
+memcap [] 2684354560
+exact p=11 R=1771562 b=19487182 L=3897437 s=1948718 depth=5 y0=2
+ depth 1: good 1 retained 1 nu 1.344444 model 1 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 11 retained 11 nu 1.344444 model 11 claim-shape 0.0679
+   level 2: max excluded 0 (bound 4l+3 = 11)
+ depth 3: good 121 retained 121 nu 1.344444 model 121 claim-shape 0.08299
+   level 3: max excluded 0 (bound 4l+3 = 15)
+ depth 4: good 1331 retained 1331 nu 1.344444 model 1331 claim-shape 0.1014
+   level 4: max excluded 0 (bound 4l+3 = 19)
+ depth 5: good 14641 retained 14641 nu 1.344444 model 1.464e+04 claim-shape 0.124
+DONE
+== exact 7 10 7 1
+memcap [] 2684354560
+exact p=7 R=10 b=70 L=14 s=7 depth=7 y0=1
+ depth 1: good 0 retained 0 nu 0.000000 model 0.9576 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 0 retained 0 nu 0.000000 model 6.049 claim-shape 0.04321
+   level 2: max excluded 0 (bound 4l+3 = 11)
+ depth 3: good 0 retained 0 nu 0.000000 model 35.95 claim-shape 0.03361
+   level 3: max excluded 0 (bound 4l+3 = 15)
+ depth 4: good 0 retained 0 nu 0.000000 model 200.6 claim-shape 0.02614
+   level 4: max excluded 0 (bound 4l+3 = 19)
+ depth 5: good 0 retained 0 nu 0.000000 model 1049 claim-shape 0.02033
+   level 5: max excluded 0 (bound 4l+3 = 23)
+ depth 6: good 0 retained 0 nu 0.000000 model 5127 claim-shape 0.01581
+   level 6: max excluded 0 (bound 4l+3 = 27)
+ depth 7: good 0 retained 0 nu 0.000000 model 2.338e+04 claim-shape 0.0123
+DONE
+== exact 7 10 7 3
+memcap [] 2684354560
+exact p=7 R=10 b=70 L=14 s=7 depth=7 y0=3
+ depth 1: good 1 retained 1 nu 1.633333 model 0.9576 claim-shape 0.05556
+   level 1: max excluded 0 (bound 4l+3 = 7)
+ depth 2: good 7 retained 7 nu 1.633333 model 6.049 claim-shape 0.04321
+   level 2: max excluded 4 (bound 4l+3 = 11)
+ depth 3: good 43 retained 43 nu 1.643056 model 35.95 claim-shape 0.03361
+   level 3: max excluded 5 (bound 4l+3 = 15)
+ depth 4: good 242 retained 239 nu 1.565185 model 200.6 claim-shape 0.02614
+   level 4: max excluded 7 (bound 4l+3 = 19)
+ depth 5: good 1242 retained 1177 nu 1.372620 model 1049 claim-shape 0.02033
+   level 5: max excluded 7 (bound 4l+3 = 23)
+ depth 6: good 6031 retained 5340 nu 1.171005 model 5127 claim-shape 0.01581
+   level 6: max excluded 7 (bound 4l+3 = 27)
+ depth 7: good 27594 retained 21617 nu 0.926605 model 2.338e+04 claim-shape 0.0123
+DONE
+== exact 11 6 6 8
+memcap [] 2684354560
+exact p=11 R=6 b=66 L=13 s=6 depth=6 y0=8
+ depth 1: good 1 retained 1 nu 1.344444 model 0.955 claim-shape 0.05556
+   level 1: max excluded 11 (bound 4l+3 = 7)
+ depth 2: good 0 retained 0 nu 0.000000 model 9.42 claim-shape 0.0679
+   level 2: max excluded 0 (bound 4l+3 = 11)
+ depth 3: good 0 retained 0 nu 0.000000 model 87.06 claim-shape 0.08299
+   level 3: max excluded 0 (bound 4l+3 = 15)
+ depth 4: good 0 retained 0 nu 0.000000 model 752.3 claim-shape 0.1014
+   level 4: max excluded 0 (bound 4l+3 = 19)
+ depth 5: good 0 retained 0 nu 0.000000 model 6064 claim-shape 0.124
+   level 5: max excluded 0 (bound 4l+3 = 23)
+ depth 6: good 0 retained 0 nu 0.000000 model 4.548e+04 claim-shape 0.1515
+DONE
+== exact 13 4 5 10
+memcap [] 2684354560
+exact p=13 R=4 b=52 L=11 s=5 depth=5 y0=10
+ depth 1: good 1 retained 1 nu 1.280303 model 0.943 claim-shape 0.05556
+   level 1: max excluded 3 (bound 4l+3 = 7)
+ depth 2: good 10 retained 10 nu 1.280303 model 10.66 claim-shape 0.08025
+   level 2: max excluded 5 (bound 4l+3 = 11)
+ depth 3: good 100 retained 100 nu 1.273621 model 110.8 claim-shape 0.1159
+   level 3: max excluded 9 (bound 4l+3 = 15)
+ depth 4: good 959 retained 959 nu 1.278612 model 1055 claim-shape 0.1674
+   level 4: max excluded 11 (bound 4l+3 = 19)
+ depth 5: good 8337 retained 8285 nu 1.247852 model 9161 claim-shape 0.2418
+DONE
+== next 5 3 4
+memcap [] 2684354560
+next p=5 R=3 n=4: max |R*prop-1| = 0.0032, empty offset cells 0, R/p^n = 0.0048
+DONE
+== next 7 4 3
+memcap [] 2684354560
+next p=7 R=4 n=3: max |R*prop-1| = 0.0087, empty offset cells 0, R/p^n = 0.0117
+DONE
+== next 5 6 3
+memcap [] 2684354560
+next p=5 R=6 n=3: max |R*prop-1| = 0.0400, empty offset cells 0, R/p^n = 0.0480
+DONE
+== next 5 6 1
+memcap [] 2684354560
+next p=5 R=6 n=1: max |R*prop-1| = 1.0000, empty offset cells 36, R/p^n = 1.2000
+DONE
+== next 7 10 1
+memcap [] 2684354560
+next p=7 R=10 n=1: max |R*prop-1| = 1.0000, empty offset cells 300, R/p^n = 1.4286
+DONE
+== unif 5 6 9 1 2
+memcap [] 2684354560
+unif p=5 R=6 i=9 m=1 y0=2 mutant=False: roots 390625, cells 900, TV 0.0181, p^(-i/20) = 0.4847
+DONE
+== unif 5 6 9 1 2 mut
+memcap [] 2684354560
+unif p=5 R=6 i=9 m=1 y0=2 mutant=True: roots 390625, cells 900, TV 0.7667, p^(-i/20) = 0.4847
+DONE
+== unif 5 2 10 2 2
+memcap [] 2684354560
+unif p=5 R=2 i=10 m=2 y0=2 mutant=False: roots 1953125, cells 50000, TV 0.0640, p^(-i/20) = 0.4472
+DONE
+== unif 5 2 10 2 2 mut
+memcap [] 2684354560
+unif p=5 R=2 i=10 m=2 y0=2 mutant=True: roots 1953125, cells 50000, TV 0.9300, p^(-i/20) = 0.4472
+DONE
+== unif 7 2 8 2 2
+memcap [] 2684354560
+unif p=7 R=2 i=8 m=2 y0=2 mutant=False: roots 823543, cells 268912, TV 0.2212, p^(-i/20) = 0.4592
+DONE
+MARK-RUN1-END
