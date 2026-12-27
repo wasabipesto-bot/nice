@@ -1,0 +1,8 @@
+setrlimit refused: ValueError
+b=1000 cells=1599 long=638 (0.6380 b; asymptotic 0.6257 b) unique t2-digits=638 unique t3-digits=638
+  random Z (20): clean/p1 min 0.9312 max 1.0289
+  greedy-by-mass Z: clean/p1 = 0.3891 ; long clean cells = 168 (0.1680 b; NOTES claims >= 0.007 b asymptotically)
+  greedy-by-long-kills Z: long clean cells = 70 (0.0700 b), clean/p1 = 0.6915
+b=10000 cells=15999 long=6216 (0.6216 b; asymptotic 0.6257 b) unique t2-digits=6216 unique t3-digits=6216
+  random Z (20): clean/p1 min 0.9835 max 1.0134
+max RSS (bytes on macOS): 20987904

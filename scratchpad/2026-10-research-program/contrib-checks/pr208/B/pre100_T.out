@@ -1,0 +1,25 @@
+mode T (terminating mutant): 495000 grid points (all residues), 5000 per class
+all letters                  z=100  A_k/p_k: 1.007 1.009 1.010 1.009 1.010 1.002 0.931 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+random z=70 #0               z= 70  A_k/p_k: 1.091 1.104 1.105 1.115 1.140 1.229 1.592 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+random z=70 #1               z= 70  A_k/p_k: 0.868 0.869 0.869 0.876 0.877 1.116 1.453 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+random z=70 #2               z= 70  A_k/p_k: 1.073 1.067 1.063 1.063 1.076 1.077 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+random z=70 #3               z= 70  A_k/p_k: 0.984 0.983 0.986 0.992 1.020 1.048 1.336 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+random z=70 #4               z= 70  A_k/p_k: 0.925 0.922 0.923 0.923 0.897 0.678 0.892 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+random z=70 #5               z= 70  A_k/p_k: 1.036 1.041 1.038 1.037 1.041 1.053 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+random z=70 #6               z= 70  A_k/p_k: 1.005 1.008 1.006 1.010 1.002 0.966 1.237 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+random z=70 #7               z= 70  A_k/p_k: 1.157 1.155 1.156 1.150 1.123 1.012 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+random z=80 #0               z= 80  A_k/p_k: 1.014 1.022 1.024 1.023 1.000 0.876 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+random z=80 #1               z= 80  A_k/p_k: 0.923 0.934 0.934 0.936 0.940 0.871 0.985 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+drop [25,55) (sq leads)      z= 70  A_k/p_k: 0.727 0.726 0.726 0.728 0.744 0.713 0.933 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+drop [12,42) (cube leads)    z= 70  A_k/p_k: 1.022 1.016 1.016 1.017 1.022 0.944 1.231 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+drop [70,100)                z= 70  A_k/p_k: 1.408 1.368 1.369 1.373 1.410 1.566 1.998 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+drop [0,30)                  z= 70  A_k/p_k: 1.354 1.329 1.324 1.329 1.293 0.976 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+drop residues 0,1,2 mod 10   z= 70  A_k/p_k: 0.971 0.979 0.975 0.972 0.892 0.873 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+drop multiples of 4 (25)     z= 75  A_k/p_k: 0.957 0.965 0.967 0.961 0.849 0.574 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+drop mult of 25 + 4|i>=52    z= 84  A_k/p_k: 1.003 1.012 1.013 1.006 0.933 0.705 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+greedy-min full depth        z= 70  A_k/p_k: 1.354 1.329 1.324 1.329 1.293 0.976 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+greedy-max full depth        z= 70  A_k/p_k: 1.354 1.329 1.324 1.329 1.293 0.976 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+greedy-min depth 1           z= 70  A_k/p_k: 0.400 0.407 0.407 0.412 0.414 0.396 0.490 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+greedy-min depth 3           z= 70  A_k/p_k: 0.402 0.382 0.383 0.386 0.383 0.380 0.476 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+greedy-min on class 0 only   z= 70  A_k/p_k: 1.354 1.329 1.324 1.329 1.293 0.976 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0
+greedy-min on class 50 only  z= 70  A_k/p_k: 1.354 1.329 1.324 1.329 1.293 0.976 0.000 0.000 0.000 0.000 | hits=0 classes: min 0.00 max 0.00 chi2/df 0.00 zero 99 | naive (z/b)^(2s) mutant ratio 0

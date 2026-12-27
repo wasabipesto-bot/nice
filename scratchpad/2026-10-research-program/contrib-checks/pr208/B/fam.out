@@ -1,0 +1,31 @@
+== identities: window, sublist, low digits (random family pairs) and mutants
+b=30 P=3 Q=10 s=3 pairs=300 fail[win,sub,low,len]=0,0,0,0  mutants fail[x/P,y/Q,lowend]=0,255,300
+b=40 P=5 Q=8 s=4 pairs=300 fail[win,sub,low,len]=0,0,0,0  mutants fail[x/P,y/Q,lowend]=237,247,300
+b=60 P=3 Q=20 s=6 pairs=300 fail[win,sub,low,len]=0,0,0,0  mutants fail[x/P,y/Q,lowend]=0,284,300
+b=60 P=4 Q=15 s=6 pairs=300 fail[win,sub,low,len]=0,0,0,0  mutants fail[x/P,y/Q,lowend]=152,258,300
+b=70 P=7 Q=10 s=7 pairs=300 fail[win,sub,low,len]=0,0,0,0  mutants fail[x/P,y/Q,lowend]=257,259,300
+b=90 P=5 Q=18 s=9 pairs=300 fail[win,sub,low,len]=0,0,0,0  mutants fail[x/P,y/Q,lowend]=241,249,300
+b=100 P=4 Q=25 s=10 pairs=300 fail[win,sub,low,len]=0,0,0,0  mutants fail[x/P,y/Q,lowend]=151,283,300
+b=120 P=3 Q=40 s=12 pairs=300 fail[win,sub,low,len]=0,0,0,0  mutants fail[x/P,y/Q,lowend]=0,291,300
+== the selection of Section 4 at small bases, every pair checked with the pinned transcription
+b=30 P=3 Q=10: V=6 group=1 rows=0 keys=0 rect=0x0 pass 0/0; mutant (residue not opposite, other suffixes) pass 0/0
+b=40 P=5 Q=8: V=90 group=1 rows=0 keys=0 rect=0x0 pass 0/0; mutant (residue not opposite, other suffixes) pass 0/0
+b=60 P=3 Q=20: V=33 group=1 rows=16 keys=16 rect=1x1 pass 1/1; mutant (residue not opposite, other suffixes) pass 0/32
+b=60 P=4 Q=15: V=105 group=1 rows=1 keys=1 rect=1x0 pass 0/0; mutant (residue not opposite, other suffixes) pass 0/0
+b=90 P=5 Q=18: V=29671 group=1 rows=0 keys=0 rect=0x0 pass 0/0; mutant (residue not opposite, other suffixes) pass 0/0
+== exact grid fraction, every residue class, at G-like bases (hypotheses NOT met); z = 7s
+b=60 P=3 Q=20 s=6 grid=43457 (per class ~737) Z=random0: hits=111 expected grid*p=105.7 ratio=1.050 classes with 0 hits=7/59
+b=60 P=3 Q=20 s=6 grid=43457 (per class ~737) Z=random1: hits=96 expected grid*p=105.7 ratio=0.908 classes with 0 hits=8/59
+b=60 P=3 Q=20 s=6 grid=43457 (per class ~737) Z=random2: hits=94 expected grid*p=105.7 ratio=0.889 classes with 0 hits=12/59
+b=60 P=3 Q=20 s=6 grid=43457 (per class ~737) Z=drop[b/4,b/4+3s): hits=91 expected grid*p=105.7 ratio=0.861 classes with 0 hits=14/59
+b=60 P=3 Q=20 s=6 grid=43457 (per class ~737) Z=drop top 3s: hits=157 expected grid*p=105.7 ratio=1.485 classes with 0 hits=3/59
+b=90 P=5 Q=18 s=9 grid=50273 (per class ~565) Z=random0: hits=8 expected grid*p=5.6 ratio=1.441 classes with 0 hits=81/89
+b=90 P=5 Q=18 s=9 grid=50273 (per class ~565) Z=random1: hits=4 expected grid*p=5.6 ratio=0.721 classes with 0 hits=85/89
+b=90 P=5 Q=18 s=9 grid=50273 (per class ~565) Z=random2: hits=5 expected grid*p=5.6 ratio=0.901 classes with 0 hits=84/89
+b=90 P=5 Q=18 s=9 grid=50273 (per class ~565) Z=drop[b/4,b/4+3s): hits=4 expected grid*p=5.6 ratio=0.721 classes with 0 hits=85/89
+b=90 P=5 Q=18 s=9 grid=50273 (per class ~565) Z=drop top 3s: hits=7 expected grid*p=5.6 ratio=1.261 classes with 0 hits=83/89
+b=70 P=5 Q=14 s=7 grid=668 (per class ~10) Z=random0: hits=0 expected grid*p=0.6 ratio=0.000 classes with 0 hits=69/69
+b=70 P=5 Q=14 s=7 grid=668 (per class ~10) Z=random1: hits=0 expected grid*p=0.6 ratio=0.000 classes with 0 hits=69/69
+b=70 P=5 Q=14 s=7 grid=668 (per class ~10) Z=random2: hits=0 expected grid*p=0.6 ratio=0.000 classes with 0 hits=69/69
+b=70 P=5 Q=14 s=7 grid=668 (per class ~10) Z=drop[b/4,b/4+3s): hits=0 expected grid*p=0.6 ratio=0.000 classes with 0 hits=69/69
+b=70 P=5 Q=14 s=7 grid=668 (per class ~10) Z=drop top 3s: hits=4 expected grid*p=0.6 ratio=6.899 classes with 0 hits=65/69

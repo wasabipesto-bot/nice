@@ -1,0 +1,32 @@
+setrlimit refused: ValueError
+a range on band: [400/597, 1] = [0.670017, 1]; >= 2/3: True
+a=2/3: a*d=38/75 (>1/2 True) d=19/25 (<1 True) p_a=49/75 (=2/5+19a/50 True, >13/20 True) 2d-1/a=1/50 p_a/100=49/7500
+a=400/597: a*d=3031/5970 (>1/2 True) d=3031/4000 (<1 True) p_a=1954/2985 (=2/5+19a/50 True, >13/20 True) 2d-1/a=23/1000 p_a/100=977/149250
+a=3/4: a*d=213/400 (>1/2 True) d=71/100 (<1 True) p_a=137/200 (=2/5+19a/50 True, >13/20 True) 2d-1/a=13/150 p_a/100=137/20000
+a=1: a*d=61/100 (>1/2 True) d=61/100 (<1 True) p_a=39/50 (=2/5+19a/50 True, >13/20 True) 2d-1/a=11/50 p_a/100=39/5000
+phase-set measures p_a and p_a/a: exact identities hold
+[t^2]+[t^3] over I = 12800799/8000000 = 1.600099875
+19/50*(...) = 243215181/400000000 = 0.6080379525 > 0.608: True  minus 3/5 = 0.0080379525
+int F p_a dt exactly = 0.6257024129629629 (long first cells per b)
+min t^2(1-t) on I = 39601/8000000 = 0.004950; > 1/b needs b > 202.0
+initial_margin value = 3215181/400000000 0.0080379525 > 8/1000: True
+growth identity and > 13/2000: ok
+s=10: min factor (z-2s+1)/b = 51/100 > 1/2: True
+s=100: min factor (z-2s+1)/b = 501/1000 > 1/2: True
+s=1000: min factor (z-2s+1)/b = 5001/10000 > 1/2: True
+max |P'| on band = (1.99, 2.970075) ; both < 4: True
+eps=1/100: c=49/200 gamma=1/5200 constraints ok: True, T=ceil(100/gamma)=520000
+eps=1/1000: c=499/2000 gamma=1/52000 constraints ok: True, T=ceil(100/gamma)=5200000
+p=7 Q-p^8=9 gcd(p,Q)=1
+p=11 Q-p^8=9 gcd(p,Q)=1
+p=13 Q-p^8=9 gcd(p,Q)=1
+p=101 Q-p^8=9 gcd(p,Q)=1
+p=1009 Q-p^8=9 gcd(p,Q)=1
+p=1000: log_b p = 0.111111 < 1/8-1/100 = 0.1150: True
+p=1e+06: log_b p = 0.111111 < 1/8-1/100 = 0.1150: True
+p=1e+12: log_b p = 0.111111 < 1/8-1/100 = 0.1150: True
+rootBound(b,2,3) = rootLen(b) = 2s for b = 10s: ok
+s=10: ln p(7s)/s = -1.0142, ln(p(7s)/p(8s))/s = -0.3084
+s=100: ln p(7s)/s = -1.0293, ln(p(7s)/p(8s))/s = -0.3106
+s=1000: ln p(7s)/s = -1.0308, ln(p(7s)/p(8s))/s = -0.3108
+max RSS (bytes on macOS): 15794176

@@ -527,7 +527,52 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
-## C4.37 Conjecture 4, the prefix side of the three-part construction for a SHORTENED test: at bases b = p·2^α·5^γ with p a large prime, the multiples x of M_x whose first d = ⌊θs⌋ digits of each common head are clean, θ < 4/9, have the random-model proportion (contributed by Lumen; pull request 206, issue 205; a written argument read twice here, no failing step, no counterexample; one part checked in outline only; nothing in Lean; thresholds not effective; NOT (X); decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/paired-heads/`; checks `contrib-checks/pr206/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27f.md`)
+## C4.38 Conjecture 4, family G: the leading lists are counted for every alphabet of 7s digits, and the family is reduced to an internal suffix count V (contributed by Lumen; pull request 208, issue 207; a written argument read twice here, no error, no counterexample, no failing step; conditional on C4.37; local steps in Lean, compiled here unmodified; thresholds and constants not effective; no lower bound on V; no all-pass rectangle; nothing about conjecture 4) (2026-12-27; `contrib/lumen/full-heads/`; checks `contrib-checks/pr208/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27g.md`; Lean compile `contrib-checks/compile-2026-12-27g/REPORT.md`)
+
+- **Limits first.** A written argument, contributed; read line by line with exact arithmetic by referee A, rebuilt from the
+  foundations with its own programs by referee B: both "proved, with the gaps filled". **Conditional on C4.37** (the estimate
+  of pull request 206, its `TRANSFER.md`), used here on the band [1/2, 199/200) and with alphabets of 7s digits; both referees
+  of this pull request re-derived those two changes at every place where the estimate uses the band or the alphabet; C4.37's
+  own reservation stands (one part of pull request 206's notes, its §2.1, checked in outline only; §5 of the present notes
+  rests on exactly that part at A = 9 and is recorded as conditional on it; it is not an all-pass rectangle). Thresholds and
+  constants not effective (the proof needs b > 2^(248/ε)); constants only, no asymptotic; nothing for 10 ∤ b, P above
+  b^(1/8−ε), alphabets below 7s. Nothing of the count or of the reduction is in Lean beyond local steps. **Not claimed:** no lower
+  bound on V and not V > 0 at any base of the family; no all-pass rectangle; not (X), not (Q), not statement (b) of C4.32 as a
+  whole; nothing about conjecture 4; not the equivalence at scale 2^(cb).
+- **The statement** (the two referees' sentences agree): for every fixed 0 < ε < 1/8 there is b₀(ε), not effective, such that
+  for b ≥ b₀ in family G (10 | b, s = b/10, b = PQ with gcd(P, Q) = 1, 3 ≤ P ≤ b^(1/8−ε), M_x = P^(2s), M_y = Q^s), for every
+  alphabet Z of z ≥ 7s digits and every residue class mod b − 1, the proportion of multiples x of M_x in that class with x/B in
+  [1/2, 199/200) whose leading list H(x) (the top s digits of x² and of x³) is repetition-free in Z lies between c_ε·p(z) and
+  C_ε·p(z), where p(z) = (z)_(2s)/b^(2s). Consequently, with V the number of η < P^s whose low list E(Q^s·η) has no repeat and
+  misses the window W(Q^s·η): if V > 0, family G has a single-mask rectangle every pair of which passes the pinned join
+  (Lemma 1.1 of `W3/C4-PROVE.md`), with sides ≫ N·p(7s)/2^b and ≫ V·p(7s)/((b−1)·C(b,2s)·p(8s)); at scale b^Ω(s), such
+  rectangles exist on G if and only if V is of that scale.
+- **Gaps the referees filled.** (1) The constants of the estimate on the wider band. (2) The alphabet size enters only through
+  p_i ≥ 4^(−i), which holds for z ≥ 7s. (3) That every pair of the selected rectangle passes is a written step: the Lean
+  `join_of_left` asks that all of E(y) ++ H(x) miss the window, while the selection gives only that the key K = set D(x) misses
+  W(y); the step is right (forcedDigits is exactly E(y) ++ D(x), then `same_window`), and referee A wrote it out.
+- **The uniform start** (§2 of the notes; the point attacked first): sound. The alphabet is fixed first; the exceptional set of
+  parents depends on it, the bound on its size does not; no maximum or union over masks. Only constants, not 1 + o(1): an
+  asymptotic form uniform in the alphabet would be false (referee A at b = 1000: a greedy alphabet leaves 0.389 of p₁).
+- **Referee B's programs** (every mutant failed as required): the pinned identities at 8 splits, 0 failures; exact fractions at
+  b = 100 (45 million grid points, 99 classes, 25 alphabets): the ratio to p is flat from depth 1 to 10, random alphabets
+  0.87 to 1.16, alphabets built against the grid 0.36 to 0.42 and up to 1.74 the other way; V exact at 20 splits with
+  b ≤ 120, positive at each, the window exclusion within a few per cent of the independence prediction once the counts are
+  large. **No computable base meets the hypotheses**; every computed base only resembles family G.
+- **Lean.** `Join.lean` and `Mass.lean` compile unmodified, warnings as errors, Lean 4.36.0, Mathlib `fc4f59e5`, with the module
+  `Pinned` made by hand as the contributed `extract.sh` describes (scripts read, not run; `Pinned` is not published); 14 public
+  declarations on a subset of propext, Classical.choice, Quot.sound. They carry local steps only: D ⊑ H (`common_sub`,
+  `forced_sub`), the window on the family (`family_cube`, `same_window`; they assume rootLen b = 2s, true on G), a sufficient
+  condition for `JoinPasses` given sieve membership (`join_of_left`), the margin inequalities, the counting lemma (`incidence`).
+- **Small slips in the contributed text.** §2.2's integral is 0.6257 (the stated bound > 0.608 is true, the margin is 0.0257);
+  §4 reuses the letters U and L; in §5, Q − p^8 is exactly 9.
+- **Rule notes of the checks.** Referee A: one edit on ivory without the time limit; on the second machine the memory-limit
+  call was refused and two scripts ran without an enforced bound (peaks 16 and 29 MB). Referee B: three early looks at
+  detached runs, clock readings while waiting, no busy count before two compiles of its own C programs, one search without the
+  idle classes, one shell edit that dropped four names (repaired), a first run that stopped on an empty grid. The harness
+  declined the compile agent's write of its report; the coordinator recorded it from the returned text (marked in the file).
+
+## C4.37 Conjecture 4, the prefix side of the three-part construction for a SHORTENED test: at bases b = p·2^α·5^γ with p a large prime, the multiples x of M_x whose first d = ⌊θs⌋ digits of each common head are clean, θ < 4/9, have the random-model proportion [2026-12-27: its estimate is used at full depth on family G by C4.38] (contributed by Lumen; pull request 206, issue 205; a written argument read twice here, no failing step, no counterexample; one part checked in outline only; nothing in Lean; thresholds not effective; NOT (X); decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/paired-heads/`; checks `contrib-checks/pr206/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27f.md`)
 
 - **What it is not.** Not (X) for the full head list D at any depth, not (Q), not an all-pass rectangle for the pinned join,
   nothing on conjecture 4; no prescribed E₀, no fixed small p, no explicit base, not θ ≥ 4/9. The digits from d to s of each

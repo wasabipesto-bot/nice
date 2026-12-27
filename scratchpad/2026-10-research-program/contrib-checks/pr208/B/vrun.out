@@ -1,0 +1,31 @@
+b=30 P=3 Q=10 s=3 P^s=27  Vn=9 (E nodup)  V=6  Vn/P^s=0.3333 model 0.5864 (x(1-1/P)/(1-1/b): 0.4044)  V/Vn=0.6667 model 0.512  log_b V/s=0.176  direct check 2000 ok
+b=40 P=5 Q=8 s=4 P^s=625  Vn=222 (E nodup)  V=90  Vn/P^s=0.3552 model 0.4731 (x(1-1/P)/(1-1/b): 0.3882)  V/Vn=0.4054 model 0.4096  log_b V/s=0.305  direct check 2000 ok
+b=60 P=3 Q=20 s=6 P^s=729  Vn=108 (E nodup)  V=33  Vn/P^s=0.1481 model 0.3079 (x(1-1/P)/(1-1/b): 0.2088)  V/Vn=0.3056 model 0.2621  log_b V/s=0.142  direct check 2000 ok
+b=60 P=4 Q=15 s=6 P^s=4096  Vn=345 (E nodup)  V=105  Vn/P^s=0.08423 model 0.3079 (x(1-1/P)/(1-1/b): 0.2349)  V/Vn=0.3043 model 0.2621  log_b V/s=0.189  direct check 2000 ok
+--- mutant (window divided by P^(2s-1)): the direct check must fail
+b=60 P=3 Q=20 s=6 P^s=729  Vn=108 (E nodup)  V=22  Vn/P^s=0.1481 model 0.3079 (x(1-1/P)/(1-1/b): 0.2088)  V/Vn=0.2037 model 0.2621  log_b V/s=0.126  DIRECT-CHECK FAILED
+b=40 P=5 Q=8 s=4 P^s=625  Vn=222 (E nodup)  V=105  Vn/P^s=0.3552 model 0.4731 (x(1-1/P)/(1-1/b): 0.3882)  V/Vn=0.473 model 0.4096  log_b V/s=0.315  DIRECT-CHECK FAILED
+---
+b=30 P=3 Q=10 s=3 P^s=27  Vn=9 (E nodup)  V=6  Vn/P^s=0.3333 model 0.5864 (x(1-1/P)/(1-1/b): 0.4044)  V/Vn=0.6667 model 0.512  log_b V/s=0.176
+b=40 P=5 Q=8 s=4 P^s=625  Vn=222 (E nodup)  V=90  Vn/P^s=0.3552 model 0.4731 (x(1-1/P)/(1-1/b): 0.3882)  V/Vn=0.4054 model 0.4096  log_b V/s=0.305
+b=40 P=8 Q=5 s=4 P^s=4096  Vn=1210 (E nodup)  V=427  Vn/P^s=0.2954 model 0.4731 (x(1-1/P)/(1-1/b): 0.4246)  V/Vn=0.3529 model 0.4096  log_b V/s=0.410
+b=60 P=3 Q=20 s=6 P^s=729  Vn=108 (E nodup)  V=33  Vn/P^s=0.1481 model 0.3079 (x(1-1/P)/(1-1/b): 0.2088)  V/Vn=0.3056 model 0.2621  log_b V/s=0.142
+b=60 P=4 Q=15 s=6 P^s=4096  Vn=345 (E nodup)  V=105  Vn/P^s=0.08423 model 0.3079 (x(1-1/P)/(1-1/b): 0.2349)  V/Vn=0.3043 model 0.2621  log_b V/s=0.189
+b=60 P=5 Q=12 s=6 P^s=15625  Vn=3417 (E nodup)  V=957  Vn/P^s=0.2187 model 0.3079 (x(1-1/P)/(1-1/b): 0.2505)  V/Vn=0.2801 model 0.2621  log_b V/s=0.279
+b=60 P=12 Q=5 s=6 P^s=2985984  Vn=520052 (E nodup)  V=138839  Vn/P^s=0.1742 model 0.3079 (x(1-1/P)/(1-1/b): 0.2871)  V/Vn=0.267 model 0.2621  log_b V/s=0.482
+b=60 P=15 Q=4 s=6 P^s=11390625  Vn=2659695 (E nodup)  V=712167  Vn/P^s=0.2335 model 0.3079 (x(1-1/P)/(1-1/b): 0.2923)  V/Vn=0.2678 model 0.2621  log_b V/s=0.549
+b=60 P=20 Q=3 s=6 P^s=64000000  Vn=14528378 (E nodup)  V=3895418  Vn/P^s=0.227 model 0.3079 (x(1-1/P)/(1-1/b): 0.2975)  V/Vn=0.2681 model 0.2621  log_b V/s=0.618
+b=70 P=5 Q=14 s=7 P^s=78125  Vn=12055 (E nodup)  V=2643  Vn/P^s=0.1543 model 0.2484 (x(1-1/P)/(1-1/b): 0.2016)  V/Vn=0.2192 model 0.2097  log_b V/s=0.265
+b=70 P=7 Q=10 s=7 P^s=823543  Vn=160613 (E nodup)  V=35095  Vn/P^s=0.195 model 0.2484 (x(1-1/P)/(1-1/b): 0.216)  V/Vn=0.2185 model 0.2097  log_b V/s=0.352
+b=70 P=10 Q=7 s=7 P^s=10000000  Vn=1546636 (E nodup)  V=330248  Vn/P^s=0.1547 model 0.2484 (x(1-1/P)/(1-1/b): 0.2268)  V/Vn=0.2135 model 0.2097  log_b V/s=0.427
+b=70 P=14 Q=5 s=7 P^s=105413504  Vn=20264847 (E nodup)  V=4398477  Vn/P^s=0.1922 model 0.2484 (x(1-1/P)/(1-1/b): 0.234)  V/Vn=0.217 model 0.2097  log_b V/s=0.514
+b=80 P=5 Q=16 s=8 P^s=390625  Vn=52191 (E nodup)  V=9077  Vn/P^s=0.1336 model 0.2004 (x(1-1/P)/(1-1/b): 0.1623)  V/Vn=0.1739 model 0.1678  log_b V/s=0.260
+b=90 P=5 Q=18 s=9 P^s=1953125  Vn=215217 (E nodup)  V=29671  Vn/P^s=0.1102 model 0.1616 (x(1-1/P)/(1-1/b): 0.1308)  V/Vn=0.1379 model 0.1342  log_b V/s=0.254
+b=90 P=9 Q=10 s=9 P^s=387420489  Vn=36665673 (E nodup)  V=5049771  Vn/P^s=0.09464 model 0.1616 (x(1-1/P)/(1-1/b): 0.1453)  V/Vn=0.1377 model 0.1342  log_b V/s=0.381
+b=90 P=10 Q=9 s=9 P^s=1000000000  Vn=104697757 (E nodup)  V=14311703  Vn/P^s=0.1047 model 0.1616 (x(1-1/P)/(1-1/b): 0.1471)  V/Vn=0.1367 model 0.1342  log_b V/s=0.407
+b=100 P=4 Q=25 s=10 P^s=1048576  Vn=40034 (E nodup)  V=4376  Vn/P^s=0.03818 model 0.1304 (x(1-1/P)/(1-1/b): 0.09879)  V/Vn=0.1093 model 0.1074  log_b V/s=0.182
+b=110 P=5 Q=22 s=11 P^s=48828125  Vn=3576796 (E nodup)  V=314991  Vn/P^s=0.07325 model 0.1052 (x(1-1/P)/(1-1/b): 0.08492)  V/Vn=0.08807 model 0.0859  log_b V/s=0.245
+b=120 P=3 Q=40 s=12 P^s=531441  Vn=21521 (E nodup)  V=1532  Vn/P^s=0.0405 model 0.08485 (x(1-1/P)/(1-1/b): 0.05704)  V/Vn=0.07119 model 0.06872  log_b V/s=0.128
+b=120 P=5 Q=24: skipped (overflow)
+b=150 P=3 Q=50: skipped (overflow)
+done
