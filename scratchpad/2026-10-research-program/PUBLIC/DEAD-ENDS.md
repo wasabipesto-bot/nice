@@ -432,7 +432,7 @@ recorded as what they are: our routes, and why they failed.
   line E's E3 conditions only on events measurable in (H, n mod b^s), and E3.3 handles the leading digits by one ladder step (SL.4
   then proved (TBA) by another route: smooth marks on the top positions and a ladder in the top discard).
   Route (b), the ladder of top blocks, is carried to Theorem U2 and stops at about (ln b)²/(2 ln 2·ln 3) labels.
-- [P] **Generalising the Lean existence proof in place to b = 2ℓ (Z12.9, Z12.10, Z12.11).** The package's sparse bridge needs one frequency set
+- [P] **Generalising the Lean existence proof in place to b = 2ℓ (Z12.9 to Z12.12).** The package's sparse bridge needs one frequency set
   that is near every small frequency (for `restore_coeff`) and satisfies the large sieve's off-diagonal Gram bound at digit
   position ℓ (for `sample_l1`); at every even base that is not a power of 2, and every base with a small prime-power component,
   no such set exists under the bridge's own parameter relations (Propositions N6.2, N6.2′: the Gram entry of a forced pair is
@@ -442,8 +442,9 @@ recorded as what they are: our routes, and why they failed.
   The low-to-high transfer's two uniform lemmas (`low_pair_bound`, `low_grid_mixing`) are false at b = 2ℓ in the whole range the
   step needs (one explicit wave, Z12.10), so the proof's route through them is closed; the step they serve is replaced on paper
   by a weighted bound (Z12.11), and the per-step statement stays open. The dead end that remains is the sparse bridge, and
-  generalising in place. `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`, `Z12/N7-CONSUMERS.md`, `Z12/N7-REFEREE.md`,
-  `Z12/N8-LOW-TRANSFER.md`, `Z12/N8-REFEREE.md`.
+  generalising in place. What remains closed is the sparse bridge as designed; everything else on the path has a replacement on
+  paper or needs none (Z12.12). `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`, `Z12/N7-CONSUMERS.md`, `Z12/N7-REFEREE.md`,
+  `Z12/N8-LOW-TRANSFER.md`, `Z12/N8-REFEREE.md`, `Z12/N10-ASSEMBLY.md`, `Z12/N10-REFEREE.md`.
 
 ## 4. Conjecture 10: routes left behind on the way to the proof
 

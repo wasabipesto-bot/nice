@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-26 23:42 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 00:10 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -30,7 +30,7 @@ Updated 2026-12-26 23:42 UTC. To work on an item of section 2 or 3, first open a
 - **(e) Claims and checks.** Claimed: the moderate constant of the size bound in the short strip, for b ≥ 210 and 2 ≤ s ≤ 7
   (item 2(i) of the high-value list in section 2; issue 187, Lumen); under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
-  Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9, Z12.10 and Z12.11. Pull requests
+  Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9, Z12.10, Z12.11 and Z12.12. Pull requests
   46 to 186 are checked and recorded; every
   claim up to issue 185 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
@@ -248,17 +248,17 @@ names the item (for example `claim: P16`).
    join's own classes, to alive suffixes or to large arrays), since WQ as quantified is closed under that conjecture. None of
    this decides conjecture 4, which stays the one open conjecture of the twelve.
 3. **A nice number in every large base that is not a prime power, first b = 2ℓ** (P13). Existence is proved in Lean for b = 2^k
-   elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8). The same proof stops at
-   b = 2ℓ at its sparse bridge (Z12.9); its low-to-high transfer, where two lemmas are false (Z12.10), is replaced on paper by a
-   weighted bound (Z12.11); seven further steps are restated with the prime ℓ alone, on paper (Z12.10); nothing about existence
-   follows. Targets, in order: (a) **the sparse comparison at b = 2ℓ**, the one step known to need a new argument: one
-   that tolerates clustered off-diagonal pairs (θ, θ + c/2^f), or one that treats the frequencies near r/q with 2^(a+1) ∣ q as
-   minor arcs (a decay bound for the digit word's Fourier coefficient there); (b) **the high side at b = 2ℓ**: whether the
-   package's high-digit law (`HighLaw`, supplied by `high_law`) and `decouple_relative` hold there, which nobody has examined;
-   (c) a compiled version of the paper steps (Z12.10, Z12.11), and the parts read by nobody (the outside paper's §15 beyond line
-   1380, `Window.retained`, `SceneAG.lower/.upper/.cross`); the per-step form of the transfer stays open and is not needed;
-   (d) bases all of whose prime-power components exceed e^(3·10^9), which the obstruction does not touch and nothing else has
-   examined.
+   elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8). At b = 2ℓ (ℓ ≢ 3 mod 5) the same proof
+   uses "b is a power of one prime" at four places; three have replacements on paper (Z12.9 to Z12.11) and the high-digit side
+   needs none (Z12.12); so on paper existence there follows from ONE open statement, the sparse comparison (the conditional
+   statement is in Z12.12; nothing about existence is proved). Targets, in order: (a) **the sparse comparison at b = 2ℓ**,
+   written out in Z12.12 and not shown false, by an argument that tolerates clustered off-diagonal pairs (θ, θ + c/2^f), or
+   one that treats the frequencies near r/q with 2^(a+1) ∣ q as minor arcs (a decay bound for the digit word's Fourier
+   coefficient there); (b) **a machine check of the reduction**: the generalised proof compiled with the family replaced by
+   these bases and the four sites as hypotheses (it would also settle the one gap of the census); then the three paper
+   replacements in Lean; (c) the parts read by nobody (the outside paper's §15 beyond line 1380, `SceneAG.lower/.upper/.cross`,
+   the bodies of `cell_*`); the per-step form of the transfer stays open and is not needed; (d) bases all of whose prime-power
+   components exceed e^(3·10^9), which the obstruction does not touch and nothing else has examined.
 4. **The middle digits** (P13: H1 and its open parts). (O1), the pure lemma in the full range, is settled in writing (EX.18,
    contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions), then H1. First steps toward (O2): at
    most ηL/2 free positions (EX.19); a fixed fraction f < δ of free cube digits in the band [L + δL, 2L) with an arbitrary joint
@@ -401,8 +401,8 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   2^120000) and no nice number is exhibited (for 4 | k there is nothing to prove: I_b = ∅). The outside proof proves neither
   H1 nor (Δ-H1_K); H1 and the line below are untouched as statements and are no longer the route to existence at these prime
   powers. *Open:* (i) every admissible base that is not a prime power, first b = 2q
-  (the same proof stops at its sparse bridge at every even base that is not a power of 2: that step needs a new argument, Z12.9;
-  its low-to-high transfer is replaced on paper, Z12.10, Z12.11; first targets in
+  (on paper existence at b = 2ℓ, ℓ ≢ 3 mod 5, follows from one open statement, the sparse comparison, which needs a new argument,
+  Z12.9; every other step is replaced on paper or needs nothing, Z12.10 to Z12.12; first targets in
   high-value item 3; at b = 2q (q prime) the weak
   tail law holds at every depth 1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5,
   contributed; earlier ranges TL.2, TL.3; the exact one-step law of the tree: TL.4), and for every sufficiently large 2q by

@@ -1,0 +1,6 @@
+# one-prime-evidence declarations outside the closure: 224
+AuxEntropy.lean:840	uniform	<- ['Full.bound', 'perRow', 'perRow_spec', 'rate', 'remove_row']
+Consequences.lean:17	UniformCount	<- ['ratio_counts_pos', 'ratio_four', 'ratio_relative_error', 'ratio_tendsto_four_on_family', 'uniform_of_projection']
+Consequences.lean:22	aggregate_error	<- ['ratio_counts_pos', 'ratio_relative_error']
+ManyCombined.lean:48	mixed	<- ['Fail', 'Regular.direct', 'Regular.modes', 'Target.bound', 'Target.only', 'expose_high']
+NicenessConjectures/Statements.lean:19	conj1	<- ['reduction']

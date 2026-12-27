@@ -1,0 +1,86 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entry Z12.12 at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 57,
+  "old": "(supplied in the package by `high_law`, the high side:\n  not examined at b = 2ℓ by anybody) and on `decouple_relative` with its family hypothesis (not examined).",
+  "new": "(supplied in the package by `high_law`, the high side:\n  not examined at b = 2ℓ by anybody) and on `decouple_relative` with its family hypothesis (not examined) [2026-12-27: examined in Z12.12: both compiled and base-general].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 62,
+  "old": "(vi) Read by nobody: `high_law` and\n  `decouple_relative` at b = 2ℓ;",
+  "new": "(vi) Read by nobody: `high_law` and\n  `decouple_relative` at b = 2ℓ [2026-12-27: examined in Z12.12: both compiled and base-general];",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 122,
+  "old": "  With Z12.9: two obstructions at b = 2ℓ known so far, the sparse bridge and the low transfer.",
+  "new": "  With Z12.9: two obstructions at b = 2ℓ known so far, the sparse bridge and the low transfer [2026-12-27: after Z12.11 and Z12.12 the\n  sparse comparison is the one open statement on the path].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 164,
+  "old": "proofs use is that of a prime power\" is replaced by this account, with first targets:",
+  "new": "proofs use is that of a prime power\" is replaced by this account [2026-12-27: on paper all other steps are served or need nothing, Z12.12],\n  with first targets:",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 33,
+  "old": "is recorded as Z12.9, Z12.10 and Z12.11.",
+  "new": "is recorded as Z12.9, Z12.10, Z12.11 and Z12.12.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 251,
+  "old": "item 3 body",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 404,
+  "old": "(the same proof stops at its sparse bridge at every even base that is not a power of 2: that step needs a new argument, Z12.9;\n  its low-to-high transfer is replaced on paper, Z12.10, Z12.11;",
+  "new": "(on paper existence at b = 2ℓ, ℓ ≢ 3 mod 5, follows from one open statement, the sparse comparison, which needs a new argument,\n  Z12.9; every other step is replaced on paper or needs nothing, Z12.10 to Z12.12;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 444,
+  "old": "The dead end that remains is the sparse bridge, and\n  generalising in place. `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`, `Z12/N7-CONSUMERS.md`, `Z12/N7-REFEREE.md`,\n  `Z12/N8-LOW-TRANSFER.md`, `Z12/N8-REFEREE.md`.\n",
+  "new": "The dead end that remains is the sparse bridge, and\n  generalising in place. What remains closed is the sparse bridge as designed; everything else on the path has a replacement on\n  paper or needs none (Z12.12). `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`, `Z12/N7-CONSUMERS.md`, `Z12/N7-REFEREE.md`,\n  `Z12/N8-LOW-TRANSFER.md`, `Z12/N8-REFEREE.md`, `Z12/N10-ASSEMBLY.md`, `Z12/N10-REFEREE.md`.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 435,
+  "old": "(Z12.9, Z12.10, Z12.11).**",
+  "new": "(Z12.9 to Z12.12).**",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "why the same proof stops there: Z12.9, Z12.10; one of the two steps replaced on paper: Z12.11)",
+  "new": "why the same proof stops there: Z12.9, Z12.10; on paper existence at b = 2ℓ is reduced to one open statement: Z12.11, Z12.12)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 156,
+  "old": "one step replaced on paper: `Z12/N8-LOW-TRANSFER.md`)",
+  "new": "one step replaced on paper: `Z12/N8-LOW-TRANSFER.md`; reduced on paper to one open statement: `Z12/N10-ASSEMBLY.md`)",
+  "times": 1
+ }
+]

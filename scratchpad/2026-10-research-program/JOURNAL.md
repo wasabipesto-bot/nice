@@ -4,6 +4,10 @@ Newest first. One entry per working day: what was done, what was decided, what i
 in flight, and anything the next director needs to know. Keep each entry short; the
 numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 
+## 2026-12-27: recorder round 149
+
+- **Recorder, 2026-12-27 00:10 UTC (round 149):** Z12.12 recorded (N10: the assembly at b = 2ℓ; existence reduced on paper to the sparse comparison); pointers in Z12.11 (two), Z12.10, Z12.9; OPEN, DEAD-ENDS, README, RESULTS current; not pushed.
+
 ## 2026-12-26: recorder round 136
 
 - **Director, 2026-12-26 05:54 UTC (daily cycle 47):** reconcile clean (Vast $0.00; #286 unchanged; outside watch: nothing new in the repositories, one comment, no hit). Queue: claims 165 (P16) and 167 (P17) and pull request 166 (`contrib/lumen/column-fibres/`: the size bound at e = 1 at every base for s ≥ 8, constant 32000·F and 1000·F above 2⁶⁰·b^(19/3)) merged 05:44 UTC, under check by referees A and B and a third reading (C: no gap found); `Fibres.lean` compiles (five auxiliary lemmas). A new line QD opened (`W3/BRIEF-C4QD.md`: an assessment and design for (Q_S), kill criterion in the brief). Report `REPORTS/2026-12-26.md`. Usage 49 % / 44 %.

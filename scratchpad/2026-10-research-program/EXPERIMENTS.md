@@ -5,16 +5,62 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z12.12 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the hypothesis "b is a power of one prime" enters the Lean existence proof at exactly four places; three are served on paper (Z12.9 to Z12.11), the fourth is the sparse comparison; so, on paper: IF the sparse comparison holds at these bases THEN every sufficiently large one has a nice number (ours; a census by two independent text searches and a reading of the generalised proof; refereed once, repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-26/27; referee 23:53–00:03 UTC, repairs 00:06 UTC; `Z12/N10-ASSEMBLY.md`, files `Z12/n10/`; referee `Z12/N10-REFEREE.md`, files `Z12/n10-ref/`)
+
+- **Limits first** (the referee's sections 1, 5 and 6). (i) The census is by text search and an earlier audit's compiled closure
+  table, by the author and independently by the referee; nothing is compiled with the family replaced. (ii) Gap G1: one
+  declaration (`PairedLayout.Scale.locate`) has the membership in context and runs a general tactic that could in principle take
+  it apart; the referee judges it unused; only a compile settles it. (iii) No restated consumer of Z12.9 to Z12.11 is compiled;
+  each restatement has one author and one referee. (iv) "Compiled and base-general" is read off the types of the compiled
+  generalised proof: sound for a compiled term, but the version with the family replaced does not exist. (v) The threshold is at
+  least 2^120000 and not effective. (vi) Read by nobody still: the outside paper's §15 beyond its line 1380 (not needed by the
+  Lean path, a judgement); the bodies of `SceneAG.lower/.upper/.cross`, `cell_*`, `moment`, `combine`, `head_band`, `build_band`,
+  `single_class` beyond their hypotheses; the proofs of TV and N6.3 beyond their recorded verdicts; TL.6 by these two. (vii) The
+  referee did not recount the author's 107/62/44 (different patterns); it reached the same conclusion by its own search and an
+  upward trace of 50 declarations across 14 files.
+- **The conditional statement** (the referee's "May say", with the author's §4 as repaired). Let F₂ = {b = 2ℓ : ℓ an odd prime,
+  ℓ ≢ 3 (mod 5)}. IF `BridgeInput p (density p)` holds over F₂ for every p with C₀ = 100000001 and 0 < η ≤ 1/20 (or for all small
+  η), THEN there is a B (at least 2^120000; not effective) such that every b ∈ F₂ with b ≥ B has a nice number: on paper, not
+  compiled, given Proposition N6.0 and Lemma N6.3 (Z12.9), N6.6 and N7.1 to N7.4 (Z12.10), Theorem N8 with Proposition TV
+  (Z12.11), each at its recorded level. In words, the hypothesis says: there is an N such that for every b ∈ F₂ with b ≥ N, every
+  m ∈ A_b and all masks f, g with few masked positions (`FewMasks` at density ρ), the sum over a band of the comparison term of the
+  two masks is at most e^(−101b)·|A_b|, the comparison subtracting the product of the projections onto the proof's spectrum,
+  whose denominators are coprime to b. The proof's own η is existential, so the hypothesis quantifies over every η in the range
+  (the referee's E3).
+- **The census.** Membership in the family is taken apart only by the interface lemmas; b = P^s is opened at exactly four places
+  (`clear_dyadic`, `Low.eventual_exterior`, `Core.band`, `UpperLayout.upper_estimate`); every declaration with a one-prime
+  hypothesis in the closure lies below one of them (the referee: 79 found, 50 traced upward, none escapes); no hidden one-prime
+  hypothesis in the closure (the referee's search); the fixed-prime call sites inside the closure are four (`units_separate`,
+  `affine_injective`, `first_clean`, `pp_mode_block`), all in the low chain that Z12.9 and Z12.11 replace (the referee's E1).
+- **The two pieces nobody had examined.** `high_law` and `decouple_relative` are compiled and base-general (the family only
+  through 2 ≤ b, the residues mod 4 and mod 5, sizes 2^s ≤ b); so the high-digit hypothesis of Z12.11 holds at these bases
+  without the sparse comparison and without a restated row, and it matches Theorem N8's use (same g, depth, inventories: the
+  referee).
+- **The table** (25 steps): 13 compiled and base-general, 10 restated on paper and refereed once, 1 open (the sparse bridge: needs
+  a new argument, Z12.9; not shown false), 1 group false and off the path (the two lemmas bypassed by Z12.11, and the interface
+  whose four sites are restated). Two items earlier referees left unread are closed at the level of reading (`Window.retained`'s
+  use of its scale hypotheses; how the caller of `ScaleAC.box` chooses W). The fields a Lean restatement would change, with the
+  referee's two additions (`BoxAC.powers`, `DataAH.prime`).
+- **Checks.** The referee's four verdicts: the census, the table and the conditional statement confirmed after the repair given;
+  `high_law`/`decouple_relative` confirmed. Its errors E1 (the fixed-prime sites named wrongly; the right four listed above), E2
+  (two fields missing from the list) and E3 (the quantifier of the hypothesis), all repaired, none changing the conclusion; the
+  gap G1. The path meets the sparse bridge only through `BridgeInput`. Thresholds: b ≥ 2^120000, the bridge's N, and the B of
+  the proof's own ∃.
+- **What is not done** (the referee's section 5, as a description only): a machine check that would turn the census into a theorem:
+  the family replaced by F₂ with the three interface facts re-proved, the four sites turned into explicit hypotheses of the final
+  theorem, the tree compiled with no other change. Turning the three paper restatements into Lean would be a separate, larger step.
+- **Slips.** None reported by either.
+
 ## Z12.11 At b = 2ℓ (ℓ an odd prime, b ≥ 2^8192) the existence proof's low-to-high transfer, two of whose lemmas are false there (Z12.10), is replaced on paper by a weighted bound that is all the proof takes from it: |mixed ν g g − mixed ν g 1152| ≤ 10^(−10)·|A_b| against 0.035·|A_b| needed, under the package's own hypothesis on the high digits; the method of the contributed tail law TL.6, re-derived for tokens (ours; written; refereed once with every lemma re-derived and four exact identity tests; repaired; given Proposition TV and Lemma N6.3; NOT in Lean, nothing compiled; NOTHING about the existence of nice numbers at b = 2ℓ follows) (2026-12-26; repairs 22:59 UTC; `Z12/N8-LOW-TRANSFER.md`, files `Z12/n8/`; referee `Z12/N8-REFEREE.md`, files `Z12/n8-ref/`)
 
 - **Limits first** (the referee's section F). (i) On paper only: the replacement of `high_first` is not written in Lean, nothing
   compiled. (ii) At b = 2ℓ `exterior` still depends on `HighLaw g 1152 t` (supplied in the package by `high_law`, the high side:
-  not examined at b = 2ℓ by anybody) and on `decouple_relative` with its family hypothesis (not examined). (iii) `block_step`
+  not examined at b = 2ℓ by anybody) and on `decouple_relative` with its family hypothesis (not examined) [2026-12-27: examined in Z12.12: both compiled and base-general]. (iii) `block_step`
   itself (per ν, per step, b^(−3)) stays open at b = 2ℓ; it is not needed on the path of the existence theorem. (iv) The sparse
   bridge (Z12.9) is untouched. (v) Cited, not re-proved: Proposition TV (recorded, read twice: `W3/TL-2Q-PE-REFEREE.md` §3,
   `W3/TL-2Q-TV-READER.md`), whose hypotheses the referee checked in this use; Lemma N6.3 of Z12.9 (refereed once), used here at
   every depth from 974 to 1152 where the Lean proof uses the start estimate only at 1152. (vi) Read by nobody: `high_law` and
-  `decouple_relative` at b = 2ℓ; the proofs of TV and N6.3 beyond their recorded verdicts; the bodies of the LowFourier chain.
+  `decouple_relative` at b = 2ℓ [2026-12-27: examined in Z12.12: both compiled and base-general]; the proofs of TV and N6.3 beyond their recorded verdicts; the bodies of the LowFourier chain.
   The referee did not read TL.6 (it re-derived the permutation bound independently). One author (who had been the referee of
   Z12.10), one referee who took no part before. The threshold 2^8192 is the package's; the proof uses it in three places and
   holds from about 2^8000 (the author's remark; the referee checked the part about N only).
@@ -73,7 +119,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   R17 (Lemmas N7.3, N7.4; the constant C ≤ 7 derived by the referee from `Selection.pool`; `small_rate` holds with a wide
   margin); R16, R22 (N6.6 of Z12.9, with its restriction on ℓ).
 - **Counts.** Of the eight rows examined: seven survive at the level stated, one (R14) is open with two of its lemmas false.
-  With Z12.9: two obstructions at b = 2ℓ known so far, the sparse bridge and the low transfer.
+  With Z12.9: two obstructions at b = 2ℓ known so far, the sparse bridge and the low transfer [2026-12-27: after Z12.11 and Z12.12 the
+  sparse comparison is the one open statement on the path].
 - **Checks.** The referee's six verdicts: R14 and Proposition N7.0 confirmed after the repair given (the lemmas false, the step
   open), the other claims confirmed at the level "replaced step proved on paper plus consumer read"; its two programs
   (`Z12/n7-ref/energy.py`, `n70.py` and their outputs); the author's `Z12/n7/parity.py` (decay at tiny sizes, nothing at the
@@ -114,7 +161,8 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   name. The record may NOT say that the obstruction runs through `phase_escape`/`block_witness`, nor that `BridgeInput` is false
   at b = 2ℓ.
 - **What changes in our record.** The open list's sentence "no proof and no recorded route, since the block structure both
-  proofs use is that of a prime power" is replaced by this account, with first targets: the sparse comparison at b = 2ℓ by an
+  proofs use is that of a prime power" is replaced by this account [2026-12-27: on paper all other steps are served or need nothing, Z12.12],
+  with first targets: the sparse comparison at b = 2ℓ by an
   argument that tolerates clustered off-diagonal pairs or treats the frequencies near r/q with 2^(a+1) ∣ q as minor arcs; the
   low-to-high transfer for the modes that keep only the 2-adic saving (row R14); the middle and upper estimates with scales
   that are powers of ℓ alone or of b with size slack (rows R15b to R22). No status of any of the twelve conjectures changes.
