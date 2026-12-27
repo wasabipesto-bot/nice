@@ -5,7 +5,76 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
-## Z12.18 Conjecture 1 beyond prime powers, on paper: a constant lower bound on every whole prime-power component would suffice (contributed by Lumen; pull request 202, issue 201; a written argument read by two referees here, no error, no counterexample; five Lean files compiled here unmodified, carrying local arithmetic and the logical consequences, the analytic steps and the assembly hypotheses there or absent; conditional; NOT a theorem of the record and not an existence theorem; nothing effective; nothing at b = 2ℓ) (2026-12-27; `contrib/lumen/linear-guard/`; checks `contrib-checks/pr202/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27d.md`; Lean compile `contrib-checks/compile-2026-12-27d/`)
+## Z12.20 Conjecture 1 beyond prime powers, in Lean: every large admissible base all of whose whole prime-power components are at least a constant K has a nice number, and every positive multiple of a fixed M does (ours, on contributed Lean; a theorem in Lean, audited once by an agent of this program that took no part in the work, accepted with reservations; proofs read by nobody; K, B and M not explicit; not covered: every base with a whole component below K, b = 2ℓ included; the sources are not published) (2026-12-27; audit 19:09–20:48 UTC; `Z12/AUDIT-FAM.md`, evidence `Z12/audit-fam/`)
+
+- **Limits first** (the audit's reservations and ours). A theorem in Lean, audited once; the proofs were read by nobody (checked
+  by machine only). K, B and M are not numbers: `cutoff` argues by contradiction and no witness can be read off
+  (M = 20·(N+1)·(K!)^K in terms of them); the paper estimate K ≥ e^(8·10⁹) of Z12.18 is NOT compiled and not claimed.
+  Existence only. Not covered: every base with a whole component below K (b = 2ℓ, every b with v₂(b) = 1 unless K ≤ 2, a
+  small prime to a small power), b ≡ 3 (mod 4), b ≡ 1 (mod 5), b < B; every multiple of M is ≡ 0 mod 20. The sources are
+  not published, so nobody outside can rebuild it today.
+- **Statements, as Lean prints them** (audit, "Increment", item 3): `every_large_base_const : ∃ K B, ∀ (b : ℕ), B ≤ b →
+  b % 4 ≠ 3 → b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, K ≤ t ^ b.factorization t) → ∃ n, Nice b n`; `many_nice_const` (the same, the
+  count); `nice_multiples : ∃ M, 0 < M ∧ ∀ (b : ℕ), 0 < b → M ∣ b → ∃ n, Nice b n`; `every_large_base_comp40`,
+  `many_nice_comp40` (hypothesis `b ≤ (t ^ b.factorization t) ^ 40`, ∃ B only: the range of Z12.17; they contain the
+  tenth-root forms of Z12.19).
+- **In words.** There are constants K and B such that every base b ≥ B with b ≢ 3 (mod 4), b ≢ 1 (mod 5), all of whose whole
+  prime-power components are at least K, has a nice number (and at least 11/25 of the main term's count); there is an M > 0
+  every positive multiple of which has a nice number. That the bases with a nice number have positive lower density (at least
+  1/M) follows in words and is not a compiled statement.
+- **How.** The contributed argument of Z12.18 as two wirings into the build of Z12.19: the clearing at components of constant
+  size (the contributed `Clearing`, `Family`: `cutoff`, `progression`), and the transfer by the contributed weighted sum
+  (`weighted`) fed by the proof's own per-step bound at a rate that depends on the depth (every component at least 2^1024
+  there; the contributed one-step estimate, Proposition TV of the notes, is not used). The hypothesis `assembly` of `cutoff` and
+  `progression` ("every growing admissible family is eventually good") is discharged by the proved `eventually_nice_grow`,
+  `eventually_many_grow`, as the audit shows in the proof terms.
+- **Level.** Commit `984c6ba`: nine new leaf modules, no existing file changed (the five contributed files of
+  `contrib/lumen/linear-guard/` byte for byte as published), compiled on the audit's own fresh build of Z12.19 with 0
+  failures; axioms propext, Classical.choice, Quot.sound; no `set_option` in the nine; the five plain types closed over
+  unchanged statement-file definitions and `mainTerm` only; second kernel (nanoda): "Checked 60904 declarations with no
+  errors". Verdict: ACCEPTED WITH RESERVATIONS.
+- **Earlier entries.** Z12.17 (q ≤ p³⁹) and Z12.18 (components above a constant; conditional, on paper) are now theorems in
+  Lean in the forms above; the conditions of Z12.18 (the census, the uncompiled wirings, `BridgeInput`, the cut window read
+  from a cross-reading) are all discharged by the build; its two open points stay open: nothing effective, and every base with
+  a component below K.
+
+## Z12.19 Conjecture 1 beyond prime powers, in Lean: every large admissible base all of whose whole prime-power components are at least b^(1/10) has a nice number (ours, on contributed Lean; a theorem in Lean, audited once by an agent of this program that took no part in the work, accepted with reservations; proofs read by nobody; the threshold not a number; not covered: every base with a whole component below b^(1/10), b = 2ℓ included; the sources are not published) (2026-12-27; audit 19:09–20:48 UTC; `Z12/AUDIT-FAM.md`, evidence `Z12/audit-fam/`)
+
+- **Limits first** (the audit's five reservations, shortened, and ours). B is not a number (≥ 2^120000); existence only. Not
+  covered: every base with a whole component below b^(1/10) (b = 2ℓ for every prime ℓ > 512, every b ≡ 2 mod 4 above 1024, a
+  small prime to a small power such as 2·3^7), b ≡ 3 (mod 4), b ≡ 1 (mod 5), b < B. 15 `set_option` lines were added since the
+  second audit's commit, all of them limits (3 in contributed files; of the other 12, 11 repeat the option of the declaration
+  they copy, one opens a new section with the file's standing option). One helper changed form (definitionally equal). Ours:
+  the proofs were read by nobody (checked by machine only); one audit; the sources are not published, so nobody outside can
+  rebuild it today.
+- **What was built** (audit, sections B and F). The generalised existence proof of Z12.7 and Z12.8 was given its family of
+  bases as a parameter (`BaseFamily`), and the four places where it used "b is a power of one prime" became the fields of a
+  structure `Sites Φ` (`bridge`, `exterior`, `band`, `upper`). Two general theorems are proved from `Sites Φ` alone
+  (`every_large_base_of_sites`, `many_nice_of_sites`); the audit's census by full dependency closure finds no declaration in
+  their closures that assumes a prime power (55,449 and 55,443 constants, 0 flagged): the machine check of the census of Z12.15,
+  closing its one known gap G1. Two fields hold for EVERY family, with no condition on the base: the band (through the
+  contributed `band_separate` of Z12.17) and the upper estimate (through the contributed joint retention rule of Z12.16; two
+  definitions inside proofs, `Retained` and `Plenty`, were changed for it, neither reachable from a target's type); the clearing
+  and the exterior (low start and transfer) hold under the conditions on the whole components. The seven contributed Lean files
+  of Z12.16 and Z12.17 are in the build byte for byte as published.
+- **Statements, as Lean prints them** (audit, section B): `every_large_base_comp : ∃ B, ∀ (b : ℕ), B ≤ b → b % 4 ≠ 3 →
+  b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 10) → ∃ n, Nice b n`; `many_nice_comp`, the same hypotheses,
+  conclusion `11 * mainTerm b ≤ 25 * ↑(niceList b).length`; `every_large_base_two_primes` (primes p < q ≤ p⁹, B ≤ p·q, the two
+  residue conditions) and its count form; the families `FWide`, `F3`, `F16` with their `Sites`.
+- **In words** (the audit's): every base b ≥ B with b ≢ 3 mod 4, b ≢ 1 mod 5 in which every whole prime-power component t^v ∥ b
+  is at least b^(1/10) has a nice number, and at least 11/25 of the main term's count. It contains every admissible prime power
+  (Z12.7, Z12.8), b = p·q with q ≤ p⁹, and bases with two to ten prime factors balanced to within a tenth power, even bases
+  with a large 2-component included.
+- **Level.** Lean 4.36.0 with Mathlib `fc4f59e5`; axioms propext, Classical.choice, Quot.sound; audited once: commit `924fbbb`,
+  a fresh build of 513 modules on Mathlib alone, 0 failures, no `sorry`; the plain forms' types closed over unchanged
+  statement-file definitions and `mainTerm` only; the prime-power statements of the second audit print word for word; second
+  kernel (nanoda): "Checked 60951 declarations with no errors". Verdict: ACCEPTED WITH RESERVATIONS.
+- **Earlier entries.** Z12.15 (the candidate on paper for b = p·q, q < p⁹) and Z12.16 (two to nine components above
+  b^(1/10)) are now theorems in Lean, by this entry. Not every paper lemma was formalised as written: Lemma N12.5 was replaced
+  by the contributed `band_separate`, and the band and upper places turned out to need no condition on the base at all. The
+  census of Z12.15 and its gap G1: settled by machine.
+
+## Z12.18 Conjecture 1 beyond prime powers, on paper: a constant lower bound on every whole prime-power component would suffice [2026-12-27: now a theorem in Lean in the forms of Z12.20; its conditions discharged by the build] (contributed by Lumen; pull request 202, issue 201; a written argument read by two referees here, no error, no counterexample; five Lean files compiled here unmodified, carrying local arithmetic and the logical consequences, the analytic steps and the assembly hypotheses there or absent; conditional; NOT a theorem of the record and not an existence theorem; nothing effective; nothing at b = 2ℓ) (2026-12-27; `contrib/lumen/linear-guard/`; checks `contrib-checks/pr202/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27d.md`; Lean compile `contrib-checks/compile-2026-12-27d/`)
 
 - **Limits first.** A written argument by the contributor, read by two independent referees (A line by line with every
   inequality recomputed in exact arithmetic; B rebuilt from the cited sources with programs of its own, mutants fail): no
@@ -55,7 +124,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Effect on the open list** (conditional, on paper): 3(d1) answered; 3(d2) answered for components at least K, open below K;
   3(d3) untouched.
 
-## Z12.17 The separation step for two scales of one base: `band_separate` (in Lean, local) replaces the single comparison of Lemma N12.5 and extends the candidate of Z12.15, on paper, for b = p·q from q < p⁹ to q ≤ p³⁹ (contributed by Lumen; pull request 200, issue 199; the lemma compiled here unmodified, both referees: sound; the extension conditional on a rewiring that is not compiled, on the census and on its known gap; NOT a theorem of the record; no existence theorem) [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18] (2026-12-27; `contrib/lumen/band-ratio/`; checks `contrib-checks/pr200/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
+## Z12.17 The separation step for two scales of one base: `band_separate` (in Lean, local) replaces the single comparison of Lemma N12.5 and extends the candidate of Z12.15, on paper, for b = p·q from q < p⁹ to q ≤ p³⁹ [2026-12-27: now a theorem in Lean in the forms of Z12.20] (contributed by Lumen; pull request 200, issue 199; the lemma compiled here unmodified, both referees: sound; the extension conditional on a rewiring that is not compiled, on the census and on its known gap; NOT a theorem of the record; no existence theorem) [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18] (2026-12-27; `contrib/lumen/band-ratio/`; checks `contrib-checks/pr200/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
 
 - **Limits first.** The lemma is local and in Lean (referee A: proved with gaps filled; referee B: proved as stated). §1 (which
   scales reach `separateAG`) is a reading of declarations by two routes, not compiled. The application is an extension of
@@ -94,7 +163,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips of the check.** None reported by either referee; the harness declined the compile agent's write of its report, which
   the coordinator recorded from the returned text.
 
-## Z12.16 Bases with two to nine large prime-power components, even bases included: a joint retention rule (in Lean, local) and a low start and transfer from one whole component (written) extend the candidate of Z12.15, on paper, to b ≥ 2^120000, b mod 4 ≠ 3, b mod 5 ≠ 1, every whole prime-power component above b^(1/10) (contributed by Lumen; pull request 198, issue 197; the Lean lemmas compiled here unmodified; the written parts checked twice; the extension conditional on a wiring that is not compiled, on the census by type and on its known gap; NOT a theorem of the record; no existence theorem) [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18] (2026-12-27; `contrib/lumen/joint-retention/`; checks `contrib-checks/pr198/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
+## Z12.16 Bases with two to nine large prime-power components, even bases included: a joint retention rule (in Lean, local) and a low start and transfer from one whole component (written) extend the candidate of Z12.15, on paper, to b ≥ 2^120000, b mod 4 ≠ 3, b mod 5 ≠ 1, every whole prime-power component above b^(1/10) [2026-12-27: now a theorem in Lean, Z12.19] (contributed by Lumen; pull request 198, issue 197; the Lean lemmas compiled here unmodified; the written parts checked twice; the extension conditional on a wiring that is not compiled, on the census by type and on its known gap; NOT a theorem of the record; no existence theorem) [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18] (2026-12-27; `contrib/lumen/joint-retention/`; checks `contrib-checks/pr198/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
 
 - **Limits first.** The retention rule, the discard counts, the pool term and the rate inequality are local results in Lean.
   The low start from one whole component and the transfer are written, checked twice (referee A: proved with gaps filled;
@@ -137,7 +206,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   bug and was rerun; the harness declined the compile agent's write of its report, which the coordinator recorded from the
   returned text.
 
-## Z12.15 Bases b = p·q with both primes large (p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5): each of the four places where the Lean existence proof for prime-power bases uses that b is a power of one prime is replaced on paper by statements proved for these b; candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number [2026-12-27: second readings, each referee on the other's half: every lemma and substitution confirmed, no new error; `Z12/N12-CROSS-A.md`, `Z12/N12-CROSS-B.md`] [2026-12-27: extended on paper to two to nine prime-power components above b^(1/10), even bases included, Z12.16, and for b = p·q to q ≤ p³⁹, Z12.17; both conditional, not compiled] [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18] (ours; written; two referees, each on its half (N12.4 and N12.5 by both); the rest of the proof read as text, not recompiled; NOT a theorem of the record) (2026-12-27; author 03:00–03:09 UTC, referees 03:11–03:16 UTC, repairs 03:23 UTC; `Z12/N12-LARGE-COMPONENTS.md`, files `Z12/n12/`; referees `Z12/N12-REFEREE-A.md`, files `Z12/n12-refA/`, and `Z12/N12-REFEREE-B.md`, files `Z12/n12-refB/`)
+## Z12.15 Bases b = p·q with both primes large (p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5): each of the four places where the Lean existence proof for prime-power bases uses that b is a power of one prime is replaced on paper by statements proved for these b; candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number [2026-12-27: second readings, each referee on the other's half: every lemma and substitution confirmed, no new error; `Z12/N12-CROSS-A.md`, `Z12/N12-CROSS-B.md`] [2026-12-27: extended on paper to two to nine prime-power components above b^(1/10), even bases included, Z12.16, and for b = p·q to q ≤ p³⁹, Z12.17; both conditional, not compiled] [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18] [2026-12-27: now a theorem in Lean, with its census and the gap G1 settled by machine, Z12.19] (ours; written; two referees, each on its half (N12.4 and N12.5 by both); the rest of the proof read as text, not recompiled; NOT a theorem of the record) (2026-12-27; author 03:00–03:09 UTC, referees 03:11–03:16 UTC, repairs 03:23 UTC; `Z12/N12-LARGE-COMPONENTS.md`, files `Z12/n12/`; referees `Z12/N12-REFEREE-A.md`, files `Z12/n12-refA/`, and `Z12/N12-REFEREE-B.md`, files `Z12/n12-refB/`)
 
 - **Limits first.** Nothing compiled; no Lean written. "The rest of the proof is general in the base" is a census by text (the
   statements of the generalised proof of Z12.7 and Z12.8 as read; two readings), with one known gap, G1

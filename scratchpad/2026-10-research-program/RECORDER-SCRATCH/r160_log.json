@@ -1,0 +1,121 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 0,
+  "old": "",
+  "new": "pointers Z12.15-Z12.18",
+  "times": 4
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entries Z12.20, Z12.19 above Z12.18",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 342,
+  "old": "                    \"contrib-checks/pr206/\",\n",
+  "new": "                    \"contrib-checks/pr206/\",\n                    # held back for the coordinator: they name the briefs, legs and patch files of the build\n                    \"Z12/AUDIT-FAM.md\", \"Z12/audit-fam/setup.txt\",\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "In work here: a machine check of the candidate for bases with large\n  prime-power components (Z12.15 to Z12.18; high-value items 3(b) and 3(d)). ",
+  "new": "In work here: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "at bases all of whose prime-power components are large a candidate on paper, not compiled, Z12.15 to Z12.18.",
+  "new": "at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 267,
+  "old": "lead paragraph",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 305,
+  "old": "Existence is proved in Lean for b = 2^k\n   elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8).",
+  "new": "Existence is proved in Lean for b = 2^k\n   elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8) and every large admissible base all of\n   whose whole prime-power components are at least a constant (Z12.19, Z12.20).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 319,
+  "old": "3(b)",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 323,
+  "old": "3(d)",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 483,
+  "old": "at bases all of whose prime-power components\n  are large (b = p·q with q ≤ p³⁹, or two to nine components above b^(1/10)) every place is replaced on paper, a candidate not\n  compiled, Z12.15 to Z12.17, and on paper also when every whole component is above a constant, Z12.18;",
+  "new": "at large admissible bases all of whose whole\n  prime-power components are at least a constant, existence is a theorem in Lean, audited once, Z12.19, Z12.20 (a whole\n  component below the constant, b = 2ℓ first, stays open);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 51,
+  "old": "| 1 | a near miss is completed at no less than a quarter of the fair rate | proved in Lean elsewhere (large b = 2ᵏ, 4 ∤ k); accepted by the conjectures' author; audited here (Z12.2) |",
+  "new": "| 1 | a near miss is completed at no less than a quarter of the fair rate | proved in Lean elsewhere (large b = 2ᵏ, 4 ∤ k); accepted by the conjectures' author; audited here (Z12.2); existence carried to every large admissible base with all whole components above a constant (Z12.19, Z12.20; audited) |",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "candidate sentences",
+  "new": "Z12.19, Z12.20",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "a nice number in every sufficiently large prime-power base with b mod 4 ≠ 3 and b mod 5 ≠ 1; existence only, the threshold is not a number (at least 2^120000), and every base that is not a prime power is not covered (why the same proof stops there:",
+  "new": "a nice number in every sufficiently large prime-power base with b mod 4 ≠ 3 and b mod 5 ≠ 1; existence only, the threshold is not a number (at least 2^120000) (why the same proof stops at b = 2ℓ:",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 17,
+  "old": "| 5 | A nice number in every sufficiently large prime-power base with b mod 4 ≠ 3, b mod 5 ≠ 1 |",
+  "new": "| 5 | A nice number in every sufficiently large base with b mod 4 ≠ 3, b mod 5 ≠ 1 whose whole prime-power components are all at least a constant (prime powers included) |",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 142,
+  "old": "### 5. A nice number in every large admissible prime-power base",
+  "new": "### 5. A nice number in every large admissible base with large prime-power components",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 147,
+  "old": "",
+  "new": "Beyond prime powers bullet",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 164,
+  "old": "Not claimed",
+  "new": "rewritten",
+  "times": 1
+ }
+]

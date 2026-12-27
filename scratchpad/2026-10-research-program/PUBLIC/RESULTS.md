@@ -1,4 +1,4 @@
-# Results in brief (state of 2026-12-27 16:26 UTC)
+# Results in brief (state of 2026-12-27 20:53 UTC)
 
 A *nice number* in base b is an n whose square and cube together use each base-b digit exactly once (69 in base 10).
 Part 1: the results here that address a problem posed in public by someone else. Part 2: one more, chosen by us.
@@ -14,7 +14,7 @@ and its few definitions; as far as we know, only AI agents have. The main theore
 | 2 | Dan Stoyell's "niceness conjectures" 5, 6 (both forms), 7, 10; and 8, 9 | his published conjectures, in his own Lean statements | **Lean**; 8, 9: exact counts |
 | 3 | Stoyell's conjecture 12 (two-run nice numbers: only 69), with the classification behind it | his published conjecture | written proof and computations, AI referees; **not a Lean proof** |
 | 4 | Digits of n² and n³ together in a large base: number of distinct digits, histograms | no posed problem | **Lean** (law of large numbers); written, AI referees (the rest) |
-| 5 | A nice number in every sufficiently large prime-power base with b mod 4 ≠ 3, b mod 5 ≠ 1 | the outside proof of conjecture 1 (bases 2^k), generalised | **Lean** (audited; the modified sources are not published) |
+| 5 | A nice number in every sufficiently large base with b mod 4 ≠ 3, b mod 5 ≠ 1 whose whole prime-power components are all at least a constant (prime powers included) | the outside proof of conjecture 1 (bases 2^k), generalised | **Lean** (audited; the modified sources are not published) |
 
 ## Part 1: results that address a published problem
 
@@ -139,11 +139,20 @@ number of distinct values among the base-b digits of n² and n³.
 - **Start.** [`PUSH24/E/edge/AUDIT.md`](PUSH24/E/edge/AUDIT.md), §4, "The statements, in plain mathematics" (64
   lines). Ten minutes: compare §4.2 with the Lean statement `LLN` ([file](PUSH24/E/edge/Edge/LLN.lean), line 298).
 
-### 5. A nice number in every large admissible prime-power base
+### 5. A nice number in every large admissible base with large prime-power components
 
 - **Statement.** There is a threshold B such that every base b ≥ B that is a prime power P^a (any prime P, a ≥ 1) with
   b ≢ 3 (mod 4) and b ≢ 1 (mod 5) has a nice number, and indeed at least 11/25 of the main term M(b) = |A_b|·(b − 1)·b!/b^b
   many of them.
+- **Beyond prime powers.** There are constants K and B such that every base b ≥ B with b ≢ 3 (mod 4), b ≢ 1 (mod 5) all of
+  whose whole prime-power components are at least K has a nice number (and at least 11/25 of M(b)); the same with b^(1/10)
+  in place of K; every positive multiple of a fixed M has one. Lean: `Niceness.Fam.every_large_base_comp`,
+  `every_large_base_const`, `nice_multiples` and their count forms; audited once by an AI agent that took no part in the work
+  (a fresh build of 513 modules on Mathlib alone, no `sorry`, the three standard axioms, the type closures, a census of the
+  dependency closures, nanoda "Checked 60951 declarations with no errors" and, for the increment, 60904): accepted with
+  reservations. Proofs read by nobody; K, B and M are not numbers; not covered: every base with a whole component below K,
+  b = 2ℓ and every b with v₂(b) = 1 included. Built on contributed Lean by Lumen (`contrib/lumen/band-ratio/`,
+  `joint-retention/`, `linear-guard/`). [`Z12/AUDIT-FAM.md`](Z12/AUDIT-FAM.md).
 - **Problem.** The outside Lean proof of Stoyell's conjecture 1 (perfperfperf, 2026-12-23) shows existence for b = 2^k (k ≥ 3,
   4 ∤ k). This is that proof generalised in place to every admissible prime power, by AI agents of this program on the lemmas
   of our note N2 (`Z12/N2-ODD-PRIME-POWERS.md`).
@@ -152,6 +161,9 @@ number of distinct values among the base-b digits of n² and n³.
   the port: a fresh build on Mathlib alone (498 modules, no `sorry`), the three standard axioms, the statements' type closures,
   and the independent checker nanoda ("Checked 60093 declarations with no errors" in the second audit). Checked by machine
   only. The modified sources are not published; they are identified by commit and patch hash in the audits.
-- **Not claimed.** A threshold one can compute with (the proof's is at least 2^120000) or any nice number exhibited; any base
-  that is not a prime power (why the same proof stops there: `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N7-CONSUMERS.md`; one step replaced on paper: `Z12/N8-LOW-TRANSFER.md`; reduced on paper to one open statement: `Z12/N10-ASSEMBLY.md`, with the hypothesis corrected in `Z12/N9-SPARSE-COMPARISON.md`; the one route found to it blocked by a worst-case digit statement: `Z12/N11-ODD-FAMILY.md`; for b = p·q with both primes large (q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5) a candidate on paper, each lemma read by two referees, read as text, not compiled, not a result: `Z12/N12-LARGE-COMPONENTS.md`; extended on paper to q ≤ p³⁹ and to two to nine prime-power components above b^(1/10), even bases included, both contributed, conditional, not compiled: `contrib/lumen/band-ratio/NOTES.md`, `contrib/lumen/joint-retention/NOTES.md`; and, on paper, to every admissible base above a threshold all of whose whole prime-power components are at least a constant K ≥ e^(8·10⁹), contributed, conditional, not compiled, K and the threshold not effective: `contrib/lumen/linear-guard/NOTES.md`); anything at b ≡ 3 (mod 4) or b ≡ 1 (mod 5); any reading of the added proof lines by a person.
+- **Not claimed.** A threshold one can compute with (the proof's is at least 2^120000; K, B, M not numbers) or any nice number
+  exhibited; any base with a whole prime-power component below K, b = 2ℓ first (why the same proof stops there:
+  `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N7-CONSUMERS.md`; reduced on paper to one open statement: `Z12/N10-ASSEMBLY.md`, with the
+  hypothesis corrected in `Z12/N9-SPARSE-COMPARISON.md`; the one route found to it blocked: `Z12/N11-ODD-FAMILY.md`); anything at
+  b ≡ 3 (mod 4) or b ≡ 1 (mod 5); any reading of the added proof lines by a person.
 - **Start.** [`Z12/AUDIT-N5B.md`](Z12/AUDIT-N5B.md), "The theorem in one sentence" and "Reservations" (32 lines).

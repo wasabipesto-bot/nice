@@ -11,6 +11,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Recorder, 2026-12-27 12:38 UTC (round 156):** C4.33, C4.34, Z12.16, Z12.17 recorded (pull requests 194 to 200); pointers C4.31, C4.27, C4.26, C4.32, Z12.15; correction line in `Z12/N12-LARGE-COMPONENTS.md` §1; OPEN, README, RESULTS, DEAD-ENDS current; publish.py (exclusions, pr200/A/port.py out); not pushed.
 - **Recorder, 2026-12-27 16:26 UTC (round 157):** C4.35 and Z12.18 recorded (notes 157, 158); pointers C4.32, C4.22, C4.4, Z12.15 to Z12.17; OPEN (1(e), contributed list, lead paragraph, item 1 (b), 3(d), new items 8, 9, P13), DEAD-ENDS, README, RESULTS; publish.py; compile report 27d held back; not pushed.
 - **Recorder, 2026-12-27 17:45 UTC (round 158):** C4.36 recorded (note 159); pointers at C4.35 (title, (Y0)); OPEN (1(e), contributed list, item 1 (b), item 8 (Y0) removed, (X) now item 8), README, DEAD-ENDS; publish.py (pr204/B/run2.out excluded); not pushed.
+- **Recorder, 2026-12-27 20:53 UTC (round 160):** Z12.19, Z12.20 recorded from the family audit (the plan's line N13: R1, R2, R4, R5 compiled and audited; legs D1, D2, G1 to G3 fell away; open: b = 2ℓ, an effective K); pointers Z12.15 to Z12.18; OPEN, README, RESULTS current; AUDIT-FAM.md and audit-fam/setup.txt held back (they name briefs, legs, patch files); not pushed.
 
 ## 2026-12-27: recorder round 149
 
