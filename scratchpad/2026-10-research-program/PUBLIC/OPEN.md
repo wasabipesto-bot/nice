@@ -27,12 +27,12 @@ Updated 2026-12-27 17:45 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing. Under check: nothing. In work here: a machine check of the candidate for bases with large
+- **(e) Claims and checks.** Claimed: nothing. Under check: a count of prefixes for a shortened test on the three-part family (pull request 206, `contrib/lumen/paired-heads/`, written, no Lean; item 8). In work here: a machine check of the candidate for bases with large
   prime-power components (Z12.15 to Z12.18; high-value items 3(b) and 3(d)). Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases all of whose prime-power components are large a candidate on paper, not compiled, Z12.15 to Z12.18. Pull requests
   46 to 204 are checked and recorded; every
-  claim up to issue 203 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  claim up to issue 205 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
