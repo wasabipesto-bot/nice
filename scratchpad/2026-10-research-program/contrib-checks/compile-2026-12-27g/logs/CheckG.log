@@ -1,0 +1,60 @@
+start 2026-12-27T21:11:06Z module CheckG (warningAsError)
+free: total 15 avail 14
+9ff726ae956e21c2098c68a6711c3556ea2cb196869c79eda96d1a8dbe6b39df  mine/CheckG.lean
+def Lumen.Full.leftWord : ℕ → ℕ → ℕ → List ℕ :=
+fun b x s => List.take s (b.digits ((x * b ^ s) ^ 2)).reverse ++ List.take s (b.digits ((x * b ^ s) ^ 3)).reverse
+def Lumen.Full.low : ℕ → ℕ → ℕ → List ℕ :=
+fun b y s => Niceness.lowDigits b (y ^ 2) s ++ Niceness.lowDigits b (y ^ 3) s
+common_sub : ∀ (b u v s : ℕ), (Niceness.commonTop b u v s).Sublist (List.take s (b.digits u).reverse)
+@dig_eq : ∀ {b a c k i : ℕ}, a ≡ c [MOD b ^ k] → i < k → Niceness.dig b a i = Niceness.dig b c i
+@forced_sub : ∀ {b x y s : ℕ},
+  Niceness.rootLen b / 2 = s → (Niceness.forcedDigits b x y).Sublist (low b y s ++ leftWord b x s)
+@family_cube : ∀ {P Q b s x y : ℕ},
+  b = P * Q → P ^ (2 * s) ∣ x → Q ^ s ∣ y → (x * b ^ s + y) ^ 3 ≡ y ^ 3 [MOD b ^ (2 * s + s)]
+@same_window : ∀ {P Q b s x y : ℕ},
+  b = P * Q →
+    Niceness.rootLen b = 2 * s → P ^ (2 * s) ∣ x → Q ^ s ∣ y → Niceness.joinWindow b x y = Niceness.joinWindow b 0 y
+@join_of_left : ∀ {P Q b s x y : ℕ},
+  b = P * Q →
+    Niceness.rootLen b = 2 * s →
+      P ^ (2 * s) ∣ x →
+        Q ^ s ∣ y →
+          x * b ^ s + y ∈ Niceness.A b →
+            (low b y s ++ leftWord b x s).Nodup →
+              (∀ d ∈ low b y s ++ leftWord b x s, d ∉ Niceness.joinWindow b 0 y) → Niceness.JoinPasses b x y
+def Lumen.Full.cutoff : ℝ → ℝ :=
+fun a => 3 / 10 * (1 + 1 / a) + 1 / 100
+def Lumen.Full.freq : ℝ → ℝ :=
+fun a => 1 + a - 2 * a * cutoff a
+margins : ∀ (a : ℝ),
+  2 / 3 ≤ a →
+    a ≤ 1 →
+      1 / 2 < a * cutoff a ∧
+        1 / 2 < cutoff a ∧
+          cutoff a < 1 ∧ freq a = 2 / 5 + 19 / 50 * a ∧ 13 / 20 < freq a ∧ freq a / a = 1 + 1 / a - 2 * cutoff a
+growth : ∀ (a w : ℝ),
+  2 / 3 ≤ a → a ≤ 1 → cutoff a ≤ w → 13 / 2000 < w * freq a - (3 / 10 * freq a + 3 / 10 * (freq a / a))
+initial_margin : 19 / 50 * ((199 / 200) ^ 2 - (1 / 2) ^ 2 + (199 / 200) ^ 3 - (1 / 2) ^ 3) - 2 * (3 / 10) > 8 / 1000
+@incidence : ∀ {ι : Type u_1} (s : Finset ι) (w v : ι → ℕ) (D U L M : ℕ),
+  0 < U →
+    0 < L →
+      0 < M →
+        s.card ≤ D →
+          ∑ i ∈ s, w i ≤ U →
+            (∀ i ∈ s, v i ≤ M) → M * L ≤ ∑ i ∈ s, w i * v i → ∃ i ∈ s, L ≤ 2 * D * w i ∧ M * L ≤ 2 * U * v i
+'Lumen.Full.leftWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.low' depends on axioms: [propext]
+'Lumen.Full.common_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.dig_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.forced_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.family_cube' depends on axioms: [propext]
+'Lumen.Full.same_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.join_of_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.initial_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Full.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.5 s, peak RSS 1.76 GiB (1845492 KiB), exit 0
+rc 0 end 2026-12-27T21:11:07Z
