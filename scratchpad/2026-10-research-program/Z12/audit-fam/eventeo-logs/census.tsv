@@ -1,0 +1,82 @@
+Niceness.Fam.every_large_base_comp[stop pp]	Niceness.Audit.Corollaries.every_large_base_primePow	Corollaries	thm	[Niceness.primePowFamily]
+Niceness.Fam.every_large_base_comp[stop pp]	Niceness.C3.regular_cost	LowArithmetic	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp[stop pp]	Niceness.Fam.mem_primePow_of_two	Fam.Families	thm	[Niceness.primePowFamily]
+Niceness.Fam.many_nice_comp[stop pp]	Niceness.Audit.Corollaries.many_nice_primePow	Corollaries	thm	[Niceness.primePowFamily]
+Niceness.Fam.many_nice_comp[stop pp]	Niceness.C3.regular_cost	LowArithmetic	thm	[] pow-eq
+Niceness.Fam.many_nice_comp[stop pp]	Niceness.Fam.mem_primePow_of_two	Fam.Families	thm	[Niceness.primePowFamily]
+Niceness.Fam.every_large_base_two_primes[stop pp]	Niceness.Audit.Corollaries.every_large_base_primePow	Corollaries	thm	[Niceness.primePowFamily]
+Niceness.Fam.every_large_base_two_primes[stop pp]	Niceness.C3.regular_cost	LowArithmetic	thm	[] pow-eq
+Niceness.Fam.every_large_base_two_primes[stop pp]	Niceness.Fam.mem_primePow_of_two	Fam.Families	thm	[Niceness.primePowFamily]
+Niceness.Fam.many_nice_two_primes[stop pp]	Niceness.Audit.Corollaries.many_nice_primePow	Corollaries	thm	[Niceness.primePowFamily]
+Niceness.Fam.many_nice_two_primes[stop pp]	Niceness.C3.regular_cost	LowArithmetic	thm	[] pow-eq
+Niceness.Fam.many_nice_two_primes[stop pp]	Niceness.Fam.mem_primePow_of_two	Fam.Families	thm	[Niceness.primePowFamily]
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.estimate._proof_1_3	MiddleEstimate	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.BaseAG.dy_pow	AuxDense	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Corollaries.every_large_base_primePow	Corollaries	thm	[Niceness.primePowFamily]
+Niceness.Fam.every_large_base_comp	Niceness.primePowBase._proof_2	Joint	thm	[Niceness.primePowFamily]
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.baseAI	AuxSelection	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Low.transferRate_pp	LowMix	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.direct	MiddleDirect	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.canonical	MiddleEstimate	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Corollaries.primePow_sites	Corollaries	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.estimate._proof_1_1	MiddleEstimate	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.pair_averageAG	AuxSlopes	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.selected._proof_1_3	MiddleSelected	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Joint.family_primePow	Joint	thm	[Niceness.primePowFamily] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.SparseWork.clear_dyadic	ClearDyadic	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.selected._proof_1_2	MiddleSelected	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.band	MiddleBand	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.integratedAH	AuxDense	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.estimate._proof_1_2	MiddleEstimate	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.BoxAC.powers	AuxDistribution	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.possible_blockAH	AuxDense	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Low.low_failures	LowStart	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.BoxAC.mk	AuxDistribution	ctor	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.canonical._proof_1_2	MiddleEstimate	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.SparseWork.clearedCuts_pp	SparseAll	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.BaseAG.mk	AuxSlopes	ctor	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.no_smallAC	AuxDistribution	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.section15AG	AuxSlopes	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.SparseWork.bridge_input	SparseAll	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.exceptionalAG	AuxSlopes	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.denseAH	AuxDense	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.primePowBase._proof_1	Joint	thm	[Niceness.primePowFamily]
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.selected._proof_1_4	MiddleSelected	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.total_boundAG	AuxSlopes	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.ScaleAC.box_pp	AuxDistribution	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.selected	MiddleSelected	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.ScaleAC.box	AuxDistribution	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.baseAI._proof_1_2	AuxSelection	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.canonical._proof_1_1	MiddleEstimate	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.drop_shift	AuxVertical	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.totalAG	AuxSlopes	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.C3.regular_cost	LowArithmetic	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.DataAH.mk	AuxDense	ctor	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.baseAI._proof_1_4	AuxSelection	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.arc_boundAG	AuxSlopes	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.denseAH._proof_1_1	AuxDense	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.UpperLayout.upper_estimate	UpperComplete	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.direct._proof_1_1	MiddleDirect	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.SparseWork.bridge_at	SparseAll	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_comp	Niceness.C3.dyadic_three	LowArithmetic	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.smallAG	AuxSlopes	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.baseAI._proof_1_1	AuxSelection	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.pair_gridAG	AuxSlopes	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Low.lowScale_pp	LowStart	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.separation_averageAG	AuxSlopes	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.primePowBase._proof_3	Joint	thm	[Niceness.primePowFamily]
+Niceness.Fam.every_large_base_comp	Niceness.SparseWork.cleared_pp	ClearDyadic	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.bandSite_primePowBase	MiddleBand	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Low.inventory_start	LowInit	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Low.eventual_exterior	LowComplete	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.ratiosAH	AuxDense	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.selected._proof_1_1	MiddleSelected	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Fam.mem_primePow_of_two	Fam.Families	thm	[Niceness.primePowFamily]
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Core.estimate	MiddleEstimate	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.BaseAG.dy	AuxSlopes	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	AuxNiceness.C3.Cost.Mid.baseAI._proof_1_3	AuxSelection	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Low.exterior_bound	LowComplete	thm	[] pow-eq
+Niceness.Fam.every_large_base_comp	Niceness.Audit.Low.exteriorSite_primePowBase	LowComplete	thm	[Niceness.primePowBase]
+Niceness.Fam.every_large_base_FWide	Niceness.C3.regular_cost	LowArithmetic	thm	[] pow-eq
+Niceness.Fam.every_large_base_F3	Niceness.C3.regular_cost	LowArithmetic	thm	[] pow-eq
+Niceness.Fam.every_large_base_F16	Niceness.C3.regular_cost	LowArithmetic	thm	[] pow-eq

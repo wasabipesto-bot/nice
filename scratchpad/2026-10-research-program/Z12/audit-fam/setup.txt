@@ -10,3 +10,8 @@ LEAN_PATH = the second audit's leanpath.txt (nine Mathlib package directories, t
 h-diff.raw (4b7358e sources of the second audit -> 924fbbb) sha256 79ba2d379ee04ba7331f0b2e4b58def6acdc774180cab4c52edfa5a1c08663df bytes 373497
 g-diff.raw (outside audited sources -> 924fbbb) sha256 21b59cc875f515dc30bb509d69047a9528414f3022e73470178bab362fc1e04f bytes 648049
 build: driver build-fam.sh pid 1972 (launcher 1971) start 2026-12-27T19:10:33Z due 2026-12-27T20:25:33Z
+stage 2/3 (2026-12-27): head of the builders' tree now 984c6ba360c22b2838a71e676ae6dde73b4928b8 tree ecea8c00d4639acf009d154a65ac859a8f5d505e (= main), clean, no remote; 924fbbb -> 6722f2f (R5-1) -> 984c6ba (R5-2)
+archive984.tar sha256 5d33f20dc81a9fe7b2108a5c8b455ded1bf00532588156718a4ad56de8712f4b; src984: 522 files; src984-sha256.txt sha256 d7ff6d1bba3e2e29034a439d921ed7c5de37023774a5a1440609bc77e4698caa; the 513 shared files identical to src
+inc-diff.raw (924fbbb -> 984c6ba) sha256 ac183305f6d1a7dfb008865d8fbb4eff5976891264ac81812863140d7cf40903: 9 added files, 958 added lines, 0 removed
+h984-diff.raw (4b7358e -> 984c6ba) sha256 3f5af901da5a51de958c12a34c346bb5604baebd5490086672522f718129ccc0; normalised = fam-after-legR5-2.patch normalised (cc11e09defe409c32f1f1fca9d2da61c7f5006a674c5170c5bbd4bf393aad0bc)
+increment build: build-inc.sh started 2026-12-27T20:35:17Z due 2026-12-27T20:47:17Z; second kernel (stage 2) run-cmp-fam.sh pid 21003 start 20:34:39Z due 20:40:39Z

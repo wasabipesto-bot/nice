@@ -57,6 +57,8 @@ example : ∃ B, ∀ (b : ℕ), B ≤ b → b % 4 ≠ 3 → b % 5 ≠ 1 →
 #print axioms Niceness.Audit.Corollaries.every_large_base_of_sites
 #print axioms Niceness.Audit.Corollaries.many_nice_of_sites
 #print axioms Niceness.Audit.Corollaries.primePow_sites
+#check @Niceness.C3.regular_cost
+#check @Niceness.Fam.mem_primePow_of_two
 
 namespace FamAudit
 
@@ -236,7 +238,7 @@ example (k : ℕ) (hk : 1 ≤ k) : 3 ^ (2 * k) * 5 ^ k ∈ FWide := by
   rw [e1]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [← mul_pow, Nat.pow_mod]; norm_num
-  · rw [← mul_pow, Nat.mod_eq_zero_of_dvd (dvd_pow (by norm_num : (5:ℕ) ∣ 45) (by omega))]; norm_num
+  · rw [← mul_pow, Nat.mod_eq_zero_of_dvd (dvd_pow (by norm_num : (5:ℕ) ∣ 9 * 5) (by omega))]; norm_num
   · rw [← mul_pow]; exact le_trans (by norm_num) (Nat.le_self_pow (by omega) 45)
   · rw [← mul_pow, ← pow_mul, mul_comm k 10, pow_mul]; exact Nat.pow_le_pow_left (by norm_num) k
   · rw [← mul_pow, ← pow_mul, mul_comm k 10, pow_mul]; exact Nat.pow_le_pow_left (by norm_num) k
@@ -246,7 +248,7 @@ example (k : ℕ) (hk : 1 ≤ k) : 3 ^ (2 * k) * 5 ^ k ∈ F16 := by
   rw [e1]
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [← mul_pow, Nat.pow_mod]; norm_num
-  · rw [← mul_pow, Nat.mod_eq_zero_of_dvd (dvd_pow (by norm_num : (5:ℕ) ∣ 45) (by omega))]; norm_num
+  · rw [← mul_pow, Nat.mod_eq_zero_of_dvd (dvd_pow (by norm_num : (5:ℕ) ∣ 9 * 5) (by omega))]; norm_num
   · rw [← mul_pow, ← pow_mul, mul_comm k 10, pow_mul]; exact Nat.pow_lt_pow_left (by norm_num) (by omega)
   · rw [← mul_pow, ← pow_mul, mul_comm k 10, pow_mul]; exact Nat.pow_lt_pow_left (by norm_num) (by omega)
 

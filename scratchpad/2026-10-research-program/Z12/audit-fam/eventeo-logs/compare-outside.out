@@ -1,0 +1,203 @@
+Niceness.Fam.every_large_base_comp: 3 project constants in the type closure; unchanged 3; new or changed 0
+Niceness.Fam.many_nice_comp: 17 project constants in the type closure; unchanged 17; new or changed 0
+Niceness.Fam.every_large_base_two_primes: 3 project constants in the type closure; unchanged 3; new or changed 0
+Niceness.Fam.many_nice_two_primes: 17 project constants in the type closure; unchanged 17; new or changed 0
+Niceness.Fam.sites_FWide: 112 project constants in the type closure; unchanged 93; new or changed 19
+    NEW Niceness.Audit.Core.BandSite MiddleBand def
+    NEW Niceness.Audit.Core.BandSite._proof_1 MiddleBand thm
+    NEW Niceness.Audit.Core.BandSite._proof_2 MiddleBand thm
+    NEW Niceness.Audit.Corollaries.Sites Corollaries induct
+    NEW Niceness.Audit.Corollaries.Sites.mk Corollaries ctor
+    CHANGED Niceness.Audit.Joint.fractions Joint def
+    NEW Niceness.Audit.Low.ExteriorSite LowComplete def
+    NEW Niceness.Audit.Low.ExteriorSite._proof_1 LowComplete thm
+    NEW Niceness.Audit.Low.ExteriorSite._proof_2 LowComplete thm
+    CHANGED Niceness.Audit.Many.Top ManyWindows def
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    NEW Niceness.Fam.FWide Fam.Families def
+    NEW Niceness.Fam.FWide._proof_1 Fam.Families thm
+    NEW Niceness.Fam.FWide._proof_2 Fam.Families thm
+    NEW Niceness.Fam.FWide._proof_3 Fam.Families thm
+    CHANGED Niceness.SparseWork.BridgeInput BridgeInput def
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Fam.every_large_base_FWide: 11 project constants in the type closure; unchanged 3; new or changed 8
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    NEW Niceness.Fam.FWide Fam.Families def
+    NEW Niceness.Fam.FWide._proof_1 Fam.Families thm
+    NEW Niceness.Fam.FWide._proof_2 Fam.Families thm
+    NEW Niceness.Fam.FWide._proof_3 Fam.Families thm
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Fam.many_nice_FWide: 25 project constants in the type closure; unchanged 17; new or changed 8
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    NEW Niceness.Fam.FWide Fam.Families def
+    NEW Niceness.Fam.FWide._proof_1 Fam.Families thm
+    NEW Niceness.Fam.FWide._proof_2 Fam.Families thm
+    NEW Niceness.Fam.FWide._proof_3 Fam.Families thm
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Fam.sites_F3: 112 project constants in the type closure; unchanged 93; new or changed 19
+    NEW Niceness.Audit.Core.BandSite MiddleBand def
+    NEW Niceness.Audit.Core.BandSite._proof_1 MiddleBand thm
+    NEW Niceness.Audit.Core.BandSite._proof_2 MiddleBand thm
+    NEW Niceness.Audit.Corollaries.Sites Corollaries induct
+    NEW Niceness.Audit.Corollaries.Sites.mk Corollaries ctor
+    CHANGED Niceness.Audit.Joint.fractions Joint def
+    NEW Niceness.Audit.Low.ExteriorSite LowComplete def
+    NEW Niceness.Audit.Low.ExteriorSite._proof_1 LowComplete thm
+    NEW Niceness.Audit.Low.ExteriorSite._proof_2 LowComplete thm
+    CHANGED Niceness.Audit.Many.Top ManyWindows def
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    NEW Niceness.Fam.F3 Fam.Families def
+    NEW Niceness.Fam.F3._proof_4 Fam.Families thm
+    NEW Niceness.Fam.F3._proof_5 Fam.Families thm
+    NEW Niceness.Fam.F3._proof_6 Fam.Families thm
+    CHANGED Niceness.SparseWork.BridgeInput BridgeInput def
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Fam.every_large_base_F3: 11 project constants in the type closure; unchanged 3; new or changed 8
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    NEW Niceness.Fam.F3 Fam.Families def
+    NEW Niceness.Fam.F3._proof_4 Fam.Families thm
+    NEW Niceness.Fam.F3._proof_5 Fam.Families thm
+    NEW Niceness.Fam.F3._proof_6 Fam.Families thm
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Fam.many_nice_F3: 25 project constants in the type closure; unchanged 17; new or changed 8
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    NEW Niceness.Fam.F3 Fam.Families def
+    NEW Niceness.Fam.F3._proof_4 Fam.Families thm
+    NEW Niceness.Fam.F3._proof_5 Fam.Families thm
+    NEW Niceness.Fam.F3._proof_6 Fam.Families thm
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Fam.sites_F16: 112 project constants in the type closure; unchanged 93; new or changed 19
+    NEW Niceness.Audit.Core.BandSite MiddleBand def
+    NEW Niceness.Audit.Core.BandSite._proof_1 MiddleBand thm
+    NEW Niceness.Audit.Core.BandSite._proof_2 MiddleBand thm
+    NEW Niceness.Audit.Corollaries.Sites Corollaries induct
+    NEW Niceness.Audit.Corollaries.Sites.mk Corollaries ctor
+    CHANGED Niceness.Audit.Joint.fractions Joint def
+    NEW Niceness.Audit.Low.ExteriorSite LowComplete def
+    NEW Niceness.Audit.Low.ExteriorSite._proof_1 LowComplete thm
+    NEW Niceness.Audit.Low.ExteriorSite._proof_2 LowComplete thm
+    CHANGED Niceness.Audit.Many.Top ManyWindows def
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    NEW Niceness.Fam.F16 Fam.Families def
+    NEW Niceness.Fam.F16._proof_2 Fam.Families thm
+    NEW Niceness.Fam.F16._proof_3 Fam.Families thm
+    NEW Niceness.Fam.F16._proof_4 Fam.Families thm
+    CHANGED Niceness.SparseWork.BridgeInput BridgeInput def
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Fam.every_large_base_F16: 11 project constants in the type closure; unchanged 3; new or changed 8
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    NEW Niceness.Fam.F16 Fam.Families def
+    NEW Niceness.Fam.F16._proof_2 Fam.Families thm
+    NEW Niceness.Fam.F16._proof_3 Fam.Families thm
+    NEW Niceness.Fam.F16._proof_4 Fam.Families thm
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Fam.many_nice_F16: 25 project constants in the type closure; unchanged 17; new or changed 8
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    NEW Niceness.Fam.F16 Fam.Families def
+    NEW Niceness.Fam.F16._proof_2 Fam.Families thm
+    NEW Niceness.Fam.F16._proof_3 Fam.Families thm
+    NEW Niceness.Fam.F16._proof_4 Fam.Families thm
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Fam.sites_of_comp: 108 project constants in the type closure; unchanged 93; new or changed 15
+    NEW Niceness.Audit.Core.BandSite MiddleBand def
+    NEW Niceness.Audit.Core.BandSite._proof_1 MiddleBand thm
+    NEW Niceness.Audit.Core.BandSite._proof_2 MiddleBand thm
+    NEW Niceness.Audit.Corollaries.Sites Corollaries induct
+    NEW Niceness.Audit.Corollaries.Sites.mk Corollaries ctor
+    CHANGED Niceness.Audit.Joint.fractions Joint def
+    NEW Niceness.Audit.Low.ExteriorSite LowComplete def
+    NEW Niceness.Audit.Low.ExteriorSite._proof_1 LowComplete thm
+    NEW Niceness.Audit.Low.ExteriorSite._proof_2 LowComplete thm
+    CHANGED Niceness.Audit.Many.Top ManyWindows def
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    CHANGED Niceness.SparseWork.BridgeInput BridgeInput def
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Audit.Corollaries.every_large_base_of_sites: 110 project constants in the type closure; unchanged 95; new or changed 15
+    NEW Niceness.Audit.Core.BandSite MiddleBand def
+    NEW Niceness.Audit.Core.BandSite._proof_1 MiddleBand thm
+    NEW Niceness.Audit.Core.BandSite._proof_2 MiddleBand thm
+    NEW Niceness.Audit.Corollaries.Sites Corollaries induct
+    NEW Niceness.Audit.Corollaries.Sites.mk Corollaries ctor
+    CHANGED Niceness.Audit.Joint.fractions Joint def
+    NEW Niceness.Audit.Low.ExteriorSite LowComplete def
+    NEW Niceness.Audit.Low.ExteriorSite._proof_1 LowComplete thm
+    NEW Niceness.Audit.Low.ExteriorSite._proof_2 LowComplete thm
+    CHANGED Niceness.Audit.Many.Top ManyWindows def
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    CHANGED Niceness.SparseWork.BridgeInput BridgeInput def
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Audit.Corollaries.many_nice_of_sites: 116 project constants in the type closure; unchanged 101; new or changed 15
+    NEW Niceness.Audit.Core.BandSite MiddleBand def
+    NEW Niceness.Audit.Core.BandSite._proof_1 MiddleBand thm
+    NEW Niceness.Audit.Core.BandSite._proof_2 MiddleBand thm
+    NEW Niceness.Audit.Corollaries.Sites Corollaries induct
+    NEW Niceness.Audit.Corollaries.Sites.mk Corollaries ctor
+    CHANGED Niceness.Audit.Joint.fractions Joint def
+    NEW Niceness.Audit.Low.ExteriorSite LowComplete def
+    NEW Niceness.Audit.Low.ExteriorSite._proof_1 LowComplete thm
+    NEW Niceness.Audit.Low.ExteriorSite._proof_2 LowComplete thm
+    CHANGED Niceness.Audit.Many.Top ManyWindows def
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    CHANGED Niceness.SparseWork.BridgeInput BridgeInput def
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+Niceness.Audit.Corollaries.primePow_sites: 113 project constants in the type closure; unchanged 93; new or changed 20
+    NEW Niceness.Audit.Core.BandSite MiddleBand def
+    NEW Niceness.Audit.Core.BandSite._proof_1 MiddleBand thm
+    NEW Niceness.Audit.Core.BandSite._proof_2 MiddleBand thm
+    NEW Niceness.Audit.Corollaries.Sites Corollaries induct
+    NEW Niceness.Audit.Corollaries.Sites.mk Corollaries ctor
+    CHANGED Niceness.Audit.Joint.fractions Joint def
+    NEW Niceness.Audit.Low.ExteriorSite LowComplete def
+    NEW Niceness.Audit.Low.ExteriorSite._proof_1 LowComplete thm
+    NEW Niceness.Audit.Low.ExteriorSite._proof_2 LowComplete thm
+    CHANGED Niceness.Audit.Many.Top ManyWindows def
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    CHANGED Niceness.SparseWork.BridgeInput BridgeInput def
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+    NEW Niceness.primePowBase Joint def
+    NEW Niceness.primePowBase._proof_1 Joint thm
+    NEW Niceness.primePowBase._proof_2 Joint thm
+    NEW Niceness.primePowBase._proof_3 Joint thm
+    NEW Niceness.primePowFamily Joint def
+Niceness.Audit.Corollaries.every_large_base_primePow: 4 project constants in the type closure; unchanged 3; new or changed 1
+    NEW Niceness.primePowFamily Joint def
+Niceness.Audit.Corollaries.many_nice_primePow: 18 project constants in the type closure; unchanged 17; new or changed 1
+    NEW Niceness.primePowFamily Joint def
+Niceness.Audit.Corollaries.every_large_base_pp: 4 project constants in the type closure; unchanged 3; new or changed 1
+    NEW Niceness.ppFamily Joint def
+Niceness.Audit.Corollaries.many_nice_pp: 18 project constants in the type closure; unchanged 17; new or changed 1
+    NEW Niceness.ppFamily Joint def
+Niceness.Audit.Corollaries.every_large_base: 4 project constants in the type closure; unchanged 4; new or changed 0
+Niceness.Audit.Corollaries.many_nice: 18 project constants in the type closure; unchanged 18; new or changed 0
+Niceness.Audit.Corollaries.eventual_bounds: 64 project constants in the type closure; unchanged 63; new or changed 1
+    CHANGED Niceness.Audit.Joint.fractions Joint def
+Niceness.Audit.Joint.finite_bounds: 72 project constants in the type closure; unchanged 71; new or changed 1
+    CHANGED Niceness.Audit.Joint.fractions Joint def
+Niceness.conjecture_one: 19 project constants in the type closure; unchanged 19; new or changed 0
+project constants: audited 17396 fresh 18180

@@ -1,0 +1,11 @@
+start 2026-12-27T20:35:17Z pid 21205 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) modules 9 LEAN_PATH=~/research/leanc/digitsum-crude/.lake/packages/Cli/.lake/build/lib/lean:~/research/leanc/digitsum-crude/.lake/packages/batteries/.lake/build/lib/lean:~/research/leanc/digitsum-crude/.lake/packages/Qq/.lake/build/lib/lean:~/research/leanc/digitsum-crude/.lake/packages/aesop/.lake/build/lib/lean:~/research/leanc/digitsum-crude/.lake/packages/proofwidgets/.lake/build/lib/lean:~/research/leanc/digitsum-crude/.lake/packages/importGraph/.lake/build/lib/lean:~/research/leanc/digitsum-crude/.lake/packages/LeanSearchClient/.lake/build/lib/lean:~/research/leanc/digitsum-crude/.lake/packages/plausible/.lake/build/lib/lean:~/research/leanc/digitsum-crude/.lake/packages/mathlib/.lake/build/lib/lean:~/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean:~/research/nice1-fam-audit/build
+2026-12-27T20:35:30Z Components exit 0 seconds 13 warnings 0 sha256 0cbfad0c5fa0e54e [wall 1.9 s, peak RSS 1.83 GiB (1920060 KiB), exit 0]
+2026-12-27T20:35:32Z Guard exit 0 seconds 2 warnings 0 sha256 63134a56555c42e0 [wall 2.1 s, peak RSS 2.09 GiB (2195992 KiB), exit 0]
+2026-12-27T20:35:34Z Clearing exit 0 seconds 2 warnings 0 sha256 429c9250d4c0bc60 [wall 2.0 s, peak RSS 2.10 GiB (2201224 KiB), exit 0]
+2026-12-27T20:35:37Z Transfer exit 0 seconds 3 warnings 0 sha256 5abb39d279e1ef88 [wall 2.2 s, peak RSS 2.10 GiB (2200832 KiB), exit 0]
+2026-12-27T20:35:39Z Family exit 0 seconds 2 warnings 0 sha256 ea7d6cb7501f4709 [wall 1.9 s, peak RSS 2.10 GiB (2201620 KiB), exit 0]
+2026-12-27T20:35:45Z Fam.ConstTransfer exit 0 seconds 6 warnings 1 sha256 0995f131f874c413 [wall 6.4 s, peak RSS 6.44 GiB (6756508 KiB), exit 0]
+2026-12-27T20:35:51Z Fam.ConstExterior exit 0 seconds 6 warnings 4 sha256 848b5a8870b038e9 [wall 6.2 s, peak RSS 6.45 GiB (6764712 KiB), exit 0]
+2026-12-27T20:35:56Z Fam.ConstClear exit 0 seconds 5 warnings 0 sha256 af2c83593599bec2 [wall 4.8 s, peak RSS 6.44 GiB (6753160 KiB), exit 0]
+2026-12-27T20:36:01Z Fam.ConstFamilies exit 0 seconds 5 warnings 0 sha256 9767c29b1f03f505 [wall 5.1 s, peak RSS 6.63 GiB (6952380 KiB), exit 0]
+ALL-DONE 2026-12-27T20:36:01Z failures 0

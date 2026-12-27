@@ -1,0 +1,137 @@
+every_large_base_const : ∃ K B,
+  ∀ (b : ℕ), B ≤ b → b % 4 ≠ 3 → b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, K ≤ t ^ b.factorization t) → ∃ n, Nice b n
+many_nice_const : ∃ K B,
+  ∀ (b : ℕ),
+    B ≤ b →
+      b % 4 ≠ 3 →
+        b % 5 ≠ 1 →
+          (∀ t ∈ b.primeFactors, K ≤ t ^ b.factorization t) → 11 * Audit.mainTerm b ≤ 25 * ↑(niceList b).length
+nice_multiples : ∃ M, 0 < M ∧ ∀ (b : ℕ), 0 < b → M ∣ b → ∃ n, Nice b n
+every_large_base_comp40 : ∃ B,
+  ∀ (b : ℕ), B ≤ b → b % 4 ≠ 3 → b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 40) → ∃ n, Nice b n
+many_nice_comp40 : ∃ B,
+  ∀ (b : ℕ),
+    B ≤ b →
+      b % 4 ≠ 3 →
+        b % 5 ≠ 1 →
+          (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 40) → 11 * Audit.mainTerm b ≤ 25 * ↑(niceList b).length
+@sites_grow : ∀ {F : ℕ → Prop} {hF : ∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b},
+  Lumen.LinearGuard.grows F → Audit.Corollaries.Sites (FGrow F hF)
+@SparseWork.bridge_field_grow : ∀ {Φ : BaseFamily},
+  (∀ (K : ℕ), ∃ N, ∀ b ∈ Φ, N ≤ b → ∀ q ∈ b.primeFactors, K ≤ q ^ b.factorization q) →
+    ∀ (p : Audit.Joint.Params),
+      p.C₀ = SparseWork.rate → 0 < p.η → p.η ≤ 1 / 20 → SparseWork.BridgeInput Φ p (SparseWork.density p)
+@Audit.Low.exteriorSite_const : ∀ {Φ : BaseFamily},
+  (∃ B₀, ∀ b ∈ Φ, B₀ ≤ b → ∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q) →
+    (∃ B₁, ∀ b ∈ Φ, B₁ ≤ b → ∃ q ∈ b.primeFactors, q ≠ 2) → Audit.Low.ExteriorSite Φ
+eventually_nice_grow : ∀ (F : ℕ → Prop),
+  (∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b) →
+    Lumen.LinearGuard.grows F → ∃ N, ∀ (b : ℕ), N ≤ b → F b → ∃ n, Nice b n
+eventually_many_grow : ∀ (F : ℕ → Prop),
+  (∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b) →
+    Lumen.LinearGuard.grows F → ∃ N, ∀ (b : ℕ), N ≤ b → F b → 11 * Audit.mainTerm b ≤ 25 * ↑(niceList b).length
+@Audit.Low.high_first_const : ∀ {b g s : ℕ} {ν : Fin b → ℕ},
+  Audit.Completion.D ν ≤ 4 →
+    Audit.Low.size ν = b →
+      (∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q) →
+        120000 ≤ s →
+          2 ^ s ≤ b →
+            1152 ≤ g →
+              8 * g ≤ b →
+                ∀ {a : ℝ},
+                  Audit.Low.high ν g ≤ 2 * a → |Audit.Low.mixed ν g g - Audit.Low.mixed ν g 1152| ≤ 2 * a / 1000
+@Audit.Low.transferRateAt_const : ∀ {b s : ℕ},
+  (∀ q ∈ b.primeFactors, 2 ^ 1024 ≤ q ^ b.factorization q) →
+    120000 ≤ s → 2 ^ s ≤ b → Audit.Low.TransferRateAt b Audit.Low.lossRate
+@SparseWork.cleared_of_lumen : ∀ {p : Audit.Joint.Params} {b a : ℕ},
+  Lumen.LinearGuard.Cleared b a (Audit.Joint.height p b) → SparseWork.Cleared p b a
+Lumen.LinearGuard.cutoff : ∀ (P : ℕ → Prop),
+  (∀ (F : ℕ → Prop),
+      (∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b) →
+        Lumen.LinearGuard.grows F → ∃ N, ∀ (b : ℕ), N ≤ b → F b → P b) →
+    ∃ K N, ∀ (b : ℕ), N ≤ b → Lumen.LinearGuard.admissible b → Lumen.LinearGuard.large K b → P b
+Lumen.LinearGuard.progression : ∀ (P : ℕ → Prop),
+  (∀ (F : ℕ → Prop),
+      (∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b) →
+        Lumen.LinearGuard.grows F → ∃ N, ∀ (b : ℕ), N ≤ b → F b → P b) →
+    ∃ M, 0 < M ∧ ∀ (b : ℕ), 0 < b → M ∣ b → P b
+Lumen.LinearGuard.multiples : ∀ (K N : ℕ),
+  ∃ M, 0 < M ∧ ∀ (b : ℕ), 0 < b → M ∣ b → N ≤ b ∧ Lumen.LinearGuard.admissible b ∧ Lumen.LinearGuard.large K b
+def Niceness.Fam.FGrow : (F : ℕ → Prop) → (∀ (b : ℕ), F b → Lumen.LinearGuard.admissible b) → BaseFamily :=
+fun F hF => { carrier := {b | F b ∧ 8 ≤ b ∧ ∃ q ∈ b.primeFactors, q ≠ 2}, mod_four := ⋯, mod_five := ⋯, eight_le := ⋯ }
+def Niceness.Fam.F40 : BaseFamily :=
+{
+  carrier :=
+    {b |
+      b % 4 ≠ 3 ∧
+        b % 5 ≠ 1 ∧ 8 ≤ b ∧ (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 40) ∧ ∃ q ∈ b.primeFactors, q ≠ 2},
+  mod_four := F40._proof_1, mod_five := F40._proof_2, eight_le := F40._proof_3 }
+def Niceness.Audit.Low.TransferRateAt : ℕ → (ℕ → ℕ) → Prop :=
+fun b N =>
+  ∀ (u k r : ℕ),
+    12 ≤ u →
+      80 * u ≤ r →
+        r + 16 * u ≤ 192 * u →
+          k + 1 = 16 * u →
+            ∃ S ≤ b ^ u, C3.ActiveCount (b ^ (k + 1)) (b ^ k) S ∧ 111 * 20 ^ (4 * (r + k + 1)) * N (r + k + 1) ^ 2 ≤ S
+def Niceness.Audit.Low.lossRate : ℕ → ℕ :=
+fun d => 2 ^ (50 * (d / 6 - 1) - (4 * d + 7))
+def Lumen.LinearGuard.grows : (ℕ → Prop) → Prop :=
+fun F => ∀ (K : ℕ), ∃ N, ∀ (b : ℕ), N ≤ b → F b → Lumen.LinearGuard.large K b
+def Lumen.LinearGuard.large : ℕ → ℕ → Prop :=
+fun K b => ∀ (p : ℕ), Nat.Prime p → p ∣ b → K ≤ p ^ b.factorization p
+def Lumen.LinearGuard.admissible : ℕ → Prop :=
+fun b => b % 4 ≠ 3 ∧ b % 5 ≠ 1
+def Lumen.LinearGuard.Cleared : ℕ → ℕ → ℕ → Prop :=
+fun b a H =>
+  ∀ (q : ℕ),
+    0 < q → q ≤ H → ∀ (r : ℤ), ∃ j t z, j < t ∧ t ≤ H ∧ j.Coprime t ∧ b.Coprime t ∧ r * ↑b ^ a * ↑t = (↑j + z * ↑t) * ↑q
+def Lumen.LinearGuard.loss : ℕ → ℝ :=
+fun i => 2 ^ (4 * i + 7) / 2 ^ (50 * (i / 6 - 1))
+'Niceness.Fam.every_large_base_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.many_nice_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.nice_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.every_large_base_comp40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.many_nice_comp40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.sites_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.bridge_field_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.exteriorSite_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.eventually_nice_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.eventually_many_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.high_first_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.transferRateAt_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.cleared_of_lumen' depends on axioms: [propext, Classical.choice, Quot.sound]
+type root Niceness.Fam.every_large_base_const: closure 634 constants, 3 in project modules
+type root Niceness.Fam.many_nice_const: closure 1491 constants, 17 in project modules
+type root Niceness.Fam.nice_multiples: closure 319 constants, 3 in project modules
+type root Niceness.Fam.every_large_base_comp40: closure 634 constants, 3 in project modules
+type root Niceness.Fam.many_nice_comp40: closure 1491 constants, 17 in project modules
+type root Niceness.Fam.sites_grow: closure 2487 constants, 115 in project modules
+Niceness.Fam.every_large_base_const: type has a binder over ℕ → Prop: false
+Niceness.Fam.many_nice_const: type has a binder over ℕ → Prop: false
+Niceness.Fam.nice_multiples: type has a binder over ℕ → Prop: false
+Niceness.Fam.every_large_base_comp40: type has a binder over ℕ → Prop: false
+Niceness.Fam.many_nice_comp40: type has a binder over ℕ → Prop: false
+Niceness.Fam.sites_grow: type has a binder over ℕ → Prop: true
+Niceness.SparseWork.bridge_field_grow: type has a binder over ℕ → Prop: false
+Niceness.Audit.Low.exteriorSite_const: type has a binder over ℕ → Prop: false
+Niceness.Fam.eventually_nice_grow: type has a binder over ℕ → Prop: true
+Niceness.Fam.eventually_many_grow: type has a binder over ℕ → Prop: true
+Niceness.Audit.Low.high_first_const: type has a binder over ℕ → Prop: false
+Niceness.Audit.Low.transferRateAt_const: type has a binder over ℕ → Prop: false
+Niceness.SparseWork.cleared_of_lumen: type has a binder over ℕ → Prop: false
+Lumen.LinearGuard.cutoff: type has a binder over ℕ → Prop: true
+Lumen.LinearGuard.progression: type has a binder over ℕ → Prop: true
+census Niceness.Fam.every_large_base_const (stops 3): closure 59681, project 7887, flagged 3, cutoff/progression in closure true
+census Niceness.Fam.every_large_base_const (stops 0): closure 60015, project 8171, flagged 67, cutoff/progression in closure true
+census Niceness.Fam.many_nice_const (stops 3): closure 59675, project 7881, flagged 3, cutoff/progression in closure true
+census Niceness.Fam.many_nice_const (stops 0): closure 60009, project 8165, flagged 67, cutoff/progression in closure true
+census Niceness.Fam.nice_multiples (stops 3): closure 59684, project 7888, flagged 3, cutoff/progression in closure true
+census Niceness.Fam.nice_multiples (stops 0): closure 60018, project 8172, flagged 67, cutoff/progression in closure true
+census Niceness.Fam.every_large_base_comp40 (stops 3): closure 59636, project 7874, flagged 3, cutoff/progression in closure false
+census Niceness.Fam.every_large_base_comp40 (stops 0): closure 59959, project 8148, flagged 67, cutoff/progression in closure false
+census Niceness.Fam.many_nice_comp40 (stops 3): closure 59630, project 7868, flagged 3, cutoff/progression in closure false
+census Niceness.Fam.many_nice_comp40 (stops 0): closure 59953, project 8142, flagged 67, cutoff/progression in closure false
+census Niceness.Fam.sites_grow (stops 3): closure 36304, project 4580, flagged 1, cutoff/progression in closure false
+census Niceness.Fam.sites_grow (stops 0): closure 36304, project 4580, flagged 1, cutoff/progression in closure false
+=== wall 92.3 s, peak RSS 6.73 GiB (7060796 KiB), exit 0

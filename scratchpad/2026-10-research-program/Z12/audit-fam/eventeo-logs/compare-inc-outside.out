@@ -1,0 +1,29 @@
+Niceness.Fam.every_large_base_const: 3 project constants in the type closure; unchanged 3; new or changed 0
+Niceness.Fam.many_nice_const: 17 project constants in the type closure; unchanged 17; new or changed 0
+Niceness.Fam.nice_multiples: 3 project constants in the type closure; unchanged 3; new or changed 0
+Niceness.Fam.every_large_base_comp40: 3 project constants in the type closure; unchanged 3; new or changed 0
+Niceness.Fam.many_nice_comp40: 17 project constants in the type closure; unchanged 17; new or changed 0
+Niceness.Fam.sites_grow: 115 project constants in the type closure; unchanged 93; new or changed 22
+    NEW Lumen.LinearGuard.admissible Family def
+    NEW Lumen.LinearGuard.grows Family def
+    NEW Lumen.LinearGuard.large Family def
+    NEW Niceness.Audit.Core.BandSite MiddleBand def
+    NEW Niceness.Audit.Core.BandSite._proof_1 MiddleBand thm
+    NEW Niceness.Audit.Core.BandSite._proof_2 MiddleBand thm
+    NEW Niceness.Audit.Corollaries.Sites Corollaries induct
+    NEW Niceness.Audit.Corollaries.Sites.mk Corollaries ctor
+    CHANGED Niceness.Audit.Joint.fractions Joint def
+    NEW Niceness.Audit.Low.ExteriorSite LowComplete def
+    NEW Niceness.Audit.Low.ExteriorSite._proof_1 LowComplete thm
+    NEW Niceness.Audit.Low.ExteriorSite._proof_2 LowComplete thm
+    CHANGED Niceness.Audit.Many.Top ManyWindows def
+    NEW Niceness.BaseFamily Joint induct
+    NEW Niceness.BaseFamily.carrier Joint def
+    NEW Niceness.BaseFamily.mk Joint ctor
+    NEW Niceness.Fam.FGrow Fam.ConstFamilies def
+    NEW Niceness.Fam.FGrow._proof_1 Fam.ConstFamilies thm
+    NEW Niceness.Fam.FGrow._proof_2 Fam.ConstFamilies thm
+    NEW Niceness.Fam.FGrow._proof_3 Fam.ConstFamilies thm
+    CHANGED Niceness.SparseWork.BridgeInput BridgeInput def
+    NEW Niceness.instMembershipNatBaseFamily Joint def
+project constants: audited 17396 fresh 18310

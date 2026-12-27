@@ -1,0 +1,9 @@
+Niceness.Fam.every_large_base_const: value uses [Lumen.LinearGuard.admissible, Lumen.LinearGuard.large, Niceness.Nice, Lumen.LinearGuard.cutoff, Niceness.Fam.eventually_nice_grow, Niceness.Fam.admissible_iff, Niceness.Fam.large_of_components, Niceness.Fam.every_large_base_const._proof_1_1]
+  aux Niceness.Fam.every_large_base_const._proof_1_1: []
+  value: [Lumen.LinearGuard.cutoff args 2 assembly := Niceness.Fam.eventually_nice_grow, Lumen.LinearGuard.cutoff args 1 assembly := -, Lumen.LinearGuard.cutoff args 0 assembly := -]
+Niceness.Fam.many_nice_const: value uses [Lumen.LinearGuard.admissible, Lumen.LinearGuard.large, Niceness.Audit.mainTerm, Niceness.niceList, Lumen.LinearGuard.cutoff, Niceness.Fam.eventually_many_grow, Niceness.Fam.admissible_iff, Niceness.Fam.large_of_components, Niceness.Fam.many_nice_const._proof_1_1]
+  aux Niceness.Fam.many_nice_const._proof_1_1: []
+  value: [Lumen.LinearGuard.cutoff args 2 assembly := Niceness.Fam.eventually_many_grow, Lumen.LinearGuard.cutoff args 1 assembly := -, Lumen.LinearGuard.cutoff args 0 assembly := -]
+Niceness.Fam.nice_multiples: value uses [Lumen.LinearGuard.progression, Niceness.Nice, Niceness.Fam.eventually_nice_grow]
+  value: [Lumen.LinearGuard.progression args 2 assembly := Niceness.Fam.eventually_nice_grow, Lumen.LinearGuard.progression args 1 assembly := -, Lumen.LinearGuard.progression args 0 assembly := -]
+=== wall 4.9 s, peak RSS 6.61 GiB (6933988 KiB), exit 0

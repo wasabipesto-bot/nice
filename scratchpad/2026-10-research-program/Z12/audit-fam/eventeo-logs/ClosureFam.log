@@ -1,0 +1,38 @@
+type root Niceness.Fam.every_large_base_comp: closure 634 constants, 3 in project modules
+type root Niceness.Fam.many_nice_comp: closure 1491 constants, 17 in project modules
+type root Niceness.Fam.every_large_base_two_primes: closure 336 constants, 3 in project modules
+type root Niceness.Fam.many_nice_two_primes: closure 1295 constants, 17 in project modules
+type root Niceness.Fam.sites_FWide: closure 2477 constants, 112 in project modules
+type root Niceness.Fam.every_large_base_FWide: closure 642 constants, 11 in project modules
+type root Niceness.Fam.many_nice_FWide: closure 1499 constants, 25 in project modules
+type root Niceness.Fam.sites_F3: closure 2409 constants, 112 in project modules
+type root Niceness.Fam.every_large_base_F3: closure 351 constants, 11 in project modules
+type root Niceness.Fam.many_nice_F3: closure 1307 constants, 25 in project modules
+type root Niceness.Fam.sites_F16: closure 2477 constants, 112 in project modules
+type root Niceness.Fam.every_large_base_F16: closure 647 constants, 11 in project modules
+type root Niceness.Fam.many_nice_F16: closure 1499 constants, 25 in project modules
+type root Niceness.Fam.sites_of_comp: closure 2473 constants, 108 in project modules
+type root Niceness.Audit.Corollaries.every_large_base_of_sites: closure 2400 constants, 110 in project modules
+type root Niceness.Audit.Corollaries.many_nice_of_sites: closure 2491 constants, 116 in project modules
+type root Niceness.Audit.Corollaries.primePow_sites: closure 2410 constants, 113 in project modules
+type root Niceness.Audit.Corollaries.every_large_base_primePow: closure 344 constants, 4 in project modules
+type root Niceness.Audit.Corollaries.many_nice_primePow: closure 1300 constants, 18 in project modules
+type root Niceness.Audit.Corollaries.every_large_base_pp: closure 344 constants, 4 in project modules
+type root Niceness.Audit.Corollaries.many_nice_pp: closure 1300 constants, 18 in project modules
+type root Niceness.Audit.Corollaries.every_large_base: closure 327 constants, 4 in project modules
+type root Niceness.Audit.Corollaries.many_nice: closure 1292 constants, 18 in project modules
+type root Niceness.Audit.Corollaries.eventual_bounds: closure 2453 constants, 64 in project modules
+type root Niceness.Audit.Joint.finite_bounds: closure 2479 constants, 72 in project modules
+type root Niceness.conjecture_one: closure 421 constants, 19 in project modules
+project constants hashed: 18180
+census root Niceness.Audit.Corollaries.every_large_base_of_sites (stops 0): full closure 55449 constants, 4485 project, 0 flagged
+census root Niceness.Audit.Corollaries.many_nice_of_sites (stops 0): full closure 55443 constants, 4479 project, 0 flagged
+census root Niceness.Fam.every_large_base_comp (stops 3): full closure 59665 constants, 7902 project, 3 flagged
+census root Niceness.Fam.many_nice_comp (stops 3): full closure 59659 constants, 7896 project, 3 flagged
+census root Niceness.Fam.every_large_base_two_primes (stops 3): full closure 59670 constants, 7906 project, 3 flagged
+census root Niceness.Fam.many_nice_two_primes (stops 3): full closure 59664 constants, 7900 project, 3 flagged
+census root Niceness.Fam.every_large_base_comp (stops 0): full closure 59944 constants, 8132 project, 67 flagged
+census root Niceness.Fam.every_large_base_FWide (stops 0): full closure 59661 constants, 7898 project, 1 flagged
+census root Niceness.Fam.every_large_base_F3 (stops 0): full closure 59670 constants, 7906 project, 1 flagged
+census root Niceness.Fam.every_large_base_F16 (stops 0): full closure 59669 constants, 7905 project, 1 flagged
+=== wall 85.0 s, peak RSS 6.71 GiB (7039968 KiB), exit 0
