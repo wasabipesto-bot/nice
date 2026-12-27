@@ -1,0 +1,93 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entry Z12.13 at the top",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 61,
+  "old": "IF the sparse comparison holds at these bases THEN",
+  "new": "IF the sparse comparison holds at these bases [2026-12-27: `BridgeInput` over these bases is false, Z12.13; the statement is re-based there on a weaker hypothesis; the census, the table and the high-digit result are not affected] THEN",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 74,
+  "old": "- **The conditional statement** (the referee's \"May say\", with the author's §4 as repaired).",
+  "new": "- **The conditional statement** [2026-12-27: `BridgeInput` over these bases is false, Z12.13; the statement is re-based there on a weaker hypothesis; the census, the table and the high-digit result are not affected] (the referee's \"May say\", with the author's §4 as repaired).",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 92,
+  "old": "1 open (the sparse bridge: needs\n  a new argument, Z12.9; not shown false)",
+  "new": "1 open (the sparse bridge: needs\n  a new argument, Z12.9; not shown false [2026-12-27: `BridgeInput` over these bases is false, Z12.13; the statement is re-based there on a weaker hypothesis; the census, the table and the high-digit result are not affected])",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 187,
+  "old": "the statement the bridge feeds (`BridgeInput`) is NOT shown false,",
+  "new": "the statement the bridge feeds (`BridgeInput`) is NOT shown false [2026-12-27: shown false, Z12.13; the second route refuted there as stated],",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 219,
+  "old": "argument that tolerates clustered off-diagonal pairs or treats the frequencies",
+  "new": "argument [2026-12-27: shown false, Z12.13; the second route refuted there as stated] that tolerates clustered off-diagonal pairs or treats the frequencies",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 176,
+  "old": "sparse comparison is the one open statement on the path].",
+  "new": "sparse comparison is the one open statement on the path] [2026-12-27: in its weaker common-character form, Z12.13].",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 33,
+  "old": "is recorded as Z12.9, Z12.10, Z12.11 and Z12.12.",
+  "new": "is recorded as Z12.9 to Z12.13.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 251,
+  "old": "item 3 body",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 407,
+  "old": "(on paper existence at b = 2ℓ, ℓ ≢ 3 mod 5, follows from one open statement, the sparse comparison, which needs a new argument,\n  Z12.9; every other step is replaced on paper or needs nothing, Z12.10 to Z12.12;",
+  "new": "(on paper existence at b = 2ℓ, ℓ ≢ 3 mod 5, follows from one open statement, the common-character form of the sparse\n  comparison, Z12.13 (the proof's own form is false there); every other step is replaced on paper or needs nothing, Z12.9 to Z12.12;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 435,
+  "old": "§3b item",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "(why the same proof stops there: Z12.9, Z12.10; on paper existence at b = 2ℓ is reduced to one open statement: Z12.11, Z12.12)",
+  "new": "(why the same proof stops there: Z12.9, Z12.10; its sparse comparison is false at b = 2ℓ as stated; on paper existence there is reduced to one open statement, a weaker form that the proof's consumer needs: Z12.11 to Z12.13)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 156,
+  "old": "reduced on paper to one open statement: `Z12/N10-ASSEMBLY.md`)",
+  "new": "reduced on paper to one open statement: `Z12/N10-ASSEMBLY.md`, with the hypothesis corrected in `Z12/N9-SPARSE-COMPARISON.md`)",
+  "times": 1
+ }
+]

@@ -5,7 +5,60 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
-## Z12.12 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the hypothesis "b is a power of one prime" enters the Lean existence proof at exactly four places; three are served on paper (Z12.9 to Z12.11), the fourth is the sparse comparison; so, on paper: IF the sparse comparison holds at these bases THEN every sufficiently large one has a nice number (ours; a census by two independent text searches and a reading of the generalised proof; refereed once, repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-26/27; referee 23:53–00:03 UTC, repairs 00:06 UTC; `Z12/N10-ASSEMBLY.md`, files `Z12/n10/`; referee `Z12/N10-REFEREE.md`, files `Z12/n10-ref/`)
+## Z12.13 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the sparse comparison as the Lean existence proof states it (`BridgeInput`, `SparseEstimate`, with the generalised proof's spectrum) is FALSE: masks with a different 2-adic phase at each digit position turn the digit word into e(−n²/2^(G+2)), whose band average is a quadratic Gauss sum of size 2^(−(G+1)/2), which a model with denominators coprime to b cannot contain; so the conditional statement of Z12.12 is empty as written. The proof's one consumer needs only a weaker form (ONE common phased character off at most ρb positions: "CommonSparse"), which is open and not shown false; the conditional statement is re-based on it (ours; proved on paper; refereed once, the referee with its own derivation and computations; repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-27; referee 00:18–00:28 UTC, repairs 00:29 UTC; `Z12/N9-SPARSE-COMPARISON.md`, files `Z12/n9/`; referee `Z12/N9-REFEREE.md`, files `Z12/n9-ref/`)
+
+- **Limits first.** (i) One author and one referee; nothing compiled; no Lean. (ii) CommonSparse is OPEN: not proved; not shown
+  false (the referee's attempt to break it failed: the best gap it found is about b^(−(G−t)/2) with t exceptional positions,
+  computed exactly at b ≤ 14, G ≤ 4; the scaling to large b is a judgement). (iii) The corrected conditional statement needs
+  three more consumers restated on paper for the common class (`near_bound`, `common_of_split`, `common_of_character`); author
+  and referee both read them and find that the proofs go through unchanged, because every branch already has one character off
+  its exceptional set; not compiled. (iv) The passage from a bridge statement with a common phase to CommonSparse (`sparse_band`,
+  `two_bands`, `sparse_of_bridge` restated) is a judgement: their bodies were not read line by line; the part through
+  `normalize_words`/`remove_phase` is proved by the referee. (v) Route R is a route, not a proof: its one open statement, Lemma
+  S_avg, is not proved; its size H^(−25) is forced only for a proof that goes through the package's rows. (vi) Read by neither:
+  the bodies of `Rows.summed`, `low_mass`, `choose_cut` (so the size of the inner guard against G is not checked), `restore`,
+  `response_saves`, `compare_formula`. (vii) The small computations (b ≤ 22, small G and H) test the mechanism, not the true
+  parameters. (viii) The witness is specific to bases with a small 2-part: the author's aside "at every even b that is not a
+  power of 2" was wrong for bases with a large power of 2 (the referee's E2; outside this family).
+- **Proposition N9.1 (the refutation)** [P, both]: over F₂, `BridgeInput p ρ` and `SparseEstimate p ρ` are false for every p with
+  C₀ > 0, 0 < η ≤ 1/20, and every ρ ≥ 0. Witness: f_i(d) = e(−d·b^i/2^F), F = G + 2, at every position, no exceptional position;
+  g = 1. The product of the digit masks is e(−n²/2^F); the middle character has frequency ℓ^G/4 mod 1, at distance ≥ 1/(4q) from
+  every frequency of odd denominator q, so the projection is below H^(−70); the band is an interval inside classes mod b − 1,
+  b − 1 odd, so the average is a complete Gauss sum of modulus 2^(−(F−1)/2); with G ≤ 0.03(b + 3) and |band| ≥ |A_b|/b, the gap is
+  far above e^(−101b).
+- **Why the compiled theorems are not contradicted** (the referee's A(iii)): at b = 2^s the 2-adic factor sits in the exact low
+  guard unless F > sG, and then the gap is at most √2·b^(−G/2), below the budget for large b; at an odd prime power the frequency
+  is in the spectrum. Only at v₂(b) small does the gap cost 2^(−G/2).
+- **Proposition N9.2 (what the consumer takes)** [L, P]: the only reader of the sparse estimate on the path is `near_bound`
+  (through `common_of_character`, `common_of_split`); it passes masks equal to one common phased character off an exceptional set
+  of at most ρb positions; total weight 3^b. **CommonSparse(p)** (the referee's form): there are ρ > 0 and N such that for every
+  b ∈ F₂ with b ≥ N, every phased character χ, every set T of at most ρb positions and every f bounded by 1 with f i = χ off T,
+  the functional of the word product is at most e^(−100b) in modulus (the variant with e^(−c₁b), c₁ > ln 3, also suffices). The
+  witness of N9.1 is not in this class: it needs G + 1 > ρb exceptional positions.
+- **The corrected conditional statement** (the referee's section F): IF CommonSparse(p) holds over F₂ for every p with
+  C₀ = 100000001 and 0 < η ≤ 1/20 (or all small η) THEN there is a B (at least 2^120000, not effective) such that every b ∈ F₂ with
+  b ≥ B has a nice number: on paper, given Z12.9 to Z12.11 at their levels and the three consumers restated. The rest of the chain
+  of Z12.12 is untouched: the far and many-small estimates, the kernel, the main evaluation and the spectrum do not read the
+  sparse estimate or per-position phases.
+- **A lead refuted** [P, both]: the second route named in Z12.9 (treat frequencies near r/q with 2^(a+1) ∣ q as minor arcs, by
+  decay of the MIDDLE word's coefficient) is impossible even in the consumer's class: one exceptional position with mask (−1)^d
+  gives coefficient 1 at frequency 1/2. What survives is a bound for the full inner word.
+- **Route R.** Spectrum, kernel and main evaluation unchanged; Lemma N9.3 (small frequencies whose denominator has 2-adic valuation
+  at most a restore with the coprime spectrum); Lemma N9.4 (at the others the projected coefficient is at most 2H^(−38)·|Low·High|,
+  the constant as corrected by the referee's E1); Lemma N9.5 (a pairing bound for the actual coefficient). **Open, exactly: Lemma
+  S_avg**: for a common phase off at most ρb positions, the L¹ sum over the 2-adic small frequencies of the inner digit word's
+  Fourier coefficient is at most H^(−25); in digit form, ℓ^f·c has many large base-b digits for odd c < 2^f. In the report's
+  table (§3.4) the referee raised R2 to proved for `normalize_words`/`remove_phase` and corrected R5's constant.
+- **Checks.** The referee's five verdicts: N9.1, N9.2 and the refuted lead confirmed; N9.3 to N9.5 confirmed after the repair given
+  (E1); route R, S_avg and the table confirmed as an open programme. Its errors E1 (the constant of N9.4) and E2 (the aside on
+  bases with a large 2-part), repaired; neither touches the refutation or N9.2. Its own computation of both sides for the witness:
+  gap = 2^(−(F−1)/2) at b = 6, 10, 14, 22; no gap at b = 9, 13, 25, nor at b = 8 while F ≤ sG; at b = 8, 16 with F > sG the gap is 0.094, 0.035, within √2·b^(−G/2). Its attempts to break CommonSparse
+  (exceptional positions with independent phases: gap about b^(−(G−t)/2)) and the worst case of S_avg (constant digits over at
+  most log_b H positions, inside S_avg's allowance) both failed.
+- **Slips.** The author made two instantaneous edits of its own files without the run wrapper, the referee one; the referee's first
+  run failed at once on a missing module and was rewritten (its message, which holds an absolute path, is not published).
+
+## Z12.12 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the hypothesis "b is a power of one prime" enters the Lean existence proof at exactly four places; three are served on paper (Z12.9 to Z12.11), the fourth is the sparse comparison; so, on paper: IF the sparse comparison holds at these bases [2026-12-27: `BridgeInput` over these bases is false, Z12.13; the statement is re-based there on a weaker hypothesis; the census, the table and the high-digit result are not affected] THEN every sufficiently large one has a nice number (ours; a census by two independent text searches and a reading of the generalised proof; refereed once, repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-26/27; referee 23:53–00:03 UTC, repairs 00:06 UTC; `Z12/N10-ASSEMBLY.md`, files `Z12/n10/`; referee `Z12/N10-REFEREE.md`, files `Z12/n10-ref/`)
 
 - **Limits first** (the referee's sections 1, 5 and 6). (i) The census is by text search and an earlier audit's compiled closure
   table, by the author and independently by the referee; nothing is compiled with the family replaced. (ii) Gap G1: one
@@ -18,7 +71,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   `single_class` beyond their hypotheses; the proofs of TV and N6.3 beyond their recorded verdicts; TL.6 by these two. (vii) The
   referee did not recount the author's 107/62/44 (different patterns); it reached the same conclusion by its own search and an
   upward trace of 50 declarations across 14 files.
-- **The conditional statement** (the referee's "May say", with the author's §4 as repaired). Let F₂ = {b = 2ℓ : ℓ an odd prime,
+- **The conditional statement** [2026-12-27: `BridgeInput` over these bases is false, Z12.13; the statement is re-based there on a weaker hypothesis; the census, the table and the high-digit result are not affected] (the referee's "May say", with the author's §4 as repaired). Let F₂ = {b = 2ℓ : ℓ an odd prime,
   ℓ ≢ 3 (mod 5)}. IF `BridgeInput p (density p)` holds over F₂ for every p with C₀ = 100000001 and 0 < η ≤ 1/20 (or for all small
   η), THEN there is a B (at least 2^120000; not effective) such that every b ∈ F₂ with b ≥ B has a nice number: on paper, not
   compiled, given Proposition N6.0 and Lemma N6.3 (Z12.9), N6.6 and N7.1 to N7.4 (Z12.10), Theorem N8 with Proposition TV
@@ -37,7 +90,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   without the sparse comparison and without a restated row, and it matches Theorem N8's use (same g, depth, inventories: the
   referee).
 - **The table** (25 steps): 13 compiled and base-general, 10 restated on paper and refereed once, 1 open (the sparse bridge: needs
-  a new argument, Z12.9; not shown false), 1 group false and off the path (the two lemmas bypassed by Z12.11, and the interface
+  a new argument, Z12.9; not shown false [2026-12-27: `BridgeInput` over these bases is false, Z12.13; the statement is re-based there on a weaker hypothesis; the census, the table and the high-digit result are not affected]), 1 group false and off the path (the two lemmas bypassed by Z12.11, and the interface
   whose four sites are restated). Two items earlier referees left unread are closed at the level of reading (`Window.retained`'s
   use of its scale hypotheses; how the caller of `ScaleAC.box` chooses W). The fields a Lean restatement would change, with the
   referee's two additions (`BoxAC.powers`, `DataAH.prime`).
@@ -120,7 +173,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   margin); R16, R22 (N6.6 of Z12.9, with its restriction on ℓ).
 - **Counts.** Of the eight rows examined: seven survive at the level stated, one (R14) is open with two of its lemmas false.
   With Z12.9: two obstructions at b = 2ℓ known so far, the sparse bridge and the low transfer [2026-12-27: after Z12.11 and Z12.12 the
-  sparse comparison is the one open statement on the path].
+  sparse comparison is the one open statement on the path] [2026-12-27: in its weaker common-character form, Z12.13].
 - **Checks.** The referee's six verdicts: R14 and Proposition N7.0 confirmed after the repair given (the lemmas false, the step
   open), the other claims confirmed at the level "replaced step proved on paper plus consumer read"; its two programs
   (`Z12/n7-ref/energy.py`, `n70.py` and their outputs); the author's `Z12/n7/parity.py` (decay at tiny sizes, nothing at the
@@ -131,7 +184,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 
 - **Limits first.** Nothing is proved or disproved about existence at any base that is not a prime power. The obstruction is to
   the package's DESIGN (one frequency set that must be near every small frequency and satisfy the large sieve's off-diagonal
-  bound at digit position ℓ), within its parameter relations; the statement the bridge feeds (`BridgeInput`) is NOT shown false,
+  bound at digit position ℓ), within its parameter relations; the statement the bridge feeds (`BridgeInput`) is NOT shown false [2026-12-27: shown false, Z12.13; the second route refuted there as stated],
   and it is a statement about the port's spectrum (denominators coprime to b), so a route that changes the spectrum changes that
   statement too. One author, one referee; the readings of the outside package are readings of Lean text by both, nothing
   compiled; the closure tables are an earlier audit's. Proposition N6.2′ is the referee's own, re-derived by the author; Lemma
@@ -163,7 +216,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **What changes in our record.** The open list's sentence "no proof and no recorded route, since the block structure both
   proofs use is that of a prime power" is replaced by this account [2026-12-27: on paper all other steps are served or need nothing, Z12.12],
   with first targets: the sparse comparison at b = 2ℓ by an
-  argument that tolerates clustered off-diagonal pairs or treats the frequencies near r/q with 2^(a+1) ∣ q as minor arcs; the
+  argument [2026-12-27: shown false, Z12.13; the second route refuted there as stated] that tolerates clustered off-diagonal pairs or treats the frequencies near r/q with 2^(a+1) ∣ q as minor arcs; the
   low-to-high transfer for the modes that keep only the 2-adic saving (row R14); the middle and upper estimates with scales
   that are powers of ℓ alone or of b with size slack (rows R15b to R22). No status of any of the twelve conjectures changes.
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced

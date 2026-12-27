@@ -1,5 +1,11 @@
 # N10: the assembly at b = 2ℓ
 
+> **Note added by the research coordinator, 2026-12-27 00:30 UTC.** The hypothesis of the conditional statement of §0
+> and §4, `BridgeInput p (density p)` over F₂, is false (entry Z12.13 of `EXPERIMENTS.md`: `Z12/N9-SPARSE-COMPARISON.md`,
+> Prop N9.1, confirmed by `Z12/N9-REFEREE.md`), so that statement is empty as written. The census (§1), the two
+> pieces of §2 and the table (§3) are not affected. The corrected statement, with the weaker hypothesis that the
+> proof's consumer needs (one common phased character off few positions), is in Z12.13.
+
 Labels [P] proved here, [C] computed here (program, range), [L] read, not re-proved, [J] judgement. Files `Z12/n10/`
 (`sigs.py` → `sigs.out`, `closure.out`). No source text of the outside package or of its modified copy is
 reproduced: declaration names, single quoted statements, words.

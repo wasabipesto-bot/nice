@@ -7,6 +7,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 ## 2026-12-27: recorder round 149
 
 - **Recorder, 2026-12-27 00:10 UTC (round 149):** Z12.12 recorded (N10: the assembly at b = 2ℓ; existence reduced on paper to the sparse comparison); pointers in Z12.11 (two), Z12.10, Z12.9; OPEN, DEAD-ENDS, README, RESULTS current; not pushed.
+- **Recorder, 2026-12-27 00:31 UTC (round 150):** Z12.13 recorded (N9: `BridgeInput` false at b = 2ℓ; Z12.12 re-based on the common-character form); pointers in Z12.12 (three), Z12.9 (two), Z12.10; OPEN, DEAD-ENDS, README, RESULTS current; not pushed.
 
 ## 2026-12-26: recorder round 136
 

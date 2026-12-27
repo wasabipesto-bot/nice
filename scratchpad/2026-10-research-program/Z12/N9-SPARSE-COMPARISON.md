@@ -20,7 +20,20 @@ port is in this file: declaration names, single quoted statements, words. Throug
 ## 0. Result in brief (limits first)
 
 - **Nothing about the existence of nice numbers at b = 2ℓ is proved or claimed.** No Lean written or compiled.
-  Nothing here is refereed.
+  Refereed once (`Z12/N9-REFEREE.md`): N9.1, N9.2, lead (i) confirmed; N9.3–N9.5 confirmed after repair (applied).
+- **What may be said (the referee's §F, adopted).** (1) `BridgeInput p (density p)` over F₂ (port spectrum) is false
+  for every p with C₀ > 0, 0 < η ≤ 1/20, and every ρ ≥ 0, and so is `SparseEstimate`; this does not contradict the
+  compiled theorems at prime powers. N10's conditional statement is therefore vacuous as written. (2) **Corrected
+  conditional statement (on paper, not compiled):** IF CommonSparse(p) holds over F₂ for every p with C₀ = 100000001
+  and 0 < η ≤ 1/20 (or all small η), THEN there is a B (≥ 2^120000, not effective) such that every b ∈ F₂ with b ≥ B
+  has a nice number, given Z12.9–Z12.11 at their levels, with `near_bound`, `common_of_split`, `common_of_character`
+  (and the producers' `SparseComparison` type) restated for the common class; those proofs go through verbatim since
+  every branch already has one χ off T ∪ S [P]. Here **CommonSparse(p)**: ∃ ρ > 0, ∃ N, ∀ b ∈ F₂ with b ≥ N, ∀ χ with
+  `Phased χ`, ∀ T ⊆ Fin b with |T| ≤ ρb, ∀ f bounded by 1 with f i = χ for all i ∉ T: ‖functional p b (wordProduct f)‖
+  ≤ e^(−100b). *Remark:* the variant with budget e^(−c₁b), c₁ > ln 3, also suffices (3^b·e^(−c₁b); c = min(c_far, 1,
+  c₁ − ln 3)) [P]. **BridgeInput_common(p, ρ)**: as `BridgeInput` over F₂, with `FewMasks` replaced by "cap, and one β
+  with f i = betaAL β for every i ∉ I (|I| ≤ ρb)", the same β for f and g. BridgeInput_common ⇒ CommonSparse needs
+  `sparse_band`, `two_bands`, `sparse_of_bridge` restated with "common β" [J]. (3) CommonSparse is open, not shown false.
 - **Prop N9.1 [P]: `BridgeInput` and `SparseEstimate`, with the port's spectrum (denominators coprime to b), are
   FALSE on F₂**, for every C₀ > 0 and every 0 < η ≤ 1/20, every ρ ≥ 0. The witness uses no exceptional position:
   the masks f_i(d) = e(−d·b^i/2^(G+2)) (one phased character per position, a different phase at each position)
@@ -44,7 +57,7 @@ port is in this file: declaration names, single quoted statements, words. Throug
 - **Design (route R, §3):** keep the spectrum, the kernel, `compareAt`, `PermutationEstimate` and `MainEvaluation`
   unchanged (no new main term); restate `SparseEstimate` and `BridgeInput` for the consumer's class (common β);
   split the small frequencies into cleared ones (v₂(q) ≤ a: the package's restoration works, Θ keeps its spacing, so
-  N6.2′ does not arise) and 2-adic ones (v₂(q) > a: the projected word's coefficient is ≤ 2H^(−78) [P], so only the
+  N6.2′ does not arise) and 2-adic ones (v₂(q) > a: the projected word's coefficient is ≤ 2H^(−38)·|Low·High| [P], so only the
   actual word's coefficient must be small, in L¹ over those k).
 - **Proved [P]:** N9.1, N9.2, N9.3 (cleared frequencies restore with coprime Θ), N9.4 (the projected coefficient at
   2-adic frequencies), N9.5 (pairing bound for the actual coefficient). **Open (exact, §3.4): Lemma S_avg** (L¹ over
@@ -106,8 +119,9 @@ sparse estimate. ∎ (Read: `near_bound`, `common_of_split`, `common_of_characte
 **Statement.** Let C₀ > 0, 0 < η ≤ 1/20, ρ ≥ 0. There is b₀ such that for every b ∈ F₂ with b ≥ b₀ there are m ∈ A_b
 and masks f, g with `FewMasks` (I = J = ∅) such that ‖Σ_{n∈band} compareAt(f, g, n)‖ ≥ (1/4)·2^(−(G+1)/2)·|A_b| >
 e^(−101b)|A_b|; and phased masks F (T = ∅) with |functional(wordProduct F)| ≥ (1/2)·2^(−(G+1)/2) > e^(−100b). Hence
-`BridgeInput p ρ` and `SparseEstimate p ρ` (port forms, family F₂) are false. (The same holds at every even b that
-is not a power of 2 with F = v₂(b)·G + 2; I write b = 2ℓ.)
+`BridgeInput p ρ` and `SparseEstimate p ρ` (port forms, family F₂) are false. (With F = v₂(b)·G + 2 the
+same witness works at even b that are not powers of 2 only while v₂(b) is below about 485/η: the gap is
+2^(−(v₂(b)G+1)/2); for larger 2-parts it fails as at b = 2^s — referee's E2. Outside F₂; I write b = 2ℓ.)
 
 **Proof.** Put F := G + 2, f_i(d) := e(−d·b^i/2^F) (= `betaAL`(−b^i/2^F)) for all i, g_i := 1 (= `betaAL` 0).
 (a) Actual word. For n ∈ band, n² < b^(L₂) (L₂ = len n²), so Π_{i<L₂} f_i(dig_i n²) = e(−n²/2^F); the n³ word is 1.
@@ -127,6 +141,9 @@ all residues as t runs through 2^F consecutive integers. Summing e(−n²/2^F) o
 some m ∈ A_b has |band| ≥ |A_b|/2 ≥ b^(rootLen−2)/2 (N6.0). Then
 ‖Σ compareAt‖ ≥ |band|·(2^(−(F−1)/2) − H^(−70)) − 2b·2^F ≥ (1/4)·2^(−(G+1)/2)|A_b|, because 2^F ≤ 2^(0.03b+3) is
 negligible against |A_b|·2^(−F/2). Finally 2^(−(G+1)/2) ≥ 2^(−0.015(b+3)−1/2) > 4e^(−101b).
+The two-band fact is not needed: the band lengths s range over fewer than b values, so some m has |band| ≥ |A_b|/b,
+and the gap 2^(−(G+1)/2)|A_b|/(4b) still beats e^(−101b)|A_b| (referee's (f)); the proof does not lean on the read
+statement.
 (g) For `functional`: put F_i(d) := e(−d b^i/2^F) at every position i < b (phased, T = ∅). Positions ≥ F lie in n²'s
 digits beyond F or in n³'s digits and have integral phase, so F(word n) = e(−n²/2^F). In `rewritten n z` (same length,
 `splice` keeps G low and the high digits) the product is e(−(n² mod b^G)/2^F)·e(−x z₁). The kernel sum
@@ -204,12 +221,12 @@ pointwise in k and spacing only at position 0 (`echo_off`), N6 referee §B]. Θ 
 θ ≈ 1/2 is required any more.
 
 **Lemma N9.4 [P] (projected coefficient at 2-adic frequencies).** If f > a, then |P̂(k)| ≤ |Low(k)|·|High(k)|·2H²/V,
-V = b^m ≥ H^80, provided Σ_θ |sample(θ)| ≤ 2 (the `mass` hypothesis of `projected_boundAL`, supplied by `sample_l1`
+V = b^m ≥ H^40 (all that `make_rows`/`bridge_at` supply), so ≤ 2H^(−38)·|Low(k)·High(k)|, provided Σ_θ |sample(θ)| ≤ 2 (the `mass` hypothesis of `projected_boundAL`, supplied by `sample_l1`
 [L]). *Proof.* `projectedAL` is a product of a function of the low a digits, the middle m digits and the high a
 digits of n, so its transform at k factorises into Low(k)·Mid_P(x)·High(k) with x = k b^a/A (the identity behind
 `transformAJ`). Mid_P(x) = Σ_θ sample(θ)·(1/V)Σ_{y<V} e((θ − x)y). x = c·b^a/q + ε b^a with |εb^a|·V ≤ H/(q b^a)
 ≤ H^(−39); c b^a/q has denominator divisible by 2^(f−a) ≥ 2 and ≤ H; θ has odd denominator ≤ H; so ‖θ − x‖ ≥ 1/H² −
-H^(−39)/V ≥ 1/(2H²) and |(1/V)Σ| ≤ H²/V. ∎ So at 2-adic k: |Ŵ(k) − P̂(k)| ≤ |Ŵ(k)| + 2H^(−78)·|Low·High|.
+H^(−39)/V ≥ 1/(2H²) and |(1/V)Σ| ≤ H²/V. ∎ So at 2-adic k: |Ŵ(k) − P̂(k)| ≤ |Ŵ(k)| + 2H^(−38)·|Low·High|.
 
 **Lemma N9.5 [P] (pairing bound for the actual coefficient).** Let the inner masks be χ_β (common) at positions
 outside T and bounded at T. With x_i := k·b^i/A mod 1 and δ_i := ‖x_{i+1} − x_i‖ = ‖(b−1)x_i‖:
@@ -226,7 +243,7 @@ position f − i are near 0 or near b − 1. So the pairing bound is a statement
 (`RowSpec`), i.e. a total of b⁶H^(−25) [L: `TierMass`, `AssembleCut`]. Restating `near` as an L¹ field over the
 2-adic k (and keeping the pointwise field for the cleared k) loses nothing in `low_mass`/`summed` [J: they use
 `near` only via `diff_mass`; `low_mass` and `summed` not read line by line]. So the 2-adic part costs, by N9.4:
-Σ_{2-adic k} |Ŵ(k)| + 2H^(−78)·|smallAL| ≤ Σ_{2-adic k}|Ŵ(k)| + 2b⁶H^(−75).
+Σ_{2-adic k} |Ŵ(k)| + 2H^(−38)·|smallAL| ≤ Σ_{2-adic k}|Ŵ(k)| + 2b⁶H^(−35) (still inside b⁶H^(−25)).
 
 **Budget against e^(−101b)|A_b| and the height** [J, from the field sizes]: the 2-adic L¹ must be ≤ b⁶H^(−25) ≈
 e^(−2.5·10^9·b): far below anything a Gauss-sum saving can give (2^(−f/2) ≥ H^(−1/2) for f ≤ log₂ H), so the saving
@@ -247,10 +264,10 @@ t positions lifted to 1 by an adversary): exhaustive over odd c < 2^10 (f = 10, 
 | # | Statement | Status |
 |---|---|---|
 | R1 | CommonSparse (c₁ > ln 3) suffices for `CommonEstimate` (N9.2) | proved [P] (Lean restatement of `near_bound` not written) |
-| R2 | `sparse_band`/`two_bands`/`sparse_of_bridge` with "common β" | [J] verbatim; `remove_phase` body not read |
+| R2 | common β kept common by `remove_phase`/`normalize_words`; `sparse_band`/`two_bands`/`sparse_of_bridge` with "common β" | first part proved (referee §B) [P]; second [J] |
 | R3 | cleared small k: NearGrid with coprime Θ (N9.3) | proved [P]; `restore` used as read [L] |
 | R4 | large sieve, `echo_off`, `sample_l1`, `decode_inj` with coprime Θ | unchanged (spacing intact) [L] |
-| R5 | projected coefficient at 2-adic k ≤ 2H^(−78)·|Low·High| (N9.4) | proved [P], given `sample_l1`'s mass ≤ 2 [L] |
+| R5 | projected coefficient at 2-adic k ≤ 2H^(−38)·|Low·High| (N9.4) | proved [P], given `sample_l1`'s mass ≤ 2 [L] |
 | R6 | pairing bound (N9.5) | proved [P] |
 | R7 | **Lemma S_avg** (below) | **open** |
 | R8 | `Rows.near` split into pointwise (cleared) + L¹ (2-adic) fields; `diff_mass` unchanged in size | [J]; `low_mass`, `summed` not read line by line |
@@ -277,6 +294,10 @@ martingale-difference bound for a common-character digit product between 2-adic 
   term those statements would need contains the 2-adic Gauss factors G(−1; 2^F)/2^F for all F ≤ log₂ H (§2.1).
 - **Not met for the consumer's need:** CommonSparse is not shown false; §2.2's computations suggest the 2-adic
   correlation in that class is ≈ b^(−(G − |T|)/2) [C at b ≤ 22, G ≤ 6; J beyond], far below e^(−1.1b) for large b.
+  The referee's kill attempt (its §C, the referee's work): common (b−1)-adic or 2-adic β give no gap; t exceptional
+  positions at the top of the guard give a best gap about b^(−(G−t)/2), computed at b ≤ 14, G ≤ 4 (the scaling is a
+  judgement), far below e^(−100b) for large b. Its attempt on S_avg's worst-case form (its §E): a digit-structured k
+  with β = j/(b−1) makes atoms ≈ 1 on at most log_b H positions, exactly the allowance in S_avg; not refuted.
 - **No proof that no frequency set / conditioning can work** was found or attempted beyond N6.2′ (which stands).
   Conditioning on n mod 2^F with the coprime argument inside each class: inside a class the 2-adic frequencies are
   constants, and the class sums re-assemble into Gauss sums of size about 2^(−f/2) ≥ H^(−1/2) per frequency [J; the
@@ -307,3 +328,13 @@ martingale-difference bound for a common-character digit product between 2-adic 
   on every Python run; I note them. All computing runs used the full wrapper.
 - Nothing under /tmp or /dev/shm; no subagents; no Lean; nothing sent; the patch and the public working copy were
   only read in place (`grep`/`sed`); no git command anywhere.
+
+## Corrections after the referee (`Z12/N9-REFEREE.md`; applied 00:29 UTC, date -u)
+
+- E1 accepted: N9.4 uses only H^40 ≤ b^m; bound 2H^(−38)·|Low·High|, 2-adic cost Σ|Ŵ(k)| + 2b⁶H^(−35), still inside b⁶H^(−25) (§0, §3.2, §3.3, table R5).
+- E2 accepted: the "every even b not a power of 2" parenthesis of N9.1 restricted to v₂(b) below about 485/η (outside F₂).
+- Step (f) of N9.1: the two-band fact replaced by |band| ≥ |A_b|/b, which suffices (referee's (f)).
+- Table R2: common β kept common by `remove_phase`/`normalize_words` now [P] (referee §B); the three restated consumers stay [J].
+- §0: the referee's exact forms of CommonSparse(p) (budget e^(−100b); the e^(−c₁b), c₁ > ln 3 variant as a remark), BridgeInput_common, and the corrected conditional statement of its §F adopted.
+- §4: the referee's kill attempts on CommonSparse (its §C) and on S_avg's worst-case form (its §E) recorded as the referee's.
+- No point disputed. No new research, no Python run for this repair.
