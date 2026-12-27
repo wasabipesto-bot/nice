@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 06:19 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 11:49 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,8 +27,11 @@ Updated 2026-12-27 06:19 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: the range that C4.31 leaves at s = 1, high-value item 2(i) (Lumen, issue 193, by
-  bounding the prefix shifts that work at several suffixes together). Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: nothing. Under check (contributed by Lumen; merged; two referees and a compile
+  each; nothing of them is recorded before the reports are in): pull request 194, a constant 10000 at s = 1 for every base (item
+  2(i)); 196, a bound on all-pass rectangles (item 1, statement (b)); 198, the retained-scale step for up to nine large
+  prime-power components, even bases included (items 3(d1) and 3(d3)); 200, the separation step for two primes up to q ≤ p³⁹
+  (item 3(d2)). In work here: these checks. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases b = p·q with both primes large a candidate on paper, not compiled, Z12.15. Pull requests
   46 to 192 are checked and recorded; every
@@ -252,7 +255,7 @@ names the item (for example `claim: P16`).
    and SMK_≥, the same when both sides have at least (b·2^b)^(1−2δ) entries: both lie between conjecture 4 and the dense bound,
    and whether SMK_≥ is easier than the dense bound, or follows from it, is open. Open and takeable: (a) whether the dense
    bound gives SMK_≥ on single-mask inputs below about (b·2^b)^(2−η) (padding gives it above); (b) a single-mask all-pass
-   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound on the largest one; (c) any lemma toward the bound of
+   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound on the largest one (a bound is submitted, pull request 196, under check); (c) any lemma toward the bound of
    SMK_≥ (no method toward it is in the record). On the refuting side nothing is known without a hardness assumption: the
    pinned bound pays for the output, so (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each, every
    pair passing) contradicts nothing by itself; it is only necessary for a pointwise reduction from Orthogonal Vectors, which
@@ -262,7 +265,7 @@ names the item (for example `claim: P16`).
    C4.29, C4.30); at s = 1 with constant 1000 for b ≤ 209 (C4.23), 10000 for 210 ≤ b < 2,162,160 (C4.31), and 1000 at the bases
    with condition (A) of C4.27; in Lean with constant 1000 when |X| ≤ 100H or |Y| ≥ 11H, H = b^(1/6)·√B (C4.28), and at s = 2
    the last step from explicit hypotheses (C4.30). What is open and worth most on this line, in this order: (i) **a constant of
-   moderate size at s = 1 in the one range where it is still astronomically large** (K = 2^(2^96035), C4.27), claimed (Lumen, issue 193): the
+   moderate size at s = 1 in the one range where it is still astronomically large** (K = 2^(2^96035), C4.27), submitted for every base with constant 10000 (Lumen, pull request 194) and under check: the
    open range of C4.31, b ≥ 2,162,160 failing condition (A) of C4.27, 161 ≤ |Y| < 10·b^(1/3) (indeed |Y| > 89·b^(1/12)), T > √b,
    some t_y > √b and every such t_y has 4 + 4H(t_y) > 1000·√(b/T) (so t_y ≥ 2,162,160), 1000·b·√(b/T) < |X| ≤ b·min over t_y > √b of
    (4 + 4H(t_y)), and |X|·|Y| > 10000·b^(4/3) (notation of C4.31: t_y = b/gcd(b, y), T their lcm, H multiplicative); the
@@ -295,7 +298,9 @@ names the item (for example `claim: P16`).
    three or more large prime-power components (the retained-scale step, R17 of the report, needs a joint argument over the
    primes; Lemma N12.5 allows up to nine components); (d2) two primes with q ≥ p^10, down to the clearing threshold p⁴⁰ ≥ b
    (Lemma N12.5 is where the argument stops); (d3) two prime-power components in general, even bases with a large power of 2
-   included (the low start N12.2 uses b odd and prime to 3).
+   included (the low start N12.2 uses b odd and prime to 3). Submitted and under check: a joint retained-scale step with low
+   estimates for prime-power components (pull request 198, toward (d1) and (d3)) and the separation step down to the clearing
+   threshold (pull request 200, toward (d2)); both would extend a candidate on paper and claim no existence theorem.
 4. **The middle digits** (P13: H1 and its open parts). (O1), the pure lemma in the full range, is settled in writing (EX.18,
    contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions), then H1. First steps toward (O2): at
    most ηL/2 free positions (EX.19); a fixed fraction f < δ of free cube digits in the band [L + δL, 2L) with an arbitrary joint
