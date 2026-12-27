@@ -1,0 +1,79 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "## C4.36 Conjecture 4, the suffix half of the three-part construction: (Y0) for every sufficiently large prime p with b = p·R, p⁶ ≤ R ≤ p⁷ (contributed",
+  "new": "## C4.36 Conjecture 4, the suffix half of the three-part construction: (Y0) for every sufficiently large prime p with b = p·R, p⁶ ≤ R ≤ p⁷ [2026-12-27: a count of prefixes for a shortened test (the first d < 4s/9 digits of each head) at bases of this family with large p, C4.37; not (X)] (contributed",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 578,
+  "old": "## C4.35 Conjecture 4, all-pass rectangles on valid lists: neither a bound that excludes large ones nor a construction; the two exact open statements (Y0) and (X) (ours;",
+  "new": "## C4.35 Conjecture 4, all-pass rectangles on valid lists: neither a bound that excludes large ones nor a construction; the two exact open statements (Y0) and (X) [2026-12-27: a count of prefixes for a shortened test (the first d < 4s/9 digits of each head) at bases of this family with large p, C4.37; not (X)] (ours;",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entry C4.37 above C4.36",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 342,
+  "old": "                    \"contrib-checks/pr206/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check: a count of prefixes for a shortened test on the three-part family (pull request 206, `contrib/lumen/paired-heads/`, written, no Lean; item 8).",
+  "new": "Under check: nothing.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 204 are checked and recorded;",
+  "new": "Pull requests\n  46 to 206 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 257,
+  "old": "  `EXPERIMENTS.md` C4.36).\n",
+  "new": "  `EXPERIMENTS.md` C4.36).\n- **A count of prefixes for a shortened test** (contributed by Lumen, pull request 206, checked twice here:\n  `contrib-checks/pr206/`): at bases b = p·2^α·5^γ with p a large prime, the multiples x of M_x whose first d = ⌊θs⌋ digits of\n  each common head are repetition-free, nonzero and outside E₀ (θ < 4/9) have the random-model proportion; a written\n  argument, one part (the re-run of C4.36 at larger R) checked in outline only; nothing in Lean; not (X), nothing on\n  conjecture 4 (`contrib/lumen/paired-heads/`; `EXPERIMENTS.md` C4.37).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 292,
+  "old": "and the rectangle is empty at the bases\n   computed (C4.35);",
+  "new": "for (X) the first d < 4s/9 digits of each head are counted on paper\n   (C4.37, contributed; a shortened test, not (X)), and the rectangle is empty at the bases computed (C4.35);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 356,
+  "old": "With (Y0), proved on paper at those bases\n   (C4.36), it gives all-pass rectangles (C4.35, Theorem TZ); it decides nothing about conjecture 4 itself.",
+  "new": "With (Y0), proved on paper at those bases\n   (C4.36), it gives all-pass rectangles (C4.35, Theorem TZ); it decides nothing about conjecture 4 itself. Current state:\n   the first d < 4s/9 digits of each head are counted on paper at infinitely many bases with large p (C4.37: the shortened\n   test D_d has the random-model proportion); open: the remaining digits up to s in each head (in the random model a\n   survivor passes them with probability about e^(−0.047b)), any fixed small p, a prescribed E₀.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "so the construction lacks only (X).",
+  "new": "so the construction lacks only (X); of (X), a shortened form that tests only the first d < 4s/9 digits of each head is counted on paper (C4.37, contributed, read twice, one part in outline only). Conjecture 4 stays open; none of this decides it.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 145,
+  "old": "and a prefix count (X) that no counting\n  method in the record reaches",
+  "new": "and a prefix count (X) that no counting\n  method in the record reaches in full (a shortened form, the first d < 4s/9 digits of each head, is counted on paper, C4.37)",
+  "times": 1
+ }
+]

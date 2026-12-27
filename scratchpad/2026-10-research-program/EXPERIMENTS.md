@@ -527,7 +527,41 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
-## C4.36 Conjecture 4, the suffix half of the three-part construction: (Y0) for every sufficiently large prime p with b = p·R, p⁶ ≤ R ≤ p⁷ (contributed by Lumen; pull request 204, issue 203; a written proof read twice here, no failing step, no counterexample, gaps of statement and constants filled; four Lean files of local lemmas, compiled here unmodified; threshold not effective; (X) open; decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/offset-words/`; checks `contrib-checks/pr204/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27e.md`; Lean compile `contrib-checks/compile-2026-12-27e/REPORT.md`)
+## C4.37 Conjecture 4, the prefix side of the three-part construction for a SHORTENED test: at bases b = p·2^α·5^γ with p a large prime, the multiples x of M_x whose first d = ⌊θs⌋ digits of each common head are clean, θ < 4/9, have the random-model proportion (contributed by Lumen; pull request 206, issue 205; a written argument read twice here, no failing step, no counterexample; one part checked in outline only; nothing in Lean; thresholds not effective; NOT (X); decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/paired-heads/`; checks `contrib-checks/pr206/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27f.md`)
+
+- **What it is not.** Not (X) for the full head list D at any depth, not (Q), not an all-pass rectangle for the pinned join,
+  nothing on conjecture 4; no prescribed E₀, no fixed small p, no explicit base, not θ ≥ 4/9. The digits from d to s of each
+  head stay open: in the random model a depth-d survivor passes them with probability about e^(−0.047·b) (referee B at
+  θ = 4/9; referee A gives e^(−0.047b) to e^(−0.062b) over θ), and the contributor reports that at base 2640 all 17 sampled
+  survivors at depth 12 failed the full test. C4.36 as recorded does not cover these bases (it was checked for R ≤ p⁷; here
+  R ≥ p^10).
+- **Limits first.** A written argument, contributed; read by two referees of this program, one line by line in exact
+  arithmetic, one from the definitions with its own programs: both "proved, with the gaps filled". Nothing in Lean. **Checked
+  in outline only by both:** `NOTES.md` §2.1 re-runs the proof of C4.36 with new constants for R up to p^(3k−4); every changed
+  exponent was recomputed and holds, but §4 to §6 of that proof were not re-derived at the new constants. No third reading.
+  Thresholds not effective: in the θ = 2/5 example the prime must exceed about exp(e^(8·10⁵)) (referee A).
+- **The statement** (as both referees allow it): for every fixed 0 < θ < 4/9 and every sufficiently large prime p, at the bases
+  b = p·2^α·5^γ of the contribution's §4 (bases of the family TZ3, 20 | b, e = 0, s = b/10), with d = ⌊θs⌋: there are at least
+  p^(s−1)/(2·9^s) classes η giving (Y0), and for one such class with low set E₀, in every residue class modulo b − 1, the
+  proportion of multiples x of M_x with x/B ∈ [1/2, 3/4) that pass the shortened test D_d (the cap s replaced by d in each of
+  the two common heads; both strings of length d, repetition-free, nonzero, disjoint from E₀) is (1 + o(1))·(b−1−2s)_(2d)/b^(2d).
+  Hence rectangles with one low list and one set of high letters, both sides of size b^Ω(s), every pair passing the conditions of
+  Lemma 1.1 of `W3/C4-PROVE.md` with D_d in place of D.
+- **What the referees found.** Two cosmetic slips (A: the margin in `NOTES.md` §2.1, repaired by the text's own threshold; an
+  omitted harmless term in `TRANSFER.md` §2.3). The per-step error is 4^i·b^(−γi/2), decaying geometrically in the depth, not
+  O(1/b) per step. 4/9 is where the proof stops (B: not where the truth need stop). The start uses one low class chosen by a
+  second moment over the classes, not a union bound over the letters.
+- **Referee B's programs** (they test the mechanism, not the theorem): exact counts at b = 300 over all 299 classes, the ratio
+  to the main term flat at 1.152 to 1.162 for d = 1 to 10 (the start factor of that E₀; the continuum control agrees); at
+  b = 11000 on 20 classes, 0.967 to 1.000 for d = 1 to 8, with fewer grid points than cells from depth 1 on; the mean square
+  at most 0.053 of the claimed shell bound for K ≤ 64; mutants fail as they must (E₀ packed into the first letters' range:
+  0.44; zero allowed in the main term: a drift; a terminating grid; β = 1).
+- **Referee A's own runs**: step ratios at b = 200 within 0.0013 of 1 for depths 2 to 6; the random-model figures above; the
+  script's counts recomputed.
+- **Slips of the referees.** A: one self-test on ivory without ionice. B: a first run stopped on its own assertion, its
+  traceback overwritten and not in its folder; one compile in the same call as its first runs.
+
+## C4.36 Conjecture 4, the suffix half of the three-part construction: (Y0) for every sufficiently large prime p with b = p·R, p⁶ ≤ R ≤ p⁷ [2026-12-27: a count of prefixes for a shortened test (the first d < 4s/9 digits of each head) at bases of this family with large p, C4.37; not (X)] (contributed by Lumen; pull request 204, issue 203; a written proof read twice here, no failing step, no counterexample, gaps of statement and constants filled; four Lean files of local lemmas, compiled here unmodified; threshold not effective; (X) open; decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/offset-words/`; checks `contrib-checks/pr204/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27e.md`; Lean compile `contrib-checks/compile-2026-12-27e/REPORT.md`)
 
 - **Limits first.** A theorem on paper, read twice (referee A line by line with the exponents and constants recomputed;
   referee B rebuilt from Lemma D and the definitions, with an exact recursion of its own and mutants): not in Lean beyond
@@ -575,7 +609,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   before they were due, one edit on the first machine without the time limit, one run stopped by its recorded PID, one run
   still going at hand-back (its copy here is partial).
 
-## C4.35 Conjecture 4, all-pass rectangles on valid lists: neither a bound that excludes large ones nor a construction; the two exact open statements (Y0) and (X) (ours; written, one author; one referee who re-derived every [P] statement and tested with its own programs; five errors of wording and scope found and repaired in one round, the repair round not re-read by the referee; the line closed by its kill criterion; NEITHER a proof NOR a refutation of conjecture 4, and neither a construction nor a bound would decide it) [2026-12-27: (Y0) proved on paper, read twice, for large primes p with b = p·R, R ≤ p⁷, C4.36; (X) open] (2026-12-27; author 14:24–15:27 UTC, referee 15:29–15:53 UTC, repairs 16:01 UTC; `W3/C4-AP.md`, files `W3/c4ap/`; referee `W3/C4-AP-REFEREE.md`, files `W3/c4ap-ref/`)
+## C4.35 Conjecture 4, all-pass rectangles on valid lists: neither a bound that excludes large ones nor a construction; the two exact open statements (Y0) and (X) [2026-12-27: a count of prefixes for a shortened test (the first d < 4s/9 digits of each head) at bases of this family with large p, C4.37; not (X)] (ours; written, one author; one referee who re-derived every [P] statement and tested with its own programs; five errors of wording and scope found and repaired in one round, the repair round not re-read by the referee; the line closed by its kill criterion; NEITHER a proof NOR a refutation of conjecture 4, and neither a construction nor a bound would decide it) [2026-12-27: (Y0) proved on paper, read twice, for large primes p with b = p·R, R ≤ p⁷, C4.36; (X) open] (2026-12-27; author 14:24–15:27 UTC, referee 15:29–15:53 UTC, repairs 16:01 UTC; `W3/C4-AP.md`, files `W3/c4ap/`; referee `W3/C4-AP-REFEREE.md`, files `W3/c4ap-ref/`)
 
 - **Limits first.** Written; one author, one referee; not in Lean. Nothing here proves or refutes conjecture 4, and neither
   outcome of this line would decide it: the pinned bound pays for the output, so an all-pass rectangle contradicts nothing
