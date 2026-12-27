@@ -163,4 +163,4 @@
 
 ## Leg C1 (R2: the band place, first leg: Fam.NoSmall and AuxDistribution)
 
-- State at 17:33, 2026-12-27 UTC (`date -u`): in progress. Tree checked clean on `main` at `f7e5b5d`, `STALE.txt` empty; editing `AuxDistribution`.
+- State at 17:44, 2026-12-27 UTC (`date -u`): in progress. `Fam.NoSmall`, `AuxDistribution` compiled (exit 0); recompiling the cone with `--stale` (152 left).

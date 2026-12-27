@@ -458,7 +458,55 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
-## C4.35 Conjecture 4, all-pass rectangles on valid lists: neither a bound that excludes large ones nor a construction; the two exact open statements (Y0) and (X) (ours; written, one author; one referee who re-derived every [P] statement and tested with its own programs; five errors of wording and scope found and repaired in one round, the repair round not re-read by the referee; the line closed by its kill criterion; NEITHER a proof NOR a refutation of conjecture 4, and neither a construction nor a bound would decide it) (2026-12-27; author 14:24–15:27 UTC, referee 15:29–15:53 UTC, repairs 16:01 UTC; `W3/C4-AP.md`, files `W3/c4ap/`; referee `W3/C4-AP-REFEREE.md`, files `W3/c4ap-ref/`)
+## C4.36 Conjecture 4, the suffix half of the three-part construction: (Y0) for every sufficiently large prime p with b = p·R, p⁶ ≤ R ≤ p⁷ (contributed by Lumen; pull request 204, issue 203; a written proof read twice here, no failing step, no counterexample, gaps of statement and constants filled; four Lean files of local lemmas, compiled here unmodified; threshold not effective; (X) open; decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/offset-words/`; checks `contrib-checks/pr204/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27e.md`; Lean compile `contrib-checks/compile-2026-12-27e/REPORT.md`)
+
+- **Limits first.** A theorem on paper, read twice (referee A line by line with the exponents and constants recomputed;
+  referee B rebuilt from Lemma D and the definitions, with an exact recursion of its own and mutants): not in Lean beyond
+  local lemmas, not machine-checked. The threshold on p is finite and NOT effective, astronomically large on the text's own
+  constants (which depend on the block length n = 800): the referees' estimates are at least exp(e^229/5) (A) and about
+  exp(0.4·e^1800) (B); they are estimates, not a threshold. The bound is below 1 at every size a computer reaches, so no
+  computation tests the theorem itself. Referee B did not check every constant of the §4 narrow-class estimate (referee A
+  re-derived §4); neither referee read the Lean proofs beyond their statements or the cited notes of TL.6. Nothing here
+  decides conjecture 4: (Y0) is one half of a sufficient condition for all-pass rectangles in one family (C4.35), the other
+  half (X) is open, and an all-pass rectangle contradicts nothing (C4.22). One output file of referee B (the log of its second
+  run) is not published.
+- **The statement** (referee A's recordable wording): for every sufficiently large prime p and every integer R prime to p
+  with p⁶ ≤ R ≤ p⁷, b = pR, L = ⌊(b+3)/5⌋, s = ⌊L/2⌋: at least p^(s−1)/(2·9^s) classes η mod p^s, p ∤ η, have the s low base-b
+  digits of y² and of y³ (y = R^s·η) 2s pairwise distinct nonzero digits. Hence (Y0) of `W3/C4-AP.md` §1.1 holds at
+  infinitely many bases b = p·2^α·5^γ of the family TZ3 (P₁ = p < b^(1/6); the size exponents of both sides positive, with
+  coefficients s/30 and s/60).
+- **The method** (as both referees confirm it). The tree of lifts: each lift of η fixes one new digit of each word inside an
+  offset class fixed by what is below; the lifts are weighted by the reciprocal of the fraction still available in each
+  class, and the weights are passed through a projection under the actual conditioning. Availability is tracked on a
+  polynomial family of short patterns, with the next offset prescribed, and controlled by an exponential potential with a
+  delayed charge. The point both referees attacked first: no error of size O(1/p) is summed over the s levels; a level
+  changes a test only when a new letter hits its tuple, a drift O((D + 1/p)/b) per level, with s ≤ b/10.
+- **Referee A.** Every explicit inequality recomputed (exactly where finite, by hand with the exponents written out where
+  asymptotic); the contributed counts 7,825, 3,072 and 9,529 recomputed; its own `check_a.py` (the CRT digits, 5,596 cases;
+  the root uniqueness on 32,640 primitive pairs; the line shift on 17,988 cases with a failing mutant; the class and offset
+  checks).
+- **Referee B.** `FIRST.md` written before reading; its own linear-time recursion for the tree, against direct arithmetic:
+  0 mismatches in 600 paths (the offset-sign mutant fails on all 150); mutants fail where they apply (two of them did not
+  trigger, as its report says); exact trees at the true pinned depth for b ≤ 90, at 1.10 to 1.36 times the model count; the
+  weighted mass against the projected mass within 2 % at toy depth; paths to the pinned depth up to p = 1009, with offset
+  loads following the random-digit law. In its own words, these runs cannot test an asymptotic claim.
+- **Gaps filled and observations.** The threshold (above); bound (1) needs i ≥ 160,600, covered by i ≥ d for large p; a
+  dropped constant in §3.2 (the TV-versus-L¹ factor; immaterial); the weight at level 0 is p²/((p−1)(p−2)), not 1 (covered).
+  Observations of both referees, not part of the statement: R ≥ p⁶ is never used (only R ≤ p⁷ and gcd(p, R) = 1), and the
+  9^s could be 4^s (not proved here).
+- **Compile.** The four files (`Lifts`, `Lines`, `Potential`, `Budget`, namespace `Lumen.Offset`) compile unmodified against
+  Lean 4.36.0 and Mathlib `fc4f59e5`, warnings as errors; the 11 public declarations (10 theorems and the definition `bank`)
+  depend on subsets of propext, Classical.choice and Quot.sound. `unique`: among the units mod p^k the congruence
+  2u + 3vX ≡ 0 has at most one solution. `lines`: when x moves by p^r·z, the square and cube lifts without their lowest r
+  base-pR digits shift by linear terms. `charge`: the potential inequality (7). `delayed`: a Grönwall-type bound with lag h,
+  the delayed summation of §6.2.
+- **What must not be said** (both verdicts): anything on (X), an all-pass rectangle, (Q), statement (b), P = 3, an explicit
+  base or threshold, conjecture 4; that the theorem is formalised.
+- **Slips of the referees.** A: `FIRST.md` written after a read call had returned the notes whole. B: looks at detached runs
+  before they were due, one edit on the first machine without the time limit, one run stopped by its recorded PID, one run
+  still going at hand-back (its copy here is partial).
+
+## C4.35 Conjecture 4, all-pass rectangles on valid lists: neither a bound that excludes large ones nor a construction; the two exact open statements (Y0) and (X) (ours; written, one author; one referee who re-derived every [P] statement and tested with its own programs; five errors of wording and scope found and repaired in one round, the repair round not re-read by the referee; the line closed by its kill criterion; NEITHER a proof NOR a refutation of conjecture 4, and neither a construction nor a bound would decide it) [2026-12-27: (Y0) proved on paper, read twice, for large primes p with b = p·R, R ≤ p⁷, C4.36; (X) open] (2026-12-27; author 14:24–15:27 UTC, referee 15:29–15:53 UTC, repairs 16:01 UTC; `W3/C4-AP.md`, files `W3/c4ap/`; referee `W3/C4-AP-REFEREE.md`, files `W3/c4ap-ref/`)
 
 - **Limits first.** Written; one author, one referee; not in Lean. Nothing here proves or refutes conjecture 4, and neither
   outcome of this line would decide it: the pinned bound pays for the output, so an all-pass rectangle contradicts nothing
@@ -484,7 +532,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   criterion. The rectangle is EMPTY at the TZ3 bases computed: 924 and 1410 (at 1410 the referee checked every
   residue-compatible pair, 349,221), and at 1830 none of 2,000 random prefixes is duplicate-free. Lemma TZ (d) is proved in
   its literal form; the wider claim that nothing else forces a 0 or a repeat into D(x) on TZ3 is open.
-- **(Y0)** (the referee's wording): let b = P·R with gcd(P, R) = 1, P ≥ 3, L = ⌊(b+3)/5⌋, s = ⌊L/2⌋; is there an integer η
+- **(Y0)** [2026-12-27: (Y0) proved on paper, read twice, for large primes p with b = p·R, R ≤ p⁷, C4.36; (X) open] (the referee's wording): let b = P·R with gcd(P, R) = 1, P ≥ 3, L = ⌊(b+3)/5⌋, s = ⌊L/2⌋; is there an integer η
   prime to P such that, with y = R^s·η, the s lowest base-b digits of y² and the s lowest base-b digits of y³ are 2s pairwise
   distinct nonzero digits? Wanted: infinitely many b with P < b^(1/6) (e.g. P = 3). Proved for b = 2P, P prime ≥ 5, and b = 15
   only (Lemma G), where TZ3 needs P < b^(1/6); found by computer at every base where the search finished (P = 3 at the 16

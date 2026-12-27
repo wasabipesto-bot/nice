@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 17:13 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 17:45 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,12 +27,12 @@ Updated 2026-12-27 17:13 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing open. Under check: the contribution `contrib/lumen/offset-words/` (a written proof of (Y0) for large primes p with b = p·R, p⁶ ≤ R ≤ p⁷; two independent reports and a compile pending; nothing of it is in the record yet; item 8 at P = 3 is unclaimed). In work here: a machine check of the candidate for bases with large
+- **(e) Claims and checks.** Claimed: nothing. Under check: nothing. In work here: a machine check of the candidate for bases with large
   prime-power components (Z12.15 to Z12.18; high-value items 3(b) and 3(d)). Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases all of whose prime-power components are large a candidate on paper, not compiled, Z12.15 to Z12.18. Pull requests
-  46 to 202 are checked and recorded; every
-  claim up to issue 201 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  46 to 204 are checked and recorded; every
+  claim up to issue 203 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -252,6 +252,11 @@ Updated 2026-12-27 17:13 UTC. To work on an item of section 2 or 3, first open a
   paper to every admissible b ≥ N all of whose whole prime-power components are at least a constant K ≥ e^(8·10⁹) (K, N not
   effective); conditional on the census with its known gap, on rewirings not compiled and on cited inputs; not a theorem of
   the record (`contrib/lumen/linear-guard/`; `EXPERIMENTS.md` Z12.18).
+- **(Y0) for large primes** (contributed by Lumen, pull request 204, checked twice here: `contrib-checks/pr204/`): for every
+  sufficiently large prime p (threshold not effective) and R prime to p with p⁶ ≤ R ≤ p⁷, b = pR, many η give 2s pairwise
+  distinct nonzero low digits of y², y³ (y = R^s·η): the suffix half of C4.35's construction at infinitely many bases; a
+  written proof read twice, four Lean files of local lemmas; nothing about (X) or conjecture 4 (`contrib/lumen/offset-words/`;
+  `EXPERIMENTS.md` C4.36).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -280,9 +285,10 @@ not part of that check.
    rectangle with sides at least 2^(c·b) at infinitely many b, or a bound that excludes one. Known: the bound of C4.34
    (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned lengths and
    allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real lists at small
-   bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in one three-part family a construction is
-   reduced to two exact open statements, (Y0) and (X) (`W3/C4-AP.md` §1.1; items 8 and 9 below), and its rectangle is empty
-   at the bases computed (C4.35); (c) any lemma toward the bound of
+   bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in one three-part family a construction
+   lacks on paper only the prefix count (X) (item 8 below; `W3/C4-AP.md` §1.1): the suffix half (Y0) is proved on paper at
+   infinitely many of its bases (C4.36, contributed; threshold not effective), and the rectangle is empty at the bases
+   computed (C4.35); a side question of low value: (Y0) at a small fixed P such as P = 3, proved only for b = 2P and b = 15; (c) any lemma toward the bound of
    SMK_≥ (no method toward it is in the record). On the refuting side nothing is known without a hardness assumption: the
    pinned bound pays for the output, so (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each, every
    pair passing) contradicts nothing by itself; it is only necessary for a pointwise reduction from Orthogonal Vectors, which
@@ -340,16 +346,12 @@ not part of that check.
    Conjecture T in every large base (TL.6, TB.13: about exp(exp(10^1238))) and the tail law at 2q (TL.5: e^2760).
 7. **A measured saving at base 64** (2(g), 4): a listing method that does the base-64 join in fewer pair tests than the
    plain join, by measurement. The asymptotic methods on record save nothing at any computable base (C4.2).
-8. **(Y0) at P = 3** (item 1 (b); C4.35; the variant with a growing prime P is under check, pull request 204): for b = 3R with 3 ∤ R, L = ⌊(b+3)/5⌋, s = ⌊L/2⌋, is there an integer η prime to 3
-   such that, with y = R^s·η, the s lowest base-b digits of y² and of y³ are 2s pairwise distinct nonzero digits, at
-   infinitely many such b? Elementary; proved only for b = 2P (P prime ≥ 5) and b = 15; found by computer at every base where
-   the search finished. Settling it gives or denies one half of a construction of all-pass rectangles; it decides nothing
-   about conjecture 4 itself.
-9. **(X)** (item 1 (b); stated exactly in `W3/C4-AP.md` §1.1): for b = P₁P₂Q (pairwise coprime, P₁ ≥ 3), count the multiples
+8. **(X)** (item 1 (b); stated exactly in `W3/C4-AP.md` §1.1; the one missing half of C4.35's construction, at bases
+   b = p·2^α·5^γ compatible with C4.36): for b = P₁P₂Q (pairwise coprime, P₁ ≥ 3), count the multiples
    x of one modulus Mx in [U/b, U), in one class mod b − 1, whose list D(x) of common leading digits of the squares and
    cubes of the ends of [xB, xB + B) is duplicate-free inside a prescribed set of b − 1 − 2s digits; wanted: at least
-   2^(b^c) of them (or 2^(cb) with one prescribed set) at infinitely many b. With (Y0) it gives all-pass rectangles
-   (C4.35, Theorem TZ); it decides nothing about conjecture 4 itself.
+   2^(b^c) of them (or 2^(cb) with one prescribed set) at infinitely many b. With (Y0), proved on paper at those bases
+   (C4.36), it gives all-pass rectangles (C4.35, Theorem TZ); it decides nothing about conjecture 4 itself.
 
 ### Problems posed to the contributor (2026-12-21)
 

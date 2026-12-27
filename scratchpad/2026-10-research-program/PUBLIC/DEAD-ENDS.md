@@ -141,9 +141,9 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   inputs with both sides at least (b·2^b)^(1−2δ)), which conjecture 4 implies and which is not shown easier than the dense
   bound. `W3/C4-WQR.md`, `W3/C4-WQR-REFEREE.md`.
 - [P/J] **All-pass rectangles on valid lists, a construction or a bound that excludes large ones (C4.35).** Neither outcome
-  would decide conjecture 4. A three-part separated family TZ3 reduces (Q) and statement (b) of C4.32 to (Y0), proved only for
-  b = 2P and b = 15 and found at every base where the search finished, and a prefix count (X) that no counting method in the
-  record reaches (they count over all roots, or progressions of step at most b, in prime-power bases, or at other digit
+  would decide conjecture 4. A three-part separated family TZ3 reduces (Q) and statement (b) of C4.32 to (Y0), proved for
+  b = 2P and b = 15 and on paper also for large primes p with b = p·R, R ≤ p⁷ (C4.36), and a prefix count (X) that no counting
+  method in the record reaches (they count over all roots, or progressions of step at most b, in prime-power bases, or at other digit
   positions); its rectangle is empty at the bases computed. On the bound side nothing below the B^(1/2) of C4.34; arguments
   that use only a common set missed by every window stop at B^(1/9 − o(1)). On real lists at b ≤ 30 the largest all-pass
   rectangles have smaller side at most 7. `W3/C4-AP.md`, `W3/C4-AP-REFEREE.md`.

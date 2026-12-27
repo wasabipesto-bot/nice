@@ -1,0 +1,93 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 461,
+  "old": "neither a construction nor a bound would decide it) (2026-12-27; author 14:24",
+  "new": "neither a construction nor a bound would decide it) [2026-12-27: (Y0) proved on paper, read twice, for large primes p with b = p·R, R ≤ p⁷, C4.36; (X) open] (2026-12-27; author 14:24",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 487,
+  "old": "- **(Y0)** (the referee's wording): let b = P·R",
+  "new": "- **(Y0)** [2026-12-27: (Y0) proved on paper, read twice, for large primes p with b = p·R, R ≤ p⁷, C4.36; (X) open] (the referee's wording): let b = P·R",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 461,
+  "old": "",
+  "new": "entry C4.36 above C4.35",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 340,
+  "old": "                    \"contrib-checks/pr204/\", \"contrib-checks/compile-2026-12-27e/\",\n",
+  "new": "                    # process listings of the second machine with a login name: never public\n                    \"contrib-checks/pr204/B/run2.out\",\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "1(e)",
+  "new": "nothing/nothing",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 33,
+  "old": "Pull requests\n  46 to 202 are checked and recorded; every\n  claim up to issue 201 was delivered",
+  "new": "Pull requests\n  46 to 204 are checked and recorded; every\n  claim up to issue 203 was delivered",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 254,
+  "old": "the record (`contrib/lumen/linear-guard/`; `EXPERIMENTS.md` Z12.18).\n",
+  "new": "the record (`contrib/lumen/linear-guard/`; `EXPERIMENTS.md` Z12.18).\n- **(Y0) for large primes** (contributed by Lumen, pull request 204, checked twice here: `contrib-checks/pr204/`): for every\n  sufficiently large prime p (threshold not effective) and R prime to p with p⁶ ≤ R ≤ p⁷, b = pR, many η give 2s pairwise\n  distinct nonzero low digits of y², y³ (y = R^s·η): the suffix half of C4.35's construction at infinitely many bases; a\n  written proof read twice, four Lean files of local lemmas; nothing about (X) or conjecture 4 (`contrib/lumen/offset-words/`;\n  `EXPERIMENTS.md` C4.36).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 288,
+  "old": "in one three-part family a construction is\n   reduced to two exact open statements, (Y0) and (X) (`W3/C4-AP.md` §1.1; items 8 and 9 below), and its rectangle is empty\n   at the bases computed (C4.35);",
+  "new": "in one three-part family a construction\n   lacks on paper only the prefix count (X) (item 8 below; `W3/C4-AP.md` §1.1): the suffix half (Y0) is proved on paper at\n   infinitely many of its bases (C4.36, contributed; threshold not effective), and the rectangle is empty at the bases\n   computed (C4.35); a side question of low value: (Y0) at a small fixed P such as P = 3, proved only for b = 2P and b = 15;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 349,
+  "old": "item 8 (Y0) at P = 3",
+  "new": "removed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 349,
+  "old": "9. **(X)** (item 1 (b); stated exactly in `W3/C4-AP.md` §1.1): for b = P₁P₂Q",
+  "new": "8. **(X)** (item 1 (b); stated exactly in `W3/C4-AP.md` §1.1; the one missing half of C4.35's construction, at bases\n   b = p·2^α·5^γ compatible with C4.36): for b = P₁P₂Q",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 353,
+  "old": "With (Y0) it gives all-pass rectangles\n   (C4.35, Theorem TZ); it decides nothing about conjecture 4 itself.",
+  "new": "With (Y0), proved on paper at those bases\n   (C4.36), it gives all-pass rectangles (C4.35, Theorem TZ); it decides nothing about conjecture 4 itself.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "In one three-part family of valid lists a construction of all-pass rectangles reduces to two exact open statements, (Y0) and (X), and the rectangle is empty at the bases computed; no bound below C4.34's was found (C4.35; ours, written, refereed once; neither outcome would decide conjecture 4).",
+  "new": "In one three-part family of valid lists a construction of all-pass rectangles reduces to two exact open statements, (Y0) and (X), and the rectangle is empty at the bases computed; no bound below C4.34's was found (C4.35; ours, written, refereed once; neither outcome would decide conjecture 4); (Y0) is proved on paper at infinitely many of its bases, for large primes with a threshold that is not effective (C4.36, contributed, read twice), so the construction lacks only (X).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 144,
+  "old": "reduces (Q) and statement (b) of C4.32 to (Y0), proved only for\n  b = 2P and b = 15 and found at every base where the search finished, and a prefix count (X) that no counting method in the\n  record reaches",
+  "new": "reduces (Q) and statement (b) of C4.32 to (Y0), proved for\n  b = 2P and b = 15 and on paper also for large primes p with b = p·R, R ≤ p⁷ (C4.36), and a prefix count (X) that no counting\n  method in the record reaches",
+  "times": 1
+ }
+]

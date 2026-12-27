@@ -1,0 +1,15 @@
+import AuxDistribution
+open AuxNiceness.C3.Cost.Mid
+#check @BoxAC
+#check @no_smallAC
+#check @rationalAC
+#check @slope_testAC
+#check @actual_slopeAC
+#check @poly_testAC
+#check @ScaleAC
+#check @ScaleAC.box
+#check @slope_seriesAC
+#check @polynomial_feeAC
+#check @actual_scaleAC
+#check @distributionAC
+#check @edgeAC

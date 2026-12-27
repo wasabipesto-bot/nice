@@ -10,6 +10,7 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
 - **Recorder, 2026-12-27 06:19 UTC (round 155):** C4.32 recorded; pointers C4.3, C4.24; Z12.15 second readings (bracket and bullet); OPEN (1(e), item 1, 2(iii), 3(d), 2(g)), DEAD-ENDS (C4.24 item, new C4.32 item), README, RESULTS; not pushed.
 - **Recorder, 2026-12-27 12:38 UTC (round 156):** C4.33, C4.34, Z12.16, Z12.17 recorded (pull requests 194 to 200); pointers C4.31, C4.27, C4.26, C4.32, Z12.15; correction line in `Z12/N12-LARGE-COMPONENTS.md` §1; OPEN, README, RESULTS, DEAD-ENDS current; publish.py (exclusions, pr200/A/port.py out); not pushed.
 - **Recorder, 2026-12-27 16:26 UTC (round 157):** C4.35 and Z12.18 recorded (notes 157, 158); pointers C4.32, C4.22, C4.4, Z12.15 to Z12.17; OPEN (1(e), contributed list, lead paragraph, item 1 (b), 3(d), new items 8, 9, P13), DEAD-ENDS, README, RESULTS; publish.py; compile report 27d held back; not pushed.
+- **Recorder, 2026-12-27 17:45 UTC (round 158):** C4.36 recorded (note 159); pointers at C4.35 (title, (Y0)); OPEN (1(e), contributed list, item 1 (b), item 8 (Y0) removed, (X) now item 8), README, DEAD-ENDS; publish.py (pr204/B/run2.out excluded); not pushed.
 
 ## 2026-12-27: recorder round 149
 
