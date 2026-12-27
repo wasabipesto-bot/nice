@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 16:26 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 16:49 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,7 +27,7 @@ Updated 2026-12-27 16:26 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing. Under check: nothing. In work here: a machine check of the candidate for bases with large
+- **(e) Claims and checks.** Claimed: (Y0) for a growing prime P in the range the three-part family needs, a variant of item 8 of section 2 (issue 203; the case P = 3 is unclaimed). Under check: nothing. In work here: a machine check of the candidate for bases with large
   prime-power components (Z12.15 to Z12.18; high-value items 3(b) and 3(d)). Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases all of whose prime-power components are large a candidate on paper, not compiled, Z12.15 to Z12.18. Pull requests
@@ -340,7 +340,7 @@ not part of that check.
    Conjecture T in every large base (TL.6, TB.13: about exp(exp(10^1238))) and the tail law at 2q (TL.5: e^2760).
 7. **A measured saving at base 64** (2(g), 4): a listing method that does the base-64 join in fewer pair tests than the
    plain join, by measurement. The asymptotic methods on record save nothing at any computable base (C4.2).
-8. **(Y0) at P = 3** (item 1 (b); C4.35): for b = 3R with 3 ∤ R, L = ⌊(b+3)/5⌋, s = ⌊L/2⌋, is there an integer η prime to 3
+8. **(Y0) at P = 3** (item 1 (b); C4.35; the variant with a growing prime P is claimed, issue 203): for b = 3R with 3 ∤ R, L = ⌊(b+3)/5⌋, s = ⌊L/2⌋, is there an integer η prime to 3
    such that, with y = R^s·η, the s lowest base-b digits of y² and of y³ are 2s pairwise distinct nonzero digits, at
    infinitely many such b? Elementary; proved only for b = 2P (P prime ≥ 5) and b = 15; found by computer at every base where
    the search finished. Settling it gives or denies one half of a construction of all-pass rectangles; it decides nothing
