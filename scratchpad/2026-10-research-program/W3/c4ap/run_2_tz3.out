@@ -1,0 +1,20 @@
+b=1410 P1=3 P2=47 Q=10 L=282 s=141 e=0 exps=((282, 0), (140, 71), (71, 106)) |F_x|=24986
+  (Y0) with P=3: found=True nodes=530
+  twin class in the zero window: 10803 suffixes; per residue mod b-1 >= 7
+  pinned checks on 40 suffixes x 5 prefixes: failures=0
+  prefixes all 24986: mean |D|=280.77 share with 0 in D=0.632 (model 0.181); duplicate-free=0 (model log2 share -43.2); and 0-free=0; and outside E0+{0}=0 (model log2 share -146.0)
+b=1830 P1=3 P2=61 Q=10 L=366 s=183 e=0 exps=((366, 0), (182, 92), (92, 137)) |F_x|=296416
+  (Y0) with P=3: found=True nodes=656
+  twin class in the zero window: 2854292737 suffixes; per residue mod b-1 >= 1560575
+  pinned checks on 40 suffixes x 5 prefixes: failures=0
+  prefixes sampled 30000: mean |D|=364.78 share with 0 in D=0.632 (model 0.181); duplicate-free=0 (model log2 share -56.2); and 0-free=0; and outside E0+{0}=0 (model log2 share -189.6)
+b=3354 P1=3 P2=86 Q=13 L=671 s=335 e=1 exps=((671, 0), (335, 168), (168, 252)) |F_x|=174273680367912130738039806312
+  (Y0) with P=3: found=True nodes=1166
+  twin class in the zero window: 101356695998043884862001 suffixes; per residue mod b-1 >= 30228659707141033361
+  pinned checks on 40 suffixes x 5 prefixes: failures=0
+  prefixes sampled 30000: mean |D|=670.00 share with 0 in D=0.245 (model 0.181); duplicate-free=0 (model log2 share -103.5); and 0-free=0; and outside E0+{0}=0 (model log2 share -347.8)
+b=7872 P1=3 P2=64 Q=41 L=1575 s=787 e=1 exps=((1575, 0), (787, 394), (394, 591)) |F_x|=5604500137534676770871046673720748554978050649738721564779613684044142286745186802366444744395543924638681668575192047662803765465782196962512793514998888917149643242513092713642398924690952175814654945937975122414031498210402685114044251092519209400058705221003
+  (Y0) with P=3: found=True nodes=2768
+  twin class in the zero window: 144568 suffixes; per residue mod b-1 >= 18
+  pinned checks on 40 suffixes x 5 prefixes: failures=0
+  prefixes sampled 2000: mean |D|=1574.00 share with 0 in D=0.210 (model 0.181); duplicate-free=0 (model log2 share -243.7); and 0-free=0; and outside E0+{0}=0 (model log2 share -817.7)

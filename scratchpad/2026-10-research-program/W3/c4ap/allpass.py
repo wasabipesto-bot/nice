@@ -72,10 +72,10 @@ def max_min_side(nbr, cap):
     """largest m with m suffixes sharing >= m prefix neighbours; returns (m, exact?)"""
     nodes = [0]
     hit = [False]
-    order = sorted(range(len(nbr)), key=lambda i: -bin(nbr[i]).count('1'))
+    order = sorted(range(len(nbr)), key=lambda i: -(nbr[i]).bit_count())
 
     def exists(mm):
-        cand = [i for i in order if bin(nbr[i]).count('1') >= mm]
+        cand = [i for i in order if (nbr[i]).bit_count() >= mm]
 
         def dfs(start, C, depth):
             if depth == mm:
@@ -86,7 +86,7 @@ def max_min_side(nbr, cap):
                     hit[0] = True
                     return False
                 C2 = C & nbr[cand[k]]
-                if bin(C2).count('1') >= mm and len(cand) - k >= mm - depth:
+                if (C2).bit_count() >= mm and len(cand) - k >= mm - depth:
                     if dfs(k + 1, C2, depth + 1):
                         return True
             return False
@@ -126,7 +126,7 @@ def single_mask(b, s, m, R, xs, ys, nbr):
                     C = imask
                     for t in sub:
                         C &= rows[t]
-                    c = bin(C).count('1')
+                    c = (C).bit_count()
                     if c == 0:
                         continue
                     if min(k, c) > best_min or (min(k, c) == best_min and k * c > best_prod):
@@ -146,11 +146,11 @@ def single_mask(b, s, m, R, xs, ys, nbr):
 
 def main():
     b = int(sys.argv[1])
-    cap = int(sys.argv[2]) if len(sys.argv) > 2 else 20_000_000
+    cap = min(int(sys.argv[2]) if len(sys.argv) > 2 else 20_000_000, 5_000_000)
     t0 = time.time()
     L, s, m, R, xs, ys, xmask, nbr = build(b)
-    Z = sum(bin(v).count('1') for v in nbr)
-    degy = max((bin(v).count('1') for v in nbr), default=0)
+    Z = sum((v).bit_count() for v in nbr)
+    degy = max(((v).bit_count() for v in nbr), default=0)
     degx = 0
     if xs:
         cnt = [0] * len(xs)

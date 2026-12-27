@@ -14,7 +14,7 @@ for b in map(int, sys.argv[1:]):
     lo, hi = b ** (s + e - 1), b ** (s + e)
     for a in range(1, s + e):
         xs = range(-(-lo // b ** a), (hi - 1) // b ** a + 1)
-        if len(xs) > 3000:
+        if xs.stop - xs.start > 3000:
             xs = [rng.randrange(xs.start, xs.stop) for _ in range(3000)]
         z = sum(0 in D_list(b, b ** a * xp) for xp in xs)
         print(f"b={b} s={s} e={e} a={a} 2a>=s+e+2:{2 * a >= s + e + 2} tested={len(xs)} with_0_in_D={z}")

@@ -33,6 +33,18 @@ may take the pilot's changes over). Your leg's rows: `Z12/n13/work-table.tsv` an
    prime-power theorems must still follow under the changed rule (`primePow_sites` compiles): if they do not, the
    rule becomes a parameter.
 6. `Lumen.Band.band_separate` is wired in leg C2 at once; Lemma N12.5 is not formalised; leg D1 falls away.
+7. The reading leg B0 is in (`Z12/N13-B0-READING.md`; read it whole if your leg is B2, B3a, B3b, B4, D2, G1 or G2):
+   the prime enters the transfer chain only through the moduli, the active count and the divisor bound; no use
+   without a replacement on paper. Binding from it: legs B3b and B4 take the hypotheses of its section "What legs
+   B3b and B4 should assume" (top modulus, fibre modulus, a saving S separate from the scale X, the count
+   hypothesis; the predicate (T1) to (T3) on b); `mixCost`, `cost_square`, `rate_step` (B3b) and `exterior_bound`
+   (B4) join the restated set; `inventory_low` may stay prime-power; the size hypothesis `8192 ≤ s` of the chain is
+   replaced by the rate condition (T3) itself. `comp_active_count` is the per-component reduction to
+   `pp_active_count` (which holds for every prime, 2 and 3 included, with constant 2).
+8. A side leg (B3a and other stand-alone `Fam.*` lemmas, when the prompt says "side leg") works in a directory of
+   its own, `~/research/nice1-fam/side/<leg>/`, compiles only its own files against the read-only snapshot `base/`
+   (never the working tree), makes no commit and no patch, and leaves its finished Lean files there for the wiring
+   leg to copy in; steps 2 to 5 above apply to it only as far as they do not touch `tree/`.
 
 ## Stop rules (written before the legs)
 
