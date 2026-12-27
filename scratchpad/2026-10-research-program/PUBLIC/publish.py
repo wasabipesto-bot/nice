@@ -389,6 +389,7 @@ EXCLUDE_PREFIXES = (
                       # NOTES: placeholders and an internal plan
                     "F6R/BRIEF-LEG.md",
                     # referee work in progress since 2026-12-15 04:58 (remove each pair when both reports are in and read):
+                    "contrib-checks/pr210/", "contrib-checks/compile-2026-12-27h/",
                     "F12S/conj12s/",   # pinned to the audited INT11 copy below
                     )
 
