@@ -1,0 +1,149 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "no existence theorem) (2026",
+  "new": "no existence theorem) [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18] (2026",
+  "times": 2
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 90,
+  "old": "Z12.17; both conditional, not compiled]",
+  "new": "Z12.17; both conditional, not compiled] [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18]",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 556,
+  "old": "so it does not exclude sides 2^(c·b)].",
+  "new": "so it does not exclude sides 2^(c·b)] [2026-12-27: reduced in one three-part family to two exact open statements, C4.35; not settled].",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 1172,
+  "old": "a yes to (Q) contradicts nothing (the pinned bound",
+  "new": "a yes to (Q) contradicts nothing [2026-12-27: reduced in one three-part family to two exact open statements, C4.35; not settled] (the pinned bound",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 3173,
+  "old": "*(Q) Are there c > 0",
+  "new": "[2026-12-27: reduced in one three-part family to two exact open statements, C4.35; not settled] *(Q) Are there c > 0",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 411,
+  "old": "",
+  "new": "entry C4.35 above C4.34",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entry Z12.18 above Z12.17",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 340,
+  "old": "                    \"contrib-checks/pr202/\", \"contrib-checks/compile-2026-12-27d/\",\n",
+  "new": "                    # an empty output file of a run that hit its timeout\n                    \"contrib-checks/pr202/A/out.txt\",\n                    # the compile report names another agent's work on the second machine; held back for the coordinator\n                    \"contrib-checks/compile-2026-12-27d/REPORT.md\",\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "1(e) claimed/under check",
+  "new": "nothing/nothing",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "In work here: (i) a machine check of the candidate for bases with large\n  prime-power components (Z12.15 to Z12.17): a Lean compile of the generalised existence proof with the family in place,\n  first with the four places as explicit hypotheses (high-value items 3(b) and 3(d)); (ii) conjecture 4: all-pass\n  rectangles on valid lists, a bound that excludes sides 2^(c·b) or a construction (high-value item 1, statement (b)). ",
+  "new": "In work here: a machine check of the candidate for bases with large\n  prime-power components (Z12.15 to Z12.17): a Lean compile of the generalised existence proof with the family in place,\n  first with the four places as explicit hypotheses (high-value items 3(b) and 3(d)). ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 34,
+  "old": "Z12.15 to Z12.17. Pull requests\n  46 to 200 are checked and recorded; every\n  claim up to issue 199 was delivered",
+  "new": "Z12.15 to Z12.18. Pull requests\n  46 to 202 are checked and recorded; every\n  claim up to issue 201 was delivered",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 250,
+  "old": "conditional, not compiled, not a theorem of the record (`contrib/lumen/band-ratio/`; `EXPERIMENTS.md` Z12.17).\n",
+  "new": "conditional, not compiled, not a theorem of the record (`contrib/lumen/band-ratio/`; `EXPERIMENTS.md` Z12.17).\n- **Every whole prime-power component above a constant** (contributed by Lumen, pull request 202, checked twice here:\n  `contrib-checks/pr202/`): a written argument with five Lean files of local arithmetic; it extends the candidate Z12.15 on\n  paper to every admissible b ≥ N all of whose whole prime-power components are at least a constant K ≥ e^(8·10⁹) (K, N not\n  effective); conditional on the census with its known gap, on rewirings not compiled and on cited inputs; not a theorem of\n  the record (`contrib/lumen/linear-guard/`; `EXPERIMENTS.md` Z12.18).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 274,
+  "old": "item 1 (b)",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 261,
+  "old": "The targets that would change the record most, each with the item below that carries the definitions and the state. A claim\nnames the item (for example `claim: P16`).\n",
+  "new": "The targets that would change the record most, each with the item below that carries the definitions and the state. A claim\nnames the item (for example `claim: P16`).\n\nFirst, what would turn the candidates on paper for bases with large prime-power components (Z12.15 to Z12.18) into theorems:\na machine check of the generalised existence proof with the family in place (in work here for the families with large\ncomponents, items 3(b) and 3(d)); the transfer by weighted drift at components of constant size (Z12.18) is written only and\nnot part of that check.\n\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 319,
+  "old": "item 3(d)",
+  "new": "rewritten",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 342,
+  "old": "7. **A measured saving at base 64** (2(g), 4): a listing method that does the base-64 join in fewer pair tests than the\n   plain join, by measurement. The asymptotic methods on record save nothing at any computable base (C4.2).\n",
+  "new": "7. **A measured saving at base 64** (2(g), 4): a listing method that does the base-64 join in fewer pair tests than the\n   plain join, by measurement. The asymptotic methods on record save nothing at any computable base (C4.2).\n8. **(Y0) at P = 3** (item 1 (b); C4.35): for b = 3R with 3 ∤ R, L = ⌊(b+3)/5⌋, s = ⌊L/2⌋, is there an integer η prime to 3\n   such that, with y = R^s·η, the s lowest base-b digits of y² and of y³ are 2s pairwise distinct nonzero digits, at\n   infinitely many such b? Elementary; proved only for b = 2P (P prime ≥ 5) and b = 15; found by computer at every base where\n   the search finished. Settling it gives or denies one half of a construction of all-pass rectangles; it decides nothing\n   about conjecture 4 itself.\n9. **(X)** (item 1 (b); stated exactly in `W3/C4-AP.md` §1.1): for b = P₁P₂Q (pairwise coprime, P₁ ≥ 3), count the multiples\n   x of one modulus Mx in [U/b, U), in one class mod b − 1, whose list D(x) of common leading digits of the squares and\n   cubes of the ends of [xB, xB + B) is duplicate-free inside a prescribed set of b − 1 − 2s digits; wanted: at least\n   2^(b^c) of them (or 2^(cb) with one prescribed set) at infinitely many b. With (Y0) it gives all-pass rectangles\n   (C4.35, Theorem TZ); it decides nothing about conjecture 4 itself.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 484,
+  "old": "every place is replaced on paper, a candidate not\n  compiled, Z12.15 to Z12.17;",
+  "new": "every place is replaced on paper, a candidate not\n  compiled, Z12.15 to Z12.17, and on paper also when every whole component is above a constant, Z12.18;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 142,
+  "old": "  bound. `W3/C4-WQR.md`, `W3/C4-WQR-REFEREE.md`.\n",
+  "new": "  bound. `W3/C4-WQR.md`, `W3/C4-WQR-REFEREE.md`.\n- [P/J] **All-pass rectangles on valid lists, a construction or a bound that excludes large ones (C4.35).** Neither outcome\n  would decide conjecture 4. A three-part separated family TZ3 reduces (Q) and statement (b) of C4.32 to (Y0), proved only for\n  b = 2P and b = 15 and found at every base where the search finished, and a prefix count (X) that no counting method in the\n  record reaches (they count over all roots, or progressions of step at most b, in prime-power bases, or at other digit\n  positions); its rectangle is empty at the bases computed. On the bound side nothing below the B^(1/2) of C4.34; arguments\n  that use only a common set missed by every window stop at B^(1/9 − o(1)). On real lists at b ≤ 30 the largest all-pass\n  rectangles have smaller side at most 7. `W3/C4-AP.md`, `W3/C4-AP-REFEREE.md`.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "single-mask all-pass rectangles with sides 2^(c·b).",
+  "new": "+ C4.35 sentence",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "both contributed and conditional on wirings not compiled; read as text, not compiled, not a theorem of the record.",
+  "new": "both contributed and conditional on wirings not compiled; read as text, not compiled, not a theorem of the record. A further contributed argument (Z12.18, checked twice) would extend it on paper to every admissible base above a threshold all of whose whole prime-power components are at least a constant K ≥ e^(8·10⁹), under the same kind of conditions; K and the threshold are not effective, and nothing is said at b = 2ℓ.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 156,
+  "old": "conditional, not compiled: `contrib/lumen/band-ratio/NOTES.md`, `contrib/lumen/joint-retention/NOTES.md`)",
+  "new": "conditional, not compiled: `contrib/lumen/band-ratio/NOTES.md`, `contrib/lumen/joint-retention/NOTES.md`; and, on paper, to every admissible base above a threshold all of whose whole prime-power components are at least a constant K ≥ e^(8·10⁹), contributed, conditional, not compiled, K and the threshold not effective: `contrib/lumen/linear-guard/NOTES.md`)",
+  "times": 1
+ }
+]

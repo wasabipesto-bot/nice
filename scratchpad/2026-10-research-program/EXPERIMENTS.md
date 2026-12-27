@@ -5,7 +5,57 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
-## Z12.17 The separation step for two scales of one base: `band_separate` (in Lean, local) replaces the single comparison of Lemma N12.5 and extends the candidate of Z12.15, on paper, for b = p·q from q < p⁹ to q ≤ p³⁹ (contributed by Lumen; pull request 200, issue 199; the lemma compiled here unmodified, both referees: sound; the extension conditional on a rewiring that is not compiled, on the census and on its known gap; NOT a theorem of the record; no existence theorem) (2026-12-27; `contrib/lumen/band-ratio/`; checks `contrib-checks/pr200/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
+## Z12.18 Conjecture 1 beyond prime powers, on paper: a constant lower bound on every whole prime-power component would suffice (contributed by Lumen; pull request 202, issue 201; a written argument read by two referees here, no error, no counterexample; five Lean files compiled here unmodified, carrying local arithmetic and the logical consequences, the analytic steps and the assembly hypotheses there or absent; conditional; NOT a theorem of the record and not an existence theorem; nothing effective; nothing at b = 2ℓ) (2026-12-27; `contrib/lumen/linear-guard/`; checks `contrib-checks/pr202/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27d.md`; Lean compile `contrib-checks/compile-2026-12-27d/`)
+
+- **Limits first.** A written argument by the contributor, read by two independent referees (A line by line with every
+  inequality recomputed in exact arithmetic; B rebuilt from the cited sources with programs of its own, mutants fail): no
+  error, no counterexample. Conditional on: (1) the census of Z12.15 read as text, with its known gap G1; (2) changes of
+  statements and calls that are written and not compiled (the clearing hypothesis passed down to the replacement of
+  `clear_dyadic`; the use of `high_first` in `independent_bound` replaced by the weighted drift; the ratio and retention
+  fields of Z12.16 and Z12.17); (3) `BridgeInput` as in Z12.15; (4) the cited inputs (Proposition TV, the weighted
+  consumer, the start counts of `joint-retention`, the separation of `band-ratio`, the retention test); (5) the cut window
+  as read from the earlier cross-reading, not from the compiled sources. Not a theorem of the record; no existence theorem;
+  nothing effective; nothing at b = 2ℓ or at any base with a whole component below the constant K.
+- **The statement the record may state** (both verdicts): there are constants K, N, not effective, with
+  K ≥ max(2^200, e^(4C₀/η)) (C₀ = 100000001, η the proof's mixing parameter, η ≤ 1/20, so K ≥ e^(8·10⁹)), such that every
+  b ≥ N with b mod 4 ≠ 3, b mod 5 ≠ 1 and every whole prime-power component p^(v_p(b)) ≥ K WOULD have a nice number, under the
+  conditions above. Consequences (proved implications in Lean, `multiples`, `progression`, given that conditional assembly as
+  a hypothesis): every positive multiple of M = 20(N+1)(K!)^K; a set of bases of positive LOWER density, at least
+  (1/4 + 1/D₂)(3/5 + 1/D₅)·Π_{p<K, p≠2,5}(1 − 1/p + 1/D_p) with D_p the least power of p that is ≥ K (K ≥ 6; referee B).
+  The η-free special case: every admissible b ≥ 2^120000 all of whose whole components satisfy A_p^40 ≥ b, with any number
+  of components.
+- **The three mechanisms.** The guard: the cut window gives 4a ≥ ηb once ηb ≥ 20, so a component above e^(4C₀/η) clears every
+  small frequency at every cut, even below the fortieth root of b. The low side: the start needs only a constant scale
+  (Λ ≥ 2^64 from a component ≥ 2^200), and the divisor loss of Proposition TV is charged to each component separately, so the
+  number of components does not enter. The transfer, a paper replacement: the drift summed over the depth is geometric once
+  every component exceeds 2^96 and is below the budget at 2^200, with no factor b, τ(b) or number of components.
+- **Referee A.** Every inequality in exact arithmetic: the guard on 12,709,324 cuts over six values of η, least ratio
+  4a/(ηb) = 1.107, both mutants fail; the clearing criterion on 2,392,000 cases; the per-mode survival exhaustively (largest
+  Pr·J = 3 against the 7 used); the drift bound per inventory, T_1152 = 2^(−4608); the mutant c = 2^96 diverges; the 25 rows
+  against the assembly (no row needs a component bound in terms of b); the density by exact counts over one period at
+  K = 6, 8, 10.
+- **Referee B.** `FIRST.md` written before reading; the guard to b = 2·10⁵ at five values of η (worst ηb/a 3.615); the
+  clearing criterion on 31,059 cases (its mutant fails 82 times); an exact toy model of the transfer with the product
+  structure over the components (0 mismatches of the per-mode probability with the product over primes); its attempt at a
+  counterexample with many components near the constant fails (components near 2^96 diverge, at 2^110 and above the sum is
+  below 1/1000); the density formula against its own enumeration for K = 6 to 10.
+- **Slips of the notes** (none load-bearing): "at most seven classes" where at most four occur; L ≥ (b−2)/5 where (b−1)/5
+  holds; a 2^200 that is not needed for the divisor bound; a wording gap at the hypothesis of Proposition TV (it needs
+  m ≥ 192, i.e. i ≥ 1152, stated elsewhere).
+- **What must not be said** (both verdicts): a theorem; an effective K or N; anything about a base with a whole component
+  below K (b = 2ℓ, 3ℓ, a bounded component such as v₂(b) = 1); that the compiled transfer chain (`block_step`, `transfer`)
+  holds at components of constant size: it does not, and the notes do not claim it.
+- **Not read.** Referee A: the port's sources, the proof of Proposition TV, the Lean bodies of Z12.16 and Z12.17, the checks of
+  pull requests 198 and 200; referee B: the port (the cut window), the proofs of TV and of the weighted consumer, the start
+  counts of pull request 198, the SceneAG branch count. Slips of the referees: two runs of A ended by their own timeouts;
+  one of B's mutants (β = me) was not discriminating, said so.
+- **Compile.** The five files (`Guard`, `Clearing`, `Components`, `Transfer`, `Family`) compile unmodified against our Lean and
+  Mathlib, warnings as errors; the 18 public theorems depend on subsets of propext, Classical.choice and Quot.sound; the
+  assembly is the explicit hypothesis `assembly` of `cutoff` and `progression`.
+- **Effect on the open list** (conditional, on paper): 3(d1) answered; 3(d2) answered for components at least K, open below K;
+  3(d3) untouched.
+
+## Z12.17 The separation step for two scales of one base: `band_separate` (in Lean, local) replaces the single comparison of Lemma N12.5 and extends the candidate of Z12.15, on paper, for b = p·q from q < p⁹ to q ≤ p³⁹ (contributed by Lumen; pull request 200, issue 199; the lemma compiled here unmodified, both referees: sound; the extension conditional on a rewiring that is not compiled, on the census and on its known gap; NOT a theorem of the record; no existence theorem) [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18] (2026-12-27; `contrib/lumen/band-ratio/`; checks `contrib-checks/pr200/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
 
 - **Limits first.** The lemma is local and in Lean (referee A: proved with gaps filled; referee B: proved as stated). §1 (which
   scales reach `separateAG`) is a reading of declarations by two routes, not compiled. The application is an extension of
@@ -44,7 +94,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips of the check.** None reported by either referee; the harness declined the compile agent's write of its report, which
   the coordinator recorded from the returned text.
 
-## Z12.16 Bases with two to nine large prime-power components, even bases included: a joint retention rule (in Lean, local) and a low start and transfer from one whole component (written) extend the candidate of Z12.15, on paper, to b ≥ 2^120000, b mod 4 ≠ 3, b mod 5 ≠ 1, every whole prime-power component above b^(1/10) (contributed by Lumen; pull request 198, issue 197; the Lean lemmas compiled here unmodified; the written parts checked twice; the extension conditional on a wiring that is not compiled, on the census by type and on its known gap; NOT a theorem of the record; no existence theorem) (2026-12-27; `contrib/lumen/joint-retention/`; checks `contrib-checks/pr198/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
+## Z12.16 Bases with two to nine large prime-power components, even bases included: a joint retention rule (in Lean, local) and a low start and transfer from one whole component (written) extend the candidate of Z12.15, on paper, to b ≥ 2^120000, b mod 4 ≠ 3, b mod 5 ≠ 1, every whole prime-power component above b^(1/10) (contributed by Lumen; pull request 198, issue 197; the Lean lemmas compiled here unmodified; the written parts checked twice; the extension conditional on a wiring that is not compiled, on the census by type and on its known gap; NOT a theorem of the record; no existence theorem) [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18] (2026-12-27; `contrib/lumen/joint-retention/`; checks `contrib-checks/pr198/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
 
 - **Limits first.** The retention rule, the discard counts, the pool term and the rate inequality are local results in Lean.
   The low start from one whole component and the transfer are written, checked twice (referee A: proved with gaps filled;
@@ -87,7 +137,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   bug and was rerun; the harness declined the compile agent's write of its report, which the coordinator recorded from the
   returned text.
 
-## Z12.15 Bases b = p·q with both primes large (p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5): each of the four places where the Lean existence proof for prime-power bases uses that b is a power of one prime is replaced on paper by statements proved for these b; candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number [2026-12-27: second readings, each referee on the other's half: every lemma and substitution confirmed, no new error; `Z12/N12-CROSS-A.md`, `Z12/N12-CROSS-B.md`] [2026-12-27: extended on paper to two to nine prime-power components above b^(1/10), even bases included, Z12.16, and for b = p·q to q ≤ p³⁹, Z12.17; both conditional, not compiled] (ours; written; two referees, each on its half (N12.4 and N12.5 by both); the rest of the proof read as text, not recompiled; NOT a theorem of the record) (2026-12-27; author 03:00–03:09 UTC, referees 03:11–03:16 UTC, repairs 03:23 UTC; `Z12/N12-LARGE-COMPONENTS.md`, files `Z12/n12/`; referees `Z12/N12-REFEREE-A.md`, files `Z12/n12-refA/`, and `Z12/N12-REFEREE-B.md`, files `Z12/n12-refB/`)
+## Z12.15 Bases b = p·q with both primes large (p < q primes, q < p⁹, pq ≡ 1 mod 4, pq ≢ 1 mod 5): each of the four places where the Lean existence proof for prime-power bases uses that b is a power of one prime is replaced on paper by statements proved for these b; candidate, on paper, read as text, not compiled: every sufficiently large such b has a nice number [2026-12-27: second readings, each referee on the other's half: every lemma and substitution confirmed, no new error; `Z12/N12-CROSS-A.md`, `Z12/N12-CROSS-B.md`] [2026-12-27: extended on paper to two to nine prime-power components above b^(1/10), even bases included, Z12.16, and for b = p·q to q ≤ p³⁹, Z12.17; both conditional, not compiled] [2026-12-27: widened on paper to every whole component above a constant, conditional, Z12.18] (ours; written; two referees, each on its half (N12.4 and N12.5 by both); the rest of the proof read as text, not recompiled; NOT a theorem of the record) (2026-12-27; author 03:00–03:09 UTC, referees 03:11–03:16 UTC, repairs 03:23 UTC; `Z12/N12-LARGE-COMPONENTS.md`, files `Z12/n12/`; referees `Z12/N12-REFEREE-A.md`, files `Z12/n12-refA/`, and `Z12/N12-REFEREE-B.md`, files `Z12/n12-refB/`)
 
 - **Limits first.** Nothing compiled; no Lean written. "The rest of the proof is general in the base" is a census by text (the
   statements of the generalised proof of Z12.7 and Z12.8 as read; two readings), with one known gap, G1
@@ -408,6 +458,68 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
+## C4.35 Conjecture 4, all-pass rectangles on valid lists: neither a bound that excludes large ones nor a construction; the two exact open statements (Y0) and (X) (ours; written, one author; one referee who re-derived every [P] statement and tested with its own programs; five errors of wording and scope found and repaired in one round, the repair round not re-read by the referee; the line closed by its kill criterion; NEITHER a proof NOR a refutation of conjecture 4, and neither a construction nor a bound would decide it) (2026-12-27; author 14:24–15:27 UTC, referee 15:29–15:53 UTC, repairs 16:01 UTC; `W3/C4-AP.md`, files `W3/c4ap/`; referee `W3/C4-AP-REFEREE.md`, files `W3/c4ap-ref/`)
+
+- **Limits first.** Written; one author, one referee; not in Lean. Nothing here proves or refutes conjecture 4, and neither
+  outcome of this line would decide it: the pinned bound pays for the output, so an all-pass rectangle contradicts nothing
+  (C4.22), and (Q), (b) are only necessary conditions for pointwise Orthogonal Vectors reductions. The repair round was not
+  re-read by the referee, so three repaired items are not results of the record: the limit of common-missed-set arguments
+  is recorded in the author's weaker form B^(1/9 − o(1)) (the referee's reading gave c·B^(1/9), which the author disputes);
+  the step "a common missed set Φ gains |Φ|^q on C4.34" was written out after the referee and has not been checked (no
+  gain is stated as proved); the remark on the existence proof's high transfer is a lead in the author's judgement, not a
+  result. Computations at small bases and at the three smallest TZ3 bases; asymptotic statements checked in writing only.
+- **The targets and the verdict.** (Q) (C4.4): c > 0 and infinitely many b with an all-pass rectangle on valid lists with
+  both sides at least 2^(b^c); (b) (C4.32): the same with one mask on each side and sides at least 2^(cb). [P] (b) ⇒ (Q);
+  splitting by keys cuts an all-pass rectangle into at most ((b − 1)·2^b)² single-mask ones. The kill criterion, written
+  before the leg: (K1) a bound on the smaller side that excludes sides 2^(cb), (K2) (Q) or (b) proved, (K3) the exact open
+  statements and where each method stops. (K1) not met, (K2) not met, (K3) met: the line is closed.
+- **Lemma FZ** [P, refereed]: if b^a divides a valid prefix x and 2a ≥ s + e + 2, the digit 0 is a forced digit of x; at
+  2a = s + e + 1 it is not forced. Exhaustive at 32 ≤ b ≤ 67 (1,667,442 prefixes) and sampled at larger bases; the boundary
+  mutant (2a ≥ s + e + 1) fails at all 22 boundary cases.
+- **Lemma 2P** [P, refereed]: in two-part separated families with equal exponents at every prime of a part, a twin class meets
+  the zero window in at most one suffix (s ≥ 10).
+- **Theorem TZ** [P, refereed; a sufficient condition, not an equivalence]: in the three-part family TZ3 (b = P₁P₂Q pairwise
+  coprime, P₁ ≥ 3), (Y0) and (X) together give all-pass, and single-mask, rectangles on valid lists; both statements are open.
+  As families both sides are e^(Θ(b ln b)) when P₁ < b^(1/6); the smallest TZ3 base is 924 = 3·28·11 under the pinned
+  criterion. The rectangle is EMPTY at the TZ3 bases computed: 924 and 1410 (at 1410 the referee checked every
+  residue-compatible pair, 349,221), and at 1830 none of 2,000 random prefixes is duplicate-free. Lemma TZ (d) is proved in
+  its literal form; the wider claim that nothing else forces a 0 or a repeat into D(x) on TZ3 is open.
+- **(Y0)** (the referee's wording): let b = P·R with gcd(P, R) = 1, P ≥ 3, L = ⌊(b+3)/5⌋, s = ⌊L/2⌋; is there an integer η
+  prime to P such that, with y = R^s·η, the s lowest base-b digits of y² and the s lowest base-b digits of y³ are 2s pairwise
+  distinct nonzero digits? Wanted: infinitely many b with P < b^(1/6) (e.g. P = 3). Proved for b = 2P, P prime ≥ 5, and b = 15
+  only (Lemma G), where TZ3 needs P < b^(1/6); found by computer at every base where the search finished (P = 3 at the 16
+  bases b = 102 to 4332, and at the TZ3 bases 924, 1410, 1830, 3354, 7872); not tested at b = 4593, 4665, 4998, 5664, 5997.
+- **(X)** (the referee's wording): let b = P₁P₂Q (pairwise coprime, P₁ ≥ 3), e = L − 2s, B = b^s, U = b^(s+e),
+  a₀ = ⌊(s+e+1)/2⌋, γ₂ = ⌈s/2⌉, α₂ = max(⌈e/3⌉, ⌈(s+e−γ₂)/2⌉, 2s+e−2γ₂), Mx = P₁^(2s+e)·P₂^(α₂)·Q^(a₀). For U/b ≤ x < U let
+  D(x) list the common leading base-b digits (at most s) of (xB)² and (xB + B − 1)², then the same for the cubes. Given the
+  2s nonzero digits E₀ of (Y0) and a residue r₁ mod b − 1, count the multiples x of Mx in [U/b, U) with x ≡ r₁ (mod b − 1),
+  len(n²) + len(n³) = b for every n in [xB, xB + B), and D(x) without repeats inside {1, …, b−1} ∖ E₀. Wanted: count ≥ 2^(b^c)
+  (for (Q)), or with set D(x) one prescribed H, ≥ 2^(cb) (for (b)), at infinitely many such b. Equivalently: many j in an
+  interval with the ≈ s digits of K²j² and the leading ≤ s digits of K³j³ (K = Mx/b^(a₀)) pairwise distinct inside a
+  prescribed set of b − 1 − 2s digits.
+- **Proposition SF** [P, refereed with its own enumeration]: every separated family has smaller side below 2.9·B^(1/3); some
+  reach about 1.4·B^(1/3) (b = 252). The extremal families are dead on valid lists: SF bounds families, not live sides.
+- **The bound side.** No bound on the smaller side below what C4.34 allows (about B^(1/2)) was found. Arguments that use only
+  a common set missed by every window cannot go below B^(1/9 − o(1)) (the author's form; see the limits). The extremal
+  columns of C4.13 (kB/3) are dead on valid lists [P]. The gain of a common missed set Φ on C4.34 is written out but not
+  checked.
+- **Where the record's counting methods stop short of (X)** (the referee's wording): the existence proof counts over all
+  roots, or progressions of step at most b, in prime-power bases; EX.18 to EX.21 cover other digit positions over all roots.
+  The author's lead [J]: at b = 2^k the existence proof's high transfer admits head depth s with the inventory of Z₀; what is
+  missing even there is a start at bounded depth for an inventory missing about b/5 labels, and the domain (multiples of Mx)
+  and the bases (three coprime parts) stop it besides.
+- **Model** [J]: in a random-digit model both sides of TZ3 are nonempty for (Q) from about b ≈ 7.5·10³ and for (b) from about
+  b ≈ 4.9·10⁹. A model figure only.
+- **Data** [C]. Largest all-pass rectangles on complete valid lists (exhaustive unless capped): smallest side at most 7 at
+  b ≤ 30 (2, 1, 2, 1, 2, 2 at b = 10, 12, 13, 14, 17, 18; 3, 5, 5 at 20, 22, 24; at least 7, 5, 5, 5 at 25, 28, 29, 30, where
+  the search stopped at its cap); single mask at most 2 × 2 at b ≤ 30 (re-checked with the pinned test) and smaller side at
+  most 3 at b ≤ 40. The referee recomputed the TZ3 data (924, 1410, 1830) and the small-base share at b = 138, not the
+  all-pass maxima at b ≤ 40.
+- **Slips.** The author: detached starts without an execute bit, a run stopped by PID at 4.2 GB, no memory bound on the second
+  machine (a rule breach), shared busy counts, inline Python without the full wrappers, scripts replaced while drivers ran.
+  The referee: one first run without a memory cap stopped by PID, six runs after one busy count, a first enumeration that
+  missed families (fixed in a copy). No computed claim lost its evidence except the five untested (Y0) bases.
+
 ## C4.34 Conjecture 4: a bound on rectangles in which every suffix has a digit missing from the middle window: for b ≥ 2, s ≥ 1, e ∈ {0, 1}, L = 2s + e, B = b^s, X ⊂ [0, b^e·B), Y ⊂ [0, B), if each y ∈ Y has a digit f(y) that occurs at none of the positions L, …, L + s − 1 of (xB + y)³ for any x ∈ X, then |X|·|Y| ≤ b^(e+2)·B·τ(B)·(122·b⁵)^(1+⌈log₂ s⌉); it applies to every all-pass rectangle on valid lists and says something only at large bases (at pinned lengths from b = 437) (contributed by Lumen; pull request 196, issue 195; written, checked twice; ten local lemmas in Lean, compiled here unmodified, none stating the bound; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-27; `contrib/lumen/missing-digit/`; checks `contrib-checks/pr196/CHECK-A.md`, `CHECK-B.md`; compile `contrib-checks/compile-2026-12-27c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27c.md`)
 
 - **Limits first.** Written, checked twice; the ten Lean lemmas are local arithmetic and none states the bound or anything
@@ -553,7 +665,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   54; the vacuity bounds and the thresholds.
 - **Two tests that could change the picture** (open statements): a proof that the dense bound gives SMK_≥ below
   (b·2^b)^(2−η) by other means than padding (then SMK_≥ is a restatement too); a single-mask all-pass rectangle with sides at
-  least 2^(c·b) at infinitely many b (necessary for any pointwise Orthogonal Vectors refutation, Lemma T′) [2026-12-27: a bound is on record, C4.34: it says something from b ≈ 445 and allows sides up to about B^(1/2), so it does not exclude sides 2^(c·b)].
+  least 2^(c·b) at infinitely many b (necessary for any pointwise Orthogonal Vectors refutation, Lemma T′) [2026-12-27: a bound is on record, C4.34: it says something from b ≈ 445 and allows sides up to about B^(1/2), so it does not exclude sides 2^(c·b)] [2026-12-27: reduced in one three-part family to two exact open statements, C4.35; not settled].
 - **Slips.** The referee edited one of its own files once with a Python one-liner outside the `timeout 20` wrapper
   (instantaneous); none reported by the author.
 
@@ -1169,7 +1281,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   s = 8 case). Readers: A read the M4 busy count once in the same call as a file copy, then again in a call of its own; C put
   the compile and the program into one background list, so its recorded PID is the list's.
 
-## C4.22 Conjecture 4, the refuting side: a yes to (Q) contradicts nothing (the pinned bound pays for the output); the counting statement (Q_S) on Proposition F's families: the suffix side is a tree with branching P (Lemma D), forced cases at P = 2 and P = 3, exact counts close to the model; a chain of five lemmas to (Q_S) of which three are open; the line is CLOSED as a route to conjecture 4 (ours; written; one author, one referee with its own programs; a NEGATIVE result about a route and a correction of our own wording; nothing about the truth of conjecture 4; not in Lean) (2026-12-26; author 05:51–06:11 UTC, referee to 06:17 UTC, the author's notes 06:17 UTC; `W3/C4-QD.md`, files `W3/c4qd/`; referee `W3/C4-QD-REFEREE.md`, files `W3/c4qd-ref/`)
+## C4.22 Conjecture 4, the refuting side: a yes to (Q) contradicts nothing [2026-12-27: reduced in one three-part family to two exact open statements, C4.35; not settled] (the pinned bound pays for the output); the counting statement (Q_S) on Proposition F's families: the suffix side is a tree with branching P (Lemma D), forced cases at P = 2 and P = 3, exact counts close to the model; a chain of five lemmas to (Q_S) of which three are open; the line is CLOSED as a route to conjecture 4 (ours; written; one author, one referee with its own programs; a NEGATIVE result about a route and a correction of our own wording; nothing about the truth of conjecture 4; not in Lean) (2026-12-26; author 05:51–06:11 UTC, referee to 06:17 UTC, the author's notes 06:17 UTC; `W3/C4-QD.md`, files `W3/c4qd/`; referee `W3/C4-QD-REFEREE.md`, files `W3/c4qd-ref/`)
 
 - **Limits first, and a correction.** Neither (Q) nor (Q_S) decides conjecture 4 [2026-12-26: consistent with C4.24]. The pinned statement (the referee read the
   pinned Lean text, `Statements.lean` lines 116 to 122) bounds the cost by C·b^k·(1 + max(|X|, |Y|)^(2−δ) + Z), with Z the number of
@@ -3170,7 +3282,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   orthogonal pairs of 1,024 pass clauses 1 and 2; of them 12, 13, 5, 0 pass the window (the entries from the author's search, every
   pair evaluated by the referee's own transcription). The window rates on rectangles (0.161 … 0.008 at bases 42 to 102): arithmetic
   confirmed by the referee, the rates not re-run.
-- **The narrowest open statement of this side** (stated correctly, the referee): *(Q) Are there c > 0 and infinitely many bases b with
+- **The narrowest open statement of this side** (stated correctly, the referee): [2026-12-27: reduced in one three-part family to two exact open statements, C4.35; not settled] *(Q) Are there c > 0 and infinitely many bases b with
   valid lists X, Y of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses`?* A "no" excludes pointwise
   reductions with b ≤ poly(d) (Lemma R), not replicated ones (those are Propositions Q and Q′, for clause-2 encodings only).
 - **Where the two sides stop [J]:** (Q) is where the refutation side stops; the proving side (C4.3) stops at the window query WQ of its

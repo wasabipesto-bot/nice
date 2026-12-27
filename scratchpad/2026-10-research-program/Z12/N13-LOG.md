@@ -115,3 +115,7 @@
 - For B4: use the `_of` forms at B = b^(k+1), K = b^k; count from `Fam.comp_activeCount` or `Fam.comp_activeCount_large` (import `Fam.Active`, which imports `LowFourier`); (T1) from `Fam.comp_block_divisorsOf`; the rate through `rate_step_of` with S ≤ X; `mixCost_eq` turns an old `mixCost` into `mixCostOf`.
 - Patch `fam-after-legB3b.patch` (cumulative, 61 files, 2,875 lines) in the unsynced port folder.
 - Slips: the first check-file runs redirected into the outputs that `check.sh` writes itself (two outputs overwritten, one stray file); removed and rerun cleanly. One check run failed for a missing `open Niceness.Audit`. This section was written once at the end (the prompt's one write), not kept current from the first quarter hour.
+
+## Leg B4 (R2: the rest of the transfer chain)
+
+- State at 16:32, 2026-12-27 UTC (`date -u`): in progress; `LowMix` restated and compiled; `LowTransfer`, `LowExterior`, `LowComplete` edited, compiling.

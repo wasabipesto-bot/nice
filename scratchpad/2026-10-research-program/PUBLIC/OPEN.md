@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 15:54 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 16:26 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,14 +27,12 @@ Updated 2026-12-27 15:54 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing open. Under check: the contribution `contrib/lumen/linear-guard/` (a conditional argument for items 3(d1) and 3(d2): every whole component above a constant; two independent reports and a compile pending; nothing of it is in the record yet). In work here: (i) a machine check of the candidate for bases with large
-  prime-power components (Z12.15 to Z12.17): a Lean compile of the generalised existence proof with the family in place,
-  first with the four places as explicit hypotheses (high-value items 3(b) and 3(d)); (ii) conjecture 4: all-pass
-  rectangles on valid lists, a bound that excludes sides 2^(c·b) or a construction (high-value item 1, statement (b)). Existence at prime powers is
+- **(e) Claims and checks.** Claimed: nothing. Under check: nothing. In work here: a machine check of the candidate for bases with large
+  prime-power components (Z12.15 to Z12.18; high-value items 3(b) and 3(d)). Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
-  Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases all of whose prime-power components are large a candidate on paper, not compiled, Z12.15 to Z12.17. Pull requests
-  46 to 200 are checked and recorded; every
-  claim up to issue 199 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at bases all of whose prime-power components are large a candidate on paper, not compiled, Z12.15 to Z12.18. Pull requests
+  46 to 202 are checked and recorded; every
+  claim up to issue 201 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -249,6 +247,11 @@ Updated 2026-12-27 15:54 UTC. To work on an item of section 2 or 3, first open a
 - **A separation step for two scales of one base** (contributed by Lumen, pull request 200, checked twice here:
   `contrib-checks/pr200/`): a local lemma in Lean; it extends the candidate Z12.15 on paper for b = p·q to q ≤ p³⁹;
   conditional, not compiled, not a theorem of the record (`contrib/lumen/band-ratio/`; `EXPERIMENTS.md` Z12.17).
+- **Every whole prime-power component above a constant** (contributed by Lumen, pull request 202, checked twice here:
+  `contrib-checks/pr202/`): a written argument with five Lean files of local arithmetic; it extends the candidate Z12.15 on
+  paper to every admissible b ≥ N all of whose whole prime-power components are at least a constant K ≥ e^(8·10⁹) (K, N not
+  effective); conditional on the census with its known gap, on rewirings not compiled and on cited inputs; not a theorem of
+  the record (`contrib/lumen/linear-guard/`; `EXPERIMENTS.md` Z12.18).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -256,6 +259,12 @@ Updated 2026-12-27 15:54 UTC. To work on an item of section 2 or 3, first open a
 
 The targets that would change the record most, each with the item below that carries the definitions and the state. A claim
 names the item (for example `claim: P16`).
+
+First, what would turn the candidates on paper for bases with large prime-power components (Z12.15 to Z12.18) into theorems:
+a machine check of the generalised existence proof with the family in place (in work here for the families with large
+components, items 3(b) and 3(d)); the transfer by weighted drift at components of constant size (Z12.18) is written only and
+not part of that check.
+
 
 1. **Conjecture 4, the only one of the twelve still open: a statement about actual lists** (2(g), 4). On the proving side:
    Theorem K (C4.3) gives the pinned bound on every input with M ≥ b²·4^b from a per-suffix window query WQ; as quantified WQ
@@ -268,9 +277,12 @@ names the item (for example `claim: P16`).
    and SMK_≥, the same when both sides have at least (b·2^b)^(1−2δ) entries: both lie between conjecture 4 and the dense bound,
    and whether SMK_≥ is easier than the dense bound, or follows from it, is open. Open and takeable: (a) whether the dense
    bound gives SMK_≥ on single-mask inputs below about (b·2^b)^(2−η) (padding gives it above); (b) a single-mask all-pass
-   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound that excludes one (in work here): the bound on record (C4.34,
-   contributed) holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned lengths, and
-   allows sides up to about B^(1/2), far above 2^(c·b); (c) any lemma toward the bound of
+   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound that excludes one. Known: the bound of C4.34
+   (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned lengths and
+   allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real lists at small
+   bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in one three-part family a construction is
+   reduced to two exact open statements, (Y0) and (X) (`W3/C4-AP.md` §1.1; items 8 and 9 below), and its rectangle is empty
+   at the bases computed (C4.35); (c) any lemma toward the bound of
    SMK_≥ (no method toward it is in the record). On the refuting side nothing is known without a hardness assumption: the
    pinned bound pays for the output, so (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each, every
    pair passing) contradicts nothing by itself; it is only necessary for a pointwise reduction from Orthogonal Vectors, which
@@ -306,15 +318,14 @@ names the item (for example `claim: P16`).
    `choose_cut`); the per-step form of the transfer stays open and is not needed; (d) bases all of whose prime-power components are
    large. A candidate on paper, read as text, not compiled, not a theorem of the record: each of the four places is replaced
    by statements proved for these b. For b = p·q (p < q primes, pq ≡ 1 mod 4, pq ≢ 1 mod 5) with q < p⁹ every lemma was read
-   by two referees (Z12.15); a separation lemma in Lean extends it on paper to q ≤ p³⁹ (Z12.17, contributed); a joint retention
-   rule in Lean with a low start and a transfer in writing extends it on paper to b ≥ 2^120000, b mod 4 ≠ 3, b mod 5 ≠ 1, with
-   two to nine whole prime-power components each above b^(1/10), even bases included (Z12.16, contributed). All of it is
-   conditional on the census of the remaining steps with its one known gap, and each extension on a wiring of the package's
-   declarations that is described and not compiled; a compile with the family in place would settle the census, the gap and
-   the wirings (in work here). Open on it: (d1) **components between b^(1/40) and b^(1/10)**: the margins of the two extensions together are
-   right as arithmetic, the steps of Z12.16 were checked at b^(1/10) only; (d2) **a component below the clearing threshold
-   b^(1/40)**, where the clearing lemma stops: this includes b = 2ℓ (targets (a) to (c) above) and every base with a small
-   prime-power component; (d3) **an effective threshold** for the family (the candidate's is at least 2^120000).
+   by two referees (Z12.15); contributed extensions on paper: to q ≤ p³⁹ (Z12.17), to two to nine whole components above
+   b^(1/10), even bases included (Z12.16), and to every admissible b ≥ N all of whose whole components are at least a
+   constant K (Z12.18; K ≥ e^(8·10⁹)). All of it is conditional on the census of the remaining steps with its one known gap
+   and on wirings of the package's declarations that are described and not compiled. On it: (d1) **to be compiled**: the
+   case of components above a constant is answered on paper, conditionally (Z12.18); what remains is the machine check above;
+   (d2) **a whole component below the constant K**, where the clearing and the transfer of Z12.18 stop: b = 2ℓ is the first
+   case (targets (a) and (b) above), and every base with a bounded component such as v₂(b) = 1; (d3) **an effective
+   threshold**: K ≥ e^(8·10⁹), and N is not effective at all (the candidate's threshold is at least 2^120000).
 4. **The middle digits** (P13: H1 and its open parts). (O1), the pure lemma in the full range, is settled in writing (EX.18,
    contributed); the target is (O2) in full (arbitrary factors at Θ(L) band positions), then H1. First steps toward (O2): at
    most ηL/2 free positions (EX.19); a fixed fraction f < δ of free cube digits in the band [L + δL, 2L) with an arbitrary joint
@@ -329,6 +340,16 @@ names the item (for example `claim: P16`).
    Conjecture T in every large base (TL.6, TB.13: about exp(exp(10^1238))) and the tail law at 2q (TL.5: e^2760).
 7. **A measured saving at base 64** (2(g), 4): a listing method that does the base-64 join in fewer pair tests than the
    plain join, by measurement. The asymptotic methods on record save nothing at any computable base (C4.2).
+8. **(Y0) at P = 3** (item 1 (b); C4.35): for b = 3R with 3 ∤ R, L = ⌊(b+3)/5⌋, s = ⌊L/2⌋, is there an integer η prime to 3
+   such that, with y = R^s·η, the s lowest base-b digits of y² and of y³ are 2s pairwise distinct nonzero digits, at
+   infinitely many such b? Elementary; proved only for b = 2P (P prime ≥ 5) and b = 15; found by computer at every base where
+   the search finished. Settling it gives or denies one half of a construction of all-pass rectangles; it decides nothing
+   about conjecture 4 itself.
+9. **(X)** (item 1 (b); stated exactly in `W3/C4-AP.md` §1.1): for b = P₁P₂Q (pairwise coprime, P₁ ≥ 3), count the multiples
+   x of one modulus Mx in [U/b, U), in one class mod b − 1, whose list D(x) of common leading digits of the squares and
+   cubes of the ends of [xB, xB + B) is duplicate-free inside a prescribed set of b − 1 − 2s digits; wanted: at least
+   2^(b^c) of them (or 2^(cb) with one prescribed set) at infinitely many b. With (Y0) it gives all-pass rectangles
+   (C4.35, Theorem TZ); it decides nothing about conjecture 4 itself.
 
 ### Problems posed to the contributor (2026-12-21)
 
@@ -460,7 +481,7 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
   (on paper existence at b = 2ℓ, ℓ ≢ 3 mod 5, follows from one open statement, the common-character form of the sparse
   comparison, Z12.13 (the proof's own form is false there; the route through the package's rows is blocked by a worst-case digit statement, Z12.14); every other step is replaced on paper or needs nothing, Z12.9 to Z12.12; at bases all of whose prime-power components
   are large (b = p·q with q ≤ p³⁹, or two to nine components above b^(1/10)) every place is replaced on paper, a candidate not
-  compiled, Z12.15 to Z12.17; first targets in
+  compiled, Z12.15 to Z12.17, and on paper also when every whole component is above a constant, Z12.18; first targets in
   high-value item 3; at b = 2q (q prime) the weak
   tail law holds at every depth 1 ≤ d ≤ q, saturation included, when ln b ≥ 2,760 (|T_d/M_d − 1| ≤ 14,000,000/b, TL.5,
   contributed; earlier ranges TL.2, TL.3; the exact one-step law of the tree: TL.4), and for every sufficiently large 2q by

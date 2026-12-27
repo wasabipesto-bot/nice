@@ -1,7 +1,8 @@
 # Lean compile of pull request 202, linear-guard (2026-12-27)
 
 *Recorded by the research coordinator from the compile agent's returned text: the harness declined the agent's own
-write of this file. The text below is the agent's report, unchanged except for this note.*
+write of this file. The text below is the agent's report, unchanged except for this note and for the name of
+another agent's hold file, removed in two places.*
 
 **Result:**
 - All five files compile, unmodified, with `-DwarningAsError=true`. Each gives exit 0, with 0 warnings, 0 errors and no `sorry`.
@@ -13,11 +14,11 @@ write of this file. The text below is the agent's report, unchanged except for t
 All clock times below come from `date -u` in the same call.
 
 - **Wake:** not needed. eventeo answered at 15:54:09 UTC.
-- **Hold file:** `~/research/keep-up.compile1227d` existed from 15:54:15 to 16:20:49 UTC. Another agent's hold file, `keep-up.n13legB3b`, was present throughout.
+- **Hold file:** `~/research/keep-up.compile1227d` existed from 15:54:15 to 16:20:49 UTC. Another agent's hold file was present throughout.
 - **Compiles:**
   - They ran from 15:54:33 to 16:20:25 UTC.
   - Each file took about 2 s of compiling. The rest was lock wait: about 7 min each for Guard, Clearing and Components, about 4.5 min for Transfer, and none for Family or the check file.
-- **Power-off:** at 16:20:50 UTC, `off_if_idle.sh` printed `eventeo stays up: keep-up file keep-up.n13legB3b;` (exit 1). eventeo is on, held by the other agent, whose `lean` was running.
+- **Power-off:** at 16:20:50 UTC, `off_if_idle.sh` reported that eventeo stays up (exit 1): another agent's hold file exists.
 
 ## Source
 
