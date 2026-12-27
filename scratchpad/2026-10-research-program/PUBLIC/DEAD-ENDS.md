@@ -145,6 +145,9 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   give a common modulus: combinatorially (four columns coloured by the three perfect matchings of K₄, b = 30) and in real
   closed rectangles (b = 30, s = 2: columns 4, 548, 629, each difference divisible by a large power of a different prime), with
   small prefix sets only; only |Y|^(1/ω) columns in one class are forced, too weak for the chain. `W3/C4-M17.md` §4.
+- [J] **The one-digit route of C4.31 beyond its range (the contributor's account).** At s = 1 its shift count still costs a factor
+  (1 + H(t_y))^(2/3) when T = b, unbounded along prime powers with growing exponent, so it stops at the open range of C4.31
+  (b ≥ 2,162,160 failing condition (A) of C4.27); confirmed as an account, not as a theorem. `contrib-checks/pr192/CHECK-A.md`, `CHECK-B.md`.
 - [C] **(NF) with a small absolute constant as the route to (MF) at prime bases (C4.15).** Three prefixes meeting two fibres share
   8 columns at p = 31 (exhaustive) and at least 24 at p = 613 (a lower bound by search), so no small absolute bound on their common
   columns holds; whether some absolute bound does is not decided. The weaker form with c·b^(1/3) is open and in doubt.

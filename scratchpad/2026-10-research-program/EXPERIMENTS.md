@@ -312,11 +312,92 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
-## C4.29 Conjecture 4 at e = 1 (|Y| ≥ 2): the size bound |X|·|Y| ≤ 1000·b^(1/3)·B for b ≥ 210 and every s ≥ 3 (new: 3 ≤ s ≤ 7), and for s = 2 when 210 ≤ b ≤ (1000/121)^40 ≈ 4.88·10^36, at every size, with no fibre hypothesis and no condition (A) (contributed by Lumen; pull request 188, issue 187; written; checked twice here; the pull request claimed every s ≥ 2: both referees independently found one wrong line in its §4, which leaves s = 2 above the threshold NOT established; eight auxiliary lemmas in Lean, compiled here unmodified; NEITHER a proof NOR a refutation of conjecture 4). With C4.23 and C4.25: constant 1000 at every base b ≥ 2 for every s ≥ 3, and at s = 2 for b ≤ 4.88·10^36 (2026-12-27; merged 01:31 UTC; `contrib/lumen/flat-columns/`; checks `contrib-checks/pr188/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27.md`; Lean compile `contrib-checks/compile-2026-12-27/REPORT.md`)
+## C4.31 Conjecture 4 at e = 1, s = 1 (|Y| ≥ 2): a partial size bound with constant 10000: |X|·|Y| ≤ 10000·b^(4/3) for every b ≥ 210 when |Y| ≤ 160 (1000 at |Y| = 2), or |Y| ≥ 10·b^(1/3), or |X|²·T ≤ 10⁶·b³ (T the least common multiple of the b/gcd(b, y)); hence with no further condition at every 210 ≤ b < 2,162,160, and with C4.23 at every 2 ≤ b < 2,162,160; a stated open range remains above (contributed by Lumen; pull request 192, issue 191; written, with a finite exact computation recomputed twice here; checked twice, no error, no gap; four auxiliary inequalities in Lean, compiled here unmodified; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-27; merged 03:23 UTC; `contrib/lumen/one-digit/`; checks `contrib-checks/pr192/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27b.md`; Lean compile `contrib-checks/compile-2026-12-27b/REPORT.md`)
+
+- **Limits first.** Partial. A constant of moderate size at s = 1 for every b is NOT established: outside condition (A) the
+  general constant there stays K = 2^(2^96035) (C4.27). The bound says something only from b = 252 (|X|·|Y| < b³ always),
+  and the constant 1000 at |Y| = 2 only from b = 11182. Nothing can be searched in the open range, which is empty below
+  2,162,160. In Lean only four real inequalities: `terminal` and `finish` carry the first case of (5) only; the second case,
+  the counting and the analytic input are in writing. The three facts of C4.25 §3 behind step (8) are taken as checked
+  earlier, with their hypotheses matched at each use. The constants of (1) and (3) cannot be tested on data (the bounds are
+  far from tight there; referee B's wrong variants of those constants never failed). Nothing for one column, nothing on listing.
+- **The statement.** For b ≥ 210, X ⊂ [b, b²), Y ⊂ [0, b), m = |X|, n = |Y| ≥ 2, with the digit ⌊(xb + y)³/b³⌋ mod b
+  constant on X for each y ((W\*) at s = e = 1, free block length); t_y = b/gcd(b, y), T = lcm of the t_y; H multiplicative
+  with H(p^a) = 1 + 2a at p = 3 and 1 + a(1 − 1/p) otherwise. Then mn ≤ 10000·b^(4/3) if any one holds: 2 ≤ n ≤ 160
+  (1000 at n = 2); n ≥ 10·b^(1/3); m²T ≤ 10⁶·b³, in particular m ≤ 1000b, or every t_y ≤ √b, or some t_y > √b with
+  4 + 4H(t_y) ≤ 1000·√(b/T). H(b) ≤ 249 suffices (H is monotone under divisibility), and it holds for every 210 ≤ b < 2,162,160.
+- **The open range, as the record states it** (the contributor's display, sharpened by what is proved): b ≥ 2,162,160 failing
+  condition (A) of C4.27; 161 ≤ n < 10·b^(1/3) (indeed n > 89·b^(1/12)); T > √b, some t_y > √b, and every t_y > √b has
+  4 + 4H(t_y) > 1000·√(b/T), so H(t_y) > 249 and t_y ≥ 2,162,160; 1000·b·√(b/T) < m ≤ b·min over t_y > √b of (4 + 4H(t_y));
+  mn > 10000·b^(4/3). The clause "H(b) > 249" of the notes is implied by the rest.
+- **Where the route stops** (the contributor's own account, confirmed as an account, not as a theorem): the factor
+  (1 + H(t_y))^(2/3) when T = b, unbounded along prime powers with growing exponent.
+- **The exact computation** (both referees, own programs): the six products of §3: L ≤ 6.768, F ≤ 409.25 (against the 410
+  used), τ ≤ 3.527 times b^(1/3); L ≤ 32.27, F ≤ 234118 (against 235000), τ ≤ 8.447 times b^(1/4); the sieve of H: the first
+  b with H(b) > 249 is 2,162,160 with H = 2835/11, the largest value below it 229.75 at 1,995,840; the n ≤ 160 maximum 8962.76
+  and the n = 2 value 983.25 (referee A). Referee B's report displays 8987.4 for the n ≤ 160 maximum, a slip of that display
+  (the formula it states gives 8962.76); both are under 10000.
+- **The checks.** Referee A (follows the text): every section re-derived, every constant and displayed inequality recomputed,
+  including every case of the local claim and the CRT step. Referee B (from the foundations, its own programs on the M4): §1
+  to §5 rebuilt; (1), (2) and the shift facts of §1 on real floors exhaustively at every base 6 to 300 (45,135 columns,
+  166,949 pairs of columns, 643 million pairs of prefixes in one fibre), and (3)'s pre-sum bound on 363 pairs at ten larger
+  bases: 0 failures; the local profile sum exactly at small prime powers (17,938 instances with p ∤ Q, 40,501 with p ∣ Q): 0
+  failures, the bound attained at k = 1 for p ≡ 1 mod 3, so F cannot be lowered there; the gap choice (6) on 18,000 lists;
+  step (8) only weakly (38 steps with three or more selected points); the refutation search at bases 256 to 1260: largest
+  mn/b^(4/3) 0.3765 at b = 504, Y = {0, 252}, m = 755. The compile: `One.lean` unmodified, exit 0 with warnings as errors.
+- **The Lean part.** `One.lean`, four theorems over the reals (propext, Classical.choice, Quot.sound): `smallT` (m³ ≤ 500³b⁴
+  and mT² ≤ 4b² give m²T ≤ 1000²b³), `dyadic` (the summation of a recursive bound over the scales), `terminal` (from
+  m²T ≤ 1000²b³, 10000³b⁴ < (mn)³ and Dn² ≤ 6400T²: (Dn)³ ≤ 640³b⁵ and D³n² ≤ 640³b⁵), `finish` (from Z³m = bT,
+  m²T ≤ 1000²b³ and n ≤ n/5 + 0.40n + 39Z: (mn)³ ≤ 10000³b⁴). None mentions digits, windows or bases.
+- **Small points** (none changes a result): the display (3) holds once Q² ≤ b/16, in general it reads max(49b, …), and §3
+  uses it correctly; δ has two meanings (§2 and §4); 4 + 12τ(b) in (2) can be 4 + 8τ(b); R ≤ √(b/3) is written R ≤ √b; the
+  notes say that `terminal` carries the first case of (5), and `finish` does too.
+- **Slips.** Referee B revised the due time of its first run in `contrib-checks/pr192/B/RUNS.md` and looked at it then, earlier than first noted
+  (its first note was a loose guess); the display slip above.
+
+## C4.30 Conjecture 4 at e = 1 (|Y| ≥ 2): the size bound |X|·|Y| ≤ 1000·b^(1/3)·B at s = 2 for every b > (1000/121)^40 (the argument needs only b ≥ 130^8), at every size, with no fibre hypothesis and no condition (A): the case C4.29 left not established; with C4.23, C4.25 and C4.29 the constant 1000 for every s ≥ 2 at every base b ≥ 2 (contributed by Lumen; pull request 190, issue 189; written; checked twice here, no error, no gap; the last step in Lean from explicit hypotheses, compiled here unmodified; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-27; merged 03:23 UTC; `contrib/lumen/grid-repair/`; checks `contrib-checks/pr190/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27b.md`; Lean compile `contrib-checks/compile-2026-12-27b/REPORT.md`)
+
+- **Limits first.** Not in Lean as a whole: `Lumen.Grid.columns` takes eleven hypotheses (listed in the compile report's
+  section on `columns`: b ≥ 130^8; the ranges of X and Y; equal windows; the handoff inequality; 0 < ΔG < b³; K > 0;
+  625000·K·b³·M ≤ |X|²; |X|^24 ≤ 130^24·b^37·M^12; |X|³ ≤ 17³·b⁷), and their delivery from the windows (C4.29 §§1 to 3 and
+  the start of its §4, and the handoff of the notes) is in writing; both referees set each hypothesis beside the place that
+  delivers it. No test can exhibit a violating rectangle, since none exists to test; the tests check the steps on real
+  floors and on integer cases, and three deliberately wrong variants never failed in them (n ≤ (2K + 1)² in the line block,
+  18pδ ≤ W in the rank selection, the swapped weights in the handoff), so those steps rest on the two derivations alone.
+  Nothing at s = 1, nothing for one column, nothing on listing.
+- **What is used of C4.29 and what is not.** Its §§1 to 3 and the start of §4 up to the short triple (referee A: the notes'
+  lines 351 to 372 and 397 to 400 only); nothing at or after the wrong line of its §4 (not U, the grid product or q ∣ Δ).
+  C4.29 §2 (both bounds on T) is now re-derived by two referees: referee B here from its sources, with the two prime products
+  in exact arithmetic (Γ^24/b ≤ 0.1357·12^24 with 12 primes kept, Γ^80/b ≤ 0.5635·90^80 with 46); both bounds carry weight.
+- **The new argument.** The handoff: from the short triple, weights (c, −a − c, a)/g with K = 4D and Δ = ac(a + c)/g give,
+  for every suffix, |3Δ(y − y₀) − b³E_y| ≤ bK with integers E_y, and 0 < ΔG < b³. Two independent points give an injection
+  into a box (M ≤ 2K and |Y| ≤ (4K + 1)²); otherwise all suffixes lie on one progression y₀ + Vw. The rank choices
+  (k = 1 + ⌊8000b³/(n²V²)⌋, p = ⌊(n − 1)/54⌋) then make a second use of the windows through C4.28's `pair`, `pointExists` and
+  `Point.exclude` contradict a violation (hypotheses matched one by one by both referees).
+- **The Lean part.** Five new files (`GridLine`, `GridSizes`, `GridPack`, `GridRepair`, `GridColumns`), ten public theorems of
+  `Lumen.Grid` (`gridLine`, `box`, `scales`, `curve`, `cube`, `progression`, `repair`, `fromT`, `twoDigits`, `columns`); they
+  import five files of C4.28, byte-identical to those compiled for pull request 186. Compiled unmodified against Lean 4.36.0
+  and Mathlib `fc4f59e5`, warnings as errors: exit 0, 0 warnings, no `sorry`; axioms propext, Classical.choice, Quot.sound.
+- **The checks.** Referee A (the referee of pull request 188; follows the text, recomputes every constant exactly):
+  sections (a) to (f) re-derived, the cited sentences of C4.29 identified line by line. Referee B (new; from the foundations,
+  its own programs on the M4, exit 0): (1) re-derived; five test blocks, no failure of a true claim: the line and independence
+  step on 23,626 integer cases (1,610 with M ∤ b², 8,090 at the closed endpoint), the rank selection on 4,875 lists, the change
+  of variables on 90,664 pairs of equal windows on real floors, the handoff on 17,583 triples on real floors, the scales on
+  576 parameter sets at the first integer above the old threshold, 10^60 and 10^240; the other mutants failed as they must.
+- **Small points** (none changes the result): in the handoff the factor 2 of "(2.1h)²·2D·3M" is slack; the docstring of
+  `columns` names "§§1–2 and the short triple", but the triple also needs the exclusion of §3, as the notes say; "n ≥ 55
+  since 54·17 < 1000" gives n ≥ 59, and 55 is what is used; the sentence on the pinned root length is unclear (what is proved
+  is the window at e = 1, s = 2 as a family over b).
+- **Slips.** Referee A ran one `git fetch -q` in the public working copy (remote-tracking refs only, nothing changed); the
+  compile agent ran one version check from the home directory, which failed and was rerun in place, and wrote a hash listing
+  briefly into `contrib-checks/` on ivory, removed in the same call; the harness declined the compile agent's write of its
+  report, which the coordinator recorded from the returned text.
+
+## C4.29 Conjecture 4 at e = 1 (|Y| ≥ 2): the size bound |X|·|Y| ≤ 1000·b^(1/3)·B for b ≥ 210 and every s ≥ 3 (new: 3 ≤ s ≤ 7), and for s = 2 when 210 ≤ b ≤ (1000/121)^40 ≈ 4.88·10^36, at every size, with no fibre hypothesis and no condition (A) [2026-12-27: s = 2 above the threshold is established by a repaired argument, C4.30; a partial bound at s = 1 with constant 10000, C4.31] (contributed by Lumen; pull request 188, issue 187; written; checked twice here; the pull request claimed every s ≥ 2: both referees independently found one wrong line in its §4, which leaves s = 2 above the threshold NOT established; eight auxiliary lemmas in Lean, compiled here unmodified; NEITHER a proof NOR a refutation of conjecture 4). With C4.23 and C4.25: constant 1000 at every base b ≥ 2 for every s ≥ 3, and at s = 2 for b ≤ 4.88·10^36 (2026-12-27; merged 01:31 UTC; `contrib/lumen/flat-columns/`; checks `contrib-checks/pr188/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27.md`; Lean compile `contrib-checks/compile-2026-12-27/REPORT.md`)
 
 - **Limits first.** (i) A written proof; in Lean only eight auxiliary lemmas (one identity, two divisibility facts, five real
   inequalities; none mentions windows or columns); the counting, the selection and the analytic estimates are in writing.
-  (ii) NOT established: s = 2 with b > (1000/121)^40 (there the constant stays C4.27's); not claimed: s = 1, one column (the
+  (ii) NOT established: s = 2 with b > (1000/121)^40 (there the constant stays C4.27's) [2026-12-27: established by a repaired argument, C4.30]; not claimed: s = 1, one column (the
   bound fails there, C4.28), a listing method; conjecture 4 is not decided. (iii) §2 of the proof was re-derived by referee A
   only (referee B took its conclusion (1) as input and re-did only the arithmetic of its three terms); the Fourier details of
   the cited kernel estimate (C4.23 §1) were read, not re-derived, by A. (iv) The tests are at small parameters: they test steps;
@@ -542,7 +623,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   in the record covering powers of 3 and of 5, conditionally [2026-12-26: no longer: Z12.8 covers them]. Z12.4's count (the model count up to 1 + O(b^(−1/9))) is for 2^k
   only and was not ported. No status of any of the twelve conjectures changes.
 
-## C4.27 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28] [2026-12-27: constant 1000 for 3 ≤ s ≤ 7 at b ≥ 210 and for s = 2 up to b ≈ 4.88·10^36, C4.29]: an explicit constant in the strip of the size bound, K = 2^(2^96035) for every b ≥ 2 and 1 ≤ s ≤ 7, and 1000 at every base with condition (A) (u = b^(1/48000) ≥ 2^40, τ(b) ≤ u: every b ≥ 2^(2^96032), none below 2^1,920,000); with C4.23 and C4.25 one explicit constant for every b ≥ 2 and s ≥ 1 (contributed by Lumen; pull request 180, issue 179; written; read twice here; not in Lean; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 13:59 UTC; `contrib/lumen/effective-strip/`; checks `contrib-checks/pr180/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26e.md`; Lean compile `contrib-checks/compile-2026-12-26e/REPORT.md`)
+## C4.27 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28] [2026-12-27: constant 1000 for every s ≥ 2 at every base, C4.29, C4.30; at s = 1 constant 10000 for 210 ≤ b < 2,162,160, C4.31; K = 2^(2^96035) of C4.27 is needed only at s = 1, inside the open range of C4.31]: an explicit constant in the strip of the size bound, K = 2^(2^96035) for every b ≥ 2 and 1 ≤ s ≤ 7, and 1000 at every base with condition (A) (u = b^(1/48000) ≥ 2^40, τ(b) ≤ u: every b ≥ 2^(2^96032), none below 2^1,920,000); with C4.23 and C4.25 one explicit constant for every b ≥ 2 and s ≥ 1 (contributed by Lumen; pull request 180, issue 179; written; read twice here; not in Lean; NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 13:59 UTC; `contrib/lumen/effective-strip/`; checks `contrib-checks/pr180/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26e.md`; Lean compile `contrib-checks/compile-2026-12-26e/REPORT.md`)
 
 - **Limits first.** Below the cutoff of (A) the proof uses the TRIVIAL count (|X||Y| ≤ (b − 1)B·B, ratio at most b^8 < K): at
   every base that can be computed, and at every base of the strip where (A) fails, the explicit bound says nothing beyond the
@@ -639,7 +720,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   while waiting, chained a second run that never started and printed one test line twice; the third reading ran its identity
   checks on ivory (under a second).
 
-## C4.26 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28] [2026-12-27: constant 1000 for 3 ≤ s ≤ 7 at b ≥ 210 and for s = 2 up to b ≈ 4.88·10^36, C4.29]: the size bound at every base for block lengths 1 ≤ s ≤ 7 with an absolute constant K that the proof does not determine; with C4.23 and C4.25, the size bound at every base and every block length with constant max(1000, K) (contributed by Lumen; pull request 174; written; three readings here (referee A follows the text, referee B from the foundations with its own code, a third reading by the referee of our own C4 line), each: PROVED AS STATED, non-effective; not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/short-periods/`; checks `contrib-checks/pr174/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
+## C4.26 Conjecture 4 at e = 1 (|Y| ≥ 2) [2026-12-26: added; at |Y| = 1 the bound fails, C4.28] [2026-12-27: constant 1000 for every s ≥ 2 at every base, C4.29, C4.30; at s = 1 constant 10000 for 210 ≤ b < 2,162,160, C4.31; K = 2^(2^96035) of C4.27 is needed only at s = 1, inside the open range of C4.31]: the size bound at every base for block lengths 1 ≤ s ≤ 7 with an absolute constant K that the proof does not determine; with C4.23 and C4.25, the size bound at every base and every block length with constant max(1000, K) (contributed by Lumen; pull request 174; written; three readings here (referee A follows the text, referee B from the foundations with its own code, a third reading by the referee of our own C4 line), each: PROVED AS STATED, non-effective; not in Lean (the Lean file holds auxiliary lemmas only, compiled here unmodified, exit 0, no warnings, the three standard axioms or a subset); NEITHER a proof NOR a refutation of conjecture 4) (2026-12-26; merged 11:41 UTC; `contrib/lumen/short-periods/`; checks `contrib-checks/pr174/CHECK-A.md`, `CHECK-B.md`, `CHECK-C.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-26c.md`; Lean compile `contrib-checks/compile-2026-12-26c/REPORT.md`)
 
 - **Limits first.** Non-effective: the proof is a contradiction along a sequence of bases, with b^(o(1)) bookkeeping and a
   compactness choice of an exponent, so it gives no K, no κ and no threshold [2026-12-26: an explicit ceiling K = 2^(2^96035) is C4.27

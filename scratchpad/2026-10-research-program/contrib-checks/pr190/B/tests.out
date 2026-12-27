@@ -1,0 +1,29 @@
+block_A done
+block_B done
+block_C done
+block_D done
+block_E done
+A M not dividing b^2: 1610
+A all-zero control: 51582
+A closed endpoint attained: 8090
+A collinear: 21436
+A collinear v>1: 7124
+A independent: 2190
+A mutant M|D|<=K fails: 406
+A mutant v=x (unreduced) fails: 10343
+A mutant w*V<=bK fails: 4226
+A sets larger than 150 (det bound sampled): 2
+B lists: 4875
+B mutant first span (no min) fails: 454
+B mutant middle gaps >= p+1 fails: 3147
+B mutant p=n//54 leaves no rank 54p: 90
+C mutant coefficient 3dV fails: 42959
+C mutant error b^2 fails: 67226
+C pairs: 90664
+D closed-near (err >= b(K-1)): 0
+D mutant error bK/4 fails: 1477
+D triples: 17583
+E k=1: 288
+E k>1: 288
+E mutant k without +1 fails: 576
+FAILURES: none

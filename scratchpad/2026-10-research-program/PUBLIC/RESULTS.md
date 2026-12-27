@@ -1,4 +1,4 @@
-# Results in brief (state of 2026-12-27 03:32 UTC)
+# Results in brief (state of 2026-12-27 04:24 UTC)
 
 A *nice number* in base b is an n whose square and cube together use each base-b digit exactly once (69 in base 10).
 Part 1: the results here that address a problem posed in public by someone else. Part 2: one more, chosen by us.

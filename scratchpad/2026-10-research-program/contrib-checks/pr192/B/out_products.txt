@@ -1,0 +1,20 @@
+L(b) <= 6.7676 * b^(1/3); claimed 7: OK
+   mutant constant 6.7000: fails as it must
+F(b) <= 409.2477 * b^(1/3); claimed 410: OK
+   mutant constant 405.1552: fails as it must
+tau(b) <= 3.5273 * b^(1/3); claimed 4: OK
+   mutant constant 3.4920: fails as it must
+L(b) <= 32.2719 * b^(1/4); claimed 33: OK
+   mutant constant 31.9491: fails as it must
+F(b) <= 234117.9974 * b^(1/4); claimed 235000: OK
+   mutant constant 231776.8175: fails as it must
+tau(b) <= 8.4470 * b^(1/4); claimed 9: OK
+   mutant constant 8.3625: fails as it must
+tail inequalities on the grid p<2000, k<=200 (and k up to 2000 for the last): OK
+m/b^(4/3) at T<=sqrt b, n=2: 3933/8  (claimed <= 500)
+sqrt(500^3*4) = 22360.679774997898 (m^2 T / b^3, claimed <= 10^6)
+max over 2<=n<=160 of the n-bound: 8962.757011194177 ; at n=2: 983.25
+m/b^(5/4), T<=sqrt b, n>=161: 273.75341796875  T>sqrt b: 112
+10^4/274 = 36.496350364963504  10^4/112 = 89.28571428571429
+log8 b <= c b^(1/12): c = 2.122951381692172
+max H over 210<=b<2162160: 229.745455 at b=1995840 (exact 12636/55); first b>=210 with H>249-1e-6: 2162160, H=2835/11

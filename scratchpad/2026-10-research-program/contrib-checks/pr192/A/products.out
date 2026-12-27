@@ -1,0 +1,40 @@
+== products, p<=256, k<=40 (the notes' finite part)
+r=3 L: sup ratio^(1/r) ~ 6.7676 (claimed < 7); exact prod < bound^r: True; last p with factor>1: (19, 1)
+r=3 F: sup ratio^(1/r) ~ 409.2477 (claimed < 410); exact prod < bound^r: True; last p with factor>1: (61, 1)
+r=3 tau: sup ratio^(1/r) ~ 3.5273 (claimed < 4); exact prod < bound^r: True; last p with factor>1: (7, 1)
+r=4 L: sup ratio^(1/r) ~ 32.2719 (claimed < 33); exact prod < bound^r: True; last p with factor>1: (79, 1)
+r=4 F: sup ratio^(1/r) ~ 234117.9974 (claimed < 235000); exact prod < bound^r: True; last p with factor>1: (241, 1)
+r=4 tau: sup ratio^(1/r) ~ 8.4470 (claimed < 9); exact prod < bound^r: True; last p with factor>1: (13, 1)
+== same with p<=3000, k<=120 (tails must add nothing)
+(3, 'L') unchanged: True
+(3, 'F') unchanged: True
+(3, 'tau') unchanged: True
+(4, 'L') unchanged: True
+(4, 'F') unchanged: True
+(4, 'tau') unchanged: True
+== tail lemmas
+F,L <= 2k+8 for p<200,k<200: True
+(2k+8)^4 <= 2^k for 40<=k<=2000: True
+k=1 factors <=4 for 256<p<3000: True  4^4=256 < 257
+k>=2 factors <=5k<=4^k for p>256: True
+== §3 consequences
+max over 2<=n<=160 of ratio: 8962.757011194177 at n= 160  n=2 value: 983.25
+second row T<=sqrt b: 273.75341796875 <274: True
+10000/274 = 36.496350364963504  10000/112 = 89.28571428571429
+sqrt(500^3*4) = 22360.679774997898 <= 1e6
+== §4
+2*9^(1/3) <= 5: True   terms 5*640+4+4*640 = 5764
+20+2sqrt(b/3)<=4sqrt(b) at b=210: True  (monotone in b)
+1/sqrt(3b)<=1/24 iff b>=192: True
+== §5
+R_i: 2/(3*400) <= 1/400: True   eps R <1/24: True
+9600^(1/3) <= 21.5: True  0.8*21.5 = 17.2  sum 38.7
+8(1+8/70) = 8.914285714285715
+T>sqrt b endpoint: 0.39741084513922814  T<=sqrt b: 0.338768115942029
+n >= 8^(16/7) needed for 39-14log8 n <= 7: 115.93262902578002
+elapsed 3.3719003200531006
+first i with H(i) > 249: 2162160  H = 2835/11  count of i<=N with H>249: 1
+max H on [210, first): 1995840 12636/55 229.74545454545455
+H(2162160) direct: 2835/11
+sieve elapsed 1.3894240856170654
+DONE

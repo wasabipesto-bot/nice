@@ -1,0 +1,43 @@
+p=2 k=1 F=3.0000 largest S/(p^(2d0)F) = 0.6667
+p=2 k=2 F=3.3333 largest S/(p^(2d0)F) = 0.6000
+p=2 k=3 F=3.3333 largest S/(p^(2d0)F) = 0.6000
+p=2 k=4 F=5.3333 largest S/(p^(2d0)F) = 0.7500
+p=2 k=5 F=5.3333 largest S/(p^(2d0)F) = 0.7500
+p=2 k=6 F=5.3333 largest S/(p^(2d0)F) = 0.7500
+p=2 k=7 F=7.3333 largest S/(p^(2d0)F) = 0.8182
+p=2 k=8 F=7.3333 largest S/(p^(2d0)F) = 0.8182
+p=2 k=9 F=7.3333 largest S/(p^(2d0)F) = 0.8182
+p=2 k=10 F=9.3333 largest S/(p^(2d0)F) = 0.8571
+p=3 k=1 F=9.0000 largest S/(p^(2d0)F) = 0.3333
+p=3 k=2 F=9.3750 largest S/(p^(2d0)F) = 0.9600
+p=3 k=3 F=9.3750 largest S/(p^(2d0)F) = 0.9600
+p=3 k=4 F=15.3750 largest S/(p^(2d0)F) = 0.9756
+p=3 k=5 F=15.3750 largest S/(p^(2d0)F) = 0.9756
+p=3 k=6 F=15.3750 largest S/(p^(2d0)F) = 0.9756
+p=5 k=1 F=3.0000 largest S/(p^(2d0)F) = 1.0000
+p=5 k=2 F=3.0417 largest S/(p^(2d0)F) = 0.9863
+p=5 k=3 F=3.0417 largest S/(p^(2d0)F) = 0.9863
+p=5 k=4 F=5.0417 largest S/(p^(2d0)F) = 0.9917
+p=7 k=1 F=4.0000 largest S/(p^(2d0)F) = 1.0000
+p=7 k=2 F=4.0625 largest S/(p^(2d0)F) = 0.9846
+p=7 k=3 F=4.0625 largest S/(p^(2d0)F) = 0.9846
+p=7 k=4 F=6.0625 largest S/(p^(2d0)F) = 0.9897
+p=11 k=1 F=3.0000 largest S/(p^(2d0)F) = 1.0000
+p=11 k=2 F=3.0083 largest S/(p^(2d0)F) = 0.9972
+p=11 k=3 F=3.0083 largest S/(p^(2d0)F) = 0.9972
+p=13 k=1 F=4.0000 largest S/(p^(2d0)F) = 1.0000
+p=13 k=2 F=4.0179 largest S/(p^(2d0)F) = 0.9956
+p=13 k=3 F=4.0179 largest S/(p^(2d0)F) = 0.9956
+p=19 k=1 F=4.0000 largest S/(p^(2d0)F) = 1.0000
+p=19 k=2 F=4.0083 largest S/(p^(2d0)F) = 0.9979
+p=31 k=1 F=4.0000 largest S/(p^(2d0)F) = 1.0000
+p=31 k=2 F=4.0031 largest S/(p^(2d0)F) = 0.9992
+p=37 k=1 F=4.0000 largest S/(p^(2d0)F) = 1.0000
+p=37 k=2 F=4.0022 largest S/(p^(2d0)F) = 0.9995
+p=61 k=1 F=4.0000 largest S/(p^(2d0)F) = 1.0000
+p=61 k=2 F=4.0008 largest S/(p^(2d0)F) = 0.9998
+p=17 k=2 F=3.0035 largest S/(p^(2d0)F) = 0.9988
+p=23 k=2 F=3.0019 largest S/(p^(2d0)F) = 0.9994
+no-Q case: 17938 (p,k,delta) instances, failures 0, largest ratio 1.0000
+mutants violated: M1 (no p^(2d0)) 2436, M2 (s_p->1) 11730, M3 (2c r_p -> c r_p) 15734
+p|Q case: 40501 instances, failures 0, largest S/((c+1) r_p) = 1.0000

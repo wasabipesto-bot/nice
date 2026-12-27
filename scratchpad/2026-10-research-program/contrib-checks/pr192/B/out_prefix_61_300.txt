@@ -1,0 +1,5 @@
+bases 61..300 pairmax 100: single columns 43320, pairs 130979, of which (3)-case 338
+section-1 structural pair tests 642737418: failures |z|<t^2/b: 0, t^2|3j: 0; mutants violated: |z|<t^2/(2b): 214725328, t^2|j: 13291668
+failures: (1)=0 (2)=0 (1 on pairs)=0 (3 pre-sum)=0
+largest ratio to bound: (1) 0.2579 (2) 0.1669 (1 pairs) 0.0854 (3 pre-sum) 0.0244
+mutants violated (count of instances): (1) with 3->1: 0; (1) used for t>sqrt b: 35372; (3) without 8bL: 0; (3) with delta^2 dropped and 8bL/4: 0
