@@ -1,0 +1,52 @@
+@Fam.comp_low : ∀ {b p a : ℕ},
+  Nat.Prime p →
+    p ≠ 2 →
+      p ≠ 3 →
+        1 ≤ a →
+          p ^ a ∣ b →
+            0 < b →
+              ∀ (F : Finset ℕ) (k : ℕ),
+                (p ^ ((a + 2) / 3) / 4 *
+                    Niceness.C3.failures (b ^ k) fun n =>
+                      (Niceness.lowDigits b (n ^ 2) k ++ Niceness.lowDigits b (n ^ 3) k).Nodup ∧
+                        ∀ d ∈ Niceness.lowDigits b (n ^ 2) k ++ Niceness.lowDigits b (n ^ 3) k, d ∉ F) ≤
+                  2 * (b ^ k * (2 * k ^ 2 + k + (2 * k + 3) * F.card))
+@Fam.comp_low_scale : ∀ {p a j b : ℕ},
+  Niceness.C3.PPScale p a j →
+    p ^ a ∣ b →
+      0 < b →
+        ∀ (F : Finset ℕ) (k : ℕ),
+          (p ^ j / 4 *
+              Niceness.C3.failures (b ^ k) fun n =>
+                (Niceness.lowDigits b (n ^ 2) k ++ Niceness.lowDigits b (n ^ 3) k).Nodup ∧
+                  ∀ d ∈ Niceness.lowDigits b (n ^ 2) k ++ Niceness.lowDigits b (n ^ 3) k, d ∉ F) ≤
+            2 * (b ^ k * (2 * k ^ 2 + k + (2 * k + 3) * F.card))
+@Fam.comp_low_sharp : ∀ {p a j b q : ℕ},
+  Niceness.C3.PPScale p a j →
+    p ^ a ∣ b →
+      q = p ^ j →
+        0 < b →
+          ∀ (F : Finset ℕ) (k : ℕ),
+            (q *
+                Niceness.C3.failures (b ^ k) fun n =>
+                  (Niceness.lowDigits b (n ^ 2) k ++ Niceness.lowDigits b (n ^ 3) k).Nodup ∧
+                    ∀ d ∈ Niceness.lowDigits b (n ^ 2) k ++ Niceness.lowDigits b (n ^ 3) k, d ∉ F) ≤
+              b ^ k * (2 * k ^ 2 + k + (2 * k + 3) * F.card)
+@Fam.comp_low_factor : ∀ {b p : ℕ},
+  p ∈ b.primeFactors →
+    p ≠ 2 →
+      p ≠ 3 →
+        ∀ (F : Finset ℕ) (k : ℕ),
+          (p ^ ((b.factorization p + 2) / 3) / 4 *
+              Niceness.C3.failures (b ^ k) fun n =>
+                (Niceness.lowDigits b (n ^ 2) k ++ Niceness.lowDigits b (n ^ 3) k).Nodup ∧
+                  ∀ d ∈ Niceness.lowDigits b (n ^ 2) k ++ Niceness.lowDigits b (n ^ 3) k, d ∉ F) ≤
+            2 * (b ^ k * (2 * k ^ 2 + k + (2 * k + 3) * F.card))
+@Fam.comp_low_size : ∀ {b p a s : ℕ}, 0 < p → 2 ^ s ≤ b → b ≤ (p ^ a) ^ 10 → 2 ^ (s / 30) ≤ p ^ ((a + 2) / 3)
+@Fam.comp_low_le : ∀ {b p a : ℕ}, 0 < p → p ^ a ∣ b → 0 < b → p ^ ((a + 2) / 3) / 4 ≤ b
+'Fam.comp_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fam.comp_low_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fam.comp_low_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fam.comp_low_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fam.comp_low_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fam.comp_low_le' depends on axioms: [propext, Quot.sound]

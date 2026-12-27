@@ -1,0 +1,14 @@
+b 924 L s e 185 92 1 factor {2: 2, 3: 1, 7: 1, 11: 1}
+R_b size 4
+split P1 P2 Q 3 28 11 a0 a2 g2 gQ 47 93 46 69 |F_x| 10196 |Y| lower bound 3
+family conditions hold: True
+v_b(Mx) = 47  2*v_b(Mx) - (s+e) = 1
+(Y0) search: eta0 found nodes 335
+E0 distinct True 0 in E0 False
+|Y(eta0)| exact 3
+residues mod b-1 hit 3 min per residue 0
+sample suffixes 3 E != E0: 0  win(y) != 0^s: 0
+prefixes exhaustive {'tested': 10196, 'inI': 712, 'nodup': 0, 'zero': 2739, 'inZ0': 0, 'X': 0}
+pair checks {'pairs': 400, 'win': 0, 'E': 0, 'forced': 0, 'jp_mism': 0, 'jp': 0, 'A_mism': 0}
+Theorem TZ rectangle X (all residues): 0
+b 924 split 3 28 11 eta0 nodes 335 |Y| 3 {'pairs': 10, 'passes': 0, 'pred_pass': 0, 'mism': 0, 'E_bad': 0, 'win_bad': 0, 'A_bad': 0}

@@ -137,16 +137,31 @@ def band(b):
     return least(b), least(b + 1)
 
 def icbrt(m):
-    r = int(round(m ** (1.0 / 3))) if m < 2 ** 1000 else 1 << ((m.bit_length() + 2) // 3)
-    # Newton from above
-    x = max(r, 1)
-    while x ** 3 > m:
-        x = (2 * x + m // (x * x)) // 3
-    while (x + 1) ** 3 <= m:
-        x += 1
+    """floor of the cube root, integer Newton from an upper bound."""
+    if m < 8:
+        return 1 if m >= 1 else 0
+    x = 1 << ((m.bit_length() + 2) // 3)
+    while True:
+        y = (2 * x + m // (x * x)) // 3
+        if y >= x:
+            break
+        x = y
     while x ** 3 > m:
         x -= 1
+    while (x + 1) ** 3 <= m:
+        x += 1
     return x
+
+import resource
+MEMCAP = 1_500_000_000          # the script's own memory bound (macOS refuses ulimit -v)
+_guard_n = [0]
+def guard():
+    _guard_n[0] += 1
+    if _guard_n[0] % 256 == 0:
+        r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        if sys.platform == "darwin" and r > MEMCAP or sys.platform != "darwin" and r * 1024 > MEMCAP:
+            print("MEMCAP reached, abort", flush=True)
+            sys.exit(3)
 
 def family_ok(b, Mx, My):
     """separated-family conditions of C4-Q §3 (with v_p(3)), prime by prime."""
@@ -197,7 +212,7 @@ def cmd_fz():
                 lo2, hi2 = x * B, x * B + B - 1
                 sq = commonTop(b, lo2 ** 2, hi2 ** 2, s)
                 D = sq + commonTop(b, lo2 ** 3, hi2 ** 3, s)
-                tested += 1
+                tested += 1; guard()
                 if 0 not in sq:
                     zf_sq += 1
                 if 0 not in D:
@@ -226,7 +241,9 @@ def families(b, cap_fy=None):
             out.append((Mx, My))
             return
         p, a = ps[i], f[ps[i]]
-        for ga in range(0, a * s + 1):
+        for ga in range(0, a * (2 * s + e) + 1):
+            if My * p ** ga >= B:          # F_y = {0}: no family with |F_y| >= 2 beyond this
+                break
             al = min_alpha(b, p, a, ga)
             rec(i + 1, Mx * p ** al, My * p ** ga)
     rec(0, 1, 1)
@@ -272,7 +289,7 @@ def cmd_zw():
                     pred = (inA(b, x * B + y) and len(set(D)) == len(D) and len(set(E)) == len(E)
                             and not (set(D) & set(E)) and 0 not in D and 0 not in E)
                     jp = joinPasses(b, x, y)
-                    tot_pairs += 1
+                    tot_pairs += 1; guard()
                     tot_pass += jp
                     if jp != pred:
                         mism += 1
@@ -348,7 +365,7 @@ def cmd_scan(bmax=4000):
         for (P1, P2, Q) in tz3_splits(b):
             nx, ny = tz3_sizes(b, P1, P2, Q)
             if nx >= 1 and ny >= 1:
-                n1 += 1
+                n1 += 1; guard()
                 if first1 is None:
                     first1 = (b, P1, P2, Q, nx, ny)
                 if first64 is None and nx >= 2 ** 64 and ny >= 2 ** 64:
@@ -445,7 +462,7 @@ def cmd_tz3(b, nx_all_cap=30000):
         for k in ks:
             x = Mx * k
             D = Dlist(b, x)
-            stats["tested"] += 1
+            stats["tested"] += 1; guard()
             I_ok = nlo <= x * B and x * B + B - 1 < nhi
             stats["inI"] += I_ok
             nd = len(set(D)) == len(D)
@@ -466,7 +483,7 @@ def cmd_tz3(b, nx_all_cap=30000):
             x = rnd.choice(xsI)
             y = rnd.choice(ysample)
             n = x * B + y
-            nb["pairs"] += 1
+            nb["pairs"] += 1; guard()
             nb["win"] += any(joinWindow(b, x, y))
             D = Dlist(b, x)
             nb["forced"] += forcedDigits(b, x, y) != E0 + D
@@ -480,11 +497,61 @@ def cmd_tz3(b, nx_all_cap=30000):
         print("pair checks", nb)
         print("Theorem TZ rectangle X (all residues):", sum(len(v) for v in Xr.values()))
 
+def cmd_tz3all(b):
+    """every pair (x, y), x in F_x cap I, y in Y(eta0), (x+y) mod (b-1) in R_b: pinned pieces per pair."""
+    rnd = random.Random(b)
+    L, s, e, B, U = params(b)
+    nlo, nhi = band(b)
+    rb = set(r for r in range(b - 1) if (r * r + r ** 3) % (b - 1) == (b * (b - 1) // 2) % (b - 1))
+    C = icbrt(b ** L - 1)
+    bL = b ** L
+    for (P1, P2, Q) in tz3_splits(b):
+        nx, ny = tz3_sizes(b, P1, P2, Q)
+        if not (nx >= 1 and ny >= 1):
+            continue
+        Mx, My, *_ = tz3_params(b, P1, P2, Q)
+        eta0, nodes = y0_search(b, P1, rnd=rnd)
+        R = b // P1
+        y0 = R ** s * eta0
+        E0 = Elist(b, y0)
+        Ps = P1 ** s
+        m0 = (y0 % Ps) * pow(My, -1, Ps) % Ps
+        M = C // My
+        ys = [My * (m0 + Ps * t) for t in range((M - m0) // Ps + 1)]
+        byres = {}
+        for y in ys:
+            byres.setdefault(y % (b - 1), []).append(y)
+        Z0 = set(range(1, b)) - set(E0)
+        cnt = dict(pairs=0, passes=0, pred_pass=0, mism=0, E_bad=0, win_bad=0, A_bad=0)
+        for k in range(cdiv(U // b, Mx), (U - 1) // Mx + 1):
+            x = Mx * k
+            if not (nlo <= x * B and x * B + B - 1 < nhi):
+                continue
+            D = Dlist(b, x)
+            dfree = len(set(D)) == len(D) and not (set(D) & (set(E0) | {0}))
+            for r in rb:
+                for y in byres.get((r - x) % (b - 1), []):
+                    n = x * B + y
+                    n2, n3 = n * n, n ** 3
+                    F = lowDigits(b, n2, s) + lowDigits(b, n3, s) + D
+                    W = lowDigits(b, n3 // bL, s)
+                    a_ok = inA(b, n)
+                    jp = a_ok and len(set(F)) == len(F) and not (set(F) & set(W))
+                    cnt["pairs"] += 1; guard()
+                    cnt["passes"] += jp
+                    cnt["pred_pass"] += dfree
+                    cnt["mism"] += jp != dfree
+                    cnt["E_bad"] += F[:2 * s] != E0
+                    cnt["win_bad"] += any(W)
+                    cnt["A_bad"] += not a_ok
+        print("b", b, "split", P1, P2, Q, "eta0 nodes", nodes, "|Y|", len(ys), cnt, flush=True)
+
 # ---------------- T4: Proposition SF ----------------
 def cmd_sf(bmax=200):
     worst = (0, None)
     nfam = 0
     mut = 0
+    best_min = [0, None]
     sharp_fail = []
     for b in range(7, bmax + 1):
         L, s, e, B, U = params(b)
@@ -493,12 +560,16 @@ def cmd_sf(bmax=200):
             fy = (B - 1) // My + 1
             if fx < 2 or fy < 2:
                 continue
-            nfam += 1
+            nfam += 1; guard()
             r = fx * fy * fy / (24 * b ** s)
             if r > worst[0]:
                 worst = (r, (b, Mx, My, fx, fy))
-            if fx * fy * fy > b ** s // 5:
+            if fx * fy * fy > b ** s:
                 mut += 1
+            mn = min(fx, fy) ** 3 / b ** s
+            if mn > best_min[0]:
+                best_min[0] = mn
+                best_min[1] = (b, fx, fy)
         # sharpness family: alpha = 2s+e-2g, g = ceil(2s/3) at every prime (in units)
         g = cdiv(2 * s, 3)
         al = 2 * s + e - 2 * g
@@ -511,7 +582,8 @@ def cmd_sf(bmax=200):
             if not ok or fx ** 3 * b ** 3 < thr or fy ** 3 * b ** 3 < thr:
                 sharp_fail.append((b, ok, fx, fy))
     print("families with both sides >= 2:", nfam, " worst ratio to 24 b^s:", worst)
-    print("mutant 'fx*fy^2 <= b^s/5': violations", mut)
+    print("mutant 'fx*fy^2 <= b^s' (constant 1 for 24): violations", mut)
+    print("largest min(fx,fy)^3 / b^s:", best_min, "(claim: < 24)")
     print("sharpness family (both >= b^(s/3)/b, family ok) failures at s>=3:", sharp_fail[:10], len(sharp_fail))
 
 # ---------------- T7: Lemma G ----------------
@@ -605,6 +677,8 @@ if __name__ == "__main__":
         cmd_scan(int(sys.argv[2]) if len(sys.argv) > 2 else 4000)
     elif cmd == "tz3":
         cmd_tz3(int(sys.argv[2]))
+    elif cmd == "tz3all":
+        cmd_tz3all(int(sys.argv[2]))
     elif cmd == "sf":
         cmd_sf(int(sys.argv[2]) if len(sys.argv) > 2 else 200)
     elif cmd == "g":

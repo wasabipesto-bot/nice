@@ -335,6 +335,7 @@ EXCLUDE_PREFIXES = (
                     "F12B/scratch-12b-snapshot/", "F12B/BRIEF-LEG.md",
                     "F12C/scratch-12c-snapshot/", "F12C/BRIEF-LEG.md", "F12C/ASSESSMENT.md",
                     # referee work in progress (remove each line when both reports of that pull request are in and read):
+                    "contrib-checks/pr202/", "contrib-checks/compile-2026-12-27d/",
                     "contrib-checks/BRIEF-RECOMP.md",
                     # it rebuilds the outside package's modified tree from a patch that is not public (same rule as Z12/n12-refA/port.py)
                     "contrib-checks/pr200/A/port.py",

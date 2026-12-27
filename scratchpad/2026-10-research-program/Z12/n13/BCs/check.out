@@ -1,0 +1,47 @@
+@SparseWork.clear_comp : ∀ {p : Audit.Joint.Params} {b a q κ : ℕ},
+  0 < b →
+    (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ κ) →
+      0 < q →
+        q ≤ Audit.Joint.height p b →
+          Audit.Joint.height p b ^ κ ≤ b ^ a → ∀ (r : ℤ), ∃ θ ∈ SparseWork.spectrum p b, ∃ z, ↑r * ↑b ^ a / ↑q = θ + ↑z
+@SparseWork.clear_split : ∀ {b a κ H q : ℕ},
+  0 < b →
+    (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ κ) →
+      H ^ κ ≤ b ^ a → 0 < q → q ≤ H → ∃ g d, q = g * d ∧ g ∣ b ^ a ∧ b.Coprime d
+@SparseWork.clear_dyadic_of_comp : ∀ {p : Audit.Joint.Params} {b a q : ℕ},
+  b ∈ primePowFamily →
+    0 < q →
+      q ≤ Audit.Joint.height p b →
+        Audit.Joint.height p b ≤ b ^ a → ∀ (r : ℤ), ∃ θ ∈ SparseWork.spectrum p b, ∃ z, ↑r * ↑b ^ a / ↑q = θ + ↑z
+@SparseWork.clear_dyadic : ∀ {p : Audit.Joint.Params} {b a q : ℕ},
+  b ∈ primePowFamily →
+    0 < q →
+      q ≤ Audit.Joint.height p b →
+        Audit.Joint.height p b ≤ b ^ a → ∀ (r : ℤ), ∃ θ ∈ SparseWork.spectrum p b, ∃ z, ↑r * ↑b ^ a / ↑q = θ + ↑z
+@Fam.comp_no_small : ∀ {b g x R W L c J : ℕ},
+  R = b ^ g →
+    W = b ^ x →
+      36 ≤ R →
+        R ^ 430 ≤ L →
+          L ^ 16 ≤ W →
+            0 < c →
+              c ≤ R ^ 17 →
+                J ≤ R ^ 5 →
+                  ∀ {j : ℤ},
+                    j ≠ 0 →
+                      |j| < ↑J → ∀ (a : ℤ) {m : ℕ}, 0 < m → m ≤ 4 * L ^ 4 → ¬↑W ∣ (3 * ↑c * j + ↑(R ^ 42) * a) * ↑m
+@Fam.comp_no_small_field : ∀ {b g x R W L : ℕ},
+  R = b ^ g →
+    W = b ^ x →
+      36 ≤ R →
+        R ^ 430 ≤ L →
+          L ^ 16 ≤ W →
+            ∀ (c : ℕ) (j a : ℤ) (m : ℕ),
+              0 < c →
+                c ≤ R ^ 17 → j ≠ 0 → |j| < ↑R ^ 5 → 0 < m → m ≤ 4 * L ^ 4 → ¬↑W ∣ (3 * ↑c * j + ↑(R ^ 42) * a) * ↑m
+@Fam.no_small_dvd : ∀ {A W B k m : ℕ} {n a : ℤ},
+  1 ≤ k → 0 < A → A ^ k ∣ W → n ≠ 0 → |n| * ↑B ≤ ↑A → 0 < m → ↑W ∣ (n + ↑A * a) * ↑m → B ^ k ≤ m
+'Niceness.SparseWork.clear_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.SparseWork.clear_dyadic_of_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.comp_no_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Fam.comp_no_small_field' depends on axioms: [propext, Classical.choice, Quot.sound]

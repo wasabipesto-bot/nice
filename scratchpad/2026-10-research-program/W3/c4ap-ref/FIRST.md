@@ -1,4 +1,4 @@
-# C4AP-REF: first derivation, written before reading `W3/C4-AP.md` (2026-12-27 15:30 UTC)
+# C4AP-REF: first derivation, written before reading `W3/C4-AP.md` (directory created 2026-12-27 15:29 UTC by `date -u`; this page written right after)
 
 Sources read for this page only: the pinned `Statements.lean` (lines 63–122), `W3/C4-PROVE.md` §1 (Lemma 1.1),
 `W3/C4-Q.md` §1 and §3 (Lemma S, families, Theorem P, Proposition F, the twins remark), the author's brief.

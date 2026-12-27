@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 14:07 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 15:54 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,7 +27,7 @@ Updated 2026-12-27 14:07 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing. Under check: nothing. In work here: (i) a machine check of the candidate for bases with large
+- **(e) Claims and checks.** Claimed: nothing open. Under check: the contribution `contrib/lumen/linear-guard/` (a conditional argument for items 3(d1) and 3(d2): every whole component above a constant; two independent reports and a compile pending; nothing of it is in the record yet). In work here: (i) a machine check of the candidate for bases with large
   prime-power components (Z12.15 to Z12.17): a Lean compile of the generalised existence proof with the family in place,
   first with the four places as explicit hypotheses (high-value items 3(b) and 3(d)); (ii) conjecture 4: all-pass
   rectangles on valid lists, a bound that excludes sides 2^(c·b) or a construction (high-value item 1, statement (b)). Existence at prime powers is
