@@ -1,0 +1,9 @@
+start leaves.py Mon Dec 28 12:56:36 UTC 2026
+memory bound: RLIMIT_AS refused ( ValueError ); ru_maxrss guard used
+(3, 2, 1, 1, 1) a0=1 U=[]: leaves 200, Delta direct 0, Delta via leaves 0, equal True, max leaf |factor| 0, max leaf |T| 0.000e+00, |Delta| <= 100^i max|T|: True
+(3, 2, 1, 1, 1) a0=2 U=[1]: leaves 1600, Delta direct 0, Delta via leaves 0, equal True, max leaf |factor| 3/5, max leaf |T| 0.000e+00, |Delta| <= 100^i max|T|: True
+(3, 2, 2, 1, 1) a0=1 U=[]: leaves 5184, Delta direct 0, Delta via leaves 0, equal True, max leaf |factor| 1/5, max leaf |T| 0.000e+00, |Delta| <= 100^i max|T|: True
+(5, 2, 1, 1, 1) a0=2 U=[]: leaves 800, Delta direct 0, Delta via leaves 0, equal True, max leaf |factor| 41/60, max leaf |T| 8.037e-03, |Delta| <= 100^i max|T|: True
+(5, 2, 1, 1, 1) a0=2 U=[1]: leaves 800, Delta direct 0, Delta via leaves 0, equal True, max leaf |factor| 41/60, max leaf |T| 8.037e-03, |Delta| <= 100^i max|T|: True
+(5, 2, 1, 1, 1) a0=3 U=[0]: leaves 25600, Delta direct 0, Delta via leaves 0, equal True, max leaf |factor| 41/60, max leaf |T| 1.286e-02, |Delta| <= 100^i max|T|: True
+exit 0 Mon Dec 28 12:56:41 UTC 2026

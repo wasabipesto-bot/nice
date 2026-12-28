@@ -6,8 +6,9 @@ full: the ten Lean sources, `NOTES.md`, `check.py`; of pull request 223 the stat
 §3.1 to §3.4; low-sampler (C4.44) §2 and §3.1; pr220 `CHECK-C.md` (R4); `W3/C4-QS.md` §1; paired-heads §2.1;
 issues 224 and 226; of the input checks, the §3.3 and deadline passages of pr204 `CHECK-A`/`-B`, `CHECK-R1`/`-R2`,
 pr206 `CHECK-A`/`-B`, pr220 `CHECK-A`/`-B` (all: §3.3 re-derived in writing at cost 1024^i, ln p ≥ 4620.98·N;
-the deadline factorisation only read by pr220 A and B, derived by R4). Not read: `CHECK-A.md`, `A/`. **Lean not compiled by me**; the compile report did not exist
-when this was written. Scan of the ten files for the brief's rule-5 words: no hit. Programs in `B/prog/`
+the deadline factorisation only read by pr220 A and B, derived by R4). Not read: `CHECK-A.md`, `A/`.
+**Lean not compiled by me.** The compile report, read after my verdicts, agrees with my reading of every 225
+statement. Scan of the ten files for the brief's rule-5 words: no hit. Programs in `B/prog/`
 (`tree.py`, `delta.py`, `deadline.py`, `run_all.sh`), outputs `B/prog/out_*.txt`, run on the M4, standard library,
 exact rationals. **[D]** = re-derived or recomputed by me; **[R]** = only read.
 
@@ -60,7 +61,6 @@ repeated verbatim as C4.44 §2's reference law; I compared with those. Per point
   difference, the redrawn path re-evaluated. `deadline400`, `deadlineA`: as `weighted400`/`weightedA` with the
   factor e^(2|t|) inside the power, plus w ≥ 0, Σw ≤ 1, |u| ≤ 1. `budget`: L ≥ 0, (L·B)^(2000N) ≤ (p^i)³ and
   |z|^(400N) ≤ B^(400N)/p^i ⇒ (L|z|)^(1000N) ≤ p^(−i). [D: same algebra.]
-Is K_U O's weight: yes, item by item above; the identity was also computed (h).
 
 ## (b) The lower decoder [D]
 
@@ -145,8 +145,7 @@ f = F_c/5^k), its average = ∏ of component averages (independent coins). Every
 (7,1), (3,3), (5,2), U ∈ {∅, {0}, {1}, {0, b−1}}: **605,695 pairs, tree·10^(n+m′) = K_U on all, no leaf factor above 1,
 max leaf modulus exactly 1** (attained). Coverage: 13,903 pairs with K_U ≠ 0, cross repeats 326,798, internal repeats
 484,576, zero present 464,725, bin 0 used 581,128, an empty bin 62,915, counts above the cutoff (all strings) 574,080.
-(A larger run, b^L ≤ 30000, was started and stopped by me after 85 s, by its recorded PID, to free the machine
-for the runs below; its output, `out_tree_main2.txt`, is incomplete and not used.)
+(A larger run, b^L ≤ 30000, I stopped after 85 s to free the machine; its partial output is not used.)
 The full product tree enumerated leaf by leaf (no product shortcut) on 798 pairs of seven small (p, R, n, m′):
 915,152 leaves, average = K_U/10^(n+m′) on all, every |∏g|, |∏f| ≤ 1 (max 1).
 Mutants (58,288 pairs, b^L ≤ 1500), each must fail and each does: 3/5 → 4/5 with 5/3 kept: 1,212 identity failures
@@ -164,7 +163,9 @@ b^k R^(m−k) j. The notes' table from my code: (5,3,1,1,1), U = ∅: 0; (7,3,1,
 U = ∅: −5/256 — all three reproduced, by both constructions. Then 13 (p, R, r, m, l), every unit class a₀, U ∈ {∅,
 {1}, {0}, {0,2}}: 288 cases, (O) = (L) on all; low(y mod p^r) = low(y) on every root. Most of these values are 0
 (at p = 5, 7 the cutoff ⌊p/2⌋ kills most paths); nonzero e.g. (11,2,1,1,1): 121/504, (13,2,1,1,1): 1183/5940,
-(7,3,2,2,1): 49/1080 (U = ∅), 49/1350 (U = {1}). (pending: a second batch on larger p, `delta.py more`, running at hand-back; see the end of (h))
+(7,3,2,2,1): 49/1080 (U = ∅), 49/1350 (U = {1}). Second batch (`delta.py more`, 15 (p,R,r,m,l) up to p = 19, every a₀,
+4 U): 552 cases, 334 with Δ ≠ 0, (O) = (L) on all; 1,189,884 paths scored, 531,526 with K ≠ 0; there each mutant below
+differs on 10/10, the cube-first control on 0/10.
 Mutants of the application (O construction, 14 cases): refresh tied (j₂ = j₃) differs on 3 (e.g. (7,3,1,1,1), U = {1}:
 −49/120 instead of −7/40); root not conditioned mod p: 5; word without R^i: 8; leading zeros dropped: 8; control
 cube-before-square: 0 differences, as it must (K_U depends on the multiset of letters only).
@@ -183,15 +184,13 @@ each (deadlines on both sides of the cut, tuples with zero): identical polynomia
 6 runs at (5,4,2,2,1) are non-degenerate (elsewhere Δ_S = 0 for every S at these p); there the mutant A_j ∈ {0, 2}
 breaks the identity in all 6. The mixture bound |Δ_t(X)| ≤ ∏(1 + |X^(n_j) − 1|)·
 max_S |Δ_S| and ∏(1 + |X^(n_j) − 1|) ≤ max(X, 1/X)^(Σn_j) = e^(|t|Σw) held at X ∈ {1/3, 1/2, 9/10, 11/10, 2, 3}
-(both signs of t). A second batch at non-degenerate parameters (`deadline.py more`) was running at hand-back.
+(both signs of t). Second batch (`deadline.py more`, 6 applications with Δ ≠ 0, 36 runs, nonzero tuple letters):
+all non-degenerate (max_S |Δ_S| from 0.036 to 0.35), factorised = direct in all 36, the mutant breaks it in all 36,
+the mixture bound held at all six X in all 36.
 
-**4. The transfer leaf by leaf (`leaves.py`), not yet run to completion.** Written to compute Δ as 100^i times the
-sum over every leaf of the full product tree of prob·T(g_leaf ⊗ f_leaf) (T the unweighted difference of 223's form),
-compare it with Δ, and check |Δ| ≤ 100^i·max_leaf|T|. **Pending at hand-back:** `run_more.sh` (PID in
-`run_more.pid`) runs `delta.py more`, `deadline.py more`, `leaves.py` in that order in the M4 folder; marker
-`DONE2`; due 13:05 UTC; outputs `out_delta_more.txt`, `out_deadline_more.txt`, `out_leaves_run.txt` (the last
-overwrites a first failed run whose traceback names the M4 home path: scrub before copying). These are
-supplementary; no verdict above depends on them.
+**4. The transfer leaf by leaf (`leaves.py`).** Δ recomputed as 100^i·Σ over every leaf of the full product tree of
+prob·T(g_leaf ⊗ f_leaf) (T the unweighted difference of 223's form), 6 cases at p = 3, 5 (200 to 25,600 leaves):
+equal to Δ in all, every leaf factor ≤ 1, |Δ| ≤ 100^i·max|T|; but Δ = 0 in all six, so this check is weak.
 
 **Untested by computation:** `weighted400/4000/A`, `deadline400/A`, `absorb`, `budget` are vacuous at every size
 reachable here (depths ≥ 160900 or 2l + 7 ≤ ⌊i/(100(A+1))⌋, p ≥ e^3070); what was tested are the identities and
@@ -220,7 +219,7 @@ the path with the top l pairs refreshed (two independent class refreshes, fresh 
 1 ≤ l ≤ 801, i ≥ 160900), `rate4000` (R ≤ p⁹, m = ⌊i/1000⌋, l ≤ 1130, i ≥ 2267000), `rateA` (R ≤ p^A,
 m = ⌊i/(100(A+1))⌋, 2l + 7 ≤ m), p ≥ 5 prime, any unit class of the root; the same with the extra factor e^(2|t|)
 for exponential tests exp(t(H − u)), H a mixture (mass ≤ 1) of split lower∧upper events, in particular C4.44's
-deadline events; hence |Δ| ≤ p^(−i/(1000N)) when 100^(2000N) ≤ p³ (ln p ≥ 3070.12·N), and for L tests when
+deadline events; hence (one substitution into `absorb`, itself stated for any complex z) |Δ| ≤ p^(−i/(1000N)) when 100^(2000N) ≤ p³ (ln p ≥ 3070.12·N), and for L tests when
 (L·100^i e^(2|t|))^(2000N) ≤ p^(3i). The written cost 1024^i of O §3.3 is improved to 100^i." C4.36, C4.37 and
 C4.44 may say that their use of O §3.3 (the passage of the weights and of the exponential/deadline tests through
 (1)) now rests on Lean plus the absorption arithmetic of (c) (written, short: p → ∞ for O and C4.37; R4's
@@ -246,7 +245,6 @@ hold at depths below 223's cutoffs; nor that 223's rates are checked by this rep
   due times I had noted; in effect polling. The runs were much faster than my guesses.
 - I stopped my own process 26507 (the larger tree run, PID read from the process list by parent PID, not by
   pattern) so that the remaining checks could run; nothing else was signalled.
-- `leaves.py` failed on its first run (module path under `-I`), and its traceback printed the M4 home path into
-  that machine's output file; that file was overwritten by the rerun and not copied here.
+- `leaves.py` failed on its first run (module path under `-I`); its traceback (M4 home path) is not copied here.
 Otherwise: one computing process at a time, busy count before each start (0, 0, 0, 1, 0), nothing under /tmp or
 /dev/shm, no computation on ivory beyond parsing my own files, times from `date -u`.

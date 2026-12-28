@@ -3,7 +3,7 @@
 Referee B, alone. `B/FIRST.md` written 12:39 UTC (by `date -u`) before any contributed proof or Lean file was opened.
 Lean not compiled by me. Contributed `check.py` and `reproduce.sh` read, not run. All computation on the M4 in a folder
 of my own, one process at a time; programs, `FIRST.md` and the foreground outputs (`out_ranges.txt`,
-`out_localized.txt`) are in `B/`; the detached run of (h) was not due when I handed back (marker and due time there). Not read: `CHECK-A.md`, `A/`.
+`out_localized.txt`) are in `B/` and all outputs of the detached run of (h). Not read: `CHECK-A.md`, `A/`.
 Markers: **[D]** re-derived or computed by me, **[R]** only read.
 
 ## Verdict
@@ -26,12 +26,13 @@ Lean, in ordinary mathematics (`Original.lean`, `Projection.lean`, `Directions.l
 - `rep p R i c e y = R^i·(c·y^e mod p^i)`; `words p R r m c y = (⌊rep(r+m,2,y)/(pR)^r⌋, ⌊rep(r+m,3,y)/(pR)^r⌋)` cast to
   `ZMod((pR)^m)²` (injective: rep < b^i). With R^i·c ≡ 1 (mod p^i), c·y^e mod p^i = R^(−i)y^e mod p^i, so rep is O's
   V_(e,i) (≡ 0 mod R^i, ≡ y^e mod p^i, in [0, b^i)) and `words` is O's W = (W₂, W₃). [D] My program builds V by CRT
-  (extended Euclid, then checks divisibility, residue and range on every root): 0 failures in every case.
+  (extended Euclid, then checks divisibility, residue and range on every root): 0 failures in all four cases (h).
 - `redraw f w = E_{a,b < p^(m−k)} f(w + (s(a), s(b)))`, s(j) = (pR)^k·R^(m−k)·j in ZMod(b^m): two INDEPENDENT averages,
   addition mod b^m, j < p^l (l = m − k). O's T = p^(m−l)R^m ℤ mod b^m = b^k R^l ℤ mod b^m, order p^l. Same group.
   `refresh_exact` equates it with the group average of `refresh` (the embedding by R^m of p^k(ℤ/p^m)²). [D] O's
   digit description ("freeze the first m−l digits, refresh the last l within their class mod R^l") built from digits
-  and compared, as sets, with the shift set for every word value: 0 mismatches at b^m = 25, 100, 196, 225, every l.
+  and compared, as sets, with the shift set for every word value: 0 mismatches at b^m = 25, 100 (l = 1, 2)
+  and 196, 225 (l = 1).
 - `original p R r m k c a₀ G f = E_{h < p^(r+m−1)} G(y mod p^r)·(f(W(y)) − redraw f (W(y)))`, y = a₀ + p·h.
   Root law: uniform on the p^(i−1) residues mod p^i that are ≡ a₀ (mod p) — O's law for a₀ = 2 (allowed: 2 < p,
   coprime to p ≥ 5). Lower variable: y mod p^r, the WHOLE lower root (O's x); G : ℕ → ℂ arbitrary with ‖G‖ ≤ 1;
@@ -51,7 +52,7 @@ Lean, in ordinary mathematics (`Original.lean`, `Projection.lean`, `Directions.l
   original = correl (pure reindexing, `reorder`).
 - Imported from PR 204: `Lumen.Offset.lines` (`Lines.lean`), used by `actual` with its hypotheses discharged by the
   CRT properties; it carries no range bound. [D] The line identity W(x + p^r z) = W(x) + R^m·R^(−i)(2a, 3a²)z mod b^m
-  (O §3.2, `actual`) holds on every root of every case run (table in (h)).
+  (O §3.2, `actual`) holds on every root of all four cases (h), up to 9,765,625 roots; 0 failures.
 Against O §3.1 and §3.2 as recorded: (1) is matched exactly; §3.1 is not (see (c)).
 
 ## (b) Ranges [D: `B/ranges.py`, exact integers, and the proofs below]
@@ -113,9 +114,12 @@ the p^r lifts (read; consistent with my enumeration). The start w_j = top(x_j) i
 w : I → W; `restriction` needs only injectivity of the translations, `covers` only that [0,D)² meets every grid
 coset): nothing is assumed about the intercept. Band: label u ⇒ high coordinate in [⌊uM/B⌋, ⌊uM/B⌋ + ⌊M/B⌋ + 2), and
 after translation by < D in the cyclic band of length J = ⌊M/B⌋ + D + 2 (wrap and overlaps allowed): both roundings
-are charged (the +2). Every box is charged: `l1` uses the same bound for all B² boxes, and the sum of masses is 1. [D, pending] `enlarge`
-exhaustive (L ≤ 4, M ≤ 20, B ≤ 30, D ≤ 5) with the mutant band one shorter, and `box` at the smallest p = 5
-parameters with U < 0.9: in the detached run of (h).
+are charged (the +2). Every box is charged: `l1` uses the same bound for all B² boxes, and the sum of masses is 1. [D] `enlarge`
+exhaustive (L ≤ 4, M ≤ 20, B ≤ 30, D ≤ 5): 0 failures of 945,000. The mutant band one shorter did NOT fail there
+(0 failures): on that range the +2 has one unit of slack; a longer band only weakens the bound, so this is no defect.
+`box` (p = 5, eight (H, K, m) with U < 0.9, three B each, r = H, H+1, c = 1, 3, v = 0, 1): every max mass ≤ U
+(e.g. 0.00064 against 0.485); the area term μ alone fails at (H, K, m) = (5, 2, 1) (0.00038 > 0.00010), so the
+centred term of U is needed.
 
 ## (g) Issue 221's and 222's kill rules [D for the content; issue texts read with `gh issue view`]
 221: explicit unweighted error (`word_error`, 22/p^g; `projected` keeps 4·E_aΔ_a); the lower test a function of
@@ -139,20 +143,25 @@ worst-G value |C| = P_a(χ constant on the line of a); and the mutants.
   |C|² = 0.2435 (> p^(−k) = 0.2, so the Δ term is not removable at this size), E_x|A|² = 0.3154 ≤ U + 4EΔ,
   U = 0.1869 ≤ E|f|²/p^k = 0.2; characters: max worst-G |C| = 1/5, |C|² = 0.04 ≤ p^(l−m); every test holds.
   l = 2 (k = 0): max |C|² = 1 (a character), RHS 3.624. This R = 1 case is degenerate (b = p) and Δ is large.
-- **Pending (detached run, started 12:50:17 UTC on the M4 in my folder, PID file `run.pid`, marker `DONE`, progress
-  in `progress.txt`, due 13:15 UTC; not looked at, by the rule):** `box.py` (enlarge exhaustive and its mutant, box at
-  U < 0.9) and `words.py` at (5,1,4,2), (5,3,8,2), (7,2,7,2), (5,2,9,2): 3,125, 1.95·10⁶, 5.76·10⁶ and 9.77·10⁶ roots,
-  R = 1, 3, 2, 2, including the R^i mutant (needs R > 1). Outputs `out_box.txt`, `out_w_*.txt` there.
+- **Detached run (12:50:17–12:51:23 UTC, all exit 0; outputs `B/out_box.txt`, `B/out_w_*.txt`, `B/progress.txt`),
+  R > 1, l = 1 (and l = 2 for R = 2, p = 5):** CRT and line-identity failures 0 on every root; refresh sets equal.
+  (p, R, r, m) = (5, 3, 8, 2), 1,953,125 roots: E_aΔ_a = 0.2873, RHS = 1.349, max |C|² = 0.1610, U = 0.1889 ≤ 0.2.
+  (7, 2, 7, 2), a₀ = 3, 5,764,801 roots: E_aΔ_a = 0.1697, RHS = 0.8216, max |C|² = 0.1113, U = 0.1377 ≤ 1/7.
+  (5, 2, 9, 2), 9,765,625 roots: E_aΔ_a = 0.0565, RHS = 0.4262 (nonvacuous), max |C|² = 0.1444, U = 0.1869 ≤ 0.2;
+  l = 2: max |C|² = 1 (a character), RHS 1.226. Every test of every case holds, chain included; characters give
+  at most p^(1−m) as O predicts. The rerun of (5, 1, 4, 2) reproduces the foreground numbers.
 
 **Vacuous at every size I can reach (untested by computation):** `rate400`, `rate4000` (depth ≥ 160,900 / 2,267,000),
 `rateA` (i ≥ 100(A+1)·9), `wide_error` (i ≥ 100), `word_error` (nonvacuous only if 22/p^g < 2, i.e. g ≥ 2 at
 p ≤ 11 or g ≥ 1 at p ≥ 13, needing i ≥ 32 resp. 22, i.e. ≥ 5³¹ roots), `projection_bound`'s 89/p^k form (needs
 p^k > 22 and b^m p^k ≤ p^d: i ≥ 56 at p = 5). Their arithmetic reductions are tested in (b); the inequalities themselves
 are tested only through their parts: `projected` (no size hypothesis), `localized`, `enlarge`, `box`.
-Mutants: tied refresh — the object differs from Π_l (on 595 of 625 words for a random f at l = 1 in the done case)
+Mutants: tied refresh — the object differs from Π_l (on 565–595 of 625 words for a random f at l = 1, R = 1)
 but the inequality still holds, as it must (the diagonal lies in the grid); two blocks mixed — `localized` fails
 (count 2); root not conditioned mod p — a block containing non-units gives count p (`localized` fails), a block of
-units of mixed classes does not (count 1); word without R^i — line identity test pending (R > 1 cases).
+units of mixed classes does not (count 1); word without R^i — line identity fails on 1,875,000 of 1,953,125,
+5,647,152 of 5,764,801 and 9,375,000 of 9,765,625 roots; word with c dropped — residue mod p^i wrong on every root.
+Tied refresh in the R > 1 cases: differs from Π_l on 93–94 % of words, inequality holds (as predicted).
 
 ## (i) `check.py` [R]
 `check_words`: CRT word built independently of c, its cell form, the line identity and the refresh set, at
@@ -182,10 +191,10 @@ proved with exponent 1/20 at m = ⌊i/100⌋; that p₀ or any threshold of the 
 the cutoff weights of §3.3 (signs, Z_c moments), then the drift (4) of §5, then §6–§7's potential summation and mass.
 
 ## What I did not do; my slips
-Lean not compiled by me. The compile agent's REPORT.md did not exist when I wrote this; its logs
-(`compile-2026-12-28c/logs/`, read 12:55 UTC) show rc 0 for all thirteen modules and `Lifts`, `Lines`, the thirteen source hashes
+Lean not compiled by me. `compile-2026-12-28c/REPORT.md` (appeared 12:55; read 12:56 UTC): all files compile
+unmodified with warnings as errors; agrees with my reading. Its logs (`compile-2026-12-28c/logs/`, read 12:55 UTC) show rc 0 for all thirteen modules and `Lifts`, `Lines`, the thirteen source hashes
 equal to the working copy's (checked by me), and `Check223.log` prints `words`, `redraw`, `original`, `rate400`, `rate4000`, `rateA`,
-`wide_error`, `word_error` exactly as I read them above, each on propext, Classical.choice, Quot.sound only. Issues 221/222 not opened (their rules taken from the assignment).
+`wide_error`, `word_error` exactly as I read them above, each on propext, Classical.choice, Quot.sound only. Issues 221, 222 and the pull request body read (`gh`, read only).
 Re-derived by me: (a) the identification of every object of `original` with O's (by reading and by rebuilding them
 from the CRT definition), (b) all range arithmetic and the exactness of both cutoffs, (c) the list of uses of §3.1,
 (d) the numeric inequalities, (e) the determinant and the orthogonality criterion. Only read: the Lean proofs

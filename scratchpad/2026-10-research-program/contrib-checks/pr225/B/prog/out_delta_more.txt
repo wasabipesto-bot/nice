@@ -1,0 +1,35 @@
+start delta.py more Mon Dec 28 12:55:23 UTC 2026
+memory bound: RLIMIT_AS refused ( ValueError ); ru_maxrss guard used
+  (7, 3, 1, 1, 1) a0=1 U=[] delta=0
+  (7, 3, 1, 1, 1) a0=2 U=[] delta=0
+  (11, 2, 1, 1, 1) a0=1 U=[] delta=0
+  (11, 2, 1, 1, 1) a0=2 U=[] delta=121/504
+  (11, 3, 1, 1, 1) a0=1 U=[] delta=0
+  (11, 3, 1, 1, 1) a0=2 U=[] delta=0
+  (13, 2, 1, 1, 1) a0=1 U=[] delta=0
+  (13, 2, 1, 1, 1) a0=2 U=[] delta=1183/5940
+  (13, 3, 1, 1, 1) a0=1 U=[] delta=0
+  (13, 3, 1, 1, 1) a0=2 U=[] delta=0
+  (17, 2, 1, 1, 1) a0=1 U=[] delta=0
+  (17, 2, 1, 1, 1) a0=2 U=[] delta=3179/21840
+  (11, 2, 2, 1, 1) a0=1 U=[] delta=0
+  (11, 2, 2, 1, 1) a0=2 U=[] delta=0
+  (11, 3, 2, 1, 1) a0=1 U=[] delta=0
+  (11, 3, 2, 1, 1) a0=2 U=[] delta=-88451/2268000
+  (7, 4, 2, 1, 1) a0=1 U=[] delta=0
+  (7, 4, 2, 1, 1) a0=2 U=[] delta=-77/1200
+  (11, 2, 1, 2, 1) a0=1 U=[] delta=0
+  (11, 2, 1, 2, 1) a0=2 U=[] delta=0
+  (13, 2, 2, 1, 1) a0=1 U=[] delta=0
+  (13, 2, 2, 1, 1) a0=2 U=[] delta=-2197/166320
+  (7, 3, 2, 2, 1) a0=1 U=[] delta=0
+  (7, 3, 2, 2, 1) a0=2 U=[] delta=49/1080
+  (19, 2, 1, 1, 1) a0=1 U=[] delta=0
+  (19, 2, 1, 1, 1) a0=2 U=[] delta=4693/36720
+[more] cases 552, nonzero delta 334, O-direct == Lean-transcribed on all: True; paths scored (U=[]) 1189884, with K != 0: 531526
+  [more] mutant refresh tied j2=j3: differs on 10/10
+  [more] mutant root not conditioned mod p: differs on 10/10
+  [more] mutant word without R^i: differs on 10/10
+  [more] mutant leading zeros dropped: differs on 10/10
+  [more] mutant cube first (control): differs on 0/10
+exit 0 Mon Dec 28 12:55:50 UTC 2026

@@ -1,0 +1,24 @@
+RLIMIT_AS not settable here: ValueError - using an in-process watchdog on peak RSS
+case p=7 R=2 r=7 m=2 i=9 a0=3 b=14 b^m=196 roots=5764801
+CRT word property failures: 0
+line identity W(x+p^r z) = W(x) + R^m R^-i (2a,3a^2) z failures: 0 of 5764801
+MUTANT word without R^i: line identity failures: 5647152
+MUTANT word with c dropped: CRT residue failures (square): 5764801
+Delta_a: {3: 0.1664782531088237, 10: 0.17082911881953947, 17: 0.18037127387398108, 24: 0.17076218242399, 31: 0.16557833045754744, 38: 0.16699886951865295, 45: 0.16685755935027072}
+E_a Delta_a = 159717/941192 ~ 0.1696965125075436
+
+-- l=1 k=1: O refresh set != Lean shift set for 0 of 196 word values
+RHS p^-k + 4 E Delta = 0.821643
+random signs 0               |C|^2=0.000000 <=RHS:True  chain: |C|^2<=E_x|A|^2:True E_x|A|^2=0.017697<=U+4ED:True  U=E_aE_w|A|^2=0.017737<=E|f|^2/p^k=0.142857:True
+random signs 1               |C|^2=0.000000 <=RHS:True  chain: |C|^2<=E_x|A|^2:True E_x|A|^2=0.017619<=U+4ED:True  U=E_aE_w|A|^2=0.017613<=E|f|^2/p^k=0.142857:True
+random signs 2               |C|^2=0.000000 <=RHS:True  chain: |C|^2<=E_x|A|^2:True E_x|A|^2=0.017221<=U+4ED:True  U=E_aE_w|A|^2=0.017124<=E|f|^2/p^k=0.142857:True
+indicator 0, G=1             |C|^2=0.000000 <=RHS:True  chain: |C|^2<=E_x|A|^2:True E_x|A|^2=0.000000<=U+4ED:True  U=E_aE_w|A|^2=0.000000<=E|f|^2/p^k=0.000004:True
+indicator 1, G=1             |C|^2=0.000000 <=RHS:True  chain: |C|^2<=E_x|A|^2:True E_x|A|^2=0.000000<=U+4ED:True  U=E_aE_w|A|^2=0.000000<=E|f|^2/p^k=0.000004:True
+top digits of square = 0     |C|^2=0.000000 <=RHS:True  chain: |C|^2<=E_x|A|^2:True E_x|A|^2=0.000000<=U+4ED:True  U=E_aE_w|A|^2=0.000000<=E|f|^2/p^k=0.010204:True
+worst-sign search 0          |C|^2=0.111302 <=RHS:True  chain: |C|^2<=E_x|A|^2:True E_x|A|^2=0.146028<=U+4ED:True  U=E_aE_w|A|^2=0.137651<=E|f|^2/p^k=0.142857:True
+characters: max worst-G |C| = 1/7 at (u,v) mod p^m = (1, 6); squared 0.020408 <= p^(l-m)=0.142857: True
+max |C|^2 over all tests = 0.111302 ; RHS = 0.821643 ; holds: True
+MUTANT tied refresh: Pi_l f differs from tied average on 36638 of 38416 words (random f)
+tied: random signs 0         |C|^2=0.000000 <=RHS:True  chain: |C|^2<=E_x|A|^2:True E_x|A|^2=0.000000<=U+4ED:True  U=E_aE_w|A|^2=0.000000<=E|f|^2/p^k=0.142857:True
+tied: random signs 1         |C|^2=0.000000 <=RHS:True  chain: |C|^2<=E_x|A|^2:True E_x|A|^2=0.000000<=U+4ED:True  U=E_aE_w|A|^2=0.000000<=E|f|^2/p^k=0.142857:True
+tied: random signs 2         |C|^2=0.000000 <=RHS:True  chain: |C|^2<=E_x|A|^2:True E_x|A|^2=0.000000<=U+4ED:True  U=E_aE_w|A|^2=0.000000<=E|f|^2/p^k=0.142857:True

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-28 12:35 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-28 13:08 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,10 +27,10 @@ Updated 2026-12-28 12:35 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: nothing. Under check: pull requests 223 and 225, both on target B (Lean files for the unweighted joint law and the projection estimate of C4.36's sections 3.1 and 3.2, and for the passage through the cutoff weights of its section 3.3, with tests that carry deadlines); assignments in [`contrib-checks/ASSIGNMENTS-2026-12-28c.md`](contrib-checks/ASSIGNMENTS-2026-12-28c.md). In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: the identification (2) of the projected law of C4.36's section 3.4 in Lean (issue 227), the first of the steps left in target B. Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
-  46 to 220 are checked and recorded; every
+  46 to 225 are checked and recorded; every
   claim up to issue 226 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
@@ -280,7 +280,7 @@ Updated 2026-12-28 12:35 UTC. To work on an item of section 2 or 3, first open a
   `contrib-checks/pr214/`): for every κ < 1/8, at infinitely many bases, single-mask rectangles every pair of which passes
   the pinned join with both sides at least b^(κs), on a translated prefix progression (one shift h moves the window); four
   contributed written arguments (C4.36 on the wider range, C4.37's transfer estimate, C4.38, this one), each read twice here,
-  the range extension a third time; nothing formalised beyond finite steps (`from_counts`), no effective threshold, no base
+  the range extension a third time; in Lean only finite steps (`from_counts`) and two analytic steps of C4.36's section 3 (C4.45, C4.46), no effective threshold, no base
   in range computable, no person has read it; nothing about conjecture 4 (`contrib/lumen/cube-lifts/`; `EXPERIMENTS.md` C4.41).
 - **A full disjointness matrix on the pinned join** (contributed by Lumen, pull request 216, checked twice here, one step
   read a third time, and compiled: `contrib-checks/pr216/`): on the translated progression, d = ⌊b/10⁷⌋ marker digits and
@@ -301,6 +301,16 @@ Updated 2026-12-28 12:35 UTC. To work on an item of section 2 or 3, first open a
   Orthogonal Vectors; at full window width the scheme costs exp(−Θ(b)); written, conditional, finite steps in Lean; not
   Proposition E, nothing about the pinned join or conjecture 4 in either direction (`contrib/lumen/low-sampler/`;
   `EXPERIMENTS.md` C4.44).
+- **The projection estimate (1) of C4.36's section 3.2 in Lean** (contributed by Lumen, pull request 223, statements
+  audited twice here and compiled: `contrib-checks/pr223/`): with C4.36's own objects, on three ranges (R ≤ p^(15/2) from
+  depth 160,900; R ≤ p⁹ from depth 2,267,000; R ≤ p^A with m ≥ 2l + 7), with the exponents of C4.36, C4.37 at A = 9 and
+  C4.44; also an unweighted word-error estimate per root class; proved in Lean, contributed, compiled here unmodified;
+  conjecture 4 is decided by nothing here (`contrib/lumen/line-energy/`; `EXPERIMENTS.md` C4.45).
+- **The passage through the cutoff weights of C4.36's section 3.3 in Lean** (contributed by Lumen, pull request 225,
+  statements audited twice here and compiled: `contrib-checks/pr225/`): the cutoff weight divided by 100^i is an exact
+  average of bounded products, so the estimate of C4.45 passes to the weighted fixed-set tests (U a set of nonzero digits)
+  and to exponential tests with deadlines at cost 100^i (the written cost was 1024^i); proved in Lean, contributed,
+  compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/bin-signs/`; `EXPERIMENTS.md` C4.46).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -319,9 +329,15 @@ construction that uses the shared shift while sampling, or control of the window
 Proposition E and conjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a
 CONDITIONAL refutation, nothing more.
 
-**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1; under check in part: pull requests 223 and 225, Lean files for sections 3.1 to 3.3 of C4.36): a formalisation of the analytic inputs (C4.36's
-sections 2 to 7 and the transfer estimate of C4.37), effective thresholds, or a reading by a person. What exists in Lean is
-finite steps only: the selection step (C4.39), `from_counts` (C4.41), `realize` and `pair` (C4.42).
+**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (the
+selection step, C4.39; `from_counts`, C4.41; `realize` and `pair`, C4.42) and two analytic steps of C4.36's section 3,
+proved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text: the projection
+estimate (1) on three ranges (C4.45) and the passage through the cutoff weights for fixed-set and deadline tests (C4.46).
+What is left, in this order: (1) C4.36's §3.4, the identification (2) of the projected law (claimed, issue 227; the class structure of the
+refreshed words and the reweighted draw, killed at the cap); (2) the absorption and the summation over the tests as Lean
+statements at the record's parameters (now one substitution and a written count); (3) the drift (4) and §5 to §7
+(potential, mass); (4) the transfer estimate of C4.37; then effective thresholds and a reading by a person. Conjecture 4
+is decided by nothing here.
 
 Next, existence of nice numbers beyond prime powers: every large admissible base all of whose whole prime-power components
 are at least a constant K has a nice number, a theorem in Lean audited once (Z12.19, Z12.20). What stays open there is item
@@ -342,8 +358,8 @@ independent rebuild**.
    of SMK_≥ (no method toward it is in the record). Statement (b) (a single-mask all-pass rectangle with sides at least
    2^(c·b) at infinitely many b) and statement (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each,
    every pair passing) hold on paper on a translated prefix progression, (b) for every c > 0 and (Q) for every c < 1 (C4.41:
-   four contributed written arguments, each read twice here, the range extension of C4.36 a third time; nothing formalised
-   beyond finite steps, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
+   four contributed written arguments, each read twice here, the range extension of C4.36 a third time; in Lean only finite steps and two analytic
+   steps of C4.36's section 3, C4.45 and C4.46, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
    of C4.34 (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned
    lengths and allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real
    lists at small bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in the three-part family of C4.35
@@ -740,8 +756,8 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     uncovered); no reduction from Orthogonal Vectors was found, the window clause is where it fails, and replication reaches only
     a bounded dimension. *Open:* WQ in its per-query form (as quantified it fails under the Orthogonal Vectors
     conjecture, C4.24; restricted to what Theorem K's proof issues, in amortised form it is the pinned bound on dense inputs,
-    C4.32) and SMK_≥ (C4.32, between conjecture 4 and the dense bound). *On paper* (C4.41, contributed; nothing formalised
-    beyond finite steps), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
+    C4.32) and SMK_≥ (C4.32, between conjecture 4 and the dense bound). *On paper* (C4.41, contributed; in Lean only finite steps and two analytic
+    steps of C4.36's section 3, C4.45 and C4.46), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
     of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses` (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`).
     (Q) contradicts nothing by itself (the pinned bound pays for the output); (Q_S) was assessed and its line closed
     as a route to the conjecture (C4.22).

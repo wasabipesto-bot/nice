@@ -1,0 +1,58 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.46, C4.45 above C4.44",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 394,
+  "old": "                    \"contrib-checks/pr223/\", \"contrib-checks/pr225/\", \"contrib-checks/compile-2026-12-28c/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check: pull requests 223 and 225, both on target B (Lean files for the unweighted joint law and the projection estimate of C4.36's sections 3.1 and 3.2, and for the passage through the cutoff weights of its section 3.3, with tests that carry deadlines); assignments in [`contrib-checks/ASSIGNMENTS-2026-12-28c.md`](contrib-checks/ASSIGNMENTS-2026-12-28c.md). ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 220 are checked and recorded;",
+  "new": "Pull requests\n  46 to 225 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 303,
+  "old": "`EXPERIMENTS.md` C4.44).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.44).\n- **The projection estimate (1) of C4.36's section 3.2 in Lean** (contributed by Lumen, pull request 223, statements\n  audited twice here and compiled: `contrib-checks/pr223/`): with C4.36's own objects, on three ranges (R ≤ p^(15/2) from\n  depth 160,900; R ≤ p⁹ from depth 2,267,000; R ≤ p^A with m ≥ 2l + 7), with the exponents of C4.36, C4.37 at A = 9 and\n  C4.44; also an unweighted word-error estimate per root class; proved in Lean, contributed, compiled here unmodified;\n  conjecture 4 is decided by nothing here (`contrib/lumen/line-energy/`; `EXPERIMENTS.md` C4.45).\n- **The passage through the cutoff weights of C4.36's section 3.3 in Lean** (contributed by Lumen, pull request 225,\n  statements audited twice here and compiled: `contrib-checks/pr225/`): the cutoff weight divided by 100^i is an exact\n  average of bounded products, so the estimate of C4.45 passes to the weighted fixed-set tests (U a set of nonzero digits)\n  and to exponential tests with deadlines at cost 100^i (the written cost was 1024^i); proved in Lean, contributed,\n  compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/bin-signs/`; `EXPERIMENTS.md` C4.46).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 332,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1; under check in part: pull requests 223 and 225, Lean files for sections 3.1 to 3.3 of C4.36): a formalisation of the analytic inputs (C4.36's\nsections 2 to 7 and the transfer estimate of C4.37), effective thresholds, or a reading by a person. What exists in Lean is\nfinite steps only: the selection step (C4.39), `from_counts` (C4.41), `realize` and `pair` (C4.42).\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (the\nselection step, C4.39; `from_counts`, C4.41; `realize` and `pair`, C4.42) and two analytic steps of C4.36's section 3,\nproved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text: the projection\nestimate (1) on three ranges (C4.45) and the passage through the cutoff weights for fixed-set and deadline tests (C4.46).\nWhat is left, in this order: (1) C4.36's §3.4, the identification (2) of the projected law (the class structure of the\nrefreshed words and the reweighted draw, killed at the cap); (2) the absorption and the summation over the tests as Lean\nstatements at the record's parameters (now one substitution and a written count); (3) the drift (4) and §5 to §7\n(potential, mass); (4) the transfer estimate of C4.37; then effective thresholds and a reading by a person. Conjecture 4\nis decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "nothing formalised beyond finite steps (3 places)",
+  "new": "in Lean only finite steps and two analytic steps of C4.36's section 3, C4.45 and C4.46",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "nothing formalised beyond finite steps, no effective threshold)",
+  "new": "in Lean only finite steps and two analytic steps of C4.36's section 3, C4.45 and C4.46, which decide nothing about conjecture 4; no effective threshold)",
+  "times": 1
+ }
+]

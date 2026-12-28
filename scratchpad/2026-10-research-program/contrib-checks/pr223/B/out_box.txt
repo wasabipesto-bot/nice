@@ -1,0 +1,28 @@
+RLIMIT_AS not settable here: ValueError - using an in-process watchdog on peak RSS
+enlarge: 0 failures of 945000 (L<=4, M<=20, B<=30, D<=5); MUTANT band one shorter: 0 failures
+box cases (p=5): [(3, 2, 1, 126, 0.5296), (4, 2, 1, 626, 0.4849), (4, 3, 2, 626, 0.4957), (4, 3, 1, 626, 0.2445), (5, 3, 2, 1563, 0.4596), (5, 4, 3, 1563, 0.4897), (5, 2, 1, 1563, 0.501), (5, 3, 1, 1563, 0.2065)]
+H=3 K=2 m=1 B=63 r=3 c=1 a=2 v=0: max mass 0.00480 U=0.55106 holds:True  (mu alone 0.05018: True)
+H=3 K=2 m=1 B=126 r=3 c=1 a=2 v=0: max mass 0.00320 U=0.52965 holds:True  (mu alone 0.04666: True)
+H=3 K=2 m=1 B=252 r=3 c=1 a=2 v=0: max mass 0.00160 U=0.52965 holds:True  (mu alone 0.04666: True)
+H=4 K=2 m=1 B=313 r=4 c=1 a=2 v=0: max mass 0.00064 U=0.50289 holds:True  (mu alone 0.00201: True)
+H=4 K=2 m=1 B=626 r=4 c=1 a=2 v=0: max mass 0.00064 U=0.48486 holds:True  (mu alone 0.00187: True)
+H=4 K=2 m=1 B=1252 r=4 c=1 a=2 v=0: max mass 0.00064 U=0.48486 holds:True  (mu alone 0.00187: True)
+H=4 K=3 m=2 B=313 r=4 c=1 a=2 v=0: max mass 0.00064 U=0.49989 holds:True  (mu alone 0.04194: True)
+H=4 K=3 m=2 B=626 r=4 c=1 a=2 v=0: max mass 0.00064 U=0.49566 holds:True  (mu alone 0.04129: True)
+H=4 K=3 m=2 B=1252 r=4 c=1 a=2 v=0: max mass 0.00064 U=0.49566 holds:True  (mu alone 0.04129: True)
+H=4 K=3 m=1 B=313 r=4 c=1 a=2 v=0: max mass 0.00026 U=0.24674 holds:True  (mu alone 0.04194: True)
+H=4 K=3 m=1 B=626 r=4 c=1 a=2 v=0: max mass 0.00019 U=0.24449 holds:True  (mu alone 0.04129: True)
+H=4 K=3 m=1 B=1252 r=4 c=1 a=2 v=0: max mass 0.00019 U=0.24449 holds:True  (mu alone 0.04129: True)
+H=5 K=3 m=2 B=781 r=5 c=1 a=2 v=0: max mass 0.00019 U=0.47044 holds:True  (mu alone 0.00176: True)
+H=5 K=3 m=2 B=1563 r=5 c=1 a=2 v=0: max mass 0.00013 U=0.45962 holds:True  (mu alone 0.00168: True)
+H=5 K=3 m=2 B=3126 r=5 c=1 a=2 v=0: max mass 0.00013 U=0.45602 holds:True  (mu alone 0.00165: True)
+H=5 K=4 m=3 B=781 r=5 c=1 a=2 v=0: max mass 0.00019 U=0.49228 holds:True  (mu alone 0.04077: True)
+H=5 K=4 m=3 B=1563 r=5 c=1 a=2 v=0: max mass 0.00013 U=0.48975 holds:True  (mu alone 0.04038: True)
+H=5 K=4 m=3 B=3126 r=5 c=1 a=2 v=0: max mass 0.00006 U=0.48890 holds:True  (mu alone 0.04026: True)
+H=5 K=2 m=1 B=781 r=5 c=1 a=2 v=0: max mass 0.00038 U=0.55464 holds:True  (mu alone 0.00010: False)
+H=5 K=2 m=1 B=1563 r=5 c=1 a=2 v=0: max mass 0.00026 U=0.50096 holds:True  (mu alone 0.00008: False)
+H=5 K=2 m=1 B=3126 r=5 c=1 a=2 v=0: max mass 0.00019 U=0.48307 holds:True  (mu alone 0.00007: False)
+H=5 K=3 m=1 B=781 r=5 c=1 a=2 v=0: max mass 0.00009 U=0.21136 holds:True  (mu alone 0.00176: True)
+H=5 K=3 m=1 B=1563 r=5 c=1 a=2 v=0: max mass 0.00006 U=0.20648 holds:True  (mu alone 0.00168: True)
+H=5 K=3 m=1 B=3126 r=5 c=1 a=2 v=0: max mass 0.00004 U=0.20485 holds:True  (mu alone 0.00165: True)
+box: done
