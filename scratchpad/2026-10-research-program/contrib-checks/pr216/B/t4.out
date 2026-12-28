@@ -1,0 +1,16 @@
+b=30 p=3 Q=10 s=3: 3000 random (h,t,eta): formula mismatches 0; mutant x+1 mismatches 2898; mutant no-carry mismatches 419
+b=40 p=5 Q=8 s=4: 3000 random (h,t,eta): formula mismatches 0; mutant x+1 mismatches 2997; mutant no-carry mismatches 2108
+b=60 p=3 Q=20 s=6: 2000 random (h,t,eta): formula mismatches 0; mutant x+1 mismatches 1996; mutant no-carry mismatches 1410
+b=60 p=5 Q=12 s=6: 2000 random (h,t,eta): formula mismatches 0; mutant x+1 mismatches 2000; mutant no-carry mismatches 1793
+b=70 p=7 Q=10 s=7: 1000 random (h,t,eta): formula mismatches 0; mutant x+1 mismatches 1000; mutant no-carry mismatches 956
+b=80 p=5 Q=16 s=8: 500 random (h,t,eta): formula mismatches 0; mutant x+1 mismatches 500; mutant no-carry mismatches 489
+b=40 p=5 Q=8 s=4 I=[12,28) m=2 per bin; m^s=16; etas tested 625
+   p does not divide 3 eta^2: counts [16]
+   mutant p | eta (multiplier not a unit): counts [0, 100, 625]
+   direct count over all h agrees with DFS for 60/60 eta
+b=60 p=5 Q=12 s=6 I=[18,42) m=2 per bin; m^s=64; etas tested 400
+   p does not divide 3 eta^2: counts [64]
+   mutant p | eta (multiplier not a unit): counts [0, 400]
+b=70 p=7 Q=10 s=7 I=[25,45) m=2 per bin; m^s=128; etas tested 150
+   p does not divide 3 eta^2: counts [128]
+   mutant p | eta (multiplier not a unit): counts [0, 1568]

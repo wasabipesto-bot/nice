@@ -1,0 +1,20 @@
+b 20 L 4 s 2 rootBound 4 JoinInput True
+x=283 y=135 n=113335 E=[5, 11, 15, 18] D=[10, 7] W=[2, 17] inA=True Enodup=True Dnodup=True shared=[] nodup=True window-clear=True PASS=True
+x=283 y=268 n=113468 E=[4, 11, 12, 1] D=[10, 7] W=[2, 6] inA=True Enodup=True Dnodup=True shared=[] nodup=True window-clear=True PASS=True
+x=321 y=135 n=128535 E=[5, 11, 15, 18] D=[12, 10] W=[17, 14] inA=True Enodup=True Dnodup=True shared=[] nodup=True window-clear=True PASS=True
+x=321 y=268 n=128668 E=[4, 11, 12, 1] D=[12, 10] W=[0, 0] inA=True Enodup=True Dnodup=True shared=[12] nodup=False window-clear=True PASS=False
+matrix [[1, 1], [1, 0]]
+failing pair (321,268): only failing clause is nodup, shared letters [12] inA True win True E,D each nodup True True
+n 113335 n mod 19 0 x+y mod 19 0 len n2,n3 8 12
+n 113468 n mod 19 0 x+y mod 19 0 len n2,n3 8 12
+n 128535 n mod 19 0 x+y mod 19 0 len n2,n3 8 12
+n 128668 n mod 19 0 x+y mod 19 0 len n2,n3 8 12
+--- mutants (each must change the verdict or break the pattern)
+m1 column 343 shares non-marker [7] with D(283): passes(283,y) = False (disjoint labels, must be 1 for the matrix: FAILS)
+m2 column 136 row [0, 0] inA [False, False]
+m2 column 134 row [0, 1] inA [True, True]
+m2 column 269 row [0, 0] inA [False, False]
+m3 window offset 1 cap + 0 [[1, 0], [1, 0]]
+m3 window offset -1 cap + 0 [[0, 1], [1, 0]]
+m3 window offset 0 cap + 1 [[1, 1], [1, 0]]
+m3 window offset 2 cap + 0 [[0, 0], [1, 0]]

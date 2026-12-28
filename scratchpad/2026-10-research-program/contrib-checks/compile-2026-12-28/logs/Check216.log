@@ -1,0 +1,57 @@
+start 2026-12-28T03:28:23Z module Check216 (warningAsError)
+free: total 15 avail 14
+f02182d3e61eb5ddfca7e66f4f4578bc966e52fa0559ca086df50dc38ede9fad  mine/Check216.lean
+def Lumen.Markers.small : Finset ℕ → ℕ → ℕ :=
+fun U d => {a ∈ U.powerset | a.card < d}.card
+def Lumen.Markers.tailSet : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b s y => (Lumen.Full.low b y s).toFinset
+def Lumen.Markers.trace : ℕ → ℕ → Finset ℕ → ℕ → Finset ℕ :=
+fun b s M x => M ∩ Lumen.Selected.key b s x
+def Lumen.Markers.compatible : ℕ → ℕ → Finset ℕ → Finset ℕ → Finset ℕ → Finset ℕ → Finset ℕ → Prop :=
+fun b s X Y U W M =>
+  Disjoint U W ∧
+    (∀ x ∈ X,
+        b ^ (s - 1) ≤ x ∧
+          x < b ^ s ∧
+            (Lumen.Selected.common b x s).Nodup ∧
+              Disjoint (Lumen.Selected.key b s x) W ∧ Lumen.Selected.key b s x ∩ U ⊆ M) ∧
+      (∀ y ∈ Y, y < b ^ s ∧ (Lumen.Full.low b y s).Nodup ∧ tailSet b s y ⊆ U) ∧
+        ∀ x ∈ X, ∀ y ∈ Y, x * b ^ s + y ∈ Niceness.A b ∧ (Niceness.joinWindow b x y).toFinset ⊆ W
+def Lumen.Markers.matrix : ℕ → Finset ℕ → (Finset ℕ → ℕ) → (Finset ℕ → ℕ) → Prop :=
+fun b D f g =>
+  Set.InjOn f ↑D.powerset ∧
+    Set.InjOn g ↑D.powerset ∧
+      Niceness.JoinInput b (Finset.image f D.powerset).toList (Finset.image g D.powerset).toList ∧
+        ∀ a ⊆ D, ∀ c ⊆ D, Niceness.JoinPasses b (f a) (g c) ↔ Disjoint a c
+@extract : ∀ {U : Finset ℕ} {d : ℕ} (F : Finset (Finset ℕ)),
+  (∀ a ∈ F, a ⊆ U) → small U d < F.card → ∃ M ⊆ U, d ≤ M.card ∧ F.Shatters M
+@pair : ∀ {b s x y : ℕ} {X Y U W M D a c : Finset ℕ},
+  Niceness.rootLen b / 2 = s →
+    compatible b s X Y U W M →
+      c ⊆ D → x ∈ X → y ∈ Y → D ∩ trace b s M x = a → M ∩ tailSet b s y = c → (Niceness.JoinPasses b x y ↔ Disjoint a c)
+@choose_labels : ∀ {S D : Finset ℕ} (F : ℕ → Finset ℕ),
+  (∀ a ⊆ D, ∃ x ∈ S, F x = a) → ∃ f, Set.InjOn f ↑D.powerset ∧ ∀ a ⊆ D, f a ∈ S ∧ F (f a) = a
+@realize : ∀ {b s d k : ℕ} {Y U W : Finset ℕ},
+  Niceness.rootLen b = 2 * s →
+    (∀ y ∈ Y, tailSet b s y ⊆ U) →
+      small U k < (Finset.image (tailSet b s) Y).card →
+        (∀ M ⊆ U, k ≤ M.card → ∃ X, compatible b s X Y U W M ∧ small M d < (Finset.image (trace b s M) X).card) →
+          ∃ D ⊆ U, d ≤ D.card ∧ ∃ f g, matrix b D f g
+@popular : ∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] (S : Finset α) (f : α → β) {K : ℕ},
+  0 < K →
+    (Finset.image f S).card ≤ K → ∃ T ⊆ S, S.card ≤ 2 * T.card ∧ ∀ x ∈ T, S.card < 2 * K * {y ∈ S | f y = f x}.card
+@rejection : ∀ {α : Type u_1} (S : Finset α) (D : Finset ℕ) (F : α → Finset ℕ),
+  (∀ x ∈ S, F x ⊆ D) → ∃ a ⊆ D, {x ∈ S | F x = a}.card * 2 ^ D.card ≤ S.card
+'Lumen.Markers.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Markers.tailSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Markers.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Markers.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Markers.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Markers.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Markers.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Markers.choose_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Markers.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Markers.popular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Markers.rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.5 s, peak RSS 1.80 GiB (1884212 KiB), exit 0
+rc 0 end 2026-12-28T03:28:25Z

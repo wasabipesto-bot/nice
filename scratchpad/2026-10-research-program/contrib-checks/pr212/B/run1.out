@@ -1,0 +1,1131 @@
+IDENT p=5 Q=2 b=10 s=1 m=1 etas=5 mismatches: {'digit': 0, 'digit_m1': 3, 'digit_p1': 2, 'crt': 0, 'crt_mut': 4, 'topm': 0, 'bottom': 0, 'bottom_mut': 4}
+END ident 5 2
+IDENT p=5 Q=4 b=20 s=2 m=1 etas=25 mismatches: {'digit': 0, 'digit_m1': 43, 'digit_p1': 36, 'crt': 0, 'crt_mut': 29, 'topm': 0, 'bottom': 0, 'bottom_mut': 16}
+END ident 5 4
+IDENT p=3 Q=10 b=30 s=3 m=1 etas=27 mismatches: {'digit': 0, 'digit_m1': 75, 'digit_p1': 67, 'crt': 0, 'crt_mut': 37, 'topm': 0, 'bottom': 0, 'bottom_mut': 12}
+END ident 3 10
+IDENT p=5 Q=6 b=30 s=3 m=1 etas=125 mismatches: {'digit': 0, 'digit_m1': 347, 'digit_p1': 310, 'crt': 0, 'crt_mut': 188, 'topm': 0, 'bottom': 0, 'bottom_mut': 80}
+END ident 5 6
+IDENT p=2 Q=15 b=30 s=3 m=1 etas=8 mismatches: {'digit': 0, 'digit_m1': 20, 'digit_p1': 19, 'crt': 0, 'crt_mut': 10, 'topm': 0, 'bottom': 0, 'bottom_mut': 2}
+END ident 2 15
+IDENT p=5 Q=8 b=40 s=4 m=1 etas=625 mismatches: {'digit': 0, 'digit_m1': 2358, 'digit_p1': 2199, 'crt': 0, 'crt_mut': 1065, 'topm': 0, 'bottom': 0, 'bottom_mut': 400}
+END ident 5 8
+IDENT p=3 Q=20 b=60 s=6 m=2 etas=729 mismatches: {'digit': 0, 'digit_m1': 4242, 'digit_p1': 4069, 'crt': 0, 'crt_mut': 1263, 'topm': 0, 'bottom': 0, 'bottom_mut': 324}
+END ident 3 20
+IDENT p=5 Q=12 b=60 s=6 m=2 etas=15625 mismatches: {'digit': 0, 'digit_m1': 90889, 'digit_p1': 87161, 'crt': 0, 'crt_mut': 27956, 'topm': 0, 'bottom': 0, 'bottom_mut': 10000}
+END ident 5 12
+IDENT p=5 Q=14 b=70 s=7 m=2 etas=78125 mismatches: {'digit': 0, 'digit_m1': 533360, 'digit_p1': 515544, 'crt': 0, 'crt_mut': 144632, 'topm': 0, 'bottom': 0, 'bottom_mut': 50000}
+END ident 5 14
+IDENT p=2 Q=35 b=70 s=7 m=2 etas=128 mismatches: {'digit': 0, 'digit_m1': 864, 'digit_p1': 838, 'crt': 0, 'crt_mut': 226, 'topm': 0, 'bottom': 0, 'bottom_mut': 32}
+END ident 2 35
+IDENT p=2 Q=65 b=130 s=13 m=4 etas=8192 mismatches: {'digit': 0, 'digit_m1': 105268, 'digit_p1': 103735, 'crt': 0, 'crt_mut': 15809, 'topm': 0, 'bottom': 0, 'bottom_mut': 2048}
+END ident 2 65
+IDENT p=7 Q=10 b=70 s=7 m=2 etas=823543 mismatches: {'digit': 0, 'digit_m1': 5621614, 'digit_p1': 5433464, 'crt': 0, 'crt_mut': 1481469, 'topm': 0, 'bottom': 0, 'bottom_mut': 605052}
+END ident 7 10
+COUNTS p=5 Q=2 b=10 s=1 N=5 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [3, 3]
+  w=1/25 |I|=1 I=[5]..[5]  NL=3 P(L)=0.6 model=0.56
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.200,r=1.667
+   TV(law of W_j | L, law of W_j) by j: 0.200  (noise scale ~ sqrt(b/NL) = 1.826)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 1 joint=3 prod=3.00 allW=3.00 M2=3 ratio=1.000
+    Jp= 0 joint=1 prod=0.60 allW=0.60 M2=1 ratio=1.667
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/10 |I|=1 I=[5]..[5]  NL=3 P(L)=0.6 model=0.56
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.200,r=1.667
+   TV(law of W_j | L, law of W_j) by j: 0.200  (noise scale ~ sqrt(b/NL) = 1.826)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 1 joint=3 prod=3.00 allW=3.00 M2=3 ratio=1.000
+    Jp= 0 joint=1 prod=0.60 allW=0.60 M2=1 ratio=1.667
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/5 |I|=3 I=[4]..[6]  NL=0 P(L)=0 model=0.3
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.200,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=3 I=[4]..[6]  NL=0 P(L)=0 model=0.3
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.200,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 5 2
+COUNTS p=5 Q=4 b=20 s=2 N=25 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [12, 9, 8]
+  w=1/25 |I|=1 I=[10]..[10]  NL=11 P(L)=0.44 model=0.459
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.040,r=2.273; j1:P(W)=0.040,r=0.000
+   TV(law of W_j | L, law of W_j) by j: 0.378 0.356  (noise scale ~ sqrt(b/NL) = 1.348)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 2 joint=11 prod=11.00 allW=11.00 M2=11 ratio=1.000
+    Jp= 1 joint=1 prod=0.44 allW=0.44 M2=2 ratio=2.273
+    Jp= 0 joint=0 prod=0.02 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/10 |I|=3 I=[9]..[11]  NL=7 P(L)=0.28 model=0.273
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.120,r=1.190; j1:P(W)=0.080,r=0.000
+   TV(law of W_j | L, law of W_j) by j: 0.560 0.514  (noise scale ~ sqrt(b/NL) = 1.690)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 2 joint=7 prod=7.00 allW=7.00 M2=7 ratio=1.000
+    Jp= 1 joint=1 prod=0.84 allW=0.84 M2=1 ratio=1.190
+    Jp= 0 joint=0 prod=0.07 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/5 |I|=5 I=[8]..[12]  NL=0 P(L)=0 model=0.1502
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.200,r=nan; j1:P(W)=0.120,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=7 I=[7]..[13]  NL=0 P(L)=0 model=0.07425
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.280,r=nan; j1:P(W)=0.200,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 5 4
+COUNTS p=3 Q=10 b=30 s=3 N=27 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [9, 8, 8, 6]
+  w=1/25 |I|=1 I=[15]..[15]  NL=9 P(L)=0.3333 model=0.3721
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.000,r=nan; j1:P(W)=0.074,r=0.000; j2:P(W)=0.000,r=nan
+   TV(law of W_j | L, law of W_j) by j: 0.556 0.593 0.407  (noise scale ~ sqrt(b/NL) = 1.826)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=9 prod=9.00 allW=9.00 M2=9 ratio=1.000
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/10 |I|=3 I=[14]..[16]  NL=8 P(L)=0.2963 model=0.2274
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.037,r=3.375; j1:P(W)=0.148,r=1.688; j2:P(W)=0.074,r=0.000
+   TV(law of W_j | L, law of W_j) by j: 0.593 0.616 0.481  (noise scale ~ sqrt(b/NL) = 1.936)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=8 prod=8.00 allW=8.00 M2=8 ratio=1.000
+    Jp= 2 joint=1 prod=0.30 allW=0.30 M2=1 ratio=3.375
+    Jp= 1 joint=0 prod=0.04 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/5 |I|=7 I=[12]..[18]  NL=3 P(L)=0.1111 model=0.07369
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.222,r=1.500; j1:P(W)=0.185,r=1.800; j2:P(W)=0.148,r=0.000
+   TV(law of W_j | L, law of W_j) by j: 0.889 0.889 0.593  (noise scale ~ sqrt(b/NL) = 3.162)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=3 prod=3.00 allW=3.00 M2=3 ratio=1.000
+    Jp= 2 joint=1 prod=0.67 allW=0.67 M2=1 ratio=1.500
+    Jp= 1 joint=0 prod=0.12 allW=0.11 M2=0 ratio=0.000
+    Jp= 0 joint=0 prod=0.02 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=11 I=[10]..[20]  NL=0 P(L)=0 model=0.01833
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.444,r=nan; j1:P(W)=0.259,r=nan; j2:P(W)=0.185,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 3 10
+COUNTS p=5 Q=6 b=30 s=3 N=125 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [49, 38, 30, 27]
+  w=1/25 |I|=1 I=[15]..[15]  NL=42 P(L)=0.336 model=0.3721
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.024,r=0.992; j1:P(W)=0.008,r=2.976; j2:P(W)=0.016,r=0.000
+   TV(law of W_j | L, law of W_j) by j: 0.220 0.234 0.265  (noise scale ~ sqrt(b/NL) = 0.845)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=42 prod=42.00 allW=42.00 M2=42 ratio=1.000
+    Jp= 2 joint=1 prod=1.01 allW=1.01 M2=0 ratio=0.992
+    Jp= 1 joint=0 prod=0.01 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 1
+  w=1/10 |I|=3 I=[14]..[16]  NL=28 P(L)=0.224 model=0.2274
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.120,r=1.190; j1:P(W)=0.080,r=1.339; j2:P(W)=0.056,r=0.000
+   TV(law of W_j | L, law of W_j) by j: 0.322 0.345 0.340  (noise scale ~ sqrt(b/NL) = 1.035)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=28 prod=28.00 allW=28.00 M2=28 ratio=1.000
+    Jp= 2 joint=4 prod=3.36 allW=3.36 M2=3 ratio=1.190
+    Jp= 1 joint=1 prod=0.27 allW=0.22 M2=0 ratio=4.464
+    Jp= 0 joint=0 prod=0.02 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 1
+  w=1/5 |I|=7 I=[12]..[18]  NL=6 P(L)=0.048 model=0.07369
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.216,r=0.000; j1:P(W)=0.208,r=0.000; j2:P(W)=0.120,r=0.000
+   TV(law of W_j | L, law of W_j) by j: 0.816 0.736 0.560  (noise scale ~ sqrt(b/NL) = 2.236)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=6 prod=6.00 allW=6.00 M2=6 ratio=1.000
+    Jp= 2 joint=0 prod=1.30 allW=1.30 M2=2 ratio=0.000
+    Jp= 1 joint=0 prod=0.27 allW=0.38 M2=1 ratio=0.000
+    Jp= 0 joint=0 prod=0.03 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 1
+  w=1/3 |I|=11 I=[10]..[20]  NL=2 P(L)=0.016 model=0.01833
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.368,r=2.717; j1:P(W)=0.296,r=0.000; j2:P(W)=0.192,r=0.000
+   TV(law of W_j | L, law of W_j) by j: 0.920 0.808 0.632  (noise scale ~ sqrt(b/NL) = 3.873)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=2 prod=2.00 allW=2.00 M2=2 ratio=1.000
+    Jp= 2 joint=2 prod=0.74 allW=0.74 M2=1 ratio=2.717
+    Jp= 1 joint=0 prod=0.22 allW=0.21 M2=0 ratio=0.000
+    Jp= 0 joint=0 prod=0.04 allW=0.05 M2=0 ratio=0.000
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 5 6
+COUNTS p=2 Q=15 b=30 s=3 N=8 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [0, 0, 0, 0]
+  w=1/25 |I|=1 I=[15]..[15]  NL=0 P(L)=0 model=0.3721
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.125,r=nan; j1:P(W)=0.000,r=nan; j2:P(W)=0.000,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/10 |I|=3 I=[14]..[16]  NL=0 P(L)=0 model=0.2274
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.125,r=nan; j1:P(W)=0.125,r=nan; j2:P(W)=0.000,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/5 |I|=7 I=[12]..[18]  NL=0 P(L)=0 model=0.07369
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.250,r=nan; j1:P(W)=0.250,r=nan; j2:P(W)=0.125,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=11 I=[10]..[20]  NL=0 P(L)=0 model=0.01833
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.375,r=nan; j1:P(W)=0.375,r=nan; j2:P(W)=0.250,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 2 15
+COUNTS p=5 Q=8 b=40 s=4 N=625 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [194, 152, 124, 102, 84]
+  w=1/25 |I|=1 I=[20]..[20]  NL=174 P(L)=0.2784 model=0.3009
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.030,r=0.378; j1:P(W)=0.027,r=1.056; j2:P(W)=0.022,r=0.513; j3:P(W)=0.013,r=1.347
+   TV(law of W_j | L, law of W_j) by j: 0.191 0.145 0.156 0.137  (noise scale ~ sqrt(b/NL) = 0.479)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 4 joint=174 prod=174.00 allW=174.00 M2=174 ratio=1.000
+    Jp= 3 joint=2 prod=5.29 allW=5.29 M2=3 ratio=0.378
+    Jp= 2 joint=0 prod=0.14 allW=0.28 M2=0 ratio=0.000
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/10 |I|=5 I=[18]..[22]  NL=82 P(L)=0.1312 model=0.1117
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.139,r=0.701; j1:P(W)=0.117,r=0.940; j2:P(W)=0.110,r=0.994; j3:P(W)=0.066,r=1.301
+   TV(law of W_j | L, law of W_j) by j: 0.273 0.232 0.215 0.239  (noise scale ~ sqrt(b/NL) = 0.698)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 4 joint=82 prod=82.00 allW=82.00 M2=82 ratio=1.000
+    Jp= 3 joint=8 prod=11.41 allW=11.41 M2=10 ratio=0.701
+    Jp= 2 joint=1 prod=1.33 allW=1.97 M2=2 ratio=0.508
+    Jp= 1 joint=0 prod=0.15 allW=0.26 M2=0 ratio=0.000
+    Jp= 0 joint=0 prod=0.01 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 4
+  w=1/5 |I|=9 I=[16]..[24]  NL=0 P(L)=0 model=0.03601
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.238,r=nan; j1:P(W)=0.208,r=nan; j2:P(W)=0.186,r=nan; j3:P(W)=0.118,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=13 I=[14]..[26]  NL=0 P(L)=0 model=0.009612
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.314,r=nan; j1:P(W)=0.291,r=nan; j2:P(W)=0.286,r=nan; j3:P(W)=0.173,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 5 8
+COUNTS p=3 Q=20 b=60 s=6 N=729 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [97, 91, 70, 55, 44, 31, 29]
+  w=1/25 |I|=3 I=[29]..[31]  NL=64 P(L)=0.08779 model=0.1229
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.051,r=1.539; j1:P(W)=0.047,r=1.005; j2:P(W)=0.047,r=1.675; j3:P(W)=0.045,r=1.381; j4:P(W)=0.044,r=0.712; j5:P(W)=0.026,r=1.199
+   TV(law of W_j | L, law of W_j) by j: 0.372 0.346 0.303 0.410 0.357 0.323  (noise scale ~ sqrt(b/NL) = 0.968)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 6 joint=64 prod=64.00 allW=64.00 M2=64 ratio=1.000
+    Jp= 5 joint=5 prod=3.25 allW=3.25 M2=4 ratio=1.539
+    Jp= 4 joint=0 prod=0.15 allW=0.09 M2=0 ratio=0.000
+    Jp= 3 joint=0 prod=0.01 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/10 |I|=7 I=[27]..[33]  NL=44 P(L)=0.06036 model=0.04541
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.130,r=0.523; j1:P(W)=0.115,r=1.381; j2:P(W)=0.110,r=1.243; j3:P(W)=0.112,r=1.212; j4:P(W)=0.110,r=0.207; j5:P(W)=0.062,r=1.105
+   TV(law of W_j | L, law of W_j) by j: 0.425 0.440 0.402 0.449 0.440 0.400  (noise scale ~ sqrt(b/NL) = 1.168)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 6 joint=44 prod=44.00 allW=44.00 M2=44 ratio=1.000
+    Jp= 5 joint=3 prod=5.73 allW=5.73 M2=8 ratio=0.523
+    Jp= 4 joint=0 prod=0.66 allW=0.66 M2=1 ratio=0.000
+    Jp= 3 joint=0 prod=0.07 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.01 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 3
+  w=1/5 |I|=13 I=[24]..[36]  NL=16 P(L)=0.02195 model=0.008562
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.214,r=0.876; j1:P(W)=0.239,r=0.786; j2:P(W)=0.214,r=1.168; j3:P(W)=0.206,r=0.911; j4:P(W)=0.184,r=0.000; j5:P(W)=0.114,r=1.098
+   TV(law of W_j | L, law of W_j) by j: 0.752 0.748 0.739 0.734 0.754 0.669  (noise scale ~ sqrt(b/NL) = 1.936)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 6 joint=16 prod=16.00 allW=16.00 M2=16 ratio=1.000
+    Jp= 5 joint=3 prod=3.42 allW=3.42 M2=4 ratio=0.876
+    Jp= 4 joint=0 prod=0.82 allW=0.75 M2=0 ratio=0.000
+    Jp= 3 joint=0 prod=0.17 allW=0.11 M2=0 ratio=0.000
+    Jp= 2 joint=0 prod=0.04 allW=0.04 M2=0 ratio=0.000
+    Jp= 1 joint=0 prod=0.01 allW=0.02 M2=0 ratio=0.000
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=21 I=[20]..[40]  NL=0 P(L)=0 model=0.0005958
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.348,r=nan; j1:P(W)=0.365,r=nan; j2:P(W)=0.339,r=nan; j3:P(W)=0.325,r=nan; j4:P(W)=0.309,r=nan; j5:P(W)=0.188,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 3 20
+COUNTS p=5 Q=12 b=60 s=6 N=15625 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [2909, 2366, 1926, 1541, 1234, 1024, 863]
+  w=1/25 |I|=3 I=[29]..[31]  NL=1727 P(L)=0.1105 model=0.1229
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.050,r=0.988; j1:P(W)=0.048,r=1.105; j2:P(W)=0.048,r=0.814; j3:P(W)=0.047,r=1.110; j4:P(W)=0.044,r=0.886; j5:P(W)=0.026,r=0.929
+   TV(law of W_j | L, law of W_j) by j: 0.073 0.068 0.071 0.064 0.060 0.053  (noise scale ~ sqrt(b/NL) = 0.186)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 6 joint=1727 prod=1727.00 allW=1727.00 M2=1727 ratio=1.000
+    Jp= 5 joint=85 prod=85.99 allW=85.99 M2=87 ratio=0.988
+    Jp= 4 joint=3 prod=4.10 allW=3.76 M2=5 ratio=0.798
+    Jp= 3 joint=0 prod=0.20 allW=0.22 M2=0 ratio=0.000
+    Jp= 2 joint=0 prod=0.01 allW=0.11 M2=0 ratio=0.000
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 14
+  w=1/10 |I|=7 I=[27]..[33]  NL=711 P(L)=0.0455 model=0.04541
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.116,r=0.943; j1:P(W)=0.118,r=0.927; j2:P(W)=0.116,r=0.885; j3:P(W)=0.111,r=1.229; j4:P(W)=0.102,r=1.226; j5:P(W)=0.061,r=0.851
+   TV(law of W_j | L, law of W_j) by j: 0.105 0.122 0.095 0.118 0.112 0.073  (noise scale ~ sqrt(b/NL) = 0.290)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 6 joint=711 prod=711.00 allW=711.00 M2=711 ratio=1.000
+    Jp= 5 joint=78 prod=82.68 allW=82.68 M2=80 ratio=0.943
+    Jp= 4 joint=14 prod=9.78 allW=10.19 M2=9 ratio=1.374
+    Jp= 3 joint=0 prod=1.14 allW=1.05 M2=4 ratio=0.000
+    Jp= 2 joint=0 prod=0.13 allW=0.09 M2=0 ratio=0.000
+    Jp= 1 joint=0 prod=0.01 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 23
+  w=1/5 |I|=13 I=[24]..[36]  NL=0 P(L)=0 model=0.008562
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.216,r=nan; j1:P(W)=0.221,r=nan; j2:P(W)=0.215,r=nan; j3:P(W)=0.210,r=nan; j4:P(W)=0.190,r=nan; j5:P(W)=0.114,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=21 I=[20]..[40]  NL=0 P(L)=0 model=0.0005958
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.347,r=nan; j1:P(W)=0.357,r=nan; j2:P(W)=0.347,r=nan; j3:P(W)=0.337,r=nan; j4:P(W)=0.307,r=nan; j5:P(W)=0.187,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 5 12
+COUNTS p=5 Q=14 b=70 s=7 N=78125 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [9899, 7882, 6280, 5091, 4079, 3289, 2661, 2266]
+  w=1/25 |I|=3 I=[34]..[36]  NL=5115 P(L)=0.06547 model=0.09951
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.043,r=1.088; j1:P(W)=0.044,r=0.849; j2:P(W)=0.043,r=1.087; j3:P(W)=0.043,r=1.079; j4:P(W)=0.041,r=0.994; j5:P(W)=0.038,r=0.884; j6:P(W)=0.022,r=0.983
+   TV(law of W_j | L, law of W_j) by j: 0.043 0.047 0.047 0.053 0.043 0.042 0.035  (noise scale ~ sqrt(b/NL) = 0.117)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=5115 prod=5115.00 allW=5115.00 M2=5115 ratio=1.000
+    Jp= 6 joint=238 prod=218.68 allW=218.68 M2=199 ratio=1.088
+    Jp= 5 joint=7 prod=9.51 allW=9.56 M2=10 ratio=0.732
+    Jp= 4 joint=1 prod=0.41 allW=0.20 M2=0 ratio=5.091
+    Jp= 3 joint=0 prod=0.02 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 51
+  w=1/10 |I|=7 I=[32]..[38]  NL=2505 P(L)=0.03206 model=0.03738
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.101,r=0.969; j1:P(W)=0.101,r=1.044; j2:P(W)=0.100,r=1.098; j3:P(W)=0.100,r=0.957; j4:P(W)=0.097,r=1.058; j5:P(W)=0.088,r=0.914; j6:P(W)=0.053,r=0.966
+   TV(law of W_j | L, law of W_j) by j: 0.061 0.071 0.066 0.079 0.063 0.066 0.041  (noise scale ~ sqrt(b/NL) = 0.167)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=2505 prod=2505.00 allW=2505.00 M2=2505 ratio=1.000
+    Jp= 6 joint=245 prod=252.92 allW=252.92 M2=276 ratio=0.969
+    Jp= 5 joint=27 prod=25.44 allW=24.72 M2=26 ratio=1.092
+    Jp= 4 joint=1 prod=2.55 allW=2.31 M2=0 ratio=0.433
+    Jp= 3 joint=1 prod=0.25 allW=0.42 M2=0 ratio=2.399
+    Jp= 2 joint=0 prod=0.02 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 68
+  w=1/5 |I|=15 I=[28]..[42]  NL=154 P(L)=0.001971 model=0.004172
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.214,r=1.091; j1:P(W)=0.216,r=0.993; j2:P(W)=0.214,r=0.969; j3:P(W)=0.213,r=0.914; j4:P(W)=0.209,r=0.747; j5:P(W)=0.189,r=1.064; j6:P(W)=0.113,r=0.917
+   TV(law of W_j | L, law of W_j) by j: 0.264 0.292 0.250 0.260 0.276 0.251 0.204  (noise scale ~ sqrt(b/NL) = 0.674)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=154 prod=154.00 allW=154.00 M2=154 ratio=1.000
+    Jp= 6 joint=36 prod=32.99 allW=32.99 M2=36 ratio=1.091
+    Jp= 5 joint=12 prod=7.12 allW=6.94 M2=11 ratio=1.728
+    Jp= 4 joint=3 prod=1.53 allW=1.49 M2=1 ratio=2.013
+    Jp= 3 joint=0 prod=0.33 allW=0.30 M2=0 ratio=0.000
+    Jp= 2 joint=0 prod=0.07 allW=0.05 M2=0 ratio=0.000
+    Jp= 1 joint=0 prod=0.01 allW=0.01 M2=0 ratio=0.000
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 20
+  w=1/3 |I|=23 I=[24]..[46]  NL=4 P(L)=5.12e-05 model=0.0003083
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.330,r=1.514; j1:P(W)=0.330,r=0.758; j2:P(W)=0.327,r=2.296; j3:P(W)=0.328,r=1.522; j4:P(W)=0.319,r=0.000; j5:P(W)=0.291,r=2.580; j6:P(W)=0.176,r=1.422
+   TV(law of W_j | L, law of W_j) by j: 0.943 0.944 0.943 0.944 0.941 0.950 0.691  (noise scale ~ sqrt(b/NL) = 4.183)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=4 prod=4.00 allW=4.00 M2=4 ratio=1.000
+    Jp= 6 joint=2 prod=1.32 allW=1.32 M2=2 ratio=1.514
+    Jp= 5 joint=1 prod=0.44 allW=0.43 M2=0 ratio=2.312
+    Jp= 4 joint=1 prod=0.14 allW=0.14 M2=0 ratio=6.985
+    Jp= 3 joint=0 prod=0.05 allW=0.05 M2=0 ratio=0.000
+    Jp= 2 joint=0 prod=0.01 allW=0.01 M2=0 ratio=0.000
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 2
+END counts 5 14
+COUNTS p=2 Q=35 b=70 s=7 N=128 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [0, 0, 0, 0, 0, 0, 0, 0]
+  w=1/25 |I|=3 I=[34]..[36]  NL=0 P(L)=0 model=0.09951
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.039,r=nan; j1:P(W)=0.062,r=nan; j2:P(W)=0.047,r=nan; j3:P(W)=0.016,r=nan; j4:P(W)=0.047,r=nan; j5:P(W)=0.039,r=nan; j6:P(W)=0.023,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/10 |I|=7 I=[32]..[38]  NL=0 P(L)=0 model=0.03738
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.078,r=nan; j1:P(W)=0.117,r=nan; j2:P(W)=0.102,r=nan; j3:P(W)=0.102,r=nan; j4:P(W)=0.102,r=nan; j5:P(W)=0.125,r=nan; j6:P(W)=0.055,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/5 |I|=15 I=[28]..[42]  NL=0 P(L)=0 model=0.004172
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.227,r=nan; j1:P(W)=0.234,r=nan; j2:P(W)=0.195,r=nan; j3:P(W)=0.227,r=nan; j4:P(W)=0.195,r=nan; j5:P(W)=0.242,r=nan; j6:P(W)=0.109,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=23 I=[24]..[46]  NL=0 P(L)=0 model=0.0003083
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.352,r=nan; j1:P(W)=0.344,r=nan; j2:P(W)=0.273,r=nan; j3:P(W)=0.336,r=nan; j4:P(W)=0.289,r=nan; j5:P(W)=0.344,r=nan; j6:P(W)=0.180,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 2 35
+COUNTS p=2 Q=65 b=130 s=13 N=8192 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  w=1/25 |I|=5 I=[63]..[67]  NL=0 P(L)=0 model=0.01742
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.042,r=nan; j1:P(W)=0.041,r=nan; j2:P(W)=0.041,r=nan; j3:P(W)=0.039,r=nan; j4:P(W)=0.037,r=nan; j5:P(W)=0.037,r=nan; j6:P(W)=0.036,r=nan; j7:P(W)=0.038,r=nan; j8:P(W)=0.036,r=nan; j9:P(W)=0.037,r=nan; j10:P(W)=0.039,r=nan; j11:P(W)=0.035,r=nan; j12:P(W)=0.020,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=13 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/10 |I|=13 I=[59]..[71]  NL=0 P(L)=0 model=0.00249
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.102,r=nan; j1:P(W)=0.102,r=nan; j2:P(W)=0.102,r=nan; j3:P(W)=0.099,r=nan; j4:P(W)=0.100,r=nan; j5:P(W)=0.101,r=nan; j6:P(W)=0.097,r=nan; j7:P(W)=0.102,r=nan; j8:P(W)=0.101,r=nan; j9:P(W)=0.100,r=nan; j10:P(W)=0.099,r=nan; j11:P(W)=0.090,r=nan; j12:P(W)=0.053,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=13 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/5 |I|=27 I=[52]..[78]  NL=0 P(L)=0 model=5.559e-05
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.207,r=nan; j1:P(W)=0.212,r=nan; j2:P(W)=0.214,r=nan; j3:P(W)=0.203,r=nan; j4:P(W)=0.210,r=nan; j5:P(W)=0.212,r=nan; j6:P(W)=0.205,r=nan; j7:P(W)=0.209,r=nan; j8:P(W)=0.212,r=nan; j9:P(W)=0.212,r=nan; j10:P(W)=0.198,r=nan; j11:P(W)=0.188,r=nan; j12:P(W)=0.110,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=13 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=43 I=[44]..[86]  NL=0 P(L)=0 model=3.174e-07
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.327,r=nan; j1:P(W)=0.336,r=nan; j2:P(W)=0.336,r=nan; j3:P(W)=0.331,r=nan; j4:P(W)=0.336,r=nan; j5:P(W)=0.332,r=nan; j6:P(W)=0.327,r=nan; j7:P(W)=0.333,r=nan; j8:P(W)=0.332,r=nan; j9:P(W)=0.335,r=nan; j10:P(W)=0.320,r=nan; j11:P(W)=0.300,r=nan; j12:P(W)=0.178,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=13 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 2 65
+COUNTS p=7 Q=10 b=70 s=7 N=823543 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [137368, 109896, 87853, 70217, 56321, 45417, 36770, 31235]
+  w=1/25 |I|=3 I=[34]..[36]  NL=71821 P(L)=0.08721 model=0.09951
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.043,r=0.997; j1:P(W)=0.043,r=1.030; j2:P(W)=0.043,r=1.016; j3:P(W)=0.043,r=1.020; j4:P(W)=0.042,r=0.989; j5:P(W)=0.038,r=0.982; j6:P(W)=0.022,r=1.014
+   TV(law of W_j | L, law of W_j) by j: 0.011 0.011 0.011 0.010 0.010 0.012 0.009  (noise scale ~ sqrt(b/NL) = 0.031)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=71821 prod=71821.00 allW=71821.00 M2=71821 ratio=1.000
+    Jp= 6 joint=3079 prod=3087.14 allW=3087.14 M2=3149 ratio=0.997
+    Jp= 5 joint=129 prod=133.22 allW=128.72 M2=127 ratio=1.002
+    Jp= 4 joint=4 prod=5.68 allW=4.62 M2=7 ratio=0.865
+    Jp= 3 joint=0 prod=0.24 allW=0.44 M2=2 ratio=0.000
+    Jp= 2 joint=0 prod=0.01 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 675
+  w=1/10 |I|=7 I=[32]..[38]  NL=32431 P(L)=0.03938 model=0.03738
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.100,r=0.996; j1:P(W)=0.100,r=0.991; j2:P(W)=0.100,r=1.006; j3:P(W)=0.100,r=1.017; j4:P(W)=0.097,r=0.991; j5:P(W)=0.088,r=1.004; j6:P(W)=0.053,r=0.987
+   TV(law of W_j | L, law of W_j) by j: 0.018 0.016 0.017 0.016 0.015 0.020 0.015  (noise scale ~ sqrt(b/NL) = 0.046)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=32431 prod=32431.00 allW=32431.00 M2=32431 ratio=1.000
+    Jp= 6 joint=3235 prod=3249.27 allW=3249.27 M2=3236 ratio=0.996
+    Jp= 5 joint=295 prod=324.23 allW=320.04 M2=295 ratio=0.922
+    Jp= 4 joint=38 prod=32.34 allW=31.98 M2=27 ratio=1.188
+    Jp= 3 joint=5 prod=3.22 allW=3.23 M2=2 ratio=1.548
+    Jp= 2 joint=0 prod=0.31 allW=0.51 M2=0 ratio=0.000
+    Jp= 1 joint=0 prod=0.03 allW=0.08 M2=0 ratio=0.000
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 1144
+  w=1/5 |I|=15 I=[28]..[42]  NL=3472 P(L)=0.004216 model=0.004172
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.215,r=1.025; j1:P(W)=0.214,r=0.949; j2:P(W)=0.214,r=1.031; j3:P(W)=0.213,r=1.035; j4:P(W)=0.208,r=0.989; j5:P(W)=0.189,r=1.046; j6:P(W)=0.113,r=1.035
+   TV(law of W_j | L, law of W_j) by j: 0.061 0.050 0.051 0.062 0.055 0.060 0.045  (noise scale ~ sqrt(b/NL) = 0.142)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=3472 prod=3472.00 allW=3472.00 M2=3472 ratio=1.000
+    Jp= 6 joint=765 prod=746.39 allW=746.39 M2=729 ratio=1.025
+    Jp= 5 joint=147 prod=159.53 allW=159.10 M2=148 ratio=0.924
+    Jp= 4 joint=36 prod=34.14 allW=34.19 M2=30 ratio=1.053
+    Jp= 3 joint=10 prod=7.27 allW=7.24 M2=6 ratio=1.381
+    Jp= 2 joint=2 prod=1.51 allW=1.55 M2=1 ratio=1.293
+    Jp= 1 joint=0 prod=0.29 allW=0.25 M2=0 ratio=0.000
+    Jp= 0 joint=0 prod=0.03 allW=0.04 M2=0 ratio=0.000
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 298
+  w=1/3 |I|=23 I=[24]..[46]  NL=312 P(L)=0.0003789 model=0.0003083
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.330,r=0.972; j1:P(W)=0.328,r=1.065; j2:P(W)=0.328,r=0.929; j3:P(W)=0.326,r=0.884; j4:P(W)=0.319,r=1.024; j5:P(W)=0.291,r=1.003; j6:P(W)=0.176,r=1.003
+   TV(law of W_j | L, law of W_j) by j: 0.188 0.200 0.155 0.200 0.172 0.172 0.162  (noise scale ~ sqrt(b/NL) = 0.474)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 7 joint=312 prod=312.00 allW=312.00 M2=312 ratio=1.000
+    Jp= 6 joint=100 prod=102.86 allW=102.86 M2=109 ratio=0.972
+    Jp= 5 joint=31 prod=33.74 allW=33.78 M2=32 ratio=0.918
+    Jp= 4 joint=10 prod=11.06 allW=11.19 M2=6 ratio=0.894
+    Jp= 3 joint=2 prod=3.61 allW=3.64 M2=2 ratio=0.550
+    Jp= 2 joint=0 prod=1.15 allW=1.18 M2=1 ratio=0.000
+    Jp= 1 joint=0 prod=0.34 allW=0.35 M2=0 ratio=0.000
+    Jp= 0 joint=0 prod=0.06 allW=0.07 M2=0 ratio=0.000
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 59
+END counts 7 10
+COUNTS p=5 Q=16 b=80 s=8 N=390625 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [44708, 35572, 28628, 22905, 18292, 14614, 11674, 9495, 8090]
+  w=1/25 |I|=3 I=[39]..[41]  NL=24395 P(L)=0.06245 model=0.0805
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.037,r=0.984; j1:P(W)=0.038,r=0.987; j2:P(W)=0.038,r=1.014; j3:P(W)=0.038,r=1.089; j4:P(W)=0.038,r=0.958; j5:P(W)=0.036,r=0.994; j6:P(W)=0.033,r=0.961; j7:P(W)=0.020,r=0.975
+   TV(law of W_j | L, law of W_j) by j: 0.025 0.023 0.025 0.021 0.022 0.022 0.024 0.017  (noise scale ~ sqrt(b/NL) = 0.057)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 8 joint=24395 prod=24395.00 allW=24395.00 M2=24395 ratio=1.000
+    Jp= 7 joint=887 prod=901.86 allW=901.86 M2=884 ratio=0.984
+    Jp= 6 joint=36 prod=34.18 allW=33.66 M2=36 ratio=1.069
+    Jp= 5 joint=0 prod=1.29 allW=1.19 M2=1 ratio=0.000
+    Jp= 4 joint=0 prod=0.05 allW=0.06 M2=1 ratio=0.000
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 265
+  w=1/10 |I|=9 I=[36]..[44]  NL=6080 P(L)=0.01556 model=0.01844
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.113,r=1.001; j1:P(W)=0.113,r=1.024; j2:P(W)=0.113,r=0.934; j3:P(W)=0.111,r=1.033; j4:P(W)=0.112,r=1.003; j5:P(W)=0.110,r=1.047; j6:P(W)=0.100,r=1.043; j7:P(W)=0.059,r=1.023
+   TV(law of W_j | L, law of W_j) by j: 0.045 0.048 0.049 0.041 0.042 0.045 0.046 0.035  (noise scale ~ sqrt(b/NL) = 0.115)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 8 joint=6080 prod=6080.00 allW=6080.00 M2=6080 ratio=1.000
+    Jp= 7 joint=685 prod=684.57 allW=684.57 M2=657 ratio=1.001
+    Jp= 6 joint=92 prod=77.50 allW=77.09 M2=72 ratio=1.193
+    Jp= 5 joint=11 prod=8.76 allW=9.11 M2=11 ratio=1.208
+    Jp= 4 joint=2 prod=0.98 allW=1.04 M2=3 ratio=1.918
+    Jp= 3 joint=0 prod=0.11 allW=0.16 M2=0 ratio=0.000
+    Jp= 2 joint=0 prod=0.01 allW=0.03 M2=0 ratio=0.000
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 273
+  w=1/5 |I|=17 I=[32]..[48]  NL=216 P(L)=0.000553 model=0.002032
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.212,r=0.984; j1:P(W)=0.213,r=0.978; j2:P(W)=0.213,r=0.980; j3:P(W)=0.211,r=0.900; j4:P(W)=0.212,r=1.376; j5:P(W)=0.207,r=1.029; j6:P(W)=0.189,r=1.104; j7:P(W)=0.112,r=1.029
+   TV(law of W_j | L, law of W_j) by j: 0.266 0.227 0.234 0.239 0.217 0.221 0.250 0.179  (noise scale ~ sqrt(b/NL) = 0.609)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 8 joint=216 prod=216.00 allW=216.00 M2=216 ratio=1.000
+    Jp= 7 joint=45 prod=45.75 allW=45.75 M2=52 ratio=0.984
+    Jp= 6 joint=13 prod=9.75 allW=9.67 M2=10 ratio=1.344
+    Jp= 5 joint=3 prod=2.07 allW=2.06 M2=2 ratio=1.457
+    Jp= 4 joint=0 prod=0.44 allW=0.44 M2=0 ratio=0.000
+    Jp= 3 joint=0 prod=0.09 allW=0.09 M2=0 ratio=0.000
+    Jp= 2 joint=0 prod=0.02 allW=0.02 M2=0 ratio=0.000
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 22
+  w=1/3 |I|=27 I=[27]..[53]  NL=0 P(L)=0 model=7.703e-05
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.337,r=nan; j1:P(W)=0.338,r=nan; j2:P(W)=0.337,r=nan; j3:P(W)=0.336,r=nan; j4:P(W)=0.335,r=nan; j5:P(W)=0.329,r=nan; j6:P(W)=0.300,r=nan; j7:P(W)=0.181,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 5 16
+COUNTS p=3 Q=40 b=120 s=12 N=531441 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [19060, 15228, 12187, 9764, 7741, 6100, 4877, 3878, 3134, 2524, 2011, 1630, 1402]
+  w=1/25 |I|=5 I=[58]..[62]  NL=8766 P(L)=0.01649 model=0.02154
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.041,r=1.052; j1:P(W)=0.042,r=0.982; j2:P(W)=0.042,r=1.038; j3:P(W)=0.042,r=0.999; j4:P(W)=0.042,r=0.945; j5:P(W)=0.042,r=1.023; j6:P(W)=0.042,r=0.973; j7:P(W)=0.042,r=0.959; j8:P(W)=0.042,r=1.041; j9:P(W)=0.041,r=0.921; j10:P(W)=0.038,r=0.983; j11:P(W)=0.022,r=1.103
+   TV(law of W_j | L, law of W_j) by j: 0.047 0.043 0.046 0.048 0.040 0.039 0.042 0.044 0.044 0.044 0.047 0.036  (noise scale ~ sqrt(b/NL) = 0.117)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=12 joint=8766 prod=8766.00 allW=8766.00 M2=8766 ratio=1.000
+    Jp=11 joint=381 prod=362.27 allW=362.27 M2=369 ratio=1.052
+    Jp=10 joint=20 prod=15.07 allW=15.19 M2=15 ratio=1.317
+    Jp= 9 joint=0 prod=0.63 allW=0.53 M2=0 ratio=0.000
+    Jp= 8 joint=0 prod=0.03 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 61
+  w=1/10 |I|=13 I=[54]..[66]  NL=0 P(L)=0 model=0.003033
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.109,r=nan; j1:P(W)=0.109,r=nan; j2:P(W)=0.109,r=nan; j3:P(W)=0.108,r=nan; j4:P(W)=0.108,r=nan; j5:P(W)=0.108,r=nan; j6:P(W)=0.109,r=nan; j7:P(W)=0.109,r=nan; j8:P(W)=0.108,r=nan; j9:P(W)=0.106,r=nan; j10:P(W)=0.098,r=nan; j11:P(W)=0.057,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/5 |I|=25 I=[48]..[72]  NL=0 P(L)=0 model=0.0001142
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.209,r=nan; j1:P(W)=0.209,r=nan; j2:P(W)=0.209,r=nan; j3:P(W)=0.209,r=nan; j4:P(W)=0.208,r=nan; j5:P(W)=0.209,r=nan; j6:P(W)=0.209,r=nan; j7:P(W)=0.208,r=nan; j8:P(W)=0.208,r=nan; j9:P(W)=0.204,r=nan; j10:P(W)=0.188,r=nan; j11:P(W)=0.111,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=41 I=[40]..[80]  NL=0 P(L)=0 model=6.171e-07
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.341,r=nan; j1:P(W)=0.342,r=nan; j2:P(W)=0.342,r=nan; j3:P(W)=0.342,r=nan; j4:P(W)=0.341,r=nan; j5:P(W)=0.342,r=nan; j6:P(W)=0.342,r=nan; j7:P(W)=0.342,r=nan; j8:P(W)=0.340,r=nan; j9:P(W)=0.335,r=nan; j10:P(W)=0.309,r=nan; j11:P(W)=0.184,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 3 40
+COUNTS p=5 Q=18 b=90 s=9 N=1953125 exhaustive
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [181954, 145453, 116170, 92889, 74359, 59499, 47504, 38181, 30942, 26215]
+  w=1/25 |I|=3 I=[44]..[46]  NL=98079 P(L)=0.05022 model=0.06508
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.033,r=0.999; j1:P(W)=0.033,r=0.978; j2:P(W)=0.033,r=0.992; j3:P(W)=0.033,r=0.966; j4:P(W)=0.033,r=0.994; j5:P(W)=0.033,r=0.990; j6:P(W)=0.033,r=1.017; j7:P(W)=0.030,r=0.994; j8:P(W)=0.018,r=1.001
+   TV(law of W_j | L, law of W_j) by j: 0.012 0.012 0.012 0.011 0.011 0.010 0.011 0.010 0.009  (noise scale ~ sqrt(b/NL) = 0.030)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 9 joint=98079 prod=98079.00 allW=98079.00 M2=98079 ratio=1.000
+    Jp= 8 joint=3274 prod=3276.67 allW=3276.67 M2=3220 ratio=0.999
+    Jp= 7 joint=104 prod=109.16 allW=108.02 M2=119 ratio=0.963
+    Jp= 6 joint=4 prod=3.64 allW=3.67 M2=3 ratio=1.091
+    Jp= 5 joint=0 prod=0.12 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 596
+  w=1/10 |I|=9 I=[41]..[49]  NL=27463 P(L)=0.01406 model=0.01515
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.100,r=0.994; j1:P(W)=0.100,r=0.986; j2:P(W)=0.100,r=1.027; j3:P(W)=0.100,r=0.976; j4:P(W)=0.100,r=0.983; j5:P(W)=0.099,r=1.001; j6:P(W)=0.098,r=0.986; j7:P(W)=0.089,r=1.023; j8:P(W)=0.053,r=0.988
+   TV(law of W_j | L, law of W_j) by j: 0.026 0.020 0.025 0.022 0.022 0.022 0.022 0.019 0.016  (noise scale ~ sqrt(b/NL) = 0.057)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 9 joint=27463 prod=27463.00 allW=27463.00 M2=27463 ratio=1.000
+    Jp= 8 joint=2729 prod=2745.55 allW=2745.55 M2=2685 ratio=0.994
+    Jp= 7 joint=266 prod=274.83 allW=280.55 M2=305 ratio=0.948
+    Jp= 6 joint=34 prod=27.48 allW=27.33 M2=30 ratio=1.244
+    Jp= 5 joint=2 prod=2.74 allW=2.57 M2=4 ratio=0.777
+    Jp= 4 joint=0 prod=0.27 allW=0.24 M2=0 ratio=0.000
+    Jp= 3 joint=0 prod=0.03 allW=0.03 M2=0 ratio=0.000
+    Jp= 2 joint=0 prod=0.00 allW=0.01 M2=0 ratio=0.000
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 653
+  w=1/5 |I|=19 I=[36]..[54]  NL=0 P(L)=0 model=0.0009894
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.211,r=nan; j1:P(W)=0.211,r=nan; j2:P(W)=0.211,r=nan; j3:P(W)=0.211,r=nan; j4:P(W)=0.211,r=nan; j5:P(W)=0.210,r=nan; j6:P(W)=0.206,r=nan; j7:P(W)=0.188,r=nan; j8:P(W)=0.112,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=31 I=[30]..[60]  NL=0 P(L)=0 model=1.919e-05
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.345,r=nan; j1:P(W)=0.345,r=nan; j2:P(W)=0.344,r=nan; j3:P(W)=0.344,r=nan; j4:P(W)=0.344,r=nan; j5:P(W)=0.343,r=nan; j6:P(W)=0.336,r=nan; j7:P(W)=0.308,r=nan; j8:P(W)=0.185,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 5 18
+COUNTS p=11 Q=10 b=110 s=11 N=400000 sample
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [29279, 23401, 18705, 14870, 11791, 9452, 7539, 6012, 4767, 3780, 3064, 2603]
+  w=1/25 |I|=5 I=[53]..[57]  NL=10410 P(L)=0.02602 model=0.02662
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.045,r=1.006; j1:P(W)=0.045,r=0.967; j2:P(W)=0.045,r=1.009; j3:P(W)=0.046,r=0.918; j4:P(W)=0.045,r=0.978; j5:P(W)=0.045,r=0.938; j6:P(W)=0.045,r=0.917; j7:P(W)=0.045,r=0.943; j8:P(W)=0.045,r=0.957; j9:P(W)=0.041,r=0.975; j10:P(W)=0.024,r=0.935
+   TV(law of W_j | L, law of W_j) by j: 0.038 0.039 0.044 0.038 0.041 0.036 0.041 0.043 0.044 0.042 0.034  (noise scale ~ sqrt(b/NL) = 0.103)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=11 joint=10410 prod=10410.00 allW=10410.00 M2=10410 ratio=1.000
+    Jp=10 joint=476 prod=473.21 allW=473.21 M2=450 ratio=1.006
+    Jp= 9 joint=25 prod=21.43 allW=22.62 M2=26 ratio=1.105
+    Jp= 8 joint=0 prod=0.97 allW=1.20 M2=2 ratio=0.000
+    Jp= 7 joint=0 prod=0.04 allW=0.08 M2=0 ratio=0.000
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 129
+  w=1/10 |I|=11 I=[50]..[60]  NL=1527 P(L)=0.003818 model=0.006142
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.100,r=1.030; j1:P(W)=0.100,r=0.834; j2:P(W)=0.101,r=1.042; j3:P(W)=0.100,r=1.028; j4:P(W)=0.100,r=0.945; j5:P(W)=0.100,r=0.941; j6:P(W)=0.100,r=0.987; j7:P(W)=0.099,r=0.907; j8:P(W)=0.098,r=0.892; j9:P(W)=0.090,r=1.028; j10:P(W)=0.053,r=0.908
+   TV(law of W_j | L, law of W_j) by j: 0.106 0.109 0.106 0.101 0.114 0.103 0.102 0.119 0.104 0.103 0.089  (noise scale ~ sqrt(b/NL) = 0.268)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=11 joint=1527 prod=1527.00 allW=1527.00 M2=1527 ratio=1.000
+    Jp=10 joint=157 prod=152.47 allW=152.47 M2=158 ratio=1.030
+    Jp= 9 joint=11 prod=15.20 allW=15.31 M2=15 ratio=0.719
+    Jp= 8 joint=2 prod=1.53 allW=1.57 M2=0 ratio=1.272
+    Jp= 7 joint=0 prod=0.15 allW=0.11 M2=0 ratio=0.000
+    Jp= 6 joint=0 prod=0.02 allW=0.01 M2=0 ratio=0.000
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 63
+  w=1/5 |I|=23 I=[44]..[66]  NL=82 P(L)=0.000205 model=0.0002346
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.209,r=0.933; j1:P(W)=0.210,r=0.698; j2:P(W)=0.210,r=1.102; j3:P(W)=0.209,r=0.757; j4:P(W)=0.209,r=0.934; j5:P(W)=0.208,r=0.878; j6:P(W)=0.209,r=0.818; j7:P(W)=0.208,r=0.705; j8:P(W)=0.205,r=1.430; j9:P(W)=0.189,r=0.904; j10:P(W)=0.112,r=0.655
+   TV(law of W_j | L, law of W_j) by j: 0.491 0.500 0.492 0.519 0.473 0.400 0.489 0.443 0.469 0.467 0.434  (noise scale ~ sqrt(b/NL) = 1.158)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=11 joint=82 prod=82.00 allW=82.00 M2=82 ratio=1.000
+    Jp=10 joint=16 prod=17.14 allW=17.14 M2=16 ratio=0.933
+    Jp= 9 joint=1 prod=3.59 allW=3.59 M2=2 ratio=0.278
+    Jp= 8 joint=0 prod=0.75 allW=0.75 M2=0 ratio=0.000
+    Jp= 7 joint=0 prod=0.16 allW=0.16 M2=0 ratio=0.000
+    Jp= 6 joint=0 prod=0.03 allW=0.04 M2=0 ratio=0.000
+    Jp= 5 joint=0 prod=0.01 allW=0.01 M2=0 ratio=0.000
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 7
+  w=1/3 |I|=37 I=[37]..[73]  NL=0 P(L)=0 model=2.473e-06
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.336,r=nan; j1:P(W)=0.337,r=nan; j2:P(W)=0.338,r=nan; j3:P(W)=0.337,r=nan; j4:P(W)=0.336,r=nan; j5:P(W)=0.335,r=nan; j6:P(W)=0.336,r=nan; j7:P(W)=0.334,r=nan; j8:P(W)=0.330,r=nan; j9:P(W)=0.304,r=nan; j10:P(W)=0.181,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 11 10
+COUNTS p=13 Q=10 b=130 s=13 N=400000 sample
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [19253, 15409, 12315, 9865, 7896, 6308, 5050, 3975, 3200, 2556, 2045, 1615, 1306, 1080]
+  w=1/25 |I|=5 I=[63]..[67]  NL=6660 P(L)=0.01665 model=0.01742
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.038,r=1.017; j1:P(W)=0.038,r=0.984; j2:P(W)=0.039,r=0.974; j3:P(W)=0.039,r=1.100; j4:P(W)=0.038,r=0.966; j5:P(W)=0.038,r=1.053; j6:P(W)=0.038,r=0.941; j7:P(W)=0.038,r=1.031; j8:P(W)=0.039,r=1.018; j9:P(W)=0.038,r=1.072; j10:P(W)=0.038,r=0.974; j11:P(W)=0.035,r=0.956; j12:P(W)=0.020,r=0.915
+   TV(law of W_j | L, law of W_j) by j: 0.057 0.053 0.058 0.051 0.057 0.059 0.060 0.053 0.060 0.060 0.047 0.056 0.046  (noise scale ~ sqrt(b/NL) = 0.140)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=13 joint=6660 prod=6660.00 allW=6660.00 M2=6660 ratio=1.000
+    Jp=12 joint=259 prod=254.68 allW=254.68 M2=269 ratio=1.017
+    Jp=11 joint=8 prod=9.79 allW=9.62 M2=10 ratio=0.831
+    Jp=10 joint=0 prod=0.38 allW=0.38 M2=0 ratio=0.000
+    Jp= 9 joint=0 prod=0.01 allW=0.02 M2=0 ratio=0.000
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 57
+  w=1/10 |I|=13 I=[59]..[71]  NL=450 P(L)=0.001125 model=0.00249
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.100,r=0.977; j1:P(W)=0.100,r=0.909; j2:P(W)=0.099,r=0.850; j3:P(W)=0.100,r=1.177; j4:P(W)=0.100,r=0.953; j5:P(W)=0.099,r=1.253; j6:P(W)=0.100,r=1.044; j7:P(W)=0.099,r=1.074; j8:P(W)=0.100,r=1.113; j9:P(W)=0.099,r=0.940; j10:P(W)=0.097,r=1.186; j11:P(W)=0.090,r=0.913; j12:P(W)=0.052,r=0.808
+   TV(law of W_j | L, law of W_j) by j: 0.208 0.222 0.227 0.212 0.194 0.226 0.201 0.196 0.227 0.216 0.218 0.208 0.174  (noise scale ~ sqrt(b/NL) = 0.537)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=13 joint=450 prod=450.00 allW=450.00 M2=450 ratio=1.000
+    Jp=12 joint=44 prod=45.02 allW=45.02 M2=42 ratio=0.977
+    Jp=11 joint=4 prod=4.51 allW=4.65 M2=6 ratio=0.860
+    Jp=10 joint=1 prod=0.45 allW=0.46 M2=0 ratio=2.173
+    Jp= 9 joint=0 prod=0.04 allW=0.04 M2=0 ratio=0.000
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 8
+  w=1/5 |I|=27 I=[52]..[78]  NL=6 P(L)=1.5e-05 model=5.559e-05
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.207,r=0.805; j1:P(W)=0.208,r=0.000; j2:P(W)=0.207,r=0.000; j3:P(W)=0.208,r=0.000; j4:P(W)=0.208,r=0.000; j5:P(W)=0.208,r=0.000; j6:P(W)=0.208,r=0.000; j7:P(W)=0.207,r=0.804; j8:P(W)=0.206,r=1.617; j9:P(W)=0.207,r=0.807; j10:P(W)=0.203,r=2.457; j11:P(W)=0.188,r=0.000; j12:P(W)=0.110,r=1.519
+   TV(law of W_j | L, law of W_j) by j: 0.954 0.954 0.954 0.954 0.955 0.954 0.962 0.954 0.954 0.954 0.954 0.951 0.726  (noise scale ~ sqrt(b/NL) = 4.655)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=13 joint=6 prod=6.00 allW=6.00 M2=6 ratio=1.000
+    Jp=12 joint=1 prod=1.24 allW=1.24 M2=4 ratio=0.805
+    Jp=11 joint=0 prod=0.26 allW=0.26 M2=1 ratio=0.000
+    Jp=10 joint=0 prod=0.05 allW=0.05 M2=0 ratio=0.000
+    Jp= 9 joint=0 prod=0.01 allW=0.01 M2=0 ratio=0.000
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=43 I=[44]..[86]  NL=0 P(L)=0 model=3.174e-07
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.329,r=nan; j1:P(W)=0.332,r=nan; j2:P(W)=0.330,r=nan; j3:P(W)=0.331,r=nan; j4:P(W)=0.332,r=nan; j5:P(W)=0.331,r=nan; j6:P(W)=0.331,r=nan; j7:P(W)=0.331,r=nan; j8:P(W)=0.328,r=nan; j9:P(W)=0.329,r=nan; j10:P(W)=0.324,r=nan; j11:P(W)=0.300,r=nan; j12:P(W)=0.177,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=13 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 13 10
+COUNTS p=11 Q=20 b=220 s=22 N=400000 sample
+  checkpy-style (distinct nonzero E, missing first k window entries, k=0..s): [2659, 2106, 1688, 1375, 1113, 892, 721, 588, 471, 368, 288, 222, 186, 146, 118, 98, 80, 60, 46, 34, 30, 25, 20]
+  w=1/25 |I|=9 I=[106]..[114]  NL=356 P(L)=0.00089 model=0.001008
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.041,r=1.095; j1:P(W)=0.041,r=0.685; j2:P(W)=0.041,r=0.969; j3:P(W)=0.041,r=1.373; j4:P(W)=0.041,r=0.960; j5:P(W)=0.041,r=0.412; j6:P(W)=0.041,r=1.164; j7:P(W)=0.041,r=0.542; j8:P(W)=0.041,r=1.456; j9:P(W)=0.041,r=1.662; j10:P(W)=0.041,r=1.515; j11:P(W)=0.041,r=1.037; j12:P(W)=0.041,r=0.550; j13:P(W)=0.041,r=0.756; j14:P(W)=0.041,r=0.962; j15:P(W)=0.041,r=1.037; j16:P(W)=0.041,r=0.966; j17:P(W)=0.041,r=0.956; j18:P(W)=0.041,r=1.178; j19:P(W)=0.040,r=1.397; j20:P(W)=0.038,r=1.048; j21:P(W)=0.021,r=0.786
+   TV(law of W_j | L, law of W_j) by j: 0.311 0.316 0.319 0.310 0.356 0.321 0.315 0.318 0.299 0.341 0.323 0.315 0.330 0.303 0.288 0.325 0.341 0.306 0.336 0.318 0.318 0.291  (noise scale ~ sqrt(b/NL) = 0.786)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=22 joint=356 prod=356.00 allW=356.00 M2=356 ratio=1.000
+    Jp=21 joint=16 prod=14.61 allW=14.61 M2=15 ratio=1.095
+    Jp=20 joint=0 prod=0.60 allW=0.60 M2=0 ratio=0.000
+    Jp=19 joint=0 prod=0.02 allW=0.02 M2=0 ratio=0.000
+    Jp=18 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=17 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=16 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=15 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=14 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=13 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 1
+  w=1/10 |I|=23 I=[99]..[121]  NL=11 P(L)=2.75e-05 model=3.323e-05
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.105,r=0.000; j1:P(W)=0.105,r=0.000; j2:P(W)=0.104,r=1.746; j3:P(W)=0.105,r=0.000; j4:P(W)=0.105,r=0.869; j5:P(W)=0.105,r=0.000; j6:P(W)=0.105,r=0.000; j7:P(W)=0.105,r=0.000; j8:P(W)=0.105,r=1.739; j9:P(W)=0.104,r=1.748; j10:P(W)=0.105,r=0.868; j11:P(W)=0.105,r=1.734; j12:P(W)=0.104,r=0.873; j13:P(W)=0.104,r=0.000; j14:P(W)=0.104,r=2.620; j15:P(W)=0.104,r=0.000; j16:P(W)=0.105,r=2.590; j17:P(W)=0.105,r=0.865; j18:P(W)=0.104,r=0.874; j19:P(W)=0.103,r=0.882; j20:P(W)=0.096,r=0.944; j21:P(W)=0.055,r=1.657
+   TV(law of W_j | L, law of W_j) by j: 0.950 0.950 0.954 0.950 0.950 0.954 0.950 0.950 0.955 0.950 0.955 0.950 0.955 0.955 0.950 0.950 0.963 0.950 0.955 0.949 0.953 0.844  (noise scale ~ sqrt(b/NL) = 4.472)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=22 joint=11 prod=11.00 allW=11.00 M2=11 ratio=1.000
+    Jp=21 joint=0 prod=1.15 allW=1.15 M2=1 ratio=0.000
+    Jp=20 joint=0 prod=0.12 allW=0.12 M2=0 ratio=0.000
+    Jp=19 joint=0 prod=0.01 allW=0.01 M2=0 ratio=0.000
+    Jp=18 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp=17 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp=16 joint=0 prod=0.00 allW=0.00 M2=0 ratio=0.000
+    Jp=15 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=14 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=13 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/5 |I|=45 I=[88]..[132]  NL=0 P(L)=0 model=8.523e-08
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.204,r=nan; j1:P(W)=0.205,r=nan; j2:P(W)=0.203,r=nan; j3:P(W)=0.205,r=nan; j4:P(W)=0.205,r=nan; j5:P(W)=0.205,r=nan; j6:P(W)=0.205,r=nan; j7:P(W)=0.204,r=nan; j8:P(W)=0.205,r=nan; j9:P(W)=0.204,r=nan; j10:P(W)=0.205,r=nan; j11:P(W)=0.204,r=nan; j12:P(W)=0.204,r=nan; j13:P(W)=0.204,r=nan; j14:P(W)=0.204,r=nan; j15:P(W)=0.205,r=nan; j16:P(W)=0.205,r=nan; j17:P(W)=0.205,r=nan; j18:P(W)=0.204,r=nan; j19:P(W)=0.202,r=nan; j20:P(W)=0.188,r=nan; j21:P(W)=0.109,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=22 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=21 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=20 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=19 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=18 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=17 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=16 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=15 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=14 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=13 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+  w=1/3 |I|=73 I=[74]..[146]  NL=0 P(L)=0 model=1.048e-11
+   per position (j = window index low-first, position 2s+j; r = P(W_j|L)/P(W_j)):
+     j0:P(W)=0.332,r=nan; j1:P(W)=0.332,r=nan; j2:P(W)=0.331,r=nan; j3:P(W)=0.332,r=nan; j4:P(W)=0.332,r=nan; j5:P(W)=0.332,r=nan; j6:P(W)=0.333,r=nan; j7:P(W)=0.332,r=nan; j8:P(W)=0.332,r=nan; j9:P(W)=0.330,r=nan; j10:P(W)=0.332,r=nan; j11:P(W)=0.331,r=nan; j12:P(W)=0.332,r=nan; j13:P(W)=0.332,r=nan; j14:P(W)=0.332,r=nan; j15:P(W)=0.331,r=nan; j16:P(W)=0.332,r=nan; j17:P(W)=0.333,r=nan; j18:P(W)=0.331,r=nan; j19:P(W)=0.327,r=nan; j20:P(W)=0.305,r=nan; j21:P(W)=0.179,r=nan
+   TV(law of W_j | L, law of W_j) by j:   (noise scale ~ sqrt(b/NL) = nan)
+   joint, Jp = untested top positions: Jp, N(L & W_tested), N_L*prod P(W_j), N_L*P(all W), M2(random eta) , ratio=joint/(N_L*P(all W))
+    Jp=22 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=21 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=20 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=19 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=18 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=17 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=16 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=15 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=14 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=13 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=12 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=11 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp=10 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 9 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 8 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 7 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 6 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 5 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 4 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 3 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 2 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 1 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+    Jp= 0 joint=0 prod=0.00 allW=0.00 M2=0 ratio=nan
+   M3 (interval moved to 3b/4 for the window only; every prefix k with W[:k] in moved I): (eta,k) violations of E∩W[:k]=∅: 0
+END counts 11 20
+MARK-RUN1-END

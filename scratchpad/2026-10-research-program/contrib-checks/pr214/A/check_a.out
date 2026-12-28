@@ -1,0 +1,35 @@
+memcap refused ValueError
+== 1. window identity (4)
+(p,Q)=(5,6) b=30 s=3: identity failures 0/400; mutant p^(s-1)h differs 377; mutant 'no shift term' differs 364
+(p,Q)=(5,8) b=40 s=4: identity failures 0/400; mutant p^(s-1)h differs 393; mutant 'no shift term' differs 384
+(p,Q)=(3,10) b=30 s=3: identity failures 0/400; mutant p^(s-1)h differs 307; mutant 'no shift term' differs 233
+(p,Q)=(7,10) b=70 s=7: identity failures 0/400; mutant p^(s-1)h differs 400; mutant 'no shift term' differs 400
+(p,Q)=(7,20) b=140 s=14: identity failures 0/400; mutant p^(s-1)h differs 400; mutant 'no shift term' differs 400
+(p,Q)=(11,10) b=110 s=11: identity failures 0/400; mutant p^(s-1)h differs 400; mutant 'no shift term' differs 400
+(p,Q)=(13,10) b=130 s=13: identity failures 0/400; mutant p^(s-1)h differs 400; mutant 'no shift term' differs 400
+(p,Q)=(5,14) b=70 s=7: identity failures 0/400; mutant p^(s-1)h differs 400; mutant 'no shift term' differs 400
+== 2. digit step, (5)
+(p,Q)=(5,6) s=3: admissible eta 40 of 125; counted 40; min good shifts 43 vs k^s=27; violations 0; step failures 0
+(p,Q)=(5,8) s=4: admissible eta 136 of 625; counted 136; min good shifts 158 vs k^s=81; violations 0; step failures 0
+(p,Q)=(7,10) s=7: admissible eta 9 of 60; counted 3; min good shifts 103853 vs k^s=16384; violations 0; step failures 0
+(p,Q)=(11,10) s=11: admissible eta 1 of 60; counted 0; min good shifts None vs k^s=362797056; violations 0; step failures 0
+capped arbitrary E (|E|=12, cap-tight) at (7,10), eta=102: good 259543 >= k^s=16384: True
+capped arbitrary E (|E|=12, cap-tight) at (7,10), eta=135: good 147322 >= k^s=16384: True
+mutant uncapped E (two full bins): etas below k^s among 5: 0
+== 3. exact constants
+boxes: 17/100 + 1/100 - 1/2 + 1/4 = -7/100 ; 17/100 - 1/4 = -2/25
+(v,t)=(800,80): 800 - 15/2 - 80*17/2 = 225/2
+(v,t)=(80,8):   80 - 15/2 - 8*17/2 = 9/2
+next digit v=9: 9-1 - 15/2 = 1/2 (p^(v-1)/Q >= p^(1/2))
+C4.36 interval p^i/R^m: exponent 1 - (15/2)/100 = 37/40
+tests: Q^(801) <= p^ 12015/2
+delta=1/4: eps=1/264 (0.00379); c=131/528, gamma=eps/51: hyp True; N exponent 1-2/(8+delta) = 25/33 = 3/4+2eps: True; log_b p range at Q=p^(15/2): 2/17
+delta=1/10: eps=1/648 (0.00154); c=323/1296, gamma=eps/51: hyp True; N exponent 1-2/(8+delta) = 61/81 = 3/4+2eps: True; log_b p range at Q=p^(15/2): 2/17
+delta=1/100: eps=1/6408 (0.00016); c=3203/12816, gamma=eps/51: hyp True; N exponent 1-2/(8+delta) = 601/801 = 3/4+2eps: True; log_b p range at Q=p^(15/2): 2/17
+(7s)_(2s)/b^(2s) >= 4^(-s) for 1 <= s < 400: True
+k/p >= 1/2 for p < 10^4: True
+per-s loss factor of |Y|: 9*2*4^10 = 18874368 = e^ 16.753
+== 4. NOTES Section 7 examples
+b=30: y = Q^s*eta: True; x = p^s h + p^2s t: True; E=[24, 4, 2, 18, 27, 7]; W(x,y)=[8, 9, 6]; W(0,y)=[2, 14, 8]; formula=[8, 9, 6]; JoinInput True; passes True; (0,y) passes False
+b=40: y = Q^s*eta: True; x = p^s h + p^2s t: True; E=[16, 30, 29, 7, 24, 1, 31, 11]; W(x,y)=[33, 22, 37, 17]; W(0,y)=[33, 30, 0, 0]; formula=[33, 22, 37, 17]; JoinInput True; passes True; (0,y) passes False
+done

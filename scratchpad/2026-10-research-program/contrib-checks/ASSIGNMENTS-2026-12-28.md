@@ -186,3 +186,72 @@ mathematics hypothesis by hypothesis: `Lumen.Cube.from_counts` (214), `Lumen.Mar
 statements use; differences from the notes' own account. Never `lake update`, never `lake exe cache get`, never a
 `lake build` of Mathlib. Name no other agent's files or work on that machine. If the harness declines the write
 of your report, return the report as text and do not write it another way.
+
+## Third readings (added 03:39 UTC): the proof of C4.36 on a wider cofactor range
+
+**Why.** Four reports of this batch (pull request 212 referee A; 214 referees A and B; 216 referee A) name the same
+outstanding piece. `EXPERIMENTS.md` C4.36 (pull request 204, `contrib/lumen/offset-words/NOTES.md`, 684 lines, "O"
+below; reports `contrib-checks/pr204/CHECK-A.md`, `CHECK-B.md`) was verified for cofactors p^6 ≤ R ≤ p^7 only. The
+contributions of this batch use it wider, in two different ways, and in both the referees re-derived only the
+places where they could see the range enter:
+
+| Reading | The range and the constants | Used by | Report, files, M4 folder |
+|---|---|---|---|
+| R1 | O's own block sizes (n₀ = 800, h₀ = 801, m = ⌊i/100⌋) at p^(7+δ) ≤ Q ≤ p^(15/2), with the cap (at most ⌊p/2⌋ letters of the two words in every offset bin) as part of the retained support; conclusion used: at least p^(s−1)/(2·9^s) capped suffixes | pull request 214, `cube-lifts/NOTES.md` §4 (its Input 1) | `contrib-checks/pr204-range/CHECK-R1.md`, `R1/`, `~/claude/contrib-check-range-r1/` |
+| R2 | the changed constants of `contrib/lumen/paired-heads/NOTES.md` §2.1 ("Changes to the estimates of C4.36", lines 95 to 173; read in outline only so far) at A = 9, cofactors up to p^9 | pull request 212, `own-window/NOTES.md` §3; pull request 216 through it; C4.38's section 5 | `contrib-checks/pr204-range/CHECK-R2.md`, `R2/`, `~/claude/contrib-check-range-r2/` |
+
+The rules of this file's preamble and of `contrib-checks/BRIEF-CHECK.md` hold unchanged (machines, times, no
+model or login name or home path in any file, contributed scripts read and not run, at most 250 lines a report).
+
+**The task (each reading, alone).** Re-derive the proof of O from its §2 to its §7 **from the start, line by line,
+at the wider range**, every constant and exponent recomputed in exact arithmetic (fractions, not floats). The
+question is not "do the listed places hold" (three referees have answered that) but **"is the list complete"**:
+find EVERY place where the size of the cofactor, or of b against p, enters, including where it enters silently:
+a bound b ≤ p^8 used without being named; i ≤ s ≤ a power of p; the number of tests or of steps in a union bound;
+a logarithmic factor absorbed into a power of p; a block size chosen so that some ratio exceeds 1; "for large p"
+thresholds that move with the range; the cap or the reserved intervals where a count per bin is used.
+
+- **First**, before you open any check report of this batch: read O whole and write `FIRST.md` in your folder: your
+  own list of the places, each with the line of O and the exact inequality as O states it. Only then read, for
+  comparison, the earlier lists: `contrib-checks/pr204/CHECK-A.md`, `CHECK-B.md`; `contrib-checks/pr206/CHECK-A.md`,
+  `CHECK-B.md`; and for R1 `contrib-checks/pr214/CHECK-A.md` (d), `CHECK-B.md` (d); for R2
+  `contrib-checks/pr212/CHECK-A.md` (its gap 1 and its section on §3). A place on your list and on none of theirs
+  goes first in your report; so does a place of theirs you missed.
+- **R1**: at Q ≤ p^(15/2) with O's own block sizes. Also: that the cap is O's own retained support (which bins,
+  which letters, both words), so that "capped" costs nothing; and the count |S| ≥ p^(s−1)/(2·9^s) as
+  `cube-lifts/NOTES.md` §4 derives it from O's mass statement.
+- **R2**: at cofactors up to p^9 with the constants of §2.1 at A = 9 (which block sizes change, to what; O's own
+  constants fail there: say where, and check that §2.1 changes exactly those and consistently through §3 to §7).
+  Also: that `own-window/NOTES.md` §3 uses §2.1 at A = 9 as §2.1 states it (the reserved intervals included),
+  and likewise section 5 of `full-heads/NOTES.md`.
+- A small numeric test where one is possible (an identity, a count at a small split) is welcome and is not the
+  point: no computable split is in range.
+
+**Verdict.** First: a place where the wider range breaks a step, with the exact line and, if one exists, a repair
+and what it costs. Then per section of O (§2 to §7): sound at the wider range, with the exponents; then the
+sentence the record may state about O on that range, at which level (re-derived from the start once, by you;
+which parts you only read), and what stays ineffective. Hand back in at most 20 lines.
+
+### Reading R3 (added 03:46 UTC): one step of estimate (5) of pull request 216
+
+Both referees of pull request 216 report the same step as asserted and not re-derived
+(`contrib-checks/pr216/CHECK-A.md`, its gap 2; `CHECK-B.md`, "only read"): in `contrib/lumen/markers/NOTES.md` §3,
+the proof of the upper bound (5) for any ONE low set F says "use the projection of the final pair as in O§3.2–3.4"
+for the test "all letters distinct and in F" with the weights G_c(k) = ∏_{j<k} p/max(m_c − j, .01p): a target
+alphabet F (an arbitrary set of 2s letters) and a weight family that O does not treat. **The task:** write that
+step out in full and decide it. Read O §2 and §3 whole (`contrib/lumen/offset-words/NOTES.md`, lines 54 to 291),
+then `paired-heads/NOTES.md` §2.1 (the constants at A = 9 that (5) cites), then `own-window/NOTES.md` §3 (which
+makes a change of the same kind), then `markers/NOTES.md` §3. Before reading the two check reports, write
+`FIRST.md`: what O§3.2 to §3.4 prove, for exactly which tests and weights, and which properties of the test and of
+the weights each step uses. Then: does each step hold for the F-test and the G-weights, uniformly in F (the bound
+is used for every low set)? In particular: the split of the two membership tests across the cut; the fair signs
+for distinctness at cost 4^i; the moment construction with 512 in place of 16 and the positivity of the cosine
+density with moments G_c(k)·512^(−k); "no factor per empty bin"; the combined error p^(−i/10000) from p^(−i/4000)
+and the cost 2^(20i), and from which depth; that under the projection the multiplier per new slot is
+r/max(r, .01p) ≤ 1, for the second letter of a pair too; the start through d₀ at cost 100^(2d₀). Referee A's
+re-derivation of the bookkeeping is in its report (read it after `FIRST.md`; do not repeat it, check it where your
+derivation meets it). The extension of O to cofactors up to p^9 itself is reading R2's task, not yours: take the
+unweighted projection error p^(−i/4000) with block ⌊i/1000⌋ as the input and say so. Report
+`contrib-checks/pr216/CHECK-C.md` (at most 200 lines; a failing step first, with a repair if one exists and what
+it costs in (5) and in the constants of §4 to §7 that use it); files `contrib-checks/pr216/C/`; M4 folder, if you
+compute at all, `~/claude/contrib-check-pr216-c/`. The rules of this file's preamble hold unchanged.

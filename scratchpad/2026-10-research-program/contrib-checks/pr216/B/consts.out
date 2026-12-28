@@ -1,0 +1,19 @@
+(5) avg log inverse weight per letter: -2.5130287006456205
+log .21 - .94: -2.5006477482646683
+(5) base per letter .21*exp(-.94): 0.08203184542528943
+sets per s ((.77/.21)^2 e^1.88/1.25): 70.48658562890036
+log of containment per b: -0.33288693873431585
+combined per s (must exceed 2): 2.525787839244956
+combined per s with e^1.88 -> 6: 2.3124614010590343
+subsets of U below k=b/100, log per b, (100e)^(b/100): 0.05605170185988092
+sharper (e*.28b/k)^k = (28e)^(b/100), log per b: 0.04332204510175204
+2^s, log per b: 0.06931471805599453
+atom case |A|<=.004b: (1-.005)^(2s) log per b: -0.0010025083647088573
+atom case large A: exp(-.004 r), r=.01b, log per b: -4e-05
+H-patterns per D-pattern, 2l=3e-8 b, log per b: 5.496620536585277e-07
+traces lower bound log per b (b/40000): 2.5e-05
+subsets of M below d=b/1e7, log per b: 1.711809565095832e-06
+largest d with (e b/d)^d < exp(b/40000): solve: d/b < 1.754e-06
+N exponent: 1-2/9 (Q>=p^8 => p<=b^(1/9)): 0.7777777777777778
+TRANSFER: 100*gamma, min(c,1-4c), 1-c+6gamma (c=.245,g=1e-4): (0.01, 0.020000000000000018, 0.7556)
+(7) error base 4w^2/(1e6 H) vs scale .21^2 e^-1.88 *1.25 w at w=1e-3,H=1: (4e-12, 8.411529579848224e-06)

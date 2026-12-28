@@ -1,0 +1,106 @@
+FORCED p=7 Q=10 b=70 s=7 w=1/25 |I|=3 N_L=71821
+  r=1 real: intervals with >=2 L-etas: 7; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 1]; of which value outside I: [0, 0, 0, 0, 0, 0, 1]
+  r=1 ctrl: intervals with >=2 L-etas: 7; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0]
+  r=2 real: intervals with >=2 L-etas: 49; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 2, 16]; of which value outside I: [0, 0, 0, 0, 0, 2, 16]
+  r=2 ctrl: intervals with >=2 L-etas: 49; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0]
+  r=3 real: intervals with >=2 L-etas: 343; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 1, 5, 36, 276]; of which value outside I: [0, 0, 0, 1, 5, 36, 271]
+  r=3 ctrl: intervals with >=2 L-etas: 343; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0]
+  r=4 real: intervals with >=2 L-etas: 2401; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 2, 11, 80, 670, 2337]; of which value outside I: [0, 0, 2, 11, 80, 653, 2286]
+  r=4 ctrl: intervals with >=2 L-etas: 2401; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0]
+  r=5 real: intervals with >=2 L-etas: 15912; per position j (low-first) #intervals where W_j is constant on all their L-etas: [36, 33, 56, 256, 1968, 13117, 15872]; of which value outside I: [34, 32, 52, 247, 1905, 12626, 15514]
+  r=5 ctrl: intervals with >=2 L-etas: 15912; per position j (low-first) #intervals where W_j is constant on all their L-etas: [31, 25, 21, 29, 29, 27, 186]; of which value outside I: [29, 25, 20, 28, 28, 27, 186]
+  r=6 real: intervals with >=2 L-etas: 13413; per position j (low-first) #intervals where W_j is constant on all their L-etas: [186, 197, 249, 736, 5564, 13210, 13412]; of which value outside I: [177, 191, 242, 707, 5360, 12742, 13111]
+  r=6 ctrl: intervals with >=2 L-etas: 13413; per position j (low-first) #intervals where W_j is constant on all their L-etas: [174, 165, 202, 179, 166, 181, 900]; of which value outside I: [170, 154, 195, 175, 160, 175, 897]
+END forced 7 10
+FORCED p=5 Q=16 b=80 s=8 w=1/25 |I|=3 N_L=24395
+  r=1 real: intervals with >=2 L-etas: 5; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 1]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 1]
+  r=1 ctrl: intervals with >=2 L-etas: 5; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0]
+  r=2 real: intervals with >=2 L-etas: 25; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 1, 6]; of which value outside I: [0, 0, 0, 0, 0, 0, 1, 6]
+  r=2 ctrl: intervals with >=2 L-etas: 25; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0]
+  r=3 real: intervals with >=2 L-etas: 125; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 1, 7, 61]; of which value outside I: [0, 0, 0, 0, 0, 1, 7, 61]
+  r=3 ctrl: intervals with >=2 L-etas: 125; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0]
+  r=4 real: intervals with >=2 L-etas: 625; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 1, 9, 77, 548]; of which value outside I: [0, 0, 0, 0, 1, 9, 77, 538]
+  r=4 ctrl: intervals with >=2 L-etas: 625; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0]
+  r=5 real: intervals with >=2 L-etas: 3120; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 1, 2, 12, 113, 987, 3061]; of which value outside I: [0, 0, 1, 2, 12, 113, 966, 3002]
+  r=5 ctrl: intervals with >=2 L-etas: 3120; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 1, 0, 1, 1, 1, 3]; of which value outside I: [0, 0, 1, 0, 0, 1, 1, 3]
+  r=6 real: intervals with >=2 L-etas: 7386; per position j (low-first) #intervals where W_j is constant on all their L-etas: [58, 54, 54, 67, 150, 938, 6006, 7367]; of which value outside I: [55, 50, 50, 65, 145, 911, 5826, 7227]
+  r=6 ctrl: intervals with >=2 L-etas: 7386; per position j (low-first) #intervals where W_j is constant on all their L-etas: [52, 51, 62, 50, 61, 56, 50, 305]; of which value outside I: [51, 51, 60, 49, 60, 54, 50, 304]
+  r=7 real: intervals with >=2 L-etas: 2302; per position j (low-first) #intervals where W_j is constant on all their L-etas: [39, 29, 34, 38, 112, 708, 2245, 2301]; of which value outside I: [36, 29, 33, 38, 108, 685, 2180, 2257]
+  r=7 ctrl: intervals with >=2 L-etas: 2302; per position j (low-first) #intervals where W_j is constant on all their L-etas: [17, 32, 29, 33, 24, 29, 23, 140]; of which value outside I: [17, 31, 28, 32, 22, 29, 23, 140]
+END forced 5 16
+FORCED p=3 Q=40 b=120 s=12 w=1/25 |I|=5 N_L=8766
+  r=1 real: intervals with >=2 L-etas: 3; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  r=1 ctrl: intervals with >=2 L-etas: 3; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  r=2 real: intervals with >=2 L-etas: 9; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+  r=2 ctrl: intervals with >=2 L-etas: 9; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  r=3 real: intervals with >=2 L-etas: 27; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5]
+  r=3 ctrl: intervals with >=2 L-etas: 27; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  r=4 real: intervals with >=2 L-etas: 81; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 26]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 26]
+  r=4 ctrl: intervals with >=2 L-etas: 81; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  r=5 real: intervals with >=2 L-etas: 243; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 13, 141]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 13, 140]
+  r=5 ctrl: intervals with >=2 L-etas: 243; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  r=6 real: intervals with >=2 L-etas: 729; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 69, 630]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 69, 619]
+  r=6 ctrl: intervals with >=2 L-etas: 729; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  r=7 real: intervals with >=2 L-etas: 1974; per position j (low-first) #intervals where W_j is constant on all their L-etas: [2, 2, 1, 0, 2, 3, 2, 5, 8, 37, 453, 1918]; of which value outside I: [2, 2, 1, 0, 2, 3, 2, 5, 8, 36, 445, 1879]
+  r=7 ctrl: intervals with >=2 L-etas: 1974; per position j (low-first) #intervals where W_j is constant on all their L-etas: [2, 5, 6, 2, 0, 3, 2, 1, 3, 4, 5, 22]; of which value outside I: [2, 5, 6, 2, 0, 3, 2, 1, 3, 3, 5, 22]
+  r=8 real: intervals with >=2 L-etas: 2548; per position j (low-first) #intervals where W_j is constant on all their L-etas: [10, 7, 14, 13, 13, 8, 10, 14, 29, 118, 1211, 2528]; of which value outside I: [9, 7, 14, 12, 12, 8, 10, 14, 26, 115, 1165, 2464]
+  r=8 ctrl: intervals with >=2 L-etas: 2548; per position j (low-first) #intervals where W_j is constant on all their L-etas: [16, 11, 16, 12, 11, 21, 15, 11, 15, 9, 21, 74]; of which value outside I: [16, 11, 15, 12, 10, 20, 13, 10, 15, 9, 21, 74]
+  r=9 real: intervals with >=2 L-etas: 1416; per position j (low-first) #intervals where W_j is constant on all their L-etas: [8, 12, 11, 10, 8, 8, 8, 16, 28, 120, 1079, 1412]; of which value outside I: [7, 12, 11, 8, 8, 8, 8, 16, 26, 112, 1036, 1380]
+  r=9 ctrl: intervals with >=2 L-etas: 1416; per position j (low-first) #intervals where W_j is constant on all their L-etas: [11, 7, 11, 8, 11, 22, 9, 9, 7, 12, 12, 60]; of which value outside I: [11, 5, 10, 8, 11, 21, 9, 9, 7, 12, 12, 60]
+  r=10 real: intervals with >=2 L-etas: 485; per position j (low-first) #intervals where W_j is constant on all their L-etas: [1, 2, 5, 4, 2, 3, 4, 4, 10, 57, 426, 485]; of which value outside I: [1, 2, 5, 2, 2, 3, 4, 4, 8, 55, 410, 474]
+  r=10 ctrl: intervals with >=2 L-etas: 485; per position j (low-first) #intervals where W_j is constant on all their L-etas: [3, 5, 7, 3, 2, 5, 2, 1, 4, 3, 5, 19]; of which value outside I: [3, 4, 7, 3, 2, 4, 2, 1, 4, 3, 5, 19]
+  r=11 real: intervals with >=2 L-etas: 0; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  r=11 ctrl: intervals with >=2 L-etas: 0; per position j (low-first) #intervals where W_j is constant on all their L-etas: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; of which value outside I: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+END forced 3 40
+FOURIER p=5 Q=14 b=70 s=7 w=1/25 N=78125 N_L=5115 noise~1/sqrt(N_L)=0.0140
+  j=0 (window position 20): k=1 all=0.4555 |L=0.4609 ctrl=0.4679  k=2 all=0.3704 |L=0.3815 ctrl=0.3657  k=3 all=0.3265 |L=0.3414 ctrl=0.3399
+  j=1 (window position 19): k=1 all=0.1170 |L=0.1276 ctrl=0.1162  k=2 all=0.0930 |L=0.0925 ctrl=0.1060  k=3 all=0.0813 |L=0.0960 ctrl=0.0687
+  j=2 (window position 18): k=1 all=0.0285 |L=0.0232 ctrl=0.0147  k=2 all=0.0226 |L=0.0318 ctrl=0.0262  k=3 all=0.0198 |L=0.0269 ctrl=0.0253
+  j=3 (window position 17): k=1 all=0.0052 |L=0.0158 ctrl=0.0207  k=2 all=0.0074 |L=0.0310 ctrl=0.0033  k=3 all=0.0065 |L=0.0057 ctrl=0.0213
+  j=4 (window position 16): k=1 all=0.0068 |L=0.0083 ctrl=0.0136  k=2 all=0.0009 |L=0.0164 ctrl=0.0155  k=3 all=0.0009 |L=0.0161 ctrl=0.0150
+  j=5 (window position 15): k=1 all=0.0017 |L=0.0131 ctrl=0.0099  k=2 all=0.0026 |L=0.0158 ctrl=0.0109  k=3 all=0.0004 |L=0.0112 ctrl=0.0075
+  j=6 (window position 14): k=1 all=0.0012 |L=0.0092 ctrl=0.0151  k=2 all=0.0018 |L=0.0121 ctrl=0.0148  k=3 all=0.0013 |L=0.0127 ctrl=0.0140
+END fourier 5 14
+FOURIER p=7 Q=10 b=70 s=7 w=1/25 N=823543 N_L=71821 noise~1/sqrt(N_L)=0.0037
+  j=0 (window position 20): k=1 all=0.4555 |L=0.4556 ctrl=0.4563  k=2 all=0.3704 |L=0.3714 ctrl=0.3681  k=3 all=0.3265 |L=0.3274 ctrl=0.3286
+  j=1 (window position 19): k=1 all=0.1170 |L=0.1171 ctrl=0.1206  k=2 all=0.0930 |L=0.0913 ctrl=0.0965  k=3 all=0.0813 |L=0.0797 ctrl=0.0814
+  j=2 (window position 18): k=1 all=0.0285 |L=0.0271 ctrl=0.0260  k=2 all=0.0226 |L=0.0195 ctrl=0.0233  k=3 all=0.0198 |L=0.0192 ctrl=0.0203
+  j=3 (window position 17): k=1 all=0.0063 |L=0.0076 ctrl=0.0048  k=2 all=0.0053 |L=0.0066 ctrl=0.0077  k=3 all=0.0046 |L=0.0030 ctrl=0.0069
+  j=4 (window position 16): k=1 all=0.0018 |L=0.0044 ctrl=0.0044  k=2 all=0.0013 |L=0.0053 ctrl=0.0009  k=3 all=0.0017 |L=0.0021 ctrl=0.0035
+  j=5 (window position 15): k=1 all=0.0009 |L=0.0064 ctrl=0.0067  k=2 all=0.0005 |L=0.0009 ctrl=0.0073  k=3 all=0.0018 |L=0.0029 ctrl=0.0018
+  j=6 (window position 14): k=1 all=0.0004 |L=0.0026 ctrl=0.0020  k=2 all=0.0019 |L=0.0061 ctrl=0.0033  k=3 all=0.0005 |L=0.0005 ctrl=0.0053
+END fourier 7 10
+FOURIER p=5 Q=16 b=80 s=8 w=1/25 N=390625 N_L=24395 noise~1/sqrt(N_L)=0.0064
+  j=0 (window position 23): k=1 all=0.4555 |L=0.4550 ctrl=0.4544  k=2 all=0.3704 |L=0.3708 ctrl=0.3658  k=3 all=0.3265 |L=0.3311 ctrl=0.3312
+  j=1 (window position 22): k=1 all=0.1120 |L=0.1183 ctrl=0.1069  k=2 all=0.0890 |L=0.0931 ctrl=0.0870  k=3 all=0.0778 |L=0.0775 ctrl=0.0730
+  j=2 (window position 21): k=1 all=0.0261 |L=0.0274 ctrl=0.0280  k=2 all=0.0207 |L=0.0295 ctrl=0.0226  k=3 all=0.0181 |L=0.0263 ctrl=0.0282
+  j=3 (window position 20): k=1 all=0.0065 |L=0.0056 ctrl=0.0066  k=2 all=0.0054 |L=0.0032 ctrl=0.0069  k=3 all=0.0030 |L=0.0087 ctrl=0.0108
+  j=4 (window position 19): k=1 all=0.0030 |L=0.0024 ctrl=0.0070  k=2 all=0.0010 |L=0.0146 ctrl=0.0019  k=3 all=0.0032 |L=0.0022 ctrl=0.0071
+  j=5 (window position 18): k=1 all=0.0004 |L=0.0094 ctrl=0.0024  k=2 all=0.0010 |L=0.0111 ctrl=0.0056  k=3 all=0.0006 |L=0.0013 ctrl=0.0049
+  j=6 (window position 17): k=1 all=0.0008 |L=0.0028 ctrl=0.0071  k=2 all=0.0017 |L=0.0070 ctrl=0.0073  k=3 all=0.0007 |L=0.0045 ctrl=0.0028
+  j=7 (window position 16): k=1 all=0.0017 |L=0.0029 ctrl=0.0049  k=2 all=0.0014 |L=0.0059 ctrl=0.0083  k=3 all=0.0007 |L=0.0062 ctrl=0.0046
+END fourier 5 16
+FOURIER p=3 Q=40 b=120 s=12 w=1/25 N=531441 N_L=8766 noise~1/sqrt(N_L)=0.0107
+  j=0 (window position 35): k=1 all=0.4555 |L=0.4578 ctrl=0.4587  k=2 all=0.3704 |L=0.3701 ctrl=0.3631  k=3 all=0.3265 |L=0.3200 ctrl=0.3252
+  j=1 (window position 34): k=1 all=0.0979 |L=0.1047 ctrl=0.1051  k=2 all=0.0778 |L=0.0653 ctrl=0.0755  k=3 all=0.0680 |L=0.0622 ctrl=0.0791
+  j=2 (window position 33): k=1 all=0.0199 |L=0.0317 ctrl=0.0222  k=2 all=0.0158 |L=0.0201 ctrl=0.0133  k=3 all=0.0138 |L=0.0095 ctrl=0.0055
+  j=3 (window position 32): k=1 all=0.0036 |L=0.0041 ctrl=0.0104  k=2 all=0.0037 |L=0.0050 ctrl=0.0006  k=3 all=0.0007 |L=0.0082 ctrl=0.0068
+  j=4 (window position 31): k=1 all=0.0014 |L=0.0041 ctrl=0.0118  k=2 all=0.0010 |L=0.0068 ctrl=0.0066  k=3 all=0.0004 |L=0.0081 ctrl=0.0110
+  j=5 (window position 30): k=1 all=0.0005 |L=0.0145 ctrl=0.0103  k=2 all=0.0024 |L=0.0103 ctrl=0.0068  k=3 all=0.0012 |L=0.0077 ctrl=0.0187
+  j=6 (window position 29): k=1 all=0.0006 |L=0.0114 ctrl=0.0145  k=2 all=0.0004 |L=0.0039 ctrl=0.0064  k=3 all=0.0016 |L=0.0052 ctrl=0.0133
+  j=7 (window position 28): k=1 all=0.0023 |L=0.0039 ctrl=0.0109  k=2 all=0.0004 |L=0.0118 ctrl=0.0010  k=3 all=0.0003 |L=0.0130 ctrl=0.0145
+  j=8 (window position 27): k=1 all=0.0010 |L=0.0041 ctrl=0.0120  k=2 all=0.0008 |L=0.0111 ctrl=0.0058  k=3 all=0.0005 |L=0.0116 ctrl=0.0076
+  j=9 (window position 26): k=1 all=0.0018 |L=0.0012 ctrl=0.0103  k=2 all=0.0006 |L=0.0029 ctrl=0.0073  k=3 all=0.0018 |L=0.0069 ctrl=0.0157
+  j=10 (window position 25): k=1 all=0.0011 |L=0.0090 ctrl=0.0073  k=2 all=0.0010 |L=0.0170 ctrl=0.0094  k=3 all=0.0012 |L=0.0095 ctrl=0.0051
+  j=11 (window position 24): k=1 all=0.0005 |L=0.0089 ctrl=0.0083  k=2 all=0.0012 |L=0.0112 ctrl=0.0100  k=3 all=0.0008 |L=0.0105 ctrl=0.0067
+END fourier 3 40
+FOURIER p=7 Q=10 b=70 s=7 w=1/5 N=823543 N_L=3472 noise~1/sqrt(N_L)=0.0170
+  j=0 (window position 20): k=1 all=0.4555 |L=0.4561 ctrl=0.4525  k=2 all=0.3704 |L=0.3691 ctrl=0.3799  k=3 all=0.3265 |L=0.3201 ctrl=0.3386
+  j=1 (window position 19): k=1 all=0.1170 |L=0.1023 ctrl=0.1390  k=2 all=0.0930 |L=0.1040 ctrl=0.0818  k=3 all=0.0813 |L=0.0843 ctrl=0.0782
+  j=2 (window position 18): k=1 all=0.0285 |L=0.0385 ctrl=0.0297  k=2 all=0.0226 |L=0.0279 ctrl=0.0333  k=3 all=0.0198 |L=0.0226 ctrl=0.0335
+  j=3 (window position 17): k=1 all=0.0063 |L=0.0078 ctrl=0.0228  k=2 all=0.0053 |L=0.0130 ctrl=0.0086  k=3 all=0.0046 |L=0.0133 ctrl=0.0205
+  j=4 (window position 16): k=1 all=0.0018 |L=0.0128 ctrl=0.0146  k=2 all=0.0013 |L=0.0309 ctrl=0.0343  k=3 all=0.0017 |L=0.0115 ctrl=0.0105
+  j=5 (window position 15): k=1 all=0.0009 |L=0.0270 ctrl=0.0186  k=2 all=0.0005 |L=0.0149 ctrl=0.0166  k=3 all=0.0018 |L=0.0066 ctrl=0.0043
+  j=6 (window position 14): k=1 all=0.0004 |L=0.0178 ctrl=0.0091  k=2 all=0.0019 |L=0.0182 ctrl=0.0075  k=3 all=0.0005 |L=0.0182 ctrl=0.0277
+END fourier 7 10
+MARK-RUN2-END

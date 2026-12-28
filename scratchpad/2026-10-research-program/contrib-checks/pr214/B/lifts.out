@@ -1,0 +1,10 @@
+(p,Q)=(5,6) b=30 s=3 k^s=27: capped admissible eta=40 min #good h=43 min children per node=3 (bound k=3); total incidences=2612
+   MUTANT cap removed: uncapped eta=13 min #good h=29 min children=1; eta with #good h < k^s: 0
+   zero-shift column count=22 max over shifts=30 avg=20.90 averaging bound |S|k^s/p^s=8.64
+(p,Q)=(5,8) b=40 s=4 k^s=81: capped admissible eta=136 min #good h=158 min children per node=3 (bound k=3); total incidences=34811
+   MUTANT cap removed: uncapped eta=86 min #good h=67 min children=1; eta with #good h < k^s: 1
+   zero-shift column count=58 max over shifts=71 avg=55.70 averaging bound |S|k^s/p^s=17.63
+(p,Q)=(5,12) b=60 s=6 k^s=729: capped admissible eta=300 min #good h=2235 min children per node=3 (bound k=3); total incidences=1232336
+   MUTANT cap removed: uncapped eta=300 min #good h=898 min children=1; eta with #good h < k^s: 0
+(p,Q)=(7,10) b=70 s=7 k^s=16384: capped admissible eta=300 min #good h=106080 min children per node=4 (bound k=4); total incidences=52192426
+   MUTANT cap removed: uncapped eta=300 min #good h=43316 min children=2; eta with #good h < k^s: 0

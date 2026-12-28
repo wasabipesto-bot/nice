@@ -1,0 +1,59 @@
+start 2026-12-28T03:28:13Z module Check212 (warningAsError)
+free: total 15 avail 14
+cf2bfd4d13d9fa67bced413e5b1d1b352a44b8559e0bba0b2c06ead87834b5fa  mine/Check212.lean
+@digit : ∀ {p Q s j b : ℕ},
+  0 < p →
+    0 < Q →
+      b = p * Q →
+        b = 10 * s →
+          j < s →
+            ∀ (η : ℕ),
+              Niceness.dig b ((Q ^ s * η) ^ 3) (Niceness.rootLen b + (s - 1 - j)) =
+                b ^ (j + 1) * η ^ 3 / p ^ (3 * s) % b
+@first_mode : ∀ {p Q k : ℤ},
+  Prime p →
+    ¬p ∣ Q → k ≠ 0 → k.natAbs < p.natAbs → ∀ (j : ℕ) (w : ℤ), ∃ a, (p * Q) ^ j * (k + p * Q * w) = p ^ j * a ∧ ¬p ∣ a
+difference : ∀ (a p z z' r : ℤ),
+  (a + p * r + z) ^ 3 - (a + p * r + z') ^ 3 =
+    3 * (z - z') * p ^ 2 * r ^ 2 + 3 * p * ((a + z) ^ 2 - (a + z') ^ 2) * r + (a + z) ^ 3 - (a + z') ^ 3
+@denominator : ∀ {p a c : ℤ},
+  Prime p →
+    ¬p ∣ 3 →
+      ¬p ∣ a →
+        ¬p ∣ c →
+          ∀ (t : ℤ) {s m j v : ℕ},
+            j < s →
+              v < m →
+                m ≤ s →
+                  2 ≤ s →
+                    have D := 2 * s + m - j - v - 2;
+                    s - 2 < D ∧
+                      ∃ R,
+                        ¬p ∣ R ∧
+                          3 * (p ^ j * a) * p ^ (s - m) * (p ^ v * c) * p ^ 2 + p ^ (2 * s + 2) * t =
+                            p ^ (3 * s - D) * R
+@sizes : ∀ {s m j v r : ℕ},
+  10000 * m ≤ s →
+    0 < m →
+      4000 * m ≤ j →
+        j < s →
+          v < m →
+            r < 1000 * m →
+              have D := 2 * s + m - j - v - 2;
+              have n := s - m - 1;
+              500 * m ≤ D - 2 * r ∧ 500 * m ≤ n - r ∧ D - 2 * r + 500 * m ≤ 2 * (n - r)
+@leakage : ∀ {ι : Type u_1} {κ : Type u_2} (X : Finset ι) (J : Finset κ) (w : ι → ℝ) (drop : κ → ι → ℝ) (ok : ι → Prop)
+  [inst : DecidablePred ok] (δ M B : ℝ),
+  0 ≤ δ →
+    (∀ j ∈ J, ∀ x ∈ X, 0 ≤ drop j x) →
+      M ≤ ∑ x ∈ X, w x →
+        (∀ j ∈ J, ∑ x ∈ X, drop j x ≤ B) →
+          (∀ x ∈ X, ¬ok x → ∃ j ∈ J, w x ≤ δ * drop j x) → M - ↑J.card * (δ * B) ≤ ∑ x ∈ X with ok x, w x
+'Lumen.Window.digit' depends on axioms: [propext, Quot.sound]
+'Lumen.Window.first_mode' depends on axioms: [propext, Quot.sound]
+'Lumen.Window.difference' depends on axioms: [propext, Quot.sound]
+'Lumen.Window.denominator' depends on axioms: [propext, Quot.sound]
+'Lumen.Window.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Window.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.4 s, peak RSS 1.76 GiB (1842844 KiB), exit 0
+rc 0 end 2026-12-28T03:28:14Z

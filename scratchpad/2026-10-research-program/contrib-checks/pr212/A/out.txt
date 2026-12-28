@@ -1,0 +1,53 @@
+memcap refused: ValueError
+Part 1: identities
+  (3,10) m in (1, 2): mismatches 0
+  (3,20) m in (1, 2, 3): mismatches 0
+  (3,30) m in (1, 2, 4): mismatches 0
+  (7,10) m in (1, 2, 3): mismatches 0
+  (3,40) m in (1, 3, 5): mismatches 0
+  modes (5,6,s=3,m=1): failures 0
+  modes (7,10,s=7,m=2): failures 0
+  modes (11,10,s=11,m=3): failures 0
+  modes (13,10,s=13,m=4): failures 0
+  modes (101,10,s=101,m=7): failures 0
+Part 2: joint counts (small splits; formulas only)
+  (p,Q,s)=(3,20,6) w=1/5 |I|=13 eta-count=729 low-good=16
+    J=0: tested positions 6: window-in-I=0 joint=0 independence prediction=0.000
+    J=1: tested positions 5: window-in-I=1 joint=0 independence prediction=0.022
+    J=2: tested positions 4: window-in-I=2 joint=0 independence prediction=0.044
+    J=3: tested positions 3: window-in-I=5 joint=0 independence prediction=0.110
+  (p,Q,s)=(3,30,9) w=1/5 |I|=19 eta-count=19683 low-good=0
+    J=0: tested positions 9: window-in-I=0 joint=0 independence prediction=0.000
+    J=1: tested positions 8: window-in-I=0 joint=0 independence prediction=0.000
+    J=2: tested positions 7: window-in-I=0 joint=0 independence prediction=0.000
+    J=3: tested positions 6: window-in-I=2 joint=0 independence prediction=0.000
+  (p,Q,s)=(7,10,7) w=1/5 |I|=15 eta-count=823543 low-good=3472
+    J=0: tested positions 7: window-in-I=9 joint=0 independence prediction=0.038
+    J=1: tested positions 6: window-in-I=59 joint=0 independence prediction=0.249
+    J=2: tested positions 5: window-in-I=367 joint=2 independence prediction=1.547
+    J=3: tested positions 4: window-in-I=1717 joint=10 independence prediction=7.239
+  (p,Q,s)=(7,10,7) w=2/5 |I|=29 eta-count=823543 low-good=22
+    J=0: tested positions 7: window-in-I=956 joint=0 independence prediction=0.026
+    J=1: tested positions 6: window-in-I=3755 joint=0 independence prediction=0.100
+    J=2: tested positions 5: window-in-I=9897 joint=0 independence prediction=0.264
+    J=3: tested positions 4: window-in-I=24258 joint=0 independence prediction=0.648
+  (p,Q,s)=(3,40,12) w=1/5 |I|=25 eta-count=531441 low-good=0
+    J=0: tested positions 12: window-in-I=0 joint=0 independence prediction=0.000
+    J=1: tested positions 11: window-in-I=0 joint=0 independence prediction=0.000
+    J=2: tested positions 10: window-in-I=0 joint=0 independence prediction=0.000
+    J=3: tested positions 9: window-in-I=0 joint=0 independence prediction=0.000
+Part 3: exact constants
+  [ok] 2*sum (3/16)^k = 6/13 < 1
+  [ok] 4*16^2 = 1024
+  [ok] 4^l/C(2l,l) <= 2l+1, l<3000
+  [ok] F_c(k)=p^k/(m_c)_k <= 3^k, k<=p/2, m_c=floor((1-w)p)-2, 11<=p<400
+  [ok] Q=p^8+8p^4+1: 10|b, p!|Q, p^8<=Q<=p^9 (primes 7..3000)
+  [ok] sizes corners and 2n'-D = j+v-3m, D >= s
+  [ok] s>=10000m => s-2m-2 >= 500m (m>=1)
+  [ok] (20/9)^s >= 2^(d+2) when s >= 10d, d in 1..200
+  [ok] (4096*100)^(-10d)*2^(d+2) < 1e-50, d>=1
+  [ok] 1 - 2/25 >= 1/2 and (1/(0.96-0.5))^2 <= 9
+  [ok] lambda_s = 24/25 - 1/5 = 19/25 = 0.76
+  [ok] 0.96p - p/2 = 0.46p ; 0.76-0.1 = 0.66; 0.46 > 1/3
+  [ok] (7s)_(2s)/(10s)^(2s) >= 4^(-s), s in 1..60
+MARK-END

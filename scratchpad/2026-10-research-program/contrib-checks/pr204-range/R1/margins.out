@@ -1,0 +1,15 @@
+rho = 7
+  i=10000  t1/i=-9/100 t2/i=-2/25 t3/i=-21/25 target/i=-1/20  min margin/i=3/100
+  i=1000000  t1/i=-9/100 t2/i=-2/25 t3/i=-21/25 target/i=-1/20  min margin/i=3/100
+  i=100000037  t1/i=-9000009/100000037 t2/i=-8000009/100000037 t3/i=-84000037/100000037 target/i=-1/20  min margin/i=60000143/2000000740
+  §4 margins (exponent of p): {(800, 80): '153', (80, 8): '9', 'v=9 next digit': '1'}
+rho = 15/2
+  i=10000  t1/i=-2/25 t2/i=-7/100 t3/i=-83/100 target/i=-1/20  min margin/i=1/50
+  i=1000000  t1/i=-2/25 t2/i=-7/100 t3/i=-83/100 target/i=-1/20  min margin/i=1/50
+  i=100000037  t1/i=-8000009/100000037 t2/i=-7000009/100000037 t3/i=-83000037/100000037 target/i=-1/20  min margin/i=40000143/2000000740
+  §4 margins (exponent of p): {(800, 80): '225/2', (80, 8): '9/2', 'v=9 next digit': '1/2'}
+§3.1 breaks at rho = 17/2 (b = p^(19/2))
+§4 (800,80) breaks at rho = 80/9 ; (80,8) at rho = 8 ; v=9 at rho = 8
+deg N_* at rho=15/2: 12015/2
+i needed for N_* absorption at rho=15/2: 12017000/3
+i needed for 2eps<=1/b at rho=15/2 (p>=2^10): 8601

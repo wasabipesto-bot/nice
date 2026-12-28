@@ -1,0 +1,9 @@
+What small splits can and cannot show (draft for CHECK-B (h)):
+CAN: the identities the proof uses (window = s leading fractional digits of eta^3/p^(3s), Lean `digit`; CRT form of
+the low words; bottom s-m letters functions of eta mod p^(s-m); top-m letters = floor(b^m c_k/p^s)); the implication
+"E outside I and tested window digits inside I => E misses them"; the exact size of the joint counts against the
+independence prediction at s <= 19; whether conditioning on L moves the law of each window digit (TV, single modes)
+beyond sampling noise; where forced patterns appear among L-suffixes.
+CANNOT: anything the theorem asserts. At every split here J = 4000*ceil(C0 s/ln p) >= 4000 > s, the bound (1) is < 1,
+the theorem's w (ineffective, astronomically small) gives an empty or one-digit I, the cap/weight regime (cap p/2 with
+p <= 13) is far from the proof's; and no finite computation can test (9) or an ineffective threshold.

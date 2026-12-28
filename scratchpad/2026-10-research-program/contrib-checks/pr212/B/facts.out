@@ -1,0 +1,7 @@
+example Q=p^8+8p^4+1, primes 7..1999: failures []
+P§2.1 at A=9: k0, t0, n, h = 10 111 1129 1130
+ln 3^(2n) = 2480.666547812592
+m0 boxes exponent: b^(2 m0) <= p^(10*2*i/1000) = p^(i/50)
+min over cases of min(D-2r, n'-r, 2n'-D)/m at m=1, s=10^4: 3997.0
+tested positions need only j >= 503m for the margin 2n'-D>=500m (J=4000m used)
+F <= 9^i check: p/(m_c - k) with m_c=0.96p, k<=p/2 -> 2.173913043478261

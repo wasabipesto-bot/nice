@@ -390,6 +390,7 @@ EXCLUDE_PREFIXES = (
                     "F6R/BRIEF-LEG.md",
                     # referee work in progress since 2026-12-15 04:58 (remove each pair when both reports are in and read):
                     "contrib-checks/pr212/", "contrib-checks/pr214/", "contrib-checks/pr216/", "contrib-checks/compile-2026-12-28/",
+    "contrib-checks/pr204-range/",
                     "F12S/conj12s/",   # pinned to the audited INT11 copy below
                     )
 

@@ -1,0 +1,4 @@
+Pajor |shattered| >= |F|: 3000 random families, violations 0; extract (small U d < |F| => a shattered M with |M| >= d): violations 0
+mutant 'small U d <= |F|' (non-strict): counterexamples found 35 (must be > 0)
+mutant 'count of members not of sets': 64 members, distinct 1 shatters a 1-set: False (must be False)
+no d=k=1 instance found at b = 20

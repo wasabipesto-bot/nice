@@ -1,0 +1,12 @@
+(p,Q)=(2,15) b=30 s=3: admissible eta 0 of 8; shifts examined 8
+  rows per shift (band, leftWord nodup): min 121 max 139
+  good columns at h=0: 0  max over shifts: 0  mean: 0.0  bound |S|k^s/p^s: 0.0
+  no nonempty single-mask product found
+(p,Q)=(5,8) b=40 s=4: admissible eta 136 of 625; shifts examined 625
+  rows per shift (band, leftWord nodup): min 0 max 4
+  good columns at h=0: 58  max over shifts: 71  mean: 55.7  bound |S|k^s/p^s: 17.63
+  best product at h=1: |X|=1 |Y|=1 K=[9, 11, 17, 23, 31, 36] E=[3, 4, 8, 14, 19, 24, 33, 34] W=[15, 22, 25, 35] r=6 t=33
+   X[:5]= [1953750]  eta= [72]
+   pinned check: {'allpass': True, 'JoinInput': True, 'window_sets': 1, 'window_is_W': True, 'keys': 1, 'lows': 1, 'res': ([6], [33], 0), 'disjoint': True}
+   same columns at h=0: windows missing E for 0 of 1; distinct (E,W) labels 1; h=0 rows in class r: 1, passing pairs with these columns 0 of 1
+  from_counts: eta with >= 1 row at EVERY shift: 0; L = min rows = 0
