@@ -1,0 +1,37 @@
+memory: RLIMIT_AS refused (ValueError); manual guard on maxrss
+b=90 P=5 r=0 A=[] h=0 R=4 | grid 565 live_R 35 clean_s 1 pass 1 mass 1/174 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 1 clean points
+b=90 P=5 r=0 A=[] h=2 R=6 | grid 565 live_R 6 clean_s 1 pass 1 mass 1/565 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 1 clean points
+b=90 P=5 r=0 A=[3] h=0 R=4 | grid 565 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=0 A=[3] h=2 R=6 | grid 565 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=0 A=[3, 7] h=0 R=4 | grid 565 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=0 A=[3, 7] h=2 R=6 | grid 565 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=1 A=[] h=0 R=4 | grid 565 live_R 36 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=1 A=[] h=2 R=6 | grid 565 live_R 5 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=1 A=[3] h=0 R=4 | grid 565 live_R 1 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=1 A=[3] h=2 R=6 | grid 565 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=1 A=[3, 7] h=0 R=4 | grid 565 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=1 A=[3, 7] h=2 R=6 | grid 565 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=17 A=[] h=0 R=4 | grid 565 live_R 35 clean_s 1 pass 1 mass 1/160 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 1 clean points
+b=90 P=5 r=17 A=[] h=2 R=6 | grid 565 live_R 6 clean_s 1 pass 1 mass 1/565 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 1 clean points
+b=90 P=5 r=17 A=[3] h=0 R=4 | grid 565 live_R 1 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=17 A=[3] h=2 R=6 | grid 565 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=17 A=[3, 7] h=0 R=4 | grid 565 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=90 P=5 r=17 A=[3, 7] h=2 R=6 | grid 565 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=0 A=[] h=0 R=4 | grid 54345 live_R 4268 clean_s 4 pass 4 mass 3/5770 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 4 clean points
+b=110 P=5 r=0 A=[] h=2 R=6 | grid 54345 live_R 846 clean_s 4 pass 4 mass 3/18115 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 4 clean points
+b=110 P=5 r=0 A=[6] h=0 R=4 | grid 54345 live_R 54 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=0 A=[6] h=2 R=6 | grid 54345 live_R 10 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=0 A=[6, 10] h=0 R=4 | grid 54345 live_R 4 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=0 A=[6, 10] h=2 R=6 | grid 54345 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=1 A=[] h=0 R=4 | grid 54344 live_R 4261 clean_s 1 pass 1 mass 4/17391 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 1 clean points
+b=110 P=5 r=1 A=[] h=2 R=6 | grid 54344 live_R 848 clean_s 1 pass 1 mass 1/13586 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 1 clean points
+b=110 P=5 r=1 A=[6] h=0 R=4 | grid 54344 live_R 51 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=1 A=[6] h=2 R=6 | grid 54344 live_R 11 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=1 A=[6, 10] h=0 R=4 | grid 54344 live_R 1 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=1 A=[6, 10] h=2 R=6 | grid 54344 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=17 A=[] h=0 R=4 | grid 54345 live_R 4321 clean_s 5 pass 5 mass 13/17361 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 5 clean points
+b=110 P=5 r=17 A=[] h=2 R=6 | grid 54345 live_R 872 clean_s 5 pass 5 mass 13/54345 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 5 clean points
+b=110 P=5 r=17 A=[6] h=0 R=4 | grid 54345 live_R 65 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=17 A=[6] h=2 R=6 | grid 54345 live_R 14 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=17 A=[6, 10] h=0 R=4 | grid 54345 live_R 2 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points
+b=110 P=5 r=17 A=[6, 10] h=2 R=6 | grid 54345 live_R 0 clean_s 0 pass 0 mass 0 | (15) mismatches 0 | non-interval cells 0 | D shorter than 2s on 0 clean points

@@ -1,0 +1,79 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.44, C4.43 above C4.42",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 394,
+  "old": "                    \"contrib-checks/pr218/\", \"contrib-checks/pr220/\", \"contrib-checks/compile-2026-12-28b/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check: pull requests 218 and 220 (target A: a prefix sampler for marker vectors on a homogeneous grid, and a sampler for both low words with random public data, with a statement for a join that tests only part of the window). ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 216 are checked and recorded;",
+  "new": "Pull requests\n  46 to 220 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 290,
+  "old": "`EXPERIMENTS.md` C4.42).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.42).\n- **The prefix sampler of Proposition E** (contributed by Lumen, pull request 218, checked twice here and compiled:\n  `contrib-checks/pr218/`): on family G (a separated family; P = 3 allowed), a background Z computed deterministically in\n  polynomial time and, for every marker set and every subset A of it, a polynomial trial that returns a grid point x with\n  D(x) free of repeats and A ⊆ D(x) ⊆ Z ∪ A with success 2^(−o(b)): (P1) to (P3) and PRE with fixed public data, for d\n  from a non-effective d₀ on; a written argument, conditional on C4.37's transfer estimate and C4.38 §2; finite steps in\n  Lean; no suffix sampler, not Proposition E (`contrib/lumen/prefix-sampler/`; `EXPERIMENTS.md` C4.43).\n- **Both low words with random public data, and a restricted join** (contributed by Lumen, pull request 220, checked twice\n  here, one step read a third time, and compiled: `contrib-checks/pr220/`): a suffix trial for both low words whose success\n  2^(−o(b)) is averaged over random public data; with C4.43 on a translated progression, a joint trial for one fixed pair\n  that controls o(b) window positions; for the join whose window test is restricted to those positions, a reduction from\n  Orthogonal Vectors; at full window width the scheme costs exp(−Θ(b)); written, conditional, finite steps in Lean; not\n  Proposition E, nothing about the pinned join or conjecture 4 in either direction (`contrib/lumen/low-sampler/`;\n  `EXPERIMENTS.md` C4.44).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 312,
+  "old": "**A. The constructive half of Proposition E** (conjecture 4, item 1; under check: pull requests 218 and 220, contributed samplers for the prefix and the suffix side): for the\nmarker structure of C4.42, or any other, a homogeneous family with its moduli, the marker data and the encoders computable in\ntime polynomial in d, and samplers with success 2^(−o(d)). The existence half is on paper (C4.42, conditional on recorded\nentries as stated there); the notes' own sampler reaches 2^(−O(b)) per vector only. The matrix of C4.42 lives on one\ntranslated progression, outside the separated families for which Proposition E and Theorem I are written (they ask Mx | x\nand the family conditions), so the target includes either a separated family or Theorem I re-proved for one fixed translate,\nwhich is not written. With Theorem I, Proposition E and\nconjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a CONDITIONAL refutation,\nnothing more.\n",
+  "new": "**A. The constructive half of Proposition E: the full window** (conjecture 4, item 1). On paper (contributed, read twice,\nconditional): the prefix sampler with fixed public data on a separated family (C4.43). Missing for Proposition E: the\nsuffix sampler with FIXED public data and a guarantee for every vector, its alphabet inside the about 0.24·b letters that\nC4.43's background leaves, and the FULL window. What exists on the suffix side (C4.44): both low words with random public\ndata, success averaged; the window at o(b) positions only, through a shared random shift on a translated progression (not\na separated family); at full width that scheme costs exp(−Θ(b)). So the open step is the full window: a suffix\nconstruction that uses the shared shift while sampling, or control of the window on a separated family. With Theorem I,\nProposition E and conjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a\nCONDITIONAL refutation, nothing more.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 357,
+  "old": "which needs a sampler as well (Proposition E of C4.5), and the constructive half\n   of Proposition E is target A above.",
+  "new": "which needs a sampler as well (Proposition E of C4.5): its prefix half is on paper with fixed public data on a\n   separated family (C4.43), its suffix half only with random public data and the window at o(b) positions (C4.44), and\n   the full window is target A above. For the join whose window test is restricted to o(b) positions a reduction from\n   Orthogonal Vectors is on paper (C4.44 (iii), contributed, conditional); it says nothing about the pinned join in either\n   direction.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 753,
+  "old": "Proposition E plus the pinned statement contradict the\n    Orthogonal Vectors conjecture (Theorem I);",
+  "new": "Proposition E plus the pinned statement contradict the\n    Orthogonal Vectors conjecture (Theorem I); of its samplers, PRE is on paper with fixed public data on family G (C4.43,\n    contributed, conditional) and the suffix side only with random public data and o(b) window positions (C4.44; there a\n    reduction from Orthogonal Vectors for the join with a restricted window test says nothing about the pinned join in\n    either direction);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "What a conditional refutation through Orthogonal Vectors still needs is the constructive half of Proposition E (computable data and samplers with success 2^(−o(d)); claimed in part, issue 217), and (Q) by itself contradicts nothing (C4.22).",
+  "new": "Of the samplers of Proposition E, the prefix half is on paper with fixed public data on a separated family (C4.43, contributed, read twice, conditional) and the suffix half only with random public data and o(b) window positions (C4.44, same level); the full window is open, and (Q) by itself contradicts nothing (C4.22).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 152,
+  "old": "and a sampler (the constructive half of Proposition E, open).",
+  "new": "and a sampler (Proposition E: its prefix half on paper, C4.43; its suffix half with the full window open, C4.44).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 116,
+  "old": "they only move the loss between the sides.\n",
+  "new": "they only move the loss between the sides.\n  One scheme for the suffix side, an independent shared shift with a public bin check, costs exp(−Θ(b)) at full window\n  width (C4.44, its §8; a statement about that scheme only).\n",
+  "times": 1
+ }
+]

@@ -1,0 +1,71 @@
+start 2026-12-28T11:53:05Z module Check218 (warningAsError)
+free: total 15 avail 14
+f38b6e772602b6cc3c1e71519761ab0efe153d1552965cef7a3a6b9f57aac240  mine/Check218.lean
+structure Lumen.Proposal.Chain.{u_3, u_4} (α : Type u_3) (β : Type u_4) : Type (max u_3 u_4)
+number of parameters: 2
+fields:
+  Lumen.Proposal.Chain.grid : Finset α
+  Lumen.Proposal.Chain.live : ℕ → Finset α
+  Lumen.Proposal.Chain.code : ℕ → α → β
+  Lumen.Proposal.Chain.nested : ∀ (i : ℕ), self.live (i + 1) ⊆ self.live i
+  Lumen.Proposal.Chain.refineCode : ∀ (i : ℕ) (x y : α),
+      self.code (i + 1) x = self.code (i + 1) y → self.code i x = self.code i y
+constructor:
+  Lumen.Proposal.Chain.mk.{u_3, u_4} {α : Type u_3} {β : Type u_4} (grid : Finset α) (live : ℕ → Finset α)
+    (code : ℕ → α → β) (nested : ∀ (i : ℕ), live (i + 1) ⊆ live i)
+    (refineCode : ∀ (i : ℕ) (x y : α), code (i + 1) x = code (i + 1) y → code i x = code i y) : Chain α β
+def Lumen.Proposal.Chain.parent.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [DecidableEq β] → Chain α β → ℕ → α → Finset α :=
+fun {α} {β} [DecidableEq β] C i x => {y ∈ C.live i | C.code i y = C.code i x}
+def Lumen.Proposal.Chain.nextPool.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [DecidableEq β] → Chain α β → ℕ → α → Finset α :=
+fun {α} {β} [DecidableEq β] C i x => {y ∈ C.live (i + 1) | C.code i y = C.code i x}
+def Lumen.Proposal.Chain.law.{u_1, u_2} : {α : Type u_1} → {β : Type u_2} → [DecidableEq β] → Chain α β → ℕ → α → ℝ :=
+fun {α} {β} [DecidableEq β] C x x_1 => Nat.brecOn (motive := fun x => α → ℝ) x (Chain.law._f C) x_1
+def Lumen.Proposal.Chain.ratio.{u_1, u_2} : {α : Type u_1} → {β : Type u_2} → [DecidableEq β] → Chain α β → ℕ → α → ℝ :=
+fun {α} {β} [DecidableEq β] C i x => ↑(C.parent i x).card / ↑(C.nextPool i x).card
+def Lumen.Full.leftWord : ℕ → ℕ → ℕ → List ℕ :=
+fun b x s => List.take s (b.digits ((x * b ^ s) ^ 2)).reverse ++ List.take s (b.digits ((x * b ^ s) ^ 3)).reverse
+def Lumen.Selected.common : ℕ → ℕ → ℕ → List ℕ :=
+fun b x s =>
+  Niceness.commonTop b ((x * b ^ s) ^ 2) ((x * b ^ s + b ^ s - 1) ^ 2) s ++
+    Niceness.commonTop b ((x * b ^ s) ^ 3) ((x * b ^ s + b ^ s - 1) ^ 3) s
+def Lumen.Selected.key : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b s x => (Lumen.Selected.common b x s).toFinset
+def Niceness.commonTop : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b u v k =>
+  if Niceness.len b u = Niceness.len b v then
+    List.take k
+      (List.map Prod.fst (List.takeWhile (fun q => decide (q.1 = q.2)) ((b.digits u).reverse.zip (b.digits v).reverse)))
+  else []
+@Chain.same : ∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] (C : Chain α β) {i : ℕ} {x y : α},
+  C.code i x = C.code i y → C.law i x = C.law i y
+@Chain.exact_mass : ∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] (C : Chain α β) (i : ℕ) (x : α),
+  C.law i x = 1 / ↑C.grid.card * ∏ j ∈ Finset.range i, C.ratio j x
+@Chain.lower : ∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] (C : Chain α β) (i : ℕ) (G : Finset α) (D : ℝ),
+  G ⊆ C.live i →
+    (∀ x ∈ C.live i, x ∈ G → D ≤ ∏ j ∈ Finset.range i, C.ratio j x) →
+      ↑G.card * (1 / ↑C.grid.card * D) ≤ ∑ x ∈ G, C.law i x
+@raw : ∀ {ι : Type u_1} [inst : Fintype ι] {γ : Type u_2} {δ : Type u_3} (S : Finset γ) (T : Finset δ) (w : γ → ℝ)
+  (v : δ → ℝ) (c : ι → ℝ) (F : ι → γ → ℝ) (G : ι → δ → ℝ) (k : ℕ),
+  (∀ (i : ι), 0 ≤ c i) →
+    (∀ (p : Fin k → ι), ∑ x ∈ S, w x * ∏ j, F (p j) x ≤ ∑ y ∈ T, v y * ∏ j, G (p j) y) →
+      ∑ x ∈ S, w x * (∑ i, c i * F i x) ^ k ≤ ∑ y ∈ T, v y * (∑ i, c i * G i y) ^ k
+@common_markers : ∀ {b s x : ℕ} {A Z : Finset ℕ},
+  (Lumen.Full.leftWord b x s).Nodup →
+    (Lumen.Full.leftWord b x s).toFinset ⊆ Z ∪ A →
+      A ⊆ Lumen.Selected.key b s x →
+        (Lumen.Selected.common b x s).Nodup ∧ Lumen.Selected.key b s x ⊆ Z ∪ A ∧ A ⊆ Lumen.Selected.key b s x
+Lumen.Selected.common_left : ∀ (b x s : ℕ), (Lumen.Selected.common b x s).Sublist (Lumen.Full.leftWord b x s)
+'Lumen.Proposal.Chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Proposal.Chain.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Proposal.Chain.nextPool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Proposal.Chain.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Proposal.Chain.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Proposal.Chain.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Proposal.Chain.exact_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Proposal.Chain.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Proposal.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Proposal.common_markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.5 s, peak RSS 1.80 GiB (1883708 KiB), exit 0
+rc 0 end 2026-12-28T11:53:07Z

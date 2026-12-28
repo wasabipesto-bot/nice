@@ -1,0 +1,148 @@
+start 2026-12-28T11:53:10Z module Check220 (warningAsError)
+free: total 15 avail 14
+54e1745c5f33b397fd4b90a913d0999d41fdadc48a63b6f768198d9096405897  mine/Check220.lean
+def Lumen.Witness.keep : Finset ℕ → List ℕ → Finset ℕ :=
+fun I w => Finset.image (fun j => w[j]?.getD 0) ({j ∈ I | j < w.length})
+def Lumen.Witness.passes : Finset ℕ → ℕ → ℕ → ℕ → Prop :=
+fun I b x y =>
+  x * b ^ (Niceness.rootLen b / 2) + y ∈ Niceness.A b ∧
+    (Niceness.forcedDigits b x y).Nodup ∧ ∀ d ∈ Niceness.forcedDigits b x y, d ∉ keep I (Niceness.joinWindow b x y)
+def Lumen.Witness.label : Finset ℕ → Finset ℕ → Finset ℕ → Finset ℕ → Prop :=
+fun Z D U M => U ⊆ M ∧ D ⊆ Z ∪ U ∧ U ⊆ D
+def Lumen.Witness.ceilingInBins : ℕ → ℕ → Finset ℕ → Prop :=
+fun Q L E => ∀ (c : ℕ), {d ∈ E | d % Q = c}.card ≤ L
+def Lumen.Witness.allowed : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → ℕ → Finset ℕ :=
+fun p Q b s A C I E i =>
+  {h ∈ Finset.range (p ^ i) | ∀ j ∈ Finset.range i, j ∈ I → Niceness.dig b (A + Q ^ s * C * h) j ∈ E}
+def Lumen.Witness.pathBound : Finset ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun I p L n => ∏ j ∈ Finset.range n, if j ∈ I then L else p
+def Lumen.Cube.win : ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b Q s η h => Lumen.Cube.word b Q s (Lumen.Cube.start b Q s η) (3 * η ^ 2) h
+def Lumen.Cube.word : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b Q s A C h => Niceness.lowDigits b (A + Q ^ s * C * h) s
+def Lumen.Cube.start : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b Q s η => (Q ^ s * η) ^ 3 / b ^ (2 * s)
+def Lumen.Full.low : ℕ → ℕ → ℕ → List ℕ :=
+fun b y s => Niceness.lowDigits b (y ^ 2) s ++ Niceness.lowDigits b (y ^ 3) s
+def Lumen.Selected.key : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b s x => (Lumen.Selected.common b x s).toFinset
+def Lumen.Selected.common : ℕ → ℕ → ℕ → List ℕ :=
+fun b x s =>
+  Niceness.commonTop b ((x * b ^ s) ^ 2) ((x * b ^ s + b ^ s - 1) ^ 2) s ++
+    Niceness.commonTop b ((x * b ^ s) ^ 3) ((x * b ^ s + b ^ s - 1) ^ 3) s
+def Niceness.JoinPasses : ℕ → ℕ → ℕ → Prop :=
+fun b x y =>
+  x * b ^ (Niceness.rootLen b / 2) + y ∈ Niceness.A b ∧
+    (Niceness.forcedDigits b x y).Nodup ∧ ∀ d ∈ Niceness.forcedDigits b x y, d ∉ Niceness.joinWindow b x y
+def Niceness.forcedDigits : ℕ → ℕ → ℕ → List ℕ :=
+fun b x y =>
+  have s := Niceness.rootLen b / 2;
+  have B := b ^ s;
+  have n := x * B + y;
+  Niceness.lowDigits b (n ^ 2) s ++ Niceness.lowDigits b (n ^ 3) s ++
+      Niceness.commonTop b ((x * B) ^ 2) ((x * B + B - 1) ^ 2) s ++
+    Niceness.commonTop b ((x * B) ^ 3) ((x * B + B - 1) ^ 3) s
+def Niceness.joinWindow : ℕ → ℕ → ℕ → List ℕ :=
+fun b x y =>
+  have s := Niceness.rootLen b / 2;
+  have n := x * b ^ s + y;
+  List.map (fun i => Niceness.dig b (n ^ 3) (Niceness.rootLen b + i)) (List.range s)
+@[reducible] def Niceness.A : ℕ → Finset ℕ :=
+fun b => Niceness.sieveRoots b 2 3
+def Niceness.rootLen : ℕ → ℕ :=
+fun b => (b + 3) / 5
+def Niceness.lowDigits : ℕ → ℕ → ℕ → List ℕ :=
+fun b x k => List.map (Niceness.dig b x) (List.range k)
+def Niceness.dig : ℕ → ℕ → ℕ → ℕ :=
+fun b x i => x / b ^ i % b
+all_entries : ∀ (w : List ℕ), keep (Finset.range w.length) w = w.toFinset
+full : ∀ (b x y : ℕ), passes (Finset.range (Niceness.rootLen b / 2)) b x y ↔ Niceness.JoinPasses b x y
+@pair : ∀ {p Q b s h x η : ℕ} {I Z T M U V : Finset ℕ},
+  b = p * Q →
+    b = 10 * s →
+      0 < s →
+        (∃ t, x = p ^ s * h + p ^ (2 * s) * t) →
+          b ^ s ≤ 2 * x →
+            x < b ^ s →
+              Q ^ s * η < b ^ s →
+                x + Q ^ s * η ≡ 0 [MOD b - 1] →
+                  Disjoint Z T →
+                    Disjoint Z M →
+                      Disjoint T M →
+                        (Lumen.Selected.common b x s).Nodup →
+                          (Lumen.Full.low b (Q ^ s * η) s).Nodup →
+                            label Z (Lumen.Selected.key b s x) U M →
+                              label T (Lumen.Full.low b (Q ^ s * η) s).toFinset V M →
+                                keep I (Lumen.Cube.win b Q s η h) ⊆ T \ (Lumen.Full.low b (Q ^ s * η) s).toFinset →
+                                  (passes I b x (Q ^ s * η) ↔ Disjoint U V)
+@cancellation : ∀ {α : Type u_1} {β : Type u_2} (S : Finset α) (G : Finset β) (good : β → Finset α) (F : β → ℝ)
+  (q mass : α → β → ℝ) (M K N : ℝ),
+  0 < M →
+    0 ≤ K →
+      0 ≤ N →
+        (∀ y ∈ G, 0 ≤ F y) →
+          (∀ a ∈ S, ∀ y ∈ G, 0 ≤ mass a y) →
+            (∀ y ∈ G, good y ⊆ S) →
+              (∀ y ∈ G, ↑S.card * M ≤ ↑(good y).card) →
+                (∀ y ∈ G, ∀ a ∈ good y, mass a y * N * q a y = 1) →
+                  (∀ y ∈ G, ∀ a ∈ good y, F y * q a y ≤ K * M) →
+                    ↑S.card * ∑ y ∈ G, F y ≤ K * N * ∑ a ∈ S, ∑ y ∈ G, mass a y
+@at_most : ∀ {p Q b s i L : ℕ} {E : Finset ℕ},
+  b = p * Q →
+    0 < b →
+      i < s →
+        p.Coprime Q →
+          ∀ (A C h : ℕ),
+            p.Coprime C →
+              ceilingInBins Q L E →
+                {t ∈ Finset.range p | Niceness.dig b (A + Q ^ s * C * (h + p ^ i * t)) i ∈ E}.card ≤ L
+@split_shifts : ∀ {p Q b s i : ℕ},
+  0 < p →
+    b = p * Q →
+      i < s →
+        ∀ (A C : ℕ) (I E : Finset ℕ),
+          (allowed p Q b s A C I E (i + 1)).card =
+            ∑ h ∈ allowed p Q b s A C I E i,
+              {t ∈ Finset.range p | i ∈ I → Niceness.dig b (A + Q ^ s * C * (h + p ^ i * t)) i ∈ E}.card
+@both : ∀ {p Q b s lo hi : ℕ} {E : Finset ℕ},
+  0 < p →
+    b = p * Q →
+      0 < b →
+        p.Coprime Q →
+          ∀ (A C : ℕ),
+            p.Coprime C →
+              ∀ (I : Finset ℕ),
+                ceilingInBins Q (p - lo) (Finset.range b \ E) →
+                  lo ≤ p →
+                    ceilingInBins Q hi E →
+                      ∀ i ≤ s,
+                        pathBound I p lo i ≤ (allowed p Q b s A C I E i).card ∧
+                          (allowed p Q b s A C I E i).card ≤ pathBound I p hi i
+@shifts : ∀ {p Q b s η lo hi : ℕ} {E : Finset ℕ},
+  0 < p →
+    b = p * Q →
+      0 < b →
+        p.Coprime Q →
+          p.Coprime (3 * η ^ 2) →
+            ∀ (I : Finset ℕ),
+              ceilingInBins Q (p - lo) (Finset.range b \ E) →
+                lo ≤ p →
+                  ceilingInBins Q hi E →
+                    have K := {h ∈ Finset.range (p ^ s) | keep I (Lumen.Cube.win b Q s η h) ⊆ E}.card;
+                    pathBound I p lo s ≤ K ∧ K ≤ pathBound I p hi s
+'Lumen.Witness.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.ceilingInBins' depends on axioms: [propext, Quot.sound]
+'Lumen.Witness.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.pathBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.all_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.split_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Witness.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.5 s, peak RSS 1.80 GiB (1884580 KiB), exit 0
+rc 0 end 2026-12-28T11:53:12Z

@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-28 11:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-28 12:16 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,10 +27,10 @@ Updated 2026-12-28 11:46 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: a Lean proof of the projection estimate of C4.36's section 3.2 (issue 221) and a derivation of the box estimate of its section 3.1 (issue 222), both part of target B. Under check: pull requests 218 and 220 (target A: a prefix sampler for marker vectors on a homogeneous grid, and a sampler for both low words with random public data, with a statement for a join that tests only part of the window). In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: a Lean proof of the projection estimate of C4.36's section 3.2 (issue 221) and a derivation of the box estimate of its section 3.1 (issue 222), both part of target B. Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
-  46 to 216 are checked and recorded; every
+  46 to 220 are checked and recorded; every
   claim up to issue 219 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
@@ -288,6 +288,19 @@ Updated 2026-12-28 11:46 UTC. To work on an item of section 2 or 3, first open a
   the existence half of Proposition E, on paper, conditional on recorded entries as stated there (C4.36 on the wider range, C4.37 to C4.39, the estimates of C4.40's
   argument, the window formula of C4.41); finite steps in Lean
   (`realize`, `pair`); not Proposition E, nothing about conjecture 4 (`contrib/lumen/markers/`; `EXPERIMENTS.md` C4.42).
+- **The prefix sampler of Proposition E** (contributed by Lumen, pull request 218, checked twice here and compiled:
+  `contrib-checks/pr218/`): on family G (a separated family; P = 3 allowed), a background Z computed deterministically in
+  polynomial time and, for every marker set and every subset A of it, a polynomial trial that returns a grid point x with
+  D(x) free of repeats and A ⊆ D(x) ⊆ Z ∪ A with success 2^(−o(b)): (P1) to (P3) and PRE with fixed public data, for d
+  from a non-effective d₀ on; a written argument, conditional on C4.37's transfer estimate and C4.38 §2; finite steps in
+  Lean; no suffix sampler, not Proposition E (`contrib/lumen/prefix-sampler/`; `EXPERIMENTS.md` C4.43).
+- **Both low words with random public data, and a restricted join** (contributed by Lumen, pull request 220, checked twice
+  here, one step read a third time, and compiled: `contrib-checks/pr220/`): a suffix trial for both low words whose success
+  2^(−o(b)) is averaged over random public data; with C4.43 on a translated progression, a joint trial for one fixed pair
+  that controls o(b) window positions; for the join whose window test is restricted to those positions, a reduction from
+  Orthogonal Vectors; at full window width the scheme costs exp(−Θ(b)); written, conditional, finite steps in Lean; not
+  Proposition E, nothing about the pinned join or conjecture 4 in either direction (`contrib/lumen/low-sampler/`;
+  `EXPERIMENTS.md` C4.44).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -296,15 +309,15 @@ Updated 2026-12-28 11:46 UTC. To work on an item of section 2 or 3, first open a
 The targets that would change the record most, each with the item below that carries the definitions and the state. A claim
 names the item (for example `claim: P16`).
 
-**A. The constructive half of Proposition E** (conjecture 4, item 1; under check: pull requests 218 and 220, contributed samplers for the prefix and the suffix side): for the
-marker structure of C4.42, or any other, a homogeneous family with its moduli, the marker data and the encoders computable in
-time polynomial in d, and samplers with success 2^(−o(d)). The existence half is on paper (C4.42, conditional on recorded
-entries as stated there); the notes' own sampler reaches 2^(−O(b)) per vector only. The matrix of C4.42 lives on one
-translated progression, outside the separated families for which Proposition E and Theorem I are written (they ask Mx | x
-and the family conditions), so the target includes either a separated family or Theorem I re-proved for one fixed translate,
-which is not written. With Theorem I, Proposition E and
-conjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a CONDITIONAL refutation,
-nothing more.
+**A. The constructive half of Proposition E: the full window** (conjecture 4, item 1). On paper (contributed, read twice,
+conditional): the prefix sampler with fixed public data on a separated family (C4.43). Missing for Proposition E: the
+suffix sampler with FIXED public data and a guarantee for every vector, its alphabet inside the about 0.24·b letters that
+C4.43's background leaves, and the FULL window. What exists on the suffix side (C4.44): both low words with random public
+data, success averaged; the window at o(b) positions only, through a shared random shift on a translated progression (not
+a separated family); at full width that scheme costs exp(−Θ(b)). So the open step is the full window: a suffix
+construction that uses the shared shift while sampling, or control of the window on a separated family. With Theorem I,
+Proposition E and conjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a
+CONDITIONAL refutation, nothing more.
 
 **B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1; claimed in part: issues 221 and 222, the projection and box estimates of C4.36's section 3): a formalisation of the analytic inputs (C4.36's
 sections 2 to 7 and the transfer estimate of C4.37), effective thresholds, or a reading by a person. What exists in Lean is
@@ -341,8 +354,11 @@ independent rebuild**.
    by a translate; on that translated progression a full disjointness matrix on d = ⌊b/10⁷⌋ marker digits exists on paper,
    conditional (C4.42, the existence half of Proposition E). On the refuting side nothing is known without a hardness
    assumption: the pinned bound pays for the output, so (Q) contradicts nothing by itself (C4.22); it is only necessary for a
-   pointwise reduction from Orthogonal Vectors, which needs a sampler as well (Proposition E of C4.5), and the constructive half
-   of Proposition E is target A above. Results about methods in a model do not count.
+   pointwise reduction from Orthogonal Vectors, which needs a sampler as well (Proposition E of C4.5): its prefix half is on paper with fixed public data on a
+   separated family (C4.43), its suffix half only with random public data and the window at o(b) positions (C4.44), and
+   the full window is target A above. For the join whose window test is restricted to o(b) positions a reduction from
+   Orthogonal Vectors is on paper (C4.44 (iii), contributed, conditional); it says nothing about the pinned join in either
+   direction. Results about methods in a model do not count.
 2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length for |Y| ≥ 2 with a
    moderate constant (P16 and P17 answered): 1000 for every s ≥ 2 (C4.23, C4.25, C4.29, C4.30); at s = 1, 1000 for b ≤ 209
    (C4.23) and 10000 at every base (C4.33, contributed, written and checked twice, which closed the open range of C4.31; C4.26
@@ -735,7 +751,10 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     (the model predicts large rectangles only from about b ≈ 3,000 [J]; the rectangles of C4.41 and the matrix of C4.42 are on
     one translated progression, x ≡ p^s·h mod p^(2s) with one shift h, which is not a separated family: there the window
     depends on the shift; on family G at scale b^Ω(s), (Q_S) is the lower bound for V, item 9). Proposition E plus the pinned statement contradict the
-    Orthogonal Vectors conjecture (Theorem I); Proposition E is ruled out on separated families under two modelling assumptions
+    Orthogonal Vectors conjecture (Theorem I); of its samplers, PRE is on paper with fixed public data on family G (C4.43,
+    contributed, conditional) and the suffix side only with random public data and o(b) window positions (C4.44; there a
+    reduction from Orthogonal Vectors for the join with a restricted window test says nothing about the pinned join in
+    either direction); Proposition E is ruled out on separated families under two modelling assumptions
     [J], which only explicit digits forced by the divisibility, window control outside separated families, a refutation of
     assumption (A), or rectangles containing a carry ((T′_carry), equivalently (M)) would evade (the last no longer: (M) holds at every pinned
     parameter, see below); every rectangle with the

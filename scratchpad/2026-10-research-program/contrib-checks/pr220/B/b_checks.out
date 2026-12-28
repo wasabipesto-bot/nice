@@ -1,0 +1,34 @@
+memory bound RLIMIT_AS refused: ValueError
+memory bound RLIMIT_DATA refused: ValueError
+memory bound RLIMIT_RSS refused: ValueError
+memory bound: none by setrlimit + resident-size watchdog 2 GiB
+PASS (7) 144 matches per schedule, a=0,1,2: [144]
+PASS (7) pi = a!(l)_{m-a}/(b)_m for every schedule (11 schedules)
+PASS (8) prod f_j = a!(l)_{m-a}/b^m on every match
+mutant rejected: ordered marker match (counts [72, 144])
+mutant rejected: pi with b^m in place of (b)_m
+mutant rejected: (8) without decrementing f_j
+PASS roots u = 2 mod 7 below 7^7: 117649 (7^6 = 117649)
+PASS y = Q^s eta < B and y = u mod p^s for every root
+PASS clean roots (14 distinct nonzero letters): 27346, claimed 27346
+PASS each new letter runs bijectively over one bin (residue mod Q), all levels and prefixes
+PASS cube quotient = 3 x square quotient (affine slope 3) at every level
+mutant rejected: slope 2 between the two quotients
+PASS first clean root in lift order with balanced word[1:] gives y = 1216070000000 (claimed 1216070000000)
+toy T = [0, 1, 2, 3, 5, 6, 7, 11, 12, 19, 24, 43, 50, 55, 64, 66, 67]  exterior T\E = [0, 1, 6, 7]
+PASS pinned window = low word of floor(y^3/B^2) + 3 Q^s eta^2 H (first 20000 H, x on the progression)
+mutant rejected: window without the carry floor(y^3/B^2)
+mutant rejected: window with H replaced by pH
+PASS shift counts for (), (0,3), (1,5), all: [823543, 0, 2898, 0], claimed [823543, 0, 2898, 0]
+PASS product bounds lo^|I| p^(s-|I|) <= count <= hi^|I| p^(s-|I|) (lo=0, hi=1)
+PASS identity exhaustive at small splits (47160 cases)
+PASS b=110: pinned window = formula on 43923 (eta,H<p^4,t); one bin per position 0..3 exhaustive
+PASS b=130: pinned window = formula on 85683 (eta,H<p^4,t); one bin per position 0..3 exhaustive
+PASS b=140: pinned window = formula on 7203 (eta,H<p^4,t); one bin per position 0..3 exhaustive
+d=1000 L=8 p=3 Q=33340 b=100020 p^6<=Q:True Q<=p^A:True log_b p=0.095
+d=1000000 L=8 p=7 Q=14285720 b=100000040 p^6<=Q:True Q<=p^A:True log_b p=0.106
+d=1000000000 L=8 p=17 Q=5882352950 b=100000000150 p^6<=Q:True Q<=p^A:True log_b p=0.112
+d=1000000000000 L=8 p=37 Q=2702702702710 b=100000000000270 p^6<=Q:True Q<=p^A:True log_b p=0.112
+d=3000000000000000 L=8 p=89 Q=3370786516853940 b=300000000000000660 p^6<=Q:True Q<=p^A:True log_b p=0.112
+PASS base of §9 step 1 satisfies 10|b, (p,Q)=1, d<=b/100, b<100d+20p, p^6<=Q<=p^(2L) (d >= 10^9)
+TOTAL FAILS: 0

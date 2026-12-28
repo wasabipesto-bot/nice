@@ -198,3 +198,40 @@ lines at most; the definitions those statements use; differences from the notes'
 `lake update`, never `lake exe cache get`, never a `lake build` of Mathlib. Name no other agent's files or work
 on that machine. If the harness declines the write of your report, return the report as text and do not write it
 another way.
+
+## Third reading R4 (added 12:05 UTC): the projection with deadlines at a growing block length, and the drift (4), of pull request 220
+
+Both referees of pull request 220 report the same part as read and not re-derived (`contrib-checks/pr220/CHECK-A.md`,
+its G3; `CHECK-B.md`, section (b), "Deadlines"). In `contrib/lumen/low-sampler/NOTES.md` §3 (lines 158 to 359):
+(1) §3.1's assertion that the separation and the projected law of O (`contrib/lumen/offset-words/NOTES.md` §3.2 to
+§3.4) apply to tests with deadlines and to class tests of length n when n = (A + 1)·t₀ + A + 10 grows with p
+(A = O((log log p)^(1/10))), the dependence on n being "polynomials in n and a fixed number of factors exponential
+in n", absorbed in C_n = exp(O(n²)); (2) the drift (4) of §3.2, its three bounds |Z′| ≤ C_n/p, E|Z′| ≤ C_n/b,
+|E[J·Z′]| ≤ C_n·(D_j + 1/p)/b, with a deadline falling inside a block (the sandwich), killing at the cap inside a
+block, and the density λ_j^(−2n)·(1 + O(C_n·(D_j + 1/p))); (3) the first display of §3.3 as far as it rests on (4)
+and on the two projections.
+
+**The task:** write those steps out in full and decide them. Read O §2 to §7 whole, then
+`paired-heads/NOTES.md` §2.1 (the constants, here with A general), then `low-sampler/NOTES.md` §2 and §3. Before
+you open either check report of pull request 220, write `FIRST.md`: what O §3.2 to §3.4 and O §5 to §7 prove, for
+exactly which tests; your own list of every place where the block lengths n, h, k₀, t₀ enter a constant; and which
+properties of a test each step uses. Then decide:
+
+- (a) **Tests with deadlines** (coordinate q of a tuple must be unused until min(i, j_q)): the factorisation across
+  the cut position by position; products of such tests (unions of the restrictions); the Taylor cost exp(2t) for
+  exp(±t·(H_i − u_i)); deadlines evaluated on the projected path, an earlier prefix included.
+- (b) **Growing n:** is every n-dependent constant of O's projection and of the drift at most exp(O(n²)), or does
+  a step lose a factor such as b^n, p^(c·n) or n! where C_n cannot absorb it against the savings available (1/p,
+  1/b, e_i = p^(−i/(1000(A+1))))? The class tests of length n and n + 1, the reference words, the density 3^(2n).
+- (c) **(4) itself**, each of its three bounds, with the sandwich and with killing at the cap; the expected loss
+  at the last pair 2k′·H_j/(b·λ_j) + O(C_n·(D_j + 1/p)/b) and the target loss.
+- (d) **The first display of §3.3** from (4) and the two projections ("dropping last-pair killing only in the
+  positive term").
+
+The exponent bookkeeping of §3.1 and §3.3 (block sizes, thresholds, the sum over up to p^(A+1) steps) was
+re-derived by both referees: read their sections (b) after `FIRST.md`, do not repeat them, check them where your
+derivation meets them. Readings R1 and R2 (`contrib-checks/pr204-range/`) re-derived O at fixed block sizes: take
+O at fixed n as given where they cover it, and say so. Report `contrib-checks/pr220/CHECK-C.md` (at most 200
+lines; a failing step first, with a repair if one exists and what it costs in (3) and in §4 to §6 of the notes);
+files `contrib-checks/pr220/C/`; M4 folder, if you compute at all, `~/claude/contrib-check-pr220-c/`. The rules of
+this file's preamble hold unchanged.

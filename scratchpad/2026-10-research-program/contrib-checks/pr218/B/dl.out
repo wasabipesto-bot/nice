@@ -1,0 +1,10 @@
+memory: RLIMIT_AS refused (ValueError); scripts here use little memory
+b=401: 20 slopes with (8): max indices per letter, first cube slot 2, second cube slot 13 (sqrt b = 20.0)
+   mutant a=10/7 (fails (8)): first 2, second 58
+   share of u violating the slope condition: 0.6198 (b^-1/2 = 0.0499)
+b=1009: 20 slopes with (8): max indices per letter, first cube slot 2, second cube slot 10 (sqrt b = 31.8)
+   mutant a=10/7 (fails (8)): first 2, second 145
+   share of u violating the slope condition: 0.3836 (b^-1/2 = 0.0315)
+b=4001: 20 slopes with (8): max indices per letter, first cube slot 2, second cube slot 27 (sqrt b = 63.3)
+   mutant a=10/7 (fails (8)): first 2, second 572
+   share of u violating the slope condition: 0.1929 (b^-1/2 = 0.0158)

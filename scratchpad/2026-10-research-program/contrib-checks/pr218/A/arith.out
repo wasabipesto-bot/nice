@@ -1,0 +1,33 @@
+memory bound refused: RLIMIT_AS current limit exceeds maximum limit
+memory bound refused: RLIMIT_DATA current limit exceeds maximum limit
+memory bound refused: RLIMIT_RSS current limit exceeds maximum limit
+1. c, gamma, T = 6/25 1/10000 1000000
+   100g < min(c, 1-4c): 1/100 < 1/25 True
+   1-c+6g = 3803/5000 = 0.7606
+   shell exponents: ['-393/10000', '-19183/30000', '-197/7500'] each < -20g: True
+   1 >= 4c+9g (Lambda^-1/3 <= w): 9609/10000 True
+   Nw exponent 1-2c+3g > 0: 5203/10000
+   m >= 100 g i - 1 and 2m/3 - 2 >= g i on i in [T, T+1000) (both sides linear, slopes .24 > .01): True
+   g*T >= 1 (so (1-c)i+1+5gi <= (1-c+6g)i for i >= T): True
+2. tests: exponent of b = 23 ; expected 200th-moment sum exponent 23 + 200/16 - 50 = -29/2
+3. theta^2 sqrt b exponent 3/8 > k exponent 1/8 ; h exponent 3/4 > k exponent
+   b theta/delta exponent 31/32 ; b sqrt(delta) exponent 63/64
+4. ln b needed for 16 e^30 b^(-g/4) <= 1/2: ln b >= 1338629 (ineffective, as stated)
+   b=100 a=1: ln(b^a/a!) = 4.605 <= b: True
+   b=1000 a=10: ln(b^a/a!) = 53.973 <= b: True
+   b=3000 a=30: ln(b^a/a!) = 165.533 <= b: True
+5. explicit bases, d' in [1, 200000]: failures = 0
+6. family conditions (P^(2s), Q^s), e = 0, 10|b<=3000: 2294 splits, failures 0
+7. least explicit P=3 base with N, h, R, slot conditions: (810210, 81021, 85854.40286968788, 27006, 67930, 13504)
+   b=810210: s=81021 lnN-margin=85854.4 h=27006 (s/3=27007.0) R=67930 (2s/3+2=54016.0) s-R=13091 2s*log_b3=13084.95 even slots=13504 d=8102
+   b=100020: s=10002 lnN-margin=5579.8 h=5626 (s/3=3334.0) R=8088 (2s/3+2=6670.0) s-R=1914 2s*log_b3=1908.83 even slots=1668 d=1000
+   b=1000020: s=100002 lnN-margin=111009.7 h=31624 (s/3=33334.0) R=84092 (2s/3+2=66670.0) s-R=15910 2s*log_b3=15904.34 even slots=16668 d=10000
+   b=10000020: s=1000002 lnN-margin=1661435.2 h=177830 (s/3=333334.0) R=863676 (2s/3+2=666670.0) s-R=136326 2s*log_b3=136320.61 even slots=166668 d=100000
+8. slope exclusion b=1000: measure 0.30151, times sqrt(b) = 9.53
+8. slope exclusion b=10000: measure 0.09848, times sqrt(b) = 9.85
+9. retention: j+1-s <= -1 for s >= 6: True
+   (u+1/B)^2-u^2 < 2/B for u < 199/200, B >= 10^6: True
+10. b=10000: theta=0.5000, (z-2s)/b >= 0.0500 (> 1/2: False)
+10. b=1000000: theta=0.3333, (z-2s)/b >= 0.2167 (> 1/2: False)
+10. b=100000000: theta=0.2500, (z-2s)/b >= 0.3000 (> 1/2: False)
+done

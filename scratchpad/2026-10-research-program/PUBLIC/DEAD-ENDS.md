@@ -114,6 +114,8 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   (assumption (A) of `W3/C4-QE.md` and |D(x₀)| ≥ 2s − O(1)) about 4s entries must be good and at most 2s + O(1) can be designed,
   so one of the two samplers has density 2^(−Θ(b)), against the 2^(−o(b)) that Theorem I needs. More primes, prime powers and the
   zero-window option do not help: the sum is fixed by Proposition T and e ≤ 1, so they only move the loss between the sides.
+  One scheme for the suffix side, an independent shared shift with a public bin check, costs exp(−Θ(b)) at full window
+  width (C4.44, its §8; a statement about that scheme only).
   The bound holds for every rectangle with the translated cube congruence and both sides at least 2, also outside every
   separated family (C4.6, C4.7; constant below 18.72); for rectangles containing a carry it is proved at e = 0 at every
   base (C4.8, C4.10) and at e = 1 only inside one residue class or one fibre of x ↦ x³ mod b with at most three classes (C4.9 to

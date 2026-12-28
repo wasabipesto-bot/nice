@@ -1,0 +1,42 @@
+== §3.1 parameters, next-letter and top-string bounds (Q = p^A is the worst case) ==
+A=7 k0=8 t0=73 n=601 h=602 v>=A+(A+1)t+2 at (n,t0),(t0,k0): True
+A=8 k0=9 t0=91 n=837 h=838 v>=A+(A+1)t+2 at (n,t0),(t0,k0): True
+A=9 k0=10 t0=111 n=1129 h=1130 v>=A+(A+1)t+2 at (n,t0),(t0,k0): True
+A=10 k0=11 t0=133 n=1483 h=1484 v>=A+(A+1)t+2 at (n,t0),(t0,k0): True
+A=16 k0=17 t0=307 n=5245 h=5246 v>=A+(A+1)t+2 at (n,t0),(t0,k0): True
+A=20 k0=21 t0=463 n=9753 h=9754 v>=A+(A+1)t+2 at (n,t0),(t0,k0): True
+A=40 k0=41 t0=1723 n=70693 h=70694 v>=A+(A+1)t+2 at (n,t0),(t0,k0): True
+A=7: next-letter <= 4/p and top-string <= 3/b^t hold exactly at p=7,11,13, Q=p^A
+A=8: next-letter <= 4/p and top-string <= 3/b^t hold exactly at p=7,11,13, Q=p^A
+A=10: next-letter <= 4/p and top-string <= 3/b^t hold exactly at p=7,11,13, Q=p^A
+A=16: next-letter <= 4/p and top-string <= 3/b^t hold exactly at p=7,11,13, Q=p^A
+== §3.1 box sum: exponent of p, per unit i, worst margin below -1/20 ==
+A=7: min over i in [100(A+1), 4e4] of (-i/20 - exponent)/i = 0.17844 (>0 needed)
+A=8: min over i in [100(A+1), 4e4] of (-i/20 - exponent)/i = 0.17861 (>0 needed)
+A=16: min over i in [100(A+1), 4e4] of (-i/20 - exponent)/i = 0.17927 (>0 needed)
+A=40: min over i in [100(A+1), 4e4] of (-i/20 - exponent)/i = 0.17970 (>0 needed)
+== §3.1 line bound: least depth i where p^((h-m0)/2) <= p^(-i/(400(A+1)))/sqrt(2) for all p>=3 ==
+A=7: h=602, threshold i ~ 965600; d0=ceil(p^(2/5)) exceeds it once p >= 966400^(5/2) ~ 10^15
+A=8: h=838, threshold i ~ 1511100; d0=ceil(p^(2/5)) exceeds it once p >= 1512000^(5/2) ~ 10^18
+A=16: h=5246, threshold i ~ 17841500; d0=ceil(p^(2/5)) exceeds it once p >= 17843200^(5/2) ~ 10^20
+A=40: h=70694, threshold i ~ 579703100; d0=ceil(p^(2/5)) exceeds it once p >= 579707200^(5/2) ~ 10^22
+== §3.1 sign/bin cost: need p^(3/(2000(A+1))) >= 2^10, i.e. log2 p >= 20000(A+1)/3 ==
+A=7: log2 p >= 160000/3 = 53333
+A=8: log2 p >= 60000 = 60000
+A=16: log2 p >= 340000/3 = 113333
+A=40: log2 p >= 820000/3 = 273333
+== §5 sizes over b = 10s in [70, 200000], d in {0, floor(b/100)} ==
+violations: 0
+== §9 base for dimension d ==
+d=1e5: L=8 p=7 Q~1e6 b~1e7 log_p Q=7.995 log_b p=0.1112 checks=True
+d=1e6: L=8 p=7 Q~1e7 b~1e8 log_p Q=8.466 log_b p=0.1056 checks=True
+d=1e9: L=8 p=17 Q~1e9 b~1e11 log_p Q=7.940 log_b p=0.1119 checks=True
+d=1e15: L=8 p=79 Q~1e15 b~1e17 log_p Q=7.959 log_b p=0.1116 checks=True
+d=1e30: L=8 p=5639 Q~1e28 b~1e32 log_p Q=7.531 log_b p=0.1172 checks=True
+d=1e60: L=8 p=31622777 Q~1e54 b~1e62 log_p Q=7.267 log_b p=0.1210 checks=True
+== §8 window identity: digits L..L+s-1 of (xB+y)^3 = low s digits of floor(y^3/B^2) + 3 Q^s eta^2 H ==
+p=7 Q=10 b=70 s=7: 1274 random (eta, H, t) agree; each step's p letters distinct in one bin mod Q
+p=11 Q=10 b=110 s=11: 233 random (eta, H, t) agree; each step's p letters distinct in one bin mod Q
+p=13 Q=20 b=260 s=26: 1378 random (eta, H, t) agree; each step's p letters distinct in one bin mod Q
+p | eta => low two digits of y^2 are 0 (repeat in E(y)): checked p=7,11, eta < p^3
+ALL ASSERTIONS PASSED

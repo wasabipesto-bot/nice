@@ -527,7 +527,99 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
-## C4.42 Conjecture 4, the existence half of Proposition E on the pinned join: a full disjointness matrix on d = ⌊b/10^7⌋ marker digits, on a translated prefix progression (contributed by Lumen; pull request 216, issue 215; a written argument read twice here, no error, no counterexample, its estimate (5) completed by a third reading; conditional on recorded entries; finite steps in Lean, compiled here unmodified; not Proposition E; nothing about conjecture 4) (2026-12-28; `contrib/lumen/markers/`; checks `contrib-checks/pr216/CHECK-A.md`, `CHECK-B.md`, reading R3 `CHECK-C.md`; Lean compile `contrib-checks/compile-2026-12-28/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28.md`)
+## C4.44 Conjecture 4: both low words sampled with RANDOM public data; a joint trial for one fixed pair that controls o(b) window positions; and, for the join whose window test is restricted to o(b) positions, a reduction from Orthogonal Vectors (contributed by Lumen; pull request 220, issue 219; written arguments read twice here, one step a third time; conditional; finite steps in Lean, compiled here unmodified; not Proposition E; nothing about the pinned join or conjecture 4 in either direction) (2026-12-28; `contrib/lumen/low-sampler/`; checks `contrib-checks/pr220/CHECK-A.md`, `CHECK-B.md`, reading R4 `CHECK-C.md`; Lean compile `contrib-checks/compile-2026-12-28b/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28b.md`)
+
+- **Limits first.** Written, contributed, read twice here: no error, no counterexample, no hypothesis that nothing
+  satisfies. (i) is conditional on §3 of the notes, an extension of the proof of C4.36 to a growing exponent A and block
+  length n with tests that carry deadlines: both referees re-derived its exponents and thresholds; its structure (the
+  projection with deadlines, the drift (4)) is at the level of the third reading R4 (no failing step; every n-dependent
+  constant exp(O(n)); one more condition log p ≥ 4621·(A + 1)). (ii) is conditional on (i), on C4.43, and on §7's changes
+  to C4.43's argument (a random background, θ = p^(−1/20), δ = p^(−1/40), the translate), re-derived by referee A through
+  C4.43's §3 and §5 to §8 (referee B: whether any other step of C4.43 needs its own θ and δ was not checked by it); it uses
+  TRANSFER at an offset outside (1/(b−1))ℤ, its stated form. (iii) is conditional on (ii). Asymptotic; every threshold not
+  effective. **Not claimed:** Proposition E or its suffix sampler; one fixed public seed good for all vectors; anything
+  about the pinned join or conjecture 4, in either direction; an evaluated threshold.
+- **The statements** (referee A's three sentences, with which referee B's agree): at b = pQ, p > 5 prime, p ∤ Q,
+  10 | b, s = b/10, p⁶ ≤ Q ≤ p^A, A ≥ 7 an integer, A = O((log log p)^(1/10)), log_b p → 0; public data drawn at random:
+  a uniform permutation giving d ≤ ⌊b/100⌋ ordered markers, Z of ⌊3b/4⌋ letters, T the rest, and a uniform residue.
+  (i) For every fixed V a polynomial-time trial returns FAIL or y = Q^s·η < B in the residue with both full low words
+  E(y) free of repeats and V ⊆ E(y) ⊆ T ∪ V; success, AVERAGED over the public and private draws together, at least
+  2^(−o(b)), uniformly in V. (ii) Conditional on C4.43: with one more public uniform shift H < p^s and prefixes
+  x = p^s·H + p^(2s)·t in the opposite residue, for every set I of o(b) window positions fixed in advance and every fixed
+  pair (U, V), both trials succeed together with probability at least 2^(−o(b)), with D(x) free of repeats,
+  U ⊆ D(x) ⊆ Z ∪ U, and the window digits at the positions of I in T minus E(y); verified outputs pass the join with its
+  window test restricted to I if and only if U ∩ V = ∅. (iii) If the pinned running-time bound held for that modified
+  join (output and output charge for that predicate), for some polynomial-time rule I(b) with |I(b)| = o(b), the
+  randomised Orthogonal Vectors conjecture would be false.
+- **§9, the reduction** (referee B rebuilt it step by step against Theorem I): an average over public data suffices,
+  since every retained pair is verified on every draw (the error is one-sided) and one witness is fixed before the draws.
+  One gap filled (§8's upper bound needs p ∤ η, which holds for every suffix that survives: p | η gives b | y, so the two
+  lowest digits of y² are 0 and E(y) repeats).
+- **Scope.** (i) needs log_b p → 0. In §9, L = 8 for every d with log₂ log₂ d < 9^10; there log_b p is about 1/8 and the
+  loss written o(b) is about b/(5L). **The limit of the scheme** (the notes' own §8): at full window width this scheme,
+  with an independent shared shift and its public bin check, costs exp(−Θ(b)) per pair (between .03^s and .4^s); a
+  statement about this scheme only.
+- **Against Proposition E and Theorem I.** Nothing of (S1) to (S3) with fixed public data is established (the data are
+  random and the guarantee averaged; the window is controlled at o(b) positions only); the progression
+  x = p^s·H + p^(2s)·t is not a separated family (the third family condition fails at the prime p); Theorem I is not
+  applied: §9 is a separate reduction for a separate predicate. Neither direction transfers between the modified join and
+  the pinned one (the pinned predicate implies the modified one; the outputs differ).
+- **Lean.** `Witness.lean` and `ShiftCount.lean` compile unmodified; 14 public declarations within propext,
+  Classical.choice, Quot.sound (`ceilingInBins` uses two of them). `full`: at full width the modified predicate is the
+  pinned `JoinPasses`, unconditionally; `pair`: the equivalence, given sixteen hypotheses that the trials supply in
+  writing; `shifts`: the number of shifts lies between two products; `cancellation`: an abstract double-sum inequality.
+  Written only: §3 to §7, the bin counts .03p and .4p, the probabilities, everything about time and Orthogonal Vectors.
+- **Programs** (referee B, own code; every mutant rejected, six in all): 144 matches per schedule on seven symbols; at
+  b = 70: 117649 roots, 27346 clean, y = 1216070000000, shift counts 823543 / 0 / 2898 / 0 over all 823543 shifts; the
+  window identity exhaustively at small splits (47160 cases) and against the pinned window at b = 110, 130, 140; referee
+  A: 2,885 random cases at three splits. Small bases show nothing of §3 to §7.
+- **Slips in the text** (R4): a stated margin in §3.1 that gives a constant 3 in front; a ratio written multiplicatively
+  where the bound used is additive; C_n over-stated (exp(O(n)) suffices); none changes a conclusion.
+- **Rule notes of the checks.** Referee A: none (one short capped run on ivory). Referee B: the memory bound refused on the
+  second machine; the first short run without one, the second with a watchdog. R4: none. The compile: as in C4.43.
+
+## C4.43 Conjecture 4, the prefix half of the sampler of Proposition E, with fixed public data, on a separated family (contributed by Lumen; pull request 218, issue 217; a written argument read twice here; conditional on recorded entries; finite steps in Lean, compiled here unmodified; not Proposition E; nothing about conjecture 4) (2026-12-28; `contrib/lumen/prefix-sampler/`; checks `contrib-checks/pr218/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-28b/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28b.md`)
+
+- **Limits first.** Written, contributed, read twice here (referee A line by line with every constant in exact
+  arithmetic; referee B from the definitions with its own programs): no error, no counterexample, no unsatisfiable
+  hypothesis. **Conditional on** the transfer estimate (5) of C4.37 (its `TRANSFER.md` §3; one of its two referees
+  did not check the implied constants) and on C4.38 §2 with the band change of its §3; neither C4.37's §2.1 nor C4.38's §5
+  is used. Thresholds not effective (the referees count ln b above about 6.6·10^5 for summability, ln b ≥ 1.34·10^6 for
+  all conditions). **Not claimed:** a suffix sampler; Proposition E; the conclusion of Theorem I; anything on Orthogonal
+  Vectors or conjecture 4; an effective threshold or a base at which it holds; a practical construction of Z; anything for
+  log_b P bounded below; the translated bases of C4.42; a bound better than exp(−Θ(b/log b)) at fixed P.
+- **The statement** (referee B's sentence, with referee A's): for every sufficiently large b with 10 | b, s = b/10,
+  b = PQ, gcd(P, Q) = 1, P ≥ 3, log P = o(log b) (P = 3 allowed; explicit bases b = 90·⌈100d′/90⌉ + 30), on the
+  homogeneous grid of multiples of P^(2s) in any residue class mod b − 1 with x/B in [1/2, 199/200): a set Z with
+  |Z/b − 3/4| ≤ ⌈b^(1/16)⌉^(−1) is computed deterministically in time polynomial in b (exponent in the hundreds); for
+  every choice of ⌊b/100⌋ marker letters outside Z, every residue and every subset A of the markers, a randomised trial of
+  polynomial worst-case cost returns FAIL or a grid point x whose pinned common lists D(x) are free of repeats with
+  A ⊆ D(x) ⊆ Z ∪ A; success at least 2^(−o(b)) uniformly (exp(−Θ(b/log b)) at fixed P). Hence (P1) to (P3) and the
+  sampler PRE of Proposition E (`W3/C4-QS.md` §3), with the public data fixed, in a separated family (family G, e = 0,
+  M_x = P^(2s), M_y = Q^s: both referees checked the three family conditions), at b = Θ(d), for d from a non-effective
+  d₀ on.
+- **The point attacked first holds.** TRANSFER (5) has no alphabet and no prime structure of b in it and allows any real N
+  and any offset; P = 3 is inside C4.38's range; N ≥ b^((1−c+6γ)s) holds once log_b P ≤ .1196. Gaps filled in the
+  reports: the restriction in (5) on every background slot from level 1 to i; the convergence of the error sum with
+  markers; (4) needs C_T/p_T bounded below; (6) an upper bound only; Lean's `parent` against the text's cell.
+- **Against Proposition E.** Proposition E as written asks its bound at every d ≥ 2; this holds from d₀ on (harmless for
+  Theorem I, which uses large d). Not given: the suffix sampler SUF with (S1) to (S3), Z_S, the residue pair; a suffix
+  sampler for these data has to place the 2s = b/5 letters of E(y) and the window into the about 0.24·b letters outside
+  Z and the markers.
+- **Lean.** `Proposal.lean` compiles unmodified (Lean 4.36.0, Mathlib `fc4f59e5`); ten public declarations on the three
+  standard axioms: `Chain.exact_mass` (the identity (15) as algebra), `Chain.lower`, `raw` (the moment comparison),
+  `common_markers` (its third conclusion repeats a hypothesis: marker survival is written). Written only: that the trial's
+  law is `law`, the cells, every estimate (3) to (14), the construction of Z, the success bound.
+- **Programs** (referee B, own code): the three base-60 control lines exact; (15) exact in fractions at all 59 residues of
+  base 60 (177 runs) and in 36 runs at b = 90, 110; bound (9) at b = 401, 1009, 4001; seven mutants fail; two do not
+  trigger at b = 60 (D replaced by H, and D computed at xB + B instead of xB + B − 1). Small bases show nothing of (4)
+  to (13) or of the success bound.
+- **Rule notes of the checks.** Referee A: the memory bound refused on the second machine (a sub-second script, run
+  twice). Referee B: one early look at a detached run; the memory bound refused (a manual guard used); two foreground runs
+  after one busy count. The compile: four dependency compiles in one call; the write of its report declined by the harness
+  and recorded by the coordinator.
+
+## C4.42 Conjecture 4, the existence half of Proposition E on the pinned join: a full disjointness matrix on d = ⌊b/10^7⌋ marker digits, on a translated prefix progression [2026-12-28: the prefix side of a sampler exists on paper on the homogeneous grid (C4.43), not on this entry's translate; the suffix side only with random public data and o(b) window positions (C4.44)] (contributed by Lumen; pull request 216, issue 215; a written argument read twice here, no error, no counterexample, its estimate (5) completed by a third reading; conditional on recorded entries; finite steps in Lean, compiled here unmodified; not Proposition E; nothing about conjecture 4) (2026-12-28; `contrib/lumen/markers/`; checks `contrib-checks/pr216/CHECK-A.md`, `CHECK-B.md`, reading R3 `CHECK-C.md`; Lean compile `contrib-checks/compile-2026-12-28/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28.md`)
 
 - **Limits first.** A written argument, contributed, read twice (referee A line by line, every explicit inequality
   recomputed; referee B from the foundations with its own programs), with its estimate (5) completed by a third reading (R3);
@@ -579,7 +671,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   smaller; one printed line corrected. The compile: one failed copy on a wrong path; its write of the report declined by the
   harness and recorded by the coordinator from the returned text.
 
-## C4.41 Conjecture 4, statements (b) and (Q) on paper: on a translated prefix progression, single-mask rectangles every pair of which passes the pinned join, with sides at least b^(κs) for every κ < 1/8 at infinitely many bases (contributed by Lumen; pull request 214, issue 213; a written argument read twice here, one input re-derived a third time; the finite part in Lean, compiled here unmodified; nothing in the chain formalised beyond finite steps, no threshold effective, no base in range computable, no person has read it; NOTHING about conjecture 4) (2026-12-28; `contrib/lumen/cube-lifts/`; checks `contrib-checks/pr214/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-28/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28.md`)
+## C4.41 Conjecture 4, statements (b) and (Q) on paper: on a translated prefix progression, single-mask rectangles every pair of which passes the pinned join, with sides at least b^(κs) for every κ < 1/8 at infinitely many bases [2026-12-28: its window identity under the shift (`window`, `step`) is used by C4.44's §8] (contributed by Lumen; pull request 214, issue 213; a written argument read twice here, one input re-derived a third time; the finite part in Lean, compiled here unmodified; nothing in the chain formalised beyond finite steps, no threshold effective, no base in range computable, no person has read it; NOTHING about conjecture 4) (2026-12-28; `contrib/lumen/cube-lifts/`; checks `contrib-checks/pr214/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-28/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28.md`)
 
 - **Limits first.** A written argument, contributed; both referees: no error, no counterexample, no failing step; the finite
   part sound and in Lean; the asymptotic result a sound deduction from two inputs. **Input 1** = C4.36 on the range
@@ -652,7 +744,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   before their due times; a third batch (p = 2, empty) without its own busy count; a path in a copied traceback replaced by the
   script name. The compile: as in C4.42.
 
-## C4.39 Conjecture 4, the selection step of C4.38 in Lean: from per-column counts to a rectangle every pair of which passes the pinned join [2026-12-28: `Selected.key` is the key of C4.41's Lean conclusion; `band`, `forced_exact`, `common_left` are used by C4.42] (contributed by Lumen; pull request 210, issue 209; compiled here unmodified; read twice here, no error, no gap, no unsatisfiable hypothesis; NOT audited in the sense of the Z12 audits; C4.38 is not thereby compiled; nothing about conjecture 4) (2026-12-27; `contrib/lumen/selected-masks/`; checks `contrib-checks/pr210/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27h.md`; Lean compile `contrib-checks/compile-2026-12-27h/REPORT.md`)
+## C4.39 Conjecture 4, the selection step of C4.38 in Lean: from per-column counts to a rectangle every pair of which passes the pinned join [2026-12-28: `Selected.key` is the key of C4.41's Lean conclusion; `band`, `forced_exact`, `common_left` are used by C4.42] [2026-12-28: `common_left` is used by C4.43; `band` and `forced_exact` by C4.44's §9] (contributed by Lumen; pull request 210, issue 209; compiled here unmodified; read twice here, no error, no gap, no unsatisfiable hypothesis; NOT audited in the sense of the Z12 audits; C4.38 is not thereby compiled; nothing about conjecture 4) (2026-12-27; `contrib/lumen/selected-masks/`; checks `contrib-checks/pr210/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27h.md`; Lean compile `contrib-checks/compile-2026-12-27h/REPORT.md`)
 
 - **Limits first.** One step of C4.38 in Lean, nothing more. Compiled here unmodified and read twice, but not audited in the
   sense of the audits of Z12 (no fresh build of the dependencies, no second kernel); the objects are the pinned definitions as
@@ -699,7 +791,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   started while ivory's load was 3.18 (no compute on ivory); the harness declined its write of the report, which the
   coordinator recorded from the returned text (marked in the file).
 
-## C4.38 Conjecture 4, family G: the leading lists are counted for every alphabet of 7s digits, and the family is reduced to an internal suffix count V [2026-12-27: its gap (3) and the selection behind display (2) are a compiled step, C4.39; C4.38 itself is not compiled] [2026-12-28: its §5, resting on §2.1 of pull request 206's notes at A = 9, now at the level of reading R2; its count (1) is used on translated grids by C4.41 (the offset form of `TRANSFER.md`, re-derived as stated for an arbitrary offset by both referees of pull request 206, applied at such an offset for the first time there)] (contributed by Lumen; pull request 208, issue 207; a written argument read twice here, no error, no counterexample, no failing step; conditional on C4.37; local steps in Lean, compiled here unmodified; thresholds and constants not effective; no lower bound on V; no all-pass rectangle; nothing about conjecture 4) (2026-12-27; `contrib/lumen/full-heads/`; checks `contrib-checks/pr208/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27g.md`; Lean compile `contrib-checks/compile-2026-12-27g/REPORT.md`)
+## C4.38 Conjecture 4, family G: the leading lists are counted for every alphabet of 7s digits, and the family is reduced to an internal suffix count V [2026-12-27: its gap (3) and the selection behind display (2) are a compiled step, C4.39; C4.38 itself is not compiled] [2026-12-28: its §5, resting on §2.1 of pull request 206's notes at A = 9, now at the level of reading R2; its count (1) is used on translated grids by C4.41 (the offset form of `TRANSFER.md`, re-derived as stated for an arbitrary offset by both referees of pull request 206, applied at such an offset for the first time there)] [2026-12-28: the transfer estimate (5) of C4.37 and the start of this entry's §2 are used at P as small as 3 and on a translate by C4.43 and C4.44 (their hypotheses re-checked there by four referees; the estimates themselves not re-derived again)] (contributed by Lumen; pull request 208, issue 207; a written argument read twice here, no error, no counterexample, no failing step; conditional on C4.37; local steps in Lean, compiled here unmodified; thresholds and constants not effective; no lower bound on V; no all-pass rectangle; nothing about conjecture 4) (2026-12-27; `contrib/lumen/full-heads/`; checks `contrib-checks/pr208/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27g.md`; Lean compile `contrib-checks/compile-2026-12-27g/REPORT.md`)
 
 - **Limits first.** A written argument, contributed; read line by line with exact arithmetic by referee A, rebuilt from the
   foundations with its own programs by referee B: both "proved, with the gaps filled". **Conditional on C4.37** (the estimate
@@ -744,7 +836,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   idle classes, one shell edit that dropped four names (repaired), a first run that stopped on an empty grid. The harness
   declined the compile agent's write of its report; the coordinator recorded it from the returned text (marked in the file).
 
-## C4.37 Conjecture 4, the prefix side of the three-part construction for a SHORTENED test: at bases b = p·2^α·5^γ with p a large prime, the multiples x of M_x whose first d = ⌊θs⌋ digits of each common head are clean, θ < 4/9, have the random-model proportion [2026-12-27: its estimate is used at full depth on family G by C4.38] [2026-12-28: the reservation on its notes' §2.1 is lifted at A = 9: re-derived once from the start there (reading R2, C4.36's pointer); for other A it stands] (contributed by Lumen; pull request 206, issue 205; a written argument read twice here, no failing step, no counterexample; one part checked in outline only; nothing in Lean; thresholds not effective; NOT (X); decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/paired-heads/`; checks `contrib-checks/pr206/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27f.md`)
+## C4.37 Conjecture 4, the prefix side of the three-part construction for a SHORTENED test: at bases b = p·2^α·5^γ with p a large prime, the multiples x of M_x whose first d = ⌊θs⌋ digits of each common head are clean, θ < 4/9, have the random-model proportion [2026-12-27: its estimate is used at full depth on family G by C4.38] [2026-12-28: the reservation on its notes' §2.1 is lifted at A = 9: re-derived once from the start there (reading R2, C4.36's pointer); for other A it stands] [2026-12-28: its transfer estimate (5) and the start of C4.38's §2 are used at P as small as 3 and on a translate by C4.43 and C4.44 (their hypotheses re-checked there by four referees; the estimates themselves not re-derived again)] (contributed by Lumen; pull request 206, issue 205; a written argument read twice here, no failing step, no counterexample; one part checked in outline only; nothing in Lean; thresholds not effective; NOT (X); decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/paired-heads/`; checks `contrib-checks/pr206/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27f.md`)
 
 - **What it is not.** Not (X) for the full head list D at any depth, not (Q), not an all-pass rectangle for the pinned join,
   nothing on conjecture 4; no prescribed E₀, no fixed small p, no explicit base, not θ ≥ 4/9. The digits from d to s of each
@@ -778,7 +870,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips of the referees.** A: one self-test on ivory without ionice. B: a first run stopped on its own assertion, its
   traceback overwritten and not in its folder; one compile in the same call as its first runs.
 
-## C4.36 Conjecture 4, the suffix half of the three-part construction: (Y0) for every sufficiently large prime p with b = p·R, p⁶ ≤ R ≤ p⁷ [2026-12-27: a count of prefixes for a shortened test (the first d < 4s/9 digits of each head) at bases of this family with large p, C4.37; not (X)] [2026-12-28: its written proof, §§2 to 7, re-derived once from the start on two wider ranges, each third reader listing the range-dependent places on its own first: with its own block sizes (n = 800, h = 801, m = ⌊i/100⌋) every step holds for R ≤ p^(15/2) prime to p, the first failures being in §4 at R > p^8, the cap (at most ⌊p/2⌋ letters of both words in every offset bin) its own retained support, with at least p^(s−1)/(2·9^s) classes (reading R1, `contrib-checks/pr204-range/CHECK-R1.md`); with the constants of §2.1 of pull request 206's notes at A = 9 (k₀ = 10, t₀ = 111, n = 1129) every step holds for R ≤ p^9, while with its own n = 800 it does NOT cover R up to p^9 (three places break; the three-tier argument of its §4 needs n ≥ (A+1)³ + A = 1009) (reading R2, `CHECK-R2.md`); the range places for R1 also by both referees of pull request 214; only read by both readers: the Fourier L¹ bound (R2 also the floor-exact line identity of §3.2); thresholds not effective (R1: about exp(0.4·e^1800)); used by C4.40 to C4.42] (contributed by Lumen; pull request 204, issue 203; a written proof read twice here, no failing step, no counterexample, gaps of statement and constants filled; four Lean files of local lemmas, compiled here unmodified; threshold not effective; (X) open; decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/offset-words/`; checks `contrib-checks/pr204/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27e.md`; Lean compile `contrib-checks/compile-2026-12-27e/REPORT.md`)
+## C4.36 Conjecture 4, the suffix half of the three-part construction: (Y0) for every sufficiently large prime p with b = p·R, p⁶ ≤ R ≤ p⁷ [2026-12-27: a count of prefixes for a shortened test (the first d < 4s/9 digits of each head) at bases of this family with large p, C4.37; not (X)] [2026-12-28: its written proof, §§2 to 7, re-derived once from the start on two wider ranges, each third reader listing the range-dependent places on its own first: with its own block sizes (n = 800, h = 801, m = ⌊i/100⌋) every step holds for R ≤ p^(15/2) prime to p, the first failures being in §4 at R > p^8, the cap (at most ⌊p/2⌋ letters of both words in every offset bin) its own retained support, with at least p^(s−1)/(2·9^s) classes (reading R1, `contrib-checks/pr204-range/CHECK-R1.md`); with the constants of §2.1 of pull request 206's notes at A = 9 (k₀ = 10, t₀ = 111, n = 1129) every step holds for R ≤ p^9, while with its own n = 800 it does NOT cover R up to p^9 (three places break; the three-tier argument of its §4 needs n ≥ (A+1)³ + A = 1009) (reading R2, `CHECK-R2.md`); the range places for R1 also by both referees of pull request 214; only read by both readers: the Fourier L¹ bound (R2 also the floor-exact line identity of §3.2); thresholds not effective (R1: about exp(0.4·e^1800)); used by C4.40 to C4.42] [2026-12-28: extended in writing to a growing exponent A = O((log log p)^(1/10)) and block length n = O(A³), with tests that carry deadlines, by C4.44's §3: its exponents and thresholds re-derived by both referees of pull request 220, its structure (the projection with deadlines, the drift (4)) derived once more by the third reader R4 (`contrib-checks/pr220/CHECK-C.md`: no failing step; every n-dependent constant exp(O(n)); one more condition log p ≥ 4621·(A + 1)); every piece of that §3 re-derived by at least one reader here; at a growing exponent this entry rests on the mechanisms of R1 and R2 (fixed block sizes) together with R4's account of the dependence on n] (contributed by Lumen; pull request 204, issue 203; a written proof read twice here, no failing step, no counterexample, gaps of statement and constants filled; four Lean files of local lemmas, compiled here unmodified; threshold not effective; (X) open; decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/offset-words/`; checks `contrib-checks/pr204/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27e.md`; Lean compile `contrib-checks/compile-2026-12-27e/REPORT.md`)
 
 - **Limits first.** A theorem on paper, read twice (referee A line by line with the exponents and constants recomputed;
   referee B rebuilt from Lemma D and the definitions, with an exact recursion of its own and mutants): not in Lean beyond
