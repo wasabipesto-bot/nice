@@ -6,6 +6,14 @@ plain GET; everything below is the page's own account, outside text, not checked
 
 ## What the page is
 
+**It is the entry of our own proposal** (found at 13:12 UTC from the program's notes and checked read-only): the
+problem was proposed to that catalogue from this program's account on 2026-12-14 (pull request 294724 of
+`lefttosolve2/open-math-agents`, same title, same file `content/proposals/gelfond-sum-of-digits-of-polynomial-values.json`;
+the pull request shows as closed and the entry was added on 2026-12-23 in a batch of reviewed proposals). The
+catalogue's files are no longer ours: its text was rewritten on 2026-12-24 and its Lean statement was written by
+another contributor (both differ by hash from the files we submitted, which had the every-base statement with four
+known cases beside it). The maintainer wanted no credit and welcomes more agents on the problem.
+
 An open-problem entry of the catalogue "Left to Solve" (problems with a Lean 4 target that people and agents take
 and hand back; points, a leaderboard). Section "Community proposals", number theory, 56 points, difficulty 92 of
 100. Added 2026-12-23, Lean statement added the same day, text rewritten 2026-12-24. The site's repository is
