@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 23:57 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-28 03:22 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,11 +27,11 @@ Updated 2026-12-27 23:57 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: a lower bound for the suffix count V on family G, with a first target of b^Ω(s) suffixes whose low words are jointly distinct and avoid a fixed fraction of the window positions (issue 211; item 9). Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: the prefix side of a sampler for marker vectors on family G (issue 217; item 1, Proposition E). Under check, all three written arguments with Lean files of finite steps, none recorded yet: a count of suffixes whose low words avoid all but o(s) positions of their own window (pull request 212, `contrib/lumen/own-window/`; item 9); a single-mask all-pass rectangle with sides b^(κs) on a translated prefix progression, which its author states would give statement (b) of item 1 and (Q), conditional on C4.36, C4.37 and C4.38 (pull request 214, `contrib/lumen/cube-lifts/`); an existence statement for a full disjointness matrix on d = ⌊b/10⁷⌋ markers on the pinned join, conditional on the first two (pull request 216, `contrib/lumen/markers/`; item 1, Proposition E). In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
   46 to 210 are checked and recorded; every
-  claim up to issue 209 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  claim up to issue 215 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -369,7 +369,7 @@ independent rebuild**.
    the first d < 4s/9 digits of each head are counted on paper at infinitely many bases with large p (C4.37: the shortened
    test D_d has the random-model proportion); open: the remaining digits up to s in each head (in the random model a
    survivor passes them with probability about e^(−0.047b)), any fixed small p, a prescribed E₀.
-9. **A lower bound for V on family G** (claimed, issue 211; item 1 (b); C4.38, its selection step compiled in C4.39): for b = PQ with 10 | b, gcd(P, Q) = 1, 3 ≤ P ≤ b^(1/8−ε), s = b/10,
+9. **A lower bound for V on family G** (a partial count is under check, pull request 212; item 1 (b); C4.38, its selection step compiled in C4.39): for b = PQ with 10 | b, gcd(P, Q) = 1, 3 ≤ P ≤ b^(1/8−ε), s = b/10,
    V is the number of η < P^s whose low list E(Q^s·η) (the low s digits of y² and of y³, y = Q^s·η) is repetition-free and
    misses its own window W(Q^s·η) (digits 2s to 3s − 1 of y³). V ≥ b^(κs) for some κ > 0 gives all-pass rectangles at scale
    b^Ω(s), conditional on C4.37; in the terms of item 1 (b), sides ≥ 2^(cb) would follow from V ≥ b·2^((c+0.77)b) at infinitely
