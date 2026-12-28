@@ -144,7 +144,8 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   would decide conjecture 4. A three-part separated family TZ3 reduces (Q) and statement (b) of C4.32 to (Y0), proved for
   b = 2P and b = 15 and on paper also for large primes p with b = p·R, R ≤ p⁷ (C4.36), and a prefix count (X) that no counting
   method in the record reaches in full (a shortened form, the first d < 4s/9 digits of each head, is counted on paper, C4.37) (they count over all roots, or progressions of step at most b, in prime-power bases, or at other digit
-  positions); its rectangle is empty at the bases computed. On the bound side nothing below the B^(1/2) of C4.34; arguments
+  positions); its rectangle is empty at the bases computed, while (Q) and (b) hold on paper by another route, a translated
+  prefix progression (C4.41). On the bound side nothing below the B^(1/2) of C4.34; arguments
   that use only a common set missed by every window stop at B^(1/9 − o(1)). On real lists at b ≤ 30 the largest all-pass
   rectangles have smaller side at most 7. `W3/C4-AP.md`, `W3/C4-AP-REFEREE.md`.
 - [P] **(Q_S) and large all-pass rectangles as a route to refute conjecture 4 (C4.22).** They do not bear on the pinned

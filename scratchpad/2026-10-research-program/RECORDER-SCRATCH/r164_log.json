@@ -1,0 +1,135 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.42, C4.41, C4.40 above C4.39",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 391,
+  "old": "                    # referee work in progress since 2026-12-15 04:58 (remove each pair when both reports are in and read):\n                    \"contrib-checks/pr212/\", \"contrib-checks/pr214/\", \"contrib-checks/pr216/\", \"contrib-checks/compile-2026-12-28/\",\n    \"contrib-checks/pr204-range/\",\n",
+  "new": "                    # the empty output of a run the referee stopped unfinished (C4.42)\n                    \"contrib-checks/pr216/B/t3_b60prog40.out\",\n                    # referee work in progress since 2026-12-15 04:58 (remove each pair when both reports are in and read):\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check, all three written arguments with Lean files of finite steps, none recorded yet: a count of suffixes whose low words avoid all but o(s) positions of their own window (pull request 212, `contrib/lumen/own-window/`; item 9); a single-mask all-pass rectangle with sides b^(κs) on a translated prefix progression, which its author states would give statement (b) of item 1 and (Q), conditional on C4.36, C4.37 and C4.38 (pull request 214, `contrib/lumen/cube-lifts/`); an existence statement for a full disjointness matrix on d = ⌊b/10⁷⌋ markers on the pinned join, conditional on the first two (pull request 216, `contrib/lumen/markers/`; item 1, Proposition E). ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 210 are checked and recorded;",
+  "new": "Pull requests\n  46 to 216 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 254,
+  "old": "R prime to p with p⁶ ≤ R ≤ p⁷, b = pR,",
+  "new": "R prime to p with p⁶ ≤ R ≤ p⁷ (on paper also up to R ≤ p⁹, re-derived once more from the start with\n  wider block sizes: readings R1 and R2, `contrib-checks/pr204-range/`), b = pR,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 262,
+  "old": "argument, one part (the re-run of C4.36 at larger R) checked in outline only; nothing in Lean;",
+  "new": "argument, its re-run of C4.36 at larger R re-derived once from the start at A = 9 (reading R2); nothing in Lean;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 267,
+  "old": "conditional on C4.37, with the selection step compiled (C4.39); no lower bound on V",
+  "new": "conditional on C4.37 (its section 5 at the level of reading R2), with the selection step compiled (C4.39); no lower bound\n  on V at shift zero",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 273,
+  "old": "  C4.39).\n\n## 2. Open and unclaimed",
+  "new": "  C4.39).\n- **Many suffixes whose low list misses most of its own window** (contributed by Lumen, pull request 212, checked twice here\n  and compiled: `contrib-checks/pr212/`): on bases b = pQ with p a large prime, p⁸ ≤ Q ≤ p⁹, at least p^(s−1)/(20H₀)^s\n  suffixes whose low list misses all but the top J = O(s/log p) positions of its own window; a written argument,\n  conditional on C4.36 at R ≤ p⁹ (reading R2), six local lemmas in Lean, constants not effective; no bound on V\n  (`contrib/lumen/own-window/`; `EXPERIMENTS.md` C4.40).\n- **Statements (b) and (Q) on paper** (contributed by Lumen, pull request 214, checked twice here and compiled:\n  `contrib-checks/pr214/`): for every κ < 1/8, at infinitely many bases, single-mask rectangles every pair of which passes\n  the pinned join with both sides at least b^(κs), on a translated prefix progression (one shift h moves the window); four\n  contributed written arguments (C4.36 on the wider range, C4.37's transfer estimate, C4.38, this one), each read twice here,\n  the range extension a third time; nothing formalised beyond finite steps (`from_counts`), no effective threshold, no base\n  in range computable, no person has read it; nothing about conjecture 4 (`contrib/lumen/cube-lifts/`; `EXPERIMENTS.md` C4.41).\n- **A full disjointness matrix on the pinned join** (contributed by Lumen, pull request 216, checked twice here, one step\n  read a third time, and compiled: `contrib-checks/pr216/`): on the translated progression, d = ⌊b/10⁷⌋ marker digits and\n  injective maps from the subsets of [d] into both lists such that a pair passes exactly when the two sets are disjoint:\n  the existence half of Proposition E, on paper, conditional on C4.36 to C4.41 as stated there; finite steps in Lean\n  (`realize`, `pair`); not Proposition E, nothing about conjecture 4 (`contrib/lumen/markers/`; `EXPERIMENTS.md` C4.42).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 293,
+  "old": "### High-value targets (2026-12-27; a judgement, highest first)",
+  "new": "### High-value targets (2026-12-28; a judgement, highest first)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 298,
+  "old": "First, existence of nice numbers beyond prime powers:",
+  "new": "**A. The constructive half of Proposition E** (conjecture 4, item 1; claimed in part: issue 217, the prefix side): for the\nmarker structure of C4.42, or any other, a homogeneous family with its moduli, the marker data and the encoders computable in\ntime polynomial in d, and samplers with success 2^(−o(d)). The existence half is on paper (C4.42, conditional on recorded\nentries as stated there); the notes' own sampler reaches 2^(−O(b)) per vector only. With Theorem I, Proposition E and\nconjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a CONDITIONAL refutation,\nnothing more.\n\n**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1): a formalisation of the analytic inputs (C4.36's\nsections 2 to 7 and the transfer estimate of C4.37), effective thresholds, or a reading by a person. What exists in Lean is\nfinite steps only: the selection step (C4.39), `from_counts` (C4.41), `realize` and `pair` (C4.42).\n\nNext, existence of nice numbers beyond prime powers:",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 323,
+  "old": "Open and takeable: (a) whether the dense\n   bound gives SMK_≥ on single-mask inputs below about (b·2^b)^(2−η) (padding gives it above); (b) a single-mask all-pass\n   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound that excludes one. Known: the bound of C4.34\n   (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned lengths and\n   allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real lists at small\n   bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in one three-part family a construction\n   lacks on paper only the prefix count (X) (item 8 below; `W3/C4-AP.md` §1.1): the suffix half (Y0) is proved on paper at\n   infinitely many of its bases (C4.36, contributed; threshold not effective), for (X) the first d < 4s/9 digits of each head are counted on paper\n   (C4.37, contributed; a shortened test, not (X)), and the rectangle is empty at the bases computed (C4.35); on family G (b = PQ, 10 | b,\n   3 ≤ P ≤ b^(1/8−ε)) sides at scale b^Ω(s) are equivalent to the internal suffix count V being of that scale (C4.38,\n   contributed, conditional on C4.37; its selection step compiled, C4.39), and **V is the open quantity** (item 9 below); a side question of low value: (Y0) at a small fixed P such as P = 3, proved only for b = 2P and b = 15; (c) any lemma toward the bound of\n   SMK_≥ (no method toward it is in the record). On the refuting side nothing is known without a hardness assumption: the\n   pinned bound pays for the output, so (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each, every\n   pair passing) contradicts nothing by itself; it is only necessary for a pointwise reduction from Orthogonal Vectors, which\n   would need a sampler as well (Proposition E of C4.5). ",
+  "new": "Open and takeable: (a) whether the dense\n   bound gives SMK_≥ on single-mask inputs below about (b·2^b)^(2−η) (padding gives it above); (c) any lemma toward the bound\n   of SMK_≥ (no method toward it is in the record). Statement (b) (a single-mask all-pass rectangle with sides at least\n   2^(c·b) at infinitely many b) and statement (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each,\n   every pair passing) hold on paper on a translated prefix progression, (b) for every c > 0 and (Q) for every c < 1 (C4.41:\n   four contributed written arguments, each read twice here, the range extension of C4.36 a third time; nothing formalised\n   beyond finite steps, no effective threshold, no base in range computable, no person has read it). Known besides: the bound\n   of C4.34 (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned\n   lengths and allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real\n   lists at small bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in the three-part family of C4.35\n   the construction lacks on paper only the prefix count (X) (item 8 below), its suffix half (Y0) proved on paper (C4.36) and\n   a shortened form of (X) counted (C4.37), and the rectangle is empty at the bases computed; on family G (b = PQ, 10 | b,\n   3 ≤ P ≤ b^(1/8−ε)) sides at scale b^Ω(s) at shift zero are equivalent to the internal suffix count V being of that scale\n   (C4.38; its selection step compiled, C4.39), V is counted in part (C4.40) and stays open (item 9), and C4.41 goes round it\n   by a translate; on that translated progression a full disjointness matrix on d = ⌊b/10⁷⌋ marker digits exists on paper,\n   conditional (C4.42, the existence half of Proposition E). On the refuting side nothing is known without a hardness\n   assumption: the pinned bound pays for the output, so (Q) contradicts nothing by itself (C4.22); it is only necessary for a\n   pointwise reduction from Orthogonal Vectors, which needs a sampler as well (Proposition E of C4.5), and the constructive half\n   of Proposition E is target A above. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 349,
+  "old": "(ii) on the proving side, the open statements (a) to (c) of item 1;",
+  "new": "(ii) on the proving side, the open statements (a) and (c) of item 1;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 396,
+  "old": "8. **(X)** (item 1 (b); stated exactly",
+  "new": "8. **(X)** (item 1; (b) and (Q) hold on paper by another route, C4.41, so (X) matters for the construction of C4.35\n   itself; stated exactly",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 406,
+  "old": "9. **A lower bound for V on family G** (a partial count is under check, pull request 212; item 1 (b); C4.38, its selection step compiled in C4.39):",
+  "new": "9. **A lower bound for V on family G** (unclaimed; a target of its own below A and B: (b) and (Q) no longer depend on it,\n   C4.41 goes round it by a translate; a partial count, C4.40; C4.38, its selection step compiled in C4.39):",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 412,
+  "old": "   Not known: no base of the family is computable;",
+  "new": "   Counted in part (C4.40, contributed, conditional on C4.36 at R ≤ p⁹): at p⁸ ≤ Q ≤ p⁹ many suffixes whose low list misses all\n   but the top J = O(s/log p) positions of its own window; not a bound on V. Not known: no base of the family is computable;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 723,
+  "old": "C4.32), SMK_≥ (C4.32, between conjecture 4 and the dense bound), and (Q): are there",
+  "new": "C4.32) and SMK_≥ (C4.32, between conjecture 4 and the dense bound). *On paper* (C4.41, contributed; nothing formalised\n    beyond finite steps), for every c < 1: (Q): are there",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "- **Where each side stops:** the per-query window query and SMK_≥ (C4.3, C4.32) and the statement (Q) (C4.4): are there c > 0 and infinitely many bases with valid lists of at least 2^(b^c) entries each on which every pair passes? A bound on every all-pass rectangle on valid lists is on record (C4.34, contributed): it says something only from b ≈ 445 at pinned lengths and allows sides up to about B^(1/2), so it excludes neither (Q) nor single-mask all-pass rectangles with sides 2^(c·b). In one three-part family of valid lists a construction of all-pass rectangles reduces to two exact open statements, (Y0) and (X), and the rectangle is empty at the bases computed; no bound below C4.34's was found (C4.35; ours, written, refereed once; neither outcome would decide conjecture 4); (Y0) is proved on paper at infinitely many of its bases, for large primes with a threshold that is not effective (C4.36, contributed, read twice), so the construction lacks only (X); of (X), a shortened form that tests only the first d < 4s/9 digits of each head is counted on paper (C4.37, contributed, read twice, one part in outline only). One separated family is reduced on paper to an internal suffix count V, conditional on C4.37 (C4.38, contributed, read twice; its selection step compiled, C4.39; V itself is open). Conjecture 4 stays open; none of this decides it.",
+  "new": "- **Where each side stops:** on the refuting side, statement (b) (single-mask all-pass rectangles with sides 2^(c·b)) and statement (Q) (valid lists of at least 2^(b^c) entries each on which every pair passes) hold on paper on a translated prefix progression at infinitely many bases (C4.41, contributed, read twice; four contributed written arguments, nothing formalised beyond finite steps, no effective threshold), and on it a full disjointness matrix on d = ⌊b/10⁷⌋ marker digits exists on paper, conditional (C4.42). What a conditional refutation through Orthogonal Vectors still needs is the constructive half of Proposition E (computable data and samplers with success 2^(−o(d)); claimed in part, issue 217), and (Q) by itself contradicts nothing (C4.22). On the proving side the per-query window query and SMK_≥ stand as before (C4.3, C4.32) and the bound of C4.34 on every all-pass rectangle says something only from b ≈ 445 at pinned lengths; conjecture 4 stays open and none of this decides it.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 151,
+  "old": "so it needs large rectangles on which every pair passes (statement (Q)), of which we found none.",
+  "new": "so it needs large rectangles on which every pair passes (statement (Q), which holds on paper by a contributed argument, C4.41) and a sampler (the constructive half of Proposition E, open).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 147,
+  "old": "positions); its rectangle is empty at the bases computed. On the bound side nothing below",
+  "new": "positions); its rectangle is empty at the bases computed, while (Q) and (b) hold on paper by another route, a translated\n  prefix progression (C4.41). On the bound side nothing below",
+  "times": 1
+ }
+]

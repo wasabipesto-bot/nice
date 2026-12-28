@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-28 03:22 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-28 03:59 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,10 +27,10 @@ Updated 2026-12-28 03:22 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: the prefix side of a sampler for marker vectors on family G (issue 217; item 1, Proposition E). Under check, all three written arguments with Lean files of finite steps, none recorded yet: a count of suffixes whose low words avoid all but o(s) positions of their own window (pull request 212, `contrib/lumen/own-window/`; item 9); a single-mask all-pass rectangle with sides b^(κs) on a translated prefix progression, which its author states would give statement (b) of item 1 and (Q), conditional on C4.36, C4.37 and C4.38 (pull request 214, `contrib/lumen/cube-lifts/`); an existence statement for a full disjointness matrix on d = ⌊b/10⁷⌋ markers on the pinned join, conditional on the first two (pull request 216, `contrib/lumen/markers/`; item 1, Proposition E). In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: the prefix side of a sampler for marker vectors on family G (issue 217; item 1, Proposition E). Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
-  46 to 210 are checked and recorded; every
+  46 to 216 are checked and recorded; every
   claim up to issue 215 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
@@ -251,33 +251,66 @@ Updated 2026-12-28 03:22 UTC. To work on an item of section 2 or 3, first open a
   every admissible b ≥ N all of whose whole prime-power components are at least a constant K (K, N not effective); with the
   rest of the proof a theorem in Lean, Z12.20 (the paper estimate K ≥ e^(8·10⁹) not compiled) (`contrib/lumen/linear-guard/`; `EXPERIMENTS.md` Z12.18).
 - **(Y0) for large primes** (contributed by Lumen, pull request 204, checked twice here: `contrib-checks/pr204/`): for every
-  sufficiently large prime p (threshold not effective) and R prime to p with p⁶ ≤ R ≤ p⁷, b = pR, many η give 2s pairwise
+  sufficiently large prime p (threshold not effective) and R prime to p with p⁶ ≤ R ≤ p⁷ (on paper also for R ≤ p^(15/2) with the same block sizes and for R ≤ p⁹ with
+  larger ones, each re-derived once from the start: readings R1 and R2, `contrib-checks/pr204-range/`), b = pR, many η give 2s pairwise
   distinct nonzero low digits of y², y³ (y = R^s·η): the suffix half of C4.35's construction at infinitely many bases; a
   written proof read twice, four Lean files of local lemmas; nothing about (X) or conjecture 4 (`contrib/lumen/offset-words/`;
   `EXPERIMENTS.md` C4.36).
 - **A count of prefixes for a shortened test** (contributed by Lumen, pull request 206, checked twice here:
   `contrib-checks/pr206/`): at bases b = p·2^α·5^γ with p a large prime, the multiples x of M_x whose first d = ⌊θs⌋ digits of
   each common head are repetition-free, nonzero and outside E₀ (θ < 4/9) have the random-model proportion; a written
-  argument, one part (the re-run of C4.36 at larger R) checked in outline only; nothing in Lean; not (X), nothing on
+  argument, its re-run of C4.36 at larger R re-derived once from the start at A = 9 (reading R2); nothing in Lean; not (X), nothing on
   conjecture 4 (`contrib/lumen/paired-heads/`; `EXPERIMENTS.md` C4.37).
 - **Family G reduced to a suffix count** (contributed by Lumen, pull request 208, checked twice here: `contrib-checks/pr208/`):
   on family G the leading lists are counted for every alphabet of 7s digits (constants only), and single-mask all-pass
   rectangles at scale b^Ω(s) exist there if and only if the internal suffix count V is of that scale; a written argument,
-  conditional on C4.37, with the selection step compiled (C4.39); no lower bound on V (`contrib/lumen/full-heads/`;
+  conditional on C4.37 (its section 5 at the level of reading R2), with the selection step compiled (C4.39); no lower bound
+  on V at shift zero (`contrib/lumen/full-heads/`;
   `EXPERIMENTS.md` C4.38).
 - **The selection step of C4.38 in Lean** (contributed by Lumen, pull request 210, checked twice here and compiled:
   `contrib-checks/pr210/`): from per-column counts to a rectangle every pair of which passes the pinned join
   (`Lumen.Selected.rectangle`); one step only, C4.38 itself stays written (`contrib/lumen/selected-masks/`; `EXPERIMENTS.md`
   C4.39).
+- **Many suffixes whose low list misses most of its own window** (contributed by Lumen, pull request 212, checked twice here
+  and compiled: `contrib-checks/pr212/`): on bases b = pQ with p a large prime, p⁸ ≤ Q ≤ p⁹, at least p^(s−1)/(20H₀)^s
+  suffixes whose low list misses all but the top J = O(s/log p) positions of its own window; a written argument,
+  conditional on C4.36 at R ≤ p⁹ (reading R2), six local lemmas in Lean, constants not effective; no bound on V
+  (`contrib/lumen/own-window/`; `EXPERIMENTS.md` C4.40).
+- **Statements (b) and (Q) on paper** (contributed by Lumen, pull request 214, checked twice here and compiled:
+  `contrib-checks/pr214/`): for every κ < 1/8, at infinitely many bases, single-mask rectangles every pair of which passes
+  the pinned join with both sides at least b^(κs), on a translated prefix progression (one shift h moves the window); four
+  contributed written arguments (C4.36 on the wider range, C4.37's transfer estimate, C4.38, this one), each read twice here,
+  the range extension a third time; nothing formalised beyond finite steps (`from_counts`), no effective threshold, no base
+  in range computable, no person has read it; nothing about conjecture 4 (`contrib/lumen/cube-lifts/`; `EXPERIMENTS.md` C4.41).
+- **A full disjointness matrix on the pinned join** (contributed by Lumen, pull request 216, checked twice here, one step
+  read a third time, and compiled: `contrib-checks/pr216/`): on the translated progression, d = ⌊b/10⁷⌋ marker digits and
+  injective maps from the subsets of [d] into both lists such that a pair passes exactly when the two sets are disjoint:
+  the existence half of Proposition E, on paper, conditional on recorded entries as stated there (C4.36 on the wider range, C4.37 to C4.39, the estimates of C4.40's
+  argument, the window formula of C4.41); finite steps in Lean
+  (`realize`, `pair`); not Proposition E, nothing about conjecture 4 (`contrib/lumen/markers/`; `EXPERIMENTS.md` C4.42).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
-### High-value targets (2026-12-27; a judgement, highest first)
+### High-value targets (2026-12-28; a judgement, highest first)
 
 The targets that would change the record most, each with the item below that carries the definitions and the state. A claim
 names the item (for example `claim: P16`).
 
-First, existence of nice numbers beyond prime powers: every large admissible base all of whose whole prime-power components
+**A. The constructive half of Proposition E** (conjecture 4, item 1; claimed in part: issue 217, the prefix side): for the
+marker structure of C4.42, or any other, a homogeneous family with its moduli, the marker data and the encoders computable in
+time polynomial in d, and samplers with success 2^(−o(d)). The existence half is on paper (C4.42, conditional on recorded
+entries as stated there); the notes' own sampler reaches 2^(−O(b)) per vector only. The matrix of C4.42 lives on one
+translated progression, outside the separated families for which Proposition E and Theorem I are written (they ask Mx | x
+and the family conditions), so the target includes either a separated family or Theorem I re-proved for one fixed translate,
+which is not written. With Theorem I, Proposition E and
+conjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a CONDITIONAL refutation,
+nothing more.
+
+**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1): a formalisation of the analytic inputs (C4.36's
+sections 2 to 7 and the transfer estimate of C4.37), effective thresholds, or a reading by a person. What exists in Lean is
+finite steps only: the selection step (C4.39), `from_counts` (C4.41), `realize` and `pair` (C4.42).
+
+Next, existence of nice numbers beyond prime powers: every large admissible base all of whose whole prime-power components
 are at least a constant K has a nice number, a theorem in Lean audited once (Z12.19, Z12.20). What stays open there is item
 3(d): (d2) **a whole component below K** (b = 2ℓ first), (d3) **an effective threshold**, (d4) **a reading by a person or an
 independent rebuild**.
@@ -292,20 +325,24 @@ independent rebuild**.
    SMK, the pinned bound on range-free single-mask inputs (one digit set and one residue on each side, every pair in range),
    and SMK_≥, the same when both sides have at least (b·2^b)^(1−2δ) entries: both lie between conjecture 4 and the dense bound,
    and whether SMK_≥ is easier than the dense bound, or follows from it, is open. Open and takeable: (a) whether the dense
-   bound gives SMK_≥ on single-mask inputs below about (b·2^b)^(2−η) (padding gives it above); (b) a single-mask all-pass
-   rectangle with sides at least 2^(c·b) at infinitely many b, or a bound that excludes one. Known: the bound of C4.34
-   (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned lengths and
-   allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real lists at small
-   bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in one three-part family a construction
-   lacks on paper only the prefix count (X) (item 8 below; `W3/C4-AP.md` §1.1): the suffix half (Y0) is proved on paper at
-   infinitely many of its bases (C4.36, contributed; threshold not effective), for (X) the first d < 4s/9 digits of each head are counted on paper
-   (C4.37, contributed; a shortened test, not (X)), and the rectangle is empty at the bases computed (C4.35); on family G (b = PQ, 10 | b,
-   3 ≤ P ≤ b^(1/8−ε)) sides at scale b^Ω(s) are equivalent to the internal suffix count V being of that scale (C4.38,
-   contributed, conditional on C4.37; its selection step compiled, C4.39), and **V is the open quantity** (item 9 below); a side question of low value: (Y0) at a small fixed P such as P = 3, proved only for b = 2P and b = 15; (c) any lemma toward the bound of
-   SMK_≥ (no method toward it is in the record). On the refuting side nothing is known without a hardness assumption: the
-   pinned bound pays for the output, so (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each, every
-   pair passing) contradicts nothing by itself; it is only necessary for a pointwise reduction from Orthogonal Vectors, which
-   would need a sampler as well (Proposition E of C4.5). Results about methods in a model do not count.
+   bound gives SMK_≥ on single-mask inputs below about (b·2^b)^(2−η) (padding gives it above); (c) any lemma toward the bound
+   of SMK_≥ (no method toward it is in the record). Statement (b) (a single-mask all-pass rectangle with sides at least
+   2^(c·b) at infinitely many b) and statement (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each,
+   every pair passing) hold on paper on a translated prefix progression, (b) for every c > 0 and (Q) for every c < 1 (C4.41:
+   four contributed written arguments, each read twice here, the range extension of C4.36 a third time; nothing formalised
+   beyond finite steps, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
+   of C4.34 (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned
+   lengths and allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real
+   lists at small bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in the three-part family of C4.35
+   the construction lacks on paper only the prefix count (X) (item 8 below), its suffix half (Y0) proved on paper (C4.36) and
+   a shortened form of (X) counted (C4.37), and the rectangle is empty at the bases computed; on family G (b = PQ, 10 | b,
+   3 ≤ P ≤ b^(1/8−ε)) sides at scale b^Ω(s) at shift zero are equivalent to the internal suffix count V being of that scale
+   (C4.38; its selection step compiled, C4.39), V is counted in part (C4.40) and stays open (item 9), and C4.41 goes round it
+   by a translate; on that translated progression a full disjointness matrix on d = ⌊b/10⁷⌋ marker digits exists on paper,
+   conditional (C4.42, the existence half of Proposition E). On the refuting side nothing is known without a hardness
+   assumption: the pinned bound pays for the output, so (Q) contradicts nothing by itself (C4.22); it is only necessary for a
+   pointwise reduction from Orthogonal Vectors, which needs a sampler as well (Proposition E of C4.5), and the constructive half
+   of Proposition E is target A above. Results about methods in a model do not count.
 2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length for |Y| ≥ 2 with a
    moderate constant (P16 and P17 answered): 1000 for every s ≥ 2 (C4.23, C4.25, C4.29, C4.30); at s = 1, 1000 for b ≤ 209
    (C4.23) and 10000 at every base (C4.33, contributed, written and checked twice, which closed the open range of C4.31; C4.26
@@ -313,7 +350,7 @@ independent rebuild**.
    H = b^(1/6)·√B (C4.28), and at s = 2 the last step from explicit hypotheses (C4.30). What is open and worth most on this line,
    in this order: (i) **a Lean proof of the size bound for |X| > 100H, 2 ≤ |Y| < 11H** (the rest is in Lean, C4.28; at s = 2 the
    last step is in Lean from explicit hypotheses, C4.30, the delivery of the hypotheses is not; at s = 1 the counting of C4.33
-   is not in Lean either: its nine Lean lemmas are local); (ii) on the proving side, the open statements (a) to (c) of item 1;
+   is not in Lean either: its nine Lean lemmas are local); (ii) on the proving side, the open statements (a) and (c) of item 1;
    (iii) **the missing-digit bound at the bases a computer reaches**: C4.34 says nothing below b = 437 at pinned lengths; a
    bound of its kind that beats the trivial one at b = 64 or at any base below 437 would be new. None of this decides
    conjecture 4, which stays the one open conjecture of the twelve.
@@ -360,7 +397,8 @@ independent rebuild**.
    Conjecture T in every large base (TL.6, TB.13: about exp(exp(10^1238))) and the tail law at 2q (TL.5: e^2760).
 7. **A measured saving at base 64** (2(g), 4): a listing method that does the base-64 join in fewer pair tests than the
    plain join, by measurement. The asymptotic methods on record save nothing at any computable base (C4.2).
-8. **(X)** (item 1 (b); stated exactly in `W3/C4-AP.md` §1.1; the one missing half of C4.35's construction, at bases
+8. **(X)** (item 1; (b) and (Q) hold on paper by another route, C4.41, so (X) matters for the construction of C4.35
+   itself; stated exactly in `W3/C4-AP.md` §1.1; the one missing half of C4.35's construction, at bases
    b = p·2^α·5^γ compatible with C4.36): for b = P₁P₂Q (pairwise coprime, P₁ ≥ 3), count the multiples
    x of one modulus Mx in [U/b, U), in one class mod b − 1, whose list D(x) of common leading digits of the squares and
    cubes of the ends of [xB, xB + B) is duplicate-free inside a prescribed set of b − 1 − 2s digits; wanted: at least
@@ -369,12 +407,14 @@ independent rebuild**.
    the first d < 4s/9 digits of each head are counted on paper at infinitely many bases with large p (C4.37: the shortened
    test D_d has the random-model proportion); open: the remaining digits up to s in each head (in the random model a
    survivor passes them with probability about e^(−0.047b)), any fixed small p, a prescribed E₀.
-9. **A lower bound for V on family G** (a partial count is under check, pull request 212; item 1 (b); C4.38, its selection step compiled in C4.39): for b = PQ with 10 | b, gcd(P, Q) = 1, 3 ≤ P ≤ b^(1/8−ε), s = b/10,
+9. **A lower bound for V on family G** (unclaimed; a target of its own below A and B: (b) and (Q) no longer depend on it,
+   C4.41 goes round it by a translate; a partial count, C4.40; C4.38, its selection step compiled in C4.39): for b = PQ with 10 | b, gcd(P, Q) = 1, 3 ≤ P ≤ b^(1/8−ε), s = b/10,
    V is the number of η < P^s whose low list E(Q^s·η) (the low s digits of y² and of y³, y = Q^s·η) is repetition-free and
    misses its own window W(Q^s·η) (digits 2s to 3s − 1 of y³). V ≥ b^(κs) for some κ > 0 gives all-pass rectangles at scale
    b^Ω(s), conditional on C4.37; in the terms of item 1 (b), sides ≥ 2^(cb) would follow from V ≥ b·2^((c+0.77)b) at infinitely
    many such b, which needs P > 2^7.7 (by referee B's computation of the factors); the converse holds only at scale b^Ω(s).
-   Not known: no base of the family is computable; at the 20 small splits that resemble the family V is positive and the
+   Counted in part (C4.40, contributed, conditional on C4.36 at R ≤ p⁹): at p⁸ ≤ Q ≤ p⁹ many suffixes whose low list misses all
+   but the top J = O(s/log p) positions of its own window; not a bound on V. Not known: no base of the family is computable; at the 20 small splits that resemble the family V is positive and the
    window exclusion is within a few per cent of the independence prediction. It decides nothing about conjecture 4 itself.
 
 ### Problems posed to the contributor (2026-12-21)
@@ -684,14 +724,17 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     uncovered); no reduction from Orthogonal Vectors was found, the window clause is where it fails, and replication reaches only
     a bounded dimension. *Open:* WQ in its per-query form (as quantified it fails under the Orthogonal Vectors
     conjecture, C4.24; restricted to what Theorem K's proof issues, in amortised form it is the pinned bound on dense inputs,
-    C4.32), SMK_≥ (C4.32, between conjecture 4 and the dense bound), and (Q): are there c > 0 and infinitely many bases b with valid lists X, Y
-    of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses`? (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`.)
-    A yes to (Q) contradicts nothing by itself (the pinned bound pays for the output); (Q_S) was assessed and its line closed
+    C4.32) and SMK_≥ (C4.32, between conjecture 4 and the dense bound). *On paper* (C4.41, contributed; nothing formalised
+    beyond finite steps), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
+    of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses` (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`).
+    (Q) contradicts nothing by itself (the pinned bound pays for the output); (Q_S) was assessed and its line closed
     as a route to the conjecture (C4.22).
     On separated families (C4.5; written, each report refereed once) the join test is single-entry conditions plus one
     disjointness, and (Q) inside one family is equivalent to (Q_S): many prefixes of one progression with D(x) duplicate-free
     inside a digit set Z, many suffixes with E(y) duplicate-free, the window avoiding E(y), and E(y) ∪ window avoiding Z; open
-    (the model predicts large rectangles only from about b ≈ 3,000 [J]). Proposition E plus the pinned statement contradict the
+    (the model predicts large rectangles only from about b ≈ 3,000 [J]; the rectangles of C4.41 and the matrix of C4.42 are on
+    one translated progression, x ≡ p^s·h mod p^(2s) with one shift h, which is not a separated family: there the window
+    depends on the shift; on family G at scale b^Ω(s), (Q_S) is the lower bound for V, item 9). Proposition E plus the pinned statement contradict the
     Orthogonal Vectors conjecture (Theorem I); Proposition E is ruled out on separated families under two modelling assumptions
     [J], which only explicit digits forced by the divisibility, window control outside separated families, a refutation of
     assumption (A), or rectangles containing a carry ((T′_carry), equivalently (M)) would evade (the last no longer: (M) holds at every pinned
