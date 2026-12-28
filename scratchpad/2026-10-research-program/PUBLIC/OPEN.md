@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-28 03:59 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-28 11:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,11 +27,11 @@ Updated 2026-12-28 03:59 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: the prefix side of a sampler for marker vectors on family G (issue 217; item 1, Proposition E). Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: a Lean proof of the projection estimate of C4.36's section 3.2 (issue 221) and a derivation of the box estimate of its section 3.1 (issue 222), both part of target B. Under check: pull requests 218 and 220 (target A: a prefix sampler for marker vectors on a homogeneous grid, and a sampler for both low words with random public data, with a statement for a join that tests only part of the window). In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
   46 to 216 are checked and recorded; every
-  claim up to issue 215 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  claim up to issue 219 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -296,7 +296,7 @@ Updated 2026-12-28 03:59 UTC. To work on an item of section 2 or 3, first open a
 The targets that would change the record most, each with the item below that carries the definitions and the state. A claim
 names the item (for example `claim: P16`).
 
-**A. The constructive half of Proposition E** (conjecture 4, item 1; claimed in part: issue 217, the prefix side): for the
+**A. The constructive half of Proposition E** (conjecture 4, item 1; under check: pull requests 218 and 220, contributed samplers for the prefix and the suffix side): for the
 marker structure of C4.42, or any other, a homogeneous family with its moduli, the marker data and the encoders computable in
 time polynomial in d, and samplers with success 2^(−o(d)). The existence half is on paper (C4.42, conditional on recorded
 entries as stated there); the notes' own sampler reaches 2^(−O(b)) per vector only. The matrix of C4.42 lives on one
@@ -306,7 +306,7 @@ which is not written. With Theorem I, Proposition E and
 conjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a CONDITIONAL refutation,
 nothing more.
 
-**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1): a formalisation of the analytic inputs (C4.36's
+**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1; claimed in part: issues 221 and 222, the projection and box estimates of C4.36's section 3): a formalisation of the analytic inputs (C4.36's
 sections 2 to 7 and the transfer estimate of C4.37), effective thresholds, or a reading by a person. What exists in Lean is
 finite steps only: the selection step (C4.39), `from_counts` (C4.41), `realize` and `pair` (C4.42).
 
