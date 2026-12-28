@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-28 12:16 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-28 12:35 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,11 +27,11 @@ Updated 2026-12-28 12:16 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: a Lean proof of the projection estimate of C4.36's section 3.2 (issue 221) and a derivation of the box estimate of its section 3.1 (issue 222), both part of target B. Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: nothing. Under check: pull requests 223 and 225, both on target B (Lean files for the unweighted joint law and the projection estimate of C4.36's sections 3.1 and 3.2, and for the passage through the cutoff weights of its section 3.3, with tests that carry deadlines); assignments in [`contrib-checks/ASSIGNMENTS-2026-12-28c.md`](contrib-checks/ASSIGNMENTS-2026-12-28c.md). In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
   46 to 220 are checked and recorded; every
-  claim up to issue 219 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  claim up to issue 226 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -319,7 +319,7 @@ construction that uses the shared shift while sampling, or control of the window
 Proposition E and conjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a
 CONDITIONAL refutation, nothing more.
 
-**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1; claimed in part: issues 221 and 222, the projection and box estimates of C4.36's section 3): a formalisation of the analytic inputs (C4.36's
+**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1; under check in part: pull requests 223 and 225, Lean files for sections 3.1 to 3.3 of C4.36): a formalisation of the analytic inputs (C4.36's
 sections 2 to 7 and the transfer estimate of C4.37), effective thresholds, or a reading by a person. What exists in Lean is
 finite steps only: the selection step (C4.39), `from_counts` (C4.41), `realize` and `pair` (C4.42).
 
