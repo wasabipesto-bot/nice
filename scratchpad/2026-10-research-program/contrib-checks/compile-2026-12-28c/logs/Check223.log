@@ -1,0 +1,384 @@
+start 2026-12-28T12:44:42Z module Check223 (warningAsError)
+free: total 15 avail 14
+b03617712a810c02905287c36877dde9fe89b3ae9b11708549021a3765f9d086  mine/Check223.lean
+Lumen.Energy.translate {W U : Type} [AddCommGroup W] [AddCommGroup U] [Fintype U] (d : U →+ W) (f : W → ℂ) (w : W)
+  (a : U) : Lumen.Energy.avg d f (w + d a) = Lumen.Energy.avg d f w
+'Lumen.Energy.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.commute {W U T : Type} [AddCommGroup W] [AddCommGroup U] [AddCommGroup T] [Fintype U] [Fintype T]
+  (d : U →+ W) (e : T →+ W) (f : W → ℂ) :
+  Lumen.Energy.avg d (Lumen.Energy.avg e f) = Lumen.Energy.avg e (Lumen.Energy.avg d f)
+'Lumen.Energy.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.fixed {W U : Type} [AddCommGroup W] [AddCommGroup U] [Fintype U] (d : U →+ W) (f : W → ℂ)
+  (h : ∀ (w : W) (a : U), f (w + d a) = f w) : Lumen.Energy.avg d f = f
+'Lumen.Energy.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.killed {W U : Type} [AddCommGroup W] [AddCommGroup U] [Fintype U] (d : U →+ W) (f : W → ℂ) :
+  Lumen.Energy.avg d (Lumen.Energy.residual d f) = 0
+'Lumen.Energy.killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.vanish {W U T : Type} [AddCommGroup W] [AddCommGroup U] [AddCommGroup T] [Fintype U] [Fintype T]
+  (d e : U →+ W) (r : T →+ W) (h : ∀ (a : T), ∃ i j, r a = d i + e j) (f : W → ℂ) :
+  Lumen.Energy.avg d (Lumen.Energy.avg e (Lumen.Energy.residual r f)) = 0
+'Lumen.Energy.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.square {W : Type} [Fintype W] (f : W → ℂ) : Lumen.Energy.dot f f = Finset.univ.expect fun w => ‖f w‖ ^ 2
+'Lumen.Energy.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.pos {W : Type} [Fintype W] (f : W → ℂ) : 0 ≤ Lumen.Energy.dot f f
+'Lumen.Energy.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.symmetry {W : Type} [Fintype W] (f g : W → ℂ) : Lumen.Energy.dot f g = Lumen.Energy.dot g f
+'Lumen.Energy.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.subleft {W : Type} [Fintype W] (f g h : W → ℂ) :
+  Lumen.Energy.dot (f - g) h = Lumen.Energy.dot f h - Lumen.Energy.dot g h
+'Lumen.Energy.subleft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.sumleft {W I : Type} [Fintype W] [Fintype I] (u : I → W → ℂ) (f : W → ℂ) :
+  Lumen.Energy.dot (∑ i, u i) f = ∑ i, Lumen.Energy.dot (u i) f
+'Lumen.Energy.sumleft' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.expand {W : Type} [Fintype W] (f g : W → ℂ) :
+  Lumen.Energy.dot (f - g) (f - g) = Lumen.Energy.dot f f - 2 * Lumen.Energy.dot g f + Lumen.Energy.dot g g
+'Lumen.Energy.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.swap {W U : Type} [AddCommGroup W] [AddCommGroup U] [Fintype U] [Fintype W] (d : U →+ W) (f g : W → ℂ) :
+  Lumen.Energy.dot (Lumen.Energy.avg d f) g = Lumen.Energy.dot (Lumen.Energy.avg d g) f
+'Lumen.Energy.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.diagonal {W U : Type} [AddCommGroup W] [AddCommGroup U] [Fintype U] [Fintype W] (d : U →+ W) (f : W → ℂ) :
+  Lumen.Energy.dot (Lumen.Energy.avg d f) (Lumen.Energy.avg d f) = Lumen.Energy.dot (Lumen.Energy.avg d f) f
+'Lumen.Energy.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.contraction {W T : Type} [AddCommGroup W] [AddCommGroup T] [Fintype T] [Fintype W] (r : T →+ W)
+  (f : W → ℂ) : Lumen.Energy.dot (Lumen.Energy.residual r f) (Lumen.Energy.residual r f) ≤ Lumen.Energy.dot f f
+'Lumen.Energy.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.bessel {W I : Type} [Fintype W] [Fintype I] (u : I → W → ℂ) (f : W → ℂ)
+  (h : ∀ (i : I), Lumen.Energy.dot (u i) (u i) = Lumen.Energy.dot (u i) f)
+  (ho : ∀ (i j : I), i ≠ j → Lumen.Energy.dot (u i) (u j) = 0) :
+  ∑ i, Lumen.Energy.dot (u i) (u i) ≤ Lumen.Energy.dot f f
+'Lumen.Energy.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.localized {W U T I : Type} [AddCommGroup W] [AddCommGroup U] [AddCommGroup T] [Fintype U] [Fintype T]
+  [Fintype W] [Fintype I] (d : I → U →+ W) (r : T →+ W)
+  (h : ∀ (i j : I), i ≠ j → ∀ (a : T), ∃ x y, r a = (d i) x + (d j) y) (f : W → ℂ) :
+  (∑ i, Finset.univ.expect fun w => ‖Lumen.Energy.avg (d i) (Lumen.Energy.residual r f) w‖ ^ 2) ≤
+    Finset.univ.expect fun w => ‖f w‖ ^ 2
+'Lumen.Energy.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.block {W U T I : Type} [AddCommGroup W] [AddCommGroup U] [AddCommGroup T] [Fintype U] [Fintype T]
+  [Fintype W] [Fintype I] (d : I → U →+ W) (r : T →+ W)
+  (h : ∀ (i j : I), i ≠ j → ∀ (a : T), ∃ x y, r a = (d i) x + (d j) y) (f : W → ℂ) (hf : ∀ (w : W), ‖f w‖ ≤ 1) :
+  (∑ i, Finset.univ.expect fun w => ‖Lumen.Energy.avg (d i) (Lumen.Energy.residual r f) w‖ ^ 2) ≤ 1
+'Lumen.Energy.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.embed_nat (p R m t : ℕ) : (Lumen.Energy.embed p R m) ↑t = ↑R ^ m * ↑t
+'Lumen.Energy.embed_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.gap {p m k : ℕ} (hp : Nat.Prime p) {d : ℕ} (hd : 0 < d) (hb : d < p ^ k) : ↑p * ↑d ∣ ↑p ^ k
+'Lumen.Energy.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.diff_dvd {p m k : ℕ} (hp : Nat.Prime p) (a₀ v : ℕ) (i j : Fin (p ^ k)) (hn : i ≠ j) :
+  ↑(Lumen.Energy.root p k a₀ v ↑j) - ↑(Lumen.Energy.root p k a₀ v ↑i) ∣ ↑p ^ k
+'Lumen.Energy.diff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.root_coprime {p : ℕ} (hp : Nat.Prime p) {a₀ : ℕ} (ha : a₀.Coprime p) (k v u : ℕ) :
+  (Lumen.Energy.root p k a₀ v u).Coprime p
+'Lumen.Energy.root_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.rawSpan {p m k c a b : ℕ} (hc : IsUnit ↑c) (ha : IsUnit ↑a) (hb : IsUnit ↑b) (h6 : IsUnit 6)
+  (hd : ↑b - ↑a ∣ ↑p ^ k) (t : Lumen.Energy.RingP p m × Lumen.Energy.RingP p m) :
+  ∃ x y, (Lumen.Energy.grid p m k) t = (Lumen.Energy.raw p m c a) x + (Lumen.Energy.raw p m c b) y
+'Lumen.Energy.rawSpan' depends on axioms: [propext, Quot.sound]
+Lumen.Energy.span {p R m k c a b : ℕ} (hc : IsUnit ↑c) (ha : IsUnit ↑a) (hb : IsUnit ↑b) (h6 : IsUnit 6)
+  (hd : ↑b - ↑a ∣ ↑p ^ k) (t : Lumen.Energy.RingP p m × Lumen.Energy.RingP p m) :
+  ∃ x y, (Lumen.Energy.refresh p R m k) t = (Lumen.Energy.line p R m c a) x + (Lumen.Energy.line p R m c b) y
+'Lumen.Energy.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.six {p m : ℕ} (hp : Nat.Prime p) (hp' : 3 < p) : IsUnit 6
+'Lumen.Energy.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.directions {p R m k : ℕ} (hp : Nat.Prime p) (hp' : 3 < p) {c : ℕ} (hc : c.Coprime p) {a₀ : ℕ}
+  (ha : a₀.Coprime p) (v : ℕ) (i j : Fin (p ^ k)) (hn : i ≠ j) (t : Lumen.Energy.RingP p m × Lumen.Energy.RingP p m) :
+  ∃ x y,
+    (Lumen.Energy.refresh p R m k) t =
+      (Lumen.Energy.line p R m c (Lumen.Energy.root p k a₀ v ↑i)) x +
+        (Lumen.Energy.line p R m c (Lumen.Energy.root p k a₀ v ↑j)) y
+'Lumen.Energy.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.triangle {X : Type} [Fintype X] (f : X → ℂ) :
+  ‖Finset.univ.expect fun x => f x‖ ≤ Finset.univ.expect fun x => ‖f x‖
+'Lumen.Energy.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.jensen {X : Type} [Fintype X] [Nonempty X] (f : X → ℂ) :
+  ‖Finset.univ.expect fun x => f x‖ ^ 2 ≤ Finset.univ.expect fun x => ‖f x‖ ^ 2
+'Lumen.Energy.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.transfer {X W U : Type} [Fintype X] [Fintype W] [Fintype U] [DecidableEq W] (B : X → U → W) (q : W → ℝ)
+  (hq : ∀ (w : W), |q w| ≤ 4) :
+  (Finset.univ.expect fun x => Finset.univ.expect fun z => q (B x z)) ≤
+    (Finset.univ.expect fun w => q w) + 4 * Lumen.Energy.error B
+'Lumen.Energy.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.bound {W U T : Type} [Fintype U] [Fintype T] [AddCommGroup W] [AddCommGroup U] [AddCommGroup T]
+  (d : U →+ W) (r : T →+ W) (f : W → ℂ) (hf : ∀ (w : W), ‖f w‖ ≤ 1) (w : W) :
+  |‖Lumen.Energy.avg d (Lumen.Energy.residual r f) w‖ ^ 2| ≤ 4
+'Lumen.Energy.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.one_line {X W U T : Type} [Fintype X] [Fintype W] [Fintype U] [Fintype T] [DecidableEq W] [AddCommGroup W]
+  [AddCommGroup U] [AddCommGroup T] [Nonempty X] (d : U →+ W) (r : T →+ W) (w : X → W) (B : X → U → W)
+  (hB : ∀ (x : X) (z : U), B x z = w x + d z) (f : W → ℂ) (hf : ∀ (y : W), ‖f y‖ ≤ 1) (G : X → ℂ)
+  (hG : ∀ (x : X), ‖G x‖ ≤ 1) :
+  ‖Finset.univ.expect fun x => Finset.univ.expect fun z => G x * Lumen.Energy.residual r f (B x z)‖ ^ 2 ≤
+    (Finset.univ.expect fun y => ‖Lumen.Energy.avg d (Lumen.Energy.residual r f) y‖ ^ 2) + 4 * Lumen.Energy.error B
+'Lumen.Energy.one_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.compare {X W U T I : Type} [Fintype X] [Fintype W] [Fintype U] [Fintype T] [Fintype I] [DecidableEq W]
+  [AddCommGroup W] [AddCommGroup U] [AddCommGroup T] [Nonempty X] [Nonempty I] (d : I → U →+ W) (r : T →+ W)
+  (h : ∀ (i j : I), i ≠ j → ∀ (a : T), ∃ x y, r a = (d i) x + (d j) y) (w : I → X → W) (B : I → X → U → W)
+  (hB : ∀ (i : I) (x : X) (z : U), B i x z = w i x + (d i) z) (f : W → ℂ) (hf : ∀ (y : W), ‖f y‖ ≤ 1) (G : I → X → ℂ)
+  (hG : ∀ (i : I) (x : X), ‖G i x‖ ≤ 1) :
+  ‖Finset.univ.expect fun i =>
+          Finset.univ.expect fun x => Finset.univ.expect fun z => G i x * Lumen.Energy.residual r f (B i x z)‖ ^
+      2 ≤
+    1 / ↑(Fintype.card I) + 4 * Finset.univ.expect fun i => Lumen.Energy.error (B i)
+'Lumen.Energy.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.flat {W J T : Type} [Fintype W] [Fintype J] [Fintype T] [AddCommGroup W] [AddCommGroup J] [AddCommGroup T]
+  (r : T →+ W) (δ : J → W) (h : Lumen.Energy.covers r δ) (f : W → ℂ) (w : W) :
+  (Finset.univ.expect fun a => Lumen.Energy.avg r f (w + δ a)) = Finset.univ.expect fun x => f x
+'Lumen.Energy.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.centered {W J U T : Type} [Fintype W] [Fintype J] [Fintype U] [Fintype T] [AddCommGroup W] [AddCommGroup J]
+  [AddCommGroup U] [AddCommGroup T] (r : T →+ W) (δ : J → W) (h : Lumen.Energy.covers r δ) (d : U →+ W) (f : W → ℂ)
+  (w : W) :
+  (Finset.univ.expect fun a => Lumen.Energy.avg d (Lumen.Energy.residual r f) (w + δ a)) =
+    (Finset.univ.expect fun a => Lumen.Energy.avg d f (w + δ a)) - Finset.univ.expect fun x => f x
+'Lumen.Energy.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.restriction {W J : Type} [Fintype W] [Fintype J] [AddCommGroup W] (δ : J → W) (hd : Function.Injective δ)
+  (w : W) (q : W → ℝ) (hq : ∀ (x : W), 0 ≤ q x) [Nonempty J] :
+  (Finset.univ.expect fun a => q (w + δ a)) ≤ ↑(Fintype.card W) / ↑(Fintype.card J) * Finset.univ.expect fun x => q x
+'Lumen.Energy.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.spread {W J U T I : Type} [Fintype W] [Fintype J] [Fintype U] [Fintype T] [Fintype I] [AddCommGroup W]
+  [AddCommGroup J] [AddCommGroup U] [AddCommGroup T] [Nonempty I] (d : I → U →+ W) (r : T →+ W)
+  (h : ∀ (i j : I), i ≠ j → ∀ (a : T), ∃ x y, r a = (d i) x + (d j) y) (δ : J → W) (hd : Function.Injective δ)
+  (hc : Lumen.Energy.covers r δ) (w : I → W) (f : W → ℂ) (hit : I → U → ℝ)
+  (hh : ∀ (i : I) (z : U) (a : J), hit i z ≤ (f (w i + δ a + (d i) z)).re) :
+  (Finset.univ.expect fun i => Finset.univ.expect fun z => hit i z) ≤
+    (Finset.univ.expect fun x => f x).re +
+      √(↑(Fintype.card W) / ↑(Fintype.card J) * ((Finset.univ.expect fun x => ‖f x‖ ^ 2) / ↑(Fintype.card I)))
+'Lumen.Energy.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.spec {p R c i : ℕ} (hi : R ^ i * c ≡ 1 [MOD p ^ i]) (e y : ℕ) :
+  Lumen.Energy.rep p R i c e y ≡ y ^ e [MOD p ^ i]
+'Lumen.Energy.spec' depends on axioms: [propext]
+Lumen.Energy.actual {p R r m c : ℕ} [NeZero p] (hp : 0 < p) (hr : 0 < R) (hc : p.Coprime R) (hm : m ≤ r)
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (a t : ℕ) (z : Lumen.Energy.RingP p m) :
+  Lumen.Energy.words p R r m c (a + p ^ m * t + p ^ r * ZMod.val z) =
+    Lumen.Energy.words p R r m c (a + p ^ m * t) + (Lumen.Energy.line p R m c a) z
+'Lumen.Energy.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.projected {p R r m k c : ℕ} [NeZero p] [NeZero R] {a₀ : ℕ} (ha : a₀.Coprime p) (hp : Nat.Prime p)
+  (hp' : 3 < p) (hc : p.Coprime R) (hm : m ≤ r) (hk : k < m) (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (G : ℕ → ℂ)
+  (hG : ∀ (x : ℕ), ‖G x‖ ≤ 1) (f : Lumen.Energy.Words p R m → ℂ) (hf : ∀ (w : Lumen.Energy.Words p R m), ‖f w‖ ≤ 1) :
+  ‖Finset.univ.expect fun v =>
+          Finset.univ.expect fun i =>
+            Finset.univ.expect fun t =>
+              Finset.univ.expect fun z =>
+                G (Lumen.Energy.root p k a₀ ↑v ↑i + p ^ m * ↑t) *
+                  Lumen.Energy.residual (Lumen.Energy.refresh p R m k) f
+                    (Lumen.Energy.sample p R r m k c a₀ (↑v) (↑i) (↑t) z)‖ ^
+      2 ≤
+    1 / ↑p ^ k + 4 * Finset.univ.expect fun v => Finset.univ.expect fun i => Lumen.Energy.boxes p R r m k c a₀ ↑v ↑i
+'Lumen.Energy.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.transversal {p H K : ℕ} [NeZero p] (hk : K ≤ H) :
+  Function.Injective (Lumen.Energy.small p H K) ∧
+    Lumen.Energy.covers (Lumen.Energy.grid p H K) (Lumen.Energy.small p H K)
+'Lumen.Energy.transversal' depends on axioms: [propext, Quot.sound]
+Lumen.Energy.larger_span {p H K m a c v : ℕ} (hp : Nat.Prime p) (hp' : 3 < p) (hm : 0 < m) (hk : m ≤ K)
+  (hc : c.Coprime p) (ha : a.Coprime p) (i j : Fin (p ^ (K - m))) (hn : i ≠ j) (t : Lumen.Energy.Pair p H) :
+  ∃ x y,
+    (Lumen.Energy.grid p H K) t =
+      (Lumen.Energy.raw p H c (Lumen.Energy.atRoot p m (K - m) a v ↑i)) x +
+        (Lumen.Energy.raw p H c (Lumen.Energy.atRoot p m (K - m) a v ↑j)) y
+'Lumen.Energy.larger_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.high_line {p H r : ℕ} [NeZero p] (hr : H ≤ r) (x c : ℕ) (z : Lumen.Energy.RingP p H) :
+  Lumen.Energy.top p H r c (x + p ^ r * ZMod.val z) = Lumen.Energy.top p H r c x + (Lumen.Energy.raw p H c x) z
+'Lumen.Energy.high_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.enlarge {B L M D t d : ℕ} [NeZero M] [NeZero D] (hb : 0 < B) (hl : 0 < L)
+  (h : Lumen.Energy.cell (L * M) B t = d) (a : ZMod D) : ↑(t / L) + ↑a.val ∈ Lumen.Energy.band M D B d
+'Lumen.Energy.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.means {W : Type} [DecidableEq W] [Fintype W] (S : Finset W) :
+  (Finset.univ.expect fun w => Lumen.Energy.flag S w).re = ↑S.card / ↑(Fintype.card W) ∧
+    (Finset.univ.expect fun w => ‖Lumen.Energy.flag S w‖ ^ 2) = ↑S.card / ↑(Fintype.card W)
+'Lumen.Energy.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.area (M D B : ℕ) (u : ℕ × ℕ) : (Lumen.Energy.rectangle M D B u).card ≤ (M / B + D + 2) ^ 2
+'Lumen.Energy.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.covered {p H K r B : ℕ} [NeZero p] (hr : H ≤ r) (hb : 0 < B) (x c : ℕ) (z : Lumen.Energy.RingP p H)
+  (u : ℕ × ℕ) (j : Lumen.Energy.Pair p K) :
+  (if Lumen.Energy.target (p ^ (r + H)) B c (x + p ^ r * ZMod.val z) = u then 1 else 0) ≤
+    (Lumen.Energy.flag (Lumen.Energy.rectangle (p ^ H) (p ^ K) B u)
+        (Lumen.Energy.top p H r c x + Lumen.Energy.small p H K j + (Lumen.Energy.raw p H c x) z)).re
+'Lumen.Energy.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.box {p H K m r a c B : ℕ} [NeZero p] (hp : Nat.Prime p) (hp' : 3 < p) (hm : 0 < m) (hk : m ≤ K)
+  (hK : K ≤ H) (hr : H ≤ r) (hb : 0 < B) (hc : c.Coprime p) (ha : a.Coprime p) (v : ℕ) (u : ℕ × ℕ) :
+  (Finset.univ.expect fun i =>
+      Finset.univ.expect fun z =>
+        if Lumen.Energy.target (p ^ (r + H)) B c (Lumen.Energy.atRoot p m (K - m) a v ↑i + p ^ r * ZMod.val z) = u then
+          1
+        else 0) ≤
+    Lumen.Energy.upper p H K m B
+'Lumen.Energy.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.radix {V : Type} [AddCommMonoid V] [Module ℚ≥0 V] {A B C : ℕ} (h : A * B = C) (ha : 0 < A) (F : ℕ → V) :
+  (Finset.univ.expect fun i => Finset.univ.expect fun j => F (↑i + A * ↑j)) = Finset.univ.expect fun t => F ↑t
+'Lumen.Energy.radix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.units {V : Type} [AddCommMonoid V] [Module ℚ≥0 V] {N : ℕ} [NeZero N] (F : ℕ → V) :
+  (Finset.univ.expect fun z => F z.val) = Finset.univ.expect fun j => F ↑j
+'Lumen.Energy.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.split_at {p m r H k : ℕ} [NeZero p] (a : ℕ) (hm : m ≤ r) (hc : r - m + H = k) (F : ℕ → ℝ) :
+  (Finset.univ.expect fun t => Finset.univ.expect fun z => F (a + p ^ m * ↑t + p ^ r * ZMod.val z)) =
+    Finset.univ.expect fun t => F (a + p ^ m * ↑t)
+'Lumen.Energy.split_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.both_splits {p m r H K : ℕ} [NeZero p] {l : ℕ} (hm : m ≤ r) (hk : m ≤ K) (hK : K ≤ l)
+  (hlen : l + H = r + m) (a : ℕ) (F : ℕ → ℝ) :
+  (Finset.univ.expect fun t => Finset.univ.expect fun z => F (a + p ^ m * ↑t + p ^ r * ZMod.val z)) =
+    Finset.univ.expect fun v =>
+      Finset.univ.expect fun i =>
+        Finset.univ.expect fun z => F (Lumen.Energy.atRoot p m (K - m) a ↑v ↑i + p ^ l * ZMod.val z)
+'Lumen.Energy.both_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.exact_label {p R : ℕ} [NeZero p] [NeZero R] (r m c y e : ℕ) :
+  (↑(Lumen.Energy.rep p R (r + m) c e y / (p * R) ^ r)).val = Lumen.Energy.cell (p ^ (r + m)) ((p * R) ^ m) (c * y ^ e)
+'Lumen.Energy.exact_label' depends on axioms: [propext, Quot.sound]
+Lumen.Energy.identify {p R : ℕ} [NeZero p] [NeZero R] (r m c y : ℕ) :
+  Lumen.Energy.coords (Lumen.Energy.words p R r m c y) = Lumen.Energy.target (p ^ (r + m)) ((p * R) ^ m) c y
+'Lumen.Energy.identify' depends on axioms: [propext, Quot.sound]
+Lumen.Energy.l1 {X U W : Type} [Fintype X] [Fintype U] [Fintype W] [Nonempty X] [Nonempty U] [Nonempty W]
+  [DecidableEq W] (B : X → U → W) {C : ℝ} (h : ∀ (w : W), Lumen.Energy.mass B w ≤ C) :
+  Lumen.Energy.error B ≤ 2 * (↑(Fintype.card W) * C - 1)
+'Lumen.Energy.l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.joint {p R m r H K L a c : ℕ} [NeZero p] [NeZero R] (hp : Nat.Prime p) (hp' : 3 < p) (hm : 0 < m)
+  (hr : m ≤ r) (hk : m ≤ K) (hK : K ≤ H) (hl : H ≤ L) (hlen : L + H = r + m) (hc : c.Coprime p) (ha : a.Coprime p) :
+  (Lumen.Energy.error fun t z => Lumen.Energy.words p R r m c (a + p ^ m * ↑t + p ^ r * ZMod.val z)) ≤
+    2 * (↑((p * R) ^ m) ^ 2 * Lumen.Energy.upper p H K m ((p * R) ^ m) - 1)
+'Lumen.Energy.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.numeric (M D B S Q L : ℝ) (hd : 2 ≤ D) (hb : 0 < B) (hQ : B ≤ Q) (hM : M = D * Q) (hS : Q ^ 4 ≤ S)
+  (hl : 0 ≤ L) (hlen : B * L ≤ M + 2 * B * D) :
+  B ^ 2 * (L ^ 2 / (M * M) + √(M * M / (D * D) * (L ^ 2 / (M * M) / S))) ≤ 1 + 11 * (B / Q)
+'Lumen.Energy.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.affordable {p H K m d B : ℕ} (hp : 3 < p) (hk : 0 < K) (hH : K + d = H) (hs : 4 * d ≤ K - m) (hb : 0 < B)
+  (hB : B ≤ p ^ d) : ↑B ^ 2 * Lumen.Energy.upper p H K m B ≤ 1 + 11 * (↑B / ↑p ^ d)
+'Lumen.Energy.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.word_error {p R k r m c : ℕ} [NeZero p] [NeZero R] {a : ℕ} (hp : Nat.Prime p) (hp' : 3 < p) (hm : 0 < m)
+  (hr : m ≤ r) (hc : c.Coprime p) (ha : a.Coprime p) (hB : (p * R) ^ m * p ^ k ≤ p ^ (((r + m) / 2 - m) / 5)) :
+  (Lumen.Energy.error fun t z => Lumen.Energy.words p R r m c (a + p ^ m * ↑t + p ^ r * ZMod.val z)) ≤ 22 / ↑p ^ k
+'Lumen.Energy.word_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.projection_bound {p R k r m c a₀ : ℕ} [NeZero p] [NeZero R] (hp : Nat.Prime p) (hp' : 3 < p)
+  (ha : a₀.Coprime p) (hc : p.Coprime R) (hr : m ≤ r) (hk : k < m) (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)])
+  (hB : (p * R) ^ m * p ^ k ≤ p ^ (((r + m) / 2 - m) / 5)) (G : ℕ → ℂ) (hG : ∀ (x : ℕ), ‖G x‖ ≤ 1)
+  (f : Lumen.Energy.Words p R m → ℂ) (hf : ∀ (w : Lumen.Energy.Words p R m), ‖f w‖ ≤ 1) :
+  ‖Lumen.Energy.correl p R r m k c a₀ G f‖ ^ 2 ≤ 89 / ↑p ^ k
+'Lumen.Energy.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.short_budget {p R k r m : ℕ} (hp : 0 < p) (hR : R ^ 2 ≤ p ^ 15) (hm : 100 * m ≤ r + m) (hk : k < m) :
+  (p * R) ^ m * p ^ k ≤ p ^ (((r + m) / 2 - m) / 5)
+'Lumen.Energy.short_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.wide_budget {p R k r m A : ℕ} (hp : 0 < p) (hR : R ≤ p ^ A) (hm : 100 * (A + 1) * m ≤ r + m) (hk : k < m) :
+  (p * R) ^ m * p ^ k ≤ p ^ (((r + m) / 2 - m) / 5)
+'Lumen.Energy.wide_budget' depends on axioms: [propext, Quot.sound]
+Lumen.Energy.decay {p k N i : ℕ} {x : ℝ} (hp : 5 ≤ p) (hx : x ^ 2 ≤ 89 / ↑p ^ k) (hk : 3 ≤ k)
+  (hi : i ≤ (k - 3) * (2 * N)) : x ^ (4 * N) ≤ 1 / ↑p ^ i
+'Lumen.Energy.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.first_range {p R k r m c a₀ : ℕ} [NeZero p] [NeZero R] (hp : Nat.Prime p) (hp' : 5 ≤ p) (ha : a₀.Coprime p)
+  (hc : p.Coprime R) (hR : R ^ 2 ≤ p ^ 15) (hm : m = (r + m) / 100) (hk : k < m) (hl : m - k ≤ 801)
+  (hdepth : 160900 ≤ r + m) (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (G : ℕ → ℂ) (hG : ∀ (x : ℕ), ‖G x‖ ≤ 1)
+  (f : Lumen.Energy.Words p R m → ℂ) (hf : ∀ (w : Lumen.Energy.Words p R m), ‖f w‖ ≤ 1) :
+  ‖Lumen.Energy.correl p R r m k c a₀ G f‖ ^ 400 ≤ 1 / ↑p ^ (r + m)
+'Lumen.Energy.first_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.second_range {p R k r m c a₀ : ℕ} [NeZero p] [NeZero R] (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (hc : p.Coprime R) (hR : R ≤ p ^ 9) (hm : m = (r + m) / 1000) (hk : k < m) (hl : m - k ≤ 1130)
+  (hdepth : 2267000 ≤ r + m) (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (G : ℕ → ℂ) (hG : ∀ (x : ℕ), ‖G x‖ ≤ 1)
+  (f : Lumen.Energy.Words p R m → ℂ) (hf : ∀ (w : Lumen.Energy.Words p R m), ‖f w‖ ≤ 1) :
+  ‖Lumen.Energy.correl p R r m k c a₀ G f‖ ^ 4000 ≤ 1 / ↑p ^ (r + m)
+'Lumen.Energy.second_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.shift_nat {p R m k : ℕ} (hk : k ≤ m) (j : ℕ) :
+  (Lumen.Energy.embed p R m) (↑p ^ k * ↑j) = Lumen.Energy.offsetStep p R m k j
+'Lumen.Energy.shift_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.period {p R m k : ℕ} (hk : k ≤ m) (a b : ℕ) :
+  Lumen.Energy.offsetStep p R m k (a + p ^ (m - k) * b) = Lumen.Energy.offsetStep p R m k a
+'Lumen.Energy.period' depends on axioms: [propext, Quot.sound]
+Lumen.Energy.shift_mean {p R m k : ℕ} [NeZero p] (hk : k ≤ m) (g : ZMod ((p * R) ^ m) → ℂ) :
+  (Finset.univ.expect fun z => g ((Lumen.Energy.embed p R m) (↑p ^ k * z))) =
+    Finset.univ.expect fun a => g (Lumen.Energy.offsetStep p R m k ↑a)
+'Lumen.Energy.shift_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.refresh_exact {p R m k : ℕ} [NeZero p] (hk : k ≤ m) (f : Lumen.Energy.Words p R m → ℂ)
+  (w : Lumen.Energy.Words p R m) : Lumen.Energy.avg (Lumen.Energy.refresh p R m k) f w = Lumen.Energy.redraw p R m k f w
+'Lumen.Energy.refresh_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.pack {i j A B : ℕ} (hi : i < A) (hj : j < B) : i + A * j < A * B
+'Lumen.Energy.pack' depends on axioms: [propext, Quot.sound]
+Lumen.Energy.reorder {p r m k : ℕ} [NeZero p] (hr : m ≤ r) (hk : k < m) (a₀ : ℕ) (F : ℕ → ℂ) :
+  (Finset.univ.expect fun h => F (a₀ + p * ↑h)) =
+    Finset.univ.expect fun v =>
+      Finset.univ.expect fun i =>
+        Finset.univ.expect fun t =>
+          Finset.univ.expect fun z => F (Lumen.Energy.root p k a₀ ↑v ↑i + p ^ m * ↑t + p ^ r * ZMod.val z)
+'Lumen.Energy.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.alignment {p R r m k a₀ c : ℕ} [NeZero p] [NeZero R] (hr : m ≤ r) (hk : k < m) (ha : a₀ < p) (G : ℕ → ℂ)
+  (f : Lumen.Energy.Words p R m → ℂ) : Lumen.Energy.original p R r m k c a₀ G f = Lumen.Energy.correl p R r m k c a₀ G f
+'Lumen.Energy.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.rate400 {p R a₀ c : ℕ} [NeZero p] [NeZero R] {i l : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p) (ha : a₀.Coprime p)
+  (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ^ 2 ≤ p ^ 15) (hl : 1 ≤ l) (hl' : l ≤ 801) (hd : 160900 ≤ i)
+  (hi : R ^ i * c ≡ 1 [MOD p ^ i]) (G : ℕ → ℂ) (hG : ∀ (x : ℕ), ‖G x‖ ≤ 1) (f : Lumen.Energy.Words p R (i / 100) → ℂ)
+  (hf : ∀ (w : Lumen.Energy.Words p R (i / 100)), ‖f w‖ ≤ 1) :
+  ‖Lumen.Energy.original p R (i - i / 100) (i / 100) (i / 100 - l) c a₀ G f‖ ^ 400 ≤ 1 / ↑p ^ i
+'Lumen.Energy.rate400' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.rate4000 {p R a₀ c : ℕ} [NeZero p] [NeZero R] {i l : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ≤ p ^ 9) (hl : 1 ≤ l) (hl' : l ≤ 1130)
+  (hd : 2267000 ≤ i) (hi : R ^ i * c ≡ 1 [MOD p ^ i]) (G : ℕ → ℂ) (hG : ∀ (x : ℕ), ‖G x‖ ≤ 1)
+  (f : Lumen.Energy.Words p R (i / 1000) → ℂ) (hf : ∀ (w : Lumen.Energy.Words p R (i / 1000)), ‖f w‖ ≤ 1) :
+  ‖Lumen.Energy.original p R (i - i / 1000) (i / 1000) (i / 1000 - l) c a₀ G f‖ ^ 4000 ≤ 1 / ↑p ^ i
+'Lumen.Energy.rate4000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.rateA {p R m a₀ c : ℕ} [NeZero p] [NeZero R] {i l A : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ≤ p ^ A) (hm : m = i / (100 * (A + 1))) (hl : 1 ≤ l)
+  (hd : 2 * l + 7 ≤ m) (hi : R ^ i * c ≡ 1 [MOD p ^ i]) (G : ℕ → ℂ) (hG : ∀ (x : ℕ), ‖G x‖ ≤ 1)
+  (f : Lumen.Energy.Words p R m → ℂ) (hf : ∀ (w : Lumen.Energy.Words p R m), ‖f w‖ ≤ 1) :
+  ‖Lumen.Energy.original p R (i - m) m (m - l) c a₀ G f‖ ^ (400 * (A + 1)) ≤ 1 / ↑p ^ i
+'Lumen.Energy.rateA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Energy.wide_error {p R r m c : ℕ} [NeZero p] [NeZero R] {A a : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a.Coprime p) (hc : c.Coprime p) (hR : R ≤ p ^ A) (hm : 0 < m) (h : 100 * (A + 1) * m ≤ r + m) :
+  (Lumen.Energy.error fun t z => Lumen.Energy.words p R r m c (a + p ^ m * ↑t + p ^ r * ZMod.val z)) ^ 20 ≤
+    1 / ↑p ^ (r + m)
+'Lumen.Energy.wide_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.Energy.avg : {W U : Type} →
+  [inst : AddCommGroup W] → [inst_1 : AddCommGroup U] → [Fintype U] → (U →+ W) → (W → ℂ) → W → ℂ :=
+fun {W U} [AddCommGroup W] [AddCommGroup U] [Fintype U] d f w => Finset.univ.expect fun z => f (w + d z)
+def Lumen.Energy.residual : {W U : Type} →
+  [inst : AddCommGroup W] → [inst_1 : AddCommGroup U] → [Fintype U] → (U →+ W) → (W → ℂ) → W → ℂ :=
+fun {W U} [AddCommGroup W] [AddCommGroup U] [Fintype U] d f => f - Lumen.Energy.avg d f
+@[reducible] def Lumen.Energy.RingP : ℕ → ℕ → Type :=
+fun p m => ZMod (p ^ m)
+@[reducible] def Lumen.Energy.Words : ℕ → ℕ → ℕ → Type :=
+fun p R m => ZMod ((p * R) ^ m) × ZMod ((p * R) ^ m)
+def Lumen.Energy.embed : (p R m : ℕ) → Lumen.Energy.RingP p m →+ ZMod ((p * R) ^ m) :=
+fun p R m => (ZMod.lift (p ^ m)) ⟨(AddMonoidHom.mulLeft (↑R ^ m)).comp (Int.castAddHom (ZMod ((p * R) ^ m))), ⋯⟩
+def Lumen.Energy.line : (p R m : ℕ) → ℕ → ℕ → Lumen.Energy.RingP p m →+ Lumen.Energy.Words p R m :=
+fun p R m c a =>
+  AddMonoidHom.mk'
+    (fun z => ((Lumen.Energy.embed p R m) (↑c * (2 * ↑a * z)), (Lumen.Energy.embed p R m) (↑c * (3 * ↑a ^ 2 * z)))) ⋯
+def Lumen.Energy.refresh : (p R m : ℕ) →
+  ℕ → Lumen.Energy.RingP p m × Lumen.Energy.RingP p m →+ Lumen.Energy.Words p R m :=
+fun p R m k =>
+  AddMonoidHom.mk' (fun t => ((Lumen.Energy.embed p R m) (↑p ^ k * t.1), (Lumen.Energy.embed p R m) (↑p ^ k * t.2))) ⋯
+def Lumen.Energy.root : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p k a₀ v u => a₀ + p * (u + p ^ k * v)
+def Lumen.Energy.mass : {X W U : Type} → [Fintype X] → [Fintype U] → [DecidableEq W] → (X → U → W) → W → ℝ :=
+fun {X W U} [Fintype X] [Fintype U] [DecidableEq W] B w =>
+  Finset.univ.expect fun x => Finset.univ.expect fun z => if B x z = w then 1 else 0
+def Lumen.Energy.error : {X W U : Type} → [Fintype X] → [Fintype W] → [Fintype U] → [DecidableEq W] → (X → U → W) → ℝ :=
+fun {X W U} [Fintype X] [Fintype W] [Fintype U] [DecidableEq W] B =>
+  ∑ w, |Lumen.Energy.mass B w - 1 / ↑(Fintype.card W)|
+def Lumen.Energy.rep : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p R i c e y => R ^ i * (c * y ^ e % p ^ i)
+def Lumen.Energy.words : (p R : ℕ) → ℕ → (m : ℕ) → ℕ → ℕ → Lumen.Energy.Words p R m :=
+fun p R r m c y =>
+  (↑(Lumen.Energy.rep p R (r + m) c 2 y / (p * R) ^ r), ↑(Lumen.Energy.rep p R (r + m) c 3 y / (p * R) ^ r))
+def Lumen.Energy.sample : (p R : ℕ) →
+  ℕ → (m : ℕ) → ℕ → ℕ → ℕ → [NeZero p] → ℕ → ℕ → ℕ → Lumen.Energy.RingP p m → Lumen.Energy.Words p R m :=
+fun p R r m k c a₀ [NeZero p] v i t z =>
+  Lumen.Energy.words p R r m c (Lumen.Energy.root p k a₀ v i + p ^ m * t + p ^ r * ZMod.val z)
+def Lumen.Energy.boxes : (p R : ℕ) → ℕ → ℕ → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → ℕ → ℕ → ℝ :=
+fun p R r m k c a₀ [NeZero p] [NeZero R] v i =>
+  Lumen.Energy.error fun t z => Lumen.Energy.sample p R r m k c a₀ v i (↑t) z
+def Lumen.Energy.correl : (p R : ℕ) →
+  ℕ → (m : ℕ) → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → (ℕ → ℂ) → (Lumen.Energy.Words p R m → ℂ) → ℂ :=
+fun p R r m k c a₀ [NeZero p] [NeZero R] G f =>
+  Finset.univ.expect fun v =>
+    Finset.univ.expect fun i =>
+      Finset.univ.expect fun t =>
+        Finset.univ.expect fun z =>
+          G (Lumen.Energy.root p k a₀ ↑v ↑i + p ^ m * ↑t) *
+            Lumen.Energy.residual (Lumen.Energy.refresh p R m k) f (Lumen.Energy.sample p R r m k c a₀ (↑v) (↑i) (↑t) z)
+def Lumen.Energy.offsetStep : (p R m : ℕ) → ℕ → ℕ → ZMod ((p * R) ^ m) :=
+fun p R m k j => ↑((p * R) ^ k * R ^ (m - k) * j)
+def Lumen.Energy.redraw : (p R m : ℕ) →
+  ℕ → [NeZero p] → (Lumen.Energy.Words p R m → ℂ) → Lumen.Energy.Words p R m → ℂ :=
+fun p R m k [NeZero p] f w =>
+  Finset.univ.expect fun a =>
+    Finset.univ.expect fun b => f (w + (Lumen.Energy.offsetStep p R m k ↑a, Lumen.Energy.offsetStep p R m k ↑b))
+def Lumen.Energy.original : (p R : ℕ) →
+  ℕ → (m : ℕ) → ℕ → ℕ → ℕ → [NeZero p] → (ℕ → ℂ) → (Lumen.Energy.Words p R m → ℂ) → ℂ :=
+fun p R r m k c a₀ [NeZero p] G f =>
+  Finset.univ.expect fun h =>
+    have y := a₀ + p * ↑h;
+    have w := Lumen.Energy.words p R r m c y;
+    G (y % p ^ r) * (f w - Lumen.Energy.redraw p R m k f w)
+=== wall 2.3 s, peak RSS 2.32 GiB (2434724 KiB), exit 0
+rc 0 end 2026-12-28T12:44:44Z

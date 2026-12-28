@@ -1,0 +1,23 @@
+memory bound not set for 5 ValueError
+memory bound not set for 2 ValueError
+rate400 cutoff (N=100, l<=801, i>=160900): last failure below, failures above in 10^6, least i from which all hold: (160899, 0, 160900)
+rate4000 cutoff (N=1000, l<=1130, i>=2267000): (2266999, 0, 2267000)
+short_budget failures m<=2e5: []
+short_budget failures (all i of the box) m<=3000: []
+wide_budget failures A<60, m<=3000: []
+wide_error budget failures A<12, m<200, 4000 depths each: []
+20*ceil(i/20) >= i for i<1e6: True
+joint/affordable side conditions failures: []
+max of (1+2Y)^2+(1+2Y)Y-(1+11Y) on Y=t/1000: 0 (= 6Y^2-6Y <= 0)
+89 <= 5^3: True  22 <= 5^2: True  1 + 4*22 = 89
+least p with ceil(p^(2/5)) >= 160900 : 10384446717987  digits 14
+least p with ceil(p^(2/5)) >= 2267000 : 7737992801774598  digits 16
+least p with ceil(p^(2/5)) >= 11310000 : 430186142381221262  digits 18
+R4 threshold implies m >= 2h+7, A in 7..39: []
+A=7: h = 602  i needed 968800
+a = 2  change along line: 0
+a = 27  change along line: 0
+grid shift (5,0) change: 25   27-2 = 25  divides p^k=5 in Z/125? False
+det 6c^2 a a'(a'-a) mod 125: 100
+block v=0 pairwise span grid: True
+cross-block 2 vs 27 spans grid: False

@@ -1,0 +1,20 @@
+RLIMIT_AS not settable here: ValueError - using an in-process watchdog on peak RSS
+rate400: chain (k>=3, i<=2N(k-3), budget) holds for l=1 and l=801 at every i in [160900, 162900]; stated cutoff 160900
+  all l in 1..801, i in [160900,161200): failures 0
+  at i=160899, l=801: chain holds? False
+  budget alone fails at 0 sampled (i,k) with k<m, i<4e6 (step 7)
+rate4000: chain (k>=3, i<=2N(k-3), budget) holds for l=1 and l=1130 at every i in [2267000, 2287000]; stated cutoff 2267000
+  all l in 1..1130, i in [2267000,2270000): failures 0
+  at i=2266999, l=1130: chain holds? False
+  budget alone fails at 0 sampled (i,k) with k<m, i<4e6 (step 7)
+rateA: derived conditions fail in 0 of 169986 extreme cases (A<=40, m<700)
+  C4.44 at A=7: n=601, h=602, i>=969600: m0=1212 >= 2h+7=1211
+  C4.44 at A=9: n=1129, h=1130, i>=2268000: m0=2268 >= 2h+7=2267
+C4.44: m0 >= 2h+7 at R4's threshold i = 200(A+1)(h+4) fails for 0 of 200 values of A
+  rateA with l = h at A=7 needs i >= 968800
+  rateA with l = h at A=9 needs i >= 2267000
+  rateA with l = h at A=20 needs i >= 40981500
+wide_error step (A+1)m+q+2 <= d: failures 0 of 2790000
+word_error split conditions failures (i<2000): 0
+constants: 89 <= 5^3: True  22 <= 5^2: True  6Y^2<=6Y on [0,1] gives (1+2Y)^2+(1+2Y)Y <= 1+11Y
+O's depth d=ceil(p^(2/5)) reaches 160900 from p >= about 1.038e+13 ; 2267000 from 7.738e+15

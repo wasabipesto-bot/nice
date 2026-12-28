@@ -56,7 +56,9 @@ nowhere else**. **C4.37** = pull request 206 (`paired-heads/`, its `TRANSFER.md`
 **C4.44** = pull request 220 (`low-sampler/`; `contrib-checks/pr220/CHECK-A.md`, `CHECK-B.md`, and `CHECK-C.md`,
 the third reading R4 of its §3.1 and §3.3: the projection of C4.36's §§3.2 to 3.4 at a growing exponent A with
 deadlines, derived there under the extra condition log p ≥ 4621·(A+1), with three wording slips S1 to S3 of the
-notes). `W3/C4-QS.md` §1 (the marker approach and the cutoff simulation whose weights §3.3 passes through).
+notes). `W3/C4-QS.md` §1 (the marker approach and the cutoff simulation whose weights §3.3 passes through). **Correction (12:48 UTC, the
+coordinator's slip, found by referee A of pull request 225): that section holds Proposition E and Theorem I and no
+weight; the cutoff weight is recorded in O's §2 (used in its §3.3) and in C4.44's §2.**
 `PUBLIC/OPEN.md` section 2, target B. Read the check reports of every input BEFORE you judge what a formal
 statement replaces: a step a report marks "checked in outline only" or verified for a stated range only is not
 more than that. **Conjecture 4 is decided by nothing in this batch**, and each contribution says so.

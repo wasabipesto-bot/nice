@@ -1,0 +1,42 @@
+start tree.py mutants Mon Dec 28 12:51:58 UTC 2026
+memory bound: RLIMIT_AS refused ( ValueError ); ru_maxrss guard used
+[M1 3/5->4/5 (5/3 kept)] pairs tested 58288, identity failures 1212, leaf>1 failures 12576, max |factor| on a leaf 6/5 (1.2000)
+[M1 3/5->4/5 (5/3 kept)] coverage {'nonzeroK': 2189, 'beyond_cut': 54492, 'cross_rep': 29447, 'internal_rep': 43947, 'bin0_used': 55238, 'empty_bin': 7301, 'zero_in': 43255}
+[M1 3/5->4/5 (5/3 kept)] first failure (2, 1, 1, 0, [], (0,), (), 'leaf factor', '6/5')
+[M1' 3/5->4/5, 5/3->5/4] pairs tested 58288, identity failures 0, leaf>1 failures 12576, max |factor| on a leaf 6/5 (1.2000)
+[M1' 3/5->4/5, 5/3->5/4] coverage {'nonzeroK': 2189, 'beyond_cut': 54492, 'cross_rep': 29447, 'internal_rep': 43947, 'bin0_used': 55238, 'empty_bin': 7301, 'zero_in': 43255}
+[M1' 3/5->4/5, 5/3->5/4] first failure (2, 1, 1, 0, [], (0,), (), 'leaf factor', '6/5')
+[M2 availability p in bin 0 (p=2)] pairs tested 35683, identity failures 138, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M2 availability p in bin 0 (p=2)] coverage {'nonzeroK': 177, 'beyond_cut': 35368, 'cross_rep': 21762, 'internal_rep': 30544, 'bin0_used': 33768, 'empty_bin': 5035, 'zero_in': 29901}
+[M2 availability p in bin 0 (p=2)] first failure (2, 1, 0, 1, [], (), (1,), '1', '2')
+[M2 availability p in bin 0 (p=3)] pairs tested 14573, identity failures 44, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M2 availability p in bin 0 (p=3)] coverage {'nonzeroK': 52, 'beyond_cut': 14499, 'cross_rep': 6225, 'internal_rep': 10548, 'bin0_used': 14025, 'empty_bin': 1094, 'zero_in': 10093}
+[M2 availability p in bin 0 (p=3)] first failure (3, 1, 0, 1, [], (), (1,), '1', '3/2')
+[M2 availability p in bin 0 (p=5)] pairs tested 8032, identity failures 1888, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M2 availability p in bin 0 (p=5)] coverage {'nonzeroK': 1960, 'beyond_cut': 4625, 'cross_rep': 1460, 'internal_rep': 2855, 'bin0_used': 7445, 'empty_bin': 1172, 'zero_in': 3261}
+[M2 availability p in bin 0 (p=5)] first failure (5, 1, 0, 1, [], (), (1,), '1', '5/4')
+[M3a cutoff floor(p/2)+1 (p=2)] pairs tested 7151, identity failures 28784, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M3a cutoff floor(p/2)+1 (p=2)] coverage {'nonzeroK': 87, 'beyond_cut': 7008, 'cross_rep': 2484, 'internal_rep': 6506, 'bin0_used': 6344, 'empty_bin': 1367, 'zero_in': 5655}
+[M3a cutoff floor(p/2)+1 (p=2)] first failure (2, 1, 0, 2, [], (), (0, 0), 'undefined factor')
+[M3b cutoff floor(p/2)-1 (p=2)] pairs tested 35683, identity failures 174, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M3b cutoff floor(p/2)-1 (p=2)] coverage {'nonzeroK': 177, 'beyond_cut': 35368, 'cross_rep': 21762, 'internal_rep': 30544, 'bin0_used': 33768, 'empty_bin': 5035, 'zero_in': 29901}
+[M3b cutoff floor(p/2)-1 (p=2)] first failure (2, 1, 0, 1, [], (), (1,), '0', '2')
+[M3a cutoff floor(p/2)+1 (p=3)] pairs tested 14573, identity failures 606, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M3a cutoff floor(p/2)+1 (p=3)] coverage {'nonzeroK': 52, 'beyond_cut': 14499, 'cross_rep': 6225, 'internal_rep': 10548, 'bin0_used': 14025, 'empty_bin': 1094, 'zero_in': 10093}
+[M3a cutoff floor(p/2)+1 (p=3)] first failure (3, 1, 0, 2, [], (), (1, 2), '9/2', '0')
+[M3b cutoff floor(p/2)-1 (p=3)] pairs tested 14573, identity failures 50, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M3b cutoff floor(p/2)-1 (p=3)] coverage {'nonzeroK': 52, 'beyond_cut': 14499, 'cross_rep': 6225, 'internal_rep': 10548, 'bin0_used': 14025, 'empty_bin': 1094, 'zero_in': 10093}
+[M3b cutoff floor(p/2)-1 (p=3)] first failure (3, 1, 0, 1, [], (), (1,), '0', '3/2')
+[M3a cutoff floor(p/2)+1 (p=5)] pairs tested 8032, identity failures 432, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M3a cutoff floor(p/2)+1 (p=5)] coverage {'nonzeroK': 1960, 'beyond_cut': 4625, 'cross_rep': 1460, 'internal_rep': 2855, 'bin0_used': 7445, 'empty_bin': 1172, 'zero_in': 3261}
+[M3a cutoff floor(p/2)+1 (p=5)] first failure (5, 1, 0, 3, [], (), (1, 2, 3), '125/24', '0')
+[M3b cutoff floor(p/2)-1 (p=5)] pairs tested 8032, identity failures 1812, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M3b cutoff floor(p/2)-1 (p=5)] coverage {'nonzeroK': 1960, 'beyond_cut': 4625, 'cross_rep': 1460, 'internal_rep': 2855, 'bin0_used': 7445, 'empty_bin': 1172, 'zero_in': 3261}
+[M3b cutoff floor(p/2)-1 (p=5)] first failure (5, 1, 0, 2, [], (), (1, 2), '0', '25/12')
+[M4 letter coin without the factor 2] pairs tested 58288, identity failures 2182, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M4 letter coin without the factor 2] coverage {'nonzeroK': 2189, 'beyond_cut': 54492, 'cross_rep': 29447, 'internal_rep': 43947, 'bin0_used': 55238, 'empty_bin': 7301, 'zero_in': 43255}
+[M4 letter coin without the factor 2] first failure (2, 1, 0, 1, [], (), (1,), '1', '2')
+[M6 row limit n-1] pairs tested 58288, identity failures 692, leaf>1 failures 0, max |factor| on a leaf 1 (1.0000)
+[M6 row limit n-1] coverage {'nonzeroK': 2189, 'beyond_cut': 54492, 'cross_rep': 29447, 'internal_rep': 43947, 'bin0_used': 55238, 'empty_bin': 7301, 'zero_in': 43255}
+[M6 row limit n-1] first failure (2, 2, 1, 1, [], (1,), (3,), '1', '0')
+exit 0 Mon Dec 28 12:52:37 UTC 2026

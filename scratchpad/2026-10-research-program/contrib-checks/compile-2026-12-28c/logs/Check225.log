@@ -1,0 +1,313 @@
+start 2026-12-28T12:44:48Z module Check225 (warningAsError)
+free: total 15 avail 14
+ee3e4a8780295b9271847322fc8e196e9636fd70287518b9af1dd316ac9a8913  mine/Check225.lean
+Lumen.Bins.Sep.pull {X Y U V : Type} {P : X → Y → ℝ} (hp : Lumen.Bins.Sep P) (a : U → X) (b : V → Y) :
+  Lumen.Bins.Sep fun u v => P (a u) (b v)
+'Lumen.Bins.Sep.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.Sep.mul {X Y : Type} {P Q : X → Y → ℝ} (hp : Lumen.Bins.Sep P) (hq : Lumen.Bins.Sep Q) :
+  Lumen.Bins.Sep fun x y => P x y * Q x y
+'Lumen.Bins.Sep.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.product {X Y I : Type} (s : Finset I) (K : I → X → Y → ℝ) (hK : ∀ (i : I), Lumen.Bins.Sep (K i)) :
+  Lumen.Bins.Sep fun x y => ∏ i ∈ s, K i x y
+'Lumen.Bins.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.Sep.transfer {X Y : Type} {P : X → Y → ℝ} (hp : Lumen.Bins.Sep P) (T : (X → Y → ℝ) →ₗ[ℝ] ℂ) {E : ℕ} {ε : ℝ}
+  (ht : ∀ (g : X → ℝ) (f : Y → ℝ), (∀ (x : X), |g x| ≤ 1) → (∀ (y : Y), |f y| ≤ 1) → ‖T fun x y => g x * f y‖ ^ E ≤ ε) :
+  ‖T P‖ ^ E ≤ ε
+'Lumen.Bins.Sep.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.Decay.small {f : ℕ → ℝ} (h : Lumen.Bins.Decay f) {a : ℕ} (ha : 0 < a) : |f a| ≤ 2 / 5
+'Lumen.Bins.Decay.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.Decay.unit {f : ℕ → ℝ} (h : Lumen.Bins.Decay f) (a : ℕ) : |f a| ≤ 1
+'Lumen.Bins.Decay.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.Decay.bound {f : ℕ → ℝ} (h : Lumen.Bins.Decay f) {a : ℕ} (ha : 0 < a) (b : ℕ) :
+  |f b| + |5 / 3 * 2 ^ a * Lumen.Bins.cov f a b| ≤ 1
+'Lumen.Bins.Decay.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.row {f : ℕ → ℝ} (h : Lumen.Bins.Decay f) {a : ℕ} (ha : 0 < a) :
+  Lumen.Bins.Sep fun x y => f x * f y + if x = a then 2 ^ a * Lumen.Bins.cov f a y else 0
+'Lumen.Bins.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.rows {f : ℕ → ℝ} (h : Lumen.Bins.Decay f) (n t : ℕ) :
+  Lumen.Bins.Sep fun x y => f x * f y + if t < x ∧ x ≤ t + n then 2 ^ t * Lumen.Bins.cov f x y else 0
+'Lumen.Bins.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.joint {f : ℕ → ℝ} {X Y : Type} (h : Lumen.Bins.Decay f) (a : X → ℕ) (b : Y → ℕ) (n : ℕ)
+  (hn : ∀ (x : X), a x ≤ n) : Lumen.Bins.Sep fun x y => f (a x + b y)
+'Lumen.Bins.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.falling {p m k : ℕ} (hp : 0 < p) (hm : p - 1 ≤ m) (hk : k ≤ p / 2) :
+  0 < m.descFactorial k ∧ p ^ k ≤ 2 ^ k * m.descFactorial k
+'Lumen.Bins.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.decay {p m : ℕ} (hp : 0 < p) (hm : p - 1 ≤ m) : Lumen.Bins.Decay fun k => Lumen.Bins.weight p m k / 5 ^ k
+'Lumen.Bins.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.total {C D : Type} [DecidableEq C] [Fintype C] {n : ℕ} (bin : D → C) (x : Fin n → D) :
+  ∑ c, Lumen.Bins.count bin x c = n
+'Lumen.Bins.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.total_two {C D : Type} [DecidableEq C] [Fintype C] {n m : ℕ} (bin : D → C) (x : Fin n → D) (y : Fin m → D) :
+  ∑ c, (Lumen.Bins.count bin x c + Lumen.Bins.count bin y c) = n + m
+'Lumen.Bins.total_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.size {C D : Type} [DecidableEq C] {n : ℕ} (bin : D → C) (x : Fin n → D) (c : C) :
+  Lumen.Bins.count bin x c ≤ n
+'Lumen.Bins.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.bins {C D : Type} [DecidableEq C] [Fintype C] {n m p : ℕ} (hp : 0 < p) (avail : C → ℕ)
+  (ha : ∀ (c : C), p - 1 ≤ avail c) (bin : D → C) :
+  Lumen.Bins.Sep fun x y => Lumen.Bins.weights p avail bin x y / 5 ^ (n + m)
+'Lumen.Bins.bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.pass_unit (k : ℕ) : |Lumen.Bins.pass k| ≤ 1
+'Lumen.Bins.pass_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.miss_unit (k : ℕ) : |Lumen.Bins.miss k| ≤ 1
+'Lumen.Bins.miss_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.single : Lumen.Bins.Sep fun a b => (if 0 < a ∧ 0 < b then 0 else 1) / 2 ^ (a + b)
+'Lumen.Bins.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.seen {D : Type} [DecidableEq D] {n : ℕ} (x : Fin n → D) (d : D) : 0 < Lumen.Bins.count id x d ↔ ∃ i, x i = d
+'Lumen.Bins.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.conflict {D : Type} [DecidableEq D] {n m : ℕ} [Fintype D] (x : Fin n → D) (y : Fin m → D) :
+  (∏ d, if 0 < Lumen.Bins.count id x d ∧ 0 < Lumen.Bins.count id y d then 0 else 1) =
+    if Lumen.Bins.apart x y then 1 else 0
+'Lumen.Bins.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.signs {D : Type} [DecidableEq D] {n m : ℕ} [Fintype D] :
+  Lumen.Bins.Sep fun x y => (if Lumen.Bins.apart x y then 1 else 0) / 2 ^ (n + m)
+'Lumen.Bins.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.allowed {D : Type} {n m : ℕ} (U : Finset D) :
+  Lumen.Bins.Sep fun x y => (if Lumen.Bins.ok U x then 1 else 0) * if Lumen.Bins.ok U y then 1 else 0
+'Lumen.Bins.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.separate {C D : Type} [Fintype C] [DecidableEq C] [Fintype D] [DecidableEq D] {p n m : ℕ} (hp : 0 < p)
+  (avail : C → ℕ) (ha : ∀ (c : C), p - 1 ≤ avail c) (bin : D → C) (U : Finset D) :
+  Lumen.Bins.Sep fun x y => Lumen.Bins.score p avail bin U x y / 10 ^ (n + m)
+'Lumen.Bins.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.transfer {X Y C D : Type} [Fintype C] [DecidableEq C] [Fintype D] [DecidableEq D] {p n m : ℕ} (hp : 0 < p)
+  (avail : C → ℕ) (ha : ∀ (c : C), p - 1 ≤ avail c) (bin : D → C) (U : Finset D) (lower : X → Fin n → D)
+  (upper : Y → Fin m → D) (T : (X → Y → ℝ) →ₗ[ℝ] ℂ) {E : ℕ} {ε : ℝ}
+  (ht : ∀ (g : X → ℝ) (f : Y → ℝ), (∀ (x : X), |g x| ≤ 1) → (∀ (y : Y), |f y| ≤ 1) → ‖T fun x y => g x * f y‖ ^ E ≤ ε) :
+  ‖T fun x y => Lumen.Bins.score p avail bin U (lower x) (upper y)‖ ^ E ≤ (10 ^ (n + m)) ^ E * ε
+'Lumen.Bins.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.weighted {X Y C D : Type} [Fintype C] [DecidableEq C] [Fintype D] [DecidableEq D] {p n m : ℕ} {S J : Type}
+  [Fintype S] [Fintype J] (hp : 0 < p) (avail : C → ℕ) (ha : ∀ (c : C), p - 1 ≤ avail c) (bin : D → C) (U : Finset D)
+  (lower : X → Fin n → D) (upper : Y → Fin m → D) (x : S → X) (y : S → Y) (z : S → J → Y) {E : ℕ} {ε : ℝ}
+  (ht : Lumen.Bins.Tests x y z E ε) :
+  ‖Finset.univ.expect fun s =>
+          ↑(Lumen.Bins.score p avail bin U (lower (x s)) (upper (y s))) -
+            Finset.univ.expect fun j => ↑(Lumen.Bins.score p avail bin U (lower (x s)) (upper (z s j)))‖ ^
+      E ≤
+    (10 ^ (n + m)) ^ E * ε
+'Lumen.Bins.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.fixedSet {p R r m : ℕ} [NeZero p] [NeZero R] {X Y S J : Type} [Fintype S] [Fintype J]
+  (U : Finset (Fin (p * R))) (lo : X → Fin (2 * r) → Fin (p * R)) (hi : Y → Fin (2 * m) → Fin (p * R)) (x : S → X)
+  (y : S → Y) (z : S → J → Y) {E : ℕ} {ε : ℝ} (ht : Lumen.Bins.Tests x y z E ε) :
+  ‖Finset.univ.expect fun s =>
+          ↑(Lumen.Bins.paired p R U (lo (x s)) (hi (y s))) -
+            Finset.univ.expect fun j => ↑(Lumen.Bins.paired p R U (lo (x s)) (hi (z s j)))‖ ^
+      E ≤
+    (100 ^ (r + m)) ^ E * ε
+'Lumen.Bins.fixedSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.exp_cost (t w : ℝ) (hw : 0 ≤ w) : 1 + |Real.exp (t * w) - 1| ≤ Real.exp (|t| * w)
+'Lumen.Bins.exp_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.combine {E : ℕ} {ε : ℝ} (z u : ℂ) (a : ℝ) {B : ℝ} (hz : ‖z‖ ^ E ≤ ε) (hu : ‖u‖ ^ E ≤ ε) (hb : 1 + |a| ≤ B) :
+  ‖z + a • u‖ ^ E ≤ B ^ E * ε
+'Lumen.Bins.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.mixture {X Y I : Type} {E : ℕ} {ε : ℝ} (T : (X → Y → ℝ) →ₗ[ℝ] ℂ)
+  (ht : ∀ (g : X → ℝ) (f : Y → ℝ), (∀ (x : X), |g x| ≤ 1) → (∀ (y : Y), |f y| ≤ 1) → ‖T fun x y => g x * f y‖ ^ E ≤ ε)
+  (s : Finset I) (w : I → ℝ) (hw : ∀ (i : I), 0 ≤ w i) (A : I → X → Y → ℝ) (ha : ∀ (i : I), Lumen.Bins.Sep (A i))
+  (hb : ∀ (i : I) (x : X) (y : Y), A i x y = 0 ∨ A i x y = 1) (t : ℝ) {P : X → Y → ℝ} (hp : Lumen.Bins.Sep P) :
+  ‖T fun x y => P x y * Real.exp (t * Lumen.Bins.stat s w A x y)‖ ^ E ≤ Real.exp (|t| * ∑ i ∈ s, w i) ^ E * ε
+'Lumen.Bins.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.centered {X Y I : Type} {E : ℕ} {ε : ℝ} (T : (X → Y → ℝ) →ₗ[ℝ] ℂ)
+  (ht : ∀ (g : X → ℝ) (f : Y → ℝ), (∀ (x : X), |g x| ≤ 1) → (∀ (y : Y), |f y| ≤ 1) → ‖T fun x y => g x * f y‖ ^ E ≤ ε)
+  (s : Finset I) (w : I → ℝ) (hw : ∀ (i : I), 0 ≤ w i) (hs : ∑ i ∈ s, w i ≤ 1) (A : I → X → Y → ℝ)
+  (ha : ∀ (i : I), Lumen.Bins.Sep (A i)) (hb : ∀ (i : I) (x : X) (y : Y), A i x y = 0 ∨ A i x y = 1) (t u : ℝ)
+  (hu : |u| ≤ 1) {P : X → Y → ℝ} {B : ℝ} (hB : 0 < B) (hp : Lumen.Bins.Sep fun x y => P x y / B) :
+  ‖T fun x y => P x y * Real.exp (t * (Lumen.Bins.stat s w A x y - u))‖ ^ E ≤ (B * Real.exp (2 * |t|)) ^ E * ε
+'Lumen.Bins.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.gate {X Y I : Type} (L : I → X → Prop) (H : I → Y → Prop) (i : I) : Lumen.Bins.Sep (Lumen.Bins.event L H i)
+'Lumen.Bins.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.exponential {X Y S J I : Type} [Fintype S] [Fintype J] {p R r m : ℕ} [NeZero p] [NeZero R]
+  (U : Finset (Fin (p * R))) (s : Finset I) (w : I → ℝ) (hw : ∀ (i : I), 0 ≤ w i) (hs : ∑ i ∈ s, w i ≤ 1)
+  (L : I → (Fin (2 * r) → Fin (p * R)) → Prop) (H : I → (Fin (2 * m) → Fin (p * R)) → Prop) (t u : ℝ) (hu : |u| ≤ 1)
+  (lo : X → Fin (2 * r) → Fin (p * R)) (hi : Y → Fin (2 * m) → Fin (p * R)) (x : S → X) (y : S → Y) (z : S → J → Y)
+  {E : ℕ} {ε : ℝ} (ht : Lumen.Bins.Tests x y z E ε) :
+  ‖Finset.univ.expect fun a =>
+          ↑(Lumen.Bins.tilt U s w L H t u (lo (x a)) (hi (y a))) -
+            Finset.univ.expect fun j => ↑(Lumen.Bins.tilt U s w L H t u (lo (x a)) (hi (z a j)))‖ ^
+      E ≤
+    (100 ^ (r + m) * Real.exp (2 * |t|)) ^ E * ε
+'Lumen.Bins.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.low_mod {p R r m c : ℕ} (hc : p.Coprime R) (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (y e : ℕ) :
+  Lumen.Energy.rep p R (r + m) c e (y % p ^ r) ≡ Lumen.Energy.rep p R (r + m) c e y [MOD (p * R) ^ r]
+'Lumen.Bins.low_mod' depends on axioms: [propext, Quot.sound]
+Lumen.Bins.consistent {p R r m c : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R)
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (y : ℕ) :
+  Lumen.Bins.low p R r m c (y % p ^ r) = Lumen.Bins.low p R r m c y
+'Lumen.Bins.consistent' depends on axioms: [propext, Quot.sound]
+Lumen.Bins.compose {p R r m c a₀ k : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R)
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (U : Finset (Fin (p * R))) {E : ℕ} {ε : ℝ}
+  (h :
+    ∀ (g : ℕ → ℂ),
+      (∀ (x : ℕ), ‖g x‖ ≤ 1) →
+        ∀ (f : Lumen.Energy.Words p R m → ℂ),
+          (∀ (w : Lumen.Energy.Words p R m), ‖f w‖ ≤ 1) → ‖Lumen.Energy.original p R r m k c a₀ g f‖ ^ E ≤ ε) :
+  ‖Lumen.Bins.delta p R r m k c a₀ U‖ ^ E ≤ (100 ^ (r + m)) ^ E * ε
+'Lumen.Bins.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.weighted400 {p R c a₀ : ℕ} [NeZero p] [NeZero R] {i l : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ^ 2 ≤ p ^ 15) (hl : 1 ≤ l) (hl' : l ≤ 801)
+  (hd : 160900 ≤ i) (hi : R ^ i * c ≡ 1 [MOD p ^ i]) (U : Finset (Fin (p * R))) :
+  ‖Lumen.Bins.delta p R (i - i / 100) (i / 100) (i / 100 - l) c a₀ U‖ ^ 400 ≤ (100 ^ i) ^ 400 * (1 / ↑p ^ i)
+'Lumen.Bins.weighted400' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.weighted4000 {p R c a₀ : ℕ} [NeZero p] [NeZero R] {i l : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ≤ p ^ 9) (hl : 1 ≤ l) (hl' : l ≤ 1130)
+  (hd : 2267000 ≤ i) (hi : R ^ i * c ≡ 1 [MOD p ^ i]) (U : Finset (Fin (p * R))) :
+  ‖Lumen.Bins.delta p R (i - i / 1000) (i / 1000) (i / 1000 - l) c a₀ U‖ ^ 4000 ≤ (100 ^ i) ^ 4000 * (1 / ↑p ^ i)
+'Lumen.Bins.weighted4000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.weightedA {p R m c a₀ : ℕ} [NeZero p] [NeZero R] {i l A : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ≤ p ^ A) (hm : m = i / (100 * (A + 1))) (hl : 1 ≤ l)
+  (hd : 2 * l + 7 ≤ m) (hi : R ^ i * c ≡ 1 [MOD p ^ i]) (U : Finset (Fin (p * R))) :
+  ‖Lumen.Bins.delta p R (i - m) m (m - l) c a₀ U‖ ^ (400 * (A + 1)) ≤ (100 ^ i) ^ (400 * (A + 1)) * (1 / ↑p ^ i)
+'Lumen.Bins.weightedA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.absorb {p N i : ℕ} {z : ℂ} (hp : 0 < p) (hsize : 100 ^ (2000 * N) ≤ p ^ 3)
+  (h : ‖z‖ ^ (400 * N) ≤ (100 ^ i) ^ (400 * N) * (1 / ↑p ^ i)) : ‖z‖ ^ (1000 * N) ≤ 1 / ↑p ^ i
+'Lumen.Bins.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.schedule {I : Type} {p R r m c a₀ l k : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R)
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (U : Finset (Fin (p * R))) (s : Finset I) (w : I → ℝ)
+  (hw : ∀ (a : I), 0 ≤ w a) (hs : ∑ a ∈ s, w a ≤ 1) (tuple : I → Fin k → Fin (p * R)) (due : I → Fin k → ℕ) (t u : ℝ)
+  (hu : |u| ≤ 1) {E : ℕ} {ε : ℝ}
+  (h :
+    ∀ (g : ℕ → ℂ),
+      (∀ (x : ℕ), ‖g x‖ ≤ 1) →
+        ∀ (f : Lumen.Energy.Words p R m → ℂ),
+          (∀ (v : Lumen.Energy.Words p R m), ‖f v‖ ≤ 1) → ‖Lumen.Energy.original p R r m (m - l) c a₀ g f‖ ^ E ≤ ε) :
+  ‖Lumen.Bins.timed p R r m l c a₀ U s w tuple due t u‖ ^ E ≤ (100 ^ (r + m) * Real.exp (2 * |t|)) ^ E * ε
+'Lumen.Bins.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.deadlineA {I : Type} {p R m c a₀ l k : ℕ} [NeZero p] [NeZero R] {i A : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ≤ p ^ A) (hm : m = i / (100 * (A + 1))) (hl : 1 ≤ l)
+  (hd : 2 * l + 7 ≤ m) (hi : R ^ i * c ≡ 1 [MOD p ^ i]) (U : Finset (Fin (p * R))) (s : Finset I) (w : I → ℝ)
+  (hw : ∀ (a : I), 0 ≤ w a) (hs : ∑ a ∈ s, w a ≤ 1) (tuple : I → Fin k → Fin (p * R)) (due : I → Fin k → ℕ) (t u : ℝ)
+  (hu : |u| ≤ 1) :
+  ‖Lumen.Bins.timed p R (i - m) m l c a₀ U s w tuple due t u‖ ^ (400 * (A + 1)) ≤
+    (100 ^ i * Real.exp (2 * |t|)) ^ (400 * (A + 1)) * (1 / ↑p ^ i)
+'Lumen.Bins.deadlineA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.deadline400 {I : Type} {p R c a₀ l k : ℕ} [NeZero p] [NeZero R] {i : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ^ 2 ≤ p ^ 15) (hl : 1 ≤ l) (hl' : l ≤ 801)
+  (hd : 160900 ≤ i) (hi : R ^ i * c ≡ 1 [MOD p ^ i]) (U : Finset (Fin (p * R))) (s : Finset I) (w : I → ℝ)
+  (hw : ∀ (a : I), 0 ≤ w a) (hs : ∑ a ∈ s, w a ≤ 1) (tuple : I → Fin k → Fin (p * R)) (due : I → Fin k → ℕ) (t u : ℝ)
+  (hu : |u| ≤ 1) :
+  ‖Lumen.Bins.timed p R (i - i / 100) (i / 100) l c a₀ U s w tuple due t u‖ ^ 400 ≤
+    (100 ^ i * Real.exp (2 * |t|)) ^ 400 * (1 / ↑p ^ i)
+'Lumen.Bins.deadline400' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Bins.budget {p N i : ℕ} {L B : ℝ} {z : ℂ} (hp : 0 < p) (hL : 0 ≤ L) (hsize : (L * B) ^ (2000 * N) ≤ (↑p ^ i) ^ 3)
+  (h : ‖z‖ ^ (400 * N) ≤ B ^ (400 * N) * (1 / ↑p ^ i)) : (L * ‖z‖) ^ (1000 * N) ≤ 1 / ↑p ^ i
+'Lumen.Bins.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Lumen.Bins.Sep : {X Y : Type} → (X → Y → ℝ) → Prop
+number of parameters: 2
+constructors:
+Lumen.Bins.Sep.atom : ∀ {X Y : Type} (g : X → ℝ) (f : Y → ℝ),
+  (∀ (x : X), |g x| ≤ 1) → (∀ (y : Y), |f y| ≤ 1) → Lumen.Bins.Sep fun x y => g x * f y
+Lumen.Bins.Sep.half : ∀ {X Y : Type} {P Q : X → Y → ℝ},
+  Lumen.Bins.Sep P → Lumen.Bins.Sep Q → Lumen.Bins.Sep fun x y => (P x y + Q x y) / 2
+structure Lumen.Bins.Decay (f : ℕ → ℝ) : Prop
+number of parameters: 1
+fields:
+  Lumen.Bins.Decay.zero : f 0 = 1
+  Lumen.Bins.Decay.lo : ∀ (a : ℕ), 0 ≤ f a
+  Lumen.Bins.Decay.hi : ∀ (a : ℕ), f a ≤ (2 / 5) ^ a
+constructor:
+  Lumen.Bins.Decay.mk {f : ℕ → ℝ} (zero : f 0 = 1) (lo : ∀ (a : ℕ), 0 ≤ f a) (hi : ∀ (a : ℕ), f a ≤ (2 / 5) ^ a) :
+    Lumen.Bins.Decay f
+def Lumen.Bins.cov : (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun f a b => f (a + b) - f a * f b
+def Lumen.Bins.weight : ℕ → ℕ → ℕ → ℝ :=
+fun p m k => if k ≤ p / 2 then ↑p ^ k / ↑(m.descFactorial k) else 0
+def Lumen.Bins.count : {C D : Type} → [DecidableEq C] → {n : ℕ} → (D → C) → (Fin n → D) → C → ℕ :=
+fun {C D} [DecidableEq C] {n} bin x c => {j | bin (x j) = c}.card
+def Lumen.Bins.weights : {C D : Type} →
+  [DecidableEq C] → [Fintype C] → {n m : ℕ} → ℕ → (C → ℕ) → (D → C) → (Fin n → D) → (Fin m → D) → ℝ :=
+fun {C D} [DecidableEq C] [Fintype C] {n m} p avail bin x y =>
+  ∏ c, Lumen.Bins.weight p (avail c) (Lumen.Bins.count bin x c + Lumen.Bins.count bin y c)
+def Lumen.Bins.pass : ℕ → ℝ :=
+fun k => if k = 0 then 1 else 2 / 2 ^ k
+def Lumen.Bins.miss : ℕ → ℝ :=
+fun k => if k = 0 then 1 else 0
+def Lumen.Bins.apart : {D : Type} → {n m : ℕ} → (Fin n → D) → (Fin m → D) → Prop :=
+fun {D} {n m} x y => ∀ (i : Fin n) (j : Fin m), x i ≠ y j
+def Lumen.Bins.ok : {D : Type} → {n : ℕ} → Finset D → (Fin n → D) → Prop :=
+fun {D} {n} U x => Function.Injective x ∧ ∀ (i : Fin n), x i ∉ U
+def Lumen.Bins.score : {C D : Type} →
+  [Fintype C] → [DecidableEq C] → {n m : ℕ} → ℕ → (C → ℕ) → (D → C) → Finset D → (Fin n → D) → (Fin m → D) → ℝ :=
+fun {C D} [Fintype C] [DecidableEq C] {n m} p avail bin U x y =>
+  if Lumen.Bins.ok U x ∧ Lumen.Bins.ok U y ∧ Lumen.Bins.apart x y then Lumen.Bins.weights p avail bin x y else 0
+def Lumen.Bins.difference : {X Y S J : Type} →
+  [Fintype S] → [Fintype J] → (S → X) → (S → Y) → (S → J → Y) → (X → Y → ℝ) →ₗ[ℝ] ℂ :=
+fun {X Y S J} [Fintype S] [Fintype J] x y z =>
+  { toFun := fun K => Finset.univ.expect fun s => ↑(K (x s) (y s)) - Finset.univ.expect fun j => ↑(K (x s) (z s j)),
+    map_add' := ⋯, map_smul' := ⋯ }
+def Lumen.Bins.Tests : {X Y S J : Type} → [Fintype S] → [Fintype J] → (S → X) → (S → Y) → (S → J → Y) → ℕ → ℝ → Prop :=
+fun {X Y S J} [Fintype S] [Fintype J] x y z E ε =>
+  ∀ (g : X → ℂ) (f : Y → ℂ),
+    (∀ (a : X), ‖g a‖ ≤ 1) →
+      (∀ (b : Y), ‖f b‖ ≤ 1) →
+        ‖Finset.univ.expect fun s => g (x s) * (f (y s) - Finset.univ.expect fun j => f (z s j))‖ ^ E ≤ ε
+def Lumen.Bins.offset : (p R : ℕ) → [NeZero R] → Fin (p * R) → Fin R :=
+fun p R [NeZero R] d => ⟨↑d % R, ⋯⟩
+def Lumen.Bins.available : ℕ → (R : ℕ) → [NeZero R] → Fin R → ℕ :=
+fun p R [NeZero R] c => if c = 0 then p - 1 else p
+def Lumen.Bins.digits : (b n : ℕ) → [NeZero b] → ℕ → ℕ → Fin (2 * n) → Fin b :=
+fun b n [NeZero b] u v j => ⟨(if ↑j % 2 = 0 then u else v) / b ^ (↑j / 2) % b, ⋯⟩
+def Lumen.Bins.paired : {r m : ℕ} →
+  (p R : ℕ) →
+    [NeZero p] → [NeZero R] → Finset (Fin (p * R)) → (Fin (2 * r) → Fin (p * R)) → (Fin (2 * m) → Fin (p * R)) → ℝ :=
+fun {r m} p R [NeZero p] [NeZero R] U a b =>
+  Lumen.Bins.score p (Lumen.Bins.available p R) (Lumen.Bins.offset p R) (insert 0 U) a b
+def Lumen.Bins.stat : {X Y I : Type} → Finset I → (I → ℝ) → (I → X → Y → ℝ) → X → Y → ℝ :=
+fun {X Y I} s w A x y => ∑ i ∈ s, w i * A i x y
+def Lumen.Bins.event : {X Y I : Type} → (I → X → Prop) → (I → Y → Prop) → I → X → Y → ℝ :=
+fun {X Y I} L H i x y => if L i x ∧ H i y then 1 else 0
+def Lumen.Bins.respects : {I D : Type} →
+  {n k : ℕ} → [Zero D] → (I → Fin k → D) → (I → Fin k → ℕ) → ℕ → I → (Fin (2 * n) → D) → Prop :=
+fun {I D} {n k} [Zero D] tuple due d i v =>
+  ∀ (q : Fin k), tuple i q ≠ 0 ∧ ∀ (j : Fin (2 * n)), d + ↑j / 2 < due i q → v j ≠ tuple i q
+def Lumen.Bins.tilt : {I : Type} →
+  {p R r m : ℕ} →
+    [NeZero p] →
+      [NeZero R] →
+        Finset (Fin (p * R)) →
+          Finset I →
+            (I → ℝ) →
+              (I → (Fin (2 * r) → Fin (p * R)) → Prop) →
+                (I → (Fin (2 * m) → Fin (p * R)) → Prop) →
+                  ℝ → ℝ → (Fin (2 * r) → Fin (p * R)) → (Fin (2 * m) → Fin (p * R)) → ℝ :=
+fun {I} {p R r m} [NeZero p] [NeZero R] U s w L H t u a b =>
+  Lumen.Bins.paired p R U a b * Real.exp (t * (Lumen.Bins.stat s w (Lumen.Bins.event L H) a b - u))
+def Lumen.Bins.low : (p R r : ℕ) → ℕ → ℕ → [NeZero p] → [NeZero R] → ℕ → Fin (2 * r) → Fin (p * R) :=
+fun p R r m c [NeZero p] [NeZero R] y =>
+  Lumen.Bins.digits (p * R) r (Lumen.Energy.rep p R (r + m) c 2 y % (p * R) ^ r)
+    (Lumen.Energy.rep p R (r + m) c 3 y % (p * R) ^ r)
+def Lumen.Bins.high : (p R m : ℕ) → [NeZero p] → [NeZero R] → Lumen.Energy.Words p R m → Fin (2 * m) → Fin (p * R) :=
+fun p R m [NeZero p] [NeZero R] w => Lumen.Bins.digits (p * R) m w.1.val w.2.val
+@[reducible] def Lumen.Bins.Draw : ℕ → ℕ → ℕ → Type :=
+fun p m k => Fin (p ^ (m - k)) × Fin (p ^ (m - k))
+def Lumen.Bins.step : (p R m k : ℕ) → Lumen.Energy.Words p R m → Lumen.Bins.Draw p m k → Lumen.Energy.Words p R m :=
+fun p R m k w j => w + (Lumen.Energy.offsetStep p R m k ↑j.1, Lumen.Energy.offsetStep p R m k ↑j.2)
+def Lumen.Bins.delta : (p R : ℕ) → ℕ → ℕ → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → Finset (Fin (p * R)) → ℂ :=
+fun p R r m k c a₀ [NeZero p] [NeZero R] U =>
+  Finset.univ.expect fun h =>
+    have y := a₀ + p * ↑h;
+    have w := Lumen.Energy.words p R r m c y;
+    have a := Lumen.Bins.low p R r m c y;
+    ↑(Lumen.Bins.paired p R U a (Lumen.Bins.high p R m w)) -
+      Finset.univ.expect fun j => ↑(Lumen.Bins.paired p R U a (Lumen.Bins.high p R m (Lumen.Bins.step p R m k w j)))
+def Lumen.Bins.timed : {I : Type} →
+  {k : ℕ} →
+    (p R : ℕ) →
+      ℕ →
+        ℕ →
+          ℕ →
+            ℕ →
+              ℕ →
+                [NeZero p] →
+                  [NeZero R] →
+                    Finset (Fin (p * R)) →
+                      Finset I → (I → ℝ) → (I → Fin k → Fin (p * R)) → (I → Fin k → ℕ) → ℝ → ℝ → ℂ :=
+fun {I} {k} p R r m l c a₀ [NeZero p] [NeZero R] U s w tuple due t u =>
+  Finset.univ.expect fun h =>
+    have y := a₀ + p * ↑h;
+    have v := Lumen.Energy.words p R r m c y;
+    have a := Lumen.Bins.low p R r m c y;
+    have payoff := fun b =>
+      Lumen.Bins.tilt U s w (Lumen.Bins.respects tuple due 0) (Lumen.Bins.respects tuple due r) t u a
+        (Lumen.Bins.high p R m b);
+    ↑(payoff v) - Finset.univ.expect fun j => ↑(payoff (Lumen.Bins.step p R m (m - l) v j))
+=== wall 2.1 s, peak RSS 2.33 GiB (2440368 KiB), exit 0
+rc 0 end 2026-12-28T12:44:50Z

@@ -1,0 +1,38 @@
+RLIMIT_AS not settable here: ValueError - using an in-process watchdog on peak RSS
+== one block (v fixed, u < p^k), O's conditioning a = a0 mod p, a0 = 2
+p=5 m=2 k=0: max over chi outside T-perp of #lines in block on which chi is constant = 1 (localized needs <= 1)
+p=5 m=2 k=1: max over chi outside T-perp of #lines in block on which chi is constant = 1 (localized needs <= 1)
+p=5 m=3 k=0: max over chi outside T-perp of #lines in block on which chi is constant = 1 (localized needs <= 1)
+p=5 m=3 k=1: max over chi outside T-perp of #lines in block on which chi is constant = 1 (localized needs <= 1)
+p=5 m=3 k=2: max over chi outside T-perp of #lines in block on which chi is constant = 1 (localized needs <= 1)
+p=7 m=2 k=0: max over chi outside T-perp of #lines in block on which chi is constant = 1 (localized needs <= 1)
+p=7 m=2 k=1: max over chi outside T-perp of #lines in block on which chi is constant = 1 (localized needs <= 1)
+
+== MUTANT: union of two blocks v=0 and v=1
+p=5 m=3 k=1: max count 2 at chi mod p^m = (5, 15)
+p=5 m=4 k=1: max count 2 at chi mod p^m = (25, 75)
+p=5 m=4 k=2: max count 2 at chi mod p^m = (5, 15)
+p=7 m=3 k=1: max count 2 at chi mod p^m = (7, 14)
+obstruction: a=2: 30*2a - 10*3a^2 = 0 = 0 mod 125: True; a = 2 + 5(u + 5v) with (u,v) = (0, 0)
+obstruction: a=27: 30*2a - 10*3a^2 = -20250 = 0 mod 125: True; a = 2 + 5(u + 5v) with (u,v) = (0, 1)
+grid shift (5,0) phase 30*5 mod 125 = 25 (nonzero => chi not grid-invariant)
+
+== MUTANT: root not conditioned mod p
+p=5 m=2 k=1: block a < p^(k+1) incl. multiples of p: max count 5 at (0, 1); units only: 1
+p=5 m=3 k=1: block a < p^(k+1) incl. multiples of p: max count 5 at (0, 5); units only: 1
+p=7 m=2 k=1: block a < p^(k+1) incl. multiples of p: max count 7 at (0, 1); units only: 1
+
+== directions: grid p^k(Z/p^m)^2 inside im d_a + im d_a' for every pair in one block (c = R^-i mod p^m, here c=1 and c=3)
+p=5 m=2 k=1 c=1: pairs failing span 0 of 10
+p=5 m=2 k=1 c=3: pairs failing span 0 of 10
+p=5 m=3 k=1 c=1: pairs failing span 0 of 50
+p=5 m=3 k=1 c=3: pairs failing span 0 of 50
+p=5 m=3 k=2 c=1: pairs failing span 0 of 300
+p=5 m=3 k=2 c=3: pairs failing span 0 of 300
+p=7 m=2 k=1 c=1: pairs failing span 0 of 21
+p=7 m=2 k=1 c=3: pairs failing span 0 of 21
+MUTANT span, pair (2,27) at p=5 m=3 k=1: False
+
+== physical-space cross-check of localized, p=5, R=2, m=2, k=1, block v=0, random real f, exact
+trial 0: sum_i E|P_i(1-P_T)f|^2 = 0.202632 <= E|f|^2 = 1.488900: True
+trial 1: sum_i E|P_i(1-P_T)f|^2 = 0.206000 <= E|f|^2 = 1.501400: True

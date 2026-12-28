@@ -1,0 +1,9 @@
+1. F/2^k max over p<=400: 1.0 (=1 only at k=0 or p=2 bin 0)
+2. largest leaf factor modulus: 1 = 1.0
+3. row identity exact on p in {2,3,5,7,11}, both bins, a<=6, b<12
+4. letter coin exact for counts < 6
+5. (2000/3) ln 100 in [3070.113457, 3070.113457]
+   (2000/3) ln 1024 in [4620.981204, 4620.981204]  (R4: 4621)
+   budget slack per depth unit: (3*4621 - 2000 ln100)/2000 >= 2.326330
+6. 4*16^2 = 1024; 2*1130+7 = 2267 = floor(2267000/1000)
+done
