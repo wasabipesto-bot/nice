@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-28 13:08 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-28 23:49 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,11 +27,11 @@ Updated 2026-12-28 13:08 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: the identification (2) of the projected law of C4.36's section 3.4 in Lean (issue 227), the first of the steps left in target B. Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: the common-prefix step for sections 6 and 7 of C4.36 in Lean, the comparison of the projected draws at adjacent depths with a bound on their lost mass (issue 231), part of step (3) of target B. Under check: pull request 228 (`contrib/lumen/projected-draw/`, step (1) of target B: the identification (2) of C4.36's section 3.4 in Lean) and pull request 230 (`contrib/lumen/signed-sums/`, step (2): the summation of the projection errors over the tests and both signs in Lean), assignments in `contrib-checks/ASSIGNMENTS-2026-12-28d.md`; nothing about either is recorded before both reports on it are in. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
   46 to 225 are checked and recorded; every
-  claim up to issue 226 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  claim up to issue 229 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -333,10 +333,10 @@ CONDITIONAL refutation, nothing more.
 selection step, C4.39; `from_counts`, C4.41; `realize` and `pair`, C4.42) and two analytic steps of C4.36's section 3,
 proved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text: the projection
 estimate (1) on three ranges (C4.45) and the passage through the cutoff weights for fixed-set and deadline tests (C4.46).
-What is left, in this order: (1) C4.36's §3.4, the identification (2) of the projected law (claimed, issue 227; the class structure of the
+What is left, in this order: (1) C4.36's §3.4, the identification (2) of the projected law (delivered as pull request 228, under check; the class structure of the
 refreshed words and the reweighted draw, killed at the cap); (2) the absorption and the summation over the tests as Lean
-statements at the record's parameters (now one substitution and a written count); (3) the drift (4) and §5 to §7
-(potential, mass); (4) the transfer estimate of C4.37; then effective thresholds and a reading by a person. Conjecture 4
+statements at the record's parameters (delivered as pull request 230, under check); (3) the drift (4) and §5 to §7
+(potential, mass; the common-prefix step of §6 and §7 is claimed, issue 231); (4) the transfer estimate of C4.37; then effective thresholds and a reading by a person. Conjecture 4
 is decided by nothing here.
 
 Next, existence of nice numbers beyond prime powers: every large admissible base all of whose whole prime-power components
