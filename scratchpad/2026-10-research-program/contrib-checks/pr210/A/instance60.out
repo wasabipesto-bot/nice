@@ -1,0 +1,14 @@
+b 60 rootLen 12 s 6 x%P^2s 0 y%Q^s 0
+x+y mod b-1 0 B<=2x True x<B True 200x<199B True y<B True
+H [27, 45, 24, 31, 32, 19, 18, 52, 44, 21, 56, 7]
+D [27, 45, 24, 31, 32, 18, 52, 44, 21, 56] len 10
+E [40, 46, 37, 49, 33, 41, 20, 13, 22, 50, 12, 36]
+W(0,y) [38, 7, 17, 0, 0, 0] W(x,y)==W(0,y) True
+forced == E ++ D True
+E++H nodup True
+H & W [7] D & W [] E & W []
+joinInput True passes True
+swap D order changes list True same set True
+window shifted by one: E++D misses it False
+rows in X 16 rows with H missing W(y) (L) 4
+all pairs of X x {y} with D missing W pass: True

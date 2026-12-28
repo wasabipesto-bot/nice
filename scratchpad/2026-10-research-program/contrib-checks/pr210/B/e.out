@@ -1,0 +1,7 @@
+== (e) band: lengths 4s, 6s at the band ends; target sum; rootBound ==
+band/length/residue failures over s = 1..12 (b = 10..120): 0
+ outside band b=10: x=B/2-1, y=0: len n^2=4 (4s=4), len n^3=5 (6s=6)
+ outside band b=20: x=B/2-1, y=0: len n^2=8 (4s=8), len n^3=12 (6s=12)
+ outside band b=30: x=B/2-1, y=0: len n^2=12 (4s=12), len n^3=18 (6s=18)
+ outside band b=60: x=B/2-1, y=0: len n^2=24 (4s=24), len n^3=36 (6s=36)
+ side condition 2^3 <= b holds for every b = 10s, s >= 1 (smallest b = 10)

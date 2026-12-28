@@ -1,0 +1,14 @@
+== (g) control b=60 ==
+x % 3^12 = 0, B <= 2x: True, x < B: True, x/B = 0.680157, (x+y) mod 59 = 0
+H = [27, 45, 24, 31, 32, 19, 18, 52, 44, 21, 56, 7]
+D = [27, 45, 24, 31, 32, 18, 52, 44, 21, 56]
+E = [40, 46, 37, 49, 33, 41, 20, 13, 22, 50, 12, 36]
+W (low-first) = [38, 7, 17, 0, 0, 0]
+W(x,y) == W(0,y): True; forced == E ++ D: True
+|set(E+H)| = 24 (4s = 24); H nodup True; H misses E True
+H ∩ W = [7]; D ∩ W = []; E ∩ W = []
+JoinInput [x],[y]: True; JoinPasses: True
+strong test (E ++ H misses W, join_of_left's hw): False
+len D = 10: square part 5, cube part 5
+== (e) select_key on random synthetic data ==
+select_key: 2336 random instances with L >= 1, failures 0

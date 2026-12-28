@@ -1,0 +1,15 @@
+   mutant none b=60 P=3: {'instances': 20, 'pairs': 44, 'pinned_fail': 0, 'strong_pairs_kept': 35}
+   mutant win_sq b=60 P=3: {'instances': 94, 'pairs': 396, 'pinned_fail': 359, 'strong_pairs_kept': 373}
+   mutant win_m1 b=60 P=3: {'instances': 15, 'pairs': 28, 'pinned_fail': 5, 'strong_pairs_kept': 21}
+   mutant win_p1 b=60 P=3: {'instances': 21, 'pairs': 40, 'pinned_fail': 7, 'strong_pairs_kept': 37}
+   mutant y_Qs1 b=60 P=3: {'instances': 328, 'pairs': 630, 'pinned_fail': 358, 'strong_pairs_kept': 518}
+   mutant none b=60 P=4: {'instances': 5, 'pairs': 5, 'pinned_fail': 0, 'strong_pairs_kept': 5}
+   mutant win_sq b=60 P=4: {'instances': 88, 'pairs': 105, 'pinned_fail': 100, 'strong_pairs_kept': 105}
+   mutant win_m1 b=60 P=4: {'instances': 8, 'pairs': 8, 'pinned_fail': 3, 'strong_pairs_kept': 8}
+   mutant win_p1 b=60 P=4: {'instances': 9, 'pairs': 9, 'pinned_fail': 4, 'strong_pairs_kept': 9}
+   mutant y_Qs1 b=60 P=4: {'instances': 96, 'pairs': 99, 'pinned_fail': 54, 'strong_pairs_kept': 97}
+   mutant none b=90 P=5: {'instances': 30, 'pairs': 30, 'pinned_fail': 0, 'strong_pairs_kept': 30}
+   mutant win_sq b=90 P=5: {'instances': 1432, 'pairs': 1664, 'pinned_fail': 1638, 'strong_pairs_kept': 1653}
+   mutant win_m1 b=90 P=5: {'instances': 31, 'pairs': 31, 'pinned_fail': 13, 'strong_pairs_kept': 31}
+   mutant win_p1 b=90 P=5: {'instances': 35, 'pairs': 36, 'pinned_fail': 18, 'strong_pairs_kept': 36}
+   mutant y_Qs1 b=90 P=5: {'instances': 24, 'pairs': 24, 'pinned_fail': 13, 'strong_pairs_kept': 24}

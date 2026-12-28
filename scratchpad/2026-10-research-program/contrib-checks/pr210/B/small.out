@@ -1,0 +1,56 @@
+--  b=30 P=3 Q=10 s=3: eta scanned 27, V-suffixes 6, groups 6, largest [1, 1, 1, 1, 1]
+   prefix rows in band (multiples of P^(2s)): 19
+   groups admitting an instance with L >= 1: 0
+   no instance
+--  b=60 P=3 Q=20 s=6: eta scanned 729, V-suffixes 33, groups 33, largest [1, 1, 1, 1, 1]
+   prefix rows in band (multiples of P^(2s)): 43896
+   groups admitting an instance with L >= 1: 21
+   instance |Y|=1 L=3 |X|=10 t=6 r=53 keys=10 (2^b=1152921504606846976) incidence 6 >= |Y|L=3; keys passing both bounds 6; pairs 6 passfail 0 strong-test losses 3
+     Y=[512000000] X[:3]=[24364975527, 26340341724, 26559826857] E=[12, 13, 20, 22, 33, 36, 37, 40, 41, 46, 49, 50]
+   instance |Y|=1 L=3 |X|=10 t=4 r=55 keys=10 (2^b=1152921504606846976) incidence 3 >= |Y|L=3; keys passing both bounds 3; pairs 3 passfail 0 strong-test losses 0
+   instance |Y|=1 L=3 |X|=8 t=28 r=31 keys=8 (2^b=1152921504606846976) incidence 4 >= |Y|L=3; keys passing both bounds 4; pairs 4 passfail 0 strong-test losses 1
+   all 21 instances: {'inst': 21, 'pairs': 42, 'passfail': 0, 'inputfail': 0, 'keyfail': 0, 'forced_eq_fail': 0, 'strongloss': 6, 'nogood': 0}
+   mutants (X of first instance, 40 suffixes): {'pairs': 400, 'swap_order': 400, 'swap_win_sq': 400, 'win_m1': 0, 'win_p1': 400, 'y_not_Qs': 0, 'y_not_Qs_window': 389}
+   time 0.1s
+--  b=60 P=4 Q=15 s=6: eta scanned 4096, V-suffixes 105, groups 105, largest [1, 1, 1, 1, 1]
+   prefix rows in band (multiples of P^(2s)): 1390
+   groups admitting an instance with L >= 1: 5
+   instance |Y|=1 L=1 |X|=3 t=34 r=25 keys=3 (2^b=1152921504606846976) incidence 1 >= |Y|L=1; keys passing both bounds 1; pairs 1 passfail 0 strong-test losses 0
+     Y=[945421875] X[:3]=[25182601216, 26172456960, 45969571840] E=[4, 15, 20, 24, 27, 30, 33, 36, 39, 41, 45, 55]
+   instance |Y|=1 L=1 |X|=2 t=43 r=16 keys=2 (2^b=1152921504606846976) incidence 1 >= |Y|L=1; keys passing both bounds 1; pairs 1 passfail 0 strong-test losses 0
+   instance |Y|=1 L=1 |X|=1 t=52 r=7 keys=1 (2^b=1152921504606846976) incidence 1 >= |Y|L=1; keys passing both bounds 1; pairs 1 passfail 0 strong-test losses 0
+   all 5 instances: {'inst': 5, 'pairs': 5, 'passfail': 0, 'inputfail': 0, 'keyfail': 0, 'forced_eq_fail': 0, 'strongloss': 0, 'nogood': 0}
+   mutants (X of first instance, 40 suffixes): {'pairs': 120, 'swap_order': 120, 'swap_win_sq': 120, 'win_m1': 0, 'win_p1': 80, 'y_not_Qs': 0, 'y_not_Qs_window': 112}
+   time 0.0s
+--  b=60 P=5 Q=12 s=6: eta scanned 15625, V-suffixes 957, groups 957, largest [1, 1, 1, 1, 1]
+   prefix rows in band (multiples of P^(2s)): 96
+   groups admitting an instance with L >= 1: 10
+   instance |Y|=1 L=1 |X|=1 t=41 r=18 keys=1 (2^b=1152921504606846976) incidence 1 >= |Y|L=1; keys passing both bounds 1; pairs 1 passfail 0 strong-test losses 0
+     Y=[361304064] X[:3]=[28564453125] E=[2, 3, 14, 17, 21, 24, 35, 36, 40, 43, 49, 50]
+   instance |Y|=1 L=1 |X|=1 t=26 r=33 keys=1 (2^b=1152921504606846976) incidence 1 >= |Y|L=1; keys passing both bounds 1; pairs 1 passfail 0 strong-test losses 0
+   instance |Y|=1 L=1 |X|=1 t=33 r=26 keys=1 (2^b=1152921504606846976) incidence 1 >= |Y|L=1; keys passing both bounds 1; pairs 1 passfail 0 strong-test losses 0
+   all 10 instances: {'inst': 10, 'pairs': 10, 'passfail': 0, 'inputfail': 0, 'keyfail': 0, 'forced_eq_fail': 0, 'strongloss': 0, 'nogood': 0}
+   mutants (X of first instance, 40 suffixes): {'pairs': 40, 'swap_order': 40, 'swap_win_sq': 40, 'win_m1': 0, 'win_p1': 40, 'y_not_Qs': 0, 'y_not_Qs_window': 32}
+   time 0.0s
+--  b=90 P=2 Q=45 s=9: eta scanned 512, V-suffixes 0, groups 0, largest []
+   prefix rows in band (multiples of P^(2s)): 738945940018
+   groups admitting an instance with L >= 1: 0
+   no instance
+--  b=90 P=5 Q=18 s=9: eta scanned 200000, V-suffixes 3078, groups 3078, largest [1, 1, 1, 1, 1]
+   prefix rows in band (multiples of P^(2s)): 50780
+   groups admitting an instance with L >= 1: 85
+   instance |Y|=1 L=2 |X|=2 t=33 r=56 keys=2 (2^b=1237940039285380274899124224) incidence 2 >= |Y|L=2; keys passing both bounds 2; pairs 2 passfail 0 strong-test losses 0
+     Y=[5621303929738752] X[:3]=[247753143310546875, 300037384033203125] E=[10, 14, 18, 29, 35, 38, 42, 54, 57, 59, 61, 64, 67, 69, 75, 85, 87, 89]
+   instance |Y|=1 L=2 |X|=2 t=25 r=64 keys=2 (2^b=1237940039285380274899124224) incidence 2 >= |Y|L=2; keys passing both bounds 2; pairs 2 passfail 0 strong-test losses 0
+   instance |Y|=1 L=2 |X|=2 t=28 r=61 keys=2 (2^b=1237940039285380274899124224) incidence 2 >= |Y|L=2; keys passing both bounds 2; pairs 2 passfail 0 strong-test losses 0
+   all 85 instances: {'inst': 85, 'pairs': 89, 'passfail': 0, 'inputfail': 0, 'keyfail': 0, 'forced_eq_fail': 0, 'strongloss': 1, 'nogood': 0}
+   mutants (X of first instance, 40 suffixes): {'pairs': 80, 'swap_order': 80, 'swap_win_sq': 80, 'win_m1': 0, 'win_p1': 80, 'y_not_Qs': 0, 'y_not_Qs_window': 69}
+   time 1.2s
+--  b=90 P=9 Q=10 s=9: eta scanned 200000, V-suffixes 2651, groups 2651, largest [1, 1, 1, 1, 1]
+   prefix rows in band (multiples of P^(2s)): 1
+   groups admitting an instance with L >= 1: 0
+   no instance
+--  b=120 P=8 Q=15 s=12: eta scanned 200000, V-suffixes 701, groups 701, largest [1, 1, 1, 1, 1]
+   prefix rows in band (multiples of P^(2s)): 944
+   groups admitting an instance with L >= 1: 0
+   no instance

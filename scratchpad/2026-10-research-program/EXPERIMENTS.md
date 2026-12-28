@@ -527,7 +527,54 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
-## C4.38 Conjecture 4, family G: the leading lists are counted for every alphabet of 7s digits, and the family is reduced to an internal suffix count V (contributed by Lumen; pull request 208, issue 207; a written argument read twice here, no error, no counterexample, no failing step; conditional on C4.37; local steps in Lean, compiled here unmodified; thresholds and constants not effective; no lower bound on V; no all-pass rectangle; nothing about conjecture 4) (2026-12-27; `contrib/lumen/full-heads/`; checks `contrib-checks/pr208/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27g.md`; Lean compile `contrib-checks/compile-2026-12-27g/REPORT.md`)
+## C4.39 Conjecture 4, the selection step of C4.38 in Lean: from per-column counts to a rectangle every pair of which passes the pinned join (contributed by Lumen; pull request 210, issue 209; compiled here unmodified; read twice here, no error, no gap, no unsatisfiable hypothesis; NOT audited in the sense of the Z12 audits; C4.38 is not thereby compiled; nothing about conjecture 4) (2026-12-27; `contrib/lumen/selected-masks/`; checks `contrib-checks/pr210/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27h.md`; Lean compile `contrib-checks/compile-2026-12-27h/REPORT.md`)
+
+- **Limits first.** One step of C4.38 in Lean, nothing more. Compiled here unmodified and read twice, but not audited in the
+  sense of the audits of Z12 (no fresh build of the dependencies, no second kernel); the objects are the pinned definitions as
+  elaborated in a module `Pinned` made by hand from our copies of the pinned files (verbatim text, narrower imports), not the
+  upstream package. **Not claimed:** that C4.38 is compiled (its count (1) and its dependence on C4.37, the fit of X, Y, L to the
+  hypotheses, the grouping of the suffixes by residue and set, the absorption of constants and the necessity direction stay
+  written); any all-pass rectangle at a large base; any bound on V; anything about statement (b) of C4.32 beyond the level of
+  this one step; anything about conjecture 4.
+- **The statement** (theorem `Lumen.Selected.rectangle`, as the compile report gives it in ordinary mathematics): for b = PQ =
+  10s, s > 0, residues r + t ≡ 0 mod b − 1, nonempty finite sets X, Y, a finite set E and L > 0; every x in X with P^(2s) | x,
+  b^s ≤ 2x < 2b^s, x ≡ r, the leading list H(x) without repeats and missing E; every y in Y with Q^s | y, y < b^s, y ≡ t, the
+  low list E(y) without repeats, of set exactly E, missing the window W(y); and for every y in Y at least L rows x of X with
+  H(x) missing W(y). Then there are K, A ⊆ X, B ⊆ Y with L ≤ 2·2^b·|A|, |Y|·L ≤ 2·|X|·|B|, valid `JoinInput` lists, the key (the
+  set of the common leading digits D(x)) equal to K on A, and `JoinPasses` for every pair of A × B. Inside: `forced_exact` (the
+  forced list is E(y) ++ D(x), in that order), `band` (sieve membership on the band [1/2, 1)), `masked` (the pair passes when
+  only the key misses the window), `keys` (at most 2^b keys), `select_key` (the incidence count).
+- **Level.** Lean 4.36.0, Mathlib `fc4f59e5`; compiled with warnings as errors, with `Pinned` made as the contributed script
+  describes (the extraction of C4.38 plus `JoinInput`); nine public declarations on exactly propext, Classical.choice,
+  Quot.sound; the scripts read, not run. Referee A read the Lean and the notes line by line with every inequality in exact
+  integers; referee B worked from the foundations with its own transcription of the pinned definitions.
+- **What it does to C4.38.** Its gap (3) ("that every pair of the selected rectangle passes is a written step") and the
+  selection behind its display (2) are now a compiled step. Both referees name the X, Y, E, r, t, L of §4 of the notes of
+  C4.38 that meet the hypotheses; the band of C4.38, [1/2, 199/200), lies inside the theorem's [1/2, 1).
+- **Statement against notes.** The printed statement matches the notes on every hypothesis and conclusion. One sentence of
+  the notes describes the proof, not the theorem: the conclusion does not say that A is the whole fibre of K or that B is the
+  set of columns whose window misses K; nothing the record needs is lost (nonemptiness follows from the bounds). Minor:
+  |X| > 0 is redundant; no coprimality and no bound on P are needed (the theorem is more general than family G); only residues
+  with r + t ≡ 0.
+- **Satisfiable hypotheses** (referee B's programs; referee A found the first instance separately). Instances in which every
+  hypothesis holds as read from the Lean text at b = 60 with (P, Q) = (3, 20), (4, 15), (5, 12) and at b = 90 with (5, 18); none
+  at (30; 3, 10), (90; 2, 45), (90; 9, 10), (120; 8, 15). At (60; 3, 20): |X| = 16 of 744 rows of the class, |Y| = 1, L = 4;
+  seven keys meet both bounds, all seven pairs pass the pinned join and `JoinInput` holds, three of them with H(x) meeting
+  W(y) (the distinction between D and H is real; the contributed control pair is one of the three). Mutants fail as
+  required: the stronger test (all of H misses W) rejects 3 of 7 and 9 of 44 pairs that the pinned join passes; the window
+  taken from the square 359 of 396 pinned failures; the window one position low 5 of 28, one high 7 of 40; y divisible by
+  Q^(s−1) only 358 of 630; square and cube swapped breaks `forced_exact` on every pair. **A limit:** at every small base the
+  largest group of suffixes has one element (|Y| = 1), so the two size bounds are not exercised by real data; `select_key`
+  was tested on 2,336 random synthetic instances, 0 failures. No small base meets the hypotheses of C4.38 itself.
+- **Rule notes of the checks.** Referee A: one Python edit on ivory without the limits, one script run without `-I` to import its
+  own file, its small computations on ivory rather than on the second machine. Referee B: one clock reading and one look at a
+  detached run before its due time (it had finished); the time in its `FIRST.md` from a reading in the previous call; it left
+  its five output files on the second machine, and the coordinator copied them into `contrib-checks/pr210/B/` unchanged (its
+  report's sentence on the outputs predates that). The compile agent: four compiles in one call (each alone under the lock),
+  started while ivory's load was 3.18 (no compute on ivory); the harness declined its write of the report, which the
+  coordinator recorded from the returned text (marked in the file).
+
+## C4.38 Conjecture 4, family G: the leading lists are counted for every alphabet of 7s digits, and the family is reduced to an internal suffix count V [2026-12-27: its gap (3) and the selection behind display (2) are a compiled step, C4.39; C4.38 itself is not compiled] (contributed by Lumen; pull request 208, issue 207; a written argument read twice here, no error, no counterexample, no failing step; conditional on C4.37; local steps in Lean, compiled here unmodified; thresholds and constants not effective; no lower bound on V; no all-pass rectangle; nothing about conjecture 4) (2026-12-27; `contrib/lumen/full-heads/`; checks `contrib-checks/pr208/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27g.md`; Lean compile `contrib-checks/compile-2026-12-27g/REPORT.md`)
 
 - **Limits first.** A written argument, contributed; read line by line with exact arithmetic by referee A, rebuilt from the
   foundations with its own programs by referee B: both "proved, with the gaps filled". **Conditional on C4.37** (the estimate

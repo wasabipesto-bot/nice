@@ -1,0 +1,58 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entry C4.39 above C4.38",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 392,
+  "old": "                    \"contrib-checks/pr210/\", \"contrib-checks/compile-2026-12-27h/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "1(e) under check",
+  "new": "nothing",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 208 are checked and recorded;",
+  "new": "Pull requests\n  46 to 210 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 265,
+  "old": "rectangles at scale b^Ω(s) exist there if and only if the internal suffix count V is of that scale; a written argument,\n  conditional on C4.37; local steps in Lean; no lower bound on V (`contrib/lumen/full-heads/`; `EXPERIMENTS.md` C4.38).\n",
+  "new": "rectangles at scale b^Ω(s) exist there if and only if the internal suffix count V is of that scale; a written argument,\n  conditional on C4.37, with the selection step compiled (C4.39); no lower bound on V (`contrib/lumen/full-heads/`;\n  `EXPERIMENTS.md` C4.38).\n- **The selection step of C4.38 in Lean** (contributed by Lumen, pull request 210, checked twice here and compiled:\n  `contrib-checks/pr210/`): from per-column counts to a rectangle every pair of which passes the pinned join\n  (`Lumen.Selected.rectangle`); one step only, C4.38 itself stays written (`contrib/lumen/selected-masks/`; `EXPERIMENTS.md`\n  C4.39).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 304,
+  "old": "contributed, conditional on C4.37), and **V is the open quantity** (item 9 below);",
+  "new": "contributed, conditional on C4.37; its selection step compiled, C4.39), and **V is the open quantity** (item 9 below);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 372,
+  "old": "9. **A lower bound for V on family G** (item 1 (b); C4.38):",
+  "new": "9. **A lower bound for V on family G** (claimed, issue 211; item 1 (b); C4.38, its selection step compiled in C4.39):",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "One separated family is reduced on paper to an internal suffix count V, conditional on C4.37 (C4.38, contributed, read twice; V itself is open).",
+  "new": "One separated family is reduced on paper to an internal suffix count V, conditional on C4.37 (C4.38, contributed, read twice; its selection step compiled, C4.39; V itself is open).",
+  "times": 1
+ }
+]

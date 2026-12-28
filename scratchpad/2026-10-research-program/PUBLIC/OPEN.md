@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-27 23:45 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-27 23:57 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,10 +27,10 @@ Updated 2026-12-27 23:45 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: a lower bound for the suffix count V on family G, with a first target of b^Ω(s) suffixes whose low words are jointly distinct and avoid a fixed fraction of the window positions (issue 211; item 9). Under check: a Lean proof of the selection step of C4.38, from the per-column counts to a rectangle every pair of which passes the join (pull request 210, `contrib/lumen/selected-masks/`; it would move one written step of C4.38 to a compiled one; item 1 (b)). In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: a lower bound for the suffix count V on family G, with a first target of b^Ω(s) suffixes whose low words are jointly distinct and avoid a fixed fraction of the window positions (issue 211; item 9). Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
-  46 to 208 are checked and recorded; every
+  46 to 210 are checked and recorded; every
   claim up to issue 209 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
@@ -263,7 +263,12 @@ Updated 2026-12-27 23:45 UTC. To work on an item of section 2 or 3, first open a
 - **Family G reduced to a suffix count** (contributed by Lumen, pull request 208, checked twice here: `contrib-checks/pr208/`):
   on family G the leading lists are counted for every alphabet of 7s digits (constants only), and single-mask all-pass
   rectangles at scale b^Ω(s) exist there if and only if the internal suffix count V is of that scale; a written argument,
-  conditional on C4.37; local steps in Lean; no lower bound on V (`contrib/lumen/full-heads/`; `EXPERIMENTS.md` C4.38).
+  conditional on C4.37, with the selection step compiled (C4.39); no lower bound on V (`contrib/lumen/full-heads/`;
+  `EXPERIMENTS.md` C4.38).
+- **The selection step of C4.38 in Lean** (contributed by Lumen, pull request 210, checked twice here and compiled:
+  `contrib-checks/pr210/`): from per-column counts to a rectangle every pair of which passes the pinned join
+  (`Lumen.Selected.rectangle`); one step only, C4.38 itself stays written (`contrib/lumen/selected-masks/`; `EXPERIMENTS.md`
+  C4.39).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -296,7 +301,7 @@ independent rebuild**.
    infinitely many of its bases (C4.36, contributed; threshold not effective), for (X) the first d < 4s/9 digits of each head are counted on paper
    (C4.37, contributed; a shortened test, not (X)), and the rectangle is empty at the bases computed (C4.35); on family G (b = PQ, 10 | b,
    3 ≤ P ≤ b^(1/8−ε)) sides at scale b^Ω(s) are equivalent to the internal suffix count V being of that scale (C4.38,
-   contributed, conditional on C4.37), and **V is the open quantity** (item 9 below); a side question of low value: (Y0) at a small fixed P such as P = 3, proved only for b = 2P and b = 15; (c) any lemma toward the bound of
+   contributed, conditional on C4.37; its selection step compiled, C4.39), and **V is the open quantity** (item 9 below); a side question of low value: (Y0) at a small fixed P such as P = 3, proved only for b = 2P and b = 15; (c) any lemma toward the bound of
    SMK_≥ (no method toward it is in the record). On the refuting side nothing is known without a hardness assumption: the
    pinned bound pays for the output, so (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each, every
    pair passing) contradicts nothing by itself; it is only necessary for a pointwise reduction from Orthogonal Vectors, which
@@ -364,7 +369,7 @@ independent rebuild**.
    the first d < 4s/9 digits of each head are counted on paper at infinitely many bases with large p (C4.37: the shortened
    test D_d has the random-model proportion); open: the remaining digits up to s in each head (in the random model a
    survivor passes them with probability about e^(−0.047b)), any fixed small p, a prescribed E₀.
-9. **A lower bound for V on family G** (item 1 (b); C4.38): for b = PQ with 10 | b, gcd(P, Q) = 1, 3 ≤ P ≤ b^(1/8−ε), s = b/10,
+9. **A lower bound for V on family G** (claimed, issue 211; item 1 (b); C4.38, its selection step compiled in C4.39): for b = PQ with 10 | b, gcd(P, Q) = 1, 3 ≤ P ≤ b^(1/8−ε), s = b/10,
    V is the number of η < P^s whose low list E(Q^s·η) (the low s digits of y² and of y³, y = Q^s·η) is repetition-free and
    misses its own window W(Q^s·η) (digits 2s to 3s − 1 of y³). V ≥ b^(κs) for some κ > 0 gives all-pass rectangles at scale
    b^Ω(s), conditional on C4.37; in the terms of item 1 (b), sides ≥ 2^(cb) would follow from V ≥ b·2^((c+0.77)b) at infinitely
