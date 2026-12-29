@@ -1,0 +1,189 @@
+start 2026-12-29T07:29:28Z module Check244 (warningAsError)
+free: total 15 avail 14
+a5887896c101fcf3d4d8ff1a334cde525836bca30427ee43d93aaf39e46f8700  mine/Check244.lean
+structure Lumen.Completions.Bins (p R : ℕ) (S : Finset ℕ) (L U : ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.Completions.Bins.cap : L ≤ p
+  Lumen.Completions.Bins.sizes : ∀ s < R,
+      L ≤ (Lumen.Completions.binDigits p R S s).card ∧ (Lumen.Completions.binDigits p R S s).card ≤ U
+constructor:
+  Lumen.Completions.Bins.mk {p R : ℕ} {S : Finset ℕ} {L U : ℕ} (cap : L ≤ p)
+    (sizes : ∀ s < R, L ≤ (Lumen.Completions.binDigits p R S s).card ∧ (Lumen.Completions.binDigits p R S s).card ≤ U) :
+    Lumen.Completions.Bins p R S L U
+def Lumen.Completions.good : ℕ → ℕ → Finset ℕ → ℕ → Prop :=
+fun b n S x => (∀ i < n, Lumen.Narrow.digit b i x ∈ S) ∧ ¬Lumen.Narrow.repeats b n x
+def Lumen.Completions.early : ℕ → ℕ → Finset ℕ → Finset ℕ → ℕ × ℕ → Prop :=
+fun b n S F xy => Lumen.Completions.good b n S xy.1 ∧ Lumen.Completions.good b n S xy.2 ∧ Lumen.Narrow.clean b n F xy
+def Lumen.Completions.event : ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → ℕ × ℕ → Prop :=
+fun b n z S F xy =>
+  Lumen.Narrow.digit b n xy.1 = z ∧
+    Lumen.Completions.good b (n + 1) S xy.1 ∧
+      Lumen.Completions.good b (n + 1) S xy.2 ∧
+        ¬Lumen.Narrow.meets b (n + 1) xy.1 xy.2 ∧ ¬Lumen.Narrow.hits b n F xy.1 ∧ ¬Lumen.Narrow.hits b n F xy.2
+def Lumen.Completions.letters : ℕ → ℕ → ℕ → Finset ℕ :=
+fun b n x => Finset.image (fun i => Lumen.Narrow.digit b i x) (Finset.range n)
+def Lumen.Completions.blocked : ℕ → ℕ → ℕ → ℕ × ℕ → Finset ℕ :=
+fun b n z xy => insert z (Lumen.Completions.letters b n xy.1 ∪ Lumen.Completions.letters b n xy.2)
+def Lumen.Completions.baseSet : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → Finset (ℕ × ℕ) :=
+fun p R n A B z S F =>
+  have X := Lumen.Narrow.words p R n R (Lumen.Narrow.residue p R n A z);
+  have Y := Lumen.Narrow.words p R n 1 B;
+  Finset.filter (Lumen.Narrow.clean (p * R) n F)
+    (Finset.filter (Lumen.Completions.good (p * R) n S) X ×ˢ Finset.filter (Lumen.Completions.good (p * R) n S) Y)
+def Lumen.Completions.extra : ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → ℕ × ℕ → Finset ℕ :=
+fun p R n B z S xy => {d ∈ S \ Lumen.Completions.blocked (p * R) n z xy | d < p * R ∧ Lumen.Narrow.fits p R n B d xy.2}
+def Lumen.Completions.pairs : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → Finset (ℕ × ℕ) :=
+fun p R n A B z S F =>
+  Finset.filter (Lumen.Completions.event (p * R) n z S F)
+    (Lumen.Narrow.words p R (n + 1) 1 A ×ˢ Lumen.Narrow.words p R (n + 1) 1 B)
+def Lumen.Completions.pack : ℕ → ℕ → ℕ → Lumen.Completions.Triple → ℕ × ℕ :=
+fun b n z a => (a.fst.1 + b ^ n * z, a.fst.2 + b ^ n * a.snd)
+def Lumen.Completions.unpack : ℕ → ℕ → ℕ × ℕ → Lumen.Completions.Triple :=
+fun b n v => ⟨(v.1 % b ^ n, v.2 % b ^ n), Lumen.Narrow.digit b n v.2⟩
+def Lumen.Completions.binDigits : ℕ → ℕ → Finset ℕ → ℕ → Finset ℕ :=
+fun p R S s => {d ∈ S | d < p * R ∧ d % R = s}
+@[reducible] def Lumen.Completions.Triple : Type :=
+(_ : ℕ × ℕ) × ℕ
+def Lumen.Narrow.words : ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ :=
+fun p R n D a => Lumen.Narrow.band ((p * R) ^ n) (R ^ n * D) a
+def Lumen.Narrow.residue : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p R n C s => Lumen.Narrow.shift C ((p * R) ^ n * s) (R ^ (n + 1))
+def Lumen.Narrow.digit : ℕ → ℕ → ℕ → ℕ :=
+fun b i x => x / b ^ i % b
+def Lumen.Narrow.hits : ℕ → ℕ → Finset ℕ → ℕ → Prop :=
+fun b n F x => ∃ i < n, Lumen.Narrow.digit b i x ∈ F
+def Lumen.Narrow.meets : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun b n x y => ∃ i < n, ∃ j < n, Lumen.Narrow.digit b i x = Lumen.Narrow.digit b j y
+def Lumen.Narrow.clean : ℕ → ℕ → Finset ℕ → ℕ × ℕ → Prop :=
+fun b n F xy => ¬Lumen.Narrow.hits b n F xy.1 ∧ ¬Lumen.Narrow.hits b n F xy.2 ∧ ¬Lumen.Narrow.meets b n xy.1 xy.2
+structure Lumen.Narrow.Tests (p b n C : ℕ) (W : Finset ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.Narrow.Tests.atom : ∀ j < n,
+      ∀ (z : ℕ), ∀ S ⊆ W, (∀ x ∈ S, Lumen.Narrow.digit b j x = z) → S.card * p ≤ C * W.card
+  Lumen.Narrow.Tests.collision : ∀ (i j : ℕ),
+      i < j → j < n → ∀ S ⊆ W, (∀ x ∈ S, Lumen.Narrow.digit b i x = Lumen.Narrow.digit b j x) → S.card * p ≤ C * W.card
+constructor:
+  Lumen.Narrow.Tests.mk {p b n C : ℕ} {W : Finset ℕ}
+    (atom : ∀ j < n, ∀ (z : ℕ), ∀ S ⊆ W, (∀ x ∈ S, Lumen.Narrow.digit b j x = z) → S.card * p ≤ C * W.card)
+    (collision :
+      ∀ (i j : ℕ),
+        i < j →
+          j < n → ∀ S ⊆ W, (∀ x ∈ S, Lumen.Narrow.digit b i x = Lumen.Narrow.digit b j x) → S.card * p ≤ C * W.card) :
+    Lumen.Narrow.Tests p b n C W
+structure Lumen.Narrow.Windows (p R n k t : ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.Narrow.Windows.enough : 2 * (R ^ n * R) ≤ (p * R) ^ n
+  Lumen.Narrow.Windows.low : R ^ n * R * p ^ (n - k) ≤ (p * R) ^ n
+  Lumen.Narrow.Windows.top : R ^ n * R ≤ (p * R) ^ (n - t)
+  Lumen.Narrow.Windows.cross : R ^ n * R * p ^ (n - t) ≤ (p * R) ^ (n - k)
+constructor:
+  Lumen.Narrow.Windows.mk {p R n k t : ℕ} (enough : 2 * (R ^ n * R) ≤ (p * R) ^ n)
+    (low : R ^ n * R * p ^ (n - k) ≤ (p * R) ^ n) (top : R ^ n * R ≤ (p * R) ^ (n - t))
+    (cross : R ^ n * R * p ^ (n - t) ≤ (p * R) ^ (n - k)) : Lumen.Narrow.Windows p R n k t
+Lumen.Narrow.product_loss {b p n C D : ℕ} {X Y : Finset ℕ} (hx : Lumen.Narrow.Tests p b n C X)
+  (hy : Lumen.Narrow.Tests p b n D Y) (F : Finset ℕ) {X' Y' : Finset ℕ} (sx : X' ⊆ X) (sy : Y' ⊆ Y) :
+  have G := Finset.filter (Lumen.Narrow.clean b n F) (X' ×ˢ Y');
+  G.card ≤ X'.card * Y'.card ∧ X'.card * Y'.card * p ≤ G.card * p + (n * n * D + n * F.card * (C + D)) * X.card * Y.card
+Lumen.Narrow.narrow_tests {p R n k t : ℕ} (a : ℕ) (hp : 0 < p) (hr : 0 < R) (hc : R.Coprime p)
+  (hw : Lumen.Narrow.Windows p R n k t) : Lumen.Narrow.Tests p (p * R) n 4 (Lumen.Narrow.words p R n R a)
+Lumen.Narrow.ordinary_tests {p R : ℕ} (n a : ℕ) (hp : 0 < p) (hr : 0 < R) (hc : R.Coprime p) :
+  Lumen.Narrow.Tests p (p * R) n 1 (Lumen.Narrow.words p R n 1 a)
+Lumen.Completions.size (b n z : ℕ) (xy : ℕ × ℕ) : (Lumen.Completions.blocked b n z xy).card ≤ 2 * n + 1
+'Lumen.Completions.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.mem_letters {n b x v : ℕ} :
+  v ∈ Lumen.Completions.letters b n x ↔ ∃ i < n, Lumen.Narrow.digit b i x = v
+'Lumen.Completions.mem_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.next_good {n : ℕ} {S : Finset ℕ} {b x : ℕ} :
+  Lumen.Completions.good b (n + 1) S x ↔
+    Lumen.Completions.good b n S x ∧
+      Lumen.Narrow.digit b n x ∈ S ∧ Lumen.Narrow.digit b n x ∉ Lumen.Completions.letters b n x
+'Lumen.Completions.next_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.next_apart {n b x y : ℕ} :
+  ¬Lumen.Narrow.meets b (n + 1) x y ↔
+    ¬Lumen.Narrow.meets b n x y ∧
+      Lumen.Narrow.digit b n x ∉ Lumen.Completions.letters b n y ∧
+        Lumen.Narrow.digit b n y ∉ Lumen.Completions.letters b n x ∧ Lumen.Narrow.digit b n y ≠ Lumen.Narrow.digit b n x
+'Lumen.Completions.next_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.avoid {n z : ℕ} {F : Finset ℕ} {b x : ℕ} (h : ¬Lumen.Narrow.hits b n F x) (hz : z ∈ F) :
+  z ∉ Lumen.Completions.letters b n x
+'Lumen.Completions.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.remove_last {n z : ℕ} {S F : Finset ℕ} {b x y : ℕ} (hs : z ∈ S) (hf : z ∈ F) :
+  Lumen.Completions.event b n z S F (x, y) ↔
+    Lumen.Narrow.digit b n x = z ∧
+      Lumen.Completions.early b n S F (x, y) ∧ Lumen.Narrow.digit b n y ∈ S \ Lumen.Completions.blocked b n z (x, y)
+'Lumen.Completions.remove_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.stable {n z : ℕ} {S F : Finset ℕ} {b x y v w : ℕ} (hx : x ≡ v [MOD b ^ n]) (hy : y ≡ w [MOD b ^ n]) :
+  (Lumen.Completions.early b n S F (x, y) ↔ Lumen.Completions.early b n S F (v, w)) ∧
+    Lumen.Completions.blocked b n z (x, y) = Lumen.Completions.blocked b n z (v, w)
+'Lumen.Completions.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.mem_base {p R n A B z : ℕ} {S F : Finset ℕ} {x y : ℕ} (hr : 0 < R) :
+  (x, y) ∈ Lumen.Completions.baseSet p R n A B z S F ↔
+    x < (p * R) ^ n ∧
+      Lumen.Narrow.fits p R n A z x ∧ y ∈ Lumen.Narrow.words p R n 1 B ∧ Lumen.Completions.early (p * R) n S F (x, y)
+'Lumen.Completions.mem_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.split_word {p R n A x : ℕ} (hp : 0 < p) (hr : 0 < R) (h : x ∈ Lumen.Narrow.words p R (n + 1) 1 A) :
+  have b := p * R;
+  have d := Lumen.Narrow.digit b n x;
+  x % b ^ n ∈ Lumen.Narrow.words p R n 1 A ∧ d < b ∧ Lumen.Narrow.fits p R n A d (x % b ^ n) ∧ x % b ^ n + b ^ n * d = x
+'Lumen.Completions.split_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.attach_word {p R n A x d : ℕ} (hx : x < (p * R) ^ n) (hd : d < p * R)
+  (h : Lumen.Narrow.fits p R n A d x) :
+  have v := x + (p * R) ^ n * d;
+  v ∈ Lumen.Narrow.words p R (n + 1) 1 A ∧ v % (p * R) ^ n = x ∧ Lumen.Narrow.digit (p * R) n v = d
+'Lumen.Completions.attach_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.forward {p R n A B z : ℕ} {S F : Finset ℕ} (hr : 0 < R) (hz : z < p * R) (hs : z ∈ S) (hf : z ∈ F)
+  {a : Lumen.Completions.Triple}
+  (ha : a ∈ (Lumen.Completions.baseSet p R n A B z S F).sigma (Lumen.Completions.extra p R n B z S)) :
+  Lumen.Completions.pack (p * R) n z a ∈ Lumen.Completions.pairs p R n A B z S F ∧
+    Lumen.Completions.unpack (p * R) n (Lumen.Completions.pack (p * R) n z a) = a
+'Lumen.Completions.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.backward {p R n A B z : ℕ} {S F : Finset ℕ} (hp : 0 < p) (hr : 0 < R) (hs : z ∈ S) (hf : z ∈ F)
+  {v : ℕ × ℕ} (hv : v ∈ Lumen.Completions.pairs p R n A B z S F) :
+  Lumen.Completions.unpack (p * R) n v ∈
+      (Lumen.Completions.baseSet p R n A B z S F).sigma (Lumen.Completions.extra p R n B z S) ∧
+    Lumen.Completions.pack (p * R) n z (Lumen.Completions.unpack (p * R) n v) = v
+'Lumen.Completions.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.count_pairs {z : ℕ} {S F : Finset ℕ} (p R n A B : ℕ) (hp : 0 < p) (hr : 0 < R) (hz : z < p * R)
+  (hs : z ∈ S) (hf : z ∈ F) :
+  (Lumen.Completions.pairs p R n A B z S F).card =
+    ∑ xy ∈ Lumen.Completions.baseSet p R n A B z S F, (Lumen.Completions.extra p R n B z S xy).card
+'Lumen.Completions.count_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.in_bin {p R n A B z : ℕ} {S F : Finset ℕ} (hr : 0 < R) (hc : R.Coprime p) {xy : ℕ × ℕ}
+  (h : xy ∈ Lumen.Completions.baseSet p R n A B z S F) :
+  ∃ s < R,
+    Lumen.Completions.extra p R n B z S xy =
+      Lumen.Completions.binDigits p R S s \ Lumen.Completions.blocked (p * R) n z xy
+'Lumen.Completions.in_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.per_prefix {p R n A B z : ℕ} {S F : Finset ℕ} {L U : ℕ} (hr : 0 < R) (hc : R.Coprime p)
+  (hb : Lumen.Completions.Bins p R S L U) {xy : ℕ × ℕ} (h : xy ∈ Lumen.Completions.baseSet p R n A B z S F) :
+  L ≤ (Lumen.Completions.extra p R n B z S xy).card + (2 * n + 1) ∧ (Lumen.Completions.extra p R n B z S xy).card ≤ U
+'Lumen.Completions.per_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.sandwich {p R z : ℕ} {S F : Finset ℕ} {L U : ℕ} (n A B : ℕ) (hp : 0 < p) (hr : 0 < R)
+  (hc : R.Coprime p) (hb : Lumen.Completions.Bins p R S L U) (hz : z < p * R) (hs : z ∈ S) (hf : z ∈ F) :
+  have G := Lumen.Completions.baseSet p R n A B z S F;
+  have H := Lumen.Completions.pairs p R n A B z S F;
+  G.card * L ≤ H.card + G.card * (2 * n + 1) ∧ H.card ≤ G.card * U
+'Lumen.Completions.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.thin {a g p L e : ℕ} (h : a * p ≤ g * p + e) (hg : g ≤ a) (hl : L ≤ p) : a * L ≤ g * L + e
+'Lumen.Completions.thin' depends on axioms: [propext, Quot.sound]
+Lumen.Completions.full_hit {p R n k t z : ℕ} {S F : Finset ℕ} {L U : ℕ} (A B : ℕ) (hp : 0 < p) (hr : 0 < R)
+  (hc : R.Coprime p) (hw : Lumen.Narrow.Windows p R n k t) (hb : Lumen.Completions.Bins p R S L U) (hz : z < p * R)
+  (hs : z ∈ S) (hf : z ∈ F) :
+  have X := Lumen.Narrow.words p R n R (Lumen.Narrow.residue p R n A z);
+  have Y := Lumen.Narrow.words p R n 1 B;
+  have a :=
+    (Finset.filter (Lumen.Completions.good (p * R) n S) X).card *
+      (Finset.filter (Lumen.Completions.good (p * R) n S) Y).card;
+  have H := Lumen.Completions.pairs p R n A B z S F;
+  a * L ≤ H.card + (n * n + 5 * n * F.card + (2 * n + 1)) * X.card * Y.card ∧ H.card ≤ a * U
+'Lumen.Completions.full_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Completions.other_slot (p R n A B z : ℕ) (S F : Finset ℕ) :
+  {xy ∈ Lumen.Narrow.words p R (n + 1) 1 A ×ˢ Lumen.Narrow.words p R (n + 1) 1 B |
+        Lumen.Completions.event (p * R) n z S F xy.swap}.card =
+    (Lumen.Completions.pairs p R n B A z S F).card
+'Lumen.Completions.other_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.6 s, peak RSS 1.80 GiB (1883664 KiB), exit 0
+rc 0 end 2026-12-29T07:29:30Z

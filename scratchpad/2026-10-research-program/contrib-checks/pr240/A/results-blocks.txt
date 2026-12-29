@@ -1,0 +1,8 @@
+# exact counts (exact_hit, hit_mean, hit_bound)
+  blocks p=5 R=6 m=4 k=1 l=2: image=formula=class True size 25 wrap True | no-frozen-prefix mutant equal False | mod R^(l+1) equal False
+  blocks p=7 R=4 m=5 k=2 l=2: image=formula=class True size 49 wrap True | no-frozen-prefix mutant equal False | mod R^(l+1) equal False
+  blocks p=5 R=1 m=3 k=1 l=1: image=formula=class True size 5 wrap False | no-frozen-prefix mutant equal True | mod R^(l+1) equal True
+  blocks p=3 R=10 m=4 k=0 l=3: image=formula=class True size 27 wrap True | no-frozen-prefix mutant equal False | mod R^(l+1) equal False
+  blocks p=7 R=9 m=3 k=1 l=2: image=formula=class True size 49 wrap True | no-frozen-prefix mutant equal False | mod R^(l+1) equal False
+  l > m-k: p=5 R=4 m=3 k=1 l=3: image = class mod R^l False; image distinct False
+  l > m-k: p=3 R=2 m=2 k=0 l=3: image = class mod R^l False; image distinct False

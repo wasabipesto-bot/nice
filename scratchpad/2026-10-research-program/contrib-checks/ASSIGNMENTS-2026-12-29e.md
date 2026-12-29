@@ -112,8 +112,8 @@ derivation from the sources, B by exact evaluation with programs of its own):
 ## The compile (report `contrib-checks/compile-2026-12-29e/REPORT.md`)
 
 The three contributed Lean modules, unmodified, against our Mathlib, on eventeo in `~/research/compile1228d/`, by
-the agent that made it, on top of the eighty-one modules built there (the three import `Across` of pull request
-236: the same sources, hashes compared). No new module name is among the eighty-one: check that before copying,
+the agent that made it, on top of the seventy-nine contributed modules built there (this file said eighty-one until the compile counted them: the coordinator's slip) (the three import `Across` of pull request
+236: the same sources, hashes compared). No new module name is among them: check that before copying,
 and if one is, stop and report (never rename a contributed file). READ `reproduce.sh` (do not run it or any
 contributed script; it offers `lake exe cache get` under a variable: never that). The scan of the brief's rule 5
 over the three files first. Order, one file at a time under `flock ~/research/pr-lean.lock`, warnings as errors,

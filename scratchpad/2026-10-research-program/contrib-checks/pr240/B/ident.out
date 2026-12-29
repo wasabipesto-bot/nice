@@ -1,0 +1,35 @@
+== endpoint identity without hypotheses
+{'name': 'id p3 R2 m2 k0 l2 #0', 'p': 3, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1/2'}
+{'name': 'id p3 R2 m2 k0 l2 #1', 'p': 3, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': False, 'under': False, 'RUN_eq_ROLL': True, 'total': '0'}
+{'name': 'id p3 R2 m2 k0 l2 #2', 'p': 3, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': False, 'under': False, 'RUN_eq_ROLL': True, 'total': '0'}
+{'name': 'id p3 R2 m2 k0 l2 #3', 'p': 3, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '0'}
+{'name': 'id p3 R2 m3 k1 l2 #0', 'p': 3, 'R': 2, 'm': 3, 'k': 1, 'l': 2, 'legal': False, 'under': True, 'RUN_eq_ROLL': True, 'total': '0'}
+{'name': 'id p3 R2 m3 k1 l2 #1', 'p': 3, 'R': 2, 'm': 3, 'k': 1, 'l': 2, 'legal': False, 'under': False, 'RUN_eq_ROLL': True, 'total': '0'}
+{'name': 'id p3 R2 m3 k1 l2 #2', 'p': 3, 'R': 2, 'm': 3, 'k': 1, 'l': 2, 'legal': False, 'under': False, 'RUN_eq_ROLL': True, 'total': '0'}
+{'name': 'id p3 R2 m3 k1 l2 #3', 'p': 3, 'R': 2, 'm': 3, 'k': 1, 'l': 2, 'legal': False, 'under': False, 'RUN_eq_ROLL': True, 'total': '0'}
+{'name': 'id p5 R2 m2 k0 l2 #0', 'p': 5, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p5 R2 m2 k0 l2 #1', 'p': 5, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p5 R2 m2 k0 l2 #2', 'p': 5, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': False, 'under': False, 'RUN_eq_ROLL': True, 'total': '0'}
+{'name': 'id p5 R2 m2 k0 l2 #3', 'p': 5, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p5 R3 m3 k1 l2 #0', 'p': 5, 'R': 3, 'm': 3, 'k': 1, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p5 R3 m3 k1 l2 #1', 'p': 5, 'R': 3, 'm': 3, 'k': 1, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p5 R3 m3 k1 l2 #2', 'p': 5, 'R': 3, 'm': 3, 'k': 1, 'l': 2, 'legal': False, 'under': False, 'RUN_eq_ROLL': True, 'total': '10/3'}
+{'name': 'id p5 R3 m3 k1 l2 #3', 'p': 5, 'R': 3, 'm': 3, 'k': 1, 'l': 2, 'legal': False, 'under': False, 'RUN_eq_ROLL': True, 'total': '0'}
+{'name': 'id p7 R4 m2 k0 l2 #0', 'p': 7, 'R': 4, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p7 R4 m2 k0 l2 #1', 'p': 7, 'R': 4, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p7 R4 m2 k0 l2 #2', 'p': 7, 'R': 4, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p7 R4 m2 k0 l2 #3', 'p': 7, 'R': 4, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p5 R6 m2 k1 l1 #0', 'p': 5, 'R': 6, 'm': 2, 'k': 1, 'l': 1, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p5 R6 m2 k1 l1 #1', 'p': 5, 'R': 6, 'm': 2, 'k': 1, 'l': 1, 'legal': False, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p5 R6 m2 k1 l1 #2', 'p': 5, 'R': 6, 'm': 2, 'k': 1, 'l': 1, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p5 R6 m2 k1 l1 #3', 'p': 5, 'R': 6, 'm': 2, 'k': 1, 'l': 1, 'legal': True, 'under': False, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p4 R3 m3 k1 l2 #0', 'p': 4, 'R': 3, 'm': 3, 'k': 1, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p4 R3 m3 k1 l2 #1', 'p': 4, 'R': 3, 'm': 3, 'k': 1, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '7/8'}
+{'name': 'id p4 R3 m3 k1 l2 #2', 'p': 4, 'R': 3, 'm': 3, 'k': 1, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '3/4'}
+{'name': 'id p4 R3 m3 k1 l2 #3', 'p': 4, 'R': 3, 'm': 3, 'k': 1, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '5/6'}
+{'name': 'id p9 R2 m2 k0 l2 #0', 'p': 9, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p9 R2 m2 k0 l2 #1', 'p': 9, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': False, 'under': True, 'RUN_eq_ROLL': True, 'total': '89/60'}
+{'name': 'id p9 R2 m2 k0 l2 #2', 'p': 9, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id p9 R2 m2 k0 l2 #3', 'p': 9, 'R': 2, 'm': 2, 'k': 0, 'l': 2, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '1'}
+{'name': 'id boundary p3 R2', 'p': 3, 'R': 2, 'm': 2, 'k': 0, 'l': 1, 'legal': True, 'under': True, 'RUN_eq_ROLL': True, 'total': '0'}
+identity cases 33 equal 33

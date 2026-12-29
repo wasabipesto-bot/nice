@@ -1,0 +1,239 @@
+{
+ "rows": [
+  {
+   "p": 16,
+   "R": 3,
+   "t": 2,
+   "u": "11/12",
+   "D": "1/24",
+   "spare": [
+    14,
+    14,
+    15
+   ],
+   "eta": "1/6",
+   "sequences": 9,
+   "bound_failures": 0,
+   "half_failures": 0,
+   "cap_failures": 0,
+   "worst_dev": 0.18192918192918192,
+   "worst_dev_over_E": 0.21831501831501832,
+   "mutants": {
+    "const2": 0,
+    "onept": 0,
+    "after": 0,
+    "after_seq": null
+   },
+   "balanced": true
+  },
+  {
+   "p": 27,
+   "R": 4,
+   "t": 4,
+   "u": "22/27",
+   "D": "1/27",
+   "spare": [
+    21,
+    22,
+    22,
+    22
+   ],
+   "eta": "5/27",
+   "sequences": 256,
+   "bound_failures": 0,
+   "half_failures": 0,
+   "cap_failures": 0,
+   "worst_dev": 0.6308549150654413,
+   "worst_dev_over_E": 0.20963794100636207,
+   "mutants": {
+    "const2": 0,
+    "onept": 0,
+    "after": 0,
+    "after_seq": null
+   },
+   "balanced": true
+  },
+  {
+   "p": 40,
+   "R": 3,
+   "t": 6,
+   "u": "3/4",
+   "D": "1/10",
+   "spare": [
+    31,
+    26,
+    32
+   ],
+   "eta": "1/4",
+   "sequences": 729,
+   "bound_failures": 0,
+   "half_failures": 0,
+   "cap_failures": 0,
+   "worst_dev": 3.3977761369065718,
+   "worst_dev_over_E": 0.3270040191910084,
+   "mutants": {
+    "const2": 0,
+    "onept": 0,
+    "after": 0,
+    "after_seq": null
+   },
+   "balanced": true
+  },
+  {
+   "p": 41,
+   "R": 3,
+   "t": 6,
+   "u": "3/4",
+   "D": "1/10",
+   "spare": [
+    27,
+    27,
+    30
+   ],
+   "eta": "101/410",
+   "sequences": 729,
+   "bound_failures": 0,
+   "half_failures": 0,
+   "cap_failures": 0,
+   "worst_dev": 2.9667226983566493,
+   "worst_dev_over_E": 0.28975956080130455,
+   "mutants": {
+    "const2": 0,
+    "onept": 0,
+    "after": 0,
+    "after_seq": null
+   },
+   "balanced": true
+  },
+  {
+   "p": 40,
+   "R": 1,
+   "t": 6,
+   "u": "3/4",
+   "D": "1/10",
+   "spare": [
+    26
+   ],
+   "eta": "1/4",
+   "sequences": 1,
+   "bound_failures": 0,
+   "half_failures": 0,
+   "cap_failures": 0,
+   "worst_dev": 3.3977761369065718,
+   "worst_dev_over_E": 0.3270040191910084,
+   "mutants": {
+    "const2": 0,
+    "onept": 0,
+    "after": 0,
+    "after_seq": null
+   },
+   "balanced": true
+  },
+  {
+   "p": 40,
+   "R": 6,
+   "t": 6,
+   "u": "3/4",
+   "D": "1/10",
+   "spare": [
+    26,
+    26,
+    34,
+    30,
+    30,
+    30
+   ],
+   "eta": "1/4",
+   "sequences": 46656,
+   "bound_failures": 0,
+   "half_failures": 0,
+   "cap_failures": 0,
+   "worst_dev": 3.3977761369065718,
+   "worst_dev_over_E": 0.3270040191910084,
+   "mutants": {
+    "const2": 0,
+    "onept": 0,
+    "after": 0,
+    "after_seq": null
+   },
+   "balanced": true
+  }
+ ],
+ "mutants": [
+  {
+   "name": "20t<=4p",
+   "p": 40,
+   "R": 1,
+   "t": 8,
+   "u": "3/4",
+   "D": "1/10",
+   "spare": [
+    26
+   ],
+   "eta": "3/10",
+   "sequences": 1,
+   "bound_failures": 0,
+   "half_failures": 2,
+   "cap_failures": 1,
+   "worst_dev": 9.415785587410301,
+   "worst_dev_over_E": 0.3185885686461852,
+   "mutants": {
+    "const2": 0,
+    "onept": 0,
+    "after": 0,
+    "after_seq": null
+   }
+  },
+  {
+   "name": "D<=1/5",
+   "p": 40,
+   "R": 1,
+   "t": 6,
+   "u": "3/4",
+   "D": "1/5",
+   "spare": [
+    22
+   ],
+   "eta": "7/20",
+   "sequences": 1,
+   "bound_failures": 0,
+   "half_failures": 4,
+   "cap_failures": 3,
+   "worst_dev": 12.57002130995939,
+   "worst_dev_over_E": 0.8641045798468324,
+   "mutants": {
+    "const2": 6,
+    "onept": 1,
+    "after": 1,
+    "after_seq": [
+     6,
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "(3/2)^t -> 1+t, first failure (R=1, u=3/4, D=1/10)",
+   "result": {
+    "p": 80,
+    "t": 12,
+    "spare": 52,
+    "worst_dev": 21.01971433747819,
+    "E_ratio": 0.3076923076923077,
+    "lin_failures": 2
+   }
+  },
+  {
+   "name": "room at p=2000 t=300",
+   "worst_dev": 8.558565218532839e+34,
+   "ratio": 0.3076923076923077,
+   "failures": 0
+  }
+ ]
+}

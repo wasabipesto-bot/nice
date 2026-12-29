@@ -393,6 +393,7 @@ EXCLUDE_PREFIXES = (
                     # referee work in progress since 2026-12-15 04:58 (remove each pair when both reports are in and read):
                     "contrib-checks/pr240/", "contrib-checks/compile-2026-12-29d/",
                     "contrib-checks/pr242/", "contrib-checks/compile-2026-12-29e/",
+                    "contrib-checks/pr244/", "contrib-checks/compile-2026-12-29f/",
                     "F12S/conj12s/",   # pinned to the audited INT11 copy below
                     )
 

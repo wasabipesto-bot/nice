@@ -1,0 +1,62 @@
+[
+ {
+  "name": "B: p27 R4 t4 hist 1..20 roots 0,0",
+  "p": 27,
+  "R": 4,
+  "t": 4,
+  "u": "22/27",
+  "D": "1/27",
+  "balanced": true,
+  "bal_fields": {},
+  "counts": {
+   "legal": 188340,
+   "zero": 39832,
+   "repeat": 303269
+  },
+  "pointwise_failures": 0,
+  "quota_failures": 0,
+  "cap_failures": 0,
+  "worst_dev": 0.6308549150654413,
+  "worst_dev_over_E": 0.20963794100636207,
+  "run(1)": "1",
+  "draw==run(every leaf weight)": true,
+  "draw(1)": "1",
+  "unmask(all cuts, f=1)": true,
+  "transfer": [
+   {
+    "payoff": "c",
+    "P": 1.0,
+    "M": 0.35439493753775114,
+    "holds": true,
+    "lhs_over_EM": 0.08101433577572476,
+    "mut_no_u^t": true,
+    "mut_const2": true,
+    "mut_1+t": true,
+    "mut_Q(f)": true
+   },
+   {
+    "payoff": "rnd",
+    "P": 7.000199526429875,
+    "M": 2.480824776409799,
+    "holds": true,
+    "lhs_over_EM": 0.08101608473140423,
+    "mut_no_u^t": true,
+    "mut_const2": true,
+    "mut_1+t": true,
+    "mut_Q(f)": true
+   },
+   {
+    "payoff": "point mass at worst legal leaf",
+    "P": 6.961849067112225e-06,
+    "M": 1.8816764231589208e-06,
+    "holds": true,
+    "lhs_over_EM": 0.20963794100636207,
+    "mut_no_u^t": true,
+    "mut_const2": true,
+    "mut_1+t": true,
+    "mut_Q(f)": true
+   }
+  ],
+  "rate_mutants": {}
+ }
+]

@@ -1,0 +1,14 @@
+== exact count
+{'p': 3, 'R': 1, 'n': 0, 'cases': 3, 'exact': 12, 'window': 3, 'mean': 3, 'bound_claimed': 3, 'bound_ok': 3, 'mut_1b_fail': 0, 'bound_unclaimed_viol': 0}
+{'p': 5, 'R': 1, 'n': 1, 'cases': 5, 'exact': 20, 'window': 5, 'mean': 5, 'bound_claimed': 5, 'bound_ok': 5, 'mut_1b_fail': 0, 'bound_unclaimed_viol': 0}
+{'p': 3, 'R': 2, 'n': 1, 'cases': 24, 'exact': 96, 'window': 24, 'mean': 24, 'bound_claimed': 24, 'bound_ok': 24, 'mut_1b_fail': 12, 'bound_unclaimed_viol': 0}
+{'p': 5, 'R': 4, 'n': 1, 'cases': 320, 'exact': 1280, 'window': 320, 'mean': 320, 'bound_claimed': 320, 'bound_ok': 320, 'mut_1b_fail': 80, 'bound_unclaimed_viol': 0}
+{'p': 5, 'R': 6, 'n': 1, 'cases': 1080, 'exact': 4320, 'window': 1080, 'mean': 1080, 'bound_claimed': 0, 'bound_ok': 0, 'mut_1b_fail': 0, 'bound_unclaimed_viol': 0}
+{'p': 7, 'R': 4, 'n': 1, 'cases': 448, 'exact': 1792, 'window': 448, 'mean': 448, 'bound_claimed': 448, 'bound_ok': 448, 'mut_1b_fail': 336, 'bound_unclaimed_viol': 0}
+{'p': 3, 'R': 4, 'n': 2, 'cases': 768, 'exact': 3072, 'window': 768, 'mean': 768, 'bound_claimed': 768, 'bound_ok': 768, 'mut_1b_fail': 192, 'bound_unclaimed_viol': 0}
+{'p': 5, 'R': 3, 'n': 2, 'cases': 405, 'exact': 1620, 'window': 405, 'mean': 405, 'bound_claimed': 405, 'bound_ok': 405, 'mut_1b_fail': 135, 'bound_unclaimed_viol': 0}
+{'p': 4, 'R': 9, 'n': 1, 'cases': 2916, 'exact': 11664, 'window': 2916, 'mean': 2916, 'bound_claimed': 0, 'bound_ok': 0, 'mut_1b_fail': 0, 'bound_unclaimed_viol': 1296}
+{'p': 3, 'R': 8, 'n': 2, 'cases': 12288, 'exact': 49152, 'window': 12288, 'mean': 12288, 'bound_claimed': 12288, 'bound_ok': 12288, 'mut_1b_fail': 1536, 'bound_unclaimed_viol': 0}
+{'p': 2, 'R': 3, 'n': 2, 'cases': 162, 'exact': 648, 'window': 162, 'mean': 162, 'bound_claimed': 162, 'bound_ok': 162, 'mut_1b_fail': 54, 'bound_unclaimed_viol': 0}
+{'p': 11, 'R': 4, 'n': 0, 'cases': 176, 'exact': 704, 'window': 176, 'mean': 176, 'bound_claimed': 0, 'bound_ok': 0, 'mut_1b_fail': 0, 'bound_unclaimed_viol': 44}
+{'p': 7, 'R': 9, 'n': 1, 'cases': 5103, 'exact': 20412, 'window': 5103, 'mean': 5103, 'bound_claimed': 0, 'bound_ok': 0, 'mut_1b_fail': 0, 'bound_unclaimed_viol': 0}
