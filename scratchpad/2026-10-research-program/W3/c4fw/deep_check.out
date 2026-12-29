@@ -1,0 +1,7 @@
+p=3 Q=1000 s=14 dl=4 zoneL=2 zoneT=12: counts {'T1': 40, 'T2': 80, 'T3': 480, 'T4': 40, 'T5': 3, 'M1': 80} failures {'T1': 0, 'T2': 80, 'T3': 480, 'T4': 0, 'T5L': 37, 'M1ok': 0} zoneT passes 0/3 (allowed density 0.333)
+p=5 Q=4096 s=12 dl=3 zoneL=3 zoneT=9: counts {'T1': 40, 'T2': 120, 'T3': 360, 'T4': 40, 'T5': 40, 'M1': 80} failures {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0, 'T5L': 0, 'M1ok': 0} zoneT passes 0/40 (allowed density 0.200)
+p=7 Q=10000 s=16 dl=5 zoneL=1 zoneT=15: counts {'T1': 40, 'T2': 40, 'T3': 600, 'T4': 40, 'T5': 40, 'M1': 40} failures {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0, 'T5L': 0, 'M1ok': 0} zoneT passes 0/40 (allowed density 0.286)
+p=11 Q=1048576 s=14 dl=4 zoneL=2 zoneT=12: counts {'T1': 40, 'T2': 80, 'T3': 480, 'T4': 40, 'T5': 40, 'M1': 80} failures {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0, 'T5L': 0, 'M1ok': 0} zoneT passes 0/40 (allowed density 0.273)
+C0 p=7 Q=10 s=5: window digit 0 not a function of eta mod p^(s-1) at 262/300 nodes
+C0 p=11 Q=20 s=5: window digit 0 not a function of eta mod p^(s-1) at 273/300 nodes
+C0 p=13 Q=30 s=4: window digit 0 not a function of eta mod p^(s-1) at 269/300 nodes

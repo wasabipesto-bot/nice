@@ -1,0 +1,58 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entry C4.52 above C4.51",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 394,
+  "old": "                    \"contrib-checks/pr238/\", \"contrib-checks/compile-2026-12-29c/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check: pull request 238 (`contrib/lumen/moving-centres/`, step (2): the update of both test centres across a depth step with a two-sided first-order estimate, and the signed comparison of the two depths with each centre at its own depth), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29c.md`; nothing about it is recorded before both reports on it are in. ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 236 are checked and recorded;",
+  "new": "Pull requests\n  46 to 238 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 342,
+  "old": "`EXPERIMENTS.md` C4.51).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.51).\n- **The centre move across a depth step, and the recurrence (6) reduced to a signed term T, in Lean** (contributed by\n  Lumen, pull request 238, statements audited twice here and compiled: `contrib-checks/pr238/`): the exact update of both\n  test centres with a two-sided first-order estimate, the exact loss of the actual test across the step, the root average\n  of the comparison of C4.51 for the exponential tests, and the recurrence (6) of C4.36 reduced to a signed term T, which\n  is not bounded, plus two projection errors; proved in Lean, contributed, compiled here unmodified; conjecture 4 is\n  decided by nothing here (`contrib/lumen/moving-centres/`; `EXPERIMENTS.md` C4.52).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 367,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and seven steps of C4.36's sections 3 to 7, proved in Lean, contributed,\ncompiled here unmodified, statements audited twice against the recorded text: the projection estimate (1) (C4.45), the\npassage through the cutoff weights (C4.46), the identification (2) in its killed form (C4.47), its error summed over the\nrecorded families and both signs at one depth above coarse thresholds on ln p (C4.48), the agreement of the killed draws at\nadjacent depths with one depth step of the mass inequality, the exceptional term left as E_j (C4.49), the reference-law\ninputs of §4 and §5.1 as finite counts (C4.50), and the draw continued without killing with the comparison of two adjacent\ndepths per lower root (C4.51). Left, in order: (1) the root average of that comparison and moving the tests' centre from the\nshorter depth to the longer (pull request 238, under check); (2) the drift (4): the density of the first n pairs of the\ncontinued draw relative to two reference words (both bounds; in Lean only the rate bound 3 per letter), its product with the\noffset mass and the product loss, the last letter and (5) with the double hit, and §5.2 (a bound on the hits of the last pair\nis claimed, issue 239); (3) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum of the depth steps of\n§7 with the starting mass of §2; (4) the transfer estimate of C4.37; then effective thresholds and a reading by a person. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and eight steps of C4.36's sections 3 to 7, proved in Lean, contributed,\ncompiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the weights\n(C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths with one\ndepth step of the mass inequality, E_j left open (C4.49), the reference-law inputs as finite counts (C4.50), the continued\ndraw with the comparison per lower root (C4.51), and the centre move with (6) reduced to a signed term T, which is not\nbounded (C4.52). Left, in order: (1) the bound on T, that is the drift (4): the density of the first n pairs of the\ncontinued draw relative to two reference words (both bounds; in Lean only the rate bound 3 per letter), its product with the\noffset mass and the product loss, the last letter and (5) with the double hit, §5.2, the Taylor step, under λ_j ≥ 3/4 and\nwith every ordinary-centred test's deadlines beyond the step (a bound on the hits of the last pair is claimed, issue 239);\n(2) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum of the depth steps of §7 with the starting\nmass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a reading by a person. Conjecture 4 is\ndecided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "seven steps of C4.36's sections 3 to 7 ... C4.45 to C4.51 (3 places)",
+  "new": "eight steps ... C4.45 to C4.52",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "seven steps of C4.36's sections 3 to 7, C4.45 to C4.51, which decide nothing about conjecture 4;",
+  "new": "eight steps of C4.36's sections 3 to 7, C4.45 to C4.52, which decide nothing about conjecture 4;",
+  "times": 1
+ }
+]
