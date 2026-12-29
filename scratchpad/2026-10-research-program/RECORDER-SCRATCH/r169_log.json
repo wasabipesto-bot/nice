@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.51, C4.50 above C4.49",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 394,
+  "old": "                    \"contrib-checks/pr234/\", \"contrib-checks/pr236/\", \"contrib-checks/compile-2026-12-29b/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check: pull request 234 (`contrib/lumen/narrow-words/`, the reference-law input to step (3): the narrow classes obtained by prescribing the next offset, with the bounds on single positions and collisions) and pull request 236 (`contrib/lumen/continued-draw/`, step (1): the draw continued without killing and the comparison of two adjacent depths on it), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29b.md`, and ",
+  "new": "Under check: ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "nothing about them is recorded before both reports on each are in.",
+  "new": "nothing about it is recorded before both reports on it are in.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 232 are checked and recorded;",
+  "new": "Pull requests\n  46 to 236 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 330,
+  "old": "`EXPERIMENTS.md` C4.49).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.49).\n- **The reference-law inputs of C4.36's sections 4 and 5.1 in Lean, as finite counts** (contributed by Lumen, pull\n  request 234, statements audited twice here and compiled: `contrib-checks/pr234/`): the counts of the ordinary and narrow\n  classes, the offset event and its proportion, the prefix uniform on the narrow class given the offset, the bounds 1/p and\n  4/p on single letters and repeats at the recorded block lengths, and the loss 6n²/p from disjointness and avoidance; the\n  top-string domination of section 4 is not in Lean; proved in Lean, contributed, compiled here unmodified; conjecture 4\n  is decided by nothing here (`contrib/lumen/narrow-words/`; `EXPERIMENTS.md` C4.50).\n- **The draw continued without killing, and the comparison of two adjacent depths per lower root, in Lean** (contributed\n  by Lumen, pull request 236, statements audited twice here and compiled: `contrib-checks/pr236/`): the continued draw,\n  its identity with the killed draw at every cut, dropping the last pair's survival for payoffs of nonnegative real part,\n  and per lower root the bound of the long minus the short side by the signed integrand of C4.36's section 6; the root\n  average and the density bound of section 5.1 stay written; proved in Lean, contributed, compiled here unmodified;\n  conjecture 4 is decided by nothing here (`contrib/lumen/continued-draw/`; `EXPERIMENTS.md` C4.51).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 361,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and five analytic steps of C4.36's sections 3, 6 and 7, proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: the projection estimate (1)\n(C4.45), the passage through the cutoff weights (C4.46), the identification (2) in its killed form (C4.47), its error summed\nover the recorded families and both signs at one depth above coarse thresholds on ln p (C4.48), and the agreement of the\nkilled draws at adjacent depths with one depth step of the mass inequality, the exceptional term left as E_j (C4.49). Left,\nin this order: (1) the draw continued without killing: its definition, the identity with the killed draw and the partial\nsurvival indicator, its last pair, and dropping the last pair's survival for nonnegative payoffs (in Lean only for the\npayoff 1; delivered as pull request 236, under check); (2) moving the tests' centre from the shorter depth to the longer\n(delivered as pull request 238, under check); (3) the drift (4) with the atom bounds of §4 (its reference-law input\ndelivered as pull request 234, under check; a bound on the hits of the last pair claimed, issue 239); (4) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the\nsum of the depth steps of §7 with the starting mass of §2; (5) the transfer estimate of C4.37; then effective thresholds\nand a reading by a person. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and seven steps of C4.36's sections 3 to 7, proved in Lean, contributed,\ncompiled here unmodified, statements audited twice against the recorded text: the projection estimate (1) (C4.45), the\npassage through the cutoff weights (C4.46), the identification (2) in its killed form (C4.47), its error summed over the\nrecorded families and both signs at one depth above coarse thresholds on ln p (C4.48), the agreement of the killed draws\nat adjacent depths with one depth step of the mass inequality, the exceptional term left as E_j (C4.49), the reference-law\ninputs of §4 and §5.1 as finite counts (C4.50), and the draw continued without killing with the comparison of two adjacent\ndepths per lower root (C4.51). Left, in this order: (1) the root average of that comparison and moving the tests' centre\nfrom the shorter depth to the longer (delivered as pull request 238, under check); (2) the drift (4): the density of the\nfirst n pairs of the continued draw relative to two reference words (both bounds; in Lean only the rate bound 3 per\nletter), its product with the offset mass and the product loss, the last letter and (5) with the double hit, and §5.2 (a\nbound on the hits of the last pair is claimed, issue 239); (3) (6) to (8) and §6.2 with explicit constants, which bound\nE_j, then the sum of the depth steps of §7 with the starting mass of §2; (4) the transfer estimate of C4.37; then effective\nthresholds and a reading by a person. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "five analytic steps of C4.36's sections 3, 6 and 7 ... C4.45 to C4.49 (3 places)",
+  "new": "seven steps of C4.36's sections 3 to 7 ... C4.45 to C4.51",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "five analytic steps of C4.36's sections 3, 6 and 7, C4.45 to C4.49, which decide nothing about conjecture 4;",
+  "new": "seven steps of C4.36's sections 3 to 7, C4.45 to C4.51, which decide nothing about conjecture 4;",
+  "times": 1
+ }
+]
