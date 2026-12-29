@@ -1,0 +1,111 @@
+start 2026-12-29T17:54:33Z module Check254 (warningAsError)
+free: total 15 avail 14
+cd02e119db01a98e5ee19507570db2c3d83b28fbcde0a32f9b374cb2f67237ef  mine/Check254.lean
+def Lumen.Matched.containing.{u_1} : {α : Type u_1} → Finset α → (α → Finset ℕ) → Finset ℕ → Finset α :=
+fun {α} Ω W D => {w ∈ Ω | D ⊆ W w}
+structure Lumen.Matched.Sample.{u_1} {α : Type u_1} (Ω : Finset α) (W : α → Finset ℕ) (C : Finset ℕ) (k : ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.Matched.Sample.size : k ≤ C.card
+  Lumen.Matched.Sample.fixed : ∀ w ∈ Ω, W w ⊆ C ∧ (W w).card = k
+  Lumen.Matched.Sample.exchange : ∀ D ⊆ C,
+      ∀ x ∈ C \ D,
+        ∀ y ∈ C \ D, (Lumen.Matched.containing Ω W (insert x D)).card = (Lumen.Matched.containing Ω W (insert y D)).card
+constructor:
+  Lumen.Matched.Sample.mk.{u_1} {α : Type u_1} {Ω : Finset α} {W : α → Finset ℕ} {C : Finset ℕ} {k : ℕ}
+    (size : k ≤ C.card) (fixed : ∀ w ∈ Ω, W w ⊆ C ∧ (W w).card = k)
+    (exchange :
+      ∀ D ⊆ C,
+        ∀ x ∈ C \ D,
+          ∀ y ∈ C \ D,
+            (Lumen.Matched.containing Ω W (insert x D)).card = (Lumen.Matched.containing Ω W (insert y D)).card) :
+    Lumen.Matched.Sample Ω W C k
+structure Lumen.Matched.MatchedLaw.{u_1} {α : Type u_1} (Ω : Finset α) (W : α → Finset ℕ) (C : Finset ℕ) (k : ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.Matched.MatchedLaw.sel : Lumen.Matched.Sample Ω W C k
+  Lumen.Matched.MatchedLaw.rest : Lumen.Matched.Sample Ω (fun w => C \ W w) C (C.card - k)
+  Lumen.Matched.MatchedLaw.low : 50 * C.card ≤ 1000 * k
+  Lumen.Matched.MatchedLaw.high : 1000 * k ≤ 64 * C.card
+constructor:
+  Lumen.Matched.MatchedLaw.mk.{u_1} {α : Type u_1} {Ω : Finset α} {W : α → Finset ℕ} {C : Finset ℕ} {k : ℕ}
+    (sel : Lumen.Matched.Sample Ω W C k) (rest : Lumen.Matched.Sample Ω (fun w => C \ W w) C (C.card - k))
+    (low : 50 * C.card ≤ 1000 * k) (high : 1000 * k ≤ 64 * C.card) : Lumen.Matched.MatchedLaw Ω W C k
+def Lumen.Matched.Typical : Finset ℕ → Finset ℕ → ℕ → Prop :=
+fun C B p => B ⊆ C ∧ 798 * p ≤ 1000 * B.card ∧ 1000 * B.card ≤ 802 * p
+def Lumen.Matched.bad.{u_1} : {α : Type u_1} → Finset α → (α → Finset ℕ) → Finset ℕ → ℕ → Finset α :=
+fun {α} Ω W B p => {w ∈ Ω | 1000 * (B ∩ W w).card < 30 * p ∨ 56 * p < 1000 * (B ∩ W w).card}
+Lumen.Matched.incidences.{u_1} {α : Type u_1} (Ω : Finset α) (W : α → Finset ℕ) (B D : Finset ℕ) :
+  ∑ x ∈ B \ D, (Lumen.Matched.containing Ω W (insert x D)).card =
+    ∑ w ∈ Lumen.Matched.containing Ω W D, ((B ∩ W w) \ D).card
+'Lumen.Matched.incidences' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.card_product_sum.{u_2} {β : Type u_2} (S : Finset β) (v : ℕ) : S.card * v = ∑ x ∈ S, v
+'Lumen.Matched.card_product_sum' depends on axioms: [propext, Quot.sound]
+Lumen.Matched.next_letter.{u_1} {α : Type u_1} {Ω : Finset α} {W : α → Finset ℕ} {C D : Finset ℕ} {k x : ℕ}
+  (law : Lumen.Matched.Sample Ω W C k) (hd : D ⊆ C) (hx : x ∈ C \ D) :
+  (C.card - D.card) * (Lumen.Matched.containing Ω W (insert x D)).card =
+    (Lumen.Matched.containing Ω W D).card * (k - D.card)
+'Lumen.Matched.next_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.extension.{u_1} {α : Type u_1} {Ω : Finset α} {W : α → Finset ℕ} {C D : Finset ℕ} {k r x : ℕ}
+  (law : Lumen.Matched.Sample Ω W C k) (density : 1000 * k ≤ r * C.card) (hr : r ≤ 1000) (hd : D ⊆ C) (hx : x ∈ C \ D) :
+  1000 * (Lumen.Matched.containing Ω W (insert x D)).card ≤ r * (Lumen.Matched.containing Ω W D).card
+'Lumen.Matched.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.expose.{u_1} {α : Type u_1} {Ω F : Finset α} {W : α → Finset ℕ} {B C D : Finset ℕ} {k r d t : ℕ}
+  (law : Lumen.Matched.Sample Ω W C k) (density : 1000 * k ≤ r * C.card) (hr : r ≤ 1000) (hB : B ⊆ C) (hd : 0 < d)
+  (gap : 200 * (r * B.card) ≤ 199 * d) (hF : F ⊆ Ω) (hD : D ⊆ B)
+  (hits : ∀ w ∈ F, d + 1000 * (D.card + t) ≤ 1000 * (B ∩ W w).card) :
+  (Lumen.Matched.containing F W D).card * 200 ^ t ≤ (Lumen.Matched.containing Ω W D).card * 199 ^ t
+'Lumen.Matched.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.tail.{u_1} {α : Type u_1} {Ω F : Finset α} {W : α → Finset ℕ} {B C : Finset ℕ} {k r d t : ℕ}
+  (law : Lumen.Matched.Sample Ω W C k) (density : 1000 * k ≤ r * C.card) (hr : r ≤ 1000) (hB : B ⊆ C) (hd : 0 < d)
+  (gap : 200 * (r * B.card) ≤ 199 * d) (hF : F ⊆ Ω) (hits : ∀ w ∈ F, d + 1000 * t ≤ 1000 * (B ∩ W w).card) :
+  F.card * 200 ^ t ≤ Ω.card * 199 ^ t
+'Lumen.Matched.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.one_bin.{u_1} {α : Type u_1} {Ω : Finset α} {W : α → Finset ℕ} {C B : Finset ℕ} {p k : ℕ} [DecidableEq α]
+  (law : Lumen.Matched.MatchedLaw Ω W C k) (hp : 0 < p) (hb : Lumen.Matched.Typical C B p) :
+  (Lumen.Matched.bad Ω W B p).card * 200 ^ (p / 1000) ≤ 2 * Ω.card * 199 ^ (p / 1000)
+'Lumen.Matched.one_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.all_bins.{u_1} {α : Type u_1} {Ω : Finset α} {W : α → Finset ℕ} {C : Finset ℕ} {p k : ℕ} [DecidableEq α]
+  (law : Lumen.Matched.MatchedLaw Ω W C k) (hp : 0 < p) (Q : ℕ) (bins : ℕ → Finset ℕ)
+  (hb : ∀ i < Q, Lumen.Matched.Typical C (bins i) p) :
+  ((Finset.range Q).biUnion fun i => Lumen.Matched.bad Ω W (bins i) p).card * 200 ^ (p / 1000) ≤
+    Q * (2 * Ω.card * 199 ^ (p / 1000))
+'Lumen.Matched.all_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.margins.{u_1} {α : Type u_1} {Ω : Finset α} {W : α → Finset ℕ} {C : Finset ℕ} {p : ℕ} {J T : Finset ℕ}
+  {w : α} (hw : w ∈ Ω) (hj : J.card = p) (hb : Lumen.Matched.Typical C (J ∩ C) p) (ht : C ∩ T = W w)
+  (ok : w ∉ Lumen.Matched.bad Ω W (J ∩ C) p) : 3 * p ≤ 100 * (J ∩ W w).card ∧ 100 * (J ∩ T).card ≤ 26 * p
+'Lumen.Matched.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.density_bounds {a b d k l m z : ℕ} (hb : 1000 ≤ b) (hz : z = 3 * b / 4) (hm : 5 * m = b)
+  (hd : 100 * d ≤ b) (ha : a ≤ d) (hl : l + z + d = b) (hk : k + m = l + a) :
+  50 * (b - m) ≤ 1000 * k ∧ 1000 * k ≤ 64 * (b - m)
+'Lumen.Matched.density_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.typical_of_test {C J S : Finset ℕ} {p : ℕ} (hs : C = insert 0 S) (hp : 1000 ≤ p)
+  (hl : 799 * p ≤ 1000 * (J ∩ S).card) (hu : 1000 * (J ∩ S).card ≤ 801 * p) : Lumen.Matched.Typical C (J ∩ C) p
+'Lumen.Matched.typical_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.saving {b p Q s δ : ℕ} (hb : b = p * Q) (hQ : p ^ 23 ≤ Q) (hd : 3 * δ ≤ s)
+  (hfit : b * p ^ (2 * s) ≤ Q ^ δ * p ^ (3 * δ)) (hp : 0 < p) (hq : 0 < Q) : (p ^ (s - δ)) ^ 26 ≤ b ^ s
+'Lumen.Matched.saving' depends on axioms: [propext, Quot.sound]
+Lumen.Matched.denominator {b p Q s δ : ℕ} (hb : b = p * Q) (hQ : p ^ 23 ≤ Q) (hp : 0 < p) (hd : 3 * δ ≤ s) (hd' : 0 < δ)
+  (hprev : Q ^ (δ - 1) * p ^ (3 * (δ - 1)) < b * p ^ (2 * s)) :
+  (b - 1) * (p ^ (2 * s) * Q ^ (2 * δ)) ≤ b ^ 6 * (p ^ (s - δ)) ^ 6
+'Lumen.Matched.denominator' depends on axioms: [propext, Quot.sound]
+Lumen.Matched.grid {b p Q s δ : ℕ} (hb : b = p * Q) (hQ : p ^ 23 ≤ Q) (hp : 0 < p) (hq : 0 < Q) (hs : 700 ≤ s)
+  (hd : 3 * δ ≤ s) (hd' : 0 < δ) (hfit : b * p ^ (2 * s) ≤ Q ^ δ * p ^ (3 * δ))
+  (hprev : Q ^ (δ - 1) * p ^ (3 * (δ - 1)) < b * p ^ (2 * s)) :
+  ((b - 1) * (p ^ (2 * s) * Q ^ (2 * δ))) ^ 5000 * b ^ (3803 * s) ≤ (b ^ s) ^ 5000
+'Lumen.Matched.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.joint.{u_1} {α : Type u_1} (rows : Finset α) (weight : α → ℝ) (good : α → Finset ℕ) (pre : α → ℕ → ℝ)
+  (L p d : ℕ) (a : ℝ) (hp : 0 < p) (ha : 0 ≤ a) (hw : ∀ i ∈ rows, 0 ≤ weight i) (hc : ∀ i ∈ rows, L ^ d ≤ (good i).card)
+  (hb : ∀ i ∈ rows, ∀ H ∈ good i, a ≤ pre i H) :
+  (∑ i ∈ rows, weight i) * (↑L / ↑p) ^ d * a ≤ ∑ i ∈ rows, weight i * ((∑ H ∈ good i, pre i H) / ↑p ^ d)
+'Lumen.Matched.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Matched.full_pair {b s x y : ℕ} {Z T M U V : Finset ℕ} (h10 : b = 10 * s) (hs : 0 < s) (hx1 : b ^ s ≤ 2 * x)
+  (hx2 : x < b ^ s) (hy : y < b ^ s) (hr : x + y ≡ 0 [MOD b - 1]) (hZT : Disjoint Z T) (hZM : Disjoint Z M)
+  (hTM : Disjoint T M) (hn : (Lumen.Selected.common b x s).Nodup) (hl : (Lumen.Full.low b y s).Nodup) (hu : U ⊆ M)
+  (hv : V ⊆ M) (hd : Lumen.Selected.key b s x ⊆ Z ∪ U) (hu' : U ⊆ Lumen.Selected.key b s x)
+  (he : (Lumen.Full.low b y s).toFinset ⊆ T ∪ V) (hv' : V ⊆ (Lumen.Full.low b y s).toFinset)
+  (hw : ∀ w ∈ Niceness.joinWindow b x y, w ∈ T \ (Lumen.Full.low b y s).toFinset) :
+  Niceness.JoinPasses b x y ↔ Disjoint U V
+'Lumen.Matched.full_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.5 s, peak RSS 1.80 GiB (1884368 KiB), exit 0
+rc 0 end 2026-12-29T17:54:34Z

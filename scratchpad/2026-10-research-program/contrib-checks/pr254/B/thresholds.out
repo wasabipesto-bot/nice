@@ -1,0 +1,39 @@
+== union bound 2Q r^floor(p/1000) with Q = p^t ==
+t=6 target<1: least p from which it always holds = 20278000
+t=6 target<1/2: least p from which it always holds = 20425000
+  t=6 mutant floor(p/100):  1733400
+  t=6 mutant 99/100:        9672000
+  t=6 mutant without 2:     20131000
+t=23 target<1: least p from which it always holds = 83854000
+t=23 target<1/2: least p from which it always holds = 84000000
+  t=23 mutant floor(p/100):  7262900
+  t=23 mutant 99/100:        40136000
+  t=23 mutant without 2:     83708000
+== grid: N >= b^(0.7606 s), s free ==
+p=7 Q~p^22 s=699 delta=57 margin=-1.55996e+06 holds=False | 0.77: False | delta+1: False
+p=7 Q~p^22 s=700 delta=57 margin=-1.49173e+06 holds=False | 0.77: False | delta+1: False
+p=7 Q~p^22 s=5000 delta=401 margin=-2.64644e+06 holds=False | 0.77: False | delta+1: False
+p=7 Q~p^23 s=699 delta=55 margin=1.24878e+06 holds=True | 0.77: False | delta+1: True
+p=7 Q~p^23 s=700 delta=55 margin=1.32166e+06 holds=True | 0.77: False | delta+1: True
+p=7 Q~p^23 s=5000 delta=386 margin=1.84472e+07 holds=True | 0.77: False | delta+1: True
+p=7 Q~p^24 s=699 delta=53 margin=4.21319e+06 holds=True | 0.77: True | delta+1: True
+p=7 Q~p^24 s=700 delta=53 margin=4.29073e+06 holds=True | 0.77: True | delta+1: True
+p=7 Q~p^24 s=5000 delta=372 margin=3.97744e+07 holds=True | 0.77: True | delta+1: True
+p=11 Q~p^22 s=699 delta=57 margin=-1.9223e+06 holds=False | 0.77: False | delta+1: False
+p=11 Q~p^22 s=700 delta=57 margin=-1.83823e+06 holds=False | 0.77: False | delta+1: False
+p=11 Q~p^22 s=5000 delta=401 margin=-3.26114e+06 holds=False | 0.77: False | delta+1: False
+p=11 Q~p^23 s=699 delta=55 margin=1.53883e+06 holds=True | 0.77: False | delta+1: True
+p=11 Q~p^23 s=700 delta=55 margin=1.62865e+06 holds=True | 0.77: False | delta+1: True
+p=11 Q~p^23 s=5000 delta=386 margin=2.2732e+07 holds=True | 0.77: False | delta+1: True
+p=11 Q~p^24 s=699 delta=53 margin=5.1918e+06 holds=True | 0.77: True | delta+1: True
+p=11 Q~p^24 s=700 delta=53 margin=5.28736e+06 holds=True | 0.77: True | delta+1: True
+p=11 Q~p^24 s=5000 delta=372 margin=4.9013e+07 holds=True | 0.77: True | delta+1: True
+p=13 Q~p^22 s=699 delta=57 margin=-2.05622e+06 holds=False | 0.77: False | delta+1: False
+p=13 Q~p^22 s=700 delta=57 margin=-1.96629e+06 holds=False | 0.77: False | delta+1: False
+p=13 Q~p^22 s=5000 delta=401 margin=-3.48833e+06 holds=False | 0.77: False | delta+1: False
+p=13 Q~p^23 s=699 delta=55 margin=1.64604e+06 holds=True | 0.77: False | delta+1: True
+p=13 Q~p^23 s=700 delta=55 margin=1.74211e+06 holds=True | 0.77: False | delta+1: True
+p=13 Q~p^23 s=5000 delta=386 margin=2.43157e+07 holds=True | 0.77: False | delta+1: True
+p=13 Q~p^24 s=699 delta=53 margin=5.5535e+06 holds=True | 0.77: True | delta+1: True
+p=13 Q~p^24 s=700 delta=53 margin=5.65571e+06 holds=True | 0.77: True | delta+1: True
+p=13 Q~p^24 s=5000 delta=372 margin=5.24276e+07 holds=True | 0.77: True | delta+1: True

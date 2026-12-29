@@ -1,0 +1,1080 @@
+# Plan of 2026-12-27: the week to the reset of Sunday 2027-01-03 14:00 UTC
+
+Written 2026-12-27 14:07 UTC by the director, at the regular reset. The user's standing word (verbatim in `DECIDED.md`,
+2026-12-24): "Please let the running agents finish and continue work as you see fit. The halved usage cost is still in
+effect and the weekly reset is still on Sunday as usual." Last week: `WEEKS/2026-12-21.md`. Budgets:
+`TOOLS/usage_calibration.json` (75 % all-models, Fable ceiling 80 %, no Fable subagents from 70 %; units count half
+until 2027-01-04 00:00 UTC). Routine: section A of `../2026-12-routine/ROUTINE.md`, amendment of 2026-12-27. Every
+brief carries `TOOLS/IVORY-RULES.md`; new subagents start with `model: "opus"`, which must resolve to
+`claude-opus-5-5` (a one-word test agent before each wave, and each launch's transcript checked); Fable only for
+Lean design work or for a design or lemma that failed on the other model, and only below 70 % Fable.
+
+**Pace rule (mine).** At most three counted agents at once (referees, auditors, authors resumed for repairs and the
+recorder do not count). Pace line: 0.45 point of the tool's all-models estimate per hour from the reset; above the
+line nothing new starts (a referee, an auditor, the recorder and the next leg of a line already in work excepted).
+One short turn per hand-back. A new attack enters `PUBLIC/OPEN.md` section 1 ("In work here") before its first
+agent starts.
+
+## Lines (each with its kill criterion and its cap)
+
+1. **N13: a machine check of the candidate for bases all of whose prime-power components are large** (Z12.15 to
+   Z12.17). Why first: it is the one step that can turn three conditional entries into a theorem of the record (a
+   nice number in every sufficiently large base with b mod 4 ≠ 3, b mod 5 ≠ 1 and every whole prime-power component
+   above b^(1/10)), and the only way to settle the census, its gap G1 and the two wirings, on which the contributor's
+   last two results rest. Where: eventeo, in a fresh clone `~/research/nice1-fam/` of the port's local repository
+   (`~/research/nice1-port/` at `4b7358e`, which stays read-only); nothing is pushed anywhere; modified copies of
+   the outside package's files exist only there and in the unsynced `~/projects/nice/scratchpad/2026-12-nice1-port/`,
+   never under this directory; reports carry declaration names, single statements and descriptions of changes only.
+   Stages, each a result by itself:
+   - **R1** the generalised proof compiled with the family abstracted to explicit hypotheses at the four sites (the
+     machine-checked census; it settles G1 and also is the machine check of the reduction at b = 2ℓ, item 3(b) of the
+     open list);
+   - **R2** the hypotheses proved in Lean for b = p·q, q < p⁹ (Lemmas N12.1 to N12.5 of Z12.15);
+   - **R3** q ≤ p³⁹ (the rewiring of Z12.17 with `band_separate`);
+   - **R4** the family of Z12.16 (the retention wiring, the low start and transfer from one whole component).
+   Then two audits as for Z12.7 and Z12.8 (independent rebuild from empty, second kernel, statement comparison).
+   First step: a design leg (reads the port's design and log, the candidate's report, both contributed notes and the
+   four referee reports; delivers the abstraction, the list of declarations per leg and the build plan). Measured
+   base for the estimate: the port to all prime powers took 19 legs in about 20 hours with one author; this line has
+   more new mathematics to formalise, so 25 to 40 legs, 30 to 50 hours of relay, with eventeo on throughout (the
+   hardware dependency; Mathlib-importing files compile one at a time). *Kill:* (K1) a use of "b is a power of one
+   prime" appears that has no replacement on paper and is not served by the family's hypotheses within two legs:
+   stop, record the site (the candidate is then not a proof); (K2) a lemma of Z12.15 to Z12.17 fails when formalised:
+   record it, post it on the pull request if it is a contributed one, narrow the family or stop; (K3) 40 legs or 30
+   points of the all-models estimate without R2 compiling: stop at the last compiling stage and record it. *Cap:* 30
+   points.
+2. **C4-AP: conjecture 4, all-pass rectangles on valid lists** (open statement (b) of high-value item 1; (Q) at one
+   mask). The one open conjecture gets a line about actual lists: either a bound that excludes single-mask all-pass
+   rectangles with both sides 2^(c·b) (C4.34 allows sides to about B^(1/2)), or a construction of them. One author
+   with both attacks and exact data at small bases from the M4 (the largest all-pass rectangle per base, by its own
+   program), then one referee asked to break it. *Kill:* (K1) a proved bound b^O(1) or 2^(o(b)) on the smaller side:
+   record, the pointwise Orthogonal Vectors route is then closed by Lemma T′ of C4.32, line closed; (K2) a
+   construction with sides 2^(c·b) at infinitely many bases: record, line closed; (K3) neither after one author round
+   and one repair round: record what blocks and the data, line closed. Neither outcome decides conjecture 4: say so
+   in every record. *Cap:* 10 points.
+3. **S2L: the common-character sparse comparison at b = 2ℓ** (high-value item 3(a)). No own attack is known that is
+   not the blocked route of Z12.14. One advisor dialogue from 2027-01-01 (at most $3, mathematics only), and one
+   author leg only if it gives a lead that is not the blocked route. *Kill:* no such lead: the statement stays posed.
+   *Cap:* 4 points.
+4. **Contributions, the watch, the daily cycle.** As the scheduled tasks say (batch 17:41 UTC; watch 11:41 and 23:41
+   UTC until 12 quiet hours with nothing open; daily cycle 05:41 UTC with the outside watch). *Reserve:* 15 points
+   for referees of contributed work; a batch that would pass it is merged and acknowledged only.
+
+Not in this plan: further Lean rounds on the conjecture-12 package; explicit thresholds; the middle digits (O2)
+(posed to the contributor); any Anvil run; any write-up.
+
+## Carried from last week
+
+- Draft pull request #286 on wasabipesto/nice: unchanged, the rails of the daily cycle apply.
+- `DECISIONS.md` item 18 (no answer needed). The 18 files in the public repository's history stay (no force-push
+  without the user's word).
+- The outside advisor: no dialogue before 2027-01-01; $20 a month from then.
+- google/anneal: re-check on 2027-01-09.
+
+## State (newest first)
+
+- **12:26 UTC on 12-29 (seventh batch of the day complete: pull requests 246 and 248 checked, recorded as C4.57 and
+  C4.58, published `15f43b7c`).** Compile 29g: 13 modules, the hand-made `Pinned` (74 lines, in a folder of its own on
+  the search path of 248's modules only) and two check files, 16 logs `rc 0`, no warning, no `sorry`, 31 + 31
+  theorems on standard axioms; hash lists identical and equal to the working copy; the harness declined the compile
+  agent's write of its report, recorded by me from the returned text with a note under its title (266 lines, 16 over
+  the limit, text unchanged). Four referee reports verified (lengths 250, 237, 239, 230; lint clean; text only; all
+  four launches and the test agent served by `claude-opus-5-5`). **246: both referees proved as stated, no error and
+  no gap**: (5) of C4.36 §5.1 for each slot, the identification that the referees of 244 named is closed;
+  `Balanced` and `WordTests` are hypotheses Lean does not derive; K_800 ≈ 10^486 (content only for D + 1/p below
+  10^(−488), 10^(−287) through `precise`). **248: both referees proved as stated, no error and no missing
+  hypothesis; one gap of form found by both**: `deep_trial` gives a set E of suffix values built by choice, not
+  every zone-L-passing value, which D6 needs; the per-value form follows from the stated lemmas and is not a stated
+  theorem (named on the pull request as a welcome follow-up and in `OPEN.md` target A as claimable). On our report
+  `W3/C4-FW.md`: no step wrong, none in need of an unstated hypothesis; one wording slip in D5 (the existence of
+  u < b − 1 credited to the split inequality), entered by me as a dated note (297 lines now; before-copy
+  `RECORDER-SCRATCH/before-2026-12-29/C4-FW.md.d*`). Findings posted on 246 at 12:11 and on 248 at 12:15 UTC; clerk
+  note 173; recorder round 173 (three places where it followed the reports against my note, all correct: referee A
+  of 246 did run gcd(p, R) > 1 and a model of Lean's `run`; the Q-coordinate remark is by both referees of 248;
+  referee B's 108 cases with the bound below one added). I read the dry-run diff (OPEN.md, README.md, the report's
+  note, the two entries' limits and the five dated pointers): no correction needed. Published `15f43b7c` (80 files:
+  76 added, 4 changed; checks: dirty 0, unpushed 0, 12/12, 1810, briefs 0, bin 0, private 0, lint 0, wording 0,
+  every file text and non-empty). Closing notes on both pull requests at 12:26 UTC. Queue at 12:26: no open pull
+  request; issue 249 claimed and acknowledged; the contributor's last activity 1.2 h ago: CONTINUE. Usage at 12:26:
+  21 % all-models (122.8 M), 16 % of the other meter (20.8 M); pace line 20.90: at the line, so no new leg of our
+  own now. Rule slips of the agents (log only): referees ran a few sub-second programs on this machine without the
+  full wrapper; two clock readings while a run was pending; referee A of 248 ran five foreground runs of several
+  minutes on the other machine that should have been detached. Agents: none running. Target B now counts twelve
+  steps in Lean; target A item A1 is delivered. **Next own leg, when the line allows: target A item A2 (the per-bin
+  concentration of C4.44 §5 written out in full and D6 as one statement with explicit o(b)), the highest-value item
+  no one has claimed; to be entered in `OPEN.md` 1(e) before its first agent starts.**
+
+- **11:55 UTC on 12-29 (contributions watch, firing of 11:41 UTC; seventh batch of the day started).** Queue at 11:41
+  UTC: two open pull requests and two unanswered claims, the contributor active 0.5 h before; the stop rule does not
+  hold. Usage at 11:41: 20 % all-models (115.7 M), 15 % of the other meter (19.8 M), pace line 20.56: below the line
+  and far below the budget, so the full batch. Scope review of both passed (text files only under
+  `contrib/lumen/<topic>/`, all new mode 100644, no binary, nothing under `.github`, credential scan 0, Lean scan 0,
+  NOTES.md present; both `reproduce.sh` read, not run; 248's `check.py` loads our own `W3/c4a/pinned.py`). **Merged
+  at 11:45 UTC: 246 (`avoidance-law`, claim 245: the assembly of (5) of C4.36 §5.1 in Lean, 31 theorems, six
+  modules) as `5a6c5913`, and 248 (`deep-window`, claim 247 = item A1 of target A: the finite identities of Theorem
+  D of our `W3/C4-FW.md` in Lean, 31 theorems, seven modules, on the module `Pinned`) as `9f2f0633`.** Issues 245
+  and 247 closed as delivered; claim 249 (the tuple loss of §5.2, target B step (1)) acknowledged. Assignments
+  `contrib-checks/ASSIGNMENTS-2026-12-29g.md` (284 lines, both pull requests, points (a) to (k) each, compile
+  section with the rule for `Pinned`: made by hand as the earlier reports did, the 74-line text, in a folder of its
+  own). Exclusion line for `pr246/`, `pr248/`, `compile-2026-12-29g/` in `PUBLIC/publish.py`; `PUBLIC/OPEN.md`:
+  1(e) (claimed 249; under check 246 and 248; claims up to 247 delivered), target A item A1 (contributed, under
+  check), target B step (1). Published `14d7c9b2` (2 files; checks: dirty 0, unpushed 0, 12/12, 1810, briefs 0,
+  bin 0, private 0, lint 0, wording 0, under-check 0). Model test before the wave: `claude-opus-5-5`. **Running:
+  the compile agent (resumed) and four referees (246-A, 246-B, 248-A, 248-B), all on the other model as the
+  amendment requires; none counts against the pace line.** No own leg is open. Next: hand-backs verified, findings
+  on each pull request when both its reports are in, clerk note 173, one recorder round (C4.57, C4.58 in order of
+  recording), publish.
+
+- **07:53 UTC on 12-29 (round 172 published as `2933c140`: C4.56; nothing under check, nothing in work here, no agent running).**
+  The recorder wrote C4.56 (42 lines; it corrected my "about 4,600 cases" to referee B's 4,344 with its parts),
+  three dated pointers, `OPEN.md` (1(e) "Under check: nothing", range 46 to 244, one contributed bullet, target
+  B with eleven steps "C4.45 to C4.54 and C4.56"), the README's step counts, `publish.py` (the last exclusion
+  line removed). I read the whole dry-run diff, found nothing to correct, and published: 32 files (29 added, 3
+  changed). Checks: dirty 0, unpushed 0, README 12/12, package 1810, briefs 0, bin 0, private 0, lint 0, the
+  forbidden words 0, all files text, none empty. Closing note on pull request 244 at 07:52 UTC. Queue at
+  07:52 UTC: no open pull request, issue 245 claimed, contributor's last activity 07:08 UTC, CONTINUE (the
+  watch task stays enabled: its stop rule needs twelve quiet hours and no open claim).
+  `REPORTS/2026-12-29.md` brought to the current state (before-copy in `RECORDER-SCRATCH/before-2026-12-29/`).
+  Usage at 07:52 UTC: 19 % all-models (115.3 M weighted units), 14 % on the large model (19.4 M); pace line
+  18.84: just above the line, so nothing new of our own starts. Today's batches in one line: pull requests 234,
+  236, 238, 240, 242, 244 merged, checked twice, compiled, recorded (C4.50 to C4.54, C4.56); our leg on the
+  full window recorded as C4.55 after three readings.
+
+- **07:46 UTC on 12-29 (round 171 published as `7e821f9c`: C4.53, C4.54, C4.55; pull request 244 checked, its record with the recorder).**
+  (1) **Round 171.** The recorder wrote the three entries (C4.55 70 lines, C4.54 34, C4.53 31), nine dated
+  pointers, `OPEN.md` (1(e), a new item 1(g), two contributed bullets, target A rewritten under the title "The
+  conditional refutation of conjecture 4: raising its level" with items A1 to A5, target B with ten steps), the
+  README (row 4 on one line, three sentences of the conjecture-4 section, the director's judgement), one
+  dead-ends item, `publish.py`. It followed the reports against my note in three places (who read which
+  obstruction of the report's §4; referee B's computed failures; the pinned split with Q < p^6), all correct.
+  I read the whole dry-run diff and corrected two phrases in the sources (the claim sentence of 1(e) named
+  "three contributions under check"; one garbled clause in C4.55's list of corrections), reran the dry run and
+  published: 72 files (68 added, 4 changed). Checks: dirty 0, unpushed 0, README 12/12, package 1810, briefs 0,
+  bin 0, private 0, lint 0, under-check 0, the words the note forbids 0, all files text, none empty. The four
+  reports of the full window and `W3/c4fw/` are public; its three briefs are not. Closing notes on pull
+  requests 240 and 242 at 07:46 UTC.
+  (2) **Pull request 244.** Both reports in (`contrib-checks/pr244/CHECK-A.md` 231 lines, `CHECK-B.md` 247;
+  lint clean, text only, transcripts on the intended model): proved as stated, as a reference count; two
+  limits: the counted event is a full-word event, not the record's two-stage event, so it serves (5) only
+  through a density over all 2(n + 1) letters; and the loss is on the scale p·|X|·|Y|, so at n = 800 and
+  λ = 3/4 the lower bound has content only for p above about 4·10^206. Findings posted 07:40 UTC. Clerk note 172
+  (entry C4.56, target B with eleven steps, nothing under check after it) is with the recorder, dry run only.
+  (3) Queue at 07:38 UTC: no open pull request; issue 245 (the assembly of (5)) claimed and acknowledged;
+  contributor's last activity 07:08 UTC.
+  (4) **What I do next on our side.** Target A's item (A1) (Lean for the finite identities of the full-window
+  report) is listed as claimable and is of the contributor's kind; I do not start it here. The estimate is at
+  the pace line, so no new counted leg starts now; the next own leg, when the line allows, is chosen from
+  `OPEN.md` section 2 and entered in 1(e) before its first agent starts.
+
+- **07:33 UTC on 12-29 (five reports in, none with a failing step or an error; pull request 244 merged and under check; round 171 with the recorder).**
+  (1) **The full window (own leg, target A).** The author's repair round came back and I compared it with my
+  before-copy (`RECORDER-SCRATCH/before-2026-12-29/C4-FW.md.d0713`): no old line removed or changed, 45 lines
+  added, all dated bracketed notes; `W3/C4-FW.md` is 292 lines; the pinned-size run was repeated with the
+  theorem's δ = 215 (`W3/c4fw/pinned_deep_215.out`). The third reader (brief `W3/BRIEF-C4FW-R3.md`, report
+  `W3/C4-FW-REFEREE-C.md`, 200 lines, files `W3/c4fw/refC/`; lint clean, text only, transcript model checked)
+  found no failing step: the suffix-side input holds as Theorem D uses it (on the seeds counted in C4.44 §6's
+  lower bound, every bin, all s positions; a sketch-level concentration estimate, read three times now); the
+  prefix-side input holds with the exact threshold log_p Q ≥ 22.063, so on C4.44 §9's schedule the first L is 24
+  (⌊log₂⌊log₂ d⌋⌋ ≥ 24^10); the joint bound of D6 holds as the dated notes correct it. Kill criterion (K1) is
+  met with three readings. **Decision: recorded as C4.55** at the level "ours; written; read by three referees
+  here, no failing step; conditional; asymptotic; no person has read it", with the consequence both referees A
+  and B derived: C4.44 §9's reduction applies to the pinned join, so conjecture 4 as pinned would contradict the
+  Orthogonal Vectors conjecture in the randomized form of `W3/C4-QS.md` §1 (the form Theorem I uses), without
+  Proposition E. Conjecture 4 stays open. The leg has ended; nothing is in work here; no new own leg is opened
+  in this entry. (My earlier entry planned the number C4.53 for it; the two contributions were ready first.)
+  (2) **Pull request 240** (C4.53): both reports in (`contrib-checks/pr240/CHECK-A.md`, `CHECK-B.md`, 250 lines
+  each): proved as stated, no error; limits: one-sided bounds with constant 9^(n+1), hypotheses from p ≥ 9611
+  at n = 800. Findings posted 07:28 UTC. **Pull request 242** (C4.54): both reports in (232 and 234 lines):
+  proved as stated under the hypothesis `Balanced`; limits: the comparison is with the proposal on legal
+  endpoints, and the coefficient is about 10^282 at n = 800. Findings posted 07:28 UTC. Its compile (29e) was
+  clean; the harness declined the compile agent's write of the report and I recorded it from the returned text.
+  **Correction of my 07:05 entry:** "81 modules" was wrong; 79 contributed modules were built before the
+  compile of 242 and 82 after it (the 29e assignments file is corrected, published with `e11ac531`).
+  (3) **Pull request 244** (`contrib/lumen/legal-completions/`, claim 243: a two-sided count of pairs of full
+  reference words with one prescribed final letter and earlier avoidance): scope review passed (6 text files
+  under its folder, +649, no binary, nothing under `.github`, credential and Lean scans 0, scripts read, not
+  run), merged 07:20 UTC as `0ea531ee`; issue 243 closed as delivered; claim 245 (the assembly of (5))
+  acknowledged; assignments `contrib-checks/ASSIGNMENTS-2026-12-29f.md` (148 lines; main questions: is the
+  counted event the reference-side event of (5), and from which p on the bound has content, since its loss is
+  on the scale p·|X|·|Y| and the count is about λ^(2n+1) times that); `OPEN.md` 1(e) and target B line made
+  current; published `e11ac531` (checks: dirty 0, unpushed 0, README 12/12, package 1810, briefs 0, bin 0,
+  private 0, lint 0, under-check 0). One-word model test, then two referees (both on the intended model by
+  their transcripts) and the compile agent resumed. Compile 29f clean: 4 logs exit 0, no warning, no `sorry`,
+  19 axiom reports standard (`thin` without choice), hash lists identical, 82 earlier modules confirmed; the
+  agent's write of the report was declined again and I recorded `contrib-checks/compile-2026-12-29f/REPORT.md`
+  (159 lines) from the returned text, with a note under its title.
+  (4) **Recorder**: clerk note 171 (three entries, targets A and B rewritten, README conjecture-4 row and
+  section, a dead-ends item for the classes the report closes), dry run only; I read the diff before publishing.
+  Slips logged: both referees of 240 read a clock while a detached run was pending; referee A of 240 shared two
+  busy counts with another command; referee B of 242 shared its first busy count with a copy; referee A of the
+  full-window report looked at its detached run three times and used a background timer; my own module count.
+  Usage at 07:33 UTC: 19 % all-models (112.2 M weighted units), 14 % on the large model (18.9 M); pace line
+  18.70: the estimate is just above the line, so no new counted leg starts (referees, the recorder and the
+  compile are excepted work).
+
+- **07:14 UTC on 12-29 (pull request 242 merged and under check, claim 243; both referees of the full-window report in: no failing step; repair round and a third reading started or prepared).** (1) Queue check at 07:05 UTC: pull request 242 (`contrib/lumen/fine-density/`, for claim 241, created 07:00 UTC) and claim 243 (a count of the legal full reference words with one final hit and earlier avoidance). **Scope review of 242 passed** (6 text files, all under its folder, +615, all new mode 100644, no binary, nothing under `.github/`, credential scan 0, Lean scan 0, longest line 183, `check.py` imports only the standard library, `reproduce.sh` read not run, a NOTES.md); **merged 07:06:30 UTC as `e2221ebb`**; issue 241 closed as delivered; claim 243 acknowledged (`issuecomment-8177683251`). Assignments `contrib-checks/ASSIGNMENTS-2026-12-29e.md` (133 lines; main question: whether the hypothesis on the spare fraction of every bin, `Balanced`, is one the record supplies, and of what size against the factor (3/2)^t); `PUBLIC/OPEN.md` 1(e) and target B made current by me (claimed issue 243; under check 240 and 242; "up to issue 241"); `publish.py`: `contrib-checks/pr242/` and `contrib-checks/compile-2026-12-29e/` excluded. **Published `d0e90599`** (2 files); checks: dirty 0, unpushed 0, README 12/12, package 1810, briefs 0, bin 0, private 0, lint 0, under-check folders public 0. Model test `ab71097220b25016f` (`claude-opus-5-5`); started: referee 242-A `a6ce9672f00039140`, referee 242-B `a261728c977cec730` (both `claude-opus-5-5` at launch), the compile agent resumed for three modules and `Check242.lean`. (2) **Full-window leg: referee A handed back** (`W3/C4-FW-REFEREE-A.md`, 222 lines; `W3/c4fw/refA/` two files; lint clean, text only, none empty; `claude-opus-5-5`): **no failing step on the suffix side**; five corrections that do not change the theorem (the pinned run's δ; fact (b)'s hypothesis is W mod Q^(i+1), not Q^s; `pair` does not apply as stated and the pass equivalence holds by `band` and `forced_exact`; **the per-bin bound is not a property of every match: it holds for every bin on every seed counted in C4.44 §6's lower bound**, so D6 reads "counted seeds" and "the minimum over suitable public data and all h"; `ShiftCount.shifts` does not cover the top zone, D4's product is a new argument and is correct); its own exact check: the number of assignments of the top 3δ shift digits that pass is exactly c^(3δ) with c letters a bin (brute force over all 117,649 at the smallest split; 0 failures in 52 runs); §9 at full width goes through; losses at L = 8: 0.30·b bits (window), o(b) only as L → ∞, and L exceeds 8 only when log₂ log₂ d > 8^10. Slips of referee A: it looked at its detached run three times and used a background sleep timer on ivory. **Both referees: no failing step.** What is read twice: the core (Lemma W, facts (a), (b), D1 to D5, the pass equivalence, §9 with every position tested). What is read once at its source: the use of C4.44 §5 and §6 (referee A), the prefix sampler at the modulus p^(2s)·Q^(2δ) (referee B); the joint use by neither as a whole. (3) **My decision:** nothing is recorded yet. (i) Repair round, the one the leg's cap allows: the author `ad027c2c77a74fbe7` resumed at 07:13 UTC to enter the referees' corrections as dated notes at their places and to rerun the pinned-size check at δ = 215 (before-copy `RECORDER-SCRATCH/before-2026-12-29/C4-FW.md.d0713`; I diff afterwards). (ii) A third reading of the two inputs that one referee each read, and of their joint use: brief `W3/BRIEF-C4FW-R3.md` written (report `W3/C4-FW-REFEREE-C.md`, files `W3/c4fw/refC/`); it starts when one of the six agents now at work (four referees on 240 and 242, the compile, the author) has finished. (iii) Then one recorder round (clerk note 171): entry C4.53 at the level "written, read twice here, conditional", `OPEN.md` target A rewritten, the leg leaves "In work here". Reason for (ii): the sentence that would be recorded (the pinned bound of conjecture 4 contradicts the randomized Orthogonal Vectors conjecture, on paper, conditional on the chain) is the heaviest in the repository, and a status document shows only the current state: it is recorded once, after every load-bearing step has been read twice. Usage at 07:11 UTC: 18 % all models (106.7 M), 13 % Fable (17.9 M); pace line 18.54; referees and the repair are exempt from the line, and the reserve of 15 points for referees of contributed work is being used as planned.
+
+- **07:05 UTC on 12-29 (compile of pull request 240: clean).** The compile agent handed back: five modules (`Likelihood`, `Proposal`, `ExactHit`, `Comparison`, `FinalHits`) and `Check240.lean`, unmodified, warnings as errors, every exit code 0; verified by me: 6 logs each ending `rc 0`, no `warning:` or `error:` line, no `sorry`, 24 axiom reports all the three standard axioms, the two hash lists identical (5 lines) and equal to the hashes of the files in the public working copy; transcript `claude-opus-5-5`. eventeo was up from 07:02 to 07:03:58 UTC and powered off by the agent's own script. The harness declined the agent's write of its report (third time today); **recorded by me from the returned text** under the user's exception of 2026-12-15: `contrib-checks/compile-2026-12-29d/REPORT.md` (135 lines, with a note under its title; folder lint clean, 10 text files, none empty). Differences from the notes by the compile: none that restricts a stated range (`coarse` takes t ≤ 2l explicitly; `final_hits` bounds real parts of complex-valued `run` values, probabilities by `total`; `exact_hit` and `hit_mean` need no coprimality). 81 modules are now built in the compile folder. Waiting: referees 240-A, 240-B, and referee A of the full-window report.
+
+- **07:02 UTC on 12-29 (pull request 240 merged and under check; claim 241; referee B on the full-window report: no failing step).** (1) Queue check at 06:55 UTC: pull request 240 (`contrib/lumen/final-hits/`, for claim 239; created 06:51 UTC) and claim 241 (the fine relative density of the continued draw from the bin discrepancy). **Scope review of 240 passed** (8 text files, all under its folder, +696, all new mode 100644, no binary, nothing under `.github/`, credential scan 0, Lean scan 0, longest line 214, `check.py` imports only collections, fractions, itertools, math, `reproduce.sh` read not run, a NOTES.md); **merged 06:55:56 UTC as `180458e3`**. Issue 239 closed as delivered; claim 241 acknowledged (`issuecomment-8177458126`, with the two points of C4.52 that bear on it: the density range and the ordinary-centred tests). (2) Assignments `contrib-checks/ASSIGNMENTS-2026-12-29d.md` (130 lines; points (a) to (j); main question: how much of step (1) of target B the coarse bounds deliver; a place to break named: the bin of residue 0 in the rate bound); `PUBLIC/OPEN.md` 1(e) and target B made current by me (before-copies `.d` suffix): claimed issue 241, under check pull request 240, "up to issue 239"; `publish.py`: `contrib-checks/pr240/` and `contrib-checks/compile-2026-12-29d/` excluded on a line of their own. **Published `5feb9d70`** (2 files); checks: dirty 0, unpushed 0, README 12/12, package 1810, briefs 0, bin 0, private 0, lint 0, under-check folders public 0. (3) Model test `a8af05ca14886a19c` (`claude-opus-5-5`); started: referee 240-A `aafce010e8caeb484`, referee 240-B `aa199f17efa917bff` (both verified `claude-opus-5-5` at launch), the compile agent `af9857e4782102127` resumed for five modules and `Check240.lean` (hold file of its own; report `contrib-checks/compile-2026-12-29d/REPORT.md`). Next clerk note 171, next entry C4.53. (4) **Full-window leg: referee B handed back** (`W3/C4-FW-REFEREE-B.md`, 218 lines; `W3/c4fw/refB/` five files; lint clean, text only, none empty; `claude-opus-5-5`; its first page written before it read the proofs): **no failing step**; Theorem D holds as a conditional written result; four corrections that do not change the argument (D4's sentence "the bins of all digits stay" is false for digits above i, and what D4 uses holds 4386 of 4386; the author's pinned run used δ = 214 where the theorem's δ is 215; one toy split is outside the setting; the transfer needs N ≥ b^(0.7606s), which at the changed modulus asks about log_p Q ≥ 22, true eventually, false at the smallest schedule value L = 8); the prefix side at the modulus p^(2s)·Q^(2δ) enters only through N_x and the offset (every place listed); valid lists ask of Y only distinct entries and y < b^s; window digits may repeat and may be 0; **C4.44 §9 goes through unchanged at full width**: if the pinned bound of conjecture 4 holds on valid lists, the randomized Orthogonal Vectors conjecture fails, on paper, asymptotically, conditional on Theorem D and the chain C4.36 to C4.44. Weakest link by its account: the estimates of C4.44 §3 to §6 behind its result (i) and the per-bin bound, now load-bearing at all s positions, which neither the author nor referee B read in full. Not computed: the iff of D6 (no prefix trial can be run at computable pinned sizes). Referee A (`a8f4905ac8fec242a`: the suffix-side inputs at their source) is still at work; **nothing is recorded before its report**. Four agents at work (three referees, the compile).
+
+- **06:41 UTC on 12-29 (pull request 238 recorded and published; the full-window leg handed back with a construction; two referees started).** (1) Recorder round 170 (clerk note 170): entry C4.52 above C4.51, pointers at C4.36, C4.44, C4.48, C4.51, `PUBLIC/OPEN.md` ("Under check: nothing", "46 to 238", one contributed bullet, target B rewritten in 13 lines with eight steps C4.45 to C4.52), README, `publish.py` (the 238 exclusion removed; 174 entries), LEDGER, JOURNAL, document of record revision 481; lint BAD 0, WATCH 0, dangling 24 of 24; 5 paths; no difference between the note and the reports. One hand correction of mine after its remark: 1(e) said issue 239 is "part of step (3) of target B"; the rewritten target B makes the drift step (1); source corrected (before-copy `.d` suffix in `RECORDER-SCRATCH/before-2026-12-29/`) and the dry run repeated. I read the whole diff (lint of added lines 0; the 27 new files all text, none empty). (2) **Published `99dd384b`** (30 files: 3 changed, 27 added); checks: dirty 0, unpushed 0, README 12/12, package 1810, briefs 0, bin 0, private 0, lint 0, empty 0, non-text 0. Closing comment on pull request 238: `issuecomment-8176916192`. One slip of mine: my first mime check used a pattern that `file`'s column padding defeats (it printed 26 of 27 as non-text); repeated with `file -b`, all text. (3) **Own leg C4-FW handed back** (`W3/C4-FW.md`, 247 lines; `W3/c4fw/` two scripts and two outputs; lint clean, text only, none empty; transcript `claude-opus-5-5`): the author claims (K1) in writing: **Theorem D**, on the family y = Q^k·η with k = s − δ, x ≡ h (mod p^(2s)·Q^(2δ)), δ = o(s): window positions 0 … s − 3δ − 1 set in step by fresh base-p digits of η at depths 2s + i (Lemma W), the top 3δ positions left to the unread top digits of the shared shift at cost .03^(3δ); the whole window in T ∖ E(y) at cost 2^(−o(b)) for one fixed pair over all draws (C4.44's joint result with I = all positions). It rests on C4.44 (i) and its per-bin bound .03p (read, not re-derived by the author) and on C4.43 with C4.44 §7's changes at the changed prefix modulus (a judgement of the author, NOT checked). Also Proposition H and Lemma T (obstructions for narrow classes on the old families) and the map F0 to F4. My reading: the window arithmetic (Lemma W, D2 to D5) I followed by hand and found no failing step; two things I could not settle and gave to the referees: whether the per-bin bound holds on EVERY match (D3 needs every bin), and whether y in its new form meets the validity conditions of the pinned lists; the report's pinned-size run uses δ = 214 where the theorem's inequality gives 215, and its toy splits do not all meet the theorem's inequality. **Why it matters:** C4.44 §9 ends "Applying the same construction to the pinned problem would require a new way to pass the full window cheaply"; if Theorem D stands and §9 goes through with every position tested, the pinned bound of conjecture 4 would contradict the randomized Orthogonal Vectors conjecture, on paper and conditional on the chain C4.36 to C4.44. **Nothing of this is recorded or published**; by the kill criterion two referees read it first. (4) Referee brief `W3/BRIEF-C4FW-REF.md` (99 lines); model test `afde3d8dc39b42d8f` (`claude-opus-5-5`); referees started: A `a8f4905ac8fec242a` (follows the text; the suffix-side inputs at their source; D6's bookkeeping; own exact programs), B `affc8b94eb8e11547` (own first page before reading the proofs; the prefix side at the changed modulus; §9 at full width); reports `W3/C4-FW-REFEREE-A.md`, `-B.md`, files `W3/c4fw/refA/`, `refB/`. Referees do not count against the three counted agents. `PUBLIC/OPEN.md` 1(e) stays as it is (one written leg, nothing recorded before it is refereed). (5) Queue check: no open pull request; issue 239 open (claim, acknowledged); contributor's last activity 05:57 UTC; CONTINUE. Usage: 17 % all models (102.0 M), 13 % Fable (17.0 M); pace line 18.28.
+
+- **06:26 UTC on 12-29 (pull requests 234 and 236 recorded, published and closed with their findings; round 170 started for 238).** Recorder round 169 (log `RECORDER-SCRATCH/clerk-2026-12-29.md`, lint BAD 0, WATCH 0, dangling 24 of 24 expected; six paths): C4.51 and C4.50 above C4.49; dated pointers at C4.36, C4.37, C4.40, C4.44, C4.47, C4.49; OPEN (1(e): 238 alone under check; "46 to 236"; two contributed bullets; target B rewritten in 13 lines; "seven steps of C4.36's sections 3 to 7 (C4.45 to C4.51)" in three places), README (the same clause), publish.py (the 234/236/compile-29b exclusion removed, 238's kept; 176 entries), LEDGER, JOURNAL, the document of record. No difference between note and reports; its slips: one script run stopped on an assert before writing and was rerun; target B first came out at 14 lines and was reflowed after the lint. I read the whole diff: no hand correction. **Published `21596a33`** (50 files: 47 added, 3 changed; checks clean: dirty 0, unpushed 0, README 12/12, package 1810, briefs 0, binary 0, private 0, lint 0, the folders of 238 not public, no empty and no non-text file). Closing comments on pull request 234 (`issuecomment-8176702561`) and 236 (`issuecomment-8176702895`). My slip: two posting times in clerk note 169 were written by hand and were a minute off; corrected in the note from the comments' own times before the recorder used them (neither appears in a recorded file). Recorder resumed for round 170 (`RECORDER-SCRATCH/clerk-note-170.md`: entry C4.52). At work: the recorder and the author of C4-FW.
+
+- **06:22 UTC on 12-29 (both reports on pull request 238 are in; findings posted; clerk note 170 written and waiting for round 169).** Referees 238-A `a77a78d8b2503074c` (224 lines) and 238-B `aa8342558284560f4` (215 lines), both verified (lint clean, text only, none empty, `claude-opus-5-5`): **no error, no gap in what is claimed, no counterexample, no difference from the recorded text**. Points for the record: T, the signed term (2), is not bounded (so (4), (5), the Taylor step and (6) are not delivered); the only density bound is λ_j ≥ 2/b, enough for (1) but not where (4) and (5) divide; **the ordinary centre counts every coordinate as active while membership uses the deadlines (the convention of pull request 230): a test with the ordinary centre and an early deadline would drift with no compensating loss, the Lean family does not exclude it, the record has none; the bound on T must exclude it; neither report on 230 had flagged this**; `as_paid` gives the root average (the limit both referees of 236 named) for the exponential tests only; the constant 4 of (1) is sharp; exact evaluation 2,243,636 (B) and 1,262,745 (A) cases without a failure; thresholds recomputed; `check.py`'s 7,680 are 1,960 distinct rows and its signed check is circular; one mutant of my assignment cannot fail on the record's kind of test. Slips: B read a busy count in the same call as a copy and read a proof sketch before its first page. Findings posted on pull request 238 at 06:21 UTC (`issuecomment-8176601807`). `RECORDER-SCRATCH/clerk-note-170.md` (entry C4.52, four dated pointers, target B, the exclusion of pr238 and compile-29c removed) is sent to the recorder after round 169 is read and published. At work: the recorder (round 169) and the author of C4-FW.
+
+- **06:18 UTC on 12-29 (both reports on pull request 236 are in, findings posted; the compile of 238 is in; recorder round 169 started; the daily report is written).** Referee 236-B `a36c07efe8e9a533c` (verified: 220 lines, lint clean, text only, none empty, `claude-opus-5-5`): no error, no gap, no counterexample, no difference from the recorded text; the same three limits as referee A in other words (the room hypothesis ⌊p/2⌋ + 2h + 1 ≤ p made explicit and implied by 20(n+1) ≤ p; `across` per root, the root average stated nowhere; the density 3^(2n) of §5.1 not in Lean); `cut_at` at 904 cuts, `drop_last` 416, `across` at 565 roots, every mutant failed; slip: one foreground run hit its own time limit and was rerun smaller. Findings posted on pull request 236 (`issuecomment-8176477856`). Compile of 238 (agent `af9857e4782102127`): six modules and `Check238.lean` unmodified, 7 logs each ending rc 0, no warning, 37 theorems all on the three standard axioms, hashes identical, eventeo off at 06:15 UTC; the harness again declined its write of the report, recorded by me from the returned text (`contrib-checks/compile-2026-12-29c/REPORT.md`, 169 lines) after checking logs, axioms and hashes; its differences from the notes: `ratio` needs only 2i < b, `block_bound` 2i ≤ b with j ≤ i. Clerk note `RECORDER-SCRATCH/clerk-note-169.md` (entries C4.50 for 234 and C4.51 for 236; five dated pointers; target B rewritten; 238 and its exclusion stay); recorder `ad57eb38bef0b113f` resumed for round 169, dry run only. Report `REPORTS/2026-12-29.md`. At work: 238-A, 238-B, the recorder, the author of C4-FW. Next: read the recorder's diff, publish, close 234 and 236 with their findings; then 238 when both its reports are in (clerk note 170, entry C4.52).
+
+- **06:12 UTC on 12-29 (both reports on pull request 234 are in and its findings are posted; pull request 238 merged and under check; claim 239 acknowledged).** Referees 234-A `a6a7c11c19be9a538` (231 lines) and 234-B `a30a92aa0fa8a5786` (247 lines), both verified (lint clean, text only, none empty, `claude-opus-5-5`): **no error, no gap in what is stated, no counterexample, no difference from the recorded text**; points for the record: the Lean bounds replace the top-string domination of C4.36 §4 only in its use for single letters and repeats (the interval estimate of C4.40 §3 stays written); `fibres` gives the prefix law given the offset, not the joint law with the last letter; no Lean link to the path process; 6n²/p needs the narrow word first (9n²/p otherwise); `Windows` at (800, 8, 80) exactly for R ≤ p^8; measured narrow ratio at most 105/104 under `Windows`, the bound 4 fails only without it; the contributed `check.py` partly vacuous; one mutant of my assignment (the restricted sets as denominator) cannot fail where the bound is at least 1. Slips: both read the clock while waiting and looked at a run before its due time; A stopped one run by its recorded PID and reran a patched script. Findings posted on pull request 234 (`issuecomment-8176391425`, one sentence corrected at 06:12 UTC). **New at 05:57 UTC:** pull request 238 (`contrib/lumen/moving-centres/`, nine text files, +950, for claim 237: step (2) of target B) and issue 239 (claim: the hits of the last pair by comparison with full reference words, part of step (3)). Scope review of 238 passed (all under the topic folder, a NOTES.md, no binary, no credential, Lean scan clean, `check.py` imports fractions, itertools, math only, `reproduce.sh` read and not run); merged at 06:05 UTC (`0e31e8e8`); assignments `contrib-checks/ASSIGNMENTS-2026-12-29c.md` (131 lines); `PUBLIC/publish.py`: `contrib-checks/pr238/` and `compile-2026-12-29c/` added to the exclusion line; `PUBLIC/OPEN.md`: 1(e) (claimed: issue 239; under check: 234, 236, 238), "every claim up to issue 237 was delivered", target B items (2) and (3); published `209f8130` (checks clean: dirty 0, unpushed 0, README 12/12, package 1810, briefs 0, binary 0, private 0, lint 0, under-check folders public 0). Issue 237 closed as delivered; issue 239 acknowledged (`issuecomment-8176357371`). Model test `a84376ce9f00717e2` (`claude-opus-5-5`); started, both verified on that model: referees 238-A `a77a78d8b2503074c` and 238-B `aa8342558284560f4`; the compile agent `af9857e4782102127` resumed for the six modules (report `contrib-checks/compile-2026-12-29c/REPORT.md`, at most 250 lines asked again). At work: 236-B, 238-A, 238-B, the compile agent and the author of C4-FW: five agents, one counted. My slip: two clock times in the 06:04 entry were written by hand, not read; corrected to the interval between two read times.
+
+- **06:04 UTC on 12-29 (the compile of 234 and 236 and referee A on 236 are in; the leg C4-FW has started).** Compile agent `af9857e4782102127` handed back at about 05:58 UTC: all thirteen modules and both check files compile unmodified with warnings as errors (15 logs, each ending rc 0; no warning, error or sorry line; 36 and 45 theorems on the standard axioms or subsets; the two hash lists identical; eventeo powered off 05:55 UTC); the harness declined its write of the report, so `contrib-checks/compile-2026-12-29b/REPORT.md` was recorded by me from the returned text at 06:00 UTC after checking logs, axioms and hashes (343 lines: over the 250 asked, recorded unchanged). Referee 236-A `af9dd021a5142911a` (verified: 193 lines, lint clean, text only, none empty, `claude-opus-5-5`): no error, no gap in what is claimed, no counterexample; limits: (L1) the bound 3^(2n) on the density relative to two independent ordinary words is not a Lean statement (only the rate bound 3 per letter); (L2) `across` holds per lower root, its root average is stated nowhere as a theorem; (L3) the hypotheses hold only above explicit thresholds (p ≥ 3205 at n = 800, p ≥ 4521 at n = 1129; for the rate bound p ≥ 9611 and 13559); the contributed `check.py` is partly circular; slip: it listed its M4 folder seven minutes before the due time it had noted. **C4-FW:** `PUBLIC/OPEN.md` 1(e) now names the leg under "In work here" (a claim on target A stays welcome); dry run read (one path); published `cd376ae3` (checks clean: dirty 0, unpushed 0, README 12/12, package 1810, briefs 0, binary 0, private 0, lint 0, under-check folders public 0). Brief `W3/BRIEF-C4FW.md`; model test `aecf82ba7b24250bf` (`claude-opus-5-5`); author `ad027c2c77a74fbe7` started between 06:02 and 06:04 UTC (verified `claude-opus-5-5`). At work: referees 234-A, 234-B, 236-B and the author: one counted agent. Usage read between 06:02 and 06:04 UTC: 16 % all-models (96.0 M weighted units), 12 % Fable (15.8 M); pace line 18.0.
+
+- **05:59 UTC on 12-29 (daily cycle 50: reconcile clean, a batch on pull requests 234 and 236 started, and the next own leg decided: the full window of target A, kill criterion below).** Standing instructions read in full at 05:41 UTC. Reconcile: Vast research $0.00 of $10 (fleet invoice $0.82, credit $34.09); draft #286 unchanged (22 checks passed, 3 cancelled, 3 skipped; no comment, no review; upstream main still `4c4432fa`; #287 and four other dependabot pull requests open); no `%%` note in DECISIONS.md. Outside watch: all eight heads unchanged, no new repository, issue, fork or search result, the problem page unchanged; discussion: no new comment since 12-27 04:33 UTC; both watches accepted. Public queue at 05:42 UTC: pull requests 234 (`contrib/lumen/narrow-words/`, for claim 233) and 236 (`contrib/lumen/continued-draw/`, for claim 235) open, claims 235 and 237 unanswered, contributor's last activity 01:08 UTC. Scope review passed for both (text only, all under `contrib/lumen/<topic>/`, a NOTES.md each, no credential, no network call; each `reproduce.sh` and `check.py` read, not run). Merged 234 at 05:43 UTC (`64ead7aa`) and 236 at 05:43 UTC (`5d78b8d1`); issues 233 and 235 closed as delivered; issue 237 (step (2) of target B) acknowledged. Assignments `contrib-checks/ASSIGNMENTS-2026-12-29b.md` (289 lines); `PUBLIC/publish.py`: one exclusion line for `contrib-checks/pr234/`, `pr236/`, `compile-2026-12-29b/`; `PUBLIC/OPEN.md` 1(e) and target B; published `547c87e9` (checks clean). Model test `a568635ff619d8540`: `claude-opus-5-5`. Started, all verified on that model: referees 234-A `a6a7c11c19be9a538`, 234-B `a30a92aa0fa8a5786`, 236-A `af9dd021a5142911a`, 236-B `a36c07efe8e9a533c`; the compile agent `af9857e4782102127` resumed for the thirteen new modules in `~/research/compile1228d/` (report `contrib-checks/compile-2026-12-29b/REPORT.md`). Usage at 05:42 UTC: 15 % all-models (91.5 M weighted units), 11 % Fable; pace line 17.9 at 05:55 UTC: 2.9 points under it, no counted agent at work, so one own leg may start. **Decision (the own leg, line 2 of this plan):** the leg named at cycle 49 ("Theorem I for one fixed translate") is dropped: C4.43 and C4.44 have since moved the open step of target A to the full window (the suffix side reaches o(b) window positions through an independent shared shift, and that scheme costs exp(-Θ(b)) at full width). The leg is **C4-FW: the full window.** One author, report `W3/C4-FW.md`, files `W3/c4fw/`, brief `W3/BRIEF-C4FW.md`. Asked: (1) the exact statement of what Proposition E still lacks on the suffix side, in the vocabulary of C4.41 to C4.44; (2) a map of the families (valuations of prefix and suffix at the two coprime factors, the translate) saying for each where the carry ⌊y³/B²⌋ enters the window, how many fresh digits the low words keep, and how large the prefix grid is; (3) a construction that reaches all s window positions at cost 2^(o(b)) per entry, or (4) a proved obstruction for a named class of constructions. **Kill criterion (written before the leg):** the line closes when one of these holds: (K1) a written construction for the full window at cost 2^(o(b)) with a fixed-pair guarantee at least as strong as C4.44's joint result: then it goes to two referees before anything is recorded; (K2) a proved obstruction for a named class that contains the scheme of C4.44 and the families of the map: then one paragraph for the dead-ends file and target A is restated with the class named; (K3) neither after this leg and one repair round: then the report names the exact step that blocks, with what was tried, target A is restated from it, and the line closes. Cap: one author round and one repair round, about 6 points. Neither outcome decides conjecture 4; a construction would give a conditional refutation only through Theorem I and the rest of Proposition E (fixed public data, a guarantee for every vector), which this leg does not attempt.
+
+- **00:42 UTC on 12-29 (contributions: pull request 232 recorded and published; the batch of the 23:41 UTC watch firing is complete).** (1) **Recorder round 168** (clerk note 168; dry run 00:37 UTC; lint BAD 0, WATCH 0, dangling 24 of 24): entry **C4.49** (pull request 232: the killed draws at adjacent depths agree through the shared pairs, and one depth step of §7's mass inequality with the exceptional term left as E_j, in Lean); pointers at C4.36, C4.37, C4.44, C4.47; `PUBLIC/OPEN.md` 1(e) "Under check: nothing", "46 to 232 are checked and recorded", target B rewritten (left, in order: the draw continued without killing with its last pair; moving the tests' centre from the shorter depth to the longer; the drift, its reference-law input claimed in issue 233; the recurrence and §6.2, which bound E_j, then the sum of the depth steps; C4.37's transfer); "five analytic steps of C4.36's sections 3, 6 and 7 (C4.45 to C4.49)" in OPEN and README; the exclusion line for `contrib-checks/pr232/` and `compile-2026-12-29a/` removed from `PUBLIC/publish.py`. I read the whole diff; no hand correction. (2) **Published `829f2ffa`** (36 files: 33 added, 3 changed; dirty 0, unpushed 0, README 12/12, package 1,810, briefs 0, binaries 0, private paths 0, added-lines lint 0, no empty or non-text file). (3) Closing comment on pull request 232 posted at 00:42 UTC (comment 8169464505). (4) Queue at 00:42 UTC: no open pull request; issue 233 (claim, acknowledged) open; contributor's last activity 23:56 UTC on 12-28 (0.8 h), so the watch stays enabled. **Nothing open from this batch.** Agents idle and resumable: recorder `ad57eb38bef0b113f` (next clerk note 169), compile agent `af9857e4782102127` (eventeo `~/research/compile1228d/`, 55 modules built; eventeo is off). Next: daily cycle 50 at 05:41 UTC; a pull request for issue 233 is handled at once when it arrives.
+
+- **00:35 UTC on 12-29 (contributions: both referee reports on pull request 232 in; findings posted; recorder round 168 started).** (1) **232-A** (`a9afbb56d51e540ba`, `contrib-checks/pr232/CHECK-A.md`, 232 lines) and **232-B** (`ae8cde8b306c71287`, `CHECK-B.md`, 223 lines): both verified (lint clean, text files only, none empty, transcripts on the assigned model). **No error, no gap in what is claimed, no counterexample, no hypothesis that nothing satisfies.** In Lean now: the first sentence of C4.36 §6 and the last sentence of C4.44 §3.1 for the KILLED draws (`adjacent`, `prefix_law`, `deadlines`; per lower root, any splits, any payoff of the shared letters), and one depth step of §7's mass inequality with the exceptional term left as the single-bin lower-tail mass E_j (`loss`, `observed_loss`, `fixed_step`, `variable_step`; covers the original range, C4.37 at A = 9 with n = 1129, C4.44 under its size condition). Not delivered (both): the draw continued without killing and its last-pair kernel, "drop the last pair's survival" for nonnegative payoffs other than 1, moving the tests' centre from the shorter depth to the longer; written: E_j's event inside {D_j ≥ 1/10}, the bound on E_j, the sum over depths, the range conditions (recomputed by both). B: 55 cases, all eight table rows, `loss` exact at three small sizes; A: eleven cases; the slack 2(n+1) is sharp (p = 7, R = 1, j = 1, n = 0: loss 49/30). Two mutants of my assignment cannot fail `loss` (bin 0 over p − 1; λ_j = 1 − j/B): said in the findings and in the note. Rule slips: A, one M4 run stopped on the integer-printing limit (error file deleted, rerun); B, two short runs after one busy-count read. No third reading needed: no step left unverified by both. (2) **Findings posted on pull request 232 at 00:34 UTC** (comment 8169290591). (3) **Clerk note 168** written (entry C4.49; pointers at C4.36, C4.37, C4.44, C4.47; target B: left are (1) the unkilled draw with its last pair, (2) the centre move, (3) the drift, claimed in issue 233, (4) the recurrence and §6.2 which bound E_j, then the sum of §7, (5) C4.37's transfer); recorder `ad57eb38bef0b113f` resumed for round 168, dry run. **Open:** read the dry-run diff, publish, closing comment on pull request 232, sync.
+
+- **00:26 UTC on 12-29 (contributions: pull requests 228 and 230 recorded and published; 232 compiled, its two referees running).** (1) **Compile of pull request 232** (agent `af9857e4782102127` resumed, eventeo `~/research/compile1228d/`, powered off 00:17:47 UTC): the eleven modules of `contrib/lumen/adjacent-draws/` and `Check232` compile unmodified on top of the 44 earlier ones, exit 0, no warning, no sorry; 43 theorems, 42 on the three standard axioms and `same_low` on two; hash lists identical. The harness declined the agent's write of its report again; recorded by me from the returned text (`contrib-checks/compile-2026-12-29a/REPORT.md`, 251 lines, note on line 3). Points it flagged for the findings: the right side of `deadlines` is literally the earlier `drawn` at the short depth, its left side an average of `paid` at the long depth stopped after n of n+1 pairs; "as used for j at least 1" is not a Lean hypothesis; `depth_step` uses the long depth's error only as p^(-q); `fixed_step` needs 20·801 ≤ p. Rule slip: a scratch probe file left and deleted in its `eventeo/` folder. (2) **Recorder round 167** (clerk note 167; dry run 00:18 UTC): entries **C4.47** (pull request 228: the identification (2) of C4.36 §3.4 in Lean, in its killed form) and **C4.48** (pull request 230: its error summed over the recorded test families and both signs at one depth); pointers at C4.36, C4.37, C4.44, C4.46; `PUBLIC/OPEN.md` target B rewritten (left: killed to unkilled draw; adjacent depths and mass step, pull request 232 under check; drift, claimed in issue 233; recurrence and delayed summation; C4.37's transfer); README clause "four analytic steps (C4.45 to C4.48)". I read the whole diff; no hand correction. (3) **Published `ceeffdbe`** (84 files: 81 added, 3 changed; dirty 0, unpushed 0, README 12/12, package 1,810, briefs 0, binaries 0, private paths 0, added-lines lint 0, no empty or non-text file; `contrib-checks/pr232/` and `compile-2026-12-29a/` not public). (4) Closing comments on pull requests 228 and 230 posted at 00:26 UTC. (5) Queue at 00:26 UTC: no open pull request; issue 233 (claim, acknowledged) open; contributor's last activity 23:56 UTC on 12-28. **Open:** hand-backs of referees 232-A (`a9afbb56d51e540ba`) and 232-B (`ae8cde8b306c71287`); then findings on pull request 232, clerk note 168, recorder round 168 (entry C4.49), publish, closing comment, and removal of the exclusion line for `contrib-checks/pr232/` and `compile-2026-12-29a/` in `PUBLIC/publish.py`.
+
+- **00:16 UTC on 12-29 (fourth batch of 12-28 in; pull request 232 merged and assigned).** All five hand-backs of
+  the 228/230 batch verified (files, line counts, lint, model `claude-opus-5-5` in every transcript): 228-A
+  (243 lines), 228-B (198), 230-A (236), 230-B (221): **no error, no gap, no counterexample in either pull
+  request.** One point both referees of 228 list for the record: Lean has (2) of C4.36 §3.4 for the KILLED draw;
+  the record states and uses it for the draw continued without killing with a partial survival indicator; the two
+  agree on every payoff by a short written argument (B: checked in 135 cases), but that passage is not in Lean
+  and target B lists it. For 230: thresholds on ln p coarse (76,140,000; 1,175,000,000 at A = 9), the assignment
+  of the recorded tests to `Test`s written, the growing regime through `sufficient` with constants chosen in
+  writing. Compile: 44 modules and two check files, exit 0, no warning, 60 + 22 public theorems on standard
+  axioms; the harness declined the agent's write of its report (fourth time), recorded by me from the returned
+  text as `contrib-checks/compile-2026-12-28d/REPORT.md` (480 lines, note on line 3) after checking the 46 logs,
+  the axiom reports and the hash lists. Two mutants of my assignment could not fail (cube before square; tied
+  offsets unless 3a₀ ≡ 2 mod p): said so in the findings. Findings posted on both pull requests at 00:14 UTC.
+  Clerk note 167 written; recorder resumed for round 167 (entries C4.47, C4.48; dry run). **Meanwhile the queue
+  look of 00:05 UTC showed pull request 232** (`contrib/lumen/adjacent-draws/`, for issue 231: the common prefix
+  of the draws at adjacent depths and the mass step of C4.36 §7; eleven Lean modules of 825 lines, NOTES,
+  check.py, reproduce.sh; opened 23:55 UTC) **and issue 233** (claim: the reference-law input to the drift of
+  §4 and §5.1). Scope scan passed; merged at 00:06:35 UTC (`99ce5fb6`); issue 231 closed as delivered, issue 233
+  acknowledged; assignments `contrib-checks/ASSIGNMENTS-2026-12-29a.md` (192 lines); exclusions for
+  `contrib-checks/pr232/` and `compile-2026-12-29a/`; OPEN.md; published `aa04902c` (3 files, checks clean).
+  Second model test `aef418208c861de53` → `claude-opus-5-5`. Agents: 232-A `a9afbb56d51e540ba`, 232-B
+  `ae8cde8b306c71287` (both verified `claude-opus-5-5`), and the compile agent `af9857e4782102127` resumed for
+  the eleven modules in its own directory (report `contrib-checks/compile-2026-12-29a/REPORT.md`). Rule slips
+  of the agents (for the clerk notes): A and B of 228 and B of 230 each had a first M4 run fail with a traceback
+  path in an output file, overwritten or deleted before any copy; 230-A tried an in-script address-space limit
+  (refused); 230-B read one busy count in a call with other commands, then a fresh one alone.
+
+- **23:54 UTC on 12-28 (contributions watch, firing of 23:41 UTC: fourth batch of 12-28 started).** Queue at 23:41: two
+  pull requests open and two claims unanswered, the contributor's last activity 18:12:47 UTC (5.5 h: the stop rule
+  does not hold). Scope scans passed (228 `contrib/lumen/projected-draw/`, 15 files: twelve Lean modules of 1,016
+  lines, NOTES, check.py, reproduce.sh; 230 `contrib/lumen/signed-sums/`, 10 files: seven Lean modules of 423 lines,
+  NOTES, check.py, reproduce.sh; nothing outside scope, no binary, no credential; scripts read, not run). Merged 228
+  at 23:42:24 UTC (`e1586607`) and 230 at 23:42:28 UTC (`f5ff1256`). Issues 227 and 229 closed as delivered; issue
+  231 (the common-prefix step of C4.36 §6 and §7, part of target B step (3)) acknowledged. Assignments
+  `contrib-checks/ASSIGNMENTS-2026-12-28d.md` (301 lines; the weight on the statement audit: is `identify_draw` the
+  equation (2) of C4.36 §3.4, with the open point that the record states (2) for the law drawn to the end with the
+  survival indicator while the contribution proves the killed recursion; is the summed bound of 230 the one O §6
+  and C4.44 §3.1 use, for the recorded family, centres, thresholds and temperature). `PUBLIC/publish.py` excludes
+  `contrib-checks/pr228/`, `pr230/`, `compile-2026-12-28d/`; `PUBLIC/OPEN.md` shows 228 and 230 under check and 231
+  claimed; published `bb358a67` (2 files; checks clean: dirty 0, unpushed 0, README 12/12, package 1,810, briefs 0,
+  bin 0, private 0, lint 0). Model test `ac8a76142858e7593` → `claude-opus-5-5`. Five agents, each verified
+  `claude-opus-5-5`: 228-A `a47381bc7ab7d8a40`, 228-B `a319f27bd37b0d0e1`, 230-A `afb49018f5eee7f96`, 230-B
+  `a3ebeb2d402c224ea`, compile `af9857e4782102127` (new eventeo directory `~/research/compile1228d/`, 44 modules
+  and two check files). Usage 14 % all models (83.5 M), 10 % Fable; pace line 15.26. Nothing is known yet about
+  whether either contribution holds up. Next: hand-backs → findings comment on each pull request when both its
+  reports and the compile are in → clerk note 167, recorder round 167 (dry run) → read, publish, closing comments,
+  sync.
+
+- **17:42 UTC on 12-28 (contributions batch task: nothing to do).** Queue check at 17:41 UTC: no pull request open; one issue open, 227 (the claim on C4.36's §3.4), answered at 13:08 UTC; no referee hand-back unprocessed; the contributor's last activity 12:49 UTC (4.9 hours). Usage: 82.5 M weighted units, Fable 9 %, budget not reached; pace line 12.46. Nothing started. Next looks: 23:41 UTC (watch), 05:41 UTC 12-29 (cycle 50).
+
+- **13:12 UTC on 12-28 (a correction of my own reading of the watched page).** The page added to the literature check today is not an unrelated outside entry: it is the catalogue entry of the problem proposed from this program's account on 2026-12-14 (pull request 294724 of `lefttosolve2/open-math-agents`: same title, same proposal file; closed there, the entry added on 12-23 in a batch of reviewed proposals; the catalogue's text and Lean statement were since rewritten by others and differ by hash from what was submitted). I had not carried that from the notes when I first described the page to the user; `L7/2026-12-28-lefttosolve-gelfond.md` and the row in `L7/WATCH.md` now say it. Nothing else changes: the watch reports progress by others on it; nothing is taken or submitted there without the user's word. Also published `98c00e34` (open list with issue 227 as claimed; checks clean) and synced.
+
+- **13:10 UTC on 12-28 (third batch complete: C4.45, C4.46 published; a new claim, issue 227, acknowledged).** Recorder round 166 (dry run; 7 paths; lint BAD 0, WATCH 0, dangling 24 of 24 expected): `EXPERIMENTS.md` C4.46 and C4.45 above C4.44 with dated pointers at C4.36, C4.37, C4.41, C4.44; `PUBLIC/OPEN.md` (claims, range 46 to 225, two contributed bullets, target B rewritten: in Lean now the finite steps and two analytic steps of C4.36's section 3; left in order: §3.4 with (2); absorption and summation as Lean statements; the drift and §5 to §7; C4.37's transfer; thresholds; a human reading); `PUBLIC/README.md` (one clause); `PUBLIC/publish.py` (exclusions removed, IDs); LEDGER, JOURNAL, the document of record (revision 477). The recorder followed the reports against my note in two places (223-B no longer "pending"; the compile agent's two slips added) and changed three sentences I had not listed ("nothing formalised beyond finite steps", now false). I read the dry-run diff, fixed one dangling parenthesis in `PUBLIC/OPEN.md` by hand, and **published `f064bfff`** (77 files: 73 added, 4 modified); post-publish checks all clean (dirty 0, unpushed 0, README 12/12, package 1,810, briefs 0, bin 0, private 0, lint 0, no empty file, big only `EXPERIMENTS.md`). Closing comments on pull request 223 (8151244478) and 225 (8151244984). The closing queue check (13:07 UTC) showed **issue 227** by the contributor (12:49 UTC): "claim: OPEN B, identify the projected draw of C4.36 §3.4 in Lean", the first step left in target B: acknowledged (comment 8151260852), shown as claimed in `PUBLIC/OPEN.md` 1(e) and target B, published. No pull request is open. Usage at 13:07 UTC: 13 % all-models (82.0 M), 9 % Fable; pace line 10.41: above the line, so no own leg starts (contribution checks are excepted). Agents: all done; recorder idle (next clerk note 167). eventeo off since 12:45:26 UTC. Next: the 17:41 UTC batch task; the 23:41 UTC watch (the contributor's last activity is 12:49 UTC: the stop rule cannot hold before 00:49 UTC 12-29 and not while a claim is open); cycle 50 at 05:41 UTC 12-29 (it also runs the watch with the new part 6).
+
+- **13:01 UTC on 12-28 (the two B referees resumed for their one look; recorder round 166 started).** Both markers existed at 13:00 UTC. 225-B: `delta.py more` (552 cases up to p = 19, 334 with Δ ≠ 0: O's construction equals the transcription of `delta` in every case; four mutants differ on 10 of 10, the cube-first control on none), `deadline.py more` (36 non-degenerate runs: the factored form equals the direct exponential; the mutant breaks it in all), `leaves.py` (6 cases, Δ = 0 in all: a weak check, said so in the report); no verdict changes; `CHECK-B.md` 250 lines, no "pending" left; folder lint clean. 223-B: three R > 1 cases (1.95 M, 5.76 M, 9.77 M roots; max |C|² 0.161, 0.111, 0.144 against bounds 1.349, 0.822, 0.426), no CRT or line-identity failure on any root, the mutant without R^i breaks the line identity on about 96 to 98 % of roots, the tied refresh satisfies the inequality as predicted, shortening the `enlarge` band by one did not fail on the tested range (one unit of slack, not a defect), the area term alone fails at (H, K, m) = (5, 2, 1); no verdict changes; `CHECK-B.md` 207 lines, no "pending" left. Clerk note 166 written (`RECORDER-SCRATCH/clerk-note-166.md`: entries C4.45, C4.46, pointers at C4.36, C4.37, C4.44, target B rewritten, exclusions removed); recorder `ad57eb38bef0b113f` resumed for round 166 (dry run).
+
+- **12:59 UTC on 12-28 (hand-backs: referees 223-B and 225-B; findings posted).** `contrib-checks/pr223/CHECK-B.md` (199 lines; `B/` 8 files) and `contrib-checks/pr225/CHECK-B.md` (250 lines; `B/FIRST.md`, `B/prog/` 11 files); both served by `claude-opus-5-5`; folder lint clean (the two matches in 225-B are the word "traceback" in prose, no path). **Both: no error, no difference between a Lean statement and the recorded text.** 223-B: objects rebuilt from the CRT definition; cutoffs exact; `localized` holds on every block and fails across two blocks; the inequality also holds for tied refreshes, so independence rests on the definition `redraw`; the three rates, `word_error`, `wide_error` are vacuous at every reachable size (untested numerically); R4's corrected threshold 200(A+1)(h+4) meets `rateA`'s m ≥ 2l + 7, the uncorrected (h+2) form does not (both dominated by i ≥ d₀). 225-B: K_U is O's weight letter by letter (605,695 string pairs, largest leaf factor exactly 1; 288 application cases on every root; the three table values; 6,881,280 deadline comparisons; all mutants fail); `respects` = C4.44's event by exhaustion only; C4.44's family meets `budget` under R4 on paper (large p), not Lean. Both B referees handed back with a supplementary detached run still going on the M4 (225-B: marker `DONE2`, due 13:05 UTC; 223-B: marker `DONE`, due 13:15 UTC): each referee is resumed after its due time for its one look, the copy of the outputs and the replacement of its "pending" lines. Rule slips reported: 223-B one file edit on ivory without the timeout/nice wrapper, first M4 run without an effective memory bound, one wrong mutant formula corrected; 225-B NINE looks at its run folder before the due time (polling, against the one-look rule), a relaunch after a lost execute bit, stopped one process of its own by a PID taken from the process list by parent PID. Findings posted at 12:58 UTC on pull request 223 (comment 8150998739) and 225 (comment 8150999440). Next: clerk note 166, the two resumes, recorder round 166 (dry run), publish, closing comments.
+
+- **12:55 UTC on 12-28 (the user's instruction: a page joins the literature check; and the compile hand-back).** (1) The user, verbatim: "Please add this to your regular literature check: https://lefttosolve.com/p/gelfond-sum-of-digits-of-polynomial-values". Read once through a fetch agent (served by `claude-opus-5-5`) and once by a plain GET: an open-problem entry of an outside catalogue for Gelfond's third problem in EVERY base (residue classes, an asymptotic; a Lean target; added 12-23), status open, no verified solution, at least 5 takers and 22 hand-backs, sent for checking at least once; our row O1. Done: `L7/watch_daily.py` part 6 (list `PAGES`: status phrases, the sentence about submissions for checking, three blob hashes in `lefttosolve2/open-math-agents`, the site's solved index; attempt counters printed, not counted; tested: first state stored by `--accept` after a run with nothing new in parts 1 to 5, and a mutated scratch copy of the state gives `PAGE` lines and one item); `L7/WATCH.md` (the row, six parts, the weekly reading, a sentence in O1); ROUTINE section A amendment with the instruction verbatim; first-reading note `L7/2026-12-28-lefttosolve-gelfond.md` (our `C10U` theorems are the local-limit form in integer bases ≥ B₀(d) only and do not settle the page's every-base problem; the corollary for large bases against the page's Lean statement is not derived). Nothing is taken, claimed or submitted on that site without the user's word. (2) Compile agent `afeaad4045a52d040` (served by `claude-opus-5-5`): all 25 files (Lifts, Lines, 13 of pull request 223, 10 of 225) and our two check files compile unmodified, warnings as errors, exit 0, Lean 4.36.0, Mathlib `fc4f59e5`; 118 public theorems, standard axioms only; eventeo off again at 12:45:26 UTC. The harness declined the agent's write of its report (third time today): I checked the 27 logs (exit codes, warning lines, 74 + 44 axiom reports, hash lists) and recorded `contrib-checks/compile-2026-12-28c/REPORT.md` from the returned text, marked on line 3 (509 lines against the 300 asked: left as returned). Points for the record from the compiled statements: `projection_bound` is stated for `correl` (= `original` through `alignment`, which needs a₀ < p); `word_error` and `wide_error` carry p prime (> 3, resp. ≥ 5), m > 0, a and c prime to p; `paired` is a definition and "paired/100^i is an exact average" is proved only inside `fixedSet` and `exponential`; `absorb` and `budget` are stated for an arbitrary complex z (their use on `delta` or `timed` is one substitution outside Lean); there is no `deadline4000` (`deadlineA` at A = 9 covers it). Rule slips of the agent: one small output redirected under `/tmp` on ivory by mistake and deleted in the next call; ivory's load1 was 2.60 at its start (no computation there). Waiting: referees 223-B and 225-B.
+
+- **12:47 UTC on 12-28 (hand-back: referee 225-A).** `contrib-checks/pr225/CHECK-A.md` (224 lines; `A/FIRST.md`, `consts.py`, `consts.out`; served by `claude-opus-5-5`). **No error and no difference**: K_U (`paired`) is C4.36's weight letter by letter (O §2 lines 71 to 90, used in §3.3: bins mod R, p − 1 letters in the bin of zero, falling factorial, cap ⌊p/2⌋ per bin on the combined count, zero excluded, repeats excluded within and across the cut, no normalising or string-dependent factor); `delta` is O's comparison. W1: for 0 ∈ U the Lean quantity means "avoid U ∪ {0}" while O's test U ⊆ S is identically 0: the record says "U of nonzero digits". W2 (a slip of MINE in the assignments file): `W3/C4-QS.md` §1 has no weight and no cutoff simulation; the weight is recorded in O §2 and C4.44 §2. With 223: |Δ| ≤ 100^i·p^(−i/(400N)) on the three ranges and |Δ| ≤ p^(−i/(1000N)) if 100^(2000N) ≤ p³, i.e. ln p ≥ 3070.11·N, which R4's ln p ≥ 4621(A+1) implies; that C4.44's family meets `budget` under R4 for large p was derived by the referee on paper (ineffective threshold; not a Lean statement). Rule notes of the referee: the in-script bound uses RLIMIT_DATA, which that machine may not enforce; it read the bodies of 223's rate theorems, not only the statements. Waiting: 223-B, 225-B, the compile.
+
+- **12:47 UTC on 12-28 (hand-back: referee 223-A).** `contrib-checks/pr223/CHECK-A.md` (204 lines; `A/FIRST.md`, `arith.py`, `arith.out`; served by `claude-opus-5-5`; folder lint clean). **No error, gap or counterexample, and no Lean statement that differs from the recorded text**: `original` with the three rates is C4.36 §3.2 (1) hypothesis by hypothesis (root uniform on any unit class mod p, the lower test a function of the whole lower root, the CRT words with the factor R^i, independent refreshes of the top l digits in their classes mod R^l, arbitrary complex tests; only NeZero p, NeZero R besides). Two wording points: (i) pull request 204's check A says (1) from depth 160,600, `rate400` starts at 160,900 (both cutoffs are sharp: first failures 160,899 and 2,266,999); the record's range i ≥ ⌈p^(2/5)⌉ meets it only once p ≥ 10,384,446,717,987; (ii) O §3.1's exponent 1/20 is in Lean (`wide_error`) only for m ≤ i/(100(A+1)); nothing in C4.36 to C4.44 uses §3.1 other than through (1). `rateA` gives the exponent R4 derived. Only read: whether the tactics close (the compile's question), `Lumen.Offset.lines`, O's Fourier bound. Rule slip of the referee: the M4 refused the in-script memory bound and the sub-second script ran without one. Waiting: 223-B, 225-A, 225-B, the compile.
+
+- **12:39 UTC on 12-28 (third batch of the day: pull requests 223 and 225, target B).** The queue check that closed the batch on 218/220 showed two new pull requests by the contributor (last activity 12:13 UTC): 223 `line-energy` (16 files, +1,750: thirteen Lean modules for C4.36's §3.1 unweighted joint law and §3.2 projection: `rate400`, `rate4000`, `rateA`, `word_error`, `wide_error`; claims 221, 222) and 225 `bin-signs` (13 files, +1,368: ten Lean modules for the passage through the cutoff weights of §3.3 at cost 100^i instead of 1024^i, exponential tests, deadlines; uses 223 at `cd54962`; claims 224, 226). Scope review passed for both (only `contrib/lumen/line-energy/` and `bin-signs/`, text files, NOTES.md each, no binary, no credential, no unsafe Lean construct; both `reproduce.sh` and `check.py` read, not run; the scripts offer `lake exe cache get` under a variable, which the compile agent is told never to use). Merged 223 at 12:31:05 UTC (`0777b0a4`) and 225 at 12:31:19 UTC (`c4125085`); the merged `line-energy` equals the cited revision. Issues 221, 222, 224, 226 closed as delivered (one sentence of mine on 222 was imprecise and is corrected in a second comment there). `contrib-checks/ASSIGNMENTS-2026-12-28c.md` (264 lines; the weight is on the statement audit: whether the Lean statements are the statements C4.36's written proofs use; points (a) to (j) for each). `PUBLIC/publish.py`: exclusions for `contrib-checks/pr223/`, `pr225/`, `compile-2026-12-28c/`; `PUBLIC/OPEN.md`: claimed nothing, under check 223 and 225, target B "under check in part"; published `321e38dd` (2 files; checks clean: dirty 0, unpushed 0, README 12/12, package 1,810, briefs 0, bin 0, private 0, lint 0). Model test agent: `claude-opus-5-5`. Launched (all `model: "opus"`): referee 223-A `a3db5864134f8437e`, 223-B `afbe7f79f50254c29`, 225-A `a20aa4f0e9b7ddd99`, 225-B `a186a966c0b764f74`, compile `afeaad4045a52d040` (new eventeo directory `compile1228c`, 25 files one per call, report at most 300 lines). ivory before the launch: load 0.88, 4.4 GB available. Usage at 12:21 UTC: 12 % all-models, 8 % Fable; pace line 10.07 (a contribution's referees and compile are excepted from the pace rule; no own leg is running). Next: hand-backs answered in one or two lines; findings on each pull request when both its reports are in; clerk note 166, recorder round 166, publish; the 17:41 UTC batch task finds this batch in work.
+
+- **12:21 UTC on 12-28 (the batch on pull requests 218 and 220 is complete: recorded, published, closed).** Recorder round 165 (log `RECORDER-SCRATCH/clerk-2026-12-28.md`, before-copies `*.r165`): C4.44 and C4.43 above C4.42; dated pointers at C4.36 to C4.39, C4.41, C4.42; OPEN (1(e) "Under check: nothing", 46 to 220, two contributed bullets, **target A rewritten as "the full window"**, item 1 and 2(g)), README (two bullets; 12/12), DEAD-ENDS (one clause: the shared-shift scheme costs exp(−Θ(b)) at full width), publish.py (exclusion line removed; IDs; 174 exclusions), JOURNAL, LEDGER. Where the note and a report differed the recorder followed the report (seven mutants of 218-B fail, not six; referee B of 220 did not check whether another step of C4.43 needs its own θ and δ). Its slips: one script run stopped on a wrong assertion before writing anything; one link rewritten after the lint and not re-linted. I read the dry run's diff (no correction needed) and published **`ef4ed822`** (45 files: 40 added, 5 modified; checks clean: dirty 0, unpushed 0, README 12/12, package 1,810, briefs 0, bin 0, private 0, lint 0, no empty file, big only EXPERIMENTS.md; one text file misnamed by `file` as script source). Closing comments on 218 (8150041214, with the correction six to seven) and 220 (8150041648, with R4's result and its three slips of wording). Open claims: issues 221 and 222 (target B), acknowledged. No agent runs. Next clerk note: 166.
+
+- **12:13 UTC on 12-28 (hand-back: reading R4; every check of the batch is in; recorder round 165 starts).** `contrib-checks/pr220/CHECK-C.md` (167 lines; `C/FIRST.md`): **no failing step; (a) to (d) all hold**: tests with deadlines split at the cut like the factors of C4.36, at the same cost; every n-dependent constant is exp(O(n)), no b^n, p^(cn) or n! factor; the three bounds of (4) derived with explicit constants; the first display of §3.3 follows; one extra explicit condition log p ≥ 4621·(A + 1); three slips of wording in the notes, none changing a conclusion. No computation; no slip; transcript checked below. Clerk note `RECORDER-SCRATCH/clerk-note-165.md` (entries C4.43 and C4.44; pointers C4.36 to C4.42; target A rewritten to the state: prefix sampler on paper, suffix side only with random public data and o(b) window positions, the full window open).
+
+- **12:06 UTC on 12-28 (hand-backs: referee A of 220 and referee B of 218; all four reports in; findings posted on both; third reading R4 launched).** `contrib-checks/pr220/CHECK-A.md` (194 lines; `A/` three files): no error; (i) the suffix sampler proved with one gap filled (G1: §8's upper bound needs p ∤ η, which holds), (ii) the joint statement conditional on 218 with §7's changes re-derived through P §3, §5 to §8, (iii) §9 an implication for the modified join only; scope G2: (1) needs log_b p → 0, and in §9 L = 8 for every d with log₂ log₂ d < 9^10, where the loss written o(b) is about b/(5L); G3: §3.1's extension of C4.36's projection to deadline tests and the drift (4) read, not re-derived; G4: §7 uses TRANSFER at an offset outside (1/(b−1))ℤ (its stated form). No slip. `contrib-checks/pr218/CHECK-B.md` (206 lines; `B/` eleven files): no error; verdict "proved, with the gaps filled", conditional on TRANSFER (5) and C4.38 §2 with its band change; (b) holds (TRANSFER (5) has no alphabet and no prime structure; N ≥ b^(.7606s) once log_b P ≤ .1196); gaps filled: (5) needs the restriction on every background slot from level 1 to i; the error sum converges from ln b > 6.6·10^5; (6) an upper bound only; tests: the three control lines exact, (15) exact at 59 residues of base 60 and 36 runs at b = 90, 110, six mutants fail, two do not trigger at b = 60; at fixed P success exp(−Θ(b/log b)). Slips of 218-B: one early look at a detached run, the M4 refused the memory bound (a manual guard used), two foreground runs after one busy count. Both transcripts `claude-opus-5-5`. **Findings posted at 12:06 UTC** on 218 (comment 8149661530) and 220 (comment 8149661954). **Reading R4** (`af91043f04fc6a787`, same model by request): the one step both referees of 220 only read (§3.1's projection with deadlines at a growing block length, the drift (4), the first display of §3.3); task appended to `contrib-checks/ASSIGNMENTS-2026-12-28b.md` at 12:05 UTC; report `contrib-checks/pr220/CHECK-C.md`. **The own leg decided at 05:47 UTC is withdrawn:** §9 of pull request 220 rewrites Theorem I for random public data and the shifted progression (for the join with a restricted window), and referee B rebuilt it step by step; what separates the contributions from Proposition E is now the FULL window (this scheme costs exp(−Θ(b)) there), fixed public data and a per-vector guarantee on the suffix side. A new own leg is decided at the next daily cycle.
+
+- **12:02 UTC on 12-28 (hand-back: referee A of pull request 218).** `contrib-checks/pr218/CHECK-A.md` (224 lines; `A/` FIRST.md, one exact script and its output). **No error, no counterexample, no unsatisfiable hypothesis; verdict "proved, with the gaps filled", conditional on C4.37's TRANSFER (5) and C4.38 §2 to §3.** Point (b): every hypothesis of the cited inputs is met at these bases, P = 3 included (TRANSFER (5) uses b as a scale only and allows any offset and any real N; no outline-only part of C4.37 is used; C4.38 §1 names b = 3Q). One difference of statement (S1): Proposition E asks its bound at every d ≥ 2, the claim holds from an ineffective d₀ on (ln b ≥ 1.34·10⁶ in the referee's count); harmless for Theorem I. Four gaps of exposition filled in the report (the wording of (4); the telescoping of the restricted recurrence (5)); three harmless slips of the notes. Re-derived: §1 to §8 step by step, the family conditions on 2,294 splits, the explicit bases, the schedule at P = 3 (all conditions first hold at b = 810,210), the derandomisation. Only read: the estimates of TRANSFER §2 to §3 themselves, the start of C4.38 §2, the band membership. May state: (P1) to (P3) and PRE for d ≥ d₀ on family G with log P = o(log b). Must not state: Proposition E, SUF, Theorem I's conclusion, anything on conjecture 4, an effective threshold. Slip: the M4 refused the memory bound (a sub-second script, run twice). Transcript: `claude-opus-5-5`. Two referees still at work (218-B, 220-A).
+
+- **12:02 UTC on 12-28 (hand-back: referee B of pull request 220).** `contrib-checks/pr220/CHECK-B.md` (250 lines; `B/` FIRST.md, one program and its output). **No error, no counterexample; one unfilled gap:** §3's extension of C4.36's projection to a growing exponent A and block length n, with deadlines, was read and not re-derived (C4.36 is re-derived at A ≤ 9 with fixed block sizes only). Re-derived by the referee: the reduction of §9 step by step against Theorem I (an average over public data suffices: every retained pair is verified on every draw, the error is one-sided, one witness fixed before the draws); the window identity and one bin per position (§8); (6), (7), (8) and the double sum of §6; every exponent of §3.1 and §3.3 at growing A; P§5 with the new θ. Tests with its own code: 144 matches per schedule; at b = 70 the counts 117649, 27346, y = 1216070000000, shifts 823543 / 0 / 2898 / 0; the identity at small splits; six mutants rejected. The record may state (i) the suffix sampler with random public data, averaged, conditional on §3; (ii) the joint statement for one fixed pair, conditional on (i), on 218 and on §7's θ and δ; (iii) §9 for the join with the window restricted to o(b) positions, conditional on (ii). It must not state Proposition E or SUF, a separated family (the translate breaks the third family condition), Theorem I as applied, or anything about the pinned join or conjecture 4. Slips: the M4 refused the memory bound; first run without one, second with a watchdog. Transcript: `claude-opus-5-5`. Three referees still at work.
+
+- **11:59 UTC on 12-28 (hand-back: the compile of pull requests 218 and 220).** `Proposal.lean` (218), `Witness.lean`, `ShiftCount.lean` (220) compile unmodified against our Mathlib `fc4f59e5` with Lean 4.36.0, warnings as errors, with their imports (`Pinned` made by hand, sha256 `3a2f3fc8…c8f8` as this morning; `Join`, `Mass`, `Selected`, `LiftsGrid`) and our two check files: ten logs, each exit 0, no warning, no `sorry`; 10 + 14 public declarations on the three standard axioms only (`ceilingInBins` on two). `full`: at full width `passes` is the pinned `JoinPasses`. `pair`: the join with the window restricted to I passes if and only if the supports are disjoint, given sixteen hypotheses the trials must supply (written, not in Lean). `common_markers`: its third conclusion repeats a hypothesis (marker survival is written). No hypothesis that the notes omit. The harness declined the agent's write of its report: recorded by me from the returned text after checking the ten logs (`contrib-checks/compile-2026-12-28b/REPORT.md`, marked on its line 3; folder lint clean, no copy of the pinned module). eventeo off at 11:53:25 UTC. Slip of the agent: four dependency compiles in one call. Its transcript: `claude-opus-5-5`. Four referees still at work.
+
+- **11:50 UTC on 12-28 (the 11:41 UTC look: a batch on pull requests 218 and 220 started; five agents).** Queue at 11:41 UTC: pull requests 218 (`prefix-sampler`, for issue 217) and 220 (`low-sampler`, for issue 219) open; claims 219, 221, 222 unanswered; contributor's last activity 08:52 UTC (2.8 hours). Usage 11 % all-models (70.1 M weighted units), 7 % Fable; pace line 9.77 (referees are excepted). Scope review passed (nine text files, all under `contrib/lumen/<topic>/`, a NOTES.md each, no binary, no credential, no network call; each `reproduce.sh` removes its own temporary directory, read and not run). Merged 218 at 11:42 UTC (`96113ad5`) and 220 at 11:43 UTC (`3f88ef06`); issues 217 and 219 closed as delivered; issues 221 and 222 acknowledged (both target B: a Lean proof of the projection estimate of C4.36 §3.2, and a derivation of the box estimate of §3.1; the comment on 221 names the ranges and block sizes of readings R1 and R2). Assignments `contrib-checks/ASSIGNMENTS-2026-12-28b.md` (200 lines). `PUBLIC/publish.py`: one exclusion line for `contrib-checks/pr218/`, `pr220/`, `compile-2026-12-28b/`. `PUBLIC/OPEN.md`: 1(e) (claimed: issues 221, 222; under check: 218, 220; claims delivered up to 219), targets A and B marked. Published `26d8b1f1` (two files; checks clean: dirty 0, unpushed 0, README 12/12, package 1,810, briefs 0, lint 0, nothing of the excluded folders). Model test `a3067e6bb4716acc5`: `claude-opus-5-5`. Agents (all on that model by request; transcripts to be checked at hand-back): 218-A `a7b470d80008d0d35`, 218-B `a27025084f3d53b8c`, 220-A `aae84bb99004b63d5`, 220-B `aac08e25182034ef4`, compile `a7a093d0569c007a2` (three Lean files, `~/research/compile1228b/` on eventeo). **What the two contributions claim:** 218: on the homogeneous grid of multiples of P^(2s) with log P = o(log b), one deterministic background and a polynomial-time trial that returns, for every marker vector, a prefix whose common lists carry exactly that vector, with success 2^(−o(b)) (the prefix half of Proposition E's sampler). 220, conditional on 218: a sampler for both full low words with RANDOM public data (success averaged over them), and for a join that tests only o(b) window positions a reduction from Orthogonal Vectors (its §9 rewrites Theorem I for random public data and a shifted progression); at full width its scheme costs exp(−Θ(b)). **Effect on the own leg decided at 05:47 UTC** ("Theorem I for one fixed translate"): held until both checks are in; §9 of pull request 220 covers its ground for a modified join, and the referees of 220 check it against `W3/C4-QS.md`. Next clerk note: 165.
+
+- **05:47 UTC on 12-28 (daily cycle 49; no new leg: above the pace line).** Standing instructions read in full at 05:41 UTC. Reconcile: Vast research $0.00 of $10 (credit $34.09); draft #286 unchanged (22 checks passed, 3 cancelled, 3 skipped; no comment, no review; upstream main still `4c4432fa`); public repository: no pull request open, issue 217 the one open claim (acknowledged), contributor's last activity 03:07 UTC (2.6 hours before the check); no `%%` note in DECISIONS.md. Outside watch: one head moved, `openai/math` `25d68c0` to `0364b3e` (merge of 12-27 07:10 UTC: eight manuscripts on the Birch and Swinnerton-Dyer conjecture, its family 387, with Lean challenge files; 764 manuscripts in 382 families); the diff of its contents and history files read against the keyword list of `L7/WATCH.md`: no hit; the other seven heads, repositories, issues, forks and the search unchanged; discussion: no new comment; both watches accepted. Usage: 11 % all-models (69.7 M weighted units), 7 % Fable; pace line 7.07, so 3.9 points above it: **nothing new starts**. **Decision (the next own leg):** line 2 of this plan continues as "Theorem I for one fixed translate" (the gap named in `PUBLIC/OPEN.md` target A: Proposition E and Theorem I of `W3/C4-QS.md` are written for a separated family, the matrix of C4.42 is on one translated progression). One author on the other model, then one referee. Kill criterion, written before the start: if the proof of Theorem I uses the separation (Mx | x and the three family conditions) at a step for which the translated progression of C4.41 gives no replacement, the leg records the step and stops after that one author round; no second attempt without a new idea. It starts at the first turn at which the estimate is at or under the pace line (at 11 % that is from about 14:30 UTC on 12-28; in practice the 17:41 UTC turn), after a one-word model test, and it enters section 1 of `PUBLIC/OPEN.md` with a publish before its agent starts. If a contribution on issue 217 arrives first, its check comes first. Report `REPORTS/2026-12-28.md`.
+
+- **04:06 UTC on 12-28 (the batch on pull requests 212, 214, 216 is complete: recorded, published, closed).** Recorder round 164 (log `RECORDER-SCRATCH/clerk-2026-12-28.md`): C4.40, C4.41, C4.42 above C4.39; dated pointers at C4.36 to C4.39; OPEN (two high-value targets A and B at the top of section 2; (b) and (Q) on paper; item 9 open below them), README, DEAD-ENDS (one clause), publish.py (both exclusion lines removed; the one empty output excluded; 174 exclusions), JOURNAL, LEDGER. Where the note and a report differed the recorder followed the report (the leading window digit is constant in 276 of 343 intervals, forced out of I in 271; the threshold "at least about exp(e^2480)"). Its slips: the lint's count lines cut off by `tail` and not rerun; one refused document call. **My hand corrections after the dry run** (`PUBLIC/OPEN.md`, five places; `PUBLIC/README.md`, one): the C4.36 bullet names both ranges (p^(15/2) with the same block sizes, p^9 with larger ones); the C4.42 bullet names its conditions exactly; 2(g) states (Q) as holding on paper, not as a question; **(Q_S) inside one separated family stays open**: the rectangles of C4.41 and the matrix of C4.42 are on one translated progression (x ≡ p^s·h mod p^(2s)), which is not a separated family (Proposition E in `W3/C4-QS.md` asks Mx | x and the family conditions; there the window depends on the shift), so target A includes either a separated family or Theorem I re-proved for one fixed translate, which is not written. **Published `bcb65f3a`** (106 files: 101 added, 5 modified): dirty 0, unpushed 0, README 12/12, package 1,810, 0 briefs, bin 0, private 0, lint 0, no empty file, big only EXPERIMENTS.md, no non-text file. **Closing comments posted at 04:06 UTC** on 212, 214, 216 (the third readings' results; on 212 the corrected figure 276/271; on 216 the point about separated families for issue 217). Queue: no pull request open; issue 217 the one open claim; the contributor's last activity 03:07:02 UTC on 12-28. Agents: none running. The conjecture-4 report the user asked for was sent when the last reading came in; this turn's message adds the point about separated families. **Next:** daily cycle 05:41 UTC (cycle 49, outside watch, `REPORTS/2026-12-28.md`; a leg of our own is decided there against the pace line: candidates are Theorem I for one fixed translate, which is ours to write, and the N13 remainder); watch 11:41 UTC; batch 17:41 UTC.
+
+- **03:53 UTC on 12-28 (hand-back: reading R3; every check of the batch is in; recorder round 164 started).** `contrib-checks/pr216/CHECK-C.md` (143 lines; `C/` five text files, lint clean): **the step of estimate (5) holds, no repair needed**: the projection of C4.36's sections 3.2 to 3.4 works for the test "distinct and in F" with the weights G_c, uniformly in F; every constant derived in exact fractions (moment density 53/103 > 0; combined error needs log₂ p ≥ 400000/3; P_F ≤ (.21·e^(−.94))^(2s)·exp(O(p^(2/5)))); taken as given: the unweighted projection error at p^8 ≤ Q ≤ p^9 (R2's result). Slips: one run reached the time limit and was rerun smaller; one printed line corrected. **State of the batch:** 212, 214, 216 each read twice with no error; the shared input (C4.36 outside its verified range) re-derived from the start at both ranges (R1, R2), nothing breaks; 216's one unwritten step derived (R3); five Lean files compile unmodified. **Recorded as** (clerk note 164, 197 lines): C4.40 (212: the count with all but J window positions; no bound on V), C4.41 (214: single-mask all-pass rectangles with sides ≥ b^(κs), κ < 1/8, on a translated progression; (b) and (Q) on paper), C4.42 (216: existence of a full disjointness matrix on d = ⌊b/10^7⌋ markers; the existence half of Proposition E); dated pointers at C4.36 (range), C4.37 (the "outline only" reservation lifted at A = 9), C4.38, C4.39. **My decision on the wording of (b) and (Q):** "hold on paper": four contributed written arguments, each read twice here, the range extension a third time; nothing formalised beyond finite steps, no effective threshold, no computable base, no person. Conjecture 4 stays open: an all-pass rectangle contradicts nothing by itself (C4.22). Open list: the first high-value target becomes the constructive half of Proposition E (claimed in part, issue 217); the second, raising the level of the chain (formalisation of the analytic inputs, effective thresholds, a reading by a person); item 9 stays open below them. Queue: no pull request open; issue 217 open. **Owed:** read the recorder's dry run, publish, checks, closing comments on 212, 214, 216, sync; the conjecture-4 report to the user (sent with this turn).
+
+- **03:49 UTC on 12-28 (hand-back: reading R1).** `contrib-checks/pr204-range/CHECK-R1.md` (148 lines; `R1/` FIRST.md, two exact scripts with outputs; lint clean). **Nothing breaks: every step of C4.36's sections 2 to 7 holds at R ≤ p^(15/2) with its own block sizes** (n = 800, h = 801, m = ⌊i/100⌋), each re-derived from the start in exact fractions. First failures as R grows: section 4 at R > p^8 (two places), its (800, 80) bound at R > p^(80/9), section 3.1 at R ≥ p^(17/2): consistent with R2's finding that the own constants break at A = 9. Tightest margins at p^(15/2): the next-digit bound (p^(1/2)) and the (80, 8) bound (p^(9/2)). The earlier lists are complete once three harmless places are added (the exponent of the growth bound of sections 6.2 and 7 rises with R, the summed rounding term of section 3.1, two silent uses of b ≥ p in section 5). The cap is C4.36's own retained support (every offset bin, both words together), so "capped" costs nothing; the count p^(s−1)/(2·9^s) follows as `cube-lifts` section 4 derives it. Threshold not effective (about exp(0.4·e^1800)). Only read: the Fourier L¹ bound. Slip: one Python run on ivory without the memory cap. **Consequence: Input 1 of pull request 214 stands at the level "re-derived once from the start at this range, the range places also by 214's two referees".** With Input 2 sound by both referees, statements (b) and (Q) now rest only on recorded written entries (C4.36 on the wider range, C4.37's TRANSFER, C4.38), each read twice here, none formalised beyond finite steps, none read by a person, thresholds not effective. **Waiting for:** R3 (216's estimate (5)). Clerk note 164 is being drafted meanwhile.
+
+- **03:48 UTC on 12-28 (hand-back: reading R2).** `contrib-checks/pr204-range/CHECK-R2.md` (144 lines; `R2/` FIRST.md with 25 places listed before any report was read, an exact-fractions script and its output; lint clean). **No breaking step with the constants of section 2.1 of pull request 206 at A = 9.** C4.36's own constants break at A = 9 in three places (its section 3.1 exponents; the sequential tier v ≥ 9 of its section 4; the pairs (800, 80) and (80, 8) of section 4, short by p^9: the three-tier argument needs n ≥ (A+1)³ + A = 1009), and section 2.1 repairs all three (k₀ = 10, t₀ = 111, n = 1129; margins p, p^10, p^2). On no earlier list: the v ≥ 9 tier and the (80, 8) pair; that n = 800 is too short at A = 9; that the section 3.1 failure alone would not be fatal. Sections 2 to 7 of C4.36 all sound with those constants (thresholds: log₂ p > 200000/3, d₀ ≥ 11,310,000; up to 3·p^10170 tests; constants through 3^2258). `own-window` section 3 and `full-heads` section 5 use section 2.1 at A = 9 as it states it. Sentence for the record: C4.36's proof run with the constants of section 2.1 at A = 9 proves the count p^(s−1)/(2·9^s) and the statements (2), (3) of sections 2.1 to 2.2 for all large p and all R ≤ p^9 prime to p; with C4.36's own n = 800 it does not cover R up to p^9. Level: re-derived once from the start at every place where R or b enters; threshold not effective. Only read: the Fourier ℓ¹ bound, the floor-exact line identity of section 3.2. No slip reported. **Consequence:** the standing reservation on C4.37 (its section 2.1 "in outline only") is lifted to "re-derived once from the start at A = 9"; that serves C4.38's section 5, pull request 212 and pull request 216. **Waiting for:** R1, R3.
+
+- **03:47 UTC on 12-28 (hand-back: referee B of pull request 216; findings on 216 posted at 03:46 UTC; reading R3 launched).** `contrib-checks/pr216/CHECK-B.md` (203 lines; `B/` 29 files, 168 K, lint clean; one empty output `t3_b60prog40.out` of a run the referee stopped by its PID: the recorder's staging lint decides whether it is published). No error, no counterexample; display (1) follows soundly from the estimates; the claim conditional. Two gaps filled by B (the h-term of T_h is linear after differencing, so (8) holds for every h; the exposure count of h in (6) is exact). Programs: the base-20 example clause by clause; the window formula 0 mismatches in 11,500 tests; shattering on 3,000 random families; two-marker matrices exist off the progression (b = 20, 30), none on it at b = 40, 60, 80; no `realize` instance at b = 20. Conditional on: pull request 212's sections 3, 4 (7) to (8) and the method of 5 (9) with changed thresholds; section 2.1 of pull request 206 at A = 9; TRANSFER with arbitrary offset and C4.38's sections 2 to 3; of 214 only the progression and the window formula. Against Proposition E: the existence half only. Slips: one early look (which found a lost execute bit), one Python edit on ivory without the limits, its own b = 60 run stopped by PID. **Both referees of 216 left the same step un-re-derived** (referee A's gap 2): in estimate (5), that the projection of C4.36's sections 3.2 to 3.4 holds for the test "distinct and in F" with the weights G_c. **Decision: reading R3** on exactly that step (assignment subsection "Reading R3" in `contrib-checks/ASSIGNMENTS-2026-12-28.md`; report `contrib-checks/pr216/CHECK-C.md`; agent `a061a405b3bb774af`, verified `claude-opus-5-5` at 03:47 UTC). All three pull requests now have their findings posted (214 at 03:38, 212 at 03:44, 216 at 03:46 UTC). **Waiting for:** R1 (C4.36 at Q ≤ p^(15/2), for 214), R2 (C4.36 with the constants of 206's section 2.1 at A = 9, for 212 and 216), R3 (216's estimate (5)). Then: clerk note 164, one recorder round, publish, closing comments, and the conjecture-4 report to the user.
+
+- **03:44 UTC on 12-28 (hand-back: referee B of pull request 212; findings on 212 posted).** `contrib-checks/pr212/CHECK-B.md` (245 lines; `B/` 15 text files, 188 K, lint clean; one traceback in `run3.out` with the path already replaced by the bare script name). No error, no counterexample; "proved, with the gaps filled", conditional on C4.36 re-run at Q ≤ p^9 by section 2.1 of pull request 206 at A = 9 (outline only), constants not effective and extreme (w ≤ exp(−e^2480) if the drift constant carries 3^(2n), n = 1129). Sections 1, 2, 4, 5, 6 re-derived in full; section 3's four changes re-derived, the rest cited. Programs: 15 splits exhaustive and three sampled, every identity 0 mismatches, mutants fail, the notes' printed counts reproduced, joint counts within 2σ of independence; forced patterns exist only at the top J positions the argument omits. Slips: two ivory checks ran into `timeout 20`; two in-place edits and one empty Python call on ivory without the limits; both looks at the second machine before their due times; a third batch at p = 2 (empty) started without its own busy count. **Findings on 212 posted at 03:44 UTC.** Both readings of 212 agree with each other and with the compile; its entry waits for R2. **Waiting for:** referee B of 216, R1, R2.
+
+- **03:40 UTC on 12-28 (hand-backs: referee B of pull request 214, referee A of 216; findings on 214 posted; two third readings launched).** **214 referee B** (`contrib-checks/pr214/CHECK-B.md`, 204 lines; `B/` nine text files, lint clean): no error, no counterexample; the finite part sound, the asymptotic result a sound conditional deduction; window formula 0 failures in 1,778,616 tests, every mutant fails; the lift's bound attained; without the cap it fails; no instance of `from_counts` can be built at a computable split (the cap forces p ≥ 5; `prefixCount` fails at (5, 8)); if both inputs hold, (b) for every c > 0 and (Q) for every c < 1; outstanding (its G3, referee A's G2): nobody has re-derived C4.36's sections 4 to 6 from the start above R = p^7; section 2.1 of pull request 206 is NOT used in 214's chain. Slips: two sub-second Python edits on ivory without the limits; the memory cap refused on the second machine. **Findings on 214 posted at 03:38 UTC** (comment 8138124958; the model identifier re-read from get_session: `claude-fable-5-2`, configured and last served). **216 referee A** (`contrib-checks/pr216/CHECK-A.md`, 200 lines; `A/` three text files, lint clean): no error, no counterexample; "proved, with the gaps filled, as a conditional written argument"; section 4 (attacked first) sound: with one shift fixed at least 70.49^s DISTINCT low sets pass the full window test; gap 1: the low-word side rests on C4.36 extended to Q ≤ p^9 by section 2.1 of pull request 206 (outline only); gap 2: the new estimate (5) is a sketch at one step (the projection of C4.36's sections 3.2 to 3.4 for the test "distinct and in F" with the new weights is stated, not proved); conditional also on C4.37, C4.38's count, C4.39 (`band`, `forced_exact`, `common_left`), pull request 212 (its section 3 whole, section 4 (7) to (8), the Cauchy–Schwarz argument of section 5, with changed constants) and of 214 only the window formula of its section 2; gives the existence half of Proposition E at b = Θ(d), no encoder, no sampler (section 7.1 reaches 2^(−O(b)) per vector only), nothing on hardness; the cited revisions equal the merged files. Slip: three short runs on ivory. **My decision (a third reading, as the plan foresaw):** four reports name the same outstanding piece, C4.36 outside its verified range, used in two ways: R1 = C4.36's own block sizes at Q ≤ p^(15/2) with the cap (214's Input 1); R2 = the changed constants of pull request 206's section 2.1 at A = 9 (212, 216 through it, C4.38's section 5). Assignment appended to `contrib-checks/ASSIGNMENTS-2026-12-28.md` ("Third readings"); folder `contrib-checks/pr204-range/` (excluded in `PUBLIC/publish.py` until both are in); agents R1 `a0b40ec83b6c4cd83`, R2 `a68dc4dd71bbd38b2`, each to list the range-dependent places on its own BEFORE reading the earlier lists, then re-derive C4.36's sections 2 to 7 from the start. Referees are outside the one-leg rule; the budget is far (see the reading below). 216's gap 2 is decided when its referee B is in. **Waiting for:** referee B of 212, referee B of 216, R1, R2.
+
+- **03:36 UTC on 12-28 (hand-back: referee A of pull request 212).** `contrib-checks/pr212/CHECK-A.md` (211 lines; `A/` FIRST.md, its own script and output). No error, no counterexample, no failing step; "proved, with the gaps filled", as a written argument, CONDITIONAL: section 3 runs C4.36's proof at Q up to p^9 through section 2.1 of pull request 206's notes at A = 9, the part read in outline only (C4.36's own constants fail in this range, so that part is indispensable); the referee re-derived every changed exponent at A = 9. Section 5 (attacked first: conditioning on the rare low-word event): sound; no independence assumed; the rarity is paid once through a pointwise bound, the comparison is against the weighted mass. Constants not effective and enormous (threshold at least exp(e^2481)). The conditional application to a rectangle is written and claims nothing (after the pigeonhole the rectangle passes on every pair or fails on every pair). The record may state: for large p (not effective), p^8 ≤ Q ≤ p^9, at least p^(s−1)/(20·H₀)^s suffixes whose low list is repetition-free, nonzero, outside an interval I, with every digit of y³ in positions 2s to 3s − J − 1 inside I, J = Θ(s/log p); it must not state a bound on V, item 9, a rectangle, (b), (Q). Slips: one early look at a finished run; the memory cap refused on the second machine. **Waiting for:** referee B of 212; referee B of 214; both referees of 216.
+
+- **03:35 UTC on 12-28 (two hand-backs: the compile agent; referee A of pull request 214).** **Compile** (`contrib-checks/compile-2026-12-28/`): `Window` (212), `LiftsGrid`, `Pick`, `Product` (214), `Markers` (216) compile unmodified with warnings as errors, with `Pinned` (81 lines, sha256 `3a2f3fc8…c8f8`, on eventeo only), `Join`, `Mass`, `Selected`; twelve logs, each "exit 0"; 6 + 21 + 11 public declarations, every axiom line inside propext, Classical.choice, Quot.sound (checked by me in the logs, with the printed `from_counts`, `realize`, `pair`). The harness declined the agent's write of `REPORT.md` (expected); I recorded it from the returned text, marked on line 3 (wording unchanged, five lists set on one line each); it has 286 lines, above the 220 I asked for (the agent could not count a file it could not write): left as it is. What the report finds against the notes: `from_counts` omits nothing of substance, and its printed conclusion does NOT contain the asymptotic sizes, "one shift h", the form of x, Y = Q^s·T or B ≤ 2x (all written); `realize` gives D ⊆ U with |D| ≥ d and `matrix` (injectivity, `JoinInput`, the iff) only; in 212 `first_mode` proves the one-term factorisation only. eventeo powered off 03:28:33 UTC. Agent's slip: one failed copy on a wrong path. **Pull request 214, referee A** (`contrib-checks/pr214/CHECK-A.md`, 216 lines; `A/` three text files, lint clean): no error, no counterexample; "proved, with the gaps filled, conditional on the two inputs"; if both inputs hold, (b) and (Q) follow as the record states them (sides ≥ b^(κs) for every κ < 1/8 at infinitely many bases, single mask). What the inputs rest on that no earlier report verified: Input 1 = C4.36 at cofactors in (p^7, p^(15/2)] (both reports on pull request 204 verified R ≤ p^7 only; the places where the range enters are re-derived by the notes' section 4 and by this referee, the rest of C4.36's sections 5 to 6 is cited unchanged); Input 2 = TRANSFER at a grid offset outside (1/(b−1))ℤ (stated for arbitrary offset, never applied there before) and behind it C4.37. The two recorded ranges are disjoint (C4.36 needs p ≥ b^(1/8), C4.38 p ≤ b^(1/8−ε)), so the range extension is essential. Slip: the memory cap refused on the second machine (known). Queue at 03:34 UTC: no pull request open; issue 217 the one open claim; contributor's last activity 03:07:02 UTC. **Waiting for:** referee B of 214; both referees of 212 and of 216. Decision on a third reading of 214 after B's report: the candidate task for it is a full re-derivation of C4.36's sections 5 to 6 at Q up to p^(15/2), which neither reading of 204 nor referee A here has done.
+
+- **03:28 UTC on 12-28 (the user's request of about 03:17 UTC, verbatim: "Check the new contributions and (assuming they pan out) report progress on Conjecture 4. What exactly is complete and what remains on that conjecture?"; batch on pull requests 212, 214, 216).** Queue at 03:17 UTC: pull requests 212 (`own-window`), 214 (`cube-lifts`), 216 (`markers`) open; issues 211, 213, 215, 217 open; the contributor's last activity 03:07:02 UTC. Usage then 9 % all-models (59.6 M), 6 % Fable; pace line 5.98; below the 75 % budget, so the full batch. Scope review of all three passed (files only under `contrib/lumen/<topic>/`, a NOTES.md each, no binary, no credentials; scripts read, not run; one `instance … Decidable` in `Pick.lean`, nothing else for rule 5). Merged at 03:19 UTC: 212 `829c2464`, 214 `f51e3579`, 216 `48c86702`; "merged and under check" comments posted; issues 211, 213, 215 closed as delivered; issue 217 (the prefix side of a sampler for marker vectors on family G, toward Proposition E) acknowledged. Assignments `contrib-checks/ASSIGNMENTS-2026-12-28.md`. `PUBLIC/OPEN.md` 1(e), item 9 heading and stamp edited by hand; `PUBLIC/publish.py` excludes `contrib-checks/pr212/`, `pr214/`, `pr216/`, `compile-2026-12-28/` until the reports are in. Published `142ff08b` (2 files; dirty 0, unpushed 0, README 12/12, package 1,810, 0 briefs, excluded folders absent, private 0, lint 0). Seven agents launched, each verified `claude-opus-5-5` in its transcript: 212 referee A `a3344aba01704f019`, B `ab123b6d85792df07`; 214 referee A `aec58005831659224`, B `a14d94a715e36fca7`; 216 referee A `ac378352d6fe349c1`, B `a2d9f835aea606682`; one compile agent for all three `ac572a7e63a3a392c` (directory `~/research/compile1228/` on eventeo, report `contrib-checks/compile-2026-12-28/REPORT.md`). Queue at 03:28 UTC: no pull request open, issue 217 the one open claim. Usage at 03:28 UTC: 10 % all-models (61.5 M), 6 % Fable; pace line 6.06: above the line, so no leg of our own beside the referees. **Owed:** per pull request a findings comment when its two reports and the compile are in; clerk note 164 and one recorder round when the batch is in; then the conjecture-4 report the user asked for (complete / remaining), not before the reports are in. Pull request 214 claims statements (b) and (Q), carried as open since C4.4: a third reading is decided when its two reports are read.
+
+- **00:02 UTC on 12-28 (pull request 210 recorded and public as C4.39; the watch batch of 23:41 UTC is complete).**
+  Recorder round 163 (clerk note 163; log `RECORDER-SCRATCH/clerk-2026-12-27n.md`; nothing held back): entry
+  C4.39 above C4.38 in `EXPERIMENTS.md` with a dated pointer at C4.38; `PUBLIC/OPEN.md`: 1(e) "Claimed: ...
+  (issue 211; item 9). Under check: nothing. In work here: nothing.", "46 to 210", the C4.38 bullet with its
+  selection step compiled, a C4.39 bullet, item 9 marked as claimed; `PUBLIC/README.md` one clause;
+  `PUBLIC/publish.py`: ID C4.39, the exclusion line removed (173 exclusions). The recorder's slips: a first
+  script run stopped on an anchor I had already changed (it asserts before writing; nothing written), and its
+  lint count of dangling links (25, one more than expected, from a bare file name it then rewrote) was not
+  re-run. I read the dry-run diff (README clause, the OPEN hunks, the two EXPERIMENTS headings; lint over the
+  diff and the 23 new files: 0) and published **`61f53183`** (26 files: EXPERIMENTS, OPEN, README,
+  `contrib-checks/pr210/` 14, `contrib-checks/compile-2026-12-27h/` 9). Checks after it: dirty 0, unpushed 0,
+  README 12/12, package 1,810, 0 briefs, no binary, private-path grep 0, added-lines lint 0, only
+  EXPERIMENTS.md large, nothing empty or non-text. Closing comment posted on pull request 210. Queue check at
+  00:01 UTC: no pull request open; issue 211 open and acknowledged (a claim, nothing to check yet); no hand-back
+  unprocessed; contributor's last activity 21:48:59 UTC on 12-27 (2.2 h): the watch task stays enabled (next
+  firing 11:41 UTC; the stop rule needs 12 quiet hours, reached at 09:49 UTC at the earliest, and nothing open
+  but the claim). Usage at 00:02 UTC: 9 % all-models (59.4 M weighted units), 5 % Fable; pace line 4.52: about
+  twice the line, so still nothing new on line 1; decided again at the daily cycle (05:41 UTC). No agent is
+  running; eventeo is off (powered off by the compile agent at 23:49:44 UTC on 12-27).
+
+- **23:56 UTC on 12-27 (pull request 210: both referees in, findings posted, recorder round 163 started).**
+  Referee B (`ae55873c6f8d57763`): `contrib-checks/pr210/CHECK-B.md` (174 lines), files `contrib-checks/pr210/B/`
+  (`FIRST.md`, `sel.py`; it left its five small output files on the second machine, and I copied them into the
+  folder unchanged: `e.out`, `ctrl.out`, `small.out`, `mut.out`, `inst.out`; folder lint for names, paths and
+  tracebacks clean, all text). Verdict: no error, no unsatisfiable hypothesis, no failing step; `rectangle`
+  carries gap (3) of C4.38 and the selection behind its display (2). One difference from the notes, the same
+  one the compile agent found: the conclusion does not say what A and B are (the fibre of K, the columns whose
+  window misses K); nothing the record needs is lost. Instances in which every hypothesis holds: b = 60 with
+  (P, Q) = (3, 20), (4, 15), (5, 12), b = 90 with (5, 18); at (60; 3, 20) |X| = 16, |Y| = 1, L = 4, seven
+  selected pairs, all passing the pinned join, three of them with H meeting the window. Mutants fail as
+  required. A limit it names: at every small base |Y| = 1, so the size bounds are not exercised by real data
+  (`select_key` tested on 2,336 synthetic instances, 0 failures). **My decision: no third reading and no audit
+  build** (a 201-line leaf file, compiled here on the standard axioms, its statement read against the pinned
+  text by two referees and printed in full by the compile agent; the record will say "compiled here, read
+  twice", not "audited"). Findings comment posted on pull request 210 at 23:55 UTC on 12-27. Clerk note
+  `RECORDER-SCRATCH/clerk-note-163.md` written (entry C4.39; pointer at C4.38; the exclusion line removed);
+  recorder resumed for round 163 (dry run only). Slips referee B reported: one clock reading and one early look
+  at a detached run (it had finished); the time in its `FIRST.md` from the previous call. Queue check now: no
+  pull request open; issue 211 open and acknowledged; contributor's last activity 21:48:59 UTC on 12-27.
+
+- **23:53 UTC (pull request 210: the compile is in; referee B still out).** The compile agent
+  (`a093a0d8776c41c1e`): `Selected.lean` (sha256 08e70d43...af11, equal to the working copy's) compiles
+  unmodified with warnings as errors, after `Pinned` (81 lines: the extraction of pull request 208 plus lines
+  104 to 110 of the pinned statement file, made by hand on eventeo only; first 73 lines byte-identical to the
+  earlier one), `Join`, `Mass` (sha256 as in the earlier report); exit 0 five times; all nine public
+  declarations on exactly propext, Classical.choice, Quot.sound; versions as named. The statement of
+  `rectangle` as Lean prints it matches the notes on every hypothesis and every conclusion; the notes add one
+  description that is the proof's construction and not a conclusion (the selected columns as "those whose
+  window misses K", the two sets as "the two filters": the theorem only asserts that some B inside Y exists).
+  The harness declined the agent's write, so I recorded `contrib-checks/compile-2026-12-27h/REPORT.md` from the
+  returned text (marked in its second line), after comparing it with the five logs (exit 0 each; the nine axiom
+  lines; the printed statement) and the sha256 of `Selected.lean`. Slips it reported: the four compiles ran in
+  one tool call (each alone under the lock with its own timeouts); it started while ivory's load1 was 3.18 (no
+  compute on ivory). eventeo powered itself off at 23:49:44 UTC by the agent's clock reading; `Pinned.lean`
+  exists only there (`~/research/compile1227h/src/`). Next: referee B's hand-back, then the findings comment.
+
+- **23:52 UTC (pull request 210: referee A is in; referee B and the compile still out).** Referee A
+  (`a256a05562bfbb758`): `contrib-checks/pr210/CHECK-A.md` (167 lines), files `contrib-checks/pr210/A/` (5 files,
+  all text; folder lint for names and paths clean; `FIRST.md` before the contribution was read). Verdict from
+  reading only: no error, no gap, no unsatisfiable hypothesis; the statement of `rectangle` says what the notes
+  say and carries the written step of C4.38 (its gap (3)) and the selection behind display (2): the X, Y, E, L,
+  r, t of `full-heads/NOTES.md` section 4 meet every hypothesis; the band [1/2, 199/200) lies inside the
+  theorem's [1/2, 1); `common` is the pinned common prefix word for word; `masked` never uses that H misses the
+  window. Five minor differences (only residues r + t = 0 mod b - 1; the conclusion does not state K disjoint
+  from W(y) nor nonemptiness, both implied; E ++ H without repeats is asked, more than passing needs; no
+  coprimality needed; binder names A and B shadow other objects). Its own base-60 control agrees (H meets W in
+  the digit 7, D does not, the pair passes) and it found a base-60 instance in which every hypothesis holds
+  (|X| = 16, |Y| = 1, L = 4). Stays written, not compiled: the count (1), the fit of X, Y, L to the hypotheses,
+  the grouping, the constants, the necessity direction; V open. Whether the tactics close is the compile
+  agent's. Slips it reported: one Python edit on ivory without the limits; one script run without `-I` to import
+  its own file; it computed on ivory only (small runs), not on the second machine. Queue check at 23:51 UTC: no
+  pull request open; issue 211 open and acknowledged; contributor's last activity 21:48:59 UTC (2.0 h).
+
+- **23:47 UTC (contributions watch of 23:41 UTC: pull request 210 merged and under check; issue 211 claimed).**
+  The queue check at 23:41 UTC showed pull request 210 open (`contrib/lumen/selected-masks/`, opened 21:48 UTC:
+  a Lean proof of the selection step of C4.38, the step referee A of pull request 208 had to write out), issue
+  209 (its claim, 21:41 UTC) and issue 211 (a new claim, 21:48 UTC: item 9 of the open list, a lower bound for
+  V); contributor's last activity 21:48:59 UTC (1.9 h), so no stop. Usage 9 % all-models (56.5 M weighted
+  units), 5 % Fable; pace line 4.36; below the 75 % budget, so the full batch ran. Scope review of 210: four
+  files under the topic folder (NOTES.md 92 lines, Selected.lean 201, check.py 24, reproduce.sh 43), no binary,
+  no credential, no URL; the scripts were read, not run (`reproduce.sh` has an optional `lake exe cache get`
+  and removes its own temporary folder; `check.py` imports our `W3/c4a/pinned.py`); the Lean file has one
+  `private theorem` and three `decide` terms and nothing else on the scan list. Merged at 23:43:02 UTC
+  (`9631c463`); comment on the pull request; issue 209 closed as delivered; issue 211 acknowledged (model
+  identifier read from get_session in this turn). Working copy pulled (ff-only). Written:
+  `contrib-checks/ASSIGNMENTS-2026-12-27h.md` (points (a) to (h): the compiled statement against the notes and
+  against the written step of C4.38; satisfiable hypotheses, with an actual small instance asked of referee B;
+  the compile section with `Pinned` extended by lines 104 to 110 of the pinned statement file, on eventeo only,
+  directory `~/research/compile1227h/`). `PUBLIC/OPEN.md` 1(e) by hand: "Claimed: a lower bound for the suffix
+  count V ... (issue 211; item 9). Under check: a Lean proof of the selection step of C4.38 ... (pull request
+  210 ...)", "every claim up to issue 209 was delivered", stamp. `PUBLIC/publish.py`: exclusion
+  `"contrib-checks/pr210/", "contrib-checks/compile-2026-12-27h/",` after the comment "referee work in
+  progress". Published **`3e62bb68`** (2 files: OPEN.md, the assignments file); checks: dirty 0, unpushed 0,
+  README 12/12, package 1,810, 0 briefs, pr210 and compile-27h absent, no binary, private-path grep 0,
+  added-lines lint 0. Launched (all three transcripts show `claude-opus-5-5` only): referee A
+  (`a256a05562bfbb758`; report `contrib-checks/pr210/CHECK-A.md`), referee B (`ae55873c6f8d57763`;
+  `CHECK-B.md`), the compile agent (`a093a0d8776c41c1e`; report `contrib-checks/compile-2026-12-27h/REPORT.md`).
+  The watch task stays enabled. Next: the three hand-backs, the findings comment, clerk note 163, one recorder
+  round, publication with the two exclusions removed.
+
+- **21:38 UTC (pull request 208 recorded and public as C4.38; the batch of today is complete).** Recorder round
+  162 (clerk note 162; log `RECORDER-SCRATCH/clerk-2026-12-27m.md`; nothing held back, no slip reported): entry
+  C4.38 above C4.37 in `EXPERIMENTS.md` with a dated pointer at C4.37; `PUBLIC/OPEN.md`: 1(e) "Claimed: nothing.
+  Under check: nothing. In work here: nothing.", "46 to 208", item 1 (b) with the reduction, a new item 9 in
+  section 2 (a lower bound for the suffix count V on family G, with the size that would give sides 2^(cb) and
+  what is not known); `PUBLIC/README.md` one clause in the conjecture-4 section; `PUBLIC/publish.py`: ID C4.38,
+  the two exclusions removed (173 exclusions). I read the dry-run diff (README clause, the OPEN hunks, the two
+  EXPERIMENTS headings; lint over the diff and the 26 new files: 0) and published **`63d7c7fb`** (29 files:
+  EXPERIMENTS, OPEN, README, `contrib-checks/pr208/` 18, `contrib-checks/compile-2026-12-27g/` 8). Checks after
+  it: dirty 0, unpushed 0, README 12/12, package 1,810, 0 briefs, no binary, private-path grep 0, added-lines
+  lint 0, only EXPERIMENTS.md large, nothing empty or non-text. Closing comment posted on pull request 208.
+  Queue check at 21:37 UTC: no pull request open, no issue open, no hand-back unprocessed; contributor's last
+  activity 20:52:35 UTC (0.8 h): the watch continues (next firing 23:41 UTC; the stop rule can first hold at
+  11:41 UTC on 12-28). Usage at 21:37 UTC: 8 % all-models (56.3 M weighted units), 5 % Fable; pace line 3.43:
+  still far above the line, so nothing new starts on line 1 tonight (the case of a component below K; an
+  effective K); the next counted leg is decided at the daily cycle of 12-28 (05:41 UTC) against the reading
+  then. No agent is running. eventeo is off (powered off by the compile agent at 21:11:18 UTC).
+
+- **21:32 UTC (pull request 208: both referees in, findings posted, recorder round 162 started).** Referee B
+  (`ab140c8bf26a0ee39`): `contrib-checks/pr208/CHECK-B.md` (250 lines), files `contrib-checks/pr208/B/` (9 files,
+  all text; folder lint for names and paths clean). Verdict: no error, no counterexample, no failing step; claim
+  1 proved with gaps filled, conditional on pull request 206's estimate on the band [1/2, 199/200) with alphabets
+  of 7s digits (both changes re-derived, as referee A did, so each change is now checked twice); claim 2 proved;
+  section 5 conditional on the outline-checked part of pull request 206. Its programs (mutants failing as
+  required): pinned identities at 8 splits; exact fractions at b = 100 over 25 alphabets (ratio flat from depth
+  1 to 10; adversarial alphabets 0.36 to 1.74); V exact at 20 splits with b <= 120, positive at each. No
+  computable base meets the hypotheses (b > 2^(248/eps)). The compile agent's two hypotheses are met: rootLen
+  b = 2s holds on family G (10 | b), and `incidence` is used with D = 2^b. **My decision: no third reading**
+  (two independent readings agree, the gaps they filled coincide, and the one unverified dependency is the one
+  already recorded at C4.37). Findings comment posted on pull request 208 at 21:31 UTC (model identifier read
+  from get_session in this turn). Clerk note `RECORDER-SCRATCH/clerk-note-162.md` written (entry C4.38; the
+  suffix count V as the open quantity at the top of section 2 of the open list; the two exclusions removed);
+  recorder resumed for round 162 (dry run only). Slips referee B reported: three early looks at detached runs,
+  clock readings while waiting, no busy count before two compiles, one un-niced search on ivory, one shell edit
+  that dropped four names (repaired), a first run stopped on an empty grid. Queue check at 21:30 UTC: nothing
+  open; contributor's last activity 20:52:35 UTC (0.6 h). Next: the recorder's hand-back, the diff, publication,
+  the checks, the closing comment.
+
+- **21:23 UTC (pull request 208: referee A is in; referee B still out).** Referee A (`a950696a47737ec7a`):
+  `contrib-checks/pr208/CHECK-A.md` (190 lines), files `contrib-checks/pr208/A/` (7 files, `FIRST.md` written
+  before the proofs were read; folder lint for names and paths: clean). Verdict: no error, no counterexample, no
+  failing step; proved with the gaps filled, as a written argument CONDITIONAL on estimate (5) of pull request
+  206's `TRANSFER.md`. Claim 1 (the prefix count): sound given that estimate; the uniform start of NOTES section
+  2 re-derived in full in exact fractions; the order of quantifiers over the alphabet is right (the alphabet is
+  fixed first; the exceptional set of parents depends on it, the bound on its size does not; no maximum or union
+  over masks). Its own attempt to break it with an alphabet chosen after seeing the cells costs a constant factor
+  only (so no (1+o(1)) form: that would be false). Claim 2 (the reduction and the equivalence at scale
+  b^Omega(s)): sound; one step (every pair of the final rectangle passes) is a written step filled by the
+  referee and not carried by `join_of_left`. Conditions to state in the record: the two changes to the estimate
+  of pull request 206 (band [1/2, 199/200), alphabets of 7s digits) were checked by this referee alone so far;
+  NOTES section 5 rests on pull request 206's NOTES section 2 at A = 9, whose 2.1 was checked in outline only;
+  constants and thresholds ineffective. Must not be stated: any lower bound on V, any all-pass rectangle, (X),
+  (Q), item 1 (b) as a whole, conjecture 4. Its doubt about the import `Mathlib.Basic.Real.Basic` in `Mass.lean`
+  is answered by the compile (exit 0 in `contrib-checks/compile-2026-12-27g/logs/Mass.log`; the compile agent
+  found source and olean at our revision). Slips it reported: one Python edit on ivory without `timeout 20` and
+  the idle classes; on the second machine the memory limit call was refused, so two of three scripts ran without
+  an enforced bound (peaks 16 and 29 MB). Queue check at 21:23 UTC: nothing open; contributor's last activity
+  20:52:35 UTC (0.5 h). Next: referee B's hand-back, then the findings comment and the recorder round.
+
+- **21:14 UTC (pull request 208: the compile is in; two referees still out).** The compile agent
+  (`a63c53bdaf2a763e4`) handed back: `Join.lean` and `Mass.lean` compile unmodified with warnings as errors (exit
+  0, no `sorry`), as does the module `Pinned` made by hand on eventeo from our byte-identical copies of the pinned
+  `Basic.lean` (lines 15-26, 58-85) and `Statements.lean` (lines 67-95); all 14 public declarations on a subset
+  of propext, Classical.choice, Quot.sound; versions as named; no discrepancy with the notes' own account of
+  their Lean. The harness declined the agent's write of its report, so I recorded
+  `contrib-checks/compile-2026-12-27g/REPORT.md` from the returned text (marked so in its second line; the user's
+  exception of 2026-12-15); I compared its figures with the four logs in `logs/` first (exit 0 four times, the
+  fourteen axiom lines). Two things to hold against the referees' reports: `same_window` and `join_of_left`
+  assume rootLen b = 2s (L even), and `incidence` needs the number of keys at most D; the compile agent does not
+  judge whether the notes' setting meets them. Differences from the assignment: `extract.sh` reads `Basic.lean`
+  as well as `Statements.lean`, from the repository's vendored copy (same sha256 as ours). `Pinned.lean` exists
+  only on eventeo (`~/research/compile1227g/src/`); eventeo powered itself off at 21:11:18 UTC by the agent's
+  clock reading. Slips reported: none. Queue check at 21:13 UTC: nothing open; contributor's last activity
+  20:52:35 UTC. Next: the two referee hand-backs, then the findings comment with the compile line.
+
+- **21:11 UTC (round 161 public; pull request 208 under check by three agents).** Recorder round 161 (clerk note
+  161; entry C4.37, pull request 206) was published as `1f81c118` (30 files: DEAD-ENDS, EXPERIMENTS, OPEN, README,
+  `contrib-checks/ASSIGNMENTS-2026-12-27g.md`, `contrib-checks/pr206/` 25 files). Checks after it: dirty 0,
+  unpushed 0, README 12/12, package 1,810, 0 briefs, `contrib-checks/pr208/` and `compile-2026-12-27g/` absent, no
+  binary, private-path grep 0, added-lines lint 0, only EXPERIMENTS.md large. Closing comment posted on pull
+  request 206. Before that publication: working copy pulled (ff-only, has `contrib/lumen/full-heads/`);
+  `PUBLIC/OPEN.md` 1(e) by hand ("Claimed: nothing. Under check: ... pull request 208"; "every claim up to issue
+  207 was delivered"); `PUBLIC/publish.py` excludes `contrib-checks/pr208/` and
+  `contrib-checks/compile-2026-12-27g/` until both reports are in. **Launched for pull request 208** (assignment
+  `contrib-checks/ASSIGNMENTS-2026-12-27g.md`; all three transcripts show `claude-opus-5-5` only): referee A
+  (`a950696a47737ec7a`; follows the text, exact arithmetic; report `contrib-checks/pr208/CHECK-A.md`), referee B
+  (`ab140c8bf26a0ee39`; from the foundations with its own code; `CHECK-B.md`), the compile agent
+  (`a63c53bdaf2a763e4`; `Pinned` made by hand on eventeo only, directory `~/research/compile1227g/`; report
+  `contrib-checks/compile-2026-12-27g/REPORT.md`, recorded by me from the returned text if the harness declines
+  the write). Referees and the compile agent are outside the one-counted-leg rule. Queue check at 21:11 UTC: no
+  pull request open, no issue open; contributor's last activity 20:52:35 UTC (0.3 h), so the watch continues.
+  Usage at 21:11 UTC: 8 % all-models (53.0 M weighted units), 5 % Fable; pace line 3.23: still far above the
+  line, so nothing new on line 1 (the case of a component below K; an effective K) starts now. Next: on the
+  three hand-backs, the findings comment on pull request 208, clerk note 162, one recorder round, publication,
+  and the two exclusions removed.
+
+- **21:04 UTC (pull request 208: merged; claim 207 closed; the batch waits for the recorder's hand-back).** The
+  queue check of 21:02 UTC showed pull request 208 (20:52 UTC, `contrib/lumen/full-heads/`: `NOTES.md` 502 lines,
+  `Join.lean` 93, `Mass.lean` 84, `check.py` 109, `extract.sh` 12, `reproduce.sh` 40) for claim 207. Scope
+  review: six files in the folder, a NOTES.md, no binary, no credentials, no URL; the scripts call
+  `lake exe cache get` and remove their own temporary directory (read, not run); the Lean files import a module
+  `Pinned` generated from the pinned statement file. Merged 21:02 UTC (`e56898f5`); comments on the pull request
+  and the claim; claim 207 closed as delivered. Claimed: on family G a two-sided bound, uniform over every
+  alphabet of at least 7s digits, for the full leading lists; hence a single-mask all-pass rectangle whenever the
+  internal suffix count V is positive, and an equivalence at scale b^Ω(s); V is not bounded below; conditional on
+  the discrete estimate of pull request 206. Assignments `contrib-checks/ASSIGNMENTS-2026-12-27g.md` written
+  (points (a) to (i); §2.3, the order of quantifiers over the mask, as the first thing to attack; the compile
+  with the generated `Pinned` module made by hand and kept on eventeo only). **Not yet done, because the recorder
+  is editing the same files in round 161:** the pull of the working copy, the exclusion in `PUBLIC/publish.py`,
+  "Under check" in `PUBLIC/OPEN.md`, the launch of the two referees and the compile agent. They follow the
+  publication of round 161. **A slip of mine:** four of my messages to the user since 20:30 UTC gave clock times
+  from estimate ("about 20:40", "about 20:50", "about 20:55", "about 21:15"); the last was 22 minutes ahead of
+  the clock (it was sent near 20:53 UTC). The plan's entries carry the clock's times.
+
+- **21:01 UTC (round 160 published: Z12.19 and Z12.20 are in the public record; round 161 started).** The
+  recorder's dry run held back the audit report and `Z12/audit-fam/setup.txt` (they named the builders' commit
+  labels, two patch files and three briefs). I redacted both files myself in six and four places (descriptions
+  in place of the names; a note in each file says so; nothing else changed), restored the COPY entry and removed
+  the exclusion, read the dry-run diff (OPEN, README, RESULTS, the first lines of the two entries; no forbidden
+  name in the added lines) and published: **`3452b9da`**, 64 files (EXPERIMENTS, OPEN, README, RESULTS,
+  `Z12/AUDIT-FAM.md`, `Z12/audit-fam/` 59 files). Checks: dirty 0, unpushed 0, README 12/12, package 1,810, 0
+  briefs, `contrib-checks/pr206/` absent, no PDF/olean/pyc, no private path, lint 0, big file only
+  EXPERIMENTS.md, none empty or non-text. `PUBLIC/OPEN.md` now: "In work here: nothing"; item 3 (d): (d1)
+  compiled, (d2) a whole component below K (b = 2ℓ first) the single open case for existence at large admissible
+  bases, (d3) an effective threshold, (d4) a reading by a person or an independent rebuild. The recorder was
+  resumed for clerk note 161 (C4.37, pull request 206), dry run only. The recorder's slip in round 160: a second
+  lint run. Queue check: issue 207 open (acknowledged), nothing else. At work: the recorder (round 161).
+
+- **20:53 UTC (pull request 206: referee B is in; findings posted; clerk note 161 written).**
+  `contrib-checks/pr206/CHECK-B.md` (229 lines): PROVED WITH THE GAPS FILLED, no error, no failing step, no
+  counterexample; its own programs (exact counts at b = 300 over all 299 classes and at b = 11000 on 20 classes;
+  the mean square on real grids at most 0.053 of the claimed bound; four mutants fail as they must). **Shared
+  reservation of A and B:** `NOTES.md` §2.1 re-runs the proof of C4.36 with new constants for R up to p^(3k−4)
+  (C4.36 as recorded: R ≤ p⁷); the changed exponents were recomputed, §4 to §6 not re-derived at the new
+  constants: "checked in outline". **My decision: no third reading** (a partial count for a shortened test; the
+  level is stated as it is). Findings posted on the pull request (both verdicts, the two cosmetic slips, the
+  reservation, what the record will not say). The folder `contrib-checks/pr206/` (25 files, 160 KB) has no login
+  name, home path or model name by my grep. Clerk note 161 (entry C4.37; OPEN 1(e), items 8 and 1 (b); README
+  conjecture 4; the exclusion removed) waits for the recorder's hand-back of round 160. B's slips: a first run
+  stopped on its own assertion, its traceback overwritten and not in the folder; a program compiled in the same
+  call as its first runs. At work: the recorder (round 160).
+
+- **20:51 UTC (the audit is in: both commits ACCEPTED WITH RESERVATIONS; the recorder round started).**
+  `Z12/AUDIT-FAM.md` (329 lines), evidence `Z12/audit-fam/` (59 files, 576 KB; no forbidden name in either, by my
+  grep). **`924fbbb`:** fresh build of 513 modules on Mathlib alone, 0 failures (19:10 to 20:06 UTC); all
+  targets with the three standard axioms; the plain forms' types closed over unchanged statement-file definitions
+  and `mainTerm` only; `every_large_base_comp` prints exactly as claimed; the prime-power statements word for
+  word; the census by full dependency closure: 0 flagged in the closures of the two general targets; the
+  prime-power theorems enter the plain forms only through the case split for powers of 2; second kernel "Checked
+  60951 declarations with no errors". **`984c6ba`:** exactly nine added files, 958 added lines, nothing changed;
+  the five contributed files as published; no `set_option` in the nine; the six theorems print as claimed; the
+  `assembly` hypothesis discharged by the proved `eventually_nice_grow` / `eventually_many_grow`; second kernel
+  "Checked 60904 declarations with no errors". **Reservations:** no threshold is a number (B ≥ 2^120000; K, B, M
+  from a contradiction argument, M = 20(N+1)(K!)^K in terms of them); existence only; bases with a whole
+  component below b^(1/10), resp. below K, are not covered (b = 2ℓ, every b with v₂(b) = 1 unless K ≤ 2);
+  **differences from the builders' claims:** 15 `set_option` lines were added (limits only; 3 contributed; of
+  the builders' 12, 11 repeat the option of the declaration they copy), one helper's conclusion changed form
+  (definitionally equal), `pack` rewritten through `pack_of`, ten leg commits not eleven (the reading leg B0 made
+  none). Not covered by the audit: proofs not read; Mathlib not rebuilt; no explicit infinite subfamily for F3.
+  The auditor's slips: three early looks at detached runs; one ssh call outlived its timeout; four failed runs of
+  its own check files. eventeo off since 20:48 UTC. **Record:** clerk note 160 (entries Z12.19: components at
+  least b^(1/10); Z12.20: components above a constant, every multiple of a fixed M, the 40th-root family;
+  pointers at Z12.15 to Z12.18; OPEN 1(e), the lead of section 2, items 3 (b), 3 (d) with (d2) a component below
+  K as the single open case for existence at large admissible bases, (d3) an effective threshold, (d4) a reading
+  by a person or an independent rebuild; README conjecture 1; RESULTS); public: the audit report and its
+  evidence only; the builders' files and the sources are not published and not named. The recorder was resumed,
+  dry run only. I did not wait for referee B of pull request 206: the open list told contributors that the
+  constant case was "in design here" while it is done, and the contributor is active now. **Line N13: R1, R2, R4,
+  R5 compiled and audited in 13 legs and two designs; no kill criterion met; left: the case b = 2ℓ (A3) and an
+  effective K, neither started.**
+
+- **20:47 UTC (claim 207 acknowledged).** Issue 207 (20:41 UTC): "full common heads in family G against a low set
+  and window", item 1 (b); it would use the discrete estimate of pull request 206 at the full cap s, conditional
+  while 206 is under check. Comment posted; `PUBLIC/OPEN.md` 1(e) says "Claimed: … (issue 207)"; published (one
+  file). Waiting for referee B of 206 and the auditor.
+
+- **20:45 UTC (pull request 206: referee A is in).** `contrib-checks/pr206/CHECK-A.md` (206 lines): PROVED WITH
+  THE GAPS FILLED, no failing step, no counterexample; two cosmetic slips (a margin in `NOTES.md` §2.1 that the
+  text's own threshold repairs; an omitted, harmless term in `TRANSFER.md` §2.3); the per-step error is
+  4^i·b^(−γi/2), so its sum over d steps is o(1); 4/9 is where both proof and statement stop; thresholds
+  ineffective (p₀ of order exp(e^(8·10⁵)) in the θ = 2/5 example); the C4.36 steps used are internal estimates
+  that both referees of pull request 204 re-derived, extended here to R ≤ p^A (checked by A for bookkeeping
+  only). Must not be stated: (X) or any depth for D itself. A's slips: one sub-second self-test on ivory without
+  the idle I/O class; the second machine's memory cap refused, the script's own bound used. Waiting for referee
+  B and the auditor.
+
+- **20:32 UTC (the auditor resumed for stages 2 and 3; a new claim and pull request 206: merged, under check).**
+  (1) The reminder of 20:27 UTC fired; the auditor was resumed: stage 2 (the verdict on `924fbbb` first), then
+  stage 3 (the increment to `984c6ba`), with the added `set_option` lines to be listed one by one. (2) The queue
+  check of 20:27 UTC showed issue 205 (19:49 UTC: a claim on item 8 / 1(b), "a linear depth of (X) jointly with
+  (Y0) on TZ3") and pull request 206 (20:00 UTC, `contrib/lumen/paired-heads/`: `NOTES.md` 397 lines,
+  `TRANSFER.md` 307, `check.mjs` 187; no Lean). Scope review: three files in the folder, a NOTES.md, no binary, no
+  credentials, no URL, the script uses no file or network call (read, not run). Merged 20:28 UTC (`a72ddb52`);
+  claim 205 acknowledged and closed as delivered; comments posted on both. Claimed: for every fixed θ < 4/9,
+  at infinitely many TZ3 bases, with d = ⌊θs⌋ and one (Y0) class, the proportion of multiples of M_x in the band
+  passing the SHORTENED test D_d is (1+o(1))·(b−1−2s)_(2d)/b^(2d) in every residue class mod b − 1; nothing on
+  full (X). Assignments `contrib-checks/ASSIGNMENTS-2026-12-27f.md` (points (a) to (j); `TRANSFER.md` §2, the
+  mean-square estimate on the sparse grid, named as the first thing to attack; the per-step error summed over d
+  steps); two referees launched (A line by line, B from the foundations with its own programs), the other model;
+  no compile agent (no Lean). `PUBLIC/publish.py` excludes `contrib-checks/pr206/`; `PUBLIC/OPEN.md` 1(e) says
+  "Under check" and "claim up to issue 205"; published. Referees do not count against the pace rule. At work:
+  the auditor; the two referees; nothing counted.
+
+- **19:34 UTC (N13: legs R5-1 and R5-2 are in; stage R5 compiles; not audited, not recorded).** `STALE.txt` empty
+  (522 modules); local commits `6722f2f` (R5-1) and `984c6ba` (R5-2); nine new leaf modules (the five contributed
+  files of `linear-guard` unmodified, sha256 as in the compile report; ours: `Fam.ConstClear`, `Fam.ConstTransfer`,
+  `Fam.ConstExterior`, `Fam.ConstFamilies`), no existing module changed; the prime-power `Targets` output byte for
+  byte as before. **Targets as printed, each exactly as the design writes it:** `every_large_base_const : ∃ K B,
+  ∀ (b : ℕ), B ≤ b → b % 4 ≠ 3 → b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, K ≤ t ^ b.factorization t) → ∃ n, Nice b n`;
+  `many_nice_const` (the count); `nice_multiples : ∃ M, 0 < M ∧ ∀ (b : ℕ), 0 < b → M ∣ b → ∃ n, Nice b n`;
+  `every_large_base_comp40`, `many_nice_comp40` (b ≤ (t^v)^40, ∃ B only; family `F40`); `sites_grow : grows F →
+  Sites (FGrow F hF)`. Axioms the three standard ones. K, B, M not explicit (the contributed `cutoff`, by
+  contradiction). 35 s of Lean, one failure fixed (an evaluation of 2^1024). Deviations: `Fam.ConstExterior`
+  imports the contributed `Components` as well; small helpers; an unused hypothesis kept in
+  `inventory_start_const`. Slips: one log time typed by hand (one minute off the clock of the same call); one
+  compile; one failed copy redone. **D2 falls away** (`every_large_base_comp40` is its statement). **The line's
+  legs: 13 and two designs; no kill criterion met.** Next: the auditor's stage 2 on `924fbbb` at 20:27 UTC, then
+  its stage 3 on the increment to `984c6ba` (added to `Z12/BRIEF-FAM-AUDIT.md` by me now: the diff adds only new
+  files, the five contributed files byte for byte, the nine modules compiled on the auditor's own build, the
+  statements and the closure of their types, that the assembly hypothesis of `cutoff` and `progression` is
+  discharged and not assumed, second kernel, the theorem in words with its limits). Then the record: one
+  recorder round (new entries after Z12.18; README conjecture 1; OPEN items 3(b), 3(d); RESULTS). Left of the
+  line afterwards: A3 (b = 2ℓ), an effective K. Queue check 19:33 UTC: nothing open. At work: nothing counted;
+  the audit's build on eventeo.
+
+- **19:25 UTC (N13: the design of stage R5 is in, no kill criterion met; legs R5-1 and R5-2 started as one agent).**
+  `Z12/N13-R5-DESIGN.md` (182 lines), pilot `Z12/n13/R5/R5Pilot.lean` (247 lines, compiled at the second run,
+  3 of 6 compiles). **Wiring 1 (clearing):** adapter `cleared_of_lumen` between the contributed `Cleared` and leg
+  B1's; `clearedCuts_const`; `bridge_field_grow`: exactly `Sites.bridge` for a family whose least whole component
+  tends to infinity (compiled in the pilot). A fixed K cannot be fed to `Sites` (the field is asked at every
+  η ≤ 1/20, a component of size K clears only for η ≥ 4C₀/ln K): the family is `FGrow F` for every growing
+  admissible F and the constant comes out of the contributed `cutoff` (by contradiction). **Wiring 2 (transfer):**
+  `TransferRateAt` (the rate depends on the depth), `lossRate`, `loss_eq` (the contributed `loss` as 1/N(d)),
+  `transferRateAt_const` (every component ≥ 2^1024, not the notes' 2^200: the package's blocks reach depth 192u),
+  `drift_step_const`, `high_first_drift` (`expose_high` with the contributed `weighted`), `high_first_const`:
+  all compiled in the pilot; the contributed one-step estimate (Proposition TV) is not used, the package's own
+  `block_mix_of` serves. **Legs:** R5-1 (the five contributed files unmodified, `Fam.ConstClear`,
+  `Fam.ConstTransfer`; 235 lines) and R5-2 (`Fam.ConstExterior`, `Fam.ConstFamilies`; about 340 lines: four copies
+  with the new hypothesis, `FGrow`, `sites_grow`, the targets `every_large_base_const`, `many_nice_const`,
+  `nice_multiples : ∃ M, 0 < M ∧ ∀ b, 0 < b → M ∣ b → ∃ n, Nice b n`, `every_large_base_comp40`); new leaf modules
+  only, no package module changes. **K and B are not explicit** (a contradiction argument; η₀ existential inside
+  `permutation_l1`). Open after R5 by the design's table: an effective K or N; any base with a whole component
+  below K. D2 falls away if R5-2 compiles (`every_large_base_comp40` is its statement). Kill criterion of R5 as in
+  the brief; cap: the two legs and one repair leg. The design agent's slips: one compile spent on a test line;
+  the contributed oleans read from a compile directory outside its own (read only). Launched: one agent for both
+  legs, alone in the tree, the other model, commits after each leg; the audit's build of `924fbbb` is not
+  affected (its sources are an archive of that commit). Queue check: nothing open. At work: legs R5-1/R5-2
+  (counted); the audit's build (due 20:25 UTC, reminder set).
+
+- **19:15 UTC (the audit's stage 1 is in; its build is due 20:25 UTC).** Checks C, D, H: (C) **a difference from
+  the builders' claims**: 15 `set_option` lines were added since `4b7358e` (9 `exponentiation.threshold`, 3
+  `maxRecDepth`, 3 `maxHeartbeats`; 3 of the 15 come with the contributed files, 12 are the builders'), all of
+  them limits only; no sorry, axiom or native_decide. (D) 21 definitions changed (18 by the family parameter
+  only; `Plenty` and `Retained` in substance, as claimed; `pack`'s body moved into `pack_of`), 27 added (one an
+  instance, membership in `BaseFamily`), none removed. (H) the patch on ivory equals the auditor's diff (95
+  files, 7,374 lines); the seven contributed files hash as the public copies. Build started 19:10:33 UTC, due
+  20:25:33 UTC; I resume the auditor for stage 2 then (a reminder to this session is set for 20:27 UTC). The
+  auditor's slips: a second look at the first line of the build log; one ssh call outlived its timeout, so the
+  harness put that call's output under the temporary directory of the session (not a file the agent wrote).
+  Queue check: nothing open. At work: the R5 design (counted); the audit's build on eventeo.
+
+- **19:13 UTC (N13: leg E1 is in; stage R2 compiles, and with it the wider family of R4; the audit and the design
+  of a further stage R5 started).** **E1**: `STALE.txt` empty (513 modules), local commit `924fbbb`; one new leaf
+  module of ours, `Fam.Families`, no existing module changed: `sites_of_comp` (`Sites Φ` from (hc) and (ho)); the
+  families `FWide`, `F3`, `F16` with sites and both targets; the plain forms `every_large_base_comp : ∃ B, ∀ b,
+  B ≤ b → b % 4 ≠ 3 → b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, b ≤ (t ^ b.factorization t) ^ 10) → ∃ n, Nice b n`
+  (no condition (ho): a base whose only prime is 2 goes to the prime-power target by a case split),
+  `many_nice_comp`, `every_large_base_two_primes` (p < q, q ≤ p⁹; p = 2 allowed), `many_nice_two_primes`; axioms
+  the three standard ones; 4 compiles, 51 s, two failures fixed. Slips: two compiles lost to unchecked names; a
+  stray `order.txt` copied into the tree and removed before the commit. **Eleven legs (A1, A2, B3b, B4, B2, B1,
+  C1, C2, C3, E1 and the reading B0), no kill criterion met; (K3) is void: R2 compiles.** Nothing is audited or
+  recorded. Launched: (1) **the audit**, stage 1 (brief `Z12/BRIEF-FAM-AUDIT.md`, written by me at 19:0x: fresh
+  build on Mathlib alone in its own directories, statements and closure of their types, escape hatches,
+  definitions changed (the two of leg C3 exactly), second kernel, the census by dependency closure, the theorem
+  in words with its limits, the patch, the seven contributed files byte for byte; report `Z12/AUDIT-FAM.md`,
+  evidence `Z12/audit-fam/`, both written to be publishable); an auditor does not count. (2) **Stage R5, design
+  only** (brief `Z12/BRIEF-N13-R5.md`, report `Z12/N13-R5-DESIGN.md`): the contributed argument of Z12.18 (every
+  whole component at least a constant K: positive lower density) as two wirings, the clearing at constant size
+  into leg B1's forms and the weighted drift in place of `high_first` through the forms of B3b, B4, B2; target
+  `every_large_base_const`; kill criterion (a) to (e) written in the brief (a missing restatement, a definition in
+  a target's type, a false statement, more than twelve legs, a failed pilot); a pilot of at most six compiles
+  against the tree's build read-only. The one counted agent. **Why R5 and not D2:** D2 (components above b^(1/40))
+  is contained in R5 if R5 succeeds; it stays as the fallback. A3 (b = 2ℓ) is independent and waits. Before the
+  launch `PUBLIC/OPEN.md`'s lead paragraph was changed by me (the machine check of the constant-size case is "a
+  further stage of the same work, in design here") and published: `ad75016b` (one file; dirty 0, unpushed 0,
+  README 12/12, package 1,810, 0 briefs, no private path, lint 0). Both agents: the other model. Usage 19:08 UTC:
+  7 % all-models (44.5 M weighted units), 4 % of the other ceiling; pace line 2.31. Queue check 19:08 UTC:
+  nothing open, 2.2 h since the contributor's last activity. At work: the R5 design (counted), the auditor.
+
+- **19:00 UTC (N13: leg C3 is in, the tree compiles; all four places have site corollaries; leg E1 started).**
+  **C3**: `STALE.txt` empty (512 modules), local commit `0d436d6`; the contributed `Retention`, `Selection`, `Pool`
+  copied unmodified; adapter `Fam.Cast` (`keep_iff`, `keep_of_prime`, `keep_of_prime_int`, `no_small_int`,
+  `pooled_sel`); **two definitions changed under decision 5**: `UpperSlope.Retained` (the field `dyadic` replaced
+  by two gcd conditions `mkeep`, `dkeep`, which follow at a prime power) and `Bucket.Plenty` (the good case asks
+  the two gcd conditions as well); `Retained.no_small`, `Window.retained`, `Bucket.pooled`, `Pick.plenty`,
+  `upper_estimate` re-proved with their statements word for word; general forms `retained_of`, `pool_of`,
+  `plenty_of`, `upper_estimate_of`; the site corollary **`upperSite_any (Φ : BaseFamily) : Many.Top Φ (Many.upper
+  radius)`**: no membership condition. The rule did not have to become a parameter: `primePow_sites` and the
+  prime-power targets compile word for word. 124 compiles, 656 s, four failures fixed (names and binders).
+  **What the four corollaries give together** (leg C3's check file): `Sites Φ` from (hc) every whole component
+  t^v of b has b ≤ (t^v)^10 and (ho) every large base has a prime factor other than 2. So the design's F3 and F16
+  follow at once: stage R4 arrives with R2, and the legs G1 to G3 fall away (their content is in B2, B4, C3);
+  D1 fell away at C2. Left of the design after E1: D2 (the rate, q ≤ p³⁹: only the exterior's exponent 10 binds,
+  the bridge has 40), A3 (the weaker `bridge` at b = 2ℓ). Launched: **leg E1** (new leaf modules of ours only:
+  the general lemma, the widest family, `F3`, `F16` with sites and targets, plain forms with no family in the
+  statement, the first by a case split with the prime-power target for powers of 2 if that target allows it;
+  check files; the full statements as Lean prints them, for the auditor), alone in the tree; the other model.
+  **For the audit (mine):** beside the rebuild from empty, the second kernel and the statement comparison, the
+  auditor reads the two changed definitions and the two unconditional site corollaries (`bandSite_any`,
+  `upperSite_any`) against what `Sites`' fields are consumed for; the soundness of the targets rests on their
+  statements being in the pinned vocabulary, which the comparison checks. Usage 18:59 UTC: 6 % all-models (43.9 M
+  weighted units), 4 % of the other ceiling; pace line 2.25. Queue check 18:59 UTC: nothing open, 2.1 h since the
+  contributor's last activity. No kill criterion met (10 legs of 40). At work: leg E1 (counted), nothing else.
+
+- **18:33 UTC (N13: leg C2 is in, the tree compiles; the band place is closed for every family; leg C3 started).**
+  **C2**: `STALE.txt` empty (508 modules), local commit `5d6ebdc`; the contributed `Separate`, `Band`, `Slack`
+  copied unmodified (no notation clash: their imports are narrow); adapter `Fam.separate_nat` (casts, the r = 0
+  branch kept with the size alternative, the comparison at R^28) and `Fam.band_both`; general forms `BandAG`,
+  `SceneOfAG`, `DataOfAH`, `BandRatioAH`, `fee_ofAG` to `dense_ofAH`, `direct_of`, `selected_of`, `estimate_of`,
+  `canonical_of` (no hypothesis on b); the site corollary **`bandSite_any (Φ : BaseFamily) : BandSite Φ`**: no
+  membership condition beyond the fields of `BaseFamily`, so place 3 holds at every ratio of the components (the
+  bound p⁴⁰ ≥ b of Z12.17 is the clearing's, place 1). No definition changed; the old statements word for word;
+  Lemma N12.5 not formalised (decision 6); leg D1's rewiring is done by this leg. 168 compiles, 932 s, one failure
+  fixed. Slips: one Python call on ivory without the 20-second wrapper; a stray marker line in a source, repaired
+  before any compile. **For the audit (mine): `bandSite_any` is to be read with care: that `BandSite` is the
+  statement the targets consume and is not vacuous, since a field that holds for every family is either a real
+  gain or a sign that something was weakened.** Three of the four places now have site corollaries (`bridge`,
+  `exterior`, `band`). Launched: **leg C3** (place 4, the upper hypothesis: the contributed `Retention`,
+  `Selection`, `Pool` unmodified, the adapter `Fam.Cast`, the upper chain to `upper_estimate`, a site corollary
+  for `Sites.upper` under explicit membership conditions; decision 5), alone in the tree; the other model. Usage
+  18:32 UTC: 6 % all-models (42.5 M weighted units), 3 % of the other ceiling; pace line 2.05. Queue check 18:32
+  UTC: nothing open, 1.6 h since the contributor's last activity. No kill criterion met (9 legs of 40). At work:
+  leg C3 (counted), nothing else.
+
+- **18:00 UTC (N13: leg C1 is in, the tree compiles; leg C2 started).** **C1**: `STALE.txt` empty (504 modules),
+  local commit `fd2fd96`; `Fam.NoSmall` in the tree before `AuxDistribution`; `BoxAC` unchanged; the predicate
+  `SlopeBoxAC W A L J c` (W divides no (3cj + A·a)·m for 0 < |j| < J, 0 < m ≤ 4L⁴); general forms `rational_ofAC`,
+  `slope_test_ofAC`, `actual_slope_ofAC`, `poly_test_ofAC`, `slope_series_ofAC`, `polynomial_fee_ofAC`; the box
+  supplied by `ScaleAC.box_comp` (R and W powers of one base, through `comp_no_small`), `ScaleAC.box_pp`,
+  `BoxAC.slope`; the six old statements kept as instances; stop rule (i) not met (every one-prime use of the
+  module goes through `BoxAC.powers`); 226 compiles, 1,225 s, one failure fixed: `Fam.NoSmall`'s broad Mathlib
+  import brought in a notation token that clashes with the package's text, replaced by six narrow imports (the
+  statements unchanged). Launched: **leg C2** (the contributed `Separate`, `Band`, `Slack` copied unmodified; the
+  adapter `Fam.Separate`; `AuxSlopes`, `AuxDense`, `AuxCentered`, `AuxSelection`, the four `Middle*`; a site
+  corollary for `Core.BandSite Φ`; it may stop at a compiling state and name what remains), alone in the tree;
+  the other model. Usage 18:00 UTC: 6 % all-models, 3 % of the other ceiling; pace line 1.80. Queue check 18:00
+  UTC: nothing open. Legs so far: A1, A2 (R1); B3b, B4, B2, B1, C1 (R2), each compiling at the first hand-back;
+  no kill criterion met; two of the four places have site corollaries. At work: leg C2 (counted), nothing else.
+
+- **17:51 UTC (round 158 published: C4.36 is in the record).** The recorder's dry run read whole (the entry and
+  the status documents agree with both verdicts and the posted findings; it removed the item on (Y0) at P = 3
+  from the high-value list, so (X) is now item 8, and kept (Y0) at a small fixed P as a side question inside
+  item 1 (b); it did not name the one unpublished output file by path). Published `44591d6f` (29 files: 4 status
+  files, `contrib-checks/pr204/` 16, the compile folder 9); checks: dirty 0, unpushed 0, README 12/12, package
+  1,810, no brief, no PDF or compiled file, no private path, `run2.out` absent, lint 0, big files only the two
+  known, none empty. A closing line posted on pull request 204. The one look at referee B's leftover M4 run: it
+  ended by itself at 17:43 UTC (its marker); no process of the check is running there. Queue check 17:5x UTC:
+  nothing open; the contributor's last activity 16:54 UTC. Today's contributions so far: pull requests 194, 196,
+  198, 200 (batch 27c), 202 (Z12.18), 204 (C4.36). At work: N13 leg C1 (counted), nothing else.
+
+- **17:43 UTC (pull request 204: referee B is in; both reports: no failing step; findings posted; the recorder
+  runs round 158).** `contrib-checks/pr204/CHECK-B.md` (205 lines; `FIRST.md` before reading; an exact recursion
+  against direct arithmetic, six mutants failing; exact trees at the pinned depth for b ≤ 90; paths to p = 1009):
+  proved with gaps filled; the threshold on p finite and not effective (B: about exp(0.4·e^1800) on the text's
+  constants; A: at least exp(e^229/5)); R ≥ p⁶ never used; 9^s could be 4^s; the bound is below 1 at every
+  reachable size, so no computation tests the theorem. My decision on a third reading: not commissioned (two
+  independent referees, B from the foundations with its own programs; the result is one half of a sufficient
+  condition and decides nothing about conjecture 4); the record says "a theorem on paper, read twice, not in
+  Lean". The 17:41 UTC batch firing found nothing open (one line to the user). Findings posted on the pull
+  request. Clerk note 159 (entry C4.36; the open list's item on (Y0) at P = 3 leaves the high-value list, (X)
+  stays as the one missing half; `contrib-checks/pr204/B/run2.out` excluded: it holds a login name). Referee B's
+  slips: looks at detached runs before they were due (seven), one edit on ivory without the time limit, one run
+  stopped by its recorded PID, and one run on the M4 still going at hand-back (in its own folder, due 17:46 UTC:
+  one look by me at the next turn). At work: N13 leg C1 (counted); the recorder.
+
+- **17:30 UTC (N13: leg B1 is in, place 1 is compiled for general families; leg C1 started. Pull request 204:
+  referee A and the compile are in, referee B pending).** **B1**: `STALE.txt` empty (503 modules), local commit
+  `f7e5b5d`; predicates `Cleared p b a` (what `clear_dyadic` concludes at the cut a) and `ClearedCuts p b`; general
+  forms over the cleared property: `small_near_of`, `restore_coeff_of`, `pack_of`, `make_rows_of`,
+  `apply_rows_of`, `bridge_at_of`, `bridge_input_of`, `bridge_field_of`; the component condition supplies it in
+  separate steps (`cleared_comp`, `clearedCuts_comp` at κ = 40, `clearedCuts_comp_eventually`; `comp_mono`); the
+  old declarations word for word; **`bridge_field_comp`** (κ ≤ 40) gives exactly the `bridge` field of `Sites`
+  when every base of Φ has b ≤ (t^v_t(b))^κ at each prime t dividing it; a check file assembles `Sites Φ` from
+  it; 84 modules, 542 s, no failure. **The producer of the cuts, read in the tree:** `choose_guard` gives the
+  window w < guard/2 + 1, `choose_cut` picks w in it, `bridge_at` sets a = guard − w with
+  guard = ⌊3η·⌊(b+3)/5⌋⌋; the height bound height⁴⁰ ≤ b^a comes from `choose_length` at C₀ = 100000001,
+  0 < η ≤ 1/20: this agrees with the paper description that pull request 202 relies on (the limit referee B
+  named there is thereby read in the compiled sources; to be said at the audit's record, not before). Slips: a
+  driver call refused for stale imports; one check run failed on a name. Two of the four places (`bridge`,
+  `exterior`) now have site corollaries for general families. Launched: **leg C1** (`Fam.NoSmall` into the tree;
+  `AuxDistribution`), alone in the tree; the other model. **Pull request 204**: referee A
+  (`contrib-checks/pr204/CHECK-A.md`, 150 lines, written in about 13 minutes): proved with three gaps filled
+  (constants depending on n = 800, so the threshold on p is finite and not effective; one bound needs
+  i ≥ 160,600; a dropped constant); the per-level O(1/p) error is never summed over the levels; R ≥ p⁶ is never
+  used. The compile: four files, unmodified, 11 public declarations on standard axioms; report recorded by me
+  from the returned text (the harness declined the agent's write). Nothing is posted before referee B. Queue
+  check 17:27 UTC: nothing open. At work: leg C1 (counted); referee B of pull request 204.
+
+- **17:15 UTC (N13: leg B2 is in, place 2 is compiled for general families; leg B1 started. Pull request 204
+  merged and under check).** **B2**: `STALE.txt` empty (502 modules), local commit `124e5a8`; `LowScale b Λ`,
+  `inventory_start_of` (Λ ≤ b, 1000·(2T+10)² ≤ Λ), `inventory_start_1152` (both for every b ≥ 2^1080); a
+  component is usable when q is an odd prime factor and b ≤ (q^e)^10 (q = 3 included, via `ppScale_three`; the
+  prime 2 excluded by an explicit hypothesis); the old statements word for word; the corollary
+  **`exteriorSite_of_start`** gives `Low.ExteriorSite Φ` when every whole component of every base of Φ has
+  b ≤ (q^e)^10 and every large base of Φ has a prime factor other than 2; 114 modules, 821 s, no failure.
+  Deviations: threshold s ≥ 1080 (not 1050); the corollary sits in `LowComplete`. No slip reported. Launched:
+  **leg B1** (the clearing: `Fam.Clear` into the tree; `small_near`, `restore_coeff`, `pack` and the way to
+  `SparseWork.bridge_input` under a clearing hypothesis; two additions of mine: the general forms take the
+  CLEARED property as hypothesis, so that the contributed constant-size route of Z12.18 is not shut out, and the
+  producer of the cuts is read in the tree against the paper description of the cut window), alone in the tree.
+  **Contribution.** Queue check 17:11 UTC: pull request 204 (issue 203), `contrib/lumen/offset-words/`, seven
+  files, 1,078 lines: a written proof of (Y0) for large primes p, b = p·R, p⁶ ≤ R ≤ p⁷ (at least p^(s−1)/(2·9^s)
+  good classes at the pinned depth), opened 11 minutes after its claim. In scope; merged 17:12 UTC (`e68c08ba`);
+  claim closed; `contrib-checks/ASSIGNMENTS-2026-12-27e.md` (first attack: the uniformity of the error terms over
+  all s levels, and the potential with the delayed charge); two referees and a compile agent started;
+  `publish.py` excludes `contrib-checks/pr204/` and `compile-2026-12-27e/` until read; open list 1(e) and item 8
+  say "under check"; published `d020d4a3` (2 files; checks clean). All five new agents checked: the other model.
+  The 17:41 UTC batch firing will find this done. Usage 17:11 UTC: 5 % all-models, 3 % of the other ceiling;
+  pace line 1.44. At work: leg B1 (counted); two referees and the compile agent of pull request 204.
+
+- **16:51 UTC (N13: leg B4 is in, the tree compiles; leg B2 started. A new claim, issue 203, acknowledged).**
+  **B4**: `STALE.txt` empty (500 modules), local commit `1895a9f`; the definition `TransferRate b N` holds (T2)
+  and (T3) with the per-step rate N a parameter; (T1) needs no hypothesis (`Fam.comp_block_divisorsOf` proves it
+  for every b ≥ 1); instances `transferRate_pp`, `transferRate_comp` (a component with b ≤ (q^e)^10, s ≥ 14000),
+  both at N = b³; prime-free forms with the suffix `_of` of `weighted_line`, `block_mix`, `block_step`,
+  `adjacent`, `transfer`, `high_first`, `independent_bound`, `exterior`, `exterior_bound`; `rate_step_at`,
+  `exteriorSite_of`, `exteriorSite_comp`; the nine old statements kept word for word; 114 modules, 807 s, no
+  failure; the prime-power targets unchanged. What is left before `Low.ExteriorSite Φ`: the start at depth 1152
+  (|normalized (Joint.inventory b t) 1152 − 1| ≤ 1/100) and the membership fact b ≤ (q^e)^10. Slip: three
+  `check.sh` calls in one tool call. Launched: **leg B2** (`Fam.Low` and the contributed `Low` into the tree;
+  the start in `LowStart`, `LowInit` for a base with a whole component; which components the start can use, the
+  prime 2 stated openly), alone in the tree; the other model, checked.
+  **Contribution.** Queue check 16:49 UTC: issue 203, a claim on (Y0) for a growing prime P in the range the
+  three-part family needs (a variant of the new item 8; opened 17 minutes after the item was published).
+  Acknowledged on the issue; open list 1(e) and item 8 say "claimed"; published `ab6a1ff1` (1 file; checks
+  clean). The contributor's last activity is now 16:43 UTC, so the watch's twelve quiet hours end 04:43 UTC at
+  the earliest. Usage 16:49 UTC: 5 % all-models, 3 % of the other ceiling; pace line 1.27. At work: leg B2
+  (counted), nothing else.
+
+- **16:31 UTC (round 157 published: Z12.18 and C4.35 are in the record).** The recorder's dry run read whole (the
+  status documents and both entries agree with the referees' verdicts and with the posted findings). Its three
+  decisions: the compile report held back because it named another agent's hold file: I removed that name in two
+  places (the header note says so) and lifted the exclusion; Lemma FZ, Theorem TZ and Proposition SF are not
+  added to `PUBLIC/RESULTS.md` (it has no place for conjecture-4 lemmas of a closed line; they are in C4.35);
+  item 1(e) of the open list shortened. The open list now: nothing claimed, nothing under check, one line in work
+  here (the machine check); item 3(d) as (d1) to be compiled, (d2) a whole component below the constant K, (d3)
+  nothing effective; new items 8 ((Y0) at P = 3) and 9 ((X)). Published `271461ed` (85 files: 5 status files,
+  `W3/C4-AP.md`, its referee report, `W3/c4ap/` 42, `W3/c4ap-ref/` 14, `contrib-checks/pr202/` 12, the compile
+  folder 10); checks: dirty 0, unpushed 0, README 12/12, package 1,810, no brief, no PDF or compiled file, no
+  private path, lint 0, big files only the two known, none empty or non-text. A closing line posted on pull
+  request 202. Lines of the plan now: 1 (N13) in work, leg B4 running; 2 (C4-AP) closed and recorded; 3 (S2L)
+  from 2027-01-01; 4 (contributions, watch, daily cycle).
+
+- **16:24 UTC (N13: leg B3b is in, the tree compiles; leg B4 started. Pull request 202: the compile report is
+  in; the recorder runs round 157 on both notes).** **B3b**: `STALE.txt` empty (500 modules), local commit
+  `11762f6`; in `LowFourier` the count hypothesis is the definition `ActiveCount B K S`; each of the eight
+  statements has a general form with the suffix `_of` (0 < B, 0 < K, `ActiveCount`, 0 < S where it divides);
+  `mixCostOf`, `mixCost_eq`, `cost_square_of` (1 ≤ S ≤ X), `rate_step_of` (the rate condition on S); the ten old
+  statements kept word for word as instances; `Fam.Active` unchanged in shape, two wrappers added
+  (`comp_activeCount`, `comp_activeCount_large`); 243 modules, 1,521 s, no failure; the prime-power targets and
+  the site targets unchanged. Slips: check outputs overwritten once and rerun; the log section written only at
+  the end. Patch `fam-after-legB3b.patch`. Launched: **leg B4** (`LowMix`, `LowTransfer`, `LowExterior`,
+  `LowComplete`: the callers under the predicate (T1) to (T3), the rate a parameter, the start as an explicit
+  hypothesis for leg B2), alone in the tree. **Compile of pull request 202**: all five files compile unmodified
+  (18 public theorems, standard axioms; the assembly a hypothesis); the harness declined the agent's write of its
+  report, which I recorded from the returned text (`contrib-checks/compile-2026-12-27d/REPORT.md`); a line posted
+  on the pull request. The recorder was resumed with clerk notes 157 (C4.35) and 158 (Z12.18), dry run. Usage
+  16:23 UTC: 5 % all-models, 3 % of the other ceiling; pace line 1.08: far above it. From here on: ONE leg of N13
+  at a time and nothing beside it except referees, auditors and the recorder, until the estimate is back near the
+  line. Queue check 16:2x UTC: nothing open. At work: leg B4 (counted); the recorder.
+
+- **16:17 UTC (pull request 202: both referee reports are in, no error; findings posted; the compile is still
+  running).** `contrib-checks/pr202/CHECK-A.md` (201 lines), `CHECK-B.md` (234 lines): the conditional argument
+  stands at the level claimed (a constant lower bound K ≥ max(2^200, e^(4C₀/η)) on every whole component, N not
+  effective; every multiple of one M; positive lower density). Both attacked the transfer first: each mode
+  bounded through one component, the number of components never enters, the depth sum geometric above 2^96. One
+  limit named by B: the cut window was read from the cross-reading, not from the compiled sources. Both say the
+  record must not state that the compiled transfer chain (`block_step`, `transfer`) holds at constant components:
+  the notes replace the use of `high_first` in `independent_bound` on paper. **For N13:** the legs in work (the
+  compiled chain restated with a saving S) serve the families with large components; the wider family of this
+  contribution needs a different transfer (the weighted drift) and is not in the design: a design question for
+  after stage R2, not before. Also for leg B1: read the cut window in the tree (the producer of the cuts) and say
+  what it allows. Findings posted on the pull request at 16:1x UTC. Clerk note 158 written (entry Z12.18; with
+  note 157 in one recorder round once the compile report is in). Queue check 16:16 UTC: nothing open. At work:
+  N13 leg B3b (counted); the compile agent of pull request 202 (it shares the compile lock with B3b).
+
+- **16:03 UTC (C4-AP: the repair round is in; the line closes by (K3); to be recorded as C4.35 with the next
+  recorder round).** The author repaired `W3/C4-AP.md` (299 lines; its §8 lists the ten items): Lemma G stated
+  for b = 2P₁ and b = 15 only; the smallest TZ3 bases 924 and 2964 under the pinned criterion; the total-variation
+  remark restricted to the uniform law; Proposition SF sharp up to a constant; five (Y0) bases marked not tested;
+  Lemma TZ (d)'s wider claim marked open; the limit of common-missed-set arguments as B^(1/9 − o(1)) (the
+  referee's c·B^(1/9) disputed); that step on C4.34 written out (not checked by the referee); the width stop
+  withdrawn: the existence proof's high transfer admits head depth s at b = 2^k, a partial lead, with a start at
+  bounded depth for an inventory missing about b/5 labels missing, and the domain and the bases stopping it
+  besides; (Y0) and (X) stated once in §1.1. Verdict: (K1), (K2) not met, (K3) met. **Line 2 of the plan is
+  closed** (nothing here decides conjecture 4). The repair was not re-read by the referee: the record words the
+  three repaired claims accordingly (`RECORDER-SCRATCH/clerk-note-157.md`, written; the recorder starts when the
+  reports on pull request 202 are in, one round for both, at the latest after the 17:41 UTC firing). Author's
+  slips: no memory bound on any M4 run of the first leg; eight inline Python commands on ivory without the
+  wrapper in all. Queue check 16:01 UTC: nothing open; the contributor's last activity 14:57 UTC. At work: N13
+  leg B3b (counted); two referees and the compile agent of pull request 202.
+
+- **15:56 UTC (N13: stage R1 compiles; three side lemmas in; leg B3b started. A new contribution, pull request 202,
+  merged and under check. C4-AP: the referee is in, the author's repair round started).**
+  **N13.** Leg A2 handed back: the tree compiles with `STALE.txt` empty (498 modules, local commit `e08a233`);
+  `Sites (Φ : BaseFamily) : Prop` with the fields `bridge`, `exterior`, `band`, `upper`; both targets compiled as
+  designed (`every_large_base_of_sites`, `many_nice_of_sites`; standard axioms); `primePow_sites` built from the
+  four site theorems and the prime-power targets re-derived word for word; the census check by dependency closure:
+  no reader of the prime-power family in either target, `family_primePow` called only in the four site theorems;
+  63 modules, 334 s, no failure. Deviations: `bridge` and `upper` are inline field statements; the conjecture-1
+  side stays on `primePowBase`; the check at b = 2ℓ not made (leg A3). Slip: one file written under /dev/shm on
+  eventeo, removed at once. **Stage R1 is compiled. It is not audited and not in the record**: one audit when
+  stage R2 compiles covers both. Side legs (files in `Z12/n13/<leg>/Fam/`, each 0 `sorry`, standard axioms; log
+  sections in `Z12/N13-LOG.md`): **BCs** `Fam.Clear` (`clear_comp`: Lemma N12.1 with the exponent κ a parameter,
+  κ = 1 the prime-power case, `clear_dyadic` re-proved from it) and `Fam.NoSmall` (`comp_no_small`: Lemma N12.4,
+  needs nothing of b beyond the scales); **B2s** `Fam.Low` (`comp_low`: the low start from any p^a ∣ b, p ≠ 2, 3;
+  `comp_low_size`, `comp_low_le`, `comp_low_scale` covering p = 3 with a ≥ 2, not p = 2). Notes for the wiring
+  legs: B1 restates `small_near`, `restore_coeff`, `pack` at κ (monotonicity in κ not proved); C1 replaces
+  `BoxAC.powers` by `comp_no_small_field`, `slope_testAC` takes c ≤ R^17, J ≤ R^5 from `ScaleAC`; B2 puts
+  `Fam.Low` before `LowStart` (needs 1000·(2T+10)² ≤ Λ, by hand for s ≥ 1050, not compiled). Launched: **leg B3b**
+  (the eight `p₀` statements of `LowFourier` and `mixCost`, `cost_square`, `rate_step` restated with a top
+  modulus, a fibre modulus, a saving and the count hypothesis; `Fam.Tau`, `Fam.Active` copied in), alone in the
+  tree. All agents checked: the other model.
+  **Contribution.** The queue check found pull request 202 (issue 201, the contributor's last activity 14:57 UTC):
+  `contrib/lumen/linear-guard/`, eight files, 1,077 lines: a conditional argument that a constant lower bound on
+  every whole prime-power component suffices (items 3(d1), 3(d2) of the open list). In scope; merged 15:51 UTC
+  (`1fb6823e`); claim closed; comments posted; `contrib-checks/ASSIGNMENTS-2026-12-27d.md`; two referees and a
+  compile agent started (the other model, checked); `publish.py` excludes `contrib-checks/pr202/` and
+  `compile-2026-12-27d/` until read; open list 1(e) says "under check"; published `06ddb571` (2 files; checks
+  clean). The claim bears on N13's later stages (the family could be far wider than F16): no change to the legs
+  before the referees report.
+  **C4-AP.** The referee (`W3/C4-AP-REFEREE.md`, files `W3/c4ap-ref/`): no error that changes a result; Lemma FZ,
+  2P, TZ (a)(b)(c)(e), Theorem TZ both ways, Lemma G, Proposition SF proved as stated; TZ (d) only in its literal
+  form; five wording errors (Lemma G is the case b = 2P₁; the smallest TZ3 base is 924, not 1410; and three
+  more); the width stop not shown (the high transfer I16 admits head depth s); (K1), (K2) not met, (K3) met.
+  The author resumed for the one repair round (ten items; item 9, the high transfer, first). Referee's slips: a
+  first M4 run without a memory cap, stopped by PID; six short runs after one busy count.
+  Usage 15:5x UTC: 4 % all-models, 2 % of the other ceiling (pace line 0.83: above it; only legs of lines in
+  work, referees and the recorder start). At work: B3b (counted), the C4-AP author (repair), two referees and
+  the compile agent of pull request 202.
+
+- **15:36 UTC (N13: leg A1 is in, the tree compiles; leg A2 started).** A1 (`Z12/N13-LOG.md`, section read by me):
+  498 modules, 0 stale, local commit `b664036`; `BaseFamily`, its membership and `primePowBase` in `Joint`; 18
+  definitions (the design's 17 and `Many.Covered`) take the family as a parameter; 47 hypotheses read `b ∈ Φ`, 8
+  stay on `primePowBase` (the place-1 chain and `Core.band`); the prime-power targets print identically on the new
+  build and on the snapshot. **G1 is closed**: `PairedLayout.Scale.locate` compiled unchanged with an opaque
+  membership. **`AuditR3` and `AuditR3Cor` compile** against the port's sources (standard axioms), so the port's
+  staleness fault left no wrong output. 295 Lean runs in 7 driver calls, 1,771 s; two failures, both call sites,
+  fixed. Deviations: `finite_bounds_pp` and `A_pos_pp` keep their statements as instances of new general forms;
+  `eventual_bounds_pp` unchanged. Patch `fam-after-legA1.patch` (58 files, 1,853 lines) in the unsynced folder.
+  **Its slips:** the patch was first written to `~/research/` on eventeo, outside `nice1-fam/`, and moved in at
+  once (a breach of the directory rule, told to the user); the first commit failed for want of a git identity
+  (given per command, no configuration changed). Launched: **leg A2** (agent `abd8ee09983a9abb0`, model checked):
+  `Sites`, the two targets from `Sites Φ`, `primePow_sites`, the census check (stage R1 complete when it compiles).
+  At work: A2, B2s, BCs (three counted) and the referee of C4-AP.
+
+- **15:35 UTC (N13: side leg B3a is in; side legs B2s and BCs started).** B3a: `Fam.Tau` and `Fam.Active` compile
+  without `sorry` (five compiles, 26 s, two failed and fixed; axioms propext, Classical.choice, Quot.sound; files in
+  `Z12/n13/B3a/`, checked by me: 0 `sorry`, 0 `native_decide`). `comp_block_divisors`: τ(b^r) ≤ b^u for u ≥ 12,
+  r ≤ 192u from b ≥ 1 alone (each component covers its own factor: no bound on the number of prime factors is
+  needed), also in the `divisorsOf` shape of `pp_block_divisors`. `comp_active_count`: the count hypothesis of the
+  reading for composite b with any saving S ≤ q^⌊(e·k−1)/2⌋ at every whole component, every prime included;
+  `comp_active_count_large`, `comp_active_count_block` (S = b^⌊(16u−3)/20⌋ at k + 1 = 16u) and `comp_saving_rate`
+  ((T3) for that S when 2^s ≤ b, s ≥ 14,000: the reader's 11,548 rounded down in the exponent). Its slip: many single
+  lock attempts close together. Launched (models checked, both on the usual model): **side leg B2s**
+  (agent `af8057ef602a79707`: `Fam.Low`, the low start from one whole component, p ∉ {2, 3}) and **side leg BCs**
+  (agent `a2cdf9597d83bd2e2`: `Fam.Clear` = N12.1 and `Fam.NoSmall` = N12.4). Usage 4 % all-models, 2 % Fable at
+  15:34 UTC (pace line 0.7: above it, as expected in the first hours with a design leg and a long author leg; only
+  legs of lines in work start). At work: A1, B2s, BCs (three counted) and the referee of C4-AP.
+
+- **15:28 UTC (C4-AP: the author's report is in; its referee started).** `W3/C4-AP.md` (298 lines; head read by me,
+  the whole before any record), files `W3/c4ap/`. Verdict by the author: (K1) not met, (K2) not met, (K3) met pending
+  the repair round. Claimed in writing, NOT recorded before the referee: two-part separated families cannot carry
+  the construction (Lemma FZ: a high power of b in x forces a 0 into D(x); Lemma 2P); a three-part family TZ3
+  (b = P₁P₂Q) in which every suffix of one twin class inside the zero window has one E-list and the window 0^s, so
+  that (Q) and statement (b) reduce to (Y0) (one class mod P₁^s with 2s distinct nonzero labels; proved only for
+  P₁ ≥ 4s, which TZ3 excludes; computed true at every base tested) and (X) (a count of prefixes with D(x)
+  duplicate-free inside a prescribed set: open, and by the author's reading no method in the record reaches it: the
+  existence proof's exterior count stops at guard width 0.15L against L/2, at prime powers and at the progression);
+  separated families have smaller side below 2.9·B^(1/3); window-only arguments cannot go below B^(1/9); the
+  extremal columns of C4.13 are dead on valid lists. Model [J]: (Q) from b ≈ 7.5·10³, (b) from b ≈ 4.9·10⁹. Data:
+  single-mask all-pass rectangles at most 2 × 2 at b ≤ 30. The author's slips (machines): three runs that never ran
+  (a lost execute bit), a run stopped by its own PID at 4.2 GB, scripts changed during runs, one busy count in a
+  call that also copied files, six inline Python commands on ivory without the wrapper and one that hit the 20 s
+  cap, no output kept for the five largest (Y0) counts. Launched: **the referee** (`W3/BRIEF-C4AP-REF.md`; agent
+  `a531477df7ea798c6`, model checked; asked to break it with its own program; M4 only inside `~/claude/c4ap-ref/`).
+  At work: N13 legs A1 and B3a (counted), this referee (not counted).
+
+- **15:02 UTC (N13: the reading leg B0 is in; side leg B3a started).** `Z12/N13-B0-READING.md` (120 lines, read whole
+  by me): the design's claim holds, no use of "one prime" in the transfer chain without a replacement on paper. The
+  chain carries the total-variation argument in base-free form; the prime enters through the moduli, the active
+  count and the divisor bound only. One refinement: the package identifies the SIZE of the saving with the scale
+  X = b^u, so `mixCost`, `cost_square`, `rate_step` (and `exterior_bound`) join the restated set; the chain's size
+  hypothesis `8192 ≤ s` becomes the rate condition itself (with components above b^(1/10) it needs s ≥ 11,548 by
+  the reader's arithmetic, marked [J]). `pp_active_count` holds at every prime with constant 2, so the contributed
+  constant 7 is not needed and most of leg G2's transfer side falls away. Estimates: B3b 230 → about 290 lines, B4
+  270 → about 310. Not read by it: `AuxNice3` (a dyadic copy of the chain; whether the target path uses it is
+  unchecked: the compile of leg A1 shows it) and four helper bodies. Its slip: the analysis block of `LowFourier`
+  by statements and search, not line by line. Decisions 7 and 8 added to `Z12/BRIEF-N13-LEG.md` (the reading's
+  hypotheses are binding for B3b and B4; a side leg works in `~/research/nice1-fam/side/<leg>/` against the snapshot
+  and never touches the tree). Launched: **side leg B3a** (agent `a5927d569b0fb4f7f`, model checked:
+  `comp_block_divisors` and `comp_active_count`). At work: A1, B3a, the author of C4-AP (three counted).
+
+- **14:55 UTC (N13: the design is in; legs A1 and B0 started).** `Z12/N13-DESIGN.md` (250 lines, read whole by me):
+  none of the design's kill criteria holds. Central choice: the family is a parameter `BaseFamily`, the four places
+  are the fields of a structure `Sites`, the targets follow from `Sites Φ`, `primePow_sites` is the regression test.
+  Pilot on eventeo (place 3, the middle band): eight compiles, all exit 0 at the first attempt, 71 s; old statements
+  unchanged. Estimate: 16 proving legs and one reading leg, 3,780 lines, 12,030 s of clean compile, about 11.5 hours
+  (R1 two legs, R2 nine and a reading, R3 two, R4 three). Working tree `~/research/nice1-fam/` (snapshot `base/`,
+  `tree/` with a local repository, driver `fam.sh`); patch `fam-pilot.patch` in the unsynced folder. **Found by the
+  design leg:** the port's staleness script misses imports behind a head comment of several lines, so in the port's
+  working tree `AuditR3` and `AuditR3Cor` (leaves) were never recompiled against the port's `Joined` and
+  `Corollaries`; no theorem of Z12.7 or Z12.8 depends on them and both audits rebuilt from empty; leg A1 recompiles
+  them. **My decisions on its §6** (in `Z12/BRIEF-N13-LEG.md`): the weaker `bridge` field for b = 2ℓ is a leg of its
+  own (A3) after E1; place 4 goes through the contributed retention rule already in R2; `band_separate` is wired in
+  leg C2 at once (N12.5 is not formalised, leg D1 falls away); the transfer's rate becomes a parameter from B4 on.
+  The design's largest risk: whether the prime enters the transfer chain only through moduli, the active count and
+  a divisor bound: the reading leg B0 reports before B3b. Its slips: the report was a stub until the end; it did
+  not read the contributed NOTES, the CHECK-B reports and the N12 referee reports. Launched (models checked):
+  **leg A1** (agent `aedae13c2339b6a9c`: the family as a parameter through 46 modules, 292 modules recompiled) and
+  **leg B0** (agent `abe5cb61e678c8275`: reading only, on the snapshot). With the author of C4-AP three counted
+  agents are at work. Usage 1 % all-models, 2 % Fable (pace line 0.4: the start of the week runs above it; only legs
+  of lines in work start). Next: A2 after A1; then B1, B2, B3a and C1 in import order.
+
+- **14:13 UTC (lines 1 and 2 started).** `PUBLIC/OPEN.md` 1(e) names both lines as in work (published `d534b63e`;
+  checks: one file, dirty 0, unpushed 0, README 12/12, package 1,810, 0 briefs, lint 0); the program directory
+  synced (`a44750b3`). Routine amendment of 2026-12-27 written; the calibration note updated (values unchanged).
+  Model test before the wave: `opus` resolves to `claude-opus-5-5`. Launched: **the design leg of N13**
+  (`Z12/BRIEF-N13.md`; agent `a5493c1f13afdee50`; on Fable, as Lean design work, the Fable estimate being 0 %; it
+  wakes eventeo with the hold file `keep-up.n13`, pilot of at most eight compiles in `~/research/nice1-fam/`) and
+  **the author of C4-AP** (`W3/BRIEF-C4AP.md`; agent `ac2a59a3d9a07f96e`; data runs on the M4 inside `~/claude/c4ap/`
+  only). Two counted agents at work. Next: one short turn per hand-back; a referee for C4-AP when its report is in;
+  the first legs of N13 by the design's table unless its kill criterion holds.
+
+- **14:07 UTC (the reset).** Usage after the reset: 0 % on both meters (the tool, 14:03 UTC). Queue: no open pull
+  request, no open issue; the contributor's last activity 11:04:27 UTC (3.0 hours). `WEEKS/2026-12-21.md` written.
+  Nothing is running; eventeo is off. Next: the open list's "In work here" for lines 1 and 2, then the design leg of
+  N13 and the author of C4-AP.

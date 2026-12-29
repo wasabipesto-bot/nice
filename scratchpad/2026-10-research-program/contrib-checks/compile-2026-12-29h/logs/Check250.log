@@ -1,0 +1,268 @@
+start 2026-12-29T17:53:13Z module Check250 (warningAsError)
+free: total 15 avail 14
+c719e5785be9a848beed62af993ed0f092057e2d05196fb0cf5f0f398a8b2c78  mine/Check250.lean
+def Lumen.Tuple.av : {p R r m : ℕ} →
+  [NeZero p] →
+    [NeZero R] → Lumen.Law.Lower p R r → Lumen.Energy.Words p R m → ℕ → ℕ → (Lumen.Energy.Words p R m → ℝ) → ℝ :=
+fun {p R r m} [NeZero p] [NeZero R] x w k n f => (Lumen.Continue.run x (fun v => ↑(f v)) (n + 1) k w).re
+def Lumen.Tuple.live : {p R : ℕ} → (z : Lumen.Family.Test p R) → ℕ → Finset (Fin z.arity) :=
+fun {p R} z i => {q | i < z.due q}
+def Lumen.Tuple.allDigits : {p R : ℕ} → (z : Lumen.Family.Test p R) → Fin z.atoms → Finset ℕ :=
+fun {p R} z a => Finset.image (fun q => ↑(z.digits a q)) Finset.univ
+def Lumen.Tuple.touched : {p R : ℕ} →
+  [NeZero p] →
+    [NeZero R] → (z : Lumen.Family.Test p R) → Fin z.atoms → Fin z.arity → ℕ → Bool → Lumen.Law.Path p R → ℝ :=
+fun {p R} [NeZero p] [NeZero R] z a q i second d =>
+  if Lumen.Moving.alive z i d a ∧ (if second = true then d (2 * i + 1) else d (2 * i)) = z.digits a q then 1 else 0
+def Lumen.Tuple.firstLoss : {p R : ℕ} →
+  [NeZero p] → [NeZero R] → (z : Lumen.Family.Test p R) → Fin z.atoms → ℕ → Lumen.Law.Path p R → ℝ :=
+fun {p R} [NeZero p] [NeZero R] z a i d => if Lumen.Moving.alive z i d a ∧ Lumen.Moving.hit z i d a then 1 else 0
+def Lumen.Tuple.slot : {p R : ℕ} →
+  [NeZero p] → [NeZero R] → (z : Lumen.Family.Test p R) → Fin z.atoms → ℕ → Lumen.Law.Path p R → Bool → ℝ :=
+fun {p R} [NeZero p] [NeZero R] z a i d second => ∑ q ∈ Lumen.Tuple.live z i, Lumen.Tuple.touched z a q i second d
+def Lumen.Tuple.two : {p R : ℕ} →
+  [NeZero p] → [NeZero R] → (z : Lumen.Family.Test p R) → Fin z.atoms → ℕ → Lumen.Law.Path p R → ℝ :=
+fun {p R} [NeZero p] [NeZero R] z a i d => Lumen.Tuple.slot z a i d false + Lumen.Tuple.slot z a i d true
+def Lumen.Tuple.pair : {p R : ℕ} →
+  (z : Lumen.Family.Test p R) → Fin z.atoms → ℕ → Lumen.Law.Path p R → Fin z.arity → Fin z.arity → ℝ :=
+fun {p R} z a i d q q' => if d (2 * i) = z.digits a q ∧ d (2 * i + 1) = z.digits a q' then 1 else 0
+def Lumen.Tuple.overlap : {p R : ℕ} → (z : Lumen.Family.Test p R) → Fin z.atoms → ℕ → Lumen.Law.Path p R → ℝ :=
+fun {p R} z a i d => ∑ q ∈ Lumen.Tuple.live z i, ∑ q' ∈ Lumen.Tuple.live z i, Lumen.Tuple.pair z a i d q q'
+def Lumen.Tuple.meets : {p R : ℕ} → (z : Lumen.Family.Test p R) → Fin z.atoms → ℕ → Lumen.Law.Letter p R → Prop :=
+fun {p R} z a i y => ∃ q ∈ Lumen.Tuple.live z i, y = z.digits a q
+def Lumen.Tuple.singleErr : ℕ → ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun p R n u D => Lumen.Avoid.constant n * (D + 1 / ↑p) / (↑p * ↑R * u)
+def Lumen.Tuple.pairErr : ℕ → ℕ → ℕ → ℝ :=
+fun p R n => 3 ^ (2 * (n + 1)) * (2 / ↑(p * R) * (2 / ↑(p * R)))
+def Lumen.Tuple.leading : ℕ → ℕ → ℕ → ℝ → ℝ :=
+fun p R A u => 2 * ↑A / (↑p * ↑R * u)
+def Lumen.Tuple.tolerance : ℕ → ℕ → ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun p R n A u D => 2 * ↑A * Lumen.Tuple.singleErr p R n u D + ↑A ^ 2 * Lumen.Tuple.pairErr p R n
+def Lumen.Tuple.distinct : {p R : ℕ} → Lumen.Family.Test p R → Prop :=
+fun {p R} z => ∀ (a : Fin z.atoms), 0 < z.w a → Function.Injective (z.digits a)
+def Lumen.Tuple.aligned : {p R : ℕ} → Lumen.Family.Test p R → ℕ → Prop :=
+fun {p R} z i => z.weightedCenter = false → ∀ (q : Fin z.arity), i < z.due q
+def Lumen.Tuple.rateK : ℕ → ℝ :=
+fun n => 3 * ↑n * (Lumen.Avoid.constant n + 1) + 4 * ↑n ^ 2 * (3 ^ (2 * (n + 1)) + (↑n + 1))
+Lumen.Tuple.expand {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k + (n + 1) ≤ m) (f : Lumen.Energy.Words p R m → ℝ) :
+  Lumen.Tuple.av x w k n f =
+    Finset.univ.expect fun a =>
+      Finset.univ.expect fun b =>
+        have v := Lumen.Law.turn w k ↑a ↑b;
+        Lumen.Hits.likelihood (Lumen.Law.path x v) (2 * r + 2 * k) (2 * (n + 1)) * f v
+'Lumen.Tuple.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.mono {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k + (n + 1) ≤ m) {f g : Lumen.Energy.Words p R m → ℝ}
+  (h :
+    ∀ (v : Lumen.Energy.Words p R m),
+      Lumen.Adjacent.agree (Lumen.Law.path x v) (Lumen.Law.path x w) (2 * (r + k)) → f v ≤ g v) :
+  Lumen.Tuple.av x w k n f ≤ Lumen.Tuple.av x w k n g
+'Lumen.Tuple.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.add {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k + (n + 1) ≤ m) (f g : Lumen.Energy.Words p R m → ℝ) :
+  (Lumen.Tuple.av x w k n fun v => f v + g v) = Lumen.Tuple.av x w k n f + Lumen.Tuple.av x w k n g
+'Lumen.Tuple.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.sub {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k + (n + 1) ≤ m) (f g : Lumen.Energy.Words p R m → ℝ) :
+  (Lumen.Tuple.av x w k n fun v => f v - g v) = Lumen.Tuple.av x w k n f - Lumen.Tuple.av x w k n g
+'Lumen.Tuple.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.scale {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k + (n + 1) ≤ m) (c : ℝ) (f : Lumen.Energy.Words p R m → ℝ) :
+  (Lumen.Tuple.av x w k n fun v => c * f v) = c * Lumen.Tuple.av x w k n f
+'Lumen.Tuple.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.sum_av {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k + (n + 1) ≤ m) {α : Type} (s : Finset α) (f : α → Lumen.Energy.Words p R m → ℝ) :
+  (Lumen.Tuple.av x w k n fun v => ∑ a ∈ s, f a v) = ∑ a ∈ s, Lumen.Tuple.av x w k n (f a)
+'Lumen.Tuple.sum_av' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.const_av {p R r m k n : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hc : p.Coprime R)
+  (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D) (c : ℝ) :
+  (Lumen.Tuple.av x w k n fun x => c) = c
+'Lumen.Tuple.const_av' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.live_iff {p R i : ℕ} (z : Lumen.Family.Test p R) (q : Fin z.arity) : q ∈ Lumen.Tuple.live z i ↔ i < z.due q
+'Lumen.Tuple.live_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.size_all {p R : ℕ} (z : Lumen.Family.Test p R) (a : Fin z.atoms) :
+  (Lumen.Tuple.allDigits z a).card ≤ z.arity
+'Lumen.Tuple.size_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.size_live {p R : ℕ} (z : Lumen.Family.Test p R) (i : ℕ) : (Lumen.Tuple.live z i).card ≤ z.arity
+'Lumen.Tuple.size_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.earlier {p R j i : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (d : Lumen.Law.Path p R)
+  (a : Fin z.atoms) (hj : j ≤ i) (h : Lumen.Moving.alive z i d a) : Lumen.Moving.alive z j d a
+'Lumen.Tuple.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.fresh_live {p R j i : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (d : Lumen.Law.Path p R)
+  (a : Fin z.atoms) (h : Lumen.Moving.alive z j d a) (q : Fin z.arity) (hq : q ∈ Lumen.Tuple.live z i) (hj : j ≤ i) :
+  Lumen.Law.fresh d (2 * j) (z.digits a q)
+'Lumen.Tuple.fresh_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.frozen {p R j : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (a : Fin z.atoms)
+  {d e : Lumen.Law.Path p R} (h : Lumen.Adjacent.agree d e (2 * j)) :
+  Lumen.Moving.alive z j d a ↔ Lumen.Moving.alive z j e a
+'Lumen.Tuple.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.survives {p R r m k n : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (a : Fin z.atoms)
+  (x : Lumen.Law.Lower p R r) (v : Lumen.Energy.Words p R m) (h : Lumen.Moving.alive z (r + k) (Lumen.Law.path x v) a)
+  (ha :
+    ∀ i < n,
+      ↑(Lumen.Law.digit v.1 (k + i)) ∉ Lumen.Tuple.allDigits z a ∧
+        ↑(Lumen.Law.digit v.2 (k + i)) ∉ Lumen.Tuple.allDigits z a) :
+  Lumen.Moving.alive z (r + k + n) (Lumen.Law.path x v) a
+'Lumen.Tuple.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.one_letter {p R r m k n : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (a : Fin z.atoms)
+  (x : Lumen.Law.Lower p R r) (v : Lumen.Energy.Words p R m) (q : Fin z.arity)
+  (h : Lumen.Moving.alive z (r + k + n) (Lumen.Law.path x v) a) (hq : q ∈ Lumen.Tuple.live z (r + k + n)) (i : ℕ) :
+  i < n → ↑(Lumen.Law.digit v.1 (k + i)) ∉ {↑(z.digits a q)} ∧ ↑(Lumen.Law.digit v.2 (k + i)) ∉ {↑(z.digits a q)}
+'Lumen.Tuple.one_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.bounds {p R r m k n : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (a : Fin z.atoms)
+  (x : Lumen.Law.Lower p R r) (v : Lumen.Energy.Words p R m) (q : Fin z.arity) (second : Bool)
+  (h : Lumen.Moving.alive z (r + k) (Lumen.Law.path x v) a) (hq : q ∈ Lumen.Tuple.live z (r + k + n)) :
+  Lumen.Avoid.payoff second k n (z.digits a q) (Lumen.Tuple.allDigits z a) v ≤
+      Lumen.Tuple.touched z a q (r + k + n) second (Lumen.Law.path x v) ∧
+    Lumen.Tuple.touched z a q (r + k + n) second (Lumen.Law.path x v) ≤
+      Lumen.Avoid.payoff second k n (z.digits a q) {↑(z.digits a q)} v
+'Lumen.Tuple.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.slot_eq {p R : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (a : Fin z.atoms) (i : ℕ)
+  (d : Lumen.Law.Path p R) (hin : Function.Injective (z.digits a)) (second : Bool) :
+  Lumen.Tuple.slot z a i d second =
+    if Lumen.Moving.alive z i d a ∧ Lumen.Tuple.meets z a i (if second = true then d (2 * i + 1) else d (2 * i)) then 1
+    else 0
+'Lumen.Tuple.slot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.pair_pos {p R : ℕ} (z : Lumen.Family.Test p R) (a : Fin z.atoms) (i : ℕ) (d : Lumen.Law.Path p R)
+  (q q' : Fin z.arity) : 0 ≤ Lumen.Tuple.pair z a i d q q'
+'Lumen.Tuple.pair_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.caught {p R : ℕ} (z : Lumen.Family.Test p R) (a : Fin z.atoms) (i : ℕ) (d : Lumen.Law.Path p R)
+  (hs : Lumen.Tuple.meets z a i (d (2 * i))) (hc : Lumen.Tuple.meets z a i (d (2 * i + 1))) :
+  1 ≤ Lumen.Tuple.overlap z a i d
+'Lumen.Tuple.caught' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.once {p R : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (a : Fin z.atoms) (i : ℕ)
+  (d : Lumen.Law.Path p R) (hin : Function.Injective (z.digits a)) :
+  Lumen.Tuple.firstLoss z a i d ≤ Lumen.Tuple.two z a i d ∧
+    Lumen.Tuple.two z a i d ≤ Lumen.Tuple.firstLoss z a i d + Lumen.Tuple.overlap z a i d
+'Lumen.Tuple.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.positive {p R : ℕ} {u D : ℝ} (n : ℕ) (hd : 0 ≤ D) (hu : 0 < u) : 0 ≤ Lumen.Tuple.singleErr p R n u D
+'Lumen.Tuple.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.pair_nonneg (p R n : ℕ) : 0 ≤ Lumen.Tuple.pairErr p R n
+'Lumen.Tuple.pair_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.squeeze {b L y H E : ℝ} (hb : 0 < b) (hl : |b * L - 1| ≤ E) (hh : |b * H - 1| ≤ E) (hy : L ≤ y)
+  (hz : y ≤ H) : |y - 1 / b| ≤ E / b
+'Lumen.Tuple.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.single_hit {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R)
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m)
+  (hw : Lumen.Narrow.Windows p R n l t) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D)
+  (z : Lumen.Family.Test p R) (hz : z.arity ≤ n) (a : Fin z.atoms)
+  (ha : Lumen.Moving.alive z (r + k) (Lumen.Law.path x w) a) (q : Fin z.arity) (hq : q ∈ Lumen.Tuple.live z (r + k + n))
+  (second : Bool) :
+  |(Lumen.Tuple.av x w k n fun v => Lumen.Tuple.touched z a q (r + k + n) second (Lumen.Law.path x v)) -
+        1 / (↑p * ↑R * u)| ≤
+    Lumen.Tuple.singleErr p R n u D
+'Lumen.Tuple.single_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.slot_hit {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R)
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m)
+  (hw : Lumen.Narrow.Windows p R n l t) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D)
+  (z : Lumen.Family.Test p R) (hz : z.arity ≤ n) (a : Fin z.atoms)
+  (ha : Lumen.Moving.alive z (r + k) (Lumen.Law.path x w) a) (second : Bool) :
+  |(Lumen.Tuple.av x w k n fun v => Lumen.Tuple.slot z a (r + k + n) (Lumen.Law.path x v) second) -
+        ↑(Lumen.Tuple.live z (r + k + n)).card * (1 / (↑p * ↑R * u))| ≤
+    ↑(Lumen.Tuple.live z (r + k + n)).card * Lumen.Tuple.singleErr p R n u D
+'Lumen.Tuple.slot_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.double_hit {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R)
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m)
+  (hw : Lumen.Narrow.Windows p R n l t) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (z : Lumen.Family.Test p R) (a : Fin z.atoms) (q q' : Fin z.arity) :
+  (Lumen.Tuple.av x w k n fun v => Lumen.Tuple.pair z a (r + k + n) (Lumen.Law.path x v) q q') ≤
+    Lumen.Tuple.pairErr p R n
+'Lumen.Tuple.double_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.double_sum {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R)
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m)
+  (hw : Lumen.Narrow.Windows p R n l t) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (z : Lumen.Family.Test p R) (a : Fin z.atoms) :
+  (Lumen.Tuple.av x w k n fun v => Lumen.Tuple.overlap z a (r + k + n) (Lumen.Law.path x v)) ≤
+    ↑(Lumen.Tuple.live z (r + k + n)).card ^ 2 * Lumen.Tuple.pairErr p R n
+'Lumen.Tuple.double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.tol_pos {p R : ℕ} {u D : ℝ} (n A : ℕ) (hd : 0 ≤ D) (hu : 0 < u) : 0 ≤ Lumen.Tuple.tolerance p R n A u D
+'Lumen.Tuple.tol_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.living {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hw : Lumen.Narrow.Windows p R n l t)
+  (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D)
+  (z : Lumen.Family.Test p R) (hz : z.arity ≤ n) (a : Fin z.atoms) (hin : Function.Injective (z.digits a))
+  (ha : Lumen.Moving.alive z (r + k) (Lumen.Law.path x w) a) :
+  |(Lumen.Tuple.av x w k n fun v => Lumen.Tuple.firstLoss z a (r + k + n) (Lumen.Law.path x v)) -
+        Lumen.Tuple.leading p R (Lumen.Tuple.live z (r + k + n)).card u| ≤
+    Lumen.Tuple.tolerance p R n (Lumen.Tuple.live z (r + k + n)).card u D
+'Lumen.Tuple.living' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.atom {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hw : Lumen.Narrow.Windows p R n l t)
+  (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D)
+  (z : Lumen.Family.Test p R) (hz : z.arity ≤ n) (a : Fin z.atoms) (hin : Function.Injective (z.digits a)) :
+  |(Lumen.Tuple.av x w k n fun v => Lumen.Tuple.firstLoss z a (r + k + n) (Lumen.Law.path x v)) -
+        Lumen.Tuple.leading p R (Lumen.Tuple.live z (r + k + n)).card u *
+          if Lumen.Moving.alive z (r + k) (Lumen.Law.path x w) a then 1 else 0| ≤
+    Lumen.Tuple.tolerance p R n (Lumen.Tuple.live z (r + k + n)).card u D
+'Lumen.Tuple.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.expected_loss {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R)
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m)
+  (hw : Lumen.Narrow.Windows p R n l t) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D)
+  (z : Lumen.Family.Test p R) (hz : z.arity ≤ n) (hin : Lumen.Tuple.distinct z) :
+  |(Lumen.Tuple.av x w k n fun v => Lumen.Moving.lost z (r + k + n) (Lumen.Law.path x v)) -
+        Lumen.Tuple.leading p R (Lumen.Tuple.live z (r + k + n)).card u *
+          Lumen.Moving.value z (r + k) (Lumen.Law.path x w)| ≤
+    Lumen.Tuple.tolerance p R n (Lumen.Tuple.live z (r + k + n)).card u D
+'Lumen.Tuple.expected_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.active_eq {p R i : ℕ} (z : Lumen.Family.Test p R) (ha : Lumen.Tuple.aligned z i) :
+  Lumen.Moving.active z i = Lumen.Tuple.live z i
+'Lumen.Tuple.active_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.linear_eq {p R j i : ℕ} {u : ℝ} (z : Lumen.Family.Test p R) (ha : Lumen.Tuple.aligned z i)
+  (hu : u = Lumen.Family.density (p * R) j) :
+  Lumen.Moving.linear z j i = Lumen.Tuple.leading p R (Lumen.Tuple.live z i).card u * Lumen.Family.center j z
+'Lumen.Tuple.linear_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.restore {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hw : Lumen.Narrow.Windows p R n l t)
+  (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D)
+  (z : Lumen.Family.Test p R) (hz : z.arity ≤ n) (hin : Lumen.Tuple.distinct z) (ha : Lumen.Tuple.aligned z (r + k + n))
+  (hu : u = Lumen.Family.density (p * R) (r + k)) (hi : 2 * (r + k + n + 1) ≤ p * R) :
+  have i := r + k + n;
+  have A := (Lumen.Tuple.live z i).card;
+  have E := Lumen.Tuple.tolerance p R n A u D;
+  (Lumen.Tuple.av x w k n fun v => Lumen.Moving.change z i (Lumen.Law.path x v)) +
+      Lumen.Tuple.leading p R A u * Lumen.Moving.dev z (r + k) (Lumen.Law.path x w) ∈
+    Set.Icc (-E - Lumen.Moving.budget z (r + k) i) E
+'Lumen.Tuple.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.drift {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hw : Lumen.Narrow.Windows p R n l t)
+  (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D)
+  (z : Lumen.Family.Test p R) (hz : z.arity ≤ n) (hin : Lumen.Tuple.distinct z) (ha : Lumen.Tuple.aligned z (r + k + n))
+  (hu : u = Lumen.Family.density (p * R) (r + k)) (hi : 2 * (r + k + n + 1) ≤ p * R)
+  (hd : |Lumen.Moving.dev z (r + k) (Lumen.Law.path x w)| ≤ D) :
+  have i := r + k + n;
+  have A := (Lumen.Tuple.live z i).card;
+  |(Lumen.Continue.run x (Lumen.Continue.mask x (k + n) fun v => ↑(Lumen.Moving.change z i (Lumen.Law.path x v)))
+          (n + 1) k w).re| ≤
+    Lumen.Tuple.tolerance p R n A u D + Lumen.Moving.budget z (r + k) i + Lumen.Tuple.leading p R A u * D
+'Lumen.Tuple.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.coefficient (n : ℕ) : 0 ≤ Lumen.Avoid.constant n
+'Lumen.Tuple.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.rate_bound {p R n j : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (z : Lumen.Family.Test p R) (hz : z.arity ≤ n)
+  (ha : Lumen.Tuple.aligned z (j + n)) (hu : 3 / 4 ≤ u) (hd : 0 ≤ D) :
+  have A := (Lumen.Tuple.live z (j + n)).card;
+  Lumen.Tuple.tolerance p R n A u D + Lumen.Moving.budget z j (j + n) + Lumen.Tuple.leading p R A u * D ≤
+    Lumen.Tuple.rateK n * (D + 1 / ↑p) / (↑p * ↑R)
+'Lumen.Tuple.rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Tuple.uniform_drift {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R)
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m)
+  (hw : Lumen.Narrow.Windows p R n l t) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D)
+  (z : Lumen.Family.Test p R) (hz : z.arity ≤ n) (hin : Lumen.Tuple.distinct z) (ha : Lumen.Tuple.aligned z (r + k + n))
+  (hu : u = Lumen.Family.density (p * R) (r + k)) (hi : 2 * (r + k + n + 1) ≤ p * R)
+  (hd : |Lumen.Moving.dev z (r + k) (Lumen.Law.path x w)| ≤ D) :
+  |(Lumen.Continue.run x
+          (Lumen.Continue.mask x (k + n) fun v => ↑(Lumen.Moving.change z (r + k + n) (Lumen.Law.path x v))) (n + 1) k
+          w).re| ≤
+    Lumen.Tuple.rateK n * (D + 1 / ↑p) / (↑p * ↑R)
+'Lumen.Tuple.uniform_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.37 GiB (2488188 KiB), exit 0
+rc 0 end 2026-12-29T17:53:15Z

@@ -1,0 +1,46 @@
+start 2026-12-29T17:53:28Z module Check252 (warningAsError)
+free: total 15 avail 14
+d84fa226c41fa8103e338546bae26031885ab9c5377a332daf3c3dd1c6198463  mine/Check252.lean
+def Lumen.Every.lowerOK : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Prop :=
+fun p Q s δ h₀ e A => ∀ i < s - 3 * δ, Niceness.dig (p * Q) (Lumen.Deep.W p Q s δ e h₀) i ∈ A
+def Lumen.Every.works : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Prop :=
+fun p Q s δ y r L h₀ e u A =>
+  u < p * Q - 1 ∧
+    ∀ h < p ^ (2 * s) * Q ^ (2 * δ),
+      h ≡ h₀ [MOD p ^ (s + (s - 3 * δ))] → Lumen.Deep.passes p Q s δ y r h (e + p ^ (3 * s - 3 * δ) * u) L A
+def Lumen.Every.choices : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ :=
+fun p Q s δ h₀ a A =>
+  {e ∈ Finset.range (p ^ (3 * s - 3 * δ)) | e ≡ a [MOD p ^ (2 * s)] ∧ Lumen.Every.lowerOK p Q s δ h₀ e A}
+Lumen.Every.representative {p Q : ℕ} (hp : 0 < p) (hq : 0 < Q) (s δ h₀ : ℕ) :
+  ∃ h < p ^ (2 * s) * Q ^ (2 * δ), h ≡ h₀ [MOD p ^ (s + (s - 3 * δ))]
+'Lumen.Every.representative' depends on axioms: [propext, Quot.sound]
+Lumen.Every.unique {p Q s δ L y e h₀ r u : ℕ} {A : Finset ℕ} (hp : 0 < p) (hq : 0 < Q) (hb : 1 < p * Q) {v : ℕ}
+  (hu : Lumen.Every.works p Q s δ y r L h₀ e u A) (hv : Lumen.Every.works p Q s δ y r L h₀ e v A) : u = v
+'Lumen.Every.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Every.per_value {p Q s δ L a y e h₀ : ℕ} {A : Finset ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q)
+  (h3 : p.Coprime 3) (hs : 0 < s) (hb : p * Q = 10 * s) (hd : 3 * δ ≤ s)
+  (hfit : p * Q * p ^ (2 * s) ≤ Q ^ δ * p ^ (3 * δ)) (hy : p.Coprime y) (ha : a ≡ Q ^ δ * y [MOD p ^ s])
+  (bins : Lumen.Deep.Bins p Q L A) (r : ℕ) (hlt : e < p ^ (3 * s - 3 * δ)) (he : e ≡ a [MOD p ^ (2 * s)])
+  (hl : Lumen.Every.lowerOK p Q s δ h₀ e A) : ∃! u, Lumen.Every.works p Q s δ y r L h₀ e u A
+'Lumen.Every.per_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Every.necessary {p Q s δ L y e h₀ r u : ℕ} {A : Finset ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q)
+  (hb : p * Q = 10 * s) (hd : 3 * δ ≤ s) (hL : 0 < L) (hw : Lumen.Every.works p Q s δ y r L h₀ e u A) :
+  Lumen.Every.lowerOK p Q s δ h₀ e A
+'Lumen.Every.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Every.mem_choices {p Q s δ a e h₀ : ℕ} {A : Finset ℕ} :
+  e ∈ Lumen.Every.choices p Q s δ h₀ a A ↔
+    e < p ^ (3 * s - 3 * δ) ∧ e ≡ a [MOD p ^ (2 * s)] ∧ Lumen.Every.lowerOK p Q s δ h₀ e A
+'Lumen.Every.mem_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Every.count {p Q s δ L a : ℕ} {A : Finset ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q) (h3 : p.Coprime 3)
+  (hs : 0 < s) (hd : 3 * δ ≤ s) (ha : p.Coprime a) (hlt : a < p ^ (2 * s)) (bins : Lumen.Deep.Bins p Q L A) (h₀ : ℕ) :
+  L ^ (s - 3 * δ) ≤ (Lumen.Every.choices p Q s δ h₀ a A).card
+'Lumen.Every.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Every.exact_choices {p Q s δ L a y e h₀ : ℕ} {A : Finset ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q)
+  (h3 : p.Coprime 3) (hs : 0 < s) (hb : p * Q = 10 * s) (hd : 3 * δ ≤ s)
+  (hfit : p * Q * p ^ (2 * s) ≤ Q ^ δ * p ^ (3 * δ)) (hy : p.Coprime y) (ha : a ≡ Q ^ δ * y [MOD p ^ s])
+  (bins : Lumen.Deep.Bins p Q L A) (hL : 0 < L) (r : ℕ) :
+  e ∈ Lumen.Every.choices p Q s δ h₀ a A ↔
+    e < p ^ (3 * s - 3 * δ) ∧ e ≡ a [MOD p ^ (2 * s)] ∧ ∃! u, Lumen.Every.works p Q s δ y r L h₀ e u A
+'Lumen.Every.exact_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.5 s, peak RSS 1.75 GiB (1830740 KiB), exit 0
+rc 0 end 2026-12-29T17:53:30Z

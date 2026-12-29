@@ -1,0 +1,122 @@
+CASE p=1 Q=40 s=4 delta=1 (least 1) m=1 fibre=1 R=1600
+ seed 0: y=909169 a<P:True r=105 h0>=M:True fibres=1600 #choices={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 1, 'HALF': 0} L={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0}
+  e=0 lok[ALL,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[UNEQ,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=0 lok[HOLED,L=0]=1 works=1 cnt min/max=0/1
+  e=0 lok[HALF,L=0]=0 works=1 cnt min/max=0/0
+ MUT two-u: u=27, u+(b-1)=66: Y<B for second? False  (residue holds for both)
+ MUT range: e' = e + C(b-1)j (outside e < p^(3s-3δ)), first j with Y >= B: 1; slack Q^δp^(3δ)/(b p^(2s)) = 1.000
+ MUT class mod p^(2s-1): 0 extra candidates; ALL: lowerOK 0, works-fail 0; ONE: lowerOK 0, works-fail 0; UNEQ: lowerOK 0, works-fail 0 (expected: survives)
+ seed 1: y=147466 a<P:False r=56 h0>=M:True fibres=1600 #choices={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 1, 'HALF': 1} L={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0}
+  e=0 lok[ALL,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[UNEQ,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=0 lok[HOLED,L=0]=1 works=1 cnt min/max=0/1
+  e=0 lok[HALF,L=0]=1 works=1 cnt min/max=0/0
+ seed 2: y=606371 a<P:True r=22 h0>=M:False fibres=1600 #choices={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 1, 'HALF': 1} L={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0}
+  e=0 lok[ALL,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[UNEQ,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=0 lok[HOLED,L=0]=1 works=1 cnt min/max=0/1
+  e=0 lok[HALF,L=0]=1 works=1 cnt min/max=0/1
+ TOTAL {'cand': 3, 'lower_ok': 14, 'perval_fail': 0, 'nec_fail': 0, 'cnt_fail': 0, 'Lplus_survive': 0, 'zoneL_mismatch': 0, 'uniq_fail': 0, 'low_fail': 0, 'fast_mismatch': 0, 'evals': 9600}
+ elapsed 0 s
+CASE p=1 Q=50 s=5 delta=1 (least 1) m=2 fibre=1 R=2500
+ seed 0: y=988716 a<P:True r=50 h0>=M:True fibres=2500 #choices={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 1, 'HALF': 0} L={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0}
+  e=0 lok[ALL,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[UNEQ,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=0 lok[HOLED,L=0]=1 works=1 cnt min/max=0/1
+  e=0 lok[HALF,L=0]=0 works=1 cnt min/max=0/0
+ MUT two-u: u=1, u+(b-1)=50: Y<B for second? False  (residue holds for both)
+ MUT range: e' = e + C(b-1)j (outside e < p^(3s-3δ)), first j with Y >= B: 1; slack Q^δp^(3δ)/(b p^(2s)) = 1.000
+ MUT class mod p^(2s-1): 0 extra candidates; ALL: lowerOK 0, works-fail 0; ONE: lowerOK 0, works-fail 0; UNEQ: lowerOK 0, works-fail 0 (expected: survives)
+ seed 1: y=352230 a<P:False r=44 h0>=M:True fibres=2500 #choices={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 1, 'HALF': 1} L={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0}
+  e=0 lok[ALL,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[UNEQ,L=1]=1 works=1 cnt min/max=1/1
+  e=0 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=0 lok[HOLED,L=0]=1 works=1 cnt min/max=0/1
+  e=0 lok[HALF,L=0]=1 works=1 cnt min/max=0/0
+ TOTAL {'cand': 2, 'lower_ok': 9, 'perval_fail': 0, 'nec_fail': 0, 'cnt_fail': 0, 'Lplus_survive': 0, 'zoneL_mismatch': 0, 'uniq_fail': 0, 'low_fail': 0, 'fast_mismatch': 0, 'evals': 10000}
+ elapsed 0 s
+CASE p=2 Q=45 s=9 delta=3 (least 3) m=0 fibre=512 R=8303765625
+ seed 0: y=168197 a<P:True r=197 h0>=M:True fibres=6 #choices={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 1, 'HOLED': 1, 'HALF': 1} L={'ALL': 2, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 1, 'HOLED': 1, 'HALF': 1}
+  e=218313 lok[ALL,L=2]=1 works=1 cnt min/max=512/512
+  e=218313 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=218313 lok[UNEQ,L=1]=1 works=1 cnt min/max=15/30
+  e=218313 lok[EMPTY,L=0]=1 works=1 cnt min/max=0/0
+  e=218313 lok[HOLED,L=0]=1 works=1 cnt min/max=380/466
+  e=218313 lok[HALF,L=0]=1 works=1 cnt min/max=0/0
+ MUT two-u: u=29, u+(b-1)=118: Y<B for second? True  (residue holds for both); ALL L=2: second u fibre counts [512, 512] vs L^(3δ)=512, p∤η2 True; ONE L=1: second u fibre counts [1, 1] vs L^(3δ)=1, p∤η2 True; UNEQ L=1: second u fibre counts [27, 7] vs L^(3δ)=1, p∤η2 True
+ MUT range: e' = e + C(b-1)j (outside e < p^(3s-3δ)), first j with Y >= B: 2; slack Q^δp^(3δ)/(b p^(2s)) = 1.978
+ MUT class mod p^(2s-1): 1 extra candidates; ALL: lowerOK 1, works-fail 0; ONE: lowerOK 1, works-fail 0; UNEQ: lowerOK 1, works-fail 0 (expected: survives)
+ MUT e not ≡ Q^δ y mod p^s: low words equal? sq False, cube False (expected False)
+ seed 1: y=426191 a<P:False r=155 h0>=M:True fibres=6 #choices={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 1, 'HOLED': 1, 'HALF': 1} L={'ALL': 2, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 1, 'HOLED': 1, 'HALF': 1}
+  e=82203 lok[ALL,L=2]=1 works=1 cnt min/max=512/512
+  e=82203 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=82203 lok[UNEQ,L=1]=1 works=1 cnt min/max=17/26
+  e=82203 lok[EMPTY,L=0]=1 works=1 cnt min/max=0/0
+  e=82203 lok[HOLED,L=0]=1 works=1 cnt min/max=456/478
+  e=82203 lok[HALF,L=0]=1 works=1 cnt min/max=0/1
+ seed 2: y=923865 a<P:True r=85 h0>=M:True fibres=6 #choices={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 1, 'HOLED': 1, 'HALF': 1} L={'ALL': 2, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 1, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 1, 'HOLED': 1, 'HALF': 1}
+  e=147629 lok[ALL,L=2]=1 works=1 cnt min/max=512/512
+  e=147629 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=147629 lok[UNEQ,L=1]=1 works=1 cnt min/max=33/60
+  e=147629 lok[EMPTY,L=0]=1 works=1 cnt min/max=0/0
+  e=147629 lok[HOLED,L=0]=1 works=1 cnt min/max=308/366
+  e=147629 lok[HALF,L=0]=1 works=1 cnt min/max=0/0
+ TOTAL {'cand': 3, 'lower_ok': 18, 'perval_fail': 0, 'nec_fail': 0, 'cnt_fail': 0, 'Lplus_survive': 0, 'zoneL_mismatch': 0, 'uniq_fail': 0, 'low_fail': 0, 'fast_mismatch': 0, 'evals': 18432}
+ elapsed 0 s
+CASE p=2 Q=65 s=13 delta=4 (least 4) m=1 fibre=4096 R=318644812890625
+ seed 0: y=174549 a<P:True r=343 h0>=M:False fibres=6 #choices={'ALL': 2, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 2, 'HALF': 0} L={'ALL': 2, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 2, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0}
+  e=65732309 lok[ALL,L=2]=1 works=1 cnt min/max=4096/4096
+  e=65732309 lok[ONE,L=1]=0 works=0 cnt min/max=0/0
+  e=65732309 lok[UNEQ,L=1]=1 works=1 cnt min/max=110/197
+  e=65732309 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=65732309 lok[HOLED,L=0]=1 works=1 cnt min/max=3354/3750
+  e=65732309 lok[HALF,L=0]=0 works=1 cnt min/max=0/0
+  e=132841173 lok[ALL,L=2]=1 works=1 cnt min/max=4096/4096
+  e=132841173 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=132841173 lok[UNEQ,L=1]=0 works=0 cnt min/max=0/0
+  e=132841173 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=132841173 lok[HOLED,L=0]=1 works=1 cnt min/max=3500/3728
+  e=132841173 lok[HALF,L=0]=0 works=1 cnt min/max=0/0
+ MUT two-u: u=21, u+(b-1)=150: Y<B for second? True  (residue holds for both); ALL L=2: second u fibre counts [4096, 4096] vs L^(3δ)=4096, p∤η2 True; UNEQ L=1: second u fibre counts [133, 164] vs L^(3δ)=1, p∤η2 True
+ MUT range: e' = e + C(b-1)j (outside e < p^(3s-3δ)), first j with Y >= B: 9; slack Q^δp^(3δ)/(b p^(2s)) = 8.381
+ MUT class mod p^(2s-1): 2 extra candidates; ALL: lowerOK 2, works-fail 0; ONE: lowerOK 1, works-fail 0; UNEQ: lowerOK 1, works-fail 0 (expected: survives)
+ MUT e not ≡ Q^δ y mod p^s: low words equal? sq False, cube False (expected False)
+ seed 1: y=386547 a<P:False r=266 h0>=M:True fibres=6 #choices={'ALL': 2, 'ONE': 1, 'UNEQ': 2, 'EMPTY': 0, 'HOLED': 2, 'HALF': 2} L={'ALL': 2, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 2, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0}
+  e=20830451 lok[ALL,L=2]=1 works=1 cnt min/max=4096/4096
+  e=20830451 lok[ONE,L=1]=0 works=0 cnt min/max=0/0
+  e=20830451 lok[UNEQ,L=1]=1 works=1 cnt min/max=66/123
+  e=20830451 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=20830451 lok[HOLED,L=0]=1 works=1 cnt min/max=3386/3744
+  e=20830451 lok[HALF,L=0]=1 works=1 cnt min/max=0/8
+  e=87939315 lok[ALL,L=2]=1 works=1 cnt min/max=4096/4096
+  e=87939315 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=87939315 lok[UNEQ,L=1]=1 works=1 cnt min/max=2/27
+  e=87939315 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=87939315 lok[HOLED,L=0]=1 works=1 cnt min/max=3668/3760
+  e=87939315 lok[HALF,L=0]=1 works=1 cnt min/max=0/0
+ seed 2: y=226741 a<P:True r=89 h0>=M:False fibres=6 #choices={'ALL': 2, 'ONE': 1, 'UNEQ': 2, 'EMPTY': 0, 'HOLED': 2, 'HALF': 1} L={'ALL': 2, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0} L^m={'ALL': 2, 'ONE': 1, 'UNEQ': 1, 'EMPTY': 0, 'HOLED': 0, 'HALF': 0}
+  e=48237237 lok[ALL,L=2]=1 works=1 cnt min/max=4096/4096
+  e=48237237 lok[ONE,L=1]=1 works=1 cnt min/max=1/1
+  e=48237237 lok[UNEQ,L=1]=1 works=1 cnt min/max=62/138
+  e=48237237 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=48237237 lok[HOLED,L=0]=1 works=1 cnt min/max=3528/3736
+  e=48237237 lok[HALF,L=0]=1 works=1 cnt min/max=0/12
+  e=115346101 lok[ALL,L=2]=1 works=1 cnt min/max=4096/4096
+  e=115346101 lok[ONE,L=1]=0 works=0 cnt min/max=0/0
+  e=115346101 lok[UNEQ,L=1]=1 works=1 cnt min/max=130/259
+  e=115346101 lok[EMPTY,L=0]=0 works=1 cnt min/max=0/0
+  e=115346101 lok[HOLED,L=0]=1 works=1 cnt min/max=3370/3724
+  e=115346101 lok[HALF,L=0]=0 works=1 cnt min/max=0/0
+ TOTAL {'cand': 6, 'lower_ok': 23, 'perval_fail': 0, 'nec_fail': 0, 'cnt_fail': 0, 'Lplus_survive': 0, 'zoneL_mismatch': 0, 'uniq_fail': 0, 'low_fail': 0, 'fast_mismatch': 0, 'evals': 294912}
+ elapsed 2 s
+DONE
