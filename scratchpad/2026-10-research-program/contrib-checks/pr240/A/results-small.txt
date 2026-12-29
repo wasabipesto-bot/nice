@@ -1,0 +1,108 @@
+# exact counts (exact_hit, hit_mean, hit_bound)
+  counts p=3 R=2 n=1: bijection True, rounding True, max hit_mean 2/9 (= 1.3333/b), width True, <=2/b True, mutant 1/b fails at (0, 0, Fraction(2, 9))
+  counts p=5 R=4 n=1: bijection True, rounding True, max hit_mean 2/25 (= 1.6000/b), width True, <=2/b True, mutant 1/b fails at (0, 0, Fraction(2, 25))
+  counts p=5 R=6 n=1: bijection True, rounding True, max hit_mean 1/25 (= 1.2000/b), width False, <=2/b True, mutant 1/b fails at (0, 0, Fraction(1, 25))
+  counts p=7 R=6 n=1: bijection True, rounding True, max hit_mean 2/49 (= 1.7143/b), width True, <=2/b True, mutant 1/b fails at (0, 0, Fraction(2, 49))
+  counts p=3 R=4 n=2: bijection True, rounding True, max hit_mean 1/9 (= 1.3333/b), width True, <=2/b True, mutant 1/b fails at (0, 0, Fraction(1, 9))
+  counts p=5 R=3 n=2: bijection True, rounding True, max hit_mean 9/125 (= 1.0800/b), width True, <=2/b True, mutant 1/b fails at (0, 0, Fraction(9, 125))
+  counts p=2 R=3 n=2: bijection True, rounding True, max hit_mean 1/4 (= 1.5000/b), width True, <=2/b True, mutant 1/b fails at (0, 0, Fraction(1, 4))
+  counts p=9 R=1 n=0: bijection True, rounding True, max hit_mean 1/9 (= 1.0000/b), width True, <=2/b True, mutant 1/b fails at None
+  counts p=5 R=2 n=0: bijection True, rounding True, max hit_mean 1/5 (= 2.0000/b), width False, <=2/b True, mutant 1/b fails at (0, 0, Fraction(1, 5))
+  counts p=7 R=9 n=1: bijection True, rounding True, max hit_mean 1/49 (= 1.2857/b), width False, <=2/b True, mutant 1/b fails at (0, 0, Fraction(1, 49))
+  counts p=5 R=9 n=2: bijection True, rounding True, max hit_mean 3/125 (= 1.0800/b), width True, <=2/b True, mutant 1/b fails at (0, 0, Fraction(3, 125))
+  counts p=3 R=8 n=2: bijection True, rounding True, max hit_mean 2/27 (= 1.7778/b), width True, <=2/b True, mutant 1/b fails at (0, 0, Fraction(2, 27))
+# continued draw, small cases
+== case R1-cap: p=9 R=1 m=1 k=0 h=1 lower=(1, 2, 3, 4) w=(0,0)
+  hypotheses: {'coprime': True, 'room': True, 'legal': True, 'under': True, 'hp': True, 'width': True, 'at_cap_bins': [0]}
+  starting offsets [0, 0] frozen digits [[], []] wrap [False, False]
+  leaves 81 distinct endpoints True
+  endpoint (leafwise run weight = likelihood on endpoint / p^2h): True
+  endpoint with a random complex payoff: True
+  total run(1) = 1
+  max likelihood over endpoints and t<=2h: 27/4  3^(2h) = 9  max rate observed <=3: True
+  max single rate on positive prefixes: 3
+  cap crossed inside the block on a positive branch: True
+  slot 0: block image = formula = class mod R^l (size 9=9^1): True | mutant no frozen prefix equal: True | mutant class mod R^(l+1) equal: False
+  slot 1: block image = formula = class mod R^l (size 9=9^1): True | mutant no frozen prefix equal: True | mutant class mod R^(l+1) equal: False
+  proposal: every pair of blocks once (product of classes): True
+  positive ordered final pairs: 12  sum: 1  any X==Y: False  zero letter: False
+  max Pr(X=z)=1/4 (2.2500/b)  max Pr(Y=y)=1/4 (2.2500/b)  max joint=1/12 (6.7500/b^2)
+  final_hits bounds 2C/b, 2C/b, 4C/b^2: True True True | values 2.0 0.4444444444444444
+  mutant C=9^n: single False  joint False
+  mutant joint 2C/b^2 (one factor 1/b in place of 2/b): True ; mutant joint with only one 1/b factor (C*q/b... = 2C/b^2 as above); room factor single 8.0 joint 5.333333333333333
+  mutant cube_no_removal: total=1 same final distribution=False
+  mutant zero_spare: total=1 same final distribution=False
+== case R1-empty: p=9 R=1 m=1 k=0 h=1 lower=() w=(0,0)
+  hypotheses: {'coprime': True, 'room': True, 'legal': True, 'under': True, 'hp': True, 'width': True, 'at_cap_bins': []}
+  starting offsets [0, 0] frozen digits [[], []] wrap [False, False]
+  leaves 81 distinct endpoints True
+  endpoint (leafwise run weight = likelihood on endpoint / p^2h): True
+  endpoint with a random complex payoff: True
+  total run(1) = 1
+  max likelihood over endpoints and t<=2h: 81/56  3^(2h) = 9  max rate observed <=3: True
+  max single rate on positive prefixes: 9/7
+  cap crossed inside the block on a positive branch: False
+  slot 0: block image = formula = class mod R^l (size 9=9^1): True | mutant no frozen prefix equal: True | mutant class mod R^(l+1) equal: False
+  slot 1: block image = formula = class mod R^l (size 9=9^1): True | mutant no frozen prefix equal: True | mutant class mod R^(l+1) equal: False
+  proposal: every pair of blocks once (product of classes): True
+  positive ordered final pairs: 56  sum: 1  any X==Y: False  zero letter: False
+  max Pr(X=z)=1/8 (1.1250/b)  max Pr(Y=y)=1/8 (1.1250/b)  max joint=1/56 (1.4464/b^2)
+  final_hits bounds 2C/b, 2C/b, 4C/b^2: True True True | values 2.0 0.4444444444444444
+  mutant C=9^n: single True  joint True
+  mutant joint 2C/b^2 (one factor 1/b in place of 2/b): True ; mutant joint with only one 1/b factor (C*q/b... = 2C/b^2 as above); room factor single 16.0 joint 24.88888888888889
+  mutant cube_no_removal: total=1 same final distribution=False
+  mutant zero_spare: total=1 same final distribution=False
+== case width-fails: p=11 R=4 m=2 k=1 h=1 lower=(2, 3) w=(1761,1897)
+  hypotheses: {'coprime': True, 'room': True, 'legal': True, 'under': True, 'hp': True, 'width': False, 'at_cap_bins': []}
+  starting offsets [0, 3] frozen digits [[1], [5]] wrap [True, True]
+  leaves 121 distinct endpoints True
+  endpoint (leafwise run weight = likelihood on endpoint / p^2h): True
+  endpoint with a random complex payoff: True
+  total run(1) = 1
+  max likelihood over endpoints and t<=2h: 121/100  3^(2h) = 9  max rate observed <=3: True
+  max single rate on positive prefixes: 11/10
+  cap crossed inside the block on a positive branch: False
+  slot 0: block image = formula = class mod R^l (size 11=11^1): True | mutant no frozen prefix equal: True | mutant class mod R^(l+1) equal: False
+  slot 1: block image = formula = class mod R^l (size 11=11^1): True | mutant no frozen prefix equal: False | mutant class mod R^(l+1) equal: False
+  proposal: every pair of blocks once (product of classes): True
+  positive ordered final pairs: 100  sum: 1  any X==Y: False  zero letter: False
+  max Pr(X=z)=1/10 (4.4000/b)  max Pr(Y=y)=1/10 (4.4000/b)  max joint=1/100 (19.3600/b^2)
+  hypotheses not all met: bounds not claimed
+  mutant cube_no_removal: total=1 same final distribution=True
+  mutant zero_spare: total=1 same final distribution=False
+== case no-room: p=5 R=2 m=2 k=1 h=1 lower=(2, 4) w=(86,71)
+  hypotheses: {'coprime': True, 'room': True, 'legal': True, 'under': False, 'hp': False, 'width': False, 'at_cap_bins': []}
+  starting offsets [0, 1] frozen digits [[6], [1]] wrap [True, True]
+  leaves 25 distinct endpoints True
+  endpoint (leafwise run weight = likelihood on endpoint / p^2h): True
+  endpoint with a random complex payoff: True
+  total run(1) = 1
+  max likelihood over endpoints and t<=2h: 25/4  3^(2h) = 9  max rate observed <=3: True
+  max single rate on positive prefixes: 5
+  cap crossed inside the block on a positive branch: True
+  slot 0: block image = formula = class mod R^l (size 5=5^1): True | mutant no frozen prefix equal: True | mutant class mod R^(l+1) equal: False
+  slot 1: block image = formula = class mod R^l (size 5=5^1): True | mutant no frozen prefix equal: False | mutant class mod R^(l+1) equal: False
+  proposal: every pair of blocks once (product of classes): True
+  positive ordered final pairs: 4  sum: 1  any X==Y: False  zero letter: False
+  max Pr(X=z)=1 (10.0000/b)  max Pr(Y=y)=1/4 (2.5000/b)  max joint=1/4 (25.0000/b^2)
+  hypotheses not all met: bounds not claimed
+  mutant cube_no_removal: total=1 same final distribution=True
+  mutant zero_spare: total=1 same final distribution=False
+== case below-hp-p7: p=7 R=1 m=2 k=0 h=1 lower=(1, 2) w=(39,48)
+  hypotheses: {'coprime': True, 'room': True, 'legal': True, 'under': True, 'hp': False, 'width': True, 'at_cap_bins': []}
+  starting offsets [0, 0] frozen digits [[], []] wrap [False, True]
+  leaves 49 distinct endpoints True
+  endpoint (leafwise run weight = likelihood on endpoint / p^2h): True
+  endpoint with a random complex payoff: True
+  total run(1) = 1
+  max likelihood over endpoints and t<=2h: 49/12  3^(2h) = 9  max rate observed <=3: True
+  max single rate on positive prefixes: 7/3
+  cap crossed inside the block on a positive branch: True
+  slot 0: block image = formula = class mod R^l (size 7=7^1): True | mutant no frozen prefix equal: True | mutant class mod R^(l+1) equal: False
+  slot 1: block image = formula = class mod R^l (size 7=7^1): True | mutant no frozen prefix equal: True | mutant class mod R^(l+1) equal: False
+  proposal: every pair of blocks once (product of classes): True
+  positive ordered final pairs: 12  sum: 1  any X==Y: False  zero letter: False
+  max Pr(X=z)=1/4 (1.7500/b)  max Pr(Y=y)=1/4 (1.7500/b)  max joint=1/12 (4.0833/b^2)
+  hypotheses not all met: bounds not claimed
+  mutant cube_no_removal: total=1 same final distribution=False
+  mutant zero_spare: total=1 same final distribution=False

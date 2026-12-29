@@ -1,0 +1,143 @@
+start 2026-12-29T07:03:47Z module Check240 (warningAsError)
+free: total 15 avail 14
+f6f197ca8283e80a7a9efe77eb3c6e2d6347ba56cb2a2b3dd1ca3509b3c39833  mine/Check240.lean
+def Lumen.Hits.likelihood : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → ℕ → ℝ :=
+fun {p R} [NeZero p] [NeZero R] d j t => ∏ i ∈ Finset.range t, Lumen.Continue.rate d (j + i) (d (j + i))
+def Lumen.Hits.start : {p R m : ℕ} → Lumen.Law.DigitWord p R m → ℕ → ℕ :=
+fun {p R m} w k => ZMod.val w / (p * R) ^ k
+def Lumen.Hits.block : {p R m : ℕ} → Lumen.Law.DigitWord p R m → ℕ → ℕ → ℕ :=
+fun {p R m} w k l => Lumen.Hits.start w k % (p * R) ^ l
+def Lumen.Hits.readBlock : {p R m : ℕ} → Lumen.Law.DigitWord p R m → ℕ → (l : ℕ) → Fin (p ^ l) → ℕ :=
+fun {p R m} w k l a => Lumen.Hits.block (Lumen.Law.shift w k ↑a) k l
+def Lumen.Hits.hit : {p R : ℕ} → ℕ → Lumen.Law.Letter p R → ℕ → ℝ :=
+fun {p R} n z x => if Lumen.Narrow.digit (p * R) n x = ↑z then 1 else 0
+def Lumen.Continue.run : {p R m r : ℕ} →
+  [NeZero p] →
+    [NeZero R] → Lumen.Law.Lower p R r → (Lumen.Energy.Words p R m → ℂ) → ℕ → ℕ → Lumen.Energy.Words p R m → ℂ :=
+fun {p R m r} [NeZero p] [NeZero R] x f x_1 x_2 x_3 =>
+  Nat.brecOn (motive := fun x => ℕ → Lumen.Energy.Words p R m → ℂ) x_1 (Lumen.Continue.run._f x f) x_2 x_3
+def Lumen.Adjacent.roll : {p R m : ℕ} →
+  {M : Type} →
+    [inst : AddCommMonoid M] → [Module ℚ≥0 M] → (Lumen.Energy.Words p R m → M) → ℕ → ℕ → Lumen.Energy.Words p R m → M :=
+fun {p R m} {M} [AddCommMonoid M] [Module ℚ≥0 M] F x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => ℕ → Lumen.Energy.Words p R m → M) x (Lumen.Adjacent.roll._f F) x_1 x_2
+def Lumen.Law.legal : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → Prop :=
+fun {p R} [NeZero p] [NeZero R] d n => ∀ j < n, Lumen.Law.fresh d j (d j)
+def Lumen.Continue.under : {p R : ℕ} → [NeZero R] → Lumen.Law.Path p R → ℕ → Prop :=
+fun {p R} [NeZero R] d n => ∀ (c : Fin R), Lumen.Law.used d n c ≤ p / 2
+Lumen.Hits.positive_or_zero {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (j t : ℕ) :
+  0 ≤ Lumen.Hits.likelihood d j t
+'Lumen.Hits.positive_or_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.extend_legal {p R : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {j t : ℕ} (hd : Lumen.Law.legal d j)
+  (h : Lumen.Hits.likelihood d j t ≠ 0) : Lumen.Law.legal d (j + t)
+'Lumen.Hits.extend_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.coarse {p R l : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {j t : ℕ} (hd : Lumen.Law.legal d j)
+  (hs : Lumen.Continue.under d j) (hp : 3 * (p / 2 + 2 * l) ≤ 2 * p) (ht : t ≤ 2 * l) :
+  Lumen.Hits.likelihood d j t ≤ 3 ^ t
+'Lumen.Hits.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.agree_likelihood {p R : ℕ} [NeZero p] [NeZero R] {d e : Lumen.Law.Path p R} {j t : ℕ}
+  (ha : Lumen.Adjacent.agree d e (j + t)) : Lumen.Hits.likelihood d j t = Lumen.Hits.likelihood e j t
+'Lumen.Hits.agree_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.pair_step {p R m k r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k < m) (a b : ℕ) {j t : ℕ} (he : j + t = 2 * r + 2 * k) :
+  Lumen.Hits.likelihood (Lumen.Law.path x (Lumen.Law.turn w k a b)) j (t + 2) =
+    Lumen.Hits.likelihood (Lumen.Law.path x w) j t * Lumen.Continue.density x (Lumen.Law.turn w k a b) k
+'Lumen.Hits.pair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.weighted_roll {p R m k r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m) (f : Lumen.Energy.Words p R m → ℂ) {j t : ℕ}
+  (he : j + t = 2 * r + 2 * k) :
+  ↑(Lumen.Hits.likelihood (Lumen.Law.path x w) j t) * Lumen.Continue.run x f l k w =
+    Lumen.Adjacent.roll (fun v => ↑(Lumen.Hits.likelihood (Lumen.Law.path x v) j (t + 2 * l)) * f v) l k w
+'Lumen.Hits.weighted_roll' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.endpoint {p R m k r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k + l ≤ m) (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Continue.run x f l k w =
+    Lumen.Adjacent.roll (fun v => ↑(Lumen.Hits.likelihood (Lumen.Law.path x v) (2 * r + 2 * k) (2 * l)) * f v) l k w
+'Lumen.Hits.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.unroll {p R m k l : ℕ} [NeZero p] {V : Type} [AddCommMonoid V] [Module ℚ≥0 V] (w : Lumen.Energy.Words p R m)
+  (hk : k + l ≤ m) (f : Lumen.Energy.Words p R m → V) :
+  Lumen.Adjacent.roll f l k w = Finset.univ.expect fun a => Finset.univ.expect fun b => f (Lumen.Law.turn w k ↑a ↑b)
+'Lumen.Hits.unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.actual {p R m k l : ℕ} [NeZero p] [NeZero R] (w : Lumen.Law.DigitWord p R m) (hk : k + l ≤ m)
+  (a : Fin (p ^ l)) : Lumen.Hits.readBlock w k l a = (Lumen.Hits.start w k + R ^ (m - k) * ↑a) % (p * R) ^ l
+'Lumen.Hits.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.inject {p R m k l : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (w : Lumen.Law.DigitWord p R m)
+  (hk : k + l ≤ m) : Function.Injective (Lumen.Hits.readBlock w k l)
+'Lumen.Hits.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.image_words {p R m k l : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (w : Lumen.Law.DigitWord p R m)
+  (hk : k + l ≤ m) :
+  Finset.image (Lumen.Hits.readBlock w k l) Finset.univ = Lumen.Narrow.words p R l 1 (Lumen.Hits.start w k)
+'Lumen.Hits.image_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.uniform_blocks {p R m k l : ℕ} [NeZero p] [NeZero R] {V : Type} [AddCommMonoid V] [Module ℚ≥0 V]
+  (hc : p.Coprime R) (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m) (f : ℕ → ℕ → V) :
+  Lumen.Adjacent.roll (fun v => f (Lumen.Hits.block v.1 k l) (Lumen.Hits.block v.2 k l)) l k w =
+    (Lumen.Narrow.words p R l 1 (Lumen.Hits.start w.1 k)).expect fun a =>
+      (Lumen.Narrow.words p R l 1 (Lumen.Hits.start w.2 k)).expect fun b => f a b
+'Lumen.Hits.uniform_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.last_digit {p R m : ℕ} [NeZero p] [NeZero R] (w : Lumen.Law.DigitWord p R m) (k n : ℕ) :
+  Lumen.Narrow.digit (p * R) n (Lumen.Hits.block w k (n + 1)) = ↑(Lumen.Law.digit w (k + n))
+'Lumen.Hits.last_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.exact_hit {p R : ℕ} [NeZero R] (n C : ℕ) (z : Lumen.Law.Letter p R) (P : ℕ → Prop) :
+  {x ∈ Lumen.Narrow.words p R (n + 1) 1 C | P (x % (p * R) ^ n) ∧ Lumen.Narrow.digit (p * R) n x = ↑z}.card =
+    (Finset.filter P (Lumen.Narrow.words p R n R (Lumen.Narrow.residue p R n C ↑z))).card
+'Lumen.Hits.exact_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.hit_nonneg {p R : ℕ} (n : ℕ) (z : Lumen.Law.Letter p R) (x : ℕ) : 0 ≤ Lumen.Hits.hit n z x
+'Lumen.Hits.hit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.hit_mean {p R : ℕ} [NeZero R] (n C : ℕ) (z : Lumen.Law.Letter p R) :
+  ((Lumen.Narrow.words p R (n + 1) 1 C).expect fun v => Lumen.Hits.hit n z v) =
+    ↑(Lumen.Narrow.words p R n R (Lumen.Narrow.residue p R n C ↑z)).card / ↑(p ^ (n + 1))
+'Lumen.Hits.hit_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.hit_bound {p R n : ℕ} [NeZero p] [NeZero R] (C : ℕ) (z : Lumen.Law.Letter p R) (hw : R ≤ p ^ n) :
+  ((Lumen.Narrow.words p R (n + 1) 1 C).expect fun v => Lumen.Hits.hit n z v) ≤ 2 / ↑(p * R)
+'Lumen.Hits.hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.total {p R m k r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k + l ≤ m) (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * l) ≤ 2 * p)
+  (hc : p.Coprime R) : Lumen.Continue.run x (fun x => 1) l k w = 1
+'Lumen.Hits.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.dominate {p R m k r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k + l ≤ m) (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * l) ≤ 2 * p)
+  (f : Lumen.Energy.Words p R m → ℝ) (hf : ∀ (v : Lumen.Energy.Words p R m), 0 ≤ f v) :
+  (Lumen.Continue.run x (fun v => ↑(f v)) l k w).re ≤ 3 ^ (2 * l) * Lumen.Adjacent.roll f l k w
+'Lumen.Hits.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.compare_blocks {p R m k r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m) (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * l) ≤ 2 * p) (hc : p.Coprime R)
+  (f : ℕ → ℕ → ℝ) (hf : ∀ (a b : ℕ), 0 ≤ f a b) :
+  (Lumen.Continue.run x (fun v => ↑(f (Lumen.Hits.block v.1 k l) (Lumen.Hits.block v.2 k l))) l k w).re ≤
+    3 ^ (2 * l) *
+      (Lumen.Narrow.words p R l 1 (Lumen.Hits.start w.1 k)).expect fun a =>
+        (Lumen.Narrow.words p R l 1 (Lumen.Hits.start w.2 k)).expect fun b => f a b
+'Lumen.Hits.compare_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.product_bound {p R m k r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m) (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * l) ≤ 2 * p) (hc : p.Coprime R)
+  (f g : ℕ → ℝ) (hf : ∀ (a : ℕ), 0 ≤ f a) (hg : ∀ (b : ℕ), 0 ≤ g b) {A B : ℝ}
+  (ha : ((Lumen.Narrow.words p R l 1 (Lumen.Hits.start w.1 k)).expect fun a => f a) ≤ A)
+  (hb : ((Lumen.Narrow.words p R l 1 (Lumen.Hits.start w.2 k)).expect fun b => g b) ≤ B) :
+  (Lumen.Continue.run x (fun v => ↑(f (Lumen.Hits.block v.1 k l) * g (Lumen.Hits.block v.2 k l))) l k w).re ≤
+    3 ^ (2 * l) * (A * B)
+'Lumen.Hits.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.read_hit {p R m : ℕ} [NeZero p] [NeZero R] (v : Lumen.Law.DigitWord p R m) (k n : ℕ)
+  (z : Lumen.Law.Letter p R) :
+  Lumen.Hits.hit n z (Lumen.Hits.block v k (n + 1)) = if Lumen.Law.digit v (k + n) = z then 1 else 0
+'Lumen.Hits.read_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.unit_mean {p R : ℕ} [NeZero p] [NeZero R] (n C : ℕ) : ((Lumen.Narrow.words p R n 1 C).expect fun x => 1) ≤ 1
+'Lumen.Hits.unit_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Hits.final_hits {p R m k r n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * (n + 1)) ≤ 2 * p)
+  (hw : R ≤ p ^ n) (z y : Lumen.Law.Letter p R) :
+  have q := 2 / ↑(p * R);
+  have C := 3 ^ (2 * (n + 1));
+  Lumen.Continue.run x (fun x => 1) (n + 1) k w = 1 ∧
+    (Lumen.Continue.run x (fun v => if Lumen.Law.digit v.1 (k + n) = z then 1 else 0) (n + 1) k w).re ≤ C * q ∧
+      (Lumen.Continue.run x (fun v => if Lumen.Law.digit v.2 (k + n) = y then 1 else 0) (n + 1) k w).re ≤ C * q ∧
+        (Lumen.Continue.run x
+              (fun v => if Lumen.Law.digit v.1 (k + n) = z ∧ Lumen.Law.digit v.2 (k + n) = y then 1 else 0) (n + 1) k
+              w).re ≤
+          C * (q * q)
+'Lumen.Hits.final_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.9 s, peak RSS 2.34 GiB (2448540 KiB), exit 0
+rc 0 end 2026-12-29T07:03:49Z

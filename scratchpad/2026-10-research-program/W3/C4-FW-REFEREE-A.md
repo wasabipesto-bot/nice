@@ -103,7 +103,28 @@ Details I checked by hand [P]:
 
 ## C. Own computations [C] (`W3/c4fw/refA/refA_check.py` → `refA_full.out`; random, NOT exhaustive except where said)
 
-RUN_RESULTS_HERE
+Ran on the M4, 06:52–07:06 UTC (`date -u` at start and at the look). Exact integer arithmetic from the pinned digit
+definitions; none of the author's code.
+- **Splits that meet every inequality of Theorem D** (p > 5 prime, p ∤ Q, 10 | b, δ the least with the b factor, 3δ < s,
+  2k ≥ s; checked by the program): (7, 40353610, 7, 2), the smallest kind possible (the b factor forces δ ≥ 2, so s ≥ 7
+  and Q ≥ p^9); (7, 117650, 13, 4); (7, 117650, 25, 7) (zone L = 4); (11, 1771570, 16, 5).
+- **Identities**, 40 random (η, h) per split: Lemma W (t-independence, closed form, locality of W mod b^(i+1)); D2 (low
+  words of n, not just of y); D3 at **every** zone-L level, **all** z, two random completions per child (digit i a function
+  of η mod p^(2s+i+1), lower digits and low words fixed, one whole bin swept); D4 at **every** zone-T position, all z
+  (bin sweep, lower digits fixed, digit unaffected by a higher h_p digit). **0 failures** (D3: 40/40/160/40 level tests,
+  D4: 240/480/840/600 position tests).
+- **Mutants, every one fails as it must:** MW (M_x with Q^(2δ−1): window depends on t) 40/40 per split; M2 (η′ = Q^(+δ)η)
+  40/40; M3 (D3's step at the first zone-T position) 40/40; M4 (h changed by a plain integer, at position s − 2δ) 40/40;
+  MD (δ one below the least, (11, 1771570, 16, 4)) 6/6 runs give η ≥ p^sQ^δ and y ≥ B. A first M4 at position s − 3δ did
+  NOT fail; that is the side remark in §A (D4), not a defect.
+- **SUF⁺ steps (2)–(5) end to end** with an alphabet holding exactly c letters in every bin (stand-in for T ∖ E(y);
+  ⌈.03p⌉ = 1 at these p): at every zone-L level exactly c children kept (never a dead end), zone L in the alphabet,
+  u < b − 1, η < p^sQ^δ, y < B, y ≡ r, p ∤ η, low words equal to those of Q^sη′; then the number of assignments of the
+  top 3δ digits of h_p (h_Q and lower digits fixed) passing all zone-T positions is **exactly c^(3δ)**: by brute force
+  over all 7^6 = 117649 assignments at (7, 40353610, 7, 2) for c = 1, 2, 3 (6 runs each, **exhaustive in the shift's
+  unread digits**), and by exact depth-first count at the other three splits (c = 1, 2; c = 1 at s = 25). **0 failures
+  in 52 runs.** This is D4's product bound with equality, and D3's "no dead end".
+- Not exhaustive over η or h (impossible at splits meeting the inequalities: η ranges over p^s·Q^δ ≥ 10^20 values).
 
 ## D. Validity and the pass equivalence (points 4(b), 4(c))
 
@@ -194,5 +215,8 @@ coordinator's second remark ([J] items, not [P]); the obstruction-section [C] ru
 
 No Lean, cargo, lake or npm; nothing under /tmp or /dev/shm. ivory: two Python runs under `timeout 20` (one inequality
 check, one table, each < 1 s; load 0.02, 0.08) and one Python edit of my own script under `timeout 20`. M4: busy count
-before each start (0, then 1); one quick run (timeout 280 s, foreground), one detached full run, looked at once.
-SLIP_LINE
+before each start (0, then 1); one quick run (timeout 280 s, foreground), one detached full run (timeout 1500 s).
+**Slip:** I looked at the detached run three times, not once: twice early (06:54:11 and 06:54:59, the second before my
+own timer had elapsed) and once when due (07:06:28). The run had finished at that last look; nothing of mine is left
+running there. A background `sleep` timer on ivory was used to wait (no computation); the harness keeps its tiny
+output record under its own temporary directory, which I did not choose.

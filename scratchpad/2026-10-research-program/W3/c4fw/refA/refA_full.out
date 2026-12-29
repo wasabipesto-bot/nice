@@ -1,0 +1,24 @@
+(7, 40353610, 7, 2) meets every inequality of Theorem D: True
+(7, 117650, 13, 4) meets every inequality of Theorem D: True
+(7, 117650, 25, 7) meets every inequality of Theorem D: True
+(11, 1771570, 16, 5) meets every inequality of Theorem D: True
+(11, 1771570, 16, 4) meets every inequality of Theorem D: False
+(7, 40353610, 7, 2) zoneL 1 zoneT 6 {'W t-indep+form': '0 fail / 40', 'W locality': '0 fail / 40', 'MUTANT MW (must fail)': '40 fail / 40', 'D2 low words': '0 fail / 40', 'MUTANT M2 (must fail)': '40 fail / 40', 'D3 zone L step': '0 fail / 40', 'MUTANT M3 (must fail)': '40 fail / 40', 'D4 zone T step': '0 fail / 240', 'MUTANT M4 (must fail)': '40 fail / 40'} 0.0s
+(7, 117650, 13, 4) zoneL 1 zoneT 12 {'W t-indep+form': '0 fail / 40', 'W locality': '0 fail / 40', 'MUTANT MW (must fail)': '40 fail / 40', 'D2 low words': '0 fail / 40', 'MUTANT M2 (must fail)': '40 fail / 40', 'D3 zone L step': '0 fail / 40', 'MUTANT M3 (must fail)': '40 fail / 40', 'D4 zone T step': '0 fail / 480', 'MUTANT M4 (must fail)': '40 fail / 40'} 0.0s
+(7, 117650, 25, 7) zoneL 4 zoneT 21 {'W t-indep+form': '0 fail / 40', 'W locality': '0 fail / 40', 'MUTANT MW (must fail)': '40 fail / 40', 'D2 low words': '0 fail / 40', 'MUTANT M2 (must fail)': '40 fail / 40', 'D3 zone L step': '0 fail / 160', 'MUTANT M3 (must fail)': '40 fail / 40', 'D4 zone T step': '0 fail / 840', 'MUTANT M4 (must fail)': '40 fail / 40'} 0.2s
+(11, 1771570, 16, 5) zoneL 1 zoneT 15 {'W t-indep+form': '0 fail / 40', 'W locality': '0 fail / 40', 'MUTANT MW (must fail)': '40 fail / 40', 'D2 low words': '0 fail / 40', 'MUTANT M2 (must fail)': '40 fail / 40', 'D3 zone L step': '0 fail / 40', 'MUTANT M3 (must fail)': '40 fail / 40', 'D4 zone T step': '0 fail / 600', 'MUTANT M4 (must fail)': '40 fail / 40'} 0.1s
+(7, 40353610, 7, 2) c=1: end-to-end runs 6, failures 0 (zone-T count must equal c^(3dl) = 1 of p^(3dl) = 117649; brute force) 157.1s
+(7, 40353610, 7, 2) c=2: end-to-end runs 6, failures 0 (zone-T count must equal c^(3dl) = 64 of p^(3dl) = 117649; brute force) 201.3s
+(7, 40353610, 7, 2) c=3: end-to-end runs 6, failures 0 (zone-T count must equal c^(3dl) = 729 of p^(3dl) = 117649; brute force) 236.7s
+(7, 117650, 13, 4) c=1: end-to-end runs 6, failures 0 (zone-T count must equal c^(3dl) = 1 of p^(3dl) = 13841287201; exact DFS) 2.4s
+(7, 117650, 13, 4) c=2: end-to-end runs 6, failures 0 (zone-T count must equal c^(3dl) = 4096 of p^(3dl) = 13841287201; exact DFS) 1.5s
+(7, 117650, 25, 7) c=1: end-to-end runs 6, failures 0 (zone-T count must equal c^(3dl) = 1 of p^(3dl) = 558545864083284007; exact DFS) 0.5s
+(11, 1771570, 16, 5) c=1: end-to-end runs 4, failures 0 (zone-T count must equal c^(3dl) = 1 of p^(3dl) = 4177248169415651; exact DFS) 5.2s
+(11, 1771570, 16, 5) c=2: end-to-end runs 4, failures 0 (zone-T count must equal c^(3dl) = 32768 of p^(3dl) = 4177248169415651; exact DFS) 20.1s
+  FAIL (11, 1771570, 16, 4) 1 {'dead': False, 'counts': [1, 1, 1, 1], 'u<b-1': True, 'eta<top': False, 'y<B': False, 'res': True, 'p!|eta': True, 'lows': True, 'zoneL in A': True} -1
+  FAIL (11, 1771570, 16, 4) 1 {'dead': False, 'counts': [1, 1, 1, 1], 'u<b-1': True, 'eta<top': False, 'y<B': False, 'res': True, 'p!|eta': True, 'lows': True, 'zoneL in A': True} -1
+  FAIL (11, 1771570, 16, 4) 1 {'dead': False, 'counts': [1, 1, 1, 1], 'u<b-1': True, 'eta<top': False, 'y<B': False, 'res': True, 'p!|eta': True, 'lows': True, 'zoneL in A': True} -1
+  FAIL (11, 1771570, 16, 4) 1 {'dead': False, 'counts': [1, 1, 1, 1], 'u<b-1': True, 'eta<top': False, 'y<B': False, 'res': True, 'p!|eta': True, 'lows': True, 'zoneL in A': True} -1
+  FAIL (11, 1771570, 16, 4) 1 {'dead': False, 'counts': [1, 1, 1, 1], 'u<b-1': True, 'eta<top': False, 'y<B': False, 'res': True, 'p!|eta': True, 'lows': True, 'zoneL in A': True} -1
+  FAIL (11, 1771570, 16, 4) 1 {'dead': False, 'counts': [1, 1, 1, 1], 'u<b-1': True, 'eta<top': False, 'y<B': False, 'res': True, 'p!|eta': True, 'lows': True, 'zoneL in A': True} -1
+(11, 1771570, 16, 4) c=1: end-to-end runs 6, failures 6 (zone-T count must equal c^(3dl) = 1 of p^(3dl) = 3138428376721; exact DFS) 8.0s

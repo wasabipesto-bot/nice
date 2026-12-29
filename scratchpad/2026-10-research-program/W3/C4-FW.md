@@ -12,12 +12,21 @@ elsewhere (place named), [C] computed (file named; exhaustive or not), [J] judge
   one place I expect a referee to look first after §3.3]. Asymptotic; thresholds not effective; the loss written o(b)
   is about 2.1·b/(log_p Q + 3) for the window and 4s/log_p Q for the prefix, so it is o(b) only because log_p Q → ∞ in
   C4.44's regime (at L = 8 of C4.44 §9 it is a constant fraction of b) [P for the arithmetic].
+  [2026-12-29, after the referees: (A, correction 4 and §B) "per-bin lower bound .03p for its matches" is wrong as
+  worded: the bound holds, for every bin, on every seed counted in C4.44 §6's lower bound (a matched seed satisfying
+  §5's concentration), not on every match. (B, item 6) The [J] on C4.43 at p^(2s)·Q^(2δ) is no longer a judgement only:
+  referee B lists every place the modulus enters and finds it enters only through N_x and the offset (read once, by B).
+  (A §E, B 4(a)) At L = 8, the smallest value of C4.44 §9's schedule, the window loss is about 0.30·b bits and the
+  transfer condition N ≥ b^(0.7606·s) fails (see D6's note); L exceeds 8 only when log₂log₂ d > 8^10; both losses are
+  o(b) only as L → ∞.]
 - What Theorem D gives is C4.44's joint result (ii) with I = all s window positions: random public data, a success
   bound averaged over public and private draws for one fixed pair, a translated (not separated) prefix progression.
   It does NOT give Proposition E (fixed public data, a guarantee for every vector, C4.43's deterministic background),
   it does not apply Theorem I, and it does not decide conjecture 4 in either direction. Whether C4.44 §9's reduction
   then goes through for the pinned join is for the referees and the coordinator; I do not claim it [J].
 - The obstructions of §4 are for narrow named classes; the computations are toy-sized and random, not exhaustive.
+  [2026-12-29, after the referees (A, correction 1; B, corrections 2, 3): the pinned-size run did not use the
+  theorem's δ, and one toy split lies outside the setting; see the notes at the end of §5.]
 
 ## 0. Result in short
 
@@ -32,6 +41,8 @@ elsewhere (place named), [C] computed (file named; exhaustive or not), [J] judge
    owns p-adic depths up to 3s − 3δ, window positions 0 … s − 3δ − 1 are set in step by its own fresh digits (no dead
    end when every bin has ≥ .03p allowed letters), and the top 3δ positions are randomised by the p-coordinate of the
    shared shift at cost .03^(3δ) = 2^(−o(b)). **Full window at cost 2^(−o(b)), conditional as stated above** [P + L + J].
+   [2026-12-29, after the referees: (A, correction 4) "every bin has ≥ .03p allowed letters" holds, for every bin, on
+   the seeds counted in C4.44 §6's lower bound (matched seeds satisfying §5), which is the event the bound sums over.]
 4. **Obstructions** (§4): any scheme on C4.41's family that reads only k digits of H passes with probability ≤ .4^(s−k)
    [P]; a two-ended scheme controls at most r·log_b p + 1 top positions with r top digits [P]. These classes do not
    contain Theorem D's scheme, which reads all but 3δ digits of the shift's p-part and leaves the family.
@@ -48,6 +59,7 @@ per-entry control with markers (Proposition E, (S2)–(S3)) the window must lie 
 and step 4 of Theorem I], and with C4.43's background (z ≥ 0.7b needed, (3/4 + o(1))b constructed [L pr218 CHECK-B (b)])
 that is at most 0.3b − 2s + |A_v| ≈ 0.1b, and ≈ 0.04b + |V| with C4.44's data (|T| = b − ⌊3b/4⌋ − d) [P arithmetic].
 Per bin (residue class mod Q, p letters): between .03p (C4.44's matches) and .4p (its public check) [L C4.44 §8].
+[2026-12-29, after the referees: (A, §B) the lower bound .03p is on the seeds counted in C4.44 §6, not on every match.]
 So a window that behaves like random digits passes with probability at most about 0.1^s: control is required [J].
 
 | item | Proposition E needs (`W3/C4-QS.md` l. 54) | C4.44 delivers [L C4.44, pr220 CHECK-A] | Theorem D (§3) |
@@ -83,6 +95,8 @@ with h = p^sH it is C4.41's `window` (low digits of ⌊y³/B²⌋ + 3Q^sη²H) [
 of ζ by p^(2s+i)·z (z = 0 … p − 1) leaves W mod Q^s and ζ mod p^(2s+i) unchanged, then digits below i are unchanged and
 digit i runs over one whole bin (p values, one residue mod Q): W mod p^(i+1) moves by p^i·Q^(s−3δ)·3ζ²·z, a unit
 multiple of z since p ∤ 3ζ (p > 3, ζ ≡ η mod p).
+[2026-12-29, after the referees: (A, correction 2) the hypothesis "W mod Q^s unchanged" is false in D3's use; fact (b)
+holds with "W mod Q^(i+1) unchanged" (digits 0 … i are fixed by W mod b^(i+1)), which is what D3 has.]
 
 **The families** (i) where the carry enters, which positions are set by η mod p^(i+1) (in step), by the top of η, or by
 neither; (ii) fresh base-p digits per low level; (iii) prefix count N = B/((b−1)M_x) against C4.43's need
@@ -136,6 +150,8 @@ checking (2) of C4.44 and the whole window (all s positions in T ∖ E(y)); else
 at least 2^(−o(b)) over all public and private draws; on success D(x) has no repeat with U ⊆ D(x) ⊆ Z ∪ U, y satisfies
 C4.44 (2), and **all s window digits lie in T ∖ E(y)**; verified outputs pass the pinned `JoinPasses` iff U ∩ V = ∅.
 Status: steps D1–D6 below are [P]; the inputs are C4.44 (i) and its per-bin bound [L], and C4.43 at this modulus [J].
+[2026-12-29, after the referees: (A, correction 4) the per-bin bound is used on C4.44 §6's counted seeds (above);
+(B, item 6) C4.43 at this modulus: the modulus enters only through N_x and the offset, read once, by referee B.]
 
 - **D1 (the window depends on y and h only) [P].** Lemma W with δ = s − k. [C] `pinned_deep.out` (T1).
 - **D2 (low words) [P].** For i < s, y² mod b^(i+1) has Q-part 0 (2k ≥ s) and p-part Q^(2k)η² = Q^(2s)(Q^(−δ)η)²; the same
@@ -147,12 +163,20 @@ Status: steps D1–D6 below are [P]; the inputs are C4.44 (i) and its per-bin bo
   runs over its bin, lower digits fixed. Later steps (higher i, u in (4)) leave W mod b^(s−3δ) fixed. On C4.44's matches
   every bin holds ≥ ⌈.03p⌉ letters of T ∖ E [L C4.44 §8 with `ShiftCount.shifts`, lo = ⌈.03p⌉], so each level keeps
   ≥ ⌈.03p⌉ children: step (3) never FAILs there and zone L always passes. [C] T2, M1 (mutant fails), T5.
+  [2026-12-29, after the referees: (A, correction 2) fact (b) is applied with W mod Q^(i+1) unchanged, not W mod Q^s.
+  (A, correction 4) "On C4.44's matches every bin holds ≥ ⌈.03p⌉" is wrong as worded: it holds on every seed counted in
+  C4.44 §6's lower bound (matched seed satisfying §5's concentration), and D3 needs it only there.]
 - **D4 (zone T by the shift) [P].** Change h by Δ with Δ ≡ p^(2s−3δ+j)z (mod p^(2s)), Δ ≡ 0 (mod Q^(2δ)). Then ζ mod
   Q^(3δ) and ζ mod p^(2s+i) are unchanged (i = s − 3δ + j), so W mod Q^s and W mod p^i are unchanged, and W mod p^(i+1)
   moves by p^i·Q^(s−2δ)·3ζ²·z′ with z′ a unit multiple of z: by fact (a) the bins of all digits and digits below i stay,
   and digit i runs over its bin. SUF⁺ reads only h_p mod p^(2s−3δ) before its final check, so the digits of h_p at
   depths 2s − 3δ … 2s − 1 are uniform and independent of y. Exposing them in order, each zone-T position passes with
   conditional probability ≥ ⌈.03p⌉/p on a match: Pr[zone T] ≥ .03^(3δ) [P]. [C] T3.
+  [2026-12-29, after the referees: (B, correction 1) "the bins of all digits and digits below i stay" is false for the
+  digits above i (their bins move with digit i). What holds, and is all D4 uses: W mod Q^s is unchanged, the digits
+  below i are unchanged, digit i keeps its residue mod Q and runs over its bin; the exposure takes each bin at the
+  moment it is exposed. (A, correction 5) `ShiftCount.shifts` is about the F1 form and does not cover zone T; the
+  product over the top 3δ digits is an argument of this report. "On a match" reads "on a seed counted in C4.44 §6".]
 - **D5 (parameters) [P].** η < p^sQ^δ ⇒ y < B. The residue in (4) exists with u < b − 1 since Q^δp^(3δ) ≥ b·p^(2s).
   p ∤ η since η ≡ Q^δη′ and C4.44 starts at u ≡ 2 (mod p). .03^(3δ) = exp(−3δ ln(100/3)) = exp(−O(b/log_p Q)).
 - **D6 (assembly) [P given the inputs].** The prefix bound is uniform in the shift [L C4.44 §7; J at this modulus:
@@ -161,6 +185,14 @@ Status: steps D1–D6 below are [P]; the inputs are C4.44 (i) and its per-bin bo
   Pr ≥ min_h Pr[PRE] · E_h Pr[SUF⁺] ≥ 2^(−o(b)) · Pr[C4.44 match] · .03^(3δ) = 2^(−o(b)). The pass equivalence is C4.44
   §9 step 2 with every window position tested: window ⊆ T ∖ E misses D(x) ⊆ Z ∪ U and E(y); forced repeats are only
   shared markers [L C4.39 `forced_exact`; C4.44 `pair`, `full`].
+  [2026-12-29, after the referees: (A, correction 4 and §F) "Pr[C4.44 match]" reads "the mass of C4.44 §6's counted
+  pairs (good root, matched seed satisfying §5)", and "min_h Pr[PRE]" reads "the minimum over suitable public data and
+  all h". (A, correction 3) the citation of C4.44 `pair` does not apply as stated (it is for y = Q^s·η,
+  x = p^s·h + p^(2s)·t and the F1 window); the equivalence holds by `band` and `forced_exact`, stated for general x, y,
+  with the checked fact that the whole window lies in T ∖ E(y). (B, correction 4) "N ≥ b^(0.76s)" is wrong: the
+  transfer needs N ≥ b^(0.7606·s), which at p^(2s)·Q^(2δ) asks about log_p Q ≥ 22 (about 7.4 at C4.44's modulus p^(2s)):
+  true eventually, false at L = 8. (B, item 6) The [J] here: the modulus enters only through N_x and the offset (every
+  place listed by referee B, read once, by B).]
 
 **What a referee should check first.** (1) C4.43 at modulus p^(2s)Q^(2δ) (its grid, start, transfer and §8 sum see M_x
 only through N and the offset? I believe so, not checked). (2) That C4.44's .03p bound is per bin for every bin of
@@ -216,6 +248,14 @@ class. Theorem D, if it holds, makes the question moot for C4.44's data.
 - `W3/c4fw/pinned_deep.py` → `pinned_deep.out` (06:31:13 UTC): the pinned sizes b = 7000 = 7·1000, rootLen 1400,
   s = 700, δ = 214, zone L = 58 positions: T1 (2), T4, T2 at i = 0, 1, 29, 57, T3 at i = 58, 59, 699: all true; M1
   false as required. Toy sizes show nothing about the success bound, C4.44's estimates or C4.43.
+- [2026-12-29, after the referees: (A, correction 1; B, correction 2) at (7, 1000, 700) the theorem's least δ is 215,
+  not 214 (zone L 55 positions, not 58); 214 meets only Q^δ ≥ p^(2s−3δ), which is all T1–T4 use; with δ one below the
+  least, step (4) gives y ≥ B (referee A's mutant MD). (B) (7, 1000) has Q < p^6, outside C4.44's (1). (A, B, correction
+  3) the toy split (5, 4096, 12, 3) is outside the setting: p = 5, and it fails Q^δp^(3δ) ≥ b·p^(2s) (least δ = 4).
+  Rerun with δ = 215: `W3/c4fw/pinned_deep_215.py` (copy, the one number changed) → `pinned_deep_215.out` (07:13:31 UTC,
+  `date -u` in the call): T1 (2), T4, T2 at i = 0, 1, 29, T3 at i = 55, 56, 699 true, M1 false as required; T2 at i = 57
+  false, as it must be, since at δ = 215 position 57 lies in zone T (zone L is 0 … 54); the copy's header comment
+  still says 0 … 57.]
 
 ## 6. Kill criterion and verdict
 
@@ -227,6 +267,11 @@ class. Theorem D, if it holds, makes the question moot for C4.44's data.
   §8's scheme and the families F0–F2, F4 of the map, but not F3.
 - Neither outcome decides conjecture 4. Theorem D gives no fixed public data and no per-vector guarantee, so it is not
   Proposition E and Theorem I is not applied. Every record of this line should say so.
+- [2026-12-29, after the referees: both referees read Theorem D (`W3/C4-FW-REFEREE-A.md`, `W3/C4-FW-REFEREE-B.md`);
+  neither found a failing step; their corrections are entered above as dated notes. Read at the source: A, low-sampler
+  §1, §2, §5 (concentration, as asserted), §6's summation lines, §8, §9, and the statements of `pair`, `band`,
+  `forced_exact`, `shifts`; B, prefix-sampler §1–§8, low-sampler §1, §2, §5, §7–§9, the pr218 checks in part. Read by
+  neither: the estimates of C4.44 §3, §4 and §6's (9); `W3/C4-QS.md` §1 steps 5 to 7.]
 
 ## 7. What was read, what was not
 

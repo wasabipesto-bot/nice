@@ -1,0 +1,138 @@
+start 2026-12-29T07:13:32Z module Check242 (warningAsError)
+free: total 15 avail 14
+65b2b74747b5302ce84e9ffa2927d6c1d96f9db4ce29958077938c3bc3d78a15  mine/Check242.lean
+structure Lumen.Fine.Balanced {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (j t : ℕ) (u D : ℝ) : Prop
+number of parameters: 9
+fields:
+  Lumen.Fine.Balanced.start : Lumen.Law.legal d j
+  Lumen.Fine.Balanced.lo : 3 / 4 ≤ u
+  Lumen.Fine.Balanced.hi : u ≤ 1
+  Lumen.Fine.Balanced.error : D ≤ 1 / 10
+  Lumen.Fine.Balanced.budget : 20 * t ≤ 3 * p
+  Lumen.Fine.Balanced.bins : ∀ (c : Fin R), |↑(Lumen.Law.spare d j c).card / ↑p - u| ≤ D
+constructor:
+  Lumen.Fine.Balanced.mk {p R : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {j t : ℕ} {u D : ℝ}
+    (start : Lumen.Law.legal d j) (lo : 3 / 4 ≤ u) (hi : u ≤ 1) (error : D ≤ 1 / 10) (budget : 20 * t ≤ 3 * p)
+    (bins : ∀ (c : Fin R), |↑(Lumen.Law.spare d j c).card / ↑p - u| ≤ D) : Lumen.Fine.Balanced d j t u D
+def Lumen.Fine.quota : {p R : ℕ} → [NeZero R] → Lumen.Law.Path p R → ℕ → Fin R → ℕ :=
+fun {p R} [NeZero R] d a c => Lumen.Bins.available p R c - Lumen.Law.used d a c
+def Lumen.Fine.err : ℕ → ℝ → ℝ :=
+fun i a => 4 * ((3 / 2) ^ i - 1) * a
+def Lumen.Fine.partialWeight : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → ℕ → ℝ :=
+fun {p R} [NeZero p] [NeZero R] d j i => ∏ a ∈ Finset.range i, Lumen.Continue.rate d (j + a) (d (j + a))
+def Lumen.Fine.restrict : {p R m r : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Law.Lower p R r → ℕ → (Lumen.Energy.Words p R m → ℝ) → Lumen.Energy.Words p R m → ℝ :=
+fun {p R m r} [NeZero p] [NeZero R] x a f v => if Lumen.Law.legal (Lumen.Law.path x v) a then f v else 0
+def Lumen.Continue.rate : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → Lumen.Law.Letter p R → ℝ :=
+fun {p R} [NeZero p] [NeZero R] d n x =>
+  have c := Lumen.Bins.offset p R x;
+  if Lumen.Law.fresh d n x then ↑p / ↑(Lumen.Bins.available p R c - Lumen.Law.used d n c) else 0
+def Lumen.Continue.room : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → ℕ → Prop :=
+fun {p R} [NeZero p] [NeZero R] d n h =>
+  Lumen.Law.legal d n ∧ ∀ (c : Fin R), Lumen.Law.used d n c + h ≤ Lumen.Bins.available p R c
+def Lumen.Bins.available : ℕ → (R : ℕ) → [NeZero R] → Fin R → ℕ :=
+fun p R [NeZero R] c => if c = 0 then p - 1 else p
+def Lumen.Law.used : {p R : ℕ} → [NeZero R] → Lumen.Law.Path p R → ℕ → Fin R → ℕ :=
+fun {p R} [NeZero R] d n c => ∑ j ∈ Finset.range n, if Lumen.Bins.offset p R (d j) = c then 1 else 0
+def Lumen.Law.fresh : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → Lumen.Law.Letter p R → Prop :=
+fun {p R} [NeZero p] [NeZero R] d n x => x ≠ 0 ∧ ∀ j < n, d j ≠ x
+Lumen.Fine.move {p R j t : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ} {e : Lumen.Law.Path p R}
+  (h : Lumen.Fine.Balanced d j t u D) (ha : Lumen.Adjacent.agree e d j) : Lumen.Fine.Balanced e j t u D
+'Lumen.Fine.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.error_nonneg {p R j t : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) : 0 ≤ D
+'Lumen.Fine.error_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.used_mono {p R : ℕ} [NeZero R] (d : Lumen.Law.Path p R) (j i : ℕ) (c : Fin R) :
+  Lumen.Law.used d j c ≤ Lumen.Law.used d (j + i) c
+'Lumen.Fine.used_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.fraction {p R j t i : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) (hi : i ≤ t) (c : Fin R) :
+  1 / 2 ≤ ↑(Lumen.Fine.quota d (j + i) c) / ↑p ∧ |↑(Lumen.Fine.quota d (j + i) c) / ↑p - u| ≤ D + ↑t / ↑p
+'Lumen.Fine.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.half {p R j t i : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) (hi : i ≤ t) (c : Fin R) : p ≤ 2 * Lumen.Fine.quota d (j + i) c
+'Lumen.Fine.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.no_cap {p R j t i : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) (hi : i ≤ t) : Lumen.Continue.under d (j + i)
+'Lumen.Fine.no_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.ample {p R j t : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) : Lumen.Continue.room d j t
+'Lumen.Fine.ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.err_succ (i : ℕ) (a : ℝ) : Lumen.Fine.err (i + 1) a = Lumen.Fine.err i a * (3 / 2) + 2 * a
+'Lumen.Fine.err_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.small {p R j t : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) : D + ↑t / ↑p ≤ 1 / 4
+'Lumen.Fine.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.scaled_rate {p R j t i : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) (hi : i ≤ t) (hf : Lumen.Law.fresh d (j + i) (d (j + i))) :
+  |u * Lumen.Continue.rate d (j + i) (d (j + i)) - 1| ≤ 2 * (D + ↑t / ↑p)
+'Lumen.Fine.scaled_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.telescope {i : ℕ} {x y a : ℝ} (hx : |x - 1| ≤ Lumen.Fine.err i a) (hy : |y - 1| ≤ 2 * a) (ha : a ≤ 1 / 4) :
+  |x * y - 1| ≤ Lumen.Fine.err (i + 1) a
+'Lumen.Fine.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.on_legal {p R j t i : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) (hi : i ≤ t) (hl : Lumen.Law.legal d (j + i)) :
+  |u ^ i * ∏ a ∈ Finset.range i, Lumen.Continue.rate d (j + a) (d (j + a)) - 1| ≤ Lumen.Fine.err i (D + ↑t / ↑p)
+'Lumen.Fine.on_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.off_legal {p R j t i : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) (hl : ¬Lumen.Law.legal d (j + i)) :
+  ∏ a ∈ Finset.range i, Lumen.Continue.rate d (j + a) (d (j + a)) = 0
+'Lumen.Fine.off_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.relative {p R j t i : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) (hi : i ≤ t) :
+  have I := if Lumen.Law.legal d (j + i) then 1 else 0;
+  |u ^ i * ∏ a ∈ Finset.range i, Lumen.Continue.rate d (j + a) (d (j + a)) - I| ≤ Lumen.Fine.err i (D + ↑t / ↑p) * I
+'Lumen.Fine.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.average {V : Type} [Fintype V] {f g : V → ℝ} {A E : ℝ} (h : ∀ (v : V), |A * f v - g v| ≤ E * g v) :
+  |(A * Finset.univ.expect fun v => f v) - Finset.univ.expect fun v => g v| ≤ E * Finset.univ.expect fun v => g v
+'Lumen.Fine.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.weighted {p R j t : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {u D : ℝ}
+  (h : Lumen.Fine.Balanced d j t u D) (y : ℝ) (hy : 0 ≤ y) :
+  have v := if Lumen.Law.legal d (j + t) then y else 0;
+  |(u ^ t * ∏ a ∈ Finset.range t, Lumen.Continue.rate d (j + a) (d (j + a))) * y - v| ≤
+    Lumen.Fine.err t (D + ↑t / ↑p) * v
+'Lumen.Fine.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.advance {p R m k r j i : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k < m) (he : j + i = 2 * r + 2 * k) (a b : ℕ) :
+  have v := Lumen.Law.turn w k a b;
+  Lumen.Fine.partialWeight (Lumen.Law.path x v) j (i + 2) =
+    Lumen.Fine.partialWeight (Lumen.Law.path x w) j i * Lumen.Continue.density x v k
+'Lumen.Fine.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.progress {p R m k r l j t i : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) j t u D)
+  (he : j + i = 2 * r + 2 * k) (ht : i + 2 * l = t) (f : Lumen.Energy.Words p R m → ℝ)
+  (hf : ∀ (v : Lumen.Energy.Words p R m), 0 ≤ f v) :
+  |u ^ t * Lumen.Fine.partialWeight (Lumen.Law.path x w) j i * (Lumen.Continue.run x (fun v => ↑(f v)) l k w).re -
+        Lumen.Adjacent.roll (Lumen.Fine.restrict x (j + t) f) l k w| ≤
+    Lumen.Fine.err t (D + ↑t / ↑p) * Lumen.Adjacent.roll (Lumen.Fine.restrict x (j + t) f) l k w
+'Lumen.Fine.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.transfer {p R m k r l : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m)
+  (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * l) u D) (f : Lumen.Energy.Words p R m → ℝ)
+  (hf : ∀ (v : Lumen.Energy.Words p R m), 0 ≤ f v) :
+  have M := Lumen.Adjacent.roll (Lumen.Fine.restrict x (2 * r + 2 * k + 2 * l) f) l k w;
+  |u ^ (2 * l) * (Lumen.Continue.run x (fun v => ↑(f v)) l k w).re - M| ≤ Lumen.Fine.err (2 * l) (D + ↑(2 * l) / ↑p) * M
+'Lumen.Fine.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.certain {p R m k r l : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m)
+  (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * l) u D) :
+  Lumen.Continue.run x (fun x => 1) l k w = 1
+'Lumen.Fine.certain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.unmask_aux {p R m k r l n j t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) j t u D)
+  (hj : j ≤ 2 * r + 2 * k) (ha : j ≤ 2 * r + 2 * n) (hb : 2 * r + 2 * n ≤ j + t) (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Continue.run x (Lumen.Continue.mask x n f) l k w = Lumen.Continue.run x f l k w
+'Lumen.Fine.unmask_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.unmask {p R m k r l n : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m)
+  (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * l) u D) (hn : n ≤ l)
+  (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Continue.run x (Lumen.Continue.mask x (k + n) f) l k w = Lumen.Continue.run x f l k w
+'Lumen.Fine.unmask' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fine.unrestricted {p R m k r l : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m)
+  (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * l) u D) (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Law.draw x f l k w = Lumen.Continue.run x f l k w
+'Lumen.Fine.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.33 GiB (2445880 KiB), exit 0
+rc 0 end 2026-12-29T07:13:34Z
