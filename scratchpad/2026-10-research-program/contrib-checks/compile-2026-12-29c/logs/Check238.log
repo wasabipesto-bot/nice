@@ -1,0 +1,238 @@
+start 2026-12-29T06:14:53Z module Check238 (warningAsError)
+free: total 15 avail 14
+fb6ceb485c5ed39c521eda233e52ba67e4002ce7f45e0c2a556b8e29f19cc47d  mine/Check238.lean
+def Lumen.Family.center : {p R : ℕ} → ℕ → Lumen.Family.Test p R → ℝ :=
+fun {p R} i z =>
+  if z.weightedCenter = true then (∑ a, z.w a) * ∏ q, Lumen.Family.density (p * R) (min i (z.due q))
+  else Lumen.Family.density (p * R) i ^ z.arity
+def Lumen.Moving.step : ℕ → ℝ :=
+fun b => 2 / ↑b
+def Lumen.Moving.amp : {p R : ℕ} → Lumen.Family.Test p R → ℝ :=
+fun {p R} z => if z.weightedCenter = true then ∑ a, z.w a else 1
+def Lumen.Moving.age : {p R : ℕ} → (z : Lumen.Family.Test p R) → ℕ → Fin z.arity → ℕ :=
+fun {p R} z i q => if z.weightedCenter = true then min i (z.due q) else i
+def Lumen.Moving.coord : {p R : ℕ} → (z : Lumen.Family.Test p R) → ℕ → Fin z.arity → ℝ :=
+fun {p R} z i q => Lumen.Family.density (p * R) (Lumen.Moving.age z i q)
+def Lumen.Moving.moves : {p R : ℕ} → (z : Lumen.Family.Test p R) → ℕ → Fin z.arity → Prop :=
+fun {p R} z i q => z.weightedCenter = false ∨ i < z.due q
+def Lumen.Moving.active : {p R : ℕ} → (z : Lumen.Family.Test p R) → ℕ → Finset (Fin z.arity) :=
+fun {p R} z i => Finset.filter (Lumen.Moving.moves z i) Finset.univ
+def Lumen.Moving.linear : {p R : ℕ} → Lumen.Family.Test p R → ℕ → ℕ → ℝ :=
+fun {p R} z j i =>
+  2 * ↑(Lumen.Moving.active z i).card * Lumen.Family.center j z / (↑(p * R) * Lumen.Family.density (p * R) j)
+def Lumen.Moving.budget : {p R : ℕ} → Lumen.Family.Test p R → ℕ → ℕ → ℝ :=
+fun {p R} z j i =>
+  4 * Lumen.Moving.amp z * ↑(Lumen.Moving.active z i).card * (↑z.arity - 1) * ↑(i + 1 - j) / ↑(p * R) ^ 2
+def Lumen.Moving.alive : {p R : ℕ} →
+  [NeZero p] → [NeZero R] → (z : Lumen.Family.Test p R) → ℕ → Lumen.Law.Path p R → Fin z.atoms → Prop :=
+fun {p R} [NeZero p] [NeZero R] z i d a => ∀ (q : Fin z.arity), z.digits a q ∈ Lumen.Adjacent.history i d (z.due q)
+def Lumen.Moving.hit : {p R : ℕ} → (z : Lumen.Family.Test p R) → ℕ → Lumen.Law.Path p R → Fin z.atoms → Prop :=
+fun {p R} z i d a => ∃ q, i < z.due q ∧ (d (2 * i) = z.digits a q ∨ d (2 * i + 1) = z.digits a q)
+def Lumen.Moving.value : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Family.Test p R → ℕ → Lumen.Law.Path p R → ℝ :=
+fun {p R} [NeZero p] [NeZero R] z i d => ∑ a, z.w a * if Lumen.Moving.alive z i d a then 1 else 0
+def Lumen.Moving.lost : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Family.Test p R → ℕ → Lumen.Law.Path p R → ℝ :=
+fun {p R} [NeZero p] [NeZero R] z i d => ∑ a, if Lumen.Moving.alive z i d a ∧ Lumen.Moving.hit z i d a then z.w a else 0
+def Lumen.Moving.dev : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Family.Test p R → ℕ → Lumen.Law.Path p R → ℝ :=
+fun {p R} [NeZero p] [NeZero R] z i d => Lumen.Moving.value z i d - Lumen.Family.center i z
+def Lumen.Moving.change : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Family.Test p R → ℕ → Lumen.Law.Path p R → ℝ :=
+fun {p R} [NeZero p] [NeZero R] z i d =>
+  Lumen.Family.center i z - Lumen.Family.center (i + 1) z - Lumen.Moving.lost z i d
+def Lumen.Moving.payoff : {p R m r : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Family.Test p R → ℕ → ℝ → Lumen.Law.Pay p R r m :=
+fun {p R m r} [NeZero p] [NeZero R] z i t =>
+  Lumen.Law.exponentialTest ∅ Finset.univ z.w z.digits (fun x => z.due) t (Lumen.Family.center i z)
+def Lumen.Moving.exponential : {p R : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Family.Test p R → ℕ → ℝ → Lumen.Law.Path p R → ℂ :=
+fun {p R} [NeZero p] [NeZero R] z i t d => ↑(Real.exp (t * Lumen.Moving.dev z i d))
+def Lumen.Moving.contribution : {p R : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Family.Test p R → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ → ℝ :=
+fun {p R} [NeZero p] [NeZero R] z r m k n c y t =>
+  have x := Lumen.Bins.low p R r m c y;
+  have w := Lumen.Energy.words p R r m c y;
+  have M := Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k);
+  (↑M *
+      Lumen.Continue.run x
+        (Lumen.Continue.mask x (k + n) fun v =>
+          have d := Lumen.Law.path x v;
+          ↑(Real.exp (t * Lumen.Moving.dev z (r + k + n) d) * (Real.exp (t * Lumen.Moving.change z (r + k + n) d) - 1)))
+        (n + 1) k w).re
+def Lumen.Moving.originalSum : {p R n : ℕ} →
+  [NeZero p] → [NeZero R] → {s : ℕ} → ℕ → ℕ → ℕ → ℕ → ℝ → Lumen.Family.Tests p R n s → ℝ :=
+fun {p R n} [NeZero p] [NeZero R] {s} i m c a₀ t Z =>
+  ∑ x, (Lumen.Law.observed p R (i - m) m c a₀ (Lumen.Moving.payoff (Z x.2) i (Lumen.Family.sign t x.1))).re
+def Lumen.Moving.changes : {p R n : ℕ} →
+  [NeZero p] → [NeZero R] → {s : ℕ} → ℕ → ℕ → ℕ → ℕ → ℝ → Lumen.Family.Tests p R n s → ℝ :=
+fun {p R n} [NeZero p] [NeZero R] {s} i m c a₀ t Z =>
+  ∑ x,
+    Finset.univ.expect fun a =>
+      Lumen.Moving.contribution (Z x.2) (i + 1 - m) m (m - (n + 1)) n c (a₀ + p * ↑a) (Lumen.Family.sign t x.1)
+def Lumen.Moving.Estimate : {p R n : ℕ} →
+  [NeZero p] → [NeZero R] → {s : ℕ} → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ → Lumen.Family.Tests p R n s → Prop :=
+fun {p R n} [NeZero p] [NeZero R] {s} i m m' c c' a₀ N t Z =>
+  ∃ E,
+    0 ≤ E ∧
+      E ^ N ≤ 1 / ↑p ^ i ∧
+        Lumen.Moving.originalSum (i + 1) m c a₀ t Z ≤
+          Lumen.Moving.originalSum i m' c' a₀ t Z + Lumen.Moving.changes i m c a₀ t Z + 2 * E
+Lumen.Moving.variation {α : Type} {f g : α → ℝ} (s : Finset α) (hg : ∀ (a : α), 0 ≤ g a) (hgf : ∀ (a : α), g a ≤ f a)
+  (hf : ∀ (a : α), f a ≤ 1) : ∏ a ∈ s, f a - ∏ a ∈ s, g a ∈ Set.Icc 0 (∑ a ∈ s, (f a - g a))
+'Lumen.Moving.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.remainder {α : Type} {f g h : α → ℝ} (s : Finset α) (c : α → ℝ) (e : ℝ) (hg : ∀ (a : α), 0 ≤ g a)
+  (hgf : ∀ (a : α), g a ≤ f a) (hfh : ∀ (a : α), f a ≤ h a) (hh : ∀ (a : α), h a ≤ 1) (he : ∀ (a : α), h a - g a ≤ e)
+  (hc : ∀ (a : α), c a * h a = f a - g a) :
+  (∑ a ∈ s, c a) * ∏ a ∈ s, h a - (∏ a ∈ s, f a - ∏ a ∈ s, g a) ∈ Set.Icc 0 ((∑ a ∈ s, (f a - g a)) * (↑s.card - 1) * e)
+'Lumen.Moving.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.step_nonneg (b : ℕ) : 0 ≤ Lumen.Moving.step b
+'Lumen.Moving.step_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.diff {i j : ℕ} (h : j ≤ i) (b : ℕ) :
+  Lumen.Family.density b j - Lumen.Family.density b i = ↑(i - j) * Lumen.Moving.step b
+'Lumen.Moving.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.decrease {i j : ℕ} (h : j ≤ i) (b : ℕ) : Lumen.Family.density b i ≤ Lumen.Family.density b j
+'Lumen.Moving.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.strict {i b : ℕ} (h : 2 * i < b) : 0 < Lumen.Family.density b i
+'Lumen.Moving.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.amp_range {p R : ℕ} (z : Lumen.Family.Test p R) : Lumen.Moving.amp z ∈ Set.Icc 0 1
+'Lumen.Moving.amp_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.factored {p R : ℕ} (z : Lumen.Family.Test p R) (i : ℕ) :
+  Lumen.Family.center i z = Lumen.Moving.amp z * ∏ q, Lumen.Moving.coord z i q
+'Lumen.Moving.factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.coord_le {p R i j : ℕ} (z : Lumen.Family.Test p R) (q : Fin z.arity) (h : j ≤ i) :
+  Lumen.Moving.coord z i q ≤ Lumen.Moving.coord z j q
+'Lumen.Moving.coord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.coord_range {p R i : ℕ} (z : Lumen.Family.Test p R) (q : Fin z.arity) (h : 2 * i ≤ p * R) :
+  Lumen.Moving.coord z i q ∈ Set.Icc 0 1
+'Lumen.Moving.coord_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.coord_bound {p R i j : ℕ} (z : Lumen.Family.Test p R) (q : Fin z.arity) (h : j ≤ i) :
+  Lumen.Moving.coord z j q - Lumen.Moving.coord z i q ≤ ↑(i - j) * Lumen.Moving.step (p * R)
+'Lumen.Moving.coord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.moving {p R i j : ℕ} (z : Lumen.Family.Test p R) (q : Fin z.arity) (hj : j ≤ i)
+  (hm : Lumen.Moving.moves z i q) :
+  Lumen.Moving.coord z j q = Lumen.Family.density (p * R) j ∧
+    Lumen.Moving.coord z (i + 1) q = Lumen.Family.density (p * R) (i + 1)
+'Lumen.Moving.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.fixed {p R i : ℕ} (z : Lumen.Family.Test p R) (q : Fin z.arity) (hm : ¬Lumen.Moving.moves z i q) :
+  Lumen.Moving.coord z (i + 1) q = Lumen.Moving.coord z i q
+'Lumen.Moving.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.delta {p R : ℕ} (z : Lumen.Family.Test p R) (i : ℕ) (q : Fin z.arity) :
+  Lumen.Moving.coord z i q - Lumen.Moving.coord z (i + 1) q =
+    if Lumen.Moving.moves z i q then Lumen.Moving.step (p * R) else 0
+'Lumen.Moving.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.total_delta {p R : ℕ} (z : Lumen.Family.Test p R) (i : ℕ) :
+  ∑ q, (Lumen.Moving.coord z i q - Lumen.Moving.coord z (i + 1) q) =
+    ↑(Lumen.Moving.active z i).card * Lumen.Moving.step (p * R)
+'Lumen.Moving.total_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.ratio {p R i : ℕ} (z : Lumen.Family.Test p R) (h : 2 * i < p * R) :
+  Lumen.Family.center (i + 1) z =
+    Lumen.Family.center i z *
+      (Lumen.Family.density (p * R) (i + 1) / Lumen.Family.density (p * R) i) ^ (Lumen.Moving.active z i).card
+'Lumen.Moving.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.first_step {p R i : ℕ} (z : Lumen.Family.Test p R) (hi : 2 * (i + 1) ≤ p * R) :
+  Lumen.Family.center i z - Lumen.Family.center (i + 1) z ∈
+    Set.Icc 0 (Lumen.Moving.amp z * (↑(Lumen.Moving.active z i).card * Lumen.Moving.step (p * R)))
+'Lumen.Moving.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.block_bound {p R i j : ℕ} (z : Lumen.Family.Test p R) (hj : j ≤ i) (hi : 2 * i ≤ p * R) :
+  Lumen.Family.center j z - Lumen.Family.center i z ∈
+    Set.Icc 0 (Lumen.Moving.amp z * (↑z.arity * (↑(i - j) * Lumen.Moving.step (p * R))))
+'Lumen.Moving.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.correction {p R i j : ℕ} (z : Lumen.Family.Test p R) (hj : j ≤ i) (hi : 2 * (i + 1) ≤ p * R) :
+  Lumen.Moving.linear z j i - (Lumen.Family.center i z - Lumen.Family.center (i + 1) z) ∈
+    Set.Icc 0 (Lumen.Moving.budget z j i)
+'Lumen.Moving.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.letter_step {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (t i : ℕ) (x : Lumen.Law.Letter p R) :
+  x ∈ Lumen.Adjacent.history (i + 1) d t ↔
+    x ∈ Lumen.Adjacent.history i d t ∧ ¬(i < t ∧ (d (2 * i) = x ∨ d (2 * i + 1) = x))
+'Lumen.Moving.letter_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.alive_step {p R : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (i : ℕ) (d : Lumen.Law.Path p R)
+  (a : Fin z.atoms) : Lumen.Moving.alive z (i + 1) d a ↔ Lumen.Moving.alive z i d a ∧ ¬Lumen.Moving.hit z i d a
+'Lumen.Moving.alive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.exact_loss {p R : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (i : ℕ) (d : Lumen.Law.Path p R) :
+  Lumen.Moving.value z i d - Lumen.Moving.value z (i + 1) d = Lumen.Moving.lost z i d
+'Lumen.Moving.exact_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.actual_change {p R : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (i : ℕ)
+  (d : Lumen.Law.Path p R) : Lumen.Moving.dev z i d + Lumen.Moving.change z i d = Lumen.Moving.dev z (i + 1) d
+'Lumen.Moving.actual_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.sandwich {p R i j : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (d : Lumen.Law.Path p R)
+  (hj : j ≤ i) (hi : 2 * (i + 1) ≤ p * R) :
+  Lumen.Moving.linear z j i - Lumen.Moving.lost z i d - Lumen.Moving.change z i d ∈
+    Set.Icc 0 (Lumen.Moving.budget z j i)
+'Lumen.Moving.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.dev_eq {p R i : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) {d e : Lumen.Law.Path p R}
+  (hd : Lumen.Adjacent.agree d e (2 * i)) : Lumen.Moving.dev z i d = Lumen.Moving.dev z i e
+'Lumen.Moving.dev_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.payoff_eq {p R m r : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (t : ℝ)
+  (x : Lumen.Law.Lower p R r) (v : Lumen.Energy.Words p R m) :
+  Lumen.Moving.payoff z (r + m) t x v = ↑(Real.exp (t * Lumen.Moving.dev z (r + m) (Lumen.Law.path x v)))
+'Lumen.Moving.payoff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.as_paid {p R i j k n m r : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (a₀ c : ℕ) (t : ℝ)
+  (hi : r + m = i) (hk : m - k = n) (hj : r + k = j) :
+  Lumen.Law.drawn p R r m k c a₀ (Lumen.Moving.payoff z i t) =
+    Finset.univ.expect fun a => Lumen.Adjacent.paid p R r m k c (a₀ + p * ↑a) n (Lumen.Moving.exponential z i t)
+'Lumen.Moving.as_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.one_root {p R k n m r r' m' k' c c' : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (he : r + k = r' + k')
+  (hk : k + n + 1 = m) (hk' : k' + n = m') (hp : p / 2 + 2 * (n + 1) + 1 ≤ p)
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (y : ℕ)
+  (z : Lumen.Family.Test p R) (t : ℝ) :
+  (Lumen.Adjacent.paid p R r m k c y (n + 1) (Lumen.Moving.exponential z (r + k + n + 1) t) -
+        Lumen.Adjacent.paid p R r' m' k' c' y n (Lumen.Moving.exponential z (r + k + n) t)).re ≤
+    Lumen.Moving.contribution z r m k n c y t
+'Lumen.Moving.one_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.draw_step {p R k n m r r' m' k' c c' : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (he : r + k = r' + k')
+  (hk : k + n + 1 = m) (hk' : k' + n = m') (hp : p / 2 + 2 * (n + 1) + 1 ≤ p)
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (a₀ : ℕ)
+  (z : Lumen.Family.Test p R) (t : ℝ) :
+  (Lumen.Law.drawn p R r m k c a₀ (Lumen.Moving.payoff z (r + k + n + 1) t) -
+        Lumen.Law.drawn p R r' m' k' c' a₀ (Lumen.Moving.payoff z (r + k + n) t)).re ≤
+    Finset.univ.expect fun a => Lumen.Moving.contribution z r m k n c (a₀ + p * ↑a) t
+'Lumen.Moving.draw_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.with_errors {a b u v : ℂ} {d : ℝ} (h : (u - v).re ≤ d) : a.re - b.re ≤ d + ‖a - u‖ + ‖b - v‖
+'Lumen.Moving.with_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.slot_step {p R i n m m' c c' : ℕ} [NeZero p] [NeZero R] {s : ℕ} (hc : p.Coprime R)
+  (hp : p / 2 + 2 * (n + 1) + 1 ≤ p) (hm : n + 1 ≤ m) (hu : m ≤ i + 1) (hm' : n ≤ m') (hu' : m' ≤ i)
+  (hi : R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)]) (hi' : R ^ i * c' ≡ 1 [MOD p ^ i]) (a₀ : ℕ) (t : ℝ)
+  (Z : Lumen.Family.Tests p R n s) (x : Lumen.Family.Slot p R n s) :
+  (Lumen.Law.observed p R (i + 1 - m) m c a₀ (Lumen.Moving.payoff (Z x.2) (i + 1) (Lumen.Family.sign t x.1))).re -
+      (Lumen.Law.observed p R (i - m') m' c' a₀ (Lumen.Moving.payoff (Z x.2) i (Lumen.Family.sign t x.1))).re ≤
+    (Finset.univ.expect fun a =>
+          Lumen.Moving.contribution (Z x.2) (i + 1 - m) m (m - (n + 1)) n c (a₀ + p * ↑a) (Lumen.Family.sign t x.1)) +
+        ‖Lumen.Family.pairedGap (i + 1) m (n + 1) c a₀ t Z x‖ +
+      ‖Lumen.Family.pairedGap i m' n c' a₀ t Z x‖
+'Lumen.Moving.slot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.signed_step {p R i n m m' c c' : ℕ} [NeZero p] [NeZero R] {s : ℕ} (hc : p.Coprime R)
+  (hp : p / 2 + 2 * (n + 1) + 1 ≤ p) (hm : n + 1 ≤ m) (hu : m ≤ i + 1) (hm' : n ≤ m') (hu' : m' ≤ i)
+  (hi : R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)]) (hi' : R ^ i * c' ≡ 1 [MOD p ^ i]) (a₀ : ℕ) (t : ℝ)
+  (Z : Lumen.Family.Tests p R n s) :
+  Lumen.Moving.originalSum (i + 1) m c a₀ t Z - Lumen.Moving.originalSum i m' c' a₀ t Z ≤
+    Lumen.Moving.changes i m c a₀ t Z + ∑ x, ‖Lumen.Family.pairedGap (i + 1) m (n + 1) c a₀ t Z x‖ +
+      ∑ x, ‖Lumen.Family.pairedGap i m' n c' a₀ t Z x‖
+'Lumen.Moving.signed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.combine {p R i n m m' c c' : ℕ} [NeZero p] [NeZero R] {s N : ℕ} (hc : p.Coprime R)
+  (hp : p / 2 + 2 * (n + 1) + 1 ≤ p) (hm : n + 1 ≤ m) (hu : m ≤ i + 1) (hm' : n ≤ m') (hu' : m' ≤ i)
+  (hi : R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)]) (hi' : R ^ i * c' ≡ 1 [MOD p ^ i]) (a₀ : ℕ) (t : ℝ)
+  (Z : Lumen.Family.Tests p R n s)
+  (el : (∑ x, ‖Lumen.Family.pairedGap (i + 1) m (n + 1) c a₀ t Z x‖) ^ N ≤ 1 / ↑p ^ (i + 1))
+  (es : (∑ x, ‖Lumen.Family.pairedGap i m' n c' a₀ t Z x‖) ^ N ≤ 1 / ↑p ^ i) :
+  Lumen.Moving.Estimate i m m' c c' a₀ N t Z
+'Lumen.Moving.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.depth_succ {p i : ℕ} (hd : Lumen.Family.Depth p i) : Lumen.Family.Depth p (i + 1)
+'Lumen.Moving.depth_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.space {p n N D : ℕ} (hp : 0 < p) (hn : 1 ≤ N) (he : n + 1 ≤ D) (h : Lumen.Family.Ready p N D) :
+  p / 2 + 2 * (n + 1) + 1 ≤ p
+'Lumen.Moving.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.fixed_estimate {p R i c c' : ℕ} [NeZero p] [NeZero R] {s a₀ : ℕ} {K : ℝ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ^ 2 ≤ p ^ 15) (hs : s ≤ p * R)
+  (hi : 2 * (i + 1) ≤ p * R) (hd : Lumen.Family.Depth p i) (h : Lumen.Family.Ready p 1 (9 * (800 + 46)))
+  (hv : R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)]) (hv' : R ^ i * c' ≡ 1 [MOD p ^ i]) (hk : 0 ≤ K)
+  (hk' : K ≤ Real.log ↑p / 100) (Z : Lumen.Family.Tests p R 800 s) (u : ℕ) :
+  Lumen.Moving.Estimate i ((i + 1) / 100) (i / 100) c c' a₀ 1000 (Lumen.Family.temperature p (p * R) s u K) Z
+'Lumen.Moving.fixed_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.variable_estimate {p R i c c' : ℕ} [NeZero p] [NeZero R] {s a₀ : ℕ} {K : ℝ} {A : ℕ} (hp : Nat.Prime p)
+  (hp' : 5 ≤ p) (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ≤ p ^ A) (hs : s ≤ p * R)
+  (hi : 2 * (i + 1) ≤ p * R) (hd : Lumen.Family.Depth p i)
+  (h : Lumen.Family.Ready p (A + 1) ((A + 1) * (Lumen.Family.block A + 46)))
+  (hv : R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)]) (hv' : R ^ i * c' ≡ 1 [MOD p ^ i]) (hk : 0 ≤ K)
+  (hk' : K ≤ Real.log ↑p / 100) (Z : Lumen.Family.Tests p R (Lumen.Family.block A) s) (u : ℕ) :
+  Lumen.Moving.Estimate i ((i + 1) / (100 * (A + 1))) (i / (100 * (A + 1))) c c' a₀ (1000 * (A + 1))
+    (Lumen.Family.temperature p (p * R) s u K) Z
+'Lumen.Moving.variable_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.37 GiB (2481656 KiB), exit 0
+rc 0 end 2026-12-29T06:14:55Z

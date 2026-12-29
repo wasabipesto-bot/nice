@@ -1,0 +1,9 @@
+GRID (contributor's ranges, my definitions)
+  stats {'cases': 10984, 'ij_cases': 46464, 'inactive': 12810, 'pos_err': 21222, 'ratio_fail': 0, 'first_fail': 0, 'block_fail': 0, 'lower_fail': 0, 'upper_fail': 0}
+  mutants (failures) {'M1_dead_i_active': 1960, 'M2_a_eq_k': 4408, 'M3_ord_resp_vs_C448': 2492, 'M3_ord_resp_all_late': 0, 'M4_half_const': 4603, 'M5_lower_reversed': 21222, 'M1_times_(i+1)': 7680}
+  first failing case M1 (6, 0, 1, (0,), '2/3')
+  first failing case M2 (6, 0, 1, (0,), '2/3')
+  first failing case M3 (6, 0, 1, (0,))
+  first failing case M4 (6, 1, 0, 2, (0, 0), False, '1/3')
+  first failing case M5 (6, 0, 0, 2, (0, 0), False, '1/3')
+  sharpest err/bound 11/12 0.9166666666666666 (13, 5, 0, 2, (0, 0), False, '1/3')

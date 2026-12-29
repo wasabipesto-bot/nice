@@ -1,0 +1,9 @@
+WIDE b <= 20
+  stats {'cases': 477104, 'ij_cases': 2197172, 'inactive': 124348, 'pos_err': 1450216, 'ratio_fail': 0, 'first_fail': 0, 'block_fail': 0, 'lower_fail': 0, 'upper_fail': 0}
+  mutants (failures) {'M1_dead_i_active': 110188, 'M2_a_eq_k': 191636, 'M3_ord_resp_vs_C448': 105016, 'M3_ord_resp_all_late': 0, 'M4_half_const': 114961, 'M5_lower_reversed': 1450216, 'M1_times_(i+1)': 478992}
+  first failing case M1 (2, 0, 1, (0,), '1/3')
+  first failing case M2 (2, 0, 1, (0,), '1/3')
+  first failing case M3 (2, 0, 1, (0,))
+  first failing case M4 (4, 1, 0, 2, (0, 0), False, '1')
+  first failing case M5 (2, 0, 0, 2, (0, 0), False, '1')
+  sharpest err/bound 19/20 0.95 (20, 9, 0, 2, (0, 0), False, '1')
