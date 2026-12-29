@@ -1,0 +1,9 @@
+loss case p R j n a0 = 23 2 5 0 2 | lambda_j = 18/23 | 20(n+1) <= p: True
+  E_j = 2982208729277/3687434150400 = 0.8087490129019661 | bad retained roots 40999 of 279841
+  projected short = 1.2495419055630848  long = 1.2461352270792143  z = 148035889/43454611200 = 0.003406678483870545
+  roots with Z>0: 54  of which bad: 54
+  loss: 0 <= z: True  z <= E_j: True
+  nu_q 1 = 1.2495419055630848  nu_(q+1) 1 = 1.246276242780672  e_q = 0.0  e_(q+1) = 0.00014101570145769795
+  observed_loss: nu_(q+1) >= nu_q - E - (e_q+e_(q+1)): True  slack in it: 0.8056243658210109
+  mutant H_0 over p-1: E = 0.8087490129019661  differs: False  loss still holds: True
+  mutant lambda = 1-j/B: E = 1.2495419055630848  differs: True  retained roots mutant-bad with all recorded bin |delta| < 1/10: 35210

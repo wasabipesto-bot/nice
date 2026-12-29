@@ -1,0 +1,22 @@
+case p R j n | roots | RF-long-stop vs RF-short | KD-short vs RF-short | LN splits tested, LN diffs | Z<0 | Z>Mj | Z!=exit | slack&Z>0 | slack roots with Mj>0 | Z>0 roots | partial
+case 7 4 1 0 | 7 | 0 0 4 0 0 0 0 0 0 0 0 | LN roots per split 49 | roots with positive short mass 5 positive shared paths 5
+case 7 4 1 1 | 7 | 0 0 4 0 0 0 0 0 0 5 5 | LN roots per split 49 | roots with positive short mass 5 positive shared paths 196
+case 7 4 1 2 | 7 | 0 0 4 0 0 0 0 0 0 5 5 | LN roots per split 3 | roots with positive short mass 5 positive shared paths 5455
+case 7 4 2 0 | 49 | 0 0 9 0 0 0 0 0 0 5 0 | LN roots per split 60 | roots with positive short mass 28 positive shared paths 28
+case 7 4 2 1 | 49 | 0 0 9 0 0 0 0 0 0 23 23 | LN roots per split 60 | roots with positive short mass 23 positive shared paths 794
+case 7 6 1 0 | 7 | 0 0 4 0 0 0 0 0 0 0 0 | LN roots per split 49 | roots with positive short mass 5 positive shared paths 5
+case 7 6 1 1 | 7 | 0 0 4 0 0 0 0 0 0 5 5 | LN roots per split 49 | roots with positive short mass 5 positive shared paths 182
+case 7 6 1 2 | 7 | 0 0 4 0 0 0 0 0 0 5 5 | LN roots per split 3 | roots with positive short mass 5 positive shared paths 6030
+case 7 6 2 0 | 49 | 0 0 9 0 0 0 0 0 0 5 0 | LN roots per split 60 | roots with positive short mass 26 positive shared paths 26
+case 7 6 2 1 | 49 | 0 0 9 0 0 0 0 0 0 21 21 | LN roots per split 60 | roots with positive short mass 21 positive shared paths 887
+case 7 5 1 0 | 7 | 0 0 4 0 0 0 0 0 0 0 0 | LN roots per split 49 | roots with positive short mass 5 positive shared paths 5
+case 7 5 1 1 | 7 | 0 0 4 0 0 0 0 0 0 5 5 | LN roots per split 49 | roots with positive short mass 5 positive shared paths 203
+case 7 5 1 2 | 7 | 0 0 4 0 0 0 0 0 0 5 5 | LN roots per split 3 | roots with positive short mass 5 positive shared paths 6627
+case 7 5 2 0 | 49 | 0 0 9 0 0 0 0 0 0 5 0 | LN roots per split 60 | roots with positive short mass 29 positive shared paths 29
+case 7 5 2 1 | 49 | 0 0 9 0 0 0 0 0 0 24 24 | LN roots per split 60 | roots with positive short mass 24 positive shared paths 897
+case 7 2 1 0 | 7 | 0 0 4 0 0 0 0 0 0 1 0 | LN roots per split 49 | roots with positive short mass 5 positive shared paths 5
+case 7 2 1 1 | 7 | 0 0 4 0 0 0 0 0 0 4 4 | LN roots per split 49 | roots with positive short mass 4 positive shared paths 126
+case 7 2 1 2 | 7 | 0 0 4 0 0 0 0 0 0 4 0 | LN roots per split 3 | roots with positive short mass 4 positive shared paths 1020
+case 7 2 2 0 | 49 | 0 0 9 0 0 0 0 0 0 14 0 | LN roots per split 60 | roots with positive short mass 19 positive shared paths 19
+case 7 2 2 1 | 49 | 0 0 9 0 0 0 0 0 0 5 0 | LN roots per split 60 | roots with positive short mass 5 positive shared paths 120
+TOTAL differences (RF long/short, KD/RF, LN, Z<0, Z>Mj, Z!=exit, slack&Z>0): [0, 0, 0, 0, 0, 0, 0]

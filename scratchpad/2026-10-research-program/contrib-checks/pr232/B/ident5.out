@@ -1,0 +1,32 @@
+case p R j n | roots | RF-long-stop vs RF-short | KD-short vs RF-short | LN splits tested, LN diffs | Z<0 | Z>Mj | Z!=exit | slack&Z>0 | slack roots with Mj>0 | Z>0 roots | partial
+case 5 4 1 0 | 5 | 0 0 4 0 0 0 0 0 0 1 0 | LN roots per split 25 | roots with positive short mass 3 positive shared paths 3
+case 5 4 1 1 | 5 | 0 0 4 0 0 0 0 0 0 2 2 | LN roots per split 25 | roots with positive short mass 2 positive shared paths 50
+case 5 4 1 2 | 5 | 0 0 4 0 0 0 0 0 0 2 2 | LN roots per split 25 | roots with positive short mass 2 positive shared paths 384
+case 5 4 2 0 | 25 | 0 0 9 0 0 0 0 0 0 7 0 | LN roots per split 60 | roots with positive short mass 10 positive shared paths 10
+case 5 4 2 1 | 25 | 0 0 9 0 0 0 0 0 0 3 3 | LN roots per split 60 | roots with positive short mass 3 positive shared paths 60
+case 5 4 2 2 | 25 | 0 0 9 0 0 0 0 0 0 3 0 | LN roots per split 25 | roots with positive short mass 3 positive shared paths 160
+case 5 6 1 0 | 5 | 0 0 4 0 0 0 0 0 0 0 0 | LN roots per split 25 | roots with positive short mass 3 positive shared paths 3
+case 5 6 1 1 | 5 | 0 0 4 0 0 0 0 0 0 3 3 | LN roots per split 25 | roots with positive short mass 3 positive shared paths 75
+case 5 6 1 2 | 5 | 0 0 4 0 0 0 0 0 0 3 3 | LN roots per split 25 | roots with positive short mass 3 positive shared paths 920
+case 5 6 2 0 | 25 | 0 0 9 0 0 0 0 0 0 5 0 | LN roots per split 60 | roots with positive short mass 15 positive shared paths 15
+case 5 6 2 1 | 25 | 0 0 9 0 0 0 0 0 0 10 10 | LN roots per split 60 | roots with positive short mass 10 positive shared paths 198
+case 5 6 2 2 | 25 | 0 0 9 0 0 0 0 0 0 10 10 | LN roots per split 25 | roots with positive short mass 10 positive shared paths 1535
+case 5 2 1 0 | 5 | 0 0 4 0 0 0 0 0 0 3 0 | LN roots per split 25 | roots with positive short mass 3 positive shared paths 3
+case 5 2 1 1 | 5 | 0 0 4 0 0 0 0 0 0 0 0 | LN roots per split 25 | roots with positive short mass 0 positive shared paths 0
+case 5 2 1 2 | 5 | 0 0 4 0 0 0 0 0 0 0 0 | LN roots per split 25 | roots with positive short mass 0 positive shared paths 0
+case 5 2 2 0 | 25 | 0 0 9 0 0 0 0 0 0 0 0 | LN roots per split 60 | roots with positive short mass 0 positive shared paths 0
+case 5 2 2 1 | 25 | 0 0 9 0 0 0 0 0 0 0 0 | LN roots per split 60 | roots with positive short mass 0 positive shared paths 0
+case 5 2 2 2 | 25 | 0 0 9 0 0 0 0 0 0 0 0 | LN roots per split 25 | roots with positive short mass 0 positive shared paths 0
+case 5 3 1 0 | 5 | 0 0 4 0 0 0 0 0 0 3 0 | LN roots per split 25 | roots with positive short mass 3 positive shared paths 3
+case 5 3 1 1 | 5 | 0 0 4 0 0 0 0 0 0 0 0 | LN roots per split 25 | roots with positive short mass 0 positive shared paths 0
+case 5 3 1 2 | 5 | 0 0 4 0 0 0 0 0 0 0 0 | LN roots per split 25 | roots with positive short mass 0 positive shared paths 0
+case 5 3 2 0 | 25 | 0 0 9 0 0 0 0 0 0 0 0 | LN roots per split 60 | roots with positive short mass 0 positive shared paths 0
+case 5 3 2 1 | 25 | 0 0 9 0 0 0 0 0 0 0 0 | LN roots per split 60 | roots with positive short mass 0 positive shared paths 0
+case 5 3 2 2 | 25 | 0 0 9 0 0 0 0 0 0 0 0 | LN roots per split 25 | roots with positive short mass 0 positive shared paths 0
+case 5 7 1 0 | 5 | 0 0 4 0 0 0 0 0 0 0 0 | LN roots per split 25 | roots with positive short mass 3 positive shared paths 3
+case 5 7 1 1 | 5 | 0 0 4 0 0 0 0 0 0 3 3 | LN roots per split 25 | roots with positive short mass 3 positive shared paths 75
+case 5 7 1 2 | 5 | 0 0 4 0 0 0 0 0 0 3 3 | LN roots per split 25 | roots with positive short mass 3 positive shared paths 1162
+case 5 7 2 0 | 25 | 0 0 9 0 0 0 0 0 0 5 0 | LN roots per split 60 | roots with positive short mass 15 positive shared paths 15
+case 5 7 2 1 | 25 | 0 0 9 0 0 0 0 0 0 10 10 | LN roots per split 60 | roots with positive short mass 10 positive shared paths 221
+case 5 7 2 2 | 25 | 0 0 9 0 0 0 0 0 0 10 10 | LN roots per split 25 | roots with positive short mass 10 positive shared paths 2358
+TOTAL differences (RF long/short, KD/RF, LN, Z<0, Z>Mj, Z!=exit, slack&Z>0): [0, 0, 0, 0, 0, 0, 0]

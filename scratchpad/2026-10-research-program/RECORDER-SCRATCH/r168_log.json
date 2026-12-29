@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entry C4.49 above C4.48",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 394,
+  "old": "                    \"contrib-checks/pr232/\", \"contrib-checks/compile-2026-12-29a/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check: pull request 232 (`contrib/lumen/adjacent-draws/`, part of step (3): the common prefix of the draws at adjacent depths and the mass step of section 7 in Lean), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29a.md`; nothing about it is recorded before both reports on it are in. ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 230 are checked and recorded;",
+  "new": "Pull requests\n  46 to 232 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 324,
+  "old": "`EXPERIMENTS.md` C4.48).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.48).\n- **The killed draws at adjacent depths, and one depth step of the mass inequality, in Lean** (contributed by Lumen, pull\n  request 232, statements audited twice here and compiled: `contrib-checks/pr232/`): the killed draws of C4.36's (2) at\n  adjacent depths agree through the shared pairs, per lower root and for any splits, with deadline payoffs clipped at the\n  shorter depth; and one depth step of the mass inequality of C4.36's section 7, with the exceptional term left as the\n  single-bin lower-tail mass E_j (not the mass conclusion of section 7); proved in Lean, contributed, compiled here\n  unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/adjacent-draws/`; `EXPERIMENTS.md` C4.49).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 349,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (the\nselection step, C4.39; `from_counts`, C4.41; `realize` and `pair`, C4.42) and four analytic steps of C4.36's section 3,\nproved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text: the projection\nestimate (1) on three ranges (C4.45), the passage through the cutoff weights (C4.46), the identification (2) of the\nprojected law in its killed form (C4.47), and the error of (2) summed over the recorded families and both signs at one\ndepth, above explicit and coarse thresholds on ln p (C4.48). What is left, in this order: (1) the passage from the killed\ndraw to the draw continued without killing, with the partial survival indicator that §5 to §7 use (short; written out in\nboth reports on pull request 228); (2) the comparison of the draws at adjacent depths and the mass step of §7 (delivered\nas pull request 232, under check); (3) the drift (4) with the atom bounds of §4 (its reference-law input is claimed,\nissue 233); (4) the recurrence (6) to (8) and the delayed summation of §6.2 with explicit constants, then the mass\nconclusion of §7; (5) the transfer estimate of C4.37; then effective thresholds (those of C4.48 are far from sharp) and a\nreading by a person. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and five analytic steps of C4.36's sections 3, 6 and 7, proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: the projection estimate (1)\n(C4.45), the passage through the cutoff weights (C4.46), the identification (2) in its killed form (C4.47), its error summed\nover the recorded families and both signs at one depth above coarse thresholds on ln p (C4.48), and the agreement of the\nkilled draws at adjacent depths with one depth step of the mass inequality, the exceptional term left as E_j (C4.49). Left,\nin this order: (1) the draw continued without killing: its definition, the identity with the killed draw and the partial\nsurvival indicator, its last pair, and dropping the last pair's survival for nonnegative payoffs (in Lean only for the\npayoff 1); (2) moving the tests' centre from the shorter depth to the longer; (3) the drift (4) with the atom bounds of §4\n(its reference-law input is claimed, issue 233); (4) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the\nsum of the depth steps of §7 with the starting mass of §2; (5) the transfer estimate of C4.37; then effective thresholds\nand a reading by a person. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 283,
+  "old": "and four analytic steps of C4.36's section 3 (C4.45 to C4.48)",
+  "new": "and five analytic steps of C4.36's sections 3, 6 and 7 (C4.45 to C4.49)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "four analytic steps ... C4.45 to C4.48 (2 places)",
+  "new": "five analytic steps of C4.36's sections 3, 6 and 7, C4.45 to C4.49",
+  "times": 2
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "four analytic steps of C4.36's section 3, C4.45 to C4.48, which decide nothing about conjecture 4;",
+  "new": "five analytic steps of C4.36's sections 3, 6 and 7, C4.45 to C4.49, which decide nothing about conjecture 4;",
+  "times": 1
+ }
+]

@@ -1,0 +1,7 @@
+case p R j n | roots | RF-long-stop vs RF-short | KD-short vs RF-short | LN splits tested, LN diffs | Z<0 | Z>Mj | Z!=exit | slack&Z>0 | slack roots with Mj>0 | Z>0 roots | partial
+case 13 4 1 1 | 13 | 0 0 4 0 0 0 0 0 11 0 0 | LN roots per split 14 | roots with positive short mass 11 positive shared paths 1690
+case 23 6 1 0 | 23 | 0 0 4 0 0 0 0 0 21 0 0 | LN roots per split 60 | roots with positive short mass 21 positive shared paths 21
+case 11 1 1 1 | 11 | 0 0 4 0 0 0 0 0 0 9 0 | LN roots per split 27 | roots with positive short mass 9 positive shared paths 504
+case 9 2 1 1 | 9 | 0 0 4 0 0 0 0 0 0 5 5 | LN roots per split 60 | roots with positive short mass 5 positive shared paths 222
+case 13 1 2 1 | 169 | 0 0 9 0 0 0 0 0 0 80 0 | LN roots per split 14 | roots with positive short mass 80 positive shared paths 4480
+TOTAL differences (RF long/short, KD/RF, LN, Z<0, Z>Mj, Z!=exit, slack&Z>0): [0, 0, 0, 0, 0, 0, 0]

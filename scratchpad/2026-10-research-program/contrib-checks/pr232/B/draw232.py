@@ -473,8 +473,8 @@ def loss(p, R, j, n, a0):
         bad = any(lam - f >= Fr(1, 10) for f in frac)
         bad0 = any(lam - f >= Fr(1, 10) for f in frac_mut)
         badl = any(lam_mut - f >= Fr(1, 10) for f in frac)
-        if badl and not bad and Mj > 0:
-            lam_only += 1
+        if badl and Mj > 0 and all(abs(lam - f) < Fr(1, 10) for f in frac):
+            lam_only += 1          # mutant-bad, yet every recorded bin test has |delta| < 1/10
         E += Mj if bad else 0
         Emut0 += Mj if bad0 else 0
         Emutl += Mj if badl else 0
@@ -499,7 +499,7 @@ def loss(p, R, j, n, a0):
           " slack in it:", float(ni - (nq - E - (eq + ei))))
     print("  mutant H_0 over p-1: E =", float(Emut0), " differs:", Emut0 != E, " loss still holds:", z <= Emut0)
     print("  mutant lambda = 1-j/B: E =", float(Emutl), " differs:", Emutl != E,
-          " retained roots bad only under the mutant:", lam_only)
+          " retained roots mutant-bad with all recorded bin |delta| < 1/10:", lam_only)
 
 
 if __name__ == "__main__":
