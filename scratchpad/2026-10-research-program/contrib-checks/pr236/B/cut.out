@@ -1,0 +1,4 @@
+cut_at: identities 904 all equal; starts above the cap 391 ; illegal starts 275 ; with a cap crossing inside the cut 146
+cut_at with J tested at every letter time: equal in all 904
+drop_last: inequalities 416 all hold; strict in 186
+mutants: strict cap fails in 20 | negative payoff violates drop_last in 183 | cube without square removed fails cut_at in 83

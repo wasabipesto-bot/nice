@@ -1,0 +1,177 @@
+start 2026-12-29T05:55:14Z module Check234 (warningAsError)
+free: total 15 avail 14
+99702ad6586bb9e0a6e0888760a0e6d88ea2fdb269d6dacd36939d943136d2c2  mine/Check234.lean
+def Lumen.Narrow.words : ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ :=
+fun p R n D a => Lumen.Narrow.band ((p * R) ^ n) (R ^ n * D) a
+def Lumen.Narrow.fits : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun p R n C s w => w + (p * R) ^ n * s ≡ C [MOD R ^ (n + 1)]
+def Lumen.Narrow.residue : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p R n C s => Lumen.Narrow.shift C ((p * R) ^ n * s) (R ^ (n + 1))
+structure Lumen.Narrow.Windows (p R n k t : ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.Narrow.Windows.enough : 2 * (R ^ n * R) ≤ (p * R) ^ n
+  Lumen.Narrow.Windows.low : R ^ n * R * p ^ (n - k) ≤ (p * R) ^ n
+  Lumen.Narrow.Windows.top : R ^ n * R ≤ (p * R) ^ (n - t)
+  Lumen.Narrow.Windows.cross : R ^ n * R * p ^ (n - t) ≤ (p * R) ^ (n - k)
+constructor:
+  Lumen.Narrow.Windows.mk {p R n k t : ℕ} (enough : 2 * (R ^ n * R) ≤ (p * R) ^ n)
+    (low : R ^ n * R * p ^ (n - k) ≤ (p * R) ^ n) (top : R ^ n * R ≤ (p * R) ^ (n - t))
+    (cross : R ^ n * R * p ^ (n - t) ≤ (p * R) ^ (n - k)) : Lumen.Narrow.Windows p R n k t
+structure Lumen.Narrow.Tests (p b n C : ℕ) (W : Finset ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.Narrow.Tests.atom : ∀ j < n,
+      ∀ (z : ℕ), ∀ S ⊆ W, (∀ x ∈ S, Lumen.Narrow.digit b j x = z) → S.card * p ≤ C * W.card
+  Lumen.Narrow.Tests.collision : ∀ (i j : ℕ),
+      i < j → j < n → ∀ S ⊆ W, (∀ x ∈ S, Lumen.Narrow.digit b i x = Lumen.Narrow.digit b j x) → S.card * p ≤ C * W.card
+constructor:
+  Lumen.Narrow.Tests.mk {p b n C : ℕ} {W : Finset ℕ}
+    (atom : ∀ j < n, ∀ (z : ℕ), ∀ S ⊆ W, (∀ x ∈ S, Lumen.Narrow.digit b j x = z) → S.card * p ≤ C * W.card)
+    (collision :
+      ∀ (i j : ℕ),
+        i < j →
+          j < n → ∀ S ⊆ W, (∀ x ∈ S, Lumen.Narrow.digit b i x = Lumen.Narrow.digit b j x) → S.card * p ≤ C * W.card) :
+    Lumen.Narrow.Tests p b n C W
+def Lumen.Narrow.clean : ℕ → ℕ → Finset ℕ → ℕ × ℕ → Prop :=
+fun b n F xy => ¬Lumen.Narrow.hits b n F xy.1 ∧ ¬Lumen.Narrow.hits b n F xy.2 ∧ ¬Lumen.Narrow.meets b n xy.1 xy.2
+def Lumen.Narrow.band : ℕ → ℕ → ℕ → Finset ℕ :=
+fun T M a => {x ∈ Finset.range T | x ≡ a [MOD M]}
+def Lumen.Narrow.shift : ℕ → ℕ → ℕ → ℕ :=
+fun C t M => C + (M - t % M)
+def Lumen.Narrow.digit : ℕ → ℕ → ℕ → ℕ :=
+fun b i x => x / b ^ i % b
+def Lumen.Narrow.repeats : ℕ → ℕ → ℕ → Prop :=
+fun b n x => ∃ i j, i < j ∧ j < n ∧ Lumen.Narrow.digit b i x = Lumen.Narrow.digit b j x
+def Lumen.Narrow.hits : ℕ → ℕ → Finset ℕ → ℕ → Prop :=
+fun b n F x => ∃ i < n, Lumen.Narrow.digit b i x ∈ F
+def Lumen.Narrow.meets : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun b n x y => ∃ i < n, ∃ j < n, Lumen.Narrow.digit b i x = Lumen.Narrow.digit b j y
+Lumen.Narrow.mem_band {x T M a : ℕ} : x ∈ Lumen.Narrow.band T M a ↔ x < T ∧ x ≡ a [MOD M]
+'Lumen.Narrow.mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.recover {x y M : ℕ} (h : x ≡ y [MOD M]) (e : x / M = y / M) : x = y
+'Lumen.Narrow.recover' depends on axioms: [propext]
+Lumen.Narrow.rounding (T M a : ℕ) (hm : 0 < M) :
+  (Lumen.Narrow.band T M a).card * M < T + M ∧ T < ((Lumen.Narrow.band T M a).card + 1) * M
+'Lumen.Narrow.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.counts (p R n D a : ℕ) (hr : 0 < R) (hd : 0 < D) :
+  (Lumen.Narrow.words p R n D a).card * D < p ^ n + D ∧ p ^ n < ((Lumen.Narrow.words p R n D a).card + 1) * D
+'Lumen.Narrow.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.ordinary (p R n a : ℕ) (hr : 0 < R) : (Lumen.Narrow.words p R n 1 a).card = p ^ n
+'Lumen.Narrow.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.mem_shift {C t M x : ℕ} (hm : 0 < M) : x ≡ Lumen.Narrow.shift C t M [MOD M] ↔ x + t ≡ C [MOD M]
+'Lumen.Narrow.mem_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.prescribed (p R n C s : ℕ) (hr : 0 < R) :
+  Finset.filter (Lumen.Narrow.fits p R n C s) (Lumen.Narrow.words p R n 1 C) =
+    Lumen.Narrow.words p R n R (Lumen.Narrow.residue p R n C s)
+'Lumen.Narrow.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.unique_offset {p R n C w : ℕ} (hr : 0 < R) (hc : R.Coprime p) (hw : w ∈ Lumen.Narrow.words p R n 1 C) :
+  ∃! s, s < R ∧ Lumen.Narrow.fits p R n C s w
+'Lumen.Narrow.unique_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.completion {p R n C w s : ℕ} (hr : 0 < R) (hc : R.Coprime p) (hs : s < R)
+  (hw : Lumen.Narrow.fits p R n C s w) (d : ℕ) : Lumen.Narrow.fits p R n C d w ↔ d % R = s
+'Lumen.Narrow.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.offset_mass (p R n C s : ℕ) (hr : 0 < R) :
+  have F := Finset.filter (Lumen.Narrow.fits p R n C s) (Lumen.Narrow.words p R n 1 C);
+  F.card * R < (Lumen.Narrow.words p R n 1 C).card + R ∧ (Lumen.Narrow.words p R n 1 C).card < (F.card + 1) * R
+'Lumen.Narrow.offset_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.extend {b j x y : ℕ} (h : x ≡ y [MOD b ^ j]) (e : Lumen.Narrow.digit b j x = Lumen.Narrow.digit b j y) :
+  x ≡ y [MOD b ^ (j + 1)]
+'Lumen.Narrow.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.earlier {b i u x y : ℕ} (hi : i < u) (h : x ≡ y [MOD b ^ u]) :
+  Lumen.Narrow.digit b i x = Lumen.Narrow.digit b i y
+'Lumen.Narrow.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.later {b i j x y : ℕ} (hi : i < j) (h : x / b ^ (i + 1) = y / b ^ (i + 1)) :
+  Lumen.Narrow.digit b j x = Lumen.Narrow.digit b j y
+'Lumen.Narrow.later' depends on axioms: [propext]
+Lumen.Narrow.expand {p R M u x y : ℕ} (hc : M.Coprime p) (hd : R ^ u ∣ M) (h : x ≡ y [MOD M])
+  (e : x % p ^ u = y % p ^ u) : x ≡ y [MOD (p * R) ^ u]
+'Lumen.Narrow.expand' depends on axioms: [propext, Quot.sound]
+Lumen.Narrow.early {p R M T a j L : ℕ} {S : Finset ℕ} (hp : 0 < p) (hm : 0 < M) (hc : M.Coprime p) (hd : R ^ j ∣ M)
+  (ht : T ≤ L * (M * p ^ (j + 1))) (hs : S ⊆ Lumen.Narrow.band T M a)
+  (hf : ∀ x ∈ S, ∀ y ∈ S, x ≡ y [MOD (p * R) ^ j] → Lumen.Narrow.digit (p * R) j x = Lumen.Narrow.digit (p * R) j y) :
+  S.card ≤ p ^ j * L
+'Lumen.Narrow.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.high {b M U n a j L : ℕ} {S : Finset ℕ} (hb : 0 < b) (hm : 0 < M) (hu : 0 < U) (hc : M.Coprime U)
+  (hj : j < n) (ht : b ^ j ≤ L * (M * U)) (hs : S ⊆ Lumen.Narrow.band (b ^ n) M a)
+  (hf :
+    ∀ x ∈ S,
+      ∀ y ∈ S,
+        x % U = y % U → x / b ^ (j + 1) = y / b ^ (j + 1) → Lumen.Narrow.digit b j x = Lumen.Narrow.digit b j y) :
+  S.card ≤ U * (b ^ (n - (j + 1)) * L)
+'Lumen.Narrow.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.mass {T M : ℕ} (a : ℕ) (hm : 0 < M) (ht : 2 * M ≤ T) : T ≤ 2 * (Lumen.Narrow.band T M a).card * M
+'Lumen.Narrow.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.split_bound {T M : ℕ} (hm : 0 < M) (ht : M ≤ T) : ∃ L, T ≤ L * M ∧ L * M ≤ 2 * T
+'Lumen.Narrow.split_bound' depends on axioms: [propext, Quot.sound]
+Lumen.Narrow.low_count {p R M T a j : ℕ} {S : Finset ℕ} (hp : 0 < p) (hm : 0 < M) (hc : M.Coprime p) (hd : R ^ j ∣ M)
+  (ht : M * p ^ (j + 1) ≤ T) (ht' : 2 * M ≤ T) (hs : S ⊆ Lumen.Narrow.band T M a)
+  (hf : ∀ x ∈ S, ∀ y ∈ S, x ≡ y [MOD (p * R) ^ j] → Lumen.Narrow.digit (p * R) j x = Lumen.Narrow.digit (p * R) j y) :
+  S.card * p ≤ 4 * (Lumen.Narrow.band T M a).card
+'Lumen.Narrow.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.top_count {b M U n a j : ℕ} {S : Finset ℕ} (hb : 0 < b) (hm : 0 < M) (hu : 0 < U) (hc : M.Coprime U)
+  (hj : j < n) (ht : M * U ≤ b ^ j) (ht' : 2 * M ≤ b ^ n) (hs : S ⊆ Lumen.Narrow.band (b ^ n) M a)
+  (hf :
+    ∀ x ∈ S,
+      ∀ y ∈ S,
+        x % U = y % U → x / b ^ (j + 1) = y / b ^ (j + 1) → Lumen.Narrow.digit b j x = Lumen.Narrow.digit b j y) :
+  S.card * b ≤ 4 * (Lumen.Narrow.band (b ^ n) M a).card
+'Lumen.Narrow.top_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.ordinary_count {p R n a j : ℕ} {S : Finset ℕ} (hp : 0 < p) (hr : 0 < R) (hc : R.Coprime p) (hj : j < n)
+  (hs : S ⊆ Lumen.Narrow.words p R n 1 a)
+  (hf : ∀ x ∈ S, ∀ y ∈ S, x ≡ y [MOD (p * R) ^ j] → Lumen.Narrow.digit (p * R) j x = Lumen.Narrow.digit (p * R) j y) :
+  S.card * p ≤ (Lumen.Narrow.words p R n 1 a).card
+'Lumen.Narrow.ordinary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.scale {p R A n s d : ℕ} (hp : 0 < p) (ha : R ≤ p ^ A) (hs : s ≤ n) (he : A * (s + 1) + d ≤ n - s) :
+  R ^ n * R * p ^ d ≤ (p * R) ^ (n - s)
+'Lumen.Narrow.scale' depends on axioms: [propext, Quot.sound]
+Lumen.Narrow.windows_of {p R A n k t : ℕ} (hp : 2 ≤ p) (ha : R ≤ p ^ A) (hk : A ≤ k) (ht : (A + 1) * k + A ≤ t)
+  (hn : (A + 1) * t + A ≤ n) (hkn : k < n) : Lumen.Narrow.Windows p R n k t
+'Lumen.Narrow.windows_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.fixed_windows {p R : ℕ} (hp : 2 ≤ p) (ha : R ≤ p ^ 8) : Lumen.Narrow.Windows p R 800 8 80
+'Lumen.Narrow.fixed_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.growing_windows {p R A : ℕ} (hp : 2 ≤ p) (ha : R ≤ p ^ A) :
+  have k := A + 1;
+  have t := (A + 1) * k + A + 2;
+  have n := (A + 1) * t + A + 10;
+  Lumen.Narrow.Windows p R n k t
+'Lumen.Narrow.growing_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.ordinary_tests {p R : ℕ} (n a : ℕ) (hp : 0 < p) (hr : 0 < R) (hc : R.Coprime p) :
+  Lumen.Narrow.Tests p (p * R) n 1 (Lumen.Narrow.words p R n 1 a)
+'Lumen.Narrow.ordinary_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.narrow_tests {p R n k t : ℕ} (a : ℕ) (hp : 0 < p) (hr : 0 < R) (hc : R.Coprime p)
+  (hw : Lumen.Narrow.Windows p R n k t) : Lumen.Narrow.Tests p (p * R) n 4 (Lumen.Narrow.words p R n R a)
+'Lumen.Narrow.narrow_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.conditioned_tests {p R n k t : ℕ} (C s : ℕ) (hp : 0 < p) (hr : 0 < R) (hc : R.Coprime p)
+  (hw : Lumen.Narrow.Windows p R n k t) :
+  Lumen.Narrow.Tests p (p * R) n 4 (Finset.filter (Lumen.Narrow.fits p R n C s) (Lumen.Narrow.words p R n 1 C))
+'Lumen.Narrow.conditioned_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.nonempty_narrow {p R n k t : ℕ} (a : ℕ) (hr : 0 < R) (hw : Lumen.Narrow.Windows p R n k t) :
+  (Lumen.Narrow.words p R n R a).Nonempty
+'Lumen.Narrow.nonempty_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.cover {α ι : Type} {S : Finset α} (I : Finset ι) (f : ι → Finset α) {p m : ℕ}
+  (h : ∀ x ∈ S, ∃ i ∈ I, x ∈ f i) (hf : ∀ i ∈ I, (f i).card * p ≤ m) : S.card * p ≤ I.card * m
+'Lumen.Narrow.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.internal {b p n C : ℕ} {X : Finset ℕ} (h : Lumen.Narrow.Tests p b n C X) :
+  (Finset.filter (Lumen.Narrow.repeats b n) X).card * p ≤ n * n * (C * X.card)
+'Lumen.Narrow.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.avoidance {b p n C : ℕ} {X : Finset ℕ} (h : Lumen.Narrow.Tests p b n C X) (F : Finset ℕ) :
+  (Finset.filter (Lumen.Narrow.hits b n F) X).card * p ≤ n * F.card * (C * X.card)
+'Lumen.Narrow.avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.between {b p n D : ℕ} {Y : Finset ℕ} (X : Finset ℕ) (hy : Lumen.Narrow.Tests p b n D Y) :
+  {xy ∈ X ×ˢ Y | Lumen.Narrow.meets b n xy.1 xy.2}.card * p ≤ n * n * D * X.card * Y.card
+'Lumen.Narrow.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.product_loss {b p n C D : ℕ} {X Y : Finset ℕ} (hx : Lumen.Narrow.Tests p b n C X)
+  (hy : Lumen.Narrow.Tests p b n D Y) (F : Finset ℕ) {X' Y' : Finset ℕ} (sx : X' ⊆ X) (sy : Y' ⊆ Y) :
+  have G := Finset.filter (Lumen.Narrow.clean b n F) (X' ×ˢ Y');
+  G.card ≤ X'.card * Y'.card ∧ X'.card * Y'.card * p ≤ G.card * p + (n * n * D + n * F.card * (C + D)) * X.card * Y.card
+'Lumen.Narrow.product_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.place {w M d L : ℕ} (hw : w < M) (hd : d < L) :
+  w + M * d < M * L ∧ (w + M * d) % M = w ∧ (w + M * d) / M = d
+'Lumen.Narrow.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Narrow.fibres {p R s : ℕ} (n C : ℕ) (hp : 0 < p) (hr : 0 < R) (hc : R.Coprime p) (hs : s < R) (P : ℕ → Prop) :
+  {x ∈ Lumen.Narrow.words p R (n + 1) 1 C | P (x % (p * R) ^ n) ∧ Lumen.Narrow.digit (p * R) n x % R = s}.card =
+    (Finset.filter P (Lumen.Narrow.words p R n R (Lumen.Narrow.residue p R n C s))).card * p
+'Lumen.Narrow.fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.6 s, peak RSS 1.80 GiB (1883248 KiB), exit 0
+rc 0 end 2026-12-29T05:55:16Z

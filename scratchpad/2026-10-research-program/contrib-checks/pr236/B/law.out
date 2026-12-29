@@ -1,0 +1,4 @@
+law: evaluations 2016 on legal starts (Lean run == spare-count law) 1734 | room starts with mass 1: 790 | legal starts without room: 77 of which mass != 1: 31
+boundary p=3 R=2 x=(2,1), both next digits in bin 0: masses [Fraction(0, 1)] | room(2)? False | floor(p/2)+2h+1<=p? False | mutant floor(p/2)+2h<=p holds? True
+p=3 R=2 r=1 m=1 roots: (lower path, next offsets) [((0, 0), 0, 0), ((4, 2), 0, 1), ((4, 4), 0, 0)]
+mutant whole-bin denominator: room starts with mass != 1: 56 (must be > 0)

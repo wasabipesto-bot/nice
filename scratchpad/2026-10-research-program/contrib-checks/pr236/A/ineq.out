@@ -1,0 +1,8 @@
+violations: [] count 0
+n=800: across/old_value hp (h=n+1) holds for all p >= 3205; at_most_three with l=n+1 for all p >= 9611; with l=n for all p >= 9599
+n=1129: across/old_value hp (h=n+1) holds for all p >= 4521; at_most_three with l=n+1 for all p >= 13559; with l=n for all p >= 13547
+A=1: n=25, hp needs p >= 106 (even) / 105 (odd); 3-bound with l=n+1 needs p >= 312
+A=2: n=51, hp needs p >= 210 (even) / 209 (odd); 3-bound with l=n+1 needs p >= 624
+A=5: n=273, hp needs p >= 1098 (even) / 1097 (odd); 3-bound with l=n+1 needs p >= 3288
+A=9: n=1129, hp needs p >= 4522 (even) / 4521 (odd); 3-bound with l=n+1 needs p >= 13560
+A=20: n=9753, hp needs p >= 39018 (even) / 39017 (odd); 3-bound with l=n+1 needs p >= 117048

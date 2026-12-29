@@ -1,0 +1,264 @@
+start 2026-12-29T05:55:17Z module Check236 (warningAsError)
+free: total 15 avail 14
+065a28fb00429bf31e2193f15dfd5c2d7a734972cd7c4346d08a113013410b46  mine/Check236.lean
+def Lumen.Continue.room : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → ℕ → Prop :=
+fun {p R} [NeZero p] [NeZero R] d n h =>
+  Lumen.Law.legal d n ∧ ∀ (c : Fin R), Lumen.Law.used d n c + h ≤ Lumen.Bins.available p R c
+def Lumen.Continue.rate : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → Lumen.Law.Letter p R → ℝ :=
+fun {p R} [NeZero p] [NeZero R] d n x =>
+  have c := Lumen.Bins.offset p R x;
+  if Lumen.Law.fresh d n x then ↑p / ↑(Lumen.Bins.available p R c - Lumen.Law.used d n c) else 0
+def Lumen.Continue.under : {p R : ℕ} → [NeZero R] → Lumen.Law.Path p R → ℕ → Prop :=
+fun {p R} [NeZero R] d n => ∀ (c : Fin R), Lumen.Law.used d n c ≤ p / 2
+def Lumen.Continue.density : {p R m r : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Law.Lower p R r → Lumen.Energy.Words p R m → ℕ → ℝ :=
+fun {p R m r} [NeZero p] [NeZero R] x v k =>
+  have d := Lumen.Law.path x v;
+  have j := 2 * r + 2 * k;
+  Lumen.Continue.rate d j (d j) * Lumen.Continue.rate d (j + 1) (d (j + 1))
+def Lumen.Continue.run : {p R m r : ℕ} →
+  [NeZero p] →
+    [NeZero R] → Lumen.Law.Lower p R r → (Lumen.Energy.Words p R m → ℂ) → ℕ → ℕ → Lumen.Energy.Words p R m → ℂ :=
+fun {p R m r} [NeZero p] [NeZero R] x f x_1 x_2 x_3 =>
+  Nat.brecOn (motive := fun x => ℕ → Lumen.Energy.Words p R m → ℂ) x_1 (Lumen.Continue.run._f x f) x_2 x_3
+def Lumen.Continue.survives : {p R m r : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Law.Lower p R r → Lumen.Energy.Words p R m → ℕ → Prop :=
+fun {p R m r} [NeZero p] [NeZero R] x v k => Lumen.Continue.under (Lumen.Law.path x v) (2 * r + 2 * k)
+def Lumen.Continue.mask : {p R m r : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Law.Lower p R r → ℕ → (Lumen.Energy.Words p R m → ℂ) → Lumen.Energy.Words p R m → ℂ :=
+fun {p R m r} [NeZero p] [NeZero R] x k f v => if Lumen.Continue.survives x v k then f v else 0
+Lumen.Continue.start_room {p R n : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {h : ℕ} (hd : Lumen.Law.legal d n)
+  (hs : Lumen.Continue.under d n) (hp : p / 2 + h + 1 ≤ p) : Lumen.Continue.room d n h
+'Lumen.Continue.start_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.room_eq {p R n : ℕ} [NeZero p] [NeZero R] {d e : Lumen.Law.Path p R} {h : ℕ}
+  (he : Lumen.Adjacent.agree d e n) : Lumen.Continue.room d n h ↔ Lumen.Continue.room e n h
+'Lumen.Continue.room_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.rate_eq {p R n : ℕ} [NeZero p] [NeZero R] {d e : Lumen.Law.Path p R} (h : Lumen.Adjacent.agree d e n)
+  (x : Lumen.Law.Letter p R) : Lumen.Continue.rate d n x = Lumen.Continue.rate e n x
+'Lumen.Continue.rate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.rate_nonneg {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (n : ℕ) (x : Lumen.Law.Letter p R) :
+  0 ≤ Lumen.Continue.rate d n x
+'Lumen.Continue.rate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.room_next {p R n : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {h : ℕ}
+  (hd : Lumen.Continue.room d n (h + 1)) (hx : Lumen.Continue.rate d n (d n) ≠ 0) : Lumen.Continue.room d (n + 1) h
+'Lumen.Continue.room_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.spare_lower {p R n : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {h : ℕ}
+  (hd : Lumen.Continue.room d n h) (c : Fin R) : h ≤ (Lumen.Law.spare d n c).card
+'Lumen.Continue.spare_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.uniform_letter {p R m k n : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} (hd : Lumen.Law.legal d n)
+  (w : Lumen.Law.DigitWord p R m) (hk : k < m) (a : Fin p) :
+  have z := Lumen.Law.digit (Lumen.Law.shift w k ↑a) k;
+  have c := Lumen.Adjacent.bin w k;
+  Lumen.Continue.rate d n z / ↑p = if z ∈ Lumen.Law.spare d n c then 1 / ↑(Lumen.Law.spare d n c).card else 0
+'Lumen.Continue.uniform_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.rate_average {p R m k n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) {d : Lumen.Law.Path p R} {h : ℕ}
+  (hd : Lumen.Continue.room d n (h + 1)) (w : Lumen.Law.DigitWord p R m) (hk : k < m) :
+  (Finset.univ.expect fun a => Lumen.Continue.rate d n (Lumen.Law.digit (Lumen.Law.shift w k ↑a) k)) = 1
+'Lumen.Continue.rate_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.growth {p R n : ℕ} [NeZero R] (d : Lumen.Law.Path p R) {j : ℕ} (hj : j ≤ n) (s : Fin R) :
+  Lumen.Law.used d n s ≤ Lumen.Law.used d j s + (n - j)
+'Lumen.Continue.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.third {p R n : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {j l : ℕ} (hj : j ≤ n)
+  (hn : n < j + 2 * l) (hs : Lumen.Continue.under d j) (hd : Lumen.Law.legal d n) (hp : 3 * (p / 2 + 2 * l) ≤ 2 * p)
+  (s : Fin R) : p ≤ 3 * (Lumen.Law.spare d n s).card
+'Lumen.Continue.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.at_most_three {p R n : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {j l : ℕ} (hj : j ≤ n)
+  (hn : n < j + 2 * l) (hs : Lumen.Continue.under d j) (hd : Lumen.Law.legal d n) (hp : 3 * (p / 2 + 2 * l) ≤ 2 * p)
+  (x : Lumen.Law.Letter p R) : Lumen.Continue.rate d n x ≤ 3
+'Lumen.Continue.at_most_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.density_nonneg {p R m r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (v : Lumen.Energy.Words p R m) (k : ℕ) : 0 ≤ Lumen.Continue.density x v k
+'Lumen.Continue.density_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.pair_room {p R m k r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k < m) (a b : ℕ)
+  (hd : Lumen.Continue.room (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (l + 1)))
+  (he : Lumen.Continue.density x (Lumen.Law.turn w k a b) k ≠ 0) :
+  Lumen.Continue.room (Lumen.Law.path x (Lumen.Law.turn w k a b)) (2 * r + 2 * (k + 1)) (2 * l)
+'Lumen.Continue.pair_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.ordered {p R m k r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (hk : k < m) (a b : ℕ) :
+  Lumen.Continue.density x (Lumen.Law.turn w k a b) k =
+    Lumen.Continue.rate (Lumen.Law.path x w) (2 * r + 2 * k) (Lumen.Law.digit (Lumen.Law.shift w.1 k a) k) *
+      Lumen.Continue.rate (Lumen.Law.path x (Lumen.Law.turn w k a 0)) (2 * r + 2 * k + 1)
+        (Lumen.Law.digit (Lumen.Law.shift w.2 k b) k)
+'Lumen.Continue.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.first_room {p R m k r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k < m) (a : ℕ)
+  (hd : Lumen.Continue.room (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (l + 1)))
+  (ha : Lumen.Continue.rate (Lumen.Law.path x w) (2 * r + 2 * k) (Lumen.Law.digit (Lumen.Law.shift w.1 k a) k) ≠ 0) :
+  Lumen.Continue.room (Lumen.Law.path x (Lumen.Law.turn w k a 0)) (2 * r + 2 * k + 1) (2 * l + 1)
+'Lumen.Continue.first_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.pair_average {p R m k r l : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k < m)
+  (hd : Lumen.Continue.room (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (l + 1))) :
+  (Finset.univ.expect fun a => Finset.univ.expect fun b => Lumen.Continue.density x (Lumen.Law.turn w k ↑a ↑b) k) = 1
+'Lumen.Continue.pair_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.normalized {p R m k r l : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m)
+  (hd : Lumen.Continue.room (Lumen.Law.path x w) (2 * r + 2 * k) (2 * l)) : Lumen.Continue.run x (fun x => 1) l k w = 1
+'Lumen.Continue.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.retained {p R m k r l : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + l ≤ m) (hl : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : p / 2 + 2 * l + 1 ≤ p) :
+  Lumen.Continue.run x (fun x => 1) l k w = 1
+'Lumen.Continue.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.run_le {p R m r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (l k : ℕ) {f g : Lumen.Energy.Words p R m → ℂ} (hf : ∀ (z : Lumen.Energy.Words p R m), (f z).re ≤ (g z).re) :
+  (Lumen.Continue.run x f l k w).re ≤ (Lumen.Continue.run x g l k w).re
+'Lumen.Continue.run_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.separate {p R m r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (k n l : ℕ) (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Continue.run x f (n + l) k w = Lumen.Continue.run x (Lumen.Continue.run x f l (k + n)) n k w
+'Lumen.Continue.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.last_pair {p R m k r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (n : ℕ) (hk : k + n < m) (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Continue.run x f (n + 1) k w =
+    Lumen.Continue.run x
+      (fun u =>
+        Finset.univ.expect fun a =>
+          Finset.univ.expect fun b =>
+            have v := Lumen.Law.turn u (k + n) ↑a ↑b;
+            ↑(Lumen.Continue.rate (Lumen.Law.path x u) (2 * r + 2 * (k + n))
+                    (Lumen.Law.digit (Lumen.Law.shift u.1 (k + n) ↑a) (k + n)) *
+                  Lumen.Continue.rate (Lumen.Law.path x (Lumen.Law.turn u (k + n) (↑a) 0)) (2 * r + 2 * (k + n) + 1)
+                    (Lumen.Law.digit (Lumen.Law.shift u.2 (k + n) ↑b) (k + n))) *
+              f v)
+      n k w
+'Lumen.Continue.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.previous {p R : ℕ} [NeZero R] (d : Lumen.Law.Path p R) (n : ℕ) :
+  Lumen.Continue.under d (n + 1) → Lumen.Continue.under d n
+'Lumen.Continue.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.cap_step {p R : ℕ} [NeZero R] (d : Lumen.Law.Path p R) (n : ℕ) :
+  Lumen.Continue.under d (n + 1) ↔ Lumen.Continue.under d n ∧ Lumen.Law.used d n (Lumen.Bins.offset p R (d n)) < p / 2
+'Lumen.Continue.cap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.cap_rate {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (n : ℕ) :
+  (if Lumen.Continue.under d n then Lumen.Law.odds d n (d n) else 0) =
+    if Lumen.Continue.under d (n + 1) then Lumen.Continue.rate d n (d n) else 0
+'Lumen.Continue.cap_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.cap_pair {p R m r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (v : Lumen.Energy.Words p R m)
+  (k : ℕ) :
+  (if Lumen.Continue.survives x v k then Lumen.Law.charge x v k else 0) =
+    if Lumen.Continue.survives x v (k + 1) then Lumen.Continue.density x v k else 0
+'Lumen.Continue.cap_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.freeze_cap {p R m k r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k ≤ m) (a b : ℕ) :
+  Lumen.Continue.survives x (Lumen.Law.turn w k a b) k ↔ Lumen.Continue.survives x w k
+'Lumen.Continue.freeze_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.stop_back {p R m r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (v : Lumen.Energy.Words p R m)
+  (k : ℕ) : Lumen.Continue.survives x v (k + 1) → Lumen.Continue.survives x v k
+'Lumen.Continue.stop_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.pair_gate {p R m k r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k < m) (a b : ℕ) (z : ℂ) :
+  have v := Lumen.Law.turn w k a b;
+  (if Lumen.Continue.survives x w k then ↑(Lumen.Law.charge x v k) * z else 0) =
+    ↑(Lumen.Continue.density x v k) * if Lumen.Continue.survives x v (k + 1) then z else 0
+'Lumen.Continue.pair_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.mask_draw {p R m k r n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n ≤ m) (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Continue.run x (Lumen.Continue.mask x (k + n) f) n k w =
+    if Lumen.Continue.survives x w k then Lumen.Law.draw x f n k w else 0
+'Lumen.Continue.mask_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.at_stop {p R m k r n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n ≤ m) (hs : Lumen.Continue.survives x w k)
+  (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Law.draw x f n k w = Lumen.Continue.run x (Lumen.Continue.mask x (k + n) f) n k w
+'Lumen.Continue.at_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.past_mask {p R m k r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) {j : ℕ} (hj : j ≤ k) (hk : k + l ≤ m) (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Continue.run x (Lumen.Continue.mask x j f) l k w = Lumen.Continue.mask x j (Lumen.Continue.run x f l k) w
+'Lumen.Continue.past_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.cut_at {p R m k r l n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n + l ≤ m) (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Continue.run x (Lumen.Continue.mask x (k + n) f) (n + l) k w =
+    if Lumen.Continue.survives x w k then Lumen.Law.draw x (Lumen.Continue.run x f l (k + n)) n k w else 0
+'Lumen.Continue.cut_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.partial_step {p R m k r n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n < m) (f : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Continue.run x (Lumen.Continue.mask x (k + n) f) (n + 1) k w =
+    if Lumen.Continue.survives x w k then Lumen.Law.draw x (Lumen.Continue.run x f 1 (k + n)) n k w else 0
+'Lumen.Continue.partial_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.drop_last {p R m k r n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n < m) (hs : Lumen.Continue.survives x w k)
+  (f : Lumen.Energy.Words p R m → ℂ) (hf : ∀ (v : Lumen.Energy.Words p R m), 0 ≤ (f v).re) :
+  (Lumen.Law.draw x f (n + 1) k w).re ≤ (Lumen.Continue.run x (Lumen.Continue.mask x (k + n) f) (n + 1) k w).re
+'Lumen.Continue.drop_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.mass_zero {p R n : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} (h : ¬Lumen.Continue.under d n) :
+  Lumen.Law.mass d n = 0
+'Lumen.Continue.mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.weighted {p R m k r n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n ≤ m) (f : Lumen.Energy.Words p R m → ℂ) :
+  ↑(Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k)) * Lumen.Law.draw x f n k w =
+    ↑(Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k)) *
+      Lumen.Continue.run x (Lumen.Continue.mask x (k + n) f) n k w
+'Lumen.Continue.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.drop_paid {p R m k r n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n < m) (f : Lumen.Energy.Words p R m → ℂ)
+  (hf : ∀ (v : Lumen.Energy.Words p R m), 0 ≤ (f v).re) :
+  have M := Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k);
+  M * (Lumen.Law.draw x f (n + 1) k w).re ≤ M * (Lumen.Law.draw x (Lumen.Continue.run x f 1 (k + n)) n k w).re
+'Lumen.Continue.drop_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.run_const {p R m k r : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k < m) (hd : Lumen.Continue.room (Lumen.Law.path x w) (2 * r + 2 * k) 2)
+  (f : Lumen.Energy.Words p R m → ℂ) (hf : ∀ (a b : ℕ), f (Lumen.Law.turn w k a b) = f w) :
+  Lumen.Continue.run x f 1 k w = f w
+'Lumen.Continue.run_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.unchanged {p R m k r n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n < m)
+  (hd : Lumen.Continue.room (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1))) (f : Lumen.Energy.Words p R m → ℂ)
+  (hf : ∀ (u : Lumen.Energy.Words p R m) (a b : ℕ), f (Lumen.Law.turn u (k + n) a b) = f u) :
+  Lumen.Continue.run x f (n + 1) k w = Lumen.Continue.run x f n k w
+'Lumen.Continue.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.run_sub {p R m r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (n k j : ℕ) (f g : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Continue.run x (Lumen.Continue.mask x j fun v => f v - g v) n k w =
+    Lumen.Continue.run x (Lumen.Continue.mask x j f) n k w - Lumen.Continue.run x (Lumen.Continue.mask x j g) n k w
+'Lumen.Continue.run_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.room_of_mass {p R n : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {h : ℕ}
+  (hm : Lumen.Law.mass d n ≠ 0) (hp : p / 2 + h + 1 ≤ p) : Lumen.Continue.room d n h
+'Lumen.Continue.room_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.old_value {p R m k r n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n < m) (hp : p / 2 + 2 * (n + 1) + 1 ≤ p) (g : Lumen.Energy.Words p R m → ℂ)
+  (hg : ∀ (u : Lumen.Energy.Words p R m) (a b : ℕ), g (Lumen.Law.turn u (k + n) a b) = g u) :
+  have M := Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k);
+  ↑M * Lumen.Law.draw x g n k w = ↑M * Lumen.Continue.run x (Lumen.Continue.mask x (k + n) g) (n + 1) k w
+'Lumen.Continue.old_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.increment {p R m k r n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n < m) (hp : p / 2 + 2 * (n + 1) + 1 ≤ p)
+  (f g : Lumen.Energy.Words p R m → ℂ) (hf : ∀ (v : Lumen.Energy.Words p R m), 0 ≤ (f v).re)
+  (hg : ∀ (u : Lumen.Energy.Words p R m) (a b : ℕ), g (Lumen.Law.turn u (k + n) a b) = g u) :
+  have M := Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k);
+  (↑M * Lumen.Law.draw x f (n + 1) k w - ↑M * Lumen.Law.draw x g n k w).re ≤
+    (↑M * Lumen.Continue.run x (Lumen.Continue.mask x (k + n) fun v => f v - g v) (n + 1) k w).re
+'Lumen.Continue.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.across {p R m k r n : ℕ} [NeZero p] [NeZero R] {r' k' m' c c' : ℕ} (hc : p.Coprime R)
+  (he : r + k = r' + k') (hk : k + n + 1 = m) (hk' : k' + n = m') (hp : p / 2 + 2 * (n + 1) + 1 ≤ p)
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (y : ℕ)
+  (F G : Lumen.Law.Path p R → ℂ) (hf : ∀ (d : Lumen.Law.Path p R), 0 ≤ (F d).re)
+  (hg : ∀ (d e : Lumen.Law.Path p R), Lumen.Adjacent.agree d e (2 * (r + k + n)) → G d = G e) :
+  have x := Lumen.Bins.low p R r m c y;
+  have w := Lumen.Energy.words p R r m c y;
+  have M := Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k);
+  (Lumen.Adjacent.paid p R r m k c y (n + 1) F - Lumen.Adjacent.paid p R r' m' k' c' y n G).re ≤
+    (↑M *
+        Lumen.Continue.run x (Lumen.Continue.mask x (k + n) fun z => F (Lumen.Law.path x z) - G (Lumen.Law.path x z))
+          (n + 1) k w).re
+'Lumen.Continue.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Continue.exponential {p R m k r n : ℕ} [NeZero p] [NeZero R] {r' k' m' c c' : ℕ} (hc : p.Coprime R)
+  (he : r + k = r' + k') (hk : k + n + 1 = m) (hk' : k' + n = m') (hp : p / 2 + 2 * (n + 1) + 1 ≤ p)
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (y : ℕ)
+  (A Z : Lumen.Law.Path p R → ℝ) (s : ℝ)
+  (ha : ∀ (d e : Lumen.Law.Path p R), Lumen.Adjacent.agree d e (2 * (r + k + n)) → A d = A e) :
+  have x := Lumen.Bins.low p R r m c y;
+  have w := Lumen.Energy.words p R r m c y;
+  have M := Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k);
+  ((Lumen.Adjacent.paid p R r m k c y (n + 1) fun d => ↑(Real.exp (s * (A d + Z d)))) -
+        Lumen.Adjacent.paid p R r' m' k' c' y n fun d => ↑(Real.exp (s * A d))).re ≤
+    (↑M *
+        Lumen.Continue.run x
+          (Lumen.Continue.mask x (k + n) fun z =>
+            have d := Lumen.Law.path x z;
+            ↑(Real.exp (s * A d) * (Real.exp (s * Z d) - 1)))
+          (n + 1) k w).re
+'Lumen.Continue.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.33 GiB (2446704 KiB), exit 0
+rc 0 end 2026-12-29T05:55:19Z

@@ -1,0 +1,6 @@
+p=11 R=2 r=2 two pairs, survival (J0,J1,J2) at roots: [(Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)), (Fraction(1, 1), Fraction(1, 1), Fraction(5, 6)), (Fraction(1, 1), Fraction(1, 1), Fraction(29, 35)), (Fraction(1, 1), Fraction(1, 1), Fraction(9, 11)), (Fraction(1, 1), Fraction(1, 1), Fraction(11, 14)), (Fraction(1, 1), Fraction(1, 1), Fraction(26, 35)), (Fraction(1, 1), Fraction(1, 1), Fraction(41, 56)), (Fraction(1, 1), Fraction(1, 1), Fraction(8, 11)), (Fraction(1, 1), Fraction(1, 1), Fraction(13, 18)), (Fraction(1, 1), Fraction(1, 1), Fraction(5, 7)), (Fraction(1, 1), Fraction(1, 1), Fraction(23, 35)), (Fraction(1, 1), Fraction(1, 1), Fraction(9, 14))]
+  arbitrary starts: distinct triples 27 | target (Fraction(1, 1), Fraction(1, 1), Fraction(2, 7)) reached: True | (1,0,0) reached: True
+  (1,0,0) start: total mass of the continued draw = 1
+n=800: least p with floor(p/2)+2(n+1)+1<=p: 3205; least p with 3(floor(p/2)+2n)<=2p: 9597; 20(n+1)=16020
+n=1129: least p with floor(p/2)+2(n+1)+1<=p: 4521; least p with 3(floor(p/2)+2n)<=2p: 13545; 20(n+1)=22600
+20(n+1) <= p implies both hypotheses (with h = n+1): violations for n<200, p in [20(n+1), +400): 0

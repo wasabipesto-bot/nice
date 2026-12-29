@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-29 00:37 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-29 06:08 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,11 +27,11 @@ Updated 2026-12-29 00:37 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: the reference-law input to the drift of sections 4 and 5.1 of C4.36 in Lean, the narrow classes obtained by prescribing the next offset with the bounds on single positions and collisions (issue 233), part of step (3) of target B. Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: a bound in Lean on the hits of the last pair, by comparison of the continued draw with full reference words (issue 239), part of step (3) of target B. Under check: pull request 234 (`contrib/lumen/narrow-words/`, the reference-law input to step (3): the narrow classes obtained by prescribing the next offset, with the bounds on single positions and collisions) and pull request 236 (`contrib/lumen/continued-draw/`, step (1): the draw continued without killing and the comparison of two adjacent depths on it), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29b.md`, and pull request 238 (`contrib/lumen/moving-centres/`, step (2): the update of both test centres across a depth step with a two-sided first-order estimate, and the signed comparison of the two depths with each centre at its own depth), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29c.md`; nothing about them is recorded before both reports on each are in. In work here: the full window of target A (section 2): whether any suffix construction on a translated progression or a separated family reaches all s window positions at cost 2^(o(b)) per entry, or else a proved obstruction for a named class of constructions; one written leg, nothing recorded before it is refereed. A claim on target A stays welcome and is not blocked by it. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
   46 to 232 are checked and recorded; every
-  claim up to issue 231 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  claim up to issue 237 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -354,8 +354,9 @@ over the recorded families and both signs at one depth above coarse thresholds o
 killed draws at adjacent depths with one depth step of the mass inequality, the exceptional term left as E_j (C4.49). Left,
 in this order: (1) the draw continued without killing: its definition, the identity with the killed draw and the partial
 survival indicator, its last pair, and dropping the last pair's survival for nonnegative payoffs (in Lean only for the
-payoff 1); (2) moving the tests' centre from the shorter depth to the longer; (3) the drift (4) with the atom bounds of §4
-(its reference-law input is claimed, issue 233); (4) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the
+payoff 1; delivered as pull request 236, under check); (2) moving the tests' centre from the shorter depth to the longer
+(delivered as pull request 238, under check); (3) the drift (4) with the atom bounds of §4 (its reference-law input
+delivered as pull request 234, under check; a bound on the hits of the last pair claimed, issue 239); (4) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the
 sum of the depth steps of §7 with the starting mass of §2; (5) the transfer estimate of C4.37; then effective thresholds
 and a reading by a person. Conjecture 4 is decided by nothing here.
 
