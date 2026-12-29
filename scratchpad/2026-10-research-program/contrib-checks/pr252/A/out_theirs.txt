@@ -1,0 +1,7 @@
+exit 0
+THEIRS (1, 40, 4, 1) m=1 coords=1600 pairs=1600 lower={'evenfull': 1, 'one': 1, 'all': 1, 'none': 0} L={'evenfull': 1, 'one': 1, 'all': 1, 'none': 0} min counts={'evenfull': 1, 'one': 1, 'all': 1, 'none': 0} failures=0
+THEIRS (2, 45, 9, 3) m=0 coords=3 pairs=1536 lower={'evenfull': 1, 'one': 1, 'all': 1, 'none': 1} L={'evenfull': 1, 'one': 1, 'all': 2, 'none': 0} min counts={'evenfull': 57, 'one': 1, 'all': 512, 'none': 0} failures=0
+THEIRS (2, 65, 13, 4) m=1 coords=3 pairs=24576 lower={'evenfull': 1, 'one': 1, 'all': 2, 'none': 0} L={'evenfull': 1, 'one': 1, 'all': 2, 'none': 0} min counts={'evenfull': 0, 'one': 0, 'all': 4096, 'none': 0} failures=0
+THEIRS (2, 85, 17, 5) m=2 coords=3 pairs=393216 lower={'evenfull': 4, 'one': 1, 'all': 4, 'none': 0} L={'evenfull': 1, 'one': 1, 'all': 2, 'none': 0} min counts={'evenfull': 120, 'one': 0, 'all': 32768, 'none': 0} failures=0
+TOTAL pairs 420928
+DONE

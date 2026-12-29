@@ -194,9 +194,58 @@ def mut_case(p, Q, s, de, y, a, r, h0, als, Ls, fibs, rng, out):
         n = x*B + Y
         out.append(f" MUT e not ≡ Q^δ y mod p^s: low words equal? sq {n**2 % B == seedlow[2]}, cube {n**3 % B == seedlow[3]} (expected False)")
 
+def theirs(p, Q, s, out):
+    # the data of the contributed check.py, taken as DATA (y, r, h0, a, coordinates, masks); my own code
+    b = p*Q; B = b**s; P = p**(2*s)
+    de = min(d for d in range(s//3 + 1) if b*P <= Q**d * p**(3*d))
+    k = s - de; m = s - 3*de; V = p**(s+m); R = Q**(2*de); M = P*R; C = p**(3*s-3*de)
+    h0 = 2*M + V//3; y = 3; r = b//3; a = (Q**de*y) % p**s + (p**s//3)*p**s
+    masks = {'evenfull': {d for d in range(b) if d < Q or d % Q % 2 == 0}, 'one': set(range(Q)),
+             'all': set(range(b)), 'none': set()}
+    Ls = {nm: bins_L(A, p, Q) for nm, A in masks.items()}
+    coords = list(range(R)) if p == 1 else [0, R//3, R-1]
+    seedlow = {d: (Q**s*y)**d % B for d in (2, 3)}
+    pairs = 0; sel = {nm: 0 for nm in masks}; fails = 0; exact = 0; cmin = {nm: None for nm in masks}
+    for e in range(a % P, C, P):
+        Wl = Wfun(p, Q, s, de, e, h0)
+        lok = {nm: all(dig(b, Wl, i) in A for i in range(m)) for nm, A in masks.items()}
+        for nm in masks: sel[nm] += lok[nm]
+        us = [u for u in range(b-1) if (Q**k*(e + C*u) - r) % (b-1) == 0]
+        u = us[0]; eta = e + C*u; Y = Q**k*eta
+        basic = len(us) == 1 and Y < B and gcd(p, eta) == 1
+        for c in coords:
+            cnt = {nm: 0 for nm in masks}
+            for t in range(p**(3*de)):
+                H = crt(h0 % V + V*t, P, c, R) if R > 1 else h0 % V + V*t
+                pairs += 1
+                ok = {nm: True for nm in masks}
+                for x in (H, H + 3*M):
+                    n = x*B + Y
+                    win = joinWindow(b, x, Y) if pairs % 97 == 0 else joinWindow_fast(b, x, Y)
+                    lw = all(n**d % B == seedlow[d] for d in (2, 3))
+                    for nm, A in masks.items():
+                        ok[nm] = ok[nm] and lw and all(w in A for w in win)
+                for nm in masks: cnt[nm] += ok[nm]
+            for nm in masks:
+                L = Ls[nm]; works = basic and cnt[nm] >= L**(3*de)
+                if lok[nm] and not works: fails += 1
+                if L > 0 and works != lok[nm]: fails += 1
+                if nm in ('one', 'all') and lok[nm] and cnt[nm] != L**(3*de): fails += 1
+                if nm == 'none' and m > 0 and not (works and not lok[nm]): fails += 1
+                cmin[nm] = cnt[nm] if cmin[nm] is None else min(cmin[nm], cnt[nm])
+    out.append(f"THEIRS {(p, Q, s, de)} m={m} coords={len(coords)} pairs={pairs} lower={sel} L={Ls} "
+               f"min counts={cmin} failures={fails}")
+    return pairs
+
 def main():
     rng = random.Random(25202)
     which = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    if which == 'theirs':
+        out = []; tot = 0
+        for (p, Q, s) in ((1, 40, 4), (2, 45, 9), (2, 65, 13), (2, 85, 17)):
+            tot += theirs(p, Q, s, out)
+            print(out[-1]); sys.stdout.flush()
+        print(f"TOTAL pairs {tot}\nDONE"); return
     out = []
     t0 = time.time()
     plan = {'p1': [(1, 40, 4, 1, 3, 0), (1, 50, 5, 1, 2, 0)],

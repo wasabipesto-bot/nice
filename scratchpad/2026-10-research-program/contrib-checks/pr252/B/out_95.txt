@@ -1,0 +1,20 @@
+case p=2 Q=95 s=19 b=190 delta=5 m=4 k=14 V=p^23 fibre=32768 work=6291456
+L per alphabet: {'all': 2, 'one': 1, 'uneq': 1, 'hole': 0, 'empty': 0} | uneq bin sizes: [1, 2]
+per (alphabet, lowerOK): [instances, passes, min count, max count] ; L^(3delta) = {'all': 32768, 'one': 1, 'uneq': 1, 'hole': 0, 'empty': 0}
+  u+(b-1) fits Y<B [32, 0]
+  ('all', 'lowerOK') [192, 192, 32768, 32768]
+  ('empty', 'notOK') [192, 192, 0, 0]
+  ('hole', 'lowerOK') [44, 44, 15, 288]
+  ('hole', 'notOK') [148, 148, 0, 0]
+  ('mutant L^(3d+1) fails', 'all') 192
+  ('one', 'lowerOK') [12, 12, 1, 1]
+  ('one', 'notOK') [180, 0, 0, 0]
+  ('uneq', 'lowerOK') [52, 52, 15, 306]
+  ('uneq', 'notOK') [140, 0, 0, 0]
+  choices[all]: min 16 max 16 over 3 h0; L^m = 16; p^m = 16
+  choices[one]: min 1 max 1 over 3 h0; L^m = 1; p^m = 16
+  choices[uneq]: min 3 max 6 over 3 h0; L^m = 1; p^m = 16
+  choices[hole]: min 2 max 6 over 3 h0; L^m = 0; p^m = 16
+  choices[empty]: min 0 max 0 over 3 h0; L^m = 0; p^m = 16
+  mutant class mod p^(2s-1): a' = admissible
+FAILS 0

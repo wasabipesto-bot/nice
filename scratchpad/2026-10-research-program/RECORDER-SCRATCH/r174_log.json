@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.60, C4.59 above C4.58",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 396,
+  "old": "\"contrib-checks/pr250/\", \"contrib-checks/pr252/\", \"contrib-checks/pr254/\", \"contrib-checks/compile-2026-12-29h/\",\n",
+  "new": "\"contrib-checks/pr250/\",\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": ", pull request 252 (`contrib/lumen/every-suffix/`: the per-value form of the trial statement of C4.58 in Lean, for claim 251, left of item A1 of target A) and pull request 254 (`contrib/lumen/matched-bins/`: the bin concentration under a match and D6 as one written statement with explicit losses, with finite parts in Lean, for claim 253, item A2 of target A)",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 248 are checked and recorded;",
+  "new": "Pull requests\n  46 to 248, 252 and 254 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 382,
+  "old": "the per-value form of the trial statement is not a stated theorem; proved in Lean,",
+  "new": "the per-value form of the trial statement is in Lean too (C4.59); proved in Lean,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 384,
+  "old": "`EXPERIMENTS.md` C4.58).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.58).\n- **The per-value form of the trial statement of C4.58 in Lean, under the bin hypothesis** (contributed by Lumen, pull\n  request 252, statements audited twice here against our report and compiled: `contrib-checks/pr252/`): under `Bins`, for\n  every suffix value e below p^(3s−3δ) in the class of a whose lowest s − 3δ window digits at h₀ lie in A, exactly one u < b\n  − 1 with the pass of C4.58 for every shift of the class; the converse for L > 0 and the count L^(s−3δ); proved in Lean,\n  contributed, compiled here unmodified; C4.55 stays on paper, conditional, asymptotic, read here only, and conjecture 4 is\n  decided by nothing here (`contrib/lumen/every-suffix/`; `EXPERIMENTS.md` C4.59).\n- **The bin statement of C4.44 §5 written out in full, and D6 of C4.55 as one written statement** (contributed by Lumen,\n  pull request 254, the sixteen theorems audited twice here and compiled, the written part read twice here:\n  `contrib-checks/pr254/`): under a match the letters of T ∖ E form a uniform subset of the exterior, and on a good root\n  whose single-bin tests are accurate to .001 every bin modulo Q holds between .03p and .056p of them except with\n  probability at most 2Q·(199/200)^⌊p/1000⌋, with the counting core in Lean; in Lean also the grid inequality N ≥\n  b^(0.7606·s) for Q ≥ p^23, an averaging inequality and the full pinned output equivalence; the joint bound of D6 as one\n  written statement with explicit o(b) terms, conditional on the cited estimates of C4.43 and C4.44, asymptotic; the other\n  three events of C4.44 §5 remain a sketch; C4.55 stays on paper, conditional, asymptotic, read here only, and conjecture 4\n  is decided by nothing here (`contrib/lumen/matched-bins/`; `EXPERIMENTS.md` C4.60).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 408,
+  "old": "**A. The conditional refutation of conjecture 4: raising its level** (conjecture 4, item 1). What exists on paper: the\nfull-window joint trial with random public data (C4.55) and with it C4.44 §9's reduction for the pinned join: conjecture 4\nas pinned would contradict the Orthogonal Vectors conjecture (randomized form), conditional on the chain C4.36 to C4.44 and\non C4.55, asymptotic (L ≥ 24 on C4.44 §9's schedule), read here only, by no person; the finite identities of its Theorem D\nare in Lean under a bin hypothesis (C4.58). What would raise it, highest value first: (A1) **the finite identities of\nTheorem D of `W3/C4-FW.md`**: in Lean under the bin hypothesis `Bins` (Lemma W, D1 to D5 and the two counts; contributed,\nC4.58); left of it: the per-value form of the trial statement (for every suffix value below p^(3s−3δ) with e ≡ a\nand zone-L digits in A, one u with the pass for every shift of the class), contributed in Lean and under check (pull\nrequest 252), not recorded; (A2) **the per-bin concentration of C4.44 §5 written out in full** (used at all s positions; a\nsketch in its notes) and the joint bound of D6 as one written statement with explicit o(b): contributed, written with\nfinite parts in Lean, under check (pull request 254), not recorded; (A3) the chain behind it: target B; (A4)\nProposition E proper (fixed public data, a guarantee for every vector, the suffix alphabet inside the about 0.24·b letters\nof C4.43's background, a separated family): not needed for the conditional refutation, it would remove the averaging over\npublic data; (A5) effective thresholds (the schedule needs L ≥ 24) and a reading by a person. Conjecture 4 stays open; a\nconditional refutation on paper is not a refutation.\n",
+  "new": "**A. The conditional refutation of conjecture 4: raising its level** (conjecture 4, item 1). What exists on paper: the\nfull-window joint trial with random public data (C4.55) and with it C4.44 §9's reduction for the pinned join: conjecture 4\nas pinned would contradict the Orthogonal Vectors conjecture (randomized form), conditional on the chain C4.36 to C4.44 and\non C4.55, asymptotic (L ≥ 24 on C4.44 §9's schedule), read here only, by no person; the finite identities of its Theorem D\nare in Lean under a bin hypothesis, with the per-value form of the trial statement (C4.58, C4.59), and its bin statement and\nD6 are written out in full (C4.60). What would raise it, highest value first: (A1) **the finite identities of Theorem D of\n`W3/C4-FW.md`**: in Lean under `Bins` (Lemma W, D1 to D5, the two counts and the per-value form; contributed, C4.58, C4.59),\nnothing left of it as a formalisation item; (A2) **the bin statement of C4.44 §5 and the joint bound of D6**: the bin\nstatement written out in full with its counting core in Lean, and the joint bound of D6 as one written statement with\nexplicit o(b) (contributed, the written part read twice here, C4.60); left of it, claimable: the other three events of C4.44\n§5 (line fractions for the four type pairs, remaining-type counts, prefix triple tests), still a sketch; the matched law and\nthe count of good shifts for every lower choice as Lean statements; (A3) the chain behind it: target B; (A4) Proposition E\nproper (fixed public data, a guarantee for every vector, the suffix alphabet inside the about 0.24·b letters of C4.43's\nbackground, a separated family): not needed for the conditional refutation, it would remove the averaging over public data;\n(A5) effective thresholds (the schedule needs L ≥ 24; the bin statement alone needs p ≥ 10^30) and a reading by a person.\nConjecture 4 stays open; a conditional refutation on paper is not a refutation.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "conditional; its finite identities are in Lean under a bin hypothesis, C4.58)",
+  "new": "conditional; its finite identities are in Lean under a bin hypothesis with the per-value form of the trial statement, C4.58, C4.59; its bin statement is written out in full with its counting core in Lean and D6 as one written statement, conditional on cited estimates, C4.60)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "the finite identities of C4.55's Theorem D in Lean under a bin hypothesis (C4.58) and",
+  "new": "the finite identities of C4.55's Theorem D in Lean under a bin hypothesis (C4.58, C4.59), its bin statement and D6 written out in full, conditional on cited estimates (C4.60), and",
+  "times": 1
+ }
+]

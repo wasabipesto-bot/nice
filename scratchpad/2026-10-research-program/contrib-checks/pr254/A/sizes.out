@@ -1,0 +1,12 @@
+density_bounds: failures with b >= 1000: 0 ; largest failing b: 605 ; examples: [525, 545, 565, 585, 605]
+  with 10 | b, largest failing b: 410
+  k/|C| ranges over [0.05000, 0.06312] (Lean allows [.050, .064])
+typical_of_test upper step needs p >= 1000: True
+one_bin lower side gap (r=950, d=767p): 152380 <= 152633 True
+one_bin upper side gap (r=64, d=55p): 51328/5 <= 10945 True
+mutant 99/100, lower side: 76190 <= 75933 False ; upper side: True
+lower side closes for |B| <= p * 0.8033315789473684 ; upper for |B| <= p * 0.855078125
+hits lower: True
+hits upper: True
+mutant .05: needed d >=  765.7286432160804 p ; available 1000|B∩rest| - 1000t >=  747 p : closes? False
+margins: .056 + .202 = 129/500 <= .26 True

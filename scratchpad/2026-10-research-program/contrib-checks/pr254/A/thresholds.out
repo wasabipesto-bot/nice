@@ -1,0 +1,8 @@
+Q=p^6, 2Q(199/200)^floor(p/1000) < 1: fails throughout p in [20277000, 20277999] (t=20277); holds for every p >= 20278000
+Q=p^6, 2Q(199/200)^floor(p/1000) < 1/2: fails throughout p in [20424000, 20424999] (t=20424); holds for every p >= 20425000
+Q=p^23, 2Q(199/200)^floor(p/1000) < 1: fails throughout p in [83853000, 83853999] (t=83853); holds for every p >= 83854000
+Q=p^23, 2Q(199/200)^floor(p/1000) < 1/2: fails throughout p in [83999000, 83999999] (t=83999); holds for every p >= 84000000
+[orientation] mutant 99/100 at Q=p^6, < 1: holds for every p >= 9672000
+[orientation] mutant 99/100 at Q=p^23, < 1: holds for every p >= 40136000
+at p=10^30, Q=p^6: log10 of 2Q(199/200)^t = -2.1769e+24
+at p=10^30, Q=p^23: log10 of 2Q(199/200)^t = -2.1769e+24

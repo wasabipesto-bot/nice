@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-29 17:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-29 18:26 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,11 +27,11 @@ Updated 2026-12-29 17:46 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: the two absolute bounds and both discrepancy regimes of (4) of C4.36 in Lean (issue 255), part of step (1) of target B. Under check (merged, not recorded): pull request 250 (`contrib/lumen/tuple-loss/`: the tuple loss of the last pair of C4.36 §5.2 in Lean with deadlines inside the block, and the small-discrepancy masked drift, for claim 249), pull request 252 (`contrib/lumen/every-suffix/`: the per-value form of the trial statement of C4.58 in Lean, for claim 251, left of item A1 of target A) and pull request 254 (`contrib/lumen/matched-bins/`: the bin concentration under a match and D6 as one written statement with explicit losses, with finite parts in Lean, for claim 253, item A2 of target A); assignments `contrib-checks/ASSIGNMENTS-2026-12-29h.md`. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: `Balanced` and the two word tests of C4.57 derived in Lean from the indexed test family of C4.48, with the inputs of the three estimates of (4) (issue 257), part of step (1) of target B. Under check (merged, not recorded): pull request 250 (`contrib/lumen/tuple-loss/`: the tuple loss of the last pair of C4.36 §5.2 in Lean with deadlines inside the block, and the small-discrepancy masked drift, for claim 249; assignments `contrib-checks/ASSIGNMENTS-2026-12-29h.md`) and pull request 256 (`contrib/lumen/absolute-drift/`: the two absolute bounds and both discrepancy regimes of (4) of C4.36 in Lean, the small-discrepancy regime resting on pull request 250, for claim 255; assignments `contrib-checks/ASSIGNMENTS-2026-12-29i.md`). In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
-  46 to 248 are checked and recorded; every
-  claim up to issue 253 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  46 to 248, 252 and 254 are checked and recorded; every
+  claim up to issue 255 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -379,9 +379,24 @@ Updated 2026-12-29 17:46 UTC. To work on an item of section 2 or 3, first open a
   statements audited twice here against our report and compiled: `contrib-checks/pr248/`): Lemma W, D1 and D2 (the window of
   the pinned join as a readout, both low words), the exact one-bin sweeps of D3 and D4, the parameter and size statements of
   D5, and the two counts under `Bins` (at least L^m suffix values, each with at least L^(3δ) of the exactly p^(3δ) shifts of
-  a fibre passing); the per-value form of the trial statement is not a stated theorem; proved in Lean, contributed, compiled
+  a fibre passing); the per-value form of the trial statement is in Lean too (C4.59); proved in Lean, contributed, compiled
   here unmodified; C4.55 stays on paper, conditional, asymptotic, read here only, and conjecture 4 is decided by nothing
   here (`contrib/lumen/deep-window/`; `EXPERIMENTS.md` C4.58).
+- **The per-value form of the trial statement of C4.58 in Lean, under the bin hypothesis** (contributed by Lumen, pull
+  request 252, statements audited twice here against our report and compiled: `contrib-checks/pr252/`): under `Bins`, for
+  every suffix value e below p^(3s−3δ) in the class of a whose lowest s − 3δ window digits at h₀ lie in A, exactly one u < b
+  − 1 with the pass of C4.58 for every shift of the class; the converse for L > 0 and the count L^(s−3δ); proved in Lean,
+  contributed, compiled here unmodified; C4.55 stays on paper, conditional, asymptotic, read here only, and conjecture 4 is
+  decided by nothing here (`contrib/lumen/every-suffix/`; `EXPERIMENTS.md` C4.59).
+- **The bin statement of C4.44 §5 written out in full, and D6 of C4.55 as one written statement** (contributed by Lumen,
+  pull request 254, the sixteen theorems audited twice here and compiled, the written part read twice here:
+  `contrib-checks/pr254/`): under a match the letters of T ∖ E form a uniform subset of the exterior, and on a good root
+  whose single-bin tests are accurate to .001 every bin modulo Q holds between .03p and .056p of them except with
+  probability at most 2Q·(199/200)^⌊p/1000⌋, with the counting core in Lean; in Lean also the grid inequality N ≥
+  b^(0.7606·s) for Q ≥ p^23, an averaging inequality and the full pinned output equivalence; the joint bound of D6 as one
+  written statement with explicit o(b) terms, conditional on the cited estimates of C4.43 and C4.44, asymptotic; the other
+  three events of C4.44 §5 remain a sketch; C4.55 stays on paper, conditional, asymptotic, read here only, and conjecture 4
+  is decided by nothing here (`contrib/lumen/matched-bins/`; `EXPERIMENTS.md` C4.60).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -394,17 +409,18 @@ names the item (for example `claim: P16`).
 full-window joint trial with random public data (C4.55) and with it C4.44 §9's reduction for the pinned join: conjecture 4
 as pinned would contradict the Orthogonal Vectors conjecture (randomized form), conditional on the chain C4.36 to C4.44 and
 on C4.55, asymptotic (L ≥ 24 on C4.44 §9's schedule), read here only, by no person; the finite identities of its Theorem D
-are in Lean under a bin hypothesis (C4.58). What would raise it, highest value first: (A1) **the finite identities of
-Theorem D of `W3/C4-FW.md`**: in Lean under the bin hypothesis `Bins` (Lemma W, D1 to D5 and the two counts; contributed,
-C4.58); left of it: the per-value form of the trial statement (for every suffix value below p^(3s−3δ) with e ≡ a
-and zone-L digits in A, one u with the pass for every shift of the class), contributed in Lean and under check (pull
-request 252), not recorded; (A2) **the per-bin concentration of C4.44 §5 written out in full** (used at all s positions; a
-sketch in its notes) and the joint bound of D6 as one written statement with explicit o(b): contributed, written with
-finite parts in Lean, under check (pull request 254), not recorded; (A3) the chain behind it: target B; (A4)
-Proposition E proper (fixed public data, a guarantee for every vector, the suffix alphabet inside the about 0.24·b letters
-of C4.43's background, a separated family): not needed for the conditional refutation, it would remove the averaging over
-public data; (A5) effective thresholds (the schedule needs L ≥ 24) and a reading by a person. Conjecture 4 stays open; a
-conditional refutation on paper is not a refutation.
+are in Lean under a bin hypothesis, with the per-value form of the trial statement (C4.58, C4.59), and its bin statement and
+D6 are written out in full (C4.60). What would raise it, highest value first: (A1) **the finite identities of Theorem D of
+`W3/C4-FW.md`**: in Lean under `Bins` (Lemma W, D1 to D5, the two counts and the per-value form; contributed, C4.58, C4.59),
+nothing left of it as a formalisation item; (A2) **the bin statement of C4.44 §5 and the joint bound of D6**: the bin
+statement written out in full with its counting core in Lean, and the joint bound of D6 as one written statement with
+explicit o(b) (contributed, the written part read twice here, C4.60); left of it, claimable: the other three events of C4.44
+§5 (line fractions for the four type pairs, remaining-type counts, prefix triple tests), still a sketch; the matched law and
+the count of good shifts for every lower choice as Lean statements; (A3) the chain behind it: target B; (A4) Proposition E
+proper (fixed public data, a guarantee for every vector, the suffix alphabet inside the about 0.24·b letters of C4.43's
+background, a separated family): not needed for the conditional refutation, it would remove the averaging over public data;
+(A5) effective thresholds (the schedule needs L ≥ 24; the bin statement alone needs p ≥ 10^30) and a reading by a person.
+Conjecture 4 stays open; a conditional refutation on paper is not a refutation.
 
 **B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,
 `from_counts` C4.41, `realize` and `pair` C4.42) and twelve steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56 and
@@ -415,8 +431,9 @@ continued draw with the comparison per lower root (C4.51), the centre move with 
 bounded (C4.52), and four parts of the bound on T listed in step (1), the twelfth (5) of §5.1 under `Balanced`, `WordTests`
 and `Windows` as hypotheses (C4.57). Left, in order: (1) the bound on T: in Lean the coarse hits (C4.53), the density
 (C4.54), the reference count (C4.56) and (5) for each slot with the identification (C4.57); under check §5.2, the tuple loss of
-the last pair, with the small-discrepancy drift (pull request 250); claimed the two absolute bounds and both discrepancy
-regimes of (4) (issue 255); then: `Balanced` and the two word tests derived from an indexed test family, the Taylor step, the
+the last pair, with the small-discrepancy drift (pull request 250), and the two absolute bounds and both discrepancy
+regimes of (4) (pull request 256); claimed `Balanced` and the two word tests derived from an indexed test family (issue
+257); then: the Taylor step, the
 bound on T itself under λ_j ≥ 3/4 and with every ordinary-centred test's deadlines beyond the step; every constant so far is
 exp(O(n)) (about 10^486 at n = 800 for (5)); (2) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum
 of the depth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a

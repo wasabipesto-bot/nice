@@ -1,0 +1,125 @@
+start 2026-12-29T18:31:51Z module Check256 (warningAsError)
+free: total 15 avail 14
+b4d8580d70a46d4bb6ba6f3d3ee4801dbe743550ba0082ead116fd7b3b104c82  mine/Check256.lean
+def Lumen.Absolute.marginal : {p R : ℕ} → (z : Lumen.Family.Test p R) → Fin z.arity → Lumen.Law.Letter p R → ℝ :=
+fun {p R} z q y => ∑ a, z.w a * if y = z.digits a q then 1 else 0
+def Lumen.Absolute.ChargeBound : {p R : ℕ} → Lumen.Family.Test p R → ℝ → Prop :=
+fun {p R} z M => 0 ≤ M ∧ ∀ (q : Fin z.arity) (y : Lumen.Law.Letter p R), Lumen.Absolute.marginal z q y ≤ M / ↑p
+def Lumen.Absolute.charge : {p R : ℕ} → Lumen.Family.Test p R → Lumen.Law.Letter p R → ℝ :=
+fun {p R} z y => ∑ q, Lumen.Absolute.marginal z q y
+def Lumen.Absolute.coarse : ℕ → ℕ → ℝ :=
+fun n a => (2 + 4 * 3 ^ (2 * (n + 1))) * ↑a
+def Lumen.Absolute.constant : ℕ → ℕ → ℝ :=
+fun n a => max (Lumen.Tuple.rateK n) (10 * Lumen.Absolute.coarse n a)
+Lumen.Tuple.uniform_drift {p R r m k n l t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R)
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m)
+  (hw : Lumen.Narrow.Windows p R n l t) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D)
+  (z : Lumen.Family.Test p R) (hz : z.arity ≤ n) (hin : Lumen.Tuple.distinct z) (ha : Lumen.Tuple.aligned z (r + k + n))
+  (hu : u = Lumen.Family.density (p * R) (r + k)) (hi : 2 * (r + k + n + 1) ≤ p * R)
+  (hd : |Lumen.Moving.dev z (r + k) (Lumen.Law.path x w)| ≤ D) :
+  |(Lumen.Continue.run x
+          (Lumen.Continue.mask x (k + n) fun v => ↑(Lumen.Moving.change z (r + k + n) (Lumen.Law.path x v))) (n + 1) k
+          w).re| ≤
+    Lumen.Tuple.rateK n * (D + 1 / ↑p) / (↑p * ↑R)
+Lumen.Absolute.marginal_nonneg {p R : ℕ} (z : Lumen.Family.Test p R) (q : Fin z.arity) (y : Lumen.Law.Letter p R) :
+  0 ≤ Lumen.Absolute.marginal z q y
+'Lumen.Absolute.marginal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.charge_bound {p R : ℕ} {M : ℝ} (z : Lumen.Family.Test p R) (hm : Lumen.Absolute.ChargeBound z M)
+  (y : Lumen.Law.Letter p R) : Lumen.Absolute.charge z y ≤ ↑z.arity * (M / ↑p)
+'Lumen.Absolute.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.charge_loss {p R : ℕ} [NeZero p] [NeZero R] (z : Lumen.Family.Test p R) (i : ℕ)
+  (d : Lumen.Law.Path p R) :
+  Lumen.Moving.lost z i d ∈ Set.Icc 0 (Lumen.Absolute.charge z (d (2 * i)) + Lumen.Absolute.charge z (d (2 * i + 1)))
+'Lumen.Absolute.charge_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.center_step {p R i : ℕ} (z : Lumen.Family.Test p R) (hi : 2 * (i + 1) ≤ p * R) :
+  Lumen.Family.center i z - Lumen.Family.center (i + 1) z ∈ Set.Icc 0 (2 * ↑z.arity / (↑p * ↑R))
+'Lumen.Absolute.center_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.range_change {p R i : ℕ} [NeZero p] [NeZero R] {M : ℝ} (z : Lumen.Family.Test p R)
+  (hm : Lumen.Absolute.ChargeBound z M) (hi : 2 * (i + 1) ≤ p * R) (d : Lumen.Law.Path p R) :
+  Lumen.Moving.change z i d ∈ Set.Icc (-(2 * ↑z.arity * M / ↑p)) (2 * ↑z.arity / (↑p * ↑R))
+'Lumen.Absolute.range_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.pointwise {p R i : ℕ} [NeZero p] [NeZero R] {M : ℝ} (z : Lumen.Family.Test p R)
+  (hm : Lumen.Absolute.ChargeBound z M) (hi : 2 * (i + 1) ≤ p * R) (d : Lumen.Law.Path p R) :
+  |Lumen.Moving.change z i d| ≤ 2 * ↑z.arity * (M + 1) / ↑p
+'Lumen.Absolute.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.earlier_block {p R n j : ℕ} [NeZero p] [NeZero R] {M : ℝ} (z : Lumen.Family.Test p R)
+  (hm : Lumen.Absolute.ChargeBound z M) (hi : 2 * (j + n) ≤ p * R) {d e : Lumen.Law.Path p R}
+  (hd : Lumen.Adjacent.agree d e (2 * j)) :
+  |Lumen.Moving.dev z (j + n) d - Lumen.Moving.dev z j e| ≤ ↑n * (2 * ↑z.arity * (M + 1) / ↑p)
+'Lumen.Absolute.earlier_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.expected_charge {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (z : Lumen.Family.Test p R)
+  (Y : Lumen.Energy.Words p R m → Lumen.Law.Letter p R) {c : ℝ} (hc : 0 ≤ c)
+  (hy : ∀ (y : Lumen.Law.Letter p R), (Lumen.Tuple.av x w k n fun v => if Y v = y then 1 else 0) ≤ c) :
+  (Lumen.Tuple.av x w k n fun v => Lumen.Absolute.charge z (Y v)) ≤ ↑z.arity * c
+'Lumen.Absolute.expected_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.abs_mask {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (f : Lumen.Energy.Words p R m → ℝ) (l : ℕ) :
+  |(Lumen.Continue.run x (Lumen.Continue.mask x l fun v => ↑(f v)) (n + 1) k w).re| ≤
+    Lumen.Tuple.av x w k n fun v => |f v|
+'Lumen.Absolute.abs_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.normalized {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hc : p.Coprime R)
+  (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * (n + 1)) ≤ 2 * p) (u : ℝ) :
+  (Lumen.Tuple.av x w k n fun x => u) = u
+'Lumen.Absolute.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.expected_lost {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hc : p.Coprime R)
+  (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * (n + 1)) ≤ 2 * p)
+  (hw : R ≤ p ^ n) (z : Lumen.Family.Test p R) :
+  (Lumen.Tuple.av x w k n fun v => Lumen.Moving.lost z (r + k + n) (Lumen.Law.path x v)) ≤
+    4 * 3 ^ (2 * (n + 1)) * ↑z.arity / (↑p * ↑R)
+'Lumen.Absolute.expected_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.absolute_mean {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hc : p.Coprime R)
+  (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * (n + 1)) ≤ 2 * p)
+  (hw : R ≤ p ^ n) (z : Lumen.Family.Test p R) (hi : 2 * (r + k + n + 1) ≤ p * R) :
+  (Lumen.Tuple.av x w k n fun v => |Lumen.Moving.change z (r + k + n) (Lumen.Law.path x v)|) ≤
+    Lumen.Absolute.coarse n z.arity / (↑p * ↑R)
+'Lumen.Absolute.absolute_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.large_drift {p R r m k n : ℕ} [NeZero p] [NeZero R] {D : ℝ} (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hc : p.Coprime R)
+  (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * (n + 1)) ≤ 2 * p)
+  (hw : R ≤ p ^ n) (hi : 2 * (r + k + n + 1) ≤ p * R) (z : Lumen.Family.Test p R) (hD : 1 / 10 ≤ D) :
+  |(Lumen.Continue.run x
+          (Lumen.Continue.mask x (k + n) fun v => ↑(Lumen.Moving.change z (r + k + n) (Lumen.Law.path x v))) (n + 1) k
+          w).re| ≤
+    10 * Lumen.Absolute.coarse n z.arity * (D + 1 / ↑p) / (↑p * ↑R)
+'Lumen.Absolute.large_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.second_moment {p R r m k n : ℕ} [NeZero p] [NeZero R] {M : ℝ} (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hc : p.Coprime R)
+  (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * (n + 1)) ≤ 2 * p)
+  (hw : R ≤ p ^ n) (hi : 2 * (r + k + n + 1) ≤ p * R) (z : Lumen.Family.Test p R)
+  (hm : Lumen.Absolute.ChargeBound z M) :
+  (Lumen.Tuple.av x w k n fun v => Lumen.Moving.change z (r + k + n) (Lumen.Law.path x v) ^ 2) ≤
+    2 * ↑z.arity * (M + 1) / ↑p * (Lumen.Absolute.coarse n z.arity / (↑p * ↑R))
+'Lumen.Absolute.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Absolute.four {p R r m k n : ℕ} [NeZero p] [NeZero R] {M : ℝ} (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hc : p.Coprime R)
+  (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (hs : Lumen.Continue.under (Lumen.Law.path x w) (2 * r + 2 * k)) (hp : 3 * (p / 2 + 2 * (n + 1)) ≤ 2 * p)
+  (hw : R ≤ p ^ n) (hi : 2 * (r + k + n + 1) ≤ p * R) (z : Lumen.Family.Test p R) (hm : Lumen.Absolute.ChargeBound z M)
+  (D : ℝ)
+  (fine :
+    D < 1 / 10 →
+      have u := Lumen.Family.density (p * R) (r + k);
+      (∃ l t, Lumen.Narrow.Windows p R n l t) ∧
+        Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D ∧
+          Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D ∧
+            z.arity ≤ n ∧
+              Lumen.Tuple.distinct z ∧
+                Lumen.Tuple.aligned z (r + k + n) ∧ |Lumen.Moving.dev z (r + k) (Lumen.Law.path x w)| ≤ D) :
+  have Z := fun v => Lumen.Moving.change z (r + k + n) (Lumen.Law.path x v);
+  (∀ (v : Lumen.Energy.Words p R m), |Z v| ≤ 2 * ↑z.arity * (M + 1) / ↑p) ∧
+    (Lumen.Tuple.av x w k n fun v => |Z v|) ≤ Lumen.Absolute.coarse n z.arity / (↑p * ↑R) ∧
+      |(Lumen.Continue.run x (Lumen.Continue.mask x (k + n) fun v => ↑(Z v)) (n + 1) k w).re| ≤
+        Lumen.Absolute.constant n z.arity * (D + 1 / ↑p) / (↑p * ↑R)
+'Lumen.Absolute.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.37 GiB (2489472 KiB), exit 0
+rc 0 end 2026-12-29T18:31:53Z

@@ -527,7 +527,105 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
-## C4.58 Conjecture 4, the finite part of Theorem D of C4.55 in Lean: the window of the pinned join as a readout (Lemma W, D1, D2), the exact one-bin sweeps of D3 and D4, the parameter and size statements of D5, and the two counts under a bin hypothesis (contributed by Lumen; pull request 248, issue 247; proved in Lean, contributed, compiled here unmodified; statements audited twice against our report; the finite part only; C4.55 stays on paper, conditional, asymptotic, read here only; nothing about conjecture 4) (2026-12-29; `contrib/lumen/deep-window/`, merged `9f2f0633`; checks `contrib-checks/pr248/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29g/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29g.md`)
+## C4.60 Conjecture 4, the bin statement of C4.44 §5 written out in full (the exact law under a match and a tail bound for all bins, with the counting core in Lean), the grid threshold, an averaging inequality and the full output equivalence in Lean, and D6 of C4.55 as one written statement with explicit o(b) terms (contributed by Lumen; pull request 254, issue 253; the sixteen theorems proved in Lean, contributed, compiled here unmodified, statements audited twice; the written part contributed, on paper, read twice here; (1) conditional on the cited estimates, asymptotic; C4.55 stays on paper, conditional, asymptotic, read here only; nothing about conjecture 4) (2026-12-29; `contrib/lumen/matched-bins/`, merged `352068ec`; checks `contrib-checks/pr254/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29h/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29h.md`)
+
+- **Limits first.** The sixteen theorems: proved in Lean, contributed, compiled here unmodified (namespace
+  `Lumen.Matched`, 13 on the three standard axioms and `card_product_sum`, `saving`, `denominator` on two of them; no
+  `sorry`), statements audited twice. The six modules were built in a folder of their own, because `Joint` and `Grid`
+  are also names of modules of other contributions, with the 81-line `Pinned` and `Join`, `Mass`, `Selected` rebuilt
+  there from the unchanged sources. The written part (the notes' §§1 to 5): contributed, on paper, read twice here, by
+  no person. (1): a correct written deduction from cited inputs, conditional on them (C4.43 with C4.44 §7 at the modulus
+  p^(2s)·Q^(2δ); C4.44 (3), (6), (9) and the other three events of its §5; the transfer of C4.37 and C4.38; the lemmas
+  of C4.58), asymptotic, with ineffective constants. Both referees: no error, in the contribution or in the record;
+  proved, with gaps of form filled. C4.55 stays on paper, conditional, asymptotic, read here only; conjecture 4 is
+  decided by nothing here. **Must not be read as:** that the cited estimates of C4.43, C4.44, C4.37, C4.38 are verified;
+  a guarantee for fixed public data; an effective threshold; that C4.55, Theorem D or D6 is proved or is in Lean; that
+  A2 is delivered whole; anything on conjecture 4 beyond "open".
+- **The statement, the Lean part** (from the compile report, section (m) of the first referee report and "What the
+  record may state" of the second): for a family of fixed-size samples of a set C with the exchange property, for the
+  sample and for its complement, and density .05 ≤ k/|C| ≤ .064 (`MatchedLaw`): for every bin B ⊆ C with .798p ≤ |B| ≤
+  .802p the outcomes with fewer than .03p or more than .056p letters of the sample in B number at most
+  2·|Ω|·(199/200)^⌊p/1000⌋ (`one_bin`, from `tail`); the union over Q bins (`all_bins`); on the complement at least .03p
+  letters of the sample and at most .26p of T in the bin (`margins`); the size bounds for b ≥ 1000 (`density_bounds`)
+  and the bin size from the test fraction .8 ± .001 (`typical_of_test`); the grid inequality N = b^s/((b −
+  1)·p^(2s)·Q^(2δ)) ≥ b^(0.7606·s) for Q ≥ p^23, s ≥ 700, at the least split (`grid`); an averaging inequality for
+  weighted rows of good shifts with no independence assumed (`joint`); and, for fitted x, y with the band, list and
+  window hypotheses, the whole pinned `JoinPasses` ⇔ U ∩ V = ∅ (`full_pair`).
+- **The statement, the written part** (the notes' §§1 to 5; derived independently by both referees): (a) for a fixed low
+  root, conditional on a match, W = T ∖ E is a uniform subset of the exterior of fixed size, independent of the
+  schedule, with match probability π = a!·(l)_(m−a)/(b)_m; so on a good root whose single-bin tests are accurate to
+  .001, Pr[some bin modulo Q has fewer than .03p letters of T ∖ E or more than .056p] ≤ 2Q·(199/200)^⌊p/1000⌋ given the
+  match; (b) with the other three events of C4.44 §5 taken at probability 1 − o(1) from C4.44, the seeds counted in
+  C4.44 §6 keep the bin property; (c) the joint statement (1): for one fixed pair, Pr[PRE(U) and SUF⁺(V) both succeed] ≥
+  (3/100)^(3δ)/(4(b − 1))·exp[−C₁·F − C₂·G] with the F and G of the notes' §1, every term o(b): D6 of `W3/C4-FW.md` as
+  corrected in its dated notes, as one statement, with the residue factor 1/(b − 1) kept.
+- **What it replaces.** The bins bullet of C4.44 §5 (a sketch in its notes) by a full written proof with a counting core
+  in Lean; the per-bin part of Input S of the third referee report on C4.55; D6 of C4.55 by one statement with explicit
+  terms; of Input P the grid threshold (in Lean; the transfer at the new modulus stays cited). `full_pair` closes the
+  pass equivalence that the second referee of 248 listed as left: it gives the whole pinned test, not the suffix-side
+  `passes`.
+- **Points for the record.** (i) **Gaps of form** (both): that the matched outcomes for a fixed root satisfy
+  `MatchedLaw` is the written counting proof of the notes' §2, not a Lean statement (re-derived and enumerated by both);
+  the count of good shifts "for every lower choice" in §5 is a written chain of C4.58's lemmas (now also `per_value` of
+  C4.59), not one Lean statement; the identification of `joint` with the trial is written. (ii) **What is left of A2**:
+  the other three events of C4.44 §5 (line fractions for the four type pairs, remaining-type counts, prefix triple
+  tests) are cited from C4.44's martingale paragraph, still a sketch. (iii) **The accuracy**: "accurate to .001" is a
+  property of the root that C4.44 (3) supplies only for p ≥ 10^30 (ε = p^(−1/10)); the notes say so; the record states
+  no effective threshold, so nothing is contradicted; the bin event proved is [.03p, .056p] per bin, stronger than
+  C4.44's wording. (iv) **Sizes** (exact integers, both referees, the same numbers): 2Q·(199/200)^⌊p/1000⌋ is below 1
+  for every p ≥ 20,278,000 at Q = p^6 and every p ≥ 83,854,000 at Q = p^23 (below 1/2 from 20,425,000 and 84,000,000);
+  exact hypergeometric tails are far below the bound. (v) **The grid**: the proof needs s ≥ 696 (the statement asks
+  700); with Q near p^22 the exponent tends to .7600 and never reaches .7606; with Q near p^23 it tends to 10/13; Q ≥
+  p^23 is a sufficient integer form of the exact threshold log_p Q ≥ 22.063 of the third referee report; on the schedule
+  of C4.44 §9 it holds from L = 25, at L = 24 only for c′ ≤ 100^(1/24) (the first referee; the second reads L ≥ 24 for
+  both thresholds); the notes claim "eventually". (vi) **The shared shift**: no independence is assumed after the
+  averaging; the mutant with a product of unconditional probabilities fails on toy cases (both). (vii) **Bin quality is
+  nowhere inferred from a match alone** (both): it comes from the root's bin test and the tail over the uniform W;
+  corrections 4 and 5 of the first referee report on C4.55 are respected. (viii) **Measured**: the law under a match by
+  full enumeration of permutations and schedules at small sizes (a = 0, π = 0, k = 0, zero inside and outside E
+  included); the notes' 3,815,184 trials and 384 matches reproduced; mutants: threshold .05, Q ≥ p^22, exponent 0.77 at
+  Q = p^23 and the product form fail; the missing factor 2, ⌊p/100⌋ and 99/100 leave true statements whose contributed
+  proof fails. (ix) The contributed `check.py` at p = 5 does not reach the tail bound. (x) **Our record**: no sentence
+  of C4.44 §5, of C4.55 with its dated notes or of its three referee reports is shown wrong or to need an unstated
+  hypothesis. (xi) Not checked by either: the cited analytic estimates (C4.44 §§3, 4, (6), (9); the §5 martingale
+  sketch; C4.43 §§2 to 8 and the transfer); the Lean proofs beyond their statements; the proofs of `band` and
+  `forced_exact`; C4.44 §9.
+
+## C4.59 Conjecture 4, the per-value form of the trial statement of C4.58 in Lean: for every suffix value that passes the lower zone, one residue u with the pass for every shift of the class, under the bin hypothesis; with the converse and the count (contributed by Lumen; pull request 252, issue 251; proved in Lean, contributed, compiled here unmodified; statements audited twice against our report; under the bin hypothesis `Bins`; C4.55 stays on paper, conditional, asymptotic, read here only; nothing about conjecture 4) (2026-12-29; `contrib/lumen/every-suffix/`, merged `1f785189`; checks `contrib-checks/pr252/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29h/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29h.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (7 public theorems, namespace `Lumen.Every`, 6
+  on the three standard axioms and `representative` on two of them; no `sorry`); built on `DeepTrial` of C4.58
+  (imported, not copied); statements audited twice against our report `W3/C4-FW.md`. Both referees: proved as stated; no
+  error, no gap, no missing hypothesis. It is a finite statement under the bin hypothesis `Bins`: C4.55 stays on paper,
+  conditional, asymptotic, read here only, and conjecture 4 is decided by nothing here. **Must not be read as:** that
+  `Bins` holds in the application; the seed concentration; the prefix trial; D6; any probability over the public or
+  private draws; that the walk is covered by `per_value`; that Theorem D or C4.55 is proved or is in Lean; anything on
+  conjecture 4 beyond "open".
+- **The statement** (section (g) of both reports and the compile report): under the hypotheses of `deep_trial` without a
+  < p^(2s) (b = pQ = 10s, gcd(p, 3Q) = 1, 3δ ≤ s, b·p^(2s) ≤ Q^δ·p^(3δ), p ∤ y, a ≡ Q^δ·y (mod p^s), **`Bins`** with L),
+  for EVERY e < p^(3s−3δ) with e ≡ a (mod p^(2s)) whose lowest s − 3δ digits of W(e, h₀) lie in A (`lowerOK`), there is
+  exactly one u < b − 1 such that for every h < p^(2s)·Q^(2δ) with h ≡ h₀ (mod p^(2s−3δ)) the `passes` of C4.58 holds: Y
+  = Q^(s−δ)·(e + p^(3s−3δ)·u) < b^s, Y ≡ r (mod b − 1), p ∤ η, and at least L^(3δ) of the p^(3δ) shifts of the fibre of
+  h pass the whole window into A with both low words of the seed kept, for every prefix in the class (`per_value`); a
+  working u is unique (`unique`); for L > 0 a working u exists only for such e (`necessary`, `exact_choices`); there are
+  at least L^(s−3δ) such e for a unit a < p^(2s) (`count`).
+- **What it replaces.** Nothing of the record word for word. It is the statement that point (i) of C4.58 said was not a
+  stated theorem, and the one D6 of `W3/C4-FW.md` uses at the end point of the suffix trial.
+- **Points for the record.** (i) **The uniqueness** of u is uniqueness below b − 1 and follows from the residue
+  condition alone; u + (b − 1) also works where Y < B still holds (the first referee, computed); it is the least u of
+  step (4) of the suffix trial, which is what is needed. (ii) Of e ≡ a (mod p^(2s)) the proof of `per_value` uses only e
+  ≡ Q^δ·y (mod p^s) (the first referee); the class modulo p^(2s) matters to `count`. (iii) `per_value` is the statement
+  about the END point of the walk; that the walk has no dead end stays with `children` and `suffix_sweep` of C4.58 and
+  with D3 (the second referee). (iv) The converse is false at L = 0 (the empty alphabet; reproduced by both) and vacuous
+  at m = 0. (v) **Measured, exact, own programs, direct cubing**: every admissible e at seven cases with 40 values and
+  six alphabets, about 8.7 million evaluations (the first referee); every admissible e at the four complete b = 10s
+  cases, 13.4 million windows, all 512 classes of h₀ at (45, 9) (the second); no failure; the 420,928 pairs of the
+  contributed `check.py` and the notes' table reproduced by the first referee with its data (the second reproduced the
+  numbers that do not depend on its unequal mask); the mutant L^(3δ+1) fails. (vi) The p = 1 row of `check.py` is inside
+  the hypotheses but tests the Q side only. (vii) Not checked by either: every Q coordinate at p = 2 (sampled); p > 2 at
+  complete size. `passes` is the suffix-side part of the event, not the whole pinned test (as at C4.58).
+
+## C4.58 Conjecture 4, the finite part of Theorem D of C4.55 in Lean: the window of the pinned join as a readout (Lemma W, D1, D2), the exact one-bin sweeps of D3 and D4, the parameter and size statements of D5, and the two counts under a bin hypothesis [2026-12-29: the gap of form of its point (i) is closed: the per-value form of the trial statement is proved in Lean, under the bin hypothesis (C4.59)] (contributed by Lumen; pull request 248, issue 247; proved in Lean, contributed, compiled here unmodified; statements audited twice against our report; the finite part only; C4.55 stays on paper, conditional, asymptotic, read here only; nothing about conjecture 4) (2026-12-29; `contrib/lumen/deep-window/`, merged `9f2f0633`; checks `contrib-checks/pr248/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29g/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29g.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified (31 public theorems, namespace `Lumen.Deep`,
   28 on the three standard axioms and `factor`, `quotient`, `fit` on two of them; no `sorry`); the join definitions
@@ -668,7 +766,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   fails only at the level of `sandwich`); the fixed-bin mutant is caught only by the exact identity. (vi) The contributed
   `check.py` has no mutants and no case outside the hypotheses; its lower-bound check is vacuous at (9, 2, 3).
 
-## C4.55 Conjecture 4, the full window of the pinned join on paper: on a deeper suffix family a joint trial with RANDOM public data puts all s window positions in the allowed alphabet for one fixed pair with probability 2^(−o(b)) (Theorem D of the report); with it the reduction of C4.44 §9 applies to the pinned join [2026-12-29: the finite part of its Theorem D (Lemma W, D1 to D5 and the two counts under a bin hypothesis) is proved in Lean (C4.58); the seed concentration, the prefix trial, D6 and the reduction are not; one wording slip in D5 is noted in the report; the statement and its level are unchanged] (ours; written; read by three referees here, no failing step; conditional on C4.43 and C4.44; asymptotic; not Proposition E; no person has read it; conjecture 4 stays open and is decided by nothing here) (2026-12-29; `W3/C4-FW.md`, files `W3/c4fw/`; referee reports `W3/C4-FW-REFEREE-A.md`, `W3/C4-FW-REFEREE-B.md`, `W3/C4-FW-REFEREE-C.md`, files `W3/c4fw/refA/`, `refB/`, `refC/`)
+## C4.55 Conjecture 4, the full window of the pinned join on paper: on a deeper suffix family a joint trial with RANDOM public data puts all s window positions in the allowed alphabet for one fixed pair with probability 2^(−o(b)) (Theorem D of the report); with it the reduction of C4.44 §9 applies to the pinned join [2026-12-29: the finite part of its Theorem D (Lemma W, D1 to D5 and the two counts under a bin hypothesis) is proved in Lean (C4.58); the seed concentration, the prefix trial, D6 and the reduction are not; one wording slip in D5 is noted in the report; the statement and its level are unchanged] [2026-12-29: the per-value form of its suffix trial statement is in Lean under the bin hypothesis (C4.59); the bin statement behind Input S is written out in full with its counting core in Lean, and D6 is written as one statement with explicit o(b) terms, conditional on the cited estimates (C4.60); the statement and its level are unchanged] (ours; written; read by three referees here, no failing step; conditional on C4.43 and C4.44; asymptotic; not Proposition E; no person has read it; conjecture 4 stays open and is decided by nothing here) (2026-12-29; `W3/C4-FW.md`, files `W3/c4fw/`; referee reports `W3/C4-FW-REFEREE-A.md`, `W3/C4-FW-REFEREE-B.md`, `W3/C4-FW-REFEREE-C.md`, files `W3/c4fw/refA/`, `refB/`, `refC/`)
 
 - **Limits first.** Written here (one author, with dated notes entering the referees' corrections; no line of the first
   text was removed), read by three referees here, by no person; conditional (below); asymptotic, with thresholds beyond
@@ -1191,7 +1289,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   ran without one. Referee B: one file edit on ivory without the wrapper; a first run on the second machine without an
   effective bound; one wrong mutant formula corrected and rerun. The compile: as in C4.46.
 
-## C4.44 Conjecture 4: both low words sampled with RANDOM public data; a joint trial for one fixed pair that controls o(b) window positions; and, for the join whose window test is restricted to o(b) positions, a reduction from Orthogonal Vectors [2026-12-28: the projection with deadlines of its §3.1 at a growing exponent, which R4 derived on paper, is proved in Lean as `rateA` and `deadlineA` (C4.45, C4.46), under R4's condition by one written substitution; R4's points (b) to (d), the law, the centre and the summation stay written] [2026-12-29: the comparison (2) of its §3.1 "to mass and to the signed potential" at a growing exponent is proved in Lean in its killed form (C4.47, C4.48), the size conditions through `sufficient` for constants chosen in writing; its §3.2 and §3.3 stay written] [2026-12-29: the last sentence of its §3.1 is proved in Lean for the killed draws, and one depth step of the mass inequality at a growing exponent, the exceptional term left as E_j (C4.49); its §3.2 and §3.3 stay written] [2026-12-29: the reference-law inputs and the continued draw used in its §3.1 and §3.2 are proved in Lean (C4.50 as finite counts, C4.51 per lower root); the drift itself is not] [2026-12-29: the deterministic part of its §3.2 (the weighted product with deadlines across a step, error of order k²(n+1)/b²) is proved in Lean (C4.52)] [2026-12-29: the coarse sentences of its §3.2 (density as an upper bound, single and double hit) and the density with both bounds under a per-bin hypothesis are proved in Lean (C4.53, C4.54)] [2026-12-29: its window restriction is removed on paper (C4.55: all s positions for one fixed pair with random public data on a deeper suffix family, read three times here, conditional); with it its §9's reduction applies to the pinned join; conjecture 4 stays open] [2026-12-29: its own transfer in §7 holds on §9's schedule from L ≥ 9, not at L = 8 (log_p Q ≈ 7 against 7.354; the third reader of C4.55; eventual, harmless)] [2026-12-29: the single-hit estimate its §3.2 uses is in Lean in the same form, under the same hypotheses (C4.57)] (contributed by Lumen; pull request 220, issue 219; written arguments read twice here, one step a third time; conditional; finite steps in Lean, compiled here unmodified; not Proposition E; nothing about the pinned join or conjecture 4 in either direction) (2026-12-28; `contrib/lumen/low-sampler/`; checks `contrib-checks/pr220/CHECK-A.md`, `CHECK-B.md`, reading R4 `CHECK-C.md`; Lean compile `contrib-checks/compile-2026-12-28b/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28b.md`)
+## C4.44 Conjecture 4: both low words sampled with RANDOM public data; a joint trial for one fixed pair that controls o(b) window positions; and, for the join whose window test is restricted to o(b) positions, a reduction from Orthogonal Vectors [2026-12-28: the projection with deadlines of its §3.1 at a growing exponent, which R4 derived on paper, is proved in Lean as `rateA` and `deadlineA` (C4.45, C4.46), under R4's condition by one written substitution; R4's points (b) to (d), the law, the centre and the summation stay written] [2026-12-29: the comparison (2) of its §3.1 "to mass and to the signed potential" at a growing exponent is proved in Lean in its killed form (C4.47, C4.48), the size conditions through `sufficient` for constants chosen in writing; its §3.2 and §3.3 stay written] [2026-12-29: the last sentence of its §3.1 is proved in Lean for the killed draws, and one depth step of the mass inequality at a growing exponent, the exceptional term left as E_j (C4.49); its §3.2 and §3.3 stay written] [2026-12-29: the reference-law inputs and the continued draw used in its §3.1 and §3.2 are proved in Lean (C4.50 as finite counts, C4.51 per lower root); the drift itself is not] [2026-12-29: the deterministic part of its §3.2 (the weighted product with deadlines across a step, error of order k²(n+1)/b²) is proved in Lean (C4.52)] [2026-12-29: the coarse sentences of its §3.2 (density as an upper bound, single and double hit) and the density with both bounds under a per-bin hypothesis are proved in Lean (C4.53, C4.54)] [2026-12-29: its window restriction is removed on paper (C4.55: all s positions for one fixed pair with random public data on a deeper suffix family, read three times here, conditional); with it its §9's reduction applies to the pinned join; conjecture 4 stays open] [2026-12-29: its own transfer in §7 holds on §9's schedule from L ≥ 9, not at L = 8 (log_p Q ≈ 7 against 7.354; the third reader of C4.55; eventual, harmless)] [2026-12-29: the single-hit estimate its §3.2 uses is in Lean in the same form, under the same hypotheses (C4.57)] [2026-12-29: the bins bullet of its §5 is written out in full, with the exact law under a match and a tail bound whose counting core is in Lean; it needs the single-bin accuracy .001, which (3) supplies for p ≥ 10^30; the other three bullets of §5 remain a sketch (C4.60)] (contributed by Lumen; pull request 220, issue 219; written arguments read twice here, one step a third time; conditional; finite steps in Lean, compiled here unmodified; not Proposition E; nothing about the pinned join or conjecture 4 in either direction) (2026-12-28; `contrib/lumen/low-sampler/`; checks `contrib-checks/pr220/CHECK-A.md`, `CHECK-B.md`, reading R4 `CHECK-C.md`; Lean compile `contrib-checks/compile-2026-12-28b/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28b.md`)
 
 - **Limits first.** Written, contributed, read twice here: no error, no counterexample, no hypothesis that nothing
   satisfies. (i) is conditional on §3 of the notes, an extension of the proof of C4.36 to a growing exponent A and block
@@ -1242,7 +1340,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Rule notes of the checks.** Referee A: none (one short capped run on ivory). Referee B: the memory bound refused on the
   second machine; the first short run without one, the second with a watchdog. R4: none. The compile: as in C4.43.
 
-## C4.43 Conjecture 4, the prefix half of the sampler of Proposition E, with fixed public data, on a separated family [2026-12-29: its use at the prefix modulus p^(2s)·Q^(2δ) was read twice (C4.55): the modulus enters only through N and the offset, and the transfer needs log_p Q ≥ 22.063 there] (contributed by Lumen; pull request 218, issue 217; a written argument read twice here; conditional on recorded entries; finite steps in Lean, compiled here unmodified; not Proposition E; nothing about conjecture 4) (2026-12-28; `contrib/lumen/prefix-sampler/`; checks `contrib-checks/pr218/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-28b/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28b.md`)
+## C4.43 Conjecture 4, the prefix half of the sampler of Proposition E, with fixed public data, on a separated family [2026-12-29: its use at the prefix modulus p^(2s)·Q^(2δ) was read twice (C4.55): the modulus enters only through N and the offset, and the transfer needs log_p Q ≥ 22.063 there] [2026-12-29: the grid inequality N ≥ b^(0.7606·s) at the modulus p^(2s)·Q^(2δ) is in Lean for Q ≥ p^23 and s ≥ 700 at the least split (C4.60); the transfer at that modulus stays cited] (contributed by Lumen; pull request 218, issue 217; a written argument read twice here; conditional on recorded entries; finite steps in Lean, compiled here unmodified; not Proposition E; nothing about conjecture 4) (2026-12-28; `contrib/lumen/prefix-sampler/`; checks `contrib-checks/pr218/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-28b/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28b.md`)
 
 - **Limits first.** Written, contributed, read twice here (referee A line by line with every constant in exact
   arithmetic; referee B from the definitions with its own programs): no error, no counterexample, no unsatisfiable
