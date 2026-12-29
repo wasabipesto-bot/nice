@@ -1,0 +1,33 @@
+p=7 Q=500 b=3500 L=700 s=350 delta=114 k=236 {'least_delta': 114, 'three_d_lt_s': True, 'two_k_ge_s': True, 'zoneL': 8}
+rep 0: bins_ok=True u=1774 |T0|=2721 full=True JoinPasses parts=(True, False, False) |D(x)|=699 distinct(D(x))=616 D(x) meets window=58
+rep 1: bins_ok=False u=687 |T0|=2722 full=True JoinPasses parts=(True, False, False) |D(x)|=699 distinct(D(x))=628 D(x) meets window=66
+rep 2: bins_ok=False u=2616 |T0|=2722 full=False JoinPasses parts=(True, False, False) |D(x)|=698 distinct(D(x))=624 D(x) meets window=56
+rep 3: bins_ok=False u=1690 |T0|=2722 full=True JoinPasses parts=(True, False, False) |D(x)|=699 distinct(D(x))=627 D(x) meets window=47
+rep 4: bins_ok=False u=2767 |T0|=2723 full=True JoinPasses parts=(True, False, False) |D(x)|=698 distinct(D(x))=621 D(x) meets window=61
+rep 5: bins_ok=True u=112 |T0|=2723 full=True JoinPasses parts=(True, False, False) |D(x)|=698 distinct(D(x))=621 D(x) meets window=65
+D3 digit i is a function of (e, h_p mod p^(2s-3d)): 336 checks, 0 false
+D3 digits below i fixed over z: 48 checks, 0 false
+D3 digit i keeps its residue mod Q: 48 checks, 0 false
+D3 digit i runs over a whole bin (p distinct): 48 checks, 0 false
+MUTANT depth 2s+i+1 sweeps (must FAIL): 48 checks, 48 false
+D5 u < b-1: 6 checks, 0 false
+D5 eta < p^s Q^d: 6 checks, 0 false
+D5 y < B: 6 checks, 0 false
+D5 p does not divide eta: 6 checks, 0 false
+(2) y = r mod b-1: 6 checks, 0 false
+D2 E(Q^k eta) = E(Q^s eta') as ordered lists: 6 checks, 0 false
+MUTANT D2 without the factor Q^d (must FAIL): 6 checks, 6 false
+D1 window independent of t: 18 checks, 0 false
+MUTANT modulus Q^(2d-1) keeps window (must FAIL): 6 checks, 6 false
+zone L of the output in T\E (pinned window): 6 checks, 0 false
+D4 digits below i fixed: 2052 checks, 0 false
+D4 report wording: residues mod Q of ALL s digits fixed: 2052 checks, 2046 false
+D4 W mod Q^s fixed: 2052 checks, 0 false
+D4 digit i keeps its residue mod Q: 2052 checks, 0 false
+D4 digit i runs over a whole bin: 2052 checks, 0 false
+MUTANT h_Q change keeps all bins (must FAIL): 18 checks, 18 false
+FIRST T_v mod Q^d fixed under the unread shift: 6 checks, 0 false
+test completion: whole window in T\E(y): 6 checks, 1 false
+pinned: n in A_b: 6 checks, 0 false
+pinned: E(y) part of forcedDigits has no repeat: 6 checks, 0 false
+pinned: window misses E(y): 6 checks, 1 false

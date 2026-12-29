@@ -1,0 +1,30 @@
+p=7 Q=510 b=3570 L=714 s=357 delta=116 k=241 {'least_delta': 116, 'three_d_lt_s': True, 'two_k_ge_s': True, 'zoneL': 9}
+rep 0: bins_ok=False u=737 |T0|=2778 full=False JoinPasses parts=(True, False, False) |D(x)|=712 distinct(D(x))=629 D(x) meets window=64
+rep 1: bins_ok=True u=2440 |T0|=2779 full=True JoinPasses parts=(True, False, False) |D(x)|=713 distinct(D(x))=634 D(x) meets window=58
+rep 2: bins_ok=True u=1641 |T0|=2780 full=True JoinPasses parts=(True, False, False) |D(x)|=712 distinct(D(x))=618 D(x) meets window=52
+D3 digit i is a function of (e, h_p mod p^(2s-3d)): 189 checks, 0 false
+D3 digits below i fixed over z: 27 checks, 0 false
+D3 digit i keeps its residue mod Q: 27 checks, 0 false
+D3 digit i runs over a whole bin (p distinct): 27 checks, 0 false
+MUTANT depth 2s+i+1 sweeps (must FAIL): 27 checks, 27 false
+D5 u < b-1: 3 checks, 0 false
+D5 eta < p^s Q^d: 3 checks, 0 false
+D5 y < B: 3 checks, 0 false
+D5 p does not divide eta: 3 checks, 0 false
+(2) y = r mod b-1: 3 checks, 0 false
+D2 E(Q^k eta) = E(Q^s eta') as ordered lists: 3 checks, 0 false
+MUTANT D2 without the factor Q^d (must FAIL): 3 checks, 3 false
+D1 window independent of t: 9 checks, 0 false
+MUTANT modulus Q^(2d-1) keeps window (must FAIL): 3 checks, 3 false
+zone L of the output in T\E (pinned window): 3 checks, 0 false
+D4 digits below i fixed: 1044 checks, 0 false
+D4 report wording: residues mod Q of ALL s digits fixed: 1044 checks, 1041 false
+D4 W mod Q^s fixed: 1044 checks, 0 false
+D4 digit i keeps its residue mod Q: 1044 checks, 0 false
+D4 digit i runs over a whole bin: 1044 checks, 0 false
+MUTANT h_Q change keeps all bins (must FAIL): 9 checks, 9 false
+FIRST T_v mod Q^d fixed under the unread shift: 3 checks, 0 false
+test completion: whole window in T\E(y): 3 checks, 1 false
+pinned: n in A_b: 3 checks, 0 false
+pinned: E(y) part of forcedDigits has no repeat: 3 checks, 0 false
+pinned: window misses E(y): 3 checks, 1 false

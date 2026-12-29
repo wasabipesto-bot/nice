@@ -1,0 +1,29 @@
+p=7 Q=1000 b=7000 L=1400 s=700 delta=215 k=485 {'least_delta': 215, 'three_d_lt_s': True, 'two_k_ge_s': True, 'zoneL': 55}
+rep 0: bins_ok=False u=3967 |T0|=5455 full=True JoinPasses parts=(True, False, False) |D(x)|=1398 distinct(D(x))=1161 D(x) meets window=109
+rep 1: bins_ok=True u=4955 |T0|=5454 full=True JoinPasses parts=(True, False, False) |D(x)|=1398 distinct(D(x))=1198 D(x) meets window=104
+D3 digit i is a function of (e, h_p mod p^(2s-3d)): 770 checks, 0 false
+D3 digits below i fixed over z: 110 checks, 0 false
+D3 digit i keeps its residue mod Q: 110 checks, 0 false
+D3 digit i runs over a whole bin (p distinct): 110 checks, 0 false
+MUTANT depth 2s+i+1 sweeps (must FAIL): 110 checks, 110 false
+D5 u < b-1: 2 checks, 0 false
+D5 eta < p^s Q^d: 2 checks, 0 false
+D5 y < B: 2 checks, 0 false
+D5 p does not divide eta: 2 checks, 0 false
+(2) y = r mod b-1: 2 checks, 0 false
+D2 E(Q^k eta) = E(Q^s eta') as ordered lists: 2 checks, 0 false
+MUTANT D2 without the factor Q^d (must FAIL): 2 checks, 2 false
+D1 window independent of t: 6 checks, 0 false
+MUTANT modulus Q^(2d-1) keeps window (must FAIL): 2 checks, 2 false
+zone L of the output in T\E (pinned window): 2 checks, 0 false
+D4 digits below i fixed: 1290 checks, 0 false
+D4 report wording: residues mod Q of ALL s digits fixed: 1290 checks, 1288 false
+D4 W mod Q^s fixed: 1290 checks, 0 false
+D4 digit i keeps its residue mod Q: 1290 checks, 0 false
+D4 digit i runs over a whole bin: 1290 checks, 0 false
+MUTANT h_Q change keeps all bins (must FAIL): 6 checks, 6 false
+FIRST T_v mod Q^d fixed under the unread shift: 2 checks, 0 false
+test completion: whole window in T\E(y): 2 checks, 0 false
+pinned: n in A_b: 2 checks, 0 false
+pinned: E(y) part of forcedDigits has no repeat: 2 checks, 0 false
+pinned: window misses E(y): 2 checks, 0 false
