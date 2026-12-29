@@ -1,0 +1,20 @@
+== random coprime cases: 1500
+   with Windows: 261  n=0: 558  a=0: 556  L<U: 849  eq>0: 514  F2>0: 333  |F|>n: 1210
+   bij       false in 0 cases (0 with Windows)
+   sand_lo   false in 0 cases (0 with Windows)
+   sand_hi   false in 0 cases (0 with Windows)
+   ploss     false in 0 cases (0 with Windows)
+   fh_lo     false in 0 cases (0 with Windows)
+   fh_hi     false in 0 cases (0 with Windows)
+   mutant m1_2n     fails in 217 cases (80 with Windows)
+   mutant m2a_lo    fails in 50 cases (0 with Windows)
+   mutant m2a_sand  fails in 103 cases (47 with Windows)
+   mutant m2b_lo    fails in 199 cases (0 with Windows)
+   mutant m3_hi     fails in 871 cases (0 with Windows)
+   mutant m4_id     fails in 314 cases (0 with Windows)
+   mutant m4_bounds fails in 0 cases (0 with Windows)
+   mutant m5_no2n1  fails in 134 cases (0 with Windows)
+   mutant m6_c1     fails in 8 cases (8 with Windows)
+   mutant m7_p      fails in 155 cases (0 with Windows)
+   mutant m8_UL     fails in 87 cases (0 with Windows)
+   max over Windows cases of (aL - H)/(K |X||Y|): 0.4637

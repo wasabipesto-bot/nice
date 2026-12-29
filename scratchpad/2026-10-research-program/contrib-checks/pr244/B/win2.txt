@@ -1,0 +1,44 @@
+== Windows sizes cases: 24
+   with Windows: 24  n=0: 0  a=0: 2  L<U: 4  eq>0: 8  F2>0: 7  |F|>n: 9  lower bound has content (aL > K|X||Y|): 0 (with Windows: 0 )
+   bij       false in 0 cases (0 with Windows)
+   sand_lo   false in 0 cases (0 with Windows)
+   sand_hi   false in 0 cases (0 with Windows)
+   ploss     false in 0 cases (0 with Windows)
+   fh_lo     false in 0 cases (0 with Windows)
+   fh_hi     false in 0 cases (0 with Windows)
+   mutant m1_2n     fails in 4 cases (4 with Windows)
+   mutant m2a_lo    fails in 0 cases (0 with Windows)
+   mutant m2a_sand  fails in 4 cases (4 with Windows)
+   mutant m2b_lo    fails in 0 cases (0 with Windows)
+   mutant m3_hi     fails in 0 cases (0 with Windows)
+   mutant m4_id     fails in 4 cases (4 with Windows)
+   mutant m4_bounds fails in 0 cases (0 with Windows)
+   mutant m5_no2n1  fails in 0 cases (0 with Windows)
+   mutant m6_c1     fails in 0 cases (0 with Windows)
+   mutant m7_p      fails in 0 cases (0 with Windows)
+   mutant m8_UL     fails in 0 cases (0 with Windows)
+   max over Windows cases of (aL - H)/(K |X||Y|): 0.2154
+   {'p': 3, 'R': 2, 'n': 6, 'S': 6, 'F': 2, 'L': 2, 'U': 3, 'X': 365, 'Y': 729, 'a': 0, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (1, 3)} slack/K=1.000
+   {'p': 3, 'R': 2, 'n': 6, 'S': 6, 'F': 8, 'L': 3, 'U': 3, 'X': 365, 'Y': 729, 'a': 35, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (1, 3)} slack/K=1.000
+   {'p': 3, 'R': 2, 'n': 6, 'S': 7, 'F': 2, 'L': 3, 'U': 3, 'X': 365, 'Y': 729, 'a': 117, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (1, 3)} slack/K=1.000
+   {'p': 3, 'R': 2, 'n': 6, 'S': 6, 'F': 4, 'L': 3, 'U': 3, 'X': 365, 'Y': 729, 'a': 72, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (1, 3)} slack/K=1.000
+   {'p': 5, 'R': 2, 'n': 4, 'S': 10, 'F': 1, 'L': 4, 'U': 5, 'X': 312, 'Y': 625, 'a': 17712, 'G': 64, 'H': 0, 'eq': 0, 'F2': 0, 'win': (1, 2)} slack/K=0.992
+   {'p': 5, 'R': 2, 'n': 4, 'S': 10, 'F': 4, 'L': 5, 'U': 5, 'X': 312, 'Y': 625, 'a': 46508, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (1, 2)} slack/K=0.989
+   {'p': 5, 'R': 2, 'n': 4, 'S': 10, 'F': 7, 'L': 5, 'U': 5, 'X': 313, 'Y': 625, 'a': 49725, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (1, 2)} slack/K=0.992
+   {'p': 5, 'R': 2, 'n': 4, 'S': 11, 'F': 9, 'L': 5, 'U': 5, 'X': 313, 'Y': 625, 'a': 49896, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (1, 2)} slack/K=0.994
+   {'p': 9, 'R': 2, 'n': 3, 'S': 18, 'F': 6, 'L': 9, 'U': 9, 'X': 364, 'Y': 729, 'a': 184832, 'G': 18944, 'H': 104192, 'eq': 62408, 'F2': 37888, 'win': (1, 2)} slack/K=0.945
+   {'p': 9, 'R': 2, 'n': 3, 'S': 18, 'F': 2, 'L': 9, 'U': 9, 'X': 364, 'Y': 729, 'a': 184832, 'G': 48048, 'H': 264264, 'eq': 120060, 'F2': 24024, 'win': (1, 2)} slack/K=0.885
+   {'p': 9, 'R': 2, 'n': 3, 'S': 16, 'F': 9, 'L': 7, 'U': 9, 'X': 365, 'Y': 729, 'a': 83304, 'G': 648, 'H': 2904, 'eq': 1224, 'F2': 1624, 'win': (1, 2)} slack/K=0.986
+   {'p': 9, 'R': 2, 'n': 3, 'S': 16, 'F': 1, 'L': 7, 'U': 9, 'X': 364, 'Y': 729, 'a': 91392, 'G': 30208, 'H': 135920, 'eq': 52822, 'F2': 0, 'win': (1, 2)} slack/K=0.939
+   {'p': 7, 'R': 1, 'n': 3, 'S': 6, 'F': 2, 'L': 6, 'U': 6, 'X': 343, 'Y': 343, 'a': 14400, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (0, 0)} slack/K=0.984
+   {'p': 7, 'R': 1, 'n': 3, 'S': 6, 'F': 2, 'L': 6, 'U': 6, 'X': 343, 'Y': 343, 'a': 14400, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (0, 0)} slack/K=0.984
+   {'p': 7, 'R': 1, 'n': 3, 'S': 7, 'F': 2, 'L': 7, 'U': 7, 'X': 343, 'Y': 343, 'a': 44100, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (0, 0)} slack/K=0.943
+   {'p': 7, 'R': 1, 'n': 3, 'S': 7, 'F': 2, 'L': 7, 'U': 7, 'X': 343, 'Y': 343, 'a': 44100, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (0, 0)} slack/K=0.943
+   {'p': 11, 'R': 1, 'n': 2, 'S': 11, 'F': 4, 'L': 11, 'U': 11, 'X': 121, 'Y': 121, 'a': 12100, 'G': 1680, 'H': 10080, 'eq': 10080, 'F2': 3360, 'win': (0, 0)} slack/K=0.829
+   {'p': 11, 'R': 1, 'n': 2, 'S': 9, 'F': 5, 'L': 9, 'U': 9, 'X': 121, 'Y': 121, 'a': 5184, 'G': 840, 'H': 3360, 'eq': 3360, 'F2': 840, 'win': (0, 0)} slack/K=0.950
+   {'p': 11, 'R': 1, 'n': 2, 'S': 10, 'F': 2, 'L': 9, 'U': 9, 'X': 121, 'Y': 121, 'a': 5184, 'G': 840, 'H': 3360, 'eq': 3360, 'F2': 840, 'win': (0, 0)} slack/K=0.898
+   {'p': 11, 'R': 1, 'n': 2, 'S': 11, 'F': 3, 'L': 11, 'U': 11, 'X': 121, 'Y': 121, 'a': 12100, 'G': 1680, 'H': 10080, 'eq': 10080, 'F2': 3360, 'win': (0, 0)} slack/K=0.785
+   {'p': 5, 'R': 1, 'n': 4, 'S': 5, 'F': 1, 'L': 5, 'U': 5, 'X': 625, 'Y': 625, 'a': 14400, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (0, 0)} slack/K=0.996
+   {'p': 5, 'R': 1, 'n': 4, 'S': 4, 'F': 1, 'L': 4, 'U': 4, 'X': 625, 'Y': 625, 'a': 576, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (0, 0)} slack/K=1.000
+   {'p': 5, 'R': 1, 'n': 4, 'S': 6, 'F': 2, 'L': 5, 'U': 5, 'X': 625, 'Y': 625, 'a': 14400, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (0, 0)} slack/K=0.997
+   {'p': 5, 'R': 1, 'n': 4, 'S': 4, 'F': 6, 'L': 3, 'U': 3, 'X': 625, 'Y': 625, 'a': 0, 'G': 0, 'H': 0, 'eq': 0, 'F2': 0, 'win': (0, 0)} slack/K=1.000

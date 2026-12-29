@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-29 07:08 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-29 07:38 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,10 +27,10 @@ Updated 2026-12-29 07:08 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: the assembly in Lean of the two final-slot estimates (5) of C4.36 §5.1 from the three contributions under check (issue 245), part of step (1) of target B. Under check, all three parts of step (1): pull request 240 (`contrib/lumen/final-hits/`: coarse bounds in Lean on the hits of the last pair under the continued draw, a single hit and a double hit), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29d.md`; pull request 242 (`contrib/lumen/fine-density/`: the density of the continued draw relative to the proposal on legal endpoints, from a bound on the spare fraction of every bin taken as a hypothesis), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29e.md`; pull request 244 (`contrib/lumen/legal-completions/`: a two-sided count of the pairs of full reference words with one prescribed final letter and earlier avoidance), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29f.md`; nothing about any of them is recorded before both reports on it are in. In work here: the full window of target A (section 2): whether any suffix construction on a translated progression or a separated family reaches all s window positions at cost 2^(o(b)) per entry, or else a proved obstruction for a named class of constructions; one written leg, nothing recorded before it is refereed. A claim on target A stays welcome and is not blocked by it. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: the assembly in Lean of the two final-slot estimates (5) of C4.36 §5.1 from the contributions of pull requests 240, 242 and 244 (issue 245), part of step (1) of target B. Under check: pull request 244 (`contrib/lumen/legal-completions/`: a two-sided count of the pairs of full reference words with one prescribed final letter and earlier avoidance), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29f.md`; nothing about it is recorded before both reports on it are in. In work here: nothing; a claim on target A is welcome. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
-  46 to 238 are checked and recorded; every
+  46 to 242 are checked and recorded; every
   claim up to issue 243 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
@@ -38,6 +38,12 @@ Updated 2026-12-29 07:08 UTC. To work on an item of section 2 or 3, first open a
 - **(f) Conjecture 12, the layer above Theorem S** (`PUSH24/XII16/`, C12.43: no nice two-run number for every
   b − 1 ≥ 2·10¹⁷ that is not heavy-smooth; written, checked three times); the contributed proofs C12.47–C12.53 carry it
   down to 10¹⁴. Theorem S itself: `PUSH24/XII15/` (C12.42).
+- **(g) Conjecture 4: a conditional route on paper (ours).** On a deeper suffix family a joint trial with random public
+  data puts all s window positions of the pinned join in the allowed alphabet for one fixed pair at cost 2^(−o(b)) (Theorem
+  D of `W3/C4-FW.md`); with it the reduction of C4.44 §9 applies to the pinned join, so conjecture 4 as pinned would
+  contradict the randomized Orthogonal Vectors conjecture. Ours, written, read three times here and by no person;
+  conditional on C4.43 and C4.44 and on the chain C4.36 to C4.44 behind them; asymptotic; not Proposition E. Conjecture 4
+  stays open and is decided by nothing here (`EXPERIMENTS.md` C4.55; target A in section 2).
 
 ### Contributed results
 
@@ -280,7 +286,7 @@ Updated 2026-12-29 07:08 UTC. To work on an item of section 2 or 3, first open a
   `contrib-checks/pr214/`): for every κ < 1/8, at infinitely many bases, single-mask rectangles every pair of which passes
   the pinned join with both sides at least b^(κs), on a translated prefix progression (one shift h moves the window); four
   contributed written arguments (C4.36 on the wider range, C4.37's transfer estimate, C4.38, this one), each read twice here,
-  the range extension a third time; in Lean only finite steps (`from_counts`) and eight steps of C4.36's sections 3 to 7 (C4.45 to C4.52), no effective threshold, no base
+  the range extension a third time; in Lean only finite steps (`from_counts`) and ten steps of C4.36's sections 3 to 7 (C4.45 to C4.54), no effective threshold, no base
   in range computable, no person has read it; nothing about conjecture 4 (`contrib/lumen/cube-lifts/`; `EXPERIMENTS.md` C4.41).
 - **A full disjointness matrix on the pinned join** (contributed by Lumen, pull request 216, checked twice here, one step
   read a third time, and compiled: `contrib-checks/pr216/`): on the translated progression, d = ⌊b/10⁷⌋ marker digits and
@@ -346,37 +352,53 @@ Updated 2026-12-29 07:08 UTC. To work on an item of section 2 or 3, first open a
   of the comparison of C4.51 for the exponential tests, and the recurrence (6) of C4.36 reduced to a signed term T, which
   is not bounded, plus two projection errors; proved in Lean, contributed, compiled here unmodified; conjecture 4 is
   decided by nothing here (`contrib/lumen/moving-centres/`; `EXPERIMENTS.md` C4.52).
+- **Coarse bounds on the hits of the last pair in Lean** (contributed by Lumen, pull request 240, statements audited twice
+  here and compiled: `contrib-checks/pr240/`): the continued draw as a rate-weighted proposal average, its domination by 9^l
+  times two independent ordinary words, a single hit at most 2·9^(n+1)/b and a double hit at most 4·9^(n+1)/b²; one-sided
+  bounds only; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here
+  (`contrib/lumen/final-hits/`; `EXPERIMENTS.md` C4.53).
+- **The density of the continued draw with both bounds in Lean, under a bin hypothesis** (contributed by Lumen, pull
+  request 242, statements audited twice here and compiled: `contrib-checks/pr242/`): given a bound on the spare fraction of
+  every bin (`Balanced`, a hypothesis), no cap can intervene and the draw is within a relative error 4((3/2)^t − 1)(D + t/p)
+  of the proposal on legal endpoints; the constant is exp(O(n)); proved in Lean, contributed, compiled here unmodified;
+  conjecture 4 is decided by nothing here (`contrib/lumen/fine-density/`; `EXPERIMENTS.md` C4.54).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
-### High-value targets (2026-12-28; a judgement, highest first)
+### High-value targets (2026-12-29; a judgement, highest first)
 
 The targets that would change the record most, each with the item below that carries the definitions and the state. A claim
 names the item (for example `claim: P16`).
 
-**A. The constructive half of Proposition E: the full window** (conjecture 4, item 1). On paper (contributed, read twice,
-conditional): the prefix sampler with fixed public data on a separated family (C4.43). Missing for Proposition E: the
-suffix sampler with FIXED public data and a guarantee for every vector, its alphabet inside the about 0.24·b letters that
-C4.43's background leaves, and the FULL window. What exists on the suffix side (C4.44): both low words with random public
-data, success averaged; the window at o(b) positions only, through a shared random shift on a translated progression (not
-a separated family); at full width that scheme costs exp(−Θ(b)). So the open step is the full window: a suffix
-construction that uses the shared shift while sampling, or control of the window on a separated family. With Theorem I,
-Proposition E and conjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a
-CONDITIONAL refutation, nothing more.
+**A. The conditional refutation of conjecture 4: raising its level** (conjecture 4, item 1). What exists on paper: the
+full-window joint trial with random public data (C4.55) and with it C4.44 §9's reduction for the pinned join: conjecture
+4 as pinned would contradict the Orthogonal Vectors conjecture (randomized form), conditional on the chain C4.36 to
+C4.44 and on C4.55, asymptotic (L ≥ 24 on C4.44 §9's schedule), read here only, by no person. What would raise it,
+highest value first: (A1) **in Lean, the finite identities of Theorem D of `W3/C4-FW.md`**: Lemma W (the window as
+⌊Q^(s−3δ)·ζ³/p^(2s)⌋ mod b^s, independent of t), the low-word substitution (D2), the in-step sweep of one bin by one
+base-p digit of η (D3), the sweep of the top 3δ positions by the shift's digits (D4) and the parameter inequalities
+(D5): exact finite statements of the kind of C4.39 and of `cube-lifts`, claimable; (A2) **the per-bin concentration of
+C4.44 §5 written out in full** (used at all s positions; a sketch in its notes) and the joint bound of D6 as one written
+statement with explicit o(b); (A3) the chain behind it: target B; (A4) Proposition E proper (fixed public data, a
+guarantee for every vector, the suffix alphabet inside the about 0.24·b letters of C4.43's background, a separated
+family): not needed for the conditional refutation, it would remove the averaging over public data; (A5) effective
+thresholds (the schedule needs L ≥ 24) and a reading by a person. Conjecture 4 stays open; a conditional refutation on
+paper is not a refutation.
 
 **B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,
-`from_counts` C4.41, `realize` and `pair` C4.42) and eight steps of C4.36's sections 3 to 7, proved in Lean, contributed,
+`from_counts` C4.41, `realize` and `pair` C4.42) and ten steps of C4.36's sections 3 to 7, proved in Lean, contributed,
 compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the weights
 (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths with one
-depth step of the mass inequality, E_j left open (C4.49), the reference-law inputs as finite counts (C4.50), the continued
-draw with the comparison per lower root (C4.51), and the centre move with (6) reduced to a signed term T, which is not
-bounded (C4.52). Left, in order: (1) the bound on T, that is the drift (4): the density of the first n pairs of the
-continued draw relative to two reference words (both bounds; in Lean only the rate bound 3 per letter), its product with the
-offset mass and the product loss, the last letter and (5) with the double hit, §5.2, the Taylor step, under λ_j ≥ 3/4 and
-with every ordinary-centred test's deadlines beyond the step (pull requests 240, 242 and 244, under check: coarse bounds on the hits of the last pair, the density from a bin hypothesis, and the reference count with a final hit; the assembly of (5) is claimed, issue 245);
-(2) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum of the depth steps of §7 with the starting
-mass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a reading by a person. Conjecture 4 is
-decided by nothing here.
+mass step, E_j left open (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison
+per lower root (C4.51), the centre move with (6) reduced to a signed term T, which is not bounded (C4.52), the coarse bounds
+on the hits of the last pair (C4.53) and the density with both bounds under a bin hypothesis (C4.54). Left, in order: (1)
+the bound on T: in Lean the coarse hits (C4.53) and the two-sided density relative to the proposal on legal endpoints under
+`Balanced` (C4.54); under check the reference count with a final hit (pull request 244); claimed the assembly of (5) (issue
+245); then: the proposal on legal endpoints identified with the two reference words, `Balanced` derived from an indexed test
+family, §5.2, the Taylor step, the bound on T itself under λ_j ≥ 3/4 and with every ordinary-centred test's deadlines beyond
+the step; every constant so far is exp(O(n)) (about 10^282 at n = 800); (2) (6) to (8) and §6.2 with explicit constants,
+which bound E_j, then the sum of the depth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37;
+then effective thresholds and a reading by a person. Conjecture 4 is decided by nothing here.
 
 Next, existence of nice numbers beyond prime powers: every large admissible base all of whose whole prime-power components
 are at least a constant K has a nice number, a theorem in Lean audited once (Z12.19, Z12.20). What stays open there is item
@@ -397,8 +419,8 @@ independent rebuild**.
    of SMK_≥ (no method toward it is in the record). Statement (b) (a single-mask all-pass rectangle with sides at least
    2^(c·b) at infinitely many b) and statement (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each,
    every pair passing) hold on paper on a translated prefix progression, (b) for every c > 0 and (Q) for every c < 1 (C4.41:
-   four contributed written arguments, each read twice here, the range extension of C4.36 a third time; in Lean only finite steps and eight
-   steps of C4.36's sections 3 to 7, C4.45 to C4.52, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
+   four contributed written arguments, each read twice here, the range extension of C4.36 a third time; in Lean only finite steps and ten
+   steps of C4.36's sections 3 to 7, C4.45 to C4.54, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
    of C4.34 (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned
    lengths and allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real
    lists at small bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in the three-part family of C4.35
@@ -409,11 +431,12 @@ independent rebuild**.
    by a translate; on that translated progression a full disjointness matrix on d = ⌊b/10⁷⌋ marker digits exists on paper,
    conditional (C4.42, the existence half of Proposition E). On the refuting side nothing is known without a hardness
    assumption: the pinned bound pays for the output, so (Q) contradicts nothing by itself (C4.22); it is only necessary for a
-   pointwise reduction from Orthogonal Vectors, which needs a sampler as well (Proposition E of C4.5): its prefix half is on paper with fixed public data on a
-   separated family (C4.43), its suffix half only with random public data and the window at o(b) positions (C4.44), and
-   the full window is target A above. For the join whose window test is restricted to o(b) positions a reduction from
-   Orthogonal Vectors is on paper (C4.44 (iii), contributed, conditional); it says nothing about the pinned join in either
-   direction. Results about methods in a model do not count.
+   pointwise reduction from Orthogonal Vectors, which needs a sampler as well (Proposition E of C4.5) or a joint
+   trial for one fixed pair: the prefix half is on paper with fixed public data on a separated family (C4.43); the full
+   window is reached on paper with random public data for one fixed pair on a deeper suffix family (C4.55, ours, read three
+   times here, conditional, asymptotic), and with it the reduction of C4.44 §9 applies to the pinned join: conjecture 4 as
+   pinned would contradict the randomized Orthogonal Vectors conjecture, on paper, read by no person (target A above).
+   Proposition E is no longer the only route; conjecture 4 stays open. Results about methods in a model do not count.
 2. **After the size bound** (2(g), 4). The size bound at e = 1 holds at every base and every block length for |Y| ≥ 2 with a
    moderate constant (P16 and P17 answered): 1000 for every s ≥ 2 (C4.23, C4.25, C4.29, C4.30); at s = 1, 1000 for b ≤ 209
    (C4.23) and 10000 at every base (C4.33, contributed, written and checked twice, which closed the open range of C4.31; C4.26
@@ -792,11 +815,12 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     computable base and far dearer than the present join at base 64. On the pinned statement (C4.3, C4.4; written, each refereed
     once; neither a proof nor a refutation): the join test is four conditions; a per-suffix window query WQ at cost
     |A|^(1−δ₀) + output would give the pinned bound on every input with M ≥ b²·4^b (the inputs with b^(k′/δ) < M < b²·4^b stay
-    uncovered); no reduction from Orthogonal Vectors was found, the window clause is where it fails, and replication reaches only
-    a bounded dimension. *Open:* WQ in its per-query form (as quantified it fails under the Orthogonal Vectors
+    uncovered); no reduction from Orthogonal Vectors was found there, the window clause is where it fails, and replication reaches only
+    a bounded dimension (one is on paper through C4.44 §9 at full window width: C4.55, ours, conditional, read here only;
+    conjecture 4 stays open). *Open:* WQ in its per-query form (as quantified it fails under the Orthogonal Vectors
     conjecture, C4.24; restricted to what Theorem K's proof issues, in amortised form it is the pinned bound on dense inputs,
-    C4.32) and SMK_≥ (C4.32, between conjecture 4 and the dense bound). *On paper* (C4.41, contributed; in Lean only finite steps and eight
-    steps of C4.36's sections 3 to 7, C4.45 to C4.52), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
+    C4.32) and SMK_≥ (C4.32, between conjecture 4 and the dense bound). *On paper* (C4.41, contributed; in Lean only finite steps and ten
+    steps of C4.36's sections 3 to 7, C4.45 to C4.54), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
     of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses` (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`).
     (Q) contradicts nothing by itself (the pinned bound pays for the output); (Q_S) was assessed and its line closed
     as a route to the conjecture (C4.22).
@@ -807,9 +831,9 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     one translated progression, x ≡ p^s·h mod p^(2s) with one shift h, which is not a separated family: there the window
     depends on the shift; on family G at scale b^Ω(s), (Q_S) is the lower bound for V, item 9). Proposition E plus the pinned statement contradict the
     Orthogonal Vectors conjecture (Theorem I); of its samplers, PRE is on paper with fixed public data on family G (C4.43,
-    contributed, conditional) and the suffix side only with random public data and o(b) window positions (C4.44; there a
-    reduction from Orthogonal Vectors for the join with a restricted window test says nothing about the pinned join in
-    either direction); Proposition E is ruled out on separated families under two modelling assumptions
+    contributed, conditional); with random public data the full window is reached on paper for one fixed pair on a deeper
+    suffix family (C4.55, ours, read three times here, conditional), and with it C4.44 §9's reduction applies to the pinned
+    join, so Theorem I's conclusion is reached on paper without Proposition E (conjecture 4 stays open); Proposition E is ruled out on separated families under two modelling assumptions
     [J], which only explicit digits forced by the divisibility, window control outside separated families, a refutation of
     assumption (A), or rectangles containing a carry ((T′_carry), equivalently (M)) would evade (the last no longer: (M) holds at every pinned
     parameter, see below); every rectangle with the

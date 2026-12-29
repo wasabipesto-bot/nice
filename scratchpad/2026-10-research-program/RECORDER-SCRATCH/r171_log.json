@@ -1,0 +1,149 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.55, C4.54, C4.53 above C4.52",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 394,
+  "old": "                    \"contrib-checks/pr240/\", \"contrib-checks/compile-2026-12-29d/\",\n                    \"contrib-checks/pr242/\", \"contrib-checks/compile-2026-12-29e/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 123,
+  "old": "    (\"W3/C4-AP.md\", \"W3/C4-AP.md\"), (\"W3/C4-AP-REFEREE.md\", \"W3/C4-AP-REFEREE.md\"), (\"W3/c4ap\", \"W3/c4ap\"), (\"W3/c4ap-ref\", \"W3/c4ap-ref\"),\n",
+  "new": "    (\"W3/C4-AP.md\", \"W3/C4-AP.md\"), (\"W3/C4-AP-REFEREE.md\", \"W3/C4-AP-REFEREE.md\"), (\"W3/c4ap\", \"W3/c4ap\"), (\"W3/c4ap-ref\", \"W3/c4ap-ref\"),\n    # C4.55\n    (\"W3/C4-FW.md\", \"W3/C4-FW.md\"), (\"W3/C4-FW-REFEREE-A.md\", \"W3/C4-FW-REFEREE-A.md\"), (\"W3/C4-FW-REFEREE-B.md\", \"W3/C4-FW-REFEREE-B.md\"), (\"W3/C4-FW-REFEREE-C.md\", \"W3/C4-FW-REFEREE-C.md\"), (\"W3/c4fw\", \"W3/c4fw\"),\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check, all three parts of step (1): pull request 240 (`contrib/lumen/final-hits/`: coarse bounds in Lean on the hits of the last pair under the continued draw, a single hit and a double hit), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29d.md`; pull request 242 (`contrib/lumen/fine-density/`: the density of the continued draw relative to the proposal on legal endpoints, from a bound on the spare fraction of every bin taken as a hypothesis), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29e.md`; pull request 244 (`contrib/lumen/legal-completions/`: a two-sided count of the pairs of full reference words with one prescribed final letter and earlier avoidance), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29f.md`; nothing about any of them is recorded before both reports on it are in. In work here: the full window of target A (section 2): whether any suffix construction on a translated progression or a separated family reaches all s window positions at cost 2^(o(b)) per entry, or else a proved obstruction for a named class of constructions; one written leg, nothing recorded before it is refereed. A claim on target A stays welcome and is not blocked by it. ",
+  "new": "Under check: pull request 244 (`contrib/lumen/legal-completions/`: a two-sided count of the pairs of full reference words with one prescribed final letter and earlier avoidance), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29f.md`; nothing about it is recorded before both reports on it are in. In work here: nothing; a claim on target A is welcome. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 238 are checked and recorded;",
+  "new": "Pull requests\n  46 to 242 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 40,
+  "old": "  down to 10¹⁴. Theorem S itself: `PUSH24/XII15/` (C12.42).\n\n### Contributed results",
+  "new": "  down to 10¹⁴. Theorem S itself: `PUSH24/XII15/` (C12.42).\n- **(g) Conjecture 4: a conditional route on paper (ours).** On a deeper suffix family a joint trial with random public\n  data puts all s window positions of the pinned join in the allowed alphabet for one fixed pair at cost 2^(−o(b)) (Theorem\n  D of `W3/C4-FW.md`); with it the reduction of C4.44 §9 applies to the pinned join, so conjecture 4 as pinned would\n  contradict the randomized Orthogonal Vectors conjecture. Ours, written, read three times here and by no person;\n  conditional on C4.43 and C4.44 and on the chain C4.36 to C4.44 behind them; asymptotic; not Proposition E. Conjecture 4\n  stays open and is decided by nothing here (`EXPERIMENTS.md` C4.55; target A in section 2).\n\n### Contributed results",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 354,
+  "old": "`EXPERIMENTS.md` C4.52).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.52).\n- **Coarse bounds on the hits of the last pair in Lean** (contributed by Lumen, pull request 240, statements audited twice\n  here and compiled: `contrib-checks/pr240/`): the continued draw as a rate-weighted proposal average, its domination by 9^l\n  times two independent ordinary words, a single hit at most 2·9^(n+1)/b and a double hit at most 4·9^(n+1)/b²; one-sided\n  bounds only; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here\n  (`contrib/lumen/final-hits/`; `EXPERIMENTS.md` C4.53).\n- **The density of the continued draw with both bounds in Lean, under a bin hypothesis** (contributed by Lumen, pull\n  request 242, statements audited twice here and compiled: `contrib-checks/pr242/`): given a bound on the spare fraction of\n  every bin (`Balanced`, a hypothesis), no cap can intervene and the draw is within a relative error 4((3/2)^t − 1)(D + t/p)\n  of the proposal on legal endpoints; the constant is exp(O(n)); proved in Lean, contributed, compiled here unmodified;\n  conjecture 4 is decided by nothing here (`contrib/lumen/fine-density/`; `EXPERIMENTS.md` C4.54).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 368,
+  "old": "### High-value targets (2026-12-28; a judgement, highest first)",
+  "new": "### High-value targets (2026-12-29; a judgement, highest first)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 373,
+  "old": "**A. The constructive half of Proposition E: the full window** (conjecture 4, item 1). On paper (contributed, read twice,\nconditional): the prefix sampler with fixed public data on a separated family (C4.43). Missing for Proposition E: the\nsuffix sampler with FIXED public data and a guarantee for every vector, its alphabet inside the about 0.24·b letters that\nC4.43's background leaves, and the FULL window. What exists on the suffix side (C4.44): both low words with random public\ndata, success averaged; the window at o(b) positions only, through a shared random shift on a translated progression (not\na separated family); at full width that scheme costs exp(−Θ(b)). So the open step is the full window: a suffix\nconstruction that uses the shared shift while sampling, or control of the window on a separated family. With Theorem I,\nProposition E and conjecture 4 together would contradict the Orthogonal Vectors conjecture: this target is a route to a\nCONDITIONAL refutation, nothing more.\n",
+  "new": "**A. The conditional refutation of conjecture 4: raising its level** (conjecture 4, item 1). What exists on paper: the\nfull-window joint trial with random public data (C4.55) and with it C4.44 §9's reduction for the pinned join: conjecture\n4 as pinned would contradict the Orthogonal Vectors conjecture (randomized form), conditional on the chain C4.36 to\nC4.44 and on C4.55, asymptotic (L ≥ 24 on C4.44 §9's schedule), read here only, by no person. What would raise it,\nhighest value first: (A1) **in Lean, the finite identities of Theorem D of `W3/C4-FW.md`**: Lemma W (the window as\n⌊Q^(s−3δ)·ζ³/p^(2s)⌋ mod b^s, independent of t), the low-word substitution (D2), the in-step sweep of one bin by one\nbase-p digit of η (D3), the sweep of the top 3δ positions by the shift's digits (D4) and the parameter inequalities\n(D5): exact finite statements of the kind of C4.39 and of `cube-lifts`, claimable; (A2) **the per-bin concentration of\nC4.44 §5 written out in full** (used at all s positions; a sketch in its notes) and the joint bound of D6 as one written\nstatement with explicit o(b); (A3) the chain behind it: target B; (A4) Proposition E proper (fixed public data, a\nguarantee for every vector, the suffix alphabet inside the about 0.24·b letters of C4.43's background, a separated\nfamily): not needed for the conditional refutation, it would remove the averaging over public data; (A5) effective\nthresholds (the schedule needs L ≥ 24) and a reading by a person. Conjecture 4 stays open; a conditional refutation on\npaper is not a refutation.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 388,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and eight steps of C4.36's sections 3 to 7, proved in Lean, contributed,\ncompiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the weights\n(C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths with one\ndepth step of the mass inequality, E_j left open (C4.49), the reference-law inputs as finite counts (C4.50), the continued\ndraw with the comparison per lower root (C4.51), and the centre move with (6) reduced to a signed term T, which is not\nbounded (C4.52). Left, in order: (1) the bound on T, that is the drift (4): the density of the first n pairs of the\ncontinued draw relative to two reference words (both bounds; in Lean only the rate bound 3 per letter), its product with the\noffset mass and the product loss, the last letter and (5) with the double hit, §5.2, the Taylor step, under λ_j ≥ 3/4 and\nwith every ordinary-centred test's deadlines beyond the step (pull requests 240, 242 and 244, under check: coarse bounds on the hits of the last pair, the density from a bin hypothesis, and the reference count with a final hit; the assembly of (5) is claimed, issue 245);\n(2) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum of the depth steps of §7 with the starting\nmass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a reading by a person. Conjecture 4 is\ndecided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and ten steps of C4.36's sections 3 to 7, proved in Lean, contributed,\ncompiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the weights\n(C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths with one\nmass step, E_j left open (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison\nper lower root (C4.51), the centre move with (6) reduced to a signed term T, which is not bounded (C4.52), the coarse bounds\non the hits of the last pair (C4.53) and the density with both bounds under a bin hypothesis (C4.54). Left, in order: (1)\nthe bound on T: in Lean the coarse hits (C4.53) and the two-sided density relative to the proposal on legal endpoints under\n`Balanced` (C4.54); under check the reference count with a final hit (pull request 244); claimed the assembly of (5) (issue\n245); then: the proposal on legal endpoints identified with the two reference words, `Balanced` derived from an indexed test\nfamily, §5.2, the Taylor step, the bound on T itself under λ_j ≥ 3/4 and with every ordinary-centred test's deadlines beyond\nthe step; every constant so far is exp(O(n)) (about 10^282 at n = 800); (2) (6) to (8) and §6.2 with explicit constants,\nwhich bound E_j, then the sum of the depth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37;\nthen effective thresholds and a reading by a person. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 434,
+  "old": "which needs a sampler as well (Proposition E of C4.5): its prefix half is on paper with fixed public data on a\n   separated family (C4.43), its suffix half only with random public data and the window at o(b) positions (C4.44), and\n   the full window is target A above. For the join whose window test is restricted to o(b) positions a reduction from\n   Orthogonal Vectors is on paper (C4.44 (iii), contributed, conditional); it says nothing about the pinned join in either\n   direction.",
+  "new": "which needs a sampler as well (Proposition E of C4.5) or a joint\n   trial for one fixed pair: the prefix half is on paper with fixed public data on a separated family (C4.43); the full\n   window is reached on paper with random public data for one fixed pair on a deeper suffix family (C4.55, ours, read three\n   times here, conditional, asymptotic), and with it the reduction of C4.44 §9 applies to the pinned join: conjecture 4 as\n   pinned would contradict the randomized Orthogonal Vectors conjecture, on paper, read by no person (target A above).\n   Proposition E is no longer the only route; conjecture 4 stays open.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 818,
+  "old": "uncovered); no reduction from Orthogonal Vectors was found, the window clause is where it fails, and replication reaches only\n    a bounded dimension. *Open:*",
+  "new": "uncovered); no reduction from Orthogonal Vectors was found there, the window clause is where it fails, and replication reaches only\n    a bounded dimension (one is on paper through C4.44 §9 at full window width: C4.55, ours, conditional, read here only;\n    conjecture 4 stays open). *Open:*",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 833,
+  "old": "Orthogonal Vectors conjecture (Theorem I); of its samplers, PRE is on paper with fixed public data on family G (C4.43,\n    contributed, conditional) and the suffix side only with random public data and o(b) window positions (C4.44; there a\n    reduction from Orthogonal Vectors for the join with a restricted window test says nothing about the pinned join in\n    either direction); ",
+  "new": "Orthogonal Vectors conjecture (Theorem I); of its samplers, PRE is on paper with fixed public data on family G (C4.43,\n    contributed, conditional); with random public data the full window is reached on paper for one fixed pair on a deeper\n    suffix family (C4.55, ours, read three times here, conditional), and with it C4.44 §9's reduction applies to the pinned\n    join, so Theorem I's conclusion is reached on paper without Proposition E (conjecture 4 stays open); ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "eight steps ... C4.45 to C4.52 (3 places)",
+  "new": "ten steps ... C4.45 to C4.54",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 54,
+  "old": "| 4 | end-passing pairs listed in M^(2−δ) + Z operations | open; its claimed payoff does not follow |",
+  "new": "| 4 | end-passing pairs listed in M^(2−δ) + Z operations | open; its claimed payoff does not follow; on paper it fails under the Orthogonal Vectors conjecture (C4.55: conditional, read here only) |",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "eight steps of C4.36's sections 3 to 7, C4.45 to C4.52, which decide nothing about conjecture 4;",
+  "new": "ten steps of C4.36's sections 3 to 7, C4.45 to C4.54, which decide nothing about conjecture 4;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "Of the samplers of Proposition E, the prefix half is on paper with fixed public data on a separated family (C4.43, contributed, read twice, conditional) and the suffix half only with random public data and o(b) window positions (C4.44, same level); the full window is open, and (Q) by itself contradicts nothing (C4.22).",
+  "new": "The prefix half of a sampler is on paper with fixed public data on a separated family (C4.43, contributed, read twice, conditional); on the suffix half the full window is reached on paper with random public data for one fixed pair (C4.55, ours, read three times here, conditional), and with C4.44 §9 the pinned statement would contradict the Orthogonal Vectors conjecture (on paper, asymptotic, read by no person); (Q) by itself contradicts nothing (C4.22).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 138,
+  "old": "Vectors conjecture); its hypothesis is ruled out on separated families under two modelling assumptions [J]. The size bound holds",
+  "new": "Vectors conjecture); its hypothesis is ruled out on separated families under two modelling assumptions [J]; Theorem I's\n  conclusion is reached on paper without Proposition E, on a translated progression with random public data (C4.55, ours,\n  conditional, read here only; conjecture 4 stays open). The size bound holds",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "- **A judgement of the director:** the pinned statement asserts an algorithm. A refutation would be a lower bound for every program of the pinned machine; our routes give none. A conditional refutation through Orthogonal Vectors would have to work for every δ > 0; by C4.4 replication reaches only a bounded dimension, so it needs large rectangles on which every pair passes (statement (Q), which holds on paper by a contributed argument, C4.41) and a sampler (Proposition E: its prefix half on paper, C4.43; its suffix half with the full window open, C4.44). On the proving side every route we have loses a factor e^(Θ(b)) at the window digits. No further attack is running.",
+  "new": "- **A judgement of the director:** the pinned statement asserts an algorithm. A refutation would be a lower bound for every program of the pinned machine, and no route gives one. A CONDITIONAL refutation under the Orthogonal Vectors conjecture exists on paper (C4.41 to C4.44 contributed, C4.55 ours): every link a written argument read here by referees and by no person, with parts of C4.36 in Lean (C4.45 to C4.54) and thresholds beyond any computation; what would change its standing is Lean for its finite parts, the chain of target B, and a reading by a person. On the proving side every route we have loses a factor e^(Θ(b)) at the window digits. No further attack is running.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 117,
+  "old": "  One scheme for the suffix side, an independent shared shift with a public bin check, costs exp(−Θ(b)) at full window\n  width (C4.44, its §8; a statement about that scheme only).\n",
+  "new": "  One scheme for the suffix side, an independent shared shift with a public bin check, costs exp(−Θ(b)) at full window\n  width for suffixes independent of the shift (C4.44, its §8; a statement about that scheme only); a suffix trial that\n  reads the shift reaches the full window on paper (C4.55).\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 125,
+  "old": "- [C] **At e = 1 beyond one class: the per-triple chain on a fibre",
+  "new": "- [P] **Full-window schemes that stay on C4.41's family, read the shift only in part, work from both ends, or use many\n  shifts (C4.55; nearest earlier item: C4.5 above).** On C4.41's family no window position can be set in step with the low\n  words, and the window determines the suffix up to three values; a scheme whose suffix law reads only k digits of the\n  shared shift passes the remaining window positions with probability at most .4^(s−k) (Proposition H of `W3/C4-FW.md`);\n  a two-ended scheme controls at most r·log_b p + 1 top positions with r top digits (Lemma T); a zero carry forces at most\n  B^(1/3) prefixes; 2^(o(b)) independent shifts give exp(−Θ(b)) for one witness. Ours, written; Proposition H and Lemma T\n  read by two referees here, the zero-carry count by one, the bound for many shifts by none. These classes do not contain\n  the scheme of C4.55, which leaves the family. `W3/C4-FW.md` §§2–4.\n- [C] **At e = 1 beyond one class: the per-triple chain on a fibre",
+  "times": 1
+ }
+]

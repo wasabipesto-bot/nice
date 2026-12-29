@@ -115,12 +115,21 @@ Specific to **conjecture 4** (a join through s middle digits of the cube):
   so one of the two samplers has density 2^(−Θ(b)), against the 2^(−o(b)) that Theorem I needs. More primes, prime powers and the
   zero-window option do not help: the sum is fixed by Proposition T and e ≤ 1, so they only move the loss between the sides.
   One scheme for the suffix side, an independent shared shift with a public bin check, costs exp(−Θ(b)) at full window
-  width (C4.44, its §8; a statement about that scheme only).
+  width for suffixes independent of the shift (C4.44, its §8; a statement about that scheme only); a suffix trial that
+  reads the shift reaches the full window on paper (C4.55).
   The bound holds for every rectangle with the translated cube congruence and both sides at least 2, also outside every
   separated family (C4.6, C4.7; constant below 18.72); for rectangles containing a carry it is proved at e = 0 at every
   base (C4.8, C4.10) and at e = 1 only inside one residue class or one fibre of x ↦ x³ mod b with at most three classes (C4.9 to
   C4.11); open otherwise (no such rectangle near the bound
   in an exact search at small parameters). `W3/C4-QE.md` §§1–2, `W3/C4-QT.md` §4, `W3/C4-QW.md` §4, `W3/C4-M7.md` §3.
+- [P] **Full-window schemes that stay on C4.41's family, read the shift only in part, work from both ends, or use many
+  shifts (C4.55; nearest earlier item: C4.5 above).** On C4.41's family no window position can be set in step with the low
+  words, and the window determines the suffix up to three values; a scheme whose suffix law reads only k digits of the
+  shared shift passes the remaining window positions with probability at most .4^(s−k) (Proposition H of `W3/C4-FW.md`);
+  a two-ended scheme controls at most r·log_b p + 1 top positions with r top digits (Lemma T); a zero carry forces at most
+  B^(1/3) prefixes; 2^(o(b)) independent shifts give exp(−Θ(b)) for one witness. Ours, written; Proposition H and Lemma T
+  read by two referees here, the zero-carry count by one, the bound for many shifts by none. These classes do not contain
+  the scheme of C4.55, which leaves the family. `W3/C4-FW.md` §§2–4.
 - [C] **At e = 1 beyond one class: the per-triple chain on a fibre, and two columns at once (C4.11).** On fibres of x ↦ x³
   mod b that are not single classes the per-triple bound fails: in the 0-fibre of b = 8, 25, 27, 32, 64, 125 some triples have
   two common columns, so |Y(triple)|·b^(2/3)/D grows like b^(1/3); a bound for such a fibre must use the whole rectangle. The

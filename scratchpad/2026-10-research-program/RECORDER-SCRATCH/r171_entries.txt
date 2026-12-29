@@ -1,0 +1,135 @@
+## C4.55 Conjecture 4, the full window of the pinned join on paper: on a deeper suffix family a joint trial with RANDOM public data puts all s window positions in the allowed alphabet for one fixed pair with probability 2^(−o(b)) (Theorem D of the report); with it the reduction of C4.44 §9 applies to the pinned join (ours; written; read by three referees here, no failing step; conditional on C4.43 and C4.44; asymptotic; not Proposition E; no person has read it; conjecture 4 stays open and is decided by nothing here) (@DAY@; `W3/C4-FW.md`, files `W3/c4fw/`; referee reports `W3/C4-FW-REFEREE-A.md`, `W3/C4-FW-REFEREE-B.md`, `W3/C4-FW-REFEREE-C.md`, files `W3/c4fw/refA/`, `refB/`, `refC/`)
+
+- **Limits first.** Written here (one author, with dated notes entering the referees' corrections; no line of the first
+  text was removed), read by three referees here, by no person; conditional (below); asymptotic, with thresholds beyond
+  any computation: it holds along C4.44 §9's schedule from L ≥ 24, that is ⌊log₂⌊log₂ d⌋⌋ ≥ 24^10 ≈ 6.3·10^13 (the
+  third reader's computation); random public data and a success bound averaged over all draws for one fixed pair, on a
+  translated (not separated) prefix progression: NOT Proposition E, Theorem I is not applied, and conjecture 4 is decided
+  by nothing here. **Must not be read as:** that conjecture 4 is refuted, false or decided; that Proposition E or its
+  suffix half is proved; that Theorem I applies; that anything is effective or holds at a computable base; that a person
+  has read it. "Theorem D" below is the report's name for its written statement, not a theorem of the record.
+- **The statement** (on paper, conditional). Setting of C4.44 (b = pQ, p > 5 prime, p ∤ Q, 10 | b, s = b/10,
+  p^6 ≤ Q ≤ p^A, log_b p → 0). Let δ be the least integer with Q^δ·p^(3δ) ≥ b·p^(2s) (δ ≤ 2s/(log_p Q + 3) + 2, so
+  δ = o(s) because log_p Q → ∞) and k = s − δ. Family: suffixes y = Q^k·η with η < p^s·Q^δ, prefixes
+  x ≡ h (mod p^(2s)·Q^(2δ)), h public and uniform. **Lemma W of the report**: with ζ = η + p^s·Q^δ·x = n/Q^k, the window
+  (digits 2s to 3s − 1 of n³) is ⌊Q^(s−3δ)·ζ³/p^(2s)⌋ mod b^s; it does not depend on the prefix's free part t, and window
+  position i is read at p-adic depth 2s + i of ζ. The suffix trial: C4.44's low-word trial (the low words of Q^k·η equal
+  those of C4.44's Q^s·η′ for η ≡ Q^δ·η′ mod p^s); then for each position i < s − 3δ one fresh base-p digit of η, which
+  sweeps one whole bin (p letters, one residue mod Q), chosen among the allowed letters, with no dead end; the top 3δ
+  positions are swept by the top 3δ base-p digits of the shift's p-coordinate, which the suffix does not read, at cost
+  .03^(3δ). **Theorem D of the report**: for every fixed pair (U, V) the prefix trial of C4.43 (with C4.44 §7's changes,
+  on the new progression) and this suffix trial succeed together with probability at least 2^(−o(b)) over all public and
+  private draws; on success D(x) has no repeat with U ⊆ D(x) ⊆ Z ∪ U, y satisfies C4.44's (2), and all s window digits
+  lie in T ∖ E(y); verified outputs pass the pinned `JoinPasses` if and only if U ∩ V = ∅.
+- **Consequence** (referees A and B, each from its own reading of C4.44 §9; referee C for the probability and the regime):
+  |I| = o(b) entered C4.44 §9 only through the window cost, so its reduction goes through with every window position
+  tested, that is for the pinned join, the pinned bound and the pinned output charge: **if conjecture 4 as pinned holds
+  on valid lists, the Orthogonal Vectors conjecture in the randomized form of `W3/C4-QS.md` §1 (the form Theorem I uses)
+  fails.** This reaches Theorem I's conclusion without Proposition E. On paper; asymptotic; conditional on everything
+  below; a statement under a hardness conjecture, it proves or refutes nothing about conjecture 4 by itself, and
+  conjecture 4 stays open.
+- **Conditional on**: C4.44 (i) (itself conditional on the extension of C4.36 to a growing exponent); the per-bin bound
+  of C4.44 §5 (every residue class mod Q holds at least ⌈.03p⌉ letters of T ∖ E(y)) ON THE SEEDS COUNTED IN C4.44 §6's
+  LOWER BOUND (a good root and a matched seed satisfying §5's concentration: not on every match), an estimate proved there
+  at the level of a sketch (mean at least .04p, a bounded-difference martingale, a union over the Q bins), read three
+  times (both checks of pull request 220 and the third reader here) and load-bearing at all s positions; C4.43 with
+  C4.44 §7's changes at the prefix modulus p^(2s)·Q^(2δ) (the modulus enters only through N = B/((b − 1)·p^(2s)·Q^(2δ))
+  and the offset; the transfer needs N ≥ b^(0.7606·s), that is log_p Q ≥ 22.063); C4.39's `band` and `forced_exact`;
+  and, for the consequence, C4.44 §9 and `W3/C4-QS.md` §1 steps 5 to 7.
+- **Level**: written here; three referees here, no failing step. Derived and computed by two (A, B): Lemma W, the two facts
+  on bins and steps, D1 to D5, the pass equivalence, C4.44 §9 with every position tested. Read at its source twice: the
+  suffix-side input (A, C) and the prefix-side input (B, C). The joint bound of D6 (the minimum over suitable public data
+  and all h of the prefix's success, times the mass of C4.44 §6's counted event, times .03^(3δ) inside the expectation over
+  the shift's top digits) read whole twice (A, C) and in part by B. Read by no referee of this report beyond the earlier
+  checks of pull requests 218 and 220: C4.37's transfer, C4.38, the estimates (3), (4) and (9) of C4.44 §3, §4 and §6; the
+  Lean proofs of `band` and `forced_exact` (statements only); `W3/C4-QS.md` §1 steps 5 to 7. The referees' corrections are
+  entered in the report as dated notes; none changes the statement: the pinned-size run used δ = 214, not the theorem's
+  215, and its split (7, 1000) has Q < p^6, outside C4.44's (1); one toy split, (5, 4096), lies outside the setting; the
+  hypothesis of fact (b) reads "W mod Q^(i+1) unchanged"; D4's sentence on the bins of all digits is false above i (only
+  digit i keeps its bin); D6's citation of C4.44's `pair` does not apply as stated (the equivalence holds by `band` and
+  `forced_exact`); "matches" reads "counted seeds"; `ShiftCount.shifts` does not cover the top zone (the product there is
+  the report's argument); the transfer threshold is log_p Q ≥ 22.063, not "0.76·s"; the report's line 13 gives the window
+  loss in nats, not bits.
+- **Sizes**: the window loss .03^(3δ) is 3.04·b/(log_p Q + 3) bits (0.30·b at L = 8, 0.12·b at L = 24); it and the prefix
+  loss are o(b) only because L → ∞ on the schedule; Theorem D's inequalities 3δ < s and 2(s − δ) ≥ s hold from L ≥ 8, the
+  transfer at the new modulus from L ≥ 24 (at C4.44's own modulus from L ≥ 9: see the pointer at C4.44).
+- **Computed** (exact, own programs; none is a test of the probability bound): the author's checks of Lemma W, the low words
+  and both sweeps, at toy sizes and at the pinned size (7, 1000, 700) with the theorem's δ = 215 (rerun after the referees'
+  correction; a mutant fails as required); referee A: at four splits that meet every inequality, the number of assignments
+  of the top 3δ shift digits that pass the top zone is exactly c^(3δ), by brute force over all 117,649 at the smallest
+  split, 0 failures in 52 runs, every mutant failing as it must; referee B: all claims at the pinned bases b = 3500, 3570,
+  7000, mutants failing as required (D4 as first worded fails, its correction 1; two test-only completions of the top zone
+  fail where a toy bin of T ∖ E(y) is empty, the case the per-bin bound excludes); referee C: the threshold arithmetic. The
+  equivalence with the pinned predicate was not computed: no prefix trial can run at a computable size.
+- **Also in the report** (all [P] there): on C4.41's family (k = s) no window position can be set in step with the low
+  words, and the window determines η up to three values (read by A and B); **Proposition H**: a scheme on that family whose
+  suffix law depends on the shift only through k of its digits passes the remaining window positions with probability at
+  most .4^(s−k) (read by A and B); **Lemma T**: a two-ended scheme controls at most r·log_b p + 1 top positions with r top
+  digits (read by A and B); zero carry forces at most B^(1/3) prefixes (read by A; not checked by B). These classes do not
+  contain the scheme of Theorem D, which leaves the family.
+
+## C4.54 Conjecture 4, the density of the continued draw with both bounds, in Lean, under a hypothesis on the spare fraction of every bin (`Balanced`): no cap can intervene, the pointwise ratio, and the transfer to every nonnegative payoff with relative error 4((3/2)^t − 1)(D + t/p) (contributed by Lumen; pull request 242, issue 241; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; nothing about conjecture 4) (@DAY@; `contrib/lumen/fine-density/`, merged `e2221ebb`; checks `contrib-checks/pr242/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29e/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29e.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (23 public theorems, namespace `Lumen.Fine`, all on
+  the three standard axioms; no `sorry`); built on C4.47, C4.49 and C4.51, not importing pull request 240 (its product of
+  rates is the same expression as `Lumen.Hits.likelihood`); statements audited twice against the recorded text. Both
+  referees: no error and no gap found in the 23 statements. Conjecture 4 is decided by nothing here. **Must not be read as:**
+  that `Balanced` is derived or that the bin discrepancy is small; a size for M; that M is the record's reference law; (4),
+  (5), the bound on T, (6), the chain or conjecture 4.
+- **The statement.** Given `Balanced` (a legal starting history whose spare fraction in EVERY bin modulo R, the zero letter
+  deleted, is within D of u, with 3/4 ≤ u ≤ 1, D ≤ 1/10 and 20t ≤ 3p, taken as a hypothesis): the cap of C4.51 cannot
+  intervene within t letters, so the killed draw equals the continued draw and the survival mask at every pair cut can be
+  dropped (`no_cap`, `unmask`, `unrestricted`); the product L_i of the first i rates satisfies
+  |u^i·L_i − I_i| ≤ 4((3/2)^i − 1)(D + t/p)·I_i for every i ≤ t, I_i the legality indicator (`relative`); and for every
+  nonnegative terminal payoff f, with P the continued draw and M = Q(I·f) the proposal average over legal endpoints,
+  |u^t·P(f) − M| ≤ 4((3/2)^t − 1)(D + t/p)·M (`transfer`; no coprimality, M = 0 allowed, no division by M); normalisation
+  for coprime p, R (`certain`).
+- **What it replaces.** Of C4.36 §5.1 (and C4.44 §3.2) the sentence "no cap can intervene" and the density of the first n
+  pairs with BOTH bounds (`relative` at i = 2n inside t = 2(n + 1)), under the recorded case D < 1/10.
+- **Points for the record.** (i) **`Balanced` is a hypothesis.** It is the recorded case D < 1/10 applied to the length-one
+  bin tests with u = λ_j: since the record's D is a maximum over a test family that contains those tests, the hypothesis
+  follows from the definition of D, and 20t ≤ 3p is an explicit form of "p sufficiently large"; but the test family is not
+  indexed in Lean and nothing recorded makes D small. (ii) **`transfer` compares the draw with the proposal average
+  restricted to legal endpoints, not yet with the record's two ordinary reference words**; joining them needs C4.47 and
+  C4.49 under gcd(p, R) = 1, or `uniform_blocks` of C4.53. (iii) **The coefficient is exp(O(n))**: about 10^282 at n = 800,
+  so the bound has content only for D + t/p below 10^(−282.7) (10^(−398.6) at n = 1129); the recorded (4) carries an
+  n-dependent constant and the third reading of C4.44 allows exp(O(n)), so it is consistent with the record, and no
+  recorded estimate gives a D that small. (iv) Measured, exact, own programs: 182 / 30 / 44, 188340 / 39832 / 303269 and the
+  729 bin sequences of the notes reproduced; 0 violations on every balanced case (12 cases of the full digit process, up to
+  531,441 paths each); a start that is legal but not balanced breaks the bound and `unrestricted`; the true worst case grows
+  like e^(0.266·t) against (3/2)^t = e^(0.405·t); the mutant "error times Q(f)" cannot fail since Q(f) ≥ M. (v) `u ≤ 1` is
+  used by no proof (referee A). (vi) The contributed `check.py` computes P from a closed form and never from `run`, has no
+  event of proposal mass zero and no frozen prefix. (vii) C4.53 and C4.54 together give no density statement beyond C4.54
+  alone (referee B).
+
+## C4.53 Conjecture 4, coarse bounds in Lean on the continued draw at the last pair: the draw as a rate-weighted proposal average, its domination by 9^l times two independent ordinary words, a single hit at most 2·9^(n+1)/b and a double hit at most 4·9^(n+1)/b² (contributed by Lumen; pull request 240, issue 239; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; nothing about conjecture 4) (@DAY@; `contrib/lumen/final-hits/`, merged `180458e3`; checks `contrib-checks/pr240/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29d.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (24 public theorems, namespace `Lumen.Hits`, all on
+  the three standard axioms; no `sorry`); built on C4.47, C4.49, C4.50 and C4.51 (definitions imported, not copied);
+  statements audited twice against the recorded text. Both referees: no error, no gap in what is claimed, no
+  counterexample, no hypothesis that nothing satisfies, no difference from the recorded sentences. Conjecture 4 is decided
+  by nothing here. **Must not be read as:** the density with both bounds, (5), any of the three bounds of (4) as such, §5.2,
+  a bound on T, the Taylor step, (6), the chain or conjecture 4.
+- **The statement** (section (j) of check A and the sentence of check B, which agree): for positive coprime p, R, b = pR,
+  any lower root of r pairs, words of length m and k + l ≤ m, the draw continued without killing (C4.51) through l pairs
+  from position k equals C4.49's proposal average weighted by the product of the 2l rates read on the endpoint path, for
+  every complex payoff, with no cap or room hypothesis (`endpoint`); if the 2r + 2k earlier letters are distinct and
+  nonzero, at most ⌊p/2⌋ in each residue class mod R, and 3(⌊p/2⌋ + 2l) ≤ 2p, it has total mass 1 and, for every
+  nonnegative payoff of the two l-digit blocks read at position k, is at most 9^l times the average over two independent
+  uniform words of C4.50's ordinary classes (`compare_blocks`); with l = n + 1 and R ≤ p^n, the last square and cube
+  letters X, Y satisfy Pr(X = z), Pr(Y = y) ≤ 2·9^(n+1)/b and Pr(X = z, Y = y) ≤ 4·9^(n+1)/b² (`final_hits`).
+- **What it replaces.** Of C4.36 §5.1 the density 3^(2n) as an UPPER bound (a domination), the coarse single hit and the
+  double hit, and the matching sentences of C4.44 §3.2. It closes the gap (L1) that check A of pull request 236 had noted
+  (the upper density against C4.50's words).
+- **Points for the record.** (i) One-sided bounds with the constant 9^(n+1) (the rates of the last pair are charged too: the
+  single-hit bound is 3 times the recorded 6·9^n/b). (ii) The union over the positions of a test and the change of λ^a,
+  which turn the single hit into the middle bound of (4), are not in Lean. (iii) The start hypotheses hold on the recorded
+  ranges for p ≥ 12(n + 1) − 1 (p ≥ 9611 at n = 800, p ≥ 13559 at n = 1129). (iv) The bounds are below 1 only once
+  b > 2·9^(n+1), which the recorded ranges meet by far. (v) Measured, exact, own programs: the identity, mass 1, blocks and
+  bounds on 7 draw cases and 12 count grids (A), 52 draw cases, 270 block cases and 94,792 count equalities (B); the factor
+  2 is needed whenever R > 1 and the rate 3 is attained; three mutants cannot fail on reachable cases for lack of tightness
+  (C = 9^n at n = 1; the joint bound with a single factor 1/b, in both its forms). (vi) The contributed `check.py`: its
+  single-hit bound is at least 1 wherever it is checked; its counts 56, 72, 6114, 20306 are reproduced. (vii) The notes'
+  line 87 ("including the case l = n") rests on a written marginal step not in Lean; issue 239's title says "OPEN B(3)"
+  where the notes say B(1).
+
