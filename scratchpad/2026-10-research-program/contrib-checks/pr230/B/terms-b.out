@@ -1,0 +1,13 @@
+case p=5 R=4 r=2 m=2 l=2 (k=0) a0=3 n=1: obs mass 0.097656 redrawn mass 0.062500; redrawn == killed draw: True; killed draw == unkilled draw x survival: True
+    {'tests': 70, 'rec_eq_lean': 140, 'gap_eq_term': 140, 'nonzero': 140, 'mut_dead': 14, 'mut_w': 6, 'mut_lam': 130, 'mut_O': 0, 'O_ok': 40}
+    t=0.7: sum|term| = 5.045472791581e+0; one sign only 2.402162980453e+0; without deadline-0 bins 4.763532602876e+0
+    t=2.0: sum|term| = 6.482996916646e+0; one sign only 2.699527597599e+0; without deadline-0 bins 6.196046515501e+0
+case p=7 R=4 r=2 m=2 l=1 (k=1) a0=3 n=1: obs mass 0.607963 redrawn mass 0.573611; redrawn == killed draw: True; killed draw == unkilled draw x survival: True
+    {'tests': 66, 'rec_eq_lean': 132, 'gap_eq_term': 132, 'nonzero': 132, 'mut_dead': 22, 'mut_w': 6, 'mut_lam': 122, 'mut_O': 0, 'O_ok': 40}
+    t=0.7: sum|term| = 4.604478807014e+0; one sign only 2.236226152414e+0; without deadline-0 bins 4.329320187319e+0
+    t=2.0: sum|term| = 5.169689213244e+0; one sign only 2.342774773262e+0; without deadline-0 bins 4.892051037227e+0
+case p=5 R=6 r=2 m=2 l=1 (k=1) a0=2 n=1: obs mass 0.270833 redrawn mass 0.270833; redrawn == killed draw: True; killed draw == unkilled draw x survival: True
+    {'tests': 108, 'rec_eq_lean': 216, 'gap_eq_term': 216, 'nonzero': 28, 'mut_dead': 0, 'mut_w': 2, 'mut_lam': 28, 'mut_O': 0, 'O_ok': 72}
+    t=0.7: sum|term| = 1.990327883487e-1; one sign only 8.328911725147e-2; without deadline-0 bins 1.990327883487e-1
+    t=2.0: sum|term| = 7.166575632719e-1; one sign only 2.013779366319e-1; without deadline-0 bins 7.166575632719e-1
+ALL IDENTITIES HOLD

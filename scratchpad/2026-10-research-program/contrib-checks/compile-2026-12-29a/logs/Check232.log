@@ -1,0 +1,326 @@
+start 2026-12-29T00:17:23Z module Check232 (warningAsError)
+free: total 15 avail 14
+e7ed9602eb6da368c645450d1399423bc698a35abb147f6bc1cf5dc481c4eea0  mine/Check232.lean
+def Lumen.Adjacent.roll : {p R m : ℕ} →
+  {M : Type} →
+    [inst : AddCommMonoid M] → [Module ℚ≥0 M] → (Lumen.Energy.Words p R m → M) → ℕ → ℕ → Lumen.Energy.Words p R m → M :=
+fun {p R m} {M} [AddCommMonoid M] [Module ℚ≥0 M] F x x_1 x_2 =>
+  Nat.brecOn (motive := fun x => ℕ → Lumen.Energy.Words p R m → M) x (Lumen.Adjacent.roll._f F) x_1 x_2
+def Lumen.Adjacent.paid : (p R : ℕ) → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → (Lumen.Law.Path p R → ℂ) → ℂ :=
+fun p R r m k c y n [NeZero p] [NeZero R] F =>
+  ↑(Lumen.Law.mass (Lumen.Adjacent.rootPath p R r m c y) (2 * r + 2 * k)) *
+    Lumen.Law.draw (Lumen.Bins.low p R r m c y) (fun z => F (Lumen.Law.path (Lumen.Bins.low p R r m c y) z)) n k
+      (Lumen.Energy.words p R r m c y)
+def Lumen.Adjacent.allowed : {p R r m : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Law.Lower p R r → Lumen.Energy.Words p R m → ℕ → Prop :=
+fun {p R r m} [NeZero p] [NeZero R] x w k =>
+  Lumen.Law.used (Lumen.Law.path x w) (2 * r + 2 * k) (Lumen.Adjacent.bin w.1 k) < p / 2 ∧
+    (Lumen.Law.used (Lumen.Law.path x w) (2 * r + 2 * k) (Lumen.Adjacent.bin w.2 k) +
+        if Lumen.Adjacent.bin w.1 k = Lumen.Adjacent.bin w.2 k then 1 else 0) <
+      p / 2
+def Lumen.Adjacent.slack : {p R : ℕ} → [NeZero R] → Lumen.Law.Path p R → ℕ → ℕ → Prop :=
+fun {p R} [NeZero R] d j n => ∀ (s : Fin R), Lumen.Law.used d j s + 2 * n ≤ p / 2
+def Lumen.Adjacent.live : {p R r m : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Law.Lower p R r → Lumen.Energy.Words p R m → ℕ → ℕ → ℝ :=
+fun {p R r m} [NeZero p] [NeZero R] x w k n =>
+  Lumen.Adjacent.roll (fun z => Lumen.Law.mass (Lumen.Law.path x z) (2 * r + 2 * (k + n))) n k w
+def Lumen.Adjacent.exceptional : (p R : ℕ) → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → ℝ :=
+fun p R j b a₀ [NeZero p] [NeZero R] =>
+  Finset.univ.expect fun h =>
+    have d := Lumen.Adjacent.rootPath p R j 0 b (a₀ + p * ↑h);
+    if Lumen.Adjacent.bad d j then Lumen.Law.mass d (2 * j) else 0
+def Lumen.Adjacent.exposed : {p R m : ℕ} → ℕ → ℕ → ℕ → Lumen.Law.DigitWord p R m → ℕ :=
+fun {p R m} r k u w => u + (p * R) ^ r * (ZMod.val w % (p * R) ^ k)
+structure Lumen.Adjacent.Related {p R m m' : ℕ} (r k u : ℕ) (w : Lumen.Law.DigitWord p R m) (r' k' u' : ℕ)
+  (w' : Lumen.Law.DigitWord p R m') : Prop
+number of parameters: 12
+fields:
+  Lumen.Adjacent.Related.depth : r + k = r' + k'
+  Lumen.Adjacent.Related.first : Lumen.Law.fits r u w
+  Lumen.Adjacent.Related.second : Lumen.Law.fits r' u' w'
+  Lumen.Adjacent.Related.same : Lumen.Adjacent.exposed r k u w = Lumen.Adjacent.exposed r' k' u' w'
+constructor:
+  Lumen.Adjacent.Related.mk {p R m m' r k u : ℕ} {w : Lumen.Law.DigitWord p R m} {r' k' u' : ℕ}
+    {w' : Lumen.Law.DigitWord p R m'} (depth : r + k = r' + k') (first : Lumen.Law.fits r u w)
+    (second : Lumen.Law.fits r' u' w') (same : Lumen.Adjacent.exposed r k u w = Lumen.Adjacent.exposed r' k' u' w') :
+    Lumen.Adjacent.Related r k u w r' k' u' w'
+def Lumen.Adjacent.agree : {p R : ℕ} → Lumen.Law.Path p R → Lumen.Law.Path p R → ℕ → Prop :=
+fun {p R} d e l => ∀ j < l, d j = e j
+def Lumen.Adjacent.rootPath : (p R : ℕ) → ℕ → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → ℕ → Lumen.Law.Letter p R :=
+fun p R r m c y [NeZero p] [NeZero R] => Lumen.Law.path (Lumen.Bins.low p R r m c y) (Lumen.Energy.words p R r m c y)
+def Lumen.Adjacent.history : {p R : ℕ} →
+  [NeZero p] → [NeZero R] → ℕ → Lumen.Law.Path p R → ℕ → Finset (Lumen.Law.Letter p R) :=
+fun {p R} [NeZero p] [NeZero R] i d t => Finset.filter (Lumen.Law.fresh d (2 * min i t)) Finset.univ
+def Lumen.Adjacent.bin : {p R m : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.DigitWord p R m → ℕ → Fin R :=
+fun {p R m} [NeZero p] [NeZero R] w k => Lumen.Bins.offset p R (Lumen.Law.digit w k)
+def Lumen.Adjacent.amount : (p R : ℕ) → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → ℝ :=
+fun p R r m k c y n [NeZero p] [NeZero R] => (Lumen.Adjacent.paid p R r m k c y n fun x => 1).re
+def Lumen.Adjacent.projected : (p R : ℕ) → ℕ → ℕ → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → ℝ :=
+fun p R r m k c a₀ [NeZero p] [NeZero R] => (Lumen.Law.drawn p R r m k c a₀ fun x x_1 => 1).re
+def Lumen.Adjacent.fraction : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → Fin R → ℝ :=
+fun {p R} [NeZero p] [NeZero R] d j s => ↑(Lumen.Law.spare d (2 * j) s).card / ↑p
+def Lumen.Adjacent.density : ℕ → ℕ → ℕ → ℝ :=
+fun p R j => 1 - 2 * ↑j / (↑p * ↑R)
+def Lumen.Adjacent.bad : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → Prop :=
+fun {p R} [NeZero p] [NeZero R] d j => ∃ s, 1 / 10 ≤ Lumen.Adjacent.density p R j - Lumen.Adjacent.fraction d j s
+def Lumen.Adjacent.originalMass : (p R : ℕ) → ℕ → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → ℝ :=
+fun p R r m c a₀ [NeZero p] [NeZero R] => (Lumen.Law.observed p R r m c a₀ fun x x_1 => 1).re
+def Lumen.Adjacent.errorSize : (p R : ℕ) → ℕ → ℕ → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → ℝ :=
+fun p R r m k c a₀ [NeZero p] [NeZero R] => ‖Lumen.Law.gap p R r m k c a₀ (Lumen.Law.test ∅)‖
+Lumen.Adjacent.expose_next {p R m k : ℕ} [NeZero p] [NeZero R] (r u : ℕ) (w : Lumen.Law.DigitWord p R m) (hk : k < m)
+  (a : ℕ) :
+  Lumen.Adjacent.exposed r (k + 1) u (Lumen.Law.shift w k a) =
+    Lumen.Adjacent.exposed r k u w + (p * R) ^ (r + k) * ↑(Lumen.Law.digit (Lumen.Law.shift w k a) k)
+'Lumen.Adjacent.expose_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.permute {p R r m k r' m' k' u u' : ℕ} [NeZero p] [NeZero R] {w : Lumen.Law.DigitWord p R m}
+  {w' : Lumen.Law.DigitWord p R m'} (hc : p.Coprime R) (hk : k < m) (hk' : k' < m')
+  (h : Lumen.Adjacent.Related r k u w r' k' u' w') :
+  ∃ e, ∀ (a : Fin p), Lumen.Law.digit (Lumen.Law.shift w k ↑a) k = Lumen.Law.digit (Lumen.Law.shift w' k' ↑(e a)) k'
+'Lumen.Adjacent.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.keep {p R r m k r' m' k' u u' : ℕ} [NeZero p] [NeZero R] {w : Lumen.Law.DigitWord p R m}
+  {w' : Lumen.Law.DigitWord p R m'} (h : Lumen.Adjacent.Related r k u w r' k' u' w') (hk : k < m) (hk' : k' < m')
+  {a a' : ℕ} (ha : Lumen.Law.digit (Lumen.Law.shift w k a) k = Lumen.Law.digit (Lumen.Law.shift w' k' a') k') :
+  Lumen.Adjacent.Related r (k + 1) u (Lumen.Law.shift w k a) r' (k' + 1) u' (Lumen.Law.shift w' k' a')
+'Lumen.Adjacent.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.longer {p R r m k r' m' k' : ℕ} [NeZero p] [NeZero R] {x : Lumen.Law.Lower p R r}
+  {x' : Lumen.Law.Lower p R r'} {w : Lumen.Energy.Words p R m} {w' : Lumen.Energy.Words p R m'} (he : r + k = r' + k')
+  (hk : k < m) (hk' : k' < m') (hd : Lumen.Adjacent.agree (Lumen.Law.path x w) (Lumen.Law.path x' w') (2 * (r + k)))
+  {a b a' b' : ℕ} (ha : Lumen.Law.digit (Lumen.Law.shift w.1 k a) k = Lumen.Law.digit (Lumen.Law.shift w'.1 k' a') k')
+  (hb : Lumen.Law.digit (Lumen.Law.shift w.2 k b) k = Lumen.Law.digit (Lumen.Law.shift w'.2 k' b') k') :
+  Lumen.Adjacent.agree (Lumen.Law.path x (Lumen.Law.turn w k a b)) (Lumen.Law.path x' (Lumen.Law.turn w' k' a' b'))
+    (2 * (r + (k + 1)))
+'Lumen.Adjacent.longer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.couple {p R r m k r' m' k' n u v u' v' : ℕ} [NeZero p] [NeZero R] {M : Type} [AddCommMonoid M]
+  [Module ℚ≥0 M] {x : Lumen.Law.Lower p R r} {x' : Lumen.Law.Lower p R r'} {w : Lumen.Energy.Words p R m}
+  {w' : Lumen.Energy.Words p R m'} (hc : p.Coprime R) (h₁ : Lumen.Adjacent.Related r k u w.1 r' k' u' w'.1)
+  (h₂ : Lumen.Adjacent.Related r k v w.2 r' k' v' w'.2)
+  (hd : Lumen.Adjacent.agree (Lumen.Law.path x w) (Lumen.Law.path x' w') (2 * (r + k))) (hk : k + n ≤ m)
+  (hk' : k' + n ≤ m') (F : Lumen.Energy.Words p R m → M) (G : Lumen.Energy.Words p R m' → M)
+  (hfg :
+    ∀ (z : Lumen.Energy.Words p R m) (z' : Lumen.Energy.Words p R m'),
+      Lumen.Adjacent.agree (Lumen.Law.path x z) (Lumen.Law.path x' z') (2 * (r + k + n)) → F z = G z') :
+  Lumen.Adjacent.roll F n k w = Lumen.Adjacent.roll G n k' w'
+'Lumen.Adjacent.couple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.stopped {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n ≤ m) (F : Lumen.Energy.Words p R m → ℂ) :
+  Lumen.Adjacent.roll (fun z => ↑(Lumen.Law.mass (Lumen.Law.path x z) (2 * (r + k + n))) * F z) n k w =
+    ↑(Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k)) * Lumen.Law.draw x F n k w
+'Lumen.Adjacent.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.same_low {p R r m k r' m' k' c c' : ℕ} (hc : p.Coprime R) (he : r + k = r' + k') (hk : k ≤ m)
+  (hk' : k' ≤ m') (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')])
+  (y e : ℕ) : Lumen.Energy.rep p R (r + m) c e y ≡ Lumen.Energy.rep p R (r' + m') c' e y [MOD (p * R) ^ (r + k)]
+'Lumen.Adjacent.same_low' depends on axioms: [propext, Quot.sound]
+Lumen.Adjacent.begin_at {p R : ℕ} (r k m z : ℕ) (hk : k ≤ m) :
+  Lumen.Adjacent.exposed r k (z % (p * R) ^ r) ↑(z / (p * R) ^ r) = z % (p * R) ^ (r + k)
+'Lumen.Adjacent.begin_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.begin_related {p R r m k r' m' k' c c' : ℕ} (hc : p.Coprime R) (he : r + k = r' + k') (hk : k ≤ m)
+  (hk' : k' ≤ m') (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')])
+  (y e : ℕ) :
+  have a := Lumen.Energy.rep p R (r + m) c e y;
+  have b := Lumen.Energy.rep p R (r' + m') c' e y;
+  Lumen.Adjacent.Related r k (a % (p * R) ^ r) (↑(a / (p * R) ^ r)) r' k' (b % (p * R) ^ r') ↑(b / (p * R) ^ r')
+'Lumen.Adjacent.begin_related' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.root_agree {p R r m k r' m' k' c c' : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (he : r + k = r' + k')
+  (hk : k ≤ m) (hk' : k' ≤ m') (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)])
+  (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (y : ℕ) :
+  Lumen.Adjacent.agree (Lumen.Adjacent.rootPath p R r m c y) (Lumen.Adjacent.rootPath p R r' m' c' y) (2 * (r + k))
+'Lumen.Adjacent.root_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.common {p R r m k r' m' k' n c c' : ℕ} [NeZero p] [NeZero R] {M : Type} [AddCommMonoid M] [Module ℚ≥0 M]
+  (hc : p.Coprime R) (he : r + k = r' + k') (hk : k + n ≤ m) (hk' : k' + n ≤ m')
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (y : ℕ)
+  (F : Lumen.Law.Path p R → M)
+  (hf : ∀ (d e : Lumen.Law.Path p R), Lumen.Adjacent.agree d e (2 * (r + k + n)) → F d = F e) :
+  Lumen.Adjacent.roll (fun z => F (Lumen.Law.path (Lumen.Bins.low p R r m c y) z)) n k
+      (Lumen.Energy.words p R r m c y) =
+    Lumen.Adjacent.roll (fun z => F (Lumen.Law.path (Lumen.Bins.low p R r' m' c' y) z)) n k'
+      (Lumen.Energy.words p R r' m' c' y)
+'Lumen.Adjacent.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.prefix_law {p R r m k r' m' k' n c c' : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R)
+  (he : r + k = r' + k') (hk : k + n ≤ m) (hk' : k' + n ≤ m') (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)])
+  (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (y : ℕ) (F : Lumen.Law.Path p R → ℂ)
+  (hf : ∀ (d e : Lumen.Law.Path p R), Lumen.Adjacent.agree d e (2 * (r + k + n)) → F d = F e) :
+  Lumen.Adjacent.paid p R r m k c y n F = Lumen.Adjacent.paid p R r' m' k' c' y n F
+'Lumen.Adjacent.prefix_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.adjacent {p R r m k r' m' k' n c c' : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (he : r + k = r' + k')
+  (hk : k + n + 1 = m) (hk' : k' + n = m') (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)])
+  (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (y : ℕ) (F : (Fin (2 * (r + k + n)) → Lumen.Law.Letter p R) → ℂ) :
+  (Lumen.Adjacent.paid p R r m k c y n fun d => F (Lumen.Law.part d 0 (2 * (r + k + n)))) =
+    Lumen.Adjacent.paid p R r' m' k' c' y n fun d => F (Lumen.Law.part d 0 (2 * (r + k + n)))
+'Lumen.Adjacent.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.history_eq {p R : ℕ} [NeZero p] [NeZero R] {d e : Lumen.Law.Path p R} {i : ℕ}
+  (hd : Lumen.Adjacent.agree d e (2 * i)) : Lumen.Adjacent.history i d = Lumen.Adjacent.history i e
+'Lumen.Adjacent.history_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.deadlines {p R r m k r' m' k' n c c' : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (he : r + k = r' + k')
+  (hk : k + n + 1 = m) (hk' : k' + n = m') (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)])
+  (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (a₀ : ℕ) (F : (ℕ → Finset (Lumen.Law.Letter p R)) → ℂ) :
+  (Finset.univ.expect fun h =>
+      Lumen.Adjacent.paid p R r m k c (a₀ + p * ↑h) n fun d => F (Lumen.Adjacent.history (r + k + n) d)) =
+    Lumen.Law.drawn p R r' m' k' c' a₀ fun x w => F (Lumen.Law.leftAt x w)
+'Lumen.Adjacent.deadlines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.nonneg {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (n : ℕ) : 0 ≤ Lumen.Law.mass d n
+'Lumen.Adjacent.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.odds_average {p R m k n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) {d : Lumen.Law.Path p R}
+  (hd : Lumen.Law.legal d n) (w : Lumen.Law.DigitWord p R m) (hk : k < m) :
+  (Finset.univ.expect fun a => Lumen.Law.odds d n (Lumen.Law.digit (Lumen.Law.shift w k ↑a) k)) =
+    if Lumen.Law.used d n (Lumen.Bins.offset p R (Lumen.Law.digit w k)) < p / 2 then 1 else 0
+'Lumen.Adjacent.odds_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.one_letter {p R m k : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (d : Lumen.Law.Path p R) (n : ℕ)
+  (w : Lumen.Law.DigitWord p R m) (hk : k < m) (z : Fin p → Lumen.Law.Path p R)
+  (hz : ∀ (a : Fin p), Lumen.Adjacent.agree (z a) d n)
+  (hx : ∀ (a : Fin p), z a n = Lumen.Law.digit (Lumen.Law.shift w k ↑a) k) :
+  (Finset.univ.expect fun a => Lumen.Law.mass (z a) (n + 1)) =
+    if Lumen.Law.used d n (Lumen.Bins.offset p R (Lumen.Law.digit w k)) < p / 2 then Lumen.Law.mass d n else 0
+'Lumen.Adjacent.one_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.next_count {p R : ℕ} [NeZero R] (d : Lumen.Law.Path p R) (n : ℕ) (s : Fin R) :
+  Lumen.Law.used d (n + 1) s = Lumen.Law.used d n s + if Lumen.Bins.offset p R (d n) = s then 1 else 0
+'Lumen.Adjacent.next_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.after_square {p R r m k : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k < m) (a : ℕ) (s : Fin R) :
+  Lumen.Law.used (Lumen.Law.path x (Lumen.Law.turn w k a 0)) (2 * r + 2 * k + 1) s =
+    Lumen.Law.used (Lumen.Law.path x w) (2 * r + 2 * k) s + if Lumen.Adjacent.bin w.1 k = s then 1 else 0
+'Lumen.Adjacent.after_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.last_slot {p R r m k : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k < m) (a : Fin p) :
+  (Finset.univ.expect fun b => Lumen.Law.mass (Lumen.Law.path x (Lumen.Law.turn w k ↑a ↑b)) (2 * r + 2 * k + 1 + 1)) =
+    if
+        (Lumen.Law.used (Lumen.Law.path x w) (2 * r + 2 * k) (Lumen.Adjacent.bin w.2 k) +
+            if Lumen.Adjacent.bin w.1 k = Lumen.Adjacent.bin w.2 k then 1 else 0) <
+          p / 2 then
+      Lumen.Law.mass (Lumen.Law.path x (Lumen.Law.turn w k (↑a) 0)) (2 * r + 2 * k + 1)
+    else 0
+'Lumen.Adjacent.last_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.both {p R r m k : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k < m) :
+  (Finset.univ.expect fun a =>
+      Finset.univ.expect fun b => Lumen.Law.mass (Lumen.Law.path x (Lumen.Law.turn w k ↑a ↑b)) (2 * r + 2 * (k + 1))) =
+    if Lumen.Adjacent.allowed x w k then Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k) else 0
+'Lumen.Adjacent.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.slack_after {p R r m k n : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k < m) (a b : ℕ)
+  (hs : Lumen.Adjacent.slack (Lumen.Law.path x w) (2 * r + 2 * k) (n + 1)) :
+  Lumen.Adjacent.slack (Lumen.Law.path x (Lumen.Law.turn w k a b)) (2 * r + 2 * (k + 1)) n
+'Lumen.Adjacent.slack_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.live_step {p R r m : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (k n : ℕ) :
+  Lumen.Adjacent.live x w k (n + 1) =
+    Finset.univ.expect fun a => Finset.univ.expect fun b => Lumen.Adjacent.live x (Lumen.Law.turn w k ↑a ↑b) (k + 1) n
+'Lumen.Adjacent.live_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.live_nonneg {p R r m : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (k n : ℕ) : 0 ≤ Lumen.Adjacent.live x w k n
+'Lumen.Adjacent.live_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.live_decr {p R r m k n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n < m) : Lumen.Adjacent.live x w k (n + 1) ≤ Lumen.Adjacent.live x w k n
+'Lumen.Adjacent.live_decr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.live_le {p R r m k n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n ≤ m) :
+  Lumen.Adjacent.live x w k n ≤ Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k)
+'Lumen.Adjacent.live_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.live_eq {p R r m k n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n ≤ m) (hs : Lumen.Adjacent.slack (Lumen.Law.path x w) (2 * r + 2 * k) n) :
+  Lumen.Adjacent.live x w k n = Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k)
+'Lumen.Adjacent.live_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.exit_mass {p R r m k n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n < m) :
+  Lumen.Adjacent.live x w k n - Lumen.Adjacent.live x w k (n + 1) =
+    Lumen.Adjacent.roll
+      (fun z =>
+        if Lumen.Adjacent.allowed x z (k + n) then 0 else Lumen.Law.mass (Lumen.Law.path x z) (2 * r + 2 * (k + n)))
+      n k w
+'Lumen.Adjacent.exit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.roll_real {p R m : ℕ} (F : Lumen.Energy.Words p R m → ℝ) (k n : ℕ) (w : Lumen.Energy.Words p R m) :
+  ↑(Lumen.Adjacent.roll F n k w) = Lumen.Adjacent.roll (fun z => ↑(F z)) n k w
+'Lumen.Adjacent.roll_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.actual_live {p R r m k n c y : ℕ} [NeZero p] [NeZero R] (hk : k + n ≤ m) :
+  (Lumen.Adjacent.paid p R r m k c y n fun x => 1) =
+    ↑(Lumen.Adjacent.live (Lumen.Bins.low p R r m c y) (Lumen.Energy.words p R r m c y) k n)
+'Lumen.Adjacent.actual_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.controlled {p R r m k n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + n < m) :
+  0 ≤ Lumen.Adjacent.live x w k n - Lumen.Adjacent.live x w k (n + 1) ∧
+    Lumen.Adjacent.live x w k n - Lumen.Adjacent.live x w k (n + 1) ≤
+        Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k) ∧
+      (Lumen.Adjacent.slack (Lumen.Law.path x w) (2 * r + 2 * k) (n + 1) →
+        Lumen.Adjacent.live x w k n - Lumen.Adjacent.live x w k (n + 1) = 0)
+'Lumen.Adjacent.controlled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.difference {p R r m k r' m' k' n c c' : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R)
+  (he : r + k = r' + k') (hk : k + n + 1 = m) (hk' : k' + n = m') (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)])
+  (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (y : ℕ) :
+  Lumen.Adjacent.amount p R r' m' k' c' y n - Lumen.Adjacent.amount p R r m k c y (n + 1) =
+    Lumen.Adjacent.live (Lumen.Bins.low p R r m c y) (Lumen.Energy.words p R r m c y) k n -
+      Lumen.Adjacent.live (Lumen.Bins.low p R r m c y) (Lumen.Energy.words p R r m c y) k (n + 1)
+'Lumen.Adjacent.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.conditional {p R r m k r' m' k' n c c' j b : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R)
+  (he : r + k = r' + k') (hj : r + k = j) (hk : k + n + 1 = m) (hk' : k' + n = m')
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')])
+  (hb : R ^ j * b ≡ 1 [MOD p ^ j]) (y : ℕ) :
+  have d := Lumen.Adjacent.rootPath p R j 0 b y;
+  have z := Lumen.Adjacent.amount p R r' m' k' c' y n - Lumen.Adjacent.amount p R r m k c y (n + 1);
+  0 ≤ z ∧ z ≤ Lumen.Law.mass d (2 * j) ∧ (Lumen.Adjacent.slack d (2 * j) (n + 1) → z = 0)
+'Lumen.Adjacent.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.average {r m k n j : ℕ} (hj : r + k = j) (hk : k + n = m) (p R c a₀ : ℕ) [NeZero p] [NeZero R] :
+  Lumen.Adjacent.projected p R r m k c a₀ =
+    Finset.univ.expect fun h => Lumen.Adjacent.amount p R r m k c (a₀ + p * ↑h) n
+'Lumen.Adjacent.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.test_bin {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (j : ℕ) (s : Fin R) :
+  Lumen.Adjacent.fraction d j s = ↑(Lumen.Law.binSet p R s ∩ Lumen.Adjacent.history j d j).card / ↑p
+'Lumen.Adjacent.test_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.enough {p R j n : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (hd : Lumen.Law.legal d (2 * j))
+  (hl : 3 / 4 ≤ Lumen.Adjacent.density p R j) (hn : 20 * n ≤ p) (h : ¬Lumen.Adjacent.bad d j) :
+  Lumen.Adjacent.slack d (2 * j) n
+'Lumen.Adjacent.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.loss {p R r m k r' m' k' n c c' j b : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (he : r + k = r' + k')
+  (hj : r + k = j) (hk : k + n + 1 = m) (hk' : k' + n = m') (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)])
+  (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')]) (hb : R ^ j * b ≡ 1 [MOD p ^ j])
+  (hl : 3 / 4 ≤ Lumen.Adjacent.density p R j) (hn : 20 * (n + 1) ≤ p) (a₀ : ℕ) :
+  have z := Lumen.Adjacent.projected p R r' m' k' c' a₀ - Lumen.Adjacent.projected p R r m k c a₀;
+  0 ≤ z ∧ z ≤ Lumen.Adjacent.exceptional p R j b a₀
+'Lumen.Adjacent.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.absolute (p R r m k c a₀ : ℕ) [NeZero p] [NeZero R] :
+  |Lumen.Adjacent.originalMass p R r m c a₀ - Lumen.Adjacent.projected p R r m k c a₀| ≤
+    Lumen.Adjacent.errorSize p R r m k c a₀
+'Lumen.Adjacent.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.observed_loss {p R r m k r' m' k' n c c' j b : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R)
+  (he : r + k = r' + k') (hj : r + k = j) (hk : k + n + 1 = m) (hk' : k' + n = m')
+  (hi : R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)]) (hi' : R ^ (r' + m') * c' ≡ 1 [MOD p ^ (r' + m')])
+  (hb : R ^ j * b ≡ 1 [MOD p ^ j]) (hl : 3 / 4 ≤ Lumen.Adjacent.density p R j) (hn : 20 * (n + 1) ≤ p) (a₀ : ℕ) :
+  Lumen.Adjacent.originalMass p R r' m' c' a₀ - Lumen.Adjacent.exceptional p R j b a₀ -
+      (Lumen.Adjacent.errorSize p R r' m' k' c' a₀ + Lumen.Adjacent.errorSize p R r m k c a₀) ≤
+    Lumen.Adjacent.originalMass p R r m c a₀
+'Lumen.Adjacent.observed_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.depth_step {p R n c c' b : ℕ} [NeZero p] [NeZero R] {q M L E a₀ : ℕ} (hc : p.Coprime R)
+  (hn : 20 * (n + 1) ≤ p) (hl : 3 / 4 ≤ Lumen.Adjacent.density p R (q - n)) (hm : n ≤ M) (hm' : M ≤ q) (hL : n + 1 ≤ L)
+  (hL' : L ≤ q + 1) (hi : R ^ (q + 1) * c ≡ 1 [MOD p ^ (q + 1)]) (hi' : R ^ q * c' ≡ 1 [MOD p ^ q])
+  (hb : R ^ (q - n) * b ≡ 1 [MOD p ^ (q - n)])
+  (hs : Lumen.Adjacent.errorSize p R (q - M) M (M - n) c' a₀ ^ E ≤ 1 / ↑p ^ q)
+  (ht : Lumen.Adjacent.errorSize p R (q + 1 - L) L (L - (n + 1)) c a₀ ^ E ≤ 1 / ↑p ^ (q + 1)) :
+  ∃ ε,
+    0 ≤ ε ∧
+      ε ^ E ≤ 1 / ↑p ^ q ∧
+        Lumen.Adjacent.originalMass p R (q - M) M c' a₀ - Lumen.Adjacent.exceptional p R (q - n) b a₀ - 2 * ε ≤
+          Lumen.Adjacent.originalMass p R (q + 1 - L) L c a₀
+'Lumen.Adjacent.depth_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.fixed_step {p R c c' b : ℕ} [NeZero p] [NeZero R] {q a₀ : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ^ 2 ≤ p ^ 15) (hn : 20 * 801 ≤ p)
+  (hl : 3 / 4 ≤ Lumen.Adjacent.density p R (q - 800)) (hd : 160900 ≤ q) (hi : R ^ (q + 1) * c ≡ 1 [MOD p ^ (q + 1)])
+  (hi' : R ^ q * c' ≡ 1 [MOD p ^ q]) (hb : R ^ (q - 800) * b ≡ 1 [MOD p ^ (q - 800)]) (hs : 100 ^ (2000 * 1) ≤ p ^ 3) :
+  ∃ ε,
+    0 ≤ ε ∧
+      ε ^ 1000 ≤ 1 / ↑p ^ q ∧
+        Lumen.Adjacent.originalMass p R (q - q / 100) (q / 100) c' a₀ - Lumen.Adjacent.exceptional p R (q - 800) b a₀ -
+            2 * ε ≤
+          Lumen.Adjacent.originalMass p R (q + 1 - (q + 1) / 100) ((q + 1) / 100) c a₀
+'Lumen.Adjacent.fixed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Adjacent.variable_step {p R n c c' b : ℕ} [NeZero p] [NeZero R] {q A M L a₀ : ℕ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ≤ p ^ A) (hn : 20 * (n + 1) ≤ p)
+  (hl : 3 / 4 ≤ Lumen.Adjacent.density p R (q - n)) (hn' : 1 ≤ n) (hm : M = q / (100 * (A + 1)))
+  (hL : L = (q + 1) / (100 * (A + 1))) (hd : 2 * n + 7 ≤ M) (hd' : 2 * (n + 1) + 7 ≤ L)
+  (hi : R ^ (q + 1) * c ≡ 1 [MOD p ^ (q + 1)]) (hi' : R ^ q * c' ≡ 1 [MOD p ^ q])
+  (hb : R ^ (q - n) * b ≡ 1 [MOD p ^ (q - n)]) (hs : 100 ^ (2000 * (A + 1)) ≤ p ^ 3) :
+  ∃ ε,
+    0 ≤ ε ∧
+      ε ^ (1000 * (A + 1)) ≤ 1 / ↑p ^ q ∧
+        Lumen.Adjacent.originalMass p R (q - M) M c' a₀ - Lumen.Adjacent.exceptional p R (q - n) b a₀ - 2 * ε ≤
+          Lumen.Adjacent.originalMass p R (q + 1 - L) L c a₀
+'Lumen.Adjacent.variable_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.2 s, peak RSS 2.34 GiB (2448476 KiB), exit 0
+rc 0 end 2026-12-29T00:17:25Z

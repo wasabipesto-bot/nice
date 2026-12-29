@@ -1,0 +1,16 @@
+1 enough: p<=3000, counterexamples: [] smallest margin with n>=1: (1, 21, 21, 1, 7)
+1 hand bound (9p-1)/20 <= (p-1)/2 iff p>=9: True and n>=1 forces p>=20
+1b R=1 p=7 y=2: M_1 = 49/30 slack with n+1: True slack with 2(n+1): False short mass 49/30 long mass 0 Z = 49/30
+2 lambda_s < 3/4 exactly for b in [7] (none above 11)
+2 C4.44 s=b/10: lambda_s = 4/5
+3 n(9) = 1129  n(0..3) = [13, 25, 51, 97]
+3 variable_step widths at C4.37's d0, A=0..199: True ; at R4's threshold: True
+3 A=9, n=1129: least q = 2266999 (long depth 2267000 )
+3 fixed_step at q=160900: q//100 = 1609 >= 800: True (q+1)//100 = 1609 >= 801: True
+4 least p with 100^2000 <= p^3 has 1334 digits; leading 215443469003
+4   20*801 <= p: True ; p^(2/5) >= 160900 (p^2 >= 160900^5): True ; p^(2/5) >= 2267000: True
+4 ln p >= (4000/3) ln 10 * N = 3070.11345732539424535732193957915227680146865150503063471110 * N ; R4 has 4621 * N: True
+4 20(n(A)+1) <= p under ln p >= 4621(A+1), A<200: True ; under 100^(2000(A+1)) <= p^3, A<60: True
+4 A=9: least p > 10^13333: True ; p^(2/5) >= 11310000: True
+5 eps relation: max(e_q, e_(q+1)) with e_q^E <= p^-q, e_(q+1)^E <= p^-(q+1) <= p^-q: ok
+done

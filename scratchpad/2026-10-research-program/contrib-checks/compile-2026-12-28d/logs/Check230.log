@@ -1,0 +1,142 @@
+start 2026-12-29T00:01:43Z module Check230 (warningAsError)
+free: total 15 avail 14
+6ee15d7fda0f0e636a0650eaddc05f61dc2fdccb0ab96f921b77bddbb4206235  mine/Check230.lean
+@[reducible] def Lumen.Family.Slot : ℕ → ℕ → ℕ → ℕ → Type :=
+fun p R n s => Bool × (Fin R × Fin (s + 1) ⊕ Fin (R ^ n) ⊕ Fin (R ^ (n + 1)) ⊕ Fin ((p * R) ^ 40))
+structure Lumen.Family.Test (p R : ℕ) : Type
+number of parameters: 2
+fields:
+  Lumen.Family.Test.arity : ℕ
+  Lumen.Family.Test.atoms : ℕ
+  Lumen.Family.Test.w : Fin self.atoms → ℝ
+  Lumen.Family.Test.pos : ∀ (a : Fin self.atoms), 0 ≤ self.w a
+  Lumen.Family.Test.sub : ∑ a, self.w a ≤ 1
+  Lumen.Family.Test.digits : Fin self.atoms → Fin self.arity → Fin (p * R)
+  Lumen.Family.Test.due : Fin self.arity → ℕ
+  Lumen.Family.Test.weightedCenter : Bool
+constructor:
+  Lumen.Family.Test.mk {p R : ℕ} (arity atoms : ℕ) (w : Fin atoms → ℝ) (pos : ∀ (a : Fin atoms), 0 ≤ w a)
+    (sub : ∑ a, w a ≤ 1) (digits : Fin atoms → Fin arity → Fin (p * R)) (due : Fin arity → ℕ) (weightedCenter : Bool) :
+    Lumen.Family.Test p R
+def Lumen.Family.center : {p R : ℕ} → ℕ → Lumen.Family.Test p R → ℝ :=
+fun {p R} i z =>
+  if z.weightedCenter = true then (∑ a, z.w a) * ∏ q, Lumen.Family.density (p * R) (min i (z.due q))
+  else Lumen.Family.density (p * R) i ^ z.arity
+def Lumen.Family.term : {p R s n : ℕ} →
+  [NeZero p] → [NeZero R] → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ → Lumen.Family.Tests p R n s → Lumen.Family.Slot p R n s → ℂ :=
+fun {p R s n} [NeZero p] [NeZero R] i m l c a₀ t Z x =>
+  let z := Z x.2;
+  Lumen.Bins.timed p R (i - m) m l c a₀ ∅ Finset.univ z.w z.digits (fun x => z.due) (Lumen.Family.sign t x.1)
+    (Lumen.Family.center i z)
+def Lumen.Family.Ready : ℕ → ℕ → ℕ → Prop :=
+fun p N D => 10000 * ↑N * ↑D ≤ Real.log ↑p
+def Lumen.Family.Depth : ℕ → ℕ → Prop :=
+fun p i => Real.exp (2 * Real.log ↑p / 5) ≤ ↑i
+def Lumen.Family.temperature : ℕ → ℕ → ℕ → ℕ → ℝ → ℝ :=
+fun p b s i K => Real.exp (Real.log ↑p / 4) * (1 + K / ↑b) ^ (s - i)
+def Lumen.Family.block : ℕ → ℕ :=
+fun A => (A + 1) * ((A + 1) * (A + 1) + A + 2) + A + 10
+def Lumen.Family.pairedGap : {p R s n : ℕ} →
+  [NeZero p] → [NeZero R] → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ → Lumen.Family.Tests p R n s → Lumen.Family.Slot p R n s → ℂ :=
+fun {p R s n} [NeZero p] [NeZero R] i m l c a₀ t Z x =>
+  let z := Z x.2;
+  Lumen.Law.gap p R (i - m) m (m - l) c a₀
+    (Lumen.Law.exponentialTest ∅ Finset.univ z.w z.digits (fun x => z.due) (Lumen.Family.sign t x.1)
+      (Lumen.Family.center i z))
+@[reducible] def Lumen.Family.Tests : ℕ → ℕ → ℕ → ℕ → Type :=
+fun p R n s => Fin R × Fin (s + 1) ⊕ Fin (R ^ n) ⊕ Fin (R ^ (n + 1)) ⊕ Fin ((p * R) ^ 40) → Lumen.Family.Test p R
+def Lumen.Family.sign : ℝ → Bool → ℝ :=
+fun t v => if v = true then t else -t
+def Lumen.Family.density : ℕ → ℕ → ℝ :=
+fun b j => 1 - 2 * ↑j / ↑b
+Lumen.Family.count (p R n s : ℕ) :
+  Fintype.card (Lumen.Family.Slot p R n s) = 2 * (R * (s + 1) + (R ^ n + (R ^ (n + 1) + (p * R) ^ 40)))
+'Lumen.Family.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.slots {p R n s A : ℕ} (hp : 5 ≤ p) (hr : 0 < R) (hs : s ≤ p * R) (hR : R ≤ p ^ A) :
+  Fintype.card (Lumen.Family.Slot p R n s) ≤ p ^ ((A + 1) * (n + 46))
+'Lumen.Family.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.room {p i N D : ℕ} (hd : 46 ≤ D) (h : Lumen.Family.Ready p N D) (hi : Lumen.Family.Depth p i) :
+  204000 * ↑N ≤ Real.log ↑p ∧ 2000 * N * D ≤ i
+'Lumen.Family.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.pays {p i N D L : ℕ} {t : ℝ} (hp : 1 ≤ p) (hd : 46 ≤ D) (h : Lumen.Family.Ready p N D)
+  (hi : Lumen.Family.Depth p i) (hL : L ≤ p ^ D) (ht : |t| ≤ ↑i) :
+  (↑L * (100 ^ i * Real.exp (2 * |t|))) ^ (2000 * N) ≤ (↑p ^ i) ^ 3
+'Lumen.Family.pays' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.total {p i N D : ℕ} {J : Type} [Fintype J] [Nonempty J] (z : J → ℂ) (hp : 1 ≤ p) (hd : 46 ≤ D)
+  (h : Lumen.Family.Ready p N D) (hi : Lumen.Family.Depth p i) (hc : Fintype.card J ≤ p ^ D)
+  (hh : ∀ (x : J), ∃ t, |t| ≤ ↑i ∧ ‖z x‖ ^ (400 * N) ≤ (100 ^ i * Real.exp (2 * |t|)) ^ (400 * N) * (1 / ↑p ^ i)) :
+  (∑ x, ‖z x‖) ^ (1000 * N) ≤ 1 / ↑p ^ i
+'Lumen.Family.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.density_ok {b i : ℕ} (h : 2 * i ≤ b) : Lumen.Family.density b i ∈ Set.Icc 0 1
+'Lumen.Family.density_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.ordinary {b i : ℕ} (h : 2 * i ≤ b) (n : ℕ) : |Lumen.Family.density b i ^ n| ≤ 1
+'Lumen.Family.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.centered {b i : ℕ} {w : ℝ} (h : 2 * i ≤ b) (hw : 0 ≤ w) (hw' : w ≤ 1) {n : ℕ} (due : Fin n → ℕ) :
+  |w * ∏ q, Lumen.Family.density b (min i (due q))| ≤ 1
+'Lumen.Family.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.control {i p : ℕ} {t : ℝ} (hi : Lumen.Family.Depth p i) (hp : 1 ≤ p)
+  (ht : |t| ≤ Real.exp (26 * Real.log ↑p / 100)) : |t| ≤ ↑i
+'Lumen.Family.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.schedule_ok {b s p : ℕ} {K : ℝ} {j : ℕ} (hb : 0 < b) (hs : s ≤ b) (hk : 0 ≤ K)
+  (hk' : K ≤ Real.log ↑p / 100) : |Lumen.Family.temperature p b s j K| ≤ Real.exp (26 * Real.log ↑p / 100)
+'Lumen.Family.schedule_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.center_ok {p R i : ℕ} (hi : 2 * i ≤ p * R) (z : Lumen.Family.Test p R) : |Lumen.Family.center i z| ≤ 1
+'Lumen.Family.center_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.add_errors {p R i l m s n A N : ℕ} [NeZero p] [NeZero R] {c a₀ : ℕ} {t : ℝ} (hp : 5 ≤ p) (hs : s ≤ p * R)
+  (hR : R ≤ p ^ A) (hd : Lumen.Family.Depth p i) (h : Lumen.Family.Ready p N ((A + 1) * (n + 46)))
+  (ht : |t| ≤ Real.exp (26 * Real.log ↑p / 100)) (Z : Lumen.Family.Tests p R n s)
+  (he :
+    ∀ (x : Lumen.Family.Slot p R n s),
+      ‖Lumen.Family.term i m l c a₀ t Z x‖ ^ (400 * N) ≤
+        (100 ^ i * Real.exp (2 * |Lumen.Family.sign t x.1|)) ^ (400 * N) * (1 / ↑p ^ i)) :
+  (∑ x, ‖Lumen.Family.term i m l c a₀ t Z x‖) ^ (1000 * N) ≤ 1 / ↑p ^ i
+'Lumen.Family.add_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.atNine : Lumen.Family.block 9 = 1129
+'Lumen.Family.atNine' does not depend on any axioms
+Lumen.Family.large {p i A n l : ℕ} (hd : Lumen.Family.Depth p i) (h : Lumen.Family.Ready p (A + 1) ((A + 1) * (n + 46)))
+  (hl : l ≤ n + 1) : 2 * l + 7 ≤ i / (100 * (A + 1))
+'Lumen.Family.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.growing {p R a₀ c i s A n l : ℕ} [NeZero p] [NeZero R] {t : ℝ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ≤ p ^ A) (hs : s ≤ p * R) (hi : 2 * i ≤ p * R)
+  (hd : Lumen.Family.Depth p i) (h : Lumen.Family.Ready p (A + 1) ((A + 1) * (n + 46))) (hl : 1 ≤ l) (hl' : l ≤ n + 1)
+  (hv : R ^ i * c ≡ 1 [MOD p ^ i]) (ht : |t| ≤ Real.exp (26 * Real.log ↑p / 100)) (Z : Lumen.Family.Tests p R n s) :
+  (∑ x, ‖Lumen.Family.term i (i / (100 * (A + 1))) l c a₀ t Z x‖) ^ (1000 * (A + 1)) ≤ 1 / ↑p ^ i
+'Lumen.Family.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.original {p R a₀ c i s l : ℕ} [NeZero p] [NeZero R] {t : ℝ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ^ 2 ≤ p ^ 15) (hs : s ≤ p * R) (hi : 2 * i ≤ p * R)
+  (hd : Lumen.Family.Depth p i) (h : Lumen.Family.Ready p 1 (9 * (800 + 46))) (hl : 1 ≤ l) (hl' : l ≤ 801)
+  (hv : R ^ i * c ≡ 1 [MOD p ^ i]) (ht : |t| ≤ Real.exp (26 * Real.log ↑p / 100)) (Z : Lumen.Family.Tests p R 800 s) :
+  (∑ x, ‖Lumen.Family.term i (i / 100) l c a₀ t Z x‖) ^ 1000 ≤ 1 / ↑p ^ i
+'Lumen.Family.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.sixth {M X Y P : ℝ} (hy : 0 ≤ Y) (hx : 0 < X) (hp : 0 ≤ P) (ha : Y ^ 10 ≤ M * X)
+  (hb : P ^ 5 * M ^ 3 ≤ X ^ 2) : P * Y ^ 6 ≤ X
+'Lumen.Family.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.block_size (a : ℕ) : ↑(Lumen.Family.block a) + 46 ≤ 64 * (↑a + 1) ^ 3
+'Lumen.Family.block_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.sufficient {p A : ℕ} {M C K : ℝ} (hc : 0 ≤ C) (hl : 0 < Real.log ↑p) (hx : 0 < Real.log (Real.log ↑p))
+  (ha : (↑A + 1) ^ 10 ≤ M * Real.log (Real.log ↑p)) (hb : (640100 + 4096 * C) ^ 5 * M ^ 3 ≤ Real.log (Real.log ↑p) ^ 2)
+  (hk : K ≤ Real.exp (C * ↑(Lumen.Family.block A) ^ 2)) :
+  Lumen.Family.Ready p (A + 1) ((A + 1) * (Lumen.Family.block A + 46)) ∧ K ≤ Real.log ↑p / 100
+'Lumen.Family.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.replace {p R a₀ c i s n l m : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (hv : R ^ i * c ≡ 1 [MOD p ^ i])
+  (hm : m ≤ i) (hl : l < m) (t : ℝ) (Z : Lumen.Family.Tests p R n s) :
+  Lumen.Family.pairedGap i m l c a₀ t Z = Lumen.Family.term i m l c a₀ t Z
+'Lumen.Family.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.signed_original {p R a₀ c i s l : ℕ} [NeZero p] [NeZero R] {K : ℝ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ^ 2 ≤ p ^ 15) (hs : s ≤ p * R) (hi : 2 * i ≤ p * R)
+  (hd : Lumen.Family.Depth p i) (h : Lumen.Family.Ready p 1 (9 * (800 + 46))) (hl : 1 ≤ l) (hl' : l ≤ 801)
+  (hv : R ^ i * c ≡ 1 [MOD p ^ i]) (hk : 0 ≤ K) (hk' : K ≤ Real.log ↑p / 100) (Z : Lumen.Family.Tests p R 800 s)
+  (j : ℕ) :
+  (∑ x, ‖Lumen.Family.pairedGap i (i / 100) l c a₀ (Lumen.Family.temperature p (p * R) s j K) Z x‖) ^ 1000 ≤ 1 / ↑p ^ i
+'Lumen.Family.signed_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Family.signed_variable {p R a₀ c i s A l : ℕ} [NeZero p] [NeZero R] {K : ℝ} (hp : Nat.Prime p) (hp' : 5 ≤ p)
+  (ha : a₀.Coprime p) (ha' : a₀ < p) (hc : p.Coprime R) (hR : R ≤ p ^ A) (hs : s ≤ p * R) (hi : 2 * i ≤ p * R)
+  (hd : Lumen.Family.Depth p i) (h : Lumen.Family.Ready p (A + 1) ((A + 1) * (Lumen.Family.block A + 46))) (hl : 1 ≤ l)
+  (hl' : l ≤ Lumen.Family.block A + 1) (hv : R ^ i * c ≡ 1 [MOD p ^ i]) (hk : 0 ≤ K) (hk' : K ≤ Real.log ↑p / 100)
+  (Z : Lumen.Family.Tests p R (Lumen.Family.block A) s) (j : ℕ) :
+  (∑ x, ‖Lumen.Family.pairedGap i (i / (100 * (A + 1))) l c a₀ (Lumen.Family.temperature p (p * R) s j K) Z x‖) ^
+      (1000 * (A + 1)) ≤
+    1 / ↑p ^ i
+'Lumen.Family.signed_variable' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.9 s, peak RSS 2.36 GiB (2478692 KiB), exit 0
+rc 0 end 2026-12-29T00:01:45Z

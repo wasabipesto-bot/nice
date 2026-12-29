@@ -1,0 +1,10 @@
+N=1: least p with 100^2000 <= p^3 has 1334 digits; leading 215443469003
+ln-threshold per unit N: (4000/3) ln 10 = 3070.11345733
+R4 condition 4621(A+1) implies it: True
+A=9, l=1130, i = 2266999 : 2l+7 <= i//1000 ? False
+A=9, l=1130, i = 2267000 : 2l+7 <= i//1000 ? True
+A=9: k0, t0, n, h = 10 111 1129 1130 ; d0 >= 1000(A+1)(h+1) = 11310000
+R4 threshold meets 2l+7 <= m at (i,h) and (i-1,n) for A = 0..59: True
+p^2 >= 160900^5 at pmin: True
+p=7: largest R with R^2 <= p^15: 2178889 ; floor(7^7.5) = 2178889
+2t/i bound at ln p = 3071, C = 1e10: 1.75096274973668940515849511243301038826256598111721552576371E-190

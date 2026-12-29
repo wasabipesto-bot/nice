@@ -1,0 +1,6 @@
+p=5 R=4 a0=4 (3a0-2 mod p = 0) i=4 j=2: paths 0, true differs 0, same_offset differs 0
+p=5 R=6 a0=4 (3a0-2 mod p = 0) i=4 j=2: paths 692, true differs 0, same_offset differs 692
+p=5 R=7 a0=4 (3a0-2 mod p = 0) i=3 j=1: paths 351, true differs 0, same_offset differs 351
+p=7 R=4 a0=3 (3a0-2 mod p = 0) i=3 j=1: paths 722, true differs 0, same_offset differs 722
+p=7 R=6 a0=3 (3a0-2 mod p = 0) i=3 j=1: paths 1732, true differs 0, same_offset differs 1732
+p=7 R=4 a0=2 (3a0-2 mod p = 4) i=3 j=1: paths 1446, true differs 0, same_offset differs 0

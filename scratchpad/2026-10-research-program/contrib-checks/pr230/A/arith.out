@@ -1,0 +1,22 @@
+note: address-space limit refused by the OS; size limit by construction only
+original: D = 7614, 10000*1*D = 76140000
+A=9: block = 1129, D = 11750, 10000*10*D = 1175000000
+A=0: n=13, Lean log-p bound 10000*Y^2*(n+46) = 590000, R4's 4621*Y = 4621, ratio ~ 127.7
+A=7: n=601, Lean log-p bound 10000*Y^2*(n+46) = 414080000, R4's 4621*Y = 36968, ratio ~ 1.12e+04
+A=9: n=1129, Lean log-p bound 10000*Y^2*(n+46) = 1175000000, R4's 4621*Y = 46210, ratio ~ 2.543e+04
+A=20: n=9753, Lean log-p bound 10000*Y^2*(n+46) = 43213590000, R4's 4621*Y = 97041, ratio ~ 4.453e+05
+A=100: n=1040713, Lean log-p bound 10000*Y^2*(n+46) = 106167825590000, R4's 4621*Y = 466721, ratio ~ 2.275e+08
+block = C4.44's n for A = 0..100; n+46 <= 64Y^3; cost <= 640000 Y^5; n^2 <= 4096 Y^6; 'large' margin holds
+block_size slack at A=0: 64 - (1+1+2+55) = 5
+slots chain: 1424 grid cases, every link holds
+R^2 <= p^15 => R <= p^8 at the largest admissible R for p = 5, 7, 11, 101
+N=1: x=76140000, minimal i the proof sees 30456001, m=304560, 2(n+1)+7=1609
+N=10: x=1175000000, minimal i the proof sees 470000001, m=470000, 2(n+1)+7=2267
+room: 460000N >= 204000N, i >= 1+4000ND >= 2000ND; pays: 102*2000 = 204000; budget exponents 400*5 = 1000*2
+centres: 19656 exact cases; both centres in [-1,1] (in fact [0,1]) whenever 2i <= b; lambda_6 < 0 at b = 10
+schedule: 812 exact cases of (1+K/b)^(s-j) <= e^K (natural subtraction), s <= b
+sufficient at C=0, M=1 needs log log p >= 327808015000391 (about 10^14)
+Ready at A=7: log p >= 414080000
+depth: ceil(p^(2/5)) is the least integer i with i^5 >= p^2 (p = 5..200)
+(6)'s two applications: l = 801 at depth i, l = 800 at depth i-1, both 1 <= l <= 801 and l < m
+ALL ASSERTIONS PASSED
