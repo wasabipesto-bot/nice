@@ -1,0 +1,12 @@
+constructed (1): M=0, ordinary centre, arity 1, R=1, p=13
+  i=0 Z=2/13  -2aM/p=0  2a/b=2/13  P/p=2/13  per-atom P/p=2/13
+  i=1 Z=2/13  -2aM/p=0  2a/b=2/13  P/p=2/13  per-atom P/p=2/13
+constructed (2): 50 atoms of weight 1/50 sharing letter 4 in coordinate 0, p=101
+  i=0 Z=-9801/10201  -2aM/p=-4  2a/b=4/101  P/p=408/101  per-atom P/p=302/2525
+  i=1 Z=392/10201  -2aM/p=-4  2a/b=4/101  P/p=408/101  per-atom P/p=302/2525
+constructed (3): four atoms of weight 2/p on letters 1..4, p=101, arity 1, path 1,2,3,4
+  i=0 Z=-388/10201  -2aM/p=-4/101  2a/b=2/101  P/p=6/101  per-atom P/p=6/101
+  i=1 Z=-388/10201  -2aM/p=-4/101  2a/b=2/101  P/p=6/101  per-atom P/p=6/101
+random cases 3500 depth checks 12506
+failures of the statements: {'charge_loss': 0, 'center_step': 0, 'range_change': 0, 'pointwise': 0, 'earlier_block': 0}
+mutant failures (each must be > 0): {'P_no_plus1': 959, 'upper_a_over_b': 3455, 'lower_aM_over_p': 44, 'earlier_n_minus_1': 7876, 'per_atom_M': 3}

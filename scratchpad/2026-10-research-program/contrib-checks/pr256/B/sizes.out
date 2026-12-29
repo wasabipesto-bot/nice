@@ -1,0 +1,40 @@
+n 800 a 800
+   C digits 768  K_n digits 487  F_n digits 771
+   10C < F_n True  G = F_n True
+   10^770 < F_n < 10^771 True  10^767 <= C < 10^768 True
+   C/G (third bound beats the second only if D + 1/p < C/G): 0.00125
+   M=1: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^764
+   M=4: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^763
+n 800 a 1
+   C digits 765  K_n digits 487  F_n digits 771
+   10C < F_n True  G = F_n True
+   C/G (third bound beats the second only if D + 1/p < C/G): 1.5625e-06
+   M=1: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^764
+   M=4: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^763
+n 1129 a 1129
+   C digits 1082  K_n digits 685  F_n digits 1086
+   10C < F_n True  G = F_n True
+   C/G (third bound beats the second only if D + 1/p < C/G): 0.0008857395925597874
+   M=1: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^1078
+   M=4: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^1077
+n 1 a 1
+   C digits 3  K_n digits 3  F_n digits 4
+   10C < F_n False  G = F_n False
+   C/G (third bound beats the second only if D + 1/p < C/G): 0.1
+   M=1: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^1
+   M=4: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^1
+n 2 a 2
+   C digits 4  K_n digits 4  F_n digits 5
+   10C < F_n False  G = F_n False
+   C/G (third bound beats the second only if D + 1/p < C/G): 0.1
+   M=1: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^2
+   M=4: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^2
+n 2 a 1
+   C digits 4  K_n digits 4  F_n digits 5
+   10C < F_n False  G = F_n False
+   C/G (third bound beats the second only if D + 1/p < C/G): 0.1
+   M=1: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^2
+   M=4: E|Z| <= C/b improves on |Z| <= P/p iff R > C/P, about 10^2
+n 0 a 0
+   C digits 0  K_n digits 2  F_n digits 0
+   10C < F_n False  G = F_n True

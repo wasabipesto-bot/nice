@@ -1,0 +1,6 @@
+run.py all on the M4: started 18:40:40 UTC (date -u), shell PID 53687, marker run.done; first planned look 18:49 UTC was taken early at 18:43:47 UTC (slip; not done). Due now set to 19:00 UTC.
+Earlier attempt (18:38 UTC): stopped by its own leaf limit at the case p = 53 (R = 1, n = 2); the R = 1 merged enumeration was then added.
+Second early look at 18:46:51 UTC (slip; not done). Next look at 19:00 UTC.
+Third early look at 18:49:20 UTC (slip; not done). Python PID 53689 (child of 53687), 8:47 CPU, RSS 478 MB. Next look at 19:10 UTC.
+18:51:18 UTC: run stopped by its recorded PIDs 53687 then 53689 (too slow); restarted lighter (p35-R3 with 38 frozen letters, p33 seed case with 24).
+Final: no run of mine pending on the M4; outputs copied here.

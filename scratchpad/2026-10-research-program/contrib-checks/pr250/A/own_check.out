@@ -1,0 +1,497 @@
+n=1 j=2 active1        w=1 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=1.00000009999986 loss=1.0000e-07
+n=1 j=2 active1        w=0 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant factor1       n=1 j=2 active1        expected_loss holds=False
+   mutant A_all         n=1 j=2 active1        expected_loss holds=True
+   mutant ge_i          n=1 j=2 active1        expected_loss holds=True
+   mutant no_u          n=1 j=2 active1        expected_loss holds=True
+   mutant fresh_expired n=1 j=2 active1        expected_loss holds=True
+   mutant noA2          n=1 j=2 active1        expected_loss holds=True
+n=1 j=2 active2        w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.99999985000016 loss=2.0000e-07
+n=1 j=2 active2        w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.99999985000016 loss=2.0000e-07
+   mutant factor1       n=1 j=2 active2        expected_loss holds=False
+   mutant A_all         n=1 j=2 active2        expected_loss holds=True
+   mutant ge_i          n=1 j=2 active2        expected_loss holds=True
+   mutant no_u          n=1 j=2 active2        expected_loss holds=True
+   mutant fresh_expired n=1 j=2 active2        expected_loss holds=True
+   mutant noA2          n=1 j=2 active2        expected_loss holds=True
+n=1 j=2 mid_inside     w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999999000001 loss=1.0000e-07
+   mutant not-aligned n=1 j=2 mid_inside     w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999999000001 loss=1.0000e-07
+   mutant factor1       n=1 j=2 mid_inside     expected_loss holds=False
+   mutant A_all         n=1 j=2 mid_inside     expected_loss holds=False
+   mutant ge_i          n=1 j=2 mid_inside     expected_loss holds=False
+   mutant no_u          n=1 j=2 mid_inside     expected_loss holds=True
+   mutant fresh_expired n=1 j=2 mid_inside     expected_loss holds=True
+   mutant noA2          n=1 j=2 mid_inside     expected_loss holds=True
+n=1 j=2 deadline_eq_i  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999999000001 loss=1.0000e-07
+   mutant not-aligned n=1 j=2 deadline_eq_i  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999999000001 loss=1.0000e-07
+   mutant factor1       n=1 j=2 deadline_eq_i  expected_loss holds=False
+   mutant A_all         n=1 j=2 deadline_eq_i  expected_loss holds=False
+   mutant ge_i          n=1 j=2 deadline_eq_i  expected_loss holds=False
+   mutant no_u          n=1 j=2 deadline_eq_i  expected_loss holds=True
+   mutant fresh_expired n=1 j=2 deadline_eq_i  expected_loss holds=True
+   mutant noA2          n=1 j=2 deadline_eq_i  expected_loss holds=True
+n=1 j=2 expired_used   w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant not-aligned n=1 j=2 expired_used   w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant factor1       n=1 j=2 expired_used   expected_loss holds=False
+   mutant A_all         n=1 j=2 expired_used   expected_loss holds=False
+   mutant ge_i          n=1 j=2 expired_used   expected_loss holds=True
+   mutant no_u          n=1 j=2 expired_used   expected_loss holds=True
+   mutant fresh_expired n=1 j=2 expired_used   expected_loss holds=False
+   mutant noA2          n=1 j=2 expired_used   expected_loss holds=True
+n=1 j=2 expired_fresh  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant not-aligned n=1 j=2 expired_fresh  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant factor1       n=1 j=2 expired_fresh  expected_loss holds=False
+   mutant A_all         n=1 j=2 expired_fresh  expected_loss holds=False
+   mutant ge_i          n=1 j=2 expired_fresh  expected_loss holds=True
+   mutant no_u          n=1 j=2 expired_fresh  expected_loss holds=True
+   mutant fresh_expired n=1 j=2 expired_fresh  expected_loss holds=True
+   mutant noA2          n=1 j=2 expired_fresh  expected_loss holds=True
+n=1 j=2 dead_at_j      w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+n=1 j=2 dead_at_j      w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=1 j=2 dead_at_j      expected_loss holds=True
+   mutant A_all         n=1 j=2 dead_at_j      expected_loss holds=True
+   mutant ge_i          n=1 j=2 dead_at_j      expected_loss holds=True
+   mutant no_u          n=1 j=2 dead_at_j      expected_loss holds=True
+   mutant fresh_expired n=1 j=2 dead_at_j      expected_loss holds=True
+   mutant noA2          n=1 j=2 dead_at_j      expected_loss holds=True
+n=1 j=2 A_zero         w=1 A=0 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=lead0 loss=0.0000e+00
+   mutant not-aligned n=1 j=2 A_zero         w=0 A=0 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=1 j=2 A_zero         expected_loss holds=True
+   mutant A_all         n=1 j=2 A_zero         expected_loss holds=False
+   mutant ge_i          n=1 j=2 A_zero         expected_loss holds=False
+   mutant no_u          n=1 j=2 A_zero         expected_loss holds=True
+   mutant fresh_expired n=1 j=2 A_zero         expected_loss holds=True
+   mutant noA2          n=1 j=2 A_zero         expected_loss holds=True
+n=1 j=2 two_atoms      w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999999000001 loss=1.5000e-07
+   mutant not-aligned n=1 j=2 two_atoms      w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999999000001 loss=1.5000e-07
+   mutant factor1       n=1 j=2 two_atoms      expected_loss holds=False
+   mutant A_all         n=1 j=2 two_atoms      expected_loss holds=False
+   mutant ge_i          n=1 j=2 two_atoms      expected_loss holds=False
+   mutant no_u          n=1 j=2 two_atoms      expected_loss holds=True
+   mutant fresh_expired n=1 j=2 two_atoms      expected_loss holds=True
+   mutant noA2          n=1 j=2 two_atoms      expected_loss holds=True
+n=1 j=1249999 active1        w=1 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329778 loss=1.3333e-07
+n=1 j=1249999 active1        w=0 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329778 loss=1.3333e-07
+   mutant factor1       n=1 j=1249999 active1        expected_loss holds=False
+   mutant A_all         n=1 j=1249999 active1        expected_loss holds=True
+   mutant ge_i          n=1 j=1249999 active1        expected_loss holds=True
+   mutant no_u          n=1 j=1249999 active1        expected_loss holds=False
+   mutant fresh_expired n=1 j=1249999 active1        expected_loss holds=True
+   mutant noA2          n=1 j=1249999 active1        expected_loss holds=True
+n=1 j=1249999 active2        w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999998000004444 loss=2.6667e-07
+n=1 j=1249999 active2        w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999998000004444 loss=2.6667e-07
+   mutant factor1       n=1 j=1249999 active2        expected_loss holds=False
+   mutant A_all         n=1 j=1249999 active2        expected_loss holds=True
+   mutant ge_i          n=1 j=1249999 active2        expected_loss holds=True
+   mutant no_u          n=1 j=1249999 active2        expected_loss holds=False
+   mutant fresh_expired n=1 j=1249999 active2        expected_loss holds=True
+   mutant noA2          n=1 j=1249999 active2        expected_loss holds=True
+n=1 j=1249999 mid_inside     w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999998666669511 loss=1.3333e-07
+   mutant not-aligned n=1 j=1249999 mid_inside     w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=0.9999998666669511 loss=1.3333e-07
+   mutant factor1       n=1 j=1249999 mid_inside     expected_loss holds=False
+   mutant A_all         n=1 j=1249999 mid_inside     expected_loss holds=False
+   mutant ge_i          n=1 j=1249999 mid_inside     expected_loss holds=False
+   mutant no_u          n=1 j=1249999 mid_inside     expected_loss holds=False
+   mutant fresh_expired n=1 j=1249999 mid_inside     expected_loss holds=True
+   mutant noA2          n=1 j=1249999 mid_inside     expected_loss holds=True
+n=1 j=1249999 deadline_eq_i  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999998666669511 loss=1.3333e-07
+   mutant not-aligned n=1 j=1249999 deadline_eq_i  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=0.9999998666669511 loss=1.3333e-07
+   mutant factor1       n=1 j=1249999 deadline_eq_i  expected_loss holds=False
+   mutant A_all         n=1 j=1249999 deadline_eq_i  expected_loss holds=False
+   mutant ge_i          n=1 j=1249999 deadline_eq_i  expected_loss holds=False
+   mutant no_u          n=1 j=1249999 deadline_eq_i  expected_loss holds=False
+   mutant fresh_expired n=1 j=1249999 deadline_eq_i  expected_loss holds=True
+   mutant noA2          n=1 j=1249999 deadline_eq_i  expected_loss holds=True
+n=1 j=1249999 expired_used   w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329778 loss=1.3333e-07
+   mutant not-aligned n=1 j=1249999 expired_used   w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=1.0000001333329778 loss=1.3333e-07
+   mutant factor1       n=1 j=1249999 expired_used   expected_loss holds=False
+   mutant A_all         n=1 j=1249999 expired_used   expected_loss holds=False
+   mutant ge_i          n=1 j=1249999 expired_used   expected_loss holds=True
+   mutant no_u          n=1 j=1249999 expired_used   expected_loss holds=False
+   mutant fresh_expired n=1 j=1249999 expired_used   expected_loss holds=False
+   mutant noA2          n=1 j=1249999 expired_used   expected_loss holds=True
+n=1 j=1249999 expired_fresh  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329778 loss=1.3333e-07
+   mutant not-aligned n=1 j=1249999 expired_fresh  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=1.0000001333329778 loss=1.3333e-07
+   mutant factor1       n=1 j=1249999 expired_fresh  expected_loss holds=False
+   mutant A_all         n=1 j=1249999 expired_fresh  expected_loss holds=False
+   mutant ge_i          n=1 j=1249999 expired_fresh  expected_loss holds=True
+   mutant no_u          n=1 j=1249999 expired_fresh  expected_loss holds=False
+   mutant fresh_expired n=1 j=1249999 expired_fresh  expected_loss holds=True
+   mutant noA2          n=1 j=1249999 expired_fresh  expected_loss holds=True
+n=1 j=1249999 dead_at_j      w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+n=1 j=1249999 dead_at_j      w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=1 j=1249999 dead_at_j      expected_loss holds=True
+   mutant A_all         n=1 j=1249999 dead_at_j      expected_loss holds=True
+   mutant ge_i          n=1 j=1249999 dead_at_j      expected_loss holds=True
+   mutant no_u          n=1 j=1249999 dead_at_j      expected_loss holds=True
+   mutant fresh_expired n=1 j=1249999 dead_at_j      expected_loss holds=True
+   mutant noA2          n=1 j=1249999 dead_at_j      expected_loss holds=True
+n=1 j=1249999 A_zero         w=1 A=0 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant not-aligned n=1 j=1249999 A_zero         w=0 A=0 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=1 j=1249999 A_zero         expected_loss holds=True
+   mutant A_all         n=1 j=1249999 A_zero         expected_loss holds=False
+   mutant ge_i          n=1 j=1249999 A_zero         expected_loss holds=False
+   mutant no_u          n=1 j=1249999 A_zero         expected_loss holds=True
+   mutant fresh_expired n=1 j=1249999 A_zero         expected_loss holds=True
+   mutant noA2          n=1 j=1249999 A_zero         expected_loss holds=True
+n=1 j=1249999 two_atoms      w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999998666669511 loss=2.0000e-07
+   mutant not-aligned n=1 j=1249999 two_atoms      w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999998666669511 loss=2.0000e-07
+   mutant factor1       n=1 j=1249999 two_atoms      expected_loss holds=False
+   mutant A_all         n=1 j=1249999 two_atoms      expected_loss holds=False
+   mutant ge_i          n=1 j=1249999 two_atoms      expected_loss holds=False
+   mutant no_u          n=1 j=1249999 two_atoms      expected_loss holds=False
+   mutant fresh_expired n=1 j=1249999 two_atoms      expected_loss holds=True
+   mutant noA2          n=1 j=1249999 two_atoms      expected_loss holds=True
+n=2 j=2 active1        w=1 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=1.00000009999986 loss=1.0000e-07
+n=2 j=2 active1        w=0 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant factor1       n=2 j=2 active1        expected_loss holds=False
+   mutant A_all         n=2 j=2 active1        expected_loss holds=True
+   mutant ge_i          n=2 j=2 active1        expected_loss holds=True
+   mutant no_u          n=2 j=2 active1        expected_loss holds=True
+   mutant fresh_expired n=2 j=2 active1        expected_loss holds=True
+   mutant noA2          n=2 j=2 active1        expected_loss holds=True
+n=2 j=2 active2        w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999996500004 loss=2.0000e-07
+n=2 j=2 active2        w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999996500004 loss=2.0000e-07
+   mutant factor1       n=2 j=2 active2        expected_loss holds=False
+   mutant A_all         n=2 j=2 active2        expected_loss holds=True
+   mutant ge_i          n=2 j=2 active2        expected_loss holds=True
+   mutant no_u          n=2 j=2 active2        expected_loss holds=True
+   mutant fresh_expired n=2 j=2 active2        expected_loss holds=True
+   mutant noA2          n=2 j=2 active2        expected_loss holds=True
+n=2 j=2 mid_inside     w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999999000001 loss=1.0000e-07
+   mutant not-aligned n=2 j=2 mid_inside     w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999999000001 loss=1.0000e-07
+   mutant factor1       n=2 j=2 mid_inside     expected_loss holds=False
+   mutant A_all         n=2 j=2 mid_inside     expected_loss holds=False
+   mutant ge_i          n=2 j=2 mid_inside     expected_loss holds=True
+   mutant no_u          n=2 j=2 mid_inside     expected_loss holds=True
+   mutant fresh_expired n=2 j=2 mid_inside     expected_loss holds=True
+   mutant noA2          n=2 j=2 mid_inside     expected_loss holds=True
+n=2 j=2 deadline_eq_i  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.99999970000034 loss=1.0000e-07
+   mutant not-aligned n=2 j=2 deadline_eq_i  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.99999970000034 loss=1.0000e-07
+   mutant factor1       n=2 j=2 deadline_eq_i  expected_loss holds=False
+   mutant A_all         n=2 j=2 deadline_eq_i  expected_loss holds=False
+   mutant ge_i          n=2 j=2 deadline_eq_i  expected_loss holds=False
+   mutant no_u          n=2 j=2 deadline_eq_i  expected_loss holds=True
+   mutant fresh_expired n=2 j=2 deadline_eq_i  expected_loss holds=True
+   mutant noA2          n=2 j=2 deadline_eq_i  expected_loss holds=True
+n=2 j=2 expired_used   w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant not-aligned n=2 j=2 expired_used   w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant factor1       n=2 j=2 expired_used   expected_loss holds=False
+   mutant A_all         n=2 j=2 expired_used   expected_loss holds=False
+   mutant ge_i          n=2 j=2 expired_used   expected_loss holds=True
+   mutant no_u          n=2 j=2 expired_used   expected_loss holds=True
+   mutant fresh_expired n=2 j=2 expired_used   expected_loss holds=False
+   mutant noA2          n=2 j=2 expired_used   expected_loss holds=True
+n=2 j=2 expired_fresh  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant not-aligned n=2 j=2 expired_fresh  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant factor1       n=2 j=2 expired_fresh  expected_loss holds=False
+   mutant A_all         n=2 j=2 expired_fresh  expected_loss holds=False
+   mutant ge_i          n=2 j=2 expired_fresh  expected_loss holds=True
+   mutant no_u          n=2 j=2 expired_fresh  expected_loss holds=True
+   mutant fresh_expired n=2 j=2 expired_fresh  expected_loss holds=True
+   mutant noA2          n=2 j=2 expired_fresh  expected_loss holds=True
+n=2 j=2 dead_at_j      w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+n=2 j=2 dead_at_j      w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=2 j=2 dead_at_j      expected_loss holds=True
+   mutant A_all         n=2 j=2 dead_at_j      expected_loss holds=True
+   mutant ge_i          n=2 j=2 dead_at_j      expected_loss holds=True
+   mutant no_u          n=2 j=2 dead_at_j      expected_loss holds=True
+   mutant fresh_expired n=2 j=2 dead_at_j      expected_loss holds=True
+   mutant noA2          n=2 j=2 dead_at_j      expected_loss holds=True
+n=2 j=2 A_zero         w=1 A=0 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=lead0 loss=0.0000e+00
+   mutant not-aligned n=2 j=2 A_zero         w=0 A=0 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=2 j=2 A_zero         expected_loss holds=True
+   mutant A_all         n=2 j=2 A_zero         expected_loss holds=False
+   mutant ge_i          n=2 j=2 A_zero         expected_loss holds=False
+   mutant no_u          n=2 j=2 A_zero         expected_loss holds=True
+   mutant fresh_expired n=2 j=2 A_zero         expected_loss holds=True
+   mutant noA2          n=2 j=2 A_zero         expected_loss holds=True
+n=2 j=2 two_atoms      w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999999000001 loss=1.5000e-07
+   mutant not-aligned n=2 j=2 two_atoms      w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999999000001 loss=1.5000e-07
+   mutant factor1       n=2 j=2 two_atoms      expected_loss holds=False
+   mutant A_all         n=2 j=2 two_atoms      expected_loss holds=False
+   mutant ge_i          n=2 j=2 two_atoms      expected_loss holds=True
+   mutant no_u          n=2 j=2 two_atoms      expected_loss holds=True
+   mutant fresh_expired n=2 j=2 two_atoms      expected_loss holds=True
+   mutant noA2          n=2 j=2 two_atoms      expected_loss holds=True
+n=2 j=2 three          w=1 A=2 a=3 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.99999945000071 loss=3.0000e-07
+   mutant not-aligned n=2 j=2 three          w=0 A=2 a=3 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.99999945000071 loss=3.0000e-07
+   mutant factor1       n=2 j=2 three          expected_loss holds=False
+   mutant A_all         n=2 j=2 three          expected_loss holds=False
+   mutant ge_i          n=2 j=2 three          expected_loss holds=True
+   mutant no_u          n=2 j=2 three          expected_loss holds=True
+   mutant fresh_expired n=2 j=2 three          expected_loss holds=True
+   mutant noA2          n=2 j=2 three          expected_loss holds=True
+n=2 j=1249998 active1        w=1 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329422 loss=1.3333e-07
+n=2 j=1249998 active1        w=0 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329422 loss=1.3333e-07
+   mutant factor1       n=2 j=1249998 active1        expected_loss holds=False
+   mutant A_all         n=2 j=1249998 active1        expected_loss holds=True
+   mutant ge_i          n=2 j=1249998 active1        expected_loss holds=True
+   mutant no_u          n=2 j=1249998 active1        expected_loss holds=False
+   mutant fresh_expired n=2 j=1249998 active1        expected_loss holds=True
+   mutant noA2          n=2 j=1249998 active1        expected_loss holds=True
+n=2 j=1249998 active2        w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999995333345422 loss=2.6667e-07
+n=2 j=1249998 active2        w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999995333345422 loss=2.6667e-07
+   mutant factor1       n=2 j=1249998 active2        expected_loss holds=False
+   mutant A_all         n=2 j=1249998 active2        expected_loss holds=True
+   mutant ge_i          n=2 j=1249998 active2        expected_loss holds=True
+   mutant no_u          n=2 j=1249998 active2        expected_loss holds=False
+   mutant fresh_expired n=2 j=1249998 active2        expected_loss holds=True
+   mutant noA2          n=2 j=1249998 active2        expected_loss holds=True
+n=2 j=1249998 mid_inside     w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999998666669867 loss=1.3333e-07
+   mutant not-aligned n=2 j=1249998 mid_inside     w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=0.9999998666669867 loss=1.3333e-07
+   mutant factor1       n=2 j=1249998 mid_inside     expected_loss holds=False
+   mutant A_all         n=2 j=1249998 mid_inside     expected_loss holds=False
+   mutant ge_i          n=2 j=1249998 mid_inside     expected_loss holds=True
+   mutant no_u          n=2 j=1249998 mid_inside     expected_loss holds=False
+   mutant fresh_expired n=2 j=1249998 mid_inside     expected_loss holds=True
+   mutant noA2          n=2 j=1249998 mid_inside     expected_loss holds=True
+n=2 j=1249998 deadline_eq_i  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999996000010312 loss=1.3333e-07
+   mutant not-aligned n=2 j=1249998 deadline_eq_i  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=0.9999996000010312 loss=1.3333e-07
+   mutant factor1       n=2 j=1249998 deadline_eq_i  expected_loss holds=False
+   mutant A_all         n=2 j=1249998 deadline_eq_i  expected_loss holds=False
+   mutant ge_i          n=2 j=1249998 deadline_eq_i  expected_loss holds=False
+   mutant no_u          n=2 j=1249998 deadline_eq_i  expected_loss holds=False
+   mutant fresh_expired n=2 j=1249998 deadline_eq_i  expected_loss holds=True
+   mutant noA2          n=2 j=1249998 deadline_eq_i  expected_loss holds=True
+n=2 j=1249998 expired_used   w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329422 loss=1.3333e-07
+   mutant not-aligned n=2 j=1249998 expired_used   w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=1.0000001333329422 loss=1.3333e-07
+   mutant factor1       n=2 j=1249998 expired_used   expected_loss holds=False
+   mutant A_all         n=2 j=1249998 expired_used   expected_loss holds=False
+   mutant ge_i          n=2 j=1249998 expired_used   expected_loss holds=True
+   mutant no_u          n=2 j=1249998 expired_used   expected_loss holds=False
+   mutant fresh_expired n=2 j=1249998 expired_used   expected_loss holds=False
+   mutant noA2          n=2 j=1249998 expired_used   expected_loss holds=True
+n=2 j=1249998 expired_fresh  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329422 loss=1.3333e-07
+   mutant not-aligned n=2 j=1249998 expired_fresh  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=1.0000001333329422 loss=1.3333e-07
+   mutant factor1       n=2 j=1249998 expired_fresh  expected_loss holds=False
+   mutant A_all         n=2 j=1249998 expired_fresh  expected_loss holds=False
+   mutant ge_i          n=2 j=1249998 expired_fresh  expected_loss holds=True
+   mutant no_u          n=2 j=1249998 expired_fresh  expected_loss holds=False
+   mutant fresh_expired n=2 j=1249998 expired_fresh  expected_loss holds=True
+   mutant noA2          n=2 j=1249998 expired_fresh  expected_loss holds=True
+n=2 j=1249998 dead_at_j      w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+n=2 j=1249998 dead_at_j      w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=2 j=1249998 dead_at_j      expected_loss holds=True
+   mutant A_all         n=2 j=1249998 dead_at_j      expected_loss holds=True
+   mutant ge_i          n=2 j=1249998 dead_at_j      expected_loss holds=True
+   mutant no_u          n=2 j=1249998 dead_at_j      expected_loss holds=True
+   mutant fresh_expired n=2 j=1249998 dead_at_j      expected_loss holds=True
+   mutant noA2          n=2 j=1249998 dead_at_j      expected_loss holds=True
+n=2 j=1249998 A_zero         w=1 A=0 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant not-aligned n=2 j=1249998 A_zero         w=0 A=0 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=2 j=1249998 A_zero         expected_loss holds=True
+   mutant A_all         n=2 j=1249998 A_zero         expected_loss holds=False
+   mutant ge_i          n=2 j=1249998 A_zero         expected_loss holds=False
+   mutant no_u          n=2 j=1249998 A_zero         expected_loss holds=True
+   mutant fresh_expired n=2 j=1249998 A_zero         expected_loss holds=True
+   mutant noA2          n=2 j=1249998 A_zero         expected_loss holds=True
+n=2 j=1249998 two_atoms      w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999998666669867 loss=2.0000e-07
+   mutant not-aligned n=2 j=1249998 two_atoms      w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999998666669867 loss=2.0000e-07
+   mutant factor1       n=2 j=1249998 two_atoms      expected_loss holds=False
+   mutant A_all         n=2 j=1249998 two_atoms      expected_loss holds=False
+   mutant ge_i          n=2 j=1249998 two_atoms      expected_loss holds=True
+   mutant no_u          n=2 j=1249998 two_atoms      expected_loss holds=False
+   mutant fresh_expired n=2 j=1249998 two_atoms      expected_loss holds=True
+   mutant noA2          n=2 j=1249998 two_atoms      expected_loss holds=True
+n=2 j=1249998 three          w=1 A=2 a=3 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999992666687111 loss=4.0000e-07
+   mutant not-aligned n=2 j=1249998 three          w=0 A=2 a=3 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999992666687111 loss=4.0000e-07
+   mutant factor1       n=2 j=1249998 three          expected_loss holds=False
+   mutant A_all         n=2 j=1249998 three          expected_loss holds=False
+   mutant ge_i          n=2 j=1249998 three          expected_loss holds=True
+   mutant no_u          n=2 j=1249998 three          expected_loss holds=False
+   mutant fresh_expired n=2 j=1249998 three          expected_loss holds=True
+   mutant noA2          n=2 j=1249998 three          expected_loss holds=True
+n=3 j=2 active1        w=1 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=1.00000009999986 loss=1.0000e-07
+n=3 j=2 active1        w=0 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant factor1       n=3 j=2 active1        expected_loss holds=False
+   mutant A_all         n=3 j=2 active1        expected_loss holds=True
+   mutant ge_i          n=3 j=2 active1        expected_loss holds=True
+   mutant no_u          n=3 j=2 active1        expected_loss holds=True
+   mutant fresh_expired n=3 j=2 active1        expected_loss holds=True
+   mutant noA2          n=3 j=2 active1        expected_loss holds=True
+n=3 j=2 active2        w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.99999945000064 loss=2.0000e-07
+n=3 j=2 active2        w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.99999945000064 loss=2.0000e-07
+   mutant factor1       n=3 j=2 active2        expected_loss holds=False
+   mutant A_all         n=3 j=2 active2        expected_loss holds=True
+   mutant ge_i          n=3 j=2 active2        expected_loss holds=True
+   mutant no_u          n=3 j=2 active2        expected_loss holds=True
+   mutant fresh_expired n=3 j=2 active2        expected_loss holds=True
+   mutant noA2          n=3 j=2 active2        expected_loss holds=True
+n=3 j=2 mid_inside     w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999999000001 loss=1.0000e-07
+   mutant not-aligned n=3 j=2 mid_inside     w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999999000001 loss=1.0000e-07
+   mutant factor1       n=3 j=2 mid_inside     expected_loss holds=False
+   mutant A_all         n=3 j=2 mid_inside     expected_loss holds=False
+   mutant ge_i          n=3 j=2 mid_inside     expected_loss holds=True
+   mutant no_u          n=3 j=2 mid_inside     expected_loss holds=True
+   mutant fresh_expired n=3 j=2 mid_inside     expected_loss holds=True
+   mutant noA2          n=3 j=2 mid_inside     expected_loss holds=True
+n=3 j=2 deadline_eq_i  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.99999950000058 loss=1.0000e-07
+   mutant not-aligned n=3 j=2 deadline_eq_i  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.99999950000058 loss=1.0000e-07
+   mutant factor1       n=3 j=2 deadline_eq_i  expected_loss holds=False
+   mutant A_all         n=3 j=2 deadline_eq_i  expected_loss holds=False
+   mutant ge_i          n=3 j=2 deadline_eq_i  expected_loss holds=False
+   mutant no_u          n=3 j=2 deadline_eq_i  expected_loss holds=True
+   mutant fresh_expired n=3 j=2 deadline_eq_i  expected_loss holds=True
+   mutant noA2          n=3 j=2 deadline_eq_i  expected_loss holds=True
+n=3 j=2 expired_used   w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant not-aligned n=3 j=2 expired_used   w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant factor1       n=3 j=2 expired_used   expected_loss holds=False
+   mutant A_all         n=3 j=2 expired_used   expected_loss holds=False
+   mutant ge_i          n=3 j=2 expired_used   expected_loss holds=True
+   mutant no_u          n=3 j=2 expired_used   expected_loss holds=True
+   mutant fresh_expired n=3 j=2 expired_used   expected_loss holds=False
+   mutant noA2          n=3 j=2 expired_used   expected_loss holds=True
+n=3 j=2 expired_fresh  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant not-aligned n=3 j=2 expired_fresh  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=1.00000009999986 loss=1.0000e-07
+   mutant factor1       n=3 j=2 expired_fresh  expected_loss holds=False
+   mutant A_all         n=3 j=2 expired_fresh  expected_loss holds=False
+   mutant ge_i          n=3 j=2 expired_fresh  expected_loss holds=True
+   mutant no_u          n=3 j=2 expired_fresh  expected_loss holds=True
+   mutant fresh_expired n=3 j=2 expired_fresh  expected_loss holds=True
+   mutant noA2          n=3 j=2 expired_fresh  expected_loss holds=True
+n=3 j=2 dead_at_j      w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+n=3 j=2 dead_at_j      w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=3 j=2 dead_at_j      expected_loss holds=True
+   mutant A_all         n=3 j=2 dead_at_j      expected_loss holds=True
+   mutant ge_i          n=3 j=2 dead_at_j      expected_loss holds=True
+   mutant no_u          n=3 j=2 dead_at_j      expected_loss holds=True
+   mutant fresh_expired n=3 j=2 dead_at_j      expected_loss holds=True
+   mutant noA2          n=3 j=2 dead_at_j      expected_loss holds=True
+n=3 j=2 A_zero         w=1 A=0 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=lead0 loss=0.0000e+00
+   mutant not-aligned n=3 j=2 A_zero         w=0 A=0 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=3 j=2 A_zero         expected_loss holds=True
+   mutant A_all         n=3 j=2 A_zero         expected_loss holds=False
+   mutant ge_i          n=3 j=2 A_zero         expected_loss holds=False
+   mutant no_u          n=3 j=2 A_zero         expected_loss holds=True
+   mutant fresh_expired n=3 j=2 A_zero         expected_loss holds=True
+   mutant noA2          n=3 j=2 A_zero         expected_loss holds=True
+n=3 j=2 two_atoms      w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999999000001 loss=1.5000e-07
+   mutant not-aligned n=3 j=2 two_atoms      w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999999000001 loss=1.5000e-07
+   mutant factor1       n=3 j=2 two_atoms      expected_loss holds=False
+   mutant A_all         n=3 j=2 two_atoms      expected_loss holds=False
+   mutant ge_i          n=3 j=2 two_atoms      expected_loss holds=True
+   mutant no_u          n=3 j=2 two_atoms      expected_loss holds=True
+   mutant fresh_expired n=3 j=2 two_atoms      expected_loss holds=True
+   mutant noA2          n=3 j=2 two_atoms      expected_loss holds=True
+n=3 j=2 three          w=1 A=2 a=3 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.99999925000099 loss=3.0000e-07
+   mutant not-aligned n=3 j=2 three          w=0 A=2 a=3 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.99999925000099 loss=3.0000e-07
+   mutant factor1       n=3 j=2 three          expected_loss holds=False
+   mutant A_all         n=3 j=2 three          expected_loss holds=False
+   mutant ge_i          n=3 j=2 three          expected_loss holds=True
+   mutant no_u          n=3 j=2 three          expected_loss holds=True
+   mutant fresh_expired n=3 j=2 three          expected_loss holds=True
+   mutant noA2          n=3 j=2 three          expected_loss holds=True
+n=3 j=1249997 active1        w=1 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329067 loss=1.3333e-07
+n=3 j=1249997 active1        w=0 A=1 a=1 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329067 loss=1.3333e-07
+   mutant factor1       n=3 j=1249997 active1        expected_loss holds=False
+   mutant A_all         n=3 j=1249997 active1        expected_loss holds=True
+   mutant ge_i          n=3 j=1249997 active1        expected_loss holds=True
+   mutant no_u          n=3 j=1249997 active1        expected_loss holds=False
+   mutant fresh_expired n=3 j=1249997 active1        expected_loss holds=True
+   mutant noA2          n=3 j=1249997 active1        expected_loss holds=True
+n=3 j=1249997 active2        w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999992666687822 loss=2.6667e-07
+n=3 j=1249997 active2        w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=True loss/lead=0.9999992666687822 loss=2.6667e-07
+   mutant factor1       n=3 j=1249997 active2        expected_loss holds=False
+   mutant A_all         n=3 j=1249997 active2        expected_loss holds=True
+   mutant ge_i          n=3 j=1249997 active2        expected_loss holds=True
+   mutant no_u          n=3 j=1249997 active2        expected_loss holds=False
+   mutant fresh_expired n=3 j=1249997 active2        expected_loss holds=True
+   mutant noA2          n=3 j=1249997 active2        expected_loss holds=True
+n=3 j=1249997 mid_inside     w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999998666670222 loss=1.3333e-07
+   mutant not-aligned n=3 j=1249997 mid_inside     w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=0.9999998666670222 loss=1.3333e-07
+   mutant factor1       n=3 j=1249997 mid_inside     expected_loss holds=False
+   mutant A_all         n=3 j=1249997 mid_inside     expected_loss holds=False
+   mutant ge_i          n=3 j=1249997 mid_inside     expected_loss holds=True
+   mutant no_u          n=3 j=1249997 mid_inside     expected_loss holds=False
+   mutant fresh_expired n=3 j=1249997 mid_inside     expected_loss holds=True
+   mutant noA2          n=3 j=1249997 mid_inside     expected_loss holds=True
+n=3 j=1249997 deadline_eq_i  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999993333352534 loss=1.3333e-07
+   mutant not-aligned n=3 j=1249997 deadline_eq_i  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=0.9999993333352534 loss=1.3333e-07
+   mutant factor1       n=3 j=1249997 deadline_eq_i  expected_loss holds=False
+   mutant A_all         n=3 j=1249997 deadline_eq_i  expected_loss holds=False
+   mutant ge_i          n=3 j=1249997 deadline_eq_i  expected_loss holds=False
+   mutant no_u          n=3 j=1249997 deadline_eq_i  expected_loss holds=False
+   mutant fresh_expired n=3 j=1249997 deadline_eq_i  expected_loss holds=True
+   mutant noA2          n=3 j=1249997 deadline_eq_i  expected_loss holds=True
+n=3 j=1249997 expired_used   w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329067 loss=1.3333e-07
+   mutant not-aligned n=3 j=1249997 expired_used   w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=1.0000001333329067 loss=1.3333e-07
+   mutant factor1       n=3 j=1249997 expired_used   expected_loss holds=False
+   mutant A_all         n=3 j=1249997 expired_used   expected_loss holds=False
+   mutant ge_i          n=3 j=1249997 expired_used   expected_loss holds=True
+   mutant no_u          n=3 j=1249997 expired_used   expected_loss holds=False
+   mutant fresh_expired n=3 j=1249997 expired_used   expected_loss holds=False
+   mutant noA2          n=3 j=1249997 expired_used   expected_loss holds=True
+n=3 j=1249997 expired_fresh  w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=1.0000001333329067 loss=1.3333e-07
+   mutant not-aligned n=3 j=1249997 expired_fresh  w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=1.0000001333329067 loss=1.3333e-07
+   mutant factor1       n=3 j=1249997 expired_fresh  expected_loss holds=False
+   mutant A_all         n=3 j=1249997 expired_fresh  expected_loss holds=False
+   mutant ge_i          n=3 j=1249997 expired_fresh  expected_loss holds=True
+   mutant no_u          n=3 j=1249997 expired_fresh  expected_loss holds=False
+   mutant fresh_expired n=3 j=1249997 expired_fresh  expected_loss holds=True
+   mutant noA2          n=3 j=1249997 expired_fresh  expected_loss holds=True
+n=3 j=1249997 dead_at_j      w=1 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+n=3 j=1249997 dead_at_j      w=0 A=2 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=3 j=1249997 dead_at_j      expected_loss holds=True
+   mutant A_all         n=3 j=1249997 dead_at_j      expected_loss holds=True
+   mutant ge_i          n=3 j=1249997 dead_at_j      expected_loss holds=True
+   mutant no_u          n=3 j=1249997 dead_at_j      expected_loss holds=True
+   mutant fresh_expired n=3 j=1249997 dead_at_j      expected_loss holds=True
+   mutant noA2          n=3 j=1249997 dead_at_j      expected_loss holds=True
+n=3 j=1249997 A_zero         w=1 A=0 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=lead0 loss=0.0000e+00
+   mutant not-aligned n=3 j=1249997 A_zero         w=0 A=0 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=True loss/lead=lead0 loss=0.0000e+00
+   mutant factor1       n=3 j=1249997 A_zero         expected_loss holds=True
+   mutant A_all         n=3 j=1249997 A_zero         expected_loss holds=False
+   mutant ge_i          n=3 j=1249997 A_zero         expected_loss holds=False
+   mutant no_u          n=3 j=1249997 A_zero         expected_loss holds=True
+   mutant fresh_expired n=3 j=1249997 A_zero         expected_loss holds=True
+   mutant noA2          n=3 j=1249997 A_zero         expected_loss holds=True
+n=3 j=1249997 two_atoms      w=1 A=1 a=2 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999998666670222 loss=2.0000e-07
+   mutant not-aligned n=3 j=1249997 two_atoms      w=0 A=1 a=2 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999998666670222 loss=2.0000e-07
+   mutant factor1       n=3 j=1249997 two_atoms      expected_loss holds=False
+   mutant A_all         n=3 j=1249997 two_atoms      expected_loss holds=False
+   mutant ge_i          n=3 j=1249997 two_atoms      expected_loss holds=True
+   mutant no_u          n=3 j=1249997 two_atoms      expected_loss holds=False
+   mutant fresh_expired n=3 j=1249997 two_atoms      expected_loss holds=True
+   mutant noA2          n=3 j=1249997 two_atoms      expected_loss holds=True
+n=3 j=1249997 three          w=1 A=2 a=3 loss_ok=True restore_ok=True aligned=True uniform_ok=None loss/lead=0.9999990000030933 loss=4.0000e-07
+   mutant not-aligned n=3 j=1249997 three          w=0 A=2 a=3 loss_ok=True restore_ok=False aligned=False uniform_ok=None loss/lead=0.9999990000030933 loss=4.0000e-07
+   mutant factor1       n=3 j=1249997 three          expected_loss holds=False
+   mutant A_all         n=3 j=1249997 three          expected_loss holds=False
+   mutant ge_i          n=3 j=1249997 three          expected_loss holds=True
+   mutant no_u          n=3 j=1249997 three          expected_loss holds=False
+   mutant fresh_expired n=3 j=1249997 three          expected_loss holds=True
+   mutant noA2          n=3 j=1249997 three          expected_loss holds=True
+n=1 j=2 ord_dev0_a1 uniform_ok=True |EZ|/bound=7.397e-04
+n=1 j=2 ord_dev0_a2 uniform_ok=True |EZ|/bound=2.219e-03
+n=1 j=2 ord_dev0_a3 uniform_ok=True |EZ|/bound=4.438e-03
+   mutant not-aligned-dev0 n=1 j=2 restore_ok=False uniform_ok=False |EZ|/bound=7.397e+03
+n=1 j=2 wt_dev0 uniform_ok=True |EZ|/bound=3.699e-04
+n=1 j=1249999 ord_dev0_a1 uniform_ok=True |EZ|/bound=9.863e-04
+n=1 j=1249999 ord_dev0_a2 uniform_ok=True |EZ|/bound=2.219e-03
+n=1 j=1249999 ord_dev0_a3 uniform_ok=True |EZ|/bound=3.329e-03
+   mutant not-aligned-dev0 n=1 j=1249999 restore_ok=False uniform_ok=False |EZ|/bound=5.548e+03
+n=1 j=1249999 wt_dev0 uniform_ok=True |EZ|/bound=6.575e-04
+n=2 j=2 ord_dev0_a1 uniform_ok=True |EZ|/bound=1.987e-05
+n=2 j=2 ord_dev0_a2 uniform_ok=True |EZ|/bound=5.961e-05
+n=2 j=2 ord_dev0_a3 uniform_ok=True |EZ|/bound=1.192e-04
+   mutant not-aligned-dev0 n=2 j=2 restore_ok=False uniform_ok=False |EZ|/bound=1.987e+02
+n=2 j=2 wt_dev0 uniform_ok=True |EZ|/bound=9.935e-06
+n=2 j=1249998 ord_dev0_a1 uniform_ok=True |EZ|/bound=3.261e-05
+n=2 j=1249998 ord_dev0_a2 uniform_ok=True |EZ|/bound=7.337e-05
+n=2 j=1249998 ord_dev0_a3 uniform_ok=True |EZ|/bound=1.101e-04
+   mutant not-aligned-dev0 n=2 j=1249998 restore_ok=False uniform_ok=False |EZ|/bound=1.834e+02
+n=2 j=1249998 wt_dev0 uniform_ok=True |EZ|/bound=2.174e-05
+n=3 j=2 ord_dev0_a1 uniform_ok=True |EZ|/bound=8.234e-07
+n=3 j=2 ord_dev0_a2 uniform_ok=True |EZ|/bound=2.470e-06
+n=3 j=2 ord_dev0_a3 uniform_ok=True |EZ|/bound=4.940e-06
+   mutant not-aligned-dev0 n=3 j=2 restore_ok=False uniform_ok=False |EZ|/bound=8.234e+00
+n=3 j=2 wt_dev0 uniform_ok=True |EZ|/bound=4.117e-07
+n=3 j=1249997 ord_dev0_a1 uniform_ok=True |EZ|/bound=1.757e-06
+n=3 j=1249997 ord_dev0_a2 uniform_ok=True |EZ|/bound=3.952e-06
+n=3 j=1249997 ord_dev0_a3 uniform_ok=True |EZ|/bound=5.928e-06
+   mutant not-aligned-dev0 n=3 j=1249997 restore_ok=False uniform_ok=False |EZ|/bound=9.880e+00
+n=3 j=1249997 wt_dev0 uniform_ok=True |EZ|/bound=1.171e-06
+K_800: 487 digits before the point; leading digits 170949
+C_800: 771 digits before the point; leading digits 570807
+9^801: 765 digits; 4n^2 9^801 digits 771; 3n(K+1) digits 490

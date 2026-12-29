@@ -1,0 +1,36 @@
+p 10007 n 1 j 2 Pr(J=1) 1
+    open/w small branch hypotheses fail; E|Z|*b = 7.194065935064454
+    mixed/w small branch hypotheses fail; E|Z|*b = 1.9989010791026638
+    single/w D = 3.997e-04 |E[JZ]|*b = 9.998e-04 E|Z|*b = 3.999e+00 G(D+1/p) = 1.629e+00 holds True eff |E[JZ]|*b/(D+1/p) = 2.001 G = 3260 F_n(D+1/p) < E|Z|*b/100: False
+    empty/w D = 9.993e-05 |E[JZ]|*b = 0.000e+00 E|Z|*b = 0.000e+00 G(D+1/p) = 2.702e-01 holds True eff |E[JZ]|*b/(D+1/p) = 0.000 G = 1352 F_n(D+1/p) < E|Z|*b/100: False
+    open/o small branch hypotheses fail; E|Z|*b = 7.593306674494064
+    mixed/o small branch hypotheses fail; E|Z|*b = 4.994305455703122
+    single/o D = 3.997e-04 |E[JZ]|*b = 9.998e-04 E|Z|*b = 3.999e+00 G(D+1/p) = 1.629e+00 holds True eff |E[JZ]|*b/(D+1/p) = 2.001 G = 3260 F_n(D+1/p) < E|Z|*b/100: False
+    empty/o D = 9.993e-05 |E[JZ]|*b = 0.000e+00 E|Z|*b = 0.000e+00 G(D+1/p) = 2.702e-01 holds True eff |E[JZ]|*b/(D+1/p) = 0.000 G = 1352 F_n(D+1/p) < E|Z|*b/100: False
+p 10007 n 2 j 2 Pr(J=1) 1
+    open/w D = 7.194e-04 |E[JZ]|*b = 3.417e-03 E|Z|*b = 7.193e+00 G(D+1/p) = 4.781e+01 holds True eff |E[JZ]|*b/(D+1/p) = 4.170 G = 5.836e+04 F_n(D+1/p) < E|Z|*b/100: False
+    mixed/w D = 3.996e-04 |E[JZ]|*b = 8.994e-04 E|Z|*b = 1.999e+00 G(D+1/p) = 2.915e+01 holds True eff |E[JZ]|*b/(D+1/p) = 1.800 G = 5.836e+04 F_n(D+1/p) < E|Z|*b/100: False
+    single/w D = 3.997e-04 |E[JZ]|*b = 9.998e-04 E|Z|*b = 3.999e+00 G(D+1/p) = 1.458e+01 holds True eff |E[JZ]|*b/(D+1/p) = 2.001 G = 2.918e+04 F_n(D+1/p) < E|Z|*b/100: False
+    empty/w D = 2.997e-04 |E[JZ]|*b = 0.000e+00 E|Z|*b = 0.000e+00 G(D+1/p) = 1.005e+01 holds True eff |E[JZ]|*b/(D+1/p) = 0.000 G = 2.516e+04 F_n(D+1/p) < E|Z|*b/100: False
+    open/o D = 9.920e-02 |E[JZ]|*b = 3.962e-01 E|Z|*b = 7.592e+00 G(D+1/p) = 5.795e+03 holds True eff |E[JZ]|*b/(D+1/p) = 3.990 G = 5.836e+04 F_n(D+1/p) < E|Z|*b/100: False
+    mixed/o small branch hypotheses fail; E|Z|*b = 4.993506654575991
+    single/o D = 3.997e-04 |E[JZ]|*b = 9.998e-04 E|Z|*b = 3.999e+00 G(D+1/p) = 1.458e+01 holds True eff |E[JZ]|*b/(D+1/p) = 2.001 G = 2.918e+04 F_n(D+1/p) < E|Z|*b/100: False
+    empty/o D = 2.997e-04 |E[JZ]|*b = 0.000e+00 E|Z|*b = 0.000e+00 G(D+1/p) = 1.005e+01 holds True eff |E[JZ]|*b/(D+1/p) = 0.000 G = 2.516e+04 F_n(D+1/p) < E|Z|*b/100: False
+p 1000003 n 2 j 3 Pr(J=1) 1
+    open/w D = 1.080e-05 |E[JZ]|*b = 4.860e-05 E|Z|*b = 7.200e+00 G(D+1/p) = 6.886e-01 holds True eff |E[JZ]|*b/(D+1/p) = 4.119 G = 5.836e+04 F_n(D+1/p) < E|Z|*b/100: False
+    mixed/w D = 6.000e-06 |E[JZ]|*b = 1.300e-05 E|Z|*b = 2.000e+00 G(D+1/p) = 4.085e-01 holds True eff |E[JZ]|*b/(D+1/p) = 1.857 G = 5.836e+04 F_n(D+1/p) < E|Z|*b/100: False
+    single/w D = 6.000e-06 |E[JZ]|*b = 1.400e-05 E|Z|*b = 4.000e+00 G(D+1/p) = 2.043e-01 holds True eff |E[JZ]|*b/(D+1/p) = 2.000 G = 2.918e+04 F_n(D+1/p) < E|Z|*b/100: False
+    empty/w D = 3.000e-06 |E[JZ]|*b = 0.000e+00 E|Z|*b = 0.000e+00 G(D+1/p) = 1.007e-01 holds True eff |E[JZ]|*b/(D+1/p) = 0.000 G = 2.516e+04 F_n(D+1/p) < E|Z|*b/100: False
+    open/o D = 9.999e-02 |E[JZ]|*b = 3.999e-01 E|Z|*b = 7.600e+00 G(D+1/p) = 5.835e+03 holds True eff |E[JZ]|*b/(D+1/p) = 4.000 G = 5.836e+04 F_n(D+1/p) < E|Z|*b/100: False
+    mixed/o small branch hypotheses fail; E|Z|*b = 4.999929000439999
+    single/o D = 6.000e-06 |E[JZ]|*b = 1.400e-05 E|Z|*b = 4.000e+00 G(D+1/p) = 2.043e-01 holds True eff |E[JZ]|*b/(D+1/p) = 2.000 G = 2.918e+04 F_n(D+1/p) < E|Z|*b/100: False
+    empty/o D = 3.000e-06 |E[JZ]|*b = 0.000e+00 E|Z|*b = 0.000e+00 G(D+1/p) = 1.007e-01 holds True eff |E[JZ]|*b/(D+1/p) = 0.000 G = 2.516e+04 F_n(D+1/p) < E|Z|*b/100: False
+p 1000000007 n 2 j 2 Pr(J=1) 1
+    open/w D = 7.200e-09 |E[JZ]|*b = 3.420e-08 E|Z|*b = 7.200e+00 G(D+1/p) = 4.786e-04 holds True eff |E[JZ]|*b/(D+1/p) = 4.171 G = 5.836e+04 F_n(D+1/p) < E|Z|*b/100: True
+    mixed/w D = 4.000e-09 |E[JZ]|*b = 9.000e-09 E|Z|*b = 2.000e+00 G(D+1/p) = 2.918e-04 holds True eff |E[JZ]|*b/(D+1/p) = 1.800 G = 5.836e+04 F_n(D+1/p) < E|Z|*b/100: True
+    single/w D = 4.000e-09 |E[JZ]|*b = 1.000e-08 E|Z|*b = 4.000e+00 G(D+1/p) = 1.459e-04 holds True eff |E[JZ]|*b/(D+1/p) = 2.000 G = 2.918e+04 F_n(D+1/p) < E|Z|*b/100: True
+    empty/w D = 3.000e-09 |E[JZ]|*b = 0.000e+00 E|Z|*b = 0.000e+00 G(D+1/p) = 1.007e-04 holds True eff |E[JZ]|*b/(D+1/p) = 0.000 G = 2.516e+04 F_n(D+1/p) < E|Z|*b/100: False
+    open/o D = 1.000e-01 |E[JZ]|*b = 4.000e-01 E|Z|*b = 7.600e+00 G(D+1/p) = 5.836e+03 holds True eff |E[JZ]|*b/(D+1/p) = 4.000 G = 5.836e+04 F_n(D+1/p) < E|Z|*b/100: False
+    mixed/o small branch hypotheses fail; E|Z|*b = 4.999999935000001
+    single/o D = 4.000e-09 |E[JZ]|*b = 1.000e-08 E|Z|*b = 4.000e+00 G(D+1/p) = 1.459e-04 holds True eff |E[JZ]|*b/(D+1/p) = 2.000 G = 2.918e+04 F_n(D+1/p) < E|Z|*b/100: True
+    empty/o D = 3.000e-09 |E[JZ]|*b = 0.000e+00 E|Z|*b = 0.000e+00 G(D+1/p) = 1.007e-04 holds True eff |E[JZ]|*b/(D+1/p) = 0.000 G = 2.516e+04 F_n(D+1/p) < E|Z|*b/100: False

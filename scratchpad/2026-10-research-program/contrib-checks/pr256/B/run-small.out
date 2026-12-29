@@ -1,0 +1,72 @@
+   R=1 merged enumeration equals the letter-by-letter one: 22 test/centre pairs
+CASE n0-p9-cap p,R,n,j,i,b (9, 1, 0, 2, 2, 9) coarse_hyp True 2(i+1)<=b True leaves 1 mass 1 lost 0 Pr(J=1) 1 survival_after_last 0 equal_last_offsets [True]
+   open/o dj 479/810 E|Z| 179/324 E[JZ] -179/324 E[J_last Z] 0 E[Z^2] 92131/262440 max|Z| 569/810 M 9/2
+   zero_mass/o max|Z| 2/9 P/p 2/9 E|Z| 2/9
+CASE n0-p11-empty p,R,n,j,i,b (11, 1, 0, 0, 0, 11) coarse_hyp True 2(i+1)<=b True leaves 1 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [True]
+   open/o dj -1/10 E|Z| 5771/18150 E[JZ] -57/6050 E[J_last Z] -57/6050 E[Z^2] 8450777/65884500 max|Z| 689/1210 M 11/2
+   zero_mass/o max|Z| 2/11 P/p 2/11 E|Z| 2/11
+CASE n0-p13 p,R,n,j,i,b (13, 1, 0, 1, 1, 13) coarse_hyp True 2(i+1)<=b True leaves 1 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [True]
+   open/o dj 311/1690 E|Z| 8219/25350 E[JZ] -873/8450 E[J_last Z] -873/8450 E[Z^2] 17845817/128524500 max|Z| 1121/1690 M 13/2
+   zero_mass/o max|Z| 2/13 P/p 2/13 E|Z| 2/13
+   R=1 merged enumeration equals the letter-by-letter one: 22 test/centre pairs
+CASE n1-p21-R1 p,R,n,j,i,b (21, 1, 1, 3, 4, 21) coarse_hyp True 2(i+1)<=b True leaves 182 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [True]
+   open/o dj 191/490 E|Z| 10701/44590 E[JZ] -1889/19110 E[J_last Z] -1889/19110 E[Z^2] 2955427/28091700 max|Z| 1163/1470 M 21/2
+   zero_mass/o max|Z| 2/21 P/p 2/21 E|Z| 2/21
+CASE n1-p21-R2-nearcap p,R,n,j,i,b (21, 2, 1, 5, 6, 42) coarse_hyp True 2(i+1)<=b True leaves 228 mass 1 lost 0 Pr(J=1) 1 survival_after_last 5/19 equal_last_offsets [False, True]
+   open/o dj 1409/4410 E|Z| 1777169/11060280 E[JZ] -202823/3686760 E[J_last Z] 425/67032 E[Z^2] 1179969587/16258611600 max|Z| 3679/4410 M 21/2
+   zero_mass/o max|Z| 1/21 P/p 2/21 E|Z| 1/21
+CASE n1-p21-R2-seed6 p,R,n,j,i,b (21, 2, 1, 4, 5, 42) coarse_hyp True 2(i+1)<=b True leaves 272 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [False, True]
+   open/o dj 1079/4410 E|Z| 149123/999600 E[JZ] -98929/2998800 E[J_last Z] -98929/2998800 E[Z^2] 793405631/13224708000 max|Z| 3659/4410 M 21/2
+   zero_mass/o max|Z| 1/21 P/p 2/21 E|Z| 1/21
+CASE n1-p21-R2-seed7 p,R,n,j,i,b (21, 2, 1, 4, 5, 42) coarse_hyp True 2(i+1)<=b True leaves 272 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [False, True]
+   open/o dj 1079/4410 E|Z| 149123/999600 E[JZ] -98929/2998800 E[J_last Z] -98929/2998800 E[Z^2] 793405631/13224708000 max|Z| 3659/4410 M 21/2
+   zero_mass/o max|Z| 1/21 P/p 2/21 E|Z| 1/21
+CASE n1-p21-R2-seed8 p,R,n,j,i,b (21, 2, 1, 4, 5, 42) coarse_hyp True 2(i+1)<=b True leaves 272 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [False, True]
+   open/o dj 1079/4410 E|Z| 2674717/17992800 E[JZ] -192419/5997600 E[J_last Z] -192419/5997600 E[Z^2] 1585451071/26449416000 max|Z| 3659/4410 M 21/2
+   zero_mass/o max|Z| 1/21 P/p 2/21 E|Z| 1/21
+CASE n1-p23-R3 p,R,n,j,i,b (23, 3, 1, 4, 5, 69) coarse_hyp True 2(i+1)<=b True leaves 400 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [False, True]
+   open/o dj 5639/47610 E|Z| 13265037899/137497680000 E[JZ] -59857801/7236720000 E[J_last Z] -59857801/7236720000 E[Z^2] 231801157892651/6546264544800000 max|Z| 40529/47610 M 23/2
+   zero_mass/o max|Z| 2/69 P/p 2/23 E|Z| 2/69
+CASE n1-p21-R4 p,R,n,j,i,b (21, 4, 1, 3, 4, 84) coarse_hyp True 2(i+1)<=b True leaves 342 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [False, True]
+   open/o dj 37/980 E|Z| 175543/2197692 E[JZ] -5317/5127948 E[J_last Z] -5317/5127948 E[Z^2] 416303717/15076167120 max|Z| 2521/2940 M 21/2
+   zero_mass/o max|Z| 1/42 P/p 2/21 E|Z| 1/42
+CASE n1-p25-R2 p,R,n,j,i,b (25, 2, 1, 3, 4, 50) coarse_hyp True 2(i+1)<=b True leaves 462 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [False, True]
+   open/o dj 157/1250 E|Z| 85551/673750 E[JZ] -80093/6063750 E[J_last Z] -80093/6063750 E[Z^2] 50644607/1082812500 max|Z| 1043/1250 M 25/2
+   zero_mass/o max|Z| 1/25 P/p 2/25 E|Z| 1/25
+CASE n1-p27-R2-fine p,R,n,j,i,b (27, 2, 1, 1, 2, 54) coarse_hyp True 2(i+1)<=b True leaves 600 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [False, True]
+   open/o dj -199/7290 E|Z| 323622667/2724637500 E[JZ] 1789273/2724637500 E[J_last Z] 1789273/2724637500 E[Z^2] 802406712847/19862607375000 max|Z| 6071/7290 M 27/2
+   zero_mass/o max|Z| 1/27 P/p 2/27 E|Z| 1/27
+CASE n1-p29-R2-fine p,R,n,j,i,b (29, 2, 1, 2, 3, 58) coarse_hyp True 2(i+1)<=b True leaves 702 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [False, True]
+   open/o dj 279/8410 E|Z| 8220721/73797750 E[JZ] -2864053/959370750 E[J_last Z] -2864053/959370750 E[Z^2] 24193143089/620639077500 max|Z| 7059/8410 M 29/2
+   zero_mass/o max|Z| 1/29 P/p 2/29 E|Z| 1/29
+   R=1 merged enumeration equals the letter-by-letter one: 22 test/centre pairs
+CASE n1-p29-R1-fine p,R,n,j,i,b (29, 1, 1, 1, 2, 29) coarse_hyp True 2(i+1)<=b True leaves 183 mass 1 lost 0 Pr(J=1) 1 survival_after_last 1 equal_last_offsets [True]
+   open/o dj 279/8410 E|Z| 104409/546650 E[JZ] -5721/546650 E[J_last Z] -5721/546650 E[Z^2] 12583193/183893060 max|Z| 6609/8410 M 29/2
+   zero_mass/o max|Z| 2/29 P/p 2/29 E|Z| 2/29
+
+CASES 14 CHECKS 4240 FAILURES 0 DIRECT Z RECOMPUTATIONS 532752
+MUTANTS (number of (case, test/centre) where the mutant bound fails):
+   P_no_plus1 28 [('n0-p9-cap', 'zero_mass/o'), ('n0-p9-cap', 'zero_w/o'), ('n0-p11-empty', 'zero_mass/o')]
+   C_one_slot 0 []
+   upper_a/b 348 [('n0-p9-cap', 'heavy/w'), ('n0-p9-cap', 'frozen_hit/w'), ('n0-p9-cap', 'zero_mass/o')]
+   lower_-aM/p 150 [('n0-p9-cap', 'heavy/w'), ('n0-p9-cap', 'heavy/o'), ('n0-p11-empty', 'heavy/w')]
+   per_atom 22 [('n1-p21-R1', 'fan/w'), ('n1-p21-R1', 'fan/o'), ('n1-p21-R2-nearcap', 'fan/w')]
+   mask_last_differs 46 [('n0-p9-cap', 'open/w'), ('n0-p9-cap', 'mixed/w'), ('n0-p9-cap', 'repeat/w')]
+   earlier_(n-1)P/p 326 [('n1-p21-R1', 'open/w'), ('n1-p21-R1', 'mixed/w'), ('n1-p21-R1', 'repeat/w')]
+ROOM (largest ratio of measured value to bound):
+   EabsZ*b/C 1/12 0.08333333333333333
+   maxabs*p/P 1 1.0
+   EZ2*pb/(PC) 1/19 0.05263157894736842
+   C1room 19/120 0.15833333333333333
+   block*p/(nP) 1 1.0
+SMALL-D BRANCH ROWS (hypotheses of uniform_drift checked exactly): 10
+   n1-p29-R1-fine empty/w D 1/29 0.034482758620689655 E[JZ] 0 |E[JZ]|*b/(D+1/p) 0.0 G 1.352e+03
+   n1-p29-R1-fine zero_mass/w D 1/29 0.034482758620689655 E[JZ] 0 |E[JZ]|*b/(D+1/p) 0.0 G 3.260e+03
+   n1-p29-R1-fine zero_w/w D 1/29 0.034482758620689655 E[JZ] 0 |E[JZ]|*b/(D+1/p) 0.0 G 3.260e+03
+   n1-p29-R1-fine heavy/w D 2/29 0.06896551724137931 E[JZ] -3/377 |E[JZ]|*b/(D+1/p) 2.230769230769231 G 3.260e+03
+   n1-p29-R1-fine empty/o D 1/29 0.034482758620689655 E[JZ] 0 |E[JZ]|*b/(D+1/p) 0.0 G 1.352e+03
+   n1-p29-R1-fine heavy/o D 2/29 0.06896551724137931 E[JZ] -3/377 |E[JZ]|*b/(D+1/p) 2.230769230769231 G 3.260e+03
+   n1-p29-R1-fine bin0/w D 1/29 0.034482758620689655 E[JZ] 0 |E[JZ]|*b/(D+1/p) 0.0 G 3.260e+03
+   n1-p29-R1-fine bin0/o D 1/29 0.034482758620689655 E[JZ] 0 |E[JZ]|*b/(D+1/p) 0.0 G 3.260e+03
+   n1-p29-R1-fine narrow0/w D 1/29 0.034482758620689655 E[JZ] 0 |E[JZ]|*b/(D+1/p) 0.0 G 3.260e+03
+   n1-p29-R1-fine narrow0/o D 1/29 0.034482758620689655 E[JZ] 0 |E[JZ]|*b/(D+1/p) 0.0 G 3.260e+03

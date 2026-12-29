@@ -1,0 +1,16 @@
+n = a = 800
+C = coarse: digits 768  10^767 <= C < 10^768
+K_800 = Avoid.constant 800: 10^486 <= K < 10^487
+F_800 = rateK 800: 10^770 <= F < 10^771
+10C < F_800: True   so G = F_800: True
+C/F_800 = 1.250000e-03  (third bound beats E|Z|<=C/b only if D+1/p < C/G)
+a/n^2 = 0.00125
+share of 3n(K+1) in F_800: 7.188e-282
+content thresholds: |Z|<=P/p needs p > 2a(M+1); E|Z| needs b > C (b > 10^767); E[JZ] small branch needs b > F*(D+1/p) and D+1/p < C/F to beat the mean bound
+smallest n with 10*coarse(n,a) <= rateK(n), a = n : 0
+smallest n with 10*coarse(n,a) <= rateK(n), a = 1 : 3
+n, 10C(n,n) > rateK(n)?: [(0, False), (1, True), (2, True), (3, True), (4, True), (5, True), (6, True), (7, True), (8, True), (9, True), (10, False), (11, False), (12, False)]
+p=53 weighted open start discrepancy: 1836/14045 True
+n=0: K=33.333333333333336 rateK~0 coarse(a=2)=76
+n=1: K=338.962962962963 rateK~1352 coarse(a=2)=652
+n=2: K=2240.7901234567903 rateK~2.516e+04 coarse(a=2)=5836

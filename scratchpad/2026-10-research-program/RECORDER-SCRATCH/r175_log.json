@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.62, C4.61 above C4.60",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 396,
+  "old": "                    \"contrib-checks/pr250/\",\n                    \"contrib-checks/pr256/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check (merged, not recorded): pull request 250 (`contrib/lumen/tuple-loss/`: the tuple loss of the last pair of C4.36 §5.2 in Lean with deadlines inside the block, and the small-discrepancy masked drift, for claim 249; assignments `contrib-checks/ASSIGNMENTS-2026-12-29h.md`) and pull request 256 (`contrib/lumen/absolute-drift/`: the two absolute bounds and both discrepancy regimes of (4) of C4.36 in Lean, the small-discrepancy regime resting on pull request 250, for claim 255; assignments `contrib-checks/ASSIGNMENTS-2026-12-29i.md`). ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 248, 252 and 254 are checked and recorded;",
+  "new": "Pull requests\n  46 to 256 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 399,
+  "old": "`EXPERIMENTS.md` C4.60).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.60).\n- **The tuple loss of the last pair of C4.36 §5.2 and the drift of one test for small discrepancy, in Lean, under\n  hypotheses** (contributed by Lumen, pull request 250, statements audited twice here and compiled:\n  `contrib-checks/pr250/`): under the continued draw from any legal history, the expected loss of a test at the last pair is\n  2A·H_j/(bu) up to 2A·K_n(D + 1/p)/(bu) + 4A²·9^(n+1)/b², with A the coordinates whose deadline lies beyond the step, and\n  the masked drift of one test is at most C_n(D + 1/p)/b, under `Balanced`, `WordTests` and `Windows` as hypotheses that\n  Lean does not derive, with C_800 about 10^771; proved in Lean, contributed, compiled here unmodified; conjecture 4 is\n  decided by nothing here (`contrib/lumen/tuple-loss/`; `EXPERIMENTS.md` C4.61).\n- **The three estimates of (4) of C4.36 for one test, in Lean** (contributed by Lumen, pull request 256, statements audited\n  twice here and compiled: `contrib-checks/pr256/`): along the continued draw, |Z| ≤ 2a(M + 1)/p on every path under a mass\n  bound per coordinate and letter, E|Z| ≤ (2 + 4·9^(n+1))a/b, and the masked drift at most G(D + 1/p)/b, for D ≥ 1/10 with\n  nothing more and for D < 1/10 under `Balanced`, `WordTests` and `Windows` as hypotheses (C4.61); with the earlier-block\n  bound and the second moment, the absolute inputs of the Taylor step; constants exp(O(n)); proved in Lean, contributed,\n  compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/absolute-drift/`; `EXPERIMENTS.md`\n  C4.62).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 439,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and twelve steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56 and\nC4.57), proved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text: (1) and\nits passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed\ndraws at adjacent depths with one mass step, E_j left open (C4.49), the reference-law inputs as finite counts (C4.50), the\ncontinued draw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed term T, which is not\nbounded (C4.52), and four parts of the bound on T listed in step (1), the twelfth (5) of §5.1 under `Balanced`, `WordTests`\nand `Windows` as hypotheses (C4.57). Left, in order: (1) the bound on T: in Lean the coarse hits (C4.53), the density\n(C4.54), the reference count (C4.56) and (5) for each slot with the identification (C4.57); under check §5.2, the tuple loss of\nthe last pair, with the small-discrepancy drift (pull request 250), and the two absolute bounds and both discrepancy\nregimes of (4) (pull request 256); claimed `Balanced` and the two word tests derived from an indexed test family (issue\n257); then: the Taylor step, the\nbound on T itself under λ_j ≥ 3/4 and with every ordinary-centred test's deadlines beyond the step; every constant so far is\nexp(O(n)) (about 10^486 at n = 800 for (5)); (2) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum\nof the depth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a\nreading by a person. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and fourteen steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56,\nC4.57, C4.61 and C4.62), proved in Lean, contributed, compiled here unmodified, statements audited twice against the\nrecorded text: (1) and its passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47,\nC4.48), the killed draws at adjacent depths with one mass step, E_j left open (C4.49), the reference-law inputs as finite\ncounts (C4.50), the continued draw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed\nterm T, which is not bounded (C4.52), and six parts of the bound on T listed in step (1), among them (5) of §5.1 and the\ntuple loss of §5.2 under `Balanced`, `WordTests` and `Windows` as hypotheses (C4.57, C4.61) and the three estimates of (4)\nfor one test, the small-discrepancy branch under the same hypotheses (C4.62). Left, in order: (1) the bound on T: in Lean\nthe coarse hits (C4.53), the density (C4.54), the reference count (C4.56), (5) for each slot with the identification\n(C4.57), the tuple loss of the last pair with the drift for small discrepancy (C4.61) and the three estimates of (4) for one\ntest in both regimes (C4.62); claimed `Balanced` and the two word tests derived from an indexed test family (issue 257);\nthen the Taylor step (its four absolute inputs are in Lean, C4.62) and the bound on T itself under λ_j ≥ 3/4 and with every\nordinary-centred test's deadlines beyond the step; every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5),\nabout 10^771 for the drift); (2) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum of the depth\nsteps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a reading by a\nperson. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "twelve steps ... (3 places)",
+  "new": "fourteen steps ... C4.61 and C4.62",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "twelve steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56 and C4.57, which decide nothing about conjecture 4;",
+  "new": "fourteen steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56, C4.57, C4.61 and C4.62, which decide nothing about conjecture 4;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "with parts of C4.36 in Lean (C4.45 to C4.54, C4.56 and C4.57)",
+  "new": "with parts of C4.36 in Lean (C4.45 to C4.54, C4.56, C4.57, C4.61 and C4.62)",
+  "times": 1
+ }
+]

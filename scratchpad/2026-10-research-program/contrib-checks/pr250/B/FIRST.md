@@ -1,79 +1,64 @@
-# FIRST.md — referee B, PR 250 (tuple-loss), written from the record only
+# FIRST (referee B, pull request 250), written from the record and the statement section only
 
-Written before reading the contributed Lean proofs or `check.py`. Based on: C4.36
-`offset-words/NOTES.md` §5, §5.1, §5.2 and display (4); C4.44 `low-sampler/NOTES.md`
-§3.2; C4.52 `moving-centres` (`alive`, `hit`, `lost`, `exact_loss`); C4.53 `final-hits`
-(coarse single/double hit); C4.57 `avoidance-law` (`estimate_five`, (5)); EXPERIMENTS.md
-C4.36/C4.44/C4.52/C4.53/C4.57.
+Sources read before this: C4.36 §4 to §6 (offset-words NOTES lines 290-520), C4.44 §2 notation and §3.2 (low-sampler
+NOTES lines 142-312), EXPERIMENTS C4.51, C4.52, C4.53, C4.57, and the statement part (lines 1-99) of the notes.
 
-## 1. What the loss of a test at the last pair is
+## The objects, as I take them from the record
 
-Index convention (notes/Lean): `i` = LONGER depth; step `i → i+1`; `j = r+k = i−n`;
-`n+1` new pairs drawn by C4.51's continued square-first draw from a frozen legal history
-of `r` lower pairs and `k` frozen pairs (`k+n+1 ≤ m`). The record (C4.36 §5, C4.44 §3.2)
-writes `i` for the step `i−1 → i`; same object, shifted name.
+- b = pR, p and R positive, coprime. Letters 0..b-1; the bin of a letter is its residue mod R (p letters each).
+  Zero is never available (S_0 omits zero).
+- Draw (C4.51, continued, square-first): from a frozen legal history (r lower pairs + k frozen pairs, depth
+  j = r + k, S = unused nonzero letters at j), n+1 new pairs; in each pair the square letter then the cube letter;
+  the offset (bin) of each letter is forced by the word's class modulo R^m and its lower digits; the letter is
+  uniform among the unused nonzero letters of that bin; no cap kill. J = survival of the cap rule through the first
+  n new pairs (depth i = j + n).
+- Test (C4.44 §2): finite atoms (ordered tuples of letters), nonnegative weights of sum <= 1, a deadline d_q per
+  coordinate. Present at depth l iff nonzero and absent from the first min(l, d_q) pairs. H_l = weight of atoms with
+  every coordinate present. Step i -> i+1 in the notes' index = step (i-1) -> i of the record.
+- Loss at the last pair = H_i - H_{i+1} (pathwise >= 0: a tuple lost cannot return).
+- Active coordinates: d_q > i (= ">= the longer depth" of C4.44 §3.2, consistent after the index shift).
+  A = number of active coordinates (a per-test count: deadlines are per coordinate, not per atom).
 
-- **Draw.** At pair step `l` two letters are drawn: the SQUARE at path index `2l` and the
-  CUBE at path index `2l+1` (C4.47 path order, units then square before cube). The "last
-  pair" is step `i → i+1`: the letters `d(2i)`, `d(2i+1)`.
-- **Which event / which coordinates count.** A test `H` is a mass on ordered distinct
-  tuples (atoms); each coordinate `q` carries a deadline `d_q`. Coordinate `q` is PRESENT
-  at depth `l` iff its (nonzero) letter is absent from the first `min(l,d_q)` pairs
-  (C4.52 `alive`: `∀q, digits∈history i d (due q)`). `H_l` = total weight of atoms with
-  all coordinates present. The LOSS at step `i` is `H_i − H_{i+1} = L_i` (C4.52
-  `exact_loss`): the weight of atoms that are alive at `i` and HIT — some coordinate `q`
-  with `d_q > i` has `digits = d(2i)` or `d(2i+1)` (C4.52 `hit`). A double hit (two
-  coordinates of one atom hit) removes the atom's weight once.
-- **What a deadline does.** Once `l ≥ d_q`, membership of `q` is frozen (tested only
-  through `min(l,d_q) = d_q`). So a coordinate with `d_q ≤ i` CANNOT be lost at the last
-  pair: only coordinates with `d_q > i` are losable. `A := #{q : d_q > i}`. A deadline
-  strictly inside the block is allowed; a tuple already lost at `j` stays lost; `A = 0` ⇒
-  loss identically 0.
+## What I expect, before reading the proof
 
-## 2. Leading term and explicit error I expect
+Per atom alive at j, per active coordinate x_q, per slot s in {square, cube} of the last pair:
+- lower event: the 2n letters of the first n new pairs avoid the WHOLE tuple and slot s is x_q. It implies alive at
+  i (also for coordinates with deadline inside the block) and lost at i+1.
+- upper event: the first n pairs avoid x_q and slot s is x_q. Lost at i+1 implies alive at i and some active letter
+  hit at the last pair, and an active letter must have been absent until i.
+- C4.57 (`estimate_five`, |F| <= n, z in S cap F) gives both events probability (bu)^(-1)(1 +- K_n(D+1/p)). Arity
+  <= n is what lets F = whole tuple. Distinct letters inside an atom make the 2A events distinct and the square and
+  cube cannot both be one letter, so only pairs (slot 1, q), (slot 2, q') with q != q' intersect: A(A-1) pairs,
+  each <= 4*9^(n+1)/b^2 by C4.53. Bonferroni on the lower side, union bound on the upper side.
+- Hence |E[H_i - H_{i+1}] - (2A/(bu)) H_j| <= 2A K_n (D+1/p) H_j/(bu) + 4 A(A-1) 9^(n+1) H_j / b^2, and with
+  H_j <= 1 the claimed E (4A^2 in place of 4A(A-1): room). Leading term 2A H_j/(b u) = record's 2k' H_j/(b lambda_j)
+  when u = lambda_j. Coordinates with deadline <= i are frozen across the step, so they need no freshness: an expired
+  letter already used later in the history is simply not available, which only helps avoidance.
+- Centred: Z = delta_{i+1} - delta_i, E[Z] = -E[loss] + (c_i - c_{i+1}); by C4.52 (`correction`) with a = A moving
+  factors (weighted centre), c_i - c_{i+1} in [M c_j - B_0, M c_j], B_0 = 4wA(a-1)(n+1)/b^2. So
+  E Z + M delta_j in [-E - B_0, E]. For the ordinary centre lambda_l^a all a factors move, so the identity needs
+  A = a: every deadline > i (the C4.52 caveat). J: under Balanced no cap can intervene, so J = 1 a.s. and
+  |E[JZ]| <= E + B_0 + M D. Uniform form: 2A/u <= 8n/3 <= 3n, 1/b <= D + 1/p, w <= 1, a <= n give
+  C_n = 3n(K_n+1) + 4n^2(9^(n+1) + n + 1). At n = 800 I expect C_800 dominated by 4*800^2*9^801, about 10^770.7.
 
-- **Single hit (5), C4.36 §5.1 / C4.44 §3.2 / C4.57.** Either specified slot hits a fixed
-  value `z ∈ S` while the first `n` pairs avoid the tuple containing `z`, with probability
-  `(bλ_j)^{−1}(1+O(D+1/p))`. C4.57 `estimate_five`: `|b·u·P − 1| ≤ K_n(D+1/p)`,
-  `u = λ_j`, `K_n = [8((3/2)^T−1)T + 4 + 6n² + 2n + 1]·(4/3)^{2n+1}`, `T = 2(n+1)`.
-- **Leading term of the loss.** Sum (5) over the `A` active coordinates and the 2 slots:
-  `E[H_i − H_{i+1}] ≈ 2A·H_j/(b·λ_j) = M·H_j`, `M = 2A/(bu)`. (Record §5.2: `2a H(S)/(bλ_j)`.)
-- **Explicit error I expect.**
-  - single-hit part: `A` coordinates × 2 slots × per-slot error `K_n(D+1/p)/(bu)` ⇒
-    `2A·K_n(D+1/p)/(bu)`.
-  - double-hit part (overlap, C4.53 coarse): both slots hit ⇒ an ordered pair `(q,q')` of
-    active coordinates is witnessed; coarse double hit `≤ 4·9^{n+1}/b²` per ordered pair
-    (C4.53 `final_hits`); the number of ordered pairs of active coordinates is at most
-    `A²` (true count of distinct ordered pairs is `A(A−1)`; `A²` is the loose upper bound
-    the contributor uses). ⇒ `4A²·9^{n+1}/b²`.
-  - Total `E = 2A·K_n(D+1/p)/(bu) + 4A²·9^{n+1}/b²`. This is exactly the claim's `E`.
+## What would refute it / where I expect weakness
 
-## 3. The third inequality of (4) and its hypotheses
+- A counting deadlines >= i (not > i): a coordinate with d_q = i is frozen across the step; counting it overstates
+  the loss by 2/(bu) per such coordinate. A case with such a coordinate and small D refutes the mutant.
+- A repeated letter inside an atom (excluded by hypothesis), arity > n (F too big for C4.57).
+- Ordinary centre with a deadline <= i: drift of order (a-A)/b with no compensating loss (refutes without the
+  hypothesis, if a size can be reached where the bound has less than order-1/b room).
+- Whether "J" in `uniform_drift` is the record's J (survival through n pairs) and whether `unmask` really removes it.
+- Whether u, D in Balanced, WordTests and |delta_j| <= D are one and the same D (the record's D = max over all tests).
+- Sizes: content only when K_n(D+1/p) < 1 and b > 9^(n+1): D + 1/p below about 10^(-486) at n = 800; the uniform
+  coefficient about 10^770.7 is dominated by the double-hit term, which wastes a factor b.
 
-Display (4), C4.36 §5 (= C4.44 §3.2 (4)): three bounds on `Z = δ_{H,i}(S_+) − δ_{H,i−1}(S_−)`
-(record index), where `δ = H − λ^a` (centred test):
-1. `|Z| ≤ C/p`;  2. `E|Z| ≤ C/b`;  3. `|E[JZ]| ≤ C(D+1/p)/b`.
-The **third** is `|E[JZ]| ≤ C(D+1/p)/b` (C4.44 §3.2: `|E[JZ']| ≤ C_n(D_j+1/p)/b`).
-Hypotheses it needs (record): `J` = survival through the first `n` pairs (through depth
-`i`); `u = λ_j`; `2(i+1) ≤ b` (no cap intervenes; record also `λ_j ≥ 3/4`, i.e.
-depth condition); initial test discrepancy `|δ_j| ≤ D`; and for an ORDINARY-centred test,
-every deadline beyond the step (C4.52 (iii): otherwise the centre moves with no loss). The
-centred move `E[Z] + Mδ_j` must retain the sign of the deterministic correction (one-sided
-`restore`/`drift`), then mask by `J` and bound absolutely.
+## Exact cases I can reach
 
-## 4. Where I expect a formal statement of this to be weakest
-
-- **`A²` vs `A(A−1)`**: fine as an upper bound, but check the overlap counts every ordered
-  pair including possibly `q=q'` (same coordinate hit by both slots) — within a
-  distinct-letter atom the two drawn letters differ, so `q≠q'`; the loose `A²` must still
-  dominate.
-- **Expired coordinates**: the claim says a coordinate past its deadline "need not be
-  fresh"; the lower avoidance event must still be enough for `estimate_five` (which needs
-  only the specified letter fresh). Check the event definitions `slot`,`pair`,`firstLoss`.
-- **Sign / masking**: `restore` must keep the deterministic sign; `uniform_drift` must be
-  the THIRD inequality, not a two-sided (1)-style bound. Check that `aligned` really
-  forbids ordinary-centre deadlines ≤ i.
-- **Content at size**: `K_800 ≈ 10^486`, `9^801 ≈ 10^764`; so the `A²·9^{n+1}/b²` term
-  dominates `C_n`; `C_n = 3n(K_n+1)+4n²(9^{n+1}+n+1)` should be ≈ `10^770`–`10^771` at
-  n=800. Content only for astronomically small `D+1/p`; confirm.
-- **`u` in the leading term**: `M = 2A/(bu)` — dropping `u` would be a leading-order error.
+- R = 1 (one bin, spare count after t draws = |S| - t, path weight depends only on the tracked letters): exact DP
+  for any p, so all hypotheses (Balanced, WordTests, Windows) can hold, n = 1, 2, 3, p up to 10^5 and beyond.
+- R > 1: full enumeration of all paths for small p (outside 20T <= 3p, so the theorem claims nothing there; the
+  sandwich and the exact loss identity are tested there). Windows with R > 1 first possible at n = 3 (l = 1, t = 2,
+  R^3 <= p) with p >= 54 from Balanced: 8 letters of about 50 choices each, out of reach by full enumeration.
+- Composite R (4, 6), equal final offsets, A = 0, already lost tuples, deadline strictly inside the block, both
+  slots on different active letters: in the small full enumerations.

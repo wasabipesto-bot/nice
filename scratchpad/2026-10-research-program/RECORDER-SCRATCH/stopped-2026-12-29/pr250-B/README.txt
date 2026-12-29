@@ -1,0 +1,1 @@
+Files of referee B of pull request 250 as stopped by the director at 17:54 UTC on 2026-12-29 (one response stopped by the safety classifier at 17:49:50 UTC; served afterwards by a fallback model). Not used, not published. Moved here at 18:53 UTC so that a fresh referee B starts from an empty folder.

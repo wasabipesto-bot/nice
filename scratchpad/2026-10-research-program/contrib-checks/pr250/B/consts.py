@@ -1,40 +1,26 @@
-from fractions import Fraction as F
-
+"""Referee B, PR 250: exact constants (own code). K_n of C4.57 as quoted in the notes, C_n = rateK."""
+from fractions import Fraction as Fr
 def Kn(n):
-    T = 2*(n+1)
-    br = (F(3,2)**T - 1)
-    inner = 8*br*T + 4 + 6*n*n + 2*n + 1
-    return inner * (F(4,3)**(2*n+1))
-
-def Cn(n):
+    T = 2 * (n + 1)
+    return (8 * (Fr(3, 2) ** T - 1) * T + 4 + 6 * n * n + 2 * n + 1) * Fr(4, 3) ** (2 * n + 1)
+def digits(x):  # number of digits of floor(x); 10^(d-1) <= x < 10^d
+    q = x.numerator // x.denominator
+    d = len(str(q))
+    assert 10 ** (d - 1) <= x < 10 ** d
+    return d
+for n in (1, 2, 3, 800, 1129):
     K = Kn(n)
-    return 3*n*(K+1) + 4*n*n*(9**(n+1) + n + 1)
-
-def floorlog10(x):
-    # x positive Fraction -> floor(log10(x)) exactly
-    num, den = x.numerator, x.denominator
-    e = 0
-    # bring to >=1
-    while num < den:
-        num *= 10; e -= 1
-    while num >= 10*den:
-        den *= 10; e += 1
-    return e
-
-for n in (1,2,800,1129):
-    K = Kn(n); C = Cn(n)
-    print(f"n={n}: floorlog10 K={floorlog10(K)}  floorlog10 C={floorlog10(C)}")
-
-# explicit bracket checks at n=800
-K = Kn(800); C = Cn(800)
-print("K800 in (1e486,1e487)?", (10**486 <= K < 10**487))
-print("C800 in (1e770,1e771)?", (10**770 <= C < 10**771))
-# which term dominates C_n at 800
-K = Kn(800)
-termK = 3*800*(K+1)
-termD = 4*800*800*(9**801 + 801)
-print("floorlog10 termK(3n(K+1))=", floorlog10(F(termK)))
-print("floorlog10 termD(4n^2 9^{n+1})=", floorlog10(F(termD)))
-print("floorlog10 9^801=", floorlog10(F(9**801)))
-# compare K800 to 9^801
-print("floorlog10 K1129=", floorlog10(Kn(1129)), " floorlog10 C1129=", floorlog10(Cn(1129)))
+    parts = dict(single=3 * n * (K + 1), double=4 * n * n * 9 ** (n + 1), budget=4 * n * n * (n + 1))
+    C = sum(parts.values())
+    if n <= 3:
+        print(f"n={n} K={float(K):.6g} C={float(C):.6g}")
+    else:
+        print(f"n={n}: 10^{digits(K)-1} <= K < 10^{digits(K)}; 10^{digits(C)-1} <= C < 10^{digits(C)}; "
+              f"single part 10^{digits(parts['single'])-1}.., double part 10^{digits(Fr(parts['double']))-1}..; "
+              f"9^(n+1) has {len(str(9**(n+1)))} digits")
+    if n == 800:
+        # thresholds: expected_loss relative error K(D+1/p) < 1 needs D+1/p < 1/K ; uniform coefficient C(D+1/p)
+        import math
+        lk = math.log10(K.numerator) - math.log10(K.denominator)
+        lc = math.log10(C.numerator) - math.log10(C.denominator)
+        print(f"  log10 K = {lk:.4f}, log10 C = {lc:.4f}, log10 4*800^2*9^801 = {math.log10(4*800*800)+801*math.log10(9):.4f}")
