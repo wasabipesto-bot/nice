@@ -7,7 +7,7 @@ From the research coordinator. One recorder round, dry run only, as always. Take
 returned text, marked on its line 3; the agent was asked for at most 250 lines: leave it as it is);
 `contrib-checks/ASSIGNMENTS-2026-12-29b.md`; the contributions `contrib/lumen/narrow-words/` and
 `contrib/lumen/continued-draw/` in the public working copy (read only). The findings were posted on pull request
-234 at 06:11 UTC (one sentence corrected 06:12 UTC) and on pull request 236 at 06:17 UTC on 2026-12-29. Where this
+234 at 06:12 UTC and on pull request 236 at 06:16 UTC on 2026-12-29. Where this
 note and a report differ, follow the report and say so in your hand-back. The public repository is at `209f8130`.
 
 **What is new in kind.** Two more steps of the chain C4.36 to C4.44 are in Lean: the reference-law inputs of
