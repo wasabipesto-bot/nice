@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entry C4.56 above C4.55",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 396,
+  "old": "                    \"contrib-checks/pr244/\", \"contrib-checks/compile-2026-12-29f/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check: pull request 244 (`contrib/lumen/legal-completions/`: a two-sided count of the pairs of full reference words with one prescribed final letter and earlier avoidance), assignments in `contrib-checks/ASSIGNMENTS-2026-12-29f.md`; nothing about it is recorded before both reports on it are in. ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 242 are checked and recorded;",
+  "new": "Pull requests\n  46 to 244 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 364,
+  "old": "`EXPERIMENTS.md` C4.54).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.54).\n- **A reference count on full words with one prescribed final letter, in Lean** (contributed by Lumen, pull request 244,\n  statements audited twice here and compiled: `contrib-checks/pr244/`): the pairs of full reference words with one\n  prescribed final letter and earlier avoidance counted exactly through the clean prefix pairs and their admissible\n  completions, with two-sided bounds from a bin interval and C4.50's product loss; a reference count, not (5) and not the\n  path event of the draw; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here\n  (`contrib/lumen/legal-completions/`; `EXPERIMENTS.md` C4.56).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 394,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and ten steps of C4.36's sections 3 to 7, proved in Lean, contributed,\ncompiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the weights\n(C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths with one\nmass step, E_j left open (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison\nper lower root (C4.51), the centre move with (6) reduced to a signed term T, which is not bounded (C4.52), the coarse bounds\non the hits of the last pair (C4.53) and the density with both bounds under a bin hypothesis (C4.54). Left, in order: (1)\nthe bound on T: in Lean the coarse hits (C4.53) and the two-sided density relative to the proposal on legal endpoints under\n`Balanced` (C4.54); under check the reference count with a final hit (pull request 244); claimed the assembly of (5) (issue\n245); then: the proposal on legal endpoints identified with the two reference words, `Balanced` derived from an indexed test\nfamily, §5.2, the Taylor step, the bound on T itself under λ_j ≥ 3/4 and with every ordinary-centred test's deadlines beyond\nthe step; every constant so far is exp(O(n)) (about 10^282 at n = 800); (2) (6) to (8) and §6.2 with explicit constants,\nwhich bound E_j, then the sum of the depth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37;\nthen effective thresholds and a reading by a person. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and eleven steps of C4.36's sections 3 to 7 (C4.45 to C4.54 and C4.56),\nproved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its\npassage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at\nadjacent depths with one mass step, E_j left open (C4.49), the reference-law inputs as finite counts (C4.50), the continued\ndraw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed term T, which is not bounded\n(C4.52), and three parts of the bound on T listed in step (1) (C4.53, C4.54, C4.56). Left, in order: (1) the bound on T: in\nLean the coarse hits (C4.53), the two-sided density relative to the proposal on legal endpoints under `Balanced` (C4.54) and\nthe reference count on full words (C4.56); claimed the assembly of (5) (issue 245); then: the proposal on legal endpoints\nidentified with the two reference words, `Balanced` derived from an indexed test family, §5.2, the Taylor step, the bound on\nT itself under λ_j ≥ 3/4 and with every ordinary-centred test's deadlines beyond the step; every constant so far is\nexp(O(n)) (about 10^282 at n = 800); (2) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum of the\ndepth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a reading\nby a person. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "ten steps ... C4.45 to C4.54 (3 places)",
+  "new": "eleven steps ... C4.45 to C4.54 and C4.56",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "ten steps of C4.36's sections 3 to 7, C4.45 to C4.54, which decide nothing about conjecture 4;",
+  "new": "eleven steps of C4.36's sections 3 to 7, C4.45 to C4.54 and C4.56, which decide nothing about conjecture 4;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "with parts of C4.36 in Lean (C4.45 to C4.54)",
+  "new": "with parts of C4.36 in Lean (C4.45 to C4.54 and C4.56)",
+  "times": 1
+ }
+]
