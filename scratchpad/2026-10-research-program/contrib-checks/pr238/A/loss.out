@@ -1,0 +1,4 @@
+same-set {'signed_cases': 13392, 'positive_loss_paths': 430, 'double_hit_atoms': 16}
+loss {'paths': 531828, 'loss_checks': 531828, 'double_hit_atoms': 54216, 'positive_loss': 133182, 'illegal_paths': 511408, 'mut_twice_fail': 49194, 'mut_newcentre_fail': 809460, 'mut_newcentre_cannot': 254196, 'sandwich': 2774376}
+dev_eq cases 20736
+evaluations 555912

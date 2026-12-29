@@ -1,0 +1,23 @@
+centre cases 1262745
+centre inactive 171904
+centre lam0 102420
+centre maxratio 0.95
+centre maxratio_at (20, 9, 0, (0, 0), False, '1/3')
+centre mut_a_eq_k 107937
+centre mut_a_eq_k_cannot 101227
+centre mut_eq_i 52062
+centre mut_half 66403
+centre mut_lower 773027
+centre mut_ord_dead_cannot 0
+centre mut_ord_dead_vs_record 42369
+centre posErr 773027
+centre rec_active_mismatch 0
+centre rec_mismatch 0
+centre w0 60640
+same-set {'checked': 46464, 'inactive': 12810, 'posErr': 21222, 'wrong_rows': 1960, 'wrong_per_j': 7680}
+sharp b,i,j,k,err/budget (1000000, 1000, 0, 2, 0.9995004995004995)
+sharp b,i,j,k,err/budget (1000000, 1000, 999, 2, 0.75)
+sharp b,i,j,k,err/budget (1000000, 1000, 1000, 2, 0.5)
+sharp b,i,j,k,err/budget (100000000, 10000, 0, 3, 0.9998500049991668)
+sharp b,i,j,k,err/budget (1000000, 1000, 0, 10, 0.9915377369670796)
+evaluations 1576929
