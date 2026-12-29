@@ -1,0 +1,9 @@
+U (5,2097152,7,2) m=1 alphabet=('first', 2) L=2: pairs 78125, extensions passing zone L 2 (L^m=2), passing shifts per successful e [64, 64] (L^(3d)=64; L^(3d+1)=128), direct-cubing spot checks 80
+U (5,2097152,7,2) m=1 alphabet=('first', 1) L=1: pairs 78125, extensions passing zone L 1 (L^m=1), passing shifts per successful e [1] (L^(3d)=1; L^(3d+1)=1), direct-cubing spot checks 80
+U (5,2097152,7,2) m=1 alphabet=('first', 3) L=3: pairs 78125, extensions passing zone L 3 (L^m=3), passing shifts per successful e [729, 729, 729] (L^(3d)=729; L^(3d+1)=2187), direct-cubing spot checks 80
+U (5,2097152,7,2) m=1 alphabet=('rand', 2) L=2: pairs 78125, extensions passing zone L 2 (L^m=2), passing shifts per successful e [64, 64] (L^(3d)=64; L^(3d+1)=128), direct-cubing spot checks 80
+U (5,2097152,7,2) m=1 alphabet=('uneq', 2) L=2: pairs 78125, extensions passing zone L 2 (L^m=2), passing shifts per successful e [308, 190] (L^(3d)=64; L^(3d+1)=128), direct-cubing spot checks 80
+U (7,40353610,7,2) m=1 alphabet=('rand', 2) L=2: pairs 823543, extensions passing zone L 2 (L^m=2), passing shifts per successful e [64, 64] (L^(3d)=64; L^(3d+1)=128), direct-cubing spot checks 833
+U (7,40353610,7,2) m=1 alphabet=('rand', 3) L=3: pairs 823543, extensions passing zone L 3 (L^m=3), passing shifts per successful e [729, 729, 729] (L^(3d)=729; L^(3d+1)=2187), direct-cubing spot checks 833
+U (7,40353610,7,2) m=1 alphabet=('uneq', 1) L=1: pairs 823543, extensions passing zone L 2 (L^m=1), passing shifts per successful e [7, 7] (L^(3d)=1; L^(3d+1)=1), direct-cubing spot checks 833
+FAILURES: none

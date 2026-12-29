@@ -1,0 +1,61 @@
+p=101 R=2 n=1 j0=0 F=n win=None slot=0 u=lam:1.00000 D=1.961e-02 hyp=False hypAnyF=False |F|=1 |buP-1|=2.0000e-02 precise=1.2913e+00 rounding=2.0921e+00 uniform=1.0002e+01
+p=101 R=2 n=1 j0=0 F=n win=None slot=0 u=opt:0.99005 D=9.950e-03 hyp=False hypAnyF=False |F|=1 |buP-1|=9.8505e-03 precise=1.0634e+00 rounding=1.8026e+00 uniform=6.7289e+00
+p=101 R=2 n=1 j0=0 F=n win=None slot=1 u=lam:1.00000 D=1.961e-02 hyp=False hypAnyF=False |F|=1 |buP-1|=0.0000e+00 precise=1.2913e+00 rounding=2.0921e+00 uniform=1.0002e+01
+p=101 R=2 n=1 j0=0 F=n win=None slot=1 u=opt:0.99005 D=9.950e-03 hyp=False hypAnyF=False |F|=1 |buP-1|=9.9505e-03 precise=1.0634e+00 rounding=1.8026e+00 uniform=6.7289e+00
+OUT z=notinF p=101 R=2 n=1 j0=0 win=None slot=0 u=lam:1.00000 D=1.961e-02 |buP-1|=0.0000e+00 precise=1.2913e+00 uniform=1.0002e+01
+OUT z=notinF p=101 R=2 n=1 j0=0 win=None slot=0 u=opt:0.99005 D=9.950e-03 |buP-1|=9.9505e-03 precise=1.0634e+00 uniform=6.7289e+00
+OUT z=notinF p=101 R=2 n=1 j0=0 win=None slot=1 u=lam:1.00000 D=1.961e-02 |buP-1|=1.0101e-02 precise=1.2913e+00 uniform=1.0002e+01
+OUT z=notinF p=101 R=2 n=1 j0=0 win=None slot=1 u=opt:0.99005 D=9.950e-03 |buP-1|=1.9951e-02 precise=1.0634e+00 uniform=6.7289e+00
+OUT z=frozen p=101 R=2 n=1 j0=0 win=None slot=0 u=lam:1.00000 D=1.961e-02 |buP-1|=2.0000e-02 precise=1.2913e+00 uniform=1.0002e+01
+OUT z=frozen p=101 R=2 n=1 j0=0 win=None slot=0 u=opt:0.99005 D=9.950e-03 |buP-1|=9.8505e-03 precise=1.0634e+00 uniform=6.7289e+00
+OUT z=frozen p=101 R=2 n=1 j0=0 win=None slot=1 u=lam:1.00000 D=1.961e-02 |buP-1|=0.0000e+00 precise=1.2913e+00 uniform=1.0002e+01
+OUT z=frozen p=101 R=2 n=1 j0=0 win=None slot=1 u=opt:0.99005 D=9.950e-03 |buP-1|=9.9505e-03 precise=1.0634e+00 uniform=6.7289e+00
+p=1001 R=2 n=1 j0=0 F=n win=None slot=0 u=lam:1.00000 D=1.996e-03 hyp=False hypAnyF=False |F|=1 |buP-1|=0.0000e+00 precise=1.1600e-01 rounding=2.1172e-01 uniform=1.0152e+00
+p=1001 R=2 n=1 j0=0 F=n win=None slot=0 u=opt:0.99950 D=1.497e-03 hyp=False hypAnyF=False |F|=1 |buP-1|=4.9950e-04 precise=1.0614e-01 rounding=1.9428e-01 uniform=8.4588e-01
+p=1001 R=2 n=1 j0=0 F=n win=None slot=1 u=lam:1.00000 D=1.996e-03 hyp=False hypAnyF=False |F|=1 |buP-1|=2.0000e-03 precise=1.1600e-01 rounding=2.1172e-01 uniform=1.0152e+00
+p=1001 R=2 n=1 j0=0 F=n win=None slot=1 u=opt:0.99950 D=1.497e-03 hyp=False hypAnyF=False |F|=1 |buP-1|=1.4995e-03 precise=1.0614e-01 rounding=1.9428e-01 uniform=8.4588e-01
+OUT z=notinF p=1001 R=2 n=1 j0=0 win=None slot=0 u=lam:1.00000 D=1.996e-03 |buP-1|=0.0000e+00 precise=1.1600e-01 uniform=1.0152e+00
+OUT z=notinF p=1001 R=2 n=1 j0=0 win=None slot=0 u=opt:0.99950 D=1.497e-03 |buP-1|=4.9950e-04 precise=1.0614e-01 uniform=8.4588e-01
+OUT z=notinF p=1001 R=2 n=1 j0=0 win=None slot=1 u=lam:1.00000 D=1.996e-03 |buP-1|=0.0000e+00 precise=1.1600e-01 uniform=1.0152e+00
+OUT z=notinF p=1001 R=2 n=1 j0=0 win=None slot=1 u=opt:0.99950 D=1.497e-03 |buP-1|=4.9950e-04 precise=1.0614e-01 uniform=8.4588e-01
+OUT z=frozen p=1001 R=2 n=1 j0=0 win=None slot=0 u=lam:1.00000 D=1.996e-03 |buP-1|=0.0000e+00 precise=1.1600e-01 uniform=1.0152e+00
+OUT z=frozen p=1001 R=2 n=1 j0=0 win=None slot=0 u=opt:0.99950 D=1.497e-03 |buP-1|=4.9950e-04 precise=1.0614e-01 uniform=8.4588e-01
+OUT z=frozen p=1001 R=2 n=1 j0=0 win=None slot=1 u=lam:1.00000 D=1.996e-03 |buP-1|=0.0000e+00 precise=1.1600e-01 uniform=1.0152e+00
+OUT z=frozen p=1001 R=2 n=1 j0=0 win=None slot=1 u=opt:0.99950 D=1.497e-03 |buP-1|=4.9950e-04 precise=1.0614e-01 uniform=8.4588e-01
+p=29 R=1 n=1 j0=5 F=n win=(0, 0) slot=0 u=lam:0.65517 D=3.448e-02 hyp=False hypAnyF=False |F|=1 |buP-1|=5.5556e-02 precise=8.8615e+00 rounding=2.1519e+01 uniform=2.3377e+01
+p=29 R=1 n=1 j0=5 F=n win=(0, 0) slot=0 u=opt:0.62069 D=0.000e+00 hyp=False hypAnyF=False |F|=1 |buP-1|=0.0000e+00 precise=6.9156e+00 rounding=2.0189e+01 uniform=1.1688e+01
+p=29 R=1 n=1 j0=5 F=n win=(0, 0) slot=1 u=lam:0.65517 D=3.448e-02 hyp=False hypAnyF=False |F|=1 |buP-1|=5.5556e-02 precise=8.8615e+00 rounding=2.1519e+01 uniform=2.3377e+01
+p=29 R=1 n=1 j0=5 F=n win=(0, 0) slot=1 u=opt:0.62069 D=0.000e+00 hyp=False hypAnyF=False |F|=1 |buP-1|=0.0000e+00 precise=6.9156e+00 rounding=2.0189e+01 uniform=1.1688e+01
+OUT z=notinF p=29 R=1 n=1 j0=5 win=(0, 0) slot=0 u=lam:0.65517 D=3.448e-02 |buP-1|=6.8627e-02 precise=8.8615e+00 uniform=2.3377e+01
+OUT z=notinF p=29 R=1 n=1 j0=5 win=(0, 0) slot=0 u=opt:0.62069 D=0.000e+00 |buP-1|=1.1765e-01 precise=6.9156e+00 uniform=1.1688e+01
+OUT z=notinF p=29 R=1 n=1 j0=5 win=(0, 0) slot=1 u=lam:0.65517 D=3.448e-02 |buP-1|=6.8627e-02 precise=8.8615e+00 uniform=2.3377e+01
+OUT z=notinF p=29 R=1 n=1 j0=5 win=(0, 0) slot=1 u=opt:0.62069 D=0.000e+00 |buP-1|=1.1765e-01 precise=6.9156e+00 uniform=1.1688e+01
+OUT z=frozen p=29 R=1 n=1 j0=5 win=(0, 0) slot=0 u=lam:0.65517 D=3.448e-02 |buP-1|=1.0000e+00 precise=8.8615e+00 uniform=2.3377e+01
+OUT z=frozen p=29 R=1 n=1 j0=5 win=(0, 0) slot=0 u=opt:0.62069 D=0.000e+00 |buP-1|=1.0000e+00 precise=6.9156e+00 uniform=1.1688e+01
+OUT z=frozen p=29 R=1 n=1 j0=5 win=(0, 0) slot=1 u=lam:0.65517 D=3.448e-02 |buP-1|=1.0000e+00 precise=8.8615e+00 uniform=2.3377e+01
+OUT z=frozen p=29 R=1 n=1 j0=5 win=(0, 0) slot=1 u=opt:0.62069 D=0.000e+00 |buP-1|=1.0000e+00 precise=6.9156e+00 uniform=1.1688e+01
+p=101 R=1 n=1 j0=15 F=n win=(0, 0) slot=0 u=lam:0.70297 D=9.901e-03 hyp=False hypAnyF=False |F|=1 |buP-1|=1.4286e-02 precise=1.4730e+00 rounding=5.0020e+00 uniform=6.7121e+00
+p=101 R=1 n=1 j0=15 F=n win=(0, 0) slot=0 u=opt:0.69307 D=0.000e+00 hyp=False hypAnyF=False |F|=1 |buP-1|=0.0000e+00 precise=1.1324e+00 rounding=4.1637e+00 uniform=3.3561e+00
+p=101 R=1 n=1 j0=15 F=n win=(0, 0) slot=1 u=lam:0.70297 D=9.901e-03 hyp=False hypAnyF=False |F|=1 |buP-1|=1.4286e-02 precise=1.4730e+00 rounding=5.0020e+00 uniform=6.7121e+00
+p=101 R=1 n=1 j0=15 F=n win=(0, 0) slot=1 u=opt:0.69307 D=0.000e+00 hyp=False hypAnyF=False |F|=1 |buP-1|=0.0000e+00 precise=1.1324e+00 rounding=4.1637e+00 uniform=3.3561e+00
+OUT z=notinF p=101 R=1 n=1 j0=15 win=(0, 0) slot=0 u=lam:0.70297 D=9.901e-03 |buP-1|=1.5114e-02 precise=1.4730e+00 uniform=6.7121e+00
+OUT z=notinF p=101 R=1 n=1 j0=15 win=(0, 0) slot=0 u=opt:0.69307 D=0.000e+00 |buP-1|=2.8986e-02 precise=1.1324e+00 uniform=3.3561e+00
+OUT z=notinF p=101 R=1 n=1 j0=15 win=(0, 0) slot=1 u=lam:0.70297 D=9.901e-03 |buP-1|=1.5114e-02 precise=1.4730e+00 uniform=6.7121e+00
+OUT z=notinF p=101 R=1 n=1 j0=15 win=(0, 0) slot=1 u=opt:0.69307 D=0.000e+00 |buP-1|=2.8986e-02 precise=1.1324e+00 uniform=3.3561e+00
+OUT z=frozen p=101 R=1 n=1 j0=15 win=(0, 0) slot=0 u=lam:0.70297 D=9.901e-03 |buP-1|=1.0000e+00 precise=1.4730e+00 uniform=6.7121e+00
+OUT z=frozen p=101 R=1 n=1 j0=15 win=(0, 0) slot=0 u=opt:0.69307 D=0.000e+00 |buP-1|=1.0000e+00 precise=1.1324e+00 uniform=3.3561e+00
+OUT z=frozen p=101 R=1 n=1 j0=15 win=(0, 0) slot=1 u=lam:0.70297 D=9.901e-03 |buP-1|=1.0000e+00 precise=1.4730e+00 uniform=6.7121e+00
+OUT z=frozen p=101 R=1 n=1 j0=15 win=(0, 0) slot=1 u=opt:0.69307 D=0.000e+00 |buP-1|=1.0000e+00 precise=1.1324e+00 uniform=3.3561e+00
+p=21 R=1 n=1 j0=0 F=n win=(0, 0) slot=0 u=lam:1.00000 D=4.762e-02 hyp=False hypAnyF=False |F|=1 |buP-1|=5.0000e-02 precise=6.8832e+00 rounding=8.3571e+00 uniform=3.2282e+01
+p=21 R=1 n=1 j0=0 F=n win=(0, 0) slot=0 u=opt:0.95238 D=0.000e+00 hyp=False hypAnyF=False |F|=1 |buP-1|=0.0000e+00 precise=5.3527e+00 rounding=7.7175e+00 uniform=1.6141e+01
+p=21 R=1 n=1 j0=0 F=n win=(0, 0) slot=1 u=lam:1.00000 D=4.762e-02 hyp=False hypAnyF=False |F|=1 |buP-1|=5.0000e-02 precise=6.8832e+00 rounding=8.3571e+00 uniform=3.2282e+01
+p=21 R=1 n=1 j0=0 F=n win=(0, 0) slot=1 u=opt:0.95238 D=0.000e+00 hyp=False hypAnyF=False |F|=1 |buP-1|=0.0000e+00 precise=5.3527e+00 rounding=7.7175e+00 uniform=1.6141e+01
+OUT z=notinF p=21 R=1 n=1 j0=0 win=(0, 0) slot=0 u=lam:1.00000 D=4.762e-02 |buP-1|=6.0526e-02 precise=6.8832e+00 uniform=3.2282e+01
+OUT z=notinF p=21 R=1 n=1 j0=0 win=(0, 0) slot=0 u=opt:0.95238 D=0.000e+00 |buP-1|=1.0526e-01 precise=5.3527e+00 uniform=1.6141e+01
+OUT z=notinF p=21 R=1 n=1 j0=0 win=(0, 0) slot=1 u=lam:1.00000 D=4.762e-02 |buP-1|=6.0526e-02 precise=6.8832e+00 uniform=3.2282e+01
+OUT z=notinF p=21 R=1 n=1 j0=0 win=(0, 0) slot=1 u=opt:0.95238 D=0.000e+00 |buP-1|=1.0526e-01 precise=5.3527e+00 uniform=1.6141e+01
+OUT z=frozen p=21 R=1 n=1 j0=0 win=(0, 0) slot=0 u=lam:1.00000 D=4.762e-02 |buP-1|=5.0000e-02 precise=6.8832e+00 uniform=3.2282e+01
+OUT z=frozen p=21 R=1 n=1 j0=0 win=(0, 0) slot=0 u=opt:0.95238 D=0.000e+00 |buP-1|=0.0000e+00 precise=5.3527e+00 uniform=1.6141e+01
+OUT z=frozen p=21 R=1 n=1 j0=0 win=(0, 0) slot=1 u=lam:1.00000 D=4.762e-02 |buP-1|=5.0000e-02 precise=6.8832e+00 uniform=3.2282e+01
+OUT z=frozen p=21 R=1 n=1 j0=0 win=(0, 0) slot=1 u=opt:0.95238 D=0.000e+00 |buP-1|=0.0000e+00 precise=5.3527e+00 uniform=1.6141e+01
+SUMMARY family out seed 1

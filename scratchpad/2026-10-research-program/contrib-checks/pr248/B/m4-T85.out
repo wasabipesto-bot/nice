@@ -1,0 +1,11 @@
+case (2, 85, 17) delta 5 m 2 fibre 32768
+one L 1 E 1 >= L^m 1 of p^m 4 zoneL_indep True | fibres 2 fit all True low all True counts [1] L^3d 1 mut_fib [1]
+one L 1 E 1 >= L^m 1 of p^m 4 zoneL_indep True | fibres 2 fit all True low all True counts [1] L^3d 1 mut_fib [1]
+unequal L 1 E 1 >= L^m 1 of p^m 4 zoneL_indep True | fibres 2 fit all True low all True counts [228, 247] L^3d 1 mut_fib [228, 247]
+unequal L 1 E 1 >= L^m 1 of p^m 4 zoneL_indep True | fibres 2 fit all True low all True counts [318, 348] L^3d 1 mut_fib [318, 348]
+all L 2 E 4 >= L^m 4 of p^m 4 zoneL_indep True | fibres 8 fit all True low all True counts [32768] L^3d 32768 mut_fib [65536]
+all L 2 E 4 >= L^m 4 of p^m 4 zoneL_indep True | fibres 8 fit all True low all True counts [32768] L^3d 32768 mut_fib [65536]
+holed L 0 E 1 >= L^m 0 of p^m 4 zoneL_indep True | fibres 2 fit all True low all True counts [1] L^3d 0 mut_fib [1]
+holed L 0 E 1 >= L^m 0 of p^m 4 zoneL_indep True | fibres 2 fit all True low all True counts [1] L^3d 0 mut_fib [1]
+c=1 L 1 E 1 >= L^m 1 of p^m 4 zoneL_indep True | fibres 2 fit all True low all True counts [1] L^3d 1 mut_fib [1]
+c=1 L 1 E 1 >= L^m 1 of p^m 4 zoneL_indep True | fibres 2 fit all True low all True counts [1] L^3d 1 mut_fib [1]

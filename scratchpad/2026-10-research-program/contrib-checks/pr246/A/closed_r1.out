@@ -1,0 +1,12 @@
+p=27 n=1 h=4 f=1 hyp=True D*p=1 lhs=0.04545 with_rounding=10.52 precise=6.132 five=25.11 room=552.4 double=1.091 drop=1 b_not_bu=0.2273
+p=31 n=1 h=0 f=1 hyp=True D*p=1 lhs=0.03333 with_rounding=5.661 precise=4.139 five=21.87 room=656.1 double=1.067 drop=1 b_not_bu=0.03333
+p=27 n=1 h=4 f=2 hyp=False D*p=1 lhs=0.05411 with_rounding=10.81 precise=7.333 five=25.11 room=464 double=0.8918 drop=1 b_not_bu=0.1104
+p=10001 n=1 h=4 f=1 hyp=True D*p=1 lhs=0.0001 with_rounding=0.01757 precise=0.009436 five=0.06779 room=677.6 double=1 drop=1 b_not_bu=0.0005002
+p=1000003 n=1 h=4 f=1 hyp=True D*p=1 lhs=1e-06 with_rounding=0.0001755 precise=9.425e-05 five=0.0006779 room=677.9 double=1 drop=1 b_not_bu=5e-06
+p=100000007 n=1 h=4 f=1 hyp=True D*p=1 lhs=1e-08 with_rounding=1.755e-06 precise=9.425e-07 five=6.779e-06 room=677.9 double=1 drop=1 b_not_bu=5e-08
+p=1000003 n=3 h=4 f=3 hyp=True D*p=6 lhs=1.1e-05 with_rounding=0.002837 precise=0.001458 five=0.08607 room=7824 double=1 drop=1 b_not_bu=7e-06
+p=100000007 n=3 h=4 f=3 hyp=True D*p=6 lhs=1.1e-07 with_rounding=2.837e-05 precise=1.458e-05 five=0.0008607 room=7824 double=1 drop=1 b_not_bu=7e-08
+u near 3/4:
+p=10001 n=1 h=2500 f=1 hyp=True D*p=1 lhs=0.0001333 with_rounding=0.04159 precise=0.01123 five=0.06779 room=508.4 double=1 drop=1 b_not_bu=0.3335
+p=1000003 n=1 h=250000 f=1 hyp=True D*p=1 lhs=1.333e-06 with_rounding=0.000416 precise=0.0001121 five=0.0006779 room=508.4 double=1 drop=1 b_not_bu=0.3333
+p=1000003 n=3 h=250000 f=3 hyp=True D*p=3.375 lhs=1.467e-05 with_rounding=0.01732 precise=0.001654 five=0.05379 room=3668 double=1 drop=1 b_not_bu=0.3333

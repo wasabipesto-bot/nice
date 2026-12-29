@@ -1,0 +1,98 @@
+p=55 R=3 n=3 j0=0 F=one win=(1, 2) slot=0 u=lam:1.00000 D=4.773e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=2.6877e-05 precise=3.3191e+01 rounding=3.8770e+01 uniform=8.1041e+02
+p=55 R=3 n=3 j0=0 F=one win=(1, 2) slot=0 u=opt:0.98841 D=1.336e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=1.1564e-02 precise=2.6549e+01 rounding=3.4607e+01 uniform=3.8779e+02
+p=55 R=3 n=3 j0=0 F=one win=(1, 2) slot=1 u=lam:1.00000 D=4.773e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=1.8505e-02 precise=3.3191e+01 rounding=3.8770e+01 uniform=8.1041e+02
+p=55 R=3 n=3 j0=0 F=one win=(1, 2) slot=1 u=opt:0.98841 D=1.336e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=6.6997e-03 precise=2.6549e+01 rounding=3.4607e+01 uniform=3.8779e+02
+p=55 R=3 n=3 j0=0 F=n win=(1, 2) slot=0 u=lam:1.00000 D=4.773e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=4.8486e-02 precise=4.4117e+01 rounding=3.9315e+01 uniform=8.1041e+02
+p=55 R=3 n=3 j0=0 F=n win=(1, 2) slot=0 u=opt:0.98841 D=1.336e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=5.9514e-02 precise=3.6401e+01 rounding=3.5199e+01 uniform=3.8779e+02
+p=55 R=3 n=3 j0=0 F=n win=(1, 2) slot=1 u=lam:1.00000 D=4.773e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=4.8915e-02 precise=4.4117e+01 rounding=3.9315e+01 uniform=8.1041e+02
+p=55 R=3 n=3 j0=0 F=n win=(1, 2) slot=1 u=opt:0.98841 D=1.336e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=5.9939e-02 precise=3.6401e+01 rounding=3.5199e+01 uniform=3.8779e+02
+p=55 R=3 n=3 j0=0 F=big win=(1, 2) slot=0 u=lam:1.00000 D=4.773e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=1.5060e-01 precise=5.5043e+01 rounding=3.9861e+01 uniform=8.1041e+02
+p=55 R=3 n=3 j0=0 F=big win=(1, 2) slot=0 u=opt:0.98841 D=1.336e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=1.6045e-01 precise=4.6252e+01 rounding=3.5790e+01 uniform=3.8779e+02
+p=55 R=3 n=3 j0=0 F=big win=(1, 2) slot=1 u=lam:1.00000 D=4.773e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=9.5985e-02 precise=5.5043e+01 rounding=3.9861e+01 uniform=8.1041e+02
+p=55 R=3 n=3 j0=0 F=big win=(1, 2) slot=1 u=opt:0.98841 D=1.336e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=1.0646e-01 precise=4.6252e+01 rounding=3.5790e+01 uniform=3.8779e+02
+p=55 R=3 n=3 j0=1 F=one win=(1, 2) slot=0 u=lam:0.98788 D=7.037e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=4.4872e-02 precise=4.0048e+01 rounding=4.7158e+01 uniform=1.0888e+03
+p=55 R=3 n=3 j0=1 F=one win=(1, 2) slot=0 u=opt:0.97273 D=2.727e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=2.8846e-02 precise=3.1129e+01 rounding=4.2084e+01 uniform=5.5889e+02
+p=55 R=3 n=3 j0=1 F=one win=(1, 2) slot=1 u=lam:0.98788 D=7.037e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=1.2163e-02 precise=4.0048e+01 rounding=4.7158e+01 uniform=1.0888e+03
+p=55 R=3 n=3 j0=1 F=one win=(1, 2) slot=1 u=opt:0.97273 D=2.727e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=2.7313e-02 precise=3.1129e+01 rounding=4.2084e+01 uniform=5.5889e+02
+p=55 R=3 n=3 j0=1 F=n win=(1, 2) slot=0 u=lam:0.98788 D=5.274e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=4.4049e-02 precise=4.7854e+01 rounding=4.3910e+01 uniform=8.7196e+02
+p=55 R=3 n=3 j0=1 F=n win=(1, 2) slot=0 u=opt:0.97682 D=2.318e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=5.4752e-02 precise=4.1078e+01 rounding=4.0544e+01 uniform=5.0859e+02
+p=55 R=3 n=3 j0=1 F=n win=(1, 2) slot=1 u=lam:0.98788 D=5.274e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=4.3733e-02 precise=4.7854e+01 rounding=4.3910e+01 uniform=8.7196e+02
+p=55 R=3 n=3 j0=1 F=n win=(1, 2) slot=1 u=opt:0.97682 D=2.318e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=5.4440e-02 precise=4.1078e+01 rounding=4.0544e+01 uniform=5.0859e+02
+p=55 R=3 n=3 j0=1 F=big win=(1, 2) slot=0 u=lam:0.98788 D=5.274e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=1.4311e-01 precise=6.0047e+01 rounding=4.4504e+01 uniform=8.7196e+02
+p=55 R=3 n=3 j0=1 F=big win=(1, 2) slot=0 u=opt:0.97682 D=2.318e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=1.5270e-01 precise=5.2399e+01 rounding=4.1187e+01 uniform=5.0859e+02
+p=55 R=3 n=3 j0=1 F=big win=(1, 2) slot=1 u=lam:0.98788 D=5.274e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=1.4642e-01 precise=6.0047e+01 rounding=4.4504e+01 uniform=8.7196e+02
+p=55 R=3 n=3 j0=1 F=big win=(1, 2) slot=1 u=opt:0.97682 D=2.318e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=1.5597e-01 precise=5.2399e+01 rounding=4.1187e+01 uniform=5.0859e+02
+p=101 R=3 n=3 j0=0 F=one win=(1, 2) slot=0 u=lam:1.00000 D=2.632e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=1.0006e-02 precise=1.4793e+01 rounding=2.1178e+01 uniform=4.4531e+02
+p=101 R=3 n=3 j0=0 F=one win=(1, 2) slot=0 u=opt:0.99255 D=7.450e-03 hyp=True hypAnyF=True |F|=1 |buP-1|=2.4810e-03 precise=1.1846e+01 rounding=1.8339e+01 uniform=2.1335e+02
+p=101 R=3 n=3 j0=0 F=one win=(1, 2) slot=1 u=lam:1.00000 D=2.632e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=9.9940e-03 precise=1.4793e+01 rounding=2.1178e+01 uniform=4.4531e+02
+p=101 R=3 n=3 j0=0 F=one win=(1, 2) slot=1 u=opt:0.99255 D=7.450e-03 hyp=True hypAnyF=True |F|=1 |buP-1|=2.4690e-03 precise=1.1846e+01 rounding=1.8339e+01 uniform=2.1335e+02
+p=101 R=3 n=3 j0=0 F=n win=(1, 2) slot=0 u=lam:1.00000 D=2.632e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=2.6480e-02 precise=1.8178e+01 rounding=2.1475e+01 uniform=4.4531e+02
+p=101 R=3 n=3 j0=0 F=n win=(1, 2) slot=0 u=opt:0.99255 D=7.450e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=3.3733e-02 precise=1.4832e+01 rounding=1.8652e+01 uniform=2.1335e+02
+p=101 R=3 n=3 j0=0 F=n win=(1, 2) slot=1 u=lam:1.00000 D=2.632e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=4.6137e-02 precise=1.8178e+01 rounding=2.1475e+01 uniform=4.4531e+02
+p=101 R=3 n=3 j0=0 F=n win=(1, 2) slot=1 u=opt:0.99255 D=7.450e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=5.3243e-02 precise=1.4832e+01 rounding=1.8652e+01 uniform=2.1335e+02
+p=101 R=3 n=3 j0=0 F=big win=(1, 2) slot=0 u=lam:1.00000 D=2.632e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=8.2219e-02 precise=2.1563e+01 rounding=2.1772e+01 uniform=4.4531e+02
+p=101 R=3 n=3 j0=0 F=big win=(1, 2) slot=0 u=opt:0.99255 D=7.450e-03 hyp=False hypAnyF=True |F|=5 |buP-1|=8.9057e-02 precise=1.7817e+01 rounding=1.8965e+01 uniform=2.1335e+02
+p=101 R=3 n=3 j0=0 F=big win=(1, 2) slot=1 u=lam:1.00000 D=2.632e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=7.1756e-02 precise=2.1563e+01 rounding=2.1772e+01 uniform=4.4531e+02
+p=101 R=3 n=3 j0=0 F=big win=(1, 2) slot=1 u=opt:0.99255 D=7.450e-03 hyp=False hypAnyF=True |F|=5 |buP-1|=7.8672e-02 precise=1.7817e+01 rounding=1.8965e+01 uniform=2.1335e+02
+p=101 R=3 n=3 j0=1 F=one win=(1, 2) slot=0 u=lam:0.99340 D=2.933e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=6.6019e-03 precise=1.5530e+01 rounding=2.2815e+01 uniform=4.8241e+02
+p=101 R=3 n=3 j0=1 F=one win=(1, 2) slot=0 u=opt:0.98760 D=1.240e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=1.2402e-02 precise=1.2790e+01 rounding=2.0073e+01 uniform=2.7421e+02
+p=101 R=3 n=3 j0=1 F=one win=(1, 2) slot=1 u=lam:0.99340 D=2.933e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=3.3273e-03 precise=1.5530e+01 rounding=2.2815e+01 uniform=4.8241e+02
+p=101 R=3 n=3 j0=1 F=one win=(1, 2) slot=1 u=opt:0.98760 D=1.240e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=2.5310e-03 precise=1.2790e+01 rounding=2.0073e+01 uniform=2.7421e+02
+p=101 R=3 n=3 j0=1 F=n win=(1, 2) slot=0 u=lam:0.99340 D=1.951e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=4.3159e-02 precise=1.7167e+01 rounding=2.1067e+01 uniform=3.6158e+02
+p=101 R=3 n=3 j0=1 F=n win=(1, 2) slot=0 u=opt:0.98760 D=2.500e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=4.8746e-02 precise=1.4088e+01 rounding=1.8236e+01 uniform=1.5248e+02
+p=101 R=3 n=3 j0=1 F=n win=(1, 2) slot=1 u=lam:0.99340 D=1.951e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=3.3176e-02 precise=1.7167e+01 rounding=2.1067e+01 uniform=3.6158e+02
+p=101 R=3 n=3 j0=1 F=n win=(1, 2) slot=1 u=opt:0.98760 D=2.500e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=3.8821e-02 precise=1.4088e+01 rounding=1.8236e+01 uniform=1.5248e+02
+p=101 R=3 n=3 j0=1 F=big win=(1, 2) slot=0 u=lam:0.99340 D=3.879e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=7.7592e-02 precise=2.5077e+01 rounding=2.5418e+01 uniform=5.9866e+02
+p=101 R=3 n=3 j0=1 F=big win=(1, 2) slot=0 u=opt:0.98515 D=1.485e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=8.5253e-02 precise=2.0046e+01 rounding=2.1629e+01 uniform=3.0434e+02
+p=101 R=3 n=3 j0=1 F=big win=(1, 2) slot=1 u=lam:0.99340 D=3.879e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=3.1863e-02 precise=2.5077e+01 rounding=2.5418e+01 uniform=5.9866e+02
+p=101 R=3 n=3 j0=1 F=big win=(1, 2) slot=1 u=opt:0.98515 D=1.485e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=3.9904e-02 precise=2.0046e+01 rounding=2.1629e+01 uniform=3.0434e+02
+p=1001 R=3 n=3 j0=0 F=one win=(1, 2) slot=0 u=lam:1.00000 D=2.663e-03 hyp=True hypAnyF=True |F|=1 |buP-1|=1.0000e-03 precise=1.1295e+00 rounding=2.1383e+00 uniform=4.5026e+01
+p=1001 R=3 n=3 j0=0 F=one win=(1, 2) slot=0 u=opt:0.99950 D=1.165e-03 hyp=True hypAnyF=True |F|=1 |buP-1|=5.0000e-04 precise=9.6792e-01 rounding=1.8452e+00 uniform=2.6611e+01
+p=1001 R=3 n=3 j0=0 F=one win=(1, 2) slot=1 u=lam:1.00000 D=2.663e-03 hyp=True hypAnyF=True |F|=1 |buP-1|=0.0000e+00 precise=1.1295e+00 rounding=2.1383e+00 uniform=4.5026e+01
+p=1001 R=3 n=3 j0=0 F=one win=(1, 2) slot=1 u=opt:0.99950 D=1.165e-03 hyp=True hypAnyF=True |F|=1 |buP-1|=4.9950e-04 precise=9.6792e-01 rounding=1.8452e+00 uniform=2.6611e+01
+p=1001 R=3 n=3 j0=0 F=n win=(1, 2) slot=0 u=lam:1.00000 D=2.663e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=2.6653e-03 precise=1.1910e+00 rounding=2.1683e+00 uniform=4.5026e+01
+p=1001 R=3 n=3 j0=0 F=n win=(1, 2) slot=0 u=opt:0.99950 D=1.165e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=3.1635e-03 precise=1.0251e+00 rounding=1.8752e+00 uniform=2.6611e+01
+p=1001 R=3 n=3 j0=0 F=n win=(1, 2) slot=1 u=lam:1.00000 D=2.663e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=2.6653e-03 precise=1.1910e+00 rounding=2.1683e+00 uniform=4.5026e+01
+p=1001 R=3 n=3 j0=0 F=n win=(1, 2) slot=1 u=opt:0.99950 D=1.165e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=3.1635e-03 precise=1.0251e+00 rounding=1.8752e+00 uniform=2.6611e+01
+p=1001 R=3 n=3 j0=0 F=big win=(1, 2) slot=0 u=lam:1.00000 D=2.663e-03 hyp=False hypAnyF=True |F|=5 |buP-1|=5.3273e-03 precise=1.2524e+00 rounding=2.1983e+00 uniform=4.5026e+01
+p=1001 R=3 n=3 j0=0 F=big win=(1, 2) slot=0 u=opt:0.99950 D=1.165e-03 hyp=False hypAnyF=True |F|=5 |buP-1|=5.8242e-03 precise=1.0823e+00 rounding=1.9053e+00 uniform=2.6611e+01
+p=1001 R=3 n=3 j0=0 F=big win=(1, 2) slot=1 u=lam:1.00000 D=2.663e-03 hyp=False hypAnyF=True |F|=5 |buP-1|=8.3093e-03 precise=1.2524e+00 rounding=2.1983e+00 uniform=4.5026e+01
+p=1001 R=3 n=3 j0=0 F=big win=(1, 2) slot=1 u=opt:0.99950 D=1.165e-03 hyp=False hypAnyF=True |F|=5 |buP-1|=8.8047e-03 precise=1.0823e+00 rounding=1.9053e+00 uniform=2.6611e+01
+p=1001 R=3 n=3 j0=1 F=one win=(1, 2) slot=0 u=lam:0.99933 D=2.992e-03 hyp=True hypAnyF=True |F|=1 |buP-1|=3.3334e-04 precise=1.1657e+00 rounding=2.2145e+00 uniform=4.9073e+01
+p=1001 R=3 n=3 j0=1 F=one win=(1, 2) slot=0 u=opt:0.99900 D=1.995e-03 hyp=True hypAnyF=True |F|=1 |buP-1|=2.0010e-09 precise=1.0577e+00 rounding=2.0187e+00 uniform=3.6810e+01
+p=1001 R=3 n=3 j0=1 F=one win=(1, 2) slot=1 u=lam:0.99933 D=2.992e-03 hyp=True hypAnyF=True |F|=1 |buP-1|=6.6600e-04 precise=1.1657e+00 rounding=2.2145e+00 uniform=4.9073e+01
+p=1001 R=3 n=3 j0=1 F=one win=(1, 2) slot=1 u=opt:0.99900 D=1.995e-03 hyp=True hypAnyF=True |F|=1 |buP-1|=9.9900e-04 precise=1.0577e+00 rounding=2.0187e+00 uniform=3.6810e+01
+p=1001 R=3 n=3 j0=1 F=n win=(1, 2) slot=0 u=lam:0.99933 D=2.990e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=3.3312e-03 precise=1.2281e+00 rounding=2.2442e+00 uniform=4.9049e+01
+p=1001 R=3 n=3 j0=1 F=n win=(1, 2) slot=0 u=opt:0.99900 D=1.993e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=3.6633e-03 precise=1.1173e+00 rounding=2.0485e+00 uniform=3.6786e+01
+p=1001 R=3 n=3 j0=1 F=n win=(1, 2) slot=1 u=lam:0.99933 D=2.990e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=4.3276e-03 precise=1.2281e+00 rounding=2.2442e+00 uniform=4.9049e+01
+p=1001 R=3 n=3 j0=1 F=n win=(1, 2) slot=1 u=opt:0.99900 D=1.993e-03 hyp=True hypAnyF=True |F|=3 |buP-1|=4.6593e-03 precise=1.1173e+00 rounding=2.0485e+00 uniform=3.6786e+01
+p=1001 R=3 n=3 j0=1 F=big win=(1, 2) slot=0 u=lam:0.99933 D=2.990e-03 hyp=False hypAnyF=True |F|=5 |buP-1|=5.9958e-03 precise=1.2908e+00 rounding=2.2743e+00 uniform=4.9049e+01
+p=1001 R=3 n=3 j0=1 F=big win=(1, 2) slot=0 u=opt:0.99900 D=1.993e-03 hyp=False hypAnyF=True |F|=5 |buP-1|=6.3270e-03 precise=1.1772e+00 rounding=2.0787e+00 uniform=3.6786e+01
+p=1001 R=3 n=3 j0=1 F=big win=(1, 2) slot=1 u=lam:0.99933 D=2.990e-03 hyp=False hypAnyF=True |F|=5 |buP-1|=7.9848e-03 precise=1.2908e+00 rounding=2.2743e+00 uniform=4.9049e+01
+p=1001 R=3 n=3 j0=1 F=big win=(1, 2) slot=1 u=opt:0.99900 D=1.993e-03 hyp=False hypAnyF=True |F|=5 |buP-1|=8.3153e-03 precise=1.1772e+00 rounding=2.0787e+00 uniform=3.6786e+01
+SUMMARY family r3n3 seed 1
+  MUT E at t=T-2 (precise)                      max lhs/rhs = 0.0209395  violations = 0
+  MUT E at t=T-2 (transfer)                     max lhs/rhs = 0.0530625  violations = 0
+  MUT K without (4/3)^N                         max lhs/rhs = 0.00239499  violations = 0
+  MUT b for b*u (precise)                       max lhs/rhs = 0.00767724  violations = 0
+  MUT b for b*u (uniform)                       max lhs/rhs = 0.000241355  violations = 0
+  MUT c without 2n+1 (full_hit lower)           max lhs/rhs = 0.275813  violations = 0
+  MUT c without 2n+1 (reference)                max lhs/rhs = 0.37893  violations = 0
+  MUT delta with 2D (reference)                 max lhs/rhs = 0.3375  violations = 0
+  MUT delta without R/p^n (reference)           max lhs/rhs = 0.312434  violations = 0
+  MUT last pair avoids F (identity M)           max lhs/rhs = 1e+09  violations = 48
+  MUT last pair avoids F (precise)              max lhs/rhs = 0.00935852  violations = 0
+  MUT u^T for u^N (reference)                   max lhs/rhs = 0.306231  violations = 0
+  V<=2                                          max lhs/rhs = 0.500006  violations = 0
+  combine                                       max lhs/rhs = 0.0127822  violations = 0
+  estimate_five                                 max lhs/rhs = 0.000319693  violations = 0
+  extra_width R*p<=p^n                          max lhs/rhs = 0.000991736  violations = 0
+  full_hit lower                                max lhs/rhs = 0.213533  violations = 0
+  full_hit upper                                max lhs/rhs = 0.99236  violations = 0
+  precise                                       max lhs/rhs = 0.00813491  violations = 0
+  prefix |q-u^N|                                max lhs/rhs = 0.31243  violations = 0
+  reference bM<=2                               max lhs/rhs = 0.494035  violations = 0
+  reference |bM-u^N|                            max lhs/rhs = 0.312432  violations = 0
+  rounded |V-1|<=R/p^n                          max lhs/rhs = 0.666667  violations = 0
+  transfer                                      max lhs/rhs = 0.0181725  violations = 0
+  with_rounding                                 max lhs/rhs = 0.00469588  violations = 0

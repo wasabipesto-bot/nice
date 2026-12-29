@@ -1,0 +1,202 @@
+start 2026-12-29T11:59:34Z module Check248 (warningAsError)
+free: total 15 avail 14
+48e8f4e164efcb3ce79d33d5f72122e4413691d9864cb91879870c58061d24e9  mine/Check248.lean
+def Niceness.joinWindow : ℕ → ℕ → ℕ → List ℕ :=
+fun b x y =>
+  have s := Niceness.rootLen b / 2;
+  have n := x * b ^ s + y;
+  List.map (fun i => Niceness.dig b (n ^ 3) (Niceness.rootLen b + i)) (List.range s)
+def Niceness.lowDigits : ℕ → ℕ → ℕ → List ℕ :=
+fun b x k => List.map (Niceness.dig b x) (List.range k)
+def Niceness.dig : ℕ → ℕ → ℕ → ℕ :=
+fun b x i => x / b ^ i % b
+def Niceness.rootLen : ℕ → ℕ :=
+fun b => (b + 3) / 5
+def Lumen.Deep.zeta : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p Q s δ η x => η + p ^ s * Q ^ δ * x
+def Lumen.Deep.readout : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p Q s δ z => Q ^ (s - 3 * δ) * z ^ 3 / p ^ (2 * s)
+def Lumen.Deep.W : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p Q s δ η h => Lumen.Deep.readout p Q s δ (Lumen.Deep.zeta p Q s δ η h)
+def Lumen.Deep.Bins : ℕ → ℕ → ℕ → Finset ℕ → Prop :=
+fun p Q L A => ∀ r < Q, L ≤ {d ∈ A | d < p * Q ∧ d % Q = r}.card
+def Lumen.Deep.fiber : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun p Q s δ h x => x < p ^ (2 * s) * Q ^ (2 * δ) ∧ x ≡ h [MOD p ^ (s + (s - 3 * δ))] ∧ x ≡ h [MOD Q ^ (2 * δ)]
+def Lumen.Deep.passes : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Prop :=
+fun p Q s δ y r h η L A =>
+  have Y := Q ^ (s - δ) * η;
+  Y < (p * Q) ^ s ∧
+    Y ≡ r [MOD p * Q - 1] ∧
+      p.Coprime η ∧
+        ∃ S,
+          L ^ (3 * δ) ≤ S.card ∧
+            ∀ H ∈ S,
+              Lumen.Deep.fiber p Q s δ h H ∧
+                ∀ (x : ℕ),
+                  x ≡ H [MOD p ^ (2 * s) * Q ^ (2 * δ)] →
+                    (∀ d ≥ 2,
+                        Niceness.lowDigits (p * Q) ((x * (p * Q) ^ s + Y) ^ d) s =
+                          Niceness.lowDigits (p * Q) ((Q ^ s * y) ^ d) s) ∧
+                      ∀ w ∈ Niceness.joinWindow (p * Q) x Y, w ∈ A
+structure Lumen.Deep.Sweep (p Q i v : ℕ) (W : Fin p → ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.Deep.Sweep.lower : ∀ (c : Fin p), W c ≡ v [MOD (p * Q) ^ i]
+  Lumen.Deep.Sweep.bin : ∀ (c : Fin p), Niceness.dig (p * Q) (W c) i ≡ Niceness.dig (p * Q) v i [MOD Q]
+  Lumen.Deep.Sweep.full : ∀ d < p * Q, d ≡ Niceness.dig (p * Q) v i [MOD Q] → ∃! c, Niceness.dig (p * Q) (W c) i = d
+constructor:
+  Lumen.Deep.Sweep.mk {p Q i v : ℕ} {W : Fin p → ℕ} (lower : ∀ (c : Fin p), W c ≡ v [MOD (p * Q) ^ i])
+    (bin : ∀ (c : Fin p), Niceness.dig (p * Q) (W c) i ≡ Niceness.dig (p * Q) v i [MOD Q])
+    (full : ∀ d < p * Q, d ≡ Niceness.dig (p * Q) v i [MOD Q] → ∃! c, Niceness.dig (p * Q) (W c) i = d) :
+    Lumen.Deep.Sweep p Q i v W
+Lumen.Deep.splitMod {a b x y : ℕ} : x ≡ y [MOD a * b] ↔ x ≡ y [MOD a] ∧ x / a ≡ y / a [MOD b]
+'Lumen.Deep.splitMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.digit_eq {s b x y i : ℕ} (hc : x ≡ y [MOD b ^ s]) (hi : i < s) : Niceness.dig b x i = Niceness.dig b y i
+'Lumen.Deep.digit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.low_eq {s b x y : ℕ} (hc : x ≡ y [MOD b ^ s]) : Niceness.lowDigits b x s = Niceness.lowDigits b y s
+'Lumen.Deep.low_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.factor {s δ : ℕ} (hd : 3 * δ ≤ s) (p Q η x : ℕ) :
+  x * (p * Q) ^ s + Q ^ (s - δ) * η = Q ^ (s - δ) * Lumen.Deep.zeta p Q s δ η x
+'Lumen.Deep.factor' depends on axioms: [propext, Quot.sound]
+Lumen.Deep.quotient {Q s δ : ℕ} (hq : 0 < Q) (hd : 3 * δ ≤ s) (p η x : ℕ) :
+  (x * (p * Q) ^ s + Q ^ (s - δ) * η) ^ 3 / (p * Q) ^ (2 * s) = Lumen.Deep.readout p Q s δ (Lumen.Deep.zeta p Q s δ η x)
+'Lumen.Deep.quotient' depends on axioms: [propext, Quot.sound]
+Lumen.Deep.locality {p Q x y : ℕ} (co : p.Coprime Q) (δ s m : ℕ) (hp : x ≡ y [MOD p ^ (2 * s + m)])
+  (hq : x ≡ y [MOD Q ^ (m - (s - 3 * δ))]) :
+  Lumen.Deep.readout p Q s δ x ≡ Lumen.Deep.readout p Q s δ y [MOD (p * Q) ^ m]
+'Lumen.Deep.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.translated {p Q s δ x h : ℕ} (co : p.Coprime Q) (hd : 3 * δ ≤ s) (hx : x ≡ h [MOD p ^ (2 * s) * Q ^ (2 * δ)])
+  (η : ℕ) :
+  Lumen.Deep.readout p Q s δ (Lumen.Deep.zeta p Q s δ η x) ≡
+    Lumen.Deep.readout p Q s δ (Lumen.Deep.zeta p Q s δ η h) [MOD (p * Q) ^ s]
+'Lumen.Deep.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.window {p Q s δ x h : ℕ} (co : p.Coprime Q) (hq : 0 < Q) (hd : 3 * δ ≤ s)
+  (hs : Niceness.rootLen (p * Q) = 2 * s) (hx : x ≡ h [MOD p ^ (2 * s) * Q ^ (2 * δ)]) (η : ℕ) :
+  Niceness.joinWindow (p * Q) x (Q ^ (s - δ) * η) =
+    Niceness.lowDigits (p * Q) (Lumen.Deep.readout p Q s δ (Lumen.Deep.zeta p Q s δ η h) % (p * Q) ^ s) s
+'Lumen.Deep.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.low_power {p Q s δ y η : ℕ} (co : p.Coprime Q) (hd : 3 * δ ≤ s) (he : η ≡ Q ^ δ * y [MOD p ^ s]) (x d : ℕ)
+  (ht : 2 ≤ d) :
+  Niceness.lowDigits (p * Q) ((x * (p * Q) ^ s + Q ^ (s - δ) * η) ^ d) s =
+    Niceness.lowDigits (p * Q) ((Q ^ s * y) ^ d) s
+'Lumen.Deep.low_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.whole {p Q i v : ℕ} (hp : 0 < p) (hq : 0 < Q) {W : Fin p → ℕ}
+  (fix : ∀ (c : Fin p), W c ≡ v [MOD (p * Q) ^ i * Q])
+  (hit : ∀ (a b : Fin p), W a ≡ W b [MOD (p * Q) ^ (i + 1)] → a = b) : Lumen.Deep.Sweep p Q i v W
+'Lumen.Deep.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.cube_cancel {p t x y v : ℕ} (h3 : p.Coprime 3) (hv : p.Coprime v) (hx : x ≡ v [MOD p]) (hy : y ≡ v [MOD p])
+  (hc : x ^ 3 ≡ y ^ 3 [MOD p ^ t]) : x ≡ y [MOD p ^ t]
+'Lumen.Deep.cube_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.lower_bin {p Q s δ i x y : ℕ} (co : p.Coprime Q) (hx : x ≡ y [MOD p ^ (2 * s + i)])
+  (hy : x ≡ y [MOD Q ^ (i + 1 - (s - 3 * δ))]) :
+  Lumen.Deep.readout p Q s δ x ≡ Lumen.Deep.readout p Q s δ y [MOD (p * Q) ^ i * Q]
+'Lumen.Deep.lower_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.recover {p Q s δ i x y v : ℕ} (co : p.Coprime Q) (h3 : p.Coprime 3) (hv : p.Coprime v) (ht : 0 < 2 * s + i)
+  (hx : x ≡ v [MOD p ^ (2 * s + i)]) (hy : y ≡ v [MOD p ^ (2 * s + i)])
+  (he : Lumen.Deep.readout p Q s δ x ≡ Lumen.Deep.readout p Q s δ y [MOD (p * Q) ^ (i + 1)]) :
+  x ≡ y [MOD p ^ (2 * s + i + 1)]
+'Lumen.Deep.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.sweep {p Q s δ i v C : ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q) (h3 : p.Coprime 3) (hv : p.Coprime v)
+  (hu : p.Coprime C) (ht : 0 < 2 * s + i) {z : Fin p → ℕ}
+  (step : ∀ (c : Fin p), z c ≡ v + p ^ (2 * s + i) * (C * ↑c) [MOD p ^ (2 * s + i + 1)])
+  (keep : ∀ (c : Fin p), z c ≡ v [MOD Q ^ (i + 1 - (s - 3 * δ))]) :
+  Lumen.Deep.Sweep p Q i (Lumen.Deep.readout p Q s δ v) fun c => Lumen.Deep.readout p Q s δ (z c)
+'Lumen.Deep.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.zeta_unit {p s η : ℕ} (hs : 0 < s) (he : p.Coprime η) (Q δ h : ℕ) : p.Coprime (Lumen.Deep.zeta p Q s δ η h)
+'Lumen.Deep.zeta_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.bottom {p Q s δ η h m η' h' : ℕ} (co : p.Coprime Q) (hm : m ≤ s - 3 * δ) (ha : η' ≡ η [MOD p ^ (2 * s + m)])
+  (hh : h' ≡ h [MOD p ^ (s + m)]) : Lumen.Deep.W p Q s δ η' h' ≡ Lumen.Deep.W p Q s δ η h [MOD (p * Q) ^ m]
+'Lumen.Deep.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.suffix_sweep {p Q s i δ η h : ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q) (h3 : p.Coprime 3)
+  (he : p.Coprime η) (hi : i < s - 3 * δ) {e H : Fin p → ℕ}
+  (ha : ∀ (c : Fin p), e c ≡ η + p ^ (2 * s + i) * ↑c [MOD p ^ (2 * s + i + 1)])
+  (hh : ∀ (c : Fin p), H c ≡ h [MOD p ^ (s + i + 1)]) :
+  Lumen.Deep.Sweep p Q i (Lumen.Deep.W p Q s δ η h) fun c => Lumen.Deep.W p Q s δ (e c) (H c)
+'Lumen.Deep.suffix_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.shift_sweep {p Q s i δ η h : ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q) (h3 : p.Coprime 3)
+  (he : p.Coprime η) (hi : i < s) {H : Fin p → ℕ} (hh : ∀ (c : Fin p), H c ≡ h + p ^ (s + i) * ↑c [MOD p ^ (s + i + 1)])
+  (hk : ∀ (c : Fin p), H c ≡ h [MOD Q ^ (2 * δ)]) :
+  Lumen.Deep.Sweep p Q i (Lumen.Deep.W p Q s δ η h) fun c => Lumen.Deep.W p Q s δ η (H c)
+'Lumen.Deep.shift_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.shifts {p Q s i : ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q) (hi : i < s) (δ h : ℕ) (tail : Fin p → ℕ) :
+  ∃ H,
+    (∀ (c : Fin p), H c < p ^ (2 * s) * Q ^ (2 * δ)) ∧
+      (∀ (c : Fin p), H c ≡ h + p ^ (s + i) * ↑c + p ^ (s + i + 1) * tail c [MOD p ^ (2 * s)]) ∧
+        (∀ (c : Fin p), H c ≡ h + p ^ (s + i) * ↑c [MOD p ^ (s + i + 1)]) ∧ ∀ (c : Fin p), H c ≡ h [MOD Q ^ (2 * δ)]
+'Lumen.Deep.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.parameters {p Q s L : ℕ} (hp : 0 < p) (hQ : p ^ L ≤ Q) (hL : 6 ≤ L) (hs : 16 ≤ s) :
+  ∃ d,
+    p * Q * p ^ (2 * s) ≤ Q ^ d * p ^ (3 * d) ∧
+      (∀ (j : ℕ), p * Q * p ^ (2 * s) ≤ Q ^ j * p ^ (3 * j) → d ≤ j) ∧
+        d ≤ (2 * s + 2 * L + 3) / (L + 3) ∧ 3 * d < s ∧ s ≤ 2 * (s - d)
+'Lumen.Deep.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.affine {m C : ℕ} (hm : 0 < m) (hc : m.Coprime C) (a r : ℕ) : ∃ u < m, a + C * u ≡ r [MOD m]
+'Lumen.Deep.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.fit {p Q s δ e u : ℕ} (hp : 0 < p) (hq : 0 < Q) (hd : 3 * δ ≤ s)
+  (hb : p * Q * p ^ (2 * s) ≤ Q ^ δ * p ^ (3 * δ)) (he : e < p ^ (3 * s - 3 * δ)) (hu : u < p * Q - 1) :
+  e + p ^ (3 * s - 3 * δ) * u < p ^ s * Q ^ δ ∧ Q ^ (s - δ) * (e + p ^ (3 * s - 3 * δ) * u) < (p * Q) ^ s
+'Lumen.Deep.fit' depends on axioms: [propext, Quot.sound]
+Lumen.Deep.complete {p Q s δ e : ℕ} (hp : 0 < p) (hq : 0 < Q) (hb' : 1 < p * Q) (hd : 3 * δ ≤ s)
+  (hb : p * Q * p ^ (2 * s) ≤ Q ^ δ * p ^ (3 * δ)) (he : e < p ^ (3 * s - 3 * δ)) (r : ℕ) :
+  ∃ u < p * Q - 1,
+    have η := e + p ^ (3 * s - 3 * δ) * u;
+    η ≡ e [MOD p ^ (2 * s + (s - 3 * δ))] ∧
+      Q ^ (s - δ) * η ≡ r [MOD p * Q - 1] ∧ η < p ^ s * Q ^ δ ∧ Q ^ (s - δ) * η < (p * Q) ^ s
+'Lumen.Deep.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.children {p Q i v L : ℕ} {A : Finset ℕ} (hq : 0 < Q) (hb : Lumen.Deep.Bins p Q L A) {W : Fin p → ℕ}
+  (hs : Lumen.Deep.Sweep p Q i v W) : L ≤ {c | Niceness.dig (p * Q) (W c) i ∈ A}.card
+'Lumen.Deep.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.grow {p Q i top start v L : ℕ} {A : Finset ℕ} {f : ℕ → ℕ} (hp : 0 < p) (hq : 0 < Q)
+  (hb : Lumen.Deep.Bins p Q L A) {valid : ℕ → ℕ → Prop}
+  (step :
+    ∀ (j : ℕ),
+      start ≤ j →
+        j < top →
+          ∀ (x : ℕ),
+            valid j x → ∃ H, (∀ (c : Fin p), valid (j + 1) (H c)) ∧ Lumen.Deep.Sweep p Q j (f x) fun c => f (H c))
+  (n : ℕ) (hi : start ≤ i) (ht : i + n = top) (hv : valid i v) :
+  ∃ S,
+    L ^ n ≤ S.card ∧
+      ∀ y ∈ S, valid top y ∧ f y ≡ f v [MOD (p * Q) ^ i] ∧ ∀ (j : ℕ), i ≤ j → j < top → Niceness.dig (p * Q) (f y) j ∈ A
+'Lumen.Deep.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.unit_of_congr {p a b : ℕ} (h : a ≡ b [MOD p]) (hu : p.Coprime b) : p.Coprime a
+'Lumen.Deep.unit_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.suffix_count {p Q s L a : ℕ} {A : Finset ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q) (h3 : p.Coprime 3)
+  (hs : 0 < s) (ha : p.Coprime a) (ha' : a < p ^ (2 * s)) (hb : Lumen.Deep.Bins p Q L A) (δ h : ℕ) :
+  ∃ E,
+    L ^ (s - 3 * δ) ≤ E.card ∧
+      ∀ e ∈ E,
+        e < p ^ (2 * s + (s - 3 * δ)) ∧
+          e ≡ a [MOD p ^ (2 * s)] ∧ ∀ i < s - 3 * δ, Niceness.dig (p * Q) (Lumen.Deep.W p Q s δ e h) i ∈ A
+'Lumen.Deep.suffix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.shift_count {p Q s δ L η h : ℕ} {A : Finset ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q)
+  (h3 : p.Coprime 3) (he : p.Coprime η) (hd : 3 * δ ≤ s) (hh : h < p ^ (2 * s) * Q ^ (2 * δ))
+  (hb : Lumen.Deep.Bins p Q L A) :
+  ∃ S,
+    L ^ (3 * δ) ≤ S.card ∧
+      ∀ H ∈ S,
+        Lumen.Deep.fiber p Q s δ h H ∧
+          Lumen.Deep.W p Q s δ η H ≡ Lumen.Deep.W p Q s δ η h [MOD (p * Q) ^ (s - 3 * δ)] ∧
+            ∀ (i : ℕ), s - 3 * δ ≤ i → i < s → Niceness.dig (p * Q) (Lumen.Deep.W p Q s δ η H) i ∈ A
+'Lumen.Deep.shift_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.fiber_size {p Q s δ : ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q) (hd : 3 * δ ≤ s) (h : ℕ) :
+  ∃ S, S.card = p ^ (3 * δ) ∧ ∀ (H : ℕ), H ∈ S ↔ Lumen.Deep.fiber p Q s δ h H
+'Lumen.Deep.fiber_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.initial {p s a : ℕ} (hp : 0 < p) (Q δ y : ℕ) (ha : a < p ^ s) :
+  Q ^ δ * y % p ^ s + p ^ s * a < p ^ (2 * s) ∧ Q ^ δ * y % p ^ s + p ^ s * a ≡ Q ^ δ * y [MOD p ^ s]
+'Lumen.Deep.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Deep.deep_trial {p Q s δ L a y : ℕ} {A : Finset ℕ} (hp : 0 < p) (hq : 0 < Q) (co : p.Coprime Q) (h3 : p.Coprime 3)
+  (hs : 0 < s) (hb : p * Q = 10 * s) (hd : 3 * δ ≤ s) (hfit : p * Q * p ^ (2 * s) ≤ Q ^ δ * p ^ (3 * δ))
+  (hy : p.Coprime y) (ha : a < p ^ (2 * s)) (ha' : a ≡ Q ^ δ * y [MOD p ^ s]) (bins : Lumen.Deep.Bins p Q L A)
+  (r h₀ : ℕ) :
+  ∃ E,
+    L ^ (s - 3 * δ) ≤ E.card ∧
+      ∀ e ∈ E,
+        e < p ^ (3 * s - 3 * δ) ∧
+          e ≡ a [MOD p ^ (2 * s)] ∧
+            ∃ u < p * Q - 1,
+              ∀ h < p ^ (2 * s) * Q ^ (2 * δ),
+                h ≡ h₀ [MOD p ^ (s + (s - 3 * δ))] → Lumen.Deep.passes p Q s δ y r h (e + p ^ (3 * s - 3 * δ) * u) L A
+'Lumen.Deep.deep_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.6 s, peak RSS 1.75 GiB (1832852 KiB), exit 0
+rc 0 end 2026-12-29T11:59:36Z

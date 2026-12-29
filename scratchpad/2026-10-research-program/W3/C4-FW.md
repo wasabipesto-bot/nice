@@ -179,6 +179,11 @@ Status: steps D1–D6 below are [P]; the inputs are C4.44 (i) and its per-bin bo
   product over the top 3δ digits is an argument of this report. "On a match" reads "on a seed counted in C4.44 §6".]
 - **D5 (parameters) [P].** η < p^sQ^δ ⇒ y < B. The residue in (4) exists with u < b − 1 since Q^δp^(3δ) ≥ b·p^(2s).
   p ∤ η since η ≡ Q^δη′ and C4.44 starts at u ≡ 2 (mod p). .03^(3δ) = exp(−3δ ln(100/3)) = exp(−O(b/log_p Q)).
+  [2026-12-29, after the check of the Lean formalisation of D1 to D5 (`contrib-checks/pr248/CHECK-A.md`, `CHECK-B.md`):
+  the second sentence credits the wrong fact. The residue in (4) exists with u < b − 1 because Q^k·p^(3s−3δ) is a unit
+  modulo b − 1 (b ≡ 1 there); the inequality Q^δp^(3δ) ≥ b·p^(2s) is what gives η < p^sQ^δ and so y < B. Step (4) says
+  it correctly. No statement changes. The Lean statement `parameters` gives 3δ < s and 2k ≥ s for every p^6 ≤ Q and
+  s ≥ 16, not only eventually.]
 - **D6 (assembly) [P given the inputs].** The prefix bound is uniform in the shift [L C4.44 §7; J at this modulus:
   N = B/((b−1)p^(2s)Q^(2δ)) ≥ b^(0.76s) eventually, and s − R = 2s log_b p + 2δ log_b Q + O(1) = o(b), which is where
   C4.43 §8's term 2s·log_b p sits]. Private draws are independent given the public data, so

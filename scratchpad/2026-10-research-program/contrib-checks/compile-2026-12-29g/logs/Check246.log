@@ -1,0 +1,217 @@
+start 2026-12-29T11:58:28Z module Check246 (warningAsError)
+free: total 15 avail 14
+aa1bbde1c4d201e2443d53575e19e7a4283bc60043352bcb49f34de8e335ca60  mine/Check246.lean
+def Lumen.Avoid.alphabet : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → Finset ℕ :=
+fun {p R} [NeZero p] [NeZero R] d j => Finset.image Fin.val (Finset.filter (Lumen.Law.fresh d j) Finset.univ)
+def Lumen.Avoid.pick : {p R m : ℕ} →
+  [NeZero p] → [NeZero R] → Bool → ℕ → ℕ → Lumen.Law.Letter p R → Finset ℕ → Lumen.Energy.Words p R m → Prop :=
+fun {p R m} [NeZero p] [NeZero R] second k n z F v =>
+  Lumen.Law.digit (if second = true then v.2 else v.1) (k + n) = z ∧
+    ∀ i < n, ↑(Lumen.Law.digit v.1 (k + i)) ∉ F ∧ ↑(Lumen.Law.digit v.2 (k + i)) ∉ F
+def Lumen.Avoid.payoff : {p R m : ℕ} →
+  [NeZero p] → [NeZero R] → Bool → ℕ → ℕ → Lumen.Law.Letter p R → Finset ℕ → Lumen.Energy.Words p R m → ℝ :=
+fun {p R m} [NeZero p] [NeZero R] second k n z F v => if Lumen.Avoid.pick second k n z F v then 1 else 0
+def Lumen.Avoid.orient : Bool → ℕ → ℕ → ℕ × ℕ :=
+fun second a b => if second = true then (b, a) else (a, b)
+def Lumen.Avoid.refMass : ℕ → ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → ℕ × ℕ → ℝ :=
+fun p R n z S F ab => ↑(Lumen.Completions.pairs p R n ab.1 ab.2 z S F).card / (↑p ^ (n + 1) * ↑p ^ (n + 1))
+def Lumen.Avoid.cost : ℕ → ℕ → ℕ :=
+fun n f => n * n + 5 * n * f + (2 * n + 1)
+def Lumen.Avoid.WordTests : ℕ → ℕ → ℕ → Finset ℕ → ℝ → ℝ → Prop :=
+fun p R n S u D =>
+  ∀ (E : ℕ),
+    E = 1 ∨ E = R →
+      ∀ (C : ℕ),
+        have W := Lumen.Narrow.words p R n E C;
+        |↑(Finset.filter (Lumen.Completions.good (p * R) n S) W).card / ↑W.card - u ^ n| ≤ D
+def Lumen.Avoid.scaled : ℕ → ℕ → ℕ → ℕ → ℝ :=
+fun p X Y H => ↑H / (↑X * ↑Y * ↑p)
+def Lumen.Avoid.probability : {p R m r : ℕ} →
+  [NeZero p] →
+    [NeZero R] →
+      Lumen.Law.Lower p R r → Lumen.Energy.Words p R m → ℕ → ℕ → Bool → Lumen.Law.Letter p R → Finset ℕ → ℝ :=
+fun {p R m r} [NeZero p] [NeZero R] x w k n second z F =>
+  (Lumen.Continue.run x (fun v => ↑(Lumen.Avoid.payoff second k n z F v)) (n + 1) k w).re
+def Lumen.Avoid.densityError : ℕ → ℕ → ℝ → ℝ :=
+fun n p D => Lumen.Fine.err (2 * (n + 1)) (D + ↑(2 * (n + 1)) / ↑p)
+def Lumen.Avoid.refError : ℕ → ℕ → ℕ → ℕ → ℝ → ℝ :=
+fun p R n f D => ↑R / ↑p ^ n + (3 * D + ↑(Lumen.Avoid.cost n f) / ↑p)
+def Lumen.Avoid.constant : ℕ → ℝ :=
+fun n => (8 * ((3 / 2) ^ (2 * (n + 1)) - 1) * ↑(2 * (n + 1)) + (4 + ↑(Lumen.Avoid.cost n n))) * (4 / 3) ^ (2 * n + 1)
+structure Lumen.Fine.Balanced {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (j t : ℕ) (u D : ℝ) : Prop
+number of parameters: 9
+fields:
+  Lumen.Fine.Balanced.start : Lumen.Law.legal d j
+  Lumen.Fine.Balanced.lo : 3 / 4 ≤ u
+  Lumen.Fine.Balanced.hi : u ≤ 1
+  Lumen.Fine.Balanced.error : D ≤ 1 / 10
+  Lumen.Fine.Balanced.budget : 20 * t ≤ 3 * p
+  Lumen.Fine.Balanced.bins : ∀ (c : Fin R), |↑(Lumen.Law.spare d j c).card / ↑p - u| ≤ D
+constructor:
+  Lumen.Fine.Balanced.mk {p R : ℕ} [NeZero p] [NeZero R] {d : Lumen.Law.Path p R} {j t : ℕ} {u D : ℝ}
+    (start : Lumen.Law.legal d j) (lo : 3 / 4 ≤ u) (hi : u ≤ 1) (error : D ≤ 1 / 10) (budget : 20 * t ≤ 3 * p)
+    (bins : ∀ (c : Fin R), |↑(Lumen.Law.spare d j c).card / ↑p - u| ≤ D) : Lumen.Fine.Balanced d j t u D
+Lumen.Avoid.mem_alphabet {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (j : ℕ) (z : Lumen.Law.Letter p R) :
+  ↑z ∈ Lumen.Avoid.alphabet d j ↔ Lumen.Law.fresh d j z
+'Lumen.Avoid.mem_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.same_alphabet {p R j : ℕ} [NeZero p] [NeZero R] {d e : Lumen.Law.Path p R}
+  (ha : Lumen.Adjacent.agree d e j) : Lumen.Avoid.alphabet d j = Lumen.Avoid.alphabet e j
+'Lumen.Avoid.same_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.read_digit {p R m l : ℕ} [NeZero p] [NeZero R] (w : Lumen.Law.DigitWord p R m) (k : ℕ) {i : ℕ}
+  (hi : i < l) : Lumen.Narrow.digit (p * R) i (Lumen.Hits.block w k l) = ↑(Lumen.Law.digit w (k + i))
+'Lumen.Avoid.read_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.fresh_pair {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (j : ℕ) (z : Lumen.Law.Letter p R) :
+  Lumen.Law.fresh d (j + 1) z ↔ Lumen.Law.fresh d j z ∧ d j ≠ z
+'Lumen.Avoid.fresh_pair' depends on axioms: [propext, Quot.sound]
+Lumen.Avoid.read_pair {p R m r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (k i : ℕ) :
+  Lumen.Law.path x w (2 * r + 2 * k + 2 * i) = Lumen.Law.digit w.1 (k + i) ∧
+    Lumen.Law.path x w (2 * r + 2 * k + 2 * i + 1) = Lumen.Law.digit w.2 (k + i)
+'Lumen.Avoid.read_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.fresh_block {p R m r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (k : ℕ) (z : Lumen.Law.Letter p R) {i : ℕ} (hi : i ≤ l) :
+  Lumen.Law.fresh (Lumen.Law.path x w) (2 * r + 2 * k + 2 * i) z ↔
+    ↑z ∈ Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k) ∧
+      ↑z ∉ Lumen.Completions.letters (p * R) i (Lumen.Hits.block w.1 k l) ∧
+        ↑z ∉ Lumen.Completions.letters (p * R) i (Lumen.Hits.block w.2 k l)
+'Lumen.Avoid.fresh_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.legal_block {p R m r l : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m)
+  (k : ℕ) (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k)) {i : ℕ} (hi : i ≤ l) :
+  have S := Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k);
+  have a := Lumen.Hits.block w.1 k l;
+  have b := Lumen.Hits.block w.2 k l;
+  Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k + 2 * i) ↔
+    Lumen.Completions.good (p * R) i S a ∧ Lumen.Completions.good (p * R) i S b ∧ ¬Lumen.Narrow.meets (p * R) i a b
+'Lumen.Avoid.legal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.miss {p R m : ℕ} [NeZero p] [NeZero R] (w : Lumen.Law.DigitWord p R m) (k n : ℕ) (F : Finset ℕ) :
+  ¬Lumen.Narrow.hits (p * R) n F (Lumen.Hits.block w k (n + 1)) ↔ ∀ i < n, ↑(Lumen.Law.digit w (k + i)) ∉ F
+'Lumen.Avoid.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.reverse_meets {n a b c : ℕ} : Lumen.Narrow.meets c n a b ↔ Lumen.Narrow.meets c n b a
+'Lumen.Avoid.reverse_meets' depends on axioms: [propext]
+Lumen.Avoid.identify {p R m k r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r) (v : Lumen.Energy.Words p R m)
+  (hd : Lumen.Law.legal (Lumen.Law.path x v) (2 * r + 2 * k)) (second : Bool) (n : ℕ) (z : Lumen.Law.Letter p R)
+  (F : Finset ℕ) :
+  Lumen.Law.legal (Lumen.Law.path x v) (2 * r + 2 * k + 2 * (n + 1)) ∧ Lumen.Avoid.pick second k n z F v ↔
+    Lumen.Completions.event (p * R) n (↑z) (Lumen.Avoid.alphabet (Lumen.Law.path x v) (2 * r + 2 * k)) F
+      (Lumen.Avoid.orient second (Lumen.Hits.block v.1 k (n + 1)) (Lumen.Hits.block v.2 k (n + 1)))
+'Lumen.Avoid.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.restricted {p R m k r : ℕ} [NeZero p] [NeZero R] (x : Lumen.Law.Lower p R r)
+  (w v : Lumen.Energy.Words p R m) (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (ha : Lumen.Adjacent.agree (Lumen.Law.path x v) (Lumen.Law.path x w) (2 * r + 2 * k)) (second : Bool) (n : ℕ)
+  (z : Lumen.Law.Letter p R) (F : Finset ℕ) :
+  Lumen.Fine.restrict x (2 * r + 2 * k + 2 * (n + 1)) (Lumen.Avoid.payoff second k n z F) v =
+    if
+        Lumen.Completions.event (p * R) n (↑z) (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) F
+          (Lumen.Avoid.orient second (Lumen.Hits.block v.1 k (n + 1)) (Lumen.Hits.block v.2 k (n + 1))) then
+      1
+    else 0
+'Lumen.Avoid.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.average_count {R : ℕ} (hr : 0 < R) (p n A B z : ℕ) (S F : Finset ℕ) (second : Bool) :
+  ((Lumen.Narrow.words p R (n + 1) 1 A).expect fun a =>
+      (Lumen.Narrow.words p R (n + 1) 1 B).expect fun b =>
+        if Lumen.Completions.event (p * R) n z S F (Lumen.Avoid.orient second a b) then 1 else 0) =
+    Lumen.Avoid.refMass p R n z S F (Lumen.Avoid.orient second A B)
+'Lumen.Avoid.average_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.proposal {p R m k r n : ℕ} [NeZero p] [NeZero R] (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hd : Lumen.Law.legal (Lumen.Law.path x w) (2 * r + 2 * k))
+  (second : Bool) (z : Lumen.Law.Letter p R) (F : Finset ℕ) :
+  Lumen.Adjacent.roll (Lumen.Fine.restrict x (2 * r + 2 * k + 2 * (n + 1)) (Lumen.Avoid.payoff second k n z F)) (n + 1)
+      k w =
+    Lumen.Avoid.refMass p R n (↑z) (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) F
+      (Lumen.Avoid.orient second (Lumen.Hits.start w.1 k) (Lumen.Hits.start w.2 k))
+'Lumen.Avoid.proposal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.bin_card {p R : ℕ} [NeZero p] [NeZero R] (d : Lumen.Law.Path p R) (j : ℕ) (c : Fin R) :
+  (Lumen.Completions.binDigits p R (Lumen.Avoid.alphabet d j) ↑c).card = (Lumen.Law.spare d j c).card
+'Lumen.Avoid.bin_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.bin_limits {p R j t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} {d : Lumen.Law.Path p R}
+  (h : Lumen.Fine.Balanced d j t u D) :
+  ∃ L U, Lumen.Completions.Bins p R (Lumen.Avoid.alphabet d j) L U ∧ U ≤ p ∧ |↑L / ↑p - u| ≤ D ∧ |↑U / ↑p - u| ≤ D
+'Lumen.Avoid.bin_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.prod_error {a b x y e f : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) (hy : 0 ≤ y) (hy' : y ≤ 1) (hx : |a - x| ≤ e)
+  (hb : |b - y| ≤ f) : |a * b - x * y| ≤ e + f
+'Lumen.Avoid.prod_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.interval {u D q a b x L U c : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) (hb : 0 ≤ b) (hb' : b ≤ 1) (hx : 0 ≤ x)
+  (hx' : x ≤ 1) (hu : 0 ≤ u) (hu' : u ≤ 1) (h₁ : |a - x| ≤ D) (h₂ : |b - x| ≤ D) (h₃ : |L - u| ≤ D) (h₄ : |U - u| ≤ D)
+  (hc : 0 ≤ c) (hlo : a * b * L ≤ q + c) (hhi : q ≤ a * b * U) : |q - x * x * u| ≤ 3 * D + c
+'Lumen.Avoid.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.divided {p X Y a b H cost L U : ℕ} (hp : 0 < p) (hx : 0 < X) (hy : 0 < Y) (ha : a ≤ X) (hb : b ≤ Y)
+  (hU : U ≤ p) (hl : a * b * L ≤ H + cost * X * Y) (hh : H ≤ a * b * U) :
+  0 ≤ Lumen.Avoid.scaled p X Y H ∧
+    Lumen.Avoid.scaled p X Y H ≤ 1 ∧
+      ↑a / ↑X * (↑b / ↑Y) * (↑L / ↑p) ≤ Lumen.Avoid.scaled p X Y H + ↑cost / ↑p ∧
+        Lumen.Avoid.scaled p X Y H ≤ ↑a / ↑X * (↑b / ↑Y) * (↑U / ↑p)
+'Lumen.Avoid.divided' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.prefix_bound {p R k l n j t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} {d : Lumen.Law.Path p R} (hc : p.Coprime R)
+  (A B : ℕ) (hw : Lumen.Narrow.Windows p R n l k) (h : Lumen.Fine.Balanced d j t u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet d j) u D) (z : Lumen.Law.Letter p R) {F : Finset ℕ}
+  (hz : Lumen.Law.fresh d j z) (hf : ↑z ∈ F) :
+  have S := Lumen.Avoid.alphabet d j;
+  have X := Lumen.Narrow.words p R n R (Lumen.Narrow.residue p R n A ↑z);
+  have Y := Lumen.Narrow.words p R n 1 B;
+  have q := Lumen.Avoid.scaled p X.card Y.card (Lumen.Completions.pairs p R n A B (↑z) S F).card;
+  0 ≤ q ∧ q ≤ 1 ∧ |q - u ^ (2 * n + 1)| ≤ 3 * D + ↑(Lumen.Avoid.cost n F.card) / ↑p
+'Lumen.Avoid.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.width {p R k l n : ℕ} (hr : 0 < R) (hw : Lumen.Narrow.Windows p R n l k) : R ≤ p ^ n
+'Lumen.Avoid.width' depends on axioms: [propext, Quot.sound]
+Lumen.Avoid.rounded {p R k l n : ℕ} [NeZero p] [NeZero R] (hw : Lumen.Narrow.Windows p R n l k) (C : ℕ) :
+  have V := ↑R * ↑(Lumen.Narrow.words p R n R C).card / ↑p ^ n;
+  |V - 1| ≤ ↑R / ↑p ^ n ∧ V ≤ 2
+'Lumen.Avoid.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.scale_identity {p R k l : ℕ} [NeZero p] [NeZero R] (A B z n : ℕ) (S F : Finset ℕ)
+  (hw : Lumen.Narrow.Windows p R n l k) :
+  have X := Lumen.Narrow.words p R n R (Lumen.Narrow.residue p R n A z);
+  have Y := Lumen.Narrow.words p R n 1 B;
+  ↑p * ↑R * Lumen.Avoid.refMass p R n z S F (A, B) =
+    ↑R * ↑X.card / ↑p ^ n * Lumen.Avoid.scaled p X.card Y.card (Lumen.Completions.pairs p R n A B z S F).card
+'Lumen.Avoid.scale_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.reference {p R k l n j t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} {d : Lumen.Law.Path p R} (hc : p.Coprime R)
+  (ab : ℕ × ℕ) (hw : Lumen.Narrow.Windows p R n l k) (h : Lumen.Fine.Balanced d j t u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet d j) u D) (z : Lumen.Law.Letter p R) {F : Finset ℕ}
+  (hz : Lumen.Law.fresh d j z) (hf : ↑z ∈ F) :
+  have M := Lumen.Avoid.refMass p R n (↑z) (Lumen.Avoid.alphabet d j) F ab;
+  ↑p * ↑R * M ≤ 2 ∧ |↑p * ↑R * M - u ^ (2 * n + 1)| ≤ ↑R / ↑p ^ n + (3 * D + ↑(Lumen.Avoid.cost n F.card) / ↑p)
+'Lumen.Avoid.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.density_nonnegative {D : ℝ} (n p : ℕ) (hD : 0 ≤ D) : 0 ≤ Lumen.Avoid.densityError n p D
+'Lumen.Avoid.density_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.combine {n : ℕ} {u b M P E δ K : ℝ} (hb : 0 ≤ b) (hu : 0 < u) (hE : 0 ≤ E)
+  (h₁ : |u ^ (2 * (n + 1)) * P - M| ≤ E * M) (h₂ : b * M ≤ K) (h₃ : |b * M - u ^ (2 * n + 1)| ≤ δ) :
+  |b * u * P - 1| ≤ (K * E + δ) / u ^ (2 * n + 1)
+'Lumen.Avoid.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.with_rounding {p R m k r l n t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R)
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m)
+  (hw : Lumen.Narrow.Windows p R n l t) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D) (second : Bool)
+  (z : Lumen.Law.Letter p R) {F : Finset ℕ} (hz : Lumen.Law.fresh (Lumen.Law.path x w) (2 * r + 2 * k) z)
+  (hf : ↑z ∈ F) :
+  |↑p * ↑R * u * Lumen.Avoid.probability x w k n second z F - 1| ≤
+    (2 * Lumen.Avoid.densityError n p D + Lumen.Avoid.refError p R n F.card D) / u ^ (2 * n + 1)
+'Lumen.Avoid.with_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.precise {p R m k r l n t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R) (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m) (hw : Lumen.Narrow.Windows p R n l t)
+  (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D) (second : Bool)
+  (z : Lumen.Law.Letter p R) {F : Finset ℕ} (hz : Lumen.Law.fresh (Lumen.Law.path x w) (2 * r + 2 * k) z)
+  (hf : ↑z ∈ F) :
+  |↑p * ↑R * u * Lumen.Avoid.probability x w k n second z F - 1| ≤
+    Lumen.Avoid.densityError n p D +
+      (1 + Lumen.Avoid.densityError n p D) * Lumen.Avoid.refError p R n F.card D / u ^ (2 * n + 1)
+'Lumen.Avoid.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.extra_width {p R l n t : ℕ} [NeZero p] [NeZero R] (hw : Lumen.Narrow.Windows p R n l t) (hn : 1 ≤ n) :
+  R * p ≤ p ^ n
+'Lumen.Avoid.extra_width' depends on axioms: [propext, Quot.sound]
+Lumen.Avoid.density_le {D : ℝ} (n p : ℕ) (hd : 0 ≤ D) :
+  2 * Lumen.Avoid.densityError n p D ≤ 8 * ((3 / 2) ^ (2 * (n + 1)) - 1) * ↑(2 * (n + 1)) * (D + 1 / ↑p)
+'Lumen.Avoid.density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.ref_le {p R l n t : ℕ} [NeZero p] [NeZero R] {D : ℝ} {f : ℕ} (hw : Lumen.Narrow.Windows p R n l t)
+  (hn : 1 ≤ n) (hd : 0 ≤ D) (hf : f ≤ n) : Lumen.Avoid.refError p R n f D ≤ (4 + ↑(Lumen.Avoid.cost n n)) * (D + 1 / ↑p)
+'Lumen.Avoid.ref_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Avoid.estimate_five {p R m k r l n t : ℕ} [NeZero p] [NeZero R] {u D : ℝ} (hc : p.Coprime R)
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m) (hk : k + (n + 1) ≤ m)
+  (hw : Lumen.Narrow.Windows p R n l t) (h : Lumen.Fine.Balanced (Lumen.Law.path x w) (2 * r + 2 * k) (2 * (n + 1)) u D)
+  (ht : Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet (Lumen.Law.path x w) (2 * r + 2 * k)) u D) (second : Bool)
+  (z : Lumen.Law.Letter p R) {F : Finset ℕ} (hz : Lumen.Law.fresh (Lumen.Law.path x w) (2 * r + 2 * k) z) (hf : ↑z ∈ F)
+  (hsize : F.card ≤ n) :
+  |↑p * ↑R * u * Lumen.Avoid.probability x w k n second z F - 1| ≤ Lumen.Avoid.constant n * (D + 1 / ↑p)
+'Lumen.Avoid.estimate_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.34 GiB (2451752 KiB), exit 0
+rc 0 end 2026-12-29T11:58:30Z

@@ -1,0 +1,38 @@
+p=67 R=4 n=3 j0=0 F=one win=(1, 2) slot=0 u=lam:1.00000 D=3.345e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=1.3706e-05 precise=2.4100e+01 rounding=3.0679e+01 uniform=5.9478e+02
+p=67 R=4 n=3 j0=0 F=one win=(1, 2) slot=0 u=opt:0.99004 D=1.116e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=9.9491e-03 precise=2.0240e+01 rounding=2.8124e+01 uniform=3.2071e+02
+p=67 R=4 n=3 j0=0 F=one win=(1, 2) slot=1 u=lam:1.00000 D=3.345e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=1.0964e-05 precise=2.4100e+01 rounding=3.0679e+01 uniform=5.9478e+02
+p=67 R=4 n=3 j0=0 F=one win=(1, 2) slot=1 u=opt:0.99004 D=1.116e-02 hyp=True hypAnyF=True |F|=1 |buP-1|=9.9735e-03 precise=2.0240e+01 rounding=2.8124e+01 uniform=3.2071e+02
+p=67 R=4 n=3 j0=0 F=n win=(1, 2) slot=0 u=lam:1.00000 D=3.345e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=4.4789e-02 precise=3.1290e+01 rounding=3.1127e+01 uniform=5.9478e+02
+p=67 R=4 n=3 j0=0 F=n win=(1, 2) slot=0 u=opt:0.99004 D=1.116e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=5.4305e-02 precise=2.6897e+01 rounding=2.8605e+01 uniform=3.2071e+02
+p=67 R=4 n=3 j0=0 F=n win=(1, 2) slot=1 u=lam:1.00000 D=3.345e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=4.4824e-02 precise=3.1290e+01 rounding=3.1127e+01 uniform=5.9478e+02
+p=67 R=4 n=3 j0=0 F=n win=(1, 2) slot=1 u=opt:0.99004 D=1.116e-02 hyp=True hypAnyF=True |F|=3 |buP-1|=5.4340e-02 precise=2.6897e+01 rounding=2.8605e+01 uniform=3.2071e+02
+p=67 R=4 n=3 j0=0 F=big win=(1, 2) slot=0 u=lam:1.00000 D=3.345e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=8.9206e-02 precise=3.8480e+01 rounding=3.1575e+01 uniform=5.9478e+02
+p=67 R=4 n=3 j0=0 F=big win=(1, 2) slot=0 u=opt:0.99004 D=1.116e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=9.8280e-02 precise=3.3555e+01 rounding=2.9085e+01 uniform=3.2071e+02
+p=67 R=4 n=3 j0=0 F=big win=(1, 2) slot=1 u=lam:1.00000 D=3.345e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=8.7854e-02 precise=3.8480e+01 rounding=3.1575e+01 uniform=5.9478e+02
+p=67 R=4 n=3 j0=0 F=big win=(1, 2) slot=1 u=opt:0.99004 D=1.116e-02 hyp=False hypAnyF=True |F|=5 |buP-1|=9.6941e-02 precise=3.3555e+01 rounding=2.9085e+01 uniform=3.2071e+02
+SUMMARY family r4n3 seed 1
+  MUT E at t=T-2 (precise)                      max lhs/rhs = 0.00824026  violations = 0
+  MUT E at t=T-2 (transfer)                     max lhs/rhs = 0.0336903  violations = 0
+  MUT K without (4/3)^N                         max lhs/rhs = 0.00126934  violations = 0
+  MUT b for b*u (precise)                       max lhs/rhs = 0.00265848  violations = 0
+  MUT b for b*u (uniform)                       max lhs/rhs = 0.000139764  violations = 0
+  MUT c without 2n+1 (full_hit lower)           max lhs/rhs = 0.188868  violations = 0
+  MUT c without 2n+1 (reference)                max lhs/rhs = 0.320424  violations = 0
+  MUT delta with 2D (reference)                 max lhs/rhs = 0.277448  violations = 0
+  MUT delta without R/p^n (reference)           max lhs/rhs = 0.260973  violations = 0
+  MUT last pair avoids F (identity M)           max lhs/rhs = 1e+09  violations = 8
+  MUT last pair avoids F (precise)              max lhs/rhs = 0.00334735  violations = 0
+  MUT u^T for u^N (reference)                   max lhs/rhs = 0.260966  violations = 0
+  V<=2                                          max lhs/rhs = 0.500002  violations = 0
+  combine                                       max lhs/rhs = 0.00803591  violations = 0
+  estimate_five                                 max lhs/rhs = 0.000169437  violations = 0
+  extra_width R*p<=p^n                          max lhs/rhs = 0.000891067  violations = 0
+  full_hit lower                                max lhs/rhs = 0.14622  violations = 0
+  full_hit upper                                max lhs/rhs = 0.913131  violations = 0
+  precise                                       max lhs/rhs = 0.0029289  violations = 0
+  prefix |q-u^N|                                max lhs/rhs = 0.260978  violations = 0
+  reference bM<=2                               max lhs/rhs = 0.426739  violations = 0
+  reference |bM-u^N|                            max lhs/rhs = 0.260966  violations = 0
+  rounded |V-1|<=R/p^n                          max lhs/rhs = 0.75  violations = 0
+  transfer                                      max lhs/rhs = 0.0114377  violations = 0
+  with_rounding                                 max lhs/rhs = 0.00337905  violations = 0

@@ -1,0 +1,1104 @@
+---- H1 p27 R1 n1 m4 F={7} second=False z=7 F=[7]
+  P                        1/22 (~0.0454545)
+  one                      1 (~1)
+  H                        7980
+  M                        2660/177147 (~0.0150158)
+  Mroll                    2660/177147 (~0.0150158)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [True]
+  lhs                      1/22 (~0.0454545)
+  with_rounding            255879/24334 (~10.5153)
+  precise                  2014454/328509 (~6.13211)
+  five                     18304/729 (~25.1084)
+  transfer_ok              True
+  bM                       2660/6561 (~0.405426)
+  ref_dev                  4187/19683 (~0.212722)
+  delta                    13/27 (~0.481481)
+  E                        325/108 (~3.00926)
+  q                        2660/6561 (~0.405426)
+  q_dev                    4187/19683 (~0.212722)
+  prefix_rhs               4/9 (~0.444444)
+  mut_2D                   11/27 (~0.407407)
+  mut_c_no_last            1/3 (~0.333333)
+  V                        1 (~1)
+  mut_b_not_bu             5/22 (~0.227273)
+  mut_uT_ref               64381/531441 (~0.121144)
+  mut_delta_noR            254421/24334 (~10.4554)
+  mut_E_T2                 5/9 (~0.555556)
+  mut_K_no43               286/27 (~10.5926)
+  hyp {'u': '23/27 (~0.851852)', 'u_is_lambda': True, 'D': '1/27 (~0.037037)', 'Dbin': '1/27 (~0.037037)', 'Dw': '1/27 (~0.037037)', 'u_ok': True, 'D_ok': True, 'budget_ok': True, 'windows': [(0, 0), (0, 1), (0, 2)], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- H1 p27 R1 n1 m4 F={7} second=True z=7 F=[7]
+  P                        1/22 (~0.0454545)
+  one                      1 (~1)
+  H                        7980
+  M                        2660/177147 (~0.0150158)
+  Mroll                    2660/177147 (~0.0150158)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [True]
+  lhs                      1/22 (~0.0454545)
+  with_rounding            255879/24334 (~10.5153)
+  precise                  2014454/328509 (~6.13211)
+  five                     18304/729 (~25.1084)
+  transfer_ok              True
+  bM                       2660/6561 (~0.405426)
+  ref_dev                  4187/19683 (~0.212722)
+  delta                    13/27 (~0.481481)
+  E                        325/108 (~3.00926)
+  q                        2660/6561 (~0.405426)
+  q_dev                    4187/19683 (~0.212722)
+  prefix_rhs               4/9 (~0.444444)
+  mut_2D                   11/27 (~0.407407)
+  mut_c_no_last            1/3 (~0.333333)
+  V                        1 (~1)
+  mut_b_not_bu             5/22 (~0.227273)
+  mut_uT_ref               64381/531441 (~0.121144)
+  mut_delta_noR            254421/24334 (~10.4554)
+  mut_E_T2                 5/9 (~0.555556)
+  mut_K_no43               286/27 (~10.5926)
+  hyp {'u': '23/27 (~0.851852)', 'u_is_lambda': True, 'D': '1/27 (~0.037037)', 'Dbin': '1/27 (~0.037037)', 'Dw': '1/27 (~0.037037)', 'u_ok': True, 'D_ok': True, 'budget_ok': True, 'windows': [(0, 0), (0, 1), (0, 2)], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- H2 p27 R1 n1 m4 F={7,8} (|F|>n) second=False z=7 F=[7, 8]
+  P                        19/462 (~0.0411255)
+  one                      1 (~1)
+  H                        7220
+  M                        7220/531441 (~0.0135857)
+  Mroll                    7220/531441 (~0.0135857)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [True]
+  lhs                      25/462 (~0.0541126)
+  with_rounding            263169/24334 (~10.8149)
+  precise                  9636101/1314036 (~7.33321)
+  five                     18304/729 (~25.1084)
+  transfer_ok              True
+  bM                       7220/19683 (~0.366814)
+  ref_dev                  1649/6561 (~0.251334)
+  delta                    2/3 (~0.666667)
+  E                        325/108 (~3.00926)
+  q                        7220/19683 (~0.366814)
+  q_dev                    1649/6561 (~0.251334)
+  prefix_rhs               17/27 (~0.62963)
+  mut_2D                   16/27 (~0.592593)
+  mut_c_no_last            14/27 (~0.518519)
+  V                        1 (~1)
+  mut_b_not_bu             17/154 (~0.11039)
+  mut_uT_ref               84901/531441 (~0.159756)
+  mut_delta_noR            261711/24334 (~10.755)
+  mut_E_T2                 5/9 (~0.555556)
+  mut_K_no43               286/27 (~10.5926)
+  hyp {'u': '23/27 (~0.851852)', 'u_is_lambda': True, 'D': '1/27 (~0.037037)', 'Dbin': '1/27 (~0.037037)', 'Dw': '1/27 (~0.037037)', 'u_ok': True, 'D_ok': True, 'budget_ok': True, 'windows': [(0, 0), (0, 1), (0, 2)], 'z_in_S': True, 'z_in_F': True, 'F_le_n': False, 'coprime': True}
+---- H2 p27 R1 n1 m4 F={7,8} (|F|>n) second=True z=7 F=[7, 8]
+  P                        19/462 (~0.0411255)
+  one                      1 (~1)
+  H                        7220
+  M                        7220/531441 (~0.0135857)
+  Mroll                    7220/531441 (~0.0135857)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [True]
+  lhs                      25/462 (~0.0541126)
+  with_rounding            263169/24334 (~10.8149)
+  precise                  9636101/1314036 (~7.33321)
+  five                     18304/729 (~25.1084)
+  transfer_ok              True
+  bM                       7220/19683 (~0.366814)
+  ref_dev                  1649/6561 (~0.251334)
+  delta                    2/3 (~0.666667)
+  E                        325/108 (~3.00926)
+  q                        7220/19683 (~0.366814)
+  q_dev                    1649/6561 (~0.251334)
+  prefix_rhs               17/27 (~0.62963)
+  mut_2D                   16/27 (~0.592593)
+  mut_c_no_last            14/27 (~0.518519)
+  V                        1 (~1)
+  mut_b_not_bu             17/154 (~0.11039)
+  mut_uT_ref               84901/531441 (~0.159756)
+  mut_delta_noR            261711/24334 (~10.755)
+  mut_E_T2                 5/9 (~0.555556)
+  mut_K_no43               286/27 (~10.5926)
+  hyp {'u': '23/27 (~0.851852)', 'u_is_lambda': True, 'D': '1/27 (~0.037037)', 'Dbin': '1/27 (~0.037037)', 'Dw': '1/27 (~0.037037)', 'u_ok': True, 'D_ok': True, 'budget_ok': True, 'windows': [(0, 0), (0, 1), (0, 2)], 'z_in_S': True, 'z_in_F': True, 'F_le_n': False, 'coprime': True}
+---- H3 p27 R1 n1 m4 F={8} (z not in F) second=False z=7 F=[8]
+  P                        19/462 (~0.0411255)
+  one                      1 (~1)
+  H                        7220
+  M                        7220/531441 (~0.0135857)
+  Mroll                    7220/531441 (~0.0135857)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [True]
+  lhs                      25/462 (~0.0541126)
+  with_rounding            255879/24334 (~10.5153)
+  precise                  2014454/328509 (~6.13211)
+  five                     18304/729 (~25.1084)
+  transfer_ok              True
+  bM                       7220/19683 (~0.366814)
+  ref_dev                  1649/6561 (~0.251334)
+  delta                    13/27 (~0.481481)
+  E                        325/108 (~3.00926)
+  q                        7220/19683 (~0.366814)
+  q_dev                    1649/6561 (~0.251334)
+  prefix_rhs               4/9 (~0.444444)
+  mut_2D                   11/27 (~0.407407)
+  mut_c_no_last            1/3 (~0.333333)
+  V                        1 (~1)
+  mut_b_not_bu             17/154 (~0.11039)
+  mut_uT_ref               84901/531441 (~0.159756)
+  mut_delta_noR            254421/24334 (~10.4554)
+  mut_E_T2                 5/9 (~0.555556)
+  mut_K_no43               286/27 (~10.5926)
+  hyp {'u': '23/27 (~0.851852)', 'u_is_lambda': True, 'D': '1/27 (~0.037037)', 'Dbin': '1/27 (~0.037037)', 'Dw': '1/27 (~0.037037)', 'u_ok': True, 'D_ok': True, 'budget_ok': True, 'windows': [(0, 0), (0, 1), (0, 2)], 'z_in_S': True, 'z_in_F': False, 'F_le_n': True, 'coprime': True}
+---- H3 p27 R1 n1 m4 F={8} (z not in F) second=True z=7 F=[8]
+  P                        19/462 (~0.0411255)
+  one                      1 (~1)
+  H                        7220
+  M                        7220/531441 (~0.0135857)
+  Mroll                    7220/531441 (~0.0135857)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [True]
+  lhs                      25/462 (~0.0541126)
+  with_rounding            255879/24334 (~10.5153)
+  precise                  2014454/328509 (~6.13211)
+  five                     18304/729 (~25.1084)
+  transfer_ok              True
+  bM                       7220/19683 (~0.366814)
+  ref_dev                  1649/6561 (~0.251334)
+  delta                    13/27 (~0.481481)
+  E                        325/108 (~3.00926)
+  q                        7220/19683 (~0.366814)
+  q_dev                    1649/6561 (~0.251334)
+  prefix_rhs               4/9 (~0.444444)
+  mut_2D                   11/27 (~0.407407)
+  mut_c_no_last            1/3 (~0.333333)
+  V                        1 (~1)
+  mut_b_not_bu             17/154 (~0.11039)
+  mut_uT_ref               84901/531441 (~0.159756)
+  mut_delta_noR            254421/24334 (~10.4554)
+  mut_E_T2                 5/9 (~0.555556)
+  mut_K_no43               286/27 (~10.5926)
+  hyp {'u': '23/27 (~0.851852)', 'u_is_lambda': True, 'D': '1/27 (~0.037037)', 'Dbin': '1/27 (~0.037037)', 'Dw': '1/27 (~0.037037)', 'u_ok': True, 'D_ok': True, 'budget_ok': True, 'windows': [(0, 0), (0, 1), (0, 2)], 'z_in_S': True, 'z_in_F': False, 'F_le_n': True, 'coprime': True}
+---- H4 p31 R1 n1 m2 r0 k0 second=False z=7 F=[7]
+  P                        1/30 (~0.0333333)
+  one                      1 (~1)
+  H                        21924
+  M                        21924/923521 (~0.0237396)
+  Mroll                    21924/923521 (~0.0237396)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [True]
+  lhs                      1/30 (~0.0333333)
+  with_rounding            351/62 (~5.66129)
+  precise                  3978/961 (~4.13944)
+  five                     18304/837 (~21.8686)
+  transfer_ok              True
+  bM                       21924/29791 (~0.735927)
+  ref_dev                  7867/29791 (~0.264073)
+  delta                    13/31 (~0.419355)
+  E                        325/124 (~2.62097)
+  q                        21924/29791 (~0.735927)
+  q_dev                    7867/29791 (~0.264073)
+  prefix_rhs               12/31 (~0.387097)
+  mut_2D                   11/31 (~0.354839)
+  mut_c_no_last            9/31 (~0.290323)
+  V                        1 (~1)
+  mut_b_not_bu             1/30 (~0.0333333)
+  mut_uT_ref               7867/29791 (~0.264073)
+  mut_delta_noR            349/62 (~5.62903)
+  mut_E_T2                 15/31 (~0.483871)
+  mut_K_no43               286/31 (~9.22581)
+  hyp {'u': '1 (~1)', 'u_is_lambda': True, 'D': '1/31 (~0.0322581)', 'Dbin': '1/31 (~0.0322581)', 'Dw': '1/31 (~0.0322581)', 'u_ok': True, 'D_ok': True, 'budget_ok': True, 'windows': [(0, 0), (0, 1), (0, 2)], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- H4 p31 R1 n1 m2 r0 k0 second=True z=7 F=[7]
+  P                        1/30 (~0.0333333)
+  one                      1 (~1)
+  H                        21924
+  M                        21924/923521 (~0.0237396)
+  Mroll                    21924/923521 (~0.0237396)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [True]
+  lhs                      1/30 (~0.0333333)
+  with_rounding            351/62 (~5.66129)
+  precise                  3978/961 (~4.13944)
+  five                     18304/837 (~21.8686)
+  transfer_ok              True
+  bM                       21924/29791 (~0.735927)
+  ref_dev                  7867/29791 (~0.264073)
+  delta                    13/31 (~0.419355)
+  E                        325/124 (~2.62097)
+  q                        21924/29791 (~0.735927)
+  q_dev                    7867/29791 (~0.264073)
+  prefix_rhs               12/31 (~0.387097)
+  mut_2D                   11/31 (~0.354839)
+  mut_c_no_last            9/31 (~0.290323)
+  V                        1 (~1)
+  mut_b_not_bu             1/30 (~0.0333333)
+  mut_uT_ref               7867/29791 (~0.264073)
+  mut_delta_noR            349/62 (~5.62903)
+  mut_E_T2                 15/31 (~0.483871)
+  mut_K_no43               286/31 (~9.22581)
+  hyp {'u': '1 (~1)', 'u_is_lambda': True, 'D': '1/31 (~0.0322581)', 'Dbin': '1/31 (~0.0322581)', 'Dw': '1/31 (~0.0322581)', 'u_ok': True, 'D_ok': True, 'budget_ok': True, 'windows': [(0, 0), (0, 1), (0, 2)], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O1 p5 R6 n1 m4 second=False z=7 F=[7]
+  P                        1/12 (~0.0833333)
+  one                      1 (~1)
+  H                        18
+  M                        18/625 (~0.0288)
+  Mroll                    18/625 (~0.0288)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      7/6 (~1.16667)
+  with_rounding            403425/4394 (~91.8127)
+  precise                  7083325/26364 (~268.674)
+  five                     146432/405 (~361.56)
+  transfer_ok              True
+  bM                       108/125 (~0.864)
+  ref_dev                  719/3375 (~0.213037)
+  delta                    28/5 (~5.6)
+  E                        325/12 (~27.0833)
+  q                        18/25 (~0.72)
+  q_dev                    233/3375 (~0.069037)
+  prefix_rhs               22/5 (~4.4)
+  mut_2D                   53/15 (~3.53333)
+  mut_c_no_last            19/5 (~3.8)
+  V                        6/5 (~1.2)
+  mut_b_not_bu             3/2 (~1.5)
+  mut_uT_ref               15179/50625 (~0.299832)
+  mut_delta_noR            395325/4394 (~89.9693)
+  mut_E_T2                 19/3 (~6.33333)
+  mut_K_no43               2288/15 (~152.533)
+  hyp {'u': '13/15 (~0.866667)', 'u_is_lambda': True, 'D': '13/15 (~0.866667)', 'Dbin': '2/15 (~0.133333)', 'Dw': '13/15 (~0.866667)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O1 p5 R6 n1 m4 second=True z=7 F=[7]
+  P                        1/20 (~0.05)
+  one                      1 (~1)
+  H                        10
+  M                        2/125 (~0.016)
+  Mroll                    2/125 (~0.016)
+  identity                 True
+  mutant_noswap_identity   False
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      3/10 (~0.3)
+  with_rounding            403425/4394 (~91.8127)
+  precise                  7083325/26364 (~268.674)
+  five                     146432/405 (~361.56)
+  transfer_ok              True
+  bM                       12/25 (~0.48)
+  ref_dev                  577/3375 (~0.170963)
+  delta                    28/5 (~5.6)
+  E                        325/12 (~27.0833)
+  q                        2/5 (~0.4)
+  q_dev                    847/3375 (~0.250963)
+  prefix_rhs               22/5 (~4.4)
+  mut_2D                   53/15 (~3.53333)
+  mut_c_no_last            19/5 (~3.8)
+  V                        6/5 (~1.2)
+  mut_b_not_bu             1/2 (~0.5)
+  mut_uT_ref               4261/50625 (~0.0841679)
+  mut_delta_noR            395325/4394 (~89.9693)
+  mut_E_T2                 19/3 (~6.33333)
+  mut_K_no43               2288/15 (~152.533)
+  hyp {'u': '13/15 (~0.866667)', 'u_is_lambda': True, 'D': '13/15 (~0.866667)', 'Dbin': '2/15 (~0.133333)', 'Dw': '13/15 (~0.866667)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O2 p7 R4 n1 m4 second=False z=9 F=[9]
+  P                        1/30 (~0.0333333)
+  one                      1 (~1)
+  H                        24
+  M                        24/2401 (~0.00999584)
+  Mroll                    24/2401 (~0.00999584)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1/5 (~0.2)
+  with_rounding            5047/96 (~52.5729)
+  precise                  2175149/24192 (~89.9119)
+  five                     4576/27 (~169.481)
+  transfer_ok              True
+  bM                       96/343 (~0.279883)
+  ref_dev                  120/343 (~0.349854)
+  delta                    41/14 (~2.92857)
+  E                        845/56 (~15.0893)
+  q                        12/49 (~0.244898)
+  q_dev                    132/343 (~0.38484)
+  prefix_rhs               33/14 (~2.35714)
+  mut_2D                   2 (~2)
+  mut_c_no_last            27/14 (~1.92857)
+  V                        8/7 (~1.14286)
+  mut_b_not_bu             1/15 (~0.0666667)
+  mut_uT_ref               624/2401 (~0.259892)
+  mut_delta_noR            44639/864 (~51.6655)
+  mut_E_T2                 45/14 (~3.21429)
+  mut_K_no43               143/2 (~71.5)
+  hyp {'u': '6/7 (~0.857143)', 'u_is_lambda': True, 'D': '5/14 (~0.357143)', 'Dbin': '1/7 (~0.142857)', 'Dw': '5/14 (~0.357143)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O2 p7 R4 n1 m4 second=True z=9 F=[9]
+  P                        1/30 (~0.0333333)
+  one                      1 (~1)
+  H                        26
+  M                        26/2401 (~0.0108288)
+  Mroll                    26/2401 (~0.0108288)
+  identity                 True
+  mutant_noswap_identity   False
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1/5 (~0.2)
+  with_rounding            5047/96 (~52.5729)
+  precise                  2175149/24192 (~89.9119)
+  five                     4576/27 (~169.481)
+  transfer_ok              True
+  bM                       104/343 (~0.303207)
+  ref_dev                  16/49 (~0.326531)
+  delta                    41/14 (~2.92857)
+  E                        845/56 (~15.0893)
+  q                        13/49 (~0.265306)
+  q_dev                    125/343 (~0.364431)
+  prefix_rhs               33/14 (~2.35714)
+  mut_2D                   2 (~2)
+  mut_c_no_last            27/14 (~1.92857)
+  V                        8/7 (~1.14286)
+  mut_b_not_bu             1/15 (~0.0666667)
+  mut_uT_ref               568/2401 (~0.236568)
+  mut_delta_noR            44639/864 (~51.6655)
+  mut_E_T2                 45/14 (~3.21429)
+  mut_K_no43               143/2 (~71.5)
+  hyp {'u': '6/7 (~0.857143)', 'u_is_lambda': True, 'D': '5/14 (~0.357143)', 'Dbin': '1/7 (~0.142857)', 'Dw': '5/14 (~0.357143)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O3 p9 R2 n1 m4 second=False z=7 F=[7]
+  P                        1/14 (~0.0714286)
+  one                      1 (~1)
+  H                        72
+  M                        8/729 (~0.0109739)
+  Mroll                    8/729 (~0.0109739)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      0 (~0)
+  with_rounding            80109/1715 (~46.7108)
+  precise                  159193/3087 (~51.5688)
+  five                     118976/1215 (~97.9226)
+  transfer_ok              True
+  bM                       16/81 (~0.197531)
+  ref_dev                  199/729 (~0.272977)
+  delta                    79/45 (~1.75556)
+  E                        91/9 (~10.1111)
+  q                        2/9 (~0.222222)
+  q_dev                    181/729 (~0.248285)
+  prefix_rhs               23/15 (~1.53333)
+  mut_2D                   61/45 (~1.35556)
+  mut_c_no_last            6/5 (~1.2)
+  V                        8/9 (~0.888889)
+  mut_b_not_bu             2/7 (~0.285714)
+  mut_uT_ref               1105/6561 (~0.168419)
+  mut_delta_noR            79299/1715 (~46.2385)
+  mut_E_T2                 2 (~2)
+  mut_K_no43               1859/45 (~41.3111)
+  hyp {'u': '7/9 (~0.777778)', 'u_is_lambda': True, 'D': '8/45 (~0.177778)', 'Dbin': '1/9 (~0.111111)', 'Dw': '8/45 (~0.177778)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O3 p9 R2 n1 m4 second=True z=7 F=[7]
+  P                        1/14 (~0.0714286)
+  one                      1 (~1)
+  H                        72
+  M                        8/729 (~0.0109739)
+  Mroll                    8/729 (~0.0109739)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      0 (~0)
+  with_rounding            80109/1715 (~46.7108)
+  precise                  159193/3087 (~51.5688)
+  five                     118976/1215 (~97.9226)
+  transfer_ok              True
+  bM                       16/81 (~0.197531)
+  ref_dev                  199/729 (~0.272977)
+  delta                    79/45 (~1.75556)
+  E                        91/9 (~10.1111)
+  q                        2/9 (~0.222222)
+  q_dev                    181/729 (~0.248285)
+  prefix_rhs               23/15 (~1.53333)
+  mut_2D                   61/45 (~1.35556)
+  mut_c_no_last            6/5 (~1.2)
+  V                        8/9 (~0.888889)
+  mut_b_not_bu             2/7 (~0.285714)
+  mut_uT_ref               1105/6561 (~0.168419)
+  mut_delta_noR            79299/1715 (~46.2385)
+  mut_E_T2                 2 (~2)
+  mut_K_no43               1859/45 (~41.3111)
+  hyp {'u': '7/9 (~0.777778)', 'u_is_lambda': True, 'D': '8/45 (~0.177778)', 'Dbin': '1/9 (~0.111111)', 'Dw': '8/45 (~0.177778)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O4 p5 R6 n2 m4 second=False z=7 F=[7, 8]
+  P                        113/2304 (~0.0490451)
+  one                      1 (~1)
+  H                        101
+  M                        101/15625 (~0.006464)
+  Mroll                    101/15625 (~0.006464)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      317/1152 (~0.275174)
+  with_rounding            1548115875/5940688 (~260.595)
+  precise                  975403572889/1069323840 (~912.169)
+  five                     18422656/18225 (~1010.85)
+  transfer_ok              True
+  bM                       606/3125 (~0.19392)
+  ref_dev                  44807/151875 (~0.295026)
+  delta                    1019/150 (~6.79333)
+  E                        86849/1440 (~60.3118)
+  q                        101/500 (~0.202)
+  q_dev                    871597/3037500 (~0.286946)
+  prefix_rhs               983/150 (~6.55333)
+  mut_2D                   1418/225 (~6.30222)
+  mut_c_no_last            833/150 (~5.55333)
+  V                        24/25 (~0.96)
+  mut_b_not_bu             181/384 (~0.471354)
+  mut_uT_ref               2617939/11390625 (~0.229833)
+  mut_delta_noR            1545199875/5940688 (~260.105)
+  mut_E_T2                 6149/360 (~17.0806)
+  mut_K_no43               143927/600 (~239.878)
+  hyp {'u': '13/15 (~0.866667)', 'u_is_lambda': True, 'D': '113/450 (~0.251111)', 'Dbin': '2/15 (~0.133333)', 'Dw': '113/450 (~0.251111)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O4 p5 R6 n2 m4 second=True z=7 F=[7, 8]
+  P                        113/2304 (~0.0490451)
+  one                      1 (~1)
+  H                        101
+  M                        101/15625 (~0.006464)
+  Mroll                    101/15625 (~0.006464)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      317/1152 (~0.275174)
+  with_rounding            1548115875/5940688 (~260.595)
+  precise                  975403572889/1069323840 (~912.169)
+  five                     18422656/18225 (~1010.85)
+  transfer_ok              True
+  bM                       606/3125 (~0.19392)
+  ref_dev                  44807/151875 (~0.295026)
+  delta                    1019/150 (~6.79333)
+  E                        86849/1440 (~60.3118)
+  q                        101/500 (~0.202)
+  q_dev                    871597/3037500 (~0.286946)
+  prefix_rhs               983/150 (~6.55333)
+  mut_2D                   1418/225 (~6.30222)
+  mut_c_no_last            833/150 (~5.55333)
+  V                        24/25 (~0.96)
+  mut_b_not_bu             181/384 (~0.471354)
+  mut_uT_ref               2617939/11390625 (~0.229833)
+  mut_delta_noR            1545199875/5940688 (~260.105)
+  mut_E_T2                 6149/360 (~17.0806)
+  mut_K_no43               143927/600 (~239.878)
+  hyp {'u': '13/15 (~0.866667)', 'u_is_lambda': True, 'D': '113/450 (~0.251111)', 'Dbin': '2/15 (~0.133333)', 'Dw': '113/450 (~0.251111)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O5 p7 R4 n2 m3 r0 k0 second=False z=7 F=[6, 7]
+  P                        593/20580 (~0.0288144)
+  one                      1 (~1)
+  H                        1571
+  M                        1571/117649 (~0.0133533)
+  Mroll                    1571/117649 (~0.0133533)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      142/735 (~0.193197)
+  with_rounding            19987/196 (~101.974)
+  precise                  5014519/16562 (~302.773)
+  five                     7441664/7371 (~1009.59)
+  transfer_ok              True
+  bM                       6284/16807 (~0.373892)
+  ref_dev                  10523/16807 (~0.626108)
+  delta                    3279/637 (~5.14757)
+  E                        5035/104 (~48.4135)
+  q                        1571/4116 (~0.381681)
+  q_dev                    2545/4116 (~0.618319)
+  prefix_rhs               461/91 (~5.06593)
+  mut_2D                   433/91 (~4.75824)
+  mut_c_no_last            396/91 (~4.35165)
+  V                        48/49 (~0.979592)
+  mut_b_not_bu             142/735 (~0.193197)
+  mut_uT_ref               10523/16807 (~0.626108)
+  mut_delta_noR            2853/28 (~101.893)
+  mut_E_T2                 100/7 (~14.2857)
+  mut_K_no43               87207/364 (~239.58)
+  hyp {'u': '1 (~1)', 'u_is_lambda': True, 'D': '4/13 (~0.307692)', 'Dbin': '1/7 (~0.142857)', 'Dw': '4/13 (~0.307692)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O5 p7 R4 n2 m3 r0 k0 second=True z=7 F=[6, 7]
+  P                        197/6174 (~0.031908)
+  one                      1 (~1)
+  H                        1725
+  M                        1725/117649 (~0.0146623)
+  Mroll                    1725/117649 (~0.0146623)
+  identity                 True
+  mutant_noswap_identity   False
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      47/441 (~0.106576)
+  with_rounding            19987/196 (~101.974)
+  precise                  5014519/16562 (~302.773)
+  five                     7441664/7371 (~1009.59)
+  transfer_ok              True
+  bM                       6900/16807 (~0.410543)
+  ref_dev                  9907/16807 (~0.589457)
+  delta                    3279/637 (~5.14757)
+  E                        5035/104 (~48.4135)
+  q                        575/1372 (~0.419096)
+  q_dev                    797/1372 (~0.580904)
+  prefix_rhs               461/91 (~5.06593)
+  mut_2D                   433/91 (~4.75824)
+  mut_c_no_last            396/91 (~4.35165)
+  V                        48/49 (~0.979592)
+  mut_b_not_bu             47/441 (~0.106576)
+  mut_uT_ref               9907/16807 (~0.589457)
+  mut_delta_noR            2853/28 (~101.893)
+  mut_E_T2                 100/7 (~14.2857)
+  mut_K_no43               87207/364 (~239.58)
+  hyp {'u': '1 (~1)', 'u_is_lambda': True, 'D': '4/13 (~0.307692)', 'Dbin': '1/7 (~0.142857)', 'Dw': '4/13 (~0.307692)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O6 p5 R4 n2 m5 k2 second=False z=7 F=[7]
+  P                        1/24 (~0.0416667)
+  one                      5/9 (~0.555556)
+  H                        15
+  M                        3/3125 (~0.00096)
+  Mroll                    3/3125 (~0.00096)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      5/12 (~0.416667)
+  with_rounding            84912875/117649 (~721.748)
+  precise                  63006727373/37647680 (~1673.59)
+  five                     12841408/14175 (~905.919)
+  transfer_ok              True
+  bM                       12/625 (~0.0192)
+  ref_dev                  14887/100000 (~0.14887)
+  delta                    3201/700 (~4.57286)
+  E                        18677/320 (~58.3656)
+  q                        1/50 (~0.02)
+  q_dev                    14807/100000 (~0.14807)
+  prefix_rhs               3089/700 (~4.41286)
+  mut_2D                   1473/350 (~4.20857)
+  mut_c_no_last            2389/700 (~3.41286)
+  V                        24/25 (~0.96)
+  mut_b_not_bu             1/6 (~0.166667)
+  mut_uT_ref               98449/1000000 (~0.098449)
+  mut_delta_noR            84800875/117649 (~720.796)
+  mut_E_T2                 9139/560 (~16.3196)
+  mut_K_no43               601941/2800 (~214.979)
+  hyp {'u': '7/10 (~0.7)', 'u_is_lambda': True, 'D': '143/700 (~0.204286)', 'Dbin': '1/10 (~0.1)', 'Dw': '143/700 (~0.204286)', 'u_ok': False, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- O6 p5 R4 n2 m5 k2 second=True z=7 F=[7]
+  P                        1/24 (~0.0416667)
+  one                      5/9 (~0.555556)
+  H                        15
+  M                        3/3125 (~0.00096)
+  Mroll                    3/3125 (~0.00096)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      5/12 (~0.416667)
+  with_rounding            84912875/117649 (~721.748)
+  precise                  63006727373/37647680 (~1673.59)
+  five                     12841408/14175 (~905.919)
+  transfer_ok              True
+  bM                       12/625 (~0.0192)
+  ref_dev                  14887/100000 (~0.14887)
+  delta                    3201/700 (~4.57286)
+  E                        18677/320 (~58.3656)
+  q                        1/50 (~0.02)
+  q_dev                    14807/100000 (~0.14807)
+  prefix_rhs               3089/700 (~4.41286)
+  mut_2D                   1473/350 (~4.20857)
+  mut_c_no_last            2389/700 (~3.41286)
+  V                        24/25 (~0.96)
+  mut_b_not_bu             1/6 (~0.166667)
+  mut_uT_ref               98449/1000000 (~0.098449)
+  mut_delta_noR            84800875/117649 (~720.796)
+  mut_E_T2                 9139/560 (~16.3196)
+  mut_K_no43               601941/2800 (~214.979)
+  hyp {'u': '7/10 (~0.7)', 'u_is_lambda': True, 'D': '143/700 (~0.204286)', 'Dbin': '1/10 (~0.1)', 'Dw': '143/700 (~0.204286)', 'u_ok': False, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- G1 gcd>1 p4 R2 n1 m3 second=False z=7 F=[7]
+  P                        0 (~0)
+  one                      0 (~0)
+  H                        0
+  M                        0 (~0)
+  Mroll                    0 (~0)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1 (~1)
+  with_rounding            424 (~424)
+  precise                  7097/8 (~887.125)
+  five                     2288/9 (~254.222)
+  transfer_ok              True
+  bM                       0 (~0)
+  ref_dev                  1/8 (~0.125)
+  delta                    17/4 (~4.25)
+  E                        195/8 (~24.375)
+  q                        0 (~0)
+  q_dev                    1/8 (~0.125)
+  prefix_rhs               15/4 (~3.75)
+  mut_2D                   13/4 (~3.25)
+  mut_c_no_last            3 (~3)
+  V                        1 (~1)
+  mut_b_not_bu             1 (~1)
+  mut_uT_ref               1/16 (~0.0625)
+  mut_delta_noR            420 (~420)
+  mut_E_T2                 5 (~5)
+  mut_K_no43               429/4 (~107.25)
+  hyp {'u': '1/2 (~0.5)', 'u_is_lambda': True, 'D': '1/2 (~0.5)', 'Dbin': '1/4 (~0.25)', 'Dw': '1/2 (~0.5)', 'u_ok': False, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': False}
+---- G1 gcd>1 p4 R2 n1 m3 second=True z=7 F=[7]
+  P                        0 (~0)
+  one                      0 (~0)
+  H                        0
+  M                        0 (~0)
+  Mroll                    0 (~0)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1 (~1)
+  with_rounding            424 (~424)
+  precise                  7097/8 (~887.125)
+  five                     2288/9 (~254.222)
+  transfer_ok              True
+  bM                       0 (~0)
+  ref_dev                  1/8 (~0.125)
+  delta                    17/4 (~4.25)
+  E                        195/8 (~24.375)
+  q                        0 (~0)
+  q_dev                    1/8 (~0.125)
+  prefix_rhs               15/4 (~3.75)
+  mut_2D                   13/4 (~3.25)
+  mut_c_no_last            3 (~3)
+  V                        1 (~1)
+  mut_b_not_bu             1 (~1)
+  mut_uT_ref               1/16 (~0.0625)
+  mut_delta_noR            420 (~420)
+  mut_E_T2                 5 (~5)
+  mut_K_no43               429/4 (~107.25)
+  hyp {'u': '1/2 (~0.5)', 'u_is_lambda': True, 'D': '1/2 (~0.5)', 'Dbin': '1/4 (~0.25)', 'Dw': '1/2 (~0.5)', 'u_ok': False, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': False}
+---- G2 gcd>1 p6 R3 n1 m3 second=False z=7 F=[7]
+  P                        0 (~0)
+  one                      0 (~0)
+  H                        0
+  M                        0 (~0)
+  Mroll                    0 (~0)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1 (~1)
+  with_rounding            97767/1372 (~71.2587)
+  precise                  5620217/49392 (~113.788)
+  five                     36608/243 (~150.65)
+  transfer_ok              True
+  bM                       0 (~0)
+  ref_dev                  343/729 (~0.470508)
+  delta                    17/6 (~2.83333)
+  E                        1105/72 (~15.3472)
+  q                        0 (~0)
+  q_dev                    343/729 (~0.470508)
+  prefix_rhs               7/3 (~2.33333)
+  mut_2D                   37/18 (~2.05556)
+  mut_c_no_last            11/6 (~1.83333)
+  V                        1 (~1)
+  mut_b_not_bu             1 (~1)
+  mut_uT_ref               2401/6561 (~0.36595)
+  mut_delta_noR            96309/1372 (~70.1961)
+  mut_E_T2                 55/18 (~3.05556)
+  mut_K_no43               572/9 (~63.5556)
+  hyp {'u': '7/9 (~0.777778)', 'u_is_lambda': True, 'D': '5/18 (~0.277778)', 'Dbin': '1/9 (~0.111111)', 'Dw': '5/18 (~0.277778)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': False}
+---- G2 gcd>1 p6 R3 n1 m3 second=True z=7 F=[7]
+  P                        0 (~0)
+  one                      0 (~0)
+  H                        0
+  M                        0 (~0)
+  Mroll                    0 (~0)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1 (~1)
+  with_rounding            97767/1372 (~71.2587)
+  precise                  5620217/49392 (~113.788)
+  five                     36608/243 (~150.65)
+  transfer_ok              True
+  bM                       0 (~0)
+  ref_dev                  343/729 (~0.470508)
+  delta                    17/6 (~2.83333)
+  E                        1105/72 (~15.3472)
+  q                        0 (~0)
+  q_dev                    343/729 (~0.470508)
+  prefix_rhs               7/3 (~2.33333)
+  mut_2D                   37/18 (~2.05556)
+  mut_c_no_last            11/6 (~1.83333)
+  V                        1 (~1)
+  mut_b_not_bu             1 (~1)
+  mut_uT_ref               2401/6561 (~0.36595)
+  mut_delta_noR            96309/1372 (~70.1961)
+  mut_E_T2                 55/18 (~3.05556)
+  mut_K_no43               572/9 (~63.5556)
+  hyp {'u': '7/9 (~0.777778)', 'u_is_lambda': True, 'D': '5/18 (~0.277778)', 'Dbin': '1/9 (~0.111111)', 'Dw': '5/18 (~0.277778)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': False}
+---- Z1 z not in S p7 R4 n1 second=False z=2 F=[2]
+  P                        0 (~0)
+  one                      1 (~1)
+  H                        0
+  M                        0 (~0)
+  Mroll                    0 (~0)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1 (~1)
+  with_rounding            5047/96 (~52.5729)
+  precise                  2175149/24192 (~89.9119)
+  five                     4576/27 (~169.481)
+  transfer_ok              True
+  bM                       0 (~0)
+  ref_dev                  216/343 (~0.629738)
+  delta                    41/14 (~2.92857)
+  E                        845/56 (~15.0893)
+  q                        0 (~0)
+  q_dev                    216/343 (~0.629738)
+  prefix_rhs               33/14 (~2.35714)
+  mut_2D                   2 (~2)
+  mut_c_no_last            27/14 (~1.92857)
+  V                        8/7 (~1.14286)
+  mut_b_not_bu             1 (~1)
+  mut_uT_ref               1296/2401 (~0.539775)
+  mut_delta_noR            44639/864 (~51.6655)
+  mut_E_T2                 45/14 (~3.21429)
+  mut_K_no43               143/2 (~71.5)
+  hyp {'u': '6/7 (~0.857143)', 'u_is_lambda': True, 'D': '5/14 (~0.357143)', 'Dbin': '1/7 (~0.142857)', 'Dw': '5/14 (~0.357143)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': False, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- Z1 z not in S p7 R4 n1 second=True z=2 F=[2]
+  P                        0 (~0)
+  one                      1 (~1)
+  H                        0
+  M                        0 (~0)
+  Mroll                    0 (~0)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1 (~1)
+  with_rounding            5047/96 (~52.5729)
+  precise                  2175149/24192 (~89.9119)
+  five                     4576/27 (~169.481)
+  transfer_ok              True
+  bM                       0 (~0)
+  ref_dev                  216/343 (~0.629738)
+  delta                    41/14 (~2.92857)
+  E                        845/56 (~15.0893)
+  q                        0 (~0)
+  q_dev                    216/343 (~0.629738)
+  prefix_rhs               33/14 (~2.35714)
+  mut_2D                   2 (~2)
+  mut_c_no_last            27/14 (~1.92857)
+  V                        4/7 (~0.571429)
+  mut_b_not_bu             1 (~1)
+  mut_uT_ref               1296/2401 (~0.539775)
+  mut_delta_noR            44639/864 (~51.6655)
+  mut_E_T2                 45/14 (~3.21429)
+  mut_K_no43               143/2 (~71.5)
+  hyp {'u': '6/7 (~0.857143)', 'u_is_lambda': True, 'D': '5/14 (~0.357143)', 'Dbin': '1/7 (~0.142857)', 'Dw': '5/14 (~0.357143)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': False, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- CK p5 R12 n1 z29 (check.py history) second=False z=29 F=[29]
+  P                        0 (~0)
+  one                      1 (~1)
+  H                        0
+  M                        0 (~0)
+  Mroll                    0 (~0)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1 (~1)
+  with_rounding            106875/1372 (~77.8972)
+  precise                  93839/336 (~279.283)
+  five                     155584/405 (~384.158)
+  transfer_ok              True
+  bM                       0 (~0)
+  ref_dev                  2744/3375 (~0.813037)
+  delta                    7 (~7)
+  E                        169/6 (~28.1667)
+  mut_b_not_bu             1 (~1)
+  mut_uT_ref               38416/50625 (~0.758835)
+  mut_delta_noR            102825/1372 (~74.9453)
+  mut_E_T2                 20/3 (~6.66667)
+  mut_K_no43               2431/15 (~162.067)
+  hyp {'u': '14/15 (~0.933333)', 'u_is_lambda': True, 'D': '14/15 (~0.933333)', 'Dbin': '2/15 (~0.133333)', 'Dw': '14/15 (~0.933333)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- CK p5 R12 n1 z29 (check.py history) second=True z=29 F=[29]
+  P                        0 (~0)
+  one                      1 (~1)
+  H                        0
+  M                        0 (~0)
+  Mroll                    0 (~0)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1 (~1)
+  with_rounding            106875/1372 (~77.8972)
+  precise                  93839/336 (~279.283)
+  five                     155584/405 (~384.158)
+  transfer_ok              True
+  bM                       0 (~0)
+  ref_dev                  2744/3375 (~0.813037)
+  delta                    7 (~7)
+  E                        169/6 (~28.1667)
+  mut_b_not_bu             1 (~1)
+  mut_uT_ref               38416/50625 (~0.758835)
+  mut_delta_noR            102825/1372 (~74.9453)
+  mut_E_T2                 20/3 (~6.66667)
+  mut_K_no43               2431/15 (~162.067)
+  hyp {'u': '14/15 (~0.933333)', 'u_is_lambda': True, 'D': '14/15 (~0.933333)', 'Dbin': '2/15 (~0.133333)', 'Dw': '14/15 (~0.933333)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- CK p5 R4 n1 z19 (check.py history) second=False z=19 F=[19]
+  P                        1/12 (~0.0833333)
+  one                      5/6 (~0.833333)
+  H                        4
+  M                        4/625 (~0.0064)
+  Mroll                    4/625 (~0.0064)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1/3 (~0.333333)
+  with_rounding            7125/64 (~111.328)
+  precise                  18539/64 (~289.672)
+  five                     9152/27 (~338.963)
+  transfer_ok              True
+  bM                       16/125 (~0.128)
+  ref_dev                  48/125 (~0.384)
+  delta                    5 (~5)
+  E                        26 (~26)
+  q                        2/25 (~0.08)
+  q_dev                    54/125 (~0.432)
+  prefix_rhs               21/5 (~4.2)
+  mut_2D                   17/5 (~3.4)
+  mut_c_no_last            18/5 (~3.6)
+  V                        8/5 (~1.6)
+  mut_b_not_bu             2/3 (~0.666667)
+  mut_uT_ref               176/625 (~0.2816)
+  mut_delta_noR            7025/64 (~109.766)
+  mut_E_T2                 6 (~6)
+  mut_K_no43               143 (~143)
+  hyp {'u': '4/5 (~0.8)', 'u_is_lambda': True, 'D': '4/5 (~0.8)', 'Dbin': '1/5 (~0.2)', 'Dw': '4/5 (~0.8)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- CK p5 R4 n1 z19 (check.py history) second=True z=19 F=[19]
+  P                        1/12 (~0.0833333)
+  one                      5/6 (~0.833333)
+  H                        7
+  M                        7/625 (~0.0112)
+  Mroll                    7/625 (~0.0112)
+  identity                 True
+  mutant_noswap_identity   False
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1/3 (~0.333333)
+  with_rounding            7125/64 (~111.328)
+  precise                  18539/64 (~289.672)
+  five                     9152/27 (~338.963)
+  transfer_ok              True
+  bM                       28/125 (~0.224)
+  ref_dev                  36/125 (~0.288)
+  delta                    5 (~5)
+  E                        26 (~26)
+  q                        7/25 (~0.28)
+  q_dev                    29/125 (~0.232)
+  prefix_rhs               21/5 (~4.2)
+  mut_2D                   17/5 (~3.4)
+  mut_c_no_last            18/5 (~3.6)
+  V                        4/5 (~0.8)
+  mut_b_not_bu             2/3 (~0.666667)
+  mut_uT_ref               116/625 (~0.1856)
+  mut_delta_noR            7025/64 (~109.766)
+  mut_E_T2                 6 (~6)
+  mut_K_no43               143 (~143)
+  hyp {'u': '4/5 (~0.8)', 'u_is_lambda': True, 'D': '4/5 (~0.8)', 'Dbin': '1/5 (~0.2)', 'Dw': '4/5 (~0.8)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- CK p7 R4 n1 z7 (check.py history) second=False z=7 F=[7]
+  P                        1/15 (~0.0666667)
+  one                      1 (~1)
+  H                        40
+  M                        40/2401 (~0.0166597)
+  Mroll                    40/2401 (~0.0166597)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      3/5 (~0.6)
+  with_rounding            5047/96 (~52.5729)
+  precise                  2175149/24192 (~89.9119)
+  five                     4576/27 (~169.481)
+  transfer_ok              True
+  bM                       160/343 (~0.466472)
+  ref_dev                  8/49 (~0.163265)
+  delta                    41/14 (~2.92857)
+  E                        845/56 (~15.0893)
+  q                        20/49 (~0.408163)
+  q_dev                    76/343 (~0.221574)
+  prefix_rhs               33/14 (~2.35714)
+  mut_2D                   2 (~2)
+  mut_c_no_last            27/14 (~1.92857)
+  V                        8/7 (~1.14286)
+  mut_b_not_bu             13/15 (~0.866667)
+  mut_uT_ref               176/2401 (~0.0733028)
+  mut_delta_noR            44639/864 (~51.6655)
+  mut_E_T2                 45/14 (~3.21429)
+  mut_K_no43               143/2 (~71.5)
+  hyp {'u': '6/7 (~0.857143)', 'u_is_lambda': True, 'D': '5/14 (~0.357143)', 'Dbin': '1/7 (~0.142857)', 'Dw': '5/14 (~0.357143)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- CK p7 R4 n1 z7 (check.py history) second=True z=7 F=[7]
+  P                        1/30 (~0.0333333)
+  one                      1 (~1)
+  H                        19
+  M                        19/2401 (~0.00791337)
+  Mroll                    19/2401 (~0.00791337)
+  identity                 True
+  mutant_noswap_identity   False
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1/5 (~0.2)
+  with_rounding            5047/96 (~52.5729)
+  precise                  2175149/24192 (~89.9119)
+  five                     4576/27 (~169.481)
+  transfer_ok              True
+  bM                       76/343 (~0.221574)
+  ref_dev                  20/49 (~0.408163)
+  delta                    41/14 (~2.92857)
+  E                        845/56 (~15.0893)
+  q                        19/98 (~0.193878)
+  q_dev                    299/686 (~0.43586)
+  prefix_rhs               33/14 (~2.35714)
+  mut_2D                   2 (~2)
+  mut_c_no_last            27/14 (~1.92857)
+  V                        8/7 (~1.14286)
+  mut_b_not_bu             1/15 (~0.0666667)
+  mut_uT_ref               764/2401 (~0.318201)
+  mut_delta_noR            44639/864 (~51.6655)
+  mut_E_T2                 45/14 (~3.21429)
+  mut_K_no43               143/2 (~71.5)
+  hyp {'u': '6/7 (~0.857143)', 'u_is_lambda': True, 'D': '5/14 (~0.357143)', 'Dbin': '1/7 (~0.142857)', 'Dw': '5/14 (~0.357143)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- CK p9 R2 n1 z8 (check.py history) second=False z=8 F=[8]
+  P                        1/15 (~0.0666667)
+  one                      1 (~1)
+  H                        48
+  M                        16/2187 (~0.00731596)
+  Mroll                    16/2187 (~0.00731596)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1/15 (~0.0666667)
+  with_rounding            80109/1715 (~46.7108)
+  precise                  159193/3087 (~51.5688)
+  five                     118976/1215 (~97.9226)
+  transfer_ok              True
+  bM                       32/243 (~0.131687)
+  ref_dev                  247/729 (~0.33882)
+  delta                    79/45 (~1.75556)
+  E                        91/9 (~10.1111)
+  q                        16/135 (~0.118519)
+  q_dev                    1283/3645 (~0.351989)
+  prefix_rhs               23/15 (~1.53333)
+  mut_2D                   61/45 (~1.35556)
+  mut_c_no_last            6/5 (~1.2)
+  V                        10/9 (~1.11111)
+  mut_b_not_bu             1/5 (~0.2)
+  mut_uT_ref               1537/6561 (~0.234263)
+  mut_delta_noR            79299/1715 (~46.2385)
+  mut_E_T2                 2 (~2)
+  mut_K_no43               1859/45 (~41.3111)
+  hyp {'u': '7/9 (~0.777778)', 'u_is_lambda': True, 'D': '8/45 (~0.177778)', 'Dbin': '1/9 (~0.111111)', 'Dw': '8/45 (~0.177778)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- CK p9 R2 n1 z8 (check.py history) second=True z=8 F=[8]
+  P                        1/15 (~0.0666667)
+  one                      1 (~1)
+  H                        48
+  M                        16/2187 (~0.00731596)
+  Mroll                    16/2187 (~0.00731596)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [False, True]
+  lhs                      1/15 (~0.0666667)
+  with_rounding            80109/1715 (~46.7108)
+  precise                  159193/3087 (~51.5688)
+  five                     118976/1215 (~97.9226)
+  transfer_ok              True
+  bM                       32/243 (~0.131687)
+  ref_dev                  247/729 (~0.33882)
+  delta                    79/45 (~1.75556)
+  E                        91/9 (~10.1111)
+  q                        16/135 (~0.118519)
+  q_dev                    1283/3645 (~0.351989)
+  prefix_rhs               23/15 (~1.53333)
+  mut_2D                   61/45 (~1.35556)
+  mut_c_no_last            6/5 (~1.2)
+  V                        10/9 (~1.11111)
+  mut_b_not_bu             1/5 (~0.2)
+  mut_uT_ref               1537/6561 (~0.234263)
+  mut_delta_noR            79299/1715 (~46.2385)
+  mut_E_T2                 2 (~2)
+  mut_K_no43               1859/45 (~41.3111)
+  hyp {'u': '7/9 (~0.777778)', 'u_is_lambda': True, 'D': '8/45 (~0.177778)', 'Dbin': '1/9 (~0.111111)', 'Dw': '8/45 (~0.177778)', 'u_ok': True, 'D_ok': False, 'budget_ok': False, 'windows': [], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- CK p27 R1 n1 z5 (check.py history) second=False z=5 F=[5]
+  P                        1/22 (~0.0454545)
+  one                      1 (~1)
+  H                        7980
+  M                        2660/177147 (~0.0150158)
+  Mroll                    2660/177147 (~0.0150158)
+  identity                 True
+  mutant_noswap_identity   None
+  identify_failures        0
+  last_offsets_equal_seen  [True]
+  lhs                      1/22 (~0.0454545)
+  with_rounding            255879/24334 (~10.5153)
+  precise                  2014454/328509 (~6.13211)
+  five                     18304/729 (~25.1084)
+  transfer_ok              True
+  bM                       2660/6561 (~0.405426)
+  ref_dev                  4187/19683 (~0.212722)
+  delta                    13/27 (~0.481481)
+  E                        325/108 (~3.00926)
+  q                        2660/6561 (~0.405426)
+  q_dev                    4187/19683 (~0.212722)
+  prefix_rhs               4/9 (~0.444444)
+  mut_2D                   11/27 (~0.407407)
+  mut_c_no_last            1/3 (~0.333333)
+  V                        1 (~1)
+  mut_b_not_bu             5/22 (~0.227273)
+  mut_uT_ref               64381/531441 (~0.121144)
+  mut_delta_noR            254421/24334 (~10.4554)
+  mut_E_T2                 5/9 (~0.555556)
+  mut_K_no43               286/27 (~10.5926)
+  hyp {'u': '23/27 (~0.851852)', 'u_is_lambda': True, 'D': '1/27 (~0.037037)', 'Dbin': '1/27 (~0.037037)', 'Dw': '1/27 (~0.037037)', 'u_ok': True, 'D_ok': True, 'budget_ok': True, 'windows': [(0, 0), (0, 1), (0, 2)], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}
+---- CK p27 R1 n1 z5 (check.py history) second=True z=5 F=[5]
+  P                        1/22 (~0.0454545)
+  one                      1 (~1)
+  H                        7980
+  M                        2660/177147 (~0.0150158)
+  Mroll                    2660/177147 (~0.0150158)
+  identity                 True
+  mutant_noswap_identity   True
+  identify_failures        0
+  last_offsets_equal_seen  [True]
+  lhs                      1/22 (~0.0454545)
+  with_rounding            255879/24334 (~10.5153)
+  precise                  2014454/328509 (~6.13211)
+  five                     18304/729 (~25.1084)
+  transfer_ok              True
+  bM                       2660/6561 (~0.405426)
+  ref_dev                  4187/19683 (~0.212722)
+  delta                    13/27 (~0.481481)
+  E                        325/108 (~3.00926)
+  q                        2660/6561 (~0.405426)
+  q_dev                    4187/19683 (~0.212722)
+  prefix_rhs               4/9 (~0.444444)
+  mut_2D                   11/27 (~0.407407)
+  mut_c_no_last            1/3 (~0.333333)
+  V                        1 (~1)
+  mut_b_not_bu             5/22 (~0.227273)
+  mut_uT_ref               64381/531441 (~0.121144)
+  mut_delta_noR            254421/24334 (~10.4554)
+  mut_E_T2                 5/9 (~0.555556)
+  mut_K_no43               286/27 (~10.5926)
+  hyp {'u': '23/27 (~0.851852)', 'u_is_lambda': True, 'D': '1/27 (~0.037037)', 'Dbin': '1/27 (~0.037037)', 'Dw': '1/27 (~0.037037)', 'u_ok': True, 'D_ok': True, 'budget_ok': True, 'windows': [(0, 0), (0, 1), (0, 2)], 'z_in_S': True, 'z_in_F': True, 'F_le_n': True, 'coprime': True}

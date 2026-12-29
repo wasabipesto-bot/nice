@@ -1,0 +1,79 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.58, C4.57 above C4.56",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 396,
+  "old": "                    \"contrib-checks/pr246/\", \"contrib-checks/pr248/\", \"contrib-checks/compile-2026-12-29g/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check (merged, not recorded): pull request 246 (`contrib/lumen/avoidance-law/`: the assembly in Lean of the two final-slot estimates (5) of C4.36 §5.1, for claim 245) and pull request 248 (`contrib/lumen/deep-window/`: the finite window identities and the two bin sweeps of Theorem D of `W3/C4-FW.md` in Lean, for claim 247, item A1 of target A); assignments `contrib-checks/ASSIGNMENTS-2026-12-29g.md`. ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 244 are checked and recorded;",
+  "new": "Pull requests\n  46 to 248 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 370,
+  "old": "`EXPERIMENTS.md` C4.56).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.56).\n- **The estimate (5) of C4.36 §5.1 in Lean for either last slot, under hypotheses** (contributed by Lumen, pull request 246,\n  statements audited twice here and compiled: `contrib-checks/pr246/`): under the continued square-first draw from any legal\n  history, |b·u·P − 1| ≤ K_n(D + 1/p) for the hit of the chosen slot with earlier avoidance, under `Balanced`, `WordTests`\n  and `Windows` as hypotheses that Lean does not derive, with K_n = exp(O(n)), about 10^486 at n = 800; with it the\n  identification of the legal path event and of the proposal mass with the full-word count of C4.56; proved in Lean,\n  contributed, compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/avoidance-law/`;\n  `EXPERIMENTS.md` C4.57).\n- **The finite part of Theorem D of C4.55 in Lean, under a bin hypothesis** (contributed by Lumen, pull request 248,\n  statements audited twice here against our report and compiled: `contrib-checks/pr248/`): Lemma W, D1 and D2 (the window of\n  the pinned join as a readout, both low words), the exact one-bin sweeps of D3 and D4, the parameter and size statements of\n  D5, and the two counts under `Bins` (at least L^m suffix values, each with at least L^(3δ) of the exactly p^(3δ) shifts of\n  a fibre passing); the per-value form of the trial statement is not a stated theorem; proved in Lean, contributed, compiled\n  here unmodified; C4.55 stays on paper, conditional, asymptotic, read here only, and conjecture 4 is decided by nothing\n  here (`contrib/lumen/deep-window/`; `EXPERIMENTS.md` C4.58).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 393,
+  "old": "**A. The conditional refutation of conjecture 4: raising its level** (conjecture 4, item 1). What exists on paper: the\nfull-window joint trial with random public data (C4.55) and with it C4.44 §9's reduction for the pinned join: conjecture\n4 as pinned would contradict the Orthogonal Vectors conjecture (randomized form), conditional on the chain C4.36 to\nC4.44 and on C4.55, asymptotic (L ≥ 24 on C4.44 §9's schedule), read here only, by no person. What would raise it,\nhighest value first: (A1) **in Lean, the finite identities of Theorem D of `W3/C4-FW.md`**: Lemma W (the window as\n⌊Q^(s−3δ)·ζ³/p^(2s)⌋ mod b^s, independent of t), the low-word substitution (D2), the in-step sweep of one bin by one\nbase-p digit of η (D3), the sweep of the top 3δ positions by the shift's digits (D4) and the parameter inequalities\n(D5): exact finite statements of the kind of C4.39 and of `cube-lifts`; contributed in Lean and under check (pull request 248, `contrib/lumen/deep-window/`), not recorded; (A2) **the per-bin concentration of\nC4.44 §5 written out in full** (used at all s positions; a sketch in its notes) and the joint bound of D6 as one written\nstatement with explicit o(b); (A3) the chain behind it: target B; (A4) Proposition E proper (fixed public data, a\nguarantee for every vector, the suffix alphabet inside the about 0.24·b letters of C4.43's background, a separated\nfamily): not needed for the conditional refutation, it would remove the averaging over public data; (A5) effective\nthresholds (the schedule needs L ≥ 24) and a reading by a person. Conjecture 4 stays open; a conditional refutation on\npaper is not a refutation.\n",
+  "new": "**A. The conditional refutation of conjecture 4: raising its level** (conjecture 4, item 1). What exists on paper: the\nfull-window joint trial with random public data (C4.55) and with it C4.44 §9's reduction for the pinned join: conjecture 4\nas pinned would contradict the Orthogonal Vectors conjecture (randomized form), conditional on the chain C4.36 to C4.44 and\non C4.55, asymptotic (L ≥ 24 on C4.44 §9's schedule), read here only, by no person; the finite identities of its Theorem D\nare in Lean under a bin hypothesis (C4.58). What would raise it, highest value first: (A1) **the finite identities of\nTheorem D of `W3/C4-FW.md`**: in Lean under the bin hypothesis `Bins` (Lemma W, D1 to D5 and the two counts; contributed,\nC4.58); left of it, claimable: the per-value form of the trial statement (for every suffix value below p^(3s−3δ) with e ≡ a\nand zone-L digits in A, one u with the pass for every shift of the class), which follows from the stated lemmas and is not a\nstated theorem; (A2) **the per-bin concentration of C4.44 §5 written out in full** (used at all s positions; a sketch in its\nnotes) and the joint bound of D6 as one written statement with explicit o(b); (A3) the chain behind it: target B; (A4)\nProposition E proper (fixed public data, a guarantee for every vector, the suffix alphabet inside the about 0.24·b letters\nof C4.43's background, a separated family): not needed for the conditional refutation, it would remove the averaging over\npublic data; (A5) effective thresholds (the schedule needs L ≥ 24) and a reading by a person. Conjecture 4 stays open; a\nconditional refutation on paper is not a refutation.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 408,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and eleven steps of C4.36's sections 3 to 7 (C4.45 to C4.54 and C4.56),\nproved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its\npassage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at\nadjacent depths with one mass step, E_j left open (C4.49), the reference-law inputs as finite counts (C4.50), the continued\ndraw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed term T, which is not bounded\n(C4.52), and three parts of the bound on T listed in step (1) (C4.53, C4.54, C4.56). Left, in order: (1) the bound on T: in\nLean the coarse hits (C4.53), the two-sided density relative to the proposal on legal endpoints under `Balanced` (C4.54) and\nthe reference count on full words (C4.56); under check the assembly of (5), with the proposal on legal endpoints identified\nwith the two reference words (pull request 246); claimed §5.2, the tuple loss of the last pair (issue 249); then: `Balanced`\nand the two word tests derived from an indexed test family, the Taylor step, the bound on\nT itself under λ_j ≥ 3/4 and with every ordinary-centred test's deadlines beyond the step; every constant so far is\nexp(O(n)) (about 10^282 at n = 800); (2) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum of the\ndepth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a reading\nby a person. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and twelve steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56 and\nC4.57), proved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text: (1) and\nits passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed\ndraws at adjacent depths with one mass step, E_j left open (C4.49), the reference-law inputs as finite counts (C4.50), the\ncontinued draw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed term T, which is not\nbounded (C4.52), and four parts of the bound on T listed in step (1), the twelfth (5) of §5.1 under `Balanced`, `WordTests`\nand `Windows` as hypotheses (C4.57). Left, in order: (1) the bound on T: in Lean the coarse hits (C4.53), the density\n(C4.54), the reference count (C4.56) and (5) for each slot with the identification (C4.57); claimed §5.2, the tuple loss of\nthe last pair (issue 249); then: `Balanced` and the two word tests derived from an indexed test family, the Taylor step, the\nbound on T itself under λ_j ≥ 3/4 and with every ordinary-centred test's deadlines beyond the step; every constant so far is\nexp(O(n)) (about 10^486 at n = 800 for (5)); (2) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum\nof the depth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a\nreading by a person. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "eleven steps ... C4.45 to C4.54 and C4.56 (3 places)",
+  "new": "twelve steps ... C4.45 to C4.54, C4.56 and C4.57",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "eleven steps of C4.36's sections 3 to 7, C4.45 to C4.54 and C4.56, which decide nothing about conjecture 4;",
+  "new": "twelve steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56 and C4.57, which decide nothing about conjecture 4;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "for one fixed pair (C4.55, ours, read three times here, conditional), and with C4.44 §9",
+  "new": "for one fixed pair (C4.55, ours, read three times here, conditional; its finite identities are in Lean under a bin hypothesis, C4.58), and with C4.44 §9",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "with parts of C4.36 in Lean (C4.45 to C4.54 and C4.56) and thresholds beyond any computation; what would change its standing is Lean for its finite parts,",
+  "new": "with parts of C4.36 in Lean (C4.45 to C4.54, C4.56 and C4.57), the finite identities of C4.55's Theorem D in Lean under a bin hypothesis (C4.58) and thresholds beyond any computation; what would change its standing is its remaining parts written out and in Lean,",
+  "times": 1
+ }
+]

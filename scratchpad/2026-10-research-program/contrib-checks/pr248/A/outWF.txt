@@ -1,0 +1,23 @@
+W (2,45,9) delta=3 m=0 3d<=s:True n=30 quot/win/low fails=0/0/0 ; mutants NOT failing: win@2s-1 0, win@2s+1 0, Q^(m+1) 0, Q^(m-1) 0, d=1 0
+W (2,65,13) delta=4 m=1 3d<=s:True n=30 quot/win/low fails=0/0/0 ; mutants NOT failing: win@2s-1 0, win@2s+1 0, Q^(m+1) 0, Q^(m-1) 0, d=1 0
+W (2,85,17) delta=5 m=2 3d<=s:True n=30 quot/win/low fails=0/0/0 ; mutants NOT failing: win@2s-1 0, win@2s+1 0, Q^(m+1) 0, Q^(m-1) 0, d=1 0
+W (2,95,19) delta=5 m=4 3d<=s:True n=30 quot/win/low fails=0/0/0 ; mutants NOT failing: win@2s-1 0, win@2s+1 0, Q^(m+1) 0, Q^(m-1) 0, d=1 0
+W (5,196,98) delta=32 m=2 3d<=s:True n=30 quot/win/low fails=0/0/0 ; mutants NOT failing: win@2s-1 0, win@2s+1 0, Q^(m+1) 0, Q^(m-1) 0, d=1 0
+W (7,1000,700) delta=215 m=55 3d<=s:True n=6 quot/win/low fails=0/0/0 ; mutants NOT failing: win@2s-1 0, win@2s+1 0, Q^(m+1) 0, Q^(m-1) 0, d=1 0
+locality (7,117650,13,4) tests=112 fails=0; mutant p^(2s+j-1) not failing 7/104
+locality (2,85,17,5) tests=144 fails=0; mutant p^(2s+j-1) not failing 81/136
+locality (11,1771570,16,5) tests=136 fails=0; mutant p^(2s+j-1) not failing 15/128
+locality (5,2097152,7,2) tests=64 fails=0; mutant p^(2s+j-1) not failing 9/56
+(7,1000,700): least delta with b factor 215, without 214; zone L 55 / 58; Q<p^6: True
+  delta=215: extreme e,u: Y<B True, eta<p^sQ^d True
+  delta=214: extreme e,u: Y<B False, eta<p^sQ^d False
+fit: 300 random (e,u) at least splits, failures 0
+parameters: 945 cases, violations 0, bound attained in 673
+parameters at p=2, Q=2^6, D=6 fails for s in [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 15] (hypothesis s>=16)
+fiber_size (2,3,3,1): count p^(3d)=8 confirmed on 4 h; modulus p^(s+m-1) gives 16
+fiber_size (2,5,4,1): count p^(3d)=8 confirmed on 4 h; modulus p^(s+m-1) gives 16
+fiber_size (5,2,3,1): count p^(3d)=125 confirmed on 4 h; modulus p^(s+m-1) gives 625
+fiber_size (2,3,6,1): count p^(3d)=8 confirmed on 4 h; modulus p^(s+m-1) gives 16
+fiber_size (3,2,3,1): count p^(3d)=27 confirmed on 4 h; modulus p^(s+m-1) gives 81
+fiber_size (4,3,3,1): count p^(3d)=64 confirmed on 4 h; modulus p^(s+m-1) gives 256
+FAILURES: none
