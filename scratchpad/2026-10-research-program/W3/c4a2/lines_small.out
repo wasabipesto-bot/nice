@@ -1,0 +1,480 @@
+p=7 Q=10 b=70 m=14 i=1 a=0 k=4 |R_i|=12 |C|=56 line=(3,8,2) points=7 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.3992, RC=-0.1371, CR=+0.0057, CC=-0.3543
+  (M,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.439889 E_ind q=0.440233 tau1tau2=0.052245 E_unif-E_ind=-3.45e-04 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=7.893e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=2.913e-04  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=3 a=0 k=4 |R_i|=8 |C|=56 line=(3,8,2) points=7 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.2727, RC=-0.0914, CR=+0.0514, CC=-0.3543
+  (M,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.297032 E_ind q=0.297376 tau1tau2=0.029388 E_unif-E_ind=-3.45e-04 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=7.893e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=2.913e-04  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=6 a=0 k=4 |R_i|=2 |C|=56 line=(3,8,2) points=7 method=brute
+  eta (line proportion minus product of category sizes): RR=-0.0008, RC=-0.0229, CR=-0.0229, CC=-0.3543
+  (M,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.001113 E_ind q=0.001458 tau1tau2=0.007347 E_unif-E_ind=-3.45e-04 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=7.789e-03  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=2.723e-06  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=1 a=2 k=4 |R_i|=12 |C|=56 line=(3,8,2) points=7 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.3992, RC=-0.1371, CR=+0.0057, CC=-0.3543
+  (M,M): E_unif q=0.004710 E_ind q=0.008746 tau1tau2=0.000600 E_unif-E_ind=-4.04e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=3.297e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.056515 E_ind q=0.052478 tau1tau2=0.004998 E_unif-E_ind=+4.04e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=3.297e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=3.297e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.057973 E_ind q=0.053936 tau1tau2=0.004998 E_unif-E_ind=+4.04e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=3.532e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=3.532e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.320692 E_ind q=0.325073 tau1tau2=0.041649 E_unif-E_ind=-4.38e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=3.473e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=1.896e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=6.744e-05  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=3 a=2 k=4 |R_i|=8 |C|=56 line=(3,8,2) points=7 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.2727, RC=-0.0914, CR=+0.0514, CC=-0.3543
+  (M,M): E_unif q=0.003140 E_ind q=0.005831 tau1tau2=0.000267 E_unif-E_ind=-2.69e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=2.198e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.037677 E_ind q=0.034985 tau1tau2=0.002532 E_unif-E_ind=+2.69e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=2.527e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=1.099e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.039134 E_ind q=0.036443 tau1tau2=0.002532 E_unif-E_ind=+2.69e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=2.614e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=1.256e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.217081 E_ind q=0.220117 tau1tau2=0.024057 E_unif-E_ind=-3.04e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=3.212e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=3.212e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=1.155e-04  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=6 a=2 k=4 |R_i|=2 |C|=56 line=(3,8,2) points=7 method=brute
+  eta (line proportion minus product of category sizes): RR=-0.0008, RC=-0.0229, CR=-0.0229, CC=-0.3543
+  (M,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000017 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000333 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000333 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.001113 E_ind q=0.001458 tau1tau2=0.006664 E_unif-E_ind=-3.45e-04 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=7.789e-03  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=2.723e-06  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=1 a=5 k=4 |R_i|=12 |C|=56 line=(3,8,2) points=7 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.3992, RC=-0.1371, CR=+0.0057, CC=-0.3543
+  (M,M): E_unif q=0.047096 E_ind q=0.054665 tau1tau2=0.003748 E_unif-E_ind=-7.57e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.499e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=1.499e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.105965 E_ind q=0.098397 tau1tau2=0.010246 E_unif-E_ind=+7.57e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.518e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=1.399e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=1.399e-02  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.109610 E_ind q=0.102041 tau1tau2=0.010246 E_unif-E_ind=+7.57e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.626e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=1.709e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=1.709e-02  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=2.498e-04  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.177218 E_ind q=0.185131 tau1tau2=0.028005 E_unif-E_ind=-7.91e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=3.504e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=4.155e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=1.010e-03  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=3.103e-06  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=3.103e-06  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=3 a=5 k=4 |R_i|=8 |C|=56 line=(3,8,2) points=7 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.2727, RC=-0.0914, CR=+0.0514, CC=-0.3543
+  (M,M): E_unif q=0.031397 E_ind q=0.036443 tau1tau2=0.001666 E_unif-E_ind=-5.05e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=2.148e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=4.995e-03  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.070644 E_ind q=0.065598 tau1tau2=0.005331 E_unif-E_ind=+5.05e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=5.994e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=5.994e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.074288 E_ind q=0.069242 tau1tau2=0.005331 E_unif-E_ind=+5.05e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=6.915e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=6.915e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=1.284e-03  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.120703 E_ind q=0.126093 tau1tau2=0.017060 E_unif-E_ind=-5.39e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.540e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=5.556e-03  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=5.556e-03  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=1.851e-05  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=6 a=5 k=4 |R_i|=2 |C|=56 line=(3,8,2) points=7 method=brute
+  eta (line proportion minus product of category sizes): RR=-0.0008, RC=-0.0229, CR=-0.0229, CC=-0.3543
+  (M,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000104 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000771 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000771 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.001113 E_ind q=0.001458 tau1tau2=0.005702 E_unif-E_ind=-3.45e-04 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=7.789e-03  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=2.723e-06  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=1 a=0 k=4 |R_i|=12 |C|=56 line=(5,5,1) points=6 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.5420, RC=-0.1371, CR=-0.1371, CC=-0.6400
+  (M,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.571429 E_ind q=0.571429 tau1tau2=0.052245 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=3 a=0 k=4 |R_i|=8 |C|=56 line=(5,5,1) points=6 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.1298, RC=-0.0914, CR=-0.0914, CC=-0.6400
+  (M,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.142857 E_ind q=0.142857 tau1tau2=0.029388 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=6 a=0 k=4 |R_i|=2 |C|=56 line=(5,5,1) points=6 method=brute
+  eta (line proportion minus product of category sizes): RR=-0.0008, RC=-0.0229, CR=-0.0229, CC=-0.6400
+  (M,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000000 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.007347 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=1 a=2 k=4 |R_i|=12 |C|=56 line=(5,5,1) points=6 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.5420, RC=-0.1371, CR=-0.1371, CC=-0.6400
+  (M,M): E_unif q=0.006279 E_ind q=0.011662 tau1tau2=0.000600 E_unif-E_ind=-5.38e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=4.396e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.075353 E_ind q=0.069971 tau1tau2=0.004998 E_unif-E_ind=+5.38e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=3.297e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=3.297e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.075353 E_ind q=0.069971 tau1tau2=0.004998 E_unif-E_ind=+5.38e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=3.297e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=3.297e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.414443 E_ind q=0.419825 tau1tau2=0.041649 E_unif-E_ind=-5.38e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=3.956e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=3 a=2 k=4 |R_i|=8 |C|=56 line=(5,5,1) points=6 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.1298, RC=-0.0914, CR=-0.0914, CC=-0.6400
+  (M,M): E_unif q=0.001570 E_ind q=0.002915 tau1tau2=0.000267 E_unif-E_ind=-1.35e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.099e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.018838 E_ind q=0.017493 tau1tau2=0.002532 E_unif-E_ind=+1.35e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.319e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.018838 E_ind q=0.017493 tau1tau2=0.002532 E_unif-E_ind=+1.35e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.319e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.103611 E_ind q=0.104956 tau1tau2=0.024057 E_unif-E_ind=-1.35e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=6 a=2 k=4 |R_i|=2 |C|=56 line=(5,5,1) points=6 method=brute
+  eta (line proportion minus product of category sizes): RR=-0.0008, RC=-0.0229, CR=-0.0229, CC=-0.6400
+  (M,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000017 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000333 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000333 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.006664 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=1 a=5 k=4 |R_i|=12 |C|=56 line=(5,5,1) points=6 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.5420, RC=-0.1371, CR=-0.1371, CC=-0.6400
+  (M,M): E_unif q=0.062794 E_ind q=0.072886 tau1tau2=0.003748 E_unif-E_ind=-1.01e-02 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=7.692e-02  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=7.692e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=9.491e-03  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=4.995e-04  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.141287 E_ind q=0.131195 tau1tau2=0.010246 E_unif-E_ind=+1.01e-02 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.798e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.141287 E_ind q=0.131195 tau1tau2=0.010246 E_unif-E_ind=+1.01e-02 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.798e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.226060 E_ind q=0.236152 tau1tau2=0.028005 E_unif-E_ind=-1.01e-02 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.888e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=6.294e-02  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=6.294e-02  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=3 a=5 k=4 |R_i|=8 |C|=56 line=(5,5,1) points=6 method=brute
+  eta (line proportion minus product of category sizes): RR=+0.1298, RC=-0.0914, CR=-0.0914, CC=-0.6400
+  (M,M): E_unif q=0.015699 E_ind q=0.018222 tau1tau2=0.001666 E_unif-E_ind=-2.52e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=1.099e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.035322 E_ind q=0.032799 tau1tau2=0.005331 E_unif-E_ind=+2.52e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=2.473e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.035322 E_ind q=0.032799 tau1tau2=0.005331 E_unif-E_ind=+2.52e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=2.473e-01  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.056515 E_ind q=0.059038 tau1tau2=0.017060 E_unif-E_ind=-2.52e-03 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+p=7 Q=10 b=70 m=14 i=6 a=5 k=4 |R_i|=2 |C|=56 line=(5,5,1) points=6 method=brute
+  eta (line proportion minus product of category sizes): RR=-0.0008, RC=-0.0229, CR=-0.0229, CC=-0.6400
+  (M,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000104 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (M,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000771 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,M): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.000771 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+  (B,B): E_unif q=0.000000 E_ind q=0.000000 tau1tau2=0.005702 E_unif-E_ind=+0.00e+00 (1/(4(m-1))=1.92e-02) E_ind<=tau+slack: True
+    lam=0.1: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.827e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.2: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=9.324e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.3: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=8.543e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.4: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=7.558e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+    lam=0.5: Pr_unif[q >= E_ind q + lam]=0.000e+00  exp(-p lam^2/4)=6.456e-01  x(m+1)(|C|+1)=1.000e+00  holds_without_cost=True
+DP vs brute at p=7 a=2 i=1: identical=True
+DP vs brute at p=7 a=2 i=6: identical=True
+DP vs brute at p=7 a=5 i=1: identical=True
+DP vs brute at p=7 a=5 i=6: identical=True
+remaining counts: p=7 Q=10 b=70 m=14 a=5
+  i=1: law==hypergeometric True; mean=30/7 rho_i*b=30/7; lam=0.0143: tail=1.099e-01 bound(no cost)=1.693e+00 with cost=1.000e+00; lam=0.0286: tail=0.000e+00 bound(no cost)=1.027e+00 with cost=1.000e+00; lam=0.0500: tail=0.000e+00 bound(no cost)=2.596e-01 with cost=1.000e+00; lam=0.1000: tail=0.000e+00 bound(no cost)=5.679e-04 with cost=8.519e-03
+  i=3: law==hypergeometric True; mean=20/7 rho_i*b=20/7; lam=0.0143: tail=3.007e-01 bound(no cost)=1.558e+00 with cost=1.000e+00; lam=0.0286: tail=3.097e-02 bound(no cost)=7.358e-01 with cost=1.000e+00; lam=0.0500: tail=0.000e+00 bound(no cost)=9.354e-02 with cost=1.000e+00; lam=0.1000: tail=0.000e+00 bound(no cost)=9.570e-06 with cost=1.436e-04
+  i=6: law==hypergeometric True; mean=5/7 rho_i*b=5/7; lam=0.0143: tail=1.099e-01 bound(no cost)=7.358e-01 with cost=1.000e+00; lam=0.0286: tail=0.000e+00 bound(no cost)=3.663e-02 with cost=5.495e-01; lam=0.0500: tail=0.000e+00 bound(no cost)=9.570e-06 with cost=1.436e-04; lam=0.1000: tail=0.000e+00 bound(no cost)=1.049e-21 with cost=1.573e-20
+remaining counts: p=11 Q=10 b=110 m=22 a=4
+  i=1: law==hypergeometric True; mean=40/11 rho_i*b=40/11; lam=0.0091: tail=2.597e-02 bound(no cost)=1.810e+00 with cost=1.000e+00; lam=0.0182: tail=0.000e+00 bound(no cost)=1.341e+00 with cost=1.000e+00; lam=0.0500: tail=0.000e+00 bound(no cost)=9.712e-02 with cost=1.000e+00; lam=0.1000: tail=0.000e+00 bound(no cost)=1.112e-05 with cost=2.557e-04
+  i=5: law==hypergeometric True; mean=24/11 rho_i*b=24/11; lam=0.0091: tail=2.932e-01 bound(no cost)=1.693e+00 with cost=1.000e+00; lam=0.0182: tail=2.871e-02 bound(no cost)=1.027e+00 with cost=1.000e+00; lam=0.0500: tail=0.000e+00 bound(no cost)=1.293e-02 with cost=2.973e-01; lam=0.1000: tail=0.000e+00 bound(no cost)=3.489e-09 with cost=8.026e-08
+  i=10: law==hypergeometric True; mean=4/11 rho_i*b=4/11; lam=0.0091: tail=2.597e-02 bound(no cost)=7.358e-01 with cost=1.000e+00; lam=0.0182: tail=0.000e+00 bound(no cost)=3.663e-02 with cost=8.425e-01; lam=0.0500: tail=0.000e+00 bound(no cost)=1.458e-13 with cost=3.352e-12; lam=0.1000: tail=0.000e+00 bound(no cost)=5.642e-53 with cost=1.298e-51

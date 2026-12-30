@@ -1,0 +1,17 @@
+n=8 E=(1, 2, 3, 4) d=2 z=2 l=4 C=[0, 5, 6, 7]
+  a=0: perms=40320 schedules=1 matched(perm,schedule)=576 support=6 expected=6 multiplicities=[96] pi_ok=True support_ok=True uniform=True sizes_ok=True
+  a=1: perms=40320 schedules=4 matched(perm,schedule)=2304 support=48 expected=48 multiplicities=[48] pi_ok=True support_ok=True uniform=True sizes_ok=True
+  a=2: perms=40320 schedules=6 matched(perm,schedule)=3456 support=36 expected=36 multiplicities=[96] pi_ok=True support_ok=True uniform=True sizes_ok=True
+n=8 E=(3, 5, 6, 7) d=2 z=1 l=5 C=[0, 1, 2, 4]
+  a=0: perms=40320 schedules=1 matched(perm,schedule)=2880 support=12 expected=12 multiplicities=[240] pi_ok=True support_ok=True uniform=True sizes_ok=True
+  a=1: perms=40320 schedules=4 matched(perm,schedule)=5760 support=48 expected=48 multiplicities=[120] pi_ok=True support_ok=True uniform=True sizes_ok=True
+  a=2: perms=40320 schedules=6 matched(perm,schedule)=5760 support=24 expected=24 multiplicities=[240] pi_ok=True support_ok=True uniform=True sizes_ok=True
+n=9 E=(1, 4, 6, 8) d=2 z=2 l=5 C=[0, 2, 3, 5, 7]
+  a=0: perms=362880 schedules=1 matched(perm,schedule)=14400 support=30 expected=30 multiplicities=[480] pi_ok=True support_ok=True uniform=True sizes_ok=True
+  a=1: perms=362880 schedules=4 matched(perm,schedule)=28800 support=120 expected=120 multiplicities=[240] pi_ok=True support_ok=True uniform=True sizes_ok=True
+  a=2: perms=362880 schedules=6 matched(perm,schedule)=28800 support=60 expected=60 multiplicities=[480] pi_ok=True support_ok=True uniform=True sizes_ok=True
+n=7 E=(2, 5, 6) d=2 z=1 l=4 C=[0, 1, 3, 4]
+  a=0: perms=5040 schedules=1 matched(perm,schedule)=576 support=12 expected=12 multiplicities=[48] pi_ok=True support_ok=True uniform=True sizes_ok=True
+  a=1: perms=5040 schedules=3 matched(perm,schedule)=864 support=36 expected=36 multiplicities=[24] pi_ok=True support_ok=True uniform=True sizes_ok=True
+  a=2: perms=5040 schedules=3 matched(perm,schedule)=576 support=12 expected=12 multiplicities=[48] pi_ok=True support_ok=True uniform=True sizes_ok=True
+ALL OK
