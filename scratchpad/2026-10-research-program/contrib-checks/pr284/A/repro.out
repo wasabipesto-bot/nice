@@ -1,0 +1,7 @@
+statistics: {'cases': 1320, 'samples': 27896, 'unequal': 440, 'single': 264, 'distw': 336, 'vertexcases': 720, 'offcases': 432, 'cubiccases': 648, 'negidx': 440, 'zero_v': 120, 'bvertex': 240, 'cutvertex': 192}
+largest P_i/(12w): 5/12 = 0.4166666666666667
+largest ratio sum E / 2704/(w^2RK) (exterior modes): 5.35379e-05
+largest ratio far sum / 16224 H_m/(w^2RK) (vertex modes): 1.10118e-05
+largest ratio sum E / mode_off bound: 7.56539e-07
+largest ratio sum E / mode_cubic bound: 1.88932e-06
+float error: each E_i within 2e-15 absolute; every ratio above is below 1 by far more than that

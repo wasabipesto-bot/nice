@@ -1,0 +1,65 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.77, C4.76, C4.75, C4.74 above C4.73",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 398,
+  "old": "                    \"contrib-checks/pr278/\", \"contrib-checks/pr280/\", \"contrib-checks/pr282/\", \"contrib-checks/pr284/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check, merged and not yet refereed or recorded: pull requests 278 (the Fourier step of C4.37 §2.2 through one fixed v in Lean), 280 (the count of resonant vertices of one shell in Lean; rests on 278), 282 (the two near-vertex estimates of C4.37 §2.3 on one interval in Lean) and 284 (the weighted sum over the intervals at one frequency in Lean; rests on 282); assignments in `contrib-checks/ASSIGNMENTS-2026-12-30c.md`. ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 276 are checked and recorded; every\n  claim up to issue 275 was delivered",
+  "new": "Pull requests\n  46 to 284 are checked and recorded; every\n  claim up to issue 283 was delivered",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "two estimates of C4.37 §2 (C4.72, C4.73) (4 places)",
+  "new": "six entries on C4.37 §2 (C4.72 to C4.77)",
+  "times": 4
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 471,
+  "old": "`EXPERIMENTS.md` C4.73).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.73).\n- **The Fourier step of C4.37 §2.2 for one fixed v, in Lean** (contributed by Lumen, pull request 278, statements audited\n  twice here and compiled: `contrib-checks/pr278/`): a Fejér count, at most (π²/(4H))(|S| + 2Σ_{1≤h<H}|A_h|) phases within\n  1/(2H) of an integer, and its quadratic and vertex forms with the explicit bound (π²/4)(n/H + 8M√(HL) + 36/√(HL)); a step\n  of the count of C4.37 §2.2 for one v, not the count of a shell or the transfer estimate; proved in Lean, contributed,\n  compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/fejer/`; `EXPERIMENTS.md` C4.74).\n- **The count of resonant vertices of one shell of C4.37 §2.2, in Lean** (contributed by Lumen, pull request 280, statements\n  audited twice here and compiled: `contrib-checks/pr280/`): for every integer K ≥ 1 and 0 < β ≤ 1, at most 525π²K^(5/3)\n  pairs (u, v) of the shell with a vertex in [1/4, 1] and an integer within 2·min(β, K^(−1/3)) of βu²/(3v), at most\n  105π²K^(2/3) for each v; given C4.74; the constants are about 460 times the largest count seen, so the bound has no\n  content at a reachable size; the count of §2.2 for one shell, not the transfer estimate; proved in Lean, contributed,\n  compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/vertex-shell/`; `EXPERIMENTS.md` C4.75).\n- **The two near-vertex estimates of C4.37 §2.3 on one interval, in Lean** (contributed by Lumen, pull request 282,\n  statements audited twice here and compiled: `contrib-checks/pr282/`): off the resonance condition (3) the cubic sum within\n  2w of the vertex is at most 4/(πδ) when 24βKw² ≤ δ, and with or without (3) at most 1 + 28Na when 96βKw² ≤ 1 (RKa³ = 1);\n  averaged over a window, 4D/(Rw) and 57a/w; estimates on one interval at one frequency under displayed finite hypotheses,\n  not the sum over the intervals or over a shell, not the transfer estimate; proved in Lean, contributed, compiled here\n  unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/near-vertex/`; `EXPERIMENTS.md` C4.76).\n- **The weighted sum over the intervals of C4.37 §2.3 at one frequency, in Lean** (contributed by Lumen, pull request 284,\n  statements audited twice here and compiled: `contrib-checks/pr284/`): with I = [1/2, 3/4) cut into m half-open pieces of\n  length w, ΣP_i|S_i|² ≤ 2704/(w²RK) without a vertex in [1/4, 1], and otherwise ≤ (2704 + 16224·H_m)/(w²RK) + 36w·T² with T\n  = 4D/(Rw) off (3) or T = 57a/w, these two given C4.76; one frequency under displayed finite hypotheses, the sums computed\n  at least four orders of magnitude below the bounds; not the sum over a shell (claimed, issue 285), not the transfer\n  estimate; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here\n  (`contrib/lumen/far-intervals/`; `EXPERIMENTS.md` C4.77).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 523,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and six entries on C4.37 §2 (C4.72 to C4.77), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73); delivered in pull\nrequests 278, 280, 282 and 284, under check, not recorded: the resonance count of §2.2, the near-vertex estimates and the\nsum over the intervals at one frequency of §2.3; claimed: the sum over one frequency shell (issue 285); open: the sum over\nthe dyadic scales, (1), (2) and (5) of C4.37 and its thresholds; then the assembly (C4.36 §8 and C4.41 are written, not Lean), effective thresholds and a reading by a\nperson. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for\nthe coefficient of (6)), and the threshold for (8) and what follows it is log p of about 10^777. Conjecture 4 is decided by\nnothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and six entries on C4.37 §2 (C4.72 to C4.77), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73), the count of\nresonant vertices of one shell of §2.2 (C4.74, C4.75), the two near-vertex estimates on one interval (C4.76) and the\nweighted sum over the intervals at one frequency (C4.77), each under displayed finite hypotheses; claimed: the sum over one\nfrequency shell (issue 285); open: the sum over the dyadic scales, (1), (2) and (5) of C4.37, the derivation of the\nhypotheses from the record's parameters (written in the notes and the reports, not in Lean) and its thresholds; then the\nassembly (C4.36 §8 and C4.41 are written, not Lean), effective thresholds and a reading by a person. Every constant so far\nis exp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the\nthreshold for (8) and what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "and two estimates of C4.37 §2, C4.72, C4.73, which decide nothing about conjecture 4;",
+  "new": "and six entries on C4.37 §2, C4.72 to C4.77 (its two estimates of §2.1, the count of resonant vertices of one shell of §2.2 and the estimates of §2.3 at one frequency, under displayed finite hypotheses), which decide nothing about conjecture 4;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "two estimates of C4.37 §2, C4.72, C4.73)",
+  "new": "six entries on C4.37 §2, C4.72 to C4.77)",
+  "times": 1
+ }
+]

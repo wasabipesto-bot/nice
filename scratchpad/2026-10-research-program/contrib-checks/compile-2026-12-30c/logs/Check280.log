@@ -1,0 +1,106 @@
+start 2026-12-30T17:55:09Z module Check280 (warningAsError)
+free: total 15 avail 14
+7fa1a286459e5f82044f982d139b9f20f5076ed47ee5572aaac1b9838436cbb4  mine/Check280.lean
+def Lumen.Shell.pairs : ℕ → ℝ → ℝ → Finset (ℤ × ℤ) :=
+fun K R β =>
+  have t := Finset.Icc (-↑(2 * K)) ↑(2 * K);
+  {p ∈ t ×ˢ t | Lumen.Shell.Resonant K R β p.1 p.2}
+def Lumen.Shell.center : ℤ → ℤ → ℝ :=
+fun u v => -↑u / (3 * ↑v)
+def Lumen.Shell.Resonant : ℕ → ℝ → ℝ → ℤ → ℤ → Prop :=
+fun K R β u v =>
+  ↑K ≤ max |u| |v| ∧
+    max |u| |v| < 2 * ↑K ∧
+      v ≠ 0 ∧
+        1 / 4 ≤ Lumen.Shell.center u v ∧
+          Lumen.Shell.center u v ≤ 1 ∧ Lumen.Fejer.Near (2 * min β (1 / R)) (Lumen.Fejer.vertex β v u)
+@Lumen.Shell.per_vertex : ∀ {K : ℕ} {R β : ℝ} {v : ℤ} {s : Finset ℤ},
+  0 < K →
+    1 ≤ R → R ^ 3 = ↑K → 0 < β → β ≤ 1 → (∀ u ∈ s, Lumen.Shell.Resonant K R β u v) → ↑s.card ≤ 105 * Real.pi ^ 2 * R ^ 2
+'Lumen.Shell.per_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.row_bound : ∀ {K : ℕ} {R β : ℝ} {S : Finset (ℤ × ℤ)},
+  0 < K →
+    1 ≤ R →
+      R ^ 3 = ↑K →
+        0 < β →
+          β ≤ 1 →
+            (∀ p ∈ S, Lumen.Shell.Resonant K R β p.1 p.2) →
+              ∀ (z : ℤ), ↑{p ∈ S | p.2 = z}.card ≤ 105 * Real.pi ^ 2 * R ^ 2
+'Lumen.Shell.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.shell_bound : ∀ {K : ℕ} {R β : ℝ} {S : Finset (ℤ × ℤ)},
+  0 < K →
+    1 ≤ R →
+      R ^ 3 = ↑K → 0 < β → β ≤ 1 → (∀ p ∈ S, Lumen.Shell.Resonant K R β p.1 p.2) → ↑S.card ≤ 525 * Real.pi ^ 2 * R ^ 5
+'Lumen.Shell.shell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.mem_pairs : ∀ {K : ℕ} {R β : ℝ} (p : ℤ × ℤ),
+  p ∈ Lumen.Shell.pairs K R β ↔ Lumen.Shell.Resonant K R β p.1 p.2
+'Lumen.Shell.mem_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.count_pairs : ∀ {K : ℕ} {R β : ℝ},
+  0 < K → 1 ≤ R → R ^ 3 = ↑K → 0 < β → β ≤ 1 → ↑(Lumen.Shell.pairs K R β).card ≤ 525 * Real.pi ^ 2 * R ^ 5
+'Lumen.Shell.count_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.cutoff : ∀ {R β : ℝ}, 20 ≤ R → ∃ H, 0 < H ∧ R ≤ 20 * ↑H ∧ 10 * ↑H ≤ R ∧ 2 * min β (1 / R) ≤ 1 / (2 * ↑H)
+'Lumen.Shell.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.curvature : ∀ {K : ℕ} {R β : ℝ} {u v : ℤ},
+  0 < R →
+    R ^ 3 = ↑K →
+      1 / R ≤ β →
+        β ≤ 1 →
+          Lumen.Shell.Resonant K R β u v →
+            have L := 2 * β / (3 * |↑v|);
+            L * R ^ 3 ≤ 2 ∧ 1 ≤ 3 * R * L * R ^ 3
+'Lumen.Shell.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.roots : ∀ {R : ℝ} {H : ℕ} {L : ℝ},
+  1 ≤ R →
+    R ≤ 20 * ↑H →
+      10 * ↑H ≤ R → 0 < L → L * R ^ 3 ≤ 2 → 1 ≤ 3 * R * L * R ^ 3 → 1 / (8 * R ^ 2) ≤ √(↑H * L) ∧ √(↑H * L) ≤ 1 / R
+'Lumen.Shell.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.bounds : ∀ {K : ℕ} {R β : ℝ} {u v : ℤ}, Lumen.Shell.Resonant K R β u v → |u| ≤ ↑(2 * K) ∧ |v| ≤ ↑(2 * K)
+'Lumen.Shell.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.denominator : ∀ {K : ℕ} {R β : ℝ} {u v : ℤ},
+  Lumen.Shell.Resonant K R β u v → v ≠ 0 ∧ ↑K ≤ 3 * |↑v| ∧ |↑v| ≤ 2 * ↑K
+'Lumen.Shell.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.phase_size : ∀ {K : ℕ} {R β : ℝ} {u v : ℤ},
+  0 < β → Lumen.Shell.Resonant K R β u v → |Lumen.Fejer.vertex β v u| ≤ 2 * β * ↑K
+'Lumen.Shell.phase_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.spacing : ∀ {K : ℕ} {R β : ℝ} {u v w : ℤ},
+  0 < β →
+    Lumen.Shell.Resonant K R β u v →
+      Lumen.Shell.Resonant K R β w v →
+        u ≤ w → β * (↑w - ↑u) * (1 / 2) ≤ Lumen.Fejer.vertex β v u - Lumen.Fejer.vertex β v w
+'Lumen.Shell.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.cover : ∀ {ι : Type u_1} {κ : Type u_2} {s : Finset ι} {t : Finset κ} {B : ℝ} (p : κ → ι → Prop)
+  [inst : (j : κ) → DecidablePred (p j)],
+  (∀ i ∈ s, ∃ j ∈ t, p j i) → (∀ j ∈ t, ↑(Finset.filter (p j) s).card ≤ B) → ↑s.card ≤ ↑t.card * B
+'Lumen.Shell.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.box_size : ∀ {m : ℤ}, 0 ≤ m → ↑(Finset.Icc (-m) m).card = 2 * ↑m + 1
+'Lumen.Shell.box_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Shell.box_bound : ∀ (K : ℕ), 0 < K → ↑(Finset.Icc (-↑(2 * K)) ↑(2 * K)).card ≤ 5 * ↑K
+'Lumen.Shell.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.short_interval : ∀ {s : Finset ℤ}, (∀ u ∈ s, ∀ w ∈ s, u ≤ w → w - u ≤ 8) → ↑s.card ≤ 9
+'Lumen.Shell.short_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.local_bound : ∀ {K : ℕ} {R β : ℝ} {v : ℤ} {s : Finset ℤ},
+  0 < β →
+    (∀ u ∈ s, Lumen.Shell.Resonant K R β u v) → ∀ (z : ℤ), ↑{u ∈ s | |Lumen.Fejer.vertex β v u - ↑z| ≤ 2 * β}.card ≤ 9
+'Lumen.Shell.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.spacing_bound : ∀ {K : ℕ} {R β : ℝ} {v : ℤ} {s : Finset ℤ},
+  0 < K → 0 < β → (∀ u ∈ s, Lumen.Shell.Resonant K R β u v) → ↑s.card ≤ (8 * β * ↑K + 1) * 9
+'Lumen.Shell.spacing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.small_beta : ∀ {K : ℕ} {R β : ℝ} {v : ℤ} {s : Finset ℤ},
+  0 < K → 1 ≤ R → R ^ 3 = ↑K → 0 < β → β ≤ 1 / R → (∀ u ∈ s, Lumen.Shell.Resonant K R β u v) → ↑s.card ≤ 81 * R ^ 2
+'Lumen.Shell.small_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.cost_bound : ∀ {K : ℕ} {R : ℝ} {H : ℕ} {L : ℝ},
+  0 < K →
+    1 ≤ R →
+      R ^ 3 = ↑K →
+        0 < H →
+          R ≤ 20 * ↑H →
+            1 / (8 * R ^ 2) ≤ √(↑H * L) →
+              √(↑H * L) ≤ 1 / R → Lumen.Fejer.cost (2 * (2 * K) + 1) H (2 * (2 * ↑K)) L ≤ 105 * Real.pi ^ 2 * R ^ 2
+'Lumen.Shell.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shell.fourier_bound : ∀ {K : ℕ} {R β : ℝ} {v : ℤ} {s : Finset ℤ},
+  0 < K →
+    20 ≤ R →
+      R ^ 3 = ↑K → 1 / R ≤ β → β ≤ 1 → (∀ u ∈ s, Lumen.Shell.Resonant K R β u v) → ↑s.card ≤ 105 * Real.pi ^ 2 * R ^ 2
+'Lumen.Shell.fourier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.61 GiB (2733148 KiB), exit 0
+rc 0 end 2026-12-30T17:55:11Z

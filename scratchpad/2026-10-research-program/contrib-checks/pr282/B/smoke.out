@@ -1,0 +1,52 @@
+precision: decimal, 90 significant digits; per-term error < 1E-80; sums of n terms within n*1E-80; pi from Machin (error < 1e-95). Caps: 40000 samples per case, 4000000 terms total.
+[identities] index derivative = beta(2ut+3vt^2) = -X + 3 beta v (t-c)^2, bend = 6v(t-c), sign(v), value -X at c: failures 0
+[implied] shell + vertex in [1/4,1] => K <= 3|v| and |v| <= 2K: 67724 pairs, failures 0
+[implied] x-w <= c <= x+2w => |t_j - c| <= 2w for t_j in [x, x+w): failures 0
+[window] 595 rational cases (Nw integer, x on a sample, x+w on a sample included): index set = [ceil(Nx-xi), ceil(N(x+w)-xi)) failures 0; |count-Nw|<1 failures 0; count >= Nw/2 (Nw>=2, 582 cases) failures 0; MUTANT count >= Nw fails in 219 cases
+[off_resonance |sum_s| <= 4/(pi delta)] cases 62, sums 9812, samples 22487, failures 0
+   largest |sum|/bound = 2.29733621873247901580E-1 (|sum| 2.340047456994033E+0, bound 1.018591635788130E+1) at adv delta=1/8 eps=1/10000 orient=1 v=10 u=-24 beta=32501/192000 w=196113/2500000 N=4079281/10000 xi=-762/101 s=[270,389]
+   smallest margin bound-|sum| = 4.613828901786854E+0 at rand u=-103 v=40 K=60 beta=62/97 delta=22/97 w=15697/1000000 N=15927/1000 xi=-23 s=[37,37]
+[each side (t<=c, t>c) <= 2/(pi delta) [C4.72 per side]] cases 0, sums 19624, samples 0, failures 0
+   largest |sum|/bound = 4.35503368170717153148E-1 (|sum| 2.218000440881255E+0, bound 5.092958178940651E+0) at adv delta=1/8 eps=1/10000 orient=1 v=10 u=-24 beta=32501/192000 w=196113/2500000 N=4079281/10000 xi=-762/101 left of [270,285]
+   smallest margin bound-|sum| = 1.806914450893427E+0 at rand u=-103 v=40 K=60 beta=62/97 delta=22/97 w=15697/1000000 N=15927/1000 xi=-23 right of [37,37]
+[MUTANT one side only: |sum_s| <= 2/(pi delta)] cases 0, sums 9812, samples 0, failures 0
+   largest |sum|/bound = 4.59467243746495803161E-1 (|sum| 2.340047456994033E+0, bound 5.092958178940651E+0) at adv delta=1/8 eps=1/10000 orient=1 v=10 u=-24 beta=32501/192000 w=196113/2500000 N=4079281/10000 xi=-762/101 s=[270,389]
+   smallest margin bound-|sum| = 1.806914450893427E+0 at rand u=-103 v=40 K=60 beta=62/97 delta=22/97 w=15697/1000000 N=15927/1000 xi=-23 s=[37,37]
+[off degenerate counts] {'empty s': 66, 'one sample': 1085, 'sample at vertex': 135, 'vertex outside span': 5193, 'empty side': 5193, 'sample at |t-c|=2w': 44, 'equality 24bKw^2=delta': 0}
+[mutant M1: 24 beta K w^2 <= delta dropped] largest |sum|/(4/(pi delta)) = 5.972563705420228E+0 at w=16*wmax N=2000 s=[-965,4165] (24bKw^2/delta=2499976766/9765625) -> FAILS (as it must)
+[mutant M2: (3) holds, off conclusion kept] largest ratio 1.122814129340151E+0 at X integer N=500 w=18257/500000 s=[368,436] -> FAILS
+[mutant M3: samples up to rho*w from c] largest ratio 3.480514875859158E+0 at radius 8w N=4000 s=[1917,4482] -> FAILS
+[large delta] delta = 1/4: ||X|| > 2 delta for 0 of 1000 rational X (must be 0: hypothesis set empty)
+[cubic |sum_s| <= 1 + 28 N a] cases 44, sums 7561, samples 164220, failures 0
+   largest |sum|/bound = 5.45817303613045532706E-2 (|sum| 3.062043213428919E+1, bound 5.610014913707718E+2) at res Na~20 v=6 u=-12 X=1 beta=1/8 a=149071/1000000 w=68041/1000000 xi=-426/103 s=[76,111]
+   smallest margin bound-|sum| = 1.033334203667478E+1 at res Na~1/3 v=6 u=-12 X=1 beta=1/8 a=11547/10000 w=68041/1000000 xi=792/103 s=[-7,-8]
+[cubic constant needed: (|sum_s| - 1)/(N a) against 28] cases 0, sums 7153, samples 0, failures 0
+   largest |sum|/bound = 5.28934879472986540436E-2 (|sum| 1.481017662524362E+0, bound 2.800000000000000E+1) at res Na~20 v=6 u=-12 X=1 beta=1/8 a=149071/1000000 w=68041/1000000 xi=-426/103 s=[76,111]
+   smallest margin bound-|sum| = 2.651898233747564E+1 at res Na~20 v=6 u=-12 X=1 beta=1/8 a=149071/1000000 w=68041/1000000 xi=-426/103 s=[76,111]
+[MUTANT cubic without the '1 +': |sum_s|/(N a) against 28] cases 0, sums 7153, samples 0, failures 0
+   largest |sum|/bound = 5.46791974773790111865E-2 (|sum| 1.531017529366612E+0, bound 2.800000000000000E+1) at res Na~20 v=6 u=-12 X=1 beta=1/8 a=149071/1000000 w=68041/1000000 xi=-426/103 s=[76,111]
+   smallest margin bound-|sum| = 2.646898247063339E+1 at res Na~20 v=6 u=-12 X=1 beta=1/8 a=149071/1000000 w=68041/1000000 xi=-426/103 s=[76,111]
+[central band count <= 1 + 2Na (exact)] cases 0, sums 7561, samples 0, failures 0
+   largest |sum|/bound = 9.99998982164467972278E-1 (|sum| 2.481000000000000E+3, bound 2.481002525252525E+3) at rand u=85 v=-18 K=9 a=44/991 beta=1/22 w=159571/2000000 xi=85057135699/1881792
+   smallest margin bound-|sum| = 2.525252525252525E-3 at rand u=85 v=-18 K=9 a=44/991 beta=1/22 w=159571/2000000 xi=85057135699/1881792
+[each outer piece <= 13 N a (when Na >= 2)] cases 0, sums 14692, samples 0, failures 0
+   largest |sum|/bound = 2.82024288426287050088E-2 (|sum| 3.223210401520396E+2, bound 1.142883976236979E+4) at rand u=-90 v=9 K=27 a=64/991 beta=1/99 w=195433/1000000 xi=54567761737/1179648 left outer
+   smallest margin bound-|sum| = 2.991268180667453E+1 at rand u=-26 v=19 K=57 a=63/991 beta=183/97 w=4921/500000 xi=2201923557353/148669694649 left outer
+[cubic degenerate counts] {'Na<1 (radius below a mesh)': 4, 'Na<=2 (short radius)': 5, 'resonant (3)': 30, 'equality in (3)': 2, 'sample at |t-c|=a': 137, 'sample at vertex': 334, 'empty s': 408, 'one sample': 878}
+[mutant M4: 96 beta K w^2 <= 1 dropped]  (N=1, R=1, u=-3, v=1, K=1, a=1)
+   w=1/10: 96 beta K w^2 = 24/25, |sum| = 1.000000E+0 over 1 samples, bound 1+28Na = 29
+   w=1: 96 beta K w^2 = 96, |sum| = 5.000000E+0 over 5 samples, bound 1+28Na = 29
+   w=10: 96 beta K w^2 = 9600, |sum| = 4.100000E+1 over 41 samples, bound 1+28Na = 29
+[mutant M5: band count <= 2Na] N=10 a=1/40 c=1/2: band holds 1 sample(s), 2Na = 1/2 -> FAILS
+[near_off |S_J| <= 4d/(Rw)] cases 105, sums 105, samples 6024, failures 0
+   largest |sum|/bound = 1.80923998669034782102E-2 (|sum| 5.064613507568613E-3, bound 2.799304428835523E-1) at K=8 u=-9 v=8 beta=1/7 w=9021/125000 N=2772 xi=81/7 x=c+1w n=201
+   smallest margin bound-|sum| = 2.748658293759837E-1 at K=8 u=-9 v=8 beta=1/7 w=9021/125000 N=2772 xi=81/7 x=c+1w n=201
+[near_cubic |S_J| <= 57a/w] cases 140, sums 140, samples 1320034, failures 0
+   largest |sum|/bound = 1.88860195878271642884E-2 (|sum| 4.972208903789992E-1, bound 2.632745815319809E+1) at K=8 u=-12 v=6 beta=1 a=1/60 w=9021/250000 N=27000 x=c+-1/3w n=974 Na=450
+   smallest margin bound-|sum| = 7.647333010766851E+0 at K=27 u=-26 v=29 beta=1/40 a=1/60 w=4969/40000 N=320000 x=c+-2w n=39752 Na=5.33e+03
+[MUTANT near_cubic with 28/57 -> |S_J| <= 2a/w] cases 0, sums 140, samples 0, failures 0
+   largest |sum|/bound = 5.38251558253074182218E-1 (|sum| 4.972208903789992E-1, bound 9.237704615157226E-1) at K=8 u=-12 v=6 beta=1 a=1/60 w=9021/250000 N=27000 x=c+-1/3w n=974 Na=450
+   smallest margin bound-|sum| = 1.487296300384672E-1 at K=8 u=-12 v=6 beta=1 a=1/200 w=9021/250000 N=1000000 x=c+-1/3w n=36084 Na=5e+03
+[near positions of c] {'c in J': 30, 'c left of J (x-w<=c<x)': 30, 'c right of J': 45, 'c at x-w': 15, 'c at x+2w': 15}
+terms evaluated: 1527069
+DONE

@@ -1,0 +1,13 @@
+cases 10
+tot<=525pi2R5 {'True': 10}
+row<=105pi2R2 {'True': 10}
+spacing9(8bK+1)&81R2 {'None': 6, 'True': 4}
+max count/K^(5/3) = 11.0902 at K=8000 beta=1 (fourier), count=35488716
+  among K>=65: 11.0902 at K=8000 beta=1 (fourier)
+max rowmax/K^(2/3) = 5.2704 at K=7999 beta=1 v=8096
+  among K>=65: 5.2704 at K=7999 beta=1
+sum ties=0 eq2delta=6222 t=1/4:8650 t=1:23738 max=K:29388 mut_open=32388 mut_strict=6222 mut_delta=175548354
+cases with mut_open>0: 10, mut_strict>0: 2, mut_delta>0: 10
+max per witness (radius 2delta) = 8, (radius 2beta, K<=400) = 0
+cases with equality at 2delta: 2 regimes ['fourier', 'spacing'] example [('8000', '1/20'), ('8000', '1')]
+check.py cases reproduced: 0, pairs=0 ties=0 eq2delta=0 t=1/4:0 t=1:0 max=K:0

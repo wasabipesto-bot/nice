@@ -1,0 +1,30 @@
+ADDED AuxDense.lean:14 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | BlockAH, BlockAH.win, BlockAH.value, copiesAH, blocksAH, removeAH, copies_valAH, blocks_valAH, blocks_lengthAH
+ADDED AuxDense.lean:83 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | rootAH, power_gapAH, edge_moveAH, sizeAH, edgesAH, boundaryAH
+ADDED AuxDense.lean:154 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | debitAH, debit_posAH, possibleAH, buildAH
+ADDED AuxDense.lean:226 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | feeAH, billAH, fee_monoAH, payAH, bill_boundAH
+ADDED AuxDense.lean:292 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | word_capAH, word_varAH, twin_capAH, twin_varAH, targetAH, rowAH, row_capAH, integrationAH, align_costAH
+ADDED AuxDense.lean:1040 set_option code | exponentiation.threshold 33000 | command in [namespace Mid] | unpowerAH, unpower_posAH, unpower_eqAH, rateAH, rate_passAH, denseAH
+DIFFLINE AuxDense.lean:1170 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | BandRatioAH, ratios_bothAH, band_ratio_powAH, sep_base_ofAH, DataOfAH, DataAH.band
+DIFFLINE AuxDense.lean:1248 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | integrated_ofAH, possible_block_ofAH
+DIFFLINE AuxDense.lean:1329 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | rows_ofAH
+DIFFLINE AuxDense.lean:1389 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | progression_ofAH
+DIFFLINE AuxDense.lean:1439 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | weight_bridge_ofAH
+DIFFLINE AuxDense.lean:1507 set_option code | exponentiation.threshold 33000 | command in [namespace Mid] | dense_ofAH
+ADDED AuxSlopes.lean:276 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | BaseAG, prime_splitAG, small_dvdAG, BaseAG.qp, BaseAG.clear, BandAG, BaseAG.band, BandAG.qp, BandAG.clear, scale_mulAG, tinyAG
+ADDED AuxSlopes.lean:402 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | ratioAG, ratio_powAG, ratio28AG, ratio28_powAG, ratio28_of_le, separate_ofAG, separateAG
+DIFFLINE AuxSlopes.lean:900 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | SceneOfAG, SceneAG.band, SceneOfAG.mode, SceneOfAG.paired, SceneOfAG.square, SceneOfAG.cross, SceneOfAG.far, SceneOfAG.lower, upper_relation_ofAG, SceneOfAG.upper
+DIFFLINE AuxSlopes.lean:1990 set_option code | exponentiation.threshold 1024 | command in [namespace Mid] | exceptional_ofAG, SceneOfAG.disc, section15_ofAG, SceneOfAG.rectangle, delta_fit_ofAG, total_bound_ofAG, arc_bound_ofAG, pair_average_ofAG, pair_grid_ofAG, separation_average_ofAG
+ADDED Band.lean:6 set_option code (new file) | maxRecDepth 6000 | command in [namespace Lumen.Band] | scale, scale_power, compare_at, both, band_separate
+ADDED Fam/Low.lean:101 notation comment (new file)
+ADDED MiddleEstimate.lean:35 set_option code | maxHeartbeats 1600000 | in | theorem estimate
+DIFFLINE MiddleEstimate.lean:99 set_option code | maxHeartbeats 1600000 | in | theorem estimate_of
+ADDED MiddleSelected.lean:14 set_option code | maxHeartbeats 1800000 | in | theorem selected
+DIFFLINE MiddleSelected.lean:60 set_option code | maxHeartbeats 1800000 | in | theorem selected_of
+ADDED Pool.lean:23 set_option code (new file) | maxRecDepth 4096 | in | theorem clear_selection
+ADDED Separate.lean:11 set_option code (new file) | maxRecDepth 6000 | command in [namespace Lumen.Band] | lift, large, short, separate
+ADDED SparseAll.lean:27 set_option code | maxHeartbeats 1000000 | in | theorem bridge_at_of
+DIFFLINE SparseAll.lean:120 set_option code | maxHeartbeats 1000000 | in | theorem bridge_at
+ADDED UpperSlopeEnergy.lean:19 set_option code | exponentiation.threshold 2048 | in | theorem cell_energy
+DIFFLINE UpperSlopeEnergy.lean:41 set_option code | exponentiation.threshold 2048 | in | theorem cell_energy_of
+TOTALS admit/comment=4 attribute/code=9 axiom/comment=1 local instance/code=1 notation/code=228 notation/comment=5 open..in/code=17 partial/comment=1 set_option/code=222 sorry/comment=1
+FILES 522

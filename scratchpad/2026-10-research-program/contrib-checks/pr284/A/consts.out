@@ -1,0 +1,20 @@
+26^2 = 676 (676)
+exterior B=K/4: 676*4 = 2704 (2704), times sum P_i = 1
+ranked B=K(n+1)w, P<=12w: 12*676 = 8112 (8112) per 1/(n+1)
+two sides: 2*8112 = 16224 = 96*13^2 = 16224 (16224)
+near: 3 intervals * 12w = 36w
+Nw = 2 : (Nw+1)/(1.5 Nw) = 1 <= 1 : True
+Nw = 9/4 : (Nw+1)/(1.5 Nw) = 26/27 <= 1 : True
+Nw = 3 : (Nw+1)/(1.5 Nw) = 8/9 <= 1 : True
+Nw = 10 : (Nw+1)/(1.5 Nw) = 11/15 <= 1 : True
+K=1..60: min over exterior modes of min_I |2u+6vt|/K = (Fraction(61, 116), 58, -58, 19) (Lean uses 1/4)
+K=1..60: max over all modes of sup_I |2u+6vt|/K = (Fraction(1547, 120), 60, -119, -119) (Lean uses 16; strict < 13 in theory)
+K=1..60: min over vertex modes of 3|v|/K = (Fraction(1, 1), 3, -3, 1) (must be >= 1)
+split checked at 15021 vertices; largest number of near intervals: 3 attained e.g. (3, Fraction(29, 48), [0, 1, 2])
+largest (sum over both sides of w/dist) / H_m: 46532330830342769137916209921549872069978457192815376158462315703288755265169326991150188623896367861159978311742/26261600272461085793732316940604414546118054871536423020699189604989105713889682724546651510161895949551626985769 (<= 2 required: one H_m per side)
+m = 8 c = 19/32 : left [0, 1] right [4, 5, 6, 7] near [2, 3]
+m = 8 c = 1/2 : left [] right [1, 2, 3, 4, 5, 6, 7] near [0]
+m = 8 c = 3/4 : left [0, 1, 2, 3, 4, 5, 6] right [] near [7]
+m = 1 c = 1/4 : left [] right [0] near []
+m = 1 c = 1 : left [0] right [] near []
+m = 1 c = 5/8 : left [] right [] near [0]

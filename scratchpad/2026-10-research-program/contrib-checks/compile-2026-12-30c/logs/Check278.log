@@ -1,0 +1,127 @@
+start 2026-12-30T17:55:06Z module Check278 (warningAsError)
+free: total 15 avail 14
+9f26a7920237b9f459c08c2f68de55eb331f3ade2cd58df2522fb0f7790c66d4  mine/Check278.lean
+def Lumen.Fejer.quadratic : ℝ → ℝ → ℕ → ℝ :=
+fun a r j => a * (r + ↑j) ^ 2
+def Lumen.Fejer.cost : ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun n H M L => Real.pi ^ 2 / 4 * (↑n / ↑H + 8 * M * √(↑H * L) + 36 / √(↑H * L))
+def Lumen.Fejer.moment.{u_1} : {ι : Type u_1} → Finset ι → (ι → ℝ) → ℕ → ℂ :=
+fun {ι} s f h => ∑ i ∈ s, Lumen.KL.wave (↑h * f i)
+def Lumen.Fejer.hits.{u_1} : {ι : Type u_1} → Finset ι → (ι → ℝ) → ℝ → Finset ι :=
+fun {ι} s f ρ => {i ∈ s | Lumen.Fejer.Near ρ (f i)}
+def Lumen.Fejer.vertex : ℝ → ℤ → ℤ → ℝ :=
+fun β v u => β * ↑u ^ 2 / (3 * ↑v)
+def Lumen.Fejer.block : ℕ → ℝ → ℂ :=
+fun H x => ∑ a ∈ Finset.range H, Lumen.KL.wave (↑a * x)
+def Lumen.Fejer.kernel : ℕ → ℝ → ℝ :=
+fun H x => ‖Lumen.Fejer.block H x‖ ^ 2 / ↑H
+def Lumen.Fejer.Near : ℝ → ℝ → Prop :=
+fun ρ x => ∃ z, |x - ↑z| ≤ ρ
+Lumen.Fejer.cross : ∀ (x y : ℝ), Lumen.KL.wave x * (starRingEnd ℂ) (Lumen.KL.wave y) = Lumen.KL.wave (x - y)
+'Lumen.Fejer.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fejer.row : ∀ (H : ℕ) (x : ℝ),
+  Lumen.KL.wave (↑H * x) * (starRingEnd ℂ) (Lumen.Fejer.block H x) = ∑ h ∈ Finset.Ico 1 (H + 1), Lumen.KL.wave (↑h * x)
+'Lumen.Fejer.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fejer.norm_step : ∀ (H : ℕ) (x : ℝ),
+  ‖Lumen.Fejer.block (H + 1) x‖ ^ 2 =
+    ‖Lumen.Fejer.block H x‖ ^ 2 + 1 + 2 * ∑ h ∈ Finset.Ico 1 (H + 1), (Lumen.KL.wave (↑h * x)).re
+'Lumen.Fejer.norm_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.weight_step : ∀ {H : ℕ},
+  1 ≤ H →
+    ∀ (b : ℕ → ℝ),
+      ∑ h ∈ Finset.Ico 1 (H + 1), (↑(H + 1) - ↑h) * b h =
+        ∑ h ∈ Finset.Ico 1 H, (↑H - ↑h) * b h + ∑ h ∈ Finset.Ico 1 (H + 1), b h
+'Lumen.Fejer.weight_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.expansion : ∀ {H : ℕ},
+  1 ≤ H →
+    ∀ (x : ℝ), ‖Lumen.Fejer.block H x‖ ^ 2 = ↑H + 2 * ∑ h ∈ Finset.Ico 1 H, (↑H - ↑h) * (Lumen.KL.wave (↑h * x)).re
+'Lumen.Fejer.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.block_lower : ∀ {H : ℕ} {x : ℝ},
+  0 < H → Lumen.Fejer.Near (1 / (2 * ↑H)) x → 2 / Real.pi * ↑H ≤ ‖Lumen.Fejer.block H x‖
+'Lumen.Fejer.block_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.kernel_lower : ∀ {H : ℕ} {x : ℝ},
+  0 < H → Lumen.Fejer.Near (1 / (2 * ↑H)) x → 4 / Real.pi ^ 2 * ↑H ≤ Lumen.Fejer.kernel H x
+'Lumen.Fejer.kernel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.total : ∀ {H : ℕ} {ι : Type u_1},
+  0 < H →
+    ∀ (s : Finset ι) (f : ι → ℝ),
+      ∑ i ∈ s, ‖Lumen.Fejer.block H (f i)‖ ^ 2 =
+        ↑s.card * ↑H + 2 * ∑ h ∈ Finset.Ico 1 H, (↑H - ↑h) * (Lumen.Fejer.moment s f h).re
+'Lumen.Fejer.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.weighted : ∀ {H : ℕ} {ι : Type u_1} {s t : Finset ι} {f : ι → ℝ},
+  0 < H →
+    t ⊆ s →
+      (∀ i ∈ t, Lumen.Fejer.Near (1 / (2 * ↑H)) (f i)) →
+        ↑t.card * (4 / Real.pi ^ 2 * ↑H * ↑H) ≤
+          ↑s.card * ↑H + 2 * ∑ h ∈ Finset.Ico 1 H, (↑H - ↑h) * (Lumen.Fejer.moment s f h).re
+'Lumen.Fejer.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.count_subset : ∀ {H : ℕ} {ι : Type u_1} {s t : Finset ι} {f : ι → ℝ},
+  0 < H →
+    t ⊆ s →
+      (∀ i ∈ t, Lumen.Fejer.Near (1 / (2 * ↑H)) (f i)) →
+        ↑t.card ≤ Real.pi ^ 2 / (4 * ↑H) * (↑s.card + 2 * ∑ h ∈ Finset.Ico 1 H, ‖Lumen.Fejer.moment s f h‖)
+'Lumen.Fejer.count_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.count : ∀ {H : ℕ} {ι : Type u_1} {ρ : ℝ},
+  0 < H →
+    ρ ≤ 1 / (2 * ↑H) →
+      ∀ (s : Finset ι) (f : ι → ℝ),
+        ↑(Lumen.Fejer.hits s f ρ).card ≤
+          Real.pi ^ 2 / (4 * ↑H) * (↑s.card + 2 * ∑ h ∈ Finset.Ico 1 H, ‖Lumen.Fejer.moment s f h‖)
+'Lumen.Fejer.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.quadratic_moment : ∀ {a M : ℝ} {h n : ℕ},
+  a ≠ 0 →
+    0 < h →
+      1 ≤ M →
+        ↑(n - 1) ≤ M →
+          ∀ (r : ℝ),
+            ‖Lumen.Fejer.moment (Finset.range n) (Lumen.Fejer.quadratic a r) h‖ ≤
+              4 * M * √(↑h * (2 * |a|)) + 9 / √(↑h * (2 * |a|))
+'Lumen.Fejer.quadratic_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.quadratic_count : ∀ {H : ℕ} {a M ρ : ℝ} {n : ℕ},
+  a ≠ 0 →
+    0 < H →
+      ρ ≤ 1 / (2 * ↑H) →
+        1 ≤ M →
+          ↑(n - 1) ≤ M →
+            ∀ (r : ℝ),
+              ↑(Lumen.Fejer.hits (Finset.range n) (Lumen.Fejer.quadratic a r) ρ).card ≤ Lumen.Fejer.cost n H M (2 * |a|)
+'Lumen.Fejer.quadratic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fejer.interval_hits : ∀ (J : ℕ) (β ρ : ℝ) (v : ℤ),
+  (Lumen.Fejer.hits (Finset.Icc (-↑J) ↑J) (Lumen.Fejer.vertex β v) ρ).card =
+    (Lumen.Fejer.hits (Finset.range (2 * J + 1)) (Lumen.Fejer.quadratic (β / (3 * ↑v)) (-↑J)) ρ).card
+'Lumen.Fejer.interval_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.vertex_count : ∀ {H : ℕ} {β ρ : ℝ} {v : ℤ} {J : ℕ},
+  0 < J →
+    0 < β →
+      v ≠ 0 →
+        0 < H →
+          ρ ≤ 1 / (2 * ↑H) →
+            ∀ {s : Finset ℤ},
+              (∀ u ∈ s, |u| ≤ ↑J ∧ Lumen.Fejer.Near ρ (Lumen.Fejer.vertex β v u)) →
+                ↑s.card ≤ Lumen.Fejer.cost (2 * J + 1) H (2 * ↑J) (2 * β / (3 * |↑v|))
+'Lumen.Fejer.vertex_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fejer.wave_nat : ∀ (x : ℝ) (a : ℕ), Lumen.KL.wave (↑a * x) = Lumen.KL.wave x ^ a
+'Lumen.Fejer.wave_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fejer.block_int : ∀ (H : ℕ) (z : ℤ), Lumen.Fejer.block H ↑z = ↑H
+'Lumen.Fejer.block_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fejer.block_shift : ∀ (x : ℝ) (z : ℤ) (H : ℕ), Lumen.Fejer.block H (x - ↑z) = Lumen.Fejer.block H x
+'Lumen.Fejer.block_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fejer.chord_norm : ∀ (x : ℝ), ‖Lumen.KL.wave x - 1‖ = 2 * |Real.sin (Real.pi * x)|
+'Lumen.Fejer.chord_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fejer.chord_block : ∀ (H : ℕ) (x : ℝ),
+  ‖Lumen.Fejer.block H x‖ * |Real.sin (Real.pi * x)| = |Real.sin (Real.pi * (↑H * x))|
+'Lumen.Fejer.chord_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fejer.kernel_int : ∀ (H : ℕ) (z : ℤ), Lumen.Fejer.kernel H ↑z = ↑H
+'Lumen.Fejer.kernel_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Fejer.reciprocal_sum : ∀ (H : ℕ), ∑ h ∈ Finset.Ico 1 H, 1 / √↑h ≤ 2 * √↑H
+'Lumen.Fejer.reciprocal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Fejer.sum_bound : ∀ {H : ℕ} {L M : ℝ},
+  0 < H →
+    0 < L →
+      0 ≤ M →
+        ∀ (b : ℕ → ℝ),
+          (∀ h ∈ Finset.Ico 1 H, b h ≤ 4 * M * √(↑h * L) + 9 / √(↑h * L)) →
+            ∑ h ∈ Finset.Ico 1 H, b h ≤ ↑H * (4 * M * √(↑H * L) + 18 / √(↑H * L))
+'Lumen.Fejer.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.60 GiB (2731244 KiB), exit 0
+rc 0 end 2026-12-30T17:55:08Z

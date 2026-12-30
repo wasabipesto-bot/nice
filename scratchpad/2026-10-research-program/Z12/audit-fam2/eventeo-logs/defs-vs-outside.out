@@ -1,0 +1,77 @@
+ADDED instance <anonymous instance in Joint.lean, head text omitted> @ Joint.lean:152
+ADDED instance <anonymous instance in Retention.lean, head text omitted> @ Retention.lean:16
+ADDED structure AuxNiceness.C3.Cost.Mid.BandAG @ AuxSlopes.lean:337
+ADDED def AuxNiceness.C3.Cost.Mid.BandRatioAH @ AuxDense.lean:1174
+ADDED structure AuxNiceness.C3.Cost.Mid.DataOfAH @ AuxDense.lean:1210
+ADDED structure AuxNiceness.C3.Cost.Mid.SceneOfAG @ AuxSlopes.lean:905
+ADDED structure AuxNiceness.C3.Cost.Mid.SlopeBoxAC @ AuxDistribution.lean:466
+ADDED def AuxNiceness.C3.Cost.Mid.ratio28AG @ AuxSlopes.lean:416
+ADDED def Lumen.Band.scale @ Band.lean:8
+ADDED def Lumen.LinearGuard.Cleared @ Clearing.lean:51
+ADDED def Lumen.LinearGuard.admissible @ Family.lean:11
+ADDED def Lumen.LinearGuard.grows @ Family.lean:16
+ADDED def Lumen.LinearGuard.guard @ Guard.lean:10
+ADDED def Lumen.LinearGuard.height @ Guard.lean:11
+ADDED def Lumen.LinearGuard.large @ Family.lean:13
+ADDED def Lumen.LinearGuard.loss @ Transfer.lean:10
+ADDED def Lumen.LinearGuard.tailBound @ Transfer.lean:11
+ADDED def Lumen.Retention.cover @ Retention.lean:70
+ADDED def Lumen.Retention.keep @ Retention.lean:14
+ADDED def Lumen.Retention.startCost @ Low.lean:14
+ADDED def Niceness.Audit.Core.BandSite @ MiddleBand.lean:65
+ADDED structure Niceness.Audit.Corollaries.Sites @ Corollaries.lean:23
+ADDED def Niceness.Audit.Low.ExteriorSite @ LowComplete.lean:230
+ADDED def Niceness.Audit.Low.LowScale @ LowStart.lean:236
+ADDED def Niceness.Audit.Low.TransferRate @ LowMix.lean:167
+ADDED def Niceness.Audit.Low.TransferRateAt @ Fam/ConstTransfer.lean:56
+ADDED def Niceness.Audit.Low.lossRate @ Fam/ConstTransfer.lean:46
+ADDED def Niceness.Audit.UpperSlope.PScale @ UpperSlopePowers.lean:12
+ADDED structure Niceness.BaseFamily @ Joint.lean:146
+ADDED def Niceness.C3.ActiveCount @ LowFourier.lean:553
+ADDED structure Niceness.C3.PPScale @ LowArithmetic.lean:487
+ADDED def Niceness.C3.mixCostOf @ LowFourier.lean:2369
+ADDED def Niceness.C3.ppClean @ LowArithmetic.lean:718
+ADDED def Niceness.C3.rootBlock @ LowBand.lean:41
+ADDED def Niceness.Fam.F16 @ Fam/Families.lean:156
+ADDED def Niceness.Fam.F3 @ Fam/Families.lean:116
+ADDED def Niceness.Fam.F40 @ Fam/ConstFamilies.lean:120
+ADDED def Niceness.Fam.FGrow @ Fam/ConstFamilies.lean:26
+ADDED def Niceness.Fam.FWide @ Fam/Families.lean:85
+ADDED def Niceness.SparseWork.Cleared @ ClearDyadic.lean:55
+ADDED def Niceness.SparseWork.ClearedCuts @ SparseAll.lean:24
+ADDED def Niceness.SparseWork.pack_of @ TierMass.lean:20
+ADDED def Niceness.primePowBase @ Joint.lean:178
+ADDED def root_.Niceness.ppFamily @ Joint.lean:132
+ADDED def root_.Niceness.primePowFamily @ Joint.lean:137
+CHANGED structure AuxNiceness.C3.Cost.Mid.BaseAG @ old AuxSlopes.lean:259 new AuxSlopes.lean:278
+CHANGED structure AuxNiceness.C3.Cost.Mid.BoxAC @ old AuxDistribution.lean:434 new AuxDistribution.lean:435
+CHANGED structure AuxNiceness.C3.Cost.Mid.DataAH @ old AuxDense.lean:787 new AuxDense.lean:801
+CHANGED def Niceness.Audit.Bucket.Plenty @ old BucketColumn.lean:29 new BucketColumn.lean:32
+CHANGED def Niceness.Audit.Circle.ActualFar @ old PermActual.lean:22 new PermActual.lean:23
+CHANGED def Niceness.Audit.Circle.ActualMany @ old PermActual.lean:15 new PermActual.lean:16
+CHANGED def Niceness.Audit.Circle.CommonEstimate @ old IntegralProducts.lean:63 new IntegralProducts.lean:64
+CHANGED def Niceness.Audit.Circle.FarEstimate @ old IntegralCharacter.lean:78 new IntegralCharacter.lean:79
+CHANGED def Niceness.Audit.Circle.ManyEstimates @ old IntegralProducts.lean:58 new IntegralProducts.lean:59
+CHANGED def Niceness.Audit.Circle.MaskEstimates @ old IntegralConclusion.lean:65 new IntegralConclusion.lean:63
+CHANGED def Niceness.Audit.Circle.SparseEstimate @ old IntegralCharacter.lean:74 new IntegralCharacter.lean:75
+CHANGED def Niceness.Audit.Circle.allNet @ old IntegralEntropy.lean:26 new IntegralEntropy.lean:27
+CHANGED def Niceness.Audit.Circle.compress @ old IntegralSparse.lean:20 new IntegralSparse.lean:22
+CHANGED def Niceness.Audit.Circle.mix @ old IntegralCompress.lean:24 new IntegralCompress.lean:25
+CHANGED def Niceness.Audit.Circle.net @ old IntegralNet.lean:69 new IntegralNet.lean:70
+CHANGED def Niceness.Audit.Joint.Discrepancy @ old Joint.lean:203 new Joint.lean:298
+CHANGED def Niceness.Audit.Joint.FixedError @ old OneRemaining.lean:16 new OneRemaining.lean:17
+CHANGED def Niceness.Audit.Joint.Mixing @ old Bands.lean:79 new Bands.lean:91
+CHANGED def Niceness.Audit.Joint.fractions @ old Joint.lean:130 new Joint.lean:225
+CHANGED def Niceness.Audit.Many.Covered @ old ManyRegion.lean:34 new ManyRegion.lean:35
+CHANGED def Niceness.Audit.Many.LocalizedStep @ old ManyLocalized.lean:12 new ManyLocalized.lean:13
+CHANGED def Niceness.Audit.Many.Next @ old ManyRegion.lean:43 new ManyRegion.lean:44
+CHANGED def Niceness.Audit.Many.Prior @ old ManyRegion.lean:30 new ManyRegion.lean:31
+CHANGED def Niceness.Audit.Many.Top @ old ManyWindows.lean:10 new ManyWindows.lean:11
+CHANGED def Niceness.Audit.Many.Transition @ old ManyWindows.lean:19 new ManyWindows.lean:20
+CHANGED def Niceness.Audit.Remaining @ old OneProduct.lean:13 new OneProduct.lean:14
+CHANGED def Niceness.Audit.UpperSlope.Dyadic @ old UpperSlopePowers.lean:11 new UpperSlopePowers.lean:14
+CHANGED structure Niceness.Audit.UpperSlope.Retained @ old UpperSlopeDelta.lean:16 new UpperSlopeDelta.lean:17
+CHANGED def Niceness.C3.mixCost @ old LowFourier.lean:2015 new LowFourier.lean:2364
+CHANGED def Niceness.SparseWork.BridgeInput @ old BridgeInput.lean:18 new BridgeInput.lean:19
+CHANGED def Niceness.SparseWork.pack @ old TierMass.lean:19 new TierMass.lean:37
+SUMMARY old 2402 new 2447 added 45 removed 0 changed 31 comment-only 0 duplicate-keys-new: 16 local notations (one per file, each declared more than once in its file; heads omitted)

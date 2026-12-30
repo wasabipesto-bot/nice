@@ -1,0 +1,199 @@
+start 2026-12-30T17:55:16Z module Check284 (warningAsError)
+free: total 15 avail 14
+012f5eefd469fedaf6beb1e219ef39b275d2025dd85bc766f7c3bbe6ee4eaf84  mine/Check284.lean
+structure Lumen.Intervals.Scales (m : ℕ) (R N w K : ℝ) : Prop
+number of parameters: 5
+fields:
+  Lumen.Intervals.Scales.hr : 0 < R
+  Lumen.Intervals.Scales.hn : 0 < N
+  Lumen.Intervals.Scales.hw : 0 < w
+  Lumen.Intervals.Scales.hk : 0 < K
+  Lumen.Intervals.Scales.hm : ↑m * w = 1 / 4
+  Lumen.Intervals.Scales.hnw : 2 ≤ N * w
+  Lumen.Intervals.Scales.hp : R * K / N ^ 2 ≤ 1 / 4
+  Lumen.Intervals.Scales.hs : R / N * w * (16 * K) ≤ 1
+constructor:
+  Lumen.Intervals.Scales.mk {m : ℕ} {R N w K : ℝ} (hr : 0 < R) (hn : 0 < N) (hw : 0 < w) (hk : 0 < K)
+    (hm : ↑m * w = 1 / 4) (hnw : 2 ≤ N * w) (hp : R * K / N ^ 2 ≤ 1 / 4) (hs : R / N * w * (16 * K) ≤ 1) :
+    Lumen.Intervals.Scales m R N w K
+def Lumen.Intervals.Shell : ℝ → ℤ → ℤ → Prop :=
+fun K u v => K ≤ max |↑u| |↑v| ∧ max |↑u| |↑v| < 2 * K
+def Lumen.Intervals.Vertex : ℤ → ℤ → Prop :=
+fun u v => v ≠ 0 ∧ 1 / 4 ≤ Lumen.NearVertex.center u v ∧ Lumen.NearVertex.center u v ≤ 1
+def Lumen.Intervals.baseCost : ℕ → ℝ → ℝ → ℝ → ℝ :=
+fun m R w K => (2704 + 16224 * Lumen.Intervals.harmonic m) / (w ^ 2 * R * K)
+def Lumen.Intervals.leftSet : ℕ → ℝ → ℝ → Finset ℕ :=
+fun m w c => {i ∈ Finset.range m | Lumen.Intervals.start w i + 2 * w ≤ c}
+def Lumen.Intervals.rightSet : ℕ → ℝ → ℝ → Finset ℕ :=
+fun m w c => {i ∈ Finset.range m | c + w ≤ Lumen.Intervals.start w i}
+def Lumen.Intervals.middle : ℕ → ℝ → ℝ → Finset ℕ :=
+fun m w c => {i ∈ Finset.range m | Lumen.Intervals.start w i - w < c ∧ c < Lumen.Intervals.start w i + 2 * w}
+def Lumen.Intervals.reciprocal : ℕ → ℝ :=
+fun n => 1 / (↑n + 1)
+def Lumen.Intervals.harmonic : ℕ → ℝ :=
+fun m => ∑ n ∈ Finset.range m, Lumen.Intervals.reciprocal n
+def Lumen.Intervals.start : ℝ → ℕ → ℝ :=
+fun w i => 1 / 2 + ↑i * w
+def Lumen.Intervals.weight : ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun ξ N w i =>
+  ↑(Lumen.NearVertex.window ξ N (Lumen.Intervals.start w i) w).card /
+    ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+def Lumen.Intervals.energy : ℝ → ℝ → ℝ → ℝ → ℤ → ℤ → ℕ → ℝ :=
+fun R N ξ w u v i =>
+  Lumen.Intervals.weight ξ N w i * ‖Lumen.NearVertex.average R N ξ (Lumen.Intervals.start w i) w u v‖ ^ 2
+@Lumen.Intervals.far : ∀ {m : ℕ} {u v : ℤ} {R N w K : ℝ},
+  Lumen.Intervals.Scales m R N w K →
+    Lumen.Intervals.Shell K u v →
+      Lumen.Intervals.Vertex u v →
+        ∀ (ξ : ℝ),
+          ∑ i ∈ Lumen.Intervals.leftSet m w (Lumen.NearVertex.center u v), Lumen.Intervals.energy R N ξ w u v i +
+              ∑ i ∈ Lumen.Intervals.rightSet m w (Lumen.NearVertex.center u v), Lumen.Intervals.energy R N ξ w u v i ≤
+            16224 * Lumen.Intervals.harmonic m / (w ^ 2 * R * K)
+'Lumen.Intervals.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.per_mode : ∀ {m : ℕ} {u v : ℤ} {R N ξ w K T : ℝ},
+  Lumen.Intervals.Scales m R N w K →
+    Lumen.Intervals.Shell K u v →
+      (Lumen.Intervals.Vertex u v →
+          ∀ i ∈ Finset.range m,
+            Lumen.Intervals.start w i - w ≤ Lumen.NearVertex.center u v ∧
+                Lumen.NearVertex.center u v ≤ Lumen.Intervals.start w i + 2 * w →
+              ‖Lumen.NearVertex.average R N ξ (Lumen.Intervals.start w i) w u v‖ ≤ T) →
+        ∑ i ∈ Finset.range m, Lumen.Intervals.energy R N ξ w u v i ≤ Lumen.Intervals.baseCost m R w K + 36 * w * T ^ 2
+'Lumen.Intervals.per_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.mode_off : ∀ {m : ℕ} {u v : ℤ} {R N w K D δ : ℝ},
+  Lumen.Intervals.Scales m R N w K →
+    Lumen.Intervals.Shell K u v →
+      R / N ≤ 1 →
+        1 ≤ D →
+          δ = min (R / N) (1 / D) →
+            24 * (R / N) * K * w ^ 2 ≤ δ →
+              ¬(Lumen.Intervals.Vertex u v ∧ Lumen.NearVertex.Resonance (R / N) δ u v) →
+                ∀ (ξ : ℝ),
+                  ∑ i ∈ Finset.range m, Lumen.Intervals.energy R N ξ w u v i ≤
+                    Lumen.Intervals.baseCost m R w K + 36 * w * (4 * D / (R * w)) ^ 2
+'Lumen.Intervals.mode_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.mode_cubic : ∀ {m : ℕ} {u v : ℤ} {R N w K a : ℝ},
+  Lumen.Intervals.Scales m R N w K →
+    Lumen.Intervals.Shell K u v →
+      0 < a →
+        R * K * a ^ 3 = 1 →
+          96 * (R / N) * K * w ^ 2 ≤ 1 →
+            ∀ (ξ : ℝ),
+              ∑ i ∈ Finset.range m, Lumen.Intervals.energy R N ξ w u v i ≤
+                Lumen.Intervals.baseCost m R w K + 36 * w * (57 * a / w) ^ 2
+'Lumen.Intervals.mode_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.bend_upper : ∀ {u v : ℤ} {K t : ℝ},
+  Lumen.Intervals.Shell K u v → 1 / 2 ≤ t ∧ t < 3 / 4 → |Lumen.KL.bend u v t| ≤ 16 * K
+'Lumen.Intervals.bend_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.bend_exterior : ∀ {u v : ℤ} {K t : ℝ},
+  0 < K →
+    Lumen.Intervals.Shell K u v → ¬Lumen.Intervals.Vertex u v → 1 / 2 ≤ t ∧ t < 3 / 4 → K / 4 ≤ |Lumen.KL.bend u v t|
+'Lumen.Intervals.bend_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.interval_square : ∀ {i m : ℕ} {u v : ℤ} {R N w K B : ℝ},
+  Lumen.Intervals.Scales m R N w K →
+    Lumen.Intervals.Shell K u v →
+      i ∈ Finset.range m →
+        0 < B →
+          B ≤ K →
+            (∀ t ∈ Set.Ico (Lumen.Intervals.start w i) (Lumen.Intervals.start w i + w), B ≤ |Lumen.KL.bend u v t|) →
+              ∀ (ξ : ℝ), ‖Lumen.NearVertex.average R N ξ (Lumen.Intervals.start w i) w u v‖ ^ 2 ≤ 676 / (w ^ 2 * R * B)
+'Lumen.Intervals.interval_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.exterior : ∀ {m : ℕ} {u v : ℤ} {R N w K : ℝ},
+  Lumen.Intervals.Scales m R N w K →
+    Lumen.Intervals.Shell K u v →
+      ¬Lumen.Intervals.Vertex u v →
+        ∀ (ξ : ℝ), ∑ i ∈ Finset.range m, Lumen.Intervals.energy R N ξ w u v i ≤ 2704 / (w ^ 2 * R * K)
+'Lumen.Intervals.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.step_le : ∀ {i j : ℕ} {w : ℝ},
+  0 < w → i < j → Lumen.Intervals.start w i + w ≤ Lumen.Intervals.start w j
+'Lumen.Intervals.step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.interior : ∀ {i m : ℕ} {w : ℝ},
+  0 < w →
+    ↑m * w = 1 / 4 →
+      i ∈ Finset.range m →
+        ∀ {t : ℝ}, t ∈ Set.Ico (Lumen.Intervals.start w i) (Lumen.Intervals.start w i + w) → 1 / 2 ≤ t ∧ t < 3 / 4
+'Lumen.Intervals.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.cover : ∀ {m : ℕ} {N w : ℝ},
+  0 < N →
+    0 < w →
+      ↑m * w = 1 / 4 →
+        ∀ (ξ : ℝ),
+          ((Finset.range m).biUnion fun i => Lumen.NearVertex.window ξ N (Lumen.Intervals.start w i) w) =
+            Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)
+'Lumen.Intervals.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.disjoint : ∀ {N w : ℝ},
+  0 < N →
+    0 < w →
+      ∀ (m : ℕ) (ξ : ℝ),
+        (↑(Finset.range m)).PairwiseDisjoint fun i => Lumen.NearVertex.window ξ N (Lumen.Intervals.start w i) w
+'Lumen.Intervals.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.full_count : ∀ {m : ℕ} {N w : ℝ},
+  0 < N → 0 < w → ↑m * w = 1 / 4 → 2 ≤ N * w → ∀ (ξ : ℝ), N / 8 ≤ ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+'Lumen.Intervals.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.weight_sum : ∀ {m : ℕ} {N w : ℝ},
+  0 < N → 0 < w → ↑m * w = 1 / 4 → 2 ≤ N * w → ∀ (ξ : ℝ), ∑ i ∈ Finset.range m, Lumen.Intervals.weight ξ N w i = 1
+'Lumen.Intervals.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Intervals.weight_nonneg : ∀ (ξ N w : ℝ) (i : ℕ), 0 ≤ Lumen.Intervals.weight ξ N w i
+'Lumen.Intervals.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.weight_bound : ∀ {m : ℕ} {N w : ℝ},
+  0 < N → 0 < w → ↑m * w = 1 / 4 → 2 ≤ N * w → ∀ (ξ : ℝ) (i : ℕ), Lumen.Intervals.weight ξ N w i ≤ 12 * w
+'Lumen.Intervals.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.decompose : ∀ {w : ℝ},
+  0 < w →
+    ∀ (m : ℕ) (c : ℝ) (f : ℕ → ℝ),
+      ∑ i ∈ Finset.range m, f i =
+        ∑ i ∈ Lumen.Intervals.leftSet m w c, f i + ∑ i ∈ Lumen.Intervals.rightSet m w c, f i +
+          ∑ i ∈ Lumen.Intervals.middle m w c, f i
+'Lumen.Intervals.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.middle_card : ∀ {w : ℝ}, 0 < w → ∀ (m : ℕ) (c : ℝ), (Lumen.Intervals.middle m w c).card ≤ 3
+'Lumen.Intervals.middle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.middle_weight : ∀ {m : ℕ} {N w : ℝ},
+  0 < N →
+    0 < w →
+      ↑m * w = 1 / 4 →
+        2 ≤ N * w → ∀ (ξ c : ℝ), ∑ i ∈ Lumen.Intervals.middle m w c, Lumen.Intervals.weight ξ N w i ≤ 36 * w
+'Lumen.Intervals.middle_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Intervals.harmonic_nonneg : ∀ (m : ℕ), 0 ≤ Lumen.Intervals.harmonic m
+'Lumen.Intervals.harmonic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.ranked_interval : ∀ {i m : ℕ} {u v : ℤ} {R N w K : ℝ} {n : ℕ},
+  Lumen.Intervals.Scales m R N w K →
+    Lumen.Intervals.Shell K u v →
+      Lumen.Intervals.Vertex u v →
+        i ∈ Finset.range m →
+          n ∈ Finset.range m →
+            (∀ t ∈ Set.Ico (Lumen.Intervals.start w i) (Lumen.Intervals.start w i + w),
+                (↑n + 1) * w ≤ |t - Lumen.NearVertex.center u v|) →
+              ∀ (ξ : ℝ), Lumen.Intervals.energy R N ξ w u v i ≤ 8112 / (w ^ 2 * R * K) * Lumen.Intervals.reciprocal n
+'Lumen.Intervals.ranked_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.side : ∀ {m : ℕ} {u v : ℤ} {R N w K : ℝ},
+  Lumen.Intervals.Scales m R N w K →
+    Lumen.Intervals.Shell K u v →
+      Lumen.Intervals.Vertex u v →
+        ∀ a ⊆ Finset.range m,
+          ∀ (f : ℕ → ℕ),
+            Set.InjOn f ↑a →
+              (∀ i ∈ a, f i < m) →
+                (∀ i ∈ a,
+                    ∀ t ∈ Set.Ico (Lumen.Intervals.start w i) (Lumen.Intervals.start w i + w),
+                      (↑(f i) + 1) * w ≤ |t - Lumen.NearVertex.center u v|) →
+                  ∀ (ξ : ℝ),
+                    ∑ i ∈ a, Lumen.Intervals.energy R N ξ w u v i ≤ 8112 / (w ^ 2 * R * K) * Lumen.Intervals.harmonic m
+'Lumen.Intervals.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.left_bound : ∀ {m : ℕ} {u v : ℤ} {R N w K : ℝ},
+  Lumen.Intervals.Scales m R N w K →
+    Lumen.Intervals.Shell K u v →
+      Lumen.Intervals.Vertex u v →
+        ∀ (ξ : ℝ),
+          ∑ i ∈ Lumen.Intervals.leftSet m w (Lumen.NearVertex.center u v), Lumen.Intervals.energy R N ξ w u v i ≤
+            8112 / (w ^ 2 * R * K) * Lumen.Intervals.harmonic m
+'Lumen.Intervals.left_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Intervals.right_bound : ∀ {m : ℕ} {u v : ℤ} {R N w K : ℝ},
+  Lumen.Intervals.Scales m R N w K →
+    Lumen.Intervals.Shell K u v →
+      Lumen.Intervals.Vertex u v →
+        ∀ (ξ : ℝ),
+          ∑ i ∈ Lumen.Intervals.rightSet m w (Lumen.NearVertex.center u v), Lumen.Intervals.energy R N ξ w u v i ≤
+            8112 / (w ^ 2 * R * K) * Lumen.Intervals.harmonic m
+'Lumen.Intervals.right_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.2 s, peak RSS 2.61 GiB (2733324 KiB), exit 0
+rc 0 end 2026-12-30T17:55:18Z

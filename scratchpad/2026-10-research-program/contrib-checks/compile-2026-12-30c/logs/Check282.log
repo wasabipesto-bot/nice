@@ -1,0 +1,204 @@
+start 2026-12-30T17:55:13Z module Check282 (warningAsError)
+free: total 15 avail 14
+8ca5df184f234720c0a7176f1074d97456ecf4c89bb60bfd58fde29395c2c029  mine/Check282.lean
+def Lumen.NearVertex.sample : ℝ → ℝ → ℤ → ℝ :=
+fun ξ N j => (↑j + ξ) / N
+def Lumen.NearVertex.term : ℝ → ℝ → ℝ → ℤ → ℤ → ℤ → ℂ :=
+fun R N ξ u v j => Lumen.KL.wave (Lumen.KL.phase R u v (Lumen.NearVertex.sample ξ N j))
+def Lumen.NearVertex.Consecutive : Finset ℤ → Prop :=
+fun s => ∀ i ∈ s, ∀ k ∈ s, ∀ (j : ℤ), i ≤ j → j ≤ k → j ∈ s
+def Lumen.NearVertex.center : ℤ → ℤ → ℝ :=
+fun u v => -↑u / (3 * ↑v)
+def Lumen.NearVertex.argument : ℝ → ℤ → ℤ → ℝ :=
+fun β u v => β * ↑u ^ 2 / (3 * ↑v)
+def Lumen.NearVertex.Resonance : ℝ → ℝ → ℤ → ℤ → Prop :=
+fun β δ u v => ∃ z, |Lumen.NearVertex.argument β u v - ↑z| ≤ 2 * δ
+def Lumen.NearVertex.Close : Finset ℤ → ℝ → ℝ → ℝ → ℤ → ℤ → Prop :=
+fun s ξ N w u v => ∀ j ∈ s, |Lumen.NearVertex.sample ξ N j - Lumen.NearVertex.center u v| ≤ 2 * w
+def Lumen.NearVertex.window : ℝ → ℝ → ℝ → ℝ → Finset ℤ :=
+fun ξ N x w => Finset.Ico ⌈N * x - ξ⌉ ⌈N * (x + w) - ξ⌉
+def Lumen.NearVertex.average : ℝ → ℝ → ℝ → ℝ → ℝ → ℤ → ℤ → ℂ :=
+fun R N ξ x w u v =>
+  (∑ j ∈ Lumen.NearVertex.window ξ N x w, Lumen.NearVertex.term R N ξ u v j) / ↑(Lumen.NearVertex.window ξ N x w).card
+@Lumen.NearVertex.cardinality : ∀ {s : Finset ℤ} {N ξ a c : ℝ},
+  0 < N → 0 < a → (∀ j ∈ s, |Lumen.NearVertex.sample ξ N j - c| ≤ a) → ↑s.card ≤ 1 + 2 * N * a
+'Lumen.NearVertex.cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.central : ∀ {s : Finset ℤ} {u v : ℤ} {N ξ a : ℝ},
+  0 < N →
+    0 < a →
+      (∀ j ∈ s, |Lumen.NearVertex.sample ξ N j - Lumen.NearVertex.center u v| ≤ a) →
+        ∀ (R : ℝ), ‖∑ j ∈ s, Lumen.NearVertex.term R N ξ u v j‖ ≤ 1 + 2 * N * a
+'Lumen.NearVertex.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.short_radius : ∀ {R N w a K : ℝ},
+  0 < N → 0 < a → R * K * a ^ 3 = 1 → 96 * (R / N) * K * w ^ 2 ≤ 1 → N * a ≤ 2 → 2 * w ≤ a
+'Lumen.NearVertex.short_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.cubic : ∀ {s : Finset ℤ} {u v : ℤ} {R N ξ w a K : ℝ},
+  0 < R →
+    0 < N →
+      0 < K →
+        0 < a →
+          v ≠ 0 →
+            K ≤ 3 * |↑v| →
+              |↑v| ≤ 2 * K →
+                R * K * a ^ 3 = 1 →
+                  96 * (R / N) * K * w ^ 2 ≤ 1 →
+                    Lumen.NearVertex.Consecutive s →
+                      Lumen.NearVertex.Close s ξ N w u v → ‖∑ j ∈ s, Lumen.NearVertex.term R N ξ u v j‖ ≤ 1 + 28 * N * a
+'Lumen.NearVertex.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.off_side : ∀ {s : Finset ℤ} {u v : ℤ} {R N ξ w K δ : ℝ},
+  0 < R →
+    0 < N →
+      v ≠ 0 →
+        |↑v| ≤ 2 * K →
+          0 < δ →
+            24 * (R / N) * K * w ^ 2 ≤ δ →
+              ¬Lumen.NearVertex.Resonance (R / N) δ u v →
+                Lumen.NearVertex.Consecutive s →
+                  Lumen.NearVertex.Close s ξ N w u v →
+                    ((∀ j ∈ s, Lumen.NearVertex.sample ξ N j ≤ Lumen.NearVertex.center u v) ∨
+                        ∀ j ∈ s, Lumen.NearVertex.center u v ≤ Lumen.NearVertex.sample ξ N j) →
+                      ‖∑ j ∈ s, Lumen.NearVertex.term R N ξ u v j‖ ≤ 2 / (Real.pi * δ)
+'Lumen.NearVertex.off_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.off_resonance : ∀ {s : Finset ℤ} {u v : ℤ} {R N ξ w K δ : ℝ},
+  0 < R →
+    0 < N →
+      v ≠ 0 →
+        |↑v| ≤ 2 * K →
+          0 < δ →
+            24 * (R / N) * K * w ^ 2 ≤ δ →
+              ¬Lumen.NearVertex.Resonance (R / N) δ u v →
+                Lumen.NearVertex.Consecutive s →
+                  Lumen.NearVertex.Close s ξ N w u v → ‖∑ j ∈ s, Lumen.NearVertex.term R N ξ u v j‖ ≤ 4 / (Real.pi * δ)
+'Lumen.NearVertex.off_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.off_factor : ∀ {R N w δ D : ℝ},
+  0 < R →
+    0 < N → 0 < w → R / N ≤ 1 → 1 ≤ D → δ = min (R / N) (1 / D) → 2 * (4 / (Real.pi * δ)) / (N * w) ≤ 4 * D / (R * w)
+'Lumen.NearVertex.off_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.near_off : ∀ {u v : ℤ} {R N w K δ x D : ℝ},
+  0 < R →
+    0 < N →
+      0 < w →
+        2 ≤ N * w →
+          R / N ≤ 1 →
+            1 ≤ D →
+              δ = min (R / N) (1 / D) →
+                v ≠ 0 →
+                  K ≤ max |↑u| |↑v| ∧ max |↑u| |↑v| < 2 * K →
+                    1 / 4 ≤ Lumen.NearVertex.center u v ∧ Lumen.NearVertex.center u v ≤ 1 →
+                      x - w ≤ Lumen.NearVertex.center u v ∧ Lumen.NearVertex.center u v ≤ x + 2 * w →
+                        24 * (R / N) * K * w ^ 2 ≤ δ →
+                          ¬Lumen.NearVertex.Resonance (R / N) δ u v →
+                            ∀ (ξ : ℝ), ‖Lumen.NearVertex.average R N ξ x w u v‖ ≤ 4 * D / (R * w)
+'Lumen.NearVertex.near_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.near_cubic : ∀ {u v : ℤ} {R N w a K x : ℝ},
+  0 < R →
+    0 < N →
+      0 < w →
+        2 ≤ N * w →
+          0 < K →
+            0 < a →
+              R * K * a ^ 3 = 1 →
+                v ≠ 0 →
+                  K ≤ max |↑u| |↑v| ∧ max |↑u| |↑v| < 2 * K →
+                    1 / 4 ≤ Lumen.NearVertex.center u v ∧ Lumen.NearVertex.center u v ≤ 1 →
+                      x - w ≤ Lumen.NearVertex.center u v ∧ Lumen.NearVertex.center u v ≤ x + 2 * w →
+                        96 * (R / N) * K * w ^ 2 ≤ 1 → ∀ (ξ : ℝ), ‖Lumen.NearVertex.average R N ξ x w u v‖ ≤ 57 * a / w
+'Lumen.NearVertex.near_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.sample_mono : ∀ {N : ℝ}, 0 < N → ∀ (ξ : ℝ), Monotone (Lumen.NearVertex.sample ξ N)
+'Lumen.NearVertex.sample_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.cut : ∀ {s : Finset ℤ},
+  Lumen.NearVertex.Consecutive s →
+    ∀ {p : ℤ → Prop} [inst : DecidablePred p],
+      (∀ (i k : ℤ), p i → p k → ∀ (j : ℤ), i ≤ j → j ≤ k → p j) → Lumen.NearVertex.Consecutive (Finset.filter p s)
+'Lumen.NearVertex.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.translate : ∀ {s : Finset ℤ},
+  Lumen.NearVertex.Consecutive s →
+    s.Nonempty →
+      ∀ (R N ξ : ℝ) (u v : ℤ),
+        ∃ l ∈ s,
+          ∃ r ∈ s,
+            ∃ n,
+              Lumen.KL.spanGrid l ξ N n = Set.Ioo (Lumen.NearVertex.sample ξ N l) (Lumen.NearVertex.sample ξ N r) ∧
+                ↑(n - 1) / N = Lumen.NearVertex.sample ξ N r - Lumen.NearVertex.sample ξ N l ∧
+                  ∑ j ∈ s, Lumen.NearVertex.term R N ξ u v j =
+                    ∑ j ∈ Finset.range n, Lumen.KL.wave (Lumen.KL.phase R u v ((↑l + ↑j + ξ) / N))
+'Lumen.NearVertex.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.close_span : ∀ {s : Finset ℤ} {u v : ℤ} {N ξ w : ℝ} {l r : ℤ} {t : ℝ},
+  Lumen.NearVertex.Close s ξ N w u v →
+    l ∈ s →
+      r ∈ s →
+        t ∈ Set.Ioo (Lumen.NearVertex.sample ξ N l) (Lumen.NearVertex.sample ξ N r) →
+          |t - Lumen.NearVertex.center u v| ≤ 2 * w
+'Lumen.NearVertex.close_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.bend_eq : ∀ {v : ℤ},
+  v ≠ 0 → ∀ (u : ℤ) (t : ℝ), Lumen.KL.bend u v t = 6 * ↑v * (t - Lumen.NearVertex.center u v)
+'Lumen.NearVertex.bend_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.bend_abs : ∀ {v : ℤ},
+  v ≠ 0 → ∀ (u : ℤ) (t : ℝ), |Lumen.KL.bend u v t| = 6 * |↑v| * |t - Lumen.NearVertex.center u v|
+'Lumen.NearVertex.bend_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.speed_eq : ∀ {v : ℤ},
+  v ≠ 0 →
+    ∀ (u : ℤ) (β t : ℝ),
+      Lumen.KL.speed β u v t = -Lumen.NearVertex.argument β u v + 3 * β * ↑v * (t - Lumen.NearVertex.center u v) ^ 2
+'Lumen.NearVertex.speed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.speed_error : ∀ {u v : ℤ} {w K β t : ℝ},
+  0 ≤ β →
+    v ≠ 0 →
+      |↑v| ≤ 2 * K →
+        |t - Lumen.NearVertex.center u v| ≤ 2 * w →
+          |Lumen.KL.speed β u v t - -Lumen.NearVertex.argument β u v| ≤ 24 * β * K * w ^ 2
+'Lumen.NearVertex.speed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.strip : ∀ {u v : ℤ} {δ β : ℝ},
+  ¬Lumen.NearVertex.Resonance β δ u v →
+    δ < 1 / 4 ∧ ∃ b, ↑b + 2 * δ < -Lumen.NearVertex.argument β u v ∧ -Lumen.NearVertex.argument β u v < ↑b + 1 - 2 * δ
+'Lumen.NearVertex.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.bend_sign : ∀ {u v : ℤ} {I : Set ℝ},
+  v ≠ 0 →
+    ((∀ t ∈ I, t ≤ Lumen.NearVertex.center u v) ∨ ∀ t ∈ I, Lumen.NearVertex.center u v ≤ t) →
+      (∀ t ∈ I, 0 ≤ Lumen.KL.bend u v t) ∨ ∀ t ∈ I, Lumen.KL.bend u v t ≤ 0
+'Lumen.NearVertex.bend_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.mem_window : ∀ {j : ℤ} {N ξ w x : ℝ},
+  0 < N →
+    (j ∈ Lumen.NearVertex.window ξ N x w ↔ x ≤ Lumen.NearVertex.sample ξ N j ∧ Lumen.NearVertex.sample ξ N j < x + w)
+'Lumen.NearVertex.mem_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.NearVertex.window_consecutive : ∀ (ξ N x w : ℝ), Lumen.NearVertex.Consecutive (Lumen.NearVertex.window ξ N x w)
+'Lumen.NearVertex.window_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.window_close : ∀ {u v : ℤ} {N w x : ℝ},
+  0 < N →
+    x - w ≤ Lumen.NearVertex.center u v ∧ Lumen.NearVertex.center u v ≤ x + 2 * w →
+      ∀ (ξ : ℝ), Lumen.NearVertex.Close (Lumen.NearVertex.window ξ N x w) ξ N w u v
+'Lumen.NearVertex.window_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.window_card : ∀ {N w : ℝ},
+  0 < N → 0 < w → ∀ (ξ x : ℝ), |↑(Lumen.NearVertex.window ξ N x w).card - N * w| < 1
+'Lumen.NearVertex.window_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.normalize : ∀ {u v : ℤ} {R N ξ w x B : ℝ},
+  0 < N →
+    0 < w →
+      2 ≤ N * w →
+        ‖∑ j ∈ Lumen.NearVertex.window ξ N x w, Lumen.NearVertex.term R N ξ u v j‖ ≤ B →
+          ‖Lumen.NearVertex.average R N ξ x w u v‖ ≤ 2 * B / (N * w)
+'Lumen.NearVertex.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.shell_bounds : ∀ {u v : ℤ} {K : ℝ},
+  v ≠ 0 →
+    K ≤ max |↑u| |↑v| ∧ max |↑u| |↑v| < 2 * K →
+      1 / 4 ≤ Lumen.NearVertex.center u v ∧ Lumen.NearVertex.center u v ≤ 1 → K ≤ 3 * |↑v| ∧ |↑v| ≤ 2 * K
+'Lumen.NearVertex.shell_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.NearVertex.outer : ∀ {s : Finset ℤ} {u v : ℤ} {R N ξ w a K : ℝ},
+  0 < R →
+    0 < N →
+      0 < K →
+        0 < a →
+          v ≠ 0 →
+            K ≤ 3 * |↑v| →
+              |↑v| ≤ 2 * K →
+                R * K * a ^ 3 = 1 →
+                  2 ≤ N * a →
+                    96 * (R / N) * K * w ^ 2 ≤ 1 →
+                      Lumen.NearVertex.Consecutive s →
+                        Lumen.NearVertex.Close s ξ N w u v →
+                          ((∀ j ∈ s, Lumen.NearVertex.sample ξ N j ≤ Lumen.NearVertex.center u v - a) ∨
+                              ∀ j ∈ s, Lumen.NearVertex.center u v + a ≤ Lumen.NearVertex.sample ξ N j) →
+                            ‖∑ j ∈ s, Lumen.NearVertex.term R N ξ u v j‖ ≤ 13 * N * a
+'Lumen.NearVertex.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.2 s, peak RSS 2.61 GiB (2731820 KiB), exit 0
+rc 0 end 2026-12-30T17:55:15Z

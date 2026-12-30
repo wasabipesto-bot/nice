@@ -1,0 +1,49 @@
+== M1: 16*beta*K*w <= 1 dropped (RK/N^2 <= 1/4 kept)
+m=1 N=800 u=1 v=0 K=1 R=160000: RK/N^2=1/4 16bKw=800 sumE=0.500000 bound2704=0.270400 FAILS=True
+m=4 N=3200 u=1 v=0 K=1 R=2560000: RK/N^2=1/4 16bKw=800 sumE=0.500000 bound2704=0.270400 FAILS=True
+m=1 N=1200 u=2 v=0 K=2 R=180000: RK/N^2=1/4 16bKw=1200 sumE=0.500000 bound2704=0.120178 FAILS=True
+== M1b: same mutant at a vertex (far + per_mode), search
+  u=-3 v=2 m=4 N=1600: 16bKw=400.0 far=4.712e-03 bound=1.352e+01 FAILS=False
+  u=-3 v=2 m=4 N=3200: 16bKw=800.0 far=6.052e-03 bound=3.380e+00 FAILS=False
+  u=-3 v=2 m=8 N=3200: 16bKw=400.0 far=1.107e-02 bound=1.764e+01 FAILS=False
+  u=-3 v=2 m=8 N=6400: 16bKw=800.0 far=2.630e-03 bound=4.409e+00 FAILS=False
+  u=-6 v=4 m=4 N=1600: 16bKw=400.0 far=4.712e-03 bound=1.352e+01 FAILS=False
+  u=-6 v=4 m=4 N=3200: 16bKw=800.0 far=6.052e-03 bound=3.380e+00 FAILS=False
+  u=-6 v=4 m=8 N=3200: 16bKw=400.0 far=1.107e-02 bound=1.764e+01 FAILS=False
+  u=-6 v=4 m=8 N=6400: 16bKw=800.0 far=2.630e-03 bound=4.409e+00 FAILS=False
+  u=-9 v=4 m=4 N=1600: 16bKw=400.0 far=4.549e-03 bound=1.352e+01 FAILS=False
+  u=-9 v=4 m=4 N=3200: 16bKw=800.0 far=4.321e-03 bound=3.380e+00 FAILS=False
+  u=-9 v=4 m=8 N=3200: 16bKw=400.0 far=8.056e-03 bound=1.764e+01 FAILS=False
+  u=-9 v=4 m=8 N=6400: 16bKw=800.0 far=3.129e-03 bound=4.409e+00 FAILS=False
+  u=-3 v=1 m=4 N=1600: 16bKw=400.0 far=1.266e-02 bound=1.352e+01 FAILS=False
+  u=-3 v=1 m=4 N=3200: 16bKw=800.0 far=3.637e-03 bound=3.380e+00 FAILS=False
+  u=-3 v=1 m=8 N=3200: 16bKw=400.0 far=1.158e-02 bound=1.764e+01 FAILS=False
+  u=-3 v=1 m=8 N=6400: 16bKw=800.0 far=4.137e-03 bound=4.409e+00 FAILS=False
+  far failures: 0
+== M2: 12w lowered: supremum of P_i/w over a fine scan (exact)
+cases 14400 max P_i/w = 72/13 5.538461538461538 at (m,N,xi,i,n_i,n_I) = (6, '1793/37', '1/3', 5, 3, 13)
+  mutant P_i <= 12w fails: False
+  mutant P_i <= 8w fails: False
+  mutant P_i <= 6w fails: False
+  mutant P_i <= 5w fails: True
+  mutant P_i <= 4w fails: True
+== M3: closed J_i (double counting at cuts)
+partitions 48, with sum of closed weights > 1: 12
+== M4: weights by the interval's own count (P_i = 1), vertex and exterior, at the allowed edge
+  u=1 v=0 m=2: sum|S_i|^2=1.8709 per_mode-bound(T=max|S|)=1838724.2661 sumP_own=2 FAILS(bound)=False
+  u=1 v=0 m=8: sum|S_i|^2=2.3903 per_mode-bound(T=max|S|)=3182299.4807 sumP_own=8 FAILS(bound)=False
+  u=1 v=0 m=24: sum|S_i|^2=0.8130 per_mode-bound(T=max|S|)=4349629.9201 sumP_own=24 FAILS(bound)=False
+  u=-3 v=2 m=2: sum|S_i|^2=1.9817 per_mode-bound(T=max|S|)=1838724.4642 sumP_own=2 FAILS(bound)=False
+  u=-3 v=2 m=8: sum|S_i|^2=6.9057 per_mode-bound(T=max|S|)=3182299.9834 sumP_own=8 FAILS(bound)=False
+  u=-3 v=2 m=24: sum|S_i|^2=5.1734 per_mode-bound(T=max|S|)=4349630.0302 sumP_own=24 FAILS(bound)=False
+  u=-15 v=8 m=2: sum|S_i|^2=1.9676 per_mode-bound(T=max|S|)=1838724.4274 sumP_own=2 FAILS(bound)=False
+  u=-15 v=8 m=8: sum|S_i|^2=6.1199 per_mode-bound(T=max|S|)=3182299.8408 sumP_own=8 FAILS(bound)=False
+  u=-15 v=8 m=24: sum|S_i|^2=0.5926 per_mode-bound(T=max|S|)=4349629.9050 sumP_own=24 FAILS(bound)=False
+  u=2 v=1 m=2: sum|S_i|^2=1.7278 per_mode-bound(T=max|S|)=1838724.0385 sumP_own=2 FAILS(bound)=False
+  u=2 v=1 m=8: sum|S_i|^2=0.4553 per_mode-bound(T=max|S|)=3182299.1768 sumP_own=8 FAILS(bound)=False
+  u=2 v=1 m=24: sum|S_i|^2=0.9151 per_mode-bound(T=max|S|)=4349629.9390 sumP_own=24 FAILS(bound)=False
+  u=-3 v=1 m=2: sum|S_i|^2=1.9387 per_mode-bound(T=max|S|)=1838724.3773 sumP_own=2 FAILS(bound)=False
+  u=-3 v=1 m=8: sum|S_i|^2=4.7142 per_mode-bound(T=max|S|)=3182299.7118 sumP_own=8 FAILS(bound)=False
+  u=-3 v=1 m=24: sum|S_i|^2=0.8288 per_mode-bound(T=max|S|)=4349629.9149 sumP_own=24 FAILS(bound)=False
+own-count mutant: sum of weights = m != 1 in every case with m >= 2; bound failures 0 of 15
+DONE

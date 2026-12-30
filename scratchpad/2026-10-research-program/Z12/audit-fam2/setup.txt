@@ -1,0 +1,18 @@
+Second FAM audit, stage 1 setup record (times from date -u on eventeo or ivory in the same call).
+
+Tree ~/research/nice1-fam/tree (read only), 2026-12-30T18:13:50Z:
+  HEAD = main = 984c6ba360c22b2838a71e676ae6dde73b4928b8, tree ecea8c00d4639acf009d154a65ac859a8f5d505e
+  git status --porcelain: 0 lines; git remote -v: empty; no remote.* configuration
+  log: root "port at 4b7358e (base of nice1-fam)", then 12 builders' commits, head 984c6ba
+Sources: git archive 984c6ba -> ~/research/nice1-fam-audit2/src
+  archive tar sha256 5d33f20dc81a9fe7b2108a5c8b455ded1bf00532588156718a4ad56de8712f4b
+  522 files, all .lean; per-file sha256 list eventeo-logs/src-sha256.txt (list sha256 d7ff6d1b...98caa)
+Order file: the builders' order.txt (outside the tree), sha256 fd099e16...123ec4c, 522 lines, copied as our order.txt;
+  checked by order_check.py: eventeo-logs/order-check.out
+Driver build-fam2.sh = the first audit's build-fam.sh with the directory changed and the PID written to driver.pid;
+  wrap.py and leanpath.txt copied from the audit of the port (identical to the first FAM audit's copies);
+  LEAN_PATH = the Mathlib packages of leanpath.txt + our build/ only; no Niceness/Lumen/Fam module in any LEAN_PATH dir.
+Reference trees (read only): sources of the audit of the port (498 files, its src-sha256.txt verified);
+  outside audited sources (498 files, its tree-sha256.txt verified).
+Public working copy of the contributed files (ivory, read only): clean, HEAD 0cf3b59430064a41b788288541803b55fc8b28ee
+  (last commit touching the three folders 567c379c71a166b6d4287f6279afc9b3047d3ea4).

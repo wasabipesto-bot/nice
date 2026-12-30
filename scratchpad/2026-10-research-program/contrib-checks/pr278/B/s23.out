@@ -1,0 +1,131 @@
+== S2 expansion, weighted, count_subset, count
+   multiplicities: #{(a,b) in [0,H)^2 : a-b = h} = H-|h| for all |h|<H, H<200 (exact): ok
+   families: 226; max |sum_i |D_H(x_i)|^2 - (H|S| + 2 sum (H-h) Re A_h)| = 4.000e-64
+[weighted: |T|(4/pi^2)H^2 <= H|S| + 2 sum (H-h) Re A_h] cases=678 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=57
+   smallest margin 0.000000e-64 at H=1 empty |T|=0
+   largest ratio lhs/bound 0.999919376482 at H=101 one endpoint |T|=1
+[count_subset: |T| <= pi^2/(4H)(|S| + 2 sum |A_h|)] cases=678 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=36
+   smallest margin 0.000000e-63 at H=1 empty |T|=0
+   largest ratio lhs/bound 0.810569469139 at H=2 endpoints both sides, 3 translates |T|=6
+[count at rho in {1/(2H), 1/(3H), 0, -1}] cases=904 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=48
+   smallest margin 0.000000e-63 at H=1 empty rho=1/2
+   largest ratio lhs/bound 0.810569469139 at H=2 endpoints both sides, 3 translates rho=1/4
+-- mutants (must fail; otherwise room)
+[M1 weighted with 4/pi^2 -> 0.41] cases=229 failures=18 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=19
+   smallest margin -4.715262e+5 at H=10000 one endpoint (closed form)
+   largest ratio lhs/bound 1.011634442791 at H=10000 one endpoint (closed form)
+   FAIL ('H=10 one endpoint', '41.00', '40.86345818906140097')
+   FAIL ('H=10 endpoints both sides, 3 translates', '246.00', '245.1807491343684058')
+   FAIL ('H=10 repeated endpoint x9', '369.00', '367.7711237015526087')
+   FAIL ('H=16 one endpoint', '104.96', '104.0868689198174577')
+   FAIL ('H=16 endpoints both sides, 3 translates', '629.76', '624.5212135189047467')
+[M2 weighted, hits at radius 1.001/(2H)] cases=229 failures=6 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=19
+   smallest margin -8.103499e+4 at H=10000 one point at 1.001/(2H) (closed form)
+   largest ratio lhs/bound 1.002003464085 at H=10000 one point at 1.001/(2H) (closed form)
+   FAIL ('H=32 just beyond endpoint', '830.0231363980310236', '829.0305200336529046')
+   FAIL ('H=64 just beyond endpoint', '3320.092545592124094', '3314.120877389979284')
+   FAIL ('H=101 just beyond endpoint', '8268.619154683900851', '8252.753025296313901')
+   FAIL ('H=200 one point at 1.001/(2H) (closed form)', '16211.38938277404343', '16179.30858995649988')
+   FAIL ('H=1000 one point at 1.001/(2H) (closed form)', '405284.7345693510857', '404474.7146658016566')
+[M3 weighted, multiplicity H for H-h] cases=226 failures=44 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=13
+   smallest margin -3.629979e+4 at H=101 repeated endpoint x9
+   largest ratio lhs/bound 1033577394335487606499014404202431644463363860431587044774057734352460.000000000000 at H=101 progression i/50 - 2 + 1/(5n)
+   FAIL ('H=2 half (two nearest integers)', '0E-70', '-4')
+   FAIL ('H=3 one endpoint', '3.647562611124159771', '3.000000000000000000')
+   FAIL ('H=3 endpoints both sides, 3 translates', '21.88537566674495863', '18.00000000000000000')
+   FAIL ('H=3 repeated endpoint x9', '32.82806350011743794', '27.00000000000000000')
+   FAIL ('H=3 repeated generic x5', '0E-70', '-18.0934690564091017')
+[M4 weighted, diagonal left out] cases=226 failures=171 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=12
+   smallest margin -2.894017e+4 at H=101 progression i/708
+   largest ratio lhs/bound 302612601811782144045719996786386548194351540354443025885552308590597000.000000000000 at H=8 progression i/57
+   FAIL ('H=1 one integer', '0.405284734569351085', '0')
+   FAIL ('H=1 one endpoint', '0.405284734569351085', '0')
+   FAIL ('H=1 endpoints both sides, 3 translates', '2.431708407416106514', '0')
+   FAIL ('H=1 repeated endpoint x9', '3.647562611124159771', '0')
+   FAIL ('H=1 repeated generic x5', '2.026423672846755428', '0')
+[M5 count_subset with sum |A_h| (no 2)] cases=226 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=12
+   smallest margin 0.000000e-63 at H=1 empty
+   largest ratio lhs/bound 0.810569469139 at H=2 endpoints both sides, 3 translates
+[M1b count_subset with pi^2/4 -> 1] cases=226 failures=8 undecided(lhs>0)=68 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=12
+   smallest margin -3.000000e+0 at H=2 endpoints both sides, 3 translates
+   largest ratio lhs/bound 2.000000000000 at H=2 endpoints both sides, 3 translates
+   FAIL ('UNDECIDED', 'H=1 one integer', '1', '1')
+   FAIL ('UNDECIDED', 'H=1 one endpoint', '1', '1')
+   FAIL ('UNDECIDED', 'H=1 endpoints both sides, 3 translates', '6', '6')
+   FAIL ('UNDECIDED', 'H=1 repeated endpoint x9', '9', '9')
+   FAIL ('UNDECIDED', 'H=1 repeated generic x5', '5', '5')
+== S3 quadratic_count: samples a(r+j)^2, 0<=j<n; M = max(1, n-1); L = 2|a|
+[quadratic_moment |A_h| <= 4M sqrt(hL) + 9/sqrt(hL)] cases=19720 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=0
+   smallest margin 1.002082e+1 at a=1/7 r=0 n=2 H=8 h=7
+   largest ratio lhs/bound 0.248447204969 at a=1/2 r=-7/2 n=200 H=2 h=1
+[sum_bound sum_{1<=h<H}|A_h| <= H(4M sqrt(HL) + 18/sqrt(HL))] cases=4080 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=0
+   smallest margin 1.700000e+1 at a=2 r=0 n=0 H=1
+   largest ratio lhs/bound 0.102748776720 at a=1/3 r=-7/2 n=2 H=8
+[quadratic_count hits <= B(n,H,M,2|a|)] cases=8160 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=0
+   smallest margin 8.290318e+1 at a=1/7 r=0 n=1 H=16 rho=1/32
+   largest ratio lhs/bound 0.117986822291 at a=1/128 r=0 n=200 H=1 rho=1/2
+[mutant M=n-2 in quadratic_count] cases=5100 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=0
+   smallest margin 8.321160e+1 at a=1/7 r=0 n=3 H=16
+   largest ratio lhs/bound 0.118158814743 at a=1/128 r=0 n=200 H=1
+[mutant M=n-2 in quadratic_moment] cases=12325 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=0
+   smallest margin 9.020815e+0 at a=1/7 r=0 n=3 H=8 h=7
+   largest ratio lhs/bound 0.249687890137 at a=1/2 r=-7/2 n=200 H=2 h=1
+-- mutant: n/H left out of B
+   H=1 n=2000 a=9/7996 r=-(n-1)/2: hits=2000  B without n/H=3744.315  B=8679.117  -> mutant holds; true bound holds
+   H=1 n=8000 a=9/31996 r=-(n-1)/2: hits=8000  B without n/H=7490.035  B=27229.244  -> mutant FAILS; true bound holds
+   H=1 n=20000 a=9/79996 r=-(n-1)/2: hits=20000  B without n/H=11843.229  B=61191.251  -> mutant FAILS; true bound holds
+   H=1 n=60000 a=9/239996 r=-(n-1)/2: hits=60000  B without n/H=20513.417  B=168557.483  -> mutant FAILS; true bound holds
+   H=2 n=2000 a=9/15992 r=-(n-1)/2: hits=970  B without n/H=3744.315  B=6211.716  -> mutant holds; true bound holds
+   H=2 n=8000 a=9/63992 r=-(n-1)/2: hits=4096  B without n/H=7490.035  B=17359.639  -> mutant holds; true bound holds
+   H=2 n=20000 a=9/159992 r=-(n-1)/2: hits=9916  B without n/H=11843.229  B=36517.240  -> mutant holds; true bound holds
+   H=2 n=60000 a=9/479992 r=-(n-1)/2: hits=29960  B without n/H=20513.417  B=94535.450  -> mutant FAILS; true bound holds
+-- strongly resonant samples (all or half the phases integral)
+   a=1 n=1 H=1: hits=1 B=93.193 ratio=0.0107
+   a=1 n=1 H=2: hits=1 B=85.125 ratio=0.0117
+   a=1 n=1 H=4: hits=1 B=87.853 ratio=0.0114
+   a=1 n=2 H=1: hits=2 B=95.660 ratio=0.0209
+   a=1 n=2 H=2: hits=2 B=86.359 ratio=0.0232
+   a=1 n=2 H=4: hits=2 B=88.470 ratio=0.0226
+   a=1 n=100 H=1: hits=100 B=3073.180 ratio=0.0325
+   a=1 n=100 H=2: hits=100 B=4076.147 ratio=0.0245
+   a=1 n=100 H=4: hits=100 B=5620.350 ratio=0.0178
+   a=1 n=1000 H=1: hits=1000 B=30417.752 ratio=0.0329
+   a=1 n=1000 H=2: hits=1000 B=40717.053 ratio=0.0246
+   a=1 n=1000 H=4: hits=1000 B=56423.338 ratio=0.0177
+   a=3 n=1 H=1: hits=1 B=87.082 ratio=0.0115
+   a=3 n=1 H=2: hits=1 B=95.254 ratio=0.0105
+   a=3 n=1 H=4: hits=1 B=115.450 ratio=0.0087
+   a=3 n=2 H=1: hits=2 B=89.549 ratio=0.0223
+   a=3 n=2 H=2: hits=2 B=96.488 ratio=0.0207
+   a=3 n=2 H=4: hits=2 B=116.067 ratio=0.0172
+   a=3 n=100 H=1: hits=100 B=5069.751 ratio=0.0197
+   a=3 n=100 H=2: hits=100 B=6918.496 ratio=0.0145
+   a=3 n=100 H=4: hits=100 B=9653.313 ratio=0.0104
+   a=3 n=1000 H=1: hits=1000 B=50806.303 ratio=0.0197
+   a=3 n=1000 H=2: hits=1000 B=69569.589 ratio=0.0144
+   a=3 n=1000 H=4: hits=1000 B=97240.259 ratio=0.0103
+   a=1/2 n=1 H=1: hits=1 B=111.033 ratio=0.0090
+   a=1/2 n=1 H=2: hits=1 B=91.959 ratio=0.0109
+   a=1/2 n=1 H=4: hits=1 B=84.508 ratio=0.0118
+   a=1/2 n=2 H=1: hits=2 B=113.500 ratio=0.0176
+   a=1/2 n=2 H=2: hits=1 B=93.193 ratio=0.0107
+   a=1/2 n=2 H=4: hits=1 B=85.125 ratio=0.0117
+   a=1/2 n=100 H=1: hits=100 B=2289.748 ratio=0.0437
+   a=1/2 n=100 H=2: hits=50 B=2949.810 ratio=0.0170
+   a=1/2 n=100 H=4: hits=50 B=4014.462 ratio=0.0125
+   a=1/2 n=1000 H=1: hits=1000 B=22275.697 ratio=0.0449
+   a=1/2 n=1000 H=2: hits=500 B=29184.052 ratio=0.0171
+   a=1/2 n=1000 H=4: hits=500 B=40100.203 ratio=0.0125
+   a=-2 n=1 H=1: hits=1 B=86.359 ratio=0.0116
+   a=-2 n=1 H=2: hits=1 B=88.470 ratio=0.0113
+   a=-2 n=1 H=4: hits=1 B=101.780 ratio=0.0098
+   a=-2 n=2 H=1: hits=2 B=88.826 ratio=0.0225
+   a=-2 n=2 H=2: hits=2 B=89.703 ratio=0.0223
+   a=-2 n=2 H=4: hits=2 B=102.397 ratio=0.0195
+   a=-2 n=100 H=1: hits=100 B=4199.517 ratio=0.0238
+   a=-2 n=100 H=2: hits=100 B=5682.035 ratio=0.0176
+   a=-2 n=100 H=4: hits=100 B=7900.618 ratio=0.0127
+   a=-2 n=1000 H=1: hits=1000 B=41950.754 ratio=0.0238
+   a=-2 n=1000 H=2: hits=1000 B=57040.188 ratio=0.0175
+   a=-2 n=1000 H=4: hits=1000 B=79516.935 ratio=0.0126
+DONE S2 S3

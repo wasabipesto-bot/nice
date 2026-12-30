@@ -1,0 +1,31 @@
+== S1 kernel lower bound F_H(x) >= (4/pi^2) H on ||x|| <= 1/(2H)
+[kernel, direct block sum, H<=300] cases=13500 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=0
+   smallest margin 1.111117e-3 at H=300 x=-7801/600
+   largest ratio lhs/bound 0.999990861511 at H=300 x=-7801/600
+[kernel, closed form sin^2(pi H x)/(H sin^2(pi x)), H up to 1e6] cases=30 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=0
+   smallest margin 3.333333e-7 at H=1000000 x=1/2000000
+   largest ratio lhs/bound 0.999999999999 at H=1000000 x=1/2000000
+   integers tested (F == H exactly): 900
+   H=1: F_H(1/(2H)) / (4H/pi^2) - 1 = 1.467401e+0
+   H=2: F_H(1/(2H)) / (4H/pi^2) - 1 = 2.337006e-1
+   H=3: F_H(1/(2H)) / (4H/pi^2) - 1 = 9.662271e-2
+   H=10: F_H(1/(2H)) / (4H/pi^2) - 1 = 8.265417e-3
+   H=100: F_H(1/(2H)) / (4H/pi^2) - 1 = 8.225076e-5
+   H=1000: F_H(1/(2H)) / (4H/pi^2) - 1 = 8.224674e-7
+   H=1000000: F_H(1/(2H)) / (4H/pi^2) - 1 = 8.224670e-13
+-- mutant K1 (4/pi^2 raised to (1+eps)4/pi^2): first failing H at the endpoint
+   eps=0.1: fails first at H=3 (monotone in H checked by bisection only)
+   eps=0.01: fails first at H=10 (monotone in H checked by bisection only)
+   eps=0.0001: fails first at H=91 (monotone in H checked by bisection only)
+   eps=0.000001: fails first at H=907 (monotone in H checked by bisection only)
+-- mutant K2 (radius (1+eps)/(2H)): sign of F - 4H/pi^2 at the enlarged endpoint
+   H=1: eps=1/10:holds eps=1/100:holds eps=1/1000:holds eps=1/100000:holds
+   H=2: eps=1/10:holds eps=1/100:holds eps=1/1000:holds eps=1/100000:holds
+   H=3: eps=1/10:FAILS eps=1/100:holds eps=1/1000:holds eps=1/100000:holds
+   H=10: eps=1/10:FAILS eps=1/100:FAILS eps=1/1000:holds eps=1/100000:holds
+   H=100: eps=1/10:FAILS eps=1/100:FAILS eps=1/1000:FAILS eps=1/100000:holds
+   H=1000: eps=1/10:FAILS eps=1/100:FAILS eps=1/1000:FAILS eps=1/100000:FAILS
+   H=10000: eps=1/10:FAILS eps=1/100:FAILS eps=1/1000:FAILS eps=1/100000:FAILS
+== S6 cancellation on complete progressions x_i = i/n + c: A_h = 0 unless n | h
+   4284 (n,c,h) cases; max |A_h| with n not dividing h: 7.766e-68 at (300, Fraction(-13, 7), 6); |A_h| = n when n | h: all
+DONE S1 S6

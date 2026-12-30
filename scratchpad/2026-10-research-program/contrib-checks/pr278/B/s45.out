@@ -1,0 +1,45 @@
+== S4 vertex_count: x_u = beta u^2/(3v), |u|<=J; B(2J+1, H, 2J, 2beta/(3|v|))
+   bijection u -> u+J checked on 600 (J,v,beta,H) cases: identical hit sets
+[vertex_count, s = all hits / shell-vertex hits / random subsets] cases=1800 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=0
+   smallest margin 1.191830e+2 at J=1 v=3 beta=1 H=8 all
+   largest ratio lhs/bound 0.118382354840 at J=100 v=3 beta=1/7 H=1 all
+[|A_h| over |u|<=J against 4(2J)sqrt(hL) + 9/sqrt(hL)] cases=3000 failures=0 undecided(lhs>0)=0 lhs=0 with |rhs|<=1e-50 (holds: rhs>=0 by its form)=0
+   smallest margin 1.457148e+1 at J=1 v=50 beta=15 h=9
+   largest ratio lhs/bound 0.178676608767 at J=5 v=3 beta=1/7 h=8
+== S5 intended use: J = 2K, H = floor(K^(1/3)/10), radius 2 min(beta, K^(-1/3)) <= 1/(2H)
+   K = 1..2,000,000: H >= 2 iff K >= 8000; (4H)^3 <= K whenever H >= 1; violations: []
+   K < 1000 gives H = 0, outside vertex_count (0 < H); 1000 <= K < 8000 gives H = 1.
+-- B(4K+1, H, 4K, 2 beta/(3|v|)) / K^(2/3), maximised over beta in (K^(-1/3),1], |v| in [K/3, 2K)
+   K=8000 H=2: max ratio 210.660 at beta=1001/20000, |v|=16000
+   K=32768 H=3: max ratio 196.527 at beta=1001/32000, |v|=65536
+   K=262144 H=6: max ratio 169.800 at beta=1001/64000, |v|=524288
+   K=2097152 H=12: max ratio 150.901 at beta=1001/128000, |v|=4194304
+   K=1000000000 H=100: max ratio 134.205 at beta=1, |v|=1000000000/3
+   K=1000000000000 H=1000: max ratio 134.026 at beta=1, |v|=1000000000000/3
+   K=1000000000000000 H=10000: max ratio 134.009 at beta=1, |v|=1000000000000000/3
+-- exact counts per v of (u,v) in the shell, vertex in [1/4,1], ||beta u^2/(3v)|| <= 2 delta
+   K=8000 H=2 beta=1 v=2667: counted=2 all |u|<=2K hits=6569 B=57575.7 K^(2/3)=400 ok
+   K=8000 H=2 beta=1 v=-4000: counted=823 all |u|<=2K hits=6605 B=55877.3 K^(2/3)=400 ok
+   K=8000 H=2 beta=1 v=8000: counted=2064 all |u|<=2K hits=6597 B=54514.7 K^(2/3)=400 ok
+   K=8000 H=2 beta=1 v=-15999: counted=803 all |u|<=2K hits=6439 B=54976.2 K^(2/3)=400 ok
+   K=8000 H=2 beta=1/2 v=2667: counted=0 all |u|<=2K hits=6487 B=55084.6 K^(2/3)=400 ok
+   K=8000 H=2 beta=1/2 v=-4000: counted=829 all |u|<=2K hits=6597 B=54514.7 K^(2/3)=400 ok
+   K=8000 H=2 beta=1/2 v=8000: counted=2033 all |u|<=2K hits=6515 B=54976.3 K^(2/3)=400 ok
+   K=8000 H=2 beta=1/2 v=-15999: counted=789 all |u|<=2K hits=6463 B=57317.6 K^(2/3)=400 ok
+   K=8000 H=2 beta=3/20 v=2667: counted=0 all |u|<=2K hits=6455 B=55207.0 K^(2/3)=400 ok
+   K=8000 H=2 beta=3/20 v=-4000: counted=817 all |u|<=2K hits=6431 B=56508.1 K^(2/3)=400 ok
+   K=8000 H=2 beta=3/20 v=8000: counted=1991 all |u|<=2K hits=6521 B=60403.2 K^(2/3)=400 ok
+   K=8000 H=2 beta=3/20 v=-15999: counted=800 all |u|<=2K hits=6601 B=66836.1 K^(2/3)=400 ok
+   K=32768 H=3 beta=1 v=10923: counted=2 all |u|<=2K hits=17001 B=149377.0 K^(2/3)=1024 ok
+   K=32768 H=3 beta=1 v=-16384: counted=2115 all |u|<=2K hits=16901 B=144428.3 K^(2/3)=1024 ok
+   K=32768 H=3 beta=1 v=32768: counted=5339 all |u|<=2K hits=17077 B=139386.0 K^(2/3)=1024 ok
+   K=32768 H=3 beta=1 v=-65535: counted=2056 all |u|<=2K hits=16465 B=138175.2 K^(2/3)=1024 ok
+   K=32768 H=3 beta=1/2 v=10923: counted=0 all |u|<=2K hits=16807 B=141842.1 K^(2/3)=1024 ok
+   K=32768 H=3 beta=1/2 v=-16384: counted=2139 all |u|<=2K hits=17077 B=139386.0 K^(2/3)=1024 ok
+   K=32768 H=3 beta=1/2 v=32768: counted=5146 all |u|<=2K hits=16575 B=138175.2 K^(2/3)=1024 ok
+   K=32768 H=3 beta=1/2 v=-65535: counted=2009 all |u|<=2K hits=16517 B=140649.2 K^(2/3)=1024 ok
+   K=32768 H=3 beta=3/32 v=10923: counted=0 all |u|<=2K hits=16767 B=139962.0 K^(2/3)=1024 ok
+   K=32768 H=3 beta=3/32 v=-16384: counted=2063 all |u|<=2K hits=16679 B=142813.1 K^(2/3)=1024 ok
+   K=32768 H=3 beta=3/32 v=32768: counted=5140 all |u|<=2K hits=16753 B=151125.7 K^(2/3)=1024 ok
+   K=32768 H=3 beta=3/32 v=-65535: counted=2048 all |u|<=2K hits=16871 B=164693.9 K^(2/3)=1024 ok
+DONE S4 S5

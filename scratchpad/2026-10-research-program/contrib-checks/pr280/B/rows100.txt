@@ -1,0 +1,19 @@
+m=R=100 K=1000000 beta=1 reg=fourier v=333334 #u_in_cone=3 count_v=3 count_v/R^2=0.0003 per_vertex(105pi2R2):True cost278=1359928.3 count<=cost:True cost/(105pi2R2)=0.1312 exponent_needed=-1.2692
+m=R=100 K=1000000 beta=1 reg=fourier v=500000 #u_in_cone=500001 count_v=20499 count_v/R^2=2.0499 per_vertex(105pi2R2):True cost278=1299596.4 count<=cost:True cost/(105pi2R2)=0.1254 exponent_needed=0.6481
+m=R=100 K=1000000 beta=1 reg=fourier v=666667 #u_in_cone=1000000 count_v=40348 count_v/R^2=4.0348 per_vertex(105pi2R2):True cost278=1264733.5 count<=cost:True cost/(105pi2R2)=0.1220 exponent_needed=0.7952
+m=R=100 K=1000000 beta=1 reg=fourier v=1000000 #u_in_cone=1250000 count_v=50769 count_v/R^2=5.0769 per_vertex(105pi2R2):True cost278=1225228.7 count<=cost:True cost/(105pi2R2)=0.1182 exponent_needed=0.8451
+m=R=100 K=1000000 beta=1 reg=fourier v=1500000 #u_in_cone=875000 count_v=35834 count_v/R^2=3.5834 per_vertex(105pi2R2):True cost278=1195550.4 count<=cost:True cost/(105pi2R2)=0.1154 exponent_needed=0.7694
+m=R=100 K=1000000 beta=1 reg=fourier v=1999999 #u_in_cone=500000 count_v=19994 count_v/R^2=1.9994 per_vertex(105pi2R2):True cost278=1179767.8 count<=cost:True cost/(105pi2R2)=0.1138 exponent_needed=0.6427
+m=R=100 K=1000000 beta=1/100 reg=spacing v=333334 #u_in_cone=3 count_v=3 count_v/R^2=0.0003 per_vertex(105pi2R2):True 9(8bK+1):True 81R2:True exponent_needed=-1.2692
+m=R=100 K=1000000 beta=1/100 reg=spacing v=500000 #u_in_cone=500001 count_v=20036 count_v/R^2=2.0036 per_vertex(105pi2R2):True 9(8bK+1):True 81R2:True exponent_needed=0.6432
+m=R=100 K=1000000 beta=1/100 reg=spacing v=666667 #u_in_cone=1000000 count_v=40013 count_v/R^2=4.0013 per_vertex(105pi2R2):True 9(8bK+1):True 81R2:True exponent_needed=0.7934
+m=R=100 K=1000000 beta=1/100 reg=spacing v=1000000 #u_in_cone=1250000 count_v=50017 count_v/R^2=5.0017 per_vertex(105pi2R2):True 9(8bK+1):True 81R2:True exponent_needed=0.8418
+m=R=100 K=1000000 beta=1/100 reg=spacing v=1500000 #u_in_cone=875000 count_v=35017 count_v/R^2=3.5017 per_vertex(105pi2R2):True 9(8bK+1):True 81R2:True exponent_needed=0.7644
+m=R=100 K=1000000 beta=1/100 reg=spacing v=1999999 #u_in_cone=500000 count_v=19978 count_v/R^2=1.9978 per_vertex(105pi2R2):True 9(8bK+1):True 81R2:True exponent_needed=0.6425
+m=R=100 K=1000000 beta=1/2 reg=fourier v=333334 #u_in_cone=3 count_v=3 count_v/R^2=0.0003 per_vertex(105pi2R2):True cost278=1264733.3 count<=cost:True cost/(105pi2R2)=0.1220 exponent_needed=-1.2692
+m=R=100 K=1000000 beta=1/2 reg=fourier v=500000 #u_in_cone=500001 count_v=20319 count_v/R^2=2.0319 per_vertex(105pi2R2):True cost278=1225228.7 count<=cost:True cost/(105pi2R2)=0.1182 exponent_needed=0.6462
+m=R=100 K=1000000 beta=1/2 reg=fourier v=666667 #u_in_cone=1000000 count_v=40004 count_v/R^2=4.0004 per_vertex(105pi2R2):True cost278=1203237.9 count<=cost:True cost/(105pi2R2)=0.1161 exponent_needed=0.7933
+m=R=100 K=1000000 beta=1/2 reg=fourier v=1000000 #u_in_cone=1250000 count_v=50713 count_v/R^2=5.0713 per_vertex(105pi2R2):True cost278=1179767.7 count<=cost:True cost/(105pi2R2)=0.1138 exponent_needed=0.8448
+m=R=100 K=1000000 beta=1/2 reg=fourier v=1500000 #u_in_cone=875000 count_v=35659 count_v/R^2=3.5659 per_vertex(105pi2R2):True cost278=1164249.2 count<=cost:True cost/(105pi2R2)=0.1123 exponent_needed=0.7683
+m=R=100 K=1000000 beta=1/2 reg=fourier v=1999999 #u_in_cone=500000 count_v=19786 count_v/R^2=1.9786 per_vertex(105pi2R2):True cost278=1157698.2 count<=cost:True cost/(105pi2R2)=0.1117 exponent_needed=0.6404
+iterations 12375012

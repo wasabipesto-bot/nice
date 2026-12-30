@@ -1,0 +1,28 @@
+A1 brute force = derived enumeration on 203 (K, beta) cases, K = 1..20
+A2 contributor's 104 shells recomputed: pairs 177908, {'ties': 756, 'radius equality': 570, 'left vertex': 716, 'right vertex': 908, 'lower edge': 2816, 'shells': 104}
+A3 765 (K, beta) cases on K in 1..64 and 11 larger K up to 343, 11 exactly at beta = K^(-1/3): all bounds hold
+   largest total/K^(5/3): (11.268757065508414, 343, 3, 4)
+   largest per-v/K^(2/3): (5.3611111111111125, 216, 1, 1)
+   largest per-v/9(8bK+1): (0.205761316872428, 2, 1, 200)
+   'eight per witness' bound 8(8bK+1) exceeded in 0 cases: []
+C 156 exact Fourier-scale checks at K = (10m)^3 + s, s in -1,0,1, m up to 100000: all hold; largest (sum of three terms)/(420 R^2) = 0.2499
+B K=7999 H=1 beta=50002/1000000 (small): max over 56 v of count per v = 2008; 105pi^2R^2 = 414488.8; 9(8bK+1) = 28806.6; max count/Fejer cost = 0.0000
+B K=7999 H=1 beta=50003/1000000 (Fourier): max over 56 v of count per v = 2014; 105pi^2R^2 = 414488.8; 9(8bK+1) = 28807.1; max count/Fejer cost = 0.0000
+B K=7999 H=1 beta=1/10 (Fourier): max over 56 v of count per v = 1999; 105pi^2R^2 = 414488.8; 9(8bK+1) = 57601.8; max count/Fejer cost = 0.0000
+B K=7999 H=1 beta=1/1 (Fourier): max over 56 v of count per v = 2020; 105pi^2R^2 = 414488.8; 9(8bK+1) = 575937.0; max count/Fejer cost = 0.0000
+B K=8000 H=2 beta=50000/1000000 (small): max over 56 v of count per v = 2005; 105pi^2R^2 = 414523.4; 9(8bK+1) = 28809.0; max count/Fejer cost = 0.0278
+B K=8000 H=2 beta=50001/1000000 (Fourier): max over 56 v of count per v = 2014; 105pi^2R^2 = 414523.4; 9(8bK+1) = 28809.6; max count/Fejer cost = 0.0279
+B K=8000 H=2 beta=1/10 (Fourier): max over 56 v of count per v = 2004; 105pi^2R^2 = 414523.4; 9(8bK+1) = 57609.0; max count/Fejer cost = 0.0314
+B K=8000 H=2 beta=1/1 (Fourier): max over 56 v of count per v = 2064; 105pi^2R^2 = 414523.4; 9(8bK+1) = 576009.0; max count/Fejer cost = 0.0379
+B K=8000 H=2 beta=1/20 (small): max over 56 v of count per v = 2005; 105pi^2R^2 = 414523.4; 9(8bK+1) = 28809.0; max count/Fejer cost = 0.0278
+B K=8001 H=2 beta=49997/1000000 (small): max over 56 v of count per v = 1991; 105pi^2R^2 = 414557.9; 9(8bK+1) = 28810.9; max count/Fejer cost = 0.0000
+B K=8001 H=2 beta=49998/1000000 (Fourier): max over 56 v of count per v = 2004; 105pi^2R^2 = 414557.9; 9(8bK+1) = 28811.4; max count/Fejer cost = 0.0278
+B K=8001 H=2 beta=1/10 (Fourier): max over 56 v of count per v = 1997; 105pi^2R^2 = 414557.9; 9(8bK+1) = 57616.2; max count/Fejer cost = 0.0313
+B K=8001 H=2 beta=1/1 (Fourier): max over 56 v of count per v = 1960; 105pi^2R^2 = 414557.9; 9(8bK+1) = 576081.0; max count/Fejer cost = 0.0359
+B K=9261 H=2 beta=47619/1000000 (small): max over 56 v of count per v = 2198; 105pi^2R^2 = 457012.0; 9(8bK+1) = 31761.0; max count/Fejer cost = 0.0000
+B K=9261 H=2 beta=47620/1000000 (Fourier): max over 56 v of count per v = 2203; 105pi^2R^2 = 457012.0; 9(8bK+1) = 31761.6; max count/Fejer cost = 0.0270
+B K=9261 H=2 beta=1/10 (Fourier): max over 56 v of count per v = 2219; 105pi^2R^2 = 457012.0; 9(8bK+1) = 66688.2; max count/Fejer cost = 0.0309
+B K=9261 H=2 beta=1/1 (Fourier): max over 56 v of count per v = 2199; 105pi^2R^2 = 457012.0; 9(8bK+1) = 666801.0; max count/Fejer cost = 0.0355
+B K=9261 H=2 beta=1/21 (small): max over 56 v of count per v = 2198; 105pi^2R^2 = 457012.0; 9(8bK+1) = 31761.0; max count/Fejer cost = 0.0270
+elementary steps 23097159
+DONE
