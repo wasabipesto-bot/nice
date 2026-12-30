@@ -1,0 +1,57 @@
+fixed n=800: n=800; 100*coeff(n,4) integer part has 778 digits, leading 18272133...; rateK > 10*coarse: True; 640n^3 <= coeff: True
+growing a=0: n=13; 100*coeff(n,4) integer part has 21 digits, leading 82117636...; rateK > 10*coarse: True; 640n^3 <= coeff: True
+growing a=6: n=415; 100*coeff(n,4) integer part has 410 digits, leading 10554456...; rateK > 10*coarse: True; 640n^3 <= coeff: True
+growing a=7: n=601; 100*coeff(n,4) integer part has 587 digits, leading 98840004...; rateK > 10*coarse: True; 640n^3 <= coeff: True
+floors: failures in [8,10000]: [] ; failures in [0,7]: [0, 1, 2, 3, 4, 5, 6, 7]
+written: 5*9^s >= 4*4^s for all s<=400: True
+falling holds for all p<=80, m in [p-1,p+2], k<=p//2: True ; fails at k=p//2+1, m=p-1 for 2 of p<=80, e.g. [3, 4]
+small cases: {'cases': 48, 'units': 15968, 'good': 6662, 'roots': 1616, 'legal': 761, 'capped': 43, 'mass58': 37, 'viol': 0, 'wmax_viol': 0, 'letter_mismatch': 0, 'inj_fail': 0, 'img_fail': 0, 'nonunit': 0}
+mutants (cases where the mutated statement fails / the mutated class set differs): {'den_ps': 12, 'w2s': 0, 'nolast': 46, 'zero': 31, 'within': 48, 'nocop': 0, 'swap': 0}
+p=5 R=1 s=1: |G_s|=3 units=4 roots=1 legal=1 slice=1 nu=2.0833
+p=5 R=1 s=2: |G_s|=1 units=20 roots=5 legal=0 slice=0 nu=0.0000
+p=5 R=1 s=3: |G_s|=0 units=100 roots=25 legal=0 slice=0 nu=0.0000
+p=5 R=2 s=1: |G_s|=3 units=4 roots=1 legal=1 slice=1 nu=2.0833
+p=5 R=2 s=2: |G_s|=5 units=20 roots=5 legal=1 slice=1 nu=0.0000
+p=5 R=2 s=3: |G_s|=8 units=100 roots=25 legal=0 slice=0 nu=0.0000
+p=5 R=3 s=1: |G_s|=3 units=4 roots=1 legal=1 slice=1 nu=2.0833
+p=5 R=3 s=2: |G_s|=6 units=20 roots=5 legal=2 slice=2 nu=0.0000
+p=5 R=3 s=3: |G_s|=6 units=100 roots=25 legal=3 slice=3 nu=0.0000
+p=5 R=4 s=1: |G_s|=3 units=4 roots=1 legal=1 slice=1 nu=2.0833
+p=5 R=4 s=2: |G_s|=12 units=20 roots=5 legal=5 slice=5 nu=2.0833
+p=5 R=4 s=3: |G_s|=31 units=100 roots=25 legal=13 slice=13 nu=0.8333
+p=7 R=1 s=1: |G_s|=5 units=6 roots=1 legal=1 slice=1 nu=1.6333
+p=7 R=1 s=2: |G_s|=10 units=42 roots=7 legal=2 slice=2 nu=0.0000
+p=7 R=1 s=3: |G_s|=2 units=294 roots=49 legal=1 slice=1 nu=0.0000
+p=7 R=2 s=1: |G_s|=5 units=6 roots=1 legal=1 slice=1 nu=1.6333
+p=7 R=2 s=2: |G_s|=21 units=42 roots=7 legal=2 slice=2 nu=0.0000
+p=7 R=2 s=3: |G_s|=51 units=294 roots=49 legal=4 slice=4 nu=0.0000
+p=7 R=3 s=1: |G_s|=5 units=6 roots=1 legal=1 slice=1 nu=1.6333
+p=7 R=3 s=2: |G_s|=22 units=42 roots=7 legal=4 slice=4 nu=1.6333
+p=7 R=3 s=3: |G_s|=81 units=294 roots=49 legal=18 slice=18 nu=0.8167
+p=7 R=4 s=1: |G_s|=5 units=6 roots=1 legal=1 slice=1 nu=1.6333
+p=7 R=4 s=2: |G_s|=28 units=42 roots=7 legal=7 slice=7 nu=1.6333
+p=7 R=4 s=3: |G_s|=127 units=294 roots=49 legal=29 slice=29 nu=1.5692
+p=11 R=1 s=1: |G_s|=9 units=10 roots=1 legal=1 slice=1 nu=1.3444
+p=11 R=1 s=2: |G_s|=49 units=110 roots=11 legal=6 slice=6 nu=1.5845
+p=11 R=1 s=3: |G_s|=133 units=1210 roots=121 legal=14 slice=14 nu=0.0000
+p=11 R=2 s=1: |G_s|=9 units=10 roots=1 legal=1 slice=1 nu=1.3444
+p=11 R=2 s=2: |G_s|=66 units=110 roots=11 legal=6 slice=6 nu=1.5845
+p=11 R=2 s=3: |G_s|=394 units=1210 roots=121 legal=37 slice=37 nu=1.3204
+p=11 R=3 s=1: |G_s|=9 units=10 roots=1 legal=1 slice=1 nu=1.3444
+p=11 R=3 s=2: |G_s|=79 units=110 roots=11 legal=11 slice=11 nu=1.3444
+p=11 R=3 s=3: |G_s|=603 units=1210 roots=121 legal=81 slice=81 nu=1.3054
+p=11 R=4 s=1: |G_s|=9 units=10 roots=1 legal=1 slice=1 nu=1.3444
+p=11 R=4 s=2: |G_s|=85 units=110 roots=11 legal=11 slice=11 nu=1.3444
+p=11 R=4 s=3: |G_s|=699 units=1210 roots=121 legal=92 slice=92 nu=1.3298
+p=13 R=1 s=1: |G_s|=11 units=12 roots=1 legal=1 slice=1 nu=1.2803
+p=13 R=1 s=2: |G_s|=80 units=156 roots=13 legal=8 slice=8 nu=1.4795
+p=13 R=1 s=3: |G_s|=333 units=2028 roots=169 legal=33 slice=33 nu=1.4167
+p=13 R=2 s=1: |G_s|=11 units=12 roots=1 legal=1 slice=1 nu=1.2803
+p=13 R=2 s=2: |G_s|=106 units=156 roots=13 legal=8 slice=8 nu=1.4795
+p=13 R=2 s=3: |G_s|=862 units=2028 roots=169 legal=68 slice=68 nu=1.4663
+p=13 R=3 s=1: |G_s|=11 units=12 roots=1 legal=1 slice=1 nu=1.2803
+p=13 R=3 s=2: |G_s|=111 units=156 roots=13 legal=12 slice=12 nu=1.2803
+p=13 R=3 s=3: |G_s|=1067 units=2028 roots=169 legal=116 slice=116 nu=1.2766
+p=13 R=4 s=1: |G_s|=11 units=12 roots=1 legal=1 slice=1 nu=1.2803
+p=13 R=4 s=2: |G_s|=130 units=156 roots=13 legal=13 slice=13 nu=1.2803
+p=13 R=4 s=3: |G_s|=1342 units=2028 roots=169 legal=138 slice=138 nu=1.2907

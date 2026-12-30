@@ -1,0 +1,100 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.73, C4.72, C4.71, C4.70 above C4.69",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 398,
+  "old": "                    \"contrib-checks/pr270/\", \"contrib-checks/pr272/\", \"contrib-checks/pr274/\", \"contrib-checks/pr276/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check, merged and not yet refereed or recorded: pull requests 270 (the lower bound on the starting mass of C4.36 §2 in Lean), 272 (from the mass to a count of classes, and (Y0) on an unbounded family, in Lean; rests on 270), 274 (the first estimate of C4.37 §2.1 in Lean) and 276 (its second estimate and the piece bound of §2.3 in Lean; rests on 274); assignments in `contrib-checks/ASSIGNMENTS-2026-12-30b.md`. ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 268 are checked and recorded; every\n  claim up to issue 267 was delivered",
+  "new": "Pull requests\n  46 to 276 are checked and recorded; every\n  claim up to issue 275 was delivered",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 448,
+  "old": "on the starting mass (claim 269),",
+  "new": "on the starting mass (supplied at the root class 2 by C4.70),",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 263,
+  "old": "written proof read twice, four Lean files of local lemmas; nothing about (X) or conjecture 4",
+  "new": "written proof read twice, four Lean files of local lemmas (in Lean on an unbounded family of bases from thresholds beyond any computation: C4.71); nothing about (X) or conjecture 4",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 523,
+  "old": "its suffix half (Y0) proved on paper (C4.36)",
+  "new": "its suffix half (Y0) proved on paper (C4.36) and in Lean on an unbounded family of bases from thresholds beyond any computation (C4.71)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 595,
+  "old": "With (Y0), proved on paper at those bases\n   (C4.36),",
+  "new": "With (Y0), proved on paper at those bases\n   (C4.36) and in Lean on that unbounded family of bases from thresholds beyond any computation (C4.71: its `y0` takes every R prime to p with R² ≤ p^15, which covers these bases),",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 454,
+  "old": "### High-value targets (2026-12-29; a judgement, highest first)",
+  "new": "### High-value targets (2026-12-30; a judgement, highest first)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 450,
+  "old": "`EXPERIMENTS.md` C4.68).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.68).\n- **The lower bound on the starting mass of C4.36 §2, and the mass bound of §7, in Lean, at the root class 2** (contributed\n  by Lumen, pull request 270, statements audited twice here and compiled: `contrib-checks/pr270/`): at most (i − 1)(2i +\n  3)/p of the roots fail by depth i, 1 − 3i²/p ≤ ν_i1 ≤ 1 + 8e·i²/p through depth ⌈p^(2/5)⌉, and with C4.66 to C4.68 ν_s1 ≥\n  5/8 and ν_s1 ≥ 1 − 12·p^(−1/5) at every 1 ≤ s ≤ pR/8, for the indexed family, from log p of about 10^777 at n = 800,\n  beyond any computation; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here\n  (`contrib/lumen/initial-mass/`; `EXPERIMENTS.md` C4.70).\n- **A count of unit classes and (Y0) on an unbounded family of bases, in Lean** (contributed by Lumen, pull request 272,\n  statements audited twice here and compiled: `contrib-checks/pr272/`): 5·p^(s−1) ≤ 8·4^s·|G_s| at every 1 ≤ s ≤ pR/8, and\n  for every B a prime p > B and R = p^6 + 1 with a good η at the depth of (Y0) (P < b^(1/6)), from log p of about 10^777,\n  beyond any computation; not Theorem TZ, (X), (b), (Q) or the transfer estimate; proved in Lean, contributed, compiled here\n  unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/unit-count/`; `EXPERIMENTS.md` C4.71).\n- **The first estimate of C4.37 §2.1 in Lean, with a sharp constant** (contributed by Lumen, pull request 274, statements\n  audited twice here and compiled: `contrib-checks/pr274/`): |Σ e(f_j)| ≤ cot(πδ/2) ≤ 2/(πδ) when the differences are\n  monotone in one strip [a + δ, a + 1 − δ], in the discrete form, the derivative form and on the shifted grid that §2.3\n  uses; an estimate of C4.37 §2.1, not the transfer estimate; proved in Lean, contributed, compiled here unmodified;\n  conjecture 4 is decided by nothing here (`contrib/lumen/first-derivative/`; `EXPERIMENTS.md` C4.72).\n- **The second estimate of C4.37 §2.1 and the single-piece bound of its §2.3, in Lean** (contributed by Lumen, pull request\n  276, statements audited twice here and compiled: `contrib-checks/pr276/`): |Σ e(f_j)| ≤ 4CM√μ + 9/√μ when μ ≤ |f″| ≤ Cμ,\n  and |Σ| ≤ 13N/√(RB) on the shifted grid under three finite inequalities; estimates of C4.37 §2.1 and §2.3, not the\n  transfer estimate; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here\n  (`contrib/lumen/second-derivative/`; `EXPERIMENTS.md` C4.73).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 499,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and twenty steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56, C4.57,\nC4.61 to C4.68), proved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text:\n(1) and its passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the\nkilled draws at adjacent depths with one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued\ndraw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for\nthe indexed family (C4.65) with the parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), and the steps after\n(6) (C4.66 to C4.68). Left, in order: (1) the bound on T is in Lean, for the indexed family of C4.63, whose word tests have\nthe ordinary centre λ_j^n; (2) in Lean one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass\nand the sum of the depth steps of §7 (C4.67), the starting potential through the first depth and, with them, the end\nstatements \"the mass at depth s is at least the mass at depth ⌈p^(2/5)⌉ minus 1/(4p)\" (C4.68), all for the indexed family\n(in the end statements with vacant extras), all needing the schedule parameter at least the coefficient (about 10^775 at n =\n800, so log p of about 10^777, beyond any computation); left of step (2): the lower bound on the starting mass of §2\n(delivered in pull request 270, under check, not recorded), without which the end statements are a comparison of masses\nand not \"ν_s1 ≥ 1 − o(1)\", and the passage from the mass to a count of classes (delivered in pull request 272, under\ncheck, not recorded); (3) the transfer estimate of C4.37 (its two elementary estimates of §2.1 and the piece bound of\n§2.3 delivered in pull requests 274 and 276, under check, not recorded; its §2.2 claimed, issue 277; the rest open);\nthen effective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about\n10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the threshold for (8)\nand what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and two estimates of C4.37 §2 (C4.72, C4.73), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73); claimed its §2.2\n(issue 277); open: the partition into pieces and the near-vertex argument, the sum over pieces, (1), (2) and (5) of C4.37\nand its thresholds; then the assembly (C4.36 §8 and C4.41 are written, not Lean), effective thresholds and a reading by a\nperson. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for\nthe coefficient of (6)), and the threshold for (8) and what follows it is log p of about 10^777. Conjecture 4 is decided by\nnothing here.\n\n**C. A second nice number found without enumeration** (the goal of the search itself; items 4 and 7). No second nice number\nis known explicitly; the one known is 69 in base 10. On the search's count model (the admissible n of a base times the\nchance that square and cube together use every digit once, with the residue factor) the expected number of nice numbers is\n8.5·10^−4 in base 64 and 3.2·10^−4 in base 65, 0.012 over bases 58 to 80, 0.14 over 58 to 100, 0.35 over 58 to 110, and the\nrunning total passes 1 at base 120 (1.43 over 58 to 120). Enumeration stops long before: at one femtosecond per admissible\nn, about the measured rate of one current graphics card, base 64 takes 56 days, base 80 about 6·10^8 days, and base 120 has\nabout 2·10^48 admissible n. So on this model a second nice number most likely sits in a base between about 110 and 200\n(10^43 to 10^90 admissible n), out of reach of any listing. Wanted: a method that produces a nice number in such a base, or\ndecides one such base, at a cost far below the size of its range: a construction; a search on the digit conditions from both\nends that meets in the middle; a method on carries or lattices; a proof that confines the candidates to a set small enough\nto list. A number found is verified by one squaring and one cubing and is recorded at once, whatever the method. What is on\nrecord does not do it: the existence results (conjecture 1 at b = 2^k; Z12.7, Z12.8, Z12.19, Z12.20) are counts with\nthresholds beyond any computation and construct nothing; the listing methods save nothing at a computable base (C4.2, item\n7); exact resolution of the middle digits is the obstruction (item 4). No method is known. A negative result with a reason\n(why a family of methods cannot reach base 110) is recorded too.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "twenty steps ... (3 places)",
+  "new": "twenty-two steps ... C4.70, C4.71 and two estimates of C4.37 §2",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "twenty steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68 (with (6), (7), (8) and the sum of §7 as a comparison of masses, with no lower bound on the starting mass, for the indexed family, from thresholds beyond any computation),",
+  "new": "twenty-two steps of C4.36's sections 2 to 7 and the count of §1, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71 (with (6), (7), (8), the mass bound of §7 at the root class 2 and (Y0) on an unbounded family of bases, for the indexed family, from thresholds beyond any computation), and two estimates of C4.37 §2, C4.72, C4.73,",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "with parts of C4.36 in Lean (C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68)",
+  "new": "with parts of C4.36 in Lean (C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71; two estimates of C4.37 §2, C4.72, C4.73)",
+  "times": 1
+ }
+]

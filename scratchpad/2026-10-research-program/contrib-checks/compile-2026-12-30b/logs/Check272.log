@@ -1,0 +1,132 @@
+start 2026-12-30T12:02:05Z module Check272 (warningAsError)
+free: total 15 avail 14
+6d74e743e87c48c8c3914c1988dcc5ce532b7fd5d25e835b89c9b88fd03668e6  mine/Check272.lean
+def Lumen.UnitCount.depth : ℕ → ℕ :=
+fun b => (b + 3) / 5 / 2
+def Lumen.UnitCount.sample : (p R s : ℕ) → ℕ → [NeZero p] → [NeZero R] → Fin (p ^ (s - 1)) → ℕ → Lumen.Law.Letter p R :=
+fun p R s c [NeZero p] [NeZero R] a => Lumen.Adjacent.rootPath p R s 0 c (2 + p * ↑a)
+def Lumen.UnitCount.clean : (p R s : ℕ) → ℕ → [NeZero p] → [NeZero R] → Finset (Fin (p ^ (s - 1))) :=
+fun p R s c [NeZero p] [NeZero R] => {a | Lumen.Law.legal (Lumen.UnitCount.sample p R s c a) (2 * s)}
+def Lumen.UnitCount.letter : ℕ → ℕ → ℕ → ℕ :=
+fun b z j => (z ^ if j % 2 = 0 then 2 else 3) / b ^ (j / 2) % b
+def Lumen.UnitCount.good : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun p R s η =>
+  p.Coprime η ∧
+    ∀ j < 2 * s,
+      Lumen.UnitCount.letter (p * R) (R ^ s * η) j ≠ 0 ∧
+        ∀ k < j, Lumen.UnitCount.letter (p * R) (R ^ s * η) k ≠ Lumen.UnitCount.letter (p * R) (R ^ s * η) j
+def Lumen.UnitCount.classes : ℕ → ℕ → ℕ → Finset ℕ :=
+fun p R s => Finset.filter (Lumen.UnitCount.good p R s) (Finset.range (p ^ s))
+def Lumen.UnitCount.eta : (p s : ℕ) → ℕ → Fin (p ^ (s - 1)) → ℕ :=
+fun p s c a => c * (2 + p * ↑a) % p ^ s
+@Lumen.UnitCount.floors : ∀ {b : ℕ}, 8 ≤ b → 1 ≤ Lumen.UnitCount.depth b ∧ 8 * Lumen.UnitCount.depth b ≤ b
+'Lumen.UnitCount.floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.witness : ∀ {p R s : ℕ} [NeZero p],
+  5 * p ^ (s - 1) ≤ 8 * (4 ^ s * (Lumen.UnitCount.classes p R s).card) → ∃ η < p ^ s, Lumen.UnitCount.good p R s η
+'Lumen.UnitCount.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.written : ∀ {p R s : ℕ},
+  5 * p ^ (s - 1) ≤ 8 * (4 ^ s * (Lumen.UnitCount.classes p R s).card) →
+    ↑p ^ (s - 1) / (2 * 9 ^ s) ≤ ↑(Lumen.UnitCount.classes p R s).card
+'Lumen.UnitCount.written' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.y0 : ∀ {p R : ℕ} [NeZero p] [NeZero R],
+  Nat.Prime p →
+    p.Coprime R →
+      R ^ 2 ≤ p ^ 15 →
+        Lumen.Taylor.coeff 800 4 ≤ Real.log ↑p / 100 →
+          have s := Lumen.UnitCount.depth (p * R);
+          5 * p ^ (s - 1) ≤ 8 * (4 ^ s * (Lumen.UnitCount.classes p R s).card) ∧
+            ↑p ^ (s - 1) / (2 * 9 ^ s) ≤ ↑(Lumen.UnitCount.classes p R s).card ∧
+              ∃ η < p ^ s, Lumen.UnitCount.good p R s η
+'Lumen.UnitCount.y0' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.original_range : ∀ {p R : ℕ} [NeZero p] [NeZero R],
+  Nat.Prime p →
+    p.Coprime R →
+      p ^ 6 ≤ R →
+        R ≤ p ^ 7 →
+          Lumen.Taylor.coeff 800 4 ≤ Real.log ↑p / 100 →
+            have s := Lumen.UnitCount.depth (p * R);
+            p ^ 6 < p * R ∧ ↑p ^ (s - 1) / (2 * 9 ^ s) ≤ ↑(Lumen.UnitCount.classes p R s).card
+'Lumen.UnitCount.original_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.UnitCount.unbounded : ∀ (B : ℕ),
+  ∃ p R,
+    Nat.Prime p ∧
+      p.Coprime R ∧
+        B < p ∧
+          B < p * R ∧
+            p ^ 6 ≤ R ∧
+              R ≤ p ^ 7 ∧
+                p ^ 6 < p * R ∧
+                  have s := Lumen.UnitCount.depth (p * R);
+                  5 * p ^ (s - 1) ≤ 8 * (4 ^ s * (Lumen.UnitCount.classes p R s).card) ∧
+                    ∃ η < p ^ s, Lumen.UnitCount.good p R s η
+'Lumen.UnitCount.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.valid : ∀ {p R s c : ℕ} [inst : NeZero p] [inst_1 : NeZero R],
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        1 ≤ s →
+          R ^ s * c ≡ 1 [MOD p ^ s] →
+            ∀ {a : Fin (p ^ (s - 1))},
+              a ∈ Lumen.UnitCount.clean p R s c → Lumen.UnitCount.eta p s c a ∈ Lumen.UnitCount.classes p R s
+'Lumen.UnitCount.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.extract : ∀ {p R s : ℕ} [inst : NeZero p] [inst_1 : NeZero R],
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        1 ≤ s →
+          ∀ (v : ℕ → ℕ),
+            R ^ s * v s ≡ 1 [MOD p ^ s] →
+              5 / 8 ≤ Lumen.Tail.total p R v 2 s → 5 * p ^ (s - 1) ≤ 8 * (4 ^ s * (Lumen.UnitCount.classes p R s).card)
+'Lumen.UnitCount.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.large : ∀ {p : ℕ} [NeZero p], 160 ≤ Real.log ↑p → 8 ≤ p
+'Lumen.UnitCount.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.fixed_count : ∀ {p R s : ℕ} [NeZero p] [NeZero R],
+  Nat.Prime p →
+    p.Coprime R →
+      R ^ 2 ≤ p ^ 15 →
+        Lumen.Taylor.coeff 800 4 ≤ Real.log ↑p / 100 →
+          1 ≤ s → 8 * s ≤ p * R → 5 * p ^ (s - 1) ≤ 8 * (4 ^ s * (Lumen.UnitCount.classes p R s).card)
+'Lumen.UnitCount.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.growing_count : ∀ {p R s : ℕ} [NeZero p] [NeZero R] {a : ℕ},
+  Nat.Prime p →
+    p.Coprime R →
+      R ≤ p ^ a →
+        Lumen.Taylor.coeff (Lumen.Family.block a) 4 ≤ Real.log ↑p / 100 →
+          1 ≤ s → 8 * s ≤ p * R → 5 * p ^ (s - 1) ≤ 8 * (4 ^ s * (Lumen.UnitCount.classes p R s).card)
+'Lumen.UnitCount.growing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.recover : ∀ {p R s c : ℕ},
+  R ^ s * c ≡ 1 [MOD p ^ s] → ∀ (a : Fin (p ^ (s - 1))), R ^ s * Lumen.UnitCount.eta p s c a ≡ 2 + p * ↑a [MOD p ^ s]
+'Lumen.UnitCount.recover' depends on axioms: [propext]
+@Lumen.UnitCount.unit : ∀ {p R s c : ℕ},
+  Nat.Prime p →
+    3 < p → 1 ≤ s → R ^ s * c ≡ 1 [MOD p ^ s] → ∀ (a : Fin (p ^ (s - 1))), p.Coprime (Lumen.UnitCount.eta p s c a)
+'Lumen.UnitCount.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.distinct : ∀ {p R s c : ℕ} [NeZero p],
+  1 ≤ s → R ^ s * c ≡ 1 [MOD p ^ s] → Function.Injective (Lumen.UnitCount.eta p s c)
+'Lumen.UnitCount.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.same_word : ∀ {p R s k c : ℕ},
+  p.Coprime R →
+    R ^ s * c ≡ 1 [MOD p ^ s] →
+      ∀ (a : Fin (p ^ (s - 1))),
+        0 < k → Lumen.Energy.rep p R s c k (2 + p * ↑a) ≡ (R ^ s * Lumen.UnitCount.eta p s c a) ^ k [MOD (p * R) ^ s]
+'Lumen.UnitCount.same_word' depends on axioms: [propext, Quot.sound]
+@Lumen.UnitCount.actual : ∀ {p R s j c : ℕ} [inst : NeZero p] [inst_1 : NeZero R],
+  p.Coprime R →
+    R ^ s * c ≡ 1 [MOD p ^ s] →
+      ∀ (a : Fin (p ^ (s - 1))),
+        j < 2 * s →
+          ↑(Lumen.UnitCount.sample p R s c a j) = Lumen.UnitCount.letter (p * R) (R ^ s * Lumen.UnitCount.eta p s c a) j
+'Lumen.UnitCount.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.all_bins : ∀ {p R : ℕ} [inst : NeZero R] (x : Lumen.Law.Path p R) (n : ℕ),
+  ∑ a, Lumen.Law.used x n a = n
+'Lumen.UnitCount.all_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.bin_bound : ∀ {p k : ℕ} [NeZero p], p - 1 ≤ k → ∀ (j : ℕ), Lumen.Bins.weight p k j ≤ 2 ^ j
+'Lumen.UnitCount.bin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UnitCount.path_bound : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (x : Lumen.Law.Path p R) (s : ℕ),
+  Lumen.Law.mass x (2 * s) ≤ 4 ^ s
+'Lumen.UnitCount.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.UnitCount.clean_count : ∀ (p R s : ℕ) [inst : NeZero p] [inst_1 : NeZero R] (v : ℕ → ℕ),
+  5 / 8 ≤ Lumen.Tail.total p R v 2 s → 5 * p ^ (s - 1) ≤ 8 * (4 ^ s * (Lumen.UnitCount.clean p R s (v s)).card)
+'Lumen.UnitCount.clean_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.39 GiB (2504908 KiB), exit 0
+rc 0 end 2026-12-30T12:02:07Z

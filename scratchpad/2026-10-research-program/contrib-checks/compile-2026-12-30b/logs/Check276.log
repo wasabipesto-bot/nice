@@ -1,0 +1,167 @@
+start 2026-12-30T12:02:12Z module Check276 (warningAsError)
+free: total 15 avail 14
+4bd1b5a8e73c56c415f6d9af83480da2bd7d22f99874942fe04e187124e7ec6c  mine/Check276.lean
+def Lumen.Second.fibre : ℕ → (ℕ → ℝ) → ℤ → Finset ℕ :=
+fun n d a => {j ∈ Finset.range n | ⌊d j⌋ = a}
+def Lumen.Second.inc : (ℕ → ℝ) → ℕ → ℝ :=
+fun f j => f (j + 1) - f j
+def Lumen.Second.Gaps : ℕ → ℝ → (ℕ → ℝ) → Prop :=
+fun n μ d => (∀ (j : ℕ), j + 1 < n → μ ≤ d (j + 1) - d j) ∨ ∀ (j : ℕ), j + 1 < n → μ ≤ d j - d (j + 1)
+def Lumen.Second.Span : ℕ → ℝ → (ℕ → ℝ) → Prop :=
+fun n V d => ∀ i < n, ∀ j < n, d i - d j ≤ V
+def Lumen.Second.Rising : ℕ → (ℕ → ℝ) → Prop :=
+fun n d => ∀ (i j : ℕ), i ≤ j → j < n → d i ≤ d j
+def Lumen.Second.grid : ℝ → ℝ → ℝ → ℝ :=
+fun ξ N x => (x + ξ) / N
+@Lumen.Second.middle : ∀ {n : ℕ} {μ δ : ℝ} {f : ℕ → ℝ} {s : Finset ℕ} {a : ℤ},
+  0 < μ →
+    0 < δ →
+      δ ≤ 1 / 2 →
+        Lumen.Second.Gaps n μ (Lumen.Second.inc f) →
+          (∀ (j : ℕ), j ∈ s ↔ j < n ∧ ↑a + δ ≤ Lumen.Second.inc f j ∧ Lumen.Second.inc f j ≤ ↑a + 1 - δ) →
+            ‖∑ j ∈ s, Lumen.KL.wave (f j)‖ ≤ 1 / δ
+'Lumen.Second.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.band : ∀ {n : ℕ} {μ δ : ℝ} {f : ℕ → ℝ} (a : ℤ),
+  0 < μ →
+    0 < δ →
+      δ ≤ 1 / 2 →
+        δ ^ 2 = μ →
+          Lumen.Second.Gaps n μ (Lumen.Second.inc f) →
+            ‖∑ j ∈ Lumen.Second.fibre n (Lumen.Second.inc f) a, Lumen.KL.wave (f j)‖ ≤ 4 / δ
+'Lumen.Second.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.across : ∀ {n i j : ℕ} {μ : ℝ} {d : ℕ → ℝ},
+  (∀ (j : ℕ), j + 1 < n → μ ≤ d (j + 1) - d j) → i ≤ j → j < n → (↑j - ↑i) * μ ≤ d j - d i
+'Lumen.Second.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.ordered : ∀ {n : ℕ} {μ : ℝ} {d : ℕ → ℝ},
+  0 < μ → Lumen.Second.Gaps n μ d → Lumen.Second.Rising n d ∨ Lumen.Second.Rising n fun i => -d i
+'Lumen.Second.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.separated : ∀ {n i j : ℕ} {μ : ℝ} {d : ℕ → ℝ},
+  Lumen.Second.Gaps n μ d → i ≤ j → j < n → (↑j - ↑i) * μ ≤ d j - d i ∨ (↑j - ↑i) * μ ≤ d i - d j
+'Lumen.Second.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.hull : ∀ {s : Finset ℕ} (hs : s.Nonempty), s ⊆ Finset.Icc (s.min' hs) (s.max' hs)
+'Lumen.Second.hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.narrow : ∀ {n : ℕ} {μ δ : ℝ} {d : ℕ → ℝ} {s : Finset ℕ} {x : ℝ},
+  0 < μ → 0 < δ → Lumen.Second.Gaps n μ d → (∀ j ∈ s, j < n ∧ x ≤ d j ∧ d j ≤ x + δ) → ↑s.card ≤ 1 + δ / μ
+'Lumen.Second.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Second.simple : ∀ (s : Finset ℕ) (f : ℕ → ℝ), ‖∑ j ∈ s, Lumen.KL.wave (f j)‖ ≤ ↑s.card
+'Lumen.Second.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.fixed_sign : ∀ {n : ℕ} {μ r : ℝ} {g h : ℝ → ℝ},
+  0 < μ →
+    (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt g (h t) t) →
+      (∀ t ∈ Lumen.KL.between r 1 n, μ ≤ |h t|) →
+        (∀ t ∈ Lumen.KL.between r 1 n, μ ≤ h t) ∨ ∀ t ∈ Lumen.KL.between r 1 n, μ ≤ -h t
+'Lumen.Second.fixed_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.secant : ∀ {n : ℕ} {r : ℝ} {g h : ℝ → ℝ} {x y : ℝ},
+  (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt g (h t) t) →
+    x ∈ Lumen.KL.between r 1 n →
+      y ∈ Lumen.KL.between r 1 n → x < y → ∃ t ∈ Lumen.KL.between r 1 n, g y - g x = (y - x) * h t
+'Lumen.Second.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.step_value : ∀ {n : ℕ} {r : ℝ} {F g h : ℝ → ℝ} {x : ℝ},
+  r ≤ x →
+    x + 1 + 1 ≤ Lumen.KL.point r 1 (n - 1) →
+      ContinuousOn F (Set.Icc r (Lumen.KL.point r 1 (n - 1))) →
+        (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt F (g t) t) →
+          (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt g (h t) t) →
+            ∃ t ∈ Lumen.KL.between r 1 n, F (x + 1 + 1) - F (x + 1) - (F (x + 1) - F x) = h t
+'Lumen.Second.step_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.floors : ∀ {n : ℕ} {V : ℝ} {d : ℕ → ℝ},
+  0 ≤ V → Lumen.Second.Span n V d → ↑(Finset.image (fun j => ⌊d j⌋) (Finset.range n)).card ≤ V + 2
+'Lumen.Second.floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.charged : ∀ {n : ℕ} {μ V : ℝ} {f : ℕ → ℝ},
+  0 < μ →
+    μ ≤ 1 / 4 →
+      0 ≤ V →
+        Lumen.Second.Gaps n μ (Lumen.Second.inc f) →
+          Lumen.Second.Span n V (Lumen.Second.inc f) → ‖∑ j ∈ Finset.range n, Lumen.KL.wave (f j)‖ ≤ (V + 2) * (4 / √μ)
+'Lumen.Second.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.discrete : ∀ {n : ℕ} {μ V : ℝ} {f : ℕ → ℝ},
+  0 < μ →
+    μ ≤ 1 / 4 →
+      0 ≤ V →
+        Lumen.Second.Gaps (n - 1) μ (Lumen.Second.inc f) →
+          Lumen.Second.Span (n - 1) V (Lumen.Second.inc f) →
+            ‖∑ j ∈ Finset.range n, Lumen.KL.wave (f j)‖ ≤ 1 + (V + 2) * (4 / √μ)
+'Lumen.Second.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.diameter : ∀ {n : ℕ} {μ r : ℝ} {g h : ℝ → ℝ} {C M : ℝ},
+  0 < μ →
+    1 ≤ C →
+      ↑(n - 1) ≤ M →
+        (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt g (h t) t) →
+          (∀ t ∈ Lumen.KL.between r 1 n, |h t| ≤ C * μ) →
+            ∀ x ∈ Lumen.KL.between r 1 n, ∀ y ∈ Lumen.KL.between r 1 n, g x - g y ≤ M * (C * μ)
+'Lumen.Second.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.small_span : ∀ {n : ℕ} {μ r : ℝ} {F g h : ℝ → ℝ},
+  0 < μ →
+    μ ≤ 1 / 4 →
+      ContinuousOn F (Set.Icc r (Lumen.KL.point r 1 (n - 1))) →
+        (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt F (g t) t) →
+          (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt g (h t) t) →
+            (∀ t ∈ Lumen.KL.between r 1 n, μ ≤ |h t|) →
+              (∀ x ∈ Lumen.KL.between r 1 n, ∀ y ∈ Lumen.KL.between r 1 n, g x - g y ≤ 1) →
+                ‖∑ j ∈ Finset.range n, Lumen.KL.wave (F (Lumen.KL.point r 1 j))‖ ≤ 13 / √μ
+'Lumen.Second.small_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.second_derivative : ∀ {n : ℕ} {μ r : ℝ} {F g h : ℝ → ℝ} {C M : ℝ},
+  0 < μ →
+    1 ≤ C →
+      1 ≤ M →
+        ↑(n - 1) ≤ M →
+          ContinuousOn F (Set.Icc r (Lumen.KL.point r 1 (n - 1))) →
+            (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt F (g t) t) →
+              (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt g (h t) t) →
+                (∀ t ∈ Lumen.KL.between r 1 n, μ ≤ |h t|) →
+                  (∀ t ∈ Lumen.KL.between r 1 n, |h t| ≤ C * μ) →
+                    ‖∑ j ∈ Finset.range n, Lumen.KL.wave (F (Lumen.KL.point r 1 j))‖ ≤ 4 * C * M * √μ + 9 / √μ
+'Lumen.Second.second_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Second.speed_deriv : ∀ (R : ℝ) (u v : ℤ) (t : ℝ), HasDerivAt (Lumen.KL.speed R u v) (R * Lumen.KL.bend u v t) t
+'Lumen.Second.speed_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.grid_mem : ∀ {n : ℕ} {N ξ : ℝ} {k : ℤ},
+  0 < N → ∀ {x : ℝ}, x ∈ Lumen.KL.between (↑k) 1 n → Lumen.Second.grid ξ N x ∈ Lumen.KL.spanGrid k ξ N n
+'Lumen.Second.grid_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.speed_range : ∀ {n : ℕ} {R N ξ U w : ℝ} {u v k : ℤ},
+  0 < R →
+    0 < N →
+      ↑(n - 1) / N ≤ w →
+        R / N * w * U ≤ 1 →
+          (∀ t ∈ Lumen.KL.spanGrid k ξ N n, |Lumen.KL.bend u v t| ≤ U) →
+            ∀ {x y : ℝ},
+              x ∈ Lumen.KL.spanGrid k ξ N n →
+                y ∈ Lumen.KL.spanGrid k ξ N n → Lumen.KL.speed (R / N) u v x - Lumen.KL.speed (R / N) u v y ≤ 1
+'Lumen.Second.speed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.grid_sum : ∀ {n : ℕ} {R N ξ B U w : ℝ} {u v k : ℤ},
+  0 < R →
+    0 < N →
+      0 < B →
+        R * B / N ^ 2 ≤ 1 / 4 →
+          ↑(n - 1) / N ≤ w →
+            R / N * w * U ≤ 1 →
+              (∀ t ∈ Lumen.KL.spanGrid k ξ N n, B ≤ |Lumen.KL.bend u v t|) →
+                (∀ t ∈ Lumen.KL.spanGrid k ξ N n, |Lumen.KL.bend u v t| ≤ U) →
+                  ‖∑ j ∈ Finset.range n, Lumen.KL.wave (Lumen.KL.phase R u v ((↑k + ↑j + ξ) / N))‖ ≤ 13 * N / √(R * B)
+'Lumen.Second.grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.derivative_gaps : ∀ {n : ℕ} {μ r : ℝ} {F g h : ℝ → ℝ},
+  0 < μ →
+    ContinuousOn F (Set.Icc r (Lumen.KL.point r 1 (n - 1))) →
+      (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt F (g t) t) →
+        (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt g (h t) t) →
+          (∀ t ∈ Lumen.KL.between r 1 n, μ ≤ |h t|) →
+            Lumen.Second.Gaps (n - 1) μ (Lumen.Second.inc fun j => F (Lumen.KL.point r 1 j))
+'Lumen.Second.derivative_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.derivative_span : ∀ {n : ℕ} {V r : ℝ} {F g : ℝ → ℝ},
+  ContinuousOn F (Set.Icc r (Lumen.KL.point r 1 (n - 1))) →
+    (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt F (g t) t) →
+      (∀ x ∈ Lumen.KL.between r 1 n, ∀ y ∈ Lumen.KL.between r 1 n, g x - g y ≤ V) →
+        Lumen.Second.Span (n - 1) V (Lumen.Second.inc fun j => F (Lumen.KL.point r 1 j))
+'Lumen.Second.derivative_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.variation : ∀ {n : ℕ} {μ V r : ℝ} {F g h : ℝ → ℝ},
+  0 < μ →
+    μ ≤ 1 / 4 →
+      0 ≤ V →
+        ContinuousOn F (Set.Icc r (Lumen.KL.point r 1 (n - 1))) →
+          (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt F (g t) t) →
+            (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt g (h t) t) →
+              (∀ t ∈ Lumen.KL.between r 1 n, μ ≤ |h t|) →
+                (∀ x ∈ Lumen.KL.between r 1 n, ∀ y ∈ Lumen.KL.between r 1 n, g x - g y ≤ V) →
+                  ‖∑ j ∈ Finset.range n, Lumen.KL.wave (F (Lumen.KL.point r 1 j))‖ ≤ 1 + (V + 2) * (4 / √μ)
+'Lumen.Second.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.2 s, peak RSS 2.60 GiB (2730240 KiB), exit 0
+rc 0 end 2026-12-30T12:02:14Z

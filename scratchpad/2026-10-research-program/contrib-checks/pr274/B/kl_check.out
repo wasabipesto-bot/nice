@@ -1,0 +1,118 @@
+pi check: 3.141592653589793238462643383279502884197169399375105820974945
+q(1/6) - sqrt(3) = 4.000E-69;  q(1/4) - 1 = 2.000E-69
+equality m=1: |S| = 1.7320508075688772935274463415058723669428  q(delta/2) = 1.7320508075688772935274463415058723669428  |diff| = 2.000E-69
+equality m=2: |S| = 3.0776835371752534025702905760369098240067  q(delta/2) = 3.0776835371752534025702905760369098240067  |diff| = 5.000E-69
+equality m=3: |S| = 4.3812862675348230724046890850326954441502  q(delta/2) = 4.3812862675348230724046890850326954441502  |diff| = 8.000E-69
+equality m=10: |S| = 13.3440726395977093370512895247991755270654  q(delta/2) = 13.3440726395977093370512895247991755270654  |diff| = 2.000E-68
+equality m=50: |S| = 64.2934127792352189034961390734878727790677  q(delta/2) = 64.2934127792352189034961390734878727790677  |diff| = 0.000E-65
+equality m=1..50: max | |S| - q(delta/2) | = 1.600E-67
+failing family alternating 1/4,3/4 (one strip, not monotone), m=1: hypotheses strip(a=0)=True strip(some a)=True monotone=True; |S|^2 = 2.000000 (2m^2 = 2); exceeds q(1/8)^2 = 5.828427: False
+failing family increasing (2j+1)/4 (monotone, no common strip), m=1: hypotheses strip(a=0)=True strip(some a)=True monotone=True; |S|^2 = 2.000000 (2m^2 = 2); exceeds q(1/8)^2 = 5.828427: False
+failing family alternating 1/4,3/4 (one strip, not monotone), m=2: hypotheses strip(a=0)=True strip(some a)=True monotone=False; |S|^2 = 8.000000 (2m^2 = 8); exceeds q(1/8)^2 = 5.828427: True
+failing family increasing (2j+1)/4 (monotone, no common strip), m=2: hypotheses strip(a=0)=False strip(some a)=False monotone=True; |S|^2 = 8.000000 (2m^2 = 8); exceeds q(1/8)^2 = 5.828427: True
+failing family alternating 1/4,3/4 (one strip, not monotone), m=8: hypotheses strip(a=0)=True strip(some a)=True monotone=False; |S|^2 = 128.000000 (2m^2 = 128); exceeds q(1/8)^2 = 5.828427: True
+failing family increasing (2j+1)/4 (monotone, no common strip), m=8: hypotheses strip(a=0)=False strip(some a)=False monotone=True; |S|^2 = 128.000000 (2m^2 = 128); exceeds q(1/8)^2 = 5.828427: True
+failing family alternating 1/4,3/4 (one strip, not monotone), m=50: hypotheses strip(a=0)=True strip(some a)=True monotone=False; |S|^2 = 5000.000000 (2m^2 = 5000); exceeds q(1/8)^2 = 5.828427: True
+failing family increasing (2j+1)/4 (monotone, no common strip), m=50: hypotheses strip(a=0)=False strip(some a)=False monotone=True; |S|^2 = 5000.000000 (2m^2 = 5000); exceeds q(1/8)^2 = 5.828427: True
+failing family alternating 1/4,3/4 (one strip, not monotone), m=128: hypotheses strip(a=0)=True strip(some a)=True monotone=False; |S|^2 = 32768.000000 (2m^2 = 32768); exceeds q(1/8)^2 = 5.828427: True
+failing family increasing (2j+1)/4 (monotone, no common strip), m=128: hypotheses strip(a=0)=False strip(some a)=False monotone=True; |S|^2 = 32768.000000 (2m^2 = 32768); exceeds q(1/8)^2 = 5.828427: True
+near-extremal two-level search delta=1/2: max |S|/q(delta/2) = 1.000000000000000 at n=1 p=0
+near-extremal two-level search delta=2/5: max |S|/q(delta/2) = 0.964943673227994 at n=3 p=1
+near-extremal two-level search delta=1/3: max |S|/q(delta/2) = 1.000000000000000 at n=60 p=1
+near-extremal two-level search delta=3/10: max |S|/q(delta/2) = 0.988522972581749 at n=3 p=1
+near-extremal two-level search delta=2/7: max |S|/q(delta/2) = 0.976292777235161 at n=3 p=1
+near-extremal two-level search delta=1/4: max |S|/q(delta/2) = 0.926209682668590 at n=3 p=1
+near-extremal two-level search delta=1/5: max |S|/q(delta/2) = 1.000000000000000 at n=5 p=2
+near-extremal two-level search delta=1/6: max |S|/q(delta/2) = 0.966104552529580 at n=7 p=3
+near-extremal two-level search delta=1/7: max |S|/q(delta/2) = 1.000000000000000 at n=7 p=3
+near-extremal two-level search delta=1/8: max |S|/q(delta/2) = 0.980815654819198 at n=7 p=3
+near-extremal two-level search delta=1/10: max |S|/q(delta/2) = 0.987696136442067 at n=9 p=4
+near-extremal two-level search delta=1/50: max |S|/q(delta/2) = 0.999506560847139 at n=49 p=24
+mutant strip-in-t worst excess 6.558360 at k=5 xi=-5/7 N=100/3 R=1 u=1 v=0 n=10 (delta_t=71/350)
+mutant strip-in-t worst excess 6.558360 at k=5 xi=-5/7 N=100/3 R=1 u=-1 v=0 n=10 (delta_t=71/350)
+mutant strip-in-t worst excess 5.627900 at k=5 xi=0 N=100/3 R=1 u=1 v=0 n=10 (delta_t=4/25)
+vertex runs with one common strip: 7540; min of 2q(delta/2) - |S_J| = 1.078591E+0 at u=-7 v=-1 N=100/3 xi=0 R=1 n=5 k=-80
+vertex runs where the unsplit sum exceeds the single bound q(delta/2): 0
+discrete n=0: count=1260
+  eq_cases = 0
+  fail_1_over_pidelta = 0
+  fail_qdelta = 0
+  max_ratio = 0.000000E+75 at [delta=1/2 a=-3 start=0 n=0 const_lo up]
+  min_margin = 1.000000E+0 at [delta=1/2 a=-3 start=0 n=0 const_lo up]
+discrete n=1: count=1260
+  eq_cases = 126
+  fail_1_over_pidelta = 252
+  fail_qdelta = 504
+  max_ratio = 1.000000E+0 at [delta=1/2 a=-3 start=0 n=1 const_lo up]
+  min_margin = 2.000000E-69 at [delta=1/2 a=-3 start=0 n=1 const_lo up]
+discrete n=2: count=1260
+  eq_cases = 0
+  fail_1_over_pidelta = 380
+  fail_qdelta = 420
+  max_identity_err = 9.254188E-69 at [delta=1/101 a=-3 start=-5/7 n=2 const_hi up]
+  max_ratio = 6.005137E-1 at [delta=2/7 a=-3 start=-5/7 n=2 const_lo up]
+  max_var_over_qdelta = 0.000000E+144 at [delta=1/2 a=-3 start=0 n=2 const_lo up]
+  min_margin = 7.320508E-1 at [delta=1/3 a=-3 start=0 n=2 const_lo up]
+  min_mutant_lastterm = 5.000000E-1 at [delta=1/2 a=-3 start=0 n=2 const_lo up]
+discrete n=>=3: count=11340
+  eq_cases = 450
+  fail_1_over_pidelta = 3728
+  fail_qdelta = 4328
+  max_identity_err = 1.900000E-67 at [delta=1/101 a=-3 start=-5/7 n=200 two_level_third up]
+  max_ratio = 1.000000E+0 at [delta=1/3 a=-3 start=0 n=3 two_level_half up]
+  max_var_over_qdelta = 1.000000E+0 at [delta=1/5 a=-3 start=13/4 n=200 random_with_ends down]
+  min_margin = 2.000000E-69 at [delta=1/2 a=-3 start=0 n=3 const_lo up]
+  min_mutant_lastterm = 5.000000E-1 at [delta=1/2 a=-3 start=0 n=3 const_lo up]
+equality family: count=50
+  eq_cases = 50
+  fail_1_over_pidelta = 50
+  fail_qdelta = 50
+  max_identity_err = 1.440694E-67 at [m=44]
+  max_ratio = 1.000000E+0 at [m=15]
+  max_var_over_qdelta = 1.000000E+0 at [m=5]
+  min_margin = 0.000000E-62 at [m=15]
+  min_mutant_lastterm = 5.773503E-1 at [m=1]
+grid bend<=0: count=4668
+  eq_cases = 0
+  fail_1_over_pidelta = 243
+  fail_qdelta = 720
+  max_identity_err = 1.249415E-66 at [k=0 xi=1/3 N=100/3 R=1 u=0 v=-2 n=2]
+  max_ratio = 9.614679E-1 at [k=-40 xi=-5/7 N=100/3 R=7 u=-1 v=0 n=3]
+  max_var_over_qdelta = 9.012154E-1 at [k=5 xi=1/3 N=100/3 R=7 u=-2 v=0 n=30]
+  min_margin = 4.013883E-2 at [k=-40 xi=-5/7 N=100/3 R=7 u=-1 v=0 n=3]
+  min_mutant_lastterm = 5.000000E-1 at [k=5 xi=1/3 N=100/3 R=7 u=-1 v=-3 n=10]
+grid bend>=0: count=4668
+  eq_cases = 0
+  fail_1_over_pidelta = 243
+  fail_qdelta = 720
+  max_identity_err = 1.249415E-66 at [k=0 xi=1/3 N=100/3 R=1 u=0 v=2 n=2]
+  max_ratio = 9.614679E-1 at [k=-40 xi=-5/7 N=100/3 R=7 u=1 v=0 n=3]
+  max_var_over_qdelta = 9.012154E-1 at [k=5 xi=1/3 N=100/3 R=7 u=2 v=0 n=30]
+  min_margin = 4.013883E-2 at [k=-40 xi=-5/7 N=100/3 R=7 u=1 v=0 n=3]
+  min_mutant_lastterm = 5.000000E-1 at [k=5 xi=1/3 N=100/3 R=7 u=1 v=3 n=10]
+grid n<=1 (no hypothesis): count=17640
+  max_abs = 1.000000E+0 at [k=-40 xi=0 N=7/2 R=1 u=-3 v=-3 n=1]
+mutant strip in t-variable: count=2156
+  viol = 528
+  viol_2_over_pidelta = 484
+vertex left run: count=7540
+  eq_cases = 0
+  fail_1_over_pidelta = 1104
+  fail_qdelta = 2458
+  max_identity_err = 2.617250E-67 at [u=-2 v=-3 N=301/3 xi=-5/7 R=1 n=40 k=-42]
+  max_ratio = 9.639166E-1 at [u=-7 v=-1 N=100/3 xi=0 R=1 n=5 k=-80]
+  max_var_over_qdelta = 8.974257E-1 at [u=-8 v=-3 N=100/3 xi=1/3 R=3 n=40 k=-50]
+  min_margin = 3.728198E-2 at [u=-7 v=-1 N=100/3 xi=0 R=1 n=5 k=-80]
+  min_mutant_lastterm = 5.000006E-1 at [u=-4 v=-1 N=7/2 xi=1/3 R=1 n=5 k=-7]
+vertex right run: count=7540
+  eq_cases = 0
+  fail_1_over_pidelta = 1150
+  fail_qdelta = 2760
+  max_identity_err = 2.202272E-67 at [u=2 v=-3 N=301/3 xi=0 R=1 n=40 k=2]
+  max_ratio = 9.474882E-1 at [u=7 v=-1 N=301/3 xi=0 R=3 n=12 k=228]
+  max_var_over_qdelta = 7.875049E-1 at [u=-8 v=-3 N=100/3 xi=1/3 R=3 n=40 k=-50]
+  min_margin = 5.452300E-2 at [u=7 v=-1 N=301/3 xi=0 R=3 n=12 k=228]
+  min_mutant_lastterm = 5.000027E-1 at [u=-5 v=-3 N=301/3 xi=-5/7 R=20 n=40 k=-76]
+violations recorded: 0
+fresh e(x) evaluations: 114051; elapsed seconds: 42
+DONE

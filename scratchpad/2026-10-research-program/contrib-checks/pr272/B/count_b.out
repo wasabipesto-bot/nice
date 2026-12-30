@@ -1,0 +1,171 @@
+falling: p in 1..300, m in {p-1,p,p+5}, k <= p//2: failures 0
+zero-bin factor p=5 k=2: 25/12 (2^k=4)
+zero-bin factor p=7 k=3: 343/120 (2^k=8)
+zero-bin factor p=11 k=5: 161051/30240 (2^k=32)
+zero-bin factor p=13 k=6: 4826809/665280 (2^k=64)
+floors 8..10000 failures: []
+below 8: [(1, 0, True), (2, 0, True), (3, 0, True), (4, 0, True), (5, 0, True), (6, 0, True), (7, 1, False)]
+
+extra_G = 357098
+extra_bad_unit = 0
+extra_capkill = 1617
+extra_cases = 16
+extra_cross = 30064
+extra_exact = 16
+extra_fail_chain_retained = 0
+extra_fail_clean_ok = 0
+extra_fail_count_ok = 0
+extra_fail_image_eq_slice = 0
+extra_fail_inj = 0
+extra_fail_legal_image_eq_G_slice = 0
+extra_fail_reps_image = 0
+extra_fail_reps_words = 0
+extra_fail_w_le_4s = 0
+extra_fail_y0_real_ok = 0
+extra_lastfail = 7490
+extra_legal_images = 32471
+extra_mass58_rep0 = 15
+extra_mass58_rep1 = 15
+extra_mass58_rep7 = 15
+extra_mismatch_actual = 0
+extra_mut_den_ps_ok_fails = 6
+extra_mut_last_cube_unread_differs = 16
+extra_mut_not_coprime_differs = 0
+extra_mut_w2s_ok_fails = 0
+extra_mut_within_word_only_differs = 16
+extra_mut_zero_allowed_differs = 16
+extra_roots = 85920
+extra_swap_mismatch_cases = 16
+extra_units = 1014926
+extra_w_gt_2s = 0
+extra_zero = 10320
+grid_G = 171721
+grid_bad_unit = 0
+grid_capkill = 361
+grid_cases = 80
+grid_cross = 15102
+grid_exact = 16
+grid_fail_chain_retained = 0
+grid_fail_clean_ok = 0
+grid_fail_count_ok = 0
+grid_fail_image_eq_slice = 0
+grid_fail_inj = 0
+grid_fail_legal_image_eq_G_slice = 0
+grid_fail_reps_image = 0
+grid_fail_reps_words = 0
+grid_fail_w_le_4s = 0
+grid_fail_y0_real_ok = 0
+grid_lastfail = 3557
+grid_legal_images = 14189
+grid_mass58_rep0 = 59
+grid_mass58_rep1 = 59
+grid_mass58_rep7 = 59
+grid_mismatch_actual = 0
+grid_mut_den_ps_ok_fails = 48
+grid_mut_last_cube_unread_differs = 76
+grid_mut_not_coprime_differs = 0
+grid_mut_w2s_ok_fails = 0
+grid_mut_within_word_only_differs = 79
+grid_mut_zero_allowed_differs = 57
+grid_roots = 38480
+grid_swap_mismatch_cases = 80
+grid_units = 518976
+grid_w_gt_2s = 12
+grid_zero = 6484
+
+grid p=5 R=1 s=1 b=5 exact=False units=4 G=3 roots=1 clean=1 retained=1 nu=25/12 (2.0833) maxw/4^s=0.5208 count=True
+grid p=5 R=1 s=2 b=5 exact=False units=20 G=1 roots=5 clean=0 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=5 R=1 s=3 b=5 exact=False units=100 G=0 roots=25 clean=0 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=5 R=1 s=4 b=5 exact=False units=500 G=0 roots=125 clean=0 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=5 R=2 s=1 b=10 exact=True units=4 G=3 roots=1 clean=1 retained=1 nu=25/12 (2.0833) maxw/4^s=0.5208 count=True
+grid p=5 R=2 s=2 b=10 exact=False units=20 G=5 roots=5 clean=1 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=5 R=2 s=3 b=10 exact=False units=100 G=8 roots=25 clean=0 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=5 R=2 s=4 b=10 exact=False units=500 G=2 roots=125 clean=0 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=5 R=3 s=1 b=15 exact=True units=4 G=3 roots=1 clean=1 retained=1 nu=25/12 (2.0833) maxw/4^s=0.5208 count=True
+grid p=5 R=3 s=2 b=15 exact=False units=20 G=6 roots=5 clean=2 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=5 R=3 s=3 b=15 exact=False units=100 G=6 roots=25 clean=3 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=5 R=3 s=4 b=15 exact=False units=500 G=7 roots=125 clean=2 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=5 R=4 s=1 b=20 exact=False units=4 G=3 roots=1 clean=1 retained=1 nu=25/12 (2.0833) maxw/4^s=0.5208 count=True
+grid p=5 R=4 s=2 b=20 exact=True units=20 G=12 roots=5 clean=5 retained=5 nu=25/12 (2.0833) maxw/4^s=0.1302 count=True
+grid p=5 R=4 s=3 b=20 exact=False units=100 G=31 roots=25 clean=13 retained=8 nu=5/6 (0.8333) maxw/4^s=0.0407 count=True
+grid p=5 R=4 s=4 b=20 exact=False units=500 G=65 roots=125 clean=31 retained=9 nu=75/256 (0.2930) maxw/4^s=0.0159 count=-
+grid p=7 R=1 s=1 b=7 exact=True units=6 G=5 roots=1 clean=1 retained=1 nu=49/30 (1.6333) maxw/4^s=0.4083 count=True
+grid p=7 R=1 s=2 b=7 exact=False units=42 G=10 roots=7 clean=2 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=7 R=1 s=3 b=7 exact=False units=294 G=2 roots=49 clean=1 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=7 R=1 s=4 b=7 exact=False units=2058 G=0 roots=343 clean=0 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=7 R=2 s=1 b=14 exact=True units=6 G=5 roots=1 clean=1 retained=1 nu=49/30 (1.6333) maxw/4^s=0.4083 count=True
+grid p=7 R=2 s=2 b=14 exact=False units=42 G=21 roots=7 clean=2 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=7 R=2 s=3 b=14 exact=False units=294 G=51 roots=49 clean=4 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=7 R=2 s=4 b=14 exact=False units=2058 G=77 roots=343 clean=7 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=7 R=3 s=1 b=21 exact=False units=6 G=5 roots=1 clean=1 retained=1 nu=49/30 (1.6333) maxw/4^s=0.4083 count=True
+grid p=7 R=3 s=2 b=21 exact=True units=42 G=22 roots=7 clean=4 retained=4 nu=49/30 (1.6333) maxw/4^s=0.1786 count=True
+grid p=7 R=3 s=3 b=21 exact=False units=294 G=81 roots=49 clean=18 retained=12 nu=49/60 (0.8167) maxw/4^s=0.0521 count=True
+grid p=7 R=3 s=4 b=21 exact=False units=2058 G=237 roots=343 clean=50 retained=20 nu=343/1080 (0.3176) maxw/4^s=0.0213 count=-
+grid p=7 R=4 s=1 b=28 exact=False units=6 G=5 roots=1 clean=1 retained=1 nu=49/30 (1.6333) maxw/4^s=0.4083 count=True
+grid p=7 R=4 s=2 b=28 exact=False units=42 G=28 roots=7 clean=7 retained=7 nu=49/30 (1.6333) maxw/4^s=0.1021 count=True
+grid p=7 R=4 s=3 b=28 exact=True units=294 G=127 roots=49 clean=29 retained=29 nu=1883/1200 (1.5692) maxw/4^s=0.0521 count=True
+grid p=7 R=4 s=4 b=28 exact=False units=2058 G=482 roots=343 clean=100 retained=74 nu=5243/6480 (0.8091) maxw/4^s=0.0213 count=True
+grid p=11 R=1 s=1 b=11 exact=True units=10 G=9 roots=1 clean=1 retained=1 nu=121/90 (1.3444) maxw/4^s=0.3361 count=True
+grid p=11 R=1 s=2 b=11 exact=False units=110 G=49 roots=11 clean=6 retained=6 nu=1331/840 (1.5845) maxw/4^s=0.1816 count=True
+grid p=11 R=1 s=3 b=11 exact=False units=1210 G=133 roots=121 clean=14 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=11 R=1 s=4 b=11 exact=False units=13310 G=130 roots=1331 clean=14 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=11 R=2 s=1 b=22 exact=False units=10 G=9 roots=1 clean=1 retained=1 nu=121/90 (1.3444) maxw/4^s=0.3361 count=True
+grid p=11 R=2 s=2 b=22 exact=True units=110 G=66 roots=11 clean=6 retained=6 nu=1331/840 (1.5845) maxw/4^s=0.1816 count=True
+grid p=11 R=2 s=3 b=22 exact=False units=1210 G=394 roots=121 clean=37 retained=34 nu=1331/1008 (1.3204) maxw/4^s=0.0832 count=True
+grid p=11 R=2 s=4 b=22 exact=False units=13310 G=1880 roots=1331 clean=174 retained=74 nu=1039511/2721600 (0.3819) maxw/4^s=0.0280 count=-
+grid p=11 R=3 s=1 b=33 exact=False units=10 G=9 roots=1 clean=1 retained=1 nu=121/90 (1.3444) maxw/4^s=0.3361 count=True
+grid p=11 R=3 s=2 b=33 exact=False units=110 G=79 roots=11 clean=11 retained=11 nu=121/90 (1.3444) maxw/4^s=0.0840 count=True
+grid p=11 R=3 s=3 b=33 exact=True units=1210 G=603 roots=121 clean=81 retained=81 nu=2960749/2268000 (1.3054) maxw/4^s=0.0454 count=True
+grid p=11 R=3 s=4 b=33 exact=False units=13310 G=3960 roots=1331 clean=516 retained=513 nu=41496587/32659200 (1.2706) maxw/4^s=0.0229 count=True
+grid p=11 R=4 s=1 b=44 exact=False units=10 G=9 roots=1 clean=1 retained=1 nu=121/90 (1.3444) maxw/4^s=0.3361 count=True
+grid p=11 R=4 s=2 b=44 exact=False units=110 G=85 roots=11 clean=11 retained=11 nu=121/90 (1.3444) maxw/4^s=0.0840 count=True
+grid p=11 R=4 s=3 b=44 exact=False units=1210 G=699 roots=121 clean=92 retained=92 nu=3015991/2268000 (1.3298) maxw/4^s=0.0454 count=True
+grid p=11 R=4 s=4 b=44 exact=True units=13310 G=5287 roots=1331 clean=703 retained=703 nu=1071653803/816480000 (1.3125) maxw/4^s=0.0229 count=True
+grid p=13 R=1 s=1 b=13 exact=True units=12 G=11 roots=1 clean=1 retained=1 nu=169/132 (1.2803) maxw/4^s=0.3201 count=True
+grid p=13 R=1 s=2 b=13 exact=False units=156 G=80 roots=13 clean=8 retained=8 nu=2197/1485 (1.4795) maxw/4^s=0.1503 count=True
+grid p=13 R=1 s=3 b=13 exact=False units=2028 G=333 roots=169 clean=33 retained=33 nu=28561/20160 (1.4167) maxw/4^s=0.1134 count=True
+grid p=13 R=1 s=4 b=13 exact=False units=26364 G=772 roots=2197 clean=75 retained=0 nu=0 (0.0000) maxw/4^s=0.0000 count=-
+grid p=13 R=2 s=1 b=26 exact=False units=12 G=11 roots=1 clean=1 retained=1 nu=169/132 (1.2803) maxw/4^s=0.3201 count=True
+grid p=13 R=2 s=2 b=26 exact=True units=156 G=106 roots=13 clean=8 retained=8 nu=2197/1485 (1.4795) maxw/4^s=0.1503 count=True
+grid p=13 R=2 s=3 b=26 exact=False units=2028 G=862 roots=169 clean=68 retained=68 nu=81289/55440 (1.4663) maxw/4^s=0.1134 count=True
+grid p=13 R=2 s=4 b=26 exact=False units=26364 G=5653 roots=2197 clean=457 retained=418 nu=507728897/439084800 (1.1563) maxw/4^s=0.0307 count=True
+grid p=13 R=3 s=1 b=39 exact=False units=12 G=11 roots=1 clean=1 retained=1 nu=169/132 (1.2803) maxw/4^s=0.3201 count=True
+grid p=13 R=3 s=2 b=39 exact=False units=156 G=111 roots=13 clean=12 retained=12 nu=169/132 (1.2803) maxw/4^s=0.0867 count=True
+grid p=13 R=3 s=3 b=39 exact=False units=2028 G=1067 roots=169 clean=116 retained=116 nu=1000987/784080 (1.2766) maxw/4^s=0.0407 count=True
+grid p=13 R=3 s=4 b=39 exact=True units=26364 G=9130 roots=2197 clean=1001 retained=1001 nu=9262070857/7244899200 (1.2784) maxw/4^s=0.0307 count=True
+grid p=13 R=4 s=1 b=52 exact=False units=12 G=11 roots=1 clean=1 retained=1 nu=169/132 (1.2803) maxw/4^s=0.3201 count=True
+grid p=13 R=4 s=2 b=52 exact=False units=156 G=130 roots=13 clean=13 retained=13 nu=169/132 (1.2803) maxw/4^s=0.0800 count=True
+grid p=13 R=4 s=3 b=52 exact=False units=2028 G=1342 roots=169 clean=138 retained=138 nu=149929/116160 (1.2907) maxw/4^s=0.0376 count=True
+grid p=13 R=4 s=4 b=52 exact=False units=26364 G=12792 roots=2197 clean=1322 retained=1322 nu=673328279/517492800 (1.3011) maxw/4^s=0.0165 count=True
+grid p=17 R=1 s=1 b=17 exact=False units=16 G=15 roots=1 clean=1 retained=1 nu=289/240 (1.2042) maxw/4^s=0.3010 count=True
+grid p=17 R=1 s=2 b=17 exact=True units=272 G=168 roots=17 clean=12 retained=12 nu=4913/3640 (1.3497) maxw/4^s=0.1195 count=True
+grid p=17 R=1 s=3 b=17 exact=False units=4624 G=1335 roots=289 clean=91 retained=91 nu=83521/63360 (1.3182) maxw/4^s=0.0654 count=True
+grid p=17 R=1 s=4 b=17 exact=False units=78608 G=7055 roots=4913 clean=482 retained=482 nu=342185537/259459200 (1.3188) maxw/4^s=0.0525 count=True
+grid p=17 R=2 s=1 b=34 exact=False units=16 G=15 roots=1 clean=1 retained=1 nu=289/240 (1.2042) maxw/4^s=0.3010 count=True
+grid p=17 R=2 s=2 b=34 exact=False units=272 G=206 roots=17 clean=12 retained=12 nu=4913/3640 (1.3497) maxw/4^s=0.1195 count=True
+grid p=17 R=2 s=3 b=34 exact=True units=4624 G=2468 roots=289 clean=147 retained=147 nu=24565/18304 (1.3421) maxw/4^s=0.0654 count=True
+grid p=17 R=2 s=4 b=34 exact=False units=78608 G=25568 roots=4913 clean=1520 retained=1520 nu=5541367787/4151347200 (1.3348) maxw/4^s=0.0525 count=True
+grid p=17 R=3 s=1 b=51 exact=False units=16 G=15 roots=1 clean=1 retained=1 nu=289/240 (1.2042) maxw/4^s=0.3010 count=True
+grid p=17 R=3 s=2 b=51 exact=False units=272 G=228 roots=17 clean=17 retained=17 nu=289/240 (1.2042) maxw/4^s=0.0753 count=True
+grid p=17 R=3 s=3 b=51 exact=False units=4624 G=3078 roots=289 clean=234 retained=234 nu=102500497/83865600 (1.2222) maxw/4^s=0.0299 count=True
+grid p=17 R=3 s=4 b=51 exact=False units=78608 G=38106 roots=4913 clean=2882 retained=2882 nu=15719698669/12915302400 (1.2171) maxw/4^s=0.0164 count=True
+grid p=17 R=4 s=1 b=68 exact=False units=16 G=15 roots=1 clean=1 retained=1 nu=289/240 (1.2042) maxw/4^s=0.3010 count=True
+grid p=17 R=4 s=2 b=68 exact=False units=272 G=222 roots=17 clean=17 retained=17 nu=289/240 (1.2042) maxw/4^s=0.0753 count=True
+grid p=17 R=4 s=3 b=68 exact=False units=4624 G=3184 roots=289 clean=245 retained=245 nu=25411753/20966400 (1.2120) maxw/4^s=0.0299 count=True
+grid p=17 R=4 s=4 b=68 exact=False units=78608 G=42907 roots=4913 clean=3313 retained=3313 nu=628701126247/516612096000 (1.2170) maxw/4^s=0.0164 count=True
+extra p=5 R=6 s=3 b=30 exact=True units=100 G=49 roots=25 clean=16 retained=12 nu=235/192 (1.2240) maxw/4^s=0.0509 count=True
+extra p=5 R=7 s=3 b=35 exact=True units=100 G=54 roots=25 clean=17 retained=13 nu=5/4 (1.2500) maxw/4^s=0.0407 count=True
+extra p=5 R=8 s=4 b=40 exact=True units=500 G=194 roots=125 clean=71 retained=53 nu=7/6 (1.1667) maxw/4^s=0.0127 count=True
+extra p=5 R=9 s=4 b=45 exact=True units=500 G=200 roots=125 clean=63 retained=44 nu=203/192 (1.0573) maxw/4^s=0.0127 count=True
+extra p=5 R=11 s=5 b=55 exact=True units=2500 G=828 roots=625 clean=305 retained=226 nu=2233/1920 (1.1630) maxw/4^s=0.0040 count=True
+extra p=5 R=12 s=6 b=60 exact=True units=12500 G=2909 roots=3125 clean=918 retained=440 nu=13077/25600 (0.5108) maxw/4^s=0.0016 count=-
+extra p=7 R=5 s=3 b=35 exact=True units=294 G=141 roots=49 clean=18 retained=12 nu=49/60 (0.8167) maxw/4^s=0.0521 count=True
+extra p=7 R=6 s=4 b=42 exact=True units=2058 G=691 roots=343 clean=109 retained=85 nu=5257/5400 (0.9735) maxw/4^s=0.0213 count=True
+extra p=7 R=8 s=5 b=56 exact=True units=14406 G=4965 roots=2401 clean=928 retained=830 nu=1822613/1512000 (1.2054) maxw/4^s=0.0074 count=True
+extra p=7 R=9 s=6 b=63 exact=True units=100842 G=25711 roots=16807 clean=4935 retained=4107 nu=70118851/68040000 (1.0306) maxw/4^s=0.0022 count=True
+extra p=11 R=5 s=5 b=55 exact=True units=146410 G=47087 roots=14641 clean=5854 retained=5811 nu=5186498141/4082400000 (1.2705) maxw/4^s=0.0096 count=True
+extra p=13 R=4 s=5 b=52 exact=True units=342732 G=111106 roots=28561 clean=11472 retained=11456 nu=12428962871/9659865600 (1.2867) maxw/4^s=0.0091 count=True
+extra p=19 R=1 s=2 b=19 exact=True units=342 G=214 roots=19 clean=14 retained=14 nu=48013/36720 (1.3075) maxw/4^s=0.1109 count=True
+extra p=19 R=2 s=4 b=38 exact=True units=123462 G=45132 roots=6859 clean=2485 retained=2485 nu=96205177657/71984360448 (1.3365) maxw/4^s=0.0376 count=True
+extra p=23 R=1 s=2 b=23 exact=True units=506 G=351 roots=23 clean=18 retained=18 nu=36501/29260 (1.2475) maxw/4^s=0.0996 count=True
+extra p=23 R=2 s=4 b=46 exact=True units=267674 G=117466 roots=12167 clean=5248 retained=5248 nu=1238979516881/992770732800 (1.2480) maxw/4^s=0.0237 count=True

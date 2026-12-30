@@ -1,0 +1,219 @@
+start 2026-12-30T12:02:02Z module Check270 (warningAsError)
+free: total 15 avail 14
+84345ec5dc34d0c0e0c4c7600ea814e944eab694c82a1df3db5b830f59fc8a15  mine/Check270.lean
+def Lumen.Start.forbidden : {p R : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → Finset (Lumen.Law.Letter p R) :=
+fun {p R} [NeZero p] [NeZero R] x n => insert 0 (Finset.image x (Finset.range n))
+def Lumen.Start.atDepth : (p R : ℕ) → [NeZero p] → [NeZero R] → (ℕ → ℕ) → ℕ → ℕ → ℕ → Lumen.Law.Letter p R :=
+fun p R [NeZero p] [NeZero R] v i y => Lumen.Adjacent.rootPath p R i 0 (v i) y
+def Lumen.Start.child : (p R : ℕ) → [NeZero p] → [NeZero R] → (ℕ → ℕ) → ℕ → ℕ → Fin p → ℕ → Lumen.Law.Letter p R :=
+fun p R [NeZero p] [NeZero R] v l y t => Lumen.Start.atDepth p R v (l + 1) (Lumen.Start.liftRoot p l y ↑t)
+def Lumen.Start.lowPart : ℕ → ℕ → (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ :=
+fun p R v l e y => Lumen.Energy.rep p R l (v l) e y % (p * R) ^ l
+def Lumen.Start.inverse : (p : ℕ) → ℕ → ℕ → [NeZero p] → ℕ :=
+fun p R i [NeZero p] => (↑(R ^ i))⁻¹.val
+def Lumen.Start.bad : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → ℝ :=
+fun {p R} [NeZero p] [NeZero R] x i => if ¬Lumen.Law.legal x (2 * i) then 1 else 0
+def Lumen.Start.failure : (p R : ℕ) → [NeZero p] → [NeZero R] → (ℕ → ℕ) → ℕ → ℝ :=
+fun p R [NeZero p] [NeZero R] v i =>
+  Finset.univ.expect fun a => Lumen.Start.bad (Lumen.Start.atDepth p R v i (2 + p * ↑a)) i
+def Lumen.Start.loss : ℕ → ℕ → ℝ :=
+fun p i => (↑i - 1) * (2 * ↑i + 3) / ↑p
+def Lumen.Start.liftRoot : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun p l y t => y + p ^ l * t
+@Lumen.Start.compatible : ∀ {p R : ℕ} [inst : NeZero p],
+  p.Coprime R → ∀ (i : ℕ), R ^ i * Lumen.Start.inverse p R i ≡ 1 [MOD p ^ i]
+'Lumen.Start.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.exp_upper : ∀ {x : ℝ}, 0 ≤ x → x ≤ 1 → Real.exp x ≤ 1 + Real.exp 1 * x
+'Lumen.Start.exp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.first_estimate : ∀ {p R i : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+          160 ≤ Real.log ↑p →
+            1 ≤ i →
+              i ≤ Lumen.Initial.firstDepth p →
+                1 - 3 * ↑i ^ 2 / ↑p ≤ Lumen.Tail.total p R v 2 i ∧
+                  Lumen.Tail.total p R v 2 i ≤ 1 + Real.exp 1 * (8 * ↑i ^ 2 / ↑p)
+'Lumen.Start.first_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.outside : ∀ {p R m : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {x z : Lumen.Law.Path p R}
+  {b : Lumen.Law.Letter p R}, Lumen.Adjacent.agree z x m → b ∉ Lumen.Start.forbidden x m → Lumen.Law.fresh z m b
+'Lumen.Start.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.extend : ∀ {p R m : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {x z : Lumen.Law.Path p R},
+  Lumen.Adjacent.agree z x m →
+    Lumen.Law.legal x m →
+      z m ∉ Lumen.Start.forbidden x m →
+        z (m + 1) ∉ Lumen.Start.forbidden x m → z m ≠ z (m + 1) → Lumen.Law.legal z (m + 2)
+'Lumen.Start.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.old_hit : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (x : Lumen.Law.Path p R) (m : ℕ)
+  {f : Fin p → Lumen.Law.Letter p R}, Function.Injective f → {a | f a ∈ Lumen.Start.forbidden x m}.card ≤ m + 1
+'Lumen.Start.old_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.rejected : ∀ {p R l y : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+          1 ≤ l →
+            y ≡ 2 [MOD p] →
+              Lumen.Law.legal (Lumen.Start.atDepth p R v l y) (2 * l) →
+                {t | ¬Lumen.Law.legal (Lumen.Start.child p R v l y t) (2 * (l + 1))}.card ≤ 4 * l + 3
+'Lumen.Start.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.uncapped : ∀ {p R j d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (x : Lumen.Law.Path p R),
+  4 * d ≤ p → j < 2 * d → Lumen.Law.fresh x j (x j) → 1 ≤ Lumen.Law.odds x j (x j)
+'Lumen.Start.uncapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.unit_weight : ∀ {p R j d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (x : Lumen.Law.Path p R),
+  4 * d ≤ p → j ≤ 2 * d → Lumen.Law.legal x j → 1 ≤ Lumen.Law.mass x j
+'Lumen.Start.unit_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.early : ∀ {p R i : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+          1 ≤ i →
+            4 * i ≤ p →
+              1 - Lumen.Start.loss p i ≤ Lumen.Tail.total p R v 2 i ∧
+                Lumen.Tail.total p R v 2 i ≤ Real.exp (8 * ↑i ^ 2 / ↑p)
+'Lumen.Start.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.conditional : ∀ {p R l y : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+          1 ≤ l →
+            y ≡ 2 [MOD p] →
+              (Finset.univ.expect fun t => Lumen.Start.bad (Lumen.Start.child p R v l y t) (l + 1)) ≤
+                Lumen.Start.bad (Lumen.Start.atDepth p R v l y) l + (4 * ↑l + 3) / ↑p
+'Lumen.Start.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.split_root : ∀ {l : ℕ} (p : ℕ) [NeZero p],
+  1 ≤ l →
+    ∀ (F : ℕ → ℝ),
+      (Finset.univ.expect fun a => F (2 + p * ↑a)) =
+        Finset.univ.expect fun a => Finset.univ.expect fun t => F (Lumen.Start.liftRoot p l (2 + p * ↑a) ↑t)
+'Lumen.Start.split_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.increment : ∀ {p R l : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+          1 ≤ l → Lumen.Start.failure p R v (l + 1) ≤ Lumen.Start.failure p R v l + (4 * ↑l + 3) / ↑p
+'Lumen.Start.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.failures : ∀ {p R i : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) → 1 ≤ i → Lumen.Start.failure p R v i ≤ Lumen.Start.loss p i
+'Lumen.Start.failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Start.reduces : ∀ (p l y t : ℕ), Lumen.Start.liftRoot p l y t ≡ y [MOD p ^ l]
+'Lumen.Start.reduces' depends on axioms: [propext]
+@Lumen.Start.residue : ∀ {p l y : ℕ}, 1 ≤ l → y ≡ 2 [MOD p] → ∀ (t : ℕ), Lumen.Start.liftRoot p l y t ≡ 2 [MOD p]
+'Lumen.Start.residue' depends on axioms: [propext, Quot.sound]
+@Lumen.Start.slopes : ∀ {p : ℕ}, Nat.Prime p → 3 < p → p.Coprime 2 ∧ p.Coprime 4 ∧ p.Coprime 12 ∧ p.Coprime 8
+'Lumen.Start.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.square : ∀ {p l y : ℕ},
+  1 ≤ l → y ≡ 2 [MOD p] → ∀ (t : ℕ), Lumen.Start.liftRoot p l y t ^ 2 ≡ y ^ 2 + p ^ l * (4 * t) [MOD p ^ (l + 1)]
+'Lumen.Start.square' depends on axioms: [propext, Quot.sound]
+@Lumen.Start.cube : ∀ {p l y : ℕ},
+  1 ≤ l → y ≡ 2 [MOD p] → ∀ (t : ℕ), Lumen.Start.liftRoot p l y t ^ 3 ≡ y ^ 3 + p ^ l * (12 * t) [MOD p ^ (l + 1)]
+'Lumen.Start.cube' depends on axioms: [propext, Quot.sound]
+@Lumen.Start.cancel : ∀ {p l m c : ℕ},
+  Nat.Prime p → p.Coprime c → ∀ {t u : Fin p}, m + p ^ l * (c * ↑t) ≡ m + p ^ l * (c * ↑u) [MOD p ^ (l + 1)] → t = u
+'Lumen.Start.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.cross : ∀ {p l y : ℕ},
+  Nat.Prime p →
+    3 < p →
+      1 ≤ l →
+        y ≡ 2 [MOD p] →
+          ∀ {t u : Fin p},
+            Lumen.Start.liftRoot p l y ↑t ^ 2 + Lumen.Start.liftRoot p l y ↑u ^ 3 ≡
+                Lumen.Start.liftRoot p l y ↑u ^ 2 + Lumen.Start.liftRoot p l y ↑t ^ 3 [MOD p ^ (l + 1)] →
+              t = u
+'Lumen.Start.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.low_lift : ∀ {p R : ℕ} {v : ℕ → ℕ},
+  p.Coprime R →
+    (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+      ∀ (l e y t : ℕ),
+        Lumen.Energy.rep p R (l + 1) (v (l + 1)) e (Lumen.Start.liftRoot p l y t) % (p * R) ^ l =
+          Lumen.Start.lowPart p R v l e y
+'Lumen.Start.low_lift' depends on axioms: [propext, Quot.sound]
+@Lumen.Start.prefix_lift : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  p.Coprime R →
+    (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+      ∀ (l y : ℕ) (t : Fin p),
+        Lumen.Adjacent.agree (Lumen.Start.child p R v l y t) (Lumen.Start.atDepth p R v l y) (2 * l)
+'Lumen.Start.prefix_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.new_digit : ∀ {p R j : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  p.Coprime R →
+    (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+      ∀ (l y : ℕ) (t : Fin p),
+        j < 2 →
+          Lumen.Start.liftRoot p l y ↑t ^ (2 + j) ≡
+            Lumen.Start.lowPart p R v l (2 + j) y + (p * R) ^ l * ↑(Lumen.Start.child p R v l y t (2 * l + j)) [MOD
+            p ^ (l + 1)]
+'Lumen.Start.new_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.first_pair : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  Nat.Prime p →
+    3 < p → p.Coprime R → (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) → Lumen.Law.legal (Lumen.Start.atDepth p R v 1 2) 2
+'Lumen.Start.first_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.injective_digit : ∀ {p R j l y : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+          1 ≤ l → y ≡ 2 [MOD p] → j < 2 → Function.Injective fun t => Lumen.Start.child p R v l y t (2 * l + j)
+'Lumen.Start.injective_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.diagonal : ∀ {p R l y : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+          1 ≤ l →
+            y ≡ 2 [MOD p] →
+              {t | Lumen.Start.child p R v l y t (2 * l) = Lumen.Start.child p R v l y t (2 * l + 1)}.card ≤ 1
+'Lumen.Start.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.threshold : ∀ {p n : ℕ}, 1 ≤ n → Lumen.Taylor.coeff n 4 ≤ Real.log ↑p / 100 → 160 ≤ Real.log ↑p
+'Lumen.Start.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.room : ∀ {p i d : ℕ} [NeZero p], i ≤ d → Lumen.Start.loss p i + 1 / (4 * ↑p) ≤ 3 * ↑d ^ 2 / ↑p
+'Lumen.Start.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.uniform : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ} {s : ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+          160 ≤ Real.log ↑p →
+            1 ≤ s →
+              (Lumen.Initial.firstDepth p ≤ s →
+                  Lumen.Tail.total p R v 2 (Lumen.Initial.firstDepth p) - 1 / (4 * ↑p) ≤ Lumen.Tail.total p R v 2 s) →
+                1 - 3 * ↑(Lumen.Initial.firstDepth p) ^ 2 / ↑p ≤ Lumen.Tail.total p R v 2 s
+'Lumen.Start.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.bounds : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ} {s : ℕ},
+  160 ≤ Real.log ↑p →
+    1 - 3 * ↑(Lumen.Initial.firstDepth p) ^ 2 / ↑p ≤ Lumen.Tail.total p R v 2 s →
+      5 / 8 ≤ Lumen.Tail.total p R v 2 s ∧ 1 - 12 * Real.exp (-(Real.log ↑p / 5)) ≤ Lumen.Tail.total p R v 2 s
+'Lumen.Start.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.fixed : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ} {s : ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+          R ^ 2 ≤ p ^ 15 →
+            Lumen.Taylor.coeff 800 4 ≤ Real.log ↑p / 100 →
+              1 ≤ s →
+                8 * s ≤ p * R →
+                  5 / 8 ≤ Lumen.Tail.total p R v 2 s ∧
+                    1 - 12 * Real.exp (-(Real.log ↑p / 5)) ≤ Lumen.Tail.total p R v 2 s
+'Lumen.Start.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Start.growing : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {v : ℕ → ℕ} {s a : ℕ},
+  Nat.Prime p →
+    3 < p →
+      p.Coprime R →
+        (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+          R ≤ p ^ a →
+            Lumen.Taylor.coeff (Lumen.Family.block a) 4 ≤ Real.log ↑p / 100 →
+              1 ≤ s →
+                8 * s ≤ p * R →
+                  5 / 8 ≤ Lumen.Tail.total p R v 2 s ∧
+                    1 - 12 * Real.exp (-(Real.log ↑p / 5)) ≤ Lumen.Tail.total p R v 2 s
+'Lumen.Start.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.39 GiB (2501800 KiB), exit 0
+rc 0 end 2026-12-30T12:02:04Z

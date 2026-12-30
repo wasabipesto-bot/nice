@@ -1,0 +1,189 @@
+start 2026-12-30T12:02:08Z module Check274 (warningAsError)
+free: total 15 avail 14
+74258abd9298e5cc7755444dc904af8d00235085f9a68b5bbd99e89d93fb2cee  mine/Check274.lean
+def Lumen.KL.phase : ℝ → ℤ → ℤ → ℝ → ℝ :=
+fun R u v t => R * (↑u * t ^ 2 + ↑v * t ^ 3)
+def Lumen.KL.speed : ℝ → ℤ → ℤ → ℝ → ℝ :=
+fun R u v t => R * (2 * ↑u * t + 3 * ↑v * t ^ 2)
+def Lumen.KL.bend : ℤ → ℤ → ℝ → ℝ :=
+fun u v t => 2 * ↑u + 6 * ↑v * t
+def Lumen.KL.spanGrid : ℤ → ℝ → ℝ → ℕ → Set ℝ :=
+fun k ξ N n => Set.Ioo ((↑k + ξ) / N) ((↑k + ↑(n - 1) + ξ) / N)
+def Lumen.KL.wave : ℝ → ℂ :=
+fun x => Complex.exp (↑(2 * Real.pi * x) * Complex.I)
+def Lumen.KL.coeff : ℝ → ℂ :=
+fun x => (1 + ↑(Lumen.KL.q x) * Complex.I) / 2
+def Lumen.KL.turn : ℕ → ℝ → ℕ → ℝ :=
+fun m δ j => if j ≤ m then ↑j * δ else ↑m * δ + (↑j - ↑m) * (1 - δ)
+def Lumen.KL.step : (ℕ → ℝ) → ℤ → ℕ → ℝ :=
+fun f a j => f (j + 1) - f j - ↑a
+def Lumen.KL.Inside : ℝ → ℝ → Prop :=
+fun δ x => δ ≤ x ∧ x ≤ 1 - δ
+def Lumen.KL.q : ℝ → ℝ :=
+fun x => Real.cos (Real.pi * x) / Real.sin (Real.pi * x)
+def Lumen.KL.edge : ℝ → ℝ :=
+fun δ => 1 / (2 * Real.sin (Real.pi * δ))
+def Lumen.KL.bound : ℝ → ℝ :=
+fun δ => 2 * Lumen.KL.edge δ + Lumen.KL.q δ
+def Lumen.KL.point : ℝ → ℝ → ℕ → ℝ :=
+fun r h j => r + ↑j * h
+def Lumen.KL.between : ℝ → ℝ → ℕ → Set ℝ :=
+fun r h n => Set.Ioo r (Lumen.KL.point r h (n - 1))
+Lumen.KL.unit_wave : ∀ (x : ℝ), ‖Lumen.KL.wave x‖ = 1
+'Lumen.KL.unit_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.KL.wave_add : ∀ (x y : ℝ), Lumen.KL.wave (x + y) = Lumen.KL.wave x * Lumen.KL.wave y
+'Lumen.KL.wave_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.KL.wave_int : ∀ (a : ℤ), Lumen.KL.wave ↑a = 1
+'Lumen.KL.wave_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.half_turn : ∀ {x δ : ℝ},
+  0 < δ →
+    Lumen.KL.Inside δ x →
+      Lumen.KL.coeff x = Complex.I * Complex.exp (↑(-(Real.pi * x)) * Complex.I) / ↑(2 * Real.sin (Real.pi * x)) ∧
+        Lumen.KL.coeff x - 1 = Complex.I * Complex.exp (↑(Real.pi * x) * Complex.I) / ↑(2 * Real.sin (Real.pi * x))
+'Lumen.KL.half_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.lengths : ∀ {x δ : ℝ},
+  0 < δ → Lumen.KL.Inside δ x → ‖Lumen.KL.coeff x‖ = Lumen.KL.edge x ∧ ‖Lumen.KL.coeff x - 1‖ = Lumen.KL.edge x
+'Lumen.KL.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.chord : ∀ {x δ : ℝ}, 0 < δ → Lumen.KL.Inside δ x → Lumen.KL.coeff x * Lumen.KL.wave x = Lumen.KL.coeff x - 1
+'Lumen.KL.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.KL.distance : ∀ (x y : ℝ), ‖Lumen.KL.coeff y - Lumen.KL.coeff x‖ = |Lumen.KL.q y - Lumen.KL.q x| / 2
+'Lumen.KL.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.KL.gap : ∀ (r h : ℝ) (j : ℕ), Lumen.KL.point r h (j + 1) - Lumen.KL.point r h j = h
+'Lumen.KL.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.sample_slope : ∀ {n : ℕ} {r h : ℝ} {F g : ℝ → ℝ},
+  0 < h →
+    ContinuousOn F (Set.Icc r (Lumen.KL.point r h (n - 1))) →
+      (∀ t ∈ Lumen.KL.between r h n, HasDerivAt F (g t) t) →
+        ∀ (j : ℕ),
+          j + 1 < n →
+            ∃ t ∈ Set.Ioo (Lumen.KL.point r h j) (Lumen.KL.point r h (j + 1)),
+              t ∈ Lumen.KL.between r h n ∧ F (Lumen.KL.point r h (j + 1)) - F (Lumen.KL.point r h j) = h * g t
+'Lumen.KL.sample_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.first_derivative : ∀ {δ : ℝ} {n : ℕ} {r h : ℝ} {F g : ℝ → ℝ} {a : ℤ},
+  0 < δ →
+    δ ≤ 1 / 2 →
+      0 < h →
+        ContinuousOn F (Set.Icc r (Lumen.KL.point r h (n - 1))) →
+          (∀ t ∈ Lumen.KL.between r h n, HasDerivAt F (g t) t) →
+            (∀ t ∈ Lumen.KL.between r h n, ↑a + δ ≤ h * g t ∧ h * g t ≤ ↑a + 1 - δ) →
+              MonotoneOn g (Lumen.KL.between r h n) ∨ AntitoneOn g (Lumen.KL.between r h n) →
+                ‖∑ j ∈ Finset.range n, Lumen.KL.wave (F (Lumen.KL.point r h j))‖ ≤ Lumen.KL.q (δ / 2) ∧
+                  Lumen.KL.q (δ / 2) ≤ 2 / (Real.pi * δ)
+'Lumen.KL.first_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.pair : ∀ {δ : ℝ} {f : ℕ → ℝ} {a : ℤ},
+  0 < δ →
+    ∀ (j : ℕ),
+      Lumen.KL.Inside δ (Lumen.KL.step f a j) →
+        Lumen.KL.coeff (Lumen.KL.step f a j) * Lumen.KL.wave (f (j + 1)) =
+          (Lumen.KL.coeff (Lumen.KL.step f a j) - 1) * Lumen.KL.wave (f j)
+'Lumen.KL.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.discrete : ∀ {δ : ℝ} {n : ℕ} {f : ℕ → ℝ} {a : ℤ},
+  0 < δ →
+    δ ≤ 1 / 2 →
+      (∀ (j : ℕ), j + 1 < n → Lumen.KL.Inside δ (Lumen.KL.step f a j)) →
+        ((∀ (j : ℕ), j + 2 < n → Lumen.KL.step f a j ≤ Lumen.KL.step f a (j + 1)) ∨
+            ∀ (j : ℕ), j + 2 < n → Lumen.KL.step f a (j + 1) ≤ Lumen.KL.step f a j) →
+          ‖∑ j ∈ Finset.range n, Lumen.KL.wave (f j)‖ ≤ Lumen.KL.bound δ
+'Lumen.KL.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.first_difference : ∀ {δ : ℝ} {n : ℕ} {f : ℕ → ℝ} {a : ℤ},
+  0 < δ →
+    δ ≤ 1 / 2 →
+      (∀ (j : ℕ), j + 1 < n → ↑a + δ ≤ f (j + 1) - f j ∧ f (j + 1) - f j ≤ ↑a + 1 - δ) →
+        ((∀ (j : ℕ), j + 2 < n → f (j + 1) - f j ≤ f (j + 2) - f (j + 1)) ∨
+            ∀ (j : ℕ), j + 2 < n → f (j + 2) - f (j + 1) ≤ f (j + 1) - f j) →
+          ‖∑ j ∈ Finset.range n, Lumen.KL.wave (f j)‖ ≤ Lumen.KL.q (δ / 2) ∧ Lumen.KL.q (δ / 2) ≤ 2 / (Real.pi * δ)
+'Lumen.KL.first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.KL.increments : ∀ (m : ℕ) (δ : ℝ) (j : ℕ), Lumen.KL.step (Lumen.KL.turn m δ) 0 j = if j < m then δ else 1 - δ
+'Lumen.KL.increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.admissible : ∀ {δ : ℝ} (m : ℕ),
+  δ ≤ 1 / 2 →
+    (∀ (j : ℕ), Lumen.KL.Inside δ (Lumen.KL.step (Lumen.KL.turn m δ) 0 j)) ∧
+      Monotone (Lumen.KL.step (Lumen.KL.turn m δ) 0)
+'Lumen.KL.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.wave_at_turn : ∀ {δ : ℝ} {m : ℕ},
+  (2 * ↑m + 1) * δ = 1 → Lumen.KL.wave (Lumen.KL.turn m δ m) = -Complex.exp (↑(-(Real.pi * δ)) * Complex.I)
+'Lumen.KL.wave_at_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.combine : ∀ {δ : ℝ},
+  0 < δ →
+    δ ≤ 1 / 2 →
+      ‖Lumen.KL.coeff δ + (Lumen.KL.coeff (1 - δ) - Lumen.KL.coeff δ) * -Complex.exp (↑(-(Real.pi * δ)) * Complex.I) -
+            (Lumen.KL.coeff (1 - δ) - 1)‖ =
+        Lumen.KL.bound δ
+'Lumen.KL.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.sharp : ∀ {δ : ℝ} {m : ℕ},
+  1 ≤ m →
+    0 < δ →
+      δ ≤ 1 / 2 →
+        (2 * ↑m + 1) * δ = 1 →
+          ‖∑ j ∈ Finset.range (2 * m + 1), Lumen.KL.wave (Lumen.KL.turn m δ j)‖ = Lumen.KL.q (δ / 2)
+'Lumen.KL.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.KL.phase_deriv : ∀ (R : ℝ) (u v : ℤ) (t : ℝ), HasDerivAt (Lumen.KL.phase R u v) (Lumen.KL.speed R u v t) t
+'Lumen.KL.phase_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.KL.speed_diff : ∀ (R : ℝ) (u v : ℤ) (x y : ℝ),
+  Lumen.KL.speed R u v y - Lumen.KL.speed R u v x = R * (y - x) * Lumen.KL.bend u v ((x + y) / 2)
+'Lumen.KL.speed_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.speed_order : ∀ {n : ℕ} {R : ℝ} {u v : ℤ} {r h : ℝ},
+  0 ≤ R →
+    ((∀ t ∈ Lumen.KL.between r h n, 0 ≤ Lumen.KL.bend u v t) ∨ ∀ t ∈ Lumen.KL.between r h n, Lumen.KL.bend u v t ≤ 0) →
+      MonotoneOn (Lumen.KL.speed R u v) (Lumen.KL.between r h n) ∨
+        AntitoneOn (Lumen.KL.speed R u v) (Lumen.KL.between r h n)
+'Lumen.KL.speed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.KL.on_grid : ∀ (k : ℤ) (ξ N : ℝ) (j : ℕ), Lumen.KL.point ((↑k + ξ) / N) (1 / N) j = (↑k + ↑j + ξ) / N
+'Lumen.KL.on_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.shifted_grid : ∀ {δ : ℝ} {n : ℕ} {R N ξ : ℝ} {u v a k : ℤ},
+  0 < δ →
+    δ ≤ 1 / 2 →
+      0 ≤ R →
+        0 < N →
+          (∀ t ∈ Lumen.KL.spanGrid k ξ N n,
+              ↑a + δ ≤ R / N * (2 * ↑u * t + 3 * ↑v * t ^ 2) ∧ R / N * (2 * ↑u * t + 3 * ↑v * t ^ 2) ≤ ↑a + 1 - δ) →
+            ((∀ t ∈ Lumen.KL.spanGrid k ξ N n, 0 ≤ Lumen.KL.bend u v t) ∨
+                ∀ t ∈ Lumen.KL.spanGrid k ξ N n, Lumen.KL.bend u v t ≤ 0) →
+              ‖∑ j ∈ Finset.range n, Lumen.KL.wave (Lumen.KL.phase R u v ((↑k + ↑j + ξ) / N))‖ ≤ 2 / (Real.pi * δ)
+'Lumen.KL.shifted_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.telescope : ∀ {n : ℕ} {z : ℕ → ℂ} {u : ℕ → ℝ},
+  (∀ j ≤ n, Lumen.KL.coeff (u j) * z (j + 1) = (Lumen.KL.coeff (u j) - 1) * z j) →
+    ∑ j ∈ Finset.range (n + 2), z j =
+      Lumen.KL.coeff (u 0) * z 0 +
+          ∑ j ∈ Finset.range n, (Lumen.KL.coeff (u (j + 1)) - Lumen.KL.coeff (u j)) * z (j + 1) -
+        (Lumen.KL.coeff (u n) - 1) * z (n + 1)
+'Lumen.KL.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.change_sum : ∀ {δ : ℝ} {n : ℕ} {u : ℕ → ℝ},
+  0 < δ →
+    (∀ j ≤ n, Lumen.KL.Inside δ (u j)) →
+      ((∀ j < n, u j ≤ u (j + 1)) ∨ ∀ j < n, u (j + 1) ≤ u j) →
+        ∑ j ∈ Finset.range n, ‖Lumen.KL.coeff (u (j + 1)) - Lumen.KL.coeff (u j)‖ ≤ Lumen.KL.q δ
+'Lumen.KL.change_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.estimate : ∀ {δ : ℝ} {n : ℕ} {z : ℕ → ℂ} {u : ℕ → ℝ},
+  0 < δ →
+    (∀ j ≤ n, Lumen.KL.Inside δ (u j)) →
+      ((∀ j < n, u j ≤ u (j + 1)) ∨ ∀ j < n, u (j + 1) ≤ u j) →
+        (∀ (j : ℕ), ‖z j‖ = 1) →
+          (∀ j ≤ n, Lumen.KL.coeff (u j) * z (j + 1) = (Lumen.KL.coeff (u j) - 1) * z j) →
+            ‖∑ j ∈ Finset.range (n + 2), z j‖ ≤ Lumen.KL.bound δ
+'Lumen.KL.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.angles : ∀ {x δ : ℝ}, 0 < δ → Lumen.KL.Inside δ x → 0 < Real.pi * x ∧ Real.pi * x < Real.pi
+'Lumen.KL.angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.sine_pos : ∀ {x δ : ℝ}, 0 < δ → Lumen.KL.Inside δ x → 0 < Real.sin (Real.pi * x)
+'Lumen.KL.sine_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.KL.reflected : ∀ (x : ℝ), Lumen.KL.q (1 - x) = -Lumen.KL.q x
+'Lumen.KL.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.anti : ∀ {x y δ : ℝ}, 0 < δ → Lumen.KL.Inside δ x → Lumen.KL.Inside δ y → x ≤ y → Lumen.KL.q y ≤ Lumen.KL.q x
+'Lumen.KL.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.q_range : ∀ {x δ : ℝ},
+  0 < δ → Lumen.KL.Inside δ x → -Lumen.KL.q δ ≤ Lumen.KL.q x ∧ Lumen.KL.q x ≤ Lumen.KL.q δ
+'Lumen.KL.q_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.sine_floor : ∀ {x δ : ℝ}, 0 < δ → Lumen.KL.Inside δ x → Real.sin (Real.pi * δ) ≤ Real.sin (Real.pi * x)
+'Lumen.KL.sine_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.endpoints : ∀ {x δ : ℝ}, 0 < δ → Lumen.KL.Inside δ x → Lumen.KL.edge x ≤ Lumen.KL.edge δ
+'Lumen.KL.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.strip_self : ∀ {δ : ℝ}, δ ≤ 1 / 2 → Lumen.KL.Inside δ δ
+'Lumen.KL.strip_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.at_least_one : ∀ {δ : ℝ}, 0 < δ → δ ≤ 1 / 2 → 1 ≤ Lumen.KL.bound δ
+'Lumen.KL.at_least_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.bound_half : ∀ {δ : ℝ}, 0 < δ → δ ≤ 1 / 2 → Lumen.KL.bound δ = Lumen.KL.q (δ / 2)
+'Lumen.KL.bound_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.explicit : ∀ {δ : ℝ}, 0 < δ → δ ≤ 1 / 2 → Lumen.KL.bound δ ≤ 2 / (Real.pi * δ)
+'Lumen.KL.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.2 s, peak RSS 2.60 GiB (2727816 KiB), exit 0
+rc 0 end 2026-12-30T12:02:10Z

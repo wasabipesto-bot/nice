@@ -1,0 +1,27 @@
+terms evaluated 963645
+count MUTANT V+1 floors fails (floors > V+1) 1543
+count MUTANT direction change fails 3
+count MUTANT last term not charged: coverage misses index n-1 3472
+count MUTANT non-strict outer pieces: terms counted twice 7274
+count bands 61988
+count boundary hits (all to middle) 14538
+count discrete sums 7072
+count grids generated 3456
+count grids tested (hypotheses hold) 2273
+count middle equal to q(delta/2) within 1e-50 (single term at delta=1/2: 1 = cot(pi/4)) 4948
+count middle runs 33191
+count second_derivative cases 448
+max   band search: max |band|*delta, delta=1/2 1.070690631739
+max   band search: max |band|*delta, delta=1/3 1.235386231404
+max   band search: max |band|*delta, delta=1/4 1.288297172498
+max   band search: max |band|*delta, delta=1/5 1.330202937510
+max   band search: max |band|*delta, delta=1/8 1.372798637941
+max   direction-change family |S|/bound 10.101525445522
+max   grid |S| / (13N/sqrt(RB)) 0.103442040674
+max   mu>1/4: |S| / (1+(MCmu+2)4/sqrt mu) 0.133945022534
+max   second_derivative ratio, mu>1/4 0.133234677505
+max   second_derivative |S|/(4CM sqrt mu + 9/sqrt mu), mu<=1/4 0.115435661866
+max   |S| / (1+(V+2)4/sqrt mu) 0.244698205546
+max   |band| * delta (band bound 4) 1.375457603639
+max   |middle| * delta 0.500000000000
+all exact assertions passed

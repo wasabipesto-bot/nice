@@ -1,0 +1,20 @@
+## M5b: gaps of size mu that change direction: d = -mu/2, +mu/2, -mu/2, ... (V = mu)
+delta 1/2 n 20 |S| = 18.4775906 bound = 19 holds
+delta 1/2 n 50 |S| = 46.1939766 bound = 19 FAILS
+delta 1/2 n 100 |S| = 92.3879532 bound = 19 FAILS
+delta 1/2 n 300 |S| = 277.163859 bound = 19 FAILS
+delta 1/4 n 20 |S| = 19.9036945 bound = 34 holds
+delta 1/4 n 50 |S| = 49.7592363 bound = 34 FAILS
+delta 1/4 n 100 |S| = 99.5184726 bound = 34 FAILS
+delta 1/4 n 300 |S| = 298.555418 bound = 34 FAILS
+delta 1/10 n 20 |S| = 19.9975326 bound = 81.4 holds
+delta 1/10 n 50 |S| = 49.9938316 bound = 81.4 holds
+delta 1/10 n 100 |S| = 99.9876632 bound = 81.4 FAILS
+delta 1/10 n 300 |S| = 299.962989 bound = 81.4 FAILS
+## L1: floors <= V + 1 (mutant of `floors`): largest #floors - (V + 1)
+max #floors - (V+1) = 13652/17955 example start ['194/13', '3712/247', '116053/7410', '859301/51870'] V = 94078/17955 (mutant FAILS)
+simplest: d = (9/10, 11/10): V = 1/5, floors 2 > V + 1 = 6/5
+## L2: last term not charged: |S - sum over fibres| for n >= 1 equals |e(f_(n-1))| = 1
+example f = (0, 1/3, 1/2): 1.000000
+## L3: one fibre against 3/delta (mutant of `band`): largest |fibre sum|*delta on near-integer runs
+max |fibre|*delta = 1.127208 at (Fraction(1, 2), 2) (3/delta mutant needs > 3)

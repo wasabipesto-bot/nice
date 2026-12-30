@@ -1,0 +1,264 @@
+p=5 R=1 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=2.083333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=5 R=1 v0 i=2 roots=5 illegal=5 frac=1.00000 loss=1.40000 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=5 R=1 v0 imax=2: families=1 legal=1 diffoff_all=0 diffoff_legal=0 overlap=1 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7; first lower fail i=None, first upper fail i=None
+p=7 R=1 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.633333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=7 R=1 v0 i=2 roots=7 illegal=5 frac=0.71429 loss=1.00000 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=2 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs direct:same
+p=7 R=1 v0 i=3 roots=49 illegal=48 frac=0.97959 loss=2.57143 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=1 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs direct:same
+  parents p=7 R=1 v0 imax=3: families=8 legal=3 diffoff_all=0 diffoff_legal=0 overlap=3 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=2,max=7/11; first lower fail i=None, first upper fail i=None
+p=11 R=1 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.344444 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=11 R=1 v0 i=2 roots=11 illegal=5 frac=0.45455 loss=0.63636 failures:ok nu=1.584524 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=11 R=1 v0 i=3 roots=121 illegal=107 frac=0.88430 loss=1.63636 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=14 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs direct:same
+  parents p=11 R=1 v0 imax=3: families=12 legal=7 diffoff_all=0 diffoff_legal=0 overlap=7 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-1 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=6,max=10/11; first lower fail i=None, first upper fail i=None
+p=13 R=1 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.280303 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=13 R=1 v0 i=2 roots=13 illegal=5 frac=0.38462 loss=0.53846 failures:ok nu=1.479461 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=13 R=1 v0 i=3 roots=169 illegal=136 frac=0.80473 loss=1.38462 failures:ok nu=1.416716 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=13 R=1 v0 imax=3: families=14 legal=9 diffoff_all=0 diffoff_legal=0 overlap=9 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-1 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=8,max=10/11; first lower fail i=None, first upper fail i=None
+p=17 R=1 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.204167 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=17 R=1 v0 i=2 roots=17 illegal=5 frac=0.29412 loss=0.41176 failures:ok nu=1.349725 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=17 R=1 v0 i=3 roots=289 illegal=198 frac=0.68512 loss=1.05882 failures:ok nu=1.318198 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+p=17 R=1 v0 i=4 roots=4913 illegal=4431 frac=0.90189 loss=1.94118 failures:ok nu=1.318841 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=17 R=1 v0 imax=4: families=307 legal=104 diffoff_all=0 diffoff_legal=0 overlap=101 attain4l+3=3 over4l+2(mutant fails if >0)=3 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(2, 189, [0, 1, 3, 8, 9, 10, 12, 13, 14, 15, 16])
+  per-l l=1:par=1,max=5/7 l=2:par=12,max=11/11 l=3:par=91,max=14/15; first lower fail i=None, first upper fail i=None
+p=19 R=1 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.179739 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=19 R=1 v0 i=2 roots=19 illegal=5 frac=0.26316 loss=0.36842 failures:ok nu=1.307544 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=19 R=1 v0 i=3 roots=361 illegal=231 frac=0.63989 loss=0.94737 failures:ok nu=1.267517 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+p=19 R=1 v0 i=4 roots=6859 illegal=5967 frac=0.86995 loss=1.73684 failures:ok nu=1.251857 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=19 R=1 v0 imax=4: families=381 legal=145 diffoff_all=0 diffoff_legal=0 overlap=140 attain4l+3=5 over4l+2(mutant fails if >0)=5 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(2, 268, [0, 1, 2, 3, 4, 5, 9, 12, 16, 17, 18])
+  per-l l=1:par=1,max=5/7 l=2:par=14,max=11/11 l=3:par=130,max=15/15; first lower fail i=None, first upper fail i=None
+p=23 R=1 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.145022 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=23 R=1 v0 i=2 roots=23 illegal=5 frac=0.21739 loss=0.30435 failures:ok nu=1.247471 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=23 R=1 v0 i=3 roots=529 illegal=301 frac=0.56900 loss=0.78261 failures:ok nu=1.187679 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=23 R=1 v0 i=4 roots=12167 illegal=9787 frac=0.80439 loss=1.43478 failures:ok nu=1.188113 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=23 R=1 v0 imax=4: families=553 legal=247 diffoff_all=0 diffoff_legal=0 overlap=225 attain4l+3=22 over4l+2(mutant fails if >0)=22 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(2, 508, [0, 1, 4, 5, 7, 11, 12, 19, 20, 21, 22])
+  per-l l=1:par=1,max=5/7 l=2:par=18,max=11/11 l=3:par=228,max=15/15; first lower fail i=None, first upper fail i=None
+p=29 R=1 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.112434 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=29 R=1 v0 i=2 roots=29 illegal=5 frac=0.17241 loss=0.24138 failures:ok nu=1.191160 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=29 R=1 v0 i=3 roots=841 illegal=387 frac=0.46017 loss=0.62069 failures:ok nu=1.183787 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=29 R=1 v0 i=4 roots=24389 illegal=17181 frac=0.70446 loss=1.13793 failures:ok nu=1.179746 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=29 R=1 v0 imax=4: families=871 legal=479 diffoff_all=0 diffoff_legal=0 overlap=420 attain4l+3=59 over4l+2(mutant fails if >0)=59 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(3, 16793, [6, 7, 8, 14, 15, 16, 17, 20, 21, 23, 24, 25, 26, 27, 28])
+  per-l l=1:par=1,max=5/7 l=2:par=24,max=11/11 l=3:par=454,max=15/15; first lower fail i=None, first upper fail i=None
+TABLE R=1 v0: {'families': 2147, 'legal_par': 995, 'diffoff_all': 0, 'diffoff_legal': 0, 'overlap': 906, 'attain': 89, 'capped': 17, 'pairs': 50819, 'last': 48672, 'capped4': 0}
+p=5 R=1 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=2.083333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=5 R=1 v1 i=2 roots=5 illegal=5 frac=1.00000 loss=1.40000 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=5 R=1 v1 imax=2: families=1 legal=1 diffoff_all=0 diffoff_legal=0 overlap=1 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7; first lower fail i=None, first upper fail i=None
+p=7 R=1 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.633333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=7 R=1 v1 i=2 roots=7 illegal=5 frac=0.71429 loss=1.00000 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=2 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs
+p=7 R=1 v1 i=3 roots=49 illegal=48 frac=0.97959 loss=2.57143 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=1 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs
+  parents p=7 R=1 v1 imax=3: families=8 legal=3 diffoff_all=0 diffoff_legal=0 overlap=3 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=2,max=7/11; first lower fail i=None, first upper fail i=None
+p=11 R=1 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.344444 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=11 R=1 v1 i=2 roots=11 illegal=5 frac=0.45455 loss=0.63636 failures:ok nu=1.584524 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=11 R=1 v1 i=3 roots=121 illegal=107 frac=0.88430 loss=1.63636 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=14 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs
+  parents p=11 R=1 v1 imax=3: families=12 legal=7 diffoff_all=0 diffoff_legal=0 overlap=7 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-1 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=6,max=10/11; first lower fail i=None, first upper fail i=None
+p=13 R=1 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.280303 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=13 R=1 v1 i=2 roots=13 illegal=5 frac=0.38462 loss=0.53846 failures:ok nu=1.479461 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=13 R=1 v1 i=3 roots=169 illegal=136 frac=0.80473 loss=1.38462 failures:ok nu=1.416716 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=13 R=1 v1 imax=3: families=14 legal=9 diffoff_all=0 diffoff_legal=0 overlap=9 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-1 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=8,max=10/11; first lower fail i=None, first upper fail i=None
+p=17 R=1 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.204167 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=17 R=1 v1 i=2 roots=17 illegal=5 frac=0.29412 loss=0.41176 failures:ok nu=1.349725 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=17 R=1 v1 i=3 roots=289 illegal=198 frac=0.68512 loss=1.05882 failures:ok nu=1.318198 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+p=17 R=1 v1 i=4 roots=4913 illegal=4431 frac=0.90189 loss=1.94118 failures:ok nu=1.318841 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=17 R=1 v1 imax=4: families=307 legal=104 diffoff_all=0 diffoff_legal=0 overlap=101 attain4l+3=3 over4l+2(mutant fails if >0)=3 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(2, 189, [0, 1, 3, 8, 9, 10, 12, 13, 14, 15, 16])
+  per-l l=1:par=1,max=5/7 l=2:par=12,max=11/11 l=3:par=91,max=14/15; first lower fail i=None, first upper fail i=None
+p=19 R=1 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.179739 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=19 R=1 v1 i=2 roots=19 illegal=5 frac=0.26316 loss=0.36842 failures:ok nu=1.307544 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=19 R=1 v1 i=3 roots=361 illegal=231 frac=0.63989 loss=0.94737 failures:ok nu=1.267517 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+p=19 R=1 v1 i=4 roots=6859 illegal=5967 frac=0.86995 loss=1.73684 failures:ok nu=1.251857 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=19 R=1 v1 imax=4: families=381 legal=145 diffoff_all=0 diffoff_legal=0 overlap=140 attain4l+3=5 over4l+2(mutant fails if >0)=5 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(2, 268, [0, 1, 2, 3, 4, 5, 9, 12, 16, 17, 18])
+  per-l l=1:par=1,max=5/7 l=2:par=14,max=11/11 l=3:par=130,max=15/15; first lower fail i=None, first upper fail i=None
+p=23 R=1 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.145022 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=23 R=1 v1 i=2 roots=23 illegal=5 frac=0.21739 loss=0.30435 failures:ok nu=1.247471 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=23 R=1 v1 i=3 roots=529 illegal=301 frac=0.56900 loss=0.78261 failures:ok nu=1.187679 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=23 R=1 v1 i=4 roots=12167 illegal=9787 frac=0.80439 loss=1.43478 failures:ok nu=1.188113 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=23 R=1 v1 imax=4: families=553 legal=247 diffoff_all=0 diffoff_legal=0 overlap=225 attain4l+3=22 over4l+2(mutant fails if >0)=22 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(2, 508, [0, 1, 4, 5, 7, 11, 12, 19, 20, 21, 22])
+  per-l l=1:par=1,max=5/7 l=2:par=18,max=11/11 l=3:par=228,max=15/15; first lower fail i=None, first upper fail i=None
+p=29 R=1 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.112434 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=29 R=1 v1 i=2 roots=29 illegal=5 frac=0.17241 loss=0.24138 failures:ok nu=1.191160 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=29 R=1 v1 i=3 roots=841 illegal=387 frac=0.46017 loss=0.62069 failures:ok nu=1.183787 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=29 R=1 v1 i=4 roots=24389 illegal=17181 frac=0.70446 loss=1.13793 failures:ok nu=1.179746 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=29 R=1 v1 imax=4: families=871 legal=479 diffoff_all=0 diffoff_legal=0 overlap=420 attain4l+3=59 over4l+2(mutant fails if >0)=59 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(3, 16793, [6, 7, 8, 14, 15, 16, 17, 20, 21, 23, 24, 25, 26, 27, 28])
+  per-l l=1:par=1,max=5/7 l=2:par=24,max=11/11 l=3:par=454,max=15/15; first lower fail i=None, first upper fail i=None
+TABLE R=1 v1: {'families': 2147, 'legal_par': 995, 'diffoff_all': 0, 'diffoff_legal': 0, 'overlap': 906, 'attain': 89, 'capped': 17, 'pairs': 50819, 'last': 48672, 'capped4': 0}
+p=5 R=2 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=2.083333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=5 R=2 v0 i=2 roots=5 illegal=4 frac=0.80000 loss=1.40000 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=1 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs direct:same
+  parents p=5 R=2 v0 imax=2: families=1 legal=1 diffoff_all=0 diffoff_legal=0 overlap=1 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-3 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=4/7; first lower fail i=None, first upper fail i=None
+p=7 R=2 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.633333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=7 R=2 v0 i=2 roots=7 illegal=5 frac=0.71429 loss=1.00000 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=2 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs direct:same
+p=7 R=2 v0 i=3 roots=49 illegal=45 frac=0.91837 loss=2.57143 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=4 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs direct:same
+  parents p=7 R=2 v0 imax=3: families=8 legal=3 diffoff_all=5 diffoff_legal=2 overlap=1 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=2,max=5/11; first lower fail i=None, first upper fail i=None
+p=11 R=2 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.344444 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=11 R=2 v0 i=2 roots=11 illegal=5 frac=0.45455 loss=0.63636 failures:ok nu=1.584524 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=11 R=2 v0 i=3 roots=121 illegal=84 frac=0.69421 loss=1.63636 failures:ok nu=1.320437 low:ok up:ok 4i<=p:False cappedlegal=3 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs direct:same
+  parents p=11 R=2 v0 imax=3: families=12 legal=7 diffoff_all=7 diffoff_legal=4 overlap=2 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=6,max=8/11; first lower fail i=None, first upper fail i=None
+p=13 R=2 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.280303 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=13 R=2 v0 i=2 roots=13 illegal=5 frac=0.38462 loss=0.53846 failures:ok nu=1.479461 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=13 R=2 v0 i=3 roots=169 illegal=101 frac=0.59763 loss=1.38462 failures:ok nu=1.466252 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=13 R=2 v0 imax=3: families=14 legal=9 diffoff_all=9 diffoff_legal=5 overlap=2 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=8,max=9/11; first lower fail i=None, first upper fail i=None
+p=17 R=2 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.204167 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=17 R=2 v0 i=2 roots=17 illegal=5 frac=0.29412 loss=0.41176 failures:ok nu=1.349725 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=17 R=2 v0 i=3 roots=289 illegal=142 frac=0.49135 loss=1.05882 failures:ok nu=1.342056 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+p=17 R=2 v0 i=4 roots=4913 illegal=3393 frac=0.69062 loss=1.94118 failures:ok nu=1.334836 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=17 R=2 v0 imax=4: families=307 legal=160 diffoff_all=155 diffoff_legal=78 overlap=66 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-1 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=12,max=10/11 l=3:par=147,max=13/15; first lower fail i=None, first upper fail i=None
+p=19 R=2 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.179739 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=19 R=2 v0 i=2 roots=19 illegal=5 frac=0.26316 loss=0.36842 failures:ok nu=1.307544 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=19 R=2 v0 i=3 roots=361 illegal=159 frac=0.44044 loss=0.94737 failures:ok nu=1.335254 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+p=19 R=2 v0 i=4 roots=6859 illegal=4374 frac=0.63770 loss=1.73684 failures:ok nu=1.336473 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=19 R=2 v0 imax=4: families=381 legal=217 diffoff_all=210 diffoff_legal=117 overlap=79 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-1 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=14,max=8/11 l=3:par=202,max=14/15; first lower fail i=None, first upper fail i=None
+p=23 R=2 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.145022 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=23 R=2 v0 i=2 roots=23 illegal=5 frac=0.21739 loss=0.30435 failures:ok nu=1.247471 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=23 R=2 v0 i=3 roots=529 illegal=203 frac=0.38374 loss=0.78261 failures:ok nu=1.247924 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=23 R=2 v0 i=4 roots=12167 illegal=6919 frac=0.56867 loss=1.43478 failures:ok nu=1.248002 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=23 R=2 v0 imax=4: families=553 legal=345 diffoff_all=266 diffoff_legal=169 overlap=128 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-1 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=18,max=10/11 l=3:par=326,max=14/15; first lower fail i=None, first upper fail i=None
+p=29 R=2 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.112434 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=29 R=2 v0 i=2 roots=29 illegal=5 frac=0.17241 loss=0.24138 failures:ok nu=1.191160 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=29 R=2 v0 i=3 roots=841 illegal=266 frac=0.31629 loss=0.62069 failures:ok nu=1.188193 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=29 R=2 v0 i=4 roots=24389 illegal=11792 frac=0.48350 loss=1.13793 failures:ok nu=1.187262 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=29 R=2 v0 imax=4: families=871 legal=600 diffoff_all=441 diffoff_legal=297 overlap=184 attain4l+3=5 over4l+2(mutant fails if >0)=5 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(2, 553, [1, 2, 4, 7, 8, 9, 12, 13, 20, 24, 27])
+  per-l l=1:par=1,max=5/7 l=2:par=24,max=11/11 l=3:par=575,max=15/15; first lower fail i=None, first upper fail i=None
+TABLE R=2 v0: {'families': 2147, 'legal_par': 1342, 'diffoff_all': 1093, 'diffoff_legal': 672, 'overlap': 463, 'attain': 5, 'capped': 10, 'pairs': 50819, 'last': 48672, 'capped4': 0}
+p=5 R=2 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=2.083333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=5 R=2 v1 i=2 roots=5 illegal=4 frac=0.80000 loss=1.40000 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=1 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs
+  parents p=5 R=2 v1 imax=2: families=1 legal=1 diffoff_all=0 diffoff_legal=0 overlap=1 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-3 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=4/7; first lower fail i=None, first upper fail i=None
+p=7 R=2 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.633333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=7 R=2 v1 i=2 roots=7 illegal=5 frac=0.71429 loss=1.00000 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=2 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs
+p=7 R=2 v1 i=3 roots=49 illegal=45 frac=0.91837 loss=2.57143 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=4 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs
+  parents p=7 R=2 v1 imax=3: families=8 legal=3 diffoff_all=5 diffoff_legal=2 overlap=1 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=2,max=5/11; first lower fail i=None, first upper fail i=None
+p=11 R=2 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.344444 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=11 R=2 v1 i=2 roots=11 illegal=5 frac=0.45455 loss=0.63636 failures:ok nu=1.584524 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=11 R=2 v1 i=3 roots=121 illegal=84 frac=0.69421 loss=1.63636 failures:ok nu=1.320437 low:ok up:ok 4i<=p:False cappedlegal=3 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs
+  parents p=11 R=2 v1 imax=3: families=12 legal=7 diffoff_all=7 diffoff_legal=4 overlap=2 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=6,max=8/11; first lower fail i=None, first upper fail i=None
+p=13 R=2 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.280303 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=13 R=2 v1 i=2 roots=13 illegal=5 frac=0.38462 loss=0.53846 failures:ok nu=1.479461 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=13 R=2 v1 i=3 roots=169 illegal=101 frac=0.59763 loss=1.38462 failures:ok nu=1.466252 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=13 R=2 v1 imax=3: families=14 legal=9 diffoff_all=9 diffoff_legal=5 overlap=2 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=8,max=9/11; first lower fail i=None, first upper fail i=None
+p=17 R=2 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.204167 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=17 R=2 v1 i=2 roots=17 illegal=5 frac=0.29412 loss=0.41176 failures:ok nu=1.349725 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=17 R=2 v1 i=3 roots=289 illegal=142 frac=0.49135 loss=1.05882 failures:ok nu=1.342056 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+p=17 R=2 v1 i=4 roots=4913 illegal=3393 frac=0.69062 loss=1.94118 failures:ok nu=1.334836 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=17 R=2 v1 imax=4: families=307 legal=160 diffoff_all=155 diffoff_legal=78 overlap=66 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-1 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=12,max=10/11 l=3:par=147,max=13/15; first lower fail i=None, first upper fail i=None
+p=19 R=2 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.179739 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=19 R=2 v1 i=2 roots=19 illegal=5 frac=0.26316 loss=0.36842 failures:ok nu=1.307544 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=19 R=2 v1 i=3 roots=361 illegal=159 frac=0.44044 loss=0.94737 failures:ok nu=1.335254 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+p=19 R=2 v1 i=4 roots=6859 illegal=4374 frac=0.63770 loss=1.73684 failures:ok nu=1.336473 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=19 R=2 v1 imax=4: families=381 legal=217 diffoff_all=210 diffoff_legal=117 overlap=79 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-1 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=14,max=8/11 l=3:par=202,max=14/15; first lower fail i=None, first upper fail i=None
+p=23 R=2 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.145022 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=23 R=2 v1 i=2 roots=23 illegal=5 frac=0.21739 loss=0.30435 failures:ok nu=1.247471 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=23 R=2 v1 i=3 roots=529 illegal=203 frac=0.38374 loss=0.78261 failures:ok nu=1.247924 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=23 R=2 v1 i=4 roots=12167 illegal=6919 frac=0.56867 loss=1.43478 failures:ok nu=1.248002 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=23 R=2 v1 imax=4: families=553 legal=345 diffoff_all=266 diffoff_legal=169 overlap=128 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-1 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=5/7 l=2:par=18,max=10/11 l=3:par=326,max=14/15; first lower fail i=None, first upper fail i=None
+p=29 R=2 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.112434 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=29 R=2 v1 i=2 roots=29 illegal=5 frac=0.17241 loss=0.24138 failures:ok nu=1.191160 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=29 R=2 v1 i=3 roots=841 illegal=266 frac=0.31629 loss=0.62069 failures:ok nu=1.188193 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=29 R=2 v1 i=4 roots=24389 illegal=11792 frac=0.48350 loss=1.13793 failures:ok nu=1.187262 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=29 R=2 v1 imax=4: families=871 legal=600 diffoff_all=441 diffoff_legal=297 overlap=184 attain4l+3=5 over4l+2(mutant fails if >0)=5 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(2, 553, [1, 2, 4, 7, 8, 9, 12, 13, 20, 24, 27])
+  per-l l=1:par=1,max=5/7 l=2:par=24,max=11/11 l=3:par=575,max=15/15; first lower fail i=None, first upper fail i=None
+TABLE R=2 v1: {'families': 2147, 'legal_par': 1342, 'diffoff_all': 1093, 'diffoff_legal': 672, 'overlap': 463, 'attain': 5, 'capped': 10, 'pairs': 50819, 'last': 48672, 'capped4': 0}
+p=5 R=3 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=2.083333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=5 R=3 v0 i=2 roots=5 illegal=3 frac=0.60000 loss=1.40000 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=2 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs direct:same
+  parents p=5 R=3 v0 imax=2: families=1 legal=1 diffoff_all=1 diffoff_legal=1 overlap=0 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-4 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=3/7; first lower fail i=None, first upper fail i=None
+p=7 R=3 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.633333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=7 R=3 v0 i=2 roots=7 illegal=3 frac=0.42857 loss=1.00000 failures:ok nu=1.633333 low:ok up:ok 4i<=p:False cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+p=7 R=3 v0 i=3 roots=49 illegal=31 frac=0.63265 loss=2.57143 failures:ok nu=0.816667 low:ok up:ok 4i<=p:False cappedlegal=6 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs direct:same
+  parents p=7 R=3 v0 imax=3: families=8 legal=5 diffoff_all=6 diffoff_legal=4 overlap=1 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-4 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=3/7 l=2:par=4,max=4/11; first lower fail i=None, first upper fail i=None
+p=11 R=3 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.344444 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=11 R=3 v0 i=2 roots=11 illegal=0 frac=0.00000 loss=0.63636 failures:ok nu=1.344444 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=11 R=3 v0 i=3 roots=121 illegal=40 frac=0.33058 loss=1.63636 failures:ok nu=1.305445 low:ok up:ok 4i<=p:False cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=11 R=3 v0 imax=3: families=12 legal=12 diffoff_all=8 diffoff_legal=8 overlap=2 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-4 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=0/7 l=2:par=11,max=7/11; first lower fail i=None, first upper fail i=None
+p=13 R=3 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.280303 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=13 R=3 v0 i=2 roots=13 illegal=1 frac=0.07692 loss=0.53846 failures:ok nu=1.280303 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=13 R=3 v0 i=3 roots=169 illegal=53 frac=0.31361 loss=1.38462 failures:ok nu=1.276639 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=13 R=3 v0 imax=3: families=14 legal=13 diffoff_all=9 diffoff_legal=8 overlap=2 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-5 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=1/7 l=2:par=12,max=6/11; first lower fail i=None, first upper fail i=None
+p=17 R=3 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.204167 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=17 R=3 v0 i=2 roots=17 illegal=0 frac=0.00000 loss=0.41176 failures:ok nu=1.204167 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=17 R=3 v0 i=3 roots=289 illegal=55 frac=0.19031 loss=1.05882 failures:ok nu=1.222200 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+p=17 R=3 v0 i=4 roots=4913 illegal=2031 frac=0.41339 loss=1.94118 failures:ok nu=1.217137 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=17 R=3 v0 imax=4: families=307 legal=252 diffoff_all=202 diffoff_legal=171 overlap=68 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-4 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=0/7 l=2:par=17,max=7/11 l=3:par=234,max=11/15; first lower fail i=None, first upper fail i=None
+p=19 R=3 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.179739 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=19 R=3 v0 i=2 roots=19 illegal=3 frac=0.15789 loss=0.36842 failures:ok nu=1.179739 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=19 R=3 v0 i=3 roots=361 illegal=112 frac=0.31025 loss=0.94737 failures:ok nu=1.193326 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+p=19 R=3 v0 i=4 roots=6859 illegal=3318 frac=0.48374 loss=1.73684 failures:ok nu=1.193603 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=19 R=3 v0 imax=4: families=381 legal=266 diffoff_all=257 diffoff_legal=177 overlap=63 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=3/7 l=2:par=16,max=8/11 l=3:par=249,max=13/15; first lower fail i=None, first upper fail i=None
+p=23 R=3 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.145022 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=23 R=3 v0 i=2 roots=23 illegal=6 frac=0.26087 loss=0.30435 failures:ok nu=1.178167 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=23 R=3 v0 i=3 roots=529 illegal=187 frac=0.35350 loss=0.78261 failures:ok nu=1.171373 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=23 R=3 v0 i=4 roots=12167 illegal=5869 frac=0.48237 loss=1.43478 failures:ok nu=1.170753 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=23 R=3 v0 imax=4: families=553 legal=360 diffoff_all=373 diffoff_legal=246 overlap=62 attain4l+3=1 over4l+2(mutant fails if >0)=1 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(2, 301, [0, 6, 9, 11, 15, 17, 18, 19, 20, 21, 22])
+  per-l l=1:par=1,max=6/7 l=2:par=17,max=11/11 l=3:par=342,max=14/15; first lower fail i=None, first upper fail i=None
+p=29 R=3 v0 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.112434 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=29 R=3 v0 i=2 roots=29 illegal=0 frac=0.00000 loss=0.24138 failures:ok nu=1.112434 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=29 R=3 v0 i=3 roots=841 illegal=99 frac=0.11772 loss=0.62069 failures:ok nu=1.112437 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same direct:same
+p=29 R=3 v0 i=4 roots=24389 illegal=6431 frac=0.26368 loss=1.13793 failures:ok nu=1.111640 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same direct:same
+  parents p=29 R=3 v0 imax=4: families=871 legal=772 diffoff_all=573 diffoff_legal=510 overlap=126 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-4 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=0/7 l=2:par=29,max=7/11 l=3:par=742,max=11/15; first lower fail i=None, first upper fail i=None
+TABLE R=3 v0: {'families': 2147, 'legal_par': 1681, 'diffoff_all': 1429, 'diffoff_legal': 1125, 'overlap': 324, 'attain': 1, 'capped': 8, 'pairs': 50819, 'last': 48672, 'capped4': 0}
+p=5 R=3 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=2.083333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=5 R=3 v1 i=2 roots=5 illegal=3 frac=0.60000 loss=1.40000 failures:ok nu=0.000000 low:ok up:ok 4i<=p:False cappedlegal=2 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs
+  parents p=5 R=3 v1 imax=2: families=1 legal=1 diffoff_all=1 diffoff_legal=1 overlap=0 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-4 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=3/7; first lower fail i=None, first upper fail i=None
+p=7 R=3 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.633333 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=7 R=3 v1 i=2 roots=7 illegal=3 frac=0.42857 loss=1.00000 failures:ok nu=1.633333 low:ok up:ok 4i<=p:False cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+p=7 R=3 v1 i=3 roots=49 illegal=31 frac=0.63265 loss=2.57143 failures:ok nu=0.816667 low:ok up:ok 4i<=p:False cappedlegal=6 | mut_den_p^i:holds mut_capignored:differs mut_w1capped:differs
+  parents p=7 R=3 v1 imax=3: families=8 legal=5 diffoff_all=6 diffoff_legal=4 overlap=1 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-4 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=3/7 l=2:par=4,max=4/11; first lower fail i=None, first upper fail i=None
+p=11 R=3 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.344444 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=11 R=3 v1 i=2 roots=11 illegal=0 frac=0.00000 loss=0.63636 failures:ok nu=1.344444 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=11 R=3 v1 i=3 roots=121 illegal=40 frac=0.33058 loss=1.63636 failures:ok nu=1.305445 low:ok up:ok 4i<=p:False cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=11 R=3 v1 imax=3: families=12 legal=12 diffoff_all=8 diffoff_legal=8 overlap=2 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-4 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=0/7 l=2:par=11,max=7/11; first lower fail i=None, first upper fail i=None
+p=13 R=3 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.280303 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=13 R=3 v1 i=2 roots=13 illegal=1 frac=0.07692 loss=0.53846 failures:ok nu=1.280303 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=13 R=3 v1 i=3 roots=169 illegal=53 frac=0.31361 loss=1.38462 failures:ok nu=1.276639 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=13 R=3 v1 imax=3: families=14 legal=13 diffoff_all=9 diffoff_legal=8 overlap=2 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-5 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=1/7 l=2:par=12,max=6/11; first lower fail i=None, first upper fail i=None
+p=17 R=3 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.204167 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=17 R=3 v1 i=2 roots=17 illegal=0 frac=0.00000 loss=0.41176 failures:ok nu=1.204167 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=17 R=3 v1 i=3 roots=289 illegal=55 frac=0.19031 loss=1.05882 failures:ok nu=1.222200 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+p=17 R=3 v1 i=4 roots=4913 illegal=2031 frac=0.41339 loss=1.94118 failures:ok nu=1.217137 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=17 R=3 v1 imax=4: families=307 legal=252 diffoff_all=202 diffoff_legal=171 overlap=68 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-4 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=0/7 l=2:par=17,max=7/11 l=3:par=234,max=11/15; first lower fail i=None, first upper fail i=None
+p=19 R=3 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.179739 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=19 R=3 v1 i=2 roots=19 illegal=3 frac=0.15789 loss=0.36842 failures:ok nu=1.179739 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=19 R=3 v1 i=3 roots=361 illegal=112 frac=0.31025 loss=0.94737 failures:ok nu=1.193326 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+p=19 R=3 v1 i=4 roots=6859 illegal=3318 frac=0.48374 loss=1.73684 failures:ok nu=1.193603 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=19 R=3 v1 imax=4: families=381 legal=266 diffoff_all=257 diffoff_legal=177 overlap=63 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-2 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=3/7 l=2:par=16,max=8/11 l=3:par=249,max=13/15; first lower fail i=None, first upper fail i=None
+p=23 R=3 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.145022 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=23 R=3 v1 i=2 roots=23 illegal=6 frac=0.26087 loss=0.30435 failures:ok nu=1.178167 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=23 R=3 v1 i=3 roots=529 illegal=187 frac=0.35350 loss=0.78261 failures:ok nu=1.171373 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=23 R=3 v1 i=4 roots=12167 illegal=5869 frac=0.48237 loss=1.43478 failures:ok nu=1.170753 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=23 R=3 v1 imax=4: families=553 legal=360 diffoff_all=373 diffoff_legal=246 overlap=62 attain4l+3=1 over4l+2(mutant fails if >0)=1 maxexcess=0 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=(2, 301, [0, 6, 9, 11, 15, 17, 18, 19, 20, 21, 22])
+  per-l l=1:par=1,max=6/7 l=2:par=17,max=11/11 l=3:par=342,max=14/15; first lower fail i=None, first upper fail i=None
+p=29 R=3 v1 i=1 roots=1 illegal=0 frac=0.00000 loss=0.00000 failures:ok nu=1.112434 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=29 R=3 v1 i=2 roots=29 illegal=0 frac=0.00000 loss=0.24138 failures:ok nu=1.112434 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=29 R=3 v1 i=3 roots=841 illegal=99 frac=0.11772 loss=0.62069 failures:ok nu=1.112437 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:fails mut_capignored:same mut_w1capped:same
+p=29 R=3 v1 i=4 roots=24389 illegal=6431 frac=0.26368 loss=1.13793 failures:ok nu=1.111640 low:ok up:ok 4i<=p:True cappedlegal=0 | mut_den_p^i:holds mut_capignored:same mut_w1capped:same
+  parents p=29 R=3 v1 imax=4: families=871 legal=772 diffoff_all=573 diffoff_legal=510 overlap=126 attain4l+3=0 over4l+2(mutant fails if >0)=0 maxexcess=-4 prefix_bad=0 offset_moves=0 slope_bad=0 inj_bad=0 diag_bad=0 crt_bad=0 consist_bad=0 eg=None
+  per-l l=1:par=1,max=0/7 l=2:par=29,max=7/11 l=3:par=742,max=11/15; first lower fail i=None, first upper fail i=None
+TABLE R=3 v1: {'families': 2147, 'legal_par': 1681, 'diffoff_all': 1429, 'diffoff_legal': 1125, 'overlap': 324, 'attain': 1, 'capped': 8, 'pairs': 50819, 'last': 48672, 'capped4': 0}

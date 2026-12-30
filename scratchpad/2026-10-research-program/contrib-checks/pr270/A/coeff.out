@@ -1,0 +1,11 @@
+coeff 800 4: integer part has 776 digits; leading 12 digits 182721338358; = 1.827213e775; exact rational? denominator large
+100*coeff 800 4 (smallest admissible log p, fixed row): integer part has 778 digits; leading 12 digits 182721338358; = 1.827213e777; exact rational? denominator large
+check coeff_lower 640 n^3 <= coeff: True
+which branch of max at n=800: rateK >= 10*coarse ? True
+block 0 = 13
+100*coeff (block 0) 4 (smallest admissible log p, growing row a=0): integer part has 21 digits; leading 12 digits 821176367132; = 8.211763e20; exact rational? denominator 2541865828329
+block 1 = 25
+100*coeff (block 1) 4 (smallest admissible log p, growing row a=1): integer part has 34 digits; leading 12 digits 163303844751; = 1.633038e33; exact rational? denominator 717897987691852588770249
+block 9 = 1129
+100*coeff (block 9) 4 (smallest admissible log p, growing row a=9): integer part has 1092 digits; leading 12 digits 453255671179; = 4.532556e1091; exact rational? denominator large
+coeff 1 4 = 19560.0  100*coeff 1 4 = 1956000.0
