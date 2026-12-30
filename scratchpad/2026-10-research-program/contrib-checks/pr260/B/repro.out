@@ -1,0 +1,10 @@
+== reproduction of the contributed table (units 1e-12, lower endpoints)
+p,R 73 1 j 1 mass 5329/5112 leaves 229 Pr(J) 1 Pr(Jfinal) 1
+  theta -1 increment 116669961 116669961 linear 101218119 final mask 116669961 116669961 holds True ratio 0.0022518857124826154
+  theta 0 increment 0 0 linear 0 final mask 0 0 holds True ratio None
+  theta 1 increment -85860668 -85860668 linear -101218120 final mask -85860668 -85860668 holds True ratio 0.0022381298555731732
+  D parts: bin 1/73 word 211/5329 test 1152/389017 max 211/5329
+p,R 33 2 j 13 mass 4282815095152259439096618130539/9875051973720764579840000000 leaves 20638 Pr(J) 5/21 Pr(Jfinal) 13/216
+  theta -1/2 increment 497458875 497458875 linear 487297128 final mask 120232859 120232859 holds True ratio 0.0009795270561262042
+  theta 0 increment 0 0 linear 0 final mask 0 0 holds True ratio None
+  theta 1/2 increment -477373035 -477373035 linear -487297129 final mask -115402599 -115402599 holds True ratio 0.0009566187612394168

@@ -1,0 +1,24 @@
+n=800 M=4: 10^775 <= coeff < 10^776; log10 = 775.261789
+   constant(n,n) is rateK; log10 rateK=770.7565, log10 10coarse=768.8534
+   second term (4n+1)*stepSize*coarse: log10 = 775.2618
+   scale ((n+1)*2n(M+1))^2 = 41062464000000; ln = 31.3461
+   ln p needed for K >= coeff with K <= ln p/100: ln p >= 100*coeff, log10 of that = 777.2618
+n=1129 M=4: 10^1089 <= coeff < 10^1090; log10 = 1089.656343
+   constant(n,n) is rateK; log10 rateK=1085.0015, log10 10coarse=1082.9488
+   second term (4n+1)*stepSize*coarse: log10 = 1089.6563
+   scale ((n+1)*2n(M+1))^2 = 162758909290000; ln = 32.7233
+   ln p needed for K >= coeff with K <= ln p/100: ln p >= 100*coeff, log10 of that = 1091.6563
+fixed threshold 10000*1*9*(800+46) = 76140000
+A=0: n=block=13, N=1000, threshold 10000(A+1)^2(n+46) = 590000, log10 coeff(n,4) = 18.914
+A=1: n=block=25, N=2000, threshold 10000(A+1)^2(n+46) = 2840000, log10 coeff(n,4) = 31.213
+A=2: n=block=51, N=3000, threshold 10000(A+1)^2(n+46) = 8730000, log10 coeff(n,4) = 56.950
+A=3: n=block=97, N=4000, threshold 10000(A+1)^2(n+46) = 22880000, log10 coeff(n,4) = 101.681
+A=4: n=block=169, N=5000, threshold 10000(A+1)^2(n+46) = 53750000, log10 coeff(n,4) = 171.110
+A=5: n=block=273, N=6000, threshold 10000(A+1)^2(n+46) = 114840000, log10 coeff(n,4) = 270.975
+A=6: n=block=415, N=7000, threshold 10000(A+1)^2(n+46) = 225890000, log10 coeff(n,4) = 407.023
+A=7: n=block=601, N=8000, threshold 10000(A+1)^2(n+46) = 414080000, log10 coeff(n,4) = 584.995
+A=8: n=block=837, N=9000, threshold 10000(A+1)^2(n+46) = 715230000, log10 coeff(n,4) = 810.628
+A=9: n=block=1129, N=10000, threshold 10000(A+1)^2(n+46) = 1175000000, log10 coeff(n,4) = 1089.656
+fixed: log10 b >= 33067181.852; log10(C/b) <= -33066406.590
+growing A=9: log10 b >= 510296016.236; log10(C/b) <= -510294926.580
+budget p >= 40*801/3 = 10680  (n=800)

@@ -1,0 +1,9 @@
+n=800: 40(n+1)=32040, smallest p with 40(n+1)<=3p: 10680
+n=1129: 40(n+1)=45200, smallest p with 40(n+1)<=3p: 15067
+C at n=800, a=1: 765 digits
+C at n=800, a=3: 766 digits
+C at n=800, a=800: 768 digits
+budget -> coarse condition, counterexamples on n<60, p<3000: []
+8j<=b and budget -> 2(i+1)<=b, counterexamples: []
+n=800, R=1, j=0: the all-words word test has |delta| <= 1/10 iff p >= 3041255 (n(n+1)/(2*0.10536) = 3040973)
+n=1129, R=1, j=0: the all-words word test has |delta| <= 1/10 iff p >= 6054685 (n(n+1)/(2*0.10536) = 6054280)

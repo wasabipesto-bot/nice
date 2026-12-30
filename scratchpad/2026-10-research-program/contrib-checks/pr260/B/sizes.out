@@ -1,0 +1,9 @@
+n 1 M 4: G_n digits 4 rateK>10C False (4n+1)P_nC_n digits 5 K digits 5 ((n+1)P_n)^2 400
+n 2 M 4: G_n digits 5 rateK>10C False (4n+1)P_nC_n digits 7 K digits 7 ((n+1)P_n)^2 3600
+n 3 M 4: G_n digits 6 rateK>10C False (4n+1)P_nC_n digits 8 K digits 8 ((n+1)P_n)^2 14400
+n 10 M 4: G_n digits 14 rateK>10C True (4n+1)P_nC_n digits 16 K digits 16 ((n+1)P_n)^2 1210000
+n 800 M 4: G_n digits 771 rateK>10C True (4n+1)P_nC_n digits 776 K digits 776 ((n+1)P_n)^2 41062464000000
+n=800: 10^775 <= K < 10^776: True  K/10^775 ~ 1.827213383587151
+share of the Taylor term in K: 0.9999687607384962
+n=2 M=4 coeff: 1108840.0
+temperature grid p 8..399, X=(n+1)P_n 0..24, t step 1/20: failures 0

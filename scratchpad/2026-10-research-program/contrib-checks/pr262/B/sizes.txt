@@ -1,0 +1,13 @@
+n=1: coeff(n,4) floor has 5 digits, log10 = 4.291369; constant = 10*coarse; ((n+1)*2n(M+1))^2 = 400
+n=2: coeff(n,4) floor has 7 digits, log10 = 6.044869; constant = 10*coarse; ((n+1)*2n(M+1))^2 = 3600
+n=13: coeff(n,4) floor has 19 digits, log10 = 18.914436; constant = rateK; ((n+1)*2n(M+1))^2 = 3312400
+n=800: coeff(n,4) floor has 776 digits, log10 = 775.261789; constant = rateK; ((n+1)*2n(M+1))^2 = 41062464000000
+n=1129: coeff(n,4) floor has 1090 digits, log10 = 1089.656343; constant = rateK; ((n+1)*2n(M+1))^2 = 162758909290000
+10^775 <= coeff(800,4) < 10^776: True
+fixed threshold ln p >= 76140000
+C/b at the smallest admitted b (= p = e^76140000): log10 = -33066406.6
+growing A=0: n=block=13, ln p >= 590000, log10 p >= 256233.7, log10 coeff(n,4) = 18.9
+growing A=1: n=block=25, ln p >= 2840000, log10 p >= 1233396.3, log10 coeff(n,4) = 31.2
+growing A=2: n=block=51, ln p >= 8730000, log10 p >= 3791390.8, log10 coeff(n,4) = 56.9
+growing A=9: n=block=1129, ln p >= 1175000000, log10 p >= 510296016.2, log10 coeff(n,4) = 1089.7
+exponent of p in the largest temperature with 8s<=b: 1/4 + 1/800 = 201/800 <= 26/100: True

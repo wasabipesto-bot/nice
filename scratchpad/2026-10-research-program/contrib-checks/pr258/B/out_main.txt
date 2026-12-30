@@ -1,0 +1,28 @@
+# family_check.py: exact fractions; every line is a measured result
+A p=3 R=1 n=1 s=3 hist=2 windows=(0, 0) bal_line=4 bin_id=16 no_survivor=4 rows=4 word_id=8 wt_query=24
+A p=3 R=2 n=1 s=3 hist=120 windows=None bal_line=720 bin_id=2880 no_survivor=648 rows=360 word_id=2160 wt_query=6480
+A p=3 R=2 n=2 s=3 hist=120 windows=None bal_line=720 bin_id=2880 no_survivor=1968 rows=360 word_id=4320 wt_query=12960
+A p=5 R=1 n=2 s=4 hist=24 windows=(0, 0) bal_line=72 bin_id=360 no_survivor=48 rows=72 word_id=144 wt_query=432
+A p=5 R=2 n=2 s=4 hist=3024 windows=None bal_line=18144 bin_id=90720 no_survivor=2184 rows=9072 word_id=108864 wt_query=326592
+A p=2 R=3 n=1 s=2 hist=20 windows=None bal_line=120 bin_id=360 empty_class=120 no_survivor=92 rows=40 word_id=480 wt_query=1440
+A p=2 R=3 n=2 s=2 hist=20 windows=None bal_line=120 bin_id=360 no_survivor=664 rows=40 word_id=1440 wt_query=4320
+A p=7 R=2 n=2 s=3 hist=156 windows=None bal_line=624 bin_id=2496 rows=312 word_id=3744 wt_query=11232
+A p=5 R=3 n=2 s=3 hist=182 windows=None bal_line=1092 bin_id=4368 no_survivor=2 rows=364 word_id=13104 wt_query=39312
+A p=7 R=3 n=2 s=3 hist=380 windows=None bal_line=2280 bin_id=9120 rows=760 word_id=27360 wt_query=82080
+A p=4 R=3 n=2 s=3 hist=110 windows=None bal_line=660 bin_id=2640 no_survivor=50 rows=220 word_id=7920 wt_query=23760
+A p=5 R=2 n=3 s=3 hist=72 windows=None bal_line=288 bin_id=1152 rows=144 word_id=3456 wt_query=10368
+A total bal_line=24844 bin_id=117352 empty_class=120 no_survivor=5660 rows=11748 word_id=173000 wt_query=519000
+B windows(5,2,4,1,2) = True
+B pairs 12288 without survivors 4928 changed by renormalising 7360
+B bal_line=512 bin_id=3072 no_survivor=4928 rows=256 word_id=12288 wt_query=24576
+B charge: max p*count/#W ordinary = 71/125  narrow = 5/8
+C histories 120 zero bin t=0 deviation [Fraction(-1, 3)] odd bin t=0 deviation [Fraction(0, 1)] odd bin t=0 with ordinary centre at j=1 [Fraction(1, 3)]
+D windows(59,2,3,1,2) = True  40(n+1)<=3p: True  8j<=b: True  i<s: True
+D frozen (1, 2, 3) D vacant = 318703183/7030123170 0.045333940144892226 attained by [('word', 2, 4)] | D with pair = 29743/104430 0.28481279325864217 | pair value 17/30 centre 2964/3481
+D  checks bal_line=2 bin_id=24 rows=1 word_id=24 wt_query=48
+D  regime without extras: D' = 0.045333940144892226 < 1/10: True ; true D_j >= 1/10: True ; |delta| of the extra slot <= D' : False
+D frozen (2, 4, 6) D vacant = 8/59 0.13559322033898305 attained by [('bin', 0, 7), ('bin', 0, 8), ('bin', 0, 9), ('bin', 0, 10), ('bin', 0, 11)] | D with pair = 7858/17405 0.4514794599253088 | pair value 2/5 centre 2964/3481
+D  checks bal_line=2 bin_id=24 rows=1 word_id=24 wt_query=48
+D  regime without extras: D' = 0.13559322033898305 < 1/10: False ; true D_j >= 1/10: True ; |delta| of the extra slot <= D' : False
+D pair law: max marginal 1/30 <= 4/59: True ; injective: True ; arity 2 <= n=3; weighted centre so aligned is vacuous
+D charge: max p*count/#W ordinary = 58/59 0.9830508474576272  narrow = 101008/102689 0.9836301843430163

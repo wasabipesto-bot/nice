@@ -1,0 +1,148 @@
+start 2026-12-29T23:55:43Z module Check260 (warningAsError)
+free: total 15 avail 14
+f18be76dbead263e98b8a57f58cb905a209a83b6ca7777ba68ccc72f13c18942  mine/Check260.lean
+def Lumen.Taylor.remainder : ℕ → ℝ → ℝ → ℝ :=
+fun n t B => (4 * ↑n + 1) * t ^ 2 * B
+def Lumen.Taylor.clip : {p R r m : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Law.Lower p R r → ℕ → (Lumen.Energy.Words p R m → ℝ) → Lumen.Energy.Words p R m → ℝ :=
+fun {p R r m} [NeZero p] [NeZero R] x l f v => if Lumen.Continue.survives x v l then f v else 0
+def Lumen.Taylor.deltaPay : {p R r m : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Law.Lower p R r → Lumen.Family.Test p R → ℕ → ℝ → Lumen.Energy.Words p R m → ℝ :=
+fun {p R r m} [NeZero p] [NeZero R] x z i t v =>
+  Real.exp (t * Lumen.Moving.dev z i (Lumen.Law.path x v)) *
+    (Real.exp (t * Lumen.Moving.change z i (Lumen.Law.path x v)) - 1)
+def Lumen.Taylor.stepSize : ℕ → ℝ → ℝ :=
+fun a M => 2 * ↑a * (M + 1)
+def Lumen.Taylor.coeff : ℕ → ℝ → ℝ :=
+fun n M => Lumen.Absolute.constant n n + (4 * ↑n + 1) * Lumen.Taylor.stepSize n M * Lumen.Absolute.coarse n n
+def Lumen.Taylor.Small : ℕ → ℕ → ℝ → ℝ → Prop :=
+fun p n t M => (↑n + 1) * |t| * (Lumen.Taylor.stepSize n M / ↑p) ≤ 1 ∧ |t| + t ^ 2 ≤ ↑p
+def Lumen.Taylor.FineInputs : {p R : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Family.Test p R → Lumen.Law.Path p R → ℕ → ℕ → ℝ → Prop :=
+fun {p R} [NeZero p] [NeZero R] z d j n D =>
+  have u := Lumen.Family.density (p * R) j;
+  (∃ l u, Lumen.Narrow.Windows p R n l u) ∧
+    Lumen.Fine.Balanced d (2 * j) (2 * (n + 1)) u D ∧
+      Lumen.Avoid.WordTests p R n (Lumen.Avoid.alphabet d (2 * j)) u D ∧
+        Lumen.Tuple.distinct z ∧ Lumen.Tuple.aligned z (j + n) ∧ |Lumen.Moving.dev z j d| ≤ D
+@Lumen.Taylor.small_sign : ∀ {p n : ℕ} {t M : ℝ} {b : Bool},
+  Lumen.Taylor.Small p n t M → Lumen.Taylor.Small p n (Lumen.Family.sign t b) M
+'Lumen.Taylor.small_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.from_means : ∀ {p R r m k n : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t D M : ℝ}
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m),
+  k + (n + 1) ≤ m →
+    ∀ (z : Lumen.Family.Test p R),
+      Lumen.Absolute.ChargeBound z M →
+        z.arity ≤ n →
+          2 * (r + k + n + 1) ≤ p * R →
+            Lumen.Taylor.Small p n t M →
+              0 ≤ D →
+                (Lumen.Tuple.av x w k n fun v => |Lumen.Moving.change z (r + k + n) (Lumen.Law.path x v)|) ≤
+                    Lumen.Absolute.coarse n z.arity / (↑p * ↑R) →
+                  |(Lumen.Continue.run x
+                            (Lumen.Continue.mask x (k + n) fun v =>
+                              ↑(Lumen.Moving.change z (r + k + n) (Lumen.Law.path x v)))
+                            (n + 1) k w).re| ≤
+                      Lumen.Absolute.constant n z.arity * (D + 1 / ↑p) / (↑p * ↑R) →
+                    |(Lumen.Continue.run x
+                            (Lumen.Continue.mask x (k + n) fun v => ↑(Lumen.Taylor.deltaPay x z (r + k + n) t v))
+                            (n + 1) k w).re| ≤
+                      Real.exp (t * Lumen.Moving.dev z (r + k) (Lumen.Law.path x w)) *
+                        (Lumen.Taylor.coeff n M * (1 + |t| * D) / (↑p * ↑R))
+'Lumen.Taylor.from_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.weighted : ∀ {p R r m k n : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t D M : ℝ}
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m),
+  k + (n + 1) ≤ m →
+    p.Coprime R →
+      3 * (p / 2 + 2 * (n + 1)) ≤ 2 * p →
+        R ≤ p ^ n →
+          ∀ (z : Lumen.Family.Test p R),
+            Lumen.Absolute.ChargeBound z M →
+              z.arity ≤ n →
+                2 * (r + k + n + 1) ≤ p * R →
+                  Lumen.Taylor.Small p n t M →
+                    (0 < Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k) →
+                        D < 1 / 10 → Lumen.Taylor.FineInputs z (Lumen.Law.path x w) (r + k) n D) →
+                      have W := Lumen.Law.mass (Lumen.Law.path x w) (2 * r + 2 * k);
+                      |(↑W *
+                              Lumen.Continue.run x
+                                (Lumen.Continue.mask x (k + n) fun v => ↑(Lumen.Taylor.deltaPay x z (r + k + n) t v))
+                                (n + 1) k w).re| ≤
+                        W *
+                          (Real.exp (t * Lumen.Moving.dev z (r + k) (Lumen.Law.path x w)) *
+                            (Lumen.Taylor.coeff n M * (1 + |t| * D) / (↑p * ↑R)))
+'Lumen.Taylor.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.local_error : ∀ {a u : ℝ}, |a| ≤ 1 → |u| ≤ 1 → |Real.exp a * (Real.exp u - 1) - u| ≤ (4 * |a| + |u|) * |u|
+'Lumen.Taylor.local_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.scalar : ∀ {n : ℕ} {t B a b u : ℝ},
+  0 ≤ B →
+    |a - b| ≤ ↑n * B →
+      |u| ≤ B →
+        (↑n + 1) * |t| * B ≤ 1 →
+          |Real.exp (t * a) * (Real.exp (t * u) - 1) - Real.exp (t * b) * (t * u)| ≤
+            Real.exp (t * b) * (Lumen.Taylor.remainder n t B * |u|)
+'Lumen.Taylor.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.temperature : ∀ {p n : ℕ} {t M : ℝ},
+  8 ≤ ↑p → |t| ^ 3 ≤ ↑p → ((↑n + 1) * Lumen.Taylor.stepSize n M) ^ 2 ≤ ↑p → Lumen.Taylor.Small p n t M
+'Lumen.Taylor.temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.slot_bound : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t D M : ℝ} (z : Lumen.Family.Test p R)
+  (r m k n c y : ℕ) (b : Bool),
+  k + (n + 1) ≤ m →
+    p.Coprime R →
+      3 * (p / 2 + 2 * (n + 1)) ≤ 2 * p →
+        R ≤ p ^ n →
+          Lumen.Absolute.ChargeBound z M →
+            z.arity ≤ n →
+              2 * (r + k + n + 1) ≤ p * R →
+                Lumen.Taylor.Small p n t M →
+                  (have d := Lumen.Law.path (Lumen.Bins.low p R r m c y) (Lumen.Energy.words p R r m c y);
+                    0 < Lumen.Law.mass d (2 * r + 2 * k) → D < 1 / 10 → Lumen.Taylor.FineInputs z d (r + k) n D) →
+                    have d := Lumen.Law.path (Lumen.Bins.low p R r m c y) (Lumen.Energy.words p R r m c y);
+                    |Lumen.Moving.contribution z r m k n c y (Lumen.Family.sign t b)| ≤
+                      Lumen.Law.mass d (2 * r + 2 * k) *
+                        (Real.exp (Lumen.Family.sign t b * Lumen.Moving.dev z (r + k) d) *
+                          (Lumen.Taylor.coeff n M * (1 + |t| * D) / (↑p * ↑R)))
+'Lumen.Taylor.slot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.read_mask : ∀ {p R r m k n : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (x : Lumen.Law.Lower p R r)
+  (w : Lumen.Energy.Words p R m) (l : ℕ) (f : Lumen.Energy.Words p R m → ℝ),
+  (Lumen.Continue.run x (Lumen.Continue.mask x l fun v => ↑(f v)) (n + 1) k w).re =
+    Lumen.Tuple.av x w k n (Lumen.Taylor.clip x l f)
+'Lumen.Taylor.read_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.masked_linear : ∀ {p R r m k n : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t M : ℝ}
+  (x : Lumen.Law.Lower p R r) (w : Lumen.Energy.Words p R m),
+  k + (n + 1) ≤ m →
+    ∀ (z : Lumen.Family.Test p R),
+      Lumen.Absolute.ChargeBound z M →
+        2 * (r + k + n + 1) ≤ p * R →
+          (↑n + 1) * |t| * (2 * ↑z.arity * (M + 1) / ↑p) ≤ 1 →
+            have Z := fun v => Lumen.Moving.change z (r + k + n) (Lumen.Law.path x v);
+            have E := Real.exp (t * Lumen.Moving.dev z (r + k) (Lumen.Law.path x w));
+            have L := Lumen.Taylor.remainder n t (2 * ↑z.arity * (M + 1) / ↑p);
+            |Lumen.Tuple.av x w k n (Lumen.Taylor.clip x (k + n) (Lumen.Taylor.deltaPay x z (r + k + n) t)) -
+                  E * (t * Lumen.Tuple.av x w k n (Lumen.Taylor.clip x (k + n) Z))| ≤
+              E * (L * Lumen.Tuple.av x w k n fun v => |Z v|)
+'Lumen.Taylor.masked_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.absorb : ∀ {n : ℕ} {t D A E S L P C G p b : ℝ},
+  0 ≤ E →
+    0 ≤ P →
+      0 ≤ C →
+        0 ≤ G →
+          0 < p →
+            0 < b →
+              0 ≤ D →
+                |t| + t ^ 2 ≤ p →
+                  |A - E * (t * S)| ≤ E * (Lumen.Taylor.remainder n t (P / p) * L) →
+                    L ≤ C / b → |S| ≤ G * (D + 1 / p) / b → |A| ≤ E * ((G + (4 * ↑n + 1) * P * C) * (1 + |t| * D) / b)
+'Lumen.Taylor.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.coarse_mono : ∀ {n a : ℕ}, a ≤ n → Lumen.Absolute.coarse n a ≤ Lumen.Absolute.coarse n n
+'Lumen.Taylor.coarse_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.constant_mono : ∀ {n a : ℕ}, a ≤ n → Lumen.Absolute.constant n a ≤ Lumen.Absolute.constant n n
+'Lumen.Taylor.constant_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Taylor.coeff_le : ∀ {n : ℕ} {M : ℝ} {a : ℕ},
+  a ≤ n →
+    0 ≤ M →
+      Lumen.Absolute.constant n a + (4 * ↑n + 1) * Lumen.Taylor.stepSize a M * Lumen.Absolute.coarse n a ≤
+        Lumen.Taylor.coeff n M
+'Lumen.Taylor.coeff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 1.9 s, peak RSS 2.37 GiB (2487808 KiB), exit 0
+rc 0 end 2026-12-29T23:55:45Z

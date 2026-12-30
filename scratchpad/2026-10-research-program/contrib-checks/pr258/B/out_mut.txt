@@ -1,0 +1,21 @@
+# mutants: a mutant FAILS when the read-off of Balanced/WordTests at the mutant's own maximum fails,
+# or (for the deadline mutant) when an ordinary-centred test has a deadline <= i (Tuple.aligned)
+E mutant renorm D_changed=8908 readoff_FAIL=8908 rows=10244 rows_i_lt_s=10244 first: ((3, 2, 2), ((), 0, Fraction(2, 3), Fraction(3, 4)))
+E mutant early_ordinary D_changed=2292 aligned_FAIL=6706 rows=10244 rows_i_lt_s=10244 first: None
+E mutant zero_out D_changed=840 readoff_FAIL=588 rows=10244 rows_i_lt_s=10244 first: ((3, 2, 2), ((1, 2, 3, 4), 2, Fraction(2, 9), Fraction(1, 3)))
+E mutant zero_renorm D_changed=720 readoff_FAIL=480 rows=10244 rows_i_lt_s=10244 first: ((5, 2, 2), ((1, 2, 4, 6), 2, Fraction(9, 25), Fraction(2, 5)))
+E control (no mutant) rows=10244 rows_i_lt_s=10244
+F windows case p=5 R=2 n=4 (l,t)=(1, 2) ordinary max p*count/#W=71/125 narrow=5/8 (0.6250) coeff1 holds coeff4 holds
+F windows case p=7 R=2 n=4 (l,t)=(1, 2) ordinary max p*count/#W=232/343 narrow=413/600 (0.6883) coeff1 holds coeff4 holds
+F windows case p=9 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=8/9 narrow=333/364 (0.9148) coeff1 holds coeff4 holds
+F windows case p=9 R=2 n=4 (l,t)=(1, 2) ordinary max p*count/#W=541/729 narrow=153/205 (0.7463) coeff1 holds coeff4 holds
+F windows case p=11 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=10/11 narrow=88/95 (0.9263) coeff1 holds coeff4 holds
+F windows case p=13 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=12/13 narrow=1027/1098 (0.9353) coeff1 holds coeff4 holds
+F windows case p=15 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=14/15 narrow=1590/1687 (0.9425) coeff1 holds coeff4 holds
+F windows case p=17 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=16/17 narrow=2329/2456 (0.9483) coeff1 holds coeff4 holds
+F windows case p=19 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=18/19 narrow=3268/3429 (0.9530) coeff1 holds coeff4 holds
+F windows case p=21 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=20/21 narrow=4431/4630 (0.9570) coeff1 holds coeff4 holds
+F windows case p=23 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=22/23 narrow=5842/6083 (0.9604) coeff1 holds coeff4 holds
+F windows case p=25 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=24/25 narrow=1075/1116 (0.9633) coeff1 holds coeff4 holds
+F windows case p=27 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=26/27 narrow=9504/9841 (0.9658) coeff1 holds coeff4 holds
+F windows case p=29 R=2 n=3 (l,t)=(1, 2) ordinary max p*count/#W=28/29 narrow=11803/12194 (0.9679) coeff1 holds coeff4 holds

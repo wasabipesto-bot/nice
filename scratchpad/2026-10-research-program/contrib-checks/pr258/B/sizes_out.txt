@@ -1,0 +1,10 @@
+n=3 bin 0 (zero excluded): smallest p with standing word deviation <= 1/10 at j=0: 59 (n(n+1)/(2p) there = 0.1017); budget 40(n+1)<=3p gives p >= 54
+n=3 bin c != 0: smallest p with standing word deviation <= 1/10 at j=0: 30 (n(n+1)/(2p) there = 0.2000); budget 40(n+1)<=3p gives p >= 54
+n=10 bin 0 (zero excluded): smallest p with standing word deviation <= 1/10 at j=0: 526 (n(n+1)/(2p) there = 0.1046); budget 40(n+1)<=3p gives p >= 147
+n=10 bin c != 0: smallest p with standing word deviation <= 1/10 at j=0: 431 (n(n+1)/(2p) there = 0.1276); budget 40(n+1)<=3p gives p >= 147
+n=100 bin 0 (zero excluded): smallest p with standing word deviation <= 1/10 at j=0: 47965 (n(n+1)/(2p) there = 0.1053); budget 40(n+1)<=3p gives p >= 1347
+n=100 bin c != 0: smallest p with standing word deviation <= 1/10 at j=0: 47015 (n(n+1)/(2p) there = 0.1074); budget 40(n+1)<=3p gives p >= 1347
+n=800 bin 0 (zero excluded): smallest p with standing word deviation <= 1/10 at j=0: 3041255 (n(n+1)/(2p) there = 0.1054); budget 40(n+1)<=3p gives p >= 10680
+n=800 bin c != 0: smallest p with standing word deviation <= 1/10 at j=0: 3033661 (n(n+1)/(2p) there = 0.1056); budget 40(n+1)<=3p gives p >= 10680
+n=1129 bin 0 (zero excluded): smallest p with standing word deviation <= 1/10 at j=0: 6054685 (n(n+1)/(2p) there = 0.1054); budget 40(n+1)<=3p gives p >= 15067
+n=1129 bin c != 0: smallest p with standing word deviation <= 1/10 at j=0: 6043969 (n(n+1)/(2p) there = 0.1055); budget 40(n+1)<=3p gives p >= 15067

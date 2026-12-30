@@ -1,0 +1,252 @@
+start 2026-12-29T23:55:47Z module Check262 (warningAsError)
+free: total 15 avail 14
+b530b2ed3c14953b80e7857f33f738b12a1c0cf5591eeedd1c79171036b66e8d  mine/Check262.lean
+def Lumen.Average.nu : (p R : ℕ) → [NeZero p] → [NeZero R] → ℕ → ℕ → ℕ → (Lumen.Law.Path p R → ℝ) → ℝ :=
+fun p R [NeZero p] [NeZero R] j c a₀ f =>
+  Finset.univ.expect fun a =>
+    have d := Lumen.Adjacent.rootPath p R j 0 c (a₀ + p * ↑a);
+    Lumen.Law.mass d (2 * j) * f d
+def Lumen.Average.potential : {p R n s : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Family.Tests p R n s → ℕ → ℝ → Lumen.Law.Path p R → ℝ :=
+fun {p R n s} [NeZero p] [NeZero R] Z j t d => ∑ a, Real.exp (Lumen.Family.sign t a.1 * Lumen.Moving.dev (Z a.2) j d)
+def Lumen.Average.Step : {p R n s : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Family.Tests p R n s → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ → ℝ → Prop :=
+fun {p R n s} [NeZero p] [NeZero R] Z i c c' c₀ a₀ N t M =>
+  ∃ E,
+    0 ≤ E ∧
+      E ^ N ≤ 1 / ↑p ^ i ∧
+        Lumen.Average.nu p R (i + 1) c a₀ (Lumen.Average.potential Z (i + 1) t) ≤
+          Lumen.Average.nu p R i c' a₀ (Lumen.Average.potential Z i t) +
+              Lumen.Taylor.coeff n M / (↑p * ↑R) *
+                Lumen.Average.nu p R (i - n) c₀ a₀ (Lumen.Average.integrand Z (i - n) t) +
+            2 * E
+def Lumen.Average.integrand : {p R n s : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Family.Tests p R n s → ℕ → ℝ → Lumen.Law.Path p R → ℝ :=
+fun {p R n s} [NeZero p] [NeZero R] Z j t d =>
+  (1 + |t| * Lumen.Indexed.discrepancy Z j d) * Lumen.Average.potential Z j t d
+def Lumen.Average.PerSlot : {p R n s : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Family.Tests p R n s → ℕ → ℕ → ℕ → ℝ → ℝ → Prop :=
+fun {p R n s} [NeZero p] [NeZero R] Z i m c t K =>
+  have r := i + 1 - m;
+  have k := m - (n + 1);
+  ∀ (y : ℕ) (a : Lumen.Family.Slot p R n s),
+    have d := Lumen.Adjacent.rootPath p R r m c y;
+    Lumen.Moving.contribution (Z a.2) r m k n c y (Lumen.Family.sign t a.1) ≤
+      Lumen.Law.mass d (2 * r + 2 * k) *
+        (Real.exp (Lumen.Family.sign t a.1 * Lumen.Moving.dev (Z a.2) (r + k) d) *
+          (K * (1 + |t| * Lumen.Indexed.discrepancy Z (r + k) d) / (↑p * ↑R)))
+structure Lumen.Average.Data {p R : ℕ} (extra : Lumen.Indexed.Extras p R) (i n s : ℕ) (M : ℝ) : Prop
+number of parameters: 7
+fields:
+  Lumen.Average.Data.stop : 8 * s ≤ p * R
+  Lumen.Average.Data.live : i < s
+  Lumen.Average.Data.size : 4 ≤ M
+  Lumen.Average.Data.more : ∀ (a : Fin ((p * R) ^ 40)), Lumen.Indexed.Ready (extra a) n i M
+  Lumen.Average.Data.scale : ((↑n + 1) * Lumen.Taylor.stepSize n M) ^ 2 ≤ ↑p
+constructor:
+  Lumen.Average.Data.mk {p R : ℕ} {extra : Lumen.Indexed.Extras p R} {i n s : ℕ} {M : ℝ} (stop : 8 * s ≤ p * R)
+    (live : i < s) (size : 4 ≤ M) (more : ∀ (a : Fin ((p * R) ^ 40)), Lumen.Indexed.Ready (extra a) n i M)
+    (scale : ((↑n + 1) * Lumen.Taylor.stepSize n M) ^ 2 ≤ ↑p) : Lumen.Average.Data extra i n s M
+structure Lumen.Average.Conditions {p R : ℕ} (extra : Lumen.Indexed.Extras p R) (i n s : ℕ) (t M : ℝ) : Prop
+number of parameters: 8
+fields:
+  Lumen.Average.Conditions.windows : ∃ l u, Lumen.Narrow.Windows p R n l u
+  Lumen.Average.Conditions.length : 1 ≤ n
+  Lumen.Average.Conditions.budget : 20 * (2 * (n + 1)) ≤ 3 * p
+  Lumen.Average.Conditions.depth : 8 * (i - n) ≤ p * R
+  Lumen.Average.Conditions.live : i < s
+  Lumen.Average.Conditions.size : 4 ≤ M
+  Lumen.Average.Conditions.more : ∀ (a : Fin ((p * R) ^ 40)), Lumen.Indexed.Ready (extra a) n i M
+  Lumen.Average.Conditions.small : Lumen.Taylor.Small p n t M
+constructor:
+  Lumen.Average.Conditions.mk {p R : ℕ} {extra : Lumen.Indexed.Extras p R} {i n s : ℕ} {t M : ℝ}
+    (windows : ∃ l u, Lumen.Narrow.Windows p R n l u) (length : 1 ≤ n) (budget : 20 * (2 * (n + 1)) ≤ 3 * p)
+    (depth : 8 * (i - n) ≤ p * R) (live : i < s) (size : 4 ≤ M)
+    (more : ∀ (a : Fin ((p * R) ^ 40)), Lumen.Indexed.Ready (extra a) n i M) (small : Lumen.Taylor.Small p n t M) :
+    Lumen.Average.Conditions extra i n s t M
+@Lumen.Average.local_bound : ∀ {p R i n m s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t M : ℝ}
+  (extra : Lumen.Indexed.Extras p R),
+  p.Coprime R →
+    Lumen.Average.Conditions extra i n s t M →
+      n + 1 ≤ m →
+        m ≤ i + 1 → ∀ (c : ℕ), Lumen.Average.PerSlot (Lumen.Indexed.family n s extra) i m c t (Lumen.Taylor.coeff n M)
+'Lumen.Average.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.bound_T : ∀ {p R i n m s c c₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t M : ℝ}
+  (extra : Lumen.Indexed.Extras p R),
+  p.Coprime R →
+    Lumen.Average.Conditions extra i n s t M →
+      n + 1 ≤ m →
+        m ≤ i + 1 →
+          R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)] →
+            R ^ (i - n) * c₀ ≡ 1 [MOD p ^ (i - n)] →
+              ∀ (a₀ : ℕ),
+                have Z := Lumen.Indexed.family n s extra;
+                Lumen.Moving.changes i m c a₀ t Z ≤
+                  Lumen.Taylor.coeff n M / (↑p * ↑R) *
+                    Lumen.Average.nu p R (i - n) c₀ a₀ (Lumen.Average.integrand Z (i - n) t)
+'Lumen.Average.bound_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.potential_eq : ∀ {p R j n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t : ℝ}
+  (Z : Lumen.Family.Tests p R n s) {d e : Lumen.Law.Path p R},
+  Lumen.Adjacent.agree d e (2 * j) → Lumen.Average.potential Z j t d = Lumen.Average.potential Z j t e
+'Lumen.Average.potential_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.lower_agree : ∀ {p R j k m r c c₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R],
+  p.Coprime R →
+    r + k = j →
+      k ≤ m →
+        R ^ (r + m) * c ≡ 1 [MOD p ^ (r + m)] →
+          R ^ j * c₀ ≡ 1 [MOD p ^ j] →
+            ∀ (y : ℕ),
+              Lumen.Adjacent.agree (Lumen.Adjacent.rootPath p R r m c y) (Lumen.Adjacent.rootPath p R j 0 c₀ y) (2 * j)
+'Lumen.Average.lower_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.observed_slot : ∀ {p R j m c c₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (z : Lumen.Family.Test p R)
+  (t : ℝ) (a₀ : ℕ),
+  p.Coprime R →
+    m ≤ j →
+      R ^ j * c ≡ 1 [MOD p ^ j] →
+        R ^ j * c₀ ≡ 1 [MOD p ^ j] →
+          (Lumen.Law.observed p R (j - m) m c a₀ (Lumen.Moving.payoff z j t)).re =
+            Lumen.Average.nu p R j c₀ a₀ fun d => Real.exp (t * Lumen.Moving.dev z j d)
+'Lumen.Average.observed_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.original : ∀ {p R j n m s c c₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R]
+  (Z : Lumen.Family.Tests p R n s) (t : ℝ) (a₀ : ℕ),
+  p.Coprime R →
+    m ≤ j →
+      R ^ j * c ≡ 1 [MOD p ^ j] →
+        R ^ j * c₀ ≡ 1 [MOD p ^ j] →
+          Lumen.Moving.originalSum j m c a₀ t Z = Lumen.Average.nu p R j c₀ a₀ (Lumen.Average.potential Z j t)
+'Lumen.Average.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.six : ∀ {p R i n m s c c' c₀ a₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t M : ℝ} {m' N : ℕ}
+  (extra : Lumen.Indexed.Extras p R),
+  p.Coprime R →
+    Lumen.Average.Conditions extra i n s t M →
+      n + 1 ≤ m →
+        m ≤ i + 1 →
+          m' ≤ i →
+            R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)] →
+              R ^ i * c' ≡ 1 [MOD p ^ i] →
+                R ^ (i - n) * c₀ ≡ 1 [MOD p ^ (i - n)] →
+                  Lumen.Moving.Estimate i m m' c c' a₀ N t (Lumen.Indexed.family n s extra) →
+                    Lumen.Average.Step (Lumen.Indexed.family n s extra) i c c' c₀ a₀ N t M
+'Lumen.Average.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.fixed : ∀ {p R i s c c' c₀ a₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M K : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (u : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      a₀.Coprime p →
+        a₀ < p →
+          p.Coprime R →
+            R ^ 2 ≤ p ^ 15 →
+              s ≤ p * R →
+                2 * (i + 1) ≤ p * R →
+                  Lumen.Family.Depth p i →
+                    Lumen.Family.Ready p 1 (9 * (800 + 46)) →
+                      R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)] →
+                        R ^ i * c' ≡ 1 [MOD p ^ i] →
+                          R ^ (i - 800) * c₀ ≡ 1 [MOD p ^ (i - 800)] →
+                            0 ≤ K →
+                              K ≤ Real.log ↑p / 100 →
+                                Lumen.Average.Conditions extra i 800 s (Lumen.Family.temperature p (p * R) s u K) M →
+                                  Lumen.Average.Step (Lumen.Indexed.family 800 s extra) i c c' c₀ a₀ 1000
+                                    (Lumen.Family.temperature p (p * R) s u K) M
+'Lumen.Average.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.growing_step : ∀ {p R i s c c' c₀ a₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M K : ℝ} {A : ℕ}
+  (extra : Lumen.Indexed.Extras p R) (u : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      a₀.Coprime p →
+        a₀ < p →
+          p.Coprime R →
+            R ≤ p ^ A →
+              s ≤ p * R →
+                2 * (i + 1) ≤ p * R →
+                  Lumen.Family.Depth p i →
+                    Lumen.Family.Ready p (A + 1) ((A + 1) * (Lumen.Family.block A + 46)) →
+                      R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)] →
+                        R ^ i * c' ≡ 1 [MOD p ^ i] →
+                          R ^ (i - Lumen.Family.block A) * c₀ ≡ 1 [MOD p ^ (i - Lumen.Family.block A)] →
+                            0 ≤ K →
+                              K ≤ Real.log ↑p / 100 →
+                                Lumen.Average.Conditions extra i (Lumen.Family.block A) s
+                                    (Lumen.Family.temperature p (p * R) s u K) M →
+                                  Lumen.Average.Step (Lumen.Indexed.family (Lumen.Family.block A) s extra) i c c' c₀ a₀
+                                    (1000 * (A + 1)) (Lumen.Family.temperature p (p * R) s u K) M
+'Lumen.Average.growing_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.schedule : ∀ {p n s : ℕ} {M K : ℝ} {b : ℕ},
+  8 ≤ p →
+    0 < b →
+      s ≤ b →
+        0 ≤ K →
+          K ≤ Real.log ↑p / 100 →
+            ((↑n + 1) * Lumen.Taylor.stepSize n M) ^ 2 ≤ ↑p →
+              ∀ (u : ℕ), Lumen.Taylor.Small p n (Lumen.Family.temperature p b s u K) M
+'Lumen.Average.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.budget : ∀ {p n N L : ℕ},
+  0 < p → Lumen.Family.Ready p N L → 1 ≤ N → n + 1 ≤ L → 20 * (2 * (n + 1)) ≤ 3 * p
+'Lumen.Average.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.fixed_record : ∀ {p R i s c c' c₀ a₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M K : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (u : ℕ),
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ^ 2 ≤ p ^ 15 →
+            Lumen.Family.Depth p i →
+              Lumen.Family.Ready p 1 (9 * (800 + 46)) →
+                R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)] →
+                  R ^ i * c' ≡ 1 [MOD p ^ i] →
+                    R ^ (i - 800) * c₀ ≡ 1 [MOD p ^ (i - 800)] →
+                      0 ≤ K →
+                        K ≤ Real.log ↑p / 100 →
+                          Lumen.Average.Data extra i 800 s M →
+                            Lumen.Average.Step (Lumen.Indexed.family 800 s extra) i c c' c₀ a₀ 1000
+                              (Lumen.Family.temperature p (p * R) s u K) M
+'Lumen.Average.fixed_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.growing_record : ∀ {p R i s c c' c₀ a₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M K : ℝ} {A : ℕ}
+  (extra : Lumen.Indexed.Extras p R) (u : ℕ),
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ≤ p ^ A →
+            Lumen.Family.Depth p i →
+              Lumen.Family.Ready p (A + 1) ((A + 1) * (Lumen.Family.block A + 46)) →
+                R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)] →
+                  R ^ i * c' ≡ 1 [MOD p ^ i] →
+                    R ^ (i - Lumen.Family.block A) * c₀ ≡ 1 [MOD p ^ (i - Lumen.Family.block A)] →
+                      0 ≤ K →
+                        K ≤ Real.log ↑p / 100 →
+                          Lumen.Average.Data extra i (Lumen.Family.block A) s M →
+                            Lumen.Average.Step (Lumen.Indexed.family (Lumen.Family.block A) s extra) i c c' c₀ a₀
+                              (1000 * (A + 1)) (Lumen.Family.temperature p (p * R) s u K) M
+'Lumen.Average.growing_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.discrepancy_eq : ∀ {p R j n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (Z : Lumen.Family.Tests p R n s)
+  {d e : Lumen.Law.Path p R},
+  Lumen.Adjacent.agree d e (2 * j) → Lumen.Indexed.discrepancy Z j d = Lumen.Indexed.discrepancy Z j e
+'Lumen.Average.discrepancy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.sum_root : ∀ {p R i n m s c c₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t K : ℝ}
+  (Z : Lumen.Family.Tests p R n s),
+  p.Coprime R →
+    n + 1 ≤ m →
+      m ≤ i + 1 →
+        R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)] →
+          R ^ (i - n) * c₀ ≡ 1 [MOD p ^ (i - n)] →
+            Lumen.Average.PerSlot Z i m c t K →
+              ∀ (y : ℕ),
+                have d := Lumen.Adjacent.rootPath p R (i - n) 0 c₀ y;
+                ∑ a, Lumen.Moving.contribution (Z a.2) (i + 1 - m) m (m - (n + 1)) n c y (Lumen.Family.sign t a.1) ≤
+                  K / (↑p * ↑R) * (Lumen.Law.mass d (2 * (i - n)) * Lumen.Average.integrand Z (i - n) t d)
+'Lumen.Average.sum_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Average.sum_changes : ∀ {p R i n m s c c₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t K : ℝ}
+  (Z : Lumen.Family.Tests p R n s),
+  p.Coprime R →
+    n + 1 ≤ m →
+      m ≤ i + 1 →
+        R ^ (i + 1) * c ≡ 1 [MOD p ^ (i + 1)] →
+          R ^ (i - n) * c₀ ≡ 1 [MOD p ^ (i - n)] →
+            Lumen.Average.PerSlot Z i m c t K →
+              ∀ (a₀ : ℕ),
+                Lumen.Moving.changes i m c a₀ t Z ≤
+                  K / (↑p * ↑R) * Lumen.Average.nu p R (i - n) c₀ a₀ (Lumen.Average.integrand Z (i - n) t)
+'Lumen.Average.sum_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.38 GiB (2493344 KiB), exit 0
+rc 0 end 2026-12-29T23:55:49Z

@@ -1,0 +1,21 @@
+=== rone 53 1 6 2 1/2,1,5/2 fine
+# rone p=53 n=1 s=6 slots=935480596774678503001801362972812283024661354043792689825893575512810 extras=2 coeff(n,4)=19560 t=1/2,1,5/2
+j=0 i=1 roots=1 positive=1 t=1/2: T=1.396887e-04 (C/b)nu[(1+|t|D)V]=6.970046e+71 holds=True D<1/10 at 1 positive roots  K'=T*b/nu=3.920e-72  K' without padding=3.334e-04  per-slot K' max=8.014e-03  coeff=1.956e+04
+j=0 i=1 roots=1 positive=1 t=1: T=5.589931e-04 (C/b)nu[(1+|t|D)V]=7.035187e+71 holds=True D<1/10 at 1 positive roots  K'=T*b/nu=1.554e-71  K' without padding=1.322e-03  per-slot K' max=2.335e-02  coeff=1.956e+04
+j=0 i=1 roots=1 positive=1 t=5/2: T=3.504173e-03 (C/b)nu[(1+|t|D)V]=7.230609e+71 holds=True D<1/10 at 1 positive roots  K'=T*b/nu=9.479e-71  K' without padding=8.054e-03  per-slot K' max=1.135e-01  coeff=1.956e+04
+j=1 i=2 roots=1 positive=1 t=1/2: T=1.506820e-04 (C/b)nu[(1+|t|D)V]=7.382677e+71 holds=True D<1/10 at 1 positive roots  K'=T*b/nu=3.992e-72  K' without padding=3.395e-04  per-slot K' max=1.729e-02  coeff=1.956e+04
+j=1 i=2 roots=1 positive=1 t=1: T=6.029428e-04 (C/b)nu[(1+|t|D)V]=7.451674e+71 holds=True D<1/10 at 1 positive roots  K'=T*b/nu=1.583e-71  K' without padding=1.346e-03  per-slot K' max=4.199e-02  coeff=1.956e+04
+j=1 i=2 roots=1 positive=1 t=5/2: T=3.777821e-03 (C/b)nu[(1+|t|D)V]=7.658665e+71 holds=True D<1/10 at 1 positive roots  K'=T*b/nu=9.648e-71  K' without padding=8.198e-03  per-slot K' max=1.609e-01  coeff=1.956e+04
+j=2 i=3 roots=53 positive=48 t=1/2: T=1.370793e-04 (C/b)nu[(1+|t|D)V]=7.687531e+71 holds=True D<1/10 at 47 positive roots  K'=T*b/nu=3.488e-72  K' without padding=2.966e-04  per-slot K' max=1.359e-01  coeff=1.956e+04
+j=2 i=3 roots=53 positive=48 t=1: T=5.485435e-04 (C/b)nu[(1+|t|D)V]=7.780776e+71 holds=True D<1/10 at 47 positive roots  K'=T*b/nu=1.379e-71  K' without padding=1.173e-03  per-slot K' max=2.593e-01  coeff=1.956e+04
+j=2 i=3 roots=53 positive=48 t=5/2: T=3.438329e-03 (C/b)nu[(1+|t|D)V]=8.060509e+71 holds=True D<1/10 at 47 positive roots  K'=T*b/nu=8.344e-71  K' without padding=7.087e-03  per-slot K' max=5.727e-01  coeff=1.956e+04
+exit 0
+=== rone 101 2 6 2 1/2,1 fine
+# rone p=101 n=2 s=6 slots=148886373358822087497126463801738296202951256788286744534662595050969228887804010 extras=3 coeff(n,4)=1.10884e+06 t=1/2,1
+j=0 i=2 roots=1 positive=1 t=1/2: T=2.255873e-05 (C/b)nu[(1+|t|D)V]=3.317363e+84 holds=True D<1/10 at 1 positive roots  K'=T*b/nu=7.540e-84  K' without padding=9.355e-05  per-slot K' max=2.929e-02  coeff=1.109e+06
+j=0 i=2 roots=1 positive=1 t=1: T=9.024901e-05 (C/b)nu[(1+|t|D)V]=3.365594e+84 holds=True D<1/10 at 1 positive roots  K'=T*b/nu=2.973e-83  K' without padding=3.689e-04  per-slot K' max=5.779e-02  coeff=1.109e+06
+j=1 i=3 roots=1 positive=1 t=1/2: T=7.432902e-06 (C/b)nu[(1+|t|D)V]=3.427384e+84 holds=True D<1/10 at 1 positive roots  K'=T*b/nu=2.405e-84  K' without padding=2.983e-05  per-slot K' max=3.427e-02  coeff=1.109e+06
+j=1 i=3 roots=1 positive=1 t=1: T=2.976343e-05 (C/b)nu[(1+|t|D)V]=3.486240e+84 holds=True D<1/10 at 1 positive roots  K'=T*b/nu=9.467e-84  K' without padding=1.174e-04  per-slot K' max=6.876e-02  coeff=1.109e+06
+j=2 i=4 roots=101 positive=96 t=1/2: T=5.765889e-06 (C/b)nu[(1+|t|D)V]=3.493876e+84 holds=True D<1/10 at 95 positive roots  K'=T*b/nu=1.830e-84  K' without padding=2.270e-05  per-slot K' max=1.085e-01  coeff=1.109e+06
+j=2 i=4 roots=101 positive=96 t=1: T=2.308551e-05 (C/b)nu[(1+|t|D)V]=3.551897e+84 holds=True D<1/10 at 95 positive roots  K'=T*b/nu=7.207e-84  K' without padding=8.940e-05  per-slot K' max=2.068e-01  coeff=1.109e+06
+exit 0

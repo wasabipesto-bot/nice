@@ -1,0 +1,190 @@
+=== table 11 2 2 8 2 4
+# table p=11 R=2 n=2 s=8 a0=2 slots(non-vacant)=30 vacant=497630777616951325132715326372819220817654565543346176
+j roots posmass zeromass exps_pos | mass_seq=bins path_checks orig_checks sum_checks | mutants
+0 1 1 0 17 | 1 0 okx2 okx1 | pj:same twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:same
+1 1 1 0 27 | 1 1 okx4 okx2 | pj:FAIL twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+2 11 6 5 57 | 11 11 okx6 okx2 | pj:FAIL twosign:FAIL Dother:FAIL Vother:FAIL nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+3 121 34 87 115 | 121 121 okx8 okx2 | pj:FAIL twosign:FAIL Dother:FAIL Vother:FAIL nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+4 1331 74 1257 107 | 1331 1331 okx10 okx2 | pj:FAIL twosign:FAIL Dother:FAIL Vother:FAIL nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+exit 0
+=== table 11 2 2 8 2 4 extra
+# table p=11 R=2 n=2 s=8 a0=2 slots(non-vacant)=32 vacant=497630777616951325132715326372819220817654565543346174
+j roots posmass zeromass exps_pos | mass_seq=bins path_checks orig_checks sum_checks | mutants
+0 1 1 0 17 | 1 0 okx2 okx1 | pj:same twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:same
+1 1 1 0 31 | 1 1 okx4 okx2 | pj:FAIL twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+2 11 6 5 63 | 11 11 okx6 okx2 | pj:FAIL twosign:FAIL Dother:FAIL Vother:FAIL nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+3 121 34 87 123 | 121 121 okx8 okx2 | pj:FAIL twosign:FAIL Dother:FAIL Vother:FAIL nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+4 1331 74 1257 115 | 1331 1331 okx10 okx2 | pj:FAIL twosign:FAIL Dother:FAIL Vother:FAIL nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+exit 0
+=== table 5 2 1 4 2 3
+# table p=5 R=2 n=1 s=4 a0=2 slots(non-vacant)=16 vacant=10000000000000000000000000000000000000000
+j roots posmass zeromass exps_pos | mass_seq=bins path_checks orig_checks sum_checks | mutants
+0 1 1 0 5 | 1 0 okx2 okx1 | pj:same twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:same
+1 1 1 0 7 | 1 1 okx4 okx2 | pj:FAIL twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+2 5 0 5 0 | 5 5 okx0 okx0 | pj:same twosign:same Dother:same Vother:same nopad:same Ddepth+1:same orig_pj:same
+3 25 0 25 0 | 25 25 okx0 okx0 | pj:same twosign:same Dother:same Vother:same nopad:same Ddepth+1:same orig_pj:same
+exit 0
+=== table 7 3 1 6 3 4
+# table p=7 R=3 n=1 s=6 a0=3 slots(non-vacant)=33 vacant=77405494483928356601681434130536198019976749447352801
+j roots posmass zeromass exps_pos | mass_seq=bins path_checks orig_checks sum_checks | mutants
+0 1 1 0 5 | 1 0 okx2 okx1 | pj:same twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:same
+1 1 1 0 11 | 1 1 okx4 okx2 | pj:FAIL twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+2 7 4 3 19 | 7 7 okx6 okx2 | pj:FAIL twosign:FAIL Dother:FAIL Vother:FAIL nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+3 49 12 37 19 | 49 49 okx8 okx2 | pj:FAIL twosign:FAIL Dother:FAIL Vother:FAIL nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+4 343 23 320 19 | 343 343 okx10 okx2 | pj:FAIL twosign:FAIL Dother:FAIL Vother:FAIL nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+exit 0
+=== table 13 1 2 8 5 3
+# table p=13 R=1 n=2 s=8 a0=5 slots(non-vacant)=11 vacant=361188648084531445929920877641340156544317601
+j roots posmass zeromass exps_pos | mass_seq=bins path_checks orig_checks sum_checks | mutants
+0 1 1 0 5 | 1 0 okx2 okx1 | pj:same twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:same
+1 1 1 0 5 | 1 1 okx4 okx2 | pj:FAIL twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+2 13 8 5 5 | 13 13 okx6 okx2 | pj:FAIL twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+3 169 31 138 5 | 169 169 okx8 okx2 | pj:FAIL twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+exit 0
+=== table 9 2 1 5 2 3
+# table p=9 R=2 n=1 s=5 a0=2 slots(non-vacant)=18 vacant=162517526629032594911616322214684076451054145765376
+j roots posmass zeromass exps_pos | mass_seq=bins path_checks orig_checks sum_checks | mutants
+0 1 1 0 5 | 1 0 okx2 okx1 | pj:same twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:same
+1 1 1 0 7 | 1 1 okx4 okx2 | pj:FAIL twosign:FAIL Dother:same Vother:same nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+2 9 4 5 17 | 9 9 okx6 okx2 | pj:FAIL twosign:FAIL Dother:FAIL Vother:FAIL nopad:FAIL Ddepth+1:FAIL orig_pj:FAIL
+3 81 0 81 0 | 81 81 okx0 okx0 | pj:same twosign:same Dother:same Vother:same nopad:same Ddepth+1:same orig_pj:same
+exit 0
+=== T 11 1 1 6 2 3
+# T p=11 R=1 n=1 s=6 a0=2 tests=9 vacant=452592555681759518058893560348969204658401 coeff(n,4)=19560
+j=0 i=1 roots=1 zero_mass=0 leaves=10080 J=0 leaves=0 Z-identity checks=90720 T orders equal=True T exps=0 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=0.000000e+00 nu_j[(1+|t|D)V]=9.257575e+41 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=0.5: T=0.000000e+00 nu_j[(1+|t|D)V]=9.463299e+41 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=1.0: T=0.000000e+00 nu_j[(1+|t|D)V]=9.874747e+41 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=2.0: T=0.000000e+00 nu_j[(1+|t|D)V]=1.069764e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=4.0: T=0.000000e+00 nu_j[(1+|t|D)V]=1.234343e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+j=1 i=2 roots=1 zero_mass=0 leaves=3360 J=0 leaves=0 Z-identity checks=30240 T orders equal=True T exps=0 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=0.000000e+00 nu_j[(1+|t|D)V]=1.244630e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=0.5: T=0.000000e+00 nu_j[(1+|t|D)V]=1.272288e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=1.0: T=0.000000e+00 nu_j[(1+|t|D)V]=1.327605e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=2.0: T=0.000000e+00 nu_j[(1+|t|D)V]=1.438239e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=4.0: T=0.000000e+00 nu_j[(1+|t|D)V]=1.659506e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+j=2 i=3 roots=11 zero_mass=5 leaves=4320 J=0 leaves=4320 Z-identity checks=0 T orders equal=True T exps=0 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=0.000000e+00 nu_j[(1+|t|D)V]=1.466885e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=0.5: T=0.000000e+00 nu_j[(1+|t|D)V]=1.499482e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=1.0: T=0.000000e+00 nu_j[(1+|t|D)V]=1.564677e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=2.0: T=0.000000e+00 nu_j[(1+|t|D)V]=1.695067e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=4.0: T=0.000000e+00 nu_j[(1+|t|D)V]=1.955846e+42 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+j=3 i=4 roots=121 zero_mass=121 leaves=0 J=0 leaves=0 Z-identity checks=0 T orders equal=True T exps=0 (vacant slots: delta = 0 and Z = 0, contribution 0)
+exit 0
+=== T 7 2 1 6 3 3
+# T p=7 R=2 n=1 s=6 a0=3 tests=20 vacant=7000376965910699630056503868178506524997451776 coeff(n,4)=19560
+j=0 i=1 roots=1 zero_mass=0 leaves=1656 J=0 leaves=0 Z-identity checks=33120 T orders equal=True T exps=29 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=1.001118e-02 nu_j[(1+|t|D)V]=1.487580e+46 K'(=T*b/nu)=9.421777e-48 K'(no padding)=3.296636e-03 per-slot K max=1.912469e-01 coeff/K'(no padding)=5.933e+06
+  t=0.5: T=4.021746e-02 nu_j[(1+|t|D)V]=1.575085e+46 K'(=T*b/nu)=3.574693e-47 K'(no padding)=1.249446e-02 per-slot K max=3.669605e-01 coeff/K'(no padding)=1.565e+06
+  t=1.0: T=1.636559e-01 nu_j[(1+|t|D)V]=1.750094e+46 K'(=T*b/nu)=1.309177e-46 K'(no padding)=4.556580e-02 per-slot K max=6.804529e-01 coeff/K'(no padding)=4.293e+05
+  t=2.0: T=7.006483e-01 nu_j[(1+|t|D)V]=2.100113e+46 K'(=T*b/nu)=4.670737e-46 K'(no padding)=1.598373e-01 per-slot K max=1.195949e+00 coeff/K'(no padding)=1.224e+05
+  t=4.0: T=3.642551e+00 nu_j[(1+|t|D)V]=2.800151e+46 K'(=T*b/nu)=1.821177e-45 K'(no padding)=5.825383e-01 per-slot K max=2.967084e+00 coeff/K'(no padding)=3.358e+04
+j=1 i=2 roots=1 zero_mass=0 leaves=1488 J=0 leaves=0 Z-identity checks=29760 T orders equal=True T exps=25 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=1.586395e-02 nu_j[(1+|t|D)V]=2.586250e+46 K'(=T*b/nu)=8.587542e-48 K'(no padding)=3.000822e-03 per-slot K max=2.006977e-01 coeff/K'(no padding)=6.518e+06
+  t=0.5: T=6.363151e-02 nu_j[(1+|t|D)V]=2.885711e+46 K'(=T*b/nu)=3.087077e-47 K'(no padding)=1.073397e-02 per-slot K max=3.910781e-01 coeff/K'(no padding)=1.822e+06
+  t=1.0: T=2.573669e-01 nu_j[(1+|t|D)V]=3.484632e+46 K'(=T*b/nu)=1.034008e-46 K'(no padding)=3.524762e-02 per-slot K max=7.611237e-01 coeff/K'(no padding)=5.549e+05
+  t=2.0: T=1.076861e+00 nu_j[(1+|t|D)V]=4.682474e+46 K'(=T*b/nu)=3.219678e-46 K'(no padding)=1.014852e-01 per-slot K max=1.536137e+00 coeff/K'(no padding)=1.927e+05
+  t=4.0: T=5.202849e+00 nu_j[(1+|t|D)V]=7.078159e+46 K'(=T*b/nu)=1.029080e-45 K'(no padding)=2.402340e-01 per-slot K max=3.562522e+00 coeff/K'(no padding)=8.142e+04
+j=2 i=3 roots=7 zero_mass=0 leaves=2532 J=0 leaves=1368 Z-identity checks=23280 T orders equal=True T exps=17 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=6.635196e-03 nu_j[(1+|t|D)V]=2.922009e+46 K'(=T*b/nu)=3.179071e-48 K'(no padding)=1.111931e-03 per-slot K max=4.457625e-01 coeff/K'(no padding)=1.759e+07
+  t=0.5: T=2.654932e-02 nu_j[(1+|t|D)V]=3.176097e+46 K'(=T*b/nu)=1.170274e-47 K'(no padding)=4.084363e-03 per-slot K max=8.665460e-01 coeff/K'(no padding)=4.789e+06
+  t=1.0: T=1.063274e-01 nu_j[(1+|t|D)V]=3.684272e+46 K'(=T*b/nu)=4.040375e-47 K'(no padding)=1.397946e-02 per-slot K max=1.672021e+00 coeff/K'(no padding)=1.399e+06
+  t=2.0: T=4.269721e-01 nu_j[(1+|t|D)V]=4.700623e+46 K'(=T*b/nu)=1.271663e-46 K'(no padding)=4.249277e-02 per-slot K max=3.566424e+00 coeff/K'(no padding)=4.603e+05
+  t=4.0: T=1.703641e+00 nu_j[(1+|t|D)V]=6.733326e+46 K'(=T*b/nu)=3.542229e-46 K'(no padding)=1.027921e-01 per-slot K max=1.123413e+01 coeff/K'(no padding)=1.903e+05
+j=3 i=4 roots=49 zero_mass=39 leaves=832 J=0 leaves=832 Z-identity checks=0 T orders equal=True T exps=0 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=0.000000e+00 nu_j[(1+|t|D)V]=1.448300e+46 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=0.5: T=0.000000e+00 nu_j[(1+|t|D)V]=1.562640e+46 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=1.0: T=0.000000e+00 nu_j[(1+|t|D)V]=1.791319e+46 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=2.0: T=0.000000e+00 nu_j[(1+|t|D)V]=2.248677e+46 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=4.0: T=0.000000e+00 nu_j[(1+|t|D)V]=3.163393e+46 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+exit 0
+=== T 5 3 1 5 2 3 extra
+# T p=5 R=3 n=1 s=5 a0=2 tests=32 vacant=110573323209400121422731899656355381011962890623 coeff(n,4)=19560
+j=0 i=1 roots=1 zero_mass=0 leaves=400 J=0 leaves=0 Z-identity checks=12800 T orders equal=True T exps=34 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=2.147415e-02 nu_j[(1+|t|D)V]=2.487900e+47 K'(=T*b/nu)=1.294715e-48 K'(no padding)=4.471465e-03 per-slot K max=4.398014e-01 coeff/K'(no padding)=4.374e+06
+  t=0.5: T=8.554542e-02 nu_j[(1+|t|D)V]=2.764333e+47 K'(=T*b/nu)=4.641920e-48 K'(no padding)=1.600653e-02 per-slot K max=7.864972e-01 coeff/K'(no padding)=1.222e+06
+  t=1.0: T=3.361761e-01 nu_j[(1+|t|D)V]=3.317200e+47 K'(=T*b/nu)=1.520150e-47 K'(no padding)=5.209110e-02 per-slot K max=1.539712e+00 coeff/K'(no padding)=3.755e+05
+  t=2.0: T=1.221907e+00 nu_j[(1+|t|D)V]=4.422933e+47 K'(=T*b/nu)=4.143994e-47 K'(no padding)=1.383893e-01 per-slot K max=4.277558e+00 coeff/K'(no padding)=1.413e+05
+  t=4.0: T=6.240984e-01 nu_j[(1+|t|D)V]=6.634399e+47 K'(=T*b/nu)=1.411051e-47 K'(no padding)=4.202769e-02 per-slot K max=1.723354e+01 coeff/K'(no padding)=4.654e+05
+j=1 i=2 roots=1 zero_mass=0 leaves=172 J=0 leaves=172 Z-identity checks=0 T orders equal=True T exps=0 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=0.000000e+00 nu_j[(1+|t|D)V]=5.605453e+47 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=0.5: T=0.000000e+00 nu_j[(1+|t|D)V]=6.603685e+47 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=1.0: T=0.000000e+00 nu_j[(1+|t|D)V]=8.600147e+47 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=2.0: T=0.000000e+00 nu_j[(1+|t|D)V]=1.259307e+48 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=4.0: T=0.000000e+00 nu_j[(1+|t|D)V]=2.057892e+48 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+j=2 i=3 roots=5 zero_mass=5 leaves=0 J=0 leaves=0 Z-identity checks=0 T orders equal=True T exps=0 (vacant slots: delta = 0 and Z = 0, contribution 0)
+j=3 i=4 roots=25 zero_mass=25 leaves=0 J=0 leaves=0 Z-identity checks=0 T orders equal=True T exps=0 (vacant slots: delta = 0 and Z = 0, contribution 0)
+exit 0
+=== T 7 2 2 6 2 2
+# T p=7 R=2 n=2 s=6 a0=2 tests=26 vacant=7000376965910699630056503868178506524997451776 coeff(n,4)=1.10884e+06
+j=0 i=2 roots=1 zero_mass=0 leaves=28896 J=0 leaves=2112 Z-identity checks=696384 T orders equal=True T exps=121 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=-1.753029e-03 nu_j[(1+|t|D)V]=1.502164e+46 K'(=T*b/nu)=-1.633803e-48 K'(no padding)=-4.395274e-04 per-slot K max=1.642032e-01 coeff/K'(no padding)=inf
+  t=0.5: T=-6.983262e-03 nu_j[(1+|t|D)V]=1.604253e+46 K'(=T*b/nu)=-6.094155e-48 K'(no padding)=-1.635366e-03 per-slot K max=3.144403e-01 coeff/K'(no padding)=inf
+  t=1.0: T=-2.746626e-02 nu_j[(1+|t|D)V]=1.808431e+46 K'(=T*b/nu)=-2.126305e-47 K'(no padding)=-5.649335e-03 per-slot K max=5.838152e-01 coeff/K'(no padding)=inf
+  t=2.0: T=-1.020612e-01 nu_j[(1+|t|D)V]=2.216786e+46 K'(=T*b/nu)=-6.445621e-47 K'(no padding)=-1.646118e-02 per-slot K max=1.046785e+00 coeff/K'(no padding)=inf
+  t=4.0: T=-2.605195e-01 nu_j[(1+|t|D)V]=3.033497e+46 K'(=T*b/nu)=-1.202333e-46 K'(no padding)=-2.634318e-02 per-slot K max=1.873725e+00 coeff/K'(no padding)=inf
+j=1 i=3 roots=1 zero_mass=0 leaves=4704 J=0 leaves=4704 Z-identity checks=0 T orders equal=True T exps=0 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=0.000000e+00 nu_j[(1+|t|D)V]=2.523869e+46 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=0.5: T=0.000000e+00 nu_j[(1+|t|D)V]=2.760949e+46 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=1.0: T=0.000000e+00 nu_j[(1+|t|D)V]=3.235108e+46 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=2.0: T=0.000000e+00 nu_j[(1+|t|D)V]=4.183425e+46 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+  t=4.0: T=0.000000e+00 nu_j[(1+|t|D)V]=6.080061e+46 K'(=T*b/nu)=0.000000e+00 K'(no padding)=0.000000e+00 per-slot K max=0.000000e+00 coeff/K'(no padding)=inf
+j=2 i=4 roots=7 zero_mass=7 leaves=0 J=0 leaves=0 Z-identity checks=0 T orders equal=True T exps=0 (vacant slots: delta = 0 and Z = 0, contribution 0)
+exit 0
+=== T 11 2 1 6 2 2 extra
+# T p=11 R=2 n=1 s=6 a0=2 tests=22 vacant=497630777616951325132715326372819220817654565543346174 coeff(n,4)=19560
+j=0 i=1 roots=1 zero_mass=0 leaves=15440 J=0 leaves=0 Z-identity checks=339680 T orders equal=True T exps=45 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=8.042323e-03 nu_j[(1+|t|D)V]=1.036731e+54 K'(=T*b/nu)=1.706625e-55 K'(no padding)=3.859800e-03 per-slot K max=1.257047e-01 coeff/K'(no padding)=5.068e+06
+  t=0.5: T=3.228495e-02 nu_j[(1+|t|D)V]=1.078200e+54 K'(=T*b/nu)=6.587543e-55 K'(no padding)=1.489280e-02 per-slot K max=3.094174e-01 coeff/K'(no padding)=1.313e+06
+  t=1.0: T=1.310088e-01 nu_j[(1+|t|D)V]=1.161138e+54 K'(=T*b/nu)=2.482213e-54 K'(no padding)=5.602693e-02 per-slot K max=8.359883e-01 coeff/K'(no padding)=3.491e+05
+  t=2.0: T=5.551518e-01 nu_j[(1+|t|D)V]=1.327015e+54 K'(=T*b/nu)=9.203615e-54 K'(no padding)=2.064118e-01 per-slot K max=2.534074e+00 coeff/K'(no padding)=9.476e+04
+  t=4.0: T=2.805361e+00 nu_j[(1+|t|D)V]=1.658769e+54 K'(=T*b/nu)=3.720707e-53 K'(no padding)=8.133140e-01 per-slot K max=1.028649e+01 coeff/K'(no padding)=2.405e+04
+j=1 i=2 roots=1 zero_mass=0 leaves=7632 J=0 leaves=0 Z-identity checks=167904 T orders equal=True T exps=50 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=7.018082e-03 nu_j[(1+|t|D)V]=1.474922e+54 K'(=T*b/nu)=1.046820e-55 K'(no padding)=2.366115e-03 per-slot K max=1.861399e-01 coeff/K'(no padding)=8.267e+06
+  t=0.5: T=2.820322e-02 nu_j[(1+|t|D)V]=1.611771e+54 K'(=T*b/nu)=3.849621e-55 K'(no padding)=8.682002e-03 per-slot K max=3.736775e-01 coeff/K'(no padding)=2.253e+06
+  t=1.0: T=1.149202e-01 nu_j[(1+|t|D)V]=1.885468e+54 K'(=T*b/nu)=1.340912e-54 K'(no padding)=2.997461e-02 per-slot K max=7.672816e-01 coeff/K'(no padding)=6.526e+05
+  t=2.0: T=4.942591e-01 nu_j[(1+|t|D)V]=2.432862e+54 K'(=T*b/nu)=4.469511e-54 K'(no padding)=9.643059e-02 per-slot K max=1.699969e+00 coeff/K'(no padding)=2.028e+05
+  t=4.0: T=2.590052e+00 nu_j[(1+|t|D)V]=3.527649e+54 K'(=T*b/nu)=1.615272e-53 K'(no padding)=3.023415e-01 per-slot K max=5.310900e+00 coeff/K'(no padding)=6.470e+04
+j=2 i=3 roots=11 zero_mass=5 leaves=40544 J=0 leaves=3184 Z-identity checks=821920 T orders equal=True T exps=63 (vacant slots: delta = 0 and Z = 0, contribution 0)
+  t=0.25: T=7.407380e-03 nu_j[(1+|t|D)V]=1.747895e+54 K'(=T*b/nu)=9.323348e-56 K'(no padding)=2.105645e-03 per-slot K max=6.684871e-01 coeff/K'(no padding)=9.289e+06
+  t=0.5: T=2.976172e-02 nu_j[(1+|t|D)V]=1.918775e+54 K'(=T*b/nu)=3.412375e-55 K'(no padding)=7.670985e-03 per-slot K max=1.243542e+00 coeff/K'(no padding)=2.550e+06
+  t=1.0: T=1.211742e-01 nu_j[(1+|t|D)V]=2.260534e+54 K'(=T*b/nu)=1.179294e-54 K'(no padding)=2.602172e-02 per-slot K max=2.247340e+00 coeff/K'(no padding)=7.517e+05
+  t=2.0: T=5.195125e-01 nu_j[(1+|t|D)V]=2.944052e+54 K'(=T*b/nu)=3.882158e-54 K'(no padding)=7.956431e-02 per-slot K max=4.103524e+00 coeff/K'(no padding)=2.458e+05
+  t=4.0: T=2.685410e+00 nu_j[(1+|t|D)V]=4.311089e+54 K'(=T*b/nu)=1.370397e-53 K'(no padding)=2.112852e-01 per-slot K max=1.531689e+01 coeff/K'(no padding)=9.258e+04
+exit 0
+=== rone 31 1 6 3 1/2,1,3/2
+# rone p=31 n=1 s=6 slots=451302514611022222119906091571193923850834154614488607763210 extras=3 coeff(n,4)=19560 t=1/2,1,3/2
+j=0 i=1 roots=1 positive=1 t=1/2: T=-1.510244e-02 (C/b)nu[(1+|t|D)V]=7.807862e+62 holds=True  K'=T*b/nu=-3.783e-61  K' without padding=-1.415e-02  per-slot K' max=5.594e-01  coeff=1.956e+04
+j=0 i=1 roots=1 positive=1 t=1: T=-6.383646e-02 (C/b)nu[(1+|t|D)V]=9.920578e+62 holds=True  K'=T*b/nu=-1.259e-60  K' without padding=-4.621e-02  per-slot K' max=9.213e-01  coeff=1.956e+04
+j=0 i=1 roots=1 positive=1 t=3/2: T=-1.570570e-01 (C/b)nu[(1+|t|D)V]=1.203329e+63 holds=True  K'=T*b/nu=-2.553e-60  K' without padding=-9.075e-02  per-slot K' max=1.192e+00  coeff=1.956e+04
+j=1 i=2 roots=1 positive=1 t=1/2: T=-2.162520e-02 (C/b)nu[(1+|t|D)V]=8.827477e+62 holds=True  K'=T*b/nu=-4.792e-61  K' without padding=-1.790e-02  per-slot K' max=6.395e-01  coeff=1.956e+04
+j=1 i=2 roots=1 positive=1 t=1: T=-9.231315e-02 (C/b)nu[(1+|t|D)V]=1.136411e+63 holds=True  K'=T*b/nu=-1.589e-60  K' without padding=-5.807e-02  per-slot K' max=1.040e+00  coeff=1.956e+04
+j=1 i=2 roots=1 positive=1 t=3/2: T=-2.306542e-01 (C/b)nu[(1+|t|D)V]=1.390074e+63 holds=True  K'=T*b/nu=-3.246e-60  K' without padding=-1.141e-01  per-slot K' max=1.337e+00  coeff=1.956e+04
+j=2 i=3 roots=31 positive=26 t=1/2: T=-2.143340e-02 (C/b)nu[(1+|t|D)V]=9.228238e+62 holds=True  K'=T*b/nu=-4.543e-61  K' without padding=-1.698e-02  per-slot K' max=7.312e-01  coeff=1.956e+04
+j=2 i=3 roots=31 positive=26 t=1: T=-9.068624e-02 (C/b)nu[(1+|t|D)V]=1.174957e+63 holds=True  K'=T*b/nu=-1.510e-60  K' without padding=-5.537e-02  per-slot K' max=1.178e+00  coeff=1.956e+04
+j=2 i=3 roots=31 positive=26 t=3/2: T=-2.234800e-01 (C/b)nu[(1+|t|D)V]=1.427090e+63 holds=True  K'=T*b/nu=-3.063e-60  K' without padding=-1.086e-01  per-slot K' max=1.504e+00  coeff=1.956e+04
+j=3 i=4 roots=961 positive=545 t=1/2: T=-1.972005e-02 (C/b)nu[(1+|t|D)V]=9.039442e+62 holds=True  K'=T*b/nu=-4.267e-61  K' without padding=-1.596e-02  per-slot K' max=7.480e-01  coeff=1.956e+04
+j=3 i=4 roots=961 positive=545 t=1: T=-8.274018e-02 (C/b)nu[(1+|t|D)V]=1.137396e+63 holds=True  K'=T*b/nu=-1.423e-60  K' without padding=-5.236e-02  per-slot K' max=1.220e+00  coeff=1.956e+04
+j=3 i=4 roots=961 positive=545 t=3/2: T=-2.012219e-01 (C/b)nu[(1+|t|D)V]=1.370848e+63 holds=True  K'=T*b/nu=-2.871e-60  K' without padding=-1.026e-01  per-slot K' max=1.570e+00  coeff=1.956e+04
+exit 0
+=== rone 53 1 6 2 1/2,1,5/2
+# rone p=53 n=1 s=6 slots=935480596774678503001801362972812283024661354043792689825893575512810 extras=3 coeff(n,4)=19560 t=1/2,1,5/2
+j=0 i=1 roots=1 positive=1 t=1/2: T=-1.289387e-02 (C/b)nu[(1+|t|D)V]=9.836234e+71 holds=True  K'=T*b/nu=-2.564e-70  K' without padding=-1.984e-02  per-slot K' max=6.102e-01  coeff=1.956e+04
+j=0 i=1 roots=1 positive=1 t=1: T=-5.576022e-02 (C/b)nu[(1+|t|D)V]=1.276756e+72 holds=True  K'=T*b/nu=-8.543e-70  K' without padding=-6.453e-02  per-slot K' max=9.661e-01  coeff=1.956e+04
+j=0 i=1 roots=1 positive=1 t=5/2: T=-5.691964e-01 (C/b)nu[(1+|t|D)V]=2.156155e+72 holds=True  K'=T*b/nu=-5.164e-69  K' without padding=-3.168e-01  per-slot K' max=1.552e+00  coeff=1.956e+04
+j=1 i=2 roots=1 positive=1 t=1/2: T=-1.558881e-02 (C/b)nu[(1+|t|D)V]=1.055654e+72 holds=True  K'=T*b/nu=-2.888e-70  K' without padding=-2.233e-02  per-slot K' max=6.552e-01  coeff=1.956e+04
+j=1 i=2 roots=1 positive=1 t=1: T=-6.788734e-02 (C/b)nu[(1+|t|D)V]=1.379940e+72 holds=True  K'=T*b/nu=-9.623e-70  K' without padding=-7.247e-02  per-slot K' max=1.030e+00  coeff=1.956e+04
+j=1 i=2 roots=1 positive=1 t=5/2: T=-7.209887e-01 (C/b)nu[(1+|t|D)V]=2.352797e+72 holds=True  K'=T*b/nu=-5.994e-69  K' without padding=-3.582e-01  per-slot K' max=1.642e+00  coeff=1.956e+04
+j=2 i=3 roots=53 positive=48 t=1/2: T=-1.549873e-02 (C/b)nu[(1+|t|D)V]=1.083022e+72 holds=True  K'=T*b/nu=-2.799e-70  K' without padding=-2.165e-02  per-slot K' max=7.035e-01  coeff=1.956e+04
+j=2 i=3 roots=53 positive=48 t=1: T=-6.704726e-02 (C/b)nu[(1+|t|D)V]=1.406615e+72 holds=True  K'=T*b/nu=-9.323e-70  K' without padding=-7.041e-02  per-slot K' max=1.100e+00  coeff=1.956e+04
+j=2 i=3 roots=53 positive=48 t=5/2: T=-6.858389e-01 (C/b)nu[(1+|t|D)V]=2.377394e+72 holds=True  K'=T*b/nu=-5.643e-69  K' without padding=-3.453e-01  per-slot K' max=1.740e+00  coeff=1.956e+04
+exit 0
+=== rone 41 2 6 2 1/4,1/2
+# rone p=41 n=2 s=6 slots=32460430015431999968619493682032835511850959272235390105491169610 extras=4 coeff(n,4)=1.10884e+06 t=1/4,1/2
+j=0 i=2 roots=1 positive=1 t=1/4: T=-3.371801e-03 (C/b)nu[(1+|t|D)V]=2.109073e+69 holds=True  K'=T*b/nu=-1.773e-66  K' without padding=-4.419e-03  per-slot K' max=3.420e-01  coeff=1.109e+06
+j=0 i=2 roots=1 positive=1 t=1/2: T=-1.369888e-02 (C/b)nu[(1+|t|D)V]=2.462370e+69 holds=True  K'=T*b/nu=-6.169e-66  K' without padding=-1.530e-02  per-slot K' max=6.018e-01  coeff=1.109e+06
+j=1 i=3 roots=1 positive=1 t=1/4: T=-4.350388e-03 (C/b)nu[(1+|t|D)V]=2.295734e+69 holds=True  K'=T*b/nu=-2.101e-66  K' without padding=-5.237e-03  per-slot K' max=3.793e-01  coeff=1.109e+06
+j=1 i=3 roots=1 positive=1 t=1/2: T=-1.770411e-02 (C/b)nu[(1+|t|D)V]=2.699507e+69 holds=True  K'=T*b/nu=-7.272e-66  K' without padding=-1.803e-02  per-slot K' max=6.637e-01  coeff=1.109e+06
+j=2 i=4 roots=41 positive=36 t=1/4: T=-4.320808e-03 (C/b)nu[(1+|t|D)V]=2.388501e+69 holds=True  K'=T*b/nu=-2.006e-66  K' without padding=-5.000e-03  per-slot K' max=4.206e-01  coeff=1.109e+06
+j=2 i=4 roots=41 positive=36 t=1/2: T=-1.754981e-02 (C/b)nu[(1+|t|D)V]=2.790846e+69 holds=True  K'=T*b/nu=-6.973e-66  K' without padding=-1.730e-02  per-slot K' max=7.324e-01  coeff=1.109e+06
+exit 0

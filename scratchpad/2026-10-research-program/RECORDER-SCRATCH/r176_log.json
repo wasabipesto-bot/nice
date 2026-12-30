@@ -1,0 +1,72 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.65, C4.64, C4.63 above C4.62",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 396,
+  "old": "                    \"contrib-checks/pr258/\",\n                    \"contrib-checks/pr260/\",\n                    \"contrib-checks/pr262/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check (merged, not recorded; assignments `contrib-checks/ASSIGNMENTS-2026-12-29j.md`): pull request 258 (`contrib/lumen/indexed-tests/`: the inputs of the three estimates of (4) derived in Lean from an indexed test family, for claim 257), pull request 260 (`contrib/lumen/masked-taylor/`: the Taylor step for one signed slot at one lower root, for claim 259) and pull request 262 (`contrib/lumen/signed-average/`: the bound on T and one step of (6) on both projection schedules, resting on pull requests 258 and 260, for claim 261). ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 256 are checked and recorded;",
+  "new": "Pull requests\n  46 to 262 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 352,
+  "old": "reduced to a signed term T, which\n  is not bounded, plus two projection errors;",
+  "new": "reduced to a signed term T\n  (bounded for the indexed family in C4.65) plus two projection errors;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 412,
+  "old": "`EXPERIMENTS.md`\n  C4.62).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md`\n  C4.62).\n- **The inputs of the three estimates of (4) derived in Lean from one indexed test family** (contributed by Lumen, pull\n  request 258, statements audited twice here and compiled: `contrib-checks/pr258/`): bins at every deadline, the ordinary\n  and narrow word classes and arbitrary extras in one family; with D_j its own largest deviation, `Balanced` and `WordTests`\n  are derived for D_j ≤ D ≤ 1/10 and the three estimates of C4.62 hold for every slot with no hypothesis on a deviation; the\n  word tests have the ordinary centre λ_j^n (not C4.44's w·∏λ); nothing bounds D_j; proved in Lean, contributed, compiled\n  here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/indexed-tests/`; `EXPERIMENTS.md` C4.63).\n- **The Taylor step for one signed slot at one lower root, in Lean** (contributed by Lumen, pull request 260, statements\n  audited twice here and compiled: `contrib-checks/pr260/`): the masked first-order estimate with error (4n + 1)t²(P/p)E|Z|,\n  and the contribution of one slot of C4.52 bounded by its mass times e^(±tδ_j) times K(1 + |t|D)/b, K about 10^775 at n =\n  800; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here\n  (`contrib/lumen/masked-taylor/`; `EXPERIMENTS.md` C4.64).\n- **The bound on T and one step of (6), in Lean, for the indexed family** (contributed by Lumen, pull request 262,\n  statements audited twice here and compiled: `contrib-checks/pr262/`): the signed term T of C4.52 bounded by (C/b)·ν_j[(1 +\n  |t|D_j)V_j] with no multiplier for slots or signs, and one step of (6) on both projection schedules, at the schedule\n  temperatures, from thresholds beyond any computation (log p ≥ 76,140,000 or more), with no hypothesis on T, on small\n  discrepancy or on a projection error; these are not thresholds for (8), which needs log p of about 10^777; proved in Lean,\n  contributed, compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/signed-average/`;\n  `EXPERIMENTS.md` C4.65).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 457,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and fourteen steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56,\nC4.57, C4.61 and C4.62), proved in Lean, contributed, compiled here unmodified, statements audited twice against the\nrecorded text: (1) and its passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47,\nC4.48), the killed draws at adjacent depths with one mass step, E_j left open (C4.49), the reference-law inputs as finite\ncounts (C4.50), the continued draw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed\nterm T, which is not bounded (C4.52), and six parts of the bound on T listed in step (1), among them (5) of §5.1 and the\ntuple loss of §5.2 under `Balanced`, `WordTests` and `Windows` as hypotheses (C4.57, C4.61) and the three estimates of (4)\nfor one test, the small-discrepancy branch under the same hypotheses (C4.62). Left, in order: (1) the bound on T: in Lean\nthe coarse hits (C4.53), the density (C4.54), the reference count (C4.56), (5) for each slot with the identification\n(C4.57), the tuple loss of the last pair with the drift for small discrepancy (C4.61) and the three estimates of (4) for one\ntest in both regimes (C4.62); under check the inputs of (4) derived from an indexed test family (pull request 258), the\nTaylor step for one signed slot (pull request 260) and the bound on T itself (pull request 262); every constant so far is\nexp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for the drift); (2) (6) to (8) and §6.2 with explicit constants,\nwhich bound E_j: under check one step of (6) on both projection schedules (pull request 262), claimed (7) with the signed\nmaximum and the passage from (6) to (8) (issue 263); then the sum of the depth\nsteps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a reading by a\nperson. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and seventeen steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56,\nC4.57, C4.61 to C4.65), proved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded\ntext: (1) and its passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48),\nthe killed draws at adjacent depths with one mass step, E_j left open (C4.49), the reference-law inputs as finite counts\n(C4.50), the continued draw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed term T\n(C4.52), now bounded for the indexed family (C4.65), with the parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to\nC4.64). Left, in order: (1) the bound on T is in Lean (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.65), for the indexed family\nof C4.63, whose word tests have the ordinary centre λ_j^n; (2) the recurrence: in Lean one step of (6) on both projection\nschedules, at the schedule temperatures, for the indexed family, from thresholds beyond any computation (C4.65); claimed (7)\nwith the signed maximum and the passage from (6) to (8) (issue 263), for which the thresholds of C4.65 do not suffice (the\nschedule parameter must be at least the coefficient, about 10^775 at n = 800, so log p of about 10^777); then §6.2, which\nbounds E_j, and the sum of the depth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then\neffective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about\n10^771 for the drift, about 10^775 for the coefficient of (6)). Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "fourteen steps ... (3 places)",
+  "new": "seventeen steps ... C4.61 to C4.65",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "fourteen steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56, C4.57, C4.61 and C4.62, which decide nothing about conjecture 4;",
+  "new": "seventeen steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.65 (with one step of (6) at the schedule temperatures, for the indexed family, from thresholds beyond any computation), which decide nothing about conjecture 4;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "with parts of C4.36 in Lean (C4.45 to C4.54, C4.56, C4.57, C4.61 and C4.62)",
+  "new": "with parts of C4.36 in Lean (C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.65)",
+  "times": 1
+ }
+]

@@ -1,0 +1,25 @@
+scalar: 3600 grid checks, 0 violations
+  n=0: largest err/(e^(tb) t^2 B |u|) on the grid (upper enclosure) = 0.7183 against 4n+1 = 1
+  n=1: largest err/(e^(tb) t^2 B |u|) on the grid (upper enclosure) = 2.2782 against 4n+1 = 5
+  n=2: largest err/(e^(tb) t^2 B |u|) on the grid (upper enclosure) = 3.9349 against 4n+1 = 9
+  n=3: largest err/(e^(tb) t^2 B |u|) on the grid (upper enclosure) = 5.6205 against 4n+1 = 13
+  n=5: largest err/(e^(tb) t^2 B |u|) on the grid (upper enclosure) = 9.0230 against 4n+1 = 21
+  n=8: largest err/(e^(tb) t^2 B |u|) on the grid (upper enclosure) = 14.1544 against 4n+1 = 33
+  extreme n=0 sign +1: ratio = 0.71828 (4n+1 = 1)
+  extreme n=0 sign -1: ratio = 0.36788 (4n+1 = 1)
+  extreme n=1 sign +1: ratio = 2.27824 (4n+1 = 5)
+  extreme n=1 sign -1: ratio = 1.04540 (4n+1 = 5)
+  extreme n=2 sign +1: ratio = 3.93493 (4n+1 = 9)
+  extreme n=2 sign -1: ratio = 1.69016 (4n+1 = 9)
+  extreme n=5 sign +1: ratio = 9.02301 (4n+1 = 21)
+  extreme n=5 sign -1: ratio = 3.59812 (4n+1 = 21)
+  extreme n=20 sign +1: ratio = 34.74610 (4n+1 = 81)
+  extreme n=20 sign -1: ratio = 13.08764 (4n+1 = 81)
+  extreme n=100 sign +1: ratio = 172.19180 (4n+1 = 401)
+  extreme n=100 sign -1: ratio = 63.65963 (4n+1 = 401)
+masked average: 300 random laws (n<=3, partial masks, both signs, t=0 included), 0 violations
+  mutant opposite sign: fails on 77 of 300 laws
+  mutant mean in both factors: fails on 4 of 300 laws
+  mutant factor (e-1)n+1 in place of 4n+1: fails on 0 of 300 laws
+scalar evaluations used: 12352 (limit 200000)
+rc 0

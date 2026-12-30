@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-29 19:18 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-30 00:26 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,11 +27,11 @@ Updated 2026-12-29 19:18 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: `Balanced` and the two word tests of C4.57 derived in Lean from the indexed test family of C4.48, with the inputs of the three estimates of (4) (issue 257), part of step (1) of target B. Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: (7) of C4.36 with the signed maximum and the passage from (6) to (8) in Lean (issue 263), part of step (2) of target B. Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
-  46 to 256 are checked and recorded; every
-  claim up to issue 255 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  46 to 262 are checked and recorded; every
+  claim up to issue 261 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -286,7 +286,7 @@ Updated 2026-12-29 19:18 UTC. To work on an item of section 2 or 3, first open a
   `contrib-checks/pr214/`): for every κ < 1/8, at infinitely many bases, single-mask rectangles every pair of which passes
   the pinned join with both sides at least b^(κs), on a translated prefix progression (one shift h moves the window); four
   contributed written arguments (C4.36 on the wider range, C4.37's transfer estimate, C4.38, this one), each read twice here,
-  the range extension a third time; in Lean only finite steps (`from_counts`) and fourteen steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56, C4.57, C4.61 and C4.62), no effective threshold, no base
+  the range extension a third time; in Lean only finite steps (`from_counts`) and seventeen steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.65), no effective threshold, no base
   in range computable, no person has read it; nothing about conjecture 4 (`contrib/lumen/cube-lifts/`; `EXPERIMENTS.md` C4.41).
 - **A full disjointness matrix on the pinned join** (contributed by Lumen, pull request 216, checked twice here, one step
   read a third time, and compiled: `contrib-checks/pr216/`): on the translated progression, d = ⌊b/10⁷⌋ marker digits and
@@ -349,8 +349,8 @@ Updated 2026-12-29 19:18 UTC. To work on an item of section 2 or 3, first open a
 - **The centre move across a depth step, and the recurrence (6) reduced to a signed term T, in Lean** (contributed by
   Lumen, pull request 238, statements audited twice here and compiled: `contrib-checks/pr238/`): the exact update of both
   test centres with a two-sided first-order estimate, the exact loss of the actual test across the step, the root average
-  of the comparison of C4.51 for the exponential tests, and the recurrence (6) of C4.36 reduced to a signed term T, which
-  is not bounded, plus two projection errors; proved in Lean, contributed, compiled here unmodified; conjecture 4 is
+  of the comparison of C4.51 for the exponential tests, and the recurrence (6) of C4.36 reduced to a signed term T
+  (bounded for the indexed family in C4.65) plus two projection errors; proved in Lean, contributed, compiled here unmodified; conjecture 4 is
   decided by nothing here (`contrib/lumen/moving-centres/`; `EXPERIMENTS.md` C4.52).
 - **Coarse bounds on the hits of the last pair in Lean** (contributed by Lumen, pull request 240, statements audited twice
   here and compiled: `contrib-checks/pr240/`): the continued draw as a rate-weighted proposal average, its domination by 9^l
@@ -411,6 +411,24 @@ Updated 2026-12-29 19:18 UTC. To work on an item of section 2 or 3, first open a
   bound and the second moment, the absolute inputs of the Taylor step; constants exp(O(n)); proved in Lean, contributed,
   compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/absolute-drift/`; `EXPERIMENTS.md`
   C4.62).
+- **The inputs of the three estimates of (4) derived in Lean from one indexed test family** (contributed by Lumen, pull
+  request 258, statements audited twice here and compiled: `contrib-checks/pr258/`): bins at every deadline, the ordinary
+  and narrow word classes and arbitrary extras in one family; with D_j its own largest deviation, `Balanced` and `WordTests`
+  are derived for D_j ≤ D ≤ 1/10 and the three estimates of C4.62 hold for every slot with no hypothesis on a deviation; the
+  word tests have the ordinary centre λ_j^n (not C4.44's w·∏λ); nothing bounds D_j; proved in Lean, contributed, compiled
+  here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/indexed-tests/`; `EXPERIMENTS.md` C4.63).
+- **The Taylor step for one signed slot at one lower root, in Lean** (contributed by Lumen, pull request 260, statements
+  audited twice here and compiled: `contrib-checks/pr260/`): the masked first-order estimate with error (4n + 1)t²(P/p)E|Z|,
+  and the contribution of one slot of C4.52 bounded by its mass times e^(±tδ_j) times K(1 + |t|D)/b, K about 10^775 at n =
+  800; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here
+  (`contrib/lumen/masked-taylor/`; `EXPERIMENTS.md` C4.64).
+- **The bound on T and one step of (6), in Lean, for the indexed family** (contributed by Lumen, pull request 262,
+  statements audited twice here and compiled: `contrib-checks/pr262/`): the signed term T of C4.52 bounded by (C/b)·ν_j[(1 +
+  |t|D_j)V_j] with no multiplier for slots or signs, and one step of (6) on both projection schedules, at the schedule
+  temperatures, from thresholds beyond any computation (log p ≥ 76,140,000 or more), with no hypothesis on T, on small
+  discrepancy or on a projection error; these are not thresholds for (8), which needs log p of about 10^777; proved in Lean,
+  contributed, compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/signed-average/`;
+  `EXPERIMENTS.md` C4.65).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -437,22 +455,20 @@ background, a separated family): not needed for the conditional refutation, it w
 Conjecture 4 stays open; a conditional refutation on paper is not a refutation.
 
 **B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,
-`from_counts` C4.41, `realize` and `pair` C4.42) and fourteen steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56,
-C4.57, C4.61 and C4.62), proved in Lean, contributed, compiled here unmodified, statements audited twice against the
-recorded text: (1) and its passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47,
-C4.48), the killed draws at adjacent depths with one mass step, E_j left open (C4.49), the reference-law inputs as finite
-counts (C4.50), the continued draw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed
-term T, which is not bounded (C4.52), and six parts of the bound on T listed in step (1), among them (5) of §5.1 and the
-tuple loss of §5.2 under `Balanced`, `WordTests` and `Windows` as hypotheses (C4.57, C4.61) and the three estimates of (4)
-for one test, the small-discrepancy branch under the same hypotheses (C4.62). Left, in order: (1) the bound on T: in Lean
-the coarse hits (C4.53), the density (C4.54), the reference count (C4.56), (5) for each slot with the identification
-(C4.57), the tuple loss of the last pair with the drift for small discrepancy (C4.61) and the three estimates of (4) for one
-test in both regimes (C4.62); claimed `Balanced` and the two word tests derived from an indexed test family (issue 257);
-then the Taylor step (its four absolute inputs are in Lean, C4.62) and the bound on T itself under λ_j ≥ 3/4 and with every
-ordinary-centred test's deadlines beyond the step; every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5),
-about 10^771 for the drift); (2) (6) to (8) and §6.2 with explicit constants, which bound E_j, then the sum of the depth
-steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then effective thresholds and a reading by a
-person. Conjecture 4 is decided by nothing here.
+`from_counts` C4.41, `realize` and `pair` C4.42) and seventeen steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56,
+C4.57, C4.61 to C4.65), proved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded
+text: (1) and its passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48),
+the killed draws at adjacent depths with one mass step, E_j left open (C4.49), the reference-law inputs as finite counts
+(C4.50), the continued draw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed term T
+(C4.52), now bounded for the indexed family (C4.65), with the parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to
+C4.64). Left, in order: (1) the bound on T is in Lean (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.65), for the indexed family
+of C4.63, whose word tests have the ordinary centre λ_j^n; (2) the recurrence: in Lean one step of (6) on both projection
+schedules, at the schedule temperatures, for the indexed family, from thresholds beyond any computation (C4.65); claimed (7)
+with the signed maximum and the passage from (6) to (8) (issue 263), for which the thresholds of C4.65 do not suffice (the
+schedule parameter must be at least the coefficient, about 10^775 at n = 800, so log p of about 10^777); then §6.2, which
+bounds E_j, and the sum of the depth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then
+effective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about
+10^771 for the drift, about 10^775 for the coefficient of (6)). Conjecture 4 is decided by nothing here.
 
 Next, existence of nice numbers beyond prime powers: every large admissible base all of whose whole prime-power components
 are at least a constant K has a nice number, a theorem in Lean audited once (Z12.19, Z12.20). What stays open there is item
@@ -473,8 +489,8 @@ independent rebuild**.
    of SMK_≥ (no method toward it is in the record). Statement (b) (a single-mask all-pass rectangle with sides at least
    2^(c·b) at infinitely many b) and statement (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each,
    every pair passing) hold on paper on a translated prefix progression, (b) for every c > 0 and (Q) for every c < 1 (C4.41:
-   four contributed written arguments, each read twice here, the range extension of C4.36 a third time; in Lean only finite steps and fourteen
-   steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56, C4.57, C4.61 and C4.62, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
+   four contributed written arguments, each read twice here, the range extension of C4.36 a third time; in Lean only finite steps and seventeen
+   steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.65, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
    of C4.34 (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned
    lengths and allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real
    lists at small bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in the three-part family of C4.35
@@ -873,8 +889,8 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     a bounded dimension (one is on paper through C4.44 §9 at full window width: C4.55, ours, conditional, read here only;
     conjecture 4 stays open). *Open:* WQ in its per-query form (as quantified it fails under the Orthogonal Vectors
     conjecture, C4.24; restricted to what Theorem K's proof issues, in amortised form it is the pinned bound on dense inputs,
-    C4.32) and SMK_≥ (C4.32, between conjecture 4 and the dense bound). *On paper* (C4.41, contributed; in Lean only finite steps and fourteen
-    steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56, C4.57, C4.61 and C4.62), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
+    C4.32) and SMK_≥ (C4.32, between conjecture 4 and the dense bound). *On paper* (C4.41, contributed; in Lean only finite steps and seventeen
+    steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.65), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
     of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses` (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`).
     (Q) contradicts nothing by itself (the pinned bound pays for the output); (Q_S) was assessed and its line closed
     as a route to the conjecture (C4.22).
