@@ -1,0 +1,12 @@
+synthetic p=5 R=4 j=1 {'paths': 400, 'bad': 400, 'detect_fail': 0, 'centre_mutant_fail': 0, 'equality_legal': 150, 'strict_mutant_fail_legal': 150, 's': 2, '8s<=b': True}
+synthetic p=5 R=4 j=2 {'paths': 160000, 'bad': 148524, 'detect_fail': 0, 'centre_mutant_fail': 0, 'equality_legal': 0, 'strict_mutant_fail_legal': 0, 's': 3, '8s<=b': False}
+synthetic p=20 R=2 j=1 {'paths': 1600, 'bad': 342, 'detect_fail': 0, 'centre_mutant_fail': 0, 'equality_legal': 342, 'strict_mutant_fail_legal': 342, 's': 3, '8s<=b': True}
+synthetic p=7 R=3 j=2 {'paths': 194481, 'bad': 82110, 'detect_fail': 0, 'centre_mutant_fail': 0, 'equality_legal': 0, 'strict_mutant_fail_legal': 0, 's': 4, '8s<=b': False}
+synthetic p=2 R=5 j=2 {'paths': 10000, 'bad': 10000, 'detect_fail': 0, 'centre_mutant_fail': 0, 'equality_legal': 384, 'strict_mutant_fail_legal': 384, 's': 3, '8s<=b': False}
+roots p=11 R=3 j=3 a0=2 {'paths': 121, 'bad': 53, 'detect_fail': 0, 'centre_mutant_fail': 0, 'equality_legal': 0, 'strict_mutant_fail_legal': 0, 's': 5, '8s<=b': False}
+roots p=13 R=4 j=3 a0=2 {'paths': 169, 'bad': 169, 'detect_fail': 0, 'centre_mutant_fail': 0, 'equality_legal': 0, 'strict_mutant_fail_legal': 0, 's': 6, '8s<=b': True}
+roots p=17 R=4 j=3 a0=2 {'paths': 289, 'bad': 100, 'detect_fail': 0, 'centre_mutant_fail': 0, 'equality_legal': 0, 'strict_mutant_fail_legal': 0, 's': 7, '8s<=b': True}
+roots p=23 R=3 j=3 a0=2 {'paths': 529, 'bad': 487, 'detect_fail': 0, 'centre_mutant_fail': 0, 'equality_legal': 0, 'strict_mutant_fail_legal': 0, 's': 7, '8s<=b': True}
+roots p=13 R=2 j=3 a0=5 {'paths': 169, 'bad': 144, 'detect_fail': 0, 'centre_mutant_fail': 0, 'equality_legal': 0, 'strict_mutant_fail_legal': 0, 's': 5, '8s<=b': False}
+equality on positive-mass root paths at p=5, R in (4,8,12), j<=5, all a0: 0 []
+paths enumerated: 10649

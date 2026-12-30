@@ -1,0 +1,221 @@
+start 2026-12-30T06:01:07Z module Check264 (warningAsError)
+free: total 15 avail 14
+974439740d68293f09e5144bf2393e3252561062b865a3257b55f1f30acff94c  mine/Check264.lean
+def Lumen.Delayed.level : {p R n s : ℕ} →
+  [NeZero p] → [NeZero R] → Lumen.Family.Tests p R n s → (ℕ → ℕ) → ℕ → ℕ → ℝ → ℝ :=
+fun {p R n s} [NeZero p] [NeZero R] Z v a₀ i t =>
+  if i = 0 then 0 else Lumen.Average.nu p R i (v i) a₀ (Lumen.Average.potential Z i t)
+def Lumen.Delayed.A : {p R n s : ℕ} → [NeZero p] → [NeZero R] → Lumen.Family.Tests p R n s → (ℕ → ℕ) → ℕ → ℝ → ℕ → ℝ :=
+fun {p R n s} [NeZero p] [NeZero R] Z v a₀ K i => Lumen.Delayed.level Z v a₀ i (Lumen.Delayed.temp p R s K i)
+def Lumen.Delayed.B : {p R n s : ℕ} → [NeZero p] → [NeZero R] → Lumen.Family.Tests p R n s → (ℕ → ℕ) → ℕ → ℝ → ℕ → ℝ :=
+fun {p R n s} [NeZero p] [NeZero R] Z v a₀ K i =>
+  Lumen.Delayed.A Z v a₀ K i - Lumen.Delayed.level Z v a₀ i (Lumen.Delayed.temp p R s K (i + 1))
+def Lumen.Delayed.temp : ℕ → ℕ → ℕ → ℝ → ℕ → ℝ :=
+fun p R s K i => Lumen.Family.temperature p (p * R) s i K
+def Lumen.Delayed.ratio : ℕ → ℕ → ℝ → ℝ :=
+fun p R K => K / (↑p * ↑R)
+def Lumen.Delayed.rate : ℕ → ℕ → ℕ → ℕ → ℝ → ℝ :=
+fun p R n s K => Lumen.Delayed.ratio p R K * (Lumen.Delayed.logSlots p R n s + 2)
+def Lumen.Delayed.logSlots : ℕ → ℕ → ℕ → ℕ → ℝ :=
+fun p R n s => Real.log ↑(Fintype.card (Lumen.Family.Slot p R n s))
+def Lumen.Family.temperature : ℕ → ℕ → ℕ → ℕ → ℝ → ℝ :=
+fun p b s i K => Real.exp (Real.log ↑p / 4) * (1 + K / ↑b) ^ (s - i)
+def Lumen.Family.Depth : ℕ → ℕ → Prop :=
+fun p i => Real.exp (2 * Real.log ↑p / 5) ≤ ↑i
+def Lumen.Family.Ready : ℕ → ℕ → ℕ → Prop :=
+fun p N D => 10000 * ↑N * ↑D ≤ Real.log ↑p
+def Lumen.Family.block : ℕ → ℕ :=
+fun A => (A + 1) * ((A + 1) * (A + 1) + A + 2) + A + 10
+@Lumen.Delayed.exponent : ∀ {p R n s m : ℕ} [NeZero p] [NeZero R] {K : ℝ} {a : ℕ},
+  5 ≤ p →
+    R ≤ p ^ a →
+      8 * s ≤ p * R →
+        m ≤ s → 0 ≤ K → ↑m * Lumen.Delayed.rate p R n s K ≤ K / 8 * (↑((a + 1) * (n + 46)) * Real.log ↑p + 2)
+'Lumen.Delayed.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.earlier : ∀ {p R i n s : ℕ} {M : ℝ} {extra : Lumen.Indexed.Extras p R},
+  Lumen.Average.Data extra (s - 1) n s M → i < s → Lumen.Average.Data extra i n s M
+'Lumen.Delayed.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.fixed : ∀ {p R s a₀ d m : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M U : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ),
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ^ 2 ≤ p ^ 15 →
+            Lumen.Family.Depth p d →
+              Lumen.Family.Ready p 1 (9 * (800 + 46)) →
+                (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+                  1 ≤ K →
+                    K ≤ Real.log ↑p / 100 →
+                      Lumen.Taylor.coeff 800 M ≤ K →
+                        Lumen.Average.Data extra (s - 1) 800 s M →
+                          0 ≤ U →
+                            (∀ (i : ℕ),
+                                1 ≤ i → i ≤ d → Lumen.Delayed.A (Lumen.Indexed.family 800 s extra) v a₀ K i ≤ U) →
+                              m ≤ s →
+                                Lumen.Delayed.A (Lumen.Indexed.family 800 s extra) v a₀ K m ≤
+                                  (801 * U + 1) * Real.exp (↑m * Lumen.Delayed.rate p R 800 s K)
+'Lumen.Delayed.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.growing : ∀ {p R s a₀ d m : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M U : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ) {a : ℕ},
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ≤ p ^ a →
+            Lumen.Family.Depth p d →
+              Lumen.Family.Ready p (a + 1) ((a + 1) * (Lumen.Family.block a + 46)) →
+                (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+                  1 ≤ K →
+                    K ≤ Real.log ↑p / 100 →
+                      Lumen.Taylor.coeff (Lumen.Family.block a) M ≤ K →
+                        Lumen.Average.Data extra (s - 1) (Lumen.Family.block a) s M →
+                          0 ≤ U →
+                            (∀ (i : ℕ),
+                                1 ≤ i →
+                                  i ≤ d →
+                                    Lumen.Delayed.A (Lumen.Indexed.family (Lumen.Family.block a) s extra) v a₀ K i ≤
+                                      U) →
+                              m ≤ s →
+                                Lumen.Delayed.A (Lumen.Indexed.family (Lumen.Family.block a) s extra) v a₀ K m ≤
+                                  ((↑(Lumen.Family.block a) + 1) * U + 1) *
+                                    Real.exp (↑m * Lumen.Delayed.rate p R (Lumen.Family.block a) s K)
+'Lumen.Delayed.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.start : ∀ {p R n s d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {U : ℝ} (Z : Lumen.Family.Tests p R n s)
+  (v : ℕ → ℕ) (a₀ : ℕ) (K : ℝ),
+  0 ≤ U →
+    (∀ (i : ℕ), 1 ≤ i → i ≤ d → Lumen.Delayed.A Z v a₀ K i ≤ U) →
+      ∀ i ≤ d,
+        Lumen.Delayed.A Z v a₀ K i + Lumen.Offset.bank (Lumen.Delayed.B Z v a₀ K) (n + 1) i + 1 ≤ (↑n + 1) * U + 1
+'Lumen.Delayed.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.iterate : ∀ {p R n s N d m : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M U : ℝ}
+  (Z : Lumen.Family.Tests p R n s) (v : ℕ → ℕ) (a₀ : ℕ) (K : ℝ),
+  1 ≤ K →
+    Lumen.Taylor.coeff n M ≤ K →
+      0 < N →
+        (2 * (p * R)) ^ N ≤ p ^ d →
+          n + 1 ≤ d →
+            0 ≤ U →
+              (∀ (i : ℕ), 1 ≤ i → i ≤ d → Lumen.Delayed.A Z v a₀ K i ≤ U) →
+                m ≤ s →
+                  (∀ (i : ℕ),
+                      d ≤ i →
+                        i < s →
+                          Lumen.Average.Step Z i (v (i + 1)) (v i) (v (i - n)) a₀ N (Lumen.Delayed.temp p R s K (i + 1))
+                            M) →
+                    Lumen.Delayed.A Z v a₀ K m ≤ ((↑n + 1) * U + 1) * Real.exp (↑m * Lumen.Delayed.rate p R n s K)
+'Lumen.Delayed.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.nu_le : ∀ {p R j a₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {c : ℕ} {f g : Lumen.Law.Path p R → ℝ},
+  (∀ (x : Lumen.Law.Path p R), f x ≤ g x) → Lumen.Average.nu p R j c a₀ f ≤ Lumen.Average.nu p R j c a₀ g
+'Lumen.Delayed.nu_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.nu_nonneg : ∀ {p R j a₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {c : ℕ} {f : Lumen.Law.Path p R → ℝ},
+  (∀ (x : Lumen.Law.Path p R), 0 ≤ f x) → 0 ≤ Lumen.Average.nu p R j c a₀ f
+'Lumen.Delayed.nu_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.linear : ∀ {p R j a₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {c : ℕ} {f g h : Lumen.Law.Path p R → ℝ}
+  {a b : ℝ},
+  (∀ (x : Lumen.Law.Path p R), a * f x ≤ b * g x + (g x - h x)) →
+    a * Lumen.Average.nu p R j c a₀ f ≤
+      b * Lumen.Average.nu p R j c a₀ g + (Lumen.Average.nu p R j c a₀ g - Lumen.Average.nu p R j c a₀ h)
+'Lumen.Delayed.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.point : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {q t u C : ℝ}
+  (Z : Lumen.Family.Tests p R n s) (j : ℕ) (x : Lumen.Law.Path p R),
+  0 ≤ t →
+    t ≤ u →
+      0 ≤ q →
+        C ≤ q →
+          C * Lumen.Average.integrand Z j t x ≤
+            q * (Lumen.Delayed.logSlots p R n s + 2) * Lumen.Average.potential Z j ((1 + q) * u) x +
+              (Lumen.Average.potential Z j ((1 + q) * u) x - Lumen.Average.potential Z j u x)
+'Lumen.Delayed.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.average : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {q t u C : ℝ}
+  (Z : Lumen.Family.Tests p R n s) (j c a₀ : ℕ),
+  0 ≤ t →
+    t ≤ u →
+      0 ≤ q →
+        C ≤ q →
+          C * Lumen.Average.nu p R j c a₀ (Lumen.Average.integrand Z j t) ≤
+            q * (Lumen.Delayed.logSlots p R n s + 2) *
+                Lumen.Average.nu p R j c a₀ (Lumen.Average.potential Z j ((1 + q) * u)) +
+              (Lumen.Average.nu p R j c a₀ (Lumen.Average.potential Z j ((1 + q) * u)) -
+                Lumen.Average.nu p R j c a₀ (Lumen.Average.potential Z j u))
+'Lumen.Delayed.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.error : ∀ {p R i N : ℕ} [NeZero p] [NeZero R] {E : ℝ},
+  0 < N → (2 * (p * R)) ^ N ≤ p ^ i → E ^ N ≤ 1 / ↑p ^ i → 2 * E ≤ 1 / (↑p * ↑R)
+'Lumen.Delayed.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.enough : ∀ {p R i N A : ℕ}, 2 ≤ p → R ≤ p ^ A → (A + 2) * N ≤ i → (2 * (p * R)) ^ N ≤ p ^ i
+'Lumen.Delayed.enough' depends on axioms: [propext, Quot.sound]
+@Lumen.Delayed.ratio_nn : ∀ {K : ℝ} (p R : ℕ), 0 ≤ K → 0 ≤ Lumen.Delayed.ratio p R K
+'Lumen.Delayed.ratio_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.temp_nn : ∀ {K : ℝ} (p R s i : ℕ), 0 ≤ K → 0 ≤ Lumen.Delayed.temp p R s K i
+'Lumen.Delayed.temp_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.cooling : ∀ {i j : ℕ} {K : ℝ} (p R s : ℕ),
+  0 ≤ K → i ≤ j → Lumen.Delayed.temp p R s K j ≤ Lumen.Delayed.temp p R s K i
+'Lumen.Delayed.cooling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.next : ∀ {j s : ℕ} (p R : ℕ) (K : ℝ),
+  j < s → Lumen.Delayed.temp p R s K j = (1 + Lumen.Delayed.ratio p R K) * Lumen.Delayed.temp p R s K (j + 1)
+'Lumen.Delayed.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.covers : ∀ {K : ℝ} (p R n s : ℕ) [NeZero R], 1 ≤ K → 1 / (↑p * ↑R) ≤ Lumen.Delayed.rate p R n s K
+'Lumen.Delayed.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.level_nn : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (Z : Lumen.Family.Tests p R n s)
+  (v : ℕ → ℕ) (a₀ i : ℕ) (t : ℝ), 0 ≤ Lumen.Delayed.level Z v a₀ i t
+'Lumen.Delayed.level_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.B_nonneg : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (Z : Lumen.Family.Tests p R n s)
+  (v : ℕ → ℕ) (a₀ : ℕ) (K : ℝ), 0 ≤ K → ∀ (i : ℕ), 0 ≤ Lumen.Delayed.B Z v a₀ K i
+'Lumen.Delayed.B_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.B_le : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (Z : Lumen.Family.Tests p R n s) (v : ℕ → ℕ)
+  (a₀ : ℕ) (K : ℝ) (i : ℕ), Lumen.Delayed.B Z v a₀ K i ≤ Lumen.Delayed.A Z v a₀ K i
+'Lumen.Delayed.B_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.pay : ∀ {p R i j n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M : ℝ} (Z : Lumen.Family.Tests p R n s)
+  (v : ℕ → ℕ) (a₀ : ℕ) (K : ℝ),
+  0 ≤ K →
+    Lumen.Taylor.coeff n M ≤ K →
+      i < s →
+        0 < j →
+          j ≤ i →
+            Lumen.Taylor.coeff n M / (↑p * ↑R) *
+                Lumen.Average.nu p R j (v j) a₀ (Lumen.Average.integrand Z j (Lumen.Delayed.temp p R s K (i + 1))) ≤
+              Lumen.Delayed.rate p R n s K * Lumen.Delayed.A Z v a₀ K j + Lumen.Delayed.B Z v a₀ K j
+'Lumen.Delayed.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.eight : ∀ {p R i n s N : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M : ℝ}
+  (Z : Lumen.Family.Tests p R n s) (v : ℕ → ℕ) (a₀ : ℕ) (K : ℝ),
+  1 ≤ K →
+    Lumen.Taylor.coeff n M ≤ K →
+      0 < N →
+        (2 * (p * R)) ^ N ≤ p ^ i →
+          n + 1 ≤ i →
+            i < s →
+              Lumen.Average.Step Z i (v (i + 1)) (v i) (v (i - n)) a₀ N (Lumen.Delayed.temp p R s K (i + 1)) M →
+                Lumen.Delayed.A Z v a₀ K (i + 1) ≤
+                  Lumen.Delayed.A Z v a₀ K i - Lumen.Delayed.B Z v a₀ K i + Lumen.Delayed.B Z v a₀ K (i - n) +
+                    Lumen.Delayed.rate p R n s K * (Lumen.Delayed.A Z v a₀ K (i - n) + 1)
+'Lumen.Delayed.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Delayed.log_nonneg : ∀ (p R n s : ℕ) [NeZero R], 0 ≤ Lumen.Delayed.logSlots p R n s
+'Lumen.Delayed.log_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.log_bound : ∀ {p R n s : ℕ} [NeZero p] [NeZero R] {A : ℕ},
+  5 ≤ p → R ≤ p ^ A → s ≤ p * R → Lumen.Delayed.logSlots p R n s ≤ ↑((A + 1) * (n + 46)) * Real.log ↑p
+'Lumen.Delayed.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.pair_mono : ∀ {t u : ℝ},
+  0 ≤ t → t ≤ u → ∀ (x : ℝ), Real.exp (t * x) + Real.exp (-t * x) ≤ Real.exp (u * x) + Real.exp (-u * x)
+'Lumen.Delayed.pair_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.pos : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (Z : Lumen.Family.Tests p R n s) (j : ℕ)
+  (x : Lumen.Law.Path p R) (t : ℝ), 0 ≤ Lumen.Average.potential Z j t x
+'Lumen.Delayed.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.monotone : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t u : ℝ}
+  (Z : Lumen.Family.Tests p R n s) (j : ℕ) (x : Lumen.Law.Path p R),
+  0 ≤ t → t ≤ u → Lumen.Average.potential Z j t x ≤ Lumen.Average.potential Z j u x
+'Lumen.Delayed.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.nonneg : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (Z : Lumen.Family.Tests p R n s) (j : ℕ)
+  (x : Lumen.Law.Path p R), 0 ≤ Lumen.Indexed.discrepancy Z j x
+'Lumen.Delayed.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.witness : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (Z : Lumen.Family.Tests p R n s) (j : ℕ)
+  (x : Lumen.Law.Path p R) (t : ℝ), Real.exp (t * Lumen.Indexed.discrepancy Z j x) ≤ Lumen.Average.potential Z j t x
+'Lumen.Delayed.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Delayed.seven : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {q : ℝ} (Z : Lumen.Family.Tests p R n s)
+  (j : ℕ) (x : Lumen.Law.Path p R) (t : ℝ),
+  0 ≤ q →
+    q * (t * Lumen.Indexed.discrepancy Z j x) * Lumen.Average.potential Z j t x ≤
+      q * (Lumen.Delayed.logSlots p R n s + 1) * Lumen.Average.potential Z j t x +
+        (Lumen.Average.potential Z j ((1 + q) * t) x - Lumen.Average.potential Z j t x)
+'Lumen.Delayed.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.38 GiB (2493764 KiB), exit 0
+rc 0 end 2026-12-30T06:01:09Z

@@ -1,0 +1,259 @@
+start 2026-12-30T06:01:14Z module Check268 (warningAsError)
+free: total 15 avail 14
+a63b404c4045aeb6596eea19a4482f074721107c9f219af15b0bb2753dc2fed0  mine/Check268.lean
+def Lumen.Initial.Short : ℕ → ℕ → Prop :=
+fun p d => ↑d ≤ 2 * Real.exp (2 * Real.log ↑p / 5)
+def Lumen.Initial.firstDepth : ℕ → ℕ :=
+fun p => ⌈Real.exp (2 * Real.log ↑p / 5)⌉₊
+def Lumen.Initial.Compatible : {p R : ℕ} → Lumen.Indexed.Extras p R → ℕ → ℝ → Prop :=
+fun {p R} extra n M => ∀ (a : Fin ((p * R) ^ 40)), Lumen.Initial.deficit (extra a) ≤ ↑n * ↑n * M / ↑p
+def Lumen.Initial.deficit : {p R : ℕ} → Lumen.Family.Test p R → ℝ :=
+fun {p R} z => Lumen.Moving.amp z - ∑ a, z.w a
+def Lumen.Initial.emptyTest : (p R : ℕ) → Lumen.Family.Test p R :=
+fun p R =>
+  have __src := Lumen.Indexed.vacant p R;
+  { arity := __src.arity, atoms := __src.atoms, w := __src.w, pos := ⋯, sub := ⋯, digits := __src.digits,
+    due := __src.due, weightedCenter := false }
+Lumen.Initial.first : ∀ (p : ℕ) [NeZero p],
+  Lumen.Family.Depth p (Lumen.Initial.firstDepth p) ∧ Lumen.Initial.Short p (Lumen.Initial.firstDepth p)
+'Lumen.Initial.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.scale : ∀ {p d : ℕ} [NeZero p],
+  160 ≤ Real.log ↑p → Lumen.Initial.Short p d → 4 * d ≤ p ∧ 8 * ↑d ^ 2 / ↑p ≤ 1
+'Lumen.Initial.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.scale_dev : ∀ {p d : ℕ} [NeZero p] {t K : ℝ},
+  Lumen.Initial.Short p d →
+    0 ≤ K → K ≤ Real.log ↑p / 100 → |t| ≤ Real.exp (26 * Real.log ↑p / 100) → |t| * (2 * ↑d * (K / ↑p)) ≤ 1
+'Lumen.Initial.scale_dev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.step_le : ∀ {n : ℕ} {M : ℝ}, 1 ≤ n → 0 ≤ M → Lumen.Taylor.stepSize n M ≤ Lumen.Taylor.coeff n M
+'Lumen.Initial.step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.collect : ∀ {p i j n d : ℕ} {K M : ℝ},
+  0 ≤ M →
+    n + 1 ≤ d →
+      i ≤ d →
+        j ≤ n →
+          Lumen.Taylor.stepSize n M ≤ K →
+            ↑n * ↑n * M / ↑p + ↑j * (M / ↑p) + ↑i * (Lumen.Taylor.stepSize j M / ↑p) ≤ 2 * ↑d * (K / ↑p)
+'Lumen.Initial.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.uniform_dev : ∀ {p R i n s d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M : ℝ} {l r : ℕ}
+  (extra : Lumen.Indexed.Extras p R),
+  Lumen.Initial.Compatible extra n M →
+    p.Coprime R →
+      Lumen.Narrow.Windows p R n l r →
+        1 ≤ n →
+          Lumen.Average.Data extra (s - 1) n s M →
+            Lumen.Taylor.coeff n M ≤ K →
+              n + 1 ≤ d →
+                d ≤ s →
+                  i ≤ d →
+                    ∀ (x : Lumen.Law.Path p R) (a : Lumen.Indexed.Index p R n s),
+                      |Lumen.Moving.dev (Lumen.Indexed.family n s extra a) i x| ≤ 2 * ↑d * (K / ↑p)
+'Lumen.Initial.uniform_dev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.factor_upper : ∀ {p d : ℕ} [NeZero p] {k b : ℕ},
+  4 * d ≤ p → p - 1 ≤ b → k < 2 * d → Lumen.Law.factor p b k ≤ Real.exp (4 * ↑d / ↑p)
+'Lumen.Initial.factor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.odds_upper : ∀ {p R j d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (x : Lumen.Law.Path p R),
+  4 * d ≤ p → j < 2 * d → Lumen.Law.odds x j (x j) ≤ Real.exp (4 * ↑d / ↑p)
+'Lumen.Initial.odds_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.weight_growth : ∀ {p R j d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (x : Lumen.Law.Path p R),
+  4 * d ≤ p → j ≤ 2 * d → Lumen.Law.mass x j ≤ Real.exp (4 * ↑d / ↑p) ^ j
+'Lumen.Initial.weight_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.early_mass : ∀ {p R i d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (x : Lumen.Law.Path p R),
+  4 * d ≤ p → i ≤ d → Lumen.Law.mass x (2 * i) ≤ Real.exp (8 * ↑d ^ 2 / ↑p)
+'Lumen.Initial.early_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Initial.first_pos : ∀ (p : ℕ), 0 < Lumen.Initial.firstDepth p
+'Lumen.Initial.first_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.fixed : ∀ {p R s a₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (v : ℕ → ℕ),
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ^ 2 ≤ p ^ 15 →
+            (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+              Lumen.Taylor.coeff 800 4 ≤ Real.log ↑p / 100 →
+                8 * s ≤ p * R →
+                  Lumen.Initial.firstDepth p ≤ s →
+                    Lumen.Tail.total p R v a₀ (Lumen.Initial.firstDepth p) - 1 / (4 * ↑p) ≤ Lumen.Tail.total p R v a₀ s
+'Lumen.Initial.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.growing : ∀ {p R s a₀ : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (v : ℕ → ℕ) {a : ℕ},
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ≤ p ^ a →
+            (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+              Lumen.Taylor.coeff (Lumen.Family.block a) 4 ≤ Real.log ↑p / 100 →
+                8 * s ≤ p * R →
+                  Lumen.Initial.firstDepth p ≤ s →
+                    Lumen.Tail.total p R v a₀ (Lumen.Initial.firstDepth p) - 1 / (4 * ↑p) ≤ Lumen.Tail.total p R v a₀ s
+'Lumen.Initial.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.empty_ready : ∀ {p R : ℕ} {M : ℝ} (n i : ℕ),
+  0 ≤ M → Lumen.Indexed.Ready (Lumen.Initial.emptyTest p R) n i M
+'Lumen.Initial.empty_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.empty_dev : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (i : ℕ) (x : Lumen.Law.Path p R),
+  Lumen.Moving.dev (Lumen.Initial.emptyTest p R) i x = -1
+'Lumen.Initial.empty_dev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.empty_exp : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (extra : Lumen.Indexed.Extras p R)
+  (n s i : ℕ) (x : Lumen.Law.Path p R) (t : ℝ),
+  (∃ a, extra a = Lumen.Initial.emptyTest p R) →
+    Real.exp t ≤ Lumen.Average.potential (Lumen.Indexed.family n s extra) i t x
+'Lumen.Initial.empty_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.obstruction : ∀ {p R i n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ) (a₀ : ℕ) {a : ℕ},
+  5 ≤ p →
+    R ≤ p ^ a →
+      8 * s ≤ p * R →
+        10000 ≤ Real.log ↑p →
+          ↑((a + 1) * (n + 46)) ≤ Real.log ↑p →
+            (∃ z, extra z = Lumen.Initial.emptyTest p R) →
+              0 ≤ K →
+                1 ≤ i →
+                  i ≤ s →
+                    1 ≤ Lumen.Tail.total p R v a₀ i →
+                      ↑p * ↑(Fintype.card (Lumen.Family.Slot p R n s)) <
+                        Lumen.Delayed.A (Lumen.Indexed.family n s extra) v a₀ K i
+'Lumen.Initial.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.fixed_bridge : ∀ {p R s a₀ d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ),
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ^ 2 ≤ p ^ 15 →
+            Lumen.Family.Depth p d →
+              Lumen.Initial.Short p d →
+                d ≤ s →
+                  Lumen.Family.Ready p 1 (9 * (800 + 46)) →
+                    (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+                      1 ≤ K →
+                        K ≤ Real.log ↑p / 100 →
+                          Lumen.Taylor.coeff 800 M ≤ K →
+                            Lumen.Average.Data extra (s - 1) 800 s M →
+                              Lumen.Initial.Compatible extra 800 M →
+                                Lumen.Tail.total p R v a₀ d - 1 / (4 * ↑p) ≤ Lumen.Tail.total p R v a₀ s
+'Lumen.Initial.fixed_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.growing_bridge : ∀ {p R s a₀ d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ) {a : ℕ},
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ≤ p ^ a →
+            Lumen.Family.Depth p d →
+              Lumen.Initial.Short p d →
+                d ≤ s →
+                  Lumen.Family.Ready p (a + 1) ((a + 1) * (Lumen.Family.block a + 46)) →
+                    (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+                      1 ≤ K →
+                        K ≤ Real.log ↑p / 100 →
+                          Lumen.Taylor.coeff (Lumen.Family.block a) M ≤ K →
+                            Lumen.Average.Data extra (s - 1) (Lumen.Family.block a) s M →
+                              Lumen.Initial.Compatible extra (Lumen.Family.block a) M →
+                                Lumen.Tail.total p R v a₀ d - 1 / (4 * ↑p) ≤ Lumen.Tail.total p R v a₀ s
+'Lumen.Initial.growing_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.compatible_weighted : ∀ {p R n : ℕ} {M : ℝ} (extra : Lumen.Indexed.Extras p R),
+  0 ≤ M → (∀ (a : Fin ((p * R) ^ 40)), (extra a).weightedCenter = true) → Lumen.Initial.Compatible extra n M
+'Lumen.Initial.compatible_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.vacant : ∀ {p R n : ℕ} {M : ℝ}, 0 ≤ M → Lumen.Initial.Compatible (fun x => Lumen.Indexed.vacant p R) n M
+'Lumen.Initial.vacant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.word_deficit : ∀ {p R n : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M : ℝ} {E C c : ℕ} (s : ℕ),
+  (Lumen.Narrow.words p R n E C).Nonempty →
+    Lumen.Narrow.Tests p (p * R) n c (Lumen.Narrow.words p R n E C) →
+      ↑c ≤ M → Lumen.Initial.deficit (Lumen.Indexed.word p R n E C s) ≤ ↑n * ↑n * M / ↑p
+'Lumen.Initial.word_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.indexed_deficit : ∀ {p R n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M : ℝ} {l r : ℕ}
+  (extra : Lumen.Indexed.Extras p R),
+  Lumen.Initial.Compatible extra n M →
+    4 ≤ M →
+      p.Coprime R →
+        Lumen.Narrow.Windows p R n l r →
+          ∀ (a : Lumen.Indexed.Index p R n s),
+            Lumen.Initial.deficit (Lumen.Indexed.family n s extra a) ≤ ↑n * ↑n * M / ↑p
+'Lumen.Initial.indexed_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.weighted : ∀ {p R : ℕ} (z : Lumen.Family.Test p R), z.weightedCenter = true → Lumen.Initial.deficit z = 0
+'Lumen.Initial.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.deficit_nn : ∀ {p R : ℕ} (z : Lumen.Family.Test p R), 0 ≤ Lumen.Initial.deficit z
+'Lumen.Initial.deficit_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.zero_loss : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (z : Lumen.Family.Test p R)
+  (x : Lumen.Law.Path p R), ∑ a, z.w a - Lumen.Moving.value z 0 x ∈ Set.Icc 0 (Lumen.Absolute.charge z 0)
+'Lumen.Initial.zero_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.at_zero : ∀ {p R : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M : ℝ} (z : Lumen.Family.Test p R)
+  (x : Lumen.Law.Path p R),
+  Lumen.Absolute.ChargeBound z M → |Lumen.Moving.dev z 0 x| ≤ Lumen.Initial.deficit z + ↑z.arity * (M / ↑p)
+'Lumen.Initial.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.later : ∀ {p R i : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {M : ℝ} (z : Lumen.Family.Test p R)
+  (x : Lumen.Law.Path p R),
+  Lumen.Absolute.ChargeBound z M →
+    2 * i ≤ p * R →
+      |Lumen.Moving.dev z i x| ≤
+        Lumen.Initial.deficit z + ↑z.arity * (M / ↑p) + ↑i * (Lumen.Taylor.stepSize z.arity M / ↑p)
+'Lumen.Initial.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.initial_weight : ∀ {p R i d : ℕ} [inst : NeZero p] [inst_1 : NeZero R],
+  160 ≤ Real.log ↑p →
+    Lumen.Initial.Short p d → i ≤ d → ∀ (x : Lumen.Law.Path p R), Lumen.Law.mass x (2 * i) ≤ Real.exp 1
+'Lumen.Initial.initial_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.signed : ∀ {p R i n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {t : ℝ} (Z : Lumen.Family.Tests p R n s)
+  (x : Lumen.Law.Path p R),
+  Lumen.Law.mass x (2 * i) ≤ Real.exp 1 →
+    (∀ (a : Fin R × Fin (s + 1) ⊕ Fin (R ^ n) ⊕ Fin (R ^ (n + 1)) ⊕ Fin ((p * R) ^ 40)),
+        |t| * |Lumen.Moving.dev (Z a) i x| ≤ 1) →
+      Lumen.Law.mass x (2 * i) * Lumen.Average.potential Z i t x ≤
+        Real.exp 2 * ↑(Fintype.card (Lumen.Family.Slot p R n s))
+'Lumen.Initial.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.initial : ∀ {p R i n s d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M : ℝ} {l r : ℕ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ) (a₀ : ℕ),
+  Lumen.Initial.Compatible extra n M →
+    p.Coprime R →
+      Lumen.Narrow.Windows p R n l r →
+        1 ≤ n →
+          Lumen.Average.Data extra (s - 1) n s M →
+            0 ≤ K →
+              K ≤ Real.log ↑p / 100 →
+                Lumen.Taylor.coeff n M ≤ K →
+                  160 ≤ Real.log ↑p →
+                    Lumen.Initial.Short p d →
+                      n + 1 ≤ d →
+                        d ≤ s →
+                          1 ≤ i →
+                            i ≤ d →
+                              Lumen.Delayed.A (Lumen.Indexed.family n s extra) v a₀ K i ≤
+                                Real.exp 2 * ↑(Fintype.card (Lumen.Family.Slot p R n s))
+'Lumen.Initial.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.for_tail : ∀ {p R n s d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M : ℝ} {l r : ℕ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ) (a₀ : ℕ),
+  Lumen.Initial.Compatible extra n M →
+    p.Coprime R →
+      Lumen.Narrow.Windows p R n l r →
+        1 ≤ n →
+          Lumen.Average.Data extra (s - 1) n s M →
+            0 ≤ K →
+              K ≤ Real.log ↑p / 100 →
+                Lumen.Taylor.coeff n M ≤ K →
+                  160 ≤ Real.log ↑p →
+                    Lumen.Initial.Short p d →
+                      n + 1 ≤ d →
+                        d ≤ s →
+                          ∀ (i : ℕ),
+                            1 ≤ i →
+                              i ≤ d →
+                                Lumen.Delayed.A (Lumen.Indexed.family n s extra) v a₀ K i ≤
+                                  ↑p * ↑(Fintype.card (Lumen.Family.Slot p R n s))
+'Lumen.Initial.for_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Initial.geometric : ∀ (n : ℕ), 16 * ↑n ^ 2 ≤ 3 ^ (2 * (n + 1))
+'Lumen.Initial.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Initial.coeff_lower : ∀ (n : ℕ), 640 * ↑n ^ 3 ≤ Lumen.Taylor.coeff n 4
+'Lumen.Initial.coeff_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.ready : ∀ {p n H L : ℕ},
+  10 ≤ n → H * L ≤ n * n * (n + 46) → Lumen.Taylor.coeff n 4 ≤ Real.log ↑p / 100 → Lumen.Family.Ready p H L
+'Lumen.Initial.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.coeff_one : ∀ {n : ℕ}, 1 ≤ n → 1 ≤ Lumen.Taylor.coeff n 4
+'Lumen.Initial.coeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.scale_input : ∀ {p n : ℕ} [NeZero p],
+  1 ≤ n → Lumen.Taylor.coeff n 4 ≤ Real.log ↑p / 100 → ((↑n + 1) * Lumen.Taylor.stepSize n 4) ^ 2 ≤ ↑p
+'Lumen.Initial.scale_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Initial.plain_data : ∀ {p R n s : ℕ} [NeZero p],
+  1 ≤ n →
+    Lumen.Taylor.coeff n 4 ≤ Real.log ↑p / 100 →
+      8 * s ≤ p * R → 0 < s → Lumen.Average.Data (fun x => Lumen.Indexed.vacant p R) (s - 1) n s 4
+'Lumen.Initial.plain_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.38 GiB (2498652 KiB), exit 0
+rc 0 end 2026-12-30T06:01:16Z

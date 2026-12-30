@@ -1,0 +1,252 @@
+start 2026-12-30T06:01:11Z module Check266 (warningAsError)
+free: total 15 avail 14
+06ad7e926a0f8d10ad517067fe17f8848ced65fa0e99a47f20689ddce6bbb047  mine/Check266.lean
+def Lumen.Tail.floorTemp : ℕ → ℝ :=
+fun p => Real.exp (Real.log ↑p / 4)
+def Lumen.Tail.total : (p R : ℕ) → [NeZero p] → [NeZero R] → (ℕ → ℕ) → ℕ → ℕ → ℝ :=
+fun p R [NeZero p] [NeZero R] v a₀ i => Lumen.Average.nu p R i (v i) a₀ fun x => 1
+def Lumen.Tail.Drop : (p R : ℕ) → [NeZero p] → [NeZero R] → (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun p R [NeZero p] [NeZero R] v a₀ n i N =>
+  ∃ E,
+    0 ≤ E ∧
+      E ^ N ≤ 1 / ↑p ^ i ∧
+        Lumen.Tail.total p R v a₀ i - Lumen.Adjacent.exceptional p R (i - n) (v (i - n)) a₀ - 2 * E ≤
+          Lumen.Tail.total p R v a₀ (i + 1)
+def Lumen.Tail.loss : ℕ → ℕ → ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun p R n s K U =>
+  ((↑n + 1) * U + 1) * Real.exp (↑s * Lumen.Delayed.rate p R n s K) / Real.exp (Lumen.Tail.floorTemp p / 10) +
+    1 / (↑p * (↑p * ↑R))
+def Lumen.Adjacent.bad : {p R : ℕ} → [NeZero p] → [NeZero R] → Lumen.Law.Path p R → ℕ → Prop :=
+fun {p R} [NeZero p] [NeZero R] d j => ∃ s, 1 / 10 ≤ Lumen.Adjacent.density p R j - Lumen.Adjacent.fraction d j s
+def Lumen.Adjacent.exceptional : (p R : ℕ) → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → ℝ :=
+fun p R j b a₀ [NeZero p] [NeZero R] =>
+  Finset.univ.expect fun h =>
+    have d := Lumen.Adjacent.rootPath p R j 0 b (a₀ + p * ↑h);
+    if Lumen.Adjacent.bad d j then Lumen.Law.mass d (2 * j) else 0
+def Lumen.Adjacent.originalMass : (p R : ℕ) → ℕ → ℕ → ℕ → ℕ → [NeZero p] → [NeZero R] → ℝ :=
+fun p R r m c a₀ [NeZero p] [NeZero R] => (Lumen.Law.observed p R r m c a₀ fun x x_1 => 1).re
+@Lumen.Tail.density_ok : ∀ {p R j s : ℕ} [NeZero p] [NeZero R],
+  8 * s ≤ p * R → j ≤ s → 3 / 4 ≤ Lumen.Adjacent.density p R j
+'Lumen.Tail.density_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.inputs : ∀ {p n d H L : ℕ},
+  Nat.Prime p →
+    n + 1 ≤ L →
+      1 ≤ H →
+        46 ≤ L → Lumen.Family.Ready p H L → Lumen.Family.Depth p d → 5 ≤ p ∧ 20 * (n + 1) ≤ p ∧ 100 ^ (2000 * H) ≤ p ^ 3
+'Lumen.Tail.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.ample : ∀ {p d a : ℕ},
+  Lumen.Family.Ready p (a + 1) ((a + 1) * (Lumen.Family.block a + 46)) →
+    Lumen.Family.Depth p d → (a + 3) * (1000 * (a + 1)) ≤ d ∧ Lumen.Family.block a + 1 ≤ d
+'Lumen.Tail.ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.cubic : ∀ {x : ℝ}, 10000 ≤ x → 3 * x ^ 3 ≤ Real.exp (x / 4) / 10
+'Lumen.Tail.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.three : ∀ {x y z X : ℝ},
+  x ≤ Real.exp (X ^ 3) →
+    y ≤ X ^ 3 → 0 < z → z ≤ Real.exp (X ^ 3) → 10000 ≤ X → x * Real.exp y / Real.exp (Real.exp (X / 4) / 10) ≤ 1 / z
+'Lumen.Tail.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.room : ∀ {p n a H : ℕ},
+  1 ≤ H → Lumen.Family.Ready p H ((a + 1) * (n + 46)) → 10000 ≤ Real.log ↑p ∧ ↑((a + 1) * (n + 46)) ≤ Real.log ↑p
+'Lumen.Tail.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.rate_cost : ∀ {p R n s : ℕ} [NeZero p] [NeZero R] {K : ℝ} {a : ℕ},
+  5 ≤ p →
+    R ≤ p ^ a →
+      8 * s ≤ p * R →
+        0 ≤ K →
+          K ≤ Real.log ↑p / 100 →
+            10000 ≤ Real.log ↑p →
+              ↑((a + 1) * (n + 46)) ≤ Real.log ↑p → ↑s * Lumen.Delayed.rate p R n s K ≤ Real.log ↑p ^ 3
+'Lumen.Tail.rate_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.size_cost : ∀ {p R n : ℕ} [NeZero p] {a : ℕ},
+  R ≤ p ^ a → 10000 ≤ Real.log ↑p → ↑((a + 1) * (n + 46)) ≤ Real.log ↑p → ↑p * (↑p * ↑R) ≤ Real.exp (Real.log ↑p ^ 3)
+'Lumen.Tail.size_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.detect : ∀ {p R j n s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (extra : Lumen.Indexed.Extras p R)
+  (x : Lumen.Law.Path p R),
+  j ≤ s → Lumen.Adjacent.bad x j → 1 / 10 ≤ Lumen.Indexed.discrepancy (Lumen.Indexed.family n s extra) j x
+'Lumen.Tail.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.exceptional_le : ∀ {p R j s : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (extra : Lumen.Indexed.Extras p R)
+  (v : ℕ → ℕ) (a₀ : ℕ) (K : ℝ) (n : ℕ),
+  0 ≤ K →
+    1 ≤ j →
+      j ≤ s →
+        Lumen.Adjacent.exceptional p R j (v j) a₀ ≤
+          Lumen.Delayed.A (Lumen.Indexed.family n s extra) v a₀ K j / Real.exp (Lumen.Tail.floorTemp p / 10)
+'Lumen.Tail.exceptional_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.total_eq : ∀ {p R j m : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {c c' : ℕ} (a₀ : ℕ),
+  p.Coprime R →
+    m ≤ j →
+      R ^ j * c ≡ 1 [MOD p ^ j] →
+        R ^ j * c' ≡ 1 [MOD p ^ j] →
+          Lumen.Adjacent.originalMass p R (j - m) m c a₀ = Lumen.Average.nu p R j c' a₀ fun x => 1
+'Lumen.Tail.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.small : ∀ {p R i N a : ℕ} {E : ℝ},
+  2 ≤ p → 0 < R → R ≤ p ^ a → 0 < N → (a + 3) * N ≤ i → E ^ N ≤ 1 / ↑p ^ i → 2 * E ≤ 1 / (↑p * (↑p * ↑R))
+'Lumen.Tail.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.identify : ∀ {p R i n N m : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (v : ℕ → ℕ) (a₀ : ℕ) {l : ℕ},
+  p.Coprime R →
+    (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+      m ≤ i →
+        l ≤ i + 1 →
+          (∃ E,
+              0 ≤ E ∧
+                E ^ N ≤ 1 / ↑p ^ i ∧
+                  Lumen.Adjacent.originalMass p R (i - m) m (v i) a₀ -
+                        Lumen.Adjacent.exceptional p R (i - n) (v (i - n)) a₀ -
+                      2 * E ≤
+                    Lumen.Adjacent.originalMass p R (i + 1 - l) l (v (i + 1)) a₀) →
+            Lumen.Tail.Drop p R v a₀ n i N
+'Lumen.Tail.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.fixed_drop : ∀ {p R i s a₀ d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (v : ℕ → ℕ),
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ^ 2 ≤ p ^ 15 →
+            Lumen.Family.Depth p d →
+              Lumen.Family.Ready p 1 (9 * (800 + 46)) →
+                (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+                  8 * s ≤ p * R → d ≤ i → i < s → Lumen.Tail.Drop p R v a₀ 800 i 1000
+'Lumen.Tail.fixed_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.growing_drop : ∀ {p R i s a₀ d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] (v : ℕ → ℕ) {a : ℕ},
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ≤ p ^ a →
+            Lumen.Family.Depth p d →
+              Lumen.Family.Ready p (a + 1) ((a + 1) * (Lumen.Family.block a + 46)) →
+                (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+                  8 * s ≤ p * R → d ≤ i → i < s → Lumen.Tail.Drop p R v a₀ (Lumen.Family.block a) i (1000 * (a + 1))
+'Lumen.Tail.growing_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.fixed_mass : ∀ {p R s a₀ d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M U : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ),
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ^ 2 ≤ p ^ 15 →
+            Lumen.Family.Depth p d →
+              d ≤ s →
+                Lumen.Family.Ready p 1 (9 * (800 + 46)) →
+                  (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+                    1 ≤ K →
+                      K ≤ Real.log ↑p / 100 →
+                        Lumen.Taylor.coeff 800 M ≤ K →
+                          Lumen.Average.Data extra (s - 1) 800 s M →
+                            0 ≤ U →
+                              (∀ (i : ℕ),
+                                  1 ≤ i → i ≤ d → Lumen.Delayed.A (Lumen.Indexed.family 800 s extra) v a₀ K i ≤ U) →
+                                Lumen.Tail.total p R v a₀ d - ↑(s - d) * Lumen.Tail.loss p R 800 s K U ≤
+                                  Lumen.Tail.total p R v a₀ s
+'Lumen.Tail.fixed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.growing_mass : ∀ {p R s a₀ d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M U : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ) {a : ℕ},
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ≤ p ^ a →
+            Lumen.Family.Depth p d →
+              d ≤ s →
+                Lumen.Family.Ready p (a + 1) ((a + 1) * (Lumen.Family.block a + 46)) →
+                  (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+                    1 ≤ K →
+                      K ≤ Real.log ↑p / 100 →
+                        Lumen.Taylor.coeff (Lumen.Family.block a) M ≤ K →
+                          Lumen.Average.Data extra (s - 1) (Lumen.Family.block a) s M →
+                            0 ≤ U →
+                              (∀ (i : ℕ),
+                                  1 ≤ i →
+                                    i ≤ d →
+                                      Lumen.Delayed.A (Lumen.Indexed.family (Lumen.Family.block a) s extra) v a₀ K i ≤
+                                        U) →
+                                Lumen.Tail.total p R v a₀ d -
+                                    ↑(s - d) * Lumen.Tail.loss p R (Lumen.Family.block a) s K U ≤
+                                  Lumen.Tail.total p R v a₀ s
+'Lumen.Tail.growing_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.startup : ∀ {p R n s : ℕ} [NeZero p] [NeZero R] {U : ℝ} {a : ℕ},
+  5 ≤ p →
+    R ≤ p ^ a →
+      8 * s ≤ p * R →
+        10000 ≤ Real.log ↑p →
+          ↑((a + 1) * (n + 46)) ≤ Real.log ↑p →
+            U ≤ ↑p * ↑(Fintype.card (Lumen.Family.Slot p R n s)) → (↑n + 1) * U + 1 ≤ Real.exp (Real.log ↑p ^ 3)
+'Lumen.Tail.startup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.cost : ∀ {p R n s d : ℕ} [NeZero p] [NeZero R] {K U : ℝ} {a H : ℕ},
+  5 ≤ p →
+    R ≤ p ^ a →
+      8 * s ≤ p * R →
+        1 ≤ H →
+          Lumen.Family.Ready p H ((a + 1) * (n + 46)) →
+            0 ≤ K →
+              K ≤ Real.log ↑p / 100 →
+                U ≤ ↑p * ↑(Fintype.card (Lumen.Family.Slot p R n s)) →
+                  ↑(s - d) * Lumen.Tail.loss p R n s K U ≤ 1 / (4 * ↑p)
+'Lumen.Tail.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.telescope : ∀ {s d : ℕ} (f : ℕ → ℝ) (L : ℝ),
+  d ≤ s → (∀ (i : ℕ), d ≤ i → i < s → f i - L ≤ f (i + 1)) → f d - ↑(s - d) * L ≤ f s
+'Lumen.Tail.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.sum_loss : ∀ {p R n s N d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K U : ℝ} {a : ℕ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ) (a₀ : ℕ),
+  2 ≤ p →
+    R ≤ p ^ a →
+      0 < N →
+        (a + 3) * N ≤ d →
+          n + 1 ≤ d →
+            d ≤ s →
+              1 ≤ K →
+                0 ≤ U →
+                  (∀ j ≤ s,
+                      Lumen.Delayed.A (Lumen.Indexed.family n s extra) v a₀ K j ≤
+                        ((↑n + 1) * U + 1) * Real.exp (↑j * Lumen.Delayed.rate p R n s K)) →
+                    (∀ (i : ℕ), d ≤ i → i < s → Lumen.Tail.Drop p R v a₀ n i N) →
+                      Lumen.Tail.total p R v a₀ d - ↑(s - d) * Lumen.Tail.loss p R n s K U ≤ Lumen.Tail.total p R v a₀ s
+'Lumen.Tail.sum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.projection_cost : ∀ {p R s d : ℕ} [NeZero p] [NeZero R],
+  8 * s ≤ p * R → ↑(s - d) * (1 / (↑p * (↑p * ↑R))) ≤ 1 / (8 * ↑p)
+'Lumen.Tail.projection_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.fixed_remaining : ∀ {p R s a₀ d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ),
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ^ 2 ≤ p ^ 15 →
+            Lumen.Family.Depth p d →
+              d ≤ s →
+                Lumen.Family.Ready p 1 (9 * (800 + 46)) →
+                  (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+                    1 ≤ K →
+                      K ≤ Real.log ↑p / 100 →
+                        Lumen.Taylor.coeff 800 M ≤ K →
+                          Lumen.Average.Data extra (s - 1) 800 s M →
+                            (∀ (i : ℕ),
+                                1 ≤ i →
+                                  i ≤ d →
+                                    Lumen.Delayed.A (Lumen.Indexed.family 800 s extra) v a₀ K i ≤
+                                      ↑p * ↑(Fintype.card (Lumen.Family.Slot p R 800 s))) →
+                              Lumen.Tail.total p R v a₀ d - 1 / (4 * ↑p) ≤ Lumen.Tail.total p R v a₀ s
+'Lumen.Tail.fixed_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Tail.growing_remaining : ∀ {p R s a₀ d : ℕ} [inst : NeZero p] [inst_1 : NeZero R] {K M : ℝ}
+  (extra : Lumen.Indexed.Extras p R) (v : ℕ → ℕ) {a : ℕ},
+  Nat.Prime p →
+    a₀.Coprime p →
+      a₀ < p →
+        p.Coprime R →
+          R ≤ p ^ a →
+            Lumen.Family.Depth p d →
+              d ≤ s →
+                Lumen.Family.Ready p (a + 1) ((a + 1) * (Lumen.Family.block a + 46)) →
+                  (∀ (i : ℕ), R ^ i * v i ≡ 1 [MOD p ^ i]) →
+                    1 ≤ K →
+                      K ≤ Real.log ↑p / 100 →
+                        Lumen.Taylor.coeff (Lumen.Family.block a) M ≤ K →
+                          Lumen.Average.Data extra (s - 1) (Lumen.Family.block a) s M →
+                            (∀ (i : ℕ),
+                                1 ≤ i →
+                                  i ≤ d →
+                                    Lumen.Delayed.A (Lumen.Indexed.family (Lumen.Family.block a) s extra) v a₀ K i ≤
+                                      ↑p * ↑(Fintype.card (Lumen.Family.Slot p R (Lumen.Family.block a) s))) →
+                              Lumen.Tail.total p R v a₀ d - 1 / (4 * ↑p) ≤ Lumen.Tail.total p R v a₀ s
+'Lumen.Tail.growing_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.38 GiB (2500140 KiB), exit 0
+rc 0 end 2026-12-30T06:01:13Z

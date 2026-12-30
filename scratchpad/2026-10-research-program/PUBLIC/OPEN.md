@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-30 00:26 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-30 05:48 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,11 +27,11 @@ Updated 2026-12-30 00:26 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: (7) of C4.36 with the signed maximum and the passage from (6) to (8) in Lean (issue 263), part of step (2) of target B. Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: the lower bound on the starting mass of C4.36 §2 in Lean (issue 269), part of step (2) of target B. Under check (merged, not recorded; assignments `contrib-checks/ASSIGNMENTS-2026-12-30a.md`): pull request 264 (`contrib/lumen/delayed-budget/`: (7), (8) and the delayed bound, for claim 263), pull request 266 (`contrib/lumen/exceptional-sum/`: the exceptional mass and the sum of the losses of §7, resting on pull request 264, for claim 265) and pull request 268 (`contrib/lumen/initial-potential/`: the starting potential through the first depth and both mass comparisons without it, resting on pull requests 264 and 266, for claim 267). In work here: the three remaining events of C4.44 §5 under a match (line fractions for the four type pairs, remaining-type counts, prefix triple tests) written out in full, item A2 of target A. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
   46 to 262 are checked and recorded; every
-  claim up to issue 261 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  claim up to issue 267 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -446,9 +446,9 @@ D6 are written out in full (C4.60). What would raise it, highest value first: (A
 `W3/C4-FW.md`**: in Lean under `Bins` (Lemma W, D1 to D5, the two counts and the per-value form; contributed, C4.58, C4.59),
 nothing left of it as a formalisation item; (A2) **the bin statement of C4.44 §5 and the joint bound of D6**: the bin
 statement written out in full with its counting core in Lean, and the joint bound of D6 as one written statement with
-explicit o(b) (contributed, the written part read twice here, C4.60); left of it, claimable: the other three events of C4.44
-§5 (line fractions for the four type pairs, remaining-type counts, prefix triple tests), still a sketch; the matched law and
-the count of good shifts for every lower choice as Lean statements; (A3) the chain behind it: target B; (A4) Proposition E
+explicit o(b) (contributed, the written part read twice here, C4.60); left of it: the other three events of C4.44
+§5 (line fractions for the four type pairs, remaining-type counts, prefix triple tests), still a sketch, in work here
+(section 1(e)); claimable: the matched law and the count of good shifts for every lower choice as Lean statements; (A3) the chain behind it: target B; (A4) Proposition E
 proper (fixed public data, a guarantee for every vector, the suffix alphabet inside the about 0.24·b letters of C4.43's
 background, a separated family): not needed for the conditional refutation, it would remove the averaging over public data;
 (A5) effective thresholds (the schedule needs L ≥ 24; the bin statement alone needs p ≥ 10^30) and a reading by a person.
@@ -463,10 +463,11 @@ the killed draws at adjacent depths with one mass step, E_j left open (C4.49), t
 (C4.52), now bounded for the indexed family (C4.65), with the parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to
 C4.64). Left, in order: (1) the bound on T is in Lean (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.65), for the indexed family
 of C4.63, whose word tests have the ordinary centre λ_j^n; (2) the recurrence: in Lean one step of (6) on both projection
-schedules, at the schedule temperatures, for the indexed family, from thresholds beyond any computation (C4.65); claimed (7)
-with the signed maximum and the passage from (6) to (8) (issue 263), for which the thresholds of C4.65 do not suffice (the
-schedule parameter must be at least the coefficient, about 10^775 at n = 800, so log p of about 10^777); then §6.2, which
-bounds E_j, and the sum of the depth steps of §7 with the starting mass of §2; (3) the transfer estimate of C4.37; then
+schedules, at the schedule temperatures, for the indexed family, from thresholds beyond any computation (C4.65); under
+check (7) with the signed maximum, the passage from (6) to (8) and the delayed bound (pull request 264), the exceptional
+mass with the sum of the depth steps of §7 (pull request 266) and the starting potential through the first depth (pull
+request 268), all three with the schedule parameter at least the coefficient (about 10^775 at n = 800, so log p of about
+10^777); claimed the lower bound on the starting mass of §2 (issue 269); (3) the transfer estimate of C4.37; then
 effective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about
 10^771 for the drift, about 10^775 for the coefficient of (6)). Conjecture 4 is decided by nothing here.
 

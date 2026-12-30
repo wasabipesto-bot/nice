@@ -1,0 +1,32 @@
+coeff 800 4 = 1.8272e775 (log10 = 775.2618); rateK = 5.7080e770 vs 10*coarse = 7.1350e768 (max is rateK); coeff 800 5 > coeff 800 4: True
+coeff 1 4 = 19560, coeff 2 4 = 1108840; coeff 13 4 = 8.2117e18; coeff 1129 4 = 4.5325e1089
+fixed (n = 800, M = 4): smallest admissible log p = max(100 C, 76,140,000, log 41062464000000) = 100 C = 1.8272e777 (integer part has 778 digits)
+exponent bound at K = C, log p = 100 C, a = 8: mc <= (C/8)(7614 log p + 2) = 3.1776e1555 (log10 1555.502); the multiplier e^(K/4) p^(951.75 K): p-exponent 951.75 C = 1.7390e778
+  against p^(1/4)/10 = e^(25 C)/10: log10 of e^(25C) is 1.9839E+776 (a number with about 4.6e776 digits), log10 of mc is 1555.502
+growing rows:
+  a=0: n=13, 100C=8.2117e20, 10000HL=590000, smallest log p=8.2117e20, log sq=15.0, 2000HL=118000 >= n+1=14 and (a+2)N=2000: True
+  a=1: n=25, 100C=1.6330e33, 10000HL=2840000, smallest log p=1.6330e33, log sq=17.6, 2000HL=568000 >= n+1=26 and (a+2)N=6000: True
+  a=2: n=51, 100C=8.9079e58, 10000HL=8730000, smallest log p=8.9079e58, log sq=20.4, 2000HL=1746000 >= n+1=52 and (a+2)N=12000: True
+  a=3: n=97, 100C=4.8020e103, 10000HL=22880000, smallest log p=4.8020e103, log sq=22.9, 2000HL=4576000 >= n+1=98 and (a+2)N=20000: True
+  a=4: n=169, 100C=1.2873e173, 10000HL=53750000, smallest log p=1.2873e173, log sq=25.1, 2000HL=10750000 >= n+1=170 and (a+2)N=30000: True
+  a=5: n=273, 100C=9.4513e272, 10000HL=114840000, smallest log p=9.4513e272, log sq=27.1, 2000HL=22968000 >= n+1=274 and (a+2)N=42000: True
+  a=6: n=415, 100C=1.0554e409, 10000HL=225890000, smallest log p=1.0554e409, log sq=28.7, 2000HL=45178000 >= n+1=416 and (a+2)N=56000: True
+  a=7: n=601, 100C=9.8840e586, 10000HL=414080000, smallest log p=9.8840e586, log sq=30.2, 2000HL=82816000 >= n+1=602 and (a+2)N=72000: True
+  a=8: n=837, 100C=4.2428e812, 10000HL=715230000, smallest log p=4.2428e812, log sq=31.5, 2000HL=143046000 >= n+1=838 and (a+2)N=90000: True
+  a=9: n=1129, 100C=4.5325e1091, 10000HL=1175000000, smallest log p=4.5325e1091, log sq=32.7, 2000HL=235000000 >= n+1=1130 and (a+2)N=110000: True
+fixed room: 2000*1*7614 = 15228000 >= 801 and 10*1000: True
+slots: N_* = 2(R(s+1)+R^n+R^(n+1)+b^40) <= p^((a+1)(n+46)) on the grid p in 5,6,7,11,13, a <= 2, R in 1,p^a, n <= 3, s in 0,1,pR: failures 0; largest log N_*/log bound 0.8602
+slots at p = 5, R = 1, n = 1, s = 5: N_* = 18189894035458564758300781266 (log 65.0707) vs 5^47 (log 75.6436)
+error: i=3, E=1/3: (2b)^N <= p^i False; E^N <= p^-i True; 2E <= 1/b False; 2E == 1/b False | i=4, E=1/4: (2b)^N <= p^i True; E^N <= p^-i True; 2E <= 1/b True; 2E == 1/b True | enough: (2pR)^N <= p^((a+2)N) for 2<=p<=13, a<=2, R in {1, p^a - 1, p^a}, N<=3: failures 0; at p = 2, R = p^a equality holds: True
+(7): 840 cases (8 lists, pads 0/5/1000, t in {0,1/10,1/2,1,3,-1/2,-2}, q in {0,1/100,1/3,1,3}); failures 0, undecided 0; also with L_* in place of L_*+1: no failure
+(7): largest (L needed - L_*) over cases with q,t > 0: -1.4255 (negative: room)
+pairing: paired V(1) <= V(2): True; one sign only (+): V1(1) <= V1(2): False (values 0.3679, 0.1353, list [-1])
+padding mutant (one deviation -10, 2^20 signed slots, t = log 2, q = 1): L = log 2 holds? False; L = 20 log 2 holds? True
+padding mutant at t = 7/10: L = log 2 holds? False; L = log 2^20 holds? True
+q->0 limit (hardest case of (7)): max over S<=2^20, k, x of [sum (x-u)e^u / V - 1 - L_*] = -1.4154; the unsigned-count mutant needs this <= -log 2 = -0.6931: holds, cannot fail
+average: 5040 cases (60 random families of 1-4 paths, zero masses, pads 0/3/50, gamma in {-1,0,q/2,q}, t in {0,u/3,u}); failures 0, undecided 0; mutant 'refund at t instead of u' (with the q(L+2) term still at (1+q)u) fails on 0 cases
+(8) from (6) taken with equality (gamma = q, 2E = 1/b), n = 2, s = 9, b = 40, K = 1, t_k = 2(1+q)^max(s-k,0), |dev| <= 5, pads 0/20/2^19, zero mass at depth 4: {'ok': 240, 'bad': 0, 'und': 0}
+(8) mutants, number of failing steps out of 240: {'c=q(L+1)': 0, 'no +1': 104, 'refund B_(j+1)': 25, 'refund B_(j-1)': 28, 'lag n': 90, 'c=q(L_unpadded+2)': 55}
+delayed: A_m <= ((n+1)U+1)(1+c)^m on synthetic sequences meeting (8) with equality (n in 0,1,2,5; d = n+1, n+3; s-d in 0,1,12; c in 0,1/50,1/3; U in 0,1/2,3; B chosen max/zero/random): {'ok': 6048, 'bad': 0}
+delayed mutants, failing (m) values: {'lag n+2 (refund B_(i-n-1))': 150, 'lag n (refund B_(i-n+1), charge A_(i-n+1))': 0}
+total cases 23550

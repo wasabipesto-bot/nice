@@ -1,0 +1,43 @@
+== constants (exact)
+fixed: n=800 H=1 L=7614 10000HL=76140000; 100*coeff(n,4): integer part has 778 digits, leading 182721; Taylor term share of coeff = 0.999969; rateK vs 10*coarse: rateK; scale ((n+1)*2n*5)^2 = 41062464000000
+growing a=0: n=13 H=1 L=59 10000HL=590000; 100*coeff(n,4): integer part has 21 digits, leading 821176; Taylor term share of coeff = 0.998117; rateK vs 10*coarse: rateK; scale ((n+1)*2n*5)^2 = 3312400
+growing a=9: n=1129 H=10 L=11750 10000HL=1175000000; 100*coeff(n,4): integer part has 1092 digits, leading 453255; Taylor term share of coeff = 0.999978; rateK vs 10*coarse: rateK; scale ((n+1)*2n*5)^2 = 162758909290000
+block(0..9): [13, 25, 51, 97, 169, 273, 415, 601, 837, 1129]
+== cubic: (X/20)^5 >= 30 X^3 at X = 10000: 31250000000000 >= 30000000000000 True ; least X with X^2 >= 96e6 is about 9797.958971132712
+== error control, p=2 R=1 N=2 (a=0, needs (a+3)N=6 <= i)
+i=4 E=1/4: E^N<=p^-i True; 2E=1/2; old 1/b=1/2 ok True; new 1/(pb)=1/4 ok False; (2pb)^N<=p^i False
+i=6 E=1/8: E^N<=p^-i True; 2E=1/4; old 1/b=1/2 ok True; new 1/(pb)=1/4 ok True; (2pb)^N<=p^i True
+== table rows (a0 = 2, j = 3)
+row p=11 R=3 j=3 a0=2: roots 121 killed 40 surviving_bad 38 exceptional 35453/50400 total 2960749/2268000 | E*3^b<=nuV_bins True | per-bin mutant 35453/50400 (differs: False) | /total mutant 13185/24469 (differs: True) | min over live roots of max gap 1/11 | two inverse reps differ on 0 roots | product vs sequential mismatches 0
+row p=13 R=4 j=3 a0=2: roots 169 killed 31 surviving_bad 138 exceptional 149929/116160 total 149929/116160 | E*3^b<=nuV_bins True | per-bin mutant 483587/348480 (differs: True) | /total mutant 1 (differs: True) | min over live roots of max gap 3/26 | two inverse reps differ on 0 roots | product vs sequential mismatches 0
+row p=17 R=4 j=3 a0=2: roots 289 killed 44 surviving_bad 93 exceptional 353617/698880 total 25411753/20966400 | E*3^b<=nuV_bins True | per-bin mutant 353617/698880 (differs: False) | /total mutant 624030/1494809 (differs: True) | min over live roots of max gap 3/34 | two inverse reps differ on 0 roots | product vs sequential mismatches 0
+row p=23 R=3 j=3 a0=2: roots 529 killed 187 surviving_bad 342 exceptional 5243977/4476780 total 5243977/4476780 | E*3^b<=nuV_bins True | per-bin mutant 5243977/4476780 (differs: False) | /total mutant 1 (differs: True) | min over live roots of max gap 3/23 | two inverse reps differ on 0 roots | product vs sequential mismatches 0
+== further root rows
+row p=7 R=1 j=1 a0=3: roots 1 killed 0 surviving_bad 1 exceptional 49/30 total 49/30 | E*3^b<=nuV_bins True | per-bin mutant 49/30 (differs: False) | /total mutant 1 (differs: True) | min over live roots of max gap 1/7 | two inverse reps differ on 0 roots | product vs sequential mismatches 0
+row p=7 R=1 j=2 a0=3: roots 7 killed 7 surviving_bad 0 exceptional 0 total 0 | E*3^b<=nuV_bins True | per-bin mutant 0 (differs: False) | /total mutant None (differs: False) | min over live roots of max gap None | two inverse reps differ on 0 roots | product vs sequential mismatches 0
+row p=11 R=1 j=3 a0=2: roots 121 killed 121 surviving_bad 0 exceptional 0 total 0 | E*3^b<=nuV_bins True | per-bin mutant 0 (differs: False) | /total mutant None (differs: False) | min over live roots of max gap None | two inverse reps differ on 0 roots | product vs sequential mismatches 0
+row p=5 R=4 j=3 a0=2: roots 25 killed 17 surviving_bad 8 exceptional 5/6 total 5/6 | E*3^b<=nuV_bins True | per-bin mutant 5/3 (differs: True) | /total mutant 1 (differs: True) | min over live roots of max gap 3/10 | two inverse reps differ on 0 roots | product vs sequential mismatches 0
+row p=3 R=20 j=7 a0=1: roots 729 killed 729 surviving_bad 0 exceptional 0 total 0 | E*3^b<=nuV_bins True | per-bin mutant 0 (differs: False) | /total mutant None (differs: False) | min over live roots of max gap None | two inverse reps differ on 0 roots | product vs sequential mismatches 0
+row p=13 R=2 j=3 a0=5: roots 169 killed 100 surviving_bad 69 exceptional 213109/142560 total 213109/142560 | E*3^b<=nuV_bins True | per-bin mutant 213109/142560 (differs: False) | /total mutant 1 (differs: True) | min over live roots of max gap 2/13 | two inverse reps differ on 0 roots | product vs sequential mismatches 0
+== detect on root paths (deadlines s = j and j+4; centre mutant at s = j+4)
+roots p=11 R=3 j=3 a0=2 {'paths': 121, 'bad': 53, 'fail': 0, 'equality': 0, 'two_bad_pos': 0, 'upper_only': 0, 'mut_dead0_fail': 53, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+roots p=13 R=4 j=3 a0=2 {'paths': 169, 'bad': 169, 'fail': 0, 'equality': 0, 'two_bad_pos': 10, 'upper_only': 0, 'mut_dead0_fail': 169, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+roots p=23 R=3 j=3 a0=2 {'paths': 529, 'bad': 487, 'fail': 0, 'equality': 0, 'two_bad_pos': 0, 'upper_only': 0, 'mut_dead0_fail': 487, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+roots p=5 R=4 j=3 a0=2 {'paths': 25, 'bad': 25, 'fail': 0, 'equality': 0, 'two_bad_pos': 8, 'upper_only': 0, 'mut_dead0_fail': 0, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+roots p=3 R=20 j=7 a0=1 {'paths': 729, 'bad': 729, 'fail': 0, 'equality': 0, 'two_bad_pos': 0, 'upper_only': 0, 'mut_dead0_fail': 0, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+roots p=7 R=1 j=1 a0=3 {'paths': 1, 'bad': 1, 'fail': 0, 'equality': 0, 'two_bad_pos': 0, 'upper_only': 0, 'mut_dead0_fail': 0, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+roots p=11 R=1 j=3 a0=2 {'paths': 121, 'bad': 0, 'fail': 0, 'equality': 0, 'two_bad_pos': 0, 'upper_only': 10, 'mut_dead0_fail': 0, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+roots p=13 R=2 j=3 a0=5 {'paths': 169, 'bad': 144, 'fail': 0, 'equality': 0, 'two_bad_pos': 0, 'upper_only': 25, 'mut_dead0_fail': 144, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+roots p=17 R=4 j=3 a0=3 {'paths': 289, 'bad': 127, 'fail': 0, 'equality': 0, 'two_bad_pos': 0, 'upper_only': 0, 'mut_dead0_fail': 127, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+== detect on all synthetic paths (every sequence of 2j letters, zeros and repeats included)
+synthetic p=5 R=4 j=1 {'paths': 400, 'bad': 400, 'fail': 0, 'equality': 196, 'two_bad_pos': 330, 'upper_only': 0, 'mut_dead0_fail': 0, 'mut_strict_fail': 196, 'mut_centre_s_fail': 0}
+synthetic p=5 R=4 j=2 {'paths': 160000, 'bad': 148524, 'fail': 0, 'equality': 0, 'two_bad_pos': 40320, 'upper_only': 3976, 'mut_dead0_fail': 0, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+synthetic p=20 R=2 j=1 {'paths': 1600, 'bad': 342, 'fail': 0, 'equality': 342, 'two_bad_pos': 0, 'upper_only': 0, 'mut_dead0_fail': 342, 'mut_strict_fail': 342, 'mut_centre_s_fail': 0}
+synthetic p=3 R=20 j=1 {'paths': 3600, 'bad': 3600, 'fail': 0, 'equality': 0, 'two_bad_pos': 3306, 'upper_only': 0, 'mut_dead0_fail': 0, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+synthetic p=7 R=3 j=2 {'paths': 194481, 'bad': 82110, 'fail': 0, 'equality': 0, 'two_bad_pos': 0, 'upper_only': 21721, 'mut_dead0_fail': 0, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+synthetic p=2 R=5 j=2 {'paths': 10000, 'bad': 10000, 'fail': 0, 'equality': 384, 'two_bad_pos': 1152, 'upper_only': 0, 'mut_dead0_fail': 0, 'mut_strict_fail': 384, 'mut_centre_s_fail': 0}
+synthetic p=11 R=1 j=2 {'paths': 14641, 'bad': 0, 'fail': 0, 'equality': 0, 'two_bad_pos': 0, 'upper_only': 151, 'mut_dead0_fail': 0, 'mut_strict_fail': 0, 'mut_centre_s_fail': 0}
+== telescope and index ranges
+telescope: 200 synthetic sequences ok
+index ranges: lower depth i-n equal on both sides at every step, first d-n >= 1, last s-1-n, empty at s=d
+paths enumerated: 389035
