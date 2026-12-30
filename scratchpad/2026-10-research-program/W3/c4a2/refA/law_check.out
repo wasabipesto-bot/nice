@@ -1,0 +1,11 @@
+n=7 E=(2, 5, 6) d=2 z=1 l=4 a=0 k=1: matches/schedule=[576] predicted=576 pi_ok=True support=12/12 uniform=True (V,T0) support=4 uniform_product=True
+n=7 E=(2, 5, 6) d=2 z=1 l=4 a=1 k=2: matches/schedule=[288] predicted=288 pi_ok=True support=36/36 uniform=True (V,T0) support=18 uniform_product=True
+n=7 E=(2, 5, 6) d=2 z=1 l=4 a=2 k=3: matches/schedule=[192] predicted=192 pi_ok=True support=12/12 uniform=True (V,T0) support=12 uniform_product=True
+n=8 E=(2, 4, 5, 7) d=2 z=2 l=4 a=0 k=0: matches/schedule=[576] predicted=576 pi_ok=True support=6/6 uniform=True (V,T0) support=1 uniform_product=True
+n=8 E=(2, 4, 5, 7) d=2 z=2 l=4 a=1 k=1: matches/schedule=[576] predicted=576 pi_ok=True support=48/48 uniform=True (V,T0) support=16 uniform_product=True
+n=8 E=(2, 4, 5, 7) d=2 z=2 l=4 a=2 k=2: matches/schedule=[576] predicted=576 pi_ok=True support=36/36 uniform=True (V,T0) support=36 uniform_product=True
+n=8 E=(1, 3, 6) d=3 z=1 l=4 a=0 k=1: matches/schedule=[2880] predicted=2880 pi_ok=True support=20/20 uniform=True (V,T0) support=5 uniform_product=True
+n=8 E=(1, 3, 6) d=3 z=1 l=4 a=1 k=2: matches/schedule=[1440] predicted=1440 pi_ok=True support=90/90 uniform=True (V,T0) support=30 uniform_product=True
+n=8 E=(1, 3, 6) d=3 z=1 l=4 a=2 k=3: matches/schedule=[960] predicted=960 pi_ok=True support=60/60 uniform=True (V,T0) support=30 uniform_product=True
+n=8 E=(1, 3, 6) d=3 z=1 l=4 a=3 k=4: matches/schedule=[720] predicted=720 pi_ok=True support=5/5 uniform=True (V,T0) support=5 uniform_product=True
+ALL OK

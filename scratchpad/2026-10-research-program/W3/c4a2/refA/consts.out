@@ -1,0 +1,38 @@
+OK   sizes .24b<=l<=.25b+1, .04b<=k<=b/20+1, kappa<=.095, (1+kappa)^2<=1.2 for b=100..20000 step 10 (max kappa 0.0682)
+OK   1.2(4eps+3/p) <= 5eps+4/p (4.8<=5, 3.6<=4)
+OK   6eps+4/p <= 10eps for p>1
+OK   2/sqrt(b) <= eps for b>=p^7, p>=7
+OK   (sqrt b+14)/b <= 2/sqrt b iff b>=196
+OK   floor((b+3)/(b/2))+1 <= 3 for b>6
+OK   interval of length 2b^2+3 meets <= 4 windows (b>=4)
+OK   tests (b^6+1)(b^6+2)/2*(1.5b^4+1)*b^6*b <= b^23 at b=10 (ratio 0.7501)
+OK   tests (b^6+1)(b^6+2)/2*(1.5b^4+1)*b^6*b <= b^23 at b=100 (ratio 0.7500)
+OK   tests (b^6+1)(b^6+2)/2*(1.5b^4+1)*b^6*b <= b^23 at b=1000000 (ratio 0.7500)
+OK   E2 exponent 10 b eps^2 >= p^.8/4 at p=7, Q=p^6
+OK   E3 exponent eps^2 sqrt(b)/3 >= p^.8/4 at p=7, Q=p^6
+OK   E2 exponent 10 b eps^2 >= p^.8/4 at p=7, Q=p^1000
+OK   E3 exponent eps^2 sqrt(b)/3 >= p^.8/4 at p=7, Q=p^1000
+OK   E2 exponent 10 b eps^2 >= p^.8/4 at p=1000000000000000000000000000000, Q=p^6
+OK   E3 exponent eps^2 sqrt(b)/3 >= p^.8/4 at p=1000000000000000000000000000000, Q=p^6
+OK   E2 exponent 10 b eps^2 >= p^.8/4 at p=1000000000000000000000000000000, Q=p^1000
+OK   E3 exponent eps^2 sqrt(b)/3 >= p^.8/4 at p=1000000000000000000000000000000, Q=p^1000
+OK   Phi1 prefactor <= 4b^5 at p=7, Q=p^6 (ratio 2.29e-03)
+OK   Phi2 prefactor with s depths 2s(m+1) <= 2b^2 at p=7, Q=p^6
+OK   4b^5+2b^2+b^23(b-m+1) <= 7b^24 at p=7, Q=p^6
+OK   Phi1 prefactor <= 4b^5 at p=7, Q=p^8 (ratio 2.29e-03)
+OK   Phi2 prefactor with s depths 2s(m+1) <= 2b^2 at p=7, Q=p^8
+OK   4b^5+2b^2+b^23(b-m+1) <= 7b^24 at p=7, Q=p^8
+OK   Phi1 prefactor <= 4b^5 at p=101, Q=p^6 (ratio 1.58e-04)
+OK   Phi2 prefactor with s depths 2s(m+1) <= 2b^2 at p=101, Q=p^6
+OK   4b^5+2b^2+b^23(b-m+1) <= 7b^24 at p=101, Q=p^6
+OK   Phi1 prefactor <= 4b^5 at p=101, Q=p^8 (ratio 1.58e-04)
+OK   Phi2 prefactor with s depths 2s(m+1) <= 2b^2 at p=101, Q=p^8
+OK   4b^5+2b^2+b^23(b-m+1) <= 7b^24 at p=101, Q=p^8
+p=10^30 Q=p^6: ln Phi0 = -5.012542E+24  ln(7b^24 e^(-p^.8/4)) = -2.500000E+23  ln Phi = -2.500000E+23
+OK   Phi <= 1/2 at p=10^30, Q=p^6
+p=10^30 Q=p^1000: ln Phi0 = -5.012542E+24  ln(7b^24 e^(-p^.8/4)) = -2.500000E+23  ln Phi = -2.500000E+23
+OK   Phi <= 1/2 at p=10^30, Q=p^1000
+OK   2eps+1/b <= 3eps (1/b <= eps since b >= p^7)
+OK   s*13 = 1.3*b for b=10s
+OK   binomial with integer mean: mode at the mean, mass >= 1/(n+1), n<=30 exhaustive
+ALL OK

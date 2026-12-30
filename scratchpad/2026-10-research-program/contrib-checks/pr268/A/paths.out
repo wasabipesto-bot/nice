@@ -1,0 +1,52 @@
+== deviation bound |dev| <= deficit + j M/p + i 2j(M+1)/p, minimal M per test ==
+p=11 R=1 n=2 s=4 windows(k,t)=(0, 0) paths=1749 failures=0 min slack=0 depth-zero identity True
+   bin: tests 5, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 8745
+   ord: tests 2, max deficit 1/11 (0.09091) deficit<=n^2c/p True; vs C4.63(i) bound 0.09091: True; mutant no-deficit fails 3498; mutant no-zero-charge fails 3498
+   wext: tests 1, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 1749
+   oext: tests 1, max deficit 1/11 (0.09091); mutant no-deficit fails 0; mutant no-zero-charge fails 0
+   empty: tests 1, max deficit 1 (1); mutant no-deficit fails 8745; mutant no-zero-charge fails 0
+p=13 R=1 n=2 s=4 windows(k,t)=(0, 0) paths=2656 failures=0 min slack=0 depth-zero identity True
+   bin: tests 5, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 13280
+   ord: tests 2, max deficit 1/13 (0.07692) deficit<=n^2c/p True; vs C4.63(i) bound 0.07692: True; mutant no-deficit fails 5312; mutant no-zero-charge fails 5312
+   wext: tests 1, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 2656
+   oext: tests 1, max deficit 1/13 (0.07692); mutant no-deficit fails 0; mutant no-zero-charge fails 0
+   empty: tests 1, max deficit 1 (1); mutant no-deficit fails 13280; mutant no-zero-charge fails 0
+p=7 R=2 n=2 s=3 windows(k,t)=None paths=356 failures=0 min slack=0 depth-zero identity True
+   bin: tests 8, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 1424
+   ord: tests 4, max deficit 4/49 (0.08163) deficit<=n^2c/p True; vs C4.63(i) bound 0.1429: True; mutant no-deficit fails 0; mutant no-zero-charge fails 1424
+   nar: tests 8, max deficit 1/12 (0.08333) deficit<=n^2c/p True; vs C4.63(i) bound 0.5714: True; mutant no-deficit fails 0; mutant no-zero-charge fails 2848
+   wext: tests 1, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 0
+   oext: tests 1, max deficit 1/7 (0.1429); mutant no-deficit fails 0; mutant no-zero-charge fails 0
+   empty: tests 1, max deficit 1 (1); mutant no-deficit fails 1424; mutant no-zero-charge fails 0
+p=11 R=2 n=2 s=4 windows(k,t)=None paths=1759 failures=0 min slack=0 depth-zero identity True
+   bin: tests 10, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 8795
+   ord: tests 4, max deficit 6/121 (0.04959) deficit<=n^2c/p True; vs C4.63(i) bound 0.09091: True; mutant no-deficit fails 0; mutant no-zero-charge fails 7036
+   nar: tests 8, max deficit 1/20 (0.05) deficit<=n^2c/p True; vs C4.63(i) bound 0.3636: True; mutant no-deficit fails 0; mutant no-zero-charge fails 14072
+   wext: tests 1, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 0
+   oext: tests 1, max deficit 1/11 (0.09091); mutant no-deficit fails 0; mutant no-zero-charge fails 0
+   empty: tests 1, max deficit 1 (1); mutant no-deficit fails 8795; mutant no-zero-charge fails 0
+p=5 R=3 n=1 s=3 windows(k,t)=None paths=331 failures=0 min slack=0 depth-zero identity True
+   bin: tests 12, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 1324
+   ord: tests 3, max deficit 0 (0) deficit<=n^2c/p True; vs C4.63(i) bound 0: True; mutant no-deficit fails 0; mutant no-zero-charge fails 331
+   nar: tests 9, max deficit 0 (0) deficit<=n^2c/p True; vs C4.63(i) bound 0: True; mutant no-deficit fails 0; mutant no-zero-charge fails 331
+   wext: tests 1, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 0
+   oext: tests 1, max deficit 1/5 (0.2); mutant no-deficit fails 0; mutant no-zero-charge fails 0
+   empty: tests 1, max deficit 1 (1); mutant no-deficit fails 1324; mutant no-zero-charge fails 0
+p=13 R=1 n=3 s=2 windows(k,t)=(0, 0) paths=312 failures=0 min slack=0 depth-zero identity True
+   bin: tests 3, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 936
+   ord: tests 2, max deficit 37/169 (0.2189) deficit<=n^2c/p True; vs C4.63(i) bound 0.2308: True; mutant no-deficit fails 624; mutant no-zero-charge fails 624
+   wext: tests 1, max deficit 0 (0); mutant no-deficit fails 0; mutant no-zero-charge fails 312
+   oext: tests 1, max deficit 1/13 (0.07692); mutant no-deficit fails 0; mutant no-zero-charge fails 0
+   empty: tests 1, max deficit 1 (1); mutant no-deficit fails 936; mutant no-zero-charge fails 0
+== weight bound mass(x,2i) <= exp(8 d^2/p) at d = i (4d <= p); mutant (1+2d/p)^(2i) ==
+p=11 R=1 i=d=2 (all 14641 paths): max mass 2.904960 <= e^(8d^2/p) lower 18.340118: failures 0; mutant (1+2d/p)^(2i)=3.457756 failures 0
+p=13 R=1 i=d=2 (all 28561 paths): max mass 2.404125 <= e^(8d^2/p) lower 11.722833: failures 0; mutant (1+2d/p)^(2i)=2.924302 failures 0
+p=17 R=1 i=d=2 (all 83521 paths): max mass 1.912111 <= e^(8d^2/p) lower 6.568943: failures 0; mutant (1+2d/p)^(2i)=2.328528 failures 0
+p=5 R=2 i=d=1 (all 100 paths): max mass 2.083333 <= e^(8d^2/p) lower 4.953032: failures 0; mutant (1+2d/p)^(2i)=1.960000 failures 12
+p=7 R=2 i=d=1 (all 196 paths): max mass 1.633333 <= e^(8d^2/p) lower 3.135715: failures 0; mutant (1+2d/p)^(2i)=1.653061 failures 0
+p=19 R=1 i=d=3 (random distinct nonzero 20000 paths): max mass 3.519796 <= e^(8d^2/p) lower 44.233114: failures 0; mutant (1+2d/p)^(2i)=5.189416 failures 0
+== obstruction witness: nu_1 1 at a0 = 2 (one root) ==
+p=5 R=1: first pair (4, 3), nu_1 1 = mass = 25/12
+p=11 R=1: first pair (4, 8), nu_1 1 = mass = 121/90
+p=11 R=2: first pair (4, 8), nu_1 1 = mass = 121/90
+p=13 R=3: first pair (30, 21), nu_1 1 = mass = 169/132

@@ -1,0 +1,4 @@
+b=196: 12 tests (6 random slopes, 6 slopes near 1+1/(floor(sqrt b)+1)), sum d_l = 3w exactly and mass bounds: True; max d_l / ((sqrt b+14)/b) = 0.323; max #indices in slot c = 2 (bound 12), in slot f = 9 (bound 15)
+b=400: 12 tests (6 random slopes, 6 slopes near 1+1/(floor(sqrt b)+1)), sum d_l = 3w exactly and mass bounds: True; max d_l / ((sqrt b+14)/b) = 0.324; max #indices in slot c = 2 (bound 12), in slot f = 16 (bound 21)
+b=900: 12 tests (6 random slopes, 6 slopes near 1+1/(floor(sqrt b)+1)), sum d_l = 3w exactly and mass bounds: True; max d_l / ((sqrt b+14)/b) = 0.309; max #indices in slot c = 2 (bound 12), in slot f = 14 (bound 31)
+ALL OK

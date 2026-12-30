@@ -1,0 +1,100 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 530,
+  "old": "",
+  "new": "entries C4.69, C4.68, C4.67, C4.66 above C4.65",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 396,
+  "old": "                    \"contrib-checks/pr264/\",\n                    \"contrib-checks/pr266/\",\n                    \"contrib-checks/pr268/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 126,
+  "old": "",
+  "new": "    # C4.69 (the report, its two referee reports, its folder whole with refA/ and refB/; not BRIEF-C4A2*.md)\n    (\"W3/C4-A2.md\", \"W3/C4-A2.md\"), (\"W3/C4-A2-REFEREE-A.md\", \"W3/C4-A2-REFEREE-A.md\"), (\"W3/C4-A2-REFEREE-B.md\", \"W3/C4-A2-REFEREE-B.md\"), (\"W3/c4a2\", \"W3/c4a2\"),\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check (merged, not recorded; assignments `contrib-checks/ASSIGNMENTS-2026-12-30a.md`): pull request 264 (`contrib/lumen/delayed-budget/`: (7), (8) and the delayed bound, for claim 263), pull request 266 (`contrib/lumen/exceptional-sum/`: the exceptional mass and the sum of the losses of §7, resting on pull request 264, for claim 265) and pull request 268 (`contrib/lumen/initial-potential/`: the starting potential through the first depth and both mass comparisons without it, resting on pull requests 264 and 266, for claim 267). In work here: the three remaining events of C4.44 §5 under a match (line fractions for the four type pairs, remaining-type counts, prefix triple tests) written out in full, item A2 of target A. ",
+  "new": "Under check: nothing. In work here: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 262 are checked and recorded;",
+  "new": "Pull requests\n  46 to 268 are checked and recorded;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 398,
+  "old": "three events of C4.44 §5 remain a sketch;",
+  "new": "three events of C4.44 §5 are written out in C4.69 (conditional on the sampler's estimate (3), not checked here);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 431,
+  "old": "`EXPERIMENTS.md` C4.65).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.65).\n- **The charge inequality (7), the recurrence (8) and the delayed bound of C4.36 §§6.1 to 6.2, in Lean, for the indexed\n  family** (contributed by Lumen, pull request 264, statements audited twice here and compiled: `contrib-checks/pr264/`):\n  with the schedule parameter K between max(1, the coefficient of (6)) and log p/100, A_m ≤ ((n + 1)U + 1)·exp(m·c) at every\n  depth up to s, given a starting bound U through depth d; from log p of about 10^777 at n = 800, beyond any computation;\n  proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here\n  (`contrib/lumen/delayed-budget/`; `EXPERIMENTS.md` C4.66).\n- **The exceptional mass and the sum of the depth steps of C4.36 §7, in Lean, for the indexed family** (contributed by\n  Lumen, pull request 266, statements audited twice here and compiled: `contrib-checks/pr266/`): the exceptional mass of\n  C4.49 at most A_j/exp(p^(1/4)/10), and the mass at depth s at least the mass at depth d minus 1/(4p) given A_i ≤ p·N_*\n  through depth d: a comparison of masses, with no lower bound on the starting mass; from log p of about 10^777 at n = 800,\n  beyond any computation; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here\n  (`contrib/lumen/exceptional-sum/`; `EXPERIMENTS.md` C4.67).\n- **The starting potential through the first depth, in Lean, and two end statements** (contributed by Lumen, pull request\n  268, statements audited twice here and compiled: `contrib-checks/pr268/`): A_i ≤ e²·N_* through depth d for the indexed\n  family with extras of small deficit (`Compatible`), and with C4.66 and C4.67 the mass at depth s at least the mass at\n  depth ⌈p^(2/5)⌉ minus 1/(4p) under arithmetic hypotheses only (vacant extras): a comparison of masses, with no lower bound\n  on the starting mass (claim 269), from log p of about 10^777 at n = 800, beyond any computation; without the deficit\n  condition the starting bound fails (`obstruction`); proved in Lean, contributed, compiled here unmodified; conjecture 4 is\n  decided by nothing here (`contrib/lumen/initial-potential/`; `EXPERIMENTS.md` C4.68).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 459,
+  "old": "**A. The conditional refutation of conjecture 4: raising its level** (conjecture 4, item 1). What exists on paper: the\nfull-window joint trial with random public data (C4.55) and with it C4.44 §9's reduction for the pinned join: conjecture 4\nas pinned would contradict the Orthogonal Vectors conjecture (randomized form), conditional on the chain C4.36 to C4.44 and\non C4.55, asymptotic (L ≥ 24 on C4.44 §9's schedule), read here only, by no person; the finite identities of its Theorem D\nare in Lean under a bin hypothesis, with the per-value form of the trial statement (C4.58, C4.59), and its bin statement and\nD6 are written out in full (C4.60). What would raise it, highest value first: (A1) **the finite identities of Theorem D of\n`W3/C4-FW.md`**: in Lean under `Bins` (Lemma W, D1 to D5, the two counts and the per-value form; contributed, C4.58, C4.59),\nnothing left of it as a formalisation item; (A2) **the bin statement of C4.44 §5 and the joint bound of D6**: the bin\nstatement written out in full with its counting core in Lean, and the joint bound of D6 as one written statement with\nexplicit o(b) (contributed, the written part read twice here, C4.60); left of it: the other three events of C4.44\n§5 (line fractions for the four type pairs, remaining-type counts, prefix triple tests), still a sketch, in work here\n(section 1(e)); claimable: the matched law and the count of good shifts for every lower choice as Lean statements; (A3) the chain behind it: target B; (A4) Proposition E\nproper (fixed public data, a guarantee for every vector, the suffix alphabet inside the about 0.24·b letters of C4.43's\nbackground, a separated family): not needed for the conditional refutation, it would remove the averaging over public data;\n(A5) effective thresholds (the schedule needs L ≥ 24; the bin statement alone needs p ≥ 10^30) and a reading by a person.\nConjecture 4 stays open; a conditional refutation on paper is not a refutation.\n",
+  "new": "**A. The conditional refutation of conjecture 4: raising its level** (conjecture 4, item 1). What exists on paper: the\nfull-window joint trial with random public data (C4.55) and with it C4.44 §9's reduction for the pinned join: conjecture 4\nas pinned would contradict the Orthogonal Vectors conjecture (randomized form), conditional on the chain C4.36 to C4.44 and\non C4.55, asymptotic (L ≥ 24 on C4.44 §9's schedule), read here only, by no person; the finite identities of its Theorem D\nare in Lean under a bin hypothesis, with the per-value form of the trial statement (C4.58, C4.59), and its bin statement and\nD6 are written out in full (C4.60), and the other three events of C4.44 §5 with explicit errors (C4.69, conditional on the\nsampler's estimate (3), not checked here). What would raise it, highest value first: (A1) **the finite identities of Theorem\nD of `W3/C4-FW.md`**: in Lean under `Bins` (contributed, C4.58, C4.59), nothing left of it as a formalisation item; (A2)\n**the events of C4.44 §5 and the bound of D6**: the bin statement with its counting core in Lean and D6 as one written\nstatement with explicit o(b) (contributed, read twice here, C4.60); the other three events written out with errors 10ε, ε,\n3ε and a joint failure probability (here, read twice here, conditional on the sampler's estimate (3), not checked here,\nC4.69); nothing left of it as a written item; claimable in Lean: the matched law, the good-shift count for every lower\nchoice, C4.69's Lemmas 2 and 4; claimable on paper: an independent check of the sampler's estimate (3) for the line and\nprefix triple tests (C4.44 §3: written, read twice here), on which C4.69 rests; (A3) the chain behind it: target B; (A4)\nProposition E proper (fixed public data, a guarantee for every vector, the suffix alphabet inside the about 0.24·b letters\nof C4.43's background, a separated family): not needed for the conditional refutation, it would remove the averaging over\npublic data; (A5) effective thresholds (the schedule needs L ≥ 24; the bin statement alone needs p ≥ 10^30) and a reading by\na person. Conjecture 4 stays open; a conditional refutation on paper is not a refutation.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 478,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and seventeen steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56,\nC4.57, C4.61 to C4.65), proved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded\ntext: (1) and its passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48),\nthe killed draws at adjacent depths with one mass step, E_j left open (C4.49), the reference-law inputs as finite counts\n(C4.50), the continued draw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed term T\n(C4.52), now bounded for the indexed family (C4.65), with the parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to\nC4.64). Left, in order: (1) the bound on T is in Lean (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.65), for the indexed family\nof C4.63, whose word tests have the ordinary centre λ_j^n; (2) the recurrence: in Lean one step of (6) on both projection\nschedules, at the schedule temperatures, for the indexed family, from thresholds beyond any computation (C4.65); under\ncheck (7) with the signed maximum, the passage from (6) to (8) and the delayed bound (pull request 264), the exceptional\nmass with the sum of the depth steps of §7 (pull request 266) and the starting potential through the first depth (pull\nrequest 268), all three with the schedule parameter at least the coefficient (about 10^775 at n = 800, so log p of about\n10^777); claimed the lower bound on the starting mass of §2 (issue 269); (3) the transfer estimate of C4.37; then\neffective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about\n10^771 for the drift, about 10^775 for the coefficient of (6)). Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42) and twenty steps of C4.36's sections 3 to 7 (C4.45 to C4.54, C4.56, C4.57,\nC4.61 to C4.68), proved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text:\n(1) and its passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the\nkilled draws at adjacent depths with one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued\ndraw with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for\nthe indexed family (C4.65) with the parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), and the steps after\n(6) (C4.66 to C4.68). Left, in order: (1) the bound on T is in Lean, for the indexed family of C4.63, whose word tests have\nthe ordinary centre λ_j^n; (2) in Lean one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass\nand the sum of the depth steps of §7 (C4.67), the starting potential through the first depth and, with them, the end\nstatements \"the mass at depth s is at least the mass at depth ⌈p^(2/5)⌉ minus 1/(4p)\" (C4.68), all for the indexed family\n(in the end statements with vacant extras), all needing the schedule parameter at least the coefficient (about 10^775 at n =\n800, so log p of about 10^777, beyond any computation); left of step (2): the lower bound on the starting mass of §2\n(claimed, issue 269), without which the end statements are a comparison of masses and not \"ν_s1 ≥ 1 − o(1)\"; (3) the\ntransfer estimate of C4.37; then effective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about\n10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the threshold for (8)\nand what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "seventeen steps ... (3 places)",
+  "new": "twenty steps ... C4.61 to C4.68",
+  "times": 3
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "seventeen steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.65 (with one step of (6) at the schedule temperatures, for the indexed family, from thresholds beyond any computation),",
+  "new": "twenty steps of C4.36's sections 3 to 7, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68 (with (6), (7), (8) and the sum of §7 as a comparison of masses, with no lower bound on the starting mass, for the indexed family, from thresholds beyond any computation),",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "D6 as one written statement, conditional on cited estimates, C4.60)",
+  "new": "D6 as one written statement, conditional on cited estimates, C4.60; the other three events of C4.44 §5 are written out with explicit errors, conditional on the sampler's estimate (3), not checked here, C4.69)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "with parts of C4.36 in Lean (C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.65)",
+  "new": "with parts of C4.36 in Lean (C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "its bin statement and D6 written out in full, conditional on cited estimates (C4.60),",
+  "new": "its bin statement and D6 written out in full, conditional on cited estimates (C4.60), the other three events of C4.44 §5 written out, conditional on the sampler's estimate (3), not checked here (C4.69),",
+  "times": 1
+ }
+]

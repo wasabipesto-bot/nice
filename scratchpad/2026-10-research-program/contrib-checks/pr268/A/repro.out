@@ -1,0 +1,5 @@
+words p=17 n=3 R=1: checks 30, changed by renormalised denominator 30, deviation bound True, deficit<=n^2c/p True
+words p=17 n=3 R=2: checks 360, changed by renormalised denominator 360, deviation bound True, deficit<=n^2c/p True
+deadlines (0,1,4) at i=4, two orders: [Fraction(5, 17), Fraction(9, 34)]
+signed pairs at log 2: 2 5/2
+ordered paths 48705 surviving 17640 legal over cap 2784 illegal 28281

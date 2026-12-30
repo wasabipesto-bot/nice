@@ -527,7 +527,302 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
-## C4.65 Conjecture 4, the bound on the signed term T of C4.52 and one step of the recurrence (6) of C4.36 in Lean on both projection schedules, for the indexed family of C4.63 with the coefficient of C4.64 and no multiplier for slots or signs; no hypothesis on T, on small discrepancy or on a projection error (contributed by Lumen; pull request 262, issue 261; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; one step of (6), at the schedule temperatures, for the indexed family, from thresholds beyond any computation; NOT thresholds for (8); nothing about conjecture 4) (2026-12-30; `contrib/lumen/signed-average/`, merged `5de676c3`; checks `contrib-checks/pr262/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29j/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29j.md`)
+## C4.69 Conjecture 4, the three remaining events of C4.44 §5 under a match written out with explicit errors: line fractions q ≤ τ(P₁)τ(P₂) + 10ε for the four type pairs, remaining counts within ε, prefix triple tests L(Z) ≤ (z/b)³w + 3ε, and with the bin event of C4.60 all four except with probability at most 2Q(199/200)^⌊p/1000⌋ + 7·b^24·exp(−p^(4/5)/4) for p ≥ 10^30; conditional on the sampler's estimate (3) for its tests, which is not checked here (ours; written here, read twice here (two referees asked to break it, no failing step found), amended afterwards in statement only; conditional on the cited estimates; on paper; asymptotic; no Lean; read by no person; conjecture 4 stays open and is decided by nothing here) (2026-12-30; `W3/C4-A2.md`, files `W3/c4a2/`; referee reports `W3/C4-A2-REFEREE-A.md`, `W3/C4-A2-REFEREE-B.md`, files `W3/c4a2/refA/`, `W3/c4a2/refB/`)
+
+- **Limits first.** Written here by one author, read twice here by two referees asked to break it, neither of whom found
+  a failing step; amended afterwards in statement only, on the points the two reports name (the amendments are listed in
+  the report's last section and were compared with the two reports by the coordinator, not read again by the referees);
+  conditional on the cited estimates; on paper; asymptotic; no Lean; read by no person. **Conditional on the sampler's
+  estimate (3) for its tests** (C4.44 §3: cited, checked by neither the author nor the two referees: the weakest link),
+  on C4.60's bound (2) and on McDiarmid's inequality (cited from memory, the source not opened); p ≥ 10^30 for the bins,
+  the range S(1) of C4.44. A new theorem is not claimed. It does not raise C4.55 above "on paper, conditional,
+  asymptotic, read here only", and it decides nothing about conjecture 4. **Must not be read as:** that S (3) is
+  checked, or that the result is unconditional; that anything of this entry is in Lean; that C4.55 is raised above "on
+  paper, conditional, asymptotic, read here only"; that D6 or the conditional statement is proved; that the events hold
+  at a reachable size; "theorem" for the result; that the referees read the amended text; anything on conjecture 4
+  beyond "open".
+- **The question and the criterion** (written before the work): are the three events that S §5 sketches (its paragraph
+  "Concentration under this conditioning") true as stated, for one fixed good completed root, conditionally on a match,
+  together with the bin event, with every error explicit? Three outcomes were fixed beforehand: a failing event; the
+  events written out and standing after two referees; neither after one repair round. The second holds. S is the
+  contributed suffix sampler of C4.44 (its notes in `contrib/lumen/low-sampler/`), P the prefix sampler of C4.43; the report
+  is the authority for every statement below.
+- **The statement** (the report's §§2 to 3; ε = p^(−1/10); notation of S; all conditional on S (3), not checked here):
+  **Lemma 0** (the exact law under a match: V a uniform a-subset of E, and independently (Z, the unused markers, T₀) a
+  uniform ordered partition of C with sizes (z, d − a, k), k = l − m + a; the same law as C4.60 §2 proves by counting).
+  **Lemma 1** (on a good root, for every line of S §4 and every 1 ≤ i ≤ s − 1, the proportion of line points in each
+  pair of categories is within 4ε + 3/p of the product of the category sizes over b², from (3) at the deadline pairs
+  (i,i), (i,s), (s,i), (s,s)). **Lemma 2** (independent colours conditioned on the two counts: Pr[B | match] ≤ (m +
+  1)(|C| + 1)·P_ind[B] for events determined by (V, T₀); the one-population case, cost |C| + 1, for events determined by
+  Z). **Lemma 3** (McDiarmid's bounded-differences inequality, cited). **Lemma 4** (every atom of a prefix triple test
+  of P is at most (√b + 14)/b, from P's displays (7) and (8)). **E1**: for every line, depth 1 ≤ i ≤ s − 1, type pair
+  and η > 0, Pr[q > τ₁τ₂ + 5ε + 4/p + η | match] ≤ (m + 1)(b − m + 1)·exp(−pη²/4); at η = ε, q ≤ τ₁τ₂ + 10ε. **E2**:
+  Pr[|X_i/b − ρ_i| ≥ η | match] ≤ 2(m + 1)·exp(−10bη²), two-sided, with Y_i/b − σ_i = −(X_i/b − ρ_i) exactly. **E3**:
+  Pr[L(Z) > (z/b)³w + ε + 2/√b + η | match] ≤ (b − m + 1)·exp(−η²√b/3), one-sided, for each of at most b^23 tests; at η
+  = ε, L(Z) ≤ (z/b)³w + 3ε. **Proposition 4**: for p ≥ 10^30 on the range S(1) of C4.44, the bin event of C4.60 and E1,
+  E2, E3 at η = ε hold together, conditionally on a match, except with probability Φ ≤ 2Q·(199/200)^⌊p/1000⌋ +
+  7·b^24·exp(−p^(4/5)/4), uniformly in the good root, the number a of markers used, the line and the depth.
+  **Consequences** (§3.5): q_i ≤ f_(2i+1)f_(2i+2) + 13ε in S §6, so this step contributes exp(1.3·b·ε^(1/2)) to S's
+  display (9); C4.60 §3 needs Φ ≤ 1/2, which holds; C4.60's bound (1) and D6 of C4.55 keep everything, and stay
+  conditional.
+- **What it replaces.** The sketch of S §5 that C4.60 §3 cited "with conditional probability 1 − o(1) uniformly" and
+  that the entry C4.60 called still a sketch; item A2 of target A of the open-items file, as a written item; conditional
+  on S (3), not checked here.
+- **Points for the record.** (i) **What it rests on** (both referees, the same list): S's estimate (3) for the line
+  tests and the prefix triple tests of S §4 (the good-root property; S §3), which neither the author nor either referee
+  checked: **the weakest link**, at the level the entry C4.44 states it (written, read twice here, its §3 re-derived in
+  exponents and thresholds), no higher; C4.60's bound (2) for the bins (its arithmetic redone by the first referee: one
+  case tight, 152,380 ≤ 152,633; its Lean not read); McDiarmid's inequality and Hoeffding's comparison for sampling
+  without replacement, both cited from memory of the literature by both referees, the sources not opened. (ii) **The
+  line of S §2**, which the report cited and did not check, is proved in writing by both referees (the children of a
+  root at depth i lie in two fixed bins with quotient slopes Q^(−i−1)·(4, 12), so on a line of slope 3, for every
+  earlier root and with all carries) and run from the definitions: the first referee at p = 7, Q = 10, every node to
+  depth 4 and 300 random nodes at depths 5 and 6; the second 592,370 children in six cases (p, Q), exhaustive at (7, 10)
+  at every depth, no failure. (iii) **The pool** of the trial at depth i, divided by p, is exactly the report's q on a
+  match, with nothing else in the slot tests (both, in writing; the first on 288 rows from four real completed roots,
+  the second on 1,740 comparisons of the actual trial on matched configurations, random, not exhaustive). (iv) **Lemma 0
+  checked exactly**: the first referee by enumeration of all permutations and schedules at sizes 7 and 8 (the joint law
+  of (V, T₀) uniform on its predicted support); the second by exact sequential counting on real completed roots (the
+  match probability the same for every schedule; the law of (T₀, Z) on each line equal to the prediction, total
+  variation 0). (v) **The means and their signs** (the report's §3.1, both referees, exact rationals on real lines):
+  under the exact law the mean of q is below the independent-colour mean for equal types and above it for mixed types by
+  at most 1/(4(m − 1)); E1 is proved under independent colours and does not use the sign. The second referee had named
+  the mixed sign beforehand as the first place it expected the sketch to fail; the report states it correctly. (vi)
+  **Six corrections of form to S §§4 and 5, none an error of S** (the report's §3.6): at most (b + 1)³ pairs of
+  histograms where S has (b + 1)^5; only s − 1 lines are needed; the signs of the without-replacement terms; the count
+  b^23 of prefix tests; the explicit atom bound; the squared-cost sums 8/p, 1/(5b), 6/√b. (vii) **The numbers** (both,
+  own arithmetic): at p = 10^30, for Q = p^6 and Q = p^1000 alike, ln Φ = −2.5·10^23 (the second term dominates; the bin
+  term has ln = −5.01·10^24); the constants 4ε + 3/p, 5ε + 4/p, 10ε, 8/p, (√b + 14)/b, 12, √b + 1, 6/√b, b^23, 7·b^24,
+  13ε, 1.3 all recomputed, none wrong; some are looser than needed (the first referee: 4ε + 1/p, 4/p, three windows) and
+  are kept. (viii) **What S §6, S §7 and C4.60 §3 take from §5** (both): display (9) needs E1 for the actual line and
+  type pair at depths 1 to s − 1 and the lower side of each count of E2 (the first referee: that is both tails of X_i);
+  depth 0 is paid by the b² term with no event; S §7 takes only the upper side of E3; nothing beyond the four events is
+  needed. (ix) **Mutants** (the second referee, each must fail): the mixed-type correction with the wrong sign (fails
+  164 times), the line fraction without the deletion of the used letters (196), the background count with T₀ left out
+  (all 1,740), (z/|C|)³w in place of (z/b)³w (1.76 to 2.10 times the exact mean), Lemma 4 without P's slope condition
+  (8) (fails at slopes 1 and 3/2; one mild variant stays within the bound), Lemma 2 without its cost (fails on every
+  root with a > 0). (x) **Toy sizes**: every computation here is outside S(1) (which begins beyond any computable size)
+  and needs the marker bound d relaxed; at these sizes the real lines are far from good; the runs test the law, the
+  line, the pool, the means, the signs and the atom counts, not the asymptotic range and not (3). (xi) **The amendments
+  after the referees** (statement only): six corrections not three; E2 stated and counted for s depths with the same
+  bound; "the lower side of each count"; the one-population case of Lemma 2; the sentence on the constant 1.3; the
+  deviation renamed η; b ≥ 196 and b ≥ 100 said once; one unused sentence removed. (xii) Not checked by anyone here: S
+  (3) itself, S's display (6), P outside its §4, the Lean files of C4.60, the cited inequalities at their sources.
+
+## C4.68 Conjecture 4, the starting potential of C4.36 §6.2 through the first depth in Lean and, with C4.66 and C4.67, two end statements under arithmetic hypotheses only: the mass at depth s is at least the mass at depth ⌈p^(2/5)⌉ minus 1/(4p), from log p ≥ 100·coeff(n, 4); and an obstruction: without a deficit condition on the extra tests the starting bound fails (contributed by Lumen; pull request 268, issue 267; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; for the indexed family, the end statements with vacant extras; a comparison of masses, with no lower bound on the starting mass; from log p of about 10^777 at n = 800, beyond any computation; nothing about conjecture 4) (2026-12-30; `contrib/lumen/initial-potential/`, merged `6ed01ebf`; checks `contrib-checks/pr268/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-30a/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-30a.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (38 public theorems, namespace
+  `Lumen.Initial`, all on the three standard axioms; no `sorry`); built on `RemainingMass` of C4.67 (and through it
+  C4.66) and on `earlier_block` of C4.62 (imported, not copied); statements audited twice against the recorded text.
+  Both referees: proved as stated (the first) and holding on every case reached, with `initial`, `for_tail`, the
+  bridges, `fixed`, `growing` and the conclusion of `obstruction` read only because their thresholds are out of reach
+  (the second); no error, no gap, no counterexample, no hypothesis that nothing satisfies, no difference from the
+  recorded starting estimate that changes its content. **The end statements are a comparison of masses**: ν_s1 ≥ ν_(d₀)1
+  − 1/(4p), with no lower bound on the starting mass (it may be 0; the lower bound of C4.36 §2 is claim 269), so C4.36
+  §7's "ν_s1 ≥ 1 − o(1)" is not in Lean. They hold for the indexed family of C4.63 with every extra vacant and M = 4
+  inside the proof, from log p ≥ 100·`coeff n 4` (about 1.83·10^777 at n = 800, 8.2·10^20 at a = 0, 4.5·10^1091 at a =
+  9): beyond any computation, nothing at a reachable size. Conjecture 4 is decided by nothing here. **Must not be read
+  as:** "ν_s1 ≥ 1 − o(1)", or any lower bound on a mass; that the mass conclusion of C4.36 §7 is in Lean (it is, as a
+  comparison, without the starting mass of §2); that the end statements hold for the family with arbitrary extras
+  (vacant inside the proof; with extras, `Compatible` is needed); that C4.63 or C4.65 give a small D_j; the transfer
+  estimate; the chain as a whole; statement (b) or (Q); an effective or reachable threshold; anything on conjecture 4
+  beyond "open".
+- **The statement** (the compile report's section on 268, which prints both end statements in full; X = log p):
+  `deficit` of a test is its depth-zero centre minus its total weight before the freshness test (0 for a weighted
+  centre); `Compatible extra n M`: every extra has deficit at most n²M/p; `Short p d`: d ≤ 2p^(2/5); `firstDepth p` = d₀
+  = ⌈p^(2/5)⌉. (`uniform_dev`) for i ≤ d, n + 1 ≤ d ≤ s, C ≤ K, `Data` at s − 1, the windows and `Compatible`: every
+  test of the family has |δ_i| ≤ 2dK/p on every path. (`early_mass`) for 4d ≤ p and i ≤ d the mass through 2i letters is
+  at most exp(8d²/p) on every path. (`initial`, `for_tail`) for 1 ≤ i ≤ d: A_i ≤ e²·N_* ≤ p·N_*, under 0 ≤ K ≤ X/100, C
+  ≤ K, X ≥ 160, `Short`, n + 1 ≤ d ≤ s, n ≥ 1, the windows, `Data` and `Compatible`; nothing is assumed on the inverses
+  or a₀. (`fixed_bridge`, `growing_bridge`) the remaining-mass statements of C4.67 with `Short` and `Compatible` in
+  place of their starting hypothesis. (`fixed`, `growing`) for p prime, a₀ a unit below p, R coprime to p, the inverses
+  at every index, 8s ≤ b, d₀ ≤ s, and either R² ≤ p^15 with 100·`coeff 800 4` ≤ X, or R ≤ p^a with 100·`coeff (block a)
+  4` ≤ X: ν_s1 ≥ ν_(d₀)1 − 1/(4p), a comparison of masses; no hypothesis on K, M, extras, U or a temperature (inside the
+  proof M = 4, K = `coeff n 4`, every extra vacant). (`obstruction`) if one extra is the empty test with the ordinary
+  centre, 1 ≤ i ≤ s, ν_i1 ≥ 1, K ≥ 0, p ≥ 5, R ≤ p^a, 8s ≤ b, X ≥ 10000 and (a + 1)(n + 46) ≤ X, then A_i > p·N_*.
+- **What it replaces.** The starting estimate of C4.36 §6.2 (A_i = O(N_*) through the first depth) for the indexed
+  family, and with C4.66 and C4.67 the conclusion of §7 as a comparison of masses under arithmetic hypotheses only, from
+  thresholds beyond any computation.
+- **Points for the record.** (i) **A comparison, not a lower bound** (as C4.67 (i)): the end statements give ν_s1 ≥
+  ν_(d₀)1 − 1/(4p) and allow ν_(d₀)1 = 0; only the upper half of the record's ν_i1 = 1 + O(d²/p) is proved
+  (`early_mass`); the lower half is claim 269. The second referee: at a₀ = 1 (a unit below p) the two depth-1 letters
+  coincide, every ν_i1 is 0 and the end statement reads −1/(4p) ≤ 0. (ii) **The hypotheses of the end statements are
+  exactly the notes' list** (the first referee, and the compile report, which prints them) and can hold together: R = 1,
+  a₀ = 2, v_i = 1, s = ⌊p/8⌋, any prime p with log p ≥ 100·`coeff n 4`; smallest log p 1.827·10^777 at n = 800,
+  8.21·10^20 at a = 0, 4.53·10^1091 at a = 9 (integer parts of 778, 21 and 1092 digits). The ν of the conclusion takes
+  no test family, so the choice of vacant extras inside the proof is legitimate (both). (iii) **`obstruction`** (the
+  first referee): its hypothesis ν_i1 ≥ 1 is met at i = 1 with a₀ = 2 (mass p²/((p − 1)(p − 2))), so `initial` with
+  `Compatible` dropped is false: an empty test with the ordinary centre is `Ready` in the sense of C4.63 and has
+  deviation −1 on every path. The statements of C4.63 and C4.65 stand as stated (they assert no size of D_j); the
+  record's own extras (C4.44's, with weighted centres) have deficit 0 and are `Compatible`. The second referee: the
+  same, with the mechanism evaluated (deviation −1 on every path in all eight small cases; at p = 401 the empty extra
+  has deficit 1 > n²M/p, is not `Compatible` and breaks `uniform_dev`; ν_11 = 25/12, 49/30, 121/90, 169/132 at (p, R) =
+  (5,1), (7,2), (11,3), (13,2) for every unit a₀ ≠ 1); an ordinary-centred extra of total weight w has depth-zero
+  deviation −(1 − w) minus the zero loss. Both referees ask for the qualification at C4.63 and C4.65 (dated pointers
+  there). (iv) **Against C4.36 §§2 and 6** (the first referee; none an error): the record's O(N_*) is the explicit
+  e²·N_* for any n + 1 ≤ d ≤ min(s, 2p^(2/5)); the bound holds on every path, not only retained ones, and uses neither
+  the root dynamics of §2 nor a₀ = 2; the weight bound exp(8d²/p) replaces (1 − (2d + 1)/p)^(−2d); the family is C4.63's
+  (word tests carry the deficit term, at most n²c/p with c = 1 or 4, consistent with C4.63 (i)); K lies between the
+  coefficient and log p/100 where the record has a fixed K; explicit hypotheses the record does not carry (M ≥ 4,
+  `Data`, the windows, X ≥ 160, the thresholds). (v) **The scale** (the first referee, by hand): with d ≤ 2p^(2/5): 8d²
+  ≤ p, |t_i| ≤ e^(0.26X), |t_i|·2dK/p ≤ 1 (exponents 0.26 + 0.40 + 0.34), so each slot contributes at most e² over both
+  signs; `coeff n 4` ≥ 640n³ and 10000·H·L ≤ 100K ≤ X from n = 9 on, in every row. Room (the second referee): the scale
+  step holds from X ≥ 5·log 32 ≈ 17.3 where the Lean asks X ≥ 160; the `ready` arithmetic holds from n = 9 where the
+  Lean asks n ≥ 10. (vi) **Dependence**: from C4.66 the definitions `A`, `level`, `temp` and `cooling`; from C4.67
+  `fixed_remaining`, `growing_remaining`, `total`, `room`, `ample`, `startup`, `cubic`; without them `initial` and
+  `for_tail` stand in content and the bridges, the end statements and `obstruction` fall (the second referee: the other
+  33 theorems stand; without C4.66, C4.67 falls too and `initial`, `for_tail` lose only their wording). (vii)
+  **Measured, exact, own programs**: the first referee: the deviation bound on 7,163 paths in six cases and the weight
+  bound on all enumerated paths, no failure; mutants that fail: the deficit left out, the zero letter not charged, the
+  factor 1 + 2d/p; the notes' controls reproduced (30 and 360 checks, all 390 changing under the renormalised
+  denominator; 5/17 and 9/34; the signed pairs 2 and 5/2; 48,705 = 17,640 + 2,784 + 28,281). The second referee: the
+  depth-zero identity (deviation = −deficit − zero loss) and the charge bounds on 446,352 exact evaluations in eight
+  cases (paths with zeros, repeats and the cap crossed, bins at every deadline, both word ranges, a weighted extra, an
+  ordinary extra, vacant slots), equality attained; the word deficit is the repeat fraction at the original denominator
+  in every class, at most 0.32 of n²c/p; the early deviation on 42,874 evaluations with K = 10n (worst 0.025 of 2dK/p);
+  the early weight on 6,277,061 paths, composite p included (worst 0.81 of the bound); the pathwise chain of the
+  starting bound at p = 401 and 409 (n = 1, R = 1): A_i/N_* between 1.007 and 1.013 against e² = 7.389 (with the b^40
+  padding counted, A_i/N_* is about ν_i1 whatever the real tests do). Its mutants: the deficit left out fails in 7 of 8
+  cases, the renormalised denominator in 6 of 8, the zero letter not charged in all 8; the factor bound 1 + 2d/p fails
+  per factor and cannot fail as a product (about a factor 2 of room in the exponent); `Compatible` dropped cannot fail
+  at p ≤ 4n² (there the empty extra is `Compatible`) and fails at p = 401. The contributed numbers reproduced by the
+  second referee as well (the 778, 21 and 1,092 digits; 17,640 / 2,784 / 28,281, where its own classification by the
+  first killing letter differs by 336 at (5, 2, 2) and the notes' convention gives the notes' numbers exactly);
+  `check.py` (read): its 390 "changed" values need only one surviving word each and its word checks use histories that
+  are not roots. All eleven rules of claim 267 are met, one by one (the second referee). (viii) Not checked by either:
+  the Lean proofs beyond their statements.
+
+## C4.67 Conjecture 4, the exceptional mass and the sum of the depth steps of C4.36 §7 in Lean for the indexed family: the mass at depth s is at least the mass at depth d minus 1/(4p), given the starting bound A_i ≤ p·N_* through depth d (contributed by Lumen; pull request 266, issue 265; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; for the indexed family; a comparison of masses, with no lower bound on the starting mass; from log p of about 10^777 at n = 800, beyond any computation; nothing about conjecture 4) (2026-12-30; `contrib/lumen/exceptional-sum/`, merged `8ffbc45e`; checks `contrib-checks/pr266/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-30a/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-30a.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (24 public theorems, namespace `Lumen.Tail`,
+  all on the three standard axioms; no `sorry`); built on `Growth` of C4.66 and `MassLoss` of C4.49 (imported, not
+  copied); statements audited twice against the recorded text. Both referees: proved as stated (the first, by reading,
+  given C4.66's records) and holding on every case reached, the two remaining-mass statements read only and their
+  arithmetic redone (the second); no error, no gap in what is claimed, no counterexample, no hypothesis that nothing
+  satisfies. **A comparison of masses**: ν_s1 ≥ ν_d1 − 1/(4p), with no lower bound on the starting mass; the starting
+  hypothesis A_i ≤ p·N_* is assumed here (C4.68 supplies it for compatible extras). For the indexed family, from log p ≥
+  100·`coeff n M` (about 10^777 at n = 800): beyond any computation, nothing at a reachable size. Conjecture 4 is
+  decided by nothing here. **Must not be read as:** a lower bound on ν_s1 or ν_d1, or "ν_s1 ≥ 1 − o(1)"; that the
+  starting hypothesis holds (C4.68, for compatible extras); that the exceptional event is {D_j ≥ 1/10}; the transfer
+  estimate; the chain as a whole; an effective threshold; content at a reachable size; anything on conjecture 4 beyond
+  "open".
+- **The statement** (the compile report's section on 266; ν_i1 the unnormalised mass at depth i with inverse v_i, Ex_j
+  the exceptional mass of C4.49 at depth j, t_j, c, A_j, N_* as in C4.66): (`detect`) for j ≤ s a bad bin at depth j on
+  a path gives D_j ≥ 1/10 on that path. (`exceptional_le`) for 1 ≤ j ≤ s and K ≥ 0: Ex_j ≤ A_j/exp(p^(1/4)/10).
+  (`total_eq`) at any width m ≤ j and for any two inverses at depth j the original mass of C4.49 equals ν_j1. (`small`)
+  R ≤ p^a, N > 0, (a + 3)N ≤ i, E^N ≤ p^(−i) give 2E ≤ 1/(p·b). (`sum_loss`) if the delayed bound holds at every j ≤ s
+  and the step of C4.49 holds at every d ≤ i < s, then ν_d1 − (s − d)·loss ≤ ν_s1 with loss = ((n + 1)U +
+  1)·e^(sc)/exp(p^(1/4)/10) + 1/(p·b). (`fixed_mass`, `growing_mass`) that conclusion from the records of C4.66 and the
+  steps of C4.49, for any U ≥ 0 bounding A_i for 1 ≤ i ≤ d. (`fixed_remaining`, `growing_remaining`) if A_i ≤ p·N_* for
+  1 ≤ i ≤ d, then ν_s1 ≥ ν_d1 − 1/(4p), under the hypotheses of C4.66's records with d ≤ s.
+- **What it replaces.** The exceptional event and the sum over depths of C4.36 §7 (with C4.49's steps), as a comparison
+  of masses, for the indexed family, from thresholds beyond any computation.
+- **Points for the record.** (i) **A comparison, not a lower bound** (both): the conclusion is ν_s1 ≥ ν_d1 − 1/(4p);
+  there is no lower bound on ν_d1 (ν_d1 = 0 is allowed, and at s = d the statement is empty); C4.36 §2 is not used; the
+  record's "ν_s1 ≥ 1 − o(1)" is not here. (ii) **The starting hypothesis** A_i ≤ p·N_* for 1 ≤ i ≤ d is assumed in the
+  two remaining-mass statements and is shown satisfiable nowhere in this entry; it is what C4.68 supplies (the record's
+  §6.2 has O(N_*)); `fixed_mass` and `growing_mass` hold for any U ≥ 0. (iii) **The event** is the single-bin event of
+  C4.49 (`Adjacent.exceptional`, the same depth, width 0, inverse and root), contained in the record's {D_j ≥ 1/10};
+  `detect` is an implication only (an upper deviation alone can give D_j ≥ 1/10 with no bad bin) and needs only j ≤ s.
+  (iv) **The other differences from §7** (the first referee lists eleven, the second five; none an error): the loss per
+  step carries ((n + 1)U + 1)·e^(sc), up to e^((log p)³), where the record has p^(O(1)), and exp(p^(1/4)/10) absorbs it
+  explicitly; the error is 1/(p·b) per step (with 1/b the total could reach 1/8); s − d ≤ b/8 steps where the record has
+  "at most p^8"; d any integer in [e^(2·log p/5), s]; the ranges R² ≤ p^15 or R ≤ p^a with n = block a; the tests are
+  C4.63's family but the conclusion is about ν·1 only; max(1, C) ≤ K ≤ log p/100. (v) **The arithmetic** redone by both:
+  (n + 1)U + 1 ≤ p²N_*, log N_* ≤ L·log p, sc ≤ (log p)³, p·b ≤ e^((log p)³); (X/20)^5 ≥ 30X³ holds exactly from X ≥
+  9797.96 and has the ratio 25/24 at X = 10000. In this entry's own modules K ≤ log p/100 enters only `rate_cost`, 1 ≤ K
+  only `sum_loss` (c ≥ 0), and C ≤ K is only passed on to C4.66. (vi) **The substitution in the error**: `error` and
+  `enough` of C4.66 used with pR in place of R (pure arithmetic in that parameter): (a + 3)N ≤ i gives 2E ≤ 1/(p·b).
+  (vii) **Satisfiable** apart from (ii) (both, in formulas): the fixed row with M = 4, K = C, R = 1, a₀ a unit (1 for
+  the first referee, 2 for the second), v_i = 1, d = ⌈p^(2/5)⌉, s = ⌊p/8⌋, extras vacant, log p ≥ 100C; smallest log p
+  1.82721·10^777 (fixed), 8.21176·10^20 (growing, a = 0), 4.53255·10^1091 (growing, a = 9) (the first referee; the
+  second gives lower bounds 1.827·10^777 and 8.19·10^20 without recomputing `coeff`). (viii) **Measured, exact, own
+  programs**: the first referee: `detect` on 389,035 synthetic paths and on the roots of nine cases (equality on legal
+  paths in 150, 342 and 384 cases; roots with two bad bins), the exceptional mass against ν_jV_j·e^(−t/10) on ten root
+  rows; the second: `detect` and `exceptional_le` on 2,624 roots in 28 cases with every word test and the padding and a
+  search over primes p ≤ 19, R ≤ 8, j ≤ 3 (exact equality at p = 5, R = 4, j = 3), `total_eq` on 31,236 comparisons
+  (every split width, three inverse representatives), the telescoped sum on 3,000 exact sequences, the error step on
+  7,552 grid points. (ix) **Mutants**: the bin read at deadline 0 fails (whenever p > 10, both); the centre λ_t when s >
+  j fails at the level of the bad slot (the second on 219 roots; the first by hand, while as a statement about D_j it
+  did not fail on the first referee's cases, because an untouched bin then has deviation 2s/b ≥ 1/10); the strict
+  threshold fails exactly at the equality cases (no prime case has D_j exactly 1/10, the second); counting a bad bin
+  once per bin and dividing by the total mass change the value but cannot fail the inequality. (x) The contributed table
+  reproduced exactly by both, all four rows; in the rows (13, 4) and (23, 3) the exceptional mass equals the total
+  because the first pairs are forced into the zero bin. (xi) **Dependence on C4.66**: `Delayed.fixed` and
+  `Delayed.growing` with all their hypotheses, and `error`, `enough`, `exponent`, `log_bound`, `cooling`, `covers`,
+  `witness`, `pos`; without them the four mass statements fall and `sum_loss` stands with the delayed bound as a
+  hypothesis. (xii) Not checked by either: the Lean proofs beyond their statements; whether the starting hypothesis can
+  be met (C4.68).
+
+## C4.66 Conjecture 4, the charge inequality (7), the recurrence (8) and the delayed bound of C4.36 §§6.1 to 6.2 in Lean for the indexed family: A_m ≤ ((n + 1)U + 1)·exp(m·c) at every depth up to s, given a starting bound U through depth d and the schedule parameter between max(1, the coefficient) and log p/100 (contributed by Lumen; pull request 264, issue 263; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; for the indexed family; from log p of about 10^777 at n = 800, beyond any computation; the starting bound U a hypothesis; nothing about conjecture 4) (2026-12-30; `contrib/lumen/delayed-budget/`, merged `330fbe1d`; checks `contrib-checks/pr264/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-30a/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-30a.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (31 public theorems, namespace
+  `Lumen.Delayed`, 30 on the three standard axioms and `enough` on two of them; no `sorry`); built on `Schedules` of
+  C4.65 and on `Budget` (with `Potential`) of C4.36's folder `offset-words` (imported, not copied; those two compiled
+  here before, `contrib-checks/compile-2026-12-27e/`, same hashes, and built again as imports); statements audited twice
+  against the recorded text. Both referees: proved as stated (the first) and holding on every case reached, the two
+  records read only (the second); no error, no gap, no counterexample, no hypothesis that nothing satisfies, no
+  difference from the recorded (7), (8) and delayed bound that changes their content. For the indexed family; the
+  records need the schedule parameter at least the coefficient of (6), so log p ≥ 100·`coeff n 4` (about 1.83·10^777 at
+  n = 800, 8.2·10^20 at the smallest growing case): beyond any computation, nothing at a reachable size; the starting
+  bound U is a hypothesis (C4.68). Conjecture 4 is decided by nothing here. **Must not be read as:** that (8) or the
+  delayed bound holds from the thresholds of C4.65 or at a reachable size; a value or bound for U (C4.68); the mass
+  conclusion of §7 (C4.67, C4.68); the transfer estimate; the chain as a whole; an effective threshold; anything on
+  conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 264, and section (a) of both reports; i the SHORTER depth, b = pR,
+  q = K/b, N_* the number of signed slots of the family with the padding, L_* = log N_*, c = q(L_* + 2), t_i = p^(1/4)(1
+  + q)^max(s−i, 0), A_i = ν_iV_i(t_i) for i ≥ 1 and A_0 = 0, B_i = A_i − ν_iV_i(t_(i+1)), C = `Taylor.coeff n M`):
+  (`seven`) at one path and depth, for every real t and q ≥ 0, q·tD_j·V_j(t) ≤ q(L_* + 1)V_j(t) + V_j((1 + q)t) −
+  V_j(t). (`average`) for 0 ≤ t ≤ u, q ≥ 0, C ≤ q: C·ν_j[(1 + |t|D_j)V_j(t)] ≤ q(L_* + 2)·ν_jV_j((1 + q)u) + ν_jV_j((1 +
+  q)u) − ν_jV_j(u). (`error`, `enough`) N > 0, (2b)^N ≤ p^i and E^N ≤ p^(−i) give 2E ≤ 1/b; p ≥ 2, R ≤ p^A, (A + 2)N ≤ i
+  give (2b)^N ≤ p^i. (`eight`) if (6) holds at depth i with temperature t_(i+1), n + 1 ≤ i < s, K ≥ 1, C ≤ K and (2b)^N
+  ≤ p^i, then A_(i+1) ≤ A_i − B_i + B_(i−n) + c(A_(i−n) + 1). (`iterate`) if A_i ≤ U for 1 ≤ i ≤ d, n + 1 ≤ d, (2b)^N ≤
+  p^d and (6) holds at every d ≤ i < s, then A_m ≤ ((n + 1)U + 1)·e^(mc) for every m ≤ s. (`fixed`, `growing`) the same
+  conclusion with (6) supplied by the two records of C4.65: p prime, a₀ a unit below p, R coprime to p, the inverses at
+  every index, exp(2·log p/5) ≤ d, 1 ≤ K ≤ log p/100, C ≤ K, `Data` at s − 1, U ≥ 0 and the starting bound, with n =
+  800, R² ≤ p^15, log p ≥ 76,140,000 (fixed) or R ≤ p^a, n = block a, log p ≥ 10000(a + 1)²(n + 46) (growing).
+  (`exponent`) for m ≤ s, R ≤ p^a, p ≥ 5, 8s ≤ b, K ≥ 0: mc ≤ (K/8)((a + 1)(n + 46)·log p + 2).
+- **What it replaces.** (7), (8) and the delayed bound of C4.36 §§6.1 to 6.2 with the temperatures of C4.44 §3.3, for
+  the indexed family, from thresholds beyond any computation; the passage from (6) to (8) that C4.65 (i) named as the
+  next step.
+- **Points for the record.** (i) **Against the recorded (7) and (8)** (both; none an error): (8) is the record's
+  recurrence with the index shifted by one (the record's i is Lean's i + 1, its i − h is Lean's j = i − n, the same lag
+  n + 1 and the same signs); c is explicit where the record has O((1 + log p)/b); the schedule is clipped at the top (so
+  B_s = 0, never used); the padding is counted in L_*; the record's "2ε ≤ 1/b eventually" is the explicit (2b)^N ≤ p^i;
+  the starting bound is a hypothesis U; K ≤ log p/100 is added and is used only inside C4.65's records; (7) is stated
+  with x = tD_j; A_0 = B_0 = 0 is the record's convention and no step uses depth 0. (ii) **(7) has room**: it holds for
+  every real t and even with L_* in place of L_* + 1 (the first referee: the proof of `Offset.charge` drops a term; the
+  second: the mutants "L + 1 to L", the unsigned count for L, and c with "+1" only could not fail on any case). (iii)
+  **Where max(1, C) ≤ K enters** (both, and the compile report): C ≤ K only in `pay` (C/b ≤ q); 1 ≤ K only in `covers`
+  (1/b ≤ c, which absorbs 2E ≤ 1/b and gives c ≥ 0; it needs no more than K(L_* + 2) ≥ 1); `fixed` and `growing` take
+  both as hypotheses. (iv) **Satisfiable, and from where** (both, a witness in formulas): R = 1, a₀ = 1, v_i = 1, K = C,
+  M = 4, every extra vacant, s = ⌊p/8⌋, d = ⌈p^(2/5)⌉, U the maximum of A_i for i ≤ d; the smallest admissible log p is
+  100·`coeff 800 4` = 1.8272·10^777 (an integer part of 778 digits) in the fixed record and 100·`coeff 13 4` =
+  8.2117·10^20 at the smallest growing case (a = 0, n = 13). The thresholds of C4.65 (76,140,000 and the growing ones)
+  remain hypotheses and are far below these. The compile report: `fixed` and `growing` have no hypothesis d ≤ s and none
+  on 5 ≤ p. (v) **Sizes**, exact: `coeff 800 4` = 1.8272·10^775, `coeff 13 4` = 8.2117·10^18, `coeff 1129 4` =
+  4.5325·10^1089; in `exponent` at K = C and log p = 100C the bound on mc is 3.1776·10^1555 (the first referee; the
+  second: the natural logarithm of the multiplier about 10^1555.5 at n = 800, a = 8); since K ≤ log p/100, mc = O((log
+  p)²), far below p^(1/4)/10, which is what C4.67 uses. (vi) **Measured, exact or interval, own programs**: the second
+  referee: (7) on 1,400 lists (padding to 2^20, negative t), the averaged charge on 3,600 cases (zero-mass paths, γ ≤
+  0), the error condition on 14,892 grid points with the equality case (p, R, N, i) = (2, 1, 2, 4), (8) on 159 random
+  and 72 designed steps at the extreme of (6), the iteration on 10,449 cases (largest ratio to the bound 5000/5001); the
+  first referee: 23,550 cases, no failure. (vii) **Mutants** that fail: the padding left out of L_*; L = log 2; one sign
+  only; c without the "+2"; the "+1" left out of (A_j + 1) (the first); the refund at B_(j±1) in (8); lag n in (8); lag
+  n + 2 in the iteration (the first); the payment −B_(i+1) (the second). One mutant is worded differently by the two
+  reports: the second referee's "the bound nU + 1 (bank of n − 1 terms, lag n)" in place of (n + 1)U + 1 fails (1,146
+  cases); the first referee's "lag n" cannot fail the closed bound (its bank has n − 1 terms) and fails in the
+  derivation of (8). "The charge at t instead of u" never fails as an inequality (a smaller refund that does not
+  telescope). (viii) The contributed numbers reproduced: the padding control (deviation −10, 2^20 slots, t = log 2, q =
+  1: holds with L_*, fails with log 2), the error rows at p = 2, R = 1, N = 2, the counts 1,215 and 112 of `check.py`;
+  the "mutant" assertions of `check.py` hold by construction and test nothing (the second referee). (ix) **Module
+  names** (compile report, section "The module-name collision"): `Growth.lean` now exists in three contributed folders
+  (`delayed-budget`, `signed-sums`, `run-growth`) and `Budget.lean` in two (`offset-words`, `alphabet-entropy`), so one
+  flat build cannot hold all folders; this batch was built in a separate folder with the common build behind it, and no
+  module of its import chain uses the `signed-sums` `Growth`. (x) Not checked by either: the Lean proofs beyond their
+  statements.
+
+## C4.65 Conjecture 4, the bound on the signed term T of C4.52 and one step of the recurrence (6) of C4.36 in Lean on both projection schedules, for the indexed family of C4.63 with the coefficient of C4.64 and no multiplier for slots or signs; no hypothesis on T, on small discrepancy or on a projection error [2026-12-30: its step of (6) is iterated in Lean: (7), (8) and the delayed bound (C4.66), with the schedule parameter at least the coefficient as its point (i) said; then the mass comparison of §7 (C4.67, C4.68); and the qualification of C4.68 `obstruction`: the extras are arbitrary `Ready` tests, and `Ready` alone does not keep D_j or the potential small] (contributed by Lumen; pull request 262, issue 261; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; one step of (6), at the schedule temperatures, for the indexed family, from thresholds beyond any computation; NOT thresholds for (8); nothing about conjecture 4) (2026-12-30; `contrib/lumen/signed-average/`, merged `5de676c3`; checks `contrib-checks/pr262/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29j/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29j.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified (16 public theorems, namespace
   `Lumen.Average`, all on the three standard axioms; no `sorry`); built on `SignedStep` of C4.52, `IndexedFamily` and
@@ -654,7 +949,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   confirmed against the log, noted under the report's title). (ix) Not checked by either: the Lean proofs beyond their
   statements.
 
-## C4.63 Conjecture 4, the inputs of the three estimates of (4) derived in Lean from one indexed test family (bins at every deadline, both word ranges, arbitrary extras): the three estimates for every slot with D the family's own discrepancy, no hypothesis of `Balanced`, `WordTests` or a deviation bound (contributed by Lumen; pull request 258, issue 257; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; the word tests with the ordinary centre; nothing on the size of D_j; nothing about conjecture 4) (2026-12-30; `contrib/lumen/indexed-tests/`, merged `87bcd883`; checks `contrib-checks/pr258/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29j/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29j.md`)
+## C4.63 Conjecture 4, the inputs of the three estimates of (4) derived in Lean from one indexed test family (bins at every deadline, both word ranges, arbitrary extras): the three estimates for every slot with D the family's own discrepancy, no hypothesis of `Balanced`, `WordTests` or a deviation bound [2026-12-30: an extra test that is `Ready` can have deviation −1 on every path (the empty test with the ordinary centre, C4.68 `obstruction`), so the starting potential is bounded only for extras with a deficit condition (`Compatible`, C4.68)] (contributed by Lumen; pull request 258, issue 257; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; the word tests with the ordinary centre; nothing on the size of D_j; nothing about conjecture 4) (2026-12-30; `contrib/lumen/indexed-tests/`, merged `87bcd883`; checks `contrib-checks/pr258/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29j/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29j.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified (29 public theorems, namespace
   `Lumen.Indexed`, 28 on the three standard axioms and `radix` on two of them; no `sorry`); built on `AbsoluteDrift` of
@@ -810,7 +1105,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   grouped branches (both). (viii) Not checked by either: R > 1 and composite R with every hypothesis holding (needs n ≥
   3 and p ≥ 54 together, out of reach of enumeration); the Lean proofs beyond their statements.
 
-## C4.60 Conjecture 4, the bin statement of C4.44 §5 written out in full (the exact law under a match and a tail bound for all bins, with the counting core in Lean), the grid threshold, an averaging inequality and the full output equivalence in Lean, and D6 of C4.55 as one written statement with explicit o(b) terms (contributed by Lumen; pull request 254, issue 253; the sixteen theorems proved in Lean, contributed, compiled here unmodified, statements audited twice; the written part contributed, on paper, read twice here; (1) conditional on the cited estimates, asymptotic; C4.55 stays on paper, conditional, asymptotic, read here only; nothing about conjecture 4) (2026-12-29; `contrib/lumen/matched-bins/`, merged `352068ec`; checks `contrib-checks/pr254/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29h/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29h.md`)
+## C4.60 Conjecture 4, the bin statement of C4.44 §5 written out in full (the exact law under a match and a tail bound for all bins, with the counting core in Lean), the grid threshold, an averaging inequality and the full output equivalence in Lean, and D6 of C4.55 as one written statement with explicit o(b) terms [2026-12-30: the other three events of C4.44 §5, which its point on §3 called still a sketch, are written out (C4.69, conditional on the sampler's estimate (3), not checked there), with Φ ≤ 1/2 as its §3 needs; its bounds (1) and (2) are unchanged] (contributed by Lumen; pull request 254, issue 253; the sixteen theorems proved in Lean, contributed, compiled here unmodified, statements audited twice; the written part contributed, on paper, read twice here; (1) conditional on the cited estimates, asymptotic; C4.55 stays on paper, conditional, asymptotic, read here only; nothing about conjecture 4) (2026-12-29; `contrib/lumen/matched-bins/`, merged `352068ec`; checks `contrib-checks/pr254/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29h/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29h.md`)
 
 - **Limits first.** The sixteen theorems: proved in Lean, contributed, compiled here unmodified (namespace
   `Lumen.Matched`, 13 on the three standard axioms and `card_product_sum`, `saving`, `denominator` on two of them; no
@@ -1049,7 +1344,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   fails only at the level of `sandwich`); the fixed-bin mutant is caught only by the exact identity. (vi) The contributed
   `check.py` has no mutants and no case outside the hypotheses; its lower-bound check is vacuous at (9, 2, 3).
 
-## C4.55 Conjecture 4, the full window of the pinned join on paper: on a deeper suffix family a joint trial with RANDOM public data puts all s window positions in the allowed alphabet for one fixed pair with probability 2^(−o(b)) (Theorem D of the report); with it the reduction of C4.44 §9 applies to the pinned join [2026-12-29: the finite part of its Theorem D (Lemma W, D1 to D5 and the two counts under a bin hypothesis) is proved in Lean (C4.58); the seed concentration, the prefix trial, D6 and the reduction are not; one wording slip in D5 is noted in the report; the statement and its level are unchanged] [2026-12-29: the per-value form of its suffix trial statement is in Lean under the bin hypothesis (C4.59); the bin statement behind Input S is written out in full with its counting core in Lean, and D6 is written as one statement with explicit o(b) terms, conditional on the cited estimates (C4.60); the statement and its level are unchanged] (ours; written; read by three referees here, no failing step; conditional on C4.43 and C4.44; asymptotic; not Proposition E; no person has read it; conjecture 4 stays open and is decided by nothing here) (2026-12-29; `W3/C4-FW.md`, files `W3/c4fw/`; referee reports `W3/C4-FW-REFEREE-A.md`, `W3/C4-FW-REFEREE-B.md`, `W3/C4-FW-REFEREE-C.md`, files `W3/c4fw/refA/`, `refB/`, `refC/`)
+## C4.55 Conjecture 4, the full window of the pinned join on paper: on a deeper suffix family a joint trial with RANDOM public data puts all s window positions in the allowed alphabet for one fixed pair with probability 2^(−o(b)) (Theorem D of the report); with it the reduction of C4.44 §9 applies to the pinned join [2026-12-29: the finite part of its Theorem D (Lemma W, D1 to D5 and the two counts under a bin hypothesis) is proved in Lean (C4.58); the seed concentration, the prefix trial, D6 and the reduction are not; one wording slip in D5 is noted in the report; the statement and its level are unchanged] [2026-12-29: the per-value form of its suffix trial statement is in Lean under the bin hypothesis (C4.59); the bin statement behind Input S is written out in full with its counting core in Lean, and D6 is written as one statement with explicit o(b) terms, conditional on the cited estimates (C4.60); the statement and its level are unchanged] [2026-12-30: the events behind D6's counted pairs (a good root and a matched seed satisfying C4.44 §5) are now written out (C4.60; C4.69, conditional on the sampler's estimate (3), not checked there); its level is unchanged: on paper, conditional, asymptotic, read here only] (ours; written; read by three referees here, no failing step; conditional on C4.43 and C4.44; asymptotic; not Proposition E; no person has read it; conjecture 4 stays open and is decided by nothing here) (2026-12-29; `W3/C4-FW.md`, files `W3/c4fw/`; referee reports `W3/C4-FW-REFEREE-A.md`, `W3/C4-FW-REFEREE-B.md`, `W3/C4-FW-REFEREE-C.md`, files `W3/c4fw/refA/`, `refB/`, `refC/`)
 
 - **Limits first.** Written here (one author, with dated notes entering the referees' corrections; no line of the first
   text was removed), read by three referees here, by no person; conditional (below); asymptotic, with thresholds beyond
@@ -1317,7 +1612,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   sets as denominator) cannot fail where the bound is at least 1. (viii) The contributed `check.py` is partly vacuous
   (its product check cannot fail in its one case; the narrow bound asserted in three cases; one part an identity).
 
-## C4.49 Conjecture 4, the killed draws at adjacent depths agree through the shared pairs, per lower root and for any splits, and one depth step of the mass inequality of C4.36's §7 with the exceptional term left as the single-bin lower-tail mass E_j, in Lean [2026-12-29: the continued draw on the same proposal tree and its identity with the killed draw at every cut are proved in Lean (C4.51); the passage left open here ("the draw continued without killing") is delivered except for the root average, which no theorem states] (contributed by Lumen; pull request 232, issue 231; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; nothing about conjecture 4) (2026-12-29; `contrib/lumen/adjacent-draws/`; checks `contrib-checks/pr232/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29a/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29a.md`)
+## C4.49 Conjecture 4, the killed draws at adjacent depths agree through the shared pairs, per lower root and for any splits, and one depth step of the mass inequality of C4.36's §7 with the exceptional term left as the single-bin lower-tail mass E_j, in Lean [2026-12-29: the continued draw on the same proposal tree and its identity with the killed draw at every cut are proved in Lean (C4.51); the passage left open here ("the draw continued without killing") is delivered except for the root average, which no theorem states] [2026-12-30: its exceptional mass is bounded by A_j/exp(p^(1/4)/10) and its steps are summed from depth d to s for the indexed family, from thresholds beyond any computation (C4.67)] (contributed by Lumen; pull request 232, issue 231; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; nothing about conjecture 4) (2026-12-29; `contrib/lumen/adjacent-draws/`; checks `contrib-checks/pr232/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-29a/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-29a.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified on top of the 44 modules built before (Lean
   4.36.0, Mathlib `fc4f59e5`, warnings as errors; 43 public theorems, standard axioms only: 42 on the three, `same_low` on
@@ -1572,7 +1867,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   ran without one. Referee B: one file edit on ivory without the wrapper; a first run on the second machine without an
   effective bound; one wrong mutant formula corrected and rerun. The compile: as in C4.46.
 
-## C4.44 Conjecture 4: both low words sampled with RANDOM public data; a joint trial for one fixed pair that controls o(b) window positions; and, for the join whose window test is restricted to o(b) positions, a reduction from Orthogonal Vectors [2026-12-28: the projection with deadlines of its §3.1 at a growing exponent, which R4 derived on paper, is proved in Lean as `rateA` and `deadlineA` (C4.45, C4.46), under R4's condition by one written substitution; R4's points (b) to (d), the law, the centre and the summation stay written] [2026-12-29: the comparison (2) of its §3.1 "to mass and to the signed potential" at a growing exponent is proved in Lean in its killed form (C4.47, C4.48), the size conditions through `sufficient` for constants chosen in writing; its §3.2 and §3.3 stay written] [2026-12-29: the last sentence of its §3.1 is proved in Lean for the killed draws, and one depth step of the mass inequality at a growing exponent, the exceptional term left as E_j (C4.49); its §3.2 and §3.3 stay written] [2026-12-29: the reference-law inputs and the continued draw used in its §3.1 and §3.2 are proved in Lean (C4.50 as finite counts, C4.51 per lower root); the drift itself is not] [2026-12-29: the deterministic part of its §3.2 (the weighted product with deadlines across a step, error of order k²(n+1)/b²) is proved in Lean (C4.52)] [2026-12-29: the coarse sentences of its §3.2 (density as an upper bound, single and double hit) and the density with both bounds under a per-bin hypothesis are proved in Lean (C4.53, C4.54)] [2026-12-29: its window restriction is removed on paper (C4.55: all s positions for one fixed pair with random public data on a deeper suffix family, read three times here, conditional); with it its §9's reduction applies to the pinned join; conjecture 4 stays open] [2026-12-29: its own transfer in §7 holds on §9's schedule from L ≥ 9, not at L = 8 (log_p Q ≈ 7 against 7.354; the third reader of C4.55; eventual, harmless)] [2026-12-29: the single-hit estimate its §3.2 uses is in Lean in the same form, under the same hypotheses (C4.57)] [2026-12-29: the bins bullet of its §5 is written out in full, with the exact law under a match and a tail bound whose counting core is in Lean; it needs the single-bin accuracy .001, which (3) supplies for p ≥ 10^30; the other three bullets of §5 remain a sketch (C4.60)] [2026-12-30: the word tests of the Lean family have the ordinary centre λ_j^n, not this entry's w·∏λ (C4.63 (i))] (contributed by Lumen; pull request 220, issue 219; written arguments read twice here, one step a third time; conditional; finite steps in Lean, compiled here unmodified; not Proposition E; nothing about the pinned join or conjecture 4 in either direction) (2026-12-28; `contrib/lumen/low-sampler/`; checks `contrib-checks/pr220/CHECK-A.md`, `CHECK-B.md`, reading R4 `CHECK-C.md`; Lean compile `contrib-checks/compile-2026-12-28b/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28b.md`)
+## C4.44 Conjecture 4: both low words sampled with RANDOM public data; a joint trial for one fixed pair that controls o(b) window positions; and, for the join whose window test is restricted to o(b) positions, a reduction from Orthogonal Vectors [2026-12-28: the projection with deadlines of its §3.1 at a growing exponent, which R4 derived on paper, is proved in Lean as `rateA` and `deadlineA` (C4.45, C4.46), under R4's condition by one written substitution; R4's points (b) to (d), the law, the centre and the summation stay written] [2026-12-29: the comparison (2) of its §3.1 "to mass and to the signed potential" at a growing exponent is proved in Lean in its killed form (C4.47, C4.48), the size conditions through `sufficient` for constants chosen in writing; its §3.2 and §3.3 stay written] [2026-12-29: the last sentence of its §3.1 is proved in Lean for the killed draws, and one depth step of the mass inequality at a growing exponent, the exceptional term left as E_j (C4.49); its §3.2 and §3.3 stay written] [2026-12-29: the reference-law inputs and the continued draw used in its §3.1 and §3.2 are proved in Lean (C4.50 as finite counts, C4.51 per lower root); the drift itself is not] [2026-12-29: the deterministic part of its §3.2 (the weighted product with deadlines across a step, error of order k²(n+1)/b²) is proved in Lean (C4.52)] [2026-12-29: the coarse sentences of its §3.2 (density as an upper bound, single and double hit) and the density with both bounds under a per-bin hypothesis are proved in Lean (C4.53, C4.54)] [2026-12-29: its window restriction is removed on paper (C4.55: all s positions for one fixed pair with random public data on a deeper suffix family, read three times here, conditional); with it its §9's reduction applies to the pinned join; conjecture 4 stays open] [2026-12-29: its own transfer in §7 holds on §9's schedule from L ≥ 9, not at L = 8 (log_p Q ≈ 7 against 7.354; the third reader of C4.55; eventual, harmless)] [2026-12-29: the single-hit estimate its §3.2 uses is in Lean in the same form, under the same hypotheses (C4.57)] [2026-12-29: the bins bullet of its §5 is written out in full, with the exact law under a match and a tail bound whose counting core is in Lean; it needs the single-bin accuracy .001, which (3) supplies for p ≥ 10^30; the other three bullets of §5 remain a sketch (C4.60)] [2026-12-30: the word tests of the Lean family have the ordinary centre λ_j^n, not this entry's w·∏λ (C4.63 (i))] [2026-12-30: its extra tests have weighted centres, so their deficit is 0 and they meet the condition `Compatible` of C4.68. The three events its §5 sketches are written out with explicit errors and a joint failure probability, conditional on its estimate (3), not checked there (C4.69); the line of its §2 is proved there by two referees; six points of form, none an error] (contributed by Lumen; pull request 220, issue 219; written arguments read twice here, one step a third time; conditional; finite steps in Lean, compiled here unmodified; not Proposition E; nothing about the pinned join or conjecture 4 in either direction) (2026-12-28; `contrib/lumen/low-sampler/`; checks `contrib-checks/pr220/CHECK-A.md`, `CHECK-B.md`, reading R4 `CHECK-C.md`; Lean compile `contrib-checks/compile-2026-12-28b/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28b.md`)
 
 - **Limits first.** Written, contributed, read twice here: no error, no counterexample, no hypothesis that nothing
   satisfies. (i) is conditional on §3 of the notes, an extension of the proof of C4.36 to a growing exponent A and block
@@ -1915,7 +2210,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips of the referees.** A: one self-test on ivory without ionice. B: a first run stopped on its own assertion, its
   traceback overwritten and not in its folder; one compile in the same call as its first runs.
 
-## C4.36 Conjecture 4, the suffix half of the three-part construction: (Y0) for every sufficiently large prime p with b = p·R, p⁶ ≤ R ≤ p⁷ [2026-12-27: a count of prefixes for a shortened test (the first d < 4s/9 digits of each head) at bases of this family with large p, C4.37; not (X)] [2026-12-28: its written proof, §§2 to 7, re-derived once from the start on two wider ranges, each third reader listing the range-dependent places on its own first: with its own block sizes (n = 800, h = 801, m = ⌊i/100⌋) every step holds for R ≤ p^(15/2) prime to p, the first failures being in §4 at R > p^8, the cap (at most ⌊p/2⌋ letters of both words in every offset bin) its own retained support, with at least p^(s−1)/(2·9^s) classes (reading R1, `contrib-checks/pr204-range/CHECK-R1.md`); with the constants of §2.1 of pull request 206's notes at A = 9 (k₀ = 10, t₀ = 111, n = 1129) every step holds for R ≤ p^9, while with its own n = 800 it does NOT cover R up to p^9 (three places break; the three-tier argument of its §4 needs n ≥ (A+1)³ + A = 1009) (reading R2, `CHECK-R2.md`); the range places for R1 also by both referees of pull request 214; only read by both readers: the Fourier L¹ bound (R2 also the floor-exact line identity of §3.2); thresholds not effective (R1: about exp(0.4·e^1800)); used by C4.40 to C4.42] [2026-12-28: extended in writing to a growing exponent A = O((log log p)^(1/10)) and block length n = O(A³), with tests that carry deadlines, by C4.44's §3: its exponents and thresholds re-derived by both referees of pull request 220, its structure (the projection with deadlines, the drift (4)) derived once more by the third reader R4 (`contrib-checks/pr220/CHECK-C.md`: no failing step; every n-dependent constant exp(O(n)); one more condition log p ≥ 4621·(A + 1)); every piece of that §3 re-derived by at least one reader here; at a growing exponent this entry rests on the mechanisms of R1 and R2 (fixed block sizes) together with R4's account of the dependence on n] [2026-12-28: its §3.2 (1) is proved in Lean on three ranges (C4.45) and the separation step of its §3.3 at cost 100^i (C4.46); still written: §3.1 at its own block length (no longer used), §3.4 with (2), §4 to §7; check A of pull request 204 said (1) from depth 160,600: in Lean from 160,900] [2026-12-29: its §3.4 (2) is proved in Lean in its killed form with the error ε_i on two ranges (C4.47), and the error summed over its family of tests and both signs at one depth above ln p ≥ 76,140,000 (C4.48); still written in section 3: the passage to the draw continued without killing, §3.1 at its own block length (no longer used); then §4 to §7] [2026-12-29: the first sentence of its §6 (the killed draws at adjacent depths agree through the shared pairs) and one depth step of §7's mass inequality with the exceptional term left as E_j are proved in Lean (C4.49); still written in §5 to §7: the draw continued without killing and its last pair, the drift (4), (6) to (8), §6.2, the bound on the exceptional mass and the sum over the depths] [2026-12-29: its §4 counts, display (3), the two elementary estimates for single letters and repeats and the two reference-law sentences of §5.1 are proved in Lean as finite counts (C4.50), the top-string domination itself is not; its draw without killing, the dropping of the last pair's survival and the single-exponential bound of §6 per lower root are proved in Lean (C4.51)] [2026-12-29: the centre's change across a depth step, the last change of the centred test and the reduction of (6) to a signed term T are proved in Lean (C4.52); T is not bounded there] [2026-12-29: the coarse sentences of its §5.1 (the density 3^(2n) as an upper bound, the single hit, the double hit) are proved in Lean (C4.53), and the density with both bounds and "no cap can intervene" under a per-bin hypothesis (C4.54); (5), (4) and the bound on T are not] [2026-12-29: a reference count on full words behind (5) of its §5.1 is proved in Lean (C4.56); (5) is not] [2026-12-29: (5) of its §5.1 is proved in Lean for each slot under `Balanced`, `WordTests` and `Windows` as hypotheses, with a constant of about 10^486 at n = 800 (C4.57)] [2026-12-29: its §5.2 with the deadlines of C4.44, and its three inequalities (4) for one test, are in Lean under hypotheses on the frozen history that Lean does not derive (C4.61, C4.62)] [2026-12-30: its (6) is in Lean for one step at the schedule temperatures, for the indexed family of C4.63, from thresholds beyond any computation (C4.65); the passage to (8) is not, and needs a larger threshold (C4.65 (i))] (contributed by Lumen; pull request 204, issue 203; a written proof read twice here, no failing step, no counterexample, gaps of statement and constants filled; four Lean files of local lemmas, compiled here unmodified; threshold not effective; (X) open; decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/offset-words/`; checks `contrib-checks/pr204/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27e.md`; Lean compile `contrib-checks/compile-2026-12-27e/REPORT.md`)
+## C4.36 Conjecture 4, the suffix half of the three-part construction: (Y0) for every sufficiently large prime p with b = p·R, p⁶ ≤ R ≤ p⁷ [2026-12-27: a count of prefixes for a shortened test (the first d < 4s/9 digits of each head) at bases of this family with large p, C4.37; not (X)] [2026-12-28: its written proof, §§2 to 7, re-derived once from the start on two wider ranges, each third reader listing the range-dependent places on its own first: with its own block sizes (n = 800, h = 801, m = ⌊i/100⌋) every step holds for R ≤ p^(15/2) prime to p, the first failures being in §4 at R > p^8, the cap (at most ⌊p/2⌋ letters of both words in every offset bin) its own retained support, with at least p^(s−1)/(2·9^s) classes (reading R1, `contrib-checks/pr204-range/CHECK-R1.md`); with the constants of §2.1 of pull request 206's notes at A = 9 (k₀ = 10, t₀ = 111, n = 1129) every step holds for R ≤ p^9, while with its own n = 800 it does NOT cover R up to p^9 (three places break; the three-tier argument of its §4 needs n ≥ (A+1)³ + A = 1009) (reading R2, `CHECK-R2.md`); the range places for R1 also by both referees of pull request 214; only read by both readers: the Fourier L¹ bound (R2 also the floor-exact line identity of §3.2); thresholds not effective (R1: about exp(0.4·e^1800)); used by C4.40 to C4.42] [2026-12-28: extended in writing to a growing exponent A = O((log log p)^(1/10)) and block length n = O(A³), with tests that carry deadlines, by C4.44's §3: its exponents and thresholds re-derived by both referees of pull request 220, its structure (the projection with deadlines, the drift (4)) derived once more by the third reader R4 (`contrib-checks/pr220/CHECK-C.md`: no failing step; every n-dependent constant exp(O(n)); one more condition log p ≥ 4621·(A + 1)); every piece of that §3 re-derived by at least one reader here; at a growing exponent this entry rests on the mechanisms of R1 and R2 (fixed block sizes) together with R4's account of the dependence on n] [2026-12-28: its §3.2 (1) is proved in Lean on three ranges (C4.45) and the separation step of its §3.3 at cost 100^i (C4.46); still written: §3.1 at its own block length (no longer used), §3.4 with (2), §4 to §7; check A of pull request 204 said (1) from depth 160,600: in Lean from 160,900] [2026-12-29: its §3.4 (2) is proved in Lean in its killed form with the error ε_i on two ranges (C4.47), and the error summed over its family of tests and both signs at one depth above ln p ≥ 76,140,000 (C4.48); still written in section 3: the passage to the draw continued without killing, §3.1 at its own block length (no longer used); then §4 to §7] [2026-12-29: the first sentence of its §6 (the killed draws at adjacent depths agree through the shared pairs) and one depth step of §7's mass inequality with the exceptional term left as E_j are proved in Lean (C4.49); still written in §5 to §7: the draw continued without killing and its last pair, the drift (4), (6) to (8), §6.2, the bound on the exceptional mass and the sum over the depths] [2026-12-29: its §4 counts, display (3), the two elementary estimates for single letters and repeats and the two reference-law sentences of §5.1 are proved in Lean as finite counts (C4.50), the top-string domination itself is not; its draw without killing, the dropping of the last pair's survival and the single-exponential bound of §6 per lower root are proved in Lean (C4.51)] [2026-12-29: the centre's change across a depth step, the last change of the centred test and the reduction of (6) to a signed term T are proved in Lean (C4.52); T is not bounded there] [2026-12-29: the coarse sentences of its §5.1 (the density 3^(2n) as an upper bound, the single hit, the double hit) are proved in Lean (C4.53), and the density with both bounds and "no cap can intervene" under a per-bin hypothesis (C4.54); (5), (4) and the bound on T are not] [2026-12-29: a reference count on full words behind (5) of its §5.1 is proved in Lean (C4.56); (5) is not] [2026-12-29: (5) of its §5.1 is proved in Lean for each slot under `Balanced`, `WordTests` and `Windows` as hypotheses, with a constant of about 10^486 at n = 800 (C4.57)] [2026-12-29: its §5.2 with the deadlines of C4.44, and its three inequalities (4) for one test, are in Lean under hypotheses on the frozen history that Lean does not derive (C4.61, C4.62)] [2026-12-30: its (6) is in Lean for one step at the schedule temperatures, for the indexed family of C4.63, from thresholds beyond any computation (C4.65); the passage to (8) is not, and needs a larger threshold (C4.65 (i))] [2026-12-30: its (7), (8), the delayed bound and the starting potential of §6.2, and the sum of §7 as a comparison of masses, are in Lean for the indexed family from log p ≥ 100·coeff, beyond any computation (C4.66 to C4.68); the lower bound on the starting mass of §2 (so "ν_s1 ≥ 1 − o(1)") and the transfer are not] (contributed by Lumen; pull request 204, issue 203; a written proof read twice here, no failing step, no counterexample, gaps of statement and constants filled; four Lean files of local lemmas, compiled here unmodified; threshold not effective; (X) open; decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/offset-words/`; checks `contrib-checks/pr204/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27e.md`; Lean compile `contrib-checks/compile-2026-12-27e/REPORT.md`)
 
 - **Limits first.** A theorem on paper, read twice (referee A line by line with the exponents and constants recomputed;
   referee B rebuilt from Lemma D and the definitions, with an exact recursion of its own and mutants): not in Lean beyond

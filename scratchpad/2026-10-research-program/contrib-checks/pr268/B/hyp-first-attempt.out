@@ -1,0 +1,8 @@
+  p=401 n=1 s=8 d=3 K=10 i=1 a0=2: t_i<=5.317020, t*2dK/p=0.7956, max t|dev|=0.03971, max weight=1.007525 (e=2.718282), nu_i1=1.007525
+     empty ordinary extra: Compatible False; |dev|=1 vs 2dK/p=0.1496; t|dev|=5.3170 > 1; its slot pair adds nu_i1*(e^t+e^-t) = 205.314094 vs 2*nu_i1 for a vacant slot
+     A_i/N_* = 1.007525062657E+0 (e^2 = 7.389056); unpadded A_i/(2*#tests) = 1.007676557144
+     unpadded bound e^2*(2*#tests) first exceeded at t = t_i*2^7 = 680.5785599809731 (ratio 9.15634138915883; roots used <= 2000)
+  p=401 n=1 s=8 d=3 K=10 i=2 a0=2: t_i<=5.187652, t*2dK/p=0.7762, max t|dev|=0.039, max weight=1.025347 (e=2.718282), nu_i1=1.012562
+     empty ordinary extra: Compatible False; |dev|=1 vs 2dK/p=0.1496; t|dev|=5.1877 > 1; its slot pair adds nu_i1*(e^t+e^-t) = 181.302617 vs 2*nu_i1 for a vacant slot
+     A_i/N_* = 1.012562496675E+0 (e^2 = 7.389056); unpadded A_i/(2*#tests) = 1.012707019063
+     unpadded bound e^2*(2*#tests) first exceeded at t = t_i*2^7 = 664.0194709303411 (ratio 8.380727112928458; roots used <= 2000)

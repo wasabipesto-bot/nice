@@ -1,0 +1,255 @@
+# C4-A2: the three remaining events of C4.44 §5 under a match, written out with explicit error terms
+
+One author, written 2026-12-30 (times from `date -u`: started 06:03 UTC). Brief: `W3/BRIEF-C4A2.md`. Files:
+`W3/c4a2/` (my list `FIRST.md`, written before the earlier readings; programs and outputs). S = the low-sampler notes
+(`contrib/lumen/low-sampler/NOTES.md`, C4.44), P = the prefix-sampler notes (C4.43), C4.60 = the matched-bins notes.
+Marks: [P] proved here in writing, [L] read elsewhere (place named), [C] computed (file named), [J] judgement.
+
+## Limits first
+
+- What is proved here [P] is conditional on S's definition of a good root (its (3) for the tests of S §4, itself a
+  written, conditional estimate of S §3 [L], not checked here), on the identification in S §2 of the line the trial
+  uses at depth i [L], and on McDiarmid's bounded-differences inequality [L]. Nothing of S §3, §4 (6) or P is checked.
+- Read by no referee yet. A new theorem is not claimed: this states what it proves and waits for two referees who are
+  asked to break it. Conjecture 4 is OPEN; nothing here decides it, in either direction, and nothing here raises C4.55
+  above "on paper, conditional, asymptotic, read here only, by no person".
+- The small cases of §4 test the conditional law and the means at toy sizes outside S(1); they say nothing about the
+  asymptotic range.
+
+## 0. Result in five lines
+
+(E1), (E2), (E3) hold as S §5 states them, for one fixed good root, conditionally on a match, simultaneously and
+together with (E0), uniformly in the root, the label set V, the line and the depth, with failure probability at most
+  Φ = 2Q·(199/200)^⌊p/1000⌋ + 7·b^24·exp(−p^(4/5)/4)          (the first term is C4.60 (2), for p ≥ 10^30)
+and explicit constants: q ≤ τ(P1)τ(P2) + 10ε, |counts/b − ρ_i, σ_i| ≤ ε, L(Z) ≤ (z/b)³w + 3ε. Hence in S §6:
+q_i ≤ f_{2i+1}f_{2i+2} + 13ε. The sketch is right in substance; three statements of it are corrected in form (§3.6).
+Verdict: (K2) candidate, pending two referees (§5). C4.60 (1) and C4.55's D6 keep everything; nothing is lost.
+
+## 1. The setting, exactly
+
+- **Range** [L S (1)]: b = pQ, p > 5 prime, p ∤ Q, 10 | b, s = b/10, p^6 ≤ Q ≤ p^A, A ≥ 7 integral,
+  A = O((log log p)^(1/10)), log_b p → 0. Hence b ≥ p^7 and log b ≤ (A+1)·log p. Everything below that is not a limit
+  holds for every such (p, Q); only (E0) needs p ≥ 10^30 (C4.60 §2: single-bin accuracy .001 from ε ≤ .001).
+- **ε**: S fixes ε = p^(−1/10) in (3) (line 167). C4.60 §2 uses the same ε (its `typical_of_test`, ε ≤ .001). Same one.
+- **Good root** [L S §4, line 385]: a retained root u mod p^s (distinct nonzero letters, so E has m = 2s = b/5 distinct
+  nonzero letters) satisfying (3), |H_s − u_s| ≤ ε, for every test of S §4 (all line tests with all deadline pairs, the
+  single bins, the prefix triple tests). S_j = nonzero letters not in E_j; λ_j = 1 − 2j/b; target u_s = w·∏λ_(j_q).
+- **Sets**: E_i = the first i low pairs (|E_i| = 2i), E = E_s, R_i = E ∖ E_i (|R_i| = m − 2i, it contains the pair
+  chosen at depth i), C = [0, b) ∖ E (contains 0, |C| = b − m). Sizes: a = |V| ≤ d ≤ ⌊b/100⌋, z = ⌊3b/4⌋, l = b − z − d,
+  k = l − m + a; .24b ≤ l ≤ .25b + 1 and .04b ≤ k ≤ b/20 + 1 (k ≤ b − z − m) [P].
+- **Match and π** [L S (7); P below]: the a marker slots hold exactly the a requested markers and every other slot a
+  letter of T; π = a!·(l)_(m−a)/(b)_m, the same for every schedule.
+- **Exact law (Lemma 0)** [P]: conditionally on a match, the scheduled letter set V is a uniform a-subset of E and,
+  independently, (Z, unused markers, T₀) is a uniform ordered partition of C with sizes (z, d − a, k). Proof: for a
+  fixed schedule S the matched permutations are in bijection with triples (bijection of E[S] onto the a requested
+  marker positions; injection of E ∖ E[S] into the l positions of T; bijection of C onto the remaining z + (d − a) + k
+  positions); their number a!(l)_(m−a)(b − m)! does not depend on S, so S is uniform given the match and the third
+  component is uniform and independent of S; each ordered partition of C with these sizes arises from exactly
+  z!(d − a)!k! bijections; V = E[S] is uniform since E is injective. S §5 items 1, 2 and C4.60 §2 say the same:
+  S's T₀ is C4.60's W = T ∖ E. They agree. [C] `law.out`, exhaustive (§4).
+- **Lines and deadlines** [L S §4 bullet 1]: a line is (c1, c2, β), bins c1, c2 mod Q and intercept β ∈ F_p, with
+  points x ↦ (c1 + Qx, c2 + Q·((3x + β) mod p)), weight 1/p each, a loop (possible only if c1 = c2) discarded; for each
+  0 ≤ i < s, deadlines (j1, j2) ∈ {i, s}². There are Q²p lines. The line the trial uses at depth i [L S §2]: the
+  children u + p^i·t move the two quotients with slopes Q^(−i−1)·(2u, 3u²) = Q^(−i−1)·(4, 12) (u ≡ 2 mod p), each
+  bijective on one bin; reparametrised by the first quotient it is a line of slope 3, determined by u mod p^i. For a
+  FIXED root the line at each depth is therefore deterministic: only s − 1 lines matter [P]; S's "every line" is
+  stronger than §6 needs and is proved anyway.
+- **Available at depth i** [P]: on a match V ⊆ E and E ∖ V ⊆ T, and the letters used before depth i are exactly E_i;
+  so the remaining markers are A_M = R_i ∩ V and the available background is A_B = ((R_i ∖ V) ∪ T₀) ∖ {0} (0 ∉ E).
+  q(P1, P2) = (1/p)·#{x : ℓ1(x) ∈ A_P1, ℓ2(x) ∈ A_P2, ℓ1 ≠ ℓ2}, which equals the trial's pool size divided by p.
+- **Prefix triple tests** [L P §4 (7), (8); S §4 bullet 2]: L(S′) = (1/b)·Σ_r ∫₀¹ 1{v ∈ J}·1{r, c, f distinct in S′} dt
+  with v = br + e + t and (c, f) the digits of ⌊αv + β⌋ mod b²; J's endpoints, α ∈ [1/2, 2] and β on the mesh b^(−4),
+  ‖qα‖ ≥ 6/b for 1 ≤ q ≤ ⌊√b⌋, e a digit; total mass w ≤ 1 (and w ≤ |J|/b² + 2/b). Count: at most
+  ((b^6 + 1)²/2)·(1.5b^4 + 1)·b^6·b ≤ b^23 for b ≥ 10 [P]. Atoms: Lemma 4.
+
+## 2. My list, and the earlier readings
+
+`W3/c4a2/FIRST.md` lists twenty places (L1 to L20) written before I read what the pr220 checks say about §5. Then read:
+CHECK-A item (d) and CHECK-B "(c)–(e)" re-derive the law, the mean and the concentration at the level of the sketch
+(CHECK-A also notes (b+1)³ ≤ (b+1)^5); CHECK-C has no passage on §5. Nothing there contradicts the list. What the list
+adds and §3 settles: L3 (only the actual lines are needed), L5 (the signs of the without-replacement terms), L7 (§6
+needs the LOWER side of (E2)), L11 (the histogram count), L14 (an explicit atom constant), L16 (an explicit count).
+
+## 3. Statements and proofs
+
+Throughout: one fixed good root; probabilities are conditional on a match, under the exact law of Lemma 0.
+
+**Lemma 1 (explicit (5)) [P, given (3)].** For every line and 1 ≤ i ≤ s − 1 let π_AB be the proportion of its points
+x (non-loop, weight 1/p) with ℓ1 ∈ A, ℓ2 ∈ B, for A, B ∈ {R_i, C}. Then |π_AB − |A||B|/b²| ≤ 4ε + 3/p.
+*Proof.* (1) S_s ⊆ S_i and S_i ∖ S_s = E ∖ E_i = R_i (E has no zero), so 1_R = 1_(S_i) − 1_(S_s); C = S_s ∪ {0}.
+(2) With H(j1, j2) the test of the line at deadlines (j1, j2), π_RR = H(i,i) − H(i,s) − H(s,i) + H(s,s); by (3) each
+H is within ε of w·λ_(j1)λ_(j2), so π_RR is within 4ε of w(λ_i − λ_s)². (3) λ_i − λ_s = (m − 2i)/b = |R_i|/b and
+λ_s = 1 − m/b = |C|/b; |w − 1| ≤ 1/p. (4) π_RC = H(i,s) − H(s,s) + (the point with ℓ2 = 0, if any): within 2ε + 2/p;
+π_CR likewise; π_CC = H(s,s) + (at most two points through 0): within ε + 3/p. Each coordinate is a bijection onto
+its bin, so 0 occurs at most once per coordinate. ∎
+
+**Lemma 2 (independent colours) [P].** Let P_ind colour each letter of E independently "in V" with probability α = a/m
+and each letter of C independently "in T₀" with probability κ = k/|C|, the two families independent. Then for every
+event B determined by (V, T₀): Pr[B | match] ≤ (m + 1)(|C| + 1)·P_ind[B].
+*Proof.* Under P_ind, given |V| = a every a-subset has probability α^a(1 − α)^(m−a), so V is uniform; likewise T₀
+given |T₀| = k; the two are independent. By Lemma 0, (V, T₀) has exactly this law under the match. So
+Pr[B | match] = P_ind[B | |V| = a, |T₀| = k] ≤ P_ind[B] / (Pr[Bin(m, α) = a]·Pr[Bin(|C|, κ) = k]). A binomial whose
+mean nθ is an integer has its mode there (the ratio b(j+1)/b(j) = (n − j)θ/((j + 1)(1 − θ)) is ≥ 1 exactly for
+j ≤ nθ − 1 + θ), so each factor is ≥ 1/(n + 1); for α = 0 (a = 0) the factor is 1. ∎
+S's mode argument (lines 484 to 489) is the same fact for multinomials and is correct; S's cost (b + 1)^5 is an
+over-count: the exact number of histogram pairs is (m + 1)·C(|C| + 2, 2) ≤ (b + 1)³, and each event below needs only
+the two-colour cost (m + 1)(|C| + 1) ≤ b² (Z alone: |C| + 1).
+
+**Lemma 3 (bounded differences) [L McDiarmid, "On the method of bounded differences", Surveys in Combinatorics 1989,
+Lemma 1.2].** If f depends on independent coordinates and changing coordinate j changes f by at most c_j, then
+Pr[f − Ef ≥ λ] ≤ exp(−2λ²/Σ_j c_j²), and the same for the lower tail. (S's route, cosh(tv) ≤ exp(t²v²/2), gives
+exp(−λ²/(2Σc_j²)); either suffices.)
+
+**Lemma 4 (atoms of the prefix tests) [P, from P (7), (8)].** For every test L and digit l, the total coefficient
+d_l of triples containing l satisfies d_l ≤ (√b + 14)/b ≤ 2/√b for b ≥ 196; Σ_l d_l = 3w ≤ 3.
+*Proof.* d_l ≤ (1/b)·#{r : l ∈ {r, c(r,t), f(r,t)} for some t}. First slot: r = l, one value. Write
+x_r = α(br + e) + β and N(r,t) = ⌊x_r + αt⌋ ∈ [x_r − 1, x_r + 2]. Second slot (c): c = l means N mod b² lies in
+[lb, lb + b); the x_r span an interval of length < 2b², so at most 4 windows kb² + [lb, lb + b) are met, and for each
+the r with x_r in a set of length b + 3 number at most 3 (consecutive x_r differ by αb ≥ b/2): at most 12 values.
+Third slot (f): if f(r,t) = f(r′,t′) = l with r ≠ r′ then αb(r − r′) + α(t − t′) − (φ − φ′) ∈ bℤ with φ, φ′ ∈ [0, 1),
+so ‖(r − r′)α‖ < 3/b, which (8) forbids for |r − r′| ≤ ⌊√b⌋; such r are more than ⌊√b⌋ apart: at most √b + 1 values.
+Total √b + 14 values, each contributing at most 1/b. Each triple has three distinct letters: Σ d_l = 3w. ∎
+[C] `triples.out`: exact coefficients for 18 random admissible tests at b = 400, 900, 1600: Σd_l = 3w exactly,
+max d_l at most .19 of the bound.
+
+### 3.1 Proposition E1 (line fractions) [P, given Lemmas 1 to 3]
+
+For every good root, every line of S §4, every 1 ≤ i ≤ s − 1, every (P1, P2) ∈ {M, B}² and every λ > 0,
+  Pr[ q(P1, P2) > τ_i(P1)·τ_i(P2) + 5ε + 4/p + λ | match ] ≤ (m + 1)(b − m + 1)·exp(−pλ²/4),
+with τ_i(M) = ρ_i = (a/m)(m − 2i)/b and τ_i(B) = σ_i = (1 − a/m)(m − 2i)/b + (l − m + a)/b.
+*Proof.* (1) Under P_ind, for a point x with ℓ1 ≠ ℓ2 both nonzero, the two memberships are independent and
+Pr[ℓ ∈ A_P] = g_P(cat ℓ) with g_M(R) = α, g_M(C) = 0, g_B(R) = 1 − α, g_B(C) = κ, and g = 0 on E_i.
+(2) Dropping the points through 0 only lowers the sum, so E_ind q ≤ Σ_(A,B) g_P1(A)g_P2(B)·π_AB.
+(3) Σ_A g_P(A)|A|/b = τ_i(P): α(m − 2i)/b = ρ_i; (1 − α)(m − 2i)/b + κ(b − m)/b = σ_i since κ(b − m) = k.
+(4) By Lemma 1, E_ind q ≤ τ1τ2 + (4ε + 3/p)·(g_P1(R) + g_P1(C))(g_P2(R) + g_P2(C)) ≤ τ1τ2 + 1.2·(4ε + 3/p), because
+g(R) + g(C) ≤ 1 + κ and κ ≤ (b/20 + 1)/(4b/5) ≤ 1/16 + 2/b ≤ .095 for b ≥ 100; 1.2(4ε + 3/p) ≤ 5ε + 4/p.
+(5) q depends only on the colours of the at most 2p letters of the line; each letter is the first coordinate of at
+most one point and the second of at most one, so one colour changes q by at most 2/p: Σc_j² ≤ 2p·(2/p)² = 8/p, and
+Lemma 3 gives P_ind[q − E_ind q ≥ λ] ≤ exp(−pλ²/4). (6) Lemma 2. ∎
+No without-replacement term appears: under P_ind the pair probabilities are exact products. Under the exact law the
+correction has a sign [P]: for two distinct letters of R_i it is a(a − 1)/(m(m − 1)) − α² ≤ 0 (M,M),
+(m − a)(m − a − 1)/(m(m − 1)) − (1 − α)² ≤ 0 (B,B), α(1 − α)/(m − 1) ∈ [0, 1/(4(m − 1))] (mixed); for R_i × C it is 0;
+for C × C (B,B) it is ≤ 0. So S's "O(1/m + 1/(b − m))" holds, with only the mixed pairs above the product.
+**Taken at λ = ε**: q ≤ τ1τ2 + 6ε + 4/p ≤ τ1τ2 + 10ε for all lines, depths and type pairs at once, except with
+probability Φ1 = 4(s − 1)·Q²p·(m + 1)(b − m + 1)·e^(−p^(4/5)/4) ≤ 4b^5·e^(−p^(4/5)/4).
+The four type pairs are covered by the union, before and without reading the schedule: the types requested at depth i
+are the colours of the two path letters, a function of V; on the event the bound holds for whichever pair occurs. The
+two path letters are one point of the line (cost ≤ 1/p, already inside the bound). Nothing is conditioned on types.
+
+### 3.2 Proposition E2 (remaining counts) [P, given Lemmas 2, 3]
+
+Let X_i = |R_i ∩ V| and Y_i = |R_i ∖ V| + |T₀| (zero counted). For every root, every 0 ≤ i ≤ s − 1 and λ > 0,
+  Pr[ |X_i/b − ρ_i| ≥ λ | match ] ≤ 2(m + 1)·exp(−2λ²b²/(m − 2i)) ≤ 2(m + 1)·exp(−10bλ²),
+and Y_i/b − σ_i = −(X_i/b − ρ_i) identically (Y_i = (m − 2i − X_i) + k). *Proof.* E_ind X_i = α(m − 2i) = ρ_i·b; one
+colour changes X_i/b by 1/b on m − 2i letters (Σc² = (m − 2i)/b²); Lemma 3 (both tails) and Lemma 2 (cost m + 1, only
+V involved); m − 2i ≤ m = b/5. ∎ (Hoeffding 1963, Theorem 4, gives the same without the cost [L].)
+Two-sided. **At λ = ε**, for all depths: failure Φ2 = 2(s − 1)(m + 1)·e^(−10bε²) ≤ 2b²·e^(−p^(4/5)/4).
+On the event: the counts f_j of S §6 satisfy |f_(2i+1) − τ_i(P1)| ≤ ε, and |f_(2i+2) − τ_i(P2)| ≤ ε + 1/b (the 1/b
+when both slots have the same type, f_(2i+2) = f_(2i+1) − 1/b; otherwise the count of type P2 is unchanged).
+
+### 3.3 Proposition E3 (prefix triple tests) [P, given (3), Lemma 3, Lemma 4]
+
+For every good root, every prefix triple test L of S §4 of mass w and every λ > 0,
+  Pr[ L(Z) > (z/b)³·w + ε + 2/√b + λ | match ] ≤ (b − m + 1)·exp(−λ²√b/3).
+*Proof.* (1) By Lemma 0, Z alone is a uniform z-subset of C (z ≤ 4b/5 = |C|); Lemma 2 with one population, colour
+"in Z" with probability z/|C|, cost |C| + 1. (2) E_ind L(Z) = (z/|C|)³·L(C) (three distinct letters). (3) L(C) ≤
+L(S_s) + d_0 ≤ wλ_s³ + ε + 2/√b by (3) at deadline s and Lemma 4 (0 ∈ C may lie in Z). (4) (z/|C|)³λ_s³ = (z/b)³ since
+λ_s = |C|/b, and (z/|C|)³ ≤ 1. (5) Σd_l² ≤ max d_l·Σd_l ≤ 6/√b; Lemma 3: exp(−2λ²√b/6). ∎
+Under the exact law the mean is (z)₃/(|C|)₃·L(C) ≤ (z/|C|)³·L(C), as S says. **At λ = ε**: L(Z) ≤ (z/b)³w + 3ε (as
+2/√b ≤ 2p^(−7/2) ≤ ε) for all tests at once, except with probability Φ3 = b^23(b − m + 1)·e^(−ε²√b/3)
+≤ b^24·e^(−p^(4/5)/4) (ε²√b ≥ p^(3.3)). One-sided, which is the side P (11) and S §7 use.
+
+### 3.4 Proposition 4 (simultaneous, with (E0)) [P, given the above and C4.60 (2) [L]]
+
+For p ≥ 10^30 in S(1), for one fixed good root, conditionally on a match, the events (E0) [C4.60 (2): every bin holds
+at least .03p letters of T₀ and at most .26p letters of T], (E1) at λ = ε for every line, depth and type pair, (E2)
+at λ = ε for every depth, and (E3) at λ = ε for every prefix triple test hold together except with probability
+  Φ ≤ Φ0 + Φ1 + Φ2 + Φ3 ≤ 2Q·(199/200)^⌊p/1000⌋ + 7·b^24·exp(−p^(4/5)/4),
+uniformly in the root, the labels (any 0 ≤ a ≤ d), the line and the depth. On S(1), 24·log b ≤ 24(A + 1)·log p =
+o(p^(4/5)) and log Q ≤ A·log p = o(p), so Φ → 0; numerically, at p = 10^30 and any Q from p^6 to p^1000,
+ln Φ0 ≈ −5.0·10^24 and ln(7b^24e^(−p^(4/5)/4)) ≈ −2.5·10^23, both decreasing in p beyond [C `phi.out`, floating
+point]. Union bound. ∎
+(E1) to (E3) themselves hold for every p > 5 in the setting; only (E0) needs p ≥ 10^30.
+
+### 3.5 The consequence in S §6, C4.60 §3, C4.60 (1) and D6
+
+- **S §6** [P]: on the event of Proposition 4, for the actual line and types at depth 1 ≤ i ≤ s − 1,
+  q_i ≤ τ1τ2 + 10ε ≤ f_(2i+1)f_(2i+2) + 13ε, since τ1τ2 − f1f2 = τ1(τ2 − f2) + f2(τ1 − f1) ≤ 2ε + 1/b ≤ 3ε (τ, f ≤ 1).
+  This is S's "q_i ≤ f f + O(ε)" with the constant 13 and uses only the lower side of (E2). With ξ = ε^(1/4) the
+  relative cost per pair with both factors ≥ ξ is ≤ 1 + 13ε^(1/2); over s pairs ≤ exp(1.3·b·ε^(1/2)). The background
+  factors ≥ k/b ≥ .04 hold deterministically. The other terms of S (9) are unchanged.
+- **C4.60 §3**, the sentence "They hold with conditional probability 1 − o(1) uniformly" reads, with this report:
+  "They hold, together with (2), with conditional probability at least 1 − Φ, Φ ≤ 2Q(199/200)^⌊p/1000⌋ +
+  7b^24·e^(−p^(4/5)/4), uniformly in the good root, the labels, the line and the depth." Its next step ("at least π/2 of
+  the seeds ... eventually") needs Φ ≤ 1/2, which holds for every p ≥ 10^30 with Q ≤ p^1000 (§3.4).
+- **C4.60 (1)**: unchanged in form. The term b·p^(−1/20) = b·ε^(1/2) of F now carries the definite constant 1.3 from
+  this step (C₁ stays a constant of the cited estimates for the other terms). The factor 4 in (1) is unaffected.
+- **C4.55 D6**: keeps everything; its "mass of C4.44 §6's counted pairs" rests on these events, now written out.
+  Nothing is lost. D6 and (1) stay conditional on S §3 (3), S (6), S (9)'s other parts, P, and the transfer.
+
+### 3.6 What in S §5 is corrected (form only; no conclusion changes)
+
+(i) The histogram cost: (b + 1)³ histogram pairs, not (b + 1)^5 (an over-count; CHECK-A says the same); per event
+(m + 1)(|C| + 1) suffices. (ii) "For a line of §4": only the s − 1 lines of the fixed root are used in §6; the
+statement for all Q²p lines is proved anyway. (iii) "Bounded by O(1/m + 1/(b − m))": under independent colours the
+term is zero; under the exact law it has the signs of §3.1. (iv) "O(b^23) tests": at most b^23 for b ≥ 10. (v) The
+"O(1/√b)" atom of the prefix tests is (√b + 14)/b (Lemma 4). (vi) "The sum of squared costs is O(1/p) in all cases":
+8/p (lines), 1/(5b) (counts), 6/√b (prefix tests).
+
+## 4. Exact small cases [C], own programs, outputs in `W3/c4a2/`
+
+Toy sizes are outside S(1) (Q = 10, d relaxed to d = a so that a > 0 is possible, synthetic lists E that are not
+roots). They test the law, the means and the sign claims, not the asymptotic range.
+- **Law** (`law.py` → `law.out`, EXHAUSTIVE over all permutations and schedules): alphabets of 7, 8, 8, 9 letters,
+  m = 3 or 4, d = 2, every 0 ≤ a ≤ d (a = d included, 0 ∈ C every time). For every schedule the match frequency is
+  exactly a!(l)_(m−a)/(n)_m; given a match, (V, Z, unused markers, T₀) is uniform on (a-subsets of E) × (ordered
+  partitions of C with the stated sizes): support sizes 6, 48, 36, 12, 48, 24, 30, 120, 60, 12, 36, 12 as predicted,
+  each with one constant multiplicity. All OK.
+- **Means of q** (`lines.py`; `lines_small.out` by brute force over every colouring of the line letters with exact
+  hypergeometric weights, EXHAUSTIVE; `lines_big.out`, `lines_rand.out` by an exact counting DP for c1 ≠ c2, checked
+  identical to the brute force in 4 cases at p = 7). 24 configurations (p = 7, 11, 31, 41, 53; a from 0 to 12; depths
+  from 1 to s − 1; a distinct-bin and a same-bin line), four type pairs each: in all 96 rows E_ind q ≤ τ1τ2 +
+  Σ g g |π_AB − |A||B|/b²| (Lemma 1's slack, exact), and E_unif − E_ind is ≤ 0 for equal types and in
+  [0, 1/(4(m − 1))] for mixed types (largest ratio .53). Example: p = 7, i = 1, a = 5, line (3, 8, 2), (M, B):
+  E_unif q = .105965, E_ind q = .098397, difference +7.57·10^(−3) ≤ 1.92·10^(−2).
+- **Tails of q**: exact Pr_unif[q ≥ E_ind q + λ] at λ ∈ {.1, …, .5}: in all 448 cases below exp(−pλ²/4) WITHOUT the
+  conditioning cost; e.g. p = 41, (B, B): 1.66·10^(−3) against .90 at λ = .1; 5.2·10^(−15) against .40 at λ = .3. With
+  the cost (m + 1)(|C| + 1) the bound is vacuous at these sizes (as expected).
+- **Remaining counts** (`lines_small.out`, EXHAUSTIVE over all a-subsets, m = 14 and 22): the law of X_i is exactly
+  hypergeometric, mean exactly ρ_i·b; exact two-sided tails below 2exp(−2λ²b²/(m − 2i)) at λ = 1/b, 2/b, .05, .1.
+- **Triple tests** (`triples.py` → `triples.out`): Lemma 4 on 18 exact tests (above); the mean identity
+  E L(Z) = (z)₃/(|C|)₃·L(C) exactly by enumeration of all 120 subsets of a toy C.
+
+## 5. Kill criterion and verdict
+
+- **(K1)**: not met. No event fails: no quantifier is missing (all four type pairs by the union, the line fixed by the
+  root, uniform in a including a = 0 and a = d), no dependence is overlooked (each event is a function of (V, T₀) or
+  of Z, and Lemma 0 gives their exact joint law), the rates hold on all of S(1) with A growing (24·log b = o(p^(4/5))),
+  and no hypothesis on the range is missing beyond C4.60's p ≥ 10^30 for (E0).
+- **(K2)**: met on paper by this report, pending two referees: (E1) to (E3) are written with explicit error terms
+  (10ε, ε, 3ε), an explicit failure probability Φ and a stated range. Per the brief, only after two referees does the
+  record get one entry and item A2 of target A close as a written item.
+- **(K3)**: not reached.
+- **For a referee, attack first**: (1) Lemma 1 step (2): that the line tests of (3) at deadlines i, s for the line the
+  trial uses really give the four products (S_j = letters not in E_j on the fixed root; target w·λ_j1·λ_j2 for these
+  additional tests, not the word-test centre of C4.63 (i)); (2) Lemma 2's identity Pr[· | match] = P_ind[· | counts]
+  for the joint (V, T₀); (3) Lemma 4's counts 12 and √b + 1 against P (8); (4) the constants 5ε + 4/p and 13ε;
+  (5) whether S §6 needs any event at depth i beyond the four pairs of the actual line.
+
+## 6. What was read, what was not
+
+Read whole: `TOOLS/IVORY-RULES.md`, the brief, S (all 833 lines), C4.60's notes (332 lines), the record entries C4.44,
+C4.55, C4.60. Read in part: P §4 and §5; `W3/C4-FW.md` lines 150 to 210 (D1 to D6, the referee pointers);
+`contrib-checks/pr220/CHECK-A.md` item (d) and around (lines 100 to 116), `CHECK-B.md` lines 118 to 140,
+`CHECK-C.md` by search only (no passage on §5 found), all AFTER `FIRST.md`. Not read: C4.55's three referee reports,
+the pr254 checks, P §1 to §3 and §6 to §9, C4.36 (O), C4.37, every Lean file, the contributed `check.py` scripts (not
+read, not run). Not checked: S §3 (the estimate (3) itself), S (6), S §2's line identification, P (9) as P proves it
+(replaced here by Lemma 4).
+
+## 7. Rule slips of my own
+
+- One edit of `W3/c4a2/lines.py` on ivory was made with a Python one-liner without `nice -n 19` and `timeout 20` and
+  without reading the load first (it ended at once).
+- On the second machine the two runs of `lines.py small` were started without a busy count of their own (the count of
+  the first run, 0, was minutes old); every other run had its own count (0 each time). The programs do not bound their
+  memory inside the program (all ran in under two seconds); runs were foreground under `timeout`, none detached.

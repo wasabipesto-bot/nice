@@ -1,0 +1,282 @@
+p=7 Q=10 b=70 s=7 m=14 z=52 d=0 a=0 l=18 k=4; roots examined 117649 (ALL); completed 27346
+-- root u = 55659 (mod 7^7); E = [60, 50, 52, 15, 47, 31, 2, 49, 38, 24, 21, 54, 18, 1]
+(L0) schedules 1: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 1 (B,B): E_unif q = 0.155844  E_ind q = 0.156706  tau1tau2 = 0.052245  Lemma-1 slack on this line = 0.124052  no-deletion mutant mean = 0.155844
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.155844, law of p*q = 1:0.9098, 2:0.08941, 3:0.0007487; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0902/0.983, 0.2:0.000749/0.932, 0.3:0/0.854, 0.5:0/0.646
+   depth 3 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 3 (B,B): E_unif q = 0.145640  E_ind q = 0.146501  tau1tau2 = 0.029388  Lemma-1 slack on this line = 0.143236  no-deletion mutant mean = 0.155844
+   [exhaustive] depth 3 (M,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (M,B): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,B): total weight 1, E q = 0.145640, law of p*q = 1:0.9805, 2:0.01943, 3:2.723e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0195/0.983, 0.2:2.72e-05/0.932, 0.3:0/0.854, 0.5:0/0.646
+   depth 6 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 6 (B,B): E_unif q = 0.144527  E_ind q = 0.145044  tau1tau2 = 0.007347  Lemma-1 slack on this line = 0.146385  no-deletion mutant mean = 0.175139
+   [exhaustive] depth 6 (M,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (M,B): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,B): total weight 1, E q = 0.144527, law of p*q = 1:0.9883, 2:0.01167, 3:8.168e-06; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0117/0.983, 0.2:8.17e-06/0.932, 0.3:0/0.854, 0.5:0/0.646
+-- root u = 40441 (mod 7^7); E = [60, 50, 42, 55, 40, 59, 7, 19, 20, 9, 26, 63, 31, 37]
+(L0) schedules 1: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 1 (B,B): E_unif q = 0.146197  E_ind q = 0.147230  tau1tau2 = 0.052245  Lemma-1 slack on this line = 0.134169  no-deletion mutant mean = 0.146197
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.146197, law of p*q = 1:0.9767, 2:0.02329, 3:4.084e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0233/0.983, 0.2:4.08e-05/0.932, 0.3:0/0.854, 0.5:0/0.646
+   depth 3 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 3 (B,B): E_unif q = 0.164935  E_ind q = 0.165452  tau1tau2 = 0.029388  Lemma-1 slack on this line = 0.138222  no-deletion mutant mean = 0.175139
+   [exhaustive] depth 3 (M,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (M,B): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,B): total weight 1, E q = 0.164935, law of p*q = 1:0.8502, 2:0.145, 3:0.004746, 4:8.168e-06; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.15/0.983, 0.2:0.00475/0.932, 0.3:8.17e-06/0.854, 0.5:0/0.646
+   depth 6 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 6 (B,B): E_unif q = 0.145640  E_ind q = 0.146501  tau1tau2 = 0.007347  Lemma-1 slack on this line = 0.145685  no-deletion mutant mean = 0.155844
+   [exhaustive] depth 6 (M,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (M,B): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,B): total weight 1, E q = 0.145640, law of p*q = 1:0.9805, 2:0.01943, 3:2.723e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0195/0.983, 0.2:2.72e-05/0.932, 0.3:0/0.854, 0.5:0/0.646
+-- root u = 21093 (mod 7^7); E = [60, 50, 62, 45, 54, 22, 57, 3, 38, 16, 24, 1, 19, 66]
+(L0) schedules 1: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 1 (B,B): E_unif q = 0.155844  E_ind q = 0.156706  tau1tau2 = 0.052245  Lemma-1 slack on this line = 0.124052  no-deletion mutant mean = 0.155844
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.155844, law of p*q = 1:0.9098, 2:0.08941, 3:0.0007487; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0902/0.983, 0.2:0.000749/0.932, 0.3:0/0.854, 0.5:0/0.646
+   depth 3 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 3 (B,B): E_unif q = 0.146197  E_ind q = 0.147230  tau1tau2 = 0.029388  Lemma-1 slack on this line = 0.143965  no-deletion mutant mean = 0.146197
+   [exhaustive] depth 3 (M,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (M,B): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,B): total weight 1, E q = 0.146197, law of p*q = 1:0.9767, 2:0.02329, 3:4.084e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0233/0.983, 0.2:4.08e-05/0.932, 0.3:0/0.854, 0.5:0/0.646
+   depth 6 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 6 (B,B): E_unif q = 0.145640  E_ind q = 0.146501  tau1tau2 = 0.007347  Lemma-1 slack on this line = 0.145685  no-deletion mutant mean = 0.155844
+   [exhaustive] depth 6 (M,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (M,B): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,M): total weight 1, E q = 0.000000, law of p*q = 0:1; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,B): total weight 1, E q = 0.145640, law of p*q = 1:0.9805, 2:0.01943, 3:2.723e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0195/0.983, 0.2:2.72e-05/0.932, 0.3:0/0.854, 0.5:0/0.646
+max over roots and depths of |pi_AB - |A||B|/b^2| on the real lines: 0.3543 (toy size: the good-root accuracy is not expected here)
+largest mixed excess E_unif-E_ind as a fraction of 1/(4(m-1)): 0.000
+VIOLATIONS of the report's statements: {'c': 0, 'L0': 0, 'mean': 0, 'sign': 0, 'E2id': 0, 'pathpool': 0, 'exh_mean': 0, 'exh_weight': 0} ; exhaustive (line-colouring) laws computed: 36
+MUTANT failures (must be > 0): {'mixed_sign_fails': 0, 'nodel_fails': 7, 'E2noT0_fails': 360, 'L2nocost_fails': 0}
+p=7 Q=10 b=70 s=7 m=14 z=52 d=3 a=2 l=15 k=3; roots examined 117649 (ALL); completed 27346
+-- root u = 27645 (mod 7^7); E = [60, 50, 22, 65, 66, 16, 15, 9, 13, 3, 2, 34, 19, 69]
+(L0) schedules 91: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.019932  E_ind q = 0.018586  tau1tau2 = 0.004648  Lemma-1 slack on this line = 0.013938  no-deletion mutant mean = 0.019932
+   depth 1 (B,B): E_unif q = 0.117843  E_ind q = 0.119716  tau1tau2 = 0.036022  Lemma-1 slack on this line = 0.084087  no-deletion mutant mean = 0.117843
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.001570, law of p*q = 0:0.989, 1:0.01099; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.011/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.019932, law of p*q = 0:0.8611, 1:0.1383, 2:0.0005887; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.139/0.983, 0.2:0.000589/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.019932, law of p*q = 0:0.8611, 1:0.1383, 2:0.0005887; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.139/0.983, 0.2:0.000589/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.117843, law of p*q = 0:0.246, 1:0.6842, 2:0.06866, 3:0.001138; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0698/0.983, 0.2:0.00114/0.932, 0.3:0.00114/0.854, 0.5:0/0.646
+   depth 3 (M,B): E_unif q = 0.018838  E_ind q = 0.017493  tau1tau2 = 0.002299  Lemma-1 slack on this line = 0.016593  no-deletion mutant mean = 0.037677
+   depth 3 (B,B): E_unif q = 0.111284  E_ind q = 0.113156  tau1tau2 = 0.019829  Lemma-1 slack on this line = 0.102117  no-deletion mutant mean = 0.214894
+   [exhaustive] depth 3 (M,M): total weight 1, E q = 0.001570, law of p*q = 0:0.989, 1:0.01099; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.011/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (M,B): total weight 1, E q = 0.018838, law of p*q = 0:0.8681, 1:0.1319; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.132/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,M): total weight 1, E q = 0.019932, law of p*q = 0:0.8611, 1:0.1383, 2:0.0005887; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.139/0.983, 0.2:0.000589/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,B): total weight 1, E q = 0.111284, law of p*q = 0:0.2591, 1:0.7029, 2:0.03789, 3:8.721e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.038/0.983, 0.2:8.72e-05/0.932, 0.3:8.72e-05/0.854, 0.5:0/0.646
+   depth 6 (M,B): E_unif q = 0.018838  E_ind q = 0.017493  tau1tau2 = 0.000275  Lemma-1 slack on this line = 0.017568  no-deletion mutant mean = 0.038770
+   depth 6 (B,B): E_unif q = 0.110727  E_ind q = 0.112336  tau1tau2 = 0.004536  Lemma-1 slack on this line = 0.111933  no-deletion mutant mean = 0.220897
+   [exhaustive] depth 6 (M,M): total weight 1, E q = 0.001570, law of p*q = 0:0.989, 1:0.01099; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.011/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (M,B): total weight 1, E q = 0.018838, law of p*q = 0:0.8681, 1:0.1319; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.132/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,M): total weight 1, E q = 0.019932, law of p*q = 0:0.8605, 1:0.1395; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.14/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,B): total weight 1, E q = 0.110727, law of p*q = 0:0.2669, 1:0.6926, 2:0.03909, 3:0.001391, 4:2.616e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0405/0.983, 0.2:0.00142/0.932, 0.3:0.00142/0.854, 0.5:0/0.646
+-- root u = 56296 (mod 7^7); E = [60, 50, 52, 15, 17, 11, 61, 65, 29, 25, 31, 22, 49, 18]
+(L0) schedules 91: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.037677  E_ind q = 0.034985  tau1tau2 = 0.004648  Lemma-1 slack on this line = 0.032436  no-deletion mutant mean = 0.037677
+   depth 1 (B,B): E_unif q = 0.214894  E_ind q = 0.218112  tau1tau2 = 0.036022  Lemma-1 slack on this line = 0.195078  no-deletion mutant mean = 0.214894
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.003140, law of p*q = 0:0.978, 1:0.02198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.022/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.037677, law of p*q = 0:0.7473, 1:0.2418, 2:0.01099; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.253/0.983, 0.2:0.011/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.038770, law of p*q = 0:0.7408, 1:0.2471, 2:0.01217; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.259/0.983, 0.2:0.0122/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.214894, law of p*q = 0:0.04127, 1:0.4383, 2:0.4954, 3:0.02499, 4:5.709e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.025/0.983, 0.2:0.025/0.932, 0.3:5.71e-05/0.854, 0.5:0/0.646
+   depth 3 (M,B): E_unif q = 0.019932  E_ind q = 0.018586  tau1tau2 = 0.002299  Lemma-1 slack on this line = 0.016287  no-deletion mutant mean = 0.021025
+   depth 3 (B,B): E_unif q = 0.117287  E_ind q = 0.118896  tau1tau2 = 0.019829  Lemma-1 slack on this line = 0.101100  no-deletion mutant mean = 0.130406
+   [exhaustive] depth 3 (M,M): total weight 1, E q = 0.001570, law of p*q = 0:0.989, 1:0.01099; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.011/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (M,B): total weight 1, E q = 0.019932, law of p*q = 0:0.8611, 1:0.1383, 2:0.0005887; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.139/0.983, 0.2:0.000589/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,M): total weight 1, E q = 0.019932, law of p*q = 0:0.8611, 1:0.1383, 2:0.0005887; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.139/0.983, 0.2:0.000589/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,B): total weight 1, E q = 0.117287, law of p*q = 0:0.2471, 1:0.6859, 2:0.06597, 3:0.001051; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.067/0.983, 0.2:0.00105/0.932, 0.3:0.00105/0.854, 0.5:0/0.646
+   depth 6 (M,B): E_unif q = 0.018838  E_ind q = 0.017493  tau1tau2 = 0.000275  Lemma-1 slack on this line = 0.017568  no-deletion mutant mean = 0.019932
+   depth 6 (B,B): E_unif q = 0.105002  E_ind q = 0.107006  tau1tau2 = 0.004536  Lemma-1 slack on this line = 0.106669  no-deletion mutant mean = 0.111562
+   [exhaustive] depth 6 (M,M): total weight 1, E q = 0.001570, law of p*q = 0:0.989, 1:0.01099; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.011/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (M,B): total weight 1, E q = 0.018838, law of p*q = 0:0.8681, 1:0.1319; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.132/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,M): total weight 1, E q = 0.018838, law of p*q = 0:0.8681, 1:0.1319; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.132/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,B): total weight 1, E q = 0.105002, law of p*q = 0:0.272, 1:0.7209, 2:0.007064; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00706/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+-- root u = 17733 (mod 7^7); E = [60, 50, 52, 15, 67, 21, 36, 2, 22, 1, 13, 56, 10, 34]
+(L0) schedules 91: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.021025  E_ind q = 0.019679  tau1tau2 = 0.004648  Lemma-1 slack on this line = 0.015031  no-deletion mutant mean = 0.021025
+   depth 1 (B,B): E_unif q = 0.117843  E_ind q = 0.119716  tau1tau2 = 0.036022  Lemma-1 slack on this line = 0.096682  no-deletion mutant mean = 0.117843
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.001570, law of p*q = 0:0.989, 1:0.01099; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.011/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.021025, law of p*q = 0:0.854, 1:0.1448, 2:0.001199; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.146/0.983, 0.2:0.0012/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.018838, law of p*q = 0:0.8681, 1:0.1319; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.132/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.117843, law of p*q = 0:0.246, 1:0.6842, 2:0.06866, 3:0.001138; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0698/0.983, 0.2:0.00114/0.932, 0.3:0.00114/0.854, 0.5:0/0.646
+   depth 3 (M,B): E_unif q = 0.019932  E_ind q = 0.018586  tau1tau2 = 0.002299  Lemma-1 slack on this line = 0.016287  no-deletion mutant mean = 0.019932
+   depth 3 (B,B): E_unif q = 0.117565  E_ind q = 0.119306  tau1tau2 = 0.019829  Lemma-1 slack on this line = 0.100690  no-deletion mutant mean = 0.124125
+   [exhaustive] depth 3 (M,M): total weight 1, E q = 0.001570, law of p*q = 0:0.989, 1:0.01099; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.011/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (M,B): total weight 1, E q = 0.019932, law of p*q = 0:0.8611, 1:0.1383, 2:0.0005887; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.139/0.983, 0.2:0.000589/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,M): total weight 1, E q = 0.019932, law of p*q = 0:0.8611, 1:0.1383, 2:0.0005887; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.139/0.983, 0.2:0.000589/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,B): total weight 1, E q = 0.117565, law of p*q = 0:0.2465, 1:0.6851, 2:0.06731, 3:0.001094; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0684/0.983, 0.2:0.00109/0.932, 0.3:0.00109/0.854, 0.5:0/0.646
+   depth 6 (M,B): E_unif q = 0.018838  E_ind q = 0.017493  tau1tau2 = 0.000275  Lemma-1 slack on this line = 0.017568  no-deletion mutant mean = 0.021025
+   depth 6 (B,B): E_unif q = 0.104446  E_ind q = 0.106186  tau1tau2 = 0.004536  Lemma-1 slack on this line = 0.106652  no-deletion mutant mean = 0.117565
+   [exhaustive] depth 6 (M,M): total weight 1, E q = 0.001570, law of p*q = 0:0.989, 1:0.01099; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.011/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (M,B): total weight 1, E q = 0.018838, law of p*q = 0:0.8681, 1:0.1319; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.132/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,M): total weight 1, E q = 0.018838, law of p*q = 0:0.8681, 1:0.1319; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.132/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,B): total weight 1, E q = 0.104446, law of p*q = 0:0.2731, 1:0.7226, 2:0.004239; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00424/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+max over roots and depths of |pi_AB - |A||B|/b^2| on the real lines: 0.3543 (toy size: the good-root accuracy is not expected here)
+largest mixed excess E_unif-E_ind as a fraction of 1/(4(m-1)): 0.140
+VIOLATIONS of the report's statements: {'c': 0, 'L0': 0, 'mean': 0, 'sign': 0, 'E2id': 0, 'pathpool': 0, 'exh_mean': 0, 'exh_weight': 0} ; exhaustive (line-colouring) laws computed: 36
+MUTANT failures (must be > 0): {'mixed_sign_fails': 36, 'nodel_fails': 46, 'E2noT0_fails': 360, 'L2nocost_fails': 3}
+p=7 Q=10 b=70 s=7 m=14 z=52 d=4 a=4 l=14 k=4; roots examined 117649 (ALL); completed 27346
+-- root u = 46594 (mod 7^7); E = [60, 50, 52, 15, 27, 41, 68, 46, 64, 42, 47, 28, 3, 44]
+(L0) schedules 1001: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.034313  E_ind q = 0.032070  tau1tau2 = 0.008796  Lemma-1 slack on this line = 0.023274  no-deletion mutant mean = 0.034313
+   depth 1 (B,B): E_unif q = 0.080715  E_ind q = 0.083819  tau1tau2 = 0.032253  Lemma-1 slack on this line = 0.065560  no-deletion mutant mean = 0.080715
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.009419, law of p*q = 0:0.9341, 1:0.06593; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0659/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.034313, law of p*q = 0:0.7637, 1:0.2323, 2:0.003925; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.236/0.983, 0.2:0.00392/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.080715, law of p*q = 0:0.4685, 1:0.4983, 2:0.03297, 3:0.0002513; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0332/0.983, 0.2:0.0332/0.932, 0.3:0.000251/0.854, 0.5:0/0.646
+   depth 3 (M,B): E_unif q = 0.034313  E_ind q = 0.032070  tau1tau2 = 0.004531  Lemma-1 slack on this line = 0.027539  no-deletion mutant mean = 0.034313
+   depth 3 (B,B): E_unif q = 0.080715  E_ind q = 0.083819  tau1tau2 = 0.019259  Lemma-1 slack on this line = 0.073890  no-deletion mutant mean = 0.080715
+   [exhaustive] depth 3 (M,M): total weight 1, E q = 0.009419, law of p*q = 0:0.9341, 1:0.06593; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0659/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (M,B): total weight 1, E q = 0.034313, law of p*q = 0:0.7637, 1:0.2323, 2:0.003925; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.236/0.983, 0.2:0.00392/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,M): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,B): total weight 1, E q = 0.080715, law of p*q = 0:0.4685, 1:0.4983, 2:0.03297, 3:0.0002513; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0332/0.983, 0.2:0.0332/0.932, 0.3:0.000251/0.854, 0.5:0/0.646
+   depth 6 (M,B): E_unif q = 0.031397  E_ind q = 0.029155  tau1tau2 = 0.000633  Lemma-1 slack on this line = 0.029454  no-deletion mutant mean = 0.031397
+   depth 6 (B,B): E_unif q = 0.073427  E_ind q = 0.076531  tau1tau2 = 0.006014  Lemma-1 slack on this line = 0.075181  no-deletion mutant mean = 0.080715
+   [exhaustive] depth 6 (M,M): total weight 1, E q = 0.009419, law of p*q = 0:0.9341, 1:0.06593; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0659/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (M,B): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,M): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,B): total weight 1, E q = 0.073427, law of p*q = 0:0.4957, 1:0.4947, 2:0.00962, 3:1.346e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00963/0.983, 0.2:0.00963/0.932, 0.3:1.35e-05/0.854, 0.5:0/0.646
+-- root u = 16312 (mod 7^7); E = [60, 50, 52, 15, 37, 1, 35, 48, 11, 43, 31, 13, 58, 28]
+(L0) schedules 1001: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.031397  E_ind q = 0.029155  tau1tau2 = 0.008796  Lemma-1 slack on this line = 0.025956  no-deletion mutant mean = 0.031397
+   depth 1 (B,B): E_unif q = 0.080715  E_ind q = 0.083819  tau1tau2 = 0.032253  Lemma-1 slack on this line = 0.065560  no-deletion mutant mean = 0.080715
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.009419, law of p*q = 0:0.9341, 1:0.06593; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0659/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.034313, law of p*q = 0:0.7637, 1:0.2323, 2:0.003925; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.236/0.983, 0.2:0.00392/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.080715, law of p*q = 0:0.4685, 1:0.4983, 2:0.03297, 3:0.0002513; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0332/0.983, 0.2:0.0332/0.932, 0.3:0.000251/0.854, 0.5:0/0.646
+   depth 3 (M,B): E_unif q = 0.031397  E_ind q = 0.029155  tau1tau2 = 0.004531  Lemma-1 slack on this line = 0.028355  no-deletion mutant mean = 0.062794
+   depth 3 (B,B): E_unif q = 0.080159  E_ind q = 0.083090  tau1tau2 = 0.019259  Lemma-1 slack on this line = 0.073861  no-deletion mutant mean = 0.150802
+   [exhaustive] depth 3 (M,M): total weight 1, E q = 0.009419, law of p*q = 0:0.9341, 1:0.06593; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0659/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (M,B): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,M): total weight 1, E q = 0.034313, law of p*q = 0:0.7637, 1:0.2323, 2:0.003925; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.236/0.983, 0.2:0.00392/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,B): total weight 1, E q = 0.080159, law of p*q = 0:0.4704, 1:0.4983, 2:0.03109, 3:0.0001984; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0313/0.983, 0.2:0.0313/0.932, 0.3:0.000198/0.854, 0.5:0/0.646
+   depth 6 (M,B): E_unif q = 0.034313  E_ind q = 0.032070  tau1tau2 = 0.000633  Lemma-1 slack on this line = 0.031437  no-deletion mutant mean = 0.037228
+   depth 6 (B,B): E_unif q = 0.085777  E_ind q = 0.088192  tau1tau2 = 0.006014  Lemma-1 slack on this line = 0.087251  no-deletion mutant mean = 0.100355
+   [exhaustive] depth 6 (M,M): total weight 1, E q = 0.009419, law of p*q = 0:0.9341, 1:0.06593; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0659/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (M,B): total weight 1, E q = 0.034313, law of p*q = 0:0.7598, 1:0.2402; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.24/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,M): total weight 1, E q = 0.034313, law of p*q = 0:0.7598, 1:0.2402; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.24/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,B): total weight 1, E q = 0.085777, law of p*q = 0:0.473, 1:0.4574, 2:0.06582, 3:0.003711, 4:7.136e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0696/0.983, 0.2:0.00378/0.932, 0.3:0.00378/0.854, 0.5:0/0.646
+-- root u = 55827 (mod 7^7); E = [60, 50, 42, 55, 10, 39, 26, 45, 23, 7, 14, 49, 11, 8]
+(L0) schedules 1001: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.031397  E_ind q = 0.029155  tau1tau2 = 0.008796  Lemma-1 slack on this line = 0.025956  no-deletion mutant mean = 0.031397
+   depth 1 (B,B): E_unif q = 0.080715  E_ind q = 0.083819  tau1tau2 = 0.032253  Lemma-1 slack on this line = 0.065560  no-deletion mutant mean = 0.080715
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.009419, law of p*q = 0:0.9341, 1:0.06593; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0659/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.034313, law of p*q = 0:0.7637, 1:0.2323, 2:0.003925; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.236/0.983, 0.2:0.00392/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.080715, law of p*q = 0:0.4685, 1:0.4983, 2:0.03297, 3:0.0002513; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0332/0.983, 0.2:0.0332/0.932, 0.3:0.000251/0.854, 0.5:0/0.646
+   depth 3 (M,B): E_unif q = 0.031397  E_ind q = 0.029155  tau1tau2 = 0.004531  Lemma-1 slack on this line = 0.028355  no-deletion mutant mean = 0.031397
+   depth 3 (B,B): E_unif q = 0.073427  E_ind q = 0.076531  tau1tau2 = 0.019259  Lemma-1 slack on this line = 0.075931  no-deletion mutant mean = 0.080715
+   [exhaustive] depth 3 (M,M): total weight 1, E q = 0.009419, law of p*q = 0:0.9341, 1:0.06593; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0659/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (M,B): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,M): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 3 (B,B): total weight 1, E q = 0.073427, law of p*q = 0:0.4957, 1:0.4947, 2:0.00962, 3:1.346e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00963/0.983, 0.2:0.00963/0.932, 0.3:1.35e-05/0.854, 0.5:0/0.646
+   depth 6 (M,B): E_unif q = 0.031397  E_ind q = 0.029155  tau1tau2 = 0.000633  Lemma-1 slack on this line = 0.029454  no-deletion mutant mean = 0.031397
+   depth 6 (B,B): E_unif q = 0.073983  E_ind q = 0.077259  tau1tau2 = 0.006014  Lemma-1 slack on this line = 0.075910  no-deletion mutant mean = 0.073983
+   [exhaustive] depth 6 (M,M): total weight 1, E q = 0.009419, law of p*q = 0:0.9341, 1:0.06593; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0659/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (M,B): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,M): total weight 1, E q = 0.031397, law of p*q = 0:0.7802, 1:0.2198; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.22/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 6 (B,B): total weight 1, E q = 0.073983, law of p*q = 0:0.4937, 1:0.4947, 2:0.01154, 3:2.02e-05; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0116/0.983, 0.2:0.0116/0.932, 0.3:2.02e-05/0.854, 0.5:0/0.646
+max over roots and depths of |pi_AB - |A||B|/b^2| on the real lines: 0.4971 (toy size: the good-root accuracy is not expected here)
+largest mixed excess E_unif-E_ind as a fraction of 1/(4(m-1)): 0.117
+VIOLATIONS of the report's statements: {'c': 0, 'L0': 0, 'mean': 0, 'sign': 0, 'E2id': 0, 'pathpool': 0, 'exh_mean': 0, 'exh_weight': 0} ; exhaustive (line-colouring) laws computed: 36
+MUTANT failures (must be > 0): {'mixed_sign_fails': 36, 'nodel_fails': 38, 'E2noT0_fails': 360, 'L2nocost_fails': 3}
+p=7 Q=20 b=140 s=14 m=28 z=105 d=3 a=2 l=32 k=6; roots examined 20000 (random); completed 986
+-- root u = 70233328699 (mod 7^14); E = [60, 120, 51, 82, 18, 39, 105, 61, 117, 109, 32, 26, 38, 86, 49, 68, 94, 123, 127, 72, 95, 55, 29, 43, 98, 44, 16, 42]
+(L0) schedules 378: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.009826  E_ind q = 0.009475  tau1tau2 = 0.002856  Lemma-1 slack on this line = 0.007756  no-deletion mutant mean = 0.009826
+   depth 1 (B,B): E_unif q = 0.131657  E_ind q = 0.132334  tau1tau2 = 0.046357  Lemma-1 slack on this line = 0.101327  no-deletion mutant mean = 0.131657
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.000378, law of p*q = 0:0.9974, 1:0.002646; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00265/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.009826, law of p*q = 0:0.9312, 1:0.06878; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0688/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.010373, law of p*q = 0:0.9275, 1:0.07233, 2:0.0001417; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0725/0.983, 0.2:0.000142/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.131657, law of p*q = 0:0.1314, 1:0.8161, 2:0.05222, 3:0.000368, 4:3.586e-07; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0526/0.983, 0.2:0.000368/0.932, 0.3:3.59e-07/0.854, 0.5:0/0.646
+   depth 7 (M,B): E_unif q = 0.010373  E_ind q = 0.010022  tau1tau2 = 0.000969  Lemma-1 slack on this line = 0.009052  no-deletion mutant mean = 0.010919
+   depth 7 (B,B): E_unif q = 0.131312  E_ind q = 0.131924  tau1tau2 = 0.018418  Lemma-1 slack on this line = 0.121859  no-deletion mutant mean = 0.138419
+   [exhaustive] depth 7 (M,M): total weight 1, E q = 0.000378, law of p*q = 0:0.9974, 1:0.002646; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00265/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 7 (M,B): total weight 1, E q = 0.010373, law of p*q = 0:0.9275, 1:0.07233, 2:0.0001417; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0725/0.983, 0.2:0.000142/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 7 (B,M): total weight 1, E q = 0.009826, law of p*q = 0:0.9312, 1:0.06878; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0688/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 7 (B,B): total weight 1, E q = 0.131312, law of p*q = 0:0.1317, 1:0.8177, 2:0.05028, 3:0.0002904, 4:2.144e-07; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0506/0.983, 0.2:0.000291/0.932, 0.3:2.14e-07/0.854, 0.5:0/0.646
+   depth 13 (M,B): E_unif q = 0.009826  E_ind q = 0.009475  tau1tau2 = 0.000057  Lemma-1 slack on this line = 0.009505  no-deletion mutant mean = 0.009826
+   depth 13 (B,B): E_unif q = 0.124551  E_ind q = 0.125228  tau1tau2 = 0.003150  Lemma-1 slack on this line = 0.124352  no-deletion mutant mean = 0.131657
+   [exhaustive] depth 13 (M,M): total weight 1, E q = 0.000378, law of p*q = 0:0.9974, 1:0.002646; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00265/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 13 (M,B): total weight 1, E q = 0.009826, law of p*q = 0:0.9312, 1:0.06878; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0688/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 13 (B,M): total weight 1, E q = 0.009826, law of p*q = 0:0.9312, 1:0.06878; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0688/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 13 (B,B): total weight 1, E q = 0.124551, law of p*q = 0:0.1385, 1:0.8511, 2:0.01034, 3:2.075e-05, 4:3.594e-09; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0104/0.983, 0.2:2.08e-05/0.932, 0.3:2.08e-05/0.854, 0.5:0/0.646
+-- root u = 64033428587 (mod 7^14); E = [60, 120, 71, 2, 75, 31, 25, 68, 122, 90, 16, 51, 29, 11, 100, 41, 40, 53, 32, 91, 97, 47, 98, 52, 130, 4, 15, 82]
+(L0) schedules 378: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.021292  E_ind q = 0.020590  tau1tau2 = 0.002856  Lemma-1 slack on this line = 0.017734  no-deletion mutant mean = 0.021292
+   depth 1 (B,B): E_unif q = 0.274424  E_ind q = 0.275191  tau1tau2 = 0.046357  Lemma-1 slack on this line = 0.232257  no-deletion mutant mean = 0.274424
+   [exhaustive] depth 1 (M,M): total weight 1, E q = 0.000756, law of p*q = 0:0.9947, 1:0.005291; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00529/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (M,B): total weight 1, E q = 0.021292, law of p*q = 0:0.8545, 1:0.142, 2:0.003515; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.146/0.983, 0.2:0.00351/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,M): total weight 1, E q = 0.020199, law of p*q = 0:0.8615, 1:0.1355, 2:0.002929; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.138/0.983, 0.2:0.00293/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 1 (B,B): total weight 1, E q = 0.274424, law of p*q = 0:0.008442, 1:0.2108, 2:0.6411, 3:0.1309, 4:0.00856, 5:0.0001992, 6:1.312e-06, 7:2.101e-10; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.14/0.983, 0.2:0.00876/0.932, 0.3:0.0002/0.854, 0.5:1.31e-06/0.646
+   depth 7 (M,B): E_unif q = 0.010373  E_ind q = 0.010022  tau1tau2 = 0.000969  Lemma-1 slack on this line = 0.009052  no-deletion mutant mean = 0.011466
+   depth 7 (B,B): E_unif q = 0.130623  E_ind q = 0.131104  tau1tau2 = 0.018418  Lemma-1 slack on this line = 0.122269  no-deletion mutant mean = 0.144836
+   [exhaustive] depth 7 (M,M): total weight 1, E q = 0.000378, law of p*q = 0:0.9974, 1:0.002646; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00265/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 7 (M,B): total weight 1, E q = 0.010373, law of p*q = 0:0.9275, 1:0.07233, 2:0.0001417; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0725/0.983, 0.2:0.000142/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 7 (B,M): total weight 1, E q = 0.009826, law of p*q = 0:0.9312, 1:0.06878; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0688/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 7 (B,B): total weight 1, E q = 0.130623, law of p*q = 0:0.1323, 1:0.8211, 2:0.04641, 3:0.0001413, 4:3.55e-08; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0465/0.983, 0.2:0.000141/0.932, 0.3:3.55e-08/0.854, 0.5:0/0.646
+   depth 13 (M,B): E_unif q = 0.009826  E_ind q = 0.009475  tau1tau2 = 0.000057  Lemma-1 slack on this line = 0.009505  no-deletion mutant mean = 0.019652
+   depth 13 (B,B): E_unif q = 0.124206  E_ind q = 0.124818  tau1tau2 = 0.003150  Lemma-1 slack on this line = 0.124336  no-deletion mutant mean = 0.254139
+   [exhaustive] depth 13 (M,M): total weight 1, E q = 0.000378, law of p*q = 0:0.9974, 1:0.002646; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00265/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 13 (M,B): total weight 1, E q = 0.009826, law of p*q = 0:0.9312, 1:0.06878; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0688/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 13 (B,M): total weight 1, E q = 0.009826, law of p*q = 0:0.9312, 1:0.06878; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.0688/0.983, 0.2:0/0.932, 0.3:0/0.854, 0.5:0/0.646
+   [exhaustive] depth 13 (B,B): total weight 1, E q = 0.124206, law of p*q = 0:0.1389, 1:0.8529, 2:0.008276, 3:1.245e-05, 4:1.438e-09; tails Pr[q >= Eq+lam] vs exp(-p lam^2/4): 0.1:0.00829/0.983, 0.2:1.25e-05/0.932, 0.3:1.25e-05/0.854, 0.5:0/0.646
+max over roots and depths of |pi_AB - |A||B|/b^2| on the real lines: 0.4971 (toy size: the good-root accuracy is not expected here)
+largest mixed excess E_unif-E_ind as a fraction of 1/(4(m-1)): 0.076
+VIOLATIONS of the report's statements: {'c': 0, 'L0': 0, 'mean': 0, 'sign': 0, 'E2id': 0, 'pathpool': 0, 'exh_mean': 0, 'exh_weight': 0} ; exhaustive (line-colouring) laws computed: 24
+MUTANT failures (must be > 0): {'mixed_sign_fails': 52, 'nodel_fails': 54, 'E2noT0_fails': 260, 'L2nocost_fails': 2}
+p=11 Q=10 b=110 s=11 m=22 z=82 d=0 a=0 l=28 k=6; roots examined 20000 (random); completed 1932
+-- root u = 151864964132 (mod 11^11); E = [70, 30, 53, 77, 1, 25, 72, 89, 55, 93, 36, 71, 38, 43, 65, 108, 26, 100, 91, 101, 86, 102]
+(L0) schedules 1: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 1 (B,B): E_unif q = 0.106156  E_ind q = 0.106687  tau1tau2 = 0.055868  Lemma-1 slack on this line = 0.070654  no-deletion mutant mean = 0.106156
+   depth 5 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 5 (B,B): E_unif q = 0.111641  E_ind q = 0.112040  tau1tau2 = 0.026777  Lemma-1 slack on this line = 0.086142  no-deletion mutant mean = 0.202551
+   depth 10 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 10 (B,B): E_unif q = 0.093403  E_ind q = 0.093867  tau1tau2 = 0.005289  Lemma-1 slack on this line = 0.092579  no-deletion mutant mean = 0.111998
+-- root u = 226318167033 (mod 11^11); E = [70, 30, 33, 17, 23, 61, 98, 90, 68, 7, 84, 96, 5, 45, 28, 32, 14, 48, 78, 9, 4, 39]
+(L0) schedules 1: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 1 (B,B): E_unif q = 0.106156  E_ind q = 0.106687  tau1tau2 = 0.055868  Lemma-1 slack on this line = 0.065695  no-deletion mutant mean = 0.106156
+   depth 5 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 5 (B,B): E_unif q = 0.106156  E_ind q = 0.106687  tau1tau2 = 0.026777  Lemma-1 slack on this line = 0.091811  no-deletion mutant mean = 0.106156
+   depth 10 (M,B): E_unif q = 0.000000  E_ind q = 0.000000  tau1tau2 = 0.000000  Lemma-1 slack on this line = 0.000000  no-deletion mutant mean = 0.000000
+   depth 10 (B,B): E_unif q = 0.093403  E_ind q = 0.093867  tau1tau2 = 0.005289  Lemma-1 slack on this line = 0.092579  no-deletion mutant mean = 0.111998
+max over roots and depths of |pi_AB - |A||B|/b^2| on the real lines: 0.3673 (toy size: the good-root accuracy is not expected here)
+largest mixed excess E_unif-E_ind as a fraction of 1/(4(m-1)): 0.000
+VIOLATIONS of the report's statements: {'c': 0, 'L0': 0, 'mean': 0, 'sign': 0, 'E2id': 0, 'pathpool': 0, 'exh_mean': 0, 'exh_weight': 0} ; exhaustive (line-colouring) laws computed: 0
+MUTANT failures (must be > 0): {'mixed_sign_fails': 0, 'nodel_fails': 12, 'E2noT0_fails': 200, 'L2nocost_fails': 0}
+p=11 Q=10 b=110 s=11 m=22 z=82 d=4 a=3 l=24 k=5; roots examined 20000 (random); completed 1850
+-- root u = 272915773880 (mod 11^11); E = [70, 30, 63, 107, 80, 72, 15, 27, 16, 98, 45, 40, 47, 91, 94, 96, 58, 2, 9, 79, 74, 88]
+(L0) schedules 1540: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.011216  E_ind q = 0.010706  tau1tau2 = 0.005020  Lemma-1 slack on this line = 0.007940  no-deletion mutant mean = 0.011216
+   depth 1 (B,B): E_unif q = 0.078118  E_ind q = 0.079076  tau1tau2 = 0.040998  Lemma-1 slack on this line = 0.052353  no-deletion mutant mean = 0.078118
+   depth 5 (M,B): E_unif q = 0.011216  E_ind q = 0.010706  tau1tau2 = 0.002078  Lemma-1 slack on this line = 0.009981  no-deletion mutant mean = 0.011920
+   depth 5 (B,B): E_unif q = 0.068484  E_ind q = 0.069274  tau1tau2 = 0.019508  Lemma-1 slack on this line = 0.067800  no-deletion mutant mean = 0.086327
+   depth 10 (M,B): E_unif q = 0.011216  E_ind q = 0.010706  tau1tau2 = 0.000152  Lemma-1 slack on this line = 0.010780  no-deletion mutant mean = 0.011920
+   depth 10 (B,B): E_unif q = 0.068959  E_ind q = 0.069861  tau1tau2 = 0.003740  Lemma-1 slack on this line = 0.068999  no-deletion mutant mean = 0.082342
+-- root u = 67532539021 (mod 11^11); E = [70, 30, 53, 77, 81, 45, 64, 47, 43, 9, 62, 82, 32, 41, 15, 80, 25, 52, 37, 6, 66, 8]
+(L0) schedules 1540: Pr[match|S] constant = pi formula: True; exact law of (|T0∩X|,|Z∩X|) for X = C-letters of each depth's line, total variation from Lemma 0's hypergeometric: 0
+   depth 1 (M,B): E_unif q = 0.022432  E_ind q = 0.021412  tau1tau2 = 0.005020  Lemma-1 slack on this line = 0.018646  no-deletion mutant mean = 0.022432
+   depth 1 (B,B): E_unif q = 0.140953  E_ind q = 0.142421  tau1tau2 = 0.040998  Lemma-1 slack on this line = 0.121051  no-deletion mutant mean = 0.140953
+   depth 5 (M,B): E_unif q = 0.023136  E_ind q = 0.022117  tau1tau2 = 0.002078  Lemma-1 slack on this line = 0.020039  no-deletion mutant mean = 0.023136
+   depth 5 (B,B): E_unif q = 0.144939  E_ind q = 0.146295  tau1tau2 = 0.019508  Lemma-1 slack on this line = 0.127398  no-deletion mutant mean = 0.144939
+   depth 10 (M,B): E_unif q = 0.011216  E_ind q = 0.010706  tau1tau2 = 0.000152  Lemma-1 slack on this line = 0.010780  no-deletion mutant mean = 0.011920
+   depth 10 (B,B): E_unif q = 0.069434  E_ind q = 0.070448  tau1tau2 = 0.003740  Lemma-1 slack on this line = 0.069562  no-deletion mutant mean = 0.073895
+max over roots and depths of |pi_AB - |A||B|/b^2| on the real lines: 0.1855 (toy size: the good-root accuracy is not expected here)
+largest mixed excess E_unif-E_ind as a fraction of 1/(4(m-1)): 0.086
+VIOLATIONS of the report's statements: {'c': 0, 'L0': 0, 'mean': 0, 'sign': 0, 'E2id': 0, 'pathpool': 0, 'exh_mean': 0, 'exh_weight': 0} ; exhaustive (line-colouring) laws computed: 0
+MUTANT failures (must be > 0): {'mixed_sign_fails': 40, 'nodel_fails': 39, 'E2noT0_fails': 200, 'L2nocost_fails': 2}

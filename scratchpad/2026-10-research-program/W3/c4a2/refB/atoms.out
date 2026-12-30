@@ -1,0 +1,39 @@
+b=196 test 0: alpha=0.939014 w=0.99617 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.02867 vs (sqrt b+14)/b=0.14286; max #r with l as c: 2 (<=12), as f: 3 (<= sqrt b+1=15.0)
+b=196 test 1: alpha=0.609123 w=0.38147 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.01463 vs (sqrt b+14)/b=0.14286; max #r with l as c: 2 (<=12), as f: 1 (<= sqrt b+1=15.0)
+b=196 test 2: alpha=1.149689 w=0.64378 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.01464 vs (sqrt b+14)/b=0.14286; max #r with l as c: 1 (<=12), as f: 2 (<= sqrt b+1=15.0)
+b=196 test 3: alpha=1.719814 w=0.98247 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.02094 vs (sqrt b+14)/b=0.14286; max #r with l as c: 2 (<=12), as f: 3 (<= sqrt b+1=15.0)
+b=196: 10 admissible tests, exact coefficients; failures of Lemma 4's statements: 0; largest max d_l / bound = 0.201
+   MUTANT (8) dropped, alpha=1: admissible=False; max d_l=0.74149 vs bound 0.14286: EXCEEDS (mutant fails)
+   MUTANT (8) dropped, alpha=3/2: admissible=False; max d_l=0.31630 vs bound 0.14286: EXCEEDS (mutant fails)
+   MUTANT (8) dropped, alpha=393/784: admissible=False; max d_l=0.02551 vs bound 0.14286: within
+b=400 test 0: alpha=1.531941 w=0.18750 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.00576 vs (sqrt b+14)/b=0.08500; max #r with l as c: 1 (<=12), as f: 2 (<= sqrt b+1=21.0)
+b=400 test 1: alpha=0.536020 w=0.33750 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.00750 vs (sqrt b+14)/b=0.08500; max #r with l as c: 2 (<=12), as f: 2 (<= sqrt b+1=21.0)
+b=400 test 2: alpha=0.658999 w=0.99311 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.01195 vs (sqrt b+14)/b=0.08500; max #r with l as c: 2 (<=12), as f: 3 (<= sqrt b+1=21.0)
+b=400 test 3: alpha=0.905864 w=0.99671 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.01184 vs (sqrt b+14)/b=0.08500; max #r with l as c: 2 (<=12), as f: 4 (<= sqrt b+1=21.0)
+b=400: 10 admissible tests, exact coefficients; failures of Lemma 4's statements: 0; largest max d_l / bound = 0.144
+   MUTANT (8) dropped, alpha=1: admissible=False; max d_l=0.89473 vs bound 0.08500: EXCEEDS (mutant fails)
+   MUTANT (8) dropped, alpha=3/2: admissible=False; max d_l=0.28504 vs bound 0.08500: EXCEEDS (mutant fails)
+   MUTANT (8) dropped, alpha=801/1600: admissible=False; max d_l=0.01250 vs bound 0.08500: within
+b=900 test 0: alpha=1.162155 w=0.18486 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.00572 vs (sqrt b+14)/b=0.04889; max #r with l as c: 1 (<=12), as f: 5 (<= sqrt b+1=31.0)
+b=900 test 1: alpha=1.350416 w=0.99802 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.00523 vs (sqrt b+14)/b=0.04889; max #r with l as c: 2 (<=12), as f: 4 (<= sqrt b+1=31.0)
+b=900 test 2: alpha=1.479492 w=0.37899 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.00346 vs (sqrt b+14)/b=0.04889; max #r with l as c: 1 (<=12), as f: 2 (<= sqrt b+1=31.0)
+b=900 test 3: alpha=0.985291 w=0.01111 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.00111 vs (sqrt b+14)/b=0.04889; max #r with l as c: 1 (<=12), as f: 1 (<= sqrt b+1=31.0)
+b=900: 10 admissible tests, exact coefficients; failures of Lemma 4's statements: 0; largest max d_l / bound = 0.117
+   MUTANT (8) dropped, alpha=1: admissible=False; max d_l=0.69081 vs bound 0.04889: EXCEEDS (mutant fails)
+   MUTANT (8) dropped, alpha=3/2: admissible=False; max d_l=0.32326 vs bound 0.04889: EXCEEDS (mutant fails)
+   MUTANT (8) dropped, alpha=1801/3600: admissible=False; max d_l=0.00556 vs bound 0.04889: within
+b=1600 test 0: alpha=1.559816 w=0.18688 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.00103 vs (sqrt b+14)/b=0.03375; max #r with l as c: 1 (<=12), as f: 2 (<= sqrt b+1=41.0)
+b=1600 test 1: alpha=1.862434 w=0.99783 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.00486 vs (sqrt b+14)/b=0.03375; max #r with l as c: 2 (<=12), as f: 9 (<= sqrt b+1=41.0)
+b=1600 test 2: alpha=0.658875 w=0.44438 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.00187 vs (sqrt b+14)/b=0.03375; max #r with l as c: 2 (<=12), as f: 2 (<= sqrt b+1=41.0)
+b=1600 test 3: alpha=1.564688 w=0.99929 sum d_l = 3w: True; w <= |J|/b^2+2/b: True; max d_l=0.00296 vs (sqrt b+14)/b=0.03375; max #r with l as c: 2 (<=12), as f: 4 (<= sqrt b+1=41.0)
+b=1600: 10 admissible tests, exact coefficients; failures of Lemma 4's statements: 0; largest max d_l / bound = 0.144
+   MUTANT (8) dropped, alpha=1: admissible=False; max d_l=0.82290 vs bound 0.03375: EXCEEDS (mutant fails)
+   MUTANT (8) dropped, alpha=3/2: admissible=False; max d_l=0.33417 vs bound 0.03375: EXCEEDS (mutant fails)
+   MUTANT (8) dropped, alpha=3201/6400: admissible=False; max d_l=0.00313 vs bound 0.03375: within
+(E3) p=7 Q=10 b=70: completed root u=339852; |C|=56, z=52; Z = uniform z-subset of C (Lemma 0)
+  test 0: w=0.7318 L(C)=0.3871 w*lam_s^3=0.3747 E L(Z) enumerated=0.30865 formula (z)_3/(|C|)_3 L(C)=0.30865 equal: True; tails Pr[L(Z)>E+lam]/exp(-lam^2 sqrt(b)/3): 0.02:0.124/0.999, 0.05:0.000743/0.993, 0.1:0/0.972; (z/b)^3 w=0.29998; E3 slack on this root |L(S_s)-w lam^3|+d_0=0.0125; report's mean bound (z/b)^3w+slack+d_0=0.31246 holds: True; MUTANT (z/|C|)^3 w=0.58589, mutant/true-mean=1.898
+  test 1: w=0.9167 L(C)=0.4988 w*lam_s^3=0.4694 E L(Z) enumerated=0.39771 formula (z)_3/(|C|)_3 L(C)=0.39771 equal: True; tails Pr[L(Z)>E+lam]/exp(-lam^2 sqrt(b)/3): 0.02:0.3/0.999, 0.05:0.0656/0.993, 0.1:1.36e-05/0.972; (z/b)^3 w=0.37580; E3 slack on this root |L(S_s)-w lam^3|+d_0=0.0726; report's mean bound (z/b)^3w+slack+d_0=0.44844 holds: True; MUTANT (z/|C|)^3 w=0.73398, mutant/true-mean=1.846
+  test 2: w=0.8338 L(C)=0.4490 w*lam_s^3=0.4269 E L(Z) enumerated=0.35796 formula (z)_3/(|C|)_3 L(C)=0.35796 equal: True; tails Pr[L(Z)>E+lam]/exp(-lam^2 sqrt(b)/3): 0.02:0.258/0.999, 0.05:0.0186/0.993, 0.1:0/0.972; (z/b)^3 w=0.34182; E3 slack on this root |L(S_s)-w lam^3|+d_0=0.0221; report's mean bound (z/b)^3w+slack+d_0=0.36388 holds: True; MUTANT (z/|C|)^3 w=0.66761, mutant/true-mean=1.865
+  test 3: w=0.3286 L(C)=0.1570 w*lam_s^3=0.1682 E L(Z) enumerated=0.12519 formula (z)_3/(|C|)_3 L(C)=0.12519 equal: True; tails Pr[L(Z)>E+lam]/exp(-lam^2 sqrt(b)/3): 0.02:0.0781/0.999, 0.05:0/0.993, 0.1:0/0.972; (z/b)^3 w=0.13469; E3 slack on this root |L(S_s)-w lam^3|+d_0=0.0294; report's mean bound (z/b)^3w+slack+d_0=0.16412 holds: True; MUTANT (z/|C|)^3 w=0.26307, mutant/true-mean=2.101
+  test 4: w=0.9072 L(C)=0.5165 w*lam_s^3=0.4645 E L(Z) enumerated=0.41175 formula (z)_3/(|C|)_3 L(C)=0.41175 equal: True; tails Pr[L(Z)>E+lam]/exp(-lam^2 sqrt(b)/3): 0.02:0.162/0.999, 0.05:0.00872/0.993, 0.1:0/0.972; (z/b)^3 w=0.37188; E3 slack on this root |L(S_s)-w lam^3|+d_0=0.0520; report's mean bound (z/b)^3w+slack+d_0=0.42386 holds: True; MUTANT (z/|C|)^3 w=0.72633, mutant/true-mean=1.764
+  test 5: w=0.3659 L(C)=0.1796 w*lam_s^3=0.1873 E L(Z) enumerated=0.14318 formula (z)_3/(|C|)_3 L(C)=0.14318 equal: True; tails Pr[L(Z)>E+lam]/exp(-lam^2 sqrt(b)/3): 0.02:0.077/0.999, 0.05:0/0.993, 0.1:0/0.972; (z/b)^3 w=0.14998; E3 slack on this root |L(S_s)-w lam^3|+d_0=0.0158; report's mean bound (z/b)^3w+slack+d_0=0.16575 holds: True; MUTANT (z/|C|)^3 w=0.29293, mutant/true-mean=2.046
