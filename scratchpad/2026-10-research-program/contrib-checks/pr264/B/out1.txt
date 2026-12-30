@@ -1,0 +1,46 @@
+## (7) on deviation lists (1400 cases)
+  (7) with L = log N_* (padding and both signs counted): {'holds': 1400, 'fails': 0, 'undecided': 0}
+  mutant L without padding:                     {'holds': 932, 'fails': 48, 'undecided': 0}
+  mutant L = log(unsigned count):               {'holds': 980, 'fails': 0, 'undecided': 0}
+  mutant L = log 2:                             {'holds': 925, 'fails': 55, 'undecided': 0}
+  mutant L+1 replaced by L:                     {'holds': 980, 'fails': 0, 'undecided': 0}
+  mutant one sign only, L = log(list length):   {'holds': 887, 'fails': 93, 'undecided': 0}
+  monotonicity 0<=t<=u: {'paired': {'holds': 56, 'fails': 0, 'undecided': 0}, 'one sign': {'holds': 44, 'fails': 12, 'undecided': 0}}
+  control -10 / 2^20 / t=log2 / q=1: true L: LHS-RHS in [-9.37241e+06, -9.37241e+06] (holds); L=log 2: [4.45058e+06, 4.45058e+06] (fails)
+## Averaged charge on weighted families with zero-mass paths (3600 cases)
+  average: {'average': {'holds': 3600, 'fails': 0, 'undecided': 0}}
+  mutant +2 -> +1: {'holds': 3600, 'fails': 0, 'undecided': 0}
+  mutant +2 -> +0: {'holds': 3582, 'fails': 18, 'undecided': 0}
+  charge at t instead of u (refund comparison): {'refund at t <= refund at u': {'holds': 900, 'fails': 0, 'undecided': 0}}
+## (6) at its extreme => (8), synthetic families, schedule T0(1+q)^max(s-k,0) (159 steps)
+  eight: {'eight': {'holds': 159, 'fails': 0, 'undecided': 0}}
+  mutant c without +2: {'holds': 152, 'fails': 7, 'undecided': 0}
+  mutant c with +1 only: {'holds': 159, 'fails': 0, 'undecided': 0}
+  mutant refund B_(j+1): {'holds': 159, 'fails': 0, 'undecided': 0}
+  mutant refund B_(j-1): {'holds': 159, 'fails': 0, 'undecided': 0}
+  mutant lag n (j'=i-n+1): {'holds': 126, 'fails': 33, 'undecided': 0}
+  mutant payment -B_(i+1): {'holds': 146, 'fails': 13, 'undecided': 0}
+## Delayed iteration on synthetic sequences ((8) with equality) (31347 (case,m) pairs)
+  {'iterate': {'holds': 10449, 'fails': 0, 'undecided': 0}, 'B_0 irrelevant for m>=1': {'holds': 729, 'fails': 0, 'undecided': 0}}
+  largest A_m / (((n+1)U+1)(1+c)^m): 5000/5001 = 0.999800
+  mutant bound nU+1 (lag n): {'holds': 9303, 'fails': 1146, 'undecided': 0}
+  mutant refund B_(j-1): {'holds': 10005, 'fails': 444, 'undecided': 0}
+  mutant refund B_(j+1): {'holds': 10449, 'fails': 0, 'undecided': 0}
+## The error condition
+  p=2 R=1 N=2 i=3 E=1/3: E^N<=p^-i True, (2b)^N<=p^i False, 2E=2/3 vs 1/b=1/2
+  p=2 R=1 N=2 i=4 E=1/4: E^N<=p^-i True, (2b)^N<=p^i True, 2E=1/2 vs 1/b=1/2
+  enough on 14892 grid points (p 2..13, a 0..2, R<=min(p^a,40), N 1..3): violations 0
+  equality cases (2pR)^N = p^i found: [(2, 1, 1, 2), (2, 1, 2, 4), (2, 1, 3, 6), (2, 2, 1, 3), (2, 2, 2, 6), (2, 2, 3, 9)]
+    (p,R,N,i)=(2, 1, 1, 2): E=1/(2b)=1/4, E^N == p^-i: True, 2E == 1/b: True
+    (p,R,N,i)=(2, 1, 2, 4): E=1/(2b)=1/4, E^N == p^-i: True, 2E == 1/b: True
+    (p,R,N,i)=(2, 1, 3, 6): E=1/(2b)=1/4, E^N == p^-i: True, 2E == 1/b: True
+## Sizes (exact)
+  n=800 (a=None): coeff n 4 has 776 digits (18272133...), 100*coeff has 778 digits (18272133...); max is rateK; coeff n 5 > coeff n 4: True
+    other thresholds: 10000*H*L = 76140000; 100*max(1,C) dominates: True
+  n=13 (a=0): coeff n 4 has 19 digits (82117636...), 100*coeff has 21 digits (82117636...); max is rateK; coeff n 5 > coeff n 4: True
+    other thresholds: 10000*H*L = 590000; 100*max(1,C) dominates: True
+  n=1129 (a=9): coeff n 4 has 1090 digits (45325567...), 100*coeff has 1092 digits (45325567...); max is rateK; coeff n 5 > coeff n 4: True
+    other thresholds: 10000*H*L = 1175000000; 100*max(1,C) dominates: True
+  n=800, a=8, K=C, log p = 100C: log10 C = 775.2618; log of the multiplier bound (K/8)((a+1)(n+46)log p + 2) ~ 10^1555.5021 (natural log)
+    versus p^(1/4)/10 = exp(25C)/10: log10 of its natural log ~ 776.6597
+    L_* at R = 1: log(2(s+1+1+1+p^40)) = 40 log p + O(1); at R = p^8 (n = 800): dominated by R^801 = p^6408: L_* ~ 6408 log p; the bound uses 7614 log p

@@ -1,0 +1,72 @@
+p=5 R=4 j=1 s=2 n=1 a0=2 roots=1 killed=0 bad_all=1 bad_pos=1 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=25/12 total=25/12 Eper=25/12 total_eq_checks=6 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=0
+    T=10 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e1
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e3
+p=5 R=4 j=1 s=1 n=1 a0=3 roots=1 killed=0 bad_all=1 bad_pos=1 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=25/12 total=25/12 Eper=25/12 total_eq_checks=6 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=n/a (s = j) M_strict=0
+    T=10 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e1
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e3
+p=5 R=4 j=2 s=3 n=1 a0=1 roots=5 killed=5 bad_all=5 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=0 total=0 Eper=0 total_eq_checks=45 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=0
+    T=10 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=5 R=4 j=3 s=4 n=1 a0=2 roots=25 killed=17 bad_all=25 bad_pos=8 detect_fail=0 bin_s_fail=0 equality=16 two_bad=16 two_bad_pos=8 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=5/6 total=5/6 Eper=5/3 total_eq_checks=300 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=0
+    T=10 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e1
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e3
+p=10 R=1 j=1 s=2 n=1 a0=3 roots=1 killed=0 bad_all=1 bad_pos=1 detect_fail=0 bin_s_fail=0 equality=1 two_bad=0 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=25/18 total=25/18 Eper=25/18 total_eq_checks=6 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=1
+    T=10 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e0
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e0
+p=10 R=1 j=2 s=3 n=1 a0=3 roots=10 killed=5 bad_all=5 bad_pos=5 detect_fail=0 bin_s_fail=0 equality=5 two_bad=0 two_bad_pos=0 D_ge_not_bad=5 upper_only=1 upper_only_pos=0 words=True E=625/378 total=625/378 Eper=625/378 total_eq_checks=90 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=5
+    T=10 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e0
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e0
+p=10 R=1 j=3 s=3 n=1 a0=7 roots=100 killed=100 bad_all=8 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=8 two_bad=0 two_bad_pos=0 D_ge_not_bad=92 upper_only=52 upper_only_pos=0 words=True E=0 total=0 Eper=0 total_eq_checks=1200 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=n/a (s = j) M_strict=8
+    T=10 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=7 R=1 j=2 s=3 n=1 a0=2 roots=7 killed=7 bad_all=2 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=5 upper_only=2 upper_only_pos=0 words=True E=0 total=0 Eper=0 total_eq_checks=63 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=0
+    T=70 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=210 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=11 R=1 j=2 s=3 n=1 a0=2 roots=11 killed=5 bad_all=0 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=0 total=1331/840 Eper=0 total_eq_checks=99 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=0
+    T=110 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=330 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=3 R=1 j=3 s=4 n=1 a0=2 roots=9 killed=9 bad_all=0 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=9 upper_only=9 upper_only_pos=0 words=True E=0 total=0 Eper=0 total_eq_checks=108 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=0
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=90 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=5 R=2 j=1 s=2 n=1 a0=2 roots=1 killed=0 bad_all=1 bad_pos=1 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=25/12 total=25/12 Eper=25/12 total_eq_checks=6 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=0
+    T=10 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e1
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e3
+p=5 R=2 j=2 s=3 n=1 a0=3 roots=5 killed=5 bad_all=5 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=0 total=0 Eper=0 total_eq_checks=45 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=3 M_strict=0
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=90 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=7 R=2 j=2 s=3 n=2 a0=2 roots=7 killed=7 bad_all=7 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=0 total=0 Eper=0 total_eq_checks=63 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=1 M_strict=0
+    T=29400 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=88200 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=7 R=3 j=2 s=3 n=1 a0=1 roots=7 killed=7 bad_all=0 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=7 upper_only=7 upper_only_pos=0 words=True E=0 total=0 Eper=0 total_eq_checks=63 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=0
+    T=210 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=630 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=5 R=3 j=3 s=4 n=2 a0=2 roots=25 killed=25 bad_all=25 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=0 two_bad=2 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=0 total=0 Eper=0 total_eq_checks=300 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=12 M_strict=0
+    T=1800 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=5400 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=11 R=3 j=3 s=4 n=1 a0=2 roots=121 killed=40 bad_all=53 bad_pos=38 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=68 upper_only=68 upper_only_pos=43 words=True E=35453/50400 total=2960749/2268000 Eper=35453/50400 total_eq_checks=1452 total_eq_fail=0 M_deadline0=53 M_centre_lambda_t=0 M_strict=0
+    T=660 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e34
+    T=1980 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e102
+p=13 R=4 j=3 s=5 n=1 a0=2 roots=169 killed=31 bad_all=169 bad_pos=138 detect_fail=0 bin_s_fail=0 equality=0 two_bad=10 two_bad_pos=10 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=149929/116160 total=149929/116160 Eper=483587/348480 total_eq_checks=2028 total_eq_fail=0 M_deadline0=169 M_centre_lambda_t=117 M_strict=0
+    T=780 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e39
+    T=2340 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e118
+p=17 R=4 j=3 s=3 n=1 a0=2 roots=289 killed=44 bad_all=100 bad_pos=93 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=189 upper_only=0 upper_only_pos=0 words=True E=353617/698880 total=25411753/20966400 Eper=353617/698880 total_eq_checks=3468 total_eq_fail=0 M_deadline0=100 M_centre_lambda_t=n/a (s = j) M_strict=0
+    T=340 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e10
+    T=1020 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e31
+p=23 R=3 j=3 s=4 n=1 a0=2 roots=529 killed=187 bad_all=487 bad_pos=342 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=42 upper_only=0 upper_only_pos=0 words=True E=5243977/4476780 total=5243977/4476780 Eper=5243977/4476780 total_eq_checks=6348 total_eq_fail=0 M_deadline0=487 M_centre_lambda_t=0 M_strict=0
+    T=19320 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e681
+    T=57960 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e2047
+p=3 R=2 j=2 s=3 n=2 a0=1 roots=3 killed=3 bad_all=1 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=2 upper_only=2 upper_only_pos=0 words=True E=0 total=0 Eper=0 total_eq_checks=27 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=1 M_strict=0
+    T=180 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=540 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=3 R=4 j=2 s=2 n=1 a0=2 roots=3 killed=3 bad_all=3 bad_pos=0 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=0 total=0 Eper=0 total_eq_checks=27 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=n/a (s = j) M_strict=0
+    T=30 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+    T=90 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=-
+p=7 R=4 j=2 s=3 n=1 a0=3 roots=7 killed=3 bad_all=7 bad_pos=4 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=0 upper_only=0 upper_only_pos=0 words=True E=49/30 total=49/30 Eper=49/30 total_eq_checks=63 total_eq_fail=0 M_deadline0=0 M_centre_lambda_t=0 M_strict=0
+    T=70 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e7
+    T=210 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e21
+p=11 R=2 j=2 s=3 n=2 a0=2 roots=11 killed=5 bad_all=10 bad_pos=6 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=1 upper_only=1 upper_only_pos=0 words=True E=1331/840 total=1331/840 Eper=1331/840 total_eq_checks=99 total_eq_fail=0 M_deadline0=10 M_centre_lambda_t=4 M_strict=0
+    T=442860 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e23027
+    T=1328580 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e69081
+p=13 R=2 j=3 s=4 n=1 a0=5 roots=169 killed=100 bad_all=144 bad_pos=69 detect_fail=0 bin_s_fail=0 equality=0 two_bad=0 two_bad_pos=0 D_ge_not_bad=25 upper_only=25 upper_only_pos=0 words=True E=213109/142560 total=213109/142560 Eper=213109/142560 total_eq_checks=2028 total_eq_fail=0 M_deadline0=144 M_centre_lambda_t=83 M_strict=0
+    T=2730 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e108
+    T=8190 full_ok=True bins_ok=True mutant_perbin_ok=True mutant_divtotal_ok=True ratio_bins/lhs=~1e323

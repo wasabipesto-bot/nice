@@ -390,7 +390,7 @@ def check_sizes(out):
     out.append(f"exponent bound at K = C, log p = 100 C, a = 8: mc <= (C/8)(7614 log p + 2) = {sci(Eexp)} "
                f"(log10 {log10_iv(Eexp):.3f}); the multiplier e^(K/4) p^(951.75 K): p-exponent 951.75 C = {sci(F(95175, 100) * C800)}")
     out.append(f"  against p^(1/4)/10 = e^(25 C)/10: log10 of e^(25C) is {dec(25 * C800 / F(Decimal(10).ln())):.4E} "
-               f"(a number with about 4.6e776 digits), log10 of mc is {log10_iv(Eexp):.3f}")
+               f"(so e^(25C) has about 2e776 digits), log10 of mc is {log10_iv(Eexp):.3f}")
     # with K = log p / 100 (largest): mc <= (X/800)(7614 X + 2) ~ 9.5175 X^2
     rows = []
     for a in range(0, 10):

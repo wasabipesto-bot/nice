@@ -1,0 +1,27 @@
+--- small: (2*p*(pR))^N <= p^i whenever (a+3)N <= i, R <= p^a (grid)
+checked 7552 failures 0 cases where i0-1 would already fail 144
+p=2 R=1 N=2 i=4 E=1/4: E^N<=p^-i True; 2E<=1/b True; 2E<=1/(pb) False (equality False); (a+3)N<=i with a=0: False
+p=2 R=1 N=2 i=6 E=1/8: E^N<=p^-i True; 2E<=1/b True; 2E<=1/(pb) True (equality True); (a+3)N<=i with a=0: True
+--- telescope on synthetic sequences (exact), including s = d and s = d + 1
+sequences 3000 failures 0 with equality 1573
+d=801 s=801 n=800: number of steps 0, lower depths -..-
+d=801 s=802 n=800: number of steps 1, lower depths 1..1
+d=801 s=900 n=800: number of steps 99, lower depths 1..99
+d=1000 s=1500 n=13: number of steps 500, lower depths 987..1486
+--- projection total: (s-d)/(p*pR) <= 1/(8p) iff 8(s-d) <= pR; 1/b per step gives (s-d)/b up to 1/8
+5 8 5 1 8s<=pR True total 1/50 <= 1/(8p): True  old per-step 1/b total 1/10
+7 8 7 0 8s<=pR True total 1/56 <= 1/(8p): True  old per-step 1/b total 1/8
+11 3 4 2 8s<=pR True total 2/363 <= 1/(8p): True  old per-step 1/b total 2/33
+--- final constants at X = log p >= 10000 (exact integer forms)
+(X/20)^5 = 31250000000000  30 X^3 = 30000000000000  ratio 25/24
+X^2 >= 30*20^5 = 96000000 ; least integer X: 9798
+(X/800)(X^2+2) <= X^3: True
+startup p=5 n=3 N*=1: (n+1)U+1=21 <= p^2N*=25 True
+startup p=11 n=9 N*=7: (n+1)U+1=771 <= p^2N*=847 True
+startup p=1000000 n=800 N*=1000000000: (n+1)U+1=801000000000000001 <= p^2N*=1000000000000000000000 True
+n=13 M=4: coeff >= 19-digit integer (leading 8196); 100*coeff >= 10^20
+n=800 M=4: coeff >= 776-digit integer (leading 1827); 100*coeff >= 10^777
+n=1129 M=4: coeff >= 1090-digit integer (leading 4532); 100*coeff >= 10^1091
+a=8 n=800 H=1: 10000*H*L = 76140000
+a=0 n=13 H=1: 10000*H*L = 590000
+a=9 n=1129 H=10: 10000*H*L = 1175000000

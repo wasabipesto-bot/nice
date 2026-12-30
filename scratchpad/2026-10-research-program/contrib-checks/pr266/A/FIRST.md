@@ -1,7 +1,9 @@
-# PR 266, referee A: what I expect before reading the proofs (written 2026-12-30, after 05:53 UTC)
+# PR 266, referee A: what I expect before reading the proofs (written 2026-12-30)
 
 Read so far: the record (C4.36 §§2, 6, 7; entries C4.49, C4.63 to C4.65), the notes' statement section and proof
-map of `exceptional-sum/NOTES.md`. Not yet read: any Lean file of 266 or 264.
+map of `exceptional-sum/NOTES.md`. Not yet read: any Lean file of 266 or 264. (Corrected later the same day: the
+first version gave a clock time not read in the same call; removed. The proof map of the notes, lines 71 to 123,
+was read before this file was written.)
 
 **The statement, in my words.** For every prime p, every R > 0 prime to p, every unit a₀ < p, every sequence of
 inverses v with R^i v_i ≡ 1 (mod p^i) at every i, every d, s with e^(2 log p/5) ≤ d ≤ s, s > 0, 8s ≤ b = pR, every

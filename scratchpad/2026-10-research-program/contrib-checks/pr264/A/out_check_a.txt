@@ -2,7 +2,7 @@ coeff 800 4 = 1.8272e775 (log10 = 775.2618); rateK = 5.7080e770 vs 10*coarse = 7
 coeff 1 4 = 19560, coeff 2 4 = 1108840; coeff 13 4 = 8.2117e18; coeff 1129 4 = 4.5325e1089
 fixed (n = 800, M = 4): smallest admissible log p = max(100 C, 76,140,000, log 41062464000000) = 100 C = 1.8272e777 (integer part has 778 digits)
 exponent bound at K = C, log p = 100 C, a = 8: mc <= (C/8)(7614 log p + 2) = 3.1776e1555 (log10 1555.502); the multiplier e^(K/4) p^(951.75 K): p-exponent 951.75 C = 1.7390e778
-  against p^(1/4)/10 = e^(25 C)/10: log10 of e^(25C) is 1.9839E+776 (a number with about 4.6e776 digits), log10 of mc is 1555.502
+  against p^(1/4)/10 = e^(25 C)/10: log10 of e^(25C) is 1.9839E+776 (so e^(25C) has about 2e776 digits), log10 of mc is 1555.502
 growing rows:
   a=0: n=13, 100C=8.2117e20, 10000HL=590000, smallest log p=8.2117e20, log sq=15.0, 2000HL=118000 >= n+1=14 and (a+2)N=2000: True
   a=1: n=25, 100C=1.6330e33, 10000HL=2840000, smallest log p=1.6330e33, log sq=17.6, 2000HL=568000 >= n+1=26 and (a+2)N=6000: True
