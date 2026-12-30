@@ -1,0 +1,13 @@
+D=0 L=0 beta=3/5 xi=5/9 N=59/7 m=1: points=2 unequal_weights=False #freq=0 lhs=0.000000 pieces=[] upper=0.000e+00
+D=0 L=0 beta=1/7 xi=-1500 N=8 m=1: points=2 unequal_weights=False #freq=0 lhs=0.000000 pieces=[] upper=0.000e+00
+D=0 L=0 beta=1 xi=0 N=31/3 m=1: points=2 unequal_weights=False #freq=0 lhs=0.000000 pieces=[] upper=0.000e+00
+D=1 L=2 beta=3/5 xi=5/9 N=1347/7 m=24: points=48 unequal_weights=False #freq=24 lhs=12.575232 pieces=[4.553813, 8.021418] upper=1.014e+10
+D=1 L=2 beta=1/7 xi=-1500 N=192 m=24: points=48 unequal_weights=False #freq=24 lhs=12.224689 pieces=[5.374942, 6.849747] upper=2.694e+10
+D=1 L=2 beta=1 xi=0 N=721/3 m=24: points=60 unequal_weights=True #freq=24 lhs=9.920256 pieces=[4.111185, 5.809071] upper=6.175e+09
+D=2 L=4 beta=3/5 xi=5/9 N=2691/7 m=48: points=96 unequal_weights=False #freq=80 lhs=39.315270 pieces=[4.56314, 19.551925, 15.200205] upper=2.629e+10
+D=2 L=4 beta=1/7 xi=-1500 N=384 m=48: points=96 unequal_weights=False #freq=80 lhs=40.449349 pieces=[5.364131, 18.705316, 16.379902] upper=7.093e+10
+D=2 L=4 beta=1 xi=0 N=1441/3 m=48: points=120 unequal_weights=True #freq=80 lhs=29.956240 pieces=[4.109609, 13.982096, 11.864535] upper=1.591e+10
+D=3 L=6 beta=3/5 xi=5/9 N=4035/7 m=72: points=144 unequal_weights=False #freq=168 lhs=82.074882 pieces=[4.566229, 19.557551, 57.951102] upper=4.652e+10
+D=3 L=6 beta=1/7 xi=-1500 N=576 m=72: points=144 unequal_weights=False #freq=168 lhs=84.034043 pieces=[5.360527, 18.710608, 59.962909] upper=1.276e+11
+D=3 L=6 beta=1 xi=0 N=2161/3 m=72: points=180 unequal_weights=True #freq=168 lhs=67.012415 pieces=[4.109224, 13.972346, 48.930846] upper=2.799e+10
+all assertions passed: direct left side of (2) = sum over clipped shells; each shell <= K rate(K) <= K rate(L); total <= (2^d-1) rate(L) <= upper(m, 2D, R, w)

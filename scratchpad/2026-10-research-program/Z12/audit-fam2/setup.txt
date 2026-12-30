@@ -3,7 +3,7 @@ Second FAM audit, stage 1 setup record (times from date -u on eventeo or ivory i
 Tree ~/research/nice1-fam/tree (read only), 2026-12-30T18:13:50Z:
   HEAD = main = 984c6ba360c22b2838a71e676ae6dde73b4928b8, tree ecea8c00d4639acf009d154a65ac859a8f5d505e
   git status --porcelain: 0 lines; git remote -v: empty; no remote.* configuration
-  log: root "port at 4b7358e (base of nice1-fam)", then 12 builders' commits, head 984c6ba
+  log: a root commit (the port's accepted commit), then 12 builders' commits, head 984c6ba
 Sources: git archive 984c6ba -> ~/research/nice1-fam-audit2/src
   archive tar sha256 5d33f20dc81a9fe7b2108a5c8b455ded1bf00532588156718a4ad56de8712f4b
   522 files, all .lean; per-file sha256 list eventeo-logs/src-sha256.txt (list sha256 d7ff6d1b...98caa)

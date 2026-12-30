@@ -1,0 +1,15 @@
+A. L = 0..1000000: band_sum failures 0, band_sum_le failures 0
+   2^depth-1 = 2L-1 exactly at 20 L: [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048] ... (all powers of two: True)
+   2^depth-1 = 2L at [0] (only L = 0); least slack 2L-(2^depth-1) over L>0: (1, 1)
+   mutant 2^depth-2: fails at 1000001 of 1000001 L (first [0, 1, 2, 3, 4])
+   mutant 2L -> L: fails at 999981 L (first [2, 4, 5, 6, 8, 9, 10, 11, 12, 13]); holds at 20 L: [0, 1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047] (= 2^k - 1: True)
+B. H_m <= depth m exact for m = 0..4096; equality at m = [0, 1]
+   (m, depth, H_m, gap): [(0, 0, 0.0, 0.0), (1, 1, 1.0, 0.0), (2, 2, 1.5, 0.5), (3, 2, 1.8333, 0.1667), (4, 3, 2.0833, 0.9167), (7, 3, 2.5929, 0.4071), (8, 4, 2.7179, 1.2821), (15, 4, 3.3182, 0.6818), (16, 5, 3.3807, 1.6193), (31, 5, 4.0272, 0.9728), (63, 6, 4.7283, 1.2717), (127, 7, 5.4253, 1.5747), (255, 8, 6.1204, 1.8796), (511, 9, 6.8146, 2.1854), (1023, 10, 7.5082, 2.4918), (2047, 11, 8.2016, 2.7984), (4095, 12, 8.8949, 3.1051), (4096, 13, 8.8951, 4.1049)]
+   mutant H_m <= depth m - 1: fails at m = [0, 1, 2, 3, 4, 5, 6, 7, 11, 12, 13, 14, 15, 31] (all failures up to 4096)
+   H_(2^j - 1) <= j exact for j = 0..12; gaps: [0.0, 0.0, 0.1667, 0.4071, 0.6818, 0.9728, 1.2717, 1.5747, 1.8796]
+   upper bound (40 digits, rounding up) H_m <= depth m for m = 1..1048576; least gap for m >= 2: 0.166667 at m = 3
+   record's 1 + log(1/w) = 1 + ln(4m) against depth m: [(6, 3, 4.178), (24, 5, 5.564), (96, 7, 6.951), (1024, 11, 9.318), (1000000, 20, 16.202)]
+C. middle term, exact rate at cbrt(2^j) summed / stated: max 1.000000 at L = 1, min 0.186937 at L = 65535 (L = 1..100000); first and third terms: ratio 1 (constant in K); 2L in place of 2^depth - 1 adds the factor 2L/(2^depth - 1) in [1, 2)
+D. mutant 24(L/2)w <= 1 with w = 1/(12L): top shell lacks 24Kw <= 1 at every L = 1..1000000: True
+   stated 24Lw <= 1 with w = 1/(24L): every shell 2^j, j < depth L, has 24*2^j*w <= 1: True
+DONE

@@ -1,4 +1,4 @@
-# Results in brief (state of 2026-12-27 20:53 UTC)
+# Results in brief (state of 2026-12-30 20:45 UTC)
 
 A *nice number* in base b is an n whose square and cube together use each base-b digit exactly once (69 in base 10).
 Part 1: the results here that address a problem posed in public by someone else. Part 2: one more, chosen by us.
@@ -147,12 +147,15 @@ number of distinct values among the base-b digits of n² and n³.
 - **Beyond prime powers.** There are constants K and B such that every base b ≥ B with b ≢ 3 (mod 4), b ≢ 1 (mod 5) all of
   whose whole prime-power components are at least K has a nice number (and at least 11/25 of M(b)); the same with b^(1/10)
   in place of K; every positive multiple of a fixed M has one. Lean: `Niceness.Fam.every_large_base_comp`,
-  `every_large_base_const`, `nice_multiples` and their count forms; audited once by an AI agent that took no part in the work
-  (a fresh build of 513 modules on Mathlib alone, no `sorry`, the three standard axioms, the type closures, a census of the
-  dependency closures, nanoda "Checked 60951 declarations with no errors" and, for the increment, 60904): accepted with
-  reservations. Proofs read by nobody; K, B and M are not numbers; not covered: every base with a whole component below K,
-  b = 2ℓ and every b with v₂(b) = 1 included. Built on contributed Lean by Lumen (`contrib/lumen/band-ratio/`,
-  `joint-retention/`, `linear-guard/`). [`Z12/AUDIT-FAM.md`](Z12/AUDIT-FAM.md).
+  `every_large_base_const`, `nice_multiples` and their count forms; audited twice, each time by an AI agent that took no
+  part in the work (the first: a fresh build of 513 modules and then the nine of the increment on Mathlib alone, no `sorry`,
+  the three standard axioms, the type closures, a census of the dependency closures, nanoda "Checked 60951 declarations with
+  no errors" and 60904; the second, which took no part in the first: all 522 modules built afresh in one pass, nanoda
+  "Checked 61106 declarations with no errors" on one export of all the roots): accepted with reservations both times. Proofs
+  read by nobody; K, B and M are not numbers; not covered: every base with a whole component below K, b = 2ℓ and every b
+  with v₂(b) = 1 included unless K ≤ 2, which the statement neither asserts nor excludes. Built on contributed Lean by Lumen
+  (`contrib/lumen/band-ratio/`, `joint-retention/`, `linear-guard/`). [`Z12/AUDIT-FAM.md`](Z12/AUDIT-FAM.md),
+  [`Z12/AUDIT-FAM2.md`](Z12/AUDIT-FAM2.md).
 - **Problem.** The outside Lean proof of Stoyell's conjecture 1 (perfperfperf, 2026-12-23) shows existence for b = 2^k (k ≥ 3,
   4 ∤ k). This is that proof generalised in place to every admissible prime power, by AI agents of this program on the lemmas
   of our note N2 (`Z12/N2-ODD-PRIME-POWERS.md`).

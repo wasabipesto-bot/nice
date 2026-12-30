@@ -1,0 +1,6 @@
+H_m <= depth m for m=0..1200 exact; equality at m in [0, 1] ; smallest room for m>=2: 0.16666666666666666 at m = 3
+H_(2^j-1) <= j and each block 1/n..1/(2n-1) <= 1 for j = 0..10 exact
+H_(2^j-1) values j=1..6: ['1', '11/6', '363/140', '1195757/360360', '290774257297357/72201776446800', '310559566510213034489743057/65681493561267903750631200']
+middle term, L=1..4096: (2^d-1)L^(5/3) / sum_j 2^(8j/3) at most 5.3461; vs 2L^(8/3) the loss is at most 10.6922
+first/third terms: loss 2L/(2^d-1) at most 2
+record exponents reproduce 4c-1+7g, (17c-6)/3+17g/3, (8c-2)/3+4g; all < -20g on the rational grid c=k/1000 (k<250), g=n/100000 (n<200) with 100g<min(c,1-4c): points = 24751 failures = 0

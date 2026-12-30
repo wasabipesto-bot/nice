@@ -1,0 +1,171 @@
+start 2026-12-30T20:22:59Z module Check286 (warningAsError)
+free: total 15 avail 14
+e57f9e17afdad20600b66ff7fdfac8c50b9c3c4760a799946bf95381aca77936  mine/Check286.lean
+def Lumen.ShellEnergy.root : ℝ → ℝ :=
+fun x => Classical.choose ⋯
+structure Lumen.ShellEnergy.Grid (m : ℕ) (R N w : ℝ) : Prop
+number of parameters: 4
+fields:
+  Lumen.ShellEnergy.Grid.hr : 0 < R
+  Lumen.ShellEnergy.Grid.hn : 0 < N
+  Lumen.ShellEnergy.Grid.hw : 0 < w
+  Lumen.ShellEnergy.Grid.hm : ↑m * w = 1 / 4
+  Lumen.ShellEnergy.Grid.hnw : 2 ≤ N * w
+  Lumen.ShellEnergy.Grid.hb : R / N ≤ 1
+constructor:
+  Lumen.ShellEnergy.Grid.mk {m : ℕ} {R N w : ℝ} (hr : 0 < R) (hn : 0 < N) (hw : 0 < w) (hm : ↑m * w = 1 / 4)
+    (hnw : 2 ≤ N * w) (hb : R / N ≤ 1) : Lumen.ShellEnergy.Grid m R N w
+def Lumen.ShellEnergy.clipped : ℕ → ℕ → Finset (ℤ × ℤ) :=
+fun K L => {p ∈ Lumen.ShellEnergy.band K | Lumen.ShellEnergy.height p ≤ ↑L}
+def Lumen.ShellEnergy.mass : ℕ → ℝ → ℝ → ℝ → ℝ → Finset (ℤ × ℤ) → ℝ :=
+fun m R N ξ w S =>
+  ∑ i ∈ Finset.range m,
+    Lumen.Intervals.weight ξ N w i * ∑ p ∈ S, ‖Lumen.NearVertex.average R N ξ (Lumen.Intervals.start w i) w p.1 p.2‖ ^ 2
+structure Lumen.ShellEnergy.Data (m K : ℕ) (R N w D Q : ℝ) : Prop
+number of parameters: 7
+fields:
+  Lumen.ShellEnergy.Data.scales : Lumen.Intervals.Scales m R N w ↑K
+  Lumen.ShellEnergy.Data.beta : R / N ≤ 1
+  Lumen.ShellEnergy.Data.cubeK : D ^ 3 = ↑K
+  Lumen.ShellEnergy.Data.cubeR : Q ^ 3 = R
+  Lumen.ShellEnergy.Data.off : 24 * (R / N) * ↑K * w ^ 2 ≤ min (R / N) (1 / D)
+  Lumen.ShellEnergy.Data.cubic : 96 * (R / N) * ↑K * w ^ 2 ≤ 1
+constructor:
+  Lumen.ShellEnergy.Data.mk {m K : ℕ} {R N w D Q : ℝ} (scales : Lumen.Intervals.Scales m R N w ↑K) (beta : R / N ≤ 1)
+    (cubeK : D ^ 3 = ↑K) (cubeR : Q ^ 3 = R) (off : 24 * (R / N) * ↑K * w ^ 2 ≤ min (R / N) (1 / D))
+    (cubic : 96 * (R / N) * ↑K * w ^ 2 ≤ 1) : Lumen.ShellEnergy.Data m K R N w D Q
+def Lumen.ShellEnergy.rate : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun m R w D Q =>
+  (32448 + 194688 * Lumen.Intervals.harmonic m) / (w ^ 2 * R) + 6912 * D ^ 5 / (w * R ^ 2) +
+    61406100 * Real.pi ^ 2 / (w * Q ^ 2)
+def Lumen.ShellEnergy.height : ℤ × ℤ → ℤ :=
+fun p => max |p.1| |p.2|
+def Lumen.ShellEnergy.box : ℕ → Finset (ℤ × ℤ) :=
+fun K =>
+  have b := Finset.Icc (-(↑K - 1)) (↑K - 1);
+  b ×ˢ b
+def Lumen.ShellEnergy.band : ℕ → Finset (ℤ × ℤ) :=
+fun K => Lumen.ShellEnergy.box (2 * K) \ Lumen.ShellEnergy.box K
+def Lumen.ShellEnergy.exceptional : ℝ → ℝ → ℤ × ℤ → Prop :=
+fun D β p => Lumen.Intervals.Vertex p.1 p.2 ∧ Lumen.NearVertex.Resonance β (min β (1 / D)) p.1 p.2
+Lumen.ShellEnergy.exists_root : ∀ (x : ℝ), ∃ d, 0 ≤ d ∧ d ^ 3 = max x 0
+'Lumen.ShellEnergy.exists_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ShellEnergy.root_nonneg : ∀ (x : ℝ), 0 ≤ Lumen.ShellEnergy.root x
+'Lumen.ShellEnergy.root_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.root_cube : ∀ {x : ℝ}, 0 ≤ x → Lumen.ShellEnergy.root x ^ 3 = x
+'Lumen.ShellEnergy.root_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.root_pos : ∀ {x : ℝ}, 0 < x → 0 < Lumen.ShellEnergy.root x
+'Lumen.ShellEnergy.root_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.root_le : ∀ {x y : ℝ}, 0 ≤ x → x ≤ y → Lumen.ShellEnergy.root x ≤ Lumen.ShellEnergy.root y
+'Lumen.ShellEnergy.root_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.root_le_self : ∀ {x : ℝ}, 1 ≤ x → Lumen.ShellEnergy.root x ≤ x
+'Lumen.ShellEnergy.root_le_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.data_of_short : ∀ {K m : ℕ} {R N w : ℝ},
+  Lumen.ShellEnergy.Grid m R N w →
+    0 < K → 24 * ↑K * w ≤ 1 → Lumen.ShellEnergy.Data m K R N w (Lumen.ShellEnergy.root ↑K) (Lumen.ShellEnergy.root R)
+'Lumen.ShellEnergy.data_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.short_shell : ∀ {K m : ℕ} {R N w : ℝ} {S : Finset (ℤ × ℤ)},
+  Lumen.ShellEnergy.Grid m R N w →
+    0 < K →
+      24 * ↑K * w ≤ 1 →
+        S ⊆ Lumen.ShellEnergy.band K →
+          ∀ (ξ : ℝ),
+            Lumen.ShellEnergy.mass m R N ξ w S ≤
+              ↑K * Lumen.ShellEnergy.rate m R w (Lumen.ShellEnergy.root ↑K) (Lumen.ShellEnergy.root R)
+'Lumen.ShellEnergy.short_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.mem_clipped : ∀ {K : ℕ} {p : ℤ × ℤ} {L : ℕ},
+  p ∈ Lumen.ShellEnergy.clipped K L ↔
+    (↑K ≤ Lumen.ShellEnergy.height p ∧ Lumen.ShellEnergy.height p < 2 * ↑K) ∧ Lumen.ShellEnergy.height p ≤ ↑L
+'Lumen.ShellEnergy.mem_clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.clipped_bound : ∀ {K m : ℕ} {R N w : ℝ},
+  Lumen.ShellEnergy.Grid m R N w →
+    0 < K →
+      24 * ↑K * w ≤ 1 →
+        ∀ (L : ℕ) (ξ : ℝ),
+          Lumen.ShellEnergy.mass m R N ξ w (Lumen.ShellEnergy.clipped K L) ≤
+            ↑K * Lumen.ShellEnergy.rate m R w (Lumen.ShellEnergy.root ↑K) (Lumen.ShellEnergy.root R)
+'Lumen.ShellEnergy.clipped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.by_frequency : ∀ {m : ℕ} {R N w ξ : ℝ} {S : Finset (ℤ × ℤ)},
+  Lumen.ShellEnergy.mass m R N ξ w S = ∑ p ∈ S, ∑ i ∈ Finset.range m, Lumen.Intervals.energy R N ξ w p.1 p.2 i
+'Lumen.ShellEnergy.by_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.separate : ∀ {α : Type u_1} {s : Finset α} {f : α → ℝ} (a : α → Prop) [inst : DecidablePred a]
+  {B U V : ℝ},
+  (∀ x ∈ s, ¬a x → f x ≤ B + U) →
+    (∀ x ∈ s, a x → f x ≤ B + V) → ∑ x ∈ s, f x ≤ ↑s.card * B + ↑{x ∈ s | ¬a x}.card * U + ↑(Finset.filter a s).card * V
+'Lumen.ShellEnergy.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.Data.posK : ∀ {K m : ℕ} {D Q R N w : ℝ}, Lumen.ShellEnergy.Data m K R N w D Q → 0 < K
+'Lumen.ShellEnergy.Data.posK' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.Data.oneD : ∀ {K m : ℕ} {D Q R N w : ℝ}, Lumen.ShellEnergy.Data m K R N w D Q → 1 ≤ D
+'Lumen.ShellEnergy.Data.oneD' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.Data.posQ : ∀ {K m : ℕ} {D Q R N w : ℝ}, Lumen.ShellEnergy.Data m K R N w D Q → 0 < Q
+'Lumen.ShellEnergy.Data.posQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.Data.radius : ∀ {K m : ℕ} {D Q R N w : ℝ},
+  Lumen.ShellEnergy.Data m K R N w D Q → R * ↑K * (1 / (Q * D)) ^ 3 = 1
+'Lumen.ShellEnergy.Data.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.split_bound : ∀ {K m : ℕ} {D Q R N w : ℝ} {S : Finset (ℤ × ℤ)},
+  Lumen.ShellEnergy.Data m K R N w D Q →
+    S ⊆ Lumen.ShellEnergy.band K →
+      ∀ (ξ : ℝ),
+        Lumen.ShellEnergy.mass m R N ξ w S ≤
+          ↑S.card * Lumen.Intervals.baseCost m R w ↑K +
+              ↑{p ∈ S | ¬Lumen.ShellEnergy.exceptional D (R / N) p}.card * (36 * w * (4 * D / (R * w)) ^ 2) +
+            ↑(Finset.filter (Lumen.ShellEnergy.exceptional D (R / N)) S).card * (36 * w * (57 * (1 / (Q * D)) / w) ^ 2)
+'Lumen.ShellEnergy.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.band_le : ∀ {K : ℕ} {S : Finset (ℤ × ℤ)},
+  0 < K → S ⊆ Lumen.ShellEnergy.band K → ↑S.card ≤ 12 * ↑K ^ 2
+'Lumen.ShellEnergy.band_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.three_counts : ∀ {K m : ℕ} {D Q R N w : ℝ} {S : Finset (ℤ × ℤ)},
+  Lumen.ShellEnergy.Data m K R N w D Q →
+    S ⊆ Lumen.ShellEnergy.band K →
+      ∀ (ξ : ℝ),
+        Lumen.ShellEnergy.mass m R N ξ w S ≤
+          12 * ↑K ^ 2 * Lumen.Intervals.baseCost m R w ↑K + 12 * ↑K ^ 2 * (36 * w * (4 * D / (R * w)) ^ 2) +
+            525 * Real.pi ^ 2 * D ^ 5 * (36 * w * (57 * (1 / (Q * D)) / w) ^ 2)
+'Lumen.ShellEnergy.three_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.base_part : ∀ {K m : ℕ} {D Q R N w : ℝ},
+  Lumen.ShellEnergy.Data m K R N w D Q →
+    12 * ↑K ^ 2 * Lumen.Intervals.baseCost m R w ↑K = ↑K * ((32448 + 194688 * Lumen.Intervals.harmonic m) / (w ^ 2 * R))
+'Lumen.ShellEnergy.base_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.off_part : ∀ {K m : ℕ} {D Q R N w : ℝ},
+  Lumen.ShellEnergy.Data m K R N w D Q →
+    12 * ↑K ^ 2 * (36 * w * (4 * D / (R * w)) ^ 2) = ↑K * (6912 * D ^ 5 / (w * R ^ 2))
+'Lumen.ShellEnergy.off_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.cubic_part : ∀ {K m : ℕ} {D Q R N w : ℝ},
+  Lumen.ShellEnergy.Data m K R N w D Q →
+    525 * Real.pi ^ 2 * D ^ 5 * (36 * w * (57 * (1 / (Q * D)) / w) ^ 2) = ↑K * (61406100 * Real.pi ^ 2 / (w * Q ^ 2))
+'Lumen.ShellEnergy.cubic_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.shell_mass : ∀ {K m : ℕ} {D Q R N w : ℝ} {S : Finset (ℤ × ℤ)},
+  Lumen.ShellEnergy.Data m K R N w D Q →
+    S ⊆ Lumen.ShellEnergy.band K → ∀ (ξ : ℝ), Lumen.ShellEnergy.mass m R N ξ w S ≤ ↑K * Lumen.ShellEnergy.rate m R w D Q
+'Lumen.ShellEnergy.shell_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.rate_mono : ∀ {m : ℕ} {D Q R w E : ℝ},
+  0 < R → 0 < w → 0 ≤ D → D ≤ E → Lumen.ShellEnergy.rate m R w D Q ≤ Lumen.ShellEnergy.rate m R w E Q
+'Lumen.ShellEnergy.rate_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.rate_nonneg : ∀ {D R w : ℝ} (m : ℕ),
+  0 < R → 0 < w → 0 ≤ D → ∀ (Q : ℝ), 0 ≤ Lumen.ShellEnergy.rate m R w D Q
+'Lumen.ShellEnergy.rate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.mem_box : ∀ {K : ℕ} {p : ℤ × ℤ}, p ∈ Lumen.ShellEnergy.box K ↔ Lumen.ShellEnergy.height p < ↑K
+'Lumen.ShellEnergy.mem_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.mem_band : ∀ {K : ℕ} {p : ℤ × ℤ},
+  p ∈ Lumen.ShellEnergy.band K ↔ ↑K ≤ Lumen.ShellEnergy.height p ∧ Lumen.ShellEnergy.height p < 2 * ↑K
+'Lumen.ShellEnergy.mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.box_card : ∀ {K : ℕ}, 0 < K → ↑(Lumen.ShellEnergy.box K).card = (2 * ↑K - 1) ^ 2
+'Lumen.ShellEnergy.box_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.band_card : ∀ {K : ℕ}, 0 < K → ↑(Lumen.ShellEnergy.band K).card = 12 * ↑K ^ 2 - 4 * ↑K
+'Lumen.ShellEnergy.band_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.shell_cast : ∀ {K : ℕ} {p : ℤ × ℤ}, p ∈ Lumen.ShellEnergy.band K ↔ Lumen.Intervals.Shell (↑K) p.1 p.2
+'Lumen.ShellEnergy.shell_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.exception_iff : ∀ {K : ℕ} {D : ℝ} {p : ℤ × ℤ} {β : ℝ},
+  Lumen.Shell.Resonant K D β p.1 p.2 ↔ p ∈ Lumen.ShellEnergy.band K ∧ Lumen.ShellEnergy.exceptional D β p
+'Lumen.ShellEnergy.exception_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ShellEnergy.exceptional_card : ∀ {K : ℕ} {D : ℝ} {S : Finset (ℤ × ℤ)} {β : ℝ},
+  0 < K →
+    1 ≤ D →
+      D ^ 3 = ↑K →
+        0 < β →
+          β ≤ 1 →
+            S ⊆ Lumen.ShellEnergy.band K →
+              ↑(Finset.filter (Lumen.ShellEnergy.exceptional D β) S).card ≤ 525 * Real.pi ^ 2 * D ^ 5
+'Lumen.ShellEnergy.exceptional_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.2 s, peak RSS 2.62 GiB (2751248 KiB), exit 0
+rc 0 end 2026-12-30T20:23:01Z

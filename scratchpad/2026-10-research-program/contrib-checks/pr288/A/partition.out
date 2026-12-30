@@ -1,0 +1,22 @@
+L=   0 depth= 0 sum2^j=   0 2L-sum=   0 top-band pairs=0
+L=   1 depth= 1 sum2^j=   1 2L-sum=   1 top-band pairs=8
+L=   2 depth= 2 sum2^j=   3 2L-sum=   1 top-band pairs=16
+L=   3 depth= 2 sum2^j=   3 2L-sum=   3 top-band pairs=40
+L=   4 depth= 3 sum2^j=   7 2L-sum=   1 top-band pairs=32
+L=   5 depth= 3 sum2^j=   7 2L-sum=   3 top-band pairs=72
+L=   7 depth= 3 sum2^j=   7 2L-sum=   7 top-band pairs=176
+L=   8 depth= 4 sum2^j=  15 2L-sum=   1 top-band pairs=64
+L=   9 depth= 4 sum2^j=  15 2L-sum=   3 top-band pairs=136
+L=  15 depth= 4 sum2^j=  15 2L-sum=  15 top-band pairs=736
+L=  16 depth= 5 sum2^j=  31 2L-sum=   1 top-band pairs=128
+L=  17 depth= 5 sum2^j=  31 2L-sum=   3 top-band pairs=264
+L=  31 depth= 5 sum2^j=  31 2L-sum=  31 top-band pairs=3008
+L=  32 depth= 6 sum2^j=  63 2L-sum=   1 top-band pairs=256
+L=  33 depth= 6 sum2^j=  63 2L-sum=   3 top-band pairs=520
+L=  63 depth= 6 sum2^j=  63 2L-sum=  63 top-band pairs=12160
+L=  64 depth= 7 sum2^j= 127 2L-sum=   1 top-band pairs=512
+L=  65 depth= 7 sum2^j= 127 2L-sum=   3 top-band pairs=1032
+L= 127 depth= 7 sum2^j= 127 2L-sum= 127 top-band pairs=48896
+L= 128 depth= 8 sum2^j= 255 2L-sum=   1 top-band pairs=1024
+L= 129 depth= 8 sum2^j= 255 2L-sum=   3 top-band pairs=2056
+enumerated L: 47 values (0..40, 63, 64, 65, 127, 128, 129); geometric sum checked for L = 0..2^20; 2^depth-1 = 2L-1 exactly at the 21 powers of two; never = 2L except L = 0

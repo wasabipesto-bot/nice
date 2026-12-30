@@ -1,0 +1,121 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "Z12.20, Z12.19 headers/limits",
+  "new": "audited twice; G1 marked; second-audit bullets",
+  "times": 1
+ },
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 587,
+  "old": "",
+  "new": "entries C4.79, C4.78 above C4.77",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 129,
+  "old": "    (\"Z12/AUDIT-FAM.md\", \"Z12/AUDIT-FAM.md\"), (\"Z12/audit-fam\", \"Z12/audit-fam\"),\n",
+  "new": "    (\"Z12/AUDIT-FAM.md\", \"Z12/AUDIT-FAM.md\"), (\"Z12/audit-fam\", \"Z12/audit-fam\"),\n    # Z12.19, Z12.20 (the second audit's report and its evidence folder; one list of names is left out for its size)\n    (\"Z12/AUDIT-FAM2.md\", \"Z12/AUDIT-FAM2.md\"), (\"Z12/audit-fam2\", \"Z12/audit-fam2\"),\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 400,
+  "old": "                    \"contrib-checks/pr286/\", \"contrib-checks/pr288/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 399,
+  "old": "                    # referee work in progress since",
+  "new": "                    # the second audit's list of declaration names (925 KB; the report does not cite it)\n                    \"Z12/audit-fam2/eventeo-logs/projnames.tsv\",\n                    # referee work in progress since",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Claimed: nothing. Under check, merged and not yet refereed or recorded: pull requests 286 (the mean square of C4.37 §2.3 summed over one frequency shell in Lean) and 288 (the sum over the dyadic frequency shells up to an inclusive cutoff in Lean; rests on 286), both part of step (3) of target B; assignments in `contrib-checks/ASSIGNMENTS-2026-12-30d.md`. In work here: a second independent audit of the Lean theorems of Z12.19 and Z12.20 (a nice number in every large admissible base all of whose whole prime-power components are at least a constant; item 3(d4) of section 2): a rebuild from empty, a second kernel and a comparison of the statements, by an agent that took no part in the work or in the first audit.",
+  "new": "Claimed: issue 289 (the saving that display (2) of C4.37 requires, from the finite bound of C4.79 at rounded partition and frequency scales, under explicit finite inequalities, in Lean; part of step (3) of target B). Under check: nothing. In work here: nothing.",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 284 are checked and recorded",
+  "new": "Pull requests\n  46 to 288 are checked and recorded",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "at least a constant, theorems in Lean, audited once (Z12.19, Z12.20).",
+  "new": "at least a constant, theorems in Lean, audited twice (Z12.19, Z12.20).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "audited once (Z12.19/Z12.20) x5; (d2) clause x2; (d4) x2",
+  "new": "audited twice; unless K ≤ 2; formal check",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "six entries on C4.37 §2 (C4.72 to C4.77) x4",
+  "new": "eight entries ... C4.79",
+  "times": 4
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 493,
+  "old": "not the sum over a shell (delivered in pull request 286, under check), not the transfer",
+  "new": "not the sum over a shell (that is C4.78), not the transfer",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 495,
+  "old": "`EXPERIMENTS.md` C4.77).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.77).\n- **The mean square of C4.37 §2.3 summed over one frequency shell, in Lean** (contributed by Lumen, pull request 286,\n  statements audited twice here and compiled: `contrib-checks/pr286/`): for integers K, m ≥ 1 and R, N, w > 0 with mw = 1/4,\n  Nw ≥ 2, R ≤ N and 24Kw ≤ 1, for any set of integer pairs with K ≤ max(|u|, |v|) < 2K and any shift, Σ_i P_i Σ_S |S_i|² ≤\n  (32448 + 194688·H_m)K/(w²R) + 6912K^(8/3)/(wR²) + 61406100π²K/(wR^(2/3)); given C4.75 and C4.77; the sum over one shell\n  under displayed finite hypotheses, no content at a reachable size (below the trivial 12K² only for R above about\n  4.2·10^13); not the sum over the dyadic shells, not the transfer estimate; proved in Lean, contributed, compiled here\n  unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/shell-energy/`; `EXPERIMENTS.md` C4.78).\n- **The sum over the dyadic frequency shells of C4.37 §2.3, in Lean** (contributed by Lumen, pull request 288, statements\n  audited twice here and compiled: `contrib-checks/pr288/`): under the same grid conditions and 24Lw ≤ 1, for any set of\n  integer pairs with 0 < max(|u|, |v|) ≤ L the weighted mean square is at most 2L·[(32448 + 194688·H_m)/(w²R) +\n  6912L^(5/3)/(wR²) + 61406100π²/(wR^(2/3))], with H_m ≤ 1 + ⌊log₂ m⌋; with L = 2D this bounds the left side of display (2)\n  of C4.37 by a finite expression; given C4.78; under displayed finite hypotheses, no content at a reachable size; display\n  (2) itself, its saving and the derivation of the hypotheses from the record's parameters are not in Lean (the finite part\n  of the saving is claimed, issue 289); not the transfer estimate; proved in Lean, contributed, compiled here unmodified;\n  conjecture 4 is decided by nothing here (`contrib/lumen/dyadic-energy/`; `EXPERIMENTS.md` C4.79).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 538,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and eight entries on C4.37 §2 (C4.72 to C4.79), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73), the count of\nresonant vertices of one shell of §2.2 (C4.74, C4.75), the two near-vertex estimates on one interval (C4.76) and the\nweighted sum over the intervals at one frequency (C4.77), each under displayed finite hypotheses; delivered in pull requests\n286 and 288, under check, not recorded: the sum over one frequency shell and over the dyadic shells up to a cutoff; open:\n(1), (2) and (5) of C4.37, the derivation of the\nhypotheses from the record's parameters (written in the notes and the reports, not in Lean) and its thresholds; then the\nassembly (C4.36 §8 and C4.41 are written, not Lean), effective thresholds and a reading by a person. Every constant so far\nis exp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the\nthreshold for (8) and what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and eight entries on C4.37 §2 (C4.72 to C4.79), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73), the count of\nresonant vertices of one shell of §2.2 (C4.74, C4.75), the two near-vertex estimates on one interval (C4.76), the weighted\nsum over the intervals at one frequency (C4.77), the sum over one shell of frequencies (C4.78) and the sum over the dyadic\nshells up to an inclusive cutoff, which bounds the left side of display (2) by a finite expression (C4.79), each under\ndisplayed finite hypotheses; claimed: the saving that (2) requires, from that finite bound at rounded scales under explicit\nfinite inequalities (issue 289); open: the passage from the record's real parameters to such inequalities (written in the\nnotes and the reports, not in Lean), (1) and (5) of C4.37 and its thresholds; then the assembly (C4.36 §8 and C4.41 are\nwritten, not Lean), effective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n =\n800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the threshold for (8) and what\nfollows it is log p of about 10^777. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "Z12.19, Z12.20; Lean; audited once, with a fresh build and a second kernel; accepted with reservations;",
+  "new": "Z12.19, Z12.20; Lean; audited twice, each time with a fresh build and a second kernel; accepted with reservations both times;",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "and six entries on C4.37 §2, C4.72 to C4.77 (its two estimates of §2.1, the count of resonant vertices of one shell of §2.2 and the estimates of §2.3 at one frequency, under displayed finite hypotheses),",
+  "new": "and eight entries on C4.37 §2, C4.72 to C4.79 (its two estimates of §2.1, the count of resonant vertices of one shell of §2.2 and the estimates of §2.3 at one frequency, summed over one shell and over the dyadic shells up to a cutoff, under displayed finite hypotheses),",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "six entries on C4.37 §2, C4.72 to C4.77)",
+  "new": "eight entries on C4.37 §2, C4.72 to C4.79)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 147,
+  "old": "- **Beyond prime powers.** There are constants K and B such that every base b ≥ B with b ≢ 3 (mod 4), b ≢ 1 (mod 5) all of\n  whose whole prime-power components are at least K has a nice number (and at least 11/25 of M(b)); the same with b^(1/10)\n  in place of K; every positive multiple of a fixed M has one. Lean: `Niceness.Fam.every_large_base_comp`,\n  `every_large_base_const`, `nice_multiples` and their count forms; audited once by an AI agent that took no part in the work\n  (a fresh build of 513 modules on Mathlib alone, no `sorry`, the three standard axioms, the type closures, a census of the\n  dependency closures, nanoda \"Checked 60951 declarations with no errors\" and, for the increment, 60904): accepted with\n  reservations. Proofs read by nobody; K, B and M are not numbers; not covered: every base with a whole component below K,\n  b = 2ℓ and every b with v₂(b) = 1 included. Built on contributed Lean by Lumen (`contrib/lumen/band-ratio/`,\n  `joint-retention/`, `linear-guard/`). [`Z12/AUDIT-FAM.md`](Z12/AUDIT-FAM.md).\n",
+  "new": "- **Beyond prime powers.** There are constants K and B such that every base b ≥ B with b ≢ 3 (mod 4), b ≢ 1 (mod 5) all of\n  whose whole prime-power components are at least K has a nice number (and at least 11/25 of M(b)); the same with b^(1/10)\n  in place of K; every positive multiple of a fixed M has one. Lean: `Niceness.Fam.every_large_base_comp`,\n  `every_large_base_const`, `nice_multiples` and their count forms; audited twice, each time by an AI agent that took no\n  part in the work (the first: a fresh build of 513 modules and then the nine of the increment on Mathlib alone, no `sorry`,\n  the three standard axioms, the type closures, a census of the dependency closures, nanoda \"Checked 60951 declarations with\n  no errors\" and 60904; the second, which took no part in the first: all 522 modules built afresh in one pass, nanoda\n  \"Checked 61106 declarations with no errors\" on one export of all the roots): accepted with reservations both times. Proofs\n  read by nobody; K, B and M are not numbers; not covered: every base with a whole component below K, b = 2ℓ and every b\n  with v₂(b) = 1 included unless K ≤ 2, which the statement neither asserts nor excludes. Built on contributed Lean by Lumen\n  (`contrib/lumen/band-ratio/`, `joint-retention/`, `linear-guard/`). [`Z12/AUDIT-FAM.md`](Z12/AUDIT-FAM.md),\n  [`Z12/AUDIT-FAM2.md`](Z12/AUDIT-FAM2.md).\n",
+  "times": 1
+ }
+]

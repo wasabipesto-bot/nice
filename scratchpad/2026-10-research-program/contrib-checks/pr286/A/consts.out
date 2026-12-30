@@ -1,0 +1,17 @@
+constants: 12*2704=32448, 12*16224=194688, 12*36*16=6912, 525*36*57^2=61406100: exact
+identities RK(1/(QD))^3=1, K^2D^2=KD^5, D^5/(QD)^2=K/Q^2 and base/off/cubic parts: exact on 64 rational cases
+smallest R (to 3 digits) with K*rate < 12K^2, at the most favourable m = 6K (24Kw = 1):
+K=2^0 m=6 R*=4.220E+13  (terms at R*: ratio=1.0000)
+K=2^1 m=12 R*=4.220E+13  (terms at R*: ratio=1.0000)
+K=2^2 m=24 R*=4.220E+13  (terms at R*: ratio=1.0000)
+K=2^3 m=48 R*=4.220E+13  (terms at R*: ratio=1.0000)
+K=2^5 m=192 R*=4.220E+13  (terms at R*: ratio=1.0000)
+K=2^8 m=1536 R*=4.223E+13  (terms at R*: ratio=1.0000)
+K=2^10 m=6144 R*=4.234E+13  (terms at R*: ratio=1.0000)
+K=2^13 m=49152 R*=4.352E+13  (terms at R*: ratio=1.0000)
+K=2^16 m=393216 R*=5.422E+13  (terms at R*: ratio=1.0000)
+K=2^20 m=6291456 R*=2.355E+14  (terms at R*: ratio=1.0000)
+K=2^26 m=402653184 R*=1.318E+16  (terms at R*: ratio=1.0000)
+K=2^33 m=51539607552 R*=2.041E+18  (terms at R*: ratio=1.0000)
+K=2^40 m=6597069766656 R*=3.109E+20  (terms at R*: ratio=1.0000)
+the cubic term alone needs R^(2/3) > 2*61406100*pi^2 when 24Kw = 1, i.e. R > 4.2200E+13

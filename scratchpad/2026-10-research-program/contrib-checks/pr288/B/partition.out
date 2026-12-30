@@ -1,0 +1,33 @@
+L=0 depth=0 #freq=0 pieces=[] beyond=[0, 0] top=[-,0] mutants: origin-uncovered=1 strict-lost=0 depth-1-lost=0 closed-double=0
+L=1 depth=1 #freq=8 pieces=[8] beyond=[0, 0] top=[1,1] mutants: origin-uncovered=1 strict-lost=8 depth-1-lost=8 closed-double=0
+L=2 depth=2 #freq=24 pieces=[8, 16] beyond=[0, 0] top=[2,2] mutants: origin-uncovered=1 strict-lost=16 depth-1-lost=16 closed-double=16
+L=3 depth=2 #freq=48 pieces=[8, 40] beyond=[0, 0] top=[2,3] mutants: origin-uncovered=1 strict-lost=24 depth-1-lost=40 closed-double=16
+L=4 depth=3 #freq=80 pieces=[8, 40, 32] beyond=[0, 0] top=[4,4] mutants: origin-uncovered=1 strict-lost=32 depth-1-lost=32 closed-double=48
+L=5 depth=3 #freq=120 pieces=[8, 40, 72] beyond=[0, 0] top=[4,5] mutants: origin-uncovered=1 strict-lost=40 depth-1-lost=72 closed-double=48
+L=6 depth=3 #freq=168 pieces=[8, 40, 120] beyond=[0, 0] top=[4,6] mutants: origin-uncovered=1 strict-lost=48 depth-1-lost=120 closed-double=48
+L=7 depth=3 #freq=224 pieces=[8, 40, 176] beyond=[0, 0] top=[4,7] mutants: origin-uncovered=1 strict-lost=56 depth-1-lost=176 closed-double=48
+L=8 depth=4 #freq=288 pieces=[8, 40, 176, 64] beyond=[0, 0] top=[8,8] mutants: origin-uncovered=1 strict-lost=64 depth-1-lost=64 closed-double=112
+L=9 depth=4 #freq=360 pieces=[8, 40, 176, 136] beyond=[0, 0] top=[8,9] mutants: origin-uncovered=1 strict-lost=72 depth-1-lost=136 closed-double=112
+L=15 depth=4 #freq=960 pieces=[8, 40, 176, 736] beyond=[0, 0] top=[8,15] mutants: origin-uncovered=1 strict-lost=120 depth-1-lost=736 closed-double=112
+L=16 depth=5 #freq=1088 pieces=[8, 40, 176, 736, 128] beyond=[0, 0] top=[16,16] mutants: origin-uncovered=1 strict-lost=128 depth-1-lost=128 closed-double=240
+L=17 depth=5 #freq=1224 pieces=[8, 40, 176, 736, 264] beyond=[0, 0] top=[16,17] mutants: origin-uncovered=1 strict-lost=136 depth-1-lost=264 closed-double=240
+L=31 depth=5 #freq=3968 pieces=[8, 40, 176, 736, 3008] beyond=[0, 0] top=[16,31] mutants: origin-uncovered=1 strict-lost=248 depth-1-lost=3008 closed-double=240
+L=32 depth=6 #freq=4224 pieces=[8, 40, 176, 736, 3008, 256] beyond=[0, 0] top=[32,32] mutants: origin-uncovered=1 strict-lost=256 depth-1-lost=256 closed-double=496
+L=33 depth=6 #freq=4488 pieces=[8, 40, 176, 736, 3008, 520] beyond=[0, 0] top=[32,33] mutants: origin-uncovered=1 strict-lost=264 depth-1-lost=520 closed-double=496
+L=63 depth=6 #freq=16128 pieces=[8, 40, 176, 736, 3008, 12160] beyond=[0, 0] top=[32,63] mutants: origin-uncovered=1 strict-lost=504 depth-1-lost=12160 closed-double=496
+L=64 depth=7 #freq=16640 pieces=[8, 40, 176, 736, 3008, 12160, 512] beyond=[0, 0] top=[64,64] mutants: origin-uncovered=1 strict-lost=512 depth-1-lost=512 closed-double=1008
+L=65 depth=7 #freq=17160 pieces=[8, 40, 176, 736, 3008, 12160, 1032] beyond=[0, 0] top=[64,65] mutants: origin-uncovered=1 strict-lost=520 depth-1-lost=1032 closed-double=1008
+L=127 depth=7 #freq=65024 pieces=[8, 40, 176, 736, 3008, 12160, 48896] beyond=[0, 0] top=[64,127] mutants: origin-uncovered=1 strict-lost=1016 depth-1-lost=48896 closed-double=1008
+L=128 depth=8 #freq=66048 pieces=[8, 40, 176, 736, 3008, 12160, 48896, 1024] beyond=[0, 0] top=[128,128] mutants: origin-uncovered=1 strict-lost=1024 depth-1-lost=1024 closed-double=2032
+L=129 depth=8 #freq=67080 pieces=[8, 40, 176, 736, 3008, 12160, 48896, 2056] beyond=[0, 0] top=[128,129] mutants: origin-uncovered=1 strict-lost=1032 depth-1-lost=2056 closed-double=2032
+L=255 depth=8 #freq=261120 pieces=[8, 40, 176, 736, 3008, 12160, 48896, 196096] beyond=[0, 0] top=[128,255] mutants: origin-uncovered=1 strict-lost=2040 depth-1-lost=196096 closed-double=2032
+L=256 depth=9 #freq=263168 pieces=[8, 40, 176, 736, 3008, 12160, 48896, 196096, 2048] beyond=[0, 0] top=[256,256] mutants: origin-uncovered=1 strict-lost=2048 depth-1-lost=2048 closed-double=4080
+L=257 depth=9 #freq=265224 pieces=[8, 40, 176, 736, 3008, 12160, 48896, 196096, 4104] beyond=[0, 0] top=[256,257] mutants: origin-uncovered=1 strict-lost=2056 depth-1-lost=4104 closed-double=4080
+L=300 depth=9 #freq=361200 pieces=[8, 40, 176, 736, 3008, 12160, 48896, 196096, 100080] beyond=[0, 0] top=[256,300] mutants: origin-uncovered=1 strict-lost=2400 depth-1-lost=100080 closed-double=4080
+L checked: 0..300 (301 values), lattice points visited 37459149
+failures of the stated partition: 0 []
+mutant origin: fails at 301 of 301 L; first [0, 1, 2, 3, 4, 5, 6, 7]; holds at []
+mutant strict: fails at 300 of 301 L; first [1, 2, 3, 4, 5, 6, 7, 8]; holds at [0]
+mutant depth-1: fails at 300 of 301 L; first [1, 2, 3, 4, 5, 6, 7, 8]; holds at [0]
+mutant closed: fails at 299 of 301 L; first [2, 3, 4, 5, 6, 7, 8, 9]; holds at [0, 1]
+DONE

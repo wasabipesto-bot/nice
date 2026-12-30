@@ -1,0 +1,130 @@
+start 2026-12-30T20:23:02Z module Check288 (warningAsError)
+free: total 15 avail 14
+f41c57d4494676079396f7bba809e29381969121fca5af7f40a786369c49a39b  mine/Check288.lean
+def Lumen.DyadicEnergy.upper : ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun m L R w =>
+  2 * ↑L *
+    ((32448 + 194688 * ↑(Lumen.DyadicEnergy.depth m)) / (w ^ 2 * R) +
+        6912 * Lumen.ShellEnergy.root ↑L ^ 5 / (w * R ^ 2) +
+      61406100 * Real.pi ^ 2 / (w * Lumen.ShellEnergy.root R ^ 2))
+def Lumen.DyadicEnergy.depth : ℕ → ℕ :=
+fun L => if L = 0 then 0 else Nat.log 2 L + 1
+def Lumen.DyadicEnergy.frequencies : ℕ → Finset (ℤ × ℤ) :=
+fun L => {p ∈ Lumen.ShellEnergy.box (L + 1) | 0 < Lumen.ShellEnergy.height p}
+def Lumen.DyadicEnergy.piece : Finset (ℤ × ℤ) → ℕ → Finset (ℤ × ℤ) :=
+fun S j => {p ∈ S | p ∈ Lumen.ShellEnergy.band (2 ^ j)}
+@Lumen.DyadicEnergy.harmonic_mono : ∀ {a b : ℕ}, a ≤ b → Lumen.Intervals.harmonic a ≤ Lumen.Intervals.harmonic b
+'Lumen.DyadicEnergy.harmonic_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.block_le : ∀ {n : ℕ},
+  0 < n → Lumen.Intervals.harmonic (n - 1 + n) ≤ Lumen.Intervals.harmonic (n - 1) + 1
+'Lumen.DyadicEnergy.block_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.DyadicEnergy.harmonic_power : ∀ (j : ℕ), Lumen.Intervals.harmonic (2 ^ j - 1) ≤ ↑j
+'Lumen.DyadicEnergy.harmonic_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.DyadicEnergy.harmonic_log : ∀ (m : ℕ), Lumen.Intervals.harmonic m ≤ ↑(Lumen.DyadicEnergy.depth m)
+'Lumen.DyadicEnergy.harmonic_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.log_bound : ∀ {m L : ℕ} {R N w : ℝ} {S : Finset (ℤ × ℤ)},
+  Lumen.ShellEnergy.Grid m R N w →
+    24 * ↑L * w ≤ 1 →
+      S ⊆ Lumen.DyadicEnergy.frequencies L →
+        ∀ (ξ : ℝ), Lumen.ShellEnergy.mass m R N ξ w S ≤ Lumen.DyadicEnergy.upper m L R w
+'Lumen.DyadicEnergy.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.twice_cutoff : ∀ {m : ℕ} {R N w : ℝ},
+  Lumen.ShellEnergy.Grid m R N w →
+    ∀ (D : ℕ),
+      48 * ↑D * w ≤ 1 →
+        ∀ (ξ : ℝ),
+          Lumen.ShellEnergy.mass m R N ξ w (Lumen.DyadicEnergy.frequencies (2 * D)) ≤
+            Lumen.DyadicEnergy.upper m (2 * D) R w
+'Lumen.DyadicEnergy.twice_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.mem_frequencies : ∀ {L : ℕ} {p : ℤ × ℤ},
+  p ∈ Lumen.DyadicEnergy.frequencies L ↔ 0 < Lumen.ShellEnergy.height p ∧ Lumen.ShellEnergy.height p ≤ ↑L
+'Lumen.DyadicEnergy.mem_frequencies' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.nonzero : ∀ {p : ℤ × ℤ}, 0 < Lumen.ShellEnergy.height p ↔ p ≠ (0, 0)
+'Lumen.DyadicEnergy.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.axes : ∀ {L : ℕ},
+  0 < L → (↑L, 0) ∈ Lumen.DyadicEnergy.frequencies L ∧ (0, -↑L) ∈ Lumen.DyadicEnergy.frequencies L
+'Lumen.DyadicEnergy.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.scale_le : ∀ {j L : ℕ}, j ∈ Finset.range (Lumen.DyadicEnergy.depth L) → 2 ^ j ≤ L
+'Lumen.DyadicEnergy.scale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.DyadicEnergy.cutoff_lt : ∀ (L : ℕ), L < 2 ^ Lumen.DyadicEnergy.depth L
+'Lumen.DyadicEnergy.cutoff_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.position : ∀ {L : ℕ} {p : ℤ × ℤ},
+  p ∈ Lumen.DyadicEnergy.frequencies L →
+    Nat.log 2 (Lumen.ShellEnergy.height p).toNat ∈ Finset.range (Lumen.DyadicEnergy.depth L) ∧
+      p ∈ Lumen.ShellEnergy.band (2 ^ Nat.log 2 (Lumen.ShellEnergy.height p).toNat)
+'Lumen.DyadicEnergy.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.DyadicEnergy.piece_full : ∀ (L j : ℕ),
+  Lumen.DyadicEnergy.piece (Lumen.DyadicEnergy.frequencies L) j = Lumen.ShellEnergy.clipped (2 ^ j) L
+'Lumen.DyadicEnergy.piece_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.cover : ∀ {L : ℕ} {S : Finset (ℤ × ℤ)},
+  S ⊆ Lumen.DyadicEnergy.frequencies L →
+    (Finset.range (Lumen.DyadicEnergy.depth L)).biUnion (Lumen.DyadicEnergy.piece S) = S
+'Lumen.DyadicEnergy.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.ordered : ∀ {i j : ℕ} {S : Finset (ℤ × ℤ)},
+  i < j → Disjoint (Lumen.DyadicEnergy.piece S i) (Lumen.DyadicEnergy.piece S j)
+'Lumen.DyadicEnergy.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.DyadicEnergy.disjoint : ∀ (L : ℕ) (S : Finset (ℤ × ℤ)),
+  (↑(Finset.range (Lumen.DyadicEnergy.depth L))).PairwiseDisjoint (Lumen.DyadicEnergy.piece S)
+'Lumen.DyadicEnergy.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.partition : ∀ {L : ℕ} {S : Finset (ℤ × ℤ)},
+  S ⊆ Lumen.DyadicEnergy.frequencies L →
+    ∀ (f : ℤ × ℤ → ℝ),
+      ∑ p ∈ S, f p = ∑ j ∈ Finset.range (Lumen.DyadicEnergy.depth L), ∑ p ∈ Lumen.DyadicEnergy.piece S j, f p
+'Lumen.DyadicEnergy.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.mass_partition : ∀ {m L : ℕ} {R N w ξ : ℝ} {S : Finset (ℤ × ℤ)},
+  S ⊆ Lumen.DyadicEnergy.frequencies L →
+    Lumen.ShellEnergy.mass m R N ξ w S =
+      ∑ j ∈ Finset.range (Lumen.DyadicEnergy.depth L), Lumen.ShellEnergy.mass m R N ξ w (Lumen.DyadicEnergy.piece S j)
+'Lumen.DyadicEnergy.mass_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.DyadicEnergy.mass_clipped : ∀ (L m : ℕ) (R N ξ w : ℝ),
+  Lumen.ShellEnergy.mass m R N ξ w (Lumen.DyadicEnergy.frequencies L) =
+    ∑ j ∈ Finset.range (Lumen.DyadicEnergy.depth L),
+      Lumen.ShellEnergy.mass m R N ξ w (Lumen.ShellEnergy.clipped (2 ^ j) L)
+'Lumen.DyadicEnergy.mass_clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.cost_mono : ∀ {i m L : ℕ} {R N w : ℝ},
+  Lumen.ShellEnergy.Grid m R N w →
+    i ≤ L →
+      Lumen.ShellEnergy.rate m R w (Lumen.ShellEnergy.root ↑i) (Lumen.ShellEnergy.root R) ≤
+        Lumen.ShellEnergy.rate m R w (Lumen.ShellEnergy.root ↑L) (Lumen.ShellEnergy.root R)
+'Lumen.DyadicEnergy.cost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.short_at : ∀ {i L : ℕ} {w : ℝ}, 24 * ↑L * w ≤ 1 → 0 < w → i ≤ L → 24 * ↑i * w ≤ 1
+'Lumen.DyadicEnergy.short_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.piece_bound : ∀ {j m L : ℕ} {R N w : ℝ},
+  Lumen.ShellEnergy.Grid m R N w →
+    24 * ↑L * w ≤ 1 →
+      j ∈ Finset.range (Lumen.DyadicEnergy.depth L) →
+        ∀ (ξ : ℝ) (S : Finset (ℤ × ℤ)),
+          Lumen.ShellEnergy.mass m R N ξ w (Lumen.DyadicEnergy.piece S j) ≤
+            2 ^ j * Lumen.ShellEnergy.rate m R w (Lumen.ShellEnergy.root ↑L) (Lumen.ShellEnergy.root R)
+'Lumen.DyadicEnergy.piece_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.DyadicEnergy.band_sum : ∀ (L : ℕ),
+  ∑ j ∈ Finset.range (Lumen.DyadicEnergy.depth L), 2 ^ j = 2 ^ Lumen.DyadicEnergy.depth L - 1
+'Lumen.DyadicEnergy.band_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.DyadicEnergy.band_sum_le : ∀ (L : ℕ), 2 ^ Lumen.DyadicEnergy.depth L - 1 ≤ 2 * ↑L
+'Lumen.DyadicEnergy.band_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.dyadic_sum : ∀ {m L : ℕ} {R N w : ℝ} {S : Finset (ℤ × ℤ)},
+  Lumen.ShellEnergy.Grid m R N w →
+    24 * ↑L * w ≤ 1 →
+      S ⊆ Lumen.DyadicEnergy.frequencies L →
+        ∀ (ξ : ℝ),
+          Lumen.ShellEnergy.mass m R N ξ w S ≤
+            (2 ^ Lumen.DyadicEnergy.depth L - 1) *
+              Lumen.ShellEnergy.rate m R w (Lumen.ShellEnergy.root ↑L) (Lumen.ShellEnergy.root R)
+'Lumen.DyadicEnergy.dyadic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.subset_sum : ∀ {m L : ℕ} {R N w : ℝ} {S : Finset (ℤ × ℤ)},
+  Lumen.ShellEnergy.Grid m R N w →
+    24 * ↑L * w ≤ 1 →
+      S ⊆ Lumen.DyadicEnergy.frequencies L →
+        ∀ (ξ : ℝ),
+          Lumen.ShellEnergy.mass m R N ξ w S ≤
+            2 * ↑L * Lumen.ShellEnergy.rate m R w (Lumen.ShellEnergy.root ↑L) (Lumen.ShellEnergy.root R)
+'Lumen.DyadicEnergy.subset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DyadicEnergy.full_sum : ∀ {m L : ℕ} {R N w : ℝ},
+  Lumen.ShellEnergy.Grid m R N w →
+    24 * ↑L * w ≤ 1 →
+      ∀ (ξ : ℝ),
+        Lumen.ShellEnergy.mass m R N ξ w (Lumen.DyadicEnergy.frequencies L) ≤
+          2 * ↑L * Lumen.ShellEnergy.rate m R w (Lumen.ShellEnergy.root ↑L) (Lumen.ShellEnergy.root R)
+'Lumen.DyadicEnergy.full_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.62 GiB (2751132 KiB), exit 0
+rc 0 end 2026-12-30T20:23:04Z

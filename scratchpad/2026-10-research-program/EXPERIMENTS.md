@@ -5,13 +5,13 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
-## Z12.20 Conjecture 1 beyond prime powers, in Lean: every large admissible base all of whose whole prime-power components are at least a constant K has a nice number, and every positive multiple of a fixed M does (ours, on contributed Lean; a theorem in Lean, audited once by an agent of this program that took no part in the work, accepted with reservations; proofs read by nobody; K, B and M not explicit; not covered: every base with a whole component below K, b = 2ℓ included; the sources are not published) (2026-12-27; audit 19:09–20:48 UTC; `Z12/AUDIT-FAM.md`, evidence `Z12/audit-fam/`)
+## Z12.20 Conjecture 1 beyond prime powers, in Lean: every large admissible base all of whose whole prime-power components are at least a constant K has a nice number, and every positive multiple of a fixed M does (ours, on contributed Lean; a theorem in Lean, audited twice, each time by an agent of this program that took no part in the work (the second took no part in the first audit either), accepted with reservations both times; proofs read by nobody; K, B and M not explicit; not covered: every base with a whole component below K, b = 2ℓ included; the sources are not published) (2026-12-27; audit 19:09–20:48 UTC; `Z12/AUDIT-FAM.md`, evidence `Z12/audit-fam/`; second audit 2026-12-30 18:16–20:25 UTC, `Z12/AUDIT-FAM2.md`, evidence `Z12/audit-fam2/`)
 
-- **Limits first** (the audit's reservations and ours). A theorem in Lean, audited once; the proofs were read by nobody (checked
+- **Limits first** (the audit's reservations and ours). A theorem in Lean, audited once [2026-12-30: audited twice; see the bullet "2026-12-30, second audit" below]; the proofs were read by nobody (checked
   by machine only). K, B and M are not numbers: `cutoff` argues by contradiction and no witness can be read off
-  (M = 20·(N+1)·(K!)^K in terms of them); the paper estimate K ≥ e^(8·10⁹) of Z12.18 is NOT compiled and not claimed.
+  (M = 20·(N+1)·(K!)^K in terms of them) [2026-12-30: that no witness can be read off and this form of M are read from the proofs, not part of the statements (second audit, finding G1)]; the paper estimate K ≥ e^(8·10⁹) of Z12.18 is NOT compiled and not claimed.
   Existence only. Not covered: every base with a whole component below K (b = 2ℓ, every b with v₂(b) = 1 unless K ≤ 2, a
-  small prime to a small power), b ≡ 3 (mod 4), b ≡ 1 (mod 5), b < B; every multiple of M is ≡ 0 mod 20. The sources are
+  small prime to a small power), b ≡ 3 (mod 4), b ≡ 1 (mod 5), b < B; every multiple of M is ≡ 0 mod 20 [2026-12-30: read from the proofs, not part of the statements (second audit, finding G1)]. The sources are
   not published, so nobody outside can rebuild it today.
 - **Statements, as Lean prints them** (audit, "Increment", item 3): `every_large_base_const : ∃ K B, ∀ (b : ℕ), B ≤ b →
   b % 4 ≠ 3 → b % 5 ≠ 1 → (∀ t ∈ b.primeFactors, K ≤ t ^ b.factorization t) → ∃ n, Nice b n`; `many_nice_const` (the same, the
@@ -37,15 +37,45 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   Lean in the forms above; the conditions of Z12.18 (the census, the uncompiled wirings, `BridgeInput`, the cut window read
   from a cross-reading) are all discharged by the build; its two open points stay open: nothing effective, and every base with
   a component below K.
+- **2026-12-30, second audit** (`Z12/AUDIT-FAM2.md`, evidence `Z12/audit-fam2/`; by an agent of this program that took no
+  part in the work or in the first audit and did not open the first audit's check files, scripts or outputs). Verdict as the
+  first: ACCEPTED WITH RESERVATIONS for commit `984c6ba` (tree `ecea8c00`); every result of the first audit reproduced; no
+  difference of substance. **Build**: all 522 modules from empty in one pass on Mathlib alone (the first audit built 513 and
+  then the nine of the increment on top), 0 failures, no `sorry`, 228 axiom lines all [propext, Classical.choice,
+  Quot.sound]; the 23 targets on the three standard axioms; `every_large_base_const` and `nice_multiples` print exactly as
+  claimed; the plain types closed over unchanged statement-file definitions and `mainTerm` only; the `assembly` of `cutoff`
+  and `progression` discharged by the proved `eventually_nice_grow`, `eventually_many_grow`; the `_of_sites` closures assume
+  no prime power (55,449 and 55,443 constants, 0 flagged). **Second kernel**: nanoda on one export of all 28 roots, "Checked
+  61106 declarations with no errors" (the first audit's two exports of fewer roots gave 60,951 and 60,904: a larger union, a
+  finding about neither audit). **Checks the first audit did not make**: the order and completeness of the build list (522
+  distinct lines, 796 project import edges, 0 violations); every added `set_option` with its scope and the declaration it
+  governs (15 lines, all resource limits); `Nice 10 69` and `¬ Nice 10 68` by `decide`. **Membership**: 54 examples of its
+  own, none of the first audit's numbers, and the infinite family 20^k = 2^(2k)·5^k proved in FWide, F16 and F40. **Against
+  the first audit** (its eight differences): (1) the second-kernel count, as above; (2) the first audit's record itemises
+  the 27 added definitions as 6 + 3 + "14 more of ours" + 5: there are 13 more of ours, and the total 27 is right; (3) 46
+  "warning:" lines in 19 modules here against 28 warnings in 17 modules plus 5 lines in the increment there: lines counted
+  against warnings, the same modules and kinds; (4) one pass of 522 here against 513 and then nine there, both with 0
+  failures; (5) the membership numbers differ by design (20^k here, 45^k there), all compile; (6) the public copy at
+  `0cf3b594` now and `8da78a54` then, the twelve contributed files equal; (7) `Nice 10 69` and `¬ Nice 10 68` compiled here
+  and not recorded there: new evidence, no conflict; (8) the first audit's sentences carry the two proof-level facts that
+  the record repeats (finding G1), true of the proofs. **Not covered by this audit**: the proofs not read; Mathlib not
+  rebuilt; `leanchecker --fresh` not run; nanoda's count not itemised; B ≥ 2^120000 not traced; no explicit infinite F3
+  family; the type closures compared with the outside sources at source level, not by hashing compiled constants of both
+  builds. **Wording** (its section G): finding G1, the three sentences "every multiple of M is ≡ 0 mod 20", "M =
+  20·(N+1)·(K!)^K" and "no witness can be read off" are true of the proofs and not contained in the printed statements
+  (marked above); the fine point on b = 2ℓ: it falls under a whole component below K only if K > 2, which the statement
+  neither asserts nor excludes (this entry's "unless K ≤ 2" says so). Level from now on: a theorem in Lean, audited twice,
+  each time by an agent of this program that took no part in the work (the second took no part in the first audit either),
+  accepted with reservations both times; proofs read by nobody; K, B and M not numbers.
 
-## Z12.19 Conjecture 1 beyond prime powers, in Lean: every large admissible base all of whose whole prime-power components are at least b^(1/10) has a nice number (ours, on contributed Lean; a theorem in Lean, audited once by an agent of this program that took no part in the work, accepted with reservations; proofs read by nobody; the threshold not a number; not covered: every base with a whole component below b^(1/10), b = 2ℓ included; the sources are not published) (2026-12-27; audit 19:09–20:48 UTC; `Z12/AUDIT-FAM.md`, evidence `Z12/audit-fam/`)
+## Z12.19 Conjecture 1 beyond prime powers, in Lean: every large admissible base all of whose whole prime-power components are at least b^(1/10) has a nice number (ours, on contributed Lean; a theorem in Lean, audited twice, each time by an agent of this program that took no part in the work (the second took no part in the first audit either), accepted with reservations both times; proofs read by nobody; the threshold not a number; not covered: every base with a whole component below b^(1/10), b = 2ℓ included; the sources are not published) (2026-12-27; audit 19:09–20:48 UTC; `Z12/AUDIT-FAM.md`, evidence `Z12/audit-fam/`; second audit 2026-12-30 18:16–20:25 UTC, `Z12/AUDIT-FAM2.md`, evidence `Z12/audit-fam2/`)
 
 - **Limits first** (the audit's five reservations, shortened, and ours). B is not a number (≥ 2^120000); existence only. Not
   covered: every base with a whole component below b^(1/10) (b = 2ℓ for every prime ℓ > 512, every b ≡ 2 mod 4 above 1024, a
   small prime to a small power such as 2·3^7), b ≡ 3 (mod 4), b ≡ 1 (mod 5), b < B. 15 `set_option` lines were added since the
   second audit's commit, all of them limits (3 in contributed files; of the other 12, 11 repeat the option of the declaration
   they copy, one opens a new section with the file's standing option). One helper changed form (definitionally equal). Ours:
-  the proofs were read by nobody (checked by machine only); one audit; the sources are not published, so nobody outside can
+  the proofs were read by nobody (checked by machine only); one audit [2026-12-30: audited twice; see the bullet "2026-12-30, second audit" below]; the sources are not published, so nobody outside can
   rebuild it today.
 - **What was built** (audit, sections B and F). The generalised existence proof of Z12.7 and Z12.8 was given its family of
   bases as a parameter (`BaseFamily`), and the four places where it used "b is a power of one prime" became the fields of a
@@ -73,6 +103,33 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   b^(1/10)) are now theorems in Lean, by this entry. Not every paper lemma was formalised as written: Lemma N12.5 was replaced
   by the contributed `band_separate`, and the band and upper places turned out to need no condition on the base at all. The
   census of Z12.15 and its gap G1: settled by machine.
+- **2026-12-30, second audit** (`Z12/AUDIT-FAM2.md`, evidence `Z12/audit-fam2/`; by an agent of this program that took no
+  part in the work or in the first audit and did not open the first audit's check files, scripts or outputs). Verdict as the
+  first: ACCEPTED WITH RESERVATIONS for commit `984c6ba` (tree `ecea8c00`); every result of the first audit reproduced; no
+  difference of substance. **Build**: all 522 modules from empty in one pass on Mathlib alone (the first audit built 513 and
+  then the nine of the increment on top), 0 failures, no `sorry`, 228 axiom lines all [propext, Classical.choice,
+  Quot.sound]; the 23 targets on the three standard axioms; `every_large_base_const` and `nice_multiples` print exactly as
+  claimed; the plain types closed over unchanged statement-file definitions and `mainTerm` only; the `assembly` of `cutoff`
+  and `progression` discharged by the proved `eventually_nice_grow`, `eventually_many_grow`; the `_of_sites` closures assume
+  no prime power (55,449 and 55,443 constants, 0 flagged). **Second kernel**: nanoda on one export of all 28 roots, "Checked
+  61106 declarations with no errors" (the first audit's two exports of fewer roots gave 60,951 and 60,904: a larger union, a
+  finding about neither audit). **Checks the first audit did not make**: the order and completeness of the build list (522
+  distinct lines, 796 project import edges, 0 violations); every added `set_option` with its scope and the declaration it
+  governs (15 lines, all resource limits); `Nice 10 69` and `¬ Nice 10 68` by `decide`. **Membership**: 54 examples of its
+  own, none of the first audit's numbers, and the infinite family 20^k = 2^(2k)·5^k proved in FWide, F16 and F40. **Against
+  the first audit** (its eight differences): (1) the second-kernel count, as above; (2) the first audit's record itemises
+  the 27 added definitions as 6 + 3 + "14 more of ours" + 5: there are 13 more of ours, and the total 27 is right; (3) 46
+  "warning:" lines in 19 modules here against 28 warnings in 17 modules plus 5 lines in the increment there: lines counted
+  against warnings, the same modules and kinds; (4) one pass of 522 here against 513 and then nine there, both with 0
+  failures; (5) the membership numbers differ by design (20^k here, 45^k there), all compile; (6) the public copy at
+  `0cf3b594` now and `8da78a54` then, the twelve contributed files equal; (7) `Nice 10 69` and `¬ Nice 10 68` compiled here
+  and not recorded there: new evidence, no conflict; (8) the first audit's sentences carry the two proof-level facts that
+  the record repeats (finding G1), true of the proofs. **Not covered by this audit**: the proofs not read; Mathlib not
+  rebuilt; `leanchecker --fresh` not run; nanoda's count not itemised; B ≥ 2^120000 not traced; no explicit infinite F3
+  family; the type closures compared with the outside sources at source level, not by hashing compiled constants of both
+  builds. Level from now on: a theorem in Lean, audited twice, each time by an agent of this program that took no part in
+  the work (the second took no part in the first audit either), accepted with reservations both times; proofs read by
+  nobody; B not a number.
 
 ## Z12.18 Conjecture 1 beyond prime powers, on paper: a constant lower bound on every whole prime-power component would suffice [2026-12-27: now a theorem in Lean in the forms of Z12.20; its conditions discharged by the build] (contributed by Lumen; pull request 202, issue 201; a written argument read by two referees here, no error, no counterexample; five Lean files compiled here unmodified, carrying local arithmetic and the logical consequences, the analytic steps and the assembly hypotheses there or absent; conditional; NOT a theorem of the record and not an existence theorem; nothing effective; nothing at b = 2ℓ) (2026-12-27; `contrib/lumen/linear-guard/`; checks `contrib-checks/pr202/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27d.md`; Lean compile `contrib-checks/compile-2026-12-27d/`)
 
@@ -527,7 +584,150 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
-## C4.77 Conjecture 4, the weighted sum over the intervals of C4.37 §2.3 at one frequency in Lean: with I = [1/2, 3/4) cut into m half-open pieces of length w, ΣP_i|S_i|² ≤ 2704/(w²RK) when there is no vertex in [1/4, 1], and otherwise ≤ (2704 + 16224·H_m)/(w²RK) + 36w·T², with T = 4D/(Rw) off the resonance condition (3) or T = 57a/w in general (contributed by Lumen; pull request 284, issue 283; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; its two end statements given C4.76; a step of C4.37 §2.3 at one frequency, not the sum over a shell, not the transfer estimate; nothing about conjecture 4) (2026-12-30; `contrib/lumen/far-intervals/`, merged `17037db3`; checks `contrib-checks/pr284/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-30c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-30c.md`)
+## C4.79 Conjecture 4, the sum over the dyadic frequency shells of C4.37 §2.3 in Lean: under the grid conditions and 24Lw ≤ 1, for any set of integer pairs with 0 < max(|u|, |v|) ≤ L the weighted mean square is at most 2L·[(32448 + 194688·H_m)/(w²R) + 6912·L^(5/3)/(wR²) + 61406100·π²/(wR^(2/3))], and H_m ≤ 1 + ⌊log₂ m⌋; with L = 2D this bounds the left side of display (2) by a finite expression (contributed by Lumen; pull request 288, issue 287; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.78; a step of C4.37 §2.3, the sum over the dyadic shells up to a cutoff, not display (2) itself, not the transfer estimate; nothing about conjecture 4) (2026-12-30; `contrib/lumen/dyadic-energy/`, merged `5534db8b`; checks `contrib-checks/pr288/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-30d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-30d.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (27 public theorems in three modules,
+  namespace `Lumen.DyadicEnergy`, all on the three standard axioms; no `sorry`); built on `SEBound` of C4.78 (imported,
+  not copied: `short_shell` in substance, with definitions and small lemmas), and on C4.72 to C4.77 only through it;
+  statements audited twice against the recorded text. Both referees: proved as stated, given C4.78 (the first by reading
+  and re-derivation, the second holding on every case computed); no error, no gap, no counterexample, no hypothesis that
+  nothing satisfies. Under displayed finite hypotheses (`Grid`: R, N, w > 0, mw = 1/4, Nw ≥ 2, R ≤ N; and 24Lw ≤ 1,
+  resp. 48Dw ≤ 1). **Display (2) itself is not in Lean**: its right side, the saving in the base, needs four steps
+  written in the record and not in Lean (the first referee): the derivation of `Grid` and 48Dw ≤ 1 from the record's
+  parameters, the substitution of those parameters, the exponent arithmetic, and the absorption of d(m) and of the
+  constants into the margin; the finite part of it is claimed (issue 289). Lean's letters: the cutoff D of
+  `twice_cutoff` is the record's D; the D inside the rate is a cube root; m is the number of intervals, not the record's
+  m = ⌊ci⌋. The bound is below the trivial one only for R_* above about 2·10^14 (the first referee), and the computed
+  masses sit about eight orders of magnitude below it: no content at a reachable size. Conjecture 4 is decided by
+  nothing here. **Must not be read as:** display (2) or its saving; the derivation of the hypotheses from the record's
+  parameters; the exponent arithmetic or any threshold in the base; (1) or (5) of C4.37; the transfer estimate; a bound
+  with content at a reachable size; anything on conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 288; d(0) = 0 and d(n) = 1 + ⌊log₂ n⌋; `mass` and `rate` as in
+  C4.78, with the weights and means of C4.77): `frequencies L` is the set of integer pairs with 0 < max(|u|, |v|) ≤ L
+  (the closed max-norm square of radius L without the origin); `piece S j` is the part of S in the band 2^j; `upper m L
+  R w` = 2L·[(32448 + 194688·d(m))/(w²R) + 6912(∛L)⁵/(wR²) + 61406100π²/(w(∛R)²)]. (`position`, `cover`, `disjoint`,
+  `partition`, `piece_full`, `mass_clipped`) a pair of height h > 0 lies in the band 2^j with j = ⌊log₂ h⌋ < d(L); the
+  pieces cover any S ⊆ frequencies L and are pairwise disjoint; the piece j of the full set is the band 2^j cut at the
+  inclusive height L; (`piece_bound`) under `Grid` and 24Lw ≤ 1, for j < d(L), mass(piece j) ≤ 2^j·rate(∛L);
+  (`band_sum`, `band_sum_le`) Σ_{j<d(L)} 2^j = 2^(d(L)) − 1 ≤ 2L, for every L including 0; (`dyadic_sum`, `subset_sum`,
+  `full_sum`) under `Grid` and 24Lw ≤ 1, for any S ⊆ frequencies L and any shift, mass ≤ (2^(d(L)) − 1)·rate(∛L, ∛R) ≤
+  2L·rate(∛L, ∛R); (`harmonic_log`) H_m ≤ d(m); (`log_bound`) mass ≤ upper(m, L, R, w); (`twice_cutoff`) for a natural
+  number D with 48Dw ≤ 1 and any shift, the mass over frequencies (2D) is at most upper(m, 2D, R, w).
+- **What it replaces.** In C4.37 §2.3, the words "sum geometrically" over the dyadic K up to the cutoff, and the
+  comparison of the harmonic factor with a logarithm; with L = 2D the quantity bounded is the left side of display (2),
+  and the bound has the record's three per-shell orders "with K replaced by 2D", log(1/w) replaced by d(m): only
+  constants are lost. **The right side of (2), the saving in the base, is not given.**
+- **Points for the record.** (i) **The partition**: `frequencies L` is the closed max-norm square of radius L without
+  the origin, all signs and both axes; a pair of height h lies in exactly one band 2^j, j = ⌊log₂ h⌋ < d(L); coverage
+  and disjointness for any subset; the piece of the full set is the band cut at the inclusive height L; no band at L =
+  0; at L = 2^k the top band holds only height L (8L pairs); enumerated against the punctured square by both (the first
+  referee: L up to 40 and around 64 and 128; the second: every L up to 300, 37,459,149 lattice points). (ii)
+  **`piece_bound`**: each band is charged at its own K = 2^j ≤ L, so 24Kw ≤ 1 follows from 24Lw ≤ 1; `short_shell` of
+  C4.78 with exactly its hypotheses; the monotonicity of the rate in the root argument costs a constant in the middle
+  term only (the first referee: a factor at most about 5.35, about 10.7 with 2L; the second: the exact sum keeps between
+  0.187 and 1 of the stated middle term); **the last shell is charged at its own scale K = 2^(d(L) − 1) ≤ L, never at
+  2L**. (iii) **`band_sum`, `band_sum_le`**: Σ_{j<d(L)} 2^j = 2^(d(L)) − 1 ≤ 2L − 1 for L ≥ 1, with 2^(d(L)) − 1 = 2L −
+  1 exactly at the powers of two; 0 at L = 0; **no factor that counts the scales** (checked exactly for every L up to
+  10^6 by the second referee). (iv) **`harmonic_log`**: H_(2^j − 1) ≤ j by blocks, H_m ≤ d(m), equality only at m = 0
+  and 1 (the least gap for m ≥ 2 is 1/6, at m = 3); the order of the record's 1 + log(1/w), a factor at most 1/ln 2. (v)
+  **`twice_cutoff` against display (2)** (both): the same set of frequencies (max-norm, the cutoff 2D inclusive, the
+  origin excluded), the same weights and means, the same phase, no extra normalising factor; the shift any real (wider
+  than the record's 0 ≤ ξ < 1); the first referee evaluated the left side of (2) directly from the record's definitions
+  on 12 small shifted grids and found it equal to the sum over the clipped shells; the second computed it directly on 39
+  shifted grids at 70 digits (26 with unequal weights) and found it equal to the sum of the shell sums within
+  1.5·10^−66. (vi) **What of (2) is not given**: the four steps of the limits above, all written in the record and not
+  in Lean; the first referee recomputed the three exponents (4c − 1 + 7γ, (17c − 6)/3 + 17γ/3, (8c − 2)/3 + 4γ), each
+  below −20γ, in writing. (vii) **Size**: largest ratios of a computed mass to a bound (the second referee) 1.58·10^−8
+  per shell, 1.10·10^−8 to `dyadic_sum` and 5.76·10^−9 to `upper`; the numerical test of the inequalities is weak, and
+  what is tested sharply is the exact identity of the partition and the exact algebra of the geometric and harmonic
+  sums. (viii) **Mutants** (the second referee), each failing where it must: the origin included (covered by no band;
+  adds ΣP_i = 1 to the mass), height < L in place of ≤ L (the 8L top-ring pairs lost at every L ≥ 1), the depth without
+  its "+ 1" (the top band lost), bands closed above (double counting at every L ≥ 2), 2^(d(L)) − 2 (fails at every L),
+  2L replaced by L (fails at every L not of the form 2^k − 1, first at L = 2), H_m ≤ d(m) − 1 (fails at m = 0 to 7, 11
+  to 15 and 31), 24(L/2)w ≤ 1 (the top shell lacks 24Kw ≤ 1 at every L up to 10^6); reported as room: the root step and
+  the factor 2L/(2^(d(L)) − 1) ∈ (1, 2]. (ix) **Against the recorded text** (neither an error): the top shell clipped at
+  the cutoff (exact, where the record bounds a larger set); explicit constants in place of "sum geometrically", log(1/w)
+  and Nw ≫ 1; 24Lw ≤ 1 stronger than the top shell needs by a factor below 2 (narrower, harmless); the shift range
+  wider; narrower in that the right side of (2) is not given. (x) **The contributed controls** reproduced exactly by
+  both (30 cutoffs up to 257, 1,058,024 frequency occurrences, 39 grids, 26 with unequal weights, 117 selections,
+  2,540,432 sample-mode pairs). (xi) **All rules of claim 287 met** (both). (xii) **Dependence**: of C4.78 only
+  `short_shell` in substance (with definitions and small lemmas); nothing of C4.72 to C4.77 except through it; without
+  C4.78 the partition, the geometric sum and the harmonic bound stand and `piece_bound`, `dyadic_sum`, `subset_sum`,
+  `full_sum`, `log_bound`, `twice_cutoff` fall. (xiii) Not checked by either: the Lean proofs beyond their statements.
+
+## C4.78 Conjecture 4, the mean square of C4.37 §2.3 summed over one frequency shell in Lean: for integers K, m ≥ 1 and R, N, w > 0 with mw = 1/4, Nw ≥ 2, R ≤ N and 24Kw ≤ 1, for any set S of integer pairs with K ≤ max(|u|, |v|) < 2K and any shift, Σ_i P_i Σ_S |S_i(u, v)|² ≤ (32448 + 194688·H_m)·K/(w²R) + 6912·K^(8/3)/(wR²) + 61406100·π²·K/(wR^(2/3)) (contributed by Lumen; pull request 286, issue 285; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.75 and C4.77; a step of C4.37 §2.3, the sum over one shell, not the sum over the dyadic shells, not the transfer estimate; nothing about conjecture 4) (2026-12-30; `contrib/lumen/shell-energy/`, merged `07cf9d3e`; checks `contrib-checks/pr286/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-30d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-30d.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (32 public theorems in four modules, namespace
+  `Lumen.ShellEnergy`, all on the three standard axioms; no `sorry`); built on `FIMode` of C4.77 and `VSCount` of C4.75
+  (imported, not copied; same hashes as compiled before); statements audited twice against the recorded text. Both
+  referees: proved as stated, given C4.75 (`shell_bound`) and C4.77 (`mode_off`, `mode_cubic`) (the first by reading and
+  re-derivation, the second holding on every case computed); no error, no gap, no counterexample, no hypothesis that
+  nothing satisfies. One shell of frequencies, under displayed finite hypotheses (`Grid` and 24Kw ≤ 1); that the
+  record's parameters meet them for large b is written in both reports, not in Lean. Lean's letters: R is the record's
+  R_*, but Lean's D is the real cube root of K and Q that of R, not the record's cutoff D; m is the number of intervals.
+  The bound is below the trivial 12K² only for R above about 4.2·10^13 (at the best w), and the computed masses sit
+  about eight orders of magnitude below it: no content at a reachable size. Conjecture 4 is decided by nothing here.
+  **Must not be read as:** the sum over the dyadic scales (C4.79); display (2), (1) or (5) of C4.37; the parameter
+  conditions in Lean; a bound with content at a reachable size; the transfer estimate; a threshold; anything on
+  conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 286; β = R/N, H_m = Σ_{n=1}^{m} 1/n, D = ∛K, Q = ∛R): `height` =
+  max(|u|, |v|); `band K` is the set of integer pairs with K ≤ height < 2K (all signs, the axes, v = 0 included);
+  `exceptional D β` holds when v ≠ 0, 1/4 ≤ −u/(3v) ≤ 1 and some integer is within 2·min(β, 1/D) of βu²/(3v), closed;
+  `mass` = Σ_{i<m} P_i Σ_{(u,v)∈S} |S_i(u, v)|² with the weights and means of C4.77; `Grid m R N w` is R, N, w > 0, mw =
+  1/4, Nw ≥ 2 and R ≤ N; `Data` is C4.77's `Scales` at K with β ≤ 1, D³ = K, Q³ = R, 24βKw² ≤ min(β, 1/D) and 96βKw² ≤
+  1; `rate` = (32448 + 194688·H_m)/(w²R) + 6912D⁵/(wR²) + 61406100π²/(wQ²); `clipped K L` is the band cut at height ≤ L,
+  inclusive. (`shell_cast`) the band is C4.77's `Shell`; (`exception_iff`) C4.75's `Resonant`, with its R set to D,
+  holds exactly for the exceptional pairs of the band; (`exceptional_card`) at most 525π²D⁵ exceptional pairs in any S ⊆
+  band K, for D ≥ 1, D³ = K and 0 < β ≤ 1; (`band_card`) #band K = 12K² − 4K; (`split_bound`) mass ≤ #S·B +
+  #(non-exceptional)·36w(4D/(Rw))² + #(exceptional)·36w(57/(QDw))², B = (2704 + 16224·H_m)/(w²RK); (`three_counts`) the
+  same with the counts 12K², 12K² and 525π²D⁵; (`shell_mass`) mass ≤ K·rate(D, Q); (`data_of_short`) `Grid` and 24Kw ≤ 1
+  give every field of `Data` with D = ∛K, Q = ∛R; (`short_shell`) for any S ⊆ band K and any shift, mass ≤ (32448 +
+  194688·H_m)K/(w²R) + 6912K^(8/3)/(wR²) + 61406100π²K/(wR^(2/3)); (`clipped_bound`) the same for the band cut at any
+  inclusive height L.
+- **What it replaces.** In C4.37 §2.3, the sum of the one-frequency bounds over ONE shell of frequencies, with the count
+  of §2.2 for the exceptional ones: the record's three terms for one shell, K(1 + log(1/w))/(w²R_*), K^(8/3)/(wR_*²) and
+  K/(wR_*^(2/3)), every constant explicit, for any subset of the shell and for the shell cut at an inclusive height.
+- **Points for the record.** (i) **The set**: `band K` is the shell closed below and open above, all signs, the axes and
+  v = 0 included; `shell_cast` equals C4.77's `Shell`; `band_card` 12K² − 4K exactly and 12K² used; `clipped` empty for
+  L < K, a partial shell for K ≤ L < 2K − 1, the whole band from L = 2K − 1 on. (ii) **The hinge, `exception_iff`**:
+  `exceptional D β` is the conjunction (a vertex in the closed [1/4, 1]) and (the closed resonance condition with radius
+  2·min(β, 1/D)), whose negation is the premise of C4.77's `mode_off`, and it equals C4.75's `Resonant` with that
+  statement's R set to D; v = 0 is not exceptional (Lean's total division makes the resonance clause true there and the
+  vertex clause false) and goes to `mode_off`; the same signed quotient βu²/(3v) in all three; both vertex endpoints
+  closed, ≤ in (3), both sides of β = K^(−1/3). **No frequency of the shell falls between the definitions**: the first
+  referee's exact enumeration (2,370,984 pair evaluations, K ≤ 40, ten values of β: 0 uncovered, 0 counted twice, 0
+  where `Resonant` and `exceptional` differ; 1,250 equalities at the radius, 8,556 vertex endpoints, 14,832 pairs with v
+  = 0) and the second referee's independent coding of the three sets (1,157 cases: every K from 1 to 60 at 19 values of
+  β and K = 125, 216, 343, 512; 38,077,016 band pairs, 5,435,672 of them exceptional, 0 between the definitions; 79,358
+  pairs with v = 0, 46,010 with the vertex at exactly 1/4 or 1, 9,734 ties at the radius; β below K^(−1/3) in 690 cases,
+  equal in 10, above in 457). (iii) **`split_bound`, `three_counts`**: the two finite sums exchanged with P_i unchanged;
+  B = C4.77's `baseCost`; the two T² terms those of `mode_off` and of `mode_cubic` with a = 1/(QD); the counts 12K²,
+  12K², 525π²D⁵. (iv) **The constants**, each exact: 32448 = 12·2704, 194688 = 12·16224, 6912 = 12·36·16 with K²D² =
+  K·D⁵, 61406100 = 525·36·57² with D⁵/(QD)² = K/Q², and RK·(1/(QD))³ = 1. (v) **`data_of_short`**: from `Grid` and 24Kw
+  ≤ 1 alone every hypothesis of C4.75's `shell_bound` and of C4.77's `Scales`, `mode_off` and `mode_cubic` (the first
+  referee lists them one by one with the line that gives each); it uses the redundancy among the scale conditions that
+  the second report on C4.77 noted (RK/N² ≤ 1/48 from βKw ≤ 1/24 and Nw ≥ 2). (vi) **The record's parameters** (in
+  writing, not in Lean): R_* ≤ N and 24Kw ≤ 1 for every K ≤ 2D hold for large b, from §1 "β ≤ b^(−5γi)" and "Dw ≪
+  b^(−2γi)" with §2.2 "1 ≤ K ≤ 2D" (both reports). (vii) **Size**: the bound is below the trivial 12K² only for R above
+  about 4.2·10^13 (at the best w, w = 1/(24K)), and for larger R at larger K (both); the computed masses sit about eight
+  orders of magnitude below the bound (the first referee: largest ratio 9.6·10^−9 on 54 cases at 60 digits; the second:
+  404 sets on 37 grids with K ≤ 8 at 60 digits, empty and clipped sets among them, mass ≤ `split_bound` ≤ `three_counts`
+  = K·rate every time, largest ratios 2.0·10^−8 to K·rate and 1.1·10^−6 to `split_bound`). (viii) **Mutants** (the
+  second referee's table): of the exceptional set, the vertex interval open, (3) strict, the radius δ in place of 2δ and
+  the vertex sign flipped each leave frequencies uncovered (the last also miscounts); 24Kw ≤ 1 or R ≤ N dropped breaks
+  `Data`, `Scales` and β ≤ 1; reported as room: weights normalised by each piece's own count, 12K² lowered to 12K² − 4K
+  − 1 (which fails `band_le`, not the final bound) and each of the three coefficients lowered. (ix) **Against the
+  recorded text** (neither an error): explicit constants, H_m in place of 1 + log(1/w), no loss beyond the harmonic
+  factor; wider (any integer K ≥ 1, any subset, any real shift); the off term charged to every non-exceptional frequency
+  and not only to those with a vertex (the same order); the record's o(·) conditions made the explicit 24Kw ≤ 1 and R ≤
+  N. (x) **The contributed controls** reproduced number by number by both (48,000 pairs, 420 with v = 0, 240 vertex
+  endpoints, 8 exact hits on the distance boundary, 3 cases with Kβ³ = 1; 4,800 modes, 455,704 sample-mode pairs, 200
+  subsets, 40 of them empty). (xi) **All rules of claim 285 met** (both). (xii) **Dependence**: from C4.77 `mode_off`,
+  `mode_cubic` and definitions; from C4.75 `Resonant`, `shell_bound`, `box_size`; C4.72 to C4.74 and C4.76 only through
+  these; without C4.75 the three-term bound falls and `split_bound` stands; without C4.77 `split_bound` and all after it
+  fall. (xiii) Not checked by either: the Lean proofs beyond their statements.
+
+## C4.77 Conjecture 4, the weighted sum over the intervals of C4.37 §2.3 at one frequency in Lean: with I = [1/2, 3/4) cut into m half-open pieces of length w, ΣP_i|S_i|² ≤ 2704/(w²RK) when there is no vertex in [1/4, 1], and otherwise ≤ (2704 + 16224·H_m)/(w²RK) + 36w·T², with T = 4D/(Rw) off the resonance condition (3) or T = 57a/w in general [2026-12-30: its `mode_off` and `mode_cubic` are summed over one shell of frequencies in C4.78, whose `data_of_short` uses the redundancy among the scale conditions that the second report on C4.77 noted] (contributed by Lumen; pull request 284, issue 283; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; its two end statements given C4.76; a step of C4.37 §2.3 at one frequency, not the sum over a shell, not the transfer estimate; nothing about conjecture 4) (2026-12-30; `contrib/lumen/far-intervals/`, merged `17037db3`; checks `contrib-checks/pr284/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-30c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-30c.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified (24 public theorems in five modules, namespace
   `Lumen.Intervals`, all on the three standard axioms; no `sorry`); built on `NVNear` of C4.76 (imported, not copied:
@@ -661,7 +861,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   its 36 + 182 windows, the first referee's cases and the contributed ones. (xiii) Not checked by either: the Lean
   proofs beyond their statements.
 
-## C4.75 Conjecture 4, the count of resonant vertices of one shell of C4.37 §2.2 in Lean: for every integer K ≥ 1 and 0 < β ≤ 1 the pairs (u, v) of the shell with a vertex in [1/4, 1] and an integer within 2·min(β, K^(−1/3)) of βu²/(3v) number at most 525π²K^(5/3), at most 105π²K^(2/3) for each v (contributed by Lumen; pull request 280, issue 279; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.74; the count of C4.37 §2.2 for one shell, not the transfer estimate; nothing about conjecture 4) (2026-12-30; `contrib/lumen/vertex-shell/`, merged `867a1b30`; checks `contrib-checks/pr280/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-30c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-30c.md`)
+## C4.75 Conjecture 4, the count of resonant vertices of one shell of C4.37 §2.2 in Lean: for every integer K ≥ 1 and 0 < β ≤ 1 the pairs (u, v) of the shell with a vertex in [1/4, 1] and an integer within 2·min(β, K^(−1/3)) of βu²/(3v) number at most 525π²K^(5/3), at most 105π²K^(2/3) for each v [2026-12-30: its `shell_bound` counts the exceptional frequencies of C4.78 (with its R set to the cube root of K), through the equivalence `exception_iff`] (contributed by Lumen; pull request 280, issue 279; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.74; the count of C4.37 §2.2 for one shell, not the transfer estimate; nothing about conjecture 4) (2026-12-30; `contrib/lumen/vertex-shell/`, merged `867a1b30`; checks `contrib-checks/pr280/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-30c/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-30c.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified (21 public theorems in six modules, namespace
   `Lumen.Shell`, all on the three standard axioms; no `sorry`); built on `FJVertex` of C4.74 (imported, not copied:
@@ -2442,7 +2642,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   smaller; one printed line corrected. The compile: one failed copy on a wrong path; its write of the report declined by the
   harness and recorded by the coordinator from the returned text.
 
-## C4.41 Conjecture 4, statements (b) and (Q) on paper: on a translated prefix progression, single-mask rectangles every pair of which passes the pinned join, with sides at least b^(κs) for every κ < 1/8 at infinitely many bases [2026-12-28: its window identity under the shift (`window`, `step`) is used by C4.44's §8] [2026-12-28: its Input 1 now has two analytic steps in Lean, the projection estimate (1) of C4.36's §3.2 on its range (`rate400`, C4.45) and the passage through the cutoff weights (C4.46); the rest of the chain stays written] [2026-12-29: on its family no window position can be set in step with the low words and shift-shallow schemes pass with probability at most .4^(s−k) (C4.55, Proposition H of the report); the full window is reached by leaving the family (C4.55)] [2026-12-30: of the chain behind (b) and (Q), step (2) of target B (C4.36's sections 2 to 7 for the indexed family, and the count with (Y0) on an unbounded family of bases) is in Lean from thresholds beyond any computation (C4.45 to C4.71, C4.69 apart); the transfer estimate is begun (C4.72, C4.73)] [2026-12-30: of the transfer estimate behind (b) and (Q), the resonance count of C4.37 §2.2 and the estimates of its §2.3 at one frequency are in Lean (C4.72 to C4.77); the estimate itself is not] (contributed by Lumen; pull request 214, issue 213; a written argument read twice here, one input re-derived a third time; the finite part in Lean, compiled here unmodified; nothing in the chain formalised beyond finite steps, no threshold effective, no base in range computable, no person has read it; NOTHING about conjecture 4) (2026-12-28; `contrib/lumen/cube-lifts/`; checks `contrib-checks/pr214/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-28/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28.md`)
+## C4.41 Conjecture 4, statements (b) and (Q) on paper: on a translated prefix progression, single-mask rectangles every pair of which passes the pinned join, with sides at least b^(κs) for every κ < 1/8 at infinitely many bases [2026-12-28: its window identity under the shift (`window`, `step`) is used by C4.44's §8] [2026-12-28: its Input 1 now has two analytic steps in Lean, the projection estimate (1) of C4.36's §3.2 on its range (`rate400`, C4.45) and the passage through the cutoff weights (C4.46); the rest of the chain stays written] [2026-12-29: on its family no window position can be set in step with the low words and shift-shallow schemes pass with probability at most .4^(s−k) (C4.55, Proposition H of the report); the full window is reached by leaving the family (C4.55)] [2026-12-30: of the chain behind (b) and (Q), step (2) of target B (C4.36's sections 2 to 7 for the indexed family, and the count with (Y0) on an unbounded family of bases) is in Lean from thresholds beyond any computation (C4.45 to C4.71, C4.69 apart); the transfer estimate is begun (C4.72, C4.73)] [2026-12-30: of the transfer estimate behind (b) and (Q), the resonance count of C4.37 §2.2 and the estimates of its §2.3 at one frequency are in Lean (C4.72 to C4.77); the estimate itself is not] [2026-12-30: of the transfer estimate behind (b) and (Q), the resonance count of C4.37 §2.2 and the estimates of its §2.3 up to the sum over the dyadic shells are in Lean (C4.72 to C4.79); the estimate itself is not] (contributed by Lumen; pull request 214, issue 213; a written argument read twice here, one input re-derived a third time; the finite part in Lean, compiled here unmodified; nothing in the chain formalised beyond finite steps, no threshold effective, no base in range computable, no person has read it; NOTHING about conjecture 4) (2026-12-28; `contrib/lumen/cube-lifts/`; checks `contrib-checks/pr214/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-28/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28.md`)
 
 - **Limits first.** A written argument, contributed; both referees: no error, no counterexample, no failing step; the finite
   part sound and in Lean; the asymptotic result a sound deduction from two inputs. **Input 1** = C4.36 on the range
@@ -2607,7 +2807,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   idle classes, one shell edit that dropped four names (repaired), a first run that stopped on an empty grid. The harness
   declined the compile agent's write of its report; the coordinator recorded it from the returned text (marked in the file).
 
-## C4.37 Conjecture 4, the prefix side of the three-part construction for a SHORTENED test: at bases b = p·2^α·5^γ with p a large prime, the multiples x of M_x whose first d = ⌊θs⌋ digits of each common head are clean, θ < 4/9, have the random-model proportion [2026-12-27: its estimate is used at full depth on family G by C4.38] [2026-12-28: the reservation on its notes' §2.1 is lifted at A = 9: re-derived once from the start there (reading R2, C4.36's pointer); for other A it stands] [2026-12-28: its transfer estimate (5) and the start of C4.38's §2 are used at P as small as 3 and on a translate by C4.43 and C4.44 (their hypotheses re-checked there by four referees; the estimates themselves not re-derived again)] [2026-12-28: the projection step of its §2.1 at A = 9 is proved in Lean (`rate4000`, C4.45), and so is the passage through the weights (C4.46); its transfer estimate stays written] [2026-12-29: the identification (2), in its killed form, and the summed error at A = 9 are proved in Lean (`fixedA`, `timedA`, C4.47; `growing` at n = 1129 above ln p ≥ 1,175,000,000, C4.48); its transfer estimate stays written] [2026-12-29: the same depth step of the mass inequality, the exceptional term left as E_j, holds in Lean on its range (`variable_step` at A = 9, n = 1129, C4.49); its transfer estimate stays written] [2026-12-29: its block constants at A = 9 satisfy the size conditions of C4.50; C4.51's conditions hold there from p = 4521 (13559 for the rate bound over the whole block)] [2026-12-30: the two estimates of its §2.1 and the single-piece bound at the start of its §2.3 are in Lean (C4.72, C4.73); its §2.2 is claimed (issue 277); the partition, the near-vertex argument, the sum over pieces, (1), (2), (5) and the thresholds are not] [2026-12-30: of its §2.2 the count of resonant vertices of one shell is in Lean, at most 525π²K^(5/3) for every K ≥ 1 and 0 < β ≤ 1 (C4.74, C4.75); of its §2.3 the near-vertex estimates on one interval (C4.76) and the weighted sum over the intervals at one frequency (C4.77); the sum over one frequency shell is claimed (issue 285); the sum over the dyadic scales, (1), (2), (5), the derivation of the hypotheses from the record's parameters and the thresholds are not in Lean] (contributed by Lumen; pull request 206, issue 205; a written argument read twice here, no failing step, no counterexample; one part checked in outline only; nothing in Lean; thresholds not effective; NOT (X); decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/paired-heads/`; checks `contrib-checks/pr206/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27f.md`)
+## C4.37 Conjecture 4, the prefix side of the three-part construction for a SHORTENED test: at bases b = p·2^α·5^γ with p a large prime, the multiples x of M_x whose first d = ⌊θs⌋ digits of each common head are clean, θ < 4/9, have the random-model proportion [2026-12-27: its estimate is used at full depth on family G by C4.38] [2026-12-28: the reservation on its notes' §2.1 is lifted at A = 9: re-derived once from the start there (reading R2, C4.36's pointer); for other A it stands] [2026-12-28: its transfer estimate (5) and the start of C4.38's §2 are used at P as small as 3 and on a translate by C4.43 and C4.44 (their hypotheses re-checked there by four referees; the estimates themselves not re-derived again)] [2026-12-28: the projection step of its §2.1 at A = 9 is proved in Lean (`rate4000`, C4.45), and so is the passage through the weights (C4.46); its transfer estimate stays written] [2026-12-29: the identification (2), in its killed form, and the summed error at A = 9 are proved in Lean (`fixedA`, `timedA`, C4.47; `growing` at n = 1129 above ln p ≥ 1,175,000,000, C4.48); its transfer estimate stays written] [2026-12-29: the same depth step of the mass inequality, the exceptional term left as E_j, holds in Lean on its range (`variable_step` at A = 9, n = 1129, C4.49); its transfer estimate stays written] [2026-12-29: its block constants at A = 9 satisfy the size conditions of C4.50; C4.51's conditions hold there from p = 4521 (13559 for the rate bound over the whole block)] [2026-12-30: the two estimates of its §2.1 and the single-piece bound at the start of its §2.3 are in Lean (C4.72, C4.73); its §2.2 is claimed (issue 277); the partition, the near-vertex argument, the sum over pieces, (1), (2), (5) and the thresholds are not] [2026-12-30: of its §2.2 the count of resonant vertices of one shell is in Lean, at most 525π²K^(5/3) for every K ≥ 1 and 0 < β ≤ 1 (C4.74, C4.75); of its §2.3 the near-vertex estimates on one interval (C4.76) and the weighted sum over the intervals at one frequency (C4.77); the sum over one frequency shell is claimed (issue 285); the sum over the dyadic scales, (1), (2), (5), the derivation of the hypotheses from the record's parameters and the thresholds are not in Lean] [2026-12-30: of its §2.3 the sum over one shell of frequencies (C4.78) and over the dyadic shells up to an inclusive cutoff (C4.79) are in Lean, so that the left side of its display (2) is bounded by a finite expression under displayed finite hypotheses; the right side of (2) (the derivation of the hypotheses from the record's parameters, the substitution and the exponent arithmetic; its finite part is claimed, issue 289), (1), (5) and the thresholds are not in Lean] (contributed by Lumen; pull request 206, issue 205; a written argument read twice here, no failing step, no counterexample; one part checked in outline only; nothing in Lean; thresholds not effective; NOT (X); decides nothing about conjecture 4) (2026-12-27; `contrib/lumen/paired-heads/`; checks `contrib-checks/pr206/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27f.md`)
 
 - **What it is not.** Not (X) for the full head list D at any depth, not (Q), not an all-pass rectangle for the pinned join,
   nothing on conjecture 4; no prescribed E₀, no fixed small p, no explicit base, not θ ≥ 4/9. The digits from d to s of each

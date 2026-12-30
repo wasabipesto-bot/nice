@@ -1,0 +1,340 @@
+start 2026-12-30T20:14:49Z pid 18933 recorded f23a9dc28a4c96515ec611f260339299864eb5eb3391848f2e97c6c7a870047f now f23a9dc28a4c96515ec611f260339299864eb5eb3391848f2e97c6c7a870047f
+clean lines 10180930 bytes 539194545 sha256 65cd63e97ee547930af18e2d44b7419944163f45011ac149c761205b060b3165 non-json-lines 0
+nanoda start 2026-12-30T20:14:53Z
+theorem Niceness.Fam.every_large_base_comp :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    LE.le B b → Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod b (OfNat.ofNat 5))
+        (OfNat.ofNat 1) →
+    (forall (t : Nat),
+      Membership.mem (Nat.primeFactors b) t → LE.le b
+        (HPow.hPow (HPow.hPow t (DFunLike.coe (Nat.factorization b) t)) (OfNat.ofNat 10))) →
+    Exists (fun (n : Nat) => Niceness.Nice b n)) :=
+  _
+
+theorem Niceness.Fam.many_nice_comp :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    LE.le B b → Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod b (OfNat.ofNat 5))
+        (OfNat.ofNat 1) →
+    (forall (t : Nat),
+      Membership.mem (Nat.primeFactors b) t → LE.le b
+        (HPow.hPow (HPow.hPow t (DFunLike.coe (Nat.factorization b) t)) (OfNat.ofNat 10))) →
+    LE.le (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.Fam.every_large_base_two_primes :
+  Exists
+    (fun (B : Nat) =>
+    forall (p q : Nat),
+    Nat.Prime p → Nat.Prime q → LT.lt p q → LE.le q (HPow.hPow p (OfNat.ofNat 9)) → LE.le B (HMul.hMul p q) →
+    Ne (HMod.hMod (HMul.hMul p q) (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod (HMul.hMul p q) (OfNat.ofNat 5))
+        (OfNat.ofNat 1) →
+    Exists (fun (n : Nat) => Niceness.Nice (HMul.hMul p q) n)) :=
+  _
+
+theorem Niceness.Fam.many_nice_two_primes :
+  Exists
+    (fun (B : Nat) =>
+    forall (p q : Nat),
+    Nat.Prime p → Nat.Prime q → LT.lt p q → LE.le q (HPow.hPow p (OfNat.ofNat 9)) → LE.le B (HMul.hMul p q) →
+    Ne (HMod.hMod (HMul.hMul p q) (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod (HMul.hMul p q) (OfNat.ofNat 5))
+        (OfNat.ofNat 1) →
+    LE.le (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm (HMul.hMul p q)))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList (HMul.hMul p q)))))) :=
+  _
+
+theorem Niceness.Fam.sites_FWide : Niceness.Audit.Corollaries.Sites Niceness.Fam.FWide := _
+
+theorem Niceness.Fam.every_large_base_FWide :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.Fam.FWide b → LE.le B b → Exists (fun (a : Nat) => Niceness.Nice b a)) :=
+  _
+
+theorem Niceness.Fam.many_nice_FWide :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.Fam.FWide b → LE.le B b → LE.le (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.Fam.sites_F3 : Niceness.Audit.Corollaries.Sites Niceness.Fam.F3 := _
+
+theorem Niceness.Fam.every_large_base_F3 :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.Fam.F3 b → LE.le B b → Exists (fun (a : Nat) => Niceness.Nice b a)) :=
+  _
+
+theorem Niceness.Fam.many_nice_F3 :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.Fam.F3 b → LE.le B b → LE.le (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.Fam.sites_F16 : Niceness.Audit.Corollaries.Sites Niceness.Fam.F16 := _
+
+theorem Niceness.Fam.every_large_base_F16 :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.Fam.F16 b → LE.le B b → Exists (fun (a : Nat) => Niceness.Nice b a)) :=
+  _
+
+theorem Niceness.Fam.many_nice_F16 :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.Fam.F16 b → LE.le B b → LE.le (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.Fam.sites_of_comp :
+  forall {Φ : Niceness.BaseFamily},
+  (forall (b : Nat),
+    Membership.mem Φ b → (forall (t : Nat),
+    Membership.mem (Nat.primeFactors b) t → LE.le b
+      (HPow.hPow (HPow.hPow t (DFunLike.coe (Nat.factorization b) t)) (OfNat.ofNat 10)))) →
+  Exists
+      (fun (B₁ : Nat) =>
+      forall (b : Nat),
+      Membership.mem Φ b → LE.le B₁ b → Exists
+        (fun (q : Nat) => And (Membership.mem (Nat.primeFactors b) q) (Ne q (OfNat.ofNat 2)))) →
+  Niceness.Audit.Corollaries.Sites Φ :=
+  _
+
+theorem Niceness.Audit.Corollaries.every_large_base_of_sites :
+  forall {Φ : Niceness.BaseFamily},
+  Niceness.Audit.Corollaries.Sites Φ → Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Φ b → LE.le B b → Exists (fun (a : Nat) => Niceness.Nice b a)) :=
+  _
+
+theorem Niceness.Audit.Corollaries.many_nice_of_sites :
+  forall {Φ : Niceness.BaseFamily},
+  Niceness.Audit.Corollaries.Sites Φ → Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Φ b → LE.le B b → LE.le (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.Audit.Corollaries.primePow_sites : Niceness.Audit.Corollaries.Sites Niceness.primePowBase := _
+
+theorem Niceness.Fam.every_large_base_const :
+  Exists
+    (fun (K : Nat) =>
+    Exists
+      (fun (B : Nat) =>
+      forall (b : Nat),
+      LE.le B b → Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod b (OfNat.ofNat 5))
+          (OfNat.ofNat 1) →
+      (forall (t : Nat),
+        Membership.mem (Nat.primeFactors b) t → LE.le K (HPow.hPow t (DFunLike.coe (Nat.factorization b) t))) →
+      Exists (fun (n : Nat) => Niceness.Nice b n))) :=
+  _
+
+theorem Niceness.Fam.many_nice_const :
+  Exists
+    (fun (K : Nat) =>
+    Exists
+      (fun (B : Nat) =>
+      forall (b : Nat),
+      LE.le B b → Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod b (OfNat.ofNat 5))
+          (OfNat.ofNat 1) →
+      (forall (t : Nat),
+        Membership.mem (Nat.primeFactors b) t → LE.le K (HPow.hPow t (DFunLike.coe (Nat.factorization b) t))) →
+      LE.le (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+        (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b)))))) :=
+  _
+
+theorem Niceness.Fam.nice_multiples :
+  Exists
+    (fun (M : Nat) =>
+    And (LT.lt (OfNat.ofNat 0) M)
+      (forall (b : Nat), LT.lt (OfNat.ofNat 0) b → Dvd.dvd M b → Exists (fun (a : Nat) => Niceness.Nice b a))) :=
+  _
+
+theorem Niceness.Fam.every_large_base_comp40 :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    LE.le B b → Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod b (OfNat.ofNat 5))
+        (OfNat.ofNat 1) →
+    (forall (t : Nat),
+      Membership.mem (Nat.primeFactors b) t → LE.le b
+        (HPow.hPow (HPow.hPow t (DFunLike.coe (Nat.factorization b) t)) (OfNat.ofNat 40))) →
+    Exists (fun (n : Nat) => Niceness.Nice b n)) :=
+  _
+
+theorem Niceness.Fam.many_nice_comp40 :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    LE.le B b → Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3) → Ne (HMod.hMod b (OfNat.ofNat 5))
+        (OfNat.ofNat 1) →
+    (forall (t : Nat),
+      Membership.mem (Nat.primeFactors b) t → LE.le b
+        (HPow.hPow (HPow.hPow t (DFunLike.coe (Nat.factorization b) t)) (OfNat.ofNat 40))) →
+    LE.le (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.Fam.sites_grow :
+  forall {F : Nat → Sort 0} {hF : (forall (b : Nat), F b → Lumen.LinearGuard.admissible b)},
+  Lumen.LinearGuard.grows F → Niceness.Audit.Corollaries.Sites (Niceness.Fam.FGrow F _) :=
+  _
+
+theorem Niceness.Audit.Corollaries.every_large_base_primePow :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.primePowFamily b → LE.le B b → Exists (fun (a : Nat) => Niceness.Nice b a)) :=
+  _
+
+theorem Niceness.Audit.Corollaries.many_nice_primePow :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.primePowFamily b → LE.le B b → LE.le
+      (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.Audit.Corollaries.every_large_base :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → Exists (fun (a : Nat) => Niceness.Nice b a)) :=
+  _
+
+theorem Niceness.Audit.Corollaries.many_nice :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → LE.le
+      (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+theorem Niceness.conjecture_one : Niceness.conj1 := _
+
+def Niceness.Fam.FWide :
+  Niceness.BaseFamily :=
+  Niceness.BaseFamily.mk
+    (Set.ofPred
+      (fun (b : Nat) =>
+      And (Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3))
+        (And (Ne (HMod.hMod b (OfNat.ofNat 5)) (OfNat.ofNat 1))
+          (And (LE.le (OfNat.ofNat 8) b)
+            (And
+              (forall (t : Nat),
+              Membership.mem (Nat.primeFactors b) t → LE.le b
+                (HPow.hPow (HPow.hPow t (DFunLike.coe (Nat.factorization b) t)) (OfNat.ofNat 10)))
+              (Exists (fun (q : Nat) => And (Membership.mem (Nat.primeFactors b) q) (Ne q (OfNat.ofNat 2))))))))) _ _ _
+
+def Niceness.Fam.F3 :
+  Niceness.BaseFamily :=
+  Niceness.BaseFamily.mk
+    (Set.ofPred
+      (fun (b : Nat) =>
+      Exists
+        (fun (p : Nat) =>
+        Exists
+          (fun (q : Nat) =>
+          And (Nat.Prime p)
+            (And (Nat.Prime q)
+              (And (LT.lt p q)
+                (And (LT.lt q (HPow.hPow p (OfNat.ofNat 9)))
+                  (And (Eq b (HMul.hMul p q))
+                    (And (Eq (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 1))
+                      (Ne (HMod.hMod b (OfNat.ofNat 5)) (OfNat.ofNat 1))))))))))) _ _ _
+
+def Niceness.Fam.F16 :
+  Niceness.BaseFamily :=
+  Niceness.BaseFamily.mk
+    (Set.ofPred
+      (fun (b : Nat) =>
+      And (Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3))
+        (And (Ne (HMod.hMod b (OfNat.ofNat 5)) (OfNat.ofNat 1))
+          (And (LE.le (OfNat.ofNat 2) (Finset.card (Nat.primeFactors b)))
+            (forall (p : Nat),
+            Membership.mem (Nat.primeFactors b) p → LT.lt b
+              (HPow.hPow (HPow.hPow p (DFunLike.coe (Nat.factorization b) p)) (OfNat.ofNat 10))))))) _ _ _
+
+def Niceness.Fam.F40 :
+  Niceness.BaseFamily :=
+  Niceness.BaseFamily.mk
+    (Set.ofPred
+      (fun (b : Nat) =>
+      And (Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3))
+        (And (Ne (HMod.hMod b (OfNat.ofNat 5)) (OfNat.ofNat 1))
+          (And (LE.le (OfNat.ofNat 8) b)
+            (And
+              (forall (t : Nat),
+              Membership.mem (Nat.primeFactors b) t → LE.le b
+                (HPow.hPow (HPow.hPow t (DFunLike.coe (Nat.factorization b) t)) (OfNat.ofNat 40)))
+              (Exists (fun (q : Nat) => And (Membership.mem (Nat.primeFactors b) q) (Ne q (OfNat.ofNat 2))))))))) _ _ _
+
+def Niceness.Fam.FGrow (F : Nat → Sort 0) (hF : (forall (b : Nat), F b → Lumen.LinearGuard.admissible b)) :
+  Niceness.BaseFamily :=
+  Niceness.BaseFamily.mk
+    (Set.ofPred
+      (fun (b : Nat) =>
+      And (F b)
+        (And (LE.le (OfNat.ofNat 8) b)
+          (Exists (fun (q : Nat) => And (Membership.mem (Nat.primeFactors b) q) (Ne q (OfNat.ofNat 2))))))) _ _ _
+
+inductive Niceness.BaseFamily : Type 0
+
+def Niceness.primePowBase : Niceness.BaseFamily := Niceness.BaseFamily.mk Niceness.primePowFamily _ _ _
+
+def Niceness.primePowFamily :
+  Set Nat :=
+  Set.ofPred
+    (fun (b : Nat) =>
+    Exists
+      (fun (P : Nat) =>
+      Exists
+        (fun (a : Nat) =>
+        And (Nat.Prime P)
+          (And (LE.le (OfNat.ofNat 1) a)
+            (And (Eq b (HPow.hPow P a))
+              (And (Ne (HMod.hMod b (OfNat.ofNat 4)) (OfNat.ofNat 3))
+                (And (Ne (HMod.hMod b (OfNat.ofNat 5)) (OfNat.ofNat 1)) (LE.le (OfNat.ofNat 8) b))))))))
+
+def Niceness.conj1 :
+  Sort 0 :=
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.powTwoFamily b → LE.le B b → LE.le
+      (Niceness.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 1))
+      (HMul.hMul (HMul.hMul (HDiv.hDiv b (OfNat.ofNat 2)) (HSub.hSub (HDiv.hDiv b (OfNat.ofNat 2)) (OfNat.ofNat 1)))
+        (Niceness.Q b (OfNat.ofNat 2) (OfNat.ofNat 3) (OfNat.ofNat 0))))
+
+def Niceness.Nice (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  Niceness.Pandigital n (Niceness.word n (OfNat.ofNat 2) (OfNat.ofNat 3) a._@._internal._hyg.0)
+
+def Niceness.Pandigital (b : Nat) (a._@._internal._hyg.0 : List Nat) : Sort 0 :=
+  List.Perm a._@._internal._hyg.0 (List.range b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 61106 declarations with no errors
+=== wall 62.1 s, peak RSS 0.60 GiB (627984 KiB), exit 0
+nanoda exit 0 end 2026-12-30T20:15:55Z
