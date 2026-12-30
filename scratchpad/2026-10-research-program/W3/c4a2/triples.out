@@ -1,0 +1,22 @@
+b=400: 6 admissible tests, worst max d_l / bound = 0.150
+  test 0: alpha=1.893799 |J|/b^2=1.0000 w=0.991366 max d_l=0.01274 bound=0.08500 2/sqrt(b)=0.10000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 1: alpha=1.658096 |J|/b^2=0.2252 w=0.225000 max d_l=0.00579 bound=0.08500 2/sqrt(b)=0.10000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 2: alpha=1.106928 |J|/b^2=1.0000 w=0.988284 max d_l=0.01173 bound=0.08500 2/sqrt(b)=0.10000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 3: alpha=0.822641 |J|/b^2=0.1625 w=0.162500 max d_l=0.00750 bound=0.08500 2/sqrt(b)=0.10000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 4: alpha=0.606945 |J|/b^2=1.0000 w=0.989596 max d_l=0.01157 bound=0.08500 2/sqrt(b)=0.10000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 5: alpha=1.561538 |J|/b^2=0.1399 w=0.140000 max d_l=0.00660 bound=0.08500 2/sqrt(b)=0.10000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+b=900: 6 admissible tests, worst max d_l / bound = 0.157
+  test 0: alpha=1.546979 |J|/b^2=1.0000 w=0.997593 max d_l=0.00599 bound=0.04889 2/sqrt(b)=0.06667 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 1: alpha=0.587266 |J|/b^2=0.1536 w=0.153277 max d_l=0.00333 bound=0.04889 2/sqrt(b)=0.06667 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 2: alpha=1.134230 |J|/b^2=1.0000 w=0.997878 max d_l=0.00770 bound=0.04889 2/sqrt(b)=0.06667 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 3: alpha=1.377534 |J|/b^2=0.3611 w=0.360305 max d_l=0.00303 bound=0.04889 2/sqrt(b)=0.06667 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 4: alpha=0.822384 |J|/b^2=1.0000 w=0.996805 max d_l=0.00634 bound=0.04889 2/sqrt(b)=0.06667 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 5: alpha=1.383220 |J|/b^2=0.2421 w=0.241471 max d_l=0.00191 bound=0.04889 2/sqrt(b)=0.06667 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+b=1600: 6 admissible tests, worst max d_l / bound = 0.188
+  test 0: alpha=1.446349 |J|/b^2=1.0000 w=0.998198 max d_l=0.00295 bound=0.03375 2/sqrt(b)=0.05000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 1: alpha=1.639659 |J|/b^2=0.4986 w=0.497510 max d_l=0.00201 bound=0.03375 2/sqrt(b)=0.05000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 2: alpha=1.004583 |J|/b^2=1.0000 w=0.998566 max d_l=0.00276 bound=0.03375 2/sqrt(b)=0.05000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 3: alpha=1.340160 |J|/b^2=0.4412 w=0.438931 max d_l=0.00172 bound=0.03375 2/sqrt(b)=0.05000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 4: alpha=0.768818 |J|/b^2=1.0000 w=0.998639 max d_l=0.00635 bound=0.03375 2/sqrt(b)=0.05000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+  test 5: alpha=1.711531 |J|/b^2=0.3672 w=0.366982 max d_l=0.00233 bound=0.03375 2/sqrt(b)=0.05000 sum d=3w True w<=|J|/b^2+2/b True max<=bound True
+part 2: n=12 |C|=10 z=7 subsets=120 E L(Z)=231/3056 (z)_3/(|C|)_3 L(C)=231/3056 equal=True <= (z/|C|)^3 L(C): True
