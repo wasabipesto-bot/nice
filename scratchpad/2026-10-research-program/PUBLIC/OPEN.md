@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-30 06:40 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-30 11:51 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,7 +27,7 @@ Updated 2026-12-30 06:40 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: the lower bound on the starting mass of C4.36 §2 in Lean (issue 269), part of step (2) of target B. Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: the Fourier step of the transfer estimate (C4.37 §2.2: a Fejér majorant and the finite inequality for the number of phases near an integer) in Lean (issue 277), part of step (3) of target B. Under check, merged and not yet refereed or recorded: pull requests 270 (the lower bound on the starting mass of C4.36 §2 in Lean), 272 (from the mass to a count of classes, and (Y0) on an unbounded family, in Lean; rests on 270), 274 (the first estimate of C4.37 §2.1 in Lean) and 276 (its second estimate and the piece bound of §2.3 in Lean; rests on 274); assignments in `contrib-checks/ASSIGNMENTS-2026-12-30b.md`. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited once (Z12.19, Z12.20). Pull requests
   46 to 268 are checked and recorded; every
@@ -488,8 +488,11 @@ and the sum of the depth steps of §7 (C4.67), the starting potential through th
 statements "the mass at depth s is at least the mass at depth ⌈p^(2/5)⌉ minus 1/(4p)" (C4.68), all for the indexed family
 (in the end statements with vacant extras), all needing the schedule parameter at least the coefficient (about 10^775 at n =
 800, so log p of about 10^777, beyond any computation); left of step (2): the lower bound on the starting mass of §2
-(claimed, issue 269), without which the end statements are a comparison of masses and not "ν_s1 ≥ 1 − o(1)"; (3) the
-transfer estimate of C4.37; then effective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about
+(delivered in pull request 270, under check, not recorded), without which the end statements are a comparison of masses
+and not "ν_s1 ≥ 1 − o(1)", and the passage from the mass to a count of classes (delivered in pull request 272, under
+check, not recorded); (3) the transfer estimate of C4.37 (its two elementary estimates of §2.1 and the piece bound of
+§2.3 delivered in pull requests 274 and 276, under check, not recorded; its §2.2 claimed, issue 277; the rest open);
+then effective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about
 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the threshold for (8)
 and what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.
 

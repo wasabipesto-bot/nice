@@ -395,6 +395,7 @@ EXCLUDE_PREFIXES = (
                     # the empty output of a run the referee stopped unfinished (C4.42)
                     "contrib-checks/pr216/B/t3_b60prog40.out",
                     # referee work in progress since 2026-12-15 04:58 (remove each pair when both reports are in and read):
+                    "contrib-checks/pr270/", "contrib-checks/pr272/", "contrib-checks/pr274/", "contrib-checks/pr276/",
                     "F12S/conj12s/",   # pinned to the audited INT11 copy below
                     )
 
