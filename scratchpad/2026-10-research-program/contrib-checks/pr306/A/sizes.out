@@ -1,0 +1,6 @@
+Size arithmetic (one-line Python on ivory, floats, margins far above rounding):
+16pi^2 = 157.91367...
+first m with 16pi^2 b^(2-4m/3) < 1 (below the trivial bound 1 of the total): b=2: 7; b=3,4: 5; 5<=b<=12: 4; 13<=b<=1984: 3; b>=1985: 2; never at m=1.
+log10 of 16pi^2 * 500010^(-1000) = -5696.78 (conclusion 6 at the smallest admissible b and gamma*i = 100)
+log10 of (64+36pi^2) * 500010^(-50) = -282.33 (conclusion 7, as in C4.85)
+best exponent from the hypotheses: 2 - 4m/3 < (10 - 400 gamma i)/3 <= -(400/3 - 1/30) gamma i = -133.3 gamma i

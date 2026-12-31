@@ -1,0 +1,112 @@
+start 2026-12-31T11:56:10Z module Check302 (warningAsError)
+free: total 15 avail 14
+3d10680bd82d623c47d59e1c9895ab4ec7916f9e4b9099a306281e4253e08774  mine/Check302.lean
+def Lumen.Spectrum.sampled : ℕ → (ℝ × ℝ → ℂ) → ℤ × ℤ → ℂ :=
+fun q f k =>
+  (∑ j ∈ Lumen.PolyTest.nodes q,
+      f (Lumen.PolyTest.point q j) * (starRingEnd ℂ) (Lumen.PolyTest.character k (Lumen.PolyTest.point q j))) /
+    ↑q ^ 2
+def Lumen.Spectrum.coeff : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℤ × ℤ → ℂ :=
+fun q D f k => ↑(Lumen.Spectrum.multiplier D k) * Lumen.Spectrum.sampled q f k
+def Lumen.Spectrum.line : ℕ → Finset ℤ :=
+fun D => Finset.Icc (-↑D) ↑D
+def Lumen.Spectrum.delta : ℕ × ℕ → ℤ :=
+fun p => ↑p.1 - ↑p.2
+def Lumen.Spectrum.tent : ℕ → ℤ → ℝ :=
+fun D n => ↑(D - n.natAbs) / ↑D
+def Lumen.Spectrum.multiplier : ℕ → ℤ × ℤ → ℝ :=
+fun D k => Lumen.Spectrum.tent D k.1 * Lumen.Spectrum.tent D k.2
+@Lumen.Spectrum.column : ∀ {D : ℕ},
+  0 < D →
+    ∀ (q : ℕ) {r : ℕ},
+      2 * D < r →
+        ∀ (j : ℕ × ℕ),
+          (∑ u ∈ Lumen.PolyTest.nodes r, Lumen.ProductTest.tensor q D (Lumen.PolyTest.point r u) j) / ↑r ^ 2 =
+            1 / ↑q ^ 2
+'Lumen.Spectrum.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.averaged_square : ∀ {q D : ℕ},
+  0 < D →
+    D ≤ q →
+      ∀ (z : ℝ × ℝ) (f : ℝ × ℝ → ℂ),
+        ‖Lumen.ProductTest.smooth q D f z‖ ^ 2 ≤
+          ∑ j ∈ Lumen.PolyTest.nodes q, Lumen.ProductTest.tensor q D z j * ‖f (Lumen.PolyTest.point q j)‖ ^ 2
+'Lumen.Spectrum.averaged_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.energy : ∀ {q D : ℕ},
+  0 < D →
+    D ≤ q →
+      ∀ (f : ℝ × ℝ → ℂ),
+        ∑ k ∈ Lumen.ShellEnergy.box (D + 1), ‖Lumen.Spectrum.coeff q D f k‖ ^ 2 ≤
+          (∑ j ∈ Lumen.PolyTest.nodes q, ‖f (Lumen.PolyTest.point q j)‖ ^ 2) / ↑q ^ 2
+'Lumen.Spectrum.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.energy_four : ∀ {q D : ℕ} {f : ℝ × ℝ → ℂ},
+  0 < D →
+    D ≤ q → Lumen.ProductTest.Small f → ∑ k ∈ Lumen.ShellEnergy.box (D + 1), ‖Lumen.Spectrum.coeff q D f k‖ ^ 2 ≤ 4
+'Lumen.Spectrum.energy_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.as_poly : ∀ (q D : ℕ) (f : ℝ × ℝ → ℂ),
+  Lumen.ProductTest.smooth q D f = Lumen.PolyTest.poly D (Lumen.Spectrum.coeff q D f)
+'Lumen.Spectrum.as_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.contracts : ∀ (q D : ℕ) (f : ℝ × ℝ → ℂ) (k : ℤ × ℤ),
+  ‖Lumen.Spectrum.coeff q D f k‖ ≤ ‖Lumen.Spectrum.sampled q f k‖
+'Lumen.Spectrum.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.vanishes : ∀ {D : ℕ} {k : ℤ × ℤ},
+  D ≤ k.1.natAbs ∨ D ≤ k.2.natAbs → ∀ (q : ℕ) (f : ℝ × ℝ → ℂ), Lumen.Spectrum.coeff q D f k = 0
+'Lumen.Spectrum.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.dc : ∀ {D : ℕ},
+  0 < D → ∀ (q : ℕ) (f : ℝ × ℝ → ℂ), Lumen.Spectrum.coeff q D f (0, 0) = Lumen.PolyTest.quadrature q f
+'Lumen.Spectrum.dc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.mean : ∀ {D : ℕ},
+  0 < D →
+    ∀ (q : ℕ) (f : ℝ × ℝ → ℂ), Lumen.PolyTest.torusMean (Lumen.ProductTest.smooth q D f) = Lumen.PolyTest.quadrature q f
+'Lumen.Spectrum.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.recovery : ∀ {k : ℤ × ℤ} (q D : ℕ) (f : ℝ × ℝ → ℂ) {r : ℕ},
+  2 * D < r →
+    k ∈ Lumen.ShellEnergy.box (D + 1) →
+      Lumen.Spectrum.sampled r (Lumen.ProductTest.smooth q D f) k = Lumen.Spectrum.coeff q D f k
+'Lumen.Spectrum.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.block_pairs : ∀ (D : ℕ) (x : ℝ),
+  ↑(‖Lumen.Fejer.block D x‖ ^ 2) = ∑ p ∈ Lumen.PolyTest.nodes D, Lumen.KL.wave (↑(Lumen.Spectrum.delta p) * x)
+'Lumen.Spectrum.block_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.block_line : ∀ (D : ℕ) (x : ℝ),
+  ↑(‖Lumen.Fejer.block D x‖ ^ 2) = ∑ n ∈ Lumen.Spectrum.line D, ↑(D - n.natAbs) * Lumen.KL.wave (↑n * x)
+'Lumen.Spectrum.block_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.kernel_line : ∀ (D : ℕ) (x : ℝ),
+  ↑(Lumen.Fejer.kernel D x) = ∑ n ∈ Lumen.Spectrum.line D, ↑(Lumen.Spectrum.tent D n) * Lumen.KL.wave (↑n * x)
+'Lumen.Spectrum.kernel_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.complex_weight : ∀ (D q j : ℕ) (x : ℝ),
+  ↑(Lumen.Smoothing.weight q D x j) =
+    (∑ n ∈ Lumen.Spectrum.line D, ↑(Lumen.Spectrum.tent D n) * Lumen.KL.wave (↑n * (x - ↑j / ↑q))) / ↑q
+'Lumen.Spectrum.complex_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.box_eq : ∀ (D : ℕ), Lumen.ShellEnergy.box (D + 1) = Lumen.Spectrum.line D ×ˢ Lumen.Spectrum.line D
+'Lumen.Spectrum.box_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.delta_mem : ∀ (D : ℕ), ∀ p ∈ Lumen.PolyTest.nodes D, Lumen.Spectrum.delta p ∈ Lumen.Spectrum.line D
+'Lumen.Spectrum.delta_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.multiplicity : ∀ (D : ℕ) (n : ℤ),
+  {p ∈ Lumen.PolyTest.nodes D | Lumen.Spectrum.delta p = n}.card = D - n.natAbs
+'Lumen.Spectrum.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.tent_bounds : ∀ (D : ℕ) (n : ℤ), 0 ≤ Lumen.Spectrum.tent D n ∧ Lumen.Spectrum.tent D n ≤ 1
+'Lumen.Spectrum.tent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.tent_dc : ∀ {D : ℕ}, 0 < D → Lumen.Spectrum.tent D 0 = 1
+'Lumen.Spectrum.tent_dc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.tent_end : ∀ {D : ℕ} {n : ℤ}, D ≤ n.natAbs → Lumen.Spectrum.tent D n = 0
+'Lumen.Spectrum.tent_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.split_phase : ∀ (k : ℤ × ℤ) (z u : ℝ × ℝ),
+  Lumen.KL.wave (↑k.1 * (z.1 - u.1)) * Lumen.KL.wave (↑k.2 * (z.2 - u.2)) =
+    Lumen.PolyTest.character k z * (starRingEnd ℂ) (Lumen.PolyTest.character k u)
+'Lumen.Spectrum.split_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.tensor_expand : ∀ (q D : ℕ) (z : ℝ × ℝ) (j : ℕ × ℕ),
+  ↑(Lumen.ProductTest.tensor q D z j) =
+    (∑ k ∈ Lumen.ShellEnergy.box (D + 1),
+        ↑(Lumen.Spectrum.multiplier D k) *
+          (Lumen.PolyTest.character k z * (starRingEnd ℂ) (Lumen.PolyTest.character k (Lumen.PolyTest.point q j)))) /
+      ↑q ^ 2
+'Lumen.Spectrum.tensor_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Spectrum.multiplier_bounds : ∀ (D : ℕ) (k : ℤ × ℤ),
+  0 ≤ Lumen.Spectrum.multiplier D k ∧ Lumen.Spectrum.multiplier D k ≤ 1
+'Lumen.Spectrum.multiplier_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.multiplier_dc : ∀ {D : ℕ}, 0 < D → Lumen.Spectrum.multiplier D (0, 0) = 1
+'Lumen.Spectrum.multiplier_dc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Spectrum.multiplier_edge : ∀ {D : ℕ} {k : ℤ × ℤ},
+  D ≤ k.1.natAbs ∨ D ≤ k.2.natAbs → Lumen.Spectrum.multiplier D k = 0
+'Lumen.Spectrum.multiplier_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.62 GiB (2743572 KiB), exit 0
+rc 0 end 2026-12-31T11:56:13Z

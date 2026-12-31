@@ -1,0 +1,39 @@
+A group/split_point: P,L in 1..6, 8281 (u,j) pairs, failures 0 (exact)
+B decompose: 241 (case,k) exact comparisons, failures 0; non-centred control (f+1/7) differs in 241 of them (the identity needs Centered)
+B L=1: Centered data are all zero: True
+C bounds (70 digits, error < 1e-50 per value): P, L, D, Tmax | low_energy violations | individual violations | max low/((T/P)^2 input) vs 16pi^2=157.91 | max |c|/(|k|/P) vs 8pi=25.13
+  P=4 L=2 D=8 T<= 4: 0 | 0 | 0.5463 | 0.3678
+  P=5 L=3 D=6 T<= 4: 0 | 0 | 0.0902 | 0.1178
+  P=6 L=2 D=12 T<= 3: 0 | 0 | 0.4385 | 0.2582
+  P=8 L=2 D=16 T<= 3: 0 | 0 | 0.1910 | 0.1467
+  P=3 L=3 D=9 T<= 4: 0 | 0 | 0.5318 | 0.2213
+  P=7 L=2 D=4 T<= 5: 0 | 0 | 0.0631 | 0.1015
+  P=10 L=2 D=20 T<= 2: 0 | 0 | 0.1713 | 0.1228
+C digit_weighted on C4.85 meshes (weights w=1, and w random in [-3,1]); bound 64pi^2 b^(2-4m/3):
+  b=2 m=1 D=3 q=14 radius=1 P=1: sum=0.085142 weighted=-0.114103 bound=1002.69 ok=True | low_energy viol 0 | indiv viol 0
+  b=3 m=1 D=2 q=15 radius=1 P=1: sum=0.200996 weighted=-0.11809 bound=1313.89 ok=True | low_energy viol 0 | indiv viol 0
+  b=2 m=2 D=3 q=28 radius=1 P=2: sum=0.226538 weighted=0.0819417 bound=397.918 ok=True | low_energy viol 0 | indiv viol 0
+  b=2 m=3 D=3 q=56 radius=2 P=4: sum=0.0242239 weighted=-0.0482193 bound=157.914 ok=True | low_energy viol 0 | indiv viol 0
+  b=3 m=2 D=2 q=45 radius=2 P=3: sum=0.00490332 weighted=-0.00792078 bound=303.668 ok=True | low_energy viol 0 | indiv viol 0
+  b=2 m=4 D=2 q=80 radius=2 P=8: sum=0.000252625 weighted=-0.000146471 bound=62.6681 ok=True | low_energy viol 0 | indiv viol 0
+D alias P=2,T=1: sum |hat|^2 = 2, mean |g|^2 = 1 (Bessel fails at 2T = P)
+D Bessel 2T<P on 15 random arrays: max ratio sum|hat|^2 / mean|g|^2 minus 1 = 1.000E-69 (must be <= 0 up to 1e-50; 0 when the box fills the grid, P=3,T=1)
+E global-mean-only: |c(1,0)| = 191/192 ; 4pi/96 = 0.130900, 8pi/96 = 0.261799
+F radius = integer cube root of b^m (b 2..11, m 1..6): True; perfect cubes e.g. b=8,m=1 -> 2, b=2,m=3 -> 2
+F exponent check m=1..9: True
+  b=2: total bound below 4 from m=7 (m-1 undecided? False)
+  b=3: total bound below 4 from m=5 (m-1 undecided? False)
+  b=4: total bound below 4 from m=5 (m-1 undecided? False)
+  b=5: total bound below 4 from m=4 (m-1 undecided? False)
+  b=10: total bound below 4 from m=4 (m-1 undecided? False)
+  b=100: total bound below 4 from m=3 (m-1 undecided? False)
+  b=1984: total bound below 4 from m=3 (m-1 undecided? False)
+  b=1985: total bound below 4 from m=2 (m-1 undecided? False)
+  b=500010: total bound below 4 from m=2 (m-1 undecided? False)
+  b=2: 2*radius < P from m=4
+  b=3: 2*radius < P from m=3
+  b=10: 2*radius < P from m=2
+F at b=500010, m=10000: log10(64pi^2 b^(2-4m/3)) = -75972.2 (double precision, error < 0.1)
+  b=10 m=6: record count 40401 modes x worst^2 = 25.52; 304 bound 0.0006317; ratio 4.04e+04 (~4 b^(2m/3) = 4e+04)
+  b=10 m=9: record count 4004001 modes x worst^2 = 0.2529; 304 bound 6.317e-08; ratio 4.004e+06 (~4 b^(2m/3) = 4e+06)
+  b=2 m=12: record count 1089 modes x worst^2 = 41.98; 304 bound 0.03855; ratio 1089 (~4 b^(2m/3) = 1024)

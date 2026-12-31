@@ -1,0 +1,58 @@
+== addresses (group, split_point), exact
+  1-D addresses checked: 1296 (P, L <= 8); bijection, point split, half-open parent, offset < 1/P: all hold
+== decompose: exact identity in the group ring Q(i)[Z/q], centred Gaussian-rational data
+  identity exact on 540 (P, L, k) cases; uncentred controls failing: 10 of 10
+== bessel: sum_{|k|<=T} |hat|^2 <= mean |g|^2 for 2T < P; exact alias at 2T = P
+  P = 1..12, every T with 2T < P, 3 random arrays each: largest lhs/rhs = 1.0 (1 means a full set of residues; equality by Parseval when (2T+1) = P)
+  alias P = 2, T = 1, g = (-1)^u1: sum over the box = 2 (70-digit transform 2.000) against mean |g|^2 = 1: FAILS
+  alias P = 4, T = 2, g = (-1)^u1: sum over the box = 2 (70-digit transform 2.000) against mean |g|^2 = 1: FAILS
+  alias P = 6, T = 3, g = (-1)^u1: sum over the box = 2 (70-digit transform 2.000) against mean |g|^2 = 1: FAILS
+== mutants
+  global-mean-only f = e(x1), P=96 L=2 D=192: s(0)=0, |c(1,0)| = 0.994791666666666629659232512495 = 191/192; 4pi/P = 0.130900, 8pi/P = 0.261799: individual FAILS; low(T=1) >= 0.989610 > (4pi/96)^2*input = 0.017135: low_energy FAILS
+  constant f = 1 (no cancellation): c(0,0) = multiplier(0)*1 = 1 > 0 = the bound at T = 0: FAILS
+  L = 1: Centered says f(u/P) = 0 at every node: s = 0, every statement trivial (true)
+  P = 1 (one parent, global mean zero): 16 cases, largest low ratio 0.348530, no failure
+  T = 12 > D = 3 (P=4, L=3): terms with |k|inf >= D are exactly zero; low(12) = low(D-1) = 9.939291e-03 <= input = 8.133447e-01
+  centre in place of the corner: |k.(j-c)/q| <= |k|_1 (L-1)/(2q) < |k|inf/P, constant 4pi -> 2pi, 16pi^2 -> 4pi^2 = 39.4784 (see the largest ratio above: room)
+  mesh not a multiple of P (cells floor(Pv/q), sample sums zero per cell): largest low ratio 5.648315 at P,q,k* = (16, 50, (1, 1)); largest individual ratio (scaled to |f|<=2) 2.204944: no failure of either bound found; the offset slices and `group` do not exist (Centered cannot be stated)
+DONE
+== low_energy and individual on centred data (70 digits)
+  cases: 379 ; with 2T < P: 268 ; with 2T >= P: 57 ; failures: 0
+  largest low/((T/P)^2 input) = 6.3847468711  (16 pi^2 = 157.913670) at char(1, 1) P=40 L=8 D=320 T=1
+  largest with 2T >= P: 0.6245849391 at rand-unit4 P=2 L=3 D=6 T=1
+  largest |c(k)| P/|k|inf (|f| <= 2) = 4.1417854762  (8 pi = 25.132741) at median(1, 1) P=24 L=16 k=(1, 1)
+  predicted sup of the low ratio (L -> inf, T/P -> 0, corner): 2 pi^2/3 = 6.579736
+  predicted sup of the individual ratio (corner, L -> inf, T/P -> 0): 4 pi/3 = 4.188790
+   top low ratio: char(1, 1)       P= 40 L= 8 D=320 T=1 ratio=6.38474687 ind=0.160621
+   top low ratio: char(1, 1)       P= 64 L= 6 D=384 T=1 ratio=6.32617160 ind=0.099363
+   top low ratio: char(1, 1)       P= 12 L=16 D=192 T=1 ratio=6.28880552 ind=0.529569
+   top low ratio: char(-2, 2)      P= 40 L= 8 D=320 T=2 ratio=6.27085146 ind=0.317499
+   top low ratio: char(-2, 2)      P= 64 L= 6 D=384 T=2 ratio=6.24726292 ind=0.197277
+   top low ratio: char(3, 3)       P= 64 L= 6 D=384 T=3 ratio=6.16057351 ind=0.293342
+   top individual: median(1, 1)     P= 24 L=16 T=1 k=(1, 1) ratio=4.14178548
+   top individual: median(-1, 1)    P= 24 L=16 T=1 k=(-1, 1) ratio=4.14014446
+   top individual: median(2, 2)     P= 24 L=16 T=2 k=(2, 2) ratio=4.11422482
+   top individual: median(-1, 1)    P= 40 L=10 T=1 k=(-1, 1) ratio=4.09396553
+DONE
+== digit meshes: P = b^(m-1), L = (2D+1)b, q = (2D+1)b^m, radius = floor(b^(m/3)) (exact integer cube root)
+  b=2 m=1 D=2 q=10 P=1 R=1 cube=False float_floor=1 | max low=2.0944e-01 bound=1.0027e+03 ratio=2.089e-04 record-count=1.433e+04 | w((-1, 0))=1.532e+05 -> 2005 > bound
+  b=3 m=1 D=2 q=15 P=1 R=1 cube=False float_floor=1 | max low=7.0382e-02 bound=1.3139e+03 ratio=5.357e-05 record-count=2.460e+04 | w((0, 1))=7.247e+04 -> 2628 > bound
+  b=2 m=2 D=2 q=20 P=2 R=1 cube=False float_floor=1 | max low=2.9986e-02 bound=3.9792e+02 ratio=7.536e-05 record-count=9.024e+03 | w((-1, -1))=1.502e+05 -> 795.9 > bound
+  b=3 m=2 D=2 q=45 P=3 R=2 cube=False float_floor=2 | max low=5.3400e-03 bound=3.0367e+02 ratio=1.758e-05 record-count=1.183e+04 | w((1, 0))=4.629e+05 -> 607.3 > bound
+  b=2 m=3 D=3 q=56 P=4 R=2 cube=True float_floor=2 | max low=1.5090e-02 bound=1.5791e+02 ratio=9.556e-05 record-count=5.685e+03 | w((0, 2))=1.43e+05 -> 315.8 > bound
+  b=3 m=3 D=4 q=243 P=9 R=3 cube=True float_floor=3 | max low=1.0010e-03 bound=7.0184e+01 ratio=1.426e-05 record-count=5.685e+03 | w((1, 1))=7.008e+05 -> 140.4 > bound
+  b=2 m=4 D=3 q=112 P=8 R=2 cube=False float_floor=2 | max low=1.5493e-03 bound=6.2668e+01 ratio=2.472e-05 record-count=3.581e+03 | w((1, 0))=7.019e+05 -> 125.3 > bound
+  b=2 m=5 D=4 q=288 P=16 R=3 cube=False float_floor=3 | max low=2.4758e-04 bound=2.4870e+01 ratio=9.955e-06 record-count=2.256e+03 | w((1, 2))=2.213e+06 -> 49.74 > bound
+  b=2 m=6 D=5 q=704 P=32 R=4 cube=True float_floor=3 | max low=3.0743e-05 bound=9.8696e+00 ratio=3.115e-06 record-count=1.421e+03 | w((-2, -1))=6.528e+06 -> 19.74 > bound
+  b=4 m=3 D=5 q=704 P=16 R=4 cube=True float_floor=3 | max low=1.7870e-04 bound=3.9478e+01 ratio=4.527e-06 record-count=5.685e+03 | w((3, -1))=3.716e+06 -> 78.96 > bound
+  b=5 m=2 D=3 q=175 P=5 R=2 cube=False float_floor=2 | max low=1.4833e-03 bound=2.1602e+02 ratio=6.866e-06 record-count=1.662e+04 | w((-2, 0))=1.317e+06 -> 432 > bound
+  b=7 m=2 D=4 q=441 P=7 R=3 cube=False float_floor=3 | max low=6.5269e-04 bound=1.7262e+02 ratio=3.781e-06 record-count=2.080e+04 | w((2, -1))=5.058e+06 -> 345.2 > bound
+  b=10 m=2 D=3 q=700 P=10 R=4 cube=False float_floor=4 | max low=3.0005e-05 bound=1.3609e+02 ratio=2.205e-07 record-count=2.639e+04 | w((1, 0))=4.934e+07 -> 272.2 > bound
+  skip (size limit) (2, 7, 6) 1664
+DONE
+== (run on ivory, same program, part "thr") from which m is 64 pi^2 b^(2-4m/3) < 4 (the bound of energy_four)?
+  b=2: m>=7; b=3: m>=5; b=4: m>=5; b=5: m>=4; b=7: m>=4; b=10: m>=4; b=16: m>=3; b=100: m>=3; b=1000: m>=3; b=500010: m>=2
+  record sizes: b >= 500010, m = floor(ci) >= 10000: log10 bound <= -75972.2
+NOTE: the first full run stopped at the alias check of part "bes" on a type error of my own (Decimal minus Fraction,
+after the addresses, the decomposition and the random Bessel lines above had passed); fixed (one line) and the
+parts bes+mut, main, digit rerun separately. Its error file was deleted on the M4.

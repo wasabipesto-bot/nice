@@ -1,0 +1,180 @@
+start 2026-12-31T11:56:14Z module Check304 (warningAsError)
+free: total 15 avail 14
+01d17801fd7a304bcbff1d60b58c0197c1a2351806d9dbeea956fbbf7262ae39  mine/Check304.lean
+def Lumen.Parent.hat : ℕ → (Lumen.Parent.Idx → ℂ) → ℤ × ℤ → ℂ :=
+fun P g k =>
+  (∑ u ∈ Lumen.PolyTest.nodes P, g u * (starRingEnd ℂ) (Lumen.PolyTest.character k (Lumen.PolyTest.point P u))) / ↑P ^ 2
+def Lumen.Parent.slice : ℕ → ℕ → (ℝ × ℝ → ℂ) → Lumen.Parent.Idx → Lumen.Parent.Idx → ℂ :=
+fun P L f j u => f (Lumen.PolyTest.point (P * L) (Lumen.Parent.combine L u j))
+def Lumen.Parent.diff : ℕ → ℕ → ℤ × ℤ → Lumen.Parent.Idx → ℂ :=
+fun P L k j => (starRingEnd ℂ) (Lumen.PolyTest.character k (Lumen.PolyTest.point (P * L) j) - 1)
+@[reducible] def Lumen.Parent.Idx : Type :=
+ℕ × ℕ
+def Lumen.Parent.combine : ℕ → Lumen.Parent.Idx → Lumen.Parent.Idx → Lumen.Parent.Idx :=
+fun L u j => (j.1 + L * u.1, j.2 + L * u.2)
+def Lumen.Parent.Centered : ℕ → ℕ → (ℝ × ℝ → ℂ) → Prop :=
+fun P L f =>
+  ∀ u ∈ Lumen.PolyTest.nodes P,
+    ∑ j ∈ Lumen.PolyTest.nodes L, f (Lumen.PolyTest.point (P * L) (Lumen.Parent.combine L u j)) = 0
+def Lumen.Parent.radius : ℕ → ℕ → ℕ :=
+fun b m => ⌊↑b ^ (↑m / 3)⌋₊
+def Lumen.Parent.input : ℕ → (ℝ × ℝ → ℂ) → ℝ :=
+fun q f => (∑ v ∈ Lumen.PolyTest.nodes q, ‖f (Lumen.PolyTest.point q v)‖ ^ 2) / ↑q ^ 2
+def Lumen.Parent.low : ℕ → ℕ → ℕ → (ℝ × ℝ → ℂ) → ℝ :=
+fun q D T f => ∑ k ∈ Lumen.ShellEnergy.box (T + 1), ‖Lumen.Spectrum.coeff q D f k‖ ^ 2
+@Lumen.Parent.pairing : ∀ {P : ℕ},
+  0 < P →
+    ∀ (T : ℕ) (g : Lumen.Parent.Idx → ℂ),
+      ∑ u ∈ Lumen.PolyTest.nodes P,
+          g u * (starRingEnd ℂ) (Lumen.PolyTest.poly T (Lumen.Parent.hat P g) (Lumen.PolyTest.point P u)) =
+        ↑((∑ k ∈ Lumen.ShellEnergy.box (T + 1), ‖Lumen.Parent.hat P g k‖ ^ 2) * ↑P ^ 2)
+'Lumen.Parent.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.bessel : ∀ {P T : ℕ},
+  2 * T < P →
+    ∀ (g : Lumen.Parent.Idx → ℂ),
+      ∑ k ∈ Lumen.ShellEnergy.box (T + 1), ‖Lumen.Parent.hat P g k‖ ^ 2 ≤
+        (∑ u ∈ Lumen.PolyTest.nodes P, ‖g u‖ ^ 2) / ↑P ^ 2
+'Lumen.Parent.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.square_mean : ∀ {L : ℕ},
+  0 < L →
+    ∀ (g : Lumen.Parent.Idx → ℂ),
+      ‖(∑ j ∈ Lumen.PolyTest.nodes L, g j) / ↑L ^ 2‖ ^ 2 ≤ (∑ j ∈ Lumen.PolyTest.nodes L, ‖g j‖ ^ 2) / ↑L ^ 2
+'Lumen.Parent.square_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.phase_split : ∀ {P L : ℕ},
+  0 < P →
+    0 < L →
+      ∀ (k : ℤ × ℤ) (u j : Lumen.Parent.Idx),
+        Lumen.PolyTest.character k (Lumen.PolyTest.point (P * L) (Lumen.Parent.combine L u j)) =
+          Lumen.PolyTest.character k (Lumen.PolyTest.point P u) *
+            Lumen.PolyTest.character k (Lumen.PolyTest.point (P * L) j)
+'Lumen.Parent.phase_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.on_parent : ∀ {P L : ℕ} {f : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < L →
+      Lumen.Parent.Centered P L f →
+        ∀ u ∈ Lumen.PolyTest.nodes P,
+          ∀ (k : ℤ × ℤ),
+            ∑ j ∈ Lumen.PolyTest.nodes L,
+                Lumen.Parent.slice P L f j u *
+                  (starRingEnd ℂ)
+                    (Lumen.PolyTest.character k (Lumen.PolyTest.point (P * L) (Lumen.Parent.combine L u j))) =
+              ∑ j ∈ Lumen.PolyTest.nodes L,
+                Lumen.Parent.slice P L f j u * (starRingEnd ℂ) (Lumen.PolyTest.character k (Lumen.PolyTest.point P u)) *
+                  Lumen.Parent.diff P L k j
+'Lumen.Parent.on_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.decompose : ∀ {P L : ℕ} {f : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < L →
+      Lumen.Parent.Centered P L f →
+        ∀ (k : ℤ × ℤ),
+          Lumen.Spectrum.sampled (P * L) f k =
+            (∑ j ∈ Lumen.PolyTest.nodes L,
+                Lumen.Parent.hat P (Lumen.Parent.slice P L f j) k * Lumen.Parent.diff P L k j) /
+              ↑L ^ 2
+'Lumen.Parent.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Parent.group : ∀ (P L : ℕ),
+  0 < L →
+    ∀ {A : Type u_1} [inst : AddCommMonoid A] (g : Lumen.Parent.Idx → A),
+      ∑ v ∈ Lumen.PolyTest.nodes (P * L), g v =
+        ∑ u ∈ Lumen.PolyTest.nodes P, ∑ j ∈ Lumen.PolyTest.nodes L, g (Lumen.Parent.combine L u j)
+'Lumen.Parent.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.split_point : ∀ {P L : ℕ},
+  0 < P →
+    0 < L →
+      ∀ (u j : Lumen.Parent.Idx),
+        Lumen.PolyTest.point (P * L) (Lumen.Parent.combine L u j) =
+          Lumen.PolyTest.point P u + Lumen.PolyTest.point (P * L) j
+'Lumen.Parent.split_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Parent.size : ∀ (P : ℕ), ↑(Lumen.PolyTest.nodes P).card = ↑P ^ 2
+'Lumen.Parent.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.coord_bound : ∀ {P L T : ℕ},
+  0 < P → 0 < L → ∀ {x : ℕ}, x < L → ∀ {a : ℤ}, |a| ≤ ↑T → |↑a * (↑x / ↑(P * L))| ≤ ↑T / ↑P
+'Lumen.Parent.coord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.diff_bound : ∀ {P L T : ℕ} {k : ℤ × ℤ},
+  0 < P →
+    0 < L →
+      k ∈ Lumen.ShellEnergy.box (T + 1) →
+        ∀ {j : Lumen.Parent.Idx}, j ∈ Lumen.PolyTest.nodes L → ‖Lumen.Parent.diff P L k j‖ ≤ 4 * Real.pi * ↑T / ↑P
+'Lumen.Parent.diff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.slice_energy : ∀ {P L T : ℕ},
+  0 < P →
+    0 < L →
+      2 * T < P →
+        ∀ (f : ℝ × ℝ → ℂ) {j : Lumen.Parent.Idx},
+          j ∈ Lumen.PolyTest.nodes L →
+            ∑ k ∈ Lumen.ShellEnergy.box (T + 1),
+                ‖Lumen.Parent.hat P (Lumen.Parent.slice P L f j) k * Lumen.Parent.diff P L k j‖ ^ 2 ≤
+              (4 * Real.pi * ↑T / ↑P) ^ 2 *
+                ((∑ u ∈ Lumen.PolyTest.nodes P, ‖Lumen.Parent.slice P L f j u‖ ^ 2) / ↑P ^ 2)
+'Lumen.Parent.slice_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.low_small : ∀ {P L D : ℕ} {f : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < L →
+      0 < D →
+        D ≤ P * L →
+          Lumen.Parent.Centered P L f →
+            Lumen.ProductTest.Small f → ∀ (T : ℕ), Lumen.Parent.low (P * L) D T f ≤ (8 * Real.pi * ↑T / ↑P) ^ 2
+'Lumen.Parent.low_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.individual : ∀ {P L D : ℕ} {f : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < L →
+      0 < D →
+        D ≤ P * L →
+          Lumen.Parent.Centered P L f →
+            Lumen.ProductTest.Small f →
+              ∀ (k : ℤ × ℤ), ‖Lumen.Spectrum.coeff (P * L) D f k‖ ≤ 8 * Real.pi * ↑(Lumen.ShellEnergy.height k) / ↑P
+'Lumen.Parent.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Parent.restricted : ∀ (q D T : ℕ) (f : ℝ × ℝ → ℂ) (S : Finset (ℤ × ℤ)) (w : ℤ × ℤ → ℝ),
+  (∀ k ∈ S, w k ≤ 1) →
+    ∑ k ∈ S ∩ Lumen.ShellEnergy.box (T + 1), ‖Lumen.Spectrum.coeff q D f k‖ ^ 2 * w k ≤ Lumen.Parent.low q D T f
+'Lumen.Parent.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.radius_scale : ∀ {b m : ℕ},
+  2 ≤ b →
+    0 < m → (8 * Real.pi * ↑(Lumen.Parent.radius b m) / ↑(b ^ (m - 1))) ^ 2 ≤ 64 * Real.pi ^ 2 * ↑b ^ (2 - 4 * ↑m / 3)
+'Lumen.Parent.radius_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Parent.mem_radius : ∀ (b m : ℕ) (k : ℤ × ℤ),
+  k ∈ Lumen.ShellEnergy.box (Lumen.Parent.radius b m + 1) ↔ ↑(Lumen.ShellEnergy.height k) ≤ ↑b ^ (↑m / 3)
+'Lumen.Parent.mem_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.digit_low : ∀ {D b m : ℕ} {f : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < m →
+      0 < D →
+        Lumen.Parent.Centered (b ^ (m - 1)) ((2 * D + 1) * b) f →
+          Lumen.ProductTest.Small f →
+            Lumen.Parent.low (Lumen.Smoothing.meshSize b m D) D (Lumen.Parent.radius b m) f ≤
+              64 * Real.pi ^ 2 * ↑b ^ (2 - 4 * ↑m / 3)
+'Lumen.Parent.digit_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.digit_weighted : ∀ {D b m : ℕ} {f : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < m →
+      0 < D →
+        Lumen.Parent.Centered (b ^ (m - 1)) ((2 * D + 1) * b) f →
+          Lumen.ProductTest.Small f →
+            ∀ (w : ℤ × ℤ → ℝ),
+              (∀ k ∈ Lumen.ShellEnergy.box (D + 1), w k ≤ 1) →
+                ∑ k ∈ Lumen.ShellEnergy.box (D + 1) with ↑(Lumen.ShellEnergy.height k) ≤ ↑b ^ (↑m / 3),
+                    ‖Lumen.Spectrum.coeff (Lumen.Smoothing.meshSize b m D) D f k‖ ^ 2 * w k ≤
+                  64 * Real.pi ^ 2 * ↑b ^ (2 - 4 * ↑m / 3)
+'Lumen.Parent.digit_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.separated : ∀ {P L T : ℕ} {f : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < L →
+      2 * T < P →
+        Lumen.Parent.Centered P L f →
+          ∀ (D : ℕ), Lumen.Parent.low (P * L) D T f ≤ (4 * Real.pi * ↑T / ↑P) ^ 2 * Lumen.Parent.input (P * L) f
+'Lumen.Parent.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.mono_box : ∀ {T S : ℕ}, T ≤ S → Lumen.ShellEnergy.box (T + 1) ⊆ Lumen.ShellEnergy.box (S + 1)
+'Lumen.Parent.mono_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.full : ∀ {D : ℕ},
+  0 < D → ∀ {q : ℕ}, D ≤ q → ∀ (T : ℕ) (f : ℝ × ℝ → ℂ), Lumen.Parent.low q D T f ≤ Lumen.Parent.input q f
+'Lumen.Parent.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Parent.low_energy : ∀ {P L D : ℕ} {f : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < L →
+      0 < D →
+        D ≤ P * L →
+          Lumen.Parent.Centered P L f →
+            ∀ (T : ℕ), Lumen.Parent.low (P * L) D T f ≤ (4 * Real.pi * ↑T / ↑P) ^ 2 * Lumen.Parent.input (P * L) f
+'Lumen.Parent.low_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.2 s, peak RSS 2.62 GiB (2748276 KiB), exit 0
+rc 0 end 2026-12-31T11:56:16Z

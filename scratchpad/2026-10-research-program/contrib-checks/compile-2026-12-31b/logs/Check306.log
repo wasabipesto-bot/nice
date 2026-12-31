@@ -1,0 +1,182 @@
+start 2026-12-31T11:56:17Z module Check306 (warningAsError)
+free: total 15 avail 14
+d3046e4d48b6ce78cab60a8fae147e9ff565a716ab020df3385d3dcbc3979462  mine/Check306.lean
+def Lumen.DigitCenter.address : ℕ → ℝ × ℝ → Lumen.Parent.Idx :=
+fun P z => (⌊↑P * z.1⌋.toNat, ⌊↑P * z.2⌋.toNat)
+def Lumen.DigitCenter.differenceTest : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℝ × ℝ → ℂ :=
+fun b m φ => Lumen.DigitCenter.residual (b ^ (m - 1)) b φ
+def Lumen.DigitCenter.UnitTest : (ℝ × ℝ → ℂ) → Prop :=
+fun φ => ∀ (z : ℝ × ℝ), Lumen.ProductTest.InSquare z → ‖φ z‖ ≤ 1
+def Lumen.DigitCenter.child : ℕ → ℕ → (ℝ × ℝ → ℂ) → Lumen.Parent.Idx → Lumen.Parent.Idx → ℂ :=
+fun P b φ u a => φ (Lumen.PolyTest.point (P * b) (Lumen.Parent.combine b u a))
+def Lumen.DigitCenter.average : ℕ → ℕ → (ℝ × ℝ → ℂ) → Lumen.Parent.Idx → ℂ :=
+fun P b φ u => (∑ a ∈ Lumen.PolyTest.nodes b, Lumen.DigitCenter.child P b φ u a) / ↑b ^ 2
+def Lumen.DigitCenter.residual : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℝ × ℝ → ℂ :=
+fun P b φ z =>
+  if Lumen.ProductTest.InSquare z then φ z - Lumen.DigitCenter.average P b φ (Lumen.DigitCenter.address P z) else 0
+@Lumen.DigitCenter.address_mem : ∀ {P : ℕ},
+  0 < P → ∀ {z : ℝ × ℝ}, Lumen.ProductTest.InSquare z → Lumen.DigitCenter.address P z ∈ Lumen.PolyTest.nodes P
+'Lumen.DigitCenter.address_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.coarsen : ∀ {b : ℕ} (P : ℕ),
+  0 < b → ∀ {x y : ℝ}, ⌊↑(P * b) * x⌋ = ⌊↑(P * b) * y⌋ → ⌊↑P * x⌋ = ⌊↑P * y⌋
+'Lumen.DigitCenter.coarsen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.combine_mem : ∀ {P r : ℕ} {u j : Lumen.Parent.Idx},
+  u ∈ Lumen.PolyTest.nodes P → j ∈ Lumen.PolyTest.nodes r → Lumen.Parent.combine r u j ∈ Lumen.PolyTest.nodes (P * r)
+'Lumen.DigitCenter.combine_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.floor_at : ∀ {P r : ℕ},
+  0 < P → 0 < r → ∀ (v : ℕ) {i : ℕ}, i < r → ⌊↑P * (↑(i + r * v) / ↑(P * r))⌋ = ↑v
+'Lumen.DigitCenter.floor_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.address_at : ∀ {P r : ℕ} {j : Lumen.Parent.Idx},
+  0 < P →
+    0 < r →
+      ∀ (u : Lumen.Parent.Idx),
+        j ∈ Lumen.PolyTest.nodes r →
+          Lumen.DigitCenter.address P (Lumen.PolyTest.point (P * r) (Lumen.Parent.combine r u j)) = u
+'Lumen.DigitCenter.address_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.prepare : ∀ {b m : ℕ} {φ : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < m →
+      ∀ (D : ℕ),
+        Lumen.DigitCenter.UnitTest φ →
+          Lumen.ProductTest.Flat (b ^ m) φ →
+            have f := Lumen.DigitCenter.differenceTest b m φ;
+            Lumen.ProductTest.Small f ∧
+              Lumen.ProductTest.Flat (b ^ m) f ∧
+                Lumen.Parent.Centered (b ^ (m - 1)) ((2 * D + 1) * b) f ∧
+                  Lumen.Parent.input (Lumen.Smoothing.meshSize b m D) f ≤ 1
+'Lumen.DigitCenter.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.spectral : ∀ {b m D : ℕ} {φ : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < m →
+      0 < D →
+        Lumen.DigitCenter.UnitTest φ →
+          Lumen.ProductTest.Flat (b ^ m) φ →
+            have q := Lumen.Smoothing.meshSize b m D;
+            have f := Lumen.DigitCenter.differenceTest b m φ;
+            have c := Lumen.Spectrum.coeff q D f;
+            c (0, 0) = 0 ∧
+              ∑ k ∈ Lumen.ShellEnergy.box (D + 1), ‖c k‖ ^ 2 ≤ 1 ∧
+                Lumen.Parent.low q D (Lumen.Parent.radius b m) f ≤ 16 * Real.pi ^ 2 * ↑b ^ (2 - 4 * ↑m / 3)
+'Lumen.DigitCenter.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.repeat_value : ∀ {P r : ℕ} {φ : ℝ × ℝ → ℂ} {u j : Lumen.Parent.Idx},
+  0 < P →
+    0 < r →
+      Lumen.ProductTest.Flat P φ →
+        u ∈ Lumen.PolyTest.nodes P →
+          j ∈ Lumen.PolyTest.nodes r →
+            φ (Lumen.PolyTest.point (P * r) (Lumen.Parent.combine r u j)) = φ (Lumen.PolyTest.point P u)
+'Lumen.DigitCenter.repeat_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.DigitCenter.nested : ∀ (b r : ℕ) (u a j : Lumen.Parent.Idx),
+  Lumen.Parent.combine (b * r) u (Lumen.Parent.combine r a j) = Lumen.Parent.combine r (Lumen.Parent.combine b u a) j
+'Lumen.DigitCenter.nested' depends on axioms: [propext]
+@Lumen.DigitCenter.sample : ∀ {P b r : ℕ} {φ : ℝ × ℝ → ℂ} {u a j : Lumen.Parent.Idx},
+  0 < P →
+    0 < b →
+      0 < r →
+        Lumen.ProductTest.Flat (P * b) φ →
+          u ∈ Lumen.PolyTest.nodes P →
+            a ∈ Lumen.PolyTest.nodes b →
+              j ∈ Lumen.PolyTest.nodes r →
+                Lumen.DigitCenter.residual P b φ
+                    (Lumen.PolyTest.point (P * (b * r)) (Lumen.Parent.combine (b * r) u (Lumen.Parent.combine r a j))) =
+                  Lumen.DigitCenter.child P b φ u a - Lumen.DigitCenter.average P b φ u
+'Lumen.DigitCenter.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.parent_sum : ∀ {P b r : ℕ} {φ : ℝ × ℝ → ℂ} {u : Lumen.Parent.Idx},
+  0 < P →
+    0 < b →
+      0 < r →
+        Lumen.ProductTest.Flat (P * b) φ →
+          u ∈ Lumen.PolyTest.nodes P →
+            ∀ {A : Type u_1} [inst : AddCommMonoid A] (G : ℂ → A),
+              ∑ j ∈ Lumen.PolyTest.nodes (b * r),
+                  G
+                    (Lumen.DigitCenter.residual P b φ
+                      (Lumen.PolyTest.point (P * (b * r)) (Lumen.Parent.combine (b * r) u j))) =
+                (Lumen.PolyTest.nodes r).card •
+                  ∑ a ∈ Lumen.PolyTest.nodes b,
+                    G (Lumen.DigitCenter.child P b φ u a - Lumen.DigitCenter.average P b φ u)
+'Lumen.DigitCenter.parent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.child_sum : ∀ {b : ℕ} (P : ℕ),
+  0 < b →
+    ∀ (φ : ℝ × ℝ → ℂ) (u : Lumen.Parent.Idx),
+      ∑ a ∈ Lumen.PolyTest.nodes b, Lumen.DigitCenter.child P b φ u a =
+        ↑(Lumen.PolyTest.nodes b).card * Lumen.DigitCenter.average P b φ u
+'Lumen.DigitCenter.child_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.centered : ∀ {P b r : ℕ} {φ : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < b →
+      0 < r → Lumen.ProductTest.Flat (P * b) φ → Lumen.Parent.Centered P (b * r) (Lumen.DigitCenter.residual P b φ)
+'Lumen.DigitCenter.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.split_gap : ∀ {i : ℕ} {c γ : ℝ},
+  0 < γ →
+    100 * γ < min c (1 - 4 * c) →
+      ⌈100 / γ⌉₊ ≤ i → 0 < Lumen.Saving.splitIndex c i ∧ 2 - 4 * ↑(Lumen.Saving.splitIndex c i) / 3 ≤ -10 * γ * ↑i
+'Lumen.DigitCenter.split_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.prepared_test : ∀ {b : ℕ} {φ : ℝ × ℝ → ℂ} {i d : ℕ} {c γ N : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.DigitCenter.UnitTest φ →
+                      Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) φ →
+                        have m := Lumen.Saving.splitIndex c i;
+                        have D := Lumen.Saving.cutoff b i c γ;
+                        have f := Lumen.DigitCenter.differenceTest b m φ;
+                        have q := Lumen.Smoothing.meshSize b m D;
+                        have a := Lumen.Spectrum.coeff q D f;
+                        have F := Lumen.PolyTest.poly D a;
+                        have W := Lumen.NearVertex.window ξ N (1 / 2) (1 / 4);
+                        have Z := Lumen.Strips.points (Lumen.Saving.level b i c) N ξ;
+                        F = Lumen.ProductTest.smooth q D f ∧
+                          Lumen.ProductTest.Small F ∧
+                            (∀ (z w : ℝ × ℝ), ‖F z - F w‖ ≤ 8 * Real.pi * ↑D * (|z.1 - w.1| + |z.2 - w.2|)) ∧
+                              a (0, 0) = 0 ∧
+                                ∑ k ∈ Lumen.ShellEnergy.box (D + 1), ‖a k‖ ^ 2 ≤ 1 ∧
+                                  ∑ k ∈ Lumen.ShellEnergy.box (Lumen.Parent.radius b m + 1), ‖a k‖ ^ 2 ≤
+                                      16 * Real.pi ^ 2 * ↑b ^ (-10 * γ * ↑i) ∧
+                                    ∀ (G : ℤ → ℂ),
+                                      (∀ j ∈ W, ‖G j‖ ≤ 1) →
+                                        ‖Lumen.ProductTest.test W Z G F - Lumen.ProductTest.test W Z G f‖ ≤
+                                          (64 + 36 * Real.pi ^ 2) * ↑b ^ (-(γ * ↑i / 2))
+'Lumen.DigitCenter.prepared_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.child_bound : ∀ {P b : ℕ} {φ : ℝ × ℝ → ℂ} {u a : Lumen.Parent.Idx},
+  Lumen.DigitCenter.UnitTest φ →
+    u ∈ Lumen.PolyTest.nodes P → a ∈ Lumen.PolyTest.nodes b → ‖Lumen.DigitCenter.child P b φ u a‖ ≤ 1
+'Lumen.DigitCenter.child_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.mean_bound : ∀ {P b : ℕ} {φ : ℝ × ℝ → ℂ} {u : Lumen.Parent.Idx},
+  0 < b → Lumen.DigitCenter.UnitTest φ → u ∈ Lumen.PolyTest.nodes P → ‖Lumen.DigitCenter.average P b φ u‖ ≤ 1
+'Lumen.DigitCenter.mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.small : ∀ {P b : ℕ} {φ : ℝ × ℝ → ℂ},
+  0 < P → 0 < b → Lumen.DigitCenter.UnitTest φ → Lumen.ProductTest.Small (Lumen.DigitCenter.residual P b φ)
+'Lumen.DigitCenter.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.flat : ∀ {P b : ℕ} {φ : ℝ × ℝ → ℂ},
+  0 < b → Lumen.ProductTest.Flat (P * b) φ → Lumen.ProductTest.Flat (P * b) (Lumen.DigitCenter.residual P b φ)
+'Lumen.DigitCenter.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.variance : ∀ {b : ℕ} (P : ℕ),
+  0 < b →
+    ∀ (φ : ℝ × ℝ → ℂ) (u : Lumen.Parent.Idx),
+      ∑ a ∈ Lumen.PolyTest.nodes b, ‖Lumen.DigitCenter.child P b φ u a - Lumen.DigitCenter.average P b φ u‖ ^ 2 +
+          ↑(Lumen.PolyTest.nodes b).card * ‖Lumen.DigitCenter.average P b φ u‖ ^ 2 =
+        ∑ a ∈ Lumen.PolyTest.nodes b, ‖Lumen.DigitCenter.child P b φ u a‖ ^ 2
+'Lumen.DigitCenter.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.variance_bound : ∀ {P b : ℕ} {φ : ℝ × ℝ → ℂ} {u : Lumen.Parent.Idx},
+  0 < b →
+    Lumen.DigitCenter.UnitTest φ →
+      u ∈ Lumen.PolyTest.nodes P →
+        ∑ a ∈ Lumen.PolyTest.nodes b, ‖Lumen.DigitCenter.child P b φ u a - Lumen.DigitCenter.average P b φ u‖ ^ 2 ≤
+          ↑b ^ 2
+'Lumen.DigitCenter.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.DigitCenter.input_one : ∀ {P b r : ℕ} {φ : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < b →
+      0 < r →
+        Lumen.ProductTest.Flat (P * b) φ →
+          Lumen.DigitCenter.UnitTest φ → Lumen.Parent.input (P * (b * r)) (Lumen.DigitCenter.residual P b φ) ≤ 1
+'Lumen.DigitCenter.input_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.2 s, peak RSS 2.62 GiB (2747700 KiB), exit 0
+rc 0 end 2026-12-31T11:56:19Z

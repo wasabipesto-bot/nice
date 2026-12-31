@@ -1,0 +1,10 @@
+cases 144, largest cyclotomic order 360
+checks run: {'expansion': 144, 'square_poly': 144, 'square_zero': 144, 'support_in_box_2D': 144, 'grid_q1': 48, 'grid_q2': 48, 'grid_q3': 48, 'grid_q4': 48, 'corner_nonzero_2D': 70, 'grid_q5': 48, 'grid_q6': 48, 'conj_mutant_survived': 0}
+failures: none
+exact resonance beta=4, t=1/2, H=5: all pulses equal one: True
+mutant: move with minus sign, expansion still equal (expected False): False
+alias +-(2,0), H=1: q=4 equals diagonal: False ; q=5 equals diagonal: True
+  (by hand: q=4 mean 4, diagonal 2)
+half-period step, H=2: square_zero holds: True ; grid q=3 equals diagonal: True
+  H*pulse for k=(1,0): [0, 0] (zero vector means pulse = 0, so |A|^2 has mean 0, while mean|F|^2 = 1)
+D=2 random, H=3: grid q -> equals diagonal: {3: False, 4: False, 5: True, 6: True, 8: True}

@@ -1,0 +1,65 @@
+grid D=1 q=1 r=1: recovery failures 32 at 8 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=1 q=1 r=2: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=1 q=1 r=3: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=1 q=1 r=1: recovery failures 32 at 8 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=1 q=1 r=2: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=1 q=1 r=3: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=1 q=2 r=1: recovery failures 32 at 8 distinct k, of which interior (|k|<D): 0; column failures 0 of 4
+grid D=1 q=2 r=2: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 4
+grid D=1 q=2 r=3: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 4
+grid D=1 q=3 r=1: recovery failures 32 at 8 distinct k, of which interior (|k|<D): 0; column failures 0 of 9
+grid D=1 q=3 r=2: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 9
+grid D=1 q=3 r=3: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 9
+grid D=2 q=1 r=2: recovery failures 96 at 24 distinct k, of which interior (|k|<D): 8; column failures 0 of 1
+grid D=2 q=1 r=3: recovery failures 64 at 16 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=2 q=1 r=4: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=2 q=1 r=5: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=2 q=2 r=2: recovery failures 50 at 24 distinct k, of which interior (|k|<D): 8; column failures 0 of 4
+grid D=2 q=2 r=3: recovery failures 30 at 16 distinct k, of which interior (|k|<D): 0; column failures 0 of 4
+grid D=2 q=2 r=4: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 4
+grid D=2 q=2 r=5: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 4
+grid D=2 q=3 r=2: recovery failures 60 at 24 distinct k, of which interior (|k|<D): 8; column failures 0 of 9
+grid D=2 q=3 r=3: recovery failures 24 at 16 distinct k, of which interior (|k|<D): 0; column failures 0 of 9
+grid D=2 q=3 r=4: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 9
+grid D=2 q=3 r=5: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 9
+grid D=2 q=5 r=2: recovery failures 60 at 24 distinct k, of which interior (|k|<D): 8; column failures 0 of 25
+grid D=2 q=5 r=3: recovery failures 24 at 16 distinct k, of which interior (|k|<D): 0; column failures 0 of 25
+grid D=2 q=5 r=4: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 25
+grid D=2 q=5 r=5: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 25
+grid D=3 q=1 r=4: recovery failures 160 at 40 distinct k, of which interior (|k|<D): 16; column failures 0 of 1
+grid D=3 q=1 r=5: recovery failures 96 at 24 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=3 q=1 r=6: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=3 q=1 r=7: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=3 q=3 r=4: recovery failures 62 at 40 distinct k, of which interior (|k|<D): 16; column failures 0 of 9
+grid D=3 q=3 r=5: recovery failures 34 at 24 distinct k, of which interior (|k|<D): 0; column failures 0 of 9
+grid D=3 q=3 r=6: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 9
+grid D=3 q=3 r=7: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 9
+grid D=3 q=4 r=4: recovery failures 49 at 40 distinct k, of which interior (|k|<D): 16; column failures 0 of 16
+grid D=3 q=4 r=5: recovery failures 36 at 24 distinct k, of which interior (|k|<D): 0; column failures 0 of 16
+grid D=3 q=4 r=6: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 16
+grid D=3 q=4 r=7: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 16
+grid D=3 q=7 r=4: recovery failures 52 at 40 distinct k, of which interior (|k|<D): 16; column failures 0 of 49
+grid D=3 q=7 r=5: recovery failures 31 at 24 distinct k, of which interior (|k|<D): 0; column failures 0 of 49
+grid D=3 q=7 r=6: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 49
+grid D=3 q=7 r=7: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 49
+grid D=4 q=1 r=6: recovery failures 224 at 56 distinct k, of which interior (|k|<D): 24; column failures 0 of 1
+grid D=4 q=1 r=7: recovery failures 128 at 32 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=4 q=1 r=8: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=4 q=1 r=9: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 1
+grid D=4 q=4 r=6: recovery failures 66 at 56 distinct k, of which interior (|k|<D): 24; column failures 0 of 16
+grid D=4 q=4 r=7: recovery failures 42 at 32 distinct k, of which interior (|k|<D): 0; column failures 0 of 16
+grid D=4 q=4 r=8: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 16
+grid D=4 q=4 r=9: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 16
+grid D=4 q=5 r=6: recovery failures 76 at 56 distinct k, of which interior (|k|<D): 24; column failures 0 of 25
+grid D=4 q=5 r=7: recovery failures 41 at 32 distinct k, of which interior (|k|<D): 0; column failures 0 of 25
+grid D=4 q=5 r=8: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 25
+grid D=4 q=5 r=9: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 25
+grid D=4 q=9 r=6: recovery failures 67 at 56 distinct k, of which interior (|k|<D): 24; column failures 0 of 81
+grid D=4 q=9 r=7: recovery failures 39 at 32 distinct k, of which interior (|k|<D): 0; column failures 0 of 81
+grid D=4 q=9 r=8: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 81
+grid D=4 q=9 r=9: recovery failures 0 at 0 distinct k, of which interior (|k|<D): 0; column failures 0 of 81
+column at r=D-1: D=q=2 node (0,0): mean 1.000000 against 1/q^2 = 0.250000
+column at r=D-1: D=q=3 node (0,0): mean 0.308642 against 1/q^2 = 0.111111
+column at r=D-1: D=q=4 node (0,0): mean 0.140625 against 1/q^2 = 0.062500
+coefficients compared: 12940
+zero tests: exact 14013 numeric 0

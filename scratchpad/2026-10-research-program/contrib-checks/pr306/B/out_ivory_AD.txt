@@ -1,0 +1,6 @@
+A addresses: 5460 node/offset identities, 0 failures; coarsening on 13575 rationals in [-60,121), 0 failures; 4500 of them have a negative parent floor (a natural cast would send them to 0)
+D split_gap: 585 exact cases (c in (0,1/4), gamma up to 0.999999 of min(c,1-4c)/100, i from ceil(100/gamma)); failures 0; least room (-10*gi - (2-4m/3))/(gi) = 123.3002; largest (2-4m/3)/(gamma*i) = -133.3002 (the hypotheses give about -400/3 + 10/(3*gamma*i) >= -133.3)
+D at the excluded edge 100*gamma = min(c,1-4c): holds in 117/117 c-values; mutant i below ceil(100/gamma): a failing i found for 117 of 117 (c,gamma)
+D range: gamma < min(c,1-4c)/100 <= 1/500 gives ceil(100/gamma) >= 50001; i <= d <= floor(b/10) gives b >= 500010
+D generic spectral low bound below the total bound 1 from: b=2: m>=7 (value 0.9792, at m-1: 2.467); b=3: m>=5 (value 0.9372, at m-1: 4.055); b=4: m>=5 (value 0.2448, at m-1: 1.554); b=5: m>=4 (value 0.7388, at m-1: 6.317); b=10: m>=4 (value 0.0733, at m-1: 1.579); b=100: m>=3 (value 0.01579, at m-1: 7.33); b=500010: m>=2 (value 0.02507, at m-1: 9.948e+05) (double precision)
+DONE

@@ -1,0 +1,129 @@
+start 2026-12-31T11:56:21Z module Check308 (warningAsError)
+free: total 15 avail 14
+2e18f4defb34787548bdfe3f8da596001f171f6ec4b831651d6b546b1c492a40  mine/Check308.lean
+def Lumen.Translate.diagonal : ℕ → ℕ → ℝ → ℝ → (Lumen.Translate.Freq → ℂ) → ℝ :=
+fun D H β t a => ∑ k ∈ Lumen.ShellEnergy.box (D + 1), ‖a k‖ ^ 2 * ‖Lumen.Translate.pulse H β t k‖ ^ 2
+def Lumen.Translate.powerTest : ℕ → ℝ → (ℝ × ℝ → ℂ) → ℝ → ℝ × ℝ → ℂ :=
+fun H β F t z => ↑(‖Lumen.Translate.meanShift H β F t z‖ ^ 2)
+def Lumen.Translate.move : ℝ → ℝ → ℕ → ℝ × ℝ :=
+fun β t h => (↑h * β * (2 * t), ↑h * β * (3 * t ^ 2))
+def Lumen.Translate.meanShift : ℕ → ℝ → (ℝ × ℝ → ℂ) → ℝ → ℝ × ℝ → ℂ :=
+fun H β F t z => (∑ h ∈ Finset.range H, F (z + Lumen.Translate.move β t h)) / ↑H
+def Lumen.Translate.slope : ℤ × ℤ → ℝ → ℝ :=
+fun k t => ↑k.1 * (2 * t) + ↑k.2 * (3 * t ^ 2)
+def Lumen.Translate.pulse : ℕ → ℝ → ℝ → ℤ × ℤ → ℂ :=
+fun H β t k => Lumen.Fejer.block H (β * Lumen.Translate.slope k t) / ↑H
+def Lumen.Translate.shifted : ℕ → ℝ → ℝ → (ℤ × ℤ → ℂ) → ℤ × ℤ → ℂ :=
+fun H β t a k => a k * Lumen.Translate.pulse H β t k
+@[reducible] def Lumen.Translate.Freq : Type :=
+ℤ × ℤ
+def Lumen.Translate.pairs : ℕ → Finset ((ℤ × ℤ) × ℤ × ℤ) :=
+fun D => Lumen.ShellEnergy.box (D + 1) ×ˢ Lumen.ShellEnergy.box (D + 1)
+def Lumen.Translate.gap : Lumen.Translate.Freq × Lumen.Translate.Freq → Lumen.Translate.Freq :=
+fun p => p.1 - p.2
+def Lumen.Translate.squareCoeff : ℕ → (Lumen.Translate.Freq → ℂ) → Lumen.Translate.Freq → ℂ :=
+fun D a k => ∑ p ∈ Lumen.Translate.pairs D with Lumen.Translate.gap p = k, a p.1 * (starRingEnd ℂ) (a p.2)
+def Lumen.Translate.unitCoeff : ℕ → ℕ → ℝ → ℝ → (Lumen.Translate.Freq → ℂ) → Lumen.Translate.Freq → ℂ :=
+fun D H β t a k => Lumen.Translate.squareCoeff D (Lumen.Translate.shifted H β t a) k / 4
+Lumen.Translate.observed_quarter : ∀ (D H : ℕ) (β : ℝ) (a : Lumen.Translate.Freq → ℂ) (R N ξ w : ℝ) (τ : ℕ → ℝ),
+  (Lumen.PolyTest.observed R N ξ w fun j => Lumen.PolyTest.poly (2 * D) (Lumen.Translate.unitCoeff D H β (τ j) a)) =
+    (Lumen.PolyTest.observed R N ξ w fun j => Lumen.Translate.powerTest H β (Lumen.PolyTest.poly D a) (τ j)) / 4
+'Lumen.Translate.observed_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.target_quarter : ∀ (D H M : ℕ) (β : ℝ) (a : Lumen.Translate.Freq → ℂ) (N ξ w : ℝ) (τ : ℕ → ℝ),
+  (Lumen.PolyTest.target M N ξ w fun j =>
+      Lumen.PolyTest.torusMean (Lumen.PolyTest.poly (2 * D) (Lumen.Translate.unitCoeff D H β (τ j) a))) =
+    (Lumen.PolyTest.target M N ξ w fun j => ↑(Lumen.Translate.diagonal D H β (τ j) a)) / 4
+'Lumen.Translate.target_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Translate.frozen : ∀ {H b i d : ℕ} {N c γ : ℝ} {a : ℤ × ℤ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  0 < H →
+                    Lumen.ProductTest.Small (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                      ∀ (β ξ : ℝ) (τ : ℕ → ℝ),
+                        have D := Lumen.Saving.cutoff b i c γ;
+                        have M := Lumen.Saving.cells b i c γ;
+                        have w := Lumen.Saving.width M;
+                        ‖(Lumen.PolyTest.observed (Lumen.Saving.level b i c) N ξ w fun j =>
+                                Lumen.Translate.powerTest H β (Lumen.PolyTest.poly D a) (τ j)) -
+                              Lumen.PolyTest.target M N ξ w fun j => ↑(Lumen.Translate.diagonal D H β (τ j) a)‖ ≤
+                          4 * ↑b ^ (-5 * γ * ↑i)
+'Lumen.Translate.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.square_zero : ∀ (D : ℕ) (a : Lumen.Translate.Freq → ℂ),
+  Lumen.Translate.squareCoeff D a (0, 0) = ↑(∑ k ∈ Lumen.ShellEnergy.box (D + 1), ‖a k‖ ^ 2)
+'Lumen.Translate.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.power_poly : ∀ (D H : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  Lumen.Translate.powerTest H β (Lumen.PolyTest.poly D a) t =
+    Lumen.PolyTest.poly (2 * D) (Lumen.Translate.squareCoeff D (Lumen.Translate.shifted H β t a))
+'Lumen.Translate.power_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.power_dc : ∀ (D H : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  Lumen.Translate.squareCoeff D (Lumen.Translate.shifted H β t a) (0, 0) = ↑(Lumen.Translate.diagonal D H β t a)
+'Lumen.Translate.power_dc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.torus_mean : ∀ (D H : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  Lumen.PolyTest.torusMean (Lumen.Translate.powerTest H β (Lumen.PolyTest.poly D a) t) =
+    ↑(Lumen.Translate.diagonal D H β t a)
+'Lumen.Translate.torus_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Translate.grid_mean : ∀ {D q : ℕ},
+  2 * D < q →
+    ∀ (H : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ),
+      Lumen.PolyTest.quadrature q (Lumen.Translate.powerTest H β (Lumen.PolyTest.poly D a) t) =
+        ↑(Lumen.Translate.diagonal D H β t a)
+'Lumen.Translate.grid_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.phase : ∀ (k : ℤ × ℤ) (z : ℝ × ℝ) (β t : ℝ) (h : ℕ),
+  Lumen.PolyTest.character k (z + Lumen.Translate.move β t h) =
+    Lumen.PolyTest.character k z * Lumen.KL.wave (↑h * (β * Lumen.Translate.slope k t))
+'Lumen.Translate.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.expansion : ∀ (D H : ℕ) (β t : ℝ) (a : ℤ × ℤ → ℂ),
+  Lumen.Translate.meanShift H β (Lumen.PolyTest.poly D a) t = Lumen.PolyTest.poly D (Lumen.Translate.shifted H β t a)
+'Lumen.Translate.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Translate.mean_bound : ∀ {H : ℕ},
+  0 < H → ∀ {g : ℕ → ℂ} {B : ℝ}, (∀ j ∈ Finset.range H, ‖g j‖ ≤ B) → ‖(∑ j ∈ Finset.range H, g j) / ↑H‖ ≤ B
+'Lumen.Translate.mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Translate.pulse_bound : ∀ {H : ℕ}, 0 < H → ∀ (β t : ℝ) (k : ℤ × ℤ), ‖Lumen.Translate.pulse H β t k‖ ≤ 1
+'Lumen.Translate.pulse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Translate.small : ∀ {H : ℕ},
+  0 < H →
+    ∀ {F : ℝ × ℝ → ℂ},
+      Lumen.ProductTest.Small F → ∀ (β t : ℝ), Lumen.ProductTest.Small (Lumen.Translate.meanShift H β F t)
+'Lumen.Translate.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.gap_mem : ∀ (D : ℕ),
+  ∀ p ∈ Lumen.Translate.pairs D, Lumen.Translate.gap p ∈ Lumen.ShellEnergy.box (2 * D + 1)
+'Lumen.Translate.gap_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.cross : ∀ (u v : Lumen.Translate.Freq) (z : ℝ × ℝ),
+  Lumen.PolyTest.character u z * (starRingEnd ℂ) (Lumen.PolyTest.character v z) = Lumen.PolyTest.character (u - v) z
+'Lumen.Translate.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.pair_sum : ∀ (D : ℕ) (a : Lumen.Translate.Freq → ℂ) (z : ℝ × ℝ),
+  ↑(‖Lumen.PolyTest.poly D a z‖ ^ 2) =
+    ∑ p ∈ Lumen.Translate.pairs D, a p.1 * (starRingEnd ℂ) (a p.2) * Lumen.PolyTest.character (Lumen.Translate.gap p) z
+'Lumen.Translate.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.square_poly : ∀ (D : ℕ) (a : Lumen.Translate.Freq → ℂ) (z : ℝ × ℝ),
+  ↑(‖Lumen.PolyTest.poly D a z‖ ^ 2) = Lumen.PolyTest.poly (2 * D) (Lumen.Translate.squareCoeff D a) z
+'Lumen.Translate.square_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.unit_poly : ∀ (D H : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ) (z : ℝ × ℝ),
+  Lumen.PolyTest.poly (2 * D) (Lumen.Translate.unitCoeff D H β t a) z =
+    Lumen.Translate.powerTest H β (Lumen.PolyTest.poly D a) t z / 4
+'Lumen.Translate.unit_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.unit_mean : ∀ (D H : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  Lumen.PolyTest.torusMean (Lumen.PolyTest.poly (2 * D) (Lumen.Translate.unitCoeff D H β t a)) =
+    ↑(Lumen.Translate.diagonal D H β t a) / 4
+'Lumen.Translate.unit_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Translate.power_norm : ∀ (H : ℕ) (β : ℝ) (F : ℝ × ℝ → ℂ) (t : ℝ) (z : ℝ × ℝ),
+  ‖Lumen.Translate.powerTest H β F t z‖ = ‖Lumen.Translate.meanShift H β F t z‖ ^ 2
+'Lumen.Translate.power_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Translate.unit_family : ∀ {D H : ℕ} {a : ℤ × ℤ → ℂ},
+  0 < H →
+    Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+      ∀ (β : ℝ) (M : ℕ) (τ : ℕ → ℝ), Lumen.PolyTest.Bounded M (2 * D) fun i => Lumen.Translate.unitCoeff D H β (τ i) a
+'Lumen.Translate.unit_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Translate.diagonal_bound : ∀ {H : ℕ},
+  0 < H →
+    ∀ (D : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ),
+      Lumen.Translate.diagonal D H β t a ≤ ∑ k ∈ Lumen.ShellEnergy.box (D + 1), ‖a k‖ ^ 2
+'Lumen.Translate.diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.62 GiB (2744516 KiB), exit 0
+rc 0 end 2026-12-31T11:56:23Z

@@ -1,0 +1,12 @@
+control alias +-(2,0) order 4: mean 4: holds
+control alias +-(2,0) order 5: mean 2: holds
+control unit wave H=2 half step: A == 0: True
+configs 315; fields 1190 (skipped 0); largest field order 420; exact checks 64267, failures 0; exact resonances 2632; grid-mean exactness checks (q>2D) 945
+mutant sq: fails at 1848 of 4620 points
+mutant conj: fails at 3218 of 4620 points
+mutant box: fails at 3277 of 4340 points
+mutant P: fails at 1785 of 4620 points
+mutant H2: fails at 3415 of 3465 points
+mutant sign: fails at 1563 of 4620 points
+mutant q=2D: grid mean differs from diagonal in 119 of 245 cases
+elapsed 8.4 s

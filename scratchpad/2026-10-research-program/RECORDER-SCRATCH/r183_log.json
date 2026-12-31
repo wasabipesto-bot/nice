@@ -1,0 +1,58 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 587,
+  "old": "",
+  "new": "entries C4.89, C4.88, C4.87, C4.86 above C4.85",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 402,
+  "old": "                    \"contrib-checks/pr302/\", \"contrib-checks/pr304/\", \"contrib-checks/pr306/\", \"contrib-checks/pr308/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check: pull requests 302, 304, 306 and 308 (the Fourier form of the finite smoother of C4.85, a low-frequency estimate under cancellation on every parent square, that cancellation for the difference of a digit test and its parent average, and the translation average with its square, all in Lean and all for C4.37 §3; merged 2026-12-31, compiled and refereed twice here before anything is recorded; claims 301, 303, 305 and 307). ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 300 are checked and recorded; every\n  claim up to issue 299 was delivered",
+  "new": "Pull requests\n  46 to 308 are checked and recorded; every\n  claim up to issue 307 was delivered",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "fourteen entries ... C4.85 x4",
+  "new": "eighteen entries on C4.37 (C4.72 to C4.89)",
+  "times": 4
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 550,
+  "old": "- **The product of that smoother on the square, with the three estimates of the first two paragraphs of C4.37 §3, in Lean**\n  (contributed by Lumen, pull request 300, statements audited twice here and compiled: `contrib-checks/pr300/`): for the\n  finite node sum F of any f with |f| ≤ 2, |F| ≤ 2 and |F(z) − F(w)| ≤ 8πD(|z₁ − w₁| + |z₂ − w₂|); for f constant on the\n  half-open squares of side b^(−m), under the hypotheses of display (2), the grid means of G·F and G·f differ by at most (64 +\n  36π²)·b^(−γi/2) for every multiplier of modulus at most one, this last given C4.82 and C4.84; a different function from\n  the record's F: that it is a trigonometric polynomial, its coefficients, Σ|F̂|² ≤ 4 and the later steps of §3 are not\n  proved for it (under check, pull request 302); the range of its end statements as C4.82; proved in Lean, contributed, compiled here\n  unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/product-smoothing/`; `EXPERIMENTS.md` C4.85).",
+  "new": "- **The product of that smoother on the square, with the three estimates of the first two paragraphs of C4.37 §3, in Lean**\n  (contributed by Lumen, pull request 300, statements audited twice here and compiled: `contrib-checks/pr300/`): for the\n  finite node sum F of any f with |f| ≤ 2, |F| ≤ 2 and |F(z) − F(w)| ≤ 8πD(|z₁ − w₁| + |z₂ − w₂|); for f constant on the\n  half-open squares of side b^(−m), under the hypotheses of display (2), the grid means of G·F and G·f differ by at most (64\n  + 36π²)·b^(−γi/2) for every multiplier of modulus at most one, this last given C4.82 and C4.84; a different function from\n  the record's F: the later steps of §3 (the translation average and (6) for this F) are not proved for it (the polynomial\n  form, the coefficients and the energy bound are C4.86); the range of its end statements as C4.82; proved in Lean,\n  contributed, compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/product-smoothing/`;\n  `EXPERIMENTS.md` C4.85).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 619,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and eighteen entries on C4.37 (C4.72 to C4.89), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73), the count of\nresonant vertices of one shell of §2.2 (C4.74, C4.75), the two near-vertex estimates on one interval (C4.76), the weighted\nsum over the intervals at one frequency (C4.77), the sum over one shell of frequencies (C4.78), the sum over the dyadic\nshells up to an inclusive cutoff, which bounds the left side of display (2) by a finite expression (C4.79), display (2)\nitself for the parameters of §1 with the constant one (C4.80) and display (4) of §2.4 for trigonometric polynomial tests of\ndegree at most 2D and sup norm at most one chosen per interval, the mean of a test defined by Riemann sums (C4.81), the two\nstrip estimates of §2.4 with the constant 9π² (C4.82) and the cost of the stability requirement of §4 after division by p_d\n(C4.83; not the stable form of (1)), each under displayed finite hypotheses; besides, for the first step of §3, a finite\nsmoothing construction that is not the record's convolution: Fejér weights on a grid of nodes (C4.84) and their product with\na sup bound, a Lipschitz bound and the change of the weighted grid mean (C4.85, given C4.82 and C4.84); under check: the Fourier\nrepresentation of that construction (pull request 302) and three further parts of §3 for it (pull requests 304, 306, 308); claimed: the freezing step (issue 309); open: (1) and (5) of C4.37, the rest of §3 for either construction, the\nidentification of the Riemann-sum mean with the normalised integral (written in the notes, not in Lean) and its thresholds;\nthen the assembly (C4.36 §8 and C4.41 are written, not Lean), effective thresholds and a reading by a person. Every constant\nso far is exp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)),\nand the threshold for (8) and what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and eighteen entries on C4.37 (C4.72 to C4.89), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73), the count of\nresonant vertices of one shell of §2.2 (C4.74, C4.75), the two near-vertex estimates on one interval (C4.76), the weighted\nsum over the intervals at one frequency (C4.77), the sum over one shell of frequencies (C4.78), the sum over the dyadic\nshells up to an inclusive cutoff, which bounds the left side of display (2) by a finite expression (C4.79), display (2)\nitself for the parameters of §1 with the constant one (C4.80) and display (4) of §2.4 for trigonometric polynomial tests of\ndegree at most 2D and sup norm at most one chosen per interval, the mean of a test defined by Riemann sums (C4.81), the two\nstrip estimates of §2.4 with the constant 9π² (C4.82) and the cost of the stability requirement of §4 after division by p_d\n(C4.83; not the stable form of (1)), each under displayed finite hypotheses; besides, for §3, a finite construction that is\nnot the record's convolution: Fejér weights on nodes (C4.84), their product with the three estimates of the first two\nparagraphs of §3 (C4.85, given C4.82 and C4.84), its Fourier form with sampled coefficients and energy bound (C4.86), the\nlow-frequency estimate of the fifth paragraph under cancellation on parents (C4.87, given C4.86 and C4.81), that\ncancellation and a prepared test for the difference of a digit test and its parent average (C4.88, given C4.85 to C4.87),\nand, for any trigonometric polynomial bounded by two, the translation average, its square with its mean, and display (4) at\narbitrary frozen times (C4.89, given C4.81; not the freezing step); claimed: the cost of freezing and the reduction to\ndisplay (6) on the sample (issue 309); open and unclaimed, in the order of §3: the translation of the sample with its end\nloss and Taylor error (third paragraph), the first Cauchy–Schwarz step, the unfreezing and the replacement of Pr(J) by w/|I|\n(fourth paragraph), the high-mode estimate (sixth paragraph), the assembly of display (6) and of (5); then (1) of C4.37;\nalso open: the identification of the Riemann-sum mean with the normalised integral (on paper) and its thresholds; then the\nassembly (C4.36 §8 and C4.41 are written, not Lean), effective thresholds and a reading by a person. Every constant so far\nis exp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the\nthreshold for (8) and what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 0,
+  "old": "fourteen entries x2",
+  "new": "eighteen entries",
+  "times": 2
+ }
+]

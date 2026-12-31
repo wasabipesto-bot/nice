@@ -1,0 +1,42 @@
+part1: 936 comparisons (expansion, square, C0 = diagonal, grid means q = 2D+1, 2D+2), irrational beta and t incl. negative t and t outside I, z outside the unit square: max residual 1.34e-76, grid max 4.2e-78; q = 2D grid mean differs from the diagonal in 24 of 24 random cases
+part2 RS product, l1 = 4: 60 random (H, beta, t, z): max |F| 1.634082, max |A|^2/4 0.623799
+part2 random l1 = 2, D=2: 60 random (H, beta, t, z): max |F| 1.029105, max |A|^2/4 0.171268
+part2 random l1 = 2, D=1: 60 random (H, beta, t, z): max |F| 1.712399, max |A|^2/4 0.331316
+part2 2e(z1): 60 random (H, beta, t, z): max |F| 2.000000, max |A|^2/4 1.000000
+part2 equality: F = 2e(z1), H = 3, beta*2t = 1: |A|^2/4 = 1.000000000000000
+part2 mutant Small-with-3: |A|^2/4 = 2.25 (> 1: Bounded fails)
+part2 mutant quarter dropped: |A|^2 = 4.0 (> 1: Bounded fails)
+part2 H = 1: |diagonal - sum|a|^2| = 0
+part3 single mode M=2 N=161/3 xi=2/7 R=5 counts=[7, 6]: obs-target -1e-80, obs-equal-weight target 0.0384615, sqrt(mass) 2.29
+part3 single mode M=2 N=161/3 xi=2/7 R=5 counts=[7, 6]: obs-target -1e-80, obs-equal-weight target 0.0384615, sqrt(mass) 3.507
+part3 single mode M=2 N=403/2 xi=-5/3 R=37/2 counts=[25, 25]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 1.576
+part3 single mode M=2 N=403/2 xi=-5/3 R=37/2 counts=[25, 25]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 2.069
+part3 single mode M=2 N=1201/3 xi=1/3 R=250 counts=[50, 50]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 0.7131
+part3 single mode M=2 N=1201/3 xi=1/3 R=250 counts=[50, 50]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 1.241
+part3 single mode M=2 N=97 xi=0 R=97 counts=[12, 12]: obs-target -4e-80, obs-equal-weight target -4e-80, sqrt(mass) 1.475
+part3 single mode M=2 N=97 xi=0 R=97 counts=[12, 12]: obs-target -4e-80, obs-equal-weight target -4e-80, sqrt(mass) 2.442
+part3 single mode M=2 N=2001/5 xi=7/2 R=3/2 counts=[50, 50]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 3.782
+part3 single mode M=2 N=2001/5 xi=7/2 R=3/2 counts=[50, 50]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 5.558
+part3 single mode M=3 N=161/3 xi=2/7 R=5 counts=[5, 4, 4]: obs-target 0, obs-equal-weight target 0.025641, sqrt(mass) 2.802
+part3 single mode M=3 N=161/3 xi=2/7 R=5 counts=[5, 4, 4]: obs-target 0, obs-equal-weight target 0.025641, sqrt(mass) 4.316
+part3 single mode M=3 N=403/2 xi=-5/3 R=37/2 counts=[17, 16, 17]: obs-target 0, obs-equal-weight target 0.0133333, sqrt(mass) 1.769
+part3 single mode M=3 N=403/2 xi=-5/3 R=37/2 counts=[17, 16, 17]: obs-target 0, obs-equal-weight target 0.0133333, sqrt(mass) 2.352
+part3 single mode M=3 N=1201/3 xi=1/3 R=250 counts=[34, 33, 33]: obs-target 0, obs-equal-weight target 0.00333333, sqrt(mass) 0.7999
+part3 single mode M=3 N=1201/3 xi=1/3 R=250 counts=[34, 33, 33]: obs-target 0, obs-equal-weight target 0.00333333, sqrt(mass) 1.446
+part3 single mode M=3 N=97 xi=0 R=97 counts=[8, 8, 8]: obs-target 3e-80, obs-equal-weight target 1e-80, sqrt(mass) 1.608
+part3 single mode M=3 N=97 xi=0 R=97 counts=[8, 8, 8]: obs-target 3e-80, obs-equal-weight target 1e-80, sqrt(mass) 2.909
+part3 single mode M=3 N=2001/5 xi=7/2 R=3/2 counts=[33, 34, 33]: obs-target 0, obs-equal-weight target -0.00666667, sqrt(mass) 4.263
+part3 single mode M=3 N=2001/5 xi=7/2 R=3/2 counts=[33, 34, 33]: obs-target 0, obs-equal-weight target -0.00666667, sqrt(mass) 6.515
+part3 single mode M=5 N=161/3 xi=2/7 R=5 counts=[3, 2, 3, 3, 2]: obs-target 0, obs-equal-weight target 0.0153846, sqrt(mass) 3.534
+part3 single mode M=5 N=161/3 xi=2/7 R=5 counts=[3, 2, 3, 3, 2]: obs-target 0, obs-equal-weight target 0.0153846, sqrt(mass) 5.579
+part3 single mode M=5 N=403/2 xi=-5/3 R=37/2 counts=[10, 10, 10, 10, 10]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 2.003
+part3 single mode M=5 N=403/2 xi=-5/3 R=37/2 counts=[10, 10, 10, 10, 10]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 2.971
+part3 single mode M=5 N=1201/3 xi=1/3 R=250 counts=[20, 20, 20, 20, 20]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 1.192
+part3 single mode M=5 N=1201/3 xi=1/3 R=250 counts=[20, 20, 20, 20, 20]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 1.992
+part3 single mode M=5 N=97 xi=0 R=97 counts=[5, 5, 5, 4, 5]: obs-target 1e-80, obs-equal-weight target 0.025, sqrt(mass) 2.274
+part3 single mode M=5 N=97 xi=0 R=97 counts=[5, 5, 5, 4, 5]: obs-target 1e-80, obs-equal-weight target 0.025, sqrt(mass) 3.812
+part3 single mode M=5 N=2001/5 xi=7/2 R=3/2 counts=[20, 20, 20, 20, 20]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 4.635
+part3 single mode M=5 N=2001/5 xi=7/2 R=3/2 counts=[20, 20, 20, 20, 20]: obs-target 0, obs-equal-weight target 0, sqrt(mass) 7.657
+part3: 20 grids (7 with unequal cell counts), 120 families; identity obs - target = sum P_s sum_(l!=0) C_l S_s(l)/4 within 4.8e-80; discrepancy |obs-target|^2 <= mass fails in 0; largest ratio 0.002544
+part3 mutant equal weights 1/M: target changed in 32 families; |obs - target'|^2 <= mass fails in 0; largest ratio 0.002544
+elapsed 13.7 s

@@ -1,0 +1,19 @@
+E witness route against explicit f by direct 2-D DFT (P=2,b=2,r=3,D=3,T=1): low/input direct 0.368597610624, witness 0.368597610624, |diff| = 8.24E-27; largest |Re parent sum| of the explicit f = 8.20E-59
+   P=2 b=2 r=8 D=12 T=1: largest low/input = 0.683296; low/((T/P)^2 input) = 2.73318; (4piT/P)^2 = 39.47842 holds: True
+   P=4 b=2 r=4 D=12 T=1: largest low/input = 0.173957; low/((T/P)^2 input) = 2.78330; (4piT/P)^2 = 9.86960 holds: True
+   P=8 b=2 r=2 D=12 T=1: largest low/input = 0.051715; low/((T/P)^2 input) = 3.30977; (4piT/P)^2 = 2.46740 holds: True
+   P=12 b=2 r=2 D=20 T=1: largest low/input = 0.027282; low/((T/P)^2 input) = 3.92865; (4piT/P)^2 = 1.09662 holds: True
+   P=16 b=2 r=2 D=24 T=1: largest low/input = 0.016051; low/((T/P)^2 input) = 4.10918; (4piT/P)^2 = 0.61685 holds: True
+   P=32 b=2 r=1 D=30 T=1: largest low/input = 0.004200; low/((T/P)^2 input) = 4.30036; (4piT/P)^2 = 0.15421 holds: True
+   P=64 b=2 r=1 D=60 T=1: largest low/input = 0.001126; low/((T/P)^2 input) = 4.61163; (4piT/P)^2 = 0.03855 holds: True
+   P=32 b=2 r=2 D=40 T=2: largest low/input = 0.015500; low/((T/P)^2 input) = 3.96811; (4piT/P)^2 = 0.61685 holds: True
+   P=64 b=2 r=1 D=60 T=3: largest low/input = 0.008792; low/((T/P)^2 input) = 4.00131; (4piT/P)^2 = 0.34698 holds: True
+   P=13 b=2 r=4 D=40 T=1: largest low/input = 0.025832; low/((T/P)^2 input) = 4.36558; (4piT/P)^2 = 0.93440 holds: True
+   P=3 b=3 r=4 D=20 T=1: largest low/input = 0.371611; low/((T/P)^2 input) = 3.34450; (4piT/P)^2 = 17.54596 holds: True
+   P=25 b=2 r=2 D=50 T=2: largest low/input = 0.026266; low/((T/P)^2 input) = 4.10404; (4piT/P)^2 = 1.01065 holds: True
+E largest attained low/((T/P)^2*input) over all centred cell-constant f: 4.61163 at (64, 2, 1, 60, 1); 16pi^2 = 157.9137 (room factor 34.2); mutant constant 16pi^2/b^2 (P = b^m in place of b^(m-1)) is below it for b >= 6
+E record form b=2 m=7 D=25 q=6528 T=radius=5: witness ratio 1.97601; scaled to |phi|<=1: input=0.36510 low=0.00440335; bound 16pi^2 b^(2-4m/3) = 0.979189 (holds True); mutant 16pi^2 b^(-4m/3) = 0.244797 (holds True)
+E record form b=5 m=3 D=50 q=12625 T=radius=5: witness ratio 3.66843; scaled to |phi|<=1: input=0.18568 low=0.0272469; bound 16pi^2 b^(2-4m/3) = 6.31655 (holds True); mutant 16pi^2 b^(-4m/3) = 0.252662 (holds True)
+E record form b=6 m=3 D=60 q=26136 T=radius=6: witness ratio 3.85913; scaled to |phi|<=1: input=0.18396 low=0.0197203; bound 16pi^2 b^(2-4m/3) = 4.38649 (holds True); mutant 16pi^2 b^(-4m/3) = 0.121847 (holds True)
+E record form b=3 m=5 D=30 q=14823 T=radius=6: witness ratio 2.35227; scaled to |phi|<=1: input=0.22806 low=0.00294361; bound 16pi^2 b^(2-4m/3) = 0.937247 (holds True); mutant 16pi^2 b^(-4m/3) = 0.104139 (holds True)
+DONE
