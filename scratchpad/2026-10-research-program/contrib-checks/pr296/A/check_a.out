@@ -1,0 +1,10 @@
+1. letter k<d equals the textbook first d fractional digits (x in [0,1], b-adic hits incl.): 24096 cases
+2. carry (and its converse) on 39709 ordered pairs; 396 pairs where a = b^d y exactly (weak <= needed); converse fails only at y = 1: 12 pairs
+3. failed_digit on 87372 pairs with a letter change; 19006 of them reach the lattice point a = B (wrap-around)
+4. powers: largest (u^q - t^q)/(u - t) on a 1/64 mesh: q=2: 127/64, q=3: 12097/4096 (sup 2 and 3; Lean uses 4)
+5. unstable => in a strip of width 4Rb^-s: 12300 sample points (s = 2d, 2d+1 and d); prefix changes before the last letter: 2908; containment failures only at s = d: 0
+6. witness t=142/239: digits [[1, 0, 0], [1, 0, 1], [0, 1, 2], [0, 2, 0]]; distances of fract(9t^q) to thirds [Fraction(26782, 171363), Fraction(1534246, 13651919)] (both > 1/9: True)
+7. scale at s = 2d fails only for small d: failing (b, d, gamma) for gamma in (1, 1/2), b in (2, 3), d <= 11: [(2, 1, 1), (2, 1, Fraction(1, 2)), (2, 2, 1), (2, 2, Fraction(1, 2)), (2, 3, 1), (3, 1, 1), (3, 1, Fraction(1, 2)), (3, 2, 1)]
+8. normaliser p_d >= 4^-d on 33752 triples (2 <= b <= 160, 1 <= d <= b//10, ceil(3b/4) <= n <= b); first failure with 2b <= 4n: (10, 1, 5); with d <= b/4: (24, 6, 18); 4^d p_d at 10d = b, n = ceil(3b/4): [(10, 1, 8, 2.24), (20, 2, 15, 3.276), (100, 10, 75, 204.89479509135256), (160, 16, 120, 4552.091567864504)]
+9. sizes: no admissible (gamma, d) gives a bound < 1 at b <= 16^500 = 10^602.0600; with d = b//10 and gamma -> 1/500 the least b is 16^500 + e, e ~ 44867 to first order; at gamma = 1/501: d = 50100: least b ~ 10^603.3031, d -> b/10: b just above 16^501 = 10^603.2641; threshold(1/501, 1) = ceil((4+36 pi^2)^1002) ~ 10^2560.5751; general: threshold(gamma,1) ~ 10^(5.1109/gamma)
+10. contributed controls: 192 windows, 168 with b^d > sample count; square changes 61, cube changes 42, changes within the first d-1 letters (both slots) 19; falling-factorial triples for 10 <= b <= 120: 14174

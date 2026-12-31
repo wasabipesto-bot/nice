@@ -1,0 +1,153 @@
+start 2026-12-31T06:02:10Z module Check294 (warningAsError)
+free: total 15 avail 14
+b35d110ae92d0520abba74e2cd591dfb603791712602d04f3a51882a4eb762e3  mine/Check294.lean
+def Lumen.Strips.axis : Bool → ℝ × ℝ → ℝ :=
+fun v x => if v = true then x.2 else x.1
+def Lumen.Strips.harmonic : Bool → ℕ → ℤ × ℤ :=
+fun v n => if v = true then (0, ↑n) else (↑n, 0)
+def Lumen.Strips.modes : Finset ℤ → (ℤ → ℝ × ℝ) → ℕ → ℝ → Prop :=
+fun s z L ε =>
+  ∀ k ∈ Lumen.ShellEnergy.box (L + 1), k ≠ (0, 0) → ‖∑ j ∈ s, Lumen.PolyTest.character k (z j)‖ ≤ ↑s.card * ε
+def Lumen.Strips.points : ℝ → ℝ → ℝ → ℤ → ℝ × ℝ :=
+fun R N ξ j => Lumen.PolyTest.torus (Lumen.PolyTest.curve R (Lumen.NearVertex.sample ξ N j))
+def Lumen.Strips.spike : ℤ × ℤ → ℤ × ℤ → ℂ :=
+fun k p => if p = k then 1 else 0
+def Lumen.Strips.probability : ℝ → ℝ → ℝ → ℕ → ℝ → ℝ :=
+fun R N ξ B δ =>
+  have s := Lumen.NearVertex.window ξ N (1 / 2) (1 / 4);
+  ↑(Lumen.Strips.boundary s (Lumen.Strips.points R N ξ) B δ).card / ↑s.card
+def Lumen.Strips.closeTo : ℕ → ℝ → ℝ → Prop :=
+fun B δ x => ∃ a, |x - ↑a / ↑B| ≤ δ
+def Lumen.Strips.boundary : Finset ℤ → (ℤ → ℝ × ℝ) → ℕ → ℝ → Finset ℤ :=
+fun s z B δ => {j ∈ s | Lumen.Strips.closeTo B δ (z j).1 ∨ Lumen.Strips.closeTo B δ (z j).2}
+@Lumen.Strips.harmonic_mem : ∀ {L n : ℕ} (v : Bool),
+  0 < n → n ≤ L → Lumen.Strips.harmonic v n ∈ Lumen.ShellEnergy.box (L + 1) ∧ Lumen.Strips.harmonic v n ≠ (0, 0)
+'Lumen.Strips.harmonic_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.moment_le : ∀ {s : Finset ℤ} {z : ℤ → ℝ × ℝ} {B L : ℕ} {ε : ℝ},
+  Lumen.Strips.modes s z L ε →
+    ∀ (v : Bool),
+      0 < B →
+        ∀ {h : ℕ}, 0 < h → h * B ≤ L → ‖Lumen.Fejer.moment s (fun j => ↑B * Lumen.Strips.axis v (z j)) h‖ ≤ ↑s.card * ε
+'Lumen.Strips.moment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.sum_le : ∀ {s : Finset ℤ} {z : ℤ → ℝ × ℝ} {B L H : ℕ} {ε : ℝ},
+  Lumen.Strips.modes s z L ε →
+    ∀ (v : Bool),
+      0 < B →
+        0 ≤ ε →
+          (H - 1) * B ≤ L →
+            ∑ h ∈ Finset.Ico 1 H, ‖Lumen.Fejer.moment s (fun j => ↑B * Lumen.Strips.axis v (z j)) h‖ ≤
+              ↑H * (↑s.card * ε)
+'Lumen.Strips.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.simplify_bound : ∀ {H : ℕ} {ε Y S : ℝ},
+  0 ≤ S →
+    0 < H →
+      0 < Y → Y ≤ 16 * ↑H → ε ≤ 1 / Y → Real.pi ^ 2 / (4 * ↑H) * (S + 2 * (↑H * (S * ε))) ≤ 9 / 2 * Real.pi ^ 2 * S / Y
+'Lumen.Strips.simplify_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.counted : ∀ {s : Finset ℤ} {z : ℤ → ℝ × ℝ} {B L H : ℕ} {ε δ Y : ℝ},
+  Lumen.Strips.modes s z L ε →
+    ∀ (v : Bool),
+      0 < B →
+        0 < H →
+          (H - 1) * B ≤ L →
+            0 ≤ ε →
+              ε ≤ 1 / Y →
+                0 < Y →
+                  Y ≤ 16 * ↑H →
+                    ↑B * δ ≤ 1 / (2 * ↑H) →
+                      ↑(Lumen.Fejer.hits s (fun j => ↑B * Lumen.Strips.axis v (z j)) (↑B * δ)).card ≤
+                        9 / 2 * Real.pi ^ 2 * ↑s.card / Y
+'Lumen.Strips.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.spike_poly : ∀ {L : ℕ} {k : ℤ × ℤ},
+  k ∈ Lumen.ShellEnergy.box (L + 1) →
+    ∀ (x : ℝ × ℝ), Lumen.PolyTest.poly L (Lumen.Strips.spike k) x = Lumen.PolyTest.character k x
+'Lumen.Strips.spike_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.unnormalize : ∀ {s : Finset ℤ} {ε : ℝ} {f : ℤ → ℂ},
+  ‖(∑ j ∈ s, f j) / ↑s.card‖ ≤ ε → ‖∑ j ∈ s, f j‖ ≤ ↑s.card * ε
+'Lumen.Strips.unnormalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.record_modes : ∀ {i d b : ℕ} {N c γ : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.Strips.modes (Lumen.NearVertex.window ξ N (1 / 2) (1 / 4))
+                      (Lumen.Strips.points (Lumen.Saving.level b i c) N ξ) (2 * Lumen.Saving.cutoff b i c γ)
+                      (↑b ^ (-5 * γ * ↑i))
+'Lumen.Strips.record_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.probability_bound : ∀ {B : ℕ} {N ξ δ Y R : ℝ},
+  ↑(Lumen.Strips.boundary (Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)) (Lumen.Strips.points R N ξ) B δ).card ≤
+      9 * Real.pi ^ 2 * ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card / Y →
+    0 < Y → Lumen.Strips.probability R N ξ B δ ≤ 9 * Real.pi ^ 2 / Y
+'Lumen.Strips.probability_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.by_scale : ∀ {B i d b : ℕ} {N δ c γ y : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    0 < B →
+                      B ≤ b ^ Lumen.Saving.splitIndex c i →
+                        4 ≤ y →
+                          y ≤ γ * ↑i →
+                            ↑B * δ ≤ 4 / ↑b ^ y →
+                              Lumen.Strips.probability (Lumen.Saving.level b i c) N ξ B δ ≤ 9 * Real.pi ^ 2 * ↑b ^ (-y)
+'Lumen.Strips.by_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.fine : ∀ {i d b : ℕ} {N c γ : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.Strips.probability (Lumen.Saving.level b i c) N ξ (b ^ Lumen.Saving.splitIndex c i)
+                        (↑b ^ (-↑(Lumen.Saving.splitIndex c i) - γ * ↑i / 2)) ≤
+                      9 * Real.pi ^ 2 * ↑b ^ (-(γ * ↑i / 2))
+'Lumen.Strips.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.coarse : ∀ {i d b : ℕ} {N c γ : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.Strips.probability (Lumen.Saving.level b i c) N ξ 1 (4 * ↑b ^ (-(γ * ↑i))) ≤
+                      9 * Real.pi ^ 2 * ↑b ^ (-(γ * ↑i))
+'Lumen.Strips.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.rescale : ∀ {B : ℕ} {δ x : ℝ}, 0 < B → Lumen.Strips.closeTo B δ x → Lumen.Fejer.Near (↑B * δ) (↑B * x)
+'Lumen.Strips.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.both : ∀ {s : Finset ℤ} {z : ℤ → ℝ × ℝ} {B L H : ℕ} {ε δ Y : ℝ},
+  Lumen.Strips.modes s z L ε →
+    0 < B →
+      0 < H →
+        (H - 1) * B ≤ L →
+          0 ≤ ε →
+            ε ≤ 1 / Y →
+              0 < Y →
+                Y ≤ 16 * ↑H →
+                  ↑B * δ ≤ 1 / (2 * ↑H) → ↑(Lumen.Strips.boundary s z B δ).card ≤ 9 * Real.pi ^ 2 * ↑s.card / Y
+'Lumen.Strips.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.length_bounds : ∀ {Y : ℝ}, 16 ≤ Y → 0 < ⌊Y / 8⌋₊ ∧ Y ≤ 16 * ↑⌊Y / 8⌋₊ ∧ 8 * ↑⌊Y / 8⌋₊ ≤ Y
+'Lumen.Strips.length_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Strips.strips : ∀ {s : Finset ℤ} {z : ℤ → ℝ × ℝ} {B L : ℕ} {ε δ Y : ℝ},
+  Lumen.Strips.modes s z L ε →
+    0 < B →
+      16 ≤ Y →
+        ↑B * Y ≤ ↑L →
+          ↑B * δ ≤ 4 / Y → 0 ≤ ε → ε ≤ 1 / Y → ↑(Lumen.Strips.boundary s z B δ).card ≤ 9 * Real.pi ^ 2 * ↑s.card / Y
+'Lumen.Strips.strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.62 GiB (2742060 KiB), exit 0
+rc 0 end 2026-12-31T06:02:12Z

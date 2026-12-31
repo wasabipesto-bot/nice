@@ -1,0 +1,4 @@
+windows 192 sparse 168 square changes 61 cube changes 42 changes within the first d-1 letters 19 outside toy strip 0
+falling-factorial grid size (10<=b<=120, 1<=d<=b//10, ceil(3b/4)<=n<=b): 14174
+b=2,d=4,t=3/4-1/256,h=2^-8: 2^4 (t+h)^2 = 9 letters (1, 0, 0, 0) -> (1, 0, 0, 1) ; open window [t,t+h) end: (1, 0, 0, 0)
+b=3,d=3,t=9/13,h=3^-6: 9t^3 = 6561/2197 frac 2167/2197 dist to (1/3)Z 30/2197 <= 1/9: True ; cube letters (0, 2, 2) -> (1, 0, 0)

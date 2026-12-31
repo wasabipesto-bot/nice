@@ -1,0 +1,12 @@
+ln(9 pi^2) = 4.48668434903501973107
+least b, admissible gamma (limit 1/500), d = floor(b/10): b = 2^2000 + 44867
+   margins at K-1, K: -0.00008434903, 0.000015650964
+   log10 b = 602.05999132
+   at b <= 2^2000: 4/b^(gamma/2) > 1 for every gamma < 1/500, so the bound exceeds 9 pi^2 > 1
+   at the least depth d = 50001 (gamma -> 1/500) the bound is < 1 iff b > 2^2000 (9pi^2)^(1000/50001): log10 = 602.09896139
+least b at gamma = 1/501: b = 2^2004 + 44957, log10 b = 603.26411131, margins -0.00005760252, 0.000042197871
+   at b = that value and d = 50100 = ceil(100*501): ln(1/Bound) = -4.4866843490350 (bound > 1)
+threshold(1/501, 1) = ceil((4+36pi^2)^1002), 4+36pi^2 = 359.3057584392, log10 = 2560.575105866
+   log10 of the bound at b = threshold, d = 50100: -97863.6011855
+   (4+36pi^2)^(2/gamma) at gamma -> 1/500: log10 = 2555.464177511
+width: s = 2d gives b^(d(1-gamma/2)) >= 4 with d(1-gamma/2) > 49988 at the least d; least s that works: s >= d(1+gamma/2) + log_b 4

@@ -1,0 +1,44 @@
+D  probes at B=3, d=1/40: closed union [0, 1, 2, 3, 4, 5], open union [0] (exact boundary hits lost), first coordinate only [0, 1, 2, 3, 5] (probe 4, hit only in coordinate 2, lost); probe 5 hit in both, counted once; probe 3 = 1 - d hit through a = B (wraparound); probe 6 just outside: not counted
+D  B=1: distances to 0 and to 1 both counted; empty sample: count 0 <= 0 (Lean's probability is 0/0 = 0)
+D  window(0, N=1) and window(1/2, N=2) are empty: strips/by_scale hold trivially there
+   [deg done at 0 s]
+M1 harmonic outside the box: Y=100, L=100, B=101, lattice q=101: count 10201 of n=10201, bound 9pi^2 n/Y = 9061.2: FAILS (as it must)
+M1b (H-1)B = L+1 (one step outside): largest count*Y/(pi^2 n) on lattices 1.758 < 9: cannot fail here (room)
+M1c L=100, Y=100, lattice q=101 with shifts: the smallest B that beats 9pi^2 n/Y is (101, 101, 10201) (B, hits per coordinate, union); strips asks B <= L/Y = 1, the argument needs (H-1)B = 11B <= 100, i.e. B <= 9
+M2 the kernel step F_H(eta) >= 4H/pi^2 holds up to eta* > 1/(2H): H=2: eta*·2H=1.121328; H=3: eta*·2H=1.048993; H=5: eta*·2H=1.016857; H=12: eta*·2H=1.002868; H=100: eta*·2H=1.000041; H=10000: eta*·2H=1.000000 (equality only in the limit H -> infinity): room above 1/(2H), small for large H
+M2b lattice failures of Fejer.count begin at H=5: eta*2H=1.667 (q=6, k=1); H=12: eta*2H=1.714 (q=14, k=1); H=50: eta*2H=1.667 (q=60, k=1); just above 1/(2H) none: room for lattices
+M3 Y=15.99: H=floor(Y/8)=1 (Y<8: H=0, Fejer.count's 0<H fails); 9pi^2/Y = 5.56 >= 1, so the conclusion is trivially true for every Y <= 9pi^2 = 88.83: cannot fail (room), strips is empty there
+M4 H=floor(Y/4): B d = 4/Y <= 1/(2H) fails for 1984 of 1984 integer Y in [16,2000) (all); on the lattice q=H, eta=1/H the Fejer bound pi^2 n/(4H) is beaten by 3n/H: the step fails
+M4b H=floor(Y/16): Y <= 16H fails for 1860 of 1984 integer Y (every Y not a multiple of 16); the argument then gives at most (pi^2/2)(Y/H + 2) <= 17 pi^2 per Y, not 9 pi^2
+M5 least constant the generic argument gives (H=floor(Y/8), eps=1/Y, Y on a 1/1000 grid in [16,400)): 6.4997 pi^2 at Y=23.999 (sup 6.5 pi^2 as Y->24-); with eps=0: (pi^2/2)Y/H <= 6 pi^2; for large Y it tends to 5 pi^2 (eps=1/Y) and 4 pi^2 (eps=0)
+M8 smallest record parameters (b=500010, i=d=50001, gamma=100/50001, c=1/5, m=10000, gamma i=100): B*b^y <= 2D holds for B up to 2 * b^m at y = gamma i (by_scale asks B <= b^m: room factor 2), and for B up to 2 b^(m+50) at the fine y = 50
+M9 y > gamma i with B = b^m: the box condition b^(m+y) <= 2D holds up to y = gamma i + log_b 2 = 100.0528; eps = b^(-5 gamma i) <= b^(-y) up to y = 5 gamma i = 500; with B = 1 (coarse) both hold up to y = 500
+M10 eps = Y^(-1/2) (Y=10^4, B=1, L=10^4): lattice 10001^2 plus 1010303 points at (0,0): every nonzero box mode is 1010303 = 0.01000 n <= n/100; count 1170255 = 0.01158 n > 9pi^2/Y = 0.00888: FAILS (as it must); needs Y > (9pi^2)^2 = 7890, met by b^(gamma i/2) >= 2^50 in the record's range
+   [mut done at 3 s]
+T1 Fejer.count at eta = 1/(2H), curve samples: 768 cases, 0 failures, largest hits/bound 0.4953
+   [t1 done at 4 s]
+T3 vanishing modes (product lattices q x q, q > L = ceil(BY), width at equality Bd = 4/Y): 108 cases, 0 failures, largest count*Y/(pi^2 n) = 1.7533 at B,Y,q,shift,count,n = (2, Fraction(257, 2), 258, Fraction(0, 1), 8964, 66564)
+T3b product formula confirmed by enumeration on 3 cases; sampled box modes vanish to 1e-59 at 70 digits
+   [t3 done at 18 s]
+T4 rank-one lattices z=(a/q, ga/q) with no nonzero box mode (B=1, 5366 lattices): largest count*Y/(pi^2 n) = 1.4185 at Y,q,g,count = (Fraction(24, 1), 840, 28, 490)
+   [t4 done at 56 s]
+T2 strips on curve samples (eps computed): 14 cases with hypotheses met, 4 with eps > 1/16 (statement vacuous), 0 failures, largest count*Y/(pi^2 n) = 1.380 (bound 9)
+  R=1000001/3 N=48000 xi=0 n=12000 L=16 B=1: eps=0.0258 (k=(3, 0)) Y=16.00 count=9038 (c1=6060, c2=5977) bound=66619.8 ratio count*Y/(pi^2 n)=1.221
+  R=1000001/3 N=48000 xi=0 n=12000 L=16 B=2: eps=0.0258 -> Y<16, hypotheses fail
+  R=1000001/3 N=48000 xi=0 n=12000 L=24 B=1: eps=0.0295 (k=(18, -10)) Y=24.00 count=6614 (c1=3974, c2=3943) bound=44413.2 ratio count*Y/(pi^2 n)=1.340
+  R=1000001/3 N=48000 xi=0 n=12000 L=24 B=2: eps=0.0295 -> Y<16, hypotheses fail
+  R=1000001/3 N=48000 xi=0 n=12000 L=32 B=1: eps=0.0295 (k=(18, -10)) Y=32.00 count=5090 (c1=2865, c2=2928) bound=33309.9 ratio count*Y/(pi^2 n)=1.375
+  R=1000001/3 N=48000 xi=0 n=12000 L=32 B=2: eps=0.0295 (k=(18, -10)) Y=16.00 count=8870 (c1=5822, c2=5910) bound=66619.8 ratio count*Y/(pi^2 n)=1.198
+  R=111111 N=48001/2 xi=-4/3 n=6000 L=16 B=1: eps=0.0363 (k=(9, -5)) Y=16.00 count=4538 (c1=3039, c2=3014) bound=33309.9 ratio count*Y/(pi^2 n)=1.226
+  R=111111 N=48001/2 xi=-4/3 n=6000 L=24 B=1: eps=0.0363 (k=(9, -5)) Y=24.00 count=3370 (c1=2061, c2=1982) bound=22206.6 ratio count*Y/(pi^2 n)=1.366
+  R=1048576 N=40000 xi=1/2 n=10000 L=16 B=1: eps=0.0288 (k=(3, 9)) Y=16.00 count=7578 (c1=5027, c2=5066) bound=55516.5 ratio count*Y/(pi^2 n)=1.228
+  R=1048576 N=40000 xi=1/2 n=10000 L=24 B=1: eps=0.0288 (k=(3, 9)) Y=24.00 count=5675 (c1=3383, c2=3441) bound=37011.0 ratio count*Y/(pi^2 n)=1.380
+  R=123457 N=120001/3 xi=85/2 n=10000 L=16 B=1: eps=0.0229 (k=(9, 4)) Y=16.00 count=7507 (c1=4989, c2=5057) bound=55516.5 ratio count*Y/(pi^2 n)=1.217
+  R=123457 N=120001/3 xi=85/2 n=10000 L=16 B=2: eps=0.0229 -> Y<16, hypotheses fail
+  R=123457 N=120001/3 xi=85/2 n=10000 L=24 B=1: eps=0.0282 (k=(18, -9)) Y=24.00 count=5501 (c1=3255, c2=3328) bound=37011.0 ratio count*Y/(pi^2 n)=1.338
+  R=123457 N=120001/3 xi=85/2 n=10000 L=24 B=2: eps=0.0282 -> Y<16, hypotheses fail
+  R=123457 N=120001/3 xi=85/2 n=10000 L=32 B=1: eps=0.0282 (k=(18, -9)) Y=32.00 count=4254 (c1=2424, c2=2461) bound=27758.3 ratio count*Y/(pi^2 n)=1.379
+  R=123457 N=120001/3 xi=85/2 n=10000 L=32 B=2: eps=0.0282 (k=(18, -9)) Y=16.00 count=7411 (c1=4906, c2=4900) bound=55516.5 ratio count*Y/(pi^2 n)=1.201
+  R=10000000/11 N=44000 xi=7/11 n=11000 L=16 B=1: eps=0.0230 (k=(12, 0)) Y=16.00 count=8251 (c1=5530, c2=5526) bound=61068.2 ratio count*Y/(pi^2 n)=1.216
+  R=10000000/11 N=44000 xi=7/11 n=11000 L=24 B=1: eps=0.0252 (k=(16, -19)) Y=24.00 count=6113 (c1=3723, c2=3646) bound=40712.1 ratio count*Y/(pi^2 n)=1.351
+   [t2 done at 76 s]

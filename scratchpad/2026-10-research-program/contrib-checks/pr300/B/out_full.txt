@@ -1,0 +1,135 @@
+== 1. kernel closed form against the expansion, D <= 9, rational t
+max |closed form - expansion| = 1.075e-73
+== 6. same_floor exhaustively on exact rationals, and its mutants
+pairs (x, node) tested: 305021
+  failures, as stated: 0
+  failures, a = B dropped: 1992
+  failures, a = 0 dropped: 975
+  failures, open strips: 0
+  failures, Far strict: 0
+  failures, x outside [0,1) (x+1): 16476
+  failures, B = 1 as stated: 0
+== 2. sup_bound and lipschitz (direct q^2 sums; adverse data f_j = 2 sgn(W_j(z) - W_j(w)))
+D=1 q=1 largest adverse Lipschitz ratio 0.000000 (8pi = 25.132741)
+D=1 q=2 largest adverse Lipschitz ratio 0.000000 (8pi = 25.132741)
+D=2 q=2 largest adverse Lipschitz ratio 6.283185 (8pi = 25.132741)
+D=3 q=3 largest adverse Lipschitz ratio 6.535236 (8pi = 25.132741)
+D=3 q=7 largest adverse Lipschitz ratio 4.497950 (8pi = 25.132741)
+D=4 q=9 largest adverse Lipschitz ratio 4.836798 (8pi = 25.132741)
+D=5 q=5 largest adverse Lipschitz ratio 6.703400 (8pi = 25.132741)
+D=5 q=33 largest adverse Lipschitz ratio 4.669481 (8pi = 25.132741)
+D=6 q=52 largest adverse Lipschitz ratio 4.699772 (8pi = 25.132741)
+D=8 q=20 largest adverse Lipschitz ratio 4.823313 (8pi = 25.132741)
+D=12 q=25 largest adverse Lipschitz ratio 5.354782 (8pi = 25.132741)
+D=16 q=33 largest adverse Lipschitz ratio 5.410819 (8pi = 25.132741)
+D=24 q=49 largest adverse Lipschitz ratio 5.464784 (8pi = 25.132741)
+max |F| on osc data: 2.000000000000
+== 3. local_error on exact points (grouped sums; direct sums cross-checked)
+B=1 D=5 q=5 rho=1/8: 441 points per datum, 272 on the union, 64 on both; max |F-f|*D*rho off strips = 0.000000 (64/(D rho) = 102.400000)
+B=2 D=3 q=3 rho=1/16: 961 points per datum, 637 on the union, 169 on both; max |F-f|*D*rho off strips = 0.668754 (64/(D rho) = 341.333333)
+B=2 D=3 q=14 rho=1/16: 961 points per datum, 637 on the union, 169 on both; max |F-f|*D*rho off strips = 0.339926 (64/(D rho) = 341.333333)
+B=3 D=5 q=33 rho=1/36: 1681 points per datum, 1240 on the union, 400 on both; max |F-f|*D*rho off strips = 0.277740 (64/(D rho) = 460.800000)
+B=3 D=5 q=7 rho=1/10: 1681 points per datum, 1456 on the union, 676 on both; max |F-f|*D*rho off strips = 0.646780 (64/(D rho) = 128.000000)
+B=4 D=6 q=52 rho=1/20: 2601 points per datum, 2025 on the union, 729 on both; max |F-f|*D*rho off strips = 0.346752 (64/(D rho) = 213.333333)
+B=2 D=7 q=30 rho=1/9: 961 points per datum, 765 on the union, 289 on both; max |F-f|*D*rho off strips = 0.273700 (64/(D rho) = 82.285714)
+B=5 D=12 q=25 rho=1/25: 3721 points per datum, 2992 on the union, 1156 on both; max |F-f|*D*rho off strips = 0.431265 (64/(D rho) = 133.333333)
+B=2 D=128 q=514 rho=1/5: 49 points per datum, 40 on the union, 16 on both; max |F-f|*D*rho off strips = 0.402928 (64/(D rho) = 2.500000)
+B=2 D=256 q=514 rho=1/5: 49 points per datum, 40 on the union, 16 on both; max |F-f|*D*rho off strips = 0.403310 (64/(D rho) = 1.250000)
+B=2 D=512 q=514 rho=1/5: 49 points per datum, 40 on the union, 16 on both; max |F-f|*D*rho off strips = 0.460331 (64/(D rho) = 0.625000)
+B=2 D=512 q=600 rho=1/5: 49 points per datum, 40 on the union, 16 on both; max |F-f|*D*rho off strips = 0.403540 (64/(D rho) = 0.625000)
+B=3 D=300 q=301 rho=1/8: 36 points per datum, 36 on the union, 36 on both; max |F-f|*D*rho off strips = 0.000000 (64/(D rho) = 1.706667)
+== 5. the contributed controls recomputed by own code (their parameters; R = 8)
+curve cases 96, uneven thirds 48, adverse error > 1e-5 in 48, largest adverse LHS/RHS 0.003720
+edge cases 64: union hits 60, double hits 36
+D=512 q=514 z=(Fraction(1, 4), Fraction(1, 4)): strip=False |F-f|=2.135e-03  64/(D rho)=0.625000
+D=512 q=514 z=(Fraction(1, 4), Fraction(3, 4)): strip=False |F-f|=2.135e-03  64/(D rho)=0.625000
+D=512 q=514 z=(Fraction(3, 4), Fraction(1, 4)): strip=False |F-f|=2.135e-03  64/(D rho)=0.625000
+D=512 q=514 z=(Fraction(3, 4), Fraction(3, 4)): strip=False |F-f|=2.135e-03  64/(D rho)=0.625000
+== 4. grid_error on shifted curve samples, multipliers 1, i^j and the conjugate phase of the error
+B=1 D=4 q=4 rho=1/10 R=4 N=50 xi=0: #W=13 thirds=[5, 4, 4] boundary=6 adverse=0.000000 one=0.000000 i^j=0.000000 RHS=161.846154
+B=1 D=4 q=4 rho=1/10 R=4 N=173/3 xi=-7/4: #W=14 thirds=[5, 5, 4] boundary=6 adverse=0.000000 one=0.000000 i^j=0.000000 RHS=161.714286
+B=1 D=4 q=4 rho=1/10 R=9 N=50 xi=3/5: #W=12 thirds=[4, 4, 4] boundary=4 adverse=0.000000 one=0.000000 i^j=0.000000 RHS=161.333333
+B=1 D=4 q=4 rho=1/10 R=9 N=173/3 xi=23: #W=15 thirds=[5, 5, 5] boundary=5 adverse=0.000000 one=0.000000 i^j=0.000000 RHS=161.333333
+B=1 D=4 q=4 rho=1/10 R=16 N=61 xi=-1/2: #W=16 thirds=[6, 5, 5] boundary=6 adverse=0.000000 one=0.000000 i^j=0.000000 RHS=161.500000
+B=1 D=4 q=4 rho=1/10 R=25 N=401/7 xi=5/3: #W=15 thirds=[5, 5, 5] boundary=4 adverse=0.000000 one=0.000000 i^j=0.000000 RHS=161.066667
+B=2 D=3 q=3 rho=1/16 R=4 N=50 xi=0: #W=13 thirds=[5, 4, 4] boundary=7 adverse=1.177870 one=0.603407 i^j=0.549393 RHS=343.487179
+B=2 D=3 q=3 rho=1/16 R=4 N=173/3 xi=-7/4: #W=14 thirds=[5, 5, 4] boundary=5 adverse=1.226272 one=0.664144 i^j=0.334624 RHS=342.761905
+B=2 D=3 q=3 rho=1/16 R=9 N=50 xi=3/5: #W=12 thirds=[4, 4, 4] boundary=7 adverse=1.289285 one=0.789604 i^j=0.499903 RHS=343.666667
+B=2 D=3 q=3 rho=1/16 R=9 N=173/3 xi=23: #W=15 thirds=[5, 5, 5] boundary=8 adverse=0.962182 one=0.576434 i^j=0.224388 RHS=343.466667
+B=2 D=3 q=3 rho=1/16 R=16 N=61 xi=-1/2: #W=16 thirds=[6, 5, 5] boundary=7 adverse=0.781546 one=0.381752 i^j=0.173960 RHS=343.083333
+B=2 D=3 q=3 rho=1/16 R=25 N=401/7 xi=5/3: #W=15 thirds=[5, 5, 5] boundary=6 adverse=0.981997 one=0.452742 i^j=0.089075 RHS=342.933333
+B=2 D=3 q=14 rho=1/16 R=4 N=50 xi=0: #W=13 thirds=[5, 4, 4] boundary=7 adverse=0.976582 one=0.160156 i^j=0.548150 RHS=343.487179
+B=2 D=3 q=14 rho=1/16 R=4 N=173/3 xi=-7/4: #W=14 thirds=[5, 5, 4] boundary=5 adverse=0.988512 one=0.315385 i^j=0.376519 RHS=342.761905
+B=2 D=3 q=14 rho=1/16 R=9 N=50 xi=3/5: #W=12 thirds=[4, 4, 4] boundary=7 adverse=1.028714 one=0.161353 i^j=0.374393 RHS=343.666667
+B=2 D=3 q=14 rho=1/16 R=9 N=173/3 xi=23: #W=15 thirds=[5, 5, 5] boundary=8 adverse=1.009085 one=0.248382 i^j=0.243762 RHS=343.466667
+B=2 D=3 q=14 rho=1/16 R=16 N=61 xi=-1/2: #W=16 thirds=[6, 5, 5] boundary=7 adverse=0.976189 one=0.360987 i^j=0.184606 RHS=343.083333
+B=2 D=3 q=14 rho=1/16 R=25 N=401/7 xi=5/3: #W=15 thirds=[5, 5, 5] boundary=6 adverse=0.842098 one=0.129684 i^j=0.076509 RHS=342.933333
+B=3 D=5 q=33 rho=1/36 R=4 N=50 xi=0: #W=13 thirds=[5, 4, 4] boundary=2 adverse=1.111600 one=0.395557 i^j=0.324880 RHS=461.415385
+B=3 D=5 q=33 rho=1/36 R=4 N=173/3 xi=-7/4: #W=14 thirds=[5, 5, 4] boundary=4 adverse=1.123089 one=0.499953 i^j=0.084896 RHS=461.942857
+B=3 D=5 q=33 rho=1/36 R=9 N=50 xi=3/5: #W=12 thirds=[4, 4, 4] boundary=4 adverse=0.983257 one=0.443265 i^j=0.536050 RHS=462.133333
+B=3 D=5 q=33 rho=1/36 R=9 N=173/3 xi=23: #W=15 thirds=[5, 5, 5] boundary=4 adverse=1.026428 one=0.375026 i^j=0.212482 RHS=461.866667
+B=3 D=5 q=33 rho=1/36 R=16 N=61 xi=-1/2: #W=16 thirds=[6, 5, 5] boundary=6 adverse=1.039381 one=0.578274 i^j=0.422989 RHS=462.300000
+B=3 D=5 q=33 rho=1/36 R=25 N=401/7 xi=5/3: #W=15 thirds=[5, 5, 5] boundary=5 adverse=1.118522 one=0.282829 i^j=0.241299 RHS=462.133333
+B=3 D=5 q=5 rho=1/36 R=4 N=50 xi=0: #W=13 thirds=[5, 4, 4] boundary=2 adverse=1.086648 one=0.246558 i^j=0.140828 RHS=461.415385
+B=3 D=5 q=5 rho=1/36 R=4 N=173/3 xi=-7/4: #W=14 thirds=[5, 5, 4] boundary=4 adverse=1.374435 one=0.514579 i^j=0.269023 RHS=461.942857
+B=3 D=5 q=5 rho=1/36 R=9 N=50 xi=3/5: #W=12 thirds=[4, 4, 4] boundary=4 adverse=0.981394 one=0.335485 i^j=0.550147 RHS=462.133333
+B=3 D=5 q=5 rho=1/36 R=9 N=173/3 xi=23: #W=15 thirds=[5, 5, 5] boundary=4 adverse=1.062858 one=0.496474 i^j=0.066718 RHS=461.866667
+B=3 D=5 q=5 rho=1/36 R=16 N=61 xi=-1/2: #W=16 thirds=[6, 5, 5] boundary=6 adverse=0.799230 one=0.506312 i^j=0.110320 RHS=462.300000
+B=3 D=5 q=5 rho=1/36 R=25 N=401/7 xi=5/3: #W=15 thirds=[5, 5, 5] boundary=5 adverse=1.164029 one=0.412382 i^j=0.202715 RHS=462.133333
+B=4 D=6 q=52 rho=1/20 R=4 N=50 xi=0: #W=13 thirds=[5, 4, 4] boundary=9 adverse=1.102218 one=0.114139 i^j=0.574476 RHS=216.102564
+B=4 D=6 q=52 rho=1/20 R=4 N=173/3 xi=-7/4: #W=14 thirds=[5, 5, 4] boundary=8 adverse=1.052262 one=0.257690 i^j=0.400750 RHS=215.619048
+B=4 D=6 q=52 rho=1/20 R=9 N=50 xi=3/5: #W=12 thirds=[4, 4, 4] boundary=9 adverse=1.099065 one=0.224413 i^j=0.140426 RHS=216.333333
+B=4 D=6 q=52 rho=1/20 R=9 N=173/3 xi=23: #W=15 thirds=[5, 5, 5] boundary=11 adverse=1.061137 one=0.472697 i^j=0.221334 RHS=216.266667
+B=4 D=6 q=52 rho=1/20 R=16 N=61 xi=-1/2: #W=16 thirds=[6, 5, 5] boundary=10 adverse=1.001923 one=0.440801 i^j=0.170821 RHS=215.833333
+B=4 D=6 q=52 rho=1/20 R=25 N=401/7 xi=5/3: #W=15 thirds=[5, 5, 5] boundary=8 adverse=0.961414 one=0.436432 i^j=0.130162 RHS=215.466667
+B=2 D=7 q=31 rho=1/9 R=4 N=50 xi=0: #W=13 thirds=[5, 4, 4] boundary=7 adverse=0.592426 one=0.108456 i^j=0.367691 RHS=84.439560
+B=2 D=7 q=31 rho=1/9 R=4 N=173/3 xi=-7/4: #W=14 thirds=[5, 5, 4] boundary=9 adverse=0.569050 one=0.234941 i^j=0.142968 RHS=84.857143
+B=2 D=7 q=31 rho=1/9 R=9 N=50 xi=3/5: #W=12 thirds=[4, 4, 4] boundary=10 adverse=0.642593 one=0.192510 i^j=0.246958 RHS=85.619048
+B=2 D=7 q=31 rho=1/9 R=9 N=173/3 xi=23: #W=15 thirds=[5, 5, 5] boundary=11 adverse=0.611098 one=0.164665 i^j=0.185065 RHS=85.219048
+B=2 D=7 q=31 rho=1/9 R=16 N=61 xi=-1/2: #W=16 thirds=[6, 5, 5] boundary=12 adverse=0.483098 one=0.164846 i^j=0.186204 RHS=85.285714
+B=2 D=7 q=31 rho=1/9 R=25 N=401/7 xi=5/3: #W=15 thirds=[5, 5, 5] boundary=9 adverse=0.454705 one=0.111523 i^j=0.078962 RHS=84.685714
+B=2 D=512 q=514 rho=1/5 R=4 N=50 xi=0: #W=13 thirds=[5, 4, 4] boundary=12 adverse=0.011253 one=0.005532 i^j=0.008803 RHS=4.317308
+B=2 D=512 q=514 rho=1/5 R=4 N=173/3 xi=-7/4: #W=14 thirds=[5, 5, 4] boundary=14 adverse=0.012959 one=0.007280 i^j=0.007219 RHS=4.625000
+B=2 D=512 q=514 rho=1/5 R=9 N=50 xi=3/5: #W=12 thirds=[4, 4, 4] boundary=12 adverse=0.007941 one=0.002934 i^j=0.004110 RHS=4.625000
+B=2 D=512 q=514 rho=1/5 R=9 N=173/3 xi=23: #W=15 thirds=[5, 5, 5] boundary=15 adverse=0.009751 one=0.003538 i^j=0.001217 RHS=4.625000
+B=2 D=512 q=514 rho=1/5 R=16 N=61 xi=-1/2: #W=16 thirds=[6, 5, 5] boundary=15 adverse=0.007374 one=0.002858 i^j=0.003415 RHS=4.375000
+B=2 D=512 q=514 rho=1/5 R=25 N=401/7 xi=5/3: #W=15 thirds=[5, 5, 5] boundary=15 adverse=0.005718 one=0.001418 i^j=0.001226 RHS=4.625000
+B=2 D=256 q=514 rho=1/5 R=4 N=50 xi=0: #W=13 thirds=[5, 4, 4] boundary=12 adverse=0.091972 one=0.073517 i^j=0.084247 RHS=4.942308
+B=2 D=256 q=514 rho=1/5 R=4 N=173/3 xi=-7/4: #W=14 thirds=[5, 5, 4] boundary=14 adverse=0.027189 one=0.015770 i^j=0.015084 RHS=5.250000
+B=2 D=256 q=514 rho=1/5 R=9 N=50 xi=3/5: #W=12 thirds=[4, 4, 4] boundary=12 adverse=0.025380 one=0.005753 i^j=0.015228 RHS=5.250000
+B=2 D=256 q=514 rho=1/5 R=9 N=173/3 xi=23: #W=15 thirds=[5, 5, 5] boundary=15 adverse=0.033341 one=0.013516 i^j=0.003761 RHS=5.250000
+B=2 D=256 q=514 rho=1/5 R=16 N=61 xi=-1/2: #W=16 thirds=[6, 5, 5] boundary=15 adverse=0.073891 one=0.064377 i^j=0.065219 RHS=5.000000
+B=2 D=256 q=514 rho=1/5 R=25 N=401/7 xi=5/3: #W=15 thirds=[5, 5, 5] boundary=15 adverse=0.012110 one=0.003471 i^j=0.003055 RHS=5.250000
+grid cases: 150
+empty sample: window(0, 1) = [] -> both means 0 (Lean: x/0 = 0), LHS 0 <= RHS
+== 7. mutants of the assignment
+(a) cell condition dropped, z=(Fraction(1, 4), Fraction(1, 4)) off strips=True: |F-f|=2.000000 vs 64/(D rho)=0.625000
+(a) cell condition dropped, z=(Fraction(250001, 1000000), Fraction(3, 4)) off strips=True: |F-f|=1.996583 vs 64/(D rho)=0.625000
+(a') f constant on CLOSED squares: adjacent closed squares share edges, so f is constant on [0,1)^2: the hypothesis is stronger, the statement cannot fail (room)
+(a'') cells (a/B,(a+1)/B] instead of [a/B,(a+1)/B): max |F-f| off strips 0.002264 <= 0.625000 (room: only open cells are used)
+(b) |f| <= 3, f = 3: |F| = 3.000000000000 > 2: sup_bound fails
+(c) corner sample, |G| = 1 adverse: 3.999985 <= RHS 4.625000; |G| = 2 adverse: 7.999970 > RHS: fails
+(d) q = D - 1, D=2, f = 2, z = node 0: |F| = 8.000000000000 (2(1+2/D)^2 = 8.000000000000)
+(d) q = D - 1, D=3, f = 2, z = node 0: |F| = 5.555555555556 (2(1+2/D)^2 = 5.555555555556)
+(d) q = D - 1, D=8, f = 2, z = node 0: |F| = 3.125000000000 (2(1+2/D)^2 = 3.125000000000)
+(d) q = D - 1, D=30, f = 2, z = node 0: |F| = 2.275555555556 (2(1+2/D)^2 = 2.275555555556)
+(e) B=1, f=2 on the square, -2 outside (Small, Flat 1); z=(3/2,1/4) strip=False: |F-f|=4.000000 vs RHS 0.625000: fails
+(f) z=(Fraction(1, 4), Fraction(499999, 1000000)): on strip 1: False, on strip 2: True; |F-f|=3.992141; one-strip RHS (first coordinate) 0.625000: fails
+(g) open strips: at distance exactly rho the error is 0.004435 <= 64/(D rho) = 0.625000: cannot fail (room)
+B=1: |F-f| = 9.265e-78 (exact 0 up to the arithmetic)
+tie: q=32, rho=1/16, z1=5/32: nodes not Far = [4, 5, 6] (3/32 and 7/32 at distance exactly rho are Far)
+== summary
+  mass_dev: 1.334e-71
+  kernel_dev: 1.075e-73
+  direct_vs_cells: 4.260e-77
+  max sup |F| (osc data) = 2.000000000 at (1, 1, (Fraction(0, 1), Fraction(0, 1)))
+  max lipschitz ratio 2*sum|dW|/(D|dz|_1) (adverse data) vs 8pi = 6.703400445 at (5, 5, (Fraction(1, 2), Fraction(0, 1)), (Fraction(1, 1000000000000), Fraction(0, 1)))
+  max lipschitz ratio |dF|/(D|dz|_1) (osc flat data) = 6.287372897 at (3, 3, (Fraction(1, 2), Fraction(0, 1)), (Fraction(1, 1000000000000), Fraction(0, 1)))
+  max translation ratio sum|dw|/(D|dx|) vs 4pi (298, given) = 3.351700222 at (5, 5, Fraction(1, 2), Fraction(1, 1000000000000))
+  max on-strip |F-f|/4 = 0.985829394 at (2, 3, 3, Fraction(1, 16), (Fraction(31, 32), Fraction(31, 32)), 'ipow')
+  max local ratio |F-f|*D*rho vs 64 = 0.668754111 at (2, 3, 3, Fraction(1, 16), (Fraction(10979, 11964), Fraction(10979, 11964)), 'ipow')
+  max far mass ratio m*D*rho vs 8 (298, given) = 0.249600000 at (5, 12, 25, Fraction(1, 25), (Fraction(3, 50), Fraction(3, 25)))
+  max constant data |F-f| (must be 0) = 0.000000000 at (1, 5, 5, (Fraction(1, 8000000), Fraction(1, 8000000)))
+  max grid ratio adverse LHS/RHS = 0.024589661 at (2, 256, 514, Fraction(1, 5), 4, Fraction(50, 1), Fraction(0, 1), 'osc')
+8pi = 25.132741229
+DONE

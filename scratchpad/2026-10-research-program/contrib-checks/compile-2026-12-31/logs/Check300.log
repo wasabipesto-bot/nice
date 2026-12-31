@@ -1,0 +1,174 @@
+start 2026-12-31T06:02:20Z module Check300 (warningAsError)
+free: total 15 avail 14
+e7584594be0e03c389f7ef8314b7873b312c65e1afd948a560500568e3af299d  mine/Check300.lean
+def Lumen.ProductTest.test : Finset ℤ → (ℤ → ℝ × ℝ) → (ℤ → ℂ) → (ℝ × ℝ → ℂ) → ℂ :=
+fun W Z G f => (∑ j ∈ W, G j * f (Z j)) / ↑W.card
+def Lumen.ProductTest.InSquare : ℝ × ℝ → Prop :=
+fun z => z.1 ∈ Set.Ico 0 1 ∧ z.2 ∈ Set.Ico 0 1
+def Lumen.ProductTest.Flat : ℕ → (ℝ × ℝ → ℂ) → Prop :=
+fun B f =>
+  ∀ (z w : ℝ × ℝ),
+    Lumen.ProductTest.InSquare z →
+      Lumen.ProductTest.InSquare w → ⌊↑B * z.1⌋ = ⌊↑B * w.1⌋ → ⌊↑B * z.2⌋ = ⌊↑B * w.2⌋ → f z = f w
+def Lumen.ProductTest.distant : ℕ → ℕ → ℝ → ℝ → ℕ → ℝ :=
+fun q D x ρ j => if Lumen.Smoothing.Far ρ (x - ↑j / ↑q) then Lumen.Smoothing.weight q D x j else 0
+def Lumen.ProductTest.tensor : ℕ → ℕ → ℝ × ℝ → ℕ × ℕ → ℝ :=
+fun q D z j => Lumen.Smoothing.weight q D z.1 j.1 * Lumen.Smoothing.weight q D z.2 j.2
+def Lumen.ProductTest.smooth : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℝ × ℝ → ℂ :=
+fun q D f z => ∑ j ∈ Lumen.PolyTest.nodes q, ↑(Lumen.ProductTest.tensor q D z j) * f (Lumen.PolyTest.point q j)
+def Lumen.ProductTest.Small : (ℝ × ℝ → ℂ) → Prop :=
+fun f => ∀ (z : ℝ × ℝ), ‖f z‖ ≤ 2
+@Lumen.ProductTest.point_loss : ∀ {q D B : ℕ} {ρ : ℝ} {z : ℝ × ℝ} {f : ℝ × ℝ → ℂ},
+  0 < D →
+    D ≤ q →
+      0 < ρ →
+        0 < B →
+          Lumen.ProductTest.Small f →
+            Lumen.ProductTest.Flat B f →
+              Lumen.ProductTest.InSquare z →
+                ∀ {g : ℂ},
+                  ‖g‖ ≤ 1 →
+                    ‖g * Lumen.ProductTest.smooth q D f z - g * f z‖ ≤
+                      64 / (↑D * ρ) + if Lumen.Strips.closeTo B ρ z.1 ∨ Lumen.Strips.closeTo B ρ z.2 then 4 else 0
+'Lumen.ProductTest.point_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.grid_error : ∀ {q D B : ℕ} {ρ : ℝ} {f : ℝ × ℝ → ℂ} {W : Finset ℤ} {Z : ℤ → ℝ × ℝ} {G : ℤ → ℂ},
+  0 < D →
+    D ≤ q →
+      0 < ρ →
+        0 < B →
+          Lumen.ProductTest.Small f →
+            Lumen.ProductTest.Flat B f →
+              (∀ j ∈ W, Lumen.ProductTest.InSquare (Z j)) →
+                (∀ j ∈ W, ‖G j‖ ≤ 1) →
+                  ‖Lumen.ProductTest.test W Z G (Lumen.ProductTest.smooth q D f) - Lumen.ProductTest.test W Z G f‖ ≤
+                    64 / (↑D * ρ) + 4 * (↑(Lumen.Strips.boundary W Z B ρ).card / ↑W.card)
+'Lumen.ProductTest.grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.node_in : ∀ {q : ℕ} {j : ℕ × ℕ},
+  j ∈ Lumen.PolyTest.nodes q → Lumen.ProductTest.InSquare (Lumen.PolyTest.point q j)
+'Lumen.ProductTest.node_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.ordinary : ∀ {B : ℕ} {x y ρ : ℝ},
+  0 < B → x ∈ Set.Ico 0 1 → y ∈ Set.Ico 0 1 → ¬Lumen.Strips.closeTo B ρ x → ¬Lumen.Smoothing.Far ρ (x - y) → |x - y| < ρ
+'Lumen.ProductTest.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.same_floor : ∀ {B : ℕ} {x y ρ : ℝ},
+  0 < B →
+    x ∈ Set.Ico 0 1 →
+      y ∈ Set.Ico 0 1 → ¬Lumen.Strips.closeTo B ρ x → ¬Lumen.Smoothing.Far ρ (x - y) → ⌊↑B * x⌋ = ⌊↑B * y⌋
+'Lumen.ProductTest.same_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ProductTest.in_torus : ∀ (z : ℝ × ℝ), Lumen.ProductTest.InSquare (Lumen.PolyTest.torus z)
+'Lumen.ProductTest.in_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.record_error : ∀ {q b i d : ℕ} {N c γ : ℝ} {f : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.Saving.cutoff b i c γ ≤ q →
+                      Lumen.ProductTest.Small f →
+                        Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) f →
+                          ∀ (G : ℤ → ℂ),
+                            (∀ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), ‖G j‖ ≤ 1) →
+                              have W := Lumen.NearVertex.window ξ N (1 / 2) (1 / 4);
+                              have Z := Lumen.Strips.points (Lumen.Saving.level b i c) N ξ;
+                              ‖Lumen.ProductTest.test W Z G
+                                      (Lumen.ProductTest.smooth q (Lumen.Saving.cutoff b i c γ) f) -
+                                    Lumen.ProductTest.test W Z G f‖ ≤
+                                (64 + 36 * Real.pi ^ 2) * ↑b ^ (-(γ * ↑i / 2))
+'Lumen.ProductTest.record_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.product_smoothing : ∀ {b i d : ℕ} {N c γ : ℝ} {f : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.ProductTest.Small f →
+                      Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) f →
+                        have D := Lumen.Saving.cutoff b i c γ;
+                        have Q := Lumen.Smoothing.meshSize b (Lumen.Saving.splitIndex c i) D;
+                        have F := Lumen.ProductTest.smooth Q D f;
+                        have W := Lumen.NearVertex.window ξ N (1 / 2) (1 / 4);
+                        have Z := Lumen.Strips.points (Lumen.Saving.level b i c) N ξ;
+                        b ^ Lumen.Saving.splitIndex c i ∣ Q ∧
+                          2 * D < Q ∧
+                            Lumen.ProductTest.Small F ∧
+                              (∀ (z w : ℝ × ℝ), ‖F z - F w‖ ≤ 8 * Real.pi * ↑D * (|z.1 - w.1| + |z.2 - w.2|)) ∧
+                                ∀ (G : ℤ → ℂ),
+                                  (∀ j ∈ W, ‖G j‖ ≤ 1) →
+                                    ‖Lumen.ProductTest.test W Z G F - Lumen.ProductTest.test W Z G f‖ ≤
+                                      (64 + 36 * Real.pi ^ 2) * ↑b ^ (-(γ * ↑i / 2))
+'Lumen.ProductTest.product_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.distant_le : ∀ {q D : ℕ} {ρ : ℝ},
+  0 < D → D ≤ q → 0 < ρ → ∀ (x : ℝ), ∑ j ∈ Finset.range q, Lumen.ProductTest.distant q D x ρ j ≤ 8 / (↑D * ρ)
+'Lumen.ProductTest.distant_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.four : ∀ {f : ℝ × ℝ → ℂ}, Lumen.ProductTest.Small f → ∀ (z w : ℝ × ℝ), ‖f z - f w‖ ≤ 4
+'Lumen.ProductTest.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.cost : ∀ {q B : ℕ} {ρ : ℝ} {z : ℝ × ℝ} {f : ℝ × ℝ → ℂ},
+  0 < B →
+    Lumen.ProductTest.Small f →
+      Lumen.ProductTest.Flat B f →
+        Lumen.ProductTest.InSquare z →
+          ¬Lumen.Strips.closeTo B ρ z.1 →
+            ¬Lumen.Strips.closeTo B ρ z.2 →
+              ∀ {j : ℕ × ℕ},
+                j ∈ Lumen.PolyTest.nodes q →
+                  ∀ (D : ℕ),
+                    ‖↑(Lumen.ProductTest.tensor q D z j) * (f (Lumen.PolyTest.point q j) - f z)‖ ≤
+                      (Lumen.ProductTest.distant q D z.1 ρ j.1 * Lumen.Smoothing.weight q D z.2 j.2 +
+                          Lumen.Smoothing.weight q D z.1 j.1 * Lumen.ProductTest.distant q D z.2 ρ j.2) *
+                        4
+'Lumen.ProductTest.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.local_error : ∀ {q D B : ℕ} {ρ : ℝ} {z : ℝ × ℝ} {f : ℝ × ℝ → ℂ},
+  0 < D →
+    D ≤ q →
+      0 < ρ →
+        0 < B →
+          Lumen.ProductTest.Small f →
+            Lumen.ProductTest.Flat B f →
+              Lumen.ProductTest.InSquare z →
+                ¬Lumen.Strips.closeTo B ρ z.1 →
+                  ¬Lumen.Strips.closeTo B ρ z.2 → ‖Lumen.ProductTest.smooth q D f z - f z‖ ≤ 64 / (↑D * ρ)
+'Lumen.ProductTest.local_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.product_diff : ∀ {a b u v : ℝ}, 0 ≤ a → 0 ≤ v → |a * u - b * v| ≤ a * |u - v| + |a - b| * v
+'Lumen.ProductTest.product_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.tensor_change : ∀ {q D : ℕ},
+  0 < D →
+    D ≤ q →
+      ∀ (z w : ℝ × ℝ),
+        ∑ j ∈ Lumen.PolyTest.nodes q, |Lumen.ProductTest.tensor q D z j - Lumen.ProductTest.tensor q D w j| ≤
+          4 * Real.pi * ↑D * (|z.1 - w.1| + |z.2 - w.2|)
+'Lumen.ProductTest.tensor_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.lipschitz : ∀ {q D : ℕ} {f : ℝ × ℝ → ℂ},
+  0 < D →
+    D ≤ q →
+      Lumen.ProductTest.Small f →
+        ∀ (z w : ℝ × ℝ),
+          ‖Lumen.ProductTest.smooth q D f z - Lumen.ProductTest.smooth q D f w‖ ≤
+            8 * Real.pi * ↑D * (|z.1 - w.1| + |z.2 - w.2|)
+'Lumen.ProductTest.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ProductTest.positive : ∀ (q D : ℕ) (z : ℝ × ℝ) (j : ℕ × ℕ), 0 ≤ Lumen.ProductTest.tensor q D z j
+'Lumen.ProductTest.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ProductTest.split_sum : ∀ (q : ℕ) (u v : ℕ → ℝ),
+  ∑ j ∈ Lumen.PolyTest.nodes q, u j.1 * v j.2 = (∑ a ∈ Finset.range q, u a) * ∑ b ∈ Finset.range q, v b
+'Lumen.ProductTest.split_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.mass : ∀ {q D : ℕ},
+  0 < D → D ≤ q → ∀ (z : ℝ × ℝ), ∑ j ∈ Lumen.PolyTest.nodes q, Lumen.ProductTest.tensor q D z j = 1
+'Lumen.ProductTest.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ProductTest.term_norm : ∀ (r : ℝ) (u : ℂ), ‖↑r * u‖ = |r| * ‖u‖
+'Lumen.ProductTest.term_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.weighted : ∀ {f : ℝ × ℝ → ℂ} {a : ℕ × ℕ → ℝ},
+  Lumen.ProductTest.Small f →
+    ∀ (q : ℕ),
+      ‖∑ j ∈ Lumen.PolyTest.nodes q, ↑(a j) * f (Lumen.PolyTest.point q j)‖ ≤ (∑ j ∈ Lumen.PolyTest.nodes q, |a j|) * 2
+'Lumen.ProductTest.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ProductTest.sup_bound : ∀ {q D : ℕ} {f : ℝ × ℝ → ℂ},
+  0 < D → D ≤ q → Lumen.ProductTest.Small f → Lumen.ProductTest.Small (Lumen.ProductTest.smooth q D f)
+'Lumen.ProductTest.sup_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.62 GiB (2743956 KiB), exit 0
+rc 0 end 2026-12-31T06:02:22Z

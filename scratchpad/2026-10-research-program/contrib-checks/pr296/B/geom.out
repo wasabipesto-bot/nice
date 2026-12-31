@@ -1,0 +1,36 @@
+windows 1600
+points 201984
+sparse 878
+unstable [14360, 13849]
+both 3146
+prefix_carry 3235
+wrap 30931
+nowrap_fail 16169
+contain_fail_W4 0
+contain_fail_rho 0
+empty 128
+crit_mismatch 0
+grid_mismatch 0
+event_fail 0
+event_eq_fail 0
+dminus1_differs 24974
+one_power_only 21917
+max dist/(R h) for q=2: 25278635/16785409 = 1.505989 at (b,d,s,t,m) (5, 1, '2', '3010/4097', 0)
+max dist/(R h) for q=3: 367360327/210937500 = 1.741560 at (b,d,s,t,m) (2, 2, '4', '1097/1500', 0)
+window rows (b,d,s,xi,N,#sample,#fail,#boundary_rho_toy), first 12 and last 3:
+(2, 1, '2', '0', '3', 1, 1, None)
+(2, 1, '2', '0', '37', 9, 9, None)
+(2, 1, '2', '0', '239/2', 30, 30, None)
+(2, 1, '2', '0', '1000', 250, 250, None)
+(2, 1, '2', '0', '4097/3', 342, 342, None)
+(2, 1, '2', '1/3', '3', 0, 0, None)
+(2, 1, '2', '1/3', '37', 9, 9, None)
+(2, 1, '2', '1/3', '239/2', 30, 30, None)
+(2, 1, '2', '1/3', '1000', 250, 250, None)
+(2, 1, '2', '1/3', '4097/3', 341, 341, None)
+(2, 1, '2', '-2/3', '3', 0, 0, None)
+(2, 1, '2', '-2/3', '37', 9, 9, None)
+(10, 4, '9', '-5', '239/2', 30, 0, 0)
+(10, 4, '9', '-5', '1000', 250, 0, 25)
+(10, 4, '9', '-5', '4097/3', 342, 0, 0)
+total windows 1600

@@ -1,0 +1,13 @@
+Part 1 (exact): cases 20480 failures of same_floor as stated: 0
+  mutants, cases with different floors: {'Far strict': 0, 'closeTo strict': 0, 'both strict': 20}
+Part 2: 64 + 36*pi^2 in [419.3057584392, 419.3057584392]
+  4*9*pi^2 = 36*pi^2; 4*(8+8) = 64
+  b >= 500010, i >= 50001; gamma*i >= 100, so b^(gamma*i/2) >= 500010^50
+  hence the bound of record_error is at most 10^(-282.33) on the whole range (float log, error < 1e-9)
+  record gradient constant (continuous Fejer, Cauchy-Schwarz): int|F_D'| <= 2*sqrt(D)*2*pi*sqrt(sum a^2)/D <= 4*pi*D/sqrt(3); per coordinate with |f|<=2: 8*pi*D/sqrt(3); Lean: 8*pi*D
+Part 3 (double precision; |mass - 1| at most 5.6e-16): 514 off-strip points, largest |F - f|*D*rho = 0.5866 (Lean: 64); 152 pairs, largest |F(z)-F(w)|/(D*l1) = 3.2536 (Lean: 8*pi = 25.1327)
+Part 4: Lean F (q=12, D=3, B=2) equals the degree-(D-1) polynomial with coefficients kappa*kappa*fq up to 5.0e-15 (double precision)
+  coefficient at k=(1,0): discrete fq = 0.348146, continuous f^ = 0.344183 (they differ: a different object)
+(Run on ivory under timeout 20, nice 19, ionice -c3; part 1 grid: x, y in multiples of 1/16 of [0,1), rho = k/32 for k = 1..16, B in 1,2,3,4,6.
+ Part 3: (q,D,B) in (12,3,2),(20,5,4),(30,6,3),(28,7,4), two step functions with values of modulus 2 on the B-cells,
+ rho near 1/(2B), 1/(4B), 1/(8B); points off both closed strips only. Part 1 mutant "both strict" = Far with > and closeTo with <.)

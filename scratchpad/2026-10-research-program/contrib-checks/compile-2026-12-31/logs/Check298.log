@@ -1,0 +1,145 @@
+start 2026-12-31T06:02:13Z module Check298 (warningAsError)
+free: total 15 avail 14
+ce1857462926220be2a905b09321a20f248a39a7c166d73a3e01477758f6b4b1  mine/Check298.lean
+def Lumen.Smoothing.Far : ℝ → ℝ → Prop :=
+fun ρ x => ∀ (z : ℤ), ρ ≤ |x - ↑z|
+def Lumen.Smoothing.outside : ℕ → ℝ → ℝ → Finset ℕ :=
+fun q x ρ => {j ∈ Finset.range q | Lumen.Smoothing.Far ρ (x - ↑j / ↑q)}
+def Lumen.Smoothing.basis : ℕ → ℕ → ℕ → ℂ :=
+fun q a j => Lumen.KL.wave (-↑a * (↑j / ↑q))
+def Lumen.Smoothing.values : ℕ → ℕ → (ℕ → ℂ) → ℕ → ℂ :=
+fun q D c j => ∑ a ∈ Finset.range D, c a * Lumen.Smoothing.basis q a j
+def Lumen.Smoothing.meshSize : ℕ → ℕ → ℕ → ℕ :=
+fun b m D => (2 * D + 1) * b ^ m
+def Lumen.Smoothing.weight : ℕ → ℕ → ℝ → ℕ → ℝ :=
+fun q D x j => Lumen.Fejer.kernel D (x - ↑j / ↑q) / ↑q
+@Lumen.Smoothing.interior : ∀ {x ρ : ℝ}, Lumen.Smoothing.Far ρ x → Lumen.KL.Inside ρ (x - ↑⌊x⌋)
+'Lumen.Smoothing.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.sine : ∀ {x ρ : ℝ}, 0 < ρ → Lumen.Smoothing.Far ρ x → 2 * ρ ≤ |Real.sin (Real.pi * (x - ↑⌊x⌋))|
+'Lumen.Smoothing.sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.short_block : ∀ {H : ℕ} {x ρ : ℝ},
+  0 < ρ → Lumen.Smoothing.Far ρ x → 1 ≤ ↑H * ρ → ‖Lumen.Fejer.block H x‖ ≤ ↑H / 2
+'Lumen.Smoothing.short_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Smoothing.chord : ∀ (a : ℕ) (x : ℝ),
+  ‖Lumen.KL.wave (↑a * x) - 1‖ = ‖Lumen.Fejer.block a x‖ * ‖Lumen.KL.wave x - 1‖
+'Lumen.Smoothing.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Smoothing.chord_sq : ∀ (x : ℝ), ‖Lumen.KL.wave x - 1‖ ^ 2 = 2 - 2 * (Lumen.KL.wave x).re
+'Lumen.Smoothing.chord_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.chord_sum : ∀ {H : ℕ} {x ρ : ℝ},
+  0 < ρ → Lumen.Smoothing.Far ρ x → 1 ≤ ↑H * ρ → ↑H ≤ ∑ a ∈ Finset.range H, ‖Lumen.KL.wave (↑a * x) - 1‖ ^ 2
+'Lumen.Smoothing.chord_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Smoothing.swap_bound : ∀ (D a : ℕ) (x : ℝ),
+  ‖Lumen.Fejer.block D x‖ ^ 2 * ‖Lumen.KL.wave (↑a * x) - 1‖ ^ 2 ≤ 4 * ‖Lumen.Fejer.block a x‖ ^ 2
+'Lumen.Smoothing.swap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.dominate : ∀ {H : ℕ} {x ρ : ℝ},
+  0 < ρ →
+    Lumen.Smoothing.Far ρ x →
+      1 ≤ ↑H * ρ → ∀ (D : ℕ), ‖Lumen.Fejer.block D x‖ ^ 2 * ↑H ≤ ∑ a ∈ Finset.range H, 4 * ‖Lumen.Fejer.block a x‖ ^ 2
+'Lumen.Smoothing.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.raw_tail : ∀ {q H : ℕ} {ρ : ℝ},
+  0 < ρ →
+    1 ≤ ↑H * ρ →
+      H ≤ q →
+        ∀ (D : ℕ) (x : ℝ),
+          (∑ j ∈ Lumen.Smoothing.outside q x ρ, ‖Lumen.Fejer.block D (x - ↑j / ↑q)‖ ^ 2) * ↑H ≤ 4 * ↑H ^ 2 * ↑q
+'Lumen.Smoothing.raw_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.orthogonal : ∀ {D q a b : ℕ},
+  D ≤ q →
+    a ∈ Finset.range D →
+      b ∈ Finset.range D →
+        ∑ j ∈ Finset.range q, Lumen.Smoothing.basis q a j * (starRingEnd ℂ) (Lumen.Smoothing.basis q b j) =
+          if a = b then ↑q else 0
+'Lumen.Smoothing.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.coefficient : ∀ {D q b : ℕ},
+  D ≤ q →
+    b ∈ Finset.range D →
+      ∀ (c : ℕ → ℂ),
+        ∑ j ∈ Finset.range q, Lumen.Smoothing.values q D c j * (starRingEnd ℂ) (Lumen.Smoothing.basis q b j) = c b * ↑q
+'Lumen.Smoothing.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.squares : ∀ {D q : ℕ},
+  D ≤ q →
+    ∀ (c : ℕ → ℂ), ∑ j ∈ Finset.range q, ‖Lumen.Smoothing.values q D c j‖ ^ 2 = (∑ a ∈ Finset.range D, ‖c a‖ ^ 2) * ↑q
+'Lumen.Smoothing.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Smoothing.block_values : ∀ (q D j : ℕ) (x : ℝ),
+  Lumen.Fejer.block D (x - ↑j / ↑q) = Lumen.Smoothing.values q D (fun a => Lumen.KL.wave (↑a * x)) j
+'Lumen.Smoothing.block_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.block_sum : ∀ {D q : ℕ},
+  D ≤ q → ∀ (x : ℝ), ∑ j ∈ Finset.range q, ‖Lumen.Fejer.block D (x - ↑j / ↑q)‖ ^ 2 = ↑D * ↑q
+'Lumen.Smoothing.block_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.cs : ∀ {D q : ℕ},
+  D ≤ q →
+    ∀ (x y u : ℝ),
+      ∑ j ∈ Finset.range q,
+          ‖Lumen.Fejer.block D (u - ↑j / ↑q)‖ *
+            ‖Lumen.Fejer.block D (x - ↑j / ↑q) - Lumen.Fejer.block D (y - ↑j / ↑q)‖ ≤
+        ↑D * ↑q * (2 * Real.pi * ↑D * |x - y|)
+'Lumen.Smoothing.cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Smoothing.norm_comparison : ∀ (u v : ℂ), |‖u‖ ^ 2 - ‖v‖ ^ 2| ≤ ‖u‖ * ‖u - v‖ + ‖v‖ * ‖u - v‖
+'Lumen.Smoothing.norm_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.movement : ∀ {D q : ℕ},
+  D ≤ q →
+    ∀ (x y : ℝ),
+      ∑ j ∈ Finset.range q, |‖Lumen.Fejer.block D (x - ↑j / ↑q)‖ ^ 2 - ‖Lumen.Fejer.block D (y - ↑j / ↑q)‖ ^ 2| ≤
+        4 * Real.pi * ↑D * |x - y| * ↑D * ↑q
+'Lumen.Smoothing.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.translation : ∀ {D q : ℕ},
+  0 < D →
+    D ≤ q →
+      ∀ (x y : ℝ),
+        ∑ j ∈ Finset.range q, |Lumen.Smoothing.weight q D x j - Lumen.Smoothing.weight q D y j| ≤
+          4 * Real.pi * ↑D * |x - y|
+'Lumen.Smoothing.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.compatible : ∀ {b : ℕ},
+  2 ≤ b → ∀ (m D : ℕ), b ^ m ∣ Lumen.Smoothing.meshSize b m D ∧ 2 * D < Lumen.Smoothing.meshSize b m D
+'Lumen.Smoothing.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.cutoff_width : ∀ {b : ℕ},
+  2 ≤ b →
+    ∀ (i : ℕ) (c γ : ℝ),
+      ↑b ^ (γ * ↑i / 2) ≤ ↑(Lumen.Saving.cutoff b i c γ) * ↑b ^ (-↑(Lumen.Saving.splitIndex c i) - γ * ↑i / 2)
+'Lumen.Smoothing.cutoff_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.record_kernel : ∀ {q b : ℕ},
+  2 ≤ b →
+    ∀ (i : ℕ) (c γ : ℝ),
+      Lumen.Saving.cutoff b i c γ ≤ q →
+        ∀ (x y : ℝ),
+          have D := Lumen.Saving.cutoff b i c γ;
+          have ρ := ↑b ^ (-↑(Lumen.Saving.splitIndex c i) - γ * ↑i / 2);
+          (∀ (j : ℕ), 0 ≤ Lumen.Smoothing.weight q D x j) ∧
+            ∑ j ∈ Finset.range q, Lumen.Smoothing.weight q D x j = 1 ∧
+              ∑ j ∈ Finset.range q, |Lumen.Smoothing.weight q D x j - Lumen.Smoothing.weight q D y j| ≤
+                  4 * Real.pi * ↑D * |x - y| ∧
+                ∑ j ∈ Lumen.Smoothing.outside q x ρ, Lumen.Smoothing.weight q D x j ≤ 8 * ↑b ^ (-(γ * ↑i / 2))
+'Lumen.Smoothing.record_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.tail_units : ∀ {D q H : ℕ} {ρ : ℝ},
+  0 < D →
+    D ≤ q →
+      0 < ρ →
+        1 ≤ ↑H * ρ →
+          H ≤ q → ∀ (x : ℝ), ∑ j ∈ Lumen.Smoothing.outside q x ρ, Lumen.Smoothing.weight q D x j ≤ 4 * ↑H / ↑D
+'Lumen.Smoothing.tail_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.tail_one : ∀ {D q : ℕ},
+  0 < D → D ≤ q → ∀ (x ρ : ℝ), ∑ j ∈ Lumen.Smoothing.outside q x ρ, Lumen.Smoothing.weight q D x j ≤ 1
+'Lumen.Smoothing.tail_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.tail : ∀ {D q : ℕ} {ρ : ℝ},
+  0 < D → D ≤ q → 0 < ρ → ∀ (x : ℝ), ∑ j ∈ Lumen.Smoothing.outside q x ρ, Lumen.Smoothing.weight q D x j ≤ 8 / (↑D * ρ)
+'Lumen.Smoothing.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Smoothing.nonnegative : ∀ (q D j : ℕ) (x : ℝ), 0 ≤ Lumen.Smoothing.weight q D x j
+'Lumen.Smoothing.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.mass_one : ∀ {D q : ℕ},
+  0 < D → D ≤ q → ∀ (x : ℝ), ∑ j ∈ Finset.range q, Lumen.Smoothing.weight q D x j = 1
+'Lumen.Smoothing.mass_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Smoothing.diff_wave : ∀ (a : ℕ) (x y : ℝ),
+  ‖Lumen.KL.wave (↑a * x) - Lumen.KL.wave (↑a * y)‖ ≤ 2 * Real.pi * ↑a * |x - y|
+'Lumen.Smoothing.diff_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Smoothing.difference : ∀ {D q : ℕ},
+  D ≤ q →
+    ∀ (x y : ℝ),
+      ∑ j ∈ Finset.range q, ‖Lumen.Fejer.block D (x - ↑j / ↑q) - Lumen.Fejer.block D (y - ↑j / ↑q)‖ ^ 2 ≤
+        ↑D * (2 * Real.pi * ↑D * |x - y|) ^ 2 * ↑q
+'Lumen.Smoothing.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.Fejer.kernel : ℕ → ℝ → ℝ :=
+fun H x => ‖Lumen.Fejer.block H x‖ ^ 2 / ↑H
+def Lumen.Fejer.block : ℕ → ℝ → ℂ :=
+fun H x => ∑ a ∈ Finset.range H, Lumen.KL.wave (↑a * x)
+=== wall 2.1 s, peak RSS 2.61 GiB (2740256 KiB), exit 0
+rc 0 end 2026-12-31T06:02:15Z

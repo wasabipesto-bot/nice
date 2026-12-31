@@ -1,0 +1,92 @@
+== M0: the notes' witness b = d = 3, t = 142/239, m = 1 (B = 3, R = 9), toy width 1/9
+ s=3: sq (1, 0, 0) -> (1, 0, 1)  cube (0, 1, 2) -> (0, 2, 0)  dist(frac(9t^2))=26782/171363 dist(frac(9t^3))=1534246/13651919 vs 1/9  W4=4Rh=4/3
+ s=5: sq (1, 0, 0) -> (1, 0, 0)  cube (0, 1, 2) -> (0, 1, 2)  dist(frac(9t^2))=26782/171363 dist(frac(9t^3))=1534246/13651919 vs 1/9  W4=4Rh=4/27
+ s=6: sq (1, 0, 0) -> (1, 0, 0)  cube (0, 1, 2) -> (0, 1, 2)  dist(frac(9t^2))=26782/171363 dist(frac(9t^3))=1534246/13651919 vs 1/9  W4=4Rh=4/81
+== M1: s = d and s = 2d-1 with the toy width fixed at its s = 2d value; also containment in W4 = 4Rh
+ b=2 d=2 m=1 g=0 s=2: #sample 4 #fail 4 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=2 d=2 m=1 g=0 s=3: #sample 4 #fail 4 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=2 d=2 m=1 g=0 s=4: #sample 4 #fail 3 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=2 d=3 m=1 g=1 s=3: #sample 8 #fail 8 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=2 d=3 m=1 g=1 s=5: #sample 8 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=2 d=3 m=1 g=1 s=6: #sample 8 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=2 d=4 m=2 g=2 s=4: #sample 16 #fail 16 outside rho-toy strip 5 (first t=34/65) outside W4 0
+ b=2 d=4 m=2 g=2 s=7: #sample 16 #fail 3 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=2 d=4 m=2 g=2 s=8: #sample 16 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=3 d=2 m=1 g=0 s=2: #sample 9 #fail 9 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=3 d=2 m=1 g=0 s=3: #sample 9 #fail 6 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=3 d=2 m=1 g=0 s=4: #sample 9 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=3 d=3 m=1 g=1 s=3: #sample 27 #fail 27 outside rho-toy strip 4 (first t=68/109) outside W4 0
+ b=3 d=3 m=1 g=1 s=5: #sample 27 #fail 5 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=3 d=3 m=1 g=1 s=6: #sample 27 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=3 d=4 m=2 g=2 s=4: #sample 81 #fail 81 outside rho-toy strip 56 (first t=163/325) outside W4 0
+ b=3 d=4 m=2 g=2 s=7: #sample 81 #fail 8 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=3 d=4 m=2 g=2 s=8: #sample 81 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=4 d=2 m=1 g=1 s=2: #sample 16 #fail 16 outside rho-toy strip 5 (first t=34/65) outside W4 0
+ b=4 d=2 m=1 g=1 s=3: #sample 16 #fail 9 outside rho-toy strip 3 (first t=42/65) outside W4 0
+ b=4 d=2 m=1 g=1 s=4: #sample 16 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=4 d=3 m=1 g=2 s=3: #sample 64 #fail 64 outside rho-toy strip 48 (first t=129/257) outside W4 0
+ b=4 d=3 m=1 g=2 s=5: #sample 64 #fail 7 outside rho-toy strip 1 (first t=165/257) outside W4 0
+ b=4 d=3 m=1 g=2 s=6: #sample 64 #fail 3 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=4 d=4 m=2 g=3 s=4: #sample 256 #fail 256 outside rho-toy strip 237 (first t=513/1025) outside W4 0
+ b=4 d=4 m=2 g=3 s=7: #sample 256 #fail 6 outside rho-toy strip 1 (first t=649/1025) outside W4 0
+ b=4 d=4 m=2 g=3 s=8: #sample 256 #fail 1 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=5 d=2 m=1 g=1 s=2: #sample 25 #fail 25 outside rho-toy strip 9 (first t=51/101) outside W4 0
+ b=5 d=2 m=1 g=1 s=3: #sample 25 #fail 9 outside rho-toy strip 2 (first t=62/101) outside W4 0
+ b=5 d=2 m=1 g=1 s=4: #sample 25 #fail 4 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=5 d=3 m=1 g=2 s=3: #sample 125 #fail 125 outside rho-toy strip 107 (first t=251/501) outside W4 0
+ b=5 d=3 m=1 g=2 s=5: #sample 125 #fail 10 outside rho-toy strip 2 (first t=323/501) outside W4 0
+ b=5 d=3 m=1 g=2 s=6: #sample 125 #fail 3 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=5 d=4 m=2 g=3 s=4: #sample 625 #fail 625 outside rho-toy strip 603 (first t=1251/2501) outside W4 0
+ b=5 d=4 m=2 g=3 s=7: #sample 625 #fail 10 outside rho-toy strip 2 (first t=1478/2501) outside W4 0
+ b=5 d=4 m=2 g=3 s=8: #sample 625 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=7 d=2 m=1 g=1 s=2: #sample 49 #fail 49 outside rho-toy strip 25 (first t=99/197) outside W4 0
+ b=7 d=2 m=1 g=1 s=3: #sample 49 #fail 11 outside rho-toy strip 1 (first t=143/197) outside W4 0
+ b=7 d=2 m=1 g=1 s=4: #sample 49 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=7 d=3 m=1 g=2 s=3: #sample 343 #fail 343 outside rho-toy strip 315 (first t=687/1373) outside W4 0
+ b=7 d=3 m=1 g=2 s=5: #sample 343 #fail 18 outside rho-toy strip 5 (first t=934/1373) outside W4 0
+ b=7 d=3 m=1 g=2 s=6: #sample 343 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=7 d=4 m=2 g=3 s=4: #sample 2401 #fail 2401 outside rho-toy strip 2370 (first t=4803/9605) outside W4 0
+ b=7 d=4 m=2 g=3 s=7: #sample 2401 #fail 16 outside rho-toy strip 6 (first t=5278/9605) outside W4 0
+ b=7 d=4 m=2 g=3 s=8: #sample 2401 #fail 1 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=10 d=2 m=1 g=1 s=2: #sample 100 #fail 100 outside rho-toy strip 61 (first t=201/401) outside W4 0
+ b=10 d=2 m=1 g=1 s=3: #sample 100 #fail 22 outside rho-toy strip 5 (first t=230/401) outside W4 0
+ b=10 d=2 m=1 g=1 s=4: #sample 100 #fail 0 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=10 d=3 m=1 g=2 s=3: #sample 1000 #fail 1000 outside rho-toy strip 950 (first t=2001/4001) outside W4 0
+ b=10 d=3 m=1 g=2 s=5: #sample 1000 #fail 17 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=10 d=3 m=1 g=2 s=6: #sample 1000 #fail 3 outside rho-toy strip 0 (first t=None) outside W4 0
+ b=10 d=4 m=2 g=3 s=4: #sample 10000 #fail 10000 outside rho-toy strip 9945 (first t=20001/40001) outside W4 0
+ b=10 d=4 m=2 g=3 s=7: #sample 10000 #fail 20 outside rho-toy strip 4 (first t=26970/40001) outside W4 0
+ b=10 d=4 m=2 g=3 s=8: #sample 10000 #fail 2 outside rho-toy strip 0 (first t=None) outside W4 0
+== M2/M3: exact right-endpoint hits (t + h)^q = a/b^d; open window and strict carry both miss them
+  {'cases': 663, 'closed_unstable': 663, 'open_stable': 663, 'strict_none': 663, 'in_W4': 663, 'dist_eq_W4': 0}
+  examples (b,d,q,t,t+h): [(2, 4, 2, '191/256', '3/4'), (2, 5, 2, '767/1024', '3/4'), (2, 6, 2, '2559/4096', '5/8'), (2, 6, 2, '3071/4096', '3/4')]
+== M4: one power only: points with a cube change, no square change, whose square coordinate is NOT in the strip
+  {'cube_only': 5, 'sq_only': 8, 'cube_only_sq_out': 4, 'sq_only_cube_out': 6} first cube-only witness with square coordinate outside: (4, 3, '180/257')
+== M5: letters k < d-1 only: failures at depth d that the mutant calls stable (it is not the record's event)
+ b=3 d=3: #fail(d letters) 2, of which stable under d-1 letters 1
+ b=10 d=3: #fail(d letters) 2, of which stable under d-1 letters 2
+ b=2 d=4: #fail(d letters) 4, of which stable under d-1 letters 1
+== M6: t allowed up to 1 (u may exceed 1): containment in W4 = 4Rh with the Lean letters
+ b=2 d=2 s=2: t in [3/4,1]: unstable slots 443, outside W4 0, slots with (t+h)^q >= 1: 500
+ b=2 d=3 s=6: t in [3/4,1]: unstable slots 139, outside W4 0, slots with (t+h)^q >= 1: 32
+ b=3 d=2 s=2: t in [3/4,1]: unstable slots 500, outside W4 0, slots with (t+h)^q >= 1: 222
+ b=3 d=3 s=6: t in [3/4,1]: unstable slots 39, outside W4 0, slots with (t+h)^q >= 1: 4
+ b=10 d=2 s=4: t in [3/4,1]: unstable slots 11, outside W4 0, slots with (t+h)^q >= 1: 2
+ b=2 d=1 s=2: t in [3/4,1]: unstable slots 327, outside W4 0, slots with (t+h)^q >= 1: 500
+== M7: the constant 4 of `powers` lowered
+  on 0<=t<u<=1 (grid 1/100): max (u^q-t^q)/(u-t): q=2 199/100, q=3 29701/10000
+  constant 2, cube, t=9/10, u=1: u^3-t^3 = 271/1000 > 2(u-t) = 1/5: True
+  b=2 d=1 s=2 (h=1/4): max dist/(Rh) over failures, t=j/1000 in I: 1 = 1.0000 at (2, '1/2'); exceeds 2: False, exceeds 3: False
+  b=3 d=1 s=2 (h=1/9): max dist/(Rh) over failures, t=j/1000 in I: 1498641/1000000 = 1.4986 at (2, '707/1000'); exceeds 2: False, exceeds 3: False
+  b=2 d=2 s=3 (h=1/8): max dist/(Rh) over failures, t=j/1000 in I: 124805361/125000000 = 0.9984 at (3, '721/1000'); exceeds 2: False, exceeds 3: False
+  b=2 d=2 s=4 (h=1/16): max dist/(Rh) over failures, t=j/1000 in I: 3368026/1953125 = 1.7244 at (3, '183/250'); exceeds 2: False, exceeds 3: False
+== M8: normaliser: b^k <= 2^k (n)_k (5k<=b, 3b<=4n) and p_d >= 4^-d (d <= b//10, 3b <= 4n): full grid
+  factors: 1174274 cases b<=400, all k<=b/5, n in [ceil(3b/4), b+5]: failures 0
+  normalizer_lower: 592674 cases, all d<=b//10: failures 0
+  boundary 5k=b at n=ceil(3b/4), b<=2000: failures 0
+  room (b, n, largest k that holds, b//5): [(20, 15, 10, 4), (100, 75, 47, 20), (400, 300, 186, 80), (1000, 750, 464, 200)]
+  mutant 2b<=4n (n=ceil(b/2)): first failure of p_d >= 4^-d (b,n,d,p_d,4^-d): (10, 5, 1, '1/5', '1/4')
+  mutant d<=b/4 (n=ceil(3b/4)): first failure (b,n,d): (24, 18, 6)
+== M9: threshold exponent 1/gamma in `small` (d = 1): gamma = 1, eta = 1
+  mutant threshold ceil(4+36pi^2) <= 360; (36 pi^2)^2 >= 49313308356/390625 > 360: bound 9pi^2*4/sqrt(b) > 1 at b = 360: True
+work 1389437

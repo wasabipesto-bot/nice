@@ -1,0 +1,9 @@
+P1 counts: offsets 120 q=D 40 translations 600 tails 691 ties 218 nonempty far sets with 8/(D rho)<1 45 aliases 7
+P2 max|mass-1| 2.600e-59 min weight 0.000e+62 max|closed-cosine| 2.200e-59
+P2 translation fails 0 max sum|dw|/(D|h|) 3.408919 (4pi = 12.566371)
+P2 tail fails 0 max tail*D*rho 0.500000 comparison cases 12145 fails 0
+P3 alias q=D-1: 35 cases, max|mass - (1+2cos(2pi(D-1)x)/D)| 6.000e-59 ; x=0 gives 1+2/D in all
+P4 max translation ratio sum|dw|/(D|h|), h=1/(1e6 q): 3.409902 (64, 64, '1/128') ; 4pi/sqrt3 = 7.255197
+P4 max tail*D*rho at tie radii: 0.500000 (64, 64, '1/128', '1/128')
+trig evaluations 33418
+DONE

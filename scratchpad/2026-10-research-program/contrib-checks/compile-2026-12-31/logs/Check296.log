@@ -1,0 +1,148 @@
+start 2026-12-31T06:02:17Z module Check296 (warningAsError)
+free: total 15 avail 14
+9ef8fdf9d2c22065e7747ac62c83e5ed8924280db559ec5cf673820b95dd7398  mine/Check296.lean
+def Lumen.Endpoint.letter : ℕ → ℕ → ℝ → ℤ :=
+fun b k x => ⌊↑b ^ (k + 1) * x⌋ - ↑b * ⌊↑b ^ k * x⌋
+def Lumen.Endpoint.agrees : ℕ → ℕ → ℝ → ℝ → Prop :=
+fun b d x y => ∀ k < d, Lumen.Endpoint.letter b k x = Lumen.Endpoint.letter b k y
+def Lumen.Endpoint.stable : ℕ → ℕ → ℝ → ℝ → Prop :=
+fun b d s t =>
+  ∀ u ∈ Set.Icc t (t + ↑b ^ (-s)), Lumen.Endpoint.agrees b d (t ^ 2) (u ^ 2) ∧ Lumen.Endpoint.agrees b d (t ^ 3) (u ^ 3)
+def Lumen.Endpoint.normalizer : ℕ → ℕ → ℕ → ℝ :=
+fun b n d => ↑(n.descFactorial (2 * d)) / ↑b ^ (2 * d)
+def Lumen.Endpoint.failures : ℕ → ℕ → ℝ → ℝ → ℝ → Finset ℤ :=
+fun b d s N ξ =>
+  {j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4) | ¬Lumen.Endpoint.stable b d s (Lumen.NearVertex.sample ξ N j)}
+def Lumen.Endpoint.chance : ℝ → ℝ → (ℝ → Prop) → ℝ :=
+fun N ξ A =>
+  have W := Lumen.NearVertex.window ξ N (1 / 2) (1 / 4);
+  ↑{j ∈ W | A (Lumen.NearVertex.sample ξ N j)}.card / ↑W.card
+def Lumen.Endpoint.threshold : ℝ → ℝ → ℕ :=
+fun γ η => ⌈(4 + 36 * Real.pi ^ 2 / η) ^ (2 / γ)⌉₊
+@Lumen.Endpoint.crossed : ∀ {b d k : ℕ} {x y : ℝ},
+  0 < b → k ≤ d → x ≤ y → ⌊↑b ^ k * x⌋ ≠ ⌊↑b ^ k * y⌋ → ∃ a, ↑b ^ d * x < ↑a ∧ ↑a ≤ ↑b ^ d * y
+'Lumen.Endpoint.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.carry : ∀ {b d : ℕ} {x y : ℝ},
+  0 < b → x ≤ y → ¬Lumen.Endpoint.agrees b d x y → ∃ a, ↑b ^ d * x < ↑a ∧ ↑a ≤ ↑b ^ d * y
+'Lumen.Endpoint.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.to_strip : ∀ {x y δ : ℝ} {B : ℕ} {a : ℤ},
+  0 < B → ↑B * x < ↑a → ↑a ≤ ↑B * y → y - x ≤ δ → Lumen.Strips.closeTo B δ (Int.fract x)
+'Lumen.Endpoint.to_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.failed_digit : ∀ {b d m : ℕ} {x y δ : ℝ},
+  0 < b →
+    m ≤ d →
+      x ≤ y →
+        ↑b ^ (d - m) * (y - x) ≤ δ →
+          ¬Lumen.Endpoint.agrees b d x y → Lumen.Strips.closeTo (b ^ m) δ (Int.fract (↑b ^ (d - m) * x))
+'Lumen.Endpoint.failed_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.powers : ∀ {t u η : ℝ},
+  0 ≤ t → u ≤ 1 → t ≤ u → u - t ≤ η → (t ^ 2 ≤ u ^ 2 ∧ u ^ 2 - t ^ 2 ≤ 4 * η) ∧ t ^ 3 ≤ u ^ 3 ∧ u ^ 3 - t ^ 3 ≤ 4 * η
+'Lumen.Endpoint.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.scale : ∀ {b d m : ℕ} {s γ : ℝ},
+  2 ≤ b →
+    m ≤ d →
+      γ ≤ 1 → 100 ≤ γ * ↑d → 2 * ↑d ≤ s → ↑b ^ (-s) ≤ 1 / 4 ∧ ↑b ^ (d - m) * (4 * ↑b ^ (-s)) ≤ ↑b ^ (-↑m - γ * ↑d / 2)
+'Lumen.Endpoint.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.unstable : ∀ {b d m : ℕ} {t s γ : ℝ},
+  2 ≤ b →
+    m ≤ d →
+      γ ≤ 1 →
+        100 ≤ γ * ↑d →
+          2 * ↑d ≤ s →
+            1 / 2 ≤ t →
+              t < 3 / 4 →
+                ¬Lumen.Endpoint.stable b d s t →
+                  Lumen.Strips.closeTo (b ^ m) (↑b ^ (-↑m - γ * ↑d / 2)) (Int.fract (↑b ^ (d - m) * t ^ 2)) ∨
+                    Lumen.Strips.closeTo (b ^ m) (↑b ^ (-↑m - γ * ↑d / 2)) (Int.fract (↑b ^ (d - m) * t ^ 3))
+'Lumen.Endpoint.unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.factors : ∀ {b k n : ℕ}, 3 * b ≤ 4 * n → 5 * k ≤ b → b ^ k ≤ 2 ^ k * n.descFactorial k
+'Lumen.Endpoint.factors' depends on axioms: [propext, Quot.sound]
+@Lumen.Endpoint.normalizer_lower : ∀ {b d n : ℕ},
+  2 ≤ b → 3 * b ≤ 4 * n → d ≤ b / 10 → 1 / 4 ^ d ≤ Lumen.Endpoint.normalizer b n d
+'Lumen.Endpoint.normalizer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.normalized_loss : ∀ {b d n : ℕ} {s c γ N : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                2 * ↑d ≤ s →
+                  ∀ (ξ : ℝ),
+                    3 * b ≤ 4 * n →
+                      ∀ (A : ℝ → Prop),
+                        |Lumen.Endpoint.chance N ξ A / Lumen.Endpoint.normalizer b n d -
+                              (Lumen.Endpoint.chance N ξ fun t => A t ∧ Lumen.Endpoint.stable b d s t) /
+                                Lumen.Endpoint.normalizer b n d| ≤
+                          9 * Real.pi ^ 2 * (4 / ↑b ^ (γ / 2)) ^ d
+'Lumen.Endpoint.normalized_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.covered : ∀ {b d : ℕ} {s c γ N : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            0 < N →
+              2 * ↑d ≤ s →
+                ∀ (ξ : ℝ),
+                  Lumen.Endpoint.failures b d s N ξ ⊆
+                    Lumen.Strips.boundary (Lumen.NearVertex.window ξ N (1 / 2) (1 / 4))
+                      (Lumen.Strips.points (Lumen.Saving.level b d c) N ξ) (b ^ Lumen.Saving.splitIndex c d)
+                      (↑b ^ (-↑(Lumen.Saving.splitIndex c d) - γ * ↑d / 2))
+'Lumen.Endpoint.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.failure_prob : ∀ {b d : ℕ} {s c γ N : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                2 * ↑d ≤ s →
+                  ∀ (ξ : ℝ),
+                    ↑(Lumen.Endpoint.failures b d s N ξ).card / ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card ≤
+                      9 * Real.pi ^ 2 * ↑b ^ (-(γ * ↑d / 2))
+'Lumen.Endpoint.failure_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Endpoint.restrict_event : ∀ (W : Finset ℤ) (P Q : ℤ → Prop) (U V : Finset ℤ),
+  (∀ (j : ℤ), j ∈ U ↔ j ∈ W ∧ P j ∧ Q j) →
+    (∀ (j : ℤ), j ∈ V ↔ j ∈ W ∧ ¬Q j) → |↑(Finset.filter P W).card - ↑U.card| ≤ ↑V.card
+'Lumen.Endpoint.restrict_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.event_loss : ∀ {b d : ℕ} {s c γ N : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                2 * ↑d ≤ s →
+                  ∀ (ξ : ℝ) (A : ℝ → Prop),
+                    |Lumen.Endpoint.chance N ξ A -
+                          Lumen.Endpoint.chance N ξ fun t => A t ∧ Lumen.Endpoint.stable b d s t| ≤
+                      9 * Real.pi ^ 2 * ↑b ^ (-(γ * ↑d / 2))
+'Lumen.Endpoint.event_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.small : ∀ {b d : ℕ} {γ η : ℝ},
+  0 < γ → 0 < η → Lumen.Endpoint.threshold γ η ≤ b → 1 ≤ d → 9 * Real.pi ^ 2 * (4 / ↑b ^ (γ / 2)) ^ d ≤ η
+'Lumen.Endpoint.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Endpoint.uniform_loss : ∀ {b d n : ℕ} {s c γ N η : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                2 * ↑d ≤ s →
+                  ∀ (ξ : ℝ),
+                    3 * b ≤ 4 * n →
+                      ∀ (A : ℝ → Prop),
+                        0 < η →
+                          Lumen.Endpoint.threshold γ η ≤ b →
+                            |Lumen.Endpoint.chance N ξ A / Lumen.Endpoint.normalizer b n d -
+                                  (Lumen.Endpoint.chance N ξ fun t => A t ∧ Lumen.Endpoint.stable b d s t) /
+                                    Lumen.Endpoint.normalizer b n d| ≤
+                              η
+'Lumen.Endpoint.uniform_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.62 GiB (2743144 KiB), exit 0
+rc 0 end 2026-12-31T06:02:19Z
