@@ -1,0 +1,15 @@
+[alias] N=2^20 xi=0 (u,v)=(1,0) beta=N/2 H=8: #W=262144; phase integral at every point: True; rho = 1 exactly; 16HbK/N = 64; bound w/o step = 0.53125000
+[factor 8] largest single ratio 2.6372 (vs 208); largest (rho-1/H)sqrt(HbK) 2.5366 (vs 832); failures 0: []
+[factor 4] largest single ratio 2.9962 (vs 208); largest (rho-1/H)sqrt(HbK) 2.7792 (vs 832); failures 0: []
+[factor 2] largest single ratio 256.0000 (vs 208); largest (rho-1/H)sqrt(HbK) 3.2747 (vs 832); failures 4: [('single', 131072, Fraction(0, 1), 1, 0, 256.0), ('single', 131072, Fraction(0, 1), -1, 0, 256.0), ('single', 131072, Fraction(1, 3), 1, 0, 256.0), ('single', 131072, Fraction(1, 3), -1, 0, 256.0)]
+[factor 1] largest single ratio 362.0387 (vs 208); largest (rho-1/H)sqrt(HbK) 32.0000 (vs 832); failures 4: [('single', 131072, Fraction(0, 1), 1, 0, 362.039), ('single', 131072, Fraction(0, 1), -1, 0, 362.039), ('single', 131072, Fraction(1, 3), 1, 0, 362.039), ('single', 131072, Fraction(1, 3), -1, 0, 362.039)]
+[factor 1, estimate] N=2^22 H=2 beta=N/2 (u,v)=(1,0): phase integral everywhere True; rho = 1 > bound 0.906250; 1*HbK = N
+[factor 2, single] N=2^17 T=N/2 (u,v)=(1,0): phase integral everywhere True; |S|/#W = 1; bound/#W = 208/sqrt(N/2) = 0.812500
+[K=min] N=2^21 (u,v)=(1,25165824) T=N/16 xi=-1/36: phase = const + j^2/4 mod 1 at every point: True; |S|/#W = 0.707107 > 208/sqrt(T*1) = 0.574524; true 16TK/N = 25165824
+[linear] N=2^20 (u,v)=(3,-2) T=N/48 (16TK=N), P=(2u+3v)t: phase zero everywhere True; |S|/#W = 1 > 208/sqrt(TK) = 0.812500
+[transition 10|v|=K] largest single ratio 0.3711 (both sides, step equality)
+[N<8] window sizes 0..2; largest single ratio / estimate rho/bound 0.7067 (claims hold: TK <= N/16 < 1/2)
+[saving, aHbK>=1] N=2^22 H=2^17 a=1/H beta=5/27 (u,v)=(-9,5): rho = 0.008839 vs 833a = 0.006355 (a HbK = 1.6667, a^2 HbK = 1.27e-05); closed form sin^2(pi H x)/(H sin pi x)^2
+  closed form vs direct block sum on a small case: max diff 5.55e-17
+[1/H dropped] H=1, (u,v)=(1,0), beta=2^20, N=2^24 (16HbK=N): rho = 1 identically > 832/sqrt(HbK) = 0.812500
+[negative beta] |rho(beta) - rho(-beta)| max 0 over 44 cases; literal bound with sqrt(neg)=0 (rho <= 1/H) fails in 16 of them; with |beta| the bound holds

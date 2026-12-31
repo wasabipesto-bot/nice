@@ -1,0 +1,18 @@
+== exact linear F (ratios are exact rationals)
+[0,1]: max |A(t)-A(u)| / (64 pi D H |beta| w) = 3193803/6400000 = 0.499032; max motion / (8 H |beta| w) = 3193803/3200000 = 0.998063
+sample [1/2,3/4): max |A(t)-A(u)| / (64 pi D H |beta| w) = 646353/1600000 = 0.403971; max motion / (8 H |beta| w) = 646353/800000 = 0.807941
+== search base trials=3000
+general  diag   max ratio (double) 42.500571; at 80 digits 42.5005708123 = 13.528352*pi; exceeds 256pi: False; H=3 D=1 beta=2/15 w=1/4000 t=1496933/2000000 u=1496433/2000000 z=(Fraction(60759, 500000), Fraction(375477, 500000)) freqs=[(-2, -2), (2, 2)]
+general  power  max ratio (double) 160.872905; at 80 digits 160.8729051147 = 51.207436*pi; exceeds 256pi: False; H=16 D=3 beta=1/2400 w=1/400 t=742401/1000000 u=739901/1000000 z=(Fraction(334707, 1000000), Fraction(145643, 200000)) freqs=[(-6, -6), (6, 6)]
+poly     diag   max ratio (double) 41.178247; at 80 digits 41.1782471039 = 13.107443*pi; exceeds 256pi: False; H=32 D=3 beta=1/960 w=1/400 t=1496577/2000000 u=1491577/2000000 z=(Fraction(57953, 1000000), Fraction(971741, 1000000)) freqs=[(3, 3)]
+poly     power  max ratio (double) 83.969598; at 80 digits 83.9695978048 = 26.728353*pi; exceeds 256pi: False; H=32 D=2 beta=-1/1280 w=1/4000 t=2893073/4000000 u=2892073/4000000 z=(Fraction(21759, 25000), Fraction(51623, 1000000)) freqs=[(-2, -2), (2, 2)]
+== search noH trials=3000
+general  diag   max ratio (double) 10418.571000; at 80 digits 10418.5710002742 = 3316.334149*pi; exceeds 256pi: True; H=256 D=3 beta=-1/15360 w=1/4000 t=2962039/4000000 u=2961039/4000000 z=(Fraction(105859, 1000000), Fraction(130553, 500000)) freqs=[(-6, -6), (6, 6)]
+general  power  max ratio (double) 42484.526755; at 80 digits 42484.5267549550 = 13523.244876*pi; exceeds 256pi: True; H=256 D=3 beta=-1/38400 w=1/4000 t=2983707/4000000 u=2982707/4000000 z=(Fraction(119497, 1000000), Fraction(23887, 125000)) freqs=[(-6, -6), (6, 6)]
+poly     diag   max ratio (double) 10554.178241; at 80 digits 10554.1782405123 = 3359.499275*pi; exceeds 256pi: True; H=256 D=2 beta=-1/5120 w=1/400 t=299449/400000 u=298449/400000 z=(Fraction(482871, 1000000), Fraction(231267, 250000)) freqs=[(2, 2)]
+poly     power  max ratio (double) 21279.879548; at 80 digits 21279.8795484430 = 6773.596037*pi; exceeds 256pi: True; H=256 D=2 beta=-1/10240 w=1/4000 t=2764259/4000000 u=2763259/4000000 z=(Fraction(131307, 1000000), Fraction(886127, 1000000)) freqs=[(-2, -2), (2, 2)]
+== search noD trials=3000
+general  diag   max ratio (double) 2564.513945; at 80 digits 2564.5139452709 = 816.310142*pi; exceeds 256pi: True; H=32 D=64 beta=-1/40960 w=1/40 t=186269/250000 u=180019/250000 z=(Fraction(533709, 1000000), Fraction(281923, 500000)) freqs=[(-128, -128), (128, 128)]
+general  power  max ratio (double) 10024.016954; at 80 digits 10024.0169556317 = 3190.743696*pi; exceeds 256pi: True; H=16 D=64 beta=-1/51200 w=1/4000 t=68621/100000 u=17149/25000 z=(Fraction(72599, 1000000), Fraction(146899, 250000)) freqs=[(-128, -128), (128, 128)]
+poly     diag   max ratio (double) 2635.946948; at 80 digits 2635.9469479560 = 839.047973*pi; exceeds 256pi: True; H=32 D=64 beta=1/20480 w=1/400 t=2993601/4000000 u=2983601/4000000 z=(Fraction(398471, 1000000), Fraction(780671, 1000000)) freqs=[(64, 64)]
+poly     power  max ratio (double) 5106.845017; at 80 digits 5106.8450172395 = 1625.559256*pi; exceeds 256pi: True; H=32 D=64 beta=1/40960 w=1/400 t=554891/800000 u=552891/800000 z=(Fraction(185657, 200000), Fraction(790847, 1000000)) freqs=[(-64, -64), (64, 64)]

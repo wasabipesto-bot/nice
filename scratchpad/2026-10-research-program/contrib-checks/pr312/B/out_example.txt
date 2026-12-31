@@ -1,0 +1,7 @@
+example N=2^25 xi=0 H=4 beta=2^19/9 (u,v)=(-9,5): #W = 8388608, den = 10133099161583616, 16HbK/N = 1
+rho direct = 0.248923146623; via lags = 0.248923146623; diff = 2.78e-17
+bound 1/H + 832/sqrt(HbK) = 0.824524259714; (rho - 1/H) sqrt(HbK) = -1.559450
+lag 1: |M|/#W = 3.024e-03; 208/sqrt(l beta K) = 0.287262; |M| sqrt(l beta K)/#W = 2.189525
+lag 2: |M|/#W = 2.141e-03; 208/sqrt(l beta K) = 0.203125; |M| sqrt(l beta K)/#W = 2.192632
+lag 3: |M|/#W = 1.749e-03; 208/sqrt(l beta K) = 0.165851; |M| sqrt(l beta K)/#W = 2.193394
+per-point |double - 50 digit| on the first and last 2000 points: 2.22e-16

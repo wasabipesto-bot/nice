@@ -1,0 +1,439 @@
+cfg N=1 xi=-1/3 M=1 H=1 beta=-2/9 D=1 R=1 n=1 counts=[1] raw=0.0135232845161 spectral=2 |raw-spec|=1.986e+00 |frozen-target|+2cost=9.135e+01 eqw=0.000e+00
+cfg N=1 xi=-1/3 M=1 H=8 beta=-2/9 D=0 R=11 n=1 counts=[1] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=1 xi=-1/3 M=2 H=0 beta=7/100 D=0 R=1 n=1 counts=[0, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=1 xi=-1/3 M=2 H=3 beta=7/100 D=2 R=1000 n=1 counts=[0, 1] raw=0.117628665936 spectral=0.20700301801 |raw-spec|=8.937e-02 |frozen-target|+2cost=8.446e+01 eqw=1.053e-01
+cfg N=1 xi=-1/3 M=2 H=8 beta=-2/9 D=1 R=11 n=1 counts=[0, 1] raw=0.0287734324333 spectral=0.0180153884422 |raw-spec|=1.076e-02 |frozen-target|+2cost=3.575e+02 eqw=8.567e-03
+cfg N=1 xi=-1/3 M=4 H=0 beta=0 D=1 R=11 n=1 counts=[0, 0, 1, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=1 xi=-1/3 M=4 H=5 beta=-17/100 D=2 R=1 n=1 counts=[0, 0, 1, 0] raw=0.418828436371 spectral=0.217368318189 |raw-spec|=2.015e-01 |frozen-target|+2cost=1.710e+02 eqw=5.749e-03
+cfg N=1 xi=-1/3 M=5 H=3 beta=-17/100 D=0 R=1000 n=1 counts=[0, 0, 0, 1, 0] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=1 xi=-1/3 M=7 H=8 beta=1/2 D=1 R=11 n=1 counts=[0, 0, 0, 0, 1, 0, 0] raw=0.0098049488166 spectral=0.03125 |raw-spec|=2.145e-02 |frozen-target|+2cost=2.298e+02 eqw=3.539e-01
+cfg N=1 xi=-2 M=1 H=2 beta=0 D=2: empty window, every mean 0
+cfg N=1 xi=-2 M=1 H=5 beta=7/100 D=2: empty window, every mean 0
+cfg N=1 xi=-2 M=3 H=0 beta=3/7 D=1: empty window, every mean 0
+cfg N=1 xi=-2 M=4 H=0 beta=0 D=2: empty window, every mean 0
+cfg N=1 xi=-2 M=4 H=8 beta=0 D=2: empty window, every mean 0
+cfg N=1 xi=0 M=3 H=3 beta=1/2 D=0: empty window, every mean 0
+cfg N=1 xi=0 M=4 H=0 beta=1/2 D=1: empty window, every mean 0
+cfg N=1 xi=0 M=7 H=0 beta=31/100 D=2: empty window, every mean 0
+cfg N=1 xi=1/7 M=1 H=5 beta=0 D=2: empty window, every mean 0
+cfg N=1 xi=1/7 M=1 H=5 beta=1/20000 D=1: empty window, every mean 0
+cfg N=1 xi=1/7 M=1 H=5 beta=1/20000 D=2: empty window, every mean 0
+cfg N=1 xi=1/7 M=2 H=1 beta=1/2 D=1: empty window, every mean 0
+cfg N=1 xi=1/7 M=2 H=1 beta=7/100 D=2: empty window, every mean 0
+cfg N=1 xi=1/7 M=4 H=1 beta=-2/9 D=1: empty window, every mean 0
+cfg N=1 xi=1/7 M=4 H=2 beta=3/7 D=1: empty window, every mean 0
+cfg N=1 xi=1/7 M=7 H=5 beta=1/2 D=2: empty window, every mean 0
+cfg N=1 xi=5/2 M=1 H=0 beta=-2/9 D=2 R=1 n=1 counts=[1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=1 xi=5/2 M=1 H=8 beta=-2/9 D=2 R=11 n=1 counts=[1] raw=0.0652775340107 spectral=0.0737225403757 |raw-spec|=8.445e-03 |frozen-target|+2cost=1.430e+03 eqw=0.000e+00
+cfg N=1 xi=5/2 M=2 H=0 beta=1/2 D=2 R=1 n=1 counts=[1, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=1 xi=5/2 M=3 H=3 beta=31/100 D=2 R=11 n=1 counts=[1, 0, 0] raw=0.306247922609 spectral=0.395321683119 |raw-spec|=8.907e-02 |frozen-target|+2cost=2.494e+02 eqw=5.293e-02
+cfg N=1 xi=5/2 M=4 H=8 beta=-17/100 D=0 R=11 n=1 counts=[1, 0, 0, 0] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=1 xi=99/100 M=1 H=0 beta=7/100 D=0: empty window, every mean 0
+cfg N=1 xi=99/100 M=4 H=3 beta=0 D=2: empty window, every mean 0
+cfg N=1 xi=99/100 M=4 H=8 beta=-17/100 D=2: empty window, every mean 0
+cfg N=1 xi=99/100 M=5 H=3 beta=0 D=2: empty window, every mean 0
+cfg N=1 xi=99/100 M=7 H=0 beta=0 D=2: empty window, every mean 0
+cfg N=1 xi=99/100 M=7 H=1 beta=0 D=0: empty window, every mean 0
+cfg N=1 xi=99/100 M=7 H=3 beta=1/20000 D=1: empty window, every mean 0
+cfg N=1 xi=99/100 M=7 H=5 beta=3/7 D=1: empty window, every mean 0
+cfg N=100 xi=-1/3 M=1 H=8 beta=3/7 D=1 R=11 n=25 counts=[25] raw=0.407493391658 spectral=0.400913653806 |raw-spec|=6.580e-03 |frozen-target|+2cost=1.379e+03 eqw=0.000e+00
+cfg N=100 xi=-1/3 M=2 H=2 beta=1/2 D=2 R=1000 n=25 counts=[12, 13] raw=0.62901318602 spectral=0.699619232488 |raw-spec|=7.061e-02 |frozen-target|+2cost=4.023e+02 eqw=4.309e-03
+cfg N=100 xi=-1/3 M=3 H=1 beta=1/20000 D=0 R=7/3 n=25 counts=[8, 8, 9] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=-1/3 M=4 H=0 beta=1/20000 D=2 R=1 n=25 counts=[6, 6, 7, 6] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=-1/3 M=4 H=3 beta=1/20000 D=2 R=7/3 n=25 counts=[6, 6, 7, 6] raw=1.16457072471 spectral=1.23222972265 |raw-spec|=6.766e-02 |frozen-target|+2cost=9.782e-02 eqw=4.572e-09
+cfg N=100 xi=-1/3 M=5 H=0 beta=-17/100 D=0 R=11 n=25 counts=[5, 5, 5, 5, 5] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=-1/3 M=7 H=8 beta=31/100 D=2 R=1 n=25 counts=[3, 4, 4, 3, 4, 3, 4] raw=0.230005573392 spectral=0.196813414493 |raw-spec|=3.319e-02 |frozen-target|+2cost=2.850e+02 eqw=5.792e-04
+cfg N=100 xi=-1/3 M=7 H=8 beta=7/100 D=2 R=7/3 n=25 counts=[3, 4, 4, 3, 4, 3, 4] raw=0.0237771174677 spectral=0.0316830273999 |raw-spec|=7.906e-03 |frozen-target|+2cost=6.435e+01 eqw=2.893e-04
+cfg N=100 xi=-2 M=1 H=3 beta=31/100 D=1 R=11 n=25 counts=[25] raw=0.14505500132 spectral=0.14505500132 |raw-spec|=9.200e-89 |frozen-target|+2cost=3.740e+02 eqw=1.000e-91
+cfg N=100 xi=-2 M=1 H=8 beta=1/2 D=2 R=1000 n=25 counts=[25] raw=0.105256239136 spectral=0.0849714318112 |raw-spec|=2.028e-02 |frozen-target|+2cost=3.217e+03 eqw=4.000e-264
+cfg N=100 xi=-2 M=2 H=2 beta=-17/100 D=2 R=1 n=25 counts=[13, 12] raw=0.485782309203 spectral=0.502274408733 |raw-spec|=1.649e-02 |frozen-target|+2cost=1.367e+02 eqw=5.965e-03
+cfg N=100 xi=-2 M=4 H=0 beta=3/7 D=2 R=7/3 n=25 counts=[7, 6, 6, 6] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=-2 M=5 H=1 beta=7/100 D=2 R=1000 n=25 counts=[5, 5, 5, 5, 5] raw=1.28513233418 spectral=1.18508166652 |raw-spec|=1.001e-01 |frozen-target|+2cost=1.136e+01 eqw=2.000e-89
+cfg N=100 xi=-2 M=5 H=8 beta=7/100 D=2 R=11 n=25 counts=[5, 5, 5, 5, 5] raw=0.0340014904613 spectral=0.03198950696 |raw-spec|=2.012e-03 |frozen-target|+2cost=9.008e+01 eqw=2.000e-91
+cfg N=100 xi=-2 M=7 H=8 beta=0 D=1 R=7/3 n=25 counts=[4, 4, 3, 4, 3, 4, 3] raw=1.11981482947 spectral=0.92 |raw-spec|=1.998e-01 |frozen-target|+2cost=1.998e-01 eqw=0.000e+00
+cfg N=100 xi=0 M=2 H=3 beta=31/100 D=0 R=1000 n=25 counts=[13, 12] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=1.000e-89 eqw=1.000e-89
+cfg N=100 xi=0 M=2 H=5 beta=7/100 D=2 R=7/3 n=25 counts=[13, 12] raw=0.0612558827183 spectral=0.0635035767539 |raw-spec|=2.248e-03 |frozen-target|+2cost=1.407e+02 eqw=3.809e-06
+cfg N=100 xi=0 M=3 H=2 beta=7/100 D=2 R=1 n=25 counts=[9, 8, 8] raw=0.515122207884 spectral=0.862337730742 |raw-spec|=3.472e-01 |frozen-target|+2cost=3.790e+01 eqw=3.377e-03
+cfg N=100 xi=0 M=4 H=0 beta=1/2 D=0 R=1 n=25 counts=[7, 6, 6, 6] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=0 M=4 H=2 beta=-2/9 D=1 R=1 n=25 counts=[7, 6, 6, 6] raw=1.68668167635 spectral=1.68668167635 |raw-spec|=7.600e-88 |frozen-target|+2cost=4.468e+01 eqw=2.073e-02
+cfg N=100 xi=0 M=4 H=8 beta=-2/9 D=0 R=1 n=25 counts=[7, 6, 6, 6] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=0 M=5 H=8 beta=1/2 D=2 R=7/3 n=25 counts=[5, 5, 5, 5, 5] raw=0.122001083306 spectral=0.143605520359 |raw-spec|=2.160e-02 |frozen-target|+2cost=6.434e+02 eqw=1.000e-90
+cfg N=100 xi=0 M=7 H=0 beta=31/100 D=2 R=11 n=25 counts=[4, 4, 3, 4, 3, 4, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=0 M=7 H=2 beta=3/7 D=1 R=1 n=25 counts=[4, 4, 3, 4, 3, 4, 3] raw=1.52783466147 spectral=1.48052877094 |raw-spec|=4.731e-02 |frozen-target|+2cost=4.928e+01 eqw=3.393e-03
+cfg N=100 xi=0 M=7 H=3 beta=0 D=2 R=1000 n=25 counts=[4, 4, 3, 4, 3, 4, 3] raw=1.0844622475 spectral=1.23223091701 |raw-spec|=1.478e-01 |frozen-target|+2cost=1.478e-01 eqw=2.000e-89
+cfg N=100 xi=0 M=7 H=5 beta=1/20000 D=0 R=1 n=25 counts=[4, 4, 3, 4, 3, 4, 3] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=1/7 M=1 H=2 beta=-17/100 D=2 R=7/3 n=25 counts=[25] raw=0.706001479465 spectral=0.530143194908 |raw-spec|=1.759e-01 |frozen-target|+2cost=2.736e+02 eqw=4.000e-90
+cfg N=100 xi=1/7 M=1 H=8 beta=-17/100 D=1 R=11 n=25 counts=[25] raw=0.109145233245 spectral=0.109145233245 |raw-spec|=1.250e-88 |frozen-target|+2cost=5.469e+02 eqw=2.000e-90
+cfg N=100 xi=1/7 M=2 H=5 beta=7/100 D=1 R=7/3 n=25 counts=[13, 12] raw=0.110201903015 spectral=0.141076768153 |raw-spec|=3.087e-02 |frozen-target|+2cost=7.040e+01 eqw=8.676e-03
+cfg N=100 xi=1/7 M=3 H=2 beta=3/7 D=0 R=7/3 n=25 counts=[9, 8, 8] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=1/7 M=7 H=3 beta=-2/9 D=1 R=1 n=25 counts=[4, 3, 4, 4, 3, 4, 3] raw=0.686827519968 spectral=0.436919023803 |raw-spec|=2.499e-01 |frozen-target|+2cost=3.861e+01 eqw=1.393e-03
+cfg N=100 xi=5/2 M=1 H=2 beta=3/7 D=1 R=11 n=25 counts=[25] raw=0.42259488659 spectral=0.422927627012 |raw-spec|=3.327e-04 |frozen-target|+2cost=3.447e+02 eqw=6.000e-90
+cfg N=100 xi=5/2 M=1 H=5 beta=3/7 D=2 R=11 n=25 counts=[25] raw=0.296674924933 spectral=0.340224483217 |raw-spec|=4.355e-02 |frozen-target|+2cost=1.723e+03 eqw=1.600e-90
+cfg N=100 xi=5/2 M=4 H=1 beta=31/100 D=2 R=1 n=25 counts=[6, 6, 7, 6] raw=0.673199246758 spectral=1.18744590987 |raw-spec|=5.142e-01 |frozen-target|+2cost=6.284e+01 eqw=1.000e-89
+cfg N=100 xi=5/2 M=4 H=2 beta=7/100 D=2 R=11 n=25 counts=[6, 6, 7, 6] raw=0.549400726642 spectral=0.431608564222 |raw-spec|=1.178e-01 |frozen-target|+2cost=2.827e+01 eqw=1.070e-03
+cfg N=100 xi=5/2 M=5 H=0 beta=0 D=1 R=7/3 n=25 counts=[5, 5, 5, 5, 5] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=5/2 M=5 H=5 beta=31/100 D=2 R=11 n=25 counts=[5, 5, 5, 5, 5] raw=0.344816432172 spectral=0.273928803185 |raw-spec|=7.089e-02 |frozen-target|+2cost=2.494e+02 eqw=0.000e+00
+cfg N=100 xi=99/100 M=1 H=2 beta=3/7 D=2 R=11 n=25 counts=[25] raw=0.547000673639 spectral=0.578023546118 |raw-spec|=3.102e-02 |frozen-target|+2cost=6.894e+02 eqw=1.000e-89
+cfg N=100 xi=99/100 M=3 H=0 beta=-17/100 D=0 R=1 n=25 counts=[8, 8, 9] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=99/100 M=3 H=0 beta=1/2 D=2 R=7/3 n=25 counts=[8, 8, 9] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=99/100 M=3 H=5 beta=7/100 D=2 R=7/3 n=25 counts=[8, 8, 9] raw=0.0762807948754 spectral=0.067057092721 |raw-spec|=9.224e-03 |frozen-target|+2cost=9.384e+01 eqw=2.123e-03
+cfg N=100 xi=99/100 M=3 H=8 beta=1/2 D=2 R=1000 n=25 counts=[8, 8, 9] raw=0.0820631885608 spectral=0.0875385511031 |raw-spec|=5.475e-03 |frozen-target|+2cost=1.072e+03 eqw=1.564e-02
+cfg N=100 xi=99/100 M=4 H=3 beta=1/20000 D=0 R=11 n=25 counts=[6, 6, 6, 7] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=99/100 M=5 H=0 beta=3/7 D=2 R=7/3 n=25 counts=[5, 5, 5, 5, 5] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=100 xi=99/100 M=7 H=2 beta=1/20000 D=2 R=7/3 n=25 counts=[3, 4, 3, 4, 3, 4, 4] raw=0.50461789442 spectral=0.682499831007 |raw-spec|=1.779e-01 |frozen-target|+2cost=1.894e-01 eqw=3.430e-09
+cfg N=193/3 xi=-1/3 M=1 H=1 beta=-17/100 D=1 R=1 n=16 counts=[16] raw=1.03068382026 spectral=0.92 |raw-spec|=1.107e-01 |frozen-target|+2cost=6.847e+01 eqw=0.000e+00
+cfg N=193/3 xi=-1/3 M=1 H=1 beta=3/7 D=1 R=11 n=16 counts=[16] raw=0.987913375502 spectral=0.92 |raw-spec|=6.791e-02 |frozen-target|+2cost=1.724e+02 eqw=0.000e+00
+cfg N=193/3 xi=-1/3 M=1 H=2 beta=0 D=2 R=11 n=16 counts=[16] raw=1.05846721147 spectral=1.28266781404 |raw-spec|=2.242e-01 |frozen-target|+2cost=2.242e-01 eqw=0.000e+00
+cfg N=193/3 xi=-1/3 M=2 H=2 beta=1/20000 D=2 R=1 n=16 counts=[8, 8] raw=1.72720951586 spectral=1.28266750435 |raw-spec|=4.445e-01 |frozen-target|+2cost=4.847e-01 eqw=1.000e-89
+cfg N=193/3 xi=-1/3 M=4 H=8 beta=31/100 D=1 R=1 n=16 counts=[4, 4, 4, 4] raw=0.0417231874049 spectral=0.0417231874049 |raw-spec|=5.090e-88 |frozen-target|+2cost=2.493e+02 eqw=2.000e-91
+cfg N=193/3 xi=-1/3 M=5 H=5 beta=-17/100 D=0 R=1 n=16 counts=[3, 3, 4, 3, 3] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=193/3 xi=-1/3 M=7 H=8 beta=0 D=2 R=1 n=16 counts=[2, 3, 2, 2, 2, 3, 2] raw=0.670629900373 spectral=1.18744590987 |raw-spec|=5.168e-01 |frozen-target|+2cost=5.168e-01 eqw=1.000e-89
+cfg N=193/3 xi=-2 M=3 H=0 beta=-2/9 D=2 R=11 n=16 counts=[5, 5, 6] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=193/3 xi=-2 M=4 H=3 beta=-17/100 D=1 R=1000 n=16 counts=[4, 4, 4, 4] raw=0.964217300656 spectral=0.964217300656 |raw-spec|=1.166e-87 |frozen-target|+2cost=5.127e+01 eqw=1.000e-89
+cfg N=193/3 xi=-2 M=5 H=1 beta=-2/9 D=2 R=1000 n=16 counts=[3, 3, 3, 4, 3] raw=1.11317599909 spectral=1.23223091701 |raw-spec|=1.191e-01 |frozen-target|+2cost=3.586e+01 eqw=2.000e-89
+cfg N=193/3 xi=0 M=1 H=1 beta=0 D=2 R=1000 n=16 counts=[16] raw=1.25079500722 spectral=1.28266781404 |raw-spec|=3.187e-02 |frozen-target|+2cost=3.187e-02 eqw=0.000e+00
+cfg N=193/3 xi=0 M=1 H=2 beta=1/2 D=2 R=1000 n=16 counts=[16] raw=0.655417190525 spectral=0.703049685102 |raw-spec|=4.763e-02 |frozen-target|+2cost=8.044e+02 eqw=0.000e+00
+cfg N=193/3 xi=0 M=1 H=3 beta=31/100 D=2 R=1 n=16 counts=[16] raw=0.553801550397 spectral=0.516614596009 |raw-spec|=3.719e-02 |frozen-target|+2cost=7.481e+02 eqw=2.000e-90
+cfg N=193/3 xi=0 M=4 H=8 beta=31/100 D=1 R=7/3 n=16 counts=[4, 4, 4, 4] raw=0.192117809979 spectral=0.23727651048 |raw-spec|=4.516e-02 |frozen-target|+2cost=2.493e+02 eqw=1.000e-91
+cfg N=193/3 xi=0 M=7 H=8 beta=0 D=2 R=7/3 n=16 counts=[2, 2, 3, 2, 2, 2, 3] raw=1.13969757206 spectral=1.23223091701 |raw-spec|=9.253e-02 |frozen-target|+2cost=9.253e-02 eqw=2.000e-89
+cfg N=193/3 xi=1/7 M=5 H=1 beta=0 D=2 R=11 n=16 counts=[3, 3, 3, 3, 4] raw=0.819659366121 spectral=1.18508166652 |raw-spec|=3.654e-01 |frozen-target|+2cost=3.654e-01 eqw=1.000e-89
+cfg N=193/3 xi=1/7 M=7 H=1 beta=7/100 D=1 R=1 n=16 counts=[2, 2, 2, 3, 2, 2, 3] raw=0.959602821985 spectral=0.92 |raw-spec|=3.960e-02 |frozen-target|+2cost=4.061e+00 eqw=0.000e+00
+cfg N=193/3 xi=5/2 M=2 H=2 beta=0 D=0 R=7/3 n=16 counts=[8, 8] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=193/3 xi=5/2 M=3 H=2 beta=1/20000 D=1 R=11 n=16 counts=[6, 5, 5] raw=3.99999984535 spectral=3.99999984535 |raw-spec|=1.000e-89 |frozen-target|+2cost=1.340e-02 eqw=2.342e-09
+cfg N=193/3 xi=5/2 M=3 H=5 beta=7/100 D=1 R=7/3 n=16 counts=[6, 5, 5] raw=2.10504870045 spectral=2.10504870045 |raw-spec|=8.400e-88 |frozen-target|+2cost=4.691e+01 eqw=2.417e-02
+cfg N=193/3 xi=5/2 M=4 H=0 beta=0 D=1 R=1000 n=16 counts=[4, 4, 4, 4] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=193/3 xi=5/2 M=7 H=5 beta=1/20000 D=1 R=1 n=16 counts=[2, 3, 2, 2, 3, 2, 2] raw=3.99999876284 spectral=3.99999876284 |raw-spec|=3.000e-89 |frozen-target|+2cost=1.436e-02 eqw=9.316e-09
+cfg N=193/3 xi=99/100 M=1 H=2 beta=31/100 D=1 R=11 n=16 counts=[16] raw=0.516664394457 spectral=0.516664394457 |raw-spec|=1.315e-87 |frozen-target|+2cost=2.493e+02 eqw=1.000e-89
+cfg N=193/3 xi=99/100 M=2 H=8 beta=31/100 D=1 R=1000 n=16 counts=[8, 8] raw=0.308366196604 spectral=0.286243325981 |raw-spec|=2.212e-02 |frozen-target|+2cost=4.986e+02 eqw=0.000e+00
+cfg N=193/3 xi=99/100 M=5 H=8 beta=-2/9 D=2 R=11 n=16 counts=[3, 3, 3, 4, 3] raw=0.411130273662 spectral=0.394580870809 |raw-spec|=1.655e-02 |frozen-target|+2cost=2.860e+02 eqw=2.403e-02
+cfg N=3 xi=-1/3 M=1 H=8 beta=1/2 D=1 R=7/3 n=1 counts=[1] raw=0.0975983973379 spectral=0.0474555713174 |raw-spec|=5.014e-02 |frozen-target|+2cost=1.608e+03 eqw=0.000e+00
+cfg N=3 xi=-1/3 M=2 H=1 beta=-17/100 D=2 R=1 n=1 counts=[1, 0] raw=1.9187585254 spectral=1.28266781404 |raw-spec|=6.361e-01 |frozen-target|+2cost=6.900e+01 eqw=0.000e+00
+cfg N=3 xi=-1/3 M=3 H=8 beta=1/20000 D=1 R=1 n=1 counts=[1, 0, 0] raw=1.87902956652 spectral=0.919999691524 |raw-spec|=9.590e-01 |frozen-target|+2cost=1.013e+00 eqw=1.105e-07
+cfg N=3 xi=-1/3 M=4 H=0 beta=3/7 D=2 R=1 n=1 counts=[1, 0, 0, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=-1/3 M=4 H=5 beta=-17/100 D=0 R=7/3 n=1 counts=[1, 0, 0, 0] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=-1/3 M=5 H=1 beta=-2/9 D=1 R=11 n=1 counts=[0, 1, 0, 0, 0] raw=0.151828913835 spectral=2 |raw-spec|=1.848e+00 |frozen-target|+2cost=1.972e+01 eqw=0.000e+00
+cfg N=3 xi=-1/3 M=5 H=1 beta=1/2 D=2 R=7/3 n=1 counts=[0, 1, 0, 0, 0] raw=0.118942110016 spectral=1.18744590987 |raw-spec|=1.069e+00 |frozen-target|+2cost=8.149e+01 eqw=0.000e+00
+cfg N=3 xi=-1/3 M=5 H=1 beta=1/20000 D=2 R=1 n=1 counts=[0, 1, 0, 0, 0] raw=0.35798491375 spectral=1.18508166652 |raw-spec|=8.271e-01 |frozen-target|+2cost=8.351e-01 eqw=0.000e+00
+cfg N=3 xi=-1/3 M=7 H=0 beta=1/2 D=2 R=1 n=1 counts=[0, 1, 0, 0, 0, 0, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=-2 M=1 H=1 beta=31/100 D=1 R=1 n=1 counts=[1] raw=0.0135232845161 spectral=2 |raw-spec|=1.986e+00 |frozen-target|+2cost=1.266e+02 eqw=0.000e+00
+cfg N=3 xi=-2 M=3 H=5 beta=-2/9 D=2 R=11 n=1 counts=[0, 0, 1] raw=0.106511262881 spectral=0.261602240652 |raw-spec|=1.551e-01 |frozen-target|+2cost=2.980e+02 eqw=1.260e-01
+cfg N=3 xi=-2 M=3 H=5 beta=7/100 D=1 R=1 n=1 counts=[0, 0, 1] raw=1.8943378408 spectral=1.8943378408 |raw-spec|=2.670e-87 |frozen-target|+2cost=4.691e+01 eqw=3.883e-01
+cfg N=3 xi=-2 M=4 H=0 beta=-2/9 D=2 R=1000 n=1 counts=[0, 0, 1, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=-2 M=7 H=0 beta=1/20000 D=1 R=11 n=1 counts=[0, 0, 0, 0, 1, 0, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=-2 M=7 H=5 beta=1/2 D=2 R=7/3 n=1 counts=[0, 0, 0, 0, 1, 0, 0] raw=0.611988373867 spectral=0.638633553725 |raw-spec|=2.665e-02 |frozen-target|+2cost=2.873e+02 eqw=3.938e-03
+cfg N=3 xi=0 M=1 H=0 beta=7/100 D=2 R=7/3 n=1 counts=[1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=0 M=2 H=1 beta=-2/9 D=2 R=11 n=1 counts=[0, 1] raw=1.80384426865 spectral=1.18744590987 |raw-spec|=6.164e-01 |frozen-target|+2cost=8.998e+01 eqw=0.000e+00
+cfg N=3 xi=0 M=2 H=1 beta=1/20000 D=2 R=11 n=1 counts=[0, 1] raw=1.80384426865 spectral=1.18744590987 |raw-spec|=6.164e-01 |frozen-target|+2cost=6.365e-01 eqw=0.000e+00
+cfg N=3 xi=0 M=3 H=2 beta=1/2 D=1 R=11 n=1 counts=[0, 0, 1] raw=1 spectral=1 |raw-spec|=1.000e-90 |frozen-target|+2cost=1.340e+02 eqw=5.774e-01
+cfg N=3 xi=0 M=4 H=1 beta=7/100 D=2 R=1000 n=1 counts=[0, 0, 1, 0] raw=0.535295388507 spectral=1.18744590987 |raw-spec|=6.522e-01 |frozen-target|+2cost=1.473e+01 eqw=0.000e+00
+cfg N=3 xi=0 M=4 H=8 beta=7/100 D=2 R=1000 n=1 counts=[0, 0, 1, 0] raw=0.00623121296601 spectral=0.108515265527 |raw-spec|=1.023e-01 |frozen-target|+2cost=1.127e+02 eqw=5.122e-02
+cfg N=3 xi=0 M=5 H=1 beta=-17/100 D=2 R=11 n=1 counts=[0, 0, 0, 1, 0] raw=1.80384426865 spectral=1.18744590987 |raw-spec|=6.164e-01 |frozen-target|+2cost=2.796e+01 eqw=0.000e+00
+cfg N=3 xi=0 M=7 H=2 beta=31/100 D=2 R=1 n=1 counts=[0, 0, 0, 0, 1, 0, 0] raw=1.00239243844 spectral=0.452883677285 |raw-spec|=5.495e-01 |frozen-target|+2cost=7.185e+01 eqw=5.190e-02
+cfg N=3 xi=1/7 M=1 H=1 beta=0 D=1 R=1000 n=1 counts=[1] raw=4 spectral=4 |raw-spec|=1.000e-89 |frozen-target|+2cost=1.000e-89 eqw=0.000e+00
+cfg N=3 xi=1/7 M=1 H=5 beta=3/7 D=1 R=1 n=1 counts=[1] raw=0.418679974282 spectral=0.348538531882 |raw-spec|=7.014e-02 |frozen-target|+2cost=8.617e+02 eqw=0.000e+00
+cfg N=3 xi=1/7 M=1 H=8 beta=-2/9 D=0 R=7/3 n=1 counts=[1] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=1/7 M=2 H=8 beta=31/100 D=2 R=11 n=1 counts=[0, 1] raw=0.051958960807 spectral=0.284024305078 |raw-spec|=2.321e-01 |frozen-target|+2cost=9.974e+02 eqw=6.116e-02
+cfg N=3 xi=1/7 M=4 H=0 beta=31/100 D=1 R=1000 n=1 counts=[0, 0, 0, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=1/7 M=5 H=0 beta=7/100 D=2 R=1000 n=1 counts=[0, 0, 0, 0, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=1/7 M=5 H=3 beta=-17/100 D=2 R=7/3 n=1 counts=[0, 0, 0, 0, 1] raw=0.024761960968 spectral=0.164700244566 |raw-spec|=1.399e-01 |frozen-target|+2cost=8.214e+01 eqw=1.158e-01
+cfg N=3 xi=1/7 M=5 H=5 beta=0 D=2 R=1000 n=1 counts=[0, 0, 0, 0, 1] raw=1.47499313772 spectral=2 |raw-spec|=5.250e-01 |frozen-target|+2cost=5.250e-01 eqw=0.000e+00
+cfg N=3 xi=1/7 M=7 H=5 beta=-2/9 D=2 R=11 n=1 counts=[0, 0, 0, 0, 0, 0, 1] raw=0.214538971598 spectral=0.108033841325 |raw-spec|=1.065e-01 |frozen-target|+2cost=1.278e+02 eqw=5.082e-01
+cfg N=3 xi=5/2 M=1 H=8 beta=-2/9 D=2 R=11 n=1 counts=[1] raw=0.0419381294789 spectral=0.03125 |raw-spec|=1.069e-02 |frozen-target|+2cost=1.430e+03 eqw=0.000e+00
+cfg N=3 xi=5/2 M=5 H=0 beta=-2/9 D=2 R=7/3 n=1 counts=[1, 0, 0, 0, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=5/2 M=5 H=1 beta=31/100 D=2 R=7/3 n=1 counts=[1, 0, 0, 0, 0] raw=3.70931912307 spectral=1.28266781404 |raw-spec|=2.427e+00 |frozen-target|+2cost=5.229e+01 eqw=0.000e+00
+cfg N=3 xi=5/2 M=5 H=2 beta=0 D=2 R=7/3 n=1 counts=[1, 0, 0, 0, 0] raw=2.83007452261 spectral=1.23223091701 |raw-spec|=1.598e+00 |frozen-target|+2cost=1.598e+00 eqw=0.000e+00
+cfg N=3 xi=99/100 M=2 H=0 beta=-2/9 D=1 R=1000 n=1 counts=[0, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=99/100 M=2 H=1 beta=1/2 D=1 R=1000 n=1 counts=[0, 1] raw=1.15744975897 spectral=0.92 |raw-spec|=2.374e-01 |frozen-target|+2cost=1.008e+02 eqw=0.000e+00
+cfg N=3 xi=99/100 M=2 H=2 beta=-2/9 D=1 R=11 n=1 counts=[0, 1] raw=0.561798408676 spectral=0.588457008284 |raw-spec|=2.666e-02 |frozen-target|+2cost=8.943e+01 eqw=4.844e-02
+cfg N=3 xi=99/100 M=3 H=1 beta=31/100 D=1 R=1 n=1 counts=[0, 1, 0] raw=0.0515956511136 spectral=2 |raw-spec|=1.948e+00 |frozen-target|+2cost=4.350e+01 eqw=0.000e+00
+cfg N=3 xi=99/100 M=5 H=0 beta=-17/100 D=2 R=1000 n=1 counts=[0, 0, 0, 1, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=3 xi=99/100 M=7 H=8 beta=0 D=2 R=11 n=1 counts=[0, 0, 0, 0, 1, 0, 0] raw=0.32950480262 spectral=1.18744590987 |raw-spec|=8.579e-01 |frozen-target|+2cost=8.579e-01 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=1 H=0 beta=7/100 D=1 R=1 n=5 counts=[5] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=1 H=5 beta=-2/9 D=2 R=7/3 n=5 counts=[5] raw=0.364303345063 spectral=0.45903423024 |raw-spec|=9.473e-02 |frozen-target|+2cost=8.936e+02 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=1 H=5 beta=3/7 D=1 R=11 n=5 counts=[5] raw=0.0790737714419 spectral=0.0790737714419 |raw-spec|=9.580e-89 |frozen-target|+2cost=8.617e+02 eqw=1.000e-91
+cfg N=37/2 xi=-1/3 M=2 H=0 beta=-2/9 D=2 R=1000 n=5 counts=[2, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=3 H=8 beta=-17/100 D=2 R=11 n=5 counts=[2, 1, 2] raw=0.0127381717543 spectral=0.0135641061557 |raw-spec|=8.259e-04 |frozen-target|+2cost=3.646e+02 eqw=1.471e-03
+cfg N=37/2 xi=-1/3 M=5 H=0 beta=3/7 D=0 R=7/3 n=5 counts=[1, 1, 1, 1, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=5 H=1 beta=1/2 D=1 R=11 n=5 counts=[1, 1, 1, 1, 1] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=4.021e+01 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=5 H=2 beta=-17/100 D=1 R=1000 n=5 counts=[1, 1, 1, 1, 1] raw=1.11852906294 spectral=0.717894133063 |raw-spec|=4.006e-01 |frozen-target|+2cost=2.774e+01 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=5 H=2 beta=1/2 D=2 R=11 n=5 counts=[1, 1, 1, 1, 1] raw=0.465360027184 spectral=0.638810302193 |raw-spec|=1.735e-01 |frozen-target|+2cost=1.610e+02 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=5 H=3 beta=3/7 D=2 R=1000 n=5 counts=[1, 1, 1, 1, 1] raw=0.947962403827 spectral=0.522243864298 |raw-spec|=4.257e-01 |frozen-target|+2cost=2.071e+02 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=5 H=5 beta=-2/9 D=0 R=7/3 n=5 counts=[1, 1, 1, 1, 1] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=7 H=1 beta=-17/100 D=0 R=7/3 n=5 counts=[1, 0, 1, 1, 0, 1, 1] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=7 H=1 beta=7/100 D=2 R=1000 n=5 counts=[1, 0, 1, 1, 0, 1, 1] raw=0.744278950649 spectral=1.18508166652 |raw-spec|=4.408e-01 |frozen-target|+2cost=8.483e+00 eqw=0.000e+00
+cfg N=37/2 xi=-1/3 M=7 H=2 beta=1/2 D=2 R=11 n=5 counts=[1, 0, 1, 1, 0, 1, 1] raw=0.589104570182 spectral=0.370916993914 |raw-spec|=2.182e-01 |frozen-target|+2cost=1.151e+02 eqw=7.995e-04
+cfg N=37/2 xi=-2 M=2 H=2 beta=0 D=2 R=11 n=4 counts=[2, 2] raw=0.850885098784 spectral=1.18508166652 |raw-spec|=3.342e-01 |frozen-target|+2cost=3.342e-01 eqw=0.000e+00
+cfg N=37/2 xi=-2 M=3 H=1 beta=-17/100 D=1 R=1 n=4 counts=[1, 2, 1] raw=4 spectral=4 |raw-spec|=2.000e-89 |frozen-target|+2cost=2.279e+01 eqw=0.000e+00
+cfg N=37/2 xi=-2 M=3 H=8 beta=-17/100 D=2 R=1000 n=4 counts=[1, 2, 1] raw=0.932582523744 spectral=0.476095564116 |raw-spec|=4.565e-01 |frozen-target|+2cost=3.646e+02 eqw=1.700e-02
+cfg N=37/2 xi=-2 M=4 H=0 beta=3/7 D=0 R=1 n=4 counts=[1, 1, 1, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=-2 M=4 H=8 beta=3/7 D=1 R=7/3 n=4 counts=[1, 1, 1, 1] raw=0.290169032006 spectral=0.243784054689 |raw-spec|=4.638e-02 |frozen-target|+2cost=3.447e+02 eqw=0.000e+00
+cfg N=37/2 xi=0 M=1 H=8 beta=-2/9 D=2 R=7/3 n=4 counts=[4] raw=0.0571789367013 spectral=0.244197534431 |raw-spec|=1.870e-01 |frozen-target|+2cost=1.430e+03 eqw=2.000e-91
+cfg N=37/2 xi=0 M=2 H=8 beta=1/2 D=2 R=1 n=4 counts=[2, 2] raw=0.334715675224 spectral=0.352931276248 |raw-spec|=1.822e-02 |frozen-target|+2cost=1.608e+03 eqw=0.000e+00
+cfg N=37/2 xi=0 M=4 H=3 beta=-2/9 D=0 R=1000 n=4 counts=[1, 1, 1, 1] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=0 M=4 H=5 beta=31/100 D=2 R=11 n=4 counts=[1, 1, 1, 1] raw=0.149190614958 spectral=0.243456888412 |raw-spec|=9.427e-02 |frozen-target|+2cost=3.117e+02 eqw=0.000e+00
+cfg N=37/2 xi=0 M=5 H=3 beta=31/100 D=2 R=7/3 n=4 counts=[1, 1, 1, 0, 1] raw=0.382283008201 spectral=0.39815124668 |raw-spec|=1.587e-02 |frozen-target|+2cost=1.497e+02 eqw=2.485e-02
+cfg N=37/2 xi=1/7 M=1 H=0 beta=1/2 D=1 R=11 n=4 counts=[4] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=1/7 M=1 H=1 beta=1/2 D=1 R=7/3 n=4 counts=[4] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=2.011e+02 eqw=0.000e+00
+cfg N=37/2 xi=1/7 M=3 H=5 beta=7/100 D=1 R=7/3 n=4 counts=[1, 2, 1] raw=0.740647813806 spectral=0.67221263685 |raw-spec|=6.844e-02 |frozen-target|+2cost=4.698e+01 eqw=7.864e-04
+cfg N=37/2 xi=1/7 M=4 H=5 beta=31/100 D=2 R=1000 n=4 counts=[1, 1, 1, 1] raw=0.27505925652 spectral=0.301727923945 |raw-spec|=2.667e-02 |frozen-target|+2cost=3.117e+02 eqw=0.000e+00
+cfg N=37/2 xi=1/7 M=7 H=2 beta=1/20000 D=2 R=11 n=4 counts=[0, 1, 1, 0, 1, 1, 0] raw=1.25578466475 spectral=1.18744557775 |raw-spec|=6.834e-02 |frozen-target|+2cost=7.985e-02 eqw=4.910e-09
+cfg N=37/2 xi=5/2 M=2 H=8 beta=3/7 D=1 R=1 n=5 counts=[3, 2] raw=0.0615479188222 spectral=0.39071689979 |raw-spec|=3.292e-01 |frozen-target|+2cost=6.897e+02 eqw=1.470e-01
+cfg N=37/2 xi=5/2 M=3 H=2 beta=7/100 D=1 R=1000 n=5 counts=[2, 1, 2] raw=3.70451837337 spectral=3.70451837337 |raw-spec|=5.600e-88 |frozen-target|+2cost=1.877e+01 eqw=6.239e-04
+cfg N=37/2 xi=5/2 M=3 H=3 beta=-17/100 D=2 R=1000 n=5 counts=[2, 1, 2] raw=0.214538465596 spectral=0.25460608198 |raw-spec|=4.007e-02 |frozen-target|+2cost=1.368e+02 eqw=1.601e-03
+cfg N=37/2 xi=5/2 M=5 H=0 beta=1/20000 D=2 R=1000 n=5 counts=[1, 1, 1, 1, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=5/2 M=5 H=5 beta=3/7 D=2 R=1 n=5 counts=[1, 1, 1, 1, 1] raw=0.369979367828 spectral=0.252732352015 |raw-spec|=1.172e-01 |frozen-target|+2cost=3.447e+02 eqw=0.000e+00
+cfg N=37/2 xi=5/2 M=5 H=8 beta=-17/100 D=2 R=11 n=5 counts=[1, 1, 1, 1, 1] raw=0.213638549294 spectral=0.189739041332 |raw-spec|=2.390e-02 |frozen-target|+2cost=2.189e+02 eqw=0.000e+00
+cfg N=37/2 xi=5/2 M=7 H=3 beta=7/100 D=2 R=1000 n=5 counts=[1, 1, 0, 1, 1, 0, 1] raw=0.316746488416 spectral=0.369664520448 |raw-spec|=5.292e-02 |frozen-target|+2cost=2.420e+01 eqw=1.715e-02
+cfg N=37/2 xi=99/100 M=1 H=2 beta=0 D=1 R=11 n=4 counts=[4] raw=1.5834725297 spectral=2 |raw-spec|=4.165e-01 |frozen-target|+2cost=4.165e-01 eqw=0.000e+00
+cfg N=37/2 xi=99/100 M=1 H=8 beta=7/100 D=2 R=11 n=4 counts=[4] raw=0.290539290327 spectral=0.193744229631 |raw-spec|=9.680e-02 |frozen-target|+2cost=4.504e+02 eqw=0.000e+00
+cfg N=37/2 xi=99/100 M=2 H=1 beta=7/100 D=0 R=1 n=4 counts=[2, 2] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=99/100 M=2 H=2 beta=-17/100 D=0 R=11 n=4 counts=[2, 2] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=37/2 xi=99/100 M=3 H=8 beta=-2/9 D=2 R=7/3 n=4 counts=[1, 2, 1] raw=0.0975396481776 spectral=0.106190018947 |raw-spec|=8.650e-03 |frozen-target|+2cost=4.766e+02 eqw=1.253e-03
+cfg N=37/2 xi=99/100 M=4 H=5 beta=-2/9 D=2 R=11 n=4 counts=[1, 1, 1, 1] raw=0.151174740859 spectral=0.171275676952 |raw-spec|=2.010e-02 |frozen-target|+2cost=2.234e+02 eqw=0.000e+00
+cfg N=37/2 xi=99/100 M=5 H=3 beta=3/7 D=2 R=11 n=4 counts=[1, 1, 1, 0, 1] raw=0.580410755754 spectral=0.484556547766 |raw-spec|=9.585e-02 |frozen-target|+2cost=2.069e+02 eqw=1.085e-02
+cfg N=37/2 xi=99/100 M=5 H=8 beta=7/100 D=2 R=11 n=4 counts=[1, 1, 1, 0, 1] raw=0.022777179517 spectral=0.0325057597138 |raw-spec|=9.729e-03 |frozen-target|+2cost=9.008e+01 eqw=1.756e-03
+cfg N=37/2 xi=99/100 M=7 H=1 beta=-17/100 D=0 R=11 n=4 counts=[0, 1, 1, 0, 1, 1, 0] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=40 xi=-1/3 M=1 H=2 beta=-2/9 D=2 R=1 n=10 counts=[10] raw=1.41557915349 spectral=1.38376368852 |raw-spec|=3.182e-02 |frozen-target|+2cost=3.575e+02 eqw=1.000e-89
+cfg N=40 xi=-1/3 M=3 H=3 beta=-17/100 D=2 R=7/3 n=10 counts=[3, 3, 4] raw=0.877869136364 spectral=0.940802658844 |raw-spec|=6.293e-02 |frozen-target|+2cost=1.368e+02 eqw=9.583e-02
+cfg N=40 xi=-1/3 M=4 H=8 beta=-2/9 D=2 R=1 n=10 counts=[2, 3, 2, 3] raw=0.387233049696 spectral=0.340670679426 |raw-spec|=4.656e-02 |frozen-target|+2cost=3.575e+02 eqw=1.000e-02
+cfg N=40 xi=-1/3 M=5 H=3 beta=3/7 D=1 R=7/3 n=10 counts=[2, 2, 2, 2, 2] raw=1.01672050995 spectral=1.0269558583 |raw-spec|=1.024e-02 |frozen-target|+2cost=1.037e+02 eqw=0.000e+00
+cfg N=40 xi=-1/3 M=5 H=5 beta=-17/100 D=0 R=11 n=10 counts=[2, 2, 2, 2, 2] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=40 xi=-1/3 M=7 H=8 beta=-2/9 D=1 R=11 n=10 counts=[1, 2, 1, 2, 1, 1, 2] raw=0.32532941073 spectral=0.337871734044 |raw-spec|=1.254e-02 |frozen-target|+2cost=1.021e+02 eqw=7.418e-04
+cfg N=40 xi=-2 M=1 H=0 beta=-17/100 D=2 R=1 n=10 counts=[10] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=40 xi=-2 M=2 H=3 beta=31/100 D=2 R=7/3 n=10 counts=[5, 5] raw=0.745584358137 spectral=0.454745784378 |raw-spec|=2.908e-01 |frozen-target|+2cost=3.742e+02 eqw=1.000e-90
+cfg N=40 xi=-2 M=3 H=2 beta=7/100 D=2 R=11 n=10 counts=[4, 3, 3] raw=1.0753054784 spectral=0.870399491775 |raw-spec|=2.049e-01 |frozen-target|+2cost=3.774e+01 eqw=8.444e-03
+cfg N=40 xi=0 M=3 H=3 beta=-2/9 D=1 R=1 n=10 counts=[4, 3, 3] raw=0.706578393103 spectral=0.44156392489 |raw-spec|=2.650e-01 |frozen-target|+2cost=8.977e+01 eqw=5.468e-03
+cfg N=40 xi=0 M=4 H=1 beta=-17/100 D=2 R=1 n=10 counts=[3, 2, 3, 2] raw=1.81877673059 spectral=2 |raw-spec|=1.812e-01 |frozen-target|+2cost=3.436e+01 eqw=0.000e+00
+cfg N=40 xi=0 M=4 H=1 beta=0 D=2 R=1000 n=10 counts=[3, 2, 3, 2] raw=0.925648297498 spectral=1.18508166652 |raw-spec|=2.594e-01 |frozen-target|+2cost=2.594e-01 eqw=0.000e+00
+cfg N=40 xi=0 M=7 H=0 beta=0 D=2 R=7/3 n=10 counts=[2, 1, 2, 1, 2, 1, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=40 xi=1/7 M=2 H=0 beta=1/20000 D=2 R=1 n=10 counts=[5, 5] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=40 xi=1/7 M=2 H=3 beta=0 D=2 R=11 n=10 counts=[5, 5] raw=0.897355772355 spectral=0.6825 |raw-spec|=2.149e-01 |frozen-target|+2cost=2.149e-01 eqw=0.000e+00
+cfg N=40 xi=1/7 M=7 H=0 beta=-17/100 D=1 R=11 n=10 counts=[2, 1, 2, 1, 1, 2, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=40 xi=1/7 M=7 H=2 beta=0 D=1 R=11 n=10 counts=[2, 1, 2, 1, 1, 2, 1] raw=1.47622489428 spectral=2 |raw-spec|=5.238e-01 |frozen-target|+2cost=5.238e-01 eqw=0.000e+00
+cfg N=40 xi=1/7 M=7 H=8 beta=3/7 D=2 R=1000 n=10 counts=[2, 1, 2, 1, 1, 2, 1] raw=0.18217469231 spectral=0.199323188763 |raw-spec|=1.715e-02 |frozen-target|+2cost=3.941e+02 eqw=8.213e-02
+cfg N=40 xi=5/2 M=1 H=5 beta=7/100 D=2 R=1 n=10 counts=[10] raw=0.0329802716483 spectral=0.0694803239896 |raw-spec|=3.650e-02 |frozen-target|+2cost=2.815e+02 eqw=1.000e-90
+cfg N=40 xi=5/2 M=2 H=1 beta=-2/9 D=1 R=7/3 n=10 counts=[5, 5] raw=1.13166671649 spectral=0.92 |raw-spec|=2.117e-01 |frozen-target|+2cost=4.489e+01 eqw=0.000e+00
+cfg N=40 xi=5/2 M=2 H=3 beta=-2/9 D=1 R=11 n=10 counts=[5, 5] raw=0.167920078451 spectral=0.122037752295 |raw-spec|=4.588e-02 |frozen-target|+2cost=1.340e+02 eqw=1.000e-90
+cfg N=40 xi=5/2 M=2 H=3 beta=1/20000 D=0 R=11 n=10 counts=[5, 5] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=40 xi=5/2 M=2 H=5 beta=0 D=2 R=1 n=10 counts=[5, 5] raw=1.70193803935 spectral=2 |raw-spec|=2.981e-01 |frozen-target|+2cost=2.981e-01 eqw=0.000e+00
+cfg N=40 xi=5/2 M=3 H=1 beta=-2/9 D=1 R=11 n=10 counts=[3, 4, 3] raw=2.33656681129 spectral=2 |raw-spec|=3.366e-01 |frozen-target|+2cost=3.012e+01 eqw=0.000e+00
+cfg N=40 xi=5/2 M=3 H=3 beta=1/20000 D=2 R=1000 n=10 counts=[3, 4, 3] raw=0.558685305063 spectral=0.682499560702 |raw-spec|=1.238e-01 |frozen-target|+2cost=1.640e-01 eqw=1.810e-09
+cfg N=40 xi=5/2 M=4 H=3 beta=-2/9 D=1 R=7/3 n=10 counts=[2, 3, 2, 3] raw=0.46134304125 spectral=0.435043755398 |raw-spec|=2.630e-02 |frozen-target|+2cost=6.706e+01 eqw=3.615e-03
+cfg N=40 xi=5/2 M=5 H=3 beta=3/7 D=2 R=11 n=10 counts=[2, 2, 2, 2, 2] raw=0.309282740464 spectral=0.564733801267 |raw-spec|=2.555e-01 |frozen-target|+2cost=2.070e+02 eqw=1.000e-90
+cfg N=40 xi=99/100 M=1 H=0 beta=-17/100 D=2 R=1 n=10 counts=[10] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=40 xi=99/100 M=4 H=0 beta=0 D=1 R=7/3 n=10 counts=[2, 3, 2, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=40 xi=99/100 M=4 H=1 beta=0 D=1 R=1 n=10 counts=[2, 3, 2, 3] raw=0.908815885686 spectral=0.92 |raw-spec|=1.118e-02 |frozen-target|+2cost=1.118e-02 eqw=0.000e+00
+cfg N=40 xi=99/100 M=5 H=0 beta=-2/9 D=2 R=7/3 n=10 counts=[2, 2, 2, 2, 2] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=-1/3 M=1 H=3 beta=-17/100 D=2 R=1000 n=13 counts=[13] raw=0.0807659188853 spectral=0.0864932018009 |raw-spec|=5.727e-03 |frozen-target|+2cost=4.102e+02 eqw=3.000e-91
+cfg N=52 xi=-1/3 M=4 H=2 beta=1/20000 D=2 R=1 n=13 counts=[3, 3, 4, 3] raw=1.70780077371 spectral=1.99999877542 |raw-spec|=2.922e-01 |frozen-target|+2cost=3.123e-01 eqw=9.228e-09
+cfg N=52 xi=-1/3 M=5 H=0 beta=3/7 D=0 R=11 n=13 counts=[2, 3, 3, 2, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=-1/3 M=7 H=2 beta=0 D=1 R=11 n=13 counts=[2, 2, 1, 2, 2, 2, 2] raw=1.97930360885 spectral=2 |raw-spec|=2.070e-02 |frozen-target|+2cost=2.070e-02 eqw=0.000e+00
+cfg N=52 xi=-1/3 M=7 H=3 beta=1/2 D=0 R=1 n=13 counts=[2, 2, 1, 2, 2, 2, 2] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=3.000e-89 eqw=0.000e+00
+cfg N=52 xi=-1/3 M=7 H=8 beta=1/2 D=2 R=11 n=13 counts=[2, 2, 1, 2, 2, 2, 2] raw=0.149848385389 spectral=0.197538237196 |raw-spec|=4.769e-02 |frozen-target|+2cost=4.596e+02 eqw=7.681e-03
+cfg N=52 xi=-2 M=1 H=2 beta=-2/9 D=2 R=1000 n=13 counts=[13] raw=0.469777536069 spectral=0.462190067466 |raw-spec|=7.587e-03 |frozen-target|+2cost=3.575e+02 eqw=0.000e+00
+cfg N=52 xi=-2 M=3 H=5 beta=-2/9 D=1 R=11 n=13 counts=[5, 4, 4] raw=0.0186726126835 spectral=0.0399911318912 |raw-spec|=2.132e-02 |frozen-target|+2cost=1.490e+02 eqw=1.849e-03
+cfg N=52 xi=-2 M=4 H=3 beta=7/100 D=2 R=1000 n=13 counts=[4, 3, 3, 3] raw=0.0595986685095 spectral=0.0801874424123 |raw-spec|=2.059e-02 |frozen-target|+2cost=4.225e+01 eqw=1.212e-02
+cfg N=52 xi=-2 M=5 H=0 beta=1/2 D=2 R=1 n=13 counts=[3, 3, 2, 3, 2] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=-2 M=5 H=2 beta=-17/100 D=2 R=7/3 n=13 counts=[3, 3, 2, 3, 2] raw=0.981203745343 spectral=0.868053042321 |raw-spec|=1.132e-01 |frozen-target|+2cost=5.481e+01 eqw=1.387e-02
+cfg N=52 xi=-2 M=5 H=2 beta=0 D=2 R=7/3 n=13 counts=[3, 3, 2, 3, 2] raw=1.5238005185 spectral=1.18744590987 |raw-spec|=3.364e-01 |frozen-target|+2cost=3.364e-01 eqw=0.000e+00
+cfg N=52 xi=-2 M=7 H=0 beta=3/7 D=1 R=1000 n=13 counts=[2, 2, 2, 2, 2, 2, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=-2 M=7 H=2 beta=3/7 D=0 R=1000 n=13 counts=[2, 2, 2, 2, 2, 2, 1] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=0 M=2 H=2 beta=1/2 D=0 R=11 n=13 counts=[7, 6] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=0 M=3 H=1 beta=1/2 D=2 R=1000 n=13 counts=[5, 4, 4] raw=1.32316891091 spectral=1.18744590987 |raw-spec|=1.357e-01 |frozen-target|+2cost=1.342e+02 eqw=0.000e+00
+cfg N=52 xi=0 M=4 H=0 beta=-2/9 D=2 R=1 n=13 counts=[4, 3, 3, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=0 M=4 H=3 beta=3/7 D=1 R=1000 n=13 counts=[4, 3, 3, 3] raw=0.350507900279 spectral=0.3980727326 |raw-spec|=4.756e-02 |frozen-target|+2cost=1.293e+02 eqw=5.758e-03
+cfg N=52 xi=0 M=7 H=1 beta=1/20000 D=0 R=1000 n=13 counts=[2, 2, 2, 2, 2, 2, 1] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=0 M=7 H=8 beta=1/20000 D=0 R=1 n=13 counts=[2, 2, 2, 2, 2, 2, 1] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=2.000e-89 eqw=0.000e+00
+cfg N=52 xi=1/7 M=2 H=0 beta=31/100 D=2 R=1 n=13 counts=[7, 6] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=1/7 M=2 H=2 beta=-17/100 D=0 R=7/3 n=13 counts=[7, 6] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=1/7 M=2 H=8 beta=-2/9 D=2 R=1 n=13 counts=[7, 6] raw=0.120669606927 spectral=0.13640658889 |raw-spec|=1.574e-02 |frozen-target|+2cost=7.149e+02 eqw=2.183e-03
+cfg N=52 xi=1/7 M=3 H=0 beta=1/20000 D=2 R=7/3 n=13 counts=[5, 4, 4] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=1/7 M=3 H=2 beta=1/20000 D=1 R=11 n=13 counts=[5, 4, 4] raw=1.03678717943 spectral=0.919999980424 |raw-spec|=1.168e-01 |frozen-target|+2cost=1.302e-01 eqw=4.047e-10
+cfg N=52 xi=1/7 M=4 H=0 beta=1/20000 D=2 R=1000 n=13 counts=[4, 3, 3, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=1/7 M=5 H=2 beta=3/7 D=2 R=1 n=13 counts=[3, 3, 2, 3, 2] raw=0.470655628074 spectral=0.573481461597 |raw-spec|=1.028e-01 |frozen-target|+2cost=1.380e+02 eqw=6.497e-03
+cfg N=52 xi=1/7 M=5 H=8 beta=31/100 D=2 R=1000 n=13 counts=[3, 3, 2, 3, 2] raw=0.183324727122 spectral=0.178230891669 |raw-spec|=5.094e-03 |frozen-target|+2cost=3.989e+02 eqw=8.458e-03
+cfg N=52 xi=1/7 M=7 H=2 beta=-2/9 D=1 R=7/3 n=13 counts=[2, 2, 2, 2, 2, 1, 2] raw=0.115888398356 spectral=0.174171750335 |raw-spec|=5.828e-02 |frozen-target|+2cost=2.559e+01 eqw=5.128e-03
+cfg N=52 xi=5/2 M=1 H=8 beta=1/2 D=1 R=11 n=13 counts=[13] raw=0.0392105950686 spectral=0.0392105950686 |raw-spec|=2.475e-88 |frozen-target|+2cost=1.608e+03 eqw=1.000e-263
+cfg N=52 xi=5/2 M=4 H=5 beta=0 D=2 R=11 n=13 counts=[3, 3, 4, 3] raw=0.748155207063 spectral=1.18744590987 |raw-spec|=4.393e-01 |frozen-target|+2cost=4.393e-01 eqw=0.000e+00
+cfg N=52 xi=5/2 M=5 H=2 beta=-17/100 D=2 R=1000 n=13 counts=[3, 2, 3, 2, 3] raw=1.22537105033 spectral=0.879849928295 |raw-spec|=3.455e-01 |frozen-target|+2cost=5.503e+01 eqw=1.334e-03
+cfg N=52 xi=5/2 M=5 H=5 beta=1/20000 D=1 R=1 n=13 counts=[3, 2, 3, 2, 3] raw=2.30564700474 spectral=1.99999758695 |raw-spec|=3.056e-01 |frozen-target|+2cost=3.257e-01 eqw=6.859e-09
+cfg N=52 xi=5/2 M=7 H=1 beta=1/20000 D=2 R=7/3 n=13 counts=[2, 2, 2, 1, 2, 2, 2] raw=1.45238858966 spectral=1.18508166652 |raw-spec|=2.673e-01 |frozen-target|+2cost=2.731e-01 eqw=1.000e-89
+cfg N=52 xi=5/2 M=7 H=8 beta=7/100 D=0 R=1 n=13 counts=[2, 2, 2, 1, 2, 2, 2] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=1.000e-89 eqw=0.000e+00
+cfg N=52 xi=99/100 M=1 H=0 beta=3/7 D=0 R=11 n=13 counts=[13] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=99/100 M=3 H=1 beta=3/7 D=2 R=1 n=13 counts=[4, 4, 5] raw=0.705764651806 spectral=0.6825 |raw-spec|=2.326e-02 |frozen-target|+2cost=1.149e+02 eqw=0.000e+00
+cfg N=52 xi=99/100 M=3 H=2 beta=1/20000 D=1 R=11 n=13 counts=[4, 4, 5] raw=3.99999983906 spectral=3.99999983906 |raw-spec|=0.000e+00 |frozen-target|+2cost=1.340e-02 eqw=3.023e-09
+cfg N=52 xi=99/100 M=3 H=2 beta=31/100 D=0 R=1 n=13 counts=[4, 4, 5] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=99/100 M=4 H=0 beta=-2/9 D=2 R=1000 n=13 counts=[3, 3, 3, 4] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=52 xi=99/100 M=7 H=8 beta=1/20000 D=2 R=1 n=13 counts=[1, 2, 2, 2, 2, 2, 2] raw=0.857804750534 spectral=1.18507710296 |raw-spec|=3.273e-01 |frozen-target|+2cost=3.732e-01 eqw=1.294e-07
+cfg N=52 xi=99/100 M=7 H=8 beta=7/100 D=2 R=7/3 n=13 counts=[1, 2, 2, 2, 2, 2, 2] raw=0.0597277389997 spectral=0.192238082882 |raw-spec|=1.325e-01 |frozen-target|+2cost=6.446e+01 eqw=3.649e-04
+cfg N=56 xi=-1/3 M=1 H=0 beta=1/2 D=1 R=7/3 n=14 counts=[14] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=-1/3 M=3 H=0 beta=7/100 D=1 R=7/3 n=14 counts=[4, 5, 5] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=-1/3 M=3 H=3 beta=1/2 D=2 R=1 n=14 counts=[4, 5, 5] raw=0.490391905013 spectral=0.481996281215 |raw-spec|=8.396e-03 |frozen-target|+2cost=4.022e+02 eqw=5.966e-03
+cfg N=56 xi=-1/3 M=4 H=8 beta=7/100 D=2 R=1000 n=14 counts=[3, 4, 3, 4] raw=0.128939859455 spectral=0.150394700315 |raw-spec|=2.145e-02 |frozen-target|+2cost=1.126e+02 eqw=2.194e-04
+cfg N=56 xi=-1/3 M=5 H=0 beta=1/20000 D=2 R=7/3 n=14 counts=[3, 2, 3, 3, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=-1/3 M=7 H=2 beta=31/100 D=2 R=1 n=14 counts=[2, 2, 2, 2, 2, 2, 2] raw=1.15999987016 spectral=0.747227078605 |raw-spec|=4.128e-01 |frozen-target|+2cost=7.163e+01 eqw=0.000e+00
+cfg N=56 xi=-2 M=3 H=1 beta=31/100 D=0 R=11 n=14 counts=[5, 5, 4] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=-2 M=3 H=1 beta=7/100 D=1 R=7/3 n=14 counts=[5, 5, 4] raw=2.16863768462 spectral=2 |raw-spec|=1.686e-01 |frozen-target|+2cost=9.552e+00 eqw=0.000e+00
+cfg N=56 xi=-2 M=5 H=1 beta=-2/9 D=0 R=1 n=14 counts=[3, 3, 3, 3, 2] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=-2 M=7 H=0 beta=7/100 D=2 R=1 n=14 counts=[2, 2, 2, 2, 2, 2, 2] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=-2 M=7 H=1 beta=0 D=1 R=11 n=14 counts=[2, 2, 2, 2, 2, 2, 2] raw=2.68785605401 spectral=2 |raw-spec|=6.879e-01 |frozen-target|+2cost=6.879e-01 eqw=0.000e+00
+cfg N=56 xi=0 M=1 H=0 beta=-17/100 D=0 R=7/3 n=14 counts=[14] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=0 M=1 H=3 beta=31/100 D=2 R=7/3 n=14 counts=[14] raw=0.621279829209 spectral=0.582188930885 |raw-spec|=3.909e-02 |frozen-target|+2cost=7.480e+02 eqw=6.000e-90
+cfg N=56 xi=0 M=1 H=5 beta=1/20000 D=1 R=1 n=14 counts=[14] raw=3.99999878493 spectral=3.99999878493 |raw-spec|=1.000e-89 |frozen-target|+2cost=1.005e-01 eqw=3.000e-89
+cfg N=56 xi=0 M=2 H=5 beta=7/100 D=2 R=7/3 n=14 counts=[7, 7] raw=0.783383373466 spectral=0.531269254654 |raw-spec|=2.521e-01 |frozen-target|+2cost=1.410e+02 eqw=1.000e-90
+cfg N=56 xi=0 M=4 H=5 beta=-17/100 D=0 R=7/3 n=14 counts=[4, 3, 4, 3] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=0 M=5 H=2 beta=31/100 D=2 R=1 n=14 counts=[3, 3, 3, 3, 2] raw=0.451082457057 spectral=0.525899086872 |raw-spec|=7.482e-02 |frozen-target|+2cost=9.979e+01 eqw=2.514e-02
+cfg N=56 xi=0 M=7 H=0 beta=1/20000 D=2 R=1 n=14 counts=[2, 2, 2, 2, 2, 2, 2] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=0 M=7 H=5 beta=7/100 D=2 R=1 n=14 counts=[2, 2, 2, 2, 2, 2, 2] raw=0.156037775079 spectral=0.190269711073 |raw-spec|=3.423e-02 |frozen-target|+2cost=4.025e+01 eqw=0.000e+00
+cfg N=56 xi=1/7 M=1 H=8 beta=3/7 D=1 R=1000 n=14 counts=[14] raw=0.032715968364 spectral=0.032715968364 |raw-spec|=3.081e-88 |frozen-target|+2cost=1.379e+03 eqw=2.000e-91
+cfg N=56 xi=1/7 M=3 H=0 beta=3/7 D=2 R=7/3 n=14 counts=[5, 5, 4] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=1/7 M=4 H=0 beta=3/7 D=1 R=11 n=14 counts=[4, 3, 4, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=1/7 M=4 H=3 beta=3/7 D=2 R=11 n=14 counts=[4, 3, 4, 3] raw=0.285774692771 spectral=0.196273384176 |raw-spec|=8.950e-02 |frozen-target|+2cost=2.585e+02 eqw=5.157e-03
+cfg N=56 xi=1/7 M=7 H=2 beta=31/100 D=2 R=1000 n=14 counts=[2, 2, 2, 2, 2, 2, 2] raw=0.618643743245 spectral=0.618950823467 |raw-spec|=3.071e-04 |frozen-target|+2cost=7.125e+01 eqw=0.000e+00
+cfg N=56 xi=5/2 M=1 H=1 beta=-17/100 D=2 R=11 n=14 counts=[14] raw=2.08848267299 spectral=2 |raw-spec|=8.848e-02 |frozen-target|+2cost=1.368e+02 eqw=0.000e+00
+cfg N=56 xi=5/2 M=3 H=0 beta=31/100 D=2 R=1000 n=14 counts=[5, 4, 5] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=5/2 M=3 H=1 beta=31/100 D=2 R=11 n=14 counts=[5, 4, 5] raw=1.12248115235 spectral=1.23223091701 |raw-spec|=1.097e-01 |frozen-target|+2cost=8.322e+01 eqw=1.000e-89
+cfg N=56 xi=5/2 M=3 H=3 beta=-17/100 D=2 R=11 n=14 counts=[5, 4, 5] raw=0.0945164252164 spectral=0.084460165186 |raw-spec|=1.006e-02 |frozen-target|+2cost=1.367e+02 eqw=6.493e-04
+cfg N=56 xi=99/100 M=2 H=0 beta=-2/9 D=2 R=1000 n=14 counts=[7, 7] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=99/100 M=2 H=2 beta=1/2 D=1 R=7/3 n=14 counts=[7, 7] raw=1.15595450377 spectral=1.03530117515 |raw-spec|=1.207e-01 |frozen-target|+2cost=2.011e+02 eqw=0.000e+00
+cfg N=56 xi=99/100 M=2 H=8 beta=1/20000 D=2 R=7/3 n=14 counts=[7, 7] raw=2.0129932569 spectral=1.99997361735 |raw-spec|=1.302e-02 |frozen-target|+2cost=1.736e-01 eqw=1.000e-89
+cfg N=56 xi=99/100 M=3 H=1 beta=1/2 D=0 R=1 n=14 counts=[4, 5, 5] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=56 xi=99/100 M=3 H=3 beta=31/100 D=1 R=1 n=14 counts=[4, 5, 5] raw=0.165711210161 spectral=0.165711210161 |raw-spec|=1.280e-88 |frozen-target|+2cost=1.247e+02 eqw=4.769e-03
+cfg N=56 xi=99/100 M=3 H=5 beta=7/100 D=1 R=1000 n=14 counts=[4, 5, 5] raw=0.660635705392 spectral=0.667906392043 |raw-spec|=7.271e-03 |frozen-target|+2cost=4.694e+01 eqw=3.902e-03
+cfg N=56 xi=99/100 M=4 H=3 beta=-17/100 D=0 R=1000 n=14 counts=[3, 4, 3, 4] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=2.000e-89 eqw=0.000e+00
+cfg N=56 xi=99/100 M=4 H=5 beta=1/20000 D=1 R=1000 n=14 counts=[3, 4, 3, 4] raw=2.08838415326 spectral=1.99999748735 |raw-spec|=8.839e-02 |frozen-target|+2cost=1.134e-01 eqw=4.477e-08
+cfg N=56 xi=99/100 M=4 H=8 beta=-17/100 D=1 R=1 n=14 counts=[3, 4, 3, 4] raw=0.501587048293 spectral=0.370149633386 |raw-spec|=1.314e-01 |frozen-target|+2cost=1.369e+02 eqw=2.236e-03
+cfg N=56 xi=99/100 M=7 H=1 beta=1/2 D=2 R=11 n=14 counts=[2, 2, 2, 2, 2, 2, 2] raw=1.45011241518 spectral=1.18508166652 |raw-spec|=2.650e-01 |frozen-target|+2cost=5.771e+01 eqw=1.000e-89
+cfg N=56 xi=99/100 M=7 H=3 beta=-2/9 D=2 R=1000 n=14 counts=[2, 2, 2, 2, 2, 2, 2] raw=1.07807985509 spectral=0.987092790414 |raw-spec|=9.099e-02 |frozen-target|+2cost=7.690e+01 eqw=0.000e+00
+cfg N=56 xi=99/100 M=7 H=5 beta=3/7 D=1 R=11 n=14 counts=[2, 2, 2, 2, 2, 2, 2] raw=0.320787216545 spectral=0.318609807224 |raw-spec|=2.177e-03 |frozen-target|+2cost=1.231e+02 eqw=1.000e-90
+cfg N=60 xi=-1/3 M=1 H=0 beta=0 D=1 R=11 n=15 counts=[15] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=-1/3 M=1 H=1 beta=3/7 D=1 R=1000 n=15 counts=[15] raw=0.520993295772 spectral=0.92 |raw-spec|=3.990e-01 |frozen-target|+2cost=1.727e+02 eqw=0.000e+00
+cfg N=60 xi=-1/3 M=4 H=8 beta=0 D=2 R=11 n=15 counts=[4, 3, 4, 4] raw=0.808806917069 spectral=1.18744590987 |raw-spec|=3.786e-01 |frozen-target|+2cost=3.786e-01 eqw=1.000e-89
+cfg N=60 xi=-1/3 M=4 H=8 beta=1/20000 D=0 R=7/3 n=15 counts=[4, 3, 4, 4] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=-1/3 M=5 H=1 beta=-2/9 D=0 R=11 n=15 counts=[3, 3, 3, 3, 3] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=-2 M=1 H=0 beta=-17/100 D=2 R=1000 n=15 counts=[15] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=-2 M=2 H=2 beta=31/100 D=2 R=11 n=15 counts=[8, 7] raw=0.797405594045 spectral=0.874917755558 |raw-spec|=7.751e-02 |frozen-target|+2cost=2.493e+02 eqw=6.202e-02
+cfg N=60 xi=-2 M=3 H=3 beta=31/100 D=0 R=7/3 n=15 counts=[5, 5, 5] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=1.000e-89 eqw=0.000e+00
+cfg N=60 xi=-2 M=4 H=1 beta=0 D=2 R=1000 n=15 counts=[4, 4, 4, 3] raw=0.717924123624 spectral=0.6825 |raw-spec|=3.542e-02 |frozen-target|+2cost=3.542e-02 eqw=0.000e+00
+cfg N=60 xi=-2 M=4 H=8 beta=0 D=2 R=1 n=15 counts=[4, 4, 4, 3] raw=0.633833697871 spectral=1.18744590987 |raw-spec|=5.536e-01 |frozen-target|+2cost=5.536e-01 eqw=1.000e-89
+cfg N=60 xi=-2 M=5 H=8 beta=-2/9 D=0 R=7/3 n=15 counts=[3, 3, 3, 3, 3] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=0 M=1 H=3 beta=-2/9 D=2 R=11 n=15 counts=[15] raw=0.368799157456 spectral=0.330208075067 |raw-spec|=3.859e-02 |frozen-target|+2cost=5.362e+02 eqw=1.000e-90
+cfg N=60 xi=0 M=3 H=8 beta=-2/9 D=2 R=1000 n=15 counts=[5, 5, 5] raw=0.302254284642 spectral=0.39276902717 |raw-spec|=9.051e-02 |frozen-target|+2cost=4.767e+02 eqw=0.000e+00
+cfg N=60 xi=0 M=3 H=8 beta=0 D=2 R=1 n=15 counts=[5, 5, 5] raw=1.77662821672 spectral=2 |raw-spec|=2.234e-01 |frozen-target|+2cost=2.234e-01 eqw=0.000e+00
+cfg N=60 xi=0 M=4 H=3 beta=1/2 D=2 R=1 n=15 counts=[4, 4, 4, 3] raw=0.339870227081 spectral=0.278613363438 |raw-spec|=6.126e-02 |frozen-target|+2cost=3.016e+02 eqw=1.724e-02
+cfg N=60 xi=0 M=5 H=2 beta=-17/100 D=1 R=11 n=15 counts=[3, 3, 3, 3, 3] raw=0.277668811481 spectral=0.246919959065 |raw-spec|=3.075e-02 |frozen-target|+2cost=2.737e+01 eqw=0.000e+00
+cfg N=60 xi=0 M=7 H=3 beta=-2/9 D=2 R=1000 n=15 counts=[3, 2, 2, 2, 2, 2, 2] raw=1.07186218047 spectral=1.00658931665 |raw-spec|=6.527e-02 |frozen-target|+2cost=7.668e+01 eqw=4.071e-02
+cfg N=60 xi=0 M=7 H=3 beta=1/2 D=0 R=11 n=15 counts=[3, 2, 2, 2, 2, 2, 2] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=1.000e-89 eqw=0.000e+00
+cfg N=60 xi=1/7 M=1 H=3 beta=1/20000 D=2 R=1000 n=15 counts=[15] raw=0.759593573897 spectral=1.18508112294 |raw-spec|=4.255e-01 |frozen-target|+2cost=5.461e-01 eqw=1.000e-89
+cfg N=60 xi=1/7 M=2 H=8 beta=7/100 D=0 R=1 n=15 counts=[8, 7] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=1/7 M=3 H=0 beta=1/2 D=2 R=1 n=15 counts=[5, 5, 5] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=1/7 M=3 H=1 beta=-2/9 D=0 R=1 n=15 counts=[5, 5, 5] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=1.000e-89 eqw=0.000e+00
+cfg N=60 xi=1/7 M=4 H=0 beta=0 D=1 R=7/3 n=15 counts=[4, 4, 4, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=1/7 M=7 H=0 beta=1/2 D=0 R=7/3 n=15 counts=[2, 3, 2, 2, 2, 2, 2] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=5/2 M=2 H=5 beta=1/2 D=0 R=1 n=15 counts=[7, 8] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=5/2 M=3 H=1 beta=1/20000 D=0 R=1000 n=15 counts=[5, 5, 5] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=5/2 M=3 H=3 beta=7/100 D=2 R=11 n=15 counts=[5, 5, 5] raw=0.563898204779 spectral=0.595689027761 |raw-spec|=3.179e-02 |frozen-target|+2cost=5.632e+01 eqw=3.000e-90
+cfg N=60 xi=5/2 M=4 H=0 beta=31/100 D=2 R=1000 n=15 counts=[4, 3, 4, 4] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=60 xi=5/2 M=7 H=2 beta=-2/9 D=2 R=1000 n=15 counts=[2, 2, 2, 3, 2, 2, 2] raw=0.804361867143 spectral=0.841660390868 |raw-spec|=3.730e-02 |frozen-target|+2cost=5.113e+01 eqw=9.392e-03
+cfg N=60 xi=99/100 M=1 H=3 beta=-17/100 D=2 R=7/3 n=15 counts=[15] raw=0.95314973302 spectral=0.963532642095 |raw-spec|=1.038e-02 |frozen-target|+2cost=4.102e+02 eqw=1.300e-90
+cfg N=60 xi=99/100 M=4 H=8 beta=31/100 D=2 R=11 n=15 counts=[3, 4, 4, 4] raw=0.229605566588 spectral=0.196474691242 |raw-spec|=3.313e-02 |frozen-target|+2cost=4.987e+02 eqw=6.267e-03
+cfg N=60 xi=99/100 M=5 H=3 beta=7/100 D=2 R=7/3 n=15 counts=[3, 3, 3, 3, 3] raw=0.164498225607 spectral=0.259220240988 |raw-spec|=9.472e-02 |frozen-target|+2cost=3.387e+01 eqw=0.000e+00
+cfg N=60 xi=99/100 M=7 H=2 beta=1/2 D=1 R=11 n=15 counts=[2, 2, 2, 2, 2, 2, 3] raw=0.501320146519 spectral=0.490849871311 |raw-spec|=1.047e-02 |frozen-target|+2cost=5.746e+01 eqw=1.053e-02
+cfg N=64 xi=-1/3 M=1 H=1 beta=31/100 D=2 R=7/3 n=16 counts=[16] raw=1.92141883075 spectral=2 |raw-spec|=7.858e-02 |frozen-target|+2cost=2.494e+02 eqw=0.000e+00
+cfg N=64 xi=-1/3 M=5 H=1 beta=-17/100 D=0 R=1 n=16 counts=[3, 3, 3, 4, 3] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=-1/3 M=5 H=3 beta=0 D=2 R=7/3 n=16 counts=[3, 3, 3, 4, 3] raw=1.15845458021 spectral=1.23223091701 |raw-spec|=7.378e-02 |frozen-target|+2cost=7.378e-02 eqw=2.000e-89
+cfg N=64 xi=-2 M=1 H=0 beta=-2/9 D=2 R=1000 n=16 counts=[16] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=-2 M=2 H=3 beta=-17/100 D=1 R=1000 n=16 counts=[8, 8] raw=0.607022848564 spectral=0.538584174578 |raw-spec|=6.844e-02 |frozen-target|+2cost=1.026e+02 eqw=1.000e-90
+cfg N=64 xi=-2 M=4 H=5 beta=1/2 D=0 R=11 n=16 counts=[4, 4, 4, 4] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=-2 M=4 H=8 beta=-2/9 D=2 R=1000 n=16 counts=[4, 4, 4, 4] raw=0.23340329973 spectral=0.311959045887 |raw-spec|=7.856e-02 |frozen-target|+2cost=3.575e+02 eqw=1.000e-90
+cfg N=64 xi=-2 M=5 H=1 beta=-17/100 D=0 R=1 n=16 counts=[4, 3, 3, 3, 3] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=-2 M=7 H=0 beta=0 D=1 R=1000 n=16 counts=[3, 2, 2, 3, 2, 2, 2] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=0 M=1 H=8 beta=-17/100 D=0 R=1 n=16 counts=[16] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=0 M=3 H=0 beta=0 D=2 R=1 n=16 counts=[6, 5, 5] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=0 M=5 H=2 beta=3/7 D=0 R=1 n=16 counts=[4, 3, 3, 3, 3] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=0 M=5 H=2 beta=7/100 D=2 R=1000 n=16 counts=[4, 3, 3, 3, 3] raw=1.08657239784 spectral=0.798473810773 |raw-spec|=2.881e-01 |frozen-target|+2cost=2.282e+01 eqw=1.018e-02
+cfg N=64 xi=0 M=7 H=3 beta=31/100 D=0 R=1000 n=16 counts=[3, 2, 2, 3, 2, 2, 2] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=1/7 M=1 H=5 beta=-17/100 D=0 R=1000 n=16 counts=[16] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=1/7 M=1 H=8 beta=1/20000 D=1 R=1 n=16 counts=[16] raw=3.9999967761 spectral=3.9999967761 |raw-spec|=2.000e-89 |frozen-target|+2cost=1.608e-01 eqw=1.000e-89
+cfg N=64 xi=1/7 M=5 H=0 beta=1/2 D=1 R=1000 n=16 counts=[4, 3, 3, 3, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=1/7 M=5 H=0 beta=31/100 D=2 R=1000 n=16 counts=[4, 3, 3, 3, 3] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=5/2 M=1 H=3 beta=-17/100 D=2 R=11 n=16 counts=[16] raw=1.2019776794 spectral=0.914273969567 |raw-spec|=2.877e-01 |frozen-target|+2cost=4.102e+02 eqw=1.500e-90
+cfg N=64 xi=5/2 M=2 H=8 beta=-17/100 D=2 R=1 n=16 counts=[8, 8] raw=0.208696369434 spectral=0.153881485388 |raw-spec|=5.481e-02 |frozen-target|+2cost=5.470e+02 eqw=2.000e-90
+cfg N=64 xi=5/2 M=3 H=0 beta=7/100 D=1 R=11 n=16 counts=[5, 6, 5] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=5/2 M=3 H=2 beta=7/100 D=2 R=1000 n=16 counts=[5, 6, 5] raw=0.774087035478 spectral=0.784907731152 |raw-spec|=1.082e-02 |frozen-target|+2cost=3.756e+01 eqw=4.230e-04
+cfg N=64 xi=5/2 M=3 H=8 beta=1/20000 D=2 R=1000 n=16 counts=[5, 6, 5] raw=1.13936931063 spectral=1.28266129016 |raw-spec|=1.433e-01 |frozen-target|+2cost=2.505e-01 eqw=1.138e-08
+cfg N=64 xi=5/2 M=4 H=8 beta=0 D=2 R=7/3 n=16 counts=[4, 4, 4, 4] raw=0.502134587466 spectral=0.6825 |raw-spec|=1.804e-01 |frozen-target|+2cost=1.804e-01 eqw=0.000e+00
+cfg N=64 xi=5/2 M=5 H=1 beta=1/20000 D=0 R=11 n=16 counts=[3, 3, 4, 3, 3] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=5/2 M=7 H=8 beta=31/100 D=0 R=7/3 n=16 counts=[2, 3, 2, 2, 2, 3, 2] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=99/100 M=1 H=5 beta=-2/9 D=2 R=11 n=16 counts=[16] raw=0.369471949043 spectral=0.310216163875 |raw-spec|=5.926e-02 |frozen-target|+2cost=8.936e+02 eqw=3.000e-90
+cfg N=64 xi=99/100 M=1 H=5 beta=1/2 D=2 R=1 n=16 counts=[16] raw=0.292426348854 spectral=0.305626184505 |raw-spec|=1.320e-02 |frozen-target|+2cost=2.011e+03 eqw=2.000e-90
+cfg N=64 xi=99/100 M=1 H=5 beta=31/100 D=0 R=1 n=16 counts=[16] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=64 xi=99/100 M=3 H=3 beta=1/2 D=2 R=1 n=16 counts=[5, 5, 6] raw=0.36509422222 spectral=0.279493877369 |raw-spec|=8.560e-02 |frozen-target|+2cost=4.023e+02 eqw=2.253e-02
+cfg N=64 xi=99/100 M=3 H=8 beta=1/2 D=2 R=1 n=16 counts=[5, 5, 6] raw=0.286500250263 spectral=0.340676628758 |raw-spec|=5.418e-02 |frozen-target|+2cost=1.072e+03 eqw=8.072e-04
+cfg N=9/2 xi=-1/3 M=2 H=8 beta=1/2 D=1 R=1 n=1 counts=[1, 0] raw=0.00916751179033 spectral=0.00468117648904 |raw-spec|=4.486e-03 |frozen-target|+2cost=8.042e+02 eqw=2.854e-02
+cfg N=9/2 xi=-1/3 M=4 H=1 beta=1/20000 D=0 R=11 n=1 counts=[0, 1, 0, 0] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=-1/3 M=4 H=3 beta=7/100 D=2 R=11 n=1 counts=[0, 1, 0, 0] raw=0.370285689645 spectral=0.419169194884 |raw-spec|=4.888e-02 |frozen-target|+2cost=4.229e+01 eqw=6.360e-02
+cfg N=9/2 xi=-1/3 M=4 H=5 beta=7/100 D=0 R=1 n=1 counts=[0, 1, 0, 0] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=-1/3 M=5 H=3 beta=7/100 D=2 R=11 n=1 counts=[0, 1, 0, 0, 0] raw=0.100678330922 spectral=0.275734170376 |raw-spec|=1.751e-01 |frozen-target|+2cost=3.403e+01 eqw=4.379e-02
+cfg N=9/2 xi=-1/3 M=7 H=8 beta=1/2 D=2 R=11 n=1 counts=[0, 0, 1, 0, 0, 0, 0] raw=0.0164053199863 spectral=0.0119314414841 |raw-spec|=4.474e-03 |frozen-target|+2cost=4.598e+02 eqw=9.986e-02
+cfg N=9/2 xi=-2 M=1 H=0 beta=31/100 D=2 R=11 n=1 counts=[1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=-2 M=1 H=5 beta=3/7 D=0 R=11 n=1 counts=[1] raw=4 spectral=4 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=-2 M=1 H=8 beta=0 D=2 R=1000 n=1 counts=[1] raw=1.73476540969 spectral=1.18508166652 |raw-spec|=5.497e-01 |frozen-target|+2cost=5.497e-01 eqw=0.000e+00
+cfg N=9/2 xi=-2 M=2 H=2 beta=-17/100 D=2 R=11 n=1 counts=[0, 1] raw=1.88879783993 spectral=0.997003857321 |raw-spec|=8.918e-01 |frozen-target|+2cost=1.378e+02 eqw=1.368e-01
+cfg N=9/2 xi=-2 M=5 H=0 beta=1/20000 D=0 R=1 n=1 counts=[0, 0, 0, 1, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=0 M=2 H=1 beta=-17/100 D=2 R=11 n=1 counts=[0, 1] raw=0.742206564226 spectral=0.6825 |raw-spec|=5.971e-02 |frozen-target|+2cost=6.842e+01 eqw=0.000e+00
+cfg N=9/2 xi=0 M=5 H=2 beta=3/7 D=1 R=1 n=1 counts=[0, 0, 0, 1, 0] raw=0.470748593276 spectral=1.62348980186 |raw-spec|=1.153e+00 |frozen-target|+2cost=7.051e+01 eqw=2.953e-01
+cfg N=9/2 xi=0 M=7 H=8 beta=-17/100 D=0 R=11 n=1 counts=[0, 0, 0, 0, 1, 0, 0] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=1/7 M=1 H=3 beta=31/100 D=1 R=1 n=1 counts=[1] raw=0.132876144443 spectral=1.40433825405 |raw-spec|=1.271e+00 |frozen-target|+2cost=3.740e+02 eqw=0.000e+00
+cfg N=9/2 xi=1/7 M=4 H=0 beta=0 D=2 R=1 n=1 counts=[0, 0, 0, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=1/7 M=7 H=3 beta=-17/100 D=0 R=1 n=1 counts=[0, 0, 0, 0, 0, 1, 0] raw=4 spectral=4 |raw-spec|=1.000e-89 |frozen-target|+2cost=1.000e-89 eqw=1.000e-89
+cfg N=9/2 xi=5/2 M=1 H=0 beta=7/100 D=2 R=1000 n=1 counts=[1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=5/2 M=1 H=2 beta=1/20000 D=1 R=11 n=1 counts=[1] raw=0.329022164173 spectral=0.919999985311 |raw-spec|=5.910e-01 |frozen-target|+2cost=6.312e-01 eqw=0.000e+00
+cfg N=9/2 xi=5/2 M=1 H=5 beta=-17/100 D=2 R=1000 n=1 counts=[1] raw=0.0813439711805 spectral=0.0378750052636 |raw-spec|=4.347e-02 |frozen-target|+2cost=6.836e+02 eqw=0.000e+00
+cfg N=9/2 xi=5/2 M=2 H=0 beta=1/20000 D=2 R=1 n=1 counts=[1, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=5/2 M=4 H=8 beta=-2/9 D=2 R=1000 n=1 counts=[1, 0, 0, 0] raw=0.108366718899 spectral=0.2790862343 |raw-spec|=1.707e-01 |frozen-target|+2cost=3.575e+02 eqw=1.386e-01
+cfg N=9/2 xi=5/2 M=5 H=0 beta=0 D=1 R=11 n=1 counts=[0, 1, 0, 0, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=5/2 M=5 H=3 beta=0 D=1 R=11 n=1 counts=[0, 1, 0, 0, 0] raw=0.151828913835 spectral=2 |raw-spec|=1.848e+00 |frozen-target|+2cost=1.848e+00 eqw=0.000e+00
+cfg N=9/2 xi=99/100 M=1 H=5 beta=7/100 D=1 R=11 n=1 counts=[1] raw=0.525517843651 spectral=0.648014704578 |raw-spec|=1.225e-01 |frozen-target|+2cost=1.409e+02 eqw=0.000e+00
+cfg N=9/2 xi=99/100 M=2 H=0 beta=1/2 D=2 R=7/3 n=1 counts=[0, 1] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=99/100 M=3 H=1 beta=1/2 D=0 R=7/3 n=1 counts=[0, 1, 0] raw=2 spectral=2 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+cfg N=9/2 xi=99/100 M=7 H=0 beta=-17/100 D=2 R=7/3 n=1 counts=[0, 0, 0, 0, 1, 0, 0] raw=0 spectral=0 |raw-spec|=0.000e+00 |frozen-target|+2cost=0.000e+00 eqw=0.000e+00
+== STATS
+G2 = 2632
+G2_fail = 919
+Ztag_fail = 520
+Ztag_ratio = 8.524556e+5
+alias_max = 2.000000e+0
+centre_consistent_res = 4.000000e-89
+centre_cost_fail = 0
+centre_mixed_max = 1.490071e+0
+chain = 376
+chain_fail = 0
+configs = 400
+cs = 2632
+cs_fail = 0
+diag_fail = 0
+edges = 168
+emptycell = 98
+emptywin = 24
+eqw_chain_fail = 0
+eqw_exact_diff = 232
+eqw_max = 5.773503e-1
+grid = 752
+max_ratio_diag = 1.834914e+1
+max_ratio_power = 5.198610e+1
+points = 4217
+pointwise = 4217
+power_fail = 0
+red_fail = 0
+res_grid = 2.020000e-87
+res_swap = 2.000000e-89
+res_target_tags = 3.000000e-89
+rho_fail = 0
+right_consistent_res = 3.000000e-89
+right_cost_fail = 0
+right_mixed_max = 1.800753e+0
+tt_exact = 376
+uneven = 232
+zero_cost_nonzero_change = 0
+256*pi = 804.247719

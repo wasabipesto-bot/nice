@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2026-12-31 12:26 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2026-12-31 18:11 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,11 +27,11 @@ Updated 2026-12-31 12:26 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: issue 309 (the cost of freezing the time argument in the translation average of C4.37 §3 and the reduction to display (6) on the sample, in Lean; part of step (3) of target B). Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: issue 313 (the check of the record's parameters and the assembly of a sampled form of display (6) of C4.37 §3 for the translated digit polynomial, in Lean; part of step (3) of target B). Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited twice (Z12.19, Z12.20). Pull requests
-  46 to 308 are checked and recorded; every
-  claim up to issue 307 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  46 to 312 are checked and recorded; every
+  claim up to issue 311 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -286,7 +286,7 @@ Updated 2026-12-31 12:26 UTC. To work on an item of section 2 or 3, first open a
   `contrib-checks/pr214/`): for every κ < 1/8, at infinitely many bases, single-mask rectangles every pair of which passes
   the pinned join with both sides at least b^(κs), on a translated prefix progression (one shift h moves the window); four
   contributed written arguments (C4.36 on the wider range, C4.37's transfer estimate, C4.38, this one), each read twice here,
-  the range extension a third time; in Lean only finite steps (`from_counts`) and twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and eighteen entries on C4.37 (C4.72 to C4.89), no effective threshold, no base
+  the range extension a third time; in Lean only finite steps (`from_counts`) and twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and twenty entries on C4.37 (C4.72 to C4.91), no effective threshold, no base
   in range computable, no person has read it; nothing about conjecture 4 (`contrib/lumen/cube-lifts/`; `EXPERIMENTS.md` C4.41).
 - **A full disjointness matrix on the pinned join** (contributed by Lumen, pull request 216, checked twice here, one step
   read a third time, and compiled: `contrib-checks/pr216/`): on the translated progression, d = ⌊b/10⁷⌋ marker digits and
@@ -589,6 +589,22 @@ Updated 2026-12-31 12:26 UTC. To work on an item of section 2 or 3, first open a
   convolution; `frozen` is display (4) at arbitrary frozen times and not the freezing step; proved in Lean, contributed,
   compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/translation-square/`; `EXPERIMENTS.md`
   C4.89).
+- **The first Cauchy–Schwarz step, the cost of freezing the time and the return to the sample for the translation average of
+  C4.37 §3, in Lean** (contributed by Lumen, pull request 310, statements audited twice here and compiled:
+  `contrib-checks/pr310/`): for a trigonometric polynomial F of degree at most D with |F| ≤ 2 and an assumed Lipschitz bound
+  8πD, moving the time argument within a cell costs at most 256π·D·H·|β|·w; the count-weighted target at the cells' left
+  endpoints is exactly the sample mean of the tagged values; under the hypotheses of display (2) and H·|β| ≤ b^(−γi), |E_j
+  G·A|² ≤ Σ_k|a_k|²ρ_k + (1024π + 4)·b^(−3γi) with ρ_k the SAMPLE mean of |p_k(t_j)|² (given C4.89, C4.81 and C4.80, with
+  the range of C4.82); on the sample, not display (6); the Lipschitz bound a hypothesis; no bound for ρ_k beyond one; proved
+  in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here
+  (`contrib/lumen/sampled-diagonal/`; `EXPERIMENTS.md` C4.90).
+- **A bound for the sampled response at one frequency, in Lean** (contributed by Lumen, pull request 312, statements audited
+  twice here and compiled: `contrib-checks/pr312/`): for N ≥ 8, β > 0, K = max(|u|, |v|) > 0, H ≥ 1 and the step condition
+  16HβK ≤ N, the sample mean of |H^(−1)Σ_{h<H} e(hβ(2ut_j + 3vt_j²))|² is at most 1/H + 832/√(HβK), and at most 833a when a >
+  0, aH ≥ 1 and a²HβK ≥ 1 (given C4.72 to C4.74 and C4.76); on the sample, under a step condition the record does not
+  have; its hypotheses at the record's parameters on paper only (issue 313); no limit of range in its statements, below the
+  trivial bound only from N > 16·832²; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by
+  nothing here (`contrib/lumen/high-lags/`; `EXPERIMENTS.md` C4.91).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -618,7 +634,7 @@ a person. Conjecture 4 stays open; a conditional refutation on paper is not a re
 
 **B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,
 `from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to
-C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and eighteen entries on C4.37 (C4.72 to C4.89), proved in Lean,
+C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and twenty entries on C4.37 (C4.72 to C4.91), proved in Lean,
 contributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the
 weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths
 with one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per
@@ -643,14 +659,20 @@ paragraphs of §3 (C4.85, given C4.82 and C4.84), its Fourier form with sampled 
 low-frequency estimate of the fifth paragraph under cancellation on parents (C4.87, given C4.86 and C4.81), that
 cancellation and a prepared test for the difference of a digit test and its parent average (C4.88, given C4.85 to C4.87),
 and, for any trigonometric polynomial bounded by two, the translation average, its square with its mean, and display (4) at
-arbitrary frozen times (C4.89, given C4.81; not the freezing step); claimed: the cost of freezing and the reduction to
-display (6) on the sample (issue 309); open and unclaimed, in the order of §3: the translation of the sample with its end
-loss and Taylor error (third paragraph), the first Cauchy–Schwarz step, the unfreezing and the replacement of Pr(J) by w/|I|
-(fourth paragraph), the high-mode estimate (sixth paragraph), the assembly of display (6) and of (5); then (1) of C4.37;
-also open: the identification of the Riemann-sum mean with the normalised integral (on paper) and its thresholds; then the
-assembly (C4.36 §8 and C4.41 are written, not Lean), effective thresholds and a reading by a person. Every constant so far
-is exp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the
-threshold for (8) and what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.
+arbitrary frozen times (C4.89, given C4.81; not the freezing step); on a route that stays on the sample (not the record's
+passage to an integral over t): the first Cauchy–Schwarz step, the cost of freezing the time at the cells' left endpoints
+and the return to the sample, ending in a sampled form of display (6) with the error (1024π + 4)·b^(−3γi) (C4.90, given
+C4.89, C4.81 and C4.80; the Lipschitz bound of the polynomial a hypothesis, no bound for the sampled responses), and the
+bound 1/H + 832/√(HβK) for the sampled response at one frequency under the step condition 16HβK ≤ N (C4.91, given C4.72 to
+C4.74 and C4.76; its hypotheses at the record's parameters on paper only); claimed: the check of the record's parameters and
+the assembly of the sampled form (issue 313); open and unclaimed, in the order of §3: the translation of the sample with its
+end loss and Taylor error (third paragraph), and the assembly of (5) from the smoothing bound, that translation and the
+bound for the translated average; then (1) of C4.37; the record's own unfreezing with continuous measure, the replacement of
+Pr(J) by w/|I| and display (6) as an integral are not proved (the sampled route does not need them); also open: the
+identification of the Riemann-sum mean with the normalised integral (on paper) and its thresholds; then the assembly (C4.36
+§8 and C4.41 are written, not Lean), effective thresholds and a reading by a person. Every constant so far is exp(O(n))
+(about 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the threshold
+for (8) and what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.
 
 **C. A second nice number found without enumeration** (the goal of the search itself; items 4 and 7). No second nice number
 is known explicitly; the one known is 69 in base 10. On the search's count model (the admissible n of a base times the
@@ -688,7 +710,7 @@ independent formal check** (the second audit is done).
    2^(c·b) at infinitely many b) and statement (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each,
    every pair passing) hold on paper on a translated prefix progression, (b) for every c > 0 and (Q) for every c < 1 (C4.41:
    four contributed written arguments, each read twice here, the range extension of C4.36 a third time; in Lean only finite steps and twenty-two
-   steps of C4.36's sections 2 to 7 and the count of §1, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71, and eighteen entries on C4.37, C4.72 to C4.89, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
+   steps of C4.36's sections 2 to 7 and the count of §1, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71, and twenty entries on C4.37, C4.72 to C4.91, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
    of C4.34 (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned
    lengths and allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real
    lists at small bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in the three-part family of C4.35
@@ -1088,7 +1110,7 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     conjecture 4 stays open). *Open:* WQ in its per-query form (as quantified it fails under the Orthogonal Vectors
     conjecture, C4.24; restricted to what Theorem K's proof issues, in amortised form it is the pinned bound on dense inputs,
     C4.32) and SMK_≥ (C4.32, between conjecture 4 and the dense bound). *On paper* (C4.41, contributed; in Lean only finite steps and twenty-two
-    steps of C4.36's sections 2 to 7 and the count of §1, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71, and eighteen entries on C4.37, C4.72 to C4.89), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
+    steps of C4.36's sections 2 to 7 and the count of §1, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71, and twenty entries on C4.37, C4.72 to C4.91), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
     of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses` (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`).
     (Q) contradicts nothing by itself (the pinned bound pays for the output); (Q_S) was assessed and its line closed
     as a route to the conjecture (C4.22).

@@ -1,0 +1,7 @@
+single cases 6952, estimate cases 26136, of which cross-checked at 50 digits 5104
+max |double - 50-digit| over cross-checked cases (|S| and rho): 1.78e-15
+max |direct rho - lag-identity rho|: 4.44e-16 at (8, Fraction(-3, 2), Fraction(1, 900), 15, -8, 3, 64)
+violations of single (ratio > 208) or estimate: 0
+largest |S| sqrt(TK)/#W = 2.895782 at (N, xi, T, u, v, m) = (1000, Fraction(0, 1), Fraction(125, 8), 2, -1, 250)
+largest per-lag |M_l| sqrt(l beta K)/#W = 3.000801 at (4096, Fraction(1, 3), Fraction(8, 75), 15, -8, 16)
+largest (rho - 1/H) sqrt(H beta K) (H>1) = 4.140778 at (N, xi, beta, u, v, H, m, rho) = (4096, Fraction(1, 3), Fraction(1, 25), 40, -21, 16, 1024, 0.8808931856900435)

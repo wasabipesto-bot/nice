@@ -1,0 +1,10 @@
+alias: N=2^20 (u,v)=(1,0) xi=0 beta=N/2 H=8: phase equals j exactly at all 262144 points: True; so every |H^-1 sum_h e(h x_j)| = 1 and rho = 1
+  step condition 16 H beta K = 67108864 = 2^26 > N = 2^20: violated; formula without it: 1/8 + 832/sqrt(8*2^19) = 17/32 = 0.53125
+large: N=2^25 xi=0 H=4 beta=2^19/9 (u,v)=(-9,5): #W=8388608 (N/4=8388608) first t=1/2 last t=25165823/33554432
+  stationary point -u/(3v) = 3/5; 10|v|=50 >= K=9 (curved case at every lag)
+  rho direct = 0.2489231466226   rho via lag identity = 0.2489231466226   difference 2.78e-17
+  bound 1/H + 832/sqrt(H beta K) = 1/4 + 13*sqrt(2)/32 = 0.8245242597141
+  (rho - 1/H)*sqrt(H beta K) = -1.559450  (against 832)
+  lag 1: |M|/#W = 0.0030238831, lemma bound 208/sqrt(l beta K) = 0.2872621299, ratio |M| sqrt(l beta K)/#W = 2.189525 (against 208)
+  lag 2: |M|/#W = 0.0021412424, lemma bound 208/sqrt(l beta K) = 0.2031250000, ratio |M| sqrt(l beta K)/#W = 2.192632 (against 208)
+  lag 3: |M|/#W = 0.0017489246, lemma bound 208/sqrt(l beta K) = 0.1658508680, ratio |M| sqrt(l beta K)/#W = 2.193394 (against 208)

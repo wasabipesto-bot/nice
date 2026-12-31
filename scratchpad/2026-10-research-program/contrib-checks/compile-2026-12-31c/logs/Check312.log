@@ -1,0 +1,188 @@
+start 2026-12-31T17:56:24Z module Check312 (warningAsError)
+free: total 15 avail 14
+0a3f201f2ce7bdfc31d235c433444106d249cb6b254d2850b9f3bafbc5a8373c  mine/Check312.lean
+def Lumen.HighLag.rate : ℝ → ℝ → ℝ → ℤ → ℤ → ℝ → ℝ :=
+fun T N ξ u v x => T / N * Lumen.KL.bend u v (Lumen.Second.grid ξ N x)
+def Lumen.HighLag.signal : ℝ → ℝ → ℝ → ℤ → ℤ → ℝ → ℝ :=
+fun T N ξ u v x => Lumen.KL.speed T u v (Lumen.Second.grid ξ N x)
+@[reducible] def Lumen.HighLag.W : ℝ → ℝ → Finset ℤ :=
+fun N ξ => Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)
+def Lumen.HighLag.response : ℕ → ℝ → ℝ → ℝ → ℤ → ℤ → ℝ :=
+fun H N ξ β u v =>
+  (∑ j ∈ Lumen.HighLag.W N ξ, ‖Lumen.Fejer.block H (Lumen.KL.speed β u v (Lumen.NearVertex.sample ξ N j)) / ↑H‖ ^ 2) /
+    ↑(Lumen.HighLag.W N ξ).card
+Lumen.HighLag.derivative : ∀ (T N ξ : ℝ) (u v : ℤ) (x : ℝ),
+  HasDerivAt (Lumen.HighLag.signal T N ξ u v) (Lumen.HighLag.rate T N ξ u v x) x
+'Lumen.HighLag.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.HighLag.curvature : ∀ (T N ξ : ℝ) (u v : ℤ) (x : ℝ),
+  HasDerivAt (Lumen.HighLag.rate T N ξ u v) (T * (6 * ↑v) / N ^ 2) x
+'Lumen.HighLag.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.ordered : ∀ {T N : ℝ},
+  0 < T →
+    0 < N →
+      ∀ (u v : ℤ) (ξ : ℝ) (s : Set ℝ),
+        MonotoneOn (Lumen.HighLag.rate T N ξ u v) s ∨ AntitoneOn (Lumen.HighLag.rate T N ξ u v) s
+'Lumen.HighLag.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.limits : ∀ {u v : ℤ} {K : ℝ},
+  max |↑u| |↑v| = K → ∀ {t : ℝ}, t ∈ Set.Icc 0 1 → |Lumen.KL.bend u v t| ≤ 8 * K ∧ |6 * ↑v * t| ≤ 6 * |↑v|
+'Lumen.HighLag.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.rate_bound : ∀ {u v : ℤ} {T K N ξ : ℝ},
+  0 < T →
+    0 < N →
+      16 * (T * K) ≤ N →
+        max |↑u| |↑v| = K → ∀ {x : ℝ}, Lumen.Second.grid ξ N x ∈ Set.Icc 0 1 → |Lumen.HighLag.rate T N ξ u v x| ≤ 1 / 2
+'Lumen.HighLag.rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.strip : ∀ {u v l : ℤ} {T K N ξ : ℝ} {n : ℕ},
+  0 < T →
+    0 < N →
+      16 * (T * K) ≤ N →
+        max |↑u| |↑v| = K →
+          10 * |↑v| < K →
+            (∀ x ∈ Lumen.KL.between (↑l) 1 n, Lumen.Second.grid ξ N x ∈ Set.Icc 0 1) →
+              ∃ z,
+                ∀ x ∈ Lumen.KL.between (↑l) 1 n,
+                  ↑z + T * K / N ≤ 1 * Lumen.HighLag.rate T N ξ u v x ∧
+                    1 * Lumen.HighLag.rate T N ξ u v x ≤ ↑z + 1 - T * K / N
+'Lumen.HighLag.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.shallow : ∀ {u v l : ℤ} {T K N ξ : ℝ} {n : ℕ},
+  0 < T →
+    0 < N →
+      16 * (T * K) ≤ N →
+        1 ≤ T * K →
+          max |↑u| |↑v| = K →
+            10 * |↑v| < K →
+              (∀ x ∈ Lumen.KL.between (↑l) 1 n, Lumen.Second.grid ξ N x ∈ Set.Icc 0 1) →
+                ‖∑ j ∈ Finset.range n, Lumen.KL.wave (Lumen.HighLag.signal T N ξ u v (Lumen.KL.point (↑l) 1 j))‖ ≤
+                  26 * N / √(T * K)
+'Lumen.HighLag.shallow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.curved : ∀ {u v l : ℤ} {T K N ξ : ℝ} {n : ℕ},
+  0 < T →
+    8 ≤ N →
+      16 * (T * K) ≤ N →
+        0 < K →
+          max |↑u| |↑v| = K →
+            K ≤ 10 * |↑v| →
+              (∀ x ∈ Lumen.KL.between (↑l) 1 n, Lumen.Second.grid ξ N x ∈ Set.Icc 0 1) →
+                ‖∑ j ∈ Finset.range n, Lumen.KL.wave (Lumen.HighLag.signal T N ξ u v (Lumen.KL.point (↑l) 1 j))‖ ≤
+                  26 * N / √(T * K)
+'Lumen.HighLag.curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.length : ∀ {N : ℝ},
+  8 ≤ N → ∀ (ξ : ℝ), N ≤ 8 * ↑(Lumen.HighLag.W N ξ).card ∧ 0 < ↑(Lumen.HighLag.W N ξ).card
+'Lumen.HighLag.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.reindex : ∀ {N : ℝ},
+  8 ≤ N →
+    ∀ (ξ T : ℝ) (u v : ℤ),
+      ∃ l,
+        (∀ x ∈ Lumen.KL.between (↑l) 1 (Lumen.HighLag.W N ξ).card, Lumen.Second.grid ξ N x ∈ Set.Icc 0 1) ∧
+          ∑ j ∈ Lumen.HighLag.W N ξ, Lumen.KL.wave (Lumen.KL.speed T u v (Lumen.NearVertex.sample ξ N j)) =
+            ∑ j ∈ Finset.range (Lumen.HighLag.W N ξ).card,
+              Lumen.KL.wave (Lumen.HighLag.signal T N ξ u v (Lumen.KL.point (↑l) 1 j))
+'Lumen.HighLag.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.single : ∀ {u v : ℤ} {T K N : ℝ},
+  8 ≤ N →
+    0 < T →
+      0 < K →
+        16 * (T * K) ≤ N →
+          max |↑u| |↑v| = K →
+            ∀ (ξ : ℝ),
+              ‖∑ j ∈ Lumen.HighLag.W N ξ, Lumen.KL.wave (Lumen.KL.speed T u v (Lumen.NearVertex.sample ξ N j))‖ ≤
+                208 * ↑(Lumen.HighLag.W N ξ).card / √(T * K)
+'Lumen.HighLag.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.moment_bound : ∀ {u v : ℤ} {K N β : ℝ} {H : ℕ},
+  8 ≤ N →
+    0 < β →
+      0 < K →
+        16 * (↑H * β * K) ≤ N →
+          max |↑u| |↑v| = K →
+            ∀ (ξ : ℝ),
+              ∀ j ∈ Finset.Ico 1 H,
+                ‖Lumen.Fejer.moment (Lumen.HighLag.W N ξ)
+                      (fun i => Lumen.KL.speed β u v (Lumen.NearVertex.sample ξ N i)) j‖ ≤
+                  208 * ↑(Lumen.HighLag.W N ξ).card / √(↑j * (β * K))
+'Lumen.HighLag.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.lag_sum : ∀ {H : ℕ} {ι : Type u_1} {s : Finset ι} {f : ι → ℝ} {L C : ℝ},
+  0 < H →
+    0 < L →
+      0 ≤ C →
+        (∀ j ∈ Finset.Ico 1 H, ‖Lumen.Fejer.moment s f j‖ ≤ C * ↑s.card / √(↑j * L)) →
+          ∑ j ∈ Finset.Ico 1 H, ‖Lumen.Fejer.moment s f j‖ ≤ 2 * C * ↑s.card * ↑H / √(↑H * L)
+'Lumen.HighLag.lag_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.mean_square : ∀ {H : ℕ} {ι : Type u_1} {s : Finset ι} {f : ι → ℝ} {L C : ℝ},
+  0 < H →
+    0 < L →
+      0 ≤ C →
+        0 < ↑s.card →
+          (∀ j ∈ Finset.Ico 1 H, ‖Lumen.Fejer.moment s f j‖ ≤ C * ↑s.card / √(↑j * L)) →
+            (∑ i ∈ s, ‖Lumen.Fejer.block H (f i) / ↑H‖ ^ 2) / ↑s.card ≤ 1 / ↑H + 4 * C / √(↑H * L)
+'Lumen.HighLag.mean_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.estimate : ∀ {u v : ℤ} {K N β : ℝ} {H : ℕ},
+  8 ≤ N →
+    0 < β →
+      0 < K →
+        0 < H →
+          16 * (↑H * β * K) ≤ N →
+            max |↑u| |↑v| = K → ∀ (ξ : ℝ), Lumen.HighLag.response H N ξ β u v ≤ 1 / ↑H + 832 / √(↑H * β * K)
+'Lumen.HighLag.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.HighLag.saving : ∀ {u v : ℤ} {K N β a : ℝ} {H : ℕ},
+  8 ≤ N →
+    0 < β →
+      0 < K →
+        0 < H →
+          16 * (↑H * β * K) ≤ N →
+            max |↑u| |↑v| = K →
+              0 < a → 1 ≤ a * ↑H → 1 ≤ a ^ 2 * (↑H * β * K) → ∀ (ξ : ℝ), Lumen.HighLag.response H N ξ β u v ≤ 833 * a
+'Lumen.HighLag.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.KL.wave : ℝ → ℂ :=
+fun x => Complex.exp (↑(2 * Real.pi * x) * Complex.I)
+def Lumen.KL.speed : ℝ → ℤ → ℤ → ℝ → ℝ :=
+fun R u v t => R * (2 * ↑u * t + 3 * ↑v * t ^ 2)
+def Lumen.KL.bend : ℤ → ℤ → ℝ → ℝ :=
+fun u v t => 2 * ↑u + 6 * ↑v * t
+def Lumen.KL.between : ℝ → ℝ → ℕ → Set ℝ :=
+fun r h n => Set.Ioo r (Lumen.KL.point r h (n - 1))
+def Lumen.KL.point : ℝ → ℝ → ℕ → ℝ :=
+fun r h j => r + ↑j * h
+def Lumen.Second.grid : ℝ → ℝ → ℝ → ℝ :=
+fun ξ N x => (x + ξ) / N
+def Lumen.Fejer.block : ℕ → ℝ → ℂ :=
+fun H x => ∑ a ∈ Finset.range H, Lumen.KL.wave (↑a * x)
+def Lumen.Fejer.moment.{u_1} : {ι : Type u_1} → Finset ι → (ι → ℝ) → ℕ → ℂ :=
+fun {ι} s f h => ∑ i ∈ s, Lumen.KL.wave (↑h * f i)
+def Lumen.NearVertex.window : ℝ → ℝ → ℝ → ℝ → Finset ℤ :=
+fun ξ N x w => Finset.Ico ⌈N * x - ξ⌉ ⌈N * (x + w) - ξ⌉
+def Lumen.NearVertex.sample : ℝ → ℝ → ℤ → ℝ :=
+fun ξ N j => (↑j + ξ) / N
+@Lumen.KL.first_derivative : ∀ {δ : ℝ} {n : ℕ} {r h : ℝ} {F g : ℝ → ℝ} {a : ℤ},
+  0 < δ →
+    δ ≤ 1 / 2 →
+      0 < h →
+        ContinuousOn F (Set.Icc r (Lumen.KL.point r h (n - 1))) →
+          (∀ t ∈ Lumen.KL.between r h n, HasDerivAt F (g t) t) →
+            (∀ t ∈ Lumen.KL.between r h n, ↑a + δ ≤ h * g t ∧ h * g t ≤ ↑a + 1 - δ) →
+              MonotoneOn g (Lumen.KL.between r h n) ∨ AntitoneOn g (Lumen.KL.between r h n) →
+                ‖∑ j ∈ Finset.range n, Lumen.KL.wave (F (Lumen.KL.point r h j))‖ ≤ Lumen.KL.q (δ / 2) ∧
+                  Lumen.KL.q (δ / 2) ≤ 2 / (Real.pi * δ)
+Lumen.KL.unit_wave : ∀ (x : ℝ), ‖Lumen.KL.wave x‖ = 1
+Lumen.Second.speed_deriv : ∀ (R : ℝ) (u v : ℤ) (t : ℝ), HasDerivAt (Lumen.KL.speed R u v) (R * Lumen.KL.bend u v t) t
+@Lumen.Second.small_span : ∀ {n : ℕ} {μ r : ℝ} {F g h : ℝ → ℝ},
+  0 < μ →
+    μ ≤ 1 / 4 →
+      ContinuousOn F (Set.Icc r (Lumen.KL.point r 1 (n - 1))) →
+        (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt F (g t) t) →
+          (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt g (h t) t) →
+            (∀ t ∈ Lumen.KL.between r 1 n, μ ≤ |h t|) →
+              (∀ x ∈ Lumen.KL.between r 1 n, ∀ y ∈ Lumen.KL.between r 1 n, g x - g y ≤ 1) →
+                ‖∑ j ∈ Finset.range n, Lumen.KL.wave (F (Lumen.KL.point r 1 j))‖ ≤ 13 / √μ
+@Lumen.Fejer.total : ∀ {H : ℕ} {ι : Type u_1},
+  0 < H →
+    ∀ (s : Finset ι) (f : ι → ℝ),
+      ∑ i ∈ s, ‖Lumen.Fejer.block H (f i)‖ ^ 2 =
+        ↑s.card * ↑H + 2 * ∑ h ∈ Finset.Ico 1 H, (↑H - ↑h) * (Lumen.Fejer.moment s f h).re
+Lumen.Fejer.reciprocal_sum : ∀ (H : ℕ), ∑ h ∈ Finset.Ico 1 H, 1 / √↑h ≤ 2 * √↑H
+@Lumen.NearVertex.mem_window : ∀ {j : ℤ} {N ξ w x : ℝ},
+  0 < N →
+    (j ∈ Lumen.NearVertex.window ξ N x w ↔ x ≤ Lumen.NearVertex.sample ξ N j ∧ Lumen.NearVertex.sample ξ N j < x + w)
+@Lumen.NearVertex.window_card : ∀ {N w : ℝ},
+  0 < N → 0 < w → ∀ (ξ x : ℝ), |↑(Lumen.NearVertex.window ξ N x w).card - N * w| < 1
+=== wall 2.2 s, peak RSS 2.61 GiB (2733124 KiB), exit 0
+rc 0 end 2026-12-31T17:56:26Z
