@@ -1,0 +1,181 @@
+start 2026-12-30T23:53:49Z module Check290 (warningAsError)
+free: total 15 avail 14
+10e9fc1965b0d4e0916284a12502a71d7240d0781e176bdfacb44527e5bd0335  mine/Check290.lean
+def Lumen.Saving.splitIndex : ℝ → ℕ → ℕ :=
+fun c i => ⌊c * ↑i⌋₊
+def Lumen.Saving.level : ℕ → ℕ → ℝ → ℝ :=
+fun b i c => ↑b ^ (i - Lumen.Saving.splitIndex c i)
+def Lumen.Saving.cutoff : ℕ → ℕ → ℝ → ℝ → ℕ :=
+fun b i c γ => ⌈↑b ^ (↑(Lumen.Saving.splitIndex c i) + γ * ↑i)⌉₊
+def Lumen.Saving.cells : ℕ → ℕ → ℝ → ℝ → ℕ :=
+fun b i c γ => ⌈↑b ^ (↑(Lumen.Saving.splitIndex c i) + 3 * γ * ↑i) / 4⌉₊
+def Lumen.Saving.width : ℕ → ℝ :=
+fun M => 1 / (4 * ↑M)
+structure Lumen.Saving.Scale (X G R : ℝ) (D M : ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.Saving.Scale.hx : 1 ≤ X
+  Lumen.Saving.Scale.hg : 16 ≤ G
+  Lumen.Saving.Scale.hr : X ^ 3 * G ^ 36 ≤ R
+  Lumen.Saving.Scale.hd : D = ⌈X * G⌉₊
+  Lumen.Saving.Scale.hm : M = ⌈X * G ^ 3 / 4⌉₊
+constructor:
+  Lumen.Saving.Scale.mk {X G R : ℝ} {D M : ℕ} (hx : 1 ≤ X) (hg : 16 ≤ G) (hr : X ^ 3 * G ^ 36 ≤ R) (hd : D = ⌈X * G⌉₊)
+    (hm : M = ⌈X * G ^ 3 / 4⌉₊) : Lumen.Saving.Scale X G R D M
+@Lumen.Saving.split_lower : ∀ {c : ℝ}, 0 ≤ c → ∀ (i : ℕ), ↑(Lumen.Saving.splitIndex c i) ≤ c * ↑i
+'Lumen.Saving.split_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Saving.split_upper : ∀ (c : ℝ) (i : ℕ), c * ↑i < ↑(Lumen.Saving.splitIndex c i) + 1
+'Lumen.Saving.split_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.split_le : ∀ {c : ℝ}, 0 ≤ c → c ≤ 1 → ∀ (i : ℕ), Lumen.Saving.splitIndex c i ≤ i
+'Lumen.Saving.split_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.cutoff_eq : ∀ {b : ℕ},
+  2 ≤ b → ∀ (i : ℕ) (c γ : ℝ), Lumen.Saving.cutoff b i c γ = ⌈↑b ^ Lumen.Saving.splitIndex c i * ↑b ^ (γ * ↑i)⌉₊
+'Lumen.Saving.cutoff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.cells_eq : ∀ {b : ℕ},
+  2 ≤ b →
+    ∀ (i : ℕ) (c γ : ℝ), Lumen.Saving.cells b i c γ = ⌈↑b ^ Lumen.Saving.splitIndex c i * (↑b ^ (γ * ↑i)) ^ 3 / 4⌉₊
+'Lumen.Saving.cells_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.large_G : ∀ {b i : ℕ} {γ : ℝ}, 2 ≤ b → 4 ≤ γ * ↑i → 16 ≤ ↑b ^ (γ * ↑i) ∧ ↑b ^ 3 ≤ ↑b ^ (γ * ↑i)
+'Lumen.Saving.large_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.large_level : ∀ {b : ℕ} {c γ : ℝ},
+  2 ≤ b →
+    0 ≤ c →
+      c ≤ 1 →
+        36 * γ ≤ 1 - 4 * c →
+          ∀ (i : ℕ), (↑b ^ Lumen.Saving.splitIndex c i) ^ 3 * (↑b ^ (γ * ↑i)) ^ 36 ≤ Lumen.Saving.level b i c
+'Lumen.Saving.large_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.sample_size : ∀ {b i d : ℕ} {N c γ : ℝ},
+  2 ≤ b → 0 ≤ c → c ≤ 1 → 0 ≤ γ → 4 ≤ γ * ↑i → i ≤ d → ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N → Lumen.Saving.level b i c ≤ N
+'Lumen.Saving.sample_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.cells_le : ∀ {b : ℕ} {c γ : ℝ},
+  2 ≤ b → 0 ≤ c → 0 ≤ γ → 36 * γ ≤ 1 - 4 * c → ∀ (i : ℕ), Lumen.Saving.cells b i c γ ≤ b ^ i
+'Lumen.Saving.cells_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.share : ∀ {M : ℕ} {G a z t : ℝ} {n : ℕ},
+  0 < ↑M →
+    0 < G →
+      0 < t → a * z * (4 * ↑M) ^ n * (3 * G ^ 10) ≤ t → a * (z / (Lumen.Saving.width M ^ n * t)) ≤ 1 / (3 * G ^ 10)
+'Lumen.Saving.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.upper_le : ∀ {M D : ℕ} {X G R : ℝ},
+  Lumen.Saving.Scale X G R D M →
+    ↑(Lumen.DyadicEnergy.depth M) ≤ G → Lumen.DyadicEnergy.upper M (2 * D) R (Lumen.Saving.width M) ≤ 1 / G ^ 10
+'Lumen.Saving.upper_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.finite_saving : ∀ {M D : ℕ} {X G R N : ℝ},
+  Lumen.Saving.Scale X G R D M →
+    ↑(Lumen.DyadicEnergy.depth M) ≤ G →
+      R ≤ N →
+        ∀ (ξ : ℝ),
+          Lumen.ShellEnergy.mass M R N ξ (Lumen.Saving.width M) (Lumen.DyadicEnergy.frequencies (2 * D)) ≤ 1 / G ^ 10
+'Lumen.Saving.finite_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.depth_bound : ∀ {b i M : ℕ} {G : ℝ},
+  2 ≤ b → i ≤ b → M ≤ b ^ i → ↑b ^ 3 ≤ G → ↑(Lumen.DyadicEnergy.depth M) ≤ G
+'Lumen.Saving.depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.x_pos : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 0 < X
+'Lumen.Saving.Scale.x_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.g_pos : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 0 < G
+'Lumen.Saving.Scale.g_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.one_le_g : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 1 ≤ G
+'Lumen.Saving.Scale.one_le_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.r_pos : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 0 < R
+'Lumen.Saving.Scale.r_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.freq_pos : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 0 < ↑D
+'Lumen.Saving.Scale.freq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.freq : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → ↑D ≤ 2 * X * G
+'Lumen.Saving.Scale.freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.lower : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → X * G ^ 3 ≤ 4 * ↑M
+'Lumen.Saving.Scale.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.count : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → ↑M ≤ X * G ^ 3
+'Lumen.Saving.Scale.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.count_pos : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 0 < ↑M
+'Lumen.Saving.Scale.count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.width_pos : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 0 < Lumen.Saving.width M
+'Lumen.Saving.Scale.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.short : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 48 * ↑D * Lumen.Saving.width M ≤ 1
+'Lumen.Saving.Scale.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.size : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 8 * ↑M ≤ R
+'Lumen.Saving.Scale.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.grid : ∀ {M D : ℕ} {X G R N : ℝ},
+  Lumen.Saving.Scale X G R D M → R ≤ N → Lumen.ShellEnergy.Grid M R N (Lumen.Saving.width M)
+'Lumen.Saving.Scale.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.record_scale : ∀ {b i : ℕ} {c γ : ℝ},
+  2 ≤ b →
+    0 ≤ c →
+      c ≤ 1 →
+        36 * γ ≤ 1 - 4 * c →
+          4 ≤ γ * ↑i →
+            Lumen.Saving.Scale (↑b ^ Lumen.Saving.splitIndex c i) (↑b ^ (γ * ↑i)) (Lumen.Saving.level b i c)
+              (Lumen.Saving.cutoff b i c γ) (Lumen.Saving.cells b i c γ)
+'Lumen.Saving.record_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.record_depth : ∀ {b i : ℕ} {c γ : ℝ},
+  2 ≤ b →
+    0 ≤ c →
+      0 ≤ γ →
+        36 * γ ≤ 1 - 4 * c →
+          4 ≤ γ * ↑i → i ≤ b → ↑(Lumen.DyadicEnergy.depth (Lumen.Saving.cells b i c γ)) ≤ ↑b ^ (γ * ↑i)
+'Lumen.Saving.record_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Saving.saving_eq : ∀ (b i : ℕ) (γ : ℝ), 1 / (↑b ^ (γ * ↑i)) ^ 10 = ↑b ^ (-10 * γ * ↑i)
+'Lumen.Saving.saving_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.joint : ∀ {b i d : ℕ} {N c γ : ℝ},
+  2 ≤ b →
+    0 ≤ c →
+      0 ≤ γ →
+        36 * γ ≤ 1 - 4 * c →
+          4 ≤ γ * ↑i →
+            i ≤ d →
+              d ≤ b →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.ShellEnergy.mass (Lumen.Saving.cells b i c γ) (Lumen.Saving.level b i c) N ξ
+                        (Lumen.Saving.width (Lumen.Saving.cells b i c γ))
+                        (Lumen.DyadicEnergy.frequencies (2 * Lumen.Saving.cutoff b i c γ)) ≤
+                      ↑b ^ (-10 * γ * ↑i)
+'Lumen.Saving.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.equation_two : ∀ {b i d : ℕ} {N c γ : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.ShellEnergy.mass (Lumen.Saving.cells b i c γ) (Lumen.Saving.level b i c) N ξ
+                        (Lumen.Saving.width (Lumen.Saving.cells b i c γ))
+                        (Lumen.DyadicEnergy.frequencies (2 * Lumen.Saving.cutoff b i c γ)) ≤
+                      ↑b ^ (-10 * γ * ↑i)
+'Lumen.Saving.equation_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.reserve : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 10 ^ 12 ≤ G ^ 10
+'Lumen.Saving.Scale.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.cutoff : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 2 * ↑D ≤ 4 * X * G
+'Lumen.Saving.Scale.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.twice : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 4 * ↑D ≤ 8 * X * G
+'Lumen.Saving.Scale.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.inverse_width : ∀ {M D : ℕ} {X G R : ℝ}, Lumen.Saving.Scale X G R D M → 4 * ↑M ≤ 4 * X * G ^ 3
+'Lumen.Saving.Scale.inverse_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.sixth : ∀ {M D : ℕ} {X G R : ℝ},
+  Lumen.Saving.Scale X G R D M → Lumen.ShellEnergy.root (2 * ↑D) ^ 5 ≤ (4 * X * G) ^ 2
+'Lumen.Saving.Scale.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.root_large : ∀ {M D : ℕ} {X G R : ℝ},
+  Lumen.Saving.Scale X G R D M → X * G ^ 12 ≤ Lumen.ShellEnergy.root R
+'Lumen.Saving.Scale.root_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.spare : ∀ {M D : ℕ} {X G R : ℝ},
+  Lumen.Saving.Scale X G R D M → ∀ a ≤ 10 ^ 12, ∀ (k : ℕ), a * G ^ k ≤ G ^ (10 + k)
+'Lumen.Saving.Scale.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.depth_cost : ∀ {M D : ℕ} {X G R : ℝ},
+  Lumen.Saving.Scale X G R D M →
+    ↑(Lumen.DyadicEnergy.depth M) ≤ G → 32448 + 194688 * ↑(Lumen.DyadicEnergy.depth M) ≤ 227136 * G
+'Lumen.Saving.Scale.depth_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.first : ∀ {M D : ℕ} {X G R : ℝ},
+  Lumen.Saving.Scale X G R D M →
+    ↑(Lumen.DyadicEnergy.depth M) ≤ G →
+      4 * ↑D * (32448 + 194688 * ↑(Lumen.DyadicEnergy.depth M)) * (4 * ↑M) ^ 2 * (3 * G ^ 10) ≤ R
+'Lumen.Saving.Scale.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.second : ∀ {M D : ℕ} {X G R : ℝ},
+  Lumen.Saving.Scale X G R D M → 4 * ↑D * (6912 * Lumen.ShellEnergy.root (2 * ↑D) ^ 5) * (4 * ↑M) * (3 * G ^ 10) ≤ R ^ 2
+'Lumen.Saving.Scale.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Saving.Scale.third : ∀ {M D : ℕ} {X G R : ℝ},
+  Lumen.Saving.Scale X G R D M →
+    4 * ↑D * (61406100 * Real.pi ^ 2) * (4 * ↑M) * (3 * G ^ 10) ≤ Lumen.ShellEnergy.root R ^ 2
+'Lumen.Saving.Scale.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.2 s, peak RSS 2.61 GiB (2739092 KiB), exit 0
+rc 0 end 2026-12-30T23:53:51Z

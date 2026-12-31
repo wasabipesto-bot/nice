@@ -1,0 +1,37 @@
+PART 1  exact orthogonality on the q x q grid (Z[zeta_q])
+  L=0 q= 1: box   1 modes, Gram = q^2 I: True; aliased ordered pairs 0; corner (L,L)~(-L,-L) aliased: False
+  L=0 q= 2: box   1 modes, Gram = q^2 I: True; aliased ordered pairs 0; corner (L,L)~(-L,-L) aliased: False
+  L=1 q= 2: box   9 modes, Gram = q^2 I: False; aliased ordered pairs 16; corner (L,L)~(-L,-L) aliased: True
+  L=1 q= 3: box   9 modes, Gram = q^2 I: True; aliased ordered pairs 0; corner (L,L)~(-L,-L) aliased: False
+  L=1 q= 4: box   9 modes, Gram = q^2 I: True; aliased ordered pairs 0; corner (L,L)~(-L,-L) aliased: False
+  L=2 q= 4: box  25 modes, Gram = q^2 I: False; aliased ordered pairs 24; corner (L,L)~(-L,-L) aliased: True
+  L=2 q= 5: box  25 modes, Gram = q^2 I: True; aliased ordered pairs 0; corner (L,L)~(-L,-L) aliased: False
+  L=2 q= 6: box  25 modes, Gram = q^2 I: True; aliased ordered pairs 0; corner (L,L)~(-L,-L) aliased: False
+  L=3 q= 6: box  49 modes, Gram = q^2 I: False; aliased ordered pairs 32; corner (L,L)~(-L,-L) aliased: True
+  L=3 q= 7: box  49 modes, Gram = q^2 I: True; aliased ordered pairs 0; corner (L,L)~(-L,-L) aliased: False
+  L=3 q= 8: box  49 modes, Gram = q^2 I: True; aliased ordered pairs 0; corner (L,L)~(-L,-L) aliased: False
+  L=4 q= 8: box  81 modes, Gram = q^2 I: False; aliased ordered pairs 40; corner (L,L)~(-L,-L) aliased: True
+  L=4 q= 9: box  81 modes, Gram = q^2 I: True; aliased ordered pairs 0; corner (L,L)~(-L,-L) aliased: False
+  L=4 q=10: box  81 modes, Gram = q^2 I: True; aliased ordered pairs 0; corner (L,L)~(-L,-L) aliased: False
+PART 2  recovery, exact mean, Parseval at q=2L+1; alias energy at q=2L (60 digits)
+  largest deviation (squared modulus or absolute) over all checks: 1.400E-56
+  L=1 q=2L corners (L,L),(-L,-L): true energy 1/2, grid energy 1.000000
+  L=1 q=2L edges (L,0),(-L,0): true energy 1/2, grid energy 1.000000
+  L=2 q=2L corners (L,L),(-L,-L): true energy 1/2, grid energy 1.000000
+  L=2 q=2L edges (L,0),(-L,0): true energy 1/2, grid energy 1.000000
+  L=3 q=2L corners (L,L),(-L,-L): true energy 1/2, grid energy 1.000000
+  L=3 q=2L edges (L,0),(-L,0): true energy 1/2, grid energy 1.000000
+PART 3  the notes' example i z^-1 (1+z+z^2-z^3)/sqrt 8
+  autocorrelation of (1,1,1,-1): [4, 1, 0, -1]  => |P|^2 = 4 + 2cos t + 0cos 2t - 2cos 3t
+  max of 8c-8c^3 on [-1,1] is 16/(3*sqrt 3), its square 256/27 < 16, so max|P|^2 < 8; sup|g|^2 = (4 + 16/(3 sqrt 3))/8 = 0.884900
+  coefficient absolute sum 4/sqrt 8 = sqrt 2 > 1; energy 4/8 = 1/2; frequencies -1..2, so L = 2
+PART 4  exact selector and partition
+  32 grids: floor selector = window index on every sample; windows partition the samples of I; every window nonempty; weights sum to 1 exactly
+  samples exactly on a left boundary: 20; samples where the mutant ceil(y)-1 differs: 20
+PART 5  direct comparisons (60 digits; each exponential error < 1e-55)
+  contributor's configurations rebuilt: 528 comparisons, 176 with unequal counts, 164 where weights 1/M would change the target
+  own extra cases: 24 (integer and fractional R, L = 0..4, M up to 7, random complex coefficients normalised by their absolute sum)
+  contributor's set: max |expansion error|^2 1.80E-119; max |observed - regrouped|^2 1.70E-119; min local margin 0.000E+3; min global margin -5.000E-120; max |obs-target|^2/mass 0.126033
+  all: max |expansion error|^2 2.50E-119; max |observed - regrouped|^2 1.70E-119; min local margin 0.000E+3; min global margin -5.000E-120; max |obs-target|^2/mass 0.126033
+base exponentials evaluated: 15596
+ALL ASSERTIONS PASSED

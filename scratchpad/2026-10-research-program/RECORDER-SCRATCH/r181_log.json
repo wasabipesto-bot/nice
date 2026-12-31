@@ -1,0 +1,72 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 587,
+  "old": "",
+  "new": "entries C4.81, C4.80 above C4.79",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 402,
+  "old": "                    \"contrib-checks/pr290/\", \"contrib-checks/pr292/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check, merged and not yet refereed or recorded: pull requests 290 (display (2) of C4.37 from the parameters of its §1, in Lean) and 292 (display (4) of its §2.4 for trigonometric polynomial tests chosen per interval, in Lean; rests on 290), both part of step (3) of target B; assignments in `contrib-checks/ASSIGNMENTS-2026-12-30e.md`. ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 288 are checked and recorded",
+  "new": "Pull requests\n  46 to 292 are checked and recorded",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "eight entries on C4.37 §2 (C4.72 to C4.79) x4",
+  "new": "ten entries ... C4.81",
+  "times": 4
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 503,
+  "old": "- **The sum over the dyadic frequency shells of C4.37 §2.3, in Lean** (contributed by Lumen, pull request 288, statements\n  audited twice here and compiled: `contrib-checks/pr288/`): under the same grid conditions and 24Lw ≤ 1, for any set of\n  integer pairs with 0 < max(|u|, |v|) ≤ L the weighted mean square is at most 2L·[(32448 + 194688·H_m)/(w²R) +\n  6912L^(5/3)/(wR²) + 61406100π²/(wR^(2/3))], with H_m ≤ 1 + ⌊log₂ m⌋; with L = 2D this bounds the left side of display (2)\n  of C4.37 by a finite expression; given C4.78; under displayed finite hypotheses, no content at a reachable size; display\n  (2) itself, its saving and the derivation of the hypotheses from the record's parameters are not in Lean (delivered in pull\n  request 290, under check); not the transfer estimate; proved in Lean, contributed, compiled here unmodified;\n  conjecture 4 is decided by nothing here (`contrib/lumen/dyadic-energy/`; `EXPERIMENTS.md` C4.79).",
+  "new": "- **The sum over the dyadic frequency shells of C4.37 §2.3, in Lean** (contributed by Lumen, pull request 288, statements\n  audited twice here and compiled: `contrib-checks/pr288/`): under the same grid conditions and 24Lw ≤ 1, for any set of\n  integer pairs with 0 < max(|u|, |v|) ≤ L the weighted mean square is at most 2L·[(32448 + 194688·H_m)/(w²R) +\n  6912L^(5/3)/(wR²) + 61406100π²/(wR^(2/3))], with H_m ≤ 1 + ⌊log₂ m⌋; with L = 2D this bounds the left side of display (2)\n  of C4.37 by a finite expression; given C4.78; under displayed finite hypotheses, no content at a reachable size; display\n  (2) itself, its saving and the derivation of the hypotheses from the record's parameters are not part of it (they are\n  C4.80); not the transfer estimate; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by\n  nothing here (`contrib/lumen/dyadic-energy/`; `EXPERIMENTS.md` C4.79).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 510,
+  "old": "`EXPERIMENTS.md` C4.79).\n\n## 2. Open and unclaimed",
+  "new": "`EXPERIMENTS.md` C4.79).\n- **Display (2) of C4.37 in Lean for the parameters of its §1, with the constant one** (contributed by Lumen, pull request\n  290, statements audited twice here and compiled: `contrib-checks/pr290/`): for integers b ≥ 2, reals c, γ > 0 with 100γ <\n  min(c, 1 − 4c), ⌈100/γ⌉ ≤ i ≤ d ≤ b/10, real N ≥ b^((1−c+6γ)d) and any shift, with m = ⌊ci⌋, R_* = b^(i−m), D = ⌈b^(m+γi)⌉\n  and I cut into ⌈b^(m+3γi)/4⌉ equal half-open intervals, Σ_J Pr(J) Σ_{0<|k|∞≤2D} |S_J(k)|² ≤ b^(−10γi); given C4.79; under\n  displayed finite hypotheses, which force i ≥ ⌈100/γ⌉ > 50,000 and b ≥ 10i, so no base in any computed range satisfies them\n  and no bound has content at a reachable size; not display (4), not the transfer estimate; proved in Lean, contributed,\n  compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/finite-saving/`; `EXPERIMENTS.md`\n  C4.80).\n- **Display (4) of C4.37 §2.4 in Lean for trigonometric polynomial tests** (contributed by Lumen, pull request 292,\n  statements audited twice here and compiled: `contrib-checks/pr292/`): on any grid of C4.78 and for any shift, for complex\n  trigonometric polynomials, one per interval, with frequencies in the closed box |k|∞ ≤ L and modulus at most one, the\n  squared difference between the grid mean of the tests along the curve and Σ_J Pr(J)·(the constant coefficient) is at most\n  the weighted mean square of (2) over 0 < |k|∞ ≤ L, with no factor for the number of intervals or of modes; with C4.80 at\n  the parameters of §1 the difference is at most b^(−5γi), this last given C4.80; polynomial tests only; the mean of a test\n  is defined by Riemann sums and proved equal to the constant coefficient, its equality with the normalised integral is on\n  paper; not the strip estimates of §2.4 (claimed, issue 293), not the transfer estimate; proved in Lean, contributed,\n  compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/polynomial-tests/`; `EXPERIMENTS.md`\n  C4.81).\n\n## 2. Open and unclaimed",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 556,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and ten entries on C4.37 §2 (C4.72 to C4.81), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73), the count of\nresonant vertices of one shell of §2.2 (C4.74, C4.75), the two near-vertex estimates on one interval (C4.76), the weighted\nsum over the intervals at one frequency (C4.77), the sum over one shell of frequencies (C4.78) and the sum over the dyadic\nshells up to an inclusive cutoff, which bounds the left side of display (2) by a finite expression (C4.79), each under\ndisplayed finite hypotheses; delivered in pull requests 290 and 292, under check, not recorded: display (2) from the\nrecord's parameters and display (4) of §2.4; claimed: the two strip estimates of §2.4 (issue 293); open: (1) and (5) of\nC4.37 and its thresholds; then the assembly (C4.36 §8 and C4.41 are\nwritten, not Lean), effective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n =\n800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the threshold for (8) and what\nfollows it is log p of about 10^777. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and ten entries on C4.37 §2 (C4.72 to C4.81), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73), the count of\nresonant vertices of one shell of §2.2 (C4.74, C4.75), the two near-vertex estimates on one interval (C4.76), the weighted\nsum over the intervals at one frequency (C4.77), the sum over one shell of frequencies (C4.78), the sum over the dyadic\nshells up to an inclusive cutoff, which bounds the left side of display (2) by a finite expression (C4.79), display (2)\nitself for the parameters of §1 with the constant one (C4.80) and display (4) of §2.4 for trigonometric polynomial tests of\ndegree at most 2D and sup norm at most one chosen per interval, the mean of a test defined by Riemann sums (C4.81), each\nunder displayed finite hypotheses; claimed: the two strip estimates of §2.4 (issue 293); open: (1) and (5) of C4.37, the\nidentification of the Riemann-sum mean with the normalised integral (written in the notes, not in Lean), the passage from\npolynomial tests to the tests the later sections use, and its thresholds; then the assembly (C4.36 §8 and C4.41 are written,\nnot Lean), effective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for\n(5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the threshold for (8) and what follows it is\nlog p of about 10^777. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 131,
+  "old": "and eight entries on C4.37 §2, C4.72 to C4.79 (its two estimates of §2.1, the count of resonant vertices of one shell of §2.2 and the estimates of §2.3 at one frequency, summed over one shell and over the dyadic shells up to a cutoff, under displayed finite hypotheses),",
+  "new": "and ten entries on C4.37 §2, C4.72 to C4.81 (its two estimates of §2.1, the count of resonant vertices of one shell of §2.2 and the estimates of §2.3 at one frequency, summed over one shell and over the dyadic shells up to a cutoff, its display (2) for the parameters of its §1 and its display (4) for polynomial tests, under displayed finite hypotheses),",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 154,
+  "old": "eight entries on C4.37 §2, C4.72 to C4.79)",
+  "new": "ten entries on C4.37 §2, C4.72 to C4.81)",
+  "times": 1
+ }
+]

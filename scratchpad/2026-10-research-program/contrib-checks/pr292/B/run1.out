@@ -1,0 +1,187 @@
+== Part 1: character Gram matrix on the q x q grid, Parseval, recovery ==
+L=0 q=1 (2L<q: True): aliased ordered pairs 0; numeric err of Gram 0.0e+00; mean ok True; recovery ok True; Parseval ok True 
+L=0 q=2 (2L<q: True): aliased ordered pairs 0; numeric err of Gram 0.0e+00; mean ok True; recovery ok True; Parseval ok True 
+L=0 q=3 (2L<q: True): aliased ordered pairs 0; numeric err of Gram 0.0e+00; mean ok True; recovery ok True; Parseval ok True 
+L=1 q=2 (2L<q: False): aliased ordered pairs 16; numeric err of Gram 8.4e-89; mean ok True; recovery ok False; Parseval ok False [('cosCorner', '1.0000000000', '0.50')]
+L=1 q=3 (2L<q: True): aliased ordered pairs 0; numeric err of Gram 6.6e-89; mean ok True; recovery ok True; Parseval ok True 
+L=1 q=4 (2L<q: True): aliased ordered pairs 0; numeric err of Gram 3.4e-88; mean ok True; recovery ok True; Parseval ok True 
+L=1 q=5 (2L<q: True): aliased ordered pairs 0; numeric err of Gram 2.5e-88; mean ok True; recovery ok True; Parseval ok True 
+L=2 q=3 (2L<q: False): aliased ordered pairs 56; numeric err of Gram 6.6e-89; mean ok True; recovery ok False; Parseval ok False [('notes1d', '0.2499999999', '0.5000000000')]
+L=2 q=4 (2L<q: False): aliased ordered pairs 24; numeric err of Gram 3.4e-88; mean ok True; recovery ok False; Parseval ok False [('cosCorner', '1.0000000000', '0.50')]
+L=2 q=5 (2L<q: True): aliased ordered pairs 0; numeric err of Gram 2.5e-88; mean ok True; recovery ok True; Parseval ok True 
+L=2 q=6 (2L<q: True): aliased ordered pairs 0; numeric err of Gram 7.6e-88; mean ok True; recovery ok True; Parseval ok True 
+L=2 q=7 (2L<q: True): aliased ordered pairs 0; numeric err of Gram 7.8e-88; mean ok True; recovery ok True; Parseval ok True 
+L=3 q=4 (2L<q: False): aliased ordered pairs 120; numeric err of Gram n/a; mean ok True; recovery ok False; Parseval ok True 
+L=3 q=6 (2L<q: False): aliased ordered pairs 32; numeric err of Gram n/a; mean ok True; recovery ok False; Parseval ok False [('cosCorner', '1.0000000000', '0.50')]
+L=3 q=7 (2L<q: True): aliased ordered pairs 0; numeric err of Gram n/a; mean ok True; recovery ok True; Parseval ok True 
+L=3 q=8 (2L<q: True): aliased ordered pairs 0; numeric err of Gram n/a; mean ok True; recovery ok True; Parseval ok True 
+L=3 q=9 (2L<q: True): aliased ordered pairs 0; numeric err of Gram n/a; mean ok True; recovery ok True; Parseval ok True 
+L=4 q=5 (2L<q: False): aliased ordered pairs 208; numeric err of Gram n/a; mean ok True; recovery ok False; Parseval ok True 
+L=4 q=8 (2L<q: False): aliased ordered pairs 40; numeric err of Gram n/a; mean ok True; recovery ok False; Parseval ok False [('cosCorner', '1.0000000000', '0.50')]
+L=4 q=9 (2L<q: True): aliased ordered pairs 0; numeric err of Gram n/a; mean ok True; recovery ok True; Parseval ok True 
+L=4 q=10 (2L<q: True): aliased ordered pairs 0; numeric err of Gram n/a; mean ok True; recovery ok True; Parseval ok True 
+L=4 q=11 (2L<q: True): aliased ordered pairs 0; numeric err of Gram n/a; mean ok True; recovery ok True; Parseval ok True 
+alias L=1 q=2L=2: grid energy of (e(L,L)+e(-L,-L))/2 = 1.000000 (true 1/2); 10(e(L,L)-e(-L,-L)): max on the q-grid 0.0e+00, coefficient energy 200
+alias L=2 q=2L=4: grid energy of (e(L,L)+e(-L,-L))/2 = 1.000000 (true 1/2); 10(e(L,L)-e(-L,-L)): max on the q-grid 0.0e+00, coefficient energy 200
+alias L=3 q=2L=6: grid energy of (e(L,L)+e(-L,-L))/2 = 1.000000 (true 1/2); 10(e(L,L)-e(-L,-L)): max on the q-grid 0.0e+00, coefficient energy 200
+RS2d at L=2: l1 = 1.41421356, l2^2 = 0.50000000, max |g| on a 96x96 grid = 1.0000000000
+notes1d at L=2: l1 = 1.41421356, l2^2 = 0.50000000, max |g| on a 96x96 grid = 0.9402600057
+== Part 2: |observed - target|^2 against the weighted mean square (mass) ==
+R=13/2 N=8 xi=0 M=1 L=0 Grid=True nI=2 counts=[2] boundary-samples=1 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=8 xi=-7/5 M=1 L=0 Grid=True nI=2 counts=[2] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=8 xi=64/3 M=1 L=0 Grid=True nI=2 counts=[2] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=1000/3 N=1201/3 xi=0 M=1 L=0 Grid=True nI=100 counts=[100] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=1000/3 N=1201/3 xi=64/3 M=1 L=0 Grid=True nI=100 counts=[100] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=997/2 N=1000 xi=0 M=1 L=0 Grid=True nI=250 counts=[250] boundary-samples=1 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=997/2 N=1000 xi=64/3 M=1 L=0 Grid=True nI=250 counts=[250] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=2357/3 xi=0 M=1 L=0 Grid=True nI=197 counts=[197] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=2357/3 xi=64/3 M=1 L=0 Grid=True nI=196 counts=[196] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=8 xi=0 M=1 L=1 Grid=True nI=2 counts=[2] boundary-samples=1 selector ok=True mass=5.2726e+00 max|D|^2/mass=0.1762 (aligned-cosine) id err 4.0e-90 fails 0
+R=13/2 N=8 xi=-7/5 M=1 L=1 Grid=True nI=2 counts=[2] boundary-samples=0 selector ok=True mass=7.9216e+00 max|D|^2/mass=0.1262 (rot5) id err 7.0e-90 fails 0
+R=13/2 N=8 xi=64/3 M=1 L=1 Grid=True nI=2 counts=[2] boundary-samples=0 selector ok=True mass=7.3292e+00 max|D|^2/mass=0.1360 (rot3) id err 7.0e-90 fails 0
+R=997/2 N=1201/3 xi=0 M=1 L=1 Grid=False nI=100 counts=[100] boundary-samples=0 selector ok=True mass=5.8496e-02 max|D|^2/mass=0.2706 (rot10) id err 8.1e-90 fails 0
+R=997/2 N=1201/3 xi=64/3 M=1 L=1 Grid=False nI=100 counts=[100] boundary-samples=0 selector ok=True mass=1.1656e-01 max|D|^2/mass=0.3304 (aligned-monomial) id err 4.3e-90 fails 0
+R=13/2 N=1000 xi=0 M=1 L=1 Grid=True nI=250 counts=[250] boundary-samples=1 selector ok=True mass=1.8809e+00 max|D|^2/mass=0.4958 (common-best) id err 4.5e-89 fails 0
+R=13/2 N=1000 xi=64/3 M=1 L=1 Grid=True nI=250 counts=[250] boundary-samples=0 selector ok=True mass=1.8819e+00 max|D|^2/mass=0.4958 (common-best) id err 3.3e-89 fails 0
+R=50 N=2357/3 xi=0 M=1 L=1 Grid=True nI=197 counts=[197] boundary-samples=0 selector ok=True mass=4.5097e-01 max|D|^2/mass=0.4986 (common-best) id err 8.2e-90 fails 0
+R=50 N=2357/3 xi=64/3 M=1 L=1 Grid=True nI=196 counts=[196] boundary-samples=0 selector ok=True mass=4.5374e-01 max|D|^2/mass=0.4982 (aligned-monomial) id err 6.3e-90 fails 0
+R=13/2 N=8 xi=0 M=1 L=2 Grid=True nI=2 counts=[2] boundary-samples=1 selector ok=True mass=1.0401e+01 max|D|^2/mass=0.0934 (aligned-monomial) id err 2.0e-90 fails 0
+R=13/2 N=8 xi=-7/5 M=1 L=2 Grid=True nI=2 counts=[2] boundary-samples=0 selector ok=True mass=2.3354e+01 max|D|^2/mass=0.0428 (aligned-monomial) id err 5.5e-90 fails 0
+R=13/2 N=8 xi=64/3 M=1 L=2 Grid=True nI=2 counts=[2] boundary-samples=0 selector ok=True mass=1.8927e+01 max|D|^2/mass=0.0527 (aligned-monomial) id err 4.0e-90 fails 0
+R=13/2 N=1201/3 xi=0 M=1 L=2 Grid=True nI=100 counts=[100] boundary-samples=0 selector ok=True mass=3.4697e+00 max|D|^2/mass=0.2694 (common-best) id err 5.7e-90 fails 0
+R=13/2 N=1201/3 xi=64/3 M=1 L=2 Grid=True nI=100 counts=[100] boundary-samples=0 selector ok=True mass=3.4499e+00 max|D|^2/mass=0.2701 (aligned-monomial) id err 1.6e-89 fails 0
+R=50 N=1000 xi=0 M=1 L=2 Grid=True nI=250 counts=[250] boundary-samples=1 selector ok=True mass=6.2264e-01 max|D|^2/mass=0.3643 (aligned-monomial) id err 4.0e-90 fails 0
+R=50 N=1000 xi=64/3 M=1 L=2 Grid=True nI=250 counts=[250] boundary-samples=0 selector ok=True mass=6.1819e-01 max|D|^2/mass=0.3648 (aligned-monomial) id err 2.2e-89 fails 0
+R=1000/3 N=2357/3 xi=0 M=1 L=2 Grid=True nI=197 counts=[197] boundary-samples=0 selector ok=True mass=1.5467e-01 max|D|^2/mass=0.1567 (aligned-monomial) id err 3.0e-90 fails 0
+R=1000/3 N=2357/3 xi=64/3 M=1 L=2 Grid=True nI=196 counts=[196] boundary-samples=0 selector ok=True mass=1.5439e-01 max|D|^2/mass=0.1661 (aligned-monomial) id err 5.2e-90 fails 0
+R=13/2 N=8 xi=0 M=1 L=3 Grid=True nI=2 counts=[2] boundary-samples=1 selector ok=True mass=2.0849e+01 max|D|^2/mass=0.0475 (common-best) id err 3.0e-90 fails 0
+R=13/2 N=8 xi=-7/5 M=1 L=3 Grid=True nI=2 counts=[2] boundary-samples=0 selector ok=True mass=4.5508e+01 max|D|^2/mass=0.0220 (rot12) id err 3.0e-90 fails 0
+R=13/2 N=8 xi=64/3 M=1 L=3 Grid=True nI=2 counts=[2] boundary-samples=0 selector ok=True mass=3.0809e+01 max|D|^2/mass=0.0324 (aligned-monomial) id err 6.0e-90 fails 0
+R=50 N=1201/3 xi=0 M=1 L=3 Grid=True nI=100 counts=[100] boundary-samples=0 selector ok=True mass=7.9351e-01 max|D|^2/mass=0.2797 (aligned-monomial) id err 8.0e-90 fails 0
+R=50 N=1201/3 xi=64/3 M=1 L=3 Grid=True nI=100 counts=[100] boundary-samples=0 selector ok=True mass=7.9901e-01 max|D|^2/mass=0.2862 (aligned-monomial) id err 8.2e-90 fails 0
+R=1000/3 N=1000 xi=0 M=1 L=3 Grid=True nI=250 counts=[250] boundary-samples=1 selector ok=True mass=2.2175e-01 max|D|^2/mass=0.1127 (aligned-monomial) id err 4.3e-90 fails 0
+R=1000/3 N=1000 xi=64/3 M=1 L=3 Grid=True nI=250 counts=[250] boundary-samples=0 selector ok=True mass=2.2588e-01 max|D|^2/mass=0.1110 (common-best) id err 6.6e-90 fails 0
+R=997/2 N=2357/3 xi=0 M=1 L=3 Grid=True nI=197 counts=[197] boundary-samples=0 selector ok=True mass=2.6536e-01 max|D|^2/mass=0.0562 (common-best) id err 2.4e-90 fails 0
+R=997/2 N=2357/3 xi=64/3 M=1 L=3 Grid=True nI=196 counts=[196] boundary-samples=0 selector ok=True mass=2.2483e-01 max|D|^2/mass=0.0718 (aligned-monomial) id err 2.7e-90 fails 0
+R=13/2 N=16 xi=0 M=2 L=0 Grid=True nI=4 counts=[2, 2] boundary-samples=2 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=16 xi=-7/5 M=2 L=0 Grid=True nI=4 counts=[2, 2] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=16 xi=64/3 M=2 L=0 Grid=True nI=4 counts=[2, 2] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=997/2 N=2401/3 xi=0 M=2 L=0 Grid=True nI=200 counts=[100, 100] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=997/2 N=2401/3 xi=64/3 M=2 L=0 Grid=True nI=200 counts=[100, 100] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=2000 xi=0 M=2 L=0 Grid=True nI=500 counts=[250, 250] boundary-samples=2 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=2000 xi=64/3 M=2 L=0 Grid=True nI=500 counts=[250, 250] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=50 N=4714/3 xi=0 M=2 L=0 Grid=True nI=393 counts=[197, 196] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 1.0e-90 fails 0
+R=50 N=4714/3 xi=64/3 M=2 L=0 Grid=True nI=393 counts=[196, 197] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 1.0e-90 fails 0
+R=13/2 N=16 xi=0 M=2 L=1 Grid=True nI=4 counts=[2, 2] boundary-samples=2 selector ok=True mass=3.7572e+00 max|D|^2/mass=0.2562 (aligned-monomial) id err 4.5e-90 fails 0
+R=13/2 N=16 xi=-7/5 M=2 L=1 Grid=True nI=4 counts=[2, 2] boundary-samples=0 selector ok=True mass=3.7854e+00 max|D|^2/mass=0.2576 (aligned-monomial) id err 5.0e-90 fails 0
+R=13/2 N=16 xi=64/3 M=2 L=1 Grid=True nI=4 counts=[2, 2] boundary-samples=0 selector ok=True mass=3.7812e+00 max|D|^2/mass=0.2568 (aligned-monomial) id err 4.5e-90 fails 0
+R=13/2 N=2401/3 xi=0 M=2 L=1 Grid=True nI=200 counts=[100, 100] boundary-samples=0 selector ok=True mass=2.0816e+00 max|D|^2/mass=0.4632 (aligned-monomial) id err 2.2e-89 fails 0
+R=13/2 N=2401/3 xi=64/3 M=2 L=1 Grid=True nI=200 counts=[100, 100] boundary-samples=0 selector ok=True mass=2.0826e+00 max|D|^2/mass=0.4628 (aligned-monomial) id err 2.7e-89 fails 0
+R=50 N=2000 xi=0 M=2 L=1 Grid=True nI=500 counts=[250, 250] boundary-samples=2 selector ok=True mass=7.0601e-01 max|D|^2/mass=0.3560 (aligned-monomial) id err 2.2e-89 fails 0
+R=50 N=2000 xi=64/3 M=2 L=1 Grid=True nI=500 counts=[250, 250] boundary-samples=0 selector ok=True mass=7.0310e-01 max|D|^2/mass=0.3560 (aligned-monomial) id err 6.2e-89 fails 0
+R=1000/3 N=4714/3 xi=0 M=2 L=1 Grid=True nI=393 counts=[197, 196] boundary-samples=0 selector ok=True mass=1.2840e-01 max|D|^2/mass=0.3110 (aligned-monomial) id err 5.9e-90 fails 0
+R=1000/3 N=4714/3 xi=64/3 M=2 L=1 Grid=True nI=393 counts=[196, 197] boundary-samples=0 selector ok=True mass=1.2488e-01 max|D|^2/mass=0.3086 (aligned-monomial) id err 7.0e-90 fails 0
+R=13/2 N=16 xi=0 M=2 L=2 Grid=True nI=4 counts=[2, 2] boundary-samples=2 selector ok=True mass=1.1596e+01 max|D|^2/mass=0.0830 (aligned-monomial) id err 6.0e-90 fails 0
+R=13/2 N=16 xi=-7/5 M=2 L=2 Grid=True nI=4 counts=[2, 2] boundary-samples=0 selector ok=True mass=1.1511e+01 max|D|^2/mass=0.0847 (aligned-monomial) id err 4.0e-90 fails 0
+R=13/2 N=16 xi=64/3 M=2 L=2 Grid=True nI=4 counts=[2, 2] boundary-samples=0 selector ok=True mass=1.1527e+01 max|D|^2/mass=0.0842 (aligned-monomial) id err 7.0e-90 fails 0
+R=50 N=2401/3 xi=0 M=2 L=2 Grid=True nI=200 counts=[100, 100] boundary-samples=0 selector ok=True mass=9.9285e-01 max|D|^2/mass=0.2494 (aligned-monomial) id err 6.3e-90 fails 0
+R=50 N=2401/3 xi=64/3 M=2 L=2 Grid=True nI=200 counts=[100, 100] boundary-samples=0 selector ok=True mass=1.0189e+00 max|D|^2/mass=0.2480 (aligned-monomial) id err 1.2e-89 fails 0
+R=1000/3 N=2000 xi=0 M=2 L=2 Grid=True nI=500 counts=[250, 250] boundary-samples=2 selector ok=True mass=1.8483e-01 max|D|^2/mass=0.2131 (aligned-monomial) id err 1.8e-89 fails 0
+R=1000/3 N=2000 xi=64/3 M=2 L=2 Grid=True nI=500 counts=[250, 250] boundary-samples=0 selector ok=True mass=1.8485e-01 max|D|^2/mass=0.2127 (aligned-monomial) id err 9.0e-90 fails 0
+R=997/2 N=4714/3 xi=0 M=2 L=2 Grid=True nI=393 counts=[197, 196] boundary-samples=0 selector ok=True mass=1.5152e-01 max|D|^2/mass=0.1915 (aligned-cosine) id err 8.0e-90 fails 0
+R=997/2 N=4714/3 xi=64/3 M=2 L=2 Grid=True nI=393 counts=[196, 197] boundary-samples=0 selector ok=True mass=1.4900e-01 max|D|^2/mass=0.1944 (aligned-monomial) id err 6.1e-90 fails 0
+R=13/2 N=16 xi=0 M=2 L=3 Grid=True nI=4 counts=[2, 2] boundary-samples=2 selector ok=True mass=2.3641e+01 max|D|^2/mass=0.0422 (aligned-monomial) id err 3.0e-90 fails 0
+R=13/2 N=16 xi=-7/5 M=2 L=3 Grid=True nI=4 counts=[2, 2] boundary-samples=0 selector ok=True mass=2.3363e+01 max|D|^2/mass=0.0427 (aligned-monomial) id err 5.5e-90 fails 0
+R=13/2 N=16 xi=64/3 M=2 L=3 Grid=True nI=4 counts=[2, 2] boundary-samples=0 selector ok=True mass=2.3420e+01 max|D|^2/mass=0.0426 (aligned-monomial) id err 4.0e-90 fails 0
+R=1000/3 N=2401/3 xi=0 M=2 L=3 Grid=True nI=200 counts=[100, 100] boundary-samples=0 selector ok=True mass=5.9506e-01 max|D|^2/mass=0.1802 (aligned-monomial) id err 5.5e-90 fails 0
+R=1000/3 N=2401/3 xi=64/3 M=2 L=3 Grid=True nI=200 counts=[100, 100] boundary-samples=0 selector ok=True mass=5.8876e-01 max|D|^2/mass=0.1789 (aligned-monomial) id err 1.3e-89 fails 0
+R=997/2 N=2000 xi=0 M=2 L=3 Grid=True nI=500 counts=[250, 250] boundary-samples=2 selector ok=True mass=2.1027e-01 max|D|^2/mass=0.1320 (aligned-monomial) id err 1.2e-89 fails 0
+R=997/2 N=2000 xi=64/3 M=2 L=3 Grid=True nI=500 counts=[250, 250] boundary-samples=0 selector ok=True mass=2.1171e-01 max|D|^2/mass=0.1314 (aligned-monomial) id err 1.4e-89 fails 0
+R=13/2 N=4714/3 xi=0 M=2 L=3 Grid=True nI=393 counts=[197, 196] boundary-samples=0 selector ok=True mass=6.2957e+00 max|D|^2/mass=0.1531 (aligned-monomial) id err 3.6e-89 fails 0
+R=13/2 N=4714/3 xi=64/3 M=2 L=3 Grid=True nI=393 counts=[196, 197] boundary-samples=0 selector ok=True mass=6.3213e+00 max|D|^2/mass=0.1525 (aligned-monomial) id err 5.0e-89 fails 0
+R=13/2 N=24 xi=0 M=3 L=0 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=3 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 5.0e-90 fails 0
+R=13/2 N=24 xi=-7/5 M=3 L=0 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 5.0e-90 fails 0
+R=13/2 N=24 xi=64/3 M=3 L=0 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 5.0e-90 fails 0
+R=13/2 N=3601/3 xi=0 M=3 L=0 Grid=True nI=300 counts=[100, 100, 100] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 2.0e-90 fails 0
+R=13/2 N=3601/3 xi=64/3 M=3 L=0 Grid=True nI=300 counts=[100, 100, 100] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 2.0e-90 fails 0
+R=50 N=3000 xi=0 M=3 L=0 Grid=True nI=750 counts=[250, 250, 250] boundary-samples=3 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 2.0e-90 fails 0
+R=50 N=3000 xi=64/3 M=3 L=0 Grid=True nI=750 counts=[250, 250, 250] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 2.0e-90 fails 0
+R=1000/3 N=2357 xi=0 M=3 L=0 Grid=True nI=589 counts=[196, 197, 196] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 2.0e-90 fails 0
+R=1000/3 N=2357 xi=64/3 M=3 L=0 Grid=True nI=589 counts=[196, 196, 197] boundary-samples=1 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 2.0e-90 fails 0
+R=13/2 N=24 xi=0 M=3 L=1 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=3 selector ok=True mass=3.6735e+00 max|D|^2/mass=0.2679 (aligned-monomial) id err 5.0e-90 fails 0
+R=13/2 N=24 xi=-7/5 M=3 L=1 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=0 selector ok=True mass=3.6375e+00 max|D|^2/mass=0.2714 (aligned-monomial) id err 5.0e-90 fails 0
+R=13/2 N=24 xi=64/3 M=3 L=1 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=0 selector ok=True mass=3.6494e+00 max|D|^2/mass=0.2702 (aligned-monomial) id err 6.0e-90 fails 0
+R=50 N=3601/3 xi=0 M=3 L=1 Grid=True nI=300 counts=[100, 100, 100] boundary-samples=0 selector ok=True mass=8.9663e-01 max|D|^2/mass=0.4009 (aligned-monomial) id err 1.0e-89 fails 0
+R=50 N=3601/3 xi=64/3 M=3 L=1 Grid=True nI=300 counts=[100, 100, 100] boundary-samples=0 selector ok=True mass=8.9723e-01 max|D|^2/mass=0.3998 (aligned-monomial) id err 1.3e-89 fails 0
+R=1000/3 N=3000 xi=0 M=3 L=1 Grid=True nI=750 counts=[250, 250, 250] boundary-samples=3 selector ok=True mass=8.3013e-02 max|D|^2/mass=0.4044 (aligned-cosine) id err 1.3e-89 fails 0
+R=1000/3 N=3000 xi=64/3 M=3 L=1 Grid=True nI=750 counts=[250, 250, 250] boundary-samples=0 selector ok=True mass=8.2364e-02 max|D|^2/mass=0.4050 (aligned-monomial) id err 9.0e-90 fails 0
+R=997/2 N=2357 xi=0 M=3 L=1 Grid=True nI=589 counts=[196, 197, 196] boundary-samples=0 selector ok=True mass=4.8974e-02 max|D|^2/mass=0.3927 (aligned-monomial) id err 1.5e-89 fails 0
+R=997/2 N=2357 xi=64/3 M=3 L=1 Grid=True nI=589 counts=[196, 196, 197] boundary-samples=1 selector ok=True mass=4.8105e-02 max|D|^2/mass=0.3928 (aligned-monomial) id err 1.1e-89 fails 0
+R=13/2 N=24 xi=0 M=3 L=2 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=3 selector ok=True mass=1.1843e+01 max|D|^2/mass=0.0841 (aligned-cosine) id err 5.0e-90 fails 0
+R=13/2 N=24 xi=-7/5 M=3 L=2 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=0 selector ok=True mass=1.1847e+01 max|D|^2/mass=0.0834 (aligned-monomial) id err 5.0e-90 fails 0
+R=13/2 N=24 xi=64/3 M=3 L=2 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=0 selector ok=True mass=1.1848e+01 max|D|^2/mass=0.0836 (aligned-monomial) id err 6.0e-90 fails 0
+R=1000/3 N=3601/3 xi=0 M=3 L=2 Grid=True nI=300 counts=[100, 100, 100] boundary-samples=0 selector ok=True mass=2.2706e-01 max|D|^2/mass=0.2677 (aligned-monomial) id err 7.1e-90 fails 0
+R=1000/3 N=3601/3 xi=64/3 M=3 L=2 Grid=True nI=300 counts=[100, 100, 100] boundary-samples=0 selector ok=True mass=2.3268e-01 max|D|^2/mass=0.2713 (aligned-monomial) id err 1.1e-89 fails 0
+R=997/2 N=3000 xi=0 M=3 L=2 Grid=True nI=750 counts=[250, 250, 250] boundary-samples=3 selector ok=True mass=9.4984e-02 max|D|^2/mass=0.2034 (aligned-cosine) id err 1.5e-89 fails 0
+R=997/2 N=3000 xi=64/3 M=3 L=2 Grid=True nI=750 counts=[250, 250, 250] boundary-samples=0 selector ok=True mass=9.4521e-02 max|D|^2/mass=0.2021 (aligned-monomial) id err 1.5e-89 fails 0
+R=13/2 N=2357 xi=0 M=3 L=2 Grid=True nI=589 counts=[196, 197, 196] boundary-samples=0 selector ok=True mass=5.7541e+00 max|D|^2/mass=0.1707 (aligned-monomial) id err 4.0e-89 fails 0
+R=13/2 N=2357 xi=64/3 M=3 L=2 Grid=True nI=589 counts=[196, 196, 197] boundary-samples=1 selector ok=True mass=5.7539e+00 max|D|^2/mass=0.1707 (aligned-monomial) id err 3.7e-89 fails 0
+R=13/2 N=24 xi=0 M=3 L=3 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=3 selector ok=True mass=2.3724e+01 max|D|^2/mass=0.0421 (aligned-cosine) id err 7.0e-90 fails 0
+R=13/2 N=24 xi=-7/5 M=3 L=3 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=0 selector ok=True mass=2.3647e+01 max|D|^2/mass=0.0422 (aligned-monomial) id err 6.0e-90 fails 0
+R=13/2 N=24 xi=64/3 M=3 L=3 Grid=True nI=6 counts=[2, 2, 2] boundary-samples=0 selector ok=True mass=2.3678e+01 max|D|^2/mass=0.0422 (aligned-cosine) id err 5.0e-90 fails 0
+R=997/2 N=3601/3 xi=0 M=3 L=3 Grid=True nI=300 counts=[100, 100, 100] boundary-samples=0 selector ok=True mass=5.0412e-01 max|D|^2/mass=0.1637 (aligned-monomial) id err 9.4e-90 fails 0
+R=997/2 N=3601/3 xi=64/3 M=3 L=3 Grid=True nI=300 counts=[100, 100, 100] boundary-samples=0 selector ok=True mass=5.0722e-01 max|D|^2/mass=0.1684 (aligned-monomial) id err 7.5e-90 fails 0
+R=13/2 N=3000 xi=0 M=3 L=3 Grid=True nI=750 counts=[250, 250, 250] boundary-samples=3 selector ok=True mass=8.6862e+00 max|D|^2/mass=0.1131 (aligned-monomial) id err 5.3e-89 fails 0
+R=13/2 N=3000 xi=64/3 M=3 L=3 Grid=True nI=750 counts=[250, 250, 250] boundary-samples=0 selector ok=True mass=8.6841e+00 max|D|^2/mass=0.1131 (aligned-monomial) id err 4.6e-89 fails 0
+R=50 N=2357 xi=0 M=3 L=3 Grid=True nI=589 counts=[196, 197, 196] boundary-samples=0 selector ok=True mass=1.3155e+00 max|D|^2/mass=0.2735 (aligned-monomial) id err 2.5e-89 fails 0
+R=50 N=2357 xi=64/3 M=3 L=3 Grid=True nI=589 counts=[196, 196, 197] boundary-samples=1 selector ok=True mass=1.3164e+00 max|D|^2/mass=0.2734 (aligned-monomial) id err 2.2e-89 fails 0
+R=13/2 N=40 xi=0 M=5 L=0 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=5 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=40 xi=-7/5 M=5 L=0 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=40 xi=64/3 M=5 L=0 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=1000/3 N=6001/3 xi=0 M=5 L=0 Grid=True nI=500 counts=[100, 100, 100, 100, 100] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=1000/3 N=6001/3 xi=64/3 M=5 L=0 Grid=True nI=500 counts=[100, 100, 100, 100, 100] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=997/2 N=5000 xi=0 M=5 L=0 Grid=True nI=1250 counts=[250, 250, 250, 250, 250] boundary-samples=5 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=997/2 N=5000 xi=64/3 M=5 L=0 Grid=True nI=1250 counts=[250, 250, 250, 250, 250] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 0.0e+00 fails 0
+R=13/2 N=11785/3 xi=0 M=5 L=0 Grid=True nI=982 counts=[196, 196, 197, 196, 197] boundary-samples=1 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 3.0e-90 fails 0
+R=13/2 N=11785/3 xi=64/3 M=5 L=0 Grid=True nI=982 counts=[197, 196, 197, 196, 196] boundary-samples=0 selector ok=True mass=0.0000e+00 max|D|^2/mass=0.0000 (None) id err 3.0e-90 fails 0
+R=13/2 N=40 xi=0 M=5 L=1 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=5 selector ok=True mass=4.9962e+00 max|D|^2/mass=0.1990 (aligned-monomial) id err 5.0e-90 fails 0
+R=13/2 N=40 xi=-7/5 M=5 L=1 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=0 selector ok=True mass=4.8680e+00 max|D|^2/mass=0.2044 (aligned-cosine) id err 6.0e-90 fails 0
+R=13/2 N=40 xi=64/3 M=5 L=1 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=0 selector ok=True mass=4.9248e+00 max|D|^2/mass=0.2020 (aligned-monomial) id err 5.0e-90 fails 0
+R=997/2 N=6001/3 xi=0 M=5 L=1 Grid=True nI=500 counts=[100, 100, 100, 100, 100] boundary-samples=0 selector ok=True mass=1.7157e-01 max|D|^2/mass=0.1961 (aligned-monomial) id err 1.1e-89 fails 0
+R=997/2 N=6001/3 xi=64/3 M=5 L=1 Grid=True nI=500 counts=[100, 100, 100, 100, 100] boundary-samples=0 selector ok=True mass=1.7774e-01 max|D|^2/mass=0.1911 (aligned-monomial) id err 1.4e-89 fails 0
+R=13/2 N=5000 xi=0 M=5 L=1 Grid=True nI=1250 counts=[250, 250, 250, 250, 250] boundary-samples=5 selector ok=True mass=4.4844e+00 max|D|^2/mass=0.2215 (aligned-cosine) id err 5.3e-89 fails 0
+R=13/2 N=5000 xi=64/3 M=5 L=1 Grid=True nI=1250 counts=[250, 250, 250, 250, 250] boundary-samples=0 selector ok=True mass=4.4839e+00 max|D|^2/mass=0.2215 (aligned-cosine) id err 5.7e-89 fails 0
+R=50 N=11785/3 xi=0 M=5 L=1 Grid=True nI=982 counts=[196, 196, 197, 196, 197] boundary-samples=1 selector ok=True mass=1.4162e+00 max|D|^2/mass=0.4747 (aligned-cosine) id err 4.3e-89 fails 0
+R=50 N=11785/3 xi=64/3 M=5 L=1 Grid=True nI=982 counts=[197, 196, 197, 196, 196] boundary-samples=0 selector ok=True mass=1.4152e+00 max|D|^2/mass=0.4743 (aligned-monomial) id err 3.1e-89 fails 0
+R=13/2 N=40 xi=0 M=5 L=2 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=5 selector ok=True mass=1.1885e+01 max|D|^2/mass=0.0837 (aligned-monomial) id err 5.0e-90 fails 0
+R=13/2 N=40 xi=-7/5 M=5 L=2 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=0 selector ok=True mass=1.1825e+01 max|D|^2/mass=0.0842 (aligned-cosine) id err 6.0e-90 fails 0
+R=13/2 N=40 xi=64/3 M=5 L=2 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=0 selector ok=True mass=1.1848e+01 max|D|^2/mass=0.0840 (aligned-monomial) id err 6.0e-90 fails 0
+R=13/2 N=6001/3 xi=0 M=5 L=2 Grid=True nI=500 counts=[100, 100, 100, 100, 100] boundary-samples=0 selector ok=True mass=9.2628e+00 max|D|^2/mass=0.1072 (aligned-monomial) id err 3.0e-89 fails 0
+R=13/2 N=6001/3 xi=64/3 M=5 L=2 Grid=True nI=500 counts=[100, 100, 100, 100, 100] boundary-samples=0 selector ok=True mass=9.2690e+00 max|D|^2/mass=0.1072 (aligned-monomial) id err 2.5e-89 fails 0
+R=50 N=5000 xi=0 M=5 L=2 Grid=True nI=1250 counts=[250, 250, 250, 250, 250] boundary-samples=5 selector ok=True mass=2.1942e+00 max|D|^2/mass=0.3060 (aligned-monomial) id err 4.8e-89 fails 0
+R=50 N=5000 xi=64/3 M=5 L=2 Grid=True nI=1250 counts=[250, 250, 250, 250, 250] boundary-samples=0 selector ok=True mass=2.1943e+00 max|D|^2/mass=0.3061 (aligned-monomial) id err 5.8e-89 fails 0
+R=1000/3 N=11785/3 xi=0 M=5 L=2 Grid=True nI=982 counts=[196, 196, 197, 196, 197] boundary-samples=1 selector ok=True mass=4.2825e-01 max|D|^2/mass=0.1782 (aligned-monomial) id err 2.6e-89 fails 0
+R=1000/3 N=11785/3 xi=64/3 M=5 L=2 Grid=True nI=982 counts=[197, 196, 197, 196, 196] boundary-samples=0 selector ok=True mass=4.2525e-01 max|D|^2/mass=0.1770 (aligned-monomial) id err 2.9e-89 fails 0
+R=13/2 N=40 xi=0 M=5 L=3 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=5 selector ok=True mass=2.4128e+01 max|D|^2/mass=0.0413 (aligned-monomial) id err 6.0e-90 fails 0
+R=13/2 N=40 xi=-7/5 M=5 L=3 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=0 selector ok=True mass=2.4177e+01 max|D|^2/mass=0.0412 (aligned-cosine) id err 6.0e-90 fails 0
+R=13/2 N=40 xi=64/3 M=5 L=3 Grid=True nI=10 counts=[2, 2, 2, 2, 2] boundary-samples=0 selector ok=True mass=2.4157e+01 max|D|^2/mass=0.0412 (aligned-monomial) id err 5.5e-90 fails 0
+R=50 N=6001/3 xi=0 M=5 L=3 Grid=True nI=500 counts=[100, 100, 100, 100, 100] boundary-samples=0 selector ok=True mass=2.7549e+00 max|D|^2/mass=0.2440 (aligned-monomial) id err 1.5e-89 fails 0
+R=50 N=6001/3 xi=64/3 M=5 L=3 Grid=True nI=500 counts=[100, 100, 100, 100, 100] boundary-samples=0 selector ok=True mass=2.7547e+00 max|D|^2/mass=0.2438 (aligned-monomial) id err 1.0e-89 fails 0
+R=1000/3 N=5000 xi=0 M=5 L=3 Grid=True nI=1250 counts=[250, 250, 250, 250, 250] boundary-samples=5 selector ok=True mass=5.4308e-01 max|D|^2/mass=0.1395 (aligned-monomial) id err 2.5e-89 fails 0
+R=1000/3 N=5000 xi=64/3 M=5 L=3 Grid=True nI=1250 counts=[250, 250, 250, 250, 250] boundary-samples=0 selector ok=True mass=5.4178e-01 max|D|^2/mass=0.1397 (aligned-monomial) id err 3.1e-89 fails 0
+R=997/2 N=11785/3 xi=0 M=5 L=3 Grid=True nI=982 counts=[196, 196, 197, 196, 197] boundary-samples=1 selector ok=True mass=4.1433e-01 max|D|^2/mass=0.1126 (aligned-monomial) id err 4.2e-89 fails 0
+R=997/2 N=11785/3 xi=64/3 M=5 L=3 Grid=True nI=982 counts=[197, 196, 197, 196, 196] boundary-samples=0 selector ok=True mass=4.1339e-01 max|D|^2/mass=0.1130 (aligned-monomial) id err 1.9e-89 fails 0
+R=997/2 N=800 xi=1/2 M=5 L=4 Grid=True nI=200 counts=[40, 40, 40, 40, 40] boundary-samples=0 selector ok=True mass=1.9779e+00 max|D|^2/mass=0.1214 (aligned-monomial) id err 6.9e-90 fails 0
+R=2000 N=600 xi=0 M=3 L=2 Grid=False nI=150 counts=[50, 50, 50] boundary-samples=3 selector ok=True mass=3.9449e-01 max|D|^2/mass=0.1099 (aligned-monomial) id err 5.4e-90 fails 0
+  skip (empty interval) R=13/2 N=9 xi=0 M=3
+TOTAL grids 146 (mass < 1 on 84), comparisons 4580, failures 0, largest identity error 6.2e-89
+LARGEST |observed-target|^2 / mass = 0.498617 at (Fraction(50, 1), Fraction(2357, 3), Fraction(0, 1), 1, 1, 'common-best')
+mutant sqrt at doubled exponent (|D| <= mass with mass<1): fails on 22 of 48 grids
+== Mutants (fails = number of grids on which the mutated inequality fails) ==
+weights_1/M: fails on 6 of 146 grids (second flag true on 24)
+own_count_mean: fails on 6 of 146 grids (second flag true on 24)
+origin_kept: fails on 84 of 146 grids (second flag true on 146)
+selector_ceil-1: fails on 4 of 33 grids (second flag true on 0)
+selector_ceil: fails on 5 of 33 grids (second flag true on 33)
+bounded_one_interval: fails on 81 of 83 grids (second flag true on 83)
+exponential self-check over 867130 cached values: max ||e|^2-1| = 4.0e-89; |e(1/4)-i| = 8.5e-90; |e(1/2)+1| = 4.2e-89

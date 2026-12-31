@@ -1,0 +1,73 @@
+== M1: G >= 16 lowered (R = X^3 G^36, X over 6 values incl. 1 and 1+1e-12; G on a 1/8 grid)
+  first (rho1<=1)        holds on the grid from G = 5/2 up to 16
+  second (rho2<=1)       holds on the grid from G = 2 up to 16
+  third (rho3<=1)        holds on the grid from G = 39/4 up to 16
+  total upper<=G^-10     holds on the grid from G = 35/4 up to 16
+  48Dw<=1 (short)        holds on the grid from G = 29/4 up to 16
+  Nw>=2 and 8M<=R        holds on the grid from G = 2 up to 16
+  reserve 10^12<=G^10    holds on the grid from G = 127/8 up to 16
+  X=1 G=16 D=16 M=1024: rho1=[3.452743e-16,3.452743e-16] rho2=[3.876228e-63,3.876228e-63] rho3=[6.614083e-3,6.614435e-3]  short=True
+  X=1 G=13 D=13 M=550: rho1=[1.629148e-14,1.629148e-14] rho2=[4.666079e-58,4.666079e-58] rho3=[5.282367e-2,5.282648e-2]  short=True
+  X=1 G=12 D=12 M=432: rho1=[6.703293e-14,6.703293e-14] rho2=[4.232771e-56,4.232771e-56] rho3=[1.174511e-1,1.174573e-1]  short=True
+  first chain 87220224<=G^18       least real G in [2.761502237, 2.761502243]
+  third chain 94319769600<=G^10    least real G in [12.515847784, 12.515847809]
+  reserve 10^12<=G^10              least real G in [15.848931909, 15.848931940]
+  short 96<=G^2                    least real G in [9.797958961, 9.797958981]
+== M2: X^3 G^36 <= R replaced by X^3 G^k <= R (R at its minimum)
+  k=35: X=1 G=16 rho1=[5.524390e-15,5.524390e-15] rho2=[9.923143e-61,9.923143e-61] rho3=[4.199681e-2,4.199904e-2]; all three shares hold for G >= 23/2 (grid 1/4, X over the grid)
+  k=34: X=1 G=16 rho1=[8.839023e-14,8.839023e-14] rho2=[2.540325e-58,2.540325e-58] rho3=[2.666631e-1,2.666773e-1]; all three shares hold for G >= 14 (grid 1/4, X over the grid)
+  k=30: X=1 G=16 rho1=[5.792742e-9,5.792742e-9] rho2=[1.091061e-48,1.091061e-48] rho3=[4.334606e2,4.334836e2]; all three shares hold for G >= 177/4 (grid 1/4, X over the grid)
+  at G=16 every share holds for k >= 34, fails at k = 33 (rho1=[1.414244e-12,1.414244e-12] rho2=[6.503231e-56,6.503231e-56] rho3=[1.693205e0,1.693295e0])
+== M3: depth(M) <= G dropped
+  X=1 G=16: share of the first term holds iff depth <= 3.234143e16; whole bound holds if depth <= 9.681037e16
+  X=1 G=64: share of the first term holds iff depth <= 8.889945e27; whole bound holds if depth <= 2.666984e28
+  X = 2^k, G = 16, R = X^3 G^36 (all hypotheses but depth<=G): the first term alone exceeds G^-10 iff k >= 97024294930753712 (depth 97024294930753723); exact integer test
+== M4: M = ceil(XG^2/4) in place of ceil(XG^3/4)
+  G=16: 48Dw<=1 at all X: False; X=1: D=16 M=64 rho1=[8.656015e-19,8.656015e-19] rho2=[2.422642e-64,2.422642e-64] rho3=[4.133802e-4,4.134022e-4] total_holds=True
+  G=64: 48Dw<=1 at all X: True; X=1: D=64 M=1024 rho1=[3.066652e-31,3.066652e-31] rho2=[7.348237e-99,7.348237e-99] rho3=[9.855752e-11,9.856276e-11] total_holds=True
+  G=95: 48Dw<=1 at all X: True; X=1: D=95 M=2257 rho1=[8.351895e-35,8.351895e-35] rho2=[1.074383e-108,1.074383e-108] rho3=[1.278952e-12,1.279020e-12] total_holds=True
+  G=96: 48Dw<=1 at all X: True; X=1: D=96 M=2304 rho1=[6.698787e-35,6.698787e-35] rho2=[5.892292e-109,5.892292e-109] rho3=[1.139425e-12,1.139486e-12] total_holds=True
+  G=97: 48Dw<=1 at all X: True; X=1: D=97 M=2353 rho1=[5.392157e-35,5.392157e-35] rho2=[3.253823e-109,3.253823e-109] rho3=[1.016995e-12,1.017049e-12] total_holds=True
+  G=200: 48Dw<=1 at all X: True; X=1: D=200 M=10000 rho1=[1.578186e-41,1.578186e-41] rho2=[3.124510e-127,3.124510e-127] rho3=[3.550909e-16,3.551098e-16] total_holds=True
+  48Dw<=1 holds on the grid (step 1) from G = 49
+== M5: D = ceil(XG^2) in place of ceil(XG)
+  G=16: 48Dw<=1 at all X: False; X=1: D=256 M=1024 rho1=[5.524390e-15,5.524390e-15] rho2=[6.300803e-60,6.300803e-60] rho3=[1.058253e-1,1.058310e-1] total_holds=True
+  G=17: 48Dw<=1 at all X: False; X=1: D=289 M=1229 rho1=[1.857349e-15,1.857349e-15] rho2=[2.435985e-61,2.435985e-61] rho3=[6.136127e-2,6.136453e-2] total_holds=True
+  G=32: 48Dw<=1 at all X: False; X=1: D=1024 M=8192 rho1=[2.673551e-20,2.673551e-20] rho2=[4.406761e-76,4.406761e-76] rho3=[2.066901e-4,2.067011e-4] total_holds=True
+  G=48: 48Dw<=1 at all X: False; X=1: D=2304 M=27648 rho1=[1.936727e-23,1.936727e-23] rho2=[1.562747e-85,1.562747e-85] rho3=[5.376484e-6,5.376770e-6] total_holds=True
+  G=49: 48Dw<=1 at all X: True; X=1: D=2401 M=29413 rho1=[1.336298e-23,1.336298e-23] rho2=[5.168007e-86,5.168007e-86] rho3=[4.465971e-6,4.466208e-6] total_holds=True
+  G=64: 48Dw<=1 at all X: True; X=1: D=4096 M=65536 rho1=[1.235853e-25,1.235853e-25] rho2=[3.082074e-92,3.082074e-92] rho3=[4.036916e-7,4.037131e-7] total_holds=True
+  48Dw<=1 and every share hold on the grid (step 1) from G = 49
+== M6: exponent 10 replaced by E
+  E=11, G=16, X=1: rho1=[5.524390e-15,5.524390e-15] rho2=[6.201964e-62,6.201964e-62] rho3=[1.058253e-1,1.058310e-1] total_holds=True total_fails=False
+  E=11: least integer G with every share holding at every X of the grid (bisection): 16; at 15: True
+  E=18, G=16, X=1: rho1=[1.482942e-6,1.482942e-6] rho2=[1.664827e-53,1.664827e-53] rho3=[2.840727e7,2.840878e7] total_holds=False total_fails=True
+  E=18: least integer G with every share holding at every X of the grid (bisection): 85281; at 85280: False
+  G=16: share 1 holds at every X of the grid for E <= 22
+  G=16: share 2 holds at every X of the grid for E <= 61
+  G=16: share 3 holds at every X of the grid for E <= 11
+  G=16: the whole majorant is <= G^-E at every X of the grid for E <= 12; at E=13: [True, True, True, True, True, True]
+== M7: 35 gamma <= 1 - 4c in place of 36 (equality, R = X^3 G^35)
+[M7a] b=140 c=0 gamma=1/35 i=140 d=140 | m=0 r=140 gamma*i=4 | D: 29 bits, M: 84 bits, depth=84
+   joint hyps: FAIL ['36g<=1-4c']
+   derived: FAIL ['R>=X3G36']
+   R = X^3 G^36 exactly: True ; ci integral: True ; gamma*i integral: True
+   rho1=[5.921640e-147,5.921640e-147] rho2=[9.893316e-462,9.893316e-462] rho3=[5.489795e-71,5.490087e-71] ; shares: True True True ; upper <= b^(-10 gamma i): True
+[M7b] b=350 c=1/10 gamma=3/175 i=350 d=350 | m=35 r=315 gamma*i=6 | D: 347 bits, M: 446 bits, depth=446
+   joint hyps: FAIL ['36g<=1-4c']
+   derived: FAIL ['R>=X3G36']
+   R = X^3 G^36 exactly: True ; ci integral: True ; gamma*i integral: True
+   rho1=[1.814131e-266,1.814131e-266] rho2=[1.944295e-1032,1.944295e-1032] rho3=[2.476618e-133,2.476750e-133] ; shares: True True True ; upper <= b^(-10 gamma i): True
+== M8: i <= b dropped in depth_bound
+[M8a] b=2 c=1/5 gamma=1/250 i=1000 d=1000 | m=200 r=800 gamma*i=4 | D: 205 bits, M: 211 bits, depth=211
+   joint hyps: FAIL ['d<=b']
+   derived: FAIL ['depth<=G']
+   R = X^3 G^36 exactly: False ; ci integral: True ; gamma*i integral: True
+   rho1=[9.061214e-32,9.061214e-32] rho2=[2.468227e-237,2.468227e-237] rho3=[3.819588e-14,3.819791e-14] ; shares: True True True ; upper <= b^(-10 gamma i): True
+  b=2, gamma*i=4, 4c+36gamma=1, c*i=m: the first term alone exceeds b^(-10 gamma i) iff m >= 97024294930753712 (i = 388097179723014992)
+== M9: N >= b^((1-c+6g) i): R <= N needs r <= (1-c+6g) i; checked on the joint cases:
+  J144: r = 144 <= (1-c+6g) i = 168.0 : True
+  J300frac: r = 253 <= (1-c+6g) i = 276.9583333333333 : True
+  J1000: r = 800 <= (1-c+6g) i = 830.0 : True
+  J340frac: r = 292 <= (1-c+6g) i = 315.7142857142857 : True
+DONE

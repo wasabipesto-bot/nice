@@ -1,0 +1,68 @@
+== M6b: exponent 10 replaced by E at record parameters (joint, smallest and equality cases)
+[J144-E18] b=144 c=0 gamma=1/36 i=144 d=144 | m=0 r=144 gamma*i=4 | D: 29 bits, M: 85 bits, depth=85
+   joint hyps: all
+   equation_two hyps: FAIL ['c>0', '100g<min(c,1-4c)', 'ceil(100/g)<=i', 'd<=b//10']
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): True ; R = X^3 G^35 exactly: False ; ci integral: True ; gamma*i integral: True
+   rho1=[2.142103e-87,2.142103e-87] rho2=[1.371155e-412,1.371155e-412] rho3=[3.933413e-8,3.933622e-8] ; shares: True True True ; upper <= b^(-18 gamma i): True
+[J144-E19] b=144 c=0 gamma=1/36 i=144 d=144 | m=0 r=144 gamma*i=4 | D: 29 bits, M: 85 bits, depth=85
+   joint hyps: all
+   equation_two hyps: FAIL ['c>0', '100g<min(c,1-4c)', 'ceil(100/g)<=i', 'd<=b//10']
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): True ; R = X^3 G^35 exactly: False ; ci integral: True ; gamma*i integral: True
+   rho1=[9.210652e-79,9.210652e-79] rho2=[5.895715e-404,5.895715e-404] rho3=[1.691296e1,1.691386e1] ; shares: True True False ; upper <= b^(-19 gamma i): False
+[J144-E20] b=144 c=0 gamma=1/36 i=144 d=144 | m=0 r=144 gamma*i=4 | D: 29 bits, M: 85 bits, depth=85
+   joint hyps: all
+   equation_two hyps: FAIL ['c>0', '100g<min(c,1-4c)', 'ceil(100/g)<=i', 'd<=b//10']
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): True ; R = X^3 G^35 exactly: False ; ci integral: True ; gamma*i integral: True
+   rho1=[3.960412e-70,3.960412e-70] rho2=[2.535049e-395,2.535049e-395] rho3=[7.272262e9,7.272648e9] ; shares: True True False ; upper <= b^(-20 gamma i): False
+[J288eq-E18] b=288 c=1/8 gamma=1/72 i=288 d=288 | m=36 r=252 gamma*i=4 | D: 327 bits, M: 391 bits, depth=391
+   joint hyps: all
+   equation_two hyps: FAIL ['100g<min(c,1-4c)', 'ceil(100/g)<=i', 'd<=b//10']
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): True ; R = X^3 G^35 exactly: False ; ci integral: True ; gamma*i integral: True
+   rho1=[5.592588e-100,5.592588e-100] rho2=[2.233495e-677,2.233495e-677] rho3=[1.536489e-10,1.536571e-10] ; shares: True True True ; upper <= b^(-18 gamma i): True
+[J288eq-E19] b=288 c=1/8 gamma=1/72 i=288 d=288 | m=36 r=252 gamma*i=4 | D: 327 bits, M: 391 bits, depth=391
+   joint hyps: all
+   equation_two hyps: FAIL ['100g<min(c,1-4c)', 'ceil(100/g)<=i', 'd<=b//10']
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): True ; R = X^3 G^35 exactly: False ; ci integral: True ; gamma*i integral: True
+   rho1=[3.847537e-90,3.847537e-90] rho2=[1.536579e-667,1.536579e-667] rho3=[1.057060e0,1.057116e0] ; shares: True True False ; upper <= b^(-19 gamma i): True
+[J288eq-E20] b=288 c=1/8 gamma=1/72 i=288 d=288 | m=36 r=252 gamma*i=4 | D: 327 bits, M: 391 bits, depth=391
+   joint hyps: all
+   equation_two hyps: FAIL ['100g<min(c,1-4c)', 'ceil(100/g)<=i', 'd<=b//10']
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): True ; R = X^3 G^35 exactly: False ; ci integral: True ; gamma*i integral: True
+   rho1=[2.646992e-80,2.646992e-80] rho2=[1.057122e-657,1.057122e-657] rho3=[7.272262e9,7.272648e9] ; shares: True True False ; upper <= b^(-20 gamma i): False
+[E500010-E20] b=500010 c=1/5 gamma=100/50001 i=50001 d=50001 | m=10000 r=40001 gamma*i=100 | D: 191210 bits, M: 194994 bits, depth=194994
+   joint hyps: all
+   equation_two hyps: all
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): False ; R = X^3 G^35 exactly: False ; ci integral: False ; gamma*i integral: True
+   rho1=[2.600910e-41597,2.600910e-41597] rho2=[4.549283e-232335,4.549283e-232335] rho3=[2.629899e-24310,2.630039e-24310] ; shares: True True True ; upper <= b^(-20 gamma i): True
+[E500010-E40] b=500010 c=1/5 gamma=100/50001 i=50001 d=50001 | m=10000 r=40001 gamma*i=100 | D: 191210 bits, M: 194994 bits, depth=194994
+   joint hyps: all
+   equation_two hyps: all
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): False ; R = X^3 G^35 exactly: False ; ci integral: False ; gamma*i integral: True
+   rho1=[2.357793e-30199,2.357793e-30199] rho2=[4.124043e-220937,4.124043e-220937] rho3=[2.384072e-12912,2.384199e-12912] ; shares: True True True ; upper <= b^(-40 gamma i): True
+[E500010-E60] b=500010 c=1/5 gamma=100/50001 i=50001 d=50001 | m=10000 r=40001 gamma*i=100 | D: 191210 bits, M: 194994 bits, depth=194994
+   joint hyps: all
+   equation_two hyps: all
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): False ; R = X^3 G^35 exactly: False ; ci integral: False ; gamma*i integral: True
+   rho1=[2.137400e-18801,2.137400e-18801] rho2=[3.738553e-209539,3.738553e-209539] rho3=[2.161223e-1514,2.161338e-1514] ; shares: True True True ; upper <= b^(-60 gamma i): True
+[E500010-E62] b=500010 c=1/5 gamma=100/50001 i=50001 d=50001 | m=10000 r=40001 gamma*i=100 | D: 191210 bits, M: 194994 bits, depth=194994
+   joint hyps: all
+   equation_two hyps: all
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): False ; R = X^3 G^35 exactly: False ; ci integral: False ; gamma*i integral: True
+   rho1=[1.335439e-17661,1.335439e-17661] rho2=[2.335832e-208399,2.335832e-208399] rho3=[1.350323e-374,1.350395e-374] ; shares: True True True ; upper <= b^(-62 gamma i): True
+[E500010-E63] b=500010 c=1/5 gamma=100/50001 i=50001 d=50001 | m=10000 r=40001 gamma*i=100 | D: 191210 bits, M: 194994 bits, depth=194994
+   joint hyps: all
+   equation_two hyps: all
+   derived: all
+   R = X^3 G^36 exactly (r = 3m + 36 gamma i): False ; R = X^3 G^35 exactly: False ; ci integral: False ; gamma*i integral: True
+   rho1=[1.055584e-17091,1.055584e-17091] rho2=[1.846335e-207829,1.846335e-207829] rho3=[1.067350e196,1.067406e196] ; shares: True True False ; upper <= b^(-63 gamma i): False
+DONE

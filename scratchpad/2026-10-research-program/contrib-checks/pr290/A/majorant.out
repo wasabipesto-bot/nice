@@ -1,0 +1,73 @@
+== A. constants
+227136 = 32448 + 194688: True
+first coefficient 8*227136*16*3 = 87220224 True
+second coefficient 8*6912*16*4*3 = 10616832 True
+third coefficient 8*61406100*16*4*3 = 94319769600 True
+each <= 10^12: True ; 16^10 = 1099511627776 >= 10^12: True
+least integer G with G^10 >= first : 7
+least integer G with G^10 >= second : 6
+least integer G with G^10 >= third : 13
+least integer G with G^10 >= 10^12 : 16
+C4.78 constants: 32448=12*2704 True 194688=12*16224 True 6912=12*36*16 True 61406100=525*36*57^2 True
+least integer G with G^2>=96: 10 ; least G with 8G^3<=G^4: 8
+
+== B. Scale and the majorant, exact rationals (R = N = X^3 G^36 unless stated)
+X=1,G=16 (smallest): D=16 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 3.453e-16, 3.882e-63, 6.614e-03; upper*G^10 in [2.2047e-03, 2.2048e-03]
+X=1,G=16,R=10^6 X^3G^36,N=10^9 X^3G^36: D=16 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 3.453e-22, 3.882e-75, 6.614e-07; upper*G^10 in [2.2047e-07, 2.2048e-07]
+XG = 17-eps, G=16: D=17 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 3.453e-16, 3.366e-63, 6.614e-03; upper*G^10 in [2.2047e-03, 2.2048e-03]
+XG^3/4 = 1025-eps, G=16: D=17 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 3.665e-16, 4.536e-63, 7.021e-03; upper*G^10 in [2.3402e-03, 2.3403e-03]
+XG = 17eps, G=16: D=17 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 3.453e-16, 3.366e-63, 6.614e-03; upper*G^10 in [2.2047e-03, 2.2048e-03]
+XG^3/4 = 1025eps, G=16: D=17 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 3.665e-16, 4.536e-63, 7.021e-03; upper*G^10 in [2.3402e-03, 2.3403e-03]
+XG = 17+eps, G=16: D=18 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 3.663e-16, 3.928e-63, 7.010e-03; upper*G^10 in [2.3365e-03, 2.3367e-03]
+XG^3/4 = 1025+eps, G=16: D=17 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 3.672e-16, 4.541e-63, 7.028e-03; upper*G^10 in [2.3425e-03, 2.3426e-03]
+XG = 18-eps, G=33/2: D=18 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.927e-16, 5.601e-64, 4.866e-03; upper*G^10 in [1.6219e-03, 1.6220e-03]
+XG^3/4 = 1125-eps, G=33/2: D=17 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.979e-16, 7.354e-64, 5.001e-03; upper*G^10 in [1.6669e-03, 1.6670e-03]
+XG = 18eps, G=33/2: D=18 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.927e-16, 5.601e-64, 4.866e-03; upper*G^10 in [1.6219e-03, 1.6220e-03]
+XG^3/4 = 1125eps, G=33/2: D=17 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.979e-16, 7.354e-64, 5.001e-03; upper*G^10 in [1.6669e-03, 1.6670e-03]
+XG = 18+eps, G=33/2: D=19 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 2.034e-16, 6.469e-64, 5.136e-03; upper*G^10 in [1.7120e-03, 1.7121e-03]
+XG^3/4 = 1125+eps, G=33/2: D=17 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.983e-16, 7.361e-64, 5.005e-03; upper*G^10 in [1.6684e-03, 1.6685e-03]
+XG = 18-eps, G=17: D=18 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.092e-16, 1.117e-64, 3.609e-03; upper*G^10 in [1.2029e-03, 1.2030e-03]
+XG^3/4 = 1230-eps, G=17: D=18 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.154e-16, 1.475e-64, 3.814e-03; upper*G^10 in [1.2713e-03, 1.2714e-03]
+XG = 18eps, G=17: D=18 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.092e-16, 1.117e-64, 3.609e-03; upper*G^10 in [1.2029e-03, 1.2030e-03]
+XG^3/4 = 1230eps, G=17: D=18 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.154e-16, 1.475e-64, 3.814e-03; upper*G^10 in [1.2713e-03, 1.2714e-03]
+XG = 18+eps, G=17: D=19 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.153e-16, 1.290e-64, 3.809e-03; upper*G^10 in [1.2697e-03, 1.2698e-03]
+XG^3/4 = 1230+eps, G=17: D=18 M~2^10 h=11 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.156e-16, 1.476e-64, 3.817e-03; upper*G^10 in [1.2724e-03, 1.2724e-03]
+XG = 65-eps, G=64: D=65 M~2^16 h=17 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.931e-27, 4.537e-97, 6.308e-09; upper*G^10 in [2.1026e-09, 2.1027e-09]
+XG^3/4 = 65537-eps, G=64: D=65 M~2^16 h=17 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.961e-27, 4.902e-97, 6.406e-09; upper*G^10 in [2.1354e-09, 2.1355e-09]
+XG = 65eps, G=64: D=65 M~2^16 h=17 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.931e-27, 4.537e-97, 6.308e-09; upper*G^10 in [2.1026e-09, 2.1027e-09]
+XG^3/4 = 65537eps, G=64: D=65 M~2^16 h=17 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.961e-27, 4.902e-97, 6.406e-09; upper*G^10 in [2.1354e-09, 2.1355e-09]
+XG = 65+eps, G=64: D=66 M~2^16 h=17 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.961e-27, 4.726e-97, 6.405e-09; upper*G^10 in [2.1349e-09, 2.1351e-09]
+XG^3/4 = 65537+eps, G=64: D=65 M~2^16 h=17 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.961e-27, 4.902e-97, 6.407e-09; upper*G^10 in [2.1354e-09, 2.1355e-09]
+X=2^10,G=16: D=16384 M~2^20 h=21 depth<=G:False lemmas/chains failing: none; ratios to 1/(3G^10): 6.545e-16, 3.668e-70, 6.614e-03; upper*G^10 in [2.2047e-03, 2.2048e-03]
+X=2^12,G=16: D=65536 M~2^22 h=23 depth<=G:False lemmas/chains failing: none; ratios to 1/(3G^10): 7.163e-16, 1.444e-71, 6.614e-03; upper*G^10 in [2.2047e-03, 2.2048e-03]
+X=2^13,G=16: D=131072 M~2^23 h=24 depth<=G:False lemmas/chains failing: none; ratios to 1/(3G^10): 7.472e-16, 2.865e-72, 6.614e-03; upper*G^10 in [2.2047e-03, 2.2048e-03]
+X=2^40,G=16: D=17592186044416 M~2^50 h=51 depth<=G:False lemmas/chains failing: none; ratios to 1/(3G^10): 1.582e-15, 3.107e-91, 6.614e-03; upper*G^10 in [2.2047e-03, 2.2048e-03]
+X=2^100,G=16: D=20282409603651670423947251286016 M~2^110 h=111 depth<=G:False lemmas/chains failing: none; ratios to 1/(3G^10): 3.437e-15, 2.229e-133, 6.614e-03; upper*G^10 in [2.2047e-03, 2.2048e-03]
+largest M=2^G-1 at G=16: D=1024 M~2^15 h=16 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 4.999e-16, 2.366e-67, 6.615e-03; upper*G^10 in [2.2047e-03, 2.2048e-03]
+largest M=2^G-1 at G=24: D=116509 M~2^23 h=24 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 3.371e-19, 1.168e-81, 1.147e-04; upper*G^10 in [3.8233e-05, 3.8235e-05]
+largest M=2^G-1 at G=32: D=16777216 M~2^31 h=32 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 1.897e-21, 1.926e-93, 6.459e-06; upper*G^10 in [2.1530e-06, 2.1531e-06]
+largest M=2^G-1 at G=64: D=18014398509481984 M~2^63 h=64 depth<=G:True lemmas/chains failing: none; ratios to 1/(3G^10): 7.218e-27, 9.057e-131, 6.308e-09; upper*G^10 in [2.1026e-09, 2.1027e-09]
+
+-- worst ratio of each term to 1/(3G^10) over a grid of (X, G), R = X^3 G^36 (depth<=G cases only)
+94 grid points with depth(M)<=G (all lemmas, chains and upper*G^10<=1 hold); 27 with depth(M)>G (finite_saving does not apply)
+term 1: worst ratio 5.0088e-16 at (X, G) = (32.0, 16.000000000001)
+term 2: worst ratio 4.5630e-63 at (X, G) = (1.0, 16.000000000001)
+term 3: worst ratio 7.0347e-03 at (X, G) = (1.0, 16.000000000001)
+
+== C. from (b, c, gamma, i, d) to Scale: record parameters
+joint, smallest b (also 36g = 1-4c): b=144 c=0 gamma=1/36 i=144 d=144 m=0 gamma*i=4 joint-hyp:True eq2-hyp:False; failing: none; depth=85; X^3G^36 = R: True; Scale lemmas all: True; chains all: True; log10 ratios to 1/(3G^10): -155.74, -480.93, -76.47; upper <= b^(-10gi): True
+joint, equality 36g=1-4c with c>0: b=288 c=1/8 gamma=1/72 i=288 d=288 m=36 gamma*i=4 joint-hyp:True eq2-hyp:False; failing: none; depth=391; X^3G^36 = R: True; Scale lemmas all: True; chains all: True; log10 ratios to 1/(3G^10): -177.95, -755.35, -88.51; upper <= b^(-10gi): True
+joint, non-integral ci and gamma*i: b=68719476736 c=1/9 gamma=1/72 i=290 d=290 m=32 gamma*i=145/36 joint-hyp:True eq2-hyp:False; failing: none; depth=1586; X^3G^36 = R: False; Scale lemmas all: True; chains all: True; log10 ratios to 1/(3G^10): -1004.00, -3631.12, -549.45; upper <= b^(-10gi): True
+joint, d > i: b=68719476736 c=1/9 gamma=1/72 i=290 d=1000 m=32 gamma*i=145/36 joint-hyp:True eq2-hyp:False; failing: none; depth=1586; X^3G^36 = R: False; Scale lemmas all: True; chains all: True; log10 ratios to 1/(3G^10): -1004.00, -3631.12, -549.45; upper <= b^(-10gi): True
+joint range: gamma <= (1-4c)/36 <= 1/36 and gamma*i >= 4 force i >= 144, hence b >= 144
+equation_two range at c=1/5, gamma=100/50001: True ceil(100/gamma) = 50001 ; least b with b//10 >= 50001: 500010
+equation_two, smallest b (b not divisible by 4): b=500010 c=1/5 gamma=100/50001 i=50001 d=50001 m=10000 gamma*i=100 eq2-hyp:True; 4m+36gi<=i:True; i-m<=(1-c+6g)d:True; M<=b^i:True; depth=194994<=bi+1=25001000011<=b^3; b^3<=G:True; depth<=G:True; log10 ratios to 1/(3G^10): -47295.6, -238033.3, -30008.6 (exponents of b per i: -0.16598, -0.83534, -0.10531)
+equation_two, c=1/5, gamma=1/600: b=600000 c=1/5 gamma=1/600 i=60000 d=60000 m=12000 gamma*i=100 eq2-hyp:True; 4m+36gi<=i:True; i-m<=(1-c+6g)d:True; M<=b^i:True; depth=236092<=bi+1=36000000001<=b^3; b^3<=G:True; depth<=G:True; log10 ratios to 1/(3G^10): -59503.2, -291406.0, -38125.9 (exponents of b per i: -0.17163, -0.84054, -0.10997)
+equation_two, c=1/6, gamma=1/1000, d=10i: b=10000000 c=1/6 gamma=1/1000 i=100000 d=1000000 m=16666 gamma*i=100 eq2-hyp:True; 4m+36gi<=i:True; i-m<=(1-c+6g)d:True; M<=b^i:True; depth=394517<=bi+1=1000000000001<=b^3; b^3<=G:True; depth<=G:True; log10 ratios to 1/(3G^10): -221440.0, -727943.2, -145758.1 (exponents of b per i: -0.31634, -1.03992, -0.20823)
+
+== D. the contributed record cases, recomputed here (own code)
+contrib case 1: b=256 c=1/16 gamma=1/48 i=192 d=192 m=12 gamma*i=4 joint-hyp:True eq2-hyp:False; failing: none; depth=191; X^3G^36 = R: True; Scale lemmas all: True; chains all: True; log10 ratios to 1/(3G^10): -174.38, -604.67, -86.47; upper <= b^(-10gi): True
+contrib case 2: b=256 c=1/16 gamma=1/48 i=198 d=204 m=12 gamma*i=33/8 joint-hyp:True eq2-hyp:False; failing: none; depth=194; X^3G^36 = R: False; Scale lemmas all: True; chains all: True; log10 ratios to 1/(3G^10): -183.70, -628.85, -91.89; upper <= b^(-10gi): True
+contrib case i=100000: b=1048576 c=19/100 gamma=1/1000 i=100000 d=100000 m=19000 gamma*i=100 eq2-hyp:True; 4m+36gi<=i:True; i-m<=(1-c+6g)d:True; M<=b^i:True; depth=385999<=bi+1=104857600001<=b^3; b^3<=G:True; depth<=G:True; log10 ratios to 1/(3G^10): -134247.4, -546464.4, -87890.9 (exponents of b per i: -0.22298, -0.90766, -0.14598)
+contrib case i=100050: b=1048576 c=19/100 gamma=1/1000 i=100050 d=100250 m=19009 gamma*i=2001/20 eq2-hyp:True; 4m+36gi<=i:True; i-m<=(1-c+6g)d:True; M<=b^i:True; depth=386182<=bi+1=104910028801<=b^3; b^3<=G:True; depth<=G:True; log10 ratios to 1/(3G^10): -134326.6, -546754.7, -87942.9 (exponents of b per i: -0.22300, -0.90769, -0.14600)
+contrib case i=104850: b=1048576 c=19/100 gamma=1/1000 i=104850 d=104850 m=19921 gamma*i=2097/20 eq2-hyp:True; 4m+36gi<=i:True; i-m<=(1-c+6g)d:True; M<=b^i:True; depth=404710<=bi+1=109943193601<=b^3; b^3<=G:True; depth<=G:True; log10 ratios to 1/(3G^10): -140771.0, -572985.2, -92162.1 (exponents of b per i: -0.22300, -0.90769, -0.14600)

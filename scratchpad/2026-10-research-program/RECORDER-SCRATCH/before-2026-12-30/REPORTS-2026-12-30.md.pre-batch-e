@@ -1,0 +1,70 @@
+# Daily report, 2026-12-30 (cycle 51; state as of 2026-12-30 20:51 UTC)
+
+Middle-out draft #286 on wasabipesto/nice: unchanged (22 checks passed, 3 cancelled on the macOS runners, 3 skipped; no comment, no review; upstream main still `4c4432fa`).
+
+**In one line.** Conjecture 4 is still the only open one of the twelve and stays open. Four contributed batches were checked, recorded and published today with no error found (pull requests 264, 266, 268; 270, 272, 274, 276; 278, 280, 282, 284; 286, 288), a leg of our own wrote out the last sketched step under the conditional statement on conjecture 4 and stood after two referees, and our Lean theorems Z12.19 and Z12.20 passed a second independent audit. Nothing is under check and nothing of our own is in work; one claim of the contributor is open (issue 289).
+
+## Outside watch
+
+Nothing new: the nine watched repositories are unchanged, no new repository, issue or fork, and the Gelfond problem page is unchanged. No new comment on the markets since 12-27 (the conjecture-4 answer stands near 27 %, a second nice number by the end of March 2027 near 23 %).
+
+## New research today
+
+- **Contributed (Lumen), recorded as C4.66 to C4.68:** pull requests 264, 266, 268 (28 Lean modules, 93 theorems, compiled here unmodified): the charge inequality (7), the recurrence (8) and the delayed bound; the exceptional mass and the sum of the losses; the starting potential and two end statements that compare the mass at the last depth with the mass at depth ⌈p^(2/5)⌉.
+- **Contributed (Lumen), recorded as C4.70 to C4.73:** pull requests 270, 272, 274, 276 (27 Lean modules, 114 theorems, compiled here unmodified).
+  - **270** supplies the piece the morning batch lacked, the lower bound on the starting mass at the root class 2. With it the mass is at least 5/8 and at least 1 − 12·p^(−1/5) at every depth up to pR/8, so **step (2) of target B is complete in Lean**.
+  - **272** passes from that mass to a count of classes and gives **(Y0) of `W3/C4-AP.md` §1.1 in Lean on an unbounded family of bases** (both referees set the Lean definitions beside (Y0) word for word).
+  - **274 and 276** are the two elementary estimates of the transfer step (C4.37 §2.1) and its single-piece bound (§2.3), with explicit constants; the first constant is sharp.
+  - **Limits:** everything in 270 and 272 beyond the first depth needs log p of about 10^777 (8.2·10^20 in the smallest growing case), beyond any computation, and the 5/8 bound itself fails at small sizes. (Y0) in Lean is not Theorem TZ, not the prefix count (X), not (b) or (Q).
+- **Contributed (Lumen), recorded as C4.74 to C4.77:** pull requests 278, 280, 282, 284 (26 Lean modules, 94 theorems, compiled here unmodified), four more steps of the transfer estimate (C4.37 §2.2 and §2.3), each with explicit constants.
+  - **278 and 280:** the Fourier step for one fixed v, and with it the count of resonant vertices of one shell: at most 525π²K^(5/3) pairs for every integer K ≥ 1 and 0 < β ≤ 1 (280 given 278).
+  - **282 and 284:** the two near-vertex estimates on one interval at one frequency, and the weighted sum over the intervals at one frequency (the two end statements of 284 given 282).
+  - **Limits:** each is one shell, one interval or one frequency under displayed finite hypotheses; the derivation of those hypotheses from the record's parameters is in writing, not in Lean. The constants of 280 are about 460 times the largest count seen and the sums of 284 sit at least four orders of magnitude below their bounds, so nothing here has content at a reachable size. The transfer estimate is not in Lean.
+- **Contributed (Lumen), recorded as C4.78 and C4.79:** pull requests 286, 288 (7 Lean modules, 59 theorems, compiled here unmodified), the next two steps of the transfer estimate (C4.37 §2.3).
+  - **286:** the mean square summed over one shell of frequencies, with three explicit terms (given C4.75 and C4.77). The referees were asked to press the one place where a gap could hide, the match between the exceptional frequencies counted by 280 and those left to 284's bound: no frequency falls between the definitions (38 million pairs enumerated by one referee, 2.4 million by the other).
+  - **288:** the sum over the dyadic shells up to an inclusive cutoff (given C4.78); with the cutoff 2D it bounds the left side of display (2) of C4.37 by a finite expression.
+  - **Limits:** under displayed finite hypotheses; display (2) itself is not in Lean: the saving on its right side needs the hypotheses derived from the record's parameters and the exponent arithmetic, which are written and not in Lean (the finite part is the contributor's new claim, issue 289). The bounds are below the trivial ones only for R above about 4·10^13, so they have no content at a reachable size. (1) and (5) of C4.37 and the thresholds are open.
+- **Ours: Z12.19 and Z12.20 are audited twice.** A second agent that took no part in the work or in the first audit rebuilt all 522 modules from empty in one pass (no failure, no `sorry`, standard axioms only), ran the second kernel on one export of all the roots ("Checked 61106 declarations with no errors") and compared the statements: accepted with reservations, as the first; every result of the first audit reproduced; no difference of substance (`Z12/AUDIT-FAM2.md`, evidence `Z12/audit-fam2/`). **Limits:** unchanged: the proofs are read by nobody, Mathlib was not rebuilt, K, B and M are not numbers. Three corrections of wording came out of it and are made in the record: three facts that Z12.20 stated are true of the proofs and not contained in the printed statements (now marked so); "b = 2ℓ is not covered" holds only if K > 2, which the statement neither asserts nor excludes (clause added in `OPEN.md`, `RESULTS.md`, `README.md`); a count in the first audit's record (14) is 13.
+- **Ours, recorded as C4.69:** `W3/C4-A2.md` writes out, with explicit errors and an explicit failure probability, the three events of the suffix sampler's matching step (C4.44 §5) that the record called a sketch. Two referees asked to break it found no failing step. **Limits:** on paper, no Lean, conditional on the sampler's own estimate (3), which nobody here has checked. It does not raise the conditional statement above "on paper, conditional, asymptotic, read here only".
+- **Findings for the record:** (a) pull request 268 proves an obstruction: an extra test that passes the earlier entries' condition can still have deviation −1 on every path (dated pointers at C4.63 and C4.65; their statements stand); (b) the module name `Growth` exists in three contributed folders, so one flat build cannot hold them all (both batches were built in a separate folder; the contributor is told). (c) for the third and the fourth batch I recorded the compile report from the compile agent's returned text (the harness declined its write both times; the note on line 3 of `contrib-checks/compile-2026-12-30c/REPORT.md` and of `compile-2026-12-30d/REPORT.md` says so), and my assignments file gave 24 theorems for pull request 278 where there are 23 (the compile report and both referees have 23; the assignments file is public and left as it is).
+
+## What else moved
+
+- Claims 263 to 287 (the odd numbers) closed as delivered; **claim 289** (the saving that display (2) of C4.37 requires, from the finite bound of C4.79 at rounded scales, in Lean) acknowledged at 20:38 UTC and open. Findings and closing notes are posted on the thirteen pull requests.
+- Public repository at `c833395b`. `OPEN.md`: claimed issue 289, under check nothing, in work here nothing; target B counts twenty-two steps of C4.36 and eight entries on C4.37 §2 in Lean and names what is left of step (3) (the saving of (2), claimed; the passage from the record's real parameters; (1), (5); thresholds), then the assembly, effective thresholds, a reading by a person; a high-value target C, "a second nice number found without enumeration", worded from our own count model (expected count 8.5·10^−4 at base 64, 0.35 over bases 58 to 110, passing 1 at base 120, where enumeration is out of reach).
+- A manuscript the user sent at 11:19 UTC was read, partly reproduced and evaluated (answer given at 11:32 UTC; the notes are kept outside the synced tree).
+- The leg of our own chosen at 18:10 UTC, the second audit, is finished and recorded; with it line 1 of the plan is complete. No leg of our own is running. The next one is chosen at the daily cycle of 05:41 UTC from the open list.
+
+## Numbers
+
+| Item | Value |
+|---|---|
+| Recorded today | 14 entries: C4.66 to C4.68 and C4.70 to C4.79 (contributed, Lean), C4.69 (ours, on paper); Z12.19 and Z12.20 raised to "audited twice" |
+| Under check | nothing |
+| Agents at work | none |
+| Verdicts today | 26 of 26 referee reports on the four batches: no error, no gap. Compile: 88 modules build unmodified, 360 theorems on the standard axioms. Our leg C4.69: 2 of 2 referees, no failing step. Second audit of Z12.19, Z12.20: accepted with reservations |
+
+## Pull requests (wasabipesto/nice)
+
+Open, mergeable, not draft: #281 to #284 (dependabot, all green) and #287 (Rust toolchain 1.101.0). **#287 is red** on "Format and clippy": the new clippy has a lint against `#[deprecated]` without a `since`, and `common/src/client_process.rs` has two (lines 195 and 540). Merge order: #284 (env_logger), #283 (anyhow), #282 (clap); #287 after a two-line fix on main.
+
+## Decisions needed
+
+None blocking. Unless you say otherwise I open that two-line lint fix as a small pull request at tomorrow's cycle (a defect fix, under the standing permission of 10-10).
+
+## Spend
+
+| Item | Value |
+|---|---|
+| Vast, research, December | $0.00 of $10 (credit $34.09) |
+| Outside advisor, December | $39.54 of $40: closed until 2027-01-01 |
+| eventeo | on three times for about five minutes each, for the first three compiles; on from shortly after 18:12 UTC for the audit and the fourth compile; off since 20:23 UTC |
+| Usage estimate, all models | 34 % of the 75 % budget (pace line 35.5) |
+| Usage estimate, Fable | 27 % of the 80 % ceiling |
+
+## Next
+
+- Scheduled looks at the public queue: 23:41 UTC, then 05:41 UTC (the contributor was last active at 19:59 UTC; the watch ends after 12 quiet hours with no pull request open; claim 289 is open).
+- A leg of our own: none running; the next is chosen at the 05:41 UTC cycle, below the pace line only.
+- Two folders of the second auditor on eventeo (about 2 GB) can be deleted at the next eventeo session.
+- The advisor question on the square-digit line waits for 2027-01-01; the weekly reset is Sunday 2027-01-03 14:00 UTC.

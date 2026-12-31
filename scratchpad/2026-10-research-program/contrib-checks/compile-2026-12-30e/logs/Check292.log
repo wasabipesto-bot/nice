@@ -1,0 +1,198 @@
+start 2026-12-30T23:53:52Z module Check292 (warningAsError)
+free: total 15 avail 14
+cd5968a03ba2f1aaacce2244a858128bd01fd3319a1b1984d380695f5b5f7a92  mine/Check292.lean
+def Lumen.PolyTest.cell : ℝ → ℝ → ℕ :=
+fun w t => ⌊(t - 1 / 2) / w⌋₊
+def Lumen.PolyTest.torus : ℝ × ℝ → ℝ × ℝ :=
+fun z => (Int.fract z.1, Int.fract z.2)
+def Lumen.PolyTest.observed : ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ × ℝ → ℂ) → ℂ :=
+fun R N ξ w F =>
+  (∑ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4),
+      F (Lumen.PolyTest.cell w (Lumen.NearVertex.sample ξ N j))
+        (Lumen.PolyTest.torus (Lumen.PolyTest.curve R (Lumen.NearVertex.sample ξ N j)))) /
+    ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+def Lumen.PolyTest.torusMean : (ℝ × ℝ → ℂ) → ℂ :=
+fun f => Filter.atTop.limUnder fun q => Lumen.PolyTest.quadrature q f
+def Lumen.PolyTest.curve : ℝ → ℝ → ℝ × ℝ :=
+fun R t => (R * t ^ 2, R * t ^ 3)
+def Lumen.PolyTest.localMean : ℝ → ℝ → ℝ → ℝ → ℕ → (ℝ × ℝ → ℂ) → ℂ :=
+fun R N ξ w i f =>
+  (∑ j ∈ Lumen.NearVertex.window ξ N (Lumen.Intervals.start w i) w,
+      f (Lumen.PolyTest.curve R (Lumen.NearVertex.sample ξ N j))) /
+    ↑(Lumen.NearVertex.window ξ N (Lumen.Intervals.start w i) w).card
+def Lumen.PolyTest.character : ℤ × ℤ → ℝ × ℝ → ℂ :=
+fun k z => Lumen.KL.wave (↑k.1 * z.1 + ↑k.2 * z.2)
+def Lumen.PolyTest.nodes : ℕ → Finset (ℕ × ℕ) :=
+fun q => Finset.range q ×ˢ Finset.range q
+def Lumen.PolyTest.point : ℕ → ℕ × ℕ → ℝ × ℝ :=
+fun q j => (↑j.1 / ↑q, ↑j.2 / ↑q)
+def Lumen.PolyTest.poly : ℕ → (ℤ × ℤ → ℂ) → ℝ × ℝ → ℂ :=
+fun L a z => ∑ k ∈ Lumen.ShellEnergy.box (L + 1), a k * Lumen.PolyTest.character k z
+def Lumen.PolyTest.quadrature : ℕ → (ℝ × ℝ → ℂ) → ℂ :=
+fun q f => (∑ j ∈ Lumen.PolyTest.nodes q, f (Lumen.PolyTest.point q j)) / ↑q ^ 2
+def Lumen.PolyTest.target : ℕ → ℝ → ℝ → ℝ → (ℕ → ℂ) → ℂ :=
+fun M N ξ w u => ∑ i ∈ Finset.range M, ↑(Lumen.Intervals.weight ξ N w i) * u i
+def Lumen.PolyTest.grouped : ℕ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ × ℝ → ℂ) → ℂ :=
+fun M R N ξ w F => Lumen.PolyTest.target M N ξ w fun i => Lumen.PolyTest.localMean R N ξ w i (F i)
+def Lumen.PolyTest.Bounded : ℕ → ℕ → (ℕ → ℤ × ℤ → ℂ) → Prop :=
+fun M L A => ∀ i ∈ Finset.range M, ∀ (z : ℝ × ℝ), ‖Lumen.PolyTest.poly L (A i) z‖ ≤ 1
+Lumen.PolyTest.poly_torus : ∀ (a : ℤ × ℤ → ℂ) (z : ℝ × ℝ) (L : ℕ),
+  Lumen.PolyTest.poly L a (Lumen.PolyTest.torus z) = Lumen.PolyTest.poly L a z
+'Lumen.PolyTest.poly_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.cell_eq : ∀ {i : ℕ} {N w ξ : ℝ} {j : ℤ},
+  0 < N →
+    0 < w →
+      j ∈ Lumen.NearVertex.window ξ N (Lumen.Intervals.start w i) w →
+        Lumen.PolyTest.cell w (Lumen.NearVertex.sample ξ N j) = i
+'Lumen.PolyTest.cell_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.collect : ∀ {M : ℕ} {R N w : ℝ},
+  Lumen.ShellEnergy.Grid M R N w →
+    ∀ (ξ : ℝ) (F : ℕ → ℝ × ℝ → ℂ),
+      (∀ i ∈ Finset.range M, ∀ (z : ℝ × ℝ), F i (Lumen.PolyTest.torus z) = F i z) →
+        ∑ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4),
+            F (Lumen.PolyTest.cell w (Lumen.NearVertex.sample ξ N j))
+              (Lumen.PolyTest.torus (Lumen.PolyTest.curve R (Lumen.NearVertex.sample ξ N j))) =
+          ∑ i ∈ Finset.range M,
+            ∑ j ∈ Lumen.NearVertex.window ξ N (Lumen.Intervals.start w i) w,
+              F i (Lumen.PolyTest.curve R (Lumen.NearVertex.sample ξ N j))
+'Lumen.PolyTest.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.regroup : ∀ {M : ℕ} {R N w : ℝ},
+  Lumen.ShellEnergy.Grid M R N w →
+    ∀ (ξ : ℝ) (F : ℕ → ℝ × ℝ → ℂ),
+      (∀ i ∈ Finset.range M, ∀ (z : ℝ × ℝ), F i (Lumen.PolyTest.torus z) = F i z) →
+        Lumen.PolyTest.observed R N ξ w F = Lumen.PolyTest.grouped M R N ξ w F
+'Lumen.PolyTest.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PolyTest.mean_poly : ∀ (L : ℕ) (a : ℤ × ℤ → ℂ), Lumen.PolyTest.torusMean (Lumen.PolyTest.poly L a) = a (0, 0)
+'Lumen.PolyTest.mean_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.discrepancy : ∀ {L M : ℕ} {R N w : ℝ} {A : ℕ → ℤ × ℤ → ℂ},
+  Lumen.ShellEnergy.Grid M R N w →
+    Lumen.PolyTest.Bounded M L A →
+      ∀ (ξ : ℝ),
+        ‖(Lumen.PolyTest.observed R N ξ w fun i => Lumen.PolyTest.poly L (A i)) -
+                Lumen.PolyTest.target M N ξ w fun i => Lumen.PolyTest.torusMean (Lumen.PolyTest.poly L (A i))‖ ^
+            2 ≤
+          Lumen.ShellEnergy.mass M R N ξ w (Lumen.DyadicEnergy.frequencies L)
+'Lumen.PolyTest.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.window_pos : ∀ {M : ℕ} {R N w : ℝ},
+  Lumen.ShellEnergy.Grid M R N w → ∀ (ξ x : ℝ), 0 < (Lumen.NearVertex.window ξ N x w).card
+'Lumen.PolyTest.window_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PolyTest.char_curve : ∀ (R N ξ : ℝ) (k : ℤ × ℤ) (j : ℤ),
+  Lumen.PolyTest.character k (Lumen.PolyTest.curve R (Lumen.NearVertex.sample ξ N j)) =
+    Lumen.NearVertex.term R N ξ k.1 k.2 j
+'Lumen.PolyTest.char_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PolyTest.expand : ∀ (R N ξ w : ℝ) (i L : ℕ) (a : ℤ × ℤ → ℂ),
+  Lumen.PolyTest.localMean R N ξ w i (Lumen.PolyTest.poly L a) =
+    ∑ p ∈ Lumen.ShellEnergy.box (L + 1), a p * Lumen.NearVertex.average R N ξ (Lumen.Intervals.start w i) w p.1 p.2
+'Lumen.PolyTest.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PolyTest.no_origin : ∀ (L : ℕ), (Lumen.ShellEnergy.box (L + 1)).erase (0, 0) = Lumen.DyadicEnergy.frequencies L
+'Lumen.PolyTest.no_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.centered : ∀ {M : ℕ} {R N w : ℝ},
+  Lumen.ShellEnergy.Grid M R N w →
+    ∀ (ξ : ℝ) (i L : ℕ) (a : ℤ × ℤ → ℂ),
+      Lumen.PolyTest.localMean R N ξ w i (Lumen.PolyTest.poly L a) - a (0, 0) =
+        ∑ p ∈ Lumen.DyadicEnergy.frequencies L,
+          a p * Lumen.NearVertex.average R N ξ (Lumen.Intervals.start w i) w p.1 p.2
+'Lumen.PolyTest.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.complex_cs : ∀ {α : Type u_1} (s : Finset α) (a z : α → ℂ),
+  ∑ p ∈ s, ‖a p‖ ^ 2 ≤ 1 → ‖∑ p ∈ s, a p * z p‖ ^ 2 ≤ ∑ p ∈ s, ‖z p‖ ^ 2
+'Lumen.PolyTest.complex_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.local_square : ∀ {L M : ℕ} {R N w : ℝ} {a : ℤ × ℤ → ℂ},
+  Lumen.ShellEnergy.Grid M R N w →
+    (∀ (z : ℝ × ℝ), ‖Lumen.PolyTest.poly L a z‖ ≤ 1) →
+      ∀ (ξ : ℝ) (i : ℕ),
+        ‖Lumen.PolyTest.localMean R N ξ w i (Lumen.PolyTest.poly L a) - a (0, 0)‖ ^ 2 ≤
+          ∑ p ∈ Lumen.DyadicEnergy.frequencies L,
+            ‖Lumen.NearVertex.average R N ξ (Lumen.Intervals.start w i) w p.1 p.2‖ ^ 2
+'Lumen.PolyTest.local_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PolyTest.char_zero : ∀ (z : ℝ × ℝ), Lumen.PolyTest.character (0, 0) z = 1
+'Lumen.PolyTest.char_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PolyTest.periodic : ∀ (p : ℤ × ℤ) (z : ℝ × ℝ) (u v : ℤ),
+  Lumen.PolyTest.character p (z.1 + ↑u, z.2 + ↑v) = Lumen.PolyTest.character p z
+'Lumen.PolyTest.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.block_zero : ∀ {q : ℕ} {a : ℤ}, a ≠ 0 → |a| < ↑q → Lumen.Fejer.block q (↑a / ↑q) = 0
+'Lumen.PolyTest.block_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PolyTest.char_grid : ∀ (p : ℤ × ℤ) (q : ℕ),
+  ∑ j ∈ Lumen.PolyTest.nodes q, Lumen.PolyTest.character p (Lumen.PolyTest.point q j) =
+    Lumen.Fejer.block q (↑p.1 / ↑q) * Lumen.Fejer.block q (↑p.2 / ↑q)
+'Lumen.PolyTest.char_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.coords : ∀ {L : ℕ} {p : ℤ × ℤ}, p ∈ Lumen.ShellEnergy.box (L + 1) → |p.1| ≤ ↑L ∧ |p.2| ≤ ↑L
+'Lumen.PolyTest.coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.ortho : ∀ {q L : ℕ} {p k : ℤ × ℤ},
+  2 * L < q →
+    p ∈ Lumen.ShellEnergy.box (L + 1) →
+      k ∈ Lumen.ShellEnergy.box (L + 1) →
+        ∑ j ∈ Lumen.PolyTest.nodes q,
+            Lumen.PolyTest.character p (Lumen.PolyTest.point q j) *
+              (starRingEnd ℂ) (Lumen.PolyTest.character k (Lumen.PolyTest.point q j)) =
+          if p = k then ↑q ^ 2 else 0
+'Lumen.PolyTest.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PolyTest.zero_in : ∀ (L : ℕ), (0, 0) ∈ Lumen.ShellEnergy.box (L + 1)
+'Lumen.PolyTest.zero_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.recover : ∀ {q L : ℕ} {k : ℤ × ℤ},
+  2 * L < q →
+    k ∈ Lumen.ShellEnergy.box (L + 1) →
+      ∀ (a : ℤ × ℤ → ℂ),
+        ∑ j ∈ Lumen.PolyTest.nodes q,
+            Lumen.PolyTest.poly L a (Lumen.PolyTest.point q j) *
+              (starRingEnd ℂ) (Lumen.PolyTest.character k (Lumen.PolyTest.point q j)) =
+          a k * ↑q ^ 2
+'Lumen.PolyTest.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.exact_mean : ∀ {q L : ℕ},
+  2 * L < q → ∀ (a : ℤ × ℤ → ℂ), Lumen.PolyTest.quadrature q (Lumen.PolyTest.poly L a) = a (0, 0)
+'Lumen.PolyTest.exact_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PolyTest.mean_limit : ∀ (L : ℕ) (a : ℤ × ℤ → ℂ),
+  Filter.Tendsto (fun q => Lumen.PolyTest.quadrature q (Lumen.PolyTest.poly L a)) Filter.atTop (nhds (a (0, 0)))
+'Lumen.PolyTest.mean_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.parseval : ∀ {q L : ℕ},
+  2 * L < q →
+    ∀ (a : ℤ × ℤ → ℂ),
+      ∑ j ∈ Lumen.PolyTest.nodes q, ‖Lumen.PolyTest.poly L a (Lumen.PolyTest.point q j)‖ ^ 2 =
+        (∑ k ∈ Lumen.ShellEnergy.box (L + 1), ‖a k‖ ^ 2) * ↑q ^ 2
+'Lumen.PolyTest.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.energy_le : ∀ {L : ℕ} {a : ℤ × ℤ → ℂ},
+  (∀ (z : ℝ × ℝ), ‖Lumen.PolyTest.poly L a z‖ ≤ 1) → ∑ k ∈ Lumen.ShellEnergy.box (L + 1), ‖a k‖ ^ 2 ≤ 1
+'Lumen.PolyTest.energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.record_grid : ∀ {i b d : ℕ} {N c γ : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                Lumen.ShellEnergy.Grid (Lumen.Saving.cells b i c γ) (Lumen.Saving.level b i c) N
+                  (Lumen.Saving.width (Lumen.Saving.cells b i c γ))
+'Lumen.PolyTest.record_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.equation_four : ∀ {i b d : ℕ} {N c γ : ℝ} {A : ℕ → ℤ × ℤ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  Lumen.PolyTest.Bounded (Lumen.Saving.cells b i c γ) (2 * Lumen.Saving.cutoff b i c γ) A →
+                    ∀ (ξ : ℝ),
+                      ‖(Lumen.PolyTest.observed (Lumen.Saving.level b i c) N ξ
+                              (Lumen.Saving.width (Lumen.Saving.cells b i c γ)) fun j =>
+                              Lumen.PolyTest.poly (2 * Lumen.Saving.cutoff b i c γ) (A j)) -
+                            Lumen.PolyTest.target (Lumen.Saving.cells b i c γ) N ξ
+                              (Lumen.Saving.width (Lumen.Saving.cells b i c γ)) fun j =>
+                              Lumen.PolyTest.torusMean (Lumen.PolyTest.poly (2 * Lumen.Saving.cutoff b i c γ) (A j))‖ ≤
+                        ↑b ^ (-5 * γ * ↑i)
+'Lumen.PolyTest.equation_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.weighted_cs : ∀ {α : Type u_1} (s : Finset α) (r : α → ℝ) (z : α → ℂ),
+  (∀ (i : α), 0 ≤ r i) → ∑ i ∈ s, r i = 1 → ‖∑ i ∈ s, ↑(r i) * z i‖ ^ 2 ≤ ∑ i ∈ s, r i * ‖z i‖ ^ 2
+'Lumen.PolyTest.weighted_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PolyTest.grouped_square : ∀ {L M : ℕ} {R N w : ℝ} {A : ℕ → ℤ × ℤ → ℂ},
+  Lumen.ShellEnergy.Grid M R N w →
+    Lumen.PolyTest.Bounded M L A →
+      ∀ (ξ : ℝ),
+        ‖(Lumen.PolyTest.grouped M R N ξ w fun i => Lumen.PolyTest.poly L (A i)) -
+                Lumen.PolyTest.target M N ξ w fun i => A i (0, 0)‖ ^
+            2 ≤
+          Lumen.ShellEnergy.mass M R N ξ w (Lumen.DyadicEnergy.frequencies L)
+'Lumen.PolyTest.grouped_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.61 GiB (2739832 KiB), exit 0
+rc 0 end 2026-12-30T23:53:54Z
