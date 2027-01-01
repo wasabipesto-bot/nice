@@ -1,0 +1,47 @@
+Part 2: choice rho = 1e-6*eta^2, kappa = 1/8
+eta=      0.05  rho<=range:True  t/eta=5.625e-07  sqrt-bound/eta=0.00070716  r/eta=0.051986  t<r:True  t/r=1.082e-05
+eta=      0.01  rho<=range:True  t/eta=1.2859e-07  sqrt-bound/eta=0.00070712  r/eta=0.051986  t<r:True  t/r=2.474e-06
+eta=      1e-3  rho<=range:True  t/eta=1.5162e-08  sqrt-bound/eta=0.00070711  r/eta=0.051986  t<r:True  t/r=2.917e-07
+eta=      1e-6  rho<=range:True  t/eta=2.207e-11  sqrt-bound/eta=0.00070711  r/eta=0.051986  t<r:True  t/r=4.245e-10
+eta=     1e-12  rho<=range:True  t/eta=3.5885e-17  sqrt-bound/eta=0.00070711  r/eta=0.051986  t<r:True  t/r=6.903e-16
+eta=    1e-100  rho<=range:True  t/eta=2.3851e-104  sqrt-bound/eta=0.00070711  r/eta=0.051986  t<r:True  t/r=4.588e-103
+eta=  1e-10000  rho<=range:True  t/eta=2.30341E-10002  sqrt-bound/eta=0.00070711  r/eta=0.051986  t<r:True  t/r=4.4308E-10001
+eta=1e-1000000  rho<=range:True  t/eta=2.30259E-1000000  sqrt-bound/eta=0.00070711  r/eta=0.051986  t<r:True  t/r=4.4293E-999999
+
+The alternative choice rho = min(2e-6*eta, eta/512): where does t < r fail?
+eta=     0.05  t/r=0.00036186  t<r:True
+eta=    1e-12  t/r=0.00083575  t<r:True
+eta=  1e-1000  t/r=0.044597  t<r:True
+eta= 1e-20000  t/r=0.88616  t<r:True
+eta= 1e-22000  t/r=0.97475  t<r:True
+eta= 1e-23000  t/r=1.019  t<r:False
+eta= 1e-30000  t/r=1.3291  t<r:False
+
+u*log(1/u) <= sqrt(u) on (0,1]: min of sqrt(u)-u*log(1/u) on a grid
+min = 0.00907897  (analytic: s(1+2 s ln s) >= s(1-2/e) >= 0, u = s^2)
+
+Part 4: depth condition 8*(1000*(2T+10)^2+1) <= 2^floor(s/30)
+T=974: value=30670112008  least k with value<=2^k: 35  (2^35=34359738368, 2^36=68719476736)
+T=1000: value=32320800008  least k with value<=2^k: 35  (2^35=34359738368, 2^36=68719476736)
+T=1100: value=39072800008  least k with value<=2^k: 36  (2^35=34359738368, 2^36=68719476736)
+T=1152: value=42836768008  least k with value<=2^k: 36  (2^35=34359738368, 2^36=68719476736)
+s >= 1080 gives floor(s/30) >= 36: 36
+N=4096: j(1153)=974, n(1153)=179, j nondecreasing on 1153..200000: True
+N=60000: j(1153)=974, n(1153)=179, j nondecreasing on 1153..200000: True
+
+Part 4: TransferRate refutation at (u,k,r) = (12,191,960)
+constraints: True True True True
+forced S <= 2^(k+1) = 2^ 192 ; needed S >= 111*20^(4(r+k+1)) = 111*20^ 4608
+  b=6 k=1: count=18 = 2*l^(k+1)=18; bound S<=2B/count=4 = 2^(k+1)=4
+  b=6 k=2: count=54 = 2*l^(k+1)=54; bound S<=2B/count=8 = 2^(k+1)=8
+  b=10 k=1: count=50 = 2*l^(k+1)=50; bound S<=2B/count=4 = 2^(k+1)=4
+  b=10 k=2: count=250 = 2*l^(k+1)=250; bound S<=2B/count=8 = 2^(k+1)=8
+  b=14 k=1: count=98 = 2*l^(k+1)=98; bound S<=2B/count=4 = 2^(k+1)=4
+  b=14 k=2: count=686 = 2*l^(k+1)=686; bound S<=2B/count=8 = 2^(k+1)=8
+  b=22 k=1: count=242 = 2*l^(k+1)=242; bound S<=2B/count=4 = 2^(k+1)=4
+  b=22 k=2: count=2662 = 2*l^(k+1)=2662; bound S<=2B/count=8 = 2^(k+1)=8
+
+Part 5: closing chain 16/25 - 5/25 = 11/25: True
+independent_bound budget with N8: 1e-10 + 0.055 + 0.01 = 0.0650000001 <= 0.1
+with 0.035: 0.035+0.055+0.01 = 0.1 ; with 0.002: 0.067
+exterior: 5*(1/100 + 1/10) = 0.55 <= 1

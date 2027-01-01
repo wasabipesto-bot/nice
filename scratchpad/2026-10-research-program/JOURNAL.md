@@ -39,6 +39,15 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   confirmed it in an addendum after first passing that row; both reports are repaired. On paper, AI referees, not
   in Lean; the consumer's restatement is not written; nothing about existence at b = 2ℓ is claimed. The recorder
   is started on entry Z12.21 and a reading leg on what existence there still needs.
+- **Recorder, 2027-01-01 08:50 UTC (round 186):** Z12.21 recorded (at b = 2ℓ the sparse comparison for one common character at the consumer's budget; proved on paper; refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean; a route sketched by an outside model, the sketch a lead, its reduction a lead, not refereed; the consumer's restatement not written; nothing about existence at b = 2ℓ); pointers Z12.12, Z12.13, Z12.14, C10U.1; OPEN (stamp; 1(e) in work here: the reading; item 3 with target (a) rewritten, (d2) and two other sentences made true), DEAD-ENDS (the b = 2ℓ item's last sentences), RESULTS (the not-claimed clause), README (the clause on b = 2ℓ in the bullet beyond the family); publish.py: the Z12.21 files, the consultation, its tests, the before-repairs exclusion, the ID; not pushed.
+
+- **Director, 09:02 UTC on 01-01.** The chain reading (`Z12/S2L-C1-CHAIN.md`, internal) is back and read: its kill criteria did
+  not fire; nothing on the path from Theorem 20′ to existence at b = 2ℓ is open mathematics; what is missing is
+  refereeing (the consumer's restatement, unrefereed; Theorem N8, one referee) and Lean wiring. Z12.21 published
+  (public commit `ec48bbf2`) after I read the recorder's diff and corrected the open items in place (the low start
+  holds by machine at b = 2ℓ; the restatement is in work, not "not written"). Plan line 5 (E2L: existence at
+  b = 2ℓ) set with kill criteria K11 to K14 and a cap of 5 points; its first three legs run (the author of the
+  existence proof; second referees of N8 and of the major arcs). Existence at b = 2ℓ is not claimed anywhere.
 
 ## 2026-12-31: daily cycle 52
 

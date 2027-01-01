@@ -166,7 +166,10 @@ number of distinct values among the base-b digits of n² and n³.
   only. The modified sources are not published; they are identified by commit and patch hash in the audits.
 - **Not claimed.** A threshold one can compute with (the proof's is at least 2^120000; K, B, M not numbers) or any nice number
   exhibited; any base with a whole prime-power component below K, b = 2ℓ first (why the same proof stops there:
-  `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N7-CONSUMERS.md`; reduced on paper to one open statement: `Z12/N10-ASSEMBLY.md`, with the
-  hypothesis corrected in `Z12/N9-SPARSE-COMPARISON.md`; the one route found to it blocked: `Z12/N11-ODD-FAMILY.md`); anything at
+  `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N7-CONSUMERS.md`; reduced on paper to one statement: `Z12/N10-ASSEMBLY.md`, with the
+  hypothesis corrected in `Z12/N9-SPARSE-COMPARISON.md`; the one route found to it through the package's rows blocked:
+  `Z12/N11-ODD-FAMILY.md`; that statement proved on paper by another route at the budget the consumer needs, the consumer's
+  restatement in work and not refereed, so nothing about existence there follows: `Z12/S2L-A2-MINOR.md`, Z12.21, proved on paper;
+  refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean); anything at
   b ≡ 3 (mod 4) or b ≡ 1 (mod 5); any reading of the added proof lines by a person.
 - **Start.** [`Z12/AUDIT-N5B.md`](Z12/AUDIT-N5B.md), "The theorem in one sentence" and "Reservations" (32 lines).

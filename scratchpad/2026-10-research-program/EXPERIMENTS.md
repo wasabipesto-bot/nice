@@ -5,6 +5,106 @@ and GPU, or host), commit(s) under test, exact commands, raw data path, the tabl
 and the one-line conclusion. Benchmark claims follow PROPOSAL.md §5: same box,
 interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %.
 
+## Z12.21 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the sparse comparison for ONE common phased character off at most ρb positions, the open statement of Z12.13, holds on paper at the budget the proof's consumer needs: |D(F)| ≤ 2^(|T|/2)·2^(−κG) + e^(−100b) for every κ < 5/32 and 0 < ρ ≤ min(2·10⁻⁶η, εη/8), for every b beyond an explicit threshold, even with a different phased character at each position; not at the budget e^(−100b) of the Lean statement, which stays false there (ours, on a route sketched by an outside model; proved on paper; the major arcs refereed once, the minor arcs and the assembly twice, each referee with its own derivations and programs; one gap in the proof found and closed; repaired; NOT in Lean; read by no person; the consumer's restatement in work, not refereed; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2027-01-01; reading of the consumer done 07:00 UTC; first author 07:03–07:31, referee of the major arcs 07:37–07:55, second author 07:58–08:21, referees A and B 08:24–08:37, addendum of referee A and second repairs 08:39–08:41 UTC; `Z12/S2L-R1-CONSUMER.md`; `Z12/S2L-A1-MAJOR.md`, files `Z12/s2l-a1/`; referee `Z12/S2L-A1-REFEREE.md`, files `Z12/s2l-a1-ref/`; `Z12/S2L-A2-MINOR.md`, files `Z12/s2l-a2/`; referees `Z12/S2L-A2-REFEREE-A.md`, files `Z12/s2l-a2-refA/`, and `Z12/S2L-A2-REFEREE-B.md`, files `Z12/s2l-a2-refB/`; the lead `ADVISOR/2027-01-01-s2l.md`, tests `ADVISOR/2027-01-01-s2l-tests/`)
+
+- **Limits first.** Proved on paper; refereed by AI referees (the major arcs once, the minor arcs and the assembly
+  twice); not in Lean; read by no person; every reader an AI agent of this program. Theorem A of `DAN12/C10U/PROOF.md`
+  (the inverse theorem for the top coefficient, at d = 2 and d = 3) is cited, on paper, read by AI readers only; in this
+  round its proof was re-read for d ≤ 3 by referee B only (referee A checked its numbers from the recursion). The proofs
+  of the first report's lemmas were not re-read in the second round beyond the interfaces. Asymptotic: the threshold is
+  explicit as a list of inequalities, beyond any computation (ln b of order 10¹⁶ at η = 1/20) and not evaluated beyond
+  its order. **At the budget the consumer needs, by one reading**: the consumer's lemmas (`near_bound`,
+  `common_of_split`, `common_of_character` and their callers) are stated in Lean at the larger budget, and their
+  restatement with a budget parameter is NOT refereed or compiled (a first draft on paper is in work); so nothing here discharges the consumer's
+  hypothesis. **NOTHING about the existence of nice numbers at b = 2ℓ is proved or claimed.** The per-position form
+  stays false at the Lean statement's budget (Z12.13: `BridgeInput`, `SparseEstimate` are false at b = 2ℓ); at the rate
+  2^(−κG) it is true (this entry), and a witness through the cube shows it cannot beat 2^(−(G+4)/3) (the identity
+  proved; the transfer of Z12.13's argument read only).
+- **The statement** (Theorem 20′ of `Z12/S2L-A2-MINOR.md` §2.1; both referees of that report: stands as stated). F₂ = {b
+  = 2ℓ : ℓ an odd prime, ℓ ≢ 3 mod 5}. Let C₀ ≥ 10⁸, 0 < η ≤ 1/20, 0 < κ < 5/32, κ′ = (κ + 5/32)/2, ε = min(5/32 − κ′,
+  1/10), 0 < ρ ≤ min(2·10⁻⁶η, εη/8). For every b ∈ F₂ that satisfies the conditions (b1) to (b12) of the report (all b
+  beyond a threshold b₀(C₀, η, κ, ρ)) and every test F whose masks off a set T of at most ρb positions are phased
+  characters (a different one at each position allowed; arbitrary masks of modulus at most 1 on T): |D(F)| ≤
+  2^(|T|/2)·2^(−κG) + e^(−100b), where D is the proof's sparse-comparison functional (the band average of the test minus
+  its model with denominators coprime to b and at most H = ⌊e^(C₀b)⌋; the referee of the major arcs checked that D is
+  the Lean `functional`) and G = ⌊3η⌊(b+3)/5⌋⌋ the guard. Hence |D(F)| ≤ e^(−c₁b) for every c₁ < (0.6κη − ρ/2)·ln 2 and
+  large b (up to about 0.065η as κ → 5/32). The class contains that of Z12.13 ("CommonSparse": ONE common phased
+  character off T).
+- **Why this is the open statement of Z12.13, at another budget.** Z12.13 posed the comparison for one common character
+  at the budget of the Lean statement (e^(−100b); any e^(−c₁b) with c₁ > ln 3). A reading of the proof's consumer
+  (`Z12/S2L-R1-CONSUMER.md`, one reader; its arithmetic re-checked by both referees of the second report, its derivation
+  itself read only) found that the consumer needs it only at a budget e^(−c₁b) with c₁ > H(ρ/2) + (ρ/2)·ln 2 (natural
+  entropy; the proof's split at ρ/2): the larger budget came from bounding all 3^b branches at once, and every
+  downstream use of the common rate needs only 0 < c ≤ 1. The rate of Theorem 20′ meets that for every η at some ρ in
+  its range (at η = 1/20, κ = 1/8, ρ = 10⁻⁷: 9.3·10⁻⁷ against 2.6·10⁻³; both referees of the second report recomputed
+  it, referee B for η down to 10⁻¹²).
+- **The proof** (details in the two reports). The full-word Fourier expansion of D is exact (Lemma 1) and is split by
+  the boxes of Lemma 2 (centres θ + (l + a·2^(−d))·b^(−w) with θ of lcd q ≤ B coprime to b, dyadic excess depth d,
+  offsets at most B = b^(G/1000)) into four disjoint pieces. (1) Cleared boxes (odd part q ≤ H, d ≤ G − w, w = ⌊G/8⌋):
+  the model reproduces the test's coefficient, contribution at most b^(−G/2) (Lemma 4). (2) Case A (q > H): at most
+  e^(−100b) + 2e^(−101b) (Corollary 3A, with the condition (b5′)). (3) Case B (q ≤ H, d > G − w, the primitive dyadic
+  levels): at most C·b⁴·2^(|T|/2)·2^(−κ′G) with ln C < 5·10¹³ (Theorem 3), from complete cubic sums with exponent 1/4
+  and constant 2.2 per prime, with the vanishing alternative (Lemma 9; the exponent 1/2 is false, by computation), a
+  two-lift lemma for the dyadic fibres (Lemma 11: |φ_f(x)| + |φ_f(x + ½)| ≤ 1 + √2/b for a phased mask) and a
+  short-block envelope (Lemma 13), with the sums over the bottom residues and over the offsets taken before any absolute
+  value. (4) Minor arcs: a class sum above |J|/(bτ), τ = b^(G/(2·10⁵)), puts the frequency in a box (Lemma W, from
+  Theorem A of `DAN12/C10U/PROOF.md` at d = 3 and d = 2, with the passage to the pair of coefficients written out; lcd
+  at most 2^374·b³·τ^74, offsets at most 2^919·b⁴·τ^182 ≤ B); the ℓ¹ masses are at most (4 + ln b)^(b−|T|)·b^|T| for the
+  test and H⁴ times that for the model (Lemmas P, Q); so the minor part is at most e^(−101b) when ρ < 2.95·10⁻⁶η
+  (Theorem M). Also new: at b ∈ F₂, b ≥ 729, the admissible roots lie in ONE band (Lemma B; the record had "at most
+  two"). The conditions (b1) to (b12) hold jointly for all large b at the consumer's C₀ = 100000001; the balance (b11)
+  binds: from ln b of about 8.9·10¹⁵, 4.5·10¹⁶, 4.5·10¹⁷ at η = 1/20, 1/100, 1/1000 on the author's grid and 8.4·10¹⁵,
+  4.2·10¹⁶, 4.2·10¹⁷ on referee A's finer grid; a closed form of referees A and B gives 8.0·10¹⁵ at η = 1/20.
+- **Origin.** The route (full-word major and minor arcs, clearing by the guard, complete cubic sums, the dyadic-lift
+  lemma) was sketched by an outside model in a consultation of 2027-01-01 (two turns, $1.507;
+  `ADVISOR/2027-01-01-s2l.md` with the prompt, the two answers and the liaison's tests). The sketch was a lead and is
+  not evidence. The written proof is ours: it corrects the sketch's short-block envelope (the factor is
+  b^(ε_b+δ)(8Q²2^d)^(ε_b+δ), not a constant times (Q2^d)^(1/100)), supplies the vanishing alternative in the complete
+  sums, makes the order of summation explicit, replaces the sketch's minor-arc route by Theorem A with explicit
+  exponents, adds the single band and the model's ℓ¹ mass, and improves the rate from the sketch's 2^(−G/10) to every κ
+  < 5/32. The consultation's other item, a reduction (the comparison at any budget above about 0.3η·ln 2 + ρ/(2e) would
+  imply a positive-density worst-case digit statement), is a lead, not refereed: its two identities were verified
+  exactly by the liaison and the construction read once; it is consistent with Theorem 20′, whose rate is below that
+  line.
+- **Who checked what** (times UTC, 2027-01-01). The reading of the consumer: one reader, done 07:00. The first author
+  (the major arcs, `Z12/S2L-A1-MAJOR.md`): 07:03–07:31. The referee of the major arcs (from the foundations, its own
+  derivations written before the proofs were read, its own programs): 07:37–07:55. The second author (the repairs of the
+  first report, the minor arcs, the assembly, `Z12/S2L-A2-MINOR.md`): 07:58–08:21. Two referees of the second report,
+  08:24–08:37: A (the referee of the major arcs, resumed; line by line, its own passage from the top coefficient to the
+  pair written first, matching step for step) and B (fresh; the whole chain read as one proof, Theorem A's proof read
+  for d ≤ 3 with the constants, its own partition test at a configuration the author did not use). The addendum of
+  referee A and the second repairs: 08:39–08:41. **The major arcs (one referee):** Lemmas 1 to 3 and 5 to 13, Steps 0 to
+  5 and the identification of D with the Lean functional proved as stated; Step 6, Theorem 3, Corollary 3A and Lemma 4 proved
+  with corrections to the list of large-b conditions; no false step and no gap in Case B. Its corrections: C1, a
+  condition of the author's list, (3 + ln(2B+2))² ≤ b², is false for every b with ln b above about 1667/η and cannot
+  hold together with (b2) once C₀ is more than a few hundred (about 250 by its estimate; its table finds no window from
+  C₀ = 100 on), so the threshold as first printed did not exist at the consumer's constant; with ≤ b³ the bound is
+  unchanged; C3, one more large-b condition for Lemma 4 ((b7)) and the disjointness condition of Lemma 2 named; C4, two
+  harmless constants and an index slip. **The minor arcs and the assembly (two referees):** both: Theorem 20′ stands as
+  stated; every lemma proved as stated. One gap in the proof, found by referee B (its C1): in Case A the errors of Steps
+  3 and 4 were bounded only at the level 2^(−G), far above the claimed e^(−100b) (the check of the Case-A counts by the
+  referee of the major arcs had missed it, and referee A's first verdict on the assembly was "proved as stated"); the
+  balance condition (b11) implies the needed bounds ((b5′)), so the statement, the range of ρ and the list of conditions
+  are unchanged. Referee A, asked, confirmed the gap and the repair in an addendum and withdrew its verdict on that row.
+  **Repairs:** both reports repaired by the second author exactly as the referees state (the coordinator read every
+  diff); the before-repairs copies are kept and not published.
+- **Computations** (all small, on the program's compute machine or in seconds; none tests the asymptotic constants). The
+  partition identity (D computed directly against the sum of the four pieces, every frequency in exactly one box) by the
+  author (24 tests, b = 10, 14; agreement to 4.3·10⁻¹²) and independently by referee B (36 cases, b = 22; to 1.7·10⁻¹⁵;
+  the Lean kernel form of D against the formula to 1.6·10⁻¹⁶). Complete cubic sums exhaustively (max |S|·p^(k/4) = 1.554
+  against 2.2, by the first author and by the referee of the major arcs, the latter to 2^10; the exponent 1/2 grows to
+  4.39 and is false). The ℓ¹ masses (at most 0.022 of the bound). Lemma B exactly at every b ∈ F₂ up to 1000 (referee A)
+  and from 729 to 1400 (referee B): its part (iii) fails at b = 14, 34, 38, 58 and needs b ≥ 729, which is among the
+  conditions. Lemma W's identities on exact rationals (both referees); the thresholds in 50- and 60-digit arithmetic;
+  toy tests of the Case-B chain (strictly decreasing in G, far faster than the guaranteed 2^(−5/32) per guard digit).
+  Mutants: the economy in the quadratic step of Lemma W is needed (without it the exponent is 236 against an available
+  200); the phased hypothesis is needed in Lemmas 11, 12 and Q (a chirp mask has σ ≥ 15.1 > 4 + ln b at b = 202); both
+  orders of summation are needed.
+- **Slips.** The first author made one instantaneous Python edit without the run wrapper and restarted its run script
+  once (no execute bit); the second author's threshold script failed at its first start and was rerun; referee A stopped
+  a stalled first start of its threshold script after four minutes and reran it; none reported by the reader of the
+  consumer, the referee of the major arcs or referee B.
+
 ## Z12.20 Conjecture 1 beyond prime powers, in Lean: every large admissible base all of whose whole prime-power components are at least a constant K has a nice number, and every positive multiple of a fixed M does (ours, on contributed Lean; a theorem in Lean, audited twice, each time by an agent of this program that took no part in the work (the second took no part in the first audit either), accepted with reservations both times; proofs read by nobody; K, B and M not explicit; not covered: every base with a whole component below K, b = 2ℓ included; the sources are not published) (2026-12-27; audit 19:09–20:48 UTC; `Z12/AUDIT-FAM.md`, evidence `Z12/audit-fam/`; second audit 2026-12-30 18:16–20:25 UTC, `Z12/AUDIT-FAM2.md`, evidence `Z12/audit-fam2/`)
 
 - **Limits first** (the audit's reservations and ours). A theorem in Lean, audited once [2026-12-30: audited twice; see the bullet "2026-12-30, second audit" below]; the proofs were read by nobody (checked
@@ -323,7 +423,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   referee B's report after deriving but before its test (as its report says); none by B.
 - **Slips.** The author's first T1 run hit its own 20-second cap and was rerun smaller; neither referee reports a slip.
 
-## Z12.14 The 2-adic frequencies at b = 2ℓ: the open lemma of Z12.13 is a worst-case statement about the base-2ℓ digits of c·ℓ^f (no averaged form is weaker); the best bounds read are logarithmic against a need of order b/ln b, so the route through the package's rows is blocked, not refuted; restricting the count to odd n leaves exactly a mixed diagonal (Lemma N11.1) and the same kind of statement there (ours; written; refereed once, the referee with its own programs; repaired; nothing about existence) (2026-12-27; author 02:50–02:55 UTC, referee 02:59–03:07 UTC, repairs 03:10 UTC; `Z12/N11-ODD-FAMILY.md`, files `Z12/n11/`; referee `Z12/N11-REFEREE.md`, files `Z12/n11-ref/`)
+## Z12.14 The 2-adic frequencies at b = 2ℓ: the open lemma of Z12.13 is a worst-case statement about the base-2ℓ digits of c·ℓ^f (no averaged form is weaker); the best bounds read are logarithmic against a need of order b/ln b, so the route through the package's rows is blocked, not refuted; restricting the count to odd n leaves exactly a mixed diagonal (Lemma N11.1) and the same kind of statement there [2027-01-01: the statement is reached by another route, full-word major and minor arcs, Z12.21 (proved on paper; refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean); the route through the package's rows stays blocked and the digit statement stays open] (ours; written; refereed once, the referee with its own programs; repaired; nothing about existence) (2026-12-27; author 02:50–02:55 UTC, referee 02:59–03:07 UTC, repairs 03:10 UTC; `Z12/N11-ODD-FAMILY.md`, files `Z12/n11/`; referee `Z12/N11-REFEREE.md`, files `Z12/n11-ref/`)
 
 - **Limits first.** Nothing about existence is proved or refuted. "Blocked" is a judgement of author and referee: there is no
   proof that the digit statement is false or unprovable. No Lean. Computations: complete sums at 2-adic levels K ≤ 8
@@ -367,7 +467,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** None by the author; the referee made two instantaneous edits without the run wrapper and converted two fetched
   preprints to text under a 30-second limit, above the 20-second cap of its brief (each about a second).
 
-## Z12.13 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the sparse comparison as the Lean existence proof states it (`BridgeInput`, `SparseEstimate`, with the generalised proof's spectrum) is FALSE: masks with a different 2-adic phase at each digit position turn the digit word into e(−n²/2^(G+2)), whose band average is a quadratic Gauss sum of size 2^(−(G+1)/2), which a model with denominators coprime to b cannot contain; so the conditional statement of Z12.12 is empty as written. The proof's one consumer needs only a weaker form (ONE common phased character off at most ρb positions: "CommonSparse"), which is open and not shown false; the conditional statement is re-based on it [2026-12-27: the open lemma is a worst-case digit statement; the route is blocked, not refuted: Z12.14] [2026-12-27: at bases b = p·q with both primes large the obstruction is absent, on paper: Z12.15] (ours; proved on paper; refereed once, the referee with its own derivation and computations; repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-27; referee 00:18–00:28 UTC, repairs 00:29 UTC; `Z12/N9-SPARSE-COMPARISON.md`, files `Z12/n9/`; referee `Z12/N9-REFEREE.md`, files `Z12/n9-ref/`)
+## Z12.13 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the sparse comparison as the Lean existence proof states it (`BridgeInput`, `SparseEstimate`, with the generalised proof's spectrum) is FALSE: masks with a different 2-adic phase at each digit position turn the digit word into e(−n²/2^(G+2)), whose band average is a quadratic Gauss sum of size 2^(−(G+1)/2), which a model with denominators coprime to b cannot contain; so the conditional statement of Z12.12 is empty as written. The proof's one consumer needs only a weaker form (ONE common phased character off at most ρb positions: "CommonSparse"), which is open and not shown false; the conditional statement is re-based on it [2026-12-27: the open lemma is a worst-case digit statement; the route is blocked, not refuted: Z12.14] [2026-12-27: at bases b = p·q with both primes large the obstruction is absent, on paper: Z12.15] [2027-01-01: its open form, CommonSparse, is proved on paper at the budget the consumer needs, Z12.21 (proved on paper; refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean); existence at b = 2ℓ is not] (ours; proved on paper; refereed once, the referee with its own derivation and computations; repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-27; referee 00:18–00:28 UTC, repairs 00:29 UTC; `Z12/N9-SPARSE-COMPARISON.md`, files `Z12/n9/`; referee `Z12/N9-REFEREE.md`, files `Z12/n9-ref/`)
 
 - **Limits first.** (i) One author and one referee; nothing compiled; no Lean. (ii) CommonSparse is OPEN: not proved; not shown
   false (the referee's attempt to break it failed: the best gap it found is about b^(−(G−t)/2) with t exceptional positions,
@@ -420,7 +520,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author made two instantaneous edits of its own files without the run wrapper, the referee one; the referee's first
   run failed at once on a missing module and was rewritten (its message, which holds an absolute path, is not published).
 
-## Z12.12 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the hypothesis "b is a power of one prime" enters the Lean existence proof at exactly four places; three are served on paper (Z12.9 to Z12.11), the fourth is the sparse comparison; so, on paper: IF the sparse comparison holds at these bases [2026-12-27: `BridgeInput` over these bases is false, Z12.13; the statement is re-based there on a weaker hypothesis; the census, the table and the high-digit result are not affected] THEN every sufficiently large one has a nice number (ours; a census by two independent text searches and a reading of the generalised proof; refereed once, repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-26/27; referee 23:53–00:03 UTC, repairs 00:06 UTC; `Z12/N10-ASSEMBLY.md`, files `Z12/n10/`; referee `Z12/N10-REFEREE.md`, files `Z12/n10-ref/`)
+## Z12.12 At b = 2ℓ (ℓ an odd prime, ℓ ≢ 3 mod 5) the hypothesis "b is a power of one prime" enters the Lean existence proof at exactly four places; three are served on paper (Z12.9 to Z12.11), the fourth is the sparse comparison; so, on paper: IF the sparse comparison holds at these bases [2026-12-27: `BridgeInput` over these bases is false, Z12.13; the statement is re-based there on a weaker hypothesis; the census, the table and the high-digit result are not affected] THEN every sufficiently large one has a nice number [2027-01-01: its hypothesis as re-based by Z12.13 is proved on paper at the consumer's budget, Z12.21 (proved on paper; refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean); the consumer's restatement is in work and not refereed; nothing about existence] (ours; a census by two independent text searches and a reading of the generalised proof; refereed once, repaired; NOT compiled; NOTHING about the existence of nice numbers at b = 2ℓ is proved) (2026-12-26/27; referee 23:53–00:03 UTC, repairs 00:06 UTC; `Z12/N10-ASSEMBLY.md`, files `Z12/n10/`; referee `Z12/N10-REFEREE.md`, files `Z12/n10-ref/`)
 
 - **Limits first** (the referee's sections 1, 5 and 6). (i) The census is by text search and an earlier audit's compiled closure
   table, by the author and independently by the referee; nothing is compiled with the family replaced. (ii) Gap G1: one
@@ -13080,7 +13180,7 @@ exact computation. m ≤ 1,000,000: exact computation (every base). **Still not 
   Theorems B and C do (a local limit theorem, product formulas, many numerical inequalities), so I do not scale
   their estimates by this ratio yet.
 
-## C10U.1 One self-contained proof of the digit-sum theorem: written, read four ways, repaired (2026-12-11 14:45–15:22 UTC; ivory; `DAN12/C10U/`)
+## C10U.1 One self-contained proof of the digit-sum theorem: written, read four ways, repaired [2027-01-01: its Theorem A is used at d = 2, 3 in Z12.21] (2026-12-11 14:45–15:22 UTC; ivory; `DAN12/C10U/`)
 
 - **Why.** To have one self-contained proof and statement. The theorem was proved across seven files in layers of "used unchanged" and "replaced"
   (34,000 words). Done-criteria fixed first: `C10U/SKETCH.md`.

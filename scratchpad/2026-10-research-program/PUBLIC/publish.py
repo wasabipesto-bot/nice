@@ -55,6 +55,8 @@ COPY = [
     ("AGENDA/ROUND2-2026-12-22.md", "AGENDA/ROUND2-2026-12-22.md"), ("AGENDA/round2", "AGENDA/round2"),
     ("ADVISOR/2026-12-22-wall-tests", "ADVISOR/2026-12-22-wall-tests"),
     ("ADVISOR/2026-12-23-exist-tests", "ADVISOR/2026-12-23-exist-tests"),
+    # Z12.21: the consultation's tests
+    ("ADVISOR/2027-01-01-s2l-tests", "ADVISOR/2027-01-01-s2l-tests"),
     ("EX/CONFIGURATION.md", "EX/CONFIGURATION.md"), ("EX/a", "EX/a"), ("EX/LEMMA2-CHECK.md", "EX/LEMMA2-CHECK.md"), ("EX/b", "EX/b"),
     ("EX/CONDITIONAL.md", "EX/CONDITIONAL.md"), ("EX/c", "EX/c"), ("EX/REFEREE-CONDITIONAL.md", "EX/REFEREE-CONDITIONAL.md"), ("EX/d", "EX/d"),
     ("EX/LEMMA2-SECOND.md", "EX/LEMMA2-SECOND.md"), ("EX/e", "EX/e"),
@@ -129,6 +131,18 @@ COPY = [
     ("Z12/AUDIT-FAM.md", "Z12/AUDIT-FAM.md"), ("Z12/audit-fam", "Z12/audit-fam"),
     # Z12.19, Z12.20 (the second audit's report and its evidence folder; one list of names is left out for its size)
     ("Z12/AUDIT-FAM2.md", "Z12/AUDIT-FAM2.md"), ("Z12/audit-fam2", "Z12/audit-fam2"),
+    # Z12.21 (the reading of the consumer, the two reports, the three referee reports, the authors' and the referees' folders; not the before-repairs copies, not BRIEF-S2L-*.md, not S2L-C1-CHAIN.md)
+    ("Z12/S2L-R1-CONSUMER.md", "Z12/S2L-R1-CONSUMER.md"),
+    ("Z12/S2L-A1-MAJOR.md", "Z12/S2L-A1-MAJOR.md"),
+    ("Z12/s2l-a1", "Z12/s2l-a1"),
+    ("Z12/S2L-A1-REFEREE.md", "Z12/S2L-A1-REFEREE.md"),
+    ("Z12/s2l-a1-ref", "Z12/s2l-a1-ref"),
+    ("Z12/S2L-A2-MINOR.md", "Z12/S2L-A2-MINOR.md"),
+    ("Z12/s2l-a2", "Z12/s2l-a2"),
+    ("Z12/S2L-A2-REFEREE-A.md", "Z12/S2L-A2-REFEREE-A.md"),
+    ("Z12/s2l-a2-refA", "Z12/s2l-a2-refA"),
+    ("Z12/S2L-A2-REFEREE-B.md", "Z12/S2L-A2-REFEREE-B.md"),
+    ("Z12/s2l-a2-refB", "Z12/s2l-a2-refB"),
     ("Z12/N12-CROSS-A.md", "Z12/N12-CROSS-A.md"), ("Z12/N12-CROSS-B.md", "Z12/N12-CROSS-B.md"), ("Z12/n12-refA/cross/n122x.py", "Z12/n12-refA/cross/n122x.py"), ("Z12/n12-refA/cross/n122x.out", "Z12/n12-refA/cross/n122x.out"),
     ("Z12/n2/interface.py", "Z12/n2/interface.py"), ("Z12/n2/reach.py", "Z12/n2/reach.py"), ("Z12/n2/uses.py", "Z12/n2/uses.py"),   # Z12.5 (the outputs that list the outside source stay out)   # TL.3 (the before-repairs copy excluded)
     ("Z12/n4-lean/MANIFEST.txt", "Z12/n4-lean/MANIFEST.txt"), ("Z12/n4-lean/compile.sh", "Z12/n4-lean/compile.sh"), ("Z12/n4-lean/N4", "Z12/n4-lean/N4"),   # the nine N4 files (the statements and the eight proof files; published since round 116, the user's decision)
@@ -299,6 +313,9 @@ COPY = [
     "2026-12-23-cubes.astra63-1.txt", "2026-12-23-cubes.astra63-2.txt", "2026-12-23-cubes.astra63-3.txt",
     "2026-12-12-c12-round3.md", "2026-12-12-c12-round3.prompt.txt", "2026-12-12-c12-round3.reply2.txt",
     "2026-12-12-c12-round3.astra63-1.txt", "2026-12-12-c12-round3.astra63-2.txt",
+    # Z12.21: the consultation (not the hidden .reply-*.json files)
+    "2027-01-01-s2l.md", "2027-01-01-s2l.prompt.txt", "2027-01-01-s2l.reply2.txt", "2027-01-01-s2l.astra63-1.txt",
+    "2027-01-01-s2l.astra63-2.txt",
     ".reply-1201-1.txt", ".reply-1201-2.txt", ".reply-1201-c7.txt", ".reply-1202-c6.txt", ".reply-1203-c10.txt",
     ".reply-1203-c10ref-astra.txt", ".reply-1206-c10jref-astra.txt", ".reply-1207-c10sref-astra.txt",
     ".reply-1208-c10s3ref-astra.txt", ".reply-1209-c10fref-astra.txt", ".reply-1210-c10dref-astra.txt",
@@ -309,7 +326,7 @@ COPY = [
 EXPERIMENT_IDS = {
     "LEANC.A", "C10U.1", "C10B.1", "L7.10", "C1.0", "C10D.1", "C10F.1", "C10S3.1", "C10S.1", "C10J.1", "C6C.0",
     "C12.1", "C12.0", "C10.1", "C10.0", "C6.1", "LEAN7.1", "C8.1", "C7.1", "C8.0", "CUBE.1", "CUBE.0",
-    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.45", "C12.46", "CUBE.3", "C12.47", "C12.48", "C12.49", "C12.50", "C12.51", "C12.52", "C12.53", "C12.54", "C12.55", "C12.56", "C12.57", "C12.58", "C12.59", "C12.60", "C12.61", "C12.62", "C12.63", "C12.64", "C12.65", "C12.66", "C12.67", "C12.68", "C12.69", "C12.70", "C12.71", "C12.72", "C12.73", "C3.1", "C10.2", "C10.3", "C10.4", "C10.5", "C10.6", "C10.7", "C12.74", "C12.75", "C12.76", "C12.77", "F12S.9", "F12S.10", "F12S.11", "F12S.12", "F12S.13", "F12S.14", "CMP.1", "TB.1", "AG.1", "C6B.1", "C6B.2", "TB.2", "AG.2", "W.1", "W.2", "W.3", "MB.1", "Z3.1", "Z3.2", "Z3.3", "Z3.4", "AG.3", "EX.1", "EX.2", "EX.3", "EX.4", "EX.5", "C1.3", "S23.1", "C2.3", "EX.6", "EX.7", "EX.8", "TB.3", "EX.9", "Z3.5", "EX.10", "EX.11", "C6B.3", "EX.12", "EX.13", "C6B.4", "BX.6", "MB.2", "TB.4", "C1.4", "Z3.6", "BX.7", "TB.5", "C1.5", "BX.8", "EX.14", "TB.6", "EX.15", "TB.7", "EX.16", "TB.8", "EX.17", "TB.9", "SL.1", "BX.9", "SL.2", "F12S.15", "SL.3", "TB.10", "BX.10", "Z12.1", "TB.11", "SL.4", "TB.12", "Z12.2", "Z12.3", "Z12.4", "C4.3", "C4.4", "F12S.16", "F12S.17", "TL.1", "TL.2", "F12S.18", "TL.3", "Z12.5", "TL.4", "F12S.19", "C4.5", "C4.6", "C4.7", "C4.8", "C4.9", "C4.10", "C4.11", "C4.12", "C4.13", "C4.14", "C4.15", "C4.16", "C4.17", "C4.18", "C4.19", "C4.20", "TL.5", "TL.6", "TB.13", "C4.21", "C4.22", "Z12.6", "C4.23", "C4.24", "C4.25", "C4.26", "EX.18", "EX.19", "C4.27", "Z12.7", "EX.20", "EX.21", "Z12.8", "C4.28", "C4.29", "C4.30", "C4.31", "C4.32", "C4.33", "C4.34", "C4.35", "C4.36", "C4.37", "C4.38", "C4.39", "C4.40", "C4.41", "C4.42", "C4.43", "C4.44", "C4.45", "C4.46", "C4.47", "C4.48", "C4.49", "C4.50", "C4.51", "C4.52", "C4.53", "C4.54", "C4.55", "C4.56", "C4.57", "C4.58", "C4.59", "C4.60", "C4.61", "C4.62", "C4.63", "C4.64", "C4.65", "C4.66", "C4.67", "C4.68", "C4.69", "C4.70", "C4.71", "C4.72", "C4.73", "C4.74", "C4.75", "C4.76", "C4.77", "C4.78", "C4.79", "C4.80", "C4.81", "C4.82", "C4.83", "C4.84", "C4.85", "C4.86", "C4.87", "C4.88", "C4.89", "C4.90", "C4.91", "C4.92", "C4.93", "C4.94", "C4.95", "C4.96", "Z12.9", "Z12.10", "Z12.11", "Z12.12", "Z12.13", "Z12.14", "Z12.15", "Z12.16", "Z12.17", "Z12.18", "Z12.19", "Z12.20", "F12S.23", "F12S.22", "F12S.21", "F12S.20", "F12S.1", "F12S.2", "F12S.3", "F12S.4", "F12S.5", "F12S.6", "F12S.7", "F12S.8", "C12.55a", "C12.55b", "C12.55c", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
+    "REP.2", "REP.1", "REP.0", "CX.2", "CX.0", "BX.4", "BX.3", "BX.2", "BX.2a", "BX.1", "N5.1", "L8.1", "LADDER.1", "LOW.1", "EDGE.1", "C12.2", "CLT.1", "C5.1", "LOW.2", "C12.3", "LOW.3", "C5.2", "C12.4", "C5.3", "C5.4", "C12.5", "C12.6", "C12.7", "C12.8", "C12.9", "C6C.1", "C12.10", "C12.11", "C12.12", "C6C.2", "C6M.1", "BX.5", "C12.13", "C12.14", "C12.15", "C6A.1", "C12.16", "C12.17", "C6W.1", "C12.18", "C6A.2", "C6C.3", "C6W.2", "C6R.1", "C6R.2", "F12B.0", "C12.19", "C12.20", "C12.21", "C12.22", "C6W.3", "C5.5", "C5.6", "C12.23", "C12.24", "C6W.4", "C6W.5", "C6W.6", "C6A.3", "C12.34", "C6R.3", "C12.35", "C12.36", "C6W.7", "C12.37", "C6W.8", "C12.38", "C12.39", "C12.40", "C6W.9", "C6R.4", "C12.41", "C12.42", "XII15.E1", "XII15.E2", "C12.43", "C12.45", "C12.46", "CUBE.3", "C12.47", "C12.48", "C12.49", "C12.50", "C12.51", "C12.52", "C12.53", "C12.54", "C12.55", "C12.56", "C12.57", "C12.58", "C12.59", "C12.60", "C12.61", "C12.62", "C12.63", "C12.64", "C12.65", "C12.66", "C12.67", "C12.68", "C12.69", "C12.70", "C12.71", "C12.72", "C12.73", "C3.1", "C10.2", "C10.3", "C10.4", "C10.5", "C10.6", "C10.7", "C12.74", "C12.75", "C12.76", "C12.77", "F12S.9", "F12S.10", "F12S.11", "F12S.12", "F12S.13", "F12S.14", "CMP.1", "TB.1", "AG.1", "C6B.1", "C6B.2", "TB.2", "AG.2", "W.1", "W.2", "W.3", "MB.1", "Z3.1", "Z3.2", "Z3.3", "Z3.4", "AG.3", "EX.1", "EX.2", "EX.3", "EX.4", "EX.5", "C1.3", "S23.1", "C2.3", "EX.6", "EX.7", "EX.8", "TB.3", "EX.9", "Z3.5", "EX.10", "EX.11", "C6B.3", "EX.12", "EX.13", "C6B.4", "BX.6", "MB.2", "TB.4", "C1.4", "Z3.6", "BX.7", "TB.5", "C1.5", "BX.8", "EX.14", "TB.6", "EX.15", "TB.7", "EX.16", "TB.8", "EX.17", "TB.9", "SL.1", "BX.9", "SL.2", "F12S.15", "SL.3", "TB.10", "BX.10", "Z12.1", "TB.11", "SL.4", "TB.12", "Z12.2", "Z12.3", "Z12.4", "C4.3", "C4.4", "F12S.16", "F12S.17", "TL.1", "TL.2", "F12S.18", "TL.3", "Z12.5", "TL.4", "F12S.19", "C4.5", "C4.6", "C4.7", "C4.8", "C4.9", "C4.10", "C4.11", "C4.12", "C4.13", "C4.14", "C4.15", "C4.16", "C4.17", "C4.18", "C4.19", "C4.20", "TL.5", "TL.6", "TB.13", "C4.21", "C4.22", "Z12.6", "C4.23", "C4.24", "C4.25", "C4.26", "EX.18", "EX.19", "C4.27", "Z12.7", "EX.20", "EX.21", "Z12.8", "C4.28", "C4.29", "C4.30", "C4.31", "C4.32", "C4.33", "C4.34", "C4.35", "C4.36", "C4.37", "C4.38", "C4.39", "C4.40", "C4.41", "C4.42", "C4.43", "C4.44", "C4.45", "C4.46", "C4.47", "C4.48", "C4.49", "C4.50", "C4.51", "C4.52", "C4.53", "C4.54", "C4.55", "C4.56", "C4.57", "C4.58", "C4.59", "C4.60", "C4.61", "C4.62", "C4.63", "C4.64", "C4.65", "C4.66", "C4.67", "C4.68", "C4.69", "C4.70", "C4.71", "C4.72", "C4.73", "C4.74", "C4.75", "C4.76", "C4.77", "C4.78", "C4.79", "C4.80", "C4.81", "C4.82", "C4.83", "C4.84", "C4.85", "C4.86", "C4.87", "C4.88", "C4.89", "C4.90", "C4.91", "C4.92", "C4.93", "C4.94", "C4.95", "C4.96", "Z12.9", "Z12.10", "Z12.11", "Z12.12", "Z12.13", "Z12.14", "Z12.15", "Z12.16", "Z12.17", "Z12.18", "Z12.19", "Z12.20", "Z12.21", "F12S.23", "F12S.22", "F12S.21", "F12S.20", "F12S.1", "F12S.2", "F12S.3", "F12S.4", "F12S.5", "F12S.6", "F12S.7", "F12S.8", "C12.55a", "C12.55b", "C12.55c", "C12.25", "C12.28", "C12.29", "C12.30", "C12.31", "C12.32", "C12.33", "C6E.1", "C6E.2", "C12.26", "C5.7", "CLT.2",
 }
 # Any other entry whose identifier starts with one of these is published too (future work on the same lines).
 EXPERIMENT_PREFIXES = ("LEANC.", "C1.", "C2.", "C3.", "C4.", "C5.", "C6.", "C6C.", "C7.", "C8.", "C9.", "C10", "C11.",
@@ -320,6 +337,8 @@ SKIP_SUFFIX = (".pyc", ".so", ".pid", ".o")
 SKIP_NAMES = {"FOR-DAN.md", "FOR-DAN-JOIN.md"}
 # Paths (published form) never copied: work in progress inside a copied directory.
 EXCLUDE_PREFIXES = (
+    # Z12.21: the before-repairs copies of the two reports are not published
+    "Z12/s2l-a1/S2L-A1-MAJOR.before-repairs", "Z12/s2l-a2/S2L-A2-MINOR.before-repairs",
     # EX.21: referee B's raw per-sum outputs of pull request 184 (2.6 MB; B/sums.c regenerates them, B/summary.txt holds the figures)
     "contrib-checks/pr184/B/out_m2_b10.csv", "contrib-checks/pr184/B/out_m2_b30.csv", "contrib-checks/pr184/B/out_m3_b10.csv", "contrib-checks/pr184/B/out_m3_b30.csv",
     "contrib-checks/pr184/B/out_m4_b10.csv", "contrib-checks/pr184/B/out_m4_b30.csv", "contrib-checks/pr184/B/out_m5_b10.csv", "contrib-checks/pr184/B/out_m5_b30.csv",

@@ -474,10 +474,15 @@ recorded as what they are: our routes, and why they failed.
   even for the consumer's class (one exceptional position with mask (−1)^d gives coefficient 1 at frequency 1/2, Z12.13) [P];
   (3) an averaged form of the open lemma of Z12.13: it is no weaker than the worst case (Z12.14) [P]; (4) restricting the count to
   odd n, to a class mod 2^j, or to n coprime to b: none removes the 2-adic estimate, a mixed diagonal survives (Z12.14) [P];
-  (5) the route through the package's rows: blocked by a worst-case digit statement (of order b/ln b base-2ℓ digits of every
-  c·ℓ^f away from a common value) where only logarithmic bounds were found (Z12.14; blocked, not refuted) [J]. Everything else on
-  the path has a replacement on paper or needs none (Z12.12). What would reopen it: the common-character form of the sparse
-  comparison, or the digit statement ([`OPEN.md`](OPEN.md), high-value item 3).
+  (5) the route through the package's rows: blocked by a worst-case digit statement (of order b/ln b base-2ℓ digits of every c·ℓ^f
+  away from a common value) where only logarithmic bounds were found (Z12.14; blocked, not refuted) [J]. Everything else on the
+  path has a replacement on paper or needs none (Z12.12), and the common-character form of the sparse comparison is now proved on
+  paper by another route, full-word major and minor arcs, at the budget the consumer needs (Z12.21; proved on paper; refereed by
+  AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean; the consumer's restatement is in work and
+  not refereed; nothing about existence at b = 2ℓ is proved); the five routes above stay closed or blocked as written. What is
+  left on this path for existence at b = 2ℓ: the consumer's restatement and the exterior step through Z12.11, each written and
+  refereed (in work); the digit statement would reopen route (5) ([`OPEN.md`](OPEN.md),
+  high-value item 3).
   `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`, `Z12/N7-CONSUMERS.md`, `Z12/N7-REFEREE.md`, `Z12/N8-LOW-TRANSFER.md`,
   `Z12/N8-REFEREE.md`, `Z12/N10-ASSEMBLY.md`, `Z12/N10-REFEREE.md`, `Z12/N9-SPARSE-COMPARISON.md`, `Z12/N9-REFEREE.md`,
   `Z12/N11-ODD-FAMILY.md`, `Z12/N11-REFEREE.md`.

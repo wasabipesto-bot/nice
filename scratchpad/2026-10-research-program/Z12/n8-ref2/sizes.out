@@ -1,0 +1,18 @@
+# uncapped kappa sum (constant 3), per N (cap)
+N=4096: sum_uncapped=1.0113e-12  min j=974  first (i,n,j,log2kappa)=(1153,179,974,-43.36)  cap from i=26154  log2 kappa(N)=-10187.0  log2(capped total)<=-1996.0
+N=5000: sum_uncapped=1.0113e-12  min j=974  first (i,n,j,log2kappa)=(1153,179,974,-43.36)  cap from i=31926  log2 kappa(N)=-13153.9  log2(capped total)<=-3154.9
+N=8192: sum_uncapped=1.0113e-12  min j=974  first (i,n,j,log2kappa)=(1153,179,974,-43.36)  cap from i=52296  log2 kappa(N)=-24466.6  log2(capped total)<=-8083.6
+n(1152) = 179  log2 kappa = -43.36
+first i with kappa_i < 1: 828 n = 128
+c=2.0: uncapped sum = 1.442e-28
+c=2.5: uncapped sum = 7.509e-20
+c=3.0: uncapped sum = 1.011e-12
+c=3.5: uncapped sum = 1.095e-06
+c=4.0: uncapped sum = 1.874e-01
+c=5.0: uncapped sum = 1.087e+08
+max over 1153<=i<30000 of log2 E1 terms at (i,n(i)): -23863.5  at (i-1,n(i)-1): -23867.5
+T=974: 8*(1000*(2T+10)^2+1) = 30670112008 ; log2 = 34.836 ; needs s/30 >= 35
+T=1152: 8*(1000*(2T+10)^2+1) = 42836768008 ; log2 = 35.318 ; needs s/30 >= 36
+s = 8192: s//30 = 273 ; s = 1080: s//30 = 36
+prime-power start at T=1152: 1000*2314^2 = 5354596000 < 2^40 = 1099511627776
+budget: h1 + (11/10)(1/20) + 1/100 <= 1/10  =>  h1 <=  0.035

@@ -1,0 +1,100 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 8,
+  "old": "",
+  "new": "entry Z12.21 above Z12.20",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 131,
+  "old": "    (\"Z12/AUDIT-FAM2.md\", \"Z12/AUDIT-FAM2.md\"), (\"Z12/audit-fam2\", \"Z12/audit-fam2\"),\n",
+  "new": "    (\"Z12/AUDIT-FAM2.md\", \"Z12/AUDIT-FAM2.md\"), (\"Z12/audit-fam2\", \"Z12/audit-fam2\"),\n    # Z12.21 (the reading of the consumer, the two reports, the three referee reports, the authors' and the referees' folders; not the before-repairs copies, not BRIEF-S2L-*.md, not S2L-C1-CHAIN.md)\n    (\"Z12/S2L-R1-CONSUMER.md\", \"Z12/S2L-R1-CONSUMER.md\"),\n    (\"Z12/S2L-A1-MAJOR.md\", \"Z12/S2L-A1-MAJOR.md\"),\n    (\"Z12/s2l-a1\", \"Z12/s2l-a1\"),\n    (\"Z12/S2L-A1-REFEREE.md\", \"Z12/S2L-A1-REFEREE.md\"),\n    (\"Z12/s2l-a1-ref\", \"Z12/s2l-a1-ref\"),\n    (\"Z12/S2L-A2-MINOR.md\", \"Z12/S2L-A2-MINOR.md\"),\n    (\"Z12/s2l-a2\", \"Z12/s2l-a2\"),\n    (\"Z12/S2L-A2-REFEREE-A.md\", \"Z12/S2L-A2-REFEREE-A.md\"),\n    (\"Z12/s2l-a2-refA\", \"Z12/s2l-a2-refA\"),\n    (\"Z12/S2L-A2-REFEREE-B.md\", \"Z12/S2L-A2-REFEREE-B.md\"),\n    (\"Z12/s2l-a2-refB\", \"Z12/s2l-a2-refB\"),\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 57,
+  "old": "    (\"ADVISOR/2026-12-23-exist-tests\", \"ADVISOR/2026-12-23-exist-tests\"),\n",
+  "new": "    (\"ADVISOR/2026-12-23-exist-tests\", \"ADVISOR/2026-12-23-exist-tests\"),\n    # Z12.21: the consultation's tests\n    (\"ADVISOR/2027-01-01-s2l-tests\", \"ADVISOR/2027-01-01-s2l-tests\"),\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 336,
+  "old": "EXCLUDE_PREFIXES = (\n",
+  "new": "EXCLUDE_PREFIXES = (\n    # Z12.21: the before-repairs copies of the two reports are not published\n    \"Z12/s2l-a1/S2L-A1-MAJOR.before-repairs\", \"Z12/s2l-a2/S2L-A2-MINOR.before-repairs\",\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 316,
+  "old": "    \".reply-1201-1.txt\", \".reply-1201-2.txt\",",
+  "new": "    # Z12.21: the consultation (not the hidden .reply-*.json files)\n    \"2027-01-01-s2l.md\", \"2027-01-01-s2l.prompt.txt\", \"2027-01-01-s2l.reply2.txt\", \"2027-01-01-s2l.astra63-1.txt\",\n    \"2027-01-01-s2l.astra63-2.txt\",\n    \".reply-1201-1.txt\", \".reply-1201-2.txt\",",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 329,
+  "old": "\"Z12.19\", \"Z12.20\", \"F12S.23\"",
+  "new": "\"Z12.19\", \"Z12.20\", \"Z12.21\", \"F12S.23\"",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check: nothing. In work here: nothing. Existence at prime powers is",
+  "new": "Under check: nothing. In work here: a reading of what existence at b = 2ℓ still needs after Z12.21. Existence at prime powers is",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14;",
+  "new": "why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at b = 2ℓ the proof's sparse comparison for one common character is proved on paper at the budget its consumer needs (Z12.21; proved on paper; refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean; nothing about existence);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 788,
+  "old": "3. **A nice number in every large base that is not a prime power, first b = 2ℓ** (P13). Existence is proved in Lean for b = 2^k\n   elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8) and every large admissible base all of\n   whose whole prime-power components are at least a constant (Z12.19, Z12.20). At b = 2ℓ (ℓ ≢ 3 mod 5) the same proof\n   uses \"b is a power of one prime\" at four places; three have replacements on paper (Z12.9 to Z12.11) and the high-digit side\n   needs none (Z12.12). The fourth, the proof's sparse comparison, is false there as the proof states it (Z12.13), but the\n   proof's consumer needs only a weaker form: the same comparison for ONE common phased character off at most ρb positions\n   (written out in Z12.13), which is open and not shown false. So on paper existence at these bases follows from that one\n   statement (Z12.12 with the hypothesis of Z12.13; nothing about existence is proved). Targets, in order: (a) **the\n   common-character sparse comparison at b = 2ℓ**: directly at the consumer's budget e^(−100b) (any e^(−c₁b) with c₁ > ln 3\n   serves), open and not shown false. The route through the package's rows needs the open lemma of Z12.13, which (up to a\n   factor b⁶H³) is a worst-case statement at every 2-adic small frequency; no averaged form is weaker. The best results read here\n   give order log f (Stewart for pure powers; arXiv 2511.15850, Theorem 3, for all multiples of ℓ^f), so that route is\n   blocked, not refuted; restricting to odd n leaves the same statement on the mixed diagonal (Z12.14). The digit statement is\n   a target of its own, since a proof of it would reopen the route: for every odd c < 2^f, a < f ≤ f* = O(b), c·ℓ^f has of\n   order b/ln b base-2ℓ digits away from any common value; (b) **a machine check\n   of the reduction**: done as far as the four hypotheses go (Z12.19): the generalised proof takes its family as a parameter\n   and the four places as the fields of one structure; at b = 2ℓ the band and the upper estimate now hold by machine (they hold\n   for every family), and the clearing and the exterior are the two that stop there; (c) the parts read by nobody (the outside paper's §15 beyond line 1380, `SceneAG.lower/.upper/.cross`,\n   `choose_cut`); the per-step form of the transfer stays open and is not needed; (d) bases all of whose prime-power components are\n   large. Theorems in Lean, audited twice, each time by an agent of this program that took no part in the work, accepted with reservations both times: every large admissible base all of whose whole\n   prime-power components are at least b^(1/10) (Z12.19), resp. at least a constant K (Z12.20), has a nice number, and every\n   positive multiple of a fixed M does (Z12.20); proofs read by nobody, K, B and M not explicit, the sources not published.\n   (d1) compiled (Z12.19, Z12.20). Open: (d2) **a whole component below the constant K**, now the single open case for\n   existence at large admissible bases: b = 2ℓ first, and every b with v₂(b) = 1 (unless K ≤ 2, which the statement neither asserts nor excludes). In the proof's terms what is missing there\n   is the clearing (the bridge hypothesis at small η) and the transfer and low start (they use every component at least\n   2^1024 and one large odd component), while the band and the upper estimate are free; (d3) **an effective threshold**: K, B\n   and M are not numbers; a first step is to make the choice of η explicit (it is existential inside the proof of the\n   permutation estimate), which would give K ≥ max(2^1024, e^(4C₀/η₀)); (d4) **a reading by a person or an independent\n   formal check**: the second independent audit is done (Z12.19, Z12.20, audited twice); a reading by a person and an independent formal check of the statements against a second formalisation remain; the statements and the audits are public, the sources are not.\n",
+  "new": "3. **A nice number in every large base that is not a prime power, first b = 2ℓ** (P13). Existence is proved in Lean for b = 2^k\n   elsewhere (Z12.2) and here for every large admissible prime power (Z12.7, Z12.8) and every large admissible base all of\n   whose whole prime-power components are at least a constant (Z12.19, Z12.20). At b = 2ℓ (ℓ ≢ 3 mod 5) the same proof uses \"b\n   is a power of one prime\" at four places; three have replacements on paper (Z12.9 to Z12.11) and the high-digit side needs\n   none (Z12.12). The fourth, the proof's sparse comparison, is false there as the proof states it (Z12.13), but the proof's\n   consumer needs only a weaker form: the same comparison for ONE common phased character off at most ρb positions (written out\n   in Z12.13). That form is proved on paper at the budget the consumer needs (Z12.21: rate 2^(−κG), κ < 5/32, ρ ≤ 2·10⁻⁶η;\n   proved on paper; refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean). The\n   consumer's lemmas are stated in Lean at a larger budget and their restatement with a budget parameter is not written, so\n   nothing about existence at these bases is proved. Targets, in order: (a) **from the sparse comparison to existence at b =\n   2ℓ**: restate the consumer (`near_bound` and its callers) with a budget parameter, on paper with a referee or in Lean, and\n   check that nothing else on the path needs more (in work here: that reading); a reading of Z12.21 by a person, or Lean. At\n   the Lean statement's own budget e^(−100b) the comparison stays out of reach: the route through the package's rows needs the\n   open lemma of Z12.13, which (up to a factor b⁶H³) is a worst-case statement at every 2-adic small frequency; no averaged\n   form is weaker. The best results read here give order log f (Stewart for pure powers; arXiv 2511.15850, Theorem 3, for all\n   multiples of ℓ^f), so that route is blocked, not refuted; restricting to odd n leaves the same statement on the mixed\n   diagonal (Z12.14). The digit statement is a target of its own, since a proof of it would reopen the route: for every odd c <\n   2^f, a < f ≤ f* = O(b), c·ℓ^f has of order b/ln b base-2ℓ digits away from any common value; (b) **a machine check of the\n   reduction**: done as far as the four hypotheses go (Z12.19): the generalised proof takes its family as a parameter and the\n   four places as the fields of one structure; at b = 2ℓ the band and the upper estimate now hold by machine (they hold for\n   every family), and the clearing and the exterior are the two that stop there; (c) the parts read by nobody (the outside\n   paper's §15 beyond line 1380, `SceneAG.lower/.upper/.cross`, `choose_cut`); the per-step form of the transfer stays open and\n   is not needed; (d) bases all of whose prime-power components are large. Theorems in Lean, audited twice, each time by an\n   agent of this program that took no part in the work, accepted with reservations both times: every large admissible base all\n   of whose whole prime-power components are at least b^(1/10) (Z12.19), resp. at least a constant K (Z12.20), has a nice\n   number, and every positive multiple of a fixed M does (Z12.20); proofs read by nobody, K, B and M not explicit, the sources\n   not published. (d1) compiled (Z12.19, Z12.20). Open: (d2) **a whole component below the constant K**, now the single open\n   case for existence at large admissible bases: b = 2ℓ first, and every b with v₂(b) = 1 (unless K ≤ 2, which the statement\n   neither asserts nor excludes). In the proof's terms what is missing there is the clearing (the bridge hypothesis at small η)\n   (at b = 2ℓ its common-character form is proved on paper at the consumer's budget, Z12.21, proved on paper; refereed by AI\n   referees (the major arcs once, the minor arcs and the assembly twice); not in Lean; the restatement is not written) and the\n   transfer and low start (they use every component at least 2^1024 and one large odd component), while the band and the upper\n   estimate are free; (d3) **an effective threshold**: K, B and M are not numbers; a first step is to make the choice of η\n   explicit (it is existential inside the proof of the permutation estimate), which would give K ≥ max(2^1024, e^(4C₀/η₀));\n   (d4) **a reading by a person or an independent formal check**: the second independent audit is done (Z12.19, Z12.20, audited\n   twice); a reading by a person and an independent formal check of the statements against a second formalisation remain; the\n   statements and the audits are public, the sources are not.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 742,
+  "old": "(d2) **a whole component below K** (b = 2ℓ first, unless K ≤ 2, which the statement neither asserts nor excludes),",
+  "new": "(d2) **a whole component below K** (b = 2ℓ first, unless K ≤ 2, which the statement neither asserts nor excludes; at b = 2ℓ the proof's sparse comparison for one common character is proved on paper at the consumer's budget, Z12.21, proved on paper; refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean, and nothing about existence there is proved),",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 986,
+  "old": "(on paper existence at b = 2ℓ, ℓ ≢ 3 mod 5, follows from one open statement, the common-character form of the sparse\n  comparison, Z12.13 (",
+  "new": "(on paper existence at b = 2ℓ, ℓ ≢ 3 mod 5, would follow from the common-character form of the sparse\n  comparison, Z12.13, with the consumer's lemmas restated; that form is proved on paper at the consumer's budget, Z12.21 (proved on paper; refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean), the restatement is not written, and nothing about existence there is proved (",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/DEAD-ENDS.md",
+  "line": 477,
+  "old": "(5) the route through the package's rows: blocked by a worst-case digit statement (of order b/ln b base-2ℓ digits of every\n  c·ℓ^f away from a common value) where only logarithmic bounds were found (Z12.14; blocked, not refuted) [J]. Everything else on\n  the path has a replacement on paper or needs none (Z12.12). What would reopen it: the common-character form of the sparse\n  comparison, or the digit statement ([`OPEN.md`](OPEN.md), high-value item 3).",
+  "new": "(5) the route through the package's rows: blocked by a worst-case digit statement (of order b/ln b base-2ℓ digits of every c·ℓ^f\n  away from a common value) where only logarithmic bounds were found (Z12.14; blocked, not refuted) [J]. Everything else on the\n  path has a replacement on paper or needs none (Z12.12), and the common-character form of the sparse comparison is now proved on\n  paper by another route, full-word major and minor arcs, at the budget the consumer needs (Z12.21; proved on paper; refereed by\n  AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean; the consumer's restatement is not\n  written; nothing about existence at b = 2ℓ is proved); the five routes above stay closed or blocked as written. What is left on\n  this path for existence at b = 2ℓ: the consumer's restatement; the digit statement would reopen route (5) ([`OPEN.md`](OPEN.md),\n  high-value item 3).",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/RESULTS.md",
+  "line": 169,
+  "old": "reduced on paper to one open statement: `Z12/N10-ASSEMBLY.md`, with the\n  hypothesis corrected in `Z12/N9-SPARSE-COMPARISON.md`; the one route found to it blocked: `Z12/N11-ODD-FAMILY.md`)",
+  "new": "reduced on paper to one statement: `Z12/N10-ASSEMBLY.md`, with the\n  hypothesis corrected in `Z12/N9-SPARSE-COMPARISON.md`; the one route found to it through the package's rows blocked:\n  `Z12/N11-ODD-FAMILY.md`; that statement proved on paper by another route at the budget the consumer needs, the consumer's\n  restatement not written, so nothing about existence there follows: `Z12/S2L-A2-MINOR.md`, Z12.21, proved on paper;\n  refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean)",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 69,
+  "old": "on paper existence there is reduced to one open statement, a weaker form that the proof's consumer needs: Z12.11 to Z12.13; the one route found to that statement is blocked by a worst-case digit statement: Z12.14)",
+  "new": "on paper existence there is reduced to a weaker form that the proof's consumer needs: Z12.11 to Z12.13; the one route found to it through the package's rows is blocked by a worst-case digit statement: Z12.14; that form is proved on paper by another route at the budget the consumer needs, the consumer's restatement not written, so nothing about existence there is proved: Z12.21, proved on paper; refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean)",
+  "times": 1
+ }
+]
