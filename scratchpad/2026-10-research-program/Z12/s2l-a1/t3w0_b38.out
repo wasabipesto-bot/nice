@@ -1,0 +1,304 @@
+b 38 w 0 G 2 K 8 fam A n 293  max|C_B| 1.8685e-05  (x2^(G/2) 0.000)  idx 255
+   levels |C_d|: d3=1.84e-05 d4=4.23e-07 d5=1.47e-08 d6=1.78e-09 d7=4.20e-12 d8=3.74e-12
+   chain d=3: |S_d-C_d| 1.2e-16  |C_d| 1.841e-05 <= abs 3.058e-05 <= lvl 1.013e-02  [OK]  sumL 0.008 <= lift 4.630 [OK]  maxE2 0.500
+   chain d=4: |S_d-C_d| 4.1e-17  |C_d| 4.227e-07 <= abs 6.134e-07 <= lvl 1.414e-02  [OK]  sumL 0.013 <= lift 18.518 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 1.4e-16  |C_d| 1.472e-08 <= abs 6.604e-08 <= lvl 4.051e-02  [OK]  sumL 0.044 <= lift 74.073 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 4.3e-17  |C_d| 1.784e-09 <= abs 4.014e-09 <= lvl 1.023e-01  [OK]  sumL 0.132 <= lift 296.290 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 2.8e-16  |C_d| 4.196e-12 <= abs 8.304e-11 <= lvl 2.089e-01  [OK]  sumL 0.319 <= lift 1185.160 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 4.4e-16  |C_d| 3.740e-12 <= abs 1.342e-11 <= lvl 5.503e-01  [OK]  sumL 1.001 <= lift 4740.641 [OK]  maxE2 0.177
+b 38 w 0 G 2 K 8 fam B n 4  max|C_B| 5.0000e-01  (x2^(G/2) 1.000)  idx 3
+   levels |C_d|: d3=5.00e-01 d4=5.55e-17 d5=1.24e-16 d6=7.85e-17 d7=5.00e-16 d8=6.68e-16
+   chain d=3: |S_d-C_d| 3.5e-15  |C_d| 5.000e-01 <= abs 5.000e-01 <= lvl 1.315e+00  [OK]  sumL 1.005 <= lift 8.607 [OK]  maxE2 0.500
+   chain d=4: |S_d-C_d| 5.6e-17  |C_d| 5.551e-17 <= abs 1.743e-20 <= lvl 1.990e-02  [OK]  sumL 0.018 <= lift 34.426 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 1.2e-16  |C_d| 1.241e-16 <= abs 6.408e-22 <= lvl 3.287e-02  [OK]  sumL 0.036 <= lift 137.705 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 7.9e-17  |C_d| 7.850e-17 <= abs 3.344e-23 <= lvl 8.833e-02  [OK]  sumL 0.114 <= lift 550.818 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 5.0e-16  |C_d| 4.996e-16 <= abs 5.873e-25 <= lvl 1.599e-01  [OK]  sumL 0.244 <= lift 2203.274 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 6.7e-16  |C_d| 6.684e-16 <= abs 5.922e-26 <= lvl 3.572e-01  [OK]  sumL 0.649 <= lift 8813.096 [OK]  maxE2 0.177
+b 38 w 0 G 2 K 8 fam b n 4  max|C_B| 2.6316e-02  (x2^(G/2) 0.053)  idx 0
+   levels |C_d|: d3=2.63e-02 d4=6.94e-18 d5=3.47e-18 d6=3.47e-18 d7=1.04e-17 d8=5.20e-17
+   chain d=3: |S_d-C_d| 3.7e-16  |C_d| 2.632e-02 <= abs 3.438e-02 <= lvl 9.068e-02  [OK]  sumL 0.069 <= lift 6.312 [OK]  maxE2 0.500
+   chain d=4: |S_d-C_d| 6.9e-18  |C_d| 6.939e-18 <= abs 1.066e-20 <= lvl 1.485e-02  [OK]  sumL 0.014 <= lift 25.249 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 3.5e-18  |C_d| 3.469e-18 <= abs 5.217e-22 <= lvl 3.808e-02  [OK]  sumL 0.041 <= lift 100.996 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 3.5e-18  |C_d| 3.469e-18 <= abs 2.631e-23 <= lvl 5.856e-02  [OK]  sumL 0.075 <= lift 403.983 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.0e-17  |C_d| 1.041e-17 <= abs 1.344e-24 <= lvl 2.089e-01  [OK]  sumL 0.319 <= lift 1615.931 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 5.2e-17  |C_d| 5.204e-17 <= abs 6.172e-26 <= lvl 5.481e-01  [OK]  sumL 0.997 <= lift 6463.723 [OK]  maxE2 0.177
+b 38 w 0 G 2 K 8 fam C n 160  max|C_B| 5.0000e-01  (x2^(G/2) 1.000)  idx 3
+   levels |C_d|: d3=5.00e-01 d4=5.55e-17 d5=1.24e-16 d6=7.85e-17 d7=5.00e-16 d8=6.68e-16
+   chain d=3: |S_d-C_d| 3.5e-15  |C_d| 5.000e-01 <= abs 5.000e-01 <= lvl 1.315e+00  [OK]  sumL 1.005 <= lift 8.607 [OK]  maxE2 0.500
+   chain d=4: |S_d-C_d| 5.6e-17  |C_d| 5.551e-17 <= abs 1.743e-20 <= lvl 1.990e-02  [OK]  sumL 0.018 <= lift 34.426 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 1.2e-16  |C_d| 1.241e-16 <= abs 6.408e-22 <= lvl 3.287e-02  [OK]  sumL 0.036 <= lift 137.705 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 7.9e-17  |C_d| 7.850e-17 <= abs 3.344e-23 <= lvl 8.833e-02  [OK]  sumL 0.114 <= lift 550.818 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 5.0e-16  |C_d| 4.996e-16 <= abs 5.873e-25 <= lvl 1.599e-01  [OK]  sumL 0.244 <= lift 2203.274 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 6.7e-16  |C_d| 6.684e-16 <= abs 5.922e-26 <= lvl 3.572e-01  [OK]  sumL 0.649 <= lift 8813.096 [OK]  maxE2 0.177
+b 38 w 0 G 2 K 8 fam D n 400  max|C_B| 1.0820e-03  (x2^(G/2) 0.002)  idx 310
+   levels |C_d|: d3=1.08e-03 d4=9.11e-09 d5=3.17e-07 d6=1.27e-08 d7=2.76e-13 d8=5.70e-12
+   chain d=3: |S_d-C_d| 5.6e-18  |C_d| 1.082e-03 <= abs 1.792e-03 <= lvl 2.997e-02  [OK]  sumL 0.023 <= lift 6.312 [OK]  maxE2 0.500
+   chain d=4: |S_d-C_d| 6.2e-18  |C_d| 9.112e-09 <= abs 2.129e-08 <= lvl 4.865e-02  [OK]  sumL 0.044 <= lift 25.249 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 8.0e-18  |C_d| 3.173e-07 <= abs 6.598e-07 <= lvl 1.078e-01  [OK]  sumL 0.117 <= lift 100.996 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 6.0e-18  |C_d| 1.267e-08 <= abs 4.927e-08 <= lvl 2.140e-01  [OK]  sumL 0.275 <= lift 403.983 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 6.6e-18  |C_d| 2.764e-13 <= abs 1.633e-12 <= lvl 4.541e-01  [OK]  sumL 0.694 <= lift 1615.931 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 8.3e-18  |C_d| 5.696e-12 <= abs 1.063e-10 <= lvl 1.111e+00  [OK]  sumL 2.021 <= lift 6463.723 [OK]  maxE2 0.177
+b 38 w 0 G 2 K 8 fam P n 1  max|C_B| 3.5355e-01  (x2^(G/2) 0.707)  idx 0
+   levels |C_d|: d3=0.00e+00 d4=3.54e-01 d5=1.00e-16 d6=5.55e-17 d7=4.16e-16 d8=6.66e-16
+   chain d=3: |S_d-C_d| 3.2e-21  |C_d| 0.000e+00 <= abs 5.104e-21 <= lvl 5.920e-03  [OK]  sumL 0.005 <= lift 4.630 [OK]  maxE2 0.500
+   chain d=4: |S_d-C_d| 5.1e-15  |C_d| 3.536e-01 <= abs 3.536e-01 <= lvl 1.121e+00  [OK]  sumL 1.019 <= lift 18.518 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 1.0e-16  |C_d| 1.001e-16 <= abs 6.408e-22 <= lvl 3.287e-02  [OK]  sumL 0.036 <= lift 74.073 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 5.6e-17  |C_d| 5.551e-17 <= abs 3.344e-23 <= lvl 8.833e-02  [OK]  sumL 0.114 <= lift 296.290 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 4.2e-16  |C_d| 4.163e-16 <= abs 5.873e-25 <= lvl 1.599e-01  [OK]  sumL 0.244 <= lift 1185.160 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 6.7e-16  |C_d| 6.661e-16 <= abs 5.922e-26 <= lvl 3.572e-01  [OK]  sumL 0.649 <= lift 4740.641 [OK]  maxE2 0.177
+b 38 w 0 G 2 K 8 fam Q n 2  max|C_B| 2.5000e-01  (x2^(G/2) 0.500)  idx 1
+   levels |C_d|: d3=6.94e-18 d4=2.35e-38 d5=2.50e-01 d6=2.80e-17 d7=2.50e-16 d8=3.33e-16
+   chain d=3: |S_d-C_d| 6.9e-18  |C_d| 6.939e-18 <= abs 1.137e-22 <= lvl 6.540e-03  [OK]  sumL 0.005 <= lift 4.630 [OK]  maxE2 0.500
+   chain d=4: |S_d-C_d| 3.9e-38  |C_d| 2.351e-38 <= abs 3.019e-38 <= lvl 9.775e-03  [OK]  sumL 0.009 <= lift 18.518 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 4.4e-15  |C_d| 2.500e-01 <= abs 2.500e-01 <= lvl 9.678e-01  [OK]  sumL 1.046 <= lift 74.073 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 2.8e-17  |C_d| 2.803e-17 <= abs 4.199e-23 <= lvl 8.833e-02  [OK]  sumL 0.114 <= lift 296.290 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 2.5e-16  |C_d| 2.498e-16 <= abs 5.873e-25 <= lvl 1.599e-01  [OK]  sumL 0.244 <= lift 1185.160 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 3.3e-16  |C_d| 3.331e-16 <= abs 5.922e-26 <= lvl 3.572e-01  [OK]  sumL 0.649 <= lift 4740.641 [OK]  maxE2 0.177
+b 38 w 0 G 2 K 8 fam R n 6  max|C_B| 2.4724e-18  (x2^(G/2) 0.000)  idx 1
+   levels |C_d|: d3=2.17e-19 d4=2.17e-19 d5=8.94e-19 d6=1.11e-18 d7=1.52e-18 d8=4.47e-18
+   chain d=3: |S_d-C_d| 3.1e-17  |C_d| 2.168e-19 <= abs 3.062e-17 <= lvl 1.315e+00  [OK]  sumL 1.005 <= lift 4.630 [OK]  maxE2 0.500
+   chain d=4: |S_d-C_d| 2.2e-19  |C_d| 2.168e-19 <= abs 3.695e-23 <= lvl 1.990e-02  [OK]  sumL 0.018 <= lift 18.518 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 8.9e-19  |C_d| 8.941e-19 <= abs 3.618e-22 <= lvl 3.287e-02  [OK]  sumL 0.036 <= lift 74.073 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 1.1e-18  |C_d| 1.106e-18 <= abs 5.604e-23 <= lvl 8.833e-02  [OK]  sumL 0.114 <= lift 296.290 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.5e-18  |C_d| 1.518e-18 <= abs 3.006e-27 <= lvl 1.599e-01  [OK]  sumL 0.244 <= lift 1185.160 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 4.5e-18  |C_d| 4.465e-18 <= abs 9.260e-26 <= lvl 3.572e-01  [OK]  sumL 0.649 <= lift 4740.641 [OK]  maxE2 0.177
+b 38 w 0 G 3 K 9 fam A n 293  max|C_B| 4.0792e-07  (x2^(G/2) 0.000)  idx 255
+   levels |C_d|: d4=3.93e-07 d5=1.37e-08 d6=1.66e-09 d7=3.90e-12 d8=3.48e-12 d9=1.58e-13
+   chain d=4: |S_d-C_d| 1.9e-17  |C_d| 3.929e-07 <= abs 5.703e-07 <= lvl 4.480e-04  [OK]  sumL 0.000 <= lift 4.981 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 7.4e-17  |C_d| 1.368e-08 <= abs 6.139e-08 <= lvl 8.328e-04  [OK]  sumL 0.001 <= lift 19.922 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 1.8e-16  |C_d| 1.659e-09 <= abs 3.732e-09 <= lvl 2.415e-03  [OK]  sumL 0.003 <= lift 79.688 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.5e-16  |C_d| 3.901e-12 <= abs 7.720e-11 <= lvl 4.941e-03  [OK]  sumL 0.008 <= lift 318.754 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 3.3e-16  |C_d| 3.477e-12 <= abs 1.248e-11 <= lvl 1.138e-02  [OK]  sumL 0.021 <= lift 1275.016 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 5.1e-17  |C_d| 1.582e-13 <= abs 9.177e-13 <= lvl 2.497e-02  [OK]  sumL 0.054 <= lift 5100.063 [OK]  maxE2 0.173
+b 38 w 0 G 3 K 9 fam B n 8  max|C_B| 4.4924e-02  (x2^(G/2) 0.127)  idx 0
+   levels |C_d|: d4=4.49e-02 d5=0.00e+00 d6=1.39e-17 d7=5.56e-17 d8=4.86e-17 d9=6.94e-17
+   chain d=4: |S_d-C_d| 3.4e-16  |C_d| 4.492e-02 <= abs 5.282e-02 <= lvl 1.644e-01  [OK]  sumL 0.149 <= lift 9.259 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 5.1e-23  |C_d| 0.000e+00 <= abs 5.219e-22 <= lvl 8.486e-04  [OK]  sumL 0.001 <= lift 37.036 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 1.4e-17  |C_d| 1.388e-17 <= abs 4.762e-23 <= lvl 2.277e-03  [OK]  sumL 0.003 <= lift 148.145 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 5.6e-17  |C_d| 5.561e-17 <= abs 1.242e-24 <= lvl 4.183e-03  [OK]  sumL 0.006 <= lift 592.580 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 4.9e-17  |C_d| 4.857e-17 <= abs 6.214e-26 <= lvl 9.522e-03  [OK]  sumL 0.017 <= lift 2370.320 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 6.9e-17  |C_d| 6.939e-17 <= abs 4.240e-27 <= lvl 3.113e-02  [OK]  sumL 0.067 <= lift 9481.281 [OK]  maxE2 0.173
+b 38 w 0 G 3 K 9 fam b n 8  max|C_B| 9.7937e-04  (x2^(G/2) 0.003)  idx 0
+   levels |C_d|: d4=9.79e-04 d5=1.53e-19 d6=1.53e-19 d7=9.26e-19 d8=1.20e-18 d9=2.47e-18
+   chain d=4: |S_d-C_d| 4.7e-17  |C_d| 9.794e-04 <= abs 1.584e-03 <= lvl 4.943e-03  [OK]  sumL 0.004 <= lift 6.791 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 1.5e-19  |C_d| 1.533e-19 <= abs 3.417e-22 <= lvl 5.748e-04  [OK]  sumL 0.001 <= lift 27.163 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 1.5e-19  |C_d| 1.533e-19 <= abs 2.179e-23 <= lvl 1.547e-03  [OK]  sumL 0.002 <= lift 108.653 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 9.3e-19  |C_d| 9.263e-19 <= abs 1.470e-24 <= lvl 4.170e-03  [OK]  sumL 0.006 <= lift 434.612 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.2e-18  |C_d| 1.198e-18 <= abs 4.760e-26 <= lvl 6.895e-03  [OK]  sumL 0.013 <= lift 1738.446 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 2.5e-18  |C_d| 2.472e-18 <= abs 2.352e-27 <= lvl 1.616e-02  [OK]  sumL 0.035 <= lift 6953.785 [OK]  maxE2 0.173
+b 38 w 0 G 3 K 9 fam C n 160  max|C_B| 4.4924e-02  (x2^(G/2) 0.127)  idx 0
+   levels |C_d|: d4=4.49e-02 d5=0.00e+00 d6=1.39e-17 d7=5.56e-17 d8=4.86e-17 d9=6.94e-17
+   chain d=4: |S_d-C_d| 3.4e-16  |C_d| 4.492e-02 <= abs 5.282e-02 <= lvl 1.644e-01  [OK]  sumL 0.149 <= lift 9.259 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 5.1e-23  |C_d| 0.000e+00 <= abs 5.219e-22 <= lvl 8.486e-04  [OK]  sumL 0.001 <= lift 37.036 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 1.4e-17  |C_d| 1.388e-17 <= abs 4.762e-23 <= lvl 2.277e-03  [OK]  sumL 0.003 <= lift 148.145 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 5.6e-17  |C_d| 5.561e-17 <= abs 1.242e-24 <= lvl 4.183e-03  [OK]  sumL 0.006 <= lift 592.580 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 4.9e-17  |C_d| 4.857e-17 <= abs 6.214e-26 <= lvl 9.522e-03  [OK]  sumL 0.017 <= lift 2370.320 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 6.9e-17  |C_d| 6.939e-17 <= abs 4.240e-27 <= lvl 3.113e-02  [OK]  sumL 0.067 <= lift 9481.281 [OK]  maxE2 0.173
+b 38 w 0 G 3 K 9 fam D n 400  max|C_B| 5.3699e-06  (x2^(G/2) 0.000)  idx 11
+   levels |C_d|: d4=5.26e-06 d5=2.03e-07 d6=1.26e-08 d7=2.78e-11 d8=1.79e-11 d9=1.28e-12
+   chain d=4: |S_d-C_d| 2.0e-18  |C_d| 5.259e-06 <= abs 1.166e-05 <= lvl 4.587e-03  [OK]  sumL 0.004 <= lift 9.259 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 5.3e-18  |C_d| 2.028e-07 <= abs 9.093e-07 <= lvl 1.228e-02  [OK]  sumL 0.013 <= lift 37.036 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 1.5e-18  |C_d| 1.260e-08 <= abs 3.669e-08 <= lvl 1.873e-02  [OK]  sumL 0.024 <= lift 148.145 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 4.5e-18  |C_d| 2.781e-11 <= abs 1.233e-09 <= lvl 4.093e-02  [OK]  sumL 0.063 <= lift 592.580 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 9.1e-18  |C_d| 1.788e-11 <= abs 7.699e-11 <= lvl 8.023e-02  [OK]  sumL 0.146 <= lift 2370.320 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 4.8e-18  |C_d| 1.280e-12 <= abs 7.457e-12 <= lvl 1.637e-01  [OK]  sumL 0.354 <= lift 9481.281 [OK]  maxE2 0.173
+b 38 w 0 G 3 K 9 fam P n 1  max|C_B| 2.5000e-01  (x2^(G/2) 0.707)  idx 0
+   levels |C_d|: d4=8.31e-23 d5=2.50e-01 d6=2.78e-17 d7=1.24e-16 d8=1.69e-16 d9=6.48e-16
+   chain d=4: |S_d-C_d| 8.3e-23  |C_d| 8.306e-23 <= abs 2.266e-22 <= lvl 3.095e-04  [OK]  sumL 0.000 <= lift 4.981 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 4.6e-15  |C_d| 2.500e-01 <= abs 2.500e-01 <= lvl 9.261e-01  [OK]  sumL 1.001 <= lift 19.922 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 2.8e-17  |C_d| 2.776e-17 <= abs 1.385e-23 <= lvl 2.076e-03  [OK]  sumL 0.003 <= lift 79.688 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.2e-16  |C_d| 1.241e-16 <= abs 1.762e-24 <= lvl 3.734e-03  [OK]  sumL 0.006 <= lift 318.754 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.7e-16  |C_d| 1.688e-16 <= abs 5.922e-26 <= lvl 7.063e-03  [OK]  sumL 0.013 <= lift 1275.016 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 6.5e-16  |C_d| 6.480e-16 <= abs 3.037e-27 <= lvl 1.237e-02  [OK]  sumL 0.027 <= lift 5100.063 [OK]  maxE2 0.173
+b 38 w 0 G 3 K 9 fam Q n 2  max|C_B| 2.5000e-01  (x2^(G/2) 0.707)  idx 0
+   levels |C_d|: d4=0.00e+00 d5=2.50e-01 d6=2.82e-17 d7=2.79e-17 d8=4.16e-16 d9=6.66e-16
+   chain d=4: |S_d-C_d| 1.6e-38  |C_d| 0.000e+00 <= abs 3.019e-38 <= lvl 3.095e-04  [OK]  sumL 0.000 <= lift 4.981 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 4.5e-15  |C_d| 2.500e-01 <= abs 2.500e-01 <= lvl 9.261e-01  [OK]  sumL 1.001 <= lift 19.922 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 2.8e-17  |C_d| 2.816e-17 <= abs 4.199e-23 <= lvl 2.076e-03  [OK]  sumL 0.003 <= lift 79.688 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 2.8e-17  |C_d| 2.786e-17 <= abs 5.873e-25 <= lvl 3.734e-03  [OK]  sumL 0.006 <= lift 318.754 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 4.2e-16  |C_d| 4.163e-16 <= abs 5.922e-26 <= lvl 7.063e-03  [OK]  sumL 0.013 <= lift 1275.016 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 6.7e-16  |C_d| 6.661e-16 <= abs 3.037e-27 <= lvl 1.237e-02  [OK]  sumL 0.027 <= lift 5100.063 [OK]  maxE2 0.173
+b 38 w 0 G 3 K 9 fam R n 6  max|C_B| 6.9330e-19  (x2^(G/2) 0.000)  idx 0
+   levels |C_d|: d4=2.30e-19 d5=2.71e-20 d6=6.78e-20 d7=1.52e-19 d8=2.71e-19 d9=1.81e-19
+   chain d=4: |S_d-C_d| 2.2e-17  |C_d| 2.300e-19 <= abs 2.165e-17 <= lvl 1.100e+00  [OK]  sumL 1.000 <= lift 4.981 [OK]  maxE2 0.694
+   chain d=5: |S_d-C_d| 2.7e-20  |C_d| 2.711e-20 <= abs 3.205e-22 <= lvl 1.041e-03  [OK]  sumL 0.001 <= lift 19.922 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 6.8e-20  |C_d| 6.776e-20 <= abs 2.306e-23 <= lvl 2.076e-03  [OK]  sumL 0.003 <= lift 79.688 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.5e-19  |C_d| 1.515e-19 <= abs 9.958e-25 <= lvl 3.734e-03  [OK]  sumL 0.006 <= lift 318.754 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 2.7e-19  |C_d| 2.714e-19 <= abs 4.818e-26 <= lvl 7.063e-03  [OK]  sumL 0.013 <= lift 1275.016 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 1.8e-19  |C_d| 1.808e-19 <= abs 3.498e-27 <= lvl 1.237e-02  [OK]  sumL 0.027 <= lift 5100.063 [OK]  maxE2 0.173
+b 38 w 0 G 4 K 10 fam A n 293  max|C_B| 1.3926e-08  (x2^(G/2) 0.000)  idx 255
+   levels |C_d|: d5=1.27e-08 d6=1.54e-09 d7=3.63e-12 d8=3.23e-12 d9=1.47e-13 d10=3.08e-15
+   chain d=5: |S_d-C_d| 5.4e-17  |C_d| 1.272e-08 <= abs 5.707e-08 <= lvl 2.666e-05  [OK]  sumL 0.000 <= lift 5.358 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 2.4e-16  |C_d| 1.542e-09 <= abs 3.469e-09 <= lvl 4.625e-05  [OK]  sumL 0.000 <= lift 21.433 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 4.5e-16  |C_d| 3.626e-12 <= abs 7.177e-11 <= lvl 1.385e-04  [OK]  sumL 0.000 <= lift 85.730 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 8.1e-16  |C_d| 3.232e-12 <= abs 1.160e-11 <= lvl 3.130e-04  [OK]  sumL 0.001 <= lift 342.921 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 4.5e-16  |C_d| 1.469e-13 <= abs 8.531e-13 <= lvl 7.383e-04  [OK]  sumL 0.002 <= lift 1371.684 [OK]  maxE2 0.173
+b 38 w 0 G 4 K 10 fam B n 16  max|C_B| 6.9252e-04  (x2^(G/2) 0.003)  idx 3
+   levels |C_d|: d5=6.93e-04 d6=3.91e-19 d7=1.08e-19 d8=1.17e-18 d9=1.00e-18 d10=3.39e-18
+   chain d=5: |S_d-C_d| 6.5e-17  |C_d| 6.925e-04 <= abs 9.327e-04 <= lvl 3.451e-03  [OK]  sumL 0.004 <= lift 9.961 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 3.9e-19  |C_d| 3.909e-19 <= abs 1.600e-23 <= lvl 3.104e-05  [OK]  sumL 0.000 <= lift 39.844 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.1e-19  |C_d| 1.084e-19 <= abs 8.187e-25 <= lvl 6.497e-05  [OK]  sumL 0.000 <= lift 159.377 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.2e-18  |C_d| 1.173e-18 <= abs 3.258e-26 <= lvl 1.414e-04  [OK]  sumL 0.000 <= lift 637.508 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 1.0e-18  |C_d| 9.996e-19 <= abs 1.692e-27 <= lvl 1.970e-04  [OK]  sumL 0.000 <= lift 2550.032 [OK]  maxE2 0.173
+b 38 w 0 G 4 K 10 fam b n 16  max|C_B| 3.6448e-05  (x2^(G/2) 0.000)  idx 1
+   levels |C_d|: d5=3.64e-05 d6=7.62e-21 d7=1.36e-20 d8=6.83e-21 d9=3.39e-20 d10=2.30e-19
+   chain d=5: |S_d-C_d| 3.5e-18  |C_d| 3.645e-05 <= abs 7.030e-05 <= lvl 2.608e-04  [OK]  sumL 0.000 <= lift 7.306 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 7.6e-21  |C_d| 7.618e-21 <= abs 1.846e-23 <= lvl 3.664e-05  [OK]  sumL 0.000 <= lift 29.223 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.4e-20  |C_d| 1.358e-20 <= abs 1.023e-24 <= lvl 1.057e-04  [OK]  sumL 0.000 <= lift 116.891 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 6.8e-21  |C_d| 6.826e-21 <= abs 4.448e-26 <= lvl 1.820e-04  [OK]  sumL 0.000 <= lift 467.563 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 3.4e-20  |C_d| 3.390e-20 <= abs 1.843e-27 <= lvl 2.806e-04  [OK]  sumL 0.001 <= lift 1870.251 [OK]  maxE2 0.173
+b 38 w 0 G 4 K 10 fam C n 160  max|C_B| 6.9252e-04  (x2^(G/2) 0.003)  idx 3
+   levels |C_d|: d5=6.93e-04 d6=3.91e-19 d7=1.08e-19 d8=1.17e-18 d9=1.00e-18 d10=3.39e-18
+   chain d=5: |S_d-C_d| 6.5e-17  |C_d| 6.925e-04 <= abs 9.327e-04 <= lvl 3.451e-03  [OK]  sumL 0.004 <= lift 9.961 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 3.9e-19  |C_d| 3.909e-19 <= abs 1.600e-23 <= lvl 3.104e-05  [OK]  sumL 0.000 <= lift 39.844 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.1e-19  |C_d| 1.084e-19 <= abs 8.187e-25 <= lvl 6.497e-05  [OK]  sumL 0.000 <= lift 159.377 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.2e-18  |C_d| 1.173e-18 <= abs 3.258e-26 <= lvl 1.414e-04  [OK]  sumL 0.000 <= lift 637.508 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 1.0e-18  |C_d| 9.996e-19 <= abs 1.692e-27 <= lvl 1.970e-04  [OK]  sumL 0.000 <= lift 2550.032 [OK]  maxE2 0.173
+b 38 w 0 G 4 K 10 fam D n 400  max|C_B| 4.0309e-07  (x2^(G/2) 0.000)  idx 121
+   levels |C_d|: d5=4.02e-07 d6=5.61e-09 d7=5.94e-10 d8=5.73e-11 d9=2.71e-12 d10=6.73e-14
+   chain d=5: |S_d-C_d| 4.8e-18  |C_d| 4.016e-07 <= abs 9.430e-07 <= lvl 4.429e-04  [OK]  sumL 0.000 <= lift 9.961 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 8.3e-18  |C_d| 5.608e-09 <= abs 3.568e-08 <= lvl 5.699e-04  [OK]  sumL 0.001 <= lift 39.844 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.2e-17  |C_d| 5.941e-10 <= abs 2.382e-09 <= lvl 1.412e-03  [OK]  sumL 0.002 <= lift 159.377 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 2.3e-17  |C_d| 5.734e-11 <= abs 1.178e-10 <= lvl 3.650e-03  [OK]  sumL 0.007 <= lift 637.508 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 1.8e-17  |C_d| 2.713e-12 <= abs 6.805e-12 <= lvl 8.800e-03  [OK]  sumL 0.019 <= lift 2550.032 [OK]  maxE2 0.173
+b 38 w 0 G 4 K 10 fam P n 1  max|C_B| 1.7678e-01  (x2^(G/2) 0.707)  idx 0
+   levels |C_d|: d5=3.47e-18 d6=1.77e-01 d7=3.93e-17 d8=8.89e-17 d9=3.61e-16 d10=1.55e-16
+   chain d=5: |S_d-C_d| 3.5e-18  |C_d| 3.469e-18 <= abs 9.796e-24 <= lvl 1.591e-05  [OK]  sumL 0.000 <= lift 5.358 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 3.7e-15  |C_d| 1.768e-01 <= abs 1.768e-01 <= lvl 7.779e-01  [OK]  sumL 1.000 <= lift 21.433 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 3.9e-17  |C_d| 3.925e-17 <= abs 1.418e-24 <= lvl 8.608e-05  [OK]  sumL 0.000 <= lift 85.730 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 8.9e-17  |C_d| 8.886e-17 <= abs 5.922e-26 <= lvl 1.432e-04  [OK]  sumL 0.000 <= lift 342.921 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 3.6e-16  |C_d| 3.608e-16 <= abs 3.037e-27 <= lvl 3.888e-04  [OK]  sumL 0.001 <= lift 1371.684 [OK]  maxE2 0.173
+b 38 w 0 G 4 K 10 fam Q n 2  max|C_B| 2.5000e-01  (x2^(G/2) 1.000)  idx 0
+   levels |C_d|: d5=4.37e-24 d6=2.50e-01 d7=5.56e-17 d8=1.84e-18 d9=9.22e-19 d10=4.61e-19
+   chain d=5: |S_d-C_d| 1.3e-30  |C_d| 4.372e-24 <= abs 9.796e-24 <= lvl 1.591e-05  [OK]  sumL 0.000 <= lift 5.358 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 4.8e-15  |C_d| 2.500e-01 <= abs 2.500e-01 <= lvl 7.779e-01  [OK]  sumL 1.000 <= lift 21.433 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 5.6e-17  |C_d| 5.563e-17 <= abs 9.156e-25 <= lvl 8.608e-05  [OK]  sumL 0.000 <= lift 85.730 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.8e-18  |C_d| 1.843e-18 <= abs 5.922e-26 <= lvl 1.432e-04  [OK]  sumL 0.000 <= lift 342.921 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 9.2e-19  |C_d| 9.216e-19 <= abs 3.037e-27 <= lvl 3.888e-04  [OK]  sumL 0.001 <= lift 1371.684 [OK]  maxE2 0.173
+b 38 w 0 G 4 K 10 fam R n 6  max|C_B| 9.9753e-20  (x2^(G/2) 0.000)  idx 0
+   levels |C_d|: d5=8.17e-20 d6=3.05e-21 d7=7.54e-21 d8=1.56e-20 d9=3.08e-20 d10=4.13e-20
+   chain d=5: |S_d-C_d| 1.5e-17  |C_d| 8.174e-20 <= abs 1.531e-17 <= lvl 9.250e-01  [OK]  sumL 1.000 <= lift 5.358 [OK]  maxE2 0.498
+   chain d=6: |S_d-C_d| 3.0e-21  |C_d| 3.054e-21 <= abs 1.385e-23 <= lvl 5.350e-05  [OK]  sumL 0.000 <= lift 21.433 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 7.5e-21  |C_d| 7.540e-21 <= abs 7.016e-25 <= lvl 8.608e-05  [OK]  sumL 0.000 <= lift 85.730 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.6e-20  |C_d| 1.562e-20 <= abs 3.329e-26 <= lvl 1.432e-04  [OK]  sumL 0.000 <= lift 342.921 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 3.1e-20  |C_d| 3.075e-20 <= abs 4.393e-27 <= lvl 3.888e-04  [OK]  sumL 0.001 <= lift 1371.684 [OK]  maxE2 0.173
+b 38 w 0 G 5 K 11 fam A n 293  max|C_B| 1.4337e-09  (x2^(G/2) 0.000)  idx 255
+   levels |C_d|: d6=1.43e-09 d7=3.37e-12 d8=3.00e-12 d9=1.37e-13 d10=2.81e-15 d11=1.29e-15
+   chain d=6: |S_d-C_d| 2.7e-16  |C_d| 1.434e-09 <= abs 3.225e-09 <= lvl 1.484e-06  [OK]  sumL 0.000 <= lift 5.764 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.6e-16  |C_d| 3.371e-12 <= abs 6.672e-11 <= lvl 2.553e-06  [OK]  sumL 0.000 <= lift 23.058 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 2.6e-16  |C_d| 3.005e-12 <= abs 1.078e-11 <= lvl 9.534e-06  [OK]  sumL 0.000 <= lift 92.230 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 3.2e-16  |C_d| 1.369e-13 <= abs 7.931e-13 <= lvl 1.813e-05  [OK]  sumL 0.000 <= lift 368.920 [OK]  maxE2 0.173
+b 38 w 0 G 5 K 11 fam B n 32  max|C_B| 6.2221e-05  (x2^(G/2) 0.000)  idx 0
+   levels |C_d|: d6=6.22e-05 d7=5.42e-20 d8=7.02e-20 d9=2.58e-19 d10=2.71e-19 d11=6.78e-20
+   chain d=6: |S_d-C_d| 2.8e-18  |C_d| 6.222e-05 <= abs 9.434e-05 <= lvl 4.151e-04  [OK]  sumL 0.001 <= lift 10.716 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 5.4e-20  |C_d| 5.424e-20 <= abs 1.143e-24 <= lvl 2.625e-06  [OK]  sumL 0.000 <= lift 42.865 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 7.0e-20  |C_d| 7.017e-20 <= abs 7.032e-26 <= lvl 4.886e-06  [OK]  sumL 0.000 <= lift 171.461 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 2.6e-19  |C_d| 2.577e-19 <= abs 1.931e-27 <= lvl 9.123e-06  [OK]  sumL 0.000 <= lift 685.842 [OK]  maxE2 0.173
+b 38 w 0 G 5 K 11 fam b n 32  max|C_B| 1.3565e-06  (x2^(G/2) 0.000)  idx 0
+   levels |C_d|: d6=1.36e-06 d7=2.12e-22 d8=2.37e-21 d9=4.29e-21 d10=9.05e-21 d11=2.47e-20
+   chain d=6: |S_d-C_d| 1.7e-19  |C_d| 1.356e-06 <= abs 3.040e-06 <= lvl 1.341e-05  [OK]  sumL 0.000 <= lift 7.860 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 2.1e-22  |C_d| 2.118e-22 <= abs 6.445e-25 <= lvl 1.530e-06  [OK]  sumL 0.000 <= lift 31.438 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 2.4e-21  |C_d| 2.368e-21 <= abs 2.982e-26 <= lvl 3.407e-06  [OK]  sumL 0.000 <= lift 125.753 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 4.3e-21  |C_d| 4.288e-21 <= abs 1.777e-27 <= lvl 7.826e-06  [OK]  sumL 0.000 <= lift 503.012 [OK]  maxE2 0.173
+b 38 w 0 G 5 K 11 fam C n 160  max|C_B| 6.2221e-05  (x2^(G/2) 0.000)  idx 0
+   levels |C_d|: d6=6.22e-05 d7=5.42e-20 d8=7.02e-20 d9=2.58e-19 d10=2.71e-19 d11=6.78e-20
+   chain d=6: |S_d-C_d| 2.8e-18  |C_d| 6.222e-05 <= abs 9.434e-05 <= lvl 4.151e-04  [OK]  sumL 0.001 <= lift 10.716 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 5.4e-20  |C_d| 5.424e-20 <= abs 1.143e-24 <= lvl 2.625e-06  [OK]  sumL 0.000 <= lift 42.865 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 7.0e-20  |C_d| 7.017e-20 <= abs 7.032e-26 <= lvl 4.886e-06  [OK]  sumL 0.000 <= lift 171.461 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 2.6e-19  |C_d| 2.577e-19 <= abs 1.931e-27 <= lvl 9.123e-06  [OK]  sumL 0.000 <= lift 685.842 [OK]  maxE2 0.173
+b 38 w 0 G 5 K 11 fam D n 400  max|C_B| 6.3469e-09  (x2^(G/2) 0.000)  idx 17
+   levels |C_d|: d6=6.32e-09 d7=7.95e-11 d8=7.35e-12 d9=7.51e-14 d10=4.85e-15 d11=1.50e-16
+   chain d=6: |S_d-C_d| 8.7e-19  |C_d| 6.316e-09 <= abs 1.994e-08 <= lvl 1.539e-06  [OK]  sumL 0.000 <= lift 10.716 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.8e-18  |C_d| 7.954e-11 <= abs 1.926e-10 <= lvl 2.551e-06  [OK]  sumL 0.000 <= lift 42.865 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.2e-18  |C_d| 7.348e-12 <= abs 1.746e-11 <= lvl 1.047e-05  [OK]  sumL 0.000 <= lift 171.461 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 1.5e-18  |C_d| 7.512e-14 <= abs 4.059e-13 <= lvl 1.056e-05  [OK]  sumL 0.000 <= lift 685.842 [OK]  maxE2 0.173
+b 38 w 0 G 5 K 11 fam P n 1  max|C_B| 1.2500e-01  (x2^(G/2) 0.707)  idx 0
+   levels |C_d|: d6=1.15e-25 d7=1.25e-01 d8=5.72e-17 d9=7.85e-17 d10=3.34e-16 d11=4.32e-16
+   chain d=6: |S_d-C_d| 1.2e-25  |C_d| 1.150e-25 <= abs 4.153e-25 <= lvl 8.019e-07  [OK]  sumL 0.000 <= lift 5.764 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 2.4e-15  |C_d| 1.250e-01 <= abs 1.250e-01 <= lvl 6.541e-01  [OK]  sumL 1.000 <= lift 23.058 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 5.7e-17  |C_d| 5.722e-17 <= abs 2.453e-26 <= lvl 5.085e-06  [OK]  sumL 0.000 <= lift 92.230 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 7.9e-17  |C_d| 7.850e-17 <= abs 1.012e-27 <= lvl 8.479e-06  [OK]  sumL 0.000 <= lift 368.920 [OK]  maxE2 0.173
+b 38 w 0 G 5 K 11 fam Q n 2  max|C_B| 1.2500e-01  (x2^(G/2) 0.707)  idx 1
+   levels |C_d|: d6=6.06e-27 d7=0.00e+00 d8=1.25e-01 d9=1.94e-16 d10=3.47e-16 d11=1.80e-16
+   chain d=6: |S_d-C_d| 6.1e-27  |C_d| 6.055e-27 <= abs 1.395e-26 <= lvl 3.916e-07  [OK]  sumL 0.000 <= lift 5.764 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.2e-42  |C_d| 0.000e+00 <= abs 3.940e-42 <= lvl 1.512e-06  [OK]  sumL 0.000 <= lift 23.058 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 3.4e-15  |C_d| 1.250e-01 <= abs 1.250e-01 <= lvl 5.500e-01  [OK]  sumL 1.000 <= lift 92.230 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 1.9e-16  |C_d| 1.943e-16 <= abs 3.366e-27 <= lvl 8.479e-06  [OK]  sumL 0.000 <= lift 368.920 [OK]  maxE2 0.173
+b 38 w 0 G 5 K 11 fam R n 6  max|C_B| 1.4925e-19  (x2^(G/2) 0.000)  idx 1
+   levels |C_d|: d6=1.49e-19 d7=1.84e-22 d8=1.22e-22 d9=1.35e-22 d10=8.88e-23 d11=5.56e-22
+   chain d=6: |S_d-C_d| 1.5e-17  |C_d| 1.491e-19 <= abs 1.531e-17 <= lvl 7.778e-01  [OK]  sumL 1.000 <= lift 5.764 [OK]  maxE2 0.353
+   chain d=7: |S_d-C_d| 1.8e-22  |C_d| 1.839e-22 <= abs 7.517e-31 <= lvl 2.697e-06  [OK]  sumL 0.000 <= lift 23.058 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.2e-22  |C_d| 1.220e-22 <= abs 5.586e-26 <= lvl 5.085e-06  [OK]  sumL 0.000 <= lift 92.230 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 1.3e-22  |C_d| 1.350e-22 <= abs 3.442e-27 <= lvl 8.479e-06  [OK]  sumL 0.000 <= lift 368.920 [OK]  maxE2 0.173
+b 38 w 0 G 6 K 12 fam A n 293  max|C_B| 1.3444e-11  (x2^(G/2) 0.000)  idx 254
+   levels |C_d|: d7=1.63e-11 d8=2.99e-12 d9=1.25e-13 d10=3.47e-15 d11=1.90e-15 d12=1.60e-16
+   chain d=7: |S_d-C_d| 3.9e-18  |C_d| 1.630e-11 <= abs 3.158e-11 <= lvl 8.079e-08  [OK]  sumL 0.000 <= lift 6.201 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.8e-17  |C_d| 2.989e-12 <= abs 8.072e-12 <= lvl 4.017e-07  [OK]  sumL 0.000 <= lift 24.806 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 3.5e-17  |C_d| 1.249e-13 <= abs 7.236e-13 <= lvl 1.387e-06  [OK]  sumL 0.000 <= lift 99.223 [OK]  maxE2 0.173
+b 38 w 0 G 6 K 12 fam B n 64  max|C_B| 9.5917e-07  (x2^(G/2) 0.000)  idx 1
+   levels |C_d|: d7=9.59e-07 d8=1.33e-21 d9=2.06e-21 d10=2.94e-21 d11=2.32e-21 d12=1.30e-20
+   chain d=7: |S_d-C_d| 6.1e-20  |C_d| 9.592e-07 <= abs 2.496e-06 <= lvl 1.306e-05  [OK]  sumL 0.000 <= lift 11.529 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.3e-21  |C_d| 1.327e-21 <= abs 3.237e-26 <= lvl 8.845e-08  [OK]  sumL 0.000 <= lift 46.115 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 2.1e-21  |C_d| 2.056e-21 <= abs 2.665e-27 <= lvl 2.913e-07  [OK]  sumL 0.000 <= lift 184.460 [OK]  maxE2 0.173
+b 38 w 0 G 6 K 12 fam b n 64  max|C_B| 5.0483e-08  (x2^(G/2) 0.000)  idx 0
+   levels |C_d|: d7=5.05e-08 d8=1.32e-22 d9=5.98e-23 d10=1.39e-22 d11=9.20e-22 d12=1.01e-21
+   chain d=7: |S_d-C_d| 2.6e-19  |C_d| 5.048e-08 <= abs 1.289e-07 <= lvl 6.762e-07  [OK]  sumL 0.000 <= lift 8.455 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.3e-22  |C_d| 1.325e-22 <= abs 3.201e-26 <= lvl 8.991e-08  [OK]  sumL 0.000 <= lift 33.822 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 6.0e-23  |C_d| 5.980e-23 <= abs 1.558e-27 <= lvl 2.184e-07  [OK]  sumL 0.000 <= lift 135.287 [OK]  maxE2 0.173
+b 38 w 0 G 6 K 12 fam C n 160  max|C_B| 9.5917e-07  (x2^(G/2) 0.000)  idx 1
+   levels |C_d|: d7=9.59e-07 d8=1.33e-21 d9=2.06e-21 d10=2.94e-21 d11=2.32e-21 d12=1.30e-20
+   chain d=7: |S_d-C_d| 6.1e-20  |C_d| 9.592e-07 <= abs 2.496e-06 <= lvl 1.306e-05  [OK]  sumL 0.000 <= lift 11.529 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.3e-21  |C_d| 1.327e-21 <= abs 3.237e-26 <= lvl 8.845e-08  [OK]  sumL 0.000 <= lift 46.115 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 2.1e-21  |C_d| 2.056e-21 <= abs 2.665e-27 <= lvl 2.913e-07  [OK]  sumL 0.000 <= lift 184.460 [OK]  maxE2 0.173
+b 38 w 0 G 6 K 12 fam D n 400  max|C_B| 3.4500e-11  (x2^(G/2) 0.000)  idx 356
+   levels |C_d|: d7=3.35e-11 d8=2.10e-12 d9=3.75e-14 d10=7.86e-15 d11=1.01e-15 d12=7.17e-17
+   chain d=7: |S_d-C_d| 2.8e-21  |C_d| 3.349e-11 <= abs 7.258e-11 <= lvl 9.733e-08  [OK]  sumL 0.000 <= lift 15.719 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 1.6e-20  |C_d| 2.101e-12 <= abs 6.872e-12 <= lvl 4.313e-07  [OK]  sumL 0.000 <= lift 62.877 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 4.5e-21  |C_d| 3.745e-14 <= abs 4.518e-13 <= lvl 1.219e-06  [OK]  sumL 0.000 <= lift 251.506 [OK]  maxE2 0.173
+b 38 w 0 G 6 K 12 fam P n 1  max|C_B| 8.8388e-02  (x2^(G/2) 0.707)  idx 0
+   levels |C_d|: d7=3.08e-33 d8=8.84e-02 d9=2.86e-17 d10=1.52e-16 d11=6.94e-17 d12=8.58e-17
+   chain d=7: |S_d-C_d| 6.1e-27  |C_d| 3.081e-33 <= abs 1.735e-26 <= lvl 3.983e-08  [OK]  sumL 0.000 <= lift 6.201 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 2.4e-15  |C_d| 8.839e-02 <= abs 8.839e-02 <= lvl 5.500e-01  [OK]  sumL 1.000 <= lift 24.806 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 2.9e-17  |C_d| 2.861e-17 <= abs 2.895e-27 <= lvl 2.139e-07  [OK]  sumL 0.000 <= lift 99.223 [OK]  maxE2 0.173
+b 38 w 0 G 6 K 12 fam Q n 2  max|C_B| 1.2500e-01  (x2^(G/2) 1.000)  idx 1
+   levels |C_d|: d7=0.00e+00 d8=3.19e-28 d9=1.25e-01 d10=1.39e-17 d11=1.39e-16 d12=1.39e-17
+   chain d=7: |S_d-C_d| 2.3e-44  |C_d| 0.000e+00 <= abs 9.370e-44 <= lvl 4.751e-08  [OK]  sumL 0.000 <= lift 6.201 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 2.9e-31  |C_d| 3.189e-28 <= abs 1.012e-27 <= lvl 6.360e-08  [OK]  sumL 0.000 <= lift 24.806 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 4.0e-15  |C_d| 1.250e-01 <= abs 1.250e-01 <= lvl 4.625e-01  [OK]  sumL 1.000 <= lift 99.223 [OK]  maxE2 0.173
+b 38 w 0 G 6 K 12 fam R n 6  max|C_B| 6.0590e-20  (x2^(G/2) 0.000)  idx 0
+   levels |C_d|: d7=6.06e-20 d8=8.27e-24 d9=8.27e-24 d10=4.96e-24 d11=3.31e-24 d12=0.00e+00
+   chain d=7: |S_d-C_d| 7.7e-18  |C_d| 6.060e-20 <= abs 7.654e-18 <= lvl 6.541e-01  [OK]  sumL 1.000 <= lift 6.201 [OK]  maxE2 0.250
+   chain d=8: |S_d-C_d| 8.3e-24  |C_d| 8.272e-24 <= abs 2.453e-26 <= lvl 1.340e-07  [OK]  sumL 0.000 <= lift 24.806 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 8.3e-24  |C_d| 8.272e-24 <= abs 1.253e-27 <= lvl 2.139e-07  [OK]  sumL 0.000 <= lift 99.223 [OK]  maxE2 0.173
+b 38 w 0 G 7 K 13 fam A n 293  max|C_B| 2.7102e-12  (x2^(G/2) 0.000)  idx 1
+   levels |C_d|: d8=2.60e-12 d9=1.18e-13 d10=2.51e-15 d11=5.58e-16 d12=4.74e-16 d13=2.81e-15
+   chain d=8: |S_d-C_d| 8.0e-17  |C_d| 2.597e-12 <= abs 9.320e-12 <= lvl 6.065e-09  [OK]  sumL 0.000 <= lift 6.672 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 1.8e-16  |C_d| 1.181e-13 <= abs 6.854e-13 <= lvl 1.239e-08  [OK]  sumL 0.000 <= lift 26.686 [OK]  maxE2 0.173
+b 38 w 0 G 7 K 13 fam B n 128  max|C_B| 8.6179e-08  (x2^(G/2) 0.000)  idx 3
+   levels |C_d|: d8=8.62e-08 d9=2.78e-22 d10=6.77e-23 d11=1.64e-21 d12=9.26e-22 d13=3.18e-22
+   chain d=8: |S_d-C_d| 5.9e-20  |C_d| 8.618e-08 <= abs 1.598e-07 <= lvl 9.943e-07  [OK]  sumL 0.000 <= lift 12.403 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 2.8e-22  |C_d| 2.780e-22 <= abs 1.607e-27 <= lvl 5.222e-09  [OK]  sumL 0.000 <= lift 49.611 [OK]  maxE2 0.173
+b 38 w 0 G 7 K 13 fam b n 128  max|C_B| 1.8788e-09  (x2^(G/2) 0.000)  idx 1
+   levels |C_d|: d8=1.88e-09 d9=2.27e-24 d10=4.35e-24 d11=1.51e-24 d12=2.07e-25 d13=4.14e-25
+   chain d=8: |S_d-C_d| 3.5e-20  |C_d| 1.879e-09 <= abs 5.382e-09 <= lvl 3.358e-08  [OK]  sumL 0.000 <= lift 9.097 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 2.3e-24  |C_d| 2.275e-24 <= abs 1.133e-27 <= lvl 3.800e-09  [OK]  sumL 0.000 <= lift 36.386 [OK]  maxE2 0.173
+b 38 w 0 G 7 K 13 fam C n 160  max|C_B| 8.6179e-08  (x2^(G/2) 0.000)  idx 3
+   levels |C_d|: d8=8.62e-08 d9=2.78e-22 d10=6.77e-23 d11=1.64e-21 d12=9.26e-22 d13=3.18e-22
+   chain d=8: |S_d-C_d| 5.9e-20  |C_d| 8.618e-08 <= abs 1.598e-07 <= lvl 9.943e-07  [OK]  sumL 0.000 <= lift 12.403 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 2.8e-22  |C_d| 2.780e-22 <= abs 1.607e-27 <= lvl 5.222e-09  [OK]  sumL 0.000 <= lift 49.611 [OK]  maxE2 0.173
+b 38 w 0 G 7 K 13 fam D n 400  max|C_B| 2.7351e-10  (x2^(G/2) 0.000)  idx 91
+   levels |C_d|: d8=2.73e-10 d9=3.54e-13 d10=1.49e-13 d11=6.49e-15 d12=9.35e-17 d13=6.43e-17
+   chain d=8: |S_d-C_d| 1.1e-17  |C_d| 2.733e-10 <= abs 6.147e-10 <= lvl 1.653e-08  [OK]  sumL 0.000 <= lift 9.097 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 1.0e-17  |C_d| 3.535e-13 <= abs 3.404e-12 <= lvl 2.406e-08  [OK]  sumL 0.000 <= lift 36.386 [OK]  maxE2 0.173
+b 38 w 0 G 7 K 13 fam P n 1  max|C_B| 6.2500e-02  (x2^(G/2) 0.707)  idx 0
+   levels |C_d|: d8=1.59e-28 d9=6.25e-02 d10=5.59e-17 d11=8.36e-17 d12=2.43e-16 d13=2.01e-16
+   chain d=8: |S_d-C_d| 1.6e-28  |C_d| 1.591e-28 <= abs 7.159e-28 <= lvl 1.955e-09  [OK]  sumL 0.000 <= lift 6.672 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 2.0e-15  |C_d| 6.250e-02 <= abs 6.250e-02 <= lvl 4.625e-01  [OK]  sumL 1.000 <= lift 26.686 [OK]  maxE2 0.173
+b 38 w 0 G 7 K 13 fam Q n 2  max|C_B| 1.2500e-01  (x2^(G/2) 1.414)  idx 0
+   levels |C_d|: d8=3.18e-28 d9=1.25e-01 d10=6.93e-19 d11=1.53e-16 d12=2.78e-17 d13=1.39e-17
+   chain d=8: |S_d-C_d| 5.2e-31  |C_d| 3.182e-28 <= abs 1.012e-27 <= lvl 1.955e-09  [OK]  sumL 0.000 <= lift 6.672 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 4.0e-15  |C_d| 1.250e-01 <= abs 1.250e-01 <= lvl 4.625e-01  [OK]  sumL 1.000 <= lift 26.686 [OK]  maxE2 0.173
+b 38 w 0 G 7 K 13 fam R n 6  max|C_B| 1.0183e-24  (x2^(G/2) 0.000)  idx 1
+   levels |C_d|: d8=5.20e-25 d9=3.88e-25 d10=9.03e-25 d11=4.42e-25 d12=7.96e-24 d13=7.34e-24
+   chain d=8: |S_d-C_d| 7.7e-18  |C_d| 5.196e-25 <= abs 7.654e-18 <= lvl 5.500e-01  [OK]  sumL 1.000 <= lift 6.672 [OK]  maxE2 0.177
+   chain d=9: |S_d-C_d| 3.9e-25  |C_d| 3.877e-25 <= abs 2.025e-27 <= lvl 6.575e-09  [OK]  sumL 0.000 <= lift 26.686 [OK]  maxE2 0.173
