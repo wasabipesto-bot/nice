@@ -1,0 +1,29 @@
+C0=1 eta=0.050: (b2) needs ln b >= 141.3; (b6) as stated needs ln b <= 3.162e+04; (b2),(b5),(b6) jointly: x in [354.8, 3.162e+04]; with (b6) corrected to ^2 <= b^3: x >= 354.8 (up to the grid end 1e13)
+C0=1 eta=0.010: (b2) needs ln b >= 707.9; (b6) as stated needs ln b <= 1.585e+05; (b2),(b5),(b6) jointly: x in [1778, 1.585e+05]; with (b6) corrected to ^2 <= b^3: x >= 1778 (up to the grid end 1e13)
+C0=100 eta=0.050: (b2) needs ln b >= 1.413e+04; (b6) as stated needs ln b <= 3.162e+04; (b2),(b5),(b6) jointly: EMPTY; with (b6) corrected to ^2 <= b^3: x >= 3.548e+04 (up to the grid end 1e13)
+C0=100 eta=0.010: (b2) needs ln b >= 7.079e+04; (b6) as stated needs ln b <= 1.585e+05; (b2),(b5),(b6) jointly: EMPTY; with (b6) corrected to ^2 <= b^3: x >= 1.778e+05 (up to the grid end 1e13)
+C0=250 eta=0.050: (b2) needs ln b >= 3.548e+04; (b6) as stated needs ln b <= 3.162e+04; (b2),(b5),(b6) jointly: EMPTY; with (b6) corrected to ^2 <= b^3: x >= 8.913e+04 (up to the grid end 1e13)
+C0=250 eta=0.010: (b2) needs ln b >= 1.778e+05; (b6) as stated needs ln b <= 1.585e+05; (b2),(b5),(b6) jointly: EMPTY; with (b6) corrected to ^2 <= b^3: x >= 4.467e+05 (up to the grid end 1e13)
+C0=300 eta=0.050: (b2) needs ln b >= 4.467e+04; (b6) as stated needs ln b <= 3.162e+04; (b2),(b5),(b6) jointly: EMPTY; with (b6) corrected to ^2 <= b^3: x >= 1.122e+05 (up to the grid end 1e13)
+C0=300 eta=0.010: (b2) needs ln b >= 2.239e+05; (b6) as stated needs ln b <= 1.585e+05; (b2),(b5),(b6) jointly: EMPTY; with (b6) corrected to ^2 <= b^3: x >= 5.623e+05 (up to the grid end 1e13)
+C0=100000000 eta=0.050: (b2) needs ln b >= 1.413e+10; (b6) as stated needs ln b <= 3.162e+04; (b2),(b5),(b6) jointly: EMPTY; with (b6) corrected to ^2 <= b^3: x >= 3.548e+10 (up to the grid end 1e13)
+C0=100000000 eta=0.010: (b2) needs ln b >= 7.079e+10; (b6) as stated needs ln b <= 1.585e+05; (b2),(b5),(b6) jointly: EMPTY; with (b6) corrected to ^2 <= b^3: x >= 1.778e+11 (up to the grid end 1e13)
+C0=100000001 eta=0.050: (b2) needs ln b >= 1.413e+10; (b6) as stated needs ln b <= 3.162e+04; (b2),(b5),(b6) jointly: EMPTY; with (b6) corrected to ^2 <= b^3: x >= 3.548e+10 (up to the grid end 1e13)
+C0=100000001 eta=0.010: (b2) needs ln b >= 7.079e+10; (b6) as stated needs ln b <= 1.585e+05; (b2),(b5),(b6) jointly: EMPTY; with (b6) corrected to ^2 <= b^3: x >= 1.778e+11 (up to the grid end 1e13)
+
+Closed forms: (b2) <=> ln b >= 4 C0/(0.6 eta) = 6.67 C0/eta;  (b6) <=> (G/1000) ln b <= b - 3 - ln 2 approx, i.e.
+ln b <= 1000/(0.6 eta) = 1667/eta. Jointly satisfiable iff C0 <= 250 (to first order).
+
+eta=1/20, ln b = 1e+03: ln[b^0.85 (3+ln(2B+2))^2] = 2843 vs ln b^4 = 4000: ok
+eta=1/20, ln b = 1e+05: ln[b^0.85 (3+ln(2B+2))^2] = 2.85e+05 vs ln b^4 = 4e+05: ok
+eta=1/20, ln b = 1e+08: ln[b^0.85 (3+ln(2B+2))^2] = 2.85e+08 vs ln b^4 = 4e+08: ok
+eta=1/20, ln b = 1e+09: ln[b^0.85 (3+ln(2B+2))^2] = 2.85e+09 vs ln b^4 = 4e+09: ok
+eta=1/20, ln b = 1e+12: ln[b^0.85 (3+ln(2B+2))^2] = 2.85e+12 vs ln b^4 = 4e+12: ok
+
+Part 1: eta=1/20, rho=1.563e-09: H(rho/2)+(rho/2)ln2 = 1.771e-08, (0.06 eta - rho/2) ln 2 = 0.002079: holds
+Part 1: eta=1/20, rho=0.000378: H(rho/2)+(rho/2)ln2 = 0.00194, (0.06 eta - rho/2) ln 2 = 0.001948: holds
+Part 1: eta=1/20, rho=0.00038: H(rho/2)+(rho/2)ln2 = 0.00195, (0.06 eta - rho/2) ln 2 = 0.001948: fails
+Sum_(k>=0) 2^(-k/40) = 58.2092 (the report writes <= 58)
+1/(1 - 2^(-3/20)) = 10.1266 (the report uses 11)
+e^(2 sqrt2 G/b) with G/b <= 0.6/20 = 1.0886 (the report: <= e^0.09)
+delta <= 16 rho b/(7*0.59 eta b) = 3.8741 rho/eta (report 3.9); at rho = eps eta/8: 0.4843 eps <= eps/2

@@ -15,9 +15,10 @@ program before an independent referee has read it. Nothing about the existence o
   with |T| ≤ ρb (ρ ≤ εη/8, ε the margin below 5/32), the contribution of the major boxes with odd-part denominator q ≤ H and excess dyadic depth
   d > G − w is at most **C·b⁴·2^(|T|/2)·2^(−κG)** for every **κ < 5/32 = 0.15625** (the sketch claimed 0.116; the gain is
   an exponent 1/4 in place of 1/5 in the complete cubic sums, Lemma 9). It holds even with a different phased character
-  at each non-exceptional position. The threshold b₀ is given by explicit inequalities (§3.0) and is not evaluated.
+  at each non-exceptional position. The threshold b₀ is given by explicit inequalities (§3.0: (b1)–(b7), with (b6)
+  corrected and (b7) added after the referee) and is not evaluated.
 - **By-products, proved here with the same lemmas [V, to be refereed with Part 3]:** the cleared boxes (q ≤ H,
-  d ≤ G − w) contribute at most b^(−G/2) (Lemma 4); the boxes with q > H at most e^(−100b) (Corollary 3A); the
+  d ≤ G − w) contribute at most b^(−G/2) (Lemma 4, under (b7)); the boxes with q > H at most e^(−100b) (Corollary 3A); the
   replacement and completion errors are below 2^(−G) (Steps 3, 4).
 - **Not checked:** the minor arcs, i.e. the bound (42) for the exponential sum off the boxes and its use against the
   full-word ℓ¹ mass (Lemma 16). Hence **(20) is NOT proved here**: it follows from this report's lemmas plus Lemma 16.
@@ -37,14 +38,14 @@ L = ⌊(b+3)/5⌋, G = ⌊3ηL⌋ (the guard), H = ⌊e^(C₀b)⌋ (the height),
 A_b = {n : len n² + len n³ = b, n² + n³ ≡ b(b−1)/2 mod (b−1)}. A band 𝔟 ⊂ A_b: fixed L₂ = len n², L₃ = b − L₂; it is
 an interval J intersected with the admissible classes mod b − 1. Widths W_j = L_j − 2G; the core of n^j is
 y_j(n) = ⌊n^j/b^G⌋ mod b^(W_j). The word w(n) lists the digits of n² (least significant first), then those of n³.
-A **test** is F = ∏_(p<b) f_p(w_p) with |f_p| ≤ 1; on a band it splits as F = O_F(n)·M₂(y₁)M₃(y₂) (guard positions,
+A **test** is F = ∏_(p<b) f_p(w_p) with |f_p| ≤ 1; on a band it splits as F = O_F(n)·M₂(y₂)M₃(y₃) (guard positions,
 core positions). For M on [0, b^W): M̃(x) = b^(−W) Σ_(z<b^W) M(z)e(−xz); P_Θ M(y) = Σ_(θ∈Θ) M̃(θ)e(θy).
 **The functional** `functional p b (wordProduct F)` is
-  D(F) = |A_b|^(−1) Σ_(n∈A_b) O_F(n)·[M₂(y₁)M₃(y₂) − (P_Θ M₂)(y₁)(P_Θ M₃)(y₂)].
+  D(F) = |A_b|^(−1) Σ_(n∈A_b) O_F(n)·[M₂(y₂)M₃(y₃) − (P_Θ M₂)(y₂)(P_Θ M₃)(y₃)].
 *Proof that this is the Lean object [V].* The Lean model term is Σ_z weight(n, z)F(rewritten n z), with weight the
-kernel Σ_(θ,θ'∈Θ) cos 2π(θ(y₁−z₁) + θ'(y₂−z₂))/b^(W₂+W₃), and `rewritten` keeps the G low and the high digits and puts
-the W_j digits of z_j in the core. By the symmetry of Θ mod 1 the cosine sum equals Σ e(θ(y₁−z₁) + θ'(y₂−z₂)); summing
-over z gives O_F(n)·Σ_(θ,θ') M̃₂(θ)M̃₃(θ')e(θy₁ + θ'y₂) = O_F(n)(P_ΘM₂)(y₁)(P_ΘM₃)(y₂). ∎
+kernel Σ_(θ,θ'∈Θ) cos 2π(θ(y₂−z₂) + θ'(y₃−z₃))/b^(W₂+W₃), and `rewritten` keeps the G low and the high digits and puts
+the W_j digits of z_j in the core. By the symmetry of Θ mod 1 the cosine sum equals Σ e(θ(y₂−z₂) + θ'(y₃−z₃)); summing
+over z gives O_F(n)·Σ_(θ,θ') M̃₂(θ)M̃₃(θ')e(θy₂ + θ'y₃) = O_F(n)(P_ΘM₂)(y₂)(P_ΘM₃)(y₃). ∎
 **The class 𝒞(ρ):** tests with f_p = χ for every p ∉ T, |T| ≤ ρb, χ(d) = ξe(βd), |ξ| = 1, β real (the Lean `Phased`,
 with β' = 2πβ). 𝒞*(ρ): the same with a phased χ_p that may depend on p.
 
@@ -99,7 +100,7 @@ c_p := 1 + √2/b if f_p is phased, √2 otherwise.
    because Θ² is a product set. Exact, no hypothesis. ∎ (K2's first half does not fire.)
 2. A box: θ = (θ₂, θ₃) ∈ (ℚ/ℤ)² with denominators coprime to b and lcd q ≤ B; l_j mod b^w; 0 ≤ d ≤ log₂B; (a₂, a₃)
    mod 2^d not both even (zero if d = 0); centre r_j = θ_j + (l_j + a_j2^(−d))b^(−w); box = {k : |k_j − D_jr_j| ≤ B}.
-   Needs ℓ^w > B. *Proof:* a rational splits uniquely into a part with denominator coprime to b and a b-smooth part
+   Needs ℓ^w > B and D_min > 2B⁵b^(2w) (both in (b1)). *Proof:* a rational splits uniquely into a part with denominator coprime to b and a b-smooth part
    (CRT); ℓ-part ≤ B < ℓ^w, so b^w·(smooth part) has a pure 2-power denominator 2^d ≤ B, giving l and a, with d the larger
    depth. Centres have denominators ≤ B²b^w, so distinct centres differ by ≥ B^(−4)b^(−2w) > 2B/D_j. ∎
    Cleared: q ≤ H, d ≤ G − w. Case A: q > H. Case B: q ≤ H, d > G − w. Minor: not in a box.
@@ -111,7 +112,7 @@ c_p := 1 + √2/b if f_p is phased, √2 otherwise.
 4. If q ≤ H and d ≤ G − w then b^G r_j mod 1 = b^Gθ_j ∈ Θ: b^(G−w)l_j ∈ ℤ, b^(G−w)a_j2^(−d) = 2^(G−w−d)ℓ^(G−w)a_j ∈ ℤ,
    and b^Gθ_j has the denominator of θ_j. With Lemma 3 (shift b^Gλ_j/D_j ≤ Bb^(−G−W_j)) each cleared coefficient has
    |Δ| ≤ 3H⁴b^(−W) + 8πH²Bb^(−G); there are ≤ H³·2·4^(G−w)·b^(2w)·(2B+1)² cleared frequency pairs and |N| ≤ |𝔟|, so the
-   cleared part of D is ≤ 300H⁷B³4^G b^(−3G/4) ≤ b^(−G/2) for large b (W_j ≥ G). ∎
+   cleared part of D is ≤ 300H⁷B³4^G b^(−3G/4) ≤ b^(−G/2) by (b7) (W_j ≥ G). ∎
 9. **(Complete cubic sums.)** p prime, k ≥ 1, S = p^(−k)Σ_(m mod p^k) e((Am³ + Cm² + Em)/p^k). (i) If p ∤ A or p ∤ C,
    |S| ≤ 2.2·p^(−k/4). (ii) If p | A, p | C, p ∤ E, then S = 0. (iii) For every M ≥ 1,
    |E_(m mod M) e((Am³+Cm²+Em)/M)| ≤ 2.2^(ω(M))·(M/gcd(M, A, C))^(−1/4).
@@ -169,10 +170,10 @@ that for every b ∈ F₂ with b ≥ b₀ and every test F = ∏ f_p (|f_p| ≤ 
   |S_B(F)| ≤ C·b⁴·2^(|T|/2)·2^(−κG),  S_B(F) := |A_b|^(−1) Σ_𝔟 Σ_(k ∈ Case-B boxes of 𝔟) Ĉ(k)N(k),
 with C an absolute constant.
 
-**§3.0 The threshold b₀ (explicit, not evaluated; b₀ ≥ exp(c·C₀/η) at least).** (b1) ℓ^w > B, w ≥ 1, G ≥ 0.59ηb;
+**§3.0 The threshold b₀ (explicit, not evaluated; b₀ ≥ exp(c·C₀/η) at least).** (b1) ℓ^w > B, D_min > 2B⁵b^(2w), w ≥ 1, G ≥ 0.59ηb;
 (b2) H⁴ ≤ b^G/5 (so Lemma 3 applies, W_j ≥ G); (b3) ⌈log_b(8B³)⌉ ≤ (G − w)/2; (b4) ε_b ≤ ε/2 (then ε_b + δ ≤ ε, as
 δ ≤ 16ρb/(7·0.59ηb) ≤ 3.9ρ/η ≤ ε/2); (b5) 10⁴H⁵B⁸b^(−v) ≤ 2^(−G) and 10⁴H⁴B¹⁰b^(w+6−L) ≤ 2^(−G);
-(b6) 2B + 2 ≤ b^v and (3 + ln(2B+2))² ≤ b².
+(b6) 2B + 2 ≤ b^v and (3 + ln(2B+2))² ≤ b³; (b7) 300H⁷B³4^G ≤ b^(G/4) (for Lemma 4).
 
 **Step 0 (set-up).** Fix a band. Every k in a Case-B box is k_j = D_jr_j + λ_j with parameters (θ, l, d, a) (Lemma 2),
 λ_j ∈ ℤ − D_jr_j, |λ_j| ≤ B. Split the positions of word j into bottom [0, w), mid [w, G), core, hg [G + W_j, L_j − v),
@@ -215,13 +216,13 @@ Bounds: |𝔉₀| ≤ 3·𝓛(x) with x_j = b^wr_j = b^wθ_j + a_j2^(−d) (Lemm
 (Lemma 10b; 2.2^(ω(q)) ≤ d(q)^(1.14) ≤ C₁q^(1/40) [S: d(q) ≪_ε q^ε, Hardy–Wright, Thm 315]). Group θ by lcd q ∈ [Q, 2Q),
 Q = 2^k ≤ H, and use Lemma 13 (valid by (b3)); with ε' := ε_b + δ ≤ ε ≤ 1/10 (b4):
   |X_B|/|𝔟| ≤ C₂·b^(3/4+ε')(3+ln(2B+2))²·e^(2√2G/b)2^(r₀/2)·Σ_Q Q^(−9/40+2ε')·Σ_(d>G−w) 2^(−(d−2w)/4+ε'd) + errors.
-The Q-exponent is ≤ −9/40 + 1/5 = −1/40, so Σ_(k≥0) 2^(−k/40) ≤ 58. The d-sum, d ≥ G − w + 1, w ≤ G/8, 1/4 − ε' ≥ 3/20:
+The Q-exponent is ≤ −9/40 + 1/5 = −1/40, so Σ_(k≥0) 2^(−k/40) ≤ 59. The d-sum, d ≥ G − w + 1, w ≤ G/8, 1/4 − ε' ≥ 3/20:
   Σ_(d>G−w) 2^(−(d−2w)/4 + ε'd) ≤ 2^(w/2)·2^(−(G−w+1)(1/4−ε'))/(1 − 2^(−3/20)) ≤ 11·2^(−G/4 + 3w/4 + ε'G) ≤ 11·2^(−(5/32 − ε')G) ≤ 11·2^(−κG).
-The b-powers: b^(3/4+ε_b+δ)·(3 + ln(2B+2))² ≤ b³ by (b6) and ε' ≤ 1/10; e^(2√2G/b) ≤ e^(0.09). Summing the bands with
+The b-powers: b^(3/4+ε_b+δ)·(3 + ln(2B+2))² ≤ b^(3/4+1/10)·b³ = b^3.85 ≤ b⁴ by (b6) and ε' ≤ 1/10; e^(2√2G/b) ≤ e^(0.09). Summing the bands with
 weights |𝔟|/|A_b| and adding the errors, ≤ 3·2^(−G) ≤ b⁴2^(−κG) after normalisation: |S_B(F)| ≤ C·b⁴·2^(|T|/2)·2^(−κG). ∎
 
-*Constants and dependences.* C is absolute (from 2.2, 3, 58, 11, C₁, 8^(ε')). κ enters through ε (the margin below 5/32);
-ρ enters through δ ≤ 3.9ρ/η; C₀ and η enter only through b₀ (conditions (b1)–(b6)), which is explicit but huge (e.g. (b2)
+*Constants and dependences.* C is absolute (from 2.2, 3, 59, 11, C₁, 8^(ε')). κ enters through ε (the margin below 5/32);
+ρ enters through δ ≤ 3.9ρ/η; C₀ and η enter only through b₀ (conditions (b1)–(b7)), which is explicit but huge (e.g. (b2)
 needs G ln b ≥ 4C₀b + ln 5, i.e. ln b ≳ 7C₀/η). Nothing uses that the masks off T are one common character: 𝒞*(ρ) is
 covered. The exceptional positions enter only through r₀ ≤ |T| (the guard positions in [w, G)).
 
@@ -233,9 +234,13 @@ summation (l and λ inside, absolute values after the n-completion) is essential
 (iv) In Case B the coprime saving q^(−1/4) is needed: without it Lemma 13's (Q²)^(ε_b+δ) with Q up to H = e^(C₀b)
 would cost e^(2(ε_b+δ)C₀b) (the alternative is ρ ≲ η²/C₀ and ln b ≫ C₀ ln ln b/η). No gap remains in Case B [J].
 
-**Corollary 3A (Case A) [V].** Under (b1)–(b6), the boxes with q > H contribute ≤ C b⁴2^(|T|/2)·H^(−1/40)·2^(2ε'w)(2w + 20)
+**Corollary 3A (Case A) [V].** Under (b1)–(b7), the boxes with q > H contribute ≤ C b⁴2^(|T|/2)·H^(−1/40)·2^(2ε'w)(2w + 20)
 ≤ e^(−100b) when C₀ ≥ 10⁸ and b is large: Steps 0–6 verbatim with Q > H/2 (Q-exponent ≤ −1/40), the d-sum now over
-0 ≤ d ≤ log₂B with |E₂| ≤ 2.2 for d ≤ 2w; 2^(|T|/2) ≤ 2^(ρb/2) and H^(−1/40) = e^(−C₀b/40) absorb the rest.
+0 ≤ d ≤ log₂B with |E₂| ≤ 2.2 for d ≤ 2w; 2^(|T|/2) ≤ 2^(ρb/2) and H^(−1/40) = e^(−C₀b/40) absorb the rest. In Case A
+the odd denominators run up to B (Lemma 2 caps q at B), not H, so #θ ≤ B³ in Step 3 and p₀ ≤ B²b^w in Step 4; (b5) as
+printed covers the changed counts: Step 3's error is ≤ 630·H²B⁸log₂(2B)·b^(−v)|𝔟| ≤ 10⁴H⁵B⁸b^(−v)|𝔟| since log₂(2B) ≤ 16H³;
+Step 4's error is ≲ 320·B¹⁰log₂(2B)·b^(w+1) ≤ 5·10³H⁴B¹⁰b^(w+4) ≤ 2^(−G)|A_b| since log₂(2B) ≤ 15H⁴b³. Step 6's
+b-power is b^3.85 ≤ b⁴ by (b6) as corrected.
 
 ## Part 4. Tests (exact integer phases, double precision; programs and outputs in `Z12/s2l-a1/`)
 
@@ -352,7 +357,7 @@ to the low guard are reproduced by the model. **K4 does not fire.**
 3. Lemma 9 at p = 2 (the cases v₂A = 1 and v₂A ≥ 2 with C odd) and the reduction (iii); T1 checks it only to 2⁷.
 4. Whether the Case-B contribution is the right object: it is a sub-sum of the full-word expansion of D; (20) needs
    Lemma 16 (the minor arcs), which is the open part of the sketch and the next leg.
-5. The threshold conditions (b1)–(b6): all are of the form "b large given C₀, η, ρ, κ"; b₀ is not evaluated and is
+5. The threshold conditions (b1)–(b7): all are of the form "b large given C₀, η, ρ, κ"; b₀ is not evaluated and is
    astronomically large (ln b ≳ C₀/η).
 
 ## What was read; machines; slips

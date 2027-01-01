@@ -1,0 +1,19 @@
+== E': Lemma 13 with aligned masks
+INFO b=10 Q=1 d=2 G=7 m=2 r0=0: sum L = 1.0000, bound 11427.0
+INFO b=10 Q=2 d=1 G=7 m=2 r0=0: sum L = 1.0000, bound 11427.0
+INFO b=10 Q=1 d=3 G=9 m=2 r0=0: sum L = 1.0000, bound 20119.1
+INFO b=10 Q=2 d=2 G=9 m=3 r0=0: sum L = 1.0000, bound 799181.8
+INFO b=10 Q=1 d=2 G=7 m=2 r0=1: sum L = 0.2000, bound 161602.9
+INFO b=10 Q=2 d=2 G=9 m=3 r0=1: sum L = 0.2732, bound 11302137.0
+INFO b=14 Q=1 d=2 G=7 m=2 r0=0: sum L = 1.0000, bound 7991.2
+INFO b=14 Q=2 d=1 G=7 m=2 r0=0: sum L = 1.0000, bound 7991.2
+INFO b=14 Q=1 d=3 G=9 m=2 r0=0: sum L = 1.0000, bound 11969.9
+INFO b=14 Q=2 d=2 G=9 m=2 r0=0: sum L = 1.0000, bound 11969.9
+INFO b=14 Q=1 d=2 G=7 m=2 r0=1: sum L = 0.1429, bound 158217.3
+INFO b=14 Q=2 d=2 G=9 m=2 r0=1: sum L = 0.1951, bound 236992.9
+PASS Lemma 13 with aligned masks: max ratio 0.00013 (bound vacuous at toy sizes)
+== D': spacing mutant, block one digit shorter
+INFO b=10: with m-1 digits, 0 cell collisions over 45 cases (the one-point-per-cell claim then fails)
+INFO b=14: with m-1 digits, 60 cell collisions over 45 cases (the one-point-per-cell claim then fails)
+== G': non-phased mask
+INFO chirp e(z^2/2b), b=202: sigma >= 15.14 (sampled) vs 4 + ln b = 9.31, sqrt b = 14.21
