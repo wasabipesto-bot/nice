@@ -1,0 +1,7 @@
+64+36pi^2 in [419.305758439, 419.305758439]
+32+40pi+36pi^2 in [512.969464583, 512.969464583]
+sqrt(16pi^2+1024pi+837) in [64.899187573, 64.899187573]
+C0 = 96+40pi+72pi^2+sqrt(...) in [997.174410595, 997.174410595]
+smallest point b=500010, i=d=50001, gamma*i=100: bound = C0 * b^(-50), log10 in [-281.9502, -281.9502]
+C0*b^(-50) < 2 from b = 2 (for gamma*i = 100; the range starts at 500010)
+end statement exponents: (64+36pi^2)b^(-x/2) + (32+40pi+36pi^2)b^(-x) + sqrt(C)b^(-3x/2) <= C0 b^(-x/2) needs b >= 1, x >= 0

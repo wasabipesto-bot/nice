@@ -1,0 +1,165 @@
+start 2027-01-01T06:08:08Z module Check322 (warningAsError)
+free: total 15 avail 14
+4df076f9c466b4138051926a5f5c937197700fc91b86b3f9eab1d0abb503a06d  mine/Check322.lean
+def Lumen.CleanStep.mark : Finset ℕ → ℕ → Finset ℕ → ℂ :=
+fun Z n S => if S ⊆ Z ∧ S.card = n then 1 else 0
+def Lumen.CleanStep.forbidden : (b : ℕ) → Finset ℕ → Finset (Fin b) :=
+fun b Z => {a | ↑a ∉ Z}
+def Lumen.CleanStep.used : {b n : ℕ} → (Fin n → Fin b) → Finset ℕ :=
+fun {b n} x => Finset.image (fun j => ↑(x j)) Finset.univ
+def Lumen.CleanStep.readPair : (b n : ℕ) → [NeZero b] → Lumen.Parent.Idx → Fin (2 * n) → Fin b :=
+fun b n [NeZero b] u => Lumen.Bins.digits b n u.1 u.2
+def Lumen.CleanStep.letters : (b : ℕ) → ℕ → [NeZero b] → Lumen.Parent.Idx → Finset ℕ :=
+fun b n [NeZero b] u => Lumen.CleanStep.used (Lumen.CleanStep.readPair b n u)
+def Lumen.CleanStep.slot : ℕ → Lumen.Parent.Idx → ℕ → ℕ :=
+fun b u j => (if j % 2 = 0 then u.1 else u.2) / b ^ (j / 2) % b
+def Lumen.CleanStep.choices : ℕ → ℕ → ℕ :=
+fun z n => (z - n) * (z - n - 1)
+def Lumen.CleanStep.headPair : ℤ × ℤ → Lumen.Parent.Idx :=
+fun k => (k.1.toNat, k.2.toNat)
+def Lumen.CleanStep.full : ℕ → ℕ → ℝ → Lumen.Parent.Idx :=
+fun b i t => Lumen.DigitCenter.address (b ^ i) (t ^ 2, t ^ 3)
+def Lumen.CleanStep.passAt : (b : ℕ) → ℕ → [NeZero b] → Finset ℕ → ℝ → ℝ :=
+fun b i [NeZero b] Z t =>
+  have S := Lumen.CleanStep.letters b i (Lumen.CleanStep.full b i t);
+  if S ⊆ Z ∧ S.card = 2 * i then 1 else 0
+def Lumen.CleanStep.prob : (b : ℕ) → ℕ → [NeZero b] → Finset ℕ → ℝ → ℝ → ℝ :=
+fun b i [NeZero b] Z N ξ =>
+  (∑ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), Lumen.CleanStep.passAt b i Z (Lumen.NearVertex.sample ξ N j)) /
+    ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+def Lumen.CleanStep.factor : ℕ → ℕ → ℕ → ℝ :=
+fun b z n => ↑(Lumen.CleanStep.choices z (2 * n)) / ↑b ^ 2
+@Lumen.CleanStep.used_le : ∀ {b n : ℕ} (x : Fin n → Fin b), (Lumen.CleanStep.used x).card ≤ n
+'Lumen.CleanStep.used_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.used_full : ∀ {b n : ℕ} (x : Fin n → Fin b), (Lumen.CleanStep.used x).card = n ↔ Function.Injective x
+'Lumen.CleanStep.used_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.used_ok : ∀ {b n : ℕ} {Z : Finset ℕ} (x : Fin n → Fin b),
+  Lumen.Bins.ok (Lumen.CleanStep.forbidden b Z) x ↔ (Lumen.CleanStep.used x).card = n ∧ Lumen.CleanStep.used x ⊆ Z
+'Lumen.CleanStep.used_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.used_apart : ∀ {b n l : ℕ} (x : Fin n → Fin b) (y : Fin l → Fin b),
+  Lumen.Bins.apart x y ↔ Disjoint (Lumen.CleanStep.used x) (Lumen.CleanStep.used y)
+'Lumen.CleanStep.used_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.joint : ∀ {b n l : ℕ} (Z : Finset ℕ) (x : Fin n → Fin b) (y : Fin l → Fin b),
+  ↑(Lumen.Redraw.clean (Lumen.CleanStep.forbidden b Z) x y) =
+    Lumen.CleanStep.mark Z (n + l) (Lumen.CleanStep.used x ∪ Lumen.CleanStep.used y)
+'Lumen.CleanStep.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.occurs : ∀ {b n : ℕ} [inst : NeZero b] {u : Lumen.Parent.Idx} {a : ℕ},
+  a ∈ Lumen.CleanStep.letters b n u ↔ ∃ j < 2 * n, Lumen.CleanStep.slot b u j = a
+'Lumen.CleanStep.occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.lower_digit : ∀ {b m j : ℕ}, 0 < b → j < m → ∀ (v u : ℕ), (v + b ^ m * u) / b ^ j % b = v / b ^ j % b
+'Lumen.CleanStep.lower_digit' depends on axioms: [propext]
+@Lumen.CleanStep.upper_digit : ∀ {b m : ℕ},
+  0 < b → ∀ (j : ℕ) {v : ℕ}, v < b ^ m → ∀ (u : ℕ), (v + b ^ m * u) / b ^ (m + j) = u / b ^ j
+'Lumen.CleanStep.upper_digit' depends on axioms: [propext]
+@Lumen.CleanStep.lo : ∀ {b m : ℕ},
+  0 < b →
+    ∀ {j : ℕ},
+      j < 2 * m →
+        ∀ (v u : Lumen.Parent.Idx),
+          Lumen.CleanStep.slot b (Lumen.Parent.combine (b ^ m) u v) j = Lumen.CleanStep.slot b v j
+'Lumen.CleanStep.lo' depends on axioms: [propext, Quot.sound]
+@Lumen.CleanStep.high : ∀ {b m : ℕ},
+  0 < b →
+    ∀ (j : ℕ) {v : Lumen.Parent.Idx},
+      v ∈ Lumen.PolyTest.nodes (b ^ m) →
+        ∀ (u : Lumen.Parent.Idx),
+          Lumen.CleanStep.slot b (Lumen.Parent.combine (b ^ m) u v) (2 * m + j) = Lumen.CleanStep.slot b u j
+'Lumen.CleanStep.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.join : ∀ {b m : ℕ} [inst : NeZero b] (r : ℕ) (u : Lumen.Parent.Idx) {v : Lumen.Parent.Idx},
+  v ∈ Lumen.PolyTest.nodes (b ^ m) →
+    Lumen.CleanStep.letters b (r + m) (Lumen.Parent.combine (b ^ m) u v) =
+      Lumen.CleanStep.letters b r u ∪ Lumen.CleanStep.letters b m v
+'Lumen.CleanStep.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.add_one : ∀ {b n : ℕ} {S Z : Finset ℕ},
+  Z ⊆ Finset.range b →
+    S.card ≤ n →
+      ∑ a ∈ Finset.range b, Lumen.CleanStep.mark Z (n + 1) (insert a S) = ↑(Z.card - n) * Lumen.CleanStep.mark Z n S
+'Lumen.CleanStep.add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.add_pair : ∀ {b n : ℕ} {S Z : Finset ℕ},
+  Z ⊆ Finset.range b →
+    S.card ≤ n →
+      ∑ a ∈ Lumen.PolyTest.nodes b, Lumen.CleanStep.mark Z (n + 2) (insert a.1 (insert a.2 S)) =
+        ↑(Lumen.CleanStep.choices Z.card n) * Lumen.CleanStep.mark Z n S
+'Lumen.CleanStep.add_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.CleanStep.position : ∀ (b m r : ℕ) {x : ℝ},
+  0 ≤ x → ⌊↑(b ^ (r + m)) * x⌋.toNat = ⌊↑(b ^ m) * Int.fract (↑b ^ r * x)⌋.toNat + b ^ m * ⌊↑b ^ r * x⌋.toNat
+'Lumen.CleanStep.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.CleanStep.sliced : ∀ (b r m : ℕ) {t : ℝ},
+  0 ≤ t →
+    Lumen.CleanStep.full b (r + m) t =
+      Lumen.Parent.combine (b ^ m) (Lumen.CleanStep.headPair (Lumen.Shift.digits (↑b ^ r) t))
+        (Lumen.DigitCenter.address (b ^ m) (Lumen.PolyTest.torus (Lumen.PolyTest.curve (↑b ^ r) t)))
+'Lumen.CleanStep.sliced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.last_letters : ∀ {b : ℕ} [inst : NeZero b],
+  ∀ a ∈ Lumen.PolyTest.nodes b, Lumen.CleanStep.letters b 1 a = {a.1, a.2}
+'Lumen.CleanStep.last_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.extend : ∀ {b : ℕ} [inst : NeZero b] (r m : ℕ) (u v a : Lumen.Parent.Idx),
+  a ∈ Lumen.PolyTest.nodes b →
+    Lumen.CleanStep.letters b r u ∪ Lumen.CleanStep.letters b (m + 1) (Lumen.Parent.combine b v a) =
+      insert a.1 (insert a.2 (Lumen.CleanStep.letters b r u ∪ Lumen.CleanStep.letters b m v))
+'Lumen.CleanStep.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.observed : ∀ {b : ℕ} [inst : NeZero b] (Z : Finset ℕ) (r m : ℕ) (u : Lumen.Parent.Idx)
+  {v : Lumen.Parent.Idx},
+  v ∈ Lumen.PolyTest.nodes (b ^ m) →
+    ↑(Lumen.Redraw.clean (Lumen.CleanStep.forbidden b Z) (Lumen.CleanStep.readPair b r u)
+          (Lumen.CleanStep.readPair b m v)) =
+      Lumen.CleanStep.mark Z (2 * (r + m)) (Lumen.CleanStep.letters b (r + m) (Lumen.Parent.combine (b ^ m) u v))
+'Lumen.CleanStep.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.refreshed : ∀ {b : ℕ} {Z : Finset ℕ} [inst : NeZero b],
+  Z ⊆ Finset.range b →
+    ∀ (r m : ℕ) (u : Lumen.Parent.Idx) {v : Lumen.Parent.Idx},
+      v ∈ Lumen.PolyTest.nodes (b ^ m) →
+        ∑ a ∈ Lumen.PolyTest.nodes b,
+            ↑(Lumen.Redraw.clean (Lumen.CleanStep.forbidden b Z) (Lumen.CleanStep.readPair b r u)
+                (Lumen.CleanStep.readPair b (m + 1) (Lumen.Parent.combine b v a))) =
+          ↑(Lumen.CleanStep.choices Z.card (2 * (r + m))) *
+            Lumen.CleanStep.mark Z (2 * (r + m)) (Lumen.CleanStep.letters b (r + m) (Lumen.Parent.combine (b ^ m) u v))
+'Lumen.CleanStep.refreshed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.pass_cast : ∀ {b : ℕ} [inst : NeZero b] (i : ℕ) (Z : Finset ℕ) (t : ℝ),
+  ↑(Lumen.CleanStep.passAt b i Z t) =
+    Lumen.CleanStep.mark Z (2 * i) (Lumen.CleanStep.letters b i (Lumen.CleanStep.full b i t))
+'Lumen.CleanStep.pass_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.equal_gap : ∀ {b : ℕ} {N : ℝ} {Z : Finset ℕ} [inst : NeZero b],
+  Z ⊆ Finset.range b →
+    0 < N →
+      ∀ (r m : ℕ) (ξ : ℝ),
+        Lumen.Redraw.delta b (m + 1) (↑b ^ r) N ξ (fun k => Lumen.CleanStep.readPair b r (Lumen.CleanStep.headPair k))
+            (Lumen.CleanStep.readPair b (m + 1)) (Lumen.Redraw.clean (Lumen.CleanStep.forbidden b Z)) =
+          ↑(Lumen.CleanStep.prob b (r + (m + 1)) Z N ξ -
+              Lumen.CleanStep.factor b Z.card (r + m) * Lumen.CleanStep.prob b (r + m) Z N ξ)
+'Lumen.CleanStep.equal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.at_split : ∀ {b i m : ℕ} {N : ℝ} {Z : Finset ℕ} [inst : NeZero b],
+  Z ⊆ Finset.range b →
+    0 < N →
+      0 < m →
+        m ≤ i →
+          ∀ (ξ : ℝ),
+            Lumen.Redraw.delta b m (↑b ^ (i - m)) N ξ
+                (fun k => Lumen.CleanStep.readPair b (i - m) (Lumen.CleanStep.headPair k))
+                (Lumen.CleanStep.readPair b m) (Lumen.Redraw.clean (Lumen.CleanStep.forbidden b Z)) =
+              ↑(Lumen.CleanStep.prob b i Z N ξ -
+                  Lumen.CleanStep.factor b Z.card (i - 1) * Lumen.CleanStep.prob b (i - 1) Z N ξ)
+'Lumen.CleanStep.at_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CleanStep.step : ∀ {b i d : ℕ} {N γ c : ℝ} {Z : Finset ℕ} [inst : NeZero b],
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Z ⊆ Finset.range b →
+                      |Lumen.CleanStep.prob b i Z N ξ -
+                            Lumen.CleanStep.factor b Z.card (i - 1) * Lumen.CleanStep.prob b (i - 1) Z N ξ| ≤
+                        4 ^ i * Lumen.Redraw.cost b i γ
+'Lumen.CleanStep.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.Bins.digits : (b n : ℕ) → [NeZero b] → ℕ → ℕ → Fin (2 * n) → Fin b :=
+fun b n [NeZero b] u v j => ⟨(if ↑j % 2 = 0 then u else v) / b ^ (↑j / 2) % b, ⋯⟩
+def Lumen.Redraw.cost : ℕ → ℕ → ℝ → ℝ :=
+fun b i γ =>
+  (64 + 36 * Real.pi ^ 2 + (32 + 40 * Real.pi + 36 * Real.pi ^ 2) + √(16 * Real.pi ^ 2 + 1024 * Real.pi + 837)) *
+    ↑b ^ (-(γ * ↑i / 2))
+=== wall 2.1 s, peak RSS 2.63 GiB (2756572 KiB), exit 0
+rc 0 end 2027-01-01T06:08:10Z

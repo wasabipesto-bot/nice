@@ -1,0 +1,245 @@
+start 2027-01-01T06:05:40Z module Check316 (warningAsError)
+free: total 15 avail 14
+d7f40244d7b2ad97354fd9a20c4a84983c6736fc8b3f1f5b8f919fc82f1f2e56  mine/Check316.lean
+@[reducible] def Lumen.Shift.W : ℝ → ℝ → Finset ℤ :=
+fun N ξ => Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)
+def Lumen.Shift.av : Finset ℤ → (ℤ → ℂ) → ℂ :=
+fun S f => (∑ j ∈ S, f j) / ↑S.card
+def Lumen.Shift.digits : ℝ → ℝ → ℤ × ℤ :=
+fun R t => (⌊(Lumen.PolyTest.curve R t).1⌋, ⌊(Lumen.PolyTest.curve R t).2⌋)
+def Lumen.Shift.bounded : ℝ → ℝ → ℝ → (ℤ × ℤ → ℂ) → Prop :=
+fun R N ξ U => ∀ j ∈ Lumen.Shift.W N ξ, ‖U (Lumen.Shift.digits R (Lumen.NearVertex.sample ξ N j))‖ ≤ 1
+def Lumen.Shift.cap : (ℤ × ℤ → ℂ) → ℤ × ℤ → ℂ :=
+fun U k => if ‖U k‖ ≤ 1 then U k else 0
+def Lumen.Shift.risk : ℝ → ℝ → ℝ → Prop :=
+fun R ε t =>
+  Lumen.Strips.closeTo 1 (4 * ε) (Int.fract (Lumen.PolyTest.curve R t).1) ∨
+    Lumen.Strips.closeTo 1 (4 * ε) (Int.fract (Lumen.PolyTest.curve R t).2)
+def Lumen.Shift.original : ℝ → (ℤ × ℤ → ℂ) → (ℝ × ℝ → ℂ) → ℝ → ℂ :=
+fun R U F t => Lumen.Shift.cap U (Lumen.Shift.digits R t) * F (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))
+def Lumen.Shift.linear : ℝ → ℝ → (ℤ × ℤ → ℂ) → (ℝ × ℝ → ℂ) → ℕ → ℝ → ℂ :=
+fun R N U F h t =>
+  Lumen.Shift.cap U (Lumen.Shift.digits R t) *
+    F (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t) + Lumen.Translate.move (R / N) t h)
+def Lumen.Shift.cost : ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun D H R N => 40 * Real.pi * ↑D * R * (↑H / N) ^ 2
+def Lumen.Shift.loss : ℕ → ℕ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun D H R N ξ ε =>
+  4 * ↑H / ↑(Lumen.Shift.W N ξ).card + (Lumen.Shift.cost D H R N + 4 * Lumen.Strips.probability R N ξ 1 (4 * ε))
+Lumen.Shift.enumerate : ∀ (l r : ℤ) (f : ℤ → ℂ),
+  ∑ j ∈ Finset.Ico l r, f j = ∑ j ∈ Finset.range (r - l).toNat, f (l + ↑j)
+'Lumen.Shift.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Shift.end_loss : ∀ (l r : ℤ) (f : ℤ → ℂ),
+  (∀ (j : ℤ), ‖f j‖ ≤ 2) → ∀ (h : ℕ), ‖∑ j ∈ Finset.Ico l r, f j - ∑ j ∈ Finset.Ico l r, f (j + ↑h)‖ ≤ 4 * ↑h
+'Lumen.Shift.end_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Shift.end_avg : ∀ (N ξ : ℝ) (f : ℤ → ℂ),
+  (∀ (j : ℤ), ‖f j‖ ≤ 2) →
+    ∀ (h : ℕ),
+      ‖Lumen.Shift.av (Lumen.Shift.W N ξ) f - Lumen.Shift.av (Lumen.Shift.W N ξ) fun j => f (j + ↑h)‖ ≤
+        4 * ↑h / ↑(Lumen.Shift.W N ξ).card
+'Lumen.Shift.end_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.advance : ∀ {R ε t s : ℝ},
+  t ∈ Set.Icc 0 (3 / 4) →
+    s ∈ Set.Icc 0 (1 / 4) →
+      0 < R →
+        R * s ≤ ε →
+          |(Lumen.PolyTest.curve R (t + s)).1 - (Lumen.PolyTest.curve R t).1| ≤ 4 * ε ∧
+            |(Lumen.PolyTest.curve R (t + s)).2 - (Lumen.PolyTest.curve R t).2| ≤ 4 * ε
+'Lumen.Shift.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.taylor : ∀ {R N t s : ℝ},
+  t ∈ Set.Icc 0 (3 / 4) →
+    s ∈ Set.Icc 0 (1 / 4) →
+      0 < R →
+        ∀ (h : ℕ),
+          ↑h * (R / N) = R * s →
+            have y := Lumen.PolyTest.curve R t + Lumen.Translate.move (R / N) t h;
+            |(Lumen.PolyTest.curve R (t + s)).1 - y.1| + |(Lumen.PolyTest.curve R (t + s)).2 - y.2| ≤ 5 * R * s ^ 2
+'Lumen.Shift.taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Shift.poly_move : ∀ (D : ℕ) (a : ℤ × ℤ → ℂ) (z v : ℝ × ℝ),
+  Lumen.PolyTest.poly D a (Lumen.PolyTest.torus z + v) = Lumen.PolyTest.poly D a (z + v)
+'Lumen.Shift.poly_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Shift.cap_unit : ∀ (U : ℤ × ℤ → ℂ) (k : ℤ × ℤ), ‖Lumen.Shift.cap U k‖ ≤ 1
+'Lumen.Shift.cap_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.stable : ∀ {x y δ : ℝ}, ¬Lumen.Strips.closeTo 1 δ (Int.fract x) → |y - x| ≤ δ → ⌊y⌋ = ⌊x⌋
+'Lumen.Shift.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.keep : ∀ {R ε t s : ℝ},
+  t ∈ Set.Icc 0 (3 / 4) →
+    s ∈ Set.Icc 0 (1 / 4) →
+      0 < R → R * s ≤ ε → ¬Lumen.Shift.risk R ε t → Lumen.Shift.digits R (t + s) = Lumen.Shift.digits R t
+'Lumen.Shift.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.control : ∀ {D : ℕ} {a : ℤ × ℤ → ℂ},
+  Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+    ∀ (U : ℤ × ℤ → ℂ) (R t : ℝ), ‖Lumen.Shift.original R U (Lumen.PolyTest.poly D a) t‖ ≤ 2
+'Lumen.Shift.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.pointwise : ∀ {D H : ℕ} {R N ε t : ℝ} {a : ℤ × ℤ → ℂ},
+  t ∈ Set.Icc 0 (3 / 4) →
+    0 < R →
+      0 < N →
+        ↑H / N ≤ 1 / 4 →
+          R * (↑H / N) ≤ ε →
+            Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+              Lumen.Sampled.Regular D (Lumen.PolyTest.poly D a) →
+                ∀ (U : ℤ × ℤ → ℂ),
+                  ∀ h ∈ Finset.range H,
+                    ‖Lumen.Shift.original R U (Lumen.PolyTest.poly D a) (t + ↑h / N) -
+                          Lumen.Shift.linear R N U (Lumen.PolyTest.poly D a) h t‖ ≤
+                      Lumen.Shift.cost D H R N + if Lumen.Shift.risk R ε t then 4 else 0
+'Lumen.Shift.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.at_index : ∀ {D H : ℕ} {R N ξ ε : ℝ} {j : ℤ} {a : ℤ × ℤ → ℂ},
+  j ∈ Lumen.Shift.W N ξ →
+    0 < R →
+      0 < N →
+        ↑H / N ≤ 1 / 4 →
+          R * (↑H / N) ≤ ε →
+            Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+              Lumen.Sampled.Regular D (Lumen.PolyTest.poly D a) →
+                ∀ (U : ℤ × ℤ → ℂ),
+                  ∀ h ∈ Finset.range H,
+                    ‖Lumen.Shift.original R U (Lumen.PolyTest.poly D a) (Lumen.NearVertex.sample ξ N (j + ↑h)) -
+                          Lumen.Shift.linear R N U (Lumen.PolyTest.poly D a) h (Lumen.NearVertex.sample ξ N j)‖ ≤
+                      Lumen.Shift.cost D H R N +
+                        if
+                            Lumen.Strips.closeTo 1 (4 * ε) (Lumen.Strips.points R N ξ j).1 ∨
+                              Lumen.Strips.closeTo 1 (4 * ε) (Lumen.Strips.points R N ξ j).2 then
+                          4
+                        else 0
+'Lumen.Shift.at_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.one_shift : ∀ {D H : ℕ} {R N ε : ℝ} {a : ℤ × ℤ → ℂ},
+  0 < R →
+    0 < N →
+      ↑H / N ≤ 1 / 4 →
+        R * (↑H / N) ≤ ε →
+          Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+            Lumen.Sampled.Regular D (Lumen.PolyTest.poly D a) →
+              ∀ (U : ℤ × ℤ → ℂ) (ξ : ℝ),
+                0 < ↑(Lumen.Shift.W N ξ).card →
+                  ∀ h ∈ Finset.range H,
+                    ‖Lumen.Sampled.empirical N ξ (Lumen.Shift.original R U (Lumen.PolyTest.poly D a)) -
+                          Lumen.Sampled.empirical N ξ (Lumen.Shift.linear R N U (Lumen.PolyTest.poly D a) h)‖ ≤
+                      Lumen.Shift.loss D H R N ξ ε
+'Lumen.Shift.one_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Shift.average_linear : ∀ (U : ℤ × ℤ → ℂ) (F : ℝ × ℝ → ℂ) (H : ℕ) (R N ξ : ℝ),
+  (∑ h ∈ Finset.range H, Lumen.Sampled.empirical N ξ (Lumen.Shift.linear R N U F h)) / ↑H =
+    Lumen.Sampled.empirical N ξ fun t =>
+      Lumen.Shift.cap U (Lumen.Shift.digits R t) *
+        Lumen.Translate.meanShift H (R / N) F t (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))
+'Lumen.Shift.average_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.uncap : ∀ {R N ξ : ℝ} {U : ℤ × ℤ → ℂ},
+  Lumen.Shift.bounded R N ξ U →
+    ∀ (f : ℝ → ℂ),
+      (Lumen.Sampled.empirical N ξ fun t => U (Lumen.Shift.digits R t) * f t) =
+        Lumen.Sampled.empirical N ξ fun t => Lumen.Shift.cap U (Lumen.Shift.digits R t) * f t
+'Lumen.Shift.uncap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.compare : ∀ {D H : ℕ} {R N ξ ε : ℝ} {a U : ℤ × ℤ → ℂ},
+  0 < R →
+    0 < N →
+      ↑H / N ≤ 1 / 4 →
+        R * (↑H / N) ≤ ε →
+          Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+            Lumen.Sampled.Regular D (Lumen.PolyTest.poly D a) →
+              Lumen.Shift.bounded R N ξ U →
+                0 < ↑(Lumen.Shift.W N ξ).card →
+                  0 < H →
+                    ‖(Lumen.Sampled.empirical N ξ fun t =>
+                            U (Lumen.Shift.digits R t) *
+                              Lumen.PolyTest.poly D a (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))) -
+                          Lumen.Sampled.empirical N ξ fun t =>
+                            U (Lumen.Shift.digits R t) *
+                              Lumen.Translate.meanShift H (R / N) (Lumen.PolyTest.poly D a) t
+                                (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ≤
+                      Lumen.Shift.loss D H R N ξ ε
+'Lumen.Shift.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.small_cost : ∀ {D H : ℕ} {R N ε : ℝ},
+  ↑D ≤ R → 0 < N → 0 < R → R * (↑H / N) ≤ ε → Lumen.Shift.cost D H R N ≤ 40 * Real.pi * ε ^ 2
+'Lumen.Shift.small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.end_cost : ∀ {H : ℕ} {N ε : ℝ},
+  8 ≤ N → ∀ (ξ : ℝ), ↑H / N ≤ ε → 0 < ↑(Lumen.Shift.W N ξ).card ∧ 4 * ↑H / ↑(Lumen.Shift.W N ξ).card ≤ 32 * ε
+'Lumen.Shift.end_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.control_loss : ∀ {D H : ℕ} {R N ξ ε : ℝ},
+  ↑D ≤ R →
+    8 ≤ R →
+      R ≤ N →
+        R * (↑H / N) ≤ ε →
+          ε ≤ 1 / 4 →
+            Lumen.Strips.probability R N ξ 1 (4 * ε) ≤ 9 * Real.pi ^ 2 * ε →
+              0 < ↑(Lumen.Shift.W N ξ).card ∧
+                ↑H / N ≤ 1 / 4 ∧ Lumen.Shift.loss D H R N ξ ε ≤ (32 + 40 * Real.pi + 36 * Real.pi ^ 2) * ε
+'Lumen.Shift.control_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.scale_bounds : ∀ {D : ℕ} {R X G : ℝ} {M : ℕ}, Lumen.Saving.Scale X G R D M → 8 ≤ R ∧ ↑D ≤ R ∧ G⁻¹ ≤ 1 / 4
+'Lumen.Shift.scale_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Shift.translation : ∀ {H b i d : ℕ} {N c γ : ℝ} {a U : ℤ × ℤ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    0 < H →
+                      ↑H * (Lumen.Saving.level b i c / N) ≤ ↑b ^ (-(γ * ↑i)) →
+                        Lumen.ProductTest.Small (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                          Lumen.Sampled.Regular (Lumen.Saving.cutoff b i c γ)
+                              (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                            Lumen.Shift.bounded (Lumen.Saving.level b i c) N ξ U →
+                              have R := Lumen.Saving.level b i c;
+                              have F := Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a;
+                              ‖(Lumen.Sampled.empirical N ξ fun t =>
+                                      U (Lumen.Shift.digits R t) *
+                                        F (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))) -
+                                    Lumen.Sampled.empirical N ξ fun t =>
+                                      U (Lumen.Shift.digits R t) *
+                                        Lumen.Translate.meanShift H (R / N) F t
+                                          (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ≤
+                                (32 + 40 * Real.pi + 36 * Real.pi ^ 2) * ↑b ^ (-(γ * ↑i))
+'Lumen.Shift.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.Strips.probability : ℝ → ℝ → ℝ → ℕ → ℝ → ℝ :=
+fun R N ξ B δ =>
+  have s := Lumen.NearVertex.window ξ N (1 / 2) (1 / 4);
+  ↑(Lumen.Strips.boundary s (Lumen.Strips.points R N ξ) B δ).card / ↑s.card
+def Lumen.Strips.closeTo : ℕ → ℝ → ℝ → Prop :=
+fun B δ x => ∃ a, |x - ↑a / ↑B| ≤ δ
+def Lumen.Strips.points : ℝ → ℝ → ℝ → ℤ → ℝ × ℝ :=
+fun R N ξ j => Lumen.PolyTest.torus (Lumen.PolyTest.curve R (Lumen.NearVertex.sample ξ N j))
+def Lumen.Sampled.Regular : ℕ → (ℝ × ℝ → ℂ) → Prop :=
+fun D F => ∀ (z v : ℝ × ℝ), ‖F z - F v‖ ≤ 8 * Real.pi * ↑D * (|z.1 - v.1| + |z.2 - v.2|)
+def Lumen.ProductTest.Small : (ℝ × ℝ → ℂ) → Prop :=
+fun f => ∀ (z : ℝ × ℝ), ‖f z‖ ≤ 2
+def Lumen.PolyTest.poly : ℕ → (ℤ × ℤ → ℂ) → ℝ × ℝ → ℂ :=
+fun L a z => ∑ k ∈ Lumen.ShellEnergy.box (L + 1), a k * Lumen.PolyTest.character k z
+def Lumen.Translate.move : ℝ → ℝ → ℕ → ℝ × ℝ :=
+fun β t h => (↑h * β * (2 * t), ↑h * β * (3 * t ^ 2))
+def Lumen.Translate.meanShift : ℕ → ℝ → (ℝ × ℝ → ℂ) → ℝ → ℝ × ℝ → ℂ :=
+fun H β F t z => (∑ h ∈ Finset.range H, F (z + Lumen.Translate.move β t h)) / ↑H
+def Lumen.Sampled.empirical : ℝ → ℝ → (ℝ → ℂ) → ℂ :=
+fun N ξ f =>
+  (∑ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), f (Lumen.NearVertex.sample ξ N j)) /
+    ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+@Lumen.Strips.coarse : ∀ {i d b : ℕ} {N c γ : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.Strips.probability (Lumen.Saving.level b i c) N ξ 1 (4 * ↑b ^ (-(γ * ↑i))) ≤
+                      9 * Real.pi ^ 2 * ↑b ^ (-(γ * ↑i))
+@Lumen.NearVertex.window_card : ∀ {N w : ℝ},
+  0 < N → 0 < w → ∀ (ξ x : ℝ), |↑(Lumen.NearVertex.window ξ N x w).card - N * w| < 1
+@Lumen.NearVertex.mem_window : ∀ {j : ℤ} {N ξ w x : ℝ},
+  0 < N →
+    (j ∈ Lumen.NearVertex.window ξ N x w ↔ x ≤ Lumen.NearVertex.sample ξ N j ∧ Lumen.NearVertex.sample ξ N j < x + w)
+@Lumen.Translate.mean_bound : ∀ {H : ℕ},
+  0 < H → ∀ {g : ℕ → ℂ} {B : ℝ}, (∀ j ∈ Finset.range H, ‖g j‖ ≤ B) → ‖(∑ j ∈ Finset.range H, g j) / ↑H‖ ≤ B
+Lumen.PolyTest.poly_torus : ∀ (a : ℤ × ℤ → ℂ) (z : ℝ × ℝ) (L : ℕ),
+  Lumen.PolyTest.poly L a (Lumen.PolyTest.torus z) = Lumen.PolyTest.poly L a z
+Lumen.PolyTest.periodic : ∀ (p : ℤ × ℤ) (z : ℝ × ℝ) (u v : ℤ),
+  Lumen.PolyTest.character p (z.1 + ↑u, z.2 + ↑v) = Lumen.PolyTest.character p z
+@Lumen.Saving.sample_size : ∀ {b i d : ℕ} {N c γ : ℝ},
+  2 ≤ b → 0 ≤ c → c ≤ 1 → 0 ≤ γ → 4 ≤ γ * ↑i → i ≤ d → ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N → Lumen.Saving.level b i c ≤ N
+=== wall 2.2 s, peak RSS 2.62 GiB (2748808 KiB), exit 0
+rc 0 end 2027-01-01T06:05:42Z

@@ -1,0 +1,21 @@
+1. floor: cases 139 failures of {Hb<=1/G<(H+1)b, 2GHb>=1, H>=G^3, H>0, HbK>=G^6 (K>=2G^7)}: 0
+   tighter H >= G^4/2 holds in 139 of 139 (Lean proves only H >= G^3)
+   mutant H+1: H*beta <= 1/G fails in 139 of 139
+   mutant a=G^-4 under Params alone: a*H<1 in 8 cases; a^2*H*b*K<1 at K=ceil(2G^7) in 139 cases
+   witness G=33/2, beta=G^-5: H = 74120  G^4 = 1185921/16  a*H = 0.9999991567735119  a^2*H*beta*ceil(2G^7) = 0.007346182975213193
+2. exponents over 228 edge points: min depth slack 99.0 (>= gamma*i - 1 = 99 predicted), min radius slack 2632.3326333333334 (> (79*gamma*i-4)/3 = 2632.0 predicted)
+   mutant gamma*i = 99.99 (i=50001, c=1/5): depth slack (d=i) 99.79  radius slack 2632.403333333333  -> no inequality of 314 fails; only the hypothesis ceil(100/gamma)<=i is lost
+   gamma*i = 1/2 (i=50001, c=1/5, ci integer): depth slack 0.3 (still >= 0 since {ci}=0)
+   gamma*i = 1/2, ci just below an integer: depth slack -0.499999999 (negative: depth needs gamma*i >= 1 - {ci})
+3. boundary: tested 1404 (K = r-1..r+2, r = floor(b^(m/3)); exact cubes among (b,m): 247 ) mismatches 0
+   record instance b=10^6,i=100000,gamma=1/1000,m=12500: r = b^(m/3) exactly: True; 2G^7 <= r: True; r+1 > b^(m/3): True
+   b=10^6+1, m=12500 (b^(m/3) not an integer: True): 2G^7 <= r: True; r^3 <= b^m < (r+1)^3: True
+4. split_sum: exact trials 400 (overlap/nested/gap/empty U, f in [-1,1]) violations 0 ; mutant 'low set dropped' (U empty, B = max f on |k|>1): conclusion false in 47 trials
+5. 16pi^2+833 = 990.913670; (1024pi+4) = 3220.990877; sum = 4211.904548 = 16pi^2+1024pi+837 = 4211.904548 (833+4 = 837 exactly)
+   smallest point (b,i,d,gamma,c) = (500010, 50001, 50001, 100/50001, 1/5) admissible: True ; b=500009 with d=50001 admissible: False ; gamma<1/500 forces ceil(100/gamma) >= 50001
+   bound there = C2*b^(-300) = 10^(-1706.0691) (double precision log10, error < 1e-9); trivial bound 4
+   spectrum bound there = 10^(-1706.6976)
+   mutant a = G^-4 at this record instance (N = b^88100-1): a*H >= 1: True ; a^2*H*beta*K >= 1 at K = r+1: True ; at K = ceil(2G^7): False
+6(i). record instance, N = b^88100-1, b^88100, b^88100+1: all inequalities hold: [True, True, True] ; H = b^500-1, b^500, b^500; modes K = r, r+1, D checked
+6(ii). rational floor cases: 18 of 18 hold
+6(iii). spectral cases 18 : max |S - direct| = 2.22e-16; max (S - max high rho) = 0.804743; max |rho(beta)-rho(-beta)| = 2.2e-16

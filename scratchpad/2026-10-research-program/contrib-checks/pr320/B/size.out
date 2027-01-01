@@ -1,0 +1,26 @@
+pi = 3.141592653589793238462643383279502884197169399375
+C0 = 96 + 40pi + 72pi^2 + sqrt(16pi^2 + 1024pi + 837) = 997.174410595471937683745937942153854109
+  check: (64+36pi^2) + (32+40pi+36pi^2) + sqrt(...) = 997.174410595471937683745937942153854109
+log10 C0 = 2.9987711251468428560576538354
+
+smallest admissible point b = 500010, i = d = 50001; gamma in [100/50001, 1/500), c near 1/5
+  admissible c at gamma = 100/50001: ( 0.19999600007999840003 , 0.20000099998000039999 )
+  gamma = 100/50001: log10(4^i C0 b^(-gamma i/2)) = 29821.6514630076 ; the bound of 318 alone, log10(C0 b^(-gamma i/2)) = -281.95016338179
+  gamma -> 1/500 (limit): log10(4^i C0 b^(-gamma i/2)) = 29821.6457640289 ; the bound of 318 alone, log10(C0 b^(-gamma i/2)) = -281.95586236048
+
+crossing: C0 (4 b^(-gamma/2))^i < T
+  necessary for every i: b^(gamma/2) > 4, i.e. b > 4^(2/gamma) > 4^1000; log10 4^1000 = 602.0599913279623904
+  T=2 gamma=1/500 (limit): worst admissible i=50001: need log10 b > 602.1139450714771773 (b > 1.13227975 * 4^(2/gamma))
+  T=2 gamma=1/1000: worst admissible i=100000: need log10 b > 1204.173937478514438 (b > 1.13228257 * 4^(2/gamma))
+  T=2 gamma=1/5000: worst admissible i=500000: need log10 b > 6020.653868102213561 (b > 1.13228257 * 4^(2/gamma))
+  T=1 gamma=1/500 (limit): worst admissible i=50001: need log10 b > 602.1199655509808669 (b > 1.14808547 * 4^(2/gamma))
+  T=1 gamma=1/1000: worst admissible i=100000: need log10 b > 1204.179958078427717 (b > 1.14808864 * 4^(2/gamma))
+  T=1 gamma=1/5000: worst admissible i=500000: need log10 b > 6020.659888702126841 (b > 1.14808864 * 4^(2/gamma))
+  for large admissible i (i <= b/10 ~ 1e601) the factor (C0/T)^(2/(gamma i)) tends to 1: infimum over the
+  whole range of the b where the bound is < T is 4^1000 = 10^602.05999132 (not attained, gamma < 1/500 strictly)
+
+below the crossing: at b = 10^600, gamma -> 1/500, i = 50001: log10 bound = 106.0003975145
+  and it grows with i there (4 b^(-gamma/2) > 1): log10 of 4 b^(-gamma/2) at b=10^600 = 0.002059991327
+
+record's recursion: 16^i b^(-gamma i/2) decays iff b > 16^(2/gamma) > 16^1000 = 10^1204.1199826
+DONE

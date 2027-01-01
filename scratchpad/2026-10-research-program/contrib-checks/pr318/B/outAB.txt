@@ -1,0 +1,3 @@
+A digit slicing: 1800 cases, 22500 sample points, all assertions hold; boundary hits {'child_line': 1039, 'parent_line': 561, 'corner': 382, 'z_zero': 219, 't_half': 360}
+B corner vs area mean: {'flat_eq': 3108, 'flat_n': 3108, 'fine_neq': 3108, 'fine_n': 3108, 'ceil_neq': 2832, 'ceil_n': 3108, 'ur_neq': 2832, 'ur_n': 3108}
+B ceil-convention test violates Lean Flat (equal floors, values (1+0i) vs (0-1i))

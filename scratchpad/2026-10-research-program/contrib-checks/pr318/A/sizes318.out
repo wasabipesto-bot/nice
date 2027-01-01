@@ -1,0 +1,8 @@
+A = 64+36pi^2 in 419.30575843921616 419.30575843921844
+D = 32+40pi+36pi^2 in 512.9694645828077 512.9694645828105
+C = 16pi^2+1024pi+837 in 4211.904547693374 4211.904547693385 ; sqrt(C) in 64.899187573446 64.899187573447
+C0 in [ 997.1744105954699 , 997.1744105954759 ]
+gamma*i = 100 ; exponent -gamma*i/2 = -50
+bound at the smallest point: C0 * 500010^(-50) ~ 10^-281.950
+root term before relaxation: sqrt(C)*b^(-3*gamma*i/2) ~ 10^-853.035
+C0/2 < 2^50: the bound is below the trivial bound 2 at every admissible point (gamma*i >= 100, b >= 2)

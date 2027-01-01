@@ -1,0 +1,6 @@
+record: m=12500, gamma*i=100, e=176199/2, radius=b^(m/3)=10^25000 exact
+  N=b^e exactly: H=10^2997; checks 9/9 pass
+  N=b^88100-1: H=b^500-1; checks 9/9 pass
+  N=b^88100: H=b^500; checks 9/9 pass
+  N=b^88100+1: H=b^500; checks 9/9 pass
+small: 18 cases; sample sizes [8, 9, 10]; max |spectrum - grid mean| = 1.44e-15; split held 18/18; max (spectrum - max high rho) = 0.804743

@@ -1,0 +1,9 @@
+F contributed grid, own code: 216 cases, fine hits 100, coarse hits 40, varying multipliers 144, nonreal sums 104
+F steps = floor(G^-1/beta) at the thresholds: 36/36 as the notes say
+E M1 (Flat dropped) b=2 r=2 m=1: left side (0.93750.0i) = #non-corner/#W = 15/16
+E M1 (Flat dropped) b=3 r=1 m=2: left side (1.00.0i) = #non-corner/#W = 14/14
+E M1 (Flat dropped) b=10 r=2 m=2: left side (1.00.0i) = #non-corner/#W = 50/50
+E M2 (bounded dropped) b=3 r=1 m=2: E f = (-0.121672771672771670.23296703296703297i), nonzero: True; with U = M the left side is M*|E f|, unbounded in M
+E M3 (combine with B^(-x)): |a| = 1/4 > (A+D+sqrt C) B^(-x) = 1/16: True
+E M4 (test constant on parents): difference test identically 0 on all samples: True (cannot fail)
+E M6 (m = 0): Lean b^(0-1) = b^0 = 1 = b^(1-1): differenceTest b 0 = differenceTest b 1 as functions

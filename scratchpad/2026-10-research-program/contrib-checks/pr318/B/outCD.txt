@@ -1,0 +1,11 @@
+C left side: 288 cases; corner form == area form exactly in 288; nonreal 288; varying multiplier 192; constant test gives 0 in 288; max |left side| 0.8041 (no hypothesis of the record holds here)
+C non-flat test (b=3, r=2, m=1): corner form (0.0837607+0.368498i), area form (0.158025+0.0613757i), differ: True
+D obstruction (sign of the child digit): even b: left side exactly 1 in 144/144 cases; odd b: min 0.7917 max 1.1467
+D sign multiplier is not a function of the prefix pair (b=4,r=1,m=2): clash at ((1, 0), 52)
+D one-digit-beyond multipliers: best |E G f| over G reading (k, first z-digit pair) vs over G reading k only
+   b=2 r=2 m=1 #W=100: one digit beyond 1.0000, prefix only 0.8600
+   b=4 r=1 m=1 #W=100: one digit beyond 1.0000, prefix only 0.3200
+   b=2 r=2 m=2 #W=100: one digit beyond 0.3200, prefix only 0.3200
+   b=4 r=1 m=2 #W=100: one digit beyond 0.2800, prefix only 0.1000
+   b=3 r=2 m=2 #W=225: one digit beyond 0.1689, prefix only 0.0563
+   b=2 r=3 m=3 #W=400: one digit beyond 0.2750, prefix only 0.1200

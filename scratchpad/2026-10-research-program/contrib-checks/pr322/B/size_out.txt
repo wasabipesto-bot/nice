@@ -1,0 +1,40 @@
+pi = 3.14159265358979323846264338327950288419716939937510582097494
+C0 = 96+40pi+72pi^2+sqrt(16pi^2+1024pi+837) = 997.174410595471937683745937942153854109397337557898977444585
+check: (64+36pi^2)+(32+40pi+36pi^2) = 932.275223022025550094589087322262997110473133296341157940758 = 96+40pi+72pi^2 = 932.275223022025550094589087322262997110473133296341157940757
+max over c of min(c,1-4c) = 1/5 at c = 1/5; gamma < 1/500 strictly; smallest i = 50001 (100/gamma in (50000,50001]); smallest b = 500010
+crossing for trivial bound 1: gamma=0.00199996, i=50001: bound < 1 iff log10 b > 602.132008  (16^(1/gamma) alone: 602.072033)
+crossing for trivial bound 1: gamma=0.00199600798, i=50100: bound < 1 iff log10 b > 603.324087  (16^(1/gamma) alone: 603.264111)
+crossing for trivial bound 1: gamma=0.001, i=100000: bound < 1 iff log10 b > 1204.179958  (16^(1/gamma) alone: 1204.119983)
+crossing for trivial bound 1: gamma=0.0001, i=1000000: bound < 1 iff log10 b > 12041.259802  (16^(1/gamma) alone: 12041.199827)
+crossing for trivial bound 2: gamma=0.00199996, i=50001: bound < 2 iff log10 b > 602.125987  (16^(1/gamma) alone: 602.072033)
+crossing for trivial bound 2: gamma=0.00199600798, i=50100: bound < 2 iff log10 b > 603.318066  (16^(1/gamma) alone: 603.264111)
+crossing for trivial bound 2: gamma=0.001, i=100000: bound < 2 iff log10 b > 1204.173937  (16^(1/gamma) alone: 1204.119983)
+crossing for trivial bound 2: gamma=0.0001, i=1000000: bound < 2 iff log10 b > 12041.253781  (16^(1/gamma) alone: 12041.199827)
+infimum over the whole range (gamma -> 1/500, i -> infinity): log10 b > 1000*log10 4 = 602.059991327962390427477789448986053536379762924217082620854
+
+smallest admissible point b=500010, i=50001, gamma*i=100 (the largest admissible gamma*i there is < 100.002):
+  log10(4^i*C0*b^(-gamma i/2)) = 29821.6515
+  z=500010: log10 p_i = -4665.4878;  log10(bound/p_i) = 34487.1393
+  z=375008: log10 p_i = -18881.4570;  log10(bound/p_i) = 48703.1084
+  record's p_i >= 4^(-i): log10 4^(-i) = -30103.6016
+
+point above crossing: gamma=1/501 (c=1/5 admissible: 100/501 < 1/5), i=50100 (gamma*i=100.000000000000000000000000000000000000000000000000000000000), b=10^603.4:
+  log10 bound = -3.7957
+  z=b: log10 p_i = 0.0000; log10(bound/p_i) = -3.7957
+  z=3b/4: log10 p_i = -12518.8614; log10(bound/p_i) = 12515.0657
+
+point above crossing: gamma=1/501 (c=1/5 admissible: 100/501 < 1/5), i=50100 (gamma*i=100.000000000000000000000000000000000000000000000000000000000), b=10^700:
+  log10 bound = -4833.7957
+  z=b: log10 p_i = 0.0000; log10(bound/p_i) = -4833.7957
+  z=3b/4: log10 p_i = -12518.8614; log10(bound/p_i) = 7685.0657
+
+point above crossing: gamma=1/501 (c=1/5 admissible: 100/501 < 1/5), i=50100 (gamma*i=100.000000000000000000000000000000000000000000000000000000000), b=10^1300:
+  log10 bound = -34833.7957
+  z=b: log10 p_i = 0.0000; log10(bound/p_i) = -34833.7957
+  z=3b/4: log10 p_i = -12518.8614; log10(bound/p_i) = -22314.9343
+
+relative to the main term, worst admissible z = 3b/4 and 2i <= b/5: p_i/p_(i-1) >= ((3b/4 - 2i)/b)^2 >= (0.55)^2;
+  with p_i >= 4^(-i) (record) the relative error is <= 16^i*C0*b^(-gamma i/2): < 1 iff log10 b > (2/gamma)(log10 16 + log10 C0 / i)
+  gamma=0.00199996, i=50001: log10 b > 1204.2040
+  gamma=0.00199600798, i=50100: log10 b > 1206.5882
+  summable over T<i<=d with small total needs 16*b^(-gamma/2) < 1 at least: log10 b > 2*log10(16)/gamma >  1204.11998265592478085495557889797210707275952584843416524171

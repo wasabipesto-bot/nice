@@ -1,0 +1,10 @@
+alphabet sizes 0..4, n + l <= 4, all forbidden sets, all words (empty included)
+cases 30411
+A_fail 0
+B_fail 0
+C_diff 961
+D_diff 15428
+single_fail 0
+example C k=1 F=[] x=(0,) y=(0,) value=1 clean=0
+example D k=1 F=[] x=() y=(0, 0) value=2 clean=1
+DONE

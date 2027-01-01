@@ -1,0 +1,54 @@
+start 2027-01-01T06:06:10Z module Check318 (warningAsError)
+free: total 15 avail 14
+b0f04b1aee49c087886a01465636e4eae32ea7b5e0ff7a972e374b839ac7e4a6  mine/Check318.lean
+@Lumen.Replacement.root_loss : ∀ {z : ℂ} {B C x : ℝ},
+  1 ≤ B → 0 ≤ x → 0 ≤ C → ‖z‖ ^ 2 ≤ C * B ^ (-3 * x) → ‖z‖ ≤ √C * B ^ (-(x / 2))
+'Lumen.Replacement.root_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Replacement.combine : ∀ {a p z : ℂ} {A B C D x : ℝ},
+  1 ≤ B →
+    0 ≤ x →
+      0 ≤ C →
+        0 ≤ D →
+          ‖p - a‖ ≤ A * B ^ (-(x / 2)) →
+            ‖p - z‖ ≤ D * B ^ (-x) → ‖z‖ ^ 2 ≤ C * B ^ (-3 * x) → ‖a‖ ≤ (A + D + √C) * B ^ (-(x / 2))
+'Lumen.Replacement.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Replacement.paired : ∀ {b i d : ℕ} {N c γ : ℝ} {U : ℤ × ℤ → ℂ} {φ : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.DigitCenter.UnitTest φ →
+                      Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) φ →
+                        Lumen.Shift.bounded (Lumen.Saving.level b i c) N ξ U →
+                          have m := Lumen.Saving.splitIndex c i;
+                          have R := Lumen.Saving.level b i c;
+                          ‖Lumen.Sampled.empirical N ξ fun t =>
+                                U (Lumen.Shift.digits R t) *
+                                  Lumen.DigitCenter.differenceTest b m φ
+                                    (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ≤
+                            (64 + 36 * Real.pi ^ 2 + (32 + 40 * Real.pi + 36 * Real.pi ^ 2) +
+                                √(16 * Real.pi ^ 2 + 1024 * Real.pi + 837)) *
+                              ↑b ^ (-(γ * ↑i / 2))
+'Lumen.Replacement.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.DigitCenter.UnitTest : (ℝ × ℝ → ℂ) → Prop :=
+fun φ => ∀ (z : ℝ × ℝ), Lumen.ProductTest.InSquare z → ‖φ z‖ ≤ 1
+def Lumen.ProductTest.Flat : ℕ → (ℝ × ℝ → ℂ) → Prop :=
+fun B f =>
+  ∀ (z w : ℝ × ℝ),
+    Lumen.ProductTest.InSquare z →
+      Lumen.ProductTest.InSquare w → ⌊↑B * z.1⌋ = ⌊↑B * w.1⌋ → ⌊↑B * z.2⌋ = ⌊↑B * w.2⌋ → f z = f w
+def Lumen.ProductTest.test : Finset ℤ → (ℤ → ℝ × ℝ) → (ℤ → ℂ) → (ℝ × ℝ → ℂ) → ℂ :=
+fun W Z G f => (∑ j ∈ W, G j * f (Z j)) / ↑W.card
+def Lumen.DigitCenter.differenceTest : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℝ × ℝ → ℂ :=
+fun b m φ => Lumen.DigitCenter.residual (b ^ (m - 1)) b φ
+def Lumen.Shift.bounded : ℝ → ℝ → ℝ → (ℤ × ℤ → ℂ) → Prop :=
+fun R N ξ U => ∀ j ∈ Lumen.Shift.W N ξ, ‖U (Lumen.Shift.digits R (Lumen.NearVertex.sample ξ N j))‖ ≤ 1
+def Lumen.Shift.digits : ℝ → ℝ → ℤ × ℤ :=
+fun R t => (⌊(Lumen.PolyTest.curve R t).1⌋, ⌊(Lumen.PolyTest.curve R t).2⌋)
+=== wall 2.0 s, peak RSS 2.63 GiB (2753004 KiB), exit 0
+rc 0 end 2027-01-01T06:06:12Z

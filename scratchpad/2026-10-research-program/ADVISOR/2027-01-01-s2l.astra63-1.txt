@@ -1,0 +1,603 @@
+I have a reduction in the direction of **(d)3**. It uses a feature of the quadratic Gauss sum that is stronger than a bound for its modulus: at a primitive dyadic frequency, the Gauss sum gives an exact projection onto a point in the low 2-adic coordinates. The measure left in the odd coordinates is positive.
+
+This lets one construct a sparse witness from a bad frequency, rather than bound the contribution of that frequency in a Fourier expansion. In particular, cancellation against other frequencies cannot defeat the construction.
+
+The reduction gives a worst-case digit statement, and also a necessary pointwise Fourier bound of size \(\exp(-\Omega(\rho b\log b))\) at the resonant common characters. It uses **only the subclass \(\chi=1\)** of (CS).
+
+I do not have a proof of (CS). There is a distinction between the necessary digit statement I obtain and the particular \(\sqrt b\)-threshold formulation in the question, which I will make explicit.
+
+## 1. A necessary condition for (CS)
+
+Put
+\[
+h=G+1,\qquad s=h-3=G-2,\qquad R=\lfloor\rho b\rfloor,
+\qquad C=2\pi\exp(1).
+\]
+
+For any odd \(c\) modulo \(2^h\), define
+\[
+x_i=\frac{cb^i}{2^h}\pmod 1
+\]
+and the following cost of its first \(s\) phases:
+\[
+\mathcal C(c)=
+\sum_{i=0}^{s-1}\min\{1,C(b-1)\|x_i\|\}.
+\]
+
+**Necessary-condition theorem.** Suppose \(b\in F_2\) is sufficiently large. If there is an odd \(c\) modulo \(2^h\) for which
+\[
+\boxed{\mathcal C(c)\le R-3,} \tag{1}
+\]
+then there is a test in the class of (CS), with common character \(1\) and at most \(R\) exceptional positions, such that
+\[
+\boxed{
+|D(F)|\ge
+\frac12\,2^{-G/2}
+\exp\left(-\frac{R}{2\exp(1)}\right)
+-b^{-\Omega(b)}.
+} \tag{2}
+\]
+
+All its exceptional positions are square positions, and none is above position \(G\).
+
+Consequently, (CS), even at the relaxed budget \(c_1>\log 3\), implies
+\[
+\boxed{
+\min_{\substack{c\bmod 2^{G+1}\\ c\ {\rm odd}}}
+\sum_{i=0}^{G-3}
+\min\left\{1,2\pi\exp(1)(b-1)
+       \left\|\frac{cb^i}{2^{G+1}}\right\|\right\}
+> \lfloor\rho b\rfloor-3.
+} \tag{3}
+\]
+
+Indeed, the exponential rate in (2) is at most
+\[
+\frac{3\eta\log 2}{10}+\frac{\rho}{2\exp(1)}+o(1),
+\]
+which is less than \(0.011\) for your parameters.
+
+The cost in (3) is a particularly useful digit statistic because it translates into both digit-transition bounds and bounds for products of \(K_b\), as I show below.
+
+## 2. The main identity: a Gauss sum as a projection
+
+Write
+\[
+\gamma_h(c)=2^{-h}\sum_{t\bmod 2^h}e(ct^2/2^h).
+\]
+
+For odd \(c\) and \(h\ge 3\),
+\[
+|\gamma_h(c)|=2^{-(h-1)/2}.
+\]
+
+The additional property I want to use is
+\[
+\gamma_h(c+8k)=\gamma_h(c)\qquad(k\in\mathbb Z). \tag{4}
+\]
+
+This is an equality of complex numbers, not just their absolute values. One way to see it is that \((c+8k)c^{-1}\equiv1\pmod8\) is a square of a unit modulo \(2^h\), so a change of variable gives (4).
+
+It follows that for **every** complex function \(V\) on \(\mathbb Z/2^s\mathbb Z\), with \(s=h-3\),
+\[
+\boxed{
+2^{-h}\sum_{t\bmod 2^h}
+ e(ct^2/2^h)V(t^2\bmod 2^s)
+ =\gamma_h(c)V(0).
+} \tag{5}
+\]
+
+To prove (5), just expand \(V\) in additive characters modulo \(2^s\): its \(k\)-th Fourier mode replaces \(c\) by \(c+8k\). All the Gauss sums are identical.
+
+Now restore the odd prime component. For \(v\bmod\ell^s\), let \(Z(v)\in[0,b^s)\) be the CRT representative specified by
+\[
+Z(v)\equiv0\pmod{2^s},\qquad
+Z(v)\equiv v^2\pmod{\ell^s}.
+\]
+
+Then for every function \(U:[0,b^s)\to\mathbb C\),
+\[
+\boxed{
+\begin{aligned}
+&\frac{1}{2^h\ell^s}\sum_{n\bmod 2^h\ell^s}
+ e(cn^2/2^h)\,U(n^2\bmod b^s)\\
+&\hspace{20mm}=
+ \gamma_h(c)\frac1{\ell^s}
+ \sum_{v\bmod\ell^s}U(Z(v)).
+\end{aligned}
+} \tag{6}
+\]
+
+This follows by fixing the odd component of \(n\) and applying (5) to the 2-adic component.
+
+**The crucial point is the positivity on the right.** Apart from the single common factor \(\gamma_h(c)\), what remains is expectation against a probability measure, regardless of how irregular the distribution of the odd-component squares is.
+
+In particular, there is no need to prove anything about cancellation in that measure if \(U\) is close to constant.
+
+### Passing from complete residues to \(A_b\)
+
+The modulus in (6) is
+\[
+2^h\ell^s=8b^s.
+\]
+It is coprime to \(b-1\).
+
+In each band, \(A_b\) is a union of residue classes modulo \(b-1\) intersected with an interval. Completing each such progression therefore incurs a normalized error
+\[
+O\left(\frac{b\,8b^s}{|A_b|}\right)
+=b^{-\Omega(b)}
+\]
+for functions bounded by 1, since \(s\le 3\eta L\).
+
+Thus, denoting by \(\mu\) the probability measure on the \(Z(v)\)'s in (6), we have
+\[
+\mathbb E_{n\in A_b}
+ e(cn^2/2^h)U(n^2\bmod b^s)
+ =
+ \gamma_h(c)\mathbb E_\mu U+b^{-\Omega(b)}. \tag{7}
+\]
+
+This is where the choice \(h=G+1\) is very convenient. We can use the actual low guard and only need a few additional exact positions.
+
+## 3. Constructing the sparse witness
+
+Let \(d_i\) be the \(i\)-th digit of the square. The exact plane wave is
+\[
+e(cn^2/2^h)=\prod_{i=0}^{h-1}e(x_i d_i).
+\]
+
+We will always retain its top three masks, at positions
+\[
+s,\quad s+1,\quad s+2=G.
+\]
+The last mask is precisely \((-1)^{d_G}\).
+
+For \(J\subseteq\{0,\ldots,s-1\}\), define
+\[
+P_J(n)=
+\prod_{i\in J\cup\{s,s+1,s+2\}} e(x_i d_i).
+\]
+
+If \(I=\{0,\ldots,s-1\}\setminus J\), then
+\[
+P_J(n)=e(cn^2/2^h)
+\prod_{i\in I}e(-x_i d_i).
+\]
+
+In particular, (7) gives an exact formula up to the completion error for the average of this sparse mask.
+
+### First, a direct witness criterion
+
+Choose representatives \(\bar x_i\in[-1/2,1/2]\), and put
+\[
+L_I=\pi(b-1)\sum_{i\in I}\|x_i\|.
+\]
+Centering the digits at \((b-1)/2\) shows that the residual product, up to a constant phase, lies in the sector of arguments \([-L_I,L_I]\).
+
+Consequently, if \(L_I\le\pi/2\),
+\[
+\left|\mathbb E_{A_b} P_J\right|
+\ge 2^{-G/2}\cos L_I-b^{-\Omega(b)}. \tag{8}
+\]
+
+There is no Fourier-coefficient isolation issue in (8). It is a lower bound on the actual average of a specific product test.
+
+In particular, if at all but \(R-3\) of the first \(s\) positions
+\[
+\|x_i\|\le b^{-2}, \tag{9}
+\]
+then we can take the exceptional positions to be exactly those failing (9), together with the top three. We have
+\[
+L_I\le \pi s/b\le 0.03\pi+o(1).
+\]
+The resulting average is at least \(0.995\,2^{-G/2}\) asymptotically.
+
+### Why the model is negligible for all these tests
+
+Every test just constructed has the same core function:
+\[
+M(y_1,y_2)=(-1)^{y_1}.
+\]
+
+Indeed, its only nonconstant core mask is at the least significant square-core digit.
+
+Since every member \(u/q\) of \(\Theta\) has \(q\) odd,
+\[
+\left\|\frac12-\frac uq\right\|\ge\frac1{2q}.
+\]
+The normalized geometric sum in the square variable is therefore bounded by \(H/b^{W_2}\). The cube-variable factor is bounded by 1. Using \(|\Theta|\le H^2\),
+\[
+\|P_\Theta M\|_\infty\le \frac{H^5}{b^{W_2}}
+=b^{-\Omega(b)}. \tag{10}
+\]
+
+This holds uniformly in the bands and in the choice of the masks at low positions.
+
+Thus (8) is also a lower bound for \(|D(P_J)|\), with another \(b^{-\Omega(b)}\) error.
+
+### Strengthening the witness by sparse polynomial correction
+
+The direct criterion (9) is somewhat too rigid. For (1) we can spend additional exceptional positions to correct the residual phase using a low-degree polynomial.
+
+Let
+\[
+B=R-3,\qquad
+J=\{i<s:C(b-1)\|x_i\|\ge1\},
+\quad r=|J|,\quad d=B-r.
+\]
+Under (1), \(d\ge0\) and
+\[
+L_I\le\frac{d}{2\exp(1)}.
+\]
+
+Define the real function of the omitted digits
+\[
+S=\sum_{i\in I}2\pi\bar x_i
+       \left(d_i-\frac{b-1}{2}\right).
+\]
+Thus \(|S|\le L_I\), and, up to a constant unit scalar,
+\[
+P_J=e(cn^2/2^h)\exp(-\mathrm iS).
+\]
+
+Consider
+\[
+Q_d(S)=\sum_{k=0}^{d}\frac{(\mathrm iS)^k}{k!}.
+\]
+
+The real-variable Taylor remainder gives
+\[
+\sup_{|S|\le L_I}|Q_d(S)-\exp(\mathrm iS)|
+\le\frac{L_I^{d+1}}{(d+1)!}
+\le\frac12.
+\]
+
+Applying the positive-measure identity (7) now gives
+\[
+\left|\mathbb E_{A_b}P_J Q_d(S)\right|
+\ge\frac12\,2^{-G/2}-b^{-\Omega(b)}. \tag{11}
+\]
+
+The importance of positivity here is that we need a Taylor error of only \(1/2\), **not** an error of order \(2^{-G/2}\).
+
+Expand \(Q_d\) as a polynomial in the centered digit functions, normalizing each individual digit function to have supremum norm at most 1. Every monomial of degree \(k\) introduces at most \(k\) additional exceptional positions. Hence every term in
+\[
+P_J Q_d(S)=\sum_\nu a_\nu F_\nu
+\]
+is a permitted test, because
+\[
+3+r+k\le3+r+d=R.
+\]
+Moreover, the coefficient sum satisfies
+\[
+\sum_\nu |a_\nu|
+\le\sum_{k=0}^{d}\frac{L_I^k}{k!}
+\le\exp(L_I).
+\]
+
+All these tests still have the same core function, so (10) applies term by term. By linearity and (11), at least one of the \(F_\nu\) satisfies
+\[
+|D(F_\nu)|
+\ge\frac12\,2^{-G/2}\exp(-L_I)-b^{-\Omega(b)}.
+\]
+
+This proves (2).
+
+The argument is constructive: given \(c\) satisfying (1), the candidates are precisely the normalized monomials in this Taylor expansion. In the especially structured case (9), no Taylor expansion or search for a monomial is needed.
+
+---
+
+## 4. What worst-case digit statement this forces
+
+Here is a consequence which makes contact with the digit problem in the question.
+
+Let \(f\ge G+1\), let \(c\) be any odd integer modulo \(2^f\), and write
+\[
+X_i=\frac{cb^i}{2^f}\pmod1.
+\]
+
+Write the digits of \(c\ell^f\) in base \(b\), padded to length \(f\), in **most-significant-first** order as \(a_0,\ldots,a_{f-1}\). Thus
+\[
+X_i=0.a_i a_{i+1}\cdots a_{f-1}\quad\text{in base }b.
+\]
+
+Take the last \(h=G+1\) of these digits, indexed locally from \(0\) to \(h-1\). The corresponding orbit, which I denote \(X'_i\), has the form
+\[
+X'_i=\frac{c'b^i}{2^h}\pmod1,\qquad
+c'=c\ell^{f-h}\pmod{2^h}.
+\]
+
+Now use the multiplier \(b-1\). It is odd, so
+\[
+Y_i=(b-1)X'_i=X'_{i+1}-X'_i\pmod1
+\]
+is another primitive orbit at level \(h\), to which (3) applies.
+
+This multiplier removes the need to know the common digit \(j\).
+
+Whenever three consecutive digits in the \(h\)-digit block are identical,
+\[
+a_i=a_{i+1}=a_{i+2},
+\]
+we have
+\[
+\|Y_i\|\le b^{-2}. \tag{12}
+\]
+Indeed, \(X'_i\) and \(X'_{i+1}\) have the same first two base-\(b\) digits.
+
+Consequently the direct witness criterion gives the following.
+
+**Digit-transition corollary.** If (CS) holds, then for every \(f\ge G+1\) and every odd \(c<2^f\), the last \(G+1\) base-\(b\) digits of \(c\ell^f\) have more than
+\[
+\boxed{\frac{\lfloor\rho b\rfloor-3}{2}}
+\]
+digit transitions.
+
+In fact, each transition spoils at most two of the triple-equality conditions in (12).
+
+Likewise, for every digit \(j\), the number of digits in this block different from \(j\) must exceed
+\[
+\boxed{\frac{\lfloor\rho b\rfloor-3}{3}.} \tag{13}
+\]
+
+Otherwise there are at most \(R-3\) exceptional triples, and the explicit test using frequency \((b-1)c'\) gives
+\[
+|D(F)|\ge 0.995\,2^{-G/2}-b^{-\Omega(b)}.
+\]
+
+The statement (13) is a **positive-density lower bound**, not a logarithmic lower bound, and it is completely uniform in the multiple \(c\).
+
+A version after deletion follows immediately: for example, even after deleting any \(\rho b/12\) positions, there must still be at least \((\rho/4-o(1))b\) positions different from \(j\).
+
+### Limitation of this digit formulation
+
+I do not get that these differing digits must be at distance \(\sqrt b\) from \(j\). For instance, a word with frequent transitions between \(j\) and \(j+1\) is not addressed by (13).
+
+However, the Fourier consequence below is stronger than what the transition formulation alone might suggest. It gives a necessary bound directly on the actual product of atoms at resonance, without imposing a particular threshold on individual digits.
+
+## 5. Direct consequence for the pointwise Fourier problem
+
+Under (CS), take the same \(h\)-digit orbit \(X'_i\), now with an arbitrary set \(T'\) of at most \(t\) deleted positions. Define
+\[
+\mathcal K(\beta,T')
+=\prod_{\substack{0\le i<h\\i\notin T'}}
+K_b(\beta-X'_i).
+\]
+
+I claim that for every \(j\in\mathbb Z\), (CS) implies
+\[
+\boxed{
+\mathcal K\left(\frac{j}{b-1},T'\right)
+\le b^{-(R-3t)/3+o(b)}
+} \tag{14}
+\]
+uniformly in the odd numerator, the original level \(f\ge h\), and the deleted positions.
+
+In particular, taking \(t\le\rho b/4\) makes the necessary saving \(b^{-(\rho/12+o(1))b}\). At \(t=0\) it is \(b^{-(\rho/3+o(1))b}\).
+
+This is a worst-case bound of precisely the superexponential scale that is problematic in the question.
+
+### Proof
+
+Put
+\[
+u_i=\min\{1,C(b-1)\|Y_i\|\},\qquad 0\le i<s.
+\]
+By the necessary-condition theorem applied to \((b-1)c'\),
+\[
+\sum_{i<s}u_i>R-3. \tag{15}
+\]
+
+It follows that there are at least
+\[
+R-3-\frac{s}{\log b}
+\]
+indices \(i\) for which \(u_i>1/\log b\).
+
+For such an index,
+\[
+\|Y_i\|\gg\frac1{b\log b}. \tag{16}
+\]
+
+Take \(\beta=j/(b-1)\), and put \(\delta_i=X'_i-\beta\pmod1\). Then
+\[
+\delta_{i+1}=b\delta_i\pmod1,
+\qquad Y_i=(b-1)\delta_i\pmod1.
+\]
+
+The three consecutive atoms telescope:
+\[
+\begin{aligned}
+K_b(\delta_i)K_b(\delta_{i+1})K_b(\delta_{i+2})
+&=\frac{|\sin(\pi b^3\delta_i)|}
+        {b^3|\sin(\pi\delta_i)|}\\
+&\le\frac1{2b^3\|\delta_i\|}\\
+&\le\frac{b-1}{2b^3\|Y_i\|}.
+\end{aligned}
+\]
+Combining this with (16), every such triple has product
+\[
+O\left(\frac{\log b}{b}\right).
+\]
+
+Deleting \(t\) positions destroys at most \(3t\) of the triples. Each remaining position belongs to at most three triples. Since all atoms are at most 1, multiplication of these inequalities gives
+\[
+\mathcal K(\beta,T')^3
+\le
+\left(\frac{O(\log b)}{b}\right)^{R-3-3t-s/\log b}.
+\]
+This is (14).
+
+The same proof applies to a small neighborhood of resonance. If
+\[
+\|(b-1)\beta\|\le b^{-\alpha},
+\qquad 0<\alpha\le1,
+\]
+the corresponding conclusion is
+\[
+\mathcal K(\beta,T')
+\le b^{-\alpha(R-3t)/3+o(b)}. \tag{17}
+\]
+
+For completeness, the replacement for telescoping in this case is to choose \(k=i\) or \(i+1\) with
+\[
+\|X'_k-\beta\|\ge\tfrac12\|Y_i\|.
+\]
+Writing \(\Delta=\|(b-1)\beta\|\), one has
+\[
+K_b(X'_k-\beta)K_b(X'_{k+1}-\beta)
+\le
+\frac{\pi(\Delta+1/(2b))}
+     {2b\|X'_k-\beta\|}.
+\]
+Equation (16) now gives the required triple bound \(O(b^{-\alpha}\log b)\).
+
+### Even for arbitrary common \(\beta\)
+
+There is a weaker necessary bound uniformly in \(\beta\):
+\[
+\boxed{
+\mathcal K(\beta,T')\le
+0.7^{(R-3t-O(1))/3}.
+} \tag{18}
+\]
+
+Indeed, for sufficiently large \(b\), an atom larger than \(0.7\) implies
+\[
+\|X'_i-\beta\|<0.49/b.
+\]
+
+If three consecutive atoms are all larger than \(0.7\), then
+\[
+\|Y_i\|<0.98/b,\qquad \|Y_{i+1}\|<0.98/b.
+\]
+As \(Y_{i+1}=bY_i\pmod1\), these imply
+\[
+\|Y_i\|<0.98/b^2.
+\]
+The alternative involving reduction by a nonzero integer is impossible for large \(b\), since \(b\|Y_i\|<0.98\).
+
+Therefore these all-large triples contribute in total only \(O(s/b)=O(1)\) to (15). All other triples contain an atom at most \(0.7\), proving (18) by the same overlap argument.
+
+The rate in (18) is small and I am not claiming that it suffices for the consumer. The significance is that **even a proof of (CS) by an entirely different method would necessarily yield nontrivial worst-case bounds on the common-character transform.**
+
+---
+
+## 6. What this settles and what it does not
+
+This reduction does not assume that one has identified a dominant term in a sum over dyadic frequencies. In particular:
+
+* The witness has exactly one exceptional core position. The model bound follows independently of any inner-window decomposition.
+* There is no estimate of a sum of absolute values over frequencies. Identity (6) controls the complex average of the witness itself.
+* The odd part of the base need not have any digit-distribution property: it enters through a positive probability measure.
+* The loss from sparse corrections is only \(\exp(O(R))\), because the Taylor approximation is made after the exact dyadic projection.
+
+In this sense I think the reduction gives evidence that the worst-case digit difficulty is intrinsic to the stated comparison, rather than solely an artifact of the existing proof's row estimates.
+
+There are three limitations I would emphasize.
+
+1. **The level.** The necessary estimates concern the level \(G+1\), and hence a suffix of every higher-level pure dyadic orbit. They do not cover shorter levels below \(G+1\), or an arbitrary window of fewer than \(G+1\) digits.
+2. **The digit statistic.** The positive-density digit consequence concerns transitions or exact disagreement with a digit, not the literal \(\sqrt b\)-distance statistic. Equations (14)–(17) are the stronger way to express the Fourier consequence at and near resonance.
+3. **The direction.** I have not proved the converse of (3), nor a sufficient bound for the odd-part and offset frequencies of your blocked route. This is a necessary-condition result, not a full equivalence with that route.
+
+I have checked the identities and inequalities in the reduction algebraically. I have not machine-checked them or run the experiment below.
+
+## 7. A small, exact computational prediction
+
+Here is a test of the projection mechanism that does not require searching for rare digit configurations.
+
+Use the toy parameters
+\[
+h=12,\qquad G=11,\qquad c=1.
+\]
+Keep the plane-wave masks at positions \(2,\ldots,11\), and omit positions \(0,1\). In other words, average the test
+\[
+F(n)= e\left(\frac{n^2-(n^2\bmod b^2)}{4096}\right).
+\]
+
+This is the simplest instance of the direct witness with two omitted low positions. Use a complete modulus rather than \(A_b\).
+
+For each \(b=10,14,22,34,38\), compute
+\[
+M_b=\frac1{4096\ell^2}
+\sum_{n=0}^{4096\ell^2-1}
+e\left(\frac{n^2-(n^2\bmod b^2)}{4096}\right)
+\]
+and
+\[
+\gamma=\frac1{4096}\sum_{n=0}^{4095}e(n^2/4096).
+\]
+
+For \(v=0,\ldots,\ell^2-1\), let \(z_v\in[0,b^2)\) be given by
+\[
+z_v\equiv0\pmod4,\qquad z_v\equiv v^2\pmod{\ell^2}.
+\]
+
+The prediction is the **complex equality**
+\[
+\boxed{
+\frac{M_b}{\gamma}
+=
+\frac1{\ell^2}\sum_{v=0}^{\ell^2-1}e(-z_v/4096).
+} \tag{19}
+\]
+
+In particular, the explicit lower bound is
+\[
+\frac{|M_b|}{|\gamma|}
+\ge \cos\left(\frac{\pi(b^2-1)}{4096}\right),
+\qquad |\gamma|=2^{-11/2}.
+\]
+
+Numerically the predicted lower bounds are:
+
+| \(b\) | Lower bound for \(|M_b|/|\gamma|\), rounded down |
+|---:|---:|
+| 10 | 0.997 |
+| 14 | 0.988 |
+| 22 | 0.931 |
+| 34 | 0.631 |
+| 38 | 0.446 |
+
+The following is sufficient to compute both sides independently.
+
+```python
+import cmath
+import math
+
+Q = 4096
+roots = [cmath.exp(2j * math.pi * k / Q) for k in range(Q)]
+
+gamma = sum(roots[(n*n) % Q] for n in range(Q)) / Q
+
+for b in [10, 14, 22, 34, 38]:
+    ell = b // 2
+    m = ell**2
+    B = b**2
+    N = Q * m
+
+    # Direct average of the sparse digit mask.
+    lhs = sum(
+        roots[(n*n - (n*n % B)) % Q]
+        for n in range(N)
+    ) / N / gamma
+
+    # Prediction from the positive CRT measure.
+    inv4 = pow(4, -1, m)
+    rhs = sum(
+        roots[(-4 * ((v*v * inv4) % m)) % Q]
+        for v in range(m)
+    ) / m
+
+    lower = math.cos(math.pi * (B - 1) / Q)
+
+    print(b, lhs, rhs, abs(lhs - rhs), abs(lhs), lower)
+```
+
+A discrepancy in (19) beyond floating-point error would refute the central projection calculation as implemented. A ratio below the stated cosine bound would independently refute the direct sparse-witness estimate.
+
+The toy keeps many more exceptional positions than the asymptotic sparse budget permits. The point of it is to test the precise mechanism by which omitted masks can preserve a primitive Gauss response, including its phase, rather than merely observing an approximate square-root trend.
+
+---
+
+**My main conclusion:** the obstacle can be placed on the necessity side of the problem. Even for \(\chi=1\), a sufficiently sparse digit configuration of a *single* dyadic orbit produces a genuine discrepancy, without having to argue that this orbit dominates a Fourier sum. In particular, (CS) would itself prove the uniform positive-density transition theorem (13) and the superexponential worst-case Fourier estimates (14)–(17). Those seem to me substantial digit-arithmetic consequences that any proposed proof of the stated comparison must account for.

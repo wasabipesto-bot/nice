@@ -1,0 +1,9 @@
+advance: max move/(R s) over t in [0,3/4], s in (0,1/4] = 37/16 = 2.312500 at t,s = (Fraction(3, 4), Fraction(1, 4)) (claim: <= 4)
+taylor: max (Rs^2 + Rs^2(3t+s))/(R s^2) = 7/2 at t,s = (Fraction(3, 4), Fraction(1, 4)) (claim: <= 5)
+mutant s>1/4: advance first fails at t=3/4 for s ~ 0.766593 (so H/N <= 1/4 has room up to ~0.7666)
+mutant t up to 1: advance at s=1/4 first fails for t ~ 1.027443; taylor (1+3t+s<=5) fails for t > 1.2500; t = 1 passes both (room)
+strip width: sup move/(Rs) on t<3/4, s<=1/4 is 37/16 = 2.3125; any closed width >= 37/16*eps is enough for keep
+end_loss: 144 exact (n,h) cases incl. n=0, n=1, h>n: difference = 4 min(h,n) for the +-2 step (sharp when h<=n); random complex |f|<=2: all <= 4h; constant-2 mutant with values bounded by two FAILS (e.g. n=h=1: 4 > 2); values bounded by one with constant 2: holds (room, it is the same statement scaled)
+keep: 93348 (point, shift) pairs, 48937 floor changes, changes outside the closed 4eps strip: 0; outside the OPEN strip: 0 (open-strip mutant cannot fail: moves <= 37/16 eps < 4 eps); changes outside narrower closed strips (width: count) {'2': 0, '3/2': 0, '1': 50, '1/2': 2748}
+notes' control R=5 t=63/100 s=1/100: 5t^2 = 3969/2000 -> floor 1, 5(t+s)^2 = 256/125 -> floor 2; second floors 1,1; (-1)^floor changes by 2; 40 pi R s^2 = 0.06283 < 2; dist of 5t^2 to Z = 31/2000 = 0.0155 vs 4Rs = 1/5 -> in the strip: True
+integer coordinate: R=4,t=1/2: 4t^2=1, floor after +s=1/100: 1 (unchanged = 1); dist 0 <= 4eps: strip point (charged 4, not needed)

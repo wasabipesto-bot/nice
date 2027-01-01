@@ -1,0 +1,36 @@
+== Part 1: add_one, add_pair (exhaustive: b = 2..5, all Z in range b, all S in range(b+1), #S <= n <= b+2)
+cases 13168; add_one failures 0; add_pair failures 0; diagonal pairs passing 0
+clean used sets with fewer than two letters left 188
+mutant denominator b(b-1): differs in 172 cases; mutant (z-n)^2: differs in 300 cases
+hypothesis Z in range b dropped, b=3, Z={0,3}, S={}, n=0: sum = 1 vs (#Z-n)*mark = 2
+== Part 2: position, sliced, readPair against long division, join (b = 2..7, r, m = 0..3)
+position: 44576 cases, 0 failures, 108 with b^r x an integer
+sliced: 0 failures; readPair(full) against long-division digits (units first, square first): 0 failures
+join: 3840 random cases with v in nodes(b^m), u arbitrary: 0 failures
+join with v = (3,0) outside nodes(3): letters [0, 1] vs union [0]
+b=10, t=1/2, i=3: readPair(full) = (0, 5, 5, 2, 2, 1) (positions: j even = square)
+== Part 3: equal_gap (delta of 320 with p = readPair b r o headPair, q = readPair b (m+1)) against
+   prob(r+m+1) - factor*prob(r+m), prob from long-division digits; both terms separately
+configurations 2460 (b = 2..7, r + m + 1 <= 3, five samples incl. t = 3/4 on the grid at N = 64, 48)
+equal_gap failures 0; first term != prob(r+m+1): 0; refreshed term != factor*prob(r+m): 0
+nonzero gaps 576; Lean passAt-prob != long-division prob: 0
+mutant b(b-1): equal_gap fails in 584 configurations (mutant differs from Lean object in 635)
+mutant (z-n)^2: equal_gap fails in 824 configurations (mutant differs from Lean object in 975)
+mutant L without max: equal_gap fails in 0 configurations (mutant differs from Lean object in 1100)
+mutant cube zero dropped: equal_gap fails in 298 configurations (mutant differs from Lean object in 593)
+mutant closed window: equal_gap fails in 190 configurations (mutant differs from Lean object in 315)
+== Part 4: factor (Lean, natural subtraction) against the record's p_i/p_(i-1), p_i = (z)_(2i)/b^(2i)
+(z, i) with p_(i-1) != 0: 961 agree, 0 differ; with p_(i-1) = 0 (exactly z < 2i-2): 930, Lean factor 0 in 930 of them
+  (b cancels: both sides carry the same 1/b^2)
+== Part 5: size of 4^i*C0*b^(-gamma*i/2) (Decimal, 60 digits)
+C0 = 997.174410595471937683745937942153854109397337557898977444585
+below the trivial bound 1 only if ln b > 2 ln4/gamma + 2 ln C0/(gamma i); since gamma < 1/500:
+  necessary b > 4^1000 = 2^2000, log10 = 602.059991327962390427477789448986053536379762924217082620854 (infimum over the admissible gamma, i; not attained)
+  at gamma = 100/50001, i = 50001 (gamma*i = 100): b > 10^602.132007950291886532407492081483716719533131030105227315416
+at b = 500,010, i = 50,001, gamma = 100/50001: log10 of the bound = 29821.6514630076543700432040705910405422529298670092944845030
+  log10 p_i there: Z = all digits -4665.48784097423357606671791318942035624827410679544685059674 ; z = ceil(3b/4) -18881.4569552541289861184249675430613578537687941298774817746
+  error < p_i (record's p_i >= 4^(-i)) needs b^(gamma/2) > 16 * C0^(1/i): b > 10^1204.12 at least
+  error < p_i (z = 3b/4, p_i ~ (3/4)^(2i)) needs b^(gamma/2) > 7.11111 * C0^(1/i): b > 10^851.94 at least
+  error < p_i (elementary p_i > (11/20)^(2i)) needs b^(gamma/2) > 13.2231 * C0^(1/i): b > 10^1121.33 at least
+  relative error 16^i C0 b^(-gamma i/2) < 1 (the division step of the record): b > 2^4000, log10 = 1204.11998265592478085495557889797210707275952584843416524171
+elementary steps 1256678

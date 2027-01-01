@@ -1,0 +1,26 @@
+end_loss exhaustive (values in {2,-2,2i}), max |diff| per (n,h):
+  n=0: [0, 0, 0, 0, 0, 0]  4*min(h,n) = [0, 0, 0, 0, 0, 0]
+  n=1: [0, 4, 4, 4, 4, 4]  4*min(h,n) = [0, 4, 4, 4, 4, 4]
+  n=2: [0, 4, 8, 8, 8, 8]  4*min(h,n) = [0, 4, 8, 8, 8, 8]
+  n=3: [0, 4, 8, 12, 12, 12]  4*min(h,n) = [0, 4, 8, 12, 12, 12]
+  all <= 4h: True ; equality 4*min(h,n) attained in every case: True
+recorded box t<=3/4, s<=1/4: max 2t+s = 7/4, max cubic factor = 37/16, max 1+3t+s = 7/2; advance(4eps) holds: True; taylor(5Rs^2) holds: True
+mutant t<=1, s<=1/4: max 2t+s = 9/4, max cubic factor = 61/16, max 1+3t+s = 17/4; advance(4eps) holds: True; taylor(5Rs^2) holds: True
+mutant t<=3/4, s<=1/2 (H/N above 1/4): max 2t+s = 2, max cubic factor = 49/16, max 1+3t+s = 15/4; advance(4eps) holds: True; taylor(5Rs^2) holds: True
+mutant t<=3/4, s<=3/4: max 2t+s = 9/4, max cubic factor = 63/16, max 1+3t+s = 4; advance(4eps) holds: True; taylor(5Rs^2) holds: True
+mutant t<=3/4, s<=4/5: max 2t+s = 23/10, max cubic factor = 1651/400, max 1+3t+s = 81/20; advance(4eps) holds: False; taylor(5Rs^2) holds: True
+advance at t=3/4 holds for s up to about 0.7665932438026944 (the Lean proof uses t+s<=1, i.e. s<=1/4)
+taylor identities exact at 48 rational points: True
+move(R/N,t,h) = (hR/N*2t, hR/N*3t^2) = R*s*(2t,3t^2) with s = h/N: True
+stable, open-strip mutant: x=79/10, delta=1/10, y=x+delta=8: dist to integer = 1/10 (not in open strip: True), floor x=7, floor y=8
+  downward from frac = delta: floor x=7 floor y=7 (unchanged)
+control R=5,t=63/100,s=1/100: Rt^2=3969/2000->256/125 floors 1->2; Rt^3=250047/200000->4096/3125 floors 1->1
+  eps=Rs=1/20, distance of fract(Rt^2) to an integer = 31/2000 <= 4eps = 1/5: risk holds: True
+  multiplier (-1)^floor: change |-1 - 1| = 2; Taylor allowance 40*pi*R*s^2 = 0.062832 < 2; with F=1 (D=0) cost = 0
+finer-digit mutant (b=10, R=5, s=1/1000, eps=Rs): first t with no coarse risk but a changed finer floor: (Fraction(509, 1000), Fraction(1, 1000), 5, Fraction(1, 200))
+32+40pi+36pi^2 = 512.9694645828
+end cost: #W > N/4-1 >= N/8 iff N >= 8: N=8 gives N/4-1 = 1 = N/8: True
+range: 100*gamma = 10000/50001 < min(c,1-4c) = 1/5 : True ; ceil(100/gamma) = 50001 ; 500010//10 = 50001 ; 500009//10 = 50000
+gamma < 1/500 forced (min(c,1-4c) <= 1/5): i >= ceil(100/gamma) >= 50001 and b//10 >= 50001 so b >= 500010
+bound at the smallest point: log10 = -567.1878 (i.e. 6.490e+00 x 10^-568)
+nontrivial (below 4, the trivial bound for |E U F - E U A|) iff eps < 4/C = 0.007798

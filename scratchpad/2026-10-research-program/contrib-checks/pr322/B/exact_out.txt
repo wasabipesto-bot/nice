@@ -1,0 +1,22 @@
+P1 prob vs direct A_j: 6048 cases, 0 mismatches; sample points with a terminating t^2 or t^3 at depth<=3: 17
+P1 order example b=10 i=3 t=5/8: t^2=0.390625 t^3=0.244140625, readPair positions 0..5 = (0, 4, 9, 4, 3, 2) (position 2k: digit i-k of t^2, 2k+1: digit i-k of t^3)
+P2 used_le/used_full/used_ok/used_apart/joint: 4604 joint cases, 0 failures
+P2 add_one/add_pair: 23656 cases (b=1..5, all Z, S incl. letters >= b, n >= #S), 0 failures; diagonal pairs passing: 0
+P2 hypothesis Z subset range b dropped: b=3, Z={0,5}, S=empty, n=0: sum=0, choices*mark=2 (must differ)
+P2 hypothesis #S<=n dropped: b=3 Z={0,1,2} S={0,1} n=1: add_one lhs=2, rhs=0
+P2 slot/occurs/lower/upper/lo/high/join/extend/observed/refreshed/last_letters: 125684 cases, 0 failures; 'high' without v in nodes: failure at (2, 1, (2, 0), (1, 0))
+P2 pass_cast: 0 failures
+P3 position: 83520 cases (5316 with integer b^r x), 0 failures; x=-1/4,b=2,r=m=1: lhs=0 rhs=1 (must differ)
+P3 sliced: 55760 cases (t in [0,2]), 0 failures; t=-1/2 (outside hypothesis): (1, 0) vs (1, 1)
+P4 equal_gap: 4056 cases, 0 mismatches, 439 with a nonzero gap
+P4 equal_gap on boundary-heavy samples (b=2,4,8, N=8,16,32, xi=0): 468 cases, 0 mismatches, 850 (case, point) pairs with a terminating t^2 or t^3 at the depth read
+P4 at_split: 432 cases, 0 mismatches; m=0 (hypothesis dropped) b=2 Z={0,1} i=1 N=40: delta=0, gap=-2/5
+P4 example b=3 Z=all r=1 m=0 N=97/2 xi=-5/7: delta=0 = gap=0
+P6 mutant [denominator b(b-1)]: equal_gap fails in 108/672 cases; first: (2, [0, 1], 0, 0, Fraction(40, 1), Fraction(0, 1), Fraction(-2, 5), Fraction(-9, 10))
+P6 mutant [leading zero of cube dropped]: equal_gap fails in 136/672 cases; first: (2, [0], 0, 0, Fraction(40, 1), Fraction(0, 1), Fraction(0, 1), Fraction(9, 10))
+P6 mutant [(z-n)^2 in choices]: equal_gap fails in 210/672 cases; first: (2, [0], 0, 0, Fraction(40, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 4))
+P6 mutant [L without max (integer subtraction)]: equal_gap fails in 0/672 cases; first: None
+P6 mutant [closed window [1/2,3/4]]: equal_gap fails in 22/672 cases; first: (2, [0, 1], 0, 0, Fraction(40, 1), Fraction(0, 1), Fraction(-2, 5), Fraction(-7, 22))
+P6 add_pair mutants: (z-n)^2 fails 301/7278; integer (z-n)(z-n-1) fails 0/7278
+P6 FIRST examples: b=2 Z={0,1} i=1 N=4 xi=0: half-open prob 0 closed 1/2 ; drop-zero prob at N=400: 1 vs 17/100
+work units: 29404490

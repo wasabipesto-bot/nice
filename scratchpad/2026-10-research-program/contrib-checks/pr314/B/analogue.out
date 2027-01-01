@@ -1,0 +1,29 @@
+b=2 m=3 D=6 q=104 N=120 xi=0 R=4 beta=1/30 G=1/3 H=90 #W=30 radius=2 (b^(m/3) integer: True; modes at |k|=radius: 16)
+   total energy=0.018568 a(0,0)=7.97e-18 low energy L=0.008107 max high rho=0.212877
+   |node sum - poly| max=2.90e-16; |closed - direct rho| max=7.66e-15; |E_j diag - spectrum|=0.00e+00; grid_mean residual=0.00e+00
+   spectrum=0.000399  translated mean square at the curve=0.000176  difference=-2.237e-04
+   split spectrum<=L+B: True; MUTANT low set dropped spectrum<=B: True (gap -0.2125); bounded_test (1, aligned, random): [True, True, True]
+b=2 m=3 D=6 q=104 N=361/3 xi=-5/7 R=8 beta=24/361 G=1/4 H=60 #W=30 radius=2 (b^(m/3) integer: True; modes at |k|=radius: 16)
+   total energy=0.029630 a(0,0)=5.94e-18 low energy L=0.013841 max high rho=0.162357
+   |node sum - poly| max=1.45e-16; |closed - direct rho| max=1.74e-13; |E_j diag - spectrum|=0.00e+00; grid_mean residual=0.00e+00
+   spectrum=0.000202  translated mean square at the curve=0.000187  difference=-1.463e-05
+   split spectrum<=L+B: True; MUTANT low set dropped spectrum<=B: True (gap -0.1622); bounded_test (1, aligned, random): [True, True, True]
+b=3 m=2 D=6 q=117 N=120 xi=2/3 R=9 beta=3/40 G=1/3 H=40 #W=30 radius=2 (b^(m/3) integer: False; modes at |k|=radius: 16)
+   total energy=0.046497 a(0,0)=1.35e-17 low energy L=0.041311 max high rho=0.213361
+   |node sum - poly| max=2.16e-16; |closed - direct rho| max=7.11e-15; |E_j diag - spectrum|=0.00e+00; grid_mean residual=5.42e-20
+   spectrum=0.001064  translated mean square at the curve=0.001567  difference=+5.024e-04
+   split spectrum<=L+B: True; MUTANT low set dropped spectrum<=B: True (gap -0.2123); bounded_test (1, aligned, random): [True, True, True]
+b=8 m=1 D=6 q=104 N=128 xi=-2 R=8 beta=1/16 G=1/5 H=80 #W=32 radius=2 (b^(m/3) integer: True; modes at |k|=radius: 16)
+   total energy=0.165973 a(0,0)=1.01e-17 low energy L=0.160583 max high rho=0.130410
+   |node sum - poly| max=5.14e-16; |closed - direct rho| max=1.22e-14; |E_j diag - spectrum|=0.00e+00; grid_mean residual=0.00e+00
+   spectrum=0.000978  translated mean square at the curve=0.001135  difference=+1.571e-04
+   split spectrum<=L+B: True; MUTANT low set dropped spectrum<=B: True (gap -0.1294); bounded_test (1, aligned, random): [True, True, True]
+b=2 m=3 D=6 q=104 N=60 xi=0 R=8 beta=2/15 G=2 H=3 #W=15 radius=2 (b^(m/3) integer: True; modes at |k|=radius: 16)
+   total energy=0.023469 a(0,0)=2.92e-18 low energy L=0.015740 max high rho=0.916495
+   |node sum - poly| max=2.79e-16; |closed - direct rho| max=4.61e-15; |E_j diag - spectrum|=8.67e-19; grid_mean residual=1.73e-18
+   spectrum=0.006460  translated mean square at the curve=0.009639  difference=+3.179e-03
+   split spectrum<=L+B: True; MUTANT low set dropped spectrum<=B: True (gap -0.9100); bounded_test (1, aligned, random): [True, True, True]
+generic: N=150 xi=-3/2 beta=2/5 H=7 D=5 radius=1 #W=37: low energy=0.2125 max high rho=0.6411 spectrum=0.1397 (curve mean square 0.1358); split True; MUTANT low dropped True; boundary moved (rad-1, rad+1) [True, True]
+generic: N=401/3 xi=1/9 beta=3/7 H=9 D=4 radius=2 #W=34: low energy=0.4421 max high rho=0.2931 spectrum=0.0758 (curve mean square 0.0620); split True; MUTANT low dropped True; boundary moved (rad-1, rad+1) [True, True]
+
+SUMMARY: cases=5 max float residual=1.74e-13; split held in 5/5; low-set-dropped mutant held in 5/5; bounded_test held in 5/5

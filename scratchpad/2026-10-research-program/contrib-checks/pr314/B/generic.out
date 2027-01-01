@@ -1,0 +1,7 @@
+mutant a=G^-4 (aH>=1 needs H>=G^4) fails in 6 generic cases; first: [('33/2', '1'), ('33/2', '74120062500000/74120999999999'), ('49/3', '1')]
+depth/radius sweep: 498 parameter points; least depth room 99.000 (exponent); least radius room 2632.333 (exponent, b=2)
+edge 100g=c at gamma*i in {100, 99, 4, 1/19}: [('100', 'depth', True, 'radius_lower(b=2)', True), ('99', 'depth', True, 'radius_lower(b=2)', True), ('4', 'depth', True, 'radius_lower(b=2)', True), ('1/19', 'depth', False, 'radius_lower(b=2)', True)]
+split_sum mutants (failures/tries): {'B<0': '1194/3000', 'f>1 on S∩U': '2906/3000', 'hu dropped (L=0)': '64/3000', 'hs: total<=2': '0/3000'}
+
+checks: {'steps_le': 115, 'floor upper (H+1)b>1/G': 115, 'steps_lower 1<=2GHb': 115, 'steps_lower H>=G^3': 115, 'steps_lower H>0': 115, 'high_scale': 460, 'Kmin in [G^7, 2G^7]': 115, 'params: N>=8': 36, 'params: 16D<=N': 36, 'params: R/N>0': 36, 'params: G^5 R/N<=1': 36, 'Scale.short 48D/(4M)<=1': 36, 'Scale.size 8M<=R': 36, 'mode: N>=8': 1200, 'mode: beta>0': 1200, 'mode: K>0': 1200, 'mode: H>0': 1200, 'mode: 16HbK<=N': 1200, 'mode: aH>=1': 1200, 'mode: a^2HbK>=1': 1200, 'step_size: H|b|<=1/G': 1200, 'depth (exponent)': 498, 'radius_lower (b=2 worst)': 498, 'split_sum': 3000}
+FAILURES: none

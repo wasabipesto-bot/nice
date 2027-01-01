@@ -1,0 +1,108 @@
+suite (exact, 70 digits): columns = R N xi H D eps #W p | max at_index ratio, max end_avg ratio (over h>0), max one_shift ratio, compare ratio for 3 polynomials x 4 multipliers | worst-U worst-character value V and V/loss
+generic                                              R=1 N=40 xi=0 H=1 D=3 eps=1/40 #W=10 p=0 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=1 N=40 xi=0 H=2 D=1 eps=1/20 #W=10 p=2/5 | pt 0.029 end 0.342 one 0.049 cmp 0.0244 | V=0.183040 k=(-1, -1) V/loss=0.0674
+generic                                              R=1 N=40 xi=0 H=5 D=1 eps=1/8 #W=10 p=1 | pt 0.030 end 0.659 one 0.115 cmp 0.0601 | V=0.630799 k=(-1, 0) V/loss=0.0792
+generic                                              R=1 N=40 xi=0 H=5 D=1 eps=1/8 #W=10 p=1 | pt 0.014 end 0.287 one 0.053 cmp 0.0270 | V=0.630799 k=(-1, 0) V/loss=0.0792
+generic                                              R=1 N=97 xi=-3/7 H=1 D=3 eps=1/97 #W=25 p=0 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=1 N=97 xi=-3/7 H=2 D=1 eps=2/97 #W=25 p=0 | pt 0.028 end 0.247 one 0.105 cmp 0.0525 | V=0.072026 k=(-1, -1) V/loss=0.1929
+generic                                              R=1 N=97 xi=-3/7 H=5 D=1 eps=5/97 #W=25 p=9/25 | pt 0.074 end 0.231 one 0.043 cmp 0.0214 | V=0.271471 k=(-1, -1) V/loss=0.1055
+generic                                              R=1 N=97 xi=-3/7 H=12 D=2 eps=12/97 #W=25 p=1 | pt 0.040 end 0.313 one 0.039 cmp 0.0223 | V=0.746261 k=(-2, 1) V/loss=0.0764
+generic                                              R=1 N=385/3 xi=5/3 H=1 D=3 eps=3/385 #W=32 p=0 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=1 N=385/3 xi=5/3 H=2 D=1 eps=6/385 #W=32 p=0 | pt 0.029 end 0.412 one 0.181 cmp 0.0907 | V=0.058086 k=(-1, -1) V/loss=0.2071
+generic                                              R=1 N=385/3 xi=5/3 H=5 D=1 eps=3/77 #W=32 p=5/32 | pt 0.079 end 0.363 one 0.110 cmp 0.0573 | V=0.223459 k=(-1, -1) V/loss=0.1551
+generic                                              R=1 N=385/3 xi=5/3 H=16 D=3 eps=48/385 #W=32 p=1 | pt 0.027 end 0.097 one 0.012 cmp 0.0070 | V=0.814419 k=(-3, 2) V/loss=0.0687
+generic                                              R=1 N=64 xi=-11 H=1 D=3 eps=1/64 #W=16 p=0 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=1 N=64 xi=-11 H=2 D=1 eps=1/32 #W=16 p=1/16 | pt 0.021 end 0.313 one 0.088 cmp 0.0440 | V=0.115599 k=(-1, -1) V/loss=0.1325
+generic                                              R=1 N=64 xi=-11 H=5 D=1 eps=5/64 #W=16 p=3/4 | pt 0.083 end 0.405 one 0.075 cmp 0.0373 | V=0.421905 k=(-1, -1) V/loss=0.0841
+generic                                              R=1 N=64 xi=-11 H=8 D=1 eps=1/8 #W=16 p=1 | pt 0.029 end 0.408 one 0.080 cmp 0.0401 | V=0.690133 k=(-1, 0) V/loss=0.0867
+generic                                              R=1 N=50 xi=1/2 H=1 D=3 eps=1/50 #W=12 p=0 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=1 N=50 xi=1/2 H=2 D=1 eps=1/25 #W=12 p=1/6 | pt 0.032 end 0.278 one 0.060 cmp 0.0298 | V=0.156206 k=(-1, -1) V/loss=0.1018
+generic                                              R=1 N=50 xi=1/2 H=5 D=1 eps=1/10 #W=12 p=1 | pt 0.018 end 0.314 one 0.055 cmp 0.0273 | V=0.553670 k=(-1, -1) V/loss=0.0800
+generic                                              R=1 N=50 xi=1/2 H=6 D=2 eps=3/25 #W=12 p=1 | pt 0.023 end 0.295 one 0.044 cmp 0.0197 | V=0.679978 k=(-2, 1) V/loss=0.0707
+generic                                              R=2 N=40 xi=0 H=1 D=1 eps=1/20 #W=10 p=2/5 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=2 N=40 xi=0 H=2 D=2 eps=1/10 #W=10 p=1 | pt 0.226 end 0.280 one 0.013 cmp 0.0063 | V=0.321037 k=(-1, -2) V/loss=0.0530
+generic                                              R=2 N=40 xi=0 H=5 D=2 eps=1/4 #W=10 p=1 | pt 0.171 end 0.371 one 0.018 cmp 0.0099 | V=0.845757 k=(-1, 0) V/loss=0.0610
+generic                                              R=2 N=40 xi=0 H=5 D=2 eps=1/4 #W=10 p=1 | pt 0.144 end 0.207 one 0.021 cmp 0.0113 | V=0.845757 k=(-1, 0) V/loss=0.0610
+generic                                              R=2 N=97 xi=-3/7 H=1 D=1 eps=2/97 #W=25 p=1/5 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=2 N=97 xi=-3/7 H=2 D=2 eps=4/97 #W=25 p=2/5 | pt 0.202 end 0.377 one 0.021 cmp 0.0103 | V=0.153408 k=(-1, -2) V/loss=0.0719
+generic                                              R=2 N=97 xi=-3/7 H=5 D=2 eps=10/97 #W=25 p=1 | pt 0.359 end 0.299 one 0.037 cmp 0.0188 | V=0.517697 k=(-1, -2) V/loss=0.0844
+generic                                              R=2 N=97 xi=-3/7 H=12 D=3 eps=24/97 #W=25 p=1 | pt 0.101 end 0.192 one 0.012 cmp 0.0083 | V=1.029323 k=(-1, 0) V/loss=0.0590
+generic                                              R=2 N=385/3 xi=5/3 H=1 D=1 eps=6/385 #W=32 p=5/32 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=2 N=385/3 xi=5/3 H=2 D=2 eps=12/385 #W=32 p=11/32 | pt 0.296 end 0.294 one 0.035 cmp 0.0176 | V=0.117868 k=(-1, -2) V/loss=0.0675
+generic                                              R=2 N=385/3 xi=5/3 H=5 D=2 eps=6/77 #W=32 p=13/16 | pt 0.370 end 0.183 one 0.036 cmp 0.0165 | V=0.429525 k=(-1, -2) V/loss=0.0926
+generic                                              R=2 N=385/3 xi=5/3 H=16 D=1 eps=96/385 #W=32 p=1 | pt 0.269 end 0.548 one 0.097 cmp 0.0500 | V=1.079169 k=(-1, 0) V/loss=0.1089
+generic                                              R=2 N=64 xi=-11 H=1 D=1 eps=1/32 #W=16 p=5/16 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=2 N=64 xi=-11 H=2 D=2 eps=1/16 #W=16 p=9/16 | pt 0.278 end 0.315 one 0.024 cmp 0.0121 | V=0.220341 k=(-1, -2) V/loss=0.0680
+generic                                              R=2 N=64 xi=-11 H=5 D=2 eps=5/32 #W=16 p=1 | pt 0.175 end 0.217 one 0.030 cmp 0.0132 | V=0.613707 k=(-1, -2) V/loss=0.0738
+generic                                              R=2 N=64 xi=-11 H=8 D=2 eps=1/4 #W=16 p=1 | pt 0.143 end 0.275 one 0.023 cmp 0.0094 | V=0.960913 k=(-2, 1) V/loss=0.0694
+generic                                              R=2 N=50 xi=1/2 H=1 D=1 eps=1/25 #W=12 p=5/12 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=2 N=50 xi=1/2 H=2 D=2 eps=2/25 #W=12 p=5/6 | pt 0.223 end 0.363 one 0.037 cmp 0.0186 | V=0.307575 k=(-2, -1) V/loss=0.0640
+generic                                              R=2 N=50 xi=1/2 H=5 D=2 eps=1/5 #W=12 p=1 | pt 0.166 end 0.320 one 0.030 cmp 0.0163 | V=0.828889 k=(-2, 1) V/loss=0.0775
+generic                                              R=2 N=50 xi=1/2 H=6 D=3 eps=6/25 #W=12 p=1 | pt 0.078 end 0.139 one 0.011 cmp 0.0059 | V=1.002985 k=(-2, 1) V/loss=0.0595
+generic                                              R=5 N=40 xi=0 H=1 D=1 eps=1/8 #W=10 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=5 N=40 xi=0 H=2 D=2 eps=1/4 #W=10 p=1 | pt 0.171 end 0.251 one 0.026 cmp 0.0130 | V=0.524632 k=(-2, 1) V/loss=0.0661
+generic                                              R=5 N=40 xi=0 H=5 D=2 eps=5/8 #W=10 p=1 | pt 0.075 end 0.174 one 0.020 cmp 0.0092 | V=1.239555 k=(0, -1) V/loss=0.0484
+generic                                              R=5 N=40 xi=0 H=5 D=2 eps=5/8 #W=10 p=1 | pt 0.071 end 0.199 one 0.016 cmp 0.0088 | V=1.239555 k=(0, -1) V/loss=0.0484
+generic                                              R=5 N=97 xi=-3/7 H=1 D=1 eps=5/97 #W=25 p=16/25 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=5 N=97 xi=-3/7 H=2 D=2 eps=10/97 #W=25 p=1 | pt 0.281 end 0.187 one 0.019 cmp 0.0094 | V=0.265431 k=(0, -2) V/loss=0.0547
+generic                                              R=5 N=97 xi=-3/7 H=5 D=2 eps=25/97 #W=25 p=1 | pt 0.263 end 0.336 one 0.037 cmp 0.0205 | V=0.860578 k=(-2, 1) V/loss=0.1057
+generic                                              R=5 N=97 xi=-3/7 H=12 D=3 eps=60/97 #W=25 p=1 | pt 0.039 end 0.259 one 0.005 cmp 0.0039 | V=1.344334 k=(0, -1) V/loss=0.0387
+generic                                              R=5 N=385/3 xi=5/3 H=1 D=1 eps=3/77 #W=32 p=17/32 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=5 N=385/3 xi=5/3 H=2 D=2 eps=6/77 #W=32 p=15/16 | pt 0.486 end 0.262 one 0.012 cmp 0.0062 | V=0.207938 k=(0, -2) V/loss=0.0483
+generic                                              R=5 N=385/3 xi=5/3 H=5 D=2 eps=15/77 #W=32 p=1 | pt 0.228 end 0.268 one 0.036 cmp 0.0171 | V=0.706528 k=(-2, 1) V/loss=0.1082
+generic                                              R=5 N=385/3 xi=5/3 H=16 D=1 eps=48/77 #W=32 p=1 | pt 0.195 end 0.397 one 0.041 cmp 0.0254 | V=1.396792 k=(-1, 0) V/loss=0.0886
+generic                                              R=5 N=64 xi=-11 H=1 D=1 eps=5/64 #W=16 p=7/8 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=5 N=64 xi=-11 H=2 D=2 eps=5/32 #W=16 p=1 | pt 0.348 end 0.235 one 0.030 cmp 0.0152 | V=0.315943 k=(-2, 1) V/loss=0.0552
+generic                                              R=5 N=64 xi=-11 H=5 D=2 eps=25/64 #W=16 p=1 | pt 0.136 end 0.180 one 0.017 cmp 0.0113 | V=1.017167 k=(-2, 1) V/loss=0.0787
+generic                                              R=5 N=64 xi=-11 H=8 D=2 eps=5/8 #W=16 p=1 | pt 0.080 end 0.207 one 0.010 cmp 0.0065 | V=1.193269 k=(0, -1) V/loss=0.0465
+generic                                              R=5 N=50 xi=1/2 H=1 D=1 eps=1/10 #W=12 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=5 N=50 xi=1/2 H=2 D=2 eps=1/5 #W=12 p=1 | pt 0.289 end 0.222 one 0.030 cmp 0.0149 | V=0.468402 k=(-2, 1) V/loss=0.0701
+generic                                              R=5 N=50 xi=1/2 H=5 D=2 eps=1/2 #W=12 p=1 | pt 0.078 end 0.132 one 0.017 cmp 0.0088 | V=1.309972 k=(-2, 1) V/loss=0.0718
+generic                                              R=5 N=50 xi=1/2 H=6 D=3 eps=3/5 #W=12 p=1 | pt 0.052 end 0.159 one 0.011 cmp 0.0065 | V=1.341822 k=(-1, 0) V/loss=0.0405
+generic                                              R=8 N=40 xi=0 H=1 D=1 eps=1/5 #W=10 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=8 N=40 xi=0 H=2 D=2 eps=2/5 #W=10 p=1 | pt 0.174 end 0.163 one 0.027 cmp 0.0135 | V=0.713341 k=(-2, 0) V/loss=0.0726
+generic                                              R=8 N=40 xi=0 H=5 D=2 eps=1 #W=10 p=1 | pt 0.044 end 0.273 one 0.007 cmp 0.0030 | V=0.987699 k=(-2, -2) V/loss=0.0264
+generic                                              R=8 N=40 xi=0 H=5 D=2 eps=1 #W=10 p=1 | pt 0.038 end 0.210 one 0.011 cmp 0.0051 | V=0.987699 k=(-2, -2) V/loss=0.0264
+generic                                              R=8 N=97 xi=-3/7 H=1 D=1 eps=8/97 #W=25 p=19/25 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=8 N=97 xi=-3/7 H=2 D=2 eps=16/97 #W=25 p=1 | pt 0.307 end 0.309 one 0.016 cmp 0.0080 | V=0.343483 k=(-2, -2) V/loss=0.0664
+generic                                              R=8 N=97 xi=-3/7 H=5 D=2 eps=40/97 #W=25 p=1 | pt 0.235 end 0.263 one 0.017 cmp 0.0078 | V=0.687608 k=(-2, 1) V/loss=0.0678
+generic                                              R=8 N=97 xi=-3/7 H=12 D=3 eps=96/97 #W=25 p=1 | pt 0.027 end 0.249 one 0.004 cmp 0.0019 | V=1.262526 k=(-3, 3) V/loss=0.0242
+generic                                              R=8 N=385/3 xi=5/3 H=1 D=1 eps=24/385 #W=32 p=21/32 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=8 N=385/3 xi=5/3 H=2 D=2 eps=48/385 #W=32 p=1 | pt 0.385 end 0.189 one 0.019 cmp 0.0093 | V=0.255298 k=(-2, -2) V/loss=0.0539
+generic                                              R=8 N=385/3 xi=5/3 H=5 D=2 eps=24/77 #W=32 p=1 | pt 0.198 end 0.379 one 0.019 cmp 0.0092 | V=0.636056 k=(-1, 2) V/loss=0.0829
+generic                                              R=8 N=385/3 xi=5/3 H=16 D=1 eps=384/385 #W=32 p=1 | pt 0.144 end 0.448 one 0.019 cmp 0.0122 | V=0.719480 k=(0, -1) V/loss=0.0333
+generic                                              R=8 N=64 xi=-11 H=1 D=1 eps=1/8 #W=16 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=8 N=64 xi=-11 H=2 D=2 eps=1/4 #W=16 p=1 | pt 0.168 end 0.267 one 0.023 cmp 0.0115 | V=0.565466 k=(-2, -1) V/loss=0.0875
+generic                                              R=8 N=64 xi=-11 H=5 D=2 eps=5/8 #W=16 p=1 | pt 0.143 end 0.412 one 0.010 cmp 0.0055 | V=0.793792 k=(-2, 1) V/loss=0.0453
+generic                                              R=8 N=64 xi=-11 H=8 D=2 eps=1 #W=16 p=1 | pt 0.051 end 0.176 one 0.006 cmp 0.0030 | V=1.028587 k=(-2, 2) V/loss=0.0275
+generic                                              R=8 N=50 xi=1/2 H=1 D=1 eps=4/25 #W=12 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=8 N=50 xi=1/2 H=2 D=2 eps=8/25 #W=12 p=1 | pt 0.297 end 0.226 one 0.024 cmp 0.0120 | V=0.552396 k=(-2, 0) V/loss=0.0701
+generic                                              R=8 N=50 xi=1/2 H=5 D=2 eps=4/5 #W=12 p=1 | pt 0.085 end 0.283 one 0.010 cmp 0.0072 | V=0.762817 k=(-2, 2) V/loss=0.0296
+generic                                              R=8 N=50 xi=1/2 H=6 D=3 eps=24/25 #W=12 p=1 | pt 0.024 end 0.230 one 0.005 cmp 0.0034 | V=1.109915 k=(-3, 3) V/loss=0.0225
+generic                                              R=13 N=40 xi=0 H=1 D=3 eps=13/40 #W=10 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=13 N=40 xi=0 H=2 D=1 eps=13/20 #W=10 p=1 | pt 0.273 end 0.327 one 0.057 cmp 0.0284 | V=0.795081 k=(-1, -1) V/loss=0.0895
+generic                                              R=13 N=40 xi=0 H=5 D=1 eps=13/8 #W=10 p=1 | pt 0.104 end 0.330 one 0.021 cmp 0.0092 | V=1.211701 k=(-1, -1) V/loss=0.0384
+generic                                              R=13 N=40 xi=0 H=5 D=1 eps=13/8 #W=10 p=1 | pt 0.085 end 0.323 one 0.017 cmp 0.0086 | V=1.211701 k=(-1, -1) V/loss=0.0384
+generic                                              R=13 N=97 xi=-3/7 H=1 D=3 eps=13/97 #W=25 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=13 N=97 xi=-3/7 H=2 D=1 eps=26/97 #W=25 p=1 | pt 0.535 end 0.447 one 0.030 cmp 0.0148 | V=0.550262 k=(-1, -1) V/loss=0.1097
+generic                                              R=13 N=97 xi=-3/7 H=5 D=1 eps=65/97 #W=25 p=1 | pt 0.296 end 0.318 one 0.024 cmp 0.0131 | V=1.079418 k=(0, -1) V/loss=0.1181
+generic                                              R=13 N=97 xi=-3/7 H=12 D=2 eps=156/97 #W=25 p=1 | pt 0.039 end 0.253 one 0.005 cmp 0.0026 | V=1.640933 k=(-2, 2) V/loss=0.0293
+generic                                              R=13 N=385/3 xi=5/3 H=1 D=3 eps=39/385 #W=32 p=31/32 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=13 N=385/3 xi=5/3 H=2 D=1 eps=78/385 #W=32 p=1 | pt 0.615 end 0.609 one 0.029 cmp 0.0147 | V=0.337053 k=(-1, -1) V/loss=0.0725
+generic                                              R=13 N=385/3 xi=5/3 H=5 D=1 eps=39/77 #W=32 p=1 | pt 0.532 end 0.795 one 0.042 cmp 0.0191 | V=0.747191 k=(0, -1) V/loss=0.1052
+generic                                              R=13 N=385/3 xi=5/3 H=16 D=3 eps=624/385 #W=32 p=1 | pt 0.022 end 0.204 one 0.002 cmp 0.0009 | V=1.659708 k=(-3, 3) V/loss=0.0202
+generic                                              R=13 N=64 xi=-11 H=1 D=3 eps=13/64 #W=16 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=13 N=64 xi=-11 H=2 D=1 eps=13/32 #W=16 p=1 | pt 0.354 end 0.542 one 0.036 cmp 0.0182 | V=0.474110 k=(-1, -1) V/loss=0.0778
+generic                                              R=13 N=64 xi=-11 H=5 D=1 eps=65/64 #W=16 p=1 | pt 0.158 end 0.381 one 0.023 cmp 0.0131 | V=0.669883 k=(0, -1) V/loss=0.0440
+generic                                              R=13 N=64 xi=-11 H=8 D=1 eps=13/8 #W=16 p=1 | pt 0.097 end 0.528 one 0.018 cmp 0.0086 | V=1.008371 k=(-1, 1) V/loss=0.0320
+generic                                              R=13 N=50 xi=1/2 H=1 D=3 eps=13/50 #W=12 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+generic                                              R=13 N=50 xi=1/2 H=2 D=1 eps=13/25 #W=12 p=1 | pt 0.351 end 0.227 one 0.066 cmp 0.0330 | V=0.621465 k=(0, -1) V/loss=0.0854
+generic                                              R=13 N=50 xi=1/2 H=5 D=1 eps=13/10 #W=12 p=1 | pt 0.130 end 0.286 one 0.020 cmp 0.0098 | V=0.777103 k=(0, -1) V/loss=0.0353
+generic                                              R=13 N=50 xi=1/2 H=6 D=2 eps=39/25 #W=12 p=1 | pt 0.033 end 0.144 one 0.005 cmp 0.0031 | V=1.462401 k=(-2, 2) V/loss=0.0276
+integer coordinate t=1/2, R t^2 = 1                  R=4 N=40 xi=0 H=3 D=2 eps=3/10 #W=10 p=1 | pt 0.165 end 0.214 one 0.027 cmp 0.0125 | V=0.858805 k=(-1, 2) V/loss=0.0791
+integer coordinate t=1/2, R t^3 = 1                  R=8 N=40 xi=0 H=3 D=2 eps=3/5 #W=10 p=1 | pt 0.100 end 0.288 one 0.015 cmp 0.0081 | V=0.842488 k=(-2, -1) V/loss=0.0510
+window of one point                                  R=3 N=4 xi=0 H=1 D=2 eps=3/4 #W=1 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+window of one point, xi=1/3                          R=5 N=5 xi=1/3 H=1 D=1 eps=1 #W=1 p=1 | pt 0.000 end 0.000 one 0.000 cmp 0.0000 | V=0.000000 k=None V/loss=0.0000
+H = N/4 (largest allowed)                            R=20 N=80 xi=0 H=20 D=2 eps=5 #W=20 p=1 | pt 0.005 end 0.250 one 0.001 cmp 0.0003 | V=1.787381 k=(-1, 1) V/loss=0.0055
+a point exactly on the strip boundary (closed strip) R=5 N=60 xi=-2/9 H=2 D=2 eps=1/6 #W=15 p=1 | pt 0.180 end 0.190 one 0.015 cmp 0.0074 | V=0.443919 k=(0, -2) V/loss=0.0749
+suite maxima over 106 cases x 12 (polynomial, multiplier) pairs: {'pt': 0.615440289124419, 'end': 0.7953382756668506, 'one': 0.18146049716202264, 'cmp': 0.09073024858101132, 'worst': 0.20706419108483004, 'float_vs_exact': 1.5994150448506161e-15} (all <= 1 means no failure)

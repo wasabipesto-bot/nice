@@ -1,0 +1,680 @@
+I think there is a proof of (i). The key is to combine the Gauss-sum idea with a different use of the Fourier factorization. **One should sum over dyadic lifts of a frequency, not over an unrestricted Fourier grid.** The cost of summing over one dyadic lift at a common-character position is \(1+O(1/b)\), rather than \(O(\log b)\).
+
+There is also a way to handle the odd denominators and the real offsets without paying the large \(\ell^1\) cost that motivated the \(H^{-25}\) estimate.
+
+I obtain the following bound, asymptotically with your parameters:
+\[
+\boxed{\displaystyle
+ |D(F)|\le 2^{|T|/2}\,2^{-G/10}+e^{-100b}.
+} \tag{20}
+\]
+
+In particular, the saving is independent of \(\rho\) in the sense you requested. At \(|T|\le\rho b\), its exponential rate is
+\[
+(0.06\eta-\rho/2)\log 2+o(1).
+\]
+
+There is a slightly surprising feature of the argument: it appears to give (20) even for **different phased characters at the nonexceptional positions**. That is consistent with your per-position counterexample at the stronger budget: \(2^{-G/2}\) is much smaller than the right side of (20).
+
+I give the argument below, including a standalone treatment of the major/minor arc separation, since I think the choice of that separation is important here. I have checked the estimates algebraically, but have not machine-checked this proof or tested its full decomposition numerically. The most important parts to audit are Sections 3–5, where the summations are reorganized.
+
+## 1. The first lemma: summing over dyadic lifts
+
+For a bounded digit mask \(g\), write
+\[
+K_g(x)=\left|\frac1b\sum_{z=0}^{b-1}g(z)e(-xz)\right|.
+\]
+
+Here is the elementary estimate underlying the argument.
+
+**Dyadic-lift lemma.** For every even \(b\), real \(x\), and \(|g|\le1\),
+\[
+K_g(x)+K_g(x+1/2)\le\sqrt2.
+\]
+If \(g\) is a phased character, the stronger bound
+\[
+\boxed{\quad K_g(x)+K_g(x+1/2)\le1+\frac{\sqrt2}{b}\quad} \tag{21}
+\]
+holds.
+
+The first inequality is Bessel's inequality for two orthogonal characters. For the second, one of \(x-\beta\) and \(x+1/2-\beta\) has distance at least \(1/4\) from the integers. The corresponding Dirichlet kernel is at most \(\sqrt2/b\), and the other is at most 1.
+
+Now consider a frequency
+\[
+x=\theta+\frac{a}{2^d},
+\qquad a\bmod 2^d,
+\]
+where \(\theta\) is fixed. Under multiplication by \(b=2\ell\), its dyadic component loses precisely one bit at each digit. Each fiber of the map to the next frequency consists of two points separated by \(1/2\).
+
+Consequently, for any \(j\ge0\), any fixed value of \(b^jx\bmod1\), and any masks \(g_0,\ldots,g_{j-1}\), of which at most \(r\) are exceptional,
+\[
+\boxed{\displaystyle
+\sum_{\substack{a\bmod 2^d\\ b^jx\ {\rm prescribed}}}
+\prod_{i<j}K_{g_i}(b^ix)
+\le
+(1+\sqrt2/b)^j 2^{r/2}.
+} \tag{22}
+\]
+
+The proof is induction backward through the fibers. If \(j>d\), some fibers are singletons, which only improves the estimate.
+
+For the pair of square and cube frequencies the same result holds, with the product of the two right sides. In particular, for a total of at most \(R=\lfloor\rho b\rfloor\) exceptions and \(j\le G\), the cost is at most
+\[
+e^{O(G/b)}2^{R/2}. \tag{23}
+\]
+
+This is not a pointwise decay assertion. It does not even require a single atom of any particular orbit to be small. The exceptional orbit in the per-position counterexample is entirely compatible with (22).
+
+There is one difficulty: (22) does not suffice when the dyadic denominator has more bits than the number of available digits, or when the odd component is allowed to vary. The next lemma deals with precisely that difficulty.
+
+## 2. Summing the odd denominators and the remaining dyadic bits
+
+Use the following parameters:
+\[
+R=\lfloor\rho b\rfloor,\quad
+w=\lfloor G/8\rfloor,\quad
+v=\lfloor G/2\rfloor,\quad
+B=b^{G/1000}.
+\]
+
+Here \(w\) is a cut in the low guard, and \(v\) is a cut in the high guard. They are not the sizes of the guards themselves.
+
+Let \(Q\) be dyadic, \(1\le Q\le B\), and \(0\le d\le\log_2B\). Consider frequency pairs
+\[
+x_j=b^w\theta_j+\frac{a_j}{2^d}\pmod1,\qquad j=2,3,
+\]
+where:
+
+* \((\theta_2,\theta_3)\) has least common denominator \(q\in[Q,2Q)\), with \(q\le B\) and \((q,b)=1\);
+* \(a_j\bmod 2^d\); for \(d>0\), at least one \(a_j\) is odd.
+
+Let
+\[
+\mathcal L(x_2,x_3)=
+\prod_{j=2,3}\prod_{i=w}^{G-1}
+K_{g_{j,i}}(b^{i-w}x_j),
+\]
+where the \(g_{j,i}\) are the actual square and cube masks in this part of the low guard.
+
+The estimate we need is
+\[
+\boxed{\displaystyle
+\sum_{(\theta_2,\theta_3),\,a_2,a_3}\mathcal L(x_2,x_3)
+\le e^{O(1)}2^{R/2}(Q2^d)^{1/100}
+} \tag{24}
+\]
+for all sufficiently large \(b\), whenever
+\[
+Q>H/2\qquad\text{or}\qquad d>G-w.
+\]
+
+The restriction in the last line is convenient for absorbing rounding errors. These will be exactly the two cases in which we need (24).
+
+### Proof
+
+Put
+\[
+m=\left\lceil\log_b(8Q^2 2^d)\right\rceil.
+\]
+In particular,
+\[
+m\le 3G/1000+2.
+\]
+
+Partition the \(G-w\) available low-guard positions into disjoint successive blocks of length \(m\), using the same block boundaries in both powers.
+
+At least one block has a total number \(r_*\) of exceptions in the two powers satisfying
+\[
+r_*\le \frac{2Rm}{G}.
+\]
+Let its starting position relative to the cut be \(j_0\).
+
+At this position the frequency pairs are
+\[
+\big(b^{j_0}x_2,b^{j_0}x_3\big).
+\]
+After identifying equal pairs, distinct pairs are separated in at least one coordinate by at least
+\[
+\frac1{4Q^2 2^d}>b^{-m}.
+\]
+This is just the spacing of rationals: the two odd denominators contribute at most \(4Q^2\), and the common dyadic denominator contributes at most \(2^d\), not \(2^{2d}\).
+
+Moreover, equality of two pairs here uniquely determines their original odd components. Multiplication by \(b^{w+j_0}\) is invertible on the odd, coprime components. Thus the multiplicity of a pair comes only from the earlier dyadic lifts. Sum those earlier factors using (22), at cost at most (23).
+
+For the chosen block use the elementary grid-envelope bound
+\[
+\sum_{k=0}^{b^m-1}
+\sup_{x\in[k/b^m,(k+1)/b^m)}
+\prod_{i<m}K_{g_i}(b^ix)
+\ \le\ (C\log b)^m b^r, \tag{25}
+\]
+where \(r\) is the number of exceptional positions in that block.
+
+To check (25), on a \(b\)-adic interval of length \(b^{-m}\) the \(i\)-th atom lies in the corresponding interval of length \(1/b\) determined by the \(i\)-th digit. The sum of the \(b\) interval suprema of a phased-character atom is \(O(\log b)\), by the Dirichlet kernel bound. The corresponding trivial bound for an arbitrary atom is \(b\). Multiply these estimates over the digit labels.
+
+The spacing just established permits us to use the product of two such envelope estimates. Discard factors after the chosen block, which are bounded by 1. This proves
+\[
+\sum\mathcal L
+\le e^{O(1)}2^{R/2}
+(C\log b)^{2m} b^{2Rm/G}. \tag{26}
+\]
+
+Finally,
+\[
+\frac{R}{G}\le \frac{1+o(1)}{19.2\cdot10^6}.
+\]
+The logarithm of the last two factors in (26), divided by \(\log(Q2^d)\), is at most
+\[
+O\left(\frac{\log\log b}{\log b}\right)+\frac{6R}{G}+o(1)
+<\frac1{100}
+\]
+for sufficiently large \(b\). This proves (24).
+
+**Why this matters:** the ordinary \(\ell^1\) cost has been confined to one short block whose length is determined by the logarithm of the denominator. All the earlier digits are summed using the much cheaper dyadic branching estimate.
+
+The block is selected separately for each denominator range, so concentrating all the arbitrary masks near one end of the guard does not break the argument.
+
+## 3. The frequency decomposition of the full word
+
+I will work within a fixed band, before summing its contribution to \(D(F)\).
+
+Write
+\[
+N=b^L,\qquad D_j=b^{L_j}\quad(j=2,3).
+\]
+Up to polynomial factors in \(b\), \(D_j=N^j\).
+
+Regard both the actual test and its model as functions of the two full integers modulo \(D_2,D_3\), and take their ordinary discrete Fourier expansions. The Fourier grids are
+\[
+t_j=k_j/D_j.
+\]
+The resulting \(n\)-phase is
+\[
+e(t_2n^2+t_3n^3).
+\]
+
+This use of the **full word** is important. In particular, we are not expanding a short inner window while conditioning on the bottom digits of \(n\) at the outset.
+
+### Major arcs
+
+Use the following disjoint union of boxes in the two Fourier grids:
+\[
+t_j=r_j+\frac{\lambda_j}{D_j}\pmod1,\qquad
+|\lambda_j|\le B, \tag{27}
+\]
+where
+\[
+\boxed{\displaystyle
+r_j=\theta_j+\frac{l_j+a_j/2^d}{b^w}\pmod1.
+} \tag{28}
+\]
+Here:
+
+* the least common denominator of \(\theta_2,\theta_3\) is \(q\le B\), coprime to \(b\);
+* \(l_j\bmod b^w\);
+* \(0\le d\le\log_2B\);
+* \(a_j\bmod2^d\), jointly primitive at 2 when \(d>0\), and zero when \(d=0\).
+
+The offsets \(\lambda_j\) run through the appropriate translate of the integer grid.
+
+This decomposition is unique. It is just the decomposition of the rational pair into its coprime-to-\(b\) component, its bottom \(b^w\) component, and any excess dyadic component.
+
+The number of frequency pairs in these boxes is
+\[
+O(b^{2w}B^7)
+\]
+up to an immaterial polynomial factor in \(b\). The rational centers have denominator at most \(b^w B^2\), so their spacings are vastly larger than \(B/\min D_j\). Thus the boxes are disjoint.
+
+The choice of \(B\) also ensures something useful: every rational pair of common denominator at most \(B\) is covered by (28). Its \(\ell\)-part divides \(\ell^w\), since \(B\ll\ell^w\), and its excess 2-part is allowed in \(2^d\).
+
+I give the minor-arc verification in Section 6. It contributes at most \(e^{-100b}\), with ample room.
+
+### Splitting the Fourier coefficient
+
+Divide each power's digits into:
+
+1. bottom \(w\) low-guard digits;
+2. remaining \(G-w\) low-guard digits;
+3. the core;
+4. the first \(G-v\) high-guard digits;
+5. top \(v\) digits.
+
+On a major arc, replace \(t_j\) by the rational center \(r_j\) in all factors except the last one.
+
+The error per coefficient is
+\[
+O(H^4 B b^{-v}).
+\]
+Indeed, the non-top word has length at most \(L_j-v\); the phase change across its normalized Fourier sum is \(O(Bb^{-v})\). For the model use \(\|P_\Theta M\|_\infty\le H^4\).
+
+After the major-arc count this costs at most
+\[
+b^{2w-v} B^{8} H^4\,b^{O(1)}
+=b^{-\Omega(b)}. \tag{29}
+\]
+Here and below the asymptotic is with the constants in the question fixed; in particular \(\log H=O(b)\), whereas \(G\log b\) eventually dominates that.
+
+After this replacement, the non-top coefficient of the **difference** factors as
+\[
+\widehat O_{\rm bottom}(r_2,r_3)\,
+\widehat O_{\rm remaining\ guards}(r_2,r_3)\,
+\Delta_M(b^Gr_2,b^Gr_3), \tag{30}
+\]
+where
+\[
+\Delta_M(x_2,x_3)
+=\widetilde M(x_2,x_3)
+-\widetilde{P_\Theta M}(x_2,x_3).
+\]
+
+There are two estimates for the core factor:
+\[
+|\Delta_M(x_2,x_3)|\le 5 \tag{31}
+\]
+uniformly, and
+\[
+|\Delta_M(x_2,x_3)|
+\le O(H^6 b^{-\min(W_2,W_3)})
+\quad\text{if }x_2,x_3\in\Theta. \tag{32}
+\]
+
+For (31), the normalized geometric kernels evaluated against \(\Theta\) have absolute sum at most \(1+O(H^4/b^{W_j})\) in either coordinate, by spacing. For (32), the term matching the requested pair cancels, and every other pair has one coordinate separated by at least \(H^{-2}\).
+
+Now observe the important consequence of using the full guard:
+\[
+\boxed{\quad q\le H,\ d\le G-w
+\quad\Longrightarrow\quad
+b^G r_2,b^G r_3\in\Theta.\quad} \tag{33}
+\]
+
+This is exact arithmetic. The entire \(b\)-smooth part of (28) is annihilated by \(b^G\).
+
+In particular, **the troublesome levels between the inner-window cut and the full guard length are cleared**. They do not have to be estimated using a Gauss bound, nor by small word coefficients.
+
+## 4. Summing the bottom and top pieces without their Fourier \(\ell^1\) costs
+
+This is where it is important to preserve the complete-sum structure rather than estimate individual Fourier modes.
+
+### 4.1 Completing the \(n\)-sum on a major arc
+
+On each admissible class \(n\equiv n_0\bmod b-1\) in the band, the major-arc \(n\)-sum can be replaced by its complete rational-phase average times the real integral of the offset phase:
+\[
+e\left(\lambda_2 n^2/D_2+\lambda_3 n^3/D_3\right).
+\]
+
+The period needed is at most
+\[
+(b-1)b^w B^2.
+\]
+The total variation of the offset phase on the band is \(O(Bb^{O(1)})\).
+
+Partial summation after splitting into periods therefore gives, after normalization and summation over all the arcs, an error bounded by
+\[
+b^{O(1)}H^4 b^{3w} B^{10}/N
+=b^{-\Omega(b)}. \tag{34}
+\]
+
+The complete rational-phase average is a product of a coprime component and a \(b\)-smooth component. This follows from CRT, including the prescribed congruence modulo \(b-1\) in the coprime component.
+
+### 4.2 The top \(v\) digits and real offsets
+
+The sum over the \(\lambda_j\)'s should be performed *before* estimating the real integral in absolute value.
+
+For one coordinate its structure, at any fixed real integration point, is
+\[
+\frac1{b^v}\sum_{z<b^v}g(z)e(-D_jr_j z/b^v)
+\sum_{\substack{\lambda\in\mathbb Z-D_jr_j\\|\lambda|\le B}}
+ e\big(\lambda(x-z/b^v)\big),
+\]
+where \(|g|\le1\) is the actual top word and \(x=n^j/D_j\).
+
+The inner sum is a translated Dirichlet kernel. Consequently the absolute value is bounded by
+\[
+\frac1{b^v}\sum_{z<b^v}
+\min\left(2B+2,\frac1{2\|x-z/b^v\|}\right)
+\ll 1+\log B,
+\]
+uniformly in \(x\), since \(B\ll b^v\).
+
+For two coordinates the cost is \(O((1+\log B)^2)\). The normalized integral then costs only a polynomial factor in \(b\).
+
+There is no restriction on the masks in the top \(v\) digits in this estimate.
+
+Also, changing \(l_j\) in (28) does not change the translated offset grid or this top-frequency factor: \(D_j/b^w\) is an integer multiple of \(b^v\). Thus this summation is compatible with the next one.
+
+### 4.3 The bottom \(w\) digits and the \(b\)-smooth complete average
+
+Let \(g_j(z)\) denote the product mask on the bottom \(w\) digits of the \(j\)-th power.
+
+Sum in (30) over \(l_2,l_3\bmod b^w\), retaining the smooth complete average. Orthogonality sets
+\[
+z_j=n^j\bmod b^w.
+\]
+What remains, apart from the coprime complete average, is exactly
+\[
+\boxed{\displaystyle
+\mathbb E_{n\bmod b^w2^d}
+\prod_{j=2,3}g_j(z_j)e(-\theta_j z_j)
+\ e\left(
+\frac{a_2\lfloor n^2/b^w\rfloor
+      +a_3\lfloor n^3/b^w\rfloor}{2^d}
+\right).
+} \tag{35}
+\]
+
+All the other non-top factors in (30) are independent of \(l_2,l_3\). In particular the core discrepancy is independent of them.
+
+This formula plays the role of the positivity identity in the previous answer, but does not require a quadratic-only phase. Rather than obtain exact positivity after projection, it permits conditioning on a bounded bottom word and retaining a complete polynomial sum in the remaining bits.
+
+For \(d=0\), (35) is bounded by 1.
+
+For \(d>0\), fix \(n=t\bmod b^w\) and put \(n=t+b^w m\). As \(m\) runs over the residues modulo \(2^d\), the nonconstant coefficients of the new phase, in decreasing degree, are
+\[
+\begin{aligned}
+A&=a_3 b^{2w},\\
+C&=(a_2+3a_3t)b^w,\\
+E&=2a_2t+3a_3t^2.
+\end{aligned}
+\]
+The bottom word is now constant.
+
+By joint primitivity of \(a_2,a_3\),
+\[
+\min(v_2(A),v_2(C))\le2w.
+\]
+Indeed, if \(a_3\) is odd use \(A\); otherwise \(a_2\) is odd and use \(C\).
+
+The complete cubic-sum estimate given just below therefore yields
+\[
+\boxed{\displaystyle
+|(35)|\ll 2^{-(d-2w)_+/5}.
+} \tag{36}
+\]
+
+This is a uniform bound for the entire bottom-digit summation, not a bound per \(l_j\). In particular, the bottom masks can all be arbitrary bounded functions.
+
+### Complete polynomial estimate used here
+
+For integers \(A,C,E\) and a modulus \(M\), one has
+\[
+\left|\mathbb E_{m\bmod M}
+ e((Am^3+Cm^2+Em)/M)\right|
+\ll
+\left(\frac M{\gcd(M,A,C)}\right)^{-1/5}. \tag{37}
+\]
+
+Here is a short proof to specify the uniformity. Reduce by the common divisor of \(M,A,C\); if the linear coefficient does not permit that reduction, the sum is zero by orthogonality. Otherwise it suffices to treat jointly primitive cubic and quadratic coefficients.
+
+By CRT work modulo \(p^k\). If \(p\nmid A\), one differencing step and the quadratic Gauss bound give
+\[
+|S|^2\le
+p^{-k/2}\mathbb E_{h\bmod p^k}\gcd(6Ah,p^k)^{1/2}
+\ll p^{-k/2}.
+\]
+The same estimate with an absolute constant holds for \(p=2,\ v_2(A)=1\).
+
+For odd \(p\mid A\) with \(p\nmid C\), the differenced linear coefficient \(h(3Ah+2C)\) forces \(h=0\bmod p^k\) for the quadratic average to be nonzero. For \(p=2,\ 4\mid A,\ 2\nmid C\), it forces \(h=0\bmod 2^{k-1}\). These cases are at least as good.
+
+Multiplication over the prime powers gives \(O(1)^{\omega(M)}M^{-1/4}\), which implies (37) with an absolute implied constant.
+
+The coprime complete factor in Section 4.1 can be bounded by the same estimate. Substituting \(n=n_0+(b-1)m\) into the phase with denominator \(q\), the common divisor of the cubic and quadratic coefficients with \(q\) divides \((b-1)^3\). This follows prime by prime from joint primitivity of the numerators at denominator \(q\). Hence the bound is
+\[
+\boxed{\displaystyle
+\ll b^{3/5}q^{-1/5}.
+} \tag{38}
+\]
+
+The polynomial factor will be harmless.
+
+## 5. Combining the major-arc estimates
+
+Here is the resulting major-arc accounting. This is the part where the saving proportional to the **actual guard length** appears.
+
+The cases \(q\le H\), \(d\le G-w\) give \(b^{-\Omega(b)}\) in total by (32)–(33). For example, even bounding the number of all major frequencies by \(b^{2w}B^7 b^{O(1)}\) is harmless against the off-diagonal core estimate.
+
+For the remaining cases, divide \(q\) into dyadic ranges \(Q\le q<2Q\).
+
+The contribution of a fixed \(Q,d\), after summing the bottom residues and offsets as above, is bounded by
+\[
+b^{O(1)}
+Q^{-1/5}
+2^{-(d-2w)_+/5}
+\sum_{(\theta_2,\theta_3),\,a_2,a_3}
+\mathcal L(x_2,x_3). \tag{39}
+\]
+Here we used (31) for the core and bounded the remaining high-guard factors by 1. The \(x_j\)'s are precisely \(b^wr_j\bmod1\), as in Section 2.
+
+By (24), (39) is at most
+\[
+\boxed{\displaystyle
+b^{O(1)}2^{R/2}\,
+Q^{-19/100}
+2^{\,d/100-(d-2w)_+/5}.
+} \tag{40}
+\]
+
+There are two possibilities.
+
+**Case A: \(q>H\).** We have \(Q>H/2\). The dyadic factor in (40) is bounded by \(2^{2w/100}\), independently of \(d\). The \(H^{-19/100}\) saving makes the total much smaller than \(e^{-100b}\).
+
+**Case B: \(q\le H\), \(d>G-w\).** The exponent of the dyadic factor in (40) is
+\[
+-\frac{19}{100}d+\frac25 w
+\le -\frac{19}{100}(G-w)+\frac25w.
+\]
+Since \(w\le G/8\), this is at most
+\[
+-0.11625G.
+\]
+
+Summing over \(Q\) and \(d\) costs at most a polynomial factor, which can be absorbed into the margin between \(0.11625G\) and \(0.1G\).
+
+Thus the major arcs contribute at most
+\[
+2^{R/2}2^{-G/10}+b^{-\Omega(b)}. \tag{41}
+\]
+
+Notice that no estimate of the form
+\[
+\prod_i K_b(\beta-cb^i/2^f)\le e^{-cb}
+\]
+has been used. Even if one particular product is 1, the complete-average estimate and the branching bound still give (40).
+
+## 6. Verification of the minor-arc budget
+
+For completeness, the major boxes in Section 3 are deliberately much wider than those with height \(H\). Their width is chosen to absorb the crude full-word \(\ell^1\) cost on the minor arcs.
+
+Put
+\[
+\tau=B^{1/1000}=b^{G/10^6}.
+\]
+
+I claim that outside the major boxes, on every admissible progression in a band,
+\[
+\left|\sum_n e(t_2n^2+t_3n^3)\right|\ll N/\tau. \tag{42}
+\]
+
+Here is a verification using the usual cubic and quadratic Weyl inequalities.
+
+Suppose the left side exceeds \(N/\tau\), and parameterize the progression by \(n=n_0+(b-1)m\), of length \(M\). Necessarily \(M\ge N/\tau\).
+
+Apply Dirichlet approximation to the cubic coefficient \(\alpha_3=(b-1)^3t_3\), with denominator cutoff \(M^3/\tau^{10}\).
+
+If the resulting reduced denominator were greater than \(\tau^{10}\), the cubic Weyl inequality
+\[
+\ll M^{1+\epsilon}
+\left(s^{-1}+M^{-1}+s/M^3\right)^{1/4}
+\]
+would contradict the large sum, taking \(\epsilon\) sufficiently small in terms of \(\eta\). Here \(\tau\) is a fixed positive power of \(N\) up to bounded rounding errors in the exponent.
+
+We obtain a rational approximation to \(t_3\) satisfying
+\[
+q_3\le\tau^{11},\qquad
+|t_3-r_3|\le\tau^{14}/N^3.
+\]
+
+Split the progression into classes modulo \(q_3\), so the rational cubic phase becomes constant, and remove the remaining small cubic phase by partial summation. One obtains a quadratic subsum of modulus at least \(N/\tau^{28}\) on a progression with step \((b-1)q_3\).
+
+Apply the quadratic Weyl inequality with denominator cutoff \(M'^2/\tau^{100}\), where \(M'\ge N/\tau^{28}\) is the length of that subsum. The identical argument yields
+\[
+q_2\le\tau^{123},\qquad
+|t_2-r_2|\le\tau^{157}/N^2.
+\]
+
+The least common denominator is at most \(\tau^{134}<B\), and both offset bounds are within \(B/D_j\). As noted after (28), every pair of denominator at most \(B\) has an allowed rational-center decomposition. This contradicts being outside the major arcs and proves (42).
+
+Now bound the full-word Fourier \(\ell^1\) norm crudely:
+\[
+\sum_{k_2,k_3}|\widehat F(k_2/D_2,k_3/D_3)|
+\le(C\log b)^b b^R.
+\]
+This follows by the usual digitwise grid estimate, or (25). It works with different phased characters at each nonexceptional digit.
+
+The model costs at most an additional \(H^4\): expand it over \(\Theta^2\), and note that multiplication by a core plane wave simply changes the phases of the individual digit masks.
+
+After accounting for the \(b-1\) progressions, normalization by \(|A_b|=Nb^{-O(1)}\), and both bands, the minor arcs therefore cost at most
+\[
+b^{O(1)}\tau^{-1}H^4(C\log b)^b b^R.
+\]
+The logarithm is at most
+\[
+-\left(\frac{G}{10^6}-R\right)\log b
++O(b\log\log b)+4C_0b+O(\log b).
+\]
+
+Since
+\[
+R/G\le (1+o(1))/(19.2\cdot10^6),
+\]
+this is \(-\Omega_\eta(b\log b)\), and in particular is below \(-101b\) for all sufficiently large \(b\).
+
+Together with (29), (34), and (41), this gives (20).
+
+## 7. Interpretation for the consumer
+
+The argument gives a margin of approximately \(0.0415\eta b\) in the exponent before the exceptional-position cost.
+
+For your entropy calculation, a sufficient inequality would be
+\[
+H_{\rm ent}(\rho/2)+(\rho/2)\log2
+<
+0.06\eta\log2-(\rho/2)\log2.
+\]
+This has a very large margin at the representative parameters you mention.
+
+One small quantifier point: for heuristically typical values of \(\eta\) it is safe to regard the entropy cost as about \(10\rho\), but this is not uniform as \(\eta\to0\) with \(\rho=\eta/(32\cdot10^6)\). There is a \(\rho\log(1/\rho)\) term. For any fixed \(\eta>0\), shrinking \(\rho\) if necessary resolves that issue, and the proof above only improves when \(\rho\) is decreased.
+
+I have not checked the consumer's expansion or the claimed estimate on its other branches. The conclusion here concerns the sparse comparison at the weaker budget, not the entirety of the nice-number theorem.
+
+## 8. Exact small computation: test the mixed dyadic grouping and branching together
+
+Here is a toy calculation that tests both the bottom grouping in (35) and the fact that summing the surviving dyadic numerators need not cause a large \(\ell^1\) loss.
+
+Choose
+\[
+b=38,\quad w=1,\quad G=8,\quad d=8.
+\]
+Thus the dyadic level is \(w+d=9\), just beyond the guard. Use the complete-modulus toy with \(q=1\), no real offsets, and one core digit per power.
+
+Allow arbitrary masks at bottom position 0 and core position 8 in each power. At positions \(1,\ldots,7\) allow any phased characters, even different ones.
+
+For \(a_2,a_3\bmod256\), at least one odd, compute
+\[
+C(a_2,a_3)=
+\frac1b\sum_{t=0}^{b-1}
+\left|
+\frac1{256}\sum_{m=0}^{255}
+e\left(
+\frac{a_2\lfloor(t+bm)^2/b\rfloor+
+      a_3\lfloor(t+bm)^3/b\rfloor}{256}
+\right)
+\right|.
+\]
+
+This is exactly the conditional complete-average upper bound obtained after summing out the entire bottom Fourier grid. In particular it includes the mixed square/cube diagonal.
+
+My prediction is
+\[
+\boxed{\displaystyle
+\max_{\text{jointly primitive }a_2,a_3} C(a_2,a_3)
+=\frac{\cos(\pi/16)}{4\sqrt2}
+\approx0.173380.
+} \tag{43}
+\]
+
+It is independent of the odd prime in \(b\).
+
+For an efficient computation, the odd CRT factor contributes only unit phases after the bottom residue has been fixed. The maximization in (43) is therefore equivalent to maximizing
+\[
+\frac12\sum_{\epsilon=0,1}
+\left|
+\frac1{256}\sum_{\substack{0\le n<512\\n\equiv\epsilon\bmod2}}
+ e((u n^2+v n^3)/512)
+\right|
+\]
+over primitive \(u,v\bmod256\). The odd CRT multiplier merely permutes the numerator pairs. Adding 256 to either numerator leaves the conditional magnitudes unchanged.
+
+Here is short code for that computation:
+
+```python
+import math
+import cmath
+
+M = 512
+roots = [cmath.exp(2j * math.pi * k / M) for k in range(M)]
+
+powers = [
+    [(n*n % M, n*n*n % M) for n in range(parity, M, 2)]
+    for parity in (0, 1)
+]
+
+best = -1.0
+argbest = None
+
+for u in range(256):
+    for v in range(256):
+        if (u | v) % 2 == 0:
+            continue
+
+        c = 0.0
+        for data in powers:
+            s = sum(roots[(u*x + v*y) % M] for x, y in data)
+            c += abs(s) / 512
+
+        if c > best:
+            best, argbest = c, (u, v)
+
+pred = math.cos(math.pi/16) / (4 * math.sqrt(2))
+
+print("maximum:", best)
+print("numerators:", argbest)
+print("prediction:", pred)
+print("difference:", abs(best - pred))
+
+for b in (22, 34, 38):
+    print(b, 2 * best * (1 + math.sqrt(2)/b)**14)
+```
+
+I derived (43) as follows. If \(v\) is even and \(u\) odd, conditioning on parity and differencing gives at most \(1/8\). If \(v\) is odd, the odd parity sum vanishes by translation by 256. The even sum reduces to the phase
+\[
+(2v m^3+u m^2)/128.
+\]
+For \(u\) odd the translation test \(m\mapsto m+8\) gives an upper bound \(1/8\) after the parity weight. For \(u\) even one more parity reduction leaves a weight \(1/4\) times the complete sum
+\[
+e\big((2v m^3+(u/2)m^2)/16\big).
+\]
+If \(u/2\) is even, its contribution is at most \(1/8\). If \(u/2\) is odd, this last phase is periodic modulo 4, and the four terms form two orthogonal pairs. The directions of their sums differ by an odd multiple of \(\pi/8\); the best possible alignment has separation \(\pi/8\), attained for example at \(u=2,v=1\). This gives (43).
+
+Finally, apply (22) to the eight digits remaining after bottom grouping. The top digit in each power is arbitrary, so it costs \(\sqrt2\) per power; the other fourteen digit factors cost at most \(1+\sqrt2/b\) each. This predicts the following uniform upper bound for the absolute contribution of the **entire primitive level** in this toy:
+\[
+2\max C\,(1+\sqrt2/b)^{14}.
+\]
+At \(b=38\) this is about \(0.58\), less than 1 already at this very small guard length.
+
+A failure of (43) would signal an error in the conditional grouping calculation or its toy evaluation. More directly, a digit-word example in this toy whose primitive-level contribution exceeds the last bound would refute the combination of grouping and the dyadic-lift lemma. Passing the toy does not validate the full asymptotic major-arc decomposition, but it tests its most distinctive local mechanism.
+
+---
+
+**The central change from the previous reduction** is to keep the bottom \(w\) digits and the real-offset sums inside their respective complete-average and integral expressions. Only the remaining portion of the actual low guard is charged a Fourier summation cost. That cost is small because the dyadic fibers branch two ways, not \(b\) ways, and the odd frequency identification requires only a short, adaptively selected block.
+
+At no point does the proof require the transform of a specified dyadic orbit to be small. The guard-length threshold instead comes from the exact arithmetic clearing in (33), followed by the complete-sum saving in (36). That is why I believe the weaker exponential budget changes the problem substantially.

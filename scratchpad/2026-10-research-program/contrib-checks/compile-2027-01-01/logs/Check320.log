@@ -1,0 +1,121 @@
+start 2027-01-01T06:07:00Z module Check320 (warningAsError)
+free: total 15 avail 14
+91b69a191104a2719bf862e2577b1ee07cd33d878aef89a8cc3c61571abfbfb1  mine/Check320.lean
+def Lumen.Redraw.delta : {X Y : Type} → ℕ → ℕ → ℝ → ℝ → ℝ → (ℤ × ℤ → X) → (Lumen.Parent.Idx → Y) → (X → Y → ℝ) → ℂ :=
+fun {X Y} b m R N ξ p q K =>
+  Lumen.Sampled.empirical N ξ fun t =>
+    have x := p (Lumen.Shift.digits R t);
+    have z := Lumen.PolyTest.torus (Lumen.PolyTest.curve R t);
+    have u := Lumen.DigitCenter.address (b ^ (m - 1)) z;
+    ↑(K x (q (Lumen.DigitCenter.address (b ^ m) z))) -
+      (∑ a ∈ Lumen.PolyTest.nodes b, ↑(K x (q (Lumen.Parent.combine b u a)))) / ↑b ^ 2
+def Lumen.Redraw.functional : {X Y : Type} →
+  ℕ → ℕ → ℝ → ℝ → ℝ → (ℤ × ℤ → X) → (Lumen.Parent.Idx → Y) → (X → Y → ℝ) →ₗ[ℝ] ℂ :=
+fun {X Y} b m R N ξ p q => { toFun := Lumen.Redraw.delta b m R N ξ p q, map_add' := ⋯, map_smul' := ⋯ }
+def Lumen.Redraw.decode : {Y : Type} → ℕ → ℕ → (Lumen.Parent.Idx → Y) → (Y → ℝ) → ℝ × ℝ → ℂ :=
+fun {Y} b m q f z => ↑(f (q (Lumen.DigitCenter.address (b ^ m) z)))
+def Lumen.Redraw.clean : {n l : ℕ} → {D : Type} → Finset D → (Fin n → D) → (Fin l → D) → ℝ :=
+fun {n l} {D} F x y => if Lumen.Bins.ok F x ∧ Lumen.Bins.ok F y ∧ Lumen.Bins.apart x y then 1 else 0
+def Lumen.Redraw.cost : ℕ → ℕ → ℝ → ℝ :=
+fun b i γ =>
+  (64 + 36 * Real.pi ^ 2 + (32 + 40 * Real.pi + 36 * Real.pi ^ 2) + √(16 * Real.pi ^ 2 + 1024 * Real.pi + 837)) *
+    ↑b ^ (-(γ * ↑i / 2))
+@Lumen.Redraw.decode_test : ∀ {Y : Type} (b m : ℕ) (q : Lumen.Parent.Idx → Y) (f : Y → ℝ),
+  (∀ (y : Y), |f y| ≤ 1) →
+    Lumen.DigitCenter.UnitTest (Lumen.Redraw.decode b m q f) ∧
+      Lumen.ProductTest.Flat (b ^ m) (Lumen.Redraw.decode b m q f)
+'Lumen.Redraw.decode_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Redraw.corner : ∀ {b m : ℕ} {Y : Type},
+  0 < b →
+    0 < m →
+      ∀ (q : Lumen.Parent.Idx → Y) (f : Y → ℝ) (u a : Lumen.Parent.Idx),
+        Lumen.DigitCenter.child (b ^ (m - 1)) b (Lumen.Redraw.decode b m q f) u a =
+          ↑(f (q (Lumen.Parent.combine b u a)))
+'Lumen.Redraw.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Redraw.atom : ∀ {b m : ℕ} {X Y : Type},
+  0 < b →
+    0 < m →
+      ∀ (R N ξ : ℝ) (p : ℤ × ℤ → X) (q : Lumen.Parent.Idx → Y) (g : X → ℝ) (f : Y → ℝ),
+        (Lumen.Redraw.delta b m R N ξ p q fun x y => g x * f y) =
+          Lumen.Sampled.empirical N ξ fun t =>
+            ↑(g (p (Lumen.Shift.digits R t))) *
+              Lumen.DigitCenter.differenceTest b m (Lumen.Redraw.decode b m q f)
+                (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))
+'Lumen.Redraw.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Redraw.separate : ∀ {n l : ℕ} {D : Type} [Fintype D] [DecidableEq D] (F : Finset D),
+  Lumen.Bins.Sep fun x y => Lumen.Redraw.clean F x y / 2 ^ (n + l)
+'Lumen.Redraw.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Redraw.transfer : ∀ {n l : ℕ} {D : Type} [Fintype D] [DecidableEq D] (F : Finset D)
+  (T : ((Fin n → D) → (Fin l → D) → ℝ) →ₗ[ℝ] ℂ) {ε : ℝ},
+  (∀ (g : (Fin n → D) → ℝ) (f : (Fin l → D) → ℝ),
+      (∀ (x : Fin n → D), |g x| ≤ 1) → (∀ (y : Fin l → D), |f y| ≤ 1) → ‖T fun x y => g x * f y‖ ≤ ε) →
+    ‖T (Lumen.Redraw.clean F)‖ ≤ 2 ^ (n + l) * ε
+'Lumen.Redraw.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Redraw.redraw : ∀ {b i d n l : ℕ} {N c γ : ℝ} {D : Type} [Fintype D] [DecidableEq D],
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ) (F : Finset D) (p : ℤ × ℤ → Fin n → D) (q : Lumen.Parent.Idx → Fin l → D),
+                    ‖Lumen.Redraw.delta b (Lumen.Saving.splitIndex c i) (Lumen.Saving.level b i c) N ξ p q
+                          (Lumen.Redraw.clean F)‖ ≤
+                      2 ^ (n + l) * Lumen.Redraw.cost b i γ
+'Lumen.Redraw.redraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Redraw.paired : ∀ {b i d : ℕ} {N c γ : ℝ} {D : Type} [Fintype D] [DecidableEq D],
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ) (F : Finset D) (p : ℤ × ℤ → Fin (2 * (i - Lumen.Saving.splitIndex c i)) → D)
+                    (q : Lumen.Parent.Idx → Fin (2 * Lumen.Saving.splitIndex c i) → D),
+                    ‖Lumen.Redraw.delta b (Lumen.Saving.splitIndex c i) (Lumen.Saving.level b i c) N ξ p q
+                          (Lumen.Redraw.clean F)‖ ≤
+                      4 ^ i * Lumen.Redraw.cost b i γ
+'Lumen.Redraw.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.Bins.ok : {D : Type} → {n : ℕ} → Finset D → (Fin n → D) → Prop :=
+fun {D} {n} U x => Function.Injective x ∧ ∀ (i : Fin n), x i ∉ U
+def Lumen.Bins.apart : {D : Type} → {n m : ℕ} → (Fin n → D) → (Fin m → D) → Prop :=
+fun {D} {n m} x y => ∀ (i : Fin n) (j : Fin m), x i ≠ y j
+inductive Lumen.Bins.Sep : {X Y : Type} → (X → Y → ℝ) → Prop
+number of parameters: 2
+constructors:
+Lumen.Bins.Sep.atom : ∀ {X Y : Type} (g : X → ℝ) (f : Y → ℝ),
+  (∀ (x : X), |g x| ≤ 1) → (∀ (y : Y), |f y| ≤ 1) → Lumen.Bins.Sep fun x y => g x * f y
+Lumen.Bins.Sep.half : ∀ {X Y : Type} {P Q : X → Y → ℝ},
+  Lumen.Bins.Sep P → Lumen.Bins.Sep Q → Lumen.Bins.Sep fun x y => (P x y + Q x y) / 2
+def Lumen.DigitCenter.address : ℕ → ℝ × ℝ → Lumen.Parent.Idx :=
+fun P z => (⌊↑P * z.1⌋.toNat, ⌊↑P * z.2⌋.toNat)
+def Lumen.PolyTest.nodes : ℕ → Finset (ℕ × ℕ) :=
+fun q => Finset.range q ×ˢ Finset.range q
+def Lumen.Parent.combine : ℕ → Lumen.Parent.Idx → Lumen.Parent.Idx → Lumen.Parent.Idx :=
+fun L u j => (j.1 + L * u.1, j.2 + L * u.2)
+@[reducible] def Lumen.Parent.Idx : Type :=
+ℕ × ℕ
+def Lumen.DigitCenter.child : ℕ → ℕ → (ℝ × ℝ → ℂ) → Lumen.Parent.Idx → Lumen.Parent.Idx → ℂ :=
+fun P b φ u a => φ (Lumen.PolyTest.point (P * b) (Lumen.Parent.combine b u a))
+def Lumen.DigitCenter.average : ℕ → ℕ → (ℝ × ℝ → ℂ) → Lumen.Parent.Idx → ℂ :=
+fun P b φ u => (∑ a ∈ Lumen.PolyTest.nodes b, Lumen.DigitCenter.child P b φ u a) / ↑b ^ 2
+def Lumen.DigitCenter.residual : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℝ × ℝ → ℂ :=
+fun P b φ z =>
+  if Lumen.ProductTest.InSquare z then φ z - Lumen.DigitCenter.average P b φ (Lumen.DigitCenter.address P z) else 0
+@Lumen.Bins.allowed : ∀ {D : Type} {n m : ℕ} (U : Finset D),
+  Lumen.Bins.Sep fun x y => (if Lumen.Bins.ok U x then 1 else 0) * if Lumen.Bins.ok U y then 1 else 0
+@Lumen.Bins.signs : ∀ {D : Type} [DecidableEq D] {n m : ℕ} [Fintype D],
+  Lumen.Bins.Sep fun x y => (if Lumen.Bins.apart x y then 1 else 0) / 2 ^ (n + m)
+@Lumen.Bins.Sep.transfer : ∀ {X Y : Type} {P : X → Y → ℝ},
+  Lumen.Bins.Sep P →
+    ∀ (T : (X → Y → ℝ) →ₗ[ℝ] ℂ) {E : ℕ} {ε : ℝ},
+      (∀ (g : X → ℝ) (f : Y → ℝ), (∀ (x : X), |g x| ≤ 1) → (∀ (y : Y), |f y| ≤ 1) → ‖T fun x y => g x * f y‖ ^ E ≤ ε) →
+        ‖T P‖ ^ E ≤ ε
+@Lumen.Bins.Sep.mul : ∀ {X Y : Type} {P Q : X → Y → ℝ},
+  Lumen.Bins.Sep P → Lumen.Bins.Sep Q → Lumen.Bins.Sep fun x y => P x y * Q x y
+=== wall 2.1 s, peak RSS 2.63 GiB (2754868 KiB), exit 0
+rc 0 end 2027-01-01T06:07:02Z

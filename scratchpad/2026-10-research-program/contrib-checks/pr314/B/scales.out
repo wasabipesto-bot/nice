@@ -1,0 +1,107 @@
+== A smallest: b=500010, i=d=50001, gamma*i=100: b=500010 i=50001 d=50001 gamma=100/50001 c=26667/133336 (ci=80001/8, integer: False) m=10000 gamma*i=100
+   hypotheses: gap 100g<min(c,1-4c)=True, ceil(100/g)<=i=True, i<=d=True, d<=b//10=True, c>0,g>0=True
+   e=(1-c+6g)d=324807/8 ; N0=b^40600*96964; b^(m/3) integer: False; approx log_b radius=3333.369, log_b D=10100, log_b G^7=700, digits of N0 ~231383
+   depth (exponent 5gi+i-m <= e): True; margin in exponent = 799/8
+   radius_lower 2G^7 <= b^(m/3): True; 2G^7 <= radius: True
+   [N0-1] H=b^? (approx log_b H=499.9050); all 19 checks: PASS; approx log_b Kmin=700.046578 (log_b G^7=700, log_b 2G^7=700.052822)
+      floor transition: N0 = G*R*b^499*96964 exactly: True; H(N)-H(N0) = -1
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0 (=b^E*ceil(b^frac))] H=b^? (approx log_b H=499.9050); all 19 checks: PASS; approx log_b Kmin=700.046578 (log_b G^7=700, log_b 2G^7=700.052822)
+      floor transition: N0 = G*R*b^499*96964 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0+1] H=b^? (approx log_b H=499.9050); all 19 checks: PASS; approx log_b Kmin=700.046578 (log_b G^7=700, log_b 2G^7=700.052822)
+      floor transition: N0 = G*R*b^499*96964 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0*b^997+12345] H=b^? (approx log_b H=1496.9154); all 19 checks: PASS; approx log_b Kmin=700.046578 (log_b G^7=700, log_b 2G^7=700.052822)
+      floor transition: N0 = G*R*b^499*96964 exactly: True; H(N)-H(N0) = large
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   point result: no failure
+== B cube base 80^3 (b^(m/3) integer): b=512000 i=50001 d=50001 gamma=100/50001 c=26667/133336 (ci=80001/8, integer: False) m=10000 gamma*i=100
+   hypotheses: gap 100g<min(c,1-4c)=True, ceil(100/g)<=i=True, i<=d=True, d<=b//10=True, c>0,g>0=True
+   e=(1-c+6g)d=324807/8 ; N0=b^40600*98995; b^(m/3) integer: True; approx log_b radius=3333.371, log_b D=10100, log_b G^7=700, digits of N0 ~231801
+   depth (exponent 5gi+i-m <= e): True; margin in exponent = 799/8
+   radius_lower 2G^7 <= b^(m/3): True; 2G^7 <= radius: True
+   [N0-1] H=b^? (approx log_b H=499.9002); all 19 checks: PASS; approx log_b Kmin=700.050143 (log_b G^7=700, log_b 2G^7=700.052727)
+      floor transition: N0 = G*R*b^499*98995 exactly: True; H(N)-H(N0) = -1
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0 (=b^E*ceil(b^frac))] H=b^? (approx log_b H=499.9002); all 19 checks: PASS; approx log_b Kmin=700.050143 (log_b G^7=700, log_b 2G^7=700.052727)
+      floor transition: N0 = G*R*b^499*98995 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0+1] H=b^? (approx log_b H=499.9002); all 19 checks: PASS; approx log_b Kmin=700.050143 (log_b G^7=700, log_b 2G^7=700.052727)
+      floor transition: N0 = G*R*b^499*98995 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0*b^997+12345] H=b^? (approx log_b H=1496.9062); all 19 checks: PASS; approx log_b Kmin=700.050143 (log_b G^7=700, log_b 2G^7=700.052727)
+      floor transition: N0 = G*R*b^499*98995 exactly: True; H(N)-H(N0) = large
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   point result: no failure
+== C ci integer, N exactly b^e: b=600000 i=60000 d=60000 gamma=1/600 c=11/60 (ci=11000, integer: True) m=11000 gamma*i=100
+   hypotheses: gap 100g<min(c,1-4c)=True, ceil(100/g)<=i=True, i<=d=True, d<=b//10=True, c>0,g>0=True
+   e=(1-c+6g)d=49600 ; N0=b^49600*1; b^(m/3) integer: False; approx log_b radius=3666.708, log_b D=11100, log_b G^7=700, digits of N0 ~286596
+   depth (exponent 5gi+i-m <= e): True; margin in exponent = 100
+   radius_lower 2G^7 <= b^(m/3): True; 2G^7 <= radius: True
+   [N0 (=b^E*ceil(b^frac))] H=b^? (approx log_b H=500.0364); all 19 checks: PASS; approx log_b Kmin=700.040528 (log_b G^7=700, log_b 2G^7=700.052098)
+      floor transition: N0 = G*R*b^500*1 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0+1] H=b^? (approx log_b H=500.0364); all 19 checks: PASS; approx log_b Kmin=700.040528 (log_b G^7=700, log_b 2G^7=700.052098)
+      floor transition: N0 = G*R*b^500*1 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0*b^997+12345] H=b^? (approx log_b H=1497.0354); all 19 checks: PASS; approx log_b Kmin=700.040528 (log_b G^7=700, log_b 2G^7=700.052098)
+      floor transition: N0 = G*R*b^500*1 exactly: True; H(N)-H(N0) = large
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   point result: no failure
+== C2 ci just below an integer: b=600000 i=60000 d=60000 gamma=1/600 c=29333/160000 (ci=87999/8, integer: False) m=10999 gamma*i=100
+   hypotheses: gap 100g<min(c,1-4c)=True, ceil(100/g)<=i=True, i<=d=True, d<=b//10=True, c>0,g>0=True
+   e=(1-c+6g)d=396801/8 ; N0=b^49600*6; b^(m/3) integer: False; approx log_b radius=3666.343, log_b D=11099, log_b G^7=700, digits of N0 ~286597
+   depth (exponent 5gi+i-m <= e): True; margin in exponent = 793/8
+   radius_lower 2G^7 <= b^(m/3): True; 2G^7 <= radius: True
+   [N0-1] H=b^? (approx log_b H=499.1507); all 19 checks: PASS; approx log_b Kmin=700.040528 (log_b G^7=700, log_b 2G^7=700.052098)
+      floor transition: N0 = G*R*b^499*6 exactly: True; H(N)-H(N0) = -1
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0 (=b^E*ceil(b^frac))] H=b^? (approx log_b H=499.1507); all 19 checks: PASS; approx log_b Kmin=700.040528 (log_b G^7=700, log_b 2G^7=700.052098)
+      floor transition: N0 = G*R*b^499*6 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0+1] H=b^? (approx log_b H=499.1507); all 19 checks: PASS; approx log_b Kmin=700.040528 (log_b G^7=700, log_b 2G^7=700.052098)
+      floor transition: N0 = G*R*b^499*6 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0*b^997+12345] H=b^? (approx log_b H=1496.1497); all 19 checks: PASS; approx log_b Kmin=700.040528 (log_b G^7=700, log_b 2G^7=700.052098)
+      floor transition: N0 = G*R*b^499*6 exactly: True; H(N)-H(N0) = large
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   point result: no failure
+== D i<d, gamma*i=109, ci half-integer: b=600000 i=55000 d=60000 gamma=109/55000 c=399/2000 (ci=21945/2, integer: False) m=10972 gamma*i=109
+   hypotheses: gap 100g<min(c,1-4c)=True, ceil(100/g)<=i=True, i<=d=True, d<=b//10=True, c>0,g>0=True
+   e=(1-c+6g)d=536178/11 ; N0=b^48743*424; b^(m/3) integer: False; approx log_b radius=3657.382, log_b D=11081, log_b G^7=763, digits of N0 ~281647
+   depth (exponent 5gi+i-m <= e): True; margin in exponent = 45875/11
+   radius_lower 2G^7 <= b^(m/3): True; 2G^7 <= radius: True
+   [N0-1] H=b^? (approx log_b H=4606.5032); all 19 checks: PASS; approx log_b Kmin=763.026983 (log_b G^7=763, log_b 2G^7=763.052098)
+      floor transition: N0 = G*R*b^4606*424 exactly: True; H(N)-H(N0) = -1
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0 (=b^E*ceil(b^frac))] H=b^? (approx log_b H=4606.5032); all 19 checks: PASS; approx log_b Kmin=763.026983 (log_b G^7=763, log_b 2G^7=763.052098)
+      floor transition: N0 = G*R*b^4606*424 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0+1] H=b^? (approx log_b H=4606.5032); all 19 checks: PASS; approx log_b Kmin=763.026983 (log_b G^7=763, log_b 2G^7=763.052098)
+      floor transition: N0 = G*R*b^4606*424 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0*b^997+12345] H=b^? (approx log_b H=5603.5022); all 19 checks: PASS; approx log_b Kmin=763.026983 (log_b G^7=763, log_b 2G^7=763.052098)
+      floor transition: N0 = G*R*b^4606*424 exactly: True; H(N)-H(N0) = large
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   point result: no failure
+== E MUTANT gamma*i=99 (outside the hypotheses): b=500010 i=50001 d=50001 gamma=33/16667 c=26667/133336 (ci=80001/8, integer: False) m=10000 gamma*i=99
+   hypotheses: gap 100g<min(c,1-4c)=True, ceil(100/g)<=i=False, i<=d=True, d<=b//10=True, c>0,g>0=True
+   e=(1-c+6g)d=324759/8 ; N0=b^40594*96964; b^(m/3) integer: False; approx log_b radius=3333.369, log_b D=10099, log_b G^7=693, digits of N0 ~231349
+   depth (exponent 5gi+i-m <= e): True; margin in exponent = 791/8
+   radius_lower 2G^7 <= b^(m/3): True; 2G^7 <= radius: True
+   [N0-1] H=b^? (approx log_b H=494.8869); all 19 checks: PASS; approx log_b Kmin=693.021286 (log_b G^7=693, log_b 2G^7=693.052822)
+      floor transition: N0 = G*R*b^494*96964 exactly: True; H(N)-H(N0) = -1
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0 (=b^E*ceil(b^frac))] H=b^? (approx log_b H=494.8869); all 19 checks: PASS; approx log_b Kmin=693.021286 (log_b G^7=693, log_b 2G^7=693.052822)
+      floor transition: N0 = G*R*b^494*96964 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0+1] H=b^? (approx log_b H=494.8869); all 19 checks: PASS; approx log_b Kmin=693.021286 (log_b G^7=693, log_b 2G^7=693.052822)
+      floor transition: N0 = G*R*b^494*96964 exactly: True; H(N)-H(N0) = 0
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   [N0*b^997+12345] H=b^? (approx log_b H=1491.8973); all 19 checks: PASS; approx log_b Kmin=693.021286 (log_b G^7=693, log_b 2G^7=693.052822)
+      floor transition: N0 = G*R*b^494*96964 exactly: True; H(N)-H(N0) = large
+      mutants: a=G^-4: aH>=1=holds; a=G^-4: a^2HbK>=1 at radius+1=holds; H+1: (H+1)beta<=1/G=FAILS; low set dropped: a^2HbK>=1 at K=1=FAILS; low set dropped: a^2HbK>=1 at K=G^7-1=FAILS; boundary K=radius moved to high: a^2HbK>=1=holds
+   point result: no failure
+
+SUMMARY: points=6 failures=none; seconds=6.4

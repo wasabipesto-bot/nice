@@ -1,0 +1,31 @@
+== (b) corner mean versus area average ==
+flat tests: 333 parents and 858 points (boundary, corners, 0, just below 1): corner mean == area average, all exact
+phi = z1 (not flat), b=3 m=2 z=(Fraction(4, 9), Fraction(1, 2)): corner mean 4/9 vs area mean 1/2; difference 1/18 = 1/(2b^m) = 1/18
+phi = (-1)^floor(b^(m+1) z1) (flat at b^(m+1) only), b=2 m=2: corner mean (Fraction(1, 1), Fraction(0, 1)) vs area mean (Fraction(0, 1), Fraction(0, 1))
+phi constant on upper-right-closed cells (b=3, m=2, parent (1,1)): corner mean (Fraction(1, 9), Fraction(0, 1)) vs area mean (Fraction(0, 1), Fraction(0, 1)) -> DIFFER
+m = 0, b=3, flat (hence constant) phi: differenceTest = (Fraction(0, 1), Fraction(0, 1)) (degenerate, consistent); m>=1 in the range by split_gap
+mutant 'test constant on parents' (b=3,m=2, 729 points): differenceTest identically zero: True (left side 0: the mutant cannot fail; room, not a pass)
+== (e) the obstruction: a multiplier reading the first fine digit ==
+b=2 m=1 r=1 N=64 xi=0: #W=16, E[U_fine * f] = 1 (float 1.0000); U_fine not a function of k: False; best |E U(k) f| over admissible U: 1.0000; classes 2
+b=2 m=2 r=2 N=257/2 xi=-1/3: #W=32, E[U_fine * f] = 1 (float 1.0000); U_fine not a function of k: True; best |E U(k) f| over admissible U: 0.3125; classes 3
+b=4 m=1 r=1 N=200 xi=1/7: #W=50, E[U_fine * f] = 1 (float 1.0000); U_fine not a function of k: True; best |E U(k) f| over admissible U: 0.2800; classes 3
+b=4 m=2 r=1 N=301 xi=-3: #W=75, E[U_fine * f] = 1 (float 1.0000); U_fine not a function of k: True; best |E U(k) f| over admissible U: 0.1200; classes 3
+b=6 m=1 r=2 N=150 xi=1/2: #W=37, E[U_fine * f] = 1 (float 1.0000); U_fine not a function of k: True; best |E U(k) f| over admissible U: 0.6216; classes 17
+b=10 m=1 r=1 N=128 xi=-1: #W=32, E[U_fine * f] = 1 (float 1.0000); U_fine not a function of k: True; best |E U(k) f| over admissible U: 0.1875; classes 7
+b=3 m=1 r=1 N=200 xi=0: #W=50, E[U_fine * f] = 22/25 (float 0.8800); U_fine not a function of k: True; best |E U(k) f| over admissible U: 0.6133; classes 3
+b=5 m=1 r=1 N=200 xi=1/3: #W=50, E[U_fine * f] = 1 (float 1.0000); U_fine not a function of k: True; best |E U(k) f| over admissible U: 0.2800; classes 4
+b=3 m=2 r=1 N=243 xi=0: #W=61, E[U_fine * f] = 56/61 (float 0.9180); U_fine not a function of k: True; best |E U(k) f| over admissible U: 0.2623; classes 3
+== mutant 'Flat dropped': phi = indicator of the sample points that are not child corners ==
+b=2 m=2 r=2 N=101 xi=1/3: #W=25, corner points 0, left side with U=1: 1
+b=3 m=1 r=2 N=97 xi=2/5: #W=24, corner points 0, left side with U=1: 1
+b=4 m=2 r=1 N=89 xi=0: #W=22, corner points 0, left side with U=1: 1
+== mutant 'bounded dropped': a flat phi and U(k)=1 with nonzero left side (then U=M*1 scales it) ==
+b=2 m=2 r=2 N=101: left side (Fraction(-1, 200), Fraction(-51, 200)) != 0: True
+b=3 m=1 r=2 N=97: left side (Fraction(-11, 60), Fraction(1, 120)) != 0: True
+== own reproduction of the contributed control counts (check.py read, not run) ==
+216 cases; fine hits 100, coarse hits 40, varying multipliers 144, nonreal sums 104; constant tests give 0
+steps = floor(G^-1/beta) checks: 36 passed (H = h - [offset<0], H*beta <= 1/G < (H+1)*beta)
+== (e2) multiplier reading the first fine digit only (m >= 2) ==
+b=2 m=2 r=2 N=257/2: E[(-1)^(digit r+1) * f] = 3/16 (float 0.1875), #W=32
+b=4 m=2 r=1 N=301: E[(-1)^(digit r+1) * f] = 1/15 (float 0.0667), #W=75
+b=2 m=3 r=1 N=401: E[(-1)^(digit r+1) * f] = 7/50 (float 0.1400), #W=100
