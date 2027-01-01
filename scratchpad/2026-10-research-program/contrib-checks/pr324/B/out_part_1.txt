@@ -1,0 +1,32 @@
+== 1. normaliser: next_mass, ratio_identity, lower, edges
+next_mass cases 43019 failures 0 (exhausted-alphabet cases 2i>z: 22686 ) ratio_identity failures in range 0
+mutant denominator b(b-1) in factor: failures 5530
+lower (p_i >= 4^-i) in range 3b<=4z, i<=b//10, b=2..300: (b,z,i) triples 235234 failing (b,z) 0
+per b: least z with p_i >= 4^-i for every i <= b//10; at z=ceil(3b/4) the largest i with p_i >= 4^-i, and the largest i for the per-factor argument; b//10
+  b=2  zmin_all=0  z0=2  imax(z0)=1  iper(z0)=1  b//10=0
+  b=3  zmin_all=0  z0=3  imax(z0)=1  iper(z0)=1  b//10=0
+  b=4  zmin_all=0  z0=3  imax(z0)=1  iper(z0)=1  b//10=0
+  b=9  zmin_all=0  z0=7  imax(z0)=2  iper(z0)=1  b//10=0
+  b=10  zmin_all=6  z0=8  imax(z0)=3  iper(z0)=2  b//10=1
+  b=11  zmin_all=7  z0=9  imax(z0)=3  iper(z0)=2  b//10=1
+  b=19  zmin_all=11  z0=15  imax(z0)=5  iper(z0)=3  b//10=1
+  b=20  zmin_all=12  z0=15  imax(z0)=5  iper(z0)=3  b//10=2
+  b=40  zmin_all=24  z0=30  imax(z0)=9  iper(z0)=5  b//10=4
+  b=41  zmin_all=25  z0=31  imax(z0)=10  iper(z0)=5  b//10=4
+  b=80  zmin_all=48  z0=60  imax(z0)=18  iper(z0)=10  b//10=8
+  b=100  zmin_all=60  z0=75  imax(z0)=23  iper(z0)=13  b//10=10
+  b=160  zmin_all=97  z0=120  imax(z0)=37  iper(z0)=20  b//10=16
+  b=199  zmin_all=119  z0=150  imax(z0)=47  iper(z0)=25  b//10=19
+  b=200  zmin_all=121  z0=150  imax(z0)=46  iper(z0)=25  b//10=20
+  b=250  zmin_all=151  z0=188  imax(z0)=58  iper(z0)=32  b//10=25
+  b=299  zmin_all=179  z0=225  imax(z0)=70  iper(z0)=38  b//10=29
+  b=300  zmin_all=181  z0=225  imax(z0)=69  iper(z0)=38  b//10=30
+  max over b in 20..300 of zmin_all/b: 0.6190476190476191  min: 0.5714285714285714
+  min over b in 20..300 of imax(z0)/b: 0.20833333333333334
+mutant z=ceil(3b/4)-1: (b,i) cases 4679 with p_i < 4^-i: 0 (0 means room, not a pass)
+  edge b=1000 z=750 i=100: 4^i*perm(z,2i) >= b^(2i): True  and at z-1: True
+  edge b=2000 z=1500 i=200: 4^i*perm(z,2i) >= b^(2i): True  and at z-1: True
+  edge b=5000 z=3750 i=500: 4^i*perm(z,2i) >= b^(2i): True  and at z-1: True
+normalize identity (p_i>0): 6405 cases, failures 0
+work units 445250 seconds 0.3
+DONE

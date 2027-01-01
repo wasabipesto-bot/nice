@@ -1,0 +1,5 @@
+(a) windows {2n..3n-1} at shifts r/21, n=1..17: 357/357; index change at x=1: 17/17
+(b) resonant: window at N'=8, x=0: [4, 5], phases [Fraction(4, 1), Fraction(5, 1)] (integers: sample mean exactly 1); Q = 0.500000000000000 (closed form: 1/2 exactly, since sin(12 pi) = sin(8 pi) = 0); n=2 violates 16 H beta K = 128 <= 8
+(c) axis H=2, beta=3/8, k=(1,0): Q = 0.037478668213559; without the factor four 0.009369667053390
+(d) H=1: Q = 1.0 (lag sum empty); the notes' (1, 1.5, -3, 2) gives 1 by the same reason
+(e) K=0: Q = 1 for every H; Lean reading of the bound: 1/H < 1 for H >= 2: the hypothesis K > 0 is needed

@@ -1,0 +1,51 @@
+1. time integrals Q_k = 4 int_I |p_k|^2 (Simpson n=2000 vs n=4000, rigorous bound at n=2000)
+  H=1 beta=+0.3 k=(0, 0): Q=1.000000000000 |Q2000-Q4000|=0.0e+00 bound=0.0e+00
+  H=1 beta=+0.3 k=(2, -1): Q=1.000000000000 |Q2000-Q4000|=0.0e+00 bound=0.0e+00
+  H=1 beta=+0.3 k=(-2, 1): Q=1.000000000000 |Q2000-Q4000|=0.0e+00 bound=0.0e+00
+  H=1 beta=+0.3 k=(5, -4): Q=1.000000000000 |Q2000-Q4000|=0.0e+00 bound=0.0e+00
+  H=2 beta=+0.37 k=(0, 0): Q=1.000000000000 |Q2000-Q4000|=0.0e+00 bound=0.0e+00
+  H=2 beta=+0.37 k=(2, -1): Q=0.002737085332 |Q2000-Q4000|=3.6e-16 bound=7.2e-16
+  H=2 beta=+0.37 k=(-2, 1): Q=0.002737085332 |Q2000-Q4000|=3.6e-16 bound=7.2e-16
+  H=2 beta=+0.37 k=(5, -4): Q=0.186473234648 |Q2000-Q4000|=1.4e-14 bound=1.7e-13
+  H=3 beta=-0.41 k=(0, 0): Q=1.000000000000 |Q2000-Q4000|=0.0e+00 bound=0.0e+00
+  H=3 beta=-0.41 k=(2, -1): Q=0.098141697253 |Q2000-Q4000|=1.8e-16 bound=3.4e-15
+  H=3 beta=-0.41 k=(-2, 1): Q=0.098141697253 |Q2000-Q4000|=1.8e-16 bound=3.4e-15
+  H=3 beta=-0.41 k=(5, -4): Q=0.098754654012 |Q2000-Q4000|=4.7e-14 bound=1.5e-12
+  H=4 beta=+1.7 k=(0, 0): Q=1.000000000000 |Q2000-Q4000|=0.0e+00 bound=0.0e+00
+  H=4 beta=+1.7 k=(2, -1): Q=0.049032914050 |Q2000-Q4000|=1.4e-14 bound=6.4e-13
+  H=4 beta=+1.7 k=(-2, 1): Q=0.049032914050 |Q2000-Q4000|=1.4e-14 bound=6.4e-13
+  H=4 beta=+1.7 k=(5, -4): Q=0.244040483693 |Q2000-Q4000|=1.1e-11 bound=1.1e-09
+  H=5 beta=-2.3 k=(0, 0): Q=1.000000000000 |Q2000-Q4000|=0.0e+00 bound=0.0e+00
+  H=5 beta=-2.3 k=(2, -1): Q=0.792449725874 |Q2000-Q4000|=7.4e-14 bound=4.1e-12
+  H=5 beta=-2.3 k=(-2, 1): Q=0.792449725874 |Q2000-Q4000|=7.4e-14 bound=4.1e-12
+  H=5 beta=-2.3 k=(5, -4): Q=0.189168851038 |Q2000-Q4000|=9.2e-12 bound=9.6e-09
+  H=7 beta=+0.013 k=(0, 0): Q=1.000000000000 |Q2000-Q4000|=0.0e+00 bound=0.0e+00
+  H=7 beta=+0.013 k=(2, -1): Q=0.954842942662 |Q2000-Q4000|=1.8e-15 bound=8.7e-18
+  H=7 beta=+0.013 k=(-2, 1): Q=0.954842942662 |Q2000-Q4000|=1.8e-15 bound=8.7e-18
+  H=7 beta=+0.013 k=(5, -4): Q=0.938273078691 |Q2000-Q4000|=5.6e-16 bound=3.9e-16
+  all 48 cases: 0<=Q<=1, Q_(0,0)=1 exactly, Q_(2,-1)=Q_(-2,1), Q_(3,3)=Q_(-3,-3); max |n vs 2n| = 7.3e-10
+2. both sides of six: LHS = 4 int_I space(t) dt (space by 20x20 Gauss-Legendre from meanShift; Simpson n=100 in t), RHS = sum |a_k|^2 Q_k (Simpson n=4000)
+  D=1 H=3 beta=+0.37: LHS=2.401450769898 RHS=2.401450761627 diff=+8.3e-09 (RHS bound 4.5e-14); sum|a|^2=6.181869; MUTANT factor 4 dropped on the left: 0.600363 vs 2.401451
+  D=2 H=4 beta=-0.29: LHS=6.322774797393 RHS=6.322774859255 diff=-6.2e-08 (RHS bound 1.2e-12); sum|a|^2=19.554488; MUTANT factor 4 dropped on the left: 1.580694 vs 6.322775
+  D=2 H=2 beta=+1.13: LHS=6.620499995598 RHS=6.620499149140 diff=+8.5e-07 (RHS bound 1.0e-11); sum|a|^2=13.665339; MUTANT factor 4 dropped on the left: 1.655125 vs 6.620499
+  D=1 H=5 beta=-0.071: LHS=3.420561681409 RHS=3.420561681527 diff=-1.2e-10 (RHS bound 7.7e-16); sum|a|^2=5.966422; MUTANT factor 4 dropped on the left: 0.855140 vs 3.420562
+  D=2 H=1 beta=+0.5: LHS=10.658343597000 RHS=10.658343597000 diff=-8.9e-15 (RHS bound 0.0e+00); sum|a|^2=10.658344; MUTANT factor 4 dropped on the left: 2.664586 vs 10.658344
+  D=0 H=3 beta=+0.8: LHS=0.163255288011 RHS=0.163255288011 diff=+5.6e-17 (RHS bound 0.0e+00); sum|a|^2=0.163255; MUTANT factor 4 dropped on the left: 0.040814 vs 0.163255
+3. shape of weighted_energy on toy data (low box L = |k|inf <= r; the record's sizes are out of reach)
+  D=1 H=3 beta=+0.37: E=0.388467 <= low + maxhigh*1 = 1.000000 (r=1)
+  D=2 H=4 beta=-0.29: E=0.323341 <= low + maxhigh*1 = 1.047079 (r=1)
+  D=2 H=2 beta=+1.13: E=0.484474 <= low + maxhigh*1 = 0.984447 (r=1)
+  D=1 H=5 beta=-0.071: E=0.573302 <= low + maxhigh*1 = 1.000000 (r=1)
+  D=2 H=1 beta=+0.5: E=1.000000 <= low + maxhigh*1 = 1.324474 (r=1)
+  D=0 H=3 beta=+0.8: E=1.000000 <= low + maxhigh*1 = 1.000000 (r=1)
+  MUTANT low-sum dropped: a = delta at k=(1,0), G=2.0, H=floor(1/(G beta))=500, beta=0.001: E=Q=0.230265 vs upper=3.417e-01: bound holds (room at this toy size)
+  MUTANT low-sum dropped: a = delta at k=(1,0), G=16.0, H=floor(1/(G beta))=62, beta=0.001: E=Q=0.980150 vs upper=4.578e-05: bound FAILS
+  H=0: pulse=0, meanShift=0, both sides 0 (formal); continuousPower(0)=4*int 0 = 0.0
+4. constants (exact rationals, 333/106 < pi < 355/113)
+  512pi+1 in (1609.4528, 1609.4956); C4.92's 16pi^2+1024pi+837 in (4211.8110, 4211.9048)
+  G^3*(C4.92 bound - test bound) >= 512pi + 833 > 2441.45 > 0 for every G >= 1 (exact)
+  G=16: G^3 * test bound < 1609.683076; G^3 * C4.92 bound > 4211.8110
+  G=1000000: G^3 * test bound < 1609.495578; G^3 * C4.92 bound > 4211.8110
+  upper = 16pi^2 G^-10 + 3G^-4 <= 0.187501 * G^-3 for G >= 16 (vs C4.92 weighted (16pi^2+833) G^-3 ~ 990.9 G^-3)
+5. sizes at b = 500,010, gamma*i = 100 (G = b^100, log10 G = 569.8979):
+  16pi^2 G^-10 ~ 10^-5696.78; 3G^-4 ~ 10^-2279.11; (512pi+1)G^-3 ~ 10^-1706.49; test bound ~ 10^-1706.49; C4.92's ~ 10^-1706.07

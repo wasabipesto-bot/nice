@@ -1,0 +1,6 @@
+alias control q=2D: grid mean 4.000000 vs E 2.000000 (q=2D+1: 2.000000)
+pr328 B numeric.py  mode=small  precision 50 digits  cases 160  sample points 1637  cases with unequal counts 55
+largest quadrature halving difference 3.63e-25
+failures {'freeze': 0, 'weights': 0, 'unfreeze': 0, 'comparison': 0, 'diag_le4': 0, 'grid_mean': 0}  E(t) vs spatial grid mean failures 0
+largest lhs/rhs {'freeze': '0.0024', 'weights': '0.0046', 'unfreeze': '1.5000', 'comparison': '0.1412'}
+mutants (number of cases where the mutant inequality FAILS): {'four_dropped': 9, 'left_freeze_half': 0, 'left_unfreeze_half': 0, 'equal_vs_actual_nonzero': 14, 'left_total_over_512': 0}

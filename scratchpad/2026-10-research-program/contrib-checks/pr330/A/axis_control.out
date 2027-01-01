@@ -1,0 +1,11 @@
+axis H=2 beta=0.375 u=1: Q closed form 0.037478668213559; int_0^1 L_n (n=4) 0.037478668213559; diff 6.9e-18; bound 1/H+832/sqrt(HbK) = 961.211
+axis H=2 beta=0.375 u=1: Q closed form 0.037478668213559; int_0^1 L_n (n=2) 0.037478668213559; diff 4.2e-17; bound 1/H+832/sqrt(HbK) = 961.211
+axis H=5 beta=0.3 u=3: Q closed form 0.390169661231451; int_0^1 L_n (n=19) 0.390169661231450; diff 6.1e-16; bound 1/H+832/sqrt(HbK) = 392.409
+axis H=5 beta=0.3 u=3: Q closed form 0.390169661231451; int_0^1 L_n (n=2) 0.390169661231451; diff 3.9e-16; bound 1/H+832/sqrt(HbK) = 392.409
+axis H=7 beta=1.7 u=-2: Q closed form 0.163648670950364; int_0^1 L_n (n=96) 0.163648670950364; diff 1.1e-16; bound 1/H+832/sqrt(HbK) = 170.686
+axis H=7 beta=1.7 u=-2: Q closed form 0.163648670950364; int_0^1 L_n (n=2) 0.163648670950364; diff 1.9e-16; bound 1/H+832/sqrt(HbK) = 170.686
+resonant H=2 beta=1 k=(4,0) n=2: L_2(0) = 1.000000000000000, int_0^1 L_2 = 0.500000000000000, Q closed form = 0.500000000000000
+mixed k=(-2,1) H=5 beta=0.75: 4 int f (Gauss) 0.960240017293767; int_0^1 L_n (n=31) 0.960240017293767; diff 2.2e-16
+mixed k=(-2,1) H=5 beta=0.75: 4 int f (Gauss) 0.960240017293767; int_0^1 L_n (n=2) 0.960240017293768; diff 1.1e-15
+mixed k=(-2,1) H=5 beta=0.75: 4 int f (Gauss) 0.960240017293767; int_0^1 L_n (n=137) 0.960240017293767; diff 0.0e+00
+float controls: double precision; differences at the 1e-13 level or below count as agreement

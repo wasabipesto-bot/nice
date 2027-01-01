@@ -1,0 +1,13 @@
+mixed random cases: 492/492 exact equalities (D in 0..2, H in 1..4, 7 t, 6 beta of both signs and 0)
+single mode (1,-2): exact=True lhs=0.399275240182+3.2e-17i rhs=0.399275240182+1.3e-16i (M=160)
+opposite modes +-(1,2): exact=True lhs=6.890742996702-7.0e-16i rhs=6.890742996702-9.9e-16i (M=100)
+constant F: exact=True lhs=26.000000000000+0.0e+00i rhs=26.000000000000+0.0e+00i (M=140)
+H = 1: exact=True lhs=75.000000000000+2.7e-14i rhs=75.000000000000+0.0e+00i (M=140)
+beta = 0: exact=True lhs=75.000000000000+2.7e-14i rhs=75.000000000000+0.0e+00i (M=20)
+p_(-k) = conj(p_k) exactly for k=(1,2): True
+MUTANT conjugation omitted: exact equality=False (must be False) lhs=-15.188758+5.200848j rhs=65.340888-0.000000j
+MUTANT conjugation omitted, opposite modes: exact equality=False lhs=0.798550+0.159710j rhs=1.197826+0.000000j
+MUTANT undersized grid q=4, F=1+e(2x)+e(-2x), H=1: equality=False grid mean=5.000000 diagonal=3.000000
+  same with q=5 (> 2D): equality=True grid mean=3.000000 diagonal=3.000000
+MUTANT undersized grid q=4 on a random D=2 example, H=3: equality=False lhs=37.468146 rhs=48.248706
+H = 0: both sides are 0 by totalised division (the scaled check is vacuous: scale H^2 q^2 = 0); not computed

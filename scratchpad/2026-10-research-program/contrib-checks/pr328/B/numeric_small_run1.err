@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "~/claude/contrib-check-pr328-b/numeric.py", line 277, in <module>
+    main()
+    ~~~~^^
+  File "~/claude/contrib-check-pr328-b/numeric.py", line 239, in main
+    weights=(abs(r['tgt_c'] - r['eq_c']), r['wts']),
+                 ~~~~~~~~~~~^~~~~~~~~~~
+TypeError: unsupported operand type(s) for -: 'decimal.Decimal' and 'float'

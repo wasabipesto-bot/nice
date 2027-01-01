@@ -1,0 +1,52 @@
+== 5. constants, cost_eq, thresholds
+pi in [3.1415926535897932384626433, 3.1415926535897932384626434]
+C  in [997.174410595471937, 997.174410595471938]
+K = 2C + 9pi^2 in [2083.175260800748102, 2083.175260800748103]
+9pi^2 in [88.826439609804, 88.826439609805]
+cost coefficient (64+36x^2)+(32+40x+36x^2) - (96+40x+72x^2) = 0 as polynomials: True (coefficientwise)
+cost_eq 4^i*cost*4^i = C*(16/b^(g/2))^i exact on 48 cases: True ; mutant q=4/b^(g/2) fails on 44 of 44 (i>0)
+admissible gamma: 100 gamma < min(c,1-4c) <= 1/5, so 0 < gamma < 1/500; e.g. c=1/5
+gamma=1/501: T=50100, log2 B0 = 8016; least log2 b for q<=1/2: 5010; for the ordinary sum <= 2C b^-25 via q^(T+1): 8015.840006; for the stable term at d=T: 4008.000000
+gamma=1/512: T=51200, log2 B0 = 8192; least log2 b for q<=1/2: 5120; for the ordinary sum <= 2C b^-25 via q^(T+1): 8191.840006; for the stable term at d=T: 4096.000000
+gamma=1/1000: T=100000, log2 B0 = 16000; least log2 b for q<=1/2: 10000; for the ordinary sum <= 2C b^-25 via q^(T+1): 15999.840003; for the stable term at d=T: 8000.000000
+gamma=1/1024: T=102400, log2 B0 = 16384; least log2 b for q<=1/2: 10240; for the ordinary sum <= 2C b^-25 via q^(T+1): 16383.840003; for the stable term at d=T: 8192.000000
+gamma=3/2000: B0 has 10667 bits (log2 B0 in (10666, 10667]); B0^p >= 16^(4q) > (B0-1)^p: True; 10*T <= B0: True
+   mutant B0'=ceil(16^(2/g)) (5334 bits): q <= 1/2 there? False
+gamma=7/4001: B0 has 9146 bits (log2 B0 in (9145, 9146]); B0^p >= 16^(4q) > (B0-1)^p: True; 10*T <= B0: True
+   mutant B0'=ceil(16^(2/g)) (4573 bits): q <= 1/2 there? False
+gamma=1/512: B0 has 8193 bits (log2 B0 in (8192, 8193]); B0^p >= 16^(4q) > (B0-1)^p: True; 10*T <= B0: True
+   mutant B0'=ceil(16^(2/g)) (4097 bits): q <= 1/2 there? False
+gamma=1/512, b=2^8192, i=51199 (gamma*i=51199/512): q^i <= b^-25 ? False
+gamma=1/512, b=2^8192, i=51200 (gamma*i=100): q^i <= b^-25 ? True
+gamma=1/512, b=2^8192, i=51201 (gamma*i=51201/512): q^i <= b^-25 ? True
+eta=10^-0: ceil((2K/eta)^(1/25)) in [1 digits, 1 digits]; K/b^25 < eta there: True; > 2^8000? False
+eta=10^-10: ceil((2K/eta)^(1/25)) in [1 digits, 1 digits]; K/b^25 < eta there: True; > 2^8000? False
+eta=10^-100: ceil((2K/eta)^(1/25)) in [5 digits, 5 digits]; K/b^25 < eta there: True; > 2^8000? False
+eta=10^-1000: ceil((2K/eta)^(1/25)) in [41 digits, 41 digits]; K/b^25 < eta there: True; > 2^8000? False
+eta=10^-10000: ceil((2K/eta)^(1/25)) in [401 digits, 401 digits]; K/b^25 < eta there: True; > 2^8000? False
+eta=10^-100000: ceil((2K/eta)^(1/25)) in [4001 digits, 4001 digits]; K/b^25 < eta there: True; > 2^8000? True
+tuple: gamma=1/512 c=1/5: 100g=25/128 < min(c,1-4c)=1/5: True; T=51200; (1-c+6g)d = 41560; N=b^41560 = 2^340459520; d <= b//10: True; startBase = 2^8192 <= b
+gamma=1/501: K/B0^25 = 10^(-60323.09); K/B0^25 is the bound; p_T >= 4^-T with T=50100
+gamma=1/512: K/B0^25 = 10^(-61647.62); K/B0^25 is the bound; p_T >= 4^-T with T=51200
+gamma=1/1000: K/B0^25 = 10^(-120408.68); K/B0^25 is the bound; p_T >= 4^-T with T=100000
+inf over admissible gamma of log2 B0: 8000 (not attained, gamma -> 1/500): K/b^25 < 10^(-60202.68) at every admissible b >= B0
+== 2. accumulate: |f(d)-f(T)| + 2C q^(d+1) <= 2C q^(T+1)
+cases 600 failures 0 equalities 230 (d=T and the extremal q=1/2 'up' sequences)
+mutant 'bound started one term late' (RHS 2C q^(T+2)): failures 179
+q=51/100 extremal d=T+1: lhs<=rhs? False
+q=2/3 extremal d=T+1: lhs<=rhs? False
+== 4. the stable event: closed [t, t+b^-s], both strings, real s
+points 526074 closed-definition vs carry reading mismatches 0 unstable points 1916
+mutant half-open [t,t+h): differs at 19 points (expect 0 unless right end is an exact hit)
+mutant square string only: differs at 902 points
+constructed right-end exact hits (t + b^-s = m/b^k, b^d t'^2 integer): 34 closed and half-open differ on 34
+stableA <= A holds trivially (conjunction); checked in the points above
+== 3. the digit event: written/event/A against passAt/prob and long division
+points x alphabets 67797 windows 648 passes 17899 | event vs passAt mismatches 0 | event vs long-division record event 0
+A = prob = record A on every (b,i,N,xi,Z): mismatches 0
+points at which t^2 or t^3 terminates at the depth read (x alphabets) 435 ; points whose cube has a leading zero (x alphabets) 20619
+mutants: cube/square without leading zeros fails 3467 ; other expansion at terminating points fails 67 ; closed window [1/2,3/4] differs on 154 (b,i,N,xi,Z) cells
+constructed terminating hits (N = 4 b^k, xi = 0): 24 mismatches 0
+example b=10 i=3 t=5/8: written = [0, 4, 9, 4, 3, 2]  long division t^2: [3, 9, 0]  t^3: [2, 4, 4]
+work units 594979 seconds 83.6
+DONE

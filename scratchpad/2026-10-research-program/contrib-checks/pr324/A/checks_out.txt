@@ -1,0 +1,29 @@
+N1 next_mass exact: 77526 cases (b<=60, all z<=b, i<=b), 59081 with 2i+2>z (p_(i+1)=0), 20333 ratio p_(i+1)/p_i = factor, 57193 with p_i=0; 0 failures
+N2 p_i >= 4^(-i): 30710 cases (b<=150, all admissible z, i), 2999 edge cases z=ceil(3b/4), i=floor(b/10) (b<=3000); smallest log10 margin at the edge with i>=1: 0.3010 at b=12; 0 failures
+S1 accumulate: 960 rational sequences (q in 0,1/16,1/3,1/2; T in 0,1,5; d-T in 0..7; extremal, alternating, zero, random increments; C=1 and C=997.17441): 0 failures; equality in 420 (all d=T cases, and q=1/2 with same-sign extremal increments)
+M1 sum started one term late (2Cq^(T+2)): fails in 252 of the same-sign extremal cases with d>T, q>0
+M1b q=51/100, T=0, d=29, same-sign extremal increments: accumulate holds? False
+T1 gamma | T=ceil(100/g) | g(T-1)<100<=gT | log2 B0 | B0^p>=16^(4q)>(B0-1)^p | 10T<=B0 | log10 K/B0^25 | log10 eta* = 2K/B0^25
+   1/512 | 51200 | True | 8192.0000 | True | True | -61647.62 | -61647.32
+   1/501 | 50100 | True | 8016.0000 | True | True | -60323.09 | -60322.79
+   2/1001 | 50050 | True | 8008.0000 | True | True | -60262.89 | -60262.59
+   3/2000 | 66667 | True | 10666.6667 | True | True | -80271.35 | -80271.05
+   499/250000 | 50101 | True | 8016.0321 | True | True | -60323.33 | -60323.03
+   1/1000 | 100000 | True | 16000.0000 | True | True | -120408.68 | -120408.38
+   1/10000 | 1000000 | True | 160000.0000 | True | True | -1204116.66 | -1204116.36
+T2 gamma=1/512, b=2^8192: log2 q = -4 (q = 1/16 = b^(-gamma/4)); log2 q^T = -204800, log2 b^-25 = -204800: q^T = b^(-25) exactly, q^(T+1) = b^(-25)/16
+   admissible tuple: c=1/5, gamma=1/512 (100g = 25/128 < 1/5), b=2^8192, d=T=51200 <= b/10, N = b^((4/5+6/512)*51200) = b^41560, Z = range b: all hypotheses of bound hold
+T3 C in [997.174410595, 997.174410595], K = 2C+9pi^2 in [2083.175260801, 2083.175260801]
+   eta=10^-0: ceil((2K/eta)^(1/25)) = 2 (determined by the K bracket: True); K/u^25 <= eta/2 < eta: True
+   eta=10^-1: ceil((2K/eta)^(1/25)) = 2 (determined by the K bracket: True); K/u^25 <= eta/2 < eta: True
+   eta=10^-6: ceil((2K/eta)^(1/25)) = 3 (determined by the K bracket: True); K/u^25 <= eta/2 < eta: True
+   eta=10^-25: ceil((2K/eta)^(1/25)) = 14 (determined by the K bracket: True); K/u^25 <= eta/2 < eta: True
+   eta=10^-100: ceil((2K/eta)^(1/25)) = 13957 (determined by the K bracket: True); K/u^25 <= eta/2 < eta: True
+   eta=10^-1000: ceil((2K/eta)^(1/25)) = about 10^40.000 (determined by the K bracket: True); K/u^25 <= eta/2 < eta: True
+E1 written = readPair (C4.96) = long division, event = record's event: 77688 (point, Z) cases, 45 point-depth pairs with an exact hit (terminating t^2 or t^3 at the depth read); window = {j : 1/2 <= (j+xi)/N < 3/4} checked with negative, fractional and >1 shifts; 0 failures
+M2 half-open stability interval: b=10, d=2, s=4, t=6999/10000: closed test fails (True), half-open passes (True); u^2 = 49/100. The mutant event differs from Endpoint.stable, but lies between A_d^(s) and A_d, so the mutated bound cannot fail (room)
+M3 z = ceil(3b/4)-1: hypothesis 3b<=4z false; p_i >= 4^(-i) fails at 0 (b, i) (b<=3000): room
+M4 cost_eq at b=2^1024, gamma=1/512 (b^(gamma/2)=2): true form holds for 60/60 i; q=4/b^(gamma/2) fails for 59/59 i>=1
+M5 B0' = ceil(16^(2/gamma)), gamma=1/512: b = 2^4096, b^(gamma/2) = 2^4, q = 1: q<=1/2 false (accumulate inapplicable), q^i = 1 > b^-25 for every i: fails
+M6 gamma*i < 100 (i = T-1 = 51199) at b = 2^8192: log2 q^i = -204796 > log2 b^-25 = -204800: rate fails
+M7 s just below 2d: normalized_loss (C4.83) needs 2d <= s; the proof of endpoint stops there; the event loss can only grow as s decreases; not decided at the record's sizes (room or failure unknown)

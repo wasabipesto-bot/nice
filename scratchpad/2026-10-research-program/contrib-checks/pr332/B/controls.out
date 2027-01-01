@@ -1,0 +1,16 @@
+constant H=1 beta=-3: LHS=5.0000000000 RHS=5.0000000000 sum|a|^2=5.0000
+constant H=4 beta=+0: LHS=5.0000000000 RHS=5.0000000000 sum|a|^2=5.0000
+constant H=2 beta=+0.75: LHS=5.0000000000 RHS=5.0000000000 sum|a|^2=5.0000
+constant H=3 beta=-0.625: LHS=5.0000000000 RHS=5.0000000000 sum|a|^2=5.0000
+opposite H=1 beta=-3: LHS=3.0000000000 RHS=3.0000000000 sum|a|^2=3.0000
+opposite H=4 beta=+0: LHS=3.0000000000 RHS=3.0000000000 sum|a|^2=3.0000
+opposite H=2 beta=+0.75: LHS=1.8183098862 RHS=1.8183098862 sum|a|^2=3.0000
+opposite H=3 beta=-0.625: LHS=0.3355024673 RHS=0.3355024674 sum|a|^2=3.0000
+mixed    H=1 beta=-3: LHS=3.0625000000 RHS=3.0625000000 sum|a|^2=3.0625
+mixed    H=4 beta=+0: LHS=3.0625000000 RHS=3.0625000000 sum|a|^2=3.0625
+mixed    H=2 beta=+0.75: LHS=1.5688329254 RHS=1.5688329254 sum|a|^2=3.0625
+mixed    H=3 beta=-0.625: LHS=1.1417963837 RHS=1.1417963833 sum|a|^2=3.0625
+12 comparisons, max |LHS - RHS| = 3.9e-10
+axis k=(1,0), H=2, beta=3/8: closed form 1/2 + 2(sin(9pi/8) - sin(3pi/4))/(3pi/2) = 0.037478668214; Simpson 0.037478668214; without the factor 4: 0.009370
+alias q=4, opposite modes (+-2,0), H=1: grid mean 5.0000000000; diagonal 3.0000000000
+conjugation omitted, constant 1+2i: mean of A^2 = (-3+4j); |A|^2 = 5

@@ -1,0 +1,21 @@
+pi bracket width < 1e-50: 1.2242286780907638e-56
+512 pi + 1 in [1609.495438637974, 1609.495438637974]
+1024 pi + 4 (C4.90) in [3220.990877275948, 3220.990877275948]
+1024 pi + 1 (left endpoints, my bookkeeping) in [3217.990877275948, 3217.990877275948]
+ratio (512pi+1)/(1024pi+4) in [0.499689536531, 0.499689536531]
+Y=16: 4Y^-5 + Y^-5 = 5/1048576 <= Y^-3 = 1/4096 True
+smallest real Y with 5Y^-5 <= Y^-3: sqrt(5) = 2.236...; the mutant "Y just below sqrt 5" fails: True
+combined/absorb at 36 exact Scale points (N = R, H|beta| = 1/G): failures 0, largest ratio lhs/rhs 0.514397
+X=1,G=16: {'D': 16, 'M': 1024, 'absorb': True, 'counts_over_G5': 3.0814879110195774e-33, 'combined_holds': True, 'combined_fails': False, 'ratio': 0.4996990516478817, 'cost_over_512piG3': 0.5}
+X=1 G=16 lam=1+1e-9: True
+   combined first fails near H|beta| = 2.001224 / G
+X=1 G=1000 lam=1+1e-9: True
+   combined first fails near H|beta| = 2.001243 / G
+X=3 G=16 lam=1+1e-9: True
+   combined first fails near H|beta| = 2.001224 / G
+X=1,G=16, N = R*1/2: absorb True (counts*G^5 = 6.16e-33)
+X=1,G=16, N = R*16^-20: absorb True (counts*G^5 = 3.73e-09)
+X=1,G=16, N = R*16^-28: absorb False (counts*G^5 = 16)
+X=1,G=16, N = R*16^-29: absorb False (counts*G^5 = 256)
+(512pi+1) b^-300 at b = 500010: 10^-1706.487
+(1024pi+4) b^-300 at b = 500010: 10^-1706.186

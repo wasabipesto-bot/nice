@@ -1,0 +1,23 @@
+(1) midpoint rule against exact integrals, B from a grid (a lower bound for the true modulus, so holds is conservative):
+   f=t           M=1: |midpoint - 4 int| = 0.000e+00  B(grid, w/2) = 1.250e-01  holds: True
+   f=t           M=2: |midpoint - 4 int| = 0.000e+00  B(grid, w/2) = 6.250e-02  holds: True
+   f=t           M=3: |midpoint - 4 int| = 0.000e+00  B(grid, w/2) = 4.167e-02  holds: True
+   f=t           M=6: |midpoint - 4 int| = 0.000e+00  B(grid, w/2) = 2.083e-02  holds: True
+   f=t^2         M=1: |midpoint - 4 int| = 5.208e-03  B(grid, w/2) = 2.344e-01  holds: True
+   f=t^2         M=2: |midpoint - 4 int| = 1.302e-03  B(grid, w/2) = 1.211e-01  holds: True
+   f=t^2         M=3: |midpoint - 4 int| = 5.787e-04  B(grid, w/2) = 8.157e-02  holds: True
+   f=t^2         M=6: |midpoint - 4 int| = 1.447e-04  B(grid, w/2) = 4.123e-02  holds: True
+   f=t^3         M=1: |midpoint - 4 int| = 9.766e-03  B(grid, w/2) = 3.301e-01  holds: True
+   f=t^3         M=2: |midpoint - 4 int| = 2.441e-03  B(grid, w/2) = 1.760e-01  holds: True
+   f=t^3         M=3: |midpoint - 4 int| = 1.085e-03  B(grid, w/2) = 1.198e-01  holds: True
+   f=t^3         M=6: |midpoint - 4 int| = 2.713e-04  B(grid, w/2) = 6.119e-02  holds: True
+   f=1-3t+5t^3   M=1: |midpoint - 4 int| = 4.883e-02  B(grid, w/2) = 1.275e+00  holds: True
+   f=1-3t+5t^3   M=2: |midpoint - 4 int| = 1.221e-02  B(grid, w/2) = 6.926e-01  holds: True
+   f=1-3t+5t^3   M=3: |midpoint - 4 int| = 5.425e-03  B(grid, w/2) = 4.739e-01  holds: True
+   f=1-3t+5t^3   M=6: |midpoint - 4 int| = 1.356e-03  B(grid, w/2) = 2.434e-01  holds: True
+(2) MUTANT left endpoint, f = sum of unit ramps (width d) at each cell start and middle:
+   M=1: modulus at w/2 = 1, at w = 2;  |left - 4 int| = 149/100 (> B(w/2): True);  |mid - 4 int| = 49/100 (<= B(w/2): True);  left <= modulus at w: True
+   M=3: modulus at w/2 = 1, at w = 2;  |left - 4 int| = 149/100 (> B(w/2): True);  |mid - 4 int| = 49/100 (<= B(w/2): True);  left <= modulus at w: True
+   M=6: modulus at w/2 = 1, at w = 2;  |left - 4 int| = 149/100 (> B(w/2): True);  |mid - 4 int| = 49/100 (<= B(w/2): True);  left <= modulus at w: True
+(3) MUTANT factor four dropped: F = 2 constant (a_(0,0) = 2), |A|^2 = 4, E(t) = 4 |p_0|^2 = 4
+   S = 4, |E_j|A|^2 - S| = 0;  without the four S' = 1, error 3 > 0.3929 >= the bound: True

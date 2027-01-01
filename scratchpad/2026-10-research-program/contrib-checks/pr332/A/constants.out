@@ -1,0 +1,12 @@
+512pi+1 in [1609.495438638, 1609.495438638]
+16pi^2 in [157.913670417, 157.913670417]
+C4.92 constant 16pi^2+1024pi+837 in [4211.904547693, 4211.904547693]
+ratio (512pi+1)/(16pi^2+1024pi+837) in [0.382130084, 0.382130084]
+identity C4.92 - (upper + (512pi+1)G^-3) = G^-3[16pi^2(1-G^-7) + 512pi + 833 + 3(1-G^-1)] > 0 checked exactly at G = 1, 16, 2^100, 10^6 (both pi ends)
+at G=16 the end bound is at most 1609.682939226 * G^-3 (vs C4.92's 4211.904547693 * G^-3)
+b=500010 (test, measured, prepared: needs d <= b/10): log10 G = 569.897869; log10 (512pi+1)G^-3 = -1706.4869; log10 3G^-4 = -2279.1144; log10 16pi^2 G^-10 = -5696.7803; C4.92's bound log10 = -1706.0691
+b=2 (weighted_energy alone: no d <= b/10): log10 G = 30.103000; log10 (512pi+1)G^-3 = -87.1023; log10 3G^-4 = -119.9349; log10 16pi^2 G^-10 = -298.8316; C4.92's bound log10 = -86.6845
+i=50001, gamma=100/50001: c must lie in (10000/50001, 40001/200004), nonempty: True; ceil(100/gamma) = 50001
+low-sum mutant at G=16: energy of delta_(1,0) >= 0.683120 > upper = 4.578e-05: True
+weighted_energy = split_sum(L=16pi^2 G^-10, B=3G^-4): L+B is exactly `upper`; measured = time_mean constant (512pi+1) unchanged
+alias control: |i + (1+i)|^2 = 5 on the q=4 grid; |i|^2+|1+i|^2 = 3 integral

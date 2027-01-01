@@ -1,0 +1,9 @@
+control 1: 720 cases, 483 unequal count vectors, 0 failures of the three bounds
+control 2: N=24, M=3, xi=0: [2, 2, 2] ; N=28: [3, 2, 2]
+control 3: H=2 k=(1,0) beta=-1.25: closed form 0.282644413910773, own GL 0.282644413910773 (diff 1.7e-16), 4096-midpoint diff 8.3e-09
+control 3: H=2 k=(1,0) beta= 0.50: closed form 0.181690113816209, own GL 0.181690113816209 (diff 5.6e-17), 4096-midpoint diff 2.0e-09
+control 3: H=2 k=(1,0) beta= 1.75: closed form 0.526637373469861, own GL 0.526637373469861 (diff 3.3e-16), 4096-midpoint diff 2.0e-09
+control 4: constant diagonals: H=1 beta=-1 k=(2,1): 4*int = 1.000000000000000; H=5 beta=0 k=(-1,2): 1.000000000000000
+control 5: mixed modes: S (GL, per mode) 0.311485142903962; 4*int of the 5x5 spatial mean 0.311485142903962 (diff 1.7e-16); 256-midpoint rule diff 6.6e-08
+control 6: wrong weights, N=28 M=3: sum P_s E(c_s) = 0.310679223434, equal weights 0.311977931431, difference 1.299e-03
+control 7: the four omitted: 4*int 1 = 1.000000000000000, without the four 0.250000000000000

@@ -1,0 +1,20 @@
+(a) 3.141592653589793 < pi < 3.141592653589793;  PI_HI - PI_LO = 5.8e-17
+(b) Scale instances, N = R = X^3 G^36, H|beta| = 1/G (exact):
+   X=1, G=16: D=16, M=1024; count True, 16/(Nw)<=G^-5 True, B(w)<=512pi G^-3 True (B(w)/(512pi G^-3) = 0.5000), 5G^-5<=G^-3 True, total <= (512pi+1)G^-3 True
+   X=3/2, G=16: D=24, M=1536; count True, 16/(Nw)<=G^-5 True, B(w)<=512pi G^-3 True (B(w)/(512pi G^-3) = 0.5000), 5G^-5<=G^-3 True, total <= (512pi+1)G^-3 True
+   X=1, G=17: D=17, M=1229; count True, 16/(Nw)<=G^-5 True, B(w)<=512pi G^-3 True (B(w)/(512pi G^-3) = 0.4997), 5G^-5<=G^-3 True, total <= (512pi+1)G^-3 True
+   X=7, G=33/2: D=116, M=7862; count True, 16/(Nw)<=G^-5 True, B(w)<=512pi G^-3 True (B(w)/(512pi G^-3) = 0.5021), 5G^-5<=G^-3 True, total <= (512pi+1)G^-3 True
+   X=1000, G=20: D=20000, M=2000000; count True, 16/(Nw)<=G^-5 True, B(w)<=512pi G^-3 True (B(w)/(512pi G^-3) = 0.5000), 5G^-5<=G^-3 True, total <= (512pi+1)G^-3 True
+(c) MUTANT H|beta| = t/G with t > 1: largest t keeping combined's conclusion (X=1, G=16, exact):
+   largest H|beta| >= 0.125076 = 2.0012/G: H|beta| up to about 2/G keeps the bound; 'just above 1/G' cannot fail (room)
+(d) smallest admissible point of time_mean:
+   gamma i = 100, m = floor(ci) = 10000, X = b^10000, G = b^100, R = b^40001
+   D = b^10100 exactly, M = b^10300/4 exactly, w = b^-10300, N >= b^203004/5 (= b^40600.8)
+   pieces at H|beta| = b^-100: B(w) = 256 pi b^-300; frozen 4 b^-500; 16/(Nw) <= 16 b^-30300.8; Nw >= b^30300.8 >= 2
+   bound (512pi+1) b^-300 at b = 500010: between 10^-1707 and 10^-1706: True
+   (512pi+1) in (1609.4954, 1609.4954); B(w) alone is 256pi b^-300, half of the 512pi b^-300 allowed (D <= 2XG and w <= 1/(XG^3) are loose)
+(e) constants:
+   C4.90: (1024pi+4) in (3220.991, 3220.991); 328: (512pi+1) in (1609.495, 1609.495); ratio < 0.4997
+   C4.90 = 2B(w) [left-endpoint freeze at distance <= w, return to the sample at distance <= w] + 4Y^-5,
+   with 4Y^-5 <= 4Y^-3; 328 = 2B(w/2) + 4Y^-5 + 16/(Nw) = B(w) + 5Y^-5 at most, 5Y^-5 <= Y^-3 (Y >= 16).
+   left endpoints in 328's route: 2B(w) + 5Y^-5 <= (1024pi+1) Y^-3.

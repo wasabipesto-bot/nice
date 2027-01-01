@@ -1,0 +1,79 @@
+[
+ {
+  "file": "EXPERIMENTS.md",
+  "line": 782,
+  "old": "",
+  "new": "entries C4.101 to C4.97 above C4.96",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 351,
+  "old": "    # batch of 2027-01-01 11:44 UTC (pull requests 324 to 332): the referees' folders and the compile folder are work in progress until both reports of each pull request are in\n    \"contrib-checks/pr324/\", \"contrib-checks/pr326/\", \"contrib-checks/pr328/\", \"contrib-checks/pr330/\", \"contrib-checks/pr332/\", \"contrib-checks/compile-2027-01-01b/\",\n",
+  "new": "",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/publish.py",
+  "line": 340,
+  "old": "\"C4.95\", \"C4.96\", \"Z12.9\"",
+  "new": "\"C4.95\", \"C4.96\", \"C4.97\", \"C4.98\", \"C4.99\", \"C4.100\", \"C4.101\", \"Z12.9\"",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 30,
+  "old": "Under check: pull requests 324, 326, 328, 330 and 332 (merged 2027-01-01; offered in Lean: display (1) of C4.37, ordinary and stable, on the shifted grid with a uniform threshold; the integral in display (4); the passage from the frozen comparison to continuous time; the continuous responses at high frequency; display (6) as an identity of integrals; not yet compiled or refereed here, so nothing of them is recorded). ",
+  "new": "Under check: nothing. ",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 32,
+  "old": "Pull requests\n  46 to 322 are checked and recorded; every\n  claim up to issue 321 was delivered",
+  "new": "Pull requests\n  46 to 332 are checked and recorded; every\n  claim up to issue 331 was delivered",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 0,
+  "old": "twenty-five entries x4",
+  "new": "thirty entries on C4.37 (C4.72 to C4.101)",
+  "times": 4
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 646,
+  "old": "that the factor is the\n  record's p_i/p_(i−1) is on paper (exactly when #Z ≥ 2i − 2);",
+  "new": "that the factor is the record's p_i/p_(i−1) is in Lean in the range of C4.97 (it is, exactly when #Z ≥ 2i − 2);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 647,
+  "old": "not (1), not its division by p_i, not the stable form, no\n  threshold (offered in pull request 324, merged, under check: not recorded);",
+  "new": "not (1), not its division by p_i, not the stable form, no threshold (those are C4.97, above b > 2^8000);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 525,
+  "old": "its equality with the normalised integral is on\n  paper;",
+  "new": "its equality with the normalised integral is in Lean for trigonometric polynomials (C4.98);",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/OPEN.md",
+  "line": 713,
+  "old": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and thirty entries on C4.37 (C4.72 to C4.101), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73), the count of\nresonant vertices of one shell of §2.2 (C4.74, C4.75), the two near-vertex estimates on one interval (C4.76), the weighted\nsum over the intervals at one frequency (C4.77), the sum over one shell of frequencies (C4.78), the sum over the dyadic\nshells up to an inclusive cutoff, which bounds the left side of display (2) by a finite expression (C4.79), display (2)\nitself for the parameters of §1 with the constant one (C4.80) and display (4) of §2.4 for trigonometric polynomial tests of\ndegree at most 2D and sup norm at most one chosen per interval, the mean of a test defined by Riemann sums (C4.81), the two\nstrip estimates of §2.4 with the constant 9π² (C4.82) and the cost of the stability requirement of §4 after division by p_d\n(C4.83; not the stable form of (1)), each under displayed finite hypotheses; besides, for §3, a finite construction that is\nnot the record's convolution: Fejér weights on nodes (C4.84), their product with the three estimates of the first two\nparagraphs of §3 (C4.85, given C4.82 and C4.84), its Fourier form with sampled coefficients and energy bound (C4.86), the\nlow-frequency estimate of the fifth paragraph under cancellation on parents (C4.87, given C4.86 and C4.81), that\ncancellation and a prepared test for the difference of a digit test and its parent average (C4.88, given C4.85 to C4.87),\nand, for any trigonometric polynomial bounded by two, the translation average, its square with its mean, and display (4) at\narbitrary frozen times (C4.89, given C4.81; not the freezing step); on a route that stays on the sample (not the record's\npassage to an integral over t): the first Cauchy–Schwarz step, the cost of freezing the time at the cells' left endpoints\nand the return to the sample, ending in a sampled form of display (6) with the error (1024π + 4)·b^(−3γi) (C4.90, given\nC4.89, C4.81 and C4.80; the Lipschitz bound of the polynomial a hypothesis, no bound for the sampled responses), and the\nbound 1/H + 832/√(HβK) for the sampled response at one frequency under the step condition 16HβK ≤ N (C4.91, given C4.72 to\nC4.74 and C4.76; its hypotheses at the record's parameters in Lean, C4.92); on the same route, the record's scales and the\nassembly of the sampled form with the hypotheses of C4.90 and C4.91 discharged (C4.92), the translation of the sample with\nits end loss and Taylor error (C4.93; the Lipschitz bound a hypothesis there), display (5) in a corner-mean form with the\nconstant C₀ < 997.18 (C4.94, given C4.88, C4.92 and C4.93; its identification with the area average on paper), the transfer\nto the joint clean indicator at cost 4^i (C4.95, given C4.94 and C4.46) and the one-step recursion of §4 on the digit words\n(C4.96, given C4.95; its factor is p_i/p_(i−1) on paper; the error is absolute, and the bounds of C4.95 and C4.96 are weaker\nthan the trivial bound for every base below 2^2000); under check and not recorded: (1) of C4.37, ordinary and stable, with a uniform threshold\n(pull request 324); the record's own unfreezing with continuous measure, the replacement of Pr(J) by w/|I| and display (6) as an\nintegral are not proved (the sampled route does not need them; offered in pull requests 328, 330 and 332, under check: not recorded); under check and not recorded: the identification of the Riemann-sum mean with\nthe normalised integral (pull request 326); claimed: the identification of the corner mean of C4.94 with the area integral (issue 333); also open: its thresholds; then the assembly (C4.36 §8 and C4.41 are written, not Lean),\neffective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about\n10^771 for the drift, about 10^775 for the coefficient of (6)), and the threshold for (8) and what follows it is log p of\nabout 10^777. Conjecture 4 is decided by nothing here.\n",
+  "new": "**B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,\n`from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to\nC4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and thirty entries on C4.37 (C4.72 to C4.101), proved in Lean,\ncontributed, compiled here unmodified, statements audited twice against the recorded text: (1) and its passage through the\nweights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed draws at adjacent depths\nwith one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw with the comparison per\nlower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the indexed family (C4.65) with\nthe parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound\non the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed\nfamily of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the indexed family at the root\nclass 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass and the sum of the depth\nsteps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass (C4.70), so that the mass at\nevery depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a count of classes with (Y0) on an\nunbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any computation; (3) the transfer\nestimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3 (C4.72, C4.73), the count of\nresonant vertices of one shell of §2.2 (C4.74, C4.75), the two near-vertex estimates on one interval (C4.76), the weighted\nsum over the intervals at one frequency (C4.77), the sum over one shell of frequencies (C4.78), the sum over the dyadic\nshells up to an inclusive cutoff, which bounds the left side of display (2) by a finite expression (C4.79), display (2)\nitself for the parameters of §1 with the constant one (C4.80) and display (4) of §2.4 for trigonometric polynomial tests of\ndegree at most 2D and sup norm at most one chosen per interval, the mean of a test defined by Riemann sums (C4.81), the two\nstrip estimates of §2.4 with the constant 9π² (C4.82) and the cost of the stability requirement of §4 after division by p_d\n(C4.83; not itself the stable form of (1), that is C4.97), each under displayed finite hypotheses; besides, for §3, a finite\nconstruction that is not the record's convolution: Fejér weights on nodes (C4.84), their product with the three estimates of\nthe first two paragraphs of §3 (C4.85, given C4.82 and C4.84), its Fourier form with sampled coefficients and energy bound\n(C4.86), the low-frequency estimate of the fifth paragraph under cancellation on parents (C4.87, given C4.86 and C4.81),\nthat cancellation and a prepared test for the difference of a digit test and its parent average (C4.88, given C4.85 to\nC4.87), and, for any trigonometric polynomial bounded by two, the translation average, its square with its mean, and display\n(4) at arbitrary frozen times (C4.89, given C4.81; not the freezing step); on a route that stays on the sample (not the\nrecord's passage to an integral over t): the first Cauchy–Schwarz step, the cost of freezing the time at the cells' left\nendpoints and the return to the sample, ending in a sampled form of display (6) with the error (1024π + 4)·b^(−3γi) (C4.90,\ngiven C4.89, C4.81 and C4.80; the Lipschitz bound of the polynomial a hypothesis, no bound for the sampled responses), and\nthe bound 1/H + 832/√(HβK) for the sampled response at one frequency under the step condition 16HβK ≤ N (C4.91, given C4.72\nto C4.74 and C4.76; its hypotheses at the record's parameters in Lean, C4.92); on the same route, the record's scales and\nthe assembly of the sampled form with the hypotheses of C4.90 and C4.91 discharged (C4.92), the translation of the sample\nwith its end loss and Taylor error (C4.93; the Lipschitz bound a hypothesis there), display (5) in a corner-mean form with\nthe constant C₀ < 997.18 (C4.94, given C4.88, C4.92 and C4.93; its identification with the area average on paper), the\ntransfer to the joint clean indicator at cost 4^i (C4.95, given C4.94 and C4.46) and the one-step recursion of §4 on the\ndigit words (C4.96, given C4.95; its factor is p_i/p_(i−1) in Lean, C4.97; the error is absolute, and the bounds of C4.95\nand C4.96 are weaker than the trivial bound for every base below 2^2000); display (1) of C4.37, ordinary and stable, on the\nshifted grid with the constant K < 2083.18 and the threshold ⌈16^(4/γ)⌉ > 2^8000 (C4.97, given C4.96 and C4.83; the factor\nof C4.96 is p_i/p_(i−1) in Lean there; not its application); beside the sampled route, for trigonometric polynomials, the\nrecord's own route through an integral over the time: the mean of display (4) as a Lebesgue integral (C4.98, given C4.81),\nthe unfreezing with continuous measure and the replacement of Pr(J) by w/|I| (C4.99, given C4.90 and what it rests on; the\nLipschitz bound a hypothesis there), the continuous response without the step condition (C4.100, given C4.91 and C4.92) and\ndisplay (6) as an identity of integrals with the end bound for the prepared polynomial of C4.88 (C4.101, given C4.98 to\nC4.100); not in Lean: the record's convolution (the Lean chain to (1) uses the finite smoother and does not need it);\nclaimed: the identification of the corner mean of C4.94 with the area integral (issue 333; the chain to (1) does not need it\neither); then the assembly (C4.36 §8 and C4.41 are written, not Lean), effective thresholds and a reading by a person. Every\nconstant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient\nof (6)), and the threshold for (8) and what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.\n",
+  "times": 1
+ },
+ {
+  "file": "PUBLIC/README.md",
+  "line": 0,
+  "old": "twenty-five entries x2",
+  "new": "thirty entries",
+  "times": 2
+ }
+]

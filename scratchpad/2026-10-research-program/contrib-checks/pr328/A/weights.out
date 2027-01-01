@@ -1,0 +1,13 @@
+valid grids (Mw=1/4, Nw>=2): 747 cases, 0 failures, 396 unequal count vectors, 410 with a sample point exactly on a cell boundary
+  max |n_s - 4wn| = 11/12 (= 0.9167; bound 1+4w <= 2)
+  max ratio to 16/N (cells s = 0..M+1): 0.3310
+  max ratio to 4/(Nw): 0.1424;  max ratio to 16/(Nw): 0.1424
+N=24, xi=0, M=3: [2, 2, 2]  N=28: [3, 2, 2]
+  N=28 weights: ['3/7', '2/7', '2/7'] against 4w = 1/3
+N=40, xi=0, M=5: window 20..29, counts [2, 2, 2, 2, 2], first point t=1/2, the point t=3/4 (j=30) in window: False, in cell M: True
+notes' case set rebuilt: 720 cases, 483 unequal count vectors, 0 failures
+MUTANTS
+  M1 weight target w in place of 4w: fails 16/N in 4 of 4 cases
+  M2 count weights = 4w exactly: N=28 difference with v=(4,-4,-4) is 16/21 (nonzero: fails); bound 16/(Nw) = 48/7
+  (equal weights 1/M ARE 4w, since Mw = 1/4: that mutant is the same object, not a mutant)
+  M3 Nw < 2: 464 cases, 0 failures of the three bounds (none = room: the bounds do not need Nw >= 2)

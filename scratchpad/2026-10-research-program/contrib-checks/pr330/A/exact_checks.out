@@ -1,0 +1,63 @@
+1. window: 4640 shifts in [0,1) for n=1..40 give exactly 2n..3n-1 (Lean ceil form = direct membership); at x=1 both give 2n-1..3n-2 (n points, a different set) for n=1..40; n=0 empty
+2. identity int_0^1 L_n = 4 int_[1/2,3/4] f: 60 cases (5 polynomials incl. constant, n=1..12), both exact routes equal the right side: yes
+   mutants (cases of 60 where the mutated identity FAILS): {'four dropped': 60, 'divide by 4n': 60, 'x=1 window': 47, 'closed-window n+1 points': 48}
+   (the constant polynomial keeps the x=1-window mutant equal; every non-constant one separates it)
+3. rate (exact): G, y = G^-1/beta, H = floor(y), K
+   G=16 y=G^4 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.574524
+   G=16 y=G^4 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.574524
+   G=16 y=G^4+1-1e-9 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.574529
+   G=16 y=G^4+1-1e-9 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.574529
+   G=16 y=2G^4-1e-9 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.074530
+   G=16 y=2G^4-1e-9 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.074530
+   G=16 y=10G^4+1/2 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 0.674524
+   G=16 y=10G^4+1/2 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 0.674524
+   G=16 y=G^4 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.574524
+   G=16 y=G^4 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.574524
+   G=16 y=G^4+1-1e-9 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.574509
+   G=16 y=G^4+1-1e-9 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.574509
+   G=16 y=2G^4-1e-9 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.074524
+   G=16 y=2G^4-1e-9 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.074524
+   G=16 y=10G^4+1/2 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 0.674524
+   G=16 y=10G^4+1/2 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 0.674524
+   G=16.5 y=G^4 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.531985
+   G=16.5 y=G^4 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.531985
+   G=16.5 y=G^4+1-1e-9 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.531971
+   G=16.5 y=G^4+1-1e-9 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.531971
+   G=16.5 y=2G^4-1e-9 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.031985
+   G=16.5 y=2G^4-1e-9 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.031985
+   G=16.5 y=10G^4+1/2 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 0.631984
+   G=16.5 y=10G^4+1/2 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 0.631984
+   G=17 y=G^4 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.493726
+   G=17 y=G^4 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.493726
+   G=17 y=G^4+1-1e-9 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.493729
+   G=17 y=G^4+1-1e-9 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.493729
+   G=17 y=2G^4-1e-9 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 0.993731
+   G=17 y=2G^4-1e-9 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 0.993731
+   G=17 y=10G^4+1/2 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 0.593726
+   G=17 y=10G^4+1/2 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 0.593726
+   G=1024 y=G^4 K=2G^14: G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.000018
+   G=1024 y=G^4 K=ceil(2G^14): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.000018
+   mutants:
+   the chain's threshold G^5 >= 832^2 = 692224: G >= 14.724797 (16^5 = 1048576)
+   MUTANT G=15.999 (room, holds): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.574626
+   G=14.7: Lean's step 832^2 <= G^5 is False (G^5 = 686414.9); the inequality itself:
+   MUTANT G=14.7 (proof step fails, statement holds: room): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.710118
+   MUTANT G=12 (the statement's inequality fails): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 True, (832G^4)^2<=HbK False; G^4*(1/H+832/sqrt(HbK)) = 2.179384
+   MUTANT K=2G^14/3 at G=16 (room, holds): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 False, (832G^4)^2<=HbK True; G^4*(1/H+832/sqrt(HbK)) = 1.995105
+   MUTANT K=2G^14/4 at G=16 (chain fails): G^5b<=1 True, H>0 True, 2GHb>=1 True, 1/H<=2/G^4 True, HbK>=G^13 False, (832G^4)^2<=HbK False; G^4*(1/H+832/sqrt(HbK)) = 2.149049
+   MUTANT H=1: Q = 4*(3/4-1/2)*1 = 1 <= 1 + 832/sqrt(beta K): holds (room); in `rate` H = floor(G^-1/beta) >= G^4 >= 65536, so H = 1 never occurs there
+   MUTANT K=0 (k=(0,0)): Q = 1 while the bound with Lean's x/0 = 0 reads 1/H: 1 <= 1/2 false -> hypothesis 0 < K necessary (mutant FAILS, as it must); k=(0,0) lies in the low box, so `high` excludes it
+   size of 3*b^(-4 gamma i) at gamma*i = 100: b=2 -> 10^(-119.935); b=500010 -> 10^(-2279.114)
+4. radius_gap: need 1 + 14*gamma*i <= m/3, m = floor(c i), from c > 100 gamma, gamma i >= 100
+   i=50001 gamma=100/i c=100g+1e-12: record range True, m=10000, 1+14*gamma*i=1401, m/3=3333.3333, slack m/3-(1+14 gamma i) = 1932.3333
+   i=50001 gamma=100/i c=ci=int+1: record range False, m=10001, 1+14*gamma*i=1401, m/3=3333.6667, slack m/3-(1+14 gamma i) = 1932.6667
+   i=50001 gamma=100/i c=ci just below int+1: record range False, m=10000, 1+14*gamma*i=1401, m/3=3333.3333, slack m/3-(1+14 gamma i) = 1932.3333
+   i=50001 gamma=100/i c=(1-100g)/4-1e-12: record range True, m=10000, 1+14*gamma*i=1401, m/3=3333.3333, slack m/3-(1+14 gamma i) = 1932.3333
+   i=1000000 gamma=100/i c=100g+1e-12: record range True, m=10000, 1+14*gamma*i=1401, m/3=3333.3333, slack m/3-(1+14 gamma i) = 1932.3333
+   i=1000000 gamma=100/i c=ci=int+1: record range True, m=10001, 1+14*gamma*i=1401, m/3=3333.6667, slack m/3-(1+14 gamma i) = 1932.6667
+   i=1000000 gamma=100/i c=ci just below int+1: record range True, m=10000, 1+14*gamma*i=1401, m/3=3333.3333, slack m/3-(1+14 gamma i) = 1932.3333
+   i=1000000 gamma=100/i c=(1-100g)/4-1e-12: record range True, m=247499, 1+14*gamma*i=1401, m/3=82499.6667, slack m/3-(1+14 gamma i) = 81098.6667
+   16 edge cases hold; the linear certificate 3*(m/3) - 3*(1+14 gi) > 100gi - 1 - 3 - 42gi = 58gi - 4 >= 5796
+   room: the certificate needs only gamma*i >= 4/58 = 0.0690 (given c > 100 gamma, b >= 2)
+   partition: 1764 (b, m, h) with b=2..12, m=0..18, h in {0,1} and r-3..r+3: h <= floor(b^(m/3)) <=> h <= b^(m/3), and the high region h > b^(m/3) is its exact complement (incl. perfect cubes, e.g. b=8, m=3: h=8 low, h=9 high)
+FAILURES: none

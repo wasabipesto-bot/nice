@@ -1,0 +1,25 @@
+pr328 B counts.py: exact rationals
+Ms [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 25, 40]
+number of N values 393 min 1.0 max 799.99
+cases 106110
+grid_cases 72630
+nogrid_cases 33480
+unequal 87758
+empty_cell 18272
+empty_window 794
+boundary_hits 81386
+points 3964240
+mid_eq 64857
+fail_cell 0
+fail_werr 0
+fail_repl 0
+fail_mid 0
+fail_count 0
+fail_total 0
+identity_fail 0
+worst ratio cell 0.499375 799/1600 (1, '799/100', '397/400', False)
+worst ratio werr 0.2496875 799/3200 (2, '799/100', '159/160', False)
+worst ratio repl 0.2496875 799/3200 (2, '799/100', '159/160', False)
+worst ratio cell_grid 0.34375 11/32 (1, '11', '1/3')
+worst ratio werr_grid 0.14375 23/160 (2, '23', '1/3')
+worst ratio repl_grid 0.14375 23/160 (2, '23', '1/3')

@@ -1,0 +1,18 @@
+linear M=1: mid err 0, left err 7/8, B(w/2) 7/8
+staircase M=1: mid err 4989/10000, left err 14989/10000 (= 1.498900 B), B(w/2) 1, B(w) 2
+linear M=2: mid err 0, left err 7/16, B(w/2) 7/16
+staircase M=2: mid err 4989/10000, left err 14989/10000 (= 1.498900 B), B(w/2) 1, B(w) 2
+linear M=3: mid err 0, left err 7/24, B(w/2) 7/24
+staircase M=3: mid err 4989/10000, left err 14989/10000 (= 1.498900 B), B(w/2) 1, B(w) 2
+linear M=4: mid err 0, left err 7/32, B(w/2) 7/32
+staircase M=4: mid err 4989/10000, left err 14989/10000 (= 1.498900 B), B(w/2) 1, B(w) 2
+linear M=5: mid err 0, left err 7/40, B(w/2) 7/40
+staircase M=5: mid err 4989/10000, left err 14989/10000 (= 1.498900 B), B(w/2) 1, B(w) 2
+linear M=7: mid err 0, left err 1/8, B(w/2) 1/8
+staircase M=7: mid err 4989/10000, left err 14989/10000 (= 1.498900 B), B(w/2) 1, B(w) 2
+linear M=10: mid err 0, left err 7/80, B(w/2) 7/80
+staircase M=10: mid err 4989/10000, left err 14989/10000 (= 1.498900 B), B(w/2) 1, B(w) 2
+random piecewise-linear cases 420
+midpoint lemma failures 0 largest err/B 0.5228762092933062 equality cases 0
+left endpoint with B(w/2): failures 0 (mutant, must fail somewhere)
+left endpoint with B(w): failures 0 (must be 0)

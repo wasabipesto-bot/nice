@@ -1,0 +1,243 @@
+start 2027-01-01T12:03:53Z module Check332 (warningAsError)
+free: total 15 avail 14
+86335a01414693f9a681040057aac2bf04b46e595b0aba0c3a83db3cba9f2cbb  mine/Check332.lean
+CRRecord resolved from: sep330/build/CRRecord.olean
+def Lumen.IntegralSix.space : ℕ → ℝ → (ℝ × ℝ → ℂ) → ℝ → ℝ :=
+fun H β F t => ∫ (z : ℝ × ℝ) in Set.Ico 0 1 ×ˢ Set.Ico 0 1, ‖Lumen.Translate.meanShift H β F t z‖ ^ 2
+def Lumen.IntegralSix.energy : ℕ → ℝ → (ℝ × ℝ → ℂ) → ℝ :=
+fun H β F => 4 * ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4), Lumen.IntegralSix.space H β F t
+def Lumen.IntegralSix.upper : ℕ → ℕ → ℝ → ℝ :=
+fun b i γ => 16 * Real.pi ^ 2 * ↑b ^ (-10 * γ * ↑i) + 3 * ↑b ^ (-4 * γ * ↑i)
+Lumen.IntegralSix.inner_integrable : ∀ (D H : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  MeasureTheory.IntegrableOn (fun z => ‖Lumen.Translate.meanShift H β (Lumen.PolyTest.poly D a) t z‖ ^ 2)
+    Lumen.IntegralMean.square MeasureTheory.volume
+'Lumen.IntegralSix.inner_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralSix.inner_mean : ∀ (D H : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  Lumen.IntegralSix.space H β (Lumen.PolyTest.poly D a) t = Lumen.Translate.diagonal D H β t a
+'Lumen.IntegralSix.inner_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralSix.outer_integrable : ∀ (D H : ℕ) (β : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  MeasureTheory.IntegrableOn (Lumen.IntegralSix.space H β (Lumen.PolyTest.poly D a)) (Set.Ico (1 / 2) (3 / 4))
+    MeasureTheory.volume
+'Lumen.IntegralSix.outer_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralSix.energy_eq : ∀ (D H : ℕ) (β : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  Lumen.IntegralSix.energy H β (Lumen.PolyTest.poly D a) = Lumen.ContinuousTime.timeSpectrum D H β a
+'Lumen.IntegralSix.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralSix.six : ∀ (D H : ℕ) (β : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  4 *
+      ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4),
+        ∫ (z : ℝ × ℝ) in Set.Ico 0 1 ×ˢ Set.Ico 0 1, ‖Lumen.Translate.meanShift H β (Lumen.PolyTest.poly D a) t z‖ ^ 2 =
+    ∑ k ∈ Lumen.ShellEnergy.box (D + 1),
+      ‖a k‖ ^ 2 * (4 * ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4), ‖Lumen.Translate.pulse H β t k‖ ^ 2)
+'Lumen.IntegralSix.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralSix.unit_response : ∀ {H : ℕ},
+  0 < H → ∀ (β : ℝ) (k : Lumen.Translate.Freq), Lumen.ContinuousResponse.continuousPower H β k ≤ 1
+'Lumen.IntegralSix.unit_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralSix.weighted_energy : ∀ {b i d : ℕ} {N c γ : ℝ} {a : Lumen.Translate.Freq → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                ∑ k ∈ Lumen.ShellEnergy.box (Lumen.Saving.cutoff b i c γ + 1), ‖a k‖ ^ 2 ≤ 1 →
+                  ∑ k ∈ Lumen.ShellEnergy.box (Lumen.Parent.radius b (Lumen.Saving.splitIndex c i) + 1), ‖a k‖ ^ 2 ≤
+                      16 * Real.pi ^ 2 * ↑b ^ (-10 * γ * ↑i) →
+                    have G := ↑b ^ (γ * ↑i);
+                    have β := Lumen.Saving.level b i c / N;
+                    Lumen.IntegralSix.energy (Lumen.Translated.steps G β) β
+                        (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) ≤
+                      Lumen.IntegralSix.upper b i γ
+'Lumen.IntegralSix.weighted_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralSix.measured : ∀ {b i d : ℕ} {N c γ : ℝ} {a : Lumen.Translate.Freq → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  Lumen.ProductTest.Small (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                    Lumen.Sampled.Regular (Lumen.Saving.cutoff b i c γ)
+                        (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                      ∀ (ξ : ℝ),
+                        have D := Lumen.Saving.cutoff b i c γ;
+                        have R := Lumen.Saving.level b i c;
+                        have β := R / N;
+                        have H := Lumen.Translated.steps (↑b ^ (γ * ↑i)) β;
+                        |(Lumen.Sampled.realAvg N ξ fun t =>
+                                ‖Lumen.Translate.meanShift H β (Lumen.PolyTest.poly D a) t
+                                      (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ^
+                                  2) -
+                              Lumen.IntegralSix.energy H β (Lumen.PolyTest.poly D a)| ≤
+                          (512 * Real.pi + 1) * ↑b ^ (-3 * γ * ↑i)
+'Lumen.IntegralSix.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralSix.prepared : ∀ {b i d : ℕ} {N c γ : ℝ} {φ : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.DigitCenter.UnitTest φ →
+                      Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) φ →
+                        have m := Lumen.Saving.splitIndex c i;
+                        have D := Lumen.Saving.cutoff b i c γ;
+                        have R := Lumen.Saving.level b i c;
+                        have β := R / N;
+                        have H := Lumen.Translated.steps (↑b ^ (γ * ↑i)) β;
+                        have F :=
+                          Lumen.ProductTest.smooth (Lumen.Smoothing.meshSize b m D) D
+                            (Lumen.DigitCenter.differenceTest b m φ);
+                        Lumen.IntegralSix.energy H β F ≤ Lumen.IntegralSix.upper b i γ ∧
+                          |(Lumen.Sampled.realAvg N ξ fun t =>
+                                  ‖Lumen.Translate.meanShift H β F t
+                                        (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ^
+                                    2) -
+                                Lumen.IntegralSix.energy H β F| ≤
+                            (512 * Real.pi + 1) * ↑b ^ (-3 * γ * ↑i)
+'Lumen.IntegralSix.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralSix.test : ∀ {b i d : ℕ} {N c γ : ℝ} {φ : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.DigitCenter.UnitTest φ →
+                      Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) φ →
+                        ∀ (U : ℝ → ℂ),
+                          (∀ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), ‖U (Lumen.NearVertex.sample ξ N j)‖ ≤ 1) →
+                            have m := Lumen.Saving.splitIndex c i;
+                            have D := Lumen.Saving.cutoff b i c γ;
+                            have R := Lumen.Saving.level b i c;
+                            have β := R / N;
+                            have H := Lumen.Translated.steps (↑b ^ (γ * ↑i)) β;
+                            have F :=
+                              Lumen.ProductTest.smooth (Lumen.Smoothing.meshSize b m D) D
+                                (Lumen.DigitCenter.differenceTest b m φ);
+                            ‖Lumen.Sampled.empirical N ξ fun t =>
+                                    U t *
+                                      Lumen.Translate.meanShift H β F t
+                                        (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ^
+                                2 ≤
+                              Lumen.IntegralSix.upper b i γ + (512 * Real.pi + 1) * ↑b ^ (-3 * γ * ↑i)
+'Lumen.IntegralSix.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.DigitCenter.differenceTest : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℝ × ℝ → ℂ :=
+fun b m φ => Lumen.DigitCenter.residual (b ^ (m - 1)) b φ
+def Lumen.ProductTest.smooth : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℝ × ℝ → ℂ :=
+fun q D f z => ∑ j ∈ Lumen.PolyTest.nodes q, ↑(Lumen.ProductTest.tensor q D z j) * f (Lumen.PolyTest.point q j)
+def Lumen.Spectrum.coeff : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℤ × ℤ → ℂ :=
+fun q D f k => ↑(Lumen.Spectrum.multiplier D k) * Lumen.Spectrum.sampled q f k
+def Lumen.Smoothing.meshSize : ℕ → ℕ → ℕ → ℕ :=
+fun b m D => (2 * D + 1) * b ^ m
+def Lumen.ProductTest.Small : (ℝ × ℝ → ℂ) → Prop :=
+fun f => ∀ (z : ℝ × ℝ), ‖f z‖ ≤ 2
+def Lumen.ContinuousResponse.continuousPower : ℕ → ℝ → ℤ × ℤ → ℝ :=
+fun H β k => 4 * ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4), ‖Lumen.Translate.pulse H β t k‖ ^ 2
+def Lumen.ContinuousTime.timeSpectrum : ℕ → ℕ → ℝ → (Lumen.Translate.Freq → ℂ) → ℝ :=
+fun D H β a =>
+  ∑ k ∈ Lumen.ShellEnergy.box (D + 1),
+    ‖a k‖ ^ 2 * Lumen.ContinuousTime.uniform fun t => ‖Lumen.Translate.pulse H β t k‖ ^ 2
+def Lumen.ContinuousTime.uniform : (ℝ → ℝ) → ℝ :=
+fun f => 4 * ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4), f t
+def Lumen.IntegralMean.square : Set (ℝ × ℝ) :=
+Set.Ico 0 1 ×ˢ Set.Ico 0 1
+def Lumen.IntegralMean.mean : (ℝ × ℝ → ℂ) → ℂ :=
+fun f => ∫ (z : ℝ × ℝ) in Lumen.IntegralMean.square, f z
+@Lumen.Translated.split_sum : ∀ {A : ℤ × ℤ → ℂ} (S U : Finset (ℤ × ℤ)) (f : ℤ × ℤ → ℝ) {L B : ℝ},
+  0 ≤ B →
+    ∑ k ∈ S, ‖A k‖ ^ 2 ≤ 1 →
+      ∑ k ∈ U, ‖A k‖ ^ 2 ≤ L → (∀ (k : ℤ × ℤ), f k ≤ 1) → (∀ k ∈ S, k ∉ U → f k ≤ B) → ∑ k ∈ S, ‖A k‖ ^ 2 * f k ≤ L + B
+@Lumen.Translated.step_size : ∀ {D : ℕ} {N G R : ℝ},
+  Lumen.Translated.Params G R N D →
+    0 < Lumen.Translated.steps G (R / N) ∧ ↑(Lumen.Translated.steps G (R / N)) * |R / N| ≤ G⁻¹
+@Lumen.Translated.weighted : ∀ {b i d : ℕ} {c γ N : ℝ} {A : ℤ × ℤ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                ∑ k ∈ Lumen.ShellEnergy.box (Lumen.Saving.cutoff b i c γ + 1), ‖A k‖ ^ 2 ≤ 1 →
+                  ∑ k ∈ Lumen.ShellEnergy.box (Lumen.Parent.radius b (Lumen.Saving.splitIndex c i) + 1), ‖A k‖ ^ 2 ≤
+                      16 * Real.pi ^ 2 * ↑b ^ (-10 * γ * ↑i) →
+                    ∀ (ξ : ℝ),
+                      have G := ↑b ^ (γ * ↑i);
+                      have β := Lumen.Saving.level b i c / N;
+                      Lumen.Sampled.spectrum (Lumen.Saving.cutoff b i c γ) (Lumen.Translated.steps G β) N ξ β A ≤
+                        (16 * Real.pi ^ 2 + 833) * ↑b ^ (-3 * γ * ↑i)
+@Lumen.Translated.translated_test : ∀ {b i d : ℕ} {c γ N : ℝ} {φ : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.DigitCenter.UnitTest φ →
+                      Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) φ →
+                        ∀ (U : ℝ → ℂ),
+                          (∀ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), ‖U (Lumen.NearVertex.sample ξ N j)‖ ≤ 1) →
+                            have m := Lumen.Saving.splitIndex c i;
+                            have D := Lumen.Saving.cutoff b i c γ;
+                            have R := Lumen.Saving.level b i c;
+                            have β := R / N;
+                            have H := Lumen.Translated.steps (↑b ^ (γ * ↑i)) β;
+                            have F :=
+                              Lumen.ProductTest.smooth (Lumen.Smoothing.meshSize b m D) D
+                                (Lumen.DigitCenter.differenceTest b m φ);
+                            ‖Lumen.Sampled.empirical N ξ fun t =>
+                                    U t *
+                                      Lumen.Translate.meanShift H β F t
+                                        (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ^
+                                2 ≤
+                              (16 * Real.pi ^ 2 + 1024 * Real.pi + 837) * ↑b ^ (-3 * γ * ↑i)
+@Lumen.DigitCenter.prepared_test : ∀ {b : ℕ} {φ : ℝ × ℝ → ℂ} {i d : ℕ} {c γ N : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.DigitCenter.UnitTest φ →
+                      Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) φ →
+                        have m := Lumen.Saving.splitIndex c i;
+                        have D := Lumen.Saving.cutoff b i c γ;
+                        have f := Lumen.DigitCenter.differenceTest b m φ;
+                        have q := Lumen.Smoothing.meshSize b m D;
+                        have a := Lumen.Spectrum.coeff q D f;
+                        have F := Lumen.PolyTest.poly D a;
+                        have W := Lumen.NearVertex.window ξ N (1 / 2) (1 / 4);
+                        have Z := Lumen.Strips.points (Lumen.Saving.level b i c) N ξ;
+                        F = Lumen.ProductTest.smooth q D f ∧
+                          Lumen.ProductTest.Small F ∧
+                            (∀ (z w : ℝ × ℝ), ‖F z - F w‖ ≤ 8 * Real.pi * ↑D * (|z.1 - w.1| + |z.2 - w.2|)) ∧
+                              a (0, 0) = 0 ∧
+                                ∑ k ∈ Lumen.ShellEnergy.box (D + 1), ‖a k‖ ^ 2 ≤ 1 ∧
+                                  ∑ k ∈ Lumen.ShellEnergy.box (Lumen.Parent.radius b m + 1), ‖a k‖ ^ 2 ≤
+                                      16 * Real.pi ^ 2 * ↑b ^ (-10 * γ * ↑i) ∧
+                                    ∀ (G : ℤ → ℂ),
+                                      (∀ j ∈ W, ‖G j‖ ≤ 1) →
+                                        ‖Lumen.ProductTest.test W Z G F - Lumen.ProductTest.test W Z G f‖ ≤
+                                          (64 + 36 * Real.pi ^ 2) * ↑b ^ (-(γ * ↑i / 2))
+Lumen.Translate.power_poly : ∀ (D H : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  Lumen.Translate.powerTest H β (Lumen.PolyTest.poly D a) t =
+    Lumen.PolyTest.poly (2 * D) (Lumen.Translate.squareCoeff D (Lumen.Translate.shifted H β t a))
+Lumen.Translate.power_dc : ∀ (D H : ℕ) (β t : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  Lumen.Translate.squareCoeff D (Lumen.Translate.shifted H β t a) (0, 0) = ↑(Lumen.Translate.diagonal D H β t a)
+=== wall 2.4 s, peak RSS 3.00 GiB (3144780 KiB), exit 0
+rc 0 end 2027-01-01T12:03:56Z

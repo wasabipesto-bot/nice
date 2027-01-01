@@ -1,0 +1,137 @@
+start 2027-01-01T12:02:40Z module Check330 (warningAsError)
+free: total 15 avail 14
+d03a0b749b4f4212b54497d5fb6a14dc864100cc86f11a02bd45892a558f1c20  mine/Check330.lean
+CRRecord resolved from: sep330/build/CRRecord.olean
+def Lumen.ContinuousResponse.shiftedMean : ℕ → (ℝ → ℝ) → ℝ → ℝ :=
+fun n f x => (∑ j ∈ Finset.range n, f ((2 * ↑n + ↑j + x) / (4 * ↑n))) / ↑n
+def Lumen.ContinuousResponse.edge : ℕ → ℕ → ℝ :=
+fun n j => (2 * ↑n + ↑j) / (4 * ↑n)
+def Lumen.ContinuousResponse.continuousPower : ℕ → ℝ → ℤ × ℤ → ℝ :=
+fun H β k => 4 * ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4), ‖Lumen.Translate.pulse H β t k‖ ^ 2
+@Lumen.ContinuousResponse.indices : ∀ {ξ : ℝ} (n : ℕ),
+  ξ ∈ Set.Ico 0 1 → Lumen.HighLag.W (4 * ↑n) ξ = Finset.Ico (2 * ↑n) (3 * ↑n)
+'Lumen.ContinuousResponse.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.exactly : ∀ {ξ : ℝ} (n : ℕ) (f : ℝ → ℝ),
+  ξ ∈ Set.Ico 0 1 → Lumen.Sampled.realAvg (4 * ↑n) ξ f = Lumen.ContinuousResponse.shiftedMean n f ξ
+'Lumen.ContinuousResponse.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.continuous_shift : ∀ {f : ℝ → ℝ} (n : ℕ),
+  Continuous f → Continuous (Lumen.ContinuousResponse.shiftedMean n f)
+'Lumen.ContinuousResponse.continuous_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.strip : ∀ {n : ℕ},
+  0 < n →
+    ∀ (j : ℕ) (f : ℝ → ℝ),
+      ∫ (x : ℝ) in 0..1, f ((2 * ↑n + ↑j + x) / (4 * ↑n)) =
+        4 * ↑n * ∫ (t : ℝ) in Lumen.ContinuousResponse.edge n j..Lumen.ContinuousResponse.edge n (j + 1), f t
+'Lumen.ContinuousResponse.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.average : ∀ {n : ℕ} {f : ℝ → ℝ},
+  0 < n →
+    Continuous f →
+      ∫ (x : ℝ) in 0..1, Lumen.ContinuousResponse.shiftedMean n f x = 4 * ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4), f t
+'Lumen.ContinuousResponse.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.transfer : ∀ {n : ℕ} {f : ℝ → ℝ},
+  0 < n →
+    Continuous f →
+      ∀ {C : ℝ},
+        (∀ x ∈ Set.Ico 0 1, Lumen.Sampled.realAvg (4 * ↑n) x f ≤ C) → 4 * ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4), f t ≤ C
+'Lumen.ContinuousResponse.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ContinuousResponse.auxiliary : ∀ (H : ℕ) (β K : ℝ), ∃ n, 0 < n ∧ 8 ≤ 4 * ↑n ∧ 16 * (↑H * β * K) ≤ 4 * ↑n
+'Lumen.ContinuousResponse.auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.pulse_transfer : ∀ {C : ℝ} (H : ℕ) (β K : ℝ) (k : ℤ × ℤ),
+  (∀ (N : ℝ), 8 ≤ N → 16 * (↑H * β * K) ≤ N → ∀ (ξ : ℝ), Lumen.HighLag.response H N ξ β k.1 k.2 ≤ C) →
+    Lumen.ContinuousResponse.continuousPower H β k ≤ C
+'Lumen.ContinuousResponse.pulse_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.bound : ∀ {H : ℕ} {β K : ℝ} {k : ℤ × ℤ},
+  0 < β →
+    0 < K →
+      0 < H → max |↑k.1| |↑k.2| = K → Lumen.ContinuousResponse.continuousPower H β k ≤ 1 / ↑H + 832 / √(↑H * β * K)
+'Lumen.ContinuousResponse.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.decay : ∀ {H : ℕ} {β K a : ℝ} {k : ℤ × ℤ},
+  0 < β →
+    0 < K →
+      0 < H →
+        max |↑k.1| |↑k.2| = K →
+          0 < a → 1 ≤ a * ↑H → 1 ≤ a ^ 2 * (↑H * β * K) → Lumen.ContinuousResponse.continuousPower H β k ≤ 833 * a
+'Lumen.ContinuousResponse.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.length_term : ∀ {H : ℕ} {β G : ℝ},
+  16 ≤ G → 0 < β → G ^ 5 * β ≤ 1 → 1 ≤ 2 * G * (↑H * β) → 0 < H → 1 / ↑H ≤ 2 / G ^ 4
+'Lumen.ContinuousResponse.length_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.oscillation_term : ∀ {H : ℕ} {β K G : ℝ},
+  16 ≤ G → 0 < β → 1 ≤ 2 * G * (↑H * β) → 2 * G ^ 14 ≤ K → 832 / √(↑H * β * K) ≤ 1 / G ^ 4
+'Lumen.ContinuousResponse.oscillation_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.rate : ∀ {β : ℝ} {k : ℤ × ℤ} {G : ℝ},
+  16 ≤ G →
+    0 < β →
+      G ^ 5 * β ≤ 1 →
+        2 * G ^ 14 ≤ max |↑k.1| |↑k.2| →
+          Lumen.ContinuousResponse.continuousPower (Lumen.Translated.steps G β) β k ≤ 3 / G ^ 4
+'Lumen.ContinuousResponse.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.radius_gap : ∀ {b i : ℕ} {c γ : ℝ},
+  2 ≤ b → 100 * γ < c → 100 ≤ γ * ↑i → 2 * (↑b ^ (γ * ↑i)) ^ 14 ≤ ↑b ^ (↑(Lumen.Saving.splitIndex c i) / 3)
+'Lumen.ContinuousResponse.radius_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousResponse.high : ∀ {N : ℝ} {k : ℤ × ℤ} {b i d : ℕ} {c γ : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                k ∉ Lumen.ShellEnergy.box (Lumen.Parent.radius b (Lumen.Saving.splitIndex c i) + 1) →
+                  have β := Lumen.Saving.level b i c / N;
+                  have G := ↑b ^ (γ * ↑i);
+                  Lumen.ContinuousResponse.continuousPower (Lumen.Translated.steps G β) β k ≤ 3 * ↑b ^ (-4 * γ * ↑i)
+'Lumen.ContinuousResponse.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.Translated.steps : ℝ → ℝ → ℕ :=
+fun G β => ⌊G⁻¹ / β⌋₊
+def Lumen.Translate.pulse : ℕ → ℝ → ℝ → ℤ × ℤ → ℂ :=
+fun H β t k => Lumen.Fejer.block H (β * Lumen.Translate.slope k t) / ↑H
+@[reducible] def Lumen.HighLag.W : ℝ → ℝ → Finset ℤ :=
+fun N ξ => Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)
+def Lumen.HighLag.response : ℕ → ℝ → ℝ → ℝ → ℤ → ℤ → ℝ :=
+fun H N ξ β u v =>
+  (∑ j ∈ Lumen.HighLag.W N ξ, ‖Lumen.Fejer.block H (Lumen.KL.speed β u v (Lumen.NearVertex.sample ξ N j)) / ↑H‖ ^ 2) /
+    ↑(Lumen.HighLag.W N ξ).card
+def Lumen.Sampled.realAvg : ℝ → ℝ → (ℝ → ℝ) → ℝ :=
+fun N ξ f =>
+  (∑ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), f (Lumen.NearVertex.sample ξ N j)) /
+    ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+def Lumen.ShellEnergy.height : ℤ × ℤ → ℤ :=
+fun p => max |p.1| |p.2|
+def Lumen.Parent.radius : ℕ → ℕ → ℕ :=
+fun b m => ⌊↑b ^ (↑m / 3)⌋₊
+@Lumen.HighLag.estimate : ∀ {u v : ℤ} {K N β : ℝ} {H : ℕ},
+  8 ≤ N →
+    0 < β →
+      0 < K →
+        0 < H →
+          16 * (↑H * β * K) ≤ N →
+            max |↑u| |↑v| = K → ∀ (ξ : ℝ), Lumen.HighLag.response H N ξ β u v ≤ 1 / ↑H + 832 / √(↑H * β * K)
+@Lumen.HighLag.saving : ∀ {u v : ℤ} {K N β a : ℝ} {H : ℕ},
+  8 ≤ N →
+    0 < β →
+      0 < K →
+        0 < H →
+          16 * (↑H * β * K) ≤ N →
+            max |↑u| |↑v| = K →
+              0 < a → 1 ≤ a * ↑H → 1 ≤ a ^ 2 * (↑H * β * K) → ∀ (ξ : ℝ), Lumen.HighLag.response H N ξ β u v ≤ 833 * a
+Lumen.Translated.match_response : ∀ (H : ℕ) (N ξ β : ℝ) (k : ℤ × ℤ),
+  Lumen.Sampled.response H N ξ β k = Lumen.HighLag.response H N ξ β k.1 k.2
+@Lumen.Translated.steps_lower : ∀ {G β : ℝ},
+  16 ≤ G →
+    0 < β →
+      G ^ 5 * β ≤ 1 →
+        1 ≤ 2 * G * (↑(Lumen.Translated.steps G β) * β) ∧
+          1 ≤ (G ^ 3)⁻¹ * ↑(Lumen.Translated.steps G β) ∧ 0 < Lumen.Translated.steps G β
+@Lumen.Translated.record_params : ∀ {b i d : ℕ} {c γ N : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                Lumen.Translated.Params (↑b ^ (γ * ↑i)) (Lumen.Saving.level b i c) N (Lumen.Saving.cutoff b i c γ)
+Lumen.Parent.mem_radius : ∀ (b m : ℕ) (k : ℤ × ℤ),
+  k ∈ Lumen.ShellEnergy.box (Lumen.Parent.radius b m + 1) ↔ ↑(Lumen.ShellEnergy.height k) ≤ ↑b ^ (↑m / 3)
+=== wall 2.4 s, peak RSS 2.99 GiB (3140392 KiB), exit 0
+rc 0 end 2027-01-01T12:02:42Z
