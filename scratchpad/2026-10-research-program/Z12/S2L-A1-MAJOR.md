@@ -18,7 +18,7 @@ program before an independent referee has read it. Nothing about the existence o
   at each non-exceptional position. The threshold b₀ is given by explicit inequalities (§3.0: (b1)–(b7), with (b6)
   corrected and (b7) added after the referee) and is not evaluated.
 - **By-products, proved here with the same lemmas [V, to be refereed with Part 3]:** the cleared boxes (q ≤ H,
-  d ≤ G − w) contribute at most b^(−G/2) (Lemma 4, under (b7)); the boxes with q > H at most e^(−100b) (Corollary 3A); the
+  d ≤ G − w) contribute at most b^(−G/2) (Lemma 4, under (b7)); the boxes with q > H at most e^(−100b) + 2e^(−101b) (Corollary 3A); the
   replacement and completion errors are below 2^(−G) (Steps 3, 4).
 - **Not checked:** the minor arcs, i.e. the bound (42) for the exponential sum off the boxes and its use against the
   full-word ℓ¹ mass (Lemma 16). Hence **(20) is NOT proved here**: it follows from this report's lemmas plus Lemma 16.
@@ -234,13 +234,15 @@ summation (l and λ inside, absolute values after the n-completion) is essential
 (iv) In Case B the coprime saving q^(−1/4) is needed: without it Lemma 13's (Q²)^(ε_b+δ) with Q up to H = e^(C₀b)
 would cost e^(2(ε_b+δ)C₀b) (the alternative is ρ ≲ η²/C₀ and ln b ≫ C₀ ln ln b/η). No gap remains in Case B [J].
 
-**Corollary 3A (Case A) [V].** Under (b1)–(b7), the boxes with q > H contribute ≤ C b⁴2^(|T|/2)·H^(−1/40)·2^(2ε'w)(2w + 20)
-≤ e^(−100b) when C₀ ≥ 10⁸ and b is large: Steps 0–6 verbatim with Q > H/2 (Q-exponent ≤ −1/40), the d-sum now over
+**Corollary 3A (Case A) [V].** Under (b1)–(b7), the boxes with q > H contribute ≤ e^(−100b) + 2e^(−101b) when C₀ ≥ 10⁸ and b is large:
+the main term is ≤ C b⁴2^(|T|/2)·H^(−1/40)·2^(2ε'w)(2w + 20) ≤ e^(−100b), by Steps 0–6 verbatim with Q > H/2 (Q-exponent ≤ −1/40), the d-sum now over
 0 ≤ d ≤ log₂B with |E₂| ≤ 2.2 for d ≤ 2w; 2^(|T|/2) ≤ 2^(ρb/2) and H^(−1/40) = e^(−C₀b/40) absorb the rest. In Case A
 the odd denominators run up to B (Lemma 2 caps q at B), not H, so #θ ≤ B³ in Step 3 and p₀ ≤ B²b^w in Step 4; (b5) as
 printed covers the changed counts: Step 3's error is ≤ 630·H²B⁸log₂(2B)·b^(−v)|𝔟| ≤ 10⁴H⁵B⁸b^(−v)|𝔟| since log₂(2B) ≤ 16H³;
 Step 4's error is ≲ 320·B¹⁰log₂(2B)·b^(w+1) ≤ 5·10³H⁴B¹⁰b^(w+4) ≤ 2^(−G)|A_b| since log₂(2B) ≤ 15H⁴b³. Step 6's
-b-power is b^3.85 ≤ b⁴ by (b6) as corrected.
+b-power is b^3.85 ≤ b⁴ by (b6) as corrected. These two errors are only ≤ 2^(−G) by (b5), far above e^(−100b): they
+are ≤ e^(−101b)(|𝔟| + |A_b|), i.e. ≤ 2e^(−101b) after normalisation, by the condition (b5′) 10⁴H⁵B⁸b^(−v) ≤ e^(−101b)
+and 10⁴H⁴B¹⁰b^(w+6−L) ≤ e^(−101b), stated in `Z12/S2L-A2-MINOR.md` §2.3 and implied by its (b11).
 
 ## Part 4. Tests (exact integer phases, double precision; programs and outputs in `Z12/s2l-a1/`)
 
@@ -394,3 +396,11 @@ Applied exactly as `Z12/S2L-A1-REFEREE.md` §3 states them, and nothing else; th
 - Lines 237–243 (Corollary 3A): under (b1)–(b7); the odd denominators run up to B; (b5) as printed covers the changed
   counts of Steps 3 and 4 (the referee's two lines, C2); the b-power b^3.85 ≤ b⁴ by the corrected (b6) (C1).
 - Line 360 (what a referee should attack, item 5): (b1)–(b7) for (b1)–(b6).
+
+**Second round, after the referees of the A2 report (2027-01-01).** The text before this round is kept in
+`Z12/s2l-a1/S2L-A1-MAJOR.before-repairs-2.md`. Corollary 3A only (and the verdict line that quotes it), answering C1
+of `Z12/S2L-A2-REFEREE-B.md`:
+- Line 21 (verdict): the boxes with q > H contribute at most e^(−100b) + 2e^(−101b), in place of e^(−100b).
+- Lines 237–238 (Corollary 3A): the bound is e^(−100b) + 2e^(−101b); the main term is ≤ e^(−100b) by the argument there.
+- Lines 243–245 (Corollary 3A): the Steps 3–4 errors in Case A are ≤ 2e^(−101b) after normalisation by (b5′), a
+  condition stated in the A2 report and implied by its (b11); (b5) alone gives only 2^(−G).

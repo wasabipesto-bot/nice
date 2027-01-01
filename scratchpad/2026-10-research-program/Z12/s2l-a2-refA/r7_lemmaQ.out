@@ -1,0 +1,10 @@
+PASS b=6 L=4 W=2 H=7: Psi = sum_theta M~(theta) Pi_theta pointwise  max dev 4.0e-15
+PASS b=6 L=4: ||Psi^||_1 <= sum |M~| ||Pi^||_1 <= |Theta| prod sigma (4+ln b)^W  ||Psi^||_1 = 4.138, decomposition 6.909, bound 12377.6, |Theta| = 11 <= H^2 = 49
+PASS b=6 L=4 W=2 H=7: Psi = sum_theta M~(theta) Pi_theta pointwise  max dev 3.2e-15
+PASS b=6 L=4: ||Psi^||_1 <= sum |M~| ||Pi^||_1 <= |Theta| prod sigma (4+ln b)^W  ||Psi^||_1 = 2.231, decomposition 3.675, bound 12822.6, |Theta| = 11 <= H^2 = 49
+PASS b=10 L=3 W=1 H=9: Psi = sum_theta M~(theta) Pi_theta pointwise  max dev 4.0e-16
+PASS b=10 L=3: ||Psi^||_1 <= sum |M~| ||Pi^||_1 <= |Theta| prod sigma (4+ln b)^W  ||Psi^||_1 = 8.109, decomposition 14.989, bound 5958.4, |Theta| = 15 <= H^2 = 81
+PASS b=6 L=4 W=1 H=11: Psi = sum_theta M~(theta) Pi_theta pointwise  max dev 7.9e-16
+PASS b=6 L=4: ||Psi^||_1 <= sum |M~| ||Pi^||_1 <= |Theta| prod sigma (4+ln b)^W  ||Psi^||_1 = 11.605, decomposition 19.075, bound 24479.5, |Theta| = 21 <= H^2 = 121
+INFO mutant: a non-phased core mask (chirp e(z^2/2b), b = 202) has sigma >= 15.14 > 4 + ln b = 9.31; for such masks the per-position factor is of order sqrt(b), and (4 + ln b)^W would become b^(W/2), far above tau.
+TOTAL FAILS: 0

@@ -32,6 +32,14 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   ρ ≤ 2·10⁻⁶η and all large b in F₂. One author, not refereed: two referees are started (one resumed, one fresh).
   Report `Z12/S2L-A2-MINOR.md`. Nothing is recorded as a result and nothing about existence at b = 2ℓ is claimed.
 
+- **Director, 08:45 UTC on 01-01.** Plan line 3 (S2L): both referees of the second report find that Theorem 20′ stands as
+  stated: at b = 2ℓ in F₂ the sparse comparison for one common character holds at rate 2^(−κG), κ < 5/32, for
+  ρ ≤ 2·10⁻⁶η and all b beyond a threshold far beyond computation. The fresh referee found one gap in the proof
+  (the Case-A errors were bounded only at 2^(−G)); the existing balance condition closes it; the resumed referee
+  confirmed it in an addendum after first passing that row; both reports are repaired. On paper, AI referees, not
+  in Lean; the consumer's restatement is not written; nothing about existence at b = 2ℓ is claimed. The recorder
+  is started on entry Z12.21 and a reading leg on what existence there still needs.
+
 ## 2026-12-31: daily cycle 52
 
 - **Director, 06:15 UTC.** Since the last report (state as of 00:38 UTC): nothing ran here; the contributor opened four pull requests and claim 301 between 01:49 and 02:51 UTC. Today: reconcile clean (Vast research $0.00; draft #286 unchanged, upstream main unchanged; no note in `DECISIONS.md`); outside watch and the discussion: nothing new. Four pull requests arrived overnight (294, 296, 298, 300: the two strip estimates of C4.37 §2.4, the stability clause of its §4, and a finite smoothing construction offered for the first step of its §3; 23 modules, 81 theorems): scope review clean, merged at 05:47 UTC, claims 293, 295, 297, 299 closed as delivered, claim 301 acknowledged; assignments `contrib-checks/ASSIGNMENTS-2026-12-31.md`; compile clean on eventeo (27 files, exit 0, no warning, 81 theorems on the standard axioms; report recorded by the director from the agent's returned text, as on the three days before); two referees per pull request. Upstream: the lint that makes the toolchain bump #287 fail (clippy of Rust 1.101 on two `#[deprecated]` attributes without `since`) is fixed in pull request #288 (two attributes and a changelog line; reviewed by an independent agent before it was opened; lint and tests green on the fork under both toolchains). Own research: no new leg started. Target C (a second nice number by construction) was weighed and no attack with a kill criterion was found that is not a recount of open item 7: two-ended digit pruning keeps growing through the last level (about 10^45 leaves at base 120 against 10^49.9 candidates), and carry-free constructions fail at large bases on the digit-sum identity (the director's own estimates, checked by no one). S2L waits for its advisor dialogue, which the month's ceiling allows from 2027-01-01.

@@ -63,8 +63,9 @@ constant. b = 2ℓ ≡ 1 mod 5 iff ℓ ≡ 3 mod 5, which F₂ excludes. (This s
 (iii) n_min ≤ b^(u₀) + 1 ≤ b^(u₁)b^(−1/6) + 1 ≤ (n_max + 1)/3 + 1, as b^(u₁) ≤ n_max + 1 and b^(1/6) ≥ 3. So
 |J| = n_max − n_min + 1 ≥ (2n_max − 1)/3 ≥ n_max/2 (n_max ≥ 2).
 (iv) The class condition of A_b is n² + n³ ≡ b(b − 1)/2 = ℓ(b − 1) ≡ 0 mod (b − 1) [R: A1 Part 1, refereed]. ∎
-Under (b10) below, |J| ≥ b^(L−1)/2 ≥ 2(b − 1), so |J|/|A_b| ≤ 2(b − 1); this replaces, for this report, the cited
-|A_b| ≥ b^(L−2)/2. Every admissible class c mod b − 1 meets J in M_c consecutive terms of the progression, with
+Under (b10) below, |J| ≥ b^(L−1)/2 ≥ 2(b − 1), so |J|/|A_b| ≤ 2(b − 1); this is what the present report uses. A1's
+Step 4 still uses the cited |A_b| ≥ b^(L−2)/2, and it follows from Lemma B: the classes 0 and −1 are both admissible
+(n ≡ −1 gives n + 1 ≡ 0), so |A_b| ≥ 2(|J|/(b − 1) − 1) ≥ b^(L−1)/(b − 1) − 2 ≥ b^(L−2)/2 under (b10). Every admissible class c mod b − 1 meets J in M_c consecutive terms of the progression, with
 (b − 1)(M_c − 1) < |J| ≤ (b − 1)(M_c + 1); under (b10), M_c ≥ |J|/(b − 1) − 1 ≥ b^(L−2)/4 ≥ 4B.
 
 ### 1(a) The statement
@@ -186,10 +187,15 @@ boxes are pairwise disjoint and each box has unique parameters (θ, l, d, a); it
 parameter set. 𝔐 is the complement of the union of the boxes. Hence 𝒦 = 𝒦_cl ⊔ 𝒦_A ⊔ 𝒦_B ⊔ 𝔐 and
   D(F) = D_cl + D_A + D_B + D_𝔐,  D_• := |A_b|^(−1)Σ_(k∈𝒦_•)Ĉ(k)N(k).
 The errors of Steps 3 and 4 of A1 are not further pieces of D: they are terms of the estimates of D_B (Theorem 3) and of
-D_A (Corollary 3A), already inside those bounds; nothing is counted twice. Bounds: |D_cl| ≤ b^(−G/2) (A1 Lemma 4, under
-(b2), (b7)); |D_A| ≤ e^(−100b) (Corollary 3A, C₀ ≥ 10⁸, under (b1)–(b8)); |D_B| ≤ C·b⁴·2^(|T|/2)·2^(−κ′G) (Theorem 3 at κ′,
-whose hypothesis is ρ ≤ εη/8, under (b1)–(b6)); |D_𝔐| ≤ e^(−101b) (Theorem M). By (b12),
-  |D(F)| ≤ e^(−100b) + 2^(|T|/2)·[C b⁴2^(−κ′G) + b^(−G/2) + e^(−101b)] ≤ e^(−100b) + 2^(|T|/2)·2^(−κG). ∎
+D_A (Corollary 3A); nothing is counted twice. In Case B they are ≤ 3·2^(−G), inside Theorem 3's bound. In Case A they
+are NOT inside e^(−100b) through (b5) (which gives only 2^(−G)): they are ≤ 2e^(−101b) after normalisation by (b5′) of
+§2.3, which (b11) implies. Bounds: |D_cl| ≤ b^(−G/2) (A1 Lemma 4, under (b2), (b7)); |D_A| ≤ e^(−100b) + 2e^(−101b)
+(Corollary 3A: main term ≤ e^(−100b) by C₀ ≥ 10⁸ and (b8), under (b1)–(b7); Steps 3–4 errors ≤ 2e^(−101b) by (b5′));
+|D_B| ≤ C·b⁴·2^(|T|/2)·2^(−κ′G) (Theorem 3 at κ′, whose hypothesis is ρ ≤ εη/8, under (b1)–(b6)); |D_𝔐| ≤ e^(−101b)
+(Theorem M). Hence
+  |D(F)| ≤ e^(−100b) + 2^(|T|/2)·[C b⁴2^(−κ′G) + b^(−G/2) + 3e^(−101b)] ≤ e^(−100b) + 2^(|T|/2)·2^(−κG):
+the first two terms are ≤ 2^(−κG)/3 each by (b12), and the third needs 9e^(−101b) ≤ 2^(−κG), which holds for every
+b ≥ 1 since κG·ln 2 ≤ (5/32)·0.6η(b + 3)·ln 2 ≤ 0.0033(b + 3) < 101b − ln 9. ∎
 Test (i) (Part 3) checks the partition and the identity numerically, with the actual boxes.
 
 ### 2.3 The complete list of conditions
@@ -202,9 +208,19 @@ v = ⌊G/2⌋, B = b^(G/1000), H = ⌊e^(C₀b)⌋, τ = b^(G/(2·10⁵)), ε_b 
 - (b6) 2B + 2 ≤ b^v and (3 + ln(2B+2))² ≤ b³.  [A1 §3.0 as corrected, C1]
 - (b7) 300H⁷B³4^G ≤ b^(G/4).  [C3, Lemma 4]
 - (b8) C·b⁴·2^(ρb/2)·59·(H/2)^(−1/40)·2^(2εw)·(2w + 20) ≤ e^(−100b).  [Corollary 3A's last step, "b large" in A1,
-  written out here with the referee's 59 and H/2 of C2]
+  written out here with the referee's 59 and H/2 of C2; it covers the MAIN term of Case A only]
 - (b9) 2^919·b⁴·τ^182 ≤ B.  (b10) b^(1/6) ≥ 3 and b^(L−2) ≥ 16B.  (b11) the balance of 1(d).  [new, Lemma 16]
 - (b12) 3C·b⁴·2^(−κ′G) ≤ 2^(−κG), 3b^(−G/2) ≤ 2^(−κG), 3e^(−101b) ≤ 2^(−κG).  [new, the assembly]
+- (b5′) 10⁴H⁵B⁸b^(−v) ≤ e^(−101b) and 10⁴H⁴B¹⁰b^(w+6−L) ≤ e^(−101b).  [for the Case-A errors of Steps 3–4; implied by
+  (b11), so not a new entry of the list] With the Case-A counts of the A1 referee's C2 (Step 3 ≤ 10⁴H⁵B⁸b^(−v)|𝔟|,
+  Step 4 ≤ 5·10³H⁴B¹⁰b^(w+4) ≤ 10⁴H⁴B¹⁰b^(w+6−L)·|A_b| as |A_b| ≥ b^(L−2)/2), (b5′) makes them ≤ e^(−101b)(|𝔟| + |A_b|),
+  i.e. ≤ 2e^(−101b) after normalisation (one band: |𝔟| = |A_b|).
+  *(b11) ⟹ (b5′) [V].* (b11) gives (G/(2·10⁵))·ln b ≥ (4C₀ + 101)b + b·ln(4 + ln b) ≥ (4C₀ + 101)b + ln 10⁴ (b ≥ 7),
+  and also G ≥ 2·10⁵·101b/ln b ≥ 2·10⁷. Use ln H ≤ C₀b, ln B = (G/1000) ln b and the worst corners v ≥ G/2 − 1,
+  w ≤ G/8, G = ⌊3ηL⌋ ≤ 0.15L. First half: it reads (v − 8G/1000)·ln b ≥ 5C₀b + 101b + ln 10⁴; the left side is
+  ≥ (0.492G − 1) ln b ≥ 0.49G ln b = 98 000·(G/(2·10⁵)) ln b ≥ 98 000·((4C₀ + 101)b + ln 10⁴), more than enough.
+  Second half: it reads (L − w − 6 − G/100)·ln b ≥ 4C₀b + 101b + ln 10⁴; the factor is ≥ L − 0.135G − 6 ≥
+  0.9797L − 6 ≥ 0.15L/(2·10⁵) ≥ G/(2·10⁵) for L ≥ 7, so the left side is ≥ (G/(2·10⁵)) ln b, which suffices. ∎
 **The constant C** of Theorem 3 and Corollary 3A. A1 uses 2.2^(ω(q)) ≤ C₁q^(1/40). The least such C₁ is
 C₁ = ∏_(p < 2.2^40) 2.2·p^(−1/40) (for q = ∏p^(a_p), 2.2^(ω(q))q^(−1/40) ≤ ∏_(p|q) max(1, 2.2p^(−1/40))), so
 ln C₁ ≤ π(2.2^40)·ln 2.2 < 2.2^40·ln 2.2 < 4·10¹³ [V]. The other factors of C named in A1 Step 6 (3, 2.2, 59, 11,
@@ -227,7 +243,8 @@ on the grid x = ln b = 10^(i/20), 10 ≤ x ≤ 1.78·10¹⁸. Result (T4 below):
 (C₀ = 10⁸ gives the same thresholds to three digits.) All other conditions hold from ln b ≤ 2.3·10⁹ ((b5) second
 half), ≤ 2.0·10³ ((b4)) and ≤ 45 (the rest, (b12a) included with ln C = 5·10¹³). Thresholds are grid points (ratio
 10^(1/20)); the balance (b11) fails at the grid point below the joint threshold, so b₀ is of order e^(9·10¹⁵) at
-η = 1/20.
+η = 1/20. (b5′) is not on the grid of `t4_thresholds.py`; it follows from (b11) (§2.3), so it holds from the joint
+threshold on.
 
 Every condition has the form "α·b·ln b − β·b − O(ln b) ≥ 0" (or weaker) with α > 0 once divided suitably, so its slack
 increases beyond its root and "holds from the threshold on the grid" means "holds for all larger b" [J, by inspection
@@ -318,3 +335,17 @@ constants (2^919 b⁴(4τ)^182) are vacuous at toy sizes. **Pass** (shape only; 
   sed, and two short Python string edits under `nice -n 19 timeout 20`; nothing under /tmp or /dev/shm; no Lean, lake, cargo, npm.
 - **Slips.** The first start of the threshold script failed at once (the decimal exponent limit is MAX_EMAX, not 10¹⁸);
   fixed and rerun. In `t1` the printed mass bound uses the total toy word length in place of b (correct for the toy).
+
+## Repairs after the referees (2027-01-01)
+
+The text before these repairs is kept in `Z12/s2l-a2/S2L-A2-MINOR.before-repairs.md`. No statement of a lemma or a
+theorem changes; Theorem 20′, its ρ-range and the list (b1)–(b12) are unchanged. Line numbers are those of this file.
+- Lines 66–68 (after Lemma B): Lemma B no longer said to "replace" the cited |A_b| ≥ b^(L−2)/2; that bound, still used
+  by A1's Step 4, is derived from Lemma B with the classes 0 and −1 (referee B, note N2; referee A §3 gives the same).
+- Lines 190–198 (§2.2): the Case-A errors of Steps 3–4 are bounded by (b5′) at ≤ 2e^(−101b), not by (b5); |D_A| ≤
+  e^(−100b) + 2e^(−101b); the assembly line carries 3e^(−101b), with 9e^(−101b) ≤ 2^(−κG) for every b (referee B, C1).
+- Line 211 (§2.3, (b8)): (b8) covers the main term of Case A only (referee B, C1).
+- Lines 214–223 (§2.3): (b5′) stated, with the Case-A counts and the derivation (b11) ⟹ (b5′) (referee B, C1).
+- Lines 246–247 (§2.4): (b5′) is not on the threshold grid and follows from (b11) (referee B, C1).
+The programs' empty stderr captures and the empty run log were deleted from `Z12/s2l-a2/` (the report says stderr was
+empty). In A1 only Corollary 3A changed (second round of its repair list).
