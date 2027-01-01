@@ -60,6 +60,13 @@ numbers go in EXPERIMENTS.md and the status in LEDGER.md.
   major arcs read by me). The Lean leg compiled two modules (566 lines): a nice number in every large b = 2ℓ from two
   named hypotheses, axioms the standard three. An independent audit of that increment is running. Nothing about
   existence is recorded or published yet.
+- **Recorder, 2027-01-01 09:48 UTC (round 187):** Z12.22 recorded (a Lean theorem with two named hypotheses (audited), each proved on paper and refereed by AI referees; not a Lean proof of existence; no person has read the paper parts; no effective threshold; the hypotheses Z12.21 and Z12.11); Z12.21's level words now "each refereed twice", its restatement phrase made true, a dated bullet for the second referee of its major arcs; pointers Z12.10, Z12.11, Z12.12, Z12.13, Z12.19, Z12.20, Z12.21; OPEN (stamp; in work here nothing; item 3 rewritten with target (a) the two hypotheses and a new target (e), the next family; 3(d2) and two other sentences made true), DEAD-ENDS, RESULTS (one item, the not-claimed clause), README (the bullet beyond the family); publish.py: the Z12.22 files, the before-repairs exclusion, the ID; not pushed.
+
+- **Director, 09:58 UTC on 01-01.** Line 5 (E2L) closed at its result: Z12.22 published at `e39fd0e9` (at b = 2ℓ, ℓ ≢ 3 mod 5, every
+  large base has a nice number as a Lean theorem with two named hypotheses (audited), each proved on paper and refereed
+  by AI referees; not a Lean proof of existence; no person has read the paper parts; no effective threshold). The audit
+  accepted with reservations, no finding of the first rank; I read the audit and the recorder's whole diff, corrected
+  four places, and ran the pre- and post-publish checks (all pass). Next: the contributions watch and batch 20.
 
 ## 2026-12-31: daily cycle 52
 

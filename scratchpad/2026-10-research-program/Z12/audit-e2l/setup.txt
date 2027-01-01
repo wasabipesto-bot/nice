@@ -1,0 +1,27 @@
+E2L audit, setup and check A record (times from date -u on the machine named, in the same call).
+
+Build machine woken 2027-01-01T09:22:48Z (one call of the wake script, up after 44 s); hold file created 09:23:43Z.
+Own directories: ~/research/nice1-e2l-audit/ (sources, build, check files, logs), ~/research/nice1-e2l-audit-cmp/.
+
+A(1) the base, 09:23:49Z:
+  tree (read only): HEAD 984c6ba360c22b2838a71e676ae6dde73b4928b8, tree ecea8c00d4639acf009d154a65ac859a8f5d505e
+    (= the hash recorded by the second family audit); git status --porcelain 0 lines; git remote -v empty.
+  git archive 984c6ba -> arch/: tar sha256 5d33f20dc81a9fe7b2108a5c8b455ded1bf00532588156718a4ad56de8712f4b
+    (= the second family audit's), 522 files; diff -r against the base's src/: empty.
+  base END = build.log last line = "ALL-DONE 2026-12-30T19:12:20Z failures 0"; files under its build/ newer than END: 0
+    (and newer than build.log: 0); 522 .olean files.
+A(2) the two modules: copied from the builder's side folder; sha256
+    Common.lean 4c67cd1163b88c68146a39e9502de9aa0d2b4c57cd8fb9aa5c6057fffce611bf
+    TwoEll.lean 4a411aa9a5e0665c58f673434bc6bedc8feba844e97d5a714fb5933218ae0303
+  equal to the copies on ivory (port folder, work/e2l/Fam/).
+  LEAN_PATH (lean-e2l.sh) = the Mathlib packages of the base's leanpath.txt (copied), then OUR build/, then the base's
+    build/ (read only). Our build/Fam/ holds read-only symbolic links to the twelve Fam/*.olean of the base build (Lean
+    takes every Fam.* module from the first LEAN_PATH directory with a Fam/ folder) and our two new .olean files.
+    Neither the builders' build nor the side folder is on the path.
+  Fam.Common: 09:25:12Z exit 0, 42 s, 0 warnings, peak 6.34 GiB. Fam.TwoEll: 09:25:24Z exit 0, 8 s, 4 warnings
+    (unused hcut, hr in independent_bound_h1 line 50; exponent 120000 not evaluated line 139; exponent 1080 line 157),
+    peak 6.63 GiB. 0 "declaration uses 'sorry'". Lock, nice 10, 12 GiB cap, timeout 540 s, one compile per call.
+A(3) the increment: the side folder holds the two .lean files, the builder's check file, wrapper, logs and build/ only.
+  The tree is unchanged (clean at 984c6ba). The order file (outside the tree) has sha256 fd099e16fd3a2fc3..., 522 lines,
+  equal to the base's copy, and no line for the two modules: the increment is the two files; no order.txt line exists.
+  None of the 31 names declared by the two modules is declared anywhere in the 522 sources of the head (grep, 0 each).

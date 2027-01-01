@@ -1,0 +1,124 @@
+== Fam.Common
+=== wall 42.3 s, peak RSS 6.34 GiB (6644668 KiB), exit 0
+== Fam.TwoEll
+Fam/TwoEll.lean:50:5: warning: Variable name `hcut` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcut
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Fam/TwoEll.lean:50:23: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Fam/TwoEll.lean:139:69: warning: exponent 120000 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+Fam/TwoEll.lean:157:67: warning: exponent 1080 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+=== wall 7.5 s, peak RSS 6.63 GiB (6954308 KiB), exit 0
+== ProjNamesE2L
+project constants 18210; project modules 506
+ProjNamesE2L.lean:13:10: warning: Variable name `nm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _nm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+=== wall 7.2 s, peak RSS 6.64 GiB (6961004 KiB), exit 0
+== census.out
+parsed: names 349636 expressions 9384670 declarations 60058
+
+Niceness.Audit.Corollaries.every_large_base_F2: closure 58643 constants, 7155 project
+  A (old name) 0: []
+  B (type mentions an old name) 0: []
+  C (Nat.Prime and "= power" in type) 1: ['Niceness.C3.regular_cost']
+  hypotheses/family/structure present: ['CommonField', 'LowTransferBound', 'F2', 'SitesC']
+  Fam.* modules reached: ['Fam.Cast', 'Fam.Common', 'Fam.Low', 'Fam.NoSmall', 'Fam.Separate', 'Fam.TwoEll']
+
+Niceness.Audit.Corollaries.many_nice_F2: closure 58637 constants, 7149 project
+  A (old name) 0: []
+  B (type mentions an old name) 0: []
+  C (Nat.Prime and "= power" in type) 1: ['Niceness.C3.regular_cost']
+  hypotheses/family/structure present: ['CommonField', 'LowTransferBound', 'F2', 'SitesC']
+  Fam.* modules reached: ['Fam.Cast', 'Fam.Common', 'Fam.Low', 'Fam.NoSmall', 'Fam.Separate', 'Fam.TwoEll']
+
+Niceness.Audit.Corollaries.every_large_base_of_sitesC: closure 55401 constants, 4436 project
+  A (old name) 0: []
+  B (type mentions an old name) 0: []
+  C (Nat.Prime and "= power" in type) 0: []
+  hypotheses/family/structure present: ['SitesC']
+  Fam.* modules reached: ['Fam.Common', 'Fam.TwoEll']
+
+Niceness.Audit.Corollaries.many_nice_of_sitesC: closure 55395 constants, 4430 project
+  A (old name) 0: []
+  B (type mentions an old name) 0: []
+  C (Nat.Prime and "= power" in type) 0: []
+  hypotheses/family/structure present: ['SitesC']
+  Fam.* modules reached: ['Fam.Common', 'Fam.TwoEll']
+
+Niceness.Audit.Corollaries.sitesC_F2: closure 26697 constants, 3823 project
+  A (old name) 0: []
+  B (type mentions an old name) 0: []
+  C (Nat.Prime and "= power" in type) 1: ['Niceness.C3.regular_cost']
+  hypotheses/family/structure present: ['CommonField', 'LowTransferBound', 'F2', 'SitesC']
+  Fam.* modules reached: ['Fam.Cast', 'Fam.Common', 'Fam.Low', 'Fam.NoSmall', 'Fam.Separate', 'Fam.TwoEll']
+
+Niceness.Audit.Corollaries.eventual_bounds_of_sitesC: closure 55345 constants, 4384 project
+  A (old name) 0: []
+  B (type mentions an old name) 0: []
+  C (Nat.Prime and "= power" in type) 0: []
+  hypotheses/family/structure present: ['SitesC']
+  Fam.* modules reached: ['Fam.Common', 'Fam.TwoEll']
+
+Niceness.Audit.Low.exteriorSite_h1: closure 22305 constants, 1319 project
+  A (old name) 0: []
+  B (type mentions an old name) 0: []
+  C (Nat.Prime and "= power" in type) 0: []
+  hypotheses/family/structure present: ['LowTransferBound']
+  Fam.* modules reached: ['Fam.TwoEll']
+
+Niceness.Audit.Circle.common_of_character_budget: closure 18659 constants, 108 project
+  A (old name) 0: []
+  B (type mentions an old name) 0: []
+  C (Nat.Prime and "= power" in type) 0: []
+  hypotheses/family/structure present: []
+  Fam.* modules reached: ['Fam.Common']
+
+Niceness.Audit.Circle.discrepancy_of_original_budget: closure 49828 constants, 666 project
+  A (old name) 0: []
+  B (type mentions an old name) 0: []
+  C (Nat.Prime and "= power" in type) 0: []
+  hypotheses/family/structure present: []
+  Fam.* modules reached: ['Fam.Common']
+
+Niceness.Audit.Corollaries.sitesC_of_sites: closure 18309 constants, 259 project
+  A (old name) 9: ['Niceness.Audit.Circle.SparseEstimate', 'Niceness.Audit.Circle.commonAt_of_sparse', 'Niceness.Audit.Contour.SparseComparison', 'Niceness.Audit.Corollaries.Sites', 'Niceness.Audit.Corollaries.Sites.bridge', 'Niceness.Audit.Corollaries.Sites.mk', 'Niceness.Audit.Corollaries.sitesC_of_sites', 'Niceness.SparseWork.BridgeInput', 'Niceness.SparseWork.sparse_of_bridge']
+  B (type mentions an old name) 3: ['Niceness.Audit.Corollaries.Sites.band', 'Niceness.Audit.Corollaries.Sites.exterior', 'Niceness.Audit.Corollaries.Sites.upper']
+  C (Nat.Prime and "= power" in type) 0: []
+  hypotheses/family/structure present: ['SitesC']
+  Fam.* modules reached: ['Fam.Common', 'Fam.TwoEll']
+
+Niceness.Audit.Low.lowTransferBound_of_rate: closure 21563 constants, 504 project
+  A (old name) 3: ['Niceness.Audit.Low.TransferRate', 'Niceness.Audit.Low.high_first_of', 'Niceness.Audit.Low.lowTransferBound_of_rate']
+  B (type mentions an old name) 3: ['Niceness.Audit.Low.adjacent_of', 'Niceness.Audit.Low.block_step_of', 'Niceness.Audit.Low.transfer_of']
+  C (Nat.Prime and "= power" in type) 0: []
+  hypotheses/family/structure present: ['LowTransferBound']
+  Fam.* modules reached: ['Fam.Active', 'Fam.Tau', 'Fam.TwoEll']
+
+Niceness.Audit.Circle.commonAt_of_sparse: closure 16180 constants, 50 project
+  A (old name) 3: ['Niceness.Audit.Circle.SparseEstimate', 'Niceness.Audit.Circle.commonAt_of_sparse', 'Niceness.Audit.Contour.SparseComparison']
+  B (type mentions an old name) 0: []
+  C (Nat.Prime and "= power" in type) 0: []
+  hypotheses/family/structure present: []
+  Fam.* modules reached: ['Fam.Common']
+== projnames.tsv lines 18210 sha256 1e7adec5b2083c047f042adf4b7f8f9650cbb9f3e73f8a068cc32aa80dd07a67
+== sizes
+8.0M	~/research/nice1-e2l-audit
+496M	~/research/nice1-e2l-audit-cmp
+total 1720
+drwxr-xr-x 2 claude claude   4096 Jan  1 04:25 .
+drwxr-xr-x 3 claude claude   4096 Jan  1 04:24 ..
+-rw-r--r-- 1 claude claude 753784 Jan  1 04:25 Common.olean
+-rw-r--r-- 1 claude claude 957632 Jan  1 04:25 TwoEll.olean
+e533a95134549143d1743733c8f0da9b54bbbe56103a11fde081db7f0b2dc3e2  ~/research/nice1-e2l-audit/build/Fam/Common.olean
+5974eec7904921ad36425402c6374dce8fc5c00c5b589f81ab8e8ee82b068629  ~/research/nice1-e2l-audit/build/Fam/TwoEll.olean

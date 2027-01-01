@@ -1,0 +1,105 @@
+nanoda start 2027-01-01T09:30:55Z input sha256 bb77b2c7cfcfa270dfa882add32cbcf6780cf8e54e66eda541d1d72eacad6728
+theorem Niceness.Audit.Corollaries.every_large_base_F2 (hC :
+    Niceness.Audit.Corollaries.CommonField Niceness.Audit.Corollaries.F2)
+  (hL : Niceness.Audit.Low.LowTransferBound Niceness.Audit.Corollaries.F2) :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.Audit.Corollaries.F2 b → LE.le B b → Exists (fun (a : Nat) => Niceness.Nice b a)) :=
+  _
+
+theorem Niceness.Audit.Corollaries.many_nice_F2 (hC :
+    Niceness.Audit.Corollaries.CommonField Niceness.Audit.Corollaries.F2)
+  (hL : Niceness.Audit.Low.LowTransferBound Niceness.Audit.Corollaries.F2) :
+  Exists
+    (fun (B : Nat) =>
+    forall (b : Nat),
+    Membership.mem Niceness.Audit.Corollaries.F2 b → LE.le B b → LE.le
+      (HMul.hMul (OfNat.ofNat 11) (Niceness.Audit.mainTerm b))
+      (HMul.hMul (OfNat.ofNat 25) (Nat.cast (List.length (Niceness.niceList b))))) :=
+  _
+
+def Niceness.Audit.Corollaries.CommonField (Φ : Niceness.BaseFamily) : Sort 0 :=
+  forall (p : Niceness.Audit.Joint.Params),
+  Eq (Niceness.Audit.Joint.Params.C₀ p) Niceness.SparseWork.rate → LT.lt (OfNat.ofNat 0)
+      (Niceness.Audit.Joint.Params.η p) →
+  LE.le (Niceness.Audit.Joint.Params.η p) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 20)) → Exists
+    (fun (ρ : Real) =>
+    Exists
+      (fun (c₁ : Real) =>
+      And (LT.lt (OfNat.ofNat 0) ρ)
+        (And (LE.le ρ (OfNat.ofNat 1))
+          (And
+            (LT.lt (HAdd.hAdd (HMul.hMul (HDiv.hDiv ρ (OfNat.ofNat 2)) (Real.log (HDiv.hDiv (OfNat.ofNat 2) ρ))) ρ)
+              c₁) (Niceness.Audit.Circle.CommonEstimateAt Φ p ρ c₁)))))
+
+def Niceness.Audit.Low.LowTransferBound (Φ : Niceness.BaseFamily) : Sort 0 :=
+  Exists
+    (fun (B₀ : Nat) =>
+    forall (b : Nat),
+    Membership.mem Φ b → LE.le B₀ b → (forall (g : Nat),
+    LE.le (OfNat.ofNat 1152) g → LE.le (HMul.hMul (OfNat.ofNat 8) g) b → (forall (t :
+        Niceness.Audit.Joint.Target b),
+    Or (Eq t Option.none) (Even b) → Niceness.Audit.Low.HighLaw g (OfNat.ofNat 1152) t → (forall (j : Nat),
+      LE.le (OfNat.ofNat 974) j → LE.le j (OfNat.ofNat 1152) → LE.le
+        (abs (HSub.hSub (Niceness.Audit.Low.normalized (Niceness.Audit.Joint.inventory b t) j) (OfNat.ofNat 1)))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100))) →
+    LE.le
+      (abs
+        (HSub.hSub (Niceness.Audit.Low.mixed (Niceness.Audit.Joint.inventory b t) g g)
+          (Niceness.Audit.Low.mixed (Niceness.Audit.Joint.inventory b t) g (OfNat.ofNat 1152))))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Finset.card (Niceness.A b))))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 1000))))))
+
+def Niceness.Audit.Corollaries.F2 :
+  Niceness.BaseFamily :=
+  Niceness.BaseFamily.mk
+    (Set.ofPred
+      (fun (b : Nat) =>
+      Exists
+        (fun (l : Nat) =>
+        And (Nat.Prime l)
+          (And (Ne l (OfNat.ofNat 2))
+            (And (Ne (HMod.hMod l (OfNat.ofNat 5)) (OfNat.ofNat 3))
+              (And (Eq b (HMul.hMul (OfNat.ofNat 2) l)) (LE.le (OfNat.ofNat 8) b))))))) _ _ _
+
+def Niceness.Audit.Circle.CommonEstimateAt (Φ : Niceness.BaseFamily) (p : Niceness.Audit.Joint.Params)
+  (a._@._internal._hyg.0 a._@._internal._hyg.0 : Real) :
+  Sort 0 :=
+  Exists
+    (fun (N : Nat) =>
+    forall (b : Nat),
+    Membership.mem Φ b → LE.le N b → Niceness.Audit.Contour.CommonComparison (Niceness.Audit.Circle.functional p b)
+      Niceness.Audit.Circle.Phased a._@._internal._hyg.0 a._@._internal._hyg.0)
+
+def Niceness.Audit.Contour.CommonComparison.{u_1} :
+  forall {α : Type u_1} {b : Nat},
+  Niceness.Audit.Contour.Discrepancy b α → ((α → Complex) → Sort 0) → Real → Real → Sort 0 :=
+  fun {α : Type u_1} {b : Nat} (D : Niceness.Audit.Contour.Discrepancy b α) (Character : (α → Complex) → Sort 0)
+    (ρ c₁ : Real) =>
+  forall (f : Fin b → α → Complex),
+  (forall (i : Fin b), Niceness.Audit.Contour.Bounded (f i)) → (forall (χ : α → Complex),
+  Character χ → (forall (T : Finset (Fin b)),
+  LE.le (Nat.cast (Finset.card T)) (HMul.hMul ρ (Nat.cast b)) → (forall (i : Fin b),
+    Not (Membership.mem T i) → Eq (f i) χ) →
+  LE.le (Norm.norm (DFunLike.coe D (Niceness.Audit.Contour.wordProduct f)))
+    (Real.exp (HMul.hMul (Neg.neg c₁) (Nat.cast b)))))
+
+def Niceness.Nice (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  Niceness.Pandigital n (Niceness.word n (OfNat.ofNat 2) (OfNat.ofNat 3) a._@._internal._hyg.0)
+
+def Niceness.Pandigital (b : Nat) (a._@._internal._hyg.0 : List Nat) : Sort 0 :=
+  List.Perm a._@._internal._hyg.0 (List.range b)
+
+def Niceness.word (b e₁ x._@.Init.Data.List.Basic.527151790._hygCtx._hyg.14 a._@._internal._hyg.0 : Nat) : List Nat :=
+  HAppend.hAppend (Nat.digits b (HPow.hPow a._@._internal._hyg.0 e₁))
+    (Nat.digits b (HPow.hPow a._@._internal._hyg.0 x._@.Init.Data.List.Basic.527151790._hygCtx._hyg.14))
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 60058 declarations with no errors
+nanoda exit 0 end 2027-01-01T09:31:54Z

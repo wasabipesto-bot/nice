@@ -156,6 +156,16 @@ number of distinct values among the base-b digits of n² and n³.
   with v₂(b) = 1 included unless K ≤ 2, which the statement neither asserts nor excludes. Built on contributed Lean by Lumen
   (`contrib/lumen/band-ratio/`, `joint-retention/`, `linear-guard/`). [`Z12/AUDIT-FAM.md`](Z12/AUDIT-FAM.md),
   [`Z12/AUDIT-FAM2.md`](Z12/AUDIT-FAM2.md).
+- **At b = 2ℓ, conditionally (Z12.22).** There is a B such that every b = 2ℓ ≥ B (ℓ an odd prime, ℓ ≢ 3 mod 5) has a nice
+  number, and at least 11/25 of M(b) many, IF two named hypotheses hold: the common-character sparse comparison at the
+  budget the restated consumer needs (Z12.21, `Z12/S2L-A2-MINOR.md`) and the weighted low-to-high drift bound (Theorem N8,
+  Z12.11, `Z12/N8-LOW-TRANSFER.md`). Lean: `Niceness.Audit.Corollaries.every_large_base_F2`, `many_nice_F2`; a Lean theorem
+  with two named hypotheses (audited), each proved on paper and refereed by AI referees; not a Lean proof of existence; no
+  person has read the paper parts; no effective threshold (audited once, by an AI agent that took no part in the work: the
+  two modules recompiled on the second family audit's build, the three standard axioms, nanoda "Checked 60058 declarations
+  with no errors"). Of the hypotheses: Z12.21 proved on paper; refereed by AI referees (the major arcs, the minor arcs and
+  the assembly each twice); not in Lean; Z12.11 proved on paper, refereed twice, not in Lean. The sources are not published.
+  [`Z12/AUDIT-E2L.md`](Z12/AUDIT-E2L.md), [`Z12/S2L-E1-EXISTENCE.md`](Z12/S2L-E1-EXISTENCE.md).
 - **Problem.** The outside Lean proof of Stoyell's conjecture 1 (perfperfperf, 2026-12-23) shows existence for b = 2^k (k ≥ 3,
   4 ∤ k). This is that proof generalised in place to every admissible prime power, by AI agents of this program on the lemmas
   of our note N2 (`Z12/N2-ODD-PRIME-POWERS.md`).
@@ -165,11 +175,9 @@ number of distinct values among the base-b digits of n² and n³.
   and the independent checker nanoda ("Checked 60093 declarations with no errors" in the second audit). Checked by machine
   only. The modified sources are not published; they are identified by commit and patch hash in the audits.
 - **Not claimed.** A threshold one can compute with (the proof's is at least 2^120000; K, B, M not numbers) or any nice number
-  exhibited; any base with a whole prime-power component below K, b = 2ℓ first (why the same proof stops there:
+  exhibited; any base with a whole prime-power component below K unconditionally, b = 2ℓ first (why the same proof stops there:
   `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N7-CONSUMERS.md`; reduced on paper to one statement: `Z12/N10-ASSEMBLY.md`, with the
   hypothesis corrected in `Z12/N9-SPARSE-COMPARISON.md`; the one route found to it through the package's rows blocked:
-  `Z12/N11-ODD-FAMILY.md`; that statement proved on paper by another route at the budget the consumer needs, the consumer's
-  restatement in work and not refereed, so nothing about existence there follows: `Z12/S2L-A2-MINOR.md`, Z12.21, proved on paper;
-  refereed by AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean); anything at
+  `Z12/N11-ODD-FAMILY.md`; that statement proved on paper by another route at the budget the consumer needs and used as the first hypothesis of the conditional statement above: `Z12/S2L-A2-MINOR.md`, Z12.21, proved on paper; refereed by AI referees (the major arcs, the minor arcs and the assembly each twice); not in Lean); anything at
   b ≡ 3 (mod 4) or b ≡ 1 (mod 5); any reading of the added proof lines by a person.
 - **Start.** [`Z12/AUDIT-N5B.md`](Z12/AUDIT-N5B.md), "The theorem in one sentence" and "Reservations" (32 lines).

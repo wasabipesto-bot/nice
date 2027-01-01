@@ -1,0 +1,45 @@
+== Common.lean: 252 lines
+  'import': code 1 [1]; comment 0 []; string 0
+  'noncomputable': code 1 [10]; comment 0 []; string 0
+  'open': code 2 [13, 158]; comment 0 []; string 0
+  'variable': code 2 [15, 157]; comment 0 []; string 0
+  declarations (kind name line):
+    def CommonComparison 18
+    def sparseWeight 24
+    theorem near_bound_budget 29
+    theorem sparseWeight_le 107
+    theorem common_of_split_budget 134
+    def CommonEstimateAt 161
+    theorem budget_tilt 165
+    theorem common_of_character_budget 172
+    theorem discrepancy_of_original_budget 233
+    theorem commonAt_of_sparse 244
+  namespace/section/end lines: 11 namespace Niceness.Audit.Contour; 154 end Niceness.Audit.Contour; 156 namespace Niceness.Audit.Circle; 252 end Niceness.Audit.Circle
+== TwoEll.lean: 314 lines
+  'import': code 3 [1, 2, 3]; comment 0 []; string 0
+  'noncomputable': code 1 [13]; comment 0 []; string 0
+  'open': code 2 [15, 168]; comment 0 []; string 0
+  'where': code 4 [176, 200, 263, 298]; comment 0 []; string 0
+  declarations (kind name line):
+    def LowTransferBound 19
+    theorem lowTransferBound_of_rate 27
+    theorem independent_bound_h1 49
+    theorem exterior_h1 73
+    theorem exterior_bound_h1 104
+    theorem exteriorSite_h1 124
+    theorem inventory_start_upto 152
+    def CommonField 171
+    structure SitesC 176
+    theorem budget_lt_hundred 184
+    theorem density_le_one 193
+    theorem sitesC_of_sites 200
+    theorem eventual_bounds_of_sitesC 210
+    theorem many_nice_of_sitesC 229
+    theorem every_large_base_of_sitesC 239
+    def F2 263
+    theorem mem_F2 276
+    theorem F2_component 280
+    theorem sitesC_F2 298
+    theorem every_large_base_F2 306
+    theorem many_nice_F2 310
+  namespace/section/end lines: 14 namespace Niceness.Audit.Low; 165 end Niceness.Audit.Low; 167 namespace Niceness.Audit.Corollaries; 314 end Niceness.Audit.Corollaries

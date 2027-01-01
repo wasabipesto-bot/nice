@@ -476,13 +476,14 @@ recorded as what they are: our routes, and why they failed.
   odd n, to a class mod 2^j, or to n coprime to b: none removes the 2-adic estimate, a mixed diagonal survives (Z12.14) [P];
   (5) the route through the package's rows: blocked by a worst-case digit statement (of order b/ln b base-2ℓ digits of every c·ℓ^f
   away from a common value) where only logarithmic bounds were found (Z12.14; blocked, not refuted) [J]. Everything else on the
-  path has a replacement on paper or needs none (Z12.12), and the common-character form of the sparse comparison is now proved on
-  paper by another route, full-word major and minor arcs, at the budget the consumer needs (Z12.21; proved on paper; refereed by
-  AI referees (the major arcs once, the minor arcs and the assembly twice); not in Lean; the consumer's restatement is in work and
-  not refereed; nothing about existence at b = 2ℓ is proved); the five routes above stay closed or blocked as written. What is
-  left on this path for existence at b = 2ℓ: the consumer's restatement and the exterior step through Z12.11, each written and
-  refereed (in work); the digit statement would reopen route (5) ([`OPEN.md`](OPEN.md),
-  high-value item 3).
+  path has a replacement on paper or needs none (Z12.12); the five routes above stay closed or blocked as written. The proof was
+  restated at the two places instead (Z12.22: a Lean theorem with two named hypotheses (audited), each proved on paper and
+  refereed by AI referees; not a Lean proof of existence; no person has read the paper parts; no effective threshold): the
+  consumer with a budget parameter and the common-character form of the comparison as a hypothesis, proved on paper by full-word
+  major and minor arcs (Z12.21; proved on paper; refereed by AI referees (the major arcs, the minor arcs and the assembly each
+  twice); not in Lean), and the exterior step with the weighted transfer as a hypothesis, proved on paper (Z12.11, refereed twice;
+  the compiled transfer-rate predicate is false at every b = 2ℓ). The digit statement would reopen route (5)
+  ([`OPEN.md`](OPEN.md), high-value item 3).
   `Z12/N6-NOT-PRIME-POWERS.md`, `Z12/N6-REFEREE.md`, `Z12/N7-CONSUMERS.md`, `Z12/N7-REFEREE.md`, `Z12/N8-LOW-TRANSFER.md`,
   `Z12/N8-REFEREE.md`, `Z12/N10-ASSEMBLY.md`, `Z12/N10-REFEREE.md`, `Z12/N9-SPARSE-COMPARISON.md`, `Z12/N9-REFEREE.md`,
   `Z12/N11-ODD-FAMILY.md`, `Z12/N11-REFEREE.md`.

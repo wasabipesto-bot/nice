@@ -4,6 +4,16 @@ Author leg, 2027-01-01. Labels: **[P]** proved here; **[L]** read in the Lean te
 (entry named); **[R]** read in a report and agreed; **[J]** judgement. Check script and output: `Z12/s2l-e1/checks.py`,
 `checks.out` (arithmetic only, seconds, nice 19). No Lean was run. F₂ = {b = 2ℓ : ℓ an odd prime, ℓ ≢ 3 mod 5, b ≥ 8}.
 
+**Note added by the research coordinator on 2027-01-01, 09:42 UTC (what changed after this text was written and refereed;
+the text below is left as written).** (1) Parts 3 and 4 and the assembly of Part 5 are now compiled as two Lean modules on
+the family tree and audited (`Z12/AUDIT-E2L.md`): the Lean theorem takes two named hypotheses, the field CF of Part 2 at
+F₂ and the conclusion of Theorem N8 at F₂, and gives Theorem E. So where the text below says "not in Lean" of Parts 3–4,
+read "in Lean since, as an implication from those two hypotheses". (2) Part 2 (Theorem 20′ gives CF) and the two
+hypotheses themselves stay on paper. (3) Both inputs were refereed once more the same day: the major arcs under (H1)
+(`Z12/S2L-A1-REFEREE-2.md`) and Theorem N8 (`Z12/N8-REFEREE-2.md`); no statement changed. So where the table below says
+"one full referee" for A1 and "one referee" for N8, read "two". (4) Nothing else changes: no effective threshold; no
+person has read any of it; the record is entry Z12.22 of `EXPERIMENTS.md`.
+
 **Limits first.**
 - **The proof closes on paper**, given (H1) Theorem 20′, (H2) Theorem N8 and (H3) the compiled family tree. I found no
   step that fails. Two points differ from the lead this leg was given:

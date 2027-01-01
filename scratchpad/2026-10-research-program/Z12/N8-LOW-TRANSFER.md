@@ -241,3 +241,23 @@ Lean; the public working copy only read (no git command); nothing sent. Nothing 
    `decouple_relative` with its family hypothesis not examined; `block_step` open). The start-estimate range is now
    974 ≤ j ≤ 1152 (a new use; Lean uses 1152 only). `inventory_low` lies outside the closure (the referee's reading).
 - Disputed: none.
+
+## 10. Notes after the second referee (added by the research coordinator on 2027-01-01, 09:42 UTC, from `Z12/N8-REFEREE-2.md`; no statement changed)
+
+The second referee re-derived Theorem N8 independently and found no false step and no gap. Its four corrections, all of
+presentation (the text above is left as the author and the first round wrote it):
+
+1. (C1) N8 uses the start estimate only as an upper bound, ρ_j(ν) ≤ 101/100 for 974 ≤ j ≤ 1152, and `HighLaw` only as
+   high ≤ (21/20)a, at μ = ν and at μ = ν − counts(lowWord j x) of size b − 2j. The two-sided forms are what the compiled
+   lemmas give; N8 needs the upper halves only.
+2. (C2) The bootstrap is an induction on the running maximum M(i) = max(M(i−1), Φ(i)) ≤ (1 + κ_i)M(i−1) + W(E₁ + E₁′),
+   with base M(1152) ≤ 1.0605a and Π(1 + κ_i) ≤ exp(1.02·10^(−12)). It is not circular: step i uses Φ only at depths
+   ≤ i − 1.
+3. (C3) In the capped range there are at most b/8 < 2^(2N−1) steps, so the total at N = 4096 is at most 2^(−1996.0). The
+   value 2^(−1994.0) in §9 item 3 counts 2^(2N+1) steps: true, and weaker.
+4. (C4) The compiled line h₁ of `independent_bound` asks 2a·(1/1000); 0.035a is only the slack of its closing inequality
+   (0.1 − 0.055 − 0.01). Where §0 and §1 say the consumer needs 0.035a, read "the Lean line asks 2a/1000; the closing
+   arithmetic would tolerate 0.035a". N8's bound (10^(−10)a as stated, about 1.1·10^(−12)a by the referee) meets both.
+
+Since then: the exterior step that takes this theorem's conclusion as a hypothesis is compiled (entry Z12.22 of
+`EXPERIMENTS.md`; the hypothesis itself, this theorem, is not in Lean).

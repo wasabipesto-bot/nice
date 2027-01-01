@@ -1,0 +1,800 @@
+Corollaries.every_large_base_F2 : Corollaries.CommonField Corollaries.F2 →
+  Low.LowTransferBound Corollaries.F2 → ∃ B, ∀ b ∈ Corollaries.F2, B ≤ b → ∃ n, Nice b n
+Corollaries.many_nice_F2 : Corollaries.CommonField Corollaries.F2 →
+  Low.LowTransferBound Corollaries.F2 → ∃ B, ∀ b ∈ Corollaries.F2, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+@Corollaries.every_large_base_of_sitesC : ∀ {Φ : BaseFamily}, Corollaries.SitesC Φ → ∃ B, ∀ b ∈ Φ, B ≤ b → ∃ n, Nice b n
+@Corollaries.many_nice_of_sitesC : ∀ {Φ : BaseFamily},
+  Corollaries.SitesC Φ → ∃ B, ∀ b ∈ Φ, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+@Corollaries.sitesC_of_sites : ∀ {Φ : BaseFamily}, Corollaries.Sites Φ → Corollaries.SitesC Φ
+Corollaries.sitesC_F2 : Corollaries.CommonField Corollaries.F2 →
+  Low.LowTransferBound Corollaries.F2 → Corollaries.SitesC Corollaries.F2
+@Corollaries.eventual_bounds_of_sitesC : ∀ {Φ : BaseFamily},
+  Corollaries.SitesC Φ → ∃ B, ∀ b ∈ Φ, B ≤ b → ∀ (t : Joint.Target b), t = none ∨ Even b → ∃ p, Joint.Bounds p b t
+@Low.exteriorSite_h1 : ∀ {Φ : BaseFamily},
+  Low.LowTransferBound Φ →
+    (∃ B₀,
+        ∀ b ∈ Φ,
+          B₀ ≤ b →
+            ∀ (t : Joint.Target b),
+              t = none ∨ Even b →
+                ∀ (j : ℕ), 974 ≤ j → j ≤ 1152 → |Low.normalized (Joint.inventory b t) j - 1| ≤ 1 / 100) →
+      Low.ExteriorSite Φ
+@Low.independent_bound_h1 : ∀ {b g : ℕ},
+  512 ≤ b →
+    1152 ≤ g →
+      8 * g ≤ b →
+        ∀ {t : Joint.Target b},
+          t = none ∨ Even b →
+            |Low.normalized (Joint.inventory b t) 1152 - 1| ≤ 1 / 100 →
+              Low.HighLaw g 1152 t →
+                |Low.mixed (Joint.inventory b t) g g - Low.mixed (Joint.inventory b t) g 1152| ≤
+                    2 * ↑(A b).card * (1 / 1000) →
+                  |Low.mixed (Joint.inventory b t) g g - ↑(A b).card| ≤ ↑(A b).card / 10
+@Low.exterior_h1 : ∀ {Φ : BaseFamily} {b : ℕ} {p : Joint.Params},
+  0 ≤ p.η →
+    p.η ≤ 1 / 20 →
+      b ∈ Φ →
+        512 ≤ b →
+          1152 ≤ Joint.guard p b →
+            ∀ {t : Joint.Target b},
+              t = none ∨ Even b →
+                |Low.normalized (Joint.inventory b t) 1152 - 1| ≤ 1 / 100 →
+                  Low.HighLaw (Joint.guard p b) 1152 t →
+                    |Low.mixed (Joint.inventory b t) (Joint.guard p b) (Joint.guard p b) -
+                            Low.mixed (Joint.inventory b t) (Joint.guard p b) 1152| ≤
+                        2 * ↑(A b).card * (1 / 1000) →
+                      5 * |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+                        Joint.expectedInjections b (Joint.exteriorSize p b)
+@Low.exterior_bound_h1 : ∀ {Φ : BaseFamily} {b s : ℕ} {p : Joint.Params},
+  0 ≤ p.η →
+    p.η ≤ 1 / 20 →
+      b ∈ Φ →
+        (∀ (g : ℕ),
+            1152 ≤ g →
+              8 * g ≤ b →
+                ∀ (t : Joint.Target b),
+                  t = none ∨ Even b →
+                    Low.HighLaw g 1152 t →
+                      (∀ (j : ℕ), 974 ≤ j → j ≤ 1152 → |Low.normalized (Joint.inventory b t) j - 1| ≤ 1 / 100) →
+                        |Low.mixed (Joint.inventory b t) g g - Low.mixed (Joint.inventory b t) g 1152| ≤
+                          2 * ↑(A b).card * (1 / 1000)) →
+          120000 ≤ s →
+            2 ^ s ≤ b →
+              3840 ≤ Joint.guard p b →
+                ∀ (t : Joint.Target b),
+                  t = none ∨ Even b →
+                    (∀ (j : ℕ), 974 ≤ j → j ≤ 1152 → |Low.normalized (Joint.inventory b t) j - 1| ≤ 1 / 100) →
+                      5 * |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+                        Joint.expectedInjections b (Joint.exteriorSize p b)
+@Low.inventory_start_upto : ∀ {b : ℕ},
+  2 ^ 1080 ≤ b →
+    ∀ {q : ℕ},
+      q ∈ b.primeFactors →
+        q ≠ 2 →
+          b ≤ (q ^ b.factorization q) ^ 10 →
+            ∀ (t : Joint.Target b),
+              t = none ∨ Even b → ∀ j ≤ 1152, |Low.normalized (Joint.inventory b t) j - 1| ≤ 1 / 100
+@Low.lowTransferBound_of_rate : ∀ {Φ : BaseFamily},
+  (∃ B₀, ∀ b ∈ Φ, B₀ ≤ b → ∃ N, 0 < N ∧ 1000 * b ≤ N ∧ Low.TransferRate b N) → Low.LowTransferBound Φ
+@Circle.common_of_character_budget : ∀ {Φ : BaseFamily} {p : Joint.Params} {ρ c₁ : ℝ},
+  0 < ρ →
+    ρ ≤ 1 →
+      ρ / 2 * Real.log (2 / ρ) + ρ < c₁ →
+        Circle.CommonEstimateAt Φ p ρ c₁ → Circle.FarEstimate Φ p → Circle.ManyEstimates Φ p → Circle.CommonEstimate Φ p
+@Circle.discrepancy_of_original_budget : ∀ {Φ : BaseFamily} {p : Joint.Params},
+  1 ≤ p.C₀ →
+    0 ≤ p.η →
+      p.η ≤ 1 / 20 →
+        ∀ {ρ c₁ : ℝ},
+          0 < ρ →
+            ρ ≤ 1 →
+              ρ / 2 * Real.log (2 / ρ) + ρ < c₁ →
+                Circle.CommonEstimateAt Φ p ρ c₁ → Circle.ActualFar Φ → Circle.ActualMany Φ → Joint.Discrepancy Φ p
+@Circle.commonAt_of_sparse : ∀ {Φ : BaseFamily} {p : Joint.Params} {ρ : ℝ},
+  Circle.SparseEstimate Φ p ρ → Circle.CommonEstimateAt Φ p ρ 100
+@Contour.near_bound_budget : ∀ {α : Type u_1} {b : ℕ} {D : Contour.Discrepancy b α} {Character Small : (α → ℂ) → Prop}
+  {ρ c₁ A : ℝ},
+  Contour.CommonComparison D Character ρ c₁ →
+    Contour.ManySmall D Small (ρ / 2) A →
+      ∀ {f : Fin b → α → ℂ},
+        (∀ (i : Fin b), Contour.Bounded (f i)) →
+          ∀ {T : Finset (Fin b)},
+            ↑T.card ≤ ρ / 2 * ↑b →
+              ∀ {χ w : α → ℂ},
+                Contour.Bounded χ →
+                  Character χ →
+                    Contour.Bounded w →
+                      Small w →
+                        (∀ i ∉ T, ∀ (d : α), f i d = χ d + 2 * w d) →
+                          ‖D (Contour.wordProduct f)‖ ≤
+                            Contour.sparseWeight b (ρ / 2) * Real.exp (-c₁ * ↑b) + 3 ^ b * Real.exp (-A * ↑b)
+@Contour.sparseWeight_le : ∀ {σ : ℝ},
+  0 < σ → σ ≤ 1 → ∀ (b : ℕ), Contour.sparseWeight b σ ≤ Real.exp ((σ * Real.log (1 / σ) + 2 * σ) * ↑b)
+@Contour.common_of_split_budget : ∀ {α : Type u_1} {b : ℕ} {D : Contour.Discrepancy b α}
+  {Character Small : (α → ℂ) → Prop} {ρ ρ₁ c c₁ A : ℝ},
+  ρ₁ ≤ ρ / 2 →
+    Contour.sparseWeight b (ρ / 2) * Real.exp (-c₁ * ↑b) + 3 ^ b * Real.exp (-A * ↑b) ≤ Real.exp (-c * ↑b) →
+      Contour.CommonComparison D Character ρ c₁ →
+        Contour.ManySmall D Small (ρ / 2) A →
+          (∀ (u : α → ℂ),
+              Contour.Bounded u →
+                (∃ χ w,
+                    Contour.Bounded χ ∧ Character χ ∧ Contour.Bounded w ∧ Small w ∧ ∀ (d : α), u d = χ d + 2 * w d) ∨
+                  ∀ (f : Fin b → α → ℂ),
+                    (∀ (i : Fin b), Contour.Bounded (f i)) →
+                      ∀ (T : Finset (Fin b)),
+                        ↑T.card ≤ ρ₁ * ↑b → (∀ i ∉ T, f i = u) → ‖D (Contour.wordProduct f)‖ ≤ Real.exp (-c * ↑b)) →
+            Contour.CommonMask D ρ₁ c
+'Niceness.Audit.Corollaries.every_large_base_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.every_large_base_of_sitesC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice_of_sitesC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.sitesC_of_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.sitesC_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.eventual_bounds_of_sitesC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.exteriorSite_h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.independent_bound_h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.exterior_h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.exterior_bound_h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.inventory_start_upto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.lowTransferBound_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Circle.common_of_character_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Circle.discrepancy_of_original_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Circle.commonAt_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Contour.near_bound_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Contour.sparseWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Contour.common_of_split_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Circle.CommonEstimateAt : BaseFamily → Joint.Params → ℝ → ℝ → Prop
+@Contour.CommonComparison : {α : Type u_1} → {b : ℕ} → Contour.Discrepancy b α → ((α → ℂ) → Prop) → ℝ → ℝ → Prop
+Contour.sparseWeight : ℕ → ℝ → ℝ
+'Niceness.Audit.Circle.CommonEstimateAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Contour.CommonComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Contour.sparseWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.CommonField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.LowTransferBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.F2' depends on axioms: [propext, Quot.sound]
+def Niceness.Audit.Corollaries.CommonField : BaseFamily → Prop :=
+fun Φ =>
+  ∀ (p : Joint.Params),
+    p.C₀ = SparseWork.rate →
+      0 < p.η →
+        p.η ≤ 1 / 20 → ∃ ρ c₁, 0 < ρ ∧ ρ ≤ 1 ∧ ρ / 2 * Real.log (2 / ρ) + ρ < c₁ ∧ Circle.CommonEstimateAt Φ p ρ c₁
+def Niceness.Audit.Circle.CommonEstimateAt : BaseFamily → Joint.Params → ℝ → ℝ → Prop :=
+fun Φ p ρ c₁ => ∃ N, ∀ b ∈ Φ, N ≤ b → Contour.CommonComparison (Circle.functional p b) Circle.Phased ρ c₁
+def Niceness.Audit.Contour.CommonComparison.{u_1} : {α : Type u_1} →
+  {b : ℕ} → Contour.Discrepancy b α → ((α → ℂ) → Prop) → ℝ → ℝ → Prop :=
+fun {α} {b} D Character ρ c₁ =>
+  ∀ (f : Fin b → α → ℂ),
+    (∀ (i : Fin b), Contour.Bounded (f i)) →
+      ∀ (χ : α → ℂ),
+        Character χ →
+          ∀ (T : Finset (Fin b)),
+            ↑T.card ≤ ρ * ↑b → (∀ i ∉ T, f i = χ) → ‖D (Contour.wordProduct f)‖ ≤ Real.exp (-c₁ * ↑b)
+def Niceness.Audit.Contour.Bounded.{u_1} : {α : Type u_1} → (α → ℂ) → Prop :=
+fun {α} u => ∀ (d : α), ‖u d‖ ≤ 1
+def Niceness.Audit.Contour.wordProduct.{u_1} : {α : Type u_1} → {b : ℕ} → (Fin b → α → ℂ) → (Fin b → α) → ℂ :=
+fun {α} {b} f x => ∏ i, f i (x i)
+@[reducible] def Niceness.Audit.Contour.Discrepancy.{u_2} : ℕ → Type u_2 → Type (max u_2 0) :=
+fun b α => ((Fin b → α) → ℂ) →ₗ[ℂ] ℂ
+def Niceness.Audit.Circle.Phased : {b : ℕ} → (Fin b → ℂ) → Prop :=
+fun {b} χ => ∃ ξ β, ‖ξ‖ = 1 ∧ ∀ (i : Fin b), χ i = ξ * Complex.exp (↑(β * ↑↑i) * Complex.I)
+def Niceness.Audit.Circle.functional : Joint.Params → (b : ℕ) → Circle.Test b :=
+fun p b =>
+  {
+    toFun := fun f =>
+      (∑ n ∈ A b, f (Circle.sample b (word b 2 3 n)) -
+          ∑ n ∈ A b,
+            ∑ z ∈ Joint.strings p b n, ↑(Joint.weight p b n z) * f (Circle.sample b (Joint.rewritten p b n z))) /
+        ↑(A b).card,
+    map_add' := ⋯, map_smul' := ⋯ }
+@[reducible] def Niceness.Audit.Circle.Test : ℕ → Type :=
+fun b => Contour.Discrepancy b (Fin b)
+structure Niceness.Audit.Joint.Params : Type
+number of parameters: 0
+fields:
+  Niceness.Audit.Joint.Params.C₀ : ℝ
+  Niceness.Audit.Joint.Params.η : ℝ
+constructor:
+  Niceness.Audit.Joint.Params.mk (C₀ η : ℝ) : Joint.Params
+def Niceness.SparseWork.rate : ℝ :=
+100000001
+def Niceness.Audit.Low.LowTransferBound : BaseFamily → Prop :=
+fun Φ =>
+  ∃ B₀,
+    ∀ b ∈ Φ,
+      B₀ ≤ b →
+        ∀ (g : ℕ),
+          1152 ≤ g →
+            8 * g ≤ b →
+              ∀ (t : Joint.Target b),
+                t = none ∨ Even b →
+                  Low.HighLaw g 1152 t →
+                    (∀ (j : ℕ), 974 ≤ j → j ≤ 1152 → |Low.normalized (Joint.inventory b t) j - 1| ≤ 1 / 100) →
+                      |Low.mixed (Joint.inventory b t) g g - Low.mixed (Joint.inventory b t) g 1152| ≤
+                        2 * ↑(A b).card * (1 / 1000)
+def Niceness.Audit.Low.HighLaw : {b : ℕ} → ℕ → ℕ → Joint.Target b → Prop :=
+fun {b} g T t => ∀ μ ≤ Joint.inventory b t, b ≤ Low.size μ + 2 * T → |Low.high μ g - ↑(A b).card| ≤ ↑(A b).card / 20
+def Niceness.Audit.Low.high : {b : ℕ} → (Fin b → ℕ) → ℕ → ℝ :=
+fun {b} ν g => (∑ n ∈ A b, Low.weight ν (Low.heads b g n)) / Exterior.mass (Low.size ν) b (2 * g)
+def Niceness.Audit.Low.mixed : {b : ℕ} → (Fin b → ℕ) → ℕ → ℕ → ℝ :=
+fun {b} ν g d => Low.independent ν g d / Exterior.mass (Low.size ν) b (2 * g + 2 * d)
+def Niceness.Audit.Low.normalized : {b : ℕ} → (Fin b → ℕ) → ℕ → ℝ :=
+fun {b} ν d => Low.mean ν d / Exterior.mass (Low.size ν) b (2 * d)
+def Niceness.Audit.Joint.inventory : (b : ℕ) → Joint.Target b → Fin b → ℕ :=
+fun b t i =>
+  match t with
+  | none => 1
+  | some u => Joint.qty (↑u).1 (↑u).2 ↑i
+@[reducible] def Niceness.Audit.Joint.Target : ℕ → Type :=
+fun b => Option ↥(swaps b)
+def Niceness.Audit.Corollaries.F2 : BaseFamily :=
+{ carrier := {b | ∃ l, Nat.Prime l ∧ l ≠ 2 ∧ l % 5 ≠ 3 ∧ b = 2 * l ∧ 8 ≤ b}, mod_four := Corollaries.F2._proof_3,
+  mod_five := Corollaries.F2._proof_4, eight_le := Corollaries.F2._proof_5 }
+structure Niceness.BaseFamily : Type
+number of parameters: 0
+fields:
+  Niceness.BaseFamily.carrier : Set ℕ
+  Niceness.BaseFamily.mod_four : ∀ b ∈ self.carrier, b % 4 ≠ 3
+  Niceness.BaseFamily.mod_five : ∀ b ∈ self.carrier, b % 5 ≠ 1
+  Niceness.BaseFamily.eight_le : ∀ b ∈ self.carrier, 8 ≤ b
+constructor:
+  Niceness.BaseFamily.mk (carrier : Set ℕ) (mod_four : ∀ b ∈ carrier, b % 4 ≠ 3) (mod_five : ∀ b ∈ carrier, b % 5 ≠ 1)
+    (eight_le : ∀ b ∈ carrier, 8 ≤ b) : BaseFamily
+structure Niceness.Audit.Corollaries.SitesC (Φ : BaseFamily) : Prop
+number of parameters: 1
+fields:
+  Niceness.Audit.Corollaries.SitesC.common : ∀ (p : Joint.Params),
+      p.C₀ = SparseWork.rate →
+        0 < p.η →
+          p.η ≤ 1 / 20 → ∃ ρ c₁, 0 < ρ ∧ ρ ≤ 1 ∧ ρ / 2 * Real.log (2 / ρ) + ρ < c₁ ∧ Circle.CommonEstimateAt Φ p ρ c₁
+  Niceness.Audit.Corollaries.SitesC.exterior : Low.ExteriorSite Φ
+  Niceness.Audit.Corollaries.SitesC.band : Core.BandSite Φ
+  Niceness.Audit.Corollaries.SitesC.upper : Many.Top Φ (Many.upper UpperLayout.radius)
+constructor:
+  Niceness.Audit.Corollaries.SitesC.mk {Φ : BaseFamily}
+    (common :
+      ∀ (p : Joint.Params),
+        p.C₀ = SparseWork.rate →
+          0 < p.η →
+            p.η ≤ 1 / 20 → ∃ ρ c₁, 0 < ρ ∧ ρ ≤ 1 ∧ ρ / 2 * Real.log (2 / ρ) + ρ < c₁ ∧ Circle.CommonEstimateAt Φ p ρ c₁)
+    (exterior : Low.ExteriorSite Φ) (band : Core.BandSite Φ) (upper : Many.Top Φ (Many.upper UpperLayout.radius)) :
+    Corollaries.SitesC Φ
+structure Niceness.Audit.Corollaries.Sites (Φ : BaseFamily) : Prop
+number of parameters: 1
+fields:
+  Niceness.Audit.Corollaries.Sites.bridge : ∀ (p : Joint.Params),
+      p.C₀ = SparseWork.rate → 0 < p.η → p.η ≤ 1 / 20 → SparseWork.BridgeInput Φ p (SparseWork.density p)
+  Niceness.Audit.Corollaries.Sites.exterior : Low.ExteriorSite Φ
+  Niceness.Audit.Corollaries.Sites.band : Core.BandSite Φ
+  Niceness.Audit.Corollaries.Sites.upper : Many.Top Φ (Many.upper UpperLayout.radius)
+constructor:
+  Niceness.Audit.Corollaries.Sites.mk {Φ : BaseFamily}
+    (bridge :
+      ∀ (p : Joint.Params),
+        p.C₀ = SparseWork.rate → 0 < p.η → p.η ≤ 1 / 20 → SparseWork.BridgeInput Φ p (SparseWork.density p))
+    (exterior : Low.ExteriorSite Φ) (band : Core.BandSite Φ) (upper : Many.Top Φ (Many.upper UpperLayout.radius)) :
+    Corollaries.Sites Φ
+def Niceness.Audit.Low.ExteriorSite : BaseFamily → Prop :=
+fun Φ =>
+  ∀ {p : Joint.Params},
+    0 < p.η →
+      p.η ≤ 1 / 20 →
+        ∃ B,
+          ∀ b ∈ Φ,
+            B ≤ b →
+              ∀ (t : Joint.Target b),
+                t = none ∨ Even b →
+                  5 * |∑ n ∈ A b, Joint.assignments p b n t - Joint.expectedInjections b (Joint.exteriorSize p b)| ≤
+                    Joint.expectedInjections b (Joint.exteriorSize p b)
+def Niceness.Audit.Core.BandSite : BaseFamily → Prop :=
+fun Φ =>
+  ∀ {b s e c M : ℕ} [inst : NeZero b] {F : Circle.Masks b} {q x : ℝ} {P : (Fin b → ℂ) → Prop},
+    Core.Money Core.order M →
+      M ≤ b →
+        0 < c →
+          0 < e →
+            100 * Core.divisor c e ≤ b →
+              c * (4 * e + 4 * Core.parts) ≤ rootLen b →
+                b ∈ Φ →
+                  0 < q →
+                    q ≤ 1 →
+                      Core.Ready Core.order q P →
+                        (q ^ e) ^ 40 * ↑M ≤ 1 →
+                          0 < x →
+                            20 * ↑(Core.divisor c e) * x ≤ Real.log ↑M →
+                              3 * Real.log ↑b ≤ x * ↑b →
+                                (∀ (i : Fin b), Contour.Bounded (F i)) →
+                                  ∀ (C : Finset ℕ),
+                                    AuxNiceness.C3.Cost.Mid.coreAI (rootLen b) C →
+                                      rootLen b ≤ c * C.card →
+                                        Core.selected_positions b s F P C →
+                                          ‖Circle.bandSum b s F‖ ≤ Real.exp (-x * ↑b) * ↑(A b).card
+def Niceness.Audit.Many.Top : BaseFamily → Many.Region → Prop :=
+fun Φ P =>
+  ∃ t,
+    ∀ (lam B : ℝ),
+      0 < lam →
+        0 < B →
+          ∃ κ D,
+            0 < κ ∧
+              0 < D ∧
+                ∃ N,
+                  ∀ b ∈ Φ,
+                    N ≤ b →
+                      ∀ [inst : NeZero b] (s : ℕ) (f : Many.Family b),
+                        (∀ (i : Fin b), Contour.Bounded (f i)) →
+                          ∀ (S : Finset (Fin b)),
+                            lam * ↑b ≤ ↑S.card → (∀ i ∈ S, P b s i) → Many.PacketSmall t κ D S f → Many.Bound B s f
+def Niceness.Audit.Contour.sparseWeight : ℕ → ℝ → ℝ :=
+fun b σ => ∑ S ∈ Finset.univ.powerset with ↑S.card ≤ σ * ↑b, 2 ^ S.card
+def Niceness.Audit.Contour.CommonMask.{u_1} : {α : Type u_1} → {b : ℕ} → Contour.Discrepancy b α → ℝ → ℝ → Prop :=
+fun {α} {b} D ρ c =>
+  ∀ (f : Fin b → α → ℂ),
+    (∀ (i : Fin b), Contour.Bounded (f i)) →
+      ∀ (u : α → ℂ),
+        Contour.Bounded u →
+          ∀ (S : Finset (Fin b)),
+            ↑S.card ≤ ρ * ↑b → (∀ i ∉ S, f i = u) → ‖D (Contour.wordProduct f)‖ ≤ Real.exp (-c * ↑b)
+def Niceness.Audit.Contour.ManySmall.{u_1} : {α : Type u_1} →
+  {b : ℕ} → Contour.Discrepancy b α → ((α → ℂ) → Prop) → ℝ → ℝ → Prop :=
+fun {α} {b} D Small lam A =>
+  ∀ (f : Fin b → α → ℂ),
+    (∀ (i : Fin b), Contour.Bounded (f i)) →
+      ∀ (S : Finset (Fin b)),
+        lam * ↑b ≤ ↑S.card → (∀ i ∈ S, Small (f i)) → ‖D (Contour.wordProduct f)‖ ≤ Real.exp (-A * ↑b)
+def Niceness.Audit.Circle.CommonEstimate : BaseFamily → Joint.Params → Prop :=
+fun Φ p => ∃ c ρ, 0 < c ∧ c ≤ 1 ∧ 0 < ρ ∧ ∃ N, ∀ b ∈ Φ, N ≤ b → Contour.CommonMask (Circle.functional p b) ρ c
+def Niceness.Audit.Circle.SparseEstimate : BaseFamily → Joint.Params → ℝ → Prop :=
+fun Φ p ρ => ∃ N, ∀ b ∈ Φ, N ≤ b → Contour.SparseComparison (Circle.functional p b) Circle.Phased ρ
+def Niceness.Nice : ℕ → ℕ → Prop :=
+fun b n => Pandigital b (word b 2 3 n)
+def Niceness.Pandigital : ℕ → List ℕ → Prop :=
+fun b w => w.Perm (List.range b)
+def Niceness.word : ℕ → ℕ → ℕ → ℕ → List ℕ :=
+fun b e₁ e₂ n => b.digits (n ^ e₁) ++ b.digits (n ^ e₂)
+def Niceness.niceList : ℕ → List ℕ :=
+fun b => (Finset.filter (Nice b) (I b)).sort fun x1 x2 => x1 ≤ x2
+def Niceness.Audit.mainTerm : ℕ → ℝ :=
+fun b => ↑(A b).card * ((↑b - 1) * ↑b.factorial / ↑b ^ b)
+Corollaries.primePow_sites : Corollaries.Sites primePowBase
+def Niceness.primePowBase : BaseFamily :=
+{ carrier := primePowFamily, mod_four := primePowBase._proof_1, mod_five := primePowBase._proof_2,
+  eight_le := primePowBase._proof_3 }
+@Low.lowTransferBound_of_rate : ∀ {Φ : BaseFamily},
+  (∃ B₀, ∀ b ∈ Φ, B₀ ≤ b → ∃ N, 0 < N ∧ 1000 * b ≤ N ∧ Low.TransferRate b N) → Low.LowTransferBound Φ
+def Niceness.Audit.Low.TransferRate : ℕ → ℕ → Prop :=
+fun b N =>
+  ∀ (u k r : ℕ),
+    12 ≤ u →
+      80 * u ≤ r →
+        r + 16 * u ≤ 192 * u →
+          k + 1 = 16 * u →
+            ∃ S ≤ b ^ u, C3.ActiveCount (b ^ (k + 1)) (b ^ k) S ∧ 111 * 20 ^ (4 * (r + k + 1)) * N ^ 2 ≤ S
+Niceness.Audit.Corollaries.every_large_base_F2: outer binders 2, used (in order) [true,
+ true]; body head @Corollaries.every_large_base_of_sitesC
+Niceness.Audit.Corollaries.many_nice_F2: outer binders 2, used (in order) [true,
+ true]; body head @Corollaries.many_nice_of_sitesC
+Niceness.Audit.Corollaries.sitesC_F2: outer binders 2, used (in order) [true, true]; body head @Corollaries.SitesC.mk
+Niceness.Audit.Corollaries.eventual_bounds_of_sitesC: constants [(Niceness.Audit.Corollaries.SitesC.common, true),
+ (Niceness.Audit.Corollaries.SitesC.exterior, true),
+ (Niceness.Audit.Corollaries.SitesC.band, true),
+ (Niceness.Audit.Corollaries.SitesC.upper, true),
+ (Niceness.Audit.Circle.discrepancy_of_original_budget, true),
+ (Niceness.Audit.Circle.discrepancy_of_original, false)]; proj nodes []
+Niceness.Audit.Corollaries.sitesC_F2: constants [(Niceness.Audit.Low.exteriorSite_h1, true),
+ (Niceness.Audit.Low.inventory_start_upto, true),
+ (Niceness.Audit.Core.bandSite_any, true),
+ (Niceness.Audit.UpperLayout.upperSite_any, true)]; proj nodes []
+Niceness.Audit.Low.exteriorSite_h1: outer binders 3, used (in order) [true, true, true]; body head @id
+Niceness.Audit.Low.exterior_bound_h1: constants [(Niceness.Audit.Low.exterior_h1, true),
+ (Niceness.Audit.Low.high_law, true),
+ (Niceness.Audit.Low.high_first_of, false)]; proj nodes []
+Niceness.Audit.Low.independent_bound_h1: constants [(Niceness.Audit.Low.high_first_of, false),
+ (Niceness.Audit.Low.TransferRate, false),
+ (Niceness.Audit.Low.low_first, true)]; proj nodes []
+every_large_base_F2: 81 project constants in the type closure:
+Niceness.A [NicenessConjectures.Basic]
+Niceness.Audit.Circle.CommonEstimateAt [Fam.Common]
+Niceness.Audit.Circle.Phased [IntegralCharacter]
+Niceness.Audit.Circle.Test [IntegralFunctional]
+Niceness.Audit.Circle.Word [IntegralFunctional]
+Niceness.Audit.Circle.functional [IntegralJoint]
+Niceness.Audit.Circle.functional._proof_1 [IntegralJoint]
+Niceness.Audit.Circle.functional._proof_2 [IntegralJoint]
+Niceness.Audit.Circle.sample [IntegralJoint]
+Niceness.Audit.Circle.sample._proof_1 [IntegralJoint]
+Niceness.Audit.Completion.Z [Completion]
+Niceness.Audit.Contour.Bounded [Contour]
+Niceness.Audit.Contour.CommonComparison [Fam.Common]
+Niceness.Audit.Contour.Discrepancy [Contour]
+Niceness.Audit.Contour.wordProduct [Contour]
+Niceness.Audit.Corollaries.CommonField [Fam.TwoEll]
+Niceness.Audit.Corollaries.CommonField._proof_1 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2._proof_3 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2._proof_4 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2._proof_5 [Fam.TwoEll]
+Niceness.Audit.Corollaries.every_large_base_F2 [Fam.TwoEll]
+Niceness.Audit.Exterior.mass [Exterior]
+Niceness.Audit.Joint.Params [Joint]
+Niceness.Audit.Joint.Params.C₀ [Joint]
+Niceness.Audit.Joint.Params.η [Joint]
+Niceness.Audit.Joint.Target [Joint]
+Niceness.Audit.Joint.core [Joint]
+Niceness.Audit.Joint.fractions [Joint]
+Niceness.Audit.Joint.freq [Joint]
+Niceness.Audit.Joint.guard [Joint]
+Niceness.Audit.Joint.guard._proof_1 [Joint]
+Niceness.Audit.Joint.height [Joint]
+Niceness.Audit.Joint.inventory [Assembly]
+Niceness.Audit.Joint.inventory.match_1 [Assembly]
+Niceness.Audit.Joint.kernel [Joint]
+Niceness.Audit.Joint.kernel._proof_1 [Joint]
+Niceness.Audit.Joint.qty [Joint]
+Niceness.Audit.Joint.rewritten [Joint]
+Niceness.Audit.Joint.splice [Joint]
+Niceness.Audit.Joint.strings [Joint]
+Niceness.Audit.Joint.weight [Joint]
+Niceness.Audit.Joint.width [Joint]
+Niceness.Audit.Low.HighLaw [LowExterior]
+Niceness.Audit.Low.HighLaw._proof_1 [LowExterior]
+Niceness.Audit.Low.LowTransferBound [Fam.TwoEll]
+Niceness.Audit.Low.LowTransferBound._proof_1 [Fam.TwoEll]
+Niceness.Audit.Low.LowTransferBound._proof_2 [Fam.TwoEll]
+Niceness.Audit.Low.LowTransferBound._proof_3 [Fam.TwoEll]
+Niceness.Audit.Low.counts [LowTokens]
+Niceness.Audit.Low.headPair [LowShift]
+Niceness.Audit.Low.heads [LowShift]
+Niceness.Audit.Low.high [LowExterior]
+Niceness.Audit.Low.independent [LowShift]
+Niceness.Audit.Low.mean [LowTransfer]
+Niceness.Audit.Low.mixed [LowExterior]
+Niceness.Audit.Low.normalized [LowTransfer]
+Niceness.Audit.Low.size [LowTokens]
+Niceness.Audit.Low.weight [LowTokens]
+Niceness.Audit.swaps [Levels]
+Niceness.BaseFamily [Joint]
+Niceness.BaseFamily.carrier [Joint]
+Niceness.BaseFamily.mk [Joint]
+Niceness.C3.lowWord [LowFourier]
+Niceness.C3.paired [LowFourier]
+Niceness.DigitSumOK [NicenessConjectures.Basic]
+Niceness.Nice [NicenessConjectures.Basic]
+Niceness.Pandigital [NicenessConjectures.Basic]
+Niceness.SparseWork.rate [GuardScales]
+Niceness.SparseWork.rate._proof_1 [GuardScales]
+Niceness.dig [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatDigitSumOK [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatDigitSumOK._proof_1 [NicenessConjectures.Basic]
+Niceness.instMembershipNatBaseFamily [Joint]
+Niceness.len [NicenessConjectures.Basic]
+Niceness.lengthRoots [NicenessConjectures.Basic]
+Niceness.lowDigits [NicenessConjectures.Basic]
+Niceness.rootBound [NicenessConjectures.Basic]
+Niceness.rootLen [NicenessConjectures.Basic]
+Niceness.sieveRoots [NicenessConjectures.Basic]
+Niceness.word [NicenessConjectures.Basic]
+OUTSIDE the closure of [Niceness.Nice,
+ Niceness.Audit.Corollaries.F2,
+ Niceness.Audit.Corollaries.CommonField,
+ Niceness.Audit.Low.LowTransferBound,
+ Niceness.BaseFamily]: 1 [Niceness.Audit.Corollaries.every_large_base_F2]
+many_nice_F2: 87 project constants in the type closure:
+Niceness.A [NicenessConjectures.Basic]
+Niceness.Audit.Circle.CommonEstimateAt [Fam.Common]
+Niceness.Audit.Circle.Phased [IntegralCharacter]
+Niceness.Audit.Circle.Test [IntegralFunctional]
+Niceness.Audit.Circle.Word [IntegralFunctional]
+Niceness.Audit.Circle.functional [IntegralJoint]
+Niceness.Audit.Circle.functional._proof_1 [IntegralJoint]
+Niceness.Audit.Circle.functional._proof_2 [IntegralJoint]
+Niceness.Audit.Circle.sample [IntegralJoint]
+Niceness.Audit.Circle.sample._proof_1 [IntegralJoint]
+Niceness.Audit.Completion.Z [Completion]
+Niceness.Audit.Contour.Bounded [Contour]
+Niceness.Audit.Contour.CommonComparison [Fam.Common]
+Niceness.Audit.Contour.Discrepancy [Contour]
+Niceness.Audit.Contour.wordProduct [Contour]
+Niceness.Audit.Corollaries.CommonField [Fam.TwoEll]
+Niceness.Audit.Corollaries.CommonField._proof_1 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2._proof_3 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2._proof_4 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2._proof_5 [Fam.TwoEll]
+Niceness.Audit.Corollaries.many_nice_F2 [Fam.TwoEll]
+Niceness.Audit.Exterior.mass [Exterior]
+Niceness.Audit.Joint.Params [Joint]
+Niceness.Audit.Joint.Params.C₀ [Joint]
+Niceness.Audit.Joint.Params.η [Joint]
+Niceness.Audit.Joint.Target [Joint]
+Niceness.Audit.Joint.core [Joint]
+Niceness.Audit.Joint.fractions [Joint]
+Niceness.Audit.Joint.freq [Joint]
+Niceness.Audit.Joint.guard [Joint]
+Niceness.Audit.Joint.guard._proof_1 [Joint]
+Niceness.Audit.Joint.height [Joint]
+Niceness.Audit.Joint.inventory [Assembly]
+Niceness.Audit.Joint.inventory.match_1 [Assembly]
+Niceness.Audit.Joint.kernel [Joint]
+Niceness.Audit.Joint.kernel._proof_1 [Joint]
+Niceness.Audit.Joint.qty [Joint]
+Niceness.Audit.Joint.rewritten [Joint]
+Niceness.Audit.Joint.splice [Joint]
+Niceness.Audit.Joint.strings [Joint]
+Niceness.Audit.Joint.weight [Joint]
+Niceness.Audit.Joint.width [Joint]
+Niceness.Audit.Low.HighLaw [LowExterior]
+Niceness.Audit.Low.HighLaw._proof_1 [LowExterior]
+Niceness.Audit.Low.LowTransferBound [Fam.TwoEll]
+Niceness.Audit.Low.LowTransferBound._proof_1 [Fam.TwoEll]
+Niceness.Audit.Low.LowTransferBound._proof_2 [Fam.TwoEll]
+Niceness.Audit.Low.LowTransferBound._proof_3 [Fam.TwoEll]
+Niceness.Audit.Low.counts [LowTokens]
+Niceness.Audit.Low.headPair [LowShift]
+Niceness.Audit.Low.heads [LowShift]
+Niceness.Audit.Low.high [LowExterior]
+Niceness.Audit.Low.independent [LowShift]
+Niceness.Audit.Low.mean [LowTransfer]
+Niceness.Audit.Low.mixed [LowExterior]
+Niceness.Audit.Low.normalized [LowTransfer]
+Niceness.Audit.Low.size [LowTokens]
+Niceness.Audit.Low.weight [LowTokens]
+Niceness.Audit.mainTerm [Estimate]
+Niceness.Audit.swaps [Levels]
+Niceness.BaseFamily [Joint]
+Niceness.BaseFamily.carrier [Joint]
+Niceness.BaseFamily.mk [Joint]
+Niceness.C3.lowWord [LowFourier]
+Niceness.C3.paired [LowFourier]
+Niceness.DigitSumOK [NicenessConjectures.Basic]
+Niceness.I [NicenessConjectures.Basic]
+Niceness.Nice [NicenessConjectures.Basic]
+Niceness.Pandigital [NicenessConjectures.Basic]
+Niceness.SparseWork.rate [GuardScales]
+Niceness.SparseWork.rate._proof_1 [GuardScales]
+Niceness.dig [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatDigitSumOK [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatDigitSumOK._proof_1 [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatNice [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatNice._proof_1 [NicenessConjectures.Basic]
+Niceness.instMembershipNatBaseFamily [Joint]
+Niceness.len [NicenessConjectures.Basic]
+Niceness.lengthRoots [NicenessConjectures.Basic]
+Niceness.lowDigits [NicenessConjectures.Basic]
+Niceness.niceList [NicenessConjectures.Basic]
+Niceness.niceList._proof_1 [NicenessConjectures.Basic]
+Niceness.rootBound [NicenessConjectures.Basic]
+Niceness.rootLen [NicenessConjectures.Basic]
+Niceness.sieveRoots [NicenessConjectures.Basic]
+Niceness.word [NicenessConjectures.Basic]
+OUTSIDE the closure of [Niceness.niceList,
+ Niceness.Audit.mainTerm,
+ Niceness.Audit.Corollaries.F2,
+ Niceness.Audit.Corollaries.CommonField,
+ Niceness.Audit.Low.LowTransferBound,
+ Niceness.BaseFamily]: 1 [Niceness.Audit.Corollaries.many_nice_F2]
+CommonField: 49 project constants in the type closure:
+Niceness.A [NicenessConjectures.Basic]
+Niceness.Audit.Circle.CommonEstimateAt [Fam.Common]
+Niceness.Audit.Circle.Phased [IntegralCharacter]
+Niceness.Audit.Circle.Test [IntegralFunctional]
+Niceness.Audit.Circle.Word [IntegralFunctional]
+Niceness.Audit.Circle.functional [IntegralJoint]
+Niceness.Audit.Circle.functional._proof_1 [IntegralJoint]
+Niceness.Audit.Circle.functional._proof_2 [IntegralJoint]
+Niceness.Audit.Circle.sample [IntegralJoint]
+Niceness.Audit.Circle.sample._proof_1 [IntegralJoint]
+Niceness.Audit.Contour.Bounded [Contour]
+Niceness.Audit.Contour.CommonComparison [Fam.Common]
+Niceness.Audit.Contour.Discrepancy [Contour]
+Niceness.Audit.Contour.wordProduct [Contour]
+Niceness.Audit.Corollaries.CommonField [Fam.TwoEll]
+Niceness.Audit.Corollaries.CommonField._proof_1 [Fam.TwoEll]
+Niceness.Audit.Joint.Params [Joint]
+Niceness.Audit.Joint.Params.C₀ [Joint]
+Niceness.Audit.Joint.Params.η [Joint]
+Niceness.Audit.Joint.core [Joint]
+Niceness.Audit.Joint.fractions [Joint]
+Niceness.Audit.Joint.freq [Joint]
+Niceness.Audit.Joint.guard [Joint]
+Niceness.Audit.Joint.guard._proof_1 [Joint]
+Niceness.Audit.Joint.height [Joint]
+Niceness.Audit.Joint.kernel [Joint]
+Niceness.Audit.Joint.kernel._proof_1 [Joint]
+Niceness.Audit.Joint.rewritten [Joint]
+Niceness.Audit.Joint.splice [Joint]
+Niceness.Audit.Joint.strings [Joint]
+Niceness.Audit.Joint.weight [Joint]
+Niceness.Audit.Joint.width [Joint]
+Niceness.Audit.Low.LowTransferBound._proof_2 [Fam.TwoEll]
+Niceness.BaseFamily [Joint]
+Niceness.BaseFamily.carrier [Joint]
+Niceness.DigitSumOK [NicenessConjectures.Basic]
+Niceness.SparseWork.rate [GuardScales]
+Niceness.SparseWork.rate._proof_1 [GuardScales]
+Niceness.dig [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatDigitSumOK [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatDigitSumOK._proof_1 [NicenessConjectures.Basic]
+Niceness.instMembershipNatBaseFamily [Joint]
+Niceness.len [NicenessConjectures.Basic]
+Niceness.lengthRoots [NicenessConjectures.Basic]
+Niceness.lowDigits [NicenessConjectures.Basic]
+Niceness.rootBound [NicenessConjectures.Basic]
+Niceness.rootLen [NicenessConjectures.Basic]
+Niceness.sieveRoots [NicenessConjectures.Basic]
+Niceness.word [NicenessConjectures.Basic]
+OUTSIDE the closure of []: 49 [Niceness.Audit.Joint.strings,
+ Niceness.Audit.Circle.Test,
+ Niceness.Audit.Corollaries.CommonField,
+ Niceness.Audit.Corollaries.CommonField._proof_1,
+ Niceness.DigitSumOK,
+ Niceness.rootLen,
+ Niceness.word,
+ Niceness.Audit.Circle.CommonEstimateAt,
+ Niceness.Audit.Joint.rewritten,
+ Niceness.Audit.Joint.freq,
+ Niceness.Audit.Circle.Word,
+ Niceness.instDecidablePredNatDigitSumOK._proof_1,
+ Niceness.Audit.Circle.sample._proof_1,
+ Niceness.Audit.Circle.sample,
+ Niceness.SparseWork.rate._proof_1,
+ Niceness.Audit.Joint.width,
+ Niceness.Audit.Circle.functional._proof_2,
+ Niceness.Audit.Joint.guard._proof_1,
+ Niceness.Audit.Joint.splice,
+ Niceness.Audit.Joint.fractions,
+ Niceness.Audit.Joint.Params.C₀,
+ Niceness.Audit.Contour.Bounded,
+ Niceness.Audit.Circle.functional._proof_1,
+ Niceness.instDecidablePredNatDigitSumOK,
+ Niceness.A,
+ Niceness.len,
+ Niceness.Audit.Joint.height,
+ Niceness.sieveRoots,
+ Niceness.Audit.Joint.Params,
+ Niceness.rootBound,
+ Niceness.SparseWork.rate,
+ Niceness.instMembershipNatBaseFamily,
+ Niceness.Audit.Contour.wordProduct,
+ Niceness.Audit.Joint.kernel._proof_1,
+ Niceness.Audit.Joint.Params.η,
+ Niceness.Audit.Contour.CommonComparison,
+ Niceness.Audit.Joint.kernel,
+ Niceness.BaseFamily.carrier,
+ Niceness.Audit.Circle.functional,
+ Niceness.BaseFamily,
+ Niceness.Audit.Joint.guard,
+ Niceness.Audit.Joint.core,
+ Niceness.dig,
+ Niceness.Audit.Low.LowTransferBound._proof_2,
+ Niceness.Audit.Circle.Phased,
+ Niceness.lowDigits,
+ Niceness.Audit.Contour.Discrepancy,
+ Niceness.Audit.Joint.weight,
+ Niceness.lengthRoots]
+LowTransferBound: 38 project constants in the type closure:
+Niceness.A [NicenessConjectures.Basic]
+Niceness.Audit.Completion.Z [Completion]
+Niceness.Audit.Exterior.mass [Exterior]
+Niceness.Audit.Joint.Target [Joint]
+Niceness.Audit.Joint.inventory [Assembly]
+Niceness.Audit.Joint.inventory.match_1 [Assembly]
+Niceness.Audit.Joint.qty [Joint]
+Niceness.Audit.Low.HighLaw [LowExterior]
+Niceness.Audit.Low.HighLaw._proof_1 [LowExterior]
+Niceness.Audit.Low.LowTransferBound [Fam.TwoEll]
+Niceness.Audit.Low.LowTransferBound._proof_1 [Fam.TwoEll]
+Niceness.Audit.Low.LowTransferBound._proof_2 [Fam.TwoEll]
+Niceness.Audit.Low.LowTransferBound._proof_3 [Fam.TwoEll]
+Niceness.Audit.Low.counts [LowTokens]
+Niceness.Audit.Low.headPair [LowShift]
+Niceness.Audit.Low.heads [LowShift]
+Niceness.Audit.Low.high [LowExterior]
+Niceness.Audit.Low.independent [LowShift]
+Niceness.Audit.Low.mean [LowTransfer]
+Niceness.Audit.Low.mixed [LowExterior]
+Niceness.Audit.Low.normalized [LowTransfer]
+Niceness.Audit.Low.size [LowTokens]
+Niceness.Audit.Low.weight [LowTokens]
+Niceness.Audit.swaps [Levels]
+Niceness.BaseFamily [Joint]
+Niceness.BaseFamily.carrier [Joint]
+Niceness.C3.lowWord [LowFourier]
+Niceness.C3.paired [LowFourier]
+Niceness.DigitSumOK [NicenessConjectures.Basic]
+Niceness.dig [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatDigitSumOK [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatDigitSumOK._proof_1 [NicenessConjectures.Basic]
+Niceness.instMembershipNatBaseFamily [Joint]
+Niceness.len [NicenessConjectures.Basic]
+Niceness.lengthRoots [NicenessConjectures.Basic]
+Niceness.lowDigits [NicenessConjectures.Basic]
+Niceness.rootBound [NicenessConjectures.Basic]
+Niceness.sieveRoots [NicenessConjectures.Basic]
+OUTSIDE the closure of []: 38 [Niceness.Audit.Completion.Z,
+ Niceness.Audit.Low.weight,
+ Niceness.DigitSumOK,
+ Niceness.Audit.Low.heads,
+ Niceness.Audit.swaps,
+ Niceness.Audit.Low.normalized,
+ Niceness.instDecidablePredNatDigitSumOK._proof_1,
+ Niceness.Audit.Low.size,
+ Niceness.Audit.Low.HighLaw._proof_1,
+ Niceness.Audit.Joint.inventory.match_1,
+ Niceness.Audit.Joint.qty,
+ Niceness.Audit.Joint.Target,
+ Niceness.instDecidablePredNatDigitSumOK,
+ Niceness.Audit.Low.high,
+ Niceness.A,
+ Niceness.Audit.Low.independent,
+ Niceness.len,
+ Niceness.Audit.Exterior.mass,
+ Niceness.Audit.Low.mixed,
+ Niceness.C3.paired,
+ Niceness.sieveRoots,
+ Niceness.rootBound,
+ Niceness.Audit.Low.LowTransferBound._proof_1,
+ Niceness.Audit.Low.LowTransferBound,
+ Niceness.instMembershipNatBaseFamily,
+ Niceness.Audit.Low.headPair,
+ Niceness.Audit.Low.mean,
+ Niceness.Audit.Low.counts,
+ Niceness.BaseFamily.carrier,
+ Niceness.BaseFamily,
+ Niceness.Audit.Joint.inventory,
+ Niceness.Audit.Low.LowTransferBound._proof_3,
+ Niceness.dig,
+ Niceness.Audit.Low.HighLaw,
+ Niceness.C3.lowWord,
+ Niceness.Audit.Low.LowTransferBound._proof_2,
+ Niceness.lowDigits,
+ Niceness.lengthRoots]
+F2: 6 project constants in the type closure:
+Niceness.Audit.Corollaries.F2 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2._proof_3 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2._proof_4 [Fam.TwoEll]
+Niceness.Audit.Corollaries.F2._proof_5 [Fam.TwoEll]
+Niceness.BaseFamily [Joint]
+Niceness.BaseFamily.mk [Joint]
+OUTSIDE the closure of []: 6 [Niceness.BaseFamily.mk,
+ Niceness.Audit.Corollaries.F2._proof_4,
+ Niceness.Audit.Corollaries.F2._proof_3,
+ Niceness.BaseFamily,
+ Niceness.Audit.Corollaries.F2,
+ Niceness.Audit.Corollaries.F2._proof_5]
+Nice niceList mainTerm: 17 project constants in the type closure:
+Niceness.A [NicenessConjectures.Basic]
+Niceness.Audit.mainTerm [Estimate]
+Niceness.DigitSumOK [NicenessConjectures.Basic]
+Niceness.I [NicenessConjectures.Basic]
+Niceness.Nice [NicenessConjectures.Basic]
+Niceness.Pandigital [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatDigitSumOK [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatDigitSumOK._proof_1 [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatNice [NicenessConjectures.Basic]
+Niceness.instDecidablePredNatNice._proof_1 [NicenessConjectures.Basic]
+Niceness.len [NicenessConjectures.Basic]
+Niceness.lengthRoots [NicenessConjectures.Basic]
+Niceness.niceList [NicenessConjectures.Basic]
+Niceness.niceList._proof_1 [NicenessConjectures.Basic]
+Niceness.rootBound [NicenessConjectures.Basic]
+Niceness.sieveRoots [NicenessConjectures.Basic]
+Niceness.word [NicenessConjectures.Basic]
+OUTSIDE the closure of []: 17 [Niceness.Pandigital,
+ Niceness.instDecidablePredNatNice,
+ Niceness.DigitSumOK,
+ Niceness.Audit.mainTerm,
+ Niceness.word,
+ Niceness.instDecidablePredNatDigitSumOK._proof_1,
+ Niceness.I,
+ Niceness.instDecidablePredNatDigitSumOK,
+ Niceness.A,
+ Niceness.len,
+ Niceness.instDecidablePredNatNice._proof_1,
+ Niceness.sieveRoots,
+ Niceness.niceList,
+ Niceness.rootBound,
+ Niceness.niceList._proof_1,
+ Niceness.Nice,
+ Niceness.lengthRoots]
+=== wall 5.4 s, peak RSS 6.63 GiB (6947924 KiB), exit 0
