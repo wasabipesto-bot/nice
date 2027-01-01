@@ -1,0 +1,14 @@
+M7 b=7 s=1: band x with cube length != 6s: 0; first: [] []
+M7 b=7 s=2: band x with cube length != 6s: 1; first: [25] [11]
+M7 b=7 s=3: band x with cube length != 6s: 8; first: [172, 173, 174] [17, 17, 17]
+M7 b=7 s=4: band x with cube length != 6s: 55; first: [1201, 1202, 1203] [23, 23, 23]
+M7' b=7 k=2 failures s<=4: 0
+b=8 k=3 failures s<=3: 0
+b=10 k=3 failures s<=3: 0
+M5 p=2 b=10: (b-1)p^s mod p^(2s) = 2 (nonzero => n=1 leaves the translate)
+M5 p=2 b=20: (b-1)p^s mod p^(2s) = 12 (nonzero => n=1 leaves the translate)
+M5 p=5 b=20: (b-1)p^s mod p^(2s) = 475 (nonzero => n=1 leaves the translate)
+M5 p=3 b=30: (b-1)p^s mod p^(2s) = 54 (nonzero => n=1 leaves the translate)
+M5 p=2 b=30: (b-1)p^s mod p^(2s) = 40 (nonzero => n=1 leaves the translate)
+M4 b=9s: #(range b minus E u W) = 12  7s = 14
+M1 x=199B/200 integer? True  and < B: True

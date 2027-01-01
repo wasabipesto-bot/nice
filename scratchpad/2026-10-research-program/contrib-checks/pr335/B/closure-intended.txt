@@ -1,0 +1,88 @@
+tree: 559 Lean files in 165 topic folders; 36 module names occur in more than one folder
+roots: ['UTRecord', 'ISRecord']; picks: {('clean-step', 'CRRecord'): 'clean-redraw', ('clean-step', 'Offsets'): 'bin-signs', ('integral-six', 'CRRecord'): 'continuous-response'}
+closure: 172 modules in 31 topics; 15 distinct external imports
+topics: bin-signs, boundary-strips, clean-redraw, clean-step, continuous-response, continuous-time, digit-centering, dyadic-energy, far-intervals, fejer, finite-saving, finite-smoothing, first-derivative, high-lags, integral-mean, integral-six, near-vertex, paired-replacement, parent-cancellation, polynomial-tests, product-smoothing, sample-shift, sampled-diagonal, second-derivative, shell-energy, smoother-spectrum, stable-endpoint, translated-test, translation-square, uniform-transfer, vertex-shell
+module names twice inside the closure: 1: CRRecord in clean-redraw, continuous-response
+ambiguous resolutions met while walking: 3
+  ('clean-step', 'CSClean') imports CRRecord (picked): candidates ['clean-redraw']
+  ('clean-step', 'CSClean') imports Offsets (picked): candidates ['bin-signs']
+  ('integral-six', 'ISSpace') imports CRRecord (picked): candidates ['continuous-response']
+missing (non-external, no file): []
+
+importers of each CRRecord (whole tree, by import lines; resolution from the importer's own folder):
+  clean-step/CSClean.lean -> picked ['clean-redraw']  IN closure
+  integral-six/ISSpace.lean -> picked ['continuous-response']  IN closure
+
+per-topic module counts inside the closure:
+  bin-signs: 6
+  boundary-strips: 4
+  clean-redraw: 4
+  clean-step: 7
+  continuous-response: 5
+  continuous-time: 6
+  digit-centering: 6
+  dyadic-energy: 3
+  far-intervals: 5
+  fejer: 7
+  finite-saving: 6
+  finite-smoothing: 7
+  first-derivative: 6
+  high-lags: 7
+  integral-mean: 4
+  integral-six: 3
+  near-vertex: 8
+  paired-replacement: 2
+  parent-cancellation: 6
+  polynomial-tests: 6
+  product-smoothing: 6
+  sample-shift: 7
+  sampled-diagonal: 6
+  second-derivative: 7
+  shell-energy: 4
+  smoother-spectrum: 5
+  stable-endpoint: 5
+  translated-test: 5
+  translation-square: 5
+  uniform-transfer: 8
+  vertex-shell: 6
+
+duplicated names across the whole tree (36):
+  Address: c12-continuity, square-address
+  Block: finite-square, unit-cutoff
+  Bridge: bin-signs, c12-bridge, four-bridge
+  Budget: alphabet-entropy, offset-words
+  CRRecord: clean-redraw, continuous-response   <- in closure
+  Centres: nine-bridge, three-dyadic
+  Classes: dyadic-row, narrow-words
+  Compare: finite-square, line-energy
+  Coordinates: moving-centres, unit-residuals
+  Cost: finite-square, line-energy
+  Grid: finite-square, matched-bins, middle-alphabet, progression-grid
+  Growth: delayed-budget, run-growth, signed-sums
+  Joint: line-energy, matched-bins
+  Labels: alphabet-entropy, square-address
+  Leading: pair-rigidity, quadratic-inverse
+  Lift: c12-effective, cubic-cutoff
+  Lines: long-prefix, offset-words
+  Local: mixed-bridge, mixed-ends, nine-dyadic, smooth-interior, ternary-ends, three-dyadic
+  Match: adjacent-draws, matched-digits
+  Offsets: bin-signs, c12-continuity   <- in closure
+  Orbit: c5-small, shift-progressions
+  Pair: eight-bridge, phase-box
+  Prefix: long-prefix, quadratic-inverse
+  Projection: bounded-runs, line-energy
+  Proposal: final-hits, prefix-sampler
+  Seven: cofactor-seven, heavy-seven
+  Shared: adjacent-draws, balanced-clt
+  Shifts: common-shifts, unit-pairs
+  Short: short-windows, six-classes
+  Slack: band-ratio, signed-sums
+  Spacing: quadratic-inverse, seven-dyadic, unit-list
+  Sweep: four-sixteenth, mixed-list
+  Transfer: bin-signs, clt-rate, dyadic-tail, linear-guard   <- in closure
+  Translate: nine-translates, spaced-lifts
+  Window: own-window, window-ov
+  Witness: c6-perturb, low-sampler
+
+a build order exists for all 172 of 172 (cycle-free: True)
+  bin-signs/Split bin-signs/Rows bin-signs/Weights bin-signs/Letters bin-signs/Transfer bin-signs/Offsets first-derivative/KLStrip first-derivative/KLCoefficient fejer/FJWave fejer/FJExpansion fejer/FJLower fejer/FJCount fejer/FJSums first-derivative/KLTelescope first-derivative/KLDiscrete first-derivative/KLMean first-derivative/KLGrid near-vertex/NVGrid near-vertex/NVGeometry near-vertex/NVCentral near-vertex/NVOff near-vertex/NVWindow second-derivative/SDSpacing second-derivative/SDBands second-derivative/SDDiscrete second-derivative/SDMean second-derivative/SDVariation second-derivative/SDTest fejer/FJQuadratic fejer/FJVertex second-derivative/SDGrid high-lags/HLShape high-lags/HLStrip high-lags/HLCurve high-lags/HLWindow high-lags/HLSingle high-lags/HLTotal high-lags/HLResponse near-vertex/NVOuter near-vertex/NVCubic near-vertex/NVNear far-intervals/FIPartition far-intervals/FICurvature far-intervals/FISplit far-intervals/FIRanks far-intervals/FIMode vertex-shell/VSGeometry vertex-shell/VSCover vertex-shell/VSScale vertex-shell/VSFourier vertex-shell/VSSmall vertex-shell/VSCount shell-energy/SEShell shell-energy/SECombine shell-energy/SEFactors shell-energy/SEBound dyadic-energy/DEPartition dyadic-energy/DESum dyadic-energy/DEBound finite-saving/FSGrid finite-saving/FSRoots finite-saving/FSTerms finite-saving/FSFinite finite-saving/FSBase finite-saving/FSRecord polynomial-tests/PTOrtho finite-smoothing/SMGrid finite-smoothing/SMWeights finite-smoothing/SMMove finite-smoothing/SMAway finite-smoothing/SMDominate finite-smoothing/SMTail finite-smoothing/SMScale polynomial-tests/PTParseval polynomial-tests/PTLocal polynomial-tests/PTWeights polynomial-tests/PTGrid polynomial-tests/PTTest boundary-strips/BSMode boundary-strips/BSCount boundary-strips/BSUnion boundary-strips/BSRecord integral-mean/IMWave integral-mean/IMSquare integral-mean/IMGrid integral-mean/IMRecord product-smoothing/PSWeights product-smoothing/PSMove product-smoothing/PSCells product-smoothing/PSLocal product-smoothing/PSAverage product-smoothing/PSGrid smoother-spectrum/SSPairs smoother-spectrum/SSLine smoother-spectrum/SSTensor smoother-spectrum/SSFormula smoother-spectrum/SSBounds parent-cancellation/PCGrid parent-cancellation/PCBessel parent-cancellation/PCDecompose parent-cancellation/PCPhase parent-cancellation/PCSum parent-cancellation/PCScale digit-centering/DCAddress digit-centering/DCResidual digit-centering/DCNodes digit-centering/DCVariance digit-centering/DCMesh digit-centering/DCRecord stable-endpoint/EPCarry stable-endpoint/EPChange stable-endpoint/EPGrid stable-endpoint/EPLoss stable-endpoint/EPFactor translated-test/TTFloor translated-test/TTScales translation-square/TSPhase translation-square/TSSquare translation-square/TSMean translation-square/TSUnit translation-square/TSFrozen sampled-diagonal/STMove sampled-diagonal/STLocal sampled-diagonal/STCell sampled-diagonal/STBoth sampled-diagonal/STScale sampled-diagonal/STRecord continuous-time/CTWeights continuous-time/CTMid continuous-time/CTIntegral continuous-time/CTDiagonal continuous-time/CTScale continuous-time/CTRecord sample-shift/SHEnds sample-shift/SHGeometry sample-shift/SHPrefix sample-shift/SHPoint sample-shift/SHAverage sample-shift/SHCompare sample-shift/SHRecord translated-test/TTModes continuous-response/CRGrid continuous-response/CRAverage continuous-response/CRBound continuous-response/CRRate continuous-response/CRRecord translated-test/TTSpectrum integral-six/ISSpace integral-six/ISEnergy integral-six/ISRecord translated-test/TTRecord paired-replacement/PRLoss paired-replacement/PRRecord clean-redraw/CRMean clean-redraw/CRAtom clean-redraw/CRSigns clean-redraw/CRRecord clean-step/CSClean clean-step/CSCount clean-step/CSSlice clean-step/CSAddress clean-step/CSChild clean-step/CSMean clean-step/CSRecord uniform-transfer/UTLetters uniform-transfer/UTEvent uniform-transfer/UTSum uniform-transfer/UTNorm uniform-transfer/UTRate uniform-transfer/UTGrid uniform-transfer/UTBound uniform-transfer/UTRecord

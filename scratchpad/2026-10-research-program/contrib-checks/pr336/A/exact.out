@@ -1,0 +1,25 @@
+parents 1036
+corners 21546
+ident_ok 1036
+area_ok 1036
+mut_1overP_fail 1032
+mut_child_fail 1036
+mut_neighbour_fail 964
+mut_neighbour_cases 964
+left_boundary_fail 8
+left_boundary_cases 8
+zero_parent_sum 0
+torus_ok 79
+torus_pts 79
+flat at a non-multiple level (identity must fail):
+  b=2 P=1 flat level 3: 1 of 1 parents fail
+  b=3 P=3 flat level 6: 9 of 9 parents fail
+  b=2 P=2 flat level 6: 4 of 4 parents fail
+  b=4 P=1 flat level 6: 1 of 1 parents fail
+b=1, P=1: identity holds on every parent: True
+b=1, P=2: identity holds on every parent: True
+b=1, P=5: identity holds on every parent: True
+b=0: Lean average is 0; mean of a constant c is c: identity false unless c = 0 (hypothesis hb needed)
+m=0, b=2: differenceTest = (Fraction(0, 1), Fraction(0, 1)), right side = (Fraction(0, 1), Fraction(0, 1)), equal: True  (mutant cannot fail: room)
+m=0, b=3: differenceTest = (Fraction(0, 1), Fraction(0, 1)), right side = (Fraction(0, 1), Fraction(0, 1)), equal: True  (mutant cannot fail: room)
+closed children containing (Fraction(1, 2), Fraction(1, 4)): [(0, 0), (1, 0)]; phi there (Fraction(8, 11), Fraction(3, 13)) vs corner of child (0,0) (Fraction(7, 11), Fraction(5, 13))

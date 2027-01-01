@@ -1,0 +1,96 @@
+start 2027-01-01T18:11:28Z module Check342 (warningAsError)
+free: total 15 avail 14
+dac18376dca127f8db99fd31a4ea2ac18ad9ce622e21657df0bc6d57f382fba0  mine/Check342.lean
+def Lumen.GridSize.gap : ℝ → ℝ :=
+fun δ => 1 / 8 - 1 / (8 + δ)
+def Lumen.GridSize.cut : ℝ → ℝ :=
+fun δ => 1 / 4 - Lumen.GridSize.gap δ / 2
+def Lumen.GridSize.rate : ℝ → ℝ :=
+fun δ => Lumen.GridSize.gap δ / 100
+def Lumen.GridSize.depth : ℝ → ℕ :=
+fun δ => ⌈100 / Lumen.GridSize.rate δ⌉₊
+def Lumen.GridSize.grid : ℕ → ℕ → ℕ → ℝ :=
+fun b p s => ↑b ^ s / ↑((b - 1) * p ^ (2 * s))
+def Lumen.GridSize.rows : ℝ → ℝ → ℕ → ℕ :=
+fun α N s => ⌊α * N / (8 * 4 ^ s)⌋₊
+def Lumen.GridSize.minimum : ℝ → ℝ → ℕ :=
+fun δ α => max (Lumen.GridSize.depth δ) ⌈8 / α⌉₊
+@Lumen.GridSize.gap_bounds : ∀ {δ : ℝ}, 0 < δ → 0 < Lumen.GridSize.gap δ ∧ Lumen.GridSize.gap δ < 1 / 8
+'Lumen.GridSize.gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridSize.params : ∀ {δ : ℝ},
+  0 < δ →
+    0 < Lumen.GridSize.cut δ ∧
+      0 < Lumen.GridSize.rate δ ∧
+        100 * Lumen.GridSize.rate δ < min (Lumen.GridSize.cut δ) (1 - 4 * Lumen.GridSize.cut δ) ∧
+          1 - Lumen.GridSize.cut δ + 6 * Lumen.GridSize.rate δ < 3 / 4 + Lumen.GridSize.gap δ
+'Lumen.GridSize.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridSize.depth_cost : ∀ {s : ℕ} {δ : ℝ},
+  0 < δ → Lumen.GridSize.depth δ ≤ s → 10000 ≤ Lumen.GridSize.gap δ * ↑s ∧ 64 ≤ s
+'Lumen.GridSize.depth_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridSize.factor : ∀ {p Q b : ℕ} {δ : ℝ},
+  0 < p → b = p * Q → 0 < δ → ↑p ^ (7 + δ) ≤ ↑Q → ↑p ≤ ↑b ^ (1 / 8 - Lumen.GridSize.gap δ)
+'Lumen.GridSize.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridSize.density_bound : ∀ {p b s : ℕ} {ε : ℝ},
+  2 ≤ b → 0 < p → ↑p ≤ ↑b ^ (1 / 8 - ε) → 1 ≤ ε * ↑s → ↑b ^ ((3 / 4 + ε) * ↑s) ≤ Lumen.GridSize.grid b p s
+'Lumen.GridSize.density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridSize.scales : ∀ {p Q b s : ℕ} {δ : ℝ},
+  b = p * Q →
+    b = 10 * s →
+      0 < δ →
+        ↑p ^ (7 + δ) ≤ ↑Q →
+          Lumen.GridSize.depth δ ≤ s →
+            ↑b ^ ((1 - Lumen.GridSize.cut δ + 6 * Lumen.GridSize.rate δ) * ↑s) ≤
+                ↑b ^ ((3 / 4 + Lumen.GridSize.gap δ) * ↑s) ∧
+              ↑b ^ ((3 / 4 + Lumen.GridSize.gap δ) * ↑s) ≤ Lumen.GridSize.grid b p s
+'Lumen.GridSize.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridSize.large : ∀ {b s : ℕ} {ε N : ℝ}, 64 ≤ b → 0 < ε → ↑b ^ ((3 / 4 + ε) * ↑s) ≤ N → 8 ^ s ≤ N
+'Lumen.GridSize.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridSize.payment : ∀ {s : ℕ} {α N : ℝ}, ⌈8 / α⌉₊ ≤ s → 0 < α → 8 ^ s ≤ N → 8 * 4 ^ s ≤ α * N
+'Lumen.GridSize.payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridSize.floor_bound : ∀ {s : ℕ} {α N : ℝ},
+  8 * 4 ^ s ≤ α * N → 0 < Lumen.GridSize.rows α N s ∧ α * N / (16 * 4 ^ s) ≤ ↑(Lumen.GridSize.rows α N s)
+'Lumen.GridSize.floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridSize.sizes : ∀ {p Q b s : ℕ} {δ α : ℝ},
+  b = p * Q →
+    b = 10 * s →
+      0 < δ →
+        ↑p ^ (7 + δ) ≤ ↑Q →
+          0 < α →
+            Lumen.GridSize.minimum δ α ≤ s →
+              have c := Lumen.GridSize.cut δ;
+              have γ := Lumen.GridSize.rate δ;
+              have N := Lumen.GridSize.grid b p s;
+              have L := Lumen.GridSize.rows α N s;
+              0 < c ∧
+                0 < γ ∧
+                  100 * γ < min c (1 - 4 * c) ∧
+                    ⌈100 / γ⌉₊ ≤ s ∧
+                      ↑b ^ ((1 - c + 6 * γ) * ↑s) ≤ N ∧ 5 ≤ N ∧ 8 * 4 ^ s ≤ α * N ∧ 0 < L ∧ α * N / (16 * 4 ^ s) ≤ ↑L
+'Lumen.GridSize.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridSize.prefix_rows : ∀ {p Q b s : ℕ} {δ α M : ℝ},
+  b = p * Q →
+    b = 10 * s →
+      0 < δ →
+        ↑p ^ (7 + δ) ≤ ↑Q →
+          0 < α →
+            Lumen.GridSize.minimum δ α ≤ s →
+              0 < M →
+                Lumen.UniformTransfer.startBase (Lumen.GridSize.rate δ) ≤ b →
+                  Lumen.WideCount.threshold M α ≤ b →
+                    ∀ (S : Finset ℕ),
+                      (∀ Z ⊆ Finset.range b,
+                          7 * s ≤ Z.card →
+                            ∀ (ξ : ℝ),
+                              0 ≤ ξ →
+                                ξ < 1 →
+                                  have f := Lumen.WideCount.share b Z (Lumen.GridSize.grid b p s) ξ;
+                                  α ≤
+                                      f (Lumen.GridSize.depth δ) /
+                                        Lumen.Endpoint.normalizer b Z.card (Lumen.GridSize.depth δ) ∧
+                                    Lumen.WideCount.increments b Z.card (Lumen.GridSize.depth δ) s
+                                      (Lumen.GridSize.rate δ) M f) →
+                        have L := Lumen.GridSize.rows α (Lumen.GridSize.grid b p s) s;
+                        0 < L ∧ α * Lumen.GridSize.grid b p s / (16 * 4 ^ s) ≤ ↑L ∧ Lumen.Cube.prefixCount p Q b s L S
+'Lumen.GridSize.prefix_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.64 GiB (2766848 KiB), exit 0
+rc 0 end 2027-01-01T18:11:30Z

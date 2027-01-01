@@ -1,0 +1,12 @@
+{'grids': 26775, 'mism': 0, 'round_fail': 0, 'quarter_fail_ge5': 0, 'left': 461, 'right': 431, 'neg': 0}
+N in [3,5] with some xi giving #wide < N/4: 40 largest N: 101/25 smallest N > 4: (Fraction(4001, 1000), Fraction(0, 1), 1)
+mutant N>=4: at N=4.02, xi=0: #wide = 1 N/4 = 201/200
+N=4 exactly, all xi=m/1000: min #wide = 1
+200/49 = 4.081632653061225
+{'cases': 336, 'fail8': 0, 'fail1': 195, 'fail4': 87, 'fail7': 0} {'fail1': (Fraction(11, 2), Fraction(0, 1), 1, Fraction(3, 2), 1, 2), 'fail4': (Fraction(4099, 1), Fraction(0, 1), 1, Fraction(1, 2), 127, 128)}
+threshold M=1 delta=1: B=2, 2MC/B^25<=delta/2: True, at B-1: False
+threshold M=1 delta=1/64: B=2, 2MC/B^25<=delta/2: True, at B-1: False
+threshold M=1000000 delta=1/1000000: B=5, 2MC/B^25<=delta/2: True, at B-1: False
+threshold M=1 delta=1/1000000000000000000000000000000000000000000000000000000000000: B=350, 2MC/B^25<=delta/2: True, at B-1: False
+mutant 1/26: x=2^25+1, ceil root26 = 2 ; 2^25 >= x: False
+mutant 1/24 failures on x = k/7 < 3000/7: 0

@@ -1,0 +1,88 @@
+start 2027-01-01T18:06:13Z module JointTransferCheck (warningAsError)
+free: total 15 avail 14
+c7aca4d2b9a40d5cd649472d568227bde41b50652766b3a325468455688b01eb  mine/JointTransferCheck.lean
+Lumen.Redraw.redraw {b i d n l : ℕ} {N c γ : ℝ} {D : Type} [Fintype D] [DecidableEq D] (hb : 2 ≤ b) (hc : 0 < c)
+  (hγ : 0 < γ) (hgap : 100 * γ < min c (1 - 4 * c)) (hi : ⌈100 / γ⌉₊ ≤ i) (hid : i ≤ d) (hdb : d ≤ b / 10)
+  (hN : ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N) (ξ : ℝ) (F : Finset D) (p : ℤ × ℤ → Fin n → D)
+  (q : Lumen.Parent.Idx → Fin l → D) :
+  ‖Lumen.Redraw.delta b (Lumen.Saving.splitIndex c i) (Lumen.Saving.level b i c) N ξ p q (Lumen.Redraw.clean F)‖ ≤
+    2 ^ (n + l) * Lumen.Redraw.cost b i γ
+Lumen.Redraw.paired {b i d : ℕ} {N c γ : ℝ} {D : Type} [Fintype D] [DecidableEq D] (hb : 2 ≤ b) (hc : 0 < c)
+  (hγ : 0 < γ) (hgap : 100 * γ < min c (1 - 4 * c)) (hi : ⌈100 / γ⌉₊ ≤ i) (hid : i ≤ d) (hdb : d ≤ b / 10)
+  (hN : ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N) (ξ : ℝ) (F : Finset D)
+  (p : ℤ × ℤ → Fin (2 * (i - Lumen.Saving.splitIndex c i)) → D)
+  (q : Lumen.Parent.Idx → Fin (2 * Lumen.Saving.splitIndex c i) → D) :
+  ‖Lumen.Redraw.delta b (Lumen.Saving.splitIndex c i) (Lumen.Saving.level b i c) N ξ p q (Lumen.Redraw.clean F)‖ ≤
+    4 ^ i * Lumen.Redraw.cost b i γ
+Lumen.ContinuousResponse.radius_gap {b i : ℕ} {c γ : ℝ} (hb : 2 ≤ b) (hc : 100 * γ < c) (hi : 100 ≤ γ * ↑i) :
+  2 * (↑b ^ (γ * ↑i)) ^ 14 ≤ ↑b ^ (↑(Lumen.Saving.splitIndex c i) / 3)
+Lumen.ContinuousResponse.high {N : ℝ} {k : ℤ × ℤ} {b i d : ℕ} {c γ : ℝ} (hb : 2 ≤ b) (hc : 0 < c) (hγ : 0 < γ)
+  (hgap : 100 * γ < min c (1 - 4 * c)) (hi : ⌈100 / γ⌉₊ ≤ i) (hid : i ≤ d) (hN : ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N)
+  (hk : k ∉ Lumen.ShellEnergy.box (Lumen.Parent.radius b (Lumen.Saving.splitIndex c i) + 1)) :
+  have β := Lumen.Saving.level b i c / N;
+  have G := ↑b ^ (γ * ↑i);
+  Lumen.ContinuousResponse.continuousPower (Lumen.Translated.steps G β) β k ≤ 3 * ↑b ^ (-4 * γ * ↑i)
+Lumen.UniformTransfer.bound {b d : ℕ} {N γ c : ℝ} {Z : Finset ℕ} (hb : 2 ≤ b) (hc : 0 < c) (hγ : 0 < γ)
+  (hgap : 100 * γ < min c (1 - 4 * c)) (hd : ⌈100 / γ⌉₊ ≤ d) (hdb : d ≤ b / 10) (hN : ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N)
+  (ξ : ℝ) (hz : Z ⊆ Finset.range b) (hn : 3 * b ≤ 4 * Z.card) (h : Lumen.UniformTransfer.startBase γ ≤ b) :
+  have T := ⌈100 / γ⌉₊;
+  have p := Lumen.Endpoint.normalizer b Z.card;
+  have a := Lumen.UniformTransfer.A b T Z N ξ / p T;
+  |Lumen.UniformTransfer.A b d Z N ξ / p d - a| ≤ Lumen.UniformTransfer.K / ↑b ^ 25 ∧
+    ∀ (s : ℝ), 2 * ↑d ≤ s → |Lumen.UniformTransfer.stableA b d Z N ξ s / p d - a| ≤ Lumen.UniformTransfer.K / ↑b ^ 25
+Lumen.UniformTransfer.uniform {b d : ℕ} {N γ c η : ℝ} {Z : Finset ℕ} (hc : 0 < c) (hγ : 0 < γ)
+  (hgap : 100 * γ < min c (1 - 4 * c)) (hη : 0 < η) (h : Lumen.UniformTransfer.baseFor γ η ≤ b) (hd : ⌈100 / γ⌉₊ ≤ d)
+  (hdb : d ≤ b / 10) (hN : ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N) (ξ : ℝ) (hz : Z ⊆ Finset.range b)
+  (hn : 3 * b ≤ 4 * Z.card) :
+  have T := ⌈100 / γ⌉₊;
+  have p := Lumen.Endpoint.normalizer b Z.card;
+  have a := Lumen.UniformTransfer.A b T Z N ξ / p T;
+  |Lumen.UniformTransfer.A b d Z N ξ / p d - a| < η ∧
+    ∀ (s : ℝ), 2 * ↑d ≤ s → |Lumen.UniformTransfer.stableA b d Z N ξ s / p d - a| < η
+Lumen.IntegralSix.six (D H : ℕ) (β : ℝ) (a : Lumen.Translate.Freq → ℂ) :
+  4 *
+      ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4),
+        ∫ (z : ℝ × ℝ) in Set.Ico 0 1 ×ˢ Set.Ico 0 1, ‖Lumen.Translate.meanShift H β (Lumen.PolyTest.poly D a) t z‖ ^ 2 =
+    ∑ k ∈ Lumen.ShellEnergy.box (D + 1),
+      ‖a k‖ ^ 2 * (4 * ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4), ‖Lumen.Translate.pulse H β t k‖ ^ 2)
+Lumen.IntegralSix.prepared {b i d : ℕ} {N c γ : ℝ} {φ : ℝ × ℝ → ℂ} (hb : 2 ≤ b) (hc : 0 < c) (hγ : 0 < γ)
+  (hgap : 100 * γ < min c (1 - 4 * c)) (hi : ⌈100 / γ⌉₊ ≤ i) (hid : i ≤ d) (hdb : d ≤ b / 10)
+  (hN : ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N) (ξ : ℝ) (h : Lumen.DigitCenter.UnitTest φ)
+  (ht : Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) φ) :
+  have m := Lumen.Saving.splitIndex c i;
+  have D := Lumen.Saving.cutoff b i c γ;
+  have R := Lumen.Saving.level b i c;
+  have β := R / N;
+  have H := Lumen.Translated.steps (↑b ^ (γ * ↑i)) β;
+  have F := Lumen.ProductTest.smooth (Lumen.Smoothing.meshSize b m D) D (Lumen.DigitCenter.differenceTest b m φ);
+  Lumen.IntegralSix.energy H β F ≤ Lumen.IntegralSix.upper b i γ ∧
+    |(Lumen.Sampled.realAvg N ξ fun t =>
+            ‖Lumen.Translate.meanShift H β F t (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ^ 2) -
+          Lumen.IntegralSix.energy H β F| ≤
+      (512 * Real.pi + 1) * ↑b ^ (-3 * γ * ↑i)
+Lumen.IntegralSix.test {b i d : ℕ} {N c γ : ℝ} {φ : ℝ × ℝ → ℂ} (hb : 2 ≤ b) (hc : 0 < c) (hγ : 0 < γ)
+  (hgap : 100 * γ < min c (1 - 4 * c)) (hi : ⌈100 / γ⌉₊ ≤ i) (hid : i ≤ d) (hdb : d ≤ b / 10)
+  (hN : ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N) (ξ : ℝ) (h : Lumen.DigitCenter.UnitTest φ)
+  (ht : Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) φ) (U : ℝ → ℂ)
+  (hU : ∀ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), ‖U (Lumen.NearVertex.sample ξ N j)‖ ≤ 1) :
+  have m := Lumen.Saving.splitIndex c i;
+  have D := Lumen.Saving.cutoff b i c γ;
+  have R := Lumen.Saving.level b i c;
+  have β := R / N;
+  have H := Lumen.Translated.steps (↑b ^ (γ * ↑i)) β;
+  have F := Lumen.ProductTest.smooth (Lumen.Smoothing.meshSize b m D) D (Lumen.DigitCenter.differenceTest b m φ);
+  ‖Lumen.Sampled.empirical N ξ fun t =>
+          U t * Lumen.Translate.meanShift H β F t (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ^
+      2 ≤
+    Lumen.IntegralSix.upper b i γ + (512 * Real.pi + 1) * ↑b ^ (-3 * γ * ↑i)
+'Lumen.Redraw.redraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.Redraw.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ContinuousResponse.radius_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.ContinuousResponse.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.UniformTransfer.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.UniformTransfer.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.IntegralSix.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.IntegralSix.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lumen.IntegralSix.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.3 s, peak RSS 3.00 GiB (3141328 KiB), exit 0
+rc 0 end 2027-01-01T18:06:15Z

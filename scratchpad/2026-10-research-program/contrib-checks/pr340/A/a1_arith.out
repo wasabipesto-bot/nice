@@ -1,0 +1,16 @@
+room cases 2<=b<=100, 0<=n<=b, 0<=d<=b//10: 15858
+next_mass identity holds for 1<=b<30, n<40, i<12 (truncated subtraction included)
+b=10d: room holds at n=7d-1 and fails at n=7d-2 for 1<=d<200
+min of p_d*4^d over room cases with d>=1: 1.02 (100, 51, 1)
+min of 4*p_1 under room, b<400: 200/199 (398, 200)
+mutant room 2n+1: sufficient counterexamples (b<=200): 0
+  one-digit-fewer at b=10d, n=7d-1, d=1..5 under 2n+1: [False, False, False, False, False]
+mutant d=b/10+1: first counterexamples: [(10, 7), (11, 8), (20, 14)] count 39
+mutant 2b<=3n: first counterexamples: [(51, 34, 5), (60, 40, 6), (61, 41, 6)] count 456
+grids 1200 exact left endpoints hit 5 exact right endpoints (excluded) hit 4
+N = 4 min #wide over xi=k/1000: 1  N/4 = 1  holds: True
+N = 201/50 min #wide over xi=k/1000: 1  N/4 = 201/200  holds: False
+N = 401/100 min #wide over xi=k/1000: 1  N/4 = 401/400  holds: False
+threshold N*49/200>=1 iff N>= 200/49
+C (UTSum form) = 997.174410595472  C (notes form) = 997.174410595472
+startBase(100) = ceil(16^0.04) = 2 ; 16^(4/gamma) at gamma=1/500: 2^ 8000

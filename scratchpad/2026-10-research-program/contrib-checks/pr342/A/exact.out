@@ -1,0 +1,51 @@
+== (a) the choice at sample deltas
+delta=1: eps=1/72 c=35/144 gamma=1/7200 T=720000 params=(True, True, True, True) min=2eps startBase=16^28800
+delta=1/64: eps=1/4104 c=2051/8208 gamma=1/410400 T=41040000 params=(True, True, True, True) min=2eps startBase=16^1641600
+delta=1/4: eps=1/264 c=131/528 gamma=1/26400 T=2640000 params=(True, True, True, True) min=2eps startBase=16^105600
+delta=1/1000000: eps=1/64000008 c=32000003/128000016 gamma=1/6400000800 T=640000080000 params=(True, True, True, True) min=2eps startBase=16^25600003200
+delta=32: eps=1/10 c=1/5 gamma=1/1000 T=100000 params=(True, True, True, True) min=2eps startBase=16^4000
+delta=33: eps=33/328 c=131/656 gamma=33/32800 T=99394 params=(True, True, True, True) min=c startBase=16^131200/33
+delta=1000000: eps=15625/125001 c=93751/500004 gamma=625/500004 T=80001 params=(True, True, True, True) min=c startBase=16^2000016/625
+== (g) contributed parameter grid recounted
+pairs 1326 distinct deltas 831
+grid ok
+== (g) control p=2, Q=130, b=260, s=26, delta=1/64
+cofactor 2^(449/64) <= 130: True
+eps 1/4104 T 41040000 depth too small: True
+target > N: True
+target <= b^s/p^(2s): True
+eps*s = 13/2052 (< 1: the b-1 payment of density_bound is not available)
+== (g) control delta=0, p=10, Q=10^7
+b^s/p^(2s) = b^(3s/4) exactly; N = that/(b-1) < b^(3s/4): target fails, as it must
+delta=0: eps 0 gamma 0 params (True, False, False, False)
+== (d) floor lemma at and next to integers
+floor cases 352 ok; tight case z -> 2^- gives L=1, z/2 -> 1^-
+== mutants
+gap=delta/64 delta=1/64: params=(True, True, True, True)
+gap=delta/64 delta=1: params=(True, True, True, True)
+gap=delta/64 delta=10: params=(True, True, True, True)
+gap=delta/64 delta=32/3: params=(True, True, False, True)
+gap=delta/64 delta=11: params=(True, True, False, True)
+cut=1/4-gap delta=1/64: params=(True, True, True, False)
+cut=1/4-gap delta=1: params=(True, True, True, False)
+cut=1/4-gap delta=10: params=(True, True, True, False)
+cut=1/4-gap delta=32/3: params=(True, True, True, False)
+cut=1/4-gap delta=11: params=(True, True, True, False)
+rate=gap/50 delta=1/64: params=(True, True, False, True)
+rate=gap/50 delta=1: params=(True, True, False, True)
+rate=gap/50 delta=10: params=(True, True, False, True)
+rate=gap/50 delta=32/3: params=(True, True, False, True)
+rate=gap/50 delta=11: params=(True, True, False, True)
+gap=delta/64 delta=1/64: exponent needed 511/4096 vs log_b p at boundary 64/513: factor holds=False
+gap=delta/64 delta=1/4: exponent needed 31/256 vs log_b p at boundary 4/33: factor holds=False
+gap=delta/64 delta=1: exponent needed 7/64 vs log_b p at boundary 1/9: factor holds=False
+depth50 delta=1: s=T50=360000, ceil(100/gamma)=720000 <= s: False; eps*s=5000
+depth50 delta=1/64: s=T50=20520000, ceil(100/gamma)=41040000 <= s: False; eps*s=5000
+minimum w/o ceil(8/alpha): alpha=4^s/N gives alpha*N/(8*4^s)=1/8, L=0 (statement false for such alpha)
+smallest alpha for L>0 from N>=8^s alone: 8*2^-s; ceil(8/alpha)<=s asks alpha>=8/s (far stronger)
+== (f) admissible points (magnitudes by floating logs, for orientation only)
+C ~ 997.174  threshold(M=1,alpha=1) = 2
+delta=1 alpha=1: s=720000 b=7200000 p=2 Q=3600000 log10 N~4.50379e+06 >= log10 b^((3/4+eps)s)~3.77153e+06; log10 L >~ 4.0703e+06
+   link: b >= 16^28800 (log10 ~ 34678.7), so s = b/10 >= 10^34677.7
+delta=1/64 alpha=1: s=41040000 b=410400000 p=2 Q=205200000 log10 N~3.28777e+08 >= log10 b^((3/4+eps)s)~2.65201e+08; log10 L >~ 3.04069e+08
+   link: b >= 16^1641600 (log10 ~ 1.97668e+06), so s = b/10 >= 10^1.97668e+06

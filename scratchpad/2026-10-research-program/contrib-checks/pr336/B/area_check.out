@@ -1,0 +1,9 @@
+1 identification, b=2..5, m=1..3: parents 1036, corners 21546, failures 0; divide-by-child-area differs on 1034 of 1036
+2 identification, b=1..4, P=1..6, all nodes: 364 parents, failures 0 (b = 1 included)
+3a mean with 1/P: differs on 162 of 165; equal on 3 (all at P = 1, i.e. m = 1)
+3b neighbouring parent: differs on 165 of 165 (45 of them leave the square: test unconstrained)
+3c flat only at Q in {Pb+1, 2Pb, Pb^2}: corner mean differs from area mean on 270 of 270 parents
+3d closed sides at P*b=6, x=1/6: in closed sides [0, 1], in half-open sides [1], floor(6x)=1
+3e m = 0 (P = b^(0-1) = 1): identity holds in 18 of 18 cases (flat at 1 and flat at b)
+4 sample points 925: residual form != area form at 0; on a child line 14, on an internal parent line 7; left/lower parent gives another mean at 7
+5 lattice points 1604 (parent corners 41): residual form != area form at 0

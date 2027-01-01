@@ -1,0 +1,176 @@
+start 2027-01-01T18:10:31Z module Check340 (warningAsError)
+free: total 15 avail 14
+9e86ebfe93162fdc16cf724c9bbdb8368e00c8edb2e19295855e8318f55ba5bf  mine/Check340.lean
+def Lumen.WideCount.room : ℕ → ℕ → ℕ → Prop :=
+fun b n d => b + 4 * d ≤ 2 * n + 2
+def Lumen.WideCount.increments : ℕ → ℕ → ℕ → ℕ → ℝ → ℝ → (ℕ → ℝ) → Prop :=
+fun b n T d γ M f =>
+  ∀ (i : ℕ),
+    T < i → i ≤ d → |f i - Lumen.CleanStep.factor b n (i - 1) * f (i - 1)| ≤ M * (4 ^ i * Lumen.Redraw.cost b i γ)
+def Lumen.WideCount.share : ℕ → Finset ℕ → ℝ → ℝ → ℕ → ℝ :=
+fun b Z N ξ i => ↑(Lumen.GridRows.good b i Z N ξ).card / ↑(Lumen.GridRows.wide N ξ).card
+def Lumen.WideCount.threshold : ℝ → ℝ → ℕ :=
+fun M δ => ⌈(4 * M * Lumen.UniformTransfer.C / δ) ^ (1 / 25)⌉₊
+def Lumen.WideCount.rowsNeeded : ℝ → ℝ → ℕ → ℕ :=
+fun δ N s => ⌊δ * N / (8 * 4 ^ s)⌋₊
+@Lumen.WideCount.sufficient : ∀ {b n d : ℕ}, 7 * b ≤ 10 * n → d ≤ b / 10 → Lumen.WideCount.room b n d
+'Lumen.WideCount.sufficient' depends on axioms: [propext, Quot.sound]
+@Lumen.WideCount.shrink : ∀ {b n i d : ℕ}, Lumen.WideCount.room b n d → i ≤ d → Lumen.WideCount.room b n i
+'Lumen.WideCount.shrink' depends on axioms: [propext, Quot.sound]
+@Lumen.WideCount.reserve : ∀ {b n k d : ℕ}, Lumen.WideCount.room b n d → k ≤ 2 * d → b ^ k ≤ 2 ^ k * n.descFactorial k
+'Lumen.WideCount.reserve' depends on axioms: [propext, Quot.sound]
+@Lumen.WideCount.mass : ∀ {b n d : ℕ}, 2 ≤ b → Lumen.WideCount.room b n d → 1 / 4 ^ d ≤ Lumen.Endpoint.normalizer b n d
+'Lumen.WideCount.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.positive : ∀ {b n d : ℕ}, 2 ≤ b → Lumen.WideCount.room b n d → 0 < Lumen.Endpoint.normalizer b n d
+'Lumen.WideCount.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.normalize_step : ∀ {b n i : ℕ} {γ M x y : ℝ},
+  2 ≤ b →
+    Lumen.WideCount.room b n i →
+      0 < i →
+        |x - Lumen.CleanStep.factor b n (i - 1) * y| ≤ M * (4 ^ i * Lumen.Redraw.cost b i γ) →
+          |x / Lumen.Endpoint.normalizer b n i - y / Lumen.Endpoint.normalizer b n (i - 1)| ≤
+            M * (Lumen.UniformTransfer.C * Lumen.UniformTransfer.ratio b γ ^ i)
+'Lumen.WideCount.normalize_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.transfer : ∀ {b n d T : ℕ} {γ M : ℝ} {f : ℕ → ℝ},
+  2 ≤ b →
+    Lumen.WideCount.room b n d →
+      0 < γ →
+        0 < M →
+          Lumen.UniformTransfer.startBase γ ≤ b →
+            ⌈100 / γ⌉₊ ≤ T →
+              T ≤ d →
+                Lumen.WideCount.increments b n T d γ M f →
+                  |f d / Lumen.Endpoint.normalizer b n d - f T / Lumen.Endpoint.normalizer b n T| ≤
+                    2 * M * Lumen.UniformTransfer.C / ↑b ^ 25
+'Lumen.WideCount.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.original : ∀ {b d : ℕ} {N c γ : ℝ} {Z : Finset ℕ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                ∀ (ξ : ℝ),
+                  Z ⊆ Finset.range b →
+                    Lumen.WideCount.room b Z.card d →
+                      Lumen.UniformTransfer.startBase γ ≤ b →
+                        have T := ⌈100 / γ⌉₊;
+                        |Lumen.UniformTransfer.A b d Z N ξ / Lumen.Endpoint.normalizer b Z.card d -
+                              Lumen.UniformTransfer.A b T Z N ξ / Lumen.Endpoint.normalizer b Z.card T| ≤
+                          2 * Lumen.UniformTransfer.C / ↑b ^ 25
+'Lumen.WideCount.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.rounding : ∀ {N : ℝ}, 0 < N → ∀ (ξ : ℝ), |↑(Lumen.GridRows.wide N ξ).card - N * (99 / 200)| < 1
+'Lumen.WideCount.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.samples : ∀ {N : ℝ}, 5 ≤ N → ∀ (ξ : ℝ), N / 4 ≤ ↑(Lumen.GridRows.wide N ξ).card
+'Lumen.WideCount.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.propagate : ∀ {b n d T : ℕ} {γ M δ : ℝ} {f : ℕ → ℝ},
+  2 ≤ b →
+    Lumen.WideCount.room b n d →
+      0 < γ →
+        0 < M →
+          Lumen.UniformTransfer.startBase γ ≤ b →
+            ⌈100 / γ⌉₊ ≤ T →
+              T ≤ d →
+                Lumen.WideCount.increments b n T d γ M f →
+                  0 < δ →
+                    2 * M * Lumen.UniformTransfer.C / ↑b ^ 25 ≤ δ / 2 →
+                      δ ≤ f T / Lumen.Endpoint.normalizer b n T → δ / 2 * (1 / 4 ^ d) ≤ f d
+'Lumen.WideCount.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.count : ∀ {b s : ℕ} {N ξ δ : ℝ} {Z : Finset ℕ},
+  5 ≤ N →
+    0 < δ →
+      δ / 2 * (1 / 4 ^ s) ≤ Lumen.WideCount.share b Z N ξ s →
+        δ * N / (8 * 4 ^ s) ≤ ↑(Lumen.GridRows.good b s Z N ξ).card
+'Lumen.WideCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.threshold_ok : ∀ {b : ℕ} {M δ : ℝ},
+  2 ≤ b → 0 < M → 0 < δ → Lumen.WideCount.threshold M δ ≤ b → 2 * M * Lumen.UniformTransfer.C / ↑b ^ 25 ≤ δ / 2
+'Lumen.WideCount.threshold_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.enough : ∀ {s : ℕ} {N δ : ℝ}, 8 * 4 ^ s ≤ δ * N → 0 < Lumen.WideCount.rowsNeeded δ N s
+'Lumen.WideCount.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WideCount.wide_lower : ∀ {b T s : ℕ} {N γ M δ : ℝ},
+  b = 10 * s →
+    0 < s →
+      5 ≤ N →
+        0 < γ →
+          0 < M →
+            0 < δ →
+              Lumen.UniformTransfer.startBase γ ≤ b →
+                Lumen.WideCount.threshold M δ ≤ b →
+                  ⌈100 / γ⌉₊ ≤ T →
+                    T ≤ s →
+                      (∀ Z ⊆ Finset.range b,
+                          7 * s ≤ Z.card →
+                            ∀ (ξ : ℝ),
+                              0 ≤ ξ →
+                                ξ < 1 →
+                                  δ ≤ Lumen.WideCount.share b Z N ξ T / Lumen.Endpoint.normalizer b Z.card T ∧
+                                    Lumen.WideCount.increments b Z.card T s γ M (Lumen.WideCount.share b Z N ξ)) →
+                        Lumen.GridRows.lowerCount b s (Lumen.WideCount.rowsNeeded δ N s) N
+'Lumen.WideCount.wide_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.UniformTransfer.C : ℝ :=
+64 + 36 * Real.pi ^ 2 + (32 + 40 * Real.pi + 36 * Real.pi ^ 2) + √(16 * Real.pi ^ 2 + 1024 * Real.pi + 837)
+def Lumen.UniformTransfer.K : ℝ :=
+2 * Lumen.UniformTransfer.C + 9 * Real.pi ^ 2
+def Lumen.UniformTransfer.startBase : ℝ → ℕ :=
+fun γ => ⌈16 ^ (4 / γ)⌉₊
+def Lumen.UniformTransfer.ratio : ℕ → ℝ → ℝ :=
+fun b γ => 16 / ↑b ^ (γ / 2)
+def Lumen.UniformTransfer.A : ℕ → ℕ → Finset ℕ → ℝ → ℝ → ℝ :=
+fun b i Z N ξ => Lumen.Endpoint.chance N ξ (Lumen.UniformTransfer.event b i Z)
+def Lumen.CleanStep.factor : ℕ → ℕ → ℕ → ℝ :=
+fun b z n => ↑(Lumen.CleanStep.choices z (2 * n)) / ↑b ^ 2
+def Lumen.Endpoint.normalizer : ℕ → ℕ → ℕ → ℝ :=
+fun b n d => ↑(n.descFactorial (2 * d)) / ↑b ^ (2 * d)
+def Lumen.Redraw.cost : ℕ → ℕ → ℝ → ℝ :=
+fun b i γ =>
+  (64 + 36 * Real.pi ^ 2 + (32 + 40 * Real.pi + 36 * Real.pi ^ 2) + √(16 * Real.pi ^ 2 + 1024 * Real.pi + 837)) *
+    ↑b ^ (-(γ * ↑i / 2))
+@Lumen.UniformTransfer.bound : ∀ {b d : ℕ} {N γ c : ℝ} {Z : Finset ℕ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                ∀ (ξ : ℝ),
+                  Z ⊆ Finset.range b →
+                    3 * b ≤ 4 * Z.card →
+                      Lumen.UniformTransfer.startBase γ ≤ b →
+                        have T := ⌈100 / γ⌉₊;
+                        have p := Lumen.Endpoint.normalizer b Z.card;
+                        have a := Lumen.UniformTransfer.A b T Z N ξ / p T;
+                        |Lumen.UniformTransfer.A b d Z N ξ / p d - a| ≤ Lumen.UniformTransfer.K / ↑b ^ 25 ∧
+                          ∀ (s : ℝ),
+                            2 * ↑d ≤ s →
+                              |Lumen.UniformTransfer.stableA b d Z N ξ s / p d - a| ≤ Lumen.UniformTransfer.K / ↑b ^ 25
+Lumen.UniformTransfer.next_mass : ∀ (b n i : ℕ),
+  Lumen.Endpoint.normalizer b n (i + 1) = Lumen.CleanStep.factor b n i * Lumen.Endpoint.normalizer b n i
+@Lumen.UniformTransfer.accumulate : ∀ {d T : ℕ} (f : ℕ → ℝ) {q : ℝ},
+  0 ≤ q →
+    q ≤ 1 / 2 →
+      T ≤ d →
+        (∀ (i : ℕ), T < i → i ≤ d → |f i - f (i - 1)| ≤ Lumen.UniformTransfer.C * q ^ i) →
+          |f d - f T| + 2 * Lumen.UniformTransfer.C * q ^ (d + 1) ≤ 2 * Lumen.UniformTransfer.C * q ^ (T + 1)
+@Lumen.UniformTransfer.rate : ∀ {b i : ℕ} {γ : ℝ},
+  2 ≤ b →
+    0 < γ → Lumen.UniformTransfer.startBase γ ≤ b → ⌈100 / γ⌉₊ ≤ i → Lumen.UniformTransfer.ratio b γ ^ i ≤ 1 / ↑b ^ 25
+@Lumen.CleanStep.step : ∀ {b i d : ℕ} {N γ c : ℝ} {Z : Finset ℕ} [inst : NeZero b],
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Z ⊆ Finset.range b →
+                      |Lumen.CleanStep.prob b i Z N ξ -
+                            Lumen.CleanStep.factor b Z.card (i - 1) * Lumen.CleanStep.prob b (i - 1) Z N ξ| ≤
+                        4 ^ i * Lumen.Redraw.cost b i γ
+@Lumen.Endpoint.normalizer_lower : ∀ {b d n : ℕ},
+  2 ≤ b → 3 * b ≤ 4 * n → d ≤ b / 10 → 1 / 4 ^ d ≤ Lumen.Endpoint.normalizer b n d
+=== wall 2.1 s, peak RSS 2.64 GiB (2767404 KiB), exit 0
+rc 0 end 2027-01-01T18:10:33Z

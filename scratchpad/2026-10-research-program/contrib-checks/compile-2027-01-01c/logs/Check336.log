@@ -1,0 +1,187 @@
+start 2027-01-01T18:04:19Z module Check336 (warningAsError)
+free: total 15 avail 14
+30a1b07cf778d874ec10271b349a3c109ea82cb8560ff5a7abfc907b07711cd1  mine/Check336.lean
+def Lumen.ParentArea.side : ℕ → ℕ → Set ℝ :=
+fun P j => Set.Ico (↑j / ↑P) ((↑j + 1) / ↑P)
+def Lumen.ParentArea.tile : ℕ → Lumen.Parent.Idx → Set (ℝ × ℝ) :=
+fun P u => Lumen.ParentArea.side P u.1 ×ˢ Lumen.ParentArea.side P u.2
+def Lumen.ParentArea.mean : ℕ → (ℝ × ℝ → ℂ) → Lumen.Parent.Idx → ℂ :=
+fun P φ u =>
+  (∫ (z : ℝ × ℝ) in Lumen.ParentArea.tile P u, φ z) / ↑(MeasureTheory.volume.real (Lumen.ParentArea.tile P u))
+Lumen.ParentArea.measurable_tile : ∀ (P : ℕ) (u : Lumen.Parent.Idx), MeasurableSet (Lumen.ParentArea.tile P u)
+'Lumen.ParentArea.measurable_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.area : ∀ {P : ℕ},
+  0 < P → ∀ (u : Lumen.Parent.Idx), MeasureTheory.volume (Lumen.ParentArea.tile P u) = ENNReal.ofReal (1 / ↑P ^ 2)
+'Lumen.ParentArea.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.mem_side : ∀ {P : ℕ}, 0 < P → ∀ {j : ℕ} {x : ℝ}, x ∈ Lumen.ParentArea.side P j ↔ ⌊↑P * x⌋ = ↑j
+'Lumen.ParentArea.mem_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.inside : ∀ {P j : ℕ} {x : ℝ}, j < P → x ∈ Lumen.ParentArea.side P j → x ∈ Set.Ico 0 1
+'Lumen.ParentArea.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.in_square : ∀ {P : ℕ} {u : Lumen.Parent.Idx} {z : ℝ × ℝ},
+  u ∈ Lumen.PolyTest.nodes P → z ∈ Lumen.ParentArea.tile P u → Lumen.ProductTest.InSquare z
+'Lumen.ParentArea.in_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.addressed : ∀ {P : ℕ} {u : Lumen.Parent.Idx} {z : ℝ × ℝ},
+  0 < P → z ∈ Lumen.ParentArea.tile P u → Lumen.DigitCenter.address P z = u
+'Lumen.ParentArea.addressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.corner : ∀ {P : ℕ},
+  0 < P → ∀ (u : Lumen.Parent.Idx), Lumen.PolyTest.point P u ∈ Lumen.ParentArea.tile P u
+'Lumen.ParentArea.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.refine_side : ∀ {P b : ℕ},
+  0 < P →
+    0 < b → ∀ {j : ℕ} {x : ℝ}, x ∈ Lumen.ParentArea.side P j ↔ ∃ r < b, x ∈ Lumen.ParentArea.side (P * b) (r + b * j)
+'Lumen.ParentArea.refine_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.partition : ∀ {P b : ℕ},
+  0 < P →
+    0 < b →
+      ∀ (u : Lumen.Parent.Idx),
+        Lumen.ParentArea.tile P u =
+          ⋃ a ∈ Lumen.PolyTest.nodes b, Lumen.ParentArea.tile (P * b) (Lumen.Parent.combine b u a)
+'Lumen.ParentArea.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.separate : ∀ {P b : ℕ},
+  0 < P →
+    0 < b →
+      ∀ (u : Lumen.Parent.Idx),
+        (↑(Lumen.PolyTest.nodes b)).PairwiseDisjoint fun a => Lumen.ParentArea.tile (P * b) (Lumen.Parent.combine b u a)
+'Lumen.ParentArea.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.real_area : ∀ {P : ℕ},
+  0 < P → ∀ (u : Lumen.Parent.Idx), MeasureTheory.volume.real (Lumen.ParentArea.tile P u) = 1 / ↑P ^ 2
+'Lumen.ParentArea.real_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.flat_cell : ∀ {P : ℕ} {u : Lumen.Parent.Idx} {φ : ℝ × ℝ → ℂ},
+  0 < P →
+    u ∈ Lumen.PolyTest.nodes P →
+      Lumen.ProductTest.Flat P φ → Set.EqOn φ (fun x => φ (Lumen.PolyTest.point P u)) (Lumen.ParentArea.tile P u)
+'Lumen.ParentArea.flat_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.flat_integrable : ∀ {P : ℕ} {u : Lumen.Parent.Idx} {φ : ℝ × ℝ → ℂ},
+  0 < P →
+    u ∈ Lumen.PolyTest.nodes P →
+      Lumen.ProductTest.Flat P φ → MeasureTheory.IntegrableOn φ (Lumen.ParentArea.tile P u) MeasureTheory.volume
+'Lumen.ParentArea.flat_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.parent_integrable : ∀ {P b : ℕ} {u : Lumen.Parent.Idx} {φ : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < b →
+      u ∈ Lumen.PolyTest.nodes P →
+        Lumen.ProductTest.Flat (P * b) φ → MeasureTheory.IntegrableOn φ (Lumen.ParentArea.tile P u) MeasureTheory.volume
+'Lumen.ParentArea.parent_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.integral_parent : ∀ {P b : ℕ} {u : Lumen.Parent.Idx} {φ : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < b →
+      u ∈ Lumen.PolyTest.nodes P →
+        Lumen.ProductTest.Flat (P * b) φ →
+          ∫ (z : ℝ × ℝ) in Lumen.ParentArea.tile P u, φ z =
+            1 / (↑P * ↑b) ^ 2 * ∑ a ∈ Lumen.PolyTest.nodes b, Lumen.DigitCenter.child P b φ u a
+'Lumen.ParentArea.integral_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.identification : ∀ {P b : ℕ} {u : Lumen.Parent.Idx} {φ : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < b →
+      u ∈ Lumen.PolyTest.nodes P →
+        Lumen.ProductTest.Flat (P * b) φ → Lumen.ParentArea.mean P φ u = Lumen.DigitCenter.average P b φ u
+'Lumen.ParentArea.identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.contains : ∀ {P : ℕ} {z : ℝ × ℝ},
+  0 < P → Lumen.ProductTest.InSquare z → z ∈ Lumen.ParentArea.tile P (Lumen.DigitCenter.address P z)
+'Lumen.ParentArea.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.centered : ∀ {P b : ℕ} {u : Lumen.Parent.Idx} {φ : ℝ × ℝ → ℂ},
+  0 < P →
+    0 < b →
+      u ∈ Lumen.PolyTest.nodes P →
+        Lumen.ProductTest.Flat (P * b) φ →
+          ∫ (z : ℝ × ℝ) in Lumen.ParentArea.tile P u, Lumen.DigitCenter.residual P b φ z = 0
+'Lumen.ParentArea.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.at_torus : ∀ {b m : ℕ} {φ : ℝ × ℝ → ℂ},
+  0 < b →
+    0 < m →
+      Lumen.ProductTest.Flat (b ^ m) φ →
+        ∀ (v : ℝ × ℝ),
+          Lumen.DigitCenter.differenceTest b m φ (Lumen.PolyTest.torus v) =
+            φ (Lumen.PolyTest.torus v) -
+              Lumen.ParentArea.mean (b ^ (m - 1)) φ (Lumen.DigitCenter.address (b ^ (m - 1)) (Lumen.PolyTest.torus v))
+'Lumen.ParentArea.at_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentArea.five : ∀ {b i d : ℕ} {N c γ : ℝ} {φ : ℝ × ℝ → ℂ} {U : ℤ × ℤ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.DigitCenter.UnitTest φ →
+                      Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) φ →
+                        Lumen.Shift.bounded (Lumen.Saving.level b i c) N ξ U →
+                          have m := Lumen.Saving.splitIndex c i;
+                          have R := Lumen.Saving.level b i c;
+                          have P := b ^ (m - 1);
+                          ‖Lumen.Sampled.empirical N ξ fun t =>
+                                U (Lumen.Shift.digits R t) *
+                                  (φ (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t)) -
+                                    Lumen.ParentArea.mean P φ
+                                      (Lumen.DigitCenter.address P
+                                        (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))))‖ ≤
+                            (64 + 36 * Real.pi ^ 2 + (32 + 40 * Real.pi + 36 * Real.pi ^ 2) +
+                                √(16 * Real.pi ^ 2 + 1024 * Real.pi + 837)) *
+                              ↑b ^ (-(γ * ↑i / 2))
+'Lumen.ParentArea.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.DigitCenter.average : ℕ → ℕ → (ℝ × ℝ → ℂ) → Lumen.Parent.Idx → ℂ :=
+fun P b φ u => (∑ a ∈ Lumen.PolyTest.nodes b, Lumen.DigitCenter.child P b φ u a) / ↑b ^ 2
+def Lumen.DigitCenter.child : ℕ → ℕ → (ℝ × ℝ → ℂ) → Lumen.Parent.Idx → Lumen.Parent.Idx → ℂ :=
+fun P b φ u a => φ (Lumen.PolyTest.point (P * b) (Lumen.Parent.combine b u a))
+def Lumen.ProductTest.Flat : ℕ → (ℝ × ℝ → ℂ) → Prop :=
+fun B f =>
+  ∀ (z w : ℝ × ℝ),
+    Lumen.ProductTest.InSquare z →
+      Lumen.ProductTest.InSquare w → ⌊↑B * z.1⌋ = ⌊↑B * w.1⌋ → ⌊↑B * z.2⌋ = ⌊↑B * w.2⌋ → f z = f w
+def Lumen.ProductTest.InSquare : ℝ × ℝ → Prop :=
+fun z => z.1 ∈ Set.Ico 0 1 ∧ z.2 ∈ Set.Ico 0 1
+def Lumen.PolyTest.nodes : ℕ → Finset (ℕ × ℕ) :=
+fun q => Finset.range q ×ˢ Finset.range q
+def Lumen.PolyTest.point : ℕ → ℕ × ℕ → ℝ × ℝ :=
+fun q j => (↑j.1 / ↑q, ↑j.2 / ↑q)
+def Lumen.DigitCenter.address : ℕ → ℝ × ℝ → Lumen.Parent.Idx :=
+fun P z => (⌊↑P * z.1⌋.toNat, ⌊↑P * z.2⌋.toNat)
+def Lumen.DigitCenter.UnitTest : (ℝ × ℝ → ℂ) → Prop :=
+fun φ => ∀ (z : ℝ × ℝ), Lumen.ProductTest.InSquare z → ‖φ z‖ ≤ 1
+def Lumen.DigitCenter.differenceTest : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℝ × ℝ → ℂ :=
+fun b m φ => Lumen.DigitCenter.residual (b ^ (m - 1)) b φ
+def Lumen.DigitCenter.residual : ℕ → ℕ → (ℝ × ℝ → ℂ) → ℝ × ℝ → ℂ :=
+fun P b φ z =>
+  if Lumen.ProductTest.InSquare z then φ z - Lumen.DigitCenter.average P b φ (Lumen.DigitCenter.address P z) else 0
+def Lumen.Saving.splitIndex : ℝ → ℕ → ℕ :=
+fun c i => ⌊c * ↑i⌋₊
+def Lumen.Saving.level : ℕ → ℕ → ℝ → ℝ :=
+fun b i c => ↑b ^ (i - Lumen.Saving.splitIndex c i)
+def Lumen.PolyTest.torus : ℝ × ℝ → ℝ × ℝ :=
+fun z => (Int.fract z.1, Int.fract z.2)
+def Lumen.PolyTest.curve : ℝ → ℝ → ℝ × ℝ :=
+fun R t => (R * t ^ 2, R * t ^ 3)
+def Lumen.Shift.bounded : ℝ → ℝ → ℝ → (ℤ × ℤ → ℂ) → Prop :=
+fun R N ξ U => ∀ j ∈ Lumen.Shift.W N ξ, ‖U (Lumen.Shift.digits R (Lumen.NearVertex.sample ξ N j))‖ ≤ 1
+def Lumen.Shift.digits : ℝ → ℝ → ℤ × ℤ :=
+fun R t => (⌊(Lumen.PolyTest.curve R t).1⌋, ⌊(Lumen.PolyTest.curve R t).2⌋)
+@Lumen.Replacement.paired : ∀ {b i d : ℕ} {N c γ : ℝ} {U : ℤ × ℤ → ℂ} {φ : ℝ × ℝ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Lumen.DigitCenter.UnitTest φ →
+                      Lumen.ProductTest.Flat (b ^ Lumen.Saving.splitIndex c i) φ →
+                        Lumen.Shift.bounded (Lumen.Saving.level b i c) N ξ U →
+                          have m := Lumen.Saving.splitIndex c i;
+                          have R := Lumen.Saving.level b i c;
+                          ‖Lumen.Sampled.empirical N ξ fun t =>
+                                U (Lumen.Shift.digits R t) *
+                                  Lumen.DigitCenter.differenceTest b m φ
+                                    (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ≤
+                            (64 + 36 * Real.pi ^ 2 + (32 + 40 * Real.pi + 36 * Real.pi ^ 2) +
+                                √(16 * Real.pi ^ 2 + 1024 * Real.pi + 837)) *
+                              ↑b ^ (-(γ * ↑i / 2))
+@Lumen.DigitCenter.split_gap : ∀ {i : ℕ} {c γ : ℝ},
+  0 < γ →
+    100 * γ < min c (1 - 4 * c) →
+      ⌈100 / γ⌉₊ ≤ i → 0 < Lumen.Saving.splitIndex c i ∧ 2 - 4 * ↑(Lumen.Saving.splitIndex c i) / 3 ≤ -10 * γ * ↑i
+=== wall 2.3 s, peak RSS 2.97 GiB (3114564 KiB), exit 0
+rc 0 end 2027-01-01T18:04:21Z

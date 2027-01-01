@@ -1,0 +1,18 @@
+b=10s (2, 5, 1) min#Z 8 7s 7 #Z==7s in 0 of 4
+b=10s (2, 10, 2) min#Z 17 7s 14 #Z==7s in 0 of 16
+b=10s (4, 5, 2) min#Z 14 7s 14 #Z==7s in 46 of 256
+b=10s (5, 4, 2) min#Z 14 7s 14 #Z==7s in 176 of 625
+b=9s  (2, 9, 2) min#Z 13 7s 14 fails #Z==6s in 0 of 16
+b=9s  (3, 6, 2) min#Z 15 7s 14 holds #Z==6s in 0 of 81
+b=9s  (3, 9, 3) min#Z 23 7s 21 holds #Z==6s in 0 of 729
+base 2  (k, points, wrong length, wrong head, 2^k<=b): [(2, 7, 4, 4, False), (3, 7, 6, 6, False)]
+base 3  (k, points, wrong length, wrong head, 2^k<=b): [(2, 18, 3, 3, False), (3, 18, 8, 8, False)]
+base 4  (k, points, wrong length, wrong head, 2^k<=b): [(2, 42, 0, 0, True), (3, 42, 13, 13, False)]
+base 5  (k, points, wrong length, wrong head, 2^k<=b): [(2, 76, 0, 0, True), (3, 76, 13, 13, False)]
+base 6  (k, points, wrong length, wrong head, 2^k<=b): [(2, 129, 0, 0, True), (3, 129, 14, 14, False)]
+base 7  (k, points, wrong length, wrong head, 2^k<=b): [(2, 198, 0, 0, True), (3, 198, 9, 9, False)]
+base 8  (k, points, wrong length, wrong head, 2^k<=b): [(2, 292, 0, 0, True), (3, 292, 0, 0, True)]
+base 9  (k, points, wrong length, wrong head, 2^k<=b): [(2, 408, 0, 0, True), (3, 408, 0, 0, True)]
+base 10  (k, points, wrong length, wrong head, 2^k<=b): [(2, 555, 0, 0, True), (3, 555, 0, 0, True)]
+base 11  (k, points, wrong length, wrong head, 2^k<=b): [(2, 730, 0, 0, True), (3, 730, 0, 0, True)]
+base 12  (k, points, wrong length, wrong head, 2^k<=b): [(2, 942, 0, 0, True), (3, 942, 0, 0, True)]

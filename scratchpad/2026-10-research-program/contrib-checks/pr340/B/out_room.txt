@@ -1,0 +1,21 @@
+BMAX 300
+room 381978
+suff 281354
+suff_strong 281354
+reserve_fail 0
+mass_fail 0
+nm 1024799
+nm_fail 0
+r75 235234
+room_not75 146744
+notroom_mass_ok 40705
+m_2n1_suff_fail 0
+m_dplus_suff_fail 59
+m_23_suff_fail 1834
+m_2n3_mass_fail 145
+m_2n3_reserve_fail 145
+first mutant failures {'dplus': (10, 7, 2), '2n3mass': (11, 6, 1), '2n3res': (11, 6, 1), 'm23': (51, 34, 5)}
+one fewer at b=10d passes for d<=60: True ; two fewer passes at d in []
+room with 2n+1, one fewer passes at d in []
+depleted b=10 n=5 d=1: p1 = 1/5 room: False
+b=10^6: least n with room at d: {1: 500001, 50001: 600001, 100000: 699999} (0.7b = 700000 )

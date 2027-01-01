@@ -1,0 +1,23 @@
+A params: deltas tested 4002 failures 1 | 1-c+6g = 3/4 + (14/25)eps identically | min(c,1-4c) = 1-4c = 2eps iff eps <= 1/10 iff delta <= 32: True True
+A depth: depth(640000) = 80001  depth(639999) = 80002  inf over delta of depth > 80000 (10^4/eps > 80000 since eps < 1/8)
+B factor: cases 2262 failures 0 | mutant delta/64 failures 1431 first p=2,delta=1 example (2, 256, 512, Fraction(1, 1))
+C density_bound: cases 2760 | with eps*s>=1: hold 1656 fail 0 | mutant b for b-1 fails 0 (room; equality at b=2^16,p=2,s=k=16: True ) | eps*s<1 cases 1104 of which target > N: 139
+C boundary eps*s=15/16 (b=2^16,p=2,k=16,s=15): target <= N ? False
+D large: 16^3 == 8^4: True  15^3 < 8^4: True  64 == 8^2 (the Lean route)
+D payment: edge cases 177 failures 0
+D mutant (no ceil(8/alpha)): alpha = 4^s/N gives alpha*N/(8*4^s) = 1/8 floor 0
+D floor_bound: cases 3597 failures 0
+E delta=1: eps=1/72 c=35/144 gamma=1/7200 T=720000 1-c+6g=341/450 (=3/4+7/900) startBase=16^28800=2^115200; prefix_rows needs b=10s >= 2^115200, s >= ceil(2^115200/10)
+E delta=1/64: eps=1/4104 c=2051/8208 gamma=1/410400 T=41040000 1-c+6g=19241/25650 (=3/4+7/51300) startBase=16^1641600=2^6566400; prefix_rows needs b=10s >= 2^6566400, s >= ceil(2^6566400/10)
+E threshold(M=1,alpha=1): 4C < 4000 < 2^12, so (4C)^(1/25) < 2^(12/25) < 2 and threshold <= 2 (far below startBase)
+F sizes, p=1: b = 10*depth; depth(640000) = 80001 -> b = 800010
+F sizes, p=2: least s over the delta grid (step 1/100 in [9,16]): 131906 b = 1319060 at delta = 1233/100 depth 131906
+F prefix_rows: startBase(rate delta) = ceil(16^(3200(8+delta)/delta)) > 16^3200 = 2^12800 for every delta > 0
+G family p=10^r, Q=10^(7r+m), r<=104, m<=r/4: cases 1326 failures 0 | floor grid 30*5*3 = 450
+G control p=2,Q=130,b=260,s=26,delta=1/64: Q>=p^(7+delta) True | depth 41040000 > s | N < target True | target <= b^s/p^(2s) True
+G control delta=0, p=10, b=10^8: (b^s/p^(2s))^4 == b^(3s) for s=1..5: True | gap(0) = 0 rate(0) = 0 Lean depth(0) = 0
+H mutant eps=delta/64: params fails first at delta = 32/3 (expect 32/3); fails at delta=32/3: True ; factor fails at p=2,Q=256,b=512,delta=1: True
+H mutant cut=1/4-gap: deltas where params holds 0 of 4002 | mutant rate=gap/50: holds 0
+H mutant depth=ceil(50/rate): at delta=1, s = 360000 satisfies it but ceil(100/gamma) = 720000 > s
+H mutant delta=0: gap 0, rate 0, params false: True
+note (added after the run): the single 'failure' in A is the tie at delta = 32 (eps = 1/10, c = 1 - 4c = 1/5), where my classification test of the min branch is ambiguous; params itself holds there.

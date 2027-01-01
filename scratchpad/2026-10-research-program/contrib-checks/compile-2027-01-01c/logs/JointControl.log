@@ -1,0 +1,14 @@
+start 2027-01-01T18:06:55Z module JointControl (warningAsError)
+free: total 15 avail 14
+69d5589341aa9c4e6e5ef85a80da3c93387834ffb0c85a0cbea5cdcb212159e1  mine/JointControl.lean
+CRRecord resolved from: sep264/build/CRRecord.olean
+Lumen.Redraw.paired {b i d : ℕ} {N c γ : ℝ} {D : Type} [Fintype D] [DecidableEq D] (hb : 2 ≤ b) (hc : 0 < c)
+  (hγ : 0 < γ) (hgap : 100 * γ < min c (1 - 4 * c)) (hi : ⌈100 / γ⌉₊ ≤ i) (hid : i ≤ d) (hdb : d ≤ b / 10)
+  (hN : ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N) (ξ : ℝ) (F : Finset D)
+  (p : ℤ × ℤ → Fin (2 * (i - Lumen.Saving.splitIndex c i)) → D)
+  (q : Lumen.Parent.Idx → Fin (2 * Lumen.Saving.splitIndex c i) → D) :
+  ‖Lumen.Redraw.delta b (Lumen.Saving.splitIndex c i) (Lumen.Saving.level b i c) N ξ p q (Lumen.Redraw.clean F)‖ ≤
+    4 ^ i * Lumen.Redraw.cost b i γ
+mine/JointControl.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `Lumen.ContinuousResponse.high`
+=== wall 2.1 s, peak RSS 2.62 GiB (2752464 KiB), exit 1
+rc 1 end 2027-01-01T18:06:57Z

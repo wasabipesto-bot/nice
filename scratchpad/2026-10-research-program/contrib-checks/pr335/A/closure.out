@@ -1,0 +1,57 @@
+topics in list: 31 distinct: 31
+topic folders: 170 lean files: 559
+duplicated stems across tree: 36
+  RESOLVED-BY-LIST Offsets from clean-step/CSClean.lean: ['bin-signs/Offsets.lean', 'c12-continuity/Offsets.lean'] -> bin-signs/Offsets.lean
+closure files incl. root: 173 excl. root: 172
+closure topics: 31
+  in closure, not in list: []
+  in list, not in closure: []
+stems twice inside closure: {'CRRecord': ['clean-redraw/CRRecord.lean', 'continuous-response/CRRecord.lean']}
+closure stems duplicated elsewhere in tree:
+   CRRecord -> ['clean-redraw/CRRecord.lean', 'continuous-response/CRRecord.lean']
+   Offsets -> ['bin-signs/Offsets.lean', 'c12-continuity/Offsets.lean']
+   Transfer -> ['bin-signs/Transfer.lean', 'clt-rate/Transfer.lean', 'dyadic-tail/Transfer.lean', 'linear-guard/Transfer.lean']
+stems twice among the 31 topics' files: {'CRRecord': ['clean-redraw/CRRecord.lean', 'continuous-response/CRRecord.lean']}
+files of the 31 topics: 178
+closure files per topic, and files of topic not in closure:
+  first-derivative: 6/7 not used: KLEquality.lean
+  second-derivative: 7/7  
+  fejer: 7/7  
+  vertex-shell: 6/6  
+  near-vertex: 8/8  
+  far-intervals: 5/5  
+  shell-energy: 4/4  
+  dyadic-energy: 3/3  
+  finite-saving: 6/6  
+  polynomial-tests: 6/6  
+  boundary-strips: 4/4  
+  finite-smoothing: 7/7  
+  product-smoothing: 6/6  
+  smoother-spectrum: 5/5  
+  parent-cancellation: 6/6  
+  digit-centering: 6/6  
+  translation-square: 5/5  
+  sampled-diagonal: 6/6  
+  high-lags: 7/7  
+  translated-test: 5/5  
+  sample-shift: 7/7  
+  paired-replacement: 2/2  
+  bin-signs: 6/10 not used: Bridge.lean Deadlines.lean Mixture.lean Timed.lean
+  clean-redraw: 4/4  
+  clean-step: 7/7  
+  stable-endpoint: 5/6 not used: EPUniform.lean
+  uniform-transfer: 8/8  
+  integral-mean: 4/4  
+  continuous-time: 6/6  
+  continuous-response: 5/5  
+  integral-six: 3/3  
+importers of clean-redraw/CRRecord: ['clean-step/CSClean.lean']
+importers of continuous-response/CRRecord: ['integral-six/ISSpace.lean']
+every file of the tree with an 'import CRRecord' line: ['clean-step/CSClean.lean', 'integral-six/ISSpace.lean']
+mathlib imports in closure: 15 ['Mathlib.Algebra.Order.BigOperators.Expect', 'Mathlib.Analysis.Calculus.Darboux', 'Mathlib.Analysis.Calculus.Deriv.MeanValue', 'Mathlib.Analysis.Calculus.Deriv.Pow', 'Mathlib.Analysis.Complex.Basic', 'Mathlib.Analysis.SpecialFunctions.Integrals.Basic', 'Mathlib.Analysis.SpecialFunctions.Pow.Real', 'Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds', 'Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex', 'Mathlib.MeasureTheory.Integral.Prod', 'Mathlib.Tactic.FieldSimp', 'Mathlib.Tactic.Linarith', 'Mathlib.Tactic.LinearCombination', 'Mathlib.Tactic.Positivity', 'Mathlib.Tactic.Ring']
+UTRecord closure: 154  ISRecord closure: 132  common: 114  union: 172
+CR files in UT closure: ['clean-redraw/CRRecord.lean']
+CR files in IS closure: ['continuous-response/CRRecord.lean']
+downstream of clean-redraw CRRecord (incl.): 17 ['CRRecord', 'CSAddress', 'CSChild', 'CSClean', 'CSCount', 'CSMean', 'CSRecord', 'CSSlice', 'JointTransferCheck', 'UTBound', 'UTEvent', 'UTGrid', 'UTLetters', 'UTNorm', 'UTRate', 'UTRecord', 'UTSum']
+downstream of continuous-response CRRecord (incl.): 5 ['CRRecord', 'ISEnergy', 'ISRecord', 'ISSpace', 'JointTransferCheck']
+union: 21  closure minus union: 152
