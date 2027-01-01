@@ -1,0 +1,7 @@
+L11 general masks, b even <= 40: random f max 1.391715; constructed f attains 1.414213562373 (sqrt2 = 1.414213562373)
+L11 phased: max (|phi(x)|+|phi(x+1/2)|)/(1+sqrt2/b) over b even <= 100, 1000, 4000, 20001 points of [0,1/2]: 0.999647 at (b,y)=(4000, 0.0)
+L11 lift sum: 162 cases (b in 6,10,14; d <= 6; w = 1; theta in 0 and two odd fractions; j <= d+2; all y): max fibre sum / prod c = 1.000000
+L11 MUTANT c = 1 + sqrt2/b for the non-phased masks too: max ratio = 1.284463 (> 1 means the mutant fails)
+L12 phased sigma/(4+ln b), b even <= 64, 100, 250, 40 betas each, sup sampled at 61 points per interval: max 0.5729 at (b,beta,sigma)=(250, 0.8182, 5.455)
+Step 5 Dirichlet average / (3+ln(2B+2)), 2B+2 <= N: majorant max 0.7693 at (B,N,y)=(50, 103, 0.5389); exact kernel with a non-integer offset max 0.4338
+Step 5 MUTANT N = 2 < 2B+2, y = 0: average / (3+ln(2B+2)) = 409.56 (> 1: the condition is needed)

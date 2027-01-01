@@ -120,10 +120,13 @@ c_p := 1 + √2/b if f_p is phased, √2 otherwise.
    differencing: |S|² ≤ E_u |G_u|, G_u = E_m e((α m² + β m)/p^k), α = 3Au, β = 3Au² + 2Cu. Always |G_u|² =
    p^(−k)Σ_(s: p^k | 2αs) e((αs²+βs)/p^k) ≤ p^(min(0, v(2α)−k)); and G_u = 0 if v(β) < v(α) and v(β) < k (shift m by
    p^(k−v(α)), or orthogonality when v(α) ≥ k). If p ∤ A: v(2α) = v(6) + v(u), and summing over v(u) = s gives
-   |S|² ≤ p^(−k) + p^(v(6)/2)(1 + p^(−1/2))p^(−k/2): |S|p^(k/4) ≤ 1.85, 1.94, 1.57 for p = 2, 3, ≥ 5. If p | A, p ∤ C,
+   |S|² ≤ p^(v(6)−k) + p^(v(6)/2)(1 + p^(−1/2))p^(−k/2) (the u with v(u) ≥ k − v(6) have |G_u| ≤ 1 and weight
+   p^(v(6)−k)): |S|p^(k/4) ≤ 1.85, 1.94, 1.57 for p = 2, 3, ≥ 5 (1.85, 1.94 are the values of this form at k = 2, its
+   maximum over k ≥ 2; k = 1 is covered by |S| ≤ 1 ≤ 1.85·2^(−1/4), 1.94·3^(−1/4)). If p | A, p ∤ C,
    p odd: v(β) = v(u) < v(α), so only u ≡ 0 survives: |S|² ≤ p^(−k). If p = 2 | A, C odd: v(β) = 1 + v(u); when
-   v(A) ≥ 2 this is < v(α), so |S|² ≤ 2^(1−k); when v(A) = 1, v(2α) = 2 + v(u) and |S|² ≤ (1 + 3.414)2^(−k/2), |S| ≤
-   2.11·2^(−k/4). (iii) By CRT the sum is a product over p^k ‖ M of sums of the same shape with unit multipliers. With
+   v(A) ≥ 2 this is < v(α), so |S|² ≤ 2^(1−k); when v(A) = 1, v(2α) = 2 + v(u) and |S|² ≤ 3.414·2^(−k/2) + 4·2^(−k) (the u with
+   v(u) ≥ k − 2 weigh 2^(2−k)) ≤ (1 + 3.414)2^(−k/2) for k ≥ 4, so |S| ≤ 2.11·2^(−k/4); for k ≤ 4 the trivial bound
+   |S| ≤ 1 ≤ 2.11·2^(−k/4) is used. (iii) By CRT the sum is a product over p^k ‖ M of sums of the same shape with unit multipliers. With
    σ = min(k, v_pA, v_pC): if v_p E < σ the factor vanishes by (ii) (after dividing by p^(v_pE)); else divide by p^σ and
    apply (i) at modulus p^(k−σ). ∎ (Hua's bound gives the exponent 1/3 − ε [S: L.-K. Hua, 1940; R. C. Vaughan, *The
    Hardy–Littlewood Method*, 2nd ed., Thm 7.1]; 1/4 with explicit constants suffices and is self-contained.)
@@ -202,7 +205,10 @@ Since 𝔉 and Top do not depend on l, the Case-B part of the band sum is
 partial summation over blocks of p₀ terms gives Σ_(n∈J, n≡c) P(n)e(ψ_λ(n)) = E_c(P)·Σ_(n∈J,n≡c) e(ψ_λ(n)) + O(p₀(2 + 8πB)).
 As gcd(lcm(q, b−1), b^w2^d) = 1, CRT gives E_c(P) = E_c^cop·E₂, E_c^cop = E_(m mod q) e(θ₂(c+(b−1)m)² + θ₃(c+(b−1)m)³),
 E₂ = E_(n mod b^w2^d) P₂(n). The errors sum to ≤ 10H³B⁵·b·(HBb^w)(2 + 8πB) + |𝔟|·10H³B⁵·2πBb^w/D_min ≤ 2^(−G)|A_b|
-by (b5), using |A_b| ≥ b^(L−2)/2 (N6.0, as cited in N9 §2.1(f)) and D_min ≥ b^(2L−1).
+by (b5), using |A_b| ≥ b^(L−2)/2 (N6.0, as cited in N9 §2.1(f)) and D_min ≥ b^(2L−1). Two factors are included in these
+counts: the main term carries 𝔉₀·Top with |𝔉₀·Top| ≤ 3, and |∏_j e(−λ_jz_j/D_j) − 1| ≤ 2·2πBb^w/D_min (two
+coordinates). With #(θ, d, a, λ) ≤ H³B²log₂(2B)(2B+1)² ≤ 4.5H³B⁴log₂(2B) (B ≥ 9): first term 3·4.5H³B⁴log₂(2B) ≤
+10H³B⁵, second term 2·3·4.5H³B⁴log₂(2B) ≤ 10H³B⁵, since log₂(2B) ≤ 0.37B for B ≥ 16.
 
 **Step 5 (top digits and offsets; Lemma 7).** The main term is Σ_(θ,d,a) 𝔉₀E₂ Σ_c E_c^cop Σ_(n∈J,n≡c) 𝒯(n) with
   𝒯(n) = Σ_λ Top(t_λ)e(ψ_λ(n)) = ∏_j b^(−v)Σ_(z<b^v) h_j(z)e(−r_jb^(L_j−v)z)·Σ_(λ_j) e(λ_j(n^j/D_j − z/b^v)).
@@ -214,12 +220,13 @@ logarithm because they are summed before any absolute value is taken.
 Bounds: |𝔉₀| ≤ 3·𝓛(x) with x_j = b^wr_j = b^wθ_j + a_j2^(−d) (Lemma 3, |Hg| ≤ 1); |E₂| ≤ 2.2·2^(−(d−2w)₊/4) (Lemma 10a;
 |E₂| ≤ E_t|E_m …| since g_j(z_j)e(−θ_jz_j) is constant in m); max_c|E_c^cop| ≤ 2.2^(ω(q))b^(3/4)q^(−1/4) ≤ C₁b^(3/4)q^(−9/40)
 (Lemma 10b; 2.2^(ω(q)) ≤ d(q)^(1.14) ≤ C₁q^(1/40) [S: d(q) ≪_ε q^ε, Hardy–Wright, Thm 315]). Group θ by lcd q ∈ [Q, 2Q),
-Q = 2^k ≤ H, and use Lemma 13 (valid by (b3)); with ε' := ε_b + δ ≤ ε ≤ 1/10 (b4):
+Q = 2^k ≤ H, and use Lemma 13 (valid by (b3); it is the cap q ≤ B of Lemma 2 that gives 8Q²2^d ≤ 8B³); with ε' := ε_b + δ ≤ ε ≤ 1/10 (b4):
   |X_B|/|𝔟| ≤ C₂·b^(3/4+ε')(3+ln(2B+2))²·e^(2√2G/b)2^(r₀/2)·Σ_Q Q^(−9/40+2ε')·Σ_(d>G−w) 2^(−(d−2w)/4+ε'd) + errors.
 The Q-exponent is ≤ −9/40 + 1/5 = −1/40, so Σ_(k≥0) 2^(−k/40) ≤ 59. The d-sum, d ≥ G − w + 1, w ≤ G/8, 1/4 − ε' ≥ 3/20:
   Σ_(d>G−w) 2^(−(d−2w)/4 + ε'd) ≤ 2^(w/2)·2^(−(G−w+1)(1/4−ε'))/(1 − 2^(−3/20)) ≤ 11·2^(−G/4 + 3w/4 + ε'G) ≤ 11·2^(−(5/32 − ε')G) ≤ 11·2^(−κG).
 The b-powers: b^(3/4+ε_b+δ)·(3 + ln(2B+2))² ≤ b^(3/4+1/10)·b³ = b^3.85 ≤ b⁴ by (b6) and ε' ≤ 1/10; e^(2√2G/b) ≤ e^(0.09). Summing the bands with
-weights |𝔟|/|A_b| and adding the errors, ≤ 3·2^(−G) ≤ b⁴2^(−κG) after normalisation: |S_B(F)| ≤ C·b⁴·2^(|T|/2)·2^(−κG). ∎
+weights |𝔟|/|A_b| and adding the errors, ≤ 3·2^(−G) (there is one band at these bases, Lemma B of
+`Z12/S2L-A2-MINOR.md`) ≤ b⁴2^(−κG) after normalisation: |S_B(F)| ≤ C·b⁴·2^(|T|/2)·2^(−κG). ∎
 
 *Constants and dependences.* C is absolute (from 2.2, 3, 59, 11, C₁, 8^(ε')). κ enters through ε (the margin below 5/32);
 ρ enters through δ ≤ 3.9ρ/η; C₀ and η enter only through b₀ (conditions (b1)–(b7)), which is explicit but huge (e.g. (b2)
@@ -239,7 +246,11 @@ the main term is ≤ C b⁴2^(|T|/2)·H^(−1/40)·2^(2ε'w)(2w + 20) ≤ e^(−
 0 ≤ d ≤ log₂B with |E₂| ≤ 2.2 for d ≤ 2w; 2^(|T|/2) ≤ 2^(ρb/2) and H^(−1/40) = e^(−C₀b/40) absorb the rest. In Case A
 the odd denominators run up to B (Lemma 2 caps q at B), not H, so #θ ≤ B³ in Step 3 and p₀ ≤ B²b^w in Step 4; (b5) as
 printed covers the changed counts: Step 3's error is ≤ 630·H²B⁸log₂(2B)·b^(−v)|𝔟| ≤ 10⁴H⁵B⁸b^(−v)|𝔟| since log₂(2B) ≤ 16H³;
-Step 4's error is ≲ 320·B¹⁰log₂(2B)·b^(w+1) ≤ 5·10³H⁴B¹⁰b^(w+4) ≤ 2^(−G)|A_b| since log₂(2B) ≤ 15H⁴b³. Step 6's
+Step 4's error is ≲ 320·B¹⁰log₂(2B)·b^(w+1) ≤ 5·10³H⁴B¹⁰b^(w+4) ≤ 2^(−G)|A_b| since log₂(2B) ≤ 15H⁴b³. With the two
+factors of Step 4 included (|𝔉₀·Top| ≤ 3; 2 coordinates) and #(θ, d, a, λ) ≤ 9B⁷log₂(2B), 2 + 8πB ≤ 27B, Step 4 in
+Case A has two terms: partial summation ≤ 3·9·27·B¹⁰log₂(2B)b^(w+1) ≤ 1458·log₂(2B)B¹⁰b^(w+3−L)|A_b| (|A_b| ≥
+b^(L−2)/2), and the dropped factors e(−λ_jz_j/D_j) ≤ 3·9B⁷log₂(2B)·4πBb^w|𝔟|/D_min ≤ 340·B⁸log₂(2B)b^(w+1−2L)|A_b|
+(one band, D_min ≥ b^(2L−1)); their sum is ≤ 10⁴H⁴B¹⁰b^(w+6−L)|A_b| since log₂(2B) ≤ H⁴b³/2. Step 6's
 b-power is b^3.85 ≤ b⁴ by (b6) as corrected. These two errors are only ≤ 2^(−G) by (b5), far above e^(−100b): they
 are ≤ e^(−101b)(|𝔟| + |A_b|), i.e. ≤ 2e^(−101b) after normalisation, by the condition (b5′) 10⁴H⁵B⁸b^(−v) ≤ e^(−101b)
 and 10⁴H⁴B¹⁰b^(w+6−L) ≤ e^(−101b), stated in `Z12/S2L-A2-MINOR.md` §2.3 and implied by its (b11).
@@ -404,3 +415,10 @@ of `Z12/S2L-A2-REFEREE-B.md`:
 - Lines 237–238 (Corollary 3A): the bound is e^(−100b) + 2e^(−101b); the main term is ≤ e^(−100b) by the argument there.
 - Lines 243–245 (Corollary 3A): the Steps 3–4 errors in Case A are ≤ 2e^(−101b) after normalisation by (b5′), a
   condition stated in the A2 report and implied by its (b11); (b5) alone gives only 2^(−G).
+
+**Third round, after the second referee of A1 (2027-01-01;** `Z12/S2L-A1-REFEREE-2.md`**).** The text before this round is
+kept in `Z12/s2l-a1/S2L-A1-MAJOR.before-repairs-3.md`. Corrected, in proofs only: Lemma 9(i)'s inequality for p ∤ A
+(first term p^(v(6)−k); k = 1 trivial) and for p = 2, v(A) = 1 (extra term 4·2^(−k); k ≤ 4 trivial) (C-L9a, C-L9b); the
+two missing factors of Step 4 in Cases B and A, shown absorbed (C-S4); the second Step-4 term of Corollary 3A named and
+bounded, total 2e^(−101b) unchanged (G3); two parentheses at Lemma 13's use and at Step 6's "3·2^(−G)". No statement
+and no condition changed.

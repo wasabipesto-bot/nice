@@ -1,0 +1,134 @@
+'Niceness.Audit.Corollaries.every_large_base_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.every_large_base_of_sitesC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.sitesC_of_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.exteriorSite_h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Circle.common_of_character_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Low.lowTransferBound_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Circle.discrepancy_of_original_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Niceness.Audit.Corollaries.many_nice_of_sitesC' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Niceness.Audit.Corollaries.CommonField : BaseFamily → Prop :=
+fun Φ =>
+  ∀ (p : Joint.Params),
+    p.C₀ = SparseWork.rate →
+      0 < p.η →
+        p.η ≤ 1 / 20 → ∃ ρ c₁, 0 < ρ ∧ ρ ≤ 1 ∧ ρ / 2 * Real.log (2 / ρ) + ρ < c₁ ∧ Circle.CommonEstimateAt Φ p ρ c₁
+def Niceness.Audit.Low.LowTransferBound : BaseFamily → Prop :=
+fun Φ =>
+  ∃ B₀,
+    ∀ b ∈ Φ,
+      B₀ ≤ b →
+        ∀ (g : ℕ),
+          1152 ≤ g →
+            8 * g ≤ b →
+              ∀ (t : Joint.Target b),
+                t = none ∨ Even b →
+                  Low.HighLaw g 1152 t →
+                    (∀ (j : ℕ), 974 ≤ j → j ≤ 1152 → |Low.normalized (Joint.inventory b t) j - 1| ≤ 1 / 100) →
+                      |Low.mixed (Joint.inventory b t) g g - Low.mixed (Joint.inventory b t) g 1152| ≤
+                        2 * ↑(A b).card * (1 / 1000)
+def Niceness.Audit.Contour.CommonComparison.{u_1} : {α : Type u_1} →
+  {b : ℕ} → Contour.Discrepancy b α → ((α → ℂ) → Prop) → ℝ → ℝ → Prop :=
+fun {α} {b} D Character ρ c₁ =>
+  ∀ (f : Fin b → α → ℂ),
+    (∀ (i : Fin b), Contour.Bounded (f i)) →
+      ∀ (χ : α → ℂ),
+        Character χ →
+          ∀ (T : Finset (Fin b)),
+            ↑T.card ≤ ρ * ↑b → (∀ i ∉ T, f i = χ) → ‖D (Contour.wordProduct f)‖ ≤ Real.exp (-c₁ * ↑b)
+def Niceness.Audit.Circle.CommonEstimateAt : BaseFamily → Joint.Params → ℝ → ℝ → Prop :=
+fun Φ p ρ c₁ => ∃ N, ∀ b ∈ Φ, N ≤ b → Contour.CommonComparison (Circle.functional p b) Circle.Phased ρ c₁
+def Niceness.Audit.Corollaries.F2 : BaseFamily :=
+{ carrier := {b | ∃ l, Nat.Prime l ∧ l ≠ 2 ∧ l % 5 ≠ 3 ∧ b = 2 * l ∧ 8 ≤ b}, mod_four := Corollaries.F2._proof_3,
+  mod_five := Corollaries.F2._proof_4, eight_le := Corollaries.F2._proof_5 }
+structure Niceness.Audit.Corollaries.SitesC (Φ : BaseFamily) : Prop
+number of parameters: 1
+fields:
+  Niceness.Audit.Corollaries.SitesC.common : ∀ (p : Joint.Params),
+      p.C₀ = SparseWork.rate →
+        0 < p.η →
+          p.η ≤ 1 / 20 → ∃ ρ c₁, 0 < ρ ∧ ρ ≤ 1 ∧ ρ / 2 * Real.log (2 / ρ) + ρ < c₁ ∧ Circle.CommonEstimateAt Φ p ρ c₁
+  Niceness.Audit.Corollaries.SitesC.exterior : Low.ExteriorSite Φ
+  Niceness.Audit.Corollaries.SitesC.band : Core.BandSite Φ
+  Niceness.Audit.Corollaries.SitesC.upper : Many.Top Φ (Many.upper UpperLayout.radius)
+constructor:
+  Niceness.Audit.Corollaries.SitesC.mk {Φ : BaseFamily}
+    (common :
+      ∀ (p : Joint.Params),
+        p.C₀ = SparseWork.rate →
+          0 < p.η →
+            p.η ≤ 1 / 20 → ∃ ρ c₁, 0 < ρ ∧ ρ ≤ 1 ∧ ρ / 2 * Real.log (2 / ρ) + ρ < c₁ ∧ Circle.CommonEstimateAt Φ p ρ c₁)
+    (exterior : Low.ExteriorSite Φ) (band : Core.BandSite Φ) (upper : Many.Top Φ (Many.upper UpperLayout.radius)) :
+    Corollaries.SitesC Φ
+Corollaries.every_large_base_F2 : Corollaries.CommonField Corollaries.F2 →
+  Low.LowTransferBound Corollaries.F2 → ∃ B, ∀ b ∈ Corollaries.F2, B ≤ b → ∃ n, Nice b n
+Corollaries.many_nice_F2 : Corollaries.CommonField Corollaries.F2 →
+  Low.LowTransferBound Corollaries.F2 → ∃ B, ∀ b ∈ Corollaries.F2, B ≤ b → 11 * mainTerm b ≤ 25 * ↑(niceList b).length
+@Low.lowTransferBound_of_rate : ∀ {Φ : BaseFamily},
+  (∃ B₀, ∀ b ∈ Φ, B₀ ≤ b → ∃ N, 0 < N ∧ 1000 * b ≤ N ∧ Low.TransferRate b N) → Low.LowTransferBound Φ
+@Corollaries.sitesC_of_sites : ∀ {Φ : BaseFamily}, Corollaries.Sites Φ → Corollaries.SitesC Φ
+@Circle.common_of_character_budget : ∀ {Φ : BaseFamily} {p : Joint.Params} {ρ c₁ : ℝ},
+  0 < ρ →
+    ρ ≤ 1 →
+      ρ / 2 * Real.log (2 / ρ) + ρ < c₁ →
+        Circle.CommonEstimateAt Φ p ρ c₁ → Circle.FarEstimate Φ p → Circle.ManyEstimates Φ p → Circle.CommonEstimate Φ p
+@Contour.near_bound_budget : ∀ {α : Type u_1} {b : ℕ} {D : Contour.Discrepancy b α} {Character Small : (α → ℂ) → Prop}
+  {ρ c₁ A : ℝ},
+  Contour.CommonComparison D Character ρ c₁ →
+    Contour.ManySmall D Small (ρ / 2) A →
+      ∀ {f : Fin b → α → ℂ},
+        (∀ (i : Fin b), Contour.Bounded (f i)) →
+          ∀ {T : Finset (Fin b)},
+            ↑T.card ≤ ρ / 2 * ↑b →
+              ∀ {χ w : α → ℂ},
+                Contour.Bounded χ →
+                  Character χ →
+                    Contour.Bounded w →
+                      Small w →
+                        (∀ i ∉ T, ∀ (d : α), f i d = χ d + 2 * w d) →
+                          ‖D (Contour.wordProduct f)‖ ≤
+                            Contour.sparseWeight b (ρ / 2) * Real.exp (-c₁ * ↑b) + 3 ^ b * Real.exp (-A * ↑b)
+@Contour.sparseWeight_le : ∀ {σ : ℝ},
+  0 < σ → σ ≤ 1 → ∀ (b : ℕ), Contour.sparseWeight b σ ≤ Real.exp ((σ * Real.log (1 / σ) + 2 * σ) * ↑b)
+@Low.exteriorSite_h1 : ∀ {Φ : BaseFamily},
+  Low.LowTransferBound Φ →
+    (∃ B₀,
+        ∀ b ∈ Φ,
+          B₀ ≤ b →
+            ∀ (t : Joint.Target b),
+              t = none ∨ Even b →
+                ∀ (j : ℕ), 974 ≤ j → j ≤ 1152 → |Low.normalized (Joint.inventory b t) j - 1| ≤ 1 / 100) →
+      Low.ExteriorSite Φ
+Niceness.Audit.Joint.family_primePow exists in the environment: true
+Niceness.primePowBase exists in the environment: true
+Niceness.primePowFamily exists in the environment: true
+Niceness.ppFamily exists in the environment: true
+Niceness.Audit.Corollaries.Sites exists in the environment: true
+Niceness.Audit.Corollaries.Sites.bridge exists in the environment: true
+Niceness.Audit.Corollaries.primePow_sites exists in the environment: true
+Niceness.Audit.Low.TransferRate exists in the environment: true
+Niceness.Audit.Low.transferRate_pp exists in the environment: true
+Niceness.Audit.Low.transferRate_comp exists in the environment: true
+Niceness.SparseWork.BridgeInput exists in the environment: true
+Niceness.Audit.Corollaries.sitesC_of_sites exists in the environment: true
+Niceness.Audit.Corollaries.every_large_base_F2: closure 58643 constants; flagged in it: []; by last component: [Niceness.Audit.UpperLayout.bridge]
+Niceness.Audit.Corollaries.many_nice_F2: closure 58637 constants; flagged in it: []; by last component: [Niceness.Audit.UpperLayout.bridge]
+Niceness.Audit.Corollaries.every_large_base_primePow: closure 59620 constants; flagged in it: [Niceness.Audit.Joint.family_primePow,
+ Niceness.primePowBase,
+ Niceness.primePowFamily,
+ Niceness.Audit.Corollaries.Sites,
+ Niceness.Audit.Corollaries.Sites.bridge,
+ Niceness.Audit.Corollaries.primePow_sites,
+ Niceness.Audit.Low.TransferRate,
+ Niceness.Audit.Low.transferRate_pp,
+ Niceness.SparseWork.BridgeInput]; by last component: [Niceness.Audit.Corollaries.Sites.bridge,
+ Niceness.Audit.Corollaries.primePow_sites,
+ Niceness.Audit.UpperLayout.bridge,
+ Niceness.Audit.Joint.family_primePow,
+ Niceness.primePowBase,
+ Niceness.primePowFamily,
+ Niceness.Audit.Low.TransferRate,
+ Niceness.SparseWork.BridgeInput,
+ Niceness.Audit.Core.bandSite_primePowBase,
+ Niceness.Audit.Low.exteriorSite_primePowBase]
+2027-01-01T09:19:56Z Check.lean exit 0 seconds 23 lockwait 0

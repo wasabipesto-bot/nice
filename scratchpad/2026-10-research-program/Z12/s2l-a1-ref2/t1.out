@@ -1,0 +1,109 @@
+norm p=2 k=1: max over all (A,C) in case (i) = 1.000000000000; over translation reps = 1.000000000000; equal=True
+norm p=2 k=2: max over all (A,C) in case (i) = 0.707106781187; over translation reps = 0.707106781187; equal=True
+norm p=2 k=3: max over all (A,C) in case (i) = 0.923879532511; over translation reps = 0.923879532511; equal=True
+norm p=2 k=4: max over all (A,C) in case (i) = 0.693519922661; over translation reps = 0.693519922661; equal=True
+norm p=2 k=5: max over all (A,C) in case (i) = 0.497592363336; over translation reps = 0.497592363336; equal=True
+norm p=3 k=1: max over all (A,C) in case (i) = 1.000000000000; over translation reps = 1.000000000000; equal=True
+norm p=3 k=2: max over all (A,C) in case (i) = 0.844029628746; over translation reps = 0.844029628746; equal=True
+norm p=3 k=3: max over all (A,C) in case (i) = 0.662158905161; over translation reps = 0.662158905161; equal=True
+norm p=5 k=1: max over all (A,C) in case (i) = 0.723606797750; over translation reps = 0.723606797750; equal=True
+norm p=5 k=2: max over all (A,C) in case (i) = 0.396845880526; over translation reps = 0.396845880526; equal=True
+(i) p=2 k=1: max|S|p^(k/4)=1.1892 at (vA,vC)=(1, 0)  [mutants: max|S|p^(k/3)=1.2599, max|S|p^(k/2)=1.4142]
+(i) p=2 k=2: max|S|p^(k/4)=1.0000 at (vA,vC)=(2, 0)  [mutants: max|S|p^(k/3)=1.1225, max|S|p^(k/2)=1.4142]
+(i) p=2 k=3: max|S|p^(k/4)=1.5538 at (vA,vC)=(1, 0)  [mutants: max|S|p^(k/3)=1.8478, max|S|p^(k/2)=2.6131]
+(i) p=2 k=4: max|S|p^(k/4)=1.3870 at (vA,vC)=(1, 0)  [mutants: max|S|p^(k/3)=1.7476, max|S|p^(k/2)=2.7741]
+(i) p=2 k=5: max|S|p^(k/4)=1.1835 at (vA,vC)=(1, 0)  [mutants: max|S|p^(k/3)=1.5798, max|S|p^(k/2)=2.8148]
+(i) p=2 k=6: max|S|p^(k/4)=0.9988 at (vA,vC)=(1, 0)  [mutants: max|S|p^(k/3)=1.4125, max|S|p^(k/2)=2.8250]
+(i) p=2 k=7: max|S|p^(k/4)=0.8409 at (vA,vC)=(0, 7)  [mutants: max|S|p^(k/3)=1.2599, max|S|p^(k/2)=2.8284]
+(i) p=2 k=8: max|S|p^(k/4)=0.9239 at (vA,vC)=(0, 8)  [mutants: max|S|p^(k/3)=1.4666, max|S|p^(k/2)=3.6955]
+(i) p=2 k=9: max|S|p^(k/4)=0.8247 at (vA,vC)=(0, 9)  [mutants: max|S|p^(k/3)=1.3870, max|S|p^(k/2)=3.9231]
+(i) p=2 k=10: max|S|p^(k/4)=0.7071 at (vA,vC)=(0, 10)  [mutants: max|S|p^(k/3)=1.2599, max|S|p^(k/2)=4.0000]
+(i) p=2 vA=1 C odd k=1: max|S|2^(k/4)=1.1892  printed route (1+3.414)^(1/2)=2.1010; |S|^2 2^(k/2)=1.4142
+(i) p=2 vA=1 C odd k=2: max|S|2^(k/4)=1.0000  printed route (1+3.414)^(1/2)=2.1010; |S|^2 2^(k/2)=1.0000
+(i) p=2 vA=1 C odd k=3: max|S|2^(k/4)=1.5538  printed route (1+3.414)^(1/2)=2.1010; |S|^2 2^(k/2)=2.4142
+(i) p=2 vA=1 C odd k=4: max|S|2^(k/4)=1.3870  printed route (1+3.414)^(1/2)=2.1010; |S|^2 2^(k/2)=1.9239
+(i) p=2 vA=1 C odd k=5: max|S|2^(k/4)=1.1835  printed route (1+3.414)^(1/2)=2.1010; |S|^2 2^(k/2)=1.4006
+(i) p=2 vA=1 C odd k=6: max|S|2^(k/4)=0.9988  printed route (1+3.414)^(1/2)=2.1010; |S|^2 2^(k/2)=0.9976
+(i) p=2 vA=1 C odd k=7: max|S|2^(k/4)=0.8406  printed route (1+3.414)^(1/2)=2.1010; |S|^2 2^(k/2)=0.7067
+(i) p=2 vA=1 C odd k=8: max|S|2^(k/4)=0.7071  printed route (1+3.414)^(1/2)=2.1010; |S|^2 2^(k/2)=0.4999
+(i) p=2 vA=1 C odd k=9: max|S|2^(k/4)=0.5946  printed route (1+3.414)^(1/2)=2.1010; |S|^2 2^(k/2)=0.3535
+(i) p=2 vA=1 C odd k=10: max|S|2^(k/4)=0.5000  printed route (1+3.414)^(1/2)=2.1010; |S|^2 2^(k/2)=0.2500
+(i) p=3 k=1: max|S|p^(k/4)=1.3161 at (vA,vC)=(0, 1)  [mutants: max|S|p^(k/3)=1.4422, max|S|p^(k/2)=1.7321]
+(i) p=3 k=2: max|S|p^(k/4)=1.4619 at (vA,vC)=(0, 2)  [mutants: max|S|p^(k/3)=1.7557, max|S|p^(k/2)=2.5321]
+(i) p=3 k=3: max|S|p^(k/4)=1.5094 at (vA,vC)=(0, 3)  [mutants: max|S|p^(k/3)=1.9865, max|S|p^(k/2)=3.4407]
+(i) p=3 k=4: max|S|p^(k/4)=1.1545 at (vA,vC)=(0, 4)  [mutants: max|S|p^(k/3)=1.6651, max|S|p^(k/2)=3.4635]
+(i) p=3 k=5: max|S|p^(k/4)=1.1108 at (vA,vC)=(0, 5)  [mutants: max|S|p^(k/3)=1.7557, max|S|p^(k/2)=4.3857]
+(i) p=3 k=6: max|S|p^(k/4)=1.1469 at (vA,vC)=(0, 6)  [mutants: max|S|p^(k/3)=1.9865, max|S|p^(k/2)=5.9594]
+(i) p=5 k=1: max|S|p^(k/4)=1.0820 at (vA,vC)=(0, 1)  [mutants: max|S|p^(k/3)=1.2374, max|S|p^(k/2)=1.6180]
+(i) p=5 k=2: max|S|p^(k/4)=0.8874 at (vA,vC)=(0, 2)  [mutants: max|S|p^(k/3)=1.1604, max|S|p^(k/2)=1.9842]
+(i) p=5 k=3: max|S|p^(k/4)=0.6687 at (vA,vC)=(0, 3)  [mutants: max|S|p^(k/3)=1.0000, max|S|p^(k/2)=2.2361]
+(i) p=5 k=4: max|S|p^(k/4)=0.7236 at (vA,vC)=(0, 4)  [mutants: max|S|p^(k/3)=1.2374, max|S|p^(k/2)=3.6180]
+(i) p=7 k=1: max|S|p^(k/4)=1.1016 at (vA,vC)=(0, 1)  [mutants: max|S|p^(k/3)=1.2956, max|S|p^(k/2)=1.7919]
+(i) p=7 k=2: max|S|p^(k/4)=0.7544 at (vA,vC)=(0, 2)  [mutants: max|S|p^(k/3)=1.0434, max|S|p^(k/2)=1.9959]
+(i) p=7 k=3: max|S|p^(k/4)=0.6148 at (vA,vC)=(0, 3)  [mutants: max|S|p^(k/3)=1.0000, max|S|p^(k/2)=2.6458]
+(i) p=11 k=1: max|S|p^(k/4)=0.9745 at (vA,vC)=(0, 1)  [mutants: max|S|p^(k/3)=1.1901, max|S|p^(k/2)=1.7747]
+(i) p=11 k=2: max|S|p^(k/4)=0.6028 at (vA,vC)=(0, 2)  [mutants: max|S|p^(k/3)=0.8990, max|S|p^(k/2)=1.9993]
+(ii) p|A, p|C, p∤E: 143397 sums checked, 0 nonzero
+(iii) all M<= 40, all A, C, E mod M (672400 sums): max |sum| / (2.2^w(M) (M/gcd(M,A,C))^(-1/4)) = 1.0000 at (M,A,C)=(1, 0, 0)
+10(a) b=14 w=1 d=0: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=14 w=1 d=1: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=14 w=1 d=2: max_a E_t|E_m| = 0.5000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.227
+10(a) b=14 w=1 d=3: max_a E_t|E_m| = 0.7071  bound 2.2*2^(-(d-2w)+/4) = 1.8500  ratio 0.382
+10(a) b=14 w=1 d=4: max_a E_t|E_m| = 0.5000  bound 2.2*2^(-(d-2w)+/4) = 1.5556  ratio 0.321
+10(a) b=14 w=1 d=5: max_a E_t|E_m| = 0.3536  bound 2.2*2^(-(d-2w)+/4) = 1.3081  ratio 0.270
+10(a) b=14 w=1 d=6: max_a E_t|E_m| = 0.2500  bound 2.2*2^(-(d-2w)+/4) = 1.1000  ratio 0.227
+10(a) b=14 w=1 d=7: max_a E_t|E_m| = 0.1768  bound 2.2*2^(-(d-2w)+/4) = 0.9250  ratio 0.191
+10(a) b=14 w=1 d=8: max_a E_t|E_m| = 0.1734  bound 2.2*2^(-(d-2w)+/4) = 0.7778  ratio 0.223
+10(a) b=14 w=1 d=9: max_a E_t|E_m| = 0.1244  bound 2.2*2^(-(d-2w)+/4) = 0.6541  ratio 0.190
+10(a) b=14 w=2 d=0: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=14 w=2 d=1: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=14 w=2 d=2: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=14 w=2 d=3: max_a E_t|E_m| = 0.5000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.227
+10(a) b=14 w=2 d=4: max_a E_t|E_m| = 0.3536  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.161
+10(a) b=14 w=2 d=5: max_a E_t|E_m| = 0.2500  bound 2.2*2^(-(d-2w)+/4) = 1.8500  ratio 0.135
+10(a) b=14 w=2 d=6: max_a E_t|E_m| = 0.1768  bound 2.2*2^(-(d-2w)+/4) = 1.5556  ratio 0.114
+10(a) b=14 w=2 d=7: max_a E_t|E_m| = 0.1734  bound 2.2*2^(-(d-2w)+/4) = 1.3081  ratio 0.133
+10(a) b=22 w=1 d=0: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=22 w=1 d=1: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=22 w=1 d=2: max_a E_t|E_m| = 0.5000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.227
+10(a) b=22 w=1 d=3: max_a E_t|E_m| = 0.7071  bound 2.2*2^(-(d-2w)+/4) = 1.8500  ratio 0.382
+10(a) b=22 w=1 d=4: max_a E_t|E_m| = 0.5000  bound 2.2*2^(-(d-2w)+/4) = 1.5556  ratio 0.321
+10(a) b=22 w=1 d=5: max_a E_t|E_m| = 0.3536  bound 2.2*2^(-(d-2w)+/4) = 1.3081  ratio 0.270
+10(a) b=22 w=1 d=6: max_a E_t|E_m| = 0.2500  bound 2.2*2^(-(d-2w)+/4) = 1.1000  ratio 0.227
+10(a) b=22 w=1 d=7: max_a E_t|E_m| = 0.1768  bound 2.2*2^(-(d-2w)+/4) = 0.9250  ratio 0.191
+10(a) b=22 w=1 d=8: max_a E_t|E_m| = 0.1734  bound 2.2*2^(-(d-2w)+/4) = 0.7778  ratio 0.223
+10(a) b=22 w=1 d=9: max_a E_t|E_m| = 0.1244  bound 2.2*2^(-(d-2w)+/4) = 0.6541  ratio 0.190
+10(a) b=22 w=2 d=0: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=22 w=2 d=1: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=22 w=2 d=2: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=22 w=2 d=3: max_a E_t|E_m| = 0.5000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.227
+10(a) b=22 w=2 d=4: max_a E_t|E_m| = 0.3536  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.161
+10(a) b=22 w=2 d=5: max_a E_t|E_m| = 0.2500  bound 2.2*2^(-(d-2w)+/4) = 1.8500  ratio 0.135
+10(a) b=22 w=2 d=6: max_a E_t|E_m| = 0.1768  bound 2.2*2^(-(d-2w)+/4) = 1.5556  ratio 0.114
+10(a) b=22 w=2 d=7: max_a E_t|E_m| = 0.1734  bound 2.2*2^(-(d-2w)+/4) = 1.3081  ratio 0.133
+10(a) b=34 w=1 d=0: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=34 w=1 d=1: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=34 w=1 d=2: max_a E_t|E_m| = 0.5000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.227
+10(a) b=34 w=1 d=3: max_a E_t|E_m| = 0.7071  bound 2.2*2^(-(d-2w)+/4) = 1.8500  ratio 0.382
+10(a) b=34 w=1 d=4: max_a E_t|E_m| = 0.5000  bound 2.2*2^(-(d-2w)+/4) = 1.5556  ratio 0.321
+10(a) b=34 w=1 d=5: max_a E_t|E_m| = 0.3536  bound 2.2*2^(-(d-2w)+/4) = 1.3081  ratio 0.270
+10(a) b=34 w=1 d=6: max_a E_t|E_m| = 0.2500  bound 2.2*2^(-(d-2w)+/4) = 1.1000  ratio 0.227
+10(a) b=34 w=1 d=7: max_a E_t|E_m| = 0.1768  bound 2.2*2^(-(d-2w)+/4) = 0.9250  ratio 0.191
+10(a) b=34 w=1 d=8: max_a E_t|E_m| = 0.1734  bound 2.2*2^(-(d-2w)+/4) = 0.7778  ratio 0.223
+10(a) b=34 w=1 d=9: max_a E_t|E_m| = 0.1244  bound 2.2*2^(-(d-2w)+/4) = 0.6541  ratio 0.190
+10(a) b=34 w=2 d=0: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=34 w=2 d=1: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=34 w=2 d=2: max_a E_t|E_m| = 1.0000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.455
+10(a) b=34 w=2 d=3: max_a E_t|E_m| = 0.5000  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.227
+10(a) b=34 w=2 d=4: max_a E_t|E_m| = 0.3536  bound 2.2*2^(-(d-2w)+/4) = 2.2000  ratio 0.161
+10(a) b=34 w=2 d=5: max_a E_t|E_m| = 0.2500  bound 2.2*2^(-(d-2w)+/4) = 1.8500  ratio 0.135
+10(a) b=34 w=2 d=6: max_a E_t|E_m| = 0.1768  bound 2.2*2^(-(d-2w)+/4) = 1.5556  ratio 0.114
+10(a) b=34 w=2 d=7: max_a E_t|E_m| = 0.1734  bound 2.2*2^(-(d-2w)+/4) = 1.3081  ratio 0.133
+10(b) b=14: q<70 coprime to b: max |E_m| / (2.2^w(q)(b-1)^(3/4)q^(-1/4)) = 0.1461 at (q,U2,U3,c)=(1, 0, 0, 0)
+10(b) b=14 q=(b-1)^2=169, theta=(0,1/q): max_c |E_m| = 1.0000 vs q^(-1/4) = 0.2774 (the loss (b-1)^(3/4) is used)
+10(b) b=22: q<70 coprime to b: max |E_m| / (2.2^w(q)(b-1)^(3/4)q^(-1/4)) = 0.1226 at (q,U2,U3,c)=(49, 1, 1, 4)
+10(b) b=22 q=(b-1)^2=441, theta=(0,1/q): max_c |E_m| = 1.0000 vs q^(-1/4) = 0.2182 (the loss (b-1)^(3/4) is used)
+10(b) b=34: q<70 coprime to b: max |E_m| / (2.2^w(q)(b-1)^(3/4)q^(-1/4)) = 0.0753 at (q,U2,U3,c)=(27, 3, 1, 1)
+10(b) b=34 q=(b-1)^2=1089, theta=(0,1/q): max_c |E_m| = 1.0000 vs q^(-1/4) = 0.1741 (the loss (b-1)^(3/4) is used)
+10(b) b=38: q<70 coprime to b: max |E_m| / (2.2^w(q)(b-1)^(3/4)q^(-1/4)) = 0.0747 at (q,U2,U3,c)=(37, 0, 2, 1)
+10(b) b=38 q=(b-1)^2=1369, theta=(0,1/q): max_c |E_m| = 1.0000 vs q^(-1/4) = 0.1644 (the loss (b-1)^(3/4) is used)

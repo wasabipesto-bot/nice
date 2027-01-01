@@ -8,13 +8,13 @@ Author leg, 2027-01-01. Labels: **[P]** proved here; **[L]** read in the Lean te
 - **The proof closes on paper**, given (H1) Theorem 20′, (H2) Theorem N8 and (H3) the compiled family tree. I found no
   step that fails. Two points differ from the lead this leg was given:
   - The explicit choice ρ = min(2·10⁻⁶η, η/512) does not meet the entropy condition for every η: it fails for
-    η ≲ 10^(−22 500) (`checks.out`). The proof chooses η existentially, so this matters. Part 2 uses ρ = 10⁻⁶η², which works for
+    η below about 10^(−22 570) (`checks.out`; referee's bracket). The proof chooses η existentially, so this matters. Part 2 uses ρ = 10⁻⁶η², which works for
     every η ∈ (0, 1/20].
   - The compiled transfer predicate is not merely unsupplied at b = 2ℓ. It is **false** there, at every rate N ≥ 1
     (Proposition 4.1); the exterior sites need N ≥ 1000b.
 - **Not claimed.** No effective threshold (B ≥ 2^120000, ineffective). No Lean proof of (H1), of (H2), of the restated
   consumer (Part 3) or of the exterior wiring with N8 (Part 4): those four pieces are on paper only. No person has read
-  any of it. Of the inputs, (H1) and (H2) were refereed by AI referees only. This text itself has not been refereed.
+  any of it. Of the inputs, (H1) and (H2) were refereed by AI referees only. This text was refereed once (`Z12/S2L-E1-REFEREE.md`), by an AI referee.
 
 ## Part 0. The statement
 
@@ -26,7 +26,7 @@ Author leg, 2027-01-01. Labels: **[P]** proved here; **[L]** read in the Lean te
 | (H1) Theorem 20′ (`Z12/S2L-A2-MINOR.md` §2.1, on `Z12/S2L-A1-MAJOR.md`) | \|D(F)\| ≤ 2^(\|T\|/2)·2^(−κG) + e^(−100b) on 𝒞*(ρ), b ∈ F₂, b ≥ b₀ | on paper. A1's Theorem 3 and Cor. 3A: one full referee. A2: two referees, both repaired. It cites Theorem A (d = 2, 3) of `DAN12/C10U/PROOF.md`, read four times |
 | (H2) Theorem N8 (`Z12/N8-LOW-TRANSFER.md` §4, entry Z12.11) | weighted drift ≤ 10⁻¹⁰·\|A_b\| at b = 2ℓ ≥ 2^8192 | on paper, one referee (`Z12/N8-REFEREE.md`). It cites Proposition TV, read twice |
 | (H3) the family tree, commit `984c6ba` (entries Z12.19, Z12.20) | every declaration of Parts 1, 3–5 marked [L]/[C] | compiled; audited twice, the second audit at this commit; proofs read by nobody |
-| Parts 2–4 here | interface, consumer at a budget, exterior through N8 | on paper here, **not refereed, not in Lean** |
+| Parts 2–4 here | interface, consumer at a budget, exterior through N8 | on paper here, refereed once (`Z12/S2L-E1-REFEREE.md`), **not in Lean** |
 
 ## Part 1. F₂ is a base family [P]
 
@@ -55,12 +55,19 @@ Take κ = 1/8. Then κ′ = (κ + 5/32)/2 = 9/64 and ε = min(5/32 − κ′, 1/
 (b) *ρ and c₁.* Put ρ := 10⁻⁶η². Since η ≤ 2, ρ ≤ 2·10⁻⁶η, and 0 < ρ ≤ 1. For 0 < u ≤ 1 we have u·ln(1/u) ≤ √u: write u = s²,
 so √u − u ln(1/u) = s(1 + 2s ln s) ≥ s(1 − 2/e) > 0. Apply it with u = ρ/2:
 t(ρ) ≤ √(ρ/2) + ρ ≤ (7.072·10⁻⁴ + 5·10⁻⁸)·η < 7.08·10⁻⁴·η.
-Let r := (0.6κη − ρ/2)·ln 2 ≥ (0.075 − 2.5·10⁻⁸)·η·ln 2 > 0.0519·η. So t(ρ) < r, with t/r ≤ 0.014 at every η
-(`checks.out`: η from 1/20 down to 10^(−10⁶)). Put c₁ := (t(ρ) + r)/2, so t(ρ) < c₁ < r.
+Let r := (0.6κη − ρ/2)·ln 2 ≥ (0.075 − 2.5·10⁻⁸)·η·ln 2 > 0.0519·η. So t(ρ) < r, with t/r ≤ 0.014 at every η by this bound;
+the exact ratio is at most 1.1·10⁻⁵ (`checks.out`: η from 1/20 down to 10^(−10⁶)). Put c₁ := (t(ρ) + r)/2, so t(ρ) < c₁ < r.
 (c) *Rate.* Here G = `guard p b` = ⌊3η·⌊(b+3)/5⌋⌋ [L `guard`, `rootLen`]. Since ⌊(b+3)/5⌋ ≥ (b−1)/5, G ≥ 0.6η(b−1) − 1. For |T| ≤ ρb:
 2^(|T|/2)·2^(−κG) ≤ 2^(κ(1+0.6η))·e^(−rb).
-(d) *Threshold.* Theorem 20′ gives b₀(C₀, η, κ, ρ), from which (b1)–(b12) hold for all larger b ∈ F₂. b₀ does not depend
-on F, T or χ [R, A2 §2.3–2.4; referee A]. Let N := max(b₀, ⌈ln(2^(1+κ(1+0.6η)))/(r − c₁)⌉, 1). For b ≥ N:
+(d) *Threshold.* **Claim [P]:** at C₀ = 100000001, κ = 1/8, ρ = 10⁻⁶η² and every fixed η ∈ (0, 1/20], the conditions
+(b1)–(b12) of A2 §2.3 hold for all b ∈ F₂ beyond some b₀(η), and b₀ does not depend on F, T or χ. *Proof.* Use
+ln H ≤ C₀b, ln B = (G/1000)ln b, ln τ = (G/(2·10⁵))ln b, w ≈ G/8, v ≈ G/2, L ≈ b/5, and 0.59ηb ≤ G ≤ 0.15L (large b).
+In logarithms, after the corners of the floors, each condition reads α·b ln b − β·b − O(ln b) ≥ 0 (or is weaker), with
+α > 0 fixed by η (α ∝ η where G carries the b ln b term, e.g. (b2), (b7), (b9), (b11)) and β fixed by C₀, η. Hence each
+holds beyond some b_i(η), and b₀ := max_i b_i. ρ enters only (b8), as +(ρb/2)ln 2 against −(C₀/40 − 100)b, and (b11),
+as +ρb ln b ≤ 5·10⁻⁸η·b ln b against the right side ≥ 2.95·10⁻⁶η·b ln b; in both a smaller ρ helps (as in Theorem 3's
+ρ ≤ εη/8). The conditions involve only b, η, C₀, κ, ρ and the constant C of Theorem 3, never the test, so b₀ is uniform
+in the test. Condition by condition: `Z12/S2L-E1-REFEREE.md` §3, checked here against A2 §2.3. Let N := max(b₀, ⌈ln(2^(1+κ(1+0.6η)))/(r − c₁)⌉, 1). For b ≥ N:
 2^(κ(1+0.6η))e^(−rb) ≤ ½e^(−c₁b), and e^(−100b) ≤ ½e^(−c₁b), since c₁ < 1 and b ≥ 1. Hence |D(F)| ≤ e^(−c₁b).
 (e) *Class.* A test of CF has every f_i bounded by 1 and f_i = χ off T. Here `Phased χ` means χ(d) = ξ·exp(iβd) with |ξ| = 1 and β real
 [L `Phased`], i.e. χ(d) = ξ·e(β′d) with β′ = β/2π. So the test lies in 𝒞(ρ) ⊂ 𝒞*(ρ) of A1 Part 1. On T the masks are
@@ -218,13 +225,12 @@ O = observed = #nice(b) [L, `observed_ordinary` as used in `many_nice_of_sites`]
 ## Part 6. What a sceptic must check, in order of risk
 
 1. **Theorem 20′ itself**: A1's Case B (Theorem 3, one full referee), Lemma W and the balance (b11) of A2, and the cited
-   Theorem A. Proposition 2.1(d) also needs "(b1)–(b12) hold for all large b" at **every** η ∈ (0, 1/20] and at ρ = 10⁻⁶η².
-   A2 verified this on a grid at η = 1/20, 1/100 and 10⁻³ only. For other η it rests on the form of each condition: divided by
-   b ln b, each has a limit in which it holds strictly, e.g. (b11): ρ < 2.95·10⁻⁶η [R A2 §2.4; J here].
+   Theorem A. That (b1)–(b12) hold for all large b at **every** η ∈ (0, 1/20] with ρ = 10⁻⁶η² is proved
+   (Proposition 2.1(d); `Z12/S2L-E1-REFEREE.md` §3), given that A2's list is complete, as (H1) states.
 2. **N8's weighted step** (§4, with TV, Lemmas N8.2–N8.3; one referee). TV is cited. I checked only N8's interface here:
    hypotheses, depths, constants.
 3. **D = `functional`** (Proposition 2.1(f)): two readings and mine, all of the definitions, not a Lean proof.
-4. **Lemma 3.3 and Lemma 3.2**, the new consumer (about 40 lines here, not refereed), and Proposition 4.2's wiring: both
+4. **Lemma 3.3 and Lemma 3.2**, the new consumer (about 40 lines here, refereed once), and Proposition 4.2's wiring: both
    are mechanical edits of compiled bodies, but neither is compiled.
 5. That the compiled general path reads the sparse side only through `discrepancy_of_original`, and the transfer only
    through line h₁ [L `eventual_bounds_of_sites`, `independent_bound_of`; the census of Z12.19 C].

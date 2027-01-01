@@ -1,0 +1,40 @@
+[box 1] aligned=True b=14 L2=9 L3=13 G=2 w=1 v=1 H=5 B=4 theta=(1/3,2/3) q=3 d=2 a=(1, 2); |band|=1847 classes=[0, 12] p0=168
+  Step 1: F and Top independent of l: max deviation 0.00e+00
+  Step 2: X_direct = 0.010338+0.015871j; Step-2 form = 0.010338+0.015871j; |difference| = 2.86e-16
+  Step 3: sup_lambda |F - F0| = 3.103e-02  vs 70 H^2 B b^-v = 5.000e+02
+  Step 4: CRT E_c(P) = E_c^cop * E_2 on a full period: max error 1.68e-17; partial summation: max actual/bound = 0.000
+  Step 5: max_n |T(n)| = 0.6661 vs (3+ln(2B+2))^2 = 28.1174
+  Step 6: |F0| = 2.4107e-02 <= 3 L(x) = 3.3014e-01: True; |E_2| = 0.0000 <= 2.2000: True; max_c|E_c^cop| = 0.5774 <= 11.4446: True
+  chain: |X_main| = 0.0000 <= |band|(3+ln(2B+2))^2|F0||E_2|max|E^cop| = 0.0000: True; actual |X_direct - X_main| = 0.0189
+  |X_direct| = 0.0189; |X_direct|/|band| = 1.0255e-05
+  MUTANTS (order of summation): sum_lambda |sum_l C N| = 0.2938 (15.5x); sum_(l,lambda) |C N| = 0.8831 (46.6x)
+[box 2] aligned=True b=14 L2=9 L3=13 G=2 w=1 v=2 H=5 B=8 theta=(1/5,0) q=5 d=3 a=(2, 1); |band|=924 classes=[0, 12] p0=560
+  Step 1: F and Top independent of l: max deviation 0.00e+00
+  Step 2: X_direct = -0.421411+2.657657j; Step-2 form = -0.421411+2.657657j; |difference| = 1.66e-14
+  Step 3: sup_lambda |F - F0| = 1.437e-02  vs 70 H^2 B b^-v = 7.143e+01
+  Step 4: CRT E_c(P) = E_c^cop * E_2 on a full period: max error 3.47e-18; partial summation: max actual/bound = 0.000
+  Step 5: max_n |T(n)| = 0.8854 vs (3+ln(2B+2))^2 = 34.6965
+  Step 6: |F0| = 5.7089e-02 <= 3 L(x) = 4.7299e-01: True; |E_2| = 0.1619 <= 1.8500: True; max_c|E_c^cop| = 0.4472 <= 10.0725: True
+  chain: |X_main| = 3.2516 <= |band|(3+ln(2B+2))^2|F0||E_2|max|E^cop| = 132.5380: True; actual |X_direct - X_main| = 0.7672
+  |X_direct| = 2.6909; |X_direct|/|band| = 2.9122e-03
+  MUTANTS (order of summation): sum_lambda |sum_l C N| = 14.0803 (5.2x); sum_(l,lambda) |C N| = 42.0637 (15.6x)
+[box 3] aligned=True b=14 L2=9 L3=13 G=2 w=1 v=2 H=5 B=8 theta=(2/3,1/5) q=15 d=3 a=(3, 4); |band|=924 classes=[0, 12] p0=1680
+  Step 1: F and Top independent of l: max deviation 0.00e+00
+  Step 2: X_direct = -0.063003-0.210286j; Step-2 form = -0.063003-0.210286j; |difference| = 9.09e-16
+  Step 3: sup_lambda |F - F0| = 2.656e-03  vs 70 H^2 B b^-v = 7.143e+01
+  Step 4: CRT E_c(P) = E_c^cop * E_2 on a full period: max error 6.08e-18; partial summation: max actual/bound = 0.000
+  Step 5: max_n |T(n)| = 0.8025 vs (3+ln(2B+2))^2 = 34.6965
+  Step 6: |F0| = 1.1020e-02 <= 3 L(x) = 1.8257e-01: True; |E_2| = 0.0303 <= 1.8500: True; max_c|E_c^cop| = 0.0000 <= 16.8376: True
+  chain: |X_main| = 0.0000 <= |band|(3+ln(2B+2))^2|F0||E_2|max|E^cop| = 0.0000: True; actual |X_direct - X_main| = 0.2195
+  |X_direct| = 0.2195; |X_direct|/|band| = 2.3758e-04
+  MUTANTS (order of summation): sum_lambda |sum_l C N| = 1.5637 (7.1x); sum_(l,lambda) |C N| = 2.8274 (12.9x)
+[box 4 theta=0] aligned=True b=14 L2=9 L3=13 G=2 w=1 v=2 H=5 B=8 theta=(0,0) q=1 d=3 a=(1, 1); |band|=924 classes=[0, 12] p0=112
+  Step 1: F and Top independent of l: max deviation 0.00e+00
+  Step 2: X_direct = 0.494889-0.153045j; Step-2 form = 0.494889-0.153045j; |difference| = 3.04e-15
+  Step 3: sup_lambda |F - F0| = 3.222e-03  vs 70 H^2 B b^-v = 7.143e+01
+  Step 4: CRT E_c(P) = E_c^cop * E_2 on a full period: max error 2.19e-17; partial summation: max actual/bound = 0.000
+  Step 5: max_n |T(n)| = 0.8314 vs (3+ln(2B+2))^2 = 34.6965
+  Step 6: |F0| = 1.2612e-02 <= 3 L(x) = 2.9337e-01: True; |E_2| = 0.0613 <= 1.8500: True; max_c|E_c^cop| = 1.0000 <= 6.8463: True
+  chain: |X_main| = 0.5104 <= |band|(3+ln(2B+2))^2|F0||E_2|max|E^cop| = 24.7863: True; actual |X_direct - X_main| = 0.0208
+  |X_direct| = 0.5180; |X_direct|/|band| = 5.6062e-04
+  MUTANTS (order of summation): sum_lambda |sum_l C N| = 1.8354 (3.5x); sum_(l,lambda) |C N| = 8.1339 (15.7x)

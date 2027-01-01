@@ -1,0 +1,50 @@
+== 1. Rate arithmetic of Prop 2.1: rho = 1e-6 eta^2, kappa = 1/8
+   t(rho) = (rho/2) ln(2/rho) + rho ;  r = (0.6 kappa eta - rho/2) ln 2 ; report t/r
+   eta=1e-1.3: t/r = 1.082E-5  t<=sqrt(rho/2)+rho: True  t<r: True
+   eta=1e-2: t/r = 2.474E-6  t<=sqrt(rho/2)+rho: True  t<r: True
+   eta=1e-3: t/r = 2.917E-7  t<=sqrt(rho/2)+rho: True  t<r: True
+   eta=1e-6: t/r = 4.245E-10  t<=sqrt(rho/2)+rho: True  t<r: True
+   eta=1e-12: t/r = 6.903E-16  t<=sqrt(rho/2)+rho: True  t<r: True
+   eta=1e-30: t/r = 1.488E-33  t<=sqrt(rho/2)+rho: True  t<r: True
+   eta=1e-100: t/r = 4.588E-103  t<=sqrt(rho/2)+rho: True  t<r: True
+   eta=1e-1000: t/r = 4.445E-1002  t<=sqrt(rho/2)+rho: True  t<r: True
+   eta=1e-22600: t/r = 1.001E-22600  t<=sqrt(rho/2)+rho: True  t<r: True
+   eta=1e-100000: t/r = 4.429E-100000  t<=sqrt(rho/2)+rho: True  t<r: True
+   eta=1e-1000000: t/r = 4.429E-999999  t<=sqrt(rho/2)+rho: True  t<r: True
+   alternative rho = 2e-6 eta (largest of Theorem 20'): t/r at small eta
+   eta=1e-10: t/r = 0.00075  t<r: True
+   eta=1e-1000: t/r = 0.04460  t<r: True
+   eta=1e-20000: t/r = 0.88616  t<r: True
+   eta=1e-22500: t/r = 0.99690  t<r: True
+   eta=1e-22570: t/r = 1.00000  t<r: True
+   eta=1e-22580: t/r = 1.00044  t<r: False
+   eta=1e-30000: t/r = 1.32909  t<r: False
+== 2. Lemma 3.1 by enumeration: W(b,s) = sum_{j<=s b} C(b,j) 2^j <= exp((s ln(1/s)+2s) b)
+   1200 cases b<=120, 10 densities: all hold; max(ln W - exponent) = 0.0000
+== 3. Prop 4.1: count #{x < b^(k+1): b^(k+1) | 2 p1 x + 3 p2 x^2} at p = (l^(k+1), 0)
+   b=14 k=1: admissible=True count=98 2l^(k+1)=98 max S=4 2^(k+1)=4
+   b=14 k=2: admissible=True count=686 2l^(k+1)=686 max S=8 2^(k+1)=8
+   b=14 k=3: admissible=True count=4802 2l^(k+1)=4802 max S=16 2^(k+1)=16
+   b=22 k=1: admissible=True count=242 2l^(k+1)=242 max S=4 2^(k+1)=4
+   b=22 k=2: admissible=True count=2662 2l^(k+1)=2662 max S=8 2^(k+1)=8
+   b=22 k=3: admissible=True count=29282 2l^(k+1)=29282 max S=16 2^(k+1)=16
+   b=34 k=1: admissible=True count=578 2l^(k+1)=578 max S=4 2^(k+1)=4
+   b=34 k=2: admissible=True count=9826 2l^(k+1)=9826 max S=8 2^(k+1)=8
+   b=34 k=3: admissible=True count=167042 2l^(k+1)=167042 max S=16 2^(k+1)=16
+   b=38 k=1: admissible=True count=722 2l^(k+1)=722 max S=4 2^(k+1)=4
+   b=38 k=2: admissible=True count=13718 2l^(k+1)=13718 max S=8 2^(k+1)=8
+   b=38 k=3: admissible=True count=260642 2l^(k+1)=260642 max S=16 2^(k+1)=16
+   b=58 k=1: admissible=True count=1682 2l^(k+1)=1682 max S=4 2^(k+1)=4
+   b=58 k=2: admissible=True count=48778 2l^(k+1)=48778 max S=8 2^(k+1)=8
+   b=62 k=1: admissible=True count=1922 2l^(k+1)=1922 max S=4 2^(k+1)=4
+   b=62 k=2: admissible=True count=59582 2l^(k+1)=59582 max S=8 2^(k+1)=8
+   exhaustive over all admissible p mod B at b=6,10,14, k=1: best admissible S = min_p floor(2B/count_p)
+   b=6: largest S with ActiveCount(b^2, b, S) = 2; 2^(k+1) = 4
+   b=10: largest S with ActiveCount(b^2, b, S) = 2; 2^(k+1) = 4
+   b=14: largest S with ActiveCount(b^2, b, S) = 2; 2^(k+1) = 4
+   the chosen triple (12,191,960): True True True True  4(r+k+1) = 4608  111*20^4608 > 2^192: True
+== 4. Depth arithmetic of the start lemma (q = l): 8(1000(2T+10)^2+1) <= 2^floor(s/30)
+   T=974..1152: max LHS = 42836768008 (T=1152), min = 30670112008; 2^36 = 68719476736; all <= 2^36: True
+   2^35 = 34359738368: all <= 2^35: False  -> s >= 1080 suffices, s >= 1050 does not
+   N8 needs b >= 2^8192: floor(8192/30) = 273 >= 36
+   exterior sites: 2^120000 <= b gives s >= 120000 >= 8192 and >= 1080

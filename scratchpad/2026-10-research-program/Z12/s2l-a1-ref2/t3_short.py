@@ -13,7 +13,7 @@ def phi_abs(f, x):
     b = len(f)
     return abs(sum(f[z] * cmath.exp(-1j * TAU * x * z) for z in range(b))) / b
 
-def run(b, w, G, Q, d, r0_positions, out):
+def run(b, w, G, Q, d, r0_positions, out, mode='random'):
     # masks for positions [w, G) of the two words: phased (random beta) except r0_positions (non-phased, random)
     masks = {}
     for j in (2, 3):
@@ -21,9 +21,24 @@ def run(b, w, G, Q, d, r0_positions, out):
             if (j, i) in r0_positions:
                 masks[(j, i)] = [cmath.exp(1j * TAU * random.random()) * (0.3 + 0.7 * random.random()) for _ in range(b)]
             else:
-                be = random.random(); xi = cmath.exp(1j * TAU * random.random())
-                masks[(j, i)] = [xi * cmath.exp(1j * TAU * be * z) for z in range(b)]
+                if mode == 'random':
+                    be = random.random()
+                elif mode == 'one':   # chi = 1 everywhere off T
+                    be = 0.0
+                else:                 # aligned with one point x* of the sum: L(x*) = 1 off T
+                    be = None
+                xi = cmath.exp(1j * TAU * random.random())
+                masks[(j, i)] = (xi, be)
     r0 = len(r0_positions)
+    qs0 = [q for q in range(Q, 2 * Q) if gcd(q, b) == 1]
+    xstar = ((b ** w * Fr(1, qs0[0])) % 1, (b ** w * Fr(1, qs0[0]) + Fr(1, 2 ** d) * (d > 0)) % 1)
+    for key, val in list(masks.items()):
+        if isinstance(val, tuple):
+            xi, be = val
+            if be is None:
+                j, i = key
+                be = float((b ** (i - w) * xstar[0 if j == 2 else 1]) % 1)
+            masks[key] = [xi * cmath.exp(1j * TAU * be * z) for z in range(b)]
     m = 0
     while b ** m < 8 * Q * Q * 2 ** d:
         m += 1
@@ -82,7 +97,7 @@ def run(b, w, G, Q, d, r0_positions, out):
             ok_theta = False
         ymap[y] = th
     bound = math.exp(2 * math.sqrt(2) * G / b) * 2 ** (r0 / 2) * (4 + math.log(b)) ** (2 * m) * b ** rstar
-    out.append(f"b={b} w={w} G={G} Q={Q} d={d} r0={r0}: #theta={len(thetas)} #points={len(pts)} m={m} blocks={nblocks} j0={j0} r*={rstar}; "
+    out.append(f"[{mode}] b={b} w={w} G={G} Q={Q} d={d} r0={r0}: #theta={len(thetas)} #points={len(pts)} m={m} blocks={nblocks} j0={j0} r*={rstar}; "
                f"sum L = {total:.4f}; bound = {bound:.1f}; ratio {total/bound:.2e}; max pairs per cell (m) = {max_cell(m)}; "
                f"(MUTANT m-1) = {max_cell(m-1)}; y determines theta: {ok_theta}")
     return total, bound
@@ -99,4 +114,9 @@ if __name__ == "__main__":
     run(22, 1, 9, 16, 2, {(2, 5), (3, 5)}, out)
     # worst-case non-phased everywhere in [w, G) (r0 = all): bound carries 2^(r0/2) b^(r*)
     run(14, 1, 9, 4, 2, {(j, i) for j in (2, 3) for i in range(1, 9)}, out)
+    for mode in ('one', 'aligned'):
+        run(14, 1, 9, 4, 2, set(), out, mode)
+        run(14, 1, 9, 8, 3, {(2, 3), (3, 6)}, out, mode)
+        run(14, 1, 11, 16, 3, {(3, 2)}, out, mode)
+        run(22, 1, 9, 16, 2, {(2, 5), (3, 5)}, out, mode)
     print("\n".join(out))
