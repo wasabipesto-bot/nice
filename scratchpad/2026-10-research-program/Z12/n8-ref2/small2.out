@@ -1,0 +1,4 @@
+T2 b=10 i=4 m=2 n=2 k=0 j=2 size=12: rho~ == main: True   rho_i=0.747555 rho~=0.682540 f-part=+0.065015
+T2 b=10 i=4 m=2 n=2 k=0 j=2 size=10: rho~ == main: True   rho_i=0.540123 rho~=0.825397 f-part=-0.285273
+T2 (n=2) identities exact: True
+T3 on the mu_v of T2 (n=2): 174 (mu',n,c) checked; max |D_n-D_(n-1)|/kappa = 0.0398 ; max |E e_H(uX+v'Y)| / (R^n/n!)^(1/2) over u odd = 0.1061  (both must be <= 1)

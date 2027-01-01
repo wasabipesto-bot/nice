@@ -1,0 +1,10 @@
+T1 parity forcing: 144952 roots tested, 0 failures
+T2 b=10 i=3 m=1 n=1 k=0 j=2 size=12: rho~ == main: True   rho_i=0.697451 rho~=0.675505 f-part=+0.021946
+T2 b=10 i=3 m=1 n=1 k=0 j=2 size=8: rho~ == main: True   rho_i=1.240079 rho~=1.309524 f-part=-0.069444
+T2 b=14 i=3 m=1 n=1 k=0 j=2 size=16: rho~ == main: True   rho_i=0.808100 rho~=0.811432 f-part=-0.003331
+T2 b=10 i=4 m=1 n=1 k=0 j=3 size=12: rho~ == main: True   rho_i=0.747555 rho~=0.730018 f-part=+0.017536
+T2 b=10 i=4 m=2 n=1 k=1 j=3 size=12: rho~ == main: True   rho_i=0.747555 rho~=0.730018 f-part=+0.017536
+T2 b=10 i=4 m=2 n=1 k=1 j=3 size=8: rho~ == main: True   rho_i=0.000000 rho~=0.000000 f-part=+0.000000
+T2 all identities exact: True
+T3 on the mu_v of T2 (n=1): 475 (mu',n,c) checked; max |D_n-D_(n-1)|/kappa = 0.4841 ; max |E e_H(uX+v'Y)| / (R^n/n!)^(1/2) over u odd = 0.7071  (both must be <= 1)
+T3 random mu', b in {10,14,22}, n in {1,2}: 360 (mu',n,c) checked; max |D_n-D_(n-1)|/kappa = 0.3283 ; max |E e_H(uX+v'Y)| / (R^n/n!)^(1/2) over u odd = 0.5051  (both must be <= 1)
