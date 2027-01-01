@@ -375,3 +375,22 @@ to the low guard are reproduced by the model. **K4 does not fire.**
   Python edit used `nice -n 19 timeout 20 python3 -I`. The first start of the run script failed (no execute bit after the
   copy) and was restarted with `sh`; no output was lost. The w = 2 lines of T2 and its d = 7 lines did not run the floor
   cross-check (printed as 0.0e+00 there by construction).
+
+## Repairs after the referee (2027-01-01)
+
+Applied exactly as `Z12/S2L-A1-REFEREE.md` §3 states them, and nothing else; the unrepaired text is kept in
+`Z12/s2l-a1/S2L-A1-MAJOR.before-repairs.md`. Theorem 3's statement is unchanged. Line numbers are those of this file.
+- Lines 18–19 (verdict): the threshold list is named as (b1)–(b7), with (b6) corrected and (b7) added (C1, C3).
+- Line 21 (verdict): Lemma 4's bound is stated under (b7) (C3).
+- Lines 41, 44, 46–48 (Part 1): the cores are indexed y₂, y₃ (and z₂, z₃), the first mask paired with the core of n²
+  as in the Lean `weight`, in place of y₁, y₂ (C4, index slip).
+- Line 103 (Lemma 2): the condition D_min > 2B⁵b^(2w) for disjointness is named, with ℓ^w > B, as part of (b1) (C3).
+- Line 115 (Lemma 4): "for large b" replaced by "by (b7)" (C3).
+- Line 173 (§3.0, (b1)): D_min > 2B⁵b^(2w) added (C3).
+- Line 176 (§3.0): (b6) second half (3 + ln(2B+2))² ≤ b² replaced by ≤ b³ (C1); (b7) 300H⁷B³4^G ≤ b^(G/4) added (C3).
+- Line 219 (Step 6): Σ_(k≥0) 2^(−k/40) ≤ 59 in place of 58 (C4; the sum is 58.21).
+- Line 221 (Step 6): the b-power is b^(3/4+ε')·b³ ≤ b^3.85 ≤ b⁴ in place of ≤ b³ (C1); the final bound is unchanged.
+- Lines 224–225 (constants): 59 for 58 (C4); (b1)–(b7) for (b1)–(b6).
+- Lines 237–243 (Corollary 3A): under (b1)–(b7); the odd denominators run up to B; (b5) as printed covers the changed
+  counts of Steps 3 and 4 (the referee's two lines, C2); the b-power b^3.85 ≤ b⁴ by the corrected (b6) (C1).
+- Line 360 (what a referee should attack, item 5): (b1)–(b7) for (b1)–(b6).

@@ -1,0 +1,44 @@
+# t2_mass b=10 L=6 G=1 W=4 H=7 |Theta|=9 D=1000000; 4+ln b = 6.3026
+# sigma scan: worst beta = 0.50000/b, sigma ~ 3.3276 (grid sup, <= 4 + ln b = 6.3026)
+fam=0 r=0 r_g=0 | sum|hatPhi| = 1.00000e+00 bound 6.26776e+04 ratio 0.0000 | sum|hatPsi| = 1.00837e+00  bound(sum|M~|) 6.27353e+04 ratio 0.0000  bound(|Theta|) 5.64098e+05 ratio 0.0000  [sum|M~| = 1.0009]
+fam=1 r=0 r_g=0 | sum|hatPhi| = 1.20162e+02 bound 6.26776e+04 ratio 0.0019 | sum|hatPsi| = 3.23236e+00  bound(sum|M~|) 1.04807e+04 ratio 0.0003  bound(|Theta|) 5.64098e+05 ratio 0.0000  [sum|M~| = 0.1672]
+fam=2 r=0 r_g=0 | sum|hatPhi| = 1.16455e+02 bound 6.26776e+04 ratio 0.0019 | sum|hatPsi| = 8.28644e-02  bound(sum|M~|) 2.90435e+02 ratio 0.0003  bound(|Theta|) 5.64098e+05 ratio 0.0000  [sum|M~| = 0.0046]
+fam=3 r=0 r_g=0 | sum|hatPhi| = 1.20162e+02 bound 6.26776e+04 ratio 0.0019 | sum|hatPsi| = 3.23236e+00  bound(sum|M~|) 1.04807e+04 ratio 0.0003  bound(|Theta|) 5.64098e+05 ratio 0.0000  [sum|M~| = 0.1672]
+fam=4 r=0 r_g=0 | sum|hatPhi| = 4.68849e+01 bound 6.26776e+04 ratio 0.0007 | sum|hatPsi| = 3.08780e-01  bound(sum|M~|) 1.03499e+03 ratio 0.0003  bound(|Theta|) 5.64098e+05 ratio 0.0000  [sum|M~| = 0.0165]
+fam=5 r=2 r_g=2 | sum|hatPhi| = 1.99098e+02 bound 1.57788e+05 ratio 0.0013 | sum|hatPsi| = 7.79012e+00  bound(sum|M~|) 2.63847e+04 ratio 0.0003  bound(|Theta|) 1.42009e+06 ratio 0.0000  [sum|M~| = 0.1672]
+fam=6 r=2 r_g=0 | sum|hatPhi| = 1.73435e+01 bound 1.57788e+05 ratio 0.0001 | sum|hatPsi| = 1.61768e+00  bound(sum|M~|) 3.10590e+04 ratio 0.0001  bound(|Theta|) 5.64098e+05 ratio 0.0000  [sum|M~| = 0.4955]
+fam=7 r=2 r_g=2 | sum|hatPhi| = 1.43546e+02 bound 1.57788e+05 ratio 0.0009 | sum|hatPsi| = 1.49102e+01  bound(sum|M~|) 7.07538e+04 ratio 0.0002  bound(|Theta|) 1.42009e+06 ratio 0.0000  [sum|M~| = 0.4484]
+fam=8 r=6 r_g=2 | sum|hatPhi| = 8.30626e+02 bound 1.00000e+06 ratio 0.0008 | sum|hatPsi| = 3.77829e+00  bound(sum|M~|) 1.60409e+04 ratio 0.0002  bound(|Theta|) 1.42009e+06 ratio 0.0000  [sum|M~| = 0.1017]
+# t2_mass b=10 L=6 G=2 W=2 H=9 |Theta|=15 D=1000000; 4+ln b = 6.3026
+# sigma scan: worst beta = 0.50000/b, sigma ~ 3.3276 (grid sup, <= 4 + ln b = 6.3026)
+fam=0 r=0 r_g=0 | sum|hatPhi| = 1.00000e+00 bound 6.26776e+04 ratio 0.0000 | sum|hatPsi| = 1.78606e+00  bound(sum|M~|) 7.20717e+04 ratio 0.0000  bound(|Theta|) 9.40164e+05 ratio 0.0000  [sum|M~| = 1.1499]
+fam=1 r=0 r_g=0 | sum|hatPhi| = 1.20162e+02 bound 6.26776e+04 ratio 0.0019 | sum|hatPsi| = 3.67220e+01  bound(sum|M~|) 4.79563e+04 ratio 0.0008  bound(|Theta|) 9.40164e+05 ratio 0.0000  [sum|M~| = 0.7651]
+fam=2 r=0 r_g=0 | sum|hatPhi| = 6.90622e+01 bound 6.26776e+04 ratio 0.0011 | sum|hatPsi| = 3.43422e+01  bound(sum|M~|) 6.59026e+04 ratio 0.0005  bound(|Theta|) 9.40164e+05 ratio 0.0000  [sum|M~| = 1.0515]
+fam=3 r=0 r_g=0 | sum|hatPhi| = 1.20162e+02 bound 6.26776e+04 ratio 0.0019 | sum|hatPsi| = 3.67220e+01  bound(sum|M~|) 4.79563e+04 ratio 0.0008  bound(|Theta|) 9.40164e+05 ratio 0.0000  [sum|M~| = 0.7651]
+fam=4 r=0 r_g=0 | sum|hatPhi| = 4.12052e+01 bound 6.26776e+04 ratio 0.0007 | sum|hatPsi| = 6.40018e+00  bound(sum|M~|) 2.59029e+04 ratio 0.0002  bound(|Theta|) 9.40164e+05 ratio 0.0000  [sum|M~| = 0.4133]
+fam=5 r=2 r_g=2 | sum|hatPhi| = 1.99098e+02 bound 1.57788e+05 ratio 0.0013 | sum|hatPsi| = 5.84161e+01  bound(sum|M~|) 1.20728e+05 ratio 0.0005  bound(|Theta|) 2.36682e+06 ratio 0.0000  [sum|M~| = 0.7651]
+fam=6 r=2 r_g=0 | sum|hatPhi| = 9.29069e+01 bound 1.57788e+05 ratio 0.0006 | sum|hatPsi| = 4.47452e+01  bound(sum|M~|) 6.43171e+04 ratio 0.0007  bound(|Theta|) 9.40164e+05 ratio 0.0000  [sum|M~| = 1.0262]
+fam=7 r=4 r_g=4 | sum|hatPhi| = 2.18348e+02 bound 3.97226e+05 ratio 0.0005 | sum|hatPsi| = 1.94570e+02  bound(sum|M~|) 5.35173e+05 ratio 0.0004  bound(|Theta|) 5.95839e+06 ratio 0.0000  [sum|M~| = 1.3473]
+fam=8 r=6 r_g=4 | sum|hatPhi| = 8.30626e+02 bound 1.00000e+06 ratio 0.0008 | sum|hatPsi| = 2.65831e+02  bound(sum|M~|) 6.70382e+05 ratio 0.0004  bound(|Theta|) 5.95839e+06 ratio 0.0000  [sum|M~| = 1.6877]
+# t2_mass b=14 L=5 G=1 W=3 H=5 |Theta|=7 D=537824; 4+ln b = 6.6391
+# sigma scan: worst beta = 0.50000/b, sigma ~ 3.5709 (grid sup, <= 4 + ln b = 6.6391)
+fam=0 r=0 r_g=0 | sum|hatPhi| = 1.00000e+00 bound 1.28983e+04 ratio 0.0001 | sum|hatPsi| = 1.02021e+00  bound(sum|M~|) 1.29265e+04 ratio 0.0001  bound(|Theta|) 9.02880e+04 ratio 0.0000  [sum|M~| = 1.0022]
+fam=1 r=0 r_g=0 | sum|hatPhi| = 8.51517e+01 bound 1.28983e+04 ratio 0.0066 | sum|hatPsi| = 5.09019e+00  bound(sum|M~|) 3.37736e+03 ratio 0.0015  bound(|Theta|) 9.02880e+04 ratio 0.0001  [sum|M~| = 0.2618]
+fam=2 r=0 r_g=0 | sum|hatPhi| = 1.81385e+01 bound 1.28983e+04 ratio 0.0014 | sum|hatPsi| = 3.96215e-01  bound(sum|M~|) 3.30722e+02 ratio 0.0012  bound(|Theta|) 9.02880e+04 ratio 0.0000  [sum|M~| = 0.0256]
+fam=3 r=0 r_g=0 | sum|hatPhi| = 8.51517e+01 bound 1.28983e+04 ratio 0.0066 | sum|hatPsi| = 5.09019e+00  bound(sum|M~|) 3.37736e+03 ratio 0.0015  bound(|Theta|) 9.02880e+04 ratio 0.0001  [sum|M~| = 0.2618]
+fam=4 r=0 r_g=0 | sum|hatPhi| = 3.64889e+01 bound 1.28983e+04 ratio 0.0028 | sum|hatPsi| = 7.18204e-01  bound(sum|M~|) 6.35184e+02 ratio 0.0011  bound(|Theta|) 9.02880e+04 ratio 0.0000  [sum|M~| = 0.0492]
+fam=5 r=2 r_g=2 | sum|hatPhi| = 1.63669e+02 bound 5.73555e+04 ratio 0.0029 | sum|hatPsi| = 1.51662e+01  bound(sum|M~|) 1.50183e+04 ratio 0.0010  bound(|Theta|) 4.01489e+05 ratio 0.0000  [sum|M~| = 0.2618]
+fam=6 r=2 r_g=0 | sum|hatPhi| = 4.91087e+01 bound 5.73555e+04 ratio 0.0009 | sum|hatPsi| = 8.31506e-01  bound(sum|M~|) 6.02917e+02 ratio 0.0014  bound(|Theta|) 9.02880e+04 ratio 0.0000  [sum|M~| = 0.0467]
+fam=7 r=2 r_g=2 | sum|hatPhi| = 1.40553e+02 bound 5.73555e+04 ratio 0.0025 | sum|hatPsi| = 6.32248e+00  bound(sum|M~|) 7.64343e+03 ratio 0.0008  bound(|Theta|) 4.01489e+05 ratio 0.0000  [sum|M~| = 0.1333]
+fam=8 r=5 r_g=2 | sum|hatPhi| = 6.48594e+02 bound 5.37824e+05 ratio 0.0012 | sum|hatPsi| = 5.54010e+00  bound(sum|M~|) 6.88550e+03 ratio 0.0008  bound(|Theta|) 4.01489e+05 ratio 0.0000  [sum|M~| = 0.1200]
+# t2_mass b=22 L=4 G=1 W=2 H=5 |Theta|=7 D=234256; 4+ln b = 7.0910
+# sigma scan: worst beta = 0.50000/b, sigma ~ 3.8849 (grid sup, <= 4 + ln b = 7.0910)
+fam=0 r=0 r_g=0 | sum|hatPhi| = 1.00000e+00 bound 2.52837e+03 ratio 0.0004 | sum|hatPsi| = 1.09696e+00  bound(sum|M~|) 2.55971e+03 ratio 0.0004  bound(|Theta|) 1.76986e+04 ratio 0.0001  [sum|M~| = 1.0124]
+fam=1 r=0 r_g=0 | sum|hatPhi| = 5.47441e+01 bound 2.52837e+03 ratio 0.0217 | sum|hatPsi| = 7.85203e+00  bound(sum|M~|) 1.03946e+03 ratio 0.0076  bound(|Theta|) 1.76986e+04 ratio 0.0004  [sum|M~| = 0.4111]
+fam=2 r=0 r_g=0 | sum|hatPhi| = 2.09044e+01 bound 2.52837e+03 ratio 0.0083 | sum|hatPsi| = 5.03630e-01  bound(sum|M~|) 6.57925e+01 ratio 0.0077  bound(|Theta|) 1.76986e+04 ratio 0.0000  [sum|M~| = 0.0260]
+fam=3 r=0 r_g=0 | sum|hatPhi| = 5.47441e+01 bound 2.52837e+03 ratio 0.0217 | sum|hatPsi| = 7.85203e+00  bound(sum|M~|) 1.03946e+03 ratio 0.0076  bound(|Theta|) 1.76986e+04 ratio 0.0004  [sum|M~| = 0.4111]
+fam=4 r=0 r_g=0 | sum|hatPhi| = 3.21150e+01 bound 2.52837e+03 ratio 0.0127 | sum|hatPsi| = 3.99790e-01  bound(sum|M~|) 5.42389e+01 ratio 0.0074  bound(|Theta|) 1.76986e+04 ratio 0.0000  [sum|M~| = 0.0215]
+fam=5 r=2 r_g=2 | sum|hatPhi| = 1.31361e+02 bound 2.43369e+04 ratio 0.0054 | sum|hatPsi| = 3.10890e+01  bound(sum|M~|) 1.00054e+04 ratio 0.0031  bound(|Theta|) 1.70358e+05 ratio 0.0002  [sum|M~| = 0.4111]
+fam=6 r=2 r_g=0 | sum|hatPhi| = 2.71678e+01 bound 2.43369e+04 ratio 0.0011 | sum|hatPsi| = 6.17567e+00  bound(sum|M~|) 1.31723e+03 ratio 0.0047  bound(|Theta|) 1.76986e+04 ratio 0.0003  [sum|M~| = 0.5210]
+fam=7 r=2 r_g=2 | sum|hatPhi| = 8.82689e+01 bound 2.43369e+04 ratio 0.0036 | sum|hatPsi| = 1.33978e+00  bound(sum|M~|) 7.52033e+02 ratio 0.0018  bound(|Theta|) 1.70358e+05 ratio 0.0000  [sum|M~| = 0.0309]
+fam=8 r=4 r_g=2 | sum|hatPhi| = 4.50767e+02 bound 2.34256e+05 ratio 0.0019 | sum|hatPsi| = 2.22358e+01  bound(sum|M~|) 9.36590e+03 ratio 0.0024  bound(|Theta|) 1.70358e+05 ratio 0.0001  [sum|M~| = 0.3848]

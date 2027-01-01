@@ -1,0 +1,18 @@
+# t1_partition b=10 L2=3 L3=4 G=1 w=1 B=4 H=4 n0=1000 len=450 D2=1000 D3=10000 W2=1 W3=2
+# |Theta| = 3
+# |A| = 200
+# Lemma 1 product formula vs DFT of Phi_j: max |diff| = 5.244e-13
+mass t=0 |T|=0  sum|hatPhi2 hatPhi3| = 1.3498e+02  bound (4+ln b)^(b'-|T|) b^|T| = 3.9503e+05  ratio 3.417e-04 | sum|hatPsi2 hatPsi3| = 1.3520e+00  bound |Theta|^2 (same) = 3.5553e+06  ratio 3.803e-07
+mass t=1 |T|=2  sum|hatPhi2 hatPhi3| = 1.9935e+02  bound (4+ln b)^(b'-|T|) b^|T| = 9.9447e+05  ratio 2.005e-04 | sum|hatPsi2 hatPsi3| = 4.3002e+01  bound |Theta|^2 (same) = 8.9503e+06  ratio 4.805e-06
+mass t=2 |T|=2  sum|hatPhi2 hatPhi3| = 4.5740e+02  bound (4+ln b)^(b'-|T|) b^|T| = 9.9447e+05  ratio 4.599e-04 | sum|hatPsi2 hatPsi3| = 1.8841e+01  bound |Theta|^2 (same) = 8.9503e+06  ratio 2.105e-06
+mass t=3 |T|=3  sum|hatPhi2 hatPhi3| = 2.3614e+01  bound (4+ln b)^(b'-|T|) b^|T| = 1.5779e+06  ratio 1.497e-05 | sum|hatPsi2 hatPsi3| = 1.3665e+00  bound |Theta|^2 (same) = 1.4201e+07  ratio 9.623e-08
+mass t=4 |T|=1  sum|hatPhi2 hatPhi3| = 1.9484e+02  bound (4+ln b)^(b'-|T|) b^|T| = 6.2678e+05  ratio 3.109e-04 | sum|hatPsi2 hatPsi3| = 1.0236e+01  bound |Theta|^2 (same) = 5.6410e+06  ratio 1.814e-06
+mass t=5 |T|=4  sum|hatPhi2 hatPhi3| = 4.7608e+02  bound (4+ln b)^(b'-|T|) b^|T| = 2.5035e+06  ratio 1.902e-04 | sum|hatPsi2 hatPsi3| = 7.5313e+01  bound |Theta|^2 (same) = 2.2532e+07  ratio 3.342e-06
+# centres 14400; frequencies: minor 9000000 cleared 62500 caseA 0 caseB 937500; max box multiplicity 1 (must be 1)
+# sup over minor k of |N(k)| = 102.6131  (|A| = 200)
+t=0 Ddir=-2.286945e+01+1.805036e+01i | cleared=-7.156e-02+1.159e-01i caseA= 0.000e+00+0.000e+00i caseB=-1.358e+00-1.005e-01i minor=-2.144e+01+1.803e+01i | |sum-Ddir|=4.29e-12 | |minor|=2.802e+01 <= sum|C||N|=1.851e+03 <= sup*mass=1.399e+04 ok
+t=1 Ddir= 1.261631e+01-1.643602e+01i | cleared= 1.336e+00+6.320e-01i caseA= 0.000e+00+0.000e+00i caseB= 3.409e-01-3.641e+00i minor= 1.094e+01-1.343e+01i | |sum-Ddir|=4.02e-13 | |minor|=1.732e+01 <= sum|C||N|=2.310e+03 <= sup*mass=2.487e+04 ok
+t=2 Ddir=-1.850275e+01-4.593658e+00i | cleared= 6.474e-01+2.434e-01i caseA= 0.000e+00+0.000e+00i caseB=-8.516e-01-7.722e+00i minor=-1.830e+01+2.885e+00i | |sum-Ddir|=2.03e-12 | |minor|=1.852e+01 <= sum|C||N|=5.658e+03 <= sup*mass=4.887e+04 ok
+t=3 Ddir= 3.643212e+00-5.596504e+00i | cleared= 6.942e-02-1.286e-01i caseA= 0.000e+00+0.000e+00i caseB=-3.126e-01+6.210e-01i minor= 3.886e+00-6.089e+00i | |sum-Ddir|=2.36e-13 | |minor|=7.223e+00 <= sum|C||N|=5.001e+02 <= sup*mass=2.563e+03 ok
+t=4 Ddir=-7.056488e+00-1.008556e+01i | cleared= 2.143e-01-2.938e-01i caseA= 0.000e+00+0.000e+00i caseB= 7.510e-01-3.598e-01i minor=-8.022e+00-9.432e+00i | |sum-Ddir|=2.44e-12 | |minor|=1.238e+01 <= sum|C||N|=2.388e+03 <= sup*mass=2.104e+04 ok
+t=5 Ddir=-3.450532e+00-1.124654e+01i | cleared=-6.363e-02-1.416e-01i caseA= 0.000e+00+0.000e+00i caseB= 5.565e-01+7.240e-01i minor=-3.943e+00-1.183e+01i | |sum-Ddir|=5.49e-13 | |minor|=1.247e+01 <= sum|C||N|=5.703e+03 <= sup*mass=5.658e+04 ok
