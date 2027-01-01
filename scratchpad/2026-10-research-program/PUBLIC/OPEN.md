@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2027-01-01 09:48 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2027-01-01 11:47 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,7 +27,7 @@ Updated 2027-01-01 09:48 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: issue 323 (display (1) of C4.37, ordinary and stable, on the shifted grid with a uniform threshold, in Lean; the last part of step (3) of target B; pull request 324 offers it: received 2027-01-01, not yet merged, compiled or refereed, so nothing of it is recorded) and issue 325 (the identification of the Riemann-sum mean of C4.81 in display (4) with the normalised integral, in Lean). Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: issue 333 (the identification, in Lean, of the average over child corners in C4.94 with the normalised integral over the parent square). Under check: pull requests 324, 326, 328, 330 and 332 (merged 2027-01-01; offered in Lean: display (1) of C4.37, ordinary and stable, on the shifted grid with a uniform threshold; the integral in display (4); the passage from the frozen comparison to continuous time; the continuous responses at high frequency; display (6) as an identity of integrals; not yet compiled or refereed here, so nothing of them is recorded). In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at b = 2ℓ (ℓ ≢ 3 mod 5) every large base has a nice number as a Lean theorem with two named hypotheses (audited), each proved on paper and refereed by AI referees; not a Lean proof of existence; no person has read the paper parts; no effective threshold (Z12.22), the hypotheses being Z12.21 (proved on paper; refereed by AI referees (the major arcs, the minor arcs and the assembly each twice); not in Lean) and Z12.11 (proved on paper, refereed twice, not in Lean); at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited twice (Z12.19, Z12.20). Pull requests
   46 to 322 are checked and recorded; every
@@ -646,7 +646,7 @@ Updated 2027-01-01 09:48 UTC. To work on an item of section 2 or 3, first open a
   − (L·max(0, L − 1)/b²)·A_(i−1)| ≤ 4^i·C₀·b^(−γi/2) (given C4.95); the identity behind it is exact; that the factor is the
   record's p_i/p_(i−1) is on paper (exactly when #Z ≥ 2i − 2); the error is absolute and weaker than the trivial bound below
   b = 2^2000, and display (1) needs it relative to the main term: not (1), not its division by p_i, not the stable form, no
-  threshold (claimed, issue 323); proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing
+  threshold (offered in pull request 324, merged, under check: not recorded); proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing
   here (`contrib/lumen/clean-step/`; `EXPERIMENTS.md` C4.96).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
@@ -713,10 +713,10 @@ its end loss and Taylor error (C4.93; the Lipschitz bound a hypothesis there), d
 constant C₀ < 997.18 (C4.94, given C4.88, C4.92 and C4.93; its identification with the area average on paper), the transfer
 to the joint clean indicator at cost 4^i (C4.95, given C4.94 and C4.46) and the one-step recursion of §4 on the digit words
 (C4.96, given C4.95; its factor is p_i/p_(i−1) on paper; the error is absolute, and the bounds of C4.95 and C4.96 are weaker
-than the trivial bound for every base below 2^2000); claimed: (1) of C4.37, ordinary and stable, with a uniform threshold
-(issue 323; offered in pull request 324, not yet checked); the record's own unfreezing with continuous measure, the replacement of Pr(J) by w/|I| and display (6) as an
-integral are not proved (the sampled route does not need them); claimed: the identification of the Riemann-sum mean with
-the normalised integral (on paper so far; issue 325); also open: its thresholds; then the assembly (C4.36 §8 and C4.41 are written, not Lean),
+than the trivial bound for every base below 2^2000); under check and not recorded: (1) of C4.37, ordinary and stable, with a uniform threshold
+(pull request 324); the record's own unfreezing with continuous measure, the replacement of Pr(J) by w/|I| and display (6) as an
+integral are not proved (the sampled route does not need them; offered in pull requests 328, 330 and 332, under check: not recorded); under check and not recorded: the identification of the Riemann-sum mean with
+the normalised integral (pull request 326); claimed: the identification of the corner mean of C4.94 with the area integral (issue 333); also open: its thresholds; then the assembly (C4.36 §8 and C4.41 are written, not Lean),
 effective thresholds and a reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about
 10^771 for the drift, about 10^775 for the coefficient of (6)), and the threshold for (8) and what follows it is log p of
 about 10^777. Conjecture 4 is decided by nothing here.

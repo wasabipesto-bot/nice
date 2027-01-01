@@ -1,0 +1,122 @@
+start 2027-01-01T11:56:19Z module Check326 (warningAsError)
+free: total 15 avail 14
+ea078528ccaf74b607d03976b112d92af56bf4e337cc7eab49da8d3bc66f0178  mine/Check326.lean
+def Lumen.IntegralMean.mode : ℤ → ℝ → ℂ :=
+fun k x => Lumen.KL.wave (↑k * x)
+def Lumen.IntegralMean.square : Set (ℝ × ℝ) :=
+Set.Ico 0 1 ×ˢ Set.Ico 0 1
+def Lumen.IntegralMean.mean : (ℝ × ℝ → ℂ) → ℂ :=
+fun f => ∫ (z : ℝ × ℝ) in Lumen.IntegralMean.square, f z
+Lumen.IntegralMean.frequency : ∀ (k : ℤ) (x : ℝ),
+  Lumen.IntegralMean.mode k x = Complex.exp (↑(2 * Real.pi * ↑k) * Complex.I * ↑x)
+'Lumen.IntegralMean.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralMean.mode_integral : ∀ (k : ℤ),
+  ∫ (x : ℝ) in Set.Ico 0 1, Lumen.IntegralMean.mode k x = if k = 0 then 1 else 0
+'Lumen.IntegralMean.mode_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralMean.area : MeasureTheory.volume Lumen.IntegralMean.square = 1
+'Lumen.IntegralMean.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralMean.mode_pair : ∀ (k : ℤ × ℤ),
+  Lumen.IntegralMean.mean (Lumen.PolyTest.character k) = if k = (0, 0) then 1 else 0
+'Lumen.IntegralMean.mode_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralMean.square_integrable : ∀ {f : ℝ × ℝ → ℂ},
+  Continuous f → MeasureTheory.IntegrableOn f Lumen.IntegralMean.square MeasureTheory.volume
+'Lumen.IntegralMean.square_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralMean.character_continuous : ∀ (k : ℤ × ℤ), Continuous (Lumen.PolyTest.character k)
+'Lumen.IntegralMean.character_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralMean.poly_integrable : ∀ (L : ℕ) (a : ℤ × ℤ → ℂ),
+  MeasureTheory.IntegrableOn (Lumen.PolyTest.poly L a) Lumen.IntegralMean.square MeasureTheory.volume
+'Lumen.IntegralMean.poly_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralMean.poly_mean : ∀ (L : ℕ) (a : ℤ × ℤ → ℂ), Lumen.IntegralMean.mean (Lumen.PolyTest.poly L a) = a (0, 0)
+'Lumen.IntegralMean.poly_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralMean.grid_sum : ∀ {q L : ℕ} {p : ℤ × ℤ},
+  L < q →
+    p ∈ Lumen.ShellEnergy.box (L + 1) →
+      ∑ j ∈ Lumen.PolyTest.nodes q, Lumen.PolyTest.character p (Lumen.PolyTest.point q j) =
+        if p = (0, 0) then ↑q ^ 2 else 0
+'Lumen.IntegralMean.grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralMean.grid_exact : ∀ {q L : ℕ},
+  L < q →
+    ∀ (a : ℤ × ℤ → ℂ),
+      Lumen.PolyTest.quadrature q (Lumen.PolyTest.poly L a) = Lumen.IntegralMean.mean (Lumen.PolyTest.poly L a)
+'Lumen.IntegralMean.grid_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralMean.aliases : ∀ {q : ℕ},
+  0 < q →
+    Lumen.PolyTest.quadrature q (Lumen.PolyTest.character (↑q, 0)) = 1 ∧
+      Lumen.IntegralMean.mean (Lumen.PolyTest.character (↑q, 0)) = 0
+'Lumen.IntegralMean.aliases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralMean.sharp : ∀ {q L : ℕ},
+  0 < q →
+    ((∀ (a : ℤ × ℤ → ℂ),
+        Lumen.PolyTest.quadrature q (Lumen.PolyTest.poly L a) = Lumen.IntegralMean.mean (Lumen.PolyTest.poly L a)) ↔
+      L < q)
+'Lumen.IntegralMean.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralMean.grid_limit : ∀ (L : ℕ) (a : ℤ × ℤ → ℂ),
+  Filter.Tendsto (fun q => Lumen.PolyTest.quadrature q (Lumen.PolyTest.poly L a)) Filter.atTop
+    (nhds (Lumen.IntegralMean.mean (Lumen.PolyTest.poly L a)))
+'Lumen.IntegralMean.grid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.IntegralMean.identification : ∀ (L : ℕ) (a : ℤ × ℤ → ℂ),
+  Lumen.PolyTest.torusMean (Lumen.PolyTest.poly L a) =
+    ∫ (z : ℝ × ℝ) in Set.Ico 0 1 ×ˢ Set.Ico 0 1, Lumen.PolyTest.poly L a z
+'Lumen.IntegralMean.identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.IntegralMean.integral_four : ∀ {i b d : ℕ} {N c γ : ℝ} {A : ℕ → ℤ × ℤ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  Lumen.PolyTest.Bounded (Lumen.Saving.cells b i c γ) (2 * Lumen.Saving.cutoff b i c γ) A →
+                    ∀ (ξ : ℝ),
+                      ‖(Lumen.PolyTest.observed (Lumen.Saving.level b i c) N ξ
+                              (Lumen.Saving.width (Lumen.Saving.cells b i c γ)) fun j =>
+                              Lumen.PolyTest.poly (2 * Lumen.Saving.cutoff b i c γ) (A j)) -
+                            Lumen.PolyTest.target (Lumen.Saving.cells b i c γ) N ξ
+                              (Lumen.Saving.width (Lumen.Saving.cells b i c γ)) fun j =>
+                              ∫ (z : ℝ × ℝ) in Set.Ico 0 1 ×ˢ Set.Ico 0 1,
+                                Lumen.PolyTest.poly (2 * Lumen.Saving.cutoff b i c γ) (A j) z‖ ≤
+                        ↑b ^ (-5 * γ * ↑i)
+'Lumen.IntegralMean.integral_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.PolyTest.torusMean : (ℝ × ℝ → ℂ) → ℂ :=
+fun f => Filter.atTop.limUnder fun q => Lumen.PolyTest.quadrature q f
+def Lumen.PolyTest.observed : ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ × ℝ → ℂ) → ℂ :=
+fun R N ξ w F =>
+  (∑ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4),
+      F (Lumen.PolyTest.cell w (Lumen.NearVertex.sample ξ N j))
+        (Lumen.PolyTest.torus (Lumen.PolyTest.curve R (Lumen.NearVertex.sample ξ N j)))) /
+    ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+def Lumen.PolyTest.target : ℕ → ℝ → ℝ → ℝ → (ℕ → ℂ) → ℂ :=
+fun M N ξ w u => ∑ i ∈ Finset.range M, ↑(Lumen.Intervals.weight ξ N w i) * u i
+def Lumen.PolyTest.quadrature : ℕ → (ℝ × ℝ → ℂ) → ℂ :=
+fun q f => (∑ j ∈ Lumen.PolyTest.nodes q, f (Lumen.PolyTest.point q j)) / ↑q ^ 2
+def Lumen.PolyTest.character : ℤ × ℤ → ℝ × ℝ → ℂ :=
+fun k z => Lumen.KL.wave (↑k.1 * z.1 + ↑k.2 * z.2)
+def Lumen.PolyTest.Bounded : ℕ → ℕ → (ℕ → ℤ × ℤ → ℂ) → Prop :=
+fun M L A => ∀ i ∈ Finset.range M, ∀ (z : ℝ × ℝ), ‖Lumen.PolyTest.poly L (A i) z‖ ≤ 1
+def Lumen.PolyTest.poly : ℕ → (ℤ × ℤ → ℂ) → ℝ × ℝ → ℂ :=
+fun L a z => ∑ k ∈ Lumen.ShellEnergy.box (L + 1), a k * Lumen.PolyTest.character k z
+def Lumen.KL.wave : ℝ → ℂ :=
+fun x => Complex.exp (↑(2 * Real.pi * x) * Complex.I)
+@Lumen.PolyTest.equation_four : ∀ {i b d : ℕ} {N c γ : ℝ} {A : ℕ → ℤ × ℤ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  Lumen.PolyTest.Bounded (Lumen.Saving.cells b i c γ) (2 * Lumen.Saving.cutoff b i c γ) A →
+                    ∀ (ξ : ℝ),
+                      ‖(Lumen.PolyTest.observed (Lumen.Saving.level b i c) N ξ
+                              (Lumen.Saving.width (Lumen.Saving.cells b i c γ)) fun j =>
+                              Lumen.PolyTest.poly (2 * Lumen.Saving.cutoff b i c γ) (A j)) -
+                            Lumen.PolyTest.target (Lumen.Saving.cells b i c γ) N ξ
+                              (Lumen.Saving.width (Lumen.Saving.cells b i c γ)) fun j =>
+                              Lumen.PolyTest.torusMean (Lumen.PolyTest.poly (2 * Lumen.Saving.cutoff b i c γ) (A j))‖ ≤
+                        ↑b ^ (-5 * γ * ↑i)
+@Lumen.PolyTest.block_zero : ∀ {q : ℕ} {a : ℤ}, a ≠ 0 → |a| < ↑q → Lumen.Fejer.block q (↑a / ↑q) = 0
+Lumen.KL.wave_int : ∀ (a : ℤ), Lumen.KL.wave ↑a = 1
+=== wall 2.3 s, peak RSS 2.98 GiB (3126976 KiB), exit 0
+rc 0 end 2027-01-01T11:56:22Z

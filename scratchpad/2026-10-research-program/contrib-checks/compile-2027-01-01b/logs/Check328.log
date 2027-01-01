@@ -1,0 +1,277 @@
+start 2027-01-01T11:57:25Z module Check328 (warningAsError)
+free: total 15 avail 14
+b2f0869922a3aafbc1c99486ed03be67557bc2a8b2509ae60e04585a833c4147  mine/Check328.lean
+def Lumen.ContinuousTime.center : ℝ → ℕ → ℝ :=
+fun w j => Lumen.Intervals.start w j + w / 2
+def Lumen.ContinuousTime.uniform : (ℝ → ℝ) → ℝ :=
+fun f => 4 * ∫ (t : ℝ) in Set.Ico (1 / 2) (3 / 4), f t
+def Lumen.ContinuousTime.timeSpectrum : ℕ → ℕ → ℝ → (Lumen.Translate.Freq → ℂ) → ℝ :=
+fun D H β a =>
+  ∑ k ∈ Lumen.ShellEnergy.box (D + 1),
+    ‖a k‖ ^ 2 * Lumen.ContinuousTime.uniform fun t => ‖Lumen.Translate.pulse H β t k‖ ^ 2
+@Lumen.ContinuousTime.cell_error : ∀ {M : ℕ} {R w N : ℝ},
+  Lumen.ShellEnergy.Grid M R N w → ∀ (ξ : ℝ) (j : ℕ), |Lumen.Intervals.weight ξ N w j - 4 * w| ≤ 16 / N
+'Lumen.ContinuousTime.cell_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.weight_error : ∀ {M : ℕ} {R w N : ℝ},
+  Lumen.ShellEnergy.Grid M R N w →
+    ∀ (ξ : ℝ), ∑ j ∈ Finset.range M, |Lumen.Intervals.weight ξ N w j - 4 * w| ≤ 4 / (N * w)
+'Lumen.ContinuousTime.weight_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.replace_weights : ∀ {M : ℕ} {R w N : ℝ},
+  Lumen.ShellEnergy.Grid M R N w →
+    ∀ (ξ : ℝ) (v : ℕ → ℝ),
+      (∀ j ∈ Finset.range M, |v j| ≤ 4) →
+        |∑ j ∈ Finset.range M, Lumen.Intervals.weight ξ N w j * v j - ∑ j ∈ Finset.range M, 4 * w * v j| ≤ 16 / (N * w)
+'Lumen.ContinuousTime.replace_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.center_dist : ∀ {M : ℕ} {R w t N : ℝ},
+  Lumen.ShellEnergy.Grid M R N w →
+    ∀ {j : ℕ},
+      j ∈ Finset.range M →
+        t ∈ Set.Icc (Lumen.Intervals.start w j) (Lumen.Intervals.start w j + w) →
+          t ∈ Set.Icc 0 1 ∧
+            Lumen.ContinuousTime.center w j ∈ Set.Icc 0 1 ∧ |t - Lumen.ContinuousTime.center w j| ≤ w / 2
+'Lumen.ContinuousTime.center_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.freeze : ∀ {D H M : ℕ} {R w N : ℝ} {a : Lumen.Translate.Freq → ℂ},
+  Lumen.ShellEnergy.Grid M R N w →
+    0 < H →
+      Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+        Lumen.Sampled.Regular D (Lumen.PolyTest.poly D a) →
+          ∀ (β ξ : ℝ),
+            ‖Lumen.Sampled.empirical N ξ (Lumen.Sampled.atCurve H R β (Lumen.PolyTest.poly D a)) -
+                  Lumen.PolyTest.observed R N ξ w fun j =>
+                    Lumen.Translate.powerTest H β (Lumen.PolyTest.poly D a) (Lumen.ContinuousTime.center w j)‖ ≤
+              Lumen.Sampled.cost D H β (w / 2)
+'Lumen.ContinuousTime.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.diagonal_abs : ∀ {D H : ℕ} {a : Lumen.Translate.Freq → ℂ},
+  0 < H → Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) → ∀ (β t : ℝ), |Lumen.Translate.diagonal D H β t a| ≤ 4
+'Lumen.ContinuousTime.diagonal_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.adjacent : ∀ {M : ℕ} {R w N : ℝ},
+  Lumen.ShellEnergy.Grid M R N w →
+    ∀ {f : ℝ → ℝ},
+      Continuous f →
+        Lumen.ContinuousTime.uniform f =
+          4 * ∑ j ∈ Finset.range M, ∫ (t : ℝ) in Lumen.Intervals.start w j..Lumen.Intervals.start w (j + 1), f t
+'Lumen.ContinuousTime.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.midpoint : ∀ {M : ℕ} {R w N : ℝ},
+  Lumen.ShellEnergy.Grid M R N w →
+    ∀ {f : ℝ → ℝ},
+      Continuous f →
+        ∀ {B : ℝ},
+          (∀ t ∈ Set.Icc 0 1, ∀ u ∈ Set.Icc 0 1, |t - u| ≤ w / 2 → |f t - f u| ≤ B) →
+            |∑ j ∈ Finset.range M, 4 * w * f (Lumen.ContinuousTime.center w j) - Lumen.ContinuousTime.uniform f| ≤ B
+'Lumen.ContinuousTime.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ContinuousTime.continuous_pulse : ∀ (H : ℕ) (β : ℝ) (k : Lumen.Translate.Freq),
+  Continuous fun t => ‖Lumen.Translate.pulse H β t k‖ ^ 2
+'Lumen.ContinuousTime.continuous_pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ContinuousTime.continuous_diagonal : ∀ (D H : ℕ) (β : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  Continuous fun t => Lumen.Translate.diagonal D H β t a
+'Lumen.ContinuousTime.continuous_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ContinuousTime.exchange : ∀ (D H : ℕ) (β : ℝ) (a : Lumen.Translate.Freq → ℂ),
+  (Lumen.ContinuousTime.uniform fun t => Lumen.Translate.diagonal D H β t a) = Lumen.ContinuousTime.timeSpectrum D H β a
+'Lumen.ContinuousTime.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.unfreeze : ∀ {D H M : ℕ} {R w N : ℝ} {a : Lumen.Translate.Freq → ℂ},
+  Lumen.ShellEnergy.Grid M R N w →
+    0 < H →
+      Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+        Lumen.Sampled.Regular D (Lumen.PolyTest.poly D a) →
+          ∀ (β : ℝ),
+            |∑ j ∈ Finset.range M, 4 * w * Lumen.Translate.diagonal D H β (Lumen.ContinuousTime.center w j) a -
+                  Lumen.ContinuousTime.uniform fun t => Lumen.Translate.diagonal D H β t a| ≤
+              Lumen.Sampled.cost D H β (w / 2)
+'Lumen.ContinuousTime.unfreeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.from_target : ∀ {D H M : ℕ} {R w N : ℝ} {a : Lumen.Translate.Freq → ℂ},
+  Lumen.ShellEnergy.Grid M R N w →
+    0 < H →
+      Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+        Lumen.Sampled.Regular D (Lumen.PolyTest.poly D a) →
+          ∀ (β ξ : ℝ),
+            ‖(Lumen.PolyTest.target M N ξ w fun j =>
+                    ↑(Lumen.Translate.diagonal D H β (Lumen.ContinuousTime.center w j) a)) -
+                  ↑(Lumen.ContinuousTime.timeSpectrum D H β a)‖ ≤
+              16 / (N * w) + Lumen.Sampled.cost D H β (w / 2)
+'Lumen.ContinuousTime.from_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.absorb : ∀ {D M : ℕ} {R N X G : ℝ},
+  Lumen.Saving.Scale X G R D M → R ≤ N → 16 / (N * Lumen.Saving.width M) ≤ (G ^ 5)⁻¹
+'Lumen.ContinuousTime.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.combined : ∀ {D H M : ℕ} {R β N X G : ℝ},
+  Lumen.Saving.Scale X G R D M →
+    R ≤ N →
+      ↑H * |β| ≤ G⁻¹ →
+        Lumen.Sampled.cost D H β (Lumen.Saving.width M) + 4 * (G ^ 5)⁻¹ + 16 / (N * Lumen.Saving.width M) ≤
+          (512 * Real.pi + 1) * (G ^ 3)⁻¹
+'Lumen.ContinuousTime.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.total : ∀ {H b i d : ℕ} {β N c γ : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                ↑H * |β| ≤ ↑b ^ (-(γ * ↑i)) →
+                  have w := Lumen.Saving.width (Lumen.Saving.cells b i c γ);
+                  Lumen.Sampled.cost (Lumen.Saving.cutoff b i c γ) H β w + 4 * ↑b ^ (-5 * γ * ↑i) + 16 / (N * w) ≤
+                    (512 * Real.pi + 1) * ↑b ^ (-3 * γ * ↑i)
+'Lumen.ContinuousTime.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.comparison : ∀ {D H M : ℕ} {R w β N ξ : ℝ} {a : Lumen.Translate.Freq → ℂ},
+  Lumen.ShellEnergy.Grid M R N w →
+    0 < H →
+      Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+        Lumen.Sampled.Regular D (Lumen.PolyTest.poly D a) →
+          ∀ {δ : ℝ},
+            ‖(Lumen.PolyTest.observed R N ξ w fun j =>
+                      Lumen.Translate.powerTest H β (Lumen.PolyTest.poly D a) (Lumen.ContinuousTime.center w j)) -
+                    Lumen.PolyTest.target M N ξ w fun j =>
+                      ↑(Lumen.Translate.diagonal D H β (Lumen.ContinuousTime.center w j) a)‖ ≤
+                δ →
+              |(Lumen.Sampled.realAvg N ξ fun t =>
+                      ‖Lumen.Translate.meanShift H β (Lumen.PolyTest.poly D a) t
+                            (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ^
+                        2) -
+                    Lumen.ContinuousTime.timeSpectrum D H β a| ≤
+                Lumen.Sampled.cost D H β w + δ + 16 / (N * w)
+'Lumen.ContinuousTime.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.time_mean : ∀ {H b i d : ℕ} {β N c γ : ℝ} {a : Lumen.Translate.Freq → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  0 < H →
+                    ↑H * |β| ≤ ↑b ^ (-(γ * ↑i)) →
+                      Lumen.ProductTest.Small (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                        Lumen.Sampled.Regular (Lumen.Saving.cutoff b i c γ)
+                            (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                          ∀ (ξ : ℝ),
+                            have D := Lumen.Saving.cutoff b i c γ;
+                            have R := Lumen.Saving.level b i c;
+                            |(Lumen.Sampled.realAvg N ξ fun t =>
+                                    ‖Lumen.Translate.meanShift H β (Lumen.PolyTest.poly D a) t
+                                          (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ^
+                                      2) -
+                                  Lumen.ContinuousTime.timeSpectrum D H β a| ≤
+                              (512 * Real.pi + 1) * ↑b ^ (-3 * γ * ↑i)
+'Lumen.ContinuousTime.time_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ContinuousTime.reduction : ∀ {H b i d : ℕ} {β N c γ : ℝ} {a : Lumen.Translate.Freq → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  0 < H →
+                    ↑H * |β| ≤ ↑b ^ (-(γ * ↑i)) →
+                      Lumen.ProductTest.Small (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                        Lumen.Sampled.Regular (Lumen.Saving.cutoff b i c γ)
+                            (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                          ∀ (ξ : ℝ) (G : ℝ → ℂ),
+                            (∀ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4),
+                                ‖G (Lumen.NearVertex.sample ξ N j)‖ ≤ 1) →
+                              have D := Lumen.Saving.cutoff b i c γ;
+                              have R := Lumen.Saving.level b i c;
+                              ‖Lumen.Sampled.empirical N ξ fun t =>
+                                      G t *
+                                        Lumen.Translate.meanShift H β (Lumen.PolyTest.poly D a) t
+                                          (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ^
+                                  2 ≤
+                                Lumen.ContinuousTime.timeSpectrum D H β a + (512 * Real.pi + 1) * ↑b ^ (-3 * γ * ↑i)
+'Lumen.ContinuousTime.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.Sampled.Regular : ℕ → (ℝ × ℝ → ℂ) → Prop :=
+fun D F => ∀ (z v : ℝ × ℝ), ‖F z - F v‖ ≤ 8 * Real.pi * ↑D * (|z.1 - v.1| + |z.2 - v.2|)
+def Lumen.Sampled.empirical : ℝ → ℝ → (ℝ → ℂ) → ℂ :=
+fun N ξ f =>
+  (∑ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), f (Lumen.NearVertex.sample ξ N j)) /
+    ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+def Lumen.Sampled.realAvg : ℝ → ℝ → (ℝ → ℝ) → ℝ :=
+fun N ξ f =>
+  (∑ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), f (Lumen.NearVertex.sample ξ N j)) /
+    ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+def Lumen.Sampled.spectrum : ℕ → ℕ → ℝ → ℝ → ℝ → (Lumen.Translate.Freq → ℂ) → ℝ :=
+fun D H N ξ β a => ∑ k ∈ Lumen.ShellEnergy.box (D + 1), ‖a k‖ ^ 2 * Lumen.Sampled.response H N ξ β k
+def Lumen.Sampled.cost : ℕ → ℕ → ℝ → ℝ → ℝ :=
+fun D H β w => 256 * Real.pi * ↑D * ↑H * |β| * w
+def Lumen.Translate.meanShift : ℕ → ℝ → (ℝ × ℝ → ℂ) → ℝ → ℝ × ℝ → ℂ :=
+fun H β F t z => (∑ h ∈ Finset.range H, F (z + Lumen.Translate.move β t h)) / ↑H
+def Lumen.Translate.pulse : ℕ → ℝ → ℝ → ℤ × ℤ → ℂ :=
+fun H β t k => Lumen.Fejer.block H (β * Lumen.Translate.slope k t) / ↑H
+def Lumen.PolyTest.curve : ℝ → ℝ → ℝ × ℝ :=
+fun R t => (R * t ^ 2, R * t ^ 3)
+def Lumen.PolyTest.torus : ℝ × ℝ → ℝ × ℝ :=
+fun z => (Int.fract z.1, Int.fract z.2)
+def Lumen.Intervals.weight : ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun ξ N w i =>
+  ↑(Lumen.NearVertex.window ξ N (Lumen.Intervals.start w i) w).card /
+    ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+@Lumen.Sampled.on_sample : ∀ {H b i d : ℕ} {β N c γ : ℝ} {a : Lumen.Translate.Freq → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  0 < H →
+                    ↑H * |β| ≤ ↑b ^ (-(γ * ↑i)) →
+                      Lumen.ProductTest.Small (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                        Lumen.Sampled.Regular (Lumen.Saving.cutoff b i c γ)
+                            (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                          ∀ (ξ : ℝ),
+                            have D := Lumen.Saving.cutoff b i c γ;
+                            have R := Lumen.Saving.level b i c;
+                            |(Lumen.Sampled.realAvg N ξ fun t =>
+                                    ‖Lumen.Translate.meanShift H β (Lumen.PolyTest.poly D a) t
+                                          (Lumen.PolyTest.torus (Lumen.PolyTest.curve R t))‖ ^
+                                      2) -
+                                  Lumen.Sampled.spectrum D H N ξ β a| ≤
+                              (1024 * Real.pi + 4) * ↑b ^ (-3 * γ * ↑i)
+@Lumen.Sampled.power_change : ∀ {D H : ℕ} {w t u : ℝ} {F : ℝ × ℝ → ℂ},
+  0 < H →
+    Lumen.ProductTest.Small F →
+      Lumen.Sampled.Regular D F →
+        t ∈ Set.Icc 0 1 →
+          u ∈ Set.Icc 0 1 →
+            |t - u| ≤ w →
+              ∀ (β : ℝ) (z : ℝ × ℝ),
+                ‖Lumen.Translate.powerTest H β F t z - Lumen.Translate.powerTest H β F u z‖ ≤ Lumen.Sampled.cost D H β w
+@Lumen.Sampled.diagonal_change : ∀ {D H : ℕ} {w t u : ℝ} {a : Lumen.Translate.Freq → ℂ},
+  0 < H →
+    Lumen.ProductTest.Small (Lumen.PolyTest.poly D a) →
+      Lumen.Sampled.Regular D (Lumen.PolyTest.poly D a) →
+        t ∈ Set.Icc 0 1 →
+          u ∈ Set.Icc 0 1 →
+            |t - u| ≤ w →
+              ∀ (β : ℝ),
+                ‖↑(Lumen.Translate.diagonal D H β t a) - ↑(Lumen.Translate.diagonal D H β u a)‖ ≤
+                  Lumen.Sampled.cost D H β w
+@Lumen.Sampled.scaled_cost : ∀ {D H M : ℕ} {R β X G : ℝ},
+  Lumen.Saving.Scale X G R D M →
+    ↑H * |β| ≤ G⁻¹ → Lumen.Sampled.cost D H β (Lumen.Saving.width M) ≤ 512 * Real.pi * (G ^ 3)⁻¹
+Lumen.Sampled.bounded_test : ∀ (N ξ : ℝ) (G V : ℝ → ℂ),
+  (∀ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), ‖G (Lumen.NearVertex.sample ξ N j)‖ ≤ 1) →
+    ‖Lumen.Sampled.empirical N ξ fun t => G t * V t‖ ^ 2 ≤ Lumen.Sampled.realAvg N ξ fun t => ‖V t‖ ^ 2
+@Lumen.Translate.frozen : ∀ {H b i d : ℕ} {N c γ : ℝ} {a : ℤ × ℤ → ℂ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  0 < H →
+                    Lumen.ProductTest.Small (Lumen.PolyTest.poly (Lumen.Saving.cutoff b i c γ) a) →
+                      ∀ (β ξ : ℝ) (τ : ℕ → ℝ),
+                        have D := Lumen.Saving.cutoff b i c γ;
+                        have M := Lumen.Saving.cells b i c γ;
+                        have w := Lumen.Saving.width M;
+                        ‖(Lumen.PolyTest.observed (Lumen.Saving.level b i c) N ξ w fun j =>
+                                Lumen.Translate.powerTest H β (Lumen.PolyTest.poly D a) (τ j)) -
+                              Lumen.PolyTest.target M N ξ w fun j => ↑(Lumen.Translate.diagonal D H β (τ j) a)‖ ≤
+                          4 * ↑b ^ (-5 * γ * ↑i)
+=== wall 2.4 s, peak RSS 2.99 GiB (3133072 KiB), exit 0
+rc 0 end 2027-01-01T11:57:27Z

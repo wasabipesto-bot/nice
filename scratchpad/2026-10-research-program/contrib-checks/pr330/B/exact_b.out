@@ -1,0 +1,14 @@
+(1) windows N'=4n, n=1..60, 37 shifts in [0,1): 2220 cases, mismatches with {2n..3n-1} or brute force: 0
+    x=1: (n, first, last, count, same point set as x=0, | x=-1e-6: first, last, count): [(1, 1, 1, 1, True, 3, 3, 1), (2, 3, 4, 2, True, 5, 6, 2), (5, 9, 13, 5, True, 11, 15, 5), (17, 33, 49, 17, True, 35, 51, 17)]
+    n=0: window at x=0 is [] (empty); mean := 0/0 = 0 in Lean
+    mutant N'=4n+1: window sizes seen over the shifts: {1: [1, 2], 2: [2, 3], 3: [3, 4], 10: [10, 11]}
+(2) shift identity int_0^1 L_n = 4 int_[1/2,3/4) f, exact, random polynomials deg<=8, n in 1,2,3,7,12: 200 cases, failures 0; mutant 'factor four dropped' holds in 0 of the nonzero cases
+    mutant N'=4n+1 (n=3, f=t^2): int_0^1 sample mean = 259/676 = 0.3831360947 vs 4 int f = 19/48 = 0.3958333333
+(3) 832^2 = 692224, 16^5 = 1048576, 15^5 = 759375, 14^5 = 537824; smallest integer G with G^5 >= 832^2: 15
+    rate: G in {16, 33/2, 17, 20, 64, 1000}, beta on and at floor transitions with G^5 beta <= 1, K in {ceil 2G^14, +1, 10G^14}: 249 cases, failures of (2GHb>=1, 1/H<=2/G^4, 832^2 G^8 <= HbK): 0
+    mutant G=15.999, beta=G^-5, K=ceil 2G^14: 2GHb>=1 True, 1/H<=2/G^4 True, 832/sqrt(HbK)<=G^-4 True (the arithmetic survives; only the hypothesis 16 <= G is violated: room)
+    G^5 >= 832^2 iff G >= 14.724797; at G = 14 with K = 2G^14 and Hb = 1/(2G) the oscillation step fails: False
+    smallest K making 1/H + 832/sqrt(HbK) <= 3/G^4 in the worst case 1/H = 2/G^4, Hb = 1/(2G): K >= 2*832^2*G^9 = 1384448*G^9 (log2 = 20.401 + 9 log2 G); against 2G^14 and b^(m/3)
+(4) gap: edge cases (gamma i = 100, c just above 100 gamma, c*i just below an integer, b in 2,3,10,500010): failures 0; smallest slack m/3 - 14 gamma i = 1933.2780 (need >= 1 at b = 2); at gamma=1/501, i=50100, c*i just below 10001: m = 10000, slack 1933.3333
+    at b=2, gamma i=100, m=10000: log2 b^(m/3) = 3333.33, log2 2G^14 = 1401, log2 (2*832^2 G^9) = 920.40; bound 3*2^-400 = 1.162e-120
+(5) mem_radius partition, exact via cubes, b in 2,3,5,7,10, m 1..12, heights around the radius: 405 cases, disagreements 0; K just at b^(m/3) (m divisible by 3) lies in the LOW box, so `high` does not speak of it; the arithmetic 2G^14 <= b^(m/3) would still cover it (room)

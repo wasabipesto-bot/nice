@@ -1,0 +1,19 @@
+range: q = 1..6, modes k in [-7,7]^2, mixtures L = 0..3
+[1] 2-D grid sums: 1350 (q,k) computed exactly; equal to q^2*[q|k1 and q|k2] in all but 0
+[2] integrals of modes over [0,1)^2 (Fubini, antiderivative): = [k=(0,0)] for all 225 modes, exceptions 0
+[3] cutoff: for every L = 0..5 the q in 1..6 exact for every mode of [-L,L]^2 are exactly q > L: True; below the cutoff (q, 0), (-q, 0), (0, q), (q, q) are all witnesses (grid mean 1, integral 0)
+    L = 0: all q >= 1 exact: True; q = 1 exact only for L = 0
+    modes (k,0),(0,k),(-k,0) with 0<|k|<q have grid mean 0: exceptions 0
+[4] mixtures (Gaussian-rational coefficients, all of [-L,L]^2 filled): 60 exact tests; above the cutoff all equal (failures 0); below the cutoff unequal in 18 of 18; with the aliased coefficients set to zero the equality holds below the cutoff in 6 of 6 cases (one g can agree below the cutoff: the class statement needs 'for every a')
+[5] mutants
+  M1 'L <= q' in place of 'L < q': at q = L the mode (L,0) has grid mean 1, integral 0, for L in [1, 2, 3]: FAILS (as it must)
+  M2 closed square [0,1]^2 for the integral: the antiderivative and the value are unchanged (boundary null): CANNOT FAIL (room: the statements would hold on the closed square)
+  M2b closed grid (nodes j/q, j = 0..q, mean over (q+1)^2): mode (1,0) unequal at q in [1, 2, 3, 4, 5, 6, 7, 8]: FAILS
+  M3 division by q in place of q^2: the constant 1 unequal at q in [2, 3, 4, 5, 6]...[6] (all q >= 2); q = 1 coincides (room at q = 1): FAILS
+  M4 frequency (q,q): grid mean 1 and integral 0 for every q >= 1: True; it lies in box(L+1) iff q <= L, the same condition as (q,0): an equally valid witness for the 'only if' direction and for an 'aliases' statement: CANNOT FAIL (room)
+  M5 f(x,y) = [x rational with odd reduced denominator]: grid means at q = 1..16: 1, 1/2, 1, 1/4, 1, 1/2, 1, 1/8, 1, 1/2, 1, 1/4, 1, 1/2, 1, 1/16; at q = 63, 64: 1, 1/64
+     (q odd: 1; q = 2^k: 1/q): no limit, so torusMean f is limUnder of a divergent sequence, an unspecified complex number (Classical.epsilon); the Lebesgue integral is 0 (countable set). And f = [x rational]: every grid mean is 1, limit 1, integral 0. identification is stated for poly L a only: nothing follows for such f.
+  M6 'exists a' in place of 'for every a': a = 0 gives equality at every q, so the iff fails at the 10 pairs (L,q), 1 <= q <= L <= 4: FAILS
+  M7 grid_sum without p in box(L+1): p = (q,0), L = q-1 < q, grid sum q^2 not 0 for q in 1..6: True: FAILS
+  M8 sharp without 0 < q: at q = 0 quadrature 0 g = 0 (empty sum / 0), so 'for every a, 0 = a(0,0)' is false (a = 1 at (0,0)), and L < 0 is false: the iff still holds: CANNOT FAIL (room: the hypothesis 0 < q is not needed)
+  M9 non-integer frequency 1/2: numerator e(1/2) - 1 zero? False; frequency 3: True (the integral of e(x/2) over [0,1) is 2i/pi, not 0): the integrality of k is used

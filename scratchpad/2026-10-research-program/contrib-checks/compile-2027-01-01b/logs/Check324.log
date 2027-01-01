@@ -1,0 +1,257 @@
+start 2027-01-01T11:55:24Z module Check324 (warningAsError)
+free: total 15 avail 14
+a375f41bc72dea8d376815e969e7d80d12147c6ac86fb8ba9d0eccc2fe3b4087  mine/Check324.lean
+def Lumen.UniformTransfer.C : ℝ :=
+64 + 36 * Real.pi ^ 2 + (32 + 40 * Real.pi + 36 * Real.pi ^ 2) + √(16 * Real.pi ^ 2 + 1024 * Real.pi + 837)
+def Lumen.UniformTransfer.ratio : ℕ → ℝ → ℝ :=
+fun b γ => 16 / ↑b ^ (γ / 2)
+def Lumen.UniformTransfer.written : ℕ → (i : ℕ) → ℝ → Fin (2 * i) → ℤ :=
+fun b i t j => Lumen.Endpoint.letter b (i - 1 - ↑j / 2) (if ↑j % 2 = 0 then t ^ 2 else t ^ 3)
+def Lumen.UniformTransfer.startBase : ℝ → ℕ :=
+fun γ => ⌈16 ^ (4 / γ)⌉₊
+def Lumen.UniformTransfer.event : ℕ → ℕ → Finset ℕ → ℝ → Prop :=
+fun b i Z t =>
+  Function.Injective (Lumen.UniformTransfer.written b i t) ∧
+    ∀ (j : Fin (2 * i)), ∃ a ∈ Z, ↑a = Lumen.UniformTransfer.written b i t j
+def Lumen.UniformTransfer.A : ℕ → ℕ → Finset ℕ → ℝ → ℝ → ℝ :=
+fun b i Z N ξ => Lumen.Endpoint.chance N ξ (Lumen.UniformTransfer.event b i Z)
+def Lumen.UniformTransfer.stableA : ℕ → ℕ → Finset ℕ → ℝ → ℝ → ℝ → ℝ :=
+fun b i Z N ξ s =>
+  Lumen.Endpoint.chance N ξ fun t => Lumen.UniformTransfer.event b i Z t ∧ Lumen.Endpoint.stable b i s t
+def Lumen.UniformTransfer.K : ℝ :=
+2 * Lumen.UniformTransfer.C + 9 * Real.pi ^ 2
+def Lumen.UniformTransfer.baseFor : ℝ → ℝ → ℕ :=
+fun γ η => max 2 (max (Lumen.UniformTransfer.startBase γ) ⌈(2 * Lumen.UniformTransfer.K / η) ^ (1 / 25)⌉₊)
+Lumen.UniformTransfer.C_pos : 0 < Lumen.UniformTransfer.C
+'Lumen.UniformTransfer.C_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.UniformTransfer.cost_eq : ∀ (b i : ℕ) (γ : ℝ),
+  4 ^ i * Lumen.Redraw.cost b i γ * 4 ^ i = Lumen.UniformTransfer.C * Lumen.UniformTransfer.ratio b γ ^ i
+'Lumen.UniformTransfer.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.accumulate : ∀ {d T : ℕ} (f : ℕ → ℝ) {q : ℝ},
+  0 ≤ q →
+    q ≤ 1 / 2 →
+      T ≤ d →
+        (∀ (i : ℕ), T < i → i ≤ d → |f i - f (i - 1)| ≤ Lumen.UniformTransfer.C * q ^ i) →
+          |f d - f T| + 2 * Lumen.UniformTransfer.C * q ^ (d + 1) ≤ 2 * Lumen.UniformTransfer.C * q ^ (T + 1)
+'Lumen.UniformTransfer.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.remove : ∀ {b : ℕ},
+  0 < b → ∀ {x : ℝ}, 0 ≤ x → ∀ (j k : ℕ), ↑(⌊↑b ^ (j + k) * x⌋.toNat / b ^ k) = ⌊↑b ^ j * x⌋
+'Lumen.UniformTransfer.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.place : ∀ {b i k : ℕ},
+  0 < b → ∀ {x : ℝ}, 0 ≤ x → k < i → ↑(⌊↑b ^ i * x⌋.toNat / b ^ k % b) = Lumen.Endpoint.letter b (i - 1 - k) x
+'Lumen.UniformTransfer.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.read_eq : ∀ {b i : ℕ} [inst : NeZero b] {t : ℝ},
+  0 ≤ t →
+    ∀ (j : Fin (2 * i)),
+      ↑↑(Lumen.CleanStep.readPair b i (Lumen.CleanStep.full b i t) j) = Lumen.UniformTransfer.written b i t j
+'Lumen.UniformTransfer.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.UniformTransfer.next_mass : ∀ (b n i : ℕ),
+  Lumen.Endpoint.normalizer b n (i + 1) = Lumen.CleanStep.factor b n i * Lumen.Endpoint.normalizer b n i
+'Lumen.UniformTransfer.next_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.lower : ∀ {b n d : ℕ}, 2 ≤ b → 3 * b ≤ 4 * n → d ≤ b / 10 → 0 < Lumen.Endpoint.normalizer b n d
+'Lumen.UniformTransfer.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.normalize : ∀ {b n i : ℕ} {γ x y : ℝ},
+  2 ≤ b →
+    3 * b ≤ 4 * n →
+      0 < i →
+        i ≤ b / 10 →
+          |x - Lumen.CleanStep.factor b n (i - 1) * y| ≤ 4 ^ i * Lumen.Redraw.cost b i γ →
+            |x / Lumen.Endpoint.normalizer b n i - y / Lumen.Endpoint.normalizer b n (i - 1)| ≤
+              Lumen.UniformTransfer.C * Lumen.UniformTransfer.ratio b γ ^ i
+'Lumen.UniformTransfer.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.relative : ∀ {b i d : ℕ} {N γ c : ℝ} {Z : Finset ℕ} [inst : NeZero b],
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Z ⊆ Finset.range b →
+                      3 * b ≤ 4 * Z.card →
+                        |Lumen.CleanStep.prob b i Z N ξ / Lumen.Endpoint.normalizer b Z.card i -
+                              Lumen.CleanStep.prob b (i - 1) Z N ξ / Lumen.Endpoint.normalizer b Z.card (i - 1)| ≤
+                          Lumen.UniformTransfer.C * Lumen.UniformTransfer.ratio b γ ^ i
+'Lumen.UniformTransfer.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.scale : ∀ {b : ℕ} {γ : ℝ}, 0 < γ → Lumen.UniformTransfer.startBase γ ≤ b → 16 ≤ ↑b ^ (γ / 4)
+'Lumen.UniformTransfer.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.ratio_bounds : ∀ {b : ℕ} {γ : ℝ},
+  2 ≤ b →
+    0 < γ →
+      Lumen.UniformTransfer.startBase γ ≤ b →
+        0 ≤ Lumen.UniformTransfer.ratio b γ ∧
+          Lumen.UniformTransfer.ratio b γ ≤ 1 / 2 ∧ Lumen.UniformTransfer.ratio b γ ≤ ↑b ^ (-(γ / 4))
+'Lumen.UniformTransfer.ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.rate : ∀ {b i : ℕ} {γ : ℝ},
+  2 ≤ b →
+    0 < γ → Lumen.UniformTransfer.startBase γ ≤ b → ⌈100 / γ⌉₊ ≤ i → Lumen.UniformTransfer.ratio b γ ^ i ≤ 1 / ↑b ^ 25
+'Lumen.UniformTransfer.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.event_iff : ∀ {b i : ℕ} {Z : Finset ℕ} [inst : NeZero b] {t : ℝ},
+  0 ≤ t →
+    (Lumen.UniformTransfer.event b i Z t ↔
+      Lumen.CleanStep.letters b i (Lumen.CleanStep.full b i t) ⊆ Z ∧
+        (Lumen.CleanStep.letters b i (Lumen.CleanStep.full b i t)).card = 2 * i)
+'Lumen.UniformTransfer.event_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.prob_eq : ∀ {b : ℕ} {N : ℝ} [inst : NeZero b],
+  0 < N →
+    ∀ (i : ℕ) (Z : Finset ℕ) (ξ : ℝ),
+      Lumen.CleanStep.prob b i Z N ξ = Lumen.Endpoint.chance N ξ (Lumen.UniformTransfer.event b i Z)
+'Lumen.UniformTransfer.prob_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.ratio_identity : ∀ {b n i : ℕ},
+  2 ≤ b →
+    3 * b ≤ 4 * n →
+      i ≤ b / 10 →
+        Lumen.Endpoint.normalizer b n (i + 1) / Lumen.Endpoint.normalizer b n i = Lumen.CleanStep.factor b n i
+'Lumen.UniformTransfer.ratio_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.ordinary : ∀ {b d : ℕ} {N γ c : ℝ} {Z : Finset ℕ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                ∀ (ξ : ℝ),
+                  Z ⊆ Finset.range b →
+                    3 * b ≤ 4 * Z.card →
+                      Lumen.UniformTransfer.startBase γ ≤ b →
+                        |Lumen.UniformTransfer.A b d Z N ξ / Lumen.Endpoint.normalizer b Z.card d -
+                              Lumen.UniformTransfer.A b ⌈100 / γ⌉₊ Z N ξ /
+                                Lumen.Endpoint.normalizer b Z.card ⌈100 / γ⌉₊| ≤
+                          2 * Lumen.UniformTransfer.C * Lumen.UniformTransfer.ratio b γ ^ (⌈100 / γ⌉₊ + 1)
+'Lumen.UniformTransfer.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.endpoint : ∀ {b d : ℕ} {N γ c s : ℝ} {Z : Finset ℕ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                ∀ (ξ : ℝ),
+                  3 * b ≤ 4 * Z.card →
+                    2 * ↑d ≤ s →
+                      |Lumen.UniformTransfer.stableA b d Z N ξ s / Lumen.Endpoint.normalizer b Z.card d -
+                            Lumen.UniformTransfer.A b d Z N ξ / Lumen.Endpoint.normalizer b Z.card d| ≤
+                        9 * Real.pi ^ 2 * Lumen.UniformTransfer.ratio b γ ^ d
+'Lumen.UniformTransfer.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.UniformTransfer.K_pos : 0 < Lumen.UniformTransfer.K
+'Lumen.UniformTransfer.K_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.defined : ∀ {b d : ℕ} {N γ c : ℝ} {Z : Finset ℕ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                ∀ (ξ : ℝ),
+                  3 * b ≤ 4 * Z.card →
+                    0 < (Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card ∧
+                      ∀ j ≤ d, 0 < Lumen.Endpoint.normalizer b Z.card j
+'Lumen.UniformTransfer.defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.bound : ∀ {b d : ℕ} {N γ c : ℝ} {Z : Finset ℕ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                ∀ (ξ : ℝ),
+                  Z ⊆ Finset.range b →
+                    3 * b ≤ 4 * Z.card →
+                      Lumen.UniformTransfer.startBase γ ≤ b →
+                        have T := ⌈100 / γ⌉₊;
+                        have p := Lumen.Endpoint.normalizer b Z.card;
+                        have a := Lumen.UniformTransfer.A b T Z N ξ / p T;
+                        |Lumen.UniformTransfer.A b d Z N ξ / p d - a| ≤ Lumen.UniformTransfer.K / ↑b ^ 25 ∧
+                          ∀ (s : ℝ),
+                            2 * ↑d ≤ s →
+                              |Lumen.UniformTransfer.stableA b d Z N ξ s / p d - a| ≤ Lumen.UniformTransfer.K / ↑b ^ 25
+'Lumen.UniformTransfer.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.threshold_bound : ∀ {b : ℕ} {γ η : ℝ},
+  0 < η →
+    Lumen.UniformTransfer.baseFor γ η ≤ b →
+      2 ≤ b ∧ Lumen.UniformTransfer.startBase γ ≤ b ∧ Lumen.UniformTransfer.K / ↑b ^ 25 < η
+'Lumen.UniformTransfer.threshold_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.UniformTransfer.uniform : ∀ {b d : ℕ} {N γ c η : ℝ} {Z : Finset ℕ},
+  0 < c →
+    0 < γ →
+      100 * γ < min c (1 - 4 * c) →
+        0 < η →
+          Lumen.UniformTransfer.baseFor γ η ≤ b →
+            ⌈100 / γ⌉₊ ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Z ⊆ Finset.range b →
+                      3 * b ≤ 4 * Z.card →
+                        have T := ⌈100 / γ⌉₊;
+                        have p := Lumen.Endpoint.normalizer b Z.card;
+                        have a := Lumen.UniformTransfer.A b T Z N ξ / p T;
+                        |Lumen.UniformTransfer.A b d Z N ξ / p d - a| < η ∧
+                          ∀ (s : ℝ), 2 * ↑d ≤ s → |Lumen.UniformTransfer.stableA b d Z N ξ s / p d - a| < η
+'Lumen.UniformTransfer.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lumen.CleanStep.prob : (b : ℕ) → ℕ → [NeZero b] → Finset ℕ → ℝ → ℝ → ℝ :=
+fun b i [NeZero b] Z N ξ =>
+  (∑ j ∈ Lumen.NearVertex.window ξ N (1 / 2) (1 / 4), Lumen.CleanStep.passAt b i Z (Lumen.NearVertex.sample ξ N j)) /
+    ↑(Lumen.NearVertex.window ξ N (1 / 2) (1 / 4)).card
+def Lumen.CleanStep.passAt : (b : ℕ) → ℕ → [NeZero b] → Finset ℕ → ℝ → ℝ :=
+fun b i [NeZero b] Z t =>
+  have S := Lumen.CleanStep.letters b i (Lumen.CleanStep.full b i t);
+  if S ⊆ Z ∧ S.card = 2 * i then 1 else 0
+def Lumen.CleanStep.choices : ℕ → ℕ → ℕ :=
+fun z n => (z - n) * (z - n - 1)
+def Lumen.CleanStep.factor : ℕ → ℕ → ℕ → ℝ :=
+fun b z n => ↑(Lumen.CleanStep.choices z (2 * n)) / ↑b ^ 2
+def Lumen.CleanStep.full : ℕ → ℕ → ℝ → Lumen.Parent.Idx :=
+fun b i t => Lumen.DigitCenter.address (b ^ i) (t ^ 2, t ^ 3)
+def Lumen.Endpoint.stable : ℕ → ℕ → ℝ → ℝ → Prop :=
+fun b d s t =>
+  ∀ u ∈ Set.Icc t (t + ↑b ^ (-s)), Lumen.Endpoint.agrees b d (t ^ 2) (u ^ 2) ∧ Lumen.Endpoint.agrees b d (t ^ 3) (u ^ 3)
+def Lumen.Endpoint.normalizer : ℕ → ℕ → ℕ → ℝ :=
+fun b n d => ↑(n.descFactorial (2 * d)) / ↑b ^ (2 * d)
+def Lumen.Endpoint.chance : ℝ → ℝ → (ℝ → Prop) → ℝ :=
+fun N ξ A =>
+  have W := Lumen.NearVertex.window ξ N (1 / 2) (1 / 4);
+  ↑{j ∈ W | A (Lumen.NearVertex.sample ξ N j)}.card / ↑W.card
+def Lumen.Endpoint.letter : ℕ → ℕ → ℝ → ℤ :=
+fun b k x => ⌊↑b ^ (k + 1) * x⌋ - ↑b * ⌊↑b ^ k * x⌋
+@Lumen.CleanStep.step : ∀ {b i d : ℕ} {N γ c : ℝ} {Z : Finset ℕ} [inst : NeZero b],
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ i →
+            i ≤ d →
+              d ≤ b / 10 →
+                ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                  ∀ (ξ : ℝ),
+                    Z ⊆ Finset.range b →
+                      |Lumen.CleanStep.prob b i Z N ξ -
+                            Lumen.CleanStep.factor b Z.card (i - 1) * Lumen.CleanStep.prob b (i - 1) Z N ξ| ≤
+                        4 ^ i * Lumen.Redraw.cost b i γ
+@Lumen.Endpoint.factors : ∀ {b k n : ℕ}, 3 * b ≤ 4 * n → 5 * k ≤ b → b ^ k ≤ 2 ^ k * n.descFactorial k
+@Lumen.Endpoint.normalizer_lower : ∀ {b d n : ℕ},
+  2 ≤ b → 3 * b ≤ 4 * n → d ≤ b / 10 → 1 / 4 ^ d ≤ Lumen.Endpoint.normalizer b n d
+@Lumen.Endpoint.normalized_loss : ∀ {b d n : ℕ} {s c γ N : ℝ},
+  2 ≤ b →
+    0 < c →
+      0 < γ →
+        100 * γ < min c (1 - 4 * c) →
+          ⌈100 / γ⌉₊ ≤ d →
+            d ≤ b / 10 →
+              ↑b ^ ((1 - c + 6 * γ) * ↑d) ≤ N →
+                2 * ↑d ≤ s →
+                  ∀ (ξ : ℝ),
+                    3 * b ≤ 4 * n →
+                      ∀ (A : ℝ → Prop),
+                        |Lumen.Endpoint.chance N ξ A / Lumen.Endpoint.normalizer b n d -
+                              (Lumen.Endpoint.chance N ξ fun t => A t ∧ Lumen.Endpoint.stable b d s t) /
+                                Lumen.Endpoint.normalizer b n d| ≤
+                          9 * Real.pi ^ 2 * (4 / ↑b ^ (γ / 2)) ^ d
+=== wall 2.2 s, peak RSS 2.63 GiB (2756636 KiB), exit 0
+rc 0 end 2027-01-01T11:55:26Z
