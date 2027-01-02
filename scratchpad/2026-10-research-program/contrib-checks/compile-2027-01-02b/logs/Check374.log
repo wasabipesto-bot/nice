@@ -1,0 +1,152 @@
+start 2027-01-02T14:52:08Z module Check374 (warningAsError)
+free: total 15 avail 14
+89bc0bcfe9a830db33e1c533c66d625764b4a9436d5e7c12c1f9edaf35c4332a  mine/Check374.lean
+def Lumen.SplitGap.leftEdge : ℝ :=
+(2 / 3 - 1 / 1000) ^ 2
+def Lumen.SplitGap.rightEdge : ℝ :=
+(2 / 3 + 1 / 1000) ^ 3
+def Lumen.SplitGap.strip : ℝ → ℝ → Finset ℕ :=
+fun x y => Finset.Icc ⌊x⌋₊ ⌊y⌋₊
+def Lumen.SplitGap.seeds : ℝ → Finset ℕ → Finset (ℕ ⊕ ℕ) :=
+fun B D =>
+  {e ∈ Lumen.FirstClean.clean B D |
+    B / 8 ≤ ↑(Lumen.FirstClean.cubeDigit B e) ∧
+      Sum.elim (fun x => ↑(Lumen.FirstClean.squareDigit B e) + 1 ≤ B * Lumen.SplitGap.leftEdge)
+        (fun x => B * Lumen.SplitGap.rightEdge ≤ ↑(Lumen.FirstClean.cubeDigit B e)) e}
+def Lumen.SplitGap.nearSquare : ℝ → Finset ℕ :=
+fun B => Lumen.SplitGap.strip (B * Lumen.SplitGap.leftEdge - 1) (B * (2 / 3) ^ 2)
+def Lumen.SplitGap.nearCube : ℝ → Finset ℕ :=
+fun B => Lumen.SplitGap.strip (B * (2 / 3) ^ 3 - 1) (B * Lumen.SplitGap.rightEdge)
+def Lumen.SplitGap.bottom : ℝ → Finset ℕ :=
+fun B => Lumen.SplitGap.strip (B / 8 - 1) (B / 8)
+structure Lumen.SplitGap.InRange (B : ℝ) (P : ℕ) : Prop
+number of parameters: 2
+fields:
+  Lumen.SplitGap.InRange.low : B / 8 ≤ ↑P
+  Lumen.SplitGap.InRange.high : ↑P + 1 ≤ B
+constructor:
+  Lumen.SplitGap.InRange.mk {B : ℝ} {P : ℕ} (low : B / 8 ≤ ↑P) (high : ↑P + 1 ≤ B) : Lumen.SplitGap.InRange B P
+structure Lumen.SplitGap.Guard (q B : ℝ) (P Q : ℕ) : Prop
+number of parameters: 4
+fields:
+  Lumen.SplitGap.Guard.fast : Lumen.SplitGap.InRange B P
+  Lumen.SplitGap.Guard.slow : Lumen.SplitGap.InRange B Q
+  Lumen.SplitGap.Guard.side : q = 3 / 2 ∧ ↑P + 1 ≤ B * Lumen.SplitGap.leftEdge ∨
+      q = 2 / 3 ∧ B * Lumen.SplitGap.rightEdge ≤ ↑P
+constructor:
+  Lumen.SplitGap.Guard.mk {q B : ℝ} {P Q : ℕ} (fast : Lumen.SplitGap.InRange B P) (slow : Lumen.SplitGap.InRange B Q)
+    (side : q = 3 / 2 ∧ ↑P + 1 ≤ B * Lumen.SplitGap.leftEdge ∨ q = 2 / 3 ∧ B * Lumen.SplitGap.rightEdge ≤ ↑P) :
+    Lumen.SplitGap.Guard q B P Q
+def Lumen.SplitGap.exponent : ℕ ⊕ ℕ → ℝ :=
+Sum.elim (fun x => 3 / 2) fun x => 2 / 3
+def Lumen.SplitGap.fastIndex : ℝ → ℕ ⊕ ℕ → ℕ :=
+fun B =>
+  Sum.elim (fun i => Lumen.FirstClean.squareDigit B (Sum.inl i)) fun i => Lumen.FirstClean.cubeDigit B (Sum.inr i)
+def Lumen.SplitGap.slowIndex : ℝ → ℕ ⊕ ℕ → ℕ :=
+fun B =>
+  Sum.elim (fun i => Lumen.FirstClean.cubeDigit B (Sum.inl i)) fun i => Lumen.FirstClean.squareDigit B (Sum.inr i)
+def Lumen.SplitGap.spanAt : ℝ → ℕ ⊕ ℕ → Lumen.FirstClean.Span :=
+fun B => Sum.elim (fun i => Lumen.FirstClean.sq B (Sum.inl i)) fun i => Lumen.FirstClean.cb B (Sum.inr i)
+@Lumen.SplitGap.in_strip : ∀ {x y : ℝ} {i : ℕ}, x ≤ ↑i → ↑i ≤ y → i ∈ Lumen.SplitGap.strip x y
+'Lumen.SplitGap.in_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.strip_bound : ∀ {x y : ℝ}, 0 ≤ x → x ≤ y → ↑(Lumen.SplitGap.strip x y).card ≤ y - x + 2
+'Lumen.SplitGap.strip_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.cube_lower : ∀ {B : ℝ} {e : ℕ ⊕ ℕ},
+  10000 ≤ B → e ∈ Lumen.FirstClean.pool B → B / 8 - 1 ≤ ↑(Lumen.FirstClean.cubeDigit B e)
+'Lumen.SplitGap.cube_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.covering : ∀ {B : ℝ},
+  10000 ≤ B →
+    ∀ (D : Finset ℕ),
+      Lumen.FirstClean.clean B D ⊆
+        Lumen.SplitGap.seeds B D ∪
+          ({e ∈ Lumen.FirstClean.pool B | Lumen.FirstClean.squareDigit B e ∈ Lumen.SplitGap.nearSquare B} ∪
+            {e ∈ Lumen.FirstClean.pool B |
+              Lumen.FirstClean.cubeDigit B e ∈ Lumen.SplitGap.nearCube B ∪ Lumen.SplitGap.bottom B})
+'Lumen.SplitGap.covering' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.cost : ∀ {B : ℝ},
+  10000 ≤ B → ∀ (D : Finset ℕ), ↑(Lumen.FirstClean.clean B D).card ≤ ↑(Lumen.SplitGap.seeds B D).card + B / 200
+'Lumen.SplitGap.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.count_seeds : ∀ {B : ℝ} {D : Finset ℕ},
+  Lumen.FirstMass.threshold ≤ B → ↑D.card ≤ 3 / 10 * B → B / 100 ≤ ↑(Lumen.SplitGap.seeds B D).card
+'Lumen.SplitGap.count_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.in_child : ∀ {B : ℝ} {i b P : ℕ},
+  Lumen.SplitGap.InRange B P → i < b → Lumen.SplitGap.InRange (↑b * B) (b * P + i)
+'Lumen.SplitGap.in_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.propagate : ∀ {B q : ℝ} {D H : Finset ℕ} {i b P Q : ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.SplitGap.Guard q B P Q →
+    Lumen.LongPortions.Descendant q B b P Q w D H i →
+      Lumen.SplitGap.Guard q (↑b * B) (b * P + i) (b * Q + Lumen.ChildMatch.label q B b P Q i)
+'Lumen.SplitGap.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.guard_slope : ∀ {B x q : ℝ} {P Q : ℕ},
+  Lumen.SplitGap.Guard q B P Q → 0 < B → ↑P ≤ x → x ≤ ↑P + 1 → Lumen.CurvedUnits.slope q (x / B) ≤ 2000 / 2003
+'Lumen.SplitGap.guard_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.gap1000 : ∀ {B q : ℝ} {P Q : ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.SplitGap.Guard q B P Q →
+    100000 ≤ B → Lumen.LongPortions.Portion q B P Q w → 1000 * (Lumen.LongPortions.localSlope q B w + 16 / B) ≤ 1000 - 1
+'Lumen.SplitGap.gap1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.initial_portion : ∀ {B q u v : ℝ} {i : ℕ},
+  Lumen.FirstMass.Band q u v →
+    10000 ≤ B →
+      i ∈ Lumen.FirstMass.successful q B u v →
+        Lumen.LongPortions.Portion q B (Lumen.FirstClean.digit (Lumen.FirstClean.block q B u i))
+          (Lumen.FirstClean.digit (Lumen.FirstClean.other q B u i)) (Lumen.FirstClean.block q B u i)
+'Lumen.SplitGap.initial_portion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.start_pool : ∀ {B : ℝ} {e : ℕ ⊕ ℕ},
+  10000 ≤ B →
+    e ∈ Lumen.FirstClean.pool B →
+      Lumen.LongPortions.Portion (Lumen.SplitGap.exponent e) B (Lumen.SplitGap.fastIndex B e)
+        (Lumen.SplitGap.slowIndex B e) (Lumen.SplitGap.spanAt B e)
+'Lumen.SplitGap.start_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.SplitGap.start_seeds : ∀ {D : Finset ℕ} {b : ℕ} {e : ℕ ⊕ ℕ},
+  10000 ≤ ↑b →
+    e ∈ Lumen.SplitGap.seeds (↑b) D →
+      Lumen.SplitGap.Guard (Lumen.SplitGap.exponent e) (↑b) (Lumen.SplitGap.fastIndex (↑b) e)
+          (Lumen.SplitGap.slowIndex (↑b) e) ∧
+        Lumen.LongPortions.Portion (Lumen.SplitGap.exponent e) (↑b) (Lumen.SplitGap.fastIndex (↑b) e)
+            (Lumen.SplitGap.slowIndex (↑b) e) (Lumen.SplitGap.spanAt (↑b) e) ∧
+          Lumen.SplitGap.fastIndex (↑b) e ≠ Lumen.SplitGap.slowIndex (↑b) e ∧
+            Lumen.SplitGap.fastIndex (↑b) e ∉ D ∧ Lumen.SplitGap.slowIndex (↑b) e ∉ D
+'Lumen.SplitGap.start_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.clean_count : ∀ {b : ℝ} {D : Finset ℕ},
+  Lumen.FirstMass.threshold ≤ b → ↑D.card ≤ 3 / 10 * b → 15 / 1000 * b ≤ ↑(Lumen.FirstClean.clean b D).card
+@Lumen.FirstClean.unique_labels : ∀ {b : ℝ},
+  10000 ≤ b →
+    Set.InjOn (Lumen.FirstClean.squareDigit b) ↑(Lumen.FirstClean.pool b) ∧
+      Set.InjOn (Lumen.FirstClean.cubeDigit b) ↑(Lumen.FirstClean.pool b)
+@Lumen.FirstClean.digits : ∀ {b : ℝ} {e : ℕ ⊕ ℕ},
+  10000 ≤ b →
+    e ∈ Lumen.FirstClean.pool b →
+      Lumen.FirstClean.cubeDigit b e < Lumen.FirstClean.squareDigit b e ∧ ↑(Lumen.FirstClean.squareDigit b e) < b
+@Lumen.LongPortions.from_inside : ∀ {q B : ℝ} {P Q : ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.CurvedUnits.Cell q B ↑P →
+    Lumen.FirstClean.Inside q B (↑P) w →
+      Lumen.FirstClean.digit (Lumen.FirstClean.rise q B w) = Q → Lumen.LongPortions.Portion q B P Q w
+@Lumen.LongPortions.branching : ∀ {p q B : ℝ} {P Q b n N T : ℕ} (D : Finset ℕ),
+  q * p = 1 →
+    Lumen.SlowChildren.Row q (↑P) B b →
+      ↑P + ↑n ≤ B →
+        Lumen.SlowChildren.Row p (↑Q) B b →
+          ↑Q + ↑N ≤ B →
+            60000 ≤ T →
+              (32 * T ^ 4) ^ 5 ≤ b →
+                ↑D.card ≤ 3 / 10 * ↑b →
+                  ∃ E ⊆ Finset.range n,
+                    ∃ F ⊆ Finset.range N,
+                      2 * ↑T ^ 2 * (↑E.card + ↑F.card) ≤ B ∧
+                        ∀ j ∈ Finset.range n,
+                          j ∉ E →
+                            ∀ k ∈ Finset.range N,
+                              k ∉ F →
+                                ∀ (w : Lumen.FirstClean.Span),
+                                  Lumen.LongPortions.Portion q B (P + j) (Q + k) w →
+                                    ∀ (K : ℕ),
+                                      0 < K →
+                                        ↑K * (Lumen.LongPortions.localSlope q B w + 16 / B) ≤ ↑K - 1 →
+                                          ∀ (H : Finset ℕ),
+                                            1000 * (K + 2 * H.card) ≤ b →
+                                              5 / 1000 * ↑b ≤
+                                                  ↑(Lumen.LongPortions.children q B b (P + j) (Q + k) w D H).card ∧
+                                                ∀ i ∈ Lumen.LongPortions.children q B b (P + j) (Q + k) w D H,
+                                                  Lumen.LongPortions.Descendant q B b (P + j) (Q + k) w D H i
+=== wall 2.1 s, peak RSS 2.65 GiB (2777664 KiB), exit 0
+rc 0 end 2027-01-02T14:52:10Z

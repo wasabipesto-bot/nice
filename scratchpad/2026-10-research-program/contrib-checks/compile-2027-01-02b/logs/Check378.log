@@ -1,0 +1,71 @@
+start 2027-01-02T14:52:24Z module Check378 (warningAsError)
+free: total 15 avail 14
+fcd95fff2e761ccc3f5125f2c14877d6980663ea12b970a3bef8995c3aad4d96  mine/Check378.lean
+def Lumen.FixedDepth.param : ℕ → ℕ :=
+fun n => max 60000 (20 ^ (n - 1))
+def Lumen.FixedDepth.minBase : ℕ → ℕ :=
+fun n => max ((700 * (10000 ^ 2) ^ 4) ^ 2) (max ((32 * Lumen.FixedDepth.param n ^ 4) ^ 5) (1000 * (1000 + 4 * n)))
+def Lumen.FixedDepth.level : ℝ → ℕ → Finset ℕ → ℕ → Finset Lumen.ParentCount.Node :=
+fun q b D x => Nat.brecOn x (Lumen.FixedDepth.level._f q b D)
+def Lumen.FixedDepth.quota : ℕ → ℕ → ℝ :=
+fun b j => ↑b ^ j / (2 * 200 ^ j) + ↑b ^ j / 400 ^ j
+@Lumen.FixedDepth.first_bound : ∀ {b n : ℕ}, Lumen.FixedDepth.minBase n ≤ b → Lumen.FirstMass.threshold ≤ ↑b
+'Lumen.FixedDepth.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FixedDepth.at_least : ∀ {b n : ℕ}, Lumen.FixedDepth.minBase n ≤ b → 10000 ≤ b
+'Lumen.FixedDepth.at_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FixedDepth.enough : ∀ {j n : ℕ}, j < n → 400 ^ j ≤ ↑(Lumen.FixedDepth.param n) ^ 2
+'Lumen.FixedDepth.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FixedDepth.step_budget : ∀ {b j n : ℕ} {D : Finset ℕ},
+  Lumen.FixedDepth.minBase n ≤ b →
+    ↑D.card ≤ 3 / 10 * ↑b → 1 ≤ j → j < n → Lumen.ParentCount.Budget (Lumen.FixedDepth.param n) b (b ^ j) j D
+'Lumen.FixedDepth.step_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FixedDepth.level_one : ∀ {q : ℝ} {b : ℕ} {D : Finset ℕ},
+  Lumen.FixedDepth.level q b D 1 = Lumen.ParentCount.roots q b D
+'Lumen.FixedDepth.level_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FixedDepth.level_step : ∀ {q : ℝ} {b j : ℕ} {D : Finset ℕ},
+  1 ≤ j →
+    Lumen.FixedDepth.level q b D (j + 1) = Lumen.ParentCount.advance q (b ^ j) b D (Lumen.FixedDepth.level q b D j)
+'Lumen.FixedDepth.level_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FixedDepth.original : ∀ {q : ℝ} {b : ℕ} {D : Finset ℕ} {x : Lumen.ParentCount.Node},
+  x ∈ Lumen.FixedDepth.level q b D 1 → ∃ e ∈ Lumen.ParentCount.tags q b D, Lumen.ParentCount.root b e = x
+'Lumen.FixedDepth.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FixedDepth.previous : ∀ {q : ℝ} {b j : ℕ} {D : Finset ℕ} {x : Lumen.ParentCount.Node},
+  1 ≤ j →
+    x ∈ Lumen.FixedDepth.level q b D (j + 1) →
+      ∃ y ∈ Lumen.FixedDepth.level q b D j,
+        ∃ i, Lumen.ParentCount.Edge q (b ^ j) b D y i ∧ Lumen.ParentCount.nextNode q (b ^ j) b y i = x
+'Lumen.FixedDepth.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FixedDepth.all_nodes : ∀ {q : ℝ} {b j : ℕ} {D : Finset ℕ} {x : Lumen.ParentCount.Node}
+  {R : ℕ → Lumen.ParentCount.Node → Prop},
+  (∀ e ∈ Lumen.ParentCount.tags q b D, R 1 (Lumen.ParentCount.root b e)) →
+    (∀ (k : ℕ),
+        1 ≤ k →
+          ∀ y ∈ Lumen.FixedDepth.level q b D k,
+            R k y →
+              ∀ (i : ℕ),
+                Lumen.ParentCount.Edge q (b ^ k) b D y i → R (k + 1) (Lumen.ParentCount.nextNode q (b ^ k) b y i)) →
+      x ∈ Lumen.FixedDepth.level q b D j → R j x
+'Lumen.FixedDepth.all_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.FixedDepth.initial : ∀ (b : ℕ), Lumen.FixedDepth.quota b 1 = ↑b / 200
+'Lumen.FixedDepth.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.FixedDepth.balance : ∀ (b j : ℕ),
+  (Lumen.FixedDepth.quota b j - ↑b ^ j / (2 * 400 ^ j)) * (↑b / 200) = Lumen.FixedDepth.quota b (j + 1)
+'Lumen.FixedDepth.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FixedDepth.accounting : ∀ {b j n : ℕ} {m : ℝ},
+  j < n →
+    Lumen.FixedDepth.quota b j ≤ m →
+      Lumen.FixedDepth.quota b (j + 1) ≤ (m - ↑(b ^ j) / (2 * ↑(Lumen.FixedDepth.param n) ^ 2)) * (↑b / 200)
+'Lumen.FixedDepth.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FixedDepth.population : ∀ {b n : ℕ} {D : Finset ℕ},
+  Lumen.FixedDepth.minBase n ≤ b →
+    ↑D.card ≤ 3 / 10 * ↑b →
+      ∃ q,
+        Lumen.CurvedUnits.power q ∧
+          ∀ (j : ℕ),
+            1 ≤ j →
+              j ≤ n →
+                Lumen.ParentCount.Family q (b ^ j) j (Lumen.FixedDepth.level q b D j) ∧
+                  Lumen.FixedDepth.quota b j ≤ ↑(Lumen.FixedDepth.level q b D j).card
+'Lumen.FixedDepth.population' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.65 GiB (2778784 KiB), exit 0
+rc 0 end 2027-01-02T14:52:27Z
