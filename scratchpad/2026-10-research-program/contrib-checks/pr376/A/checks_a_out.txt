@@ -1,0 +1,34 @@
+T1 rows B=1..5000: (B+7)//8 != ceil(B/8): 0 | row_bounds fails at B>=10: 0 | row_bounds fails at B in [1] | InRange set != range(o,B): 0
+   B=10: B/8=5/4, o=2, o-1 in range? False, o in range? True, B-1 in range? True, B in range? False
+   B=17: B/8=17/8, o=3, o-1 in range? False, o in range? True, B-1 in range? True, B in range? False
+   B=100001: B/8=100001/8, o=12501, o-1 in range? False, o in range? True, B-1 in range? True, B in range? False
+   B=1000003: B/8=1000003/8, o=125001, o-1 in range? False, o in range? True, B-1 in range? True, B in range? False
+T2 random injective families: 4000 trials, lost <= #E+#F always; strict overlap in 3225
+T2 control repeated fast label: 3 nodes share P=5, E={5}: lost 3 > #E = 1
+T2 control repeated slow label: 2 nodes share Q=7, F={7}: lost 2 > #F = 1
+T2 reproduction of the notes' row tests: 1800 tests, 1075 with overlap (notes: 1,800 and 1,075)
+T3 radix: b=1..120, P<30, r<b: 217800 labels, collisions 0
+T3 control digit r=b allowed: collisions b*3+b = b*4+0 in 99 radices b=2..100 (notes: 99)
+T4 (32*60000^4)^5 = 122680... digits 104 = 1.22680e103
+T4 threshold (700*(10000^2)^4)^2 = True (equals 4.9e69)
+T4 history budget at b=bmin: largest j with 1000(1000+4j)<=b has 100 digits
+T4 1000(1000+4j) >= 10^6 for all j, so b >= 10^6 >= 100000 (gap1000's B>=100000 via b<=B)
+T4 b/200 == 5/1000*b: True
+T4 K=1000 room: 999/1000 - 2000/2003 = 997/2003000 ; 16/B <= that iff B >= 32048000/997 = 32144.433299899698
+T4 at B=100000: 1000*(2000/2003+16/100000) = 50008012/50075 <= 999: True
+   a=2/3: 2d(a)-1/a = 1/50
+   a=3/4: 2d(a)-1/a = 13/150
+   a=2000/2003: 2d(a)-1/a = 1097/5000
+   a=1: 2d(a)-1/a = 11/50
+T4 d(2/3) = 19/25 (the notes' width 19/25 = 19/25 )
+T5 reproduction fast t^2: 55 parents, 2447 sampled children (notes: 55 and 2,447)
+T5 reproduction fast t^3: 224 parents, 12586 sampled children (notes: 224 and 12,586)
+T5 own: fast t^2, parent span offset 0, guard side kept: 230 parents, 40974 children, digit 0 in 93, digit b-1 in 0; slow labels strictly increasing per parent, both columns injective, 0<=s<b
+T5 own: fast t^2, parent span offset 6/25, guard side kept: 218 parents, 40235 children, digit 0 in 0, digit b-1 in 70; slow labels strictly increasing per parent, both columns injective, 0<=s<b
+T5 own: fast t^3, parent span offset 0, guard side kept: 940 parents, 206224 children, digit 0 in 390, digit b-1 in 0; slow labels strictly increasing per parent, both columns injective, 0<=s<b
+T5 own: fast t^3, parent span offset 6/25, guard side kept: 963 parents, 209306 children, digit 0 in 0, digit b-1 in 411; slow labels strictly increasing per parent, both columns injective, 0<=s<b
+T5 control repeated parent label (b=101, P=26 twice): 62 children listed, 31 distinct fast labels
+T6 history: fresh distinct pair -> size exactly 2j+2 in 16033 cases; non-fresh pair -> size != 2j+2 in 3967 cases (control)
+T7 start split: x+y >= #seeds >= b/100 and x < b/200 imply y >= b/200 ( 473 cases)
+T8 grow chain checked in 20000 cases; the lower bound is negative (vacuous) in 2064
+ALL ASSERTIONS PASSED

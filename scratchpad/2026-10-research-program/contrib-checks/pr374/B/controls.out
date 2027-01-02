@@ -1,0 +1,14 @@
+B = 10000: strips 15 + 16 + 2 = 33; 200*total <= B: True; total/B = 0.0033000
+B = 10003: strips 15 + 16 + 2 = 33; 200*total <= B: True; total/B = 0.0032990
+B = 100000: strips 135 + 136 + 2 = 273; 200*total <= B: True; total/B = 0.0027300
+B = 108000: strips 146 + 146 + 2 = 294; 200*total <= B: True; total/B = 0.0027222
+B = 108005: strips 146 + 146 + 2 = 294; 200*total <= B: True; total/B = 0.0027221
+B = 216000: strips 290 + 290 + 2 = 582; 200*total <= B: True; total/B = 0.0026944
+B = 2700000: strips 3600 + 3607 + 2 = 7209; 200*total <= B: True; total/B = 0.0026700
+B = 9000000: strips 11993 + 12020 + 2 = 24015; 200*total <= B: True; total/B = 0.0026683
+B = 27000000000: strips 35973002 + 36054029 + 2 = 72027033; 200*total <= B: True; total/B = 0.0026677
+B = 4900000000000000000000000000000000000000000000000000000000000000000000: strips 6528433333333333333333333333333333333333333333333333333333333333335 + 6543138233333333333333333333333333333333333333333333333333333333336 + 2 = 13071571566666666666666666666666666666666666666666666666666666666673; 200*total <= B: True; total/B = 0.0026677
+whole fast units at the six scales <= 216000: 487540; removed by the trim: 1475
+integral cutoffs (ties) among the ten scales and two sides: 3
+untrimmed units at the split with slope above 2000/2003 (27 | B): 8
+extreme child label updates, all guarded: 2160

@@ -1,0 +1,35 @@
+A balance: identity exact for j=1..120 (density) and for b in {1,7,199,200,201,10^6+3}, j<30; initial exact
+B budgets + recurrence: n=1..40, 4 bases each, 3120 transitions all pass; 144 tight cases T^2=400^j (each with equality when m=quota(j)); integer-adverse chain 3120 pass
+B tight: n=7, j=6, T=20^6, b=minBase 7: (quota6 - b^6/(2T^2))*b/200 == quota7 exactly
+B history slack n=1: 1000(1000+4(n-1)) = 1000000 << b (b has 104 digits)
+B history slack n=2: 1000(1000+4(n-1)) = 1004000 << b (b has 104 digits)
+B history slack n=5: 1000(1000+4(n-1)) = 1016000 << b (b has 112 digits)
+B history slack n=10: 1000(1000+4(n-1)) = 1036000 << b (b has 242 digits)
+B history slack n=40: 1000(1000+4(n-1)) = 1156000 << b (b has 1023 digits)
+C minBase(1): 104 digits, leading 122680..., dominant term (32T^4)^5, T=60000
+C minBase(2): 104 digits, leading 122680..., dominant term (32T^4)^5, T=60000
+C minBase(3): 104 digits, leading 122680..., dominant term (32T^4)^5, T=60000
+C minBase(4): 104 digits, leading 122680..., dominant term (32T^4)^5, T=60000
+C minBase(5): 112 digits, leading 405648..., dominant term (32T^4)^5, T=160000
+C minBase(6): 138 digits, leading 425352..., dominant term (32T^4)^5, T=3200000
+C minBase(10): 242 digits, leading 514220..., dominant term (32T^4)^5, T=512000000000
+C minBase(20): 502 digits, leading 826319..., dominant term (32T^4)^5, T=5242880000000000000000000
+C minBase(100) has 2584 digits (fractional part of log10 = 0.5651)
+C minBase(1000) has 26003 digits (fractional part of log10 = 0.1051)
+C minBase(80001) has 2081656 digits (fractional part of log10 = 0.5188)
+C minBase(100001) has 2602068 digits (fractional part of log10 = 0.5171)
+D fixed T=60000: grow's lower bound from m=quota(j) is <= 0 first at j=5 (the charge b^j/(2T^2) exceeds quota(j)); quota(5)/b^5 = 1.660e-12, 1/(2T^2) = 1.389e-10
+D check.py control recomputed: 28 of n=1..32 with 1/(2*60000^2) >= density(n)
+D check.py counts recomputed: 96 runs, 1488 transitions, 84 ties T^2=400^j
+E M4 room: the extra level still follows for n in [1, 2, 3] (T=60000 exceeds 20^(n-1) there)
+E M6 room: with 1/399^j the recurrence alone still holds at j in [1, 2, 3, 4] (n=5)
+E room: dropping 1000(1000+4n) from minBase changes nothing for n<200: True; dropping 4.9e69: True (both terms never bind)
+E M1 param 20^(n-2), n=6, j=5: FAILS as required
+E M2 quota c1=1: quota(1)=b/200+b/400 > b/200 (base fails): FAILS as required
+E M3 loss B/T^2 at T^2=400^4, n=5: FAILS as required
+E M4 extra level j=n+1, n=4: FAILS as required
+E M4 extra level j=n+1, n=5: FAILS as required
+E M4 extra level j=n+1, n=9: FAILS as required
+E M5 strict sign: lower bound == quota(7), strict not derivable: FAILS as required
+E M6 quota second term 1/399^j: base quota(1) > b/200: FAILS as required
+E M7 quota first term 1/(2*199^j): base: FAILS as required

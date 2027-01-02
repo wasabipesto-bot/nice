@@ -1,0 +1,7 @@
+explicit guarded Portions with lo = P = B*R (slope exactly 2000/2003), B in [32000, 32145): 21
+first: n = P = 9525, B = n/R = 32002.646963, Q = 14266, top margin 0.2896
+MUTANT gap1000 with B >= 32000 in place of 100000: 1000(a + 16/B) = 999.002205 <= 999: False  (fails exactly)
+exact threshold of gap1000 over all slopes <= 2000/2003: B >= 32144.4333; B >= 32145 holds with room
+K-condition K(a + 16/B) <= K - 1 at the tie seed (B = 27e9, a = 2000/2003): K = 667: False
+K-condition K(a + 16/B) <= K - 1 at the tie seed (B = 27e9, a = 2000/2003): K = 668: True
+least K that any cap-2000/2003 portion allows as B grows: K >= 2003/3 = 667.6667

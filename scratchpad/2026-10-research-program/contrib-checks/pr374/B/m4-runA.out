@@ -1,0 +1,100 @@
+scale b10000: B = 10000 (= 10000.0), B/8 integral: True, window mode: False
+units scanned 8831, pool (long) 6216, units with more than one witness 0
+fast label = unit index on every element; cube < square < B; both columns injective on the pool
+seeds 6216, discarded 0; reasons {'nearSquare': 0, 'nearCube': 0, 'bottom': 0, 'uncovered': 0}
+  strip nearSquare: Icc(4430, 4444) has 15 integers; real width + 2 = 16.3233; within: True
+  strip nearCube: Icc(2961, 2976) has 16 integers; real width + 2 = 16.3533; within: True
+  strip bottom: Icc(1249, 1250) has 2 integers; real width + 2 = 3.0000; within: True
+cost at D = empty (the worst D): discarded 0 <= B/200 = 50.00: True; discarded/B = 0.000000
+  pool share near the split: square side units with k+1 > BL: 0, cube side with k < BR: 0
+  first failures: []
+start_seeds on all 6216 seeds: Guard, Portion (7 fields; wide an identity), distinct labels, slope cap on the closed unit: failures 0
+  largest localSlope over seeds 0.995425506603 (cap 2000/2003 = 0.998502246630)
+  (B < 100000: gap1000 not stated; max 1000(a + 16/B) = 997.025507)
+controls (split-discarded units): unit-end slope above 2000/2003: 0; slope at lo above 2000/2003: 0; 1000(a_lo + 16/B) > 999: 0
+children on the actual update (scale bB = B^2) of 7 extreme seeds: 46227 cut units, 33462 long; slow offset s in [0, 9957]; s outside [0, b): 0; child span outside b*w: 0; child Guard fails: 0; child slope cap fails: 0
+geometric ties (margin < 1e-40): 1; least margin seen 0.000e-53; integral heights at integral unit starts decided exactly: 6
+
+scale b10001: B = 10001 (= 10001.0), B/8 integral: False, window mode: False
+units scanned 8830, pool (long) 6212, units with more than one witness 0
+fast label = unit index on every element; cube < square < B; both columns injective on the pool
+seeds 6186, discarded 26; reasons {'nearSquare': 13, 'nearCube': 13, 'bottom': 0, 'uncovered': 0}
+  strip nearSquare: Icc(4430, 4444) has 15 integers; real width + 2 = 16.3247; within: True
+  strip nearCube: Icc(2962, 2976) has 15 integers; real width + 2 = 16.3547; within: True
+  strip bottom: Icc(1249, 1250) has 2 integers; real width + 2 = 3.0000; within: True
+cost at D = empty (the worst D): discarded 26 <= B/200 = 50.01: True; discarded/B = 0.002600
+  pool share near the split: square side units with k+1 > BL: 13, cube side with k < BR: 13
+  first failures: []
+start_seeds on all 6186 seeds: Guard, Portion (7 fields; wide an identity), distinct labels, slope cap on the closed unit: failures 0
+  largest localSlope over seeds 0.998416428241 (cap 2000/2003 = 0.998502246630)
+  (B < 100000: gap1000 not stated; max 1000(a + 16/B) = 1000.016268)
+controls (split-discarded units): unit-end slope above 2000/2003: 26; slope at lo above 2000/2003: 25; 1000(a_lo + 16/B) > 999: 26
+children on the actual update (scale bB = B^2) of 7 extreme seeds: 46193 cut units, 33687 long; slow offset s in [1, 9923]; s outside [0, b): 0; child span outside b*w: 0; child Guard fails: 0; child slope cap fails: 0
+geometric ties (margin < 1e-40): 0; least margin seen 2.328e-6; integral heights at integral unit starts decided exactly: 0
+
+scale b10004: B = 10004 (= 10004.0), B/8 integral: False, window mode: False
+units scanned 8834, pool (long) 6253, units with more than one witness 0
+fast label = unit index on every element; cube < square < B; both columns injective on the pool
+seeds 6226, discarded 27; reasons {'nearSquare': 14, 'nearCube': 13, 'bottom': 0, 'uncovered': 0}
+  strip nearSquare: Icc(4431, 4446) has 16 integers; real width + 2 = 16.3287; within: True
+  strip nearCube: Icc(2963, 2977) has 15 integers; real width + 2 = 16.3587; within: True
+  strip bottom: Icc(1249, 1250) has 2 integers; real width + 2 = 3.0000; within: True
+cost at D = empty (the worst D): discarded 27 <= B/200 = 50.02: True; discarded/B = 0.002699
+  pool share near the split: square side units with k+1 > BL: 14, cube side with k < BR: 13
+  first failures: []
+start_seeds on all 6226 seeds: Guard, Portion (7 fields; wide an identity), distinct labels, slope cap on the closed unit: failures 0
+  largest localSlope over seeds 0.998447125103 (cap 2000/2003 = 0.998502246630)
+  (B < 100000: gap1000 not stated; max 1000(a + 16/B) = 1000.046485)
+controls (split-discarded units): unit-end slope above 2000/2003: 27; slope at lo above 2000/2003: 26; 1000(a_lo + 16/B) > 999: 27
+children on the actual update (scale bB = B^2) of 7 extreme seeds: 46210 cut units, 33897 long; slow offset s in [0, 7829]; s outside [0, b): 0; child span outside b*w: 0; child Guard fails: 0; child slope cap fails: 0
+geometric ties (margin < 1e-40): 0; least margin seen 4.178e-6; integral heights at integral unit starts decided exactly: 0
+
+scale b10007: B = 10007 (= 10007.0), B/8 integral: False, window mode: False
+units scanned 8836, pool (long) 6236, units with more than one witness 0
+fast label = unit index on every element; cube < square < B; both columns injective on the pool
+seeds 6236, discarded 0; reasons {'nearSquare': 0, 'nearCube': 0, 'bottom': 0, 'uncovered': 0}
+  strip nearSquare: Icc(4433, 4447) has 15 integers; real width + 2 = 16.3327; within: True
+  strip nearCube: Icc(2964, 2978) has 15 integers; real width + 2 = 16.3627; within: True
+  strip bottom: Icc(1249, 1250) has 2 integers; real width + 2 = 3.0000; within: True
+cost at D = empty (the worst D): discarded 0 <= B/200 = 50.03: True; discarded/B = 0.000000
+  pool share near the split: square side units with k+1 > BL: 0, cube side with k < BR: 0
+  first failures: []
+start_seeds on all 6236 seeds: Guard, Portion (7 fields; wide an identity), distinct labels, slope cap on the closed unit: failures 0
+  largest localSlope over seeds 0.994665367837 (cap 2000/2003 = 0.998502246630)
+  (B < 100000: gap1000 not stated; max 1000(a + 16/B) = 996.264249)
+controls (split-discarded units): unit-end slope above 2000/2003: 0; slope at lo above 2000/2003: 0; 1000(a_lo + 16/B) > 999: 0
+children on the actual update (scale bB = B^2) of 7 extreme seeds: 46269 cut units, 33642 long; slow offset s in [0, 9990]; s outside [0, b): 0; child span outside b*w: 0; child Guard fails: 0; child slope cap fails: 0
+geometric ties (margin < 1e-40): 0; least margin seen 2.367e-6; integral heights at integral unit starts decided exactly: 0
+
+scale b10000.5: B = 20001/2 (= 10000.5), B/8 integral: False, window mode: False
+units scanned 8830, pool (long) 6183, units with more than one witness 0
+fast label = unit index on every element; cube < square < B; both columns injective on the pool
+seeds 6183, discarded 0; reasons {'nearSquare': 0, 'nearCube': 0, 'bottom': 0, 'uncovered': 0}
+  strip nearSquare: Icc(4430, 4444) has 15 integers; real width + 2 = 16.3240; within: True
+  strip nearCube: Icc(2962, 2976) has 15 integers; real width + 2 = 16.3540; within: True
+  strip bottom: Icc(1249, 1250) has 2 integers; real width + 2 = 3.0000; within: True
+cost at D = empty (the worst D): discarded 0 <= B/200 = 50.00: True; discarded/B = 0.000000
+  pool share near the split: square side units with k+1 > BL: 0, cube side with k < BR: 0
+  first failures: []
+start_seeds on all 6183 seeds: Guard, Portion (7 fields; wide an identity), distinct labels, slope cap on the closed unit: failures 0
+  largest localSlope over seeds 0.993900480418 (cap 2000/2003 = 0.998502246630)
+  (B < 100000: gap1000 not stated; max 1000(a + 16/B) = 995.500400)
+controls (split-discarded units): unit-end slope above 2000/2003: 0; slope at lo above 2000/2003: 0; 1000(a_lo + 16/B) > 999: 0
+geometric ties (margin < 1e-40): 0; least margin seen 1.640e-5; integral heights at integral unit starts decided exactly: 0
+
+scale b31415.9: B = 314159/10 (= 31415.9), B/8 integral: False, window mode: False
+units scanned 27746, pool (long) 19733, units with more than one witness 0
+fast label = unit index on every element; cube < square < B; both columns injective on the pool
+seeds 19649, discarded 84; reasons {'nearSquare': 42, 'nearCube': 42, 'bottom': 0, 'uncovered': 0}
+  strip nearSquare: Icc(13919, 13962) has 44 integers; real width + 2 = 44.8565; within: True
+  strip nearCube: Icc(9307, 9350) has 44 integers; real width + 2 = 44.9507; within: True
+  strip bottom: Icc(3925, 3926) has 2 integers; real width + 2 = 3.0000; within: True
+cost at D = empty (the worst D): discarded 84 <= B/200 = 157.08: True; discarded/B = 0.002674
+  pool share near the split: square side units with k+1 > BL: 42, cube side with k < BR: 42
+  first failures: []
+start_seeds on all 19649 seeds: Guard, Portion (7 fields; wide an identity), distinct labels, slope cap on the closed unit: failures 0
+  largest localSlope over seeds 0.998479663684 (cap 2000/2003 = 0.998502246630)
+  (B < 100000: gap1000 not stated; max 1000(a + 16/B) = 998.988960)
+controls (split-discarded units): unit-end slope above 2000/2003: 84; slope at lo above 2000/2003: 83; 1000(a_lo + 16/B) > 999: 83
+geometric ties (margin < 1e-40): 0; least margin seen 4.481e-6; integral heights at integral unit starts decided exactly: 0
+

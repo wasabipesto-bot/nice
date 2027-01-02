@@ -1,0 +1,23 @@
+square-side cap (3/2)sqrt(L) = 1997/2000 ; check (sq_cap)^2 == (9/4)L: True
+cube-side cap (2/3)R^(-1/3) = 2000/2003 ; check cb_cap^3 == (8/27)/R: True
+1997/2000 < 2000/2003: True  2000*2000 - 1997*2003 = 9
+gap1000 square: holds for all slopes <= cap iff B >= 32000 = 32000.0
+gap1000 cube: holds for all slopes <= cap iff B >= 32048000/997 = 32144.433299899698
+gap1000 at B=100000, a=2000/2003: 1000(a+16/B) = 50008012/50075 = 998.6622466300549 <= 999: True
+4/9 - L = 3997/3000000 ; R - 8/27 = 4006003/3000000000 ; sum c = 8003003/3000000000 = 0.0026676676666666666
+bound #discarded <= c*B + 9 (three strips, widths +1 each, +2 each)
+c*B + 9 <= B/200 iff B >= 27000000000/6996997 = 3858.798281605666
+room at B = 10000: B/200 - (cB+9) = 4296997/300000 = 14.323323333333333
+C4.114 0.015B minus B/200 = B/100: True
+share of the first-level count paid by the trim bound at large B: c/0.015 = 0.1778445111111111 ; stated budget (1/200)/(15/1000) = 1/3
+strip_bound on 26796 rational pairs in [0,5] with denominators <= 12: no failure; sup of card-(y-x) seen = 23/12
+MUTANT strip_bound with +1 in place of +2: fails at x, y, card = (Fraction(1, 12), Fraction(1, 1), 2)
+propagate arithmetic: 2928 child updates at guard-extreme labels, 6 scales (3 with integral cutoffs/ties, one non-integral), no failure
+MUTANT child fast digit i = b: guard fails at (q, B, P, Q, b) = ('sq', Fraction(10000, 1), 4430, 1250, 2)
+MUTANT child slow digit s = b: guard fails at (q, B, P, Q, b) = ('sq', Fraction(10000, 1), 1250, 9999, 2)
+tie: B = L.denominator = 9000000 , B*L = 3988009 ; P = B*L - 1 guarded: True ; child (b=7, i=6) guarded: True
+tie: B = R.denominator = 27000000000 , B*R = 8036054027 ; P = B*R guarded: True ; child (b=7, i=0) guarded: True
+square side: slope <= 2000/2003 iff x/B <= L' = (4/9)(2000/2003)^2 = 0.4431141051223409 ; L = 0.4431121111111111 ; L'-L = 1.994011229785377e-06
+MUTANT side P <= B*L: first integral B >= 10000 where the slope at P+1 exceeds 2000/2003: (B, P) = (10000, 4431)
+   check (9/4)(P+1)/B > (2000/2003)^2: True
+MUTANT 1997/2000 on the cube side: first B >= 100000 with slope at P = ceil(BR) above 1997/2000: (B, P) = (100006, 29765)

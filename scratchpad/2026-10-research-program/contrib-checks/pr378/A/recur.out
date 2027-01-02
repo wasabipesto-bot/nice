@@ -1,0 +1,31 @@
+threshold (700*(10000^2)^4)^2 = 49*10^68 exactly: True
+initial: quota b 1 / b = 1/200: True; balance identity exact for j = 0..300: True
+quota b 0 = 3/2 (balance at j=0 gives quota 1 from it; population never uses j = 0)
+n = 0..200: minBase decided by term index [(1, 201)] (0 threshold, 1 (32T^4)^5, 2 history); budget fields and 400^j <= T^2 hold at every transition j < n
+tight transitions T^2 = 400^j (n <= 200): 196, first [(5, 4), (6, 5), (7, 6)], all with j = n-1: True; none for n <= 4: True
+minBase(0) = 1.22680...*10^103  (104 digits)
+minBase(1) = 1.22680...*10^103  (104 digits)
+minBase(2) = 1.22680...*10^103  (104 digits)
+minBase(3) = 1.22680...*10^103  (104 digits)
+minBase(4) = 1.22680...*10^103  (104 digits)
+minBase(5) = 4.05648...*10^111  (112 digits)
+minBase(6) = 4.25352...*10^137  (138 digits)
+minBase(10) = 5.14220...*10^241  (242 digits)
+minBase(20) = 8.26319...*10^501  (502 digits)
+minBase(32) = 1.45998...*10^814  (815 digits)
+minBase(80001) has 2081656 digits
+minBase(100001) has 2602068 digits
+recurrence: 600 runs (n = 1..40, five b each, three rounding modes) all keep #X_j >= quota b j
+  unrounded runs: equalities #X_j = quota: 200 (expected 200: j = 1 in each run; a tie T^2 = 400^j at j = n-1 meets a population already strictly above quota for n >= 3)
+  smallest ratio #X_j / quota: unrounded 1.000000, parent-rounded 1.000000000000, total-rounded 1.000000000000
+control T = 60000 fixed: charge density 1/(2T^2) = 1/7200000000 >= quota density first at j = 5
+  density recurrence from 1/200 with that fixed charge is <= 0 first at level j = 6
+M1 T=60000 at n=6, j=5: quota(6)/b^6 <= (quota(5)/b^5 - 1/(2T^2))*(1/200)? False
+M2 T=max(60000,20^(n-2)): accounting fails at 36 (n,j) for n <= 40, first [(5, 4), (6, 5), (7, 6)], all j = n-1: True
+M3/M4 quota coefficients (101/100, 1): start b/200 >= quota_1: False; tight recurrence at T^2=400^j: True
+M3/M4 quota coefficients (1, 101/100): start b/200 >= quota_1: False; tight recurrence at T^2=400^j: True
+M3/M4 quota coefficients (1, 99/100): start b/200 >= quota_1: True; tight recurrence at T^2=400^j: False
+M3/M4 quota coefficients (99/100, 1): start b/200 >= quota_1: True; tight recurrence at T^2=400^j: True
+M5 history term with 4(n-1) in place of 4n: every transition j <= n-1 still met (room, by the same check)
+M6 threshold term of minBase decides for no n in 0..200: True
+check.py controls: runs 96, transitions 1488, ties 84, fixed-T 'swallowed' depths 28

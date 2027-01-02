@@ -1,0 +1,36 @@
+sides b=53: square-fast 7, cube-fast 26, larger >= half of total: True; fast-label collisions across sides 3, slow-label collisions across sides 0, fast(one side)=slow(other) 0
+sides b=64: square-fast 7, cube-fast 31, larger >= half of total: True; fast-label collisions across sides 3, slow-label collisions across sides 0, fast(one side)=slow(other) 0
+sides b=101: square-fast 14, cube-fast 49, larger >= half of total: True; fast-label collisions across sides 8, slow-label collisions across sides 0, fast(one side)=slow(other) 0
+q=3/2 (fast t^2) b=53 D=empty: roots 7 (outside D 7), level-2 children 154
+q=3/2 (fast t^2) b=53 D=empty: level-3 children 3028
+q=3/2 (fast t^2) b=53 D=3b/10: roots 7 (outside D 1), level-2 children 11
+q=3/2 (fast t^2) b=53 D=3b/10: level-3 children 94
+q=3/2 (fast t^2) b=64 D=empty: roots 7 (outside D 7), level-2 children 182
+q=3/2 (fast t^2) b=64 D=3b/10: roots 7 (outside D 3), level-2 children 38
+q=3/2 (fast t^2) b=101 D=empty: roots 14 (outside D 14), level-2 children 639
+q=3/2 (fast t^2) b=101 D=3b/10: roots 14 (outside D 6), level-2 children 144
+q=2/3 (fast t^3) b=53 D=empty: roots 26 (outside D 26), level-2 children 603
+q=2/3 (fast t^3) b=53 D=empty: level-3 children 12396
+q=2/3 (fast t^3) b=53 D=3b/10: roots 26 (outside D 12), level-2 children 133
+q=2/3 (fast t^3) b=53 D=3b/10: level-3 children 1324
+q=2/3 (fast t^3) b=64 D=empty: roots 31 (outside D 31), level-2 children 875
+q=2/3 (fast t^3) b=64 D=3b/10: roots 31 (outside D 12), level-2 children 164
+q=2/3 (fast t^3) b=101 D=empty: roots 49 (outside D 49), level-2 children 2233
+q=2/3 (fast t^3) b=101 D=3b/10: roots 49 (outside D 22), level-2 children 488
+q=3/2 (fast t^2) b=53 D=empty level1->2 {'parents': 7, 'children': 154, 'idx_min': 0, 'idx_max': 47, 'lab_min': 1, 'lab_max': 50, 'cover_fail': 0, 'closed_out': 7, 'leftlabel_coll': 7, 'lab_only_coll': 105, 'fast_only_coll': 109}
+q=3/2 (fast t^2) b=53 D=empty level2->3 {'parents': 154, 'children': 3028, 'idx_min': 0, 'idx_max': 50, 'lab_min': 0, 'lab_max': 52, 'cover_fail': 0, 'closed_out': 154, 'leftlabel_coll': 154, 'lab_only_coll': 2975, 'fast_only_coll': 2977}
+q=3/2 (fast t^2) b=53 D=3b/10 level1->2 {'parents': 1, 'children': 11, 'idx_min': 6, 'idx_max': 32, 'lab_min': 17, 'lab_max': 42, 'cover_fail': 0, 'closed_out': 1, 'leftlabel_coll': 1, 'lab_only_coll': 0, 'fast_only_coll': 0}
+q=3/2 (fast t^2) b=53 D=3b/10 level2->3 {'parents': 11, 'children': 94, 'idx_min': 0, 'idx_max': 46, 'lab_min': 0, 'lab_max': 46, 'cover_fail': 0, 'closed_out': 11, 'leftlabel_coll': 11, 'lab_only_coll': 62, 'fast_only_coll': 65}
+q=3/2 (fast t^2) b=64 D=empty level1->2 {'parents': 7, 'children': 182, 'idx_min': 0, 'idx_max': 60, 'lab_min': 1, 'lab_max': 57, 'cover_fail': 0, 'closed_out': 7, 'leftlabel_coll': 7, 'lab_only_coll': 128, 'fast_only_coll': 124}
+q=3/2 (fast t^2) b=64 D=3b/10 level1->2 {'parents': 3, 'children': 38, 'idx_min': 1, 'idx_max': 60, 'lab_min': 3, 'lab_max': 37, 'cover_fail': 0, 'closed_out': 3, 'leftlabel_coll': 3, 'lab_only_coll': 15, 'fast_only_coll': 8}
+q=3/2 (fast t^2) b=101 D=empty level1->2 {'parents': 14, 'children': 639, 'idx_min': 0, 'idx_max': 94, 'lab_min': 0, 'lab_max': 97, 'cover_fail': 0, 'closed_out': 14, 'leftlabel_coll': 14, 'lab_only_coll': 543, 'fast_only_coll': 546}
+q=3/2 (fast t^2) b=101 D=3b/10 level1->2 {'parents': 6, 'children': 144, 'idx_min': 0, 'idx_max': 79, 'lab_min': 1, 'lab_max': 85, 'cover_fail': 0, 'closed_out': 6, 'leftlabel_coll': 6, 'lab_only_coll': 88, 'fast_only_coll': 90}
+q=2/3 (fast t^3) b=53 D=empty level1->2 {'parents': 26, 'children': 603, 'idx_min': 0, 'idx_max': 51, 'lab_min': 0, 'lab_max': 51, 'cover_fail': 0, 'closed_out': 26, 'leftlabel_coll': 26, 'lab_only_coll': 551, 'fast_only_coll': 552}
+q=2/3 (fast t^3) b=53 D=empty level2->3 {'parents': 603, 'children': 12396, 'idx_min': 0, 'idx_max': 51, 'lab_min': 0, 'lab_max': 52, 'cover_fail': 0, 'closed_out': 603, 'leftlabel_coll': 581, 'lab_only_coll': 12343, 'fast_only_coll': 12344}
+q=2/3 (fast t^3) b=53 D=3b/10 level1->2 {'parents': 12, 'children': 133, 'idx_min': 0, 'idx_max': 49, 'lab_min': 0, 'lab_max': 49, 'cover_fail': 0, 'closed_out': 12, 'leftlabel_coll': 12, 'lab_only_coll': 98, 'fast_only_coll': 98}
+q=2/3 (fast t^3) b=53 D=3b/10 level2->3 {'parents': 133, 'children': 1324, 'idx_min': 0, 'idx_max': 50, 'lab_min': 0, 'lab_max': 52, 'cover_fail': 0, 'closed_out': 133, 'leftlabel_coll': 133, 'lab_only_coll': 1286, 'fast_only_coll': 1287}
+q=2/3 (fast t^3) b=64 D=empty level1->2 {'parents': 31, 'children': 875, 'idx_min': 0, 'idx_max': 60, 'lab_min': 0, 'lab_max': 63, 'cover_fail': 0, 'closed_out': 31, 'leftlabel_coll': 31, 'lab_only_coll': 811, 'fast_only_coll': 814}
+q=2/3 (fast t^3) b=64 D=3b/10 level1->2 {'parents': 12, 'children': 164, 'idx_min': 0, 'idx_max': 52, 'lab_min': 0, 'lab_max': 60, 'cover_fail': 0, 'closed_out': 12, 'leftlabel_coll': 12, 'lab_only_coll': 121, 'fast_only_coll': 124}
+q=2/3 (fast t^3) b=101 D=empty level1->2 {'parents': 49, 'children': 2233, 'idx_min': 0, 'idx_max': 98, 'lab_min': 0, 'lab_max': 98, 'cover_fail': 0, 'closed_out': 49, 'leftlabel_coll': 49, 'lab_only_coll': 2135, 'fast_only_coll': 2135}
+q=2/3 (fast t^3) b=101 D=3b/10 level1->2 {'parents': 22, 'children': 488, 'idx_min': 0, 'idx_max': 95, 'lab_min': 0, 'lab_max': 95, 'cover_fail': 0, 'closed_out': 22, 'leftlabel_coll': 22, 'lab_only_coll': 421, 'fast_only_coll': 421}
+minimum margin of a decisive comparison: 1.218e-5 (60-digit arithmetic)

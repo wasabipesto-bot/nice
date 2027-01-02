@@ -1,0 +1,18 @@
+rows: B=10..5000, 4367 with 8 not dividing B; originRow=ceil(B/8), InRange=[o,B-1]=offsets range(B-o): failures 0
+row_bounds holds exactly for B in [2, 3, 4]... (first 2); fails at B=0,1; Lean's 10 <= B has room
+MUTANT R1 origin floor(B/8): Row.low fails, first instances B=[10, 11, 12, 13]
+MUTANT R2 origin (B+8)//8: label B/8 (InRange) not reached as offset at B=[16, 24, 32, 40]
+pullback: 1376256 exhaustive (B=10,11,12, all E',F') + 20000 random families, lost <= #E+#F always; 1262532 exhaustive cases where one node lies in both preimages
+MUTANT P1 slow column not injective: X=[(3, 5), (4, 5)], F={5}: lost 2 > #E+#F = 1
+MUTANT P2 loss B/(4T^2): abstract instance T=2,B=64,#E+#F=8: lost 8 > B/(4T^2) = 4 (fails for the abstract pullback; for the actual E,F of branching not decided)
+radix: b=1..40, P<25, r<b: 20500 pairs, b*P+r injective; MUTANT digit r=b allowed: collision b*3+b=b*4+0 at 40 of 40 radices
+history: insert two fresh distinct digits gives 2(j+1) exactly; i=s gives 2j+1 (Lean excludes it by Descendant.distinct); failures 0
+MUTANT H1 budget 1000(1000+2j): j=1, b=1002000: C4.120 needs 1004000 <= b: False (fails)
+MUTANT H2 child history gets only the fast digit: #H = 2j+1 != 2(j+1) (fails at every j)
+(32*60000^4)^5 = 12268031975831920390963200000000000000000000000000000000000000000000000000000000000000000000000000000000 ~ 1.226803e+103 (104 digits)
+C4.113 threshold (700*(10^4)^2^4)^2 = 4.9000e+69 (exact True)
+history budget 1000(1000+4j) <= b holds at b=(32T^4)^5 for j <= 3.067e+99: never binding at reachable depth
+gap1000 needs B >= 32048000/997 = 32144.43; Lean asks 100000 (room); square side 1997/2000 alone needs B >= 32000
+MUTANT K1 slope 999/1000 at K=1000: 1000*(999/1000+16/B) <= 999 is false for every B>0 (fails)
+grow at the roots (B=b, #X>=b/200): positive iff T^2 > 100; at T=60000 the loss share 1/(2T^2) = 1/7200000000
+MUTANT S1 larger side >= b/199: seeds split 100+100 at b=20000: max 100 < b/199 = 20000/199 (abstract implication fails)
