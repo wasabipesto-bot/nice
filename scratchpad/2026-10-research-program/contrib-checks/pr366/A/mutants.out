@@ -1,0 +1,9 @@
+q=3/2: parents 20 (a from 14011/20000 to 7281/10000), units 32000 (skipped, InBand fails: 0)
+  correct test (margin 2eps, eps=1/100): accepted 20215, accepted but Long not certified 0, rejected yet Long 1249
+  MUTANT margin 0: accepted and certified NON-Long: 16; instances [('14011/20000', 348, 341), ('14031/20000', 349, 844), ('14071/20000', 351, 153)]
+  MUTANT margin reversed (accept(+2eps)): accepted and certified NON-Long: 1293
+q=2/3: parents 20 (a from 7007/10000 to 14937/20000), units 32000 (skipped, InBand fails: 0)
+  correct test (margin 2eps, eps=1/100): accepted 20354, accepted but Long not certified 0, rejected yet Long 1257
+  MUTANT margin 0: accepted and certified NON-Long: 1; instances [('14177/20000', 1331, 280)]
+  MUTANT margin reversed (accept(+2eps)): accepted and certified NON-Long: 1324
+rc=0

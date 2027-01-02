@@ -1,0 +1,53 @@
+== Mutants (each: an exact instance where the changed statement fails, or 'room') ==
+M1 q=3/2 b=1, u<=v: FAILS at P=7708 lo=53956244337/7000000 hi=1079243854547/140000000 u,v=(1, 0)
+M1' q=3/2 b=2 (below the hypothesis 4<=b): Trim failures in 3000 portions: 0  (room: v-u > 0.61b-2 > -1 for b>=2)
+M1' q=3/2 b=3 (below the hypothesis 4<=b): Trim failures in 3000 portions: 0  (room: v-u > 0.61b-2 > -1 for b>=2)
+M2 q=3/2 b=50, b*d(a)-1 <= v-u: FAILS at lo=35912/9 hi=240656093/60300 u,v=(12, 48)
+M2' q=3/2 strict length b*d-2 < v-u: failures in 3000: 0 (room: each end loses < 1)
+M3 q=3/2 outward rounding (floor, ceil): FAILS containment at P=4617 lo=27702642259/6000000 hi=1385365915637/300000000
+M4 q=3/2 Portion.top dropped: Cover.high FAILS at P=7466 Q=4561 lo=933258/125 hi=7466881/1000
+M5 q=3/2 wide weakened to hi-lo>=1/2: Trim.length FAILS at lo=1629827/250 hi=3259917/500
+M6 q=3/2 slope band only at lo: no instance (slope band rarely left inside one unit)
+M7 q=3/2 closed range: unit v=[bP+v,bP+v+1] within [b lo,b hi]? False (FAILS containment: v+1 > b(hi-P) always)
+M8 q=3/2 Portion.right dropped: Trim.stop FAILS at P=7719 lo=3859839/500 hi=308819/40 v=73
+M1 q=2/3 b=1, u<=v: FAILS at P=16394 lo=32788123837/2000000 hi=819740393001/50000000 u,v=(1, 0)
+M1' q=2/3 b=2 (below the hypothesis 4<=b): Trim failures in 3000 portions: 0  (room: v-u > 0.61b-2 > -1 for b>=2)
+M1' q=2/3 b=3 (below the hypothesis 4<=b): Trim failures in 3000 portions: 0  (room: v-u > 0.61b-2 > -1 for b>=2)
+M2 q=2/3 b=50, b*d(a)-1 <= v-u: FAILS at lo=2575752500/389017 hi=515198839359/77803400 u,v=(10, 40)
+M2' q=2/3 strict length b*d-2 < v-u: failures in 3000: 0 (room: each end loses < 1)
+M3 q=2/3 outward rounding (floor, ceil): FAILS containment at P=16170 lo=28297550049/1750000 hi=11319605433583/700000000
+M4 q=2/3 Portion.top dropped: Cover.high FAILS at P=13028 Q=15028 lo=13028033/1000 hi=2605779/200
+M5 q=2/3 wide weakened to hi-lo>=1/2: Trim.length FAILS at lo=4966043/500 hi=9932587/1000
+M6 q=2/3 slope band only at lo: no instance (slope band rarely left inside one unit)
+M7 q=2/3 closed range: unit v=[bP+v,bP+v+1] within [b lo,b hi]? False (FAILS containment: v+1 > b(hi-P) always)
+M8 q=2/3 Portion.right dropped: Trim.stop FAILS at P=8292 lo=829287/100 hi=165873/20 v=82
+M9 K*a <= K-1 at the reference point only (16/B dropped), q=3/2, Away over the cut:
+   K=4: portion=True, K*a=K-1 exactly, Away over the cut holds: False  (FAILS)
+   K=5: portion=False, K*a=K-1 exactly, Away over the cut holds: False  (FAILS)
+   K=10: portion=True, K*a=K-1 exactly, Away over the cut holds: False  (FAILS)
+   K=100: portion=False, K*a=K-1 exactly, Away over the cut holds: False  (FAILS)
+   Lean hypothesis K(a+16/B) <= K-1 with the least K: Away over the cut failed in 0 of 3986 exact cases (room)
+   K(a+16/B) <= K-1 with a >= 2/3, B > 0 forces K > 3: K=1,2,3 impossible; with 1000(K+2#H) <= b this forces b >= 4000.
+
+== Controls of check.py, re-counted with own predicates ==
+  fast exponent 2: 77 portions, 19 with an integral scaled endpoint, 2 with two, 75 outward-rounding containment failures, 85 sampled children of length 19/25
+  fast exponent 3: 123 portions, 16 with an integral scaled endpoint, 6 with two, 117 outward-rounding containment failures, 167 sampled children of length 19/25
+
+== Descendant: every valid Long witness of every unit of the trimmed cut (80 digits) ==
+  units examined 12993, valid Long witnesses 9183 ({'left end': 5932, 'crossing': 3251})
+  min margin parent left  b*lo <= child.lo: 0.000e+00 ok
+  min margin parent right child.hi <= b*hi: 6.866e-02 ok
+  min margin label 0 <= Qc-bQ: 0.000e+00 ok
+  min margin label Qc-bQ < b (b-1-label): 0.000e+00 ok
+  min margin P' <= child.lo: 0.000e+00 ok
+  min margin child.hi <= P'+1: 6.876e-05 ok
+  min margin Q' <= height(child.lo): -3.000e-73 ok
+  min margin height(child.hi) <= Q'+1: 4.410e-05 ok
+  min margin slope(child) in [2/3,1], lower: 8.064e-04 ok
+  min margin slope(child) in [2/3,1], upper: 2.362e-03 ok
+  (margins are computed at 80 digits; an 'ok' at 0.000e+00 is a tie held exactly by construction)
+
+== Constants ==
+  (32*60000^4)^5 = 12268031975831920390963200000000000000000000000000000000000000000000000000000000000000000000000000000000  (104 digits, ~1.2268e+103)
+  0.005*b at that b ~ 6.1340e+100; exceptional rows: #E+#F <= B/(2T^2) = B*1.3889e-10
+  depth on [2/3,1]: depth(1) = 61/100 , depth(2/3) = 19/25

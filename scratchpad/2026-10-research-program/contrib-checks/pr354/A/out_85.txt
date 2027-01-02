@@ -1,0 +1,11 @@
+== part 8: exact threshold ties on actual sample phases (admissible windows, n = 1 and n = 2)
+  q=3/2, b=490000: 158 windows with u_0 exactly on a cutoff (left or right); all counted as hits
+  q=2/3, b=(1000/7)^3: 41 windows with u_0 exactly on a cutoff; all counted as hits
+== part 5: unshifted/first_count at K=1, b=(700*1^8)^2=490000 (admissible, no content: bound 50b)
+  q=3/2 A=61250 n=20000  count - sum(p+2z): z=-1/10: -31.67; z=0: 6.33; z=1/10: -29.67  (bound 50b = 24500000)
+  q=3/2 A=470001 n=20000  count - sum(p+2z): z=-1/10: -6.00; z=0: -44.00; z=1/10: -35.00  (bound 50b = 24500000)
+  q=3/2 A=489999 n=2  count - sum(p+2z): z=-1/10: -0.16; z=0: -0.56; z=1/10: -0.96  (bound 50b = 24500000)
+  q=2/3 A=61250 n=20000  count - sum(p+2z): z=-1/10: 11.00; z=0: -17.00; z=1/10: -9.00  (bound 50b = 24500000)
+  q=2/3 A=470001 n=20000  count - sum(p+2z): z=-1/10: 66.23; z=0: -1.77; z=1/10: -64.77  (bound 50b = 24500000)
+  q=2/3 A=489999 n=2  count - sum(p+2z): z=-1/10: 1.09; z=0: 0.69; z=1/10: 0.29  (bound 50b = 24500000)
+done

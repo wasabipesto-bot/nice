@@ -1,0 +1,12 @@
+identities: edges 0<=L<R<=1 and 1-(R-L) = p_a/a + 8/5 eps hold on 51 slopes x 3 eps
+min R-L = 1/250 at h=3/2, eps=1/100 (L<R needs eps < 1/80)
+line tests 10302, ties 124 (eps=0, exact iff)
+fine sweep 202202 exact iff tests (h step 1/200, phase step 1/2000)
+sharpness: L(h,eps), R(h,eps) attained by Control instances on 102 (h,eps) pairs
+M1 (eps:=0 in the arc) FAILS: h=6/5, eps=1/100, Y=x+(h+eps)t, H=h-eps, x=R(h,eps)=457/1000: supported, inside (L(h,0),R(h,0))
+M1' (notes' control) FAILS: x=93/200, slope h+eps = H: supported, inside unexpanded gap
+M2 (closed arc) FAILS: h=1, eps=0, x=L=39/100 supported (cell 0), would be excluded
+M4 (drop 2/3<=a): holds with room: same proof while h < 31/20-4eps, trivial (factor >= 1) beyond
+M5 (drop a<=1): holds with room: edges and the proof hold for h >= (31/100-13eps/10)/(7/10) (0.4428.. at eps=0)
+M6 (8/5 -> 3/2): pointwise lemma fails for abstract Control (sharpness above); end statement not decided
+8/5*16 = 128/5 (=128/5); 32^5 = 33554432 >= 1600: True

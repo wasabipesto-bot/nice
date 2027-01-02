@@ -1,0 +1,19 @@
+arc: formulas and 1-(hi-lo) = p_a - 4eps exact at 3005 points; arc_bounds failures: 0
+arc: min lo at a=1, eps=1/100: 37/100 ; max hi at a=2/3, eps=1/100: 43/50
+cancellation identity: exact at 903 points
+p(2/3) = 49/75 = 49/75: True ; p(1) = 39/50
+b-coefficient of the margin at a=2/3, T=60000: 1/7500 = 0.00013333333333333334
+margin >= 0 at a=2/3, T=60000 iff b >= 681800 = 681800.0
+with -2p bounded by -2 (as in the Lean proof): b >= 687000
+Lean proof's floor b >= 10^6: (32*1^4)^5 = 33554432 >= 10^6: True
+b-coefficient vanishes at T = 45000
+asymptotic constant at a=2/3, T=60000: 23/3750 = 0.0061333333333333335
+control margins: 909 all >= 0.006b; smallest margin/b = 0.00013333333333333334 at a = 2/3 U = ceil(b d)+ -2 D = 3b//10
+b = (32*60000^4)^5 has 104 digits; b = 122680...e103
+full slow charge at a=2/3, v-u=bd, #D=3b/10: (p(d-3/10)-3/10) b = 1/1875 b; equals 1/1875: True
+mutant T=45000: b-coefficient 0 -> margin = const < 0: FAILS (every b)
+mutant T=45001: b-coefficient 1/84376875 > 0: holds for b large (room)
+mutant #D <= (3/10+delta)b: holds for large b iff delta < 1/12250 ; at delta = 1/100 the coefficient is -81/5000 : FAILS
+mutant 0.0062: b-coefficient -1/15000 : FAILS at a=2/3 for every b
+mutant v-u >= b d(a) - c b: coefficient 1/7500 - c p(2/3) > 0 iff c < 1/4900 ; at c = 1/4000 the coefficient is -3/100000 (FAILS), at c = 1/5000: 1/375000 (room)
+drift cost 4*(16/B)*b at b = B: 64 (equality; the 64 is sharp for the proof's bound)

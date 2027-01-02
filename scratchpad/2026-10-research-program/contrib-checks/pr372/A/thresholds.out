@@ -1,0 +1,12 @@
+T=60000: (32T^4)^5 = 12268031975831920390963200000000000000000000000000000000000000000000000000000000000000000000000000000000
+  digits: 104  leading: 122680
+  0.005*b0 = True (= b0/200)
+  2T^2 = 7200000000  so #E+#F <= B/ 7200000000
+  b >= 10000 from T >= 1: 33554432 >= 10000: True
+  K=1: max slope 1-1/K-16/B < 0; admissible with a >= 2/3: False
+  K=2: max slope 1-1/K-16/B < 1/2; admissible with a >= 2/3: False
+  K=3: max slope 1-1/K-16/B < 2/3; admissible with a >= 2/3: False
+  K=4: max slope 1-1/K-16/B < 3/4; admissible with a >= 2/3: True
+  K=5: max slope 1-1/K-16/B < 4/5; admissible with a >= 2/3: True
+  ratio 0.005/0.61 = 1/122 = 0.00819672131147541
+  d(2/3) = 19/25  d(1) = 61/100  d(3/4) = 71/100

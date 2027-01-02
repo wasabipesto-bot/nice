@@ -1,0 +1,17 @@
+portions tested: 3900
+  ('2/3', 'cover ok'): 1950
+  ('2/3', 'reference ok'): 1950
+  ('2/3', 'ties left/right/both', False, False): 1494
+  ('2/3', 'ties left/right/both', False, True): 100
+  ('2/3', 'ties left/right/both', True, False): 260
+  ('2/3', 'ties left/right/both', True, True): 96
+  ('2/3', 'trim ok'): 1950
+  ('3/2', 'cover ok'): 1950
+  ('3/2', 'reference ok'): 1950
+  ('3/2', 'ties left/right/both', False, False): 1481
+  ('3/2', 'ties left/right/both', False, True): 102
+  ('3/2', 'ties left/right/both', True, False): 269
+  ('3/2', 'ties left/right/both', True, True): 98
+  ('3/2', 'trim ok'): 1950
+  largest rounding loss b(hi-lo)-(v-u) seen, q=3/2: 1.964839 (< 2 required)
+  largest rounding loss b(hi-lo)-(v-u) seen, q=2/3: 1.956522 (< 2 required)

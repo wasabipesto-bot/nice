@@ -1,0 +1,14 @@
+part1: quadratic cases 13988 changed from zero-margin tangent test 318
+zero-margin example: u = 187/400 accept(0) = True long = (False, False)
+  Y(39/100) = 609521/800000 < 1: True ; Y(2/5) > 1: False
+  a = 2/3 : u=left (True, False) u=right (False, True) u=1-a (crossing at t=1) (True, False) u=0 (True, False)
+  a = 1 : u=left (True, False) u=right (False, True) u=1-a (crossing at t=1) (True, False) u=0 (True, False)
+M1 (margin eps): violations 83 first [(1, Fraction(1539, 2000), True)] last [(-1, Fraction(141, 250), True)]
+M2 closed cell, a = 2/3 u = left: accept(0) = True Long(Ico) = True Long(Icc) = False
+M2 closed cell, a = 3/4 u = left: accept(0) = True Long(Ico) = True Long(Icc) = False
+M2 closed cell, a = 1 u = left: accept(0) = True Long(Ico) = True Long(Icc) = False
+M3 strict room, a = 2/3 u = right: accept(0) = True Long(<=) = True Long(<) = False
+M3 strict room, a = 3/4 u = right: accept(0) = True Long(<=) = True Long(<) = False
+M3 strict room, a = 1 u = right: accept(0) = True Long(<=) = True Long(<) = False
+M4: right(a)+2eps > 1 for every a in [2/3,1] once eps > 39/200 ; t = 1-d-eps in [0,1] needs eps <= 6/25
+necessity margin factor (times eps) at most 29/20 (Lean uses 2)

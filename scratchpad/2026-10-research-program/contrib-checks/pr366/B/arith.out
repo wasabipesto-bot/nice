@@ -1,0 +1,30 @@
+identities on 201 values of a: failures 0
+arc_length/arc_bounds: 804 cases, failures 0
+arc_bounds holds for all a exactly up to e = 2/25 ; the statement asks e <= 1/100 (room)
+MUTANT M5 (arc_bounds with e <= 1/10): at a=2/3, e = 81/1000 : hi = 501/500 > 1: FAILS
+accept_eq incl. both ties fract = lo, fract = hi (accepted): 2268 cases, failures 0
+drift cost at W=b=B=1600: 64
+drift cost at W=b=B=10000: 64
+drift cost at W=b=B=1000000: 64
+MUTANT (64 -> 63 in the step h' of `lower`): at W=b=B the step gives 64 > 63: the STEP FAILS; the end statement with 63 is NOT DECIDED (its real curvature loss is smaller)
+cancellation: 804 cases, failures 0
+(32*60000^4)^5 has 104 digits, leading 122680 ; = 2^25 * 6^20 * 10^80: True
+surplus at b=(32*60000^4)^5, T=60000: min over 201 a of f-s-0.006b = 1.6357375967775894e+99 at a = 2/3
+  coefficient of b at a=2/3: 1/7500 (= 1/7500); constant: -6818/75
+  smallest b with f-s >= 0.006b from hu,hd,hf,hs alone at T=60000: 681800 ; Lean uses b >= 10^6 (room)
+  check at b = 681800: 0 ; at b = 681799: -1/7500
+  worst a is 2/3 for b > 200 (the a-dependence is rate(a)*(b/100-2))
+MUTANT M1 (0.006 -> 46/7500 = 0.0061333...): value at a=2/3, b=(32*60000^4)^5: -90.90666666666667 < 0: FAILS exactly
+  0.006 -> 0.006133: value 4.0893439919439735e+96 (holds: room up to 46/7500)
+MUTANT M2 (T >= 60000 -> T >= 45000): at T=45000, b=(32*45000^4)^5, a=2/3: -90.90666666666667 < 0: FAILS exactly
+  T = 45001, b=(32*45001^4)^5: min over a 4.612854413221237e+92 > 0: holds (surplus is true from T = 45001 at its own threshold)
+MUTANT M3 (#D <= 3b/10 -> #D <= 0.3001 b): -3.680409592749576e+98 < 0: FAILS exactly; room in #D is below b/12250: 1.3351870025121127e+95 (3/10+1/12251 holds)
+MUTANT M9 (v-u >= b d(a) - 2 -> v-u >= b(d(a) - 1/4000)): -3.680409592749576e+98 < 0: FAILS exactly (room below b/4900)
+MUTANT M10 (a >= 2/3 -> a >= 3/5 in surplus): -1.4721638370998305e+99 < 0: FAILS exactly
+MUTANT M6 (each forbidden slow digit charged in full, errors ignored): p(d-3/10)-3/10 at a=2/3 = 1/1875 < 6/1000: FAILS
+exceptional: 4T^2#E<=B and 4T^2#F<=B give 2T^2(#E+#F)<=B (sum of the two); MUTANT 3T^2(#E+#F)<=B: with T=1, B=8, #E=#F=2 (allowed by the imported bounds) 12 > 8: not derivable; truth NOT DECIDED
+allowed_lower has content (p(v-u-#D) - 12b/T - 64 > 0 possible) only if 39/50 > 12/T, i.e. T >= 16: False True
+  (32*13^4)^5 = 6.3770e+29
+  (32*16^4)^5 = 4.0565e+31
+  at T=16, b=2^105, a=1, v-u=b, D empty: bound = 1.2169445762191002e+30 = 0.0300 b
+  at T=60000 the bound is p(v-u-#D) - b/5000 - 64

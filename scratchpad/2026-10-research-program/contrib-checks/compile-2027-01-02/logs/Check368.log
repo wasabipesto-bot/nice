@@ -1,0 +1,143 @@
+start 2027-01-02T06:09:37Z module Check368 (warningAsError)
+free: total 15 avail 14
+a8a51bf6943895e5aa2374c630552ead29c9c8297093b3dc18645d6bb75100f3  mine/Check368.lean
+structure Lumen.ChildMatch.Cover (q B : ℝ) (b P Q u v : ℕ) : Prop
+number of parameters: 7
+fields:
+  Lumen.ChildMatch.Cover.row : Lumen.SlowChildren.Row q (↑P) B b
+  Lumen.ChildMatch.Cover.size : 10000 ≤ ↑b * B
+  Lumen.ChildMatch.Cover.last : v ≤ b
+  Lumen.ChildMatch.Cover.slopes : Lumen.FastChildren.Block q (↑P) B b u v
+  Lumen.ChildMatch.Cover.low : ∀ r ∈ Finset.Ico u v,
+      ↑b * ↑Q ≤ Lumen.CurvedUnits.height q (↑b * B) (Lumen.SlowChildren.origin (↑P) b r)
+  Lumen.ChildMatch.Cover.high : ∀ r ∈ Finset.Ico u v,
+      Lumen.CurvedUnits.height q (↑b * B) (Lumen.SlowChildren.origin (↑P) b r + 1) ≤ ↑b * ↑Q + ↑b
+constructor:
+  Lumen.ChildMatch.Cover.mk {q B : ℝ} {b P Q u v : ℕ} (row : Lumen.SlowChildren.Row q (↑P) B b) (size : 10000 ≤ ↑b * B)
+    (last : v ≤ b) (slopes : Lumen.FastChildren.Block q (↑P) B b u v)
+    (low : ∀ r ∈ Finset.Ico u v, ↑b * ↑Q ≤ Lumen.CurvedUnits.height q (↑b * B) (Lumen.SlowChildren.origin (↑P) b r))
+    (high :
+      ∀ r ∈ Finset.Ico u v,
+        Lumen.CurvedUnits.height q (↑b * B) (Lumen.SlowChildren.origin (↑P) b r + 1) ≤ ↑b * ↑Q + ↑b) :
+    Lumen.ChildMatch.Cover q B b P Q u v
+def Lumen.ChildMatch.fast : ℝ → ℝ → ℕ → ℕ → ℕ → Lumen.FirstClean.Span :=
+fun q B b P r => Lumen.FirstClean.portion q (↑b * B) (Lumen.SlowChildren.origin (↑P) b r)
+def Lumen.ChildMatch.slow : ℝ → ℝ → ℕ → ℕ → ℕ → Lumen.FirstClean.Span :=
+fun q B b P r => Lumen.FirstClean.rise q (↑b * B) (Lumen.ChildMatch.fast q B b P r)
+def Lumen.ChildMatch.label : ℝ → ℝ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun q B b P Q r => Lumen.FirstClean.digit (Lumen.ChildMatch.slow q B b P r) - b * Q
+def Lumen.ChildMatch.both : ℝ → ℝ → ℕ → ℕ → ℕ → Finset ℕ → ℕ → ℕ → Finset ℕ :=
+fun q B b P Q D u v => {r ∈ Lumen.FastChildren.kept q (↑P) B b D u v | Lumen.ChildMatch.label q B b P Q r ∉ D}
+def Lumen.ChildMatch.rejected : ℝ → ℝ → ℕ → ℕ → ℕ → Finset ℕ → ℕ → ℕ → Finset ℕ :=
+fun q B b P Q D u v => {r ∈ Lumen.FastChildren.kept q (↑P) B b D u v | Lumen.ChildMatch.label q B b P Q r ∈ D}
+@Lumen.ChildMatch.turn : ∀ {p q x m : ℝ},
+  q * p = 1 → 0 < m → 0 ≤ x → Lumen.CurvedUnits.height p m (Lumen.CurvedUnits.height q m x) = x
+'Lumen.ChildMatch.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.reciprocal : ∀ {p q x : ℝ},
+  q * p = 1 → 0 < x → 1 / Lumen.CurvedUnits.slope p (x ^ q) = Lumen.CurvedUnits.slope q x
+'Lumen.ChildMatch.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.supports : ∀ {p q x m : ℝ} {w : Lumen.FirstClean.Span} {k : ℝ},
+  q * p = 1 →
+    0 < m →
+      Lumen.FirstClean.Inside q m x w →
+        0 < w.lo →
+          k = ↑(Lumen.FirstClean.digit (Lumen.FirstClean.rise q m w)) →
+            Lumen.SlowChildren.Supports (Lumen.CurvedUnits.graph p m k) (Lumen.CurvedUnits.speed p m k)
+'Lumen.ChildMatch.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ChildMatch.index_cast : ∀ (b P r : ℕ), Lumen.SlowChildren.origin (↑P) b r = ↑(b * P + r)
+'Lumen.ChildMatch.index_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.big : ∀ {q B : ℝ} {P Q b u v : ℕ}, Lumen.ChildMatch.Cover q B b P Q u v → 0 < ↑b * B
+'Lumen.ChildMatch.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.cell : ∀ {q B : ℝ} {P Q b r u v : ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    r ∈ Finset.Ico u v → Lumen.CurvedUnits.Cell q (↑b * B) (Lumen.SlowChildren.origin (↑P) b r)
+'Lumen.ChildMatch.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.chosen : ∀ {q B : ℝ} {P Q b i u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    i ∈ Lumen.FastChildren.kept q (↑P) B b D u v →
+      Lumen.FirstClean.Inside q (↑b * B) (Lumen.SlowChildren.origin (↑P) b i) (Lumen.ChildMatch.fast q B b P i)
+'Lumen.ChildMatch.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.digit_eq : ∀ {q B : ℝ} {P Q b i u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    i ∈ Lumen.FastChildren.kept q (↑P) B b D u v → Lumen.FirstClean.digit (Lumen.ChildMatch.fast q B b P i) = b * P + i
+'Lumen.ChildMatch.digit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.in_slow : ∀ {q B : ℝ} {P Q b i u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    i ∈ Lumen.FastChildren.kept q (↑P) B b D u v →
+      ↑b * ↑Q ≤ (Lumen.ChildMatch.slow q B b P i).lo ∧ (Lumen.ChildMatch.slow q B b P i).hi ≤ ↑b * ↑Q + ↑b
+'Lumen.ChildMatch.in_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.label_spec : ∀ {q B : ℝ} {P Q b i u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    i ∈ Lumen.FastChildren.kept q (↑P) B b D u v →
+      Lumen.FirstClean.digit (Lumen.ChildMatch.slow q B b P i) = b * Q + Lumen.ChildMatch.label q B b P Q i ∧
+        Lumen.ChildMatch.label q B b P Q i < b
+'Lumen.ChildMatch.label_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.ordered_labels : ∀ {q B : ℝ} {P Q b i j u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    i ∈ Lumen.FastChildren.kept q (↑P) B b D u v →
+      j ∈ Lumen.FastChildren.kept q (↑P) B b D u v →
+        i < j → Lumen.ChildMatch.label q B b P Q i < Lumen.ChildMatch.label q B b P Q j
+'Lumen.ChildMatch.ordered_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.injective : ∀ {q B : ℝ} {P Q b u v : ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    ∀ (D : Finset ℕ), Set.InjOn (Lumen.ChildMatch.label q B b P Q) ↑(Lumen.FastChildren.kept q (↑P) B b D u v)
+'Lumen.ChildMatch.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.witness : ∀ {p q B : ℝ} {P Q b i u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    q * p = 1 →
+      i ∈ Lumen.FastChildren.kept q (↑P) B b D u v →
+        Lumen.SlowChildren.Supports
+          (Lumen.CurvedUnits.graph p (↑b * B) (Lumen.SlowChildren.origin (↑Q) b (Lumen.ChildMatch.label q B b P Q i)))
+          (Lumen.CurvedUnits.speed p (↑b * B) (Lumen.SlowChildren.origin (↑Q) b (Lumen.ChildMatch.label q B b P Q i)))
+'Lumen.ChildMatch.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.charge : ∀ {p q B : ℝ} {P Q b u v : ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    q * p = 1 →
+      ∀ (D : Finset ℕ),
+        (Lumen.ChildMatch.rejected q B b P Q D u v).card ≤ (Lumen.SlowChildren.bad p (↑Q) B b D 0 b).card
+'Lumen.ChildMatch.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.count : ∀ {p q B : ℝ} {P Q b u v : ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    q * p = 1 →
+      ∀ (D : Finset ℕ),
+        ↑(Lumen.FastChildren.kept q (↑P) B b D u v).card - ↑(Lumen.SlowChildren.bad p (↑Q) B b D 0 b).card ≤
+          ↑(Lumen.ChildMatch.both q B b P Q D u v).card
+'Lumen.ChildMatch.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.floors : ∀ {q B x y : ℝ} {P Q b i u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    i ∈ Lumen.ChildMatch.both q B b P Q D u v →
+      x ∈ Set.Ico (Lumen.ChildMatch.fast q B b P i).lo (Lumen.ChildMatch.fast q B b P i).hi →
+        y ∈ Set.Ico (Lumen.ChildMatch.slow q B b P i).lo (Lumen.ChildMatch.slow q B b P i).hi →
+          ⌊x⌋₊ = b * P + i ∧
+            ⌊y⌋₊ = b * Q + Lumen.ChildMatch.label q B b P Q i ∧
+              i < b ∧ Lumen.ChildMatch.label q B b P Q i < b ∧ i ∉ D ∧ Lumen.ChildMatch.label q B b P Q i ∉ D
+'Lumen.ChildMatch.floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildMatch.matched : ∀ {p q B : ℝ} {P Q b n N T : ℕ} (D : Finset ℕ),
+  q * p = 1 →
+    Lumen.SlowChildren.Row q (↑P) B b →
+      ↑P + ↑n ≤ B →
+        Lumen.SlowChildren.Row p (↑Q) B b →
+          ↑Q + ↑N ≤ B →
+            60000 ≤ T →
+              (32 * T ^ 4) ^ 5 ≤ b →
+                ↑D.card ≤ 3 / 10 * ↑b →
+                  ∃ E ⊆ Finset.range n,
+                    ∃ F ⊆ Finset.range N,
+                      2 * ↑T ^ 2 * (↑E.card + ↑F.card) ≤ B ∧
+                        ∀ j ∈ Finset.range n,
+                          j ∉ E →
+                            ∀ k ∈ Finset.range N,
+                              k ∉ F →
+                                ∀ (u v : ℕ),
+                                  u ≤ v →
+                                    Lumen.ChildMatch.Cover q B b (P + j) (Q + k) u v →
+                                      ∀ z ∈ Lumen.SlowChildren.segment (↑(P + j)) B,
+                                        z ^ q ∈ Lumen.SlowChildren.segment (↑(Q + k)) B →
+                                          ∀ a ∈ Set.Icc (2 / 3) 1,
+                                            Lumen.CurvedUnits.slope q z = a →
+                                              ↑b * Lumen.Moving.depth a - 2 ≤ ↑v - ↑u →
+                                                6 / 1000 * ↑b ≤
+                                                  ↑(Lumen.ChildMatch.both q B b (P + j) (Q + k) D u v).card
+'Lumen.ChildMatch.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.65 GiB (2775848 KiB), exit 0
+rc 0 end 2027-01-02T06:09:39Z

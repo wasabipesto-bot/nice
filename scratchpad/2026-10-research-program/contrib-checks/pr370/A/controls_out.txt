@@ -1,0 +1,6 @@
+line comparisons 400 max spread per K {4: 3, 8: 7, 16: 15, 32: 31} ; slope one G(t)=t: repeats in 100 units = 100
+fast t^2: rows 225 repeats 59 peak 5 histories 900 groups 75
+fast t^3: rows 1044 repeats 333 peak 6 histories 4176 groups 261
+total histories 5076
+fast t^2: sampled slow digits non-increasing steps 0; groups where one digit is a fast digit of one index and the slow digit of another: 38; first (P,Q,(j,s_j)) (54, 27, (4, 3))
+fast t^3: sampled slow digits non-increasing steps 0; groups where one digit is a fast digit of one index and the slow digit of another: 131; first (P,Q,(j,s_j)) (65, 97, (37, 36))

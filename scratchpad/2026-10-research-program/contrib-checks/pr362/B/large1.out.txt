@@ -1,0 +1,5 @@
+b=20 k=6 cells=32 badcells=0 F(distinct-digit vol)=0.472442461752 equal=2.256e-2 certified min vol(E) >= 0.041461867389 (>=3/800: True); greedy adversary vol(E) = 0.076166845198; ratio b*min-cell-unused n/a
+b=100 k=30 cells=161 badcells=0 F(distinct-digit vol)=0.493249756861 equal=1.750e-3 certified min vol(E) >= 0.061182476742 (>=3/800: True); greedy adversary vol(E) = 0.095619759774; ratio b*min-cell-unused n/a
+b=203 k=60 cells=325 badcells=0 F(distinct-digit vol)=0.495000000000 equal=0.000e+3 certified min vol(E) >= 0.068798847004 (>=3/800: True); greedy adversary vol(E) = 0.099661377995; ratio b*min-cell-unused n/a
+b=1000 k=300 cells=1601 badcells=0 F(distinct-digit vol)=0.495000000000 equal=0.000e+3 certified min vol(E) >= 0.062313227049 (>=3/800: True); greedy adversary vol(E) = 0.094229709780; ratio b*min-cell-unused n/a
+b=10000 k=3000 cells=16001 badcells=0 F(distinct-digit vol)=0.495000000000 equal=0.000e+3 certified min vol(E) >= 0.062313037999 (>=3/800: True); greedy adversary vol(E) = 0.094069262892; ratio b*min-cell-unused n/a

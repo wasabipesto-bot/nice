@@ -1,0 +1,96 @@
+b=324 q=3/2 A=64 n=80 hits=60 both_cases=0 hit!=accept(0): 0
+  z=-8/81*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=8/81*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/324*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/324*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-16/729*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=16/729*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = 2.392277 (floats, error < 1e-6); 50b/K+64 at K=1: 16264
+b=324 q=2/3 A=96 n=228 hits=163 both_cases=0 hit!=accept(0): 0
+  z=-8/81*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=8/81*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/324*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/324*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-16/729*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=16/729*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = 3.336578 (floats, error < 1e-6); 50b/K+64 at K=1: 16264
+b=6561 q=3/2 A=1296 n=1620 hits=1171 both_cases=0 hit!=accept(0): 0
+  z=-32/6561*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=32/6561*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/6561*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/6561*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-64/59049*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=64/59049*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = 3.223336 (floats, error < 1e-6); 50b/K+64 at K=1: 328114
+b=6561 q=2/3 A=1944 n=4617 hits=3229 both_cases=0 hit!=accept(0): 0
+  z=-32/6561*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=32/6561*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/6561*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/6561*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-64/59049*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=64/59049*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = -2.963338 (floats, error < 1e-6); 50b/K+64 at K=1: 328114
+b=6561 q=3/2 A=3889/3 n=1619 hits=1157 both_cases=0 hit!=accept(0): 0
+  z=-32/6561*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=32/6561*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/6561*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/6561*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-64/59049*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=64/59049*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = -10.038933 (floats, error < 1e-6); 50b/K+64 at K=1: 328114
+b=6561 q=2/3 A=3889/2 n=4616 hits=3218 both_cases=0 hit!=accept(0): 1
+  z=-32/6561*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=32/6561*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/6561*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/6561*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-64/59049*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=64/59049*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = -13.246658 (floats, error < 1e-6); 50b/K+64 at K=1: 328114
+b=98415 q=3/2 A=19440 n=24300 hits=17584 both_cases=0 hit!=accept(0): 0
+  z=-32/98415*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=32/98415*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/98415*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/98415*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-64/885735*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=64/885735*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = 66.463334 (floats, error < 1e-6); 50b/K+64 at K=1: 4920814
+b=98415 q=2/3 A=29160 n=69255 hits=48461 both_cases=0 hit!=accept(0): 0
+  z=-32/98415*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=32/98415*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/98415*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/98415*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-64/885735*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=64/885735*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = -17.563334 (floats, error < 1e-6); 50b/K+64 at K=1: 4920814
+b=100000 q=3/2 A=19754 n=24690 hits=17795 both_cases=0 hit!=accept(0): 0
+  z=-1/3125*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=1/3125*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/100000*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/100000*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-2/28125*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=2/28125*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = -3.718781 (floats, error < 1e-6); 50b/K+64 at K=1: 5000064
+b=100000 q=2/3 A=29630 n=70370 hits=49266 both_cases=0 hit!=accept(0): 0
+  z=-1/3125*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=1/3125*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/100000*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/100000*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-2/28125*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=2/28125*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = 6.966297 (floats, error < 1e-6); 50b/K+64 at K=1: 5000064
+b=490050 q=3/2 A=96800 n=121000 hits=87350 both_cases=0 hit!=accept(0): 0
+  z=-16/245025*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=16/245025*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/490050*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/490050*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-32/2205225*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=32/2205225*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = 122.507778 (floats, error < 1e-6); 50b/K+64 at K=1: 24502564
+b=490050 q=2/3 A=145200 n=344850 hits=241554 both_cases=0 hit!=accept(0): 0
+  z=-16/245025*1 (-32.0000/b) lower accept(z)<=hit: violations 0
+  z=16/245025*1 (+32.0000/b) upper hit<=accept(z): violations 0
+  z=-1/490050*1 (-1.0000/b) lower accept(z)<=hit: violations 0
+  z=1/490050*1 (+1.0000/b) upper hit<=accept(z): violations 0
+  z=-32/2205225*1 (-7.1111/b) lower accept(z)<=hit: violations 0
+  z=32/2205225*1 (+7.1111/b) upper hit<=accept(z): violations 0
+  sum hit - sum rate = 158.936667 (floats, error < 1e-6); 50b/K+64 at K=1: 24502564

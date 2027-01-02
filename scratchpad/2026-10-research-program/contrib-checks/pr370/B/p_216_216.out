@@ -1,0 +1,45 @@
+b=216 B=216 q=3/2 Pstep=1
+  cuts = 96
+  units = 11476
+  longs = 8245
+  two_choices = 0
+  repeats = 208
+  maxrep = 180
+  pairs = 15976
+  windows = 16363
+  eqK = 0
+  inj_fail = 0
+  loss_checks = 570
+  loss_tight = 0
+  m2_fail = 0
+  m4_fail = 40
+  m6_tested = 1
+  m6_fail = 1
+  local_applicable = 0
+  worst count/Kmin = 0.7500 at (P,Q,i,j,count,Kmin) = (46, 21, 160, 162, 3, 4)
+  M2 example (P,Q,i,j,count,K_at_least_slope_end,K_true) = None
+  M4 example (P,Q,u,v,#both,#fresh,K,#H) = (43, 19, 0, 216, 111, 17, 4, 65)
+  M6 example (P,Q,u,v,a_anchor,K) = (54, 27, 0, 216, '0.75', 4)
+b=216 B=216 q=2/3 Pstep=1
+  cuts = 268
+  units = 32714
+  longs = 22925
+  two_choices = 0
+  repeats = 274
+  maxrep = 180
+  pairs = 16055
+  windows = 16508
+  eqK = 0
+  inj_fail = 0
+  loss_checks = 1602
+  loss_tight = 0
+  m2_fail = 0
+  m4_fail = 121
+  m6_tested = 2
+  m6_fail = 2
+  local_applicable = 0
+  worst count/Kmin = 0.8000 at (P,Q,i,j,count,Kmin) = (129, 153, 187, 190, 4, 5)
+  M2 example (P,Q,i,j,count,K_at_least_slope_end,K_true) = None
+  M4 example (P,Q,u,v,#both,#fresh,K,#H) = (70, 102, 21, 216, 134, 7, 34, 85)
+  M6 example (P,Q,u,v,a_anchor,K) = (124, 149, 0, 216, '0.80000000000000000000', 5)
+smallest decision margin = 2.721e-7

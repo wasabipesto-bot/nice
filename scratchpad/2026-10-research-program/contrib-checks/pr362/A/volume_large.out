@@ -1,0 +1,7 @@
+b=1000 pieces=1597 sq/cb breakpoint ties=4 k=300 vol(E,no omission)=0.495000000000 frac=1.000000
+  contributor runs: min vol=0.175678729399 min frac=0.354907
+  greedy omission: vol=0.094229709780 frac=0.190363 >=3/800:True >=1/132:True
+b=2000 pieces=3197 sq/cb breakpoint ties=4 k=600 vol(E,no omission)=0.495000000000 frac=1.000000
+  contributor runs: min vol=0.175678729399 min frac=0.354907
+  greedy omission: vol=0.094217091134 frac=0.190338 >=3/800:True >=1/132:True
+volume error bound per value: below 1e-50 (60-digit Decimal, <10^5 pieces)

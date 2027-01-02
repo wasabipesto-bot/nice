@@ -1,0 +1,28 @@
+b=8 pieces=12 sq/cb breakpoint ties=0 k=2 vol(E,no omission)=0.418574110663 frac=0.845604
+  contributor runs: min vol=0.124873584679 min frac=0.252270
+  greedy omission: vol=0.084305337518 frac=0.170314 >=3/800:True >=1/132:True
+b=10 pieces=16 sq/cb breakpoint ties=0 k=3 vol(E,no omission)=0.438600664020 frac=0.886062
+  contributor runs: min vol=0.144900138036 min frac=0.292728
+  greedy omission: vol=0.095259670559 frac=0.192444 >=3/800:True >=1/132:True
+b=12 pieces=19 sq/cb breakpoint ties=0 k=3 vol(E,no omission)=0.450711068907 frac=0.910527
+  contributor runs: min vol=0.157010542923 min frac=0.317193
+  greedy omission: vol=0.113045503804 frac=0.228375 >=3/800:True >=1/132:True
+b=20 pieces=32 sq/cb breakpoint ties=0 k=6 vol(E,no omission)=0.472442461752 frac=0.954429
+  contributor runs: min vol=0.153121191151 min frac=0.309336
+  greedy omission: vol=0.076166845198 frac=0.153872 >=3/800:True >=1/132:True
+b=27 pieces=43 sq/cb breakpoint ties=1 k=8 vol(E,no omission)=0.480113770837 frac=0.969927
+  contributor runs: min vol=0.176733016112 min frac=0.357036
+  greedy omission: vol=0.090186241226 frac=0.182194 >=3/800:True >=1/132:True
+b=32 pieces=51 sq/cb breakpoint ties=0 k=9 vol(E,no omission)=0.483412152066 frac=0.976590
+  contributor runs: min vol=0.173509201747 min frac=0.350524
+  greedy omission: vol=0.109546441738 frac=0.221306 >=3/800:True >=1/132:True
+b=64 pieces=102 sq/cb breakpoint ties=1 k=19 vol(E,no omission)=0.491953774269 frac=0.993846
+  contributor runs: min vol=0.174187196722 min frac=0.351893
+  greedy omission: vol=0.097948069616 frac=0.197875 >=3/800:True >=1/132:True
+b=100 pieces=161 sq/cb breakpoint ties=0 k=30 vol(E,no omission)=0.493249756861 frac=0.996464
+  contributor runs: min vol=0.173928486260 min frac=0.351371
+  greedy omission: vol=0.095619759774 frac=0.193171 >=3/800:True >=1/132:True
+b=200 pieces=321 sq/cb breakpoint ties=0 k=60 vol(E,no omission)=0.494987352454 frac=0.999974
+  contributor runs: min vol=0.175666081853 min frac=0.354881
+  greedy omission: vol=0.095196691620 frac=0.192317 >=3/800:True >=1/132:True
+volume error bound per value: below 1e-50 (60-digit Decimal, <10^5 pieces)

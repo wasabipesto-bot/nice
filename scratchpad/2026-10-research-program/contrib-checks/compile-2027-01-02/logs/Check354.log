@@ -1,0 +1,150 @@
+start 2027-01-02T06:08:47Z module Check354 (warningAsError)
+free: total 15 avail 14
+957d43c8a6507409b775868a66f7bb2dfef0221d4867fe366c081c5aaecde4ac  mine/Check354.lean
+def Lumen.Moving.cut : Bool → ℝ → ℝ → ℝ :=
+fun c t y => if Int.fract y < t ∨ c = true ∧ Int.fract y = t then 1 else 0
+def Lumen.Moving.Fixed : ℕ → (ℕ → ℝ) → ℝ → Prop :=
+fun n x E =>
+  ∀ (u v : ℕ),
+    u ≤ v → v ≤ n → ∀ (c : Bool) (t : ℝ), 0 ≤ t → t ≤ 1 → |∑ i ∈ Finset.Ico u v, (Lumen.Moving.cut c t (x i) - t)| ≤ E
+def Lumen.Moving.Trend : ℕ → (ℕ → ℝ) → Prop :=
+fun n f => MonotoneOn f ↑(Finset.range n) ∨ AntitoneOn f ↑(Finset.range n)
+def Lumen.Moving.bin : ℕ → ℝ → ℕ :=
+fun K y => ⌊y * ↑K⌋₊
+def Lumen.Moving.depth : ℝ → ℝ :=
+fun t => 3 / 10 * (1 + 1 / t) + 1 / 100
+def Lumen.Moving.left : ℝ → ℝ :=
+fun t => 1 - t * Lumen.Moving.depth t
+def Lumen.Moving.right : ℝ → ℝ :=
+fun t => 1 - t * (1 - Lumen.Moving.depth t)
+def Lumen.Moving.rate : ℝ → ℝ :=
+fun t => 2 / 5 + 19 / 50 * t
+def Lumen.Moving.accept : ℝ → ℝ → ℝ → ℝ :=
+fun z t y => if Int.fract y ≤ Lumen.Moving.left t + z ∨ Lumen.Moving.right t - z ≤ Int.fract y then 1 else 0
+def Lumen.Moving.Slopes : ℕ → (ℕ → ℝ) → Prop :=
+fun n a => ∀ i ∈ Finset.range n, 2 / 3 ≤ a i ∧ a i ≤ 1
+@Lumen.Moving.increasing : ∀ {t z : ℝ} (c : Bool), t ≤ z → ∀ (y : ℝ), Lumen.Moving.cut c t y ≤ Lumen.Moving.cut c z y
+'Lumen.Moving.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.arc_cut : ∀ (c : Bool) (t : ℝ), Lumen.PhaseIntervals.Arc 0 t (Lumen.Moving.cut c t)
+'Lumen.Moving.arc_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.fixed_grid : ∀ {n T : ℕ} {q A b : ℝ},
+  Lumen.FirstLevel.Window A b n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      0 < T → (700 * ↑T ^ 4) ^ 2 ≤ b → Lumen.Moving.Fixed n (Lumen.FirstLevel.sample q A b) (12 * b / ↑T)
+'Lumen.Moving.fixed_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Moving.bin_mono : ∀ (K : ℕ), Monotone (Lumen.Moving.bin K)
+'Lumen.Moving.bin_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.bin_range : ∀ {t : ℝ}, t ≤ 1 → ∀ (K : ℕ), Lumen.Moving.bin K t ∈ Finset.range (K + 1)
+'Lumen.Moving.bin_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.sandwich : ∀ {K k : ℕ} {t : ℝ},
+  0 < K → 0 ≤ t → t ≤ 1 → Lumen.Moving.bin K t = k → ↑k / ↑K ≤ t ∧ t ≤ min 1 (↑k / ↑K + 1 / ↑K)
+'Lumen.Moving.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.consecutive : ∀ {n : ℕ} {θ : ℕ → ℝ},
+  Lumen.Moving.Trend n θ →
+    ∀ (K k : ℕ), ∃ u v, u ≤ v ∧ v ≤ n ∧ {i ∈ Finset.range n | Lumen.Moving.bin K (θ i) = k} = Finset.Ico u v
+'Lumen.Moving.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.formulas : ∀ {t : ℝ},
+  2 / 3 ≤ t → Lumen.Moving.left t = 7 / 10 - 31 / 100 * t ∧ Lumen.Moving.right t = 13 / 10 - 69 / 100 * t
+'Lumen.Moving.formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.separated : ∀ {t z : ℝ},
+  2 / 3 ≤ t ∧ t ≤ 1 →
+    |z| ≤ 1 / 10 →
+      0 ≤ Lumen.Moving.left t + z ∧ Lumen.Moving.left t + z < Lumen.Moving.right t - z ∧ Lumen.Moving.right t - z ≤ 1
+'Lumen.Moving.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.shifted_trend : ∀ {n : ℕ} {a : ℕ → ℝ},
+  Lumen.Moving.Slopes n a →
+    Lumen.Moving.Trend n a →
+      ∀ (z : ℝ),
+        (Lumen.Moving.Trend n fun i => Lumen.Moving.left (a i) + z) ∧
+          Lumen.Moving.Trend n fun i => Lumen.Moving.right (a i) - z
+'Lumen.Moving.shifted_trend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.split_test : ∀ {t z : ℝ},
+  2 / 3 ≤ t ∧ t ≤ 1 →
+    |z| ≤ 1 / 10 →
+      ∀ (y : ℝ),
+        Lumen.Moving.accept z t y - (Lumen.Moving.rate t + 2 * z) =
+          Lumen.Moving.cut true (Lumen.Moving.left t + z) y - (Lumen.Moving.left t + z) -
+            (Lumen.Moving.cut false (Lumen.Moving.right t - z) y - (Lumen.Moving.right t - z))
+'Lumen.Moving.split_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.band_error : ∀ {n K k : ℕ} {E : ℝ} {x θ : ℕ → ℝ},
+  Lumen.Moving.Fixed n x E →
+    Lumen.Moving.Trend n θ →
+      ∀ (c : Bool),
+        (∀ i ∈ Finset.range n, 0 ≤ θ i ∧ θ i ≤ 1) →
+          0 < K →
+            k ∈ Finset.range (K + 1) →
+              have F := {i ∈ Finset.range n | Lumen.Moving.bin K (θ i) = k};
+              |∑ i ∈ F, (Lumen.Moving.cut c (θ i) (x i) - θ i)| ≤ E + ∑ _i ∈ F, 1 / ↑K
+'Lumen.Moving.band_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.moving : ∀ {n K : ℕ} {E : ℝ} {x θ : ℕ → ℝ},
+  Lumen.Moving.Fixed n x E →
+    Lumen.Moving.Trend n θ →
+      ∀ (c : Bool),
+        (∀ i ∈ Finset.range n, 0 ≤ θ i ∧ θ i ≤ 1) →
+          0 < K → |∑ i ∈ Finset.range n, (Lumen.Moving.cut c (θ i) (x i) - θ i)| ≤ (↑K + 1) * E + ↑n * (1 / ↑K)
+'Lumen.Moving.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.two_cuts : ∀ {n K : ℕ} {E z : ℝ} {x a : ℕ → ℝ},
+  Lumen.Moving.Fixed n x E →
+    Lumen.Moving.Slopes n a →
+      Lumen.Moving.Trend n a →
+        |z| ≤ 1 / 10 →
+          0 < K →
+            |∑ i ∈ Finset.range n, Lumen.Moving.accept z (a i) (x i) -
+                  ∑ i ∈ Finset.range n, (Lumen.Moving.rate (a i) + 2 * z)| ≤
+              2 * ((↑K + 1) * E + ↑n * (1 / ↑K))
+'Lumen.Moving.two_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.first_count : ∀ {n K : ℕ} {q A b z : ℝ} {a : ℕ → ℝ},
+  Lumen.FirstLevel.Window A b n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      Lumen.Moving.Slopes n a →
+        Lumen.Moving.Trend n a →
+          |z| ≤ 1 / 10 →
+            0 < K →
+              (700 * (↑K ^ 2) ^ 4) ^ 2 ≤ b →
+                |∑ i ∈ Finset.range n, Lumen.Moving.accept z (a i) (Lumen.FirstLevel.sample q A b i) -
+                      ∑ i ∈ Finset.range n, (Lumen.Moving.rate (a i) + 2 * z)| ≤
+                  50 * b / ↑K
+'Lumen.Moving.first_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.stable : ∀ {n K : ℕ} {q A b z : ℝ} {a : ℕ → ℝ},
+  Lumen.FirstLevel.Window A b n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      Lumen.Moving.Slopes n a →
+        Lumen.Moving.Trend n a →
+          |z| ≤ 1 / 10 →
+            0 < K →
+              (700 * (↑K ^ 2) ^ 4) ^ 2 ≤ b →
+                ∀ (f : ℕ → ℝ),
+                  (∀ i ∈ Finset.range n,
+                      Lumen.Moving.accept (-z) (a i) (Lumen.FirstLevel.sample q A b i) ≤ f i ∧
+                        f i ≤ Lumen.Moving.accept z (a i) (Lumen.FirstLevel.sample q A b i)) →
+                    |∑ i ∈ Finset.range n, f i - ∑ i ∈ Finset.range n, Lumen.Moving.rate (a i)| ≤
+                      50 * b / ↑K + 2 * z * ↑n
+'Lumen.Moving.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Moving.unshifted : ∀ {n K : ℕ} {q A b : ℝ} {a : ℕ → ℝ},
+  Lumen.FirstLevel.Window A b n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      Lumen.Moving.Slopes n a →
+        Lumen.Moving.Trend n a →
+          0 < K →
+            (700 * (↑K ^ 2) ^ 4) ^ 2 ≤ b →
+              |(∑ i ∈ Finset.range n,
+                      if
+                          Int.fract (Lumen.FirstLevel.sample q A b i) ≤ 1 - a i * Lumen.Moving.depth (a i) ∨
+                            1 - a i * (1 - Lumen.Moving.depth (a i)) ≤ Int.fract (Lumen.FirstLevel.sample q A b i) then
+                        1
+                      else 0) -
+                    ∑ i ∈ Finset.range n, (2 / 5 + 19 / 50 * a i)| ≤
+                50 * b / ↑K
+'Lumen.Moving.unshifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstLevel.first_level : ∀ {q A b l : ℝ} {n T : ℕ},
+  Lumen.FirstLevel.Window A b n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      0 < T →
+        (700 * ↑T ^ 4) ^ 2 ≤ b →
+          ∀ {a : ℝ} {f : ℝ → ℝ},
+            0 ≤ l →
+              l ≤ 1 →
+                Lumen.PhaseIntervals.Arc a l f →
+                  |∑ j ∈ Finset.range n, f (b * ((A + ↑j) / b) ^ q) - l * ↑n| ≤ 12 * b / ↑T
+=== wall 2.1 s, peak RSS 2.64 GiB (2772344 KiB), exit 0
+rc 0 end 2027-01-02T06:08:49Z

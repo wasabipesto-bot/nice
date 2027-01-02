@@ -1,0 +1,13 @@
+(32*60000^4)^5 = 1.226803e103 (104 digits)
+6/1000 - 1/1000 = 5/1000 exactly
+K=3: needs 16K/B <= 0  -> impossible
+K=4: needs 16K/B <= 1/3  -> B >= 192
+so local_count/survivors have content only from b >= 1000*4 = 4000 (H empty, slope <= 3/4 on the cut)
+b=B=4000, K=b/1000=4: Away possible for t <= 0.497333333 or t >= 0.893655049; strip width 3.963e-01 (~(4/3)(1000/b + 16/B) = 3.387e-01)
+b=B=1000000, K=b/1000=1000: Away possible for t <= 0.665989333 or t >= 0.667344689; strip width 1.355e-03 (~(4/3)(1000/b + 16/B) = 1.355e-03)
+b=B=1000000000000, K=b/1000=1000000000: Away possible for t <= 0.666666666 or t >= 0.666666667; strip width 1.355e-09 (~(4/3)(1000/b + 16/B) = 1.355e-09)
+K=8: delta=0.57125, K(2-2delta)=6.860
+K=64: delta=0.60516, K(2-2delta)=50.540
+K=128: delta=0.60758, K(2-2delta)=100.460
+chord step: K(d-1/2) < (K-1)(d+1/2) <=> d < K - 1/2 (checked 1<=K<50, 0<=d<60); integers: d <= K-1
+with half widths replaced by wf, ws: d < K(wf+ws) - wf; wf=ws=1/2 gives K - 1/2; ws=1 gives 3K/2 - 1/2

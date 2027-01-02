@@ -1,0 +1,25 @@
+M1 `increment` without +16/b: G(x+1)-G(x) <= slope(x/b).
+   q=3/2, b=20, x=5: excess 3.634e-2 > 0 -> FAILS exactly (strict convexity; fails at every x).
+   q=2/3, b=20, x=6: excess -2.579e-2 < 0 -> holds (concave): room on piece 2.
+M2 `telescope` with 0 in place of 16 (band 1, b=1000):
+   G(A+n)-G(A)-sum = 1.247811e-1 > 0 -> FAILS; constant 1/4 holds here (my bound G'(B)-G'(A) <= 1/4).
+M3 `ends` with 2 replaced by 7/5: search b = N/1000, 20 <= b <= 2000, band 1 and band 2.
+   instance: 4021/200 (q=3/2): loss 1.400313351 > 7/5 -> FAILS. Largest loss seen 1.432315730; my supremum 2/5*2+19/50*(3/4+1) = 293/200 (< 2: room 0.535).
+M4 `Band` without `gap`: rounded (Inward) must fail.
+   q=3/2, u=v=4/9, b=41/2: A=ceil(bu)=10, floor(bv)=9, Inward=False -> FAILS (A+n<=bv false with natural subtraction n=0).
+M5 `rounded` with 20 <= b weakened to 9 <= b (gap exactly 1/10 allowed):
+   q=3/2, u=61/180, v=79/180: Band=True; bu=61/20, bv=79/20; Inward=False -> FAILS.
+   with 10 <= b (grid N/100, u = a/1000): all Inward = True: 20 has room (width b/10 >= 1 suffices).
+M6 bands across the split: Band(3/2, 1/4, 1/2) and Band(2/3, 1/4, 199^3/200^3):
+   Band(3/2,1/4,1/2) = False (slope at 1/2 = 1.06066 > 1) -> FAILS `last`;
+   Band(2/3,1/4,v2)  = False (slope at 1/4 = 1.05827 > 1) -> FAILS `first`.
+   Band(2/3, 8/27, 1) = True: piece 2 could run to t = 1 (slope 2/3 there): room.
+M7 outward rounding A=floor(bu), B=ceil(bv): Inward.low/high must fail (b=1000, band 1):
+   bv = 4000/9, ceil = 445 > bv -> `high` FAILS; (at b=1000, bu = 250 integral: floor = ceil, no failure at that end).
+M8 `lo` and `hi` of Band dropped: cannot fail (implied by `first`/`last`):
+   q=3/2: slope(u) >= 2/3 => u >= 16/81 > 1/8; slope(v) <= 1 => v <= 4/9 <= 1.
+   q=2/3: slope(u) <= 1 => u >= 8/27 > 1/8; slope(v) >= 2/3 => v <= 1.  ROOM (redundant hypotheses).
+M9 `before_exclusions` with 616/1000: the proof's margin
+   c - 1/100 = 332479303/540000000 = 0.6157024 < 0.616: NOT derivable from first_mass at K=10000 (statement itself not decided).
+   0.615: (c - 1/100 - 615/1000) * 4.9e69 = 3.442e+66 >= 146 -> holds; minimal b for the last step: 207854.9
+   the record's coarser 19/50*(dF+dS) = 0.608038: minus 1/100 gives 0.598038 < 0.615 (the 2/5*F' term is needed).

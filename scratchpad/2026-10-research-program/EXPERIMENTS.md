@@ -779,7 +779,590 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
 - **Slips.** The author's first Python run and the referee's first run each ran to a time cap on ivory (300 s, 120 s; one niced
   process each).
 
-## C4.110 Conjecture 4, the first sentence of C4.38 §2.2 with explicit constants, in Lean: for reals A, b and natural n with 1 ≤ b, b/8 ≤ A and A + (n − 1) ≤ b, q = 3/2 or 2/3, natural T ≥ 1 and every circular arc of length l ∈ [0, 1] with any values at its two endpoint classes, the count of the first-level phases b((A + j)/b)^q, j < n, in the arc differs from l·n by at most 11n/T + 700T³√b, and by at most 12b/T once b ≥ (700T⁴)²; no exceptional index (contributed by Lumen; pull request 352, issue 351; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.109, C4.107, C4.72 and C4.73; the first sentence of §2.2 only; no content below b of about 10^14; the positive start not in Lean; nothing about conjecture 4) (2027-01-02; `contrib/lumen/first-level/`, merged `1d8e5e4e`; checks `contrib-checks/pr352/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-01d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-01d.md`)
+## C4.120 Conjecture 4, the local step of C4.38 §2.4 for one long portion: its inward-rounded cut of child units is covered with length at least b·d(a) − 2, and off the exceptional rows it holds at least 0.005b children with two new distinct digits, each again a long portion at the next scale inside its parent, in Lean: a `Portion` is a subinterval of one fast unit P and one slow unit Q with slope in [2/3, 1] on the closed portion and fast length at least d at the slope of its left end; for b ≥ 4 its inward-rounded cut [⌈b(lo − P)⌉, ⌊b(hi − P)⌋) has v − u ≥ b·d(a) − 2, lies inside b·w and is a `Cover` (given bB ≥ 10000 and the row); lo/B is a common reference point; each child of the cut is a `Descendant` (digits i, s_i < b, distinct, outside D ∪ H; its selected span a `Portion` at scale bB with labels bP + i, bQ + s_i, inside b·w); and, under the hypotheses of C4.119's `survivors`, off its E, F, for every portion with those labels, every K with K(a + 16/B) ≤ K − 1 and every H with 1000(K + 2#H) ≤ b, at least 0.005b children, each a `Descendant` (contributed by Lumen; pull request 372, issue 371; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.119 and C4.118; a local step away from slope one: no induction, no count of exceptional rows over the tree; no content below b of about 1.2268·10^103; nothing about conjecture 4) (2027-01-02; `contrib/lumen/long-portions/`, merged `254219c5`; checks `contrib-checks/pr372/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-02/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-02.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (12 theorems and 7 definitions and structures
+  in five modules, namespace `Lumen.LongPortions`, all on the three standard axioms; no `sorry`); NOTES.md, the modules
+  `LPShape`, `LPRound`, `LPCover`, `LPChild`, `LPRecord`, `check.py` and `reproduce.sh` read here, the scripts not run;
+  merged 2027-01-02; claim issue 371 closed as delivered; statements audited twice against the recorded text. Both
+  referees: all twelve theorems proved as stated, given C4.119, C4.118 and the earlier links as their sources state them
+  (the first by reading every line, with its own derivation written first and exact tests; the second from its own
+  derivation written first and its own exact programs); no error, no gap. **A local step**: one portion, outside
+  exceptional rows that depend on D; no induction of §2.4, no count of exceptional rows over the tree, no measure
+  statement at depth above one, no join to the first level. **`branching` has no content below about 1.2268·10^103**;
+  the K-condition forces K ≥ 4 (stated nowhere) and excludes slopes within 1/K + 16/B of one. The geometric statements
+  hold from b ≥ 4 (in fact b ≥ 2) and were tested there. Parents in B/8 ≤ A (as in C4.116). Lean's letters: `Portion q B
+  P Q w` (the seven fields above), `Trim q B b P u v w` (the rounded cut and its length), `Descendant q B b P Q w D H i`
+  (the child and its portion), `children` (C4.119's `fresh` on the cut), `localSlope` (the slope at lo), `beginAt` =
+  ⌈b(lo − P)⌉₊, `endAt` = ⌊b(hi − P)⌋₊. Conjecture 4 is OPEN and nothing here bears on it. **Must not be read as:** the
+  induction of §2.4 or "≫ b^T clean long cells at depth T"; a count of exceptional rows over the tree; a measure
+  statement at depth above one; anything within 1/K + 16/B of slope one; the join to the first level; content at a
+  reachable size; anything on conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 372): `Portion q B P Q w` has the fields `left : ↑P ≤ w.lo`, `right
+  : w.hi ≤ ↑P + 1`, `bottom : ↑Q ≤ height q B w.lo`, `top : height q B w.hi ≤ ↑Q + 1`, `order : w.lo ≤ w.hi`, `slopes :
+  ∀ x ∈ Set.Icc w.lo w.hi, slope q (x / B) ∈ Set.Icc (2 / 3) 1`, `wide : w.lo + depth (localSlope q B w) ≤ w.hi`; `Trim
+  q B b P u v w` has `ordered : u ≤ v`, `stop : v ≤ b`, `left : ↑b * w.lo ≤ origin (↑P) b u`, `right : origin (↑P) b v ≤
+  ↑b * w.hi`, `length : ↑b * depth (localSlope q B w) - 2 ≤ ↑v - ↑u`; `Descendant` has `left`, `right` (the child's fast
+  span inside b·w), `portion : Portion q (↑b * B) (b * P + i) (b * Q + label i) (fast i)`, `first : i < b`, `second :
+  label i < b`, `distinct : i ≠ label i`, `fst_new : i ∉ D ∪ H`, `snd_new : label i ∉ D ∪ H`. (`from_inside`) `Cell q B
+  ↑P → Inside q B (↑P) w → digit (rise q B w) = Q → Portion q B P Q w`. (`cover`) `Portion q B P Q w → Row q (↑P) B b →
+  10000 ≤ ↑b * B → Trim q B b P u v w → Lumen.ChildMatch.Cover q B b P Q u v`. (`descendant`) `Portion → Row → 10000 ≤
+  ↑b * B → 4 ≤ b → i ∈ children q B b P Q w D H → Descendant q B b P Q w D H i`. (`nested`) `Descendant … i → 0 < b → x
+  ∈ Set.Ico (fast i).lo (fast i).hi → x / ↑b ∈ Set.Ico w.lo w.hi`. (`branching`) `(D) → q * p = 1 → Row q (↑P) B b →
+  ↑P + ↑n ≤ B → Row p (↑Q) B b → ↑Q + ↑N ≤ B → 60000 ≤ T → (32 * T ^ 4) ^ 5 ≤ b → ↑D.card ≤ 3 / 10 * ↑b → ∃ E ⊆
+  Finset.range n, ∃ F ⊆ Finset.range N, 2 * ↑T ^ 2 * (↑E.card + ↑F.card) ≤ B ∧ ∀ j ∉ E, ∀ k ∉ F, ∀ w, Portion q B (P +
+  j) (Q + k) w → ∀ (K : ℕ), 0 < K → ↑K * (localSlope q B w + 16 / B) ≤ ↑K - 1 → ∀ (H : Finset ℕ), 1000 * (K + 2 *
+  H.card) ≤ b → 5 / 1000 * ↑b ≤ ↑(children q B b (P + j) (Q + k) w D H).card ∧ ∀ i ∈ children …, Descendant q B b (P +
+  j) (Q + k) w D H i`. The other theorems, in ordinary mathematics: (`wide`) hi ≥ lo + 0.61; (`trim`) for b ≥ 4,
+  (beginAt, endAt) is a `Trim`; (`bounds`) the units lie inside the span; (`normalize`, `scale_at`) the rescaling
+  identities; (`reference`) lo/B and (lo/B)^q lie in the two segments, the local slope in [2/3, 1]; (`at_offset`) each
+  row offset is again a `Row`.
+- **What it stands beside** (both referees): C4.38 §2.4, "there are bℓ + O(1) complete fast units" (as the lower bound
+  b·d(a) − 2), "the at most two partial units at the parent ends cost only O(1)", and the local form of "at least 0.005b
+  clean long children of each nonexceptional clean long parent" (the counts imported from C4.116 to C4.119), with the
+  gluing needed to repeat the step (the children are again portions at the next scale, inside the parent, with their
+  actual labels); and §2.1's last sentence (a slope at one point of the parent, here lo, with tolerance 16/B). Wider:
+  any long portion in place of the record's maximal cell; explicit constants; narrower: only d(a) is used for the count,
+  and the strip near the split is left to claim 373.
+- **Points for the record.** (i) **`Portion`, `Trim`, `Descendant`, `children`, `localSlope`, `beginAt`, `endAt`** as
+  Lean prints them; the quantifier order of `branching`: D and the rows; E, F; then j, k, the portion, K, H. (ii)
+  **`Portion`** is any subinterval of one fast and one slow unit with fast length ≥ d at its own left end: wider than
+  the record's maximal cell; the slope band is on the whole closed portion. (iii) **The rounding loss is below 2** (each
+  end strictly below one unit, 0 at an integral scaled end; largest seen 1.9648, least room 0.0019, both referees); b ≥
+  4 has room (true from b ≥ 2). (iv) **The K-condition against the record's strip**: K about √b matches |t − 2/3| ≤
+  b^(−1/2). (v) **`from_inside`** turns C4.114's selected portion into a `Portion` and is used by `descendant` (not part
+  of the cut, as the assignment placed it). (vi) **Limit (j)** with the tests of both reports: the first referee 2,660
+  portions on nine scale pairs, `Cover` on every unit of every cut, 14,594 child units (witness at the unit's start);
+  the second 3,900 portions, 925 endpoint ties, 9,183 witnesses of both kinds at 80 digits; no failure; K ≥ 4 is forced
+  and stated nowhere. (vii) **Mutants and controls**: −1 in place of −2 fails on 711 portions; b = 1 fails, b = 2 and 3
+  hold; outward rounding, `top` dropped, `right` dropped, the slope band at lo only (for q = 3/2), `wide` weakened to
+  1/2, the closed index range and the K-condition without 16/B fail; the controls of `check.py` reproduced by both (77,
+  123, 35, 8, 192, 252); the notes' control on outward rounding tests only the fast ends, where it fails by construction
+  (the slow cover fails on 5 of the 192, the first referee; 70 of 2,096 on its larger sample). (viii) **Dependence**:
+  C4.119 (`survivors`, `fresh`), C4.118 (`Cover`, `fast`, `label`, `index_cast`, `cell`, `chosen`, `label_spec`), C4.117
+  (`kept`, `Block`), C4.116 (`Row`, `segment`, `origin`, `scale_pos`), C4.114 (`Span`, `digit`, `Inside`, `rise`,
+  `height_mono`), C4.112 (`Cell`, `width` and the power definitions); without C4.119's `survivors` only `branching`
+  falls. Not checked by either: the imported statements' proofs; `branching` within its range. The compile report agrees
+  with both readings.
+
+## C4.119 Conjecture 4, the same-pair repeats and the reuse of earlier digits among the children of one covered cut of C4.38 §2.4, away from slope one, in Lean: on a covered cut (C4.118's `Cover`) with K·slope ≤ K − 1 on the closed cut (`Away`), two repeats (children whose slow label equals the fast digit) lie less than K apart and there are at most K of them; for every finite history H, #both ≤ #fresh + K + 2#H; 1000(K + 2#H) ≤ b and #both ≥ 0.006b give #fresh ≥ 0.005b; and, under the hypotheses of C4.118's `matched`, with the same exceptional sets E, F, for every covered cut with a common reference of slope a, every K > 0 with K(a + 16/B) ≤ K − 1 and every H with 1000(K + 2#H) ≤ b: #fresh ≥ 0.005b (contributed by Lumen; pull request 370, issue 369; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.118; away from slope one: not the strip near the split; no content of the count below b of about 1.2268·10^103; nothing about conjecture 4) (2027-01-02; `contrib/lumen/child-repeats/`, merged `c03d46f2`; checks `contrib-checks/pr370/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-02/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-02.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (11 theorems and 4 definitions in five
+  modules, namespace `Lumen.ChildRepeats`, all on the three standard axioms; no `sorry`); NOTES.md, the modules
+  `CRPChord`, `CRPStarts`, `CRPLoss`, `CRPFresh`, `CRPRecord`, `check.py` and `reproduce.sh` read here, the scripts not
+  run; merged 2027-01-02; claim issue 369 closed as delivered; statements audited twice against the recorded text. Both
+  referees: all eleven theorems proved as stated, given C4.118 and the chain below it as their sources state them (the
+  first by reading every line, with its own derivation written first and exact tests; the second from its own derivation
+  written first and its own programs with the exact `Long`); no error, no gap. **Away from slope one (under `Away`)**:
+  near t = 2/3 no admissible K exists and it says nothing (a band of width about (4/3)(1000/b + 16/B), 1.355·10^(−3) at
+  b = B = 10⁶, the second referee); the record's strip |t − 2/3| ≤ b^(−1/2) and its count of lost children are replaced
+  by the hypothesis, not proved (claim 373). **`survivors` has no content below about 1.2268·10^103**; the local
+  statements have content from b = 4000 (K ≥ 4 is forced by the slope band) and were tested with the exact predicate.
+  Parents in B/8 ≤ A (as in C4.116). Lean's letters: `Away q B b P u v K` (K·slope ≤ K − 1 on the closed cut [bP + u,
+  bP + v]), `cut P b u v`, `repeats` (the children of `both` with label = index), `fresh` (the children of `both` with two
+  distinct new digits outside H). Conjecture 4 is OPEN and nothing here bears on it. **Must not be read as:** that the
+  within-pair repeats of §2.4 are handled in full; the strip, its parent count or the O(√b) bound; the cuts; the
+  induction; content of `survivors` at a reachable size; anything on conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 370): `Away q B b P u v K` = ∀ t ∈ cut P b u v, ↑K *
+  Lumen.CurvedUnits.slope q (t / (↑b * B)) ≤ ↑K - 1, cut P b u v = [bP + u, bP + v]; `repeats q B b P Q D u v` = {i ∈
+  Lumen.ChildMatch.both q B b P Q D u v | label q B b P Q i = i}; `fresh q B b P Q D H u v` = {i ∈ both q B b P Q D u v
+  | label i ≠ i ∧ i ∉ H ∧ label i ∉ H}. (`repeat_count`) `Cover q B b P Q u v → Away q B b P u v K → 0 < K → ∀ (D :
+  Finset ℕ), (repeats q B b P Q D u v).card ≤ K`. (`loss`) the same hypotheses give `∀ (D H : Finset ℕ), (both q B b P Q
+  D u v).card ≤ (fresh q B b P Q D H u v).card + K + 2 * H.card`. (`local_count`) with `1000 * (K + 2 * H.card) ≤ b` and
+  `6 / 1000 * ↑b ≤ ↑(both …).card`: `5 / 1000 * ↑b ≤ ↑(fresh …).card`. (`survivors`) the hypotheses and exceptional sets
+  of C4.118's `matched`, through `↑b * depth a - 2 ≤ ↑v - ↑u`, then `∀ (K : ℕ), 0 < K → ↑K * (a + 16 / B) ≤ ↑K - 1 → ∀
+  (H : Finset ℕ), 1000 * (K + 2 * H.card) ≤ b → 5 / 1000 * ↑b ≤ ↑(fresh q B b (P + j) (Q + k) D H u v).card`. The other
+  theorems, in ordinary mathematics: (`normalized`) the cut lies in the parent's segment; (`away_of_anchor`) K(a + 16/B)
+  ≤ K − 1 gives `Away`; (`rises`) K·Δheight ≤ (K − 1)Δx on the cut; (`front`) digit ≤ lo < digit + 1/2 for a fitting
+  span; (`starts`) the starts of repeats lie in the first halves of both their cells; (`distance`) repeats i < j satisfy
+  j < i + K; (`new_digits`) fresh children have floors bP + i and bQ + label, distinct digits outside D ∪ H.
+- **What it stands beside** (both referees): C4.38 §2.4, second paragraph: "at most 4j more long children reuse a
+  previous digit, by uniqueness per coordinate" (here 2#H for any finite H: the record's 4j at #H = 2j, explicit
+  constant, wider), the within-pair sentences (the chord argument with the slope gap 1/K in place of |(t² − t³)′| ≫
+  b^(−1/2): narrower, the strip left out), and "this leaves at least 0.005b clean long children" (from C4.118's 0.006b,
+  under 1000(K + 2#H) ≤ b). §2.2's first-level sentence on the same-pair repeat is C4.114's `digits`, not here.
+- **Points for the record.** (i) **`Away`, `cut`, `repeats`, `fresh`** as Lean prints them; the quantifier order of
+  `survivors`: E, F before the cut, z, a, K and H (K and H may depend on the parent and the cut, D may not). (ii)
+  **Exactly K**, where the claim says K + O(1); sharp for the half-width facts (the line control of slope 1 − 1/K
+  reaches 32 starts at K = 32, both referees; `distance` tightened to j < i + K − 1 fails on lines and on a power grid,
+  b = B = 400, the first referee); on actual portions at most 0.83K repeats were seen (the second referee; its own bound
+  K(2 − 2δ), δ = a·d(a), is sharper there). (iii) **`survivors` asks K(a + 16/B) ≤ K − 1 at the reference slope**
+  (`away_of_anchor`), not `Away` itself as the assignment read it; K ≥ 4 is forced; the notes write a strict sign where
+  Lean proves the weak one (harmless). (iv) **2#H for any finite H** (the record's 4j at #H = 2j); the factor 2 is
+  needed. (v) **Limit (i) in full** with the tests of both reports: the first referee 44,687 pairs of candidates on
+  power grids at b ≤ 800 (no pair at distance ≥ the least admissible K), the line control; the second 1,693 covered
+  cuts, 34,250 windows, 10,146 cases of `loss`, the 109 cases at b = B = 8000 where `local_count` applies; no failure.
+  (vi) **Mutants**: `Away` dropped (slope one: 100 repeats in 100 units); whole-unit starts in place of first halves;
+  the slow or the fast half width dropped; #H for 2#H; `away_of_anchor` without 16/B: all fail exactly; room: K − 1 in
+  `repeat_count` on the actual objects (the proof cannot give it); not decided: `Away` asked at one end of the cut only;
+  1000 to 999 in `local_count` fails as an implication, its realisability not decided. (vii) **The controls** reproduced
+  by both (400 line comparisons, slope one 100 of 100, 225 and 1,044 row-and-K combinations, 5,076 history checks).
+  (viii) **Dependence**: C4.118 (`Cover`, `fast`, `slow`, `label`, `both`, `chosen`, `digit_eq`, `label_spec`,
+  `injective`, `floors`, `matched`), C4.116 (`Row`, `segment`, `within`, `slopes_close`), C4.114 (`Fits`, `digit`,
+  `rise`), C4.112 (`derivative` and the power definitions); without C4.118's `matched` only `survivors` falls. Not
+  checked by either: the imported statements' proofs; `survivors` within its range. The compile report agrees with both
+  readings.
+
+## C4.118 Conjecture 4, the matching of the fast and slow lists in C4.38 §2.4: on a covered cut the slow labels of the kept children are the actual floors, strictly increasing, the rejected ones inject into the supporting forbidden units of the whole slow row, and at least 0.006b children have both digits allowed off the exceptional rows, in Lean: for q = 3/2 or 2/3, qp = 1, m = bB ≥ 10000 and a cut [u, v) of the fast parent P that is covered (`Cover`: the row of P, v ≤ b, slope in [2/3, 1] on every closed child unit, the slow heights of the child units inside the slow parent unit Q, i.e. in [bQ, bQ + b] at scale bB), the slow label of a kept child is its actual floor minus bQ, below b, strictly increasing; the floors on the selected spans are bP + i and bQ + label; every rejected child (slow label in D) is charged injectively to a unit of C4.116's `bad` over the whole slow row; #both ≥ #kept − #bad; and with C4.117's `joint` (T ≥ 60000, #D ≤ 3b/10, both rows in range), off E, F with 2T²(#E + #F) ≤ B, every covered cut with a common reference point z (z in the fast parent, z^q in the slow one, a = q·z^(q−1) ∈ [2/3, 1]) and v − u ≥ b·d(a) − 2 has #both ≥ 0.006b (contributed by Lumen; pull request 368, issue 367; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.117, C4.116, C4.114 and C4.112; the covered cut, its length and the common reference are hypotheses; no content of the count below b of about 1.2268·10^103; nothing about conjecture 4) (2027-01-02; `contrib/lumen/child-match/`, merged `f86642de`; checks `contrib-checks/pr368/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-02/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-02.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (17 theorems and 6 definitions and structures
+  in five modules, namespace `Lumen.ChildMatch`, all on the three standard axioms; no `sorry`); NOTES.md, the modules
+  `CMTurn`, `CMCover`, `CMLabel`, `CMCount`, `CMJoint`, `check.py` and `reproduce.sh` read here, the scripts not run;
+  merged 2027-01-02; claim issue 367 closed as delivered; statements audited twice against the recorded text. Both
+  referees: all seventeen statements proved as stated, given C4.117, C4.116, C4.114 and C4.112 as their sources state
+  them (the first by reading every line, with its own derivation and exact tests; the second from its own derivation
+  written first and its own exact programs); no error, no gap. **`matched` has no content below about 1.2268·10^103**;
+  the covered cut, its length and the common reference are hypotheses (their construction is C4.120). The inner
+  statements need bB ≥ 10000 only and were tested there in exact arithmetic. Parents in B/8 ≤ A (as in C4.116). Lean's
+  letters: `Cover q B b P Q u v` (the six fields above), `label` (the slow digit minus bQ, natural subtraction, exact),
+  `both` (the kept children with slow label outside D), `rejected` (those with slow label in D). Conjecture 4 is OPEN
+  and nothing here bears on it. **Must not be read as:** the same-pair repeat, the reuse of earlier digits, the
+  construction of the cut, the count of exceptional parents over the tree, the induction, a measure statement; content
+  of `matched` at a reachable size; anything on conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 368): `Cover q B b P Q u v` has the fields `row :
+  Lumen.SlowChildren.Row q (↑P) B b`, `size : 10000 ≤ ↑b * B`, `last : v ≤ b`, `slopes : Lumen.FastChildren.Block q (↑P)
+  B b u v`, `low : ∀ r ∈ Finset.Ico u v, ↑b * ↑Q ≤ height q (↑b * B) (origin (↑P) b r)`, `high : ∀ r ∈ Finset.Ico u v,
+  height q (↑b * B) (origin (↑P) b r + 1) ≤ ↑b * ↑Q + ↑b`; `both q B b P Q D u v` = {r ∈ Lumen.FastChildren.kept q (↑P)
+  B b D u v | label q B b P Q r ∉ D}; `rejected` the same with label ∈ D. (`charge`) `Cover q B b P Q u v → q * p = 1 →
+  ∀ (D : Finset ℕ), (rejected q B b P Q D u v).card ≤ (Lumen.SlowChildren.bad p (↑Q) B b D 0 b).card`. (`count`) the
+  same hypotheses give `↑(kept q (↑P) B b D u v).card - ↑(bad p (↑Q) B b D 0 b).card ≤ ↑(both q B b P Q D u v).card`.
+  (`floors`) for i ∈ both, x in the fast span and y in the slow span (half-open): ⌊x⌋₊ = b * P + i ∧ ⌊y⌋₊ = b * Q +
+  label i ∧ i < b ∧ label i < b ∧ i ∉ D ∧ label i ∉ D. (`matched`) `(D) → q * p = 1 → Row q (↑P) B b → ↑P + ↑n ≤ B → Row
+  p (↑Q) B b → ↑Q + ↑N ≤ B → 60000 ≤ T → (32 * T ^ 4) ^ 5 ≤ b → ↑D.card ≤ 3 / 10 * ↑b → ∃ E ⊆ Finset.range n, ∃ F ⊆
+  Finset.range N, 2 * ↑T ^ 2 * (↑E.card + ↑F.card) ≤ B ∧ ∀ j ∉ E, ∀ k ∉ F, ∀ u v, u ≤ v → Cover q B b (P + j) (Q + k) u
+  v → ∀ z ∈ segment (↑(P + j)) B, z ^ q ∈ segment (↑(Q + k)) B → ∀ a ∈ Set.Icc (2 / 3) 1, slope q z = a → ↑b * depth a -
+  2 ≤ ↑v - ↑u → 6 / 1000 * ↑b ≤ ↑(both q B b (P + j) (Q + k) D u v).card`. The other theorems, in ordinary mathematics:
+  (`turn`) height_p ∘ height_q = id when qp = 1; (`reciprocal`) 1/slope_p(x^q) = slope_q(x); (`supports`) an `Inside`
+  portion gives `Supports` on the slow side; (`index_cast`, `big`, `cell`, `chosen`, `digit_eq`, `in_slow`);
+  (`label_spec`) digit(slow) = bQ + label, label < b; (`ordered_labels`, `injective`) the labels increase strictly;
+  (`witness`) a kept child makes its slow unit `Supports`.
+- **What it stands beside** (both referees): C4.38 §2.4, first paragraph ("counting instead from the slow side, at most
+  (3b/10)p_a/a + o(b) have a forbidden slow digit", as an injection into C4.116's count; "subtraction leaves at least
+  b·p_a/100 + o(b)", as 0.006b; "the at most two partial units at the parent ends cost only O(1)": on the slow side
+  replaced by the whole row), and §2.1's "two long cells cannot use the same whole grid index of either power", for the
+  children of one cut in the slow coordinate, with floors at boundaries; explicit constants; narrower (covered cuts
+  only).
+- **Points for the record.** (i) **`Cover`, `label`, `both`, `rejected`** as Lean prints them (the slow heights of the
+  child units inside the slow parent unit Q, not "inside the slow parent cell" as the assignment read it). (ii) **The
+  whole slow row in `charge`** is wider and is the right form: restricted to the slow units wholly inside the image of
+  the cut it fails (70 of 864 and 202 of 2,412 row-mask checks, the first referee; 56 of 71 cuts, the second). (iii)
+  **`floors`** gives the fast floor on the fast span and the slow floor on the slow span separately, for `both` only; at
+  most one witness per unit in every test, so the choice of witness is immaterial. (iv) **Limit (h)** with the tests:
+  the first referee 3,300 covered rows, 115,474 fast units, 81,504 kept, 29,700 row-mask checks; the second 1,830
+  instances, 41,525 kept, 10,074 rejected; 107 of 107 cuts meet the non-size hypotheses of `matched` together (the
+  second); no failure. (v) **Mutants**: `Cover` without `low` (colliding labels, e.g. two labels 0 at b = B = 216) or
+  without `high`; the power not inverted in `Supports`; scale B in place of bB; all long children in place of kept; the
+  weak half width and the closed floor containment on abstract spans; the required length depth + 1/100: all fail; room:
+  the clipped support, depth(H) in place of depth(1/H); 0.006 raised not decided. (vi) **0.006b** follows from b ≥
+  687,000 in C4.117's arithmetic; the record's asymptotic value is 49b/7500. (vii) **The controls** reproduced by both
+  (4,938 and 18,781 witnesses, 18 integral slow starts, 1,680 row-mask combinations, 8,758 rejected occurrences, 69 and
+  241 missed by the inward restriction). (viii) **Dependence**: C4.117 (`joint`, `kept`, `Block`), C4.116 (`Supports`,
+  `bad`, `Row`, `segment`, `origin`, `within`, `sample_mem`), C4.114 (`Span`, `Fits`, `digit`, `portion`, `rise`,
+  `Inside`, `contained`, `constant_digit`, `ordered`, `height_mono`), C4.112 (`Cell`, `Long` and the power definitions);
+  `matched` is C4.117's `joint` plus `count` and falls with it; the label and charge lemmas stand on C4.114 and C4.116.
+  Not checked by either: the imported statements' proofs; `matched` within its range. The compile report agrees with
+  both readings.
+
+## C4.117 Conjecture 4, the fast-side count of C4.38 §2.4 for one parent and the subtraction as a comparison of two counts, in Lean: for a finite D fixed first, q = 3/2 or 2/3, T ≥ 1, (32T⁴)⁵ ≤ b ≤ B, B/8 ≤ A, A + 1 ≤ B and A + n ≤ B, there is E with 4T²·#E ≤ B such that for every parent j ∉ E, every cut u ≤ v ≤ b on which every unit has slope in [2/3, 1] (`Block`) and every z in the parent with a = q·z^(q−1) ∈ [2/3, 1], the long children with allowed fast digit number at least p_a(v − u − #D) − 12b/T − 64; and, with a second row (its own power, same b, B, D), T ≥ 60000 and #D ≤ 3b/10, there are E, F with 2T²(#E + #F) ≤ B such that off them, for v − u ≥ b·d(a) − 2 and any slow cut, #kept − #bad ≥ 0.006b, `bad` the supporting forbidden slow units of C4.116 (contributed by Lumen; pull request 366, issue 365; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.116, C4.112, C4.111 and C4.109; two cardinalities compared, no matching; no content below b of about 4.06·10^31, for the comparison 1.2268·10^103; nothing about conjecture 4) (2027-01-02; `contrib/lumen/fast-children/`, merged `b39cae8a`; checks `contrib-checks/pr366/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-02/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-02.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (14 theorems and 8 definitions in six modules,
+  namespace `Lumen.FastChildren`, all on the three standard axioms; no `sorry`); NOTES.md, the modules `FAFreeze`,
+  `FAArc`, `FAWeight`, `FAAllowed`, `FAMargin`, `FAPair`, `check.py` and `reproduce.sh` read here, the scripts not run;
+  merged 2027-01-02; claim issue 365 closed as delivered; statements audited twice against the recorded text. Both
+  referees: `allowed_lower`, `lower`, `joint` and every intermediate statement proved as stated, given C4.116, C4.112,
+  C4.111 and C4.109 as their sources state them (the first by reading every line, with its own derivation written first
+  and exact certificates; the second from its own derivation written first, step for step the contributed route, and its
+  own programs); no error, no gap. **`joint` is a comparison of two counts and matches no children**; its two rows are
+  unrelated in the statement (the second row's power may even equal q). `Block` and the length v − u ≥ b·d(a) − 2 are
+  hypotheses. **No content at a reachable size**: `allowed_lower` from T = 16, b ≥ 2^105 ≈ 4.06·10^31; `joint` from
+  (32·60000⁴)⁵ ≈ 1.2268·10^103 (104 digits). The exceptional parents number up to B/(2T²): of order B at fixed T. T is
+  C4.109's tolerance, not the record's depth. Parents in B/8 ≤ A (as in C4.116). Lean's letters: `Block q P B b u v`
+  (every unit of the cut with slope in [2/3, 1] on the closed unit), `kept q A B b D u v` (the long children of the cut
+  with fast digit outside D), `permit D` (the mask of the allowed digits), `success` (the long-child indicator),
+  `gains`. Conjecture 4 is OPEN and nothing here bears on it. **Must not be read as:** a count of surviving children or
+  any matching; the number of complete units in a long parent; repeats; the induction; an exceptional set of size o(B)
+  at fixed T; content at a reachable size; anything on conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 366): `permit D r` = if r ∉ D then 1 else 0; `kept q A B b D u v` =
+  {r ∈ Finset.Ico u v | r ∉ D ∧ Lumen.CurvedUnits.Long (graph q (↑b * B) (origin A b r)) (speed q (↑b * B) (origin A b
+  r))}; `success q A B b r` = the hit of the same unit. (`allowed_lower`) `(D : Finset ℕ) → Lumen.SlowChildren.Row q A B
+  b → A + ↑n ≤ B → 0 < T → (32 * T ^ 4) ^ 5 ≤ b → ∃ E ⊆ Finset.range n, 4 * ↑T ^ 2 * ↑E.card ≤ B ∧ ∀ j ∈ Finset.range n,
+  j ∉ E → ∀ (u v : ℕ), u ≤ v → v ≤ b → Block q (A + ↑j) B b u v → ∀ z ∈ segment (A + ↑j) B, ∀ a ∈ Set.Icc (2 / 3) 1,
+  Lumen.CurvedUnits.slope q z = a → Lumen.Moving.rate a * (↑v - ↑u - ↑D.card) - 12 * ↑b / ↑T - 64 ≤ ↑(kept q (A + ↑j) B
+  b D u v).card`. (`lower`) for one parent j under `Regular b T w (value q A B b j)`, with `Block`, z and a: rate a ·
+  weight w u v − 12b/T − 64 ≤ gains. (`surplus`) the numerical step: 60000 ≤ T, (32T⁴)⁵ ≤ b, a ∈ [2/3, 1], b·d(a) − 2 ≤
+  U, D ≤ 3b/10, the two bounds on f and s give 6/1000·b ≤ f − s. (`joint`) `(D) → Row q A B b → A + ↑n ≤ B → Row p C B b
+  → C + ↑N ≤ B → 60000 ≤ T → (32 * T ^ 4) ^ 5 ≤ b → ↑D.card ≤ 3 / 10 * ↑b → ∃ E ⊆ Finset.range n, ∃ F ⊆ Finset.range N,
+  2 * ↑T ^ 2 * (↑E.card + ↑F.card) ≤ B ∧ ∀ j ∉ E, ∀ k ∉ F, ∀ u v, u ≤ v → v ≤ b → Block q (A + ↑j) B b u v → ∀ l r, l ≤
+  r → r ≤ b → ∀ z ∈ segment (A + ↑j) B, ∀ y ∈ segment (C + ↑k) B, ∀ a ∈ Set.Icc (2 / 3) 1, slope q z = a → slope p y = 1
+  / a → ↑b * depth a - 2 ≤ ↑v - ↑u → 6 / 1000 * ↑b ≤ ↑(kept q (A + ↑j) B b D u v).card - ↑(Lumen.SlowChildren.bad p (C +
+  ↑k) B b D l r).card`. The other theorems, in ordinary mathematics: (`freeze`) a unit of the cut is a `Model` with ε =
+  16/B; (`in_gap`, `arc_bounds`, `arc_length`: 1 − (hi − lo) = p_a − 4ε, `accept_eq`: 1 − miss = accept(−2ε));
+  (`minorant`) 1 − miss(value) ≤ success; (`weighted_lower`) (p_a − 64/B)·weight − 12b/T ≤ gains; (`as_kept`,
+  `permit_weight`, `cancellation`).
+- **What it stands beside** (both referees): C4.38 §2.4, first paragraph ("the number of long children is bℓp_a + o(b);
+  those with a forbidden fast digit ≤ (3b/10)p_a + o(b)"; "counting instead from the slow side …"; "subtraction leaves
+  at least b·p_a/100 + o(b)"): here one lower bound for the long children with allowed fast digit (the complement mask),
+  C4.116's `forbidden` for the slow side, and `surplus`, 0.006b against the record's p_a/100·b, only as a difference of
+  two cardinalities; the §2.1 phase set shrunk by 2ε = 32/B at each end, the slope at any point of the parent (wider);
+  `Block` is a hypothesis not in the record's sentences (narrower).
+- **Points for the record.** (i) **`Block`, `kept`, `permit`, `success`, `gains`** as Lean prints them; the quantifier
+  order: D; then E, F; then the parents, the cuts, z, y, a. (ii) **`lower` is for one parent under `Regular`** (no
+  exceptional set inside it); the second row of `joint` needs only the row conditions (no `Block`; its power may equal
+  q); C4.117 uses C4.116's `forbidden`, not `slow_units`. (iii) **The subtraction**: the worst slope is a = 2/3, the
+  margin there b/7500 − 6818/75, nonnegative from b = 681,800 (the proof uses b ≥ 10⁶); T ≥ 45001 would do; the mask
+  bound #D ≤ (3/10 + δ)b holds for δ < 1/12250 (both). (iv) **Limit (g) in full**, as above. (v) **The tests**: the
+  first referee certified every accepted unit `Long` by the definition with the actual slope (3,769 on the notes' grid,
+  40,569 at b = B = 1600), 12 exact ties on actual curves; the second 121,600 units and 364,800 unit-reference pairs at
+  60 digits, no failure of `minorant` or of C4.112's converse. (vi) **Mutants**: the phase test without its 2ε margin,
+  and with the other sign (the necessary test used as a minorant); 0.0062 for 0.006; #D ≤ 0.3001b; v − u ≥ b(d −
+  1/4000); a ≥ 3/5; ε ≤ 1/10 in `arc_bounds`; the full slow charge (leaves only 1/1875); a mask chosen after the parent:
+  all fail; not decided: 64 to 63, 3T² for 2T². (vii) **The second referee's measured #kept − #bad on 28 matched pairs
+  of rows** (D fixed first): 93 to 872 against 0.006b = 9.6 to 60 in 26 pairs; the two resonant parents with a > 0.9997
+  give negative values and must lie in E (information, not a test of the statement). (viii) **The controls** reproduced
+  by both (909 exact margins, the smallest b/7500 at a = 2/3; the full slow charge 1/1875; 5,301 offsets with 2,314 and
+  1,455 acceptances and 1,532 unclassified; 144 mask and cut checks). (ix) **Dependence**: C4.116 (`Row`, `segment`,
+  `drift_bound`, `chord`, `miss`, `Regular`, `good_rows`, `mask_weight`, `bad`, `forbidden` and further lemmas), C4.112
+  (`Model`, `Long`, `hit`, `comparison`, `derivative`), C4.111 (`depth`, `left`, `right`, `rate`, `accept`, `formulas`,
+  `separated`), C4.109 (`all_arcs`, `Grid`, `value`, `Arc`); without C4.116's `forbidden` only `joint` falls; without
+  C4.109 `allowed_lower` and `joint` fall and `lower` stands. Not checked by either: the imported statements' proofs;
+  the end statements within their range. The compile report agrees with both readings.
+
+## C4.116 Conjecture 4, the slow-side count of C4.38 §2.4 for one parent: for one fixed mask and all parents outside a set of at most B/(4T²), the weighted number of complete slow units that support a long portion is at most (p_a/a)·weight + 12b/T + 128/5, in Lean: for q = 3/2 or 2/3, T ≥ 1, (32T⁴)⁵ ≤ b ≤ B, B/8 ≤ A, A + n ≤ B and one mask 0 ≤ w_r ≤ 1 fixed first, there is E with 4T²·#E ≤ B such that for every parent j ∉ E, every cut u ≤ v ≤ b, every z in the closed slow parent and a ∈ [2/3, 1] with q·z^(q−1) = 1/a, Σ w_r·[unit r `Supports`] ≤ (p_a/a)Σ w_r + 12b/T + 128/5; for one parent under `Regular` the same with (8/5)(16/B)Σw_r in place of 128/5; and for w = 1_D at most (p_a/a)#D + 12b/T + 128/5 supporting units of [u, v) in D (contributed by Lumen; pull request 364, issue 363; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.109 and C4.112; supporting slow units, not long children; one fixed mask; no content below b of about 2.15·10^42; nothing about conjecture 4) (2027-01-02; `contrib/lumen/slow-children/`, merged `e73fad74`; checks `contrib-checks/pr364/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-02/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-02.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (26 theorems and 15 definitions and structures
+  in seven modules, namespace `Lumen.SlowChildren`, all on the three standard axioms; no `sorry`); NOTES.md, the modules
+  `SCGap`, `SCFit`, `SCSlope`, `SCGraph`, `SCWeighted`, `SCRecord`, `SCMask`, `check.py` and `reproduce.sh` read here,
+  the scripts not run; merged 2027-01-02; claim issue 363 closed as delivered; statements audited twice against the
+  recorded text. Both referees: the three end statements proved as stated, given C4.109's `all_arcs` and C4.112's
+  `signed_gap` and `derivative` as their sources state them (the first by reading every line, with its own derivation
+  and exact tests; the second from its own derivation written first, line for line the contributed argument, and its own
+  programs); no error, no gap. **It counts supporting complete slow units, not long children**: `Supports` is a
+  relaxation; that an actual long child gives a witness is on paper (checked by both referees; C4.118 proves what it
+  needs); at most one long child per slow unit is not stated. **No content at a reachable size**: against the trivial Σw
+  only from T = 55, b ≥ 2.15·10^42 (a = 1) to T = 601, b about 1.27·10^63 (a = 2/3); `forbidden` against #D = 3b/10 from
+  T = 182 to 2001 (both; the assignment's 6.4·10^29 is C4.109's and understates it). #E ≤ B/(4T²): of order B at fixed
+  T. One mask per E. Complete units only; the partial units at the parent ends are not handled. In C4.116 to C4.120 the
+  range of parents is B/8 ≤ A (the record's slow parent ⌊b^j/8⌋ below it when 8 does not divide b^j). Lean's letters:
+  `Supports Y H` (a witness s ≤ t in [0, 1] with Y(t) ≤ ⌊Y(s)⌋ + 1 and Y(t) − Y(s) ≥ d(1/H(s))), `Regular b T w X`
+  (C4.109's inner clause for one row), `Row q A B b`, `bad q A B b D u v` (the supporting units of [u, v) in D),
+  `Control`, `mask D`. Conjecture 4 is OPEN and nothing here bears on it. **Must not be read as:** a count of long
+  children; the partial units; several masks or both orders at once; §2.4; content at a reachable size; anything on
+  conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 364): `Supports Y H` = ∃ s ∈ unit, ∃ t ∈ Set.Icc s 1, Y t ≤ ↑⌊Y
+  s⌋ + 1 ∧ Lumen.Moving.depth (1 / H s) ≤ Y t - Y s; `Regular b T w X` = ∀ (u v : ℕ), u ≤ v → v ≤ b → ∀ (a l : ℝ), 0 ≤ l →
+  l ≤ 1 → ∀ f, Lumen.PhaseIntervals.Arc a l f → |∑ i ∈ Finset.Ico u v, w i * f (X i) - l * ∑ i ∈ Finset.Ico u v, w i| ≤
+  12 * ↑b / ↑T; `mask D r` = if r ∈ D then 1 else 0; `bad q A B b D u v` = {r ∈ Finset.Ico u v | r ∈ D ∧ Supports (graph
+  q (↑b * B) (origin A b r)) (speed q (↑b * B) (origin A b r))}. (`slow_units`) `Lumen.PhaseIntervals.Grid q A B n b w →
+  0 < T → (32 * T ^ 4) ^ 5 ≤ b → ∃ E ⊆ Finset.range n, 4 * ↑T ^ 2 * ↑E.card ≤ B ∧ ∀ j ∈ Finset.range n, j ∉ E → ∀ (u v :
+  ℕ), u ≤ v → v ≤ b → ∀ z ∈ segment (A + ↑j) B, ∀ a ∈ Set.Icc (2 / 3) 1, Lumen.CurvedUnits.slope q z = 1 / a → cost q
+  (A + ↑j) B b w u v ≤ Lumen.Moving.rate a / a * weight w u v + 12 * ↑b / ↑T + 128 / 5`. (`weighted`) for one parent j
+  under `Regular b T w (value q A B b j)`, slope q z = h ∈ [1, 3/2] and 16/B ∈ [0, 1/100]: cost ≤ (rate(1/h)/(1/h) +
+  8/5·(16/B))·weight + 12b/T. (`forbidden`) for D, `Row q A B b`, A + n ≤ B, 0 < T, (32T⁴)⁵ ≤ b: the same ∃ E, and
+  `↑(bad q (A + ↑j) B b D u v).card ≤ rate a / a * ↑D.card + 12 * ↑b / ↑T + 128 / 5`. The other theorems, in ordinary
+  mathematics: (`miss_arc`, `at_edge`) the open gap (L, R) is an `Arc`; (`width_formula`, `edges`: 0 ≤ L < R ≤ 1,
+  `gap_rate`: 1 − (R − L) = p_a/a + 8ε/5); (`phase`) a witness forces fract Y(0) ≤ L or ≥ R; (`pointwise`) flag ≤ 1 −
+  miss; (`of_grid`, `scale_pos`, `within`, `sample_mem`, `slopes_close`, `drift_bound`: drift ≤ 16/B);
+  (`increasing_graph`, `chord`, `control`); (`good_rows`: `all_arcs` gives `Regular` off E; `at_origin`);
+  (`small_drift`, `weight_bound`, `upper`, `as_count`, `mask_weight`).
+- **What it stands beside** (both referees): C4.38 §2.1, "Conversely in a full slow unit … v ≤ 1 − d or v ≥ 1 + d − 1/a
+  … total length p_a/a", in the necessary direction, with the curved enlargement made explicit (the slope at any point
+  of the parent, tolerance (8/5)(16/B)); §2.3 "the same statement holds in slow units", through C4.109, one mask; §2.4
+  "counting instead from the slow side, at most (3b/10)p_a/a + o(b) have a forbidden slow digit", as a count of
+  supporting complete units of one slow parent.
+- **Points for the record.** (i) **`Supports`, `Regular`, `Row`, `Control`, `bad`, `mask`** as Lean prints them; the
+  quantifier order: the mask; then E (from `all_arcs`, depending on q, A, B, n, b, T and the mask only); then the
+  parent, the cut, z and a. (ii) **The two-branch phase test**, margins 3ε/10 and 13ε/10, the arc p_a/a + 8ε/5 with ε =
+  16/B, 128/5 = (8/5)·16; 8/5 is sharp for the abstract `Control` (both edges attained), the drift constant 16 is loose
+  (32/9 is the true bound). (iii) **The reference at any z of the closed slow parent** (wider than the parent's left
+  end); for q = 3/2 the statement is empty on parents with z < 4/9 (slope below 1); `weighted` has no hypothesis T ≥ 1
+  (at T = 0, `Regular` is equality). (iv) **Limit (f)** with the sizes above. (v) **The tests**: the line tests with
+  their 102 ties; the first referee's 16,467 supported units on ten real parents, 10,460 of them with the witness only
+  in a later cell; the second referee's 191,320 slow units on the true graphs and its comparison with the record's cells
+  on 65,662 slow units (agreement on all; 24,457 disagreements with the other power); no violation. (vi) **Mutants**:
+  the drift margin dropped; the closed arc and strict edges; the later-cell branch dropped; 13/10 to 12/10; 3/10 to
+  2/10; ε ≤ 1/50 in `edges`; the slopes to 8/5; the drift 16 to 3: all fail exactly; room: 2/3 ≤ a or a ≤ 1 dropped; not
+  decided: 127/5, and 8/5 lowered in the end statement. (vii) **The controls** of `check.py` reproduced by both (10,302
+  line tests, 102 ties, the drift control, the curved witnesses at b = 6000: 440 and 631). (viii) **Dependence**: C4.109
+  (`all_arcs`, `Arc`, `Grid`, `value`), C4.112 (`signed_gap`, `derivative` and definitions; not `Long`, `Piece`,
+  `count`), C4.111 (`depth`, `rate`), C4.107 (`domain`, `pos`); without C4.109 `good_rows`, `slow_units`, `forbidden`
+  fall and `weighted` stands; without C4.112 `drift_bound`, `control`, `weighted`, `upper`, `slow_units`, `forbidden`
+  fall and the phase lemmas stand. Not checked by either: C4.109, C4.112 and their proofs; the end statements within
+  their range. The compile report agrees with both readings.
+
+## C4.115 Conjecture 4, the start of C4.38 §2 at depth one in continuous measure, in Lean: for natural b ≥ 4.9·10^69 and every finite Z with #({0, …, b − 1} \ Z) ≤ 3b/10, the depth-one event E = `Lumen.GridStart.clean b 1 Z` of C4.97 on [1/2, 199/200) (the first letters ⌊bt²⌋, ⌊bt³⌋ distinct and in Z) has Lebesgue measure at least 3/800, share at least 1/132 of the band, and for every real ξ and N ≥ 3200b at least 1/200 of the grid points (j + ξ)/N of the band lie in it; the same for Z ⊆ {0, …, b − 1} with 10#Z ≥ 7b; each clean cell gives an interval of length above 1/(4b) (contributed by Lumen; pull request 362, issue 361; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.114, C4.113, C4.112, C4.106, C4.103 and C4.97; depth one only: not the input of C4.106; nothing below 4.9·10^69 proved; nothing about conjecture 4) (2027-01-02; `contrib/lumen/first-volume/`, merged `b110906b`; checks `contrib-checks/pr362/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-02/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-02.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (17 theorems and 4 definitions and structures
+  in six modules, namespace `Lumen.FirstVolume`, all on the three standard axioms; no `sorry`); it imports `FCClean` of
+  C4.114 and `GDStart` of C4.106; NOTES.md, the modules `FVEnds`, `FVInterval`, `FVLength`, `FVEvent`, `FVMass`,
+  `FVGrid`, `check.py` and `reproduce.sh` read here, the scripts not run; merged 2027-01-02; claim issue 361 closed as
+  delivered; statements audited twice against the recorded text. Both referees: all seventeen theorems proved as stated,
+  given C4.114, C4.113, C4.112, C4.106 and C4.97 as their sources state them (the first by reading every line, with its
+  own derivation written first and exact tests; the second from its own derivation written first and its own exact
+  programs); no error, no gap. **The start at depth one only.** It does NOT discharge the hypothesis of C4.106's
+  `continuous_input`, which needs the continuous bound at depth ⌈100/γ⌉ (above 80,000). Nothing is proved below
+  4.9·10^69, a threshold of the chain, not of the statement: the second referee's exact minima of vol(E) over all
+  alphabets at b = 8 to 20 (0.0762 to 0.1423) and certified bound 0.0623 at b = 10³ to 10⁶ are observations; its own
+  union-bound route (vol(E) ≥ 0.0623, threshold a few hundred) is a referee's sketch with a numerical check, not a
+  result of the record. Lean's letters: `Point B x y` (the inverse image of a span end: root in [1/2, 199/200], B·root²
+  = x, B·root³ = y), `interval B e` (the half-open t-interval of a pool element), `omitted b Z` = {0, …, b − 1} \ Z.
+  Conjecture 4 is OPEN and nothing here bears on it. **Must not be read as:** a start at any T > 1; that
+  `continuous_input` of C4.106 is discharged or that its hypothesis holds; §2.3, §2.4; anything below 4.9·10^69 as
+  proved; anything on conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 362): `Point B x y` has the fields `low : 1 / 2 ≤ root B x`, `high
+  : root B x ≤ 199 / 200`, `square : B * root B x ^ 2 = x`, `cube : B * root B x ^ 3 = y`, root B x = √(x/B); `interval
+  B e` = Set.Ico (root B (Lumen.FirstClean.sq B e).lo) (root B (Lumen.FirstClean.sq B e).hi); `omitted b Z` =
+  Finset.range b \ Z. (`volume_lower`) `∀ {b : ℕ} {Z : Finset ℕ}, Lumen.FirstMass.threshold ≤ ↑b → ↑(omitted b Z).card ≤
+  3 / 10 * ↑b → 3 / 800 ≤ MeasureTheory.volume.real (Lumen.GridStart.clean b 1 Z)`. (`first_fraction`) the same
+  hypotheses give `1 / 132 ≤ Lumen.GridStart.fraction b 1 Z`. (`grid_fraction`) with `3200 * ↑b ≤ N` and any ξ: `1 / 200
+  ≤ ↑(Lumen.GridRows.good b 1 Z N ξ).card / ↑(Lumen.GridRows.wide N ξ).card`. (`alphabet`) `threshold ≤ ↑b → Z ⊆
+  Finset.range b → 7 * b ≤ 10 * Z.card →` both fraction bounds. The other theorems, in ordinary mathematics:
+  (`from_square`, `inverse`, `from_cube`, `points`) both ends of every span are `Point`s; (`trace_pair`) t in the
+  interval gives t ∈ [1/2, 199/200) with Bt² and Bt³ in the two spans; (`length_bound`) length > 1/(4B); (`disjoint`)
+  intervals of distinct tags are disjoint; (`at_zero`) letter b 0 x = ⌊bx⌋₊; (`event_one`) distinct first digits in Z
+  give the depth-one event; (`inside`, `interval_mass`, `mass_sum`: #clean·(1/(4b)) ≤ vol); (`omissions`) 10#Z ≥ 7b
+  gives #omitted ≤ 0.3b.
+- **What it stands beside** (both referees): C4.38 §2, first paragraph ("for every fixed T … any alphabet omitting at
+  most 3b/10 letters gives probability bounded below by a positive constant depending only on T … Use floors at
+  boundaries"), at T = 1 with the explicit constant 1/132 from b ≥ 4.9·10^69; C4.106's `fraction` (vol/(99/200)) and
+  `proportions` (the grid form, C4.38 §3 at T = 1: wider use); C4.97's event at depth one, by definition (letters ⌊bx⌋
+  with the integer part subtracted, no leading-zero question).
+- **Points for the record.** (i) **`Point`, `interval`, `omitted`** as Lean prints them; E is `Lumen.GridStart.clean b 1
+  Z` by definition, letters ⌊bx⌋. (ii) **The chain** 0.015b clean cells × 1/(4b) = 3/800; /(99/200) = 1/132; − 8b/N ≤
+  1/400 gives 67/13200 > 1/200 (margin 1/13200), recomputed by both. (iii) **The length**: the claim's rule names
+  1/(6b); the contribution proves 1/(4b), strict, with about 2 % room (the second referee's model of the units: least
+  0.2551/b, near the right end of the cube-fast piece; the first: the sharp constant of the route is 50/199). (iv)
+  **Limit (e) in full**, as above; `start` of C4.106 at T = 1 would follow (α = 1/264, N ≥ 2112b) and is not stated. (v)
+  **Mutants**: the omission bound 0.717b (E empty, at b = 4.9·10^69 itself); `alphabet` without Z ⊆ {0, …, b − 1}; N ≥ 5
+  or N ≥ b/2 in `grid_fraction`; 3/800 raised to 18/100; the length 1/(3.97b); the closed right end; the half width 1/4:
+  all fail exactly; room: 1/200 raised to 1/132; not decided: N ≥ 3000b, 1/197. (vi) **The controls** reproduced by both
+  (822,124 grid points, 15 digit ties, 84 checks over 21 grids, least share 0.2522 at b = 8); the second referee tested
+  a model of the cells, not the Lean pool (its offset is a choice, not computable). (vii) **Dependence**: C4.114
+  (`clean_count`, `good`, `bounds`, `separate`, `allowed`, `constant_digit`, `large`), C4.113 (`threshold`,
+  `square_cube`, `cube_square`), C4.112 (`height`), C4.106 (`band`, `in_band`, `clean`, `finite_volume`, `fraction`,
+  `proportions`; not `start`, not `continuous_input`), C4.103 (`good`, `wide`), C4.97 (`event`, `written`). (viii) **The
+  compile**: built in the folder of C4.103 to C4.106 with C4.41's compiled closure on the search path read only, as at
+  C4.106 (one of those modules is not in the working copy and is not quoted; C4.41's extracted statement file not
+  regenerated or quoted). Not checked by either: C4.114 and the chain below it; anything at b ≥ 4.9·10^69 beyond closed
+  forms. The compile report agrees with both readings.
+
+## C4.114 Conjecture 4, the first level of C4.38 §2.2 with the forbidden digits: on the pool of long cells the two digits are distinct with injective labels across the split, a mask D costs at most 2#D, and at least 0.015b clean long cells remain when #D ≤ 3b/10 and b ≥ 4.9·10^69, in Lean: for real b ≥ 10000, on the pool of long cells of C4.113 (one chosen long portion per whole fast unit of the two pieces), the cube digit is below the square digit and the square digit below b (no same-pair repeat at the first level); each label is injective on the whole pool, across the split; both floors are constant on the half-open spans, each of width above 1/2; for every finite D, #first + #second ≤ #clean + 2#D; and for b ≥ 4.9·10^69 and #D ≤ 3b/10, #clean ≥ 0.015b (contributed by Lumen; pull request 360, issue 359; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.113 and C4.112; counts, not measure; level one only; no content of the count below 4.9·10^69; nothing about conjecture 4) (2027-01-02; `contrib/lumen/first-clean/`, merged `ceda675b`; checks `contrib-checks/pr360/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-02/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-02.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (21 theorems and 17 definitions and structures
+  in six modules, namespace `Lumen.FirstClean`, all on the three standard axioms; no `sorry`); NOTES.md, the modules
+  `FCSpan`, `FCUnit`, `FCBand`, `FCPair`, `FCLabels`, `FCClean`, `check.py` and `reproduce.sh` read here, the scripts
+  not run; merged 2027-01-02; claim issue 359 closed as delivered; statements audited twice against the recorded text.
+  Both referees: every end statement proved as stated, given C4.113 and C4.112 as their sources state them (the first by
+  reading every line, with its own derivation written first and exact enumeration of every successful unit; the second
+  from its own derivation written first and its own exact programs); no error, no gap. **`clean_count` has no content
+  below 4.9·10^69** (inherited from C4.113). The local statements (`digits`, `unique_labels`, `allowed`, `loss`) hold
+  from b ≥ 10000 and were tested there on every successful unit. The pool is the long cells inside whole fast units
+  (cells cut by the split or the outer ends are dropped: narrower). Counts, not measure (the measure is C4.115). The
+  labels are taken at a chosen witness of `Long`; both referees find it unique, so the choice is immaterial. Lean's
+  letters: `pool b` (the tagged union of `first b` and `second b`), `clean b D` (the pool elements with both digits
+  outside D), `Good b s t` (both spans `Fits`, the square span below b, the within-pair gap), `Fits w` (0 ≤ lo, lo + 1/2
+  < hi strict, hi ≤ ⌊lo⌋₊ + 1), `Inside q b x w` (the portion of a long cell), `portion`. Conjecture 4 is OPEN and
+  nothing here bears on it. **Must not be read as:** a measure statement (that is C4.115); levels ≥ 2; content of
+  `clean_count` below 4.9·10^69; anything on conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 360): `pool b` = (Lumen.FirstMass.first b).disjSum
+  (Lumen.FirstMass.second b); `clean b D` = {e ∈ pool b | squareDigit b e ∉ D ∧ cubeDigit b e ∉ D}; `Good b s t` has the
+  fields `square : Fits s`, `cube : Fits t`, `below : s.hi ≤ b`, `separated : t.lo + 1 ≤ s.lo`. (`digits`) `10000 ≤ b →
+  e ∈ pool b → cubeDigit b e < squareDigit b e ∧ ↑(squareDigit b e) < b`. (`unique_labels`) `10000 ≤ b → Set.InjOn
+  (squareDigit b) ↑(pool b) ∧ Set.InjOn (cubeDigit b) ↑(pool b)`. (`loss`) `10000 ≤ b → ∀ (D : Finset ℕ), (first
+  b).card + (second b).card ≤ (clean b D).card + 2 * D.card`. (`clean_count`) `Lumen.FirstMass.threshold ≤ b → ↑D.card ≤ 3 /
+  10 * b → 15 / 1000 * b ≤ ↑(clean b D).card`. The other theorems, in ordinary mathematics: (`constant_digit`, `ordered`,
+  `gap`) digit facts for fitting spans; (`slow_width`) Y r + 1/2 < Y(r + d) under a model with ε = 16/b, b ≥ 10000;
+  (`at_start`, `contained`) a long cell gives an `Inside` portion; (`height_mono`, `bounds`, `before`) the digits
+  increase within a piece; (`left_good`, `right_good`, `good`) every tag is `Good`; (`split_order`) the first piece's
+  digits lie below the second's; (`separate`) distinct tags have distinct digits; (`allowed`) the floors on both
+  half-open spans are the labels, outside D on `clean`; (`banned`, `large`).
+- **What it stands beside** (both referees): C4.38 §2.1 ("its span in each power, in grid units, exceeds 1/2 for large b
+  … consequently two long cells cannot use the same whole grid index of either power, even across the split"), at level
+  one only, and the last sentences of §2.2 ("at most 2(3b/10) are lost to the forbidden set by uniqueness per power", "a
+  same-pair repeat is impossible for large b", "this leaves at least 0.007b long clean cells": here 0.015b, from
+  4.9·10^69, on C4.113's 0.615b); explicit constants; wider (any finite D, real b).
+- **Points for the record.** (i) **`pool`, `clean`, `Good`, `Fits`, `Inside`, `portion`** as Lean prints them; the
+  labels are the actual floors ⌊bt²⌋, ⌊bt³⌋ at every point of the portion (through `allowed`; the pullback to t is on
+  paper). (ii) **No difference** between the notes, the Lean text and the assignment's reading (both referees). (iii)
+  **The loss 2#D is attained** (D = {2503} at b = 10000: a square label of one unit and a cube label of another);
+  `slow_width`: margin 7/3750 at b = 10000, the proof needs b > 7200, the abstract statement's exact threshold is b ≈
+  5875.6 (the second referee's extremal model). (iv) **Limit (d)** with the tests: every successful unit at b = 100 to
+  100000 (the first referee) and at seven bases from 10000 to 216000 (the second), no failure; the local statements on
+  actual units for every b from 20 to 1200 (the second); the exact least #clean over #D = ⌊3b/10⌋ is about 0.066b at b =
+  10⁴ to 2.16·10⁵ (an observation; C4.113's bound is not in force there); for non-integral b "below b" means ≤ ⌈b⌉ − 1.
+  (v) **Mutants**: the weak width in `Fits`; the top bound dropped; 2#D − 1 or #D in `loss`; `slow_width` at b = 5000 or
+  1000; the labels read at the unit's left end; `digits` at b = 3: all fail exactly; 0.016 in `clean_count` not decided.
+  (vi) **The controls** reproduced by both (30 shared-endpoint and 30 weak-width identities, 355 sampled portions, 95
+  fast-only, 119 slow-only, 5 at the split, 2048 masks). (vii) **Dependence**: of C4.113 `successful`, `first`,
+  `second`, `Band`, `squares`, `cubes`, `slow`, `rounded`, `full_piece`, `height_at`, `before_exclusions`; of C4.112
+  `model`, `subunit`, `floors`, `variation`, `width`; without C4.113's `before_exclusions` only `clean_count` falls. Not
+  checked by either: C4.113, C4.112 and their proofs; `clean_count` within its range. The compile report agrees with
+  both readings.
+
+## C4.113 Conjecture 4, the first-level count of long cells of C4.38 §2.2 against the record's integral on the two pieces, in Lean: for natural K ≥ 1 and real b ≥ (700K⁸)², the whole fast units carrying a long cell (C4.112's `Long`) among ⌈b/4⌉ ≤ k < ⌊4b/9⌋ (square fast, q = 3/2) plus those among ⌈8b/27⌉ ≤ k < ⌊(199/200)³b⌋ (cube fast, q = 2/3) number at least (337879303/540000000)·b − 100b/K − 146, the coefficient (about 0.6257024) the exact integral of the record's §2.2; and at least 0.615b for b ≥ (700·10000⁸)² = 4.9·10^69 (contributed by Lumen; pull request 358, issue 357; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.112; a sum of two cardinalities, a lower bound at level one only; no content below b of about 9·10^40; nothing about conjecture 4) (2027-01-02; `contrib/lumen/first-mass/`, merged `07a8e6c7`; checks `contrib-checks/pr358/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-02/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-02.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (21 theorems and 11 definitions and structures
+  in six modules, namespace `Lumen.FirstMass`, all on the three standard axioms; no `sorry`); NOTES.md, the modules
+  `FMEnd`, `FMSum`, `FMBand`, `FMRound`, `FMLower`, `FMRecord`, `check.py` and `reproduce.sh` read here, the scripts not
+  run; merged 2027-01-02; claim issue 357 closed as delivered; statements audited twice against the recorded text. Both
+  referees: both end statements and every inner statement proved as stated, given C4.112's `count` and `model` as their
+  source states them (the first by reading every line, with its own derivation written first and exact tests; the second
+  from its own derivation written first and its own exact programs); no error, no gap. **No content below b of about
+  9·10^40** (K = 160); more than 0.6b only from about 1.35·10^63; 0.615b from 4.9·10^69 (both). The Lean object is a
+  **sum of two cardinalities**, not the size of a union of cells (the units of the two pieces are distinct on paper, not
+  in Lean). A lower bound at level one only. (The computed count at b = 10³ to 4·10⁶ is within 0.1 % of 0.6257b: an
+  observation of the referees, not a statement.) Lean's letters: `Band q u v` (power, 1/8 ≤ u, v ≤ 1, v − u ≥ 1/10, end
+  slopes in [2/3, 1]), `Inward b u v A n` (the inward-rounded units), `successful q b u v` (the units with a long cell),
+  `first b`, `second b` (the two pieces), `threshold` = (700·(10000²)⁴)². Conjecture 4 is OPEN and nothing here bears on
+  it. **Must not be read as:** a count of distinct cells across the split; forbidden digits, uniqueness, repeats;
+  content at a reachable size; anything on conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 358): `Band q u v` has the fields `exponent : power q`, `lo : 1 / 8
+  ≤ u`, `hi : v ≤ 1`, `gap : 1 / 10 ≤ v - u`, `first`, `last` (the slope at u and at v in [2/3, 1]); `Inward b u v A n`
+  has `low : b * u ≤ A`, `high : A + ↑n ≤ b * v`, `low_gap : A < b * u + 1`, `high_gap : b * v < A + ↑n + 1`;
+  `successful q b u v` = {i ∈ Finset.range (units b u v) | Lumen.CurvedUnits.Long (graph q b (↑(start b u) + ↑i)) (speed
+  q b (↑(start b u) + ↑i))}, start = ⌈bu⌉₊, units = ⌊bv⌋₊ − start; `first b` = successful (3 / 2) b ((1 / 2) ^ 2) ((2
+  / 3) ^ 2); `second b` = successful (2 / 3) b ((2 / 3) ^ 3) ((199 / 200) ^ 3); `threshold` = (700 * (10000 ^ 2) ^ 4) ^ 2.
+  (`first_mass`) `∀ {K : ℕ} {b : ℝ}, 0 < K → (700 * (↑K ^ 2) ^ 4) ^ 2 ≤ b → b * (337879303 / 540000000) - (100 * b /
+  ↑K + 146) ≤ ↑(first b).card + ↑(second b).card`. (`before_exclusions`) `threshold ≤ b → 615 / 1000 * b ≤ ↑(first
+  b).card + ↑(second b).card`. The other theorems, in ordinary mathematics: (`square_cube`, `cube_square`, `sq_slope`,
+  `cb_slope`) the power identities, slopes 3t/2 and 2/(3t); (`squares`, `cubes`) the two bands are `Band`; (`increment`,
+  `telescope`) G(i + 1) − G(i) ≤ slope + 16/b, summed with + 16; (`piece_lower`) (2/5)n + (19/50)ΔG − (50b/K + 71) ≤
+  total; (`band_domain`, `band_slope`, `slow`); (`rounded`) for b ≥ 20 the rounded units are `Inward`; (`full_piece`,
+  `height_at`, `ends`: bw − 2 ≤ (2/5)n + (19/50)ΔG); (`lower`: bw − (50b/K + 73) ≤ mass); (`as_card`, `coefficient`).
+- **What it stands beside** (both referees): C4.38 §2.2, the sentence "dropping the O(1) cells at the outer ends and the
+  split, the number of long cells divided by b tends to ∫_I F′p_a dt ≥ … > 0.608", here as a lower bound with the exact
+  integral (0.6257024 against the record's own bound 0.6080380: correct, wider in the constant) and the ends dropped by
+  inward rounding at an explicit cost, on both pieces (F = t² on [1/2, 2/3], F = t³ on [2/3, 199/200)); the
+  equidistribution enters through C4.112 (and C4.111, C4.110). Narrower: one side of the limit; explicit constant.
+- **Points for the record.** (i) **`Band`, `Inward`, `successful`, `first`, `second`, `threshold`** as Lean prints them;
+  b real (wider). (ii) **The coefficient** 337879303/540000000 = 1543/10800 + 260729303/540000000, recomputed exactly by
+  both. (iii) **146 = 2(64 + 7 + 2)**, loose: about 132 (the second referee) to 143 (the first) would do; the
+  telescoping actual is at most 0.17 against the 16 paid; the rounding loss stays below 39/25 (293/200, the second)
+  against the 2 paid. (iv) **Limit (c)** with the sizes above (the content thresholds: c = 0 at K = 160, c = 0.6 at K =
+  3891, c = 0.615 at K = 9344, b ≈ 1.65·10^69, the first referee; the stated 4.9·10^69 suffices). (v) **The slope is
+  exactly 1 on both sides of the split** (the ranges are [3/4, 1] and [400/597, 1]; 2/3 is never attained), against the
+  assignment's reading (both). (vi) **Mutants**: `increment` without 16/b; `telescope` with 0; `ends` with 7/5 in place
+  of 2; `Band` without its gap; `rounded` at b ≥ 9 or 4; bands across the split; outward rounding: all fail exactly;
+  `Band`'s `lo`, `hi` are redundant (room); 0.616 in `before_exclusions` not decided (not derivable from `first_mass`).
+  (vii) **The rounding tests and the controls** reproduced (1968 inward spans, 29 integral at both ends, 1939 with an
+  end rounding outward, the 18 floating checks with largest loss 1.120427; the first referee: every integer b in [20,
+  20000]; the second: 27,722 rational pairs, 790 ties). (viii) **Dependence**: C4.112's `count`, `subunit`, `model`
+  (`affine`), `signed_gap`, `derivative`, C4.111's `depth`, `rate`, C4.107's `domain`; without C4.112 both end
+  statements fall. Not checked by either: C4.112 and its proof; the end statements within their range. The compile
+  report agrees with both readings.
+
+## C4.112 Conjecture 4, the long cells of C4.38 §2.1 at level one on the actual power graphs: the long-cell indicator between the phase tests at ∓2ε with ε = 16/b, and the count of units with a long cell within 50b/K + 64 of Σp(a), in Lean: under `Model Y F a ε` (Y continuous, strictly increasing on [0, 1], Y(1) ≤ Y(0) + 1, slopes in [2/3, 1], |F − a| ≤ ε, |Y(t) − Y(0) − at| ≤ ε) with ε ≤ 1/20 the indicator of a long cell (left end r at the unit's left end or at a crossing of the slow grid, cutoff d at the slope at r, the slow floor constant on the half-open [r, r + d), r + d ≤ 1) lies between C4.111's tests at −2ε and +2ε; the power units are models with ε = 16/b (from b ≥ 320); and for K ≥ 1, real b ≥ (700K⁸)², real A ≥ b/8, A + n ≤ b and the slope in [2/3, 1] on the closed [A, A + n], the number of units with a long cell is within 50b/K + 64 of Σ(2/5 + (19/50)·slope) (contributed by Lumen; pull request 356, issue 355; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.111; level one, the fast coordinate only; the count has no content below b of about 2.6·10^35; nothing about conjecture 4) (2027-01-02; `contrib/lumen/curved-units/`, merged `11a8d90b`; checks `contrib-checks/pr356/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-02/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-02.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (23 theorems and 13 definitions and structures
+  in six modules, namespace `Lumen.CurvedUnits`, all on the three standard axioms; no `sorry`); NOTES.md, the modules
+  `CUModel`, `CUCells`, `CUCompare`, `CUPowers`, `CUUnit`, `CUPiece`, `check.py` and `reproduce.sh` read here, the
+  scripts not run; merged 2027-01-02; claim issue 355 closed as delivered; statements audited twice against the recorded
+  text. Both referees: `count`, `comparison` and every intermediate statement proved as stated, given C4.111's `stable`
+  as its source states it (the first by reading every line, with its own derivation written first and exact tests; the
+  second from its own derivation written first and its own exact programs); no error, no gap. **`count` has no content
+  at any reachable size**: from K ≥ 72 to 74, b about 2.56·10^35 to 3.96·10^35 (the first referee for q = 2/3, the
+  second for the worst case); on the record's left piece about 4.1·10^42 (the first) to 9.7·10^45 (the second).
+  `comparison` and `unit_bound` have content from b ≥ 320 and were tested there. **Level one, the fast coordinate
+  only**: not the slow-unit test (p_a/a), not the span above 1/2 or the uniqueness of indices, not parents or levels ≥
+  2, not the integral. Lean's letters: `Model Y F a ε` (the seven fields above), `Long Y F` (the long cell), `hit` its
+  indicator, `Piece q b A n` (power, b/8 ≤ A, A + n ≤ b, slope in [2/3, 1] on the closed [A, A + n]), `Cell q b x` (one
+  unit). Conjecture 4 is OPEN and nothing here bears on it. **Must not be read as:** the slow-unit test, span or
+  uniqueness of indices, parents, levels ≥ 2, the integral; content of `count` at a reachable size; anything on
+  conjecture 4 beyond "open".
+- **The statement** (the compile report's section on 356): `Model Y F a ε` has the fields `cont : ContinuousOn Y unit`,
+  `grows : StrictMonoOn Y unit`, `span : Y 1 ≤ Y 0 + 1`, `slopes : ∀ t ∈ unit, 2 / 3 ≤ F t ∧ F t ≤ 1`, `ref : 2 / 3 ≤ a
+  ∧ a ≤ 1`, `drift : ∀ t ∈ unit, |F t - a| ≤ ε`, `affine : ∀ t ∈ unit, |Y t - (Y 0 + a * t)| ≤ ε`, unit = [0, 1]; `Long
+  Y F` = ∃ r ∈ unit, (r = 0 ∨ Y r = ↑⌊Y r⌋) ∧ r + Lumen.Moving.depth (F r) ≤ 1 ∧ ∀ t ∈ Set.Ico r (r + Lumen.Moving.depth
+  (F r)), ⌊Y t⌋ = ⌊Y r⌋; `hit Y F` = if Long Y F then 1 else 0. (`comparison`) `Model Y F a ε → ε ≤ 1 / 20 →
+  Lumen.Moving.accept (-(2 * ε)) a (Y 0) ≤ hit Y F ∧ hit Y F ≤ Lumen.Moving.accept (2 * ε) a (Y 0)`. (`count`) `Piece q
+  b A n → 0 < K → (700 * (↑K ^ 2) ^ 4) ^ 2 ≤ b → |∑ i ∈ Finset.range n, indicator q b A i - ∑ i ∈ Finset.range n,
+  Lumen.Moving.rate (slopes q b A i)| ≤ 50 * b / ↑K + 64`, with `indicator` the hit at the unit A + i and `slopes q b A
+  i` = q((A + i)/b)^(q−1). The other theorems, in ordinary mathematics: (`width`) 0.61 ≤ d ≤ 0.76; (`depth_gap`,
+  `depth_mem`, `variation`) the threshold moves by at most ε; (`floors`, `cases_long`) the two kinds of left end;
+  (`phase_error`) |Y(d(F0)) − (Y0 + a·d(a))| ≤ 2ε; (`necessary`, `sufficient`) the two directions of the comparison;
+  (`signed_gap`, `derivative`, `location`, `local_gap`, `step`) the slope of the powers is monotone and 16-Lipschitz on
+  [1/8, 1]; (`model`) a `Cell` gives a `Model` with ε = 16/b; (`unit_bound`) for b ≥ 320, accept(∓32/b) brackets hit;
+  (`subunit`, `slope_trend`, `slope_range`).
+- **What it stands beside** (both referees): C4.38 §2.1, the definition "a cell J is long if its fast span is at least
+  d(a(t_J)), with t_J its left endpoint" at j = 1 (both kinds of left end, the cutoff at the left end of the particular
+  cell, half-open, equality counting as long), the phase condition (the exact case ε = 0 of `comparison`), and "these
+  formulas apply to the curved grids up to a vanishing enlargement or shrinkage", here with the explicit margin 32/b;
+  with C4.111, the count sentence of §2.2 before the integral (that is C4.113). At most one long cell per unit (d ≥
+  61/100 > 1/2), so units count long cells.
+- **Points for the record.** (i) **`Model`, `Long`, `hit`, `Piece`, `Cell`** as Lean prints them; F need not be Y's
+  derivative in `Model`. (ii) **The constants have room**: 2ε could be (29/20)ε (the second referee's adversarial family
+  reaches 1.4407; the factor 1 fails); 16/b could be 32/(9b) (the true curvature bound); 64 could be 56 (n ≤ 7b/8); ε ≤
+  1/20 is not needed for the truth, only for the proof's choice of t = 1 − d(a) − ε (both). (iii) **`Piece` asks A + n ≤
+  b** (C4.111's window asks A + (n − 1) ≤ b): needed for the last unit. (iv) **Limit (b)** with the tests of both
+  reports: every unit of both slope windows at b = 490000 and further windows (the first referee, at 60 digits, and at b
+  = 10^6 with exact integer phases); 667,245 actual units in exact arithmetic at b = 324 to 490050 (the second), with
+  the hit differing from the zero-margin test once; no violation of the ±32/b sandwich. (v) **Mutants**: margin ε in
+  place of 2ε; the closed cell [r, r + d]; the strict end condition r + d < 1; the end condition dropped; the slope
+  floor 2/5; the drift 3/b in `model`: all fail exactly. (vi) **The controls** reproduced by both (13,988 exact
+  quadratic cases, 318 differing from the zero-margin test, the failed shortcut a = 3/4, h = 1/40, u = 187/400). (vii)
+  **Dependence**: C4.111's `stable` for `count`; by name also C4.107 (`domain`, `pos`, `powers`, `slope_ratio`, `ord1`),
+  C4.110 (`Window`, `sample`) and C4.72 (`point`); without C4.111 `comparison`, `model`, `unit_bound` stand and `count`
+  falls. Not checked by either: C4.111 and its proof; `count` within its range. The compile report agrees with both
+  readings.
+
+## C4.111 Conjecture 4, the count of first-level phases against thresholds that move monotonically with the slope (C4.38 §2.1 and §2.2), within 50b/K for b ≥ (700K⁸)², in Lean: for natural K ≥ 1, real b ≥ (700K⁸)², a window b/8 ≤ A, A + (n − 1) ≤ b, q = 3/2 or 2/3, any weakly monotone slopes a_i ∈ [2/3, 1] (either direction) and |z| ≤ 1/10, the number of i < n with {b((A + i)/b)^q} ≤ 1 − a_i·d(a_i) + z or ≥ 1 − a_i(1 − d(a_i)) − z (both weak; d(a) = 31/100 + 3/(10a)) is within 50b/K of Σ(2/5 + 19a_i/50 + 2z); any f between the tests at −z and +z sums to within 50b/K + 2zn of Σ(2/5 + 19a_i/50); and, generically, monotone thresholds cost (K + 1)E + n/K under a fixed-threshold count with error E on every cut (contributed by Lumen; pull request 354, issue 353; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.110; an arbitrary monotone slope sequence, not tied in Lean to the curve; no content below b of about 10^34; nothing about conjecture 4) (2027-01-02; `contrib/lumen/moving-thresholds/`, merged `fd9d207b`; checks `contrib-checks/pr354/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-02/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-02.md`)
+
+- **Limits first.** Proved in Lean, contributed; compiled here unmodified (17 theorems and 10 definitions in six
+  modules, namespace `Lumen.Moving`, all on the three standard axioms; no `sorry`); NOTES.md, the modules `MTCuts`,
+  `MTBands`, `MTTest`, `MTBound`, `MTCount`, `MTRobust`, `check.py` and `reproduce.sh` read here, the scripts not run;
+  merged 2027-01-02; claim issue 353 closed as delivered; statements audited twice against the recorded text. Both
+  referees: all seventeen theorems proved as stated, given C4.110's `first_level`, `population` and `large_scale` as
+  their source states them (the first by reading every line, with its own derivation written first and exact tests; the
+  second from its own derivation written first and its own exact programs); no error, no gap. **No content at any
+  reachable size**: 50b/K is below the trivial bound only from K between 59 and 88 (depending on the slopes and on z), b
+  from about 1.06·10^34 to 6.34·10^36 (the second referee; the first: K ≥ 65, b ≈ 4.98·10^34). The slopes are an
+  arbitrary monotone sequence, not tied in Lean to the curve's slope at the cells; the count is of the raw phase test,
+  not of long cells. **The rule of claim 353 on the mesh cost is met in Lean as 50b/K at each fixed K (of order b); o(b)
+  is on paper only** (K = ⌊(b/700²)^(1/16)⌋: below 227·b^(15/16), the first referee). Lean's letters: `Trend n f`
+  (monotone or antitone on {0, …, n − 1}), `Slopes n a` (2/3 ≤ a_i ≤ 1), `accept z t y` (the two weak phase tests
+  shifted by z), `rate t` = 2/5 + 19t/50 = p, `depth t` = d, `Fixed n x E` (the fixed-threshold count with error E on
+  every cut, both conventions). Conjecture 4 is OPEN and nothing here bears on it. **Must not be read as:** long cells,
+  the integral, forbidden digits; o(b) as a Lean theorem; content at a reachable size; anything on conjecture 4 beyond
+  "open".
+- **The statement** (the compile report's section on 354): `Trend n f` = MonotoneOn f ↑(Finset.range n) ∨ AntitoneOn f
+  ↑(Finset.range n); `Slopes n a` = ∀ i ∈ Finset.range n, 2 / 3 ≤ a i ∧ a i ≤ 1; `accept z t y` = if Int.fract y ≤ left
+  t + z ∨ right t − z ≤ Int.fract y then 1 else 0, left t = 1 − t·depth t, right t = 1 − t(1 − depth t); `rate t` = 2 /
+  5 + 19 / 50 * t; `depth t` = 3 / 10 * (1 + 1 / t) + 1 / 100. (`moving`) `Fixed n x E → Trend n θ → ∀ (c : Bool), (∀ i
+  ∈ Finset.range n, 0 ≤ θ i ∧ θ i ≤ 1) → 0 < K → |∑ i ∈ Finset.range n, (cut c (θ i) (x i) - θ i)| ≤ (↑K + 1) * E + ↑n *
+  (1 / ↑K)`. (`first_count`) `Lumen.FirstLevel.Window A b n → q = 3 / 2 ∨ q = 2 / 3 → Slopes n a → Trend n a → |z| ≤ 1 /
+  10 → 0 < K → (700 * (↑K ^ 2) ^ 4) ^ 2 ≤ b → |∑ i ∈ Finset.range n, accept z (a i) (Lumen.FirstLevel.sample q A b i) -
+  ∑ i ∈ Finset.range n, (rate (a i) + 2 * z)| ≤ 50 * b / ↑K`. (`stable`) the same hypotheses and any f with accept (−z)
+  ≤ f i ≤ accept z give `|∑ f i - ∑ rate (a i)| ≤ 50 * b / ↑K + 2 * z * ↑n`. (`unshifted`) the test at z = 0 written out
+  with ≤ and ≥, the same bound 50b/K. The other theorems, in ordinary mathematics: (`increasing`, `arc_cut`) the cut
+  `cut c t y` = [fract y < t, or c and fract y = t] is monotone in t and an `Arc`; (`fixed_grid`) `first_level` gives
+  `Fixed` with E = 12b/T; (`bin_mono`, `bin_range`, `sandwich`, `consecutive`) each fibre of ⌊Kθ⌋ under a monotone θ is
+  a consecutive range; (`formulas`) left = 0.7 − 0.31t, right = 1.3 − 0.69t; (`separated`) 0 ≤ left + z < right − z ≤ 1;
+  (`shifted_trend`, `split_test`, `band_error`, `two_cuts`) the test as a difference of two cuts, error ≤ 2((K + 1)E +
+  n/K).
+- **What it stands beside** (both referees): C4.38 §2.1, the two phase conditions u ≤ 1 − ad, u ≥ 1 − a(1 − d) with the
+  record's d(a) and p_a = 1 + a − 2a·d(a) = 2/5 + 19a/50 (identical formulas, weak at both ends; that the test is the
+  geometric condition "a portion of fast length ≥ d fits in one slow unit" is the record's mathematics, checked on paper
+  by the second referee, not a Lean theorem), and the sentence of §2.2 "Subdivide into fixed small intervals and then
+  take the mesh to zero", here bins of width 1/K in the cutoff value; wider (any monotone slopes, real A and b),
+  narrower (Σp(a_i) in place of ∫F′p_a, the raw count, not the long cells); the rules of claim 353 (the mesh rule: limit
+  above).
+- **Points for the record.** (i) **`Trend`, `Slopes`, `accept`, `rate`, `depth`, `Fixed`** as Lean prints them; `stable`
+  is stated for |z| ≤ 1/10 (the notes: 0 ≤ z; wider, harmless). (ii) **`moving` is generic** under `Fixed` (arbitrary
+  reals x, any E); C4.110's `first_level` enters in `fixed_grid` (any T) and T = K², E = 12b/K² in `first_count`. (iii)
+  **50 = 2(2·12 + 1)**: two cuts, (K + 1)E ≤ 2K·12b/K², n/K with n ≤ b; both referees' own routes give less (25b/K, the
+  first; (37/3)b/K + 12b/K², the second). (iv) **Limit (a)** with the sizes above; at b = 10^40 the best K gives 0.36b,
+  at 10^60 0.02b. (v) **The tests of the inner statements** on actual phases, exact: the first referee 34,320 exhaustive
+  and 400 random cases of `consecutive`, `sandwich`, `band_error`, `moving`, and the end statement at b = 490000, K = 1
+  (cut windows; the full window not run); the second 5,760 instances of `moving`/`two_cuts` and 10,532 of `band_error`
+  at b = 500 to 4000 with E certified; no failure. (vi) **Mutants**: `Trend` dropped fails (the notes' control, 520 >
+  4505/16; the second referee's own, 494 > 113.05); the strict second sign fails (at u = right(1) = 61/100); |z| ≤
+  11/100 and 3/25 fail (`separated`); the slope ranges [2/5, 1] and [2/3, 8/5] fail; half the sandwich width fails (t =
+  19/20, K = 4); room: slopes in [40/69, 20/19]; not decided: n/(2K), K·E, the constant 49. (vii) **The controls of
+  `check.py`** reproduced (2,772 meshes, 60 two-cut cases, the negative control E = 273/16, bound 4505/16, error 520).
+  (viii) **Dependence**: without C4.110's `first_level` `fixed_grid`, `first_count`, `stable`, `unshifted` fall and the
+  other thirteen stand. Not checked by either: C4.110 and its proof; the end statements within their range. The compile
+  report agrees with both readings.
+
+## C4.110 Conjecture 4, the first sentence of C4.38 §2.2 with explicit constants, in Lean: for reals A, b and natural n with 1 ≤ b, b/8 ≤ A and A + (n − 1) ≤ b, q = 3/2 or 2/3, natural T ≥ 1 and every circular arc of length l ∈ [0, 1] with any values at its two endpoint classes, the count of the first-level phases b((A + j)/b)^q, j < n, in the arc differs from l·n by at most 11n/T + 700T³√b, and by at most 12b/T once b ≥ (700T⁴)²; no exceptional index [2027-01-02: its `first_level` carries C4.111 and through it C4.112 to C4.115] (contributed by Lumen; pull request 352, issue 351; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.109, C4.107, C4.72 and C4.73; the first sentence of §2.2 only; no content below b of about 10^14; the positive start not in Lean; nothing about conjecture 4) (2027-01-02; `contrib/lumen/first-level/`, merged `1d8e5e4e`; checks `contrib-checks/pr352/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-01d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-01d.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified (10 theorems and 2 definitions and structures
   in four modules, namespace `Lumen.FirstLevel`, all on the three standard axioms; no `sorry`); NOTES.md, the modules
@@ -841,7 +1424,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   stand; without C4.73 everything from `curved_mode` on falls. Not checked by either: the proofs of C4.107, C4.109,
   C4.72, C4.73; the end statements within their range. The compile report agrees with both readings.
 
-## C4.109 Conjecture 4, a finite form of the weighted sentence of C4.38 §2.3 for the parents of one scale, one fixed mask, in Lean: for integers T ≥ 1 and b with (32T⁴)⁵ ≤ b ≤ B, reals A, B with B/8 ≤ A and A + n ≤ B, q = 3/2 or 2/3 and one mask 0 ≤ w_r ≤ 1 fixed first, there is E ⊆ {0, …, n − 1} with 4T²·#E ≤ B such that for every parent j outside E, every digit interval [u, v) ⊆ [0, b) and every circular arc of length l ∈ [0, 1] (any values at its endpoint classes) the weighted count of the phases m((b(A + j) + r)/m)^q, m = bB, u ≤ r < v, in the arc is l times the weight of the interval up to 12b/T; in general form, (2ρ + 1/D + 8/(Dρ) + η)·b outside a set with P²·#E·η² ≤ 256D²B for 32D ≤ P, P⁵ ≤ b; and, for nonnegative weights, the discrepancy inequality |hits − l·W| ≤ (2ρ + 1/D + 8/(Dρ))·W + Σ_{0<|k|≤D}|F_k| (contributed by Lumen; pull request 350, issue 349; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.108 and the finite smoother of C4.84 and C4.86; one fixed mask; no content below b of about 6.4·10^29 (2.4·10^19 in the general form); the error absolute against b; not the passage to §2.4; nothing about conjecture 4) (2027-01-02; `contrib/lumen/phase-intervals/`, merged `32e0dea9`; checks `contrib-checks/pr350/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-01d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-01d.md`)
+## C4.109 Conjecture 4, a finite form of the weighted sentence of C4.38 §2.3 for the parents of one scale, one fixed mask, in Lean: for integers T ≥ 1 and b with (32T⁴)⁵ ≤ b ≤ B, reals A, B with B/8 ≤ A and A + n ≤ B, q = 3/2 or 2/3 and one mask 0 ≤ w_r ≤ 1 fixed first, there is E ⊆ {0, …, n − 1} with 4T²·#E ≤ B such that for every parent j outside E, every digit interval [u, v) ⊆ [0, b) and every circular arc of length l ∈ [0, 1] (any values at its endpoint classes) the weighted count of the phases m((b(A + j) + r)/m)^q, m = bB, u ≤ r < v, in the arc is l times the weight of the interval up to 12b/T; in general form, (2ρ + 1/D + 8/(Dρ) + η)·b outside a set with P²·#E·η² ≤ 256D²B for 32D ≤ P, P⁵ ≤ b; and, for nonnegative weights, the discrepancy inequality |hits − l·W| ≤ (2ρ + 1/D + 8/(Dρ))·W + Σ_{0<|k|≤D}|F_k| [2027-01-02: its `all_arcs` carries the slow-side and fast-side counts of one parent (C4.116, C4.117) and through them C4.118 to C4.120] (contributed by Lumen; pull request 350, issue 349; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.108 and the finite smoother of C4.84 and C4.86; one fixed mask; no content below b of about 6.4·10^29 (2.4·10^19 in the general form); the error absolute against b; not the passage to §2.4; nothing about conjecture 4) (2027-01-02; `contrib/lumen/phase-intervals/`, merged `32e0dea9`; checks `contrib-checks/pr350/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-01d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-01d.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified (26 theorems and 15 definitions and structures
   in nine modules, namespace `Lumen.PhaseIntervals`, all on the three standard axioms; no `sorry`); it imports
@@ -994,7 +1577,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   stand. Not checked by either: `pair` and its proof; `power_scale` over all parents at any admissible size. The compile
   report agrees with both readings.
 
-## C4.107 Conjecture 4, the correlation along consecutive parents of two digit columns of e(h·m·x^q), q = 3/2 or 2/3, at short separation, at most 10B/(π|h|(s − r)), in Lean: for reals b, B > 0, h ≠ 0, 0 ≤ r < s ≤ b with 32|h|(s − r) ≤ B, B/8 ≤ A, natural n with A + n ≤ B and m = bB, |Σ_{j<n} e(h·m·((b(A + j) + s)/m)^q)·conj e(h·m·((b(A + j) + r)/m)^q)| ≤ 10B/(π|h|(s − r)); exact curved phases, no linearisation, the first level B = b included (contributed by Lumen; pull request 346, issue 345; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.72; one pair of columns at short separation, no weights, no exceptional set; not a sentence of C4.38 §2.3; nothing about conjecture 4) (2027-01-02; `contrib/lumen/parent-phases/`, merged `4a024c64`; checks `contrib-checks/pr346/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-01d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-01d.md`)
+## C4.107 Conjecture 4, the correlation along consecutive parents of two digit columns of e(h·m·x^q), q = 3/2 or 2/3, at short separation, at most 10B/(π|h|(s − r)), in Lean: for reals b, B > 0, h ≠ 0, 0 ≤ r < s ≤ b with 32|h|(s − r) ≤ B, B/8 ≤ A, natural n with A + n ≤ B and m = bB, |Σ_{j<n} e(h·m·((b(A + j) + s)/m)^q)·conj e(h·m·((b(A + j) + r)/m)^q)| ≤ 10B/(π|h|(s − r)); exact curved phases, no linearisation, the first level B = b included [2027-01-02: its `domain`, `powers` and `slope_ratio` carry C4.112's model of the power units] (contributed by Lumen; pull request 346, issue 345; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.72; one pair of columns at short separation, no weights, no exceptional set; not a sentence of C4.38 §2.3; nothing about conjecture 4) (2027-01-02; `contrib/lumen/parent-phases/`, merged `4a024c64`; checks `contrib-checks/pr346/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-01d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-01d.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified (19 theorems and 12 definitions and structures
   in five modules, namespace `Lumen.ParentPhases`, all on the three standard axioms; no `sorry`); it imports `KLMean` of
@@ -1046,7 +1629,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   `between`, `first_derivative`); without C4.72 `estimate`, `graph`, `correlation`, `pair` fall and the other fifteen
   stand. Not checked by either: C4.72 itself. The compile report agrees with both readings.
 
-## C4.106 Conjecture 4, the start of C4.41 §5 (1) on the shifted grid from a lower bound in continuous measure, with the discretisation error 2b^T − 1 of the clean digit event of C4.97, in Lean: for every natural b ≥ 1 and T ≥ 0, finite alphabet Z, real shift ξ and real N > 0, with E the clean joint digit event of C4.97 at depth T on [1/2, 199/200): E is Lebesgue measurable and the number of good grid points (j + ξ)/N differs from N·vol(E) by at most 2b^T − 1; for N ≥ 5 the proportion of good points among the window's points differs from vol(E)/(99/200) by at most 8b^T/N; hence, for Z ⊆ {0, …, b − 1} with 2T ≤ #Z, a continuous lower bound 2α with 8b^T ≤ αN gives the normalised start α on the grid, in the shape C4.104 and C4.105 assume; and, conditional on that continuous bound for every alphabet with at least 7s digits and on the one-step increments (hypotheses), C4.105's prefix count with its floor L, nothing below b > 2^12800 (contributed by Lumen; pull request 344, issue 343; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.97, C4.103, C4.104 and C4.105; the link to the prefix count conditional: the continuous bound and the one-step increments are hypotheses; nothing about conjecture 4) (2027-01-02; `contrib/lumen/grid-start/`, merged `2a0b6992`; checks `contrib-checks/pr344/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-01d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-01d.md`)
+## C4.106 Conjecture 4, the start of C4.41 §5 (1) on the shifted grid from a lower bound in continuous measure, with the discretisation error 2b^T − 1 of the clean digit event of C4.97, in Lean: for every natural b ≥ 1 and T ≥ 0, finite alphabet Z, real shift ξ and real N > 0, with E the clean joint digit event of C4.97 at depth T on [1/2, 199/200): E is Lebesgue measurable and the number of good grid points (j + ξ)/N differs from N·vol(E) by at most 2b^T − 1; for N ≥ 5 the proportion of good points among the window's points differs from vol(E)/(99/200) by at most 8b^T/N; hence, for Z ⊆ {0, …, b − 1} with 2T ≤ #Z, a continuous lower bound 2α with 8b^T ≤ αN gives the normalised start α on the grid, in the shape C4.104 and C4.105 assume; and, conditional on that continuous bound for every alphabet with at least 7s digits and on the one-step increments (hypotheses), C4.105's prefix count with its floor L, nothing below b > 2^12800 [2027-01-02: its continuous lower bound holds in Lean at T = 1 (1/132, b ≥ 4.9·10^69: C4.115, depth one only); `continuous_input` needs it at depth ⌈100/γ⌉ and stays conditional] (contributed by Lumen; pull request 344, issue 343; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.97, C4.103, C4.104 and C4.105; the link to the prefix count conditional: the continuous bound and the one-step increments are hypotheses; nothing about conjecture 4) (2027-01-02; `contrib/lumen/grid-start/`, merged `2a0b6992`; checks `contrib-checks/pr344/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-01d/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-01d.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified (20 theorems and 6 definitions in seven
   modules, namespace `Lumen.GridStart`, all on the three standard axioms; no `sorry`); it imports `GRRecord` of C4.103
@@ -1696,7 +2279,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   normalisations, the counts (1, 2, 2) (both; the floating-point controls replaced by exact code). Not checked by
   either: the Mathlib lemmas; anything at the record's sizes. The compile report agrees with both readings.
 
-## C4.97 Conjecture 4, display (1) of C4.37, ordinary and stable, on the shifted grid with an explicit constant and threshold, in Lean: for integers b ≥ 2, reals c, γ > 0 with 100γ < min(c, 1 − 4c), T = ⌈100/γ⌉ ≤ d ≤ b/10, real N ≥ b^((1−c+6γ)d), any real ξ and any Z ⊆ {0, …, b − 1} with 4#Z ≥ 3b, with A_i the share of the grid points t = (j + ξ)/N of [1/2, 3/4) whose first i fractional base-b digits of t² and of t³ (floors, leading zeros kept) are 2i pairwise distinct digits of Z, A_d^(s) the same at depth d with both d-digit strings unchanged on the closed [t, t + b^(−s)], real s ≥ 2d, and p_i = (#Z)_(2i)/b^(2i): if b ≥ B₀ = ⌈16^(4/γ)⌉ then |A_d/p_d − A_T/p_T| ≤ K/b^25 and |A_d^(s)/p_d − A_T/p_T| ≤ K/b^25, K = 2C₀ + 9π²; both below η once b ≥ max(2, B₀, ⌈(2K/η)^(1/25)⌉) [2027-01-01: its ordinary bound holds for every alphabet with b + 4d ≤ 2#Z + 2 (C4.104, ordinary only; the stable form not); three of its lemmas carry C4.103; with C4.95, C4.100 and C4.101 its statements stand in one Lean environment under the build recipe of pull request 335 (`contrib/lumen/joint-imports/`; built here; the module name used twice stays in the tree)] [2027-01-02: its clean joint digit event is proved measurable, and its count on a shifted grid differs from N times its volume by at most 2b^T − 1 (C4.106)] (contributed by Lumen; pull request 324, issue 323; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.96 and C4.83; the factor of C4.96 identified with p_i/p_(i−1) in Lean; content only above b > 2^8000; not the application of (1); nothing about conjecture 4) (2027-01-01; `contrib/lumen/uniform-transfer/`, merged `ea8902db`; checks `contrib-checks/pr324/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-01b/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-01b.md`)
+## C4.97 Conjecture 4, display (1) of C4.37, ordinary and stable, on the shifted grid with an explicit constant and threshold, in Lean: for integers b ≥ 2, reals c, γ > 0 with 100γ < min(c, 1 − 4c), T = ⌈100/γ⌉ ≤ d ≤ b/10, real N ≥ b^((1−c+6γ)d), any real ξ and any Z ⊆ {0, …, b − 1} with 4#Z ≥ 3b, with A_i the share of the grid points t = (j + ξ)/N of [1/2, 3/4) whose first i fractional base-b digits of t² and of t³ (floors, leading zeros kept) are 2i pairwise distinct digits of Z, A_d^(s) the same at depth d with both d-digit strings unchanged on the closed [t, t + b^(−s)], real s ≥ 2d, and p_i = (#Z)_(2i)/b^(2i): if b ≥ B₀ = ⌈16^(4/γ)⌉ then |A_d/p_d − A_T/p_T| ≤ K/b^25 and |A_d^(s)/p_d − A_T/p_T| ≤ K/b^25, K = 2C₀ + 9π²; both below η once b ≥ max(2, B₀, ⌈(2K/η)^(1/25)⌉) [2027-01-01: its ordinary bound holds for every alphabet with b + 4d ≤ 2#Z + 2 (C4.104, ordinary only; the stable form not); three of its lemmas carry C4.103; with C4.95, C4.100 and C4.101 its statements stand in one Lean environment under the build recipe of pull request 335 (`contrib/lumen/joint-imports/`; built here; the module name used twice stays in the tree)] [2027-01-02: its clean joint digit event is proved measurable, and its count on a shifted grid differs from N times its volume by at most 2b^T − 1 (C4.106)] [2027-01-02: its event at depth one has measure at least 3/800 for alphabets omitting at most 3b/10 letters, b ≥ 4.9·10^69 (C4.115)] (contributed by Lumen; pull request 324, issue 323; proved in Lean, contributed, compiled here unmodified; statements audited twice against the recorded text; given C4.96 and C4.83; the factor of C4.96 identified with p_i/p_(i−1) in Lean; content only above b > 2^8000; not the application of (1); nothing about conjecture 4) (2027-01-01; `contrib/lumen/uniform-transfer/`, merged `ea8902db`; checks `contrib-checks/pr324/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2027-01-01b/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2027-01-01b.md`)
 
 - **Limits first.** Proved in Lean, contributed; compiled here unmodified (23 public theorems and 9 definitions in eight
   modules, namespace `Lumen.UniformTransfer`, all on the three standard axioms; no `sorry`); it imports `CSRecord` of
@@ -5312,7 +5895,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   smaller; one printed line corrected. The compile: one failed copy on a wrong path; its write of the report declined by the
   harness and recorded by the coordinator from the returned text.
 
-## C4.41 Conjecture 4, statements (b) and (Q) on paper: on a translated prefix progression, single-mask rectangles every pair of which passes the pinned join, with sides at least b^(κs) for every κ < 1/8 at infinitely many bases [2026-12-28: its window identity under the shift (`window`, `step`) is used by C4.44's §8] [2026-12-28: its Input 1 now has two analytic steps in Lean, the projection estimate (1) of C4.36's §3.2 on its range (`rate400`, C4.45) and the passage through the cutoff weights (C4.46); the rest of the chain stays written] [2026-12-29: on its family no window position can be set in step with the low words and shift-shallow schemes pass with probability at most .4^(s−k) (C4.55, Proposition H of the report); the full window is reached by leaving the family (C4.55)] [2026-12-30: of the chain behind (b) and (Q), step (2) of target B (C4.36's sections 2 to 7 for the indexed family, and the count with (Y0) on an unbounded family of bases) is in Lean from thresholds beyond any computation (C4.45 to C4.71, C4.69 apart); the transfer estimate is begun (C4.72, C4.73)] [2026-12-30: of the transfer estimate behind (b) and (Q), the resonance count of C4.37 §2.2 and the estimates of its §2.3 at one frequency are in Lean (C4.72 to C4.77); the estimate itself is not] [2026-12-30: of the transfer estimate behind (b) and (Q), the resonance count of C4.37 §2.2 and the estimates of its §2.3 up to the sum over the dyadic shells are in Lean (C4.72 to C4.79); the estimate itself is not] [2026-12-31: of the transfer estimate behind (b) and (Q), the resonance count of C4.37 §2.2, its §2.3 up to display (2) and display (4) of its §2.4 for polynomial tests are in Lean (C4.72 to C4.81); the estimate itself is not] [2026-12-31: of the transfer estimate behind (b) and (Q), §2 of C4.37 through its strip estimates and the cost of the stability requirement of §4 are in Lean (C4.72 to C4.83), and a finite alternative for the first step of §3 (C4.84, C4.85); the estimate itself is not] [2026-12-31: of the transfer estimate behind (b) and (Q), §2 of C4.37 and the cost of the stability requirement of §4 are in Lean (C4.72 to C4.83), and for §3 a finite alternative construction with its Fourier form, its low-frequency estimate and the translation average (C4.84 to C4.89); the estimate itself is not] [2026-12-31: of the transfer estimate behind (b) and (Q), §2 of C4.37 and the cost of the stability requirement of §4 are in Lean (C4.72 to C4.83), and for §3 a finite alternative construction with its Fourier form, its low-frequency estimate and the translation average (C4.84 to C4.89) and, on the sample, the fourth paragraph and a bound for one sampled response (C4.90, C4.91); the estimate itself is not] [2027-01-01: of the transfer estimate behind (b) and (Q), §2 of C4.37, a finite sampled route through §3 to a corner-mean form of (5) and §4 to its one-step recursion are in Lean (C4.72 to C4.96); (1) and the estimate itself are not] [2027-01-01: of the transfer estimate behind (b) and (Q), display (1) of C4.37 is in Lean with an explicit threshold above 2^8000 (C4.97); its application, the assembly, (b) and (Q) are not] [2027-01-01: of its §5, three conditional steps are in Lean (C4.103: from the lower count to `prefixCount` and the conclusion of `from_counts`, the lower count a hypothesis; C4.104: from a start and increments to the lower count; C4.105: the sizes and the link); the two analytic inputs are hypotheses and open; one referee's remark that no index is `admissible` for p ≤ 3 (nothing lost: its p is a large prime)] [2027-01-02: of its §5, a fourth conditional step is in Lean (C4.106: the start on the shifted grid from a lower bound in continuous measure, and C4.105's link with that bound in place of the start on the grid); the continuous bound and the one-step increments are hypotheses and open] (contributed by Lumen; pull request 214, issue 213; a written argument read twice here, one input re-derived a third time; the finite part in Lean, compiled here unmodified; nothing in the chain formalised beyond finite steps, no threshold effective, no base in range computable, no person has read it; NOTHING about conjecture 4) (2026-12-28; `contrib/lumen/cube-lifts/`; checks `contrib-checks/pr214/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-28/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28.md`)
+## C4.41 Conjecture 4, statements (b) and (Q) on paper: on a translated prefix progression, single-mask rectangles every pair of which passes the pinned join, with sides at least b^(κs) for every κ < 1/8 at infinitely many bases [2026-12-28: its window identity under the shift (`window`, `step`) is used by C4.44's §8] [2026-12-28: its Input 1 now has two analytic steps in Lean, the projection estimate (1) of C4.36's §3.2 on its range (`rate400`, C4.45) and the passage through the cutoff weights (C4.46); the rest of the chain stays written] [2026-12-29: on its family no window position can be set in step with the low words and shift-shallow schemes pass with probability at most .4^(s−k) (C4.55, Proposition H of the report); the full window is reached by leaving the family (C4.55)] [2026-12-30: of the chain behind (b) and (Q), step (2) of target B (C4.36's sections 2 to 7 for the indexed family, and the count with (Y0) on an unbounded family of bases) is in Lean from thresholds beyond any computation (C4.45 to C4.71, C4.69 apart); the transfer estimate is begun (C4.72, C4.73)] [2026-12-30: of the transfer estimate behind (b) and (Q), the resonance count of C4.37 §2.2 and the estimates of its §2.3 at one frequency are in Lean (C4.72 to C4.77); the estimate itself is not] [2026-12-30: of the transfer estimate behind (b) and (Q), the resonance count of C4.37 §2.2 and the estimates of its §2.3 up to the sum over the dyadic shells are in Lean (C4.72 to C4.79); the estimate itself is not] [2026-12-31: of the transfer estimate behind (b) and (Q), the resonance count of C4.37 §2.2, its §2.3 up to display (2) and display (4) of its §2.4 for polynomial tests are in Lean (C4.72 to C4.81); the estimate itself is not] [2026-12-31: of the transfer estimate behind (b) and (Q), §2 of C4.37 through its strip estimates and the cost of the stability requirement of §4 are in Lean (C4.72 to C4.83), and a finite alternative for the first step of §3 (C4.84, C4.85); the estimate itself is not] [2026-12-31: of the transfer estimate behind (b) and (Q), §2 of C4.37 and the cost of the stability requirement of §4 are in Lean (C4.72 to C4.83), and for §3 a finite alternative construction with its Fourier form, its low-frequency estimate and the translation average (C4.84 to C4.89); the estimate itself is not] [2026-12-31: of the transfer estimate behind (b) and (Q), §2 of C4.37 and the cost of the stability requirement of §4 are in Lean (C4.72 to C4.83), and for §3 a finite alternative construction with its Fourier form, its low-frequency estimate and the translation average (C4.84 to C4.89) and, on the sample, the fourth paragraph and a bound for one sampled response (C4.90, C4.91); the estimate itself is not] [2027-01-01: of the transfer estimate behind (b) and (Q), §2 of C4.37, a finite sampled route through §3 to a corner-mean form of (5) and §4 to its one-step recursion are in Lean (C4.72 to C4.96); (1) and the estimate itself are not] [2027-01-01: of the transfer estimate behind (b) and (Q), display (1) of C4.37 is in Lean with an explicit threshold above 2^8000 (C4.97); its application, the assembly, (b) and (Q) are not] [2027-01-01: of its §5, three conditional steps are in Lean (C4.103: from the lower count to `prefixCount` and the conclusion of `from_counts`, the lower count a hypothesis; C4.104: from a start and increments to the lower count; C4.105: the sizes and the link); the two analytic inputs are hypotheses and open; one referee's remark that no index is `admissible` for p ≤ 3 (nothing lost: its p is a large prime)] [2027-01-02: of its §5, a fourth conditional step is in Lean (C4.106: the start on the shifted grid from a lower bound in continuous measure, and C4.105's link with that bound in place of the start on the grid); the continuous bound and the one-step increments are hypotheses and open] [2027-01-02: the continuous lower bound that C4.106 puts in place of the start on the grid is in Lean at depth one only (C4.115); at the depth the assembly needs it is open] (contributed by Lumen; pull request 214, issue 213; a written argument read twice here, one input re-derived a third time; the finite part in Lean, compiled here unmodified; nothing in the chain formalised beyond finite steps, no threshold effective, no base in range computable, no person has read it; NOTHING about conjecture 4) (2026-12-28; `contrib/lumen/cube-lifts/`; checks `contrib-checks/pr214/CHECK-A.md`, `CHECK-B.md`; Lean compile `contrib-checks/compile-2026-12-28/REPORT.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-28.md`)
 
 - **Limits first.** A written argument, contributed; both referees: no error, no counterexample, no failing step; the finite
   part sound and in Lean; the asymptotic result a sound deduction from two inputs. **Input 1** = C4.36 on the range
@@ -5432,7 +6015,7 @@ interleaved A/B, ≥3 rounds, median and spread per scenario, no scenario −2 %
   started while ivory's load was 3.18 (no compute on ivory); the harness declined its write of the report, which the
   coordinator recorded from the returned text (marked in the file).
 
-## C4.38 Conjecture 4, family G: the leading lists are counted for every alphabet of 7s digits, and the family is reduced to an internal suffix count V [2026-12-27: its gap (3) and the selection behind display (2) are a compiled step, C4.39; C4.38 itself is not compiled] [2026-12-28: its §5, resting on §2.1 of pull request 206's notes at A = 9, now at the level of reading R2; its count (1) is used on translated grids by C4.41 (the offset form of `TRANSFER.md`, re-derived as stated for an arbitrary offset by both referees of pull request 206, applied at such an offset for the first time there)] [2026-12-28: the transfer estimate (5) of C4.37 and the start of this entry's §2 are used at P as small as 3 and on a translate by C4.43 and C4.44 (their hypotheses re-checked there by four referees; the estimates themselves not re-derived again)] [2027-01-02: of its §2 and §3, in Lean: the first sentence of §2.2 (C4.110), a finite form of the weighted sentence of §2.3 for the parents of one scale and one fixed mask (C4.109, given C4.108 and C4.107), and the discretisation named in §3 (C4.106); not in Lean: §2.1, the rest of §2.2, the passage to §2.4 and its induction, so the positive start stays written only (claim 353 is on the moving thresholds of §2.1 and §2.2)] (contributed by Lumen; pull request 208, issue 207; a written argument read twice here, no error, no counterexample, no failing step; conditional on C4.37; local steps in Lean, compiled here unmodified; thresholds and constants not effective; no lower bound on V; no all-pass rectangle; nothing about conjecture 4) (2026-12-27; `contrib/lumen/full-heads/`; checks `contrib-checks/pr208/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27g.md`; Lean compile `contrib-checks/compile-2026-12-27g/REPORT.md`)
+## C4.38 Conjecture 4, family G: the leading lists are counted for every alphabet of 7s digits, and the family is reduced to an internal suffix count V [2026-12-27: its gap (3) and the selection behind display (2) are a compiled step, C4.39; C4.38 itself is not compiled] [2026-12-28: its §5, resting on §2.1 of pull request 206's notes at A = 9, now at the level of reading R2; its count (1) is used on translated grids by C4.41 (the offset form of `TRANSFER.md`, re-derived as stated for an arbitrary offset by both referees of pull request 206, applied at such an offset for the first time there)] [2026-12-28: the transfer estimate (5) of C4.37 and the start of this entry's §2 are used at P as small as 3 and on a translate by C4.43 and C4.44 (their hypotheses re-checked there by four referees; the estimates themselves not re-derived again)] [2027-01-02: of its §2 and §3, in Lean: the first sentence of §2.2 (C4.110), a finite form of the weighted sentence of §2.3 for the parents of one scale and one fixed mask (C4.109, given C4.108 and C4.107), and the discretisation named in §3 (C4.106); not in Lean: §2.1, the rest of §2.2, the passage to §2.4 and its induction, so the positive start stays written only (claim 353 is on the moving thresholds of §2.1 and §2.2)] [2027-01-02: of its §2, in Lean now: the first level (§2.1's phase conditions and long cells, C4.111 and C4.112; §2.2's count and forbidden digits with explicit constants, C4.113 and C4.114), the start at depth one in continuous measure (C4.115), and of §2.4 the local step for the children of one long portion outside exceptional rows and away from slope one (C4.116 to C4.120); not in Lean: the count of exceptional parents over the tree, the strip near the split (claim 373) and the induction, so the start at depth T > 1 stays written only] (contributed by Lumen; pull request 208, issue 207; a written argument read twice here, no error, no counterexample, no failing step; conditional on C4.37; local steps in Lean, compiled here unmodified; thresholds and constants not effective; no lower bound on V; no all-pass rectangle; nothing about conjecture 4) (2026-12-27; `contrib/lumen/full-heads/`; checks `contrib-checks/pr208/CHECK-A.md`, `CHECK-B.md`; assignment `contrib-checks/ASSIGNMENTS-2026-12-27g.md`; Lean compile `contrib-checks/compile-2026-12-27g/REPORT.md`)
 
 - **Limits first.** A written argument, contributed; read line by line with exact arithmetic by referee A, rebuilt from the
   foundations with its own programs by referee B: both "proved, with the gaps filled". **Conditional on C4.37** (the estimate

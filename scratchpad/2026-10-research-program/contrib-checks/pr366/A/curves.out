@@ -1,0 +1,27 @@
+q=3/2 ref=51/100 a=153/200 P=2601: offsets 589, test branch1 299, branch2 106, rejected 184; accepted share 0.6876 vs p_a-4eps 0.6843
+q=3/2 ref=11/20 a=33/40 P=3025: offsets 589, test branch1 268, branch2 153, rejected 168; accepted share 0.7148 vs p_a-4eps 0.7071
+q=3/2 ref=3/5 a=9/10 P=3600: offsets 589, test branch1 255, branch2 183, rejected 151; accepted share 0.7436 vs p_a-4eps 0.7356
+q=3/2 ref=13/20 a=39/40 P=4225: offsets 589, test branch1 233, branch2 216, rejected 140; accepted share 0.7623 vs p_a-4eps 0.7641
+q=2/3 ref=7/10 a=20/21 P=3430: offsets 589, test branch1 237, branch2 209, rejected 143; accepted share 0.7572 vs p_a-4eps 0.7555
+q=2/3 ref=3/4 a=8/9 P=4218: offsets 589, test branch1 226, branch2 191, rejected 172; accepted share 0.7080 vs p_a-4eps 0.7314
+q=2/3 ref=4/5 a=5/6 P=5120: offsets 589, test branch1 235, branch2 180, rejected 174; accepted share 0.7046 vs p_a-4eps 0.7103
+q=2/3 ref=9/10 a=20/27 P=7290: offsets 589, test branch1 273, branch2 123, rejected 193; accepted share 0.6723 vs p_a-4eps 0.6751
+q=2/3 ref=99/100 a=200/297 P=9702: offsets 589, test branch1 288, branch2 94, rejected 207; accepted share 0.6486 vs p_a-4eps 0.6495
+TOTAL offsets 5301, branch1 2314, branch2 1455, rejected 1532, mask/cut checks 144
+accepted by the test but Long not certified: 0; units failing InBand: 0
+rejected by the test yet Long certified (allowed, test is only sufficient): 31
+MUTANT margin 0 (test with eps=0): accepted and certified NON-Long: 0; first instances []
+MUTANT margin eps/20: accepted and certified NON-Long: 0
+q=3/2 tie at lo: x0=(5316/1)^2 r=0 P=1766241/625 a=618/775 test=1 1-miss=1 Long=('yes', 1)
+q=3/2 tie at lo: x0=(6023/1)^2 r=0 P=36276529/10000 a=2801/3100 test=1 1-miss=1 Long=('yes', 1)
+q=3/2 tie at lo: x0=(10632/2)^2 r=0 P=1766241/625 a=618/775 test=1 1-miss=1 Long=('yes', 1)
+q=3/2 tie at hi: x0=(6338/1)^2 r=0 P=10042561/2500 a=328/345 test=2 1-miss=1 Long=('yes', 2)
+q=3/2 tie at hi: x0=(8999/2)^2 r=0 P=80982001/40000 a=12419/18400 test=2 1-miss=1 Long=('yes', 2)
+q=3/2 tie at hi: x0=(9001/2)^2 r=9935 P=80978261/40000 a=7451/11040 test=2 1-miss=1 Long=('yes', 2)
+q=2/3 tie at lo: x0=(6767/16)^3 B=12500 r=0 P=309876419663/40960000 a=48863/62000 test=1 1-miss=1 Long=('yes', 1)
+q=2/3 tie at lo: x0=(10609/29)^3 B=12500 r=0 P=1194052296529/243890000 a=2969338/3258875 test=1 1-miss=1 Long=('yes', 1)
+q=2/3 tie at lo: x0=(13534/32)^3 B=12500 r=0 P=309876419663/40960000 a=48863/62000 test=1 1-miss=1 Long=('yes', 1)
+q=2/3 tie at hi: x0=(4049/11)^3 B=12500 r=6802 P=66371876187/13310000 a=945122/1043625 test=2 1-miss=1 Long=('yes', 2)
+q=2/3 tie at hi: x0=(8098/22)^3 B=12500 r=6802 P=66371876187/13310000 a=945122/1043625 test=2 1-miss=1 Long=('yes', 2)
+q=2/3 tie at hi: x0=(10929/23)^3 B=12500 r=781 P=652691746331/60835000 a=3200678/4562625 test=2 1-miss=1 Long=('yes', 2)
+rc=0

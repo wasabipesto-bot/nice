@@ -1,0 +1,10 @@
+check.py set: 1968 inward spans, 29 integral at both ends, 1939 with an outward end outside
+left q=3/2: largest rounding loss 1.207083 at b = 19973
+right q=2/3: largest rounding loss 1.399117 at b = 19565
+mutant rounded, b=4: Band=True, ceil(bu)=2, floor(bv)=1, Inward.high holds: False
+mutant rounded, b=999/100: Band=True, ceil(bu)=4, floor(bv)=3, Inward.high holds: False
+mutant increment<=a_i (no 16/b), left piece b=1000 k=250: G(k+1)-G(k)-a(k) = 7.495e-04 (> 0: fails)
+mutant left piece from t=2/5: slope 3/5 >= 2/3: False
+mutant ends with -1.4 instead of -2: left q=3/2 loss 1.423401 at b = 20432/1009 (> 1.4 means it fails)
+mutant ends with -1.4 instead of -2: right q=2/3 loss 1.433283 at b = 1174857/1009 (> 1.4 means it fails)
+nice -n 19 timeout 400 python3 -I tests.py rounding  13.29s user 0.01s system 99% cpu 13.307 total

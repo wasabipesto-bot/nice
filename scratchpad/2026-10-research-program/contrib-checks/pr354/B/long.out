@@ -1,0 +1,41 @@
+M1 (Trend dropped, theta_i = x_i, x_i = 610 i mod 987 / 987): E = 142/47 = 3.021; error 494 > best bound (K+1)E+n/K = 113.05 at K=16: FAILS exactly
+M1b (nonmonotone slopes chosen per phase, actual phases q=3/2 b=5000 A=625 n=4376): two-cut error 841.88 vs best structural bound 2428.17 (K=8): not decided at this size
+M2 moving with KE+n/K: no failure in 40000 random small cases (not decided)
+M2 moving with (K+1)E+n/(2K): no failure in 40000 random small cases (not decided)
+M2 moving with (K+1)E/2+n/K: no failure in 40000 random small cases (not decided)
+M5 two_cuts with factor 1: no failure in 20000 cases (not decided)
+M3 |z|<=3/25: at a=1, z=3/25: L+z=51/100 > U-z=49/100 (separated fails); split_test at y=1/2: -1/50 != 49/50: FAILS exactly
+M4 slopes in [2/5,1]: U(2/5) = 128/125 > 1 (separated third clause fails at z=0); slopes in [2/3,8/5]: L(8/5)=51/250 > U(8/5)=49/250 (tests overlap): FAILS exactly
+M6 sandwich upper end k/K+1/(2K): t=19/20, K=4, bin=3: 19/20 > 7/8: FAILS exactly
+M7 consecutive without Trend: theta=['1/10', '9/10', '1/10'], K=2: fiber 0 = indices 0 and 2, not consecutive: FAILS exactly
+R1 left cut strict instead of weak: 0 violations of 2((K+1)E+n/K) in 5000 tie-heavy cases: ROOM (both conventions are in Fixed)
+R2 Fixed for one convention only: the two suprema differ by more than 1e-5 in 0/3000 cases: ROOM (the sup over t of either convention is a limit of the other)
+S5 time 24.6s
+S4 q=3/2 A=125 b=500 n=98: E certified in [9.174342, 9.174342] (width 9.0e-39); exact ties 0; rational phases 2; E/sqrt(b) = 0.410
+S4 q=2/3 A=149 b=500 n=352: E certified in [13.181445, 13.181445] (width 2.2e-38); exact ties 1; rational phases 2; E/sqrt(b) = 0.589
+S4 q=3/2 A=500 b=2000 n=389: E certified in [22.687594, 22.687594] (width 4.1e-38); exact ties 1; rational phases 4; E/sqrt(b) = 0.507
+S4 q=2/3 A=593 b=2000 n=1408: E certified in [32.613626, 32.613626] (width 1.4e-37); exact ties 3; rational phases 4; E/sqrt(b) = 0.729
+S4 q=3/2 A=1000 b=4000 n=778: E certified in [29.624792, 29.624792] (width 8.4e-38); exact ties 2; rational phases 4; E/sqrt(b) = 0.468
+S4 q=2/3 A=1186 b=4000 n=2815: E certified in [43.341476, 43.341476] (width 2.9e-37); exact ties 3; rational phases 4; E/sqrt(b) = 0.685
+S4 q=3/2 A=92 b=729 n=638: E certified in [39.511872, 39.511872] (width 6.5e-38); exact ties 11; rational phases 18; E/sqrt(b) = 1.463
+S4 q=2/3 A=92 b=729 n=638: E certified in [34.433187, 34.433187] (width 7.4e-38); exact ties 4; rational phases 5; E/sqrt(b) = 1.275
+S4 q=3/2 A=250 b=2000 n=1751: E certified in [45.740966, 45.740966] (width 1.3e-37); exact ties 10; rational phases 13; E/sqrt(b) = 1.023
+S4 q=2/3 A=250 b=2000 n=1751: E certified in [45.743774, 45.743774] (width 6.9e-38); exact ties 5; rational phases 6; E/sqrt(b) = 1.023
+S4 totals: 5760 moving / two-cut inequalities (K in 1,4,10,30; z in -1/10,0,1/10; both conventions on each cut; actual, random monotone both directions, constant 2/3 and 1, cutoffs on k/K): 0 failures; 10532 band_error instances: 0 failures; largest two-cut error / bound = 0.0487
+S4 truth (z=0): q=3/2 A=125 b=500 n=98 slopes=actual: |count - sum p| = 1.0057 = 0.045 sqrt(b)
+S4 truth (z=0): q=3/2 A=125 b=500 n=98 slopes=const1: |count - sum p| = 3.5600 = 0.159 sqrt(b)
+S4 truth (z=0): q=2/3 A=149 b=500 n=352 slopes=actual: |count - sum p| = 5.6515 = 0.253 sqrt(b)
+S4 truth (z=0): q=2/3 A=149 b=500 n=352 slopes=const1: |count - sum p| = 7.4400 = 0.333 sqrt(b)
+S4 truth (z=0): q=3/2 A=500 b=2000 n=389 slopes=actual: |count - sum p| = 4.2201 = 0.094 sqrt(b)
+S4 truth (z=0): q=3/2 A=500 b=2000 n=389 slopes=const1: |count - sum p| = 7.5800 = 0.169 sqrt(b)
+S4 truth (z=0): q=2/3 A=593 b=2000 n=1408 slopes=actual: |count - sum p| = 8.4159 = 0.188 sqrt(b)
+S4 truth (z=0): q=2/3 A=593 b=2000 n=1408 slopes=const1: |count - sum p| = 6.7600 = 0.151 sqrt(b)
+S4 truth (z=0): q=3/2 A=1000 b=4000 n=778 slopes=actual: |count - sum p| = 17.6073 = 0.278 sqrt(b)
+S4 truth (z=0): q=3/2 A=1000 b=4000 n=778 slopes=const1: |count - sum p| = 32.8400 = 0.519 sqrt(b)
+S4 truth (z=0): q=2/3 A=1186 b=4000 n=2815 slopes=actual: |count - sum p| = 24.4515 = 0.387 sqrt(b)
+S4 truth (z=0): q=2/3 A=1186 b=4000 n=2815 slopes=const1: |count - sum p| = 20.7000 = 0.327 sqrt(b)
+S4 truth (z=0): q=3/2 A=92 b=729 n=638 slopes=const1: |count - sum p| = 5.3600 = 0.199 sqrt(b)
+S4 truth (z=0): q=2/3 A=92 b=729 n=638 slopes=const1: |count - sum p| = 6.3600 = 0.236 sqrt(b)
+S4 truth (z=0): q=3/2 A=250 b=2000 n=1751 slopes=const1: |count - sum p| = 9.2200 = 0.206 sqrt(b)
+S4 truth (z=0): q=2/3 A=250 b=2000 n=1751 slopes=const1: |count - sum p| = 17.2200 = 0.385 sqrt(b)
+S4 time 103.4s

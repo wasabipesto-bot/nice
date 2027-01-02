@@ -1,0 +1,173 @@
+start 2027-01-02T06:09:27Z module Check366 (warningAsError)
+free: total 15 avail 14
+95a14528df5193b5d9357c6b22b0554b3c13c669143a2c362d04a41805749dea  mine/Check366.lean
+def Lumen.FastChildren.InBand : ℝ → ℝ → ℝ → ℕ → ℕ → Prop :=
+fun q A B b r =>
+  ∀ t ∈ Lumen.CurvedUnits.unit,
+    Lumen.CurvedUnits.speed q (↑b * B) (Lumen.SlowChildren.origin A b r) t ∈ Set.Icc (2 / 3) 1
+def Lumen.FastChildren.Block : ℝ → ℝ → ℝ → ℕ → ℕ → ℕ → Prop :=
+fun q A B b u v => ∀ r ∈ Finset.Ico u v, Lumen.FastChildren.InBand q A B b r
+def Lumen.FastChildren.lo : ℝ → ℝ → ℝ :=
+fun a ε => Lumen.Moving.left a + -(2 * ε)
+def Lumen.FastChildren.hi : ℝ → ℝ → ℝ :=
+fun a ε => Lumen.Moving.right a - -(2 * ε)
+def Lumen.FastChildren.success : ℝ → ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun q A B b r =>
+  Lumen.CurvedUnits.hit (Lumen.CurvedUnits.graph q (↑b * B) (Lumen.SlowChildren.origin A b r))
+    (Lumen.CurvedUnits.speed q (↑b * B) (Lumen.SlowChildren.origin A b r))
+def Lumen.FastChildren.gains : ℝ → ℝ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun q A B b w u v => ∑ r ∈ Finset.Ico u v, w r * Lumen.FastChildren.success q A B b r
+def Lumen.FastChildren.permit : Finset ℕ → ℕ → ℝ :=
+fun D r => if r ∉ D then 1 else 0
+def Lumen.FastChildren.kept : ℝ → ℝ → ℝ → ℕ → Finset ℕ → ℕ → ℕ → Finset ℕ :=
+fun q A B b D u v =>
+  {r ∈ Finset.Ico u v |
+    r ∉ D ∧
+      Lumen.CurvedUnits.Long (Lumen.CurvedUnits.graph q (↑b * B) (Lumen.SlowChildren.origin A b r))
+        (Lumen.CurvedUnits.speed q (↑b * B) (Lumen.SlowChildren.origin A b r))}
+@Lumen.FastChildren.freeze : ∀ {a q A B z : ℝ} {b r : ℕ},
+  Lumen.SlowChildren.Row q A B b →
+    r < b →
+      Lumen.FastChildren.InBand q A B b r →
+        z ∈ Lumen.SlowChildren.segment A B →
+          Lumen.CurvedUnits.slope q z = a →
+            a ∈ Set.Icc (2 / 3) 1 →
+              Lumen.CurvedUnits.Model (Lumen.CurvedUnits.graph q (↑b * B) (Lumen.SlowChildren.origin A b r))
+                (Lumen.CurvedUnits.speed q (↑b * B) (Lumen.SlowChildren.origin A b r)) a (16 / B)
+'Lumen.FastChildren.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.in_gap : ∀ {x y z : ℝ},
+  0 ≤ x → y ≤ 1 → x < Int.fract z → Int.fract z < y → Lumen.SlowChildren.miss x y z = 1
+'Lumen.FastChildren.in_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.arc_bounds : ∀ {a ε : ℝ},
+  a ∈ Set.Icc (2 / 3) 1 →
+    ε ∈ Set.Icc 0 (1 / 100) →
+      0 ≤ Lumen.FastChildren.lo a ε ∧
+        Lumen.FastChildren.lo a ε < Lumen.FastChildren.hi a ε ∧ Lumen.FastChildren.hi a ε ≤ 1
+'Lumen.FastChildren.arc_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.arc_length : ∀ {a : ℝ},
+  a ∈ Set.Icc (2 / 3) 1 →
+    ∀ (ε : ℝ), 1 - (Lumen.FastChildren.hi a ε - Lumen.FastChildren.lo a ε) = Lumen.Moving.rate a - 4 * ε
+'Lumen.FastChildren.arc_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.accept_eq : ∀ {a ε : ℝ},
+  a ∈ Set.Icc (2 / 3) 1 →
+    ε ∈ Set.Icc 0 (1 / 100) →
+      ∀ (z : ℝ),
+        1 - Lumen.SlowChildren.miss (Lumen.FastChildren.lo a ε) (Lumen.FastChildren.hi a ε) z =
+          Lumen.Moving.accept (-(2 * ε)) a z
+'Lumen.FastChildren.accept_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.minorant : ∀ {a q A B z : ℝ} {b j r : ℕ},
+  Lumen.SlowChildren.Row q (A + ↑j) B b →
+    r < b →
+      Lumen.FastChildren.InBand q (A + ↑j) B b r →
+        z ∈ Lumen.SlowChildren.segment (A + ↑j) B →
+          Lumen.CurvedUnits.slope q z = a →
+            a ∈ Set.Icc (2 / 3) 1 →
+              16 / B ∈ Set.Icc 0 (1 / 100) →
+                1 -
+                    Lumen.SlowChildren.miss (Lumen.FastChildren.lo a (16 / B)) (Lumen.FastChildren.hi a (16 / B))
+                      (Lumen.PhaseIntervals.value q A B b j r) ≤
+                  Lumen.FastChildren.success q (A + ↑j) B b r
+'Lumen.FastChildren.minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.weighted_lower : ∀ {a q A B z : ℝ} {b n j u v T : ℕ} {w : ℕ → ℝ},
+  Lumen.PhaseIntervals.Grid q A B n b w →
+    j ∈ Finset.range n →
+      Lumen.SlowChildren.Regular b T w (Lumen.PhaseIntervals.value q A B b j) →
+        u ≤ v →
+          v ≤ b →
+            Lumen.FastChildren.Block q (A + ↑j) B b u v →
+              z ∈ Lumen.SlowChildren.segment (A + ↑j) B →
+                Lumen.CurvedUnits.slope q z = a →
+                  a ∈ Set.Icc (2 / 3) 1 →
+                    16 / B ∈ Set.Icc 0 (1 / 100) →
+                      (Lumen.Moving.rate a - 4 * (16 / B)) * Lumen.SlowChildren.weight w u v - 12 * ↑b / ↑T ≤
+                        Lumen.FastChildren.gains q (A + ↑j) B b w u v
+'Lumen.FastChildren.weighted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.lower : ∀ {a q A B z : ℝ} {b n j u v T : ℕ} {w : ℕ → ℝ},
+  Lumen.PhaseIntervals.Grid q A B n b w →
+    0 < T →
+      (32 * T ^ 4) ^ 5 ≤ b →
+        j ∈ Finset.range n →
+          Lumen.SlowChildren.Regular b T w (Lumen.PhaseIntervals.value q A B b j) →
+            u ≤ v →
+              v ≤ b →
+                Lumen.FastChildren.Block q (A + ↑j) B b u v →
+                  z ∈ Lumen.SlowChildren.segment (A + ↑j) B →
+                    Lumen.CurvedUnits.slope q z = a →
+                      a ∈ Set.Icc (2 / 3) 1 →
+                        Lumen.Moving.rate a * Lumen.SlowChildren.weight w u v - 12 * ↑b / ↑T - 64 ≤
+                          Lumen.FastChildren.gains q (A + ↑j) B b w u v
+'Lumen.FastChildren.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.FastChildren.as_kept : ∀ (q A B : ℝ) (b : ℕ) (D : Finset ℕ) (u v : ℕ),
+  Lumen.FastChildren.gains q A B b (Lumen.FastChildren.permit D) u v = ↑(Lumen.FastChildren.kept q A B b D u v).card
+'Lumen.FastChildren.as_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.permit_weight : ∀ {u v : ℕ} (D : Finset ℕ),
+  u ≤ v → ↑v - ↑u - ↑D.card ≤ Lumen.SlowChildren.weight (Lumen.FastChildren.permit D) u v
+'Lumen.FastChildren.permit_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.allowed_lower : ∀ {q A B : ℝ} {b n T : ℕ} (D : Finset ℕ),
+  Lumen.SlowChildren.Row q A B b →
+    A + ↑n ≤ B →
+      0 < T →
+        (32 * T ^ 4) ^ 5 ≤ b →
+          ∃ E ⊆ Finset.range n,
+            4 * ↑T ^ 2 * ↑E.card ≤ B ∧
+              ∀ j ∈ Finset.range n,
+                j ∉ E →
+                  ∀ (u v : ℕ),
+                    u ≤ v →
+                      v ≤ b →
+                        Lumen.FastChildren.Block q (A + ↑j) B b u v →
+                          ∀ z ∈ Lumen.SlowChildren.segment (A + ↑j) B,
+                            ∀ a ∈ Set.Icc (2 / 3) 1,
+                              Lumen.CurvedUnits.slope q z = a →
+                                Lumen.Moving.rate a * (↑v - ↑u - ↑D.card) - 12 * ↑b / ↑T - 64 ≤
+                                  ↑(Lumen.FastChildren.kept q (A + ↑j) B b D u v).card
+'Lumen.FastChildren.allowed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.cancellation : ∀ {a : ℝ},
+  0 < a →
+    ∀ (x : ℝ),
+      Lumen.Moving.rate a * (x * Lumen.Moving.depth a - 2 - 3 / 10 * x) - Lumen.Moving.rate a / a * (3 / 10 * x) =
+        Lumen.Moving.rate a * x / 100 - 2 * Lumen.Moving.rate a
+'Lumen.FastChildren.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.surplus : ∀ {a : ℝ} {b T : ℕ} {f s U D : ℝ},
+  60000 ≤ T →
+    (32 * T ^ 4) ^ 5 ≤ b →
+      a ∈ Set.Icc (2 / 3) 1 →
+        ↑b * Lumen.Moving.depth a - 2 ≤ U →
+          D ≤ 3 / 10 * ↑b →
+            Lumen.Moving.rate a * (U - D) - 12 * ↑b / ↑T - 64 ≤ f →
+              s ≤ Lumen.Moving.rate a / a * D + 12 * ↑b / ↑T + 128 / 5 → 6 / 1000 * ↑b ≤ f - s
+'Lumen.FastChildren.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FastChildren.joint : ∀ {q A B : ℝ} {b n T : ℕ} {C p : ℝ} {N : ℕ} (D : Finset ℕ),
+  Lumen.SlowChildren.Row q A B b →
+    A + ↑n ≤ B →
+      Lumen.SlowChildren.Row p C B b →
+        C + ↑N ≤ B →
+          60000 ≤ T →
+            (32 * T ^ 4) ^ 5 ≤ b →
+              ↑D.card ≤ 3 / 10 * ↑b →
+                ∃ E ⊆ Finset.range n,
+                  ∃ F ⊆ Finset.range N,
+                    2 * ↑T ^ 2 * (↑E.card + ↑F.card) ≤ B ∧
+                      ∀ j ∈ Finset.range n,
+                        j ∉ E →
+                          ∀ k ∈ Finset.range N,
+                            k ∉ F →
+                              ∀ (u v : ℕ),
+                                u ≤ v →
+                                  v ≤ b →
+                                    Lumen.FastChildren.Block q (A + ↑j) B b u v →
+                                      ∀ (l r : ℕ),
+                                        l ≤ r →
+                                          r ≤ b →
+                                            ∀ z ∈ Lumen.SlowChildren.segment (A + ↑j) B,
+                                              ∀ y ∈ Lumen.SlowChildren.segment (C + ↑k) B,
+                                                ∀ a ∈ Set.Icc (2 / 3) 1,
+                                                  Lumen.CurvedUnits.slope q z = a →
+                                                    Lumen.CurvedUnits.slope p y = 1 / a →
+                                                      ↑b * Lumen.Moving.depth a - 2 ≤ ↑v - ↑u →
+                                                        6 / 1000 * ↑b ≤
+                                                          ↑(Lumen.FastChildren.kept q (A + ↑j) B b D u v).card -
+                                                            ↑(Lumen.SlowChildren.bad p (C + ↑k) B b D l r).card
+'Lumen.FastChildren.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.65 GiB (2775968 KiB), exit 0
+rc 0 end 2027-01-02T06:09:29Z

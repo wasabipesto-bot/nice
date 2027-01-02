@@ -1,0 +1,14 @@
+Part 1: phase lemma on every unit of sample parents, b = B, eps = 16/B, references at both parent ends
+  {'q': '2/3', 'b': 1600, 'A': 200, 'refs': ['1.3333333333', '1.3311184898'], 'supported': 1417, 'later': 1013, 'violations': 0, 'mutant_eps0': 0, 'minmargin': '5.12e-5'}
+  {'q': '2/3', 'b': 1600, 'A': 300, 'refs': ['1.1647739529', '1.1634826282'], 'supported': 1355, 'later': 808, 'violations': 0, 'mutant_eps0': 2, 'minmargin': '2.45e-4'}
+    mutant eps:=0 instance: r=44, floor Y0=838688, phase=0.495417823073, witness cells [1], unexpanded gap (0.34095521, 0.49556216)
+  {'q': '2/3', 'b': 1600, 'A': 470, 'refs': ['1.0028811054', '1.0021708495'], 'supported': 1252, 'later': 645, 'violations': 0, 'mutant_eps0': 0, 'minmargin': '1.68e-4'}
+  {'q': '3/2', 'b': 1600, 'A': 720, 'refs': ['1.0062305898', '1.0069291186'], 'supported': 1238, 'later': 602, 'violations': 0, 'mutant_eps0': 0, 'minmargin': '1.56e-4'}
+  {'q': '3/2', 'b': 1600, 'A': 1100, 'refs': ['1.2437342963', '1.2442995017'], 'supported': 1403, 'later': 895, 'violations': 0, 'mutant_eps0': 0, 'minmargin': '4.89e-5'}
+  {'q': '3/2', 'b': 1600, 'A': 1598, 'refs': ['1.4990622068', '1.4995311767'], 'supported': 1573, 'later': 1225, 'violations': 0, 'mutant_eps0': 0, 'minmargin': '4.24e-4'}
+  {'q': '2/3', 'b': 2400, 'A': 300, 'refs': ['1.3333333333', '1.3318551355'], 'supported': 2128, 'later': 1523, 'violations': 0, 'mutant_eps0': 1, 'minmargin': '3.97e-6'}
+    mutant eps:=0 instance: r=968, floor Y0=1441290, phase=0.377634401866, witness cells [1], unexpanded gap (0.29044345, 0.37770140)
+  {'q': '2/3', 'b': 2400, 'A': 700, 'refs': ['1.0052632548', '1.0047850134'], 'supported': 1870, 'later': 939, 'violations': 0, 'mutant_eps0': 1, 'minmargin': '2.06e-5'}
+    mutant eps:=0 instance: r=616, floor Y0=2533882, phase=0.606522526388, witness cells [1], unexpanded gap (0.38856449, 0.60665049)
+  {'q': '3/2', 'b': 2400, 'A': 1080, 'refs': ['1.0062305898', '1.0066963295'], 'supported': 1871, 'later': 973, 'violations': 0, 'mutant_eps0': 0, 'minmargin': '6.49e-5'}
+  {'q': '3/2', 'b': 2400, 'A': 2398, 'refs': ['1.4993748697', '1.4996874674'], 'supported': 2360, 'later': 1837, 'violations': 0, 'mutant_eps0': 0, 'minmargin': '8.72e-5'}

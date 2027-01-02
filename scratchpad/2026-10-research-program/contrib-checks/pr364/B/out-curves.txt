@@ -1,0 +1,10 @@
+curves q=3/2 b=1600 B=1600 A=B/8+0: 63 parents sampled, 62400 slow units, 55466 supporting, violations of flag <= 1 - miss: 0, near ties 0, closest supported phase to a gap edge 2.864e-3
+curves q=2/3 b=1600 B=1600 A=B/8+0: 63 parents sampled, 20800 slow units, 17572 supporting, violations of flag <= 1 - miss: 0, near ties 0, closest supported phase to a gap edge 2.633e-3
+curves q=3/2 b=40 B=2000 A=B/8+0: 63 parents sampled, 1600 slow units, 1419 supporting, violations of flag <= 1 - miss: 0, near ties 0, closest supported phase to a gap edge 2.333e-3
+curves q=2/3 b=40 B=2000 A=B/8+0: 63 parents sampled, 520 slow units, 427 supporting, violations of flag <= 1 - miss: 0, near ties 0, closest supported phase to a gap edge 4.064e-3
+curves q=3/2 b=2000 B=2000 A=B/8+1/3: 63 parents sampled, 80000 slow units, 71471 supporting, violations of flag <= 1 - miss: 0, near ties 0, closest supported phase to a gap edge 2.294e-3
+curves q=2/3 b=2000 B=2000 A=B/8+1/3: 63 parents sampled, 26000 slow units, 21916 supporting, violations of flag <= 1 - miss: 0, near ties 0, closest supported phase to a gap edge 2.118e-3
+record left piece, b=40, m=b^2: 273 slow units, 226 with a long cell of the record; Lean-side Supports agrees on 273, disagrees on 0; mutant M10 (other power q): disagrees on 114
+record left piece, b=300, m=b^2: 15415 slow units, 12914 with a long cell of the record; Lean-side Supports agrees on 15415, disagrees on 0; mutant M10 (other power q): disagrees on 6154
+record right piece, b=40, m=b^2: 872 slow units, 774 with a long cell of the record; Lean-side Supports agrees on 872, disagrees on 0; mutant M10 (other power q): disagrees on 330
+record right piece, b=300, m=b^2: 49102 slow units, 43529 with a long cell of the record; Lean-side Supports agrees on 49102, disagrees on 0; mutant M10 (other power q): disagrees on 17859

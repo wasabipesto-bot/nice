@@ -1,0 +1,6 @@
+12b/T < b (error alone below the count of units): T >= 13, b >= (32T^4)^5 = 6.377e+29 (30 digits); slack 0.0769, 128/5 absorbed: True
+slow_units below its trivial bound W, best case a=1, W=b: T >= 55, b >= (32T^4)^5 = 2.153e+42 (43 digits); slack 0.00182, 128/5 absorbed: True
+slow_units below its trivial bound W, a=2/3, W=b: T >= 601, b >= (32T^4)^5 = 1.268e+63 (64 digits); slack 3.33e-05, 128/5 absorbed: True
+forbidden below #D, #D=3b/10, a=1: T >= 182, b >= (32T^4)^5 = 5.336e+52 (53 digits); slack 6.59e-05, 128/5 absorbed: True
+forbidden below #D, #D=3b/10, a=2/3: T >= 2001, b >= (32T^4)^5 = 3.554e+73 (74 digits); slack 3e-06, 128/5 absorbed: True
+smallest admissible b at T=1: 33554432 ; 16/B <= 1/100 needs B >= 1600

@@ -1,0 +1,4 @@
+3/2, a=2/3 exactly at lo, width = d(2/3)=19/25: B=8100 lo=1600 hi=40019/25 P=1600 Q=711: [(4, 0, 3, 'ok', 'ok', True), (50, 0, 38, 'ok', 'ok', True), (8100, 0, 6156, 'ok', 'ok', True)]
+3/2, a=2/3 exactly at lo, width = d(2/3)=19/25: B=8181 lo=1616 hi=40419/25 P=1616 Q=718: [(4, 0, 3, 'ok', 'ok', True), (50, 0, 38, 'ok', 'ok', True), (8181, 0, 6217, 'ok', 'ok', True)]
+2/3, hi = P+1 = B (slope exactly 2/3 at hi), width 4/5: B=10000 lo=49996/5 hi=10000 P=9999 Q=9999: [(4, 1, 4, 'ok', 'ok', True), (50, 10, 50, 'ok', 'ok', True), (10000, 2000, 10000, 'ok', 'ok', True)]
+2/3, hi = P+1 = B (slope exactly 2/3 at hi), width 4/5: B=10001 lo=50001/5 hi=10001 P=10000 Q=10000: [(4, 1, 4, 'ok', 'ok', True), (50, 10, 50, 'ok', 'ok', True), (10001, 2001, 10001, 'ok', 'ok', True)]

@@ -1,0 +1,179 @@
+start 2027-01-02T06:08:54Z module Check356 (warningAsError)
+free: total 15 avail 14
+bb9fbf27da48bec9e6bba5bd1e77108ccb6557926ad22783972b0e347a59c27d  mine/Check356.lean
+def Lumen.CurvedUnits.unit : Set ℝ :=
+Set.Icc 0 1
+structure Lumen.CurvedUnits.Model (Y F : ℝ → ℝ) (a ε : ℝ) : Prop
+number of parameters: 4
+fields:
+  Lumen.CurvedUnits.Model.cont : ContinuousOn Y Lumen.CurvedUnits.unit
+  Lumen.CurvedUnits.Model.grows : StrictMonoOn Y Lumen.CurvedUnits.unit
+  Lumen.CurvedUnits.Model.span : Y 1 ≤ Y 0 + 1
+  Lumen.CurvedUnits.Model.slopes : ∀ t ∈ Lumen.CurvedUnits.unit, 2 / 3 ≤ F t ∧ F t ≤ 1
+  Lumen.CurvedUnits.Model.ref : 2 / 3 ≤ a ∧ a ≤ 1
+  Lumen.CurvedUnits.Model.drift : ∀ t ∈ Lumen.CurvedUnits.unit, |F t - a| ≤ ε
+  Lumen.CurvedUnits.Model.affine : ∀ t ∈ Lumen.CurvedUnits.unit, |Y t - (Y 0 + a * t)| ≤ ε
+constructor:
+  Lumen.CurvedUnits.Model.mk {Y F : ℝ → ℝ} {a ε : ℝ} (cont : ContinuousOn Y Lumen.CurvedUnits.unit)
+    (grows : StrictMonoOn Y Lumen.CurvedUnits.unit) (span : Y 1 ≤ Y 0 + 1)
+    (slopes : ∀ t ∈ Lumen.CurvedUnits.unit, 2 / 3 ≤ F t ∧ F t ≤ 1) (ref : 2 / 3 ≤ a ∧ a ≤ 1)
+    (drift : ∀ t ∈ Lumen.CurvedUnits.unit, |F t - a| ≤ ε)
+    (affine : ∀ t ∈ Lumen.CurvedUnits.unit, |Y t - (Y 0 + a * t)| ≤ ε) : Lumen.CurvedUnits.Model Y F a ε
+def Lumen.CurvedUnits.Long : (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun Y F =>
+  ∃ r ∈ Lumen.CurvedUnits.unit,
+    (r = 0 ∨ Y r = ↑⌊Y r⌋) ∧
+      r + Lumen.Moving.depth (F r) ≤ 1 ∧ ∀ t ∈ Set.Ico r (r + Lumen.Moving.depth (F r)), ⌊Y t⌋ = ⌊Y r⌋
+def Lumen.CurvedUnits.hit : (ℝ → ℝ) → (ℝ → ℝ) → ℝ :=
+fun Y F => if Lumen.CurvedUnits.Long Y F then 1 else 0
+def Lumen.CurvedUnits.power : ℝ → Prop :=
+fun q => q = 3 / 2 ∨ q = 2 / 3
+def Lumen.CurvedUnits.slope : ℝ → ℝ → ℝ :=
+fun q x => q * x ^ (q - 1)
+def Lumen.CurvedUnits.height : ℝ → ℝ → ℝ → ℝ :=
+fun q b t => b * (t / b) ^ q
+def Lumen.CurvedUnits.graph : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun q b x t => Lumen.CurvedUnits.height q b (x + t)
+def Lumen.CurvedUnits.speed : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun q b x t => Lumen.CurvedUnits.slope q ((x + t) / b)
+structure Lumen.CurvedUnits.Cell (q b x : ℝ) : Prop
+number of parameters: 3
+fields:
+  Lumen.CurvedUnits.Cell.exponent : Lumen.CurvedUnits.power q
+  Lumen.CurvedUnits.Cell.base : 0 < b
+  Lumen.CurvedUnits.Cell.low : b / 8 ≤ x
+  Lumen.CurvedUnits.Cell.high : x + 1 ≤ b
+  Lumen.CurvedUnits.Cell.bounds : ∀ t ∈ Lumen.CurvedUnits.unit,
+      2 / 3 ≤ Lumen.CurvedUnits.speed q b x t ∧ Lumen.CurvedUnits.speed q b x t ≤ 1
+constructor:
+  Lumen.CurvedUnits.Cell.mk {q b x : ℝ} (exponent : Lumen.CurvedUnits.power q) (base : 0 < b) (low : b / 8 ≤ x)
+    (high : x + 1 ≤ b)
+    (bounds :
+      ∀ t ∈ Lumen.CurvedUnits.unit, 2 / 3 ≤ Lumen.CurvedUnits.speed q b x t ∧ Lumen.CurvedUnits.speed q b x t ≤ 1) :
+    Lumen.CurvedUnits.Cell q b x
+structure Lumen.CurvedUnits.Piece (q b A : ℝ) (n : ℕ) : Prop
+number of parameters: 4
+fields:
+  Lumen.CurvedUnits.Piece.exponent : Lumen.CurvedUnits.power q
+  Lumen.CurvedUnits.Piece.low : b / 8 ≤ A
+  Lumen.CurvedUnits.Piece.high : A + ↑n ≤ b
+  Lumen.CurvedUnits.Piece.bounds : ∀ t ∈ Set.Icc A (A + ↑n),
+      2 / 3 ≤ Lumen.CurvedUnits.slope q (t / b) ∧ Lumen.CurvedUnits.slope q (t / b) ≤ 1
+constructor:
+  Lumen.CurvedUnits.Piece.mk {q b A : ℝ} {n : ℕ} (exponent : Lumen.CurvedUnits.power q) (low : b / 8 ≤ A)
+    (high : A + ↑n ≤ b)
+    (bounds :
+      ∀ t ∈ Set.Icc A (A + ↑n), 2 / 3 ≤ Lumen.CurvedUnits.slope q (t / b) ∧ Lumen.CurvedUnits.slope q (t / b) ≤ 1) :
+    Lumen.CurvedUnits.Piece q b A n
+def Lumen.CurvedUnits.slopes : ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun q b A i => Lumen.CurvedUnits.slope q ((A + ↑i) / b)
+def Lumen.CurvedUnits.indicator : ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun q b A i => Lumen.CurvedUnits.hit (Lumen.CurvedUnits.graph q b (A + ↑i)) (Lumen.CurvedUnits.speed q b (A + ↑i))
+Lumen.CurvedUnits.start_mem : 0 ∈ Lumen.CurvedUnits.unit
+'Lumen.CurvedUnits.start_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.CurvedUnits.end_mem : 1 ∈ Lumen.CurvedUnits.unit
+'Lumen.CurvedUnits.end_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.width : ∀ {a : ℝ},
+  2 / 3 ≤ a ∧ a ≤ 1 → 61 / 100 ≤ Lumen.Moving.depth a ∧ Lumen.Moving.depth a ≤ 19 / 25
+'Lumen.CurvedUnits.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.depth_gap : ∀ {a ε v : ℝ},
+  2 / 3 ≤ a ∧ a ≤ 1 → 2 / 3 ≤ v ∧ v ≤ 1 → |v - a| ≤ ε → |Lumen.Moving.depth v - Lumen.Moving.depth a| ≤ ε
+'Lumen.CurvedUnits.depth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.depth_mem : ∀ {Y F : ℝ → ℝ} {a ε t : ℝ},
+  Lumen.CurvedUnits.Model Y F a ε → t ∈ Lumen.CurvedUnits.unit → Lumen.Moving.depth (F t) ∈ Lumen.CurvedUnits.unit
+'Lumen.CurvedUnits.depth_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.variation : ∀ {Y F : ℝ → ℝ} {a ε t : ℝ},
+  Lumen.CurvedUnits.Model Y F a ε → t ∈ Lumen.CurvedUnits.unit → |Lumen.Moving.depth (F t) - Lumen.Moving.depth a| ≤ ε
+'Lumen.CurvedUnits.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.floors : ∀ {Y F : ℝ → ℝ} {a ε r v : ℝ},
+  Lumen.CurvedUnits.Model Y F a ε →
+    r ∈ Lumen.CurvedUnits.unit → r < v → v ≤ 1 → ((∀ t ∈ Set.Ico r v, ⌊Y t⌋ = ⌊Y r⌋) ↔ Y v ≤ ↑⌊Y r⌋ + 1)
+'Lumen.CurvedUnits.floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.cases_long : ∀ {Y F : ℝ → ℝ} {a ε : ℝ},
+  Lumen.CurvedUnits.Model Y F a ε →
+    (Lumen.CurvedUnits.Long Y F ↔
+      Y (Lumen.Moving.depth (F 0)) ≤ ↑⌊Y 0⌋ + 1 ∨
+        ∃ r ∈ Lumen.CurvedUnits.unit, Y r = ↑⌊Y 0⌋ + 1 ∧ r + Lumen.Moving.depth (F r) ≤ 1)
+'Lumen.CurvedUnits.cases_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.phase_error : ∀ {Y F : ℝ → ℝ} {a ε : ℝ},
+  Lumen.CurvedUnits.Model Y F a ε → |Y (Lumen.Moving.depth (F 0)) - (Y 0 + a * Lumen.Moving.depth a)| ≤ 2 * ε
+'Lumen.CurvedUnits.phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.necessary : ∀ {Y F : ℝ → ℝ} {a ε : ℝ},
+  Lumen.CurvedUnits.Model Y F a ε →
+    Lumen.CurvedUnits.Long Y F →
+      Int.fract (Y 0) ≤ Lumen.Moving.left a + 2 * ε ∨ Lumen.Moving.right a - 2 * ε ≤ Int.fract (Y 0)
+'Lumen.CurvedUnits.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.sufficient : ∀ {Y F : ℝ → ℝ} {a ε : ℝ},
+  Lumen.CurvedUnits.Model Y F a ε →
+    ε ≤ 1 / 20 →
+      Int.fract (Y 0) ≤ Lumen.Moving.left a + -(2 * ε) ∨ Lumen.Moving.right a - -(2 * ε) ≤ Int.fract (Y 0) →
+        Lumen.CurvedUnits.Long Y F
+'Lumen.CurvedUnits.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.comparison : ∀ {Y F : ℝ → ℝ} {a ε : ℝ},
+  Lumen.CurvedUnits.Model Y F a ε →
+    ε ≤ 1 / 20 →
+      Lumen.Moving.accept (-(2 * ε)) a (Y 0) ≤ Lumen.CurvedUnits.hit Y F ∧
+        Lumen.CurvedUnits.hit Y F ≤ Lumen.Moving.accept (2 * ε) a (Y 0)
+'Lumen.CurvedUnits.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.signed_gap : ∀ {x t q : ℝ},
+  Lumen.CurvedUnits.power q →
+    x ∈ Lumen.ParentPhases.domain →
+      t ∈ Lumen.ParentPhases.domain →
+        x ≤ t →
+          (q = 3 / 2 → Lumen.CurvedUnits.slope q x ≤ Lumen.CurvedUnits.slope q t) ∧
+            (q = 2 / 3 → Lumen.CurvedUnits.slope q t ≤ Lumen.CurvedUnits.slope q x) ∧
+              |Lumen.CurvedUnits.slope q t - Lumen.CurvedUnits.slope q x| ≤ 16 * (t - x)
+'Lumen.CurvedUnits.signed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.derivative : ∀ {x t q b : ℝ},
+  0 < b →
+    (x + t) / b ∈ Lumen.ParentPhases.domain →
+      HasDerivAt (Lumen.CurvedUnits.graph q b x) (Lumen.CurvedUnits.speed q b x t) t
+'Lumen.CurvedUnits.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.location : ∀ {x t q b : ℝ},
+  Lumen.CurvedUnits.Cell q b x → t ∈ Lumen.CurvedUnits.unit → (x + t) / b ∈ Lumen.ParentPhases.domain
+'Lumen.CurvedUnits.location' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.local_gap : ∀ {x t q b : ℝ},
+  Lumen.CurvedUnits.Cell q b x →
+    t ∈ Lumen.CurvedUnits.unit → |Lumen.CurvedUnits.speed q b x t - Lumen.CurvedUnits.speed q b x 0| ≤ 16 / b
+'Lumen.CurvedUnits.local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.step : ∀ {x t r q b : ℝ},
+  Lumen.CurvedUnits.Cell q b x →
+    r ∈ Lumen.CurvedUnits.unit →
+      t ∈ Lumen.CurvedUnits.unit →
+        r < t →
+          ∃ u ∈ Lumen.CurvedUnits.unit,
+            Lumen.CurvedUnits.graph q b x t - Lumen.CurvedUnits.graph q b x r =
+              Lumen.CurvedUnits.speed q b x u * (t - r)
+'Lumen.CurvedUnits.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.model : ∀ {x q b : ℝ},
+  Lumen.CurvedUnits.Cell q b x →
+    Lumen.CurvedUnits.Model (Lumen.CurvedUnits.graph q b x) (Lumen.CurvedUnits.speed q b x)
+      (Lumen.CurvedUnits.speed q b x 0) (16 / b)
+'Lumen.CurvedUnits.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.unit_bound : ∀ {x q b : ℝ},
+  Lumen.CurvedUnits.Cell q b x →
+    320 ≤ b →
+      Lumen.Moving.accept (-(32 / b)) (Lumen.CurvedUnits.slope q (x / b)) (Lumen.CurvedUnits.height q b x) ≤
+          Lumen.CurvedUnits.hit (Lumen.CurvedUnits.graph q b x) (Lumen.CurvedUnits.speed q b x) ∧
+        Lumen.CurvedUnits.hit (Lumen.CurvedUnits.graph q b x) (Lumen.CurvedUnits.speed q b x) ≤
+          Lumen.Moving.accept (32 / b) (Lumen.CurvedUnits.slope q (x / b)) (Lumen.CurvedUnits.height q b x)
+'Lumen.CurvedUnits.unit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.subunit : ∀ {q b A : ℝ} {n i : ℕ},
+  Lumen.CurvedUnits.Piece q b A n → 0 < b → i ∈ Finset.range n → Lumen.CurvedUnits.Cell q b (A + ↑i)
+'Lumen.CurvedUnits.subunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.slope_trend : ∀ {q b A : ℝ} {n : ℕ},
+  Lumen.CurvedUnits.Piece q b A n → 0 < b → Lumen.Moving.Trend n (Lumen.CurvedUnits.slopes q b A)
+'Lumen.CurvedUnits.slope_trend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.slope_range : ∀ {q b A : ℝ} {n : ℕ},
+  Lumen.CurvedUnits.Piece q b A n → 0 < b → Lumen.Moving.Slopes n (Lumen.CurvedUnits.slopes q b A)
+'Lumen.CurvedUnits.slope_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.CurvedUnits.count : ∀ {q b A : ℝ} {n K : ℕ},
+  Lumen.CurvedUnits.Piece q b A n →
+    0 < K →
+      (700 * (↑K ^ 2) ^ 4) ^ 2 ≤ b →
+        |∑ i ∈ Finset.range n, Lumen.CurvedUnits.indicator q b A i -
+              ∑ i ∈ Finset.range n, Lumen.Moving.rate (Lumen.CurvedUnits.slopes q b A i)| ≤
+          50 * b / ↑K + 64
+'Lumen.CurvedUnits.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.64 GiB (2772400 KiB), exit 0
+rc 0 end 2027-01-02T06:08:56Z

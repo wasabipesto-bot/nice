@@ -1,0 +1,198 @@
+start 2027-01-02T06:09:12Z module Check360 (warningAsError)
+free: total 15 avail 14
+faa3a0f9bfd09c890ef7c9a036c54843021d4a915a29f3c92a6fa0c2e27bfbc9  mine/Check360.lean
+structure Lumen.FirstClean.Span : Type
+number of parameters: 0
+fields:
+  Lumen.FirstClean.Span.lo : ℝ
+  Lumen.FirstClean.Span.hi : ℝ
+constructor:
+  Lumen.FirstClean.Span.mk (lo hi : ℝ) : Lumen.FirstClean.Span
+def Lumen.FirstClean.digit : Lumen.FirstClean.Span → ℕ :=
+fun w => ⌊w.lo⌋₊
+structure Lumen.FirstClean.Fits (w : Lumen.FirstClean.Span) : Prop
+number of parameters: 1
+fields:
+  Lumen.FirstClean.Fits.nonneg : 0 ≤ w.lo
+  Lumen.FirstClean.Fits.wide : w.lo + 1 / 2 < w.hi
+  Lumen.FirstClean.Fits.top : w.hi ≤ ↑(Lumen.FirstClean.digit w) + 1
+constructor:
+  Lumen.FirstClean.Fits.mk {w : Lumen.FirstClean.Span} (nonneg : 0 ≤ w.lo) (wide : w.lo + 1 / 2 < w.hi)
+    (top : w.hi ≤ ↑(Lumen.FirstClean.digit w) + 1) : Lumen.FirstClean.Fits w
+def Lumen.FirstClean.offset : ℝ → ℝ → ℝ → ℝ :=
+fun q b x =>
+  if h : Lumen.CurvedUnits.Long (Lumen.CurvedUnits.graph q b x) (Lumen.CurvedUnits.speed q b x) then Classical.choose h
+  else 0
+def Lumen.FirstClean.portion : ℝ → ℝ → ℝ → Lumen.FirstClean.Span :=
+fun q b x =>
+  have r := Lumen.FirstClean.offset q b x;
+  { lo := x + r, hi := x + (r + Lumen.Moving.depth (Lumen.CurvedUnits.speed q b x r)) }
+def Lumen.FirstClean.rise : ℝ → ℝ → Lumen.FirstClean.Span → Lumen.FirstClean.Span :=
+fun q b w => { lo := Lumen.CurvedUnits.height q b w.lo, hi := Lumen.CurvedUnits.height q b w.hi }
+structure Lumen.FirstClean.Inside (q b x : ℝ) (w : Lumen.FirstClean.Span) : Prop
+number of parameters: 4
+fields:
+  Lumen.FirstClean.Inside.fast : Lumen.FirstClean.Fits w
+  Lumen.FirstClean.Inside.slow : Lumen.FirstClean.Fits (Lumen.FirstClean.rise q b w)
+  Lumen.FirstClean.Inside.left : x ≤ w.lo
+  Lumen.FirstClean.Inside.right : w.hi ≤ x + 1
+  Lumen.FirstClean.Inside.boundary : w.lo = x ∨ Lumen.CurvedUnits.height q b w.lo = ↑⌊Lumen.CurvedUnits.height q b w.lo⌋
+  Lumen.FirstClean.Inside.size : w.hi = w.lo + Lumen.Moving.depth (Lumen.CurvedUnits.slope q (w.lo / b))
+constructor:
+  Lumen.FirstClean.Inside.mk {q b x : ℝ} {w : Lumen.FirstClean.Span} (fast : Lumen.FirstClean.Fits w)
+    (slow : Lumen.FirstClean.Fits (Lumen.FirstClean.rise q b w)) (left : x ≤ w.lo) (right : w.hi ≤ x + 1)
+    (boundary : w.lo = x ∨ Lumen.CurvedUnits.height q b w.lo = ↑⌊Lumen.CurvedUnits.height q b w.lo⌋)
+    (size : w.hi = w.lo + Lumen.Moving.depth (Lumen.CurvedUnits.slope q (w.lo / b))) : Lumen.FirstClean.Inside q b x w
+def Lumen.FirstClean.block : ℝ → ℝ → ℝ → ℕ → Lumen.FirstClean.Span :=
+fun q b u i => Lumen.FirstClean.portion q b (↑(Lumen.FirstMass.start b u) + ↑i)
+def Lumen.FirstClean.other : ℝ → ℝ → ℝ → ℕ → Lumen.FirstClean.Span :=
+fun q b u i => Lumen.FirstClean.rise q b (Lumen.FirstClean.block q b u i)
+structure Lumen.FirstClean.Bounds (q b u v : ℝ) (i : ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.FirstClean.Bounds.inner : Lumen.FirstClean.Inside q b (↑(Lumen.FirstMass.start b u) + ↑i)
+      (Lumen.FirstClean.block q b u i)
+  Lumen.FirstClean.Bounds.low : b * u ≤ (Lumen.FirstClean.block q b u i).lo
+  Lumen.FirstClean.Bounds.high : (Lumen.FirstClean.block q b u i).hi ≤ b * v
+  Lumen.FirstClean.Bounds.low' : b * u ^ q ≤ (Lumen.FirstClean.other q b u i).lo
+  Lumen.FirstClean.Bounds.high' : (Lumen.FirstClean.other q b u i).hi ≤ b * v ^ q
+constructor:
+  Lumen.FirstClean.Bounds.mk {q b u v : ℝ} {i : ℕ}
+    (inner : Lumen.FirstClean.Inside q b (↑(Lumen.FirstMass.start b u) + ↑i) (Lumen.FirstClean.block q b u i))
+    (low : b * u ≤ (Lumen.FirstClean.block q b u i).lo) (high : (Lumen.FirstClean.block q b u i).hi ≤ b * v)
+    (low' : b * u ^ q ≤ (Lumen.FirstClean.other q b u i).lo) (high' : (Lumen.FirstClean.other q b u i).hi ≤ b * v ^ q) :
+    Lumen.FirstClean.Bounds q b u v i
+def Lumen.FirstClean.pool : ℝ → Finset (ℕ ⊕ ℕ) :=
+fun b => (Lumen.FirstMass.first b).disjSum (Lumen.FirstMass.second b)
+def Lumen.FirstClean.sq : ℝ → ℕ ⊕ ℕ → Lumen.FirstClean.Span :=
+fun b => Sum.elim (Lumen.FirstClean.block (3 / 2) b ((1 / 2) ^ 2)) (Lumen.FirstClean.other (2 / 3) b ((2 / 3) ^ 3))
+def Lumen.FirstClean.cb : ℝ → ℕ ⊕ ℕ → Lumen.FirstClean.Span :=
+fun b => Sum.elim (Lumen.FirstClean.other (3 / 2) b ((1 / 2) ^ 2)) (Lumen.FirstClean.block (2 / 3) b ((2 / 3) ^ 3))
+structure Lumen.FirstClean.Good (b : ℝ) (s t : Lumen.FirstClean.Span) : Prop
+number of parameters: 3
+fields:
+  Lumen.FirstClean.Good.square : Lumen.FirstClean.Fits s
+  Lumen.FirstClean.Good.cube : Lumen.FirstClean.Fits t
+  Lumen.FirstClean.Good.below : s.hi ≤ b
+  Lumen.FirstClean.Good.separated : t.lo + 1 ≤ s.lo
+constructor:
+  Lumen.FirstClean.Good.mk {b : ℝ} {s t : Lumen.FirstClean.Span} (square : Lumen.FirstClean.Fits s)
+    (cube : Lumen.FirstClean.Fits t) (below : s.hi ≤ b) (separated : t.lo + 1 ≤ s.lo) : Lumen.FirstClean.Good b s t
+def Lumen.FirstClean.squareDigit : ℝ → ℕ ⊕ ℕ → ℕ :=
+fun b e => Lumen.FirstClean.digit (Lumen.FirstClean.sq b e)
+def Lumen.FirstClean.cubeDigit : ℝ → ℕ ⊕ ℕ → ℕ :=
+fun b e => Lumen.FirstClean.digit (Lumen.FirstClean.cb b e)
+def Lumen.FirstClean.clean : ℝ → Finset ℕ → Finset (ℕ ⊕ ℕ) :=
+fun b D => {e ∈ Lumen.FirstClean.pool b | Lumen.FirstClean.squareDigit b e ∉ D ∧ Lumen.FirstClean.cubeDigit b e ∉ D}
+@Lumen.FirstClean.constant_digit : ∀ {x : ℝ} {w : Lumen.FirstClean.Span},
+  Lumen.FirstClean.Fits w → x ∈ Set.Ico w.lo w.hi → ⌊x⌋₊ = Lumen.FirstClean.digit w
+'Lumen.FirstClean.constant_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.ordered : ∀ {s t : Lumen.FirstClean.Span},
+  Lumen.FirstClean.Fits s → Lumen.FirstClean.Fits t → s.hi ≤ t.lo → Lumen.FirstClean.digit s < Lumen.FirstClean.digit t
+'Lumen.FirstClean.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.gap : ∀ {s t : Lumen.FirstClean.Span},
+  Lumen.FirstClean.Fits s → s.lo + 1 ≤ t.lo → Lumen.FirstClean.digit s < Lumen.FirstClean.digit t
+'Lumen.FirstClean.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.slow_width : ∀ {b a r : ℝ} {Y F : ℝ → ℝ},
+  Lumen.CurvedUnits.Model Y F a (16 / b) →
+    10000 ≤ b →
+      r ∈ Lumen.CurvedUnits.unit → r + Lumen.Moving.depth (F r) ≤ 1 → Y r + 1 / 2 < Y (r + Lumen.Moving.depth (F r))
+'Lumen.FirstClean.slow_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.at_start : ∀ {n : ℕ} {q b x r : ℝ},
+  Lumen.CurvedUnits.Cell q b x →
+    10000 ≤ b →
+      x = ↑n →
+        r ∈ Lumen.CurvedUnits.unit →
+          r = 0 ∨ Lumen.CurvedUnits.graph q b x r = ↑⌊Lumen.CurvedUnits.graph q b x r⌋ →
+            r + Lumen.Moving.depth (Lumen.CurvedUnits.speed q b x r) ≤ 1 →
+              (∀ t ∈ Set.Ico r (r + Lumen.Moving.depth (Lumen.CurvedUnits.speed q b x r)),
+                  ⌊Lumen.CurvedUnits.graph q b x t⌋ = ⌊Lumen.CurvedUnits.graph q b x r⌋) →
+                Lumen.FirstClean.Inside q b x
+                  { lo := x + r, hi := x + (r + Lumen.Moving.depth (Lumen.CurvedUnits.speed q b x r)) }
+'Lumen.FirstClean.at_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.contained : ∀ {n : ℕ} {q b x : ℝ},
+  Lumen.CurvedUnits.Cell q b x →
+    10000 ≤ b →
+      x = ↑n →
+        Lumen.CurvedUnits.Long (Lumen.CurvedUnits.graph q b x) (Lumen.CurvedUnits.speed q b x) →
+          Lumen.FirstClean.Inside q b x (Lumen.FirstClean.portion q b x)
+'Lumen.FirstClean.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.height_mono : ∀ {q b x y : ℝ},
+  Lumen.CurvedUnits.power q → 0 < b → 0 ≤ x → x ≤ y → Lumen.CurvedUnits.height q b x ≤ Lumen.CurvedUnits.height q b y
+'Lumen.FirstClean.height_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.bounds : ∀ {i : ℕ} {q b u v : ℝ},
+  Lumen.FirstMass.Band q u v → 10000 ≤ b → i ∈ Lumen.FirstMass.successful q b u v → Lumen.FirstClean.Bounds q b u v i
+'Lumen.FirstClean.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.before : ∀ {i j : ℕ} {q b u v : ℝ},
+  Lumen.FirstMass.Band q u v →
+    10000 ≤ b →
+      i ∈ Lumen.FirstMass.successful q b u v →
+        j ∈ Lumen.FirstMass.successful q b u v →
+          i < j →
+            Lumen.FirstClean.digit (Lumen.FirstClean.block q b u i) <
+                Lumen.FirstClean.digit (Lumen.FirstClean.block q b u j) ∧
+              Lumen.FirstClean.digit (Lumen.FirstClean.other q b u i) <
+                Lumen.FirstClean.digit (Lumen.FirstClean.other q b u j)
+'Lumen.FirstClean.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.left_good : ∀ {i : ℕ} {b : ℝ},
+  10000 ≤ b →
+    i ∈ Lumen.FirstMass.first b →
+      Lumen.FirstClean.Good b (Lumen.FirstClean.sq b (Sum.inl i)) (Lumen.FirstClean.cb b (Sum.inl i))
+'Lumen.FirstClean.left_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.right_good : ∀ {i : ℕ} {b : ℝ},
+  10000 ≤ b →
+    i ∈ Lumen.FirstMass.second b →
+      Lumen.FirstClean.Good b (Lumen.FirstClean.sq b (Sum.inr i)) (Lumen.FirstClean.cb b (Sum.inr i))
+'Lumen.FirstClean.right_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.good : ∀ {b : ℝ} {e : ℕ ⊕ ℕ},
+  10000 ≤ b → e ∈ Lumen.FirstClean.pool b → Lumen.FirstClean.Good b (Lumen.FirstClean.sq b e) (Lumen.FirstClean.cb b e)
+'Lumen.FirstClean.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.split_order : ∀ {i j : ℕ} {b : ℝ},
+  10000 ≤ b →
+    i ∈ Lumen.FirstMass.first b →
+      j ∈ Lumen.FirstMass.second b →
+        Lumen.FirstClean.digit (Lumen.FirstClean.sq b (Sum.inl i)) <
+            Lumen.FirstClean.digit (Lumen.FirstClean.sq b (Sum.inr j)) ∧
+          Lumen.FirstClean.digit (Lumen.FirstClean.cb b (Sum.inl i)) <
+            Lumen.FirstClean.digit (Lumen.FirstClean.cb b (Sum.inr j))
+'Lumen.FirstClean.split_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.digits : ∀ {b : ℝ} {e : ℕ ⊕ ℕ},
+  10000 ≤ b →
+    e ∈ Lumen.FirstClean.pool b →
+      Lumen.FirstClean.cubeDigit b e < Lumen.FirstClean.squareDigit b e ∧ ↑(Lumen.FirstClean.squareDigit b e) < b
+'Lumen.FirstClean.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.separate : ∀ {b : ℝ} {e f : ℕ ⊕ ℕ},
+  10000 ≤ b →
+    e ∈ Lumen.FirstClean.pool b →
+      f ∈ Lumen.FirstClean.pool b →
+        e ≠ f →
+          Lumen.FirstClean.squareDigit b e ≠ Lumen.FirstClean.squareDigit b f ∧
+            Lumen.FirstClean.cubeDigit b e ≠ Lumen.FirstClean.cubeDigit b f
+'Lumen.FirstClean.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.unique_labels : ∀ {b : ℝ},
+  10000 ≤ b →
+    Set.InjOn (Lumen.FirstClean.squareDigit b) ↑(Lumen.FirstClean.pool b) ∧
+      Set.InjOn (Lumen.FirstClean.cubeDigit b) ↑(Lumen.FirstClean.pool b)
+'Lumen.FirstClean.unique_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.allowed : ∀ {b x y : ℝ} {D : Finset ℕ} {e : ℕ ⊕ ℕ},
+  10000 ≤ b →
+    e ∈ Lumen.FirstClean.clean b D →
+      x ∈ Set.Ico (Lumen.FirstClean.sq b e).lo (Lumen.FirstClean.sq b e).hi →
+        y ∈ Set.Ico (Lumen.FirstClean.cb b e).lo (Lumen.FirstClean.cb b e).hi →
+          ⌊y⌋₊ < ⌊x⌋₊ ∧ ↑⌊x⌋₊ < b ∧ ⌊x⌋₊ ∉ D ∧ ⌊y⌋₊ ∉ D
+'Lumen.FirstClean.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.banned : ∀ {b : ℝ} {f : ℕ ⊕ ℕ → ℕ},
+  Set.InjOn f ↑(Lumen.FirstClean.pool b) → ∀ (D : Finset ℕ), {i ∈ Lumen.FirstClean.pool b | f i ∈ D}.card ≤ D.card
+'Lumen.FirstClean.banned' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.loss : ∀ {b : ℝ},
+  10000 ≤ b →
+    ∀ (D : Finset ℕ),
+      (Lumen.FirstMass.first b).card + (Lumen.FirstMass.second b).card ≤ (Lumen.FirstClean.clean b D).card + 2 * D.card
+'Lumen.FirstClean.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.large : ∀ {b : ℝ}, Lumen.FirstMass.threshold ≤ b → 10000 ≤ b
+'Lumen.FirstClean.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstClean.clean_count : ∀ {b : ℝ} {D : Finset ℕ},
+  Lumen.FirstMass.threshold ≤ b → ↑D.card ≤ 3 / 10 * b → 15 / 1000 * b ≤ ↑(Lumen.FirstClean.clean b D).card
+'Lumen.FirstClean.clean_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.65 GiB (2774528 KiB), exit 0
+rc 0 end 2027-01-02T06:09:14Z

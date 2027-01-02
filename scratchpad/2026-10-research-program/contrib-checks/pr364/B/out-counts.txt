@@ -1,0 +1,8 @@
+counts q=3/2 b=B=1600, 25 parents, w=1, cut [0,1600): cost <= W - sum w miss holds; max |deficit|/b = 0.0118; max (cost - (p_a/a + 8e/5)W)/b = -0.0007 (12b/T with T = 1 is 12b)
+counts q=3/2 b=B=1600, 25 parents, w=1, cut [400,1200): cost <= W - sum w miss holds; max |deficit|/b = 0.0160; max (cost - (p_a/a + 8e/5)W)/b = -0.0049 (12b/T with T = 1 is 12b)
+counts q=3/2 b=B=1600, 25 parents, w=1_D, cut [0,1600): cost <= W - sum w miss holds; max |deficit|/b = 0.0063; max (cost - (p_a/a + 8e/5)W)/b = 0.0025 (12b/T with T = 1 is 12b)
+counts q=3/2 b=B=1600, 25 parents, w=1_D, cut [400,1200): cost <= W - sum w miss holds; max |deficit|/b = 0.0041; max (cost - (p_a/a + 8e/5)W)/b = -0.0005 (12b/T with T = 1 is 12b)
+counts q=2/3 b=B=1600, 8 parents, w=1, cut [0,1600): cost <= W - sum w miss holds; max |deficit|/b = 0.0293; max (cost - (p_a/a + 8e/5)W)/b = -0.0147 (12b/T with T = 1 is 12b)
+counts q=2/3 b=B=1600, 8 parents, w=1, cut [400,1200): cost <= W - sum w miss holds; max |deficit|/b = 0.0060; max (cost - (p_a/a + 8e/5)W)/b = -0.0028 (12b/T with T = 1 is 12b)
+counts q=2/3 b=B=1600, 8 parents, w=1_D, cut [0,1600): cost <= W - sum w miss holds; max |deficit|/b = 0.0075; max (cost - (p_a/a + 8e/5)W)/b = -0.0048 (12b/T with T = 1 is 12b)
+counts q=2/3 b=B=1600, 8 parents, w=1_D, cut [400,1200): cost <= W - sum w miss holds; max |deficit|/b = 0.0031; max (cost - (p_a/a + 8e/5)W)/b = -0.0006 (12b/T with T = 1 is 12b)

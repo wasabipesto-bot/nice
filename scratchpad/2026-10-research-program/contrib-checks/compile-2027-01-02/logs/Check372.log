@@ -1,0 +1,142 @@
+start 2027-01-02T06:09:56Z module Check372 (warningAsError)
+free: total 15 avail 14
+aa14497c7bcda4f83b02ab44215ce4f042fba2292514907b0c16e84e23c11def  mine/Check372.lean
+def Lumen.LongPortions.localSlope : ℝ → ℝ → Lumen.FirstClean.Span → ℝ :=
+fun q B w => Lumen.CurvedUnits.slope q (w.lo / B)
+structure Lumen.LongPortions.Portion (q B : ℝ) (P Q : ℕ) (w : Lumen.FirstClean.Span) : Prop
+number of parameters: 5
+fields:
+  Lumen.LongPortions.Portion.left : ↑P ≤ w.lo
+  Lumen.LongPortions.Portion.right : w.hi ≤ ↑P + 1
+  Lumen.LongPortions.Portion.bottom : ↑Q ≤ Lumen.CurvedUnits.height q B w.lo
+  Lumen.LongPortions.Portion.top : Lumen.CurvedUnits.height q B w.hi ≤ ↑Q + 1
+  Lumen.LongPortions.Portion.order : w.lo ≤ w.hi
+  Lumen.LongPortions.Portion.slopes : ∀ x ∈ Set.Icc w.lo w.hi, Lumen.CurvedUnits.slope q (x / B) ∈ Set.Icc (2 / 3) 1
+  Lumen.LongPortions.Portion.wide : w.lo + Lumen.Moving.depth (Lumen.LongPortions.localSlope q B w) ≤ w.hi
+constructor:
+  Lumen.LongPortions.Portion.mk {q B : ℝ} {P Q : ℕ} {w : Lumen.FirstClean.Span} (left : ↑P ≤ w.lo)
+    (right : w.hi ≤ ↑P + 1) (bottom : ↑Q ≤ Lumen.CurvedUnits.height q B w.lo)
+    (top : Lumen.CurvedUnits.height q B w.hi ≤ ↑Q + 1) (order : w.lo ≤ w.hi)
+    (slopes : ∀ x ∈ Set.Icc w.lo w.hi, Lumen.CurvedUnits.slope q (x / B) ∈ Set.Icc (2 / 3) 1)
+    (wide : w.lo + Lumen.Moving.depth (Lumen.LongPortions.localSlope q B w) ≤ w.hi) :
+    Lumen.LongPortions.Portion q B P Q w
+def Lumen.LongPortions.beginAt : ℕ → ℕ → Lumen.FirstClean.Span → ℕ :=
+fun b P w => ⌈↑b * (w.lo - ↑P)⌉₊
+def Lumen.LongPortions.endAt : ℕ → ℕ → Lumen.FirstClean.Span → ℕ :=
+fun b P w => ⌊↑b * (w.hi - ↑P)⌋₊
+structure Lumen.LongPortions.Trim (q B : ℝ) (b P u v : ℕ) (w : Lumen.FirstClean.Span) : Prop
+number of parameters: 7
+fields:
+  Lumen.LongPortions.Trim.ordered : u ≤ v
+  Lumen.LongPortions.Trim.stop : v ≤ b
+  Lumen.LongPortions.Trim.left : ↑b * w.lo ≤ Lumen.SlowChildren.origin (↑P) b u
+  Lumen.LongPortions.Trim.right : Lumen.SlowChildren.origin (↑P) b v ≤ ↑b * w.hi
+  Lumen.LongPortions.Trim.length : ↑b * Lumen.Moving.depth (Lumen.LongPortions.localSlope q B w) - 2 ≤ ↑v - ↑u
+constructor:
+  Lumen.LongPortions.Trim.mk {q B : ℝ} {b P u v : ℕ} {w : Lumen.FirstClean.Span} (ordered : u ≤ v) (stop : v ≤ b)
+    (left : ↑b * w.lo ≤ Lumen.SlowChildren.origin (↑P) b u) (right : Lumen.SlowChildren.origin (↑P) b v ≤ ↑b * w.hi)
+    (length : ↑b * Lumen.Moving.depth (Lumen.LongPortions.localSlope q B w) - 2 ≤ ↑v - ↑u) :
+    Lumen.LongPortions.Trim q B b P u v w
+def Lumen.LongPortions.children : ℝ → ℝ → ℕ → ℕ → ℕ → Lumen.FirstClean.Span → Finset ℕ → Finset ℕ → Finset ℕ :=
+fun q B b P Q w D H =>
+  Lumen.ChildRepeats.fresh q B b P Q D H (Lumen.LongPortions.beginAt b P w) (Lumen.LongPortions.endAt b P w)
+structure Lumen.LongPortions.Descendant (q B : ℝ) (b P Q : ℕ) (w : Lumen.FirstClean.Span) (D H : Finset ℕ) (i : ℕ) :
+  Prop
+number of parameters: 9
+fields:
+  Lumen.LongPortions.Descendant.left : ↑b * w.lo ≤ (Lumen.ChildMatch.fast q B b P i).lo
+  Lumen.LongPortions.Descendant.right : (Lumen.ChildMatch.fast q B b P i).hi ≤ ↑b * w.hi
+  Lumen.LongPortions.Descendant.portion : Lumen.LongPortions.Portion q (↑b * B) (b * P + i)
+      (b * Q + Lumen.ChildMatch.label q B b P Q i) (Lumen.ChildMatch.fast q B b P i)
+  Lumen.LongPortions.Descendant.first : i < b
+  Lumen.LongPortions.Descendant.second : Lumen.ChildMatch.label q B b P Q i < b
+  Lumen.LongPortions.Descendant.distinct : i ≠ Lumen.ChildMatch.label q B b P Q i
+  Lumen.LongPortions.Descendant.fst_new : i ∉ D ∪ H
+  Lumen.LongPortions.Descendant.snd_new : Lumen.ChildMatch.label q B b P Q i ∉ D ∪ H
+constructor:
+  Lumen.LongPortions.Descendant.mk {q B : ℝ} {b P Q : ℕ} {w : Lumen.FirstClean.Span} {D H : Finset ℕ} {i : ℕ}
+    (left : ↑b * w.lo ≤ (Lumen.ChildMatch.fast q B b P i).lo) (right : (Lumen.ChildMatch.fast q B b P i).hi ≤ ↑b * w.hi)
+    (portion :
+      Lumen.LongPortions.Portion q (↑b * B) (b * P + i) (b * Q + Lumen.ChildMatch.label q B b P Q i)
+        (Lumen.ChildMatch.fast q B b P i))
+    (first : i < b) (second : Lumen.ChildMatch.label q B b P Q i < b)
+    (distinct : i ≠ Lumen.ChildMatch.label q B b P Q i) (fst_new : i ∉ D ∪ H)
+    (snd_new : Lumen.ChildMatch.label q B b P Q i ∉ D ∪ H) : Lumen.LongPortions.Descendant q B b P Q w D H i
+@Lumen.LongPortions.from_inside : ∀ {q B : ℝ} {P Q : ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.CurvedUnits.Cell q B ↑P →
+    Lumen.FirstClean.Inside q B (↑P) w →
+      Lumen.FirstClean.digit (Lumen.FirstClean.rise q B w) = Q → Lumen.LongPortions.Portion q B P Q w
+'Lumen.LongPortions.from_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.wide : ∀ {q B : ℝ} {P Q : ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.LongPortions.Portion q B P Q w → w.lo + 61 / 100 ≤ w.hi
+'Lumen.LongPortions.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.trim : ∀ {q B : ℝ} {P Q b : ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.LongPortions.Portion q B P Q w →
+    4 ≤ b → Lumen.LongPortions.Trim q B b P (Lumen.LongPortions.beginAt b P w) (Lumen.LongPortions.endAt b P w) w
+'Lumen.LongPortions.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.bounds : ∀ {q B : ℝ} {P b i u v : ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.LongPortions.Trim q B b P u v w →
+    i ∈ Finset.Ico u v →
+      ↑b * w.lo ≤ Lumen.SlowChildren.origin (↑P) b i ∧ Lumen.SlowChildren.origin (↑P) b i + 1 ≤ ↑b * w.hi
+'Lumen.LongPortions.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.normalize : ∀ {B : ℝ} {b : ℕ}, 0 < b → 0 < B → ∀ (x : ℝ), x / (↑b * B) = x / ↑b / B
+'Lumen.LongPortions.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.scale_at : ∀ {B : ℝ} {b : ℕ},
+  0 < b → 0 < B → ∀ (q x : ℝ), Lumen.CurvedUnits.height q (↑b * B) (↑b * x) = ↑b * Lumen.CurvedUnits.height q B x
+'Lumen.LongPortions.scale_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.cover : ∀ {q B : ℝ} {P Q b u v : ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.LongPortions.Portion q B P Q w →
+    Lumen.SlowChildren.Row q (↑P) B b →
+      10000 ≤ ↑b * B → Lumen.LongPortions.Trim q B b P u v w → Lumen.ChildMatch.Cover q B b P Q u v
+'Lumen.LongPortions.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.reference : ∀ {q B : ℝ} {P Q : ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.CurvedUnits.power q →
+    Lumen.LongPortions.Portion q B P Q w →
+      0 < B →
+        w.lo / B ∈ Lumen.SlowChildren.segment (↑P) B ∧
+          (w.lo / B) ^ q ∈ Lumen.SlowChildren.segment (↑Q) B ∧ Lumen.LongPortions.localSlope q B w ∈ Set.Icc (2 / 3) 1
+'Lumen.LongPortions.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.descendant : ∀ {q B : ℝ} {P Q b i : ℕ} {D H : Finset ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.LongPortions.Portion q B P Q w →
+    Lumen.SlowChildren.Row q (↑P) B b →
+      10000 ≤ ↑b * B →
+        4 ≤ b → i ∈ Lumen.LongPortions.children q B b P Q w D H → Lumen.LongPortions.Descendant q B b P Q w D H i
+'Lumen.LongPortions.descendant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.nested : ∀ {q B x : ℝ} {P Q b i : ℕ} {D H : Finset ℕ} {w : Lumen.FirstClean.Span},
+  Lumen.LongPortions.Descendant q B b P Q w D H i →
+    0 < b →
+      x ∈ Set.Ico (Lumen.ChildMatch.fast q B b P i).lo (Lumen.ChildMatch.fast q B b P i).hi → x / ↑b ∈ Set.Ico w.lo w.hi
+'Lumen.LongPortions.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.at_offset : ∀ {q B : ℝ} {P b j n : ℕ},
+  Lumen.SlowChildren.Row q (↑P) B b → ↑P + ↑n ≤ B → j ∈ Finset.range n → Lumen.SlowChildren.Row q (↑(P + j)) B b
+'Lumen.LongPortions.at_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.LongPortions.branching : ∀ {p q B : ℝ} {P Q b n N T : ℕ} (D : Finset ℕ),
+  q * p = 1 →
+    Lumen.SlowChildren.Row q (↑P) B b →
+      ↑P + ↑n ≤ B →
+        Lumen.SlowChildren.Row p (↑Q) B b →
+          ↑Q + ↑N ≤ B →
+            60000 ≤ T →
+              (32 * T ^ 4) ^ 5 ≤ b →
+                ↑D.card ≤ 3 / 10 * ↑b →
+                  ∃ E ⊆ Finset.range n,
+                    ∃ F ⊆ Finset.range N,
+                      2 * ↑T ^ 2 * (↑E.card + ↑F.card) ≤ B ∧
+                        ∀ j ∈ Finset.range n,
+                          j ∉ E →
+                            ∀ k ∈ Finset.range N,
+                              k ∉ F →
+                                ∀ (w : Lumen.FirstClean.Span),
+                                  Lumen.LongPortions.Portion q B (P + j) (Q + k) w →
+                                    ∀ (K : ℕ),
+                                      0 < K →
+                                        ↑K * (Lumen.LongPortions.localSlope q B w + 16 / B) ≤ ↑K - 1 →
+                                          ∀ (H : Finset ℕ),
+                                            1000 * (K + 2 * H.card) ≤ b →
+                                              5 / 1000 * ↑b ≤
+                                                  ↑(Lumen.LongPortions.children q B b (P + j) (Q + k) w D H).card ∧
+                                                ∀ i ∈ Lumen.LongPortions.children q B b (P + j) (Q + k) w D H,
+                                                  Lumen.LongPortions.Descendant q B b (P + j) (Q + k) w D H i
+'Lumen.LongPortions.branching' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.65 GiB (2777420 KiB), exit 0
+rc 0 end 2027-01-02T06:09:58Z

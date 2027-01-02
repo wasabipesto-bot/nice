@@ -1,0 +1,17 @@
+control 1: 1968 inward spans, 29 integral at both ends, 1939 where outward rounding leaves the band
+control 2: Inward on 27722 rational (b, band) pairs, failures 0, endpoint ties met 790
+control 3 band 1: largest endpoint loss 1.406353891155 at b = 141/7 (claim: <= 2)
+control 3 band 2: largest endpoint loss 1.413991269193 at b = 1016/7 (claim: <= 2)
+control 3: negative losses (gain) cases 27
+control 4 b=20: excess band1 +0.100648453  band2 -0.162464867
+control 4 b=99: excess band1 +0.123420128  band2 -0.161386549
+control 4 b=108: excess band1 +0.125289337  band2 -0.165275497
+control 4 b=127: excess band1 +0.121793401  band2 -0.163848201
+control 4 b=256: excess band1 +0.123408896  band2 -0.164878534
+control 4 b=504: excess band1 +0.125062004  band2 -0.164289635
+control 4 b=1000: excess band1 +0.124781141  band2 -0.164662487
+control 4 b=3001: excess band1 +0.124677187  band2 -0.164855975
+control 4 b=10000: excess band1 +0.124978124  band2 -0.164988538
+control 4 b=12345: excess band1 +0.124926590  band2 -0.164980681
+control 4 b=30000: excess band1 +0.124994792  band2 -0.164991106
+control 5: 18 checks, largest loss 1.120427 (notes: 1.120427)

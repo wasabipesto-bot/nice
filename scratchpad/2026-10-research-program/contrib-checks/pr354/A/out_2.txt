@@ -1,0 +1,5 @@
+== part 2: consecutive / sandwich / band_error / moving on exact data
+ exhaustive: 34320 cases (n<=6, theta on sixths incl. bin edges k/K, plateaus, theta=0 and 1, ties)
+ random: 400 more; largest |error|/bound seen 0.2826
+ fixed_E >= grid value at 241 cutoffs on 30 random sets: ok
+done

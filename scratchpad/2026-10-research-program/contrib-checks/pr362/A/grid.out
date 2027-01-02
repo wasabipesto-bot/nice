@@ -1,0 +1,24 @@
+b=8 N=25600 xi=0 points=12672 ties=1 hits=[7389, 3197, 5841, 9088] min ratio=0.25229
+b=8 N=51201/2 xi=7/5 points=12673 ties=0 hits=[7389, 3197, 5841, 9088] min ratio=0.25227
+b=8 N=25605 xi=-5/2 points=12675 ties=1 hits=[7390, 3197, 5842, 9090] min ratio=0.25223
+b=10 N=32000 xi=0 points=15840 ties=0 hits=[8614, 4637, 7166, 10774] min ratio=0.29274
+b=10 N=64001/2 xi=7/5 points=15841 ties=0 hits=[8614, 4637, 7166, 10774] min ratio=0.29272
+b=10 N=32005 xi=-5/2 points=15843 ties=0 hits=[8614, 4637, 7166, 10775] min ratio=0.29268
+b=12 N=38400 xi=0 points=19008 ties=1 hits=[12316, 6028, 9571, 14056] min ratio=0.31713
+b=12 N=76801/2 xi=7/5 points=19009 ties=0 hits=[12316, 6028, 9571, 14056] min ratio=0.31711
+b=12 N=38405 xi=-5/2 points=19011 ties=1 hits=[12317, 6029, 9572, 14058] min ratio=0.31713
+b=20 N=64000 xi=0 points=31680 ties=1 hits=[19394, 9801, 16080, 21547] min ratio=0.30938
+b=20 N=128001/2 xi=7/5 points=31681 ties=0 hits=[19394, 9801, 16080, 21547] min ratio=0.30937
+b=20 N=64005 xi=-5/2 points=31683 ties=1 hits=[19395, 9801, 16081, 21548] min ratio=0.30935
+b=27 N=86400 xi=0 points=42768 ties=1 hits=[27082, 15269, 21976, 29279] min ratio=0.35702
+b=27 N=172801/2 xi=7/5 points=42769 ties=0 hits=[27082, 15269, 21976, 29279] min ratio=0.35701
+b=27 N=86405 xi=-5/2 points=42771 ties=0 hits=[27084, 15271, 21978, 29281] min ratio=0.35704
+b=32 N=102400 xi=0 points=50688 ties=2 hits=[33611, 17767, 27598, 35614] min ratio=0.35052
+b=32 N=204801/2 xi=7/5 points=50689 ties=0 hits=[33611, 17767, 27598, 35614] min ratio=0.35051
+b=32 N=102405 xi=-5/2 points=50691 ties=1 hits=[33613, 17769, 27600, 35616] min ratio=0.35054
+b=64 N=204800 xi=0 points=101376 ties=4 hits=[66530, 35674, 55697, 69331] min ratio=0.35190
+b=64 N=409601/2 xi=7/5 points=101377 ties=0 hits=[66530, 35674, 55697, 69331] min ratio=0.35189
+b=64 N=204805 xi=-5/2 points=101379 ties=1 hits=[66532, 35674, 55698, 69332] min ratio=0.35189
+TOTAL points=822124 ties=15 combinations=84
+worst ratio=3197/12675 ~ 0.252229 at b=8 N=25605 xi=-5/2 alphabet#1; >= 1/200: True
+max |grid proportion - volume fraction| / (8b/N) = 0.037138 (must be <= 1)

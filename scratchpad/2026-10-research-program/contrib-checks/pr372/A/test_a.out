@@ -1,0 +1,57 @@
+scale 3/2 100 100 portions so far 0
+scale 3/2 2500 4 portions so far 149
+scale 3/2 1000 10 portions so far 205
+scale 3/2 1000 37 portions so far 400
+scale 3/2 1000 1000 portions so far 604
+scale 3/2 500 37 portions so far 816
+scale 3/2 300 64 portions so far 965
+scale 3/2 250 40 portions so far 1080
+scale 3/2 10007 5 portions so far 1211
+scale 2/3 100 100 portions so far 0
+scale 2/3 2500 4 portions so far 192
+scale 2/3 1000 10 portions so far 265
+scale 2/3 1000 37 portions so far 446
+scale 2/3 1000 1000 portions so far 627
+scale 2/3 500 37 portions so far 800
+scale 2/3 300 64 portions so far 897
+scale 2/3 250 40 portions so far 1002
+scale 2/3 10007 5 portions so far 1163
+M4 (slope only at left end): q=3/2 B=1000 b=10 P=444 x=444 y=444.61015011259383 Q=295; band at y: False; G(y)<=Q+1: False
+   Cover failures: [('high', 1), ('high', 2), ('high', 3), ('slopes', 4)]
+M5 (no top condition): q=2/3 B=1000 b=10 P=400 x=400 y=400.6415628348776 Q=542; Cover failures: [('high', 1), ('high', 2), ('high', 3), ('high', 4)]
+('2/3', 'M2_minus1_fails') 349
+('2/3', 'M3_b1_order_fails') 758
+('2/3', 'child_long0') 7154
+('2/3', 'child_not_long0') 9683
+('2/3', 'cover_ok') 1315
+('2/3', 'outward_cover_fails:') 985
+('2/3', 'outward_cover_fails:high') 26
+('2/3', 'outward_cover_fails:low') 16
+('2/3', 'outward_differs') 1027
+('2/3', 'outward_trim_holds') 0
+('2/3', 'portions') 1315
+('2/3', 'slow_tie') 36
+('2/3', 'tie_both') 288
+('2/3', 'tie_left') 627
+('2/3', 'tie_right') 610
+('3/2', 'M2_minus1_fails') 362
+('3/2', 'M3_b1_order_fails') 813
+('3/2', 'child_long0') 7440
+('3/2', 'child_not_long0') 10349
+('3/2', 'cover_ok') 1345
+('3/2', 'outward_cover_fails:') 1041
+('3/2', 'outward_cover_fails:high') 24
+('3/2', 'outward_cover_fails:low') 4
+('3/2', 'outward_differs') 1069
+('3/2', 'outward_trim_holds') 0
+('3/2', 'portions') 1345
+('3/2', 'slow_tie') 24
+('3/2', 'tie_both') 276
+('3/2', 'tie_left') 659
+('3/2', 'tie_right') 576
+least room in Trim.length, q=3/2: 0.026109283860424274 (B=250 b=40 P=101 x=4048001/40000 y=2591385583135795251722893824066389/25449561096411859338256431560000)
+least room in Trim.length, q=2/3: 0.0018625633250427542 (B=500 b=37 P=268 x=9923001/37000 y=2486999784359168739311465694517/9250000000000000000000000000)
+example ('M2', '2/3') (100, 100, 30, '3020001/100000', '616238456233347012665642107529/20000000000000000000000000000', 21, 81, 60.19128116673507)
+example ('M2', '3/2') (100, 100, 20, '2020001/100000', '470905264470018882019193264903293/22472210616670537070396029300000', 21, 95, 74.49940493429565)
+example ('M3', 1, '2/3') (100, 30, '3020001/100000', '616238456233347012665642107529/20000000000000000000000000000', 1, 0)
+example ('M3', 1, '3/2') (100, 20, '2020001/100000', '470905264470018882019193264903293/22472210616670537070396029300000', 1, 0)

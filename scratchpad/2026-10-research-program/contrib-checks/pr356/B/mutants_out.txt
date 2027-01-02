@@ -1,0 +1,20 @@
+[controls] quadratic cases 13988, hit != accept(0): 318, failures of the 2e comparison: 0
+[controls] shortcut example a=3/4 h=1/40 u=187/400: accept(0)=True hit=False
+[controls]   crossing in [0.701791,0.701791], first cell shorter than d(a)=0.7100
+[mutants] each: Model holds exactly; the changed statement is evaluated
+  M1 shift e (not 2e): Model=True accept(-e)=True hit=False accept(-2e)=False  -> changed statement fails
+  M2 Icc, a=2/3: Model=True accept(0)=True hit(Ico)=True hit(Icc)=False
+  M2 Icc, a=3/4: Model=True accept(0)=True hit(Ico)=True hit(Icc)=False
+  M2 Icc, a=1: Model=True accept(0)=True hit(Ico)=True hit(Icc)=False
+  M3 strict end, a=2/3: accept(0)=True hit(<=)=True hit(<)=False
+  M3 strict end, a=3/4: accept(0)=True hit(<=)=True hit(<)=False
+  M3 strict end, a=1: accept(0)=True hit(<=)=True hit(<)=False
+  M4 end condition dropped, a=3/4, u=right-1/100: accept(0)=False hit=False hit(noend)=True
+  M5 slopes >= 2/5: Model(lo=2/5)=True accept(0)=True hit=False d(a)=53/50
+  M5b d(10/23)=1 (=1): for a < 10/23 the lower bound fails at u=0 as in M5
+  M6 drift 3/b at q=2/3, b=1000, x=125: b/(x+1)=7.936508 < (2-9/(2b))^3=7.946121: True -> Model(...)(3/b) fails (drift exceeds 3/b)
+  M6b drift 32/(9b) there: holds = True
+[random] e <= 1/20 (the statement): models 20000, failures of comparison 0
+[random] e up to 1/2 (e <= 1/20 dropped): models 20000, failures of comparison 0
+[adversarial M1 family] largest (left(a) - u)/e with hit = 0: 1.4407 (must be < 2)
+nice -n 19 timeout 500 python3 -I mutants.py  14.49s user 0.03s system 99% cpu 14.543 total

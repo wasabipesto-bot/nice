@@ -1,0 +1,7 @@
+(32*60000^4)^5 = 12268031975831920390963200000000000000000000000000000000000000000000000000000000000000000000000000000000 (104 digits, about 1.2268E+103)
+0.006*b0 = 73608191854991522345779200000000000000000000000000000000000000000000000000000000000000000000000000000 ; B >= b0 ; 2T^2 = 7200000000
+d(2/3) = 19/25, d(1) = 61/100, min a*d(a) = 38/75 (at a = 2/3)
+turn/reciprocal at 400 random points: largest deviation 7.00E-86
+turn exact at x = m s^2, s in {1/2, 2/3, 5/9}: ok
+M-weak-half: abstract instance with equal digits: True
+M-low: q=3/2 b=B=216 P=42 Q=19 fast i=146,147 kept, slow digits 4097,4098, truncated labels 0,0 (collide: True); Cover.low fails at i (G(k)<bQ: True)

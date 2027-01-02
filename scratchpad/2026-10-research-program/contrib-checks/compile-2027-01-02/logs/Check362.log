@@ -1,0 +1,121 @@
+start 2027-01-02T06:09:59Z module Check362 (warningAsError)
+free: total 15 avail 14
+501441315848df71be6dff74d548a95d735260a4f96a7445b3f07d6114a43833  mine/Check362.lean
+def Lumen.FirstVolume.root : ℝ → ℝ → ℝ :=
+fun B x => √(x / B)
+structure Lumen.FirstVolume.Point (B x y : ℝ) : Prop
+number of parameters: 3
+fields:
+  Lumen.FirstVolume.Point.low : 1 / 2 ≤ Lumen.FirstVolume.root B x
+  Lumen.FirstVolume.Point.high : Lumen.FirstVolume.root B x ≤ 199 / 200
+  Lumen.FirstVolume.Point.square : B * Lumen.FirstVolume.root B x ^ 2 = x
+  Lumen.FirstVolume.Point.cube : B * Lumen.FirstVolume.root B x ^ 3 = y
+constructor:
+  Lumen.FirstVolume.Point.mk {B x y : ℝ} (low : 1 / 2 ≤ Lumen.FirstVolume.root B x)
+    (high : Lumen.FirstVolume.root B x ≤ 199 / 200) (square : B * Lumen.FirstVolume.root B x ^ 2 = x)
+    (cube : B * Lumen.FirstVolume.root B x ^ 3 = y) : Lumen.FirstVolume.Point B x y
+def Lumen.FirstVolume.interval : ℝ → ℕ ⊕ ℕ → Set ℝ :=
+fun B e =>
+  Set.Ico (Lumen.FirstVolume.root B (Lumen.FirstClean.sq B e).lo)
+    (Lumen.FirstVolume.root B (Lumen.FirstClean.sq B e).hi)
+def Lumen.FirstVolume.omitted : ℕ → Finset ℕ → Finset ℕ :=
+fun b Z => Finset.range b \ Z
+@Lumen.FirstVolume.from_square : ∀ {B x : ℝ},
+  0 < B →
+    B * (1 / 2) ^ 2 ≤ x → x ≤ B * (199 / 200) ^ 2 → Lumen.FirstVolume.Point B x (Lumen.CurvedUnits.height (3 / 2) B x)
+'Lumen.FirstVolume.from_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.inverse : ∀ {B y : ℝ},
+  0 < B → 0 ≤ y → Lumen.CurvedUnits.height (3 / 2) B (Lumen.CurvedUnits.height (2 / 3) B y) = y
+'Lumen.FirstVolume.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.from_cube : ∀ {B y : ℝ},
+  0 < B →
+    0 ≤ y →
+      B * (1 / 2) ^ 2 ≤ Lumen.CurvedUnits.height (2 / 3) B y →
+        Lumen.CurvedUnits.height (2 / 3) B y ≤ B * (199 / 200) ^ 2 →
+          Lumen.FirstVolume.Point B (Lumen.CurvedUnits.height (2 / 3) B y) y
+'Lumen.FirstVolume.from_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.points : ∀ {e : ℕ ⊕ ℕ} {B : ℝ},
+  10000 ≤ B →
+    e ∈ Lumen.FirstClean.pool B →
+      Lumen.FirstVolume.Point B (Lumen.FirstClean.sq B e).lo (Lumen.FirstClean.cb B e).lo ∧
+        Lumen.FirstVolume.Point B (Lumen.FirstClean.sq B e).hi (Lumen.FirstClean.cb B e).hi
+'Lumen.FirstVolume.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.trace_pair : ∀ {e : ℕ ⊕ ℕ} {B t : ℝ},
+  10000 ≤ B →
+    e ∈ Lumen.FirstClean.pool B →
+      t ∈ Lumen.FirstVolume.interval B e →
+        t ∈ Set.Ico (1 / 2) (199 / 200) ∧
+          B * t ^ 2 ∈ Set.Ico (Lumen.FirstClean.sq B e).lo (Lumen.FirstClean.sq B e).hi ∧
+            B * t ^ 3 ∈ Set.Ico (Lumen.FirstClean.cb B e).lo (Lumen.FirstClean.cb B e).hi
+'Lumen.FirstVolume.trace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.length_bound : ∀ {e : ℕ ⊕ ℕ} {B : ℝ},
+  10000 ≤ B →
+    e ∈ Lumen.FirstClean.pool B →
+      1 / (4 * B) <
+        Lumen.FirstVolume.root B (Lumen.FirstClean.sq B e).hi - Lumen.FirstVolume.root B (Lumen.FirstClean.sq B e).lo
+'Lumen.FirstVolume.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.disjoint : ∀ {e f : ℕ ⊕ ℕ} {B : ℝ},
+  10000 ≤ B →
+    e ∈ Lumen.FirstClean.pool B →
+      f ∈ Lumen.FirstClean.pool B → e ≠ f → Disjoint (Lumen.FirstVolume.interval B e) (Lumen.FirstVolume.interval B f)
+'Lumen.FirstVolume.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.at_zero : ∀ {x : ℝ} (b : ℕ), 0 ≤ x → x < 1 → Lumen.Endpoint.letter b 0 x = ↑⌊↑b * x⌋₊
+'Lumen.FirstVolume.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.event_one : ∀ {b : ℕ} {Z : Finset ℕ} {t : ℝ},
+  t ∈ Lumen.GridStart.band →
+    ⌊↑b * t ^ 3⌋₊ < ⌊↑b * t ^ 2⌋₊ → ⌊↑b * t ^ 2⌋₊ ∈ Z → ⌊↑b * t ^ 3⌋₊ ∈ Z → Lumen.UniformTransfer.event b 1 Z t
+'Lumen.FirstVolume.event_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.inside : ∀ {b : ℕ} {e : ℕ ⊕ ℕ} {Z : Finset ℕ},
+  10000 ≤ ↑b →
+    e ∈ Lumen.FirstClean.clean (↑b) (Lumen.FirstVolume.omitted b Z) →
+      Lumen.FirstVolume.interval (↑b) e ⊆ Lumen.GridStart.clean b 1 Z
+'Lumen.FirstVolume.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.interval_mass : ∀ {e : ℕ ⊕ ℕ} {B : ℝ},
+  10000 ≤ B → e ∈ Lumen.FirstClean.pool B → 1 / (4 * B) ≤ MeasureTheory.volume.real (Lumen.FirstVolume.interval B e)
+'Lumen.FirstVolume.interval_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.mass_sum : ∀ {b : ℕ},
+  10000 ≤ ↑b →
+    ∀ (Z : Finset ℕ),
+      ↑(Lumen.FirstClean.clean (↑b) (Lumen.FirstVolume.omitted b Z)).card * (1 / (4 * ↑b)) ≤
+        MeasureTheory.volume.real (Lumen.GridStart.clean b 1 Z)
+'Lumen.FirstVolume.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.volume_lower : ∀ {b : ℕ} {Z : Finset ℕ},
+  Lumen.FirstMass.threshold ≤ ↑b →
+    ↑(Lumen.FirstVolume.omitted b Z).card ≤ 3 / 10 * ↑b →
+      3 / 800 ≤ MeasureTheory.volume.real (Lumen.GridStart.clean b 1 Z)
+'Lumen.FirstVolume.volume_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.first_fraction : ∀ {b : ℕ} {Z : Finset ℕ},
+  Lumen.FirstMass.threshold ≤ ↑b →
+    ↑(Lumen.FirstVolume.omitted b Z).card ≤ 3 / 10 * ↑b → 1 / 132 ≤ Lumen.GridStart.fraction b 1 Z
+'Lumen.FirstVolume.first_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.omissions : ∀ {b : ℕ} {Z : Finset ℕ},
+  Z ⊆ Finset.range b → 7 * b ≤ 10 * Z.card → ↑(Lumen.FirstVolume.omitted b Z).card ≤ 3 / 10 * ↑b
+'Lumen.FirstVolume.omissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.grid_fraction : ∀ {b : ℕ} {Z : Finset ℕ} {N : ℝ},
+  Lumen.FirstMass.threshold ≤ ↑b →
+    ↑(Lumen.FirstVolume.omitted b Z).card ≤ 3 / 10 * ↑b →
+      3200 * ↑b ≤ N → ∀ (ξ : ℝ), 1 / 200 ≤ ↑(Lumen.GridRows.good b 1 Z N ξ).card / ↑(Lumen.GridRows.wide N ξ).card
+'Lumen.FirstVolume.grid_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstVolume.alphabet : ∀ {b : ℕ} {Z : Finset ℕ},
+  Lumen.FirstMass.threshold ≤ ↑b →
+    Z ⊆ Finset.range b →
+      7 * b ≤ 10 * Z.card →
+        1 / 132 ≤ Lumen.GridStart.fraction b 1 Z ∧
+          ∀ (N : ℝ),
+            3200 * ↑b ≤ N → ∀ (ξ : ℝ), 1 / 200 ≤ ↑(Lumen.GridRows.good b 1 Z N ξ).card / ↑(Lumen.GridRows.wide N ξ).card
+'Lumen.FirstVolume.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.UniformTransfer.event : ℕ → ℕ → Finset ℕ → ℝ → Prop
+Lumen.GridStart.band : Set ℝ
+Lumen.GridStart.clean : ℕ → ℕ → Finset ℕ → Set ℝ
+@Lumen.GridStart.finite_volume : ∀ {S : Set ℝ}, S ⊆ Lumen.GridStart.band → MeasureTheory.volume S ≠ ⊤
+Lumen.GridStart.fraction : ℕ → ℕ → Finset ℕ → ℝ
+@Lumen.GridStart.in_band : ∀ {t : ℝ}, t ∈ Lumen.GridStart.band → 0 ≤ t ∧ t < 1
+Lumen.GridStart.points : ℕ → ℕ → Finset ℕ → ℝ → ℝ → ℕ → Finset ℤ
+@Lumen.GridStart.proportions : ∀ {b : ℕ} {N : ℝ},
+  0 < b →
+    5 ≤ N →
+      ∀ (T : ℕ) (Z : Finset ℕ) (ξ : ℝ),
+        |↑(Lumen.GridRows.good b T Z N ξ).card / ↑(Lumen.GridRows.wide N ξ).card - Lumen.GridStart.fraction b T Z| ≤
+          8 * ↑b ^ T / N
+=== wall 2.2 s, peak RSS 2.92 GiB (3066012 KiB), exit 0
+rc 0 end 2027-01-02T06:10:02Z

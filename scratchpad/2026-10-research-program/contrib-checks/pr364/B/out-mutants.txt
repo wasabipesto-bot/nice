@@ -1,0 +1,18 @@
+mutants (each must fail; an instance is printed, or room is reported):
+  M1 margin dropped: h=6/5, beta=121/100, phase 463/1000 in (L0,R0)=(33/100,47/100) and supported: FAILS
+  M2 later-cell branch dropped: h=1, x=R=61/100, cells [('61/100', '39/100'), ('1', '61/100')], second cell has span 61/100 = d = 61/100: supported, x > L: FAILS
+  M3 strict edges: h=5/4, x=L=63/200 and x=R=87/200 are supported (ties, span exactly d): FAILS; with a strict span test in Supports the tie is not supported: False
+  M4 R with 12/10: h=1, e=1/100, Y=x+(h+e)s, H=h-e, x=R(13/10)=597/1000: supported, lies in the mutated gap (393/1000,299/500): FAILS for `phase` as stated on Control
+  M4 R with 12/10: h=3/2, e=1/100, Y=x+(h+e)s, H=h-e, x=R(13/10)=247/1000: supported, lies in the mutated gap (243/1000,31/125): FAILS for `phase` as stated on Control
+  M5 L with 2/10: h=1, e=1/100, Y=x+s, H=h-e, x=L(3/10)=393/1000: supported, in (49/125,597/1000): FAILS
+  M6 eps <= 1/50: h=3/2, e=1/50: L=123/500, R=117/500, L<R is False: `edges` FAILS (largest e is below 1/80)
+  M7 h <= 8/5: h=8/5, e=0: L=21/100, R=19/100, L<R is False: FAILS
+  M8 128/5 -> 127/5: B=b=1600, W=b: (8/5)(16/B)W = 128/5 > 127/5: the step FAILS exactly; for the end statement not decided (needs the C4.109 error attained at the same time)
+  M8 128/5 -> 127/5: B=b=1000000, W=b: (8/5)(16/B)W = 128/5 > 127/5: the step FAILS exactly; for the end statement not decided (needs the C4.109 error attained at the same time)
+  M9 (room) H replaced by h in Supports: the lemma only gets easier (H >= h - e is then exact)
+T=13: (32T^4)^5 = 6.3770e+29
+T=55: (32T^4)^5 = 2.1528e+42
+T=601: (32T^4)^5 = 1.2684e+63
+a=1: 1 - p_a/a = 11/50; bound below the trivial W (W = b) needs 12/T < 11/50: T >= 55, b >= (32T^4)^5 = 2.1528e+42; and (g - 12/T) b > 128/5 there: True
+a=2/3: 1 - p_a/a = 1/50; bound below the trivial W (W = b) needs 12/T < 1/50: T >= 601, b >= (32T^4)^5 = 1.2684e+63; and (g - 12/T) b > 128/5 there: True
+drift: q=3/2: (3/4)(1/8)^(-1/2) = 2.121320; q=2/3: (2/9)(1/8)^(-4/3) = 32/9 (<= 16 of signed_gap: room)

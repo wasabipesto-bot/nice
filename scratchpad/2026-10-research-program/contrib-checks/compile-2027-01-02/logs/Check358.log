@@ -1,0 +1,130 @@
+start 2027-01-02T06:09:02Z module Check358 (warningAsError)
+free: total 15 avail 14
+7af88026383b3e14c1d214a84c7c221b825b768bb823a2118bc59bd0dfd936d6  mine/Check358.lean
+structure Lumen.FirstMass.Band (q u v : ℝ) : Prop
+number of parameters: 3
+fields:
+  Lumen.FirstMass.Band.exponent : Lumen.CurvedUnits.power q
+  Lumen.FirstMass.Band.lo : 1 / 8 ≤ u
+  Lumen.FirstMass.Band.hi : v ≤ 1
+  Lumen.FirstMass.Band.gap : 1 / 10 ≤ v - u
+  Lumen.FirstMass.Band.first : 2 / 3 ≤ Lumen.CurvedUnits.slope q u ∧ Lumen.CurvedUnits.slope q u ≤ 1
+  Lumen.FirstMass.Band.last : 2 / 3 ≤ Lumen.CurvedUnits.slope q v ∧ Lumen.CurvedUnits.slope q v ≤ 1
+constructor:
+  Lumen.FirstMass.Band.mk {q u v : ℝ} (exponent : Lumen.CurvedUnits.power q) (lo : 1 / 8 ≤ u) (hi : v ≤ 1)
+    (gap : 1 / 10 ≤ v - u) (first : 2 / 3 ≤ Lumen.CurvedUnits.slope q u ∧ Lumen.CurvedUnits.slope q u ≤ 1)
+    (last : 2 / 3 ≤ Lumen.CurvedUnits.slope q v ∧ Lumen.CurvedUnits.slope q v ≤ 1) : Lumen.FirstMass.Band q u v
+def Lumen.FirstMass.total : ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun q b A n => ∑ i ∈ Finset.range n, Lumen.CurvedUnits.indicator q b A i
+def Lumen.FirstMass.start : ℝ → ℝ → ℕ :=
+fun b u => ⌈b * u⌉₊
+def Lumen.FirstMass.units : ℝ → ℝ → ℝ → ℕ :=
+fun b u v => ⌊b * v⌋₊ - Lumen.FirstMass.start b u
+structure Lumen.FirstMass.Inward (b u v A : ℝ) (n : ℕ) : Prop
+number of parameters: 5
+fields:
+  Lumen.FirstMass.Inward.low : b * u ≤ A
+  Lumen.FirstMass.Inward.high : A + ↑n ≤ b * v
+  Lumen.FirstMass.Inward.low_gap : A < b * u + 1
+  Lumen.FirstMass.Inward.high_gap : b * v < A + ↑n + 1
+constructor:
+  Lumen.FirstMass.Inward.mk {b u v A : ℝ} {n : ℕ} (low : b * u ≤ A) (high : A + ↑n ≤ b * v) (low_gap : A < b * u + 1)
+    (high_gap : b * v < A + ↑n + 1) : Lumen.FirstMass.Inward b u v A n
+def Lumen.FirstMass.weight : ℝ → ℝ → ℝ → ℝ :=
+fun q u v => 2 / 5 * (v - u) + 19 / 50 * (v ^ q - u ^ q)
+def Lumen.FirstMass.mass : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun q b u v => Lumen.FirstMass.total q b (↑(Lumen.FirstMass.start b u)) (Lumen.FirstMass.units b u v)
+def Lumen.FirstMass.successful : ℝ → ℝ → ℝ → ℝ → Finset ℕ :=
+fun q b u v =>
+  {i ∈ Finset.range (Lumen.FirstMass.units b u v) |
+    Lumen.CurvedUnits.Long (Lumen.CurvedUnits.graph q b (↑(Lumen.FirstMass.start b u) + ↑i))
+      (Lumen.CurvedUnits.speed q b (↑(Lumen.FirstMass.start b u) + ↑i))}
+def Lumen.FirstMass.first : ℝ → Finset ℕ :=
+fun b => Lumen.FirstMass.successful (3 / 2) b ((1 / 2) ^ 2) ((2 / 3) ^ 2)
+def Lumen.FirstMass.second : ℝ → Finset ℕ :=
+fun b => Lumen.FirstMass.successful (2 / 3) b ((2 / 3) ^ 3) ((199 / 200) ^ 3)
+def Lumen.FirstMass.threshold : ℝ :=
+(700 * (10000 ^ 2) ^ 4) ^ 2
+@Lumen.FirstMass.square_cube : ∀ {x : ℝ}, 0 ≤ x → (x ^ 2) ^ (3 / 2) = x ^ 3
+'Lumen.FirstMass.square_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.cube_square : ∀ {x : ℝ}, 0 ≤ x → (x ^ 3) ^ (2 / 3) = x ^ 2
+'Lumen.FirstMass.cube_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.sq_slope : ∀ {x : ℝ}, 0 < x → Lumen.CurvedUnits.slope (3 / 2) (x ^ 2) = 3 * x / 2
+'Lumen.FirstMass.sq_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.cb_slope : ∀ {x : ℝ}, 0 < x → Lumen.CurvedUnits.slope (2 / 3) (x ^ 3) = 2 / (3 * x)
+'Lumen.FirstMass.cb_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.FirstMass.squares : Lumen.FirstMass.Band (3 / 2) ((1 / 2) ^ 2) ((2 / 3) ^ 2)
+'Lumen.FirstMass.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.FirstMass.cubes : Lumen.FirstMass.Band (2 / 3) ((2 / 3) ^ 3) ((199 / 200) ^ 3)
+'Lumen.FirstMass.cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.increment : ∀ {n i : ℕ} {q b A : ℝ},
+  Lumen.CurvedUnits.Piece q b A n →
+    0 < b →
+      i ∈ Finset.range n →
+        Lumen.CurvedUnits.height q b (A + ↑(i + 1)) - Lumen.CurvedUnits.height q b (A + ↑i) ≤
+          Lumen.CurvedUnits.slopes q b A i + 16 / b
+'Lumen.FirstMass.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.telescope : ∀ {n : ℕ} {q b A : ℝ},
+  Lumen.CurvedUnits.Piece q b A n →
+    0 < b →
+      Lumen.CurvedUnits.height q b (A + ↑n) - Lumen.CurvedUnits.height q b A ≤
+        ∑ i ∈ Finset.range n, Lumen.CurvedUnits.slopes q b A i + 16
+'Lumen.FirstMass.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.piece_lower : ∀ {n K : ℕ} {q b A : ℝ},
+  Lumen.CurvedUnits.Piece q b A n →
+    0 < K →
+      (700 * (↑K ^ 2) ^ 4) ^ 2 ≤ b →
+        2 / 5 * ↑n + 19 / 50 * (Lumen.CurvedUnits.height q b (A + ↑n) - Lumen.CurvedUnits.height q b A) -
+            (50 * b / ↑K + 71) ≤
+          Lumen.FirstMass.total q b A n
+'Lumen.FirstMass.piece_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.band_domain : ∀ {q u v x : ℝ},
+  Lumen.FirstMass.Band q u v → x ∈ Set.Icc u v → x ∈ Lumen.ParentPhases.domain
+'Lumen.FirstMass.band_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.band_slope : ∀ {q u v x : ℝ},
+  Lumen.FirstMass.Band q u v → x ∈ Set.Icc u v → 2 / 3 ≤ Lumen.CurvedUnits.slope q x ∧ Lumen.CurvedUnits.slope q x ≤ 1
+'Lumen.FirstMass.band_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.slow : ∀ {q b u v x y : ℝ},
+  Lumen.FirstMass.Band q u v →
+    0 < b → b * u ≤ x → y ≤ b * v → x ≤ y → Lumen.CurvedUnits.height q b y - Lumen.CurvedUnits.height q b x ≤ y - x
+'Lumen.FirstMass.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.rounded : ∀ {q b u v : ℝ},
+  Lumen.FirstMass.Band q u v →
+    20 ≤ b → Lumen.FirstMass.Inward b u v (↑(Lumen.FirstMass.start b u)) (Lumen.FirstMass.units b u v)
+'Lumen.FirstMass.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.full_piece : ∀ {n : ℕ} {q b A u v : ℝ},
+  Lumen.FirstMass.Band q u v → 0 < b → Lumen.FirstMass.Inward b u v A n → Lumen.CurvedUnits.Piece q b A n
+'Lumen.FirstMass.full_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.height_at : ∀ {b : ℝ} (q x : ℝ), 0 < b → Lumen.CurvedUnits.height q b (b * x) = b * x ^ q
+'Lumen.FirstMass.height_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.ends : ∀ {n : ℕ} {q b A u v : ℝ},
+  Lumen.FirstMass.Band q u v →
+    0 < b →
+      Lumen.FirstMass.Inward b u v A n →
+        b * Lumen.FirstMass.weight q u v - 2 ≤
+          2 / 5 * ↑n + 19 / 50 * (Lumen.CurvedUnits.height q b (A + ↑n) - Lumen.CurvedUnits.height q b A)
+'Lumen.FirstMass.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.lower : ∀ {K : ℕ} {q b u v : ℝ},
+  Lumen.FirstMass.Band q u v →
+    20 ≤ b →
+      0 < K →
+        (700 * (↑K ^ 2) ^ 4) ^ 2 ≤ b →
+          b * Lumen.FirstMass.weight q u v - (50 * b / ↑K + 73) ≤ Lumen.FirstMass.mass q b u v
+'Lumen.FirstMass.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.FirstMass.as_card : ∀ (q b u v : ℝ), Lumen.FirstMass.mass q b u v = ↑(Lumen.FirstMass.successful q b u v).card
+'Lumen.FirstMass.as_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.FirstMass.coefficient : Lumen.FirstMass.weight (3 / 2) ((1 / 2) ^ 2) ((2 / 3) ^ 2) +
+    Lumen.FirstMass.weight (2 / 3) ((2 / 3) ^ 3) ((199 / 200) ^ 3) =
+  337879303 / 540000000
+'Lumen.FirstMass.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.first_mass : ∀ {K : ℕ} {b : ℝ},
+  0 < K →
+    (700 * (↑K ^ 2) ^ 4) ^ 2 ≤ b →
+      b * (337879303 / 540000000) - (100 * b / ↑K + 146) ≤
+        ↑(Lumen.FirstMass.first b).card + ↑(Lumen.FirstMass.second b).card
+'Lumen.FirstMass.first_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstMass.before_exclusions : ∀ {b : ℝ},
+  Lumen.FirstMass.threshold ≤ b → 615 / 1000 * b ≤ ↑(Lumen.FirstMass.first b).card + ↑(Lumen.FirstMass.second b).card
+'Lumen.FirstMass.before_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.1 s, peak RSS 2.65 GiB (2773600 KiB), exit 0
+rc 0 end 2027-01-02T06:09:04Z

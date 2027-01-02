@@ -1,0 +1,180 @@
+b = 1600, B = 1600, eps = 16/B = 0.01, parents per power <= 8, seed 1
+q=3/2 P=317 a=0.66767 D=fixed cut=[0,1600) F=736 W=1120 disc=0.36 (12b/T with T=53375) F-[p(v-u-#D)-disc-64]=68.20
+q=3/2 P=317 a=0.66767 D=fixed cut=[0,1213) F=559 W=849 disc=2.04 (12b/T with T=9397) F-[p(v-u-#D)-disc-64]=145.87
+q=3/2 P=317 a=0.66767 D=fixed cut=[193,1406) F=561 W=849 disc=0.04 (12b/T with T=444267) F-[p(v-u-#D)-disc-64]=145.87
+q=3/2 P=317 a=0.66767 D=fixed cut=[387,1600) F=557 W=849 disc=5.04 (12b/T with T=3807) F-[p(v-u-#D)-disc-64]=146.87
+q=3/2 P=317 a=0.66767 D=random cut=[0,1600) F=723 W=1120 disc=6.36 (12b/T with T=3019) F-[p(v-u-#D)-disc-64]=61.20
+q=3/2 P=317 a=0.66767 D=random cut=[0,1213) F=538 W=836 disc=10.06 (12b/T with T=1908) F-[p(v-u-#D)-disc-64]=132.89
+q=3/2 P=317 a=0.66767 D=random cut=[193,1406) F=544 W=844 disc=3.97 (12b/T with T=4831) F-[p(v-u-#D)-disc-64]=132.80
+q=3/2 P=317 a=0.66767 D=random cut=[387,1600) F=551 W=857 disc=6.95 (12b/T with T=2761) F-[p(v-u-#D)-disc-64]=142.78
+   adversarial D after the parent (#D=480): F=566, p(b-#D)=732.2: shortfall 166.2 (such a parent must be in E)
+   joint: slow parent C=141 outside Row's range B/8 <= C (y = z^q = 0.08840 < 1/8): skipped
+   max drift |speed-a| = 1.052e-03 (16/B = 1.000e-02), max affine error = 1.052e-03
+q=3/2 P=373 a=0.72425 D=fixed cut=[0,1600) F=753 W=1120 disc=5.44 (12b/T with T=3530) F-[p(v-u-#D)-disc-64]=66.20
+q=3/2 P=373 a=0.72425 D=fixed cut=[0,1157) F=543 W=810 disc=2.52 (12b/T with T=7611) F-[p(v-u-#D)-disc-64]=152.40
+q=3/2 P=373 a=0.72425 D=fixed cut=[221,1378) F=547 W=810 disc=3.52 (12b/T with T=5450) F-[p(v-u-#D)-disc-64]=157.40
+q=3/2 P=373 a=0.72425 D=fixed cut=[443,1600) F=544 W=810 disc=7.52 (12b/T with T=2552) F-[p(v-u-#D)-disc-64]=158.40
+q=3/2 P=373 a=0.72425 D=random cut=[0,1600) F=753 W=1120 disc=3.44 (12b/T with T=5583) F-[p(v-u-#D)-disc-64]=64.20
+q=3/2 P=373 a=0.72425 D=random cut=[0,1157) F=550 W=813 disc=1.57 (12b/T with T=12216) F-[p(v-u-#D)-disc-64]=158.45
+q=3/2 P=373 a=0.72425 D=random cut=[221,1378) F=545 W=806 disc=1.98 (12b/T with T=9688) F-[p(v-u-#D)-disc-64]=153.86
+q=3/2 P=373 a=0.72425 D=random cut=[443,1600) F=536 W=801 disc=4.81 (12b/T with T=3995) F-[p(v-u-#D)-disc-64]=147.69
+   adversarial D after the parent (#D=480): F=598, p(b-#D)=756.2: shortfall 158.2 (such a parent must be in E)
+   joint: slow parent C=180 outside Row's range B/8 <= C (y = z^q = 0.11279 < 1/8): skipped
+   max drift |speed-a| = 9.702e-04 (16/B = 1.000e-02), max affine error = 9.699e-04
+q=3/2 P=429 a=0.77671 D=fixed cut=[0,1600) F=775 W=1120 disc=4.23 (12b/T with T=4537) F-[p(v-u-#D)-disc-64]=64.66
+q=3/2 P=429 a=0.77671 D=fixed cut=[0,1112) F=541 W=778 disc=2.29 (12b/T with T=8374) F-[p(v-u-#D)-disc-64]=167.96
+q=3/2 P=429 a=0.77671 D=fixed cut=[244,1356) F=541 W=779 disc=0.36 (12b/T with T=53005) F-[p(v-u-#D)-disc-64]=166.03
+q=3/2 P=429 a=0.77671 D=fixed cut=[488,1600) F=536 W=779 disc=1.64 (12b/T with T=11723) F-[p(v-u-#D)-disc-64]=162.30
+q=3/2 P=429 a=0.77671 D=random cut=[0,1600) F=784 W=1120 disc=9.23 (12b/T with T=2080) F-[p(v-u-#D)-disc-64]=78.66
+q=3/2 P=429 a=0.77671 D=random cut=[0,1112) F=546 W=774 disc=6.91 (12b/T with T=2777) F-[p(v-u-#D)-disc-64]=177.58
+q=3/2 P=429 a=0.77671 D=random cut=[244,1356) F=544 W=766 disc=8.15 (12b/T with T=2354) F-[p(v-u-#D)-disc-64]=176.82
+q=3/2 P=429 a=0.77671 D=random cut=[488,1600) F=536 W=768 disc=6.84 (12b/T with T=2805) F-[p(v-u-#D)-disc-64]=167.51
+   adversarial D after the parent (#D=480): F=628, p(b-#D)=778.6: shortfall 150.6 (such a parent must be in E)
+   joint (informational): a=0.77716 slow C=222 slope range [1.28582,1.28775] 1/a=1.28673; S(fixed D)=428, all supporting=1441 (p/a*b=1431.5); F(cut of width 1112)=541; F-S=113 vs 0.006b=9.6
+   max drift |speed-a| = 9.047e-04 (16/B = 1.000e-02), max affine error = 9.044e-04
+q=3/2 P=485 a=0.82585 D=fixed cut=[0,1600) F=798 W=1120 disc=7.32 (12b/T with T=2624) F-[p(v-u-#D)-disc-64]=69.83
+q=3/2 P=485 a=0.82585 D=fixed cut=[0,1076) F=533 W=753 disc=6.61 (12b/T with T=2904) F-[p(v-u-#D)-disc-64]=178.17
+q=3/2 P=485 a=0.82585 D=fixed cut=[262,1338) F=533 W=753 disc=6.61 (12b/T with T=2904) F-[p(v-u-#D)-disc-64]=178.17
+q=3/2 P=485 a=0.82585 D=fixed cut=[524,1600) F=538 W=754 disc=3.94 (12b/T with T=4877) F-[p(v-u-#D)-disc-64]=180.50
+q=3/2 P=485 a=0.82585 D=random cut=[0,1600) F=787 W=1120 disc=3.68 (12b/T with T=5214) F-[p(v-u-#D)-disc-64]=55.20
+q=3/2 P=485 a=0.82585 D=random cut=[0,1076) F=534 W=761 disc=2.78 (12b/T with T=6907) F-[p(v-u-#D)-disc-64]=175.34
+q=3/2 P=485 a=0.82585 D=random cut=[262,1338) F=525 W=755 disc=3.74 (12b/T with T=5138) F-[p(v-u-#D)-disc-64]=167.30
+q=3/2 P=485 a=0.82585 D=random cut=[524,1600) F=523 W=749 disc=7.69 (12b/T with T=2495) F-[p(v-u-#D)-disc-64]=169.26
+   adversarial D after the parent (#D=480): F=657, p(b-#D)=799.5: shortfall 142.5 (such a parent must be in E)
+   joint (informational): a=0.82628 slow C=267 slope range [1.20940,1.21091] 1/a=1.21025; S(fixed D)=413, all supporting=1378 (p/a*b=1382.6); F(cut of width 1076)=533; F-S=120 vs 0.006b=9.6
+   max drift |speed-a| = 8.510e-04 (16/B = 1.000e-02), max affine error = 8.507e-04
+q=3/2 P=542 a=0.87303 D=fixed cut=[0,1600) F=820 W=1120 disc=0.76 (12b/T with T=25162) F-[p(v-u-#D)-disc-64]=65.20
+q=3/2 P=542 a=0.87303 D=fixed cut=[0,1044) F=535 W=730 disc=0.02 (12b/T with T=936318) F-[p(v-u-#D)-disc-64]=186.31
+q=3/2 P=542 a=0.87303 D=fixed cut=[278,1322) F=535 W=731 disc=0.67 (12b/T with T=28603) F-[p(v-u-#D)-disc-64]=186.96
+q=3/2 P=542 a=0.87303 D=fixed cut=[556,1600) F=536 W=731 disc=0.33 (12b/T with T=58402) F-[p(v-u-#D)-disc-64]=187.62
+q=3/2 P=542 a=0.87303 D=random cut=[0,1600) F=835 W=1120 disc=12.24 (12b/T with T=1569) F-[p(v-u-#D)-disc-64]=91.67
+q=3/2 P=542 a=0.87303 D=random cut=[0,1044) F=553 W=743 disc=7.03 (12b/T with T=2732) F-[p(v-u-#D)-disc-64]=211.32
+q=3/2 P=542 a=0.87303 D=random cut=[278,1322) F=550 W=743 disc=4.03 (12b/T with T=4767) F-[p(v-u-#D)-disc-64]=205.32
+q=3/2 P=542 a=0.87303 D=random cut=[556,1600) F=545 W=729 disc=8.71 (12b/T with T=2204) F-[p(v-u-#D)-disc-64]=205.00
+   adversarial D after the parent (#D=480): F=691, p(b-#D)=819.6: shortfall 128.6 (such a parent must be in E)
+   joint (informational): a=0.87344 slow C=315 slope range [1.14477,1.14598] 1/a=1.14490; S(fixed D)=404, all supporting=1343 (p/a*b=1340.7); F(cut of width 1044)=535; F-S=131 vs 0.006b=9.6
+   max drift |speed-a| = 8.050e-04 (16/B = 1.000e-02), max affine error = 8.048e-04
+q=3/2 P=598 a=0.91703 D=fixed cut=[0,1600) F=838 W=1120 disc=1.49 (12b/T with T=12917) F-[p(v-u-#D)-disc-64]=65.20
+q=3/2 P=598 a=0.91703 D=fixed cut=[0,1018) F=533 W=712 disc=0.43 (12b/T with T=44581) F-[p(v-u-#D)-disc-64]=194.75
+q=3/2 P=598 a=0.91703 D=fixed cut=[291,1309) F=534 W=713 disc=3.14 (12b/T with T=6116) F-[p(v-u-#D)-disc-64]=198.46
+q=3/2 P=598 a=0.91703 D=fixed cut=[582,1600) F=534 W=713 disc=2.14 (12b/T with T=8976) F-[p(v-u-#D)-disc-64]=197.46
+q=3/2 P=598 a=0.91703 D=random cut=[0,1600) F=849 W=1120 disc=10.51 (12b/T with T=1826) F-[p(v-u-#D)-disc-64]=85.23
+q=3/2 P=598 a=0.91703 D=random cut=[0,1018) F=544 W=717 disc=8.03 (12b/T with T=2392) F-[p(v-u-#D)-disc-64]=213.35
+q=3/2 P=598 a=0.91703 D=random cut=[291,1309) F=527 W=700 disc=1.07 (12b/T with T=17928) F-[p(v-u-#D)-disc-64]=189.39
+q=3/2 P=598 a=0.91703 D=random cut=[582,1600) F=530 W=695 disc=6.61 (12b/T with T=2903) F-[p(v-u-#D)-disc-64]=197.94
+   adversarial D after the parent (#D=480): F=719, p(b-#D)=838.3: shortfall 119.3 (such a parent must be in E)
+   joint (informational): a=0.91741 slow C=366 slope range [1.08908,1.09007] 1/a=1.09003; S(fixed D)=394, all supporting=1307 (p/a*b=1305.6); F(cut of width 1018)=534; F-S=140 vs 0.006b=9.6
+   max drift |speed-a| = 7.664e-04 (16/B = 1.000e-02), max affine error = 7.662e-04
+q=3/2 P=654 a=0.95900 D=fixed cut=[0,1600) F=851 W=1120 disc=2.35 (12b/T with T=8164) F-[p(v-u-#D)-disc-64]=61.20
+q=3/2 P=654 a=0.95900 D=fixed cut=[0,995) F=526 W=696 disc=1.20 (12b/T with T=16037) F-[p(v-u-#D)-disc-64]=197.52
+q=3/2 P=654 a=0.95900 D=fixed cut=[302,1297) F=529 W=697 disc=2.08 (12b/T with T=9238) F-[p(v-u-#D)-disc-64]=201.40
+q=3/2 P=654 a=0.95900 D=fixed cut=[605,1600) F=531 W=697 disc=0.08 (12b/T with T=245015) F-[p(v-u-#D)-disc-64]=201.40
+q=3/2 P=654 a=0.95900 D=random cut=[0,1600) F=858 W=1120 disc=2.65 (12b/T with T=7250) F-[p(v-u-#D)-disc-64]=68.50
+q=3/2 P=654 a=0.95900 D=random cut=[0,995) F=534 W=694 disc=3.25 (12b/T with T=5905) F-[p(v-u-#D)-disc-64]=207.57
+q=3/2 P=654 a=0.95900 D=random cut=[302,1297) F=547 W=702 disc=10.46 (12b/T with T=1836) F-[p(v-u-#D)-disc-64]=227.78
+q=3/2 P=654 a=0.95900 D=random cut=[605,1600) F=540 W=703 disc=1.73 (12b/T with T=11087) F-[p(v-u-#D)-disc-64]=212.05
+   adversarial D after the parent (#D=480): F=741, p(b-#D)=856.2: shortfall 115.2 (such a parent must be in E)
+   joint (informational): a=0.95937 slow C=418 slope range [1.04202,1.04285] 1/a=1.04235; S(fixed D)=388, all supporting=1273 (p/a*b=1275.1); F(cut of width 995)=529; F-S=141 vs 0.006b=9.6
+   max drift |speed-a| = 7.329e-04 (16/B = 1.000e-02), max affine error = 7.327e-04
+q=3/2 P=710 a=0.99922 D=fixed cut=[0,1600) F=1079 W=1120 disc=231.53 (12b/T with T=83) F-[p(v-u-#D)-disc-64]=501.27
+q=3/2 P=710 a=0.99922 D=fixed cut=[0,975) F=641 W=682 disc=117.52 (12b/T with T=163) F-[p(v-u-#D)-disc-64]=436.57
+q=3/2 P=710 a=0.99922 D=fixed cut=[312,1287) F=683 W=683 disc=177.78 (12b/T with T=108) F-[p(v-u-#D)-disc-64]=538.83
+q=3/2 P=710 a=0.99922 D=fixed cut=[625,1600) F=683 W=683 disc=177.78 (12b/T with T=108) F-[p(v-u-#D)-disc-64]=538.83
+q=3/2 P=710 a=0.99922 D=random cut=[0,1600) F=1080 W=1120 disc=233.53 (12b/T with T=82) F-[p(v-u-#D)-disc-64]=504.27
+q=3/2 P=710 a=0.99922 D=random cut=[0,975) F=638 W=678 disc=118.48 (12b/T with T=162) F-[p(v-u-#D)-disc-64]=434.53
+q=3/2 P=710 a=0.99922 D=random cut=[312,1287) F=678 W=678 disc=176.48 (12b/T with T=109) F-[p(v-u-#D)-disc-64]=532.53
+q=3/2 P=710 a=0.99922 D=random cut=[625,1600) F=683 W=683 disc=177.78 (12b/T with T=108) F-[p(v-u-#D)-disc-64]=538.83
+   adversarial D after the parent (#D=480): F=1061, p(b-#D)=873.3: shortfall -187.7 (such a parent must be in E)
+   joint (informational): a=0.99957 slow C=473 slope range [1.00005,1.00076] 1/a=1.00043; S(fixed D)=480, all supporting=1600 (p/a*b=1248.3); F(cut of width 975)=683; F-S=203 vs 0.006b=9.6
+   max drift |speed-a| = 7.034e-04 (16/B = 1.000e-02), max affine error = 7.032e-04
+q=2/3 P=475 a=0.99935 D=fixed cut=[0,1600) F=806 W=1120 disc=79.52 (12b/T with T=241) F-[p(v-u-#D)-disc-64]=76.20
+q=2/3 P=475 a=0.99935 D=fixed cut=[0,975) F=492 W=682 disc=46.51 (12b/T with T=413) F-[p(v-u-#D)-disc-64]=216.53
+q=2/3 P=475 a=0.99935 D=fixed cut=[312,1287) F=526 W=683 disc=7.25 (12b/T with T=2648) F-[p(v-u-#D)-disc-64]=211.27
+q=2/3 P=475 a=0.99935 D=fixed cut=[625,1600) F=559 W=683 disc=30.75 (12b/T with T=624) F-[p(v-u-#D)-disc-64]=267.77
+q=2/3 P=475 a=0.99935 D=random cut=[0,1600) F=800 W=1120 disc=79.52 (12b/T with T=241) F-[p(v-u-#D)-disc-64]=70.20
+q=2/3 P=475 a=0.99935 D=random cut=[0,975) F=482 W=678 disc=46.55 (12b/T with T=412) F-[p(v-u-#D)-disc-64]=206.57
+q=2/3 P=475 a=0.99935 D=random cut=[312,1287) F=518 W=670 disc=0.63 (12b/T with T=30262) F-[p(v-u-#D)-disc-64]=196.66
+q=2/3 P=475 a=0.99935 D=random cut=[625,1600) F=562 W=686 disc=30.53 (12b/T with T=629) F-[p(v-u-#D)-disc-64]=270.55
+   adversarial D after the parent (#D=480): F=671, p(b-#D)=873.3: shortfall 202.3 (such a parent must be in E)
+   joint (informational): a=0.99900 slow C=712 slope range [1.00062,1.00133] 1/a=1.00100; S(fixed D)=346, all supporting=1153 (p/a*b=1248.6); F(cut of width 975)=526; F-S=180 vs 0.006b=9.6
+   max drift |speed-a| = 7.003e-04 (16/B = 1.000e-02), max affine error = 7.001e-04
+q=2/3 P=636 a=0.90670 D=fixed cut=[0,1600) F=835 W=1120 disc=1.09 (12b/T with T=17599) F-[p(v-u-#D)-disc-64]=66.20
+q=2/3 P=636 a=0.90670 D=fixed cut=[0,1024) F=533 W=716 disc=1.45 (12b/T with T=13199) F-[p(v-u-#D)-disc-64]=193.42
+q=2/3 P=636 a=0.90670 D=fixed cut=[288,1312) F=534 W=717 disc=1.16 (12b/T with T=16564) F-[p(v-u-#D)-disc-64]=194.13
+q=2/3 P=636 a=0.90670 D=fixed cut=[576,1600) F=535 W=717 disc=1.16 (12b/T with T=16564) F-[p(v-u-#D)-disc-64]=195.13
+q=2/3 P=636 a=0.90670 D=random cut=[0,1600) F=850 W=1120 disc=10.91 (12b/T with T=1760) F-[p(v-u-#D)-disc-64]=91.02
+q=2/3 P=636 a=0.90670 D=random cut=[0,1024) F=543 W=723 disc=0.61 (12b/T with T=31292) F-[p(v-u-#D)-disc-64]=202.58
+q=2/3 P=636 a=0.90670 D=random cut=[288,1312) F=544 W=719 disc=7.43 (12b/T with T=2584) F-[p(v-u-#D)-disc-64]=210.40
+q=2/3 P=636 a=0.90670 D=random cut=[576,1600) F=552 W=720 disc=15.73 (12b/T with T=1221) F-[p(v-u-#D)-disc-64]=226.69
+   adversarial D after the parent (#D=480): F=712, p(b-#D)=833.9: shortfall 121.9 (such a parent must be in E)
+   joint (informational): a=0.90646 slow C=865 slope range [1.10291,1.10355] 1/a=1.10319; S(fixed D)=396, all supporting=1317 (p/a*b=1314.0); F(cut of width 1024)=534; F-S=138 vs 0.006b=9.6
+   max drift |speed-a| = 4.747e-04 (16/B = 1.000e-02), max affine error = 4.746e-04
+q=2/3 P=796 a=0.84135 D=fixed cut=[0,1600) F=805 W=1120 disc=1.72 (12b/T with T=11159) F-[p(v-u-#D)-disc-64]=64.64
+q=2/3 P=796 a=0.84135 D=fixed cut=[0,1065) F=538 W=745 disc=1.61 (12b/T with T=11901) F-[p(v-u-#D)-disc-64]=182.58
+q=2/3 P=796 a=0.84135 D=fixed cut=[267,1332) F=535 W=745 disc=3.61 (12b/T with T=5314) F-[p(v-u-#D)-disc-64]=181.58
+q=2/3 P=796 a=0.84135 D=fixed cut=[535,1600) F=538 W=746 disc=0.93 (12b/T with T=20567) F-[p(v-u-#D)-disc-64]=181.90
+q=2/3 P=796 a=0.84135 D=random cut=[0,1600) F=804 W=1120 disc=9.28 (12b/T with T=2069) F-[p(v-u-#D)-disc-64]=71.20
+q=2/3 P=796 a=0.84135 D=random cut=[0,1065) F=525 W=740 disc=9.99 (12b/T with T=1922) F-[p(v-u-#D)-disc-64]=177.96
+q=2/3 P=796 a=0.84135 D=random cut=[267,1332) F=538 W=748 disc=5.43 (12b/T with T=3539) F-[p(v-u-#D)-disc-64]=186.39
+q=2/3 P=796 a=0.84135 D=random cut=[535,1600) F=540 W=740 disc=1.01 (12b/T with T=18976) F-[p(v-u-#D)-disc-64]=183.98
+   adversarial D after the parent (#D=480): F=671, p(b-#D)=806.1: shortfall 135.1 (such a parent must be in E)
+   joint (informational): a=0.84118 slow C=1004 slope range [1.18822,1.18882] 1/a=1.18881; S(fixed D)=409, all supporting=1367 (p/a*b=1368.8); F(cut of width 1065)=535; F-S=126 vs 0.006b=9.6
+   max drift |speed-a| = 3.520e-04 (16/B = 1.000e-02), max affine error = 3.519e-04
+q=2/3 P=957 a=0.79125 D=fixed cut=[0,1600) F=784 W=1120 disc=0.95 (12b/T with T=20121) F-[p(v-u-#D)-disc-64]=64.20
+q=2/3 P=957 a=0.79125 D=fixed cut=[0,1101) F=538 W=770 disc=2.72 (12b/T with T=7063) F-[p(v-u-#D)-disc-64]=169.60
+q=2/3 P=957 a=0.79125 D=fixed cut=[249,1350) F=541 W=771 disc=0.62 (12b/T with T=30928) F-[p(v-u-#D)-disc-64]=170.50
+q=2/3 P=957 a=0.79125 D=fixed cut=[499,1600) F=537 W=771 disc=2.38 (12b/T with T=8070) F-[p(v-u-#D)-disc-64]=168.26
+q=2/3 P=957 a=0.79125 D=random cut=[0,1600) F=787 W=1120 disc=3.05 (12b/T with T=6304) F-[p(v-u-#D)-disc-64]=69.29
+q=2/3 P=957 a=0.79125 D=random cut=[0,1101) F=536 W=769 disc=3.06 (12b/T with T=6279) F-[p(v-u-#D)-disc-64]=167.94
+q=2/3 P=957 a=0.79125 D=random cut=[249,1350) F=542 W=775 disc=0.98 (12b/T with T=19630) F-[p(v-u-#D)-disc-64]=171.86
+q=2/3 P=957 a=0.79125 D=random cut=[499,1600) F=539 W=760 disc=8.89 (12b/T with T=2160) F-[p(v-u-#D)-disc-64]=176.77
+   adversarial D after the parent (#D=480): F=642, p(b-#D)=784.8: shortfall 142.8 (such a parent must be in E)
+   joint (informational): a=0.79111 slow C=1136 slope range [1.26392,1.26448] 1/a=1.26405; S(fixed D)=431, all supporting=1417 (p/a*b=1417.0); F(cut of width 1101)=541; F-S=110 vs 0.006b=9.6
+   max drift |speed-a| = 2.754e-04 (16/B = 1.000e-02), max affine error = 2.753e-04
+q=2/3 P=1117 a=0.75150 D=fixed cut=[0,1600) F=767 W=1120 disc=2.04 (12b/T with T=9412) F-[p(v-u-#D)-disc-64]=65.20
+q=2/3 P=1117 a=0.75150 D=fixed cut=[0,1133) F=546 W=793 disc=2.06 (12b/T with T=9312) F-[p(v-u-#D)-disc-64]=164.38
+q=2/3 P=1117 a=0.75150 D=fixed cut=[233,1366) F=541 W=793 disc=4.94 (12b/T with T=3888) F-[p(v-u-#D)-disc-64]=162.26
+q=2/3 P=1117 a=0.75150 D=fixed cut=[467,1600) F=546 W=793 disc=2.06 (12b/T with T=9312) F-[p(v-u-#D)-disc-64]=164.38
+q=2/3 P=1117 a=0.75150 D=random cut=[0,1600) F=759 W=1120 disc=16.04 (12b/T with T=1197) F-[p(v-u-#D)-disc-64]=71.20
+q=2/3 P=1117 a=0.75150 D=random cut=[0,1133) F=523 W=768 disc=8.80 (12b/T with T=2182) F-[p(v-u-#D)-disc-64]=148.12
+q=2/3 P=1117 a=0.75150 D=random cut=[233,1366) F=526 W=778 disc=14.25 (12b/T with T=1347) F-[p(v-u-#D)-disc-64]=156.58
+q=2/3 P=1117 a=0.75150 D=random cut=[467,1600) F=548 W=798 disc=5.17 (12b/T with T=3717) F-[p(v-u-#D)-disc-64]=169.49
+   adversarial D after the parent (#D=480): F=616, p(b-#D)=767.8: shortfall 151.8 (such a parent must be in E)
+   joint (informational): a=0.75139 slow C=1259 slope range [1.33059,1.33112] 1/a=1.33086; S(fixed D)=438, all supporting=1459 (p/a*b=1459.8); F(cut of width 1133)=541; F-S=103 vs 0.006b=9.6
+   max drift |speed-a| = 2.241e-04 (16/B = 1.000e-02), max affine error = 2.241e-04
+q=2/3 P=1278 a=0.71852 D=fixed cut=[0,1600) F=755 W=1120 disc=1.00 (12b/T with T=19235) F-[p(v-u-#D)-disc-64]=66.20
+q=2/3 P=1278 a=0.71852 D=fixed cut=[0,1163) F=549 W=814 disc=1.71 (12b/T with T=11244) F-[p(v-u-#D)-disc-64]=155.02
+q=2/3 P=1278 a=0.71852 D=fixed cut=[218,1381) F=550 W=814 disc=1.71 (12b/T with T=11244) F-[p(v-u-#D)-disc-64]=156.02
+q=2/3 P=1278 a=0.71852 D=fixed cut=[437,1600) F=548 W=814 disc=1.71 (12b/T with T=11244) F-[p(v-u-#D)-disc-64]=154.02
+q=2/3 P=1278 a=0.71852 D=random cut=[0,1600) F=757 W=1120 disc=3.00 (12b/T with T=6404) F-[p(v-u-#D)-disc-64]=70.20
+q=2/3 P=1278 a=0.71852 D=random cut=[0,1163) F=545 W=812 disc=0.97 (12b/T with T=19719) F-[p(v-u-#D)-disc-64]=150.29
+q=2/3 P=1278 a=0.71852 D=random cut=[218,1381) F=547 W=809 disc=5.87 (12b/T with T=3269) F-[p(v-u-#D)-disc-64]=157.19
+q=2/3 P=1278 a=0.71852 D=random cut=[437,1600) F=553 W=813 disc=4.34 (12b/T with T=4423) F-[p(v-u-#D)-disc-64]=161.66
+   adversarial D after the parent (#D=480): F=597, p(b-#D)=753.8: shortfall 156.8 (such a parent must be in E)
+   joint (informational): a=0.71843 slow C=1377 slope range [1.39155,1.39205] 1/a=1.39193; S(fixed D)=449, all supporting=1498 (p/a*b=1498.8); F(cut of width 1163)=550; F-S=101 vs 0.006b=9.6
+   max drift |speed-a| = 1.873e-04 (16/B = 1.000e-02), max affine error = 1.873e-04
+q=2/3 P=1438 a=0.69082 D=fixed cut=[0,1600) F=740 W=1120 disc=2.21 (12b/T with T=8683) F-[p(v-u-#D)-disc-64]=64.20
+q=2/3 P=1438 a=0.69082 D=fixed cut=[0,1189) F=552 W=832 disc=0.07 (12b/T with T=268204) F-[p(v-u-#D)-disc-64]=146.35
+q=2/3 P=1438 a=0.69082 D=fixed cut=[205,1394) F=553 W=832 disc=0.93 (12b/T with T=20680) F-[p(v-u-#D)-disc-64]=148.21
+q=2/3 P=1438 a=0.69082 D=fixed cut=[411,1600) F=551 W=833 disc=1.45 (12b/T with T=13250) F-[p(v-u-#D)-disc-64]=146.73
+q=2/3 P=1438 a=0.69082 D=random cut=[0,1600) F=757 W=1120 disc=13.79 (12b/T with T=1392) F-[p(v-u-#D)-disc-64]=92.78
+q=2/3 P=1438 a=0.69082 D=random cut=[0,1189) F=557 W=827 disc=8.18 (12b/T with T=2346) F-[p(v-u-#D)-disc-64]=159.46
+q=2/3 P=1438 a=0.69082 D=random cut=[205,1394) F=556 W=818 disc=13.79 (12b/T with T=1393) F-[p(v-u-#D)-disc-64]=164.07
+q=2/3 P=1438 a=0.69082 D=random cut=[411,1600) F=558 W=828 disc=11.56 (12b/T with T=1661) F-[p(v-u-#D)-disc-64]=163.84
+   adversarial D after the parent (#D=480): F=579, p(b-#D)=742.0: shortfall 163.0 (such a parent must be in E)
+   joint (informational): a=0.69074 slow C=1490 slope range [1.44752,1.44801] 1/a=1.44773; S(fixed D)=460, all supporting=1533 (p/a*b=1534.5); F(cut of width 1189)=553; F-S=93 vs 0.006b=9.6
+   max drift |speed-a| = 1.601e-04 (16/B = 1.000e-02), max affine error = 1.600e-04
+q=2/3 P=1599 a=0.66681 D=fixed cut=[0,1600) F=746 W=1120 disc=59.01 (12b/T with T=325) F-[p(v-u-#D)-disc-64]=137.22
+q=2/3 P=1599 a=0.66681 D=fixed cut=[0,1214) F=565 W=849 disc=44.24 (12b/T with T=434) F-[p(v-u-#D)-disc-64]=193.65
+q=2/3 P=1599 a=0.66681 D=fixed cut=[193,1407) F=568 W=850 disc=46.62 (12b/T with T=412) F-[p(v-u-#D)-disc-64]=199.04
+q=2/3 P=1599 a=0.66681 D=fixed cut=[386,1600) F=565 W=850 disc=43.62 (12b/T with T=440) F-[p(v-u-#D)-disc-64]=193.04
+q=2/3 P=1599 a=0.66681 D=random cut=[0,1600) F=746 W=1120 disc=59.01 (12b/T with T=325) F-[p(v-u-#D)-disc-64]=137.22
+q=2/3 P=1599 a=0.66681 D=random cut=[0,1214) F=576 W=856 disc=50.94 (12b/T with T=377) F-[p(v-u-#D)-disc-64]=211.36
+q=2/3 P=1599 a=0.66681 D=random cut=[193,1407) F=566 W=845 disc=47.69 (12b/T with T=403) F-[p(v-u-#D)-disc-64]=198.10
+q=2/3 P=1599 a=0.66681 D=random cut=[386,1600) F=562 W=846 disc=43.08 (12b/T with T=446) F-[p(v-u-#D)-disc-64]=189.49
+   adversarial D after the parent (#D=480): F=587, p(b-#D)=731.8: shortfall 144.8 (such a parent must be in E)
+   joint (informational): a=0.66674 slow C=1599 slope range [1.49953,1.50000] 1/a=1.49984; S(fixed D)=475, all supporting=1574 (p/a*b=1567.9); F(cut of width 1214)=568; F-S=93 vs 0.006b=9.6
+   max drift |speed-a| = 1.389e-04 (16/B = 1.000e-02), max affine error = 1.389e-04
+TOTALS {'units': 25600, 'minor_fail': 0, 'upper_fail': 0, 'drift_fail': 0, 'affine_fail': 0, 'span_fail': 0, 'mut0': 13, 'mut8': 0, 'lng': 18416, 'integral_heights': 0}
+first instance of mutant M4 (accept with no shift, Long false): ('3/2', 317, 455, '0.66872079375476279562', '0.83886770148047408668', '0.49269655393602353335', '0.83858265230921367102')
+decisions within 1e-40 of a tie: 0

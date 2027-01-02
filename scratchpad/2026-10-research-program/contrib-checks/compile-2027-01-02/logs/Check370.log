@@ -1,0 +1,118 @@
+start 2027-01-02T06:09:45Z module Check370 (warningAsError)
+free: total 15 avail 14
+03a41c08c37efe5f8e77e305496da076281147b1c28fc738180f85c31e7e33c5  mine/Check370.lean
+def Lumen.ChildRepeats.cut : ℕ → ℕ → ℕ → ℕ → Set ℝ :=
+fun P b u v => Set.Icc (Lumen.SlowChildren.origin (↑P) b u) (Lumen.SlowChildren.origin (↑P) b v)
+def Lumen.ChildRepeats.Away : ℝ → ℝ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun q B b P u v K => ∀ t ∈ Lumen.ChildRepeats.cut P b u v, ↑K * Lumen.CurvedUnits.slope q (t / (↑b * B)) ≤ ↑K - 1
+def Lumen.ChildRepeats.repeats : ℝ → ℝ → ℕ → ℕ → ℕ → Finset ℕ → ℕ → ℕ → Finset ℕ :=
+fun q B b P Q D u v => {i ∈ Lumen.ChildMatch.both q B b P Q D u v | Lumen.ChildMatch.label q B b P Q i = i}
+def Lumen.ChildRepeats.fresh : ℝ → ℝ → ℕ → ℕ → ℕ → Finset ℕ → Finset ℕ → ℕ → ℕ → Finset ℕ :=
+fun q B b P Q D H u v =>
+  {i ∈ Lumen.ChildMatch.both q B b P Q D u v |
+    Lumen.ChildMatch.label q B b P Q i ≠ i ∧ i ∉ H ∧ Lumen.ChildMatch.label q B b P Q i ∉ H}
+@Lumen.ChildRepeats.normalized : ∀ {q B x : ℝ} {P Q b u v : ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    x ∈ Lumen.ChildRepeats.cut P b u v → x / (↑b * B) ∈ Lumen.SlowChildren.segment (↑P) B
+'Lumen.ChildRepeats.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildRepeats.away_of_anchor : ∀ {q B x a : ℝ} {K P Q b u v : ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    x ∈ Lumen.SlowChildren.segment (↑P) B →
+      Lumen.CurvedUnits.slope q x = a → ↑K * (a + 16 / B) ≤ ↑K - 1 → Lumen.ChildRepeats.Away q B b P u v K
+'Lumen.ChildRepeats.away_of_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildRepeats.rises : ∀ {q B x y : ℝ} {K P Q b u v : ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    Lumen.ChildRepeats.Away q B b P u v K →
+      x ∈ Lumen.ChildRepeats.cut P b u v →
+        y ∈ Lumen.ChildRepeats.cut P b u v →
+          x < y →
+            ↑K * (Lumen.CurvedUnits.height q (↑b * B) y - Lumen.CurvedUnits.height q (↑b * B) x) ≤ (↑K - 1) * (y - x)
+'Lumen.ChildRepeats.rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildRepeats.front : ∀ {s : Lumen.FirstClean.Span},
+  Lumen.FirstClean.Fits s → ↑(Lumen.FirstClean.digit s) ≤ s.lo ∧ s.lo < ↑(Lumen.FirstClean.digit s) + 1 / 2
+'Lumen.ChildRepeats.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildRepeats.starts : ∀ {q B : ℝ} {P Q b i u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    i ∈ Lumen.ChildRepeats.repeats q B b P Q D u v →
+      (Lumen.ChildMatch.fast q B b P i).lo ∈ Lumen.ChildRepeats.cut P b u v ∧
+        ↑b * ↑P + ↑i ≤ (Lumen.ChildMatch.fast q B b P i).lo ∧
+          (Lumen.ChildMatch.fast q B b P i).lo < ↑b * ↑P + ↑i + 1 / 2 ∧
+            ↑b * ↑Q + ↑i ≤ (Lumen.ChildMatch.slow q B b P i).lo ∧
+              (Lumen.ChildMatch.slow q B b P i).lo < ↑b * ↑Q + ↑i + 1 / 2
+'Lumen.ChildRepeats.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildRepeats.distance : ∀ {q B : ℝ} {K P Q b i j u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    Lumen.ChildRepeats.Away q B b P u v K →
+      0 < K →
+        i ∈ Lumen.ChildRepeats.repeats q B b P Q D u v →
+          j ∈ Lumen.ChildRepeats.repeats q B b P Q D u v → i < j → j < i + K
+'Lumen.ChildRepeats.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildRepeats.repeat_count : ∀ {q B : ℝ} {K P Q b u v : ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    Lumen.ChildRepeats.Away q B b P u v K →
+      0 < K → ∀ (D : Finset ℕ), (Lumen.ChildRepeats.repeats q B b P Q D u v).card ≤ K
+'Lumen.ChildRepeats.repeat_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildRepeats.loss : ∀ {q B : ℝ} {K P Q b u v : ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    Lumen.ChildRepeats.Away q B b P u v K →
+      0 < K →
+        ∀ (D H : Finset ℕ),
+          (Lumen.ChildMatch.both q B b P Q D u v).card ≤
+            (Lumen.ChildRepeats.fresh q B b P Q D H u v).card + K + 2 * H.card
+'Lumen.ChildRepeats.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildRepeats.new_digits : ∀ {q B x y : ℝ} {P Q b i u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    ∀ {H : Finset ℕ},
+      i ∈ Lumen.ChildRepeats.fresh q B b P Q D H u v →
+        x ∈ Set.Ico (Lumen.ChildMatch.fast q B b P i).lo (Lumen.ChildMatch.fast q B b P i).hi →
+          y ∈ Set.Ico (Lumen.ChildMatch.slow q B b P i).lo (Lumen.ChildMatch.slow q B b P i).hi →
+            ⌊x⌋₊ = b * P + i ∧
+              ⌊y⌋₊ = b * Q + Lumen.ChildMatch.label q B b P Q i ∧
+                i < b ∧
+                  Lumen.ChildMatch.label q B b P Q i < b ∧
+                    i ≠ Lumen.ChildMatch.label q B b P Q i ∧ i ∉ D ∪ H ∧ Lumen.ChildMatch.label q B b P Q i ∉ D ∪ H
+'Lumen.ChildRepeats.new_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildRepeats.local_count : ∀ {q B : ℝ} {K P Q b u v : ℕ} {D : Finset ℕ},
+  Lumen.ChildMatch.Cover q B b P Q u v →
+    Lumen.ChildRepeats.Away q B b P u v K →
+      0 < K →
+        ∀ (H : Finset ℕ),
+          1000 * (K + 2 * H.card) ≤ b →
+            6 / 1000 * ↑b ≤ ↑(Lumen.ChildMatch.both q B b P Q D u v).card →
+              5 / 1000 * ↑b ≤ ↑(Lumen.ChildRepeats.fresh q B b P Q D H u v).card
+'Lumen.ChildRepeats.local_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ChildRepeats.survivors : ∀ {p q B : ℝ} {P Q b n N T : ℕ} (D : Finset ℕ),
+  q * p = 1 →
+    Lumen.SlowChildren.Row q (↑P) B b →
+      ↑P + ↑n ≤ B →
+        Lumen.SlowChildren.Row p (↑Q) B b →
+          ↑Q + ↑N ≤ B →
+            60000 ≤ T →
+              (32 * T ^ 4) ^ 5 ≤ b →
+                ↑D.card ≤ 3 / 10 * ↑b →
+                  ∃ E ⊆ Finset.range n,
+                    ∃ F ⊆ Finset.range N,
+                      2 * ↑T ^ 2 * (↑E.card + ↑F.card) ≤ B ∧
+                        ∀ j ∈ Finset.range n,
+                          j ∉ E →
+                            ∀ k ∈ Finset.range N,
+                              k ∉ F →
+                                ∀ (u v : ℕ),
+                                  u ≤ v →
+                                    Lumen.ChildMatch.Cover q B b (P + j) (Q + k) u v →
+                                      ∀ z ∈ Lumen.SlowChildren.segment (↑(P + j)) B,
+                                        z ^ q ∈ Lumen.SlowChildren.segment (↑(Q + k)) B →
+                                          ∀ a ∈ Set.Icc (2 / 3) 1,
+                                            Lumen.CurvedUnits.slope q z = a →
+                                              ↑b * Lumen.Moving.depth a - 2 ≤ ↑v - ↑u →
+                                                ∀ (K : ℕ),
+                                                  0 < K →
+                                                    ↑K * (a + 16 / B) ≤ ↑K - 1 →
+                                                      ∀ (H : Finset ℕ),
+                                                        1000 * (K + 2 * H.card) ≤ b →
+                                                          5 / 1000 * ↑b ≤
+                                                            ↑(Lumen.ChildRepeats.fresh q B b (P + j) (Q + k) D H u
+                                                                  v).card
+'Lumen.ChildRepeats.survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== wall 2.0 s, peak RSS 2.65 GiB (2777044 KiB), exit 0
+rc 0 end 2027-01-02T06:09:47Z

@@ -1,0 +1,23 @@
+2/3, a=1 at lo, width = d(1): q=2/3 B=10800 lo=3200 hi=320061/100 P=3200 Q=4800 portion=True
+    b=4: u,v=0,2 trim=ok cover=ok reference=True
+    b=10: u,v=0,6 trim=ok cover=ok reference=True
+    b=100: u,v=0,61 trim=ok cover=ok reference=True
+    b=10800: u,v=0,6588 trim=ok cover=ok reference=True
+2/3, a=1 at lo, width = d(1)-1/10^9 (must not be a portion): q=2/3 B=10800 lo=3200 hi=3200609999999/1000000000 P=3200 Q=4800 portion=False
+3/2, a=2/3 at lo, width = d(2/3): q=3/2 B=10125 lo=2000 hi=50019/25 P=2000 Q=888 portion=False
+3/2, slope 1 exactly at hi: q=3/2 B=10800 lo=119981/25 hi=4800 P=4799 Q=3199 portion=True
+    b=4: u,v=1,4 trim=ok cover=ok reference=True
+    b=50: u,v=12,50 trim=ok cover=ok reference=True
+    b=1000: u,v=240,1000 trim=ok cover=ok reference=True
+3/2, slope 1 exactly at hi: q=3/2 B=10800 lo=47993/10 hi=4800 P=4799 Q=3199 portion=True
+    b=4: u,v=2,4 trim=ok cover=ok reference=True
+    b=50: u,v=15,50 trim=ok cover=ok reference=True
+    b=1000: u,v=300,1000 trim=ok cover=ok reference=True
+3/2, slope 1 exactly at hi: q=3/2 B=10800 lo=95987/20 hi=4800 P=4799 Q=3199 portion=True
+    b=4: u,v=2,4 trim=ok cover=ok reference=True
+    b=50: u,v=18,50 trim=ok cover=ok reference=True
+    b=1000: u,v=350,1000 trim=ok cover=ok reference=True
+3/2, slope just above 1 at hi (must not be a portion): q=3/2 B=10800 lo=47993/10 hi=4800000000001/1000000000 P=4799 Q=3199 portion=False
+2/3, hi = B (slope 2/3 at hi): q=2/3 B=10000 lo=99993/10 hi=10000 P=9999 Q=9999 portion=False
+2/3, bB = 10000 exactly, b = 100 = B: q=2/3 B=100 lo=60 hi=243/4 P=60 Q=71 portion=True
+    b=100: u,v=0,75 trim=ok cover=ok reference=True

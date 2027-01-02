@@ -1,0 +1,16 @@
+done 100 100 {'M1 drop Cover.low': [18, 0], 'M2 drop Cover.high': [18, 0], 'M3 no inversion of the power': [18, 0], 'M4 scale B not bB': [18, 0], 'M10 depth + 1/100': [15, 3], 'M11 depth(H) not depth(1/H)': [0, 18], 'M5 long in place of kept': [15, 3], "M6 bad on slow units wholly inside the cut's image": [13, 5], 'M7 clipped support test': [0, 36]}
+done 216 216 {'M1 drop Cover.low': [36, 0], 'M2 drop Cover.high': [36, 0], 'M3 no inversion of the power': [35, 1], 'M4 scale B not bB': [36, 0], 'M10 depth + 1/100': [29, 7], 'M11 depth(H) not depth(1/H)': [0, 36], 'M5 long in place of kept': [31, 5], "M6 bad on slow units wholly inside the cut's image": [28, 8], 'M7 clipped support test': [0, 72]}
+done 100 400 {'M1 drop Cover.low': [52, 0], 'M2 drop Cover.high': [52, 0], 'M3 no inversion of the power': [50, 2], 'M4 scale B not bB': [52, 0], 'M10 depth + 1/100': [40, 12], 'M11 depth(H) not depth(1/H)': [0, 52], 'M5 long in place of kept': [44, 8], "M6 bad on slow units wholly inside the cut's image": [42, 10], 'M7 clipped support test': [0, 104]}
+done 50 200 {'M1 drop Cover.low': [71, 0], 'M2 drop Cover.high': [71, 0], 'M3 no inversion of the power': [68, 3], 'M4 scale B not bB': [71, 0], 'M10 depth + 1/100': [46, 25], 'M11 depth(H) not depth(1/H)': [0, 71], 'M5 long in place of kept': [59, 12], "M6 bad on slow units wholly inside the cut's image": [56, 15], 'M7 clipped support test': [0, 140]}
+RESULTS (name: [instances where the change fails, instances where it holds])
+M1 drop Cover.low [71, 0] example: {'q': '3/2', 'b': 100, 'B': 100, 'P': 21, 'Q': 9, 'u': 0, 'v': 54, 'Qm': 10, 'labels': [0]}
+M10 depth + 1/100 [46, 25] example: {'q': '3/2', 'b': 100, 'B': 100, 'P': 21, 'Q': 10, 'u': 55, 'v': 100, 'kept': 31, 'failing_units': 1}
+M11 depth(H) not depth(1/H) [0, 71] example: None
+M2 drop Cover.high [71, 0] example: {'q': '3/2', 'b': 100, 'B': 100, 'P': 21, 'Q': 9, 'u': 0, 'v': 54, 'Qm': 8, 'rejected': 30, 'bad': 0}
+M3 no inversion of the power [68, 3] example: {'q': '3/2', 'b': 100, 'B': 100, 'P': 21, 'Q': 9, 'u': 0, 'v': 54, 'kept': 36, 'failing_units': 17}
+M4 scale B not bB [71, 0] example: {'q': '3/2', 'b': 100, 'B': 100, 'P': 21, 'Q': 9, 'u': 0, 'v': 54, 'kept': 36, 'failing_units': 36}
+M5 long in place of kept [59, 12] example: {'q': '3/2', 'b': 100, 'B': 100, 'P': 21, 'Q': 9, 'u': 0, 'v': 54, 'long': 36, 'bad': 28, 'both': 6}
+M6 bad on slow units wholly inside the cut's image [56, 15] example: {'q': '3/2', 'b': 100, 'B': 100, 'P': 21, 'Q': 9, 'u': 0, 'v': 54, 'rejected': 36, 'bad_inside': 34, 'nD': 36}
+M7 clipped support test [0, 140] example: None
+M8 weak half width breaks ordered [1, 0] example: {'s': '(Fraction(0, 1), Fraction(1, 2))', 't': '(Fraction(1, 2), Fraction(1, 1))'}
+M9 closed floor containment [1, 0] example: {'w': '(Fraction(3, 10), Fraction(1, 1))'}

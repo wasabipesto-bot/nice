@@ -1,0 +1,52 @@
+K=   3 a=2/3 max_repeats=   2 max_gap=   1 bound_K=3 own_bound<2.960 OK
+K=   4 a=3/4 max_repeats=   3 max_gap=   2 bound_K=4 own_bound<3.740 OK
+K=   5 a=4/5 max_repeats=   4 max_gap=   3 bound_K=5 own_bound<4.520 OK
+K=   6 a=5/6 max_repeats=   5 max_gap=   4 bound_K=6 own_bound<5.300 OK
+K=   7 a=6/7 max_repeats=   6 max_gap=   5 bound_K=7 own_bound<6.080 OK
+K=   8 a=7/8 max_repeats=   6 max_gap=   5 bound_K=8 own_bound<6.860 OK
+K=   9 a=8/9 max_repeats=   7 max_gap=   6 bound_K=9 own_bound<7.640 OK
+K=  10 a=9/10 max_repeats=   8 max_gap=   7 bound_K=10 own_bound<8.420 OK
+K=  11 a=10/11 max_repeats=   9 max_gap=   8 bound_K=11 own_bound<9.200 OK
+K=  12 a=11/12 max_repeats=   9 max_gap=   8 bound_K=12 own_bound<9.980 OK
+K=  13 a=12/13 max_repeats=  10 max_gap=   9 bound_K=13 own_bound<10.760 OK
+K=  14 a=13/14 max_repeats=  11 max_gap=  10 bound_K=14 own_bound<11.540 OK
+K=  15 a=14/15 max_repeats=  12 max_gap=  11 bound_K=15 own_bound<12.320 OK
+K=  16 a=15/16 max_repeats=  13 max_gap=  12 bound_K=16 own_bound<13.100 OK
+K=  17 a=16/17 max_repeats=  13 max_gap=  12 bound_K=17 own_bound<13.880 OK
+K=  18 a=17/18 max_repeats=  14 max_gap=  13 bound_K=18 own_bound<14.660 OK
+K=  19 a=18/19 max_repeats=  15 max_gap=  14 bound_K=19 own_bound<15.440 OK
+K=  20 a=19/20 max_repeats=  16 max_gap=  15 bound_K=20 own_bound<16.220 OK
+K=  21 a=20/21 max_repeats=  17 max_gap=  16 bound_K=21 own_bound<17.000 OK
+K=  22 a=21/22 max_repeats=  17 max_gap=  16 bound_K=22 own_bound<17.780 OK
+K=  23 a=22/23 max_repeats=  18 max_gap=  17 bound_K=23 own_bound<18.560 OK
+K=  24 a=23/24 max_repeats=  19 max_gap=  18 bound_K=24 own_bound<19.340 OK
+K=  25 a=24/25 max_repeats=  20 max_gap=  19 bound_K=25 own_bound<20.120 OK
+K=  26 a=25/26 max_repeats=  20 max_gap=  19 bound_K=26 own_bound<20.900 OK
+K=  27 a=26/27 max_repeats=  21 max_gap=  20 bound_K=27 own_bound<21.680 OK
+K=  28 a=27/28 max_repeats=  22 max_gap=  21 bound_K=28 own_bound<22.460 OK
+K=  29 a=28/29 max_repeats=  23 max_gap=  22 bound_K=29 own_bound<23.240 OK
+K=  30 a=29/30 max_repeats=  24 max_gap=  23 bound_K=30 own_bound<24.020 OK
+K=  31 a=30/31 max_repeats=  24 max_gap=  23 bound_K=31 own_bound<24.800 OK
+K=  32 a=31/32 max_repeats=  25 max_gap=  24 bound_K=32 own_bound<25.580 OK
+K=  33 a=32/33 max_repeats=  26 max_gap=  25 bound_K=33 own_bound<26.360 OK
+K=  34 a=33/34 max_repeats=  27 max_gap=  26 bound_K=34 own_bound<27.140 OK
+K=  35 a=34/35 max_repeats=  27 max_gap=  26 bound_K=35 own_bound<27.920 OK
+K=  36 a=35/36 max_repeats=  28 max_gap=  27 bound_K=36 own_bound<28.700 OK
+K=  37 a=36/37 max_repeats=  29 max_gap=  28 bound_K=37 own_bound<29.480 OK
+K=  38 a=37/38 max_repeats=  30 max_gap=  29 bound_K=38 own_bound<30.260 OK
+K=  39 a=38/39 max_repeats=  31 max_gap=  30 bound_K=39 own_bound<31.040 OK
+K=  40 a=39/40 max_repeats=  31 max_gap=  30 bound_K=40 own_bound<31.820 OK
+K=  48 a=47/48 max_repeats=  38 max_gap=  37 bound_K=48 own_bound<38.060 OK
+K=  64 a=63/64 max_repeats=  50 max_gap=  49 bound_K=64 own_bound<50.540 OK
+K= 100 a=99/100 max_repeats=  78 max_gap=  77 bound_K=100 own_bound<78.620 OK
+K= 128 a=127/128 max_repeats= 100 max_gap=  99 bound_K=128 own_bound<100.460 OK
+instances with max_repeats == K (tightening to K-1 fails there): []
+M1 slope one, c=0, 100 units: 100 repeats (any K < 100 fails)
+M5 slow start anywhere in its unit, K=8: 12 units (> K: FAIL)
+M5 slow start anywhere in its unit, K=16: 24 units (> K: FAIL)
+M5 slow start anywhere in its unit, K=32: 48 units (> K: FAIL)
+M5 slow start anywhere in its unit, K=64: 96 units (> K: FAIL)
+M7 fast start anywhere in its unit, K=8: 11 units (> K: FAIL)
+M7 fast start anywhere in its unit, K=16: 23 units (> K: FAIL)
+M7 fast start anywhere in its unit, K=32: 47 units (> K: FAIL)
+M7 fast start anywhere in its unit, K=64: 95 units (> K: FAIL)
