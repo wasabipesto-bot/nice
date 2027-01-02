@@ -1,0 +1,31 @@
+## (f) least fraction b T Z over Z in range b with #Z = 7s (supersets only add clean pieces)
+b=10 T=1: alphabets=120; min fraction in [0.192443778906739, 0.192443778906739] (width 1.6e-59); attained by 1 alphabet(s), e.g. Z=[0, 1, 4, 5, 7, 8, 9]; next value 0.212508805152719
+   p_T = 0.420000; min fraction / p_T = 0.458199
+   N=1000: xi=0: H/W=96/495=0.19394; xi=1/2: H/W=94/495=0.18990; xi=5/7: H/W=95/495=0.19192  (8D/N=0.080)
+   N=10007/7: xi=0: H/W=136/708=0.19209; xi=1/2: H/W=136/707=0.19236; xi=5/7: H/W=137/707=0.19378  (8D/N=0.056)
+   N=20000: xi=0: H/W=1904/9900=0.19232; xi=1/2: H/W=1905/9900=0.19242; xi=5/7: H/W=1906/9900=0.19253  (8D/N=0.004)
+b=10 T=2: alphabets=120; min fraction in [0.030593144965738, 0.030593144965738] (width 2.4e-59); attained by 1 alphabet(s), e.g. Z=[0, 1, 3, 4, 7, 8, 9]; next value 0.031803012826498
+   p_T = 0.084000; min fraction / p_T = 0.364204
+   N=1000: xi=0: H/W=15/495=0.03030; xi=1/2: H/W=16/495=0.03232; xi=5/7: H/W=16/495=0.03232  (8D/N=0.800)
+   N=10007/7: xi=0: H/W=22/708=0.03107; xi=1/2: H/W=21/707=0.02970; xi=5/7: H/W=22/707=0.03112  (8D/N=0.560)
+   N=20000: xi=0: H/W=303/9900=0.03061; xi=1/2: H/W=304/9900=0.03071; xi=5/7: H/W=302/9900=0.03051  (8D/N=0.040)
+b=20 T=1: alphabets=38760; min fraction in [0.153872414540537, 0.153872414540537] (width 2.4e-59); attained by 1 alphabet(s), e.g. Z=[0, 1, 2, 3, 4, 8, 9, 10, 13, 14, 16, 17, 18, 19]; next value 0.156837729233006
+   p_T = 0.455000; min fraction / p_T = 0.338181
+   N=1000: xi=0: H/W=77/495=0.15556; xi=1/2: H/W=76/495=0.15354; xi=5/7: H/W=76/495=0.15354  (8D/N=0.160)
+   N=10007/7: xi=0: H/W=109/708=0.15395; xi=1/2: H/W=108/707=0.15276; xi=5/7: H/W=110/707=0.15559  (8D/N=0.112)
+   N=20000: xi=0: H/W=1523/9900=0.15384; xi=1/2: H/W=1521/9900=0.15364; xi=5/7: H/W=1525/9900=0.15404  (8D/N=0.008)
+b=20 T=2: alphabets=38760; min fraction in [0.052400733829528, 0.052400733829528] (width 1.7e-58); attained by 1 alphabet(s), e.g. Z=[0, 1, 2, 3, 4, 8, 9, 12, 13, 14, 16, 17, 18, 19]; next value 0.054142520352372
+   p_T = 0.150150; min fraction / p_T = 0.348989
+   N=1000: xi=0: H/W=26/495=0.05253; xi=1/2: H/W=24/495=0.04848; xi=5/7: H/W=29/495=0.05859  (8D/N=3.200)
+   N=10007/7: xi=0: H/W=37/708=0.05226; xi=1/2: H/W=40/707=0.05658; xi=5/7: H/W=35/707=0.04950  (8D/N=2.238)
+   N=20000: xi=0: H/W=519/9900=0.05242; xi=1/2: H/W=516/9900=0.05212; xi=5/7: H/W=521/9900=0.05263  (8D/N=0.160)
+## mutant: alpha <= fraction (in place of 2 alpha); search for alpha > (H/W)/p_T with 8D <= alpha N, N >= 5
+b=2 T=1 Z=range(b): alpha=0.174937 p=0.500000 tried=6400 failures=0 first=[]
+b=3 T=1 Z=range(b): alpha=0.349687 p=0.666667 tried=6400 failures=0 first=[]
+b=4 T=1 Z=range(b): alpha=0.523412 p=0.750000 tried=6400 failures=0 first=[]
+b=6 T=1 Z=range(b): alpha=0.683182 p=0.833333 tried=6400 failures=0 first=[]
+b=8 T=1 Z=range(b): alpha=0.845604 p=0.875000 tried=6400 failures=0 first=[]
+b=10 T=1 Z=range(b): alpha=0.886062 p=0.900000 tried=6400 failures=0 first=[]
+b=4 T=2 Z=range(b): alpha=0.035531 p=0.093750 tried=6400 failures=0 first=[]
+b=27 T=1 Z=range(b): alpha=0.969927 p=0.962963 tried=6400 failures=0 first=[]
+mutant instances found: []

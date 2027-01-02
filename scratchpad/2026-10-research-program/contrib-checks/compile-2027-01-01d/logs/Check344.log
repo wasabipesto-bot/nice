@@ -1,0 +1,169 @@
+start 2027-01-02T00:06:05Z module Check344 (warningAsError)
+free: total 15 avail 14
+eb741b85cf557cfb6ac1f98848da3ee3e4f0f29db0fe660432b6f99ab5498389  mine/Check344.lean
+def Lumen.GridStart.band : Set ℝ :=
+Set.Ico (1 / 2) (199 / 200)
+def Lumen.GridStart.index : ℕ → ℕ → ℝ → ℕ :=
+fun b T t => (Lumen.CleanStep.full b T t).1 + (Lumen.CleanStep.full b T t).2
+def Lumen.GridStart.clean : ℕ → ℕ → Finset ℕ → Set ℝ :=
+fun b T Z => {t | t ∈ Lumen.GridStart.band ∧ Lumen.UniformTransfer.event b T Z t}
+def Lumen.GridStart.piece : ℕ → ℕ → Finset ℕ → ℕ → Set ℝ :=
+fun b T Z k => {t | t ∈ Lumen.GridStart.clean b T Z ∧ Lumen.GridStart.index b T t = k}
+def Lumen.GridStart.points : ℕ → ℕ → Finset ℕ → ℝ → ℝ → ℕ → Finset ℤ :=
+fun b T Z N ξ k => {i ∈ Lumen.GridRows.good b T Z N ξ | Lumen.GridStart.index b T (Lumen.NearVertex.sample ξ N i) = k}
+def Lumen.GridStart.fraction : ℕ → ℕ → Finset ℕ → ℝ :=
+fun b T Z => MeasureTheory.volume.real (Lumen.GridStart.clean b T Z) / (99 / 200)
+@Lumen.GridStart.upper : ∀ {N ξ a c : ℝ} {J : Finset ℤ},
+  0 < N → a ≤ c → (∀ i ∈ J, Lumen.NearVertex.sample ξ N i ∈ Set.Icc a c) → ↑J.card ≤ N * (c - a) + 1
+'Lumen.GridStart.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.lower : ∀ {N ξ a c : ℝ} {J : Finset ℤ},
+  0 < N → (∀ (i : ℤ), Lumen.NearVertex.sample ξ N i ∈ Set.Ioo a c → i ∈ J) → N * (c - a) - 1 ≤ ↑J.card
+'Lumen.GridStart.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.finite_volume : ∀ {S : Set ℝ}, S ⊆ Lumen.GridStart.band → MeasureTheory.volume S ≠ ⊤
+'Lumen.GridStart.finite_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.interval_error : ∀ {N ξ : ℝ} {S : Set ℝ} {J : Finset ℤ},
+  0 < N →
+    S.OrdConnected →
+      S ⊆ Lumen.GridStart.band →
+        (∀ (i : ℤ), i ∈ J ↔ Lumen.NearVertex.sample ξ N i ∈ S) → |↑J.card - N * MeasureTheory.volume.real S| ≤ 1
+'Lumen.GridStart.interval_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.in_band : ∀ {t : ℝ}, t ∈ Lumen.GridStart.band → 0 ≤ t ∧ t < 1
+'Lumen.GridStart.in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.index_lt : ∀ {b : ℕ} {t : ℝ},
+  0 < b → ∀ (T : ℕ), t ∈ Lumen.GridStart.band → Lumen.GridStart.index b T t < 2 * b ^ T - 1
+'Lumen.GridStart.index_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.GridStart.ordered : ∀ (b T : ℕ) {x y : ℝ},
+  x ∈ Lumen.GridStart.band →
+    x ≤ y →
+      (Lumen.CleanStep.full b T x).1 ≤ (Lumen.CleanStep.full b T y).1 ∧
+        (Lumen.CleanStep.full b T x).2 ≤ (Lumen.CleanStep.full b T y).2
+'Lumen.GridStart.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.connected : ∀ {b : ℕ},
+  0 < b → ∀ (T : ℕ) (Z : Finset ℕ) (k : ℕ), (Lumen.GridStart.piece b T Z k).OrdConnected
+'Lumen.GridStart.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.pieces : ∀ {b : ℕ},
+  0 < b →
+    ∀ (T : ℕ) (Z : Finset ℕ),
+      Lumen.GridStart.clean b T Z = ⋃ k ∈ Finset.range (2 * b ^ T - 1), Lumen.GridStart.piece b T Z k
+'Lumen.GridStart.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.measurable : ∀ {b : ℕ}, 0 < b → ∀ (T : ℕ) (Z : Finset ℕ), MeasurableSet (Lumen.GridStart.clean b T Z)
+'Lumen.GridStart.measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.total_volume : ∀ {b : ℕ},
+  0 < b →
+    ∀ (T : ℕ) (Z : Finset ℕ),
+      MeasureTheory.volume.real (Lumen.GridStart.clean b T Z) =
+        ∑ k ∈ Finset.range (2 * b ^ T - 1), MeasureTheory.volume.real (Lumen.GridStart.piece b T Z k)
+'Lumen.GridStart.total_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.mem_points : ∀ {b T k : ℕ} {N ξ : ℝ} {Z : Finset ℕ},
+  0 < N →
+    ∀ {i : ℤ}, i ∈ Lumen.GridStart.points b T Z N ξ k ↔ Lumen.NearVertex.sample ξ N i ∈ Lumen.GridStart.piece b T Z k
+'Lumen.GridStart.mem_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.total_count : ∀ {b : ℕ} {N : ℝ},
+  0 < b →
+    0 < N →
+      ∀ (ξ : ℝ) (T : ℕ) (Z : Finset ℕ),
+        ↑(Lumen.GridRows.good b T Z N ξ).card =
+          ∑ k ∈ Finset.range (2 * b ^ T - 1), ↑(Lumen.GridStart.points b T Z N ξ k).card
+'Lumen.GridStart.total_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.discrepancy : ∀ {b : ℕ} {N : ℝ},
+  0 < b →
+    0 < N →
+      ∀ (T : ℕ) (Z : Finset ℕ) (ξ : ℝ),
+        |↑(Lumen.GridRows.good b T Z N ξ).card - N * MeasureTheory.volume.real (Lumen.GridStart.clean b T Z)| ≤
+          2 * ↑b ^ T - 1
+'Lumen.GridStart.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.GridStart.fraction_bounds : ∀ (b T : ℕ) (Z : Finset ℕ),
+  0 ≤ Lumen.GridStart.fraction b T Z ∧ Lumen.GridStart.fraction b T Z ≤ 1
+'Lumen.GridStart.fraction_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.band_error : ∀ {N : ℝ}, 0 < N → ∀ (ξ : ℝ), |↑(Lumen.GridRows.wide N ξ).card - N * (99 / 200)| ≤ 1
+'Lumen.GridStart.band_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.proportions : ∀ {b : ℕ} {N : ℝ},
+  0 < b →
+    5 ≤ N →
+      ∀ (T : ℕ) (Z : Finset ℕ) (ξ : ℝ),
+        |↑(Lumen.GridRows.good b T Z N ξ).card / ↑(Lumen.GridRows.wide N ξ).card - Lumen.GridStart.fraction b T Z| ≤
+          8 * ↑b ^ T / N
+'Lumen.GridStart.proportions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.start : ∀ {b T : ℕ} {N : ℝ} {Z : Finset ℕ} {α : ℝ},
+  0 < b →
+    5 ≤ N →
+      Z ⊆ Finset.range b →
+        2 * T ≤ Z.card →
+          0 < α →
+            2 * α ≤ Lumen.GridStart.fraction b T Z →
+              8 * ↑b ^ T ≤ α * N →
+                ∀ (ξ : ℝ),
+                  α ≤
+                    ↑(Lumen.GridRows.good b T Z N ξ).card / ↑(Lumen.GridRows.wide N ξ).card /
+                      Lumen.Endpoint.normalizer b Z.card T
+'Lumen.GridStart.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.ample : ∀ {b p Q s : ℕ} {δ α : ℝ},
+  b = p * Q →
+    b = 10 * s →
+      0 < δ →
+        ↑p ^ (7 + δ) ≤ ↑Q →
+          0 < α →
+            Lumen.GridSize.minimum δ α ≤ s →
+              2 * Lumen.GridSize.depth δ ≤ s → 8 * ↑b ^ Lumen.GridSize.depth δ ≤ α * Lumen.GridSize.grid b p s
+'Lumen.GridStart.ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.GridStart.continuous_input : ∀ {b p Q s : ℕ} {δ α M : ℝ},
+  b = p * Q →
+    b = 10 * s →
+      0 < δ →
+        ↑p ^ (7 + δ) ≤ ↑Q →
+          0 < α →
+            Lumen.GridSize.minimum δ α ≤ s →
+              2 * Lumen.GridSize.depth δ ≤ s →
+                0 < M →
+                  Lumen.UniformTransfer.startBase (Lumen.GridSize.rate δ) ≤ b →
+                    Lumen.WideCount.threshold M α ≤ b →
+                      ∀ (S : Finset ℕ),
+                        (∀ Z ⊆ Finset.range b,
+                            7 * s ≤ Z.card → 2 * α ≤ Lumen.GridStart.fraction b (Lumen.GridSize.depth δ) Z) →
+                          (∀ Z ⊆ Finset.range b,
+                              7 * s ≤ Z.card →
+                                ∀ (ξ : ℝ),
+                                  0 ≤ ξ →
+                                    ξ < 1 →
+                                      Lumen.WideCount.increments b Z.card (Lumen.GridSize.depth δ) s
+                                        (Lumen.GridSize.rate δ) M
+                                        (Lumen.WideCount.share b Z (Lumen.GridSize.grid b p s) ξ)) →
+                            have L := Lumen.GridSize.rows α (Lumen.GridSize.grid b p s) s;
+                            0 < L ∧
+                              α * Lumen.GridSize.grid b p s / (16 * 4 ^ s) ≤ ↑L ∧ Lumen.Cube.prefixCount p Q b s L S
+'Lumen.GridStart.continuous_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.UniformTransfer.event : ℕ → ℕ → Finset ℕ → ℝ → Prop
+Lumen.Endpoint.normalizer : ℕ → ℕ → ℕ → ℝ
+Lumen.GridRows.good : ℕ → ℕ → Finset ℕ → ℝ → ℝ → Finset ℤ
+Lumen.GridRows.wide : ℝ → ℝ → Finset ℤ
+Lumen.GridRows.density : ℕ → ℕ → ℕ → ℝ
+Lumen.GridSize.grid : ℕ → ℕ → ℕ → ℝ
+Lumen.GridSize.depth : ℝ → ℕ
+Lumen.GridSize.minimum : ℝ → ℝ → ℕ
+@Lumen.GridSize.prefix_rows : ∀ {p Q b s : ℕ} {δ α M : ℝ},
+  b = p * Q →
+    b = 10 * s →
+      0 < δ →
+        ↑p ^ (7 + δ) ≤ ↑Q →
+          0 < α →
+            Lumen.GridSize.minimum δ α ≤ s →
+              0 < M →
+                Lumen.UniformTransfer.startBase (Lumen.GridSize.rate δ) ≤ b →
+                  Lumen.WideCount.threshold M α ≤ b →
+                    ∀ (S : Finset ℕ),
+                      (∀ Z ⊆ Finset.range b,
+                          7 * s ≤ Z.card →
+                            ∀ (ξ : ℝ),
+                              0 ≤ ξ →
+                                ξ < 1 →
+                                  have f := Lumen.WideCount.share b Z (Lumen.GridSize.grid b p s) ξ;
+                                  α ≤
+                                      f (Lumen.GridSize.depth δ) /
+                                        Lumen.Endpoint.normalizer b Z.card (Lumen.GridSize.depth δ) ∧
+                                    Lumen.WideCount.increments b Z.card (Lumen.GridSize.depth δ) s
+                                      (Lumen.GridSize.rate δ) M f) →
+                        have L := Lumen.GridSize.rows α (Lumen.GridSize.grid b p s) s;
+                        0 < L ∧ α * Lumen.GridSize.grid b p s / (16 * 4 ^ s) ≤ ↑L ∧ Lumen.Cube.prefixCount p Q b s L S
+Lumen.Cube.prefixCount : ℕ → ℕ → ℕ → ℕ → ℕ → Finset ℕ → Prop
+=== wall 2.2 s, peak RSS 2.91 GiB (3052900 KiB), exit 0
+rc 0 end 2027-01-02T00:06:07Z

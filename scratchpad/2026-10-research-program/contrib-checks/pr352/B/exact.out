@@ -1,0 +1,66 @@
+== (a) second-derivative coefficient v(x) = |q(q-1)| x^(q-2) at the closed ends of [1/8, 1]
+q=3/2 x=1/8: v^2=9/2  1/5<=v: True  v<=16: True
+q=2/3 x=1/8: v^3=32768/729 (v=32/9)  1/5<=v: True  v<=16: True
+q=3/2 x=1: v^2=9/16  1/5<=v: True  v<=16: True
+q=2/3 x=1: v^3=8/729 (v=0.2222222222222222)  1/5<=v: True  v<=16: True
+both v decreasing in x (exponents -1/2, -4/3 < 0): extremes at the ends; min 2/9 > 1/5, max 32/9 < 16
+q=2/3: v<=16 iff x^4 >= (1/72)^3, i.e. x >= 72^(-3/4) ~ 0.04045764764227695
+  x=1/16: q=3/2 v^2=9 (<=256: True); q=2/3 v^3=524288/729 (<=4096: True)
+  x=1/32: q=3/2 v^2=18 (<=256: True); q=2/3 v^3=8388608/729 (<=4096: False)
+== (a) mu = |h|/(5b), C = 80: C*mu = 16|h|/b; bend |h|/b * v in [mu, 80 mu] iff v in [1/5, 16]: as above
+== control: 4*80*b*sqrt(mu) + 9/sqrt(mu) <= 350 T sqrt(b) for 1 <= |h| <= T^2
+  b*sqrt(mu) = sqrt(b) sqrt(|h|/5) <= T sqrt(b)/sqrt(5); 9/sqrt(mu) = 9 sqrt(b) sqrt(5/|h|) <= 9 sqrt(5) sqrt(b)
+  sharp: 320/sqrt5 + 9 sqrt5 = 64 sqrt5 + 9 sqrt5 = 73 sqrt5; 73 sqrt5 <= 164: True  >= 163: True
+  notes' route: sqrt(b mu) <= T and >= 1/3 (|h|/5 >= 1/9:  True ) gives 320 T + 27 <= 347 T <= 350 T
+  per-mode true constant 73 sqrt5 ~ 163.24 T sqrt b; times 2T^2 modes: 146 sqrt5 ~ 326.5 T^3 sqrt b
+  so the mutant 350 T^3 sqrt b in combined/any_scale is TRUE (146 sqrt5 <= 350: True ) -> room, cannot fail
+== loss(D, rho) = 2 rho + 1/D + 8/(D rho) at D = T^2, rho = 1/T
+  T=1: loss=11 = 10/T+1/T^2: True; <=11/T: True; <=5/T (mutant): False
+  T=2: loss=21/4 = 10/T+1/T^2: True; <=11/T: True; <=5/T (mutant): False
+  T=3: loss=31/9 = 10/T+1/T^2: True; <=11/T: True; <=5/T (mutant): False
+  T=10: loss=101/100 = 10/T+1/T^2: True; <=11/T: True; <=5/T (mutant): False
+  T=14: loss=141/196 = 10/T+1/T^2: True; <=11/T: True; <=5/T (mutant): False
+  T=100: loss=1001/10000 = 10/T+1/T^2: True; <=11/T: True; <=5/T (mutant): False
+  coordinator's rho = 2/T would give loss = 4/T + 1/T^2 + 4/T = 8/T + 1/T^2: not what FLCount uses (it passes 1/T)
+== (c) large_scale: (700T^4)^2 <= b  =>  2T^2 * 350 T sqrt b <= b/T
+  sqrt b >= 700 T^4 => b = sqrt b * sqrt b >= 700 T^4 sqrt b = T * (700 T^3 sqrt b); equality at the threshold:
+  T=1: root=700, b0=root^2=490000: 700T^3*root*T == b0: True
+  T=2: root=11200, b0=root^2=125440000: 700T^3*root*T == b0: True
+  T=13: root=19992700, b0=root^2=399708053290000: 700T^3*root*T == b0: True
+  T=14: root=26891200, b0=root^2=723136637440000: 700T^3*root*T == b0: True
+  T=32: root=734003200, b0=root^2=538760697610240000: 700T^3*root*T == b0: True
+  T=100: root=70000000000, b0=root^2=4900000000000000000000: 700T^3*root*T == b0: True
+  8 <= b: from b >= 700^2 = 490000
+  n <= b from the window: n-1 <= b - A <= 7b/8, so n <= 7b/8 + 1 <= b iff b >= 8
+== (c) from which T, b first_level (12b/T) beats the trivial bound n (uniform in l)
+  T=12: b0=210691031040000 (~2.107e+14); 12b/T < n_max: False
+  T=13: b0=399708053290000 (~3.997e+14); 12b/T < n_max: False
+  T=14: b0=723136637440000 (~7.231e+14); 12b/T < n_max: True
+  T=15: b0=1255816406250000 (~1.256e+15); 12b/T < n_max: True
+  against n*max(l,1-l) >= n/2 (the trivial bound at l = 1/2):
+  T=27: b0=138390472875690000 (~1.384e+17); 12b/T < n_max/2: False
+  T=28: b0=185122979184640000 (~1.851e+17); 12b/T < n_max/2: True
+== (c) any_scale at its best T against n (longest window, n = floor(7b/8)+1): least integer b
+  T=12: least b = 275188285439999 (~2.7519e+14)
+  T=13: least b = 130516915359999 (~1.3052e+14)
+  T=14: least b = 104944999537778 (~1.0494e+14)
+  T=15: least b = 102515624999999 (~1.0252e+14)
+  T=16: least b = 109951162777599 (~1.0995e+14)
+  T=20: least b = 202271604938270 (~2.0227e+14)
+  best: T=15, b=102515624999999 (~1.0252e+14)
+== (e) linear control q=1, T=32, b=(700T^4)^2, A=b/8, all indices through b
+  b=538760697610240000, b%8=0, A=67345087201280000, n = b - A + 1 = 471415610408960001
+  every phase b*((A+j)/b) = A+j is an integer; with f=1 at integers (the test [0,1/4)): error |n - n/4| = 3n/4 = 1414246831226880003/4
+  12b/T = 202035261603840000;  3n/4 > 12b/T: True
+  with f=0 at integers (Arc leaves it free): error n/4 = 471415610408960001/4 > 12b/T: False  <- the control then does NOT exceed
+  arc a=0, l=1, f=0 at integers: error n = 471415610408960001 > 12b/T: True (independent of convention)
+  T=13: b=399708053290000, n=349744546628751: n > 12b/T: False
+  T=14: b=723136637440000, n=632744557760001: n > 12b/T: True
+== mutants, exact parts
+  (700T^3)^2 <= b: at b = (700T^3)^2, 2T^2*350T*sqrt b = b, vs b/T:
+    T=2: b=31360000: 700T^3 sqrt b = 31360000 <= b/T = 15680000: False  -> large_scale fails
+    T=14: b=3689472640000: 700T^3 sqrt b = 3689472640000 <= b/T = 263533760000: False  -> large_scale fails
+  6b/T in first_level: route needs 11n/T + b/T <= 6b/T; at n = floor(7b/8)+1 and b=(700*14^4)^2, T=14:
+    11n/T + b/T = 5.488091e+14 vs 6b/T = 3.099157e+14: route holds: False
+    (the route holds only for n <= 5b/11)
+  5n/T in place of 11n/T: loss(T^2,1/T) <= 5/T is false for every T >= 1 (see table above) -> loss_scale fails

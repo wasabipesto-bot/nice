@@ -1,0 +1,15 @@
+b=512 done: sums 176, second differences 12424, arcs 220, fails 0
+b=1000 done: sums 352, second differences 36800, arcs 440, fails 0
+b=2048 done: sums 528, second differences 86808, arcs 660, fails 0
+largest |S_h| / (320 b sqrt mu + 9/sqrt mu) = 0.006405
+second differences / mu range over all: [1.1118, 17.6857] (must lie in [1, 80])
+FAILS: none
+== mutant q = 1 in single: phases A+j integers, |S_h| = n
+  b=4096 n=3585 T=1: n > 350 T sqrt b: False
+  b=4096 n=3585 T=2: n > 350 T sqrt b: False
+  b=65536 n=57345 T=1: n > 350 T sqrt b: False
+  b=65536 n=57345 T=2: n > 350 T sqrt b: False
+  b=262144 n=229377 T=1: n > 350 T sqrt b: True
+  b=262144 n=229377 T=2: n > 350 T sqrt b: False
+  b=1048576 n=917505 T=1: n > 350 T sqrt b: True
+  b=1048576 n=917505 T=2: n > 350 T sqrt b: True

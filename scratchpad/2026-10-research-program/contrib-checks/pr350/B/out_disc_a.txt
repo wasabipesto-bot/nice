@@ -1,0 +1,11 @@
+signed control D=1 N=4: W=0 R=0.0e+00 hits[0,1/N)=1 bound=0.0e+00: bound exceeded (nonnegativity needed)
+signed control D=2 N=6: W=0 R=4.4e-59 hits[0,1/N)=1 bound=4.4e-59: bound exceeded (nonnegativity needed)
+signed control D=3 N=8: W=0 R=5.7e-60 hits[0,1/N)=1 bound=5.7e-60: bound exceeded (nonnegativity needed)
+signed control D=5 N=12: W=0 R=1.2e-58 hits[0,1/N)=1 bound=1.2e-58: bound exceeded (nonnegativity needed)
+signed control D=12 N=26: W=0 R=2.8e-58 hits[0,1/N)=1 bound=2.8e-58: bound exceeded (nonnegativity needed)
+signed control D=40 N=82: W=0 R=3.5e-57 hits[0,1/N)=1 bound=3.5e-57: bound exceeded (nonnegativity needed)
+nice -n 19 timeout 500 python3 disc.py signed  0.04s user 0.01s system 95% cpu 0.045 total
+node_upper 912 checks, cover 11700, mass_one 900, few_nodes 11700: all hold
+complement_le 8580 checks: all hold
+notes' kernel majorants re-done: 3400 checks, all hold; smallest slack 1.250e-01 at D=256 rho=1/4 y=-1/4 l=13/16
+nice -n 19 timeout 500 python3 disc.py node  0.81s user 0.01s system 99% cpu 0.813 total

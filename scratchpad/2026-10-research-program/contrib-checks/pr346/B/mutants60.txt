@@ -1,0 +1,16 @@
+MUT q=1 exact: D_j = h(s-r) = 4 for every j, |S| = n = 112; bound 10B/(pi|h|(s-r)) < 32000000000000000/314159265358979 (pi > 314159265358979/100000000000000) = 101.8592 < 112: FAILS
+MUT q=1 b=128 B=128 h=1 r=0 s=4 A=16 q=1 n=112 hyp=True z=0.031250 bound=101.859 |S_n|=112.0000 maxprefix=112.0000 maxsub=112.0000[0,112] ratio=1.099557 strip=False mono=True dmin/z=0.0000 dmax/z=0.0000
+MUT q=2 b=128 B=128 h=1 r=0 s=4 A=16 q=2 n=112 hyp=True z=0.031250 bound=101.859 |S_n|=0.0000 maxprefix=5.1258 maxsub=5.1258[7,111] ratio=0.050323 strip=True mono=True dmin/z=2.0000 dmax/z=2.0000
+MUT q=2 b=2000 B=2000 h=1 r=0 s=125/2 A=250 q=2 n=1750 hyp=True z=0.031250 bound=101.859 |S_n|=4.7357 maxprefix=5.1258 maxsub=5.1258[13,1749] ratio=0.050323 strip=True mono=True dmin/z=2.0000 dmax/z=2.0000
+MUT q=2 b=2000 B=2000 h=1 r=0 s=1 A=250 q=2 n=1750 hyp=True z=0.000500 bound=6366.198 |S_n|=225.0794 maxprefix=318.3104 maxsub=318.3104[7,1507] ratio=0.050000 strip=True mono=True dmin/z=2.0000 dmax/z=2.0000
+MUT q=2 b=4096 B=4096 h=-1 r=0 s=2 A=512 q=2 n=3584 hyp=True z=0.000488 bound=6518.986 |S_n|=325.9498 maxprefix=325.9498 maxsub=325.9498[736,3296] ratio=0.050000 strip=True mono=True dmin/z=2.0000 dmax/z=2.0000
+MUT 16 b=2048 B=2048 h=1 r=0 s=128 A=256 q=2/3 n=1792 hyp=True z=0.062500 bound=50.930 |S_n|=12.1691 maxprefix=12.1691 maxsub=22.6500[1757,1792] ratio=0.444732 strip=True mono=True dmin/z=0.2224 dmax/z=3.5457
+MUT 16 b=2048 B=2048 h=-1 r=1920 s=2048 A=256 q=3/2 n=1792 hyp=True z=0.062500 bound=50.930 |S_n|=2.3854 maxprefix=4.6314 maxsub=6.7980[1781,1792] ratio=0.133479 strip=True mono=True dmin/z=0.7501 dmax/z=2.1153
+MUT 16 b=2048 B=2048 h=1 r=0 s=100 A=256 q=3/2 n=1792 hyp=True z=0.048828 bound=65.190 |S_n|=2.7926 maxprefix=5.8977 maxsub=8.6874[1778,1792] ratio=0.133262 strip=True mono=True dmin/z=0.7503 dmax/z=2.1192
+MUT 16 b=2048 B=2048 h=-1 r=0 s=100 A=256 q=2/3 n=1792 hyp=True z=0.048828 bound=65.190 |S_n|=14.7268 maxprefix=15.4236 maxsub=28.8995[1747,1792] ratio=0.443312 strip=True mono=True dmin/z=0.2224 dmax/z=3.5459
+MUT B/16 b=2048 B=2048 h=1 r=0 s=64 A=128 q=2/3 n=1920 hyp=True z=0.031250 bound=101.859 |S_n|=22.2674 maxprefix=22.6378 maxsub=44.7789[1850,1920] ratio=0.439616 strip=True mono=True dmin/z=0.2224 dmax/z=8.9116
+MUT B/16 b=2048 B=2048 h=-1 r=0 s=64 A=128 q=3/2 n=1920 hyp=True z=0.031250 bound=101.859 |S_n|=5.1267 maxprefix=8.4756 maxsub=13.5542[1899,1920] ratio=0.133068 strip=True mono=True dmin/z=0.7503 dmax/z=2.9940
+MUT B/16 b=2048 B=2048 h=1 r=0 s=3 A=128 q=2/3 n=1920 hyp=True z=0.001465 bound=2172.995 |S_n|=447.7184 maxprefix=447.7184 maxsub=661.5287[1007,1920] ratio=0.304432 strip=True mono=True dmin/z=0.2224 dmax/z=8.9130
+MUT s<=2b b=64 B=2048 h=1 r=64 s=128 A=256 q=2/3 n=1792 hyp=True z=0.031250 bound=101.859 |S_n|=24.2899 maxprefix=24.3051 maxsub=44.8224[1722,1792] ratio=0.440043 strip=True mono=True dmin/z=0.2222 dmax/z=3.5189
+MUT s<=2b b=64 B=2048 h=-1 r=100 s=128 A=256 q=3/2 n=1792 hyp=True z=0.013672 bound=232.821 |S_n|=12.2896 maxprefix=20.8064 maxsub=30.8713[1744,1792] ratio=0.132597 strip=True mono=True dmin/z=0.7499 dmax/z=2.1119
+MUT s<=2b b=4 B=8 h=1 r=7 s=29/4 A=1 q=2/3 n=7 hyp=True z=0.031250 bound=101.859 |S_n|=6.9150 maxprefix=6.9150 maxsub=6.9150[0,7] ratio=0.067888 strip=True mono=True dmin/z=0.2126 dmax/z=0.7382

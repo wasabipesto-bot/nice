@@ -1,0 +1,21 @@
+substitution D=T^2, P=32T^4, rho=eta=1/T, T=1..5000: loss+eta = 11/T + 1/T^2 <= 12/T (equality only at T=1); 256 D^2/(P^2 eta^2) = 1/(4T^2) exactly
+  coordinator's guess rho = 2/T at T=5: loss+eta = 46/25 (= 9/T + 1/T^2 = 46/25); the Lean text uses rho = 1/T
+12b/T < b first at T = 13; least b there = (32*13^4)^5 = 637700764646701092874886316032 (about 6.377e+29, 30 digits); at T=12 the bound equals b
+  T=13: least b = 6.377e+29, error 12b/T = 0.9231 b, #E <= B/676
+  T=20: least b = 3.518e+33, error 12b/T = 0.6000 b, #E <= B/1600
+  T=50: least b = 3.200e+41, error 12b/T = 0.2400 b, #E <= B/10000
+  T=100: least b = 3.355e+47, error 12b/T = 0.1200 b, #E <= B/40000
+  b = 10^30: best T = 13, error 0.9231 b, #E <= B/676
+  b = 10^40: best T = 42, error 0.2857 b, #E <= B/7056
+  b = 10^60: best T = 420, error 0.0286 b, #E <= B/705600
+  b = 10^100: best T = 42044, error 0.0003 b, #E <= B/7070791744
+`discrepancy`: min over rho of loss(D, rho) = 8/sqrt(D) + 1/D; below 1 first at D = 66 (0.999883); D=65: 1.007662
+  D=66, rho=16/65: loss = 8579/8580 = 0.999883
+  D=66, rho=1/4: loss = 1 = 1.000000
+  D=66, rho=8/33: loss = 1 = 1.000000
+`uniform` says more than the trivial bounds (loss+eta < 1 and 256D^2B/(P^2 eta^2) < 7B/8) first near D = 147, P = 7543: b >= P^5 = 2.442e+19 (infimum over rational rho near 2/sqrt(D); eta just below 1 - loss = 0.33337)
+mutant 6b/T: for T <= 6 true trivially (deviation <= W <= b <= 6b/T); for T >= 7 the hypothesis needs b >= (32*7^4)^5 = 2.677e+24: not testable; the proof's constant 11/T + 1/T^2 exceeds 6/T for every T >= 1, so the proof does not give it
+mutant 2T^2 in place of 4T^2: 4T^2 #E <= B implies 2T^2 #E <= B: weaker, cannot fail (room, not a pass)
+mutant w_r <= 2: power_scale needs |w| <= 1 and digit_mass gives W <= 2b; scaling w = 2w' gives 24b/T; for T <= 6 the mutant is trivially true (deviation <= 2b <= 12b/T); T >= 7 not reachable
+mutant P^4 <= b: least admissible instance P = 32, D = 1, b = 32^4 = 1048576, B >= b, n up to 7B/8 parents of 2^20 digits each: not computable in full here; see sample.py for information
+room in 12: (12/T) - (11/T + 1/T^2) = (T-1)/T^2; zero at T = 1

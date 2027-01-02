@@ -1,0 +1,99 @@
+start 2027-01-02T00:05:58Z module Check352 (warningAsError)
+free: total 15 avail 14
+ced4b2af121621b8c8654f74897e8ca76796fa475416be8ac23c04d3eda5fe15  mine/Check352.lean
+structure Lumen.FirstLevel.Window (A b : ℝ) (n : ℕ) : Prop
+number of parameters: 3
+fields:
+  Lumen.FirstLevel.Window.size : 1 ≤ b
+  Lumen.FirstLevel.Window.lo : b / 8 ≤ A
+  Lumen.FirstLevel.Window.hi : Lumen.KL.point A 1 (n - 1) ≤ b
+constructor:
+  Lumen.FirstLevel.Window.mk {A b : ℝ} {n : ℕ} (size : 1 ≤ b) (lo : b / 8 ≤ A) (hi : Lumen.KL.point A 1 (n - 1) ≤ b) :
+    Lumen.FirstLevel.Window A b n
+def Lumen.FirstLevel.sample : ℝ → ℝ → ℝ → ℕ → ℝ :=
+fun q A b j => b * ((A + ↑j) / b) ^ q
+@Lumen.FirstLevel.sized : ∀ {A b : ℝ} {n : ℕ}, Lumen.FirstLevel.Window A b n → ↑(n - 1) ≤ b
+'Lumen.FirstLevel.sized' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstLevel.population : ∀ {A b : ℝ} {n : ℕ}, Lumen.FirstLevel.Window A b n → 8 ≤ b → ↑n ≤ b
+'Lumen.FirstLevel.population' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstLevel.domain_at : ∀ {A b t : ℝ} {n : ℕ},
+  Lumen.FirstLevel.Window A b n →
+    t ∈ Set.Icc A (Lumen.KL.point A 1 (n - 1)) → Lumen.ParentPhases.coord 1 b 0 t ∈ Lumen.ParentPhases.domain
+'Lumen.FirstLevel.domain_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstLevel.curved_mode : ∀ {A b h : ℝ} {n : ℕ} {g u v : ℝ → ℝ},
+  Lumen.FirstLevel.Window A b n →
+    Lumen.ParentPhases.Curved g u v →
+      0 < |h| →
+        ‖∑ j ∈ Finset.range n, Lumen.KL.wave (Lumen.ParentPhases.phase g 1 b h 0 (Lumen.KL.point A 1 j))‖ ≤
+          4 * 80 * b * √(|h| / b / 5) + 9 / √(|h| / b / 5)
+'Lumen.FirstLevel.curved_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstLevel.control : ∀ {b h : ℝ} {T : ℕ},
+  0 < b → 0 < T → 1 ≤ |h| → |h| ≤ ↑T ^ 2 → 4 * 80 * b * √(|h| / b / 5) + 9 / √(|h| / b / 5) ≤ 350 * ↑T * √b
+'Lumen.FirstLevel.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstLevel.large_scale : ∀ {b : ℝ} {T : ℕ},
+  0 < T → (700 * ↑T ^ 4) ^ 2 ≤ b → 8 ≤ b ∧ 2 * ↑T ^ 2 * (350 * ↑T * √b) ≤ b / ↑T
+'Lumen.FirstLevel.large_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstLevel.single : ∀ {q A b h : ℝ} {n T : ℕ},
+  Lumen.FirstLevel.Window A b n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      0 < T →
+        1 ≤ |h| →
+          |h| ≤ ↑T ^ 2 → ‖∑ j ∈ Finset.range n, Lumen.KL.wave (h * Lumen.FirstLevel.sample q A b j)‖ ≤ 350 * ↑T * √b
+'Lumen.FirstLevel.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstLevel.combined : ∀ {q A b : ℝ} {n T : ℕ},
+  Lumen.FirstLevel.Window A b n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      0 < T →
+        Lumen.PhaseIntervals.remainder (T ^ 2) (Finset.range n) (fun x => 1) (Lumen.FirstLevel.sample q A b) ≤
+          2 * ↑T ^ 2 * (350 * ↑T * √b)
+'Lumen.FirstLevel.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstLevel.any_scale : ∀ {q A b l : ℝ} {n T : ℕ},
+  Lumen.FirstLevel.Window A b n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      0 < T →
+        ∀ {a : ℝ} {f : ℝ → ℝ},
+          0 ≤ l →
+            l ≤ 1 →
+              Lumen.PhaseIntervals.Arc a l f →
+                |∑ j ∈ Finset.range n, f (Lumen.FirstLevel.sample q A b j) - l * ↑n| ≤
+                  11 / ↑T * ↑n + 2 * ↑T ^ 2 * (350 * ↑T * √b)
+'Lumen.FirstLevel.any_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.FirstLevel.first_level : ∀ {q A b l : ℝ} {n T : ℕ},
+  Lumen.FirstLevel.Window A b n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      0 < T →
+        (700 * ↑T ^ 4) ^ 2 ≤ b →
+          ∀ {a : ℝ} {f : ℝ → ℝ},
+            0 ≤ l →
+              l ≤ 1 →
+                Lumen.PhaseIntervals.Arc a l f →
+                  |∑ j ∈ Finset.range n, f (b * ((A + ↑j) / b) ^ q) - l * ↑n| ≤ 12 * b / ↑T
+'Lumen.FirstLevel.first_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.Second.second_derivative : ∀ {n : ℕ} {μ r : ℝ} {F g h : ℝ → ℝ} {C M : ℝ},
+  0 < μ →
+    1 ≤ C →
+      1 ≤ M →
+        ↑(n - 1) ≤ M →
+          ContinuousOn F (Set.Icc r (Lumen.KL.point r 1 (n - 1))) →
+            (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt F (g t) t) →
+              (∀ t ∈ Lumen.KL.between r 1 n, HasDerivAt g (h t) t) →
+                (∀ t ∈ Lumen.KL.between r 1 n, μ ≤ |h t|) →
+                  (∀ t ∈ Lumen.KL.between r 1 n, |h t| ≤ C * μ) →
+                    ‖∑ j ∈ Finset.range n, Lumen.KL.wave (F (Lumen.KL.point r 1 j))‖ ≤ 4 * C * M * √μ + 9 / √μ
+Lumen.KL.point : ℝ → ℝ → ℕ → ℝ
+@Lumen.PhaseIntervals.discrepancy : ∀ {D : ℕ} {S : Finset ℕ} {w : ℕ → ℝ} {l ρ : ℝ},
+  0 < D →
+    0 < ρ →
+      (∀ i ∈ S, 0 ≤ w i) →
+        ∀ (x : ℕ → ℝ) (a : ℝ),
+          0 ≤ l →
+            l ≤ 1 →
+              |Lumen.PhaseIntervals.hits S w x a l - l * ∑ i ∈ S, w i| ≤
+                Lumen.PhaseIntervals.loss D ρ * ∑ i ∈ S, w i + Lumen.PhaseIntervals.remainder D S w x
+Lumen.PhaseIntervals.Arc : ℝ → ℝ → (ℝ → ℝ) → Prop
+@Lumen.PhaseIntervals.brackets : ∀ {S : Finset ℕ} {w x : ℕ → ℝ} {a l C : ℝ} {f : ℝ → ℝ},
+  (∀ i ∈ S, 0 ≤ w i) →
+    Lumen.PhaseIntervals.controls S w x C →
+      0 ≤ l → l ≤ 1 → Lumen.PhaseIntervals.Arc a l f → |∑ i ∈ S, w i * f (x i) - l * ∑ i ∈ S, w i| ≤ C
+=== wall 2.1 s, peak RSS 2.64 GiB (2772784 KiB), exit 0
+rc 0 end 2027-01-02T00:06:00Z

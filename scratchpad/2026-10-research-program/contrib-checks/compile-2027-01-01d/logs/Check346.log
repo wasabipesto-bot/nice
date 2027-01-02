@@ -1,0 +1,160 @@
+start 2027-01-02T00:05:34Z module Check346 (warningAsError)
+free: total 15 avail 14
+9dedbdfec9d533212313072a5730d19c0de043f45c91c606c4d2eccc5d64c0a7  mine/Check346.lean
+def Lumen.ParentPhases.domain : Set ℝ :=
+Set.Icc (1 / 8) 1
+structure Lumen.ParentPhases.Curved (g u v : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  Lumen.ParentPhases.Curved.first : ∀ x ∈ Lumen.ParentPhases.domain, HasDerivAt g (u x) x
+  Lumen.ParentPhases.Curved.second : ∀ x ∈ Lumen.ParentPhases.domain, HasDerivAt u (v x) x
+  Lumen.ParentPhases.Curved.bounds : ∀ x ∈ Lumen.ParentPhases.domain, 1 / 5 ≤ v x ∧ v x ≤ 16
+  Lumen.ParentPhases.Curved.decreasing : AntitoneOn v Lumen.ParentPhases.domain
+constructor:
+  Lumen.ParentPhases.Curved.mk {g u v : ℝ → ℝ} (first : ∀ x ∈ Lumen.ParentPhases.domain, HasDerivAt g (u x) x)
+    (second : ∀ x ∈ Lumen.ParentPhases.domain, HasDerivAt u (v x) x)
+    (bounds : ∀ x ∈ Lumen.ParentPhases.domain, 1 / 5 ≤ v x ∧ v x ≤ 16)
+    (decreasing : AntitoneOn v Lumen.ParentPhases.domain) : Lumen.ParentPhases.Curved g u v
+def Lumen.ParentPhases.ord1 : ℝ → ℝ → ℝ → ℝ :=
+fun σ q x => σ * q * x ^ (q - 1)
+def Lumen.ParentPhases.ord2 : ℝ → ℝ → ℝ → ℝ :=
+fun σ q x => σ * q * (q - 1) * x ^ (q - 1 - 1)
+def Lumen.ParentPhases.coord : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun b B r t => (t + r / b) / B
+def Lumen.ParentPhases.phase : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun g b B h r t => h * (b * B) * g (Lumen.ParentPhases.coord b B r t)
+def Lumen.ParentPhases.speed : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun u b B h r t => h * b * u (Lumen.ParentPhases.coord b B r t)
+def Lumen.ParentPhases.bend : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun v b B h r t => h * b / B * v (Lumen.ParentPhases.coord b B r t)
+structure Lumen.ParentPhases.Span (b B h r s A : ℝ) (n : ℕ) : Prop
+number of parameters: 7
+fields:
+  Lumen.ParentPhases.Span.base : 0 < b
+  Lumen.ParentPhases.Span.scale : 0 < B
+  Lumen.ParentPhases.Span.mode : 0 < h
+  Lumen.ParentPhases.Span.left : 0 ≤ r
+  Lumen.ParentPhases.Span.right : s ≤ b
+  Lumen.ParentPhases.Span.ordered : r < s
+  Lumen.ParentPhases.Span.short : 32 * h * (s - r) ≤ B
+  Lumen.ParentPhases.Span.lo : B / 8 ≤ A
+  Lumen.ParentPhases.Span.hi : A + ↑n ≤ B
+constructor:
+  Lumen.ParentPhases.Span.mk {b B h r s A : ℝ} {n : ℕ} (base : 0 < b) (scale : 0 < B) (mode : 0 < h) (left : 0 ≤ r)
+    (right : s ≤ b) (ordered : r < s) (short : 32 * h * (s - r) ≤ B) (lo : B / 8 ≤ A) (hi : A + ↑n ≤ B) :
+    Lumen.ParentPhases.Span b B h r s A n
+def Lumen.ParentPhases.sep : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun B h r s => h * (s - r) / B
+def Lumen.ParentPhases.cost : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun B h r s => 10 * B / (Real.pi * (h * (s - r)))
+def Lumen.ParentPhases.corr : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℂ :=
+fun g b B h r s A n =>
+  ∑ j ∈ Finset.range n,
+    Lumen.KL.wave (Lumen.ParentPhases.phase g b B h s (A + ↑j) - Lumen.ParentPhases.phase g b B h r (A + ↑j))
+@Lumen.ParentPhases.pos : ∀ {x : ℝ}, x ∈ Lumen.ParentPhases.domain → 0 < x
+'Lumen.ParentPhases.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.powers : ∀ {q σ : ℝ},
+  σ = 1 ∧ q = 3 / 2 ∨ σ = -1 ∧ q = 2 / 3 →
+    Lumen.ParentPhases.Curved (fun x => σ * x ^ q) (Lumen.ParentPhases.ord1 σ q) (Lumen.ParentPhases.ord2 σ q)
+'Lumen.ParentPhases.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.location : ∀ {b B r t : ℝ},
+  0 < b → 0 < B → 0 ≤ r → r ≤ b → B / 8 ≤ t → t + 1 ≤ B → Lumen.ParentPhases.coord b B r t ∈ Lumen.ParentPhases.domain
+'Lumen.ParentPhases.location' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.width : ∀ {b B : ℝ},
+  0 < b → 0 < B → ∀ (r s t : ℝ), Lumen.ParentPhases.coord b B s t - Lumen.ParentPhases.coord b B r t = (s - r) / (b * B)
+'Lumen.ParentPhases.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.moves : ∀ {b B r s : ℝ},
+  0 < b → 0 < B → r < s → ∀ (t : ℝ), Lumen.ParentPhases.coord b B r t < Lumen.ParentPhases.coord b B s t
+'Lumen.ParentPhases.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.along : ∀ {g u v : ℝ → ℝ} {b B r t : ℝ},
+  0 < B →
+    Lumen.ParentPhases.Curved g u v →
+      ∀ (h : ℝ),
+        Lumen.ParentPhases.coord b B r t ∈ Lumen.ParentPhases.domain →
+          HasDerivAt (Lumen.ParentPhases.phase g b B h r) (Lumen.ParentPhases.speed u b B h r t) t ∧
+            HasDerivAt (Lumen.ParentPhases.speed u b B h r) (Lumen.ParentPhases.bend v b B h r t) t
+'Lumen.ParentPhases.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.slope_ratio : ∀ {g u v : ℝ → ℝ} {x y : ℝ},
+  Lumen.ParentPhases.Curved g u v →
+    x ∈ Lumen.ParentPhases.domain →
+      y ∈ Lumen.ParentPhases.domain → x < y → ∃ w, 1 / 5 ≤ w ∧ w ≤ 16 ∧ u y - u x = w * (y - x)
+'Lumen.ParentPhases.slope_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.Span.sep_bounds : ∀ {A b B h r s : ℝ} {n : ℕ},
+  Lumen.ParentPhases.Span b B h r s A n → 0 < Lumen.ParentPhases.sep B h r s ∧ Lumen.ParentPhases.sep B h r s ≤ 1 / 32
+'Lumen.ParentPhases.Span.sep_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.Span.inside : ∀ {A b B h r s t : ℝ} {n : ℕ},
+  Lumen.ParentPhases.Span b B h r s A n →
+    0 < n →
+      t ∈ Set.Icc A (Lumen.KL.point A 1 (n - 1)) →
+        Lumen.ParentPhases.coord b B r t ∈ Lumen.ParentPhases.domain ∧
+          Lumen.ParentPhases.coord b B s t ∈ Lumen.ParentPhases.domain
+'Lumen.ParentPhases.Span.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.Span.strip : ∀ {g u v : ℝ → ℝ} {A b B h r s t : ℝ} {n : ℕ},
+  Lumen.ParentPhases.Span b B h r s A n →
+    0 < n →
+      Lumen.ParentPhases.Curved g u v →
+        t ∈ Lumen.KL.between A 1 n →
+          Lumen.ParentPhases.sep B h r s / 5 ≤
+              Lumen.ParentPhases.speed u b B h s t - Lumen.ParentPhases.speed u b B h r t ∧
+            Lumen.ParentPhases.speed u b B h s t - Lumen.ParentPhases.speed u b B h r t ≤
+              1 - Lumen.ParentPhases.sep B h r s / 5
+'Lumen.ParentPhases.Span.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.Span.falls : ∀ {g u v : ℝ → ℝ} {A b B h r s : ℝ} {n : ℕ},
+  Lumen.ParentPhases.Span b B h r s A n →
+    0 < n →
+      Lumen.ParentPhases.Curved g u v →
+        AntitoneOn (fun t => Lumen.ParentPhases.speed u b B h s t - Lumen.ParentPhases.speed u b B h r t)
+          (Lumen.KL.between A 1 n)
+'Lumen.ParentPhases.Span.falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.estimate : ∀ {g u v : ℝ → ℝ} {A b B h r s : ℝ} {n : ℕ},
+  Lumen.ParentPhases.Span b B h r s A n →
+    Lumen.ParentPhases.Curved g u v → ‖Lumen.ParentPhases.corr g b B h r s A n‖ ≤ Lumen.ParentPhases.cost B h r s
+'Lumen.ParentPhases.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ParentPhases.reflect : ∀ (x : ℝ), (starRingEnd ℂ) (Lumen.KL.wave x) = Lumen.KL.wave (-x)
+'Lumen.ParentPhases.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ParentPhases.corr_product : ∀ (g : ℝ → ℝ) (b B h r s A : ℝ) (n : ℕ),
+  Lumen.ParentPhases.corr g b B h r s A n =
+    ∑ j ∈ Finset.range n,
+      Lumen.KL.wave (Lumen.ParentPhases.phase g b B h s (A + ↑j)) *
+        (starRingEnd ℂ) (Lumen.KL.wave (Lumen.ParentPhases.phase g b B h r (A + ↑j)))
+'Lumen.ParentPhases.corr_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.ParentPhases.reverse_mode : ∀ (g : ℝ → ℝ) (b B h r s A : ℝ) (n : ℕ),
+  ‖Lumen.ParentPhases.corr g b B (-h) r s A n‖ = ‖Lumen.ParentPhases.corr g b B h r s A n‖
+'Lumen.ParentPhases.reverse_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.graph : ∀ {q A b B h r s : ℝ} {n : ℕ},
+  Lumen.ParentPhases.Span b B h r s A n →
+    q = 3 / 2 ∨ q = 2 / 3 → ‖Lumen.ParentPhases.corr (fun x => x ^ q) b B h r s A n‖ ≤ Lumen.ParentPhases.cost B h r s
+'Lumen.ParentPhases.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.correlation : ∀ {q A b B h r s : ℝ} {n : ℕ},
+  Lumen.ParentPhases.Span b B |h| r s A n →
+    q = 3 / 2 ∨ q = 2 / 3 → ‖Lumen.ParentPhases.corr (fun x => x ^ q) b B h r s A n‖ ≤ Lumen.ParentPhases.cost B |h| r s
+'Lumen.ParentPhases.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.exact_phase : ∀ {b B : ℝ},
+  0 < b →
+    0 < B →
+      ∀ (q h r t : ℝ), Lumen.ParentPhases.phase (fun x => x ^ q) b B h r t = h * (b * B) * ((b * t + r) / (b * B)) ^ q
+'Lumen.ParentPhases.exact_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.pair : ∀ {q A b B h r s : ℝ} {n : ℕ},
+  Lumen.ParentPhases.Span b B |h| r s A n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      have m := b * B;
+      ‖∑ j ∈ Finset.range n,
+            Lumen.KL.wave (h * m * ((b * (A + ↑j) + s) / m) ^ q) *
+              (starRingEnd ℂ) (Lumen.KL.wave (h * m * ((b * (A + ↑j) + r) / m) ^ q))‖ ≤
+        10 * B / (Real.pi * (|h| * (s - r)))
+'Lumen.ParentPhases.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.KL.first_derivative : ∀ {δ : ℝ} {n : ℕ} {r h : ℝ} {F g : ℝ → ℝ} {a : ℤ},
+  0 < δ →
+    δ ≤ 1 / 2 →
+      0 < h →
+        ContinuousOn F (Set.Icc r (Lumen.KL.point r h (n - 1))) →
+          (∀ t ∈ Lumen.KL.between r h n, HasDerivAt F (g t) t) →
+            (∀ t ∈ Lumen.KL.between r h n, ↑a + δ ≤ h * g t ∧ h * g t ≤ ↑a + 1 - δ) →
+              MonotoneOn g (Lumen.KL.between r h n) ∨ AntitoneOn g (Lumen.KL.between r h n) →
+                ‖∑ j ∈ Finset.range n, Lumen.KL.wave (F (Lumen.KL.point r h j))‖ ≤ Lumen.KL.q (δ / 2) ∧
+                  Lumen.KL.q (δ / 2) ≤ 2 / (Real.pi * δ)
+Lumen.KL.wave : ℝ → ℂ
+Lumen.KL.point : ℝ → ℝ → ℕ → ℝ
+Lumen.KL.between : ℝ → ℝ → ℕ → Set ℝ
+=== wall 2.1 s, peak RSS 2.62 GiB (2748188 KiB), exit 0
+rc 0 end 2027-01-02T00:05:36Z

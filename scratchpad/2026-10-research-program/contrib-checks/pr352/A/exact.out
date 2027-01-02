@@ -1,0 +1,75 @@
+(a) q=3/2: g''(1)=3/4 >= 1/5: True ; g''(1/8)^2 = 9/2 <= 16^2: True ; g''(1/8) = sqrt(9/2) ~ 2.1213
+(a) q=2/3: g''(1)=2/9 >= 1/5: True ; g''(1/8)=32/9 <= 16: True
+(a) with mu=|h|/(5b), C=80: |F''| in [|h|/(5b), 16|h|/b]; true ranges [3/4, 2.1214]|h|/b and [2/9, 32/9]|h|/b: inside
+(mutant b/16) q=2/3 at x=1/16: (2/9)^3*16^4 = 524288/729 <= 16^3 = 4096: True ; q=3/2 at x=1/16: (3/4)^2*16 = 9 <= 256: True
+(a) control: Lean constant 320+27 = 347 <= 350; sharp sup over T>=1, 1<=|h|<=T^2 of ratio/(T sqrt b) <= 163.23302512000043 (exact rational upper bound 105775/648 )
+(mutant 350T^3 sqrt b) 2 * sharp constant = 326.46605024000087 < 350: the mutant holds by the same route (room)
+(b) T=1: loss(T^2,1/T)*T = 11 <= 11: True;  loss(T^2,2/T)*T = 9 (<= 9: True)
+(b) T=2: loss(T^2,1/T)*T = 21/2 <= 11: True;  loss(T^2,2/T)*T = 17/2 (<= 9: True)
+(b) T=3: loss(T^2,1/T)*T = 31/3 <= 11: True;  loss(T^2,2/T)*T = 25/3 (<= 9: True)
+(b) T=14: loss(T^2,1/T)*T = 141/14 <= 11: True;  loss(T^2,2/T)*T = 113/14 (<= 9: True)
+(b) T=100: loss(T^2,1/T)*T = 1001/100 <= 11: True;  loss(T^2,2/T)*T = 801/100 (<= 9: True)
+(c) T=1: b0=(700T^4)^2=490000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=2: b0=(700T^4)^2=125440000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=3: b0=(700T^4)^2=3214890000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=4: b0=(700T^4)^2=32112640000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=5: b0=(700T^4)^2=191406250000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=6: b0=(700T^4)^2=823011840000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=7: b0=(700T^4)^2=2824752490000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=8: b0=(700T^4)^2=8220835840000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=9: b0=(700T^4)^2=21092893290000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=10: b0=(700T^4)^2=49000000000000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=11: b0=(700T^4)^2=105035851690000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=12: b0=(700T^4)^2=210691031040000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=13: b0=(700T^4)^2=399708053290000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: False
+(c) T=14: b0=(700T^4)^2=723136637440000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: True
+(c) T=15: b0=(700T^4)^2=1255816406250000; 12 b0/T < nmax(b0) = floor(7b0/8)+1: True
+(c) T<=13: 12/13 - 7/8 = 5/104 > 0, so 12b/T > 7b/8+1 for b > 104/5; first T is 14
+(c) smallest b where first_level beats n for some window: 723136637440000 = 7.2314e+14 (T=14, window A=b/8, n=7b/8+1)
+(c) at b14: 12b/14 = 619831403520000  nmax = 632744557760001  ratio 0.9795918367346923
+(c) any_scale T=12: smallest b with bound < n at the longest window: 275188285439999 (2.7519e+14)
+(c) any_scale T=13: smallest b with bound < n at the longest window: 130516915359999 (1.3052e+14)
+(c) any_scale T=14: smallest b with bound < n at the longest window: 104944999537776 (1.0494e+14)
+(c) any_scale T=15: smallest b with bound < n at the longest window: 102515624999999 (1.0252e+14)
+(c) any_scale T=16: smallest b with bound < n at the longest window: 109951162777599 (1.0995e+14)
+(c) any_scale T=17: smallest b with bound < n at the longest window: 124013465617776 (1.2401e+14)
+(c) any_scale T=18: smallest b with bound < n at the longest window: 143934178951836 (1.4393e+14)
+(c) any_scale T=19: smallest b with bound < n at the longest window: 169835630409999 (1.6984e+14)
+(c) any_scale T=20: smallest b with bound < n at the longest window: 202271604938270 (2.0227e+14)
+(c) any_scale T=21: smallest b with bound < n at the longest window: 242066299910399 (2.4207e+14)
+(c) any_scale T=22: smallest b with bound < n at the longest window: 290252554239999 (2.9025e+14)
+(c) any_scale T=23: smallest b with bound < n at the longest window: 348048823471110 (3.4805e+14)
+(c) any_scale T=24: smallest b with bound < n at the longest window: 416853260784852 (4.1685e+14)
+(c) any_scale T=25: smallest b with bound < n at the longest window: 498246173469387 (4.9825e+14)
+(c) any_scale T=26: smallest b with bound < n at the longest window: 593996983682844 (5.9400e+14)
+(c) any_scale T=27: smallest b with bound < n at the longest window: 706073841202500 (7.0607e+14)
+(c) any_scale T=28: smallest b with bound < n at the longest window: 836654944411902 (8.3665e+14)
+(c) any_scale T=29: smallest b with bound < n at the longest window: 988141062639012 (9.8814e+14)
+(c) any_scale T=30: smallest b with bound < n at the longest window: 1163168975069252 (1.1632e+15)
+(c) any_scale T=31: smallest b with bound < n at the longest window: 1364625659905599 (1.3646e+15)
+(c) any_scale T=32: smallest b with bound < n at the longest window: 1595663133280363 (1.5957e+15)
+(c) any_scale T=33: smallest b with bound < n at the longest window: 1859713875359999 (1.8597e+15)
+(c) any_scale T=34: smallest b with bound < n at the longest window: 2160506803654895 (2.1605e+15)
+(c) any_scale T=35: smallest b with bound < n at the longest window: 2502083767361110 (2.5021e+15)
+(c) any_scale T=36: smallest b with bound < n at the longest window: 2888816545234943 (2.8888e+15)
+(c) any_scale T=37: smallest b with bound < n at the longest window: 3325424335073135 (3.3254e+15)
+(c) any_scale T=38: smallest b with bound < n at the longest window: 3816991726525980 (3.8170e+15)
+(c) any_scale T=39: smallest b with bound < n at the longest window: 4368987151413061 (4.3690e+15)
+(c) any_scale best: (15, 102515624999999) 1.0252e+14
+(e) b = 538760697610240000  A = b/8 = 67345087201280000  n = 471415610408960001 ; every phase A+j is an integer
+(e) arc a=0, l=1/4, f(integer)=1 (half-open [0,1/4)): count n, error 3n/4 = 1414246831226880003/4  vs 12b/T = 202035261603840000 : True
+(e) same arc with f(integer)=0 (open (0,1/4)): count 0, error n/4 = 471415610408960001/4  > 12b/T: False
+(e) arc l=1 with f(integer)=0: error n = 471415610408960001  > 12b/T: True
+(e) the hypothesis (700T^4)^2 <= b holds with equality: True
+(g) tie identities at b=64: 64*(16/64)^(3/2) = 8 and 64*(8/64)^(2/3) = 16 exactly: True
+(g) control inequality 3nT > 48b: True
+(g) five substitutions 2T^2*350T*(700T^4)*T == (700T^4)^2: [True, True, True, True, True]
+(g) counts: sums 4 b x 2 q x 6 windows x 6 h = 288 ; arcs 4 x 2 x 6 x (4 a x 4 l) = 768
+(mutant (700T^3)^2<=b) T=2, b=31360000: 700T^3 sqrt b = 31360000 vs b/T = 15680000: step fails
+(mutant (700T^3)^2<=b) T=14, b=3689472640000: 700T^3 sqrt b = 3689472640000 vs b/T = 263533760000: step fails
+(mutant 6b/T) 11*(7/8) = 77/8 > 6: even with n <= 7b/8+1 the route cannot give 6b/T; with rho=2/T (loss <= 9/T) the same route gives 9b/T + b/T = 10b/T (room in 12)
+(mutant 5n/T) min over rho of loss(T^2,rho) = 8/T + 1/T^2 > 5/T: route cannot give it
+(d) fast left, t^2 in [1/4,4/9), q=3/2: length 0.19444; first T = 62, b = (700T^4)^2 = 106986651736599040000 (1.0699e+20), n = 20802960059894257778, 12b/T = 2.070709e+19
+(d) fast right, t^3 in [8/27,(199/200)^3), q=2/3: length 0.68878; first T = 18, b = (700T^4)^2 = 5399780682240000 (5.3998e+15), n = 3719253263624983, 12b/T = 3.599854e+15
+(d) slow left, t^3 in [1/8,8/27), q=2/3: length 0.17130; first T = 71, b = (700T^4)^2 = 316419230310422890000 (3.1642e+20), n = 54201442229100217269, 12b/T = 5.347931e+19
+(d) slow right, t^2 in [4/9,(199/200)^2), q=3/2: length 0.54558; first T = 22, b = (700T^4)^2 = 26889178032640000 (2.6889e+16), n = 14670212689479971, 12b/T = 1.466682e+16

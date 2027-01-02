@@ -1,0 +1,4 @@
+Float64 values of the b = 64 tie phases as a float evaluation like the notes' check.py would form them
+(64*(16/64)**(3/2), 64*(8/64)**(2/3), 64*(27/64)**(2/3)), on the M4, Python 3.14:
+8.0 16.0 36.0
+All three exact in float64: the float arc counts of the notes' script see these ties exactly.

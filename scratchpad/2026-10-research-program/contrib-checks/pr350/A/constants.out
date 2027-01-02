@@ -1,0 +1,13 @@
+T=1..2000: loss(T^2,1/T) = 10/T + 1/T^2 <= 11/T; +eta gives <= 12/T, equality only at T=1; P^2 eta^2 = 256 D^2 * 4T^2 exactly (so #E <= B/(4T^2))
+coordinator's rho=2/T instead: loss(T^2,2/T) = 17/4 at T=2; in general 8/T + 1/T^2 (also <= 12/T - 1/T); the source has rho = 1/T
+12/T < 1 first at T=13; exact loss+eta < 1 first at T=12; least b then (32*13^4)^5 = 637700764646701092874886316032 (~6.3770e+29, 30 digits)
+  T=1: b >= (32T^4)^5 = 3.3554e+07; error 12b/T = 12.0000 b; #E <= B/4
+  T=2: b >= (32T^4)^5 = 3.5184e+13; error 12b/T = 6.0000 b; #E <= B/16
+  T=12: b >= (32T^4)^5 = 1.2864e+29; error 12b/T = 1.0000 b; #E <= B/576
+  T=13: b >= (32T^4)^5 = 6.3770e+29; error 12b/T = 0.9231 b; #E <= B/676
+  T=64: b >= (32T^4)^5 = 4.4601e+43; error 12b/T = 0.1875 b; #E <= B/16384
+  T=1000: b >= (32T^4)^5 = 3.3554e+67; error 12b/T = 0.0120 b; #E <= B/4000000
+`uniform`/`discrepancy`: loss(D,rho) < 1 for some rho first at D=66 (loss=0.999883); then P >= 32D = 2112, b >= 4.2021e+16, and eta < 1.17e-04
+`uniform` says more than the trivial bound in both parts from P=7543 (D=147, rho=5000/30311, loss=0.6666, eta just below 0.3334): b >= P^5 = 24418587507289545943 (~2.442e+19)
+grid 521, D=512, rho=1/12: loss = 547/1536 = 0.356120 (the notes' 0.35612; optimum over rho: 0.355507 at rho = 2/sqrt(512))
+contributed counts by enumeration: arcs 5422 (3 samples x 3 D x 595 + 67), kernel majorants 3400, parent subintervals 2436, scales 5

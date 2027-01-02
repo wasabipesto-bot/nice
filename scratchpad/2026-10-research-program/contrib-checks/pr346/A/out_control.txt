@@ -1,0 +1,13 @@
+control: coordinates 4/25 = (2/5)^2 and 1681/10000 = (41/100)^2, derivative 150
+control: n = 1 sum has modulus 1; bound 10B/(pi h (s-r)) = 1000/(8100 pi) < 1000/24300 = 10/243 < 1 (pi > 3): FAILS the statement without shortness; 32 h (s-r) = 259200 > B
+control: Span conditions other than shortness: B/8 = 25/2 <= A = 16; A + 1 = 17 <= B; s = 81 <= b
+control: the Lean constants (1/5, 16) need z <= 5/81 i.e. constant 81/5 = 16.2
+control: true g'' ranges: x^(3/2): [0.75, 2.121320]; x^(2/3): [0.222222, 3.555556]
+control: with delta = z/5 and the true upper 32/9: z <= 1/(32/9 + 1/5) = 45/169, constant 3.755556
+threshold: 2560/(7 pi) = 116.4105
+threshold: b=128 B=128 (r,s)=(0,4) n=112 q=3/2: bound 101.8592 < n = 112: True; |S_n| = 5.1513; max ratio 0.0858
+threshold: b=128 B=128 (r,s)=(0,4) n=112 q=2/3: bound 101.8592 < n = 112: True; |S_n| = 22.1087; max ratio 0.2171
+threshold: b=12 B=144 (r,s)=(0,4) n=126 q=3/2: bound 114.5916 < n = 126: True; |S_n| = 5.9095; max ratio 0.0860
+threshold: b=12 B=144 (r,s)=(0,4) n=126 q=2/3: bound 114.5916 < n = 126: True; |S_n| = 25.1201; max ratio 0.2192
+threshold: b=117 B=117 (r,s)=(0,117/32) n=102 q=3/2: bound 101.8592 < n = 102: True; |S_n| = 9.0778; max ratio 0.0894
+threshold: b=117 B=117 (r,s)=(0,117/32) n=102 q=2/3: bound 101.8592 < n = 102: True; |S_n| = 23.0780; max ratio 0.2266

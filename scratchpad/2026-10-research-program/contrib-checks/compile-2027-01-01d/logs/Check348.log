@@ -1,0 +1,176 @@
+start 2027-01-02T00:05:43Z module Check348 (warningAsError)
+free: total 15 avail 14
+dc232ee8a30c85cff68d30973d28574922a6b9362a0fe2be6b7a51aefa02d2cd  mine/Check348.lean
+def Lumen.WeightedParents.dot : (ℕ → ℕ → ℂ) → ℕ → ℕ → ℕ → ℂ :=
+fun x n r s => ∑ j ∈ Finset.range n, x j s * (starRingEnd ℂ) (x j r)
+structure Lumen.WeightedParents.Data (q A B h : ℝ) (n b L : ℕ) (w : ℕ → ℂ) : Prop
+number of parameters: 8
+fields:
+  Lumen.WeightedParents.Data.power : q = 3 / 2 ∨ q = 2 / 3
+  Lumen.WeightedParents.Data.base : 0 < b
+  Lumen.WeightedParents.Data.scale : 0 < B
+  Lumen.WeightedParents.Data.mode : 1 ≤ |h|
+  Lumen.WeightedParents.Data.length : 0 < L
+  Lumen.WeightedParents.Data.small : 32 * |h| * ↑L ^ 2 ≤ B
+  Lumen.WeightedParents.Data.lo : B / 8 ≤ A
+  Lumen.WeightedParents.Data.hi : A + ↑n ≤ B
+  Lumen.WeightedParents.Data.mask : ∀ (r : ℕ), ‖w r‖ ≤ 1
+constructor:
+  Lumen.WeightedParents.Data.mk {q A B h : ℝ} {n b L : ℕ} {w : ℕ → ℂ} (power : q = 3 / 2 ∨ q = 2 / 3) (base : 0 < b)
+    (scale : 0 < B) (mode : 1 ≤ |h|) (length : 0 < L) (small : 32 * |h| * ↑L ^ 2 ≤ B) (lo : B / 8 ≤ A) (hi : A + ↑n ≤ B)
+    (mask : ∀ (r : ℕ), ‖w r‖ ≤ 1) : Lumen.WeightedParents.Data q A B h n b L w
+def Lumen.WeightedParents.entry : ℝ → ℝ → ℝ → ℝ → ℕ → (ℕ → ℂ) → ℕ → ℕ → ℂ :=
+fun q A B h b w j r =>
+  have m := ↑b * B;
+  w r * Lumen.KL.wave (h * m * ((↑b * (A + ↑j) + ↑r) / m) ^ q)
+def Lumen.WeightedParents.block : (ℕ → ℂ) → ℕ → ℕ → ℂ :=
+fun x H k => ∑ r ∈ Finset.Ico (k * H) (k * H + H), x r
+def Lumen.WeightedParents.budget : (ℕ → ℂ) → ℕ → ℕ → ℝ :=
+fun x H K => ↑H + ∑ k ∈ Finset.range K, ‖Lumen.WeightedParents.block x H k‖
+def Lumen.WeightedParents.cuts : ℕ → Finset (ℕ × ℕ) :=
+fun b => {p ∈ Finset.range (b + 1) ×ˢ Finset.range (b + 1) | p.1 ≤ p.2}
+def Lumen.WeightedParents.peak : (ℕ → ℂ) → ℕ → ℝ :=
+fun x b => (Lumen.WeightedParents.cuts b).sup' ⋯ fun p => ‖∑ r ∈ Finset.Ico p.1 p.2, x r‖
+Lumen.WeightedParents.swap : ∀ (x : ℕ → ℕ → ℂ) (n r s : ℕ),
+  ‖Lumen.WeightedParents.dot x n r s‖ = ‖Lumen.WeightedParents.dot x n s r‖
+'Lumen.WeightedParents.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.WeightedParents.energy : ∀ (x : ℕ → ℕ → ℂ) (n : ℕ) (S : Finset ℕ),
+  ∑ j ∈ Finset.range n, ‖∑ r ∈ S, x j r‖ ^ 2 ≤ ∑ r ∈ S, ∑ s ∈ S, ‖Lumen.WeightedParents.dot x n r s‖
+'Lumen.WeightedParents.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.trivial_dot : ∀ {x : ℕ → ℕ → ℂ},
+  (∀ (j r : ℕ), ‖x j r‖ ≤ 1) → ∀ (n r s : ℕ), ‖Lumen.WeightedParents.dot x n r s‖ ≤ ↑n
+'Lumen.WeightedParents.trivial_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.entry_le : ∀ {q A B h : ℝ} {n b L : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w → ∀ (j r : ℕ), ‖Lumen.WeightedParents.entry q A B h b w j r‖ ≤ 1
+'Lumen.WeightedParents.entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.far : ∀ {q A B h : ℝ} {n b L r s : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w →
+    s ≤ b →
+      r + L ≤ s →
+        s ≤ r + L ^ 2 → ‖Lumen.WeightedParents.dot (Lumen.WeightedParents.entry q A B h b w) n r s‖ ≤ 5 * B / ↑L
+'Lumen.WeightedParents.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.span_length : ∀ {q A B h : ℝ} {n b L : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w → ↑n ≤ B
+'Lumen.WeightedParents.span_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.band : ∀ {q A B h : ℝ} {n b L r s u : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w →
+    u + L ^ 2 ≤ b →
+      r ∈ Finset.Ico u (u + L ^ 2) →
+        s ∈ Finset.Ico u (u + L ^ 2) →
+          ‖Lumen.WeightedParents.dot (Lumen.WeightedParents.entry q A B h b w) n r s‖ ≤
+            5 * B / ↑L + if s ∈ Finset.Ico (r + 1 - L) (r + L) then B else 0
+'Lumen.WeightedParents.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.row : ∀ {q A B h : ℝ} {n b L r u : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w →
+    u + L ^ 2 ≤ b →
+      r ∈ Finset.Ico u (u + L ^ 2) →
+        ∑ s ∈ Finset.Ico u (u + L ^ 2), ‖Lumen.WeightedParents.dot (Lumen.WeightedParents.entry q A B h b w) n r s‖ ≤
+          7 * B * ↑L
+'Lumen.WeightedParents.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.segment : ∀ {q A B h : ℝ} {n b L u : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w →
+    u + L ^ 2 ≤ b →
+      ∑ j ∈ Finset.range n, ‖∑ r ∈ Finset.Ico u (u + L ^ 2), Lumen.WeightedParents.entry q A B h b w j r‖ ^ 2 ≤
+        7 * B * ↑L ^ 3
+'Lumen.WeightedParents.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.tail_le : ∀ {H u v : ℕ} (x : ℕ → ℂ),
+  (∀ (r : ℕ), ‖x r‖ ≤ 1) → u ≤ v + H → ‖∑ r ∈ Finset.Ico v u, x r‖ ≤ ↑H
+'Lumen.WeightedParents.tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.WeightedParents.full_le : ∀ (x : ℕ → ℂ) (H K : ℕ),
+  ‖∑ r ∈ Finset.range (K * H), x r‖ ≤ ∑ k ∈ Finset.range K, ‖Lumen.WeightedParents.block x H k‖
+'Lumen.WeightedParents.full_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.prefix_le : ∀ {b H u : ℕ} (x : ℕ → ℂ),
+  (∀ (r : ℕ), ‖x r‖ ≤ 1) → 0 < H → u ≤ b → ‖∑ r ∈ Finset.range u, x r‖ ≤ Lumen.WeightedParents.budget x H (b / H)
+'Lumen.WeightedParents.prefix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.interval_le : ∀ {b H u v : ℕ} (x : ℕ → ℂ),
+  (∀ (r : ℕ), ‖x r‖ ≤ 1) →
+    0 < H → u ≤ v → v ≤ b → ‖∑ r ∈ Finset.Ico u v, x r‖ ≤ 2 * Lumen.WeightedParents.budget x H (b / H)
+'Lumen.WeightedParents.interval_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.interval_sq : ∀ {b H u v : ℕ} (x : ℕ → ℂ),
+  (∀ (r : ℕ), ‖x r‖ ≤ 1) →
+    0 < H →
+      u ≤ v →
+        v ≤ b →
+          ‖∑ r ∈ Finset.Ico u v, x r‖ ^ 2 ≤
+            8 * ↑H ^ 2 + 8 * ↑(b / H) * ∑ k ∈ Finset.range (b / H), ‖Lumen.WeightedParents.block x H k‖ ^ 2
+'Lumen.WeightedParents.interval_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.all_intervals : ∀ {n b H : ℕ} (x : ℕ → ℕ → ℂ),
+  (∀ (j r : ℕ), ‖x j r‖ ≤ 1) →
+    0 < H →
+      ∀ (a c : ℕ → ℕ),
+        (∀ j ∈ Finset.range n, a j ≤ c j ∧ c j ≤ b) →
+          ∀ (M : ℝ),
+            (∀ k ∈ Finset.range (b / H), ∑ j ∈ Finset.range n, ‖Lumen.WeightedParents.block (x j) H k‖ ^ 2 ≤ M) →
+              ∑ j ∈ Finset.range n, ‖∑ r ∈ Finset.Ico (a j) (c j), x j r‖ ^ 2 ≤ 8 * ↑n * ↑H ^ 2 + 8 * ↑(b / H) ^ 2 * M
+'Lumen.WeightedParents.all_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.whole : ∀ {q A B h : ℝ} {n b L K : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w →
+    K ∈ Finset.range (b / L ^ 2) →
+      ∑ j ∈ Finset.range n, ‖Lumen.WeightedParents.block (Lumen.WeightedParents.entry q A B h b w j) (L ^ 2) K‖ ^ 2 ≤
+        7 * B * ↑L ^ 3
+'Lumen.WeightedParents.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.weighted : ∀ {q A B h : ℝ} {n b L : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w →
+    ∀ (a c : ℕ → ℕ),
+      (∀ j ∈ Finset.range n, a j ≤ c j ∧ c j ≤ b) →
+        ∑ j ∈ Finset.range n, ‖∑ r ∈ Finset.Ico (a j) (c j), Lumen.WeightedParents.entry q A B h b w j r‖ ^ 2 ≤
+          8 * ↑n * ↑L ^ 4 + 56 * ↑(b / L ^ 2) ^ 2 * B * ↑L ^ 3
+'Lumen.WeightedParents.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.saving : ∀ {q A B h : ℝ} {n b L : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w →
+    L ^ 5 ≤ b ^ 2 →
+      ∀ (a c : ℕ → ℕ),
+        (∀ j ∈ Finset.range n, a j ≤ c j ∧ c j ≤ b) →
+          ↑L * ∑ j ∈ Finset.range n, ‖∑ r ∈ Finset.Ico (a j) (c j), Lumen.WeightedParents.entry q A B h b w j r‖ ^ 2 ≤
+            64 * B * ↑b ^ 2
+'Lumen.WeightedParents.saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.WeightedParents.allowed : ∀ (a c b : ℕ), (a, c) ∈ Lumen.WeightedParents.cuts b ↔ a ≤ c ∧ c ≤ b
+'Lumen.WeightedParents.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.WeightedParents.has_cuts : ∀ (b : ℕ), (Lumen.WeightedParents.cuts b).Nonempty
+'Lumen.WeightedParents.has_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.below : ∀ {b u v : ℕ} (x : ℕ → ℂ),
+  u ≤ v → v ≤ b → ‖∑ r ∈ Finset.Ico u v, x r‖ ≤ Lumen.WeightedParents.peak x b
+'Lumen.WeightedParents.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.WeightedParents.achieved : ∀ (x : ℕ → ℂ) (b : ℕ),
+  ∃ p, (p.1 ≤ p.2 ∧ p.2 ≤ b) ∧ Lumen.WeightedParents.peak x b = ‖∑ r ∈ Finset.Ico p.1 p.2, x r‖
+'Lumen.WeightedParents.achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.maximal : ∀ {q A B h : ℝ} {n b L : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w →
+    L ^ 5 ≤ b ^ 2 →
+      ↑L * ∑ j ∈ Finset.range n, Lumen.WeightedParents.peak (Lumen.WeightedParents.entry q A B h b w j) b ^ 2 ≤
+        64 * B * ↑b ^ 2
+'Lumen.WeightedParents.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.exceptional : ∀ {q A B h : ℝ} {n b L : ℕ} {w : ℕ → ℂ},
+  Lumen.WeightedParents.Data q A B h n b L w →
+    L ^ 5 ≤ b ^ 2 →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ↑L *
+                ↑{j ∈ Finset.range n |
+                      ε * ↑b ≤ Lumen.WeightedParents.peak (Lumen.WeightedParents.entry q A B h b w j) b}.card *
+              ε ^ 2 ≤
+            64 * B
+'Lumen.WeightedParents.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.WeightedParents.power_scale : ∀ {q A B h : ℝ} {n b : ℕ} {w : ℕ → ℂ} {D : ℕ},
+  q = 3 / 2 ∨ q = 2 / 3 →
+    (∀ (r : ℕ), ‖w r‖ ≤ 1) →
+      1 ≤ |h| →
+        32 * |h| ≤ ↑D →
+          D ^ 5 ≤ b →
+            ↑b ≤ B →
+              B / 8 ≤ A →
+                A + ↑n ≤ B →
+                  have P := fun j => Lumen.WeightedParents.peak (Lumen.WeightedParents.entry q A B h b w j) b;
+                  ↑D ^ 2 * ∑ j ∈ Finset.range n, P j ^ 2 ≤ 64 * B * ↑b ^ 2 ∧
+                    ∀ (ε : ℝ), 0 < ε → ↑D ^ 2 * ↑{j ∈ Finset.range n | ε * ↑b ≤ P j}.card * ε ^ 2 ≤ 64 * B
+'Lumen.WeightedParents.power_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.ParentPhases.pair : ∀ {q A b B h r s : ℝ} {n : ℕ},
+  Lumen.ParentPhases.Span b B |h| r s A n →
+    q = 3 / 2 ∨ q = 2 / 3 →
+      have m := b * B;
+      ‖∑ j ∈ Finset.range n,
+            Lumen.KL.wave (h * m * ((b * (A + ↑j) + s) / m) ^ q) *
+              (starRingEnd ℂ) (Lumen.KL.wave (h * m * ((b * (A + ↑j) + r) / m) ^ q))‖ ≤
+        10 * B / (Real.pi * (|h| * (s - r)))
+=== wall 2.2 s, peak RSS 2.62 GiB (2749684 KiB), exit 0
+rc 0 end 2027-01-02T00:05:45Z

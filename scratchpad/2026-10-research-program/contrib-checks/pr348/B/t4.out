@@ -1,0 +1,30 @@
+(a) block constant: my bound via `pair` for all off-diagonal pairs vs the contributed 7BL^3 (per B):
+    off(L) = (20/pi)(L^2 H_(L^2-1) - L^2 + 1) [per B, |h| = 1], diag <= n L^2 <= B L^2
+    L=1: off 0 + diag 1 = 1  vs 7L^3 = 7  ratio 7
+    L=2: off 27.5869 + diag 4 = 31.5869  vs 7L^3 = 56  ratio 1.77
+    L=3: off 104.792 + diag 9 = 113.792  vs 7L^3 = 189  ratio 1.66
+    L=4: off 242.499 + diag 16 = 258.499  vs 7L^3 = 448  ratio 1.73
+    L=9: off 2051.21 + diag 81 = 2132.21  vs 7L^3 = 5103  ratio 2.39
+    L=10: off 2665.77 + diag 100 = 2765.77  vs 7L^3 = 7000  ratio 2.53
+    L=32: off 42433.2 + diag 1024 = 43457.2  vs 7L^3 = 229376  ratio 5.28
+    L=1024: off 8.9719e+07 + diag 1048576 = 9.07676e+07  vs 7L^3 = 7516192768  ratio 82.8
+    contributed route: near band (<= 2L - 1 entries per row, each <= n <= B) + far (<= L^2 entries, each
+    <= 10B/(pi|h|L) <= 5B/L): row <= 2BL + 5BL = 7BL; times L^2 rows = 7BL^3.
+(b) weighted: |I| <= 2(H + sum_k |S_k|) => |I|^2 <= 8H^2 + 8 K sum_k |S_k|^2; sum_j => 8nL^4 + 8K^2 7BL^3 = 8nL^4 + 56K^2BL^3
+(c) power_scale: L = D^2: L*(8nL^4 + 56K^2BL^3) = 8nL^5 + 56 B (K L^2)^2 L^0 ... check exactly on a grid:
+    8nD^10 + 56K^2 B D^8 <= 64 B b^2 on 48 grid points: failures 0
+(d) parent-dependent masks, b = B = D^5, A = B/8, n = floor(7B/8), h = 1:
+    complex (P_j = b): first D with D^2 n b^2 > 64 B b^2: D = 9
+    quadrant (P_j^2 >= b^2/32, a lower bound): first D with D^2 n b^2/32 > 64 B b^2: D = 49
+    D=32: complex D^2 n/(64B) = 14 = 14.0000; quadrant D^2 n/(32*64B) = 0.4375
+    D=64: complex D^2 n/(64B) = 56 = 56.0000; quadrant D^2 n/(32*64B) = 1.7500
+    (both D = 9 and D = 49 lie outside or inside the hypotheses: power_scale needs D >= 32|h| >= 32)
+(ii) from which size each statement says more than the trivial bound:
+    power_scale: D >= 32, b >= 32^5 = 33554432; at D = 32, b = B = 2^25: nontrivial iff n > 64B/D^2 = B/16 = 2097152; n <= 7B/8 = 29360128; terms n*b >= 7.037e+13
+    clause (ii) at D = 32: nontrivial only for eps > sqrt(64*8/(7*1024)) = 0.2673
+    whole/segment: nontrivial iff n L > 7B; with n <= 7B/8: L >= 9 (L = 9: needs n > 7B/9); smallest: L = 9, B = 32*81 = 2592, n >= 2017, b >= 81
+    weighted: nontrivial from L = 57 (K = 6, b >= 22609, B >= 103968, n ~ 7B/8 = 90972); exhaustive cut search ~ n*b*log b = 2.06e+09 terms
+    saving/maximal: nontrivial iff L n > 64B: L >= 74, L^5 <= b^2 => b >= 47107, B >= 32 L^2 = 175232
+mutant q = 1 (h = 1, A integer, w = 1: every phase an integer, P_j = b exactly):
+    power_scale: D^2 n b^2 / (64 B b^2) = 14 > 1: FAILS at D = 32
+    saving: first L with L n b^2 > 64 B b^2 at B = 32L^2, n = 7B/8: L = 74 (B = 175232, b >= 47107)

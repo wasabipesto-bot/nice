@@ -1,0 +1,16 @@
+grid300-cosweights D=66 rho=1/4: W=300.0 R=150.101 bound=450.10 bound/W=1.5003 max deviation on 3645 arc values=16.911 ratio=0.0376
+grid300-cosweights D=100 rho=1/5: W=300.0 R=150.155 bound=393.16 bound/W=1.3105 max deviation on 3645 arc values=16.911 ratio=0.0430
+grid300-cosweights D=256 rho=1/8: W=300.0 R=150.434 bound=301.61 bound/W=1.0054 max deviation on 3645 arc values=16.911 ratio=0.0561
+fib233/377-first300 D=66 rho=1/4: W=300.0 R=279.947 bound=579.95 bound/W=1.9332 max deviation on 3645 arc values=3.090 ratio=0.0053
+fib233/377-first300 D=100 rho=1/5: W=300.0 R=487.493 bound=730.49 bound/W=2.4350 max deviation on 3645 arc values=3.090 ratio=0.0042
+fib233/377-first300 D=256 rho=1/8: W=300.0 R=1356.919 bound=1508.09 bound/W=5.0270 max deviation on 3645 arc values=3.090 ratio=0.0020
+grid257-mask D=66 rho=1/4: W=220.0 R=241.297 bound=461.30 bound/W=2.0968 max deviation on 2691 arc values=1.113 ratio=0.0024
+grid257-mask D=100 rho=1/5: W=220.0 R=459.663 bound=637.86 bound/W=2.8994 max deviation on 2691 arc values=1.113 ratio=0.0017
+grid257-mask D=256 rho=1/8: W=220.0 R=1184.515 bound=1295.37 bound/W=5.8881 max deviation on 2691 arc values=1.113 ratio=0.0009
+grid400-jitter D=66 rho=1/4: W=400.0 R=473.897 bound=873.90 bound/W=2.1847 max deviation on 5088 arc values=2.000 ratio=0.0023
+grid400-jitter D=100 rho=1/5: W=400.0 R=1022.246 bound=1346.25 bound/W=3.3656 max deviation on 5088 arc values=2.000 ratio=0.0015
+grid400-jitter D=256 rho=1/8: W=400.0 R=5826.362 bound=6027.92 bound/W=15.0698 max deviation on 5088 arc values=2.000 ratio=0.0003
+  violations so far 0
+nice -n 19 timeout 280 python3 disc.py nontrivial  28.20s user 0.04s system 99% cpu 28.273 total
+mutant loss without 8/(D rho), strongest form maxdev <= W/D + R: 40 hill-climbs, largest (maxdev - R)/(W/D) = 0.399116 at D=2, N=3
+nice -n 19 timeout 280 python3 disc.py mutant 40  2.59s user 0.01s system 99% cpu 2.608 total

@@ -1,0 +1,25 @@
+== (c) substitution L = D^2: L*(8nL^4 + 56 K^2 B L^3) <= 64 B b^2, K = b // L^2, exhaustive small check
+  288 cases, violations 0 (the step uses only n <= B, L^5 <= b^2, K L^2 <= b)
+== (ii) from which size each bound is below the trivial one
+  far (5B/L < n): first L = 6, e.g. B = 1152, n = 1008
+  row (7BL < L^2 n) and segment/whole (7BL^3 < n L^4): first L = 9, B = 2592, n = 2268, b >= L^2 = 81
+  saving (L*sum <= 64Bb^2 beats L*n*b^2): first L = 74, B >= 175232, n = 153328, b >= 47107 (L^5 <= b^2); work n*b = 7.223e+09 digit terms per instance
+  weighted (8nL^4 + 56K^2BL^3 < n b^2), B = 32L^2, h = 1, L in 1..399: least n*b = 1.890e+09 at L = 58, b = 20068, n = 94192
+    L = 64: first b = (20067, 114688)
+    L = 65: first b = (20592, 118300)
+    L = 66: first b = (21124, 121968)
+    L = 100: first b = (37095, 280000)
+  power_scale: D >= 32 forced (1 <= |h|, 32|h| <= D), b >= 32^5 = 33554432; at D = 32 content iff n > B/16; at b = B = 32^5, n = 7B/8 = 29360128: work n*b = 9.852e+14 terms; saving vs the trivial n b^2 <= 7Bb^2/8: factor 7D^2/512 = 14 at D = 32
+== (d) negative controls, b = B = D^5, A = B/8, n = floor(7B/8), h = 1
+  complex (P_j = b): first D with violation = 9; at D = 32: True; at D = 64: True
+    same with integer A = ceil(B/8), n = B - A: first D = 9
+  binary quadrant (P_j^2 >= b^2/32): first D with violation = 49; at D = 32: False; at D = 64: True
+    same with integer A = ceil(B/8), n = B - A: first D = 49
+  admissibility: 32|h| <= D with |h| >= 1 forces D >= 32, so D = 9 (complex) is below the admissible range;
+  the binary control first violates at an admissible D (see the line above).
+== mutants decided exactly
+  q = 1, h = 1, A = B/8 = 4194304 integer, full mask: every term e(integer) = 1, P_j = b for all j; D^2*n*b^2 > 64*B*b^2: True (ratio D^2 n/(64B) = 14)
+  b > B: B = 8, A = 1, n = 7, b = 32^5, D = 32, h = 1, mask conj of parent 0: P_0 = b exactly; D^2*P_0^2 = 1024 b^2 > 64*B*b^2 = 512 b^2: True
+  D^3 in place of D^2, D^4 <= b, 32|h| <= D dropped: the only exact large sum available with a fixed mask is
+  one parent (P = b); D^k b^2 > 64 B b^2 needs D^k > 64B >= 64 D^5 (k = 3: impossible); not decided.
+  4nL^4 in weighted: at K = 0 (b < L^2) sum <= n b^2 < n L^4: cannot fail; at K >= 1 not decided here

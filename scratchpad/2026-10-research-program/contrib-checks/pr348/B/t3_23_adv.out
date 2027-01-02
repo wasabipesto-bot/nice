@@ -1,0 +1,5 @@
+D=32 b=B=33554432 A=4194304 n=29360128 q=2/3: the bound (i) says RMS_j P_j <= sqrt(64 B b^2/(D^2 n)) = 8.9678e+06 (= b/3.7417)
+  fixed mask adversarial for j0=14680064: parent j0+0: 3.35544e+07 <= P <= 3.63191e+07; P/b <= 1.082e+00 (7s)
+  fixed mask adversarial for j0=14680064: parent j0+1: 2.19145e+07 <= P <= 2.37201e+07; P/b <= 7.069e-01 (7s)
+  fixed mask adversarial for j0=14680064: parent j0+1024: 21795.1 <= P <= 23590.8; P/b <= 7.031e-04 (7s)
+  fixed mask adversarial for j0=14680064: parent j0+1048576: 22.0746 <= P <= 23.8934; P/b <= 7.121e-07 (7s)

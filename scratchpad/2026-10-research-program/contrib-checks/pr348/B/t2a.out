@@ -1,0 +1,72 @@
+L=9 h=1 q=1.5 b=81 B=2592 A=324.0 n=2268 K=1 7BL^3=1.3227e+07 nL^4=1.48803e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=5.50045e+06 decimal-dev=1.96e-10
+    full: max block energy 186606; /7BL^3 0.01411; /nL^4 0.01254; /own-bound 0.03393
+    binary: max block energy 62189.1; /7BL^3 0.004702; /nL^4 0.004179; /own-bound 0.01131
+    i^r: max block energy 140304; /7BL^3 0.01061; /nL^4 0.009429; /own-bound 0.02551
+    adv0: max block energy 59056.4; /7BL^3 0.004465; /nL^4 0.003969; /own-bound 0.01074
+    block 0, full mask: max |dot|/(5B/L) over far pairs 0.04748; max row/(7BL) 0.03975
+L=9 h=1 q=0.6666666666666666 b=81 B=2592 A=324.0 n=2268 K=1 7BL^3=1.3227e+07 nL^4=1.48803e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=5.50045e+06 decimal-dev=1.83e-10
+    full: max block energy 187240; /7BL^3 0.01416; /nL^4 0.01258; /own-bound 0.03404
+    binary: max block energy 74715.5; /7BL^3 0.005649; /nL^4 0.005021; /own-bound 0.01358
+    i^r: max block energy 584388; /7BL^3 0.04418; /nL^4 0.03927; /own-bound 0.1062
+    adv0: max block energy 34583.7; /7BL^3 0.002615; /nL^4 0.002324; /own-bound 0.006287
+    block 0, full mask: max |dot|/(5B/L) over far pairs 0.1331; max row/(7BL) 0.103
+L=9 h=-1 q=1.5 b=81 B=2592 A=324.0 n=2268 K=1 7BL^3=1.3227e+07 nL^4=1.48803e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=5.50045e+06 decimal-dev=1.87e-10
+    full: max block energy 186606; /7BL^3 0.01411; /nL^4 0.01254; /own-bound 0.03393
+    binary: max block energy 62189.1; /7BL^3 0.004702; /nL^4 0.004179; /own-bound 0.01131
+    i^r: max block energy 232872; /7BL^3 0.01761; /nL^4 0.01565; /own-bound 0.04234
+    adv0: max block energy 59056.4; /7BL^3 0.004465; /nL^4 0.003969; /own-bound 0.01074
+L=9 h=-1 q=0.6666666666666666 b=81 B=2592 A=324.0 n=2268 K=1 7BL^3=1.3227e+07 nL^4=1.48803e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=5.50045e+06 decimal-dev=1.59e-10
+    full: max block energy 187240; /7BL^3 0.01416; /nL^4 0.01258; /own-bound 0.03404
+    binary: max block energy 74715.5; /7BL^3 0.005649; /nL^4 0.005021; /own-bound 0.01358
+    i^r: max block energy 77065; /7BL^3 0.005826; /nL^4 0.005179; /own-bound 0.01401
+    adv0: max block energy 34583.7; /7BL^3 0.002615; /nL^4 0.002324; /own-bound 0.006287
+L=9 h=1.5 q=1.5 b=81 B=3888 A=486.0 n=3402 K=1 7BL^3=1.98405e+07 nL^4=2.23205e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=5.59231e+06 decimal-dev=5.42e-10
+    full: max block energy 372445; /7BL^3 0.01877; /nL^4 0.01669; /own-bound 0.0666
+    binary: max block energy 83142.8; /7BL^3 0.004191; /nL^4 0.003725; /own-bound 0.01487
+    i^r: max block energy 219179; /7BL^3 0.01105; /nL^4 0.00982; /own-bound 0.03919
+    adv0: max block energy 276672; /7BL^3 0.01394; /nL^4 0.0124; /own-bound 0.04947
+L=9 h=1.5 q=0.6666666666666666 b=81 B=3888 A=486.0 n=3402 K=1 7BL^3=1.98405e+07 nL^4=2.23205e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=5.59231e+06 decimal-dev=3.97e-10
+    full: max block energy 489393; /7BL^3 0.02467; /nL^4 0.02193; /own-bound 0.08751
+    binary: max block energy 101372; /7BL^3 0.005109; /nL^4 0.004542; /own-bound 0.01813
+    i^r: max block energy 102260; /7BL^3 0.005154; /nL^4 0.004581; /own-bound 0.01829
+    adv0: max block energy 442234; /7BL^3 0.02229; /nL^4 0.01981; /own-bound 0.07908
+L=10 h=1 q=1.5 b=100 B=3200 A=400.0 n=2800 K=1 7BL^3=2.24e+07 nL^4=2.8e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=8.81046e+06 decimal-dev=3.56e-10
+    full: max block energy 284422; /7BL^3 0.0127; /nL^4 0.01016; /own-bound 0.03228
+    binary: max block energy 93843.8; /7BL^3 0.004189; /nL^4 0.003352; /own-bound 0.01065
+    i^r: max block energy 213737; /7BL^3 0.009542; /nL^4 0.007633; /own-bound 0.02426
+    adv0: max block energy 88264.9; /7BL^3 0.00394; /nL^4 0.003152; /own-bound 0.01002
+L=10 h=1 q=0.6666666666666666 b=100 B=3200 A=400.0 n=2800 K=1 7BL^3=2.24e+07 nL^4=2.8e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=8.81046e+06 decimal-dev=2.81e-10
+    full: max block energy 285191; /7BL^3 0.01273; /nL^4 0.01019; /own-bound 0.03237
+    binary: max block energy 113136; /7BL^3 0.005051; /nL^4 0.004041; /own-bound 0.01284
+    i^r: max block energy 891914; /7BL^3 0.03982; /nL^4 0.03185; /own-bound 0.1012
+    adv0: max block energy 52229; /7BL^3 0.002332; /nL^4 0.001865; /own-bound 0.005928
+L=10 h=-1 q=1.5 b=100 B=3200 A=400.0 n=2800 K=1 7BL^3=2.24e+07 nL^4=2.8e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=8.81046e+06 decimal-dev=2.76e-10
+    full: max block energy 284422; /7BL^3 0.0127; /nL^4 0.01016; /own-bound 0.03228
+    binary: max block energy 93843.8; /7BL^3 0.004189; /nL^4 0.003352; /own-bound 0.01065
+    i^r: max block energy 355063; /7BL^3 0.01585; /nL^4 0.01268; /own-bound 0.0403
+    adv0: max block energy 88264.9; /7BL^3 0.00394; /nL^4 0.003152; /own-bound 0.01002
+L=10 h=-1 q=0.6666666666666666 b=100 B=3200 A=400.0 n=2800 K=1 7BL^3=2.24e+07 nL^4=2.8e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=8.81046e+06 decimal-dev=2.90e-10
+    full: max block energy 285191; /7BL^3 0.01273; /nL^4 0.01019; /own-bound 0.03237
+    binary: max block energy 113136; /7BL^3 0.005051; /nL^4 0.004041; /own-bound 0.01284
+    i^r: max block energy 117260; /7BL^3 0.005235; /nL^4 0.004188; /own-bound 0.01331
+    adv0: max block energy 52229; /7BL^3 0.002332; /nL^4 0.001865; /own-bound 0.005928
+L=10 h=1.5 q=1.5 b=100 B=4800 A=600.0 n=4200 K=1 7BL^3=3.36e+07 nL^4=4.2e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=8.95046e+06 decimal-dev=6.95e-10
+    full: max block energy 567904; /7BL^3 0.0169; /nL^4 0.01352; /own-bound 0.06345
+    binary: max block energy 125414; /7BL^3 0.003733; /nL^4 0.002986; /own-bound 0.01401
+    i^r: max block energy 333693; /7BL^3 0.009931; /nL^4 0.007945; /own-bound 0.03728
+    adv0: max block energy 421556; /7BL^3 0.01255; /nL^4 0.01004; /own-bound 0.0471
+L=10 h=1.5 q=0.6666666666666666 b=100 B=4800 A=600.0 n=4200 K=1 7BL^3=3.36e+07 nL^4=4.2e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=8.95046e+06 decimal-dev=6.46e-10
+    full: max block energy 748944; /7BL^3 0.02229; /nL^4 0.01783; /own-bound 0.08368
+    binary: max block energy 153233; /7BL^3 0.00456; /nL^4 0.003648; /own-bound 0.01712
+    i^r: max block energy 155392; /7BL^3 0.004625; /nL^4 0.0037; /own-bound 0.01736
+    adv0: max block energy 676544; /7BL^3 0.02014; /nL^4 0.01611; /own-bound 0.07559
+L=9 h=1 q=1.5 b=167 B=2592 A=324.0 n=2268 K=2 7BL^3=1.3227e+07 nL^4=1.48803e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=5.50045e+06 decimal-dev=3.70e-10
+    full: max block energy 186606; /7BL^3 0.01411; /nL^4 0.01254; /own-bound 0.03393
+    binary: max block energy 62189.4; /7BL^3 0.004702; /nL^4 0.004179; /own-bound 0.01131
+    i^r: max block energy 140304; /7BL^3 0.01061; /nL^4 0.009429; /own-bound 0.02551
+    adv0: max block energy 59086; /7BL^3 0.004467; /nL^4 0.003971; /own-bound 0.01074
+L=9 h=1 q=0.6666666666666666 b=167 B=2592 A=324.0 n=2268 K=2 7BL^3=1.3227e+07 nL^4=1.48803e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=5.50045e+06 decimal-dev=3.66e-10
+    full: max block energy 187240; /7BL^3 0.01416; /nL^4 0.01258; /own-bound 0.03404
+    binary: max block energy 74715.9; /7BL^3 0.005649; /nL^4 0.005021; /own-bound 0.01358
+    i^r: max block energy 584390; /7BL^3 0.04418; /nL^4 0.03927; /own-bound 0.1062
+    adv0: max block energy 34614.1; /7BL^3 0.002617; /nL^4 0.002326; /own-bound 0.006293

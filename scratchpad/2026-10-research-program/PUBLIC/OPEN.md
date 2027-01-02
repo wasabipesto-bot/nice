@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2027-01-01 18:37 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2027-01-02 00:38 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,11 +27,11 @@ Updated 2027-01-01 18:37 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: issue 343 (for target B's assembly: the digit event at a fixed depth, from continuous measure to the shifted grid of C4.41 §5 on the wide window, with an explicit error). Filed and not yet looked at here: pull requests 344, 346, 348, 350 and 352 and the claims 345, 347, 349, 351 and 353; nothing of them is merged, checked or recorded. Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: issue 353 (for the positive start of C4.38 §2: the count of first-level cells against thresholds that move with the slope, its §2.1 and §2.2, from the first-level counts of C4.110). Filed and not yet looked at here: pull requests 354, 356, 358 and 360 and the claims 355, 357, 359 and 361 (their titles name the moving thresholds, the long-cell tests, the first-level lower count, the forbidden first digits and the first-digit starting mass of C4.38 §2.1 and §2.2); nothing of them is merged, checked or recorded, and nothing is said here about their content. Under check: nothing. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at b = 2ℓ (ℓ ≢ 3 mod 5) every large base has a nice number as a Lean theorem with two named hypotheses (audited), each proved on paper and refereed by AI referees; not a Lean proof of existence; no person has read the paper parts; no effective threshold (Z12.22), the hypotheses being Z12.21 (proved on paper; refereed by AI referees (the major arcs, the minor arcs and the assembly each twice); not in Lean) and Z12.11 (proved on paper, refereed twice, not in Lean); at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited twice (Z12.19, Z12.20). Pull requests
-  46 to 342 are checked and recorded; every
-  claim up to issue 341 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
+  46 to 352 are checked and recorded; every
+  claim up to issue 351 was delivered and is closed, the generated Lean files of pull requests 138 and 140 among
   them (C12.86). Third readings done: the chain in the gap (`contrib-checks/pr104/CHECK-C.md`), at 10⁹
   (`contrib-checks/pr88/CHECK-C.md`), at 9·10¹² (`contrib-checks/pr76/CHECK-C.md`), the whole chain at 10¹⁴
   (`contrib-checks/pr72/CHECK-C.md`), and pull request 60's analytic inputs (C12.45).
@@ -286,7 +286,7 @@ Updated 2027-01-01 18:37 UTC. To work on an item of section 2 or 3, first open a
   `contrib-checks/pr214/`): for every κ < 1/8, at infinitely many bases, single-mask rectangles every pair of which passes
   the pinned join with both sides at least b^(κs), on a translated prefix progression (one shift h moves the window); four
   contributed written arguments (C4.36 on the wider range, C4.37's transfer estimate, C4.38, this one), each read twice here,
-  the range extension a third time; in Lean only finite steps (`from_counts`) and twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and thirty-one entries on C4.37 (C4.72 to C4.102) and three conditional steps of the assembly of C4.41 §5 (C4.103 to C4.105), no effective threshold, no base
+  the range extension a third time; in Lean only finite steps (`from_counts`) and twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and thirty-one entries on C4.37 (C4.72 to C4.102), four conditional steps of the assembly of C4.41 §5 (C4.103 to C4.106) and four finite steps towards the written positive start of C4.38 §2 (C4.107 to C4.110), no effective threshold, no base
   in range computable, no person has read it; nothing about conjecture 4 (`contrib/lumen/cube-lifts/`; `EXPERIMENTS.md` C4.41).
 - **A full disjointness matrix on the pinned join** (contributed by Lumen, pull request 216, checked twice here, one step
   read a third time, and compiled: `contrib-checks/pr216/`): on the translated progression, d = ⌊b/10⁷⌋ marker digits and
@@ -708,7 +708,7 @@ Updated 2027-01-01 18:37 UTC. To work on an item of section 2 or 3, first open a
   max(⌈16^(4/γ)⌉, ⌈(4MC₀/δ)^(1/25)⌉): if for every alphabet of at least 7s digits and every shift the share of good grid
   points of [1/2, 199/200) has normalised start ≥ δ at depth T and one-step increments of the type of C4.96's step with a
   constant M, then the lower count of C4.103 holds with L = ⌊δN/(8·4^s)⌋ (given C4.96, C4.97, C4.83, C4.76 and the
-  definitions of C4.103); the start and the increments are hypotheses, proved nowhere; L = 0 unless δN ≥ 8·4^s; in the
+  definitions of C4.103); the start and the increments are hypotheses (the start follows from a continuous lower bound, itself a hypothesis, by C4.106; the increments are proved nowhere); L = 0 unless δN ≥ 8·4^s; in the
   record's regime nothing below 2^8000; the stable form on the wider alphabets not offered; no content at any reachable
   size; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here
   (`contrib/lumen/wide-count/`; `EXPERIMENTS.md` C4.104).
@@ -717,10 +717,55 @@ Updated 2027-01-01 18:37 UTC. To work on an item of section 2 or 3, first open a
   1/(8 + δ), c = 1/4 − ε/2, γ = ε/100, T = ⌈100/γ⌉, b = pQ = 10s, Q ≥ p^(7+δ) and s ≥ max(T, ⌈8/α⌉): the record's conditions
   on c and γ hold, b^((1−c+6γ)s) ≤ b^((3/4+ε)s) ≤ N = b^s/((b − 1)p^(2s)), N ≥ 5 and L = ⌊αN/(8·4^s)⌋ ≥ max(1, αN/(16·4^s));
   conditional on the start and the increments of C4.104 (start α, constant M), `prefixCount` with this positive L for every
-  finite S (given C4.103 and C4.104); the start and the increments are hypotheses and open; the link says nothing below b ≥
+  finite S (given C4.103 and C4.104); the start and the increments are hypotheses and open (the start follows from a continuous lower bound, itself a hypothesis and open, by C4.106); the link says nothing below b ≥
   ⌈16^(400/ε)⌉ > 2^12800 (2^115200 at δ = 1) and is not composed with the rectangle; the size theorems hold from s ≥ T >
   80,000 and feed no proved count; no content at any reachable size; proved in Lean, contributed, compiled here unmodified;
   conjecture 4 is decided by nothing here (`contrib/lumen/grid-size/`; `EXPERIMENTS.md` C4.105).
+- **The start on the shifted grid from a bound in continuous measure, in Lean** (contributed by Lumen, pull request 344,
+  statements audited twice here and compiled: `contrib-checks/pr344/`): for b ≥ 1, any T, finite Z, real shift and real N >
+  0, the clean joint digit event of C4.97 at depth T on [1/2, 199/200) is measurable and its number of grid points differs
+  from N times its volume by at most 2b^T − 1; for N ≥ 5 the proportion differs from vol/(99/200) by at most 8b^T/N; so a
+  continuous lower bound 2α with 8b^T ≤ αN gives the normalised start α that C4.104 and C4.105 assume (these three
+  unconditional, with content at small sizes and tested there); and C4.105's link with the continuous bound in place of the
+  start on the grid, conditional: the continuous bound (the positive start of C4.38 §2, written only) and the one-step
+  increments are hypotheses and open, nothing below b > 2^12800, not composed with the rectangle (given C4.97, C4.103,
+  C4.104 and C4.105); only the lower half of "bounded above and away from zero"; proved in Lean, contributed, compiled here
+  unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/grid-start/`; `EXPERIMENTS.md` C4.106).
+- **Two digit columns along parents, one pair at short separation, in Lean** (contributed by Lumen, pull request 346,
+  statements audited twice here and compiled: `contrib-checks/pr346/`): for reals b, B > 0, h ≠ 0, q = 3/2 or 2/3, 0 ≤ r < s
+  ≤ b with 32|h|(s − r) ≤ B, B/8 ≤ A and A + n ≤ B, m = bB, the sum over n consecutive parents of e(h·m·((b(A + j) +
+  s)/m)^q) times the conjugate of the same with r is at most 10B/(π|h|(s − r)) (given C4.72); exact curved phases, the first
+  level B = b included, where it covers only s − r ≤ b/(32|h|); one pair of columns, no weights, no maximum over digit
+  intervals, no interval of the circle, no exceptional set; no sentence of C4.38 §2.3; parents in B/8 ≤ A (one slow parent
+  of the record below it, charged on paper); content within reach (from B of about 117) and tested there; proved in Lean,
+  contributed, compiled here unmodified; conjecture 4 is decided by nothing here (`contrib/lumen/parent-phases/`;
+  `EXPERIMENTS.md` C4.107).
+- **The weighted digit sums over parents in mean square, one fixed mask, in Lean** (contributed by Lumen, pull request 348,
+  statements audited twice here and compiled: `contrib-checks/pr348/`): for one weight sequence |w_r| ≤ 1 fixed before the
+  parents, 1 ≤ |h|, 32|h| ≤ D, D⁵ ≤ b ≤ B and the parents in [B/8, B), with P_j the largest digit-interval sum of
+  w_r·e(h·m·((b(A + j) + r)/m)^q) over the cuts chosen per parent: D²·Σ_j P_j² ≤ 64·B·b² and at most 64B/(D²ε²) parents with
+  P_j ≥ εb (given C4.107); with a mask that follows the parent the bound fails; no content at any reachable size (b ≥ 32⁵
+  and more than 7·10^13 terms at the smallest instance); the exceptional count against B, not n; no counts in intervals of
+  the circle; not the record's route; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by
+  nothing here (`contrib/lumen/weighted-parents/`; `EXPERIMENTS.md` C4.108).
+- **Phases in every circular interval for all but few parents of one scale, one fixed mask, in Lean** (contributed by Lumen,
+  pull request 350, statements audited twice here and compiled: `contrib-checks/pr350/`): for one mask 0 ≤ w_r ≤ 1 fixed
+  first, T ≥ 1 and (32T⁴)⁵ ≤ b ≤ B, there is a set E of at most B/(4T²) parents such that for every other parent of the
+  range, every digit interval and every arc (any endpoint values) the weighted count of the phases is l times the weight of
+  the interval up to 12b/T; in general form (2ρ + 1/D + 8/(Dρ) + η)·b outside E with P²·#E·η² ≤ 256D²B, which meets the
+  claim's rule on the exceptional cost at fixed tolerance (the form with T does not); and a discrepancy inequality for
+  nonnegative weights (given C4.108 and the finite smoother of C4.84 and C4.86); E depends on the mask; the error absolute
+  against b; no content at any reachable size (from b of about 6.4·10^29; 2.4·10^19 in the general form); not the passage to
+  §2.4; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here
+  (`contrib/lumen/phase-intervals/`; `EXPERIMENTS.md` C4.109).
+- **The first sentence of C4.38 §2.2, in Lean** (contributed by Lumen, pull request 352, statements audited twice here and
+  compiled: `contrib-checks/pr352/`): for b ≥ 1, b/8 ≤ A, A + (n − 1) ≤ b, q = 3/2 or 2/3 and T ≥ 1, the count of the phases
+  b((A + j)/b)^q, j < n, in every circular arc of length l differs from l·n by at most 11n/T + 700T³√b, and by at most 12b/T
+  once b ≥ (700T⁴)²; no exceptional index (given C4.109, C4.107, C4.72 and C4.73); the first sentence of §2.2 only (not the
+  long cells, the moving thresholds, the forbidden digits or the same-pair repeat); the rate b^(7/8) on paper only; no
+  content at any reachable size (from b of about 10^14; 5.4·10^15 to 3.2·10^20 on the record's four pieces); the error
+  absolute; proved in Lean, contributed, compiled here unmodified; conjecture 4 is decided by nothing here
+  (`contrib/lumen/first-level/`; `EXPERIMENTS.md` C4.110).
 
 ## 2. Open and unclaimed, nearest first (a judgement)
 
@@ -750,42 +795,43 @@ a person. Conjecture 4 stays open; a conditional refutation on paper is not a re
 
 **B. Raising the level of the chain behind (b), (Q) and C4.42** (item 1). What exists in Lean: the finite steps (C4.39,
 `from_counts` C4.41, `realize` and `pair` C4.42), twenty-two steps of C4.36's sections 2 to 7 and the count of §1 (C4.45 to
-C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and thirty-one entries on C4.37 (C4.72 to C4.102) and three conditional
-steps of the assembly of C4.41 §5 (C4.103 to C4.105), proved in Lean, contributed, compiled here unmodified, statements
-audited twice against the recorded text: (1) and its passage through the weights (C4.45, C4.46), (2) in its killed form with
-its summed error (C4.47, C4.48), the killed draws at adjacent depths with one mass step (C4.49), the reference-law inputs as
-finite counts (C4.50), the continued draw with the comparison per lower root (C4.51), the centre move with (6) reduced to a
-signed term T (C4.52), bounded for the indexed family (C4.65) with the parts of that bound (C4.53, C4.54, C4.56, C4.57,
-C4.61 to C4.64), the steps after (6) (C4.66 to C4.68), the lower bound on the starting mass (C4.70) and the count with (Y0)
-(C4.71). Left, in order: (1) the bound on T is in Lean, for the indexed family of C4.63, whose word tests have the ordinary
-centre λ_j^n; (2) complete in Lean for the indexed family at the root class 2: one step of (6) (C4.65), (7), (8) and the
-delayed bound (C4.66), the exceptional mass and the sum of the depth steps of §7 (C4.67), the starting potential (C4.68) and
-the lower bound on the starting mass (C4.70), so that the mass at every depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 −
-12·p^(−1/5), and the passage to a count of classes with (Y0) on an unbounded family of bases (C4.71), all from log p of
-about 10^777 at n = 800, beyond any computation; (3) the transfer estimate of C4.37: in Lean its two estimates of §2.1 and
-the single-piece bound of §2.3 (C4.72, C4.73), the count of resonant vertices of one shell of §2.2 (C4.74, C4.75), the two
-near-vertex estimates on one interval (C4.76), the weighted sum over the intervals at one frequency (C4.77), the sum over
-one shell of frequencies (C4.78), the sum over the dyadic shells up to an inclusive cutoff, which bounds the left side of
-display (2) by a finite expression (C4.79), display (2) itself for the parameters of §1 with the constant one (C4.80) and
-display (4) of §2.4 for trigonometric polynomial tests of degree at most 2D and sup norm at most one chosen per interval,
-the mean of a test defined by Riemann sums (C4.81), the two strip estimates of §2.4 with the constant 9π² (C4.82) and the
-cost of the stability requirement of §4 after division by p_d (C4.83; not itself the stable form of (1), that is C4.97),
-each under displayed finite hypotheses; besides, for §3, a finite construction that is not the record's convolution: Fejér
-weights on nodes (C4.84), their product with the three estimates of the first two paragraphs of §3 (C4.85, given C4.82 and
-C4.84), its Fourier form with sampled coefficients and energy bound (C4.86), the low-frequency estimate of the fifth
-paragraph under cancellation on parents (C4.87, given C4.86 and C4.81), that cancellation and a prepared test for the
-difference of a digit test and its parent average (C4.88, given C4.85 to C4.87), and, for any trigonometric polynomial
-bounded by two, the translation average, its square with its mean, and display (4) at arbitrary frozen times (C4.89, given
-C4.81; not the freezing step); on a route that stays on the sample (not the record's passage to an integral over t): the
-first Cauchy–Schwarz step, the cost of freezing the time at the cells' left endpoints and the return to the sample, ending
-in a sampled form of display (6) with the error (1024π + 4)·b^(−3γi) (C4.90, given C4.89, C4.81 and C4.80; the Lipschitz
-bound of the polynomial a hypothesis, no bound for the sampled responses), and the bound 1/H + 832/√(HβK) for the sampled
-response at one frequency under the step condition 16HβK ≤ N (C4.91, given C4.72 to C4.74 and C4.76; its hypotheses at the
-record's parameters in Lean, C4.92); on the same route, the record's scales and the assembly of the sampled form with the
-hypotheses of C4.90 and C4.91 discharged (C4.92), the translation of the sample with its end loss and Taylor error (C4.93;
-the Lipschitz bound a hypothesis there), display (5) in a corner-mean form with the constant C₀ < 997.18 (C4.94, given
-C4.88, C4.92 and C4.93; its identification with the area average in Lean for flat tests, C4.102), the transfer to the joint
-clean indicator at cost 4^i (C4.95, given C4.94 and C4.46) and the one-step recursion of §4 on the digit words (C4.96, given
+C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71) and thirty-one entries on C4.37 (C4.72 to C4.102), four conditional steps
+of the assembly of C4.41 §5 (C4.103 to C4.106) and four finite steps towards the written positive start of C4.38 §2 (C4.107
+to C4.110), proved in Lean, contributed, compiled here unmodified, statements audited twice against the recorded text: (1)
+and its passage through the weights (C4.45, C4.46), (2) in its killed form with its summed error (C4.47, C4.48), the killed
+draws at adjacent depths with one mass step (C4.49), the reference-law inputs as finite counts (C4.50), the continued draw
+with the comparison per lower root (C4.51), the centre move with (6) reduced to a signed term T (C4.52), bounded for the
+indexed family (C4.65) with the parts of that bound (C4.53, C4.54, C4.56, C4.57, C4.61 to C4.64), the steps after (6) (C4.66
+to C4.68), the lower bound on the starting mass (C4.70) and the count with (Y0) (C4.71). Left, in order: (1) the bound on T
+is in Lean, for the indexed family of C4.63, whose word tests have the ordinary centre λ_j^n; (2) complete in Lean for the
+indexed family at the root class 2: one step of (6) (C4.65), (7), (8) and the delayed bound (C4.66), the exceptional mass
+and the sum of the depth steps of §7 (C4.67), the starting potential (C4.68) and the lower bound on the starting mass
+(C4.70), so that the mass at every depth 1 ≤ s ≤ pR/8 is at least 5/8 and at least 1 − 12·p^(−1/5), and the passage to a
+count of classes with (Y0) on an unbounded family of bases (C4.71), all from log p of about 10^777 at n = 800, beyond any
+computation; (3) the transfer estimate of C4.37: in Lean its two estimates of §2.1 and the single-piece bound of §2.3
+(C4.72, C4.73), the count of resonant vertices of one shell of §2.2 (C4.74, C4.75), the two near-vertex estimates on one
+interval (C4.76), the weighted sum over the intervals at one frequency (C4.77), the sum over one shell of frequencies
+(C4.78), the sum over the dyadic shells up to an inclusive cutoff, which bounds the left side of display (2) by a finite
+expression (C4.79), display (2) itself for the parameters of §1 with the constant one (C4.80) and display (4) of §2.4 for
+trigonometric polynomial tests of degree at most 2D and sup norm at most one chosen per interval, the mean of a test defined
+by Riemann sums (C4.81), the two strip estimates of §2.4 with the constant 9π² (C4.82) and the cost of the stability
+requirement of §4 after division by p_d (C4.83; not itself the stable form of (1), that is C4.97), each under displayed
+finite hypotheses; besides, for §3, a finite construction that is not the record's convolution: Fejér weights on nodes
+(C4.84), their product with the three estimates of the first two paragraphs of §3 (C4.85, given C4.82 and C4.84), its
+Fourier form with sampled coefficients and energy bound (C4.86), the low-frequency estimate of the fifth paragraph under
+cancellation on parents (C4.87, given C4.86 and C4.81), that cancellation and a prepared test for the difference of a digit
+test and its parent average (C4.88, given C4.85 to C4.87), and, for any trigonometric polynomial bounded by two, the
+translation average, its square with its mean, and display (4) at arbitrary frozen times (C4.89, given C4.81; not the
+freezing step); on a route that stays on the sample (not the record's passage to an integral over t): the first
+Cauchy–Schwarz step, the cost of freezing the time at the cells' left endpoints and the return to the sample, ending in a
+sampled form of display (6) with the error (1024π + 4)·b^(−3γi) (C4.90, given C4.89, C4.81 and C4.80; the Lipschitz bound of
+the polynomial a hypothesis, no bound for the sampled responses), and the bound 1/H + 832/√(HβK) for the sampled response at
+one frequency under the step condition 16HβK ≤ N (C4.91, given C4.72 to C4.74 and C4.76; its hypotheses at the record's
+parameters in Lean, C4.92); on the same route, the record's scales and the assembly of the sampled form with the hypotheses
+of C4.90 and C4.91 discharged (C4.92), the translation of the sample with its end loss and Taylor error (C4.93; the
+Lipschitz bound a hypothesis there), display (5) in a corner-mean form with the constant C₀ < 997.18 (C4.94, given C4.88,
+C4.92 and C4.93; its identification with the area average in Lean for flat tests, C4.102), the transfer to the joint clean
+indicator at cost 4^i (C4.95, given C4.94 and C4.46) and the one-step recursion of §4 on the digit words (C4.96, given
 C4.95; its factor is p_i/p_(i−1) in Lean, C4.97; the error is absolute, and the bounds of C4.95 and C4.96 are weaker than
 the trivial bound for every base below 2^2000); display (1) of C4.37, ordinary and stable, on the shifted grid with the
 constant K < 2083.18 and the threshold ⌈16^(4/γ)⌉ > 2^8000 (C4.97, given C4.96 and C4.83; the factor of C4.96 is p_i/p_(i−1)
@@ -796,16 +842,22 @@ hypothesis there), the continuous response without the step condition (C4.100, g
 identity of integrals with the end bound for the prepared polynomial of C4.88 (C4.101, given C4.98 to C4.100); not in Lean:
 the record's convolution (the Lean chain to (1) uses the finite smoother and does not need it); in Lean for flat tests, the
 corner mean of C4.94 as the area integral over the parent, so display (5) holds with the area average (C4.102; the chain to
-(1) does not need it); next, the assembly (C4.36 §8 and C4.41 written, not Lean): in Lean, three conditional steps: from a
+(1) does not need it); next, the assembly (C4.36 §8 and C4.41 written, not Lean): in Lean, four conditional steps: from a
 lower count of good grid points on the wide window to the prefix count and, through `from_counts`, the rectangle (C4.103,
 given C4.41; the lower count a hypothesis, false at every small size decided); from a positive start and one-step increments
 on that window to the lower count, with C4.97's ordinary transfer widened to alphabets with b + 4d ≤ 2#Z + 2 (C4.104; both
-hypotheses); the sizes of §5 (3) and (8) and the link to the prefix count (C4.105; nothing below b > 2^12800); **open and
-unclaimed, the two inputs they assume: the one-step estimate on [1/2, 199/200) for alphabets with 7s of 10s digits, and the
-positive uniform start in continuous measure**; claimed, the discretisation of the start (issue 343); then effective
-thresholds and a reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for
-the drift, about 10^775 for the coefficient of (6)), and the threshold for (8) and what follows it is log p of about 10^777.
-Conjecture 4 is decided by nothing here.
+hypotheses); the sizes of §5 (3) and (8) and the link to the prefix count (C4.105; nothing below b > 2^12800); the start on
+the shifted grid from a lower bound in continuous measure, with the discretisation error 2b^T − 1 (C4.106, given C4.97,
+C4.104 and C4.105; the continuous bound a hypothesis); **open, the two inputs these steps assume. (i) The one-step estimate
+on the wide window [1/2, 199/200) for alphabets with 7s of 10s digits (C4.96 has it on [1/2, 3/4)): unclaimed. (ii) The
+positive uniform start in continuous measure (C4.38 §2, written only): in Lean, the first sentence of its §2.2 (C4.110) and
+a finite form of the weighted sentence of its §2.3 for the parents of one scale and one fixed mask (C4.109, given C4.108 and
+C4.107), none with content at a reachable size; claimed, the thresholds that move with the slope in §2.1 and §2.2 (issue
+353); unclaimed: the count of long cells, the forbidden digits and the same-pair repeat of §2.2, the passage from C4.109 to
+§2.4 (which parents are long and their count against the exceptional set, finitely many masks and both orders, the boundary
+cells), and the induction of §2.4**; then effective thresholds and a reading by a person. Every constant so far is exp(O(n))
+(about 10^486 at n = 800 for (5), about 10^771 for the drift, about 10^775 for the coefficient of (6)), and the threshold
+for (8) and what follows it is log p of about 10^777. Conjecture 4 is decided by nothing here.
 
 **C. A second nice number found without enumeration** (the goal of the search itself; items 4 and 7). No second nice number
 is known explicitly; the one known is 69 in base 10. On the search's count model (the admissible n of a base times the
@@ -843,7 +895,7 @@ independent formal check** (the second audit is done).
    2^(c·b) at infinitely many b) and statement (Q) (infinitely many bases with valid lists of at least 2^(b^c) entries each,
    every pair passing) hold on paper on a translated prefix progression, (b) for every c > 0 and (Q) for every c < 1 (C4.41:
    four contributed written arguments, each read twice here, the range extension of C4.36 a third time; in Lean only finite steps and twenty-two
-   steps of C4.36's sections 2 to 7 and the count of §1, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71, and thirty-one entries on C4.37, C4.72 to C4.102, and three conditional steps of the assembly of C4.41 §5, C4.103 to C4.105, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
+   steps of C4.36's sections 2 to 7 and the count of §1, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71, and thirty-one entries on C4.37, C4.72 to C4.102, four conditional steps of the assembly of C4.41 §5, C4.103 to C4.106, and four finite steps towards the written positive start of C4.38 §2, C4.107 to C4.110, no effective threshold, no base in range computable, no person has read it). Known besides: the bound
    of C4.34 (contributed; it holds for every all-pass rectangle on valid lists, says something only from b ≈ 445 at pinned
    lengths and allows sides up to about B^(1/2)); every separated family has smaller side below 2.9·B^(1/3) (C4.35); on real
    lists at small bases all-pass rectangles are tiny (single mask at most 2 × 2 at b ≤ 30); in the three-part family of C4.35
@@ -1255,7 +1307,7 @@ conjecture-4 line (C4.19). Claim one as `claim: P1` etc. Contributions on items 
     conjecture 4 stays open). *Open:* WQ in its per-query form (as quantified it fails under the Orthogonal Vectors
     conjecture, C4.24; restricted to what Theorem K's proof issues, in amortised form it is the pinned bound on dense inputs,
     C4.32) and SMK_≥ (C4.32, between conjecture 4 and the dense bound). *On paper* (C4.41, contributed; in Lean only finite steps and twenty-two
-    steps of C4.36's sections 2 to 7 and the count of §1, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71, and thirty-one entries on C4.37, C4.72 to C4.102, and three conditional steps of the assembly of C4.41 §5, C4.103 to C4.105), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
+    steps of C4.36's sections 2 to 7 and the count of §1, C4.45 to C4.54, C4.56, C4.57, C4.61 to C4.68, C4.70, C4.71, and thirty-one entries on C4.37, C4.72 to C4.102, four conditional steps of the assembly of C4.41 §5, C4.103 to C4.106, and four finite steps towards the written positive start of C4.38 §2, C4.107 to C4.110), statement (Q) holds for every c < 1: there are infinitely many bases b with valid lists X, Y
     of at least 2^(b^c) entries each such that every pair of X × Y passes `JoinPasses` (`W3/C4-PROVE.md`, `W3/C4-REFUTE.md`).
     (Q) contradicts nothing by itself (the pinned bound pays for the output); (Q_S) was assessed and its line closed
     as a route to the conjecture (C4.22).

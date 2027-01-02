@@ -1,0 +1,272 @@
+start 2027-01-02T00:05:50Z module Check350 (warningAsError)
+free: total 15 avail 14
+6217fc75d80bccc57d9fde7abf2b2d602e87a7e7b695a0558a5f0bd30ded01a9  mine/Check350.lean
+def Lumen.PhaseIntervals.modes : ℕ → Finset ℤ :=
+fun D => (Lumen.Spectrum.line D).erase 0
+def Lumen.PhaseIntervals.fourier : Finset ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℤ → ℂ :=
+fun S w x k => ∑ i ∈ S, ↑(w i) * Lumen.KL.wave (↑k * x i)
+def Lumen.PhaseIntervals.remainder : ℕ → Finset ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ :=
+fun D S w x => ∑ k ∈ Lumen.PhaseIntervals.modes D, ‖Lumen.PhaseIntervals.fourier S w x k‖
+def Lumen.PhaseIntervals.node : ℕ → Finset ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ → ℕ → ℝ :=
+fun D S w x a j => ∑ i ∈ S, w i * Lumen.Smoothing.weight D D (x i + a) j
+def Lumen.PhaseIntervals.nodesIn : ℕ → ℝ → ℝ → Finset ℕ :=
+fun D l ρ => {j ∈ Finset.range D | ↑j / ↑D < l + 2 * ρ}
+def Lumen.PhaseIntervals.test : ℝ → ℝ → ℝ → ℝ :=
+fun a l y => if Int.fract (y - a) < l then 1 else 0
+def Lumen.PhaseIntervals.hits : Finset ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ → ℝ → ℝ :=
+fun S w x a l => ∑ i ∈ S, w i * Lumen.PhaseIntervals.test a l (x i)
+def Lumen.PhaseIntervals.loss : ℕ → ℝ → ℝ :=
+fun D ρ => 2 * ρ + 1 / ↑D + 8 / (↑D * ρ)
+structure Lumen.PhaseIntervals.Grid (q A B : ℝ) (n b : ℕ) (w : ℕ → ℝ) : Prop
+number of parameters: 6
+fields:
+  Lumen.PhaseIntervals.Grid.power : q = 3 / 2 ∨ q = 2 / 3
+  Lumen.PhaseIntervals.Grid.base : 0 < b
+  Lumen.PhaseIntervals.Grid.scale : ↑b ≤ B
+  Lumen.PhaseIntervals.Grid.lo : B / 8 ≤ A
+  Lumen.PhaseIntervals.Grid.hi : A + ↑n ≤ B
+  Lumen.PhaseIntervals.Grid.mask : ∀ (r : ℕ), 0 ≤ w r ∧ w r ≤ 1
+constructor:
+  Lumen.PhaseIntervals.Grid.mk {q A B : ℝ} {n b : ℕ} {w : ℕ → ℝ} (power : q = 3 / 2 ∨ q = 2 / 3) (base : 0 < b)
+    (scale : ↑b ≤ B) (lo : B / 8 ≤ A) (hi : A + ↑n ≤ B) (mask : ∀ (r : ℕ), 0 ≤ w r ∧ w r ≤ 1) :
+    Lumen.PhaseIntervals.Grid q A B n b w
+def Lumen.PhaseIntervals.value : ℝ → ℝ → ℝ → ℕ → ℕ → ℕ → ℝ :=
+fun q A B b j r =>
+  have m := ↑b * B;
+  m * ((↑b * (A + ↑j) + ↑r) / m) ^ q
+def Lumen.PhaseIntervals.score : ℝ → ℝ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℤ → ℝ :=
+fun q A B b w j k => Lumen.WeightedParents.peak (Lumen.WeightedParents.entry q A B (↑k) b (fun r => ↑(w r)) j) b
+def Lumen.PhaseIntervals.total : ℕ → ℝ → ℝ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+fun D q A B b w j => ∑ k ∈ Lumen.PhaseIntervals.modes D, Lumen.PhaseIntervals.score q A B b w j k
+def Lumen.PhaseIntervals.bad : ℕ → ℝ → ℝ → ℝ → ℝ → ℕ → ℕ → (ℕ → ℝ) → Finset ℕ :=
+fun D η q A B n b w => {j ∈ Finset.range n | η * ↑b ≤ Lumen.PhaseIntervals.total D q A B b w j}
+structure Lumen.PhaseIntervals.Arc (a l : ℝ) (f : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  Lumen.PhaseIntervals.Arc.bounds : ∀ (y : ℝ), 0 ≤ f y ∧ f y ≤ 1
+  Lumen.PhaseIntervals.Arc.outside : ∀ (y : ℝ), l < Int.fract (y - a) → f y = 0
+  Lumen.PhaseIntervals.Arc.inside : ∀ (y : ℝ), 0 < Int.fract (y - a) → Int.fract (y - a) < l → f y = 1
+constructor:
+  Lumen.PhaseIntervals.Arc.mk {a l : ℝ} {f : ℝ → ℝ} (bounds : ∀ (y : ℝ), 0 ≤ f y ∧ f y ≤ 1)
+    (outside : ∀ (y : ℝ), l < Int.fract (y - a) → f y = 0)
+    (inside : ∀ (y : ℝ), 0 < Int.fract (y - a) → Int.fract (y - a) < l → f y = 1) : Lumen.PhaseIntervals.Arc a l f
+def Lumen.PhaseIntervals.controls : Finset ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ → Prop :=
+fun S w x C => ∀ (a l : ℝ), 0 ≤ l → l ≤ 1 → |Lumen.PhaseIntervals.hits S w x a l - l * ∑ i ∈ S, w i| ≤ C
+@Lumen.PhaseIntervals.node_identity : ∀ {D : ℕ},
+  0 < D →
+    ∀ (S : Finset ℕ) (w x : ℕ → ℝ) (a : ℝ) (j : ℕ),
+      ↑(↑D * Lumen.PhaseIntervals.node D S w x a j) =
+        ∑ k ∈ Lumen.Spectrum.line D,
+          ↑(Lumen.Spectrum.tent D k) * Lumen.KL.wave (↑k * (a - ↑j / ↑D)) * Lumen.PhaseIntervals.fourier S w x k
+'Lumen.PhaseIntervals.node_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PhaseIntervals.zero_line : ∀ (D : ℕ), 0 ∈ Lumen.Spectrum.line D
+'Lumen.PhaseIntervals.zero_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.node_upper : ∀ {D : ℕ} {S : Finset ℕ} {w : ℕ → ℝ},
+  0 < D →
+    (∀ i ∈ S, 0 ≤ w i) →
+      ∀ (x : ℕ → ℝ) (a : ℝ) (j : ℕ),
+        ↑D * Lumen.PhaseIntervals.node D S w x a j ≤ ∑ i ∈ S, w i + Lumen.PhaseIntervals.remainder D S w x
+'Lumen.PhaseIntervals.node_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.complement_le : ∀ {l : ℝ},
+  0 ≤ l → ∀ (a y : ℝ), 1 - Lumen.PhaseIntervals.test a l y ≤ Lumen.PhaseIntervals.test (a + l) (1 - l) y
+'Lumen.PhaseIntervals.complement_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.few_nodes : ∀ {D : ℕ} {l ρ : ℝ},
+  0 < D → 0 ≤ l → 0 < ρ → ↑(Lumen.PhaseIntervals.nodesIn D l ρ).card ≤ (l + 2 * ρ) * ↑D + 1
+'Lumen.PhaseIntervals.few_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.missed : ∀ {D j : ℕ} {l ρ y : ℝ},
+  0 < D → j ∈ Finset.range D → Int.fract y < l → ¬↑j / ↑D < l + 2 * ρ → Lumen.Smoothing.Far ρ (y + ρ - ↑j / ↑D)
+'Lumen.PhaseIntervals.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.cover : ∀ {D : ℕ} {ρ : ℝ},
+  0 < D →
+    0 < ρ →
+      ∀ (a l y : ℝ),
+        Lumen.PhaseIntervals.test a l y ≤
+          ∑ j ∈ Lumen.PhaseIntervals.nodesIn D l ρ, Lumen.Smoothing.weight D D (y + (-a + ρ)) j + 8 / (↑D * ρ)
+'Lumen.PhaseIntervals.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.accumulate : ∀ {D : ℕ} {S : Finset ℕ} {w : ℕ → ℝ} {ρ : ℝ},
+  0 < D →
+    0 < ρ →
+      (∀ i ∈ S, 0 ≤ w i) →
+        ∀ (x : ℕ → ℝ) (a l : ℝ),
+          Lumen.PhaseIntervals.hits S w x a l ≤
+            ∑ j ∈ Lumen.PhaseIntervals.nodesIn D l ρ, Lumen.PhaseIntervals.node D S w x (-a + ρ) j +
+              (∑ i ∈ S, w i) * (8 / (↑D * ρ))
+'Lumen.PhaseIntervals.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.node_total : ∀ {D : ℕ} {S : Finset ℕ} {w : ℕ → ℝ} {l ρ : ℝ},
+  0 < D →
+    0 ≤ l →
+      0 < ρ →
+        (∀ i ∈ S, 0 ≤ w i) →
+          ∀ (x : ℕ → ℝ) (a : ℝ),
+            ∑ j ∈ Lumen.PhaseIntervals.nodesIn D l ρ, Lumen.PhaseIntervals.node D S w x a j ≤
+              (l + (2 * ρ + 1 / ↑D)) * ∑ i ∈ S, w i + Lumen.PhaseIntervals.remainder D S w x
+'Lumen.PhaseIntervals.node_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.one_side : ∀ {D : ℕ} {S : Finset ℕ} {w : ℕ → ℝ} {l ρ : ℝ},
+  0 < D →
+    0 ≤ l →
+      0 < ρ →
+        (∀ i ∈ S, 0 ≤ w i) →
+          ∀ (x : ℕ → ℝ) (a : ℝ),
+            Lumen.PhaseIntervals.hits S w x a l - l * ∑ i ∈ S, w i ≤
+              Lumen.PhaseIntervals.loss D ρ * ∑ i ∈ S, w i + Lumen.PhaseIntervals.remainder D S w x
+'Lumen.PhaseIntervals.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.discrepancy : ∀ {D : ℕ} {S : Finset ℕ} {w : ℕ → ℝ} {l ρ : ℝ},
+  0 < D →
+    0 < ρ →
+      (∀ i ∈ S, 0 ≤ w i) →
+        ∀ (x : ℕ → ℝ) (a : ℝ),
+          0 ≤ l →
+            l ≤ 1 →
+              |Lumen.PhaseIntervals.hits S w x a l - l * ∑ i ∈ S, w i| ≤
+                Lumen.PhaseIntervals.loss D ρ * ∑ i ∈ S, w i + Lumen.PhaseIntervals.remainder D S w x
+'Lumen.PhaseIntervals.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.PhaseIntervals.mode_count : ∀ (D : ℕ), (Lumen.PhaseIntervals.modes D).card = 2 * D
+'Lumen.PhaseIntervals.mode_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.mode_bound : ∀ {D : ℕ} {k : ℤ}, k ∈ Lumen.PhaseIntervals.modes D → 1 ≤ |↑k| ∧ |↑k| ≤ ↑D
+'Lumen.PhaseIntervals.mode_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.loss_scale : ∀ {T : ℕ}, 0 < T → Lumen.PhaseIntervals.loss (T ^ 2) (1 / ↑T) ≤ 11 / ↑T
+'Lumen.PhaseIntervals.loss_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.below_peak : ∀ {b u v : ℕ} (q A B : ℝ) (j D : ℕ) (w : ℕ → ℝ),
+  u ≤ v →
+    v ≤ b →
+      Lumen.PhaseIntervals.remainder D (Finset.Ico u v) w (Lumen.PhaseIntervals.value q A B b j) ≤
+        Lumen.PhaseIntervals.total D q A B b w j
+'Lumen.PhaseIntervals.below_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.digit_mass : ∀ {w : ℕ → ℝ} {q A B : ℝ} {b n u v : ℕ},
+  Lumen.PhaseIntervals.Grid q A B n b w → u ≤ v → v ≤ b → ∑ r ∈ Finset.Ico u v, w r ≤ ↑b
+'Lumen.PhaseIntervals.digit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.one_frequency : ∀ {D : ℕ} {w : ℕ → ℝ} {q A B : ℝ} {b n P : ℕ},
+  Lumen.PhaseIntervals.Grid q A B n b w →
+    32 * D ≤ P →
+      P ^ 5 ≤ b →
+        ∀ {k : ℤ},
+          k ∈ Lumen.PhaseIntervals.modes D →
+            ↑P ^ 2 * ∑ j ∈ Finset.range n, Lumen.PhaseIntervals.score q A B b w j k ^ 2 ≤ 64 * B * ↑b ^ 2
+'Lumen.PhaseIntervals.one_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.good : ∀ {D j : ℕ} {w : ℕ → ℝ} {l ρ q A B η : ℝ} {b n u v : ℕ},
+  Lumen.PhaseIntervals.Grid q A B n b w →
+    0 < D →
+      0 < ρ →
+        Lumen.PhaseIntervals.total D q A B b w j ≤ η * ↑b →
+          u ≤ v →
+            v ≤ b →
+              ∀ (a : ℝ),
+                0 ≤ l →
+                  l ≤ 1 →
+                    |Lumen.PhaseIntervals.hits (Finset.Ico u v) w (Lumen.PhaseIntervals.value q A B b j) a l -
+                          l * ∑ r ∈ Finset.Ico u v, w r| ≤
+                      (Lumen.PhaseIntervals.loss D ρ + η) * ↑b
+'Lumen.PhaseIntervals.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.total_sq : ∀ {D : ℕ} {w : ℕ → ℝ} {q A B : ℝ} {b n P : ℕ},
+  Lumen.PhaseIntervals.Grid q A B n b w →
+    32 * D ≤ P →
+      P ^ 5 ≤ b →
+        ↑P ^ 2 * ∑ j ∈ Finset.range n, Lumen.PhaseIntervals.total D q A B b w j ^ 2 ≤ 256 * ↑D ^ 2 * B * ↑b ^ 2
+'Lumen.PhaseIntervals.total_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.few_bad : ∀ {D : ℕ} {w : ℕ → ℝ} {q A B η : ℝ} {b n P : ℕ},
+  Lumen.PhaseIntervals.Grid q A B n b w →
+    32 * D ≤ P →
+      P ^ 5 ≤ b → 0 < η → ↑P ^ 2 * ↑(Lumen.PhaseIntervals.bad D η q A B n b w).card * η ^ 2 ≤ 256 * ↑D ^ 2 * B
+'Lumen.PhaseIntervals.few_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.uniform : ∀ {D : ℕ} {w : ℕ → ℝ} {ρ q A B η : ℝ} {b n P : ℕ},
+  Lumen.PhaseIntervals.Grid q A B n b w →
+    0 < D →
+      32 * D ≤ P →
+        P ^ 5 ≤ b →
+          0 < ρ →
+            0 < η →
+              ∃ E ⊆ Finset.range n,
+                ↑P ^ 2 * ↑E.card * η ^ 2 ≤ 256 * ↑D ^ 2 * B ∧
+                  ∀ j ∈ Finset.range n,
+                    j ∉ E →
+                      ∀ (u v : ℕ),
+                        u ≤ v →
+                          v ≤ b →
+                            ∀ (a l : ℝ),
+                              0 ≤ l →
+                                l ≤ 1 →
+                                  |Lumen.PhaseIntervals.hits (Finset.Ico u v) w (Lumen.PhaseIntervals.value q A B b j) a
+                                          l -
+                                        l * ∑ r ∈ Finset.Ico u v, w r| ≤
+                                    (Lumen.PhaseIntervals.loss D ρ + η) * ↑b
+'Lumen.PhaseIntervals.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.intervals : ∀ {w : ℕ → ℝ} {q A B : ℝ} {b n T : ℕ},
+  Lumen.PhaseIntervals.Grid q A B n b w →
+    0 < T →
+      (32 * T ^ 4) ^ 5 ≤ b →
+        ∃ E ⊆ Finset.range n,
+          4 * ↑T ^ 2 * ↑E.card ≤ B ∧
+            ∀ j ∈ Finset.range n,
+              j ∉ E →
+                ∀ (u v : ℕ),
+                  u ≤ v →
+                    v ≤ b →
+                      ∀ (a l : ℝ),
+                        0 ≤ l →
+                          l ≤ 1 →
+                            |Lumen.PhaseIntervals.hits (Finset.Ico u v) w (Lumen.PhaseIntervals.value q A B b j) a l -
+                                  l * ∑ r ∈ Finset.Ico u v, w r| ≤
+                              12 * ↑b / ↑T
+'Lumen.PhaseIntervals.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.opposite : ∀ {a l : ℝ} {f : ℝ → ℝ},
+  Lumen.PhaseIntervals.Arc a l f → l ≤ 1 → ∀ (y : ℝ), 1 - l < Int.fract (y - (a + l)) → 1 - f y = 0
+'Lumen.PhaseIntervals.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.closed_upper : ∀ {S : Finset ℕ} {w x : ℕ → ℝ} {a l C : ℝ} {f : ℝ → ℝ},
+  (∀ i ∈ S, 0 ≤ w i) →
+    Lumen.PhaseIntervals.controls S w x C →
+      0 ≤ l →
+        (∀ (y : ℝ), f y ≤ 1) →
+          (∀ (y : ℝ), l < Int.fract (y - a) → f y = 0) → ∑ i ∈ S, w i * f (x i) - l * ∑ i ∈ S, w i ≤ C
+'Lumen.PhaseIntervals.closed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.brackets : ∀ {S : Finset ℕ} {w x : ℕ → ℝ} {a l C : ℝ} {f : ℝ → ℝ},
+  (∀ i ∈ S, 0 ≤ w i) →
+    Lumen.PhaseIntervals.controls S w x C →
+      0 ≤ l → l ≤ 1 → Lumen.PhaseIntervals.Arc a l f → |∑ i ∈ S, w i * f (x i) - l * ∑ i ∈ S, w i| ≤ C
+'Lumen.PhaseIntervals.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lumen.PhaseIntervals.all_arcs : ∀ {w : ℕ → ℝ} {q A B : ℝ} {b n T : ℕ},
+  Lumen.PhaseIntervals.Grid q A B n b w →
+    0 < T →
+      (32 * T ^ 4) ^ 5 ≤ b →
+        ∃ E ⊆ Finset.range n,
+          4 * ↑T ^ 2 * ↑E.card ≤ B ∧
+            ∀ j ∈ Finset.range n,
+              j ∉ E →
+                ∀ (u v : ℕ),
+                  u ≤ v →
+                    v ≤ b →
+                      ∀ (a l : ℝ),
+                        0 ≤ l →
+                          l ≤ 1 →
+                            ∀ (f : ℝ → ℝ),
+                              Lumen.PhaseIntervals.Arc a l f →
+                                |∑ r ∈ Finset.Ico u v, w r * f (Lumen.PhaseIntervals.value q A B b j r) -
+                                      l * ∑ r ∈ Finset.Ico u v, w r| ≤
+                                  12 * ↑b / ↑T
+'Lumen.PhaseIntervals.all_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lumen.Smoothing.weight : ℕ → ℕ → ℝ → ℕ → ℝ
+@Lumen.Smoothing.mass_one : ∀ {D q : ℕ},
+  0 < D → D ≤ q → ∀ (x : ℝ), ∑ j ∈ Finset.range q, Lumen.Smoothing.weight q D x j = 1
+@Lumen.Smoothing.tail : ∀ {D q : ℕ} {ρ : ℝ},
+  0 < D → D ≤ q → 0 < ρ → ∀ (x : ℝ), ∑ j ∈ Lumen.Smoothing.outside q x ρ, Lumen.Smoothing.weight q D x j ≤ 8 / (↑D * ρ)
+Lumen.Smoothing.nonnegative : ∀ (q D j : ℕ) (x : ℝ), 0 ≤ Lumen.Smoothing.weight q D x j
+Lumen.Smoothing.Far : ℝ → ℝ → Prop
+Lumen.Spectrum.line : ℕ → Finset ℤ
+Lumen.Spectrum.tent : ℕ → ℤ → ℝ
+Lumen.Spectrum.tent_bounds : ∀ (D : ℕ) (n : ℤ), 0 ≤ Lumen.Spectrum.tent D n ∧ Lumen.Spectrum.tent D n ≤ 1
+Lumen.Spectrum.complex_weight : ∀ (D q j : ℕ) (x : ℝ),
+  ↑(Lumen.Smoothing.weight q D x j) =
+    (∑ n ∈ Lumen.Spectrum.line D, ↑(Lumen.Spectrum.tent D n) * Lumen.KL.wave (↑n * (x - ↑j / ↑q))) / ↑q
+@Lumen.WeightedParents.power_scale : ∀ {q A B h : ℝ} {n b : ℕ} {w : ℕ → ℂ} {D : ℕ},
+  q = 3 / 2 ∨ q = 2 / 3 →
+    (∀ (r : ℕ), ‖w r‖ ≤ 1) →
+      1 ≤ |h| →
+        32 * |h| ≤ ↑D →
+          D ^ 5 ≤ b →
+            ↑b ≤ B →
+              B / 8 ≤ A →
+                A + ↑n ≤ B →
+                  have P := fun j => Lumen.WeightedParents.peak (Lumen.WeightedParents.entry q A B h b w j) b;
+                  ↑D ^ 2 * ∑ j ∈ Finset.range n, P j ^ 2 ≤ 64 * B * ↑b ^ 2 ∧
+                    ∀ (ε : ℝ), 0 < ε → ↑D ^ 2 * ↑{j ∈ Finset.range n | ε * ↑b ≤ P j}.card * ε ^ 2 ≤ 64 * B
+=== wall 2.2 s, peak RSS 2.64 GiB (2768704 KiB), exit 0
+rc 0 end 2027-01-02T00:05:52Z

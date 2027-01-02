@@ -1,0 +1,13 @@
+== the notes' 64 cases (b, B, L, freq), A = ceil(B/8), n = B - A == | Data holds:  | cases 1
+== the notes' 64 cases (b, B, L, freq), A = ceil(B/8), n = B - A == | Data holds: True | cases 64
+    max exc0.05 = 6.059e-05   at notes b=35 B=1225 L=4 h=2 q=3/2 i^r
+    max exc0.2 = 0.0004436   at notes b=7 B=224 L=1 h=1 q=2/3 i^r
+    max exc0.5 = 0.001971   at notes b=7 B=224 L=1 h=1 q=2/3 i^r
+    max exc0.9 = 0.002599   at notes b=7 B=224 L=1 h=1 q=2/3 i^r
+    max interval_le = 0.4669   at notes b=128 B=128 L=2 h=1 q=2/3 i^r
+    max saving = 0.00587   at notes b=7 B=224 L=1 h=1 q=2/3 i^r
+    max saving_L1.5 = 0.00587   at notes b=7 B=224 L=1 h=1 q=2/3 i^r
+    max trivial = 0.4293   at notes b=7 B=224 L=1 h=1 q=2/3 i^r
+    max weighted = 0.006691   at notes b=7 B=224 L=1 h=1 q=2/3 i^r
+    max weighted_4nL4 = 0.0067   at notes b=7 B=224 L=1 h=1 q=2/3 i^r
+    max whole = 0.1446   at notes b=128 B=128 L=2 h=1 q=2/3 i^r

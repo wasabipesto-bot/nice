@@ -1,0 +1,23 @@
+1. curvature on [1/8,1]
+  x^(3/2): min g'' = 3/4 >= 1/5: True; max g''^2 = 9/2 <= 16^2: True; Lean route x^(-1/2) <= 8 gives 6 <= 16: True
+  -x^(2/3): min g'' = 2/9 >= 1/5: True; max g'' = 32/9 <= 16: True; Lean route x^(-4/3) <= 64 gives 128/9 <= 16: True
+2. the strip
+  16z <= 1 - z/5 iff z <= 5/81; at z = 1/32: True; at z = 1/16: False (16*(1/16) = 1 > 1 - 1/80)
+  so the smallest shortness constant the notes' constants allow is 81/5 = 16.2
+  true requirement c_max z < 1: q=2/3: z < 9/32 = 0.2812 (constant 32/9 = 3.5556); q=3/2: z < sqrt(2)/3 ~ 0.4714 (constant 3/sqrt(2) ~ 2.1213)
+3. control without shortness: b = B = h = 100, A = 16, r = 0, s = 81, q = 3/2, n = 1
+  sqrt x = 2/5, sqrt y = 41/100; derivative h b (3/2)(sqrt y - sqrt x) = 150
+  bound 10B/(pi h (s-r)) < 10B/(3 h (s-r)) = 10/243 < 1 = |S_1|: fails; z = 81
+4. from which sizes the bound beats the trivial bound n
+  real: 320/pi in (101.85916, 101.85916); smallest B = 816/7 = 116.5714 with n = 102 > 320/pi: True
+  j = 1: smallest b = 128 (B = 128, max |h|(s-r) = 4, n = 112, bound < 101.859)
+  j = 2: smallest b = 12 (B = 144, max |h|(s-r) = 4, n = 126, bound < 114.592)
+  j = 3: smallest b = 6 (B = 216, max |h|(s-r) = 6, n = 189, bound < 114.592)
+  j = 4: smallest b = 4 (B = 256, max |h|(s-r) = 8, n = 224, bound < 101.859)
+  j = 5: smallest b = 3 (B = 243, max |h|(s-r) = 7, n = 212, bound < 110.499)
+  j = 6: smallest b = 3 (B = 729, max |h|(s-r) = 22, n = 637, bound < 105.476)
+  j = 7: smallest b = 2 (B = 128, max |h|(s-r) = 4, n = 112, bound < 101.859)
+  j = 1, b = 128: bound/n <= 0.9095 (only for s - r <= b/32)
+  j = 1, b = 1024: bound/n <= 0.1137 (only for s - r <= b/32)
+  j = 1, b = 10000: bound/n <= 0.0117 (only for s - r <= b/32)
+  j = 1, b = 1000000: bound/n <= 0.0001 (only for s - r <= b/32)

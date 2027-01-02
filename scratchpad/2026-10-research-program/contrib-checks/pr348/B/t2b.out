@@ -1,0 +1,38 @@
+L=12 h=1 q=1.5 b=144 B=4608 A=576.0 n=4032 K=1 7BL^3=5.57384e+07 nL^4=8.36076e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=1.98033e+07 decimal-dev=6.36e-10
+    full: max block energy 589793; /7BL^3 0.01058; /nL^4 0.007054; /own-bound 0.02978
+    adv0: max block energy 178242; /7BL^3 0.003198; /nL^4 0.002132; /own-bound 0.009001
+L=12 h=1 q=0.6666666666666666 b=144 B=4608 A=576.0 n=4032 K=1 7BL^3=5.57384e+07 nL^4=8.36076e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=1.98033e+07 decimal-dev=6.60e-10
+    full: max block energy 590919; /7BL^3 0.0106; /nL^4 0.007068; /own-bound 0.02984
+    adv0: max block energy 106952; /7BL^3 0.001919; /nL^4 0.001279; /own-bound 0.005401
+L=12 h=-1 q=1.5 b=144 B=4608 A=576.0 n=4032 K=1 7BL^3=5.57384e+07 nL^4=8.36076e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=1.98033e+07 decimal-dev=5.87e-10
+    full: max block energy 589793; /7BL^3 0.01058; /nL^4 0.007054; /own-bound 0.02978
+    adv0: max block energy 178242; /7BL^3 0.003198; /nL^4 0.002132; /own-bound 0.009001
+L=12 h=-1 q=0.6666666666666666 b=144 B=4608 A=576.0 n=4032 K=1 7BL^3=5.57384e+07 nL^4=8.36076e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=1.98033e+07 decimal-dev=5.90e-10
+    full: max block energy 590919; /7BL^3 0.0106; /nL^4 0.007068; /own-bound 0.02984
+    adv0: max block energy 106952; /7BL^3 0.001919; /nL^4 0.001279; /own-bound 0.005401
+== mutant small dropped: B = 16 L^2 at L = 9, 10 (7BL^3 still below nL^4) ==
+L=9 h=1 q=1.5 b=81 B=1296 A=162.0 n=1134 K=1 7BL^3=6.61349e+06 nL^4=7.44017e+06 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=2.75023e+06 decimal-dev=9.62e-11
+    full: max block energy 93302.8; /7BL^3 0.01411; /nL^4 0.01254; /own-bound 0.03393
+    binary: max block energy 31094.6; /7BL^3 0.004702; /nL^4 0.004179; /own-bound 0.01131
+    i^r: max block energy 70152.2; /7BL^3 0.01061; /nL^4 0.009429; /own-bound 0.02551
+    adv0: max block energy 31114.1; /7BL^3 0.004705; /nL^4 0.004182; /own-bound 0.01131
+L=9 h=1 q=0.6666666666666666 b=81 B=1296 A=162.0 n=1134 K=1 7BL^3=6.61349e+06 nL^4=7.44017e+06 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=2.75023e+06 decimal-dev=9.53e-11
+    full: max block energy 93619.9; /7BL^3 0.01416; /nL^4 0.01258; /own-bound 0.03404
+    binary: max block energy 37357.8; /7BL^3 0.005649; /nL^4 0.005021; /own-bound 0.01358
+    i^r: max block energy 292194; /7BL^3 0.04418; /nL^4 0.03927; /own-bound 0.1062
+    adv0: max block energy 18964.6; /7BL^3 0.002868; /nL^4 0.002549; /own-bound 0.006896
+L=10 h=1 q=1.5 b=100 B=1600 A=200.0 n=1400 K=1 7BL^3=1.12e+07 nL^4=1.4e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=4.40523e+06 decimal-dev=1.62e-10
+    full: max block energy 142211; /7BL^3 0.0127; /nL^4 0.01016; /own-bound 0.03228
+    binary: max block energy 46921.9; /7BL^3 0.004189; /nL^4 0.003352; /own-bound 0.01065
+    i^r: max block energy 106869; /7BL^3 0.009542; /nL^4 0.007633; /own-bound 0.02426
+    adv0: max block energy 46652.4; /7BL^3 0.004165; /nL^4 0.003332; /own-bound 0.01059
+L=10 h=1 q=0.6666666666666666 b=100 B=1600 A=200.0 n=1400 K=1 7BL^3=1.12e+07 nL^4=1.4e+07 own bound nL^2+(20B/pi|h|)(L^2 H_(L^2-1)-L^2+1)=4.40523e+06 decimal-dev=1.56e-10
+    full: max block energy 142595; /7BL^3 0.01273; /nL^4 0.01019; /own-bound 0.03237
+    binary: max block energy 56568; /7BL^3 0.005051; /nL^4 0.004041; /own-bound 0.01284
+    i^r: max block energy 445957; /7BL^3 0.03982; /nL^4 0.03185; /own-bound 0.1012
+    adv0: max block energy 28649.6; /7BL^3 0.002558; /nL^4 0.002046; /own-bound 0.006504
+== mutants that must fail, at L = 9, B = 2592, A = 324, n = 2268, b = 81 ==
+q=1 h=1 full mask: largest sampled distance of the phase to an integer (60-digit evaluation) 1.0e-75; block energy = n L^4 = 14880348 vs 7BL^3 = 13226976: FAILS
+parent-dependent complex mask: block energy = n L^4 = 14880348 vs 7BL^3 = 13226976: FAILS
+quadrant mask per parent q=1.5000: min over parents of P_j/(b/(4 sqrt2)) 1.2205; sum P_j^2 / (n b^2) 0.0668
+quadrant mask per parent q=0.6667: min over parents of P_j/(b/(4 sqrt2)) 1.1874; sum P_j^2 / (n b^2) 0.0662

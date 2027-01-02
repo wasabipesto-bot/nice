@@ -1,0 +1,6 @@
+grid 521: D=512 rho=1/12 W=521 #intervals=1342151 max|err|=1.000000 (half-open only 0.500000) rem=2.095e-11 bound=185.538411 bound/W=0.356120 margin=184.538411
+grid 521: D=512 rho=1/8 W=521 #intervals=1342151 max|err|=1.000000 (half-open only 0.500000) rem=2.095e-11 bound=196.392578 bound/W=0.376953 margin=195.392578
+  mutant no-8/(D rho) [W/D+rem=1.017578]: holds; Vaaler-form bound holds on every interval: True (least margin 0.015595); mutant rem-only [2.095e-11]: FAILS
+  mutant l=3/2 allowed: |err|=260.5000 vs bound(rho=1/12)=185.5384: FAILS
+grid 521, D=512, rho=1/12: loss exactly 547/1536 = 0.356120
+total interval-bound checks: 2684302

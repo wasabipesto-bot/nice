@@ -1,0 +1,46 @@
+## cells per (b, T): pieces on [1/2,199/200), simultaneous internal cuts, 1.6001*D+3
+b=1 T=0 D=1 pieces=1 sim=0 bound=4.6
+b=1 T=1 D=1 pieces=1 sim=0 bound=4.6
+b=1 T=2 D=1 pieces=1 sim=0 bound=4.6
+b=2 T=0 D=1 pieces=1 sim=0 bound=4.6
+b=2 T=1 D=2 pieces=3 sim=0 bound=6.2
+b=2 T=2 D=4 pieces=6 sim=0 bound=9.4
+b=3 T=0 D=1 pieces=1 sim=0 bound=4.6
+b=3 T=1 D=3 pieces=5 sim=0 bound=7.8
+b=3 T=2 D=9 pieces=14 sim=0 bound=17.4
+b=4 T=0 D=1 pieces=1 sim=0 bound=4.6
+b=4 T=1 D=4 pieces=6 sim=0 bound=9.4
+b=4 T=2 D=16 pieces=25 sim=0 bound=28.6
+b=6 T=0 D=1 pieces=1 sim=0 bound=4.6
+b=6 T=1 D=6 pieces=10 sim=0 bound=12.6
+b=6 T=2 D=36 pieces=58 sim=0 bound=60.6
+b=8 T=0 D=1 pieces=1 sim=0 bound=4.6
+b=8 T=1 D=8 pieces=12 sim=0 bound=15.8
+b=8 T=2 D=64 pieces=102 sim=1 bound=105.4
+b=10 T=0 D=1 pieces=1 sim=0 bound=4.6
+b=10 T=1 D=10 pieces=16 sim=0 bound=19.0
+b=10 T=2 D=100 pieces=161 sim=0 bound=163.0
+b=27 T=0 D=1 pieces=1 sim=0 bound=4.6
+b=27 T=1 D=27 pieces=43 sim=1 bound=46.2
+b=27 T=2 D=729 pieces=1163 sim=4 bound=1169.5
+TOTAL cells=1634 simultaneous internal cuts=6
+## contributed design reproduced: count comparisons=3000 fraction comparisons=2400 all pass; max |H-Nv|/D=0.6350, max |H/W-f|*N/D=0.9300
+N=200 xi=0: [) 99  () 98  [] 100  (] 99
+b=27 T=1 letters at 2/3: [12, 8]; just left (2/3-10^-9): [11, 7]; clean for {8,12}: True / False
+## own tests (Z incl. empty, sparse, full, random 7/10, and {0..2b+1} not inside range b; N incl. 1/3..7919/3; xi incl. -100, 1234.567)
+{'inst': 16632, 'd_fail': 0, 'p_fail': 0, 'band_fail': 0, 'p_smallN': 0, 'm2D2': 4536, 'mD': 0, 'm4': 0, 'closed_fail': 0, 'start_inst': 2408, 'start_fail': 0, 'malpha_inst': 2520, 'malpha_fail': 0}
+max |H-Nv|/D=0.6350; max |H/W-f|*N/D=1.0000; first 2D-2 failure: (1, 0, [0], '1/3', '0', 0, 0.165)
+alpha-for-2alpha mutant failures (b,T,#Z,N,xi,H,W,f,p): []
+## pieces P and ceil(P/2) for D <= 10 (error < number of maximal clean runs <= ceil(P/2))
+b=2 T=1 D=2 P=3 ceil(P/2)=2
+b=3 T=1 D=3 P=5 ceil(P/2)=3
+b=4 T=1 D=4 P=6 ceil(P/2)=3
+b=5 T=1 D=5 P=8 ceil(P/2)=4
+b=6 T=1 D=6 P=10 ceil(P/2)=5
+b=7 T=1 D=7 P=12 ceil(P/2)=6
+b=8 T=1 D=8 P=12 ceil(P/2)=6
+b=9 T=1 D=9 P=14 ceil(P/2)=7
+b=10 T=1 D=10 P=16 ceil(P/2)=8
+b=2 T=2 D=4 P=6 ceil(P/2)=3
+b=2 T=3 D=8 P=12 ceil(P/2)=6
+b=3 T=2 D=9 P=14 ceil(P/2)=7

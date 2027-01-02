@@ -1,0 +1,23 @@
+81 2592 9 1 1.5 2268 zero:0/0 full:0.013/0.999 binary:0.00432/0.333 complex:0.0166/0.388 adv0:0.00434/1 advmid:0.0145/1
+81 2592 9 -1 1.5 2268 zero:0/0 full:0.013/0.999 binary:0.00432/0.333 complex:0.0162/0.388 adv0:0.00434/1 advmid:0.0145/1
+81 2592 9 1 0.6666666666666666 2268 zero:0/0 full:0.0131/0.999 binary:0.00514/0.333 complex:0.0166/0.388 adv0:0.00243/1 advmid:0.0302/1
+81 2592 9 -1 0.6666666666666666 2268 zero:0/0 full:0.0131/0.999 binary:0.00514/0.333 complex:0.0187/0.388 adv0:0.00243/1 advmid:0.0302/1
+167 2592 9 1 1.5 2268 zero:0/0 full:0.00633/0.998 binary:0.00212/0.335 complex:0.00743/0.383 adv0:0.00203/1 advmid:0.00706/1
+167 2592 9 -1 1.5 2268 zero:0/0 full:0.00633/0.998 binary:0.00212/0.335 complex:0.00722/0.383 adv0:0.00203/1 advmid:0.00706/1
+167 2592 9 1 0.6666666666666666 2268 zero:0/0 full:0.00634/0.998 binary:0.00255/0.335 complex:0.00742/0.382 adv0:0.00124/1 advmid:0.0147/1
+167 2592 9 -1 0.6666666666666666 2268 zero:0/0 full:0.00634/0.998 binary:0.00255/0.335 complex:0.00845/0.383 adv0:0.00124/1 advmid:0.0147/1
+100 3200 10 1 1.5 2800 zero:0/0 full:0.0105/1 binary:0.00347/0.33 complex:0.0131/0.39 adv0:0.00341/1 advmid:0.0118/1
+100 3200 10 -1 1.5 2800 zero:0/0 full:0.0105/1 binary:0.00347/0.33 complex:0.0127/0.39 adv0:0.00341/1 advmid:0.0118/1
+100 3200 10 1 0.6666666666666666 2800 zero:0/0 full:0.0106/1 binary:0.00414/0.33 complex:0.0131/0.38 adv0:0.00194/1 advmid:0.0245/1
+100 3200 10 -1 0.6666666666666666 2800 zero:0/0 full:0.0106/1 binary:0.00414/0.33 complex:0.0147/0.38 adv0:0.00194/1 advmid:0.0245/1
+144 4608 12 1 1.5 4032 zero:0/0 full:0.00731/0.999 binary:0.00243/0.333 complex:0.00871/0.383 adv0:0.00227/1 advmid:0.00818/1
+144 4608 12 -1 1.5 4032 zero:0/0 full:0.00731/0.999 binary:0.00243/0.333 complex:0.00848/0.384 adv0:0.00227/1 advmid:0.00818/1
+144 4608 12 1 0.6666666666666666 4032 zero:0/0 full:0.00733/1 binary:0.00293/0.333 complex:0.00873/0.384 adv0:0.00132/1 advmid:0.017/1
+144 4608 12 -1 0.6666666666666666 4032 zero:0/0 full:0.00733/1 binary:0.00293/0.333 complex:0.0099/0.383 adv0:0.00132/1 advmid:0.017/1
+band                                          checks   160204  max lhs/rhs 0.617647  min margin 1248.27  max float error 0.000179
+far |dot| <= 5B/L                             checks   130944  max lhs/rhs 0.146851  min margin 1248.27  max float error 0.000179
+interval_le: P <= 2*budget                    checks   272832  max lhs/rhs 0.343621  min margin 136.24  max float error 8.53e-06
+pair (346, given) |dot| <= 10B/(pi|h|d)       checks   130944  max lhs/rhs 0.234432  min margin 78.7149  max float error 0.000179
+row <= 7BL                                    checks     1660  max lhs/rhs 0.103014  min margin 146474  max float error 0.0258
+weighted <= 8nL^4 + 56K^2BL^3                 checks       96  max lhs/rhs 0.00228551  min margin 2.24345e+08  max float error 4.95
+whole/segment <= 7BL^3                        checks      120  max lhs/rhs 0.0330539  min margin 1.27898e+07  max float error 2.48

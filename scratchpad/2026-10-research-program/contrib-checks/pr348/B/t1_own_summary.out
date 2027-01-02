@@ -1,0 +1,40 @@
+== mutant: Data.small dropped (B = 16|h|L^2) and b > B (Data otherwise held) == | Data holds: False | cases 36
+    max exc0.05 = 6.836e-05   at mut L=2 h=1 q=3/2 b=40 B=64 n=56 small=False random
+    max exc0.2 = 0.0008073   at mut L=2 h=3 q=2/3 b=30 B=96 n=84 small=False random
+    max exc0.5 = 0.0007324   at mut L=1 h=1 q=2/3 b=20 B=16 n=14 small=False i^r
+    max exc0.9 = 0.000791   at mut L=1 h=1 q=3/2 b=20 B=16 n=14 small=False adv0
+    max interval_le = 0.4762   at mut L=1 h=1 q=3/2 b=20 B=16 n=14 small=False adv0
+    max saving = 0.002564   at mut L=2 h=1 q=2/3 b=40 B=64 n=56 small=False i^r
+    max saving_L1.5 = 0.003626   at mut L=2 h=1 q=2/3 b=40 B=64 n=56 small=False i^r
+    max trivial = 0.1842   at mut L=1 h=1 q=2/3 b=20 B=16 n=14 small=False i^r
+    max weighted = 0.002923   at mut L=2 h=1 q=2/3 b=40 B=64 n=56 small=False i^r
+    max weighted_4nL4 = 0.002926   at mut L=2 h=1 q=2/3 b=40 B=64 n=56 small=False i^r
+    max whole = 0.1452   at mut L=2 h=1 q=2/3 b=40 B=64 n=56 small=False i^r
+== mutant: Data.small dropped (B = 16|h|L^2) and b > B (Data otherwise held) == | Data holds: True | cases 24
+    max exc0.05 = 6.836e-05   at mut L=2 h=1 q=3/2 b=200 B=128 n=112 small=True random
+    max exc0.2 = 0.0002148   at mut L=1 h=1 q=2/3 b=60 B=32 n=28 small=True random
+    max exc0.5 = 0.0003662   at mut L=1 h=1 q=2/3 b=60 B=32 n=28 small=True i^r
+    max exc0.9 = 0.0003955   at mut L=1 h=1 q=3/2 b=60 B=32 n=28 small=True adv0
+    max interval_le = 0.4918   at mut L=1 h=1 q=3/2 b=60 B=32 n=28 small=True adv0
+    max saving = 0.000913   at mut L=1 h=1 q=2/3 b=60 B=32 n=28 small=True i^r
+    max saving_L1.5 = 0.000913   at mut L=1 h=1 q=2/3 b=60 B=32 n=28 small=True i^r
+    max trivial = 0.06678   at mut L=1 h=1 q=2/3 b=60 B=32 n=28 small=True i^r
+    max weighted = 0.001043   at mut L=1 h=1 q=2/3 b=60 B=32 n=28 small=True i^r
+    max weighted_4nL4 = 0.001043   at mut L=1 h=1 q=2/3 b=60 B=32 n=28 small=True i^r
+    max whole = 0.1446   at mut L=2 h=1 q=2/3 b=200 B=128 n=112 small=True i^r
+== own cases: ties B = 32|h|L^2, A = B/8 exactly, n = floor(B - A); b degenerate to 50 == | Data holds: True | cases 480
+    max exc0.05 = 6.836e-05   at own L=2 h=1 q=3/2 b=7 B=128 A=16 n=112 full
+    max exc0.2 = 0.001094   at own L=2 h=1 q=3/2 b=7 B=128 A=16 n=112 random
+    max exc0.5 = 0.004761   at own L=2 h=1 q=2/3 b=7 B=128 A=16 n=112 random
+    max exc0.9 = 0.01107   at own L=1 h=1 q=3/2 b=1 B=32 A=4 n=28 full
+    max far = 0.1323   at own L=2 h=1 q=2/3 b=50 B=128 A=16 n=112 full
+    max interval_le = 0.4902   at own L=1 h=1 q=3/2 b=50 B=32 A=4 n=28 adv0
+    max pair = 0.2306   at own L=2 h=-5/4 q=2/3 b=50 B=160 A=20 n=140 zero
+    max row = 0.1621   at own L=2 h=1 q=2/3 b=50 B=128 A=16 n=112 full
+    max saving = 0.01367   at own L=1 h=1 q=3/2 b=1 B=32 A=4 n=28 full
+    max saving_L1.5 = 0.01661   at own L=2 h=1 q=2/3 b=7 B=128 A=16 n=112 i^r
+    max saving_L2<=b = 0.01628   at own L=2 h=1 q=2/3 b=4 B=128 A=16 n=112 i^r
+    max trivial = 1   at own L=1 h=1 q=3/2 b=1 B=32 A=4 n=28 full
+    max weighted = 0.03288   at own L=2 h=1 q=2/3 b=7 B=128 A=16 n=112 i^r
+    max weighted_4nL4 = 0.03653   at own L=2 h=1 q=2/3 b=7 B=128 A=16 n=112 i^r
+    max whole = 0.1445   at own L=2 h=1 q=2/3 b=50 B=128 A=16 n=112 i^r
