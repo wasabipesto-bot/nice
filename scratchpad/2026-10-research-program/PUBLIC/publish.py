@@ -348,6 +348,9 @@ SKIP_SUFFIX = (".pyc", ".so", ".pid", ".o")
 SKIP_NAMES = {"FOR-DAN.md", "FOR-DAN-JOIN.md"}
 # Paths (published form) never copied: work in progress inside a copied directory.
 EXCLUDE_PREFIXES = (
+    # second batch of 2027-01-02 (pull requests 374, 376, 378): referee and compile files stay out until both reports of each are in
+    "contrib-checks/pr374/", "contrib-checks/pr376/", "contrib-checks/pr378/",
+    "contrib-checks/compile-2027-01-02b/",
     # Z12.22: the before-repairs copy of the existence report is not published
     "Z12/s2l-e1/S2L-E1-EXISTENCE.before-repairs",
     # Z12.21: the before-repairs copies of the two reports are not published

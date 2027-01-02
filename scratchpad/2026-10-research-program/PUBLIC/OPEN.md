@@ -1,6 +1,6 @@
 # Open items
 
-Updated 2027-01-02 06:41 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
+Updated 2027-01-02 11:46 UTC. To work on an item of section 2 or 3, first open an issue titled `claim: <item>`
 (for example `claim: 2(a)`). Before working on anything in section 1, ask in an issue. Read
 [`DEAD-ENDS.md`](DEAD-ENDS.md) before starting, and [`CONTRIBUTING.md`](CONTRIBUTING.md) before sending a pull request.
 
@@ -27,7 +27,7 @@ Updated 2027-01-02 06:41 UTC. To work on an item of section 2 or 3, first open a
   argument at 10¹⁴, 9·10¹², 10⁹ and in the gap; in Lean: the lemmas named in the entries, every b ≥ 10^5,592,406 + 1, and
   the assembly from 11 named hypotheses (integrated and audited, F12S.23), which is not a Lean proof of conjecture 12 (item 2(u)); not in Lean as a whole;
   not read by a person).
-- **(e) Claims and checks.** Claimed: issue 373 (for the positive start of C4.38 §2: a uniform gap of the slow slope below 1 along the tree of its §2.4, by a trim of the first level around the split at t = 2/3). Under check: nothing. In work here: nothing. Existence at prime powers is
+- **(e) Claims and checks.** Claimed: issue 379 (for the positive start of C4.38 §2: the transfer of a tree of fixed depth to the continuous fraction of C4.106 at every fixed depth, by identifying the histories with the written digits of both powers and summing disjoint intervals). Under check: pull requests 374, 376 and 378 (one chain on C4.120 and C4.114, on C4.38 §2.4; their notes name a trim of the first level around the split at t = 2/3 with a slope gap that persists along the tree, the count of exceptional parents with the passage to the next level, and the iteration to a fixed depth), merged at 11:43 UTC on 2027-01-02; not yet compiled here or refereed, nothing of them is recorded, and nothing is said here about whether they are right; the claims 373, 375 and 377 are closed as delivered. In work here: nothing. Existence at prime powers is
   recorded as a result: the outside existence proof generalised in Lean to every large admissible prime-power base (Z12.7,
   Z12.8; audited twice); why the same proof stops at bases that are not prime powers is recorded as Z12.9 to Z12.14; at b = 2ℓ (ℓ ≢ 3 mod 5) every large base has a nice number as a Lean theorem with two named hypotheses (audited), each proved on paper and refereed by AI referees; not a Lean proof of existence; no person has read the paper parts; no effective threshold (Z12.22), the hypotheses being Z12.21 (proved on paper; refereed by AI referees (the major arcs, the minor arcs and the assembly each twice); not in Lean) and Z12.11 (proved on paper, refereed twice, not in Lean); at large admissible bases all of whose whole prime-power components are at least b^(1/10), resp. at least a constant, theorems in Lean, audited twice (Z12.19, Z12.20). Pull requests
   46 to 372 are checked and recorded; every
@@ -923,9 +923,10 @@ given C4.108 and C4.107), the first level with the thresholds that move with the
 forbidden digits and the unique labels (C4.111 to C4.114), the start at depth one (C4.115: at least 1/132 of the band, from
 b ≥ 4.9·10^69), and the local step of §2.4 for the children of one long portion outside exceptional rows and away from slope
 one (C4.116 to C4.120: at least 0.005b clean long children that are again long portions, from b ≥ 1.2268·10^103), none with
-content at a reachable size; claimed, the slope gap along the tree near the split at t = 2/3 (issue 373); unclaimed: the
-count of exceptional parents over the tree, the join of the first level to the local step, and the induction of §2.4 through
-a fixed depth, which together would give the start at depth T > 1 that C4.106 assumes**; then effective thresholds and a
+content at a reachable size; under check and not recorded (pull requests 374, 376 and 378, see 1(e)): contributions on
+the slope gap near the split at t = 2/3, the count of exceptional parents over the tree with the join of the first level to
+the local step, and the induction of §2.4 through a fixed depth; claimed (issue 379): the transfer of the tree of fixed
+depth to the continuous start, which would give the start at depth T > 1 that C4.106 assumes**; then effective thresholds and a
 reading by a person. Every constant so far is exp(O(n)) (about 10^486 at n = 800 for (5), about 10^771 for the drift, about
 10^775 for the coefficient of (6)), and the threshold for (8) and what follows it is log p of about 10^777. Conjecture 4 is
 decided by nothing here.
